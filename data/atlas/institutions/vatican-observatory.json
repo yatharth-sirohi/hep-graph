@@ -1,0 +1,62 @@
+{
+  "aliases": [
+    "Observatoire du vatican",
+    "Specola Vaticana",
+    "Vatikanische Sternwarte"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 41.74875,
+    "locator": "ROR organization record https://ror.org/05h279t85, locations[0]",
+    "lon": 12.64975,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-05h279t85"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "IT"
+  ],
+  "country": "IT",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/05h279t85"
+  },
+  "facility_id": null,
+  "id": "institution:vatican-observatory",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-05h279t85"
+      ],
+      "value": "http://www.vaticanobservatory.org/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Vatican Observatory",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Castel Gandolfo",
+    "country": "IT",
+    "region": "Lazio"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-05h279t85"
+  ],
+  "summary": {
+    "plain": "A research institute in Castel Gandolfo, Italy.",
+    "technical": "research_institute (ROR https://ror.org/05h279t85); established 1787."
+  },
+  "type": "institution"
+}

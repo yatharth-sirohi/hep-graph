@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "ATNF"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": -33.86785,
+    "locator": "ROR organization record https://ror.org/05qajvd42, locations[0]",
+    "lon": 151.20732,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-05qajvd42"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "AU"
+  ],
+  "country": "AU",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/05qajvd42"
+  },
+  "facility_id": null,
+  "id": "institution:australia-telescope-national-facility",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-05qajvd42"
+      ],
+      "value": "http://www.atnf.csiro.au",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Australia Telescope National Facility",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Sydney",
+    "country": "AU",
+    "region": "New South Wales"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-05qajvd42"
+  ],
+  "summary": {
+    "plain": "A research institute in Sydney, Australia.",
+    "technical": "research_institute (ROR https://ror.org/05qajvd42)."
+  },
+  "type": "institution"
+}

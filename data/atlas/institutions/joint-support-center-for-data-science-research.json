@@ -1,0 +1,62 @@
+{
+  "aliases": [
+    "DS施設",
+    "ROIS-DS",
+    "Research Organization of Information and Systems, Joint Support-Center for Data Science Research"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 35.7091,
+    "locator": "ROR organization record https://ror.org/022kbpw32, locations[0]",
+    "lon": 139.41891,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-022kbpw32"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "JP"
+  ],
+  "country": "JP",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/022kbpw32"
+  },
+  "facility_id": null,
+  "id": "institution:joint-support-center-for-data-science-research",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-022kbpw32"
+      ],
+      "value": "https://ds.rois.ac.jp/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Joint Support-Center for Data Science Research",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Tachikawa",
+    "country": "JP",
+    "region": "Tokyo"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-022kbpw32"
+  ],
+  "summary": {
+    "plain": "A research institute in Tachikawa, Japan.",
+    "technical": "research_institute (ROR https://ror.org/022kbpw32); established 2016."
+  },
+  "type": "institution"
+}

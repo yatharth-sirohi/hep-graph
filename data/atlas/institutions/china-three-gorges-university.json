@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "CTGU"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 30.71444,
+    "locator": "ROR organization record https://ror.org/0419nfc77, locations[0]",
+    "lon": 111.28472,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-0419nfc77"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CN"
+  ],
+  "country": "CN",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/0419nfc77"
+  },
+  "facility_id": null,
+  "id": "institution:china-three-gorges-university",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-0419nfc77"
+      ],
+      "value": "http://www.ctgu.edu.cn/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "China Three Gorges University",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Yichang",
+    "country": "CN",
+    "region": "Hubei"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-0419nfc77"
+  ],
+  "summary": {
+    "plain": "A university in Yichang, China.",
+    "technical": "university (ROR https://ror.org/0419nfc77); established 2000."
+  },
+  "type": "institution"
+}

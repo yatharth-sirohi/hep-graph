@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "Tartu Ülikool",
+    "UT"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 58.38062,
+    "locator": "ROR organization record https://ror.org/03z77qz90, locations[0]",
+    "lon": 26.72509,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-03z77qz90"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "EE"
+  ],
+  "country": "EE",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/03z77qz90"
+  },
+  "facility_id": null,
+  "id": "institution:university-of-tartu",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-03z77qz90"
+      ],
+      "value": "https://ut.ee",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "University of Tartu",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Tartu",
+    "country": "EE",
+    "region": "Tartu"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-03z77qz90"
+  ],
+  "summary": {
+    "plain": "A university in Tartu, Estonia.",
+    "technical": "university (ROR https://ror.org/03z77qz90); established 1632."
+  },
+  "type": "institution"
+}

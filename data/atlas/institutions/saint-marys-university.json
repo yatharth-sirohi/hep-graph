@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "SMU",
+    "Université saint mary"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 44.64269,
+    "locator": "ROR organization record https://ror.org/010zh7098, locations[0]",
+    "lon": -63.57688,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-010zh7098"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CA"
+  ],
+  "country": "CA",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/010zh7098"
+  },
+  "facility_id": null,
+  "id": "institution:saint-marys-university",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-010zh7098"
+      ],
+      "value": "https://www.smu.ca",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Saint Mary's University",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Halifax",
+    "country": "CA",
+    "region": "Nova Scotia"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-010zh7098"
+  ],
+  "summary": {
+    "plain": "A university in Halifax, Canada.",
+    "technical": "university (ROR https://ror.org/010zh7098); established 1802."
+  },
+  "type": "institution"
+}

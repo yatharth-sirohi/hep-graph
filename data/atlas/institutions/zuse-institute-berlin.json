@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "Konrad-Zuse-Zentrum für Informationstechnik Berlin",
+    "ZIB"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 52.52437,
+    "locator": "ROR organization record https://ror.org/02eva5865, locations[0]",
+    "lon": 13.41053,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-02eva5865"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "DE"
+  ],
+  "country": "DE",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/02eva5865"
+  },
+  "facility_id": null,
+  "id": "institution:zuse-institute-berlin",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-02eva5865"
+      ],
+      "value": "https://www.zib.de",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Zuse Institute Berlin",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Berlin",
+    "country": "DE",
+    "region": "Berlin"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-02eva5865"
+  ],
+  "summary": {
+    "plain": "A research institute in Berlin, Germany.",
+    "technical": "research_institute (ROR https://ror.org/02eva5865); established 1984."
+  },
+  "type": "institution"
+}

@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "NAC",
+    "National Accelerator Centre"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": -33.93462,
+    "locator": "ROR organization record https://ror.org/002kje223, locations[0]",
+    "lon": 18.86676,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-002kje223"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "ZA"
+  ],
+  "country": "ZA",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/002kje223"
+  },
+  "facility_id": null,
+  "id": "institution:ithemba-laboratory",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-002kje223"
+      ],
+      "value": "http://tlabs.ac.za/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "iThemba Laboratory",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Stellenbosch",
+    "country": "ZA",
+    "region": "Western Cape"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-002kje223"
+  ],
+  "summary": {
+    "plain": "A research institute in Stellenbosch, South Africa.",
+    "technical": "research_institute (ROR https://ror.org/002kje223); established 1983."
+  },
+  "type": "institution"
+}

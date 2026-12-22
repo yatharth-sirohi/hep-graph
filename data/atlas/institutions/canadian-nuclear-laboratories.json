@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "CNL"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 46.10012,
+    "locator": "ROR organization record https://ror.org/014487k66, locations[0]",
+    "lon": -77.49949,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-014487k66"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CA"
+  ],
+  "country": "CA",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/014487k66"
+  },
+  "facility_id": null,
+  "id": "institution:canadian-nuclear-laboratories",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-014487k66"
+      ],
+      "value": "http://www.cnl.ca/en/home/default.aspx",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Canadian Nuclear Laboratories",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Deep River",
+    "country": "CA",
+    "region": "Ontario"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-014487k66"
+  ],
+  "summary": {
+    "plain": "A research institute in Deep River, Canada.",
+    "technical": "research_institute (ROR https://ror.org/014487k66)."
+  },
+  "type": "institution"
+}

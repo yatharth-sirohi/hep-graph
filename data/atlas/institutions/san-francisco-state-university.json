@@ -1,0 +1,67 @@
+{
+  "aliases": [
+    "California State University, San Francisco",
+    "SFSU",
+    "San Francisco State",
+    "San Francisco State College",
+    "San Francisco State Normal School",
+    "San Francisco State Teachers College",
+    "Universidad Estatal de San Francisco",
+    "Université d'État de san francisco"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 37.77493,
+    "locator": "ROR organization record https://ror.org/05ykr0121, locations[0]",
+    "lon": -122.41942,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-05ykr0121"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "US"
+  ],
+  "country": "US",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/05ykr0121"
+  },
+  "facility_id": null,
+  "id": "institution:san-francisco-state-university",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-05ykr0121"
+      ],
+      "value": "https://www.sfsu.edu",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "San Francisco State University",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "San Francisco",
+    "country": "US",
+    "region": "California"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-05ykr0121"
+  ],
+  "summary": {
+    "plain": "A university in San Francisco, United States.",
+    "technical": "university (ROR https://ror.org/05ykr0121); established 1899."
+  },
+  "type": "institution"
+}

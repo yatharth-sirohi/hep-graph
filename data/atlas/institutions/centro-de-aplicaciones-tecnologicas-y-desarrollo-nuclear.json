@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "CEADEN"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 23.13302,
+    "locator": "ROR organization record https://ror.org/05t797721, locations[0]",
+    "lon": -82.38304,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-05t797721"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CU"
+  ],
+  "country": "CU",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/05t797721"
+  },
+  "facility_id": null,
+  "id": "institution:centro-de-aplicaciones-tecnologicas-y-desarrollo-nuclear",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-05t797721"
+      ],
+      "value": "http://www.ceaden.cu/index.asp?qA=4",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Centro de Aplicaciones Tecnológicas y Desarrollo Nuclear",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Havana",
+    "country": "CU",
+    "region": "Havana"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-05t797721"
+  ],
+  "summary": {
+    "plain": "A research institute in Havana, Cuba.",
+    "technical": "research_institute (ROR https://ror.org/05t797721); established 1987."
+  },
+  "type": "institution"
+}

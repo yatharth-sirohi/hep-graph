@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "J-PARC"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 36.46078,
+    "locator": "ROR organization record https://ror.org/02vck8g64, locations[0]",
+    "lon": 140.58058,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-02vck8g64"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "JP"
+  ],
+  "country": "JP",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/02vck8g64"
+  },
+  "facility_id": "facility:j-parc",
+  "id": "institution:japan-proton-accelerator-research-complex",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-02vck8g64"
+      ],
+      "value": "http://j-parc.jp/index-e.html",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Japan Proton Accelerator Research Complex",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Tōkai Mura",
+    "country": "JP",
+    "region": "Ibaraki"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-02vck8g64"
+  ],
+  "summary": {
+    "plain": "A research institute in Tōkai Mura, Japan.",
+    "technical": "research_institute (ROR https://ror.org/02vck8g64); established 2006."
+  },
+  "type": "institution"
+}

@@ -1,0 +1,64 @@
+{
+  "aliases": [
+    "EHU",
+    "Euskal Herriko Unibertsitatea",
+    "UPV",
+    "Universidad del País Vasco",
+    "Universitat del País Basc"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 43.32686,
+    "locator": "ROR organization record https://ror.org/000xsnr85, locations[0]",
+    "lon": -2.98884,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-000xsnr85"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "ES"
+  ],
+  "country": "ES",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/000xsnr85"
+  },
+  "facility_id": null,
+  "id": "institution:university-of-the-basque-country",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-000xsnr85"
+      ],
+      "value": "https://www.ehu.eus",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "University of the Basque Country",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Leioa",
+    "country": "ES",
+    "region": "Basque Country"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-000xsnr85"
+  ],
+  "summary": {
+    "plain": "A university in Leioa, Spain.",
+    "technical": "university (ROR https://ror.org/000xsnr85); established 1980."
+  },
+  "type": "institution"
+}

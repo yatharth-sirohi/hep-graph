@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "HSU",
+    "Huangshan Specialized Normal School"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 29.71139,
+    "locator": "ROR organization record https://ror.org/05akhmy90, locations[0]",
+    "lon": 118.3125,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-05akhmy90"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CN"
+  ],
+  "country": "CN",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/05akhmy90"
+  },
+  "facility_id": null,
+  "id": "institution:huangshan-university",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-05akhmy90"
+      ],
+      "value": "https://www.hsu.edu.cn",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Huangshan University",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Huangshan City",
+    "country": "CN",
+    "region": "Anhui"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-05akhmy90"
+  ],
+  "summary": {
+    "plain": "A university in Huangshan City, China.",
+    "technical": "university (ROR https://ror.org/05akhmy90); established 1978."
+  },
+  "type": "institution"
+}

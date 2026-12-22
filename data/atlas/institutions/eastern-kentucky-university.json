@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "EKU"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 37.74786,
+    "locator": "ROR organization record https://ror.org/012xks909, locations[0]",
+    "lon": -84.29465,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-012xks909"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "US"
+  ],
+  "country": "US",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/012xks909"
+  },
+  "facility_id": null,
+  "id": "institution:eastern-kentucky-university",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-012xks909"
+      ],
+      "value": "https://www.eku.edu/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Eastern Kentucky University",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Richmond",
+    "country": "US",
+    "region": "Kentucky"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-012xks909"
+  ],
+  "summary": {
+    "plain": "A university in Richmond, United States.",
+    "technical": "university (ROR https://ror.org/012xks909); established 1906."
+  },
+  "type": "institution"
+}

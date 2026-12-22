@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "IMP"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 36.05701,
+    "locator": "ROR organization record https://ror.org/03x8rhq63, locations[0]",
+    "lon": 103.83987,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-03x8rhq63"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CN"
+  ],
+  "country": "CN",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/03x8rhq63"
+  },
+  "facility_id": null,
+  "id": "institution:institute-of-modern-physics",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-03x8rhq63"
+      ],
+      "value": "http://english.imp.cas.cn/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Institute of Modern Physics",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Lanzhou",
+    "country": "CN",
+    "region": "Gansu"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-03x8rhq63"
+  ],
+  "summary": {
+    "plain": "A research institute in Lanzhou, China.",
+    "technical": "research_institute (ROR https://ror.org/03x8rhq63); established 1957."
+  },
+  "type": "institution"
+}

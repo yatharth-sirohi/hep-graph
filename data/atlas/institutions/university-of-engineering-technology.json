@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "UTEC",
+    "Universidad de Ingeniería y Tecnología"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": -12.04318,
+    "locator": "ROR organization record https://ror.org/040gykh71, locations[0]",
+    "lon": -77.02824,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-040gykh71"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "PE"
+  ],
+  "country": "PE",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/040gykh71"
+  },
+  "facility_id": null,
+  "id": "institution:university-of-engineering-technology",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-040gykh71"
+      ],
+      "value": "http://www.utec.edu.pe/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "University of Engineering & Technology",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Lima",
+    "country": "PE",
+    "region": "Lima Province"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-040gykh71"
+  ],
+  "summary": {
+    "plain": "A university in Lima, Peru.",
+    "technical": "university (ROR https://ror.org/040gykh71); established 2011."
+  },
+  "type": "institution"
+}

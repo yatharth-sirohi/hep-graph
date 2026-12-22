@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "UAM",
+    "Universidad Autónoma Metropolitana"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 19.42847,
+    "locator": "ROR organization record https://ror.org/02kta5139, locations[0]",
+    "lon": -99.12766,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-02kta5139"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "MX"
+  ],
+  "country": "MX",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/02kta5139"
+  },
+  "facility_id": null,
+  "id": "institution:metropolitan-autonomous-university",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-02kta5139"
+      ],
+      "value": "http://www.uam.mx/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Metropolitan Autonomous University",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Mexico City",
+    "country": "MX",
+    "region": "Mexico City"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-02kta5139"
+  ],
+  "summary": {
+    "plain": "A university in Mexico City, Mexico.",
+    "technical": "university (ROR https://ror.org/02kta5139); established 1974."
+  },
+  "type": "institution"
+}

@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "Uchile",
+    "Universidad de Chile"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": -33.45694,
+    "locator": "ROR organization record https://ror.org/047gc3g35, locations[0]",
+    "lon": -70.64827,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-047gc3g35"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CL"
+  ],
+  "country": "CL",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/047gc3g35"
+  },
+  "facility_id": null,
+  "id": "institution:university-of-chile",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-047gc3g35"
+      ],
+      "value": "https://uchile.cl/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "University of Chile",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Santiago",
+    "country": "CL",
+    "region": "Santiago Metropolitan"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-047gc3g35"
+  ],
+  "summary": {
+    "plain": "A university in Santiago, Chile.",
+    "technical": "university (ROR https://ror.org/047gc3g35); established 1842."
+  },
+  "type": "institution"
+}

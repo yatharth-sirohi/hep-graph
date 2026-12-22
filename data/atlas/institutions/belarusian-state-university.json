@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "BSU",
+    "Belarus State University"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 53.90019,
+    "locator": "ROR organization record https://ror.org/021036w13, locations[0]",
+    "lon": 27.56653,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-021036w13"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "BY"
+  ],
+  "country": "BY",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/021036w13"
+  },
+  "facility_id": null,
+  "id": "institution:belarusian-state-university",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-021036w13"
+      ],
+      "value": "https://bsu.by",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Belarusian State University",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Minsk",
+    "country": "BY",
+    "region": "Minsk City"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-021036w13"
+  ],
+  "summary": {
+    "plain": "A university in Minsk, Belarus.",
+    "technical": "university (ROR https://ror.org/021036w13); established 1921."
+  },
+  "type": "institution"
+}

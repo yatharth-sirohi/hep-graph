@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "TUNL"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 35.99403,
+    "locator": "ROR organization record https://ror.org/00ax83b61, locations[0]",
+    "lon": -78.89862,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-00ax83b61"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "US"
+  ],
+  "country": "US",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/00ax83b61"
+  },
+  "facility_id": null,
+  "id": "institution:triangle-universities-nuclear-laboratory",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-00ax83b61"
+      ],
+      "value": "http://www.tunl.duke.edu",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Triangle Universities Nuclear Laboratory",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Durham",
+    "country": "US",
+    "region": "North Carolina"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-00ax83b61"
+  ],
+  "summary": {
+    "plain": "A university in Durham, United States.",
+    "technical": "university (ROR https://ror.org/00ax83b61); established 1965."
+  },
+  "type": "institution"
+}

@@ -1,0 +1,66 @@
+{
+  "aliases": [
+    "CU",
+    "CUB",
+    "Constructor University Bremen",
+    "IUB",
+    "International University Bremen",
+    "Jacobs University",
+    "Jacobs University Bremen"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 53.07582,
+    "locator": "ROR organization record https://ror.org/02yrs2n53, locations[0]",
+    "lon": 8.80717,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-02yrs2n53"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "DE"
+  ],
+  "country": "DE",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/02yrs2n53"
+  },
+  "facility_id": null,
+  "id": "institution:constructor-university",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-02yrs2n53"
+      ],
+      "value": "https://constructor.university",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Constructor University",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Bremen",
+    "country": "DE",
+    "region": "City state Bremen"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-02yrs2n53"
+  ],
+  "summary": {
+    "plain": "A university in Bremen, Germany.",
+    "technical": "university (ROR https://ror.org/02yrs2n53); established 2001."
+  },
+  "type": "institution"
+}

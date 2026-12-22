@@ -1,0 +1,58 @@
+{
+  "aliases": [],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 39.9075,
+    "locator": "ROR organization record https://ror.org/057vhsp23, locations[0]",
+    "lon": 116.39723,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-057vhsp23"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CN"
+  ],
+  "country": "CN",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/057vhsp23"
+  },
+  "facility_id": null,
+  "id": "institution:nuctech-china",
+  "kind": "company",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-057vhsp23"
+      ],
+      "value": "http://www.nuctech.com/en/SitePages/HomePage.aspx",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Nuctech (China)",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Beijing",
+    "country": "CN",
+    "region": "Beijing"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-057vhsp23"
+  ],
+  "summary": {
+    "plain": "A company in Beijing, China.",
+    "technical": "company (ROR https://ror.org/057vhsp23); established 1997."
+  },
+  "type": "institution"
+}

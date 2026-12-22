@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "IAS"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 40.34872,
+    "locator": "ROR organization record https://ror.org/00f809463, locations[0]",
+    "lon": -74.65905,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-00f809463"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "US"
+  ],
+  "country": "US",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/00f809463"
+  },
+  "facility_id": null,
+  "id": "institution:institute-for-advanced-study",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-00f809463"
+      ],
+      "value": "https://www.ias.edu/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Institute for Advanced Study",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Princeton",
+    "country": "US",
+    "region": "New Jersey"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-00f809463"
+  ],
+  "summary": {
+    "plain": "A research institute in Princeton, United States.",
+    "technical": "research_institute (ROR https://ror.org/00f809463); established 1930."
+  },
+  "type": "institution"
+}

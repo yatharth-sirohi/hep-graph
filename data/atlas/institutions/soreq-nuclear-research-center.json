@@ -1,0 +1,58 @@
+{
+  "aliases": [],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 31.87808,
+    "locator": "ROR organization record https://ror.org/051rhng80, locations[0]",
+    "lon": 34.73983,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-051rhng80"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "IL"
+  ],
+  "country": "IL",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/051rhng80"
+  },
+  "facility_id": null,
+  "id": "institution:soreq-nuclear-research-center",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-051rhng80"
+      ],
+      "value": "https://www.gov.il/en/departments/nuclear-research-center",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Soreq Nuclear Research Center",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Yavné",
+    "country": "IL",
+    "region": "Central District"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-051rhng80"
+  ],
+  "summary": {
+    "plain": "A research institute in Yavné, Israel.",
+    "technical": "research_institute (ROR https://ror.org/051rhng80); established 1958."
+  },
+  "type": "institution"
+}

@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "UASLP",
+    "Universidad Autónoma de San Luis Potosí"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 22.15234,
+    "locator": "ROR organization record https://ror.org/000917t60, locations[0]",
+    "lon": -100.97135,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-000917t60"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "MX"
+  ],
+  "country": "MX",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/000917t60"
+  },
+  "facility_id": null,
+  "id": "institution:autonomous-university-of-san-luis-potosi",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-000917t60"
+      ],
+      "value": "http://www.uaslp.mx/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Autonomous University of San Luis Potosí",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "San Luis Potosí City",
+    "country": "MX",
+    "region": "San Luis Potosí"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-000917t60"
+  ],
+  "summary": {
+    "plain": "A university in San Luis Potosí City, Mexico.",
+    "technical": "university (ROR https://ror.org/000917t60); established 1923."
+  },
+  "type": "institution"
+}

@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "IPT"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 47.90771,
+    "locator": "ROR organization record https://ror.org/00ypx0z29, locations[0]",
+    "lon": 106.88324,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-00ypx0z29"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "MN"
+  ],
+  "country": "MN",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/00ypx0z29"
+  },
+  "facility_id": null,
+  "id": "institution:institute-of-physics-and-technology",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-00ypx0z29"
+      ],
+      "value": "http://www.ipt.ac.mn/index.php?lang=en",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Institute of Physics and Technology",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Ulaanbaatar",
+    "country": "MN",
+    "region": "Ulaanbaatar"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-00ypx0z29"
+  ],
+  "summary": {
+    "plain": "A research institute in Ulaanbaatar, Mongolia.",
+    "technical": "research_institute (ROR https://ror.org/00ypx0z29); established 1961."
+  },
+  "type": "institution"
+}

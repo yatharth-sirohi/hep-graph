@@ -1,0 +1,65 @@
+{
+  "aliases": [
+    "ICE",
+    "Institut de Ciències de l'Espai",
+    "Instituto de Ciencias del Espacio"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 41.49109,
+    "locator": "ROR organization record https://ror.org/01vbgty78, locations[0]",
+    "lon": 2.14079,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-01vbgty78"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "ES"
+  ],
+  "country": "ES",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "distinct_from": [
+    "institution:institute-of-space-science-inflpr-subsidiary"
+  ],
+  "external": {
+    "ror": "https://ror.org/01vbgty78"
+  },
+  "facility_id": null,
+  "id": "institution:institute-of-space-sciences",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-01vbgty78"
+      ],
+      "value": "https://www.ice.csic.es",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Institute of Space Sciences",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Cerdanyola del Vallès",
+    "country": "ES",
+    "region": "Catalonia"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-01vbgty78"
+  ],
+  "summary": {
+    "plain": "A research institute in Cerdanyola del Vallès, Spain.",
+    "technical": "research_institute (ROR https://ror.org/01vbgty78); established 1999."
+  },
+  "type": "institution"
+}

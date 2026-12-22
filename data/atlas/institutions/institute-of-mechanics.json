@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "IMECH"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 42.69751,
+    "locator": "ROR organization record https://ror.org/03x78r446, locations[0]",
+    "lon": 23.32415,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-03x78r446"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "BG"
+  ],
+  "country": "BG",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/03x78r446"
+  },
+  "facility_id": null,
+  "id": "institution:institute-of-mechanics",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-03x78r446"
+      ],
+      "value": "http://www.imbm.bas.bg/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Institute of Mechanics",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Sofia",
+    "country": "BG",
+    "region": "Sofia-Capital"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-03x78r446"
+  ],
+  "summary": {
+    "plain": "A research institute in Sofia, Bulgaria.",
+    "technical": "research_institute (ROR https://ror.org/03x78r446); established 1962."
+  },
+  "type": "institution"
+}

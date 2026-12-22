@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "SIOSOA"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 30.29365,
+    "locator": "ROR organization record https://ror.org/01tkb7c15, locations[0]",
+    "lon": 120.16142,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-01tkb7c15"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CN"
+  ],
+  "country": "CN",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/01tkb7c15"
+  },
+  "facility_id": null,
+  "id": "institution:second-institute-of-oceanography",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-01tkb7c15"
+      ],
+      "value": "http://www.sio.org.cn/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Second Institute of Oceanography",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Hangzhou",
+    "country": "CN",
+    "region": "Zhejiang"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-01tkb7c15"
+  ],
+  "summary": {
+    "plain": "A research institute in Hangzhou, China.",
+    "technical": "research_institute (ROR https://ror.org/01tkb7c15); established 1966."
+  },
+  "type": "institution"
+}

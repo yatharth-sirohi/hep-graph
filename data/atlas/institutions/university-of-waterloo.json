@@ -1,0 +1,62 @@
+{
+  "aliases": [
+    "UW",
+    "UWaterloo",
+    "Université de waterloo"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 43.4668,
+    "locator": "ROR organization record https://ror.org/01aff2v68, locations[0]",
+    "lon": -80.51639,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-01aff2v68"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CA"
+  ],
+  "country": "CA",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/01aff2v68"
+  },
+  "facility_id": null,
+  "id": "institution:university-of-waterloo",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-01aff2v68"
+      ],
+      "value": "https://uwaterloo.ca/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "University of Waterloo",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Waterloo",
+    "country": "CA",
+    "region": "Ontario"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-01aff2v68"
+  ],
+  "summary": {
+    "plain": "A university in Waterloo, Canada.",
+    "technical": "university (ROR https://ror.org/01aff2v68); established 1956."
+  },
+  "type": "institution"
+}

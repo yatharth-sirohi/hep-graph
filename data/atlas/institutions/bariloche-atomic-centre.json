@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "Centro Atómico Bariloche"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": -41.14557,
+    "locator": "ROR organization record https://ror.org/05m802881, locations[0]",
+    "lon": -71.30822,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-05m802881"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "AR"
+  ],
+  "country": "AR",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/05m802881"
+  },
+  "facility_id": null,
+  "id": "institution:bariloche-atomic-centre",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-05m802881"
+      ],
+      "value": "http://www.cab.cnea.gov.ar/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Bariloche Atomic Centre",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Bariloche",
+    "country": "AR",
+    "region": "Rio Negro"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-05m802881"
+  ],
+  "summary": {
+    "plain": "A research institute in Bariloche, Argentina.",
+    "technical": "research_institute (ROR https://ror.org/05m802881); established 1955."
+  },
+  "type": "institution"
+}

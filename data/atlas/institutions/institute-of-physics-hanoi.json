@@ -1,0 +1,64 @@
+{
+  "aliases": [
+    "IOP",
+    "Viện Vật lý"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 21.0245,
+    "locator": "ROR organization record https://ror.org/0310z3y33, locations[0]",
+    "lon": 105.84117,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-0310z3y33"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "VN"
+  ],
+  "country": "VN",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "distinct_from": [
+    "institution:institute-of-physics"
+  ],
+  "external": {
+    "ror": "https://ror.org/0310z3y33"
+  },
+  "facility_id": null,
+  "id": "institution:institute-of-physics-hanoi",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-0310z3y33"
+      ],
+      "value": "https://iop.vast.vn",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Institute of Physics",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Hanoi",
+    "country": "VN",
+    "region": "Hanoi"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-0310z3y33"
+  ],
+  "summary": {
+    "plain": "A research institute in Hanoi, Vietnam.",
+    "technical": "research_institute (ROR https://ror.org/0310z3y33); established 1969."
+  },
+  "type": "institution"
+}

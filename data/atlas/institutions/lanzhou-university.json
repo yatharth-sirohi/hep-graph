@@ -1,0 +1,58 @@
+{
+  "aliases": [],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 36.05701,
+    "locator": "ROR organization record https://ror.org/01mkqqe32, locations[0]",
+    "lon": 103.83987,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-01mkqqe32"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CN"
+  ],
+  "country": "CN",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/01mkqqe32"
+  },
+  "facility_id": null,
+  "id": "institution:lanzhou-university",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-01mkqqe32"
+      ],
+      "value": "https://www.lzu.edu.cn",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Lanzhou University",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Lanzhou",
+    "country": "CN",
+    "region": "Gansu"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-01mkqqe32"
+  ],
+  "summary": {
+    "plain": "A university in Lanzhou, China.",
+    "technical": "university (ROR https://ror.org/01mkqqe32); established 1909."
+  },
+  "type": "institution"
+}

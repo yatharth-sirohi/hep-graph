@@ -1,0 +1,54 @@
+{
+  "as_of": "1998-03",
+  "collaboration_id": "collaboration:homestake",
+  "members": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "evidence_class": "publication_affiliation_historical",
+      "evidence_date": "1998-03",
+      "institution_id": "institution:lehman-college",
+      "known_since": "1998-03",
+      "known_until": "1998-03",
+      "locator": "authorships[].affiliations[].raw_affiliation_string of the OpenAlex record of doi:10.1086/305343",
+      "note": "Join date not published; the row rests on the affiliation list of a collaboration paper.",
+      "quote": "Department of Physics and Astronomy, Herbert Lehman College (City University of New York), 250 Bedford Park Boulevard West, Bronx, NY 10468",
+      "sources": [
+        "src:homestake-roster-1998-03"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "evidence_class": "publication_affiliation_historical",
+      "evidence_date": "1998-03",
+      "institution_id": "institution:university-of-pennsylvania",
+      "known_since": "1998-03",
+      "known_until": "1998-03",
+      "locator": "authorships[].affiliations[].raw_affiliation_string of the OpenAlex record of doi:10.1086/305343",
+      "note": "Join date not published; the row rests on the affiliation list of a collaboration paper.",
+      "quote": "Department of Physics and Astronomy, University of Pennsylvania, 209 South 33rd Street, Philadelphia, PA 19104",
+      "sources": [
+        "src:homestake-roster-1998-03"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "membership_history": "unknown",
+  "roster_snapshots": [
+    {
+      "as_of": "1998-03",
+      "note": "1 listed affiliations are not rows here: Electronic inquiries may be addressed to",
+      "sources": [
+        "src:homestake-roster-1998-03"
+      ]
+    }
+  ],
+  "roster_sources": [
+    "src:homestake-roster-1998-03"
+  ],
+  "schema": "hep-atlas/0.2"
+}

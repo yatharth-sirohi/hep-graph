@@ -1,0 +1,63 @@
+{
+  "aliases": [
+    "Instituto Nacional de Estándares y Tecnología",
+    "NBS",
+    "NIST",
+    "National Bureau of Standards"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 39.14344,
+    "locator": "ROR organization record https://ror.org/05xpvk416, locations[0]",
+    "lon": -77.20137,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-05xpvk416"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "US"
+  ],
+  "country": "US",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/05xpvk416"
+  },
+  "facility_id": null,
+  "id": "institution:national-institute-of-standards-and-technology",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-05xpvk416"
+      ],
+      "value": "https://www.nist.gov/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "National Institute of Standards and Technology",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Gaithersburg",
+    "country": "US",
+    "region": "Maryland"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-05xpvk416"
+  ],
+  "summary": {
+    "plain": "A research institute in Gaithersburg, United States.",
+    "technical": "research_institute (ROR https://ror.org/05xpvk416); established 1901."
+  },
+  "type": "institution"
+}

@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "TRI University Meson Facility"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 49.24966,
+    "locator": "ROR organization record https://ror.org/03kgj4539, locations[0]",
+    "lon": -123.11934,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-03kgj4539"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CA"
+  ],
+  "country": "CA",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/03kgj4539"
+  },
+  "facility_id": "facility:triumf",
+  "id": "institution:triumf",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-03kgj4539"
+      ],
+      "value": "https://www.triumf.ca",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "TRIUMF",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Vancouver",
+    "country": "CA",
+    "region": "British Columbia"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-03kgj4539"
+  ],
+  "summary": {
+    "plain": "A research institute in Vancouver, Canada.",
+    "technical": "research_institute (ROR https://ror.org/03kgj4539); established 1968."
+  },
+  "type": "institution"
+}

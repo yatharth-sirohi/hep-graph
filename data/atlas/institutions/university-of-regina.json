@@ -1,0 +1,62 @@
+{
+  "aliases": [
+    "Regina Campus of the University of Saskatchewan",
+    "Regina College",
+    "Université de regina"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 50.45008,
+    "locator": "ROR organization record https://ror.org/03dzc0485, locations[0]",
+    "lon": -104.6178,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-03dzc0485"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CA"
+  ],
+  "country": "CA",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/03dzc0485"
+  },
+  "facility_id": null,
+  "id": "institution:university-of-regina",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-03dzc0485"
+      ],
+      "value": "https://www.uregina.ca",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "University of Regina",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Regina",
+    "country": "CA",
+    "region": "Saskatchewan"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-03dzc0485"
+  ],
+  "summary": {
+    "plain": "A university in Regina, Canada.",
+    "technical": "university (ROR https://ror.org/03dzc0485); established 1911."
+  },
+  "type": "institution"
+}

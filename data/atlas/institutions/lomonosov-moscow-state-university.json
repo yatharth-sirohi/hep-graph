@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "MSU",
+    "Moscow State University"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 55.75204,
+    "locator": "ROR organization record https://ror.org/010pmpe69, locations[0]",
+    "lon": 37.61781,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-010pmpe69"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "RU"
+  ],
+  "country": "RU",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/010pmpe69"
+  },
+  "facility_id": null,
+  "id": "institution:lomonosov-moscow-state-university",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-010pmpe69"
+      ],
+      "value": "https://msu.ru/en/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Lomonosov Moscow State University",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Moscow",
+    "country": "RU",
+    "region": "Moscow"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-010pmpe69"
+  ],
+  "summary": {
+    "plain": "A university in Moscow, Russia.",
+    "technical": "university (ROR https://ror.org/010pmpe69); established 1755."
+  },
+  "type": "institution"
+}

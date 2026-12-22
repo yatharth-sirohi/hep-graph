@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "UniCA"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 43.70313,
+    "locator": "ROR organization record https://ror.org/019tgvf94, locations[0]",
+    "lon": 7.26608,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-019tgvf94"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "FR"
+  ],
+  "country": "FR",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/019tgvf94"
+  },
+  "facility_id": null,
+  "id": "institution:universite-cote-dazur",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-019tgvf94"
+      ],
+      "value": "https://univ-cotedazur.fr/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Université Côte d'Azur",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Nice",
+    "country": "FR",
+    "region": "Provence-Alpes-Côte d'Azur"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-019tgvf94"
+  ],
+  "summary": {
+    "plain": "A university in Nice, France.",
+    "technical": "university (ROR https://ror.org/019tgvf94); established 2019."
+  },
+  "type": "institution"
+}

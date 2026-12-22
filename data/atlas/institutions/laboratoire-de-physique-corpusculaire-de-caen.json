@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "LPC CAEN",
+    "UMR 6534"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 49.18585,
+    "locator": "ROR organization record https://ror.org/022txr781, locations[0]",
+    "lon": -0.35912,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-022txr781"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "FR"
+  ],
+  "country": "FR",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/022txr781"
+  },
+  "facility_id": null,
+  "id": "institution:laboratoire-de-physique-corpusculaire-de-caen",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-022txr781"
+      ],
+      "value": "http://www.lpc-caen.in2p3.fr/?lang=fr",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Laboratoire de Physique Corpusculaire de Caen",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Caen",
+    "country": "FR",
+    "region": "Normandy"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-022txr781"
+  ],
+  "summary": {
+    "plain": "A research institute in Caen, France.",
+    "technical": "research_institute (ROR https://ror.org/022txr781); established 1996."
+  },
+  "type": "institution"
+}

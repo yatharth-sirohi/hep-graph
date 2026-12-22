@@ -1,0 +1,64 @@
+{
+  "aliases": [
+    "IFPAN",
+    "Instytut Fizyki PAN"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 52.22977,
+    "locator": "ROR organization record https://ror.org/000sfad56, locations[0]",
+    "lon": 21.01178,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-000sfad56"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "PL"
+  ],
+  "country": "PL",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "distinct_from": [
+    "institution:institute-of-physics-hanoi"
+  ],
+  "external": {
+    "ror": "https://ror.org/000sfad56"
+  },
+  "facility_id": null,
+  "id": "institution:institute-of-physics",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-000sfad56"
+      ],
+      "value": "https://www.ifpan.edu.pl/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Institute of Physics",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Warsaw",
+    "country": "PL",
+    "region": "Mazovia"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-000sfad56"
+  ],
+  "summary": {
+    "plain": "A research institute in Warsaw, Poland.",
+    "technical": "research_institute (ROR https://ror.org/000sfad56); established 1953."
+  },
+  "type": "institution"
+}

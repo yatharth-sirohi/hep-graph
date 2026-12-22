@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "Universitätsklinikum Jena"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 50.92878,
+    "locator": "ROR organization record https://ror.org/035rzkx15, locations[0]",
+    "lon": 11.5899,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-035rzkx15"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "DE"
+  ],
+  "country": "DE",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/035rzkx15"
+  },
+  "facility_id": null,
+  "id": "institution:jena-university-hospital",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-035rzkx15"
+      ],
+      "value": "https://www.uniklinikum-jena.de/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Jena University Hospital",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Jena",
+    "country": "DE",
+    "region": "Thuringia"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-035rzkx15"
+  ],
+  "summary": {
+    "plain": "A research institute in Jena, Germany.",
+    "technical": "research_institute (ROR https://ror.org/035rzkx15); established 1558."
+  },
+  "type": "institution"
+}

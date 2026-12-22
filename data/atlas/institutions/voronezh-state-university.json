@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "VSU"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 51.66833,
+    "locator": "ROR organization record https://ror.org/0543j5e78, locations[0]",
+    "lon": 39.19204,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-0543j5e78"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "RU"
+  ],
+  "country": "RU",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/0543j5e78"
+  },
+  "facility_id": null,
+  "id": "institution:voronezh-state-university",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-0543j5e78"
+      ],
+      "value": "http://www.vsu.ru/#gsc.tab=0",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Voronezh State University",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Voronezh",
+    "country": "RU",
+    "region": "Voronezh Oblast"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-0543j5e78"
+  ],
+  "summary": {
+    "plain": "A university in Voronezh, Russia.",
+    "technical": "university (ROR https://ror.org/0543j5e78); established 1918."
+  },
+  "type": "institution"
+}

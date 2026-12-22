@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "IBA"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 24.8608,
+    "locator": "ROR organization record https://ror.org/03egfpm06, locations[0]",
+    "lon": 67.0104,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-03egfpm06"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "PK"
+  ],
+  "country": "PK",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/03egfpm06"
+  },
+  "facility_id": null,
+  "id": "institution:institute-of-business-administration-karachi",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-03egfpm06"
+      ],
+      "value": "https://www.iba.edu.pk/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Institute of Business Administration Karachi",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Karachi",
+    "country": "PK",
+    "region": "Sindh"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-03egfpm06"
+  ],
+  "summary": {
+    "plain": "A university in Karachi, Pakistan.",
+    "technical": "university (ROR https://ror.org/03egfpm06); established 1955."
+  },
+  "type": "institution"
+}

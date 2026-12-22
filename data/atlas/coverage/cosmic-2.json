@@ -228,7 +228,7 @@
     "experiment_id": "experiment:agasa",
     "facility": "Akeno Observatory, Yamanashi, Japan",
     "missing_fields": [
-      "collaboration formation date and roster",
+      "collaboration formation date",
       "predecessor row on experiment:telescope-array (the integrator must add it)"
     ],
     "name": "AGASA",
@@ -266,7 +266,7 @@
       "official website (grapes-3.tifr.res.in did not resolve)",
       "site coordinates finer than 0.1 degree",
       "start of the scintillator array",
-      "collaboration roster"
+      "collaboration membership history (one dated institution list is recorded)"
     ],
     "name": "GRAPES-3",
     "notes": "Array and muon-telescope parameters from collaboration papers; start 2000 refers to the muon telescope. Thundercloud-potential PRL result recorded.",
@@ -301,7 +301,7 @@
     "missing_fields": [
       "array-level coordinates (only 49.1 N, 8.4 E to 0.1 degree is published; the campus-grade site of KATRIN is reused)",
       "start of construction",
-      "collaboration formation date and roster"
+      "collaboration formation date"
     ],
     "name": "KASCADE",
     "notes": "Operation 1996-2012 from the KIT IAP page and the KCDC paper; knee-composition result recorded. Facility kit-karlsruhe has no interval before 2019, so a validator warning remains (integrator).",
@@ -318,7 +318,7 @@
     "facility": "KIT Campus North, Karlsruhe, Germany",
     "missing_fields": [
       "array-level coordinates",
-      "collaboration formation date and roster",
+      "collaboration formation date",
       "LOPES radio extension (not recorded as its own experiment)"
     ],
     "name": "KASCADE-Grande",
@@ -337,7 +337,7 @@
     "missing_fields": [
       "official website (taiga-experiment.info returned 404)",
       "survey positions of the individual detectors",
-      "collaboration formation date and roster",
+      "collaboration formation date",
       "Tunka-Rex, Tunka-Grande and TAIGA-HiSCORE as separate experiment records (kept as subsystems)"
     ],
     "name": "TAIGA",
@@ -425,7 +425,7 @@
     "facility": "Kitt Peak National Observatory, Arizona (Mayall 4-m)",
     "missing_fields": [
       "collaboration formation date",
-      "collaboration leadership and institution roster",
+      "collaboration leadership",
       "INSPIRE experiment recid (INSPIRE not contacted)",
       "DESI-II / Spec-S5 successor (not assigned)"
     ],
@@ -633,7 +633,7 @@
     "missing_fields": [
       "reconciliation of the 1990 (Tibet-I) and 1993-1997 (ICRR construction) dates",
       "confirmation that data taking continues in 2026",
-      "collaboration roster"
+      "collaboration membership history (one dated institution list is recorded)"
     ],
     "name": "Tibet ASgamma",
     "notes": "Site and array parameters from the official ICRR pages and collaboration papers; two PRL results recorded (Crab above 100 TeV, 2019; diffuse sub-PeV gamma rays, 2021). The brief cited the wrong arXiv number for the 2021 paper; the correct one is 2104.05181.",

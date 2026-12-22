@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "SMU"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 44.04996,
+    "locator": "ROR organization record https://ror.org/04v3sec91, locations[0]",
+    "lon": -91.63932,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-04v3sec91"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "US"
+  ],
+  "country": "US",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/04v3sec91"
+  },
+  "facility_id": null,
+  "id": "institution:saint-marys-university-of-minnesota",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-04v3sec91"
+      ],
+      "value": "http://www.smumn.edu/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Saint Mary's University of Minnesota",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Winona",
+    "country": "US",
+    "region": "Minnesota"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-04v3sec91"
+  ],
+  "summary": {
+    "plain": "A university in Winona, United States.",
+    "technical": "university (ROR https://ror.org/04v3sec91); established 1912."
+  },
+  "type": "institution"
+}

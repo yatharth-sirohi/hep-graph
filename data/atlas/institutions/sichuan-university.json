@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "SCU",
+    "Sìchuān Dàxué"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 30.66667,
+    "locator": "ROR organization record https://ror.org/011ashp19, locations[0]",
+    "lon": 104.06667,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-011ashp19"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CN"
+  ],
+  "country": "CN",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/011ashp19"
+  },
+  "facility_id": null,
+  "id": "institution:sichuan-university",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-011ashp19"
+      ],
+      "value": "https://scu.edu.cn",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Sichuan University",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Chengdu",
+    "country": "CN",
+    "region": "Sichuan"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-011ashp19"
+  ],
+  "summary": {
+    "plain": "A university in Chengdu, China.",
+    "technical": "university (ROR https://ror.org/011ashp19); established 1740."
+  },
+  "type": "institution"
+}

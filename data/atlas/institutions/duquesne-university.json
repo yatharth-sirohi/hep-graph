@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "DU"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 40.44062,
+    "locator": "ROR organization record https://ror.org/02336z538, locations[0]",
+    "lon": -79.99589,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-02336z538"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "US"
+  ],
+  "country": "US",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/02336z538"
+  },
+  "facility_id": null,
+  "id": "institution:duquesne-university",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-02336z538"
+      ],
+      "value": "https://duq.edu",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Duquesne University",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Pittsburgh",
+    "country": "US",
+    "region": "Pennsylvania"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-02336z538"
+  ],
+  "summary": {
+    "plain": "A university in Pittsburgh, United States.",
+    "technical": "university (ROR https://ror.org/02336z538); established 1878."
+  },
+  "type": "institution"
+}

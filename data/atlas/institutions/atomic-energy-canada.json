@@ -1,0 +1,62 @@
+{
+  "aliases": [
+    "AECL",
+    "EACL",
+    "Énergie atomique du Canada"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 45.41117,
+    "locator": "ROR organization record https://ror.org/019ja9e37, locations[0]",
+    "lon": -75.69812,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-019ja9e37"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CA"
+  ],
+  "country": "CA",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/019ja9e37"
+  },
+  "facility_id": null,
+  "id": "institution:atomic-energy-canada",
+  "kind": "company",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-019ja9e37"
+      ],
+      "value": "https://www.aecl.ca/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Atomic Energy (Canada)",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Ottawa",
+    "country": "CA",
+    "region": "Ontario"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-019ja9e37"
+  ],
+  "summary": {
+    "plain": "A company in Ottawa, Canada.",
+    "technical": "company (ROR https://ror.org/019ja9e37); established 1952."
+  },
+  "type": "institution"
+}

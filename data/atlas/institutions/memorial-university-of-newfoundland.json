@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "MUN",
+    "Memorial University"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 47.56494,
+    "locator": "ROR organization record https://ror.org/04haebc03, locations[0]",
+    "lon": -52.70931,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-04haebc03"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CA"
+  ],
+  "country": "CA",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/04haebc03"
+  },
+  "facility_id": null,
+  "id": "institution:memorial-university-of-newfoundland",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-04haebc03"
+      ],
+      "value": "https://mun.ca",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Memorial University of Newfoundland",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "St. John's",
+    "country": "CA",
+    "region": "Newfoundland and Labrador"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-04haebc03"
+  ],
+  "summary": {
+    "plain": "A university in St. John's, Canada.",
+    "technical": "university (ROR https://ror.org/04haebc03); established 1925."
+  },
+  "type": "institution"
+}

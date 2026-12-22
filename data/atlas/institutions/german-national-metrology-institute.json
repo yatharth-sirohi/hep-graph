@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "PTB",
+    "Physikalisch-Technische Bundesanstalt"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 52.26594,
+    "locator": "ROR organization record https://ror.org/05r3f7h03, locations[0]",
+    "lon": 10.52673,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-05r3f7h03"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "DE"
+  ],
+  "country": "DE",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/05r3f7h03"
+  },
+  "facility_id": null,
+  "id": "institution:german-national-metrology-institute",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-05r3f7h03"
+      ],
+      "value": "https://www.ptb.de",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "German National Metrology Institute",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Braunschweig",
+    "country": "DE",
+    "region": "Lower Saxony"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-05r3f7h03"
+  ],
+  "summary": {
+    "plain": "A research institute in Braunschweig, Germany.",
+    "technical": "research_institute (ROR https://ror.org/05r3f7h03); established 1887."
+  },
+  "type": "institution"
+}

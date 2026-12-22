@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "RRI"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 12.97194,
+    "locator": "ROR organization record https://ror.org/01qdav448, locations[0]",
+    "lon": 77.59369,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-01qdav448"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "IN"
+  ],
+  "country": "IN",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/01qdav448"
+  },
+  "facility_id": null,
+  "id": "institution:raman-research-institute",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-01qdav448"
+      ],
+      "value": "https://www.rri.res.in",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Raman Research Institute",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Bengaluru",
+    "country": "IN",
+    "region": "Karnataka"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-01qdav448"
+  ],
+  "summary": {
+    "plain": "A research institute in Bengaluru, India.",
+    "technical": "research_institute (ROR https://ror.org/01qdav448); established 1948."
+  },
+  "type": "institution"
+}

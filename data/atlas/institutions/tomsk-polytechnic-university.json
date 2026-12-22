@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "TPU"
+  ],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 56.50032,
+    "locator": "ROR organization record https://ror.org/00a45v709, locations[0]",
+    "lon": 84.98204,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-00a45v709"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "RU"
+  ],
+  "country": "RU",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/00a45v709"
+  },
+  "facility_id": null,
+  "id": "institution:tomsk-polytechnic-university",
+  "kind": "university",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-00a45v709"
+      ],
+      "value": "https://tpu.ru",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Tomsk Polytechnic University",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Tomsk",
+    "country": "RU",
+    "region": "Tomsk Oblast"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-00a45v709"
+  ],
+  "summary": {
+    "plain": "A university in Tomsk, Russia.",
+    "technical": "university (ROR https://ror.org/00a45v709); established 1896."
+  },
+  "type": "institution"
+}

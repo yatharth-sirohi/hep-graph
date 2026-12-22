@@ -1,0 +1,58 @@
+{
+  "aliases": [],
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "campus",
+    "lat": 46.49,
+    "locator": "ROR organization record https://ror.org/04ys6zh37, locations[0]",
+    "lon": -80.99001,
+    "note": "",
+    "precision_m": 500,
+    "sources": [
+      "src:ror-04ys6zh37"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "CA"
+  ],
+  "country": "CA",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "external": {
+    "ror": "https://ror.org/04ys6zh37"
+  },
+  "facility_id": "facility:snolab",
+  "id": "institution:snolab",
+  "kind": "research_institute",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ror-04ys6zh37"
+      ],
+      "value": "https://www.snolab.ca/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Snolab",
+  "notes": [],
+  "parent_institution_id": null,
+  "place": {
+    "city": "Sudbury",
+    "country": "CA",
+    "region": "Ontario"
+  },
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:ror-04ys6zh37"
+  ],
+  "summary": {
+    "plain": "A research institute in Sudbury, Canada.",
+    "technical": "research_institute (ROR https://ror.org/04ys6zh37); established 1985."
+  },
+  "type": "institution"
+}
