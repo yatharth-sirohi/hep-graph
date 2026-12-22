@@ -24,6 +24,8 @@ from typing import Any
 import urllib.parse
 from xml.sax.saxutils import escape as xml_escape
 
+from . import models, plots
+
 SITE_NAME = 'HEP Atlas'
 ATLAS_ROOT = '/atlas'
 SHARE_IMAGE = '/atlas/share.jpg'
@@ -191,11 +193,14 @@ def record_title(entity_type: str, record: dict) -> str:
 
 # ---------------------------------------------------------------- the build
 
-def build_pages(atlas_bundle: dict, lazy: dict[str, dict], tours: dict) -> dict:
+def build_pages(atlas_bundle: dict, lazy: dict[str, dict], tours: dict,
+                model_bundles: dict[str, dict] | None = None,
+                plot_bundles: dict[str, dict] | None = None) -> dict:
     """`pages.json` from the finished bundles: `{"pages": {"experiment/dune": [title, description]}}`.
 
     `lazy` holds the bundles the browser loads on demand, by route type (`result`,
-    `document`, `institution`)."""
+    `document`, `institution`).  `model_bundles` and `plot_bundles` are what the two
+    builders returned (bundle path -> bundle); each module names its own pages."""
     pages: dict[str, list[str]] = {}
 
     def add(path: str, title: str, text: str) -> None:
@@ -233,6 +238,9 @@ def build_pages(atlas_bundle: dict, lazy: dict[str, dict], tours: dict) -> dict:
             title = f'{BEAM_TITLE}: {record["name"]}'
             add(f'view/{BEAM_SECTION}/{beamline_id.split(":", 1)[1]}', title,
                 f'The path of the {record["name"]} through the Earth, drawn from the surface positions of its two ends.')
+    for path, (title, text) in {**models.pages(model_bundles or {}),            # A32
+                                **plots.pages(plot_bundles or {})}.items():     # A33
+        add(path, title, text)
     return {'pages': dict(sorted(pages.items()))}
 
 

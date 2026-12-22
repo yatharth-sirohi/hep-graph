@@ -61,7 +61,11 @@ DIR_TO_TYPE: dict[str, str] = {v: k for k, v in ENTITY_DIRS.items()}
 ENTITY_TYPES: tuple[str, ...] = tuple(ENTITY_DIRS)
 # Directories that hold non-entity files (keyed by collaboration / workstream).
 # `glossary/` holds lists of plain-language term definitions (see GLOSSARY_*).
-AUXILIARY_DIRS: tuple[str, ...] = ('memberships', 'coverage', 'glossary', 'limits')
+# `models/` (A32: detector layer models) and `plots/` + `measurements/` (A33: physics
+# plots and the points each paper contributes) are built into lazy bundles of their
+# own; none of them is an entity and nothing in them enters atlas.json.
+AUXILIARY_DIRS: tuple[str, ...] = ('memberships', 'coverage', 'glossary', 'limits',
+                                   'models', 'plots', 'measurements')
 
 # The glossary the panels' popovers read (docs/HEP_ATLAS_BUNDLES.md `glossary.json`).
 # Each term is a sourced definition: a short plain-language `definition`, the
@@ -360,6 +364,72 @@ LIMIT_PLOTS: dict[str, dict[str, str]] = {
 LIMIT_KINDS: tuple[str, ...] = ('limit_curve', 'limit_marker')
 # A thinned curve says so; above this many points a curve must be thinned (A29).
 LIMIT_MAX_POINTS = 300
+
+# A32: detector layer models (`data/atlas/models/<detector-slug>.json`,
+# hepgraph/atlas/models.py).  A template is a researcher's checklist and a default
+# camera, not a separate drawing path.
+MODEL_TEMPLATES: tuple[str, ...] = (
+    'collider-barrel', 'forward-spectrometer', 'water-tank', 'scintillator-sphere', 'lar-box',
+    'xenon-cylinder', 'plane-stack', 'string-array', 'surface-array', 'long-spectrometer',
+)
+MODEL_LEVELS: tuple[str, ...] = ('layered', 'shell')
+# In legend order.  The words and colours are model3d/palette.js's.
+MODEL_ROLES: tuple[str, ...] = (
+    'beam_pipe', 'tracker', 'em_calorimeter', 'hadron_calorimeter', 'magnet', 'muon_system',
+    'target_volume', 'photodetectors', 'veto', 'shielding', 'cryostat', 'support', 'cavern',
+)
+_MODEL_ROUND: tuple[str, ...] = ('r_in', 'd_in', 'r_out', 'd_out', 'thickness', 'length', 'z_from', 'z_to', 'depth')
+# shape -> the keys its `dims` may hold.  (`form`, `on`, `at`, `axis`, `repeat` and
+# `faces` are fields of the layer, not dimensions.)
+MODEL_SHAPES: dict[str, tuple[str, ...]] = {
+    'tube': _MODEL_ROUND,
+    'disk': _MODEL_ROUND,
+    'box': ('width', 'height', 'length', 'z_from', 'z_to', 'depth', 'wall'),
+    'sphere': ('r_in', 'd_in', 'r_out', 'd_out', 'thickness'),
+    'vessel': _MODEL_ROUND + ('wall',),
+    'cone': ('r_from', 'r_to', 'z_from', 'z_to', 'wall'),
+    'plane_stack': ('width', 'height', 'count', 'pitch', 'length', 'z_from'),
+    'toroid': ('count', 'd_in', 'd_out', 'length'),
+    'dipole': ('width', 'height', 'length', 'gap', 'z_from'),
+    'string_array': ('strings', 'depth_top', 'depth_bottom', 'spacing', 'units_per_string'),
+    'surface_array': ('units', 'spacing', 'unit_d', 'unit_height', 'area'),
+    'surface_units': ('count', 'unit_d'),
+}
+# Every dimension is a length, except these (and a `from_spec` must name a spec of
+# the same dimension).
+MODEL_COUNT_DIMS: tuple[str, ...] = ('count', 'strings', 'units', 'units_per_string')
+MODEL_AREA_DIMS: tuple[str, ...] = ('area',)
+MODEL_FIELD_KINDS: tuple[str, ...] = ('solenoid', 'dipole', 'toroid', 'other')
+MODEL_WHAT_MAX_WORDS = 35
+MODEL_CONFIGURATION_MAX_WORDS = 40
+MODEL_GHOST_REASON_MAX_WORDS = 25
+MODEL_NAME_MAX_CHARS = 40
+
+# A33: physics plots (`data/atlas/plots/<plot>.json`) and measurement files
+# (`data/atlas/measurements/<slug>.json`), hepgraph/atlas/plots.py.
+PLOT_STATUSES: tuple[str, ...] = ('draft', 'published')   # the build writes only published plots
+PLOT_KINDS_HISTORY: tuple[str, ...] = ('value', 'interval', 'limit')
+PLOT_KINDS_PLANE: tuple[str, ...] = ('curve', 'bound', 'best_fit', 'line')
+PLOT_ROLES: tuple[str, ...] = ('data', 'average', 'prediction')
+PLOT_TABLE_KINDS: tuple[str, ...] = ('hepdata', 'arxiv_ancillary', 'paper_table', 'collaboration_file')
+PLOT_UNCERTAINTY_TYPES: tuple[str, ...] = ('total', 'stat', 'syst', 'theory', 'other')
+PLOT_CONVERSIONS: tuple[str, ...] = (
+    'scale', 'sin2-from-tan2', 'sin2-from-sin2-2theta-low', 'sin2-from-degrees', 'ksvz-multiple',
+    'mass-from-frequency',
+)
+# A new unit is one entry here and one in the plot view's UNIT_TEXT.
+PLOT_UNITS: tuple[str, ...] = (
+    '', '10^-3 eV^2', '10^-5 eV^2', 'yr', 'eV', 'MeV', 'GeV', 'GeV^-1', 'eV^2', 'cm^2', 'GeV/c^2',
+    '10^-11', 'ppm', '10^-10', '10^-9',
+)
+PLOT_LEDE_MAX_WORDS = 35
+PLOT_READ_MAX_WORDS = 60
+PLOT_MIN_POINTS = 5            # drawn points on a published panel
+PLOT_MAX_STYLES = 6            # series styles 0..5
+PLOT_MAX_CURVE_POINTS = LIMIT_MAX_POINTS
+# Raw size caps of `plots/<plot>.json` and `plots/index.json`; the build fails over them.
+PLOT_BUNDLE_MAX_BYTES = 120_000
+PLOT_INDEX_MAX_BYTES = 40_000
 
 DOC_TYPES: tuple[str, ...] = (
     'conceptual_design_report', 'technical_design_report', 'technical_proposal',
@@ -799,6 +869,13 @@ SPEC_KEY_DIMENSIONS: dict[str, tuple[str, ...]] = {
     'cryostat_length': ('length',),
     'main_spectrometer_length': ('length',),
     'main_spectrometer_diameter': ('length',),
+    # A33: outer sizes the layer models and Compare share (`note` names the volume)
+    'active_length': ('length',),
+    'active_width': ('length',),
+    'active_height': ('length',),
+    'tpc_diameter': ('length',),
+    'tpc_height': ('length',),
+    'station_spacing': ('length',),
     # xenon / argon tpc
     'threshold': ('energy',),
     'shielding': (),
