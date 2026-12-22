@@ -1,0 +1,1249 @@
+{
+  "configuration": {
+    "locator": "arXiv:2103.04755, figure 1 caption (PDF page 8)",
+    "quote": "The overall length of the setup is about 70 m.",
+    "sources": [
+      "src:geo-kit-katrin-design-paper"
+    ],
+    "text": "The beam line as built, described in the 2021 design and commissioning paper; air coil positions from the 2013 coil design paper."
+  },
+  "detector_id": "detector:katrin",
+  "field": [
+    {
+      "id": "source-field",
+      "kind": "solenoid",
+      "peak": true,
+      "region": "source-tube",
+      "value": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "magnetic_field",
+        "display": "3.6 T",
+        "locator": "arXiv:2103.04755, section 3.1 (PDF page 14)",
+        "note": "The design maximum. Table 1 of the same paper gives 2.52 T as the standard setting.",
+        "quote": "Superconducting solenoids generate a homogeneous magnetic field of up to 3.6 T",
+        "sources": [
+          "src:geo-kit-katrin-design-paper"
+        ],
+        "unit": "T",
+        "value": 3.6,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "id": "analysing-plane-field",
+      "kind": "other",
+      "peak": false,
+      "region": "main-spectrometer",
+      "value": {
+        "approx": true,
+        "confidence": "verified",
+        "dimension": "magnetic_field",
+        "display": "about 0.5 mT",
+        "locator": "arXiv:2103.04755, section 5.1 (PDF page 51)",
+        "note": "The smallest field, in the middle of the main spectrometer.",
+        "quote": "the magnetic field reaches a small value in the 0.5 mT range",
+        "sources": [
+          "src:geo-kit-katrin-design-paper"
+        ],
+        "unit": "mT",
+        "value": 0.5,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
+  "frame": {
+    "origin": "The centre of the main spectrometer; the source is towards negative z"
+  },
+  "layers": [
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "−38.87 m",
+          "locator": "arXiv:1304.6569, Table 1, WGTS coil system (PDF page 6)",
+          "note": "Centre of the source magnet system around the tube, measured from the centre of the main spectrometer.",
+          "quote": "zc (m) -38.87 -27.25 -20.58 -16.46 -12.10 12.18 13.78",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": -38.87,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "90 mm",
+          "locator": "arXiv:2103.04755, section 3.1 (PDF page 14)",
+          "note": "",
+          "quote": "The WGTS tube in the KATRIN experiment is 10 m long and has a diameter of 90 mm.",
+          "sources": [
+            "src:geo-kit-katrin-design-paper"
+          ],
+          "unit": "mm",
+          "value": 90,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "10 m",
+          "locator": "arXiv:2103.04755, section 3.1 (PDF page 14)",
+          "note": "",
+          "quote": "The WGTS tube in the KATRIN experiment is 10 m long and has a diameter of 90 mm.",
+          "sources": [
+            "src:geo-kit-katrin-design-paper"
+          ],
+          "unit": "m",
+          "value": 10,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "source-tube",
+      "name": "Tritium source tube",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "Cold tritium gas in this narrow tube decays. The energies of the released electrons carry the clue to the neutrino mass."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "d_in": {
+          "from_spec": "main_spectrometer_diameter"
+        },
+        "length": {
+          "from_spec": "main_spectrometer_length"
+        }
+      },
+      "form": "cylinder",
+      "id": "main-spectrometer",
+      "name": "Main spectrometer vessel",
+      "role": "cryostat",
+      "shape": "vessel",
+      "what": "A huge vacuum tank with a retarding voltage. Only electrons with enough energy get through to be counted."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "−6.79 m",
+          "locator": "arXiv:1304.6569, Table 2, coil 1 (PDF page 13)",
+          "note": "Measured along the beam line from the centre of the main spectrometer; negative is towards the source.",
+          "quote": "zc (m) Nturns -6.79 14 -4.94 14 -4.04 8 -3.14 8 -2.24 8 -1.34 8 -0.44 8 0.46 8 1.35 8 2.26 8 3.16 8 4.06 14 4.95 14 6.6 and 6.9 14 + 14",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": -6.79,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "19 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 19,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.3 m",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": 6.3,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "air-coil-1",
+      "name": "Air coil 1 of 14",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A ring of wire around the main spectrometer that fine-tunes the weak magnetic field inside it."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "−4.94 m",
+          "locator": "arXiv:1304.6569, Table 2, coil 2 (PDF page 13)",
+          "note": "Measured along the beam line from the centre of the main spectrometer; negative is towards the source.",
+          "quote": "zc (m) Nturns -6.79 14 -4.94 14 -4.04 8 -3.14 8 -2.24 8 -1.34 8 -0.44 8 0.46 8 1.35 8 2.26 8 3.16 8 4.06 14 4.95 14 6.6 and 6.9 14 + 14",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": -4.94,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "19 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 19,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.3 m",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": 6.3,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "air-coil-2",
+      "name": "Air coil 2 of 14",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A ring of wire around the main spectrometer that fine-tunes the weak magnetic field inside it."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "−4.04 m",
+          "locator": "arXiv:1304.6569, Table 2, coil 3 (PDF page 13)",
+          "note": "Measured along the beam line from the centre of the main spectrometer; negative is towards the source.",
+          "quote": "zc (m) Nturns -6.79 14 -4.94 14 -4.04 8 -3.14 8 -2.24 8 -1.34 8 -0.44 8 0.46 8 1.35 8 2.26 8 3.16 8 4.06 14 4.95 14 6.6 and 6.9 14 + 14",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": -4.04,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "19 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 19,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.3 m",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": 6.3,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "air-coil-3",
+      "name": "Air coil 3 of 14",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A ring of wire around the main spectrometer that fine-tunes the weak magnetic field inside it."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "−3.14 m",
+          "locator": "arXiv:1304.6569, Table 2, coil 4 (PDF page 13)",
+          "note": "Measured along the beam line from the centre of the main spectrometer; negative is towards the source.",
+          "quote": "zc (m) Nturns -6.79 14 -4.94 14 -4.04 8 -3.14 8 -2.24 8 -1.34 8 -0.44 8 0.46 8 1.35 8 2.26 8 3.16 8 4.06 14 4.95 14 6.6 and 6.9 14 + 14",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": -3.14,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "19 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 19,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.3 m",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": 6.3,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "air-coil-4",
+      "name": "Air coil 4 of 14",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A ring of wire around the main spectrometer that fine-tunes the weak magnetic field inside it."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "−2.24 m",
+          "locator": "arXiv:1304.6569, Table 2, coil 5 (PDF page 13)",
+          "note": "Measured along the beam line from the centre of the main spectrometer; negative is towards the source.",
+          "quote": "zc (m) Nturns -6.79 14 -4.94 14 -4.04 8 -3.14 8 -2.24 8 -1.34 8 -0.44 8 0.46 8 1.35 8 2.26 8 3.16 8 4.06 14 4.95 14 6.6 and 6.9 14 + 14",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": -2.24,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "19 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 19,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.3 m",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": 6.3,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "air-coil-5",
+      "name": "Air coil 5 of 14",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A ring of wire around the main spectrometer that fine-tunes the weak magnetic field inside it."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "−1.34 m",
+          "locator": "arXiv:1304.6569, Table 2, coil 6 (PDF page 13)",
+          "note": "Measured along the beam line from the centre of the main spectrometer; negative is towards the source.",
+          "quote": "zc (m) Nturns -6.79 14 -4.94 14 -4.04 8 -3.14 8 -2.24 8 -1.34 8 -0.44 8 0.46 8 1.35 8 2.26 8 3.16 8 4.06 14 4.95 14 6.6 and 6.9 14 + 14",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": -1.34,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "19 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 19,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.3 m",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": 6.3,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "air-coil-6",
+      "name": "Air coil 6 of 14",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A ring of wire around the main spectrometer that fine-tunes the weak magnetic field inside it."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "−0.44 m",
+          "locator": "arXiv:1304.6569, Table 2, coil 7 (PDF page 13)",
+          "note": "Measured along the beam line from the centre of the main spectrometer; negative is towards the source.",
+          "quote": "zc (m) Nturns -6.79 14 -4.94 14 -4.04 8 -3.14 8 -2.24 8 -1.34 8 -0.44 8 0.46 8 1.35 8 2.26 8 3.16 8 4.06 14 4.95 14 6.6 and 6.9 14 + 14",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": -0.44,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "19 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 19,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.3 m",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": 6.3,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "air-coil-7",
+      "name": "Air coil 7 of 14",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A ring of wire around the main spectrometer that fine-tunes the weak magnetic field inside it."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "0.46 m",
+          "locator": "arXiv:1304.6569, Table 2, coil 8 (PDF page 13)",
+          "note": "Measured along the beam line from the centre of the main spectrometer; negative is towards the source.",
+          "quote": "zc (m) Nturns -6.79 14 -4.94 14 -4.04 8 -3.14 8 -2.24 8 -1.34 8 -0.44 8 0.46 8 1.35 8 2.26 8 3.16 8 4.06 14 4.95 14 6.6 and 6.9 14 + 14",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": 0.46,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "19 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 19,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.3 m",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": 6.3,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "air-coil-8",
+      "name": "Air coil 8 of 14",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A ring of wire around the main spectrometer that fine-tunes the weak magnetic field inside it."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.35 m",
+          "locator": "arXiv:1304.6569, Table 2, coil 9 (PDF page 13)",
+          "note": "Measured along the beam line from the centre of the main spectrometer; negative is towards the source.",
+          "quote": "zc (m) Nturns -6.79 14 -4.94 14 -4.04 8 -3.14 8 -2.24 8 -1.34 8 -0.44 8 0.46 8 1.35 8 2.26 8 3.16 8 4.06 14 4.95 14 6.6 and 6.9 14 + 14",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": 1.35,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "19 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 19,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.3 m",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": 6.3,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "air-coil-9",
+      "name": "Air coil 9 of 14",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A ring of wire around the main spectrometer that fine-tunes the weak magnetic field inside it."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.26 m",
+          "locator": "arXiv:1304.6569, Table 2, coil 10 (PDF page 13)",
+          "note": "Measured along the beam line from the centre of the main spectrometer; negative is towards the source.",
+          "quote": "zc (m) Nturns -6.79 14 -4.94 14 -4.04 8 -3.14 8 -2.24 8 -1.34 8 -0.44 8 0.46 8 1.35 8 2.26 8 3.16 8 4.06 14 4.95 14 6.6 and 6.9 14 + 14",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": 2.26,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "19 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 19,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.3 m",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": 6.3,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "air-coil-10",
+      "name": "Air coil 10 of 14",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A ring of wire around the main spectrometer that fine-tunes the weak magnetic field inside it."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.16 m",
+          "locator": "arXiv:1304.6569, Table 2, coil 11 (PDF page 13)",
+          "note": "Measured along the beam line from the centre of the main spectrometer; negative is towards the source.",
+          "quote": "zc (m) Nturns -6.79 14 -4.94 14 -4.04 8 -3.14 8 -2.24 8 -1.34 8 -0.44 8 0.46 8 1.35 8 2.26 8 3.16 8 4.06 14 4.95 14 6.6 and 6.9 14 + 14",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": 3.16,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "19 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 19,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.3 m",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": 6.3,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "air-coil-11",
+      "name": "Air coil 11 of 14",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A ring of wire around the main spectrometer that fine-tunes the weak magnetic field inside it."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.06 m",
+          "locator": "arXiv:1304.6569, Table 2, coil 12 (PDF page 13)",
+          "note": "Measured along the beam line from the centre of the main spectrometer; negative is towards the source.",
+          "quote": "zc (m) Nturns -6.79 14 -4.94 14 -4.04 8 -3.14 8 -2.24 8 -1.34 8 -0.44 8 0.46 8 1.35 8 2.26 8 3.16 8 4.06 14 4.95 14 6.6 and 6.9 14 + 14",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": 4.06,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "19 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 19,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.3 m",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": 6.3,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "air-coil-12",
+      "name": "Air coil 12 of 14",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A ring of wire around the main spectrometer that fine-tunes the weak magnetic field inside it."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.95 m",
+          "locator": "arXiv:1304.6569, Table 2, coil 13 (PDF page 13)",
+          "note": "Measured along the beam line from the centre of the main spectrometer; negative is towards the source.",
+          "quote": "zc (m) Nturns -6.79 14 -4.94 14 -4.04 8 -3.14 8 -2.24 8 -1.34 8 -0.44 8 0.46 8 1.35 8 2.26 8 3.16 8 4.06 14 4.95 14 6.6 and 6.9 14 + 14",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": 4.95,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "19 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 19,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.3 m",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": 6.3,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "air-coil-13",
+      "name": "Air coil 13 of 14",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A ring of wire around the main spectrometer that fine-tunes the weak magnetic field inside it."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.6 m",
+          "locator": "arXiv:1304.6569, Table 2, coil 14 (PDF page 13)",
+          "note": "Measured along the beam line from the centre of the main spectrometer; negative is towards the source.",
+          "quote": "zc (m) Nturns -6.79 14 -4.94 14 -4.04 8 -3.14 8 -2.24 8 -1.34 8 -0.44 8 0.46 8 1.35 8 2.26 8 3.16 8 4.06 14 4.95 14 6.6 and 6.9 14 + 14",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": 6.6,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "19 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 19,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.3 m",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": 6.3,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "air-coil-14a",
+      "name": "Air coil 14 of 14, winding a",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A ring of wire around the main spectrometer that fine-tunes the weak magnetic field inside it."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.9 m",
+          "locator": "arXiv:1304.6569, Table 2, coil 14 (PDF page 13)",
+          "note": "Measured along the beam line from the centre of the main spectrometer; negative is towards the source.",
+          "quote": "zc (m) Nturns -6.79 14 -4.94 14 -4.04 8 -3.14 8 -2.24 8 -1.34 8 -0.44 8 0.46 8 1.35 8 2.26 8 3.16 8 4.06 14 4.95 14 6.6 and 6.9 14 + 14",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": 6.9,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "19 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 19,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.3 m",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": 6.3,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 cm",
+          "locator": "arXiv:1304.6569, Table 2 caption (PDF page 13)",
+          "note": "",
+          "quote": "All LFCS coils have 6.3 m inner radius, 2 cm radial thickness and 19 cm axial length.",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "cm",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "air-coil-14b",
+      "name": "Air coil 14 of 14, winding b",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A ring of wire around the main spectrometer that fine-tunes the weak magnetic field inside it."
+    }
+  ],
+  "level": "layered",
+  "not_drawn": [
+    {
+      "name": "Rear system and rear wall",
+      "reason": "No position along the beam line was found."
+    },
+    {
+      "name": "Differential and cryogenic pumping sections",
+      "reason": "The papers give the positions of their magnets but not the width or diameter of either section."
+    },
+    {
+      "name": "Pre-spectrometer",
+      "reason": "Its vessel size is published, but its position along the beam line was not found."
+    },
+    {
+      "name": "Superconducting beam-line magnets",
+      "reason": "Positions are published, sizes are not."
+    },
+    {
+      "name": "Focal plane detector, shield and veto",
+      "reason": "The detector sits inside its magnet, but no position along the beam line is given."
+    },
+    {
+      "name": "Monitor spectrometer",
+      "reason": "It stands on a parallel beam line whose position was not found."
+    },
+    {
+      "name": "Earth-field compensation coils",
+      "reason": "Loops of wire, not a solid part."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "katrin",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

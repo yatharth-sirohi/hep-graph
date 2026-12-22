@@ -1,0 +1,77 @@
+{
+  "configuration": {
+    "locator": "arXiv:2512.20294, section on the NOvA far detector (PDF page 3)",
+    "quote": "the 14 kt Far Detector (FD) is located on the surface, 810 km from the target, near Ash River, Minnesota",
+    "sources": [
+      "src:nova-arxiv-2025-monopole-search"
+    ],
+    "text": "The far detector as built at Ash River and running since 2014."
+  },
+  "detector_id": "detector:nova-far-detector",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the detector"
+  },
+  "layers": [
+    {
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "896 planes",
+          "locator": "arXiv:2512.20294, section on the NOvA far detector (PDF page 3)",
+          "note": "",
+          "quote": "It is a segmented tracking calorimeter, of dimensions 15.5 m × 15.5 m × 59.8 m, with 896 planes of 384 PVC cells",
+          "sources": [
+            "src:nova-arxiv-2025-monopole-search"
+          ],
+          "unit": "",
+          "value": 896,
+          "verified_at": "2026-12-22"
+        },
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "planes",
+      "name": "Tracking calorimeter planes",
+      "role": "target_volume",
+      "shape": "plane_stack",
+      "what": "Planes of long plastic tubes filled with liquid scintillator, alternately upright and flat. Particles leave flashes of light that show their paths."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Concrete and barite overburden",
+      "reason": "Its thickness is published but not its width or length, and the two NOvA papers found give different thicknesses."
+    },
+    {
+      "name": "PVC cells and scintillator",
+      "reason": "Each cell is too thin to draw separately at this scale."
+    },
+    {
+      "name": "Wavelength-shifting fibres",
+      "reason": "Too thin to draw; one loop runs inside each cell."
+    },
+    {
+      "name": "Avalanche photodiodes and electronics",
+      "reason": "No sizes or positions were found in the papers read."
+    },
+    {
+      "name": "Detector hall and granite berm",
+      "reason": "No dimensions were found in the papers read."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "nova-far-detector",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

@@ -116,6 +116,21 @@
       "value": 1660,
       "verified_at": "2026-10-25"
     },
+    "station_spacing": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "1500 m",
+      "locator": "arXiv:1502.01323, section 1 (PDF page 8)",
+      "note": "Main surface array. A smaller infill array has 750 m spacing.",
+      "quote": "a baseline array, comprising 1660 water Cherenkov stations placed in a triangular grid with nearest neighbors separated by 1500 m, and a smaller array (stations separated by 750 m).",
+      "sources": [
+        "src:geo-arrays-auger-nim-2015"
+      ],
+      "unit": "m",
+      "value": 1500,
+      "verified_at": "2026-12-22"
+    },
     "telescope_count": {
       "approx": false,
       "confidence": "verified",
