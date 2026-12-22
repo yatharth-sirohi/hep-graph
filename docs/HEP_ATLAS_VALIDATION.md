@@ -231,10 +231,16 @@ CMS were started and stopped by the user and were not completed.
   red team ran, so programmes outside the specification's lists are known to be
   missing (BESIII, KLOE, NA61/SHINE, PICO, DAMA/LIBRA, SuperNEMO, AMoRE, AMS-02
   and others); the coverage report's scope section is the place to look.
-- **Membership is three collaborations deep.** DUNE, ATLAS and CMS only; the
-  roster workstream for the other flagships was stopped before it produced
-  anything. Collaboration records elsewhere carry counts only where the
-  collaboration's own page states them.
+- **Rosters are snapshots, mostly from one paper each.** 347 of 348 collaborations
+  have a roster (December 2026; BL3 has no public list). Three are the earlier
+  DUNE, ATLAS and CMS rosters; five rest on a collaboration's own institution
+  list; the rest are the affiliations printed on one collaboration paper, read
+  from the paper's OpenAlex record or its arXiv copy (amendment A30). Such a row
+  says the institution was on that paper, not that it is a member now. A record
+  can lack a line, and about one roster in three names lines it left out, so a
+  roster can miss an institution; four say outright that they are partial (muEDM,
+  POLARBEAR, SoLID, Gargamelle). 29 running collaborations rest on a paper more
+  than three years old, which `scripts/atlas_freshness.py` lists.
 - **People are a deliberate sample.** Twelve, each resolved to an INSPIRE
   author record and attached only on its own evidence.
 - **Much geography is at campus precision and labelled so.** Amendment A23 lets
@@ -280,37 +286,37 @@ so `--check` can find the block again.
 
 ## 8. Final validation counts (addendum §41)
 
-Generated at 2026-09-22 by `scripts/atlas_validation_counts.py`. Every figure below is computed directly from the repository at the moment this ran; nothing here is typed by hand. Run with `--check` to confirm this block still matches the current data.
+Generated at 2026-12-22 by `scripts/atlas_validation_counts.py`. Every figure below is computed directly from the repository at the moment this ran; nothing here is typed by hand. Run with `--check` to confirm this block still matches the current data.
 
 ### 8.1 Entities
 
 | Type | Count |
 | --- | ---: |
-| Facilities | 48 |
-| Sites | 93 |
-| Accelerators | 31 |
-| Beamlines | 6 |
-| Experiments | 131 |
-| Detectors | 135 |
-| Collaborations | 122 |
-| Institutions | 529 |
+| Facilities | 101 |
+| Sites | 177 |
+| Accelerators | 65 |
+| Beamlines | 7 |
+| Experiments | 413 |
+| Detectors | 410 |
+| Collaborations | 348 |
+| Institutions | 1512 |
 | People | 12 |
-| Results | 109 |
-| Documents | 70 |
-| Topics | 42 |
-| Sources | 1606 |
-| Local maps | 39 |
-| Geometry features | 174 |
-| Membership rosters | 3 |
-| Coverage registry rows | 131 |
+| Results | 670 |
+| Documents | 87 |
+| Topics | 49 |
+| Sources | 4785 |
+| Local maps | 50 |
+| Geometry features | 368 |
+| Membership rosters | 347 |
+| Coverage registry rows | 413 |
 
-39 local map(s) drawing 174 feature(s): 122 georeferenced, 32 derived, 14 surveyed, 6 inferred direction. 64 cross-check(s) are re-measured by the validator on every run, 41 entit(y/ies) are admitted as unlocated, and 10 facilit(y/ies) have no local map at all.
+50 local map(s) drawing 368 feature(s): 219 georeferenced, 101 derived, 42 surveyed, 6 inferred direction. 153 cross-check(s) are re-measured by the validator on every run, 45 entit(y/ies) are admitted as unlocated, and 53 facilit(y/ies) have no local map at all.
 
-Of 1606 sources, 1499 (93%) carry a recorded link-check status (`link_check.last_checked` or `link_check.http_status` is not null); the rest have never been through `python -m hepgraph.atlas.linkcheck`.
+Of 4785 sources, 1704 (36%) carry a recorded link-check status (`link_check.last_checked` or `link_check.http_status` is not null); the rest have never been through `python -m hepgraph.atlas.linkcheck`.
 
-Results by the type their publication used: 32 observation, 22 measurement, 17 limit, 15 precision measurement, 15 evidence, 4 technology milestone, 2 anomaly, 1 first detection, 1 discovery.
+Results by the type their publication used: 207 limit, 164 measurement, 95 technology milestone, 84 observation, 51 precision measurement, 35 evidence, 17 anomaly, 11 first detection, 6 discovery.
 
-Link-check outcomes by HTTP status: 1481 × 200, 11 × 403, 6 × 406, 1 × no response.
+Link-check outcomes by HTTP status: 1488 × 200, 15 × no response, 13 × 403, 10 × 503, 6 × 406, 4 × 404.
 
 ### 8.2 Coverage registry, by tier and researched state
 
@@ -319,19 +325,19 @@ Link-check outcomes by HTTP status: 1481 × 200, 11 × 403, 6 × 406, 1 × no re
 | A | full | 21 |
 | A | partial | 2 |
 | B | full | 11 |
-| B | partial | 65 |
+| B | partial | 151 |
 | C | full | 2 |
-| C | partial | 15 |
+| C | partial | 123 |
 | D | full | 4 |
-| D | partial | 11 |
+| D | partial | 99 |
 
 ### 8.3 Validator findings (`python -m hepgraph.atlas.validate`)
 
 | Level | Count |
 | --- | ---: |
 | error | 0 |
-| warning | 1588 |
-| info | 4 |
+| warning | 1894 |
+| info | 17 |
 
 ### 8.4 Integration issues (`docs/atlas-worklog/INTEGRATION_ISSUES.md`)
 
@@ -374,12 +380,16 @@ Source: a local `pytest -q` log (outside the repository tree, path not recorded)
 
 | Outcome | Count |
 | --- | ---: |
-| passed | 679 |
+| passed | 903 |
 | skipped | 139 |
 
 ### 8.6 Browser test results
 
-No `*.json` result files found under `/private/tmp/claude-501/-Users-yatharthsirohi-Desktop-HEP-Graph/08c0f269-77b4-4133-8c45-16f53453c149/scratchpad/final_browser_generated.json`. Run `node tests/browser_atlas.cjs` (and again with `HEP_ATLAS_DATA=generated`) first.
+1 result file(s) found under `test-results/atlas`.
+
+| File | Status | Checks passed | Uncaught errors | Checked at |
+| --- | --- | ---: | ---: | --- |
+| test-results/atlas/report.json | passed | 1/1 | 0 | 2026-12-22T07:06:39.810Z |
 
 ### 8.7 Manual / human-verified fields
 
