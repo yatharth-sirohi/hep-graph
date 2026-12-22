@@ -3,11 +3,13 @@
 // fetch), so panels.js and the search can use it without loading the view itself, and
 // the unit check can read it under Node.
 //
-//   #/view/limits/<plot-slug>        e.g. #/view/limits/wimp-si
+//   /atlas/view/limits/<plot-slug>   e.g. /atlas/view/limits/wimp-si
 //
 // The curves themselves are data (data/atlas/limits/*.json, A29), served lazily as
 // limits/<plot>.json. This file only knows which records have something to show on
 // which plot; tests/test_atlas_limits.py checks the table below against the data.
+
+import { routeHref } from '../address.js';
 
 export const VIEW_NAME = 'limits';
 // The owner names features; this is the working title, and the only place it is written
@@ -24,9 +26,14 @@ export const PLOTS = {
     results: [
       'result:lz-first-wimp-search-2022',
       'result:lz-ws2024-wimp-search-2024',
+      'result:lz-b8-cevns-evidence-2025',
       'result:xenonnt-first-nr-search-2023',
+      'result:xenonnt-wimp-search-sr0-sr1-2025',
+      'result:xenonnt-s2-only-light-dark-matter-2026',
+      'result:pandax-4t-wimp-search-run0-run1-2024',
+      'result:pandax-4t-light-dark-matter-search-2025',
     ],
-    hint: 'Published 90% CL limits of LZ, and the minimum of XENONnT and PandaX-4T · log–log, each curve cited',
+    hint: 'Published 90% CL limits of LZ, XENONnT and PandaX-4T · log–log, each one cited',
     aliases: [
       'WIMP exclusion plot', 'WIMP-nucleon cross section limits', 'spin-independent WIMP limits',
       'dark matter limits', 'dark matter exclusion plot', 'direct detection limits',
@@ -36,8 +43,8 @@ export const PLOTS = {
   },
 };
 
-export function viewHash(arg) {
-  return `#/view/${VIEW_NAME}/${arg}`;
+export function viewHref(arg) {
+  return routeHref({ type: 'view', slug: `${VIEW_NAME}/${arg}` });
 }
 
 /** The plot a route argument names, or null. */

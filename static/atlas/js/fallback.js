@@ -4,6 +4,8 @@
 
 import { titleCase, kindLabel, fmtDate } from './model.js';
 import * as filtersModule from './filters.js';
+import { isPlainClick, routeHref } from './address.js';
+import { readableName } from './tex.js';
 
 function h(tag, attrs = {}, children = []) {
   const el = document.createElement(tag);
@@ -19,8 +21,9 @@ function h(tag, attrs = {}, children = []) {
 }
 
 function linkCell(route, text, navigate) {
-  const a = h('a', { href: `#/${route.type}/${route.slug}` }, text);
+  const a = h('a', { href: routeHref(route) }, text);
   a.addEventListener('click', (event) => {
+    if (!isPlainClick(event)) return;
     event.preventDefault();
     navigate({ entity: route });
   });
@@ -185,7 +188,7 @@ export function render(container, {
     .sort((a, b) => (b.month || 0) - (a.month || 0))
     .map((r) => {
       const tr = h('tr', {});
-      tr.appendChild(linkCell({ type: 'result', slug: r.id.split(':')[1] }, (r.name || r.title), navigate));
+      tr.appendChild(linkCell({ type: 'result', slug: r.id.split(':')[1] }, readableName(r), navigate));
       tr.append(h('td', {}, fmtDate(r.date) || ''), h('td', {}, titleCase(r.result_type)), h('td', {}, r.significance || ''));
       return tr;
     });

@@ -381,6 +381,8 @@ SOURCE_TYPES: tuple[str, ...] = (
     # (A17 needs rank <= VERIFIED_MAX_RANK = 10).  That is the whole point of
     # the rank: OSM is excellent geodata and is nobody's official record.
     'openstreetmap',
+    # A30: a paper's record in OpenAlex (CC0), cited for the affiliations printed on the paper.
+    'openalex_record',
 )
 LEGACY_SOURCE_TYPES: dict[str, str] = {'inspire_record': 'inspire_literature_record'}
 # A18 derived rank mapping.  Never authored; the build and the validator
@@ -402,6 +404,7 @@ SOURCE_RANKS: dict[str, int] = {
     'journal_article': 10,
     'arxiv': 10,
     'inspire_literature_record': 10,
+    'openalex_record': 10,   # A30
     'openstreetmap': 11,     # A25
     'wikipedia': 12,
     'wikidata': 12,
@@ -418,9 +421,9 @@ EVIDENCE_SOURCE_TYPES: dict[str, frozenset[str]] = {
     'official_roster': frozenset({'official_experiment_site', 'official_facility_site', 'experiment_registry'}),
     'official_institution_list': frozenset({'official_experiment_site', 'official_facility_site', 'experiment_registry'}),
     'publication_affiliation_current': frozenset({
-        'journal_article', 'arxiv', 'inspire_literature_record', 'detector_paper', 'design_report'}),
+        'journal_article', 'arxiv', 'inspire_literature_record', 'openalex_record', 'detector_paper', 'design_report'}),
     'publication_affiliation_historical': frozenset({
-        'journal_article', 'arxiv', 'inspire_literature_record', 'detector_paper', 'design_report'}),
+        'journal_article', 'arxiv', 'inspire_literature_record', 'openalex_record', 'detector_paper', 'design_report'}),
     'institutional_page': frozenset({'institution_page'}),
 }
 

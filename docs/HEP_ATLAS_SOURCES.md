@@ -46,6 +46,7 @@ sources of comparable topic fit, not which source is "better" in general.
 | 10 | `journal_article` | a refereed publication |
 | 10 | `arxiv` | a preprint |
 | 10 | `inspire_literature_record` | an INSPIRE `/literature/<recid>` record |
+| 10 | `openalex_record` | a paper's record in OpenAlex (CC0), for the affiliations printed on the paper |
 | 12 | `wikipedia` | Wikipedia |
 | 12 | `wikidata` | Wikidata |
 | 12 | `secondary` | anything else: news articles, blog posts, conference talks, theses used only as pointers |
@@ -352,6 +353,22 @@ cited, e.g. for `identity_evidence.method:
 "inspire_profile_affiliation_match"`.
 **Reliability caveats.** Same rate-limit note as `inspire_experiment_record`.
 **Link checker.** Stable recids.
+
+### `openalex_record` (rank 10)
+
+**What it is.** OpenAlex's record of one paper, which holds each author's
+affiliation as printed on it. OpenAlex data are CC0.
+**URL pattern.** `https://api.openalex.org/works/doi:<doi>?select=…`; the paper
+itself is `reference.doi`.
+**Cite it for.** `publication_affiliation_*` membership rows, and nothing else:
+never a result, a date or a number. The quote is the `raw_affiliation_string`.
+**Reliability caveats.** The strings come from the publisher and are complete
+for most journal papers since the 1990s; some old or very large papers carry
+only a few authors, so compare the number of authors with an affiliation with
+the number of authors before using one. Its matching of a string to an institution is a
+guess: `scripts/atlas_import.py openalex` accepts it only when the words of the
+line name the same institution.
+**Link checker.** Stable; no key needed for single records.
 
 ### `wikipedia` (rank 12)
 

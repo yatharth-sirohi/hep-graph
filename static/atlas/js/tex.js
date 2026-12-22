@@ -245,6 +245,12 @@ export function readableText(text) {
   return readableRuns(text).map((run) => (run.pos === 'sup' ? `^(${run.text})` : run.pos === 'sub' ? `_(${run.text})` : run.text)).join('');
 }
 
+/** A record's name for a list or a link: notation is typeset, never shown as its TeX source. */
+export function readableName(record) {
+  const raw = record.name || record.title || record.id || '';
+  return hasTex(raw) ? readableText(raw) : raw;
+}
+
 /** The readable form of `text` as DOM nodes (text, with <sup> / <sub> where Unicode has no form). */
 export function readableNodes(text) {
   return readableRuns(text).map((run) => {

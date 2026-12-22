@@ -3,7 +3,7 @@
 // today, and the detector line-up; the energy-frontier chart, the underground chart
 // and "follow the proton" next). A view is ONE module plus ONE line in VIEWS below.
 //
-// ROUTE      #/view/<name>/<arg>       (state.js: TYPE_PREFIX.view)
+// ROUTE      /atlas/view/<name>/<arg>       (state.js: address.js ROUTE_TYPES)
 //            It is an ordinary route: Back/Forward, a pasted link, the `?y=` year and
 //            the search box all reach it through the code every other route uses. The
 //            `<arg>` is the view's own business (the beam section: `lbnf` or `numi~1`).
@@ -93,14 +93,14 @@ export const VIEWS = {
     load: () => import('./energy-frontier.js'),
     searchEntries: frontier.frontierSearchEntries,
   },
-  // `#/view/person/<inspire-author-id>`: where the Atlas places one HEP Graph researcher.
+  // `/atlas/view/person/<inspire-author-id>`: where the Atlas places one HEP Graph researcher.
   // No search entries: people are never in the search box (ontology A14); the route is
   // reached from HEP Graph's person panel and from the collaboration and experiment panels.
   [PERSON_VIEW]: {
     title: PERSON_VIEW_TITLE,
     load: () => import('./person.js'),
   },
-  // Two to four experiments side by side: #/view/compare/dune,juno (compare-route.js).
+  // Two to four experiments side by side: /atlas/view/compare/dune,juno (compare-route.js).
   [COMPARE_NAME]: {
     title: COMPARE_TITLE,
     load: () => import('./compare.js'),
@@ -119,7 +119,7 @@ export const VIEWS = {
     parent: limitsParent,
     searchEntries: limitsSearchEntries,
   },
-  // The detector line-up: no argument (`#/view/detector-scale`). It uses only the sourced
+  // The detector line-up: no argument (`/atlas/view/detector-scale`). It uses only the sourced
   // dimensions in the detector records; "Compare with…" on a local map is the other half
   // of the scale comparisons and lives in js/localmap-compare.js.
   [SCALE_VIEW_NAME]: {

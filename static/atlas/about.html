@@ -8,6 +8,14 @@
       content="How HEP Atlas researches, sources and covers particle- and astro-physics facilities: coverage tiers, evidence and confidence, timeline semantics, and what the data does and does not claim."
     />
     <title>About · HEP Atlas</title>
+    <link rel="canonical" href="https://hep-graph.vercel.app/atlas/about.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HEP Atlas" />
+    <meta property="og:title" content="About HEP Atlas" />
+    <meta property="og:description" content="How the Atlas is researched and sourced, what it covers, and what it does not claim." />
+    <meta property="og:url" content="https://hep-graph.vercel.app/atlas/about.html" />
+    <meta property="og:image" content="https://hep-graph.vercel.app/atlas/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/atlas/atlas.css" />
     <link rel="stylesheet" href="/atlas/classroom.css" />
@@ -217,20 +225,33 @@
         <section id="rosters" aria-labelledby="rosters-h">
           <h2 id="rosters-h">Collaboration rosters</h2>
           <p>
-            Institution membership is deliberately partial. Only a handful of collaborations
-            currently have a full, dated, geographic roster of member institutions built into
-            the atlas — the rest carry only whatever summary numbers (institution count,
-            country count, member count) the collaboration's own page states, if it states
-            them at all. The <a href="#coverage">Coverage</a> section below reads the live
-            count of which collaborations have a built roster and which experiments still lack
-            one.
+            Few collaborations publish a list of their member institutions, and fewer a dated
+            one. Most rosters here are therefore a snapshot: the affiliations printed on one
+            of the collaboration's papers, with the date of that paper. An institution on it
+            was on that paper; it may have joined later than others or left since, and an
+            institution that is missing may simply not have signed that paper. Numbers a
+            collaboration states about itself (institutions, countries, members) are shown
+            apart, with their own source.
+          </p>
+          <p>
+            For most papers the affiliations are read from the paper's record in
+            <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a>, and
+            institutions are placed with the
+            <a href="https://ror.org" target="_blank" rel="noopener">Research Organization Registry</a>;
+            both are public-domain data. A printed line that names no institution, or one that
+            could not be identified, is not guessed at: the roster says what was left out. Such
+            a record sometimes lacks a line or cuts it short; where the paper's arXiv copy prints
+            the institution, the row is taken from there and says so. A roster can still miss an
+            institution, above all for older papers. The
+            <a href="#coverage">Coverage</a> section below counts the experiments whose
+            collaboration still has no roster.
           </p>
           <p>Where a roster exists, each row's evidence class controls both what "member" means and its exact wording in the interface:</p>
           <ul>
             <li><strong>On the collaboration's own member list</strong> — the collaboration's own roster page states it.</li>
             <li><strong>On the official institution list</strong> — the official institution list states it, as of a given date.</li>
             <li><strong>INSPIRE author profile lists this collaboration</strong> — an individual's own INSPIRE record names the affiliation.</li>
-            <li><strong>Listed with this affiliation on a paper (year); current membership not confirmed</strong> — seen on a recent publication, not independently reconfirmed.</li>
+            <li><strong>Listed with this affiliation on a paper (year); current membership not confirmed</strong> — on a paper no more than three years older than the roster's date, not independently reconfirmed.</li>
             <li><strong>Listed on a paper in (year); may no longer be a member</strong> — the same, but old enough that membership may have lapsed.</li>
             <li><strong>The institution's own page states participation</strong> — the institution, not the collaboration, is the source.</li>
             <li><strong>Self-reported</strong> — a personal page or CV.</li>
@@ -322,7 +343,7 @@
               course page or in a learning-management system, open it, add <code>embed=1</code> to
               its address and use that address as the source of an
               <code>&lt;iframe&gt;</code>, for example
-              <code>&lt;iframe src="https://&hellip;/atlas?embed=1#/experiment/t2k" width="100%" height="640" title="T2K on the HEP Atlas"&gt;&lt;/iframe&gt;</code>.
+              <code>&lt;iframe src="https://&hellip;/atlas/experiment/t2k?embed=1" width="100%" height="640" title="T2K on the HEP Atlas"&gt;&lt;/iframe&gt;</code>.
               The footer is where this page says that coverage is partial: an embedded view
               leaves it out, so a page that embeds the atlas should say so itself or link to the
               <a href="#coverage">coverage report</a>.

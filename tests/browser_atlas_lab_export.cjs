@@ -50,7 +50,7 @@ const out=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/atl
    assert.deepEqual([meta.width,meta.height],[1920,1080],'existing geometry slide stays unchanged');
    await page.locator('#export-figure').selectOption('oscillation');meta=await ready(2.5);
    assert.match(meta.filename,/oscillation-lab-lbnf/);
-   assert.match(meta.footerLines.join('\n'),/#\/view\/beam-section\/lbnf/);
+   assert.match(meta.footerLines.join('\n'),/\/atlas\/view\/beam-section\/lbnf/);
    assert.match(meta.footerLines.join('\n'),/1285 km/);
    assert.match(meta.footerLines.join('\n'),/2007.06722v4#page=12/);
    await page.locator('.export-image-notes > summary').focus();await page.keyboard.press('Enter');

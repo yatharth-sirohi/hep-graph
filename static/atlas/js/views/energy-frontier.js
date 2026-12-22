@@ -2,7 +2,7 @@ import { createCollisionLab } from './collision-lab.js';
 // energy-frontier.js — "The energy frontier": a Livingston-style chart of the accelerators in the
 // Atlas, their energy (logarithmic) against the year each energy began to apply.
 //
-//   #/view/energy-frontier
+//   /atlas/view/energy-frontier
 //
 // A machine is a track: one point for every era the record gives an energy for, at the start year
 // of that era, joined by a thin line in the machine's colour; the first point is its first operation.
@@ -20,6 +20,7 @@ import {
   AS_RECORDED_TODAY, ENERGY_SCALE_EV, FAMILIES, WORKING_TITLE, energyText, frontierData, startedBy,
 } from './frontier-rows.js';
 import { quantityText } from '../model.js';
+import { routeHref, routePath } from '../address.js';
 
 /** A tick of the energy axis in the units a physicist reads: 10 keV, 10 MeV, 1 GeV, 100 GeV, 10 TeV. */
 function energyTick(gev) {
@@ -46,7 +47,7 @@ export function mount(ctx) {
 
   let timelineState = ctx.timelineState;
   const link = (route, text) => {
-    const a = h('a', { class: 'entity-link', href: `#/${route.type}/${route.slug}` }, text);
+    const a = h('a', { class: 'entity-link', href: routeHref(route) }, text);
     a.addEventListener('click', (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -105,7 +106,7 @@ export function mount(ctx) {
       hollow: !machine.collider,
       ring: today,
       priority: machine.collider ? 3 : 1, // colliders are labelled first, and a phone labels no other machine that needs a leader line
-      href: `#/accelerator/${machine.slug}`,
+      href: routeHref({ type: 'accelerator', slug: machine.slug }),
       aria: `${machine.name}: ${shown}, ${quantityName(machine)}, ${today ? `from its first operation, ${yearText(point)}. ${AS_RECORDED_TODAY}` : `${point.label}, from ${yearText(point)}`}. `
         + `${startsHere && machine.other ? `The record also gives ${quantityText(machine.other.quantity)}. ` : ''}Opens the accelerator record.`,
       tip: [
@@ -166,7 +167,7 @@ export function mount(ctx) {
   host.setExporter(choice => {
     if(choice==='collision')return collision.exportFigure();
     const made=chart.exportFigures();
-    if(made&&questionEntry){const url=new URL(location.href);url.hash='#/view/energy-frontier';made.notes=[`Reopen the recorded-energy chart: ${url.href}`]}
+    if(made&&questionEntry){const url=new URL(location.href);url.pathname=routePath({type:'view',slug:'energy-frontier'});made.notes=[`Reopen the recorded-energy chart: ${url.href}`]}
     return made;
   },questionEntry?[modelChoice,historyChoice]:[historyChoice,modelChoice]);
 

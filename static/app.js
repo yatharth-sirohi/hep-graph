@@ -2627,7 +2627,7 @@
       if (/^[1-9]\d{0,11}$/.test(String(p.id))) {
         const onAtlas = document.createElement("a");
         onAtlas.textContent = "See on the HEP Atlas →";
-        onAtlas.href = `/atlas/#/view/person/${p.id}`;
+        onAtlas.href = `/atlas/view/person/${p.id}`;
         onAtlas.target = "_blank";
         onAtlas.rel = "noopener";
         title.append(p.source_url ? " · " : "", onAtlas);

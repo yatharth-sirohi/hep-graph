@@ -1703,7 +1703,8 @@ def check_membership_files(ctx: _Context) -> Iterator[Finding]:
         for index, row in enumerate(payload.get('members') or []):
             if not isinstance(row, dict):
                 continue
-            if terminal and row.get('end') is None:
+            dated = row.get('evidence_class') == 'publication_affiliation_historical' and row.get('known_until')
+            if terminal and row.get('end') is None and not dated:
                 yield Finding(WARNING, 'membership-open-end-terminal-collaboration', path,
                               collaboration_id, _pointer('members', index, 'end'),
                               'A12: the collaboration has finished; an open-ended membership is '
@@ -1813,8 +1814,14 @@ def _external_pairs(record: dict) -> list[tuple[str, str]]:
             if value in (None, '', [], {}):
                 continue
             normalised = _normalise_doi(value) if key == 'doi' else str(value).strip().lower()
-            pairs.append((key, normalised))
+            pairs.append((_paper_key(record, key), normalised))
     return pairs
+
+
+def _paper_key(record: dict, key: str) -> str:
+    """A30: a database's record of a paper is a second source beside the paper, and
+    names it by the same DOI; two such records of one paper are still a duplicate."""
+    return f'{key} (OpenAlex record)' if record.get('source_type') == 'openalex_record' else key
 
 
 def check_duplicate_externals(ctx: _Context) -> Iterator[Finding]:
@@ -1981,7 +1988,7 @@ def check_duplicate_source_urls(ctx: _Context) -> Iterator[Finding]:
         reference = record.get('reference')
         doi = _normalise_doi(reference.get('doi')) if isinstance(reference, dict) else ''
         if doi:
-            index.setdefault(('doi', doi), []).append(entity_id)
+            index.setdefault((_paper_key(record, 'doi'), doi), []).append(entity_id)
     for (bucket, value), ids in sorted(index.items()):
         if len(ids) < 2:
             continue

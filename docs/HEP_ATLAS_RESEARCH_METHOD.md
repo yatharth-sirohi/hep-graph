@@ -48,6 +48,7 @@ a source file; the validator recomputes it. Lower is better.
 | 10 | `journal_article` | a refereed publication |
 | 10 | `arxiv` | a preprint |
 | 10 | `inspire_literature_record` | INSPIRE `/literature/<recid>` |
+| 10 | `openalex_record` | a paper's OpenAlex record, for the affiliations printed on it |
 | 12 | `wikipedia` | Wikipedia |
 | 12 | `wikidata` | Wikidata |
 | 12 | `secondary` | anything else: news, blogs, talks, theses used as pointers |
@@ -270,7 +271,7 @@ it is what a viewer sees, and it must not be paraphrased in the interface.
 **Source-type consistency** is enforced: `official_*` requires a source of type
 `official_experiment_site`, `official_facility_site` or `experiment_registry`;
 `publication_*` requires `journal_article`, `arxiv`,
-`inspire_literature_record`, `detector_paper` or `design_report`;
+`inspire_literature_record`, `openalex_record`, `detector_paper` or `design_report`;
 `institutional_page` requires `institution_page`.
 
 **Counting.** A count labelled "member institutions" includes only `official_*`,

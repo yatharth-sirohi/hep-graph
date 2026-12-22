@@ -10,6 +10,7 @@
 // What matches, and in what order, is searchrank.js's job.
 
 import { titleCase } from './model.js';
+import { readableName } from './tex.js';
 import { createMatcher, buildRelatedTopics } from './searchrank.js';
 
 // Said when a query matches nothing: the same partial-coverage honesty as every other empty state.
@@ -25,7 +26,7 @@ export function init({ inputEl, listEl, entries, navigate, atlas = null, results
   const statusEl = document.getElementById('search-status');
 
   function label(entry) {
-    return `${entry.name} — ${titleCase(entry.type)}`;
+    return `${readableName(entry)} — ${titleCase(entry.type)}`;
   }
 
   function announce(text) {

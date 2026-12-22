@@ -18,6 +18,7 @@ import unicodedata
 import urllib.parse
 import uuid
 
+from .atlas import pages as atlas_pages
 from .graph import Filters, GraphError
 from .neon_graph_provider import GraphDatabaseError
 from .identity_search import search as resolve_identity
@@ -30,9 +31,14 @@ ATLAS_STATIC = ROOT / 'static' / 'atlas'
 ATLAS_CONTENT_TYPES = {
     '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
     '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
-    '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp',
+    '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp',
     '.woff2': 'font/woff2', '.glb': 'model/gltf-binary',
 }
+# The public address, written into canonical links, link previews and the sitemap. It is a
+# setting and never the request's Host header: the CDN keeps one copy of a page for everyone,
+# so a forged Host would otherwise be served to other readers.
+SITE_URL = os.environ.get('HEPGRAPH_SITE_URL', 'https://hep-graph.vercel.app').rstrip('/')
+_ATLAS_PAGES: dict[Path, atlas_pages.PageIndex] = {}
 # Content-hash ETags for every file under /atlas, so a browser's conditional
 # GET gets a 304 instead of re-downloading a bundle that has not changed.
 # Vercel serves this exact handler for /atlas too (see
@@ -261,7 +267,7 @@ class Handler(BaseHTTPRequestHandler):
             return False
         return content_type.split(';')[0] in {
             'application/json', 'text/html', 'text/css', 'text/javascript',
-            'image/svg+xml', 'model/gltf-binary',
+            'image/svg+xml', 'model/gltf-binary', 'application/xml',
         }
 
     def _frame_ancestors(self):
@@ -397,11 +403,52 @@ class Handler(BaseHTTPRequestHandler):
         return self.respond(body, content_type=mime + '; charset=utf-8',
                             cache_control=cache_control, etag=etag)
 
-    def respond_atlas(self, path):
-        """Serve one file of the HEP Atlas tree; anything doubtful is not_found."""
+    def _respond_revalidated(self, body, content_type, etag, status=200):
+        """A body that changes only with a deployment: a 304 when the reader has it."""
+        if status == 200 and _etag_matches(self.headers.get('If-None-Match'), etag):
+            # Same minimal-headers shape as the /api/lineage-map 304 below:
+            # no Content-Type or Content-Length on a body-less revalidation.
+            self.send_response(304)
+            self.send_header('ETag', etag)
+            self.send_header('Cache-Control', ATLAS_CACHE_CONTROL)
+            self.send_header('Vercel-CDN-Cache-Control', ATLAS_CDN_CACHE_CONTROL)
+            self.send_header('X-Content-Type-Options', 'nosniff')
+            self.send_header('X-HEP-Instance', PROCESS_INSTANCE)
+            self.end_headers()
+            return None
+        return self.respond(body, status=status, content_type=content_type, cache_control=ATLAS_CACHE_CONTROL,
+                            cdn_cache_control=ATLAS_CDN_CACHE_CONTROL, etag=etag, raw=True)
+
+    def _atlas_index(self):
+        return _ATLAS_PAGES.setdefault(ATLAS_STATIC, atlas_pages.PageIndex(ATLAS_STATIC / 'generated' / 'pages.json'))
+
+    def respond_atlas_page(self, key, query):
+        """The Atlas's page shell, with the title, description and preview of the page it opens.
+
+        The browser draws the page; this is for what reads only the HTML (a link preview, a
+        search engine). An address the Atlas does not have is a real 404, with the same shell
+        so that the reader still gets the Atlas and its own "no such record" message."""
+        try:
+            shell = (ATLAS_STATIC / 'index.html').read_text(encoding='utf-8')
+        except OSError:
+            return self.respond({'status': 'not_found'}, 404)
+        args = dict(urllib.parse.parse_qsl(query, max_num_fields=60))
+        if 'data' in args:      # a development data tree, whose records are not in the page list
+            page = atlas_pages.Page(atlas_pages.HOME_TITLE, atlas_pages.HOME_TEXT, path='/atlas', index=False)
+        else:
+            page = self._atlas_index().find(key, args)
+        body = atlas_pages.render(shell, page, SITE_URL).encode()
+        etag = '"' + hashlib.sha256(body).hexdigest()[:32] + '"'
+        return self._respond_revalidated(body, 'text/html; charset=utf-8', etag, page.status)
+
+    def respond_atlas(self, path, query=''):
+        """Serve one page or file of the HEP Atlas tree; anything doubtful is not_found."""
+        key = atlas_pages.route_key(path)
+        if key is not None:
+            return self.respond_atlas_page(key, query)
         not_found = {'status': 'not_found'}
         root = ATLAS_STATIC.resolve()
-        relative = 'index.html' if path in {'/atlas', '/atlas/'} else path[len('/atlas/'):]
+        relative = path[len('/atlas/'):]
         decoded = urllib.parse.unquote(relative)
         for candidate in (relative, decoded):
             if ('..' in candidate or '\\' in candidate or '\x00' in candidate
@@ -418,19 +465,7 @@ class Handler(BaseHTTPRequestHandler):
         except OSError:
             return self.respond(not_found, 404)
         etag = _atlas_etag(target, body)
-        if _etag_matches(self.headers.get('If-None-Match'), etag):
-            # Same minimal-headers shape as the /api/lineage-map 304 below:
-            # no Content-Type or Content-Length on a body-less revalidation.
-            self.send_response(304)
-            self.send_header('ETag', etag)
-            self.send_header('Cache-Control', ATLAS_CACHE_CONTROL)
-            self.send_header('Vercel-CDN-Cache-Control', ATLAS_CDN_CACHE_CONTROL)
-            self.send_header('X-Content-Type-Options', 'nosniff')
-            self.send_header('X-HEP-Instance', PROCESS_INSTANCE)
-            self.end_headers()
-            return None
-        return self.respond(body, content_type=content_type, cache_control=ATLAS_CACHE_CONTROL,
-                            cdn_cache_control=ATLAS_CDN_CACHE_CONTROL, etag=etag, raw=True)
+        return self._respond_revalidated(body, content_type, etag)
 
     def route(self, state):
         parsed = urllib.parse.urlsplit(self.path)
@@ -439,7 +474,13 @@ class Handler(BaseHTTPRequestHandler):
         path = parsed.path
         if not path.startswith('/api/'):
             if path == '/atlas' or path.startswith('/atlas/'):
-                return self.respond_atlas(path)
+                return self.respond_atlas(path, parsed.query)
+            if path in {'/sitemap.xml', '/robots.txt'}:
+                text, mime = ((atlas_pages.sitemap(self._atlas_index(), SITE_URL), 'application/xml')
+                              if path == '/sitemap.xml' else (atlas_pages.robots(SITE_URL), 'text/plain'))
+                body = text.encode()
+                return self._respond_revalidated(body, f'{mime}; charset=utf-8',
+                                                 '"' + hashlib.sha256(body).hexdigest()[:32] + '"')
             assets = {'/': ('index.html', 'text/html'), '/index.html': ('index.html', 'text/html'),
                       '/app.js': ('app.js', 'text/javascript'), '/styles.css': ('styles.css', 'text/css'),
                       '/favicon.svg': ('favicon.svg', 'image/svg+xml')}

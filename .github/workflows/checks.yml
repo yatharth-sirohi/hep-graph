@@ -1,0 +1,67 @@
+name: Checks
+
+# What every push and pull request must pass: the tests, the Atlas data contract, and that
+# the committed bundles are the ones the data builds.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      # The bundles are checked at the date they were built for: a status can turn stale with
+      # the calendar alone, and that is the daily job's business (atlas-data.yml), not a
+      # reason for an unrelated change to fail.
+      - name: Atlas data and bundles
+        run: |
+          built=$(python -c "import json; print(json.load(open('static/atlas/generated/manifest.json'))['build_date'])")
+          python -m hepgraph.atlas.validate --build-date "$built" > validate.txt || { grep -a '^error' validate.txt; exit 1; }
+          tail -n 3 validate.txt
+          python -m hepgraph.atlas.build --check --build-date "$built"
+      - run: python -m pytest -q
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pip install -r requirements.txt
+      - name: Install Playwright beside the repository, which does not need it
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" playwright@1
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+      - name: Addresses, titles and the Results list in a real browser
+        env:
+          HEPGRAPH_ASSET_RATE_LIMIT: "1000000"
+          HEP_URL: http://127.0.0.1:8790
+        run: |
+          python -m hepgraph.server --port 8790 &
+          timeout 30 sh -c 'until curl -sf http://127.0.0.1:8790/robots.txt > /dev/null; do sleep 1; done'
+          node tests/browser_atlas_pages.cjs

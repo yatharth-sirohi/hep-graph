@@ -426,13 +426,14 @@ resolves to), steps[]}}}`. Each step keeps its fields, with every reference
 resolved in place (`value`, `sources`, and the carrying field's `quote`,
 `locator`, `confidence`) and an `href`: the Atlas URL that shows the step,
 `?y=<year>#/<type>/<slug>` for a selection, `?y=<year>&sel=<id>#/map/<slug>`
-for a map, and `?y=<year>#/view/<name>/<arg>` for a view (the route `state.js`
-does not yet read; a view beats a map beats a selection). The counts in the
+for a map, and `?y=<year>#/view/<name>/<arg>` for a view (a view beats a map beats
+a selection). This hash form is internal to `tours.json`: the browser parses it and
+writes the page's own address (docs/HEP_ATLAS_ARCHITECTURE.md §6a). The counts in the
 manifest gain `tours`.
 
 **A29. Claim level on the results timeline, and published limit curves
 (2026-10-26).** (a) *Results.* The "Results as a story" view
-(`#/view/results-story`) encodes a result's strength in the form of its mark
+(`/atlas/view/results-story`) encodes a result's strength in the form of its mark
 from `result_type` and from nothing else. `result_type` is a structured enum
 that A16 already checks against the claim's own wording for `discovery`,
 `observation`, `evidence` and `first_detection`. Observation-class results
@@ -475,6 +476,25 @@ match the curve's lowest point; the references (experiment, result, sources) to
 exist. `build` writes `limits/<plot>.json` (lazy, listed in the manifest);
 `Atlas.counts()` does not count them.
 
+**A30. Rosters from papers' printed affiliations (2026-12-22).** One source type
+is added: `openalex_record` (rank 10), a paper's record in OpenAlex, which is CC0
+and is not INSPIRE. It may back `publication_affiliation_*` rows only. The row's
+`quote` is the affiliation as printed (`raw_affiliation_string`), its `locator`
+names the paper's DOI, and the source's `reference.doi` is the paper. Such a row
+says what every publication row says (A19): this institution was on a
+collaboration paper on that date. It does not say that it is a member now, and
+the UI wording does not change. An institution is attached to a line only when the
+words of the line name it: `scripts/atlas_import.py openalex` compares its own
+reading of the line with OpenAlex's and leaves a line on which they differ to a
+person. Affiliations that could not be placed are named in the `note` of the
+roster's snapshot. New institutions come from ROR (CC0), with the town's
+coordinates from the ROR record (`precision_m: 500`). A database record can cut a
+line short or lack one. A spec may therefore add rows quoted from the same
+paper's arXiv copy (`also: {arxiv, members}`); those rows cite a second, `arxiv`
+source and say so in their `locator` and `note`. A line that names a laboratory is
+placed at the laboratory, not at its parent university or agency. An author's
+email address printed after an affiliation is not part of the quote.
+
 **A30. Accelerator chains (2026-10-26).** `accelerator.feeds_accelerator_ids[]`
 entries are id strings or A9 objects `{id, start?, end?, sources, quote, locator,
 confidence, verified_at, note}`; a link without dates holds for hull(A) ∩ hull(B).
@@ -489,7 +509,7 @@ top-level value. Momenta are stored in GeV with the display in GeV/c and a note.
 Contract and evidence: `docs/atlas-worklog/ACCELERATOR_CHAINS.md`.
 
 **A31. Detector dimensions for the scale comparison (2026-10-26).** Detector
-`specs` gain length-valued keys so the true-scale line-up (`#/view/detector-scale`)
+`specs` gain length-valued keys so the true-scale line-up (`/atlas/view/detector-scale`)
 reads every size from a sourced record and never from the view's code:
 `width` and `height` (the detector's overall extent, beside the existing `length`
 and `diameter`); `inner_detector_diameter` and `inner_detector_height` (a named

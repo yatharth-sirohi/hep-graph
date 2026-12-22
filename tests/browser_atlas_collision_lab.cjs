@@ -34,7 +34,7 @@ const out=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/atl
   await page.bringToFront();await input.focus();await input.evaluate(n=>window.__collisionInput=n);await page.evaluate(async()=>{const s=await import('/atlas/js/state.js');s.navigate({collisionEnergy:100})});await check(100);
   await page.goBack();await check(450);assert.equal(await input.evaluate(n=>n===window.__collisionInput),true,'same-view history retains the native control');assert.equal(await input.evaluate(n=>n===document.activeElement),true);
   const destination=page.url();await visit(destination);await input.waitFor();await check(450);assert.equal(await answer.isVisible(),false);
-  const point=page.locator('#ef-chart .ch-point').first();await point.focus();await page.keyboard.press('Enter');await page.waitForURL(u=>u.hash.startsWith('#/accelerator/'));assert(!new URL(page.url()).searchParams.has('ce'));
+  const point=page.locator('#ef-chart .ch-point').first();await point.focus();await page.keyboard.press('Enter');await page.waitForURL(u=>u.pathname.startsWith('/atlas/accelerator/'));assert(!new URL(page.url()).searchParams.has('ce'));
   await page.goBack();await input.waitFor();await check(450);
   const trigger=page.locator(mobile?'#phone-export-btn':'#export-btn');await trigger.focus();await page.keyboard.press('Enter');await page.locator('#export-popover').waitFor();
   assert.equal(await page.locator('#export-figure').inputValue(),'history');await page.locator('#export-figure').selectOption('collision');
@@ -47,7 +47,7 @@ const out=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/atl
   if(mobile){await visit(destination.replace('theme=projector','theme=standard'));await input.waitFor();await plot.scrollIntoViewIfNeeded();await page.screenshot({path:path.join(out,`${engine}-360-collision-standard.png`)});assert(await lab.evaluate(n=>n.scrollWidth<=n.clientWidth+1))}
   await visit(`${base}/atlas?data=generated&embed=1&theme=projector&ce=1000#/view/energy-frontier`);await input.waitFor();await check(1000);assert.equal(new URL(page.url()).searchParams.get('embed'),'1');
   await visit(`${base}/atlas?data=generated&ce=1200#/view/energy-frontier/`);await input.waitFor();await check(1200);
-  await set(800);assert.equal(new URL(page.url()).hash,'#/view/energy-frontier');const canonical=page.url();await visit(canonical);await input.waitFor();await check(800);
+  await set(800);assert.equal(new URL(page.url()).pathname,'/atlas/view/energy-frontier');const canonical=page.url();await visit(canonical);await input.waitFor();await check(800);
   await context.close();console.log(`PASS ${engine} ${size}: exact collision comparison, native inputs, low/high-energy prediction, domain errors, stable chart, scoped history/deep links, sources and existing export choices`);
  }assert.deepEqual(errors,[])}catch(error){if(active&&!active.isClosed()){console.error('BROWSER ERRORS',JSON.stringify(errors));console.error(await active.evaluate(()=>({url:location.href,input:document.querySelector('#collision-energy')?.value,answer:document.querySelector('#collision-answer')?.textContent,error:document.querySelector('#collision-input-error')?.textContent})));await active.screenshot({path:path.join(out,`${engine}-${size}-collision-failure.png`)})}throw error}finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

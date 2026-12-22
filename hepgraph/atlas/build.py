@@ -37,7 +37,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable
 
-from . import geo, load, schema, tours
+from . import geo, load, pages, schema, tours
 
 
 def _bundle_text(value: Any) -> str:
@@ -748,10 +748,19 @@ def build_sources_bundle(ctx: _Context) -> dict:
 def build_institutions_bundle(ctx: _Context) -> dict:
     """`institutions.json`: every institution plus its collaborations."""
     bundle: dict[str, Any] = {'schema': schema.SCHEMA_TAG}
+    rosters: dict[str, dict[str, list]] = {}   # institution -> collaboration -> [kind of evidence, its date]
+    for collaboration_id, payload in sorted(ctx.atlas.memberships.items()):
+        for row in payload.get('members') or []:
+            if isinstance(row, dict) and isinstance(row.get('institution_id'), str):
+                paper = str(row.get('evidence_class')).startswith('publication_affiliation')
+                date = schema.date_text(row.get('evidence_date') or payload.get('as_of'))
+                rosters.setdefault(row['institution_id'], {})[collaboration_id] = ['paper' if paper else 'list', date]
     for entity_id in sorted(ctx.atlas.by_type('institution')):
         record = dict(ctx.stripped[entity_id])
         record.pop('schema', None)
         record['collaboration_ids'] = ctx.links.ids(entity_id, 'collaboration_ids')
+        if entity_id in rosters:
+            record['rosters'] = rosters[entity_id]
         bundle[entity_id] = record
     return bundle
 
@@ -1079,7 +1088,9 @@ def build_graph_bundle(ctx: _Context) -> dict:
                 continue
             emit('MEMBER_OF', row.get('institution_id'), collaboration_id,
                  interval={'start': row.get('start') or row.get('known_since'),
-                           'end': row.get('end')},
+                           # A paper says who was on it, not who stayed.
+                           'end': row.get('end') or (row.get('known_until') if row.get('evidence_class')
+                                                     == 'publication_affiliation_historical' else None)},
                  hull_from=get(row.get('institution_id')), hull_to=collaboration)
 
     # PERSON --MEMBER_OF--> COLLABORATION and --AFFILIATED_WITH--> INSTITUTION.
@@ -1827,6 +1838,12 @@ def build(data_dir: Path | str | None = None, out_dir: Path | str | None = None,
     result.errors.extend(tour_errors)
     limits_bundles = build_limits_bundles(ctx)                       # A29
     files.update(limits_bundles)
+    # Every page's title and description, for the server (link previews, the sitemap).
+    files['pages.json'] = pages.build_pages(
+        atlas_bundle,
+        {'result': files['results.json'], 'document': files['documents.json'],
+         'institution': files['institutions.json']},
+        tours_bundle)
 
     # `atlas.json` repeats the data version, so the version must be computed
     # from the bundle text with the field blanked, then written back.

@@ -3,7 +3,7 @@
 // DOM, no fetch), so panels.js and the search can use it without loading the view, and a unit
 // check can run it under Node.
 //
-//   #/view/energy-frontier       energy (log) against the start of operation, one point per accelerator
+//   /atlas/view/energy-frontier       energy (log) against the start of operation, one point per accelerator
 //
 // THE RULES (the view's "Inputs and method" states them again, in words):
 //   * Energy field: a collider is drawn at √s (`specs.cms_energy`), every other machine (a fixed-target
@@ -25,6 +25,7 @@
 //     date is not a start.
 
 import { quantityText } from '../model.js';
+import { routeHref } from '../address.js';
 
 export const VIEW_NAME = 'energy-frontier';
 // The owner names features; this is the working title, and the only place it is written.
@@ -237,8 +238,8 @@ export function startedBy(point, timelineState) {
   return true;
 }
 
-export function viewHash() {
-  return `#/view/${VIEW_NAME}`;
+export function viewHref() {
+  return routeHref({ type: 'view', slug: VIEW_NAME });
 }
 
 // ---- search -------------------------------------------------------------------------

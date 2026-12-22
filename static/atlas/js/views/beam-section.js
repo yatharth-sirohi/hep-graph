@@ -1,7 +1,7 @@
 // beam-section.js — "Beam through the Earth": the cross-section of the Earth along
 // one long-baseline neutrino beam, from the two sites' recorded coordinates.
 //
-//   #/view/beam-section/<beamline-slug>[~<row-index>]
+//   /atlas/view/beam-section/<beamline-slug>[~<row-index>]
 //
 // A baseline row of atlas.json (source site -> far-detector site) becomes:
 //   * a zoomed section with the vertical stretched ("vertical x 20", stated in the
@@ -26,6 +26,7 @@ import {
 import { quantityText, titleCase } from '../model.js';
 import * as provenance from '../provenance.js';
 import { createOscillationLab } from './oscillation-lab.js';
+import { routeHref } from '../address.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -549,7 +550,7 @@ export function mount(ctx) {
   // ---- records this beam is made of, and its sister rows
   const recordLinks = [];
   const link = (route, text) => {
-    const a = h('a', { class: 'entity-link', href: `#/${route.type}/${route.slug}` }, text);
+    const a = h('a', { class: 'entity-link', href: routeHref(route) }, text);
     a.addEventListener('click', (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();

@@ -33,7 +33,7 @@ import * as loader from './loader.js';
 import * as localmap from './localmap.js';
 import { cssToken } from './globeicons.js';
 import {
-  kindLabel, statusForTimeline, timelineAbsenceReason, titleCase, quantityText,
+  kindLabel, regionName, statusForTimeline, timelineAbsenceReason, titleCase, quantityText,
 } from './model.js';
 import {
   makeTransform, canvasX, canvasY, intersects, isShown, effectiveOpacity, paintBox,
@@ -202,7 +202,7 @@ function footerLinesFor(info, tiles, date) {
   const lines = [citationLine(date)];
   if (info.kind === 'figure') {
     const entity = state.get().entity;
-    lines.push(`Figure: ${info.title} — ${SITE_ADDRESS}#/view/${info.viewRoute || (entity ? entity.slug : '')}`);
+    lines.push(`Figure: ${info.title} — ${SITE_ADDRESS}/view/${info.viewRoute || (entity ? entity.slug : '')}`);
     for (const note of info.notes || []) lines.push(note);
   }
   if (info.kind === 'map') {
@@ -1227,14 +1227,6 @@ function createDialog() {
 
 // ------------------------------------------------------- facility sheet
 
-function regionName(code) {
-  try {
-    return new Intl.DisplayNames(['en'], { type: 'region' }).of(code) || code;
-  } catch (error) {
-    return code;
-  }
-}
-
 function degrees(value, positive, negative) {
   return `${Math.abs(value).toFixed(4)}° ${value >= 0 ? positive : negative}`;
 }
@@ -1440,7 +1432,7 @@ function sheetNode(data, snapshot, date) {
       ? h('p', { class: 'ps-note' }, `and ${data.sources.length - shown.length} more, listed in the facility’s panel in the Atlas.`) : null));
   sheet.append(h('footer', { class: 'ps-foot' }, [
     h('p', {}, citationLine(date)),
-    h('p', {}, `Record: ${SITE_ADDRESS}#/facility/${slug}`),
+    h('p', {}, `Record: ${SITE_ADDRESS}/facility/${slug}`),
   ]));
   return sheet;
 }

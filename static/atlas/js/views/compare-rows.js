@@ -14,6 +14,7 @@ import {
   fmtDate, idSlug, kindLabel, quantityText, statusForTimeline, timelineAbsenceReason, titleCase,
 } from '../model.js';
 import { buildCsv } from '../research/files.js';
+import { readableName } from '../tex.js';
 import { rowsForExperiment, shortPlaceName } from './beam-rows.js';
 import {
   chooseUnit, composeText, convert, formatNumber, isConvertible, parseSimpleDisplay,
@@ -301,7 +302,7 @@ function resultLines(exp, ctx) {
     .sort((a, b) => dateSortKey(a).localeCompare(dateSortKey(b)) || (a.name || '').localeCompare(b.name || ''));
   return results.map((result) => {
     const date = fmtDate(result.date) || (result.year ? String(result.year) : '');
-    return makeLine(`${date ? `${date} · ` : ''}${result.name || result.title}`, {
+    return makeLine(`${date ? `${date} · ` : ''}${readableName(result)}`, {
       route: { type: 'result', slug: idSlug(result.id) }, kind: 'result',
       claims: [claim(result.id, '/date')], fallback: [claim(result.id, '/claim'), claim(result.id, '/sources')],
     });

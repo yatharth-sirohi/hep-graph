@@ -65,10 +65,13 @@ def test_gargamelle_is_in_the_atlas_to_the_mandatory_bar(atlas) -> None:
     assert any(row['entity_id'] == 'experiment:gargamelle' for row in atlas.coverage)
 
 
-def test_route_types_match_state_js() -> None:
-    source = (ROOT / 'static' / 'atlas' / 'js' / 'state.js').read_text(encoding='utf-8')
-    block = re.search(r'const TYPE_PREFIX = \{(.*?)\n\};', source, re.S).group(1)
-    names = set(re.findall(r'\b([a-z]+):\s*\'[a-z]+\'', block))
+def test_route_types_match_the_browser_and_the_server() -> None:
+    from hepgraph.atlas import pages
+    source = (ROOT / 'static' / 'atlas' / 'js' / 'address.js').read_text(encoding='utf-8')
+    block = re.search(r'ROUTE_TYPES = new Set\(\[(.*?)\]\);', source, re.S).group(1)
+    names = set(re.findall(r"^\s*'([a-z]+)'|, '([a-z]+)'", re.sub(r'//.*', '', block), re.M))
+    names = {a or b for a, b in names}
+    assert names == pages.ROUTE_TYPES
     # `view` and `tour` routes are not entities a step can select: a step reaches a
     # view through its own `view` field, and a tour is what the player plays.
     assert names - {'view', 'tour'} == set(T.ROUTABLE_TYPES)

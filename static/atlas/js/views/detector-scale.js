@@ -1,7 +1,7 @@
 // detector-scale.js — "Detector line-up": the detectors the Atlas has sourced sizes for,
 // drawn side by side at ONE linear scale beside a 1.8 m person.
 //
-//   #/view/detector-scale
+//   /atlas/view/detector-scale
 //
 // What is drawn, and from what:
 //   * each detector's width and height, read from its record's sourced `specs`
@@ -21,6 +21,7 @@ import {
 } from './scale-detectors.js';
 import { EARTH_RADIUS_M, boundsCentre, vertices } from './scale-geometry.js';
 import { statusForTimeline, timelineAbsenceReason } from '../model.js';
+import { routeHref } from '../address.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -216,7 +217,7 @@ function drawLineup(lineup, width, ppm, timelineState, navigate) {
       const top = base - hPx;
       const slug = entry.id.split(':')[1];
       const link = s('a', {
-        class: 'ds-link', href: `#/detector/${slug}`, tabindex: '0', role: 'link', 'data-detector': entry.id,
+        class: 'ds-link', href: routeHref({ type: 'detector', slug }), tabindex: '0', role: 'link', 'data-detector': entry.id,
         'aria-label': `${entry.label}${entry.part ? `, ${entry.part}` : ''}: ${dimsText(entry)}. Open its record.`,
       });
       const open = (event) => {
@@ -439,7 +440,7 @@ export async function mount(ctx) {
   host.setSubtitle(`${lineup.length} detectors at one linear scale, each beside a ${PERSON_HEIGHT_M} m person — and IceCube, a kilometre deep, at its own.`);
   const link = (entry) => {
     const slug = entry.id.split(':')[1];
-    const a = h('a', { class: 'entity-link', href: `#/detector/${slug}` }, entry.label);
+    const a = h('a', { class: 'entity-link', href: routeHref({ type: 'detector', slug }) }, entry.label);
     a.addEventListener('click', (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();

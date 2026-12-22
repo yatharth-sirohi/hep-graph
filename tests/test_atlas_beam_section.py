@@ -179,8 +179,8 @@ def test_the_browser_modules_agree_with_the_python_reference(built_atlas: dict) 
 # Wiring
 # ---------------------------------------------------------------------------
 def test_the_view_route_and_registry_are_wired() -> None:
-    state = (ROOT / "static/atlas/js/state.js").read_text(encoding="utf-8")
-    assert re.search(r"\bview:\s*'view'", state)
+    address = (ROOT / "static/atlas/js/address.js").read_text(encoding="utf-8")
+    assert re.search(r"^  'view',$", address, re.M)
     registry = (VIEWS / "registry.js").read_text(encoding="utf-8")
     assert "load: () => import('./beam-section.js')" in registry
     # Nothing loads until asked: no module imports the view statically.

@@ -289,10 +289,9 @@ export async function getCoverage() {
 
 /** Whether the build wrote the bundle at `relativePath`.
  *
- * manifest.json lists every bundle in the data tree, and 119 of the 122
- * collaborations have no membership roster, so asking the server for
- * `memberships/<slug>.json` unconditionally is a 404 (and a console error) for
- * almost every collaboration panel. The manifest is already loaded and cached;
+ * manifest.json lists every bundle in the data tree, and some collaborations
+ * have no membership roster, so asking the server for `memberships/<slug>.json`
+ * unconditionally would be a 404 (and a console error) for those. The manifest is already loaded and cached;
  * a path it does not list does not exist. A manifest with no `bundles` table
  * cannot answer, and then the only honest move is to try the request.
  */

@@ -255,7 +255,7 @@ export function createOscillationLab(ctx, row) {
     const baselineSource = row.arg === 'j-parc-neutrino'
       ? 'T2K experiment paper §3.6.1 (surveyed baseline): https://arxiv.org/pdf/1106.1238v2#page=10'
       : row.arg === 'lbnf' ? 'DUNE ProtoDUNE-SP performance paper §1 (baseline): https://arxiv.org/pdf/2007.06722v4#page=12'
-        : `Baseline record and citations: ${location.origin}/atlas#/beamline/${row.beamline.id.split(':')[1]}`;
+        : `Baseline record and citations: ${location.origin}/atlas/beamline/${row.beamline.id.split(':')[1]}`;
     return {
       figures:[chart,balance], layout:'column',
       notes:[

@@ -18,6 +18,7 @@
 
 import * as state from './state.js';
 import { visitHref } from './tour-link.js';
+import { routeOf } from './address.js';
 
 export const STORAGE_KEY = 'hep-atlas.start-here';
 
@@ -46,7 +47,7 @@ function writeDismissed() {
 
 /** True for a bare /atlas with nothing remembered: the only time the card opens unasked. */
 export function isFirstVisit(loc = window.location) {
-  if (loc.hash || loc.search) return false;
+  if (routeOf(loc) || loc.hash || loc.search) return false;
   return !readDismissed();
 }
 

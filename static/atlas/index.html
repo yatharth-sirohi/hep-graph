@@ -3,11 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- The server replaces this block with the title, description, address and link preview
+         of the page being opened (hepgraph/atlas/pages.py). These are the globe's own. -->
+    <!-- page:head -->
+    <title>HEP Atlas · Explore facilities, experiments and results</title>
     <meta
       name="description"
-      content="HEP Atlas: an interactive 3D globe of selected particle- and astro-physics facilities, experiments, collaborations and results — partial coverage of the field, not a complete registry."
+      content="An interactive 3D globe of particle- and astro-physics facilities, experiments, collaborations and results, each fact with its source. Partial coverage of the field, not a complete registry."
     />
-    <title>HEP Atlas · Explore facilities, experiments and results</title>
+    <!-- /page:head -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/atlas/atlas.css" />
     <link rel="stylesheet" href="/atlas/globe.css" />
@@ -24,6 +28,7 @@
   </head>
   <body>
     <a class="skip-link" href="#atlas-main">Skip to atlas</a>
+    <!-- page:body -->
     <header class="atlas-header">
       <a class="brand" href="/" aria-label="Back to HEP Graph">&larr; HEP Graph</a>
       <h1 class="atlas-title">HEP <b>Atlas</b></h1>
@@ -184,7 +189,7 @@
           <h3 class="start-heading">Take a tour</h3>
           <ul class="start-questions">
             <li>
-              <a class="start-question" data-start-link href="?m=tours">
+              <a class="start-question" data-start-link href="/atlas?m=tours">
                 <span class="start-question-text">Follow a guided tour</span>
                 <span class="start-question-hint" id="start-tours-hint">Short, sourced walks through the Atlas, with a question or two on the way</span>
               </a>
@@ -196,25 +201,25 @@
         <h3 class="start-heading">Or start from a question</h3>
         <ul class="start-questions">
           <li>
-            <a class="start-question" data-start-link href="?step=5&amp;e=2.5#/tour/neutrino-beams-through-the-earth">
+            <a class="start-question" data-start-link href="/atlas/tour/neutrino-beams-through-the-earth?step=5&amp;e=2.5">
               <span class="start-question-text">Why do neutrino beams go through the Earth?</span>
               <span class="start-question-hint">Follow DUNE&rsquo;s straight path, predict its depth, then change the energy in the oscillation lab</span>
             </a>
           </li>
           <li>
-            <a class="start-question" data-start-link href="?step=6#/tour/higgs-hunt">
+            <a class="start-question" data-start-link href="/atlas/tour/higgs-hunt?step=6">
               <span class="start-question-text">How did ATLAS and CMS establish the Higgs discovery?</span>
               <span class="start-question-hint">Find the two 2012 observations on the results chart, then follow each claim to its paper</span>
             </a>
           </li>
           <li>
-            <a class="start-question" data-start-link href="?step=6#/tour/going-underground-dark-matter">
+            <a class="start-question" data-start-link href="/atlas/tour/going-underground-dark-matter?step=6">
               <span class="start-question-text">Why are some detectors underground?</span>
               <span class="start-question-hint">Compare depth with cosmic-ray muon flux and predict what the shielding changes</span>
             </a>
           </li>
           <li>
-            <a class="start-question" data-start-link href="?ce=450#/view/energy-frontier/collision">
+            <a class="start-question" data-start-link href="/atlas/view/energy-frontier/collision?ce=450">
               <span class="start-question-text">Why do colliders reach higher collision energies?</span>
               <span class="start-question-hint">Compare a fixed proton target with equal head-on beams, then predict what quadrupling the energy changes</span>
             </a>

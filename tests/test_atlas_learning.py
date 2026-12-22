@@ -68,7 +68,7 @@ def test_question_and_lab_urls_roundtrip_and_do_not_leak_into_results():
     assert out['initial']['energy'] == 2.5
     assert out['initial']['step'] == 4
     assert out['link']['step'] == 6
-    assert '?e=1.25#/view/beam-section/lbnf' in out['beamURL']
+    assert out['beamURL'].endswith('/atlas/view/beam-section/lbnf?e=1.25')
     assert 'e=' not in out['resultURL']
     assert out['energy'] is None
 
@@ -320,8 +320,8 @@ def test_shared_tour_question_link_retains_visit_context_and_scopes_out_lab_stat
       const search='?data=generated&embed=1&theme=projector&e=1.2&le=1&step=5&y=2026&present=1';
       console.log(JSON.stringify([tourStepHref('neutrino-oscillation-story',3,search),tourStepHref('higgs-hunt',7,'')]));
     """)
-    assert out == ['?data=generated&embed=1&theme=projector&step=3#/tour/neutrino-oscillation-story',
-                   '?step=7#/tour/higgs-hunt']
+    assert out == ['/atlas/tour/neutrino-oscillation-story?data=generated&embed=1&theme=projector&step=3',
+                   '/atlas/tour/higgs-hunt?step=7']
 
 
 def test_mixing_amplitude_and_angle_control_normalization():

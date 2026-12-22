@@ -30,7 +30,7 @@
     root.classList.add('is-embed');
     // The timeline stays in an embed only for a route that needs it: an address that
     // names a year or a range, or a local map (whose features have valid years).
-    if (params.has('y') || params.has('r') || /^#\/map\//.test(window.location.hash)) {
+    if (params.has('y') || params.has('r') || /^\/atlas\/map\//.test(window.location.pathname) || /^#\/map\//.test(window.location.hash)) {
       root.classList.add('embed-timeline');
     }
   }

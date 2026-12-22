@@ -71,7 +71,7 @@ async function main() {
     await page.locator(".path-card .person-link", { hasText: "alice" }).first().click();
     const onAtlas = page.locator("#person-content a", { hasText: "See on the HEP Atlas" });
     await onAtlas.waitFor();
-    assert.equal(await onAtlas.getAttribute("href"), "/atlas/#/view/person/1");
+    assert.equal(await onAtlas.getAttribute("href"), "/atlas/view/person/1");
     assert.deepEqual(errors, []);
     console.log("PASS v0.3 browser path, update date, and search-job polling");
   } finally {

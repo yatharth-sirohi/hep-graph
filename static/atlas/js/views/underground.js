@@ -1,7 +1,7 @@
 // underground.js — "Going underground": every underground laboratory site that records both a
 // depth in m.w.e. and a cosmic-ray muon flux, as depth (x) against flux (y, logarithmic).
 //
-//   #/view/underground
+//   /atlas/view/underground
 //
 // The chart toolkit is chart.js; which sites qualify, the unit conversion and the labels are
 // underground-rows.js (pure, shared with the panels and the search). This file puts them on the
@@ -14,6 +14,7 @@ import {
 } from './underground-rows.js';
 import { claimItem, lazyInputs } from './chart-inputs.js';
 import { createFluxComparison } from './underground-compare-ui.js';
+import { routeHref } from '../address.js';
 
 const DECADES = (ratio) => Math.floor(Math.log10(ratio));
 
@@ -35,7 +36,7 @@ export function mount(ctx) {
   const details = host.method.closest('details');
 
   const link = (route, text) => {
-    const a = h('a', { class: 'entity-link', href: `#/${route.type}/${route.slug}` }, text);
+    const a = h('a', { class: 'entity-link', href: routeHref(route) }, text);
     a.addEventListener('click', (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -102,7 +103,7 @@ export function mount(ctx) {
       shape: 'circle',
       tone: 'measured',
       hollow,
-      href: `#/site/${row.slug}`,
+      href: routeHref({ type: 'site', slug: row.slug }),
       aria: `${row.label}: ${row.depthQuantity.display}; muon flux ${row.fluxQuantity.display}, which is ${fluxText(row.flux)}${hollow ? '; approximate or simulated' : ''}. Opens the site record.`,
       tip: [row.site.name, `Depth: ${row.depthQuantity.display}`, `Flux: ${row.fluxQuantity.display}`, `= ${fluxText(row.flux)}`, hollow ? 'Approximate or simulated (hollow marker)' : null].filter(Boolean),
     }));

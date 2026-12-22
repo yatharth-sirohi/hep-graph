@@ -10,20 +10,20 @@ const question='Why do colliders reach higher collision energies?';
   const page=await context.newPage();active=page;size=mobile?'360':'desktop';page.setDefaultTimeout(30000);page.on('pageerror',e=>errors.push(e.message));
   const visit=u=>page.goto(u,{waitUntil:'networkidle'});
   async function openStart(){if(!await page.locator('#start-card').isVisible())await page.locator('#start-here-link').click()}
-  async function nativePresenterQuestion(title,hash,blank=false){
+  async function nativePresenterQuestion(title,address,blank=false){
    await visit(`${base}/atlas?data=generated&theme=projector&step=5&present=1&e=1.2&th=15&le=1#/tour/neutrino-beams-through-the-earth`);await page.locator('.tour-question').waitFor();await openStart();
    await page.keyboard.press('Escape');assert.equal(await page.locator('#start-card').isVisible(),false);assert.equal(new URL(page.url()).searchParams.get('present'),'1','Escape closes Start before the presenter');await openStart();
    const link=page.getByRole('link',{name:title,exact:false});await link.focus();
    if(blank){await page.keyboard.press('b');await page.locator('#tour-blank').waitFor();await page.keyboard.press('Escape');await page.locator('#tour-blank').waitFor({state:'hidden',timeout:5000});assert.equal(await page.locator('#start-card').isVisible(),true,'first Escape only dismisses the blank');await page.keyboard.press('Escape');assert.equal(await page.locator('#start-card').isVisible(),false);assert.equal(new URL(page.url()).searchParams.get('present'),'1');await openStart();await link.focus();}
-   if(blank){await page.keyboard.press('b');await page.locator('#tour-blank').waitFor();await page.keyboard.press('Enter');await page.locator('#tour-blank').waitFor({state:'hidden'});assert.equal(new URL(page.url()).hash,'#/tour/neutrino-beams-through-the-earth','first Enter only dismisses the presenter blank')}
-   await page.keyboard.press('Enter');await page.waitForURL(u=>u.hash===hash,{timeout:5000});assert.equal(await page.locator('#start-card').isVisible(),false);assert.equal(new URL(page.url()).searchParams.has('present'),false,'Start questions use their authored default presentation');
+   if(blank){await page.keyboard.press('b');await page.locator('#tour-blank').waitFor();await page.keyboard.press('Enter');await page.locator('#tour-blank').waitFor({state:'hidden'});assert.equal(new URL(page.url()).pathname,'/atlas/tour/neutrino-beams-through-the-earth','first Enter only dismisses the presenter blank')}
+   await page.keyboard.press('Enter');await page.waitForURL(u=>u.pathname===address,{timeout:5000});assert.equal(await page.locator('#start-card').isVisible(),false);assert.equal(new URL(page.url()).searchParams.has('present'),false,'Start questions use their authored default presentation');
   }
-  if(process.env.HEP_START_KEYS_ONLY||process.env.HEP_START_BLANK_ONLY){await nativePresenterQuestion('How did ATLAS and CMS establish the Higgs discovery?','#/tour/higgs-hunt',!!process.env.HEP_START_BLANK_ONLY);await context.close();console.log(`PASS ${engine} ${size}: native Start question from presenter`);continue}
+  if(process.env.HEP_START_KEYS_ONLY||process.env.HEP_START_BLANK_ONLY){await nativePresenterQuestion('How did ATLAS and CMS establish the Higgs discovery?','/atlas/tour/higgs-hunt',!!process.env.HEP_START_BLANK_ONLY);await context.close();console.log(`PASS ${engine} ${size}: native Start question from presenter`);continue}
   await visit(`${base}/atlas?data=generated&theme=projector&m=results&rt=higgs-physics&ry=2012&r=1990-1995`);await page.locator('#mode-panel').waitFor();await openStart();
   const link=page.getByRole('link',{name:question,exact:false});assert.equal(await link.count(),1,'Start here needs the collision-energy question');
-  const href=new URL(await link.getAttribute('href'),page.url());assert.equal(href.hash,'#/view/energy-frontier/collision');assert.equal(href.searchParams.get('ce'),'450');assert.equal(href.searchParams.get('data'),'generated');assert.equal(href.searchParams.get('theme'),'projector');
+  const href=new URL(await link.getAttribute('href'),page.url());assert.equal(href.pathname,'/atlas/view/energy-frontier/collision');assert.equal(href.searchParams.get('ce'),'450');assert.equal(href.searchParams.get('data'),'generated');assert.equal(href.searchParams.get('theme'),'projector');
   for(const key of ['e','th','le','step','present','m'])assert(!href.searchParams.has(key),`${key} cannot leak into a copied question`);
-  await link.focus();await page.keyboard.press('Enter');await page.waitForURL(u=>u.hash==='#/view/energy-frontier/collision');
+  await link.focus();await page.keyboard.press('Enter');await page.waitForURL(u=>u.pathname==='/atlas/view/energy-frontier/collision');
   const lab=page.locator('.collision-lab'),plot=lab.locator('.collision-plot'),input=page.locator('#collision-energy');await input.waitFor();
   for(const key of ['m','rt','ry','r','present','th','le'])assert(!new URL(page.url()).searchParams.has(key),`${key} cannot survive a fresh Start destination`);
   assert.equal(await input.inputValue(),'450');assert.equal(await page.locator('#mode-panel').isVisible(),false);assert.equal(await page.locator('#tour-card').isVisible(),false);
@@ -40,7 +40,7 @@ const question='Why do colliders reach higher collision energies?';
   await input.focus();if(mobile)await visible(['.collision-lab .collision-plot','#collision-energy']);
   await page.keyboard.press('ArrowUp');await input.press('Tab');assert.equal(await input.inputValue(),'450.1');assert.equal(new URL(page.url()).searchParams.get('ce'),'450.1');
   await input.fill('450');await input.press('Tab');await lab.locator('.collision-prediction>summary').focus();await page.keyboard.press('Enter');await page.locator('#collision-test').focus();await page.keyboard.press('Space');await page.locator('#collision-answer').waitFor();
-  assert.match(await page.locator('#collision-answer').innerText(),/450.*1800.*4.00/s);assert.equal(new URL(page.url()).searchParams.get('ce'),'1800');assert.equal(new URL(page.url()).hash,'#/view/energy-frontier/collision');
+  assert.match(await page.locator('#collision-answer').innerText(),/450.*1800.*4.00/s);assert.equal(new URL(page.url()).searchParams.get('ce'),'1800');assert.equal(new URL(page.url()).pathname,'/atlas/view/energy-frontier/collision');
   await page.locator('#collision-method>summary').focus();await page.keyboard.press('Enter');assert.match(await page.locator('#collision-method').innerText(),/rest energy.*kinetic/s);
   const url='https://pdg.lbl.gov/2024/reviews/rpp2024-rev-kinematics.pdf#page=1',source=page.locator(`#collision-method a[href="${url}"]`);
   if((engine==='chromium'&&!mobile)||(engine==='webkit'&&mobile))await openPrimary(context,page,{click:async()=>{await source.focus();await page.keyboard.press('Enter')}},{url,engine,viewport:size,output:out,artifactName:'collision-question-kinematics',requirePDF:true});
@@ -58,15 +58,15 @@ const question='Why do colliders reach higher collision energies?';
   await page.evaluate(async()=>{const s=await import('/atlas/js/state.js');s.navigate({entity:{type:'view',slug:'energy-frontier'}})});await input.waitFor();assert.equal(await input.inputValue(),'1800');
   assert(await lab.evaluate(n=>!!(n.compareDocumentPosition(document.querySelector('.ef-figure'))&Node.DOCUMENT_POSITION_PRECEDING)));
   await page.goBack();await input.waitFor();await visible(['.collision-lab .collision-plot']);assert.equal(await input.inputValue(),'1800');
-  await visit(saved+'/');await input.waitFor();assert.equal(await input.inputValue(),'1800');assert.equal(new URL(page.url()).hash,'#/view/energy-frontier/collision');
+  await visit(saved.replace('?','/?'));await input.waitFor();assert.equal(await input.inputValue(),'1800');assert.equal(new URL(page.url()).pathname,'/atlas/view/energy-frontier/collision');
   if(mobile){await visit(saved.replace('theme=projector','theme=standard'));await input.waitFor();await visible(['.collision-lab .collision-plot']);await page.screenshot({path:path.join(out,`${engine}-360-collision-question-standard.png`)})}
   await openStart();await page.getByRole('link',{name:'Follow a guided tour',exact:false}).click();await page.locator('#mode-panel .tour-start').first().waitFor();
-  assert.equal(await page.locator('#mode-panel').isVisible(),true);assert.equal(new URL(page.url()).hash,'');assert.equal(new URL(page.url()).searchParams.get('m'),'tours');assert.equal(new URL(page.url()).searchParams.has('ce'),false);
+  assert.equal(await page.locator('#mode-panel').isVisible(),true);assert.equal(new URL(page.url()).pathname, "/atlas");assert.equal(new URL(page.url()).searchParams.get('m'),'tours');assert.equal(new URL(page.url()).searchParams.has('ce'),false);
   await visit(saved.replace('data=generated','data=generated&embed=1'));await input.waitFor();assert.equal(await input.inputValue(),'1800');assert.equal(new URL(page.url()).searchParams.get('embed'),'1');
-  await nativePresenterQuestion('How did ATLAS and CMS establish the Higgs discovery?','#/tour/higgs-hunt');
-  await nativePresenterQuestion('Why do neutrino beams go through the Earth?','#/tour/neutrino-beams-through-the-earth');
+  await nativePresenterQuestion('How did ATLAS and CMS establish the Higgs discovery?','/atlas/tour/higgs-hunt');
+  await nativePresenterQuestion('Why do neutrino beams go through the Earth?','/atlas/tour/neutrino-beams-through-the-earth');
   assert.equal(new URL(page.url()).searchParams.get('e'),'2.5');for(const key of ['th','le','present'])assert(!new URL(page.url()).searchParams.has(key),'restarting a beam question drops the prior model/presenter setup');
-  await nativePresenterQuestion(question,'#/view/energy-frontier/collision',true);await input.waitFor();assert.equal(new URL(page.url()).searchParams.has('present'),false);assert.equal(new URL(page.url()).searchParams.has('e'),false);
+  await nativePresenterQuestion(question,'/atlas/view/energy-frontier/collision',true);await input.waitFor();assert.equal(new URL(page.url()).searchParams.has('present'),false);assert.equal(new URL(page.url()).searchParams.has('e'),false);
   await page.waitForLoadState('networkidle');await context.close();console.log(`PASS ${engine} ${size}: native question entry, first visual/input bounds, shared predictor, scoped/copy/Back/aliases, primary/model export, normal chart and presenter blank priority`);
  }assert.deepEqual(errors,[])}catch(error){if(active&&!active.isClosed()){console.error('BROWSER ERRORS',JSON.stringify(errors));console.error(await active.evaluate(()=>({url:location.href,title:document.querySelector('#view-title')?.textContent,startOpen:!document.querySelector('#start-card')?.hidden,input:document.querySelector('#collision-energy')?.value,scroll:document.querySelector('#view-host')?.scrollTop,plot:document.querySelector('.collision-plot')?.getBoundingClientRect().toJSON(),frame:document.querySelector('#view-host')?.getBoundingClientRect().toJSON(),head:document.querySelector('.view-head')?.getBoundingClientRect().toJSON()})));await active.screenshot({path:path.join(out,`${engine}-${size}-collision-question-failure.png`)})}throw error}finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

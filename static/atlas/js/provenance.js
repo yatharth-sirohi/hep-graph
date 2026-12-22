@@ -298,6 +298,7 @@ const SOURCE_TYPE_WORDS = {
   journal_article: 'journal article',
   arxiv: 'arXiv preprint',
   inspire_literature_record: 'INSPIRE literature record',
+  openalex_record: 'OpenAlex record of the paper',
   wikipedia: 'Wikipedia',
   wikidata: 'Wikidata',
   secondary: 'secondary source',

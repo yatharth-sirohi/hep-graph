@@ -157,6 +157,15 @@ export function titleCase(s) {
   return (s || '').replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
+/** A country's English name for its ISO code. */
+export function regionName(code) {
+  try {
+    return new Intl.DisplayNames(['en'], { type: 'region' }).of(code) || code;
+  } catch (error) {
+    return code;
+  }
+}
+
 // Display labels for the schema's `kind` / `technology_class` enums
 // (hepgraph/atlas/schema.py FACILITY_KINDS, EXPERIMENT_KINDS, ACCELERATOR_KINDS,
 // TECHNOLOGY_CLASSES). The ids stay the slugs the data uses — this is only

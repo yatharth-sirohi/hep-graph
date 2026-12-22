@@ -386,7 +386,7 @@ Implementation resolved these; they are normative from here on.
 
 ## 4. Browser contract
 
-* Route `#/map/<facility-slug>`; query `lv` (comma list of visible level
+* Route `/atlas/map/<facility-slug>`; query `lv` (comma list of visible level
   ids; default all), `bm` (`0` hides the basemap), `sel` (an entity id shown
   in the drawer, e.g. `sel=accelerator:lhc`), plus the existing `y`/`r`
   timeline state. Back/forward and pasted links restore everything.
@@ -502,7 +502,7 @@ Implementation resolved these; they are normative from here on.
    `unlocated[]` with reasons and backlog, official schematics as links,
    linked maps for off-campus far sites.
 6. **Validate and build**: `python -m hepgraph.atlas.validate` (0 errors),
-   `python -m hepgraph.atlas.build`, open `#/map/<slug>` and compare the
+   `python -m hepgraph.atlas.build`, open `/atlas/map/<slug>` and compare the
    scale bar against a known baseline.
 7. **Record** what you could not do in the map's `unlocated[]` and in your
    worklog; a QA pass other than the researcher challenges coordinates,
@@ -552,7 +552,7 @@ What it does, and what it deliberately does not:
 
 ## 6. Adding a campus
 
-The whole path from nothing to a working `#/map/<slug>`, for a maintainer.
+The whole path from nothing to a working `/atlas/map/<slug>`, for a maintainer.
 
 **Files to create**, all under `data/atlas/`:
 
@@ -580,7 +580,7 @@ python -m hepgraph.atlas.validate
 
 # 5. build and look at it
 python -m hepgraph.atlas.build
-#    then open #/map/<slug> and compare the scale bar with a known baseline
+#    then open /atlas/map/<slug> and compare the scale bar with a known baseline
 
 # 6. the two reports that must not drift
 python scripts/atlas_coverage_report.py

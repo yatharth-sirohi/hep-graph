@@ -279,9 +279,8 @@ async function waitForPanel(page, heading) {
     }
     const href = await page.locator("#embed-open").getAttribute("href");
     const target = new URL(href, base);
-    assert.equal(target.pathname.replace(/\/$/, ""), "/atlas");
     assert.equal(target.searchParams.has("embed"), false, "the full-size link drops embed");
-    assert.equal(target.hash, "#/experiment/t2k", "and keeps the view");
+    assert.equal(target.pathname, "/atlas/experiment/t2k", "and keeps the view");
     assert.equal(await page.locator("#embed-open").getAttribute("target"), "_blank");
     assert.match(page.url(), /embed=1/, "the address keeps embed=1 through navigation");
     // Navigating inside the embed keeps it, and the link follows the view.
@@ -390,7 +389,7 @@ async function waitForPanel(page, heading) {
       await popover.waitFor({ state: "hidden" });
       assert.equal(await term.getAttribute("aria-expanded"), "false");
       assert.equal(await page.evaluate(() => document.activeElement && document.activeElement.dataset.gloss), "baseline", "focus is back on the term");
-      assert.match(page.url(), /#\/experiment\/k2k/, "the record is still open");
+      assert.match(new URL(page.url()).pathname, /^\/atlas\/experiment\/k2k/, "the record is still open");
       assert.equal(await page.locator("#detail-panel h2").isVisible(), true);
 
       // Space opens it again; Tab walks its controls and leaves it, back on the term's reading order.

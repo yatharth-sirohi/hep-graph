@@ -2,32 +2,13 @@ import { normaliseLimitProbe } from './views/limit-probe-model.js';
 import { normaliseCollisionEnergy } from './views/collision-model.js';
 import { normaliseEnergy, normaliseMixing } from './views/oscillation-model.js';
 import { normaliseFluxPair } from './views/underground-compare.js';
-// state.js — the single source of truth for "what is on screen": the hash
-// route (#/facility/<slug> etc.), plus short query state (?y=, ?r=, ?t=, ?s=,
+import { ROUTE_TYPES, isPlainClick, routeOf, routeOfHash, routePath } from './address.js';
+// state.js — the single source of truth for "what is on screen": the route in the
+// path (/atlas/facility/<slug> etc., address.js), plus short query state (?y=, ?r=, ?t=, ?s=,
 // ?m=, ?arcs=, a tour's ?step= and ?present=, the Results list's own ?ry=/?rx=/?rf=/?rt=/?rk=/?rs=/?rb=;
 // on a local map also ?cmp=<facility> and ?cmpc=<lat>,<lon>, the footprint laid
 // over it and the map point it is centred on).
 // Back/forward and copy-pasted URLs both restore the view.
-
-const TYPE_PREFIX = {
-  facility: 'facility', experiment: 'experiment', collaboration: 'collaboration',
-  institution: 'institution', topic: 'topic', result: 'result', document: 'document',
-  site: 'site', detector: 'detector', accelerator: 'accelerator', beamline: 'beamline',
-  // ---- local map view (docs/HEP_ATLAS_GEOMETRY.md §4) ----
-  // `#/map/<facility-slug>` is a route like any other, so back/forward, the
-  // search box and a pasted link all reach it through the same code path.
-  map: 'map',
-  // ---- views (js/views/registry.js) ----
-  // `#/view/<name>/<arg>` (the beam section: `#/view/beam-section/lbnf~1`). The slug is
-  // `<name>/<arg>`, so it keeps its own slash; the route is otherwise like any other.
-  view: 'view',
-  // ---- guided tours (js/tours.js) ----
-  // `#/tour/<slug>` plays a tour; the step rides in `?step=<n>` (1-based) and
-  // `?present=1` turns on presenter mode. `#/view/tour/<slug>` is accepted too and
-  // is rewritten to this form by app.js. The step's own year, selection, map or
-  // view are not in the address: the tour supplies them (docs A28, `href`).
-  tour: 'tour',
-};
 
 // ---- Results list (modes.js) ------------------------------------------------
 // The Results panel's year / experiment / facility / topic / type filters, its
@@ -66,15 +47,6 @@ let current = null;
 function canonicalEntity(entity) {
   return entity?.type === 'view' && ['energy-frontier/','energy-frontier/collision/'].includes(entity.slug)
     ? { ...entity, slug:entity.slug.slice(0,-1) } : entity;
-}
-
-function parseHashEntity(hash) {
-  const clean = (hash || '').replace(/^#\/?/, '');
-  if (!clean) return null;
-  const [type, ...rest] = clean.split('/');
-  const slug = rest.join('/');
-  if (!TYPE_PREFIX[type] || !slug) return null;
-  return canonicalEntity({ type, slug });
 }
 
 function parseSearch(search) {
@@ -151,22 +123,21 @@ function parseSearch(search) {
   return state;
 }
 
-// A query written inside the hash (`#/tour/higgs-hunt?step=3`, the way a tour link is
-// often typed or pasted) is read as if it stood before the `#`; a parameter in both
-// places keeps the real query's value. The address is rewritten in the usual form the
-// next time anything navigates.
+// A query written inside the hash of an old-style link (`#/tour/higgs-hunt?step=3`, the way
+// a tour link was often typed or pasted) is read as if it stood before the `#`; a parameter
+// in both places keeps the real query's value.
 function locationParts(loc = window.location) {
-  const { hash, search } = loc;
-  const at = hash.indexOf('?');
-  if (at < 0) return { hash, search };
+  const { hash, search, pathname } = loc;
+  const at = hash.startsWith('#/') ? hash.indexOf('?') : -1;
+  if (at < 0) return { hash, search, pathname };
   const merged = new URLSearchParams(search);
   for (const [key, value] of new URLSearchParams(hash.slice(at + 1))) if (!merged.has(key)) merged.set(key, value);
-  return { hash: hash.slice(0, at), search: `?${merged.toString()}` };
+  return { hash: hash.slice(0, at), search: `?${merged.toString()}`, pathname };
 }
 
 function readLocation(loc = window.location) {
-  const { hash, search } = locationParts(loc);
-  const entity = parseHashEntity(hash), parsed = parseSearch(search);
+  const { hash, search, pathname } = locationParts(loc);
+  const entity = canonicalEntity(routeOf({ pathname, hash })), parsed = parseSearch(search);
   return {
     entity,
     ...parsed,
@@ -257,8 +228,7 @@ function buildURL(state) {
     }
   }
   const search = params.toString();
-  const hash = state.entity ? `#/${state.entity.type}/${state.entity.slug}` : '';
-  return `${window.location.pathname}${search ? `?${search}` : ''}${hash}`;
+  return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
 
 function notify() {
@@ -336,8 +306,10 @@ export function subscribe(fn) {
 export function init() {
   function restoreLocation() {
     current = readLocation();
-    if (['#/view/energy-frontier/','#/view/energy-frontier/collision/'].includes(locationParts().hash)) {
-      window.history.replaceState(current,'',buildURL(current));
+    // An old-style link (`#/experiment/dune`), or a trailing slash on a view that has two
+    // spellings, is rewritten in place to the page's own address.
+    if (routeOfHash(locationParts().hash) || /^\/atlas\/view\/energy-frontier(\/collision)?\/$/.test(window.location.pathname)) {
+      window.history.replaceState(current, '', buildURL(current));
     }
   }
   restoreLocation();
@@ -348,8 +320,22 @@ export function init() {
   return current;
 }
 
+/** Every link inside the Atlas is a real address. Most have a handler of their own; this one
+ * opens the rest (a link in a sentence, a chart's mark) without reloading the page. */
+export function openLinksInPage(root = document) {
+  root.addEventListener('click', (event) => {
+    if (event.defaultPrevented || !isPlainClick(event)) return;
+    const link = event.target.closest && event.target.closest('a[href]');
+    if (!link || (link.getAttribute('target') || '_self') !== '_self' || link.hasAttribute('download')) return;
+    const url = new URL(link.getAttribute('href'), window.location.href);
+    if (url.origin !== window.location.origin || !routeOf(url)) return;
+    event.preventDefault();
+    navigate(patchFromLink(url.href));
+  });
+}
+
 /**
- * The state patch a deep link names, e.g. "#/experiment/dune" or "?fk=underground_laboratory":
+ * The state patch a deep link names, e.g. "/atlas/experiment/dune" or "?fk=underground_laboratory":
  * only what the link says, so navigate(patch) opens that route or filter on top of the
  * current view. A link the Start-here card shows is a real href (middle-click, copy
  * link and a crawler all work); its click handler turns it into this patch.
@@ -359,7 +345,7 @@ export function patchFromLink(href) {
   const parsed = parseSearch(url.search);
   const params = new URLSearchParams(url.search);
   const patch = {};
-  const entity = parseHashEntity(url.hash);
+  const entity = canonicalEntity(routeOf(url));
   if (entity) patch.entity = entity;
   const named = [['y', 'year'], ['t', 'topic'], ['s', 'status'], ['er', 'era'], ['fk', 'facilityKind'],
     ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe']];
@@ -367,13 +353,9 @@ export function patchFromLink(href) {
   return patch;
 }
 
-export function entityHash(type, slug) {
-  return `#/${type}/${slug}`;
-}
-
 export function idToRoute(id) {
   const [type, slug] = id.split(/:(.+)/);
-  if (!TYPE_PREFIX[type] || slug === undefined) return null;
+  if (!ROUTE_TYPES.has(type) || slug === undefined) return null;
   return { type, slug };
 }
 

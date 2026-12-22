@@ -3,7 +3,9 @@
 // Pure data over atlas.json (no DOM, no fetch). The table itself is compare-rows.js and
 // compare.js, which load only when the route is opened.
 //
-//   #/view/compare/dune,hyper-kamiokande,juno      two to four experiment slugs
+//   /atlas/view/compare/dune,hyper-kamiokande,juno      two to four experiment slugs
+
+import { routeHref } from '../address.js';
 
 export const VIEW_NAME = 'compare';
 // The owner names features; this is the working title, the only place it is written.
@@ -49,8 +51,8 @@ export function resolveArg(atlas, arg) {
   return { experiments: known.slice(0, MAX_EXPERIMENTS), unknown, extra: known.slice(MAX_EXPERIMENTS) };
 }
 
-export function compareHash(slugs) {
-  return `#/view/${VIEW_NAME}/${slugs.join(',')}`;
+export function compareHref(slugs) {
+  return routeHref({ type: 'view', slug: `${VIEW_NAME}/${slugs.join(',')}` });
 }
 
 /** The route of a comparison, as navigate() takes it. */

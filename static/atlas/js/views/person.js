@@ -1,6 +1,6 @@
 // person.js — "Researcher on the Atlas": where the Atlas places one INSPIRE author.
 //
-//   #/view/person/<inspire-author-id>          e.g. #/view/person/1005149
+//   /atlas/view/person/<inspire-author-id>          e.g. /atlas/view/person/1005149
 //
 // The one join key with HEP Graph is the INSPIRE author record id, so the route carries
 // it and nothing else. From it:
@@ -23,6 +23,7 @@ import {
   PERSON_VIEW_TITLE, authorIdOf, fetchHepGraphPerson, hepGraphPersonUrl, parseAuthorId, rosterPeople,
 } from '../hepgraph.js';
 import { siteLatLon } from './beam-rows.js';
+import { routeHref } from '../address.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -65,7 +66,7 @@ const idRoute = (id) => {
 /** A link to an Atlas record that opens it in this page (a plain href for a new tab). */
 function recordLink(navigate, id, text, extra = {}) {
   const route = idRoute(id);
-  const a = h('a', { href: `#/${route.type}/${route.slug}`, class: 'entity-link', ...extra }, text);
+  const a = h('a', { href: routeHref(route), class: 'entity-link', ...extra }, text);
   a.addEventListener('click', (event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -150,7 +151,7 @@ function drawMap({ places, land, name, navigate }) {
   const mark = (entry, kind) => {
     const route = idRoute(entry.record.id);
     const a = s('a', {
-      class: `pv-mark pv-mark-${kind}`, href: `#/${route.type}/${route.slug}`,
+      class: `pv-mark pv-mark-${kind}`, href: routeHref(route),
       'aria-label': `${entry.record.name} (${kind === 'inst' ? 'institution' : 'experiment site'}), open its Atlas record`,
       transform: `translate(${mapX(entry.where.lon).toFixed(1)} ${mapY(entry.where.lat).toFixed(1)})`,
     }, [
@@ -185,10 +186,9 @@ function datesText(row) {
  * (this person's among them) on the globe. Only offered where the Atlas has a roster. */
 function globeLink(navigate, collaboration) {
   const slug = collaboration.id.split(':')[1];
-  const data = new URLSearchParams(window.location.search).get('data');
   const a = h('a', {
     class: 'pv-globe-link',
-    href: `?${data ? `data=${encodeURIComponent(data)}&` : ''}m=collab&c=${slug}#/collaboration/${slug}`,
+    href: routeHref({ type: 'collaboration', slug }, { m: 'collab', c: slug }),
   }, 'Show its institutions on the globe');
   a.addEventListener('click', (event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -282,14 +282,14 @@ export async function mount(ctx) {
   host.setExportReason('The map marks places without naming them (the table below does), so it is not offered as an image.');
   if (!authorId) {
     host.fail(`“${arg}” is not an INSPIRE author id. The route takes the number from an INSPIRE author link, `
-      + 'for example #/view/person/1005149.');
+      + 'for example /atlas/view/person/1005149.');
     return null;
   }
   host.setSubtitle(`INSPIRE author ${authorId}`);
 
-  const route = window.location.hash;
+  const route = window.location.pathname;
   let alive = true;
-  const stale = () => !alive || window.location.hash !== route;
+  const stale = () => !alive || window.location.pathname !== route;
   let hepGraphOutcome = null;
   let slot = null;
 

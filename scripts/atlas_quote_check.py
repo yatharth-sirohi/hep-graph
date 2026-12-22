@@ -35,6 +35,7 @@ import http.cookiejar
 import json
 import math
 import re
+import shutil
 import subprocess
 import threading
 import time
@@ -50,7 +51,7 @@ ATLAS = ROOT / "data" / "atlas"
 REPORT = ROOT / "docs" / "atlas-worklog" / "RELEASE_QUOTE_CHECK.md"
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
-PDFTOTEXT = "/opt/homebrew/bin/pdftotext"
+PDFTOTEXT = shutil.which("pdftotext") or "/opt/homebrew/bin/pdftotext"
 TIMEOUT, WORKERS, MAX_BYTES = 30, 4, 200 * 1024 * 1024
 HOST_GAP = {"arxiv.org": 1.5, "web.archive.org": 3.0}  # seconds between requests to one host (default 1)
 HOST_UA = {"web.archive.org": "HEP-Atlas-quote-check/1.0 (research script)"}  # archive.org rate-limits browser UAs
@@ -252,6 +253,19 @@ def extract_text(body: bytes, content_type: str, raw_path: Path) -> str:
         s = body.decode(enc, "replace")
     except LookupError:
         s = body.decode("utf-8", "replace")
+    if "json" in content_type.lower():  # an API record: its strings, one a line
+        strings: list[str] = []
+
+        def collect(node):
+            if isinstance(node, str):
+                strings.append(node)
+            for one in node.values() if isinstance(node, dict) else node if isinstance(node, list) else ():
+                collect(one)
+        try:
+            collect(json.loads(s))
+            return "\n".join(strings)
+        except ValueError:
+            pass
     parser = _TextExtractor()
     parser.feed(s)
     return html.unescape("".join(parser.parts))

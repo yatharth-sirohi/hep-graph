@@ -19,6 +19,7 @@ import { createViewHost } from './views/host.js';
 import { mountTray } from './research/compare-tray.js';
 import * as tourModule from './tours.js';
 import { viewSearchEntries } from './views/registry.js';
+import { syncPageTitle } from './page-title.js';
 import * as exportModule from './export.js';
 import {
   buildIndex, topicMarkerIds, markerPoints, worldView, statusColor,
@@ -175,6 +176,7 @@ async function main() {
   // Decided from the address as it arrived — the timeline rewrites it (?y=) as it starts.
   const firstVisit = startModule.isFirstVisit();
   state.init();
+  state.openLinksInPage();
 
   // The header's Key and Filters buttons answer from the first paint, not only once
   // the data has arrived (the Key's marker legend needs none of it).
@@ -336,7 +338,7 @@ async function main() {
   // compare", in a corner of the stage while it holds any.
   mountTray({ main: document.getElementById('atlas-main'), atlas, navigate: state.navigate });
 
-  // The views' frame (js/views/host.js): mounted lazily, only when a `#/view/...` route opens.
+  // The views' frame (js/views/host.js): mounted lazily, only when a `/atlas/view/...` route opens.
   const views = createViewHost({
     main: document.getElementById('atlas-main'), atlas, index, loader, navigate: state.navigate,
   });
@@ -544,9 +546,9 @@ async function main() {
   // Which topic the globe is currently highlighting for (or null).
   let highlightedTopic = null;
 
-  // A tour route (`#/tour/<slug>?step=<n>`) is drawn as the state its current step names (a
+  // A tour route (`/atlas/tour/<slug>?step=<n>`) is drawn as the state its current step names (a
   // selection beside the globe, a local map or a view), by the code that draws each of
-  // those; the player holds the card. `#/view/tour/<slug>` is the same route by another name.
+  // those; the player holds the card. `/atlas/view/tour/<slug>` is the same route by another name.
   async function applyState(raw) {
     if (raw.entity && raw.entity.type === 'view' && raw.entity.slug.startsWith('tour/')) {
       state.navigate({
@@ -554,6 +556,7 @@ async function main() {
       }, { replace: true });
       return;
     }
+    syncPageTitle(raw, { atlas, loader });
     let current = raw;
     if (raw.entity && raw.entity.type === 'tour') {
       current = await tourPlayer.resolve(raw);
@@ -660,7 +663,7 @@ async function main() {
     }
 
     // ---- views (js/views/) -- begin ---------------------------------------
-    // `#/view/<name>/<arg>` takes over #atlas-main the way the local map does: the
+    // `/atlas/view/<name>/<arg>` takes over #atlas-main the way the local map does: the
     // globe stage, the lists and the record panel step aside and the view's frame
     // (views/host.js) holds the whole stage. A view loads its module only now.
     const viewRoute = current.entity && current.entity.type === 'view' ? current.entity : null;
@@ -692,7 +695,7 @@ async function main() {
       modes.show(null);
     }
     // ---- local map view (docs/HEP_ATLAS_GEOMETRY.md §4) -- begin --------
-    // `#/map/<slug>` takes over #atlas-main: filters, globe stage and mode
+    // `/atlas/map/<slug>` takes over #atlas-main: filters, globe stage and mode
     // panel step aside for a three-column map layout, and panels.js is
     // re-pointed at the map's drawer so the selected entity gets its normal
     // detail panel there rather than in the (now hidden) side panel.

@@ -248,6 +248,13 @@ fields of `schema.LONG_TEXT_FIELDS`:
 }
 ```
 
+## `pages.json`
+
+Read by the server, not the browser. `{"pages": {"<type>/<slug>":
+[title, description]}}`, one row per record, local map, view and tour. `hepgraph/atlas/pages.py`
+builds it and turns it into each page's HTML head and `/sitemap.xml`
+(docs/HEP_ATLAS_ARCHITECTURE.md §6a).
+
 ## `results.json`
 
 ```json
@@ -325,8 +332,10 @@ pointers that cite it (record-level citations use the pointer `"/sources"`).
 
 `{institution_id: stripped record}` with `coordinates`, `place`, `country`,
 `countries`, `kind`, `external`, `facility_id`, `parent_institution_id`,
-`name`, `aliases`, `summary.plain`, and the derived
-`collaboration_ids` this institution is a member of.
+`name`, `aliases`, `summary.plain`, and two derived fields: the
+`collaboration_ids` this institution is a member of, and `rosters`, how each is
+known: `{collaboration_id: ["paper" | "list", date]}` (`paper`: printed on a
+collaboration paper of that date; `list`: on the collaboration's own list).
 
 ## `memberships/<collaboration-slug>.json`
 
@@ -448,7 +457,7 @@ campus has been researched, so the frontend can rely on the key.
 
 ## `geometry/<map-slug>.json` (A25)
 
-Lazy, one per map, loaded only when a `#/map/<slug>` route opens.  The build
+Lazy, one per map, loaded only when a `/atlas/map/<slug>` route opens.  The build
 fails when one exceeds 2 MB.
 
 ```json
@@ -567,7 +576,7 @@ Sorted by `(type, id)`.
 
 A28 adds `tour` entries (`["tour", "tour:higgs-hunt", "The Higgs hunt", [], "Guided tour · 8 steps · <summary>"]`):
 a tour is matched by its name and the words of its summary, and opens the player
-(`#/tour/<slug>`).
+(`/atlas/tour/<slug>`).
 
 A25 adds `map` entries, whose subtitle is `"Local map · <facility name>"`:
 

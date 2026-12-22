@@ -4,8 +4,8 @@
 // search can use it without loading the view itself, and the unit check can run it
 // under Node.
 //
-//   #/view/results-story                every lane
-//   #/view/results-story/<topic-slug>   one topic: its lane, or the lanes under it
+//   /atlas/view/results-story                every lane
+//   /atlas/view/results-story/<topic-slug>   one topic: its lane, or the lanes under it
 //
 // LANES. A lane is one Atlas topic, a physics question ("Neutrino oscillations", "Higgs
 // physics"). A result stands in every lane whose topic it is filed under, or under a
@@ -19,6 +19,8 @@
 // everything else. `result_type` is a structured field that A16 checks against the
 // claim's own wording; the significance, where a record has one, is a sourced string
 // and is only ever printed as written. Nothing here parses prose to decide a form.
+
+import { routeHref } from '../address.js';
 
 export const VIEW_NAME = 'results-story';
 // The owner names features; this is the working title, and the only place it is written.
@@ -161,8 +163,8 @@ export function paperLink(result) {
   return null;
 }
 
-export function viewHash(arg) {
-  return arg ? `#/view/${VIEW_NAME}/${arg}` : `#/view/${VIEW_NAME}`;
+export function viewHref(arg) {
+  return arg ? routeHref({ type: 'view', slug: `${VIEW_NAME}/${arg}` }) : routeHref({ type: 'view', slug: VIEW_NAME });
 }
 
 // ------------------------------------------------------------------------ lanes

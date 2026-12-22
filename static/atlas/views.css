@@ -1919,9 +1919,9 @@ a.rs-lane-link {
 
 /* ===== M4: the WIMP exclusion plot (js/views/limits.js) -- begin ===== */
 :root {
-  /* One hue per series, light enough for the dark stage (>= 4.5:1 on --panel) and apart
-     for colour-blind readers; a curve is also told apart by its direct label, and a
-     marker by its shape. */
+  /* One hue per experiment, light enough for the dark stage (>= 4.5:1 on --panel) and apart
+     for colour-blind readers; a curve is also told apart by its direct label and its dashes
+     (an older result of the same experiment), and a marker by its shape. */
   --limit-0: #7db4ff;
   --limit-1: #ffd36b;
   --limit-2: #f19ac4;
@@ -2037,6 +2037,24 @@ a.rs-lane-link {
   stroke-width: 2.5;
   stroke-linejoin: round;
   stroke-linecap: round;
+}
+.is-older-1 .lm-line {
+  stroke-dasharray: 9 6;
+}
+.is-older-2 .lm-line {
+  stroke-dasharray: 2 6;
+}
+.lm-label.is-small {
+  font-size: 12px;
+}
+.lm-leader {
+  fill: none;
+  stroke: var(--lm);
+  stroke-width: 1;
+  opacity: 0.75;
+}
+.lm-leader.is-dim {
+  opacity: 0.15;
 }
 .lm-dot {
   fill: var(--lm);

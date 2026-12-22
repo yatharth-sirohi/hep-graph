@@ -93,7 +93,7 @@ const output=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/
    await page.locator('.export-image-notes > summary').click();
    assert.match(await page.locator('.export-image-notes').innerText(),/Central-value comparison.*2\.02/s);
    const reopen=new URL(await page.locator('.export-image-notes a[href*="uf="]').getAttribute('href'));
-   assert.equal(reopen.searchParams.get('uf'),pair);assert.equal(reopen.hash,'#/view/underground');
+   assert.equal(reopen.searchParams.get('uf'),pair);assert.equal(reopen.pathname,'/atlas/view/underground');
    const savedImage=page.waitForEvent('download');await download.click();
    const file=path.join(output,'cycle10-underground-comparison.png');await (await savedImage).saveAs(file);
    const bytes=fs.readFileSync(file);assert.equal(bytes.subarray(1,4).toString(),'PNG');assert(bytes.readUInt32BE(16)>500);

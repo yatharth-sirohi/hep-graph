@@ -5,7 +5,7 @@
 
 import * as loader from './loader.js';
 import {
-  quantityText, fmtDate, fmtInterval, titleCase, kindLabel, statusEra, statusForTimeline, timelineAbsenceReason,
+  quantityText, fmtDate, fmtInterval, titleCase, kindLabel, regionName, statusEra, statusForTimeline, timelineAbsenceReason,
 } from './model.js';
 import * as provenance from './provenance.js';
 import { greatCircleM, initialBearing } from './localmap.js';
@@ -20,7 +20,7 @@ import { testedBy } from './tested-by.js';
 import {
   ICECUBE, ROSTER as SCALE_ROSTER, VIEW_NAME as SCALE_VIEW_NAME, WORKING_TITLE as SCALE_WORKING_TITLE,
 } from './views/scale-detectors.js';
-import { quoteView, readableText, readableView } from './tex.js';
+import { quoteView, readableName, readableText, readableView } from './tex.js';
 import { tourMeta, tourSlug, toursCoveringTopic } from './tour-data.js';
 import { createTourStepLink, createMapStepLink, syncTourLinkThemes } from './tour-link.js';
 import { beamDependencyAvailable, DEPENDENCY_ENTRY } from './proton-dependency.js';
@@ -33,6 +33,7 @@ import { summaryParagraph, decorate as decorateSummaries } from './summary.js';
 import { RESULT_TYPE_HELP } from './result-types.js';
 import { compareControl } from './research/compare-tray.js';
 import { citeBody } from './research/cite-panel.js';
+import { isPlainClick, routeHref } from './address.js';
 
 let ATLAS = null;
 let INDEX = null;
@@ -85,8 +86,9 @@ function h(tag, attrs = {}, children = []) {
 }
 
 function linkTo(route, text, extraClass) {
-  const a = h('a', { href: `#/${route.type}/${route.slug}`, class: `entity-link ${extraClass || ''}`.trim() }, text);
+  const a = h('a', { href: routeHref(route), class: `entity-link ${extraClass || ''}`.trim() }, text);
   a.addEventListener('click', (event) => {
+    if (!isPlainClick(event)) return;
     event.preventDefault();
     CALLBACKS.navigate({ entity: route });
   });
@@ -170,7 +172,7 @@ function recordLinks(records) {
 
 function resultLinks(results) {
   return results.length
-    ? h('ul', { class: 'entity-list' }, results.map((r) => h('li', {}, linkTo(idRoute(r.id), r.name || r.title))))
+    ? h('ul', { class: 'entity-list' }, results.map((r) => h('li', {}, linkTo(idRoute(r.id), readableName(r)))))
     : null;
 }
 
@@ -601,6 +603,27 @@ function restartFollowUp(record, pending) {
   ]);
 }
 
+// A beam outage that has ended is still worth its question: which beam needs which machine?
+// Shown from the outage's first year on, beside the status, whenever the lesson's map is in the data.
+function beamOutageContext(record, timelineState) {
+  if (!beamDependencyAvailable(ATLAS)) return null;
+  const outage = (record.intervals || []).filter((row) => (row.kind || 'lifecycle') === 'lifecycle' && row.status === 'shutdown'
+    && row.end != null && /^no (NuMI|Main Injector) beam$/i.test(row.label || '')).pop();
+  if (!outage) return null;
+  const selected = timelineState && (timelineState.range ? timelineState.range[1] : timelineState.year);
+  const began = Number(String(typeof outage.start === 'object' ? outage.start.date : outage.start).slice(0, 4));
+  if (selected && Number(selected) < began) return null;
+  const dateOf = (value) => (value && typeof value === 'object' ? value.date : value);
+  const after = (record.intervals || []).find((row) => (row.kind || 'lifecycle') === 'lifecycle' && row.status === 'active'
+    && row.label && dateOf(row.start) === dateOf(outage.end));
+  return h('section', { class: 'status-context', 'aria-label': 'Beam outage' }, [
+    h('p', {}, `${outage.label.replace(/^no /i, 'No ')} from ${fmtDate(outage.start)} to ${fmtDate(outage.end)}.${after ? ` Since then: ${after.label}.` : ''}`),
+    h('p', { class: 'status-next-question' },
+      createMapStepLink(DEPENDENCY_ENTRY.map, DEPENDENCY_ENTRY.year, DEPENDENCY_ENTRY.proton,
+        'Predict which beam needs Main Injector', CALLBACKS.navigate)),
+  ]);
+}
+
 function experimentBadge(record, timelineState) {
   const segments = record.state_segments;
   const resolved = statusForTimeline(segments, timelineState);
@@ -611,9 +634,10 @@ function experimentBadge(record, timelineState) {
     const pending = resolved.status === 'shutdown' && unconfirmedRestart(record, ATLAS.build_date, timelineState);
     const label = titleCase(resolved.status) + (pending ? ' · last reported' : resolved.certainty === 'possible' ? ' (uncertain)' : '');
     const badge = h('div', { class: `status-badge status-${resolved.status}` }, label);
-    if (!pending) return badge;
+    const context = pending ? restartFollowUp(record, pending) : beamOutageContext(record, timelineState);
+    if (!context) return badge;
     const group = document.createDocumentFragment();
-    group.append(badge, restartFollowUp(record, pending));
+    group.append(badge, context);
     return group;
   }
   const reason = timelineAbsenceReason(segments, timelineState || {});
@@ -718,7 +742,7 @@ function beamSectionCta(rows) {
     ...rows.map((row) => {
       const a = h('a', {
         class: 'beam-section-link',
-        href: `#/${route(row).type}/${route(row).slug}`,
+        href: routeHref(route(row)),
       }, [
         h('span', { class: 'beam-section-link-title' }, rows.length > 1 ? `${WORKING_TITLE}: ${row.label}` : WORKING_TITLE),
         h('span', { class: 'beam-section-link-hint' }, `${row.label} \u00b7 ${beamSectionHint(row)}`),
@@ -750,7 +774,7 @@ function beamSectionLinkLine(rows) {
 // year. The hints are the views' own numbers (views/underground-rows.js, frontier-rows.js), read from
 // atlas.json with nothing fetched; a record the chart cannot place says so instead of linking blindly.
 function chartCta(route, title, hint) {
-  const a = h('a', { class: 'chart-link', href: `#/${route.type}/${route.slug}` }, [
+  const a = h('a', { class: 'chart-link', href: routeHref(route) }, [
     h('span', { class: 'chart-link-title' }, title),
     hint ? h('span', { class: 'chart-link-hint' }, hint) : null,
   ]);
@@ -807,7 +831,7 @@ function viewCta(links, kicker = 'See the physics') {
     h('p', { class: 'beam-section-cta-kicker' }, kicker),
     ...shown.map((link) => {
       const route = viewRoute(link);
-      const a = h('a', { class: 'beam-section-link', href: `#/${route.type}/${route.slug}` }, [
+      const a = h('a', { class: 'beam-section-link', href: routeHref(route) }, [
         h('span', { class: 'beam-section-link-title' }, link.title),
         link.hint ? h('span', { class: 'beam-section-link-hint' }, link.hint) : null,
       ]);
@@ -1048,9 +1072,10 @@ async function renderExperiment(id, timelineState) {
     ? h('ol', { class: 'entity-list timeline-list' }, results.map((r) => h('li', {}, [
       h('span', { class: 'result-date' }, r.date || String(r.year || '')),
       ' ',
-      linkTo(idRoute(r.id), r.name || r.title),
+      linkTo(idRoute(r.id), readableName(r)),
     ])))
-    : null, { open: false, label: notYetOperating ? 'Results (not yet operating, none expected)' : 'Results' });
+    : null, { open: false, label: notYetOperating ? 'Results (not yet operating, none expected)'
+      : exp.status === 'cancelled' ? 'Results (cancelled, none expected)' : 'Results' });
 
   const { byId: docById } = await loader.getDocuments();
   const documents = (exp.document_ids || []).map((did) => docById.get(did)).filter(Boolean);
@@ -1095,7 +1120,39 @@ const ROSTER_ROW_WORDS = {
   official_institution_list: (n, asOf) => `${n} institutions on the official list${asOf}, not individually dated`,
   publication_affiliation_current: (n, asOf) => `${n} institutions listed on a collaboration paper${asOf}; `
     + 'current membership not confirmed, not individually dated. The full membership is larger',
+  publication_affiliation_historical: (n, asOf) => `${n} institution${n === 1 ? '' : 's'} listed on a collaboration paper`
+    + `${asOf.replace(' as of ', ' of ')}. Others may have been members before or after it`,
 };
+
+/** A roster's institutions as links, by country, with what could not be placed named below. */
+function rosterList(membership) {
+  const byCountry = new Map();
+  for (const row of membership.members || []) {
+    const country = row.country ? regionName(row.country) : 'Country not recorded';
+    byCountry.set(country, [...(byCountry.get(country) || []), row]);
+  }
+  const notes = (membership.roster_snapshots || []).map((snapshot) => snapshot.note).filter(Boolean);
+  return [
+    ...[...byCountry].sort(([a], [b]) => a.localeCompare(b)).flatMap(([country, rows]) => [
+      h('h4', {}, `${country} (${rows.length})`),
+      recordLinks(rows.map((row) => ({ id: row.institution_id, name: row.name }))),
+    ]),
+    ...notes.map((note) => h('p', { class: 'membership-note' }, note)),
+  ];
+}
+
+/** The collaborations an institution is known in, and how: newest evidence first. */
+function collaborationsOf(institution) {
+  const rosters = institution.rosters || {};
+  const known = (institution.collaboration_ids || []).filter((id) => ATLAS.collaborations[id])
+    .map((id) => ({ id, name: ATLAS.collaborations[id].name, kind: (rosters[id] || [])[0], date: (rosters[id] || [])[1] || '' }))
+    .sort((a, b) => b.date.localeCompare(a.date) || a.name.localeCompare(b.name));
+  if (!known.length) return null;
+  return h('ul', { class: 'entity-list' }, known.map(({ id, name, kind, date }) => h('li', {}, [
+    linkTo(idRoute(id), name),
+    date ? h('span', { class: 'roster-evidence' }, kind === 'list' ? ` on its own list, ${date}` : ` on a paper, ${date}`) : null,
+  ])));
+}
 
 // The headline over a roster. A roster whose rows carry dates is counted as
 // confirmed and undated members. One whose rows carry none (`counts` all zero)
@@ -1149,7 +1206,7 @@ async function renderCollaboration(id, timelineState) {
   // headline stats) — the actual roster counts, split into confirmed and
   // undated per ontology amendment A5, live in the membership bundle itself.
   // The loader answers `null` for a collaboration the build wrote no roster
-  // for (manifest.json does not list it — 119 of 122 today): that is not the
+  // for (manifest.json does not list it): that is not the
   // same absence as a roster that exists but is only partially researched, so
   // the two stay distinct instead of collapsing both into "0 members" or a
   // stale count. A listed roster that fails to load is an error, and renders
@@ -1180,6 +1237,7 @@ async function renderCollaboration(id, timelineState) {
         ['As of', collab.membership && collab.membership.as_of],
       ]),
     ]);
+    sections.add('Institutions', rosterList(membership), { open: false, count: (membership.members || []).length || null });
     // `/members/N` provenance pointers index the roster's *authored* file
     // order (`source_index`), not this display-sorted `members` array — see
     // build.py's `_membership_row` and docs/HEP_ATLAS_BUNDLES.md.
@@ -1217,9 +1275,15 @@ async function renderInstitution(id) {
     titleCase(institution.kind), institution.place ? ` · ${institution.place.city}, ${institution.place.country}` : '',
   ].join('')));
 
-  const collabId = (institution.collaboration_ids || []).includes(lastCollaborationId)
-    ? lastCollaborationId
-    : (institution.collaboration_ids || [])[0];
+  // The one it was reached from is described in full; every one it is known in is listed.
+  const collaborationIds = institution.collaboration_ids || [];
+  let collabId = collaborationIds.includes(lastCollaborationId) ? lastCollaborationId : null;
+  if (!collabId) {
+    // Otherwise the one whose people the Atlas has, or the first.
+    const slug = idRoute(id).slug;
+    const listed = await Promise.all(collaborationIds.map((one) => loader.isBundleListed(`people/${idRoute(one).slug}/${slug}.json`)));
+    collabId = collaborationIds[Math.max(0, listed.indexOf(true))];
+  }
 
   if (!collabId) {
     frag.appendChild(emptyNote('No collaboration membership recorded in the Atlas for this institution.'));
@@ -1234,6 +1298,7 @@ async function renderInstitution(id) {
     row ? h('p', { class: 'evidence-label' }, row.evidence_label) : null,
     row && row.note ? h('p', { class: 'membership-note' }, row.note) : null,
   ]);
+  if (collaborationIds.length > 1) sections.add('Collaborations', collaborationsOf(institution));
 
   const peopleSection = h('div', { class: 'people-section' });
   const peopleList = h('ul', { class: 'people-list', id: 'people-list' });
@@ -1557,7 +1622,7 @@ async function renderResult(id) {
         const names = (other.experiment_ids || []).map((eid) => ATLAS.experiments[eid]).filter(Boolean).map((e) => e.name);
         return [
           i ? document.createTextNode('; ') : null,
-          linkTo(idRoute(other.id), `${names.length ? `${names.join(', ')} \u2014 ` : ''}${other.name || other.title}`),
+          linkTo(idRoute(other.id), `${names.length ? `${names.join(', ')} \u2014 ` : ''}${readableName(other)}`),
         ];
       }),
     ]));
@@ -2003,7 +2068,7 @@ function arrangePanel(container) {
   if (meta.childElementCount) heading.after(meta);
   let after = meta.childElementCount ? meta : heading;
   // A qualification of the status belongs with the badge, before the introduction.
-  const followUp = container.querySelector(':scope > .status-follow-up');
+  const followUp = container.querySelector(':scope > .status-follow-up, :scope > .status-context');
   if (followUp) { after.after(followUp); after = followUp; }
 
   // The summary: the panel's own, or the one that opens its first section.

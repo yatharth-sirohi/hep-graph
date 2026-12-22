@@ -3,10 +3,12 @@
 // atlas.json (no DOM, no fetch), so panels.js and the search can use it without loading the
 // view, and a unit check can run it under Node.
 //
-//   #/view/underground           depth in m.w.e. (x) against cosmic-ray muon flux (y, log)
+//   /atlas/view/underground           depth in m.w.e. (x) against cosmic-ray muon flux (y, log)
 //
 // A *row* is one site that records both `depth_mwe` and `muon_flux`. The chart reads those two
 // fields and nothing else (A27, docs/HEP_ATLAS_ONTOLOGY.md).
+
+import { routeHref } from '../address.js';
 
 export const VIEW_NAME = 'underground';
 // The owner names features; this is the working title, and the only place it is written (the
@@ -108,8 +110,8 @@ export function siteLabel(site, facility) {
 }
 
 // ---- rows ---------------------------------------------------------------------------
-export function viewHash() {
-  return `#/view/${VIEW_NAME}`;
+export function viewHref() {
+  return routeHref({ type: 'view', slug: VIEW_NAME });
 }
 
 function facilityOf(atlas, site) {

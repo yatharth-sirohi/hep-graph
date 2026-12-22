@@ -28,7 +28,10 @@ HEP Atlas
 | Link checker | `hepgraph/atlas/linkcheck.py` | Manual, polite; records link status back into source records |
 | OSM extractor | `scripts/atlas_osm_extract.py` | Manual, one Overpass request; writes *draft* geometry records a researcher finishes by hand (A25) |
 | Scaffold | `hepgraph/atlas/scaffold.py` | Creates skeleton files so adding an experiment is one command |
-| Server | `hepgraph/server.py` | Additive routes `/atlas` and `/atlas/<file>`; no change to HEP Graph routes |
+| Page list | `hepgraph/atlas/pages.py` | Title, description and address of every page (`pages.json`); the server's HTML head, sitemap and robots.txt |
+| Freshness | `scripts/atlas_freshness.py` | What has gone out of date as of a day; run every morning by `.github/workflows/atlas-data.yml` |
+| Importer | `scripts/atlas_import.py` | Adds results and collaboration rosters from a spec, refusing any quote its source does not contain |
+| Server | `hepgraph/server.py` | Additive routes `/atlas`, `/atlas/<type>/<slug>`, `/atlas/<file>`, `/sitemap.xml` and `/robots.txt`; no change to HEP Graph routes |
 | Browser app | `static/atlas/` | Vanilla HTML/CSS/JS, vendored WebGL library, no build step |
 
 The canonical data is never read by the browser. The browser reads only
@@ -37,7 +40,7 @@ generated bundles, so runtime browsing makes essentially no external requests
 INSPIRE.
 
 **One exception, added with the local-map layer (A25):** a local map route
-(`#/map/<slug>`) offers OpenStreetMap standard basemap tiles behind the
+(`/atlas/map/<slug>`) offers OpenStreetMap standard basemap tiles behind the
 to-scale geometry, which are fetched from `openstreetmap.org` while that
 route is open. They are optional and toggleable (`bm=0` hides them), need no
 API key and cost nothing; on tile failure the features still render on the
@@ -134,9 +137,34 @@ text, provenance, results, documents, institutions, memberships and people
 arrive only when something asks for them. A collaboration's people are fetched
 per institution, so ATLAS-scale rosters never load at once.
 
+### 6a. Addresses
+
+Every record, map, view and tour is a page with an address of its own:
+
+| Address | Opens |
+| --- | --- |
+| `/atlas` | the globe; `?m=results`, `topic`, `docs`, `tours` open the lists |
+| `/atlas/<type>/<slug>` | a record, e.g. `/atlas/experiment/dune` |
+| `/atlas/map/<facility>` | a local map |
+| `/atlas/view/<name>/<arg>` | a figure, e.g. `/atlas/view/limits/wimp-si` |
+| `/atlas/tour/<slug>?step=<n>` | a guided tour |
+
+The query holds settings (`y`, `r`, `theme`, filters), never the page. The server fills the
+page's `<title>`, description, canonical address, link-preview tags and a plain-text heading
+from `pages.json`, answers 404 for a slug the Atlas does not have, and lists every page in
+`/sitemap.xml`. The browser keeps the title in step (`js/page-title.js`); a test compares the
+two for every page. `js/address.js` is the only module that spells or reads an address:
+write links with `routeHref()`.
+
+The host in canonical addresses comes from `HEPGRAPH_SITE_URL` (default
+`https://hep-graph.vercel.app`), never from the request.
+
+Until December 2026 the page was written after a hash (`/atlas#/experiment/dune`). Those
+links are read for good, and rewritten to the form above when opened.
+
 ### 6b. Local map view
 
-The to-scale campus view (`#/map/<facility-slug>`) implements
+The to-scale campus view (`/atlas/map/<facility-slug>`) implements
 `docs/HEP_ATLAS_GEOMETRY.md` §4. It is a separate surface from the globe, not
 a zoom level of it: the globe is a sphere of facilities; this is a Web
 Mercator plan of one campus with a metre scale bar.

@@ -6,7 +6,9 @@ import { titleCase, fmtDate, buildIndex } from './model.js';
 import * as loader from './loader.js';
 import { tourMeta, tourSlug } from './tour-data.js';
 import { exportBar } from './research/list-export.js';
-import { RESULT_TYPE_HELP, RESULT_BANDS, resultBand } from './result-types.js';
+import { RESULT_TYPE_HELP, RESULT_BANDS, compareLandmarksFirst, resultBand } from './result-types.js';
+import { isPlainClick, routeHref } from './address.js';
+import { readableName } from './tex.js';
 
 let ctx = null; // { container, atlas, results, documents, navigate, getState, setTimelineYear }
 // Flat id->record index over atlas.json (same groups buildIndex covers:
@@ -26,7 +28,7 @@ let resultsSync = null;
  * left every document in the library blank.
  */
 function labelOf(record) {
-  return record.name || record.title || record.id;
+  return readableName(record);
 }
 
 /** The year of a record, from its date; there is no `year` field. */
@@ -101,11 +103,12 @@ function topicChildren(topics, parentId) {
 function renderTopicNode(topics, topic, depth = 0) {
   const children = topicChildren(topics, topic.id);
   const li = h('li', { class: depth === 0 ? 'topic-field' : null });
-  const link = h('a', { href: `#/topic/${topic.id.split(':')[1]}`, class: 'topic-link' }, topic.name);
+  const link = h('a', { href: routeHref({ type: 'topic', slug: topic.id.split(':')[1] }), class: 'topic-link' }, topic.name);
   // The globe highlight for the chosen topic is not set here: it follows the
   // route (app.js), so it stays for as long as the topic is open and goes when
   // the reader leaves it, whichever way they arrived (this tree, search, a link).
   link.addEventListener('click', (event) => {
+    if (!isPlainClick(event)) return;
     event.preventDefault();
     goto({ type: 'topic', slug: topic.id.split(':')[1] });
   });
@@ -151,9 +154,9 @@ const expIds = (result) => (result.experiment_ids || []).map(expKey).filter(Bool
 function sortResults(list, sortBy, experimentNames) {
   const arr = list.slice();
   if (sortBy === 'highlights') {
-    // Landmarks first: discoveries and first detections, then observations and
-    // evidence, then everything else; newest first within each band.
-    arr.sort((a, b) => (resultBand(a) - resultBand(b)) || (timeKey(b) - timeKey(a)));
+    // The hand-picked landmarks in their own order, then discoveries and first detections,
+    // observations and evidence, and everything else; newest first within each of those.
+    arr.sort((a, b) => compareLandmarksFirst(a, b) || (timeKey(b) - timeKey(a)));
   } else if (sortBy === 'experiment') {
     arr.sort((a, b) => {
       const an = experimentNames.get(expIds(a)[0]) || '';
@@ -288,8 +291,9 @@ function renderResultsMode() {
     const li = h('li', { class: 'result-row' });
     li.appendChild(h('span', { class: 'result-date' }, fmtDate(result.date) || String(yearOf(result) || '')));
     const main = h('div', { class: 'result-main' });
-    const link = h('a', { href: `#/result/${result.id.split(':')[1]}`, class: 'result-title' }, labelOf(result));
+    const link = h('a', { href: routeHref({ type: 'result', slug: result.id.split(':')[1] }), class: 'result-title' }, labelOf(result));
     link.addEventListener('click', (event) => {
+      if (!isPlainClick(event)) return;
       event.preventDefault();
       goto({ type: 'result', slug: result.id.split(':')[1] });
     });
@@ -454,7 +458,7 @@ function renderResultsMode() {
   );
   updateControlsSummary();
   // The same results, drawn by year and physics question (js/views/results-story.js).
-  const storyLink = h('a', { href: '#/view/results-story', class: 'results-story-link' }, 'See the results as a story');
+  const storyLink = h('a', { href: routeHref({ type: 'view', slug: 'results-story' }), class: 'results-story-link' }, 'See the results as a story');
   storyLink.addEventListener('click', (event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -470,8 +474,8 @@ function renderResultsMode() {
   ]);
   return h('div', { class: 'mode-body' }, [
     h('h2', {}, 'Results'),
-    h('p', { class: 'mode-lede results-lede' }, 'What the experiments found. Landmarks come first: discoveries and first detections, '
-      + 'then observations and evidence, then measurements, limits and milestones.'),
+    h('p', { class: 'mode-lede results-lede' }, 'What the experiments found. Hand-picked landmarks come first, from the Higgs boson and the top quark on; '
+      + 'then discoveries and first detections, observations and evidence, and measurements, limits and milestones.'),
     h('p', { class: 'mode-hint' }, storyLink),
     typeGuide,
     countEl,
@@ -587,13 +591,13 @@ function renderToursMode() {
 
   function row(tour) {
     const slug = tourSlug(tour.id);
-    const start = h('a', { href: `#/tour/${slug}?step=1`, class: 'primary-btn tour-start' }, 'Start the tour');
+    const start = h('a', { href: routeHref({ type: 'tour', slug }, { step: 1 }), class: 'primary-btn tour-start' }, 'Start the tour');
     start.addEventListener('click', (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       startTour(slug, false);
     });
-    const present = h('a', { href: `#/tour/${slug}?step=1&present=1`, class: 'text-btn tour-start-present' }, 'Present it');
+    const present = h('a', { href: routeHref({ type: 'tour', slug }, { step: 1, present: 1 }), class: 'text-btn tour-start-present' }, 'Present it');
     present.addEventListener('click', (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();

@@ -33,6 +33,7 @@ import * as provenance from './provenance.js';
 import {
   WORKING_TITLE, titleForSpecies, chainAt, yearsWithChain, ladderRows, tickLabel, speciesOf, speciesWord, rangeGeV,
 } from './proton-chain.js';
+import { routeHref } from './address.js';
 
 const CSS_HREF = '/atlas/proton.css';
 const DOT_MS_RING = 4200;
@@ -310,7 +311,7 @@ export function createPlayer(host) {
 
   function recordLink(record, text) {
     const route = routeOf(record.id);
-    const a = h('a', { class: 'entity-link', href: `#/${route.type}/${route.slug}` }, text || 'Open the record');
+    const a = h('a', { class: 'entity-link', href: routeHref(route) }, text || 'Open the record');
     a.addEventListener('click', (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();

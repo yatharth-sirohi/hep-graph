@@ -137,7 +137,7 @@ out.route = {
     const r = route.resolveArg(input.atlas, 'dune,nope,hyper-kamiokande,juno,lz,xenonnt');
     return { shown: r.experiments.map((e) => e.id), unknown: r.unknown, extra: r.extra.map((e) => e.id) };
   })(),
-  hash: route.compareHash(['dune', 'juno']),
+  href: route.compareHref(['dune', 'juno']),
   entry: route.compareSearchEntries(),
 };
 
@@ -186,7 +186,7 @@ out.compare = {
   rangeLabel: rows.buildComparison({ atlas: input.atlas, results, timelineState: { range: [2015, 2020] } }, route.resolveArg(input.atlas, 'dune,juno').experiments).rows[0].label,
 };
 function lineLabel(l) { return `${l.label || ''}${l.text}`; }
-const csvText = rows.comparisonCsv(three, { dataVersion: 'abc123', accessed: '2026-10-26', link: 'http://x/atlas/#/view/compare/dune' });
+const csvText = rows.comparisonCsv(three, { dataVersion: 'abc123', accessed: '2026-10-26', link: 'http://x/atlas/view/compare/dune' });
 out.compareCsv = csvText;
 let threw = false;
 try {
@@ -198,7 +198,7 @@ out.csvNeedsSources = threw;
 // ---- the list exports
 const sourcesById = input.sources;
 const resultSample = ['result:atlas-higgs-observation-2012', 'result:juno-oscillation-parameters-2026'].map((id) => results.get(id));
-const rowsR = lists.resultRows(resultSample, { atlas: input.atlas, provenance: input.provenance, sourcesById, base: 'http://h/atlas/' });
+const rowsR = lists.resultRows(resultSample, { atlas: input.atlas, provenance: input.provenance, sourcesById, base: 'http://h' });
 const files2 = lists.listFiles('results', rowsR, { dataVersion: 'v1', accessed: '2026-10-26', filter: 'Year: 2012; sorted by date', shown: 2, total: 109, link: 'http://h/atlas/?m=results' });
 out.lists = { rows: rowsR, csv: files2.csv, json: JSON.parse(files2.json), header: files2.header };
 
@@ -409,7 +409,7 @@ def test_the_route_names_two_to_four_experiments_and_reports_what_it_drops(out: 
         "unknown": ["nope"],
         "extra": ["experiment:xenonnt"],
     }
-    assert out["route"]["hash"] == "#/view/compare/dune,juno"
+    assert out["route"]["href"] == "/atlas/view/compare/dune,juno"
     assert out["route"]["entry"][0]["id"] == "view:compare/" and "compare" in out["route"]["entry"][0]["aliases"]
 
 
@@ -446,7 +446,7 @@ def test_dune_hyper_k_and_juno_side_by_side(out: dict) -> None:
     assert c["energy"][0][0].startswith("Energy regime: GeV-scale accelerator neutrinos")
     assert c["depth"][1] == ["Depth: 650 m of rock at the detector centre", "Water-equivalent depth: 1750 m.w.e."]
     assert c["tech"] == [["Liquid-Argon TPC"], ["Water Cherenkov"], ["Liquid Scintillator"]]
-    assert c["results"][1] == []
+    assert [line[:13] for line in c["results"][1]] == ["2026-02-16 · "], "Hyper-Kamiokande's cavern: a milestone, not a measurement"
     assert c["results"][2][0].startswith("2025-11-18 · ")
     assert c["collab"][0] == ["1,500 members (as of 2026-09)", "228 institutions in 38 countries"]
     assert c["sourceCount"] > 10
@@ -476,7 +476,7 @@ def test_the_compare_csv_is_exactly_the_table_with_a_citations_column(out: dict)
     assert all(len(row) == 5 for row in lines)
     by_label = {row[0]: row for row in lines[1:]}
     assert by_label["Baseline"][1:4] == ["Baseline: 1285 km", "Baseline (J-PARC to Hyper-Kamiokande): ~295 km", "Baseline to reactor cores: ~52.5 km"]
-    assert by_label["Energy"][2] == "not recorded" and by_label["Key results, with dates"][2] == "not recorded"
+    assert by_label["Energy"][2] == "not recorded" and "cavern" in by_label["Key results, with dates"][2]
     assert by_label["Baseline"][4].startswith("DUNE: https://") and "Hyper-Kamiokande: https://" in by_label["Baseline"][4]
     # The citations are URLs, each attributed to its experiment.
     for row in lines[1:]:
@@ -494,7 +494,7 @@ def test_the_list_exports_carry_ids_names_dates_identifiers_and_source_urls(out:
     assert first["id"] == "result:atlas-higgs-observation-2012"
     assert first["doi"] == "10.1016/j.physletb.2012.08.020" and first["arxiv"] == "1207.7214"
     assert first["experiments"] == ["ATLAS"] and first["experiment_ids"] == ["experiment:atlas"]
-    assert first["atlas_url"] == "http://h/atlas/#/result/atlas-higgs-observation-2012"
+    assert first["atlas_url"] == "http://h/atlas/result/atlas-higgs-observation-2012"
     assert first["source_urls"] and all(u.startswith("http") for u in first["source_urls"])
     assert len(first["source_urls"]) == len(set(first["source_urls"]))
     text = lists["csv"]

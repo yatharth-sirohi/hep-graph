@@ -74,7 +74,7 @@ fs.mkdirSync(out,{recursive:true});
    assert.equal(await page.locator('#osc-baseline').inputValue(),'j-parc-neutrino');
    assert.equal(await page.locator('#osc-energy').inputValue(),'2');
    assert.match(await page.locator('#osc-baseline-error').innerText(),/8\.70.*outside.*0\.2.*8/);
-   assert.match(page.url(),/#\/view\/beam-section\/j-parc-neutrino$/);
+   assert.match(new URL(page.url()).pathname, /^\/atlas\/view\/beam-section\/j-parc-neutrino$/);
    await keep.focus();await page.keyboard.press('Space');
    assert.equal(await page.locator('#osc-baseline-error').isVisible(),false);
    await page.locator('#osc-baseline').selectOption('lbnf');

@@ -270,7 +270,7 @@ async function openResultsControls(page) {
     // proves Enter asks for the query again rather than doing nothing.
     await p.keyboard.press("Enter");
     const type = first.text.split(" — ").pop().toLowerCase();
-    await p.waitForFunction((prefix) => location.hash.startsWith(prefix), `#/${type}/`);
+    await p.waitForFunction((prefix) => location.pathname.startsWith(prefix), `/atlas/${type}/`);
     await p.locator("#detail-panel h2").waitFor();
     // Escape inside the search box belongs to the search box, not to the open panel.
     await p.locator("#atlas-search").click();
@@ -358,10 +358,10 @@ async function openResultsControls(page) {
     assert.deepEqual(card.links.map((l) => {
       const url = new URL(l.href, `${base}/atlas`);
       for (const key of ["data", "embed", "theme"]) url.searchParams.delete(key);
-      return `${url.search}${url.hash}`;
+      return `${url.pathname}${url.search}`;
     }), [
-      "?m=tours", "?step=5&e=2.5#/tour/neutrino-beams-through-the-earth", "?step=6#/tour/higgs-hunt", "?step=6#/tour/going-underground-dark-matter",
-      "?ce=450#/view/energy-frontier/collision",
+      "/atlas?m=tours", "/atlas/tour/neutrino-beams-through-the-earth?step=5&e=2.5", "/atlas/tour/higgs-hunt?step=6", "/atlas/tour/going-underground-dark-matter?step=6",
+      "/atlas/view/energy-frontier/collision?ce=450",
     ]);
     assert.deepEqual(card.links.map((l) => l.text), [
       "Follow a guided tour", "Why do neutrino beams go through the Earth?", "How did ATLAS and CMS establish the Higgs discovery?",
@@ -371,10 +371,10 @@ async function openResultsControls(page) {
 
     // Every question lands on something real, and dismisses the card on the way.
     const expectations = [
-      { text: "Why do neutrino beams go through the Earth?", href: "?step=5&e=2.5#/tour/neutrino-beams-through-the-earth", view: /Beam through the Earth/, url: /#\/tour\/neutrino-beams-through-the-earth$/ },
-      { text: "How did ATLAS and CMS establish the Higgs discovery?", href: "?step=6#/tour/higgs-hunt", view: /Results as a story/, url: /#\/tour\/higgs-hunt$/ },
-      { text: "Why are some detectors underground?", href: "?step=6#/tour/going-underground-dark-matter", view: /Going underground/, url: /#\/tour\/going-underground-dark-matter$/ },
-      { text: "Why do colliders reach higher collision energies?", href: "?ce=450#/view/energy-frontier/collision", view: /Collision energies/, url: /#\/view\/energy-frontier\/collision$/ },
+      { text: "Why do neutrino beams go through the Earth?", href: "/atlas/tour/neutrino-beams-through-the-earth?step=5&e=2.5", view: /Beam through the Earth/, url: /^\/atlas\/tour\/neutrino-beams-through-the-earth$/ },
+      { text: "How did ATLAS and CMS establish the Higgs discovery?", href: "/atlas/tour/higgs-hunt?step=6", view: /Results as a story/, url: /^\/atlas\/tour\/higgs-hunt$/ },
+      { text: "Why are some detectors underground?", href: "/atlas/tour/going-underground-dark-matter?step=6", view: /Going underground/, url: /^\/atlas\/tour\/going-underground-dark-matter$/ },
+      { text: "Why do colliders reach higher collision energies?", href: "/atlas/view/energy-frontier/collision?ce=450", view: /Collision energies/, url: /^\/atlas\/view\/energy-frontier\/collision$/ },
     ];
     for (const expected of expectations) {
       await p.getByRole("link", { name: expected.text, exact: false }).click();
@@ -386,7 +386,7 @@ async function openResultsControls(page) {
         await p.locator("#detail-panel h2").waitFor();
         assert.match(await p.locator("#detail-panel h2").innerText(), expected.panel, `${expected.href} opens its record`);
       }
-      assert.match(p.url(), expected.url);
+      assert.match(new URL(p.url()).pathname, expected.url);
       assert.equal(await p.evaluate(() => window.localStorage.getItem("hep-atlas.start-here")), "dismissed");
       // Reopen from the footer for the next one: it reopens, and aria-expanded follows.
       await p.locator("#start-here-link").click();
@@ -515,7 +515,7 @@ async function openResultsControls(page) {
     });
     assert.equal(higgs.where, "Where: CERN (local map)");
     assert.match(higgs.companions, /^Announced the same day at CERN: CMS \u2014 Observation of a new boson at a mass of 125 GeV$/);
-    assert.equal(higgs.companionHref, "#/result/cms-higgs-boson-observation-2012");
+    assert.equal(higgs.companionHref, "/atlas/result/cms-higgs-boson-observation-2012");
     assert.equal(higgs.order, true, "the summary, then the place, then the paper announced with it");
     assert.ok(higgs.whereTop < higgs.viewport - 120, `the place is on the first screen, got y=${higgs.whereTop}`);
     // The pair is symmetric: CMS's page names ATLAS's.
@@ -600,7 +600,7 @@ async function openResultsControls(page) {
     }
     await p.goto(`${base}/atlas#/facility/cern`);
     await p.locator("#detail-panel .local-map-header a").click();
-    await p.waitForFunction(() => location.hash === "#/map/cern");
+    await p.waitForFunction(() => location.pathname === "/atlas/map/cern");
     await ctx.close();
   });
 
@@ -836,7 +836,7 @@ async function openResultsControls(page) {
       await p.locator("#detail-panel .result-where").waitFor();
       assert.match(await p.locator("#detail-panel .result-where").innerText(), /^Where: CERN \(local map\)$/);
       await p.locator("#detail-panel .result-where a", { hasText: "local map" }).click();
-      await p.waitForFunction(() => location.hash === "#/map/cern");
+      await p.waitForFunction(() => location.pathname === "/atlas/map/cern");
       await ctx.close();
     });
 
@@ -914,7 +914,7 @@ async function openResultsControls(page) {
   for (const [type, meta] of Object.entries(DETAIL_ENTITIES)) {
     const typeLabel = type[0].toUpperCase() + type.slice(1);
     const resultLabel = `${meta.name} — ${typeLabel}`;
-    const hashRe = new RegExp(`#/${type}/${meta.slug}$`);
+    const address = `/atlas/${type}/${meta.slug}`;
 
     await record(`${typeLabel} panel: search finds "${meta.name}", opens its panel, and Escape returns focus to search`, async () => {
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 960 } });
@@ -931,7 +931,7 @@ async function openResultsControls(page) {
 
       await p.locator("#detail-panel h2", { hasText: meta.name }).waitFor({ timeout: 10000 });
       assert.equal(await p.locator("#detail-panel").isHidden(), false);
-      assert.match(p.url(), hashRe, `selecting "${meta.name}" from search must route to #/${type}/${meta.slug}`);
+      assert.equal(new URL(p.url()).pathname, address, `selecting "${meta.name}" from search must route to ${address}`);
 
       // §23: focus returning to the trigger — whatever had focus when this
       // entity was opened. A `mousedown`-level preventDefault in search.js
@@ -941,7 +941,7 @@ async function openResultsControls(page) {
       await p.waitForFunction(() => document.getElementById("detail-panel").classList.contains("hidden"));
       const focusedId = await p.evaluate(() => document.activeElement && document.activeElement.id);
       assert.equal(focusedId, "atlas-search", `expected focus back on #atlas-search after Escape, got "${focusedId}"`);
-      assert.doesNotMatch(p.url(), /#\//, "Escape must clear the entity hash from the URL");
+      assert.doesNotMatch(new URL(p.url()).pathname, /^\/atlas\//, "Escape must clear the entity hash from the URL");
       await ctx.close();
     });
 
@@ -954,12 +954,12 @@ async function openResultsControls(page) {
       // for an unrecognised type, so navigate() rewrites the URL and the
       // cold link's route is silently dropped before the panel ever opens.
       await p.locator("#detail-panel h2", { hasText: meta.name }).waitFor({ timeout: 15000 });
-      assert.match(p.url(), hashRe, "a cold link must keep its hash once the panel has rendered");
+      assert.equal(new URL(p.url()).pathname, address, "a cold link must keep its address once the panel has rendered");
       await p.waitForFunction(() => document.getElementById("timeline-readout").textContent.trim() === "2020");
 
       await p.reload();
       await p.locator("#detail-panel h2", { hasText: meta.name }).waitFor({ timeout: 15000 });
-      assert.match(p.url(), hashRe, "reloading a deep link must restore the same entity route");
+      assert.equal(new URL(p.url()).pathname, address, "reloading a deep link must restore the same entity route");
       await p.waitForFunction(() => document.getElementById("timeline-readout").textContent.trim() === "2020");
       await ctx.close();
     });
@@ -974,11 +974,11 @@ async function openResultsControls(page) {
       await p.locator("#atlas-search").fill(meta.name);
       await p.locator(".search-result", { hasText: resultLabel }).first().click();
       await p.locator("#detail-panel h2", { hasText: meta.name }).waitFor({ timeout: 10000 });
-      assert.match(p.url(), hashRe);
+      assert.equal(new URL(p.url()).pathname, address);
 
       await p.goBack();
       await p.waitForFunction(() => document.getElementById("detail-panel").classList.contains("hidden"), { timeout: 10000 });
-      assert.doesNotMatch(p.url(), /#\//, "back must return to the pre-panel state (no entity hash)");
+      assert.doesNotMatch(new URL(p.url()).pathname, /^\/atlas\//, "back must return to the pre-panel state (no entity hash)");
       await ctx.close();
     });
   }
@@ -1331,6 +1331,7 @@ async function openResultsControls(page) {
       }, null, { timeout: 40000 });
       const promised = await p.locator(".export-dim").nth(preset === "slide" ? 0 : 1).innerText();
       const notes = await p.locator(".export-notes").innerText();
+      const lede = await p.locator(".export-lede").innerText();
       const [download] = await Promise.all([p.waitForEvent("download"), p.locator(".export-download").click()]);
       const bytes = fs.readFileSync(await download.path());
       const last = await p.evaluate(() => window.__hepAtlasExport.last);
@@ -1371,7 +1372,7 @@ async function openResultsControls(page) {
           titleTextPixels: count(0, 4, 700, 80, (r, g, b) => r > 200 && g > 200 && b > 200),
         };
       }, bytes.toString("base64"));
-      return { promised, notes, last, sample, name: download.suggestedFilename(), bytes: bytes.length };
+      return { promised, notes, lede, last, sample, name: download.suggestedFilename(), bytes: bytes.length };
     };
 
     await record("Export image: the globe and a local map each give a non-blank PNG of the promised size, with title, year and citation drawn", async () => {
@@ -1391,7 +1392,7 @@ async function openResultsControls(page) {
         assert.ok(out.sample.footerTextPixels > 150, `the citation footer is drawn (${out.sample.footerTextPixels} text px)`);
         assert.ok(out.sample.titleTextPixels > 200, "the title is drawn");
         assert.equal(out.last.footerLines.length, 1, "a globe's footer is the citation alone");
-        assert.match(out.last.footerLines[0], /^HEP Atlas — hep-graph\.vercel\.app\/atlas — data version \S+ — accessed \d{4}-\d{2}-\d{2}$/);
+        assert.match(out.last.footerLines[0], /^HEP Atlas — hep-graph\.vercel\.app\/atlas — data version .+ — accessed \d{4}-\d{2}-\d{2}$/);
         assert.equal(out.last.timeline, "1998");
       }
       await p.keyboard.press("Escape");
@@ -1450,7 +1451,7 @@ async function openResultsControls(page) {
       await p.locator(".print-sheet-btn").click();
       await p.waitForFunction(() => window.__printCalls > 0, null, { timeout: 45000 });
       assert.equal(await p.locator("#print-sheet").isHidden(), true, "the sheet is not on screen");
-      assert.equal(new URL(p.url()).hash, `#/facility/${slug}`, "the reader is put back where they were");
+      assert.equal(new URL(p.url()).pathname, `/atlas/facility/${slug}`, "the reader is put back where they were");
       await p.emulateMedia({ media: "print" });
       const seen = await p.evaluate(() => {
         const shown = (sel) => {
@@ -1481,7 +1482,7 @@ async function openResultsControls(page) {
       assert.equal(seen.sheet, true, "the sheet prints");
       assert.equal(seen.title, sheetFacility.name);
       assert.ok(seen.kind.length > 8, "kind and status are on the sheet");
-      assert.match(seen.foot, /hep-graph\.vercel\.app\/atlas — data version \S+ — accessed \d{4}-\d{2}-\d{2}/);
+      assert.match(seen.foot, /hep-graph\.vercel\.app\/atlas — data version .+ — accessed \d{4}-\d{2}-\d{2}/);
       assert.equal(seen.interactive, 0, "nothing interactive is on the sheet");
       for (const heading of ["What it is", "Key specifications", "Experiments hosted", "Sources"]) {
         if (heading === "What it is" && !(sheetFacility.summary && sheetFacility.summary.plain)) continue;
@@ -1532,9 +1533,9 @@ async function openResultsControls(page) {
             assert.ok(out.sample.footerTextPixels > 150 && out.sample.titleTextPixels > 200, `${name}: the citation and the title are drawn`);
             assert.ok(out.sample.distinctColours > 6, `${name}: the figure is not blank (${out.sample.distinctColours} colours)`);
             assert.ok(out.sample.figureLightPixels > 400, `${name}: the text of the figure is drawn (${out.sample.figureLightPixels} pale pixels)`);
-            assert.match(out.last.footerLines[0], /^HEP Atlas — hep-graph\.vercel\.app\/atlas — data version \S+ — accessed \d{4}-\d{2}-\d{2}$/);
-            assert.ok(out.last.footerLines[1].endsWith(`#/view/${hash.slice("#/view/".length)}`), `${name}: the footer carries the address of the view: ${out.last.footerLines[1]}`);
-            assert.match(out.notes, /the figure of this view/i, `${name}: the dialog says what is in the image`);
+            assert.match(out.last.footerLines[0], /^HEP Atlas — hep-graph\.vercel\.app\/atlas — data version .+ — accessed \d{4}-\d{2}-\d{2}$/);
+            assert.ok(out.last.footerLines[1].endsWith(`/atlas/view/${hash.slice("#/view/".length)}`), `${name}: the footer carries the address of the view: ${out.last.footerLines[1]}`);
+            assert.match(out.lede, /the figure (of this view|on screen)/i, `${name}: the dialog says what is in the image`);
           }
           await p.keyboard.press("Escape");
         }
@@ -2061,7 +2062,7 @@ async function openResultsControls(page) {
         await p.keyboard.press("Escape");
         await waitForSel(p, null);
         assert.ok(!decodeURIComponent(p.url()).includes("sel="), "Escape clears the selection");
-        assert.ok(decodeURIComponent(p.url()).includes(`#/map/${mapSlug}`), "Escape stays on the map route");
+        assert.ok(decodeURIComponent(p.url()).includes(`/atlas/map/${mapSlug}`), "Escape stays on the map route");
         await mapContext.close();
       });
 
@@ -2635,11 +2636,15 @@ async function openResultsControls(page) {
       }
       return out;
     });
-    const order = ["Discoveries and first detections", "Observations, evidence and anomalies", "Measurements, limits and milestones"];
+    const order = ["Landmarks", "Discoveries and first detections", "Observations, evidence and anomalies", "Measurements, limits and milestones"];
     assert.deepEqual(bands.map((band) => band.label), order.filter((label) => bands.some((band) => band.label === label)),
       "landmarks first: the bands in order");
-    for (const band of bands) {
+    // The landmarks keep the order they were picked in (tests/test_atlas_landmarks.py); the rest are newest first.
+    for (const band of bands.filter((one) => one.label !== "Landmarks")) {
       assert.deepEqual(band.dates, [...band.dates].sort((a, b) => b - a), `${band.label}: newest first within the band`);
+    }
+    if (!dataTree) { // the fixture results have ids of their own, so its landmarks are not the Atlas's
+      assert.match(await page.locator("#results-mode-list .result-row .result-title").first().innerText(), /Higgs/i, "the list opens with the Higgs boson");
     }
   });
 
@@ -3136,7 +3141,7 @@ async function openResultsControls(page) {
         await page.evaluate((hash) => { window.location.hash = hash; }, `#/result/${slug}`);
         await page.waitForFunction((want) => {
           const heading = document.querySelector("#detail-panel h2");
-          return !!heading && !!document.querySelector("#detail-panel .result-lede") && window.location.hash === `#/result/${want}`;
+          return !!heading && !!document.querySelector("#detail-panel .result-lede") && window.location.pathname === `/atlas/result/${want}`;
         }, slug);
         const seen = await page.evaluate(() => ({
           text: document.getElementById("detail-panel").innerText,
@@ -3161,7 +3166,7 @@ async function openResultsControls(page) {
       assert.match(await excerpt.locator(".quote-text").innerText(), /638\.0 ± 132\.8/);
       // A quote that is only the paper's title is not repeated under the lede.
       await page.evaluate(() => { window.location.hash = "#/result/belle-d0-mixing-evidence-2007"; });
-      await page.waitForFunction(() => location.hash.endsWith("belle-d0-mixing-evidence-2007") && !!document.querySelector("#detail-panel .result-lede"));
+      await page.waitForFunction(() => location.pathname.endsWith("belle-d0-mixing-evidence-2007") && !!document.querySelector("#detail-panel .result-lede"));
       assert.equal(await page.locator("#detail-panel .result-excerpt").count(), 0, "a quote that is the title is not shown again");
     });
 
@@ -3302,7 +3307,7 @@ async function openResultsControls(page) {
   }
 
   await record("An experiment without curated results says so as absence from the Atlas, not as an empty section", async () => {
-    const noResultsExperiment = process.env.HEP_ATLAS_DATA === "generated" ? "abracadabra" : "belle";
+    const noResultsExperiment = process.env.HEP_ATLAS_DATA === "generated" ? "cmb-s4" : "belle";
     await page.goto(`${base}/atlas${dataTree}#/experiment/${noResultsExperiment}`);
     await page.locator("#detail-panel h2").waitFor();
     const { text, hasCoverageLink, headings } = await omittedNote(page);
@@ -3315,10 +3320,10 @@ async function openResultsControls(page) {
 
   if (process.env.HEP_ATLAS_DATA === "generated") {
     await record("A proposed experiment with no results says so is not yet operating, not 'not curated'", async () => {
-      // experiment:cupid is `proposed` with no result_ids in the generated
+      // experiment:cdex-50 is `proposed` with no result_ids in the generated
       // bundle — a scientifically meaningful absence (nothing to report yet),
       // distinct from a curation gap, so it gets its own wording.
-      await page.goto(`${base}/atlas${dataTree}#/experiment/cupid`);
+      await page.goto(`${base}/atlas${dataTree}#/experiment/cdex-50`);
       await page.locator("#detail-panel h2").waitFor();
       const { text } = await omittedNote(page);
       assert.match(text, /Results \(not yet operating, none expected\)/, `got: ${text}`);
@@ -3335,7 +3340,7 @@ async function openResultsControls(page) {
       freshPage.on("response", (response) => { if (response.status() >= 400) failedRequests.push(`${response.status()} ${response.url()}`); });
       const consoleErrors = [];
       freshPage.on("console", (message) => { if (message.type() === "error") consoleErrors.push(message.text()); });
-      await freshPage.goto(`${base}/atlas${dataTree}#/collaboration/abracadabra`);
+      await freshPage.goto(`${base}/atlas${dataTree}#/collaboration/nist-bl3`);
       await freshPage.locator("#detail-panel h2").waitFor();
       const panelText = await freshPage.locator("#detail-panel").innerText();
       assert.match(panelText, /Institution roster not yet curated for this collaboration\./);
@@ -3347,6 +3352,25 @@ async function openResultsControls(page) {
       assert.deepEqual(failedRequests, [], "opening a collaboration without a roster must not request a bundle the manifest does not list");
       assert.deepEqual(consoleErrors, [], "and must not log a console error");
       await freshContext.close();
+    });
+
+    await record("A roster read from a paper says so and lists its institutions by country; an institution lists every collaboration it is known in", async () => {
+      await page.goto(`${base}/atlas/collaboration/daya-bay`);
+      await page.locator("#detail-panel .membership-count").waitFor();
+      assert.match(await page.locator("#detail-panel .membership-count").innerText(), /^\d+ institutions listed on a collaboration paper of \d{4}-\d{2}\. Others may have been members before or after it$/);
+      assert.equal(await page.locator("#view-on-globe").isEnabled(), true, "the roster can be put on the globe");
+      const section = page.locator("#detail-panel details.panel-section", { has: page.locator("summary", { hasText: /^Institutions/ }) });
+      const count = Number((await section.locator(".section-count").innerText()).trim());
+      await section.locator("summary").click();
+      assert.equal(await section.locator("li a.entity-link").count(), count, "the list is as long as it says");
+      assert.match(await section.locator("h4").first().innerText(), /^[A-Z][^()]+ \(\d+\)$/, "grouped under a country's name, not its code");
+      await section.locator("li a", { hasText: "Brookhaven National Laboratory" }).click();
+      await page.waitForFunction(() => /^\/atlas\/institution\/brookhaven/.test(window.location.pathname));
+      const known = page.locator("#detail-panel details.panel-section", { has: page.locator("summary", { hasText: /^Collaborations/ }) });
+      await known.waitFor();
+      assert.match(await page.locator("#detail-panel").innerText(), /Membership in Daya Bay Collaboration/, "the one it was reached from is described");
+      const rows = await known.locator("li").allInnerTexts();
+      assert.ok(rows.length > 10 && rows.some((row) => /^Daya Bay Collaboration on a paper, \d{4}-\d{2}$/.test(row)), rows.slice(0, 5).join(" | "));
     });
   }
 
@@ -3470,24 +3494,24 @@ async function openResultsControls(page) {
     assert.match(await cta.innerText(), /Beam through the Earth/);
     await cta.click();
     await p.locator("#view-host:not(.hidden) svg.bs-svg").first().waitFor();
-    assert.match(p.url(), /#\/view\/beam-section\/lbnf$/);
+    assert.match(new URL(p.url()).pathname, /^\/atlas\/view\/beam-section\/lbnf$/);
     assert.equal(await p.locator("#detail-panel").isHidden(), true, "the record panel steps aside");
     assert.equal(await p.locator("#view-title").innerText(), "Beam through the Earth");
     // The browser's Back returns to the beamline and Forward to the view.
     await p.goBack();
     await p.locator("#detail-panel h2").waitFor();
-    assert.match(p.url(), /#\/beamline\/lbnf$/);
+    assert.match(new URL(p.url()).pathname, /^\/atlas\/beamline\/lbnf$/);
     await p.goForward();
     await p.locator("#view-host:not(.hidden) svg.bs-svg").first().waitFor();
     // The back control and Escape both return to where the reader came from.
     await p.locator("#view-back").click();
     await p.locator("#detail-panel h2").waitFor();
-    assert.match(p.url(), /#\/beamline\/lbnf$/);
+    assert.match(new URL(p.url()).pathname, /^\/atlas\/beamline\/lbnf$/);
     await p.locator("#detail-panel .beam-section-link").first().click();
     await p.locator("#view-host:not(.hidden) svg.bs-svg").first().waitFor();
     await p.keyboard.press("Escape");
     await p.locator("#detail-panel h2").waitFor();
-    assert.match(p.url(), /#\/beamline\/lbnf$/);
+    assert.match(new URL(p.url()).pathname, /^\/atlas\/beamline\/lbnf$/);
     // The experiment panel carries a link per baseline row.
     await p.goto(viewURL("#/experiment/dune"));
     await p.locator("#detail-panel .beam-section-links a").first().waitFor();
@@ -3502,7 +3526,7 @@ async function openResultsControls(page) {
     await p.locator(".search-result.is-active").waitFor();
     await p.locator("#atlas-search").press("Enter");
     await p.locator("#view-host:not(.hidden) svg.bs-svg").first().waitFor();
-    assert.match(p.url(), /#\/view\/beam-section\/lbnf$/);
+    assert.match(new URL(p.url()).pathname, /^\/atlas\/view\/beam-section\/lbnf$/);
     // A pasted link with the year query keeps the year; an unknown row is an error, not a default figure.
     await p.goto(viewURL("#/view/beam-section/lbnf", "?y=1999"));
     await p.locator(".bs-fig-a svg.bs-svg").waitFor();
@@ -3631,7 +3655,8 @@ async function openResultsControls(page) {
     assert.equal(await p.locator(".ug-depth-list li").count(), depthOnly.length, "sites with a depth and no flux are listed under the chart");
     // The three LNGS halls are three labelled points.
     const labels = await p.locator("#ug-chart .ch-label").allTextContents(); // SVG text has no innerText
-    for (const hall of ["LNGS Hall A", "LNGS Hall B", "LNGS Hall C"]) assert.ok(labels.includes(hall), `${hall} is labelled`);
+    // A site chosen for the flux comparison carries its letter first ("A · LNGS Hall C").
+    for (const hall of ["LNGS Hall A", "LNGS Hall B", "LNGS Hall C"]) assert.ok(labels.some((label) => label === hall || label.endsWith(` · ${hall}`)), `${hall} is labelled`);
     // Log axis ticks are written with superscripts, and the SVG names and describes itself.
     const ticks = await p.locator("#ug-chart .ch-tick-label").allTextContents();
     for (const tick of ["10⁻¹⁰", "10⁻⁸", "10⁻⁶"]) assert.ok(ticks.includes(tick), `the flux axis is ticked ${tick}`);
@@ -3647,7 +3672,7 @@ async function openResultsControls(page) {
     // A point opens its site.
     await p.locator('#ug-chart .ch-point[data-id="site:juno-jiangmen-underground-lab"]').click();
     await p.locator("#detail-panel h2").waitFor();
-    assert.match(p.url(), /#\/site\/juno-jiangmen-underground-lab$/);
+    assert.match(new URL(p.url()).pathname, /^\/atlas\/site\/juno-jiangmen-underground-lab$/);
     assert.match(await p.locator("#detail-panel h2").innerText(), /JUNO/);
     // Method: the copied conversion is stated, and every input is listed with its source once opened.
     await p.goBack();
@@ -3719,7 +3744,7 @@ async function openResultsControls(page) {
     // A point opens its accelerator.
     await p.locator('#ef-chart .ch-point[data-id="accelerator:lhc#0"]').click();
     await p.locator("#detail-panel h2").waitFor();
-    assert.match(p.url(), /#\/accelerator\/lhc/);
+    assert.match(new URL(p.url()).pathname, /^\/atlas\/accelerator\/lhc/);
     assert.match(await p.locator("#detail-panel h2").innerText(), /Large Hadron Collider/);
     // Method: which field each point used, and the copied conversion.
     await p.goBack();
@@ -3744,16 +3769,16 @@ async function openResultsControls(page) {
     assert.match(await link.innerText(), /Going underground/);
     await link.click();
     await p.locator("#ug-chart svg.ch-svg").waitFor();
-    assert.match(p.url(), /#\/view\/underground$/);
+    assert.match(new URL(p.url()).pathname, /^\/atlas\/view\/underground$/);
     await p.locator("#view-back").click();
     await p.locator("#detail-panel h2").waitFor();
-    assert.match(p.url(), /#\/facility\/lngs$/);
+    assert.match(new URL(p.url()).pathname, /^\/atlas\/facility\/lngs$/);
     await p.goto(viewURL("#/accelerator/lhc"));
     await p.locator("#detail-panel .chart-link").first().waitFor();
     assert.match(await p.locator("#detail-panel .chart-link").first().innerText(), /The energy frontier[\s\S]*13\.6 TeV \(2022\)/);
     await p.locator("#detail-panel .chart-link").first().click();
     await p.locator("#ef-chart svg.ch-svg").waitFor();
-    assert.match(p.url(), /#\/view\/energy-frontier$/);
+    assert.match(new URL(p.url()).pathname, /^\/atlas\/view\/energy-frontier$/);
     // A machine the chart cannot place says why on its own panel.
     await p.goto(viewURL("#/accelerator/kekb"));
     await p.locator("#detail-panel .chart-link").first().waitFor();
@@ -3766,7 +3791,7 @@ async function openResultsControls(page) {
       assert.match(await p.locator(".search-result").first().innerText(), new RegExp(title), `"${query}" leads to ${title}`);
       await p.locator("#atlas-search").press("Enter");
       await p.locator("#view-host:not(.hidden) svg.ch-svg").first().waitFor();
-      assert.match(p.url(), new RegExp(`#/view/${route}$`));
+      assert.equal(new URL(p.url()).pathname, `/atlas/view/${route}`);
     }
     // The site's own panel carries the flux the chart plots.
     await p.goto(viewURL("#/site/lngs-hall-c"));
@@ -3885,7 +3910,7 @@ async function openResultsControls(page) {
     assert.equal(await p.locator(".pv-hg-error").getAttribute("role"), "alert");
     assert.match(await p.locator(".pv-hg-error").innerText(), /could not be reached[\s\S]*not an empty record/i);
     assert.ok((await p.locator(".pv-globe-link").count()) >= 1, "a collaboration with a roster offers the globe");
-    assert.match(await p.locator(".pv-globe-link").first().getAttribute("href"), /m=collab&c=[a-z0-9-]+#\/collaboration\//);
+    assert.match(await p.locator(".pv-globe-link").first().getAttribute("href"), /^\/atlas\/collaboration\/[a-z0-9-]+\?(.*&)?m=collab&c=[a-z0-9-]+$/);
     // A table row's collaboration opens its panel in this page (the SPA's own routing).
     await p.locator(".pv-table tbody tr a.entity-link").first().click();
     await p.locator("#detail-panel h2").waitFor();
@@ -3928,7 +3953,7 @@ async function openResultsControls(page) {
     const matched = p.locator("#detail-panel .hg-people-list li");
     assert.ok(await matched.count() >= 1, "the people the Atlas matched to INSPIRE author ids are listed");
     assert.match(await matched.first().locator("a.hep-graph-link").getAttribute("href"), /^\/\?source=\d+$/);
-    assert.match(await matched.first().locator("a.entity-link").getAttribute("href"), /^#\/view\/person\/\d+$/);
+    assert.match(await matched.first().locator("a.entity-link").getAttribute("href"), /^\/atlas\/view\/person\/\d+(\?|$)/);
     // The experiment panel carries the same section through its collaboration.
     await p.goto(viewURL("#/experiment/dune"));
     await p.locator("#detail-panel .hg-people-link").waitFor({ state: "attached" });
@@ -3937,7 +3962,7 @@ async function openResultsControls(page) {
     await p.locator("#detail-panel .hg-people-list li a.entity-link").first().evaluate((a) => a.closest("details").setAttribute("open", ""));
     await p.locator("#detail-panel .hg-people-list li a.entity-link").first().click();
     await p.locator(".pv-partial").waitFor();
-    assert.match(p.url(), /#\/view\/person\/\d+$/);
+    assert.match(new URL(p.url()).pathname, /^\/atlas\/view\/person\/\d+$/);
 
     // The person endpoint answered 503 (a person the local server can answer may get a 200;
     // no other failure), and that 503 is the only console error (where the engine logs one).
@@ -3984,7 +4009,7 @@ async function openResultsControls(page) {
     assert.equal(dom.find((m) => m.id === "result:icecube-galactic-plane-neutrinos-2023").form, "observation");
     // Lanes: a header that opens its topic, and a table of every mark.
     assert.ok((await p.locator(".rs-lane").count()) >= 15);
-    assert.match(await p.locator("a.rs-lane-link").first().getAttribute("href"), /^#\/topic\//);
+    assert.match(await p.locator("a.rs-lane-link").first().getAttribute("href"), /^\/atlas\/topic\//);
     assert.ok((await p.locator(".rs-table-details tbody tr").count()) === results.length);
     // A mark opens a card with the result and the paper; the significance is verbatim.
     await p.locator('.rs-mark[data-id="result:atlas-higgs-observation-2012"]').first().click();
@@ -3995,17 +4020,17 @@ async function openResultsControls(page) {
     assert.equal(await p.locator(".rs-card a.rs-btn", { hasText: "Open the paper" }).getAttribute("href"), "https://arxiv.org/abs/1207.7214");
     await p.locator(".rs-card a.rs-btn-primary").click();
     await p.locator("#detail-panel h2").waitFor();
-    assert.match(p.url(), /#\/result\/atlas-higgs-observation-2012$/);
+    assert.match(new URL(p.url()).pathname, /^\/atlas\/result\/atlas-higgs-observation-2012$/);
     await p.goBack();
     await p.locator(".rs-mark").first().waitFor();
     // A lane header opens its topic.
     await p.locator('.rs-lane[data-lane="topic:higgs-physics"] a.rs-lane-link').click();
     await p.locator("#detail-panel h2").waitFor();
-    assert.match(p.url(), /#\/topic\/higgs-physics$/);
+    assert.match(new URL(p.url()).pathname, /^\/atlas\/topic\/higgs-physics$/);
     // The topic panel's entry point leads to that topic's lanes.
     await p.locator("#detail-panel .view-cta a", { hasText: "See the results as a story" }).click();
     await p.locator(".rs-mark").first().waitFor();
-    assert.match(p.url(), /#\/view\/results-story\/higgs-physics$/);
+    assert.match(new URL(p.url()).pathname, /^\/atlas\/view\/results-story\/higgs-physics$/);
     assert.equal(await p.locator(".rs-lane").count(), 1);
     assert.equal(await p.locator("#view-title").innerText(), "Results as a story: Higgs physics");
     // Search reaches it.
@@ -4086,7 +4111,7 @@ async function openResultsControls(page) {
   // ---- views: the WIMP exclusion plot (M4) -- begin -------------------------------
   // `#/view/limits/wimp-si`: the published WIMP-nucleon limits, log-log, each curve cited. The data are
   // HEPData tables (A29); a curve with no table is a labelled marker. One check for the view.
-  await record("WIMP exclusion plot: both LZ curves and the two published minima are drawn, read-out, citations and entry points work, an unknown plot is an error, a phone does not scroll sideways", async () => {
+  await record("WIMP exclusion plot: the three LZ curves and the six published values of XENONnT and PandaX-4T are drawn, read-out, citations and entry points work, an unknown plot is an error, a phone does not scroll sideways", async () => {
     const generated = process.env.HEP_ATLAS_DATA === "generated";
     const { ctx, p } = await viewContext();
     await p.goto(viewURL("#/view/limits/wimp-si"));
@@ -4099,16 +4124,27 @@ async function openResultsControls(page) {
       return;
     }
     assert.equal(await p.locator("#view-title").innerText(), "WIMP exclusion plot");
-    assert.equal(await p.locator(".lm-series").count(), 4);
-    assert.equal(await p.locator(".lm-series:not(.is-marker) .lm-line").count(), 2);
-    assert.equal(await p.locator(".lm-series.is-marker .lm-diamond").count(), 2);
-    assert.equal(await p.locator(".lm-chip").count(), 4);
+    assert.equal(await p.locator(".lm-series").count(), 9);
+    assert.equal(await p.locator(".lm-series:not(.is-marker) .lm-line").count(), 3);
+    assert.equal(await p.locator(".lm-series.is-marker .lm-diamond").count(), 6);
+    assert.equal(await p.locator(".lm-chip").count(), 9);
+    // One colour per experiment, and only the curve a newer one replaced is dashed.
+    const colours = await p.locator(".lm-series").evaluateAll((els) => els.map((el) => [el.dataset.slug.split("-si-")[0].replace(/-\d{4}$/, ""), getComputedStyle(el).getPropertyValue("--lm")]));
+    assert.equal(new Set(colours.map((c) => c[1])).size, 3);
+    assert.equal(new Set(colours.map((c) => c.join())).size, 3, `each experiment keeps its colour: ${JSON.stringify(colours)}`);
+    assert.deepEqual(await p.locator(".lm-series[class*='is-older']").evaluateAll((els) => els.map((el) => el.dataset.slug)), ["lz-2022-si-wimp-nucleon"]);
+    // No name covers another.
+    const covered = await p.locator(".lm-svg .lm-label").evaluateAll((els) => {
+      const boxes = els.map((el) => [el.textContent, el.getBoundingClientRect()]);
+      return boxes.flatMap(([a, p1], i) => boxes.slice(i + 1).filter(([, p2]) => p1.left < p2.right && p2.left < p1.right && p1.top + 3 < p2.bottom && p2.top + 3 < p1.bottom).map(([b]) => `${a} / ${b}`));
+    });
+    assert.deepEqual(covered, []);
     // Log-log: decade ticks on both axes; every curve is labelled on the plot and in the legend.
     const text = await p.locator(".lm-svg").first().textContent();
     assert.match(text, /10⁻⁴⁸/);
     assert.match(text, /10⁻⁴⁴/);
     assert.match(text, /10⁴/);
-    for (const label of ["LZ 2022", "LZ 2024", "XENONnT 2023 (min.)", "PandaX-4T 2021 (min.)"]) assert.ok(text.includes(label), `${label} is labelled on the plot`);
+    for (const label of ["LZ 2022", "LZ 2024", "LZ 2025 low mass", "XENONnT 2023 (min.)", "XENONnT 2025 (min.)", "XENONnT 2026 (5 GeV)", "PandaX-4T 2021 (min.)", "PandaX-4T 2024 (min.)", "PandaX-4T 2025 (3 GeV)"]) assert.ok(text.includes(label), `${label} is labelled on the plot`);
     const svg = await p.locator(".lm-svg").first().evaluate((el) => ({ role: el.getAttribute("role"), t: !!el.querySelector("title").textContent, d: !!el.querySelector("desc").textContent }));
     assert.deepEqual(svg, { role: "group", t: true, d: true }, "a group: its points are focusable, which an image's children cannot be");
     // The keyboard reaches the numbers: one tab stop per series, every point named, the arrow keys walk a curve.
@@ -4117,11 +4153,11 @@ async function openResultsControls(page) {
       return {
         count: points.length,
         stops: points.filter((el) => el.getAttribute("tabindex") === "0").length,
-        named: points.every((el) => /GeV\/c², .*cm² \((?:90% CL upper limit|published minimum)\)\.$/.test(el.getAttribute("aria-label"))),
+        named: points.every((el) => /GeV\/c², .*cm² \((?:90% CL upper limit|published minimum|published value at this mass)\)\.$/.test(el.getAttribute("aria-label"))),
       };
     });
-    assert.ok(keyboard.count >= 54 && keyboard.named, `every point is named: ${JSON.stringify(keyboard)}`);
-    assert.equal(keyboard.stops, 4, "one tab stop per series");
+    assert.ok(keyboard.count >= 72 && keyboard.named, `every point is named: ${JSON.stringify(keyboard)}`);
+    assert.equal(keyboard.stops, 9, "one tab stop per series");
     const lz2024 = '.lm-series[data-slug="lz-2024-si-wimp-nucleon"] .lm-dot';
     await p.locator(lz2024).first().focus();
     const first = await p.evaluate(() => document.activeElement.getAttribute("aria-label"));
@@ -4174,12 +4210,12 @@ async function openResultsControls(page) {
     await p.goto(viewURL("#/topic/dark-matter"));
     await p.locator("#detail-panel .view-cta a", { hasText: "WIMP exclusion plot" }).click();
     await p.locator(".lm-svg").waitFor();
-    assert.match(p.url(), /#\/view\/limits\/wimp-si$/);
+    assert.match(new URL(p.url()).pathname, /^\/atlas\/view\/limits\/wimp-si$/);
     for (const slug of ["lz", "xenonnt", "pandax-4t"]) {
       await p.goto(viewURL(`#/experiment/${slug}`));
       await p.locator("#detail-panel .beam-section-links a", { hasText: "WIMP exclusion plot" }).click();
       await p.locator(".lm-svg").waitFor();
-      assert.match(p.url(), /#\/view\/limits\/wimp-si$/, `${slug} leads to the plot`);
+      assert.match(new URL(p.url()).pathname, /^\/atlas\/view\/limits\/wimp-si$/, `${slug} leads to the plot`);
     }
     await p.locator("#atlas-search").fill("dark matter limits");
     await p.locator(".search-result").first().waitFor();
@@ -4304,7 +4340,7 @@ async function openResultsControls(page) {
     const lines = csvBody(file.text);
     assert.equal(lines[1], `# Atlas data version: ${version}`);
     assert.equal(lines[2], `# Accessed: ${todayLocal()}`);
-    assert.ok(lines.some((l) => l.startsWith("# Link: ") && l.includes("#/view/compare/")));
+    assert.ok(lines.some((l) => l.startsWith("# Link: ") && l.includes("/atlas/view/compare/")));
     const header = lines.find((l) => !l.startsWith("#"));
     assert.equal(header, GEN ? "Quantity,DUNE,Hyper-Kamiokande,JUNO,Citations" : header, "one column per experiment, then Citations");
     assert.ok(header.startsWith("Quantity,") && header.endsWith(",Citations") && header.split(",").length === 5);
@@ -4337,7 +4373,7 @@ async function openResultsControls(page) {
       await p.locator("#detail-panel .compare-add").click();
     }
     assert.equal(await p.locator("#compare-tray .compare-chip").count(), 3);
-    assert.equal(await p.locator("#compare-tray .compare-tray-open").getAttribute("href"), "#/view/compare/dune,lz,nova");
+    assert.equal(await p.locator("#compare-tray .compare-tray-open").getAttribute("href"), `/atlas/view/compare/dune,lz,nova${dataTree}`);
     // The control on the panel follows the tray.
     assert.match(await p.locator("#detail-panel .compare-open-link").innerText(), /Open comparison \(3\)/);
     // It survives a reload (sessionStorage), and four is the most.
@@ -4355,27 +4391,27 @@ async function openResultsControls(page) {
     assert.match(await p.locator("#detail-panel .compare-add-status").innerText(), /holds 4/);
     // Open the comparison from the tray: the URL carries the four.
     await p.locator("#compare-tray .compare-tray-open").click();
-    await p.waitForURL(/#\/view\/compare\/dune,lz,nova,atlas$/);
+    await p.waitForURL((u) => u.pathname === "/atlas/view/compare/dune,lz,nova,atlas");
     await p.locator("table.cmp-table").waitFor();
     assert.equal(await p.locator("table.cmp-table thead th").count(), 5);
     assert.equal(await p.locator("#cmp-add").isDisabled(), true, "four is the most");
     // Remove one with its chip; the URL follows, and so does the tray.
     await p.locator(".cmp-chip-remove").nth(1).click();
-    await p.waitForURL(/#\/view\/compare\/dune,nova,atlas$/);
+    await p.waitForURL((u) => u.pathname === "/atlas/view/compare/dune,nova,atlas");
     await p.locator("table.cmp-table").waitFor();
     assert.equal(await p.locator("table.cmp-table thead th").count(), 4);
     // Add one with the select.
     await p.locator("#cmp-add").selectOption("lz");
-    await p.waitForURL(/#\/view\/compare\/dune,nova,atlas,lz$/);
+    await p.waitForURL((u) => u.pathname === "/atlas/view/compare/dune,nova,atlas,lz");
     await p.locator("table.cmp-table").waitFor();
     // Back reaches the previous list.
     await p.goBack();
-    await p.waitForURL(/#\/view\/compare\/dune,nova,atlas$/);
+    await p.waitForURL((u) => u.pathname === "/atlas/view/compare/dune,nova,atlas");
     // ...and draws it (the tray takes the address's list when the page is drawn, not when the URL changes).
     await p.waitForFunction(() => document.querySelectorAll("table.cmp-table thead th").length === 4, null, { timeout: 15000 });
     // A bare link, or the search box, with something in the tray opens the tray's list.
     await p.goto(viewURL("#/view/compare/"));
-    await p.waitForURL(/#\/view\/compare\/dune,nova,atlas$/);
+    await p.waitForURL((u) => u.pathname === "/atlas/view/compare/dune,nova,atlas");
     await ctx.close();
 
     const search = await researchContext();
@@ -4385,12 +4421,17 @@ async function openResultsControls(page) {
     assert.match(await search.p.locator(".search-result").first().innerText(), /Compare experiments/);
     await search.p.keyboard.press("Enter");
     await search.p.locator("#view-title").waitFor();
-    assert.match(search.p.url(), /#\/view\/compare\/$/);
+    assert.match(new URL(search.p.url()).pathname, /^\/atlas\/view\/compare\/$/);
     assert.match(await search.p.locator(".cmp-lede").innerText(), /Choose two to 4 experiments/);
-    // Nothing chosen: the page offers examples, and a link opens one.
-    await search.p.locator(".cmp-example").first().click();
-    await search.p.locator("table.cmp-table").waitFor();
-    assert.equal(await search.p.locator("table.cmp-table thead th").count(), 4);
+    // Nothing chosen: the page offers the examples whose experiments this data tree holds, and
+    // a link opens one. The fixture holds none of them, so it offers none.
+    if (process.env.HEP_ATLAS_DATA === "generated") {
+      await search.p.locator(".cmp-example").first().click();
+      await search.p.locator("table.cmp-table").waitFor();
+      assert.equal(await search.p.locator("table.cmp-table thead th").count(), 4);
+    } else {
+      assert.equal(await search.p.locator(".cmp-example").count(), 0, "no example is offered for experiments the data does not hold");
+    }
     await search.ctx.close();
   });
 
@@ -4508,7 +4549,7 @@ async function openResultsControls(page) {
     const shown = await p.locator("#results-mode-list .result-row").count();
     const total = Number((await p.locator("#results-count").innerText()).match(/of (\d+) results/)[1]);
     assert.ok(shown > 0 && shown < total, "a filtered list");
-    const slugsShown = await p.locator("#results-mode-list .result-title").evaluateAll((els) => els.map((a) => a.getAttribute("href").replace("#/result/", "")));
+    const slugsShown = await p.locator("#results-mode-list .result-title").evaluateAll((els) => els.map((a) => a.getAttribute("href").replace("/atlas/result/", "").replace(/\?.*/, "")));
     const version = await dataVersionOf(p);
     await openResultsControls(p);
     const csvFile = await downloadOf(p, () => p.locator("#mode-panel .export-csv").click());
@@ -4532,7 +4573,7 @@ async function openResultsControls(page) {
     assert.match(doc.meta.filter, /Experiment: .*ATLAS/);
     assert.deepEqual([doc.meta.rows_shown, doc.meta.rows_in_list], [shown, total]);
     assert.deepEqual(doc.rows.map((r) => r.id), slugsShown.map((slug) => `result:${slug}`));
-    assert.ok(doc.rows.every((r) => Array.isArray(r.source_urls) && Array.isArray(r.experiments) && r.atlas_url.includes("#/result/")));
+    assert.ok(doc.rows.every((r) => Array.isArray(r.source_urls) && Array.isArray(r.experiments) && r.atlas_url.includes("/atlas/result/")));
     if (GEN) {
       const higgs = doc.rows.find((r) => r.id === "result:atlas-higgs-observation-2012");
       assert.equal(higgs.doi, "10.1016/j.physletb.2012.08.020");
@@ -4734,7 +4775,7 @@ async function openResultsControls(page) {
       await p.screenshot({ path: path.join(output, "detector-lineup-desktop.png") });
       // Each detector opens its record.
       await p.locator('.ds-link[data-detector="detector:super-kamiokande"]').click();
-      await p.waitForFunction(() => location.hash === "#/detector/super-kamiokande");
+      await p.waitForFunction(() => location.pathname === "/atlas/detector/super-kamiokande");
       await p.locator("#detail-panel h2").waitFor();
       assert.match(await p.locator("#detail-panel h2").innerText(), /Super-Kamiokande/);
       await ctx.close();
@@ -4797,7 +4838,7 @@ async function openResultsControls(page) {
       }
       const url = new URL(p.url());
       assert.equal(url.searchParams.get("step"), String(n), `${where}: the step is in the address`);
-      assert.equal(url.hash, `#/tour/${slugOf(tour)}`, `${where}: the address stays the tour's`);
+      assert.equal(url.pathname, `/atlas/tour/${slugOf(tour)}`, `${where}: the address stays the tour's`);
       if (step.year != null) assert.equal(url.searchParams.get("y"), String(step.year), `${where}: the year is in the address`);
       assert.equal(await p.locator(".tour-step-title").innerText(), step.title, where);
       const stage = stageOf(step);
@@ -4846,7 +4887,7 @@ async function openResultsControls(page) {
         await p.keyboard.press("Enter"); // Finish
         await p.locator("#tour-card").waitFor({ state: "hidden" });
         const after = new URL(p.url());
-        assert.equal(after.hash, "", `${slugOf(tour)}: Finish returns to the globe`);
+        assert.equal(after.pathname, "/atlas", `${slugOf(tour)}: Finish returns to the globe`);
         assert.equal(after.searchParams.has("step"), false);
         assert.equal(await p.evaluate(() => document.body.classList.contains("is-touring")), false);
         assert.equal(await p.locator("#tour-resume").isHidden(), true, "Finish is not a tour left behind");
@@ -4985,7 +5026,7 @@ async function openResultsControls(page) {
       assert.match(p.url(), /step=7/);
       await p.keyboard.press("Escape");
       await p.locator("#tour-card").waitFor({ state: "hidden" });
-      assert.equal(new URL(p.url()).hash, "");
+      assert.equal(new URL(p.url()).pathname, "/atlas");
       await ctx.close();
     });
 
@@ -5085,7 +5126,7 @@ async function openResultsControls(page) {
       await p.locator("#atlas-search").fill("oscillation story");
       await p.locator(".search-result").first().waitFor();
       await p.locator("#atlas-search").press("Enter");
-      await p.waitForFunction(() => location.hash === "#/tour/neutrino-oscillation-story");
+      await p.waitForFunction(() => location.pathname === "/atlas/tour/neutrino-oscillation-story");
       await expectStep(p, tourList.find((t) => slugOf(t) === "neutrino-oscillation-story"), 1);
       await ctx.close();
       // The Start-here card leads with a "Take a tour" row that opens the list.
@@ -5098,7 +5139,7 @@ async function openResultsControls(page) {
       // How to read the globe, then the tour (the first of the card's options), then the questions.
       assert.deepEqual(await w.locator("#start-card h3").allTextContents(),
         ["How to use the Atlas", "Take a tour", "Or start from a question"], "the tour is the first of the card's options");
-      await w.locator('#start-tours a[href="?m=tours"]').click();
+      await w.locator('#start-tours a[href="/atlas?m=tours"]').click();
       await w.locator(".tour-list .tour-row").first().waitFor();
       assert.equal(await w.locator("#start-card").isHidden(), true);
       await welcome.close();

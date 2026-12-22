@@ -1,6 +1,6 @@
 // localmap.js — the 2D, to-scale local-map view (docs/HEP_ATLAS_GEOMETRY.md §4).
 //
-// Route `#/map/<facility-slug>`, plus `lv` (visible levels), `bm` (basemap),
+// Route `/atlas/map/<facility-slug>`, plus `lv` (visible levels), `bm` (basemap),
 // `sel` (the entity or feature in the drawer) and the existing `y`/`r`
 // timeline state. Everything round-trips through the URL.
 //
@@ -23,6 +23,7 @@ import {
 } from './model.js';
 import * as mapstyle from './mapstyle.js';
 import { plainReason, researchNotes } from './unlocated.js';
+import { routeHref } from './address.js';
 
 const LEAFLET_JS = '/atlas/vendor/leaflet/leaflet.js';
 const LEAFLET_CSS = '/atlas/vendor/leaflet/leaflet.css';
@@ -1842,7 +1843,7 @@ function unlocatedRow(row) {
     h('div', { class: 'map-unlocated-name entity-link-with-meta' },
       row.entity_id ? [
         h('a', {
-          href: `#/${idRoute(row.entity_id).type}/${idRoute(row.entity_id).slug}`,
+          href: routeHref(idRoute(row.entity_id)),
           class: 'entity-link',
           onclick: (event) => { event.preventDefault(); NAVIGATE({ entity: idRoute(row.entity_id) }); },
         }, row.entity_name || row.entity_id),
@@ -1914,7 +1915,7 @@ function renderLinked() {
     h('ul', { class: 'map-linked-list' }, rows.map((row) => {
       const target = row.mapId ? idRoute(row.mapId) : row.route;
       const link = h('a', {
-        href: `#/${target.type}/${target.slug}`,
+        href: routeHref(target),
         class: 'entity-link',
         onclick: (event) => { event.preventDefault(); NAVIGATE({ entity: target, sel: null, levels: null }); },
       }, row.mapId ? `${row.name} — open its local map` : row.name);
@@ -1980,7 +1981,7 @@ function renderSidebar() {
   ]));
   if (facility) {
     const facLink = h('a', {
-      href: `#/facility/${facility.id.split(':')[1]}`, class: 'entity-link',
+      href: routeHref({ type: 'facility', slug: facility.id.split(':')[1] }), class: 'entity-link',
       onclick: (event) => { event.preventDefault(); NAVIGATE({ entity: idRoute(facility.id), sel: null, levels: null }); },
     }, `Open the ${facility.name} record`);
     layers.appendChild(h('p', { class: 'map-subtitle entity-link-with-meta' }, facLink));

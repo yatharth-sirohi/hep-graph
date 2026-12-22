@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pytest
 
+from urllib.parse import urlsplit
+
 ROOT=Path(__file__).resolve().parents[1]
 NODE=shutil.which('node')
 pytestmark=pytest.mark.skipif(not NODE,reason='Node is required for real browser module checks')
@@ -97,8 +99,8 @@ def test_empty_argument_energy_route_is_canonical_but_arbitrary_views_are_exclud
       console.log(JSON.stringify({initial,start,edited,excluded}));
     """)
     assert out['initial']['entity']=={'type':'view','slug':'energy-frontier'}
-    assert 'ce=1200' in out['start'] and out['start'].endswith('#/view/energy-frontier')
-    assert 'ce=800' in out['edited'] and out['edited'].endswith('#/view/energy-frontier')
+    assert 'ce=1200' in out['start'] and urlsplit(out['start']).path == '/atlas/view/energy-frontier'
+    assert 'ce=800' in out['edited'] and urlsplit(out['edited']).path == '/atlas/view/energy-frontier'
     assert all(row['value'] is None and 'ce='not in row['url']for row in out['excluded'])
 
 
@@ -113,7 +115,7 @@ def test_question_entry_keeps_selected_energy_in_the_existing_view_grammar(slug)
       console.log(JSON.stringify({{initial,atYear,edited,excluded:window.location.href,energy:state.get().collisionEnergy}}));
     """)
     assert out['initial']['entity']=={'type':'view','slug':'energy-frontier/collision'}
-    assert 'ce=1200'in out['atYear'] and out['atYear'].endswith('#/view/energy-frontier/collision')
+    assert 'ce=1200'in out['atYear'] and urlsplit(out['atYear']).path == '/atlas/view/energy-frontier/collision'
     assert 'ce=800'in out['edited']
     assert 'ce='not in out['excluded'] and out['energy']is None
 
@@ -138,7 +140,7 @@ def test_start_here_adds_the_collision_question_and_preserves_the_original_three
     for title,fragment in expected.items():
         link=next((row for row in parser.links if title in row['text']),None)
         assert link is not None,f'Start here needs the question: {title}'
-        assert urlsplit(link['href']).fragment==fragment
+        assert urlsplit(link['href']).path=='/atlas'+fragment
         if 'colliders' in title:
             assert parse_qs(urlsplit(link['href']).query)=={'ce':['450']}
             assert 'predict' in link['text'].lower()and 'head-on'in link['text']
@@ -148,16 +150,16 @@ def test_native_start_links_reuse_visit_context_without_inheriting_other_lesson_
     out=run_node("""
       import {visitHref} from './static/atlas/js/tour-link.js';
       const context='?data=generated&embed=1&theme=projector&e=1.2&th=15&ce=1000&le=1&step=4&present=1&m=results';
-      console.log(JSON.stringify({collision:visitHref('?ce=450#/view/energy-frontier/collision',context),
-       beam:visitHref('?step=5&e=2.5#/tour/neutrino-beams-through-the-earth',context),
+      console.log(JSON.stringify({collision:visitHref('/atlas/view/energy-frontier/collision?ce=450',context),
+       beam:visitHref('/atlas/tour/neutrino-beams-through-the-earth?step=5&e=2.5',context),
        cleared:visitHref('?ce=450&data=fixture&embed=1&theme=standard#/view/energy-frontier/collision',''),
        empty:visitHref('#/view/energy-frontier/collision','?e=1.2&th=15')}));
     """)
     from urllib.parse import parse_qs,urlsplit
     assert parse_qs(urlsplit(out['collision']).query)=={'ce':['450'],'data':['generated'],'embed':['1'],'theme':['projector']}
     assert parse_qs(urlsplit(out['beam']).query)=={'step':['5'],'e':['2.5'],'data':['generated'],'embed':['1'],'theme':['projector']}
-    assert out['cleared']=='?ce=450#/view/energy-frontier/collision'
-    assert out['empty']=='?#/view/energy-frontier/collision'
+    assert out['cleared']=='/atlas/view/energy-frontier/collision?ce=450'      # an old-style link comes out as an address
+    assert out['empty']=='/atlas/view/energy-frontier/collision'
 
 
 def test_start_destinations_replace_prior_lesson_state_and_keep_only_visit_context():
@@ -165,7 +167,7 @@ def test_start_destinations_replace_prior_lesson_state_and_keep_only_visit_conte
       globalThis.window={location:new URL('http://atlas.test/atlas'),addEventListener(){},history:{pushState(s,_,u){window.location=new URL(u,window.location)},replaceState(s,_,u){window.location=new URL(u,window.location)}}};
       const state=await import('./static/atlas/js/state.js');const {visitHref}=await import('./static/atlas/js/tour-link.js');
       const source='http://atlas.test/atlas?data=generated&embed=1&theme=projector&y=2012&m=results&rt=higgs-physics&ry=2012&e=1.2&th=15&le=1&step=5&present=1#/tour/neutrino-beams-through-the-earth';
-      const links=['?ce=450#/view/energy-frontier/collision','?step=6#/tour/higgs-hunt','?step=5&e=2.5#/tour/neutrino-beams-through-the-earth','?m=tours'];
+      const links=['/atlas/view/energy-frontier/collision?ce=450','/atlas/tour/higgs-hunt?step=6','/atlas/tour/neutrino-beams-through-the-earth?step=5&e=2.5','/atlas?m=tours'];
       console.log(JSON.stringify(links.map(href=>{window.location=new URL(source);state.init();const target=visitHref(href,window.location.search);state.navigate(state.destinationFromLink(target,{defaultYear:2026}));return {url:window.location.href,state:state.get()}})));
     """)
     from urllib.parse import parse_qs,urlsplit

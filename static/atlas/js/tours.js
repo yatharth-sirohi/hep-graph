@@ -1,7 +1,7 @@
 // tours.js — the guided-tour player (docs/HEP_ATLAS_TEACHING_PLAN.md, workstream 3; the
 // format is amendment A28 and `tours.json`).
 //
-// ROUTE   #/tour/<slug>?step=<n>[&present=1]   (state.js; `#/view/tour/<slug>` is rewritten to
+// ROUTE   /atlas/tour/<slug>?step=<n>[&present=1]   (state.js; `/atlas/view/tour/<slug>` is rewritten to
 //         it by app.js). The address holds only the tour and the step: the step supplies its
 //         own year, selection, local map or view (tour-data.js reads them from the build's
 //         `href`), so a pasted link, Back and Forward all land on the same picture.
@@ -30,9 +30,9 @@ import { hasTex, readableNodes } from './tex.js';
 import {
   calculationLine, clampStep, coveredSegments, fieldLabel, stepTarget, tourIdOf, tourMeta, tourSlug,
 } from './tour-data.js';
+import { isPlainClick, routeHref } from './address.js';
 
 const PHONE = window.matchMedia('(max-width: 900px)');
-const BASE_TITLE = document.title;
 
 function h(tag, attrs = {}, children = []) {
   const el = document.createElement(tag);
@@ -196,7 +196,6 @@ export function createPlayer({
     document.body.classList.remove('is-touring', 'is-presenting', 'tour-record-open');
     card.classList.remove('is-collapsed', 'has-prediction-answer');
     main.style.removeProperty('--tour-w');
-    document.title = BASE_TITLE;
     setBlank(null);
   }
 
@@ -224,8 +223,9 @@ export function createPlayer({
     if (list && list.length) {
       parts.push(h('p', { class: 'tour-q-kicker' }, 'The tours in this Atlas'));
       parts.push(h('ul', { class: 'entity-list' }, list.map((t) => {
-        const a = h('a', { href: `#/tour/${tourSlug(t.id)}`, class: 'entity-link' }, t.name);
+        const a = h('a', { href: routeHref({ type: 'tour', slug: tourSlug(t.id) }), class: 'entity-link' }, t.name);
         a.addEventListener('click', (event) => {
+          if (!isPlainClick(event)) return;
           event.preventDefault();
           navigate({ entity: { type: 'tour', slug: tourSlug(t.id) }, step: 1 });
         });

@@ -512,7 +512,7 @@ async function openFilters(page) {
         assert.equal(await viewPage.evaluate(() => document.activeElement.classList.contains("ch-point")), true);
         await viewPage.keyboard.press("Enter");
         await viewPage.locator("#detail-panel h2").waitFor();
-        assert.match(viewPage.url(), /#\/(site|accelerator)\//);
+        assert.match(new URL(viewPage.url()).pathname, /^\/atlas\/(site|accelerator)\//);
         await viewContext.close();
       });
     }

@@ -1,7 +1,7 @@
 // results-story.js — "Results as a story": the Atlas's results on a timeline, in lanes,
 // one lane per physics question.
 //
-//   #/view/results-story[/<topic-slug>]
+//   /atlas/view/results-story[/<topic-slug>]
 //
 // Every mark is a result of the Atlas at its date. Its form is the claim the record carries
 // (an observation, evidence, a limit, or the neutral mark for anything else); the significance
@@ -17,6 +17,7 @@ import {
   FORMS, WORKING_TITLE, buildLanes, dateText, formCounts, lanesByResult, markForm, paperLink, parseArg,
   resultMoment, shortExperimentName,
 } from './results-rows.js';
+import { routeHref } from '../address.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -173,7 +174,7 @@ export async function mount(ctx) {
   host.setSubtitle(`${plural(model.total, 'result', 'results')} in ${plural(model.lanes.length, 'lane', 'lanes')} · ${Math.floor(minT)}–${Math.floor(maxT)}`);
 
   const link = (route, text, className = 'entity-link') => {
-    const a = h('a', { class: className, href: `#/${route.type}/${route.slug}` }, text);
+    const a = h('a', { class: className, href: routeHref(route) }, text);
     a.addEventListener('click', (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();

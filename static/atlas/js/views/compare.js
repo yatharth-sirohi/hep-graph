@@ -1,6 +1,6 @@
 // compare.js — "Compare experiments": two to four experiments side by side.
 //
-//   #/view/compare/<slug>,<slug>[,<slug>…]
+//   /atlas/view/compare/<slug>,<slug>[,<slug>…]
 //
 // Rows: status and dates, host facility and site, depth or overburden, baseline, target
 // or fiducial mass, energy, technology, key results with dates, collaboration size.
@@ -20,6 +20,7 @@ import {
 import * as tray from '../research/compare-tray.js';
 import { accessDate, downloadFile, fileName } from '../research/files.js';
 import { sourceTypeWord } from '../provenance.js';
+import { routeHref } from '../address.js';
 
 function h(tag, attrs = {}, children = []) {
   const el = document.createElement(tag);
@@ -87,7 +88,7 @@ export async function mount(ctx) {
       type: 'button', class: 'cmp-chip-remove', 'aria-label': `Remove ${record.name} from the comparison`,
     }, '×');
     remove.addEventListener('click', () => go(slugs.filter((s) => s !== slug)));
-    const link = h('a', { class: 'cmp-chip-name', href: `#/experiment/${slug}` }, shortExperimentName(record));
+    const link = h('a', { class: 'cmp-chip-name', href: routeHref({ type: 'experiment', slug }) }, shortExperimentName(record));
     link.addEventListener('click', (event) => {
       if (!plainClick(event)) return;
       event.preventDefault();
@@ -148,7 +149,7 @@ export async function mount(ctx) {
     h('ul', { class: 'entity-list' }, EXAMPLES
       .filter((example) => example.slugs.every((slug) => (atlas.experiments || {})[`experiment:${slug}`]))
       .map((example) => {
-        const a = h('a', { href: `#/view/compare/${example.slugs.join(',')}`, class: 'entity-link cmp-example' },
+        const a = h('a', { href: routeHref({ type: 'view', slug: `compare/${example.slugs.join(',')}` }), class: 'entity-link cmp-example' },
           `${example.label}: ${example.slugs.map((slug) => shortExperimentName(atlas.experiments[`experiment:${slug}`])).join(', ')}`);
         a.addEventListener('click', (event) => {
           if (!plainClick(event)) return;
@@ -173,7 +174,7 @@ export async function mount(ctx) {
     if (line.label) parts.push(h('span', { class: 'cmp-label' }, `${line.label}: `));
     let text;
     if (line.route) {
-      text = h('a', { class: 'entity-link cmp-text', href: `#/${line.route.type}/${line.route.slug}` }, line.text);
+      text = h('a', { class: 'entity-link cmp-text', href: routeHref(line.route) }, line.text);
       text.addEventListener('click', (event) => {
         if (!plainClick(event)) return;
         event.preventDefault();
@@ -213,7 +214,7 @@ export async function mount(ctx) {
 
   function renderTable() {
     const heads = model.experiments.map((exp) => {
-      const link = h('a', { class: 'entity-link', href: `#/experiment/${exp.slug}` }, exp.short);
+      const link = h('a', { class: 'entity-link', href: routeHref({ type: 'experiment', slug: exp.slug }) }, exp.short);
       link.addEventListener('click', (event) => {
         if (!plainClick(event)) return;
         event.preventDefault();

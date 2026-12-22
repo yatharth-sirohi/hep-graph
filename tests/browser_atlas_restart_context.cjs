@@ -1,6 +1,7 @@
-/* Last reported beam state, unconfirmed restart, and lazy primary evidence. */
+/* A beam outage beside the status: ended and reported (the data today), and last reported with an
+   unconfirmed restart (the same records, patched) with its lazy primary evidence. */
 const {chromium,webkit}=require('playwright');
-const {openPrimary}=require('./browser_support/primary.cjs');
+const {openPrimary}=require('./browser_support/primary.cjs');const {unconfirmedRestart}=require('./browser_support/unconfirmed_restart.cjs');
 const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');
 const engine=process.env.HEP_BROWSER||'chromium';const base=process.env.HEP_URL||'http://127.0.0.1:8876';
 const output=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/atlas-iterations');
@@ -13,6 +14,18 @@ fs.mkdirSync(output,{recursive:true});
    ...(mobile?{isMobile:true,hasTouch:true}:{}),reducedMotion:'reduce'});
   const page=await context.newPage();page.setDefaultTimeout(30000);page.on('pageerror',e=>errors.push(e.message));
   const visit=route=>page.goto(`${base}/atlas?y=2026&data=generated&theme=${mobile?'projector':'standard'}#/${route}`,{waitUntil:'networkidle'});
+  // The data today: the restart is reported, so nothing is unconfirmed; the outage and its question stay.
+  for(const route of routes){
+   await visit(route);const ended=page.locator('.status-context');await ended.waitFor();
+   assert.equal(await page.locator('.status-follow-up').count(),0,'a reported restart needs no "not confirmed" notice');
+   assert.match(await ended.innerText(),route.startsWith('accelerator/')?/No Main Injector beam from 2024-07 to late 2026/:/No NuMI beam from 2024-07 to late 2026/);
+   assert.match(await ended.innerText(),/Since then: \S/);assert.equal(await ended.locator('a[data-map-step-link]').count(),1);
+   assert(await ended.evaluate(n=>n.scrollWidth<=n.clientWidth+1));
+  }
+  await page.goto(`${base}/atlas?y=2014&data=generated#/experiment/nova`,{waitUntil:'networkidle'});
+  await page.locator('.status-badge').waitFor();assert.equal(await page.locator('.status-context').count(),0,'no outage note before the outage');
+  // The state before the restart was reported, restored for these checks.
+  await unconfirmedRestart(context);
   for(const route of routes){
    const requests=[];const watch=r=>{if(r.url().includes('/provenance.json'))requests.push(r.url())};page.on('request',watch);
    await visit(route);const notice=page.locator('.status-follow-up');await notice.waitFor();
@@ -23,7 +36,7 @@ fs.mkdirSync(output,{recursive:true});
    assert.equal(requests.length,0,'evidence stays lazy until opened');
    await notice.locator('summary').focus();await page.keyboard.press('Enter');
    await page.waitForFunction(()=>document.querySelector('.status-follow-up details')?.dataset.state==='loaded');
-   assert(requests.length>0);assert.match(await details.innerText(),/PDF page 4/);
+   assert(requests.length>0);assert.match(await details.innerText(),/Fermilab Physics Advisory Committee Report/);
    const primary=notice.locator(`a[href^='${report}']`).first();await primary.waitFor();
    assert(await notice.evaluate(n=>n.scrollWidth<=n.clientWidth+1));
    if(route==='experiment/nova'){
@@ -33,7 +46,7 @@ fs.mkdirSync(output,{recursive:true});
     await page.bringToFront();await notice.locator('summary').focus();await page.keyboard.press('Enter');
     await page.screenshot({path:path.join(output,`${engine}-${mobile?'360':'desktop'}-restart-context.png`)});
     const beam=page.locator('.beam-section-links a').first();await beam.click();await page.locator('#osc-energy').waitFor();
-    await page.goBack();await notice.waitFor();assert.equal(new URL(page.url()).hash,'#/experiment/nova');
+    await page.goBack();await notice.waitFor();assert.equal(new URL(page.url()).pathname,'/atlas/experiment/nova');
    }
    page.off('request',watch);console.log(`CHECK ${engine} ${mobile?'360':'desktop'} ${route}: status, lazy evidence and layout`);
   }

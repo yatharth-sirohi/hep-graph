@@ -79,7 +79,7 @@ def test_native_evidence_result_link_retains_only_visit_context():
     """)
     from urllib.parse import urlsplit,parse_qs
     url = urlsplit(href)
-    assert url.fragment == '/result/sno-nc-evidence-2002'
+    assert url.path == '/atlas/result/sno-nc-evidence-2002'
     assert parse_qs(url.query) == {'data':['generated'],'embed':['1'],'theme':['projector']}
 
 
@@ -88,7 +88,7 @@ def test_native_evidence_link_clears_a_source_query_with_no_visit_context():
       import {resultEvidenceHref} from './static/atlas/js/tour-link.js';
       const source='http://atlas.test/atlas?e=1.2&th=15&le=1&step=5&present=1#/tour/neutrino-beams-through-the-earth';
       const target=new URL(resultEvidenceHref('sno-nc-evidence-2002',new URL(source).search),source);
-      console.log(JSON.stringify({params:[...target.searchParams],hash:target.hash}));
+      console.log(JSON.stringify({params:[...target.searchParams],path:target.pathname}));
     """)
     assert out['params'] == [], 'native links must not inherit the source lesson query'
-    assert out['hash'] == '#/result/sno-nc-evidence-2002'
+    assert out['path'] == '/atlas/result/sno-nc-evidence-2002'
