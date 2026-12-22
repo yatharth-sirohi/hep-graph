@@ -11,6 +11,27 @@
 //     legend: [{ title?, items: [{ shape, tone, hollow, text }] }],
 //     onOpen(point),                              a click, Enter or a click on the label
 //   });
+// Further fields, all optional; a spec without them draws as it always did.
+//
+//   point.xErr: [lo, hi]                          a horizontal bar
+//   point.yErrInner: [lo, hi]                     inner ticks (the statistical part of the bar)
+//   point.arrow: 'up' | 'down'                    a limit: a 22 px arrow from the mark, in place of the y bar
+//   point.shape: 'triangle-down' | 'pentagon' | 'star' | 'none'    'none' is a bar with no mark (y may then be left out)
+//   point.role: 'button'                          with no href; Space then works like Enter
+//   bands:  [{ id, y: [lo, hi], x?: [lo, hi], line?, hatched?, label, tone, aria, tip }]
+//           behind the marks, labelled at the right end; hatched (a prediction) unless hatched is false (an average);
+//           `line` is the y of a centre line
+//   curves: [{ id, segments: [[[x, y], ...], ...], excluded: 'above'|'below'|'right'|'inside'|null, dash, tone, label, aria, tip }]
+//   bounds: [{ id, x, y, excluded, tone, label, hollow, aria, tip }]   x, y: a number, or [lo, hi] with null for
+//           "to the edge of the plot"; two numbers draw a diamond, else a line with ticks on the excluded side
+//   roving: true                                  one Tab stop: Left/Right by x, Up/Down by series, Home/End
+//   showLabels: false                             no text beside marks (bands keep their label)
+//
+// A series is `series` on a mark, else its `group`, else its shape and tone, in the order of first appearance.
+// A bar, band or line that runs past an axis stops there with an open chevron.
+// Legend items also take { arrow: 'up'|'down' }, { band: 'hatched'|'plain' }, { shaded: true } and { line: true, dash }.
+//
+//   chart.setSelected(id)                         marks one mark as the chosen one (null: none)
 //   chart.setFaded(ids, note)     points drawn faint (and said so to a screen reader); a line fades with the point it
 //                                 ends at, a label with its group (the points sharing `group`) once all of them fade
 //   chart.destroy()
@@ -157,7 +178,7 @@ function rectCircleOverlap(rect, circle) {
 export function placeLabels(items, bounds, options = {}) {
   const gap = 4;
   const placed = new Map();
-  const taken = [];
+  const taken = (options.obstacles || []).slice(); // labels already set down
   const circles = items.map((it) => ({ x: it.x, y: it.y, r: it.r }));
   const inside = (rect) => rect.x >= bounds.x0 && rect.y >= bounds.y0 && rect.x + rect.w <= bounds.x1 && rect.y + rect.h <= bounds.y1;
 
@@ -289,14 +310,93 @@ export function markerShape(shape, r) {
     case 'square': return s('rect', { x: -r * 0.9, y: -r * 0.9, width: r * 1.8, height: r * 1.8, rx: 1 });
     case 'diamond': return s('path', { d: `M0 ${-r * 1.25}L${r * 1.25} 0L0 ${r * 1.25}L${-r * 1.25} 0Z` });
     case 'triangle': return s('path', { d: `M0 ${-r * 1.2}L${r * 1.15} ${r * 0.85}L${-r * 1.15} ${r * 0.85}Z` });
+    case 'triangle-down': return s('path', { d: `M0 ${r * 1.2}L${r * 1.15} ${-r * 0.85}L${-r * 1.15} ${-r * 0.85}Z` });
+    case 'pentagon': return s('path', { d: polygon(5, () => r * 1.18) });
+    case 'star': return s('path', { d: polygon(10, (i) => r * (i % 2 ? 0.66 : 1.5)) });
     default: return s('circle', { r });
   }
 }
 
-function legendSwatch({ shape, tone, hollow, ring, line }) {
-  const svg = s('svg', { class: 'ch-swatch', width: line ? 34 : 22, height: 22, viewBox: line ? '-17 -11 34 22' : '-11 -11 22 22', 'aria-hidden': 'true', focusable: 'false' });
-  if (line) svg.appendChild(s('line', { class: `ch-track ch-tone-${tone || 'plain'}`, x1: -15, x2: 15, y1: 0, y2: 0 }));
-  if (ring) svg.appendChild(s('circle', { class: `ch-ring ch-tone-${tone || 'plain'}`, r: 9 }));
+/** A closed path of `n` corners around (0, 0), the first one straight up. */
+function polygon(n, radius) {
+  const corners = Array.from({ length: n }, (_, i) => {
+    const angle = (2 * Math.PI * i) / n - Math.PI / 2;
+    return `${f1(Math.cos(angle) * radius(i))} ${f1(Math.sin(angle) * radius(i))}`;
+  });
+  return `M${corners.join('L')}Z`;
+}
+
+/** The arrow of a limit, from (0, 0): `dir` -1 up, 1 down. */
+const arrowPath = (dir, from, to) => `M0 ${from * dir}V${to * dir}M-4 ${(to - 5) * dir}L0 ${to * dir}L4 ${(to - 5) * dir}`;
+
+/** 45 degree hatching of a rectangle, as line segments (a pattern would not reach the exported picture). */
+function hatchPath(x0, y0, x1, y1, step = 8) {
+  let d = '';
+  for (let c = x0 + y0 + step; c < x1 + y1; c += step) {
+    const from = Math.max(x0, c - y1);
+    const to = Math.min(x1, c - y0);
+    if (to > from) d += `M${f1(from)} ${f1(c - from)}L${f1(to)} ${f1(c - to)}`;
+  }
+  return d;
+}
+
+/** An open chevron at (x, y) pointing the way a bar leaves the plot. */
+function chevron(x, y, way) {
+  const [dx, dy] = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[way];
+  return `M${f1(x - dx * 5 - dy * 5)} ${f1(y - dy * 5 - dx * 5)}L${f1(x)} ${f1(y)}L${f1(x - dx * 5 + dy * 5)} ${f1(y - dy * 5 + dx * 5)}`;
+}
+
+const PAST_EDGE = 'The bar continues past the edge.';
+
+/** The pixel of a value, kept finite: zero or less on a log axis lies far below the axis, not nowhere. */
+function pixel(scale, value) {
+  const [r0, r1] = scale.range;
+  if (scale.kind === 'log' && !(value > 0)) return r0 - Math.sign(r1 - r0) * 1e5;
+  return Math.max(-1e5, Math.min(1e5, scale(value)));
+}
+
+/** A pixel held inside [lo, hi], and which side it came from: -1, 0 or 1. */
+function clip(value, lo, hi) {
+  if (value < lo - 0.5) return { at: lo, out: -1 };
+  if (value > hi + 0.5) return { at: hi, out: 1 };
+  return { at: value, out: 0 };
+}
+
+/** A bar from value pixel `a` to `b` along y (`vertical`) or x, at `across`: capped, or a chevron where it leaves. */
+function barPath(a, b, across, [lo, hi], vertical) {
+  const ends = [clip(a, lo, hi), clip(b, lo, hi)];
+  const [p, q] = ends;
+  let d = vertical ? `M${f1(across)} ${f1(p.at)}V${f1(q.at)}` : `M${f1(p.at)} ${f1(across)}H${f1(q.at)}`;
+  for (const end of ends) {
+    if (vertical) d += end.out ? chevron(across, end.at, end.out < 0 ? 'up' : 'down') : `M${f1(across - 4)} ${f1(end.at)}h8`;
+    else d += end.out ? chevron(end.at, across, end.out < 0 ? 'left' : 'right') : `M${f1(end.at)} ${f1(across - 4)}v8`;
+  }
+  return { d, past: !!(p.out || q.out) };
+}
+
+const wideSwatch = (item) => !!(item.line || item.band || item.shaded);
+
+function legendSwatch(item) {
+  const { shape, tone, hollow, ring, line, dash, arrow, band, shaded } = item;
+  const wide = wideSwatch(item);
+  const svg = s('svg', { class: 'ch-swatch', width: wide ? 34 : 22, height: 22, viewBox: wide ? '-17 -11 34 22' : '-11 -11 22 22', 'aria-hidden': 'true', focusable: 'false' });
+  const toned = `ch-tone-${tone || 'plain'}`;
+  if (band || shaded) {
+    svg.appendChild(s('rect', { class: `${band ? `ch-band-area${band === 'plain' ? ' is-plain' : ''}` : 'ch-curve-fill'} ${toned}`, x: -15, y: -7, width: 30, height: 14 }));
+    if (band === 'hatched') svg.appendChild(s('path', { class: `ch-hatch ${toned}`, d: hatchPath(-15, -7, 15, 7, 7) }));
+    if (shaded) svg.appendChild(s('line', { class: `ch-curve-line ${toned}`, x1: -15, x2: 15, y1: -7, y2: -7 }));
+    return svg;
+  }
+  if (line) svg.appendChild(s('line', { class: `ch-track ${toned}`, x1: -15, x2: 15, y1: 0, y2: 0, 'stroke-dasharray': dash }));
+  if (ring) svg.appendChild(s('circle', { class: `ch-ring ${toned}`, r: 9 }));
+  if (arrow) {
+    const dir = arrow === 'up' ? -1 : 1;
+    const mark = markerShape(shape || 'circle', 4);
+    mark.setAttribute('class', `ch-mark ${toned}${hollow ? ' is-hollow' : ''}`);
+    mark.setAttribute('transform', `translate(0 ${-5 * dir})`);
+    svg.append(s('path', { class: `ch-arrow ${toned}`, d: arrowPath(dir, -5, 10) }), mark);
+    return svg;
+  }
   if (!line || shape) {
     const mark = markerShape(shape || 'circle', 5.5);
     mark.setAttribute('class', `ch-mark ch-tone-${tone || 'plain'}${hollow ? ' is-hollow' : ''}`);
@@ -331,7 +431,7 @@ export function legendFigure(groups, width) {
     }
     let x = 6;
     for (const item of group.items) {
-      const swatchWidth = item.line ? 34 : 22;
+      const swatchWidth = wideSwatch(item) ? 34 : 22;
       const textWidth = measure.measureText(item.text).width;
       if (x > 6 && x + swatchWidth + 6 + textWidth > width - 6) {
         x = 6;
@@ -377,6 +477,8 @@ export function createChart(container, spec) {
   let markerLayer = null;
   let destroyed = false;
   let frame = 0;
+  let current = null; // roving: the mark that holds the one Tab stop
+  let selected = null;
 
   function hideTip() {
     tip.hidden = true;
@@ -384,6 +486,7 @@ export function createChart(container, spec) {
 
   function showTip(point, cx, cy) {
     const lines = [].concat(point.tip || []);
+    if (parts.get(point.id)?.past) lines.push(PAST_EDGE);
     if (fade.ids.has(point.id) && fade.note) lines.push(fade.note);
     if (!lines.length) return;
     tip.replaceChildren(...lines.map((line, i) => h('span', { class: i === 0 ? 'ch-tip-head' : 'ch-tip-line' }, line)));
@@ -419,6 +522,92 @@ export function createChart(container, spec) {
       part.link.setAttribute('aria-label', faded && fade.note ? `${base}. ${fade.note}` : base);
     }
     for (const [id, line] of tracks) line.classList.toggle('is-faded', fade.ids.has(id));
+  }
+
+  function paintSelected() {
+    for (const [id, part] of parts) {
+      part.link.classList.toggle('is-selected', id === selected);
+      if (id === selected) part.link.setAttribute('aria-current', 'true');
+      else part.link.removeAttribute('aria-current');
+    }
+  }
+
+  /** The interactions of one mark, whatever its kind. A long mark's tip follows the pointer. */
+  function wire(link, item, cx, cy, extra = false) {
+    link.addEventListener('click', (event) => activate(item, event));
+    link.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') activate(item, event);
+      else if (event.key === ' ' && (spec.roving || link.getAttribute('role') === 'button')) { event.preventDefault(); activate(item); }
+    });
+    link.addEventListener('pointerenter', (event) => {
+      if (!extra) { showTip(item, cx, cy); return; }
+      const box = stage.getBoundingClientRect();
+      showTip(item, event.clientX - box.left, event.clientY - box.top);
+    });
+    link.addEventListener('pointerleave', hideTip);
+    link.addEventListener('focus', () => {
+      if (spec.roving) setCurrent(item.id);
+      showTip(item, cx, cy);
+    });
+    link.addEventListener('blur', hideTip);
+  }
+
+  const linkAttrs = (item, kind, role) => ({
+    class: kind ? `ch-point ${kind}` : 'ch-point', href: item.href || null, tabindex: spec.roving ? -1 : 0,
+    role: item.role || role, 'aria-label': item.aria || item.label, 'data-id': item.id,
+  });
+
+  function setCurrent(id) {
+    if (!parts.has(id)) return;
+    if (parts.has(current)) parts.get(current).link.setAttribute('tabindex', '-1');
+    current = id;
+    parts.get(id).link.setAttribute('tabindex', '0');
+  }
+
+  /** One Tab stop: the arrows, Home and End move between the marks. `series` is their order of appearance. */
+  function rove(node, series) {
+    const entries = () => [...parts.values()].sort((a, b) => (a.cx - b.cx) || (series.indexOf(a.series) - series.indexOf(b.series)) || (a.cy - b.cy));
+    const first = entries()[0];
+    if (!first) return;
+    setCurrent(parts.has(current) ? current : first.point.id);
+    node.addEventListener('keydown', (event) => {
+      const from = parts.get(current);
+      const list = entries();
+      const i = list.indexOf(from);
+      let to;
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === 'ArrowLeft') to = list[i - 1];
+      else if (event.key === 'ArrowRight') to = list[i + 1];
+      else if (event.key === 'Home') to = list[0];
+      else if (event.key === 'End') to = list[list.length - 1];
+      else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+        const want = series[series.indexOf(from.series) + (event.key === 'ArrowUp' ? -1 : 1)];
+        const far = (e) => Math.hypot(e.cx - from.cx, e.cy - from.cy);
+        to = list.filter((e) => e.series === want).sort((a, b) => far(a) - far(b))[0];
+      } else return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (to) to.link.focus({ preventScroll: true });
+    });
+    // Marks that crowd (a phone): a click or tap goes to the nearest one within 24 px, not to the one drawn on top.
+    node.addEventListener('click', (event) => {
+      if (!event.detail || event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (event.target.closest('.ch-label')) return;
+      const box = node.getBoundingClientRect();
+      const x = event.clientX - box.left;
+      const y = event.clientY - box.top;
+      let best = null;
+      for (const entry of parts.values()) {
+        if (!entry.tap) continue;
+        const d = Math.hypot(entry.cx - x, entry.cy - y);
+        if (d <= 24 && (!best || d < best.d)) best = { d, entry };
+      }
+      if (!best || event.target.closest('.ch-point') === best.entry.link) return;
+      event.preventDefault();
+      event.stopPropagation();
+      best.entry.link.focus({ preventScroll: true });
+      activate(best.entry.point);
+    }, true);
   }
 
   function paintMarker() {
@@ -501,6 +690,10 @@ export function createChart(container, spec) {
       s('text', { class: 'ch-axis-title', x: (plot.x0 + plot.x1) / 2, y: H - 8, 'text-anchor': 'middle' }, spec.x.label),
       s('text', { class: 'ch-axis-title', transform: `translate(${14} ${(plot.y0 + plot.y1) / 2}) rotate(-90)`, 'text-anchor': 'middle' }, spec.y.label),
     );
+    // A linear y axis that does not start from zero says so at its foot.
+    if (!yLog && (Math.min(...spec.y.domain) > 0 || Math.max(...spec.y.domain) < 0)) {
+      axes.appendChild(s('path', { class: 'ch-axis-break', d: `M${plot.x0 - 6} ${plot.y1 - 5}l12 -5M${plot.x0 - 6} ${plot.y1 - 10}l12 -5` }));
+    }
     node.append(grid, axes);
     markerLayer = s('g', { class: 'ch-xmarker-layer', 'aria-hidden': 'true' });
     node.appendChild(markerLayer);
@@ -516,41 +709,179 @@ export function createChart(container, spec) {
     node.append(trackLayer, bars, leaders, marks, labels);
     const next = new Map();
     const labelNodes = [];
+    const inX = [plot.x0, plot.x1];
+    const inY = [plot.y0, plot.y1];
+    const bandNames = [];
+    const seriesOf = (item, shape) => item.series || item.group || `${shape || ''} ${item.tone || ''}`;
+    const extras = [...(spec.bands || []), ...(spec.curves || []), ...(spec.bounds || [])];
+    if (extras.length) drawExtras();
+
+    function drawExtras() {
+      const bandLayer = s('g', { class: 'ch-bands' });
+      const lineLayer = s('g', { class: 'ch-curves' });
+      node.insertBefore(bandLayer, trackLayer);
+      node.insertBefore(lineLayer, trackLayer);
+      if ((spec.curves || []).length) {
+        node.insertBefore(s('defs', {}, s('clipPath', { id: `${uid}-clip` }, s('rect', { x: plot.x0, y: plot.y0, width: plot.x1 - plot.x0, height: plot.y1 - plot.y0 }))), bandLayer);
+      }
+      const clipped = `url(#${uid}-clip)`;
+      // `null` in a range is the edge of the plot; a number past the axis stops there and says so.
+      const range = (pair, scale, [lo, hi]) => {
+        const rising = scale.range[1] > scale.range[0];
+        const ends = [0, 1].map((i) => (pair[i] === null ? (rising === (i === 0) ? lo : hi) : pixel(scale, pair[i])));
+        const [a, b] = ends.sort((p, q) => p - q).map((end) => clip(end, lo, hi));
+        return [a, b];
+      };
+      const finish = (item, layer, kind, shapes, at, { shape, past = false, tap = false } = {}) => {
+        const link = s('a', linkAttrs(item, kind, item.href ? 'link' : 'button'), [
+          ...shapes,
+          s('g', { transform: `translate(${f1(at.x)} ${f1(at.y)})` }, s('circle', { class: 'ch-focus', r: markR + 6 })),
+        ]);
+        wire(link, item, at.x, at.y, !tap);
+        layer.appendChild(link);
+        const part = { link, label: null, leader: null, point: item, cx: at.x, cy: at.y, past, tap, series: seriesOf(item, shape) };
+        next.set(item.id, part);
+        return part;
+      };
+
+      for (const band of spec.bands || []) {
+        const [left, right] = range(band.x || [null, null], xs, inX);
+        const [top, bottom] = range(band.y, ys, inY);
+        const tone = `ch-tone-${band.tone || 'plain'}`;
+        const plain = band.hatched === false;
+        const w = right.at - left.at;
+        const shapes = [s('rect', { class: `ch-band-area${plain ? ' is-plain' : ''} ${tone}`, x: f1(left.at), y: f1(top.at), width: f1(w), height: f1(Math.max(1, bottom.at - top.at)) })];
+        if (!plain) shapes.push(s('path', { class: `ch-hatch ${tone}`, d: hatchPath(left.at, top.at, right.at, bottom.at) }));
+        if (band.line != null) {
+          const y = pixel(ys, band.line);
+          if (!clip(y, ...inY).out) shapes.push(s('line', { class: `ch-band-line ${tone}`, x1: f1(left.at), x2: f1(right.at), y1: f1(y), y2: f1(y) }));
+        }
+        let gone = '';
+        if (top.out) gone += chevron(right.at - 14, plot.y0, 'up');
+        if (bottom.out) gone += chevron(right.at - 14, plot.y1, 'down');
+        if (left.out) gone += chevron(plot.x0, (top.at + bottom.at) / 2, 'left');
+        if (right.out) gone += chevron(plot.x1, (top.at + bottom.at) / 2, 'right');
+        if (gone) shapes.push(s('path', { class: 'ch-errbar', d: gone }));
+        const part = finish(band, bandLayer, 'ch-band', shapes, { x: right.at - 10, y: (top.at + bottom.at) / 2 }, { shape: 'band', past: !!gone });
+        if (band.label) bandNames.push({ part, top: top.at, bottom: bottom.at, right: right.at });
+      }
+
+      for (const curve of spec.curves || []) {
+        const tone = `ch-tone-${curve.tone || 'plain'}`;
+        const segments = curve.segments.map((segment) => segment.map(([x, y]) => [pixel(xs, x), pixel(ys, y)])).filter((segment) => segment.length);
+        const path = (points) => `M${points.map(([x, y]) => `${f1(x)} ${f1(y)}`).join('L')}`;
+        const shapes = [];
+        for (const points of segments) {
+          const [fx, fy] = points[0];
+          const [lx, ly] = points[points.length - 1];
+          const close = {
+            above: `L${f1(lx)} ${plot.y0}L${f1(fx)} ${plot.y0}Z`,
+            below: `L${f1(lx)} ${plot.y1}L${f1(fx)} ${plot.y1}Z`,
+            right: `L${plot.x1} ${f1(ly)}L${plot.x1} ${f1(fy)}Z`,
+            inside: 'Z',
+          }[curve.excluded];
+          if (close) shapes.push(s('path', { class: `ch-curve-fill ${tone}`, d: path(points) + close }));
+        }
+        const d = segments.map(path).join('');
+        shapes.push(s('path', { class: 'ch-curve-hit', d }), s('path', { class: `ch-curve-line ${tone}`, d, 'stroke-dasharray': curve.dash }));
+        // The anchor (focus, label, keyboard order): the point in view nearest the middle of the curve.
+        const all = segments.flat();
+        const seen = all.map((p, i) => ({ p, i })).filter(({ p }) => !clip(p[0], ...inX).out && !clip(p[1], ...inY).out)
+          .sort((a, b) => Math.abs(a.i - all.length / 2) - Math.abs(b.i - all.length / 2))[0];
+        const [ax, ay] = seen ? seen.p : [clip(all[0][0], ...inX).at, clip(all[0][1], ...inY).at];
+        const part = finish(curve, lineLayer, 'ch-curve', [s('g', { 'clip-path': clipped }, shapes)], { x: ax, y: ay }, { shape: curve.id });
+        part.segments = segments;
+        if (curve.label && spec.showLabels !== false) labelNodes.push(curve);
+      }
+
+      for (const bound of spec.bounds || []) {
+        const tone = `ch-tone-${bound.tone || 'plain'}`;
+        const flatX = !Array.isArray(bound.x);
+        const flatY = !Array.isArray(bound.y);
+        let part;
+        if (flatX && flatY) {
+          const at = { x: pixel(xs, bound.x), y: pixel(ys, bound.y) };
+          const mark = markerShape(bound.shape || 'diamond', markR);
+          mark.setAttribute('class', `ch-mark ${tone}${bound.hollow ? ' is-hollow' : ''}`);
+          part = finish(bound, lineLayer, 'ch-bound', [s('g', { transform: `translate(${f1(at.x)} ${f1(at.y)})` }, [s('circle', { class: 'ch-hit', r: 12 }), mark])], at, { shape: bound.shape || 'diamond', tap: true });
+        } else {
+          const [left, right] = flatX ? [{ at: pixel(xs, bound.x), out: 0 }, { at: pixel(xs, bound.x), out: 0 }] : range(bound.x, xs, inX);
+          const [top, bottom] = flatY ? [{ at: pixel(ys, bound.y), out: 0 }, { at: pixel(ys, bound.y), out: 0 }] : range(bound.y, ys, inY);
+          const x0 = left.at;
+          const x1 = right.at;
+          const y0 = top.at;
+          const y1 = bottom.at;
+          const d = flatY ? `M${f1(x0)} ${f1(y0)}H${f1(x1)}` : (flatX ? `M${f1(x0)} ${f1(y0)}V${f1(y1)}` : `M${f1(x0)} ${f1(y0)}H${f1(x1)}V${f1(y1)}H${f1(x0)}Z`);
+          // Ticks on the excluded side: from the edge of the line or box that faces it, or inward all round.
+          const sides = bound.excluded === 'inside' ? (flatX || flatY ? [] : ['below', 'above', 'left', 'right']) : [bound.excluded];
+          let ticks = '';
+          for (const side of sides) {
+            const inward = bound.excluded === 'inside';
+            const across = side === 'above' || side === 'below';
+            if (across ? flatX : flatY) continue;
+            const [from, to] = across ? [x0, x1] : [y0, y1];
+            const edge = { above: y0, below: y1, right: x1, left: x0 }[inward ? { below: 'above', above: 'below', left: 'right', right: 'left' }[side] : side];
+            const step = (side === 'above' || side === 'left' ? -6 : 6);
+            const n = Math.max(1, Math.round((to - from) / 14));
+            for (let i = 0; i <= n; i += 1) {
+              const along = from + ((to - from) * i) / n;
+              ticks += across ? `M${f1(along)} ${f1(edge)}v${step}` : `M${f1(edge)} ${f1(along)}h${step}`;
+            }
+          }
+          let gone = '';
+          if (left.out) gone += chevron(x0, (y0 + y1) / 2, 'left');
+          if (right.out) gone += chevron(x1, (y0 + y1) / 2, 'right');
+          if (top.out) gone += chevron((x0 + x1) / 2, y0, 'up');
+          if (bottom.out) gone += chevron((x0 + x1) / 2, y1, 'down');
+          part = finish(bound, lineLayer, 'ch-bound', [
+            s('path', { class: 'ch-curve-hit', d }),
+            s('path', { class: `ch-bound-line ${tone}`, d: d + ticks + gone }),
+          ], { x: (x0 + x1) / 2, y: (y0 + y1) / 2 }, { shape: 'bound', past: !!gone });
+        }
+        if (flatX !== flatY) {
+          const [a, b] = flatY ? range(bound.x, xs, inX) : range(bound.y, ys, inY);
+          part.segments = [flatY ? [[a.at, part.cy], [b.at, part.cy]] : [[part.cx, a.at], [part.cx, b.at]]];
+        }
+        if (bound.label && spec.showLabels !== false) labelNodes.push(bound);
+      }
+    }
+
     for (const point of spec.points) {
       const cx = xs(point.x);
-      const cy = ys(point.y);
       const err = point.yErr && Number.isFinite(point.yErr[0]) && Number.isFinite(point.yErr[1]) ? point.yErr : null;
+      // A bar with no mark (an interval) stands in the middle of its bar.
+      const cy = point.y == null && err ? (ys(err[0]) + ys(err[1])) / 2 : ys(point.y);
       let bar = null;
-      if (err) {
-        const y0 = ys(err[0]);
-        const y1 = ys(err[1]);
-        bar = s('path', { class: 'ch-errbar', d: `M${f1(cx)} ${f1(y0)}V${f1(y1)}M${f1(cx - 4)} ${f1(y0)}h8M${f1(cx - 4)} ${f1(y1)}h8` });
-        bars.appendChild(bar);
+      let past = false;
+      const addBar = (made, kind = '') => {
+        const el = s('path', { class: kind ? `ch-errbar ${kind}` : 'ch-errbar', d: made.d });
+        bars.appendChild(el);
+        past = past || made.past;
+        return el;
+      };
+      if (err && !point.arrow) bar = addBar(barPath(pixel(ys, err[0]), pixel(ys, err[1]), cx, inY, true));
+      if (point.xErr) addBar(barPath(pixel(xs, point.xErr[0]), pixel(xs, point.xErr[1]), cy, inX, false), 'ch-errbar-x');
+      if (point.yErrInner && !point.arrow) {
+        const d = point.yErrInner.map((v) => pixel(ys, v)).filter((y) => !clip(y, ...inY).out).map((y) => `M${f1(cx - 4)} ${f1(y)}h8`).join('');
+        if (d) addBar({ d, past: false }, 'ch-errbar-inner');
       }
-      const link = s('a', {
-        class: 'ch-point', href: point.href || null, tabindex: 0, role: 'link',
-        'aria-label': point.aria || point.label, 'data-id': point.id, 'data-highlight': highlights.get(point.id),
-      });
+      const link = s('a', { ...linkAttrs(point, '', 'link'), 'data-highlight': highlights.get(point.id) });
       const g = s('g', { transform: `translate(${f1(cx)} ${f1(cy)})` });
-      const mark = markerShape(point.shape || 'circle', markR);
-      mark.setAttribute('class', `ch-mark ch-tone-${point.tone || 'plain'}${point.hollow ? ' is-hollow' : ''}`);
+      const mark = point.shape === 'none' ? null : markerShape(point.shape || 'circle', markR);
+      if (mark) mark.setAttribute('class', `ch-mark ch-tone-${point.tone || 'plain'}${point.hollow ? ' is-hollow' : ''}`);
       g.append(...[
         s('circle', { class: 'ch-hit', r: compact ? 12 : 11 }),
         highlights.has(point.id) ? s('rect', { class: 'ch-highlight', x: -markR-4, y: -markR-4, width: 2*(markR+4), height: 2*(markR+4), rx: 2 }) : null,
         s('circle', { class: 'ch-focus', r: markR + 6 }),
         point.ring ? s('circle', { class: `ch-ring ch-tone-${point.tone || 'plain'}`, r: markR + 3.5 }) : null,
+        point.arrow ? s('path', { class: `ch-arrow ch-tone-${point.tone || 'plain'}`, d: arrowPath(point.arrow === 'up' ? -1 : 1, 0, 22) }) : null,
         mark,
       ].filter(Boolean));
       link.appendChild(g);
-      link.addEventListener('click', (event) => activate(point, event));
-      link.addEventListener('keydown', (event) => { if (event.key === 'Enter') activate(point, event); });
-      link.addEventListener('pointerenter', () => showTip(point, cx, cy));
-      link.addEventListener('pointerleave', hideTip);
-      link.addEventListener('focus', () => showTip(point, cx, cy));
-      link.addEventListener('blur', hideTip);
+      wire(link, point, cx, cy);
       marks.appendChild(link);
-      next.set(point.id, { link, label: null, leader: null, point, cx, cy, bar });
-      if (point.label) labelNodes.push(point);
+      next.set(point.id, { link, label: null, leader: null, point, cx, cy, bar, past, tap: true, series: seriesOf(point, point.shape || 'circle') });
+      if (point.label && spec.showLabels !== false) labelNodes.push(point);
     }
 
     // ---- the lines that join a machine's points, drawn under the markers
@@ -567,15 +898,38 @@ export function createChart(container, spec) {
     }
     tracks = nextTracks;
     groups = new Map();
-    for (const point of spec.points) {
+    for (const point of [...spec.points, ...extras]) {
       const key = point.group || point.id;
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(point.id);
     }
 
     // ---- labels (measured in place, then moved off each other and off the markers)
-    container.querySelector('.ch-svg')?.remove();
+    stage.querySelector('.ch-svg')?.remove();
     stage.insertBefore(node, tip);
+    // Band labels first: at the right end, above the band, else under it, else inside, clear of one another.
+    const taken = [];
+    for (const { part, top, bottom, right } of bandNames) {
+      const band = part.point;
+      const t = s('text', { class: 'ch-label ch-band-label', 'data-for': band.id, 'text-anchor': 'end', x: f1(right - 4) }, band.label);
+      labels.appendChild(t);
+      let box = null;
+      try { box = t.getBBox(); } catch (error) { box = null; }
+      const w = box && box.width > 0 ? box.width + 2 : estimateWidth(band.label, labelSize);
+      const tries = [top - 5, bottom + labelSize + 2, top + labelSize + 1, bottom - 5]
+        .map((y) => ({ y, rect: { x: right - 4 - w, y: y - labelSize, w, h: labelSize * 1.25 } }));
+      // The first of those inside the plot that covers no mark and no other band's label; else the one that covers least.
+      const covers = ({ rect }) => (rect.y < plot.y0 - 12 || rect.y + rect.h > plot.y1 + 2 ? 1e6 : 0)
+        + taken.reduce((sum, other) => sum + overlapArea(rect, other), 0)
+        + [...next.values()].filter((e) => e.tap).reduce((sum, e) => sum + rectCircleOverlap(rect, { x: e.cx, y: e.cy, r: markR + 2 }), 0);
+      const spot = tries.reduce((best, candidate) => (covers(candidate) < covers(best) ? candidate : best));
+      taken.push(spot.rect);
+      t.setAttribute('y', f1(spot.y));
+      t.addEventListener('click', (event) => activate(band, event));
+      t.addEventListener('pointerenter', () => showTip(band, right - 4 - w / 2, spot.y - labelSize));
+      t.addEventListener('pointerleave', hideTip);
+      part.label = t;
+    }
     const items = [];
     const textFor = new Map();
     for (const point of labelNodes) {
@@ -598,7 +952,12 @@ export function createChart(container, spec) {
         if (from && to) segments.push({ x1: from.cx, y1: from.cy, x2: to.cx, y2: to.cy });
       }
     }
-    const placement = placeLabels(items, { x0: plot.x0 + 2, y0: plot.y0 - 2, x1: plot.x1 + margin.right - 4, y1: plot.y1 - 2 }, { segments, omit: !!spec.omitCrowdedLabels, leaderMinPriority: compact ? (spec.compactLeaderMinPriority || 0) : 0 });
+    for (const item of [...(spec.curves || []), ...(spec.bounds || [])]) {
+      for (const points of next.get(item.id).segments || []) {
+        for (let i = 1; i < points.length; i += 1) segments.push({ x1: points[i - 1][0], y1: points[i - 1][1], x2: points[i][0], y2: points[i][1] });
+      }
+    }
+    const placement = placeLabels(items, { x0: plot.x0 + 2, y0: plot.y0 - 2, x1: plot.x1 + margin.right - 4, y1: plot.y1 - 2 }, { segments, obstacles: taken, omit: !!spec.omitCrowdedLabels, leaderMinPriority: compact ? (spec.compactLeaderMinPriority || 0) : 0 });
     for (const point of labelNodes) {
       const t = textFor.get(point.id);
       const spot = placement.get(point.id);
@@ -626,6 +985,8 @@ export function createChart(container, spec) {
 
     parts = next;
     svg = node;
+    if (spec.roving) rove(node, [...new Set([...spec.points, ...extras].map((item) => next.get(item.id).series))]);
+    paintSelected();
     paintFade();
     paintMarker();
     if (spec.onDraw) spec.onDraw({ width: W, labelled: placement.size, total: labelNodes.length });
@@ -674,6 +1035,11 @@ export function createChart(container, spec) {
       if(next.size===highlights.size && [...next].every(([id,label])=>highlights.get(id)===label))return;
       highlights=next;
       if(width)redraw();
+    },
+    /** The chosen mark (its ring stays on, `aria-current`); null clears it. */
+    setSelected(id) {
+      selected = id;
+      paintSelected();
     },
     /** Points drawn faint: `ids` (a Set), and `note`, the words that go with them for a screen reader. */
     setFaded(ids, note = '') {
