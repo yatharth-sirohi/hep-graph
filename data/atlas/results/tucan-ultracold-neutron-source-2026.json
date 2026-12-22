@@ -1,0 +1,97 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2607.03033, abstract",
+    "quote": "The TRIUMF UltraCold Advanced Neutron (TUCAN) collaboration has completed a new superthermal source for ultracold neutrons (UCNs) at TRIUMF.",
+    "sources": [
+      "src:tucan-ultracold-neutron-source-2026"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:tucan"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2607.03033, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 3 Jul 2026 (v1)",
+    "sources": [
+      "src:tucan-ultracold-neutron-source-2026"
+    ],
+    "value": "2026-07-03",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:tucan"
+  ],
+  "experiment_ids": [
+    "experiment:tucan"
+  ],
+  "facility_ids": [
+    "facility:triumf"
+  ],
+  "hepdata": null,
+  "id": "result:tucan-ultracold-neutron-source-2026",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2607.03033, abstract",
+    "note": "",
+    "quote": "up to $1.47(2)\\times 10^7$ UCNs were detected outside the source in the experimental area following a 60 s accumulation period.",
+    "sources": [
+      "src:tucan-ultracold-neutron-source-2026"
+    ],
+    "value": "Up to 1.47(2) x 10^7 ultracold neutrons detected outside the source after a 60 s accumulation.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:tucan-ultracold-neutron-source-2026"
+      ],
+      "value": "https://arxiv.org/abs/2607.03033",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "A New High-Intensity Source for Ultracold Neutrons",
+  "notes": "The arXiv listing abstract prints the continuous-mode rate as 6.75(3)e7 UCN/s; the paper (v3) gives 6.75(3)e5 UCN/s in its abstract, results and summary, which is used here.",
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:tucan-ultracold-neutron-source-2026"
+    ],
+    "value": "https://arxiv.org/abs/2607.03033",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2607.03033",
+    "url": "https://arxiv.org/abs/2607.03033"
+  },
+  "publication_source_id": "src:tucan-ultracold-neutron-source-2026",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:tucan-ultracold-neutron-source-2026"
+  ],
+  "summary": {
+    "plain": "TUCAN completed its new source of ultracold neutrons, neutrons so slow they can be stored in bottles, and detected up to about 15 million of them in the experimental area after one 60-second filling.",
+    "technical": "Spallation-driven superfluid-4He (about 1.1 K) source with heavy-water and liquid-deuterium moderators: up to 1.47(2)e7 UCN detected after 60 s accumulation; continuous-mode detector rates up to 6.75(3)e5 UCN/s; density 165.6(1) UCN/cm^3 in a 25.4 L external vessel."
+  },
+  "title": "A New High-Intensity Source for Ultracold Neutrons",
+  "topic_ids": [
+    "topic:neutron-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "Experiments such as the neutron electric dipole moment search are often limited by how many ultracold neutrons they can collect."
+}

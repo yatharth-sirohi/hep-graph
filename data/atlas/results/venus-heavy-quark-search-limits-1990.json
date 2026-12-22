@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "Phys. Lett. B (1990), abstract (OSTI ETDEWEB record 7145121)",
+    "quote": "Having observed no positive signals, we excluded b' masses between 19.4 and 28.2 GeV/c{sup 2} with a 95% confidence level",
+    "sources": [
+      "src:venus-heavy-quark-search-limits-1990-quote"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:venus"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "D"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.1016/0370-2693(90)91946-9, publication date",
+    "note": "Publication date.",
+    "sources": [
+      "src:venus-heavy-quark-search-limits-1990"
+    ],
+    "value": "1990-01",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:venus"
+  ],
+  "experiment_ids": [
+    "experiment:venus"
+  ],
+  "facility_ids": [
+    "facility:kek"
+  ],
+  "hepdata": null,
+  "id": "result:venus-heavy-quark-search-limits-1990",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "mass_energy",
+    "display": "top quark excluded below 30.2 GeV/c²",
+    "locator": "OSTI ETDEWEB record 7145121, abstract",
+    "note": "Lower mass limit on a charge +2/3 top quark.",
+    "quote": "The charge +2/3 e to quark was excluded below 30.2 GeV/c{sup 2}",
+    "sources": [
+      "src:venus-heavy-quark-search-limits-1990-quote"
+    ],
+    "unit": "GeV/c^2",
+    "value": 30.2,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:venus-heavy-quark-search-limits-1990"
+      ],
+      "value": "https://doi.org/10.1016/0370-2693(90)91946-9",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Measurement of R and search for new quark flavors decaying into multi-jet final states in e+e− collisions between 54.0 and 61.4 GeV CM energies",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:venus-heavy-quark-search-limits-1990"
+    ],
+    "value": "https://doi.org/10.1016/0370-2693(90)91946-9",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "doi": "10.1016/0370-2693(90)91946-9",
+    "url": "https://doi.org/10.1016/0370-2693(90)91946-9"
+  },
+  "publication_source_id": "src:venus-heavy-quark-search-limits-1990",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:venus-heavy-quark-search-limits-1990",
+    "src:venus-heavy-quark-search-limits-1990-quote"
+  ],
+  "summary": {
+    "plain": "VENUS searched collisions at TRISTAN for new heavy quarks, including the top quark. It found none and ruled them out in certain mass ranges; its measured rate of hadron production agreed with the Standard Model.",
+    "technical": "e⁺e⁻ → multi-hadrons at √s = 54.0-61.4 GeV with VENUS. R values agree with the Standard Model for M_Z = 91.1 GeV/c². Two new multi-jet observables give no signal: a charge −1/3 b′ is excluded for 19.4-28.2 GeV/c² at 95% CL regardless of charged-current or flavour-changing neutral-current branching, and a charge +2/3 top quark below 30.2 GeV/c²."
+  },
+  "title": "Measurement of R and search for new quark flavors decaying into multi-jet final states in e+e− collisions between 54.0 and 61.4 GeV CM energies",
+  "topic_ids": [
+    "topic:collider-bsm-searches",
+    "topic:top-physics",
+    "topic:collider-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "Searching for the top quark was one of TRISTAN's physics goals; this excluded a charge +2/3 top quark below 30.2 GeV/c² and a charge −1/3 b′ quark from 19.4 to 28.2 GeV/c²."
+}

@@ -1,0 +1,99 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2606.26391, abstract",
+    "quote": "a set of six of the new SuperCDMS High Voltage (HV) detectors (four Ge and two Si) were tested in the Cryogenic Underground TEst facility (CUTE) at SNOLAB",
+    "sources": [
+      "src:supercdms-hv-detectors-cute-test-2026"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:supercdms"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2606.26391, submission history",
+    "note": "arXiv v1 submission date. Published as Astroparticle Physics 184, 103293 (Crossref record; the arXiv journal reference gives volume 110).",
+    "quote": "Submitted on 24 Jun 2026 (v1)",
+    "sources": [
+      "src:supercdms-hv-detectors-cute-test-2026"
+    ],
+    "value": "2026-06-24",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:supercdms"
+  ],
+  "experiment_ids": [
+    "experiment:supercdms"
+  ],
+  "facility_ids": [
+    "facility:snolab"
+  ],
+  "hepdata": null,
+  "id": "result:supercdms-hv-detectors-cute-test-2026",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2606.26391, section 6",
+    "note": "Table 3: single-detector operation at 0 V.",
+    "quote": "to be 89 eV, 80 eV and 167 eV, respectively",
+    "sources": [
+      "src:supercdms-hv-detectors-cute-test-2026"
+    ],
+    "value": "Best measured 1 sigma baseline resolutions of 89, 80 and 167 eV for three germanium HV detectors, each operated singly without voltage bias.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:supercdms-hv-detectors-cute-test-2026"
+      ],
+      "value": "https://arxiv.org/abs/2606.26391",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Calibration and Performance of Germanium High Voltage Detectors for SuperCDMS SNOLAB",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:supercdms-hv-detectors-cute-test-2026"
+    ],
+    "value": "https://arxiv.org/abs/2606.26391",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2606.26391",
+    "doi": "10.1016/j.astropartphys.2026.103293",
+    "url": "https://arxiv.org/abs/2606.26391"
+  },
+  "publication_source_id": "src:supercdms-hv-detectors-cute-test-2026",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:supercdms-hv-detectors-cute-test-2026"
+  ],
+  "summary": {
+    "plain": "Before its main dark matter search starts, SuperCDMS tested six of its new ultra-cold crystal detectors in an underground facility in Canada. It studied three of the germanium ones, calibrating them at low and high energies and measuring how precisely they record energy.",
+    "technical": "Tower of six SuperCDMS HV detectors (four Ge, two Si) operated at CUTE, SNOLAB. Three Ge detectors studied: calibration with 71Ge electron-capture peaks; best 1 sigma baseline resolutions 89, 80 and 167 eV; operation up to 90 V; better than 3% resolution at 356 keV from a 133Ba source. Excess readout noise dominated the baseline resolution."
+  },
+  "title": "Calibration and Performance of Germanium High Voltage Detectors for SuperCDMS SNOLAB",
+  "topic_ids": [
+    "topic:dark-matter",
+    "topic:direct-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper calls this the first opportunity to assess the new detector type under low-background conditions ahead of the SuperCDMS SNOLAB search."
+}

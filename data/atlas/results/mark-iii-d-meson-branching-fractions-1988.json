@@ -1,0 +1,89 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "Phys. Rev. Lett. 60, 89 (1988), abstract",
+    "quote": "We report a revised determination of charmed--D-meson absolute branching fractions based on complete reconstruction of DD-bar events at the psi(3770).",
+    "sources": [
+      "src:mark-iii-d-meson-branching-fractions-1988-quote"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:mark-iii"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "D"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.1103/PhysRevLett.60.89, publication date",
+    "note": "Publication date.",
+    "sources": [
+      "src:mark-iii-d-meson-branching-fractions-1988"
+    ],
+    "value": "1988-01-11",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:mark-iii"
+  ],
+  "experiment_ids": [
+    "experiment:mark-iii"
+  ],
+  "facility_ids": [
+    "facility:slac"
+  ],
+  "hepdata": null,
+  "id": "result:mark-iii-d-meson-branching-fractions-1988",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:mark-iii-d-meson-branching-fractions-1988"
+      ],
+      "value": "https://doi.org/10.1103/PhysRevLett.60.89",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Reanalysis of Charmed-D-Meson Branching Fractions",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:mark-iii-d-meson-branching-fractions-1988"
+    ],
+    "value": "https://doi.org/10.1103/PhysRevLett.60.89",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "doi": "10.1103/PhysRevLett.60.89",
+    "url": "https://doi.org/10.1103/PhysRevLett.60.89"
+  },
+  "publication_source_id": "src:mark-iii-d-meson-branching-fractions-1988",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:mark-iii-d-meson-branching-fractions-1988",
+    "src:mark-iii-d-meson-branching-fractions-1988-quote"
+  ],
+  "summary": {
+    "plain": "Mark III made pairs of D mesons, which contain a charm quark, and rebuilt both in the same collision. This let it measure what fraction of the time each decay happens, revising its earlier values downward.",
+    "technical": "Absolute D branching fractions from fully reconstructed DD̄ events at the ψ(3770). Removing Cabibbo-suppressed and multi-π0 D-decay backgrounds lowers the collaboration's previously reported values by 21-24%, leaving their ratios largely unchanged."
+  },
+  "title": "Reanalysis of Charmed-D-Meson Branching Fractions",
+  "topic_ids": [
+    "topic:collider-physics",
+    "topic:charm-physics",
+    "topic:flavor-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "The revision lowered the collaboration's earlier values substantially, and the authors note the new values cannot fully account for a reported deficit in charm production in B-meson decay."
+}

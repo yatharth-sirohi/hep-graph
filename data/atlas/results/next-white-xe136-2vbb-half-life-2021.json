@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2111.11091, abstract",
+    "quote": "We report a measurement of the half-life of the ${}^{136}$Xe two-neutrino double beta decay performed with a novel direct background subtraction technique.",
+    "sources": [
+      "src:next-white-xe136-2vbb-half-life-2021"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:next"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2111.11091, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. C 105, 055501 (2022).",
+    "quote": "Submitted on 22 Nov 2021 (v1)",
+    "sources": [
+      "src:next-white-xe136-2vbb-half-life-2021"
+    ],
+    "value": "2021-11-22",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:next-white"
+  ],
+  "experiment_ids": [
+    "experiment:next"
+  ],
+  "facility_ids": [
+    "facility:canfranc-underground-laboratory"
+  ],
+  "hepdata": null,
+  "id": "result:next-white-xe136-2vbb-half-life-2021",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "time",
+    "display": "2.34 × 10²¹ yr",
+    "locator": "arXiv:2111.11091, abstract",
+    "note": "Half-life of 136Xe two-neutrino double-beta decay, +0.80/-0.46 (stat) +0.30/-0.17 (sys) x 10^21 yr.",
+    "quote": "$2.34^{+0.80}_{-0.46}\\textrm{(stat)}^{+0.30}_{-0.17}\\textrm{(sys)}\\times10^{21}~\\textrm{yr}$",
+    "sources": [
+      "src:next-white-xe136-2vbb-half-life-2021"
+    ],
+    "unit": "yr",
+    "value": 2.34e+21,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:next-white-xe136-2vbb-half-life-2021"
+      ],
+      "value": "https://arxiv.org/abs/2111.11091",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Measurement of the ${}^{136}$Xe two-neutrino double beta decay half-life via direct background subtraction in NEXT",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:next-white-xe136-2vbb-half-life-2021"
+    ],
+    "value": "https://arxiv.org/abs/2111.11091",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2111.11091",
+    "doi": "10.1103/PhysRevC.105.055501",
+    "url": "https://arxiv.org/abs/2111.11091"
+  },
+  "publication_source_id": "src:next-white-xe136-2vbb-half-life-2021",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:next-white-xe136-2vbb-half-life-2021"
+  ],
+  "summary": {
+    "plain": "Using a small xenon-gas detector, NEXT measured how long xenon-136 takes to undergo an expected rare decay emitting two electrons and two neutrinos. It compared runs with xenon-136-rich and xenon-136-poor gas, removing the need to model the background.",
+    "technical": "NEXT-White high-pressure xenon gas TPC, 3.5 kg fiducial xenon, 136Xe-enriched and depleted runs with double-electron track topology: T1/2 = 2.34 +0.80/-0.46 (stat) +0.30/-0.17 (syst) x 10^21 yr by direct background subtraction."
+  },
+  "title": "Measurement of the ${}^{136}$Xe two-neutrino double beta decay half-life via direct background subtraction in NEXT",
+  "topic_ids": [
+    "topic:neutrinoless-double-beta-decay",
+    "topic:neutrino-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper says the technique demonstrates the feasibility of background-model-independent searches for neutrinoless double-beta decay."
+}

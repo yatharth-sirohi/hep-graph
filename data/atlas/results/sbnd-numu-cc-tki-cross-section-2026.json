@@ -1,0 +1,97 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2610.39042, abstract",
+    "quote": "This letter presents the first neutrino-argon cross-section measurement from the Short-Baseline Near Detector (SBND)",
+    "sources": [
+      "src:sbnd-numu-cc-tki-cross-section-2026"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:sbnd"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2610.39042, submission history",
+    "note": "arXiv v1 submission date. Report number FERMILAB-PUB-26-0759-PPD.",
+    "quote": "Submitted on 28 Oct 2026",
+    "sources": [
+      "src:sbnd-numu-cc-tki-cross-section-2026"
+    ],
+    "value": "2026-10-28",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:sbnd"
+  ],
+  "experiment_ids": [
+    "experiment:sbnd"
+  ],
+  "facility_ids": [
+    "facility:fermilab"
+  ],
+  "hepdata": null,
+  "id": "result:sbnd-numu-cc-tki-cross-section-2026",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2610.39042, abstract",
+    "note": "",
+    "quote": "we select 12,804 signal candidates with a purity of 91%",
+    "sources": [
+      "src:sbnd-numu-cc-tki-cross-section-2026"
+    ],
+    "value": "12,804 signal candidates at 91% purity from 8.8 × 10^19 protons on target",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:sbnd-numu-cc-tki-cross-section-2026"
+      ],
+      "value": "https://arxiv.org/abs/2610.39042",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Measurements of transverse kinematic imbalance in muon neutrino charged-current interactions on argon with a single proton and no pions in the final state with SBND",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:sbnd-numu-cc-tki-cross-section-2026"
+    ],
+    "value": "https://arxiv.org/abs/2610.39042",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2610.39042",
+    "url": "https://arxiv.org/abs/2610.39042"
+  },
+  "publication_source_id": "src:sbnd-numu-cc-tki-cross-section-2026",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:sbnd-numu-cc-tki-cross-section-2026"
+  ],
+  "summary": {
+    "plain": "A liquid-argon detector close to a Fermilab neutrino source measured how muon neutrinos interact with argon, using events with a muon and one proton. None of the simulation models compared matched all the measured distributions.",
+    "technical": "Flux-averaged single-differential nu_mu charged-current 1p0pi cross sections on argon in transverse kinematic imbalance variables, from a Run 1 subset of 8.8e19 protons on target: 12,804 candidates at 91% purity. No compared generator describes all three variables; largest discrepancies are in the transverse missing momentum."
+  },
+  "title": "Measurements of transverse kinematic imbalance in muon neutrino charged-current interactions on argon with a single proton and no pions in the final state with SBND",
+  "topic_ids": [
+    "topic:neutrino-interactions"
+  ],
+  "type": "result",
+  "why_it_matters": "The results set new benchmarks for neutrino-argon interaction modelling, needed for precision measurements at current and future accelerator neutrino experiments."
+}

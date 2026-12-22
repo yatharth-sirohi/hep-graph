@@ -1,0 +1,98 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "Phys. Rev. D 56, 1856, title",
+    "quote": "Results of a search for annual modulation of WIMP signals",
+    "sources": [
+      "src:dm32-annual-modulation-search-1997"
+    ]
+  },
+  "collaboration_ids": [],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.1103/PhysRevD.56.1856, publication date",
+    "note": "Publication date.",
+    "sources": [
+      "src:dm32-annual-modulation-search-1997"
+    ],
+    "value": "1997-08-15",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:dm32"
+  ],
+  "experiment_ids": [
+    "experiment:dm32"
+  ],
+  "facility_ids": [
+    "facility:canfranc-underground-laboratory"
+  ],
+  "hepdata": null,
+  "id": "result:dm32-annual-modulation-search-1997",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2607.24448, section 2.3.2 (review citing this paper and Phys. Lett. B 386, 458)",
+    "note": "",
+    "quote": "With 4,613.6 kg·day of data taken between May 1993 and December 1994, DM32 set competitive limits on SI and SD coupling between DM particles and target nuclei",
+    "sources": [
+      "src:nai-dark-matter-review-2026"
+    ],
+    "value": "Competitive limits on spin-independent and spin-dependent dark matter couplings from 4613.6 kg d of data.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:dm32-annual-modulation-search-1997"
+      ],
+      "value": "https://doi.org/10.1103/PhysRevD.56.1856",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Results of a search for annual modulation of WIMP signals",
+  "notes": [
+    "The 1342.8 kg d used for the modulation analysis is from the paper's abstract, read 2026-12-22 in the OpenAlex record of doi:10.1103/PhysRevD.56.1856."
+  ],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:dm32-annual-modulation-search-1997"
+    ],
+    "value": "https://doi.org/10.1103/PhysRevD.56.1856",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "doi": "10.1103/PhysRevD.56.1856",
+    "url": "https://doi.org/10.1103/PhysRevD.56.1856"
+  },
+  "publication_source_id": "src:dm32-annual-modulation-search-1997",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:dm32-annual-modulation-search-1997",
+    "src:nai-dark-matter-review-2026"
+  ],
+  "summary": {
+    "plain": "DM32, three sodium iodide crystals in a Spanish underground laboratory, searched for dark matter in the total count of events and in a possible yearly rise and fall of that count. It saw no such yearly variation and set limits on how strongly dark matter can interact with ordinary matter.",
+    "technical": "Three 10.7 kg NaI(Tl) modules at Canfranc; 4613.6 kg d taken May 1993 to December 1994. Exclusion plots for spin-independent and spin-dependent WIMP-nucleus cross sections from the total rate; annual modulation was searched for in 1342.8 kg d and its non-observation gave more stringent exclusions. A 2026 review by authors including a DM32 author puts that improvement at about two orders of magnitude."
+  },
+  "title": "Results of a search for annual modulation of WIMP signals",
+  "topic_ids": [
+    "topic:dark-matter",
+    "topic:direct-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "It was among the early annual-modulation searches with sodium iodide, at a time when such detectors competed with germanium experiments."
+}

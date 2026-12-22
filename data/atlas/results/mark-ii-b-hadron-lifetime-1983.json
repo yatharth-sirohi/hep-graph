@@ -1,0 +1,89 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "SLAC-PUB-3165, abstract",
+    "quote": "We have measured the average lifetime of bottom hadrons using the Mark II",
+    "sources": [
+      "src:mark-ii-b-hadron-lifetime-1983-quote"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:mark-ii"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "D"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.1103/PhysRevLett.51.1316, publication date",
+    "note": "Publication date.",
+    "sources": [
+      "src:mark-ii-b-hadron-lifetime-1983"
+    ],
+    "value": "1983-10-10",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:mark-ii"
+  ],
+  "experiment_ids": [
+    "experiment:mark-ii"
+  ],
+  "facility_ids": [
+    "facility:slac"
+  ],
+  "hepdata": null,
+  "id": "result:mark-ii-b-hadron-lifetime-1983",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:mark-ii-b-hadron-lifetime-1983"
+      ],
+      "value": "https://doi.org/10.1103/PhysRevLett.51.1316",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Measurement of the Lifetime of Bottom Hadrons",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:mark-ii-b-hadron-lifetime-1983"
+    ],
+    "value": "https://doi.org/10.1103/PhysRevLett.51.1316",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "doi": "10.1103/PhysRevLett.51.1316",
+    "url": "https://doi.org/10.1103/PhysRevLett.51.1316"
+  },
+  "publication_source_id": "src:mark-ii-b-hadron-lifetime-1983",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:mark-ii-b-hadron-lifetime-1983",
+    "src:mark-ii-b-hadron-lifetime-1983-quote"
+  ],
+  "summary": {
+    "plain": "The Mark II team measured how long particles containing a bottom quark live, using a precision tracking chamber to see how far their decay products miss the collision point. The answer was about a trillionth of a second.",
+    "technical": "Average b-hadron lifetime from lepton impact parameters in about 80 pb⁻¹ of e+e− data at 29 GeV (PEP), Mark II vertex detector. The preprint (SLAC-PUB-3165) gives τ_b = (12.0 +4.5 −3.6 ± 3.0) × 10⁻¹³ s."
+  },
+  "title": "Measurement of the Lifetime of Bottom Hadrons",
+  "topic_ids": [
+    "topic:collider-physics",
+    "topic:b-physics",
+    "topic:flavor-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "The bottom-hadron lifetime measures the weak coupling of the bottom quark to the charm and up quarks in the Kobayashi-Maskawa mixing matrix."
+}

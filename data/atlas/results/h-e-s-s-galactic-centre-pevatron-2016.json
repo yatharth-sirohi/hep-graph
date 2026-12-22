@@ -1,0 +1,99 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1603.07730, abstract",
+    "quote": "Here we report deep gamma-ray observations with arcminute angular resolution of the Galactic Centre regions, which show the expected tracer of the presence of PeV particles within the central 10~parsec of the Galaxy.",
+    "sources": [
+      "src:h-e-s-s-galactic-centre-pevatron-2016"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:h-e-s-s"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.1038/nature17147, online publication date",
+    "note": "Online publication in Nature (531, 476); the arXiv copy (1603.07730) was posted later, on 24 March 2016.",
+    "sources": [
+      "src:h-e-s-s-galactic-centre-pevatron-2016"
+    ],
+    "value": "2016-03-16",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:h-e-s-s"
+  ],
+  "experiment_ids": [
+    "experiment:h-e-s-s"
+  ],
+  "facility_ids": [
+    "facility:hess-khomas-highland"
+  ],
+  "hepdata": null,
+  "id": "result:h-e-s-s-galactic-centre-pevatron-2016",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:1603.07730, main text",
+    "note": "",
+    "quote": "deviates from the H.E.S.S. data at 68%, 90% and 95% confidence levels for cutoffs at 2.9 PeV, 0.6 PeV and 0.4 PeV, respectively.",
+    "sources": [
+      "src:h-e-s-s-galactic-centre-pevatron-2016"
+    ],
+    "value": "Cutoffs in the parent proton spectrum at 2.9, 0.6 and 0.4 PeV deviate from the data at 68%, 90% and 95% confidence level respectively.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:h-e-s-s-galactic-centre-pevatron-2016"
+      ],
+      "value": "https://arxiv.org/abs/1603.07730",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Acceleration of petaelectronvolt protons in the Galactic Centre",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:h-e-s-s-galactic-centre-pevatron-2016"
+    ],
+    "value": "https://arxiv.org/abs/1603.07730",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1603.07730",
+    "doi": "10.1038/nature17147",
+    "url": "https://arxiv.org/abs/1603.07730"
+  },
+  "publication_source_id": "src:h-e-s-s-galactic-centre-pevatron-2016",
+  "published": null,
+  "result_type": "observation",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:h-e-s-s-galactic-centre-pevatron-2016"
+  ],
+  "summary": {
+    "plain": "Gamma rays from the centre of our galaxy showed the signature expected from a natural accelerator pushing protons to around a thousand million million electronvolts. The authors argue that the central giant black hole is linked to this accelerator.",
+    "technical": "Deep, arcminute-resolution observations of the Galactic Centre region. The diffuse gamma-ray spectrum shows no sign of a cutoff up to tens of TeV; assuming a cutoff in the parent proton spectrum, the data deviate from cutoffs at 2.9 PeV, 0.6 PeV and 0.4 PeV at 68%, 90% and 95% confidence levels respectively. The authors link the PeVatron to Sagittarius A*."
+  },
+  "title": "Acceleration of petaelectronvolt protons in the Galactic Centre",
+  "topic_ids": [
+    "topic:gamma-rays",
+    "topic:multimessenger-astrophysics",
+    "topic:cosmic-rays"
+  ],
+  "type": "result",
+  "why_it_matters": "It points to Sagittarius A* as a possible alternative to supernova remnants as a source of PeV Galactic cosmic rays."
+}

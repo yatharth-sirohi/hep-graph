@@ -1,0 +1,113 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2501.05206, abstract",
+    "quote": "Here we report the first observation of a neutrino signal with a statistical significance of 3.7 sigma from the CONUS+ experiment",
+    "sources": [
+      "src:cevns-conus-plus-observation-2025"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:conus"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2501.05206, submission history",
+    "note": "arXiv v1 submission date. Published as Nature 643, 1229-1233 (2025).",
+    "quote": "Submitted on 9 Jan 2025 (v1)",
+    "sources": [
+      "src:cevns-conus-plus-observation-2025"
+    ],
+    "value": "2025-01-09",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:conus-hpge-array"
+  ],
+  "experiment_ids": [
+    "experiment:conus"
+  ],
+  "facility_ids": [
+    "facility:leibstadt-nuclear-power-plant"
+  ],
+  "hepdata": null,
+  "id": "result:conus-plus-reactor-cevns-observation-2025",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "count",
+    "display": "395 ± 106 events",
+    "locator": "arXiv:2501.05206, abstract",
+    "note": "Measured antineutrino-nucleus scattering events in 119 days of reactor operation; predicted 347 ± 59.",
+    "quote": "In 119 days of reactor operation (395$\\pm$106) neutrinos were measured",
+    "sources": [
+      "src:cevns-conus-plus-observation-2025"
+    ],
+    "unit": "",
+    "value": 395,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:cevns-conus-plus-observation-2025"
+      ],
+      "value": "https://arxiv.org/abs/2501.05206",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Direct observation of coherent elastic antineutrino-nucleus scattering",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:cevns-conus-plus-observation-2025"
+    ],
+    "value": "https://arxiv.org/abs/2501.05206",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2501.05206",
+    "doi": "10.1038/s41586-025-09322-2",
+    "url": "https://arxiv.org/abs/2501.05206"
+  },
+  "publication_source_id": "src:cevns-conus-plus-observation-2025",
+  "published": null,
+  "result_type": "observation",
+  "schema": "hep-atlas/0.2",
+  "significance": {
+    "confidence": "verified",
+    "locator": "arXiv:2501.05206, abstract",
+    "note": "",
+    "quote": "the first observation of a neutrino signal with a statistical significance of 3.7 sigma",
+    "sources": [
+      "src:cevns-conus-plus-observation-2025"
+    ],
+    "value": "3.7σ",
+    "verified_at": "2026-12-22"
+  },
+  "sources": [
+    "src:cevns-conus-plus-observation-2025"
+  ],
+  "summary": {
+    "plain": "Germanium detectors near a Swiss nuclear power reactor recorded antineutrinos bouncing off whole atomic nuclei. About 395 such events were measured in 119 days, matching the Standard Model prediction. The team reported it as the first detection of this process at a nuclear reactor.",
+    "technical": "CONUS+ run 1 at the Leibstadt plant, November 2023 to July 2024, three high-purity germanium detectors, 327 kg d reactor-on and 60 kg d reactor-off. In 119 days of reactor operation 395 ± 106 neutrino events versus 347 ± 59 predicted by the Standard Model; significance 3.7σ."
+  },
+  "title": "Direct observation of coherent elastic antineutrino-nucleus scattering",
+  "topic_ids": [
+    "topic:cevns",
+    "topic:reactor-neutrinos"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper says that with more precision, such reactor measurements with kilogram-scale detectors have potential for fundamental discoveries, including tests of physics beyond the Standard Model."
+}

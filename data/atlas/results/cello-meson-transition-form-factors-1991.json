@@ -1,0 +1,89 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "Z. Phys. C 49, 401 (1991), abstract",
+    "quote": "We present measurement of the π0γ*γ, ηγ*γ and η′γ*γ form factors.",
+    "sources": [
+      "src:cello-meson-transition-form-factors-1991-quote"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:cello"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "D"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.1007/BF01549692, publication date",
+    "note": "Publication date.",
+    "sources": [
+      "src:cello-meson-transition-form-factors-1991"
+    ],
+    "value": "1991-09",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:cello"
+  ],
+  "experiment_ids": [
+    "experiment:cello"
+  ],
+  "facility_ids": [
+    "facility:desy"
+  ],
+  "hepdata": null,
+  "id": "result:cello-meson-transition-form-factors-1991",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:cello-meson-transition-form-factors-1991"
+      ],
+      "value": "https://doi.org/10.1007/BF01549692",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "A measurement of the π0, η and η′ electromagnetic form factors",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:cello-meson-transition-form-factors-1991"
+    ],
+    "value": "https://doi.org/10.1007/BF01549692",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "doi": "10.1007/BF01549692",
+    "url": "https://doi.org/10.1007/BF01549692"
+  },
+  "publication_source_id": "src:cello-meson-transition-form-factors-1991",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:cello-meson-transition-form-factors-1991",
+    "src:cello-meson-transition-form-factors-1991-quote"
+  ],
+  "summary": {
+    "plain": "CELLO studied collisions between photons radiated by electron and positron beams that produce a single light meson (a particle made of a quark and an antiquark). It measured how this production changes as one photon moves further from being an ordinary, real photon.",
+    "technical": "Two-photon production of π0, η and η′ with one virtual photon; the paper reports the π0 space-like form factor as observed for the first time (at the time). All form factors agree well with a ρ-pole (vector meson dominance) form and with the QCD-inspired Brodsky-Lepage model."
+  },
+  "title": "A measurement of the π0, η and η′ electromagnetic form factors",
+  "topic_ids": [
+    "topic:collider-physics",
+    "topic:qcd",
+    "topic:hadron-structure"
+  ],
+  "type": "result",
+  "why_it_matters": "It tested models of how mesons couple to photons, including with what the paper called, at the time, the first space-like observation of the neutral pion's form factor."
+}

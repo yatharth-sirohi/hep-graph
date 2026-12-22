@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2007.15622, abstract",
+    "quote": "our data exclude spin-independent WIMP-nucleon scattering cross sections $\\sigma_{\\chi-n}$ as low as $3\\times 10^{-41}$ cm$^2$ for WIMPs with masses $m_{\\chi}$ from 7 to 10 GeV$c^{-2}$",
+    "sources": [
+      "src:damic-11kgday-2020-arxiv"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:damic"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2007.15622, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. Lett. 125, 241803.",
+    "quote": "Submitted on 30 Jul 2020 (v1)",
+    "sources": [
+      "src:damic-11kgday-2020-arxiv"
+    ],
+    "value": "2020-07-30",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:damic"
+  ],
+  "experiment_ids": [
+    "experiment:damic"
+  ],
+  "facility_ids": [
+    "facility:snolab"
+  ],
+  "hepdata": null,
+  "id": "result:damic-11kgday-wimp-limit-2020",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "cross_section",
+    "display": "3 × 10⁻⁴¹ cm²",
+    "locator": "arXiv:2007.15622, abstract",
+    "note": "Excluded spin-independent WIMP-nucleon cross section, lowest value, for masses 7-10 GeV/c^2",
+    "quote": "as low as $3\\times 10^{-41}$ cm$^2$",
+    "sources": [
+      "src:damic-11kgday-2020-arxiv"
+    ],
+    "unit": "cm^2",
+    "value": 3e-41,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:damic-11kgday-2020-arxiv"
+      ],
+      "value": "https://arxiv.org/abs/2007.15622",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Results on Low-Mass Weakly Interacting Massive Particles from an 11 kg-day Target Exposure of DAMIC at SNOLAB",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:damic-11kgday-2020-arxiv"
+    ],
+    "value": "https://arxiv.org/abs/2007.15622",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2007.15622",
+    "doi": "10.1103/PhysRevLett.125.241803",
+    "url": "https://arxiv.org/abs/2007.15622"
+  },
+  "publication_source_id": "src:damic-11kgday-2020-arxiv",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:damic-11kgday-2020-arxiv"
+  ],
+  "summary": {
+    "plain": "DAMIC used camera-like silicon chips deep underground to look for dark matter particles bumping into silicon nuclei. It found no dark matter signal it could claim and ruled out a range of interaction strengths. It also saw unexplained extra low-energy events.",
+    "technical": "11 kg day exposure of CCDs at SNOLAB. The spectrum above 200 eVee is consistent with radioactive backgrounds; an excess is seen above the 50 eVee analysis threshold. Spin-independent WIMP-nucleon cross sections are excluded down to 3e-41 cm^2 for WIMP masses of 7 to 10 GeV/c^2."
+  },
+  "title": "Results on Low-Mass Weakly Interacting Massive Particles from an 11 kg-day Target Exposure of DAMIC at SNOLAB",
+  "topic_ids": [
+    "topic:dark-matter",
+    "topic:direct-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "The authors describe these as the strongest constraints from a silicon target for WIMP masses below 9 GeV/c^2, relevant to the excess reported by the CDMS silicon experiment in 2013."
+}

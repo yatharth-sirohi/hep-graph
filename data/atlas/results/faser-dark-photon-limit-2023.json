@@ -1,0 +1,89 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2308.05587, abstract",
+    "quote": "No events are seen in an almost background-free analysis, yielding world-leading constraints on dark photons",
+    "sources": [
+      "src:faser-dark-photon-limit-2023"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:faser"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2308.05587, submission history",
+    "note": "arXiv v1 submission date. Report number: CERN-EP-2023-161.",
+    "quote": "Submitted on 10 Aug 2023 (v1)",
+    "sources": [
+      "src:faser-dark-photon-limit-2023"
+    ],
+    "value": "2023-08-10",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:faser"
+  ],
+  "experiment_ids": [
+    "experiment:faser"
+  ],
+  "facility_ids": [
+    "facility:cern"
+  ],
+  "hepdata": null,
+  "id": "result:faser-dark-photon-limit-2023",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:faser-dark-photon-limit-2023"
+      ],
+      "value": "https://arxiv.org/abs/2308.05587",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Search for Dark Photons with the FASER detector at the LHC",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:faser-dark-photon-limit-2023"
+    ],
+    "value": "https://arxiv.org/abs/2308.05587",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2308.05587",
+    "doi": "10.1016/j.physletb.2023.138378",
+    "url": "https://arxiv.org/abs/2308.05587"
+  },
+  "publication_source_id": "src:faser-dark-photon-limit-2023",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:faser-dark-photon-limit-2023"
+  ],
+  "summary": {
+    "plain": "FASER searched for a hypothetical particle, the dark photon, travelling hundreds of metres from the collision point before decaying into an electron and a positron. No such events were found, excluding a range of its mass and interaction strength.",
+    "technical": "27.0 fb^-1 at 13.6 TeV (2022), A' -> e+e-; no events observed in an almost background-free analysis. 90% C.L. constraints, world-leading at the time, for couplings epsilon ~ 2 x 10^-5 to 1 x 10^-4 and masses ~17-70 MeV; for a U(1)_{B-L} boson, g ~ 5 x 10^-6 to 2 x 10^-5 and masses ~15-40 MeV excluded for the first time."
+  },
+  "title": "Search for Dark Photons with the FASER detector at the LHC",
+  "topic_ids": [
+    "topic:long-lived-particles",
+    "topic:dark-photons-dark-sectors"
+  ],
+  "type": "result",
+  "why_it_matters": "It was FASER's first search for dark photons, one kind of light, weakly interacting particle the experiment was designed to look for, and the paper reported world-leading constraints at the time."
+}

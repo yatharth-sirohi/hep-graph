@@ -1,0 +1,109 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2306.01717, abstract",
+    "quote": "The measured bulk ionization spectrum confirms the presence of an excess population of low-energy events in the CCD target",
+    "sources": [
+      "src:damic-skipper-excess-2023-arxiv"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:damic"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2306.01717, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. D 109, 062007.",
+    "quote": "Submitted on 2 Jun 2023 (v1)",
+    "sources": [
+      "src:damic-skipper-excess-2023-arxiv"
+    ],
+    "value": "2023-06-02",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:damic"
+  ],
+  "experiment_ids": [
+    "experiment:damic"
+  ],
+  "facility_ids": [
+    "facility:snolab"
+  ],
+  "hepdata": null,
+  "id": "result:damic-skipper-low-energy-excess-2023",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2306.01717, abstract",
+    "note": "",
+    "quote": "with characteristic rate of ${\\sim}7$ events per kg-day and electron-equivalent energies of ${\\sim}80~$eV, whose origin remains unknown",
+    "sources": [
+      "src:damic-skipper-excess-2023-arxiv"
+    ],
+    "value": "Excess of low-energy bulk events at about 7 per kg day, with electron-equivalent energies of about 80 eV.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:damic-skipper-excess-2023-arxiv"
+      ],
+      "value": "https://arxiv.org/abs/2306.01717",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Confirmation of the spectral excess in DAMIC at SNOLAB with skipper CCDs",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:damic-skipper-excess-2023-arxiv"
+    ],
+    "value": "https://arxiv.org/abs/2306.01717",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2306.01717",
+    "doi": "10.1103/PhysRevD.109.062007",
+    "url": "https://arxiv.org/abs/2306.01717"
+  },
+  "publication_source_id": "src:damic-skipper-excess-2023-arxiv",
+  "published": null,
+  "result_type": "anomaly",
+  "schema": "hep-atlas/0.2",
+  "significance": {
+    "confidence": "verified",
+    "locator": "arXiv:2306.01717, main text",
+    "note": "Likelihood-ratio test of the excess in the fiducial spectrum",
+    "quote": "corresponding to a significance of 3.4σ",
+    "sources": [
+      "src:damic-skipper-excess-2023-arxiv"
+    ],
+    "value": "3.4σ for the excess of bulk events in the fiducial selection",
+    "verified_at": "2026-12-22"
+  },
+  "sources": [
+    "src:damic-skipper-excess-2023-arxiv"
+  ],
+  "summary": {
+    "plain": "With new, much quieter silicon chips, DAMIC looked again at an unexplained surplus of low-energy events it had seen before. The surplus is still there, at about seven events per kilogram of silicon per day, and its origin is unknown.",
+    "technical": "3.25 kg day exposure of two 24-megapixel skipper CCDs in the DAMIC setup at SNOLAB, with pixel readout noise reduced tenfold and depth fiducialization against surface backgrounds. The bulk ionization spectrum confirms an excess of about 7 events per kg day with electron-equivalent energies of about 80 eV."
+  },
+  "title": "Confirmation of the spectral excess in DAMIC at SNOLAB with skipper CCDs",
+  "topic_ids": [
+    "topic:dark-matter",
+    "topic:direct-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "Skipper CCDs, a much quieter readout, confirm the excess seen before in the same DAMIC setup, and its origin remains unknown."
+}

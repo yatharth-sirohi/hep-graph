@@ -1,0 +1,86 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "doi:10.1142/S0217751X24420120, abstract",
+    "quote": "were produced in Novosibirsk. The results of the beam tests of these aerogel samples and comparison with simulation are presented.",
+    "sources": [
+      "src:sctf-farich-aerogel-beam-test-2024"
+    ]
+  },
+  "collaboration_ids": [],
+  "coverage": {
+    "researched": "full",
+    "tier": "D"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.1142/S0217751X24420120, publication date",
+    "note": "Publication date.",
+    "sources": [
+      "src:sctf-farich-aerogel-beam-test-2024"
+    ],
+    "value": "2024-09-30",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:sctf"
+  ],
+  "experiment_ids": [
+    "experiment:sctf"
+  ],
+  "facility_ids": [
+    "facility:binp-novosibirsk"
+  ],
+  "hepdata": null,
+  "id": "result:sctf-farich-aerogel-beam-test-2024",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:sctf-farich-aerogel-beam-test-2024"
+      ],
+      "value": "https://doi.org/10.1142/S0217751X24420120",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "R&D status of FARICH option for PID",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:sctf-farich-aerogel-beam-test-2024"
+    ],
+    "value": "https://doi.org/10.1142/S0217751X24420120",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "doi": "10.1142/S0217751X24420120",
+    "url": "https://doi.org/10.1142/S0217751X24420120"
+  },
+  "publication_source_id": "src:sctf-farich-aerogel-beam-test-2024",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:sctf-farich-aerogel-beam-test-2024"
+  ],
+  "summary": {
+    "plain": "For the detector of the proposed Super Charm-Tau Factory, an electron-positron collider, two record-size samples of layered aerogel, a very light glass-like solid, were made in Novosibirsk and tested in particle beams. The aerogel is for a subsystem that identifies particle types from the light they emit in it.",
+    "technical": "R&D for the FARICH (Focusing Aerogel RICH) particle identification system of the Super Charm-Tau Factory detector: two multilayer focusing aerogel samples of record overall size were produced in Novosibirsk in 2023, and beam-test results are presented with a comparison to simulation. The abstract gives no measured resolution; its particle-separation performance is what the proposed design is expected to provide."
+  },
+  "title": "R&D status of FARICH option for PID",
+  "topic_ids": [
+    "topic:detector-rd",
+    "topic:instrumentation",
+    "topic:charm-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper describes FARICH as one of the main subsystems of the proposed detector."
+}

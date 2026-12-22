@@ -1,0 +1,99 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:hep-ex/0203021, abstract",
+    "quote": "yielding no indication for oscillations",
+    "sources": [
+      "src:rf06-karmen-prd-2002-arxiv-pdf"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:karmen"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "D"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:hep-ex/0203021, submission history",
+    "note": "arXiv v1 submission date. Published as Phys.Rev.D65:112001,2002.",
+    "quote": "Submitted on 13 Mar 2002",
+    "sources": [
+      "src:rf06-karmen-prd-2002-arxiv-pdf"
+    ],
+    "value": "2002-03-13",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:karmen"
+  ],
+  "experiment_ids": [
+    "experiment:karmen"
+  ],
+  "facility_ids": [
+    "facility:isis-neutron-source"
+  ],
+  "hepdata": null,
+  "id": "result:karmen-numubar-nuebar-limit-2002",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:hep-ex/0203021, abstract",
+    "note": "",
+    "quote": "upper limits on the oscillation parameters: sin^2(2theta)<1.7x10e-3 for Dm^2>100 eV^2 and Dm^2<0.055 eV^2 for sin^2(2theta)=1 at 90% confidence",
+    "sources": [
+      "src:rf06-karmen-prd-2002-arxiv-pdf"
+    ],
+    "value": "sin^2 2theta < 1.7 × 10^-3 for Dm^2 > 100 eV^2 and Dm^2 < 0.055 eV^2 at maximal mixing (90% C.L.)",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:rf06-karmen-prd-2002-arxiv-pdf"
+      ],
+      "value": "https://arxiv.org/abs/hep-ex/0203021",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Upper limits for neutrino oscillations muon-antineutrino to electron-antineutrino from muon decay at rest",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:rf06-karmen-prd-2002-arxiv-pdf"
+    ],
+    "value": "https://arxiv.org/abs/hep-ex/0203021",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "hep-ex/0203021",
+    "doi": "10.1103/PhysRevD.65.112001",
+    "url": "https://arxiv.org/abs/hep-ex/0203021"
+  },
+  "publication_source_id": "src:rf06-karmen-prd-2002-arxiv-pdf",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:rf06-karmen-prd-2002-arxiv-pdf"
+  ],
+  "summary": {
+    "plain": "At a pulsed neutron source in England, KARMEN looked for muon antineutrinos turning into electron antineutrinos. It counted no more than expected from background, and so did not confirm a signal reported by the American LSND experiment.",
+    "technical": "Muon antineutrinos from mu+ decay at rest at ISIS, detected via anti-nu_e p -> e+ n. 15 candidates against 15.8 ± 0.5 expected background. Single-event likelihood analysis gives sin^2 2theta < 1.7e-3 for Dm^2 > 100 eV^2 and Dm^2 < 0.055 eV^2 at sin^2 2theta = 1 (90% C.L.)."
+  },
+  "title": "Upper limits for neutrino oscillations muon-antineutrino to electron-antineutrino from muon decay at rest",
+  "topic_ids": [
+    "topic:neutrino-oscillations",
+    "topic:sterile-neutrinos"
+  ],
+  "type": "result",
+  "why_it_matters": "It restricted significantly the region favoured by LSND for muon-to-electron antineutrino oscillations."
+}

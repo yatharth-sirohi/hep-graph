@@ -1,0 +1,98 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2512.14110, abstract",
+    "quote": "No evidence for the existence of such particles was found.",
+    "sources": [
+      "src:currency-alps-ii-first-science-arxiv-2512-14110"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:alps-ii"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2512.14110, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 16 Dec 2025 (v1)",
+    "sources": [
+      "src:currency-alps-ii-first-science-arxiv-2512-14110"
+    ],
+    "value": "2025-12-16",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:alps-ii"
+  ],
+  "experiment_ids": [
+    "experiment:alps-ii"
+  ],
+  "facility_ids": [
+    "facility:desy"
+  ],
+  "hepdata": null,
+  "id": "result:alps-ii-first-science-campaign-2025",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2512.14110, abstract",
+    "note": "",
+    "quote": "we achieved a limit for the di-photon coupling strength of 1.5e-9 1/GeV at a 95% confidence level",
+    "sources": [
+      "src:currency-alps-ii-first-science-arxiv-2512-14110"
+    ],
+    "value": "Di-photon coupling below 1.5 × 10⁻⁹ GeV⁻¹ (95% confidence) for pseudoscalar masses below about 0.1 meV",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:currency-alps-ii-first-science-arxiv-2512-14110"
+      ],
+      "value": "https://arxiv.org/abs/2512.14110",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Any Light Particle Searches with ALPS II: first science results",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:currency-alps-ii-first-science-arxiv-2512-14110"
+    ],
+    "value": "https://arxiv.org/abs/2512.14110",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2512.14110",
+    "url": "https://arxiv.org/abs/2512.14110"
+  },
+  "publication_source_id": "src:currency-alps-ii-first-science-arxiv-2512-14110",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:currency-alps-ii-first-science-arxiv-2512-14110"
+  ],
+  "summary": {
+    "plain": "Laser light was sent along a string of powerful magnets toward a wall to see whether any could cross it by briefly becoming a new, very light particle. None was detected in the first campaign. The limit for axion-like particles improved on earlier such experiments more than twentyfold.",
+    "technical": "First ALPS II science campaign, February to May 2024, light-shining-through-a-wall with heterodyne detection and a regeneration cavity. For pseudoscalars with mass below about 0.1 meV, |g_φγγ| < 1.5 × 10⁻⁹ GeV⁻¹ at 95% confidence; limits also given for scalar, vector and tensor bosons."
+  },
+  "title": "Any Light Particle Searches with ALPS II: first science results",
+  "topic_ids": [
+    "topic:axions-alps",
+    "topic:dark-matter"
+  ],
+  "type": "result",
+  "why_it_matters": "At the time, the collaboration reported a limit on axion-like particles more than a factor of 20 better than all previous similar experiments, and stable operation of the complex apparatus."
+}

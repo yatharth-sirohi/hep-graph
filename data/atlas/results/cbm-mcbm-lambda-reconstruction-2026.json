@@ -1,0 +1,101 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2606.01971, abstract",
+    "quote": "demonstrating the readiness of the detector technologies and the data chain for the upcoming full-scale CBM experiment",
+    "sources": [
+      "src:cbm-mcbm-lambda-reconstruction-2026"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:cbm"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2606.01971, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 1 Jun 2026",
+    "sources": [
+      "src:cbm-mcbm-lambda-reconstruction-2026"
+    ],
+    "value": "2026-06-01",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:cbm"
+  ],
+  "experiment_ids": [
+    "experiment:cbm"
+  ],
+  "facility_ids": [
+    "facility:gsi-fair"
+  ],
+  "hepdata": null,
+  "id": "result:cbm-mcbm-lambda-reconstruction-2026",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2606.01971, Λ reconstruction section",
+    "note": "",
+    "quote": "26932 ± 178 counts was extracted",
+    "sources": [
+      "src:cbm-mcbm-lambda-reconstruction-2026"
+    ],
+    "value": "Λ signal of 26932 ± 178 counts reconstructed in mCBM",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:cbm-mcbm-lambda-reconstruction-2026"
+      ],
+      "value": "https://arxiv.org/abs/2606.01971",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Demonstrating CBM Capabilities by $\\Lambda$ Baryon Reconstruction in Ni+Ni Collisions with the mCBM Experiment at SIS18 of GSI/FAIR",
+  "notes": [
+    "Achieved with mCBM, the CBM prototype and pre-series demonstrator at SIS18, not with the CBM experiment itself."
+  ],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:cbm-mcbm-lambda-reconstruction-2026"
+    ],
+    "value": "https://arxiv.org/abs/2606.01971",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2606.01971",
+    "url": "https://arxiv.org/abs/2606.01971"
+  },
+  "publication_source_id": "src:cbm-mcbm-lambda-reconstruction-2026",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:cbm-mcbm-lambda-reconstruction-2026"
+  ],
+  "summary": {
+    "plain": "Using a small test setup built from prototype parts of the CBM detector, the team recorded nickel-nickel collisions and picked out Lambda particles, short-lived relatives of the proton. This showed that the detectors and data chain for the future experiment work.",
+    "technical": "mCBM demonstrator at SIS18 (GSI/FAIR Phase-0): Ni+Ni at 1.93 AGeV recorded in 2024 with free-streaming readout; Λ → pπ⁻ reconstructed with a yield of 26932 ± 178 counts, significance 151.5 (S/√(S+B)) and S/B = 5.8. This is a result of the precursor setup, not of the full CBM detector."
+  },
+  "title": "Demonstrating CBM Capabilities by $\\Lambda$ Baryon Reconstruction in Ni+Ni Collisions with the mCBM Experiment at SIS18 of GSI/FAIR",
+  "topic_ids": [
+    "topic:nuclear-and-heavy-ion",
+    "topic:detector-rd",
+    "topic:instrumentation"
+  ],
+  "type": "result",
+  "why_it_matters": "The collaboration presents it as demonstrating that its detector technologies and data chain are ready for the full-scale CBM experiment."
+}

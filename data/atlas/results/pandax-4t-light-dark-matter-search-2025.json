@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2507.11930, abstract",
+    "quote": "We establish the most stringent constraints on spin-independent dark matter-nucleon interactions within a mass range of 2.5",
+    "sources": [
+      "src:pandax-4t-light-dark-matter-search-2025"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:pandax-4t"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2507.11930, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 16 Jul 2025 (v1)",
+    "sources": [
+      "src:pandax-4t-light-dark-matter-search-2025"
+    ],
+    "value": "2025-07-16",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:pandax-4t"
+  ],
+  "experiment_ids": [
+    "experiment:pandax-4t"
+  ],
+  "facility_ids": [
+    "facility:cjpl"
+  ],
+  "hepdata": null,
+  "id": "result:pandax-4t-light-dark-matter-search-2025",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "cross_section",
+    "display": "1.1 × 10⁻⁴³ cm²",
+    "locator": "arXiv:2507.11930, abstract",
+    "note": "90% CL spin-independent dark matter-nucleon upper limit at 3 GeV/c² (not the minimum of the curve).",
+    "quote": "Their corresponding limits at 3 GeV/c2 are 1.1 × 10−43 , 1.6 × 10−38 , and 5.6 × 10−37 cm2",
+    "sources": [
+      "src:pandax-4t-light-dark-matter-search-2025"
+    ],
+    "unit": "cm^2",
+    "value": 1.1e-43,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:pandax-4t-light-dark-matter-search-2025"
+      ],
+      "value": "https://arxiv.org/abs/2507.11930",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Search for Light Dark Matter with 259-day data in PandaX-4T",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:pandax-4t-light-dark-matter-search-2025"
+    ],
+    "value": "https://arxiv.org/abs/2507.11930",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2507.11930",
+    "doi": "10.1103/rtnh-jn8s",
+    "url": "https://arxiv.org/abs/2507.11930"
+  },
+  "publication_source_id": "src:pandax-4t-light-dark-matter-search-2025",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:pandax-4t-light-dark-matter-search-2025"
+  ],
+  "summary": {
+    "plain": "PandaX-4T searched for light dark matter using very small signals, including ones with no flash of light, only freed electrons. It set limits on collisions with nuclei and with electrons.",
+    "technical": "259 days of data; effective exposure 1.04 tonne-year for ionization-only and 1.20 tonne-year for paired data. 90% CL limits on dark matter-nucleon and dark matter-electron scattering; at 3 GeV/c^2 the spin-independent nucleon limit is 1.1e-43 cm^2."
+  },
+  "title": "Search for Light Dark Matter with 259-day data in PandaX-4T",
+  "topic_ids": [
+    "topic:dark-matter",
+    "topic:direct-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper reports the most stringent spin-independent constraints in the 2.5 to 5.0 GeV/c^2 mass range."
+}

@@ -1,0 +1,98 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:0808.2459, abstract",
+    "quote": "Three events for the decay K+ => pi+,nu,nubar have been observed in the pion momentum region below the K+ => pi+,pi0 peak, 140 < P_pi < 199 MeV/c",
+    "sources": [
+      "src:e949-kaon-pinunu-branching-ratio-2008"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:e949"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:0808.2459, submission history",
+    "note": "arXiv v1 submission date. Report numbers: BNL-81421-2008-JA, FERMILAB-PUB-08-301-CD-E, KEK/2008-25, TRIUMF/TRI-PP-08-04, TUHEP-EX-08-03.",
+    "quote": "Submitted on 18 Aug 2008 (v1)",
+    "sources": [
+      "src:e949-kaon-pinunu-branching-ratio-2008"
+    ],
+    "value": "2008-08-18",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:e949"
+  ],
+  "experiment_ids": [
+    "experiment:e949"
+  ],
+  "facility_ids": [
+    "facility:brookhaven-national-laboratory"
+  ],
+  "hepdata": null,
+  "id": "result:e949-kaon-pinunu-branching-ratio-2008",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:0808.2459, abstract",
+    "note": "",
+    "quote": "yields a branching ratio of B(K+ => pi+,nu,nubar) = (1.73+1.15-1.05)e-10",
+    "sources": [
+      "src:e949-kaon-pinunu-branching-ratio-2008"
+    ],
+    "value": "B(K+ -> pi+ nu nubar) = (1.73 +1.15 -1.05) x 10^-10, combined with earlier results",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:e949-kaon-pinunu-branching-ratio-2008"
+      ],
+      "value": "https://arxiv.org/abs/0808.2459",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "New measurement of the K+ => pi+,nu,nubar branching ratio",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:e949-kaon-pinunu-branching-ratio-2008"
+    ],
+    "value": "https://arxiv.org/abs/0808.2459",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "0808.2459",
+    "doi": "10.1103/PhysRevLett.101.191802",
+    "url": "https://arxiv.org/abs/0808.2459"
+  },
+  "publication_source_id": "src:e949-kaon-pinunu-branching-ratio-2008",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:e949-kaon-pinunu-branching-ratio-2008"
+  ],
+  "summary": {
+    "plain": "Physicists stopped positively charged particles called kaons in a detector and looked for a very rare decay into a pion and two unseen neutrinos. Three new candidate events, combined with earlier results, gave a decay fraction of about two in ten billion, consistent with the Standard Model prediction.",
+    "technical": "E949 searched with 1.7 x 10^12 stopped K+ decays in the region 140 < P_pi < 199 MeV/c, below the K+ -> pi+ pi0 peak: three events observed on a background of 0.93 +-0.17(stat.) +0.32-0.24(syst.). Combined with previously reported results, B(K+ -> pi+ nu nubar) = (1.73 +1.15 -1.05) x 10^-10, consistent with the Standard Model."
+  },
+  "title": "New measurement of the K+ => pi+,nu,nubar branching ratio",
+  "topic_ids": [
+    "topic:rare-kaon-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper gives the final E949 branching ratio combined with E787 data, for a decay that it calls a sensitive probe of a wide range of new physics effects."
+}

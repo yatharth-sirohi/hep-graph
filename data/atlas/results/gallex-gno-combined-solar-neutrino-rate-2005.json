@@ -1,0 +1,99 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:hep-ex/0504037, abstract",
+    "quote": "The joint result from 123 runs in GNO and GALLEX is [69.3 +- 5.5 (incl. syst.)] SNU (1 sigma).",
+    "sources": [
+      "src:rf05-gno-complete-results-arxiv"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:gallex-gno"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "D"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:hep-ex/0504037, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Lett. B 616, 174-190 (2005).",
+    "quote": "Submitted on 19 Apr 2005",
+    "sources": [
+      "src:rf05-gno-complete-results-arxiv"
+    ],
+    "value": "2005-04-19",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:gallex-gno"
+  ],
+  "experiment_ids": [
+    "experiment:gallex-gno"
+  ],
+  "facility_ids": [
+    "facility:lngs"
+  ],
+  "hepdata": null,
+  "id": "result:gallex-gno-combined-solar-neutrino-rate-2005",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:hep-ex/0504037, abstract",
+    "note": "SNU: solar neutrino unit, a capture rate per target atom",
+    "quote": "The joint result from 123 runs in GNO and GALLEX is [69.3 +- 5.5 (incl. syst.)] SNU (1 sigma).",
+    "sources": [
+      "src:rf05-gno-complete-results-arxiv"
+    ],
+    "value": "69.3 ± 5.5 SNU (1 sigma, including systematics) from 123 solar runs, 1991-2003",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:rf05-gno-complete-results-arxiv"
+      ],
+      "value": "https://arxiv.org/abs/hep-ex/0504037",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Complete results for five years of GNO solar neutrino observations",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:rf05-gno-complete-results-arxiv"
+    ],
+    "value": "https://arxiv.org/abs/hep-ex/0504037",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "hep-ex/0504037",
+    "doi": "10.1016/j.physletb.2005.04.068",
+    "url": "https://arxiv.org/abs/hep-ex/0504037"
+  },
+  "publication_source_id": "src:rf05-gno-complete-results-arxiv",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:rf05-gno-complete-results-arxiv"
+  ],
+  "summary": {
+    "plain": "Using gallium under an Italian mountain, the experiments counted neutrinos from the Sun, including the low-energy ones from its main fusion reaction, from 1991 to 2003. The rate was well below what solar models predicted.",
+    "technical": "Radiochemical gallium solar-neutrino measurement at LNGS, 123 runs of GALLEX and GNO between May 1991 and April 2003: 69.3 ± 4.1 (stat) ± 3.6 (syst) SNU (1 sigma), against standard solar model predictions of 120-140 SNU cited in the paper; run results are consistent with a constant flux."
+  },
+  "title": "Complete results for five years of GNO solar neutrino observations",
+  "topic_ids": [
+    "topic:solar-neutrinos",
+    "topic:neutrino-oscillations"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper states that GALLEX established the presence of pp neutrinos and a significant deficit, then the strongest indication for neutrino transformations between the solar core and Earth."
+}

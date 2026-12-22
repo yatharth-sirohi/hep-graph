@@ -1,0 +1,86 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2407.00328, abstract",
+    "quote": "This final analysis did not provide a statistically significant observation of the cosmic diffuse flux. However, this is converted into limits on the properties of the cosmic neutrino spectrum.",
+    "sources": [
+      "src:antares-final-diffuse-flux-constraints-2024"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:antares"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2407.00328, submission history",
+    "note": "arXiv v1 submission date. Published as JCAP08(2024)038.",
+    "quote": "Submitted on 29 Jun 2024 (v1)",
+    "sources": [
+      "src:antares-final-diffuse-flux-constraints-2024"
+    ],
+    "value": "2024-06-29",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:antares"
+  ],
+  "experiment_ids": [
+    "experiment:antares"
+  ],
+  "facility_ids": [],
+  "hepdata": null,
+  "id": "result:antares-final-diffuse-flux-constraints-2024",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:antares-final-diffuse-flux-constraints-2024"
+      ],
+      "value": "https://arxiv.org/abs/2407.00328",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Constraints on the energy spectrum of the diffuse cosmic neutrino flux from the ANTARES neutrino telescope",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:antares-final-diffuse-flux-constraints-2024"
+    ],
+    "value": "https://arxiv.org/abs/2407.00328",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2407.00328",
+    "doi": "10.1088/1475-7516/2024/08/038",
+    "url": "https://arxiv.org/abs/2407.00328"
+  },
+  "publication_source_id": "src:antares-final-diffuse-flux-constraints-2024",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:antares-final-diffuse-flux-constraints-2024"
+  ],
+  "summary": {
+    "plain": "Using all 15 years of data from a neutrino telescope in the Mediterranean Sea, scientists looked for the overall glow of high-energy neutrinos from space. They saw no significant signal, so they set limits on how strong it can be at lower energies.",
+    "technical": "Final ANTARES all-flavour sample, 2007-2022. No statistically significant diffuse cosmic flux was found. With sensitivity between 1 and 50 TeV, constraints on single-power-law hypotheses are derived for the diffuse flux below 20 TeV, especially for power-law fits of IceCube data with spectral index softer than 2.8."
+  },
+  "title": "Constraints on the energy spectrum of the diffuse cosmic neutrino flux from the ANTARES neutrino telescope",
+  "topic_ids": [
+    "topic:high-energy-astrophysical-neutrinos"
+  ],
+  "type": "result",
+  "why_it_matters": "The limits constrain how IceCube's power-law fits of the cosmic neutrino flux can extend to energies below 20 TeV."
+}

@@ -1,0 +1,99 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2012.12266, section 7 (Conclusions)",
+    "quote": "The mTPC is an efficient detector, used for beam particle tracking in the PEN experiment.",
+    "sources": [
+      "src:pen-mtpc-beam-tracking-2020"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:pen"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2012.12266, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 22 Dec 2020 (v1)",
+    "sources": [
+      "src:pen-mtpc-beam-tracking-2020"
+    ],
+    "value": "2020-12-22",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:pen"
+  ],
+  "experiment_ids": [
+    "experiment:pen"
+  ],
+  "facility_ids": [
+    "facility:psi"
+  ],
+  "hepdata": null,
+  "id": "result:pen-mtpc-beam-tracking-2020",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2012.12266, section 5",
+    "note": "",
+    "quote": "resolution values are very good, slightly above 0.5 mm in x, and below 0.5 mm in y",
+    "sources": [
+      "src:pen-mtpc-beam-tracking-2020"
+    ],
+    "value": "Beam tracking chamber resolution per wire was slightly above 0.5 mm horizontally and below 0.5 mm vertically.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:pen-mtpc-beam-tracking-2020"
+      ],
+      "value": "https://arxiv.org/abs/2012.12266",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Beam particle tracking with a low-mass mini time projection chamber in the PEN experiment",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:pen-mtpc-beam-tracking-2020"
+    ],
+    "value": "https://arxiv.org/abs/2012.12266",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2012.12266",
+    "doi": "10.1016/j.nima.2021.165460",
+    "url": "https://arxiv.org/abs/2012.12266"
+  },
+  "publication_source_id": "src:pen-mtpc-beam-tracking-2020",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:pen-mtpc-beam-tracking-2020"
+  ],
+  "summary": {
+    "plain": "The PEN team described and tested a small chamber that tracked the incoming beam particles in its study of rare pion decays. It located their paths to about half a millimetre.",
+    "technical": "Low-mass mini time projection chambers used in PEN Runs 2 and 3 for pion, muon and positron beam tracking: average per-wire resolution 0.53 mm (x), 0.32 mm (y) in Run 2 and 0.59 mm, 0.44 mm in Run 3; projected pion stopping-point resolution in the active target 2.70/1.06 mm (Run 2) and 2.42/0.95 mm (Run 3). No branching ratio is reported."
+  },
+  "title": "Beam particle tracking with a low-mass mini time projection chamber in the PEN experiment",
+  "topic_ids": [
+    "topic:flavor-physics",
+    "topic:muon-precision-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper says precise knowledge of where pions stop in the target is central to the acceptance systematics of PEN's branching-ratio measurement."
+}

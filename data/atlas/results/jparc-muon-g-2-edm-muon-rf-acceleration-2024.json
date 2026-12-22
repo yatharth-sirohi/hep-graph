@@ -1,0 +1,98 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2410.11367, abstract",
+    "quote": "Acceleration of positive muons from thermal energy to $100~$keV has been demonstrated.",
+    "sources": [
+      "src:jparc-muon-g-2-edm-muon-rf-acceleration-2024"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:jparc-muon-g-2-edm"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2410.11367, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. Lett. 134, 245001 (2025).",
+    "quote": "Submitted on 15 Oct 2024 (v1)",
+    "sources": [
+      "src:jparc-muon-g-2-edm-muon-rf-acceleration-2024"
+    ],
+    "value": "2024-10-15",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:jparc-muon-g-2-edm"
+  ],
+  "experiment_ids": [
+    "experiment:jparc-muon-g-2-edm"
+  ],
+  "facility_ids": [
+    "facility:j-parc"
+  ],
+  "hepdata": null,
+  "id": "result:jparc-muon-g-2-edm-muon-rf-acceleration-2024",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2410.11367, abstract",
+    "note": "",
+    "quote": "The measured emittance values demonstrated phase space reduction by a factor of $2.0\\times 10^2$ (horizontal) and $4.1\\times 10^2$ (vertical) allowing good acceleration efficiency.",
+    "sources": [
+      "src:jparc-muon-g-2-edm-muon-rf-acceleration-2024"
+    ],
+    "value": "Positive muons were accelerated from thermal energy to 100 keV, shrinking the beam's transverse emittance by factors of 200 (horizontal) and 410 (vertical).",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:jparc-muon-g-2-edm-muon-rf-acceleration-2024"
+      ],
+      "value": "https://arxiv.org/abs/2410.11367",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Acceleration of positive muons by a radio-frequency cavity",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:jparc-muon-g-2-edm-muon-rf-acceleration-2024"
+    ],
+    "value": "https://arxiv.org/abs/2410.11367",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2410.11367",
+    "doi": "10.1103/PhysRevLett.134.245001",
+    "url": "https://arxiv.org/abs/2410.11367"
+  },
+  "publication_source_id": "src:jparc-muon-g-2-edm-muon-rf-acceleration-2024",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:jparc-muon-g-2-edm-muon-rf-acceleration-2024"
+  ],
+  "summary": {
+    "plain": "Researchers slowed positive muons almost to rest and then accelerated them with a radio-frequency device, producing a far less spread-out beam than the original muon beam. The technique could serve the planned J-PARC study of the muon's magnetic and electric properties.",
+    "technical": "Thermal muons from laser ionization of muonium emitted by laser-ablated aerogel, electrostatically accelerated to 5.7 keV then to 100 keV in a radio-frequency quadrupole (J-PARC MLF, March-April 2024). Normalized transverse emittances 0.85 +/- 0.25(stat) +0.22 -0.13(syst) pi mm mrad (horizontal) and 0.32 +/- 0.03(stat) +0.05 -0.02(syst) pi mm mrad (vertical)."
+  },
+  "title": "Acceleration of positive muons by a radio-frequency cavity",
+  "topic_ids": [
+    "topic:muon-precision-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper says the result paves the way to the first muon accelerator, and names the J-PARC muon g-2/EDM experiment as a potential application once the muon rate is greatly increased."
+}

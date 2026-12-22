@@ -43,7 +43,7 @@
         "display": "recovered in the summer 2023 ONC expedition (item dated 24 August 2023 says 'last month')"
       },
       "label": "STRAW pathfinder programme (deployed and taking data until recovered in July 2023)",
-      "note": "The STRAW pathfinder (detector:p-one) took data at Cascadia Basin from January 2019 until its three moorings were recovered in the summer 2023 ONC expedition (P-ONE news quoting Ocean Networks Canada, 24 August 2023; quote above). Status 'commissioning' reflects the production array still being readied: the official site (checked 2026-09-18) says P-ONE-1, its first production detection line, has completed integration and a wet test on land and in harbour, but 'will be deployed' to depth in 2026.",
+      "note": "The STRAW pathfinder (detector:p-one) took data at Cascadia Basin from January 2019 until its three moorings were recovered in the summer 2023 ONC expedition (P-ONE news quoting Ocean Networks Canada, 24 August 2023; quote above). Status 'commissioning' reflects the production array still being readied: the official site (checked 2026-09-18) says P-ONE-1, its first production detection line, has completed integration and a wet test on land and in harbour, and was then due to be deployed to depth in 2026; the P-ONE news of 3 December 2026 puts the deployment in 2027.",
       "quote": "The three moorings (a 500-metre string and two 150 metre in length) were disconnected and recovered during last month’s summer 2023 #ONCAbyss expedition",
       "sources": [
         "src:astro-neutrino-p-one-straw-site-characterization-2021",
@@ -58,11 +58,14 @@
       "confidence": "approximate",
       "end": null,
       "label": "P-ONE-1 first full-scale line and demonstrator construction (line integrated, awaiting deployment)",
-      "note": "The official P-ONE news page (checked 2026-10-25) lists as its newest items the wet test of 23 June 2026 and the integration of P-ONE-1 (assembled and integrated 28 April 2026); it reports no deployment, and no other source reporting a deployment was found, so the first line is recorded as awaiting deployment (a plan to deploy by the end of August 2026 is recorded as a planned phase). The STRAW pathfinder moorings (a 500 m string and two 150 m strings) were recovered in the summer 2023 ONC expedition (July 2023; ONC item of 24 August 2023), so nothing of P-ONE has been operating undersea since then. The next stage, the P-ONE Demonstrator (up to six detector lines), is in procurement of long-lead components, with final assembly at TRIUMF 'between 2027 and 2028' (a plan). The start year is a lower bound inferred from 'nearly three years' to April 2026; the news item gives no construction start date.",
+      "note": "P-ONE-1 was assembled and integrated on 28 April 2026 and wet-tested on 23 June 2026. It was not deployed in 2026 as planned (by the end of August in the June news item; “this fall” in the August 2026 GNN Monthly): the collaboration's paper (arXiv:2610.27415) describes it as readied for deployment, and P-ONE news of 3 December 2026 gives the deployment as planned for “next year”. The STRAW pathfinder moorings (a 500 m string and two 150 m strings) were recovered in the summer 2023 ONC expedition (July 2023; ONC item of 24 August 2023), so nothing of P-ONE has been operating undersea since then. The next stage, the P-ONE Demonstrator (up to six detector lines), is in procurement of long-lead components, with final assembly at TRIUMF 'between 2027 and 2028' (a plan). The start year is a lower bound inferred from 'nearly three years' to April 2026; the news item gives no construction start date.",
       "quote": "the 1 km-long detector line P-ONE-1 was fully assembled and integrated (Figure 1), representing the culmination of nearly three years of coordinated international development and engineering efforts",
       "sources": [
         "src:currency2-pone-news-p-one-1-integration-2026",
-        "src:currency2-pone-news-p-one-1-wet-test-2026"
+        "src:currency2-pone-news-p-one-1-wet-test-2026",
+        "src:plans-nutel-gnn-monthly-august-2026",
+        "src:plans-nutel-p-one-1-paper-arxiv-2610-27415",
+        "src:plans-nutel-p-one-news-quirks-2026"
       ],
       "start": {
         "approx": true,
@@ -70,7 +73,7 @@
         "display": "'nearly three years' of development before April 2026"
       },
       "status": "construction",
-      "verified_at": "2026-10-25"
+      "verified_at": "2026-12-22"
     },
     {
       "confidence": "verified",
@@ -101,23 +104,25 @@
       "verified_at": "2026-10-25"
     },
     {
-      "confidence": "approximate",
+      "confidence": "verified",
       "end": null,
       "kind": "phase",
       "label": "P-ONE-1 deployment at Cascadia Basin (planned)",
-      "note": "A plan, not a report: \"the collaboration aims to deploy P-ONE-1, including the full acoustic calibration infrastructure on the seafloor, by the end of August 2026. Detector commissioning and initial data-taking activities will commence immediately following deployment.\" The deployment campaign also includes a new 30-km subsea cable extension. No source dated after 23 June 2026 reports the deployment (the P-ONE news page has nothing newer), so the experiment stays in `construction`; if the line is in the water the state would be `commissioning`. Re-check before release.",
-      "quote": "the collaboration aims to deploy P-ONE-1, including the full acoustic calibration infrastructure on the seafloor, by the end of August 2026",
+      "locator": "P-ONE news, 3 December 2026",
+      "note": "A plan, not a report. “Next year” in an item dated 3 December 2026 is 2027; no month is given. The earlier targets (by the end of August 2026; autumn 2026) were not met. The P-ONE website’s P-ONE-1 page (read 2026-12-22) also says “planned in 2027”.",
+      "quote": "Researchers from our collaboration plan to deploy the first detector line, P-ONE-1, next year about 150 kilometers off the coast of Vancouver Island, at a depth of around 2,600 meters.",
       "sources": [
-        "src:currency2-pone-news-p-one-1-wet-test-2026",
-        "src:currency2-pone-news-p-one-1-integration-2026"
+        "src:plans-nutel-p-one-news-quirks-2026",
+        "src:plans-nutel-gnn-monthly-august-2026",
+        "src:plans-nutel-p-one-1-page-2027"
       ],
       "start": {
-        "date": "2026-08",
-        "display": "by the end of August 2026",
+        "date": "2027",
+        "display": "2027",
         "planned": true
       },
       "status": "planned",
-      "verified_at": "2026-10-25"
+      "verified_at": "2026-12-22"
     }
   ],
   "key_specs": [
@@ -155,7 +160,7 @@
   "name": "P-ONE",
   "notes": [
     "detector:p-one is placed at site:cascadia-basin-p-one, whose coordinates (47°46'N, 127°46'W, to 1 arcminute) are the position the STRAW pathfinder paper (arXiv:1810.13265) gives for the ONC deep-sea infrastructure at the Cascadia Basin site (depth 2660 m per the EPJC site-characterization paper; 'Cascadia Basin, ~200 km off the coast of British Columbia/Vancouver Island, Canada'). It is the position of the cabled site (approximate), not a surveyed seafloor deployment position.",
-    "Timeline per the collaboration's own pages/papers: STRAW pathfinder deployed Spring 2018, commissioning completed January 2019; STRAW-b under construction as of the 2021 paper with deployment then planned for 2020 (i.e. the 2021 paper's schedule predates its own writing, an internal inconsistency in that source, left unresolved); P-ONE Explorer deployment was planned for 2023-2024 in the 2020 design paper; the official site (re-fetched 2026-09-18) states 'In 2026, the first detection line of P-ONE will be deployed' (future tense) and separately lists completed milestones 'Successful wet test of P-ONE-1 in Vancouver's Granville Island' and 'Completed integration of first detector line P-ONE-1' -- read together, P-ONE-1 has been built and tested on land/in harbour but the site's own present-tense wording indicates it has not yet been deployed to depth at Cascadia Basin."
+    "Timeline per the collaboration's own pages/papers: STRAW pathfinder deployed Spring 2018, commissioning completed January 2019; STRAW-b under construction as of the 2021 paper with deployment then planned for 2020 (i.e. the 2021 paper's schedule predates its own writing, an internal inconsistency in that source, left unresolved); P-ONE Explorer deployment was planned for 2023-2024 in the 2020 design paper; the official site (re-fetched 2026-09-18) states 'In 2026, the first detection line of P-ONE will be deployed' (future tense) and separately lists completed milestones 'Successful wet test of P-ONE-1 in Vancouver's Granville Island' and 'Completed integration of first detector line P-ONE-1' -- read together, P-ONE-1 has been built and tested on land/in harbour but the site's own present-tense wording indicates it has not yet been deployed to depth at Cascadia Basin. Update (2026-12-22): the P-ONE-1 page of the same site now says deployment is “planned in 2027”."
   ],
   "physics_goals": [
     {
@@ -175,12 +180,16 @@
   "sources": [
     "src:astro-neutrino-p-one-official-site",
     "src:astro-neutrino-p-one-nature-astronomy-2020",
-    "src:astro-neutrino-p-one-straw-site-characterization-2021"
+    "src:astro-neutrino-p-one-straw-site-characterization-2021",
+    "src:plans-nutel-p-one-news-quirks-2026",
+    "src:plans-nutel-p-one-1-paper-arxiv-2610-27415",
+    "src:plans-nutel-gnn-monthly-august-2026",
+    "src:plans-nutel-p-one-1-page-2027"
   ],
   "status": "construction",
   "summary": {
-    "plain": "A planned neutrino telescope for the deep Pacific Ocean off Canada's west coast, building on an undersea science network. A small pathfinder instrument has been actively taking data there since 2019, proving the technology, while the full telescope and its first production line are still being built.",
-    "technical": "Multi-cubic-kilometre water-Cherenkov neutrino telescope proposed for the Cascadia Basin (2660 m depth) on Ocean Networks Canada's NEPTUNE cabled infrastructure off Vancouver Island. The STRAW pathfinder (deployed Spring 2018) has been actively taking data since January 2019, validating deep-sea deployment and optical-background characterization; P-ONE-1, the planned first production detection line, has completed integration and a wet test but had not yet been deployed to depth as of the 2026-09-18 re-check. The full design array remains at the proposal stage."
+    "plain": "A planned neutrino telescope for the deep Pacific Ocean off Canada’s west coast, building on an undersea science network. A small pathfinder instrument took data there from 2019 until it was recovered in 2023. The first full-size detector line has been built and tested in harbour, and its deployment is now planned for 2027.",
+    "technical": "Multi-cubic-kilometre water-Cherenkov neutrino telescope proposed for the Cascadia Basin (2660 m depth) on Ocean Networks Canada’s NEPTUNE cabled infrastructure off Vancouver Island. The STRAW pathfinder (deployed Spring 2018) took data from January 2019 until its moorings were recovered in July 2023, characterizing optical background and water properties. P-ONE-1, the first production detection line, has completed integration and a wet test but had not been deployed as of December 2026; deployment is planned for 2027. The full design array remains at the proposal stage."
   },
   "topic_ids": [
     "topic:high-energy-astrophysical-neutrinos",

@@ -70,15 +70,16 @@
       "end": null,
       "label": "PandaX-4T operation concluded (shut down)",
       "locator": "PandaX slides 2026/07/16, \"Current Status\"",
-      "note": "Terminal event. Day from a collaboration talk slide (secondary); the CPS abstract says only that the experiment \"concluded its operation and was decommissioned in May 2026\". The successor PandaX-20T (xenon transferred to CJPL; \"2028.1: PandaX-20T physics operation\") is not an Atlas entity yet.",
+      "note": "Terminal event. Day from a collaboration talk slide (secondary); the CPS abstract says only that the experiment \"concluded its operation and was decommissioned in May 2026\". The successor PandaX-20T (xenon transferred to CJPL; \"2028.1: PandaX-20T physics operation\") is not an Atlas entity yet. A second collaboration talk (iDM 2026, 30 May 2026) says \"Shut down on April 17, 2026\", two days later than the July slides' April 15; the July date is kept.",
       "quote": "Shut down at Apr. 15th",
       "sources": [
         "src:currency-pandax-progress-slides-2026-07-16",
-        "src:currency-pandax4t-solar-pp-arxiv-2607-02405"
+        "src:currency-pandax4t-solar-pp-arxiv-2607-02405",
+        "src:pandax4t-idm2026-run-status"
       ],
       "start": "2026-04-15",
       "status": "completed",
-      "verified_at": "2026-10-25"
+      "verified_at": "2026-12-22"
     },
     {
       "confidence": "approximate",
@@ -93,7 +94,7 @@
       ],
       "start": "2026-05",
       "status": "decommissioned",
-      "verified_at": "2026-10-25"
+      "verified_at": "2026-12-22"
     }
   ],
   "key_specs": [
@@ -205,12 +206,15 @@
   "secondary_kinds": [],
   "sources": [
     "src:dm-noble-liquid-pandax-4t-official-site",
-    "src:dm-noble-liquid-pandax-4t-inspire-experiment"
+    "src:dm-noble-liquid-pandax-4t-inspire-experiment",
+    "src:pandax4t-idm2026-run-status",
+    "src:currency-pandax-progress-slides-2026-07-16",
+    "src:currency-pandax4t-cps-abstract-2026"
   ],
   "status": "completed",
   "summary": {
-    "plain": "PandaX-4T was a dark matter detector holding four tonnes of liquid xenon, deep under a mountain at the China Jinping Underground Laboratory. It took data in three runs from 2021 and was shut down in April 2026, searching for dark matter particles bumping into xenon nuclei.",
-    "technical": "Dual-target-scale xenon TPC (6 t total xenon inventory, 4 t sensitive target) at CJPL-II, 2400 m underground. Commissioned 2021; the commissioning-run result (3.7 t target, 0.63 t-y exposure) excluded spin-independent WIMP-nucleon cross sections above 3.8 × 10⁻⁴⁷ cm² at 40 GeV/c² (90% CL)."
+    "plain": "PandaX-4T was a dark matter detector holding four tonnes of liquid xenon, deep under a mountain at the China Jinping Underground Laboratory. It took data in three runs from 2021 was shut down in April 2026 and then dismantled, searching for dark matter particles bumping into xenon nuclei.",
+    "technical": "Dual-target-scale xenon TPC (6 t total xenon inventory, 4 t sensitive target) at CJPL-II, 2400 m underground. Commissioned 2021; the commissioning-run result (3.7 t target, 0.63 t-y exposure) excluded spin-independent WIMP-nucleon cross sections above 3.8 × 10⁻⁴⁷ cm² at 40 GeV/c² (90% CL). Operation ended in April 2026 and the detector was decommissioned in May 2026; its successor PandaX-20T is planned."
   },
   "topic_ids": [
     "topic:dark-matter",

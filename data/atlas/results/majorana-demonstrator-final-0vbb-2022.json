@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2207.07638, abstract",
+    "quote": "we set a half-life limit of $0νββ$ in $^{76}$Ge at $T_{1/2}>8.3\\times10^{25}$ yr (90\\% C.L.)",
+    "sources": [
+      "src:majorana-demonstrator-final-results-arxiv-2207"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:majorana-demonstrator"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2207.07638, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. Lett. 130, 062501 (2022).",
+    "quote": "Submitted on 15 Jul 2022 (v1)",
+    "sources": [
+      "src:majorana-demonstrator-final-results-arxiv-2207"
+    ],
+    "value": "2022-07-15",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:majorana-demonstrator"
+  ],
+  "experiment_ids": [
+    "experiment:majorana-demonstrator"
+  ],
+  "facility_ids": [
+    "facility:surf"
+  ],
+  "hepdata": null,
+  "id": "result:majorana-demonstrator-final-0vbb-2022",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "time",
+    "display": "> 8.3 × 10²⁵ yr",
+    "locator": "arXiv:2207.07638, abstract",
+    "note": "Lower limit on the 0νββ half-life of 76Ge, 90% C.L.",
+    "quote": "$T_{1/2}>8.3\\times10^{25}$ yr (90\\% C.L.)",
+    "sources": [
+      "src:majorana-demonstrator-final-results-arxiv-2207"
+    ],
+    "unit": "yr",
+    "value": 8.3e+25,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:majorana-demonstrator-final-results-arxiv-2207"
+      ],
+      "value": "https://arxiv.org/abs/2207.07638",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Final Result of the MAJORANA DEMONSTRATOR's Search for Neutrinoless Double-$\\beta$ Decay in $^{76}$Ge",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:majorana-demonstrator-final-results-arxiv-2207"
+    ],
+    "value": "https://arxiv.org/abs/2207.07638",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2207.07638",
+    "doi": "10.1103/PhysRevLett.130.062501",
+    "url": "https://arxiv.org/abs/2207.07638"
+  },
+  "publication_source_id": "src:majorana-demonstrator-final-results-arxiv-2207",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:majorana-demonstrator-final-results-arxiv-2207"
+  ],
+  "summary": {
+    "plain": "The Majorana Demonstrator used very pure germanium detectors in a deep underground laboratory to look for a rare decay that would show neutrinos are their own antiparticles. It found no signal and set a lower limit on the decay's half-life, with very sharp energy measurement.",
+    "technical": "64.5 kg yr of enriched active exposure; energy resolution 2.52 keV FWHM at the 2039 keV Q-value. T1/2 > 8.3 x 10^25 yr (90% C.L.) for 76Ge, giving m_ββ upper limits of 113-269 meV depending on the nuclear matrix elements."
+  },
+  "title": "Final Result of the MAJORANA DEMONSTRATOR's Search for Neutrinoless Double-$\\beta$ Decay in $^{76}$Ge",
+  "topic_ids": [
+    "topic:neutrinoless-double-beta-decay",
+    "topic:neutrino-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "It is the experiment's final result, with an energy resolution the paper called world-leading at the time."
+}

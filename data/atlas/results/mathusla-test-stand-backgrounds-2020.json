@@ -1,0 +1,87 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2005.02018, abstract",
+    "quote": "The rate of muons from LHC $pp$ collisions reaching the surface above the ATLAS interaction point is measured and compared with expected rates",
+    "sources": [
+      "src:mathusla-test-stand-backgrounds-2020"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:mathusla"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2005.02018, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 5 May 2020 (v1)",
+    "sources": [
+      "src:mathusla-test-stand-backgrounds-2020"
+    ],
+    "value": "2020-05-05",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [],
+  "experiment_ids": [
+    "experiment:mathusla"
+  ],
+  "facility_ids": [
+    "facility:cern"
+  ],
+  "hepdata": null,
+  "id": "result:mathusla-test-stand-backgrounds-2020",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:mathusla-test-stand-backgrounds-2020"
+      ],
+      "value": "https://arxiv.org/abs/2005.02018",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "The MATHUSLA Test Stand",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:mathusla-test-stand-backgrounds-2020"
+    ],
+    "value": "https://arxiv.org/abs/2005.02018",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2005.02018",
+    "doi": "10.1016/j.nima.2020.164661",
+    "url": "https://arxiv.org/abs/2005.02018"
+  },
+  "publication_source_id": "src:mathusla-test-stand-backgrounds-2020",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:mathusla-test-stand-backgrounds-2020"
+  ],
+  "summary": {
+    "plain": "In 2018 a small test version of the proposed MATHUSLA detector ran at ground level above a collision point at CERN. It measured particles coming from below and above, and found no unexpected sources of unwanted signals. This tested the idea; it was not a search for new particles.",
+    "technical": "2.5 x 2.5 x 6.5 m^3 test stand (two scintillator planes, six RPC layers) above ATLAS, 2018. Upward-going tracks are consistent with cosmic-ray inelastic backscattering plus muons from LHC collisions; the muon rate scales linearly with luminosity and agrees with Monte Carlo."
+  },
+  "title": "The MATHUSLA Test Stand",
+  "topic_ids": [
+    "topic:long-lived-particles",
+    "topic:detector-rd"
+  ],
+  "type": "result",
+  "why_it_matters": "The authors state that the results confirm the background assumptions of the MATHUSLA proposal."
+}

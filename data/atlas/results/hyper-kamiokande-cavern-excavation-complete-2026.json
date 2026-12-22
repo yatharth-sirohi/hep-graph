@@ -1,0 +1,99 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2602.14810, abstract",
+    "quote": "The excavation of the Hyper-Kamiokande cavern, 600 m underground, is complete.",
+    "sources": [
+      "src:hk-cavern-paper-2026"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:hyper-kamiokande"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "A"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2602.14810, submission history",
+    "note": "arXiv v1 submission date. Published as Progress of Theoretical and Experimental Physics, Volume 2026, Issue 7, July 2026, 073H01.",
+    "quote": "Submitted on 16 Feb 2026 (v1)",
+    "sources": [
+      "src:hk-cavern-paper-2026"
+    ],
+    "value": "2026-02-16",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:hyper-kamiokande"
+  ],
+  "experiment_ids": [
+    "experiment:hyper-kamiokande"
+  ],
+  "facility_ids": [
+    "facility:kamioka-observatory"
+  ],
+  "hepdata": null,
+  "id": "result:hyper-kamiokande-cavern-excavation-complete-2026",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2602.14810, abstract",
+    "note": "",
+    "quote": "Measuring 69 m in diameter and 94 m in height, it is among the world's largest rock caverns.",
+    "sources": [
+      "src:hk-cavern-paper-2026"
+    ],
+    "value": "Cavern 69 m in diameter and 94 m high, 600 m underground",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:hk-cavern-paper-2026"
+      ],
+      "value": "https://arxiv.org/abs/2602.14810",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Excavation of a 69-m diameter and 94-m high cavern for the Hyper-Kamiokande detector",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:hk-cavern-paper-2026"
+    ],
+    "value": "https://arxiv.org/abs/2602.14810",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2602.14810",
+    "doi": "10.1093/ptep/ptag091",
+    "url": "https://arxiv.org/abs/2602.14810"
+  },
+  "publication_source_id": "src:hk-cavern-paper-2026",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:hk-cavern-paper-2026"
+  ],
+  "summary": {
+    "plain": "The huge underground hall that will hold the Hyper-Kamiokande water detector in Japan has been dug out. It is 69 metres across and 94 metres high, 600 metres below ground.",
+    "technical": "Completion on 31 July 2025 of the main cavern, a vertically oriented dome-capped cylinder 69 m in diameter and 94 m high under about 600 m of overburden, excavated using an information-based (observational) design and construction approach. A civil-engineering report with no physics data."
+  },
+  "title": "Excavation of a 69-m diameter and 94-m high cavern for the Hyper-Kamiokande detector",
+  "topic_ids": [
+    "topic:neutrino-physics",
+    "topic:instrumentation"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper describes it as among the world's largest rock caverns; it is the space the detector will be built in."
+}

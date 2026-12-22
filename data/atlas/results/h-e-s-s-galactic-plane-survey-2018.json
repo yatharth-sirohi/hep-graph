@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1804.02432, abstract",
+    "quote": "including a public release of Galactic sky maps, a catalog of VHE sources, and the discovery of 16 new sources of VHE gamma-rays",
+    "sources": [
+      "src:h-e-s-s-galactic-plane-survey-2018"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:h-e-s-s"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1804.02432, submission history",
+    "note": "arXiv v1 submission date. Published as A&A 612, A1 (2018).",
+    "quote": "Submitted on 6 Apr 2018",
+    "sources": [
+      "src:h-e-s-s-galactic-plane-survey-2018"
+    ],
+    "value": "2018-04-06",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:h-e-s-s"
+  ],
+  "experiment_ids": [
+    "experiment:h-e-s-s"
+  ],
+  "facility_ids": [
+    "facility:hess-khomas-highland"
+  ],
+  "hepdata": null,
+  "id": "result:h-e-s-s-galactic-plane-survey-2018",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "count",
+    "display": "78 sources",
+    "locator": "arXiv:1804.02432, abstract",
+    "note": "Number of very high-energy gamma-ray sources in the survey catalogue.",
+    "quote": "In total, the resulting HGPS catalog contains 78 VHE sources",
+    "sources": [
+      "src:h-e-s-s-galactic-plane-survey-2018"
+    ],
+    "unit": "",
+    "value": 78,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:h-e-s-s-galactic-plane-survey-2018"
+      ],
+      "value": "https://arxiv.org/abs/1804.02432",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "The H.E.S.S. Galactic plane survey",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:h-e-s-s-galactic-plane-survey-2018"
+    ],
+    "value": "https://arxiv.org/abs/1804.02432",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1804.02432",
+    "doi": "10.1051/0004-6361/201732098",
+    "url": "https://arxiv.org/abs/1804.02432"
+  },
+  "publication_source_id": "src:h-e-s-s-galactic-plane-survey-2018",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:h-e-s-s-galactic-plane-survey-2018"
+  ],
+  "summary": {
+    "plain": "Over ten years the telescopes mapped the strip of sky along our galaxy in very high-energy gamma rays. The resulting public catalogue lists 78 sources, including 16 not previously known or published.",
+    "technical": "H.E.S.S. Galactic plane survey: nearly 2700 h of H.E.S.S. I data (2004 to 2013), l = 250 to 65 deg, |b| < 3 deg, angular resolution 0.08 deg, point-source sensitivity 1.5% Crab, 0.2 to 100 TeV. The catalogue holds 78 sources (14 not reanalysed); 31 are firmly identified and 47 are not yet identified."
+  },
+  "title": "The H.E.S.S. Galactic plane survey",
+  "topic_ids": [
+    "topic:gamma-rays",
+    "topic:multimessenger-astrophysics"
+  ],
+  "type": "result",
+  "why_it_matters": "At the time, the collaboration described it as the most comprehensive survey of the Galactic plane in very high-energy gamma rays."
+}

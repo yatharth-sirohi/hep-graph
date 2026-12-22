@@ -1,0 +1,99 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2610.27595, abstract",
+    "quote": "Electrical, radioactive-source, and beam tests were performed to characterize the prototypes. The measured detection efficiency exceeded 99%",
+    "sources": [
+      "src:stcf-chartpix-pixel-sensor-beam-test-2026"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:stcf"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "D"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2610.27595, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 20 Oct 2026",
+    "sources": [
+      "src:stcf-chartpix-pixel-sensor-beam-test-2026"
+    ],
+    "value": "2026-10-20",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:stcf"
+  ],
+  "experiment_ids": [
+    "experiment:stcf"
+  ],
+  "facility_ids": [
+    "facility:stcf-hefei"
+  ],
+  "hepdata": null,
+  "id": "result:stcf-chartpix-pixel-sensor-beam-test-2026",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2610.27595, abstract",
+    "note": "",
+    "quote": "The measured detection efficiency exceeded 99%, the fake-hit rate was below $10^{-3}$ /pixel/s, and the spatial resolution was better than 10 $\\rm\\mu m$.",
+    "sources": [
+      "src:stcf-chartpix-pixel-sensor-beam-test-2026"
+    ],
+    "value": "Prototype pixel sensor: detection efficiency above 99% and spatial resolution better than 10 micrometres.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:stcf-chartpix-pixel-sensor-beam-test-2026"
+      ],
+      "value": "https://arxiv.org/abs/2610.27595",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Characterization of CharTPix-180A, a strip-shaped monolithic sensor for the STCF inner tracker",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:stcf-chartpix-pixel-sensor-beam-test-2026"
+    ],
+    "value": "https://arxiv.org/abs/2610.27595",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2610.27595",
+    "url": "https://arxiv.org/abs/2610.27595"
+  },
+  "publication_source_id": "src:stcf-chartpix-pixel-sensor-beam-test-2026",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:stcf-chartpix-pixel-sensor-beam-test-2026"
+  ],
+  "summary": {
+    "plain": "Researchers built small test versions of a silicon sensor that could track particles closest to the collision point. In tests including a particle beam, it registered more than 99 in 100 particles.",
+    "technical": "CharTPix-180A strip-shaped monolithic active pixel sensor prototypes for the STCF inner tracker, characterised with electrical, radioactive-source and beam tests (CERN PS, October 2025): detection efficiency above 99%, fake-hit rate below 1e-3 /pixel/s, spatial resolution better than 10 um, best time resolution 37 ns, power about 50 mW/cm^2. A monolithic pixel sensor is one of the options being considered for the inner tracker."
+  },
+  "title": "Characterization of CharTPix-180A, a strip-shaped monolithic sensor for the STCF inner tracker",
+  "topic_ids": [
+    "topic:detector-rd",
+    "topic:instrumentation",
+    "topic:charm-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper says the results support the feasibility of the strip-shaped pixel sensor concept for the STCF inner tracker."
+}

@@ -1,0 +1,95 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2502.20590, abstract",
+    "quote": "The calorimeter and electronics system were subjected to testing and calibration at the Fermilab Test Beam Facility.",
+    "sources": [
+      "src:darkquest-emcal-beam-test-2025"
+    ]
+  },
+  "collaboration_ids": [],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2502.20590, submission history",
+    "note": "arXiv v1 submission date. Report number FERMILAB-PUB-24-0967-CSAID-PPD; published in Nucl. Instrum. Meth. A 1080, 170792 (2025).",
+    "quote": "Submitted on 27 Feb 2025 (v1)",
+    "sources": [
+      "src:darkquest-emcal-beam-test-2025"
+    ],
+    "value": "2025-02-27",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [],
+  "experiment_ids": [
+    "experiment:darkquest"
+  ],
+  "facility_ids": [
+    "facility:fermilab"
+  ],
+  "hepdata": null,
+  "id": "result:darkquest-emcal-beam-test-2025",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2502.20590, abstract",
+    "note": "",
+    "quote": "The system is found to be well-suited for a dark sector search program on the Fermilab 120 GeV proton beamline.",
+    "sources": [
+      "src:darkquest-emcal-beam-test-2025"
+    ],
+    "value": "The calorimeter and readout system were found well suited for a dark sector search on the Fermilab 120 GeV proton beamline.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:darkquest-emcal-beam-test-2025"
+      ],
+      "value": "https://arxiv.org/abs/2502.20590",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Performance measurements of the electromagnetic calorimeter and readout electronics system for the DarkQuest experiment",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:darkquest-emcal-beam-test-2025"
+    ],
+    "value": "https://arxiv.org/abs/2502.20590",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2502.20590",
+    "doi": "10.1016/j.nima.2025.170792",
+    "url": "https://arxiv.org/abs/2502.20590"
+  },
+  "publication_source_id": "src:darkquest-emcal-beam-test-2025",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:darkquest-emcal-beam-test-2025"
+  ],
+  "summary": {
+    "plain": "DarkQuest is a planned upgrade to search for hidden particles. Its team tested a small piece of the particle-energy detector it wants to reuse, with new electronics, in a test beam at Fermilab and judged it well suited to the search.",
+    "technical": "Test-beam study at the Fermilab Test Beam Facility of PHENIX lead-scintillator Shashlik EMCal modules with a new SiPM-based readout: energy response and resolution, linearity, particle identification, and background rate in the experimental environment. The upgrade itself is still proposed."
+  },
+  "title": "Performance measurements of the electromagnetic calorimeter and readout electronics system for the DarkQuest experiment",
+  "topic_ids": [
+    "topic:dark-photons-dark-sectors",
+    "topic:long-lived-particles"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper finds the system well suited for a dark sector search programme on the Fermilab 120 GeV proton beamline."
+}

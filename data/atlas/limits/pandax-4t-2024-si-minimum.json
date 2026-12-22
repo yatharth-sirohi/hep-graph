@@ -1,0 +1,45 @@
+{
+  "columns": {
+    "x": {
+      "quantity": "WIMP mass",
+      "unit": "GeV/c^2"
+    },
+    "y": {
+      "quantity": "spin-independent WIMP-nucleon cross section",
+      "unit": "cm^2"
+    }
+  },
+  "confidence_level": {
+    "display": "90% CL",
+    "value": 0.9
+  },
+  "experiment_id": "experiment:pandax-4t",
+  "hepdata": null,
+  "hepdata_note": "No HEPData record for this paper was found (HEPData searched 2026-12-22 by collaboration and title words). Only the one minimum the abstract publishes is drawn; the limit curve itself is not drawn. The collaboration's own data release for this paper (pandax.sjtu.edu.cn/data-release) lists candidate-event files and a plotting script, and no limit curve.",
+  "label": "PandaX-4T, 1.54 tonne-years (2024): published minimum",
+  "locator": "arXiv:2408.00664, abstract",
+  "mass_as_written": "40 GeV/c2",
+  "order": 8,
+  "paper": {
+    "arxiv": "2408.00664",
+    "doi": "10.1103/PhysRevLett.134.011805",
+    "journal": "Phys. Rev. Lett. 134, 011805 (2025)",
+    "title": "Dark Matter Search Results from 1.54 Tonne·Year Exposure of PandaX-4T"
+  },
+  "plot": "wimp-si",
+  "point": {
+    "x": 40.0,
+    "y": 1.6e-47
+  },
+  "quantity": "minimum of the 90% CL upper limit on the spin-independent WIMP-nucleon cross section",
+  "quote": "The lowest 90% confidence level exclusion on the spin-independent cross section is 1.6 × 10−47 cm2 at a dark matter mass of 40 GeV/c2.",
+  "result_id": "result:pandax-4t-wimp-search-run0-run1-2024",
+  "schema": "hep-atlas/0.2",
+  "short_label": "PandaX-4T 2024 (min.)",
+  "slug": "pandax-4t-2024-si-minimum",
+  "sources": [
+    "src:pandax-4t-wimp-search-run0-run1-2024"
+  ],
+  "type": "limit_marker",
+  "value_as_written": "1.6 × 10−47 cm2"
+}

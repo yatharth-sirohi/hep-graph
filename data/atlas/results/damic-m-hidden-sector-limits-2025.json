@@ -1,0 +1,99 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2503.14617, abstract",
+    "quote": "With no evidence of a DM signal, we place stringent constraints on DM particles with masses between 1 and 1000 MeV/$c^2$ interacting with electrons through an ultra-light or heavy mediator.",
+    "sources": [
+      "src:damic-m-hidden-sector-limits-2025"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:damic-m"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2503.14617, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. Lett. 135, 071002 (2025).",
+    "quote": "Submitted on 18 Mar 2025 (v1)",
+    "sources": [
+      "src:damic-m-hidden-sector-limits-2025"
+    ],
+    "value": "2025-03-18",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:damic-m"
+  ],
+  "experiment_ids": [
+    "experiment:damic-m"
+  ],
+  "facility_ids": [
+    "facility:modane-underground-laboratory"
+  ],
+  "hepdata": null,
+  "id": "result:damic-m-hidden-sector-limits-2025",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2503.14617, abstract",
+    "note": "",
+    "quote": "we exclude theoretically-motivated benchmark scenarios where hidden-sector particles are produced as a major component of DM in the Universe",
+    "sources": [
+      "src:damic-m-hidden-sector-limits-2025"
+    ],
+    "value": "Benchmark freeze-in and freeze-out hidden-sector scenarios are excluded over large ranges of dark matter mass below 1 GeV/c^2.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:damic-m-hidden-sector-limits-2025"
+      ],
+      "value": "https://arxiv.org/abs/2503.14617",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Probing Benchmark Models of Hidden-Sector Dark Matter with DAMIC-M",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:damic-m-hidden-sector-limits-2025"
+    ],
+    "value": "https://arxiv.org/abs/2503.14617",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2503.14617",
+    "doi": "10.1103/2tcc-bqck",
+    "url": "https://arxiv.org/abs/2503.14617"
+  },
+  "publication_source_id": "src:damic-m-hidden-sector-limits-2025",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:damic-m-hidden-sector-limits-2025"
+  ],
+  "summary": {
+    "plain": "DAMIC-M's prototype used silicon chips that can count single electrons to search for light dark matter particles knocking into electrons. It saw no sign of them and ruled out many theoretically favoured versions of such particles.",
+    "technical": "About 1.3 kg day with skipper CCDs at the Modane Underground Laboratory, single-electron rate 50 times lower than the previous search. Patterns with 2 to 4 e- were searched: 144 two-electron candidates for 141.5 expected, one 4 e- candidate for 0.071 expected; no evidence of a signal. Constraints for masses of 1 to 1000 MeV/c^2 with ultra-light or heavy mediators."
+  },
+  "title": "Probing Benchmark Models of Hidden-Sector Dark Matter with DAMIC-M",
+  "topic_ids": [
+    "topic:dark-matter",
+    "topic:direct-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "For large ranges of masses below 1 GeV/c^2 it excludes benchmark hidden-sector models in which the particles are a major part of dark matter, produced by freeze-in or freeze-out."
+}

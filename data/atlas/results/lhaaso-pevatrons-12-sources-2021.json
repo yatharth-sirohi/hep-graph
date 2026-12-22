@@ -1,0 +1,113 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "Nature 594, 33 (2021), abstract",
+    "quote": "Observations of γ-rays with energies up to 1.4 PeV find that 12 sources in the Galaxy are PeVatrons, one of which is the Crab Nebula.",
+    "sources": [
+      "src:lhaaso-pevatrons-12-sources-2021-quote"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:lhaaso"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.1038/s41586-021-03498-z, online publication date",
+    "note": "Online publication date.",
+    "sources": [
+      "src:lhaaso-pevatrons-12-sources-2021"
+    ],
+    "value": "2021-05-17",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:lhaaso"
+  ],
+  "experiment_ids": [
+    "experiment:lhaaso"
+  ],
+  "facility_ids": [
+    "facility:lhaaso-daocheng"
+  ],
+  "hepdata": null,
+  "id": "result:lhaaso-pevatrons-12-sources-2021",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "energy",
+    "display": "up to 1.4 PeV",
+    "locator": "Nature 594, 33 (2021), abstract",
+    "note": "Highest photon energy reported.",
+    "quote": "at energies above 100 teraelectronvolts and up to 1.4 PeV from 12 ultrahigh-energy γ-ray sources",
+    "sources": [
+      "src:lhaaso-pevatrons-12-sources-2021-quote"
+    ],
+    "unit": "PeV",
+    "value": 1.4,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:lhaaso-pevatrons-12-sources-2021"
+      ],
+      "value": "https://doi.org/10.1038/s41586-021-03498-z",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Ultrahigh-energy photons up to 1.4 petaelectronvolts from 12 γ-ray Galactic sources",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:lhaaso-pevatrons-12-sources-2021"
+    ],
+    "value": "https://doi.org/10.1038/s41586-021-03498-z",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "doi": "10.1038/s41586-021-03498-z",
+    "url": "https://doi.org/10.1038/s41586-021-03498-z"
+  },
+  "publication_source_id": "src:lhaaso-pevatrons-12-sources-2021",
+  "published": null,
+  "result_type": "observation",
+  "schema": "hep-atlas/0.2",
+  "significance": {
+    "confidence": "verified",
+    "locator": "Nature 594, 33 (2021), abstract",
+    "note": "",
+    "quote": "with a statistical significance greater than seven standard deviations",
+    "sources": [
+      "src:lhaaso-pevatrons-12-sources-2021-quote"
+    ],
+    "value": "greater than 7σ",
+    "verified_at": "2026-12-22"
+  },
+  "sources": [
+    "src:lhaaso-pevatrons-12-sources-2021",
+    "src:lhaaso-pevatrons-12-sources-2021-quote"
+  ],
+  "summary": {
+    "plain": "The observatory recorded more than 530 extremely energetic gamma rays, up to 1.4 thousand million million electronvolts, from 12 sources in our galaxy. These sources are natural particle accelerators of extreme power, though most are not yet firmly identified.",
+    "technical": "More than 530 photons above 100 TeV, reaching 1.4 PeV, from 12 ultrahigh-energy gamma-ray sources, each with significance above 7 sigma. Apart from the Crab Nebula, the accelerators responsible are not yet firmly localised or identified."
+  },
+  "title": "Ultrahigh-energy photons up to 1.4 petaelectronvolts from 12 γ-ray Galactic sources",
+  "topic_ids": [
+    "topic:gamma-rays",
+    "topic:multimessenger-astrophysics",
+    "topic:cosmic-rays"
+  ],
+  "type": "result",
+  "why_it_matters": "Gamma rays above 100 TeV are the principal signature of PeVatrons, the sources needed to explain the origin of Galactic cosmic rays."
+}

@@ -1,0 +1,89 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1408.5362, abstract",
+    "quote": "We observe the cyclotron radiation emitted by individual magnetically-trapped electrons",
+    "sources": [
+      "src:project-8-single-electron-cyclotron-radiation-2014"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:project-8"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1408.5362, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. Lett. 114, 162501 (2015).",
+    "quote": "Submitted on 22 Aug 2014 (v1)",
+    "sources": [
+      "src:project-8-single-electron-cyclotron-radiation-2014"
+    ],
+    "value": "2014-08-22",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:project-8"
+  ],
+  "experiment_ids": [
+    "experiment:project-8"
+  ],
+  "facility_ids": [
+    "facility:university-of-washington-cenpa"
+  ],
+  "hepdata": null,
+  "id": "result:project-8-single-electron-cyclotron-radiation-2014",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:project-8-single-electron-cyclotron-radiation-2014"
+      ],
+      "value": "https://arxiv.org/abs/1408.5362",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Single electron detection and spectroscopy via relativistic cyclotron radiation",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:project-8-single-electron-cyclotron-radiation-2014"
+    ],
+    "value": "https://arxiv.org/abs/1408.5362",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1408.5362",
+    "doi": "10.1103/PhysRevLett.114.162501",
+    "url": "https://arxiv.org/abs/1408.5362"
+  },
+  "publication_source_id": "src:project-8-single-electron-cyclotron-radiation-2014",
+  "published": null,
+  "result_type": "first_detection",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:project-8-single-electron-cyclotron-radiation-2014"
+  ],
+  "summary": {
+    "plain": "Researchers detected, for the first time, the faint radio signal of a single electron circling in a magnetic field. Its frequency reveals the electron's energy precisely, offering a new way to study radioactive decay and eventually weigh the neutrino.",
+    "technical": "Single mildly relativistic electrons from a gaseous radioactive source, magnetically trapped in a radiofrequency spectrometer; the relativistic shift of the cyclotron frequency gives a precise electron energy. The paper states that cyclotron radiation from a single electron had not been directly observed before."
+  },
+  "title": "Single electron detection and spectroscopy via relativistic cyclotron radiation",
+  "topic_ids": [
+    "topic:neutrino-mass-direct",
+    "topic:detector-rd"
+  ],
+  "type": "result",
+  "why_it_matters": "It demonstrates a new approach to precision beta spectroscopy for future neutrino mass experiments."
+}

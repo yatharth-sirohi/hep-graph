@@ -1,0 +1,98 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2207.04519, abstract",
+    "quote": "At depths below 3km, the sea current speed, water absorption and scattering lengths for Cherenkov light, were measured",
+    "sources": [
+      "src:trident-natastron-2023-design"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:trident"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "D"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2207.04519, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 10 Jul 2022 (v1)",
+    "sources": [
+      "src:trident-natastron-2023-design"
+    ],
+    "value": "2022-07-10",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:trident-detector"
+  ],
+  "experiment_ids": [
+    "experiment:trident"
+  ],
+  "facility_ids": [
+    "facility:trident-south-china-sea-site"
+  ],
+  "hepdata": null,
+  "id": "result:trident-t-rex-site-water-properties-2022",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2207.04519, abstract",
+    "note": "",
+    "quote": "were measured to be $v_{\\mathrm{c}}<$10cm/s, $λ_{\\mathrm{abs} }\\simeq$ 27m and $λ_{\\mathrm{sca} }\\simeq$ 63m, respectively.",
+    "sources": [
+      "src:trident-natastron-2023-design"
+    ],
+    "value": "Below 3 km: current under 10 cm/s, absorption length about 27 m, scattering length about 63 m.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:trident-natastron-2023-design"
+      ],
+      "value": "https://arxiv.org/abs/2207.04519",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "A multi-cubic-kilometre neutrino telescope in the western Pacific Ocean",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:trident-natastron-2023-design"
+    ],
+    "value": "https://arxiv.org/abs/2207.04519",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2207.04519",
+    "url": "https://arxiv.org/abs/2207.04519"
+  },
+  "publication_source_id": "src:trident-natastron-2023-design",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:trident-natastron-2023-design"
+  ],
+  "summary": {
+    "plain": "An expedition to the South China Sea measured how clear and how calm the water is about 3 km down. It identified a flat seabed site considered favourable for the proposed TRIDENT neutrino telescope.",
+    "technical": "Pathfinder expedition in the north-eastern South China Sea: abyssal plain at about 3.5 km depth; below 3 km, current speed under 10 cm/s, absorption length about 27 m and scattering length about 63 m. The telescope design and sensitivity in the same paper are projections."
+  },
+  "title": "A multi-cubic-kilometre neutrino telescope in the western Pacific Ocean",
+  "topic_ids": [
+    "topic:high-energy-astrophysical-neutrinos",
+    "topic:detector-rd"
+  ],
+  "type": "result",
+  "why_it_matters": "These measurements are the basis on which the paper designs TRIDENT and estimates its sensitivity."
+}

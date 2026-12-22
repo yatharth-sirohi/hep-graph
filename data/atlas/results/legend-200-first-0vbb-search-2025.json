@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2505.10440, abstract",
+    "quote": "reveals no evidence for a signal and sets a new observed lower limit at $T^{0ν}_{1/2} > 1.9 \\times 10^{26}$ yr (90% confidence level)",
+    "sources": [
+      "src:legend-200-first-0vbb-search-2025"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:legend"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2505.10440, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 15 May 2025 (v1)",
+    "sources": [
+      "src:legend-200-first-0vbb-search-2025"
+    ],
+    "value": "2025-05-15",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:legend-200"
+  ],
+  "experiment_ids": [
+    "experiment:legend"
+  ],
+  "facility_ids": [
+    "facility:lngs"
+  ],
+  "hepdata": null,
+  "id": "result:legend-200-first-0vbb-search-2025",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "time",
+    "display": "> 1.9 × 10²⁶ yr",
+    "locator": "arXiv:2505.10440, abstract",
+    "note": "Lower limit on the 0νββ half-life of 76Ge, 90% C.L.; combined GERDA, Majorana Demonstrator and LEGEND-200 analysis, not LEGEND-200 alone.",
+    "quote": "$T^{0ν}_{1/2} > 1.9 \\times 10^{26}$ yr (90% confidence level)",
+    "sources": [
+      "src:legend-200-first-0vbb-search-2025"
+    ],
+    "unit": "yr",
+    "value": 1.9e+26,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:legend-200-first-0vbb-search-2025"
+      ],
+      "value": "https://arxiv.org/abs/2505.10440",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "First Results on the Search for Lepton Number Violating Neutrinoless Double Beta Decay with the LEGEND-200 Experiment",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:legend-200-first-0vbb-search-2025"
+    ],
+    "value": "https://arxiv.org/abs/2505.10440",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2505.10440",
+    "doi": "10.1103/25tk-nctn",
+    "url": "https://arxiv.org/abs/2505.10440"
+  },
+  "publication_source_id": "src:legend-200-first-0vbb-search-2025",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:legend-200-first-0vbb-search-2025"
+  ],
+  "summary": {
+    "plain": "LEGEND-200 reported its first search for a rare germanium decay that would show neutrinos are their own antiparticles. Combined with data from two earlier germanium experiments, GERDA and the Majorana Demonstrator, it found no signal and set a lower limit on the half-life.",
+    "technical": "First LEGEND-200 search with 61.0 kg yr of 76Ge detectors in liquid argon; over half of it from the highest-performing detectors, whose background is about 0.5 counts/(keV tonne yr) in the signal region (as printed in the paper; the arXiv listing abstract reads kg). Combined with GERDA and the Majorana Demonstrator: sensitivity 2.8 x 10^26 yr, T1/2 > 1.9 x 10^26 yr (90% C.L.), m_ββ < 75-200 meV."
+  },
+  "title": "First Results on the Search for Lepton Number Violating Neutrinoless Double Beta Decay with the LEGEND-200 Experiment",
+  "topic_ids": [
+    "topic:neutrinoless-double-beta-decay",
+    "topic:neutrino-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "It is LEGEND-200's first search for this decay, building on technology from GERDA and the Majorana Demonstrator."
+}

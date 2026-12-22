@@ -1,0 +1,97 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2403.06316, abstract",
+    "quote": "a background level of 8.6 × 10−7 counts keV−1 cm−2 s−1 was reached in a laboratory at above ground level",
+    "sources": [
+      "src:iaxo-babyiaxo-micromegas-background-2024"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:iaxo"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2403.06316, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 10 Mar 2024",
+    "sources": [
+      "src:iaxo-babyiaxo-micromegas-background-2024"
+    ],
+    "value": "2024-03-10",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:iaxo"
+  ],
+  "experiment_ids": [
+    "experiment:iaxo"
+  ],
+  "facility_ids": [],
+  "hepdata": null,
+  "id": "result:iaxo-babyiaxo-micromegas-background-2024",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2403.06316, abstract",
+    "note": "",
+    "quote": "This is the lowest background level achieved at surface level.",
+    "sources": [
+      "src:iaxo-babyiaxo-micromegas-background-2024"
+    ],
+    "value": "Prototype detector background of 8.6 × 10⁻⁷ counts keV⁻¹ cm⁻² s⁻¹ above ground over 52 days",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:iaxo-babyiaxo-micromegas-background-2024"
+      ],
+      "value": "https://arxiv.org/abs/2403.06316",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Background discrimination with a Micromegas detector prototype and veto system for BabyIAXO",
+  "notes": [
+    "The paper is signed by individual authors working on the BabyIAXO detector, not under the IAXO Collaboration name; it describes a BabyIAXO prototype detector."
+  ],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:iaxo-babyiaxo-micromegas-background-2024"
+    ],
+    "value": "https://arxiv.org/abs/2403.06316",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2403.06316",
+    "url": "https://arxiv.org/abs/2403.06316"
+  },
+  "publication_source_id": "src:iaxo-babyiaxo-micromegas-background-2024",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:iaxo-babyiaxo-micromegas-background-2024"
+  ],
+  "summary": {
+    "plain": "Researchers tested a prototype X-ray detector for BabyIAXO, a solar axion telescope under construction. With extra layers that flag cosmic-ray neutrons, the false-signal rate fell to what they reported as the lowest level then achieved at the Earth's surface.",
+    "technical": "Micromegas X-ray detector prototype for BabyIAXO with a multi-layer veto designed to tag cosmogenic neutrons. Over an effective 52 days above ground, background of 8.6 × 10⁻⁷ counts keV⁻¹ cm⁻² s⁻¹. The paper discusses prospects for reaching 10⁻⁷."
+  },
+  "title": "Background discrimination with a Micromegas detector prototype and veto system for BabyIAXO",
+  "topic_ids": [
+    "topic:axions-alps"
+  ],
+  "type": "result",
+  "why_it_matters": "A low-background X-ray detector is a key component of an axion helioscope; the authors reported the lowest background level achieved at surface level at the time."
+}

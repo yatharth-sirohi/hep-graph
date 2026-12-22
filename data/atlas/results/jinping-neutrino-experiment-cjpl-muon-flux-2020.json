@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2007.15925, abstract",
+    "quote": "measured the cosmic-ray muon flux to be",
+    "sources": [
+      "src:ug-jne-cjpl-muon-flux-2021"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:jinping-neutrino-experiment"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "D"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2007.15925, submission history",
+    "note": "arXiv v1 submission date. Published as Chin.Phys.C 45 (2021) 2, 025001.",
+    "quote": "Submitted on 31 Jul 2020 (v1)",
+    "sources": [
+      "src:ug-jne-cjpl-muon-flux-2021"
+    ],
+    "value": "2020-07-31",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [],
+  "experiment_ids": [
+    "experiment:jinping-neutrino-experiment"
+  ],
+  "facility_ids": [
+    "facility:cjpl"
+  ],
+  "hepdata": null,
+  "id": "result:jinping-neutrino-experiment-cjpl-muon-flux-2020",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "muon_flux",
+    "display": "3.53 × 10⁻¹⁰ cm⁻² s⁻¹",
+    "locator": "arXiv:2007.15925, abstract",
+    "note": "Cosmic-ray muon flux at CJPL-I; statistical and systematic uncertainties: ±0.22 (stat), ±0.07 (syst)",
+    "quote": "$(3.53\\pm0.22_{\\text{stat.}}\\pm0.07_{\\text{sys.}})\\times10^{-10}$ cm$^{-2}$s$^{-1}$",
+    "sources": [
+      "src:ug-jne-cjpl-muon-flux-2021"
+    ],
+    "unit": "cm^-2 s^-1",
+    "value": 3.53e-10,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:ug-jne-cjpl-muon-flux-2021"
+      ],
+      "value": "https://arxiv.org/abs/2007.15925",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Muon Flux Measurement at China Jinping Underground Laboratory",
+  "notes": [
+    "Measured with the 1-ton prototype; the full Jinping Neutrino Experiment is only proposed."
+  ],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:ug-jne-cjpl-muon-flux-2021"
+    ],
+    "value": "https://arxiv.org/abs/2007.15925",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2007.15925",
+    "doi": "10.1088/1674-1137/abccae",
+    "url": "https://arxiv.org/abs/2007.15925"
+  },
+  "publication_source_id": "src:ug-jne-cjpl-muon-flux-2021",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:ug-jne-cjpl-muon-flux-2021"
+  ],
+  "summary": {
+    "plain": "A 1-tonne test detector in a very deep laboratory in China counted the few cosmic-ray muons that reach it through the mountain. This background matters for the planned Jinping study of neutrinos from the Sun, Earth and exploding stars.",
+    "technical": "1 t prototype of the Jinping Neutrino Experiment at CJPL-I: 264 muon events in 645.2 days, directions reconstructed; flux (3.53 ± 0.22 stat ± 0.07 syst) e-10 cm^-2 s^-1. Angular distribution agrees with a simulation including the mountain terrain."
+  },
+  "title": "Muon Flux Measurement at China Jinping Underground Laboratory",
+  "topic_ids": [
+    "topic:cosmic-rays",
+    "topic:solar-neutrinos"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper says a precise measurement of the cosmic-ray background plays an essential role in research and development for MeV-scale neutrino experiments at the site."
+}

@@ -1,0 +1,99 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2401.06708, abstract",
+    "quote": "All critical aspects of the design and the performance were validated with system prototypes in a mixed hadron beam at the CERN PS.",
+    "sources": [
+      "src:panda-barrel-dirc-prototype-2023"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:panda"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2401.06708, journal reference: Nucl. Instr. and Meth. A 1055 (2023) 168480",
+    "note": "Journal publication year; the arXiv posting (12 January 2024) came later.",
+    "sources": [
+      "src:panda-barrel-dirc-prototype-2023"
+    ],
+    "value": "2023",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:panda"
+  ],
+  "experiment_ids": [
+    "experiment:panda"
+  ],
+  "facility_ids": [
+    "facility:gsi-fair"
+  ],
+  "hepdata": null,
+  "id": "result:panda-barrel-dirc-prototype-2023",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2401.06708, prototype tests",
+    "note": "",
+    "quote": "The resulting separation power, in this case, is 5.0 ± 0.2 s.d.",
+    "sources": [
+      "src:panda-barrel-dirc-prototype-2023"
+    ],
+    "value": "Prototype separated pions from protons at 7 GeV/c and 20° by 5.0 ± 0.2 standard deviations",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:panda-barrel-dirc-prototype-2023"
+      ],
+      "value": "https://arxiv.org/abs/2401.06708",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "The PANDA Barrel DIRC",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:panda-barrel-dirc-prototype-2023"
+    ],
+    "value": "https://arxiv.org/abs/2401.06708",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2401.06708",
+    "doi": "10.1016/j.nima.2023.168480",
+    "url": "https://arxiv.org/abs/2401.06708"
+  },
+  "publication_source_id": "src:panda-barrel-dirc-prototype-2023",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:panda-barrel-dirc-prototype-2023"
+  ],
+  "summary": {
+    "plain": "PANDA tested a prototype of one of its particle-identification detectors, which uses flashes of light in glass (fused silica) bars to tell particle types apart, in a beam at CERN. The tests confirmed the design meets its requirements. The full detector is not yet operating.",
+    "technical": "Barrel DIRC system prototype in a mixed hadron beam at the CERN PS; final design validation campaign in August 2018. At 7 GeV/c and 20° polar angle the π/p separation is 5.0 ± 0.2 s.d., corresponding to 5.2 ± 0.2 s.d. π/K separation at 3.5 GeV/c. Series production of the fused silica bars was completed in 2021."
+  },
+  "title": "The PANDA Barrel DIRC",
+  "topic_ids": [
+    "topic:detector-rd",
+    "topic:instrumentation",
+    "topic:hadron-structure"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper reports that the measured separation satisfies the PANDA Barrel DIRC requirement, and the project has moved from design to component fabrication."
+}

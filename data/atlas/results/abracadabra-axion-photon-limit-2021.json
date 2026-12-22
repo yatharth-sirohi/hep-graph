@@ -1,0 +1,100 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2102.06722, abstract",
+    "quote": "we present 95% upper limits on the axion-photon coupling down to the world-leading level",
+    "sources": [
+      "src:axions-abracadabra-prl-2021-broadband"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:abracadabra"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2102.06722, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. Lett. 127, 081801 (2021).",
+    "quote": "Submitted on 12 Feb 2021",
+    "sources": [
+      "src:axions-abracadabra-prl-2021-broadband"
+    ],
+    "value": "2021-02-12",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:abracadabra"
+  ],
+  "experiment_ids": [
+    "experiment:abracadabra"
+  ],
+  "facility_ids": [
+    "facility:mit"
+  ],
+  "hepdata": null,
+  "id": "result:abracadabra-axion-photon-limit-2021",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2102.06722, abstract",
+    "note": "",
+    "quote": "we present 95% upper limits on the axion-photon coupling down to the world-leading level $g_{aγγ}<3.2 \\times10^{-11}$ GeV$^{-1}$",
+    "sources": [
+      "src:axions-abracadabra-prl-2021-broadband"
+    ],
+    "value": "Axion-photon coupling limits reaching g_aγγ < 3.2 × 10⁻¹¹ GeV⁻¹ (95% upper limit), in a search over axion masses 0.41-8.27 neV",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:axions-abracadabra-prl-2021-broadband"
+      ],
+      "value": "https://arxiv.org/abs/2102.06722",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "The search for low-mass axion dark matter with ABRACADABRA-10cm",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:axions-abracadabra-prl-2021-broadband"
+    ],
+    "value": "https://arxiv.org/abs/2102.06722",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2102.06722",
+    "doi": "10.1103/PhysRevLett.127.081801",
+    "url": "https://arxiv.org/abs/2102.06722"
+  },
+  "publication_source_id": "src:axions-abracadabra-prl-2021-broadband",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:axions-abracadabra-prl-2021-broadband"
+  ],
+  "summary": {
+    "plain": "A small ring-shaped magnet at MIT, the ABRACADABRA-10 cm prototype, listened for the faint signal that dark-matter axions, hypothetical very light particles, would produce. None was seen, so the experiment set limits on how strongly such axions can interact with light.",
+    "technical": "Run 3 of ABRACADABRA-10 cm in broadband readout, about 430 hours of data taken 5-29 June 2020. No significant evidence for axions; 95% upper limits on g_aγγ over 0.41-8.27 neV, the strongest being 3.2 × 10⁻¹¹ GeV⁻¹."
+  },
+  "title": "The search for low-mass axion dark matter with ABRACADABRA-10cm",
+  "topic_ids": [
+    "topic:axions-alps",
+    "topic:dark-matter",
+    "topic:direct-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "At the time, the authors described it as one of the most sensitive searches for axions in this mass range and a path to future experiments able to confirm or exclude QCD axion dark matter."
+}

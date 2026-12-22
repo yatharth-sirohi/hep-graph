@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1402.7137, abstract",
+    "quote": "We set an upper limit on the spin-independent WIMP-nucleon cross section of 1.2e-42 cm2 at 8 GeV/c2.",
+    "sources": [
+      "src:supercdms-soudan-low-mass-wimp-search-2014"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:supercdms"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1402.7137, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. Lett. 112, 241302 (2014).",
+    "quote": "Submitted on 28 Feb 2014 (v1)",
+    "sources": [
+      "src:supercdms-soudan-low-mass-wimp-search-2014"
+    ],
+    "value": "2014-02-28",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:supercdms-soudan"
+  ],
+  "experiment_ids": [
+    "experiment:supercdms-soudan"
+  ],
+  "facility_ids": [
+    "facility:soudan-underground-laboratory"
+  ],
+  "hepdata": null,
+  "id": "result:supercdms-soudan-low-mass-wimp-search-2014",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "cross_section",
+    "display": "1.2 × 10⁻⁴² cm²",
+    "locator": "arXiv:1402.7137, abstract",
+    "note": "90% C.L. upper limit (confidence level from the results section) on the spin-independent WIMP-nucleon cross section at a WIMP mass of 8 GeV/c^2.",
+    "quote": "upper limit on the spin-independent WIMP-nucleon cross section of 1.2e-42 cm2 at 8 GeV/c2",
+    "sources": [
+      "src:supercdms-soudan-low-mass-wimp-search-2014"
+    ],
+    "unit": "cm^2",
+    "value": 1.2e-42,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:supercdms-soudan-low-mass-wimp-search-2014"
+      ],
+      "value": "https://arxiv.org/abs/1402.7137",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Search for Low-Mass WIMPs with SuperCDMS",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:supercdms-soudan-low-mass-wimp-search-2014"
+    ],
+    "value": "https://arxiv.org/abs/1402.7137",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1402.7137",
+    "doi": "10.1103/PhysRevLett.112.241302",
+    "url": "https://arxiv.org/abs/1402.7137"
+  },
+  "publication_source_id": "src:supercdms-soudan-low-mass-wimp-search-2014",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:supercdms-soudan-low-mass-wimp-search-2014"
+  ],
+  "summary": {
+    "plain": "SuperCDMS used very cold germanium crystals in the Soudan Underground Laboratory to search for light dark matter particles. Eleven events passed the selection, and the team set an upper limit on how often such particles could collide with atomic nuclei.",
+    "technical": "First WIMP search using SuperCDMS background rejection: 577 kg-day exposure analysed for WIMP masses below 30 GeV/c^2 with a blinded signal region; 11 events observed. Upper limit on the spin-independent WIMP-nucleon cross section of 1.2e-42 cm^2 (90% C.L.) at 8 GeV/c^2."
+  },
+  "title": "Search for Low-Mass WIMPs with SuperCDMS",
+  "topic_ids": [
+    "topic:dark-matter",
+    "topic:direct-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper states the limit is in tension with WIMP interpretations of other experiments' results and probes new parameter space below 6 GeV/c^2."
+}

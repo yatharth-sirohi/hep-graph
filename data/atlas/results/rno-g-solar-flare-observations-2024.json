@@ -1,0 +1,89 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2404.14995, abstract",
+    "quote": "Using RNO-G data recorded during the summers of 2022 and 2023, we find signal excesses during solar flares reported by the solar-observing Callisto network",
+    "sources": [
+      "src:rno-g-solar-flare-observations-2024"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:rno-g"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2404.14995, submission history",
+    "note": "arXiv v1 submission date. Published as Astroparticle Physics 164 (2025) 103024, ISSN 0927-6505.",
+    "quote": "Submitted on 23 Apr 2024 (v1)",
+    "sources": [
+      "src:rno-g-solar-flare-observations-2024"
+    ],
+    "value": "2024-04-23",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:rno-g"
+  ],
+  "experiment_ids": [
+    "experiment:rno-g"
+  ],
+  "facility_ids": [
+    "facility:summit-station-greenland"
+  ],
+  "hepdata": null,
+  "id": "result:rno-g-solar-flare-observations-2024",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:rno-g-solar-flare-observations-2024"
+      ],
+      "value": "https://arxiv.org/abs/2404.14995",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Solar flare observations with the Radio Neutrino Observatory Greenland (RNO-G)",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:rno-g-solar-flare-observations-2024"
+    ],
+    "value": "https://arxiv.org/abs/2404.14995",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2404.14995",
+    "doi": "10.1016/j.astropartphys.2024.103024",
+    "url": "https://arxiv.org/abs/2404.14995"
+  },
+  "publication_source_id": "src:rno-g-solar-flare-observations-2024",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:rno-g-solar-flare-observations-2024"
+  ],
+  "summary": {
+    "plain": "Radio stations built in Greenland's ice to hunt neutrinos also picked up radio bursts from flares on the Sun. Because the Sun's position is known, the bursts were used to check where the detector is pointing to better than one degree.",
+    "technical": "Seven of 35 planned stations were operating. Signal excesses in summer 2022 and 2023 data coincide with solar flares seen by the Callisto network and about two thirds of the brightest SWAVES excesses. The flare sample calibrates absolute pointing on the radio arrival direction to sub-degree resolution."
+  },
+  "title": "Solar flare observations with the Radio Neutrino Observatory Greenland (RNO-G)",
+  "topic_ids": [
+    "topic:high-energy-astrophysical-neutrinos",
+    "topic:detector-rd"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper establishes the Sun as a regularly observed calibration source for the accurate pointing that neutrino astronomy needs."
+}

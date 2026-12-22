@@ -59,6 +59,22 @@
       "start": "2026-09-16",
       "status": "construction",
       "verified_at": "2026-10-25"
+    },
+    {
+      "confidence": "verified",
+      "end": "2026-11",
+      "kind": "run",
+      "label": "October-November 2026 beam time (eight weeks, partial detector)",
+      "locator": "PSI Mu3e news item \"Beam Time 2026\" (22.11.2026); https://www.psi.ch/en/mu3e/news/mu3e-craned-out (24.11.2026)",
+      "note": "Run annotation (kind run), recorded as commissioning like the June 2025 beam time. Per the news item the setup was the complete vertex pixel and scintillating fibre detectors, one layer of the outer pixel detector (operated for the first time) and one scintillating tile station, and several TB of data were recorded. The experiment was craned out of the area afterwards (24.11.2026). This replaces the earlier planned entry for a two-month beam time.",
+      "quote": "Mu3e took eight weeks of muon beam time in October and November",
+      "sources": [
+        "src:currency-mu3e-psi-news-beamtime-2026",
+        "src:currency-mu3e-psi-news-craned-out"
+      ],
+      "start": "2026-10",
+      "status": "commissioning",
+      "verified_at": "2026-12-22"
     }
   ],
   "links": {
@@ -88,14 +104,17 @@
     "src:muons-inspire-experiment-mu3e",
     "src:muons-psi-mu3e-site",
     "src:currency-mu3e-arxiv-1812-06540",
-    "src:currency-mu3e-pisa-2026-abstract"
+    "src:currency-mu3e-pisa-2026-abstract",
+    "src:currency-mu3e-psi-news-beamtime-2026",
+    "src:currency-mu3e-psi-news-craned-out",
+    "src:currency-mu3e-arxiv-2501-14667"
   ],
   "specs": {},
   "status": "construction",
   "subsystems": [],
   "summary": {
     "plain": "A very thin, high-speed silicon camera built from custom pixel chips, combined with fast timing detectors, being assembled at the Paul Scherrer Institute to catch three particles flying apart from a single muon.",
-    "technical": "Multi-layer HV-MAPS silicon pixel tracker (vertex + outer tracking layers; third layer installed 2026-09) combined with scintillating-fibre and scintillating-tile timing systems, on the PSI HiMB/piE5 beamline. Under construction; no data yet."
+    "technical": "Multi-layer HV-MAPS silicon pixel tracker (vertex + outer tracking layers; third layer installed 2026-09) combined with scintillating-fibre and scintillating-tile timing systems, on the compact muon beam line in PSI's piE5 area (the higher-intensity HiMB beamline is for Phase II). Still being completed: in October-November 2026 a partial detector (vertex pixels, fibres, one outer pixel layer, one tile station) took eight weeks of muon beam and recorded data."
   },
   "technology": {
     "confidence": "verified",

@@ -1,0 +1,99 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2312.13342, abstract",
+    "quote": "We use these data to set world-leading constraints on sub-GeV dark matter interacting with electrons and nuclei.",
+    "sources": [
+      "src:currency2-sensei-snolab-first-results-arxiv-2312-13342"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:sensei"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2312.13342, submission history",
+    "note": "arXiv v1 submission date. Report numbers YITP-SB-2023-30, FERMILAB-PUB-23-0824-CSAID-PPD; published in Phys. Rev. Lett. 134, 011804 (2025).",
+    "quote": "Submitted on 20 Dec 2023 (v1)",
+    "sources": [
+      "src:currency2-sensei-snolab-first-results-arxiv-2312-13342"
+    ],
+    "value": "2023-12-20",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:sensei"
+  ],
+  "experiment_ids": [
+    "experiment:sensei"
+  ],
+  "facility_ids": [
+    "facility:snolab"
+  ],
+  "hepdata": null,
+  "id": "result:sensei-snolab-first-results-2023",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2312.13342, abstract",
+    "note": "",
+    "quote": "Given a total exposure after masking of 100.72 gram-days from well-performing sensors, we observe 55 two-electron events, 4 three-electron events",
+    "sources": [
+      "src:currency2-sensei-snolab-first-results-arxiv-2312-13342"
+    ],
+    "value": "Constraints on sub-GeV dark matter interacting with electrons and nuclei, described by the paper as world-leading at the time, from 100.72 gram-days of exposure after masking.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:currency2-sensei-snolab-first-results-arxiv-2312-13342"
+      ],
+      "value": "https://arxiv.org/abs/2312.13342",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "SENSEI: First Direct-Detection Results on sub-GeV Dark Matter from SENSEI at SNOLAB",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:currency2-sensei-snolab-first-results-arxiv-2312-13342"
+    ],
+    "value": "https://arxiv.org/abs/2312.13342",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2312.13342",
+    "doi": "10.1103/PhysRevLett.134.011804",
+    "url": "https://arxiv.org/abs/2312.13342"
+  },
+  "publication_source_id": "src:currency2-sensei-snolab-first-results-arxiv-2312-13342",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:currency2-sensei-snolab-first-results-arxiv-2312-13342"
+  ],
+  "summary": {
+    "plain": "SENSEI used special silicon camera chips that can count single electrons, deep underground in Canada, to look for dark matter lighter than a proton. It reported no detection, and set what it called world-leading limits at the time on how such particles interact.",
+    "technical": "First SENSEI SNOLAB science run with six Skipper-CCDs; about 46% of the data hidden for bias mitigation. After masking, exposure of 100.72 gram-days from well-performing sensors: 55 two-electron events (consistent with one-electron pileup), 4 three-electron events, none with 4 to 10 electrons. Constraints on sub-GeV dark matter scattering on electrons and nuclei."
+  },
+  "title": "SENSEI: First Direct-Detection Results on sub-GeV Dark Matter from SENSEI at SNOLAB",
+  "topic_ids": [
+    "topic:dark-matter",
+    "topic:direct-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper described its constraints on sub-GeV dark matter interacting with electrons and nuclei as world-leading at the time."
+}

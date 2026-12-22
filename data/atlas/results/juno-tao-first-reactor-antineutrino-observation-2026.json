@@ -1,0 +1,98 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2610.23331, abstract",
+    "quote": "a significant excess of IBD candidates is observed in the reactor-on sample relative to the reactor-off sample",
+    "sources": [
+      "src:juno-tao-first-reactor-antineutrino-observation-2026"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:juno"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "D"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2610.23331, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 16 Oct 2026",
+    "sources": [
+      "src:juno-tao-first-reactor-antineutrino-observation-2026"
+    ],
+    "value": "2026-10-16",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:juno-tao-detector"
+  ],
+  "experiment_ids": [
+    "experiment:juno-tao"
+  ],
+  "facility_ids": [
+    "facility:taishan-npp"
+  ],
+  "hepdata": null,
+  "id": "result:juno-tao-first-reactor-antineutrino-observation-2026",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2610.23331, abstract",
+    "note": "",
+    "quote": "with candidate rates of 2900$\\pm$10 events/day and 419$\\pm$4 events/day, respectively",
+    "sources": [
+      "src:juno-tao-first-reactor-antineutrino-observation-2026"
+    ],
+    "value": "Inverse beta decay candidate rates of 2900 ± 10 per day with the reactor on and 419 ± 4 per day with it off",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:juno-tao-first-reactor-antineutrino-observation-2026"
+      ],
+      "value": "https://arxiv.org/abs/2610.23331",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Reactor Antineutrino Detection with JUNO-TAO: Commissioning Performance and First Results",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:juno-tao-first-reactor-antineutrino-observation-2026"
+    ],
+    "value": "https://arxiv.org/abs/2610.23331",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2610.23331",
+    "url": "https://arxiv.org/abs/2610.23331"
+  },
+  "publication_source_id": "src:juno-tao-first-reactor-antineutrino-observation-2026",
+  "published": null,
+  "result_type": "observation",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:juno-tao-first-reactor-antineutrino-observation-2026"
+  ],
+  "summary": {
+    "plain": "TAO, a small detector 43 metres from a reactor in China that supports the larger JUNO experiment, started taking data in February 2026. It saw far more antineutrino-like events with the reactor on than off, and reports its detector performing well.",
+    "technical": "2.8 t spherical liquid-scintillator detector at -50 degrees C read out by 4024 SiPM tiles, 43.2 m from a Taishan core. 31.3 d reactor-on and 29.4 d reactor-off: inverse beta decay candidate rates 2900 ± 10 and 419 ± 4 per day. Light yield about 4000 photoelectrons/MeV; resolution about 2.8% for 68Ge at the centre."
+  },
+  "title": "Reactor Antineutrino Detection with JUNO-TAO: Commissioning Performance and First Results",
+  "topic_ids": [
+    "topic:reactor-neutrinos",
+    "topic:instrumentation"
+  ],
+  "type": "result",
+  "why_it_matters": "TAO is designed to measure the reactor antineutrino spectrum precisely; this first paper shows the detector operating with high performance."
+}

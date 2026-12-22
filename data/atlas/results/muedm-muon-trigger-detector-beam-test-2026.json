@@ -1,0 +1,98 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2603.27483, abstract",
+    "quote": "We present the upgraded design, construction, and beam test results for the Muon Trigger Detector (MTD) developed for the muon Electric Dipole Moment (muEDM) experiment",
+    "sources": [
+      "src:muedm-muon-trigger-detector-beam-test-2026"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:muedm"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2603.27483, submission history",
+    "note": "arXiv v1 submission date. Published as Eur. Phys. J. C 86 (2026) 7, 911.",
+    "quote": "Submitted on 29 Mar 2026",
+    "sources": [
+      "src:muedm-muon-trigger-detector-beam-test-2026"
+    ],
+    "value": "2026-03-29",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:muedm"
+  ],
+  "experiment_ids": [
+    "experiment:muedm"
+  ],
+  "facility_ids": [
+    "facility:psi"
+  ],
+  "hepdata": null,
+  "id": "result:muedm-muon-trigger-detector-beam-test-2026",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2603.27483, abstract",
+    "note": "",
+    "quote": "A Geant4 simulation incorporating detailed optical photon transport and SiPM response modeling was developed and reproduces the measured event topologies with ${\\sim}97\\%$ agreement.",
+    "sources": [
+      "src:muedm-muon-trigger-detector-beam-test-2026"
+    ],
+    "value": "A prototype muon trigger detector was built and tested with a muon beam at PSI; simulation reproduces the measured event types to about 97%.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:muedm-muon-trigger-detector-beam-test-2026"
+      ],
+      "value": "https://arxiv.org/abs/2603.27483",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Construction and characterization of a muon trigger detector for the PSI muEDM experiment",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:muedm-muon-trigger-detector-beam-test-2026"
+    ],
+    "value": "https://arxiv.org/abs/2603.27483",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2603.27483",
+    "doi": "10.1140/epjc/s10052-026-16145-6",
+    "url": "https://arxiv.org/abs/2603.27483"
+  },
+  "publication_source_id": "src:muedm-muon-trigger-detector-beam-test-2026",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:muedm-muon-trigger-detector-beam-test-2026"
+  ],
+  "summary": {
+    "plain": "The muEDM team built and beam-tested a fast detector that picks out which incoming muons can be trapped, so that a magnetic pulse can be fired in time to store them.",
+    "technical": "Prototype Muon Trigger Detector: 0.1 mm gate scintillator (4 SiPMs) and 5 mm active-aperture scintillator (6 SiPMs) in anti-coincidence; tested with 22.5 MeV/c muons at the PSI piE1 beamline under scaled-down conditions in 2024. Geant4 optical simulation matches the measured event topologies at about 97%."
+  },
+  "title": "Construction and characterization of a muon trigger detector for the PSI muEDM experiment",
+  "topic_ids": [
+    "topic:muon-precision-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "Triggering on storable muons is essential for muEDM, which has to fire a pulsed magnetic kicker to hold them in its solenoid."
+}

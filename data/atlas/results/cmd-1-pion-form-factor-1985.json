@@ -1,0 +1,91 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "Nucl. Phys. B 256, 365 (1985), title",
+    "quote": "Electromagnetic pion form factor in the timelike region",
+    "sources": [
+      "src:cmd-1-pion-form-factor-1985"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:cmd"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "D"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.1016/0550-3213(85)90399-2, publication date",
+    "note": "Publication date.",
+    "sources": [
+      "src:cmd-1-pion-form-factor-1985"
+    ],
+    "value": "1985-01",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:cmd-1"
+  ],
+  "experiment_ids": [
+    "experiment:cmd-1"
+  ],
+  "facility_ids": [
+    "facility:binp-novosibirsk"
+  ],
+  "hepdata": null,
+  "id": "result:cmd-1-pion-form-factor-1985",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:cmd-1-pion-form-factor-1985"
+      ],
+      "value": "https://doi.org/10.1016/0550-3213(85)90399-2",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Electromagnetic pion form factor in the timelike region",
+  "notes": [
+    "Joint CMD and OLYA publication: arXiv:hep-ex/9904027 cites it as the data of 'the OLYA and CMD groups' and uses it for the hadronic muon g-2 calculation.",
+    "Only the title and bibliographic record of the paper were consulted; no numerical values are quoted."
+  ],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:cmd-1-pion-form-factor-1985"
+    ],
+    "value": "https://doi.org/10.1016/0550-3213(85)90399-2",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "doi": "10.1016/0550-3213(85)90399-2",
+    "url": "https://doi.org/10.1016/0550-3213(85)90399-2"
+  },
+  "publication_source_id": "src:cmd-1-pion-form-factor-1985",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:cmd-1-pion-form-factor-1985"
+  ],
+  "summary": {
+    "plain": "Using two detectors at a Novosibirsk electron-positron collider, including CMD, physicists measured how often collisions make a pair of charged pions, which reveals the pion's internal electromagnetic structure.",
+    "technical": "Timelike pion electromagnetic form factor from e+e− → π+π− with the CMD and OLYA detectors at VEPP-2M (Barkov et al., Nucl. Phys. B 256, 365)."
+  },
+  "title": "Electromagnetic pion form factor in the timelike region",
+  "topic_ids": [
+    "topic:collider-physics",
+    "topic:qcd",
+    "topic:hadron-structure"
+  ],
+  "type": "result",
+  "why_it_matters": "Later work used these CMD and OLYA data when calculating the hadronic contribution to the muon's magnetic anomaly."
+}

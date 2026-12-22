@@ -1,0 +1,87 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "Phys. Rev. Lett. 89, 213401, abstract",
+    "quote": "antiproton storage, a detection method that provides the first experimental information about antihydrogen atomic states.",
+    "sources": [
+      "src:atrap-cold-antihydrogen-states-2002-quote"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:atrap"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.1103/PhysRevLett.89.213401, publication date",
+    "note": "Publication date.",
+    "sources": [
+      "src:atrap-cold-antihydrogen-states-2002"
+    ],
+    "value": "2002-10-31",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:atrap"
+  ],
+  "experiment_ids": [
+    "experiment:atrap"
+  ],
+  "facility_ids": [
+    "facility:cern"
+  ],
+  "hepdata": null,
+  "id": "result:atrap-cold-antihydrogen-states-2002",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:atrap-cold-antihydrogen-states-2002"
+      ],
+      "value": "https://doi.org/10.1103/PhysRevLett.89.213401",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Background-Free Observation of Cold Antihydrogen with Field-Ionization Analysis of Its States",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:atrap-cold-antihydrogen-states-2002"
+    ],
+    "value": "https://doi.org/10.1103/PhysRevLett.89.213401",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "doi": "10.1103/PhysRevLett.89.213401",
+    "url": "https://doi.org/10.1103/PhysRevLett.89.213401"
+  },
+  "publication_source_id": "src:atrap-cold-antihydrogen-states-2002",
+  "published": null,
+  "result_type": "observation",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:atrap-cold-antihydrogen-states-2002",
+    "src:atrap-cold-antihydrogen-states-2002-quote"
+  ],
+  "summary": {
+    "plain": "ATRAP made cold atoms of antihydrogen at CERN and detected them by pulling them apart with an electric field, then catching the freed antiprotons. This gave a signal without false events and the first information about the internal states of antimatter atoms.",
+    "technical": "Positron cooling of antiprotons in a nested Penning trap; antihydrogen is field ionized and the antiproton stored, so every recorded event comes from antihydrogen. The high rate and high Rydberg states suggest formation by three-body recombination."
+  },
+  "title": "Background-Free Observation of Cold Antihydrogen with Field-Ionization Analysis of Its States",
+  "topic_ids": [
+    "topic:antimatter"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper reports the first experimental information about the atomic states of antihydrogen."
+}

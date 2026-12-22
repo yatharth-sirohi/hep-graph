@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "Phys. Rev. Lett. 45, 1150 (1980), abstract",
+    "quote": "An eta/sub c/ candidate state has been observed with a mass M=2978 +- 9 MeV",
+    "sources": [
+      "src:crystal-ball-eta-c-candidate-1980-quote"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:crystal-ball"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "D"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.1103/PhysRevLett.45.1150, publication date",
+    "note": "Publication date.",
+    "sources": [
+      "src:crystal-ball-eta-c-candidate-1980"
+    ],
+    "value": "1980-10-06",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:crystal-ball"
+  ],
+  "experiment_ids": [
+    "experiment:crystal-ball"
+  ],
+  "facility_ids": [
+    "facility:slac"
+  ],
+  "hepdata": null,
+  "id": "result:crystal-ball-eta-c-candidate-1980",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "mass_energy",
+    "display": "2978 ± 9 MeV",
+    "locator": "abstract",
+    "note": "mass of the eta_c candidate",
+    "quote": "observed with a mass M=2978 +- 9 MeV",
+    "sources": [
+      "src:crystal-ball-eta-c-candidate-1980-quote"
+    ],
+    "unit": "MeV/c^2",
+    "value": 2978,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:crystal-ball-eta-c-candidate-1980"
+      ],
+      "value": "https://doi.org/10.1103/PhysRevLett.45.1150",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Observation of an ηc Candidate State with Mass 2978 ± 9 MeV",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:crystal-ball-eta-c-candidate-1980"
+    ],
+    "value": "https://doi.org/10.1103/PhysRevLett.45.1150",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "doi": "10.1103/PhysRevLett.45.1150",
+    "url": "https://doi.org/10.1103/PhysRevLett.45.1150"
+  },
+  "publication_source_id": "src:crystal-ball-eta-c-candidate-1980",
+  "published": null,
+  "result_type": "observation",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:crystal-ball-eta-c-candidate-1980",
+    "src:crystal-ball-eta-c-candidate-1980-quote"
+  ],
+  "summary": {
+    "plain": "The Crystal Ball detector caught single gamma rays emitted when heavier charm-quark pairs decay, revealing a state near 2978 million electronvolts. It was a candidate for the eta-c, a particle made of a charm quark and its antiquark.",
+    "technical": "Candidate η_c observed at M = 2978 ± 9 MeV, Γ < 20 MeV (90% CL), via radiative transitions from ψ' and J/ψ in inclusive photon spectra at SPEAR; B(ψ' → γη_c) = (0.43 ± 0.08 ± 0.18)%."
+  },
+  "title": "Observation of an ηc Candidate State with Mass 2978 ± 9 MeV",
+  "topic_ids": [
+    "topic:collider-physics",
+    "topic:charm-physics",
+    "topic:qcd"
+  ],
+  "type": "result",
+  "why_it_matters": "It reported a candidate for the η_c, a charmonium state, seen through radiative transitions from both the J/ψ and the ψ'."
+}

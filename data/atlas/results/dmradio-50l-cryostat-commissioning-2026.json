@@ -1,0 +1,101 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2607.05771, abstract",
+    "quote": "We present the conceptual design, technical implementation, and measured performance of the hybrid cryogenic system",
+    "sources": [
+      "src:axions-dmradio-cryo-2026"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:dmradio"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2607.05771, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 7 Jul 2026",
+    "sources": [
+      "src:axions-dmradio-cryo-2026"
+    ],
+    "value": "2026-07-07",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:dmradio"
+  ],
+  "experiment_ids": [
+    "experiment:dmradio"
+  ],
+  "facility_ids": [],
+  "hepdata": null,
+  "id": "result:dmradio-50l-cryostat-commissioning-2026",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "temperature",
+    "display": "36 mK",
+    "locator": "arXiv:2607.05771, Section 4.2",
+    "note": "Base payload plate temperature reached in commissioning.",
+    "quote": "The still and base payload plates stabilized at 696 mK and 36 mK, respectively.",
+    "sources": [
+      "src:axions-dmradio-cryo-2026"
+    ],
+    "unit": "mK",
+    "value": 36,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:axions-dmradio-cryo-2026"
+      ],
+      "value": "https://arxiv.org/abs/2607.05771",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "The Cryogenic System of DMRadio-50L",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:axions-dmradio-cryo-2026"
+    ],
+    "value": "https://arxiv.org/abs/2607.05771",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2607.05771",
+    "url": "https://arxiv.org/abs/2607.05771"
+  },
+  "publication_source_id": "src:axions-dmradio-cryo-2026",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:axions-dmradio-cryo-2026"
+  ],
+  "summary": {
+    "plain": "DMRadio-50L, an experiment designed to search for dark-matter axions, built and tested its special refrigerator. The plate that will hold the sensitive detector parts stayed below 50 thousandths of a degree above absolute zero, as required. Full detector assembly and physics data-taking are still to come.",
+    "technical": "Hybrid cryostat combining a horizontal dilution refrigerator with a vertical payload cryostat for a detector assembly of up to 200 kg. In commissioning the mixing-chamber plate reached 21 mK and the base payload plate 36 mK, meeting the below-50 mK requirement; full detector integration and extended physics data-taking remain."
+  },
+  "title": "The Cryogenic System of DMRadio-50L",
+  "topic_ids": [
+    "topic:axions-alps",
+    "topic:dark-matter",
+    "topic:direct-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "Low temperature reduces thermal and amplifier noise, which the paper calls essential for the highest sensitivity to axion signals."
+}

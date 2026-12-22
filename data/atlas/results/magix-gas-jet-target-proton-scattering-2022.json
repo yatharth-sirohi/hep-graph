@@ -1,0 +1,89 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2208.13689, abstract",
+    "quote": "The data we collected demonstrated the feasibility of the gas jet target",
+    "sources": [
+      "src:magix-gas-jet-target-proton-scattering-2022"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:magix"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2208.13689, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 29 Aug 2022",
+    "sources": [
+      "src:magix-gas-jet-target-proton-scattering-2022"
+    ],
+    "value": "2022-08-29",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:magix"
+  ],
+  "experiment_ids": [
+    "experiment:magix"
+  ],
+  "facility_ids": [
+    "facility:mainz-mami"
+  ],
+  "hepdata": null,
+  "id": "result:magix-gas-jet-target-proton-scattering-2022",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:magix-gas-jet-target-proton-scattering-2022"
+      ],
+      "value": "https://arxiv.org/abs/2208.13689",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Low-$Q^2$ elastic electron-proton scattering using a gas jet target",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:magix-gas-jet-target-proton-scattering-2022"
+    ],
+    "value": "https://arxiv.org/abs/2208.13689",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2208.13689",
+    "doi": "10.1103/PhysRevC.106.044610",
+    "url": "https://arxiv.org/abs/2208.13689"
+  },
+  "publication_source_id": "src:magix-gas-jet-target-proton-scattering-2022",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:magix-gas-jet-target-proton-scattering-2022"
+  ],
+  "summary": {
+    "plain": "A newly developed thin hydrogen gas jet, a target meant for experiments such as MAGIX, was tried out with an electron beam at an existing Mainz facility. Electrons scattering off protons gave results agreeing with earlier measurements, showing that such a target works.",
+    "technical": "Elastic electron-proton scattering with a cryogenic supersonic gas jet target in the A1 three-spectrometer facility at MAMI (A1 and MAGIX Collaborations). The proton electric form factor was measured for 0.01 <= Q^2 <= 0.045 (GeV/c)^2 and found consistent with existing measurements. The data were not taken with the MAGIX spectrometers at MESA."
+  },
+  "title": "Low-$Q^2$ elastic electron-proton scattering using a gas jet target",
+  "topic_ids": [
+    "topic:hadron-structure",
+    "topic:detector-rd"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper presents this as showing the potential of future scattering experiments with high-resolution spectrometers and this target, such as MAGIX at MESA."
+}

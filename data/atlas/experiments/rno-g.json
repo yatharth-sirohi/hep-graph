@@ -81,13 +81,15 @@
     {
       "confidence": "approximate",
       "end": null,
-      "label": "construction resumed (2025 drilling; eight stations commissioned; 35 planned)",
-      "note": "Checked 2026-10-25: the Summit Station project page for the 2026 season (undated NSF-funded project page) says the array has eight existing stations (Sites 11, 12, 13, 14, 21, 22, 23, 24), that boreholes were drilled in 2025 at Sites 15, 25, 34 and 35 and in 2026 at Site 45, and that between July and August 2026 five new stations would be brought online (a plan); two ARENA 2026 abstracts (June 2026) say eight stations are operating/commissioned (\"As of March 2026\"). No source reporting the outcome of the 2026 field season was found, so the station count stays eight confirmed (35 planned) and the 2026 installation is recorded as planned only.",
+      "label": "construction resumed (2025 drilling; 12 stations working after 2026; 35 planned)",
+      "note": "Drilling had resumed by 2025. Before the 2026 season the array had eight stations (Sites 11, 12, 13, 14, 21, 22, 23, 24; Summit Station project page and ARENA 2026 abstracts). The plan for 2026 was to bring five new stations online between July and August; the collaboration's report of 29 August 2026 (GNN Monthly) says four were added, making 12 working stations, and that holes for three more stations were prepared, to be filled with antennas in 2027 (a plan).",
       "quote": "antennas in boreholes drilled in 2025 (Sites 15, 25, 34, and 35) and 2026 (Site 45)",
       "sources": [
         "src:currency2-rno-g-summit-station-2026-field-plan",
         "src:currency2-rno-g-kit-2026-status-abstract",
-        "src:currency2-rno-g-kit-2026-sva-abstract"
+        "src:currency2-rno-g-kit-2026-sva-abstract",
+        "src:plans-nutel-gnn-monthly-august-2026",
+        "src:plans-nutel-rno-g-system-design-arxiv-2610-39740"
       ],
       "start": {
         "approx": true,
@@ -95,14 +97,14 @@
         "display": "first new boreholes drilled in 2025"
       },
       "status": "construction",
-      "verified_at": "2026-10-25"
+      "verified_at": "2026-12-22"
     },
     {
       "confidence": "approximate",
-      "end": null,
+      "end": "2026-08",
       "kind": "run",
       "label": "eight stations commissioned",
-      "note": "Reported in the ARENA 2026 abstracts: \"As of March 2026, eight of these stations have already been commissioned\"; \"RNO-G currently consists of eight autonomous stations\" (status abstract); \"first data of the 2026 season\" is reported in the first abstract. The experiment-level status stays construction (8 of 35 stations built).",
+      "note": "Reported in the ARENA 2026 abstracts: \"As of March 2026, eight of these stations have already been commissioned\"; \"RNO-G currently consists of eight autonomous stations\" (status abstract); \"first data of the 2026 season\" is reported in the first abstract. The experiment-level status stays construction (8 of 35 stations built). Ends with the 2026 installation season, after which 12 stations are reported working.",
       "quote": "As of March 2026, eight of these stations have already been commissioned with more to follow each year.",
       "sources": [
         "src:currency2-rno-g-kit-2026-sva-abstract",
@@ -110,27 +112,39 @@
       ],
       "start": "2026-03",
       "status": "active",
-      "verified_at": "2026-10-25"
+      "verified_at": "2026-12-22"
     },
     {
-      "confidence": "approximate",
-      "end": {
-        "date": "2026-08",
-        "planned": true
-      },
+      "confidence": "verified",
+      "end": "2026-08-20",
       "kind": "phase",
-      "label": "2026 season: five new stations to be brought online (planned)",
-      "note": "A plan from the Summit Station project page: \"Between July and August, the science team will bring five new RNO-G stations online\" (Sites 15, 25, 34, 35, 45); drill teams to drill five more sites (16, 26, 36, 45, 46) between June and August. Whether this happened is not reported by any fetched source (2026-10-25), so it is not counted in the station total.",
-      "quote": "Between July and August, the science team will bring five new RNO-G stations online",
+      "label": "2026 installation season: four stations added",
+      "locator": "GNN Monthly, August 2026, RNO-G report (A. Nelles)",
+      "note": "The season began on 14 June. The plan had been five new stations in July and August; four were added.",
+      "quote": "4 additional stations have been added this year, bringing the total count up to 12 working stations.",
       "sources": [
-        "src:currency2-rno-g-summit-station-2026-field-plan"
+        "src:plans-nutel-gnn-monthly-august-2026",
+        "src:plans-nutel-rno-g-system-design-arxiv-2610-39740"
       ],
-      "start": {
-        "date": "2026-07",
-        "planned": true
-      },
-      "status": "planned",
-      "verified_at": "2026-10-25"
+      "start": "2026-06-14",
+      "status": "construction",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "kind": "run",
+      "label": "12 stations working (of 35 planned)",
+      "locator": "arXiv:2610.39740, introduction",
+      "note": "The GNN Monthly of 29 August 2026 reports 12 working stations; the TWEPP 2026 paper says 12 have been constructed.",
+      "quote": "So far, 12 of these stations have been constructed.",
+      "sources": [
+        "src:plans-nutel-rno-g-system-design-arxiv-2610-39740",
+        "src:plans-nutel-gnn-monthly-august-2026"
+      ],
+      "start": "2026-08",
+      "status": "active",
+      "verified_at": "2026-12-22"
     }
   ],
   "key_specs": [
@@ -227,12 +241,14 @@
     "src:astro-neutrino-rno-g-first-seven-stations-2024",
     "src:astro-neutrino-rno-g-geo-summit-rno-g-project-page",
     "src:astro-neutrino-rno-g-wipac-project-page",
-    "src:astro-neutrino-rno-g-inspire-experiment-record"
+    "src:astro-neutrino-rno-g-inspire-experiment-record",
+    "src:plans-nutel-gnn-monthly-august-2026",
+    "src:plans-nutel-rno-g-system-design-arxiv-2610-39740"
   ],
   "status": "construction",
   "summary": {
     "plain": "A radio-antenna neutrino detector being built into the ice at the very top of Greenland's ice sheet, one station at a time, to catch the radio flash from the highest-energy neutrinos from space.",
-    "technical": "In-ice radio neutrino detector under phased construction at Summit Station, Greenland (72°35'46\"N 38°25'19\"W, atop >3 km of ice); design target 35 stations on a 1.25 km grid, each with three boreholes (~100 m deep) holding 15 receiving antennas in total plus 9 near-surface antennas. 7 stations deployed over the 2021-2022 field seasons; deployment paused in 2023 to evaluate instrument performance before continuing."
+    "technical": "In-ice radio neutrino detector under phased construction at Summit Station, Greenland (72°35'46\"N 38°25'19\"W, atop >3 km of ice); design target 35 stations on a 1.25 km grid, each with three boreholes (~100 m deep) holding 15 receiving antennas in total plus 9 near-surface antennas. 7 stations deployed over the 2021-2022 field seasons; deployment paused in 2023 to evaluate instrument performance, then resumed, with 12 stations working after the 2026 season."
   },
   "topic_ids": [
     "topic:high-energy-astrophysical-neutrinos",

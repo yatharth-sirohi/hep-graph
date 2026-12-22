@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2504.02240, title",
+    "quote": "Measurement of charged hadron multiplicity in Au+Au collisions",
+    "sources": [
+      "src:sphenix-charged-multiplicity-2025"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:sphenix"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2504.02240, submission history",
+    "note": "arXiv v1 submission date. Published as JHEP 08 (2025) 075.",
+    "quote": "Submitted on 3 Apr 2025 (v1)",
+    "sources": [
+      "src:sphenix-charged-multiplicity-2025"
+    ],
+    "value": "2025-04-03",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:sphenix"
+  ],
+  "experiment_ids": [
+    "experiment:sphenix"
+  ],
+  "facility_ids": [
+    "facility:brookhaven-national-laboratory"
+  ],
+  "hepdata": null,
+  "id": "result:sphenix-charged-multiplicity-2025",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "count",
+    "display": "723.4 ± 45.3",
+    "locator": "arXiv:2504.02240, results section",
+    "note": "dN_ch/dη at |η|<0.3 for the 0-3% most central Au+Au collisions at 200 GeV per nucleon pair; combined statistical and systematic uncertainty.",
+    "quote": "723.4 ± 45.3",
+    "sources": [
+      "src:sphenix-charged-multiplicity-2025"
+    ],
+    "unit": "",
+    "value": 723.4,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:sphenix-charged-multiplicity-2025"
+      ],
+      "value": "https://arxiv.org/abs/2504.02240",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Measurement of charged hadron multiplicity in Au+Au collisions at $\\sqrt{\\text{s}_{\\text{NN}}} = 200$ GeV with the sPHENIX detector",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:sphenix-charged-multiplicity-2025"
+    ],
+    "value": "https://arxiv.org/abs/2504.02240",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2504.02240",
+    "doi": "10.1007/JHEP08(2025)075",
+    "url": "https://arxiv.org/abs/2504.02240"
+  },
+  "publication_source_id": "src:sphenix-charged-multiplicity-2025",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:sphenix-charged-multiplicity-2025"
+  ],
+  "summary": {
+    "plain": "sPHENIX counted the charged particles sprayed out when two gold nuclei collide at Brookhaven's RHIC collider. The most head-on collisions give about 723 per unit of pseudorapidity, a measure of angle, at the centre. This agrees with earlier RHIC experiments.",
+    "technical": "Au+Au at √s_NN = 200 GeV, zero-field data of October 2024. Charged hadrons counted from cluster pairs in the two layers of the Intermediate Silicon Tracker, |η|<1.1, centralities 0-3% to 45-50%. For 0-3% central events dN_ch/dη (|η|<0.3) = 723.4 ± 45.3, consistent with previous RHIC measurements."
+  },
+  "title": "Measurement of charged hadron multiplicity in Au+Au collisions at $\\sqrt{\\text{s}_{\\text{NN}}} = 200$ GeV with the sPHENIX detector",
+  "topic_ids": [
+    "topic:nuclear-and-heavy-ion",
+    "topic:heavy-ion-physics-qgp"
+  ],
+  "type": "result",
+  "why_it_matters": "The collaboration states that the result's agreement with earlier measurements at the same collider supports the broader sPHENIX physics program."
+}

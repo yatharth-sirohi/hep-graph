@@ -1,0 +1,98 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "Phys. Lett. B 449, 401, title (Crossref record)",
+    "quote": "Strangeness enhancement at mid-rapidity in Pb–Pb collisions at 158 A GeV/c",
+    "sources": [
+      "src:wa97-strangeness-enhancement-1999"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:wa97"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.1016/S0370-2693(99)00140-9, publication date",
+    "note": "Publication date.",
+    "sources": [
+      "src:wa97-strangeness-enhancement-1999"
+    ],
+    "value": "1999-03",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:wa97"
+  ],
+  "experiment_ids": [
+    "experiment:wa97"
+  ],
+  "facility_ids": [
+    "facility:cern"
+  ],
+  "hepdata": null,
+  "id": "result:wa97-strangeness-enhancement-1999",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:nucl-th/0002042, CERN assessment of the lead-beam programme",
+    "note": "Figure as quoted by the CERN assessment and attributed there to WA97, not read from the 1999 letter itself.",
+    "quote": "up to a factor 15 for the Omega",
+    "sources": [
+      "src:wa97-strangeness-enhancement-1999-quote"
+    ],
+    "value": "Multi-strange particle production enhanced by up to a factor 15 for the Omega hyperon",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:wa97-strangeness-enhancement-1999"
+      ],
+      "value": "https://doi.org/10.1016/S0370-2693(99)00140-9",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Strangeness enhancement at mid-rapidity in Pb–Pb collisions at 158 A GeV/c",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:wa97-strangeness-enhancement-1999"
+    ],
+    "value": "https://doi.org/10.1016/S0370-2693(99)00140-9",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "doi": "10.1016/S0370-2693(99)00140-9",
+    "url": "https://doi.org/10.1016/S0370-2693(99)00140-9"
+  },
+  "publication_source_id": "src:wa97-strangeness-enhancement-1999",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:wa97-strangeness-enhancement-1999",
+    "src:wa97-strangeness-enhancement-1999-quote"
+  ],
+  "summary": {
+    "plain": "WA97 smashed lead nuclei together at CERN and studied particles containing strange quarks. Compared with collisions started by single protons, particles with several strange quarks were produced much more often, an effect predicted as a sign of quark-gluon plasma.",
+    "technical": "Pb-Pb collisions at 158 A GeV/c, strange-particle production at mid-rapidity (WA97, Phys. Lett. B 449, 401). The CERN assessment of the lead programme (nucl-th/0002042) reports that, relative to proton-induced collisions, hadrons with more than one strange quark are enhanced much more strongly than the overall factor of 2 for strange hadrons (NA49), up to a factor 15 for the Ω hyperon and its antiparticle (WA97)."
+  },
+  "title": "Strangeness enhancement at mid-rapidity in Pb–Pb collisions at 158 A GeV/c",
+  "topic_ids": [
+    "topic:nuclear-and-heavy-ion",
+    "topic:heavy-ion-physics-qgp"
+  ],
+  "type": "result",
+  "why_it_matters": "The CERN assessment notes that enhancement growing with strangeness content contradicts hadronic rescattering models; it was part of CERN's evidence for a new state of matter."
+}

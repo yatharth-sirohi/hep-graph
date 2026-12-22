@@ -1,0 +1,90 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1711.06223, abstract",
+    "quote": "We report the detection, using the HighAltitude Water Cherenkov Observatory (HAWC), of extended tera-electron volt gamma-ray emission coincident with the locations of two nearby middle-aged pulsars",
+    "sources": [
+      "src:hawc-geminga-monogem-halos-2017"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:hawc"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1711.06223, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 16 Nov 2017",
+    "sources": [
+      "src:hawc-geminga-monogem-halos-2017"
+    ],
+    "value": "2017-11-16",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:hawc"
+  ],
+  "experiment_ids": [
+    "experiment:hawc"
+  ],
+  "facility_ids": [
+    "facility:sierra-negra"
+  ],
+  "hepdata": null,
+  "id": "result:hawc-geminga-monogem-halos-2017",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:hawc-geminga-monogem-halos-2017"
+      ],
+      "value": "https://arxiv.org/abs/1711.06223",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Extended gamma-ray sources around pulsars constrain the origin of the positron flux at Earth",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:hawc-geminga-monogem-halos-2017"
+    ],
+    "value": "https://arxiv.org/abs/1711.06223",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1711.06223",
+    "doi": "10.1126/science.aan4880",
+    "url": "https://arxiv.org/abs/1711.06223"
+  },
+  "publication_source_id": "src:hawc-geminga-monogem-halos-2017",
+  "published": null,
+  "result_type": "observation",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:hawc-geminga-monogem-halos-2017"
+  ],
+  "summary": {
+    "plain": "The observatory saw broad glows of very high-energy gamma rays around two nearby spinning neutron stars. Their shape shows particles spread away from them much more slowly than assumed, so these stars are unlikely to explain the unexpected excess of antimatter electrons (positrons) seen at Earth.",
+    "technical": "Extended TeV emission coincident with Geminga and PSR B0656+14. The measured emission profile implies diffusion of the emitted leptons much slower than previously assumed, from which the authors conclude these pulsars are unlikely to be the origin of the positron excess."
+  },
+  "title": "Extended gamma-ray sources around pulsars constrain the origin of the positron flux at Earth",
+  "topic_ids": [
+    "topic:gamma-rays",
+    "topic:multimessenger-astrophysics",
+    "topic:cosmic-rays"
+  ],
+  "type": "result",
+  "why_it_matters": "It constrains a proposed astrophysical explanation of the positron excess, leaving room, the authors write, for a more exotic origin."
+}

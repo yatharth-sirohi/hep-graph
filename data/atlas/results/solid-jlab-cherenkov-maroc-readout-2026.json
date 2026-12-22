@@ -1,0 +1,89 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2604.23177, abstract",
+    "quote": "Bench studies show that the system can sustain rates at or above those expected for SoLID while maintaining acceptable pedestal behavior and signal linearity.",
+    "sources": [
+      "src:solid-jlab-cherenkov-maroc-readout-2026"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:solid-jlab"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2604.23177, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 25 Apr 2026",
+    "sources": [
+      "src:solid-jlab-cherenkov-maroc-readout-2026"
+    ],
+    "value": "2026-04-25",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:solid-jlab"
+  ],
+  "experiment_ids": [
+    "experiment:solid-jlab"
+  ],
+  "facility_ids": [
+    "facility:jefferson-lab"
+  ],
+  "hepdata": null,
+  "id": "result:solid-jlab-cherenkov-maroc-readout-2026",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:solid-jlab-cherenkov-maroc-readout-2026"
+      ],
+      "value": "https://arxiv.org/abs/2604.23177",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Readout and PID using AIML for SoLID High Background Cherenkov Detectors",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:solid-jlab-cherenkov-maroc-readout-2026"
+    ],
+    "value": "https://arxiv.org/abs/2604.23177",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2604.23177",
+    "url": "https://arxiv.org/abs/2604.23177"
+  },
+  "publication_source_id": "src:solid-jlab-cherenkov-maroc-readout-2026",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:solid-jlab-cherenkov-maroc-readout-2026"
+  ],
+  "summary": {
+    "plain": "The team designed electronics to read the light sensors of SoLID's particle-identifying detectors. Laboratory tests showed they keep working at the very high signal rates the planned experiment expects.",
+    "technical": "MAROC sum readout for the multianode photomultipliers of the SoLID Cherenkov detectors, giving simultaneous pixel, quadrant-sum and total-sum signals. Bench tests show it sustains rates at or above those expected for SoLID with acceptable pedestal behaviour and linearity. The paper's pion/kaon separation results are Geant4 simulation, not measurements."
+  },
+  "title": "Readout and PID using AIML for SoLID High Background Cherenkov Detectors",
+  "topic_ids": [
+    "topic:instrumentation",
+    "topic:detector-rd",
+    "topic:hadron-structure"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper concludes that high-rate sum electronics combined with machine-learning pattern recognition gives a practical path to particle identification in SoLID's high-background environment."
+}

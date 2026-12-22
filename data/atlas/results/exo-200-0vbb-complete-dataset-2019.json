@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1906.02723, abstract",
+    "quote": "No statistically significant evidence for $0νββ$ is observed, leading to a lower limit on the $0νββ$ half-life of $3.5\\cdot10^{25}$ yr at the 90% confidence level.",
+    "sources": [
+      "src:exo-200-final-results-arxiv-1906"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:exo-200"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1906.02723, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. Lett. 123, 161802 (2019).",
+    "quote": "Submitted on 6 Jun 2019 (v1)",
+    "sources": [
+      "src:exo-200-final-results-arxiv-1906"
+    ],
+    "value": "2019-06-06",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:exo-200"
+  ],
+  "experiment_ids": [
+    "experiment:exo-200"
+  ],
+  "facility_ids": [
+    "facility:wipp"
+  ],
+  "hepdata": null,
+  "id": "result:exo-200-0vbb-complete-dataset-2019",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "time",
+    "display": "> 3.5 × 10²⁵ yr",
+    "locator": "arXiv:1906.02723, abstract",
+    "note": "Lower limit on the 0νββ half-life of 136Xe, 90% C.L.",
+    "quote": "lower limit on the $0νββ$ half-life of $3.5\\cdot10^{25}$ yr at the 90% confidence level",
+    "sources": [
+      "src:exo-200-final-results-arxiv-1906"
+    ],
+    "unit": "yr",
+    "value": 3.5e+25,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:exo-200-final-results-arxiv-1906"
+      ],
+      "value": "https://arxiv.org/abs/1906.02723",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Search for Neutrinoless Double-Beta Decay with the Complete EXO-200 Dataset",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:exo-200-final-results-arxiv-1906"
+    ],
+    "value": "https://arxiv.org/abs/1906.02723",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1906.02723",
+    "doi": "10.1103/PhysRevLett.123.161802",
+    "url": "https://arxiv.org/abs/1906.02723"
+  },
+  "publication_source_id": "src:exo-200-final-results-arxiv-1906",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:exo-200-final-results-arxiv-1906"
+  ],
+  "summary": {
+    "plain": "Using all its data, EXO-200 searched liquid xenon for a rare decay that would show neutrinos are their own antiparticles, with a neural network separating signal from background. It found no significant sign, so the decay's half-life must be extremely long.",
+    "technical": "Full EXO-200 dataset, 234.1 kg yr of 136Xe exposure, with deep-neural-network discrimination; signal efficiency 96.4 ± 3.0% and σ/E = 1.15 ± 0.02% at the Q-value. Sensitivity 5.0 x 10^25 yr; no statistically significant evidence; T1/2 > 3.5 x 10^25 yr (90% C.L.)."
+  },
+  "title": "Search for Neutrinoless Double-Beta Decay with the Complete EXO-200 Dataset",
+  "topic_ids": [
+    "topic:neutrinoless-double-beta-decay",
+    "topic:neutrino-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "It uses the complete EXO-200 dataset, with signal detection efficiency and energy resolution improved over the experiment's earlier analyses."
+}

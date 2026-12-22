@@ -52,7 +52,7 @@
   "intervals": [
     {
       "confidence": "verified",
-      "end": null,
+      "end": "1996",
       "label": "design",
       "locator": "FERMILAB-DESIGN-1992-01 / FERMILAB-FN-0580, January 1992",
       "note": "",
@@ -65,28 +65,44 @@
     },
     {
       "confidence": "verified",
-      "end": null,
-      "label": "direct CP violation observation reported",
-      "locator": "FERMILAB-CONF-99-313-E, presented 21 June 1999",
-      "note": "Marks a dated point of active data analysis/results, not a run start or end boundary.",
+      "end": "1997",
+      "label": "data taking (1996-97 fixed-target run)",
+      "locator": "arXiv:hep-ex/9905060, introduction",
+      "note": "",
+      "quote": "using 23% of the data collected by the KTeV experiment (E832) during the 1996-97 Fermilab fixed-target run",
       "sources": [
-        "src:ktev-1999-cp-violation-conference"
+        "src:ktev-direct-cp-violation-1999"
       ],
-      "start": "1999-11",
+      "start": "1996",
       "status": "active",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": "1999",
+      "label": "data taking (1999)",
+      "locator": "arXiv:1011.0127, abstract",
+      "note": "",
+      "quote": "the full dataset of K to pipi decays collected by the KTeV experiment at Fermi National Accelerator Laboratory during 1996, 1997, and 1999",
+      "sources": [
+        "src:ktev-cp-cpt-full-dataset-2010"
+      ],
+      "start": "1999",
+      "status": "active",
+      "verified_at": "2026-12-22"
     },
     {
       "confidence": "uncertain",
       "end": null,
       "label": "completed",
-      "note": "No source consulted states an explicit end-of-data-taking date for KTeV (commonly cited elsewhere as two run periods, 1996-1997 and 1999-2000, but that breakdown was not confirmed by a source consulted, so it is not asserted as a dated interval). 2000 is a rough lower bound inferred from the 1999 CP-violation result being reported as the experiment's landmark measurement; the experiment is treated as completed because it is a historical, closed Fermilab fixed-target programme with no source suggesting ongoing operation.",
+      "locator": "arXiv:1011.0127, abstract",
+      "note": "The last kaon data the collaboration analysed are from 1999 (arXiv:1011.0127); no source consulted gives the day the experiment ended.",
       "sources": [
-        "src:ktev-1999-cp-violation-conference"
+        "src:ktev-cp-cpt-full-dataset-2010"
       ],
       "start": "2000",
       "status": "completed",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     }
   ],
   "key_specs": [],

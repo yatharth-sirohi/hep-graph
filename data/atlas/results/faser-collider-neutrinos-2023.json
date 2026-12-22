@@ -1,0 +1,109 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2303.14185, abstract",
+    "quote": "We report the first direct observation of neutrino interactions at a particle collider experiment.",
+    "sources": [
+      "src:faser-collider-neutrinos-2023"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:faser"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2303.14185, submission history",
+    "note": "arXiv v1 submission date. Report number: CERN-EP-2023-056.",
+    "quote": "Submitted on 24 Mar 2023 (v1)",
+    "sources": [
+      "src:faser-collider-neutrinos-2023"
+    ],
+    "value": "2023-03-24",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:faser"
+  ],
+  "experiment_ids": [
+    "experiment:faser"
+  ],
+  "facility_ids": [
+    "facility:cern"
+  ],
+  "hepdata": null,
+  "id": "result:faser-collider-neutrinos-2023",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2303.14185, abstract",
+    "note": "",
+    "quote": "We infer $153^{+12}_{-13}$ neutrino interactions",
+    "sources": [
+      "src:faser-collider-neutrinos-2023"
+    ],
+    "value": "153 +12 -13 neutrino interactions",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:faser-collider-neutrinos-2023"
+      ],
+      "value": "https://arxiv.org/abs/2303.14185",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "First Direct Observation of Collider Neutrinos with FASER at the LHC",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:faser-collider-neutrinos-2023"
+    ],
+    "value": "https://arxiv.org/abs/2303.14185",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2303.14185",
+    "doi": "10.1103/PhysRevLett.131.031801",
+    "url": "https://arxiv.org/abs/2303.14185"
+  },
+  "publication_source_id": "src:faser-collider-neutrinos-2023",
+  "published": null,
+  "result_type": "observation",
+  "schema": "hep-atlas/0.2",
+  "significance": {
+    "confidence": "verified",
+    "locator": "arXiv:2303.14185, abstract",
+    "note": "",
+    "quote": "with a significance of 16 standard deviations above the background-only hypothesis",
+    "sources": [
+      "src:faser-collider-neutrinos-2023"
+    ],
+    "value": "16σ",
+    "verified_at": "2026-12-22"
+  },
+  "sources": [
+    "src:faser-collider-neutrinos-2023"
+  ],
+  "summary": {
+    "plain": "Neutrinos are produced in particle collisions but had never been directly seen interacting at a collider. FASER, far down the beamline from the collision point at CERN's Large Hadron Collider, identified about 150 such interactions.",
+    "technical": "35.4 fb^-1 of 13.6 TeV pp data, using only FASER's active electronic components; muon-neutrino charged-current candidates with a track through the whole detector. 153 +12 -13 neutrino interactions inferred, 16 standard deviations above background only, with neutrino energies significantly above 200 GeV."
+  },
+  "title": "First Direct Observation of Collider Neutrinos with FASER at the LHC",
+  "topic_ids": [
+    "topic:neutrino-interactions",
+    "topic:collider-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "FASER reported it as the first direct observation of neutrino interactions at a particle collider experiment."
+}

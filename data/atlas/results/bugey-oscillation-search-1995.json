@@ -1,0 +1,101 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "F. Boehm, arXiv:nucl-ex/0005002, introduction (review citing the 1995 Bugey paper)",
+    "quote": "have found no evidence for neutrino oscillations involving reactor",
+    "sources": [
+      "src:bugey-review-2000-reactor-oscillations"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:bugey"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "D"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.1016/0550-3213(94)00513-E, publication date",
+    "note": "Publication date.",
+    "sources": [
+      "src:bugey-oscillation-search-1995"
+    ],
+    "value": "1995-01",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:bugey-detector"
+  ],
+  "experiment_ids": [
+    "experiment:bugey"
+  ],
+  "facility_ids": [
+    "facility:bugey-npp"
+  ],
+  "hepdata": null,
+  "id": "result:bugey-oscillation-search-1995",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:nucl-ex/0005002, section 3.2",
+    "note": "",
+    "quote": "The 95 m experiment provided the most stringent results for the mass parameter",
+    "sources": [
+      "src:bugey-review-2000-reactor-oscillations"
+    ],
+    "value": "No oscillation seen; the 95 m detector gave the most stringent reach, at a mass-squared difference of order 10^-2 eV^2",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:bugey-oscillation-search-1995"
+      ],
+      "value": "https://doi.org/10.1016/0550-3213(94)00513-E",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Search for neutrino oscillations at 15, 40 and 95 meters from a nuclear power reactor at Bugey",
+  "notes": [
+    "The claim wording is taken from F. Boehm's review (arXiv:nucl-ex/0005002), because the abstract of the 1995 Nuclear Physics B paper could not be fetched."
+  ],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:bugey-oscillation-search-1995"
+    ],
+    "value": "https://doi.org/10.1016/0550-3213(94)00513-E",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "doi": "10.1016/0550-3213(94)00513-E",
+    "url": "https://doi.org/10.1016/0550-3213(94)00513-E"
+  },
+  "publication_source_id": "src:bugey-oscillation-search-1995",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:bugey-oscillation-search-1995",
+    "src:bugey-review-2000-reactor-oscillations"
+  ],
+  "summary": {
+    "plain": "Detectors placed 15, 40 and 95 metres from a French power reactor compared the antineutrinos arriving at each distance. They saw no sign of neutrinos changing type on the way, ruling out a range of possible oscillation behaviour.",
+    "technical": "Three identical 600 L segmented detectors filled with 6Li-loaded liquid scintillator at 15, 40 and 95 m from a 2800 MW Bugey reactor. No evidence for reactor antineutrino oscillations; a review gives the 95 m position as providing the most stringent reach in mass-squared difference, of order 10^-2 eV^2."
+  },
+  "title": "Search for neutrino oscillations at 15, 40 and 95 meters from a nuclear power reactor at Bugey",
+  "topic_ids": [
+    "topic:reactor-neutrinos",
+    "topic:neutrino-oscillations",
+    "topic:sterile-neutrinos"
+  ],
+  "type": "result",
+  "why_it_matters": "A review of reactor experiments lists it among the short-baseline searches whose null result later, longer-baseline experiments confirmed with greater sensitivity."
+}

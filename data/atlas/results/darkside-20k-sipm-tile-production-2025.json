@@ -1,0 +1,102 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2507.07226, abstract",
+    "quote": "The overall production yield exceeds 83.5%, matching the requirements of the DarkSide-20k production plan.",
+    "sources": [
+      "src:darkside-20k-sipm-tile-production-2025"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:darkside"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2507.07226, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 9 Jul 2025",
+    "sources": [
+      "src:darkside-20k-sipm-tile-production-2025"
+    ],
+    "value": "2025-07-09",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:darkside-20k"
+  ],
+  "experiment_ids": [
+    "experiment:darkside-20k"
+  ],
+  "facility_ids": [
+    "facility:lngs"
+  ],
+  "hepdata": null,
+  "id": "result:darkside-20k-sipm-tile-production-2025",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "fraction",
+    "display": ">83.5%",
+    "locator": "arXiv:2507.07226, abstract",
+    "note": "Lower bound on overall SiPM Tile production yield",
+    "quote": "The overall production yield exceeds 83.5%",
+    "sources": [
+      "src:darkside-20k-sipm-tile-production-2025"
+    ],
+    "unit": "%",
+    "value": 83.5,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:darkside-20k-sipm-tile-production-2025"
+      ],
+      "value": "https://arxiv.org/abs/2507.07226",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Production, Quality Assurance and Quality Control of the SiPM Tiles for the DarkSide-20k Time Projection Chamber",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:darkside-20k-sipm-tile-production-2025"
+    ],
+    "value": "https://arxiv.org/abs/2507.07226",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2507.07226",
+    "url": "https://arxiv.org/abs/2507.07226"
+  },
+  "publication_source_id": "src:darkside-20k-sipm-tile-production-2025",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:darkside-20k-sipm-tile-production-2025"
+  ],
+  "summary": {
+    "plain": "While DarkSide-20k was still under construction, its team reported in 2025 how it makes and tests the light sensors, small boards each carrying 24 silicon photodetectors, that will watch its liquid argon. More than 83.5% of boards pass, which meets the production plan.",
+    "technical": "Production and quality assurance of SiPM Tiles (24 SiPMs on a PCB with amplification; 16 Tiles per Photo-Detector Unit) at the Nuova Officina Assergi cryogenic clean room at LNGS: wafer-level cryogenic characterisation, flip-chip and wire bonding, electrical and optical validation. Overall production yield above 83.5%."
+  },
+  "title": "Production, Quality Assurance and Quality Control of the SiPM Tiles for the DarkSide-20k Time Projection Chamber",
+  "topic_ids": [
+    "topic:dark-matter",
+    "topic:direct-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "The authors say the results validate the Tile design and its suitability for cryogenic operation, for the 21 m^2 photosensor array of the experiment."
+}

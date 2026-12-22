@@ -1,0 +1,99 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "doi:10.1140/epjc/s10052-025-14613-z, abstract",
+    "quote": "the results of this test proved (i) a thermal stability better than ±0.5 mK at 10 mK",
+    "sources": [
+      "src:cupid-gravity-tower-prototype-test-2025"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:cupid"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.1140/epjc/s10052-025-14613-z, publication date",
+    "note": "Publication date.",
+    "sources": [
+      "src:cupid-gravity-tower-prototype-test-2025"
+    ],
+    "value": "2025-09-02",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [],
+  "experiment_ids": [
+    "experiment:cupid"
+  ],
+  "facility_ids": [
+    "facility:lngs"
+  ],
+  "hepdata": null,
+  "id": "result:cupid-gravity-tower-prototype-test-2025",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "energy",
+    "display": "6.6 ± 2.2 keV FWHM",
+    "locator": "doi:10.1140/epjc/s10052-025-14613-z, abstract",
+    "note": "Energy resolution of the prototype Li2MoO4 calorimeters at 2615 keV.",
+    "quote": "(6.6 ± 2.2) keV FWHM at 2615 keV",
+    "sources": [
+      "src:cupid-gravity-tower-prototype-test-2025"
+    ],
+    "unit": "keV",
+    "value": 6.6,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:cupid-gravity-tower-prototype-test-2025"
+      ],
+      "value": "https://doi.org/10.1140/epjc/s10052-025-14613-z",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "A gravity-based mounting approach for large-scale cryogenic calorimeter arrays",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:cupid-gravity-tower-prototype-test-2025"
+    ],
+    "value": "https://doi.org/10.1140/epjc/s10052-025-14613-z",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "doi": "10.1140/epjc/s10052-025-14613-z",
+    "url": "https://doi.org/10.1140/epjc/s10052-025-14613-z"
+  },
+  "publication_source_id": "src:cupid-gravity-tower-prototype-test-2025",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:cupid-gravity-tower-prototype-test-2025"
+  ],
+  "summary": {
+    "plain": "Before building CUPID, the team tested a smaller tower of crystals and light sensors, held together only by gravity, in an underground laboratory in Italy. Despite unexpected noise in the light sensors, the tower stayed thermally stable and the crystals measured energy well.",
+    "technical": "Medium-scale CUPID prototype with 28 Li2MoO4 crystals and 30 Ge light detectors, operated as cryogenic calorimeters at LNGS: thermal stability better than ±0.5 mK at 10 mK, Li2MoO4 energy resolution (6.6 ± 2.2) keV FWHM at 2615 keV, and light yield of 0.36 keV/MeV in the closest light detector. An unexpected excess of noise was seen in the light detectors."
+  },
+  "title": "A gravity-based mounting approach for large-scale cryogenic calorimeter arrays",
+  "topic_ids": [
+    "topic:neutrinoless-double-beta-decay",
+    "topic:neutrino-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper states that the measured light yield is sufficient to guarantee the particle identification CUPID requires, testing its gravity-based assembly method."
+}

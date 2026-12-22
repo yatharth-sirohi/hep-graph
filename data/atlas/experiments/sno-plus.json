@@ -48,6 +48,20 @@
     },
     {
       "confidence": "approximate",
+      "end": "2022",
+      "label": "scintillator filling and partial fill",
+      "locator": "Neutrino 2026 talk, slide 'SNO+ phased approach', milestones",
+      "note": "Year precision, from the collaboration's milestone list.",
+      "quote": "2019 - 2022: Scintillator filling & partial fill",
+      "sources": [
+        "src:sno-plus-neutrino-2026-talk"
+      ],
+      "start": "2019",
+      "status": "commissioning",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "approximate",
       "end": {
         "approx": true,
         "date": "2026-04",
@@ -55,7 +69,7 @@
       },
       "label": "liquid-scintillator phase",
       "locator": "SNOLAB news item, 17 May 2022",
-      "note": "Start is taken as May 2022, the date of the SNOLAB news item announcing the scintillator fill and PPO loading complete; earlier filling steps are not dated here. By April 2026 the acrylic-vessel leak repair was under way (LIP slide: \"lowering water now to repair\"); the date it began is not sourced.",
+      "note": "Start is taken as May 2022, the date of the SNOLAB news item announcing the scintillator fill and PPO loading complete; earlier filling steps are not dated here. The collaboration's June 2026 talk says a leak near the top of the acrylic vessel was identified in 2025; the April 2026 LIP slide shows the repair under way. The day scintillator data-taking stopped is not sourced.",
       "quote": "The SNO+ experiment completes scintillator fill and PPO loading May 17, 2022 ... has completed the liquid scintillator detector fill and PPO loading marking a huge milestone for the experiment.",
       "sources": [
         "src:dw-snolab-news-sno-plus-fill-2022",
@@ -68,36 +82,31 @@
     {
       "confidence": "approximate",
       "end": null,
-      "label": "tellurium-loaded phase (planned: 0.5% Te fill from 2028)",
-      "locator": "slide 5 'SNO+ timeline and plans': in the 2026-2032 timeline, 'Repairs' occupies 2026-2027 and the green 'Fill 0.5% Te' bar starts at the 2028 tick",
-      "note": "April 2026 slide: 0.5% fill from 2028 (read from the timeline figure, not from text), '0.5% data' after it, 'Fill 1.5% Te' around 2030-2032 and '1.5% data' last; \"0.5%: best sensitivity to 130Te 0vbb (2x10^26 yr in 3 yrs). Submitted proposal for 1.5% loading\". A schedule, not an event.",
-      "quote": "Fill 0.5% Te",
+      "label": "tellurium loading (planned: September 2027)",
+      "locator": "Neutrino 2026 talk, slide 'Current status & plans'",
+      "note": "A schedule, not an event (June 2026). The April 2026 LIP timeline figure had shown a 0.5% Te fill from 2028 and a proposal for 1.5% loading.",
+      "quote": "Tellurium loading planned for September of 2027.",
       "sources": [
+        "src:sno-plus-neutrino-2026-talk",
         "src:currency2-sno-plus-lip-advisory-2026"
       ],
       "start": {
-        "approx": true,
-        "date": "2028",
-        "display": "Fill 0.5% Te from 2028 (timeline figure)",
+        "date": "2027-09",
+        "display": "September 2027",
         "planned": true
       },
       "status": "planned",
-      "verified_at": "2026-10-25"
+      "verified_at": "2026-12-22"
     },
     {
-      "confidence": "approximate",
-      "end": {
-        "approx": true,
-        "date": "2026-10",
-        "display": "autumn 2026 restart (planned)",
-        "earliest": "2026-09",
-        "latest": "2026-11",
-        "planned": true
-      },
-      "label": "acrylic vessel leak repair",
-      "note": "LIP Advisory Committee slide (27-28 April 2026, J. Maneira): \"Acrylic Vessel Repairs: leak in AV, height identified, lowering water now to repair, autumn restart\". SNOLAB report of 26 May 2026 has a slide 'SNO+ Cavity Access for Repairs' (rope-access team, boat in the cavity, \"No damage to the neck. AV was not stuck\", \"Installing lights\"; photo of the cavity with the water level lowered), so the repair was under way in spring 2026. No source gives the day the scintillator data-taking stopped (the April 2026 reactor analysis, arXiv:2604.05746, uses data \"between May 2022 and July 2025\", which is an analysis cut, not an end of running), so the start is 'by April 2026' at month precision, approximate. The restart is a plan: 'autumn restart' (autumn 2026 = September-November, middle month 2026-10); the slide does not say what restarts (scintillator data-taking or water fill) and no source dated after 26 May 2026 reports it, so the shutdown is kept at 2026-10-25 and must be re-checked.",
-      "quote": "leak in AV, height identified, lowering water now to repair, autumn restart",
+      "confidence": "derived",
+      "end": null,
+      "label": "last reported: shut down for acrylic vessel leak repair",
+      "locator": "Neutrino 2026 talk, slide 'Current status & plans'; LIP Advisory Committee 2026 slides",
+      "note": "Last reported state, kept open as an assumption and not a new observation that the repair continues. Reported: April 2026 (LIP slide) \"lowering water now to repair, autumn restart\"; SNOLAB slides of 26 May 2026 show the cavity access for repairs; 26 June 2026 (Neutrino 2026) \"currently draining to repair the leak\". Plans only, none reported as having happened: restart in autumn 2026 (April slide); leak fix by November 2026, then recirculation and nitrogen stripping of the whole scintillator finishing March 2027 (June talk). No report that the repair was finished or that the detector restarted was found as of 2026-12-22.",
+      "quote": "SNO+ is currently draining to repair the leak. Projected fix by Nov. 2026.",
       "sources": [
+        "src:sno-plus-neutrino-2026-talk",
         "src:currency2-sno-plus-lip-advisory-2026",
         "src:currency2-snolab-report-2026-05-26"
       ],
@@ -107,7 +116,7 @@
         "display": "by April 2026 (leak repair under way); onset not sourced"
       },
       "status": "shutdown",
-      "verified_at": "2026-10-25"
+      "verified_at": "2026-12-22"
     }
   ],
   "key_specs": [
@@ -157,7 +166,7 @@
   },
   "name": "SNO+",
   "notes": [
-    "The 'planned' tellurium-loading interval's date is a schema-satisfying placeholder (2027) explicitly flagged as unsourced for that year; only the existence of a future tellurium phase is sourced."
+    "Status 'shutdown' is the last reported state (acrylic vessel leak repair; latest report found: Neutrino 2026, 26 June 2026). No report that the repair was finished or that the detector restarted was found as of 2026-12-22."
   ],
   "physics_goals": [
     {
@@ -204,12 +213,13 @@
     "src:currency2-snolab-report-2026-05-26",
     "src:dw-sno-plus-about-page",
     "src:dw-sno-plus-detector-jinst-2021",
-    "src:dw-snolab-news-sno-plus-fill-2022"
+    "src:dw-snolab-news-sno-plus-fill-2022",
+    "src:sno-plus-neutrino-2026-talk"
   ],
   "status": "shutdown",
   "summary": {
-    "plain": "SNO+ reuses the same underground cavern and acrylic ball that SNO used, now filled with liquid scintillator, to search for a hypothetical nuclear decay and to study solar and reactor neutrinos.",
-    "technical": "Multipurpose experiment at SNOLAB reusing SNO's acrylic vessel and cavern: water-fill commissioning 2017-2019, then 780 t liquid-scintillator fill from 2022, with a planned future tellurium-loading phase for a neutrinoless double-beta-decay search; also measures 8B solar neutrinos and long-baseline reactor antineutrino oscillations."
+    "plain": "SNO+ reuses the same underground cavern and acrylic ball that SNO used, now filled with liquid scintillator, to search for a hypothetical nuclear decay and to study solar and reactor neutrinos. It was last reported (mid-2026) to be stopped while a leak in the acrylic ball is repaired.",
+    "technical": "Multipurpose experiment at SNOLAB reusing SNO's acrylic vessel and cavern: water-phase running 2017-2019, scintillator filling 2019-2022, then 780 t liquid-scintillator running from 2022 until a leak near the top of the vessel (identified 2025) led to a repair shutdown, the last reported state. Tellurium loading for a neutrinoless double-beta-decay search is planned (September 2027 as of June 2026). Also measures 8B solar neutrinos, reactor antineutrino oscillations and invisible nucleon decay."
   },
   "topic_ids": [
     "topic:solar-neutrinos",

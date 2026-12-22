@@ -1,0 +1,96 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2409.00713, abstract",
+    "quote": "we present first results from this prototype station, including the observation of the Galactic noise, and the first coincident detection of air showers between the prototype radio antennas and the water-Cherenkov detectors of the Pierre Auger Observatory.",
+    "sources": [
+      "src:icecube-gen2-surface-prototype-air-showers-2024"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:icecube"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2409.00713, submission history",
+    "note": "arXiv v1 submission date. Published as PoS(ARENA2024)037.",
+    "quote": "Submitted on 1 Sep 2024",
+    "sources": [
+      "src:icecube-gen2-surface-prototype-air-showers-2024"
+    ],
+    "value": "2024-09-01",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [],
+  "experiment_ids": [
+    "experiment:icecube-gen2"
+  ],
+  "facility_ids": [
+    "facility:pierre-auger-observatory"
+  ],
+  "hepdata": null,
+  "id": "result:icecube-gen2-surface-prototype-air-showers-2024",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2409.00713, Sec. 4",
+    "note": "",
+    "quote": "A total of 50 events recorded in both detectors have been identified in about 3 months of data.",
+    "sources": [
+      "src:icecube-gen2-surface-prototype-air-showers-2024"
+    ],
+    "value": "50 air-shower events recorded by both the prototype's radio antennas and the Auger surface detector in about 3 months of data.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:icecube-gen2-surface-prototype-air-showers-2024"
+      ],
+      "value": "https://arxiv.org/abs/2409.00713",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Observation of air showers with an IceCube-Gen2 prototype station at the Pierre Auger Observatory",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:icecube-gen2-surface-prototype-air-showers-2024"
+    ],
+    "value": "https://arxiv.org/abs/2409.00713",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2409.00713",
+    "url": "https://arxiv.org/abs/2409.00713"
+  },
+  "publication_source_id": "src:icecube-gen2-surface-prototype-air-showers-2024",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:icecube-gen2-surface-prototype-air-showers-2024"
+  ],
+  "summary": {
+    "plain": "A test station for IceCube-Gen2's planned surface detectors, set up in Argentina, caught radio signals from cosmic-ray particle showers that the Pierre Auger Observatory's detectors also recorded. This showed the prototype's antennas work.",
+    "technical": "Prototype of 8 scintillator panels and 3 SKALA-v2 antennas inside the Auger SD433 array. Scintillator-triggered radio data (110-185 MHz) from May 2023, August 2023 and January 2024 gave 50 events also seen by the surface detector, with estimated energies starting at several tens of PeV. The paper marks its plots as preliminary."
+  },
+  "title": "Observation of air showers with an IceCube-Gen2 prototype station at the Pierre Auger Observatory",
+  "topic_ids": [
+    "topic:cosmic-rays",
+    "topic:detector-rd"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper says the station offers a way to cross-calibrate air-shower measurements with current and future stations at the South Pole."
+}

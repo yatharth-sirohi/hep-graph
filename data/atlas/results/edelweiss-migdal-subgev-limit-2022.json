@@ -1,0 +1,99 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2203.03993, abstract",
+    "quote": "The search constrains a new region of parameter space for cross-sections down to $10^{-29}$ cm$^2$ and masses between $32$ and $100$ MeV$\\cdot$c$^{-2}$.",
+    "sources": [
+      "src:edelweiss-subgev-migdal-2022-arxiv"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:edelweiss"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2203.03993, submission history",
+    "note": "arXiv v1 submission date. Published as Phys. Rev. D 106, 062004 (2022).",
+    "quote": "Submitted on 8 Mar 2022 (v1)",
+    "sources": [
+      "src:edelweiss-subgev-migdal-2022-arxiv"
+    ],
+    "value": "2022-03-08",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:edelweiss"
+  ],
+  "experiment_ids": [
+    "experiment:edelweiss"
+  ],
+  "facility_ids": [
+    "facility:modane-underground-laboratory"
+  ],
+  "hepdata": null,
+  "id": "result:edelweiss-migdal-subgev-limit-2022",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2203.03993, abstract",
+    "note": "",
+    "quote": "cross-sections down to $10^{-29}$ cm$^2$ and masses between $32$ and $100$ MeV$\\cdot$c$^{-2}$",
+    "sources": [
+      "src:edelweiss-subgev-migdal-2022-arxiv"
+    ],
+    "value": "New parameter space constrained for cross sections down to 1e-29 cm^2 at masses between 32 and 100 MeV/c^2.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:edelweiss-subgev-migdal-2022-arxiv"
+      ],
+      "value": "https://arxiv.org/abs/2203.03993",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Search for sub-GeV Dark Matter via Migdal effect with an EDELWEISS germanium detector with NbSi TES sensors",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:edelweiss-subgev-migdal-2022-arxiv"
+    ],
+    "value": "https://arxiv.org/abs/2203.03993",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2203.03993",
+    "doi": "10.1103/PhysRevD.106.062004",
+    "url": "https://arxiv.org/abs/2203.03993"
+  },
+  "publication_source_id": "src:edelweiss-subgev-migdal-2022-arxiv",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:edelweiss-subgev-migdal-2022-arxiv"
+  ],
+  "summary": {
+    "plain": "EDELWEISS used a 200-gram germanium crystal, cooled near absolute zero in an underground laboratory in France, to look for light dark matter, down to about a thirtieth of a proton in mass. It used a rare effect in which a struck nucleus also releases an electron, and ruled out a new range of possibilities.",
+    "technical": "200 g Ge detector with a NbSi transition-edge sensor at LSM, biased at 66 V for Neganov-Trofimov-Luke amplification; 4.46 eVee RMS resolution and 30 eVee analysis threshold. Migdal-effect search for masses 32 MeV/c^2 to 2 GeV/c^2, constraining new parameter space down to 1e-29 cm^2 between 32 and 100 MeV/c^2. Sensitivity limited by a background without charge creation."
+  },
+  "title": "Search for sub-GeV Dark Matter via Migdal effect with an EDELWEISS germanium detector with NbSi TES sensors",
+  "topic_ids": [
+    "topic:dark-matter",
+    "topic:direct-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "It constrains a new region of parameter space and shows that the NbSi phonon sensor is useful for low-mass dark matter searches."
+}

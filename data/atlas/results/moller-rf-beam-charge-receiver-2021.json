@@ -1,0 +1,100 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2110.09575, abstract",
+    "quote": "We have developed and tested a direct-sampling RF receiver capable of measuring the amplitude of a 1497 MHz sinusoidal signal in 0.5 ms integration windows",
+    "sources": [
+      "src:moller-rf-beam-charge-receiver-2021"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:moller"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2110.09575, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 18 Oct 2021",
+    "sources": [
+      "src:moller-rf-beam-charge-receiver-2021"
+    ],
+    "value": "2021-10-18",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:moller"
+  ],
+  "experiment_ids": [
+    "experiment:moller"
+  ],
+  "facility_ids": [
+    "facility:jefferson-lab"
+  ],
+  "hepdata": null,
+  "id": "result:moller-rf-beam-charge-receiver-2021",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2110.09575, abstract",
+    "note": "",
+    "quote": "to within <10 ppm relative uncertainty",
+    "sources": [
+      "src:moller-rf-beam-charge-receiver-2021"
+    ],
+    "value": "The receiver measures a 1497 MHz signal amplitude in 0.5 ms windows to better than 10 ppm relative uncertainty.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:moller-rf-beam-charge-receiver-2021"
+      ],
+      "value": "https://arxiv.org/abs/2110.09575",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "A direct-sampling RF receiver for MOLLER beam charge measurement",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:moller-rf-beam-charge-receiver-2021"
+    ],
+    "value": "https://arxiv.org/abs/2110.09575",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2110.09575",
+    "doi": "10.1088/1748-0221/17/04/P04006",
+    "url": "https://arxiv.org/abs/2110.09575"
+  },
+  "publication_source_id": "src:moller-rf-beam-charge-receiver-2021",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:moller-rf-beam-charge-receiver-2021"
+  ],
+  "summary": {
+    "plain": "Researchers built and tested electronics that measure the strength of the electron beam very precisely in half-thousandth-of-a-second slices. MOLLER needs this to make sure changes in the beam itself do not fake the tiny effect it is looking for.",
+    "technical": "Direct-sampling RF receiver for CEBAF beam-current monitor cavities: amplitude of a 1497 MHz sinusoid measured in 0.5 ms integration windows to <10 ppm relative uncertainty. It was also tried on beam signals in Hall A during the CREX experiment, where two independent cavities showed excess noise (25 ppm double-difference RMS in 2 kHz bandwidth) of unclear origin. This is a readout development for MOLLER, not a physics measurement."
+  },
+  "title": "A direct-sampling RF receiver for MOLLER beam charge measurement",
+  "topic_ids": [
+    "topic:electroweak-physics",
+    "topic:instrumentation",
+    "topic:detector-rd"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper states that this precision had been a thus far unmet requirement of the MOLLER experiment for measuring the beam charge in the different helicity states."
+}

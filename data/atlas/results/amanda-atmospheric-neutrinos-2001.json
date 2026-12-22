@@ -1,0 +1,84 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "Nature 410, 441 (2001), title",
+    "quote": "Observation of high-energy neutrinos using Čerenkov detectors embedded deep in Antarctic ice",
+    "sources": [
+      "src:amanda-atmospheric-neutrinos-2001"
+    ]
+  },
+  "collaboration_ids": [],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "Crossref record of doi:10.1038/35068509, publication date",
+    "note": "Publication date.",
+    "sources": [
+      "src:amanda-atmospheric-neutrinos-2001"
+    ],
+    "value": "2001-03",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [],
+  "experiment_ids": [
+    "experiment:amanda"
+  ],
+  "facility_ids": [
+    "facility:amundsen-scott-south-pole-station"
+  ],
+  "hepdata": null,
+  "id": "result:amanda-atmospheric-neutrinos-2001",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:amanda-atmospheric-neutrinos-2001"
+      ],
+      "value": "https://doi.org/10.1038/35068509",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Observation of high-energy neutrinos using Čerenkov detectors embedded deep in Antarctic ice",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:amanda-atmospheric-neutrinos-2001"
+    ],
+    "value": "https://doi.org/10.1038/35068509",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "doi": "10.1038/35068509",
+    "url": "https://doi.org/10.1038/35068509"
+  },
+  "publication_source_id": "src:amanda-atmospheric-neutrinos-2001",
+  "published": null,
+  "result_type": "observation",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:amanda-atmospheric-neutrinos-2001",
+    "src:amanda-atmospheric-neutrinos-2001-quote"
+  ],
+  "summary": {
+    "plain": "Light sensors frozen deep in Antarctic ice recorded neutrinos, made in Earth's atmosphere, that had travelled upward through the planet. This showed that natural ice can be used as a neutrino telescope.",
+    "technical": "The Antarctic Muon and Neutrino Detector Array (AMANDA), an ice-based Cherenkov detector, reported the detection of upwardly propagating atmospheric neutrinos."
+  },
+  "title": "Observation of high-energy neutrinos using Čerenkov detectors embedded deep in Antarctic ice",
+  "topic_ids": [
+    "topic:high-energy-astrophysical-neutrinos",
+    "topic:atmospheric-neutrinos"
+  ],
+  "type": "result",
+  "why_it_matters": "According to the paper, the results establish a technology with which to build the kilometre-scale neutrino observatory needed for astrophysical observations."
+}

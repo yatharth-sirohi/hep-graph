@@ -1,0 +1,99 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2510.13798, abstract",
+    "quote": "The performance of a subset of the CRV counters was studied in a cosmic-ray test stand.",
+    "sources": [
+      "src:mu2e-cosmic-ray-veto-test-stand-2025"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:mu2e"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2510.13798, submission history",
+    "note": "arXiv v1 submission date. Fermilab report FERMILAB-PUB-25-0484-PPD; journal DOI 10.1016/j.nima.2025.171083.",
+    "quote": "Submitted on 15 Oct 2025",
+    "sources": [
+      "src:mu2e-cosmic-ray-veto-test-stand-2025"
+    ],
+    "value": "2025-10-15",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:mu2e"
+  ],
+  "experiment_ids": [
+    "experiment:mu2e"
+  ],
+  "facility_ids": [
+    "facility:fermilab"
+  ],
+  "hepdata": null,
+  "id": "result:mu2e-cosmic-ray-veto-test-stand-2025",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2510.13798, section 10 (Summary)",
+    "note": "",
+    "quote": "the efficiency of CRV modules can reach the designed efficiency requirement of 99.99%",
+    "sources": [
+      "src:mu2e-cosmic-ray-veto-test-stand-2025"
+    ],
+    "value": "Production cosmic-ray veto modules can reach the required 99.99% muon detection efficiency at appropriate thresholds.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:mu2e-cosmic-ray-veto-test-stand-2025"
+      ],
+      "value": "https://arxiv.org/abs/2510.13798",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Performance Studies of the Mu2e Cosmic Ray Veto Detector",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:mu2e-cosmic-ray-veto-test-stand-2025"
+    ],
+    "value": "https://arxiv.org/abs/2510.13798",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2510.13798",
+    "doi": "10.1016/j.nima.2025.171083",
+    "url": "https://arxiv.org/abs/2510.13798"
+  },
+  "publication_source_id": "src:mu2e-cosmic-ray-veto-test-stand-2025",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:mu2e-cosmic-ray-veto-test-stand-2025"
+  ],
+  "summary": {
+    "plain": "Cosmic-ray particles could mimic the signal Mu2e looks for. Tests of the production detector panels built to flag them showed they can reach the required efficiency of 99.99%, and measured how fast they age.",
+    "technical": "Cosmic-ray test stand with production Mu2e Cosmic Ray Veto modules, data taken over a two-year period: efficiency can reach the 99.99% design requirement at appropriate photoelectron thresholds; light-yield aging of about 2.5-3% per year; longitudinal position resolution along a counter 30.4 cm."
+  },
+  "title": "Performance Studies of the Mu2e Cosmic Ray Veto Detector",
+  "topic_ids": [
+    "topic:lepton-flavor-violation",
+    "topic:muon-precision-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "The authors expect the veto to stay over 99.99% efficient and to hold the cosmic-ray background, the largest one in Mu2e, below one event."
+}

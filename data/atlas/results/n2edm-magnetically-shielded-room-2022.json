@@ -1,0 +1,98 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2206.10714, title",
+    "quote": "a very large magnetically shielded room with an exceptional performance for fundamental physics measurements",
+    "sources": [
+      "src:n2edm-magnetically-shielded-room-2022"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:n2edm"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2206.10714, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 21 Jun 2022",
+    "sources": [
+      "src:n2edm-magnetically-shielded-room-2022"
+    ],
+    "value": "2022-06-21",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:n2edm"
+  ],
+  "experiment_ids": [
+    "experiment:n2edm"
+  ],
+  "facility_ids": [
+    "facility:psi"
+  ],
+  "hepdata": null,
+  "id": "result:n2edm-magnetically-shielded-room-2022",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2206.10714, abstract",
+    "note": "",
+    "quote": "The quasi-static shielding factor at 0.01\\,Hz measured with a sinusoidal 2muT peak-to-peak signal is about 100,000 in all three spatial directions",
+    "sources": [
+      "src:n2edm-magnetically-shielded-room-2022"
+    ],
+    "value": "Quasi-static magnetic shielding factor of about 100,000 at 0.01 Hz in all three directions, with a remanent field below 100 pT in the central cubic metre.",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:n2edm-magnetically-shielded-room-2022"
+      ],
+      "value": "https://arxiv.org/abs/2206.10714",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "The `n2EDM MSR' -- a very large magnetically shielded room with an exceptional performance for fundamental physics measurements",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:n2edm-magnetically-shielded-room-2022"
+    ],
+    "value": "https://arxiv.org/abs/2206.10714",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2206.10714",
+    "doi": "10.1063/5.0101391",
+    "url": "https://arxiv.org/abs/2206.10714"
+  },
+  "publication_source_id": "src:n2edm-magnetically-shielded-room-2022",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:n2edm-magnetically-shielded-room-2022"
+  ],
+  "summary": {
+    "plain": "n2EDM built a very large room that screens out outside magnetic fields, about 100,000-fold for slow changes, which its measurement of the neutron's electric properties needs.",
+    "technical": "Magnetically shielded room with a 2.92 m cubic interior (25 m^3) and 87 openings: remanent field below 100 pT in the central 1 m^3 and below 600 pT in the whole inner volume up to 4 cm from walls; quasi-static shielding factor about 100,000 at 0.01 Hz, rising to 10^8 above 1 Hz."
+  },
+  "title": "The `n2EDM MSR' -- a very large magnetically shielded room with an exceptional performance for fundamental physics measurements",
+  "topic_ids": [
+    "topic:neutron-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "A very quiet, uniform magnetic environment is a prerequisite for n2EDM's search for a neutron electric dipole moment."
+}

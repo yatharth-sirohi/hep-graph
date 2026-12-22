@@ -1,0 +1,87 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2609.24387, abstract",
+    "quote": "During the austral summer of 2025/26, five new strings equipped with new photosensor designs were deployed as a dense infill in the middle of the existing detector.",
+    "sources": [
+      "src:currency-icecube-upgrade-status-arxiv-2609-24387"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:icecube"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2609.24387, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 21 Sep 2026",
+    "sources": [
+      "src:currency-icecube-upgrade-status-arxiv-2609-24387"
+    ],
+    "value": "2026-09-21",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [],
+  "experiment_ids": [
+    "experiment:icecube-upgrade"
+  ],
+  "facility_ids": [
+    "facility:amundsen-scott-south-pole-station"
+  ],
+  "hepdata": null,
+  "id": "result:icecube-upgrade-five-strings-deployed-2026",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:currency-icecube-upgrade-status-arxiv-2609-24387"
+      ],
+      "value": "https://arxiv.org/abs/2609.24387",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "IceCube Upgrade status and perspectives",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:currency-icecube-upgrade-status-arxiv-2609-24387"
+    ],
+    "value": "https://arxiv.org/abs/2609.24387",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2609.24387",
+    "url": "https://arxiv.org/abs/2609.24387"
+  },
+  "publication_source_id": "src:currency-icecube-upgrade-status-arxiv-2609-24387",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:currency-icecube-upgrade-status-arxiv-2609-24387"
+  ],
+  "summary": {
+    "plain": "In the Antarctic summer of 2025/26, five new cables of improved light sensors were lowered into the ice at the centre of the IceCube neutrino observatory. No physics result from them is reported yet.",
+    "technical": "Five strings with new photosensor and calibration devices were deployed as a dense infill of the existing array. Aims: better selection and reconstruction of few-GeV atmospheric neutrinos for oscillation studies, and improved ice-property calibration to be applied to archival IceCube data."
+  },
+  "title": "IceCube Upgrade status and perspectives",
+  "topic_ids": [
+    "topic:detector-rd",
+    "topic:neutrino-oscillations",
+    "topic:high-energy-astrophysical-neutrinos"
+  ],
+  "type": "result",
+  "why_it_matters": "The collaboration expects better oscillation measurements and sharper directions for archival astrophysical neutrinos, and sees it as a first step towards IceCube-Gen2."
+}

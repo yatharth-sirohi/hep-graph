@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2401.11875, abstract",
+    "quote": "A first operation achieved decelerating antiprotons from an initial energy of 100 keV down to (3898 ± 3) eV, marking the initial stage in trapping antiprotons for the PUMA experiment.",
+    "sources": [
+      "src:puma-antiproton-deceleration-2024"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:puma"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2401.11875, submission history",
+    "note": "arXiv v1 submission date. Published as Nucl. Instrum. Methods Phys. Res. B 550 (2024) 165318.",
+    "quote": "Submitted on 22 Jan 2024",
+    "sources": [
+      "src:puma-antiproton-deceleration-2024"
+    ],
+    "value": "2024-01-22",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:puma"
+  ],
+  "experiment_ids": [
+    "experiment:puma"
+  ],
+  "facility_ids": [
+    "facility:cern"
+  ],
+  "hepdata": null,
+  "id": "result:puma-antiproton-deceleration-2024",
+  "key_value": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "fraction",
+    "display": "55 ± 3 %",
+    "locator": "arXiv:2401.11875, abstract",
+    "note": "beamline transmission for antiprotons decelerated to 4 keV",
+    "quote": "transmission of (55 ± 3)% for antiprotons decelerated to 4 keV",
+    "sources": [
+      "src:puma-antiproton-deceleration-2024"
+    ],
+    "unit": "%",
+    "value": 55,
+    "verified_at": "2026-12-22"
+  },
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:puma-antiproton-deceleration-2024"
+      ],
+      "value": "https://arxiv.org/abs/2401.11875",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Design and characterisation of an antiproton deceleration beamline for the PUMA experiment",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:puma-antiproton-deceleration-2024"
+    ],
+    "value": "https://arxiv.org/abs/2401.11875",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2401.11875",
+    "doi": "10.1016/j.nimb.2024.165318",
+    "url": "https://arxiv.org/abs/2401.11875"
+  },
+  "publication_source_id": "src:puma-antiproton-deceleration-2024",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:puma-antiproton-deceleration-2024"
+  ],
+  "summary": {
+    "plain": "PUMA's team built a beamline that slows antiprotons, a first step towards catching them in a transportable trap. In its first operation it slowed them from 100 to about 4 kiloelectronvolts, passing on a little over half of them. This tested the equipment and was not a nuclear physics measurement.",
+    "technical": "Pulsed-drift-tube deceleration beamline at CERN's Antimatter Factory: antiprotons decelerated from 100 keV to (3898 +- 3) eV with (55 +- 3)% transmission; beam spot sigma (3.0 +- 0.1) mm by (3.8 +- 0.2) mm, within the acceptance of the PUMA Penning trap."
+  },
+  "title": "Design and characterisation of an antiproton deceleration beamline for the PUMA experiment",
+  "topic_ids": [
+    "topic:antimatter",
+    "topic:detector-rd"
+  ],
+  "type": "result",
+  "why_it_matters": "It is the first step towards storing antiprotons in PUMA's transportable trap."
+}
