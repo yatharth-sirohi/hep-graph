@@ -117,6 +117,46 @@ explicit choice made by `localmap.js` — OpenStreetMap standard tiles with the
 mandatory attribution, no API key, toggleable, and the one third-party origin
 named in the server's `img-src` (`hepgraph/server.py`).
 
+## three/
+
+The 3D engine for the lazily loaded 3D viewer. Plain ES modules: no global, no
+build step. It is a second copy of three.js beside the one sealed inside
+`globe.gl.min.js`, which does not export it; both are r180, so the browser may
+log "Multiple instances of Three.js being imported." when both are loaded.
+
+| | |
+| --- | --- |
+| package | `three` |
+| version | 0.180.0 (r180) |
+| url | https://registry.npmjs.org/three/-/three-0.180.0.tgz (upstream: https://github.com/mrdoob/three.js) |
+| licence | MIT (three.js authors; `three/LICENSE.txt`) |
+| globals | none of its own (the core sets `window.__THREE__`, its duplicate-copy marker) |
+| WebGL | requires WebGL2; gate on `supportsWebGL2()` and offer a fallback |
+
+| file | from the package | bytes | sha256 |
+| --- | --- | --- | --- |
+| `three.module.min.js` | `build/three.module.min.js`, unmodified | 338908 | `e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6` |
+| `three.core.min.js` | `build/three.core.min.js`, unmodified; the module imports it as a sibling | 381124 | `61ba0df005b05991361d040d8ff670e1aadfd0ce7aeebd1fdb0725957a8957de` |
+| `OrbitControls.js` | `examples/jsm/controls/OrbitControls.js`, one edit | 38719 | `6c860c6b342200f8aef65493319c12bfb2d652107355b1d25eb2154371128391` |
+| `LICENSE.txt` | `LICENSE`, unmodified | 1081 | `bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601` |
+
+The one edit, in `OrbitControls.js`: the closing line of its import, `} from 'three';`,
+is now `} from './three.module.min.js';`, because without a build step or an import
+map the browser cannot resolve a bare `three`. Nothing else is changed. The folder
+is flat because a folder named `build` is git-ignored.
+
+**Rule.** Import these only from lazily loaded modules (`static/atlas/js/model3d/`
+or a view, reached through `import()`), never from anything on the first-load path:
+no static import chain from a script that `index.html` or `about.html` loads
+(`js/app.js`, `js/phone.js`, ...) may reach this folder. Never assign
+`window.THREE`: `globe.gl.min.js` reads it when it loads and would build the globe
+from a mix of two copies. `tests/test_atlas_vendor_three.py` checks both.
+
+Updating: `npm pack three@<version>` into an empty folder outside the repository,
+unpack, copy the four files as in the table, redo the one edit, and update the
+version, bytes and sha256 here and the revision in the test. Keep it at the
+revision `globe.gl.min.js` bundles unless there is a reason not to.
+
 ## fonts/
 
 Self-hosted typefaces for the interface (`atlas.css`, `@font-face` at the top).
