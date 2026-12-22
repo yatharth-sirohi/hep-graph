@@ -1,0 +1,195 @@
+{
+  "configuration": {
+    "locator": "arXiv:2511.14590, section 2.1",
+    "quote": "The CD is a 20 kton LS target contained in a spherical acrylic vessel with an inner diameter of 35.4 m.",
+    "sources": [
+      "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+    ],
+    "text": "JUNO as built, from its 2025 performance paper. The sphere is taken to sit in the middle of the water pool."
+  },
+  "detector_id": "detector:juno",
+  "envelope": {
+    "axis": "y",
+    "dims": {
+      "d_out": {
+        "from_spec": "tank_diameter"
+      },
+      "length": {
+        "from_spec": "tank_height"
+      }
+    },
+    "shape": "tube"
+  },
+  "field": [],
+  "frame": {
+    "origin": "The centre of the liquid scintillator sphere"
+  },
+  "layers": [
+    {
+      "dims": {
+        "d_out": {
+          "from_spec": "central_detector_diameter"
+        }
+      },
+      "id": "liquid-scintillator",
+      "material": {
+        "locator": "section 2.1",
+        "quote": "The CD is a 20 kton LS target contained in a spherical acrylic vessel",
+        "sources": [
+          "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+        ],
+        "value": "liquid scintillator"
+      },
+      "name": "Liquid scintillator",
+      "role": "target_volume",
+      "shape": "sphere",
+      "what": "Twenty thousand tonnes of liquid that gives off light when a neutrino interacts in it."
+    },
+    {
+      "dims": {
+        "d_in": {
+          "from_spec": "central_detector_diameter"
+        },
+        "wall": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "120 mm",
+          "locator": "arXiv:2511.14590, section 2.1",
+          "note": "",
+          "quote": "The vessel has been built by bonding, in place, 263 pieces of highly transparent spherical panels, with a 120 mm thickness",
+          "sources": [
+            "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+          ],
+          "unit": "mm",
+          "value": 120,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "sphere",
+      "id": "acrylic-vessel",
+      "material": {
+        "locator": "section 2.1",
+        "quote": "spherical acrylic vessel with an inner diameter of 35.4 m",
+        "sources": [
+          "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+        ],
+        "value": "acrylic"
+      },
+      "name": "Acrylic vessel",
+      "role": "cryostat",
+      "shape": "vessel",
+      "what": "A clear plastic sphere holds the liquid and lets its light out."
+    },
+    {
+      "dims": {
+        "count": {
+          "from_spec": "pmt_count"
+        },
+        "on": "steel-structure"
+      },
+      "id": "large-sensors",
+      "name": "20-inch light sensors",
+      "role": "photodetectors",
+      "shape": "surface_units",
+      "what": "Sensors on the steel sphere look inwards and count the light from each event."
+    },
+    {
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "40.1 m",
+          "locator": "arXiv:2511.14590, section 2.1",
+          "note": "Inner diameter.",
+          "quote": "The SS structure has a spherical shape with an inner diameter of 40.1 m",
+          "sources": [
+            "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+          ],
+          "unit": "m",
+          "value": 40.1,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "sphere",
+      "id": "steel-structure",
+      "material": {
+        "locator": "section 2.1",
+        "quote": "connect the acrylic sphere to a stainless steel (SS) structure which supports the CD",
+        "sources": [
+          "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+        ],
+        "value": "stainless steel"
+      },
+      "name": "Stainless steel support sphere",
+      "role": "support",
+      "shape": "vessel",
+      "what": "It holds up the acrylic vessel by 590 bars and carries the light sensors and their electronics."
+    },
+    {
+      "axis": "y",
+      "dims": {
+        "d_in": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        }
+      },
+      "form": "cylinder",
+      "id": "water-pool",
+      "material": {
+        "locator": "arXiv:2104.02565, \"Water Cherenkov Detector (WCD)\"",
+        "quote": "which is filled with 35 ktons of ultrapure water",
+        "sources": [
+          "src:juno-physics-detector-arxiv-2021"
+        ],
+        "value": "ultra-pure water"
+      },
+      "name": "Water pool (cosmic-ray veto)",
+      "role": "veto",
+      "shape": "vessel",
+      "what": "Pure water shields the sphere from the rock. Cosmic muons crossing it give off light and are flagged."
+    }
+  ],
+  "level": "layered",
+  "not_drawn": [
+    {
+      "name": "3-inch light sensors (25,587)",
+      "reason": "Their size is printed only in inches, which this format cannot hold, so they would be drawn far too big."
+    },
+    {
+      "name": "Water-pool veto sensors and their rings",
+      "reason": "They face outwards from the steel sphere or sit on the pool walls, which this model cannot place."
+    },
+    {
+      "name": "Top Tracker",
+      "reason": "Its height above the water pool is not published."
+    },
+    {
+      "name": "Chimney and calibration house",
+      "reason": "No size is published for the chimney or the house above it."
+    },
+    {
+      "name": "Underwater electronics and liquid purification plants",
+      "reason": "No sizes and positions are published for them."
+    },
+    {
+      "name": "Geomagnetic compensation coils",
+      "reason": "No coil sizes are published."
+    },
+    {
+      "name": "Supporting legs and connecting bars",
+      "reason": "Their sizes and positions are shown only in drawings."
+    },
+    {
+      "name": "Reflective foils, pool liner and pool cover",
+      "reason": "Thin sheets; the cover height is given only as about one metre above the water."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "juno",
+  "template": "scintillator-sphere",
+  "type": "detector_model"
+}
