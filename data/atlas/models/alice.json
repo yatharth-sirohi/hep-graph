@@ -1,0 +1,512 @@
+{
+  "configuration": {
+    "sources": [
+      "src:colliders-lhc-alice-detector-jinst-2008"
+    ],
+    "text": "ALICE as described in its 2008 detector paper (LHC Run 1), before the later upgrade of its inner tracker and TPC readout."
+  },
+  "detector_id": "detector:alice",
+  "envelope": {
+    "axis": "z",
+    "dims": {
+      "d_out": {
+        "from_spec": "diameter"
+      },
+      "length": {
+        "from_spec": "length"
+      }
+    },
+    "shape": "tube"
+  },
+  "field": [
+    {
+      "id": "l3-field",
+      "kind": "solenoid",
+      "peak": false,
+      "region": "l3-magnet",
+      "value": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "magnetic_field",
+        "display": "0.5 T",
+        "locator": "JINST 3 S08002, section 1.2.2",
+        "note": "",
+        "quote": "in a moderate field of 0.5 T",
+        "sources": [
+          "src:colliders-lhc-alice-detector-jinst-2008"
+        ],
+        "unit": "T",
+        "value": 0.5,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "id": "muon-dipole-field",
+      "kind": "dipole",
+      "peak": false,
+      "region": "muon-dipole",
+      "value": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "magnetic_field",
+        "display": "0.67 T",
+        "locator": "JINST 3 S08002, section 2.3.2, Dipole",
+        "note": "Nominal; 3 T m integrated.",
+        "quote": "The magnetic flux density (Bnom = 0.67 T, 3 Tm field integral between IP and muon filter)",
+        "sources": [
+          "src:colliders-lhc-alice-detector-jinst-2008"
+        ],
+        "unit": "T",
+        "value": 0.67,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
+  "frame": {
+    "origin": "The collision point. z points along the beam towards the muon arm, opposite to ALICE's own z axis."
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "500 cm",
+          "locator": "JINST 3 S08002, section 3.2.2, Detector layout",
+          "note": "Active volume.",
+          "quote": "the active volume has an inner radius of about 85 cm, an outer radius of about 250 cm, and an overall length along the beam direction of 500 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 500,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "848 mm",
+          "locator": "JINST 3 S08002, table 3.12, row Radial position (active volume)",
+          "note": "Inner edge of the active gas, not of the containment vessel (606.5 mm).",
+          "quote": "848 < r < 2466 mm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 848,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2466 mm",
+          "locator": "JINST 3 S08002, table 3.12, row Radial position (active volume)",
+          "note": "Outer edge of the active gas; the containment vessel reaches 2780 mm.",
+          "quote": "848 < r < 2466 mm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 2466,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "tpc",
+      "name": "Time Projection Chamber (TPC)",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "A large gas-filled drum. Charged particles leave trails of electrons that drift to the ends, giving each track many points."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "7.8 m",
+          "locator": "JINST 3 S08002, section 3.3.2, Detector layout",
+          "note": "Overall length of a super module; the active length is 7 m.",
+          "quote": "the overall length of the entire super module is 7.8 m",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 7.8,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.90 m",
+          "locator": "JINST 3 S08002, table 1.1, position column (inner and outer radius)",
+          "note": "",
+          "quote": "TRD ±0.84 2.90, 3.68",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 2.9,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.68 m",
+          "locator": "JINST 3 S08002, table 1.1, position column (inner and outer radius)",
+          "note": "",
+          "quote": "TRD ±0.84 2.90, 3.68",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 3.68,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "trd",
+      "name": "Transition Radiation Detector (TRD)",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "Six layers of chambers that add track points and tell electrons apart from heavier particles."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "741 cm",
+          "locator": "JINST 3 S08002, section 3.4.2, Detector layout",
+          "note": "Active region.",
+          "quote": "The overall TOF barrel length is 741 cm (active region).",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 741,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "370 cm",
+          "locator": "JINST 3 S08002, section 3.4.2, Detector layout",
+          "note": "",
+          "quote": "inscribed in a cylindrical shell with an internal radius of 370 cm and an external one of 399 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 370,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "399 cm",
+          "locator": "JINST 3 S08002, section 3.4.2, Detector layout",
+          "note": "",
+          "quote": "inscribed in a cylindrical shell with an internal radius of 370 cm and an external one of 399 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 399,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "tof",
+      "name": "Time-Of-Flight (TOF) detector",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "Times each particle as it arrives. With its momentum, the time of flight tells which kind of particle it was."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "15.8 m",
+          "locator": "JINST 3 S08002, table 2.2, L3 solenoid magnet characteristics",
+          "note": "The yoke is eight-sided; it is drawn round.",
+          "quote": "Overall dimensions (D×L) … 15.8×14.1",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 15.8,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "14.1 m",
+          "locator": "JINST 3 S08002, table 2.2, L3 solenoid magnet characteristics",
+          "note": "",
+          "quote": "Overall dimensions (D×L) … 15.8×14.1",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 14.1,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5930 mm",
+          "locator": "JINST 3 S08002, table 2.2, L3 solenoid magnet characteristics",
+          "note": "The paper also gives an internal radius of 5.75 m and internal length of 12.1 m for the space inside the magnet (section 2.1.1).",
+          "quote": "Inner radius of coil … 5930",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 5930,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "l3-magnet",
+      "name": "L3 solenoid magnet",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A warm aluminium coil inside an eight-sided steel yoke, reused from the L3 experiment. Its field along the beam bends charged particles."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "9.87 m",
+          "locator": "JINST 3 S08002, section 2.3.2, Dipole",
+          "note": "Table 4.1 gives 9.94 m for the centre of the dipole coils.",
+          "quote": "The distance of the centre of the dipole yoke from the IP is 9.87 m.",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 9.87,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "dims": {
+        "gap": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.5 m",
+          "locator": "JINST 3 S08002, section 2.3.2, Dipole",
+          "note": "The poles slope: the free gap runs from 2.972 to 3.956 m (table 4.1). The gap is horizontal, as the field is.",
+          "quote": "The size (free gap between poles 3.5 m, height of the yoke 9 m, total weight about 900 t)",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 3.5,
+          "verified_at": "2026-12-22"
+        },
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "9 m",
+          "locator": "JINST 3 S08002, section 2.3.2, Dipole",
+          "note": "",
+          "quote": "The size (free gap between poles 3.5 m, height of the yoke 9 m, total weight about 900 t)",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 9,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.97 m",
+          "locator": "JINST 3 S08002, table 4.1, muon spectrometer, Dipole magnet",
+          "note": "Section 2.3.2 says the coils limit the length to 5 m.",
+          "quote": "Overall magnet length … 4.97 m",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 4.97,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.7 m",
+          "locator": "CERN TS-Note-2004-003, table 1, Overall Dimensions (H x W x L)",
+          "note": "Middle figure of H x W x L. A 2004 technical note; the detector paper gives no width.",
+          "quote": "Overall Dimensions(H x W x L) Value 0.67 3.00 3.30 1.97 5.86 590 3.46 1.00 10.9 30 835 9.0 x 6.7 x 5.0",
+          "sources": [
+            "src:alice-dipole-magnet-swoboda-2004"
+          ],
+          "unit": "m",
+          "value": 6.7,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "muon-dipole",
+      "name": "Muon spectrometer dipole magnet",
+      "role": "magnet",
+      "shape": "dipole",
+      "what": "A second magnet beside the barrel. Its sideways field bends muons going forward, so their momentum can be measured."
+    },
+    {
+      "beyond_envelope": "The published 26 m length is not centred on the collision point; the outline is drawn centred, so the muon arm reaches past it.",
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "2 stations",
+          "locator": "JINST 3 S08002, section 4.5, Trigger system",
+          "note": "Each station has two planes.",
+          "quote": "The trigger system consists of four RPC planes arranged in two stations, one metre apart from each other, placed behind the muon filter.",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        },
+        "height": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "~6.5 m",
+          "locator": "arXiv:2403.13618, section 2",
+          "note": "",
+          "quote": "Each detection plane is ∼5.5 m wide and ∼6.5 m tall",
+          "sources": [
+            "src:alice-muon-identifier-rpc-arxiv-2024"
+          ],
+          "unit": "m",
+          "value": 6.5,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1 m",
+          "locator": "JINST 3 S08002, section 4.5, Trigger system",
+          "note": "The two stations are one metre apart.",
+          "quote": "The trigger system consists of four RPC planes arranged in two stations, one metre apart from each other, placed behind the muon filter.",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 1,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "~5.5 m",
+          "locator": "arXiv:2403.13618, section 2",
+          "note": "Each detection plane. The paper calls the system the Muon Identifier, its later name.",
+          "quote": "Each detection plane is ∼5.5 m wide and ∼6.5 m tall",
+          "sources": [
+            "src:alice-muon-identifier-rpc-arxiv-2024"
+          ],
+          "unit": "m",
+          "value": 5.5,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "16 120 mm",
+          "locator": "JINST 3 S08002, table 4.1, Trigger chambers, row Longitudinal position of stations",
+          "note": "Distance from the collision point towards the muon arm.",
+          "quote": "−z = 16 120, 17 120 mm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 16120,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "muon-trigger",
+      "name": "Muon trigger chambers",
+      "role": "muon_system",
+      "shape": "plane_stack",
+      "what": "Two stations of flat gas chambers behind an iron wall. Only muons get this far, so a hit here flags a muon."
+    }
+  ],
+  "level": "layered",
+  "not_drawn": [
+    {
+      "name": "Inner Tracking System (SPD, SDD, SSD)",
+      "reason": "Six silicon layers at radii 3.9 to 43 cm. The paper gives only half-lengths (±14.1 to ±48.9 cm), which this format cannot yet hold."
+    },
+    {
+      "name": "Beam pipe",
+      "reason": "Its 4 m beryllium section (58 mm inside) sits from 0.37 m on one side to 3.59 m on the other; this format cannot yet place it."
+    },
+    {
+      "name": "Electromagnetic calorimeter (EMCal)",
+      "reason": "It covers only 107 degrees of the circle, at about 4.3 to 4.55 m radius, and we found no length for it."
+    },
+    {
+      "name": "Photon Spectrometer (PHOS)",
+      "reason": "It covers only 100 degrees of the circle below the barrel, and we found no length for it."
+    },
+    {
+      "name": "High-Momentum PID detector (HMPID)",
+      "reason": "Seven flat modules on one side of the barrel, 5 m from the beam. We found no overall sides for them."
+    },
+    {
+      "name": "Front absorber and beam shield",
+      "reason": "The absorber runs from 0.90 to 5.03 m along the muon arm, but we found no radii for it or the shield."
+    },
+    {
+      "name": "Muon tracking chambers",
+      "reason": "Five stations between 5.4 and 14.2 m. The paper gives their positions and areas, not their sides."
+    },
+    {
+      "name": "Muon filter (iron wall)",
+      "reason": "It is 1.2 m thick, but we found no width, height or position for it."
+    },
+    {
+      "name": "FMD, PMD, T0 and V0 detectors",
+      "reason": "Small detectors close to the beam pipe; no thickness is given to draw them as parts."
+    },
+    {
+      "name": "Zero Degree Calorimeters (ZDC)",
+      "reason": "They sit in the accelerator tunnel about 116 m away, outside this model."
+    },
+    {
+      "name": "Cosmic ray detector (ACORDE)",
+      "reason": "Scintillators on top of the L3 magnet; no overall size of the array is given."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "alice",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}
