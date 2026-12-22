@@ -50,12 +50,13 @@ function outlines(geom, view, hostGeom) {
       const axisIsDepth = axis === (view === 'end' ? 'z' : 'x');
       if (axisIsDepth) {
         const r = Math.max(from, to);
-        return [disc(cu, cv, geom.closed ? 0 : inner(r), r)];
+        // Through the middle of a closed vessel, its end walls are not met: a ring.
+        return [disc(cu, cv, inner(r), r)];
       }
       const t0 = geom.z0 + (axis === 'y' ? cv : cu);
       const t1 = geom.z1 + (axis === 'y' ? cv : cu);
       const p = axis === 'y' ? (t, r) => [cu + r, t] : (t, r) => [t, cv + r];
-      if (geom.closed && axis !== 'x') {
+      if (geom.closed) {
         const wall = geom.r1 - geom.r0;
         return [axis === 'y' ? hollowRect(cu - geom.r1, cu + geom.r1, t0, t1, wall)
           : hollowRect(t0, t1, cv - geom.r1, cv + geom.r1, wall)];
@@ -118,7 +119,7 @@ function outlines(geom, view, hostGeom) {
       const seen = new Map();
       for (const p of instances.offsets) seen.set(`${p[h].toFixed(2)},${p[1].toFixed(2)}`, p);
       return [...seen.values()].map((p) => (geom.kind === 'ground_units'
-        ? rect(p[h] - half, p[h] + half, p[1], p[1] + unit.max[1])
+        ? { ...rect(p[h] - half, p[h] + half, p[1], p[1] + unit.max[1]), mark: true }
         : { type: 'dot', at: [p[h], p[1]], r: half }));
     }
     default: throw new Error(`unknown geom kind: ${geom.kind}`);
@@ -143,6 +144,9 @@ export function flatOutlines(bundle, { view = 'side', hidden = [] } = {}) {
     };
   }).sort((a, b) => b.area - a.area);
 }
+
+// The smallest width and height of a station on the ground, pixels.
+const MARK = [2, 4];
 
 const esc = (text) => String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const n2 = (v) => Math.round(v * 100) / 100;
@@ -213,11 +217,19 @@ export function flatSvg(bundle, {
     ...(person ? ['person'] : []),
     ...(layers.some((l) => l.ghost) ? ['faint'] : []),
   ];
-  const footer = lineH * (1 + notes.length + Math.ceil(roles.length / perRow)) + 8;
+  const footerFor = (count) => lineH * (1 + count + Math.ceil(roles.length / perRow)) + 8;
+  // A ground array is far wider than its stations: keep a line for saying they are enlarged.
+  const marks = layers.flatMap((l) => l.shapes).filter((s) => s.mark);
+  let footer = footerFor(notes.length + (marks.length ? 1 : 0));
   const k = pxPerM ?? Math.min(
     (width - 2 * margin) / (right - left),
     Math.max(60, height - footer - 2 * margin) / (top - bottom),
   );
+  // A station smaller than MARK pixels is widened or raised to it, and the drawing says so.
+  const size = (s, d) => (Math.max(...s.points.map((p) => p[d])) - Math.min(...s.points.map((p) => p[d]))) * k;
+  const enlarged = marks.some((s) => size(s, 0) < MARK[0] || size(s, 1) < MARK[1]);
+  if (enlarged) notes.push('enlarged');
+  footer = footerFor(notes.length);
   const drawW = (right - left) * k;
   const drawH = (top - bottom) * k;
   const W = Math.ceil(Math.max(width, drawW + 2 * margin));
@@ -227,7 +239,20 @@ export function flatSvg(bundle, {
   const Y = (v) => n2(margin + (top - v) * k);
   const d = (points) => `M${points.map(([u, v]) => `${X(u)} ${Y(v)}`).join('L')}Z`;
 
+  const markPath = (points) => {
+    const us = points.map((p) => X(p[0]));
+    const vs = points.map((p) => Y(p[1]));
+    const wide = Math.max(Math.max(...us) - Math.min(...us), MARK[0]);
+    const tall = Math.max(Math.max(...vs) - Math.min(...vs), MARK[1]);
+    const u = n2((Math.max(...us) + Math.min(...us) - wide) / 2);
+    return `M${u} ${n2(Math.max(...vs))}v${n2(-tall)}h${n2(wide)}v${n2(tall)}Z`;
+  };
+
   const out = [];
+  // The ground goes under the parts, so that it does not hide what stands on it.
+  if (person) {
+    out.push(`<line x1="${X(left)}" y1="${Y(floor)}" x2="${X(right)}" y2="${Y(floor)}" stroke="${colours.floor}" stroke-width="1"/>`);
+  }
   for (const layer of layers) {
     const colour = roleColour(layer.role, theme);
     const chosen = layer.id === selected;
@@ -243,7 +268,7 @@ export function flatSvg(bundle, {
       } else if (s.type === 'dot') {
         out.push(`<circle cx="${X(s.at[0])}" cy="${Y(s.at[1])}" r="${n2(Math.max(s.r * k, 0.7))}" fill="${colour}" fill-opacity="${layer.ghost ? 0.15 : 0.9}"/>`);
       } else {
-        out.push(`<path d="${d(s.points)}${s.hole ? d(s.hole) : ''}" fill="${colour}" fill-opacity="${fill}" fill-rule="evenodd" stroke="${stroke}" stroke-width="${chosen ? 2 : 1}"${dash}/>`);
+        out.push(`<path d="${s.mark ? markPath(s.points) : d(s.points)}${s.hole ? d(s.hole) : ''}" fill="${colour}" fill-opacity="${fill}" fill-rule="evenodd" stroke="${stroke}" stroke-width="${chosen ? 2 : 1}"${dash}/>`);
       }
     }
     out.push('</g>');
@@ -253,7 +278,6 @@ export function flatSvg(bundle, {
   }
   if (person) {
     const tall = PERSON_HEIGHT_M;
-    out.push(`<line x1="${X(left)}" y1="${Y(floor)}" x2="${X(right)}" y2="${Y(floor)}" stroke="${colours.floor}" stroke-width="1"/>`);
     out.push(`<g data-figure="person" fill="${colours.person}"><path d="${d(BODY.map(([u, v]) => [personU + u * tall, floor + v * tall]))}"/>`
       + `<circle cx="${X(personU)}" cy="${Y(floor + 0.925 * tall)}" r="${n2(0.075 * tall * k)}"/></g>`);
     // A figure a few pixels tall still needs finding: a mark under it.
@@ -268,6 +292,7 @@ export function flatSvg(bundle, {
   for (const note of notes) {
     line += lineH;
     if (note === 'faint') out.push(text(margin, WORDS.faintNote));
+    else if (note === 'enlarged') out.push(text(margin, WORDS.enlargedNote));
     else {
       out.push(`<circle cx="${margin + 4}" cy="${n2(line - font / 3)}" r="4" fill="${colours.person}"/>`);
       out.push(text(margin + 14, `${WORDS.person}${PERSON_HEIGHT_M * k < 6 ? WORDS.tooSmall : ''}`));

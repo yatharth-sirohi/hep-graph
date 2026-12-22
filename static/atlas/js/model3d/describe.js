@@ -36,6 +36,7 @@ export const WORDS = Object.freeze({
   method: 'Every solid shape is drawn at one scale, in metres, from the numbers quoted beside it. '
     + 'Faint shapes have no sourced size. Colours show what a part does; they are not its real colours.',
   faintNote: 'Faint parts have no sourced size.',
+  enlargedNote: 'Stations are marked larger than they are.',
 });
 
 const ARRAYS = new Set(['string-array', 'surface-array']);
@@ -104,9 +105,15 @@ export function announceLayer(layer) {
 
 export const visibilityLabel = (layer, visible) => `${visible ? 'Hide' : 'Show'} ${layer.name}`;
 
-// "Silicon strip tracker" -> "silicon strip tracker"; "LXe", "TPC" and "Super-Kamiokande"
-// keep their capitals (only a plain capitalised first word is lowered).
-const lowerFirst = (name) => (/^[A-Z][a-z]+(?=$|[ ,])/.test(name) ? name[0].toLowerCase() + name.slice(1) : name);
+// "Silicon strip tracker" -> "silicon strip tracker". Only these ordinary first words are
+// lowered: a part is named as the experiment names it, so an unknown word may be a proper
+// name ("Borexino", "Cherenkov", "Daya Bay") and keeps its capital.
+const ORDINARY = new Set(('Active Argon Barrel Beam Brass Buffer Calorimeter Central Coil Cryostat Detector '
+  + 'Dipole Electromagnetic Endcap Endcaps Forward Hadron Hadronic Inner Instrumented Iron Lead Light '
+  + 'Liquid Magnet Main Mineral Muon Neutron Outer Photomultiplier Pixel Plastic Shield Silicon Solenoid '
+  + 'Steel Superconducting Surface Target Tank Time Toroid Tracker Tracking Transition Vertex Veto Water '
+  + 'Xenon').split(' '));
+const lowerFirst = (name) => (ORDINARY.has(name.split(/[ ,]/)[0]) ? name[0].toLowerCase() + name.slice(1) : name);
 
 /** The slider's value in words while walking. */
 export function walkText(distance, layer) {

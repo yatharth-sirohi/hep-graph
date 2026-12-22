@@ -224,6 +224,43 @@ console.log(JSON.stringify(Object.fromEntries(['strings', 'ground', 'sensors']
     assert all(math.hypot(*p) == pytest.approx(2.9 - 0.15) for p in got["sensors"]["full"]["offsets"])
 
 
+def test_sensors_sit_inside_the_walls_of_a_vessel() -> None:
+    got = _node(r"""
+const host = { kind: 'tube', axis: 'y', r0: 4, r1: 5, z0: -6, z1: 6, closed: true };
+console.log(JSON.stringify(S.solidsOf({ kind: 'surface_units', on: 'tank', count: 400, unit_d: 0.2 },
+  { hostGeom: host }).instances.offsets));
+""")
+    assert max(abs(p[1]) for p in got) == pytest.approx(6 - 1 - 0.1)  # inside the end walls
+    assert max(math.hypot(p[0], p[2]) for p in got) == pytest.approx(4 - 0.1)
+
+
+def test_flat_closed_vessels_lying_down() -> None:
+    got = _node(r"""
+const geom = { kind: 'tube', axis: 'x', r0: 4, r1: 5, z0: -11, z1: 11, closed: true };
+const b = { layers: [{ id: 'v', name: 'v', role: 'magnet', geom }], bounds: { min: [-11, -5, -5], max: [11, 5, 5] } };
+console.log(JSON.stringify(['end', 'side'].map((view) => F.flatOutlines(b, { view })[0].shapes)));
+""")
+    end, side = got
+    assert len(end) == 1  # one outline with the walls all round: the ends are closed
+    assert sorted({p[0] for p in end[0]["hole"]}) == [-10, 10]
+    assert max(math.hypot(*p) for p in side[0]["hole"]) == pytest.approx(4)  # through the middle: a ring
+
+
+def test_flat_ground_stations_stay_visible() -> None:
+    got = _node(r"""
+const geom = { kind: 'ground_units', count: 100, spacing: 1500, unit_d: 3.6, unit_height: 1.2 };
+const b = { name: 'a', template: 'surface-array', frame: {}, bounds: { min: [-8000, 0, -8000], max: [8000, 1.2, 8000] },
+  layers: [{ id: 'st', name: 'st', role: 'photodetectors', geom }] };
+console.log(JSON.stringify([F.flatSvg(b, { width: 336 }).svg, F.flatSvg(input.every_kind, { pxPerM: 20 }).svg]));
+""", _bundles())
+    far, near = got
+    marks = re.findall(r'<path d="M[\d.]+ ([\d.]+)v-([\d.]+)h([\d.]+)v[\d.]+Z"', far)
+    assert marks and all(float(tall) >= 4 and float(wide) >= 2 for _, tall, wide in marks)
+    assert far.index("<line") < far.index("<g data-layer")  # the ground is under the stations
+    assert "Stations are marked larger than they are." in far
+    assert "marked larger" not in near  # at 20 px per metre they are drawn to scale
+
+
 def test_the_innermost_part_holding_a_point() -> None:
     points = [[0.5, 0, 0], [1.22, 0, 0], [0, 1.5, 0], [-3.3, 0, 0], [0.5, 0, 12], [0.5, 0, -12], [50, 0, 0]]
     got = _node("console.log(JSON.stringify(input.points.map((p) => S.layerAt(input.bundle, p)?.id ?? null)));",
@@ -328,6 +365,7 @@ console.log(JSON.stringify([
   D.modelSubtitle(b), D.rowDetail(solenoid), D.rowDetail(ghost), D.announceLayer(solenoid),
   D.walkText(0.7, { name: 'Silicon strip tracker' }), D.walkText(12.34, null),
   D.walkText(2, { name: 'LXe target' }), D.walkText(3, { name: 'Super-Kamiokande inner tank' }),
+  D.walkText(4, { name: 'Borexino inner vessel' }), D.walkText(5, { name: 'Daya Bay target' }),
   D.listHeading('long-spectrometer'), D.listHeading('string-array'), D.listHeading('collider-barrel'),
 ]));
 """, _bundles())
@@ -340,6 +378,8 @@ console.log(JSON.stringify([
         "12 m, between parts",
         "2 m, in the LXe target",
         "3 m, in the Super-Kamiokande inner tank",
+        "4 m, in the Borexino inner vessel",
+        "5 m, in the Daya Bay target",
         "Parts, along the beam",
         "Parts",
         "Parts, from the inside out",
