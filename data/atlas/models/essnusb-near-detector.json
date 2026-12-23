@@ -3,7 +3,7 @@
     "sources": [
       "src:essnusb-cdr-2022"
     ],
-    "text": "Only the water tank of the proposed near detector, from the 2022 conceptual design. Its tracking detectors are not shown."
+    "text": "Only the water Cherenkov detector of the proposed near detector, from the 2022 conceptual design. Its pool and tracking detectors are not shown."
   },
   "detector_id": "detector:essnusb-near-detector",
   "field": [],
@@ -34,10 +34,10 @@
         }
       },
       "id": "water-tank",
-      "name": "Water tank (one part)",
+      "name": "Water Cherenkov detector (one part)",
       "role": "target_volume",
       "shape": "tube",
-      "what": "A planned tank of water lying along the beam, lined with light sensors, that would measure neutrino interactions close to the source."
+      "what": "A planned cylinder of light sensors on a frame, immersed in a pool of water, that would measure neutrino interactions close to the source. The paper calls this cylinder the tank."
     }
   ],
   "level": "shell",
@@ -51,7 +51,7 @@
       "reason": "No size is used in this outline."
     },
     {
-      "name": "Magnet and pool",
+      "name": "Magnet and water pool",
       "reason": "Not drawn in this outline."
     }
   ],
