@@ -1,0 +1,49 @@
+{
+  "date": "2025-05-15",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2505.10440, submission history",
+  "date_quote": "Submitted on 15 May 2025 (v1)",
+  "experiment_id": "experiment:legend",
+  "experiment_name": null,
+  "label": "GERDA, Majorana and LEGEND-200 combined (2025)",
+  "paper": {
+    "arxiv": "2505.10440",
+    "doi": "10.1103/25tk-nctn",
+    "journal": null,
+    "title": "First Results on the Search for Lepton Number Violating Neutrinoless Double Beta Decay with the LEGEND-200 Experiment"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "1.9 \\times 10^{26}",
+      "confidence": "verified",
+      "definition": "Combined GERDA, Majorana Demonstrator and LEGEND-200 (61.0 kg yr from LEGEND-200)",
+      "key": "ge76",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2505.10440, abstract",
+      "note": "The abstract's headline is the combined fit, not LEGEND-200 alone. The paper's sensitivity, 2.8×10^26 yr, is not plotted.",
+      "panel": "main",
+      "quote": "A combined analysis of data from GERDA, the MAJORANA DEMONSTRATOR, and LEGEND-200, ... sets a new observed lower limit at $T^{0\\nu}_{1/2} > 1.9 \\times 10^{26}$ yr (90% confidence level).",
+      "series": "ge76",
+      "side": "lower",
+      "unit": "yr",
+      "value": 1.9e+26,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:legend-200-first-0vbb-search-2025",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LEGEND-200 comb. 2025",
+  "slug": "legend-200-2025-double-beta",
+  "sources": [
+    "src:legend-200-first-0vbb-search-2025"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
