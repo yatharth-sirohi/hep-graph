@@ -63,6 +63,10 @@ export function printedNumber(text) {
     .replace(/\\(?:times|cdot)|×|·|(?<=\d)\s*x\s*(?=10)/g, ' × ')
     .replace(/10\^\{?\s*([+−-]?\d+)\s*\}?/g, (all, e) => `10${superscript(e.replace('−', '-'))}`)
     .replace(/× +10\s*([−-])(\d+)/g, (all, sign, e) => `× 10${superscript(`-${e}`)}`)
+    // A power of ten whose raised digits the text of the paper lost ("5.6 × 1022" is 10²²),
+    // and the same number in computer form ("1.8E24").
+    .replace(/× +10([1-9]\d)(?!\d|[.,]\d)/g, (all, e) => `× 10${superscript(e)}`)
+    .replace(/(?<=\d)E\+?(-?\d+)/g, (all, e) => ` × 10${superscript(e)}`)
     .replace(/[{}]/g, '')
     .replace(/\s+/g, ' ')
     // A gap left inside a number by a scanned page ("4 6" is 46). Groups of three digits
