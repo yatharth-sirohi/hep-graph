@@ -70,7 +70,8 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:minos-detector-paper-2008",
-    "src:minos-fermilab-news-2016-farewell"
+    "src:minos-fermilab-news-2016-farewell",
+    "src:minos-near-detector-numu-disappearance-2008"
   ],
   "specs": {
     "baseline": {
@@ -103,6 +104,21 @@
       "unit": "m",
       "value": 100,
       "verified_at": "2026-09-16"
+    },
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "3.8 m",
+      "locator": "arXiv:0711.0769, section III.C \"The Near Detector\"",
+      "note": "Steel plate.",
+      "quote": "Each steel plate has a “squashed-octagon” shape 6.2 m wide and 3.8 m high",
+      "sources": [
+        "src:minos-near-detector-numu-disappearance-2008"
+      ],
+      "unit": "m",
+      "value": 3.8,
+      "verified_at": "2026-12-22"
     },
     "magnetic_field": {
       "approx": false,
@@ -148,6 +164,21 @@
       "unit": "kt",
       "value": 0.98,
       "verified_at": "2026-09-16"
+    },
+    "width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "6.2 m",
+      "locator": "arXiv:0711.0769, section III.C \"The Near Detector\"",
+      "note": "Steel plate. A figure in arXiv:0910.2201 is labelled 4.8 m across.",
+      "quote": "Each steel plate has a “squashed-octagon” shape 6.2 m wide and 3.8 m high",
+      "sources": [
+        "src:minos-near-detector-numu-disappearance-2008"
+      ],
+      "unit": "m",
+      "value": 6.2,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",

@@ -1,0 +1,72 @@
+{
+  "configuration": {
+    "sources": [
+      "src:c2-gr-milagro-status-arxiv-2001"
+    ],
+    "text": "The central covered water pond of Milagro, without the outrigger tanks added around it."
+  },
+  "detector_id": "detector:milagro",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the pond"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "tank_height"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "80 m",
+          "locator": "arXiv:astro-ph/0110513, introduction",
+          "note": "Pond.",
+          "quote": "The core of the detector is a 60m x 80m x 8m pond",
+          "sources": [
+            "src:c2-gr-milagro-status-arxiv-2001"
+          ],
+          "unit": "m",
+          "value": 80,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "60 m",
+          "locator": "arXiv:astro-ph/0110513, introduction",
+          "note": "Pond.",
+          "quote": "The core of the detector is a 60m x 80m x 8m pond",
+          "sources": [
+            "src:c2-gr-milagro-status-arxiv-2001"
+          ],
+          "unit": "m",
+          "value": 60,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "pond",
+      "name": "Central water pond",
+      "role": "target_volume",
+      "shape": "box",
+      "what": "A covered pond of clear water with light sensors. Particles from cosmic showers make faint blue light as they cross it."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Outrigger tanks",
+      "reason": "Small water tanks spread irregularly around the pond; this outline shows the pond only."
+    },
+    {
+      "name": "Sloping sides, cover and light sensors",
+      "reason": "The pond is drawn as a plain box of its stated size."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "milagro",
+  "template": "water-tank",
+  "type": "detector_model"
+}

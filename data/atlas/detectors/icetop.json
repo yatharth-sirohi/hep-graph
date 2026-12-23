@@ -64,7 +64,8 @@
   "sources": [
     "src:icecube-official-detector-page",
     "src:icecube-official-quick-facts",
-    "src:icecube-nsf-south-pole-station"
+    "src:icecube-nsf-south-pole-station",
+    "src:geo-polar-icetop-detector-paper-2013"
   ],
   "specs": {
     "altitude": {
@@ -118,6 +119,21 @@
       "unit": "",
       "value": 81,
       "verified_at": "2026-09-16"
+    },
+    "station_spacing": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "125 m",
+      "locator": "arXiv:1207.6326, section 2.2 (PDF page 6)",
+      "note": "A mean grid spacing.",
+      "quote": "It consists of 162 ice Cherenkov tanks, placed at 81 stations and distributed over an area of 1 km2 on a grid with mean spacing of 125 m.",
+      "sources": [
+        "src:geo-polar-icetop-detector-paper-2013"
+      ],
+      "unit": "m",
+      "value": 125,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "active",
