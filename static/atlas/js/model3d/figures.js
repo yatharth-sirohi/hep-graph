@@ -1,0 +1,114 @@
+// figures.js — the person, the bus and the building that stand beside every model
+// (models 3.5). Their sizes are typical ones, not measurements of anything, and the
+// viewer says so (WORDS.figuresNote). Meshes are three.js objects; where the figures
+// stand is worked out by the pure `placeFigures`.
+
+import {
+  BufferAttribute, BufferGeometry, EdgesGeometry, Group, LineBasicMaterial, LineSegments,
+  Mesh, MeshLambertMaterial,
+} from '../../vendor/three/three.module.min.js';
+import { PERSON_HEIGHT_M } from '../views/scale-detectors.js';
+import { WORDS } from './describe.js';
+import { boxShell, sphereShell, tubeSector } from './shapes.js';
+
+/** Left to right by size. `size` is [along x, height, along z], metres. */
+export const FIGURES = Object.freeze([
+  { id: 'person', label: WORDS.person, size: [0.5, PERSON_HEIGHT_M, 0.3] },
+  { id: 'bus', label: WORDS.bus, size: [12, 3, 2.5] },
+  { id: 'building', label: WORDS.building, size: [15, 30, 15] },
+]);
+
+/** Bus and building are shown from the start when a model is at least this large, metres. */
+export const FIGURES_FROM_M = 5;
+
+/**
+ * Where each figure's base centre goes: in a row towards screen right of the first view,
+ * on the floor, outside the footprint `anchor` ({min, max}) of what it stands beside.
+ * `right` is screen right on the ground, [x, z] of length 1.
+ * Returns {person: [x, y, z], bus, building}.
+ */
+export function placeFigures(anchor, floor, right = [Math.SQRT1_2, -Math.SQRT1_2]) {
+  const [rx, rz] = right;
+  const centre = [(anchor.min[0] + anchor.max[0]) / 2, (anchor.min[2] + anchor.max[2]) / 2];
+  const half = [(anchor.max[0] - anchor.min[0]) / 2, (anchor.max[2] - anchor.min[2]) / 2];
+  const gap = Math.min(Math.max(0.6, 0.04 * (half[0] + half[1])), 4);
+  let along = Math.abs(rx) * half[0] + Math.abs(rz) * half[1]; // the silhouette's half width on screen
+  const places = {};
+  for (const { id, size: [w, , d] } of FIGURES) {
+    const reach = (Math.abs(rx) * w + Math.abs(rz) * d) / 2; // the figure's half width on screen
+    along += gap + reach;
+    const spot = () => [centre[0] + rx * along, floor, centre[1] + rz * along];
+    let at = spot();
+    // Never inside: step on until the footprints part.
+    while (Math.abs(at[0] - centre[0]) < half[0] + w / 2 + gap / 2
+      && Math.abs(at[2] - centre[1]) < half[1] + d / 2 + gap / 2) {
+      along += gap;
+      at = spot();
+    }
+    places[id] = at;
+    along += reach;
+  }
+  return places;
+}
+
+const box = (x0, x1, y0, y1, z0, z1) => boxShell({ x0, x1, y0, y1, z0, z1 });
+const moved = ({ positions, indices }, [dx, dy, dz]) => ({
+  positions: positions.map((v, i) => v + [dx, dy, dz][i % 3]), indices,
+});
+
+/** The closed solids of a figure standing with its base centre at the origin. */
+function parts(id) {
+  if (id === 'person') {
+    const h = PERSON_HEIGHT_M;
+    return [
+      box(-0.17, -0.03, 0, 0.47 * h, -0.08, 0.08), box(0.03, 0.17, 0, 0.47 * h, -0.08, 0.08),
+      box(-0.18, 0.18, 0.47 * h, 0.82 * h, -0.11, 0.11),
+      box(-0.25, -0.19, 0.45 * h, 0.81 * h, -0.05, 0.05), box(0.19, 0.25, 0.45 * h, 0.81 * h, -0.05, 0.05),
+      moved(sphereShell({ r1: 0.09 * h, segments: 12 }), [0, 0.91 * h, 0]),
+    ];
+  }
+  if (id === 'bus') {
+    const wheel = (x) => moved(tubeSector({ r1: 0.45, z0: -1.25, z1: 1.25, segments: 16 }), [x, 0.45, 0]);
+    return [box(-6, 6, 0.6, 3, -1.22, 1.22), box(-5.4, 5.4, 1.7, 2.6, -1.25, 1.25), wheel(-4), wheel(4)];
+  }
+  return [box(-7.5, 7.5, 0, 30, -7.5, 7.5)];
+}
+
+// The ten floors of the building, as outlines around it (and its windows' posts).
+function floorLines() {
+  const points = [];
+  const ring = (y) => {
+    const c = [[-7.5, -7.5], [7.5, -7.5], [7.5, 7.5], [-7.5, 7.5]];
+    c.forEach(([x, z], i) => points.push(x, y, z, c[(i + 1) % 4][0], y, c[(i + 1) % 4][1]));
+  };
+  for (let floor = 1; floor < 10; floor++) ring(floor * 3);
+  return points;
+}
+
+/**
+ * One figure as a Group (a mesh and its lines), its base centre at the origin.
+ * `colours` is palette.stageColours(theme).
+ */
+export function buildFigure(id, colours) {
+  const positions = [];
+  const indices = [];
+  for (const part of parts(id)) {
+    const base = positions.length / 3;
+    positions.push(...part.positions);
+    indices.push(...part.indices.map((i) => i + base));
+  }
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new BufferAttribute(new Float32Array(positions), 3));
+  geometry.setIndex(indices);
+  const colour = id === 'person' ? colours.person : colours.floor;
+  const group = new Group();
+  group.name = id;
+  group.add(new Mesh(geometry, new MeshLambertMaterial({ color: colour, flatShading: true })));
+  const edges = new EdgesGeometry(geometry, 30);
+  const lines = [...edges.getAttribute('position').array, ...(id === 'building' ? floorLines() : [])];
+  edges.dispose();
+  const outline = new BufferGeometry();
+  outline.setAttribute('position', new BufferAttribute(new Float32Array(lines), 3));
+  group.add(new LineSegments(outline, new LineBasicMaterial({ color: id === 'person' ? colours.person : colours.edge })));
+  return group;
+}
