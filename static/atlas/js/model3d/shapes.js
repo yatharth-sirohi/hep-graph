@@ -14,14 +14,22 @@
 //                 walls r1 - r0 thick (a cylindrical vessel)
 //   sphere        r0, r1; closed: true for a vessel
 //   cone          axis, r_from (at z0), r_to (at z1), z0, z1; wall (absent = solid)
-//   box           x0, x1, y0, y1, z0, z1; wall (absent = solid; a walled box is closed)
-//   planes        x0, x1, y0, y1 (one plane), z0, z1 (the stack), count (planes drawn,
-//                 at most 400); thickness (absent = 0.3 of the pitch)
+//   box           x0, x1, y0, y1, z0, z1; wall (absent = solid; a walled box is closed);
+//                 hole [width, height]: a beam hole along z through the middle
+//   planes        x0, x1, y0, y1, z0, z1 (the whole stack), axis 'x'|'y'|'z' (stacking,
+//                 default 'z'), count (planes drawn, at most 400); thickness (absent =
+//                 0.3 of the pitch)
 //   toroid        axis 'z', count, r0, r1, z0, z1
-//   dipole        x0, x1, y0, y1, z0, z1, gap (opening in y)
+//   dipole        x0, x1, y0, y1, z0, z1, gap, gap_axis 'x'|'y' (the direction across
+//                 which the gap opens, default 'y'); open along z
 //   strings       count, spacing, y0 (bottom), y1 (top), units_per_string, unit_d
 //   ground_units  count, spacing, unit_d (default 1), unit_height (default unit_d / 3)
-//   surface_units on (layer id), count, unit_d (default 0.3); needs that layer's geom
+//   surface_units on (layer id), count, unit_d (default 0.3), face 'inner' (default) |
+//                 'outer' | 'ends' (both end faces, from inside); needs that layer's geom
+//
+// Tube, cone and sphere may cover part of the circle: phi_from, phi_to in degrees, about
+// the shape's axis, from its first cross direction towards its second: x to y about z,
+// z to x about y (spheres too), y to z about x.
 
 /** Choices that are drawings, not measurements. */
 export const DRAWING = Object.freeze({
@@ -75,49 +83,85 @@ const AXIS = {
 };
 
 /**
- * Sweep a profile about an axis. `outer` and `inner` are equally long lists of [r, t]
- * from the low end to the high end; `cut` leaves out the quarter from 0 to 90 degrees.
+ * The parts of the circle to draw, in degrees: [[from, to]], from the sourced sector
+ * (absent: the whole circle), less the quarter from 0 to 90 when cut. A whole circle
+ * that is not cut is the single closed loop (`closedLoop`).
  */
-function revolve(outer, inner, { axis = 'z', cut = false, segments = DRAWING.segments } = {}) {
+export function azimuthSpans(from, to, cut = false) {
+  const whole = from === undefined || from === null || to - from >= 360 - 1e-9;
+  if (whole) return { spans: [cut ? [90, 360] : [0, 360]], closedLoop: !cut };
+  let spans = [[from, to]];
+  if (cut) {
+    for (const turn of [-720, -360, 0, 360]) {
+      spans = spans.flatMap(([a, b]) => [[a, Math.min(b, turn)], [Math.max(a, turn + 90), b]])
+        .filter(([a, b]) => b - a > 1e-9);
+    }
+  }
+  return { spans, closedLoop: false };
+}
+
+/** The angles (degrees) a span is drawn through: its ends and every grid angle between. */
+export function spanAngles([a, b], segments = DRAWING.segments) {
+  const step = 360 / (Math.max(4, Math.round(segments / 4) * 4));
+  const angles = [a];
+  for (let k = Math.floor(a / step) + 1; k * step < b - 1e-9; k++) {
+    if (k * step > a + 1e-9) angles.push(k * step);
+  }
+  angles.push(b);
+  return angles;
+}
+
+/**
+ * Sweep a profile about an axis. `outer` and `inner` are equally long lists of [r, t]
+ * from the low end to the high end; `phi` is a sourced [from, to] in degrees; `cut`
+ * leaves out the quarter from 0 to 90 degrees.
+ */
+function revolve(outer, inner, { axis = 'z', cut = false, segments = DRAWING.segments, phi = [] } = {}) {
   const to = AXIS[axis];
-  const full = Math.max(4, Math.round(segments / 4) * 4);
-  const first = cut ? full / 4 : 0;
-  const angle = (k) => ((k % full) / full) * TAU;
-  const at = ([r, t], k) => to(r * Math.cos(angle(k)), r * Math.sin(angle(k)), t);
+  const angle = (deg) => ((((deg % 360) + 360) % 360) / 360) * TAU;
+  const at = ([r, t], deg) => to(r * Math.cos(angle(deg)), r * Math.sin(angle(deg)), t);
+  const { spans, closedLoop } = azimuthSpans(phi[0], phi[1], cut);
   const b = builder();
   const n = outer.length - 1;
-  for (let k = first; k < full; k++) {
-    for (let i = 0; i < n; i++) {
-      b.quad(at(outer[i], k), at(outer[i], k + 1), at(outer[i + 1], k + 1), at(outer[i + 1], k));
-      b.quad(at(inner[i], k + 1), at(inner[i], k), at(inner[i + 1], k), at(inner[i + 1], k + 1));
+  for (const span of spans) {
+    const angles = spanAngles(span, segments);
+    for (let k = 0; k + 1 < angles.length; k++) {
+      const [p, q] = [angles[k], angles[k + 1]];
+      for (let i = 0; i < n; i++) {
+        b.quad(at(outer[i], p), at(outer[i], q), at(outer[i + 1], q), at(outer[i + 1], p));
+        b.quad(at(inner[i], q), at(inner[i], p), at(inner[i + 1], p), at(inner[i + 1], q));
+      }
+      b.quad(at(inner[0], p), at(inner[0], q), at(outer[0], q), at(outer[0], p));
+      b.quad(at(outer[n], p), at(outer[n], q), at(inner[n], q), at(inner[n], p));
     }
-    b.quad(at(inner[0], k), at(inner[0], k + 1), at(outer[0], k + 1), at(outer[0], k));
-    b.quad(at(outer[n], k), at(outer[n], k + 1), at(inner[n], k + 1), at(inner[n], k));
-  }
-  if (cut) {
+    if (closedLoop) continue;
+    const [first, last] = span;
     for (let i = 0; i < n; i++) {
       b.quad(at(inner[i], first), at(outer[i], first), at(outer[i + 1], first), at(inner[i + 1], first));
-      b.quad(at(outer[i], 0), at(inner[i], 0), at(inner[i + 1], 0), at(outer[i + 1], 0));
+      b.quad(at(outer[i], last), at(inner[i], last), at(inner[i + 1], last), at(outer[i + 1], last));
     }
   }
   return b.mesh();
 }
 
 /** An annular cylinder (r0 = 0: solid); `closed` adds end walls r1 - r0 thick. */
-export function tubeSector({ r0 = 0, r1, z0, z1, axis = 'z', cut = false, closed = false, segments }) {
+export function tubeSector({
+  r0 = 0, r1, z0, z1, axis = 'z', cut = false, closed = false, segments, phi_from: from, phi_to: upTo,
+}) {
   const wall = r1 - r0;
+  const phi = [from, upTo];
   if (closed && r0 > 0 && z1 - z0 > 2 * wall) {
     return revolve(
       [[0, z0], [r1, z0], [r1, z1], [0, z1]],
       [[0, z0 + wall], [r0, z0 + wall], [r0, z1 - wall], [0, z1 - wall]],
-      { axis, cut, segments },
+      { axis, cut, segments, phi },
     );
   }
-  return revolve([[r1, z0], [r1, z1]], [[closed ? 0 : r0, z0], [closed ? 0 : r0, z1]], { axis, cut, segments });
+  return revolve([[r1, z0], [r1, z1]], [[closed ? 0 : r0, z0], [closed ? 0 : r0, z1]], { axis, cut, segments, phi });
 }
 
 /** A spherical shell (r0 = 0: a ball), poles on the y axis. */
-export function sphereShell({ r0 = 0, r1, cut = false, segments }) {
+export function sphereShell({ r0 = 0, r1, cut = false, segments, phi_from: from, phi_to: upTo }) {
   const bands = Math.max(4, Math.round((segments ?? DRAWING.segments) / 4) * 2);
   const profile = (r) => Array.from({ length: bands + 1 }, (_, i) => {
     const a = (i / bands) * Math.PI;
@@ -126,13 +170,15 @@ export function sphereShell({ r0 = 0, r1, cut = false, segments }) {
   const outer = profile(r1);
   // A solid ball's inner profile is the axis itself, level by level with the outer one.
   const inner = r0 > 0 ? profile(r0) : outer.map(([, t]) => [0, t]);
-  return revolve(outer, inner, { axis: 'y', cut, segments });
+  return revolve(outer, inner, { axis: 'y', cut, segments, phi: [from, upTo] });
 }
 
 /** A frustum from r_from at z0 to r_to at z1, hollow when `wall` is given. */
-export function cone({ r_from: from, r_to: to, z0, z1, wall = 0, axis = 'z', cut = false, segments }) {
+export function cone({
+  r_from: from, r_to: to, z0, z1, wall = 0, axis = 'z', cut = false, segments, phi_from: phi0, phi_to: phi1,
+}) {
   const hole = (r) => (wall > 0 ? Math.max(0, r - wall) : 0);
-  return revolve([[from, z0], [to, z1]], [[hole(from), z0], [hole(to), z1]], { axis, cut, segments });
+  return revolve([[from, z0], [to, z1]], [[hole(from), z0], [hole(to), z1]], { axis, cut, segments, phi: [phi0, phi1] });
 }
 
 /** The closed surface of the filled cells of an axis-aligned grid. */
@@ -173,17 +219,24 @@ function gridSolid(xs, ys, zs, filled) {
   return b.mesh();
 }
 
-/** A box, hollow when `wall` is given; `cut` removes the quarter x > centre, y > centre. */
-export function boxShell({ x0, x1, y0, y1, z0, z1, wall = 0, cut = false }) {
+/**
+ * A box, hollow when `wall` is given, with a `hole` [width, height] through it along z;
+ * `cut` removes the quarter where the two coordinates `quarter` (0 = x, 1 = y, 2 = z) are
+ * both past the centre: x, y unless said otherwise.
+ */
+export function boxShell({ x0, x1, y0, y1, z0, z1, wall = 0, hole = null, cut = false, quarter = [0, 1] }) {
   const cx = (x0 + x1) / 2;
   const cy = (y0 + y1) / 2;
+  const mid = [cx, cy, (z0 + z1) / 2];
   const hollow = wall > 0 && 2 * wall < Math.min(x1 - x0, y1 - y0, z1 - z0);
   const xs = [x0, x1];
   const ys = [y0, y1];
   const zs = [z0, z1];
   if (hollow) { xs.push(x0 + wall, x1 - wall); ys.push(y0 + wall, y1 - wall); zs.push(z0 + wall, z1 - wall); }
-  if (cut) { xs.push(cx); ys.push(cy); }
-  return gridSolid(xs, ys, zs, (x, y, z) => !(cut && x > cx && y > cy)
+  if (hole) { xs.push(cx - hole[0] / 2, cx + hole[0] / 2); ys.push(cy - hole[1] / 2, cy + hole[1] / 2); }
+  if (cut) quarter.forEach((d) => [xs, ys, zs][d].push(mid[d]));
+  return gridSolid(xs, ys, zs, (x, y, z) => !(cut && quarter.every((d) => [x, y, z][d] > mid[d]))
+    && !(hole && Math.abs(x - cx) < hole[0] / 2 && Math.abs(y - cy) < hole[1] / 2)
     && !(hollow && x > x0 + wall && x < x1 - wall && y > y0 + wall && y < y1 - wall && z > z0 + wall && z < z1 - wall));
 }
 
@@ -227,11 +280,22 @@ export function racetrack({ r0, r1, z0, z1, section, phi = 0 }) {
   return b.mesh();
 }
 
+// x and y exchanged; the triangles are turned round, since exchanging two axes mirrors.
+function transposed({ positions, indices }) {
+  return {
+    positions: positions.map((v, i) => positions[i + [1, -1, 0][i % 3]]),
+    indices: indices.map((v, i) => indices[i + [0, 1, -1][i % 3]]),
+  };
+}
+
 /**
  * A dipole magnet: a window-frame yoke open along z, and two flat saddle coils on the
- * faces of the gap. Returns [yoke, upper coil, lower coil].
+ * faces of the gap, which opens across `gap_axis`. Returns [yoke, coil, coil].
  */
-export function dipoleYoke({ x0, x1, y0, y1, z0, z1, gap, cut = false }) {
+export function dipoleYoke({ x0, x1, y0, y1, z0, z1, gap, gap_axis: gapAxis = 'y', cut = false }) {
+  if (gapAxis === 'x') {
+    return dipoleYoke({ x0: y0, x1: y1, y0: x0, y1: x1, z0, z1, gap, cut }).map(transposed);
+  }
   const width = x1 - x0;
   const height = y1 - y0;
   const cx = (x0 + x1) / 2;
@@ -354,44 +418,68 @@ function reflected(geom) {
   return copy;
 }
 
-/** Where the units of a `surface_units` layer sit: just inside its host layer. */
+/** n points spread evenly over a disc of radius r, as [u, w]. */
+const discSpiral = (n, r) => Array.from({ length: n }, (_, k) => {
+  const q = r * Math.sqrt((k + 0.5) / n);
+  return [q * Math.cos(k * GOLDEN), q * Math.sin(k * GOLDEN)];
+});
+
+/**
+ * Where the units of a `surface_units` layer sit: just inside its host layer ('inner'),
+ * just outside it ('outer'), or on the inside of its two end faces ('ends').
+ */
 function surfacePoints(geom, host, d) {
   if (!host) throw new Error(`surface_units needs the geom of layer ${geom.on}`);
+  const face = geom.face ?? 'inner';
+  const out = face === 'outer' ? 1 : -1;
   const at = host.at ?? [0, 0, 0];
-  if (host.kind === 'sphere') {
-    const r = (host.r0 || host.r1) - d / 2;
+  if (host.kind === 'sphere' && face !== 'ends') {
+    const r = (face === 'outer' ? host.r1 : host.r0 || host.r1) + (out * d) / 2;
     return { points: spiralOnSphere(geom.count, r).map((p) => add(p, at)), axis: 'y', centre: at };
   }
+  const half = [Math.ceil(geom.count / 2), Math.floor(geom.count / 2)];
   if (host.kind === 'tube') {
     const axis = host.axis ?? 'z';
     const to = AXIS[axis];
     const wall = host.closed ? host.r1 - (host.r0 || host.r1) : 0;
     const mid = (host.z0 + host.z1) / 2;
-    const points = spiralOnCylinder(geom.count, (host.r0 || host.r1) - d / 2, host.z1 - host.z0 - 2 * wall - d)
+    const r = (face === 'outer' ? host.r1 : host.r0 || host.r1) + (out * d) / 2;
+    const height = host.z1 - host.z0 + (face === 'outer' ? d : -2 * wall - d);
+    const points = face === 'ends'
+      ? [1, -1].flatMap((side, i) => discSpiral(half[i], r).map(([u, v]) => add(to(u, v, mid + (side * height) / 2), at)))
       // spiralOnCylinder stands on y: y is the axial coordinate.
-      .map(([u, w, v]) => add(to(u, v, w + mid), at));
+      : spiralOnCylinder(geom.count, r, height).map(([u, w, v]) => add(to(u, v, w + mid), at));
     return { points, axis, centre: add(to(0, 0, mid), at) };
   }
   if (host.kind === 'box') {
-    const wall = host.wall ?? 0;
-    const size = [host.x1 - host.x0, host.y1 - host.y0, host.z1 - host.z0].map((v) => v - 2 * wall - d);
+    const wall = face === 'outer' ? 0 : host.wall ?? 0;
+    const size = [host.x1 - host.x0, host.y1 - host.y0, host.z1 - host.z0].map((v) => v + out * (2 * wall + d));
     const centre = add([(host.x0 + host.x1) / 2, (host.y0 + host.y1) / 2, (host.z0 + host.z1) / 2], at);
-    return { points: spreadOnBox(geom.count, size).map((p) => add(p, centre)), axis: 'z', centre };
+    const points = face === 'ends'
+      ? [1, -1].flatMap((side, i) => Array.from({ length: half[i] }, (_, k) => [
+        (((0.5 + k * 0.7548776662) % 1) - 0.5) * size[0],
+        (((0.5 + k * 0.5698402909) % 1) - 0.5) * size[1],
+        (side * size[2]) / 2,
+      ]))
+      : spreadOnBox(geom.count, size);
+    return { points: points.map((p) => add(p, centre)), axis: 'z', centre };
   }
-  throw new Error(`surface_units cannot sit on a ${host.kind}`);
+  throw new Error(`surface_units cannot sit on the ${face} of a ${host.kind}`);
 }
 
 // The two coordinates that are both positive in the removed quarter.
 const QUARTER = { z: [0, 1], y: [2, 0], x: [1, 2] };
 
-/** The centres of the planes of a stack, along z. */
+/** The centres of the planes of a stack, along its stacking axis. */
 export function planeCentres(geom) {
+  const axis = geom.axis ?? 'z';
+  const [low, high] = [geom[`${axis}0`], geom[`${axis}1`]];
   const n = Math.min(geom.count, DRAWING.maxPlanes);
-  const pitch = (geom.z1 - geom.z0) / n;
+  const pitch = (high - low) / n;
   const thickness = Math.min(geom.thickness ?? pitch * DRAWING.planeFill, pitch);
   // The first and last planes reach the ends of the stack.
-  const step = n > 1 ? (geom.z1 - geom.z0 - thickness) / (n - 1) : 0;
-  return { thickness, centres: Array.from({ length: n }, (_, i) => geom.z0 + thickness / 2 + i * step) };
+  const step = n > 1 ? (high - low - thickness) / (n - 1) : 0;
+  return { thickness, centres: Array.from({ length: n }, (_, i) => low + thickness / 2 + i * step) };
 }
 
 /** String positions [[x, z]] and the heights of the units on each string. */
@@ -430,10 +518,14 @@ export function solidsOf(geom, { cut = false, hostGeom = null, segments } = {}) 
   }
   const at = geom.at ?? [0, 0, 0];
   const out = { meshes: [], instances: null, lines: [] };
-  const moved = (...meshes) => { out.meshes = meshes.map((m) => offsetMesh(m, at)); return out; };
+  // A sector that lies wholly in the removed quarter leaves nothing to draw.
+  const moved = (...meshes) => {
+    out.meshes = meshes.filter((m) => m.indices.length).map((m) => offsetMesh(m, at));
+    return out;
+  };
   switch (geom.kind) {
     case 'tube': return moved(tubeSector({ ...geom, cut, segments }));
-    case 'sphere': return moved(sphereShell({ r0: geom.r0, r1: geom.r1, cut, segments }));
+    case 'sphere': return moved(sphereShell({ ...geom, cut, segments }));
     case 'cone': return moved(cone({ ...geom, cut, segments }));
     case 'box': return moved(boxShell({ ...geom, cut }));
     case 'dipole': return moved(...dipoleYoke({ ...geom, cut }));
@@ -449,11 +541,14 @@ export function solidsOf(geom, { cut = false, hostGeom = null, segments } = {}) 
     }
     case 'planes': {
       const { thickness, centres } = planeCentres(geom);
-      const cx = (geom.x0 + geom.x1) / 2;
-      const cy = (geom.y0 + geom.y1) / 2;
-      const mesh = boxShell({ x0: geom.x0 - cx, x1: geom.x1 - cx, y0: geom.y0 - cy, y1: geom.y1 - cy,
-        z0: -thickness / 2, z1: thickness / 2, cut });
-      out.instances = { mesh, offsets: centres.map((z) => add([cx, cy, z], at)) };
+      const axis = geom.axis ?? 'z';
+      const along = { x: 0, y: 1, z: 2 }[axis];
+      const mid = [(geom.x0 + geom.x1) / 2, (geom.y0 + geom.y1) / 2, (geom.z0 + geom.z1) / 2];
+      const half = [(geom.x1 - geom.x0) / 2, (geom.y1 - geom.y0) / 2, (geom.z1 - geom.z0) / 2];
+      half[along] = thickness / 2;
+      const mesh = boxShell({ x0: -half[0], x1: half[0], y0: -half[1], y1: half[1], z0: -half[2], z1: half[2],
+        cut, quarter: QUARTER[axis] });
+      out.instances = { mesh, offsets: centres.map((c) => add(mid.map((v, i) => (i === along ? c : v)), at)) };
       return out;
     }
     case 'strings': {
@@ -530,6 +625,13 @@ export function containsPoint(geom, point) {
   const p = [point[0] - at[0], point[1] - at[1], point[2] - at[2]];
   const axial = { x: 0, y: 1, z: 2 }[geom.axis ?? 'z'];
   const radius = Math.hypot(...p.filter((_, i) => i !== axial));
+  if (geom.phi_from !== undefined) {
+    const [a, b] = QUARTER[geom.kind === 'sphere' ? 'y' : geom.axis ?? 'z'];
+    const turn = (((Math.atan2(p[b], p[a]) * 180) / Math.PI - geom.phi_from) % 360 + 360) % 360;
+    if (turn > geom.phi_to - geom.phi_from + 1e-7 && turn < 360 - 1e-7) return false;
+  }
+  if (geom.hole && Math.abs(p[0] - (geom.x0 + geom.x1) / 2) < geom.hole[0] / 2
+    && Math.abs(p[1] - (geom.y0 + geom.y1) / 2) < geom.hole[1] / 2) return false;
   switch (geom.kind) {
     case 'tube': return within(p[axial], geom.z0, geom.z1) && within(radius, geom.closed ? 0 : geom.r0 ?? 0, geom.r1);
     case 'toroid': return within(p[2], geom.z0, geom.z1) && within(radius, geom.r0, geom.r1);
