@@ -195,6 +195,9 @@ def build(slug: str, template: str, detector: dict, shape: str | None = None):
             'confidence': 'verified', 'note': f'{TODO}: {item["what"]}; {where}',
             'sources': [TODO], 'quote': TODO, 'locator': TODO, 'verified_at': TODO}
         line = f'  {item["dim"]}: {item["what"]} -> ' + (f'specs.{spec}' if spec else 'in the model file')
+        if item['dim'] in ('d_in', 'd_out'):
+            line += (f'\n      If the source prints a radius, rename the dimension to r_{item["dim"][2:]} and write it in the '
+                     'model file; never double it.')
         for k in keys:
             if k in specs:
                 line += f'\n      specs.{k} exists but cannot be used: {usable(specs, k, item["count"])}'
@@ -237,18 +240,25 @@ def build(slug: str, template: str, detector: dict, shape: str | None = None):
     return record, lines
 
 
+def shown(url: str) -> str:
+    """A url a researcher may open: never inspirehep.net or Wikipedia."""
+    if any(host in url for host in ('inspirehep.net', 'wikipedia.org')):
+        return '(a site this project never opens: find the paper itself)'
+    return url
+
+
 def reading_list(root: Path, slug: str, detector: dict) -> list[str]:
     """The detector record's own sources and documents, detector papers and reports first."""
     rows = []
     for ident in detector.get('sources') or []:
         source = _read(root / 'sources' / f'{ident.removeprefix("src:")}.json') or {}
         rows.append((source.get('source_type') not in ('detector_paper', 'design_report', 'technical_design_report'),
-                     f'  {ident} [{source.get("source_type", "?")}] {source.get("url", "")}'))
+                     f'  {ident} [{source.get("source_type", "?")}] {shown(source.get("url", ""))}'))
     for path in sorted((root / 'documents').glob('*.json')):
         document = _read(path)
         if f'detector:{slug}' in document.get('owner_ids', []):
             rows.append((False, f'  {document["id"]} [{document.get("doc_type")}] '
-                                f'{(document.get("reference") or {}).get("url", "")}'))
+                                f'{shown((document.get("reference") or {}).get("url", ""))}'))
     return ['READ FIRST (the record\'s own sources and documents):',
             *([line for _, line in sorted(rows, key=lambda row: row[0])] or ['  none: search arXiv'])]
 

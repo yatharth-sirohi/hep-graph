@@ -120,6 +120,13 @@ def test_the_argon_volume_the_record_knows_is_taken(atlas):
     assert tool.build("x", "lar-box", {"specs": {}})[0]["layers"][0]["name"] == "Cryostat"
 
 
+def test_the_reading_list_never_offers_a_forbidden_site(capsys):
+    assert tool.main(["star", "--template", "collider-barrel"]) == 0
+    text = capsys.readouterr().err
+    assert "src:heavy-ions-star-detector-overview-inspire" in text  # the record does cite it ...
+    assert "inspirehep.net/" not in text                            # ... and the address is not offered
+
+
 def test_the_command_writes_offline_and_refuses(tmp_path, monkeypatch, capsys):
     def offline(*args, **kwargs):
         raise AssertionError("the scaffold tool must not use the network")
