@@ -8,6 +8,10 @@
 .ch-tone-s4 { --tone: var(--limit-4); }
 .ch-tone-s5 { --tone: var(--limit-5); }
 
+/* A name's leader is dashed: a solid one running up or down from a mark reads as a longer
+   error bar. */
+.pp-figure .ch-leader,
+.topic-figure .ch-leader { stroke-dasharray: 2 3; }
 .pp-figure .ch-bound-line.is-replaced,
 .topic-figure .ch-bound-line.is-replaced { opacity: 0.45; }
 .pp-figure .ch-errbar-bare,

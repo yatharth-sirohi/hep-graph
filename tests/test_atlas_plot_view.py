@@ -469,3 +469,22 @@ def test_one_paper_is_named_once_and_a_replaced_range_is_faint():
     assert out["history"]["y"] == "sin²θ₂₃"
     assert out["plane"]["replaced"] == ["old#k"]
     assert "Hollow or faint: replaced by a later result of the same experiment" in out["plane"]["legend"]
+
+
+LEADER = r"""
+import fs from 'node:fs';
+const { placeLabels } = await import(`${process.argv[1]}/chart.js`);
+const items = [{ id: 'a', x: 200, y: 200, r: 8, w: 90, h: 16, priority: 0, ...JSON.parse(fs.readFileSync(0, 'utf8')) }];
+// The near places are taken, and so is the place centred over or under the mark.
+const obstacles = [{ x: 90, y: 180, w: 220, h: 40 }, { x: 156, y: 100, w: 3, h: 80 }, { x: 156, y: 220, w: 3, h: 80 }];
+const spot = placeLabels(items, { x0: 0, y0: 0, x1: 400, y1: 400 }, { obstacles, clearLeaders: true }).get('a');
+const end = { x: Math.max(spot.x, Math.min(200, spot.x + spot.w)), y: Math.max(spot.y, Math.min(200, spot.y + spot.h)) };
+console.log(JSON.stringify({ dx: Math.abs(end.x - 200), off: Math.abs(spot.x + spot.w / 2 - 200) }));
+"""
+
+
+def test_a_name_set_aside_does_not_hide_its_leader_in_its_own_bar():
+    free = run(LEADER, [str(VIEWS)], json.dumps({}))
+    assert free["dx"] < 8 and free["off"] > 90 / 4          # the case: straight up or down, off to a side
+    barred = run(LEADER, [str(VIEWS)], json.dumps({"bar": [100, 300]}))
+    assert barred["dx"] >= 8 or barred["off"] <= 90 / 4

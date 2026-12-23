@@ -203,6 +203,14 @@ export function placeLabels(items, bounds, options = {}) {
     const at = Math.max(0, Math.min(1, ((o.x - line.x1) * dx + (o.y - line.y1) * dy) / (dx * dx + dy * dy || 1)));
     return o !== self && Math.hypot(o.x - line.x1 - at * dx, o.y - line.y1 - at * dy) < o.r;
   }).length;
+  // A leader that runs up or down its own mark's error bar (`bar`: its top and bottom in
+  // pixels) cannot be seen. A name centred over or under the bar still reads as that mark's; one
+  // off to a side then seems to belong to whatever it stands beside.
+  const hiddenLeader = (rect, it) => {
+    if (!it.bar || Math.abs(rect.x + rect.w / 2 - it.x) <= rect.w / 4) return false;
+    const line = leaderTo(it, rect);
+    return Math.abs(line.x2 - line.x1) < 8 && (line.y2 < line.y1 ? it.bar[0] < it.y : it.bar[1] > it.y);
+  };
   const inside = (rect) => rect.x >= bounds.x0 && rect.y >= bounds.y0 && rect.x + rect.w <= bounds.x1 && rect.y + rect.h <= bounds.y1;
 
   const cost = (rect, self) => {
@@ -283,6 +291,7 @@ export function placeLabels(items, bounds, options = {}) {
         const rect = { x: candidate.x, y: candidate.y, w: candidate.w, h: candidate.h };
         let c = cost(rect, it) + (candidate.leader ? 30 + near(it, rect) : 0);
         if (options.clearLeaders && candidate.leader) c += 300 * through(leaderTo(it, rect)) + 900 * over(leaderTo(it, rect), it);
+        if (candidate.leader && hiddenLeader(rect, it)) c += 600;
         if (!best || c < best.c) best = { c, rect, leader: candidate.leader };
         if (c === 0) break;
       }
@@ -978,7 +987,8 @@ export function createChart(container, spec) {
       const w = (box && box.width > 0 ? box.width + 2 : estimateWidth(label, labelSize)) + (spec.roving ? 8 : 0);
       const hgt = box && box.height > 0 ? box.height : labelSize * 1.25;
       const part = next.get(point.id);
-      items.push({ id: point.id, x: part.cx, y: part.cy, r: markR + 1, w, h: hgt, priority: point.priority || 0, side: point.labelSide || null });
+      const bar = spec.roving && point.yErr ? point.yErr.map((v) => pixel(ys, v)).sort((p, q) => p - q) : null;
+      items.push({ id: point.id, x: part.cx, y: part.cy, r: markR + 1, w, h: hgt, priority: point.priority || 0, side: point.labelSide || null, bar });
     }
     const segments = [];
     for (const line of spec.lines || []) {
