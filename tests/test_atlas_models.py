@@ -473,6 +473,7 @@ def test_every_new_form_resolves(atlas, context):
     assert "896 planes" in out["text"]
     assert (geom["sideways"]["x0"], geom["sideways"]["x1"], geom["sideways"]["z0"]) == (-2, 2, -2.5)
     assert (geom["floors"]["y0"], geom["floors"]["y1"]) == (-4, 4)  # four planes, 2 m apart
+    assert geom["floors"]["pitch"] == 2 and "pitch" not in geom["sideways"]
     assert (geom["coils"]["z0"], geom["coils"]["z1"], geom["coils"]["r1"]) == (-12.65, 12.65, 10.05)
     assert geom["outer-pmts"]["face"] == "outer" and geom["end-pmts"]["face"] == "ends"
     assert (geom["lines"]["y0"], geom["lines"]["y1"]) == (-2450, -2100)
@@ -594,7 +595,8 @@ def test_what_python_resolves_is_what_shapes_js_draws(atlas):
 const out = input.bundles.map((bundle) => Object.fromEntries(bundle.layers.map((layer) => {
   const host = bundle.layers.find((l) => l.id === layer.geom.on)?.geom ?? null;
   const solids = S.solidsOf(layer.geom, { hostGeom: host });
-  return [layer.id, { bounds: S.geomBounds(layer.geom, { hostGeom: host }),
+  return [layer.id, { centres: layer.geom.kind === 'planes' ? S.planeCentres(layer.geom).centres : null,
+    bounds: S.geomBounds(layer.geom, { hostGeom: host }),
     drawn: solids.meshes.length + solids.lines.length + (solids.instances?.offsets.length ?? 0) }];
 })));
 const flat = input.bundles.flatMap((bundle) => ['side', 'end'].map((view) => F.flatSvg(bundle, { view }).svg));
@@ -605,6 +607,10 @@ console.log(JSON.stringify({ out, flat, grid: S.hexGrid(200, 125) }));
         for row in side["layers"]:
             geom = row["geom"]
             assert drawn[row["id"]]["drawn"], row["id"]
+            if "pitch" in geom:  # a sourced spacing is the spacing drawn
+                centres = drawn[row["id"]]["centres"]
+                assert [b - a for a, b in zip(centres, centres[1:])] == pytest.approx(
+                    [geom["pitch"]] * (len(centres) - 1)), row["id"]
             low, high = models.geom_bounds(geom, by_id.get(geom.get("on")))
             theirs = drawn[row["id"]]["bounds"]
             if geom["kind"] == "surface_units":  # Python takes the host's box; the units stay in it

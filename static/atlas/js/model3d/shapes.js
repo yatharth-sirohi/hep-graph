@@ -18,7 +18,9 @@
 //                 hole [width, height]: a beam hole along z through the middle
 //   planes        x0, x1, y0, y1, z0, z1 (the whole stack), axis 'x'|'y'|'z' (stacking,
 //                 default 'z'), count (planes drawn, at most 400); thickness (absent =
-//                 0.3 of the pitch)
+//                 0.3 of the pitch). pitch (only when sourced): the planes stand exactly
+//                 that far apart about the middle of the stack; without it the first
+//                 and last planes reach the ends
 //   toroid        axis 'z', count, r0, r1, z0, z1
 //   dipole        x0, x1, y0, y1, z0, z1, gap, gap_axis 'x'|'y' (the direction across
 //                 which the gap opens, default 'y'); open along z
@@ -475,8 +477,12 @@ export function planeCentres(geom) {
   const axis = geom.axis ?? 'z';
   const [low, high] = [geom[`${axis}0`], geom[`${axis}1`]];
   const n = Math.min(geom.count, DRAWING.maxPlanes);
-  const pitch = (high - low) / n;
+  const pitch = geom.pitch ?? (high - low) / n;
   const thickness = Math.min(geom.thickness ?? pitch * DRAWING.planeFill, pitch);
+  if (geom.pitch) {
+    const mid = (low + high) / 2;
+    return { thickness, centres: Array.from({ length: n }, (_, i) => mid + (i - (n - 1) / 2) * pitch) };
+  }
   // The first and last planes reach the ends of the stack.
   const step = n > 1 ? (high - low - thickness) / (n - 1) : 0;
   return { thickness, centres: Array.from({ length: n }, (_, i) => low + thickness / 2 + i * step) };

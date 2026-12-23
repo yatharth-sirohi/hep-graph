@@ -168,7 +168,12 @@ def _own_bounds(geom: dict, host: dict | None) -> tuple[list[float], list[float]
     if kind in ('box', 'dipole'):
         return ([geom['x0'], geom['y0'], geom['z0']], [geom['x1'], geom['y1'], geom['z1']])
     if kind == 'planes':
-        return ([geom['x0'], geom['y0'], geom['z0']], [geom['x1'], geom['y1'], geom['z1']])
+        low, high = [geom['x0'], geom['y0'], geom['z0']], [geom['x1'], geom['y1'], geom['z1']]
+        if 'pitch' in geom:  # the outer planes stand inside the stack's ends
+            i, pitch = _AXIS[geom['axis']], geom['pitch']
+            mid, half = (low[i] + high[i]) / 2, ((geom['count'] - 1) + PLANE_FILL) * pitch / 2
+            low[i], high[i] = mid - half, mid + half
+        return low, high
     if kind == 'tube':
         inner = 0.0 if geom.get('closed') else geom['r0']
         return _box_of(_round_points(
@@ -581,6 +586,8 @@ class _Reader:
             else:
                 drawn = min(v['count'], MAX_PLANES)
                 geom.update(kind='planes', axis=layer.get('axis', 'z'), count=drawn)
+                if 'pitch' in v and drawn == v['count']:
+                    geom['pitch'] = v['pitch']
                 if drawn < v['count']:
                     notes.append(NOTE_PLANES.format(n=drawn, count=v['count']))
         elif shape == 'string_array':
@@ -1223,7 +1230,7 @@ def _layer_words(layer: dict, geoms: dict) -> str:
         return f'{g["count"]:,} stations on the ground, {_metres(g["spacing"])} apart'
     if kind == 'surface_units':
         return f'{g["count"]:,} of them on the {geoms[g["on"]]["name"]}'
-    x, y, z = _extents(g)
+    x, y, z = (g['x1'] - g['x0'], g['y1'] - g['y0'], g['z1'] - g['z0']) if kind == 'planes' else _extents(g)
     size = f'{_metres(x)} wide, {_metres(y)} tall and {_metres(z)} long'
     if kind == 'planes':
         count = next((f['quantity']['value'] for f in layer['facts'] if f['label'] == 'Number'), g['count'])
