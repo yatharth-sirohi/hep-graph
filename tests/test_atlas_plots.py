@@ -1,0 +1,464 @@
+"""The physics plots (A33): the rules of hepgraph/atlas/plots.py and the bundles it builds.
+
+The shipped plot and measurement files must validate; each rule is shown to fire on a
+broken copy of a real file; each point kind has one valid example; and every authored point
+must reach its bundle with its quote and source.
+"""
+from __future__ import annotations
+
+import copy
+import datetime as dt
+import json
+import re
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import pytest
+
+from hepgraph.atlas import build, load, plots, schema, validate
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data" / "atlas"
+DAY = dt.date(2026, 12, 22)
+
+DAYA, KAMLAND, PROSPECT = "daya-bay-2016-mixing", "kamland-zen-2024-double-beta", "prospect-2018-sterile"
+
+
+@pytest.fixture(scope="module")
+def atlas():
+    loaded = load.load_atlas(DATA)
+    assert not loaded.problems
+    return loaded
+
+
+@pytest.fixture
+def records(atlas):
+    """Copies of the plots and measurement files to break; the atlas is restored after."""
+    kept = atlas.plots, atlas.measurements
+    atlas.plots, atlas.measurements = copy.deepcopy(kept[0]), copy.deepcopy(kept[1])
+    yield atlas
+    atlas.plots, atlas.measurements = kept
+
+
+def context(atlas):
+    return validate._Context(atlas=atlas, build_date=DAY, raw=validate._RawIndex(), selection="2026-12")
+
+
+def findings(atlas):
+    return list(plots.check(context(atlas)))
+
+
+def rules(atlas):
+    return {finding.rule for finding in findings(atlas)}
+
+
+def panel(atlas, plot, panel_id):
+    return next(p for p in atlas.plots[plot]["panels"] if p["id"] == panel_id)
+
+
+def point(atlas, slug):
+    return atlas.measurements[slug]["points"][0]
+
+
+def copy_of(atlas, slug, new, **changes):
+    record = copy.deepcopy(atlas.measurements[slug])
+    record.update(slug=new, **changes)
+    atlas.measurements[new] = record
+    return record
+
+
+# ---------------------------------------------------------------------------
+# The shipped data
+# ---------------------------------------------------------------------------
+
+def test_shipped_plots_validate(atlas):
+    assert findings(atlas) == []
+    assert sorted(atlas.plots) == sorted([
+        "neutrino-mixing", "double-beta-decay", "proton-decay", "axion-coupling", "neutrino-mass",
+        "muon-g-2", "higgs-mass", "w-mass", "rare-kaon-decays", "sterile-neutrinos", "wimp-si"])
+    assert {DAYA, KAMLAND, PROSPECT} <= set(atlas.measurements)
+
+
+def test_the_worked_files_cover_a_value_a_limit_and_a_curve(atlas):
+    assert [point(atlas, slug)["kind"] for slug in (DAYA, KAMLAND, PROSPECT)] == ["value", "limit", "curve"]
+    curve = point(atlas, PROSPECT)
+    assert curve["table"]["rows"] == len(curve["segments"][0]) == 174
+    assert curve["segments"][0][0] == [1.001656, 0.187532]          # [mixing, mass splitting]
+
+
+# ---------------------------------------------------------------------------
+# Every rule fires
+# ---------------------------------------------------------------------------
+
+def _too_few(a):
+    a.plots["neutrino-mixing"]["status"] = "published"
+
+
+def _bands(a):
+    for number in (1, 2):
+        record = copy_of(a, DAYA, f"fit-{number}", role="average", experiment_id=None,
+                         experiment_name="A combined fit",
+                         paper={"arxiv": f"9999.0000{number}", "title": "A fit"})
+        record["points"][0]["series"] = "average"
+
+
+def _duplicate(a):
+    copy_of(a, DAYA, "daya-bay-again", experiment_id=None, experiment_name="Daya Bay again")
+
+
+def _same_experiment(a):
+    copy_of(a, DAYA, "daya-bay-other-paper", paper={"arxiv": "9999.00001", "title": "Another"})
+
+
+BROKEN = {
+    "plot-definition": lambda a: panel(a, "neutrino-mixing", "theta13")["series"][1].update(style=0),
+    "plot-topic": lambda a: a.plots["w-mass"]["topics"][0].update(topic_id="topic:no-such"),
+    "plot-words": lambda a: panel(a, "w-mass", "main").update(lede="There are 3 numbers."),
+    "plot-too-few": _too_few,
+    "plot-bands": _bands,
+    "measurement-reference": lambda a: a.measurements[DAYA].update(experiment_id="experiment:no-such"),
+    "measurement-paper": lambda a: a.measurements[DAYA]["paper"].update(arxiv=None, doi=None),
+    "measurement-date": lambda a: a.measurements[DAYA].update(date="2030-01-01"),
+    "measurement-kind": lambda a: point(a, DAYA).update(kind="curve"),
+    "measurement-number": lambda a: point(a, DAYA)["uncertainties"][0].update(minus=0),
+    "measurement-domain": lambda a: panel(a, "neutrino-mixing", "theta13")["y"].update(domain=[0, 0.05]),
+    "measurement-unit": lambda a: point(a, DAYA).update(unit="yr"),
+    "measurement-quote": lambda a: point(a, DAYA).update(as_written="0.0999", value=0.0999),
+    "measurement-written": lambda a: point(a, DAYA).update(value=0.0842),
+    "measurement-conversion": lambda a: point(a, DAYA).update(
+        conversion={"rule": "scale", "inputs": {"factor": 10}}),
+    "measurement-table": lambda a: point(a, PROSPECT)["table"].update(rows=999),
+    "measurement-superseded": lambda a: a.measurements[DAYA].update(superseded_by="no-such-file"),
+    "measurement-example": lambda a: point(a, DAYA).update(note="EXAMPLE only."),
+    "measurement-duplicate": _duplicate,
+    "measurement-same-experiment": _same_experiment,
+    "confidence-note-required": lambda a: point(a, DAYA).update(confidence="derived"),
+}
+
+
+@pytest.mark.parametrize("rule", sorted(BROKEN))
+def test_every_rule_fires(records, rule):
+    BROKEN[rule](records)
+    found = findings(records)
+    assert {finding.rule for finding in found} == {rule}, [str(f) for f in found]
+    level = "warning" if rule == "measurement-same-experiment" else "error"
+    assert {finding.level for finding in found} == {level}
+
+
+def test_every_rule_of_the_module_has_a_case():
+    source = (ROOT / "hepgraph" / "atlas" / "plots.py").read_text(encoding="utf-8")
+    named = set(re.findall(r"'((?:plot|measurement)-[a-z-]+)'", source))
+    assert named == {rule for rule in BROKEN if rule.startswith(("plot-", "measurement-"))}
+
+
+@pytest.mark.parametrize("break_it, rule", [
+    (lambda a: a.measurements[KAMLAND].update(result_id="result:prospect-first-oscillation-search-2018"),
+     "measurement-reference"),
+    (lambda a: a.measurements[KAMLAND]["paper"].update(arxiv="1111.11111"), "measurement-reference"),
+    (lambda a: a.measurements[DAYA].update(experiment_name="Daya Bay"), "measurement-reference"),
+    (lambda a: a.measurements[DAYA].update(sources=["src:nowhere"]), "measurement-reference"),
+    (lambda a: a.measurements[DAYA].update(plot="wimp-si"), "measurement-reference"),
+    (lambda a: point(a, DAYA).update(series="nobody"), "measurement-reference"),
+    (lambda a: point(a, DAYA)["uncertainties"][1].update(plus=0.0091), "measurement-written"),
+    (lambda a: point(a, KAMLAND).update(value=3.8e25), "measurement-written"),
+    (lambda a: point(a, KAMLAND).update(uncertainties=[{"type": "stat"}]), "measurement-kind"),
+    (lambda a: point(a, KAMLAND).pop("level"), "measurement-kind"),
+    (lambda a: point(a, KAMLAND)["level"].update(value=90), "measurement-number"),
+    (lambda a: point(a, PROSPECT).update(allowed=True), "measurement-kind"),
+    (lambda a: point(a, PROSPECT)["segments"][0][3].__setitem__(1, -1.0), "measurement-number"),
+    (lambda a: point(a, PROSPECT)["table"].update(sha256="abc"), "measurement-table"),
+    (lambda a: point(a, PROSPECT).update(thinned=True), "measurement-table"),
+    (lambda a: a.measurements[DAYA].pop("date_quote"), "measurement-date"),
+])
+def test_more_ways_to_break_a_file(records, break_it, rule):
+    break_it(records)
+    assert rules(records) == {rule}, [str(f) for f in findings(records)]
+
+
+# ---------------------------------------------------------------------------
+# Kinds the three worked files do not have
+# ---------------------------------------------------------------------------
+
+def add(atlas, slug, plot, points, **changes):
+    record = copy_of(atlas, DAYA, slug, plot=plot, experiment_id=None, experiment_name="A test group",
+                     paper={"arxiv": f"test/{slug}", "title": "A test paper"}, **changes)
+    record["points"] = [{"key": f"k{index}", "unit": panel(atlas, plot, p["panel"])["y"]["unit"],
+                         "locator": "abstract", "confidence": "verified", "verified_at": "2026-12-22", **p}
+                        for index, p in enumerate(points)]
+    return record
+
+
+CL = {"value": 0.9, "display": "90% CL", "method": None}
+
+
+def test_an_interval_a_conversion_and_a_row_not_drawn_are_accepted(records):
+    add(records, "test-history", "neutrino-mixing", [
+        {"panel": "theta13", "series": "other", "kind": "interval", "lo": 0.03, "hi": 0.28, "level": CL,
+         "as_written": ["0.03", "0.28"], "quote": "0.03 < sin^2 < 0.28 at 90% CL"},
+        {"panel": "theta12", "series": "sno", "kind": "value", "value": 0.47 / 1.47, "as_written": "0.47",
+         "conversion": {"rule": "sin2-from-tan2"}, "confidence": "derived", "note": "The paper gives tan².",
+         "uncertainties": [{"type": "total", "minus": 0.47 / 1.47 - 0.42 / 1.42,
+                            "plus": 0.52 / 1.52 - 0.47 / 1.47, "as_written": "0.05"}],
+         "quote": "tan^2 = 0.47 ± 0.05"},
+        {"panel": "dm2-32", "series": "other", "kind": "value", "draw": False, "why_not": "Only a figure.",
+         "quote": "the allowed region is shown in the figure"},
+    ])
+    assert findings(records) == []
+    converted = records.measurements["test-history"]["points"][1]
+    converted["uncertainties"][0].update(minus=0.05)             # the printed number, not converted
+    assert rules(records) == {"measurement-conversion"}
+    converted["uncertainties"][0].update(minus=0.47 / 1.47 - 0.42 / 1.42)
+    converted["note"] = ""
+    assert "measurement-conversion" in rules(records)
+
+
+def test_the_plane_kinds_are_accepted(records):
+    add(records, "test-bounds", "axion-coupling", [
+        {"panel": "main", "series": "solar", "kind": "bound", "x": [None, 0.02], "y": 6.6e-11,
+         "as_written_x": [None, "0.02"], "as_written_y": "0.66 \\times 10^{-10}", "excluded": "above",
+         "level": CL, "quote": "0.66 \\times 10^{-10} GeV^-1 for masses below 0.02 eV"},
+    ])
+    add(records, "test-line", "axion-coupling", [
+        {"panel": "main", "series": "prediction", "kind": "line", "power_law": {"coefficient": 3.9e-10, "exponent": 1},
+         "x_range": [1e-6, 1], "quote": "the KSVZ line"},
+    ], role="prediction")
+    add(records, "test-star", "sterile-neutrinos", [
+        {"panel": "electron", "series": "hints", "kind": "best_fit",
+         "x": {"value": 0.36, "minus": 0.12, "plus": 0.1, "as_written": "0.36"},
+         "y": {"value": 7.3, "as_written": "7.3"}, "quote": "7.3 eV^2 and 0.36 (+0.10, -0.12)"},
+    ])
+    assert findings(records) == []
+    bound = records.measurements["test-bounds"]["points"][0]
+    bound["x"] = [None, 0.2]
+    assert rules(records) == {"measurement-written"}
+    bound["x"] = [None, 0.02]
+    star = records.measurements["test-star"]["points"][0]
+    star["x"]["minus"] = 0.13
+    assert rules(records) == {"measurement-written"}
+    star["x"]["minus"] = 0.12
+    records.measurements["test-line"]["role"] = "data"
+    assert rules(records) == {"measurement-kind"}
+
+
+# ---------------------------------------------------------------------------
+# Numbers, conversions, bars
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("as_written, number", [
+    (r"116\,592\,057(25)", 116592057), (r"3.8 \times 10^{26}", 3.8e26), ("11 659 208.0", 11659208.0),
+    ("3.8 × 10⁻⁴⁷", 3.8e-47), ("3.8 × 10−47", 3.8e-47), ("10^{-10}", 1e-10), ("2.45", 2.45),
+    ("$< 1.1$", 1.1), ("125,35", None), ("80,433", 80433), ("13.8", 13.8),
+    ("0.05 - 0.11", None), ("about five", None),
+])
+def test_digit_check(as_written, number):
+    assert plots.parse_number(as_written) == number
+
+
+@pytest.mark.parametrize("wrong", [
+    3.9e26,            # one changed digit
+    3.0e26,            # a lost digit
+    3.85e26,           # an extra digit
+    3.8e25,            # a wrong power of ten
+])
+def test_digit_check_refuses(records, wrong):
+    point(records, KAMLAND)["value"] = wrong
+    assert rules(records) == {"measurement-written"}
+
+
+def test_a_shorter_number_is_not_found_inside_a_longer_one(records):
+    # A substring test would accept 3.8 for "13.8".
+    changed = point(records, KAMLAND)
+    changed.update(value=3.8, as_written="13.8", quote="a half-life above 13.8 yr")
+    assert rules(records) == {"measurement-written"}
+
+
+@pytest.mark.parametrize("as_written, both", [
+    ("0.0027", (0.0027, 0.0027)), ("^{+0.041}_{-0.017}", (0.017, 0.041)), ("+0.038 -0.030", (0.030, 0.038)),
+    ("0.1 0.2", None),
+])
+def test_uncertainty_as_written(as_written, both):
+    assert plots.parse_uncertainty(as_written) == both
+
+
+def test_conversions():
+    def convert(rule, value, measurements=None, **inputs):
+        return plots.converter({"rule": rule, "inputs": inputs}, measurements)(value)
+
+    assert convert("scale", 80.4335, factor=1000) == pytest.approx(80433.5)
+    assert convert("sin2-from-tan2", 0.5) == pytest.approx(1 / 3)
+    assert convert("sin2-from-sin2-2theta-low", 0.75) == pytest.approx(0.25)
+    assert convert("sin2-from-degrees", 30) == pytest.approx(0.25)
+    constant = lambda value, text: {"value": value, "as_written": text, "quote": f"is {text} exactly"}
+    assert convert("mass-from-frequency", 1.0, frequency_unit="GHz",
+                   h=constant(6.62607015e-34, "6.62607015 × 10⁻³⁴"),
+                   e=constant(1.602176634e-19, "1.602176634 × 10⁻¹⁹")) == pytest.approx(4.135667696e-6)
+    lines = {"ksvz": {"points": [{"key": "line", "kind": "line",
+                                  "power_law": {"coefficient": 4e-10, "exponent": 1}}]}}
+    assert convert("ksvz-multiple", 2, lines, line="ksvz#line", mass=1e-5) == pytest.approx(8e-15)
+    for bad in ({"rule": "scale", "inputs": {"factor": 1.01}},       # would hide a wrong digit
+                {"rule": "mass-from-frequency", "inputs": {"frequency_unit": "GHz"}},
+                {"rule": "made-up"}):
+        with pytest.raises(plots.ConversionError):
+            plots.converter(bad)(1)
+
+
+def test_bars():
+    def bar(*parts, **extra):
+        rows = [{"type": kind, "minus": minus, "plus": plus} for kind, minus, plus in parts]
+        return plots.drawn_bar({"kind": "value", "value": 10, "uncertainties": rows, **extra})
+
+    assert bar(("stat", 3, 3), ("syst", 4, 4), ("total", 1, 2)) == ([9, 12], "total")
+    assert bar(("stat", 3, 6), ("syst", 4, 8)) == ([5, 20], "quadrature")       # each side apart
+    assert bar() == (None, "none")
+    assert plots.drawn_bar({"kind": "interval", "lo": 1, "hi": 4, "value": 2}) == ([1, 4], "interval")
+    assert plots.drawn_bar({"kind": "limit", "value": 1}) == (None, "none")
+
+
+def test_years():
+    assert plots.decimal_year("2016-10-16") == 2016.791
+    assert plots.decimal_year("2016") == 2016.5
+    assert plots.decimal_year("2016-07") == pytest.approx(2016.541)
+    assert plots.decimal_year(None) is None
+
+
+# ---------------------------------------------------------------------------
+# Bundles
+# ---------------------------------------------------------------------------
+
+@pytest.fixture(scope="module")
+def drafts(atlas):
+    return plots.build_bundles(context(atlas), drafts=True)
+
+
+def plot_bundles(bundles):
+    return {path: b for path, b in bundles.items() if path != "plots/index.json"}
+
+
+def test_only_published_plots_are_built(atlas, drafts):
+    published = {f"plots/{slug}.json" for slug, p in atlas.plots.items() if p["status"] == "published"}
+    assert set(plots.build_bundles(context(atlas))) == published | {"plots/index.json"}
+    assert set(drafts) == {f"plots/{slug}.json" for slug in atlas.plots} | {"plots/index.json"}
+
+
+def test_every_drawn_point_has_quote_source_and_link(drafts):
+    seen = 0
+    for bundle in plot_bundles(drafts).values():
+        for one in bundle["panels"]:
+            for drawn in one["points"]:
+                seen += 1
+                assert drawn["quote"] and drawn["locator"], drawn["id"]
+                sources = {s["id"]: s for s in bundle["papers"][drawn["from"]]["sources"]}
+                assert drawn["sources"], drawn["id"]
+                for source_id in drawn["sources"]:
+                    assert sources[source_id]["url"].startswith("https://"), drawn["id"]
+                    assert sources[source_id]["title"], drawn["id"]
+    assert seen >= 12                                  # nine WIMP rows and the three worked points
+
+
+def test_every_measurement_reaches_its_bundle(atlas, drafts):
+    reached = [p["id"] for bundle in plot_bundles(drafts).values() for one in bundle["panels"]
+               if bundle["plot"] != "wimp-si" for p in one["points"] + one["not_drawn"]]
+    authored = [f"{slug}#{p['key']}" for slug, record in atlas.measurements.items() for p in record["points"]]
+    assert sorted(reached) == sorted(authored)
+
+
+def test_a_row_not_drawn_is_listed_apart(records):
+    record = records.measurements[DAYA]
+    record["points"].append({**record["points"][0], "key": "not", "draw": False, "why_not": "A test."})
+    one = plots.build_bundles(context(records), drafts=True)["plots/neutrino-mixing.json"]
+    theta13 = next(p for p in one["panels"] if p["id"] == "theta13")
+    assert [p["id"] for p in theta13["points"]] == [f"{DAYA}#theta13"]
+    assert [p["id"] for p in theta13["not_drawn"]] == [f"{DAYA}#not"]
+    assert theta13["points"][0]["bar_from"] == "quadrature"
+    assert theta13["points"][0]["bar"] == pytest.approx([0.0841 - 0.0033015, 0.0841 + 0.0033015], abs=1e-6)
+
+
+def test_wimp_bundle_equals_the_limits_files(atlas, drafts):
+    limits = build.build_limits_bundles(context(atlas))["limits/wimp-si.json"]["curves"]
+    bundle = drafts["plots/wimp-si.json"]
+    assert bundle["full_page"] == "limits/wimp-si"
+    points = {p["from"]: p for p in bundle["panels"][0]["points"]}
+    assert sorted(points) == sorted(row["slug"] for row in limits) and len(points) == 9
+    for row in limits:
+        drawn = points[row["slug"]]
+        assert drawn["series"] == row["experiment_id"].split(":")[1]
+        assert drawn["level"]["value"] == row["confidence_level"]["value"]
+        if row["type"] == "limit_curve":
+            assert drawn["kind"] == "curve" and drawn["excluded"] == "above"
+            assert drawn["segments"] == [row["points"]]
+            assert drawn["table"]["sha256"] == row["hepdata"]["table_sha256"]
+            assert drawn["quote"] == row["units_check"]["quote"]
+        else:
+            assert drawn["kind"] == "bound"
+            assert (drawn["x"], drawn["y"]) == (row["point"]["x"], row["point"]["y"])
+            assert (drawn["as_written_x"], drawn["as_written_y"]) == (row["mass_as_written"], row["value_as_written"])
+            assert drawn["quote"] == row["quote"] and drawn["sources"] == row["sources"]
+        paper = bundle["papers"][row["slug"]]
+        assert paper["label"] == row["label"] and paper["paper"] == row["paper"]
+        assert drawn["year"] and 2020 < drawn["year"] < 2027
+
+
+def test_pages_and_index(records):
+    for plot in records.plots.values():
+        plot["status"] = "published"
+    # A second point of the same experiment in one panel: the index still lists the panel once.
+    record = records.measurements[DAYA]
+    record["points"].append({**record["points"][0], "key": "again"})
+    bundles = plots.build_bundles(context(records))
+    pages = plots.pages(bundles)
+    for slug, plot in records.plots.items():
+        assert pages[f"view/plot/{slug}"] == (plot["title"], plot["description"])
+        for one in plot["panels"]:
+            assert f"view/plot/{slug}/{one['id']}" in pages
+    index = bundles["plots/index.json"]
+    assert "wimp-si" not in [p["slug"] for p in index["plots"]]          # limits-rows.js links it
+    assert index["experiments"]["experiment:daya-bay"] == ["neutrino-mixing/theta13"]
+    assert index["experiments"]["experiment:prospect"] == ["sterile-neutrinos/electron"]
+    assert index["results"]["result:kamland-zen-800-complete-dataset-2024"] == ["double-beta-decay/main"]
+    assert not any("lz" in key for key in index["experiments"])
+
+
+def test_no_records_no_bundles(records):
+    records.plots, records.measurements = {}, {}
+    assert plots.build_bundles(context(records), drafts=True) == {}
+
+
+def test_bundles_are_under_the_size_caps(drafts):
+    for path, bundle in drafts.items():
+        cap = schema.PLOT_INDEX_MAX_BYTES if path == "plots/index.json" else schema.PLOT_BUNDLE_MAX_BYTES
+        assert len(load.dump_json(bundle).encode()) < cap, path
+
+
+def test_no_forbidden_source(atlas):
+    """No plot, layer model, detector size or paper behind a model rests on INSPIRE, Wikipedia
+    or a compilation that digitises figures."""
+    forbidden = ("inspirehep.net", "wikipedia.org", "cajohare.github.io", "github.com/cajohare")
+
+    def cited(node):
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if key in ("sources", "source_id", "publication_source_id"):
+                    for one in value if isinstance(value, list) else [value]:
+                        if isinstance(one, str):
+                            yield one
+                yield from cited(value)
+        elif isinstance(node, list):
+            for value in node:
+                yield from cited(value)
+
+    # Detector sizes: those of the detectors that have a model (older specs cite registry pages).
+    records = [*atlas.measurements.values(), *atlas.models.values(),
+               *(d.get("specs") or {} for d in atlas.by_type("detector").values()
+                 if d["id"].split(":")[1] in atlas.models)]
+    source_ids = set(cited(records))
+    assert "src:plots-daya-bay-2016" in source_ids
+    urls = [(sid, (atlas.get(sid) or {}).get("url") or "") for sid in sorted(source_ids)]
+    # The documents of earlier work may link to INSPIRE; the ones made for a model or a plot may not.
+    for key, document in atlas.by_type("document").items():
+        if set(cited(document)) & source_ids:
+            urls.append((key, (document.get("reference") or {}).get("url") or ""))
+    urls += [(slug, one["table"]["url"]) for slug, record in atlas.measurements.items()
+             for one in record["points"] if one.get("table")]
+    bad = [(who, url) for who, url in urls
+           if any(word in (urlsplit(url).netloc + urlsplit(url).path).lower() for word in forbidden)]
+    assert bad == []

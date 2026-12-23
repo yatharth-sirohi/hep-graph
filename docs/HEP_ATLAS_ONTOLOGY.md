@@ -682,7 +682,8 @@ which cannot be combined with `--check`, writes the drafts too for local work),
 history, `log` or `linear` for a plane; `label`), `y` (`kind` `linear` or `log`,
 `label`, `unit`, `domain` `null` or `[lo, hi]`, `offset`: the axis prints value
 minus offset and its label says so), `series` (`{id, label, style 0..5}`; style
-fixes colour and marker shape together), `lede` (at most 35 words), `read` (at
+fixes colour and marker shape together; `null` for a series that holds only bands
+or lines), `lede` (at most 35 words), `read` (at
 most 60) and `left_out`. Neither `lede` nor `read` holds an ASCII digit: a number
 on screen is a sourced point. One panel per y-quantity; a single panel is `main`.
 A published panel has at least 5 drawn points, at most one `average` band and at
@@ -709,7 +710,7 @@ invented error bars.
 | `kind` | panel | fields |
 |---|---|---|
 | `value` | history | `value`, `as_written`, `uncertainties[]` (`{type: total\|stat\|syst\|theory\|other, minus, plus, as_written}`; `total` only when the paper prints one) |
-| `interval` | history | `lo`, `hi`, `level`, `as_written`, optional `value` |
+| `interval` | history | `lo`, `hi`, `level`, `as_written` (`[lower end, upper end]`), optional `value` with `value_as_written` |
 | `limit` | history | `value`, `side` (`upper`\|`lower`), `level`, `as_written` |
 | `curve` | plane | `segments` (`[[[x,y],...],...]`), `level`, `table`, and one of `excluded` or `allowed: true` |
 | `bound` | plane | `x`, `y` (a number or `[lo, hi]`; `null` in the pair: to the edge), `excluded`, `level`, `as_written_x`, `as_written_y` |
@@ -734,6 +735,13 @@ the KSVZ `line` point at the stated mass) and `mass-from-frequency` (m = h nu /
 c^2, with h and e quoted from a source). Uncertainties convert at both ends. A
 plane point names a conversion per axis, `conversion: {x?: ..., y?: ...}`. A
 converted point has `confidence: "derived"` and a `note`, except after `scale`.
+
+An axis of a plane panel may name its `unit` (`x.unit`) and a `domain`. A
+`bound` given as a pair has `as_written_x` / `as_written_y` of the same shape.
+A conversion's printed number is read from `as_written`; `inputs` holds the rest:
+`factor` (a power of ten), `frequency_unit` with `h` and `e` (each `{value,
+as_written, quote, locator, sources}`), or `line` (`"<file>#<key>"`) and `mass`.
+The definition rules add `plot-bands` (the band limits above).
 
 *The number and its quote.* `as_written` is a substring of the `quote`, copied
 and never tidied. It is parsed into a number (TeX, spaces and a trailing

@@ -839,7 +839,7 @@ def pages(bundles: dict[str, dict]) -> dict[str, tuple[str, str]]:
     """Page path (`view/plot/<plot>[/<panel>]`) -> (title, description)."""
     found: dict[str, tuple[str, str]] = {}
     for path, bundle in bundles.items():
-        if path == 'plots/index.json':
+        if 'plot' not in bundle:                        # the index
             continue
         slug, title, text = bundle['plot'], bundle['title'], bundle.get('description') or ''
         found[f'view/plot/{slug}'] = (title, text)
