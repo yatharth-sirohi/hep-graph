@@ -570,7 +570,8 @@ the gap opens); a `plane_stack` takes `axis` (the stacking direction, default
 `z`); `surface_units` takes `face` (`inner`, `outer` or `ends`, default
 `inner`); a `box` may take `hole`, a sourced beam hole `{width, height}`
 (without it the box is solid and `drawn_note` says "The beam hole is not
-drawn."); and any layer may take `rests_on: "floor"`, which puts its lowest
+drawn."); a `string_array` or `surface_array` may take `positions_from` (below);
+and any layer may take `rests_on: "floor"`, which puts its lowest
 point on `y = 0` (the tanks of a surface array).
 
 *Dimensions.* Each entry of `dims` has exactly one of three forms: (1) an Atlas
@@ -609,7 +610,7 @@ sourced is not drawn.
 | `sphere` | outer `r_out`\|`d_out`; inner `r_in`, `d_in`, `thickness` or none | shell |
 | `vessel` | as `tube` or `sphere` (by `form`), optional `wall`; `d_in`, `r_in` and `length` are its inside and `wall` goes outward | closed shell |
 | `cone` | `r_from`, `r_to`, `z_from`, `z_to`, optional `wall` | frustum |
-| `plane_stack` | `width` (x), `height` (y), `length` (z), `count` (at least 2); `pitch` may stand for the one along the stacking `axis`, never both; optional `z_from` and `thickness` of one plane | thin boxes, exactly `pitch` apart when it is given; with a sourced `thickness` the stack ends at the outer planes' faces |
+| `plane_stack` | `width` (x), `height` (y), `length` (z), `count` (at least 2); `pitch` may stand for the one along the stacking `axis`, never both; optional `z_from` and `thickness` of one plane (at most `pitch`) | thin boxes, exactly `pitch` apart when it is given; the stack ends at the outer planes' faces, so it is (`count` - 1) x `pitch` + `thickness` long, and `count` x `pitch` when `thickness` equals `pitch` (they touch). Without `thickness` a plane is drawn 0.3 of `pitch` thick |
 | `toroid` | `count`, `d_in`, `d_out`, `length` | that many racetrack coils |
 | `dipole` | `width`, `height`, `length`, `gap`; optional `z_from` | yoke, gap open along z, two coils |
 | `string_array` | `strings`, `depth_top`, `depth_bottom`, `spacing`; optional `units_per_string` | vertical lines with units |
@@ -628,6 +629,22 @@ the shape's own axis). `surface_units` sits on a `tube`, `disk`, `vessel`,
 `sphere` or `box` that is neither mirrored, a sector nor a ghost; a sphere has
 no `ends`. A mirrored part lies wholly on one side of 0.
 
+*Published positions.* `positions_from` is a list of `geometry:` ids of this
+Atlas, whose records place each string or station (points, or one polygon each,
+whose middle is taken). Their number must equal the layer's sourced `strings` or
+`units`. The build lays them flat with an azimuthal equidistant projection on a
+sphere of radius 6,371,008.8 m about one centre for the whole model, the middle
+of every place any layer names: `x` east there, `z` south. It writes them as
+`geom.positions` ([[x, z]], metres, at most 5,000), adds one "Positions" fact per
+record with the record's sources, and `drawn_note` says they are the published
+ones. `at` may not move them in `x` or `z`. Without the field the grid is drawn.
+
+*Counts.* No count, nor `strings` x `units_per_string`, may pass 1,000,000
+(`schema.MODEL_MAX_COUNT`, rule `model-count`). A bundle carries counts and
+spacings, never a list made from them; the viewer makes at most 5,000 strings or
+stations, 30,000 sensors on a layer, 64 toroid coils and 400 planes, and the
+layer's `drawn_note` says "Drawn as n of count".
+
 *Field and energy loss.* A `field` entry has `value` (a quantity in T, mT or G,
 with `peak` true or false) or `integral` (dimension `field_integral`, unit
 `T m`, no `peak`), never both; neither is converted into the other. `muon_loss`
@@ -638,7 +655,8 @@ is an energy quantity.
 field), `model-dimension`, `model-quote` (a locator, and a quote or the words
 "label on the drawing" in the note), `model-from-spec`, `model-bound`,
 `model-order`, `model-envelope`, `model-ghost-reason`, `model-level`,
-`model-words`, `model-field`, `model-example`, `model-waypoints`, and the
+`model-words`, `model-field`, `model-example`, `model-waypoints`,
+`model-count`, `model-positions`, and the
 warnings `model-overlap` and `model-layered-thin`, besides the rules every
 sourced value obeys. "Fire a particle" needs a layered `collider-barrel` with a
 `muon_loss`, a solenoid field with `peak` false, and barrel tubes for the
@@ -648,8 +666,9 @@ length when both radii are sourced.
 *Drawing choices that are not measurements* are fixed, and the panel shows the
 sentence that says so (`drawn_note`): a wall with no sourced thickness is max(1
 cm, 0.4 % of the radius); a plane stack above 400 planes is drawn as 400 evenly
-spaced ones; arrays fill a centred hexagonal grid at the sourced spacing and are
-labelled schematic (number and spacing sourced, positions not); `surface_units`
+spaced ones; arrays with no published positions fill a centred hexagonal grid at
+the sourced spacing and are labelled schematic (number and spacing sourced,
+positions not); `surface_units`
 are spread evenly, 0.3 m across unless `unit_d` is given; a dipole's or toroid's
 coil cross-section is 8 % of the outer size. Parts of an array with different
 spacing (IceCube's DeepCore strings, Auger's infill) are layers of their own or

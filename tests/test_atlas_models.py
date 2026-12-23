@@ -10,6 +10,7 @@ from __future__ import annotations
 import copy
 import datetime as dt
 import json
+import math
 import shutil
 import subprocess
 from pathlib import Path
@@ -23,6 +24,7 @@ DATA = ROOT / "data" / "atlas"
 MODEL3D = ROOT / "static" / "atlas" / "js" / "model3d"
 DAY = "2026-12-22"
 NODE = shutil.which("node")
+needs_node = pytest.mark.skipif(NODE is None, reason="node is not installed")
 SOURCE = "src:cms-jinst-2008-detector-paper"
 
 
@@ -188,7 +190,7 @@ RULES = {
                     put("layers", 5, "dims", "r_in", {"bound": "tracker.z1"}),
                     put("layers", 5, "dims", "z_from", {"bound": "yoke.r1"})],
     "model-order": [add(layer("p", "plane_stack", {"height": q(1), "length": q(1), "count": count(3), "pitch": q(1),
-                                                "thickness": q(1)}, axis="x")),
+                                                "thickness": q(1.01)}, axis="x")),
                     put("layers", 0, "dims", "r_in", "value", 200),
                     put("layers", 2, "dims", "z_from", "value", -1)],
     "model-envelope": [put("layers", 4, "dims", "r_out", "value", 8)],
@@ -478,7 +480,8 @@ def test_every_new_form_resolves(atlas, context):
     assert got["slices"]["drawn_note"] == "Drawn as 400 evenly spaced planes; the detector has 896."
     assert "896 planes" in out["text"]
     assert (geom["sideways"]["x0"], geom["sideways"]["x1"], geom["sideways"]["z0"]) == (-2, 2, -2.5)
-    assert (geom["floors"]["y0"], geom["floors"]["y1"]) == (-4, 4)  # four planes, 2 m apart
+    # Four planes 2 m apart with no sourced thickness: three spacings and one drawn plane (0.6 m).
+    assert (geom["floors"]["y0"], geom["floors"]["y1"]) == (-3.3, 3.3)
     assert geom["floors"]["pitch"] == 2 and "pitch" not in geom["sideways"]
     # A sourced thickness: five planes 2 m apart and 10 cm thick end at the outer faces, not half a pitch out.
     assert (geom["frames"]["x0"], geom["frames"]["x1"], geom["frames"]["thickness"]) == (-4.05, 4.05, 0.1)
@@ -559,6 +562,216 @@ def test_model_pages_wait_for_the_viewer(atlas, monkeypatch):
         "68 m across, 71 m tall. Turn it, cut it open and see what each part does.")
 
 
+# ------------------------------------------------------- published positions
+
+def places(*lonlats, side=0.00001):
+    """A geometry record as the Atlas writes array positions: a small square per unit."""
+    squares = [[[[lon - side, lat - side], [lon + side, lat - side], [lon + side, lat + side],
+                 [lon - side, lat + side], [lon - side, lat - side]]] for lon, lat in lonlats]
+    return {"id": "geometry:test", "geometry": {
+        "value": {"type": "MultiPolygon", "coordinates": squares}, "sources": [SOURCE],
+        "locator": "test", "confidence": "derived"}}
+
+
+def array_record(ids, strings=3):
+    rec = record()
+    rec.pop("envelope")
+    rec.pop("field")
+    rec.pop("muon_loss")
+    rec.update(template="string-array", level="shell")
+    rec["layers"] = [layer("array", "string_array", {
+        "strings": count(strings), "depth_top": q(100), "depth_bottom": q(200), "spacing": q(50),
+        "units_per_string": count(4)}, "photodetectors", positions_from=ids)]
+    return rec
+
+
+def resolved_array(atlas, rec, geometry):
+    out = models.resolve(rec, atlas.get("detector:cms"), geometry.get)
+    return out["layers"][0]
+
+
+def test_published_positions_are_laid_flat_about_their_centre(atlas):
+    # Three units at 45 degrees north: the middle one, one 0.001 degrees east, one 0.001 north.
+    geometry = {"geometry:test": places((10, 45), (10.001, 45), (10, 45.001))}
+    row = resolved_array(atlas, array_record(["geometry:test"]), geometry)
+    here, east, north = row["geom"]["positions"]
+    degree = math.radians(1) * 6371008.8
+    assert east[0] - here[0] == pytest.approx(0.001 * degree * math.cos(math.radians(45)), abs=0.05)
+    assert east[1] - here[1] == pytest.approx(0, abs=0.05)
+    assert north[1] - here[1] == pytest.approx(-0.001 * degree, abs=0.05)  # north is -z
+    assert north[0] - here[0] == pytest.approx(0, abs=0.05)
+    assert [sum(axis) / 3 for axis in zip(here, east, north)] == pytest.approx([0, 0], abs=0.05)
+    assert row["drawn_note"].startswith("The positions are the published ones")
+    assert "regular grid" not in row["drawn_note"]
+    assert row["facts"][-1] == {"label": "Positions", "quantity": {
+        "display": "3 published positions", "sources": [SOURCE], "locator": "test", "confidence": "derived"}}
+    low, high = models.geom_bounds(row["geom"])
+    assert (low[0], high[0]) == pytest.approx((here[0] - 1, east[0] + 1), abs=0.01)  # units 2 m across
+
+
+def test_published_positions_are_right_at_the_pole_and_shared_between_layers(atlas):
+    """IceCube: every distance between two strings, of either layer, is the great-circle
+    distance between their published places, and the middle of them all is (0, 0)."""
+    rec = atlas.models["icecube"]
+    out = models.resolve(rec, atlas.get("detector:icecube"), atlas.get)
+    layers = {row["id"]: row for row in out["layers"]}
+    published, drawn = [], []
+    for ident, record_id in (("in-ice-array", "geometry:icecube-strings-1-78"),
+                             ("deepcore", "geometry:icecube-deepcore-strings-79-86")):
+        rings = [p[0][:-1] for p in atlas.get(record_id)["geometry"]["value"]["coordinates"]]
+        for ring in rings:  # each square's middle, in the flat map the pole allows
+            flat = [(math.radians(90 + lat) * 6371008.8, math.radians(lon)) for lon, lat in ring]
+            published.append((sum(r * math.sin(a) for r, a in flat) / 4,
+                              sum(r * math.cos(a) for r, a in flat) / 4))
+        assert len(layers[ident]["geom"]["positions"]) == len(rings)
+        drawn += layers[ident]["geom"]["positions"]
+    assert len(drawn) == 86
+    worst = max(abs(math.dist(drawn[i], drawn[j]) - math.dist(published[i], published[j]))
+                for i in range(86) for j in range(i))
+    assert worst < 0.1
+    assert [sum(axis) / 86 for axis in zip(*drawn)] == pytest.approx([0, 0], abs=0.05)
+    assert layers["deepcore-veto-cap"]["geom"]["positions"] == layers["deepcore"]["geom"]["positions"]
+    assert "positions" not in layers["icetop"]["geom"]
+
+
+@pytest.mark.parametrize("rule, mutate", [
+    ("model-positions", put("layers", 0, "dims", "strings", "value", 4)),   # the record places 3
+    ("model-positions", put("layers", 0, "positions_from", ["geometry:nowhere"])),
+    ("model-positions", put("layers", 0, "positions_from", [])),
+    ("model-positions", put("layers", 0, "positions_from", "geometry:test")),
+    ("model-positions", put("layers", 0, "positions_from", ["geometry:test", "geometry:test"])),
+])
+def test_positions_rules(atlas, context, monkeypatch, rule, mutate):
+    real = atlas.get
+    made_up = places((10, 45), (10.001, 45), (10, 45.001))
+    monkeypatch.setattr(type(atlas), "get", lambda self, ident: made_up if ident == "geometry:test"
+                        else real.__func__(self, ident))
+    rec = array_record(["geometry:test"])
+    assert findings(atlas, context, rec) == []
+    mutate(rec)
+    assert [f[0] for f in findings(atlas, context, rec) if f[2] == "error"] == [rule]
+
+
+def test_only_arrays_take_positions(atlas, context):
+    rec = record()
+    rec["layers"][0]["positions_from"] = ["geometry:icecube-strings-1-78"]
+    assert [f[0] for f in findings(atlas, context, rec) if f[2] == "error"] == ["model-shape"]
+
+
+# ------------------------------------------------------------ touching planes
+
+def test_touching_planes_are_count_times_pitch(atlas, context):
+    rec = record()
+    rec.pop("envelope")
+    rec.pop("field")
+    rec.pop("muon_loss")
+    rec.update(template="plane-stack", level="shell")
+    # Eight blocks; the thickness is printed in another unit than the spacing.
+    rec["layers"] = [layer("blocks", "plane_stack", {
+        "width": q(4), "height": q(4), "count": count(8), "pitch": q(2.136),
+        "thickness": q(213.6, "cm")}, "target_volume")]
+    assert [f for f in findings(atlas, context, rec) if f[2] == "error"] == []
+    out = built(atlas, rec)
+    geom = out["layers"][0]["geom"]
+    assert (geom["z0"], geom["z1"], geom["thickness"]) == (-8.544, 8.544, 2.136)
+    assert out["size_text"] == "17.1 m long, 4 m across" and "17.1 m long in all" in out["text"]
+    # Not touching: seven spacings and one thickness.
+    rec["layers"][0]["dims"]["thickness"] = q(1)
+    assert built(atlas, rec)["size_text"] == "16 m long, 4 m across"
+
+
+def test_novas_blocks_touch_and_say_their_length(atlas):
+    out = models.resolve(atlas.models["nova-far-detector"], atlas.get("detector:nova-far-detector"), atlas.get)
+    blocks = next(row["geom"] for row in out["layers"] if row["id"] == "blocks")
+    assert blocks["thickness"] == blocks["pitch"] == 2.141
+    assert blocks["z1"] - blocks["z0"] == pytest.approx(28 * 2.141)
+    assert "28 planes, 15.6 m wide, 15.6 m tall and 59.9 m long" in out["text"]
+
+
+# -------------------------------------------------------------- absurd counts
+
+def every_counted_shape(n):
+    rec = record()
+    rec.pop("envelope")
+    rec.pop("field")
+    rec.pop("muon_loss")
+    rec.update(level="shell")
+    rec["layers"] = [
+        layer("s", "string_array", {"strings": count(n), "depth_top": q(1), "depth_bottom": q(2),
+                                    "spacing": q(1), "units_per_string": count(n)}),
+        layer("g", "surface_array", {"units": count(n), "spacing": q(1)}),
+        layer("t", "toroid", {"count": count(n), "d_in": q(1), "d_out": q(2), "length": q(1)}),
+        layer("p", "plane_stack", {"width": q(1), "height": q(1), "length": q(1), "count": count(n)}),
+        layer("h", "sphere", {"d_out": q(1)}),
+        layer("u", "surface_units", {"on": "h", "count": count(n)}),
+    ]
+    return rec
+
+
+@pytest.mark.parametrize("n", [10**12, 10**400, 2 * schema.MODEL_MAX_COUNT])
+def test_an_absurd_count_is_refused_before_anything_is_made(atlas, context, n):
+    rec = every_counted_shape(3)
+    for index, key in ((0, "strings"), (0, "units_per_string"), (1, "units"), (2, "count"), (3, "count"),
+                       (5, "count")):
+        mutated = copy.deepcopy(rec)
+        mutated["layers"][index]["dims"][key]["value"] = n
+        errors = {f[0] for f in findings(atlas, context, mutated) if f[2] == "error"}
+        assert errors == ({"model-count"} if n < 1e300 else {"model-dimension"}), (index, key)
+
+
+def test_strings_times_sensors_is_a_count_too(atlas, context):
+    rec = every_counted_shape(3)
+    rec["layers"][0]["dims"].update(strings=count(2000), units_per_string=count(2000))
+    assert [f[0] for f in findings(atlas, context, rec) if f[2] == "error"] == ["model-count"]
+
+
+def test_a_large_count_is_drawn_in_part_and_says_so(atlas):
+    n = 100_000
+    rec = every_counted_shape(3)
+    for index, key in ((0, "strings"), (1, "units"), (2, "count"), (5, "count")):
+        rec["layers"][index]["dims"][key]["value"] = n
+    rows = {row["id"]: row for row in built(atlas, rec)["layers"]}
+    assert rows["s"]["geom"]["count"] == n and "positions" not in rows["s"]["geom"]
+    assert "Drawn as 5,000 of 100,000 strings." in rows["s"]["drawn_note"]
+    assert "Drawn as 5,000 of 100,000 stations." in rows["g"]["drawn_note"]
+    assert "Drawn as 64 of 100,000 coils." in rows["t"]["drawn_note"]
+    assert "Drawn as 30,000 of 100,000 of them." in rows["u"]["drawn_note"]
+    assert len(models.hex_grid(10**12, 1)) == models.MAX_ARRAY
+    few = every_counted_shape(3)
+    few["layers"][0]["dims"].update(strings=count(1000), units_per_string=count(100))
+    assert "Drawn as 30 of 100 sensors on each string." in built(atlas, few)["layers"][0]["drawn_note"]
+
+
+@needs_node
+def test_shapes_js_makes_no_more_than_its_caps():
+    """A bundle is not trusted either: shapes.js and flat.js cap what they make."""
+    n = 10**12
+    geoms_ = {
+        "s": {"kind": "strings", "count": n, "spacing": 1, "y0": -2, "y1": -1, "units_per_string": n, "unit_d": 0.04},
+        "g": {"kind": "ground_units", "count": n, "spacing": 1},
+        "t": {"kind": "toroid", "axis": "z", "count": n, "r0": 1, "r1": 2, "z0": -1, "z1": 1},
+        "p": {"kind": "planes", "axis": "z", "count": n, "x0": 0, "x1": 1, "y0": 0, "y1": 1, "z0": 0, "z1": 1},
+        "h": {"kind": "sphere", "r0": 0, "r1": 1},
+        "u": {"kind": "surface_units", "on": "h", "count": n},
+    }
+    got = node("""
+const made = Object.fromEntries(Object.entries(input).map(([id, g]) => {
+  const s = S.solidsOf(g, { hostGeom: input.h });
+  return [id, [s.meshes.length, s.lines.length, s.instances?.offsets.length ?? 0]];
+}));
+const layers = Object.entries(input).map(([id, geom]) => ({ id, name: id, role: 'tracker', geom }));
+const flat = ['side', 'end'].map((view) => F.flatOutlines({ layers }, { view })
+  .reduce((sum, l) => sum + l.shapes.length, 0));
+console.log(JSON.stringify({ made, flat }));
+""", geoms_)
+    assert got["made"]["s"] == [0, 5000, 30000]  # 5,000 strings, 6 sensors each
+    assert got["made"]["g"] == [0, 0, 5000]
+    assert got["made"]["t"] == [64, 0, 0]
+    assert got["made"]["p"] == [0, 0, 400]
+    assert got["made"]["u"] == [0, 0, 30000]
+    assert max(got["flat"]) < 100_000
+
+
 def test_without_models_every_answer_is_empty():
     class Empty:
         models: dict = {}
@@ -567,9 +780,6 @@ def test_without_models_every_answer_is_empty():
 
 
 # ------------------------------------------------------------------ Python and JavaScript agree
-
-needs_node = pytest.mark.skipif(NODE is None, reason="node is not installed")
-
 
 def node(body, data):
     script = "import fs from 'node:fs';\n" + "".join(
@@ -592,6 +802,8 @@ def test_role_words_and_drawing_choices_are_the_viewers():
             drawing["surfaceUnitM"], drawing["groundUnitM"], drawing["stringUnitFill"]) == (
         models.SEGMENTS, models.COIL_SECTION, models.PLANE_FILL, models.MAX_PLANES, models.SURFACE_UNIT_M,
         models.GROUND_UNIT_M, models.STRING_UNIT_FILL)
+    assert (drawing["maxArray"], drawing["maxUnits"], drawing["maxCoils"]) == (
+        models.MAX_ARRAY, models.MAX_UNITS, models.MAX_COILS)
 
 
 @needs_node
@@ -600,6 +812,7 @@ def test_what_python_resolves_is_what_shapes_js_draws(atlas):
     hexagonal grid point for point."""
     bundle = built(atlas, every_new_form())
     mirrored = built(atlas, record())
+    icecube = models.resolve(atlas.models["icecube"], atlas.get("detector:icecube"), atlas.get)
     got = node(r"""
 const out = input.bundles.map((bundle) => Object.fromEntries(bundle.layers.map((layer) => {
   const host = bundle.layers.find((l) => l.id === layer.geom.on)?.geom ?? null;
@@ -610,8 +823,8 @@ const out = input.bundles.map((bundle) => Object.fromEntries(bundle.layers.map((
 })));
 const flat = input.bundles.flatMap((bundle) => ['side', 'end'].map((view) => F.flatSvg(bundle, { view }).svg));
 console.log(JSON.stringify({ out, flat, grid: S.hexGrid(200, 125) }));
-""", {"bundles": [bundle, mirrored]})
-    for side, drawn in zip((bundle, mirrored), got["out"]):
+""", {"bundles": [bundle, mirrored, icecube]})
+    for side, drawn in zip((bundle, mirrored, icecube), got["out"]):
         by_id = {row["id"]: row["geom"] for row in side["layers"]}
         for row in side["layers"]:
             geom = row["geom"]

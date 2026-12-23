@@ -93,6 +93,21 @@
           "value": 2.141,
           "verified_at": "2026-12-22"
         },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.141 m",
+          "locator": "IWAA 2016 poster \"Survey of the Fermilab NOvA Detectors\", panel \"Far Detector Block Assembly\"",
+          "note": "The same printed thickness of one block: the blocks stand face to face.",
+          "quote": "Each block is 15.6 m wide by 15.6 m high by 2.141 m thick.",
+          "sources": [
+            "src:nova-far-detector-survey-poster-iwaa-2016"
+          ],
+          "unit": "m",
+          "value": 2.141,
+          "verified_at": "2026-12-22"
+        },
         "width": {
           "approx": false,
           "confidence": "verified",
@@ -113,7 +128,7 @@
       "name": "Assembly blocks of 32 planes",
       "role": "target_volume",
       "shape": "plane_stack",
-      "what": "The detector was built in blocks of 32 planes, stood upright one after another. They fill the same space as the planes; each is drawn as a thin slab."
+      "what": "The detector was built in blocks of 32 planes, stood upright one after another. They fill the same space as the planes; they are drawn touching."
     }
   ],
   "level": "layered",

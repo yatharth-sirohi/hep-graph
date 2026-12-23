@@ -40,6 +40,11 @@ NOTE_COIL = "The overall size is sourced. The coil's cross-section is a drawing.
 NOTE_HOLE = 'The beam hole is not drawn.'
 NOTE_UNIT = 'The size of each one is a drawing.'
 NOTE_UNIT_HEIGHT = 'The height of each one is a drawing.'
+NOTE_POSITIONS = ('The positions are the published ones, laid flat about the centre of the array '
+                  '(an azimuthal equidistant projection): x points east there and z south.')
+NOTE_CAPPED = 'Drawn as {n:,} of {count:,} {things}.'
+
+EARTH_RADIUS_M = 6371008.8  # the mean radius the geometry records were placed with
 
 # The drawing choices of shapes.js, repeated here to work out bounds (a test compares).
 MAX_PLANES = 400
@@ -47,6 +52,10 @@ PLANE_FILL = 0.3
 SURFACE_UNIT_M = 0.3
 GROUND_UNIT_M = 1.0
 STRING_UNIT_FILL = 0.04
+# The most that is ever made for one layer, however large its count (shapes.js has the same).
+MAX_ARRAY = 5000    # strings or stations placed, and published positions written
+MAX_UNITS = 30000   # sensors on one layer
+MAX_COILS = 64      # toroid coils
 COIL_SECTION = 0.08
 SEGMENTS = 72
 
@@ -60,6 +69,7 @@ _LAYER_KEYS = ('id', 'name', 'role', 'what', 'shape', 'dims', 'at', 'repeat', 'm
 _SHAPE_FIELDS = {
     'axis': ('tube', 'disk', 'vessel', 'cone', 'toroid', 'plane_stack'), 'form': ('vessel',),
     'gap_axis': ('dipole',), 'face': ('surface_units',), 'hole': ('box',),
+    'positions_from': ('string_array', 'surface_array'),
 }
 _ROUND_SHAPES = ('tube', 'disk', 'vessel', 'cone', 'toroid')
 _NO_MIRROR = ('string_array', 'surface_array', 'surface_units', 'sphere')
@@ -95,7 +105,9 @@ class ModelError(Exception):
 
 
 def _number(value: Any) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    return -1e300 < value < 1e300  # false for nan and inf, and safe for a huge integer
 
 
 def _text(value: Any) -> str:
@@ -124,11 +136,68 @@ def _strings(node: Any, tokens: tuple = ()):
 
 
 # ---------------------------------------------------------------------------
+# Published positions (`positions_from`)
+# ---------------------------------------------------------------------------
+
+def _unit_vector(points: list) -> tuple[float, float, float]:
+    """The direction of the mean of [lon, lat] points, in degrees.  Averaged in space, so
+    that it is right at a pole and across the antimeridian, where the degrees are not."""
+    total = [0.0, 0.0, 0.0]
+    for lon, lat, *_ in points:
+        lam, phi = math.radians(lon), math.radians(lat)
+        for i, value in enumerate((math.cos(phi) * math.cos(lam), math.cos(phi) * math.sin(lam),
+                                   math.sin(phi))):
+            total[i] += value
+    norm = math.hypot(*total)
+    return tuple(v / norm for v in total)
+
+
+def _published(record: Any) -> list[tuple] | None:
+    """One direction for each thing a geometry record places: a point, or the middle of
+    the corners of a polygon.  None when the record holds nothing of that kind."""
+    try:
+        value = record['geometry']['value']
+        kind, coordinates = value['type'], value['coordinates']
+        if kind == 'Point':
+            return [_unit_vector([coordinates])]
+        if kind == 'MultiPoint':
+            return [_unit_vector([point]) for point in coordinates]
+        if kind in ('Polygon', 'MultiPolygon'):
+            rings = [p[0] for p in ([coordinates] if kind == 'Polygon' else coordinates)]
+            # A ring ends where it starts: that corner counts once.
+            return [_unit_vector(ring[:-1] if ring[0] == ring[-1] else ring) for ring in rings]
+    except (KeyError, TypeError, ValueError, IndexError, ZeroDivisionError):
+        return None
+    return None
+
+
+def project(directions: list, centre: tuple) -> list[list[float]]:
+    """[x, z] in metres for each direction: an azimuthal equidistant projection about
+    `centre`, x to the east there and z to the south."""
+    lam, phi = math.atan2(centre[1], centre[0]), math.atan2(centre[2], math.hypot(centre[0], centre[1]))
+    east = (-math.sin(lam), math.cos(lam), 0.0)
+    north = (-math.sin(phi) * math.cos(lam), -math.sin(phi) * math.sin(lam), math.cos(phi))
+
+    def dot(a, b):
+        return sum(p * q for p, q in zip(a, b))
+
+    out = []
+    for p in directions:
+        e, n = dot(p, east), dot(p, north)
+        across = math.hypot(e, n)
+        far = EARTH_RADIUS_M * math.atan2(across, dot(p, centre))
+        scale = far / across if across else 0.0
+        out.append([round(e * scale, 2) or 0.0, round(-n * scale, 2) or 0.0])
+    return out
+
+
+# ---------------------------------------------------------------------------
 # Geometry: the same points shapes.js draws, for the bounds
 # ---------------------------------------------------------------------------
 
 def hex_grid(count: int, spacing: float) -> list[tuple[float, float]]:
     """shapes.js `hexGrid`: nearest the middle first, then by angle from +x towards +z."""
+    count = min(count, MAX_ARRAY)
     reach = math.ceil(math.sqrt(count)) + 2
     points = []
     for i in range(-2 * reach, 2 * reach + 1):
@@ -170,11 +239,6 @@ def _own_bounds(geom: dict, host: dict | None) -> tuple[list[float], list[float]
         return ([geom['x0'], geom['y0'], geom['z0']], [geom['x1'], geom['y1'], geom['z1']])
     if kind == 'planes':
         low, high = [geom['x0'], geom['y0'], geom['z0']], [geom['x1'], geom['y1'], geom['z1']]
-        if 'pitch' in geom:  # the outer planes stand inside the stack's ends
-            i, pitch = _AXIS[geom['axis']], geom['pitch']
-            mid = (low[i] + high[i]) / 2
-            half = ((geom['count'] - 1) * pitch + geom.get('thickness', PLANE_FILL * pitch)) / 2
-            low[i], high[i] = mid - half, mid + half
         return low, high
     if kind == 'tube':
         inner = 0.0 if geom.get('closed') else geom['r0']
@@ -199,14 +263,15 @@ def _own_bounds(geom: dict, host: dict | None) -> tuple[list[float], list[float]
         half = COIL_SECTION * geom['r1']  # half of a section 8 % of the outer diameter
         far = math.sqrt(max(geom['r1'] ** 2 - half ** 2, 0.0))
         points = []
-        for k in range(geom['count']):
-            phi = (k + 0.5) / geom['count'] * math.tau
+        coils = min(geom['count'], MAX_COILS)
+        for k in range(coils):
+            phi = (k + 0.5) / coils * math.tau
             c, s = math.cos(phi), math.sin(phi)
             points += [[r * c - t * s, r * s + t * c, z] for r in (geom['r0'], far)
                        for t in (-half, half) for z in (geom['z0'], geom['z1'])]
         return _box_of(points)
     if kind in ('strings', 'ground_units'):
-        grid = hex_grid(geom['count'], geom['spacing'])
+        grid = geom.get('positions') or hex_grid(geom['count'], geom['spacing'])
         if kind == 'strings':
             pad = geom['unit_d'] / 2 if geom.get('units_per_string') else 0.0
             low, high = geom['y0'], geom['y1']
@@ -244,8 +309,10 @@ class _Reader:
     """Reads a detector model once: `problems` is every finding, `bundle` the built
     model (None when there is an error)."""
 
-    def __init__(self, record: dict, detector: dict | None, slug: str):
+    def __init__(self, record: dict, detector: dict | None, slug: str, lookup=None):
         self.record, self.detector, self.slug = record, detector, slug
+        self.lookup = lookup or (lambda _: None)                 # entity id -> geometry record
+        self.centre: tuple | None = None                         # of all published positions
         self.problems: list[tuple[str, tuple, str, str]] = []  # rule, tokens, message, level
         self.sourced: list[tuple[tuple, dict]] = []             # for the provenance rules
         self.layers: dict[str, dict] = {}                       # id -> built layer
@@ -341,6 +408,8 @@ class _Reader:
                 self.error('model-from-spec', tokens, f'spec {name!r} is not a whole number above zero')
                 return None
             value = int(value)
+            if not self.plausible(value, tokens):
+                return None
         elif value <= 0:
             self.error('model-from-spec', tokens, f'spec {name!r} is not a positive size')
             return None
@@ -371,12 +440,63 @@ class _Reader:
             if value != int(value):
                 self.error('model-dimension', tokens, f'a count is a whole number, not {node["value"]!r}')
                 return None
-            return int(value), node
+            return (int(value), node) if self.plausible(int(value), tokens) else None
         if dimension == 'length':
             value *= schema.MODEL_LENGTH_UNITS[node['unit']]
         elif dimension == 'area':
             value *= schema.UNIT_SCALE['area'][node['unit']]
         return value, node
+
+    def plausible(self, count: int, tokens: tuple) -> bool:
+        if count <= schema.MODEL_MAX_COUNT:
+            return True
+        self.error('model-count', tokens, f'no detector has more than {schema.MODEL_MAX_COUNT:,} of '
+                   'one part: check the number')
+        return False
+
+    # -- published positions -------------------------------------------------
+
+    def centre_of_positions(self, rows: list) -> None:
+        """One centre for the whole model, so that its arrays stay where they are to each
+        other: the middle of every published position that any layer names."""
+        named = []
+        for row in rows:
+            ids = row.get('positions_from')
+            named += [i for i in ids if isinstance(i, str)] if isinstance(ids, list) else []
+        points = [p for i in dict.fromkeys(named) if i.startswith('geometry:')
+                  for p in (_published(self.lookup(i)) or [])]
+        if points:
+            total = [sum(p[k] for p in points) for k in range(3)]
+            self.centre = tuple(v / math.hypot(*total) for v in total)
+
+    def positions(self, layer: dict, count: int, tokens: tuple) -> tuple[list, list] | None:
+        """([[x, z], ...], facts) from the layer's `positions_from`."""
+        ids, where = layer['positions_from'], (*tokens, 'positions_from')
+        if not isinstance(ids, list) or not ids or not all(
+                isinstance(i, str) and i.startswith('geometry:') for i in ids) or len(set(ids)) != len(ids):
+            self.error('model-positions', where, '`positions_from` is a list of different geometry ids')
+            return None
+        points, facts = [], []
+        for ident in ids:
+            record = self.lookup(ident)
+            found = _published(record)
+            if not found:
+                self.error('model-positions', where, f'{ident!r} is not a geometry record with points or '
+                           'polygons')
+                return None
+            points += found
+            source = record['geometry']
+            facts.append(('Positions', {
+                'display': f'{len(found):,} published positions',
+                **{k: source[k] for k in ('sources', 'locator', 'confidence', 'note') if k in source}}))
+        if len(points) != count:
+            self.error('model-positions', where, f'the geometry places {len(points):,} and the layer\'s '
+                       f'sourced count is {count:,}: they must agree')
+            return None
+        if len(points) > MAX_ARRAY:
+            self.error('model-positions', where, f'at most {MAX_ARRAY:,} positions are written')
+            return None
+        return project(points, self.centre), facts
 
     # -- shapes ------------------------------------------------------------
 
@@ -554,6 +674,8 @@ class _Reader:
             geom = {'kind': 'toroid', 'axis': 'z', 'count': v['count'], 'r0': inner, 'r1': outer,
                     'z0': low, 'z1': high}
             notes.append(NOTE_COIL)
+            if v['count'] > MAX_COILS:
+                notes.append(NOTE_CAPPED.format(n=MAX_COILS, count=v['count'], things='coils'))
         elif shape in ('box', 'dipole', 'plane_stack'):
             (x0, x1), (y0, y1) = self.extent(v, 'width'), self.extent(v, 'height')
             z0, z1 = self.z_extent(v)
@@ -561,12 +683,15 @@ class _Reader:
                 stack = layer.get('axis', 'z')
                 count = v['count']
                 if 'pitch' in v:
-                    # A sourced plane `thickness` puts the planes' centres `pitch` apart and ends
-                    # the stack at the outer faces; without it each plane has a pitch to itself.
-                    if v.get('thickness', 0.0) >= v['pitch']:
-                        self.error('model-order', tokens, 'a plane is as thick as the spacing between planes')
+                    # The planes' centres are `pitch` apart and the stack ends at the outer faces
+                    # of what is drawn: the sourced `thickness`, or the drawn one without it.
+                    pitch, thick = v['pitch'], v.get('thickness')
+                    if thick is not None and thick > pitch * (1 + 1e-9):
+                        self.error('model-order', tokens, 'a plane is thicker than the spacing between planes')
                         return None
-                    span = ((count - 1) * v['pitch'] + v['thickness']) if 'thickness' in v else count * v['pitch']
+                    # From the outer face of the first plane to that of the last: planes that
+                    # touch (thickness = pitch) make count x pitch.
+                    span = (count - 1) * pitch + (PLANE_FILL * pitch if thick is None else min(thick, pitch))
                     if stack == 'z':
                         z0 = v.get('z_from', -span / 2)
                         z1 = z0 + span
@@ -607,12 +732,23 @@ class _Reader:
                     'y0': -v['depth_bottom'], 'y1': -v['depth_top'],
                     'units_per_string': v.get('units_per_string', 0),
                     'unit_d': v['spacing'] * STRING_UNIT_FILL}
-            notes.append(NOTE_ARRAY)
+            strings, each = v['strings'], v.get('units_per_string', 0)
+            if not self.plausible(strings * each, (*tokens, 'dims', 'units_per_string')):
+                return None
+            notes.append(NOTE_POSITIONS if 'positions_from' in layer else NOTE_ARRAY)
+            drawn = min(strings, MAX_ARRAY)
+            if drawn < strings:
+                notes.append(NOTE_CAPPED.format(n=drawn, count=strings, things='strings'))
+            if each > MAX_UNITS // drawn:
+                notes.append(NOTE_CAPPED.format(n=MAX_UNITS // drawn, count=each,
+                                                things='sensors on each string'))
         elif shape == 'surface_array':
             size = v.get('unit_d', GROUND_UNIT_M)
             geom = {'kind': 'ground_units', 'count': v['units'], 'spacing': v['spacing'], 'unit_d': size,
                     'unit_height': v.get('unit_height', size / 3)}
-            notes.append(NOTE_ARRAY)
+            notes.append(NOTE_POSITIONS if 'positions_from' in layer else NOTE_ARRAY)
+            if v['units'] > MAX_ARRAY:
+                notes.append(NOTE_CAPPED.format(n=MAX_ARRAY, count=v['units'], things='stations'))
             if 'unit_d' not in v:
                 notes.append(NOTE_UNIT)
             elif 'unit_height' not in v:
@@ -621,6 +757,8 @@ class _Reader:
             geom = {'kind': 'surface_units', 'on': layer['dims']['on'], 'count': v['count'],
                     'unit_d': v.get('unit_d', SURFACE_UNIT_M), 'face': layer.get('face', 'inner')}
             notes.append(NOTE_SURFACE)
+            if v['count'] > MAX_UNITS:
+                notes.append(NOTE_CAPPED.format(n=MAX_UNITS, count=v['count'], things='of them'))
 
         if 'phi_from' in v or 'phi_to' in v:
             if 'phi_from' not in v or 'phi_to' not in v:
@@ -777,6 +915,15 @@ class _Reader:
             notes.append(NOTE_HOLE)
         geom['at'] = at
         geom['mirror'] = 'repeat' in layer
+        position_facts = []
+        if 'positions_from' in layer:
+            if at[0] or at[2]:
+                self.error('model-positions', (*tokens, 'at'), 'published positions are not moved in x or z')
+                return None
+            read = self.positions(layer, geom['count'], tokens)
+            if read is None:
+                return None
+            geom['positions'], position_facts = read
         host = self.layers[geom['on']]['geom'] if shape == 'surface_units' else None
         if geom['mirror']:
             axial = _AXIS[geom.get('axis', 'z')] if geom['kind'] in ('tube', 'cone', 'toroid') else 2
@@ -791,12 +938,12 @@ class _Reader:
                 return None
             geom['at'][1] = -geom_bounds(geom, host)[0][1]
 
-        geom = {k: ([_round(n) for n in val] if isinstance(val, list)
+        geom = {k: (val if k == 'positions' else [_round(n) for n in val] if isinstance(val, list)
                     else _round(val) if isinstance(val, float) else val) for k, val in geom.items()}
         facts = [(_LABELS[key], quantities[key]) for key in schema.MODEL_SHAPES[shape] if key in quantities]
         if hole:
             facts += [('Beam hole width', hole[0][1]), ('Beam hole height', hole[1][1])]
-        facts += at_facts
+        facts += at_facts + position_facts
         return {'geom': geom, 'ghost': bool(bounds), 'drawn_note': ' '.join(notes) or None,
                 'facts': [{'label': label, 'quantity': _fact(q)} for label, q in facts]}
 
@@ -950,6 +1097,7 @@ class _Reader:
                 return 2
             return 1 if any(isinstance(d, dict) and 'bound' in d for d in dims.values()) else 0
 
+        self.centre_of_positions(rows)
         built: dict[int, dict] = {}
         for index, row in sorted(enumerate(rows), key=rank):
             out = self.read_layer(row, ('layers', index))
@@ -1357,13 +1505,14 @@ def _read(atlas, slug: str) -> _Reader:
     record = atlas.models[slug]
     if _is_waypoints(record):
         return _waypoints(record)
-    return _Reader(record, atlas.get(f'detector:{slug}'), slug)
+    return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
-def resolve(record: dict, detector: dict | None) -> dict:
-    """The built model, in metres.  Raises `ModelError` on the first error."""
+def resolve(record: dict, detector: dict | None, lookup=None) -> dict:
+    """The built model, in metres.  `lookup` gives the geometry record of an id, for
+    `positions_from`.  Raises `ModelError` on the first error."""
     slug = str(record.get('slug'))
-    reader = _Reader(record, detector, slug)
+    reader = _Reader(record, detector, slug, lookup)
     for rule, tokens, message, level in reader.problems:
         if level == 'error':
             raise ModelError(rule, f'{slug}#/{"/".join(str(t) for t in tokens)}', message)
@@ -1399,7 +1548,7 @@ def build_bundles(atlas) -> dict[str, dict]:
                 raise ModelError(rule, f'{slug}#/{"/".join(map(str, tokens))}', message)
             files[f'models/{slug}.json'] = {**record, 'version': ''}
             continue
-        built = resolve(record, atlas.get(f'detector:{slug}'))
+        built = resolve(record, atlas.get(f'detector:{slug}'), atlas.get)
         files[f'models/{slug}.json'] = built
         index[slug] = {
             'name': built['name'], 'template': built['template'], 'level': built['level'],

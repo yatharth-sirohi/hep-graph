@@ -420,6 +420,7 @@ MODEL_WHAT_MAX_WORDS = 35
 MODEL_CONFIGURATION_MAX_WORDS = 40
 MODEL_GHOST_REASON_MAX_WORDS = 25
 MODEL_NAME_MAX_CHARS = 40
+MODEL_MAX_COUNT = 1_000_000  # of one part; no detector has more, so more is a mistake
 
 # A33: physics plots (`data/atlas/plots/<plot>.json`) and measurement files
 # (`data/atlas/measurements/<slug>.json`), hepgraph/atlas/plots.py.

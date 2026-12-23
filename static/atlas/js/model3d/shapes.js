@@ -26,6 +26,8 @@
 //                 which the gap opens, default 'y'); open along z
 //   strings       count, spacing, y0 (bottom), y1 (top), units_per_string, unit_d
 //   ground_units  count, spacing, unit_d (default 1), unit_height (default unit_d / 3)
+//                 Both may carry positions [[x, z]] (the published ones): the strings or
+//                 stations stand there, and without it on a hexagonal grid at `spacing`
 //   surface_units on (layer id), count, unit_d (default 0.3), face 'inner' (default) |
 //                 'outer' | 'ends' (both end faces, from inside); needs that layer's geom
 //
@@ -42,6 +44,11 @@ export const DRAWING = Object.freeze({
   surfaceUnitM: 0.3,
   groundUnitM: 1,
   stringUnitFill: 0.04, // a string's unit without unit_d, of the spacing
+  // The most that is ever made for one layer, however large its count; the layer's
+  // drawn_note says "Drawn as n of count" when there are more.
+  maxArray: 5000, // strings or stations placed
+  maxUnits: 30000, // sensors on one layer
+  maxCoils: 64, // toroid coils
 });
 
 const TAU = Math.PI * 2;
@@ -324,7 +331,8 @@ export function dipoleYoke({ x0, x1, y0, y1, z0, z1, gap, gap_axis: gapAxis = 'y
  * nearest the middle first, then by angle from +x towards +z. Returns [[x, z], ...].
  * The order is exact in integers, so another language can reproduce it.
  */
-export function hexGrid(n, spacing) {
+export function hexGrid(count, spacing) {
+  const n = Math.min(count, DRAWING.maxArray);
   const reach = Math.ceil(Math.sqrt(n)) + 2;
   const points = [];
   for (let i = -2 * reach; i <= 2 * reach; i++) {
@@ -488,15 +496,20 @@ export function planeCentres(geom) {
   return { thickness, centres: Array.from({ length: n }, (_, i) => low + thickness / 2 + i * step) };
 }
 
+/** Where the strings or stations of an array stand, [[x, z]]. */
+const arrayPoints = (geom) => (geom.positions
+  ? geom.positions.slice(0, DRAWING.maxArray) : hexGrid(geom.count, geom.spacing));
+
 /** String positions [[x, z]] and the heights of the units on each string. */
 export function stringLayout(geom) {
   const d = geom.unit_d ?? geom.spacing * DRAWING.stringUnitFill;
-  const n = geom.units_per_string ?? 0;
+  const strings = arrayPoints(geom);
+  const n = Math.min(geom.units_per_string ?? 0, Math.floor(DRAWING.maxUnits / Math.max(strings.length, 1)));
   const low = geom.y0 + d / 2;
   const span = geom.y1 - geom.y0 - d;
   return {
     d,
-    strings: hexGrid(geom.count, geom.spacing),
+    strings,
     heights: Array.from({ length: n }, (_, i) => (n > 1 ? low + (span * i) / (n - 1) : low + span / 2)),
   };
 }
@@ -538,8 +551,9 @@ export function solidsOf(geom, { cut = false, hostGeom = null, segments } = {}) 
     case 'toroid': {
       const section = DRAWING.coilSection * 2 * geom.r1;
       const coils = [];
-      for (let k = 0; k < geom.count; k++) {
-        const phi = ((k + 0.5) / geom.count) * TAU;
+      const n = Math.min(geom.count, DRAWING.maxCoils);
+      for (let k = 0; k < n; k++) {
+        const phi = ((k + 0.5) / n) * TAU;
         if (cut && Math.cos(phi) > 1e-9 && Math.sin(phi) > 1e-9) continue;
         coils.push(racetrack({ ...geom, section, phi }));
       }
@@ -569,7 +583,7 @@ export function solidsOf(geom, { cut = false, hostGeom = null, segments } = {}) 
     case 'ground_units': {
       const d = geom.unit_d ?? DRAWING.groundUnitM;
       const h = geom.unit_height ?? d / 3;
-      const kept = hexGrid(geom.count, geom.spacing).filter(([x, z]) => !(cut && x > 1e-9 && z > 1e-9));
+      const kept = arrayPoints(geom).filter(([x, z]) => !(cut && x > 1e-9 && z > 1e-9));
       // A unit stands on the ground: its offset is the middle of its base.
       const mesh = tubeSector({ r1: d / 2, z0: 0, z1: h, axis: 'y', segments: 12 });
       out.instances = { mesh, offsets: kept.map(([x, z]) => add([x, 0, z], at)) };
@@ -577,7 +591,8 @@ export function solidsOf(geom, { cut = false, hostGeom = null, segments } = {}) 
     }
     case 'surface_units': {
       const d = geom.unit_d ?? DRAWING.surfaceUnitM;
-      const { points, axis, centre } = surfacePoints(geom, hostGeom, d);
+      const capped = { ...geom, count: Math.min(geom.count, DRAWING.maxUnits) };
+      const { points, axis, centre } = surfacePoints(capped, hostGeom, d);
       const [a, b] = QUARTER[axis];
       const kept = points.filter((p) => !(cut && p[a] - centre[a] > 1e-9 && p[b] - centre[b] > 1e-9));
       out.instances = { mesh: ball(d), offsets: kept.map((p) => add(p, at)) };

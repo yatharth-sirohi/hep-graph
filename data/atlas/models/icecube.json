@@ -93,9 +93,12 @@
       },
       "id": "deepcore",
       "name": "DeepCore, dense lower strings",
+      "positions_from": [
+        "geometry:icecube-deepcore-strings-79-86"
+      ],
       "role": "target_volume",
       "shape": "string_array",
-      "what": "Eight closely spaced strings in very clear ice, to see neutrinos of lower energy. Drawn as a regular grid, not at the real string positions."
+      "what": "Eight closely spaced strings in very clear ice, to see neutrinos of lower energy."
     },
     {
       "dims": {
@@ -162,6 +165,9 @@
       },
       "id": "deepcore-veto-cap",
       "name": "DeepCore veto cap",
+      "positions_from": [
+        "geometry:icecube-deepcore-strings-79-86"
+      ],
       "role": "veto",
       "shape": "string_array",
       "what": "The upper ten sensors of each DeepCore string, 10 m apart, which help reject muons from above. The band shows the depth limits the paper states, not sensor positions."
@@ -210,9 +216,12 @@
       },
       "id": "in-ice-array",
       "name": "In-ice array, 78 primary strings",
+      "positions_from": [
+        "geometry:icecube-strings-1-78"
+      ],
       "role": "photodetectors",
       "shape": "string_array",
-      "what": "Light sensors frozen deep in the ice catch faint blue light from particles made in neutrino collisions. Drawn as a regular grid, not at the real string positions."
+      "what": "Light sensors frozen deep in the ice catch faint blue light from particles made in neutrino collisions."
     },
     {
       "dims": {

@@ -8,7 +8,7 @@
 import { PERSON_HEIGHT_M } from '../views/scale-detectors.js';
 import { WORDS, formatNumber } from './describe.js';
 import { ROLES, roleColour, roleLabel, stageColours } from './palette.js';
-import { azimuthSpans, boundsOf, geomBounds, planeCentres, solidsOf, spanAngles, stringLayout } from './shapes.js';
+import { DRAWING, azimuthSpans, boundsOf, geomBounds, planeCentres, solidsOf, spanAngles, stringLayout } from './shapes.js';
 
 const rect = (u0, u1, v0, v1) => ({ type: 'polygon', points: [[u0, v0], [u1, v0], [u1, v1], [u0, v1]] });
 const ringPoints = (cu, cv, r, n = 72) => Array.from({ length: n }, (_, i) => {
@@ -129,8 +129,9 @@ function outlines(geom, view, hostGeom) {
         return [1, -1].map((s) => rect(cu + geom.z0, cu + geom.z1, cv + s * geom.r0, cv + s * geom.r1));
       }
       const half = 0.08 * geom.r1;
-      return Array.from({ length: geom.count }, (_, k) => {
-        const phi = ((k + 0.5) / geom.count) * Math.PI * 2;
+      const n = Math.min(geom.count, DRAWING.maxCoils);
+      return Array.from({ length: n }, (_, k) => {
+        const phi = ((k + 0.5) / n) * Math.PI * 2;
         const c = Math.cos(phi);
         const s = Math.sin(phi);
         const at2 = (r, t) => [cu + r * c - t * s, cv + r * s + t * c];
