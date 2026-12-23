@@ -316,3 +316,110 @@ def test_static_table_matches_the_data():
         assert row.get("page") == plot.get("full_page")
         assert row["panels"] == [{"id": p["id"], "title": p["title"]} for p in plot["panels"]]
         assert row["topics"] == plot["topics"]
+
+
+# ------------------------------------------------------------- what the data showed up (RM2)
+
+WORDS = r"""
+import fs from 'node:fs';
+const model = await import(`${process.argv[1]}/plot-model.js`);
+const bundle = JSON.parse(fs.readFileSync(0, 'utf8'));
+const out = {};
+for (const panel of bundle.panels) {
+  const m = model.buildModel(bundle, panel.id);
+  const spec = model.chartSpec(m);
+  out[panel.id] = {
+    items: Object.fromEntries([...m.items, ...m.notDrawn].map((i) => [i.id.split('#')[0], {
+      name: i.name, fullName: i.fullName, value: i.valueText, note: model.modelNote(i.point),
+      conversion: model.conversionText(i.point, panel), tip: model.tipLines(i) }])),
+    description: spec.description, labels: [...spec.curves, ...spec.points].map((c) => c.label),
+    bars: Object.fromEntries(spec.points.map((p) => [p.id.split('#')[0], { x: p.xErr ?? null, y: p.yErr ?? null }])),
+    csv: model.csvText(m, { link: 'x', accessed: '2026-12-22' }), method: model.methodLines(m),
+  };
+}
+out.printed = ['4 6', '14 to 4 6', '11 659 208.0', '116\\,592\\,057'].map(model.printedNumber);
+console.log(JSON.stringify(out));
+"""
+
+
+def words(history=(), plane=()) -> dict:
+    bundle = made_bundle()
+    bundle["panels"][0]["points"], bundle["panels"][0]["not_drawn"] = list(history), []
+    bundle["panels"][1]["points"] = list(plane)
+    bundle["panels"][1]["y"]["label"], bundle["panels"][1]["y"]["unit"] = "Coupling", "GeV^-1"
+    for one in plane:
+        one["unit"] = "GeV^-1"
+    for one in [*history, *plane]:
+        bundle["papers"].setdefault(one["from"], paper(one["from"]))
+    return run(WORDS, [str(VIEWS)], json.dumps(bundle))
+
+
+def scaled(factor):
+    return {"rule": "scale", "inputs": {"factor": factor}}
+
+
+def on_line(model, mass):
+    return {"rule": "model-line", "inputs": {"line": f"qcd#{model}", "mass": mass}}
+
+
+def test_a_scanning_gap_is_closed_and_grouped_digits_stay():
+    out = words(history=[point("gap", "limit", 1980.5, value=46, as_written="4 6", side="upper", level=LEVEL)])
+    assert out["history"]["items"]["gap"]["value"] == "less than 46 eV"
+    assert out["printed"] == ["46", "14 to 46", "11 659 208.0", "116 592 057"]
+
+
+def test_a_point_on_a_model_line_names_the_model():
+    out = words(plane=[point("admx", "bound", 2021.5, x=[3.9e-06, 4.1e-06], y=6.20466666665e-16,
+                             as_written_x=["3.9", "4.1"], as_written_y="DFSZ", excluded="above", level=LEVEL,
+                             conversion={"x": scaled(1e-06), "y": on_line("dfsz", 4.1e-06)})])["plane"]
+    item = out["items"]["admx"]
+    assert item["value"] == "the DFSZ model’s line at 3.9 × 10⁻⁶ to 4.1 × 10⁻⁶ eV"
+    assert "reached the DFSZ model’s line" in item["note"] and "no coupling value" in item["note"]
+    assert item["value"] in item["tip"]
+    assert "Coupling: the value of the model line" in item["conversion"] and "undefined" not in " ".join(out["method"])
+    assert "no value printed, this is the DFSZ model line" in out["csv"]
+
+
+def test_the_two_model_lines_have_their_own_names():
+    lines = [point("qcd", "line", 2015.5, power_law={"coefficient": c, "exponent": 1}, x_range=[1e-6, 1e-4])
+             for c in (3.9e-10, 1.5e-10)]
+    for one, key in zip(lines, ("ksvz", "dfsz")):
+        one["key"], one["id"] = key, f"qcd#{key}"
+    out = words(plane=lines)["plane"]
+    assert sorted(out["labels"]) == ["DFSZ", "KSVZ"]
+
+
+def test_a_converted_number_keeps_the_printed_digits():
+    out = words(
+        history=[point("tan", "value", 2003.5, value=0.40 / 1.40, as_written="0.40", bar=None,
+                       conversion={"rule": "sin2-from-tan2", "inputs": {}},
+                       uncertainties=[{"type": "total", "minus": 0.0212765957447, "plus": 0.0309597523219,
+                                       "as_written": "+0.044\n-0.031"}])],
+        plane=[point("organ", "bound", 2017.5, x=0.00011, y=2.145e-12, as_written_x="110", as_written_y="50",
+                     excluded="above", level=LEVEL, conversion={"x": scaled(1e-06), "y": {
+                         "rule": "ksvz-multiple", "inputs": {"line": "qcd#ksvz", "mass": 0.00011}}}),
+               point("alps", "bound", 2025.5, x=[None, 0.0001], y=1.5e-09, as_written_x=[None, "0.1"],
+                     as_written_y="1.5 · 10−9", excluded="above", level=LEVEL,
+                     conversion={"x": scaled(0.001)})])
+    assert out["history"]["items"]["tan"]["value"] == "0.29 +0.031 −0.021 eV"
+    assert out["plane"]["items"]["organ"]["value"] == "2.1 × 10⁻¹² GeV⁻¹ at 1.10 × 10⁻⁴ eV"
+    assert out["plane"]["items"]["alps"]["value"] == "1.5 × 10⁻⁹ GeV⁻¹ at up to 1.0 × 10⁻⁴ eV"
+
+
+def test_a_best_fit_with_one_side_only_is_still_drawn():
+    def star(slug, **sides):
+        return point(slug, "best_fit", 2012.5, x={"value": 4, "as_written": "4", **sides},
+                     y={"value": 5, "as_written": "5", **sides})
+    out = words(plane=[star("low", minus=1), star("high", plus=2)])["plane"]
+    assert out["items"]["low"]["value"] == "5 −1 GeV⁻¹ at 4 −1 eV"
+    assert out["items"]["high"]["value"] == "5 +2 GeV⁻¹ at 4 +2 eV"
+    assert out["bars"]["low"] == {"x": [3, 4], "y": [4, 5]} and out["bars"]["high"] == {"x": [4, 6], "y": [5, 7]}
+
+
+def test_the_summary_does_not_offer_one_channel_as_the_latest_value():
+    def value(slug, year, number, **more):
+        return point(slug, "value", year, value=number, as_written=str(number), uncertainties=[], **more)
+    both = words(history=[value("combined", 2020.5, 125.38), value("diphoton", 2026.5, 125.09, channel="diphoton")])
+    assert "Latest of each series: One, 125.38 eV." in both["history"]["description"]
+    only = words(history=[value("old", 2020.5, 125.1, channel="a"), value("new", 2026.5, 125.2, channel="b")])
+    assert "Latest of each series: One, 125.2 eV." in only["history"]["description"]

@@ -7,7 +7,7 @@
 
 import { h, dataTable } from './chart.js';
 import { drawPlot, ensureStyles } from './plot-draw.js';
-import { bibtexText, buildModel, citationText, csvText, fadedByTime, methodLines, paperId, printedNumber } from './plot-model.js';
+import { bibtexText, buildModel, citationText, conversionText, csvText, fadedByTime, methodLines, modelNote, paperId, printedNumber } from './plot-model.js';
 import { PLOTS, VIEW_NAME, plotFor, plotHref } from './plot-rows.js';
 import { isPlainClick, routeHref, routePath } from '../address.js';
 import { renderEvidenceItem } from '../provenance.js';
@@ -170,8 +170,7 @@ export async function mount(ctx) {
     const experiment = paper.experiment_id;
     const sources = { byId: Object.fromEntries((paper.sources || []).map((s) => [s.id, s])) };
     const later = paper.superseded_by ? (bundle.papers[paper.superseded_by]?.label || 'a later result') : null;
-    const conversion = point.conversion
-      ? `Converted by HEP Atlas: ${methodLines(model).find((line) => line.startsWith(`${entry.name}: converted`))?.split('converted, ')[1] || point.conversion.rule}` : null;
+    const conversion = point.conversion ? `Converted by HEP Atlas: ${conversionText(point, panel)}.` : null;
     const facts = [
       ['Paper', [readableView(paper.paper?.title || ''), journalText(paper.paper?.journal) ? `, ${journalText(paper.paper.journal)}` : '', '. ', ...paperLinks(paper)]],
       ['Experiment', experiment ? appLink(ctx, { type: 'experiment', slug: experiment.split(':')[1] }, `${paper.experiment_text} in the Atlas`) : paper.experiment_text],
@@ -193,6 +192,7 @@ export async function mount(ctx) {
     return [
       h('h3', {}, entry.fullName),
       h('p', { class: 'pp-value' }, `${quantity(entry)}: ${entry.valueText} (${entry.kindText})`),
+      modelNote(point) ? h('p', { class: 'pp-modelled' }, modelNote(point)) : null,
       h('p', { class: 'pp-says' }, 'What the paper says:'),
       h('ul', { class: 'pp-evidence' }, renderEvidenceItem({
         quote: point.quote, locator: point.locator, confidence: point.confidence === 'verified' ? '' : point.confidence,
@@ -300,6 +300,7 @@ export async function mount(ctx) {
           label: 'Value',
           cell: (e) => [
             h('span', { class: 'pp-number' }, e.valueText),
+            modelNote(e.point) ? h('span', { class: 'pp-sub' }, modelNote(e.point)) : null,
             e.point.definition ? h('span', { class: 'pp-sub' }, e.point.definition) : null,
             e.point.note ? h('span', { class: 'pp-sub' }, e.point.note) : null,
             e.point.kind === 'curve' ? curveNumbers(e) : null,

@@ -86,6 +86,7 @@
 .pp-detail[hidden] { display: none; }
 .pp-detail h3 { margin: 0 0 var(--space-1); font-size: var(--text-lg); }
 .pp-value { margin: 0 0 var(--space-3); font-size: var(--text-md); font-variant-numeric: tabular-nums; }
+.pp-modelled { margin: 0 0 var(--space-3); font-size: var(--text-sm); }
 .pp-says { margin: 0 0 var(--space-1); color: var(--muted); font-size: var(--text-sm); }
 .pp-evidence { margin: 0 0 var(--space-3); padding: 0; list-style: none; }
 .pp-facts { margin: 0 0 var(--space-3); font-size: var(--text-sm); }
@@ -144,7 +145,8 @@
 
 @media (max-width: 560px) {
   .pp-lede { font-size: var(--text-md); }
-  .pp-panels ul { flex-wrap: nowrap; overflow-x: auto; padding-bottom: var(--space-1); }
+  /* The tabs wrap: in one sideways row a long one was cut off at the edge. */
+  .pp-panels a { white-space: normal; padding-top: var(--space-1); padding-bottom: var(--space-1); }
   .pp-facts > div { display: block; }
 }
 /* Below this the rows are cards (views.css .ch-table): the caption keeps the full width. */

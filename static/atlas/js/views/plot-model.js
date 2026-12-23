@@ -37,9 +37,15 @@ export const UNIT_TEXT = {
 
 const join = (...parts) => parts.filter(Boolean).join(' ');
 
-/** A stored number: `3.8 × 10²⁶` outside everyday sizes. */
-export function formatValue(value) {
+/** A stored number: `3.8 × 10²⁶` outside everyday sizes. With `digits`, a number worked
+ * out from a printed one keeps as many significant digits as that one has. */
+export function formatValue(value, digits) {
   if (value === 0) return '0';
+  if (digits) {
+    const [mantissa, exponent] = value.toExponential(digits - 1).split('e').map((part, i) => (i ? Number(part) : part));
+    if (Math.abs(value) >= 1e5 || Math.abs(value) < 1e-3) return `${mantissa} × 10${superscript(exponent)}`;
+    return Number(value.toPrecision(digits)).toFixed(Math.max(0, digits - 1 - exponent));
+  }
   const size = Math.abs(value);
   if (size >= 1e5 || size < 1e-3) {
     const exponent = Math.floor(Math.log10(size) + 1e-9);
@@ -59,7 +65,29 @@ export function printedNumber(text) {
     .replace(/× +10\s*([−-])(\d+)/g, (all, sign, e) => `× 10${superscript(`-${e}`)}`)
     .replace(/[{}]/g, '')
     .replace(/\s+/g, ' ')
+    // A gap left inside a number by a scanned page ("4 6" is 46). Groups of three digits
+    // ("11 659 208") are how papers print long numbers, and stay.
+    .replace(/(?<=\d) (?!\d{3}(?!\d))(?=\d)/g, '')
     .trim();
+}
+
+/** How many significant digits a printed number has: at least two, so that a round "3"
+ * does not turn a converted value into one digit. */
+function printedDigits(text) {
+  const mantissa = printedNumber(text).split('×')[0].replace(/[,\s]/g, '');
+  const found = /\d*\.?\d+/.exec(mantissa);
+  return found ? Math.min(12, Math.max(2, found[0].replace('.', '').replace(/^0+/, '').length)) : undefined;
+}
+
+/** The conversion of one coordinate: a history point has one, a plane point one per axis. */
+const conversionOf = (point, axis) => (point.conversion?.rule ? point.conversion : point.conversion?.[axis]);
+
+/** The model whose line a point is drawn on, where the paper prints no value of its own. */
+export const modelOf = (point) => (point.conversion?.y?.rule === 'model-line' ? String(point.as_written_y) : null);
+
+export function modelNote(point) {
+  const model = modelOf(point);
+  return model ? `The paper says it reached the ${model} model’s line and prints no coupling value. The mark stands on that line.` : null;
 }
 
 const flat = (text) => text.replace(/²/g, '2').replace(/\^/g, '');
@@ -71,20 +99,26 @@ function withoutUnit(text, unit) {
   return text.slice(0, text.lastIndexOf(' '));
 }
 
-/** `value` of a point as the paper printed it; the stored number where it was converted. */
-const printedValue = (point, asWritten, number, unit) => (
-  typeof asWritten === 'string' && !point.conversion ? withoutUnit(printedNumber(asWritten), unit) : formatValue(number));
+/** `value` of a point as the paper printed it; where it was converted, the stored number
+ * with the printed number's digits. */
+function printedValue(point, asWritten, number, unit, axis = 'y') {
+  if (typeof asWritten !== 'string') return formatValue(number);
+  return conversionOf(point, axis) ? formatValue(number, printedDigits(asWritten)) : withoutUnit(printedNumber(asWritten), unit);
+}
 
 function uncertaintyText(row, converted) {
   const text = String(row.as_written || '');
   const plus = /\+\s*\{?\s*(\d*\.?\d+)/.exec(text);
   const minus = /[-−]\s*\{?\s*(\d*\.?\d+)/.exec(text);
   if (plus && minus && !converted) return `+${plus[1]} −${minus[1]}`;
+  const size = (number, printed) => formatValue(number, converted && printed ? printedDigits(printed[1]) : undefined);
   if (row.minus === row.plus) {
+    if (row.plus === undefined) return '';
     const plain = /^\d*\.?\d+$/.test(text.trim()) && !converted;
-    return `± ${plain ? text.trim() : formatValue(row.plus)}`;
+    return `± ${plain ? text.trim() : size(row.plus, plus || /(\d*\.?\d+)/.exec(text))}`;
   }
-  return `+${formatValue(row.plus)} −${formatValue(row.minus)}`;
+  // A best fit may state one side only.
+  return join(row.plus === undefined ? '' : `+${size(row.plus, plus)}`, row.minus === undefined ? '' : `−${size(row.minus, minus)}`);
 }
 
 function uncertaintiesText(point) {
@@ -96,9 +130,9 @@ function uncertaintiesText(point) {
 }
 
 /** `[lo, hi]` of a plane coordinate in words: null is "to the edge of the plot". */
-function rangeText(value, written, point, unit) {
-  if (!Array.isArray(value)) return printedValue(point, written, value, unit);
-  const [lo, hi] = [0, 1].map((i) => (value[i] === null ? null : printedValue(point, (written || [])[i], value[i], unit)));
+function rangeText(value, written, point, unit, axis) {
+  if (!Array.isArray(value)) return printedValue(point, written, value, unit, axis);
+  const [lo, hi] = [0, 1].map((i) => (value[i] === null ? null : printedValue(point, (written || [])[i], value[i], unit, axis)));
   if (lo === null) return `up to ${hi}`;
   if (hi === null) return `${lo} and above`;
   return `${lo} to ${hi}`;
@@ -121,14 +155,17 @@ export function valueText(point, panel) {
       return join(point.side === 'lower' ? 'more than' : 'less than', printedValue(point, written, point.value, unit), unit);
     case 'curve':
       return `${point.allowed ? 'Region' : 'Limit curve'} of ${point.segments.reduce((n, s) => n + s.length, 0)} points`;
-    case 'bound':
-      return `${join(rangeText(point.y, point.as_written_y, point, unit), unit)} at ${join(rangeText(point.x, point.as_written_x, point, xUnit), xUnit)}`;
+    case 'bound': {
+      const model = modelOf(point);
+      const y = model ? `the ${model} model’s line` : join(rangeText(point.y, point.as_written_y, point, unit, 'y'), unit);
+      return `${y} at ${join(rangeText(point.x, point.as_written_x, point, xUnit, 'x'), xUnit)}`;
+    }
     case 'best_fit': {
-      const part = (axis, u) => {
-        const bar = axis.minus !== undefined ? uncertaintyText({ ...axis, as_written: '' }, true) : '';
-        return join(printedValue(point, axis.as_written, axis.value, u), bar, u);
+      const part = (axis, u, name) => {
+        const bar = uncertaintyText({ ...axis, as_written: '' }, true);
+        return join(printedValue(point, axis.as_written, axis.value, u, name), bar, u);
       };
-      return `${part(point.y, unit)} at ${part(point.x, xUnit)}`;
+      return `${part(point.y, unit, 'y')} at ${part(point.x, xUnit, 'x')}`;
     }
     case 'line':
       return 'A theory’s line';
@@ -263,11 +300,13 @@ export function buildModel(bundle, panelId) {
     else if (point.kind === 'curve' || point.kind === 'line') kind = 'curve';
     else if (point.kind === 'bound') kind = 'bound';
     const year = point.year ? Math.floor(point.year) : null;
-    const name = paper.short_label || paper.label || point.from;
+    // A theory's line is named by its model: two lines of one paper would read alike.
+    const model = point.kind === 'line' && /^(ksvz|dfsz)$/.test(point.key) ? point.key.toUpperCase() : null;
+    const name = model || paper.short_label || paper.label || point.from;
     const text = point.draw === false ? '' : valueText(point, panel);
     return {
       id: point.id, kind, point, paper, plane: !history, series: row, style, year, name,
-      fullName: paper.label || name, date: paper.date || null,
+      fullName: model ? `${model} model, from ${paper.label || paper.short_label}` : paper.label || name, date: paper.date || null,
       tone: style === null ? 'plain' : `s${style}`,
       shape: style === null ? 'circle' : SHAPES[style],
       hollow: !!paper.superseded_by || point.kind === 'best_fit',
@@ -420,7 +459,8 @@ function mark(entry, offset, { shift = 0, labelled = true } = {}) {
     priority: (point.priority || 0) * 10 + (entry.superseded ? 0 : 5),
   };
   if (point.kind === 'best_fit') {
-    const range = (axis) => (axis.minus === undefined ? undefined : [axis.value - axis.minus, axis.value + axis.plus]);
+    const range = (axis) => (axis.minus === undefined && axis.plus === undefined ? undefined
+      : [axis.value - (axis.minus || 0), axis.value + (axis.plus || 0)]);
     return ['points', { ...out, x: point.x.value, y: point.y.value, xErr: range(point.x), yErr: range(point.y), shape: 'star' }];
   }
   out.x = point.year + shift;
@@ -481,9 +521,12 @@ export function describe(model) {
   if (history && items.length) {
     const years = items.map((i) => i.year).filter(Boolean);
     parts.push(`From ${Math.min(...years)} to ${Math.max(...years)}.`);
+    // A later result of one channel is not an experiment's value: where a series has both,
+    // its latest is taken from the results that name no channel.
     const latest = new Map();
     for (const entry of items) {
-      if (!entry.superseded) latest.set(entry.series.id, entry);
+      const held = latest.get(entry.series.id);
+      if (!entry.superseded && !(held && !held.point.channel && entry.point.channel)) latest.set(entry.series.id, entry);
     }
     parts.push(`Latest of each series: ${[...latest.values()].map((e) => `${e.series.label}, ${e.valueText}`).join('; ')}.`);
   }
@@ -544,7 +587,7 @@ function csvRows(entry) {
   const source = (paper.sources || []).find((s) => (point.sources || []).includes(s.id));
   const base = {
     id: point.id, name: entry.fullName, experiment: paper.experiment_text, date: entry.date, series: entry.series.label,
-    kind: entry.kindText, value: point.value, minus_total: total('minus', 0), plus_total: total('plus', 1),
+    kind: modelOf(point) ? `${entry.kindText}; no value printed, this is the ${modelOf(point)} model line` : entry.kindText, value: point.value, minus_total: total('minus', 0), plus_total: total('plus', 1),
     bar_from: point.bar_from, minus_stat: part('stat', 'minus'), plus_stat: part('stat', 'plus'),
     minus_syst: part('syst', 'minus'), plus_syst: part('syst', 'plus'), minus_theory: part('theory', 'minus'),
     plus_theory: part('theory', 'plus'), minus_other: part('other', 'minus'), plus_other: part('other', 'plus'),
@@ -605,12 +648,22 @@ export function bibtexText(model) {
 
 const CONVERSIONS = {
   scale: (c) => `the printed number × ${formatValue(c.inputs.factor)}`,
+  'model-line': (c) => `the value of the model line the paper names, at ${formatValue(c.inputs.mass)} eV`,
   'sin2-from-tan2': () => 't / (1 + t) from the printed tan²θ = t',
   'sin2-from-sin2-2theta-low': () => '(1 − √(1 − s)) / 2 from the printed sin²2θ = s, in the lower octant',
   'sin2-from-degrees': () => 'sin² of the printed angle in degrees',
   'mass-from-frequency': () => 'mass = h × frequency / c², with h and e as quoted',
   'ksvz-multiple': () => 'the printed multiple × the KSVZ line at the stated mass',
 };
+
+/** What was done to a point's printed numbers, in words; null for none. */
+export function conversionText(point, panel) {
+  const words = (c) => (CONVERSIONS[c.rule] ? CONVERSIONS[c.rule](c) : c.rule);
+  if (!point.conversion) return null;
+  if (point.conversion.rule) return words(point.conversion);
+  return ['x', 'y'].filter((axis) => point.conversion[axis])
+    .map((axis) => `${panel[axis].label}: ${words(point.conversion[axis])}`).join('; ');
+}
 
 /** The sentences of "Inputs and method". */
 export function methodLines(model) {
@@ -620,10 +673,7 @@ export function methodLines(model) {
   const added = model.items.filter((i) => i.point.bar_from === 'quadrature' && (i.point.uncertainties || []).length > 1).length;
   if (added) lines.push(`For ${added} of the marks, HEP Atlas added the statistical and systematic parts in quadrature to draw the bar; the parts are shown as published.`);
   const converted = [...model.items, ...model.notDrawn].filter((i) => i.point.conversion);
-  for (const entry of converted) {
-    const rule = entry.point.conversion.rule;
-    lines.push(`${entry.name}: converted, ${CONVERSIONS[rule] ? CONVERSIONS[rule](entry.point.conversion) : rule}.`);
-  }
+  for (const line of new Set(converted.map((e) => `${e.name}: converted, ${conversionText(e.point, model.panel)}.`))) lines.push(line);
   for (const entry of model.items.filter((i) => i.point.table)) {
     const table = entry.point.table;
     lines.push(`${entry.name}: the curve is the table “${table.name}”, retrieved ${table.retrieved}, ${table.rows} rows${entry.point.thinned ? ', thinned' : ''}, SHA-256 ${table.sha256}.`);
