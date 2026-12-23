@@ -1,0 +1,46 @@
+{
+  "configuration": {
+    "sources": [
+      "src:dm-noble-liquid-darkside-50-first-results-2015"
+    ],
+    "text": "DarkSide-50 at Gran Sasso as in its first results paper: the water tank around the scintillator veto and argon chamber."
+  },
+  "detector_id": "detector:darkside-50",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the water tank"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        }
+      },
+      "id": "tank",
+      "name": "Muon veto water tank",
+      "role": "veto",
+      "shape": "tube",
+      "what": "A tank of pure water with light sensors that spot passing cosmic muons and help block outside radiation."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Liquid scintillator sphere and argon chamber",
+      "reason": "This outline shows the water tank only."
+    },
+    {
+      "name": "Light sensors and support structures",
+      "reason": "This outline shows the water tank only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "darkside-50",
+  "template": "water-tank",
+  "type": "detector_model"
+}

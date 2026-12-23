@@ -1,0 +1,46 @@
+{
+  "configuration": {
+    "sources": [
+      "src:pico-40l-detector-paper-2026"
+    ],
+    "text": "PICO-40L at SNOLAB as described in its 2026 detector paper: the water tank around the pressure vessel."
+  },
+  "detector_id": "detector:pico-40l",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the water tank"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        }
+      },
+      "id": "tank",
+      "name": "Water tank",
+      "role": "shielding",
+      "shape": "tube",
+      "what": "A double-walled tank of water around the pressure vessel, holding it at a steady temperature."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Pressure vessel and bubble chamber",
+      "reason": "This outline shows the water tank only."
+    },
+    {
+      "name": "Cameras, sensors and support structures",
+      "reason": "This outline shows the water tank only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "pico-40l",
+  "template": "water-tank",
+  "type": "detector_model"
+}

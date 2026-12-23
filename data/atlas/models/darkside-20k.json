@@ -1,0 +1,47 @@
+{
+  "configuration": {
+    "sources": [
+      "src:darkside-20k-daq-2026"
+    ],
+    "text": "DarkSide-20k as designed, still being built at Gran Sasso: its time projection chamber. The octagonal prism is drawn round."
+  },
+  "detector_id": "detector:darkside-20k",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the time projection chamber"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_in": {
+          "from_spec": "tpc_diameter"
+        },
+        "length": {
+          "from_spec": "tpc_height"
+        }
+      },
+      "form": "cylinder",
+      "id": "active-volume",
+      "name": "Argon time projection chamber",
+      "role": "target_volume",
+      "shape": "vessel",
+      "what": "Fifty tonnes of liquid argon from underground wells. A dark matter particle hitting a nucleus would make light and free electrons."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Steel vessel, inner veto and light sensors",
+      "reason": "This outline shows the time projection chamber only."
+    },
+    {
+      "name": "Argon cryostat and outer veto",
+      "reason": "No size for the cryostat was found in the papers read."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "darkside-20k",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}
