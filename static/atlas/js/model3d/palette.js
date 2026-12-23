@@ -15,6 +15,7 @@ export const ROLES = Object.freeze({
   muon_system: { label: 'Muon system', dark: '#ff8f86', projector: '#b3322a' },
   target_volume: { label: 'Target volume', dark: '#7fa8ff', projector: '#2f5fc0' },
   photodetectors: { label: 'Light sensors', dark: '#ffe08a', projector: '#7d6000' },
+  detector_units: { label: 'Detector units', dark: '#2ee6d6', projector: '#005f56' },
   veto: { label: 'Veto', dark: '#e58fd0', projector: '#a02a80' },
   shielding: { label: 'Shielding', dark: '#b0a08a', projector: '#6b5f4e' },
   cryostat: { label: 'Cryostat or vessel', dark: '#9fb3c2', projector: '#4f6473' },

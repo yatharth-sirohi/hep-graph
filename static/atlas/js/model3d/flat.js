@@ -291,6 +291,10 @@ export function flatSvg(bundle, {
   const footerFor = (count) => lineH * (1 + count + Math.ceil(roles.length / perRow)) + 8;
   // A ground array is far wider than its stations: keep a line for saying they are enlarged.
   const marks = layers.flatMap((l) => l.shapes).filter((s) => s.mark);
+  // Where the marks are not stations but the units in them, the note says their word.
+  const words = new Set(bundle.layers.filter((l) => l.geom.kind === 'ground_units' && !hidden.includes(l.id))
+    .map((l) => l.geom.unit_word ?? 'stations'));
+  const [unit] = words.size === 1 ? words : ['stations'];
   let footer = footerFor(notes.length + (marks.length ? 1 : 0));
   const k = pxPerM ?? Math.min(
     (width - 2 * margin) / (right - left),
@@ -363,7 +367,9 @@ export function flatSvg(bundle, {
   for (const note of notes) {
     line += lineH;
     if (note === 'faint') out.push(text(margin, WORDS.faintNote));
-    else if (note === 'enlarged') out.push(text(margin, WORDS.enlargedNote));
+    else if (note === 'enlarged') {
+      out.push(text(margin, WORDS.enlargedNote.replace('Stations', unit[0].toUpperCase() + unit.slice(1))));
+    }
     else {
       out.push(`<circle cx="${margin + 4}" cy="${n2(line - font / 3)}" r="4" fill="${colours.person}"/>`);
       out.push(text(margin + 14, `${WORDS.person}${PERSON_HEIGHT_M * k < 6 ? WORDS.tooSmall : ''}`));

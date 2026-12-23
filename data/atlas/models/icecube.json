@@ -240,6 +240,21 @@
           "value": 125,
           "verified_at": "2026-12-22"
         },
+        "stations": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "81 stations",
+          "locator": "arXiv:1207.6326, section 2.2 (PDF page 6)",
+          "note": "",
+          "quote": "It consists of 162 ice Cherenkov tanks, placed at 81 stations and distributed over an area of 1 km2 on a grid with mean spacing of 125 m.",
+          "sources": [
+            "src:geo-polar-icetop-detector-paper-2013"
+          ],
+          "unit": "",
+          "value": 81,
+          "verified_at": "2026-12-22"
+        },
         "unit_d": {
           "approx": false,
           "confidence": "verified",
@@ -274,7 +289,7 @@
           "approx": false,
           "confidence": "verified",
           "dimension": "count",
-          "display": "81 stations",
+          "display": "162 tanks",
           "locator": "arXiv:1207.6326, section 2.2 (PDF page 6)",
           "note": "",
           "quote": "It consists of 162 ice Cherenkov tanks, placed at 81 stations and distributed over an area of 1 km2 on a grid with mean spacing of 125 m.",
@@ -282,15 +297,21 @@
             "src:geo-polar-icetop-detector-paper-2013"
           ],
           "unit": "",
-          "value": 81,
+          "value": 162,
           "verified_at": "2026-12-22"
         }
       },
       "id": "icetop",
       "name": "IceTop surface stations",
-      "role": "photodetectors",
+      "positions_from": [
+        "geometry:icetop-tanks-stations-01-27",
+        "geometry:icetop-tanks-stations-28-54",
+        "geometry:icetop-tanks-stations-55-81"
+      ],
+      "role": "detector_units",
       "shape": "surface_array",
-      "what": "Tanks of clear ice on the surface record air showers from cosmic rays. Each station has two tanks 10 m apart; one is drawn."
+      "unit_word": "tanks",
+      "what": "Tanks of clear ice on the surface record air showers from cosmic rays. Each station has two tanks, 10 m apart."
     }
   ],
   "level": "layered",

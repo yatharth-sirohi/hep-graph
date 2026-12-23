@@ -388,7 +388,7 @@ console.log(JSON.stringify(['x', 'y'].map((gap_axis) => S.solidsOf({ kind: 'dipo
 # ------------------------------------------------------------------ palette
 
 SPEC_ROLES = ["beam_pipe", "tracker", "particle_id", "em_calorimeter", "hadron_calorimeter", "magnet", "muon_system",
-              "target_volume", "photodetectors", "veto", "shielding", "cryostat", "support", "cavern"]
+              "target_volume", "photodetectors", "detector_units", "veto", "shielding", "cryostat", "support", "cavern"]
 
 
 def _luminance(colour: str) -> float:

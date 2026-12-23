@@ -616,22 +616,23 @@ def test_published_positions_are_right_at_the_pole_and_shared_between_layers(atl
     out = models.resolve(rec, atlas.get("detector:icecube"), atlas.get)
     layers = {row["id"]: row for row in out["layers"]}
     published, drawn = [], []
-    for ident, record_id in (("in-ice-array", "geometry:icecube-strings-1-78"),
-                             ("deepcore", "geometry:icecube-deepcore-strings-79-86")):
-        rings = [p[0][:-1] for p in atlas.get(record_id)["geometry"]["value"]["coordinates"]]
+    for ident, record_ids in (("in-ice-array", ["geometry:icecube-strings-1-78"]),
+                              ("deepcore", ["geometry:icecube-deepcore-strings-79-86"]),
+                              ("icetop", [f"geometry:icetop-tanks-stations-{n}"
+                                          for n in ("01-27", "28-54", "55-81")])):
+        rings = [p[0][:-1] for i in record_ids for p in atlas.get(i)["geometry"]["value"]["coordinates"]]
         for ring in rings:  # each square's middle, in the flat map the pole allows
             flat = [(math.radians(90 + lat) * 6371008.8, math.radians(lon)) for lon, lat in ring]
             published.append((sum(r * math.sin(a) for r, a in flat) / 4,
                               sum(r * math.cos(a) for r, a in flat) / 4))
         assert len(layers[ident]["geom"]["positions"]) == len(rings)
         drawn += layers[ident]["geom"]["positions"]
-    assert len(drawn) == 86
+    assert len(drawn) == 248  # 78 and 8 strings, 162 tanks
     worst = max(abs(math.dist(drawn[i], drawn[j]) - math.dist(published[i], published[j]))
-                for i in range(86) for j in range(i))
+                for i in range(248) for j in range(i))
     assert worst < 0.1
-    assert [sum(axis) / 86 for axis in zip(*drawn)] == pytest.approx([0, 0], abs=0.05)
+    assert [sum(axis) / 248 for axis in zip(*drawn)] == pytest.approx([0, 0], abs=0.05)
     assert layers["deepcore-veto-cap"]["geom"]["positions"] == layers["deepcore"]["geom"]["positions"]
-    assert "positions" not in layers["icetop"]["geom"]
 
 
 @pytest.mark.parametrize("rule, mutate", [
@@ -871,3 +872,198 @@ console.log(JSON.stringify({ out, flat, grid: S.hexGrid(200, 125) }));
     assert not [svg for svg in got["flat"] if "NaN" in svg or "undefined" in svg or "Infinity" in svg]
     ours = models.hex_grid(200, 125)
     assert [v for p in got["grid"] for v in p] == pytest.approx([v for p in ours for v in p])
+
+
+# ------------------------------------------------------------ detector units (decision 33)
+
+def test_units_that_are_not_light_sensors_have_their_own_role(atlas, context):
+    rec = surface_record(role="detector_units")
+    assert [f for f in findings(atlas, context, rec) if f[2] == "error"] == []
+    out = built(atlas, rec)
+    assert "Array (detector units): 61 stations on the ground, 750 m apart." in out["text"]
+
+
+# ------------------------------------------------------------ heights above the floor (decision 34)
+
+def floor_record(**changes):
+    rec = record()
+    rec.pop("envelope")
+    rec.pop("field")
+    rec.pop("muon_loss")
+    rec.update(template="string-array", level="shell")
+    dims = {"strings": count(12), "floor_depth": q(2475), "height_first": q(100), "height_last": q(450),
+            "spacing": q(60), "units_per_string": count(25)}
+    dims.update(changes)
+    rec["layers"] = [layer("lines", "string_array", {k: v for k, v in dims.items() if v is not None},
+                           "photodetectors")]
+    return rec
+
+
+def test_strings_measured_from_the_floor_are_placed_below_the_surface(atlas, context):
+    rec = floor_record()
+    assert [f for f in findings(atlas, context, rec) if f[2] == "error"] == []
+    out = built(atlas, rec)
+    row = out["layers"][0]
+    assert (row["geom"]["y0"], row["geom"]["y1"]) == (-2375, -2025)
+    assert row["drawn_note"].startswith(models.NOTE_FLOOR)
+    assert [f["label"] for f in row["facts"]][1:4] == [
+        "Depth of the floor", "Lowest, above the floor", "Highest, above the floor"]
+    assert out["size_text"] == "12 strings, 2.02 km to 2.38 km deep"
+    assert "12 strings from 2.02 km to 2.38 km below the surface" in out["text"]
+    # an approximate floor makes both depths approximate, a height only its own
+    rough = built(atlas, floor_record(floor_depth=q(2475, approx=True)))
+    assert "from about 2.02 km to about 2.38 km" in rough["text"]
+    rough = built(atlas, floor_record(height_first=q(100, approx=True)))
+    assert "from 2.02 km to about 2.38 km" in rough["text"]
+
+
+@pytest.mark.parametrize("rule, changes", [
+    ("model-shape", {"depth_top": q(2025)}),                        # both forms
+    ("model-shape", {"height_last": None}),
+    ("model-shape", {"floor_depth": None}),
+    ("model-order", {"height_first": q(450), "height_last": q(100)}),
+    ("model-order", {"height_last": q(2475)}),                      # up to the surface
+    ("model-dimension", {"height_first": q(-5)}),
+])
+def test_floor_rules(atlas, context, rule, changes):
+    errors = [f[0] for f in findings(atlas, context, floor_record(**changes)) if f[2] == "error"]
+    assert errors and set(errors) == {rule}
+
+
+# ------------------------------------------------------------ honest words (decision 35)
+
+def test_inside_is_said_only_of_an_inside_size(atlas):
+    rec = record()
+    rec.pop("envelope")
+    rec.pop("field")
+    rec["level"] = "shell"
+    rec["layers"] = [
+        layer("given-inside", "vessel", {"d_in": q(10), "length": q(20)}, "cryostat", form="cylinder"),
+        layer("given-outside", "vessel", {"d_out": q(30), "length": q(40)}, "veto", form="cylinder"),
+        layer("walled", "vessel", {"r_out": q(25), "length": q(45), "wall": q(1)}, "veto", form="cylinder"),
+        layer("ball-inside", "vessel", {"d_in": q(12)}, "support", form="sphere"),
+        layer("ball-outside", "vessel", {"d_out": q(14)}, "support", form="sphere"),
+    ]
+    text = built(atlas, rec)["text"]
+    assert "Given-inside (cryostat or vessel): 10 m across and 20 m long inside." in text
+    assert "Given-outside (veto): 40 m long inside and 30 m across." in text
+    assert "Walled (veto): 45 m long inside and 50 m across." in text
+    assert "Ball-inside (support structure): a sphere 12 m across inside." in text
+    assert "Ball-outside (support structure): a sphere 14 m across." in text
+
+
+def test_about_is_kept_for_approximate_quantities(atlas):
+    """OPAL: "about 15 m" must not read "12 m"."""
+    rec = record()
+    for key in ("d_out", "length"):
+        rec["envelope"]["dims"][key] = q(15, approx=True)
+    out = built(atlas, rec)
+    assert out["size_text"] == "about 15 m long, about 15 m across"
+    assert "7 parts" not in out["text"] and ": about 15 m long, about 15 m across." in out["text"]
+    rec["envelope"]["dims"]["d_out"] = q(15)
+    assert built(atlas, rec)["size_text"] == "about 15 m long, 15 m across"
+    # parts, one dimension at a time
+    rec["layers"][0]["dims"] = {"r_in": q(20, "cm", approx=True), "r_out": q(1.1), "length": q(5.8)}
+    rec["layers"][1]["dims"] = {"r_in": q(1.29), "r_out": q(1.77, approx=True), "half_length": q(3, approx=True)}
+    text = built(atlas, rec)["text"]
+    assert "Tracker (tracker): about 20 cm to 1.1 m from the beam line." in text
+    assert "Ecal (electromagnetic calorimeter): 1.29 m to about 1.77 m from the beam line." in text
+
+
+def test_about_in_the_size_of_a_model_without_an_envelope(atlas):
+    """The overall size is "about" only along an axis whose end is set by an approximate number."""
+    rec = record()
+    rec.pop("envelope")
+    rec.pop("field")
+    rec.update(level="shell")
+    rec["layers"] = [layer("big", "box", {"width": q(4), "height": q(3), "length": q(20, approx=True)}),
+                     layer("small", "box", {"width": q(2, approx=True), "height": q(1), "length": q(5)})]
+    assert built(atlas, rec)["size_text"] == "about 20 m long, 4 m wide, 3 m tall"
+    assert "4 m wide, 3 m tall and about 20 m long" in built(atlas, rec)["text"]
+
+
+def surface_record(role="veto", positions=None, **dims):
+    rec = record()
+    rec.pop("envelope")
+    rec.pop("field")
+    rec.pop("muon_loss")
+    rec.update(template="surface-array", level="shell")
+    extra = {k: dims.pop(k) for k in ("grid", "unit_word") if k in dims}
+    if positions:
+        extra["positions_from"] = positions
+    values = {"units": count(61), "spacing": q(750), **dims}
+    rec["layers"] = [layer("array", "surface_array", values, role, **extra)]
+    return rec
+
+
+def test_a_surface_array_says_and_draws_its_grid(atlas, context):
+    plain, square, triangular = (built(atlas, surface_record(**extra))["layers"][0]
+                                 for extra in ({}, {"grid": "square"}, {"grid": "triangular"}))
+    assert "grid" not in plain["geom"] and plain["drawn_note"].startswith(models.NOTE_ARRAY)
+    assert "drawn as a regular square grid." in square["drawn_note"]
+    assert "drawn as a regular triangular grid." in triangular["drawn_note"]
+    assert "61 stations on the ground, 750 m apart on a square grid." in \
+        built(atlas, surface_record(grid="square"))["text"]
+    points = models.square_grid(61, 750)
+    assert len(set(points)) == 61 and points[0] == (0, 0)
+    assert points[1:5] == [(750, 0), (0, 750), (-750, 0), (0, -750)]
+    assert models.geom_bounds(square["geom"]) != models.geom_bounds(triangular["geom"])
+    for rec in (surface_record(grid="hexagonal"),
+                surface_record(grid="square", positions=["geometry:icetop-tanks-stations-01-27"],
+                               units=count(54))):
+        assert [f[0] for f in findings(atlas, context, rec) if f[2] == "error"] == ["model-shape"]
+
+
+@needs_node
+def test_the_square_grid_is_the_same_in_both_languages(atlas):
+    bundle = built(atlas, surface_record(grid="square", units=count(200)))
+    geom = bundle["layers"][0]["geom"]
+    got = node("""const g = input.layers[0].geom;
+console.log(JSON.stringify({ grid: S.squareGrid(200, 750), bounds: S.geomBounds(g),
+  stands: S.solidsOf(g).instances.offsets.map((p) => [p[0], p[2]]) }));""", bundle)
+    ours = [v for p in models.square_grid(200, 750) for v in p]
+    for theirs in (got["grid"], got["stands"]):
+        assert [v for p in theirs for v in p] == pytest.approx(ours)
+    low, high = models.geom_bounds(geom)
+    assert got["bounds"]["min"] == pytest.approx(low) and got["bounds"]["max"] == pytest.approx(high)
+
+
+# ------------------------------------------------------------ IceTop's tanks (decision 31)
+
+def test_icetop_is_162_tanks_in_81_stations_where_they_are(atlas):
+    out = models.resolve(atlas.models["icecube"], atlas.get("detector:icecube"), atlas.get)
+    row = {r["id"]: r for r in out["layers"]}["icetop"]
+    assert row["role"] == "detector_units"
+    assert len(row["geom"]["positions"]) == 162 == row["geom"]["count"]
+    nearest = [min(math.dist(p, r) for j, r in enumerate(row["geom"]["positions"]) if j != i)
+               for i, p in enumerate(row["geom"]["positions"])]
+    assert 8 < min(nearest) and max(nearest) < 12  # each tank's twin, about 10 m away
+    assert row["drawn_note"].startswith(models.NOTE_POSITIONS)
+    assert "162 tanks in 81 stations on the ground, the stations about 125 m apart." in out["text"]
+    facts = {f["label"]: f["quantity"] for f in row["facts"]}
+    for label, value in (("Number", 162), ("Stations", 81)):
+        assert facts[label]["value"] == value and facts[label]["sources"] and facts[label]["quote"]
+
+
+@pytest.mark.parametrize("rule, changes", [
+    ("model-shape", {}),                                     # stations without positions
+    ("model-shape", {"unit_word": None}),
+    ("model-shape", {"unit_word": "buckets"}),
+    ("model-order", {"stations": count(163), "positions": True}),
+])
+def test_station_rules(atlas, context, rule, changes):
+    given = {"units": count(162), "stations": count(81), "unit_word": "tanks", **changes}
+    if given.pop("positions", False):
+        given["positions"] = [f"geometry:icetop-tanks-stations-{n}" for n in ("01-27", "28-54", "55-81")]
+    rec = surface_record(**{k: v for k, v in given.items() if v is not None})
+    assert [f[0] for f in findings(atlas, context, rec) if f[2] == "error"] == [rule]
+
+
+@needs_node
+def test_a_surface_array_of_tanks_says_tanks(atlas):
+    rec = surface_record(positions=[f"geometry:icetop-tanks-stations-{n}" for n in ("01-27", "28-54", "55-81")],
+                         units=count(162), stations=count(81), unit_word="tanks")
+    bundle = models.resolve(rec, atlas.get("detector:cms"), atlas.get)
+    assert bundle["size_text"] == "162 tanks in 81 stations, 750 m apart"
+    got = node("console.log(JSON.stringify(F.flatSvg(input, {}).svg));", bundle)
+    assert "Tanks are marked larger than they are." in got and "Stations are marked" not in got

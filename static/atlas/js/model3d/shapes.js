@@ -28,6 +28,7 @@
 //   ground_units  count, spacing, unit_d (default 1), unit_height (default unit_d / 3)
 //                 Both may carry positions [[x, z]] (the published ones): the strings or
 //                 stations stand there, and without it on a hexagonal grid at `spacing`
+//                 (on a square one when ground_units say grid 'square')
 //   surface_units on (layer id), count, unit_d (default 0.3), face 'inner' (default) |
 //                 'outer' | 'ends' (both end faces, from inside); needs that layer's geom
 //
@@ -346,6 +347,23 @@ export function hexGrid(count, spacing) {
   return points.slice(0, n).map((p) => [p.x * spacing, p.z * spacing]);
 }
 
+/**
+ * The first n points of a square grid with the given spacing, in hexGrid's order:
+ * nearest the middle first, then by angle from +x towards +z. Returns [[x, z], ...].
+ */
+export function squareGrid(count, spacing) {
+  const n = Math.min(count, DRAWING.maxArray);
+  const reach = Math.ceil(Math.sqrt(n)) + 2;
+  const points = [];
+  for (let i = -reach; i <= reach; i++) {
+    for (let j = -reach; j <= reach; j++) {
+      points.push({ i, j, d: i * i + j * j, a: (Math.atan2(j, i) + TAU) % TAU });
+    }
+  }
+  points.sort((p, q) => p.d - q.d || p.a - q.a);
+  return points.slice(0, n).map((p) => [p.i * spacing, p.j * spacing]);
+}
+
 const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 
 /** n points spread evenly over a sphere of radius r. */
@@ -498,7 +516,8 @@ export function planeCentres(geom) {
 
 /** Where the strings or stations of an array stand, [[x, z]]. */
 const arrayPoints = (geom) => (geom.positions
-  ? geom.positions.slice(0, DRAWING.maxArray) : hexGrid(geom.count, geom.spacing));
+  ? geom.positions.slice(0, DRAWING.maxArray)
+  : (geom.grid === 'square' ? squareGrid : hexGrid)(geom.count, geom.spacing));
 
 /** String positions [[x, z]] and the heights of the units on each string. */
 export function stringLayout(geom) {

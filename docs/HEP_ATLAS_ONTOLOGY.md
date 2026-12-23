@@ -613,8 +613,8 @@ sourced is not drawn.
 | `plane_stack` | `width` (x), `height` (y), `length` (z), `count` (at least 2); `pitch` may stand for the one along the stacking `axis`, never both; optional `z_from` and `thickness` of one plane (at most `pitch`) | thin boxes, exactly `pitch` apart when it is given; the stack ends at the outer planes' faces, so it is (`count` - 1) x `pitch` + `thickness` long, and `count` x `pitch` when `thickness` equals `pitch` (they touch). Without `thickness` a plane is drawn 0.3 of `pitch` thick |
 | `toroid` | `count`, `d_in`, `d_out`, `length` | that many racetrack coils |
 | `dipole` | `width`, `height`, `length`, `gap`; optional `z_from` | yoke, gap open along z, two coils |
-| `string_array` | `strings`, `depth_top`, `depth_bottom`, `spacing`; optional `units_per_string` | vertical lines with units |
-| `surface_array` | `units`, `spacing`; optional `unit_d`, `unit_height`, `area` | cylinders on the ground |
+| `string_array` | `strings`, `spacing`, and either `depth_top` + `depth_bottom` or `floor_depth` + `height_first` + `height_last`; optional `units_per_string` | vertical lines with units |
+| `surface_array` | `units`, `spacing`; optional `stations`, `unit_d`, `unit_height`, `area` | cylinders on the ground |
 | `surface_units` | `on`, `count`; optional `unit_d` | units spread over `face` of the layer `on` |
 
 Wherever `length`, `width` or `height` appears above (tube, disk, vessel, box,
@@ -629,10 +629,32 @@ the shape's own axis). `surface_units` sits on a `tube`, `disk`, `vessel`,
 `sphere` or `box` that is neither mirrored, a sector nor a ghost; a sphere has
 no `ends`. A mirrored part lies wholly on one side of 0.
 
+*Heights above the floor.* A `string_array` in water may give, instead of its
+depths, the sourced `floor_depth` of the sea or lake floor and the sourced
+`height_first` and `height_last` of its lowest and highest sensors above it
+(`height_first` < `height_last` < `floor_depth`). The resolver places the
+instrumented part from `floor_depth - height_last` to `floor_depth -
+height_first` below the surface. That is a definition, not a guess, and
+`drawn_note` states it. The two forms are never mixed.
+
+*Surface arrays.* The optional layer field `grid` (`triangular` or `square`,
+`schema.MODEL_GRIDS`) records the pattern when the source says which; the
+regular grid drawn and the text then name it, and without it a triangular grid
+is drawn and no pattern is claimed. Where each station holds several units,
+`units` counts the units, `stations` the stations, the layer field `unit_word`
+(`tanks`, `counters` or `antennas`) names a unit, and `positions_from` places
+each unit; the three go together, `spacing` is between stations and the text
+reads "162 tanks in 81 stations".
+
+*Words.* The generated text says "about" before a size or a number whose
+quantity is approximate, and "inside" only of an inside size: a vessel's
+`d_in` or `r_in`, and a cylindrical vessel's `length`. A vessel given only an
+outer diameter reads "1.2 m tall inside and 3.6 m across".
+
 *Published positions.* `positions_from` is a list of `geometry:` ids of this
-Atlas, whose records place each string or station (points, or one polygon each,
+Atlas, whose records place each string, station or unit (points, or one polygon each,
 whose middle is taken). Their number must equal the layer's sourced `strings` or
-`units`. The build lays them flat with an azimuthal equidistant projection on a
+`units`, and a `grid` is not given with them. The build lays them flat with an azimuthal equidistant projection on a
 sphere of radius 6,371,008.8 m about one centre for the whole model, the middle
 of every place any layer names: `x` east there, `z` south. It writes them as
 `geom.positions` ([[x, z]], metres, at most 5,000), adds one "Positions" fact per
@@ -667,7 +689,7 @@ length when both radii are sourced.
 sentence that says so (`drawn_note`): a wall with no sourced thickness is max(1
 cm, 0.4 % of the radius); a plane stack above 400 planes is drawn as 400 evenly
 spaced ones; arrays with no published positions fill a centred hexagonal grid at
-the sourced spacing and are labelled schematic (number and spacing sourced,
+the sourced spacing (square when `grid` says so) and are labelled schematic (number and spacing sourced,
 positions not); `surface_units`
 are spread evenly, 0.3 m across unless `unit_d` is given; a dipole's or toroid's
 coil cross-section is 8 % of the outer size. Parts of an array with different
@@ -681,7 +703,9 @@ spacing (IceCube's DeepCore strings, Auger's infill) are layers of their own or
 not a separate drawing path. *Roles* (`schema.MODEL_ROLES`, in legend order;
 words and colours are the viewer's): `beam_pipe`, `tracker`, `particle_id`, `em_calorimeter`,
 `hadron_calorimeter`, `magnet`, `muon_system`, `target_volume`, `photodetectors`,
-`veto`, `shielding`, `cryostat`, `support`, `cavern`; `particle_id` is "Particle
+`detector_units`, `veto`, `shielding`, `cryostat`, `support`, `cavern`;
+`detector_units` is "Detector units" (units of an array that are not light
+sensors: scintillator counters, radio antennas, whole tanks counted as units); `particle_id` is "Particle
 identification" (time-of-flight, Cherenkov and transition-radiation detectors).
 
 *Levels.* **layered** (the flagships): at least two fully sourced layers (no
