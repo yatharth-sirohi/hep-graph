@@ -1,0 +1,66 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cdf-top-cross-section-arxiv-2001"
+    ],
+    "text": "The detector as used at 1.8 TeV. The model shows one part, the solenoid magnet; the calorimeters and muon chambers around it are not shown."
+  },
+  "detector_id": "detector:cdf",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the solenoid"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.8 m",
+          "locator": "arXiv:hep-ex/0101036, section on the CDF detector",
+          "note": "Length of the solenoid.",
+          "quote": "A superconducting solenoid of length 4.8 m and radius 1.5 m generates a 1.4-T magnetic field.",
+          "sources": [
+            "src:cdf-top-cross-section-arxiv-2001"
+          ],
+          "unit": "m",
+          "value": 4.8,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.5 m",
+          "locator": "arXiv:hep-ex/0101036, section on the CDF detector",
+          "note": "Radius of the solenoid. The paper does not say inner or outer.",
+          "quote": "A superconducting solenoid of length 4.8 m and radius 1.5 m generates a 1.4-T magnetic field.",
+          "sources": [
+            "src:cdf-top-cross-section-arxiv-2001"
+          ],
+          "unit": "m",
+          "value": 1.5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "solenoid",
+      "name": "Superconducting solenoid magnet",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A superconducting coil that fills the tracking volume with a magnetic field, so that charged particles curve."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Calorimeters and muon chambers",
+      "reason": "They surround the magnet; no overall size of the detector is sourced here."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "cdf",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

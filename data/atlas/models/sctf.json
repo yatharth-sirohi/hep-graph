@@ -1,0 +1,81 @@
+{
+  "configuration": {
+    "sources": [
+      "src:colliders2-sctf-cdr-part1"
+    ],
+    "text": "Proposed design, from a very preliminary 2018 draft. The model shows one part, the drift chamber; the detector around it is not shown."
+  },
+  "detector_id": "detector:sctf",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the drift chamber"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "0.4 m",
+          "locator": "CDR part one, section 2.4.2",
+          "note": "Drift chamber, inner diameter.",
+          "quote": "The drift chamber has cylindrical shape with 1.6 m outer diameter, 0.4 m inner diameter and 2.0 m\nlength.",
+          "sources": [
+            "src:colliders2-sctf-cdr-part1"
+          ],
+          "unit": "m",
+          "value": 0.4,
+          "verified_at": "2026-12-22"
+        },
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.6 m",
+          "locator": "CDR part one, section 2.4.2",
+          "note": "Drift chamber, outer diameter.",
+          "quote": "The drift chamber has cylindrical shape with 1.6 m outer diameter, 0.4 m inner diameter and 2.0 m\nlength.",
+          "sources": [
+            "src:colliders2-sctf-cdr-part1"
+          ],
+          "unit": "m",
+          "value": 1.6,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.0 m",
+          "locator": "CDR part one, section 2.4.2",
+          "note": "Drift chamber, not the whole detector.",
+          "quote": "The drift chamber has cylindrical shape with 1.6 m outer diameter, 0.4 m inner diameter and 2.0 m\nlength.",
+          "sources": [
+            "src:colliders2-sctf-cdr-part1"
+          ],
+          "unit": "m",
+          "value": 2.0,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "drift-chamber",
+      "name": "Drift chamber",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "A volume of gas with thousands of wires that records the tracks of charged particles."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Calorimeter, coil and yoke",
+      "reason": "No size of the whole detector is printed in the text of the report."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "sctf",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}
