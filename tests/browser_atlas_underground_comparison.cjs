@@ -89,7 +89,7 @@ const output=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/
   await page.screenshot({path:path.join(output,`${engine}-${mobile?'360':'desktop'}-underground-compare.png`)});
   if(!mobile&&engine==='chromium'){
    await page.locator('#export-btn').click();const download=page.getByRole('button',{name:'Download PNG',exact:true});
-   await page.waitForFunction(()=>!document.querySelector('.export-download')?.disabled);
+   await page.waitForFunction(()=>document.querySelector('.export-download')?.disabled===false);
    await page.locator('.export-image-notes > summary').click();
    assert.match(await page.locator('.export-image-notes').innerText(),/Central-value comparison.*2\.02/s);
    const reopen=new URL(await page.locator('.export-image-notes a[href*="uf="]').getAttribute('href'));

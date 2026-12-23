@@ -22,6 +22,7 @@ import {
   titleCase, kindLabel, quantityText, statusForTimeline, timelineAbsenceReason, monthToYear,
 } from './model.js';
 import * as mapstyle from './mapstyle.js';
+import { EARTH_R, greatCircleM, initialBearing } from './geo.js';
 import { plainReason, researchNotes } from './unlocated.js';
 import { routeHref } from './address.js';
 
@@ -29,7 +30,6 @@ const LEAFLET_JS = '/atlas/vendor/leaflet/leaflet.js';
 const LEAFLET_CSS = '/atlas/vendor/leaflet/leaflet.css';
 const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const TILE_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
-const EARTH_R = 6371008.8;
 
 let ATLAS = null;
 let INDEX = null;
@@ -101,25 +101,7 @@ function h(tag, attrs = {}, children = []) {
 function toRad(d) { return (d * Math.PI) / 180; }
 function toDeg(r) { return (r * 180) / Math.PI; }
 
-/** Great-circle metres between two [lat, lon] pairs (schema.great_circle_m). */
-export function greatCircleM(a, b) {
-  const p1 = toRad(a[0]);
-  const p2 = toRad(b[0]);
-  const dp = p2 - p1;
-  const dl = toRad(b[1] - a[1]);
-  const x = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
-  return 2 * EARTH_R * Math.asin(Math.min(1, Math.sqrt(x)));
-}
-
-/** Initial great-circle bearing in degrees from [lat, lon] a to b. */
-export function initialBearing(a, b) {
-  const p1 = toRad(a[0]);
-  const p2 = toRad(b[0]);
-  const dl = toRad(b[1] - a[1]);
-  const y = Math.sin(dl) * Math.cos(p2);
-  const x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
-  return (toDeg(Math.atan2(y, x)) + 360) % 360;
-}
+export { greatCircleM, initialBearing };
 
 function destination(lat, lon, bearingDeg, distM) {
   const p1 = toRad(lat);
@@ -2803,11 +2785,12 @@ export function hide() {
 }
 
 // ------------------------------------------------------------ Escape (§23)
-// Capture phase on `document`, so this runs before app.js's own Escape
-// handler and can stop the event reaching it when the map view owns the key.
+// app.js calls this from a capture-phase listener on `document`, registered before any other,
+// so it runs before app.js's own Escape handler and can stop the event reaching it when the
+// map view owns the key.
 // "Closest overlay first": the depth diagram, then the drawer, and only then
 // does app.js get to close the map route itself and return to the globe.
-document.addEventListener('keydown', (event) => {
+export function onEscape(event) {
   if (event.key !== 'Escape' || !opened) return;
   if (depthOpen) {
     event.stopPropagation();
@@ -2831,4 +2814,4 @@ document.addEventListener('keydown', (event) => {
     event.stopPropagation();
     clearSelection();
   }
-}, true);
+}
