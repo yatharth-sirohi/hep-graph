@@ -329,6 +329,9 @@ def quantity(display: str, dimension: str = "length", **extra) -> dict:
     ("40 GeV (protons from PETRA); 12 GeV (electrons from PETRA)", "energy", "40", "GeV", "protons from PETRA"),
     ("200 GeV per colliding gold-gold nucleon pair (design/typical top energy)", "energy", "200", "GeV",
      "per colliding gold-gold nucleon pair"),
+    ("10~kg", "mass", "10", "kg", ""),
+    ("7 TeV per beam (design)", "energy", "7", "TeV", "per beam, design"),
+    ("230 detection units (design: two building blocks of 115 each)", "count", "230", "", "design"),
 ])
 def test_figure_keeps_the_units_and_qualifiers(display, dimension, figure, unit, note):
     got = node(stdin=json.dumps([["figureOf", quantity(display, dimension)]]))["results"][0]
@@ -370,3 +373,18 @@ def test_every_size_a_model_needs_can_be_a_fact():
     used = {key for path in (DATA / "detectors").glob("*.json")
             for key in json.loads(path.read_text(encoding="utf-8")).get("specs") or {}}
     assert set(out["keys"]) <= set(SPEC_KEY_DIMENSIONS) | set(SIZE_KEYS) | used
+
+
+def test_a_card_never_prints_the_same_number_twice(cards):
+    for rid in ("facility:juno-jiangmen", "detector:ara", "detector:km3net-arca", "experiment:l3"):
+        facts = cards["types"][rid.split(":")[0]][rid]
+        numbers = [(f["figure"].lstrip("≈"), f["unit"]) for f in facts if f["kind"] == "sourced"]
+        assert len(set(numbers)) == len(numbers), (rid, numbers)
+
+
+def test_labels_read_as_english(cards):
+    labels = {f["label"] for rows in cards["types"].values() for facts in rows.values() for f in facts}
+    assert "Atlas institutions in the United States" in labels
+    assert not [t for t in labels if re.search(r" in (United |Netherlands|Philippines)", t)]
+    # Names keep every capital; a detector not yet built has not "stood" anywhere.
+    assert not [t for t in labels if re.match(r"(low Background|nuclear Track|technical Run)|places? it has stood", t)]

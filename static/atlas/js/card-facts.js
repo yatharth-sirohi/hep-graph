@@ -83,7 +83,8 @@ function noteOf(rest, isCount) {
   if (isCount) text = text.replace(/^(?:[A-Za-z][\w-]*\s)*[A-Za-z][\w-]*s(?=$|\s*\()/, '').trim();
   const group = leadingGroup(text);
   if (group && group.all) text = group.inner;
-  if (text.length <= MAX_NOTE && balanced(text)) return text;
+  // The card brackets the note itself: "per beam (design)" reads "per beam, design".
+  if (text.length <= MAX_NOTE && balanced(text)) return text.replace(/(\S)\s+\(([^()]*)\)/g, '$1, $2');
   if (group && !group.all) return group.inner.length <= MAX_NOTE ? group.inner : '';
   const head = text.split(/[(;]|,(?!\d)/)[0].trim(); // not inside "1,000"
   return head && head.length <= (/^per /.test(head) ? MAX_PER_NOTE : MAX_NOTE) ? head : '';
@@ -95,7 +96,8 @@ function noteOf(rest, isCount) {
 export function figureOf(q, { keepUnit = false } = {}) {
   if (q == null) return null;
   if (typeof q === 'number') return { figure: q.toLocaleString('en-US'), unit: '', note: '', detail: '' };
-  const display = typeof q === 'string' ? q.trim() : q.display ? String(q.display).trim() : '';
+  // "10~kg" is TeX's unbreakable space, not "about".
+  const display = (typeof q === 'string' ? q : q.display ? String(q.display) : '').replace(/(\d)~(?=[A-Za-z])/g, '$1 ').trim();
   if (!display) {
     const n = q.value != null ? String(q.value) : (q.min != null && q.max != null ? `${q.min}–${q.max}` : null);
     return n == null ? null : { figure: `${q.approx ? '≈' : ''}${n}`, unit: q.unit || '', note: '', detail: '' };
@@ -113,7 +115,9 @@ export function figureOf(q, { keepUnit = false } = {}) {
   if (hasError || goesOn || (q.unit && !unit && !isCount && q.dimension !== 'count')) return whole(display);
   const lead = m[1].trim();
   const figure = about(q.approx && /^\d/.test(lead) ? `≈${lead}` : lead);
-  return { figure, unit, note: noteOf(rest, isCount), detail: rest ? display : '' };
+  // Too long for a note, but never lose that a number is only a design.
+  const aim = /(?:^|[(,;]\s*)(design|planned)\b/i.exec(rest);
+  return { figure, unit, note: noteOf(rest, isCount) || (aim ? aim[1].toLowerCase() : ''), detail: rest ? display : '' };
 }
 const sourced = (key, label, q, pointer, extra = {}, options = {}) => {
   const f = figureOf(q, options);
@@ -127,6 +131,13 @@ const count = (key, n, one, many, extra = {}) => (n > 0
 const date = (key, year, label, extra = {}) => (year
   ? { key, figure: String(year), unit: '', label, kind: 'date', detail: '', ...extra } : null);
 const derived = (key, figure, label, detail, unit = '') => ({ key, figure, unit, label, kind: 'derived', detail });
+
+/** Whether two facts print the same number: one card never says it twice. */
+const sameNumber = (a, b) => Boolean(a && b) && a.unit === b.unit && a.figure.replace('≈', '') === b.figure.replace('≈', '');
+const unlessShown = (fact, shown) => (shown.some((other) => sameNumber(other, fact)) ? null : fact);
+// Countries that take "the" after "in".
+const THE = new Set(['AE', 'GB', 'NL', 'PH', 'PS', 'US']);
+const inCountry = (code) => `${THE.has(code) ? 'the ' : ''}${regionName(code)}`;
 
 // ---- joins, built once per atlas --------------------------------------------
 const NONE = [];
@@ -249,7 +260,7 @@ export const DETECTOR_KEYS = [
 const SITE_KEYS = [['depth', 'underground'], ['depth_mwe', 'of shielding'], ['muon_flux', 'cosmic-ray muon flux'], ['altitude', 'above sea level'], ['depth_rock', 'of rock overhead']];
 
 // Names that keep their capital at the start of a label.
-const PROPER = /^(?:Bevatron|Cherenkov|Fly|Gd|Ge|Grande|Higgs|Roman)\b/;
+const PROPER = /^(?:Bevatron|Cherenkov|Fly|Gd|Ge|Grande|Higgs|Low Background Chamber|Nuclear Track Detector|Roman|Technical Run)\b/;
 /** Lower-case first letter for use inside a card, unless the first word is a name, a symbol
  * or an acronym ("NaI", "CsI[Na]", "B physics"). */
 const lower = (label) => (/^[A-Z][a-z]+(?=$|[\s:,]|-[a-z])/.test(label) && !PROPER.test(label)
@@ -269,11 +280,12 @@ const BY_TYPE = {
     const experiments = (r.experiment_ids || []).map((id) => atlas.experiments[id]).filter(Boolean);
     const site = atlas.sites[r.primary_site_id] || {};
     const running = runningAt(experiments, t);
+    const specs = specFacts(r, [['depth', 'underground'], ['overburden', 'rock overhead'], ['altitude', 'above sea level'], ['area', 'area']]).filter(Boolean);
     return [
       count('experiments', experiments.length, 'experiment', undefined, { opens: 'experiments' }),
       count('running', running, `active in ${when(t)}`, `active in ${when(t)}`, { opens: 'experiments' }),
-      ...specFacts(r, [['depth', 'underground'], ['overburden', 'rock overhead'], ['altitude', 'above sea level'], ['area', 'area']]),
-      r.specs && r.specs.depth ? null : sourced('depth', 'underground', site.depth, '/depth', { of: site.id }),
+      ...specs,
+      r.specs && r.specs.depth ? null : unlessShown(sourced('depth', 'underground', site.depth, '/depth', { of: site.id }), specs),
       r.specs && r.specs.altitude ? null : sourced('altitude', 'above sea level', site.altitude, '/altitude', { of: site.id }),
       startFact(r, 'operating from'),
       count('results', (j.resultsByFacility.get(r.id) || []).length, 'result', undefined, { opens: 'results' }),
@@ -285,10 +297,13 @@ const BY_TYPE = {
   experiment(r, { j, t, atlas }) {
     const specs = (r.key_specs || []).slice(0, 3).map((s, i) => sourced(`spec-${i}`, lower(s.label || ''), s.quantity, `/key_specs/${i}/quantity`));
     const collab = (r.collaboration_ids || []).map((id) => atlas.collaborations[id]).find((c) => c && c.membership && c.membership.institution_count);
+    let institutions = collab ? { ...headline('institutions', 'institutions', collab.membership), of: collab.id } : null;
+    // L3 lists its participating institutes as a key spec already.
+    if (specs.some((s) => s && /institut/i.test(s.label) && sameNumber(s, institutions))) institutions = null;
     return [
       ...specs, startFact(r, 'operating from'),
       count('results', (j.resultsByExperiment.get(r.id) || []).length, 'result', undefined, { opens: 'results' }),
-      collab ? { ...headline('institutions', 'institutions', collab.membership), of: collab.id } : null,
+      institutions,
       yearsRunning(r),
       count('detectors', (r.detector_ids || []).length, 'detector', undefined, { opens: 'detectors' }),
       count('topics', (r.topic_ids || []).length, 'research topic'),
@@ -301,13 +316,14 @@ const BY_TYPE = {
     const specs = specFacts(r, DETECTOR_KEYS).filter(Boolean).slice(0, 4);
     return [
       ...specs, startFact(r, 'operating from'),
-      specs.some((s) => s.key === 'depth') ? null : sourced('site-depth', 'underground', site.depth, '/depth', { of: site.id }),
+      // A string array's deepest sensors are often its site's depth.
+      specs.some((s) => s.key === 'depth') ? null : unlessShown(sourced('site-depth', 'underground', site.depth, '/depth', { of: site.id }), specs),
       specs.some((s) => s.key === 'altitude') ? null : sourced('site-altitude', 'above sea level', site.altitude, '/altitude', { of: site.id }),
       count('subsystems', (r.subsystems || []).length, 'part described', 'parts described', { opens: 'subsystems' }),
       yearsRunning(r),
       count('results', results.size, 'result from its experiment', 'results from its experiment'),
       count('experiments', experiments.length, 'experiment', undefined, { opens: 'experiments' }),
-      count('sites', new Set((r.placements || []).map((p) => p.site_id)).size, 'place it has stood', 'places it has stood', { opens: 'placements' }),
+      count('sites', new Set((r.placements || []).map((p) => p.site_id)).size, 'site recorded', 'sites recorded', { opens: 'placements' }),
     ];
   },
   site(r, { j, t, atlas }) {
@@ -375,7 +391,7 @@ const BY_TYPE = {
       count('collaborations', collabs.length, 'collaboration', undefined, collabs.length > 1 ? { opens: 'collaborations' } : {}),
       count('experiments', experiments.size, 'experiment'),
       count('facilities', facilities.size, 'laboratory it works at', 'laboratories it works at'),
-      count('same-country', same, `Atlas institution in ${regionName(r.country)}`, `Atlas institutions in ${regionName(r.country)}`),
+      count('same-country', same, `Atlas institution in ${inCountry(r.country)}`, `Atlas institutions in ${inCountry(r.country)}`),
       placeFact(r.coordinates),
     ];
   },
