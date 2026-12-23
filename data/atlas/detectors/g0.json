@@ -132,7 +132,38 @@
     "src:hadron2-g0-apparatus-arxiv-2011",
     "src:hadron2-pv-strangeness-review-arxiv-2012"
   ],
-  "specs": {},
+  "specs": {
+    "main_spectrometer_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "4 m",
+      "locator": "arXiv:1103.0761, magnet section (vacuum vessel)",
+      "note": "Cylindrical shell of the vacuum vessel holding the superconducting magnet; the end-caps are not included.",
+      "quote": "a 4 m diameter, 2 m long cylindrical shell and two end-caps",
+      "sources": [
+        "src:hadron2-g0-apparatus-arxiv-2011"
+      ],
+      "unit": "m",
+      "value": 4,
+      "verified_at": "2026-12-22"
+    },
+    "main_spectrometer_length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "2 m",
+      "locator": "arXiv:1103.0761, magnet section (vacuum vessel)",
+      "note": "Cylindrical shell of the vacuum vessel holding the superconducting magnet; the end-caps are not included.",
+      "quote": "a 4 m diameter, 2 m long cylindrical shell and two end-caps",
+      "sources": [
+        "src:hadron2-g0-apparatus-arxiv-2011"
+      ],
+      "unit": "m",
+      "value": 2,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "completed",
   "subsystems": [],
   "summary": {
