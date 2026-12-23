@@ -1,0 +1,47 @@
+{
+  "date": "1984-01",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0370-2693(84)90688-9, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1984,1]]",
+  "experiment_id": "experiment:cdhs",
+  "experiment_name": null,
+  "label": "CDHS muon neutrino disappearance (1984)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0370-2693(84)90688-9",
+    "journal": "Physics Letters B 134 281-286 (1984)",
+    "title": "A search for νμ oscillations in the Δm2 range 0.3–90 eV2"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "confidence": "verified",
+      "definition": "Muon neutrino disappearance search, 1984",
+      "draw": false,
+      "key": "muon",
+      "kind": "curve",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "doi:10.1016/0370-2693(84)90688-9, title",
+      "panel": "muon",
+      "quote": "oscillations in the Δm2 range 0.3–90 eV2",
+      "series": "accelerator",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "why_not": "The paper could not be opened for reading here (no arXiv copy), so only its title is used, and the title states no limit."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CDHS 1984",
+  "slug": "cdhs-1984-sterile",
+  "sources": [
+    "src:plots-cdhs-1984"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
