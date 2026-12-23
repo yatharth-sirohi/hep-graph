@@ -353,15 +353,20 @@ export async function mount(ctx) {
     h('p', {}, 'Only laboratories with a sourced muon flux and a depth both in metres and in m.w.e. are offered.'),
   );
 
-  host.setExporter(() => ({
-    figures: [svg],
-    notes: [
-      `${rateSentence(fluxAt(points, depth).flux)} (${HAND_AREA_CM2} cm\u00b2 hand). ${statusText(fluxAt(points, depth).point, site)}.`,
-      'Drawn to scale in depth; the rock is treated as the same all the way.',
-      ...(motion.matches ? [] : ['The dots are for show; read the number.']),
-      ...siteNotes(site),
-    ],
-  }));
+  host.setExporter(() => {
+    dots.style.display = 'none'; // a picture that does not move has no use for the dots
+    const { flux, point } = fluxAt(points, depth);
+    return {
+      figures: [svg],
+      notes: [
+        `${rateSentence(flux)} (${HAND_AREA_CM2} cm\u00b2 hand). ${statusText(point, site)}.`,
+        'Drawn to scale in depth; the rock is treated as the same all the way.',
+        `Sources: Particle Data Group 2022 (surface); Daya Bay, arXiv:1708.01265 and 1407.0275; the Atlas record of ${site.name}.`,
+        ...siteNotes(site),
+      ],
+      release: () => { dots.style.display = ''; },
+    };
+  });
 
   rideLabel();
   drawDots();
