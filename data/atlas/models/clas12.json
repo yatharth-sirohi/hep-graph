@@ -1,0 +1,54 @@
+{
+  "configuration": {
+    "sources": [
+      "src:clas12-spectrometer-nim-2020-accepted"
+    ],
+    "text": "The CLAS12 detector as operating: overall length of 13 m, drawn round with the 4.5 m diameter of one part, the container of its first gas Cherenkov counter."
+  },
+  "detector_id": "detector:clas12",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the detector"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 4.5 m",
+          "locator": "Figure 15, High Threshold Cherenkov Counter",
+          "note": "Container of the High Threshold Cherenkov Counter, used to give the outline a width. It is not the outer size of the detector.",
+          "quote": "container spans a diameter of about 4.5 m.",
+          "sources": [
+            "src:clas12-spectrometer-nim-2020-accepted"
+          ],
+          "unit": "m",
+          "value": 4.5,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "from_spec": "length"
+        }
+      },
+      "id": "detector",
+      "name": "Whole detector (outline)",
+      "role": "support",
+      "shape": "tube",
+      "what": "Tracks and identifies the particles knocked out when an electron beam hits a target, using a magnet around the target and another further forward."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Magnets, trackers, Cherenkov counters and calorimeters",
+      "reason": "This outline shows only the overall length and one diameter."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "clas12",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}
