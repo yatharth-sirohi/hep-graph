@@ -15,9 +15,11 @@
   "plot": "sterile-neutrinos",
   "points": [
     {
+      "as_written_x": "0.007",
+      "as_written_y": "0.5",
       "confidence": "verified",
-      "definition": "|Uμ4|² < 0.007 (90% CL)",
-      "draw": false,
+      "definition": "|Uμ4|² < 0.007 with Δm²₄₁ held at 0.5 eV²",
+      "excluded": "right",
       "key": "muon",
       "kind": "bound",
       "level": {
@@ -25,13 +27,15 @@
         "method": null,
         "value": 0.9
       },
-      "locator": "arXiv:1812.08650, equations (7) and (8)",
+      "locator": "arXiv:1812.08650, fit description and equation (7)",
+      "note": "The fit holds Δm²₄₁ fixed at 0.5 eV²; the paper says faster oscillations than that cannot be resolved.",
       "panel": "muon",
-      "quote": "< 0.007 (0.13) at 90% (99%) CL",
+      "quote": "It has been kept fixed at 0.5 eV2 ... < 0.007 (0.13) at 90% (99%) CL",
       "series": "atmospheric",
       "unit": "eV^2",
       "verified_at": "2026-12-22",
-      "why_not": "The paper gives |Uμ4|² < 0.007 without saying at which mass splitting it holds, so there is no height to draw it at."
+      "x": 0.007,
+      "y": 0.5
     }
   ],
   "result_id": null,

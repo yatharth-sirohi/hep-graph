@@ -15,22 +15,26 @@
   "plot": "sterile-neutrinos",
   "points": [
     {
+      "as_written_x": "0.016",
+      "as_written_y": "0.5",
       "confidence": "verified",
-      "draw": false,
+      "definition": "sin²θ₂₄ at Δm²₄₁ = 0.5 eV²",
+      "excluded": "right",
       "key": "muon",
-      "kind": "curve",
+      "kind": "bound",
       "level": {
         "display": "90% CL",
         "method": null,
         "value": 0.9
       },
-      "locator": "arXiv:1607.01176, abstract",
+      "locator": "arXiv:1607.01176, results, limits on θ24 and θ34",
       "panel": "muon",
-      "quote": "No evidence for $\\nu_{\\mu} \\to \\nu_{s}$ transitions is found and we set a world-leading limit on $\\theta_{24}$",
+      "quote": "For ∆m241 = 0.5 eV2 , the data constrain sin2 θ24 < [0.016 (90% CL), 0.022 (95% CL)]",
       "series": "accelerator",
       "unit": "eV^2",
       "verified_at": "2026-12-22",
-      "why_not": "The limit on θ24 is a curve in a figure; no value at a stated mass splitting is printed."
+      "x": 0.016,
+      "y": 0.5
     }
   ],
   "result_id": "result:minos-sterile-neutrino-limit-2016",
