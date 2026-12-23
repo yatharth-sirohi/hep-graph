@@ -120,7 +120,10 @@ const noWebGL = () => {
         if (['electron', 'muon', 'pion'].includes(kind)) {
           const tesla = bundle.field.find((f) => f.kind === 'solenoid').value;
           assert.equal(radius, `At 20 GeV in a ${tesla} T field the curve has a radius of ${Number((20 / (0.3 * tesla)).toPrecision(3))} m.`);
-        } else assert.match(radius, /no electric charge/);
+        } else {
+          assert.match(radius, /no electric charge/);
+          assert.match(await page.locator('.fp-latest').innerText(), /Dashed line: it leaves no track/);
+        }
       }
       assert.equal(await page.locator('#fp-tracks li').count(), 6);
       const slice = (await state(page)).layers.map((l) => l.id);

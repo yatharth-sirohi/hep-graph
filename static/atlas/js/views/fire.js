@@ -154,6 +154,7 @@ export async function mount(ctx) {
       h('p', { class: 'fp-sentence' }, last.sentence),
       h('p', { class: 'fp-radius' }, radiusWords(last, det)),
       last.note ? h('p', { class: 'm3-note' }, last.note) : null,
+      last.dashed ? h('p', { class: 'm3-note' }, 'Dashed line: it leaves no track.') : null,
     ] : [h('p', { class: 'm3-note' }, 'No particle fired yet.')]).filter(Boolean));
     list.replaceChildren(...tracks.map((t) => h('li', { value: String(t.n), 'data-outcome': t.outcome }, [
       h('strong', {}, `${trackName(t)} (${WAYS[t.slot][1]})`),
