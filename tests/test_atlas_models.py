@@ -560,7 +560,9 @@ def test_model_pages_wait_for_the_viewer(atlas, monkeypatch):
     assert models.pages(bundles) == {}
     monkeypatch.undo()
     assert models.VIEWER_ROUTE_EXISTS
-    assert set(models.pages(bundles)) == {"view/models"} | {f"view/model/{slug}" for slug in atlas.models}
+    # A file of numbers kept beside the models (ride-facts) is not a detector and has no page.
+    assert set(models.pages(bundles)) == {"view/models"} | {
+        f"view/model/{slug}" for slug, record in atlas.models.items() if record.get("type") == "detector_model"}
     assert models.pages(bundles)["view/model/hyper-kamiokande"] == (
         "Hyper-Kamiokande detector, inside and out",
         "68 m across, 71 m tall. Turn it, cut it open and see what each part does.")

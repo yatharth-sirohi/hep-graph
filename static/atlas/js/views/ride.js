@@ -164,7 +164,7 @@ export async function mount(ctx) {
     readout,
   ]);
   const root = h('div', { class: 'ride' }, [
-    h('p', { class: 'ride-lead' }, view.lead), picker, badge, stage, controls, card, strip, leaves, all,
+    h('p', { class: 'ride-lead' }, view.lead), badge, stage, controls, card, strip, picker, leaves, all,
   ]);
   host.body.replaceChildren(root);
   host.method.replaceChildren(...view.method.map((t) => h('p', {}, t)));
@@ -629,7 +629,7 @@ function neutrinoStops(ride, row, atlas, modelled, prov, fromRecord, fromFact, c
     stops,
     alongAt,
     subtitle: `A neutrino from ${row.from.short} to ${row.to.short}`,
-    lead: `Follow a neutrino ${baseline.distance.display.replace(/^~/, 'about ')} through the Earth, from ${row.from.short} to ${row.to.short}.${standing}`,
+    lead: `Follow a neutrino ${Number.isInteger(chord) && !baseline.distance.approx ? '' : 'about '}${Math.round(chord)} km through the Earth, from ${row.from.short} to ${row.to.short}.${standing}`,
     badge: 'Illustration: depth is stretched, one dot stands for the whole beam, and the ride is much slower than the real thing.',
     where: (u) => {
       const s_ = alongAt(u);
@@ -690,7 +690,8 @@ function earthPicture(ride, row, view, box) {
     // The most stretch that leaves the picture and the controls on one screen.
     const cap = Math.max(150, Math.min(380, window.innerHeight * 0.42) - above - 74);
     k = [...EXAGGERATIONS].reverse().find((f) => (sagitta - low) * f * scale <= cap) ?? EXAGGERATIONS[0];
-    const height = Math.round((sagitta - low) * k * scale + above + 74);
+    // With no crust line the note about it needs a line of its own under the sites' names.
+    const height = Math.round((sagitta - low) * k * scale + above + (showCrust ? 74 : 92));
     toX = (x) => pad + (x + chord / 2) * scale;
     const toY = (y) => above + (sagitta - y) * k * scale;
     y0 = toY(0);
