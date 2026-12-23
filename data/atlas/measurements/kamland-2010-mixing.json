@@ -1,0 +1,71 @@
+{
+  "date": "2010-09-24",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1009.4771, submission history",
+  "date_quote": "Submitted on 24 Sep 2010 (v1)",
+  "experiment_id": "experiment:kamland",
+  "experiment_name": null,
+  "label": "KamLAND, three-flavour analysis (2010)",
+  "paper": {
+    "arxiv": "1009.4771",
+    "doi": "10.1103/PhysRevD.83.052002",
+    "journal": "Phys.Rev.D83:052002,2011",
+    "title": "Constraints on $\\theta_{13}$ from A Three-Flavor Oscillation Analysis of Reactor Antineutrinos at KamLAND"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "7.50",
+      "confidence": "verified",
+      "definition": "KamLAND data alone, two-flavour",
+      "key": "dm2-21",
+      "kind": "value",
+      "locator": "arXiv:1009.4771, two-flavour treatment",
+      "panel": "dm2-21",
+      "quote": "KamLAND-only analysis are ∆m221 = −5 7.50+0.20 eV2 and tan2 θ12 = 0.492+0.086 −0.20 × 10 −0.067",
+      "series": "kamland",
+      "uncertainties": [
+        {
+          "as_written": "0.20",
+          "minus": 0.2,
+          "plus": 0.2,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-5 eV^2",
+      "value": 7.5,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.492",
+      "confidence": "derived",
+      "conversion": {
+        "inputs": {},
+        "note": "The paper gives tan²θ₁₂.",
+        "rule": "sin2-from-tan2"
+      },
+      "definition": "KamLAND data alone; errors on tan²θ₁₂ (+0.086, −0.067) not drawn",
+      "key": "theta12",
+      "kind": "value",
+      "locator": "arXiv:1009.4771, two-flavour treatment",
+      "note": "Converted from tan²θ₁₂. The paper gives +0.086 and −0.067 on tan²θ₁₂; its text layout separates them, so no bar is drawn.",
+      "panel": "theta12",
+      "quote": "KamLAND-only analysis are ∆m221 = −5 7.50+0.20 eV2 and tan2 θ12 = 0.492+0.086",
+      "series": "kamland",
+      "uncertainties": [],
+      "unit": "",
+      "value": 0.329758713137,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "KamLAND 2010",
+  "slug": "kamland-2010-mixing",
+  "sources": [
+    "src:plots-kamland-2010"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

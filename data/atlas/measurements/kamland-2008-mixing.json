@@ -1,0 +1,56 @@
+{
+  "date": "2008-01-30",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0801.4589, submission history",
+  "date_quote": "Submitted on 30 Jan 2008 (v1)",
+  "experiment_id": "experiment:kamland",
+  "experiment_name": null,
+  "label": "KamLAND, precision measurement (2008)",
+  "paper": {
+    "arxiv": "0801.4589",
+    "doi": "10.1103/PhysRevLett.100.221803",
+    "journal": "Phys.Rev.Lett.100:221803,2008",
+    "title": "Precision Measurement of Neutrino Oscillation Parameters with KamLAND"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "7.58",
+      "confidence": "verified",
+      "definition": "KamLAND data alone",
+      "key": "dm2-21",
+      "kind": "value",
+      "locator": "arXiv:0801.4589, abstract",
+      "panel": "dm2-21",
+      "quote": "gives a best-fit at $Δm^{2}_{21}$= $7.58^{+0.14}_{-0.13}(stat)^{+0.15}_{-0.15}(syst)\\times10^{-5}$ eV$^{2}$",
+      "series": "kamland",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.14}_{-0.13}",
+          "minus": 0.13,
+          "plus": 0.14,
+          "type": "stat"
+        },
+        {
+          "as_written": "^{+0.15}_{-0.15}",
+          "minus": 0.15,
+          "plus": 0.15,
+          "type": "syst"
+        }
+      ],
+      "unit": "10^-5 eV^2",
+      "value": 7.58,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "KamLAND 2008",
+  "slug": "kamland-2008-mixing",
+  "sources": [
+    "src:plots-kamland-2008"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

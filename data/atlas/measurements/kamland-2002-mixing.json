@@ -1,0 +1,56 @@
+{
+  "date": "2002-12-09",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0212021, submission history",
+  "date_quote": "Submitted on 9 Dec 2002",
+  "experiment_id": "experiment:kamland",
+  "experiment_name": null,
+  "label": "KamLAND, first results (2002)",
+  "paper": {
+    "arxiv": "hep-ex/0212021",
+    "doi": "10.1103/PhysRevLett.90.021802",
+    "journal": "Phys.Rev.Lett.90:021802,2003",
+    "title": "First Results from KamLAND: Evidence for Reactor Anti-Neutrino Disappearance"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "6.9",
+      "confidence": "verified",
+      "definition": "two-flavour best fit, KamLAND data alone",
+      "key": "dm2-21",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0212021, best fit of the rate and spectrum analysis",
+      "panel": "dm2-21",
+      "quote": "sin22θ = 1.0 ∆m2= 6.9 x 10-5 eV2",
+      "series": "kamland",
+      "uncertainties": [],
+      "unit": "10^-5 eV^2",
+      "value": 6.9,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "theta12",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0212021, best fit of the rate and spectrum analysis",
+      "panel": "theta12",
+      "quote": "sin22θ = 1.0 ∆m2= 6.9 x 10-5 eV2",
+      "series": "kamland",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "The first data barely constrain the angle: the best fit is sin²2θ = 1.0 with no uncertainty."
+    }
+  ],
+  "result_id": "result:kamland-first-results-2002",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "KamLAND 2002",
+  "slug": "kamland-2002-mixing",
+  "sources": [
+    "src:kamland-first-results-2002"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

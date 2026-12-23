@@ -1,0 +1,64 @@
+{
+  "date": "2002-05-22",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0205075, submission history",
+  "date_quote": "Submitted on 22 May 2002",
+  "experiment_id": "experiment:super-kamiokande",
+  "experiment_name": null,
+  "label": "Super-Kamiokande, 1496 days of solar data (2002)",
+  "paper": {
+    "arxiv": "hep-ex/0205075",
+    "doi": "10.1016/S0370-2693(02)02090-7",
+    "journal": "Phys.Lett.B539:179-187,2002",
+    "title": "Determination of Solar Neutrino Oscillation Parameters using 1496 Days of Super-Kamiokande-I Data"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "6.9",
+      "confidence": "verified",
+      "definition": "global fit: Super-Kamiokande, SNO and radiochemical rates",
+      "key": "dm2-21",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0205075, Table 3 (LMA)",
+      "panel": "dm2-21",
+      "quote": "∆m2 6.9×10−5 6.68×10−10",
+      "series": "sk",
+      "uncertainties": [],
+      "unit": "10^-5 eV^2",
+      "value": 6.9,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.38",
+      "confidence": "derived",
+      "conversion": {
+        "inputs": {},
+        "note": "The paper gives tan²θ₁₂.",
+        "rule": "sin2-from-tan2"
+      },
+      "definition": "global fit: Super-Kamiokande, SNO and radiochemical rates",
+      "key": "theta12",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0205075, Table 3 (LMA)",
+      "note": "Converted from tan²θ₁₂ to sin²θ₁₂.",
+      "panel": "theta12",
+      "quote": "tan2 θ 0.38 1.5 0.66",
+      "series": "sk",
+      "uncertainties": [],
+      "unit": "",
+      "value": 0.275362318841,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Super-K solar 2002",
+  "slug": "super-kamiokande-2002-solar-mixing",
+  "sources": [
+    "src:plots-super-kamiokande-2002"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

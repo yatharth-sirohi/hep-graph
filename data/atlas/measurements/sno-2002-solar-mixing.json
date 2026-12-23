@@ -1,0 +1,62 @@
+{
+  "date": "2002-04-19",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:nucl-ex/0204009, submission history",
+  "date_quote": "Submitted on 19 Apr 2002 (v1)",
+  "experiment_id": "experiment:sno",
+  "experiment_name": null,
+  "label": "SNO, day and night spectra (2002)",
+  "paper": {
+    "arxiv": "nucl-ex/0204009",
+    "doi": "10.1103/PhysRevLett.89.011302",
+    "journal": "Phys.Rev.Lett.89:011302,2002",
+    "title": "Measurement of Day and Night Neutrino Energy Spectra at SNO and Constraints on Neutrino Mixing Parameters"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "dm2-21",
+      "kind": "value",
+      "locator": "arXiv:nucl-ex/0204009, Table IV (LMA)",
+      "panel": "dm2-21",
+      "quote": "LMA 57.0/72 5.86 6.4 5.0 × 10 0.34",
+      "series": "sno",
+      "unit": "10^-5 eV^2",
+      "verified_at": "2026-12-22",
+      "why_not": "Table IV gives 5.0 for the large-mixing-angle best fit, but the text layout separates its power of ten, so the importer cannot quote it safely."
+    },
+    {
+      "as_written": "0.34",
+      "confidence": "derived",
+      "conversion": {
+        "inputs": {},
+        "note": "The paper gives tan²θ₁₂.",
+        "rule": "sin2-from-tan2"
+      },
+      "definition": "two-flavour global fit to all solar neutrino data, SNO day and night spectra included",
+      "key": "theta12",
+      "kind": "value",
+      "locator": "arXiv:nucl-ex/0204009, Table IV (LMA)",
+      "note": "Converted from tan²θ₁₂ to sin²θ₁₂.",
+      "panel": "theta12",
+      "quote": "LMA 57.0/72 5.86 6.4 5.0 × 10 0.34",
+      "series": "sno",
+      "uncertainties": [],
+      "unit": "",
+      "value": 0.253731343284,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "SNO 2002",
+  "slug": "sno-2002-solar-mixing",
+  "sources": [
+    "src:plots-sno-2002"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,66 @@
+{
+  "date": "2023-12-20",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2312.12907, submission history",
+  "date_quote": "Submitted on 20 Dec 2023 (v1)",
+  "experiment_id": "experiment:super-kamiokande",
+  "experiment_name": null,
+  "label": "Super-Kamiokande, full fourth-phase solar data (2023)",
+  "paper": {
+    "arxiv": "2312.12907",
+    "doi": "10.1103/PhysRevD.109.092001",
+    "journal": "Phys. Rev. D 109, 092001 (2024)",
+    "title": "Solar neutrino measurements using the full data period of Super-Kamiokande-IV"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "6.10",
+      "confidence": "verified",
+      "definition": "Super-K solar data alone; errors +1.26, −0.86 not drawn",
+      "key": "dm2-21",
+      "kind": "value",
+      "locator": "arXiv:2312.12907, Super-Kamiokande-only result",
+      "note": "The paper gives +1.26 and −0.86. Its text layout separates the two, so the importer cannot quote them together and no bar is drawn.",
+      "panel": "dm2-21",
+      "quote": "+1.26 ∆m221,SK = (6.10 −0.86 ) × 10−5 eV2",
+      "series": "sk",
+      "uncertainties": [],
+      "unit": "10^-5 eV^2",
+      "value": 6.1,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.324",
+      "confidence": "verified",
+      "definition": "Super-Kamiokande solar data alone, 5805 days",
+      "key": "theta12",
+      "kind": "value",
+      "locator": "arXiv:2312.12907, Super-Kamiokande-only result",
+      "panel": "theta12",
+      "quote": "SK measures the oscillation parameters to be sin2 θ12,SK = 0.324+0.027 −0.023 and 2 −5 ∆m221,SK = (6.10+1.26 × 10 ) eV",
+      "series": "sk",
+      "uncertainties": [
+        {
+          "as_written": "+0.027 −0.023",
+          "minus": 0.023,
+          "plus": 0.027,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.324,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:sk-solar-neutrino-measurement-2024",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Super-K solar 2023",
+  "slug": "super-kamiokande-2023-solar-mixing",
+  "sources": [
+    "src:sk-prd-2024-solar"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
