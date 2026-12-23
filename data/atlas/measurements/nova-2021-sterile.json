@@ -1,0 +1,50 @@
+{
+  "date": "2021-06-08",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2106.04673, submission history",
+  "date_quote": "Submitted on 8 Jun 2021 (v1)",
+  "experiment_id": "experiment:nova",
+  "experiment_name": null,
+  "label": "NOvA, neutral-current antineutrinos (2021)",
+  "paper": {
+    "arxiv": "2106.04673",
+    "doi": "10.1103/PhysRevLett.127.201801",
+    "journal": "FERMILAB-PUB-21-271-ND",
+    "title": "Search for active-sterile antineutrino mixing using neutral-current interactions with the NOvA experiment"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "as_written_x": "0.175",
+      "as_written_y": "0.5",
+      "confidence": "verified",
+      "definition": "|Uμ4|² at Δm²₄₁ = 0.5 eV², this antineutrino analysis",
+      "excluded": "right",
+      "key": "muon",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2106.04673, Table III, column NOvA antineutrino",
+      "panel": "muon",
+      "quote": "TABLE III: Upper 90% C.L. limits on the mixing angles θ24 and θ34 , with the associated values of the matrix elements ... The limits are shown for ∆m241 = 0.5 eV2 ... |Uµ4 |2 0.175",
+      "series": "accelerator",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": 0.175,
+      "y": 0.5
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NOvA 2021",
+  "slug": "nova-2021-sterile",
+  "sources": [
+    "src:plots-nova-2021"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,46 @@
+{
+  "date": "2026-02-06",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2602.06274, submission history",
+  "date_quote": "Submitted on 6 Feb 2026",
+  "experiment_id": "experiment:jsns2",
+  "experiment_name": null,
+  "label": "JSNS2 first direct test of the LSND signal (2026)",
+  "paper": {
+    "arxiv": "2602.06274",
+    "doi": null,
+    "journal": null,
+    "title": "First results from the search for an excess of $\\bar{\\nu}_{e}$ events in JSNS$^2$"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "appearance",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2602.06274, abstract",
+      "panel": "appearance",
+      "quote": "the expected number of events due to LSND anomaly is 1.1$\\pm$0.5, thus this result is not yet conclusive",
+      "series": "exclusions",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "why_not": "The paper says this first result is not yet conclusive about the LSND excess; it states no mixing limit."
+    }
+  ],
+  "result_id": "result:jsns2-first-sterile-search-2026",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "JSNS2 2026",
+  "slug": "jsns2-2026-sterile",
+  "sources": [
+    "src:jsns2-2602-06274"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

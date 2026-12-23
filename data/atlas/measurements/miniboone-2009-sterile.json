@@ -1,0 +1,46 @@
+{
+  "date": "2009-03-13",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0903.2465, submission history",
+  "date_quote": "Submitted on 13 Mar 2009",
+  "experiment_id": "experiment:miniboone",
+  "experiment_name": null,
+  "label": "MiniBooNE muon neutrino disappearance (2009)",
+  "paper": {
+    "arxiv": "0903.2465",
+    "doi": "10.1103/PhysRevLett.103.061802",
+    "journal": "Phys.Rev.Lett.103:061802,2009",
+    "title": "A search for muon neutrino and antineutrino disappearance in MiniBooNE"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "muon",
+      "kind": "curve",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:0903.2465, abstract",
+      "panel": "muon",
+      "quote": "Fits to the shape of the \\numu and \\numubar energy spectra reveal no evidence for disappearance at 90% confidence level (CL) in either mode.",
+      "series": "accelerator",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "why_not": "The limit is on sin²2θμμ and is shown in figures; no value on this axis is printed."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MiniBooNE 2009",
+  "slug": "miniboone-2009-sterile",
+  "sources": [
+    "src:plots-miniboone-2009"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -17,7 +17,7 @@
         experiment on the same plot), when the later paper says it replaces the earlier one.
 
     python scripts/atlas_measurements.py table --kind hepdata|arxiv_ancillary|paper_table|collaboration_file URL
-            [--x COLUMN --y COLUMN] [--out FILE]
+            [--x COLUMN --y COLUMN] [--layout edges] [--out FILE]
         Download a published table; print its columns, row count and SHA-256.  With --x and
         --y, write the segments (to FILE, or print them).
 
@@ -39,7 +39,8 @@ SPEC (* = required)
                     limit: as_written, side, level      interval: lo/hi as [..] as_written, level
                     bound: as_written_x, as_written_y, excluded, level
                     best_fit: x, y {value, minus, plus, as_written}
-                    curve: table {kind, url, columns {x, y}, licence, name?}, excluded | allowed, level
+                    curve: table {kind, url, columns {x, y}, licence, name?, layout?}, excluded | allowed, level
+                    (layout "edges": a contour listed as the x values where it crosses each y)
                     line: power_law | slope + intercept_log10, x_range
                     optional: note, definition, priority, conversion, confidence, draw, why_not, sources
                     `value`, `x`, `y`, `minus`, `plus` are worked out from the printed strings
@@ -51,6 +52,7 @@ import argparse
 import csv
 import hashlib
 import io
+import itertools
 import json
 import math
 import re
@@ -83,7 +85,7 @@ POINT_KEYS = {"key", "panel", "series", "kind", "unit", "value", "as_written", "
               "as_written_x", "as_written_y", "power_law", "slope", "intercept_log10", "x_range", "span", "quote",
               "locator", "confidence", "note", "definition", "priority", "conversion", "draw", "why_not", "sources"}
 UNCERTAINTY_KEYS = {"type", "as_written", "minus", "plus"}
-TABLE_KEYS = {"kind", "url", "name", "columns", "licence", "retrieved", "sha256", "rows"}
+TABLE_KEYS = {"kind", "url", "name", "columns", "licence", "retrieved", "sha256", "rows", "layout"}
 SOURCE_KEYS = {"url", "title", "publisher", "source_type", "date"}
 DATE_KEYS = {"value", "kind", "quote", "locator", "url"}
 
@@ -452,11 +454,46 @@ def column(names: list[str], wanted, what: str) -> int:
     raise Rejected(f"{what}: no column {wanted!r}; the table has {names} (or give its number, from 1)")
 
 
-def table_segments(body: bytes, x, y, factors=(1.0, 1.0)) -> tuple[list, int, bool]:
+def contour_edges(rows: list, at: tuple[int, int]) -> list:
+    """A contour published as the one or two x values at which it crosses each y of a
+    grid, as its two edges: the lower x of every y, then the higher x where there are
+    two.  An edge is broken where a row of the grid is missing.  Every row is kept and
+    none is added or moved; only the order changes."""
+    at_y: dict[float, list] = {}
+    for row in rows:
+        at_y.setdefault(float(row[at[1]]), []).append(row)
+    if len(at_y) < 2 or any(len(found) > 2 for found in at_y.values()):
+        raise Rejected("`layout: edges` needs at least two y values and at most two x values for each")
+    steps = sorted(b - a for a, b in itertools.pairwise(sorted(at_y)))
+    ratios = sorted(b / a for a, b in itertools.pairwise(sorted(at_y))) if min(at_y) > 0 else None
+    gaps, usual = (ratios, ratios[len(ratios) // 2] - 1) if ratios else (steps, steps[len(steps) // 2])
+    edges = []
+    for side in (0, 1):
+        edge, before = [], None
+        for y in sorted(at_y):
+            found = sorted(at_y[y], key=lambda row: float(row[at[0]]))
+            if len(found) <= side:
+                continue
+            gap = 0 if before is None else (y / before - 1 if ratios else y - before)
+            if gap > 1.5 * usual and edge:
+                edges.append(edge)
+                edge = []
+            edge.append(found[side])
+            before = y
+        if edge:
+            edges.append(edge)
+    return edges
+
+
+def table_segments(body: bytes, x, y, factors=(1.0, 1.0), layout=None) -> tuple[list, int, bool]:
     """(segments of [x, y], rows in the table, whether thinned to the limit of points)."""
     names, segments = parse_table(body)
     at = column(names, x, "x"), column(names, y, "y")
+    if layout not in (None, "edges"):
+        raise Rejected(f"`table.layout` is \"edges\" or absent, not {layout!r}")
     try:
+        if layout:
+            segments = contour_edges([row for seg in segments for row in seg], at)
         pairs = [[[_tidy(float(row[i]) * f) for i, f in zip(at, factors)] for row in seg] for seg in segments]
     except (ValueError, IndexError):
         raise Rejected("a chosen column holds something that is not a number") from None
@@ -492,7 +529,8 @@ def fill_curve(point: dict, what: str) -> None:
     if not columns.get("x") or not columns.get("y"):
         raise Rejected(f"{what}: `table.columns` names the columns for x and y")
     body = fetch_bytes(table["url"])
-    segments, rows, thinned = table_segments(body, columns["x"], columns["y"], curve_factors(point, what))
+    segments, rows, thinned = table_segments(body, columns["x"], columns["y"], curve_factors(point, what),
+                                             table.get("layout"))
     digest = hashlib.sha256(body).hexdigest()
     for name, have, found in (("table.sha256", table.get("sha256"), digest), ("table.rows", table.get("rows"), rows),
                               ("segments", point.get("segments"), segments)):
@@ -974,7 +1012,7 @@ def verify_point(point: dict, sources: list, stores: dict, panels: dict, refetch
             if hashlib.sha256(body).hexdigest() != table["sha256"]:
                 problems.append("the table's SHA-256 is not the one recorded")
             segments, rows, _ = table_segments(body, table["columns"]["x"], table["columns"]["y"],
-                                               curve_factors(point, "curve"))
+                                               curve_factors(point, "curve"), table.get("layout"))
             if segments != point.get("segments") or rows != table.get("rows"):
                 problems.append("the points are not the table's")
         except (Rejected, KeyError) as error:
@@ -1105,9 +1143,10 @@ def cmd_table(args) -> int:
     if bool(args.x) != bool(args.y):
         raise Rejected("give both --x and --y")
     if args.x:
-        kept, _, thinned = table_segments(body, args.x, args.y)
+        kept, _, thinned = table_segments(body, args.x, args.y, layout=args.layout)
         out = json.dumps({"segments": kept, "thinned": thinned,
-                          "table": {**info, "columns": {"x": args.x, "y": args.y}}}, ensure_ascii=False)
+                          "table": {**info, "columns": {"x": args.x, "y": args.y},
+                                    **({"layout": args.layout} if args.layout else {})}}, ensure_ascii=False)
         if args.out:
             Path(args.out).write_text(out + "\n", encoding="utf-8")
             print(f"segments written to {args.out}" + (" (thinned)" if thinned else ""))
@@ -1147,6 +1186,7 @@ def main(argv=None) -> int:
     table.add_argument("--kind", required=True, choices=schema.PLOT_TABLE_KINDS)
     table.add_argument("--x")
     table.add_argument("--y")
+    table.add_argument("--layout", choices=("edges",))
     table.add_argument("--out")
     table.set_defaults(run=cmd_table)
     args = parser.parse_args(argv)

@@ -1,0 +1,57 @@
+{
+  "date": "2014-10-08",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1410.2008, submission history",
+  "date_quote": "Submitted on 8 Oct 2014 (v1)",
+  "experiment_id": "experiment:super-kamiokande",
+  "experiment_name": null,
+  "label": "Super-Kamiokande atmospheric neutrinos (2014)",
+  "paper": {
+    "arxiv": "1410.2008",
+    "doi": "10.1103/PhysRevD.91.052019",
+    "journal": "Phys. Rev. D 91, 052019 (2015)",
+    "title": "Limits on sterile neutrino mixing using atmospheric neutrinos in Super-Kamiokande"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "as_written_x": "0.041",
+      "as_written_y": [
+        "0.1",
+        null
+      ],
+      "confidence": "verified",
+      "definition": "|Uμ4|² for Δm² above 0.1 eV²",
+      "excluded": "right",
+      "key": "muon",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1410.2008, abstract in the paper",
+      "note": "The abstract on the arXiv listing page says 0.8 eV² where the paper itself says 0.1 eV²; the paper's text also says the limit holds above 0.1 eV².",
+      "panel": "muon",
+      "quote": "we limit |Uµ4 |2 to less than 0.041 and |Uτ 4 |2 to less than 0.18 for ∆m2 > 0.1 eV2 at the 90% C.L. in a 3+1 framework",
+      "series": "atmospheric",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": 0.041,
+      "y": [
+        0.1,
+        null
+      ]
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Super-K 2014",
+  "slug": "super-kamiokande-2014-sterile",
+  "sources": [
+    "src:plots-super-kamiokande-2014"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

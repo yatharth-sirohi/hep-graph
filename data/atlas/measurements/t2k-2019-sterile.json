@@ -1,0 +1,50 @@
+{
+  "date": "2019-02-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1902.06529, submission history",
+  "date_quote": "Submitted on 18 Feb 2019 (v1)",
+  "experiment_id": "experiment:t2k",
+  "experiment_name": null,
+  "label": "T2K far detector, Super-Kamiokande (2019)",
+  "paper": {
+    "arxiv": "1902.06529",
+    "doi": "10.1103/PhysRevD.99.071103",
+    "journal": "Phys. Rev. D 99, 071103 (2019)",
+    "title": "Search for light sterile neutrinos with the T2K far detector Super-Kamiokande at a baseline of 295 km"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "as_written_x": "0.1",
+      "as_written_y": "0.1",
+      "confidence": "verified",
+      "definition": "sin²θ₂₄ at Δm²₄₁ = 0.1 eV²",
+      "excluded": "right",
+      "key": "muon",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1902.06529, end of the results section",
+      "panel": "muon",
+      "quote": "we constrain sin2 θ24 < 0.1 and |Uτ 4 |2 = cos2 θ24 sin2 θ34 < 0.5 at 90% C.L. if ∆m241 = 0.1 eV2 /c4 is assumed",
+      "series": "accelerator",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": 0.1,
+      "y": 0.1
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "T2K 2019",
+  "slug": "t2k-2019-sterile",
+  "sources": [
+    "src:plots-t2k-2019"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,46 @@
+{
+  "date": "2025-12-08",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2512.07159, submission history",
+  "date_quote": "Submitted on 8 Dec 2025",
+  "experiment_id": "experiment:microboone",
+  "experiment_name": null,
+  "label": "MicroBooNE search with two neutrino beams (2025)",
+  "paper": {
+    "arxiv": "2512.07159",
+    "doi": "10.1038/s41586-025-09757-7",
+    "journal": "FERMILAB-PUB-24-0865-PPD",
+    "title": "Search for Light Sterile Neutrinos With Two Neutrino Beams at MicroBooNE"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "appearance",
+      "kind": "curve",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2512.07159, abstract",
+      "panel": "appearance",
+      "quote": "to exclude the single light sterile neutrino interpretation of the LSND and MiniBooNE anomalies",
+      "series": "exclusions",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "why_not": "The excluded region is shown in a figure. The paper names HEPData and Zenodo for its data and χ² values on a grid, not an exclusion curve we can read."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MicroBooNE 2025",
+  "slug": "microboone-2025-sterile",
+  "sources": [
+    "src:microboone-nature-2025-sterile-search"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

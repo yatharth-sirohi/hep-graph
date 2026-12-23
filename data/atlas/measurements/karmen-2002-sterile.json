@@ -1,0 +1,78 @@
+{
+  "date": "2002-03-13",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0203021, submission history",
+  "date_quote": "Submitted on 13 Mar 2002",
+  "experiment_id": "experiment:karmen",
+  "experiment_name": null,
+  "label": "KARMEN 2, final antineutrino result (2002)",
+  "paper": {
+    "arxiv": "hep-ex/0203021",
+    "doi": "10.1103/PhysRevD.65.112001",
+    "journal": "Phys.Rev.D65:112001,2002",
+    "title": "Upper limits for neutrino oscillations muon-antineutrino to electron-antineutrino from muon decay at rest"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "as_written_x": "1.7 · 10−3",
+      "as_written_y": [
+        "100",
+        null
+      ],
+      "confidence": "verified",
+      "definition": "Limit for large mass splittings",
+      "excluded": "right",
+      "key": "appearance-large-dm2",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/0203021, abstract",
+      "panel": "appearance",
+      "quote": "upper limits on the oscillation parameters: sin2 (2Θ) < 1.7 · 10−3 for ∆m2 ≥100 eV2 and ∆m2 <0.055 eV2 for sin2 (2Θ)=1 at 90% confidence",
+      "series": "exclusions",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": 0.0017,
+      "y": [
+        100,
+        null
+      ]
+    },
+    {
+      "as_written_x": "1",
+      "as_written_y": "0.055",
+      "confidence": "verified",
+      "definition": "Limit on the mass splitting at full mixing",
+      "excluded": "above",
+      "key": "appearance-maximal-mixing",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/0203021, abstract",
+      "panel": "appearance",
+      "quote": "upper limits on the oscillation parameters: sin2 (2Θ) < 1.7 · 10−3 for ∆m2 ≥100 eV2 and ∆m2 <0.055 eV2 for sin2 (2Θ)=1 at 90% confidence",
+      "series": "exclusions",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": 1,
+      "y": 0.055
+    }
+  ],
+  "result_id": "result:karmen-numubar-nuebar-limit-2002",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "KARMEN 2002",
+  "slug": "karmen-2002-sterile",
+  "sources": [
+    "src:rf06-karmen-prd-2002-arxiv-pdf"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

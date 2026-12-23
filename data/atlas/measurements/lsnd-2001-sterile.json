@@ -1,0 +1,49 @@
+{
+  "date": "2001-04-27",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0104049, submission history",
+  "date_quote": "Submitted on 27 Apr 2001 (v1)",
+  "experiment_id": "experiment:lsnd",
+  "experiment_name": null,
+  "label": "LSND, final antineutrino result (2001)",
+  "paper": {
+    "arxiv": "hep-ex/0104049",
+    "doi": "10.1103/PhysRevD.64.112007",
+    "journal": "LAUR-01-2390/UCR-HEP-E306",
+    "title": "Evidence for Neutrino Oscillations from the Observation of Electron Anti-neutrinos in a Muon Anti-Neutrino Beam"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "confidence": "verified",
+      "definition": "Best fit of the excess; 87.9 ± 22.4 ± 6.0 events above background",
+      "key": "appearance-best-fit",
+      "kind": "best_fit",
+      "locator": "arXiv:hep-ex/0104049, four-dimensional fit, text before Table XVI",
+      "note": "The excess is stated in the abstract: 87.9 +/- 22.4 +/- 6.0 events, oscillation probability (0.264 +/- 0.067 +/- 0.045)%.",
+      "panel": "appearance",
+      "quote": "at the best-fit point (sin2 2θ, ∆m2 )best−f it = (0.003, 1.2eV2 )",
+      "series": "hints",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": {
+        "as_written": "0.003",
+        "value": 0.003
+      },
+      "y": {
+        "as_written": "1.2",
+        "value": 1.2
+      }
+    }
+  ],
+  "result_id": "result:lsnd-antineutrino-appearance-evidence-2001",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LSND 2001",
+  "slug": "lsnd-2001-sterile",
+  "sources": [
+    "src:rf07-lsnd-prd-2001-arxiv-abs"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

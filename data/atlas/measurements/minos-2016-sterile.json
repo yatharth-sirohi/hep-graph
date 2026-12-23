@@ -1,0 +1,46 @@
+{
+  "date": "2016-07-05",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1607.01176, submission history",
+  "date_quote": "Submitted on 5 Jul 2016 (v1)",
+  "experiment_id": "experiment:minos",
+  "experiment_name": null,
+  "label": "MINOS, muon neutrino disappearance (2016)",
+  "paper": {
+    "arxiv": "1607.01176",
+    "doi": "10.1103/PhysRevLett.117.151803",
+    "journal": "FERMILAB-PUB-16-233-ND",
+    "title": "Search for Sterile Neutrinos Mixing with Muon Neutrinos in MINOS"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "muon",
+      "kind": "curve",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1607.01176, abstract",
+      "panel": "muon",
+      "quote": "No evidence for $\\nu_{\\mu} \\to \\nu_{s}$ transitions is found and we set a world-leading limit on $\\theta_{24}$",
+      "series": "accelerator",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "why_not": "The limit on θ24 is a curve in a figure; no value at a stated mass splitting is printed."
+    }
+  ],
+  "result_id": "result:minos-sterile-neutrino-limit-2016",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MINOS 2016",
+  "slug": "minos-2016-sterile",
+  "sources": [
+    "src:minos-prl-2016-sterile-search"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

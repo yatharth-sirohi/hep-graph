@@ -1,0 +1,42 @@
+{
+  "date": "2020-05-26",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2005.12942, submission history",
+  "date_quote": "Submitted on 26 May 2020 (v1)",
+  "experiment_id": "experiment:icecube",
+  "experiment_name": null,
+  "label": "IceCube, eight years (2020)",
+  "paper": {
+    "arxiv": "2005.12942",
+    "doi": "10.1103/PhysRevLett.125.141801",
+    "journal": "Phys. Rev. Lett. 125, 141801 (2020)",
+    "title": "An eV-scale sterile neutrino search using eight years of atmospheric muon neutrino data from the IceCube Neutrino Observatory"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "confidence": "verified",
+      "definition": "Best fit printed as sin²2θ₂₄ = 0.10, Δm²₄₁ = 4.5 eV²; p-value 8.0% for no sterile",
+      "draw": false,
+      "key": "muon",
+      "kind": "best_fit",
+      "locator": "arXiv:2005.12942, abstract",
+      "panel": "muon",
+      "quote": "The best-fit point is found to be at $\\sin^2(2\\theta_{24})=0.10$ and $\\Delta m_{41}^2 = 4.5{\\rm eV}^2$",
+      "series": "atmospheric",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "why_not": "Printed as sin²2θ₂₄, not sin²θ₂₄ or |Uμ4|²; the Atlas does not convert published values, so it is not on this axis."
+    }
+  ],
+  "result_id": "result:icecube-sterile-neutrino-search-2020",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "IceCube 2020",
+  "slug": "icecube-2020-sterile",
+  "sources": [
+    "src:icecube-result-sterile-neutrino-prl-2020"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

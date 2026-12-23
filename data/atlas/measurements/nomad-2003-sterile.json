@@ -1,0 +1,47 @@
+{
+  "date": "2003-06-17",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0306037, submission history",
+  "date_quote": "Submitted on 17 Jun 2003",
+  "experiment_id": "experiment:nomad",
+  "experiment_name": null,
+  "label": "NOMAD, muon to electron neutrino search (2003)",
+  "paper": {
+    "arxiv": "hep-ex/0306037",
+    "doi": "10.1016/j.physletb.2003.07.029",
+    "journal": "Phys.Lett.B570:19-31,2003",
+    "title": "Search for nu(mu)-->nu(e) Oscillations in the NOMAD Experiment"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "confidence": "verified",
+      "definition": "sin²2θ < 1.4 × 10⁻³ for large Δm²; Δm² < 0.4 eV² for maximal mixing (90% CL)",
+      "draw": false,
+      "key": "appearance",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/0306037, abstract",
+      "panel": "appearance",
+      "quote": "The 90% confidence limits obtained are ∆m2 < 0.4 eV2 for maximal mixing and sin2 (2θ) < 1.4 × 10−3 for large ∆m2",
+      "series": "exclusions",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "why_not": "Neither limit can be placed: “large” mass splittings has no number, and “maximal mixing” is stated without the value sin²2θ = 1 printed."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NOMAD 2003",
+  "slug": "nomad-2003-sterile",
+  "sources": [
+    "src:plots-nomad-2003"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

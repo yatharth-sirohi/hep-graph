@@ -1,0 +1,46 @@
+{
+  "date": "2022-10-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2210.10216, submission history",
+  "date_quote": "Submitted on 18 Oct 2022 (v1)",
+  "experiment_id": "experiment:microboone",
+  "experiment_name": null,
+  "label": "MicroBooNE first 3+1 oscillation search (2022)",
+  "paper": {
+    "arxiv": "2210.10216",
+    "doi": "10.1103/PhysRevLett.130.011801",
+    "journal": "FERMILAB-PUB-22-750-ND",
+    "title": "First constraints on light sterile neutrino oscillations from combined appearance and disappearance searches with the MicroBooNE detector"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "appearance",
+      "kind": "curve",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2210.10216, abstract",
+      "panel": "appearance",
+      "quote": "derive exclusion contours at the $95\\%$ confidence level in the plane of the mass-squared splitting $\\Delta m^2_{41}$ and the sterile neutrino mixing angles $\\theta_{\\mu e}$ and $\\theta_{ee}$",
+      "series": "exclusions",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "why_not": "The limit is given as contours in figures. The files with the paper are a χ² grid, not a curve, and turning a grid into a curve would be our own analysis."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MicroBooNE 2022",
+  "slug": "microboone-2022-sterile",
+  "sources": [
+    "src:plots-microboone-2022"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
