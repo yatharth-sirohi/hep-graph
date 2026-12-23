@@ -387,6 +387,8 @@ def fill_numbers(point: dict, measurements: dict, what: str) -> None:
                 plus = convert(centre + sides[1]) - convert(centre)
             except (plots.ConversionError, KeyError, TypeError, ValueError, ZeroDivisionError) as error:
                 raise Rejected(f"{what}: {error}") from None
+        if rule:      # a difference of two large converted numbers keeps the noise of their last digits
+            minus, plus = (float(f"{side:.9g}") for side in (minus, plus))
         row.setdefault("minus", _tidy(minus, None if rule else row["as_written"]))
         row.setdefault("plus", _tidy(plus, None if rule else row["as_written"]))
 

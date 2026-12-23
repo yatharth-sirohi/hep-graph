@@ -323,6 +323,10 @@ def test_numbers_are_worked_out_from_the_printed_strings():
     interval = {"kind": "interval", "as_written": ["116592057", "3.8 × 10^26"]}
     am.fill_numbers(interval, {}, "p")
     assert interval["lo"] == 116592057 and isinstance(interval["lo"], int) and interval["hi"] == 3.8e26
+    converted = {"kind": "value", "as_written": "80.4335", "conversion": {"rule": "scale", "inputs": {"factor": 1000}},
+                 "uncertainties": [{"type": "stat", "as_written": "0.0064"}]}
+    am.fill_numbers(converted, {}, "p")          # no binary noise from the difference of two large numbers
+    assert converted["uncertainties"][0]["minus"] == 6.4 and converted["uncertainties"][0]["plus"] == 6.4
 
 
 TABLE = "A curve\nmass\tcoupling\tother\n" + "".join(f"{i}\t{i * 2}\t0\n" for i in range(1, 8))
