@@ -1,14 +1,84 @@
 """Detector layer models (ontology amendment A32): `data/atlas/models/<detector-slug>.json`.
 
-This is the stub the shared modules hook into; it does nothing until the layer format is
-implemented.  `validate.py`, `build.py` and `pages.py` call the three functions below and
-need no further change.  This module may import `schema` (and `load`), never `validate`,
-`build` or `pages`: they import it.
+One reader turns a record into metres and lists what is wrong with it, so that the
+validator and the build cannot disagree: `check(ctx)` reports every finding, and
+`resolve(record, detector)` raises on the first error.  The `geom` of each built layer
+is the contract in the header of `static/atlas/js/model3d/shapes.js`.
 
-The records are `atlas.models`, keyed by slug.  With no records, every function must
-return nothing, so that the build writes no `models/` file at all.
+This module may import `schema` (and `load`), never `validate`, `build` or `pages`: they
+import it.  With no records every public function returns nothing.
 """
 from __future__ import annotations
+
+import math
+from typing import Any
+
+from . import schema
+
+SCHEMA = 'hep-atlas/0.2'
+WAYPOINTS_SLUG = 'shaft-ride'
+MODEL_FACES: tuple[str, ...] = ('r0', 'r1', 'x0', 'x1', 'y0', 'y1', 'z0', 'z1')
+DRAWING_LABEL = 'label on the drawing'
+FIELD_INTEGRAL_DIMENSION, FIELD_INTEGRAL_UNIT = 'field_integral', 'T m'
+
+# model3d/palette.js's words (a test keeps the two equal).
+ROLE_LABELS: dict[str, str] = {
+    'beam_pipe': 'Beam pipe', 'tracker': 'Tracker', 'particle_id': 'Particle identification',
+    'em_calorimeter': 'Electromagnetic calorimeter', 'hadron_calorimeter': 'Hadron calorimeter',
+    'magnet': 'Magnet', 'muon_system': 'Muon system', 'target_volume': 'Target volume',
+    'photodetectors': 'Light sensors', 'veto': 'Veto', 'shielding': 'Shielding',
+    'cryostat': 'Cryostat or vessel', 'support': 'Support structure', 'cavern': 'Cavern',
+}
+
+# The sentences shown when something is a drawing and not a measurement.
+NOTE_WALL = 'The wall is drawn thick enough to see. Its real thickness is not sourced here.'
+NOTE_PLANES = 'Drawn as {n} evenly spaced planes; the detector has {count}.'
+NOTE_ARRAY = ('The number and spacing are sourced. The exact positions are not: they are drawn as '
+              'a regular grid.')
+NOTE_SURFACE = 'The number is sourced. The positions are drawn evenly spread.'
+NOTE_COIL = "The overall size is sourced. The coil's cross-section is a drawing."
+NOTE_HOLE = 'The beam hole is not drawn.'
+NOTE_UNIT = 'The size of each one is a drawing.'
+
+# The drawing choices of shapes.js, repeated here to work out bounds (a test compares).
+MAX_PLANES = 400
+PLANE_FILL = 0.3
+SURFACE_UNIT_M = 0.3
+GROUND_UNIT_M = 1.0
+STRING_UNIT_FILL = 0.04
+COIL_SECTION = 0.08
+SEGMENTS = 72
+
+_TOP_KEYS = ('schema', 'type', 'slug', 'detector_id', 'template', 'level', 'configuration', 'frame',
+             'envelope', 'layers', 'field', 'muon_loss', 'not_drawn')
+_REQUIRED = ('schema', 'type', 'slug', 'detector_id', 'template', 'level', 'configuration', 'frame',
+             'layers', 'not_drawn')
+_LAYER_KEYS = ('id', 'name', 'role', 'what', 'shape', 'dims', 'at', 'repeat', 'material',
+               'beyond_envelope', 'ghost_reason', 'rests_on')
+# layer field -> the shapes that take it.
+_SHAPE_FIELDS = {
+    'axis': ('tube', 'disk', 'vessel', 'cone', 'toroid', 'plane_stack'), 'form': ('vessel',),
+    'gap_axis': ('dipole',), 'face': ('surface_units',), 'hole': ('box',),
+}
+_ROUND_SHAPES = ('tube', 'disk', 'vessel', 'cone', 'toroid')
+_NO_MIRROR = ('string_array', 'surface_array', 'surface_units', 'sphere')
+_HOSTS = ('tube', 'disk', 'vessel', 'sphere', 'box')
+_AXIS = {'x': 0, 'y': 1, 'z': 2}
+# The two coordinates of each axis's cross-section: angles turn from the first to the second.
+_CROSS = {'z': (0, 1), 'y': (2, 0), 'x': (1, 2)}
+_SHELL_LEVEL, _LAYERED_LEVEL = 'shell', 'layered'
+
+_LABELS = {
+    'r_in': 'Inner radius', 'd_in': 'Inner diameter', 'r_out': 'Outer radius', 'd_out': 'Outer diameter',
+    'thickness': 'Thickness', 'length': 'Length', 'half_length': 'Half-length', 'width': 'Width',
+    'half_width': 'Half-width', 'height': 'Height', 'half_height': 'Half-height', 'wall': 'Wall thickness',
+    'z_from': 'Starts at', 'z_to': 'Ends at', 'depth': 'Depth along the axis', 'count': 'Number',
+    'pitch': 'Spacing between planes', 'gap': 'Gap', 'phi_from': 'From angle', 'phi_to': 'To angle',
+    'strings': 'Strings', 'depth_top': 'Top depth', 'depth_bottom': 'Bottom depth', 'spacing': 'Spacing',
+    'units_per_string': 'Sensors per string', 'units': 'Number', 'unit_d': 'Size of each',
+    'unit_height': 'Height of each', 'area': 'Area covered', 'r_from': 'Radius at the start',
+    'r_to': 'Radius at the end',
+}
 
 
 class ModelError(Exception):
@@ -19,21 +89,1296 @@ class ModelError(Exception):
         self.rule, self.pointer, self.message = rule, pointer, message
 
 
+def _number(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def _text(value: Any) -> str:
+    return value.strip() if isinstance(value, str) else ''
+
+
+def _words(value: Any) -> int:
+    return len(_text(value).split())
+
+
+def _round(value: float) -> float:
+    return round(float(value), 6) or 0.0
+
+
+def _strings(node: Any, tokens: tuple = ()):
+    """(tokens, text) for every string in a record, keys included."""
+    if isinstance(node, str):
+        yield tokens, node
+    elif isinstance(node, dict):
+        for key, value in node.items():
+            yield (*tokens, key), str(key)
+            yield from _strings(value, (*tokens, key))
+    elif isinstance(node, list):
+        for index, value in enumerate(node):
+            yield from _strings(value, (*tokens, index))
+
+
+# ---------------------------------------------------------------------------
+# Geometry: the same points shapes.js draws, for the bounds
+# ---------------------------------------------------------------------------
+
+def hex_grid(count: int, spacing: float) -> list[tuple[float, float]]:
+    """shapes.js `hexGrid`: nearest the middle first, then by angle from +x towards +z."""
+    reach = math.ceil(math.sqrt(count)) + 2
+    points = []
+    for i in range(-2 * reach, 2 * reach + 1):
+        for j in range(-reach, reach + 1):
+            x, z = i + j / 2, j * math.sqrt(3) / 2
+            points.append((i * i + i * j + j * j, math.atan2(z, x) % math.tau, x, z))
+    points.sort()
+    return [(x * spacing, z * spacing) for _, _, x, z in points[:count]]
+
+
+def _angles(geom: dict) -> list[float]:
+    low, high = geom.get('phi_from', 0.0), geom.get('phi_to', 360.0)
+    step = 360 / SEGMENTS
+    grid = [k * step for k in range(math.floor(low / step), math.ceil(high / step) + 1)]
+    return [low, *[a for a in grid if low < a < high], high]
+
+
+def _box_of(points) -> tuple[list[float], list[float]]:
+    columns = list(zip(*points))
+    return [min(c) for c in columns], [max(c) for c in columns]
+
+
+def _round_points(geom: dict, radii_t, axis: str) -> list[list[float]]:
+    u, v = _CROSS[axis]
+    out = []
+    for degrees in _angles(geom):
+        a = math.radians(degrees)
+        for r, t in radii_t:
+            p = [0.0, 0.0, 0.0]
+            p[u], p[v], p[_AXIS[axis]] = r * math.cos(a), r * math.sin(a), t
+            out.append(p)
+    return out
+
+
+def _own_bounds(geom: dict, host: dict | None) -> tuple[list[float], list[float]]:
+    """The bounds of one unmirrored geom before its `at`."""
+    kind = geom['kind']
+    if kind in ('box', 'dipole'):
+        return ([geom['x0'], geom['y0'], geom['z0']], [geom['x1'], geom['y1'], geom['z1']])
+    if kind == 'planes':
+        return ([geom['x0'], geom['y0'], geom['z0']], [geom['x1'], geom['y1'], geom['z1']])
+    if kind == 'tube':
+        inner = 0.0 if geom.get('closed') else geom['r0']
+        return _box_of(_round_points(
+            geom, [(r, t) for r in (inner, geom['r1']) for t in (geom['z0'], geom['z1'])], geom['axis']))
+    if kind == 'cone':
+        wall = geom.get('wall', 0.0)
+        profile = []
+        for r, t in ((geom['r_from'], geom['z0']), (geom['r_to'], geom['z1'])):
+            profile += [(r, t), (max(0.0, r - wall) if wall else 0.0, t)]
+        return _box_of(_round_points(geom, profile, geom['axis']))
+    if kind == 'sphere':
+        bands = max(4, round(SEGMENTS / 4) * 2)
+        inner = 0.0 if geom.get('closed') else geom['r0']
+        profile = []
+        for i in range(bands + 1):
+            a = math.pi * i / bands
+            ring = 0.0 if i in (0, bands) else math.sin(a)
+            profile += [(r * ring, -r * math.cos(a)) for r in (inner, geom['r1'])]
+        return _box_of(_round_points(geom, profile, 'y'))
+    if kind == 'toroid':
+        half = COIL_SECTION * geom['r1']  # half of a section 8 % of the outer diameter
+        far = math.sqrt(max(geom['r1'] ** 2 - half ** 2, 0.0))
+        points = []
+        for k in range(geom['count']):
+            phi = (k + 0.5) / geom['count'] * math.tau
+            c, s = math.cos(phi), math.sin(phi)
+            points += [[r * c - t * s, r * s + t * c, z] for r in (geom['r0'], far)
+                       for t in (-half, half) for z in (geom['z0'], geom['z1'])]
+        return _box_of(points)
+    if kind in ('strings', 'ground_units'):
+        grid = hex_grid(geom['count'], geom['spacing'])
+        if kind == 'strings':
+            pad = geom['unit_d'] / 2 if geom.get('units_per_string') else 0.0
+            low, high = geom['y0'], geom['y1']
+        else:
+            pad = geom['unit_d'] / 2
+            low, high = 0.0, geom['unit_height']
+        return ([min(p[0] for p in grid) - pad, low, min(p[1] for p in grid) - pad],
+                [max(p[0] for p in grid) + pad, high, max(p[1] for p in grid) + pad])
+    assert kind == 'surface_units' and host is not None
+    low, high = geom_bounds(host)
+    if geom['face'] == 'outer':
+        d = geom['unit_d']
+        low, high = [v - d for v in low], [v + d for v in high]
+    return low, high
+
+
+def geom_bounds(geom: dict, host: dict | None = None) -> tuple[list[float], list[float]]:
+    """(min, max) of what shapes.js draws for a geom.  For `surface_units` it is the
+    host's box (grown by a unit on the outside), which the units do not leave."""
+    low, high = _own_bounds(geom, host)
+    at = geom.get('at', [0, 0, 0])
+    low = [a + b for a, b in zip(low, at)]
+    high = [a + b for a, b in zip(high, at)]
+    if geom.get('mirror'):
+        i = _AXIS[geom.get('axis', 'z')] if geom['kind'] in ('tube', 'cone', 'toroid') else 2
+        low[i], high[i] = min(low[i], -high[i]), max(high[i], -low[i])
+    return low, high
+
+
+# ---------------------------------------------------------------------------
+# Reading one record
+# ---------------------------------------------------------------------------
+
+class _Reader:
+    """Reads a detector model once: `problems` is every finding, `bundle` the built
+    model (None when there is an error)."""
+
+    def __init__(self, record: dict, detector: dict | None, slug: str):
+        self.record, self.detector, self.slug = record, detector, slug
+        self.problems: list[tuple[str, tuple, str, str]] = []  # rule, tokens, message, level
+        self.sourced: list[tuple[tuple, dict]] = []             # for the provenance rules
+        self.layers: dict[str, dict] = {}                       # id -> built layer
+        self.envelope: dict | None = None
+        self.unread: set = set()                                # ids with errors of their own
+        self.bundle = self._read()
+
+    def error(self, rule: str, tokens: tuple, message: str) -> None:
+        self.problems.append((rule, tokens, message, 'error'))
+
+    def warn(self, rule: str, tokens: tuple, message: str) -> None:
+        self.problems.append((rule, tokens, message, 'warning'))
+
+    @property
+    def failed(self) -> bool:
+        return any(level == 'error' for *_, level in self.problems)
+
+    # -- sourced values ----------------------------------------------------
+
+    def cited(self, node: Any, tokens: tuple, *, quote_optional: bool = False) -> bool:
+        """A sourced node: a source, a locator, and a quote or the words saying why not."""
+        if not isinstance(node, dict):
+            self.error('model-dimension', tokens, 'expected a sourced value (an object)')
+            return False
+        self.sourced.append((tokens, node))
+        if quote_optional:
+            return True
+        ok = True
+        if not _text(node.get('locator')):
+            self.error('model-quote', tokens, 'needs a `locator` saying where the number is printed')
+            ok = False
+        if not _text(node.get('quote')) and DRAWING_LABEL not in _text(node.get('note')).lower():
+            self.error('model-quote', tokens, 'needs a verbatim `quote`; only a size printed as a label '
+                       f'on a drawing has none, with "{DRAWING_LABEL}" in its `note`')
+            ok = False
+        return ok
+
+    def value(self, node: Any, tokens: tuple, dimension: str, units, *, position: bool = False,
+              zero: bool = False) -> float | None:
+        """A quantity of `dimension` written out in the record, as printed (not converted)."""
+        if not isinstance(node, dict) or 'value' not in node:
+            hint = ('; a sourced range is entered as the value drawn, with the range in `note` and `display`'
+                    if isinstance(node, dict) and ('min' in node or 'max' in node) else '')
+            self.error('model-dimension', tokens, f'expected a quantity with a `value`{hint}')
+            return None
+        ok = self.cited(node, tokens)
+        value = node['value']
+        if node.get('dimension') != dimension:
+            self.error('model-dimension', tokens, f'`dimension` must be {dimension!r}, not '
+                       f'{node.get("dimension")!r}')
+            ok = False
+        if node.get('unit') not in units:
+            self.error('model-dimension', tokens, f'unit {node.get("unit")!r} is not one of '
+                       f'{", ".join(repr(u) for u in units)}')
+            ok = False
+        if not _number(value):
+            self.error('model-dimension', tokens, f'value {value!r} is not a finite number')
+            ok = False
+        elif not position and (value < 0 or (value == 0 and not zero)):
+            self.error('model-dimension', tokens, f'a size must be positive, not {value!r}')
+            ok = False
+        if not _text(node.get('display')):
+            self.error('model-dimension', tokens, 'needs `display`, the value as it is to be shown')
+            ok = False
+        return float(value) if ok else None
+
+    def spec(self, node: dict, tokens: tuple, key: str, dimension: str) -> tuple[float, dict] | None:
+        """`{"from_spec": k}`: the value (metres, m^2 or a count) and the detector's quantity."""
+        name = node.get('from_spec')
+        quantity = ((self.detector or {}).get('specs') or {}).get(name) if isinstance(name, str) else None
+        if not isinstance(quantity, dict) or not _number(quantity.get('value')):
+            self.error('model-from-spec', tokens, f'the detector record has no spec {name!r} with a value')
+            return None
+        if quantity.get('dimension') != dimension:
+            self.error('model-from-spec', tokens, f'spec {name!r} is a {quantity.get("dimension")}, '
+                       f'not a {dimension}')
+            return None
+        if key.startswith('half_'):
+            self.error('model-from-spec', tokens, f'a spec is a full size; it cannot fill {key!r}')
+            return None
+        if 'diameter' in name and key.startswith('r_'):
+            self.error('model-from-spec', tokens, f'spec {name!r} is a diameter; it cannot fill the '
+                       f'radius {key!r}')
+            return None
+        scale = schema.UNIT_SCALE[dimension].get(quantity.get('unit'))
+        if scale is None:
+            self.error('model-from-spec', tokens, f'spec {name!r} has the unit {quantity.get("unit")!r}, '
+                       'which cannot be converted')
+            return None
+        value = quantity['value'] * scale
+        if dimension == 'count':
+            if value != int(value) or value <= 0:
+                self.error('model-from-spec', tokens, f'spec {name!r} is not a whole number above zero')
+                return None
+            value = int(value)
+        elif value <= 0:
+            self.error('model-from-spec', tokens, f'spec {name!r} is not a positive size')
+            return None
+        return value, {**quantity, 'from_spec': name}
+
+    def dim(self, key: str, node: Any, tokens: tuple) -> tuple[float, dict] | None:
+        """One dimension that is not a bound: (metres, m^2, degrees or a count; the quantity)."""
+        if key in schema.MODEL_COUNT_DIMS:
+            dimension = 'count'
+        elif key in schema.MODEL_AREA_DIMS:
+            dimension = 'area'
+        elif key in schema.MODEL_ANGLE_DIMS:
+            dimension = 'angle'
+        else:
+            dimension = 'length'
+        if isinstance(node, dict) and 'from_spec' in node:
+            if set(node) != {'from_spec'}:
+                self.error('model-dimension', tokens, '`from_spec` stands alone: give one form, not two')
+                return None
+            return self.spec(node, tokens, key, dimension)
+        units = {'count': ('',), 'area': schema.UNITS['area'], 'angle': ('deg',),
+                 'length': tuple(schema.MODEL_LENGTH_UNITS)}[dimension]
+        position = key in schema.MODEL_POSITION_DIMS or key in schema.MODEL_ANGLE_DIMS
+        value = self.value(node, tokens, dimension, units, position=position)
+        if value is None:
+            return None
+        if dimension == 'count':
+            if value != int(value):
+                self.error('model-dimension', tokens, f'a count is a whole number, not {node["value"]!r}')
+                return None
+            return int(value), node
+        if dimension == 'length':
+            value *= schema.MODEL_LENGTH_UNITS[node['unit']]
+        elif dimension == 'area':
+            value *= schema.UNIT_SCALE['area'][node['unit']]
+        return value, node
+
+    # -- shapes ------------------------------------------------------------
+
+    def one_of(self, dims: dict, keys: tuple, tokens: tuple, *, required: bool = True) -> str | None:
+        given = [k for k in keys if k in dims]
+        if len(given) > 1:
+            self.error('model-shape', tokens, f'give only one of {", ".join(given)}')
+        elif not given and required:
+            self.error('model-shape', tokens, f'needs one of {", ".join(keys)}')
+        return given[0] if len(given) == 1 else None
+
+    def check_groups(self, shape: str, form: str | None, dims: dict, tokens: tuple, envelope: bool) -> None:
+        """Which dimensions a shape must and may have, before any value is read."""
+        def need(*keys):
+            for key in keys:
+                if key not in dims:
+                    self.error('model-shape', tokens, f'a {shape} needs `{key}`')
+
+        def along(full: str, *, pair: bool = True):
+            """The extent along one axis: the full size, its half, or z_from + z_to/depth."""
+            z = full == 'length' and pair
+            keys = (full, f'half_{full}', *(('z_to', 'depth') if z else ()))
+            chosen = self.one_of(dims, keys, tokens)
+            if z and chosen in ('z_to', 'depth') and 'z_from' not in dims:
+                self.error('model-shape', tokens, f'`{chosen}` needs `z_from`')
+            if z and 'z_from' in dims and chosen == f'half_{full}':
+                self.error('model-shape', tokens, '`half_length` is symmetric: it cannot take `z_from`')
+
+        if shape == 'sphere' or (shape == 'vessel' and form == 'sphere'):
+            extra = [k for k in dims if k not in ('r_in', 'd_in', 'r_out', 'd_out', 'thickness', 'wall',
+                                                  'phi_from', 'phi_to')]
+            if extra:
+                self.error('model-shape', tokens, f'a sphere has no {", ".join(extra)}')
+            inner = self.one_of(dims, ('r_in', 'd_in'), tokens, required=False)
+            outer = self.one_of(dims, ('r_out', 'd_out'), tokens, required=False)
+            if shape == 'sphere':
+                if outer is None:
+                    need_one = 'r_out or d_out'
+                    self.error('model-shape', tokens, f'a sphere needs {need_one}')
+                if inner and 'thickness' in dims:
+                    self.error('model-shape', tokens, 'give the inner size or `thickness`, not both')
+            elif not inner and not outer:
+                self.error('model-shape', tokens, 'a vessel needs its inner (or outer) size')
+        elif shape in ('tube', 'disk'):
+            inner = self.one_of(dims, ('r_in', 'd_in'), tokens, required=False)
+            outer = self.one_of(dims, ('r_out', 'd_out', 'thickness'), tokens, required=not envelope)
+            if envelope and outer is None:
+                need('d_out')
+            if outer == 'thickness' and not inner:
+                self.error('model-shape', tokens, '`thickness` needs `r_in` or `d_in`')
+            along('length')
+        elif shape == 'vessel':
+            inner = self.one_of(dims, ('r_in', 'd_in'), tokens, required=False)
+            outer = self.one_of(dims, ('r_out', 'd_out'), tokens, required=False)
+            if not inner and not outer:
+                self.error('model-shape', tokens, 'a vessel needs its inner (or outer) size')
+            walls = [k for k in ('wall', 'thickness') if k in dims] + ([outer] if inner and outer else [])
+            if len(walls) > 1:
+                self.error('model-shape', tokens, f'the wall is given twice: {", ".join(walls)}')
+            along('length')
+        elif shape == 'box':
+            along('width')
+            along('height')
+            along('length')
+            if envelope and 'wall' in dims:
+                self.error('model-shape', tokens, 'the envelope is solid')
+        elif shape == 'cone':
+            need('r_from', 'r_to', 'z_from', 'z_to')
+        elif shape == 'toroid':
+            need('count', 'd_in', 'd_out')
+            self.one_of(dims, ('length', 'half_length'), tokens)
+        elif shape == 'dipole':
+            need('gap')
+            along('width')
+            along('height')
+            along('length', pair=False)
+        elif shape == 'string_array':
+            need('strings', 'depth_top', 'depth_bottom', 'spacing')
+        elif shape == 'surface_array':
+            need('units', 'spacing')
+        elif shape == 'surface_units':
+            need('on', 'count')
+
+    def z_extent(self, v: dict, full: str = 'length') -> tuple[float, float]:
+        """(low, high) along the shape's axis from whichever form was given."""
+        start = v.get('z_from')
+        if start is not None and 'z_to' in v:
+            return start, v['z_to']
+        if start is not None:
+            return start, start + v.get('depth', v.get(full, 0.0))
+        size = v.get(full, 2 * v.get(f'half_{full}', 0.0))
+        return -size / 2, size / 2
+
+    def extent(self, v: dict, full: str) -> tuple[float, float]:
+        size = v.get(full, 2 * v.get(f'half_{full}', 0.0))
+        return -size / 2, size / 2
+
+    def geometry(self, layer: dict, v: dict, tokens: tuple, notes: list[str]) -> dict | None:
+        """The geom of shapes.js from a layer's values `v` (metres, degrees, counts)."""
+        shape = layer['shape']
+        form = layer.get('form')
+        axis = layer.get('axis', 'z')
+
+        def radius(side: str) -> float | None:
+            if f'r_{side}' in v:
+                return v[f'r_{side}']
+            return v[f'd_{side}'] / 2 if f'd_{side}' in v else None
+
+        def order(low: float, high: float, what: str) -> bool:
+            if low >= high:
+                self.error('model-order', tokens, f'{what}: {low:g} m is not less than {high:g} m')
+                return False
+            return True
+
+        geom: dict[str, Any]
+        if shape in ('tube', 'disk', 'vessel', 'sphere'):
+            inner, outer = radius('in'), radius('out')
+            ball = shape == 'sphere' or form == 'sphere'
+            if shape == 'vessel':
+                wall = v.get('wall', v.get('thickness'))
+                base = inner if inner is not None else outer
+                if wall is None and inner is not None and outer is not None:
+                    wall = outer - inner
+                if wall is None:
+                    wall = max(0.01, 0.004 * base)
+                    notes.append(NOTE_WALL)
+                # Inside sizes keep the wall outside them; an outer size keeps it inside.
+                if inner is not None:
+                    outer = inner + wall
+                else:
+                    inner = outer - wall
+                if inner <= 0:
+                    self.error('model-order', tokens, 'the wall is as thick as the vessel')
+                    return None
+            else:
+                if 'thickness' in v:
+                    if ball and outer is not None:
+                        inner = outer - v['thickness']
+                    elif inner is not None:
+                        outer = inner + v['thickness']
+                inner = 0.0 if inner is None else inner
+            if not order(inner, outer, 'inner and outer radius'):
+                return None
+            geom = {'kind': 'sphere' if ball else 'tube', 'r0': inner, 'r1': outer}
+            if shape == 'vessel':
+                geom['closed'] = True
+            if not ball:
+                low, high = self.z_extent(v)
+                if not order(low, high, 'start and end'):
+                    return None
+                if shape == 'vessel':  # `length` is the inside; the end walls go outward
+                    low, high = low - (outer - inner), high + (outer - inner)
+                geom.update(axis=axis, z0=low, z1=high)
+        elif shape == 'cone':
+            if not order(v['z_from'], v['z_to'], 'start and end'):
+                return None
+            geom = {'kind': 'cone', 'axis': axis, 'r_from': v['r_from'], 'r_to': v['r_to'],
+                    'z0': v['z_from'], 'z1': v['z_to']}
+            if 'wall' in v:
+                geom['wall'] = v['wall']
+        elif shape == 'toroid':
+            inner, outer = v['d_in'] / 2, v['d_out'] / 2
+            low, high = self.extent(v, 'length')
+            if not order(inner, outer, 'inner and outer diameter'):
+                return None
+            geom = {'kind': 'toroid', 'axis': 'z', 'count': v['count'], 'r0': inner, 'r1': outer,
+                    'z0': low, 'z1': high}
+            notes.append(NOTE_COIL)
+        elif shape in ('box', 'dipole', 'plane_stack'):
+            (x0, x1), (y0, y1) = self.extent(v, 'width'), self.extent(v, 'height')
+            z0, z1 = self.z_extent(v)
+            if shape == 'plane_stack':
+                stack = layer.get('axis', 'z')
+                count = v['count']
+                if 'pitch' in v:
+                    if stack == 'z':
+                        z0 = v.get('z_from', -count * v['pitch'] / 2)
+                        z1 = z0 + count * v['pitch']
+                    elif stack == 'x':
+                        x0, x1 = -count * v['pitch'] / 2, count * v['pitch'] / 2
+                    else:
+                        y0, y1 = -count * v['pitch'] / 2, count * v['pitch'] / 2
+                if count < 2:
+                    self.error('model-order', tokens, 'a stack has at least 2 planes; draw one as a box')
+                    return None
+            if not (order(x0, x1, 'width') and order(y0, y1, 'height') and order(z0, z1, 'length')):
+                return None
+            geom = {'x0': x0, 'x1': x1, 'y0': y0, 'y1': y1, 'z0': z0, 'z1': z1}
+            if shape == 'box':
+                geom['kind'] = 'box'
+                if 'wall' in v:
+                    geom['wall'] = v['wall']
+            elif shape == 'dipole':
+                gap_axis = layer.get('gap_axis', 'y')
+                across = x1 - x0 if gap_axis == 'x' else y1 - y0
+                if not order(v['gap'], across, f'the gap and the size along {gap_axis}'):
+                    return None
+                geom.update(kind='dipole', gap=v['gap'], gap_axis=gap_axis)
+                notes.append(NOTE_COIL)
+            else:
+                drawn = min(v['count'], MAX_PLANES)
+                geom.update(kind='planes', axis=layer.get('axis', 'z'), count=drawn)
+                if drawn < v['count']:
+                    notes.append(NOTE_PLANES.format(n=drawn, count=v['count']))
+        elif shape == 'string_array':
+            if not order(v['depth_top'], v['depth_bottom'], 'top and bottom depth'):
+                return None
+            geom = {'kind': 'strings', 'count': v['strings'], 'spacing': v['spacing'],
+                    'y0': -v['depth_bottom'], 'y1': -v['depth_top'],
+                    'units_per_string': v.get('units_per_string', 0),
+                    'unit_d': v['spacing'] * STRING_UNIT_FILL}
+            notes.append(NOTE_ARRAY)
+        elif shape == 'surface_array':
+            size = v.get('unit_d', GROUND_UNIT_M)
+            geom = {'kind': 'ground_units', 'count': v['units'], 'spacing': v['spacing'], 'unit_d': size,
+                    'unit_height': v.get('unit_height', size / 3)}
+            notes.append(NOTE_ARRAY)
+            if 'unit_d' not in v:
+                notes.append(NOTE_UNIT)
+        else:  # surface_units
+            geom = {'kind': 'surface_units', 'on': layer['dims']['on'], 'count': v['count'],
+                    'unit_d': v.get('unit_d', SURFACE_UNIT_M), 'face': layer.get('face', 'inner')}
+            notes.append(NOTE_SURFACE)
+
+        if 'phi_from' in v or 'phi_to' in v:
+            if 'phi_from' not in v or 'phi_to' not in v:
+                self.error('model-shape', tokens, 'a sector needs both `phi_from` and `phi_to`')
+                return None
+            low, high = v['phi_from'], v['phi_to']
+            if not (-360 <= low <= 360 and low < high <= low + 360):
+                self.error('model-order', tokens, f'angles {low:g} to {high:g} degrees are not a sector: '
+                           'give -360 <= phi_from < phi_to <= phi_from + 360')
+                return None
+            geom.update(phi_from=low, phi_to=high)
+        return geom
+
+    # -- layers ------------------------------------------------------------
+
+    def check_fields(self, layer: dict, tokens: tuple, allowed: tuple) -> bool:
+        shape = layer.get('shape')
+        if not isinstance(shape, str) or shape not in schema.MODEL_SHAPES:
+            self.error('model-shape', (*tokens, 'shape'), f'unknown shape {shape!r}')
+            return False
+        ok = True
+        for key in layer:
+            if key in allowed or shape in _SHAPE_FIELDS.get(key, ()):
+                continue
+            hint = '; `on` and `count` go inside `dims`' if key in ('on', 'count') else ''
+            self.error('model-shape', (*tokens, key), f'a {shape} takes no `{key}`{hint}')
+            ok = False
+        if shape == 'vessel' and layer.get('form') not in ('cylinder', 'sphere'):
+            self.error('model-shape', (*tokens, 'form'), 'a vessel needs `form`: "cylinder" or "sphere"')
+            return False
+        round_axis = shape in ('tube', 'disk', 'cone') or (shape == 'vessel' and layer.get('form') == 'cylinder')
+        if round_axis and layer.get('axis') not in schema.MODEL_AXES:
+            self.error('model-shape', (*tokens, 'axis'), 'needs `axis`: "z" along the beam, "y" upright, "x" across')
+            ok = False
+        if shape == 'vessel' and layer.get('form') == 'sphere' and 'axis' in layer:
+            self.error('model-shape', (*tokens, 'axis'), 'a sphere takes no `axis`')
+            ok = False
+        if shape == 'toroid' and layer.get('axis', 'z') != 'z':
+            self.error('model-shape', (*tokens, 'axis'), 'a toroid is drawn about `z` only')
+            ok = False
+        for key, values in (('axis', schema.MODEL_AXES), ('gap_axis', schema.MODEL_GAP_AXES),
+                            ('face', schema.MODEL_SURFACE_FACES), ('rests_on', schema.MODEL_RESTS_ON)):
+            if key in layer and layer[key] not in values:
+                self.error('model-shape', (*tokens, key), f'`{key}` is one of {", ".join(values)}')
+                ok = False
+        if 'repeat' in layer and (layer['repeat'] != {'mirror': True} or shape in _NO_MIRROR
+                                  or layer.get('form') == 'sphere'):
+            self.error('model-shape', (*tokens, 'repeat'), f'`repeat` is {{"mirror": true}} and not for a {shape}')
+            ok = False
+        return ok
+
+    def read_layer(self, layer: dict, tokens: tuple, *, envelope: bool = False) -> dict | None:
+        """One layer (or the envelope) as built, or None when it cannot be drawn."""
+        dims = layer.get('dims')
+        allowed = ('shape', 'dims', 'at') if envelope else _LAYER_KEYS
+        if not self.check_fields(layer, tokens, allowed):
+            return None
+        shape = layer['shape']
+        if not isinstance(dims, dict):
+            self.error('model-shape', (*tokens, 'dims'), '`dims` is an object')
+            return None
+        unknown = [k for k in dims if k not in schema.MODEL_SHAPES[shape]]
+        for key in unknown:
+            self.error('model-shape', (*tokens, 'dims', key), f'a {shape} has no dimension `{key}`')
+        before = len(self.problems)
+        self.check_groups(shape, layer.get('form'), dims, (*tokens, 'dims'), envelope)
+        if unknown or len(self.problems) > before:
+            return None
+
+        values: dict[str, float] = {}
+        quantities: dict[str, dict] = {}
+        bounds: dict[str, str] = {}
+        ok = True
+        for key, node in dims.items():
+            where = (*tokens, 'dims', key)
+            if key in schema.MODEL_REFERENCE_DIMS:
+                if not isinstance(node, str):
+                    self.error('model-dimension', where, '`on` is the id of a layer')
+                    ok = False
+                continue
+            if isinstance(node, dict) and 'bound' in node:
+                if envelope or set(node) != {'bound'}:
+                    self.error('model-dimension', where, 'a bound stands alone, and the envelope takes none')
+                    ok = False
+                else:
+                    bounds[key] = node['bound']
+                continue
+            read = self.dim(key, node, where)
+            if read is None:
+                ok = False
+            else:
+                values[key], quantities[key] = read
+
+        at, at_facts, hole = [0.0, 0.0, 0.0], [], None
+        positions = layer.get('at')
+        if positions is not None:
+            if not isinstance(positions, dict) or not positions or set(positions) - set(_AXIS):
+                self.error('model-shape', (*tokens, 'at'), '`at` is an object of quantities by axis, {"z": {...}}')
+                return None
+            along = layer.get('axis', 'z')
+            if along in positions and ('z_from' in dims or 'z_to' in dims):
+                self.error('model-shape', (*tokens, 'at', along), '`z_from` already places it along this axis')
+                ok = False
+            if shape in ('string_array', 'surface_units'):
+                self.error('model-shape', (*tokens, 'at'), f'a {shape} takes no `at`')
+                ok = False
+            for name in sorted(positions):
+                number = self.value(positions[name], (*tokens, 'at', name), 'length',
+                                    tuple(schema.MODEL_LENGTH_UNITS), position=True)
+                if number is None:
+                    ok = False
+                    continue
+                at[_AXIS[name]] = number * schema.MODEL_LENGTH_UNITS[positions[name]['unit']]
+                at_facts.append((f'Position along {name}', positions[name]))
+        if 'hole' in layer:
+            node = layer['hole']
+            if not isinstance(node, dict) or set(node) != set(schema.MODEL_HOLE_KEYS):
+                self.error('model-shape', (*tokens, 'hole'), '`hole` is {"width": quantity, "height": quantity}')
+                return None
+            read = [self.dim(k, node[k], (*tokens, 'hole', k)) for k in schema.MODEL_HOLE_KEYS]
+            if any(r is None for r in read):
+                return None
+            hole = read
+            if 'wall' in dims:
+                self.error('model-shape', (*tokens, 'hole'), 'a box takes a `wall` or a `hole`, not both')
+                ok = False
+        if not ok:
+            return None
+
+        for key, target in bounds.items():
+            value = self.bound(layer, key, target, (*tokens, 'dims', key))
+            if value is None:
+                ok = False
+            else:
+                values[key] = value
+        if not ok:
+            return None
+
+        notes: list[str] = []
+        geom = self.geometry(layer, values, tokens, notes)
+        if geom is None:
+            return None
+        if shape == 'surface_units' and not self.on_host(geom, tokens):
+            return None
+        if hole:
+            size = [hole[0][0], hole[1][0]]
+            if size[0] >= geom['x1'] - geom['x0'] or size[1] >= geom['y1'] - geom['y0']:
+                self.error('model-order', (*tokens, 'hole'), 'the hole is as large as the box')
+                return None
+            geom['hole'] = size
+        elif shape == 'box' and not envelope and self.record.get('template') in (
+                'collider-barrel', 'forward-spectrometer'):
+            notes.append(NOTE_HOLE)
+        geom['at'] = at
+        geom['mirror'] = 'repeat' in layer
+        host = self.layers[geom['on']]['geom'] if shape == 'surface_units' else None
+        if geom['mirror']:
+            axial = _AXIS[geom.get('axis', 'z')] if geom['kind'] in ('tube', 'cone', 'toroid') else 2
+            low, high = geom_bounds({**geom, 'mirror': False}, host)
+            if low[axial] < -1e-9 and high[axial] > 1e-9:
+                self.error('model-order', (*tokens, 'repeat'), 'a mirrored part lies on one side of 0; '
+                           'this one crosses it and would be drawn over its own image')
+                return None
+        if layer.get('rests_on') == 'floor':
+            if positions and 'y' in positions:
+                self.error('model-shape', (*tokens, 'rests_on'), '`rests_on` already places it in y')
+                return None
+            geom['at'][1] = -geom_bounds(geom, host)[0][1]
+
+        geom = {k: ([_round(n) for n in val] if isinstance(val, list)
+                    else _round(val) if isinstance(val, float) else val) for k, val in geom.items()}
+        facts = [(_LABELS[key], quantities[key]) for key in schema.MODEL_SHAPES[shape] if key in quantities]
+        if hole:
+            facts += [('Beam hole width', hole[0][1]), ('Beam hole height', hole[1][1])]
+        facts += at_facts
+        return {'geom': geom, 'ghost': bool(bounds), 'drawn_note': ' '.join(notes) or None,
+                'facts': [{'label': label, 'quantity': _fact(q)} for label, q in facts]}
+
+    def bound(self, layer: dict, key: str, target: Any, tokens: tuple) -> float | None:
+        """The face `<layer>.<face>` that fills `key`: a radius for r_*, a position for z_*."""
+        name, _, face = target.partition('.') if isinstance(target, str) else ('', '', '')
+        axis = layer.get('axis', 'z')
+        allowed = {'r_in': ('r0', 'r1'), 'r_out': ('r0', 'r1'), 'r_from': ('r0', 'r1'), 'r_to': ('r0', 'r1'),
+                   'z_from': (f'{axis}0', f'{axis}1'), 'z_to': (f'{axis}0', f'{axis}1')}.get(key)
+        if allowed is None:
+            self.error('model-bound', tokens, f'a bound cannot fill `{key}`; only r_in, r_out, r_from, '
+                       'r_to, z_from and z_to take one')
+            return None
+        if face not in allowed:
+            self.error('model-bound', tokens, f'{target!r}: `{key}` takes the face {" or ".join(allowed)}')
+            return None
+        if name in self.unread:  # its own findings say why; one fault is reported once
+            return None
+        if name == 'envelope':
+            found = self.envelope
+        else:
+            if name not in [row.get('id') for row in self.record['layers'] if isinstance(row, dict)]:
+                self.error('model-bound', tokens, f'{target!r}: there is no layer {name!r}')
+                return None
+            found = self.layers.get(name)
+        if found is None:
+            self.error('model-bound', tokens, f'{target!r}: {name!r} is not a solid that can be drawn; a '
+                       'bound names a neighbour with sourced sizes, never a ghost')
+            return None
+        geom = {**found['geom'], 'mirror': False}
+        if face[0] == 'r':
+            if geom['kind'] not in ('tube', 'sphere', 'toroid'):
+                self.error('model-bound', tokens, f'{target!r}: {name!r} has no radius')
+                return None
+            return geom[face]
+        low, high = geom_bounds(geom)
+        return (low if face[1] == '0' else high)[_AXIS[face[0]]]
+
+    def on_host(self, geom: dict, tokens: tuple) -> bool:
+        if geom['on'] in self.unread:
+            return False
+        host = self.layers.get(geom['on'])
+        where = (*tokens, 'dims', 'on')
+        if host is None or host['shape'] not in _HOSTS:
+            self.error('model-bound', where, f'`on` names {geom["on"]!r}, which is not a solid layer (a tube, '
+                       'disk, vessel, sphere or box with sourced sizes)')
+            return False
+        base = host['geom']
+        if base['mirror'] or 'phi_from' in base:
+            self.error('model-bound', where, 'units cannot sit on a mirrored part or on a sector')
+            return False
+        if base['kind'] == 'sphere' and geom['face'] == 'ends':
+            self.error('model-bound', where, 'a sphere has no ends')
+            return False
+        return True
+
+    # -- the record --------------------------------------------------------
+
+    def _read(self) -> dict | None:
+        r = self.record
+        for key in _REQUIRED:
+            if key not in r:
+                self.error('model-type', (key,), f'required field `{key}` is missing')
+        for key in r:
+            if key not in _TOP_KEYS:
+                self.error('model-type', (key,), f'unknown field `{key}`')
+        for key, values in (('schema', (SCHEMA,)), ('type', ('detector_model',)),
+                            ('template', schema.MODEL_TEMPLATES), ('level', schema.MODEL_LEVELS)):
+            if key in r and r[key] not in values:
+                self.error('model-type', (key,), f'`{key}` is {r[key]!r}; expected one of {", ".join(values)}')
+        for tokens, text in _strings(r):
+            if 'EXAMPLE' in text:
+                self.error('model-example', tokens, 'the word EXAMPLE marks a placeholder that must be replaced')
+
+        configuration, frame = r.get('configuration'), r.get('frame')
+        if not isinstance(configuration, dict) or not _text(configuration.get('text')) \
+                or not configuration.get('sources'):
+            self.error('model-type', ('configuration',), '`configuration` needs `text` and `sources`')
+            configuration = {}
+        else:
+            self.cited(configuration, ('configuration',), quote_optional=True)
+        if not isinstance(frame, dict) or not _text(frame.get('origin')):
+            self.error('model-type', ('frame',), '`frame` needs `origin`, which point (0, 0, 0) is')
+            frame = {}
+        rows, not_drawn = r.get('layers'), r.get('not_drawn')
+        if not isinstance(rows, list) or not rows or not all(isinstance(row, dict) for row in rows):
+            self.error('model-type', ('layers',), '`layers` is a list of at least one layer')
+            return None
+        if not isinstance(not_drawn, list) or not all(
+                isinstance(n, dict) and set(n) == {'name', 'reason'} and _text(n['name']) and _text(n['reason'])
+                for n in not_drawn):
+            self.error('model-type', ('not_drawn',), '`not_drawn` is a list of {"name", "reason"}')
+            not_drawn = []
+
+        if self.detector is None or r.get('detector_id') != f'detector:{self.slug}':
+            self.error('model-detector', ('detector_id',), f'`detector_id` must be "detector:{self.slug}", '
+                       'an existing detector record named like this file')
+        if r.get('slug') != self.slug:
+            self.error('model-detector', ('slug',), f'`slug` must be the file name, {self.slug!r}')
+
+        if isinstance(r.get('envelope'), dict):
+            envelope = r['envelope']
+            if envelope.get('shape') not in ('tube', 'box', 'sphere'):
+                self.error('model-shape', ('envelope', 'shape'), 'the envelope is one solid: tube, box or sphere')
+            else:
+                self.envelope = self.read_layer(envelope, ('envelope',), envelope=True)
+                if self.envelope is None:
+                    self.unread.add('envelope')
+        elif 'envelope' in r:
+            self.error('model-shape', ('envelope',), '`envelope` is an object')
+
+        ids: list[str] = []
+        for index, row in enumerate(rows):
+            tokens = ('layers', index)
+            ident = row.get('id')
+            if not isinstance(ident, str) or not schema.SLUG_RE.match(ident) or ident == 'envelope' or ident in ids:
+                self.error('model-layer-id', (*tokens, 'id'), f'layer id {ident!r} must be a slug, unique in '
+                           'the file and not "envelope"')
+            ids.append(ident)
+            if row.get('role') not in schema.MODEL_ROLES:
+                self.error('model-role', (*tokens, 'role'), f'unknown role {row.get("role")!r}')
+            for key in ('name', 'what'):
+                if not _text(row.get(key)):
+                    self.error('model-type', (*tokens, key), f'a layer needs `{key}`')
+            if len(_text(row.get('name'))) > schema.MODEL_NAME_MAX_CHARS:
+                self.error('model-words', (*tokens, 'name'), f'a name is at most {schema.MODEL_NAME_MAX_CHARS} characters')
+            if _words(row.get('what')) > schema.MODEL_WHAT_MAX_WORDS:
+                self.error('model-words', (*tokens, 'what'), f'`what` is at most {schema.MODEL_WHAT_MAX_WORDS} words')
+            if _words(row.get('ghost_reason')) > schema.MODEL_GHOST_REASON_MAX_WORDS:
+                self.error('model-words', (*tokens, 'ghost_reason'),
+                           f'`ghost_reason` is at most {schema.MODEL_GHOST_REASON_MAX_WORDS} words')
+            bounded = isinstance(row.get('dims'), dict) and any(
+                isinstance(d, dict) and 'bound' in d for d in row['dims'].values())
+            if bounded != bool(_text(row.get('ghost_reason'))):
+                self.error('model-ghost-reason', (*tokens, 'ghost_reason'),
+                           'a layer with a bound says why in `ghost_reason`' if bounded
+                           else '`ghost_reason` belongs to a layer with a bound')
+            material = row.get('material')
+            if material is not None and self.cited(material, (*tokens, 'material')) \
+                    and not _text(material.get('value')):
+                self.error('model-type', (*tokens, 'material'), '`material` needs a `value` in words')
+        if _words(configuration.get('text')) > schema.MODEL_CONFIGURATION_MAX_WORDS:
+            self.error('model-words', ('configuration', 'text'),
+                       f'at most {schema.MODEL_CONFIGURATION_MAX_WORDS} words')
+
+        # Solids first, then the ghosts that lean on them, then the units on their hosts.
+        def rank(item):
+            row = item[1]
+            dims = row.get('dims') if isinstance(row.get('dims'), dict) else {}
+            if row.get('shape') == 'surface_units':
+                return 2
+            return 1 if any(isinstance(d, dict) and 'bound' in d for d in dims.values()) else 0
+
+        built: dict[int, dict] = {}
+        for index, row in sorted(enumerate(rows), key=rank):
+            out = self.read_layer(row, ('layers', index))
+            if out is None:
+                if isinstance(row.get('id'), str):
+                    self.unread.add(row['id'])
+                continue
+            built[index] = out
+            # A ghost is never a neighbour, so it is not offered to bounds or units.
+            if not out['ghost'] and isinstance(row.get('id'), str):
+                self.layers[row['id']] = {**out, 'shape': row['shape']}
+
+        floor_quantity = None
+        if 'floor_y' in frame:
+            floor_quantity = self.dim('z_from', frame['floor_y'], ('frame', 'floor_y'))
+        fields = self.read_fields(ids)
+        muon_loss = self.read_muon_loss()
+        layers = [self.built_layer(rows[i], built[i]) for i in sorted(built)]
+        if len(built) == len(rows):
+            self.cross_rules(rows, layers)
+        if self.failed:
+            return None
+        return self.assemble(layers, frame, floor_quantity, fields, muon_loss, configuration, not_drawn)
+
+    def built_layer(self, row: dict, out: dict) -> dict:
+        material = row.get('material')
+        return {
+            'id': row.get('id'), 'name': row.get('name'), 'role': row.get('role'), 'what': row.get('what'),
+            'ghost': out['ghost'], 'ghost_reason': row.get('ghost_reason'), 'drawn_note': out['drawn_note'],
+            'beyond_envelope': row.get('beyond_envelope'), 'geom': out['geom'], 'facts': out['facts'],
+            'material': _fact(material) if isinstance(material, dict) else None,
+        }
+
+    def read_fields(self, ids: list) -> list[dict]:
+        rows = self.record.get('field', [])
+        if not isinstance(rows, list):
+            self.error('model-field', ('field',), '`field` is a list')
+            return []
+        out, seen = [], set()
+        for index, row in enumerate(rows):
+            tokens = ('field', index)
+            if not isinstance(row, dict):
+                self.error('model-field', tokens, 'a field entry is an object')
+                continue
+            extra = set(row) - {'id', 'region', 'kind', 'value', 'integral', 'peak'}
+            if extra:
+                self.error('model-field', tokens, f'unknown field {", ".join(sorted(extra))}')
+            if not _text(row.get('id')) or _text(row.get('id')) in seen:
+                self.error('model-field', (*tokens, 'id'), 'a field needs its own `id`')
+            seen.add(_text(row.get('id')))
+            if row.get('region') not in ids:
+                self.error('model-field', (*tokens, 'region'), f'`region` {row.get("region")!r} is not a layer id')
+            if row.get('kind') not in schema.MODEL_FIELD_KINDS:
+                self.error('model-field', (*tokens, 'kind'), f'`kind` is one of {", ".join(schema.MODEL_FIELD_KINDS)}')
+            given = [k for k in ('value', 'integral') if k in row]
+            if len(given) != 1:
+                self.error('model-field', tokens, 'give the field as `value` (tesla) or as `integral` '
+                           '(tesla metres), exactly one')
+                continue
+            key = given[0]
+            node = row[key]
+            dimension = 'magnetic_field' if key == 'value' else FIELD_INTEGRAL_DIMENSION
+            units = schema.UNITS['magnetic_field'] if key == 'value' else (FIELD_INTEGRAL_UNIT,)
+            if not isinstance(node, dict) or node.get('dimension') != dimension or node.get('unit') not in units:
+                self.error('model-field', (*tokens, key), f'`{key}` is a {dimension} in {", ".join(units)}')
+                continue
+            if key == 'value' and not isinstance(row.get('peak'), bool):
+                self.error('model-field', (*tokens, 'peak'), 'a field in tesla says `peak`: true or false')
+            if key == 'integral' and 'peak' in row:
+                self.error('model-field', (*tokens, 'peak'), 'a bending power has no `peak`')
+            number = self.value(node, (*tokens, key), dimension, units)
+            if number is None:
+                continue
+            if key == 'value':
+                number *= schema.UNIT_SCALE['magnetic_field'][node['unit']]
+            out.append({'id': row.get('id'), 'region': row.get('region'), 'kind': row.get('kind'),
+                        'peak': row.get('peak'), key: _round(number), 'quantity': _fact(node)})
+        return out
+
+    def read_muon_loss(self) -> dict | None:
+        if 'muon_loss' not in self.record:
+            return None
+        node = self.record['muon_loss']
+        number = self.value(node, ('muon_loss',), 'energy', schema.UNITS['energy'])
+        if number is None:
+            return None
+        scale = schema.UNIT_SCALE['energy']
+        return {'gev': _round(number * scale[node['unit']] / scale['GeV']), 'quantity': _fact(node)}
+
+    def cross_rules(self, rows: list, layers: list) -> None:
+        geoms = {layer['id']: layer['geom'] for layer in layers}
+        if self.envelope:
+            low, high = geom_bounds(self.envelope['geom'])
+            for index, layer in enumerate(layers):
+                if _text(rows[index].get('beyond_envelope')):
+                    continue
+                a, b = geom_bounds(layer['geom'], geoms.get(layer['geom'].get('on')))
+                over = [axis for axis, i in _AXIS.items() if max(low[i] - a[i], b[i] - high[i])
+                        > 0.02 * (high[i] - low[i]) + 1e-9]
+                if over:
+                    self.error('model-envelope', ('layers', index), f'reaches more than 2 % past the envelope '
+                               f'in {", ".join(over)}; say why in `beyond_envelope`')
+        tubes = [(i, layer['geom']) for i, layer in enumerate(layers)
+                 if layer['geom']['kind'] == 'tube' and not layer['ghost']]
+        for n, (i, a) in enumerate(tubes):
+            for j, b in tubes[n + 1:]:
+                if _overlaps(a, b):
+                    self.warn('model-overlap', ('layers', j), f'overlaps layer {rows[i]["id"]!r}: check which '
+                              'sizes are inner and outer, radius and diameter')
+        sourced = [layer for layer in layers if not layer['ghost']]
+        level = self.record.get('level')
+        if level == _LAYERED_LEVEL:
+            roles = {layer['role'] for layer in sourced}
+            if len(sourced) < 2:
+                self.error('model-level', ('level',), 'a layered model needs at least two fully sourced layers')
+            elif len(sourced) < 4 or len(roles) < 3:
+                self.warn('model-layered-thin', ('level',), f'{len(sourced)} fully sourced layers in '
+                          f'{len(roles)} roles: the flagship reviewer explains why in the worklog')
+        elif level == _SHELL_LEVEL and not sourced:
+            self.error('model-level', ('level',), 'a shell needs at least one fully sourced layer')
+
+    def assemble(self, layers, frame, floor_quantity, fields, muon_loss, configuration, not_drawn) -> dict:
+        r = self.record
+        geoms = {layer['id']: layer['geom'] for layer in layers}
+        boxes = [geom_bounds(layer['geom'], geoms.get(layer['geom'].get('on'))) for layer in layers]
+        low = [_round(min(b[0][i] for b in boxes)) for i in range(3)]
+        high = [_round(max(b[1][i] for b in boxes)) for i in range(3)]
+        if floor_quantity:
+            floor = floor_quantity[0]
+        elif r['template'] in ('string-array', 'surface-array'):
+            floor = 0.0
+        else:
+            floor = min(box[0][1] for layer, box in zip(layers, boxes) if layer['role'] != 'cavern') \
+                if any(layer['role'] != 'cavern' for layer in layers) else low[1]
+        envelope = None
+        size_note = None
+        if self.envelope:
+            envelope = {'geom': self.envelope['geom'], 'facts': self.envelope['facts']}
+            # A number written in the model may differ from the Atlas record: its note says so.
+            notes = [_text(f['quantity'].get('note')) for f in self.envelope['facts']
+                     if 'from_spec' not in f['quantity']]
+            size_note = ' '.join(dict.fromkeys(n for n in notes if n and DRAWING_LABEL not in n.lower())) or None
+        bundle = {
+            'schema': SCHEMA, 'slug': self.slug, 'detector_id': r['detector_id'],
+            'name': self.detector.get('name') or self.slug, 'template': r['template'], 'level': r['level'],
+            'configuration': configuration,
+            'frame': {'origin': frame['origin'], 'floor_y': _round(floor), 'floor_sourced': bool(floor_quantity)},
+            'bounds': {'min': low, 'max': high}, 'envelope': envelope, 'size_note': size_note,
+            'layers': layers, 'field': fields, 'muon_loss': muon_loss, 'not_drawn': not_drawn, 'version': '',
+        }
+        bundle['size_text'] = size_text(bundle)
+        bundle['fire'] = fire_eligibility(bundle)
+        bundle['text'] = describe(bundle)
+        return bundle
+
+
+def _overlaps(a: dict, b: dict) -> bool:
+    """Two tubes about one axis whose walls share more than 2 % of the thinner one."""
+    if a['axis'] != b['axis'] or any(a['at'][i] != b['at'][i] for i in _CROSS[a['axis']]):
+        return False
+    k = _AXIS[a['axis']]
+
+    def spans(g):
+        low, high = g['z0'] + g['at'][k], g['z1'] + g['at'][k]
+        return [(low, high), (-high, -low)] if g['mirror'] else [(low, high)]
+
+    def shared(p, q):
+        return min(p[1], q[1]) - max(p[0], q[0]) > 0.02 * min(p[1] - p[0], q[1] - q[0])
+
+    return shared((a['r0'], a['r1']), (b['r0'], b['r1'])) and any(shared(p, q) for p in spans(a) for q in spans(b))
+
+
+def _fact(quantity: dict) -> dict:
+    keys = ('display', 'value', 'unit', 'quote', 'locator', 'sources', 'confidence', 'approx', 'from_spec')
+    out = {k: quantity[k] for k in keys if k in quantity}
+    if _text(quantity.get('note')):
+        out['note'] = quantity['note']
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Words
+# ---------------------------------------------------------------------------
+
+def _three(value: float) -> str:
+    """Three significant figures, with thousands separated and no trailing zeros."""
+    if not value:
+        return '0'
+    rounded = round(value, 2 - math.floor(math.log10(abs(value))))
+    text = f'{rounded:,.6f}'.rstrip('0').rstrip('.')
+    return text
+
+
+def _metres(value: float) -> str:
+    if abs(value) >= 1000:
+        return f'{_three(value / 1000)} km'
+    if 0 < abs(value) < 0.01:
+        return f'{_three(value * 1000)} mm'
+    if 0 < abs(value) < 1:
+        return f'{_three(value * 100)} cm'
+    return f'{_three(value)} m'
+
+
+def _extents(geom: dict, host: dict | None = None) -> list[float]:
+    low, high = geom_bounds({**geom, 'mirror': False, 'at': [0, 0, 0]}, host)
+    return [b - a for a, b in zip(low, high)]
+
+
+def _measured(layer: dict) -> dict:
+    """The geom to say sizes from: a vessel sized from inside is said from inside, so that
+    a wall, sourced or only drawn, is never added into a number."""
+    g = layer['geom']
+    if not g.get('closed'):
+        return g
+    inner = any(f['label'].startswith('Inner') for f in layer['facts'])
+    if not inner and NOTE_WALL not in (layer.get('drawn_note') or ''):
+        return g
+    wall = g['r1'] - g['r0']
+    bare = {**g, 'r1': g['r0'] if inner else g['r1'], 'r0': 0.0, 'closed': False}
+    if g['kind'] == 'tube':
+        bare.update(z0=_round(g['z0'] + wall), z1=_round(g['z1'] - wall))
+    return bare
+
+
+def _solid_size(geom: dict) -> str:
+    """"21.6 m long, 14.6 m across" for a solid of the model's overall size."""
+    kind = geom['kind']
+    if kind == 'sphere':
+        return f'{_metres(2 * geom["r1"])} across'
+    if kind == 'tube':
+        length, across = _metres(geom['z1'] - geom['z0']), _metres(2 * geom['r1'])
+        if geom['axis'] == 'y':
+            return f'{across} across, {length} tall'
+        return f'{length} long, {across} across'
+    x, y, z = _extents(geom)
+    return f'{_metres(z)} long, {_metres(x)} wide, {_metres(y)} tall'
+
+
+def size_text(bundle: dict) -> str:
+    """The overall size: the envelope's, or for arrays their sourced numbers, or the parts'."""
+    if bundle.get('envelope'):
+        return _solid_size(bundle['envelope']['geom'])
+    geoms = [_measured(layer) for layer in bundle['layers']]
+    kind = {'string-array': 'strings', 'surface-array': 'ground_units'}.get(bundle['template'])
+    arrays = [g for g in geoms if g['kind'] == kind]
+    if arrays:
+        main = max(arrays, key=lambda g: g['count'])
+        if kind == 'strings':
+            return f'{main["count"]:,} strings, {_metres(-main["y1"])} to {_metres(-main["y0"])} deep'
+        return f'{main["count"]:,} stations, {_metres(main["spacing"])} apart'
+    if len(geoms) == 1 and geoms[0]['kind'] in ('tube', 'sphere'):
+        return _solid_size(geoms[0])
+    by_id = {layer['geom'].get('on'): None for layer in bundle['layers']}
+    by_id.update({layer['id']: g for layer, g in zip(bundle['layers'], geoms)})
+    boxes = [geom_bounds(g, by_id.get(g.get('on'))) for g in geoms]
+    x, y, z = (max(b[1][i] for b in boxes) - min(b[0][i] for b in boxes) for i in range(3))
+    if max(x, y) <= 1.2 * min(x, y):
+        return f'{_metres(z)} long, {_metres(max(x, y))} across'
+    return f'{_metres(z)} long, {_metres(x)} wide, {_metres(y)} tall'
+
+
+def _layer_words(layer: dict, geoms: dict) -> str:
+    g = _measured(layer)
+    kind = g['kind']
+    # A mirrored part that starts at the middle is one long part, not a pair.
+    twice = ', at both ends' if g['mirror'] and abs(g.get('z0', 1)) > 1e-9 else ''
+    if kind in ('tube', 'cone'):
+        if kind == 'cone':
+            return f'{_metres(2 * max(g["r_from"], g["r_to"]))} across and {_metres(g["z1"] - g["z0"])} long{twice}'
+        sector = f', from {_three(g["phi_from"])} to {_three(g["phi_to"])} degrees around' if 'phi_from' in g else ''
+        length = _metres(g['z1'] - g['z0'])
+        if g['axis'] == 'z' and g['r0'] > 0 and not g.get('closed'):
+            inner, outer = _metres(g['r0']), _metres(g['r1'])
+            reach = outer if inner == outer else f'{inner} to {outer}'
+            return f'{reach} from the beam line{sector}{twice}'
+        tall = 'tall' if g['axis'] == 'y' else 'long'
+        if layer['geom'].get('closed'):
+            tall += ' inside' if g is not layer['geom'] else ''
+        return f'{_metres(2 * g["r1"])} across and {length} {tall}{sector}{twice}'
+    if kind == 'sphere':
+        inside = ' inside' if g is not layer['geom'] else ''
+        return f'a sphere {_metres(2 * g["r1"])} across{inside}'
+    if kind == 'toroid':
+        return f'{g["count"]} coils, {_metres(2 * g["r1"])} across and {_metres(g["z1"] - g["z0"])} long'
+    if kind == 'strings':
+        return f'{g["count"]:,} strings from {_metres(-g["y1"])} to {_metres(-g["y0"])} below the surface'
+    if kind == 'ground_units':
+        return f'{g["count"]:,} stations on the ground, {_metres(g["spacing"])} apart'
+    if kind == 'surface_units':
+        return f'{g["count"]:,} of them on the {geoms[g["on"]]["name"]}'
+    x, y, z = _extents(g)
+    size = f'{_metres(x)} wide, {_metres(y)} tall and {_metres(z)} long'
+    if kind == 'planes':
+        count = next((f['quantity']['value'] for f in layer['facts'] if f['label'] == 'Number'), g['count'])
+        return f'{int(count):,} planes, {size} in all{twice}'
+    return f'{size}{twice}'
+
+
+_ORDINALS = {2: 'half', 3: 'one third', 4: 'one quarter', 5: 'one fifth', 6: 'one sixth', 7: 'one seventh',
+             8: 'one eighth', 9: 'one ninth', 10: 'one tenth'}
+
+
+def describe(bundle: dict) -> str:
+    """The text description (section 3.8): one sentence a layer, without any 3-D code."""
+    layers = bundle['layers']
+    geoms = {layer['id']: layer for layer in layers}
+    template = bundle['template']
+    if template in ('forward-spectrometer', 'long-spectrometer'):
+        order = 'Along the beam'
+    elif template in ('string-array', 'surface-array'):
+        order = 'The parts'
+    else:
+        order = 'From the inside out'
+    parts = f'{len(layers)} part{"" if len(layers) == 1 else "s"}'
+    sentences = [f'{bundle["name"]} is drawn as {parts}: {bundle["size_text"]}.', f'{order}:']
+    for layer in layers:
+        role = ROLE_LABELS[layer['role']].lower()
+        if layer['ghost']:
+            sentences.append(f'{layer["name"]} ({role}) is drawn faintly because its size is not sourced.')
+        else:
+            sentences.append(f'{layer["name"]} ({role}): {_layer_words(layer, geoms)}.')
+    if template not in ('string-array', 'surface-array'):
+        ratio = (bundle['bounds']['max'][1] - bundle['frame']['floor_y']) / 1.8
+        if ratio < 1.5:
+            sentences.append('A 1.8 m person is about as tall as the whole model, or taller.')
+        else:
+            share = _ORDINALS.get(round(ratio), f'1/{round(ratio):,}')
+            sentences.append(f'A 1.8 m person would reach about {share} of the way up.')
+    return ' '.join(sentences)
+
+
+def fire_eligibility(bundle: dict) -> dict:
+    """{ok, reason}: whether "Fire a particle" can use the model (section 4.1)."""
+    def no(reason):
+        return {'ok': False, 'reason': reason}
+
+    if bundle['template'] != 'collider-barrel' or bundle['level'] != _LAYERED_LEVEL:
+        return no('Not a layered collider barrel.')
+    if not any(f['kind'] == 'solenoid' and f.get('value') and f.get('peak') is False for f in bundle['field']):
+        return no('No sourced solenoid field.')
+    for role in ('tracker', 'em_calorimeter', 'hadron_calorimeter', 'muon_system'):
+        # The muon chambers may be a ghost in length, as long as both radii are sourced
+        # (the particle is followed across them, not along them).
+        def sourced(layer):
+            radii = [f for f in layer['facts'] if 'radius' in f['label'] or 'diameter' in f['label']
+                     or f['label'] == 'Thickness']
+            return not layer['ghost'] or (role == 'muon_system' and len(radii) == 2)
+
+        if not any(l['role'] == role and sourced(l) and l['geom']['kind'] == 'tube'
+                   and l['geom']['axis'] == 'z'
+                   and (l['geom']['z0'] <= 0 <= l['geom']['z1'] or (l['geom']['mirror'] and l['geom']['z0'] == 0))
+                   for l in bundle['layers']):
+            return no(f'No sourced barrel tube for the {ROLE_LABELS[role].lower()}.')
+    if not bundle.get('muon_loss'):
+        return no('No sourced energy loss of a muon in the calorimeters.')
+    return {'ok': True, 'reason': None}
+
+
+# ---------------------------------------------------------------------------
+# The shaft ride's waypoints
+# ---------------------------------------------------------------------------
+
+def _waypoints(record: dict) -> _Reader:
+    """The findings about `shaft-ride.json`, in a reader that reads no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    rows = record.get('points')
+    if record.get('schema') != SCHEMA or record.get('slug') != WAYPOINTS_SLUG \
+            or not isinstance(rows, list) or not rows or not all(isinstance(p, dict) for p in rows):
+        reader.error('model-type', (), 'the waypoint file needs `schema`, `slug` "shaft-ride" and `points`')
+        return reader
+    for tokens, text in _strings(record):
+        if 'EXAMPLE' in text:
+            reader.error('model-example', tokens, 'the word EXAMPLE marks a placeholder')
+    depth, flux = -math.inf, math.inf
+    for index, point in enumerate(rows):
+        tokens = ('points', index)
+        if not _text(point.get('id')) or not _text(point.get('label')):
+            reader.error('model-type', tokens, 'a point needs `id` and `label`')
+        d = reader.value(point.get('depth_mwe'), (*tokens, 'depth_mwe'), 'depth_mwe',
+                         schema.UNITS['depth_mwe'], zero=True)
+        f = reader.value(point.get('flux'), (*tokens, 'flux'), 'muon_flux', schema.UNITS['muon_flux'],
+                         position=True)
+        if d is None or f is None:
+            continue
+        f *= schema.UNIT_SCALE['muon_flux'][point['flux']['unit']]
+        if d <= depth or f <= 0 or f >= flux:
+            reader.error('model-waypoints', tokens, 'points go down: each is deeper than the one before, '
+                         'with a smaller, positive flux')
+        depth, flux = d, f
+    return reader
+
+
+# ---------------------------------------------------------------------------
+# What validate.py, build.py and pages.py call
+# ---------------------------------------------------------------------------
+
+def _is_waypoints(record: dict) -> bool:
+    return record.get('type') == 'flux_waypoints'
+
+
+def _read(atlas, slug: str) -> _Reader:
+    record = atlas.models[slug]
+    if _is_waypoints(record):
+        return _waypoints(record)
+    return _Reader(record, atlas.get(f'detector:{slug}'), slug)
+
+
+def resolve(record: dict, detector: dict | None) -> dict:
+    """The built model, in metres.  Raises `ModelError` on the first error."""
+    slug = str(record.get('slug'))
+    reader = _Reader(record, detector, slug)
+    for rule, tokens, message, level in reader.problems:
+        if level == 'error':
+            raise ModelError(rule, f'{slug}#/{"/".join(str(t) for t in tokens)}', message)
+    return reader.bundle
+
+
 def check(ctx):
     """The validator's findings about `ctx.atlas.models`.
 
     `ctx` is the validator's context: `ctx.atlas`, `ctx.build_date`, `ctx.source(id)`,
     `ctx.finding(rule, path, tokens, message, level=, entity_id=)` and
     `ctx.provenance(path, tokens, node)`, the rules every sourced value obeys."""
-    return ()
+    for slug in sorted(ctx.atlas.models):
+        path = f'models/{slug}.json'
+        reader = _read(ctx.atlas, slug)
+        for rule, tokens, message, level in reader.problems:
+            yield ctx.finding(rule, path, tokens, message, level=level)
+        for tokens, node in reader.sourced:
+            yield from ctx.provenance(path, tokens, node)
 
 
 def build_bundles(atlas) -> dict[str, dict]:
     """Bundle path (`models/<slug>.json`, `models/index.json`) -> bundle.  Each bundle
     carries `'version': ''`, which the build fills in."""
-    return {}
+    files: dict[str, dict] = {}
+    index: dict[str, dict] = {}
+    for slug in sorted(atlas.models):
+        record = atlas.models[slug]
+        if _is_waypoints(record):
+            reader = _waypoints(record)
+            if reader.failed:
+                rule, tokens, message, _ = reader.problems[0]
+                raise ModelError(rule, f'{slug}#/{"/".join(map(str, tokens))}', message)
+            files[f'models/{slug}.json'] = {**record, 'version': ''}
+            continue
+        built = resolve(record, atlas.get(f'detector:{slug}'))
+        files[f'models/{slug}.json'] = built
+        index[slug] = {
+            'name': built['name'], 'template': built['template'], 'level': built['level'],
+            'size_text': built['size_text'], 'bounds': built['bounds'], 'layer_count': len(built['layers']),
+            'sourced_count': sum(not layer['ghost'] for layer in built['layers']), 'fire': built['fire'],
+        }
+    if index:
+        files['models/index.json'] = {'schema': SCHEMA, 'version': '', 'models': index}
+    return files
 
 
 def pages(bundles: dict[str, dict]) -> dict[str, tuple[str, str]]:
     """Page path (`view/model/<slug>`) -> (title, description), from `build_bundles`."""
-    return {}
+    models = (bundles.get('models/index.json') or {}).get('models') or {}
+    return {f'view/model/{slug}': (f'{row["name"]}, inside and out',
+                                   f'{row["size_text"]}. Turn it, cut it open and see what each part does.')
+            for slug, row in sorted(models.items())}

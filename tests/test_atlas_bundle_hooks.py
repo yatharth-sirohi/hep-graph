@@ -195,6 +195,7 @@ def test_a_model_that_cannot_be_resolved_fails_the_build(data, monkeypatch, tmp_
 @pytest.mark.parametrize("path, limit", [("plots/demo-plot.json", schema.PLOT_BUNDLE_MAX_BYTES),
                                          ("plots/index.json", schema.PLOT_INDEX_MAX_BYTES)])
 def test_a_plot_bundle_over_its_size_limit_fails_the_build(data, monkeypatch, tmp_path, path, limit):
+    monkeypatch.setattr(models, "build_bundles", lambda atlas: {})  # the fake model has no layers
     monkeypatch.setattr(plots, "build_bundles",
                         lambda ctx, *, drafts=False: {path: {"pad": "x" * limit, "version": ""}})
     result = build.build(data, tmp_path / "out", build_date=DAY)

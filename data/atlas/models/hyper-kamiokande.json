@@ -1,0 +1,38 @@
+{
+  "configuration": {
+    "sources": [
+      "src:hk-detector-page"
+    ],
+    "text": "The tank as designed. Hyper-Kamiokande is under construction."
+  },
+  "detector_id": "detector:hyper-kamiokande",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the tank"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_in": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        }
+      },
+      "form": "cylinder",
+      "id": "tank",
+      "name": "Water tank",
+      "role": "target_volume",
+      "shape": "vessel",
+      "what": "Very pure water. Particles from neutrino collisions give off light in it."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [],
+  "schema": "hep-atlas/0.2",
+  "slug": "hyper-kamiokande",
+  "template": "water-tank",
+  "type": "detector_model"
+}

@@ -374,6 +374,17 @@ console.log(JSON.stringify({ boxSide: one(box, 'side'), boxEnd: one(box, 'end'),
     assert len(got["dipoleSide"]) == 1
 
 
+def test_a_dipole_gap_opens_across_its_gap_axis() -> None:
+    got = _node(r"""
+console.log(JSON.stringify(['x', 'y'].map((gap_axis) => S.solidsOf({ kind: 'dipole', x0: -5, x1: 5, y0: -4, y1: 4,
+  z0: -2, z1: 2, gap: 6, gap_axis }).meshes.slice(1).map((m) => S.boundsOf([m])))));
+""")
+    for coils, d in zip(got, (0, 1)):  # the two coils lie on the two faces of the gap
+        assert sorted(c["min"][d] for c in coils)[0] == pytest.approx(-3)
+        assert sorted(c["max"][d] for c in coils)[1] == pytest.approx(3)
+        assert all(c["max"][1 - d] - c["min"][1 - d] > 2 for c in coils)
+
+
 # ------------------------------------------------------------------ palette
 
 SPEC_ROLES = ["beam_pipe", "tracker", "particle_id", "em_calorimeter", "hadron_calorimeter", "magnet", "muon_system",
