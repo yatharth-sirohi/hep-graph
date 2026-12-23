@@ -1,0 +1,84 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cygno-04-technical-design-report-2023"
+    ],
+    "text": "CYGNO-04, the demonstrator designed in the 2023 technical design report: one of its two back-to-back drift volumes."
+  },
+  "detector_id": "detector:cygno",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the drift volume"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "500 mm",
+          "locator": "CYGNO-04 technical design report, executive summary",
+          "note": "Readout area.",
+          "quote": "CYGNO-04 will keep the back-to-back double TPC layout with 500 mm drift length each, but with an 800 x 500 mm2 readout area",
+          "sources": [
+            "src:cygno-04-technical-design-report-2023"
+          ],
+          "unit": "mm",
+          "value": 500,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "500 mm",
+          "locator": "CYGNO-04 technical design report, executive summary",
+          "note": "Drift length.",
+          "quote": "CYGNO-04 will keep the back-to-back double TPC layout with 500 mm drift length each, but with an 800 x 500 mm2 readout area",
+          "sources": [
+            "src:cygno-04-technical-design-report-2023"
+          ],
+          "unit": "mm",
+          "value": 500,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "800 mm",
+          "locator": "CYGNO-04 technical design report, executive summary",
+          "note": "Readout area.",
+          "quote": "CYGNO-04 will keep the back-to-back double TPC layout with 500 mm drift length each, but with an 800 x 500 mm2 readout area",
+          "sources": [
+            "src:cygno-04-technical-design-report-2023"
+          ],
+          "unit": "mm",
+          "value": 800,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "drift-volume",
+      "name": "One of two gas drift volumes",
+      "role": "target_volume",
+      "shape": "box",
+      "what": "Gas in which a passing particle frees electrons. They drift to thin amplifying foils, which glow, and cameras photograph the track."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The second drift volume",
+      "reason": "It sits back to back with this one, across a shared cathode."
+    },
+    {
+      "name": "Acrylic vessel, shielding and cameras",
+      "reason": "This outline shows one gas volume only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "cygno",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

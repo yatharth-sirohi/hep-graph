@@ -1083,3 +1083,10 @@ def test_a_surface_array_of_tanks_says_tanks(atlas):
     assert bundle["size_text"] == "162 tanks in 81 stations, 750 m apart"
     got = node("console.log(JSON.stringify(F.flatSvg(input, {}).svg));", bundle)
     assert "Tanks are marked larger than they are." in got and "Stations are marked" not in got
+
+
+def test_a_stack_with_a_spacing_is_said_as_long_as_all_its_spacings(atlas):
+    """Eight blocks 2.136 m apart are 17.1 m, not the 15.6 m the thin slabs drawn for them span."""
+    nova = models.resolve(atlas.models["nova-near-detector"], atlas.get("detector:nova-near-detector"))
+    assert nova["size_text"] == "17.1 m long, 4.2 m across"
+    assert "17.1 m long" in nova["text"] and "15.6" not in nova["text"]

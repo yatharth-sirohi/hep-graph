@@ -116,6 +116,36 @@
       "value": 705,
       "verified_at": "2026-09-16"
     },
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "8 m",
+      "locator": "arXiv:0805.3170, section 2.1",
+      "note": "Edge to edge size of the octagonal steel planes.",
+      "quote": "The far detector consists of 486 octagonal steel planes, with edge to edge dimension of 8 m, interleaved with planes of plastic scintillator strips.",
+      "sources": [
+        "src:minos-detector-paper-2008"
+      ],
+      "unit": "m",
+      "value": 8,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "30 m",
+      "locator": "arXiv:0705.3815, caption of figure 1",
+      "note": "Both supermodules and the gap between them.",
+      "quote": "The octagonal steel and scintillator planes of the MINOS far detector are 8 m across. The detector is 30 m long.",
+      "sources": [
+        "src:minos-prd-2007-muon-charge-ratio"
+      ],
+      "unit": "m",
+      "value": 30,
+      "verified_at": "2026-12-22"
+    },
     "magnetic_field": {
       "approx": false,
       "confidence": "verified",
@@ -160,6 +190,21 @@
       "unit": "kt",
       "value": 5.4,
       "verified_at": "2026-09-16"
+    },
+    "width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "8 m",
+      "locator": "arXiv:0805.3170, section 2.1",
+      "note": "Edge to edge size of the octagonal steel planes.",
+      "quote": "The far detector consists of 486 octagonal steel planes, with edge to edge dimension of 8 m, interleaved with planes of plastic scintillator strips.",
+      "sources": [
+        "src:minos-detector-paper-2008"
+      ],
+      "unit": "m",
+      "value": 8,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",
