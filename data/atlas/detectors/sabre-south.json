@@ -82,6 +82,21 @@
     "src:sabre-south-muon-flux-supl-2026"
   ],
   "specs": {
+    "central_detector_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "2600 mm",
+      "locator": "arXiv:2411.13889, vessel design section",
+      "note": "Outer diameter of the liquid-scintillator veto vessel at the middle of its barrel.",
+      "quote": "an outer diameter of 2600 mm (at the middle of the barrel) and a total height of 3322 mm (inclusive of the top flange) were chosen.",
+      "sources": [
+        "src:sabre-south-tdr-executive-summary-2025"
+      ],
+      "unit": "mm",
+      "value": 2600,
+      "verified_at": "2026-12-22"
+    },
     "instrumented_volume": {
       "approx": false,
       "confidence": "verified",
@@ -111,6 +126,21 @@
       "unit": "",
       "value": 7,
       "verified_at": "2026-10-26"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "3322 mm",
+      "locator": "arXiv:2411.13889, vessel design section",
+      "note": "Total height of the veto vessel with its top flange; Table 4 gives 3 m (height).",
+      "quote": "an outer diameter of 2600 mm (at the middle of the barrel) and a total height of 3322 mm (inclusive of the top flange) were chosen.",
+      "sources": [
+        "src:sabre-south-tdr-executive-summary-2025"
+      ],
+      "unit": "mm",
+      "value": 3322,
+      "verified_at": "2026-12-22"
     },
     "target_mass": {
       "approx": false,

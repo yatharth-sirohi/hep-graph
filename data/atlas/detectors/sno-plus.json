@@ -117,6 +117,21 @@
     "src:sno-plus-neutrino-2026-talk"
   ],
   "specs": {
+    "central_detector_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "12 m",
+      "locator": "arXiv:2104.11687, section on the SNO+ detector",
+      "note": "The spherical acrylic vessel that holds the target liquid.",
+      "quote": "volume of the SNO+ detector consists of a 12-m diameter spherical acrylic vessel (AV).",
+      "sources": [
+        "src:dw-sno-plus-detector-jinst-2021"
+      ],
+      "unit": "m",
+      "value": 12,
+      "verified_at": "2026-12-22"
+    },
     "target_mass": {
       "approx": false,
       "confidence": "verified",

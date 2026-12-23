@@ -119,9 +119,40 @@
   "sources": [
     "src:daya-bay-detector-paper-2013",
     "src:daya-bay-discovery-2012",
-    "src:reactor-solar-verify-daya-bay-final-prl-2023"
+    "src:reactor-solar-verify-daya-bay-final-prl-2023",
+    "src:geo-reactors-daya-bay-nim-2016"
   ],
   "specs": {
+    "central_detector_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "5000 mm",
+      "locator": "arXiv:1508.03943, section 4.1 (Stainless Steel Vessel)",
+      "note": "Stainless-steel vessel of one antineutrino detector module; the paper does not say inside or outside. Drawn as the outer size; the paper gives an inner volume of about 95 m3, smaller than a 5 m inside would hold.",
+      "quote": "The stainless steel vessels (SSV) are 5000 mm high, 5000 mm diameter cylinders with 12 mm thick low radioactivity stainless steel walls.",
+      "sources": [
+        "src:geo-reactors-daya-bay-nim-2016"
+      ],
+      "unit": "mm",
+      "value": 5000,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "5000 mm",
+      "locator": "arXiv:1508.03943, section 4.1 (Stainless Steel Vessel)",
+      "note": "Stainless-steel vessel of one antineutrino detector module; the paper does not say inside or outside. Drawn as the outer size; the paper gives an inner volume of about 95 m3, smaller than a 5 m inside would hold.",
+      "quote": "The stainless steel vessels (SSV) are 5000 mm high, 5000 mm diameter cylinders with 12 mm thick low radioactivity stainless steel walls.",
+      "sources": [
+        "src:geo-reactors-daya-bay-nim-2016"
+      ],
+      "unit": "mm",
+      "value": 5000,
+      "verified_at": "2026-12-22"
+    },
     "target_mass": {
       "approx": false,
       "confidence": "verified",

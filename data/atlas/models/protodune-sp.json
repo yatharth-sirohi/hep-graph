@@ -1,0 +1,48 @@
+{
+  "configuration": {
+    "sources": [
+      "src:rf04-protodune-sp-performance-arxiv"
+    ],
+    "text": "The single-phase prototype as tested in a beam at CERN, from the 2020 performance paper."
+  },
+  "detector_id": "detector:protodune-sp",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the cryostat"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "cryostat_height"
+        },
+        "length": {
+          "from_spec": "cryostat_length"
+        },
+        "width": {
+          "from_spec": "cryostat_width"
+        }
+      },
+      "id": "cryostat",
+      "name": "Cryostat (inside)",
+      "role": "cryostat",
+      "shape": "box",
+      "what": "The insulated tank that keeps the liquid argon cold around the time projection chamber."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Time projection chamber",
+      "reason": "This outline shows the inside of the cryostat only."
+    },
+    {
+      "name": "Cryostat insulation and steel frame",
+      "reason": "This outline shows the inside of the cryostat only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "protodune-sp",
+  "template": "lar-box",
+  "type": "detector_model"
+}
