@@ -530,11 +530,14 @@ export function describe(model) {
     const years = items.map((i) => i.year).filter(Boolean);
     parts.push(`From ${Math.min(...years)} to ${Math.max(...years)}.`);
     // A later result of one channel is not an experiment's value: where a series has both,
-    // its latest is taken from the results that name no channel.
+    // its latest is taken from the results that name no channel.  Of one paper's several results
+    // (`theta13`, then `theta13-h` for one sample alone) a variant does not replace the base.
     const latest = new Map();
     for (const entry of items) {
       const held = latest.get(entry.series.id);
-      if (!entry.superseded && !(held && !held.point.channel && entry.point.channel)) latest.set(entry.series.id, entry);
+      const lesser = held && ((!held.point.channel && entry.point.channel)
+        || (held.point.from === entry.point.from && String(entry.point.key).startsWith(`${held.point.key}-`)));
+      if (!entry.superseded && !lesser) latest.set(entry.series.id, entry);
     }
     parts.push(`Latest of each series: ${[...latest.values()].map((e) => `${e.series.label}, ${e.valueText}`).join('; ')}.`);
   }

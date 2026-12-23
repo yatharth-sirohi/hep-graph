@@ -354,6 +354,29 @@ const results = [];
     await context.close();
   });
 
+  await check("a mark on a model's line says no value was printed, in the table and the detail", async () => {
+    const { context, page } = await open(null);
+    let seen = 0;
+    for (const { plot, panel } of FILLED) {
+      const modelled = panel.points.filter((p) => p.conversion?.y?.rule === "model-line");
+      if (!modelled.length) continue;
+      await page.goto(base + address(plot, panel));
+      await drawn(page);
+      for (const point of modelled) {
+        const row = await page.locator(`.pp-table tr[data-id="${point.id}"]`).textContent();
+        assert.match(row, /prints no coupling value/, point.id);
+        await page.locator(`.pp-chart [data-id="${point.id}"].ch-bound`).focus();
+        await page.keyboard.press("Enter");
+        await page.locator(`.pp-detail[data-id="${point.id}"]`).waitFor();
+        assert.match(await page.locator(".pp-detail .pp-modelled").textContent(), /prints no coupling value/, point.id);
+        await page.keyboard.press("Escape");
+        seen += 1;
+      }
+    }
+    assert.ok(seen, "no point on a model line to check");
+    await context.close();
+  });
+
   await check("not by colour alone: each series has its own shape, each curve its own dash or a name", async () => {
     const { context, page } = await open(null);
     for (const { plot, panel } of FILLED) {

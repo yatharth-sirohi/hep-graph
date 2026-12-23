@@ -423,6 +423,9 @@ def test_the_summary_does_not_offer_one_channel_as_the_latest_value():
         return point(slug, "value", year, value=number, as_written=str(number), uncertainties=[], **more)
     both = words(history=[value("combined", 2020.5, 125.38), value("diphoton", 2026.5, 125.09, channel="diphoton")])
     assert "Latest of each series: One, 125.38 eV." in both["history"]["description"]
+    one = value("paper", 2024.5, 0.0833)
+    alone = {**one, "id": "paper#k-h", "key": "k-h", "value": 0.0759, "as_written": "0.0759"}
+    assert "Latest of each series: One, 0.0833 eV." in words(history=[one, alone])["history"]["description"]
     only = words(history=[value("old", 2020.5, 125.1, channel="a"), value("new", 2026.5, 125.2, channel="b")])
     assert "Latest of each series: One, 125.2 eV." in only["history"]["description"]
 
