@@ -208,7 +208,7 @@ const noWebGL = () => {
         const size = sub(drawn.box.max, drawn.box.min);
         const mirrored = row.repeat?.mirror;
         const same = (got, want, what) => {
-          assert.ok(Math.abs(got - want) <= want * 0.01 + 0.005, `${slug}/${row.id} ${what}: drawn ${got}, authored ${want}`);
+          assert.ok(Math.abs(got - want) <= want * 0.01 + 0.001, `${slug}/${row.id} ${what}: drawn ${got}, authored ${want}`);
           checked += 1;
         };
         const k = { x: 0, y: 1, z: 2 }[row.axis || 'z'];
