@@ -66,7 +66,8 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:aleph-cern-experiment-page",
-    "src:aleph-cern-courier-article"
+    "src:aleph-cern-courier-article",
+    "src:aleph-gmsb-thesis-2002"
   ],
   "specs": {
     "calorimeters": {
@@ -79,6 +80,36 @@
       ],
       "value": "Electromagnetic calorimeter to identify electrons and photons; hadron calorimeter to detect hadrons",
       "verified_at": "2026-09-17"
+    },
+    "diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "12 m",
+      "locator": "arXiv:hep-ex/0212024, section 2.2",
+      "note": "Whole detector.",
+      "quote": "Its shape was cylindrical, built around the interaction point, with 12 m in diameter and 12 m in length",
+      "sources": [
+        "src:aleph-gmsb-thesis-2002"
+      ],
+      "unit": "m",
+      "value": 12,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "12 m",
+      "locator": "arXiv:hep-ex/0212024, section 2.2",
+      "note": "Whole detector.",
+      "quote": "Its shape was cylindrical, built around the interaction point, with 12 m in diameter and 12 m in length",
+      "sources": [
+        "src:aleph-gmsb-thesis-2002"
+      ],
+      "unit": "m",
+      "value": 12,
+      "verified_at": "2026-12-22"
     },
     "solenoid_field": {
       "approx": false,

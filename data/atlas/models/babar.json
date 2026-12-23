@@ -1,0 +1,98 @@
+{
+  "configuration": {
+    "sources": [
+      "src:colliders-historical-babar-detector-nim-2002"
+    ],
+    "text": "BaBar's drift chamber only. The calorimeter, magnet and flux return around it are not shown."
+  },
+  "detector_id": "detector:babar",
+  "field": [],
+  "frame": {
+    "origin": "The interaction point"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "236 mm",
+          "locator": "arXiv:hep-ex/0105044, Figure 28",
+          "note": "label on the drawing",
+          "sources": [
+            "src:colliders-historical-babar-detector-nim-2002"
+          ],
+          "unit": "mm",
+          "value": 236,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "809 mm",
+          "locator": "arXiv:hep-ex/0105044, Figure 28",
+          "note": "label on the drawing",
+          "sources": [
+            "src:colliders-historical-babar-detector-nim-2002"
+          ],
+          "unit": "mm",
+          "value": 809,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "-1015 mm",
+          "locator": "arXiv:hep-ex/0105044, section 6.2.1",
+          "note": "Backward end, measured from the interaction point, so negative here.",
+          "quote": "In the backward direction, the length of 1015 mm means that particles with polar angles down to 152.6◦",
+          "sources": [
+            "src:colliders-historical-babar-detector-nim-2002"
+          ],
+          "unit": "mm",
+          "value": -1015,
+          "verified_at": "2026-12-22"
+        },
+        "z_to": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1749 mm",
+          "locator": "arXiv:hep-ex/0105044, section 6.2.1",
+          "note": "Forward end, measured from the interaction point.",
+          "quote": "The forward length of 1749 mm is chosen so that particles emitted at polar angles of 17.2◦",
+          "sources": [
+            "src:colliders-historical-babar-detector-nim-2002"
+          ],
+          "unit": "mm",
+          "value": 1749,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "drift-chamber",
+      "name": "Drift chamber",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "A gas volume strung with wires, which records the paths of charged particles."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Ring-imaging Cherenkov, calorimeter, solenoid and flux return",
+      "reason": "This outline shows the drift chamber, whose size the paper prints in full."
+    },
+    {
+      "name": "Readout electronics behind the chamber",
+      "reason": "They are not part of the gas volume."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "babar",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

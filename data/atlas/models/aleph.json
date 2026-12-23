@@ -1,0 +1,42 @@
+{
+  "configuration": {
+    "sources": [
+      "src:aleph-gmsb-thesis-2002"
+    ],
+    "text": "ALEPH as it ran at LEP, using the overall size printed in an ALEPH doctoral thesis."
+  },
+  "detector_id": "detector:aleph",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the whole detector"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "from_spec": "diameter"
+        },
+        "length": {
+          "from_spec": "length"
+        }
+      },
+      "id": "detector",
+      "name": "Whole detector",
+      "role": "support",
+      "shape": "tube",
+      "what": "Concentric layers of tracking, calorimeters and muon chambers around the LEP collision point."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The parts inside",
+      "reason": "This outline shows only the outer size of the whole detector."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "aleph",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}
