@@ -142,20 +142,35 @@
       "value": 8,
       "verified_at": "2026-10-26"
     },
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "7 m",
+      "locator": "arXiv:2507.02429, section on the COSINUS setup at LNGS",
+      "note": "Water tank around the cryostat; also the muon veto.",
+      "quote": "COSINUS water tank (7 m height and diameter) surrounding the detectors",
+      "sources": [
+        "src:cosinus-facility-dama-challenge-2025"
+      ],
+      "unit": "m",
+      "value": 7,
+      "verified_at": "2026-12-22"
+    },
     "tank_height": {
       "approx": false,
       "confidence": "verified",
       "dimension": "length",
       "display": "7 m",
-      "locator": "Infrastructure page",
-      "note": "",
-      "quote": "A 7m tall, 7m wide instrumented water tank, designed to moderate the extenal neutron flux.",
+      "locator": "arXiv:2507.02429, section on the COSINUS setup at LNGS",
+      "note": "Water tank around the cryostat; also the muon veto. The collaboration's infrastructure page also says 7 m tall and 7 m wide.",
+      "quote": "COSINUS water tank (7 m height and diameter) surrounding the detectors",
       "sources": [
-        "src:cosinus-official-infrastructure"
+        "src:cosinus-facility-dama-challenge-2025"
       ],
       "unit": "m",
       "value": 7,
-      "verified_at": "2026-10-26"
+      "verified_at": "2026-12-22"
     },
     "temperature": {
       "approx": false,

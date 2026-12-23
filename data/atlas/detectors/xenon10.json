@@ -144,6 +144,36 @@
       ],
       "value": "liquid xenon",
       "verified_at": "2026-10-26"
+    },
+    "tpc_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "20 cm",
+      "locator": "arXiv:1001.2834, Sec. II.B",
+      "note": "Inner diameter of the PTFE cylinder around the active liquid xenon.",
+      "quote": "cylinder with an inner diameter of 20 cm and a height of 15 cm",
+      "sources": [
+        "src:xenon10-design-performance-2011"
+      ],
+      "unit": "cm",
+      "value": 20,
+      "verified_at": "2026-12-22"
+    },
+    "tpc_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "15 cm",
+      "locator": "arXiv:1001.2834, Sec. II.B",
+      "note": "Height of the PTFE cylinder around the active liquid xenon.",
+      "quote": "cylinder with an inner diameter of 20 cm and a height of 15 cm",
+      "sources": [
+        "src:xenon10-design-performance-2011"
+      ],
+      "unit": "cm",
+      "value": 15,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",

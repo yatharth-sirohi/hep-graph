@@ -1,0 +1,47 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cosinus-facility-dama-challenge-2025"
+    ],
+    "text": "The COSINUS-1π facility built at Gran Sasso from 2021 to 2024: the water tank around the cryostat."
+  },
+  "detector_id": "detector:cosinus",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the water tank"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_in": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        }
+      },
+      "form": "cylinder",
+      "id": "tank",
+      "name": "Water tank (muon veto)",
+      "role": "veto",
+      "shape": "vessel",
+      "what": "Ultra-pure water that shields the cryostat; light sensors in it flag passing cosmic muons."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Cryostat and sodium iodide detector modules",
+      "reason": "This outline shows the water tank only."
+    },
+    {
+      "name": "Water-tank light sensors and clean room",
+      "reason": "This outline shows the water tank only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "cosinus",
+  "template": "water-tank",
+  "type": "detector_model"
+}

@@ -179,6 +179,36 @@
       "value": 642,
       "verified_at": "2026-10-26"
     },
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "10 m",
+      "locator": "arXiv:1301.2815, Sec. 2",
+      "note": "Water tank of the outer detector.",
+      "quote": "A cylindrical water tank 10.5 m in height and 10 m in diameter is used for the radiation shield",
+      "sources": [
+        "src:xmass-detector-paper-2013"
+      ],
+      "unit": "m",
+      "value": 10,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "10.5 m",
+      "locator": "arXiv:1301.2815, Sec. 2",
+      "note": "Water tank of the outer detector.",
+      "quote": "A cylindrical water tank 10.5 m in height and 10 m in diameter is used for the radiation shield",
+      "sources": [
+        "src:xmass-detector-paper-2013"
+      ],
+      "unit": "m",
+      "value": 10.5,
+      "verified_at": "2026-12-22"
+    },
     "target_medium": {
       "confidence": "verified",
       "locator": "arXiv:1511.04807, abstract",
