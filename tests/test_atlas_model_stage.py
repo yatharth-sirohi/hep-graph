@@ -8,6 +8,7 @@ The stage itself is tested in the browser: tests/browser_atlas_stage.cjs.
 from __future__ import annotations
 
 import json
+import math
 import shutil
 import subprocess
 from pathlib import Path
@@ -91,3 +92,18 @@ def test_solid_containers_without_a_wall_are_seen_through():
                 ".map(([k, b]) => [k, S.seeThroughIds(b)]))));", bundles)
     assert got == {"nested": ["cryostat", "hall"], "walled": [], "vessel": [], "bored": [],
                    "discs": [], "sensors": ["water"]}
+
+
+def test_bus_and_building_step_aside_while_walking():
+    out = _node("console.log(JSON.stringify(['person', 'bus', 'building'].map((id) =>"
+                " [S.figureShown(id, true, false), S.figureShown(id, true, true), S.figureShown(id, false, false)])));")
+    assert out == [[True, True, True], [True, False, False], [True, False, False]]
+
+
+def test_the_walk_starts_turned_along_the_beam_and_ends_looking_back():
+    out = _node("const y = -Math.PI / 2; console.log(JSON.stringify([S.walkYaw(y, 'along', 0),"
+                " S.walkYaw(y, 'along', 1), S.walkYaw(y, 'upright', 0), S.walkYaw(y, 'up', 1)]));")
+    # Yaw 0 looks towards -z, so the gaze on the ground is (-sin, -cos).
+    x, z = -math.sin(out[0]), -math.cos(out[0])
+    assert 35 <= math.degrees(math.atan2(z, x)) <= 45, "from +x towards +z"
+    assert out[1:] == pytest.approx([math.pi / 2, -math.pi / 2, -math.pi / 2])

@@ -718,7 +718,13 @@ def test_novas_blocks_touch_and_say_their_length(atlas):
     blocks = next(row["geom"] for row in out["layers"] if row["id"] == "blocks")
     assert blocks["thickness"] == blocks["pitch"] == 2.141
     assert blocks["z1"] - blocks["z0"] == pytest.approx(28 * 2.141)
-    assert "28 planes, 15.6 m wide, 15.6 m tall and 59.9 m long" in out["text"]
+    assert "28 blocks, 15.6 m wide, 15.6 m tall and 59.9 m long" in out["text"]
+
+
+def test_a_stack_is_said_in_the_counts_own_words(atlas):
+    """ALICE's trigger is 2 stations of two planes each: not "2 planes"."""
+    out = models.resolve(atlas.models["alice"], atlas.get("detector:alice"), atlas.get)
+    assert "2 stations, " in out["text"] and "2 planes" not in out["text"]
 
 
 # -------------------------------------------------------------- absurd counts
