@@ -366,7 +366,7 @@ def test_the_sheet_has_one_checked_line_per_point(cache, data, tmp_path, capsys)
     shutil.copy(DATA / "measurements" / f"{DAYA}.json", target)
     shutil.copy(DATA / "sources" / "plots-daya-bay-2016.json", data / "sources")
     out = tmp_path / "sheet.md"
-    assert am.main(["sheet", "neutrino-mixing", "--data", str(data), "--offline", "--out", str(out)]) == 0
+    assert am.main(["sheet", "neutrino-mixing", DAYA, "--data", str(data), "--offline", "--out", str(out)]) == 0
     lines = [line for line in out.read_text().splitlines() if line.startswith(f"[ ] {DAYA}#")]
     assert len(lines) == 1
     for part in ("0.0841", "stat 0.0027", DAYA_QUOTE.replace("|", "\\|"), "arXiv:1610.04802, abstract",
@@ -445,6 +445,8 @@ def test_a_value_from_the_particle_data_group_listing(cache, data, tmp_path, cap
 
 def test_a_published_plot_with_nothing_new_is_named():
     atlas = load.load_atlas(DATA)
+    # Only the 2016 file, so the plot's newest point does not move as batches add later ones.
+    atlas.measurements = {DAYA: atlas.measurements[DAYA]}
     atlas.plots["neutrino-mixing"]["status"] = "published"
     named = lambda day: [r for r in atlas_freshness.stale_plots(atlas, day) if "neutrino-mixing" in r]  # noqa: E731
     assert named(dt.date(2017, 10, 1)) == []
