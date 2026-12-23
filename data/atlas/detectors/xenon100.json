@@ -178,6 +178,21 @@
       "unit": "kg",
       "value": 161,
       "verified_at": "2026-10-26"
+    },
+    "tpc_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "30.5 cm",
+      "locator": "arXiv:1107.2155, section on the time projection chamber",
+      "note": "Active liquid-xenon time projection chamber. The paper gives its radius (15.3 cm), not a diameter.",
+      "quote": "The almost cylindrical XENON100 TPC of 30.5 cm height and of 15.3 cm radius contains the 62 kg LXe target",
+      "sources": [
+        "src:xenon100-instrument-paper-2012"
+      ],
+      "unit": "cm",
+      "value": 30.5,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",
