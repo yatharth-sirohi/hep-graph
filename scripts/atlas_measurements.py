@@ -480,6 +480,15 @@ def curve_factors(point: dict, what: str) -> tuple[float, float]:
     return factors[0], factors[1]
 
 
+def table_name(url: str) -> str:
+    """The file's name, or of a HEPData `.../download/table/<record>/<table>/json` address the table's."""
+    parts = urllib.parse.urlsplit(url)
+    path = parts.path.rstrip("/").split("/")
+    if parts.hostname in ("hepdata.net", "www.hepdata.net") and path[1:3] == ["download", "table"] and path[-1] == "json":
+        path = path[:-1]
+    return urllib.parse.unquote(path[-1])
+
+
 def fill_curve(point: dict, what: str) -> None:
     table = point.get("table")
     if point.get("draw") is False:
@@ -499,7 +508,7 @@ def fill_curve(point: dict, what: str) -> None:
         if have is not None and have != found:
             raise Rejected(f"{what}: `{name}` does not agree with the downloaded table; leave it out")
     table.update(sha256=digest, rows=rows)
-    table.setdefault("name", urllib.parse.unquote(table["url"].rstrip("/").rsplit("/", 1)[-1]))
+    table.setdefault("name", table_name(table["url"]))
     table.setdefault("retrieved", ai.TODAY)
     point.update(segments=segments, thinned=thinned)
 
