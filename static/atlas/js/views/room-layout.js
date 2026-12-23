@@ -60,6 +60,12 @@ export function roomLayout(a, b) {
     const hidden = box.max[1] >= BUILDING.height;
     const outer = low === 0 ? box.min[0] - BUILDING.x / 2 - 2 : box.max[0] + BUILDING.x / 2 + 2;
     buildingX = hidden ? outer : (box.min[0] + box.max[0]) / 2;
+    // and never into the other one
+    const other = boxes[1 - low];
+    if (standing.includes(other)) {
+      buildingX = low === 0 ? Math.min(buildingX, other.min[0] - BUILDING.x / 2 - 2)
+        : Math.max(buildingX, other.max[0] + BUILDING.x / 2 + 2);
+    }
     back = box.min[2];
   }
   const places = {
@@ -99,7 +105,7 @@ export function drawnPart(bundle) {
 /** The detector's name as it is said here: "CMS", "one of the RENO detectors". */
 export function shortName(bundle) {
   if (/ detectors$/.test(bundle.name)) return `one of the ${bundle.name}`;
-  const name = bundle.name.replace(/( central)? detector$/, '');
+  const name = bundle.name.replace(/( central)?(?<! far| near) detector$/i, '');
   // "KATRIN spectrometer", "IceCube in-ice array": a thing with an article.
   return /(spectrometer|array|apparatus|chamber|counter|complex)$/i.test(name) ? `the ${name}` : name;
 }
