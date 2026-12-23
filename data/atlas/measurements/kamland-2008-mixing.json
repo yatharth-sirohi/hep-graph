@@ -41,6 +41,27 @@
       "unit": "10^-5 eV^2",
       "value": 7.58,
       "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.56",
+      "confidence": "derived",
+      "conversion": {
+        "inputs": {},
+        "note": "The paper gives tan²θ₁₂.",
+        "rule": "sin2-from-tan2"
+      },
+      "definition": "KamLAND data alone; errors on tan²θ₁₂ not drawn",
+      "key": "theta12",
+      "kind": "value",
+      "locator": "arXiv:0801.4589, abstract",
+      "note": "Converted from tan²θ₁₂. No bar: errors are +0.10 −0.07 (stat) and +0.10 −0.06 (syst); no extracted passage prints all four cleanly.",
+      "panel": "theta12",
+      "quote": "$\\tan^2 θ_{12}$=$0.56^{+0.10}_{0.07}(stat)^{+0.10}_{-0.06}(syst)$",
+      "series": "kamland",
+      "uncertainties": [],
+      "unit": "",
+      "value": 0.358974358974,
+      "verified_at": "2026-12-22"
     }
   ],
   "result_id": null,

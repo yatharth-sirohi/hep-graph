@@ -17,15 +17,22 @@
     {
       "as_written": "6.10",
       "confidence": "verified",
-      "definition": "Super-K solar data alone; errors +1.26, −0.86 not drawn",
+      "definition": "Super-K solar data alone",
       "key": "dm2-21",
       "kind": "value",
-      "locator": "arXiv:2312.12907, Super-Kamiokande-only result",
-      "note": "The paper gives +1.26 and −0.86. Its text layout separates the two, so the importer cannot quote them together and no bar is drawn.",
+      "locator": "arXiv:2312.12907, legend of the Super-Kamiokande oscillation-parameter figure; also in the conclusion",
+      "note": "The power of ten (10⁻⁵ eV²) stands apart in the extracted text; the conclusion prints the same value and errors.",
       "panel": "dm2-21",
-      "quote": "+1.26 ∆m221,SK = (6.10 −0.86 ) × 10−5 eV2",
+      "quote": "∆m221=(6.10+1.26 −0.86) 10 eV",
       "series": "sk",
-      "uncertainties": [],
+      "uncertainties": [
+        {
+          "as_written": "+1.26 −0.86",
+          "minus": 0.86,
+          "plus": 1.26,
+          "type": "total"
+        }
+      ],
       "unit": "10^-5 eV^2",
       "value": 6.1,
       "verified_at": "2026-12-22"

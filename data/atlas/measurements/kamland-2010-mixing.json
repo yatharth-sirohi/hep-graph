@@ -44,15 +44,22 @@
         "note": "The paper gives tan²θ₁₂.",
         "rule": "sin2-from-tan2"
       },
-      "definition": "KamLAND data alone; errors on tan²θ₁₂ (+0.086, −0.067) not drawn",
+      "definition": "KamLAND data alone, two-flavour",
       "key": "theta12",
       "kind": "value",
-      "locator": "arXiv:1009.4771, two-flavour treatment",
-      "note": "Converted from tan²θ₁₂. The paper gives +0.086 and −0.067 on tan²θ₁₂; its text layout separates them, so no bar is drawn.",
+      "locator": "arXiv:1009.4771, table of oscillation parameter values, KamLAND two-flavour",
+      "note": "Converted from tan²θ₁₂ to sin²θ₁₂.",
       "panel": "theta12",
-      "quote": "KamLAND-only analysis are ∆m221 = −5 7.50+0.20 eV2 and tan2 θ12 = 0.492+0.086",
+      "quote": "tan2 θ12 0.492+0.086 −0.067",
       "series": "kamland",
-      "uncertainties": [],
+      "uncertainties": [
+        {
+          "as_written": "+0.086 −0.067",
+          "minus": 0.0315130991016,
+          "plus": 0.0365277253931,
+          "type": "total"
+        }
+      ],
       "unit": "",
       "value": 0.329758713137,
       "verified_at": "2026-12-22"
