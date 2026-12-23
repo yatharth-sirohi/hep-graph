@@ -1,0 +1,49 @@
+{
+  "date": "2022-05-09",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2205.04158, submission history",
+  "date_quote": "Submitted on 9 May 2022 (v1)",
+  "experiment_id": "experiment:xenon1t",
+  "experiment_name": null,
+  "label": "XENON1T (2022)",
+  "paper": {
+    "arxiv": "2205.04158",
+    "doi": "10.1103/PhysRevC.106.024328",
+    "journal": "Phys. Rev. C 106, 024328 (2022)",
+    "title": "Double-Weak Decays of $^{124}$Xe and $^{136}$Xe in the XENON1T and XENONnT Experiments"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "1.2 \\times 10^{24}",
+      "confidence": "verified",
+      "definition": "Dark matter detector without enriched xenon, 36.16 kg yr of xenon-136",
+      "key": "xe136",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2205.04158, abstract",
+      "note": "The paper's XENONnT projection is a sensitivity and is not plotted.",
+      "panel": "main",
+      "quote": "We find no evidence of a signal and set a lower limit on the half-life of $T_{1/2}^{0\\nu\\beta\\beta} > 1.2 \\times 10^{24}\\;\\text{yr}\\; \\text{at}\\; 90\\,\\%\\;\\text{CL}$.",
+      "series": "xe136",
+      "side": "lower",
+      "unit": "yr",
+      "value": 1.2e+24,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "XENON1T 2022",
+  "slug": "xenon1t-2022-double-beta",
+  "sources": [
+    "src:plots-xenon1t-2022"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,48 @@
+{
+  "date": "2022-03-04",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2203.02139, submission history",
+  "date_quote": "Submitted on 4 Mar 2022 (v1)",
+  "experiment_id": "experiment:kamland-zen",
+  "experiment_name": null,
+  "label": "KamLAND-Zen 800, first result (2022)",
+  "paper": {
+    "arxiv": "2203.02139",
+    "doi": "10.1103/PhysRevLett.130.051801",
+    "journal": "Phys. Rev. Lett. 130, 051801 (2023)",
+    "title": "Search for the Majorana Nature of Neutrinos in the Inverted Mass Ordering Region with KamLAND-Zen"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "2.3 \\times 10^{26}",
+      "confidence": "verified",
+      "definition": "Upgraded detector, 970 kg yr of xenon-136",
+      "key": "xe136",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2203.02139, abstract",
+      "panel": "main",
+      "quote": "We obtain a lower limit for the $0\\nu\\beta\\beta$ decay half-life of $T_{1/2}^{0\\nu} > 2.3 \\times 10^{26}$ yr at 90% C.L.",
+      "series": "xe136",
+      "side": "lower",
+      "unit": "yr",
+      "value": 2.3e+26,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "KamLAND-Zen 2022",
+  "slug": "kamland-zen-2022-double-beta",
+  "sources": [
+    "src:kamland-zen-arxiv-2203-inverted-ordering"
+  ],
+  "superseded_by": "kamland-zen-2024-double-beta",
+  "type": "measurement"
+}
