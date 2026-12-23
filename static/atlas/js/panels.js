@@ -18,7 +18,7 @@ import { limitsLinkForRecord } from './views/limits-rows.js';
 import { storyLinkForTopic } from './views/results-rows.js';
 import { testedBy } from './tested-by.js';
 import {
-  ICECUBE, ROSTER as SCALE_ROSTER, VIEW_NAME as SCALE_VIEW_NAME, WORKING_TITLE as SCALE_WORKING_TITLE,
+  ICECUBE, lineupEntry, VIEW_NAME as SCALE_VIEW_NAME, WORKING_TITLE as SCALE_WORKING_TITLE,
 } from './views/scale-detectors.js';
 import { quoteView, readableName, readableText, readableView } from './tex.js';
 import { tourMeta, tourSlug, toursCoveringTopic } from './tour-data.js';
@@ -1809,7 +1809,7 @@ async function renderDetector(id, timelineState) {
   const mapChip = await localMapChip(detector);
   if (mapChip) frag.appendChild(mapChip);
   // The detector line-up (js/views/detector-scale.js) draws this detector at true scale.
-  if (id === ICECUBE.id || SCALE_ROSTER.some((entry) => entry.id === id)) {
+  if (id === ICECUBE.id || lineupEntry(detector)) {
     frag.appendChild(h('p', { class: 'beam-section-links' }, [
       'See its size at true scale: ', linkTo({ type: 'view', slug: SCALE_VIEW_NAME }, SCALE_WORKING_TITLE),
     ]));
