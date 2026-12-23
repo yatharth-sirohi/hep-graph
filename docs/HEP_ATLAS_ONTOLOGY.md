@@ -537,7 +537,9 @@ directory holds the shaft ride's muon waypoints, `shaft-ride.json` (`slug`
 horizontal axis, `x` across. `frame.origin` says in words which point is
 `(0,0,0)`. `axis` of a round shape is `x`, `y` or `z` (colliders `z`, upright
 tanks `y`). A shape is centred on the origin unless `at` (sourced quantities,
-never bare numbers) or `z_from`/`z_to` says otherwise. `frame.floor_y` is an
+never bare numbers) or `z_from`/`z_to` says otherwise. `at` is an object of
+quantities by axis, `{"z": {...}}`. `z_from`, `z_to` and the entries of `at`
+are positions, not sizes: they may be zero or negative. Sizes are positive. `frame.floor_y` is an
 optional sourced quantity; without it the floor is the lowest point of the
 non-cavern layers, and the build writes `floor_sourced: false`. String and
 surface arrays use `y = 0` as the ground or ice surface.
@@ -561,9 +563,15 @@ words, at most 35), `shape` with its `axis`, `dims`, `at`, `repeat`, `faces`, an
 optionally `material` (a sourced value, omitted when not sourced),
 `beyond_envelope` (one sentence: why the layer reaches past the envelope) and
 `ghost_reason` (required when any dimension is a bound, at most 25 words). A
-`vessel` also has `form` (`cylinder` or `sphere`), `surface_units` has `on` (the
-layer whose inside the units cover), and `repeat: {"mirror": true}` draws the
-pair at plus and minus `z`.
+`vessel` also has `form` (`cylinder` or `sphere`), and `repeat: {"mirror": true}`
+draws the pair at plus and minus `z`. Further fields, each for the shapes named:
+a `dipole` takes `gap_axis` (`x` or `y`, default `y`: the direction across which
+the gap opens); a `plane_stack` takes `axis` (the stacking direction, default
+`z`); `surface_units` takes `face` (`inner`, `outer` or `ends`, default
+`inner`); a `box` may take `hole`, a sourced beam hole `{width, height}`
+(without it the box is solid and `drawn_note` says "The beam hole is not
+drawn."); and any layer may take `rests_on: "floor"`, which puts its lowest
+point on `y = 0` (the tanks of a surface array).
 
 *Dimensions.* Each entry of `dims` has exactly one of three forms: (1) an Atlas
 quantity with `sources`, `quote` and `locator`; (2) `{"from_spec": "<key>"}`, the
@@ -574,8 +582,22 @@ bound is a **ghost**. A bound may name only a part that physically adjoins the
 ghost on that face, `ghost_reason` says so, and the neighbour is not itself a
 ghost. There are no formulas and no derived values; when a source gives a radius
 and a thickness, use the inner dimension and `thickness`. `count`, `strings`,
-`units` and `units_per_string` are counts, `area` an area, everything else a
-length, and a `from_spec` must name a spec of that dimension.
+`units` and `units_per_string` are counts (unit `""`), `area` an area, `phi_from`
+and `phi_to` angles in degrees, `on` a layer id, everything else a length, and a
+`from_spec` must name a spec of that dimension.
+
+*As the paper prints it.* A published half-size is entered as such,
+`half_length`, `half_width` or `half_height`: the part is then symmetric about
+the origin, or about `at`, and the resolver doubles it, which is a definition and
+not a guess. A length may be in `mm`, `cm`, `m`, `km` or `inch`: the quantity
+keeps the unit as printed and the resolver converts. A size printed only as a
+label on a drawing has a `locator` naming the figure, a `note` saying "label on
+the drawing", and no `quote`. A sourced range ("1.58 to 1.66 m") is entered as
+the value drawn, with the range in `note` and `display`.
+
+*Azimuth.* A round shape that covers only part of the circle may carry a sourced
+sector, `phi_from` and `phi_to`. A part known to be partial whose angles are not
+sourced is not drawn.
 
 *Shapes* (`schema.MODEL_SHAPES`; "|" means exactly one of):
 
@@ -583,16 +605,19 @@ length, and a `from_spec` must name a spec of that dimension.
 |---|---|---|
 | `tube` | inner `r_in`\|`d_in`, or none for a solid cylinder; outer `r_out`\|`d_out`\|`thickness`; axial `length`, or `z_from` + (`z_to`\|`depth`) | annular sector |
 | `disk` | as `tube` | annular sector |
-| `box` | `width` (x), `height` (y), `length` (z, or `z_from` + (`z_to`\|`depth`)); optional `wall` | solid or hollow box |
+| `box` | `width`\|`half_width` (x), `height`\|`half_height` (y), `length`\|`half_length` (z, or `z_from` + (`z_to`\|`depth`)); optional `wall` | solid or hollow box |
 | `sphere` | outer `r_out`\|`d_out`; inner `r_in`, `d_in`, `thickness` or none | shell |
-| `vessel` | as `tube` or `sphere` (by `form`), optional `wall` | closed shell |
+| `vessel` | as `tube` or `sphere` (by `form`), optional `wall`; `d_in`, `r_in` and `length` are its inside and `wall` goes outward | closed shell |
 | `cone` | `r_from`, `r_to`, `z_from`, `z_to`, optional `wall` | frustum |
 | `plane_stack` | `width`, `height`, `count`, and `pitch`\|`length`; optional `z_from` | thin boxes |
 | `toroid` | `count`, `d_in`, `d_out`, `length` | that many racetrack coils |
 | `dipole` | `width`, `height`, `length`, `gap`; optional `z_from` | yoke, gap open along z, two coils |
 | `string_array` | `strings`, `depth_top`, `depth_bottom`, `spacing`; optional `units_per_string` | vertical lines with units |
 | `surface_array` | `units`, `spacing`; optional `unit_d`, `unit_height`, `area` | cylinders on the ground |
-| `surface_units` | `count`; optional `unit_d` | units spread over the layer `on` |
+| `surface_units` | `on`, `count`; optional `unit_d` | units spread over `face` of the layer `on` |
+
+Wherever `length`, `width` or `height` appears above (tube, disk, vessel, box,
+plane_stack, toroid, dipole), its half may be given instead.
 
 *Drawing choices that are not measurements* are fixed, and the panel shows the
 sentence that says so (`drawn_note`): a wall with no sourced thickness is max(1
@@ -609,13 +634,16 @@ spacing (IceCube's DeepCore strings, Auger's infill) are layers of their own or
 `xenon-cylinder`, `plane-stack`, `string-array`, `surface-array`,
 `long-spectrometer`. A template is a researcher's checklist and a default camera,
 not a separate drawing path. *Roles* (`schema.MODEL_ROLES`, in legend order;
-words and colours are the viewer's): `beam_pipe`, `tracker`, `em_calorimeter`,
+words and colours are the viewer's): `beam_pipe`, `tracker`, `particle_id`, `em_calorimeter`,
 `hadron_calorimeter`, `magnet`, `muon_system`, `target_volume`, `photodetectors`,
-`veto`, `shielding`, `cryostat`, `support`, `cavern`.
+`veto`, `shielding`, `cryostat`, `support`, `cavern`; `particle_id` is "Particle
+identification" (time-of-flight, Cherenkov and transition-radiation detectors).
 
-*Levels.* **layered** (the flagships): at least 4 layers with no bound, at least 3
-different roles and a `configuration` with sources; every subsystem the detector
-paper's overview names is in `layers` or `not_drawn`. **shell**: exactly the
+*Levels.* **layered** (the flagships): at least two fully sourced layers (no
+bound) and a `configuration` with sources; every subsystem the detector paper's
+overview names is in `layers` or `not_drawn`. A layered model with fewer than
+four layers or fewer than three roles is a warning, `model-layered-thin`, which
+the flagship reviewer explains in the worklog. **shell**: exactly the
 solids its template needs, at least one fully sourced and unbounded; it may draw
 a named inner volume when no outer size is published, and the layer's `name` then
 names that volume.
@@ -642,7 +670,8 @@ of their own, `data/atlas/measurements/<slug>.json`
 on two panels of one plot has one file with two or more points. Both are auxiliary
 records, built into lazy `plots/` bundles; nothing enters `atlas.json`. Code:
 `hepgraph/atlas/plots.py`; vocabularies: `schema.PLOT_*`. The exclusion curves of
-A29 (`data/atlas/limits/`) stay as they are; the `wimp-si` plot reads them.
+A29 (`data/atlas/limits/`) stay as they are; the `wimp-si` plot reads them
+(`limit_curve` becomes a `curve` excluded above, `limit_marker` a `bound`).
 
 *Definition.* `schema`, `type` (`plot`), `slug`, `order`, `status` (`draft` or
 `published`; the build writes only published plots, and `build --with-drafts`,
@@ -657,7 +686,8 @@ fixes colour and marker shape together), `lede` (at most 35 words), `read` (at
 most 60) and `left_out`. Neither `lede` nor `read` holds an ASCII digit: a number
 on screen is a sourced point. One panel per y-quantity; a single panel is `main`.
 A published panel has at least 5 drawn points, at most one `average` band and at
-most two `prediction` bands.
+most two `prediction` bands. Only the newest world average is a band; earlier
+combinations are marks in a series of their own, with `definition` "combination".
 
 *Measurement file.* `schema`, `type` (`measurement`), `slug`, `plot`, `label`,
 `short_label` (at most 24 characters), exactly one of `experiment_id` and
@@ -672,7 +702,8 @@ later file of the same experiment on the same plot, or `null`) and `points`.
 `schema.PLOT_UNITS`), `quote`, `locator`, `confidence`, `verified_at`;
 optionally `sources`, `note`, `definition` (which quantity exactly, at most 120
 characters), `priority` (0 to 3, labels) and `conversion`. `draw: false` with
-`why_not` keeps a paper in the table of what is not drawn. Limits are never given
+`why_not` keeps a paper in the table of what is not drawn: such a point may leave
+out the values, never the quote and the source. Limits are never given
 invented error bars.
 
 | `kind` | panel | fields |
@@ -694,7 +725,8 @@ every n-th is kept with `thinned: true`. **Values are never read off a picture,
 and a compilation that digitises figures is not a source.**
 
 *Conversions.* When the paper prints another form, the printed number is kept and
-the conversion named; the validator repeats the arithmetic (to 1 in 1000). Rules
+the conversion named, `conversion: {rule, inputs, note}`; the validator repeats the
+arithmetic (to the tolerance under "The number and its quote"). Rules
 (`schema.PLOT_CONVERSIONS`): `scale` (value times a factor: unit prefixes and
 powers of ten), `sin2-from-tan2`, `sin2-from-sin2-2theta-low` (lower octant, only
 when the paper states it), `sin2-from-degrees`, `ksvz-multiple` (a multiple of

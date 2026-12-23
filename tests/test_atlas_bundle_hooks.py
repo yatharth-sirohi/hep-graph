@@ -110,6 +110,17 @@ def test_the_validator_lends_its_provenance_rules(data, monkeypatch):
                      ("dangling-reference", "/envelope/sources/0")}
 
 
+@pytest.mark.parametrize("sources", ["src:nowhere", {"src:nowhere": 1}, 5])
+def test_sources_that_are_not_a_list_cite_nothing(data, monkeypatch, sources):
+    def check(ctx):
+        yield from ctx.provenance("models/demo-detector.json", ("envelope",), {"sources": sources})
+
+    monkeypatch.setattr(models, "check", check)
+    rules = [(f.rule, f.pointer) for f in validate.validate_atlas(load.load_atlas(data), build_date=DAY)
+             if f.path == "models/demo-detector.json"]
+    assert rules == [("sourced-value-without-sources", "/envelope/sources")]
+
+
 @pytest.mark.parametrize("directory", sorted(RECORDS))
 def test_a_source_cited_only_here_is_not_called_uncited(data, directory):
     source = json.loads(next((data / "sources").glob("*.json")).read_text(encoding="utf-8"))
@@ -207,3 +218,22 @@ def test_the_ontology_names_every_model_and_plot_term():
     for keys in schema.MODEL_SHAPES.values():
         for key in keys:
             assert f"`{key}`" in amendments, key
+
+
+def test_the_vocabulary_holds_what_the_papers_print():
+    """The additions of decisions 14 and 15: the models module may not edit the schema."""
+    allowed = {key for keys in schema.MODEL_SHAPES.values() for key in keys}
+    for key in (*schema.MODEL_COUNT_DIMS, *schema.MODEL_AREA_DIMS, *schema.MODEL_ANGLE_DIMS,
+                *schema.MODEL_REFERENCE_DIMS, *schema.MODEL_POSITION_DIMS,
+                "half_length", "half_width", "half_height"):
+        assert key in allowed, key
+    assert "particle_id" in schema.MODEL_ROLES
+    assert set(schema.MODEL_SHAPES["surface_units"]) == {"on", "count", "unit_d"}
+    assert schema.MODEL_LENGTH_UNITS["inch"] == 0.0254
+    for unit in schema.UNITS["length"]:
+        assert schema.MODEL_LENGTH_UNITS[unit] == schema.UNIT_SCALE["length"][unit]
+    text = (ROOT / "docs" / "HEP_ATLAS_ONTOLOGY.md").read_text(encoding="utf-8")
+    a32 = text[text.index("**A32."):text.index("**A33.")]
+    for term in (*schema.MODEL_LENGTH_UNITS, "gap_axis", "face", "hole", "rests_on", "at",
+                 "model-layered-thin", *schema.MODEL_SURFACE_FACES):
+        assert f"`{term}`" in a32 or f"`{term}:" in a32, term

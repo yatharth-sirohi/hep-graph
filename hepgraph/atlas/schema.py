@@ -375,30 +375,46 @@ MODEL_TEMPLATES: tuple[str, ...] = (
 MODEL_LEVELS: tuple[str, ...] = ('layered', 'shell')
 # In legend order.  The words and colours are model3d/palette.js's.
 MODEL_ROLES: tuple[str, ...] = (
-    'beam_pipe', 'tracker', 'em_calorimeter', 'hadron_calorimeter', 'magnet', 'muon_system',
-    'target_volume', 'photodetectors', 'veto', 'shielding', 'cryostat', 'support', 'cavern',
+    'beam_pipe', 'tracker', 'particle_id', 'em_calorimeter', 'hadron_calorimeter', 'magnet',
+    'muon_system', 'target_volume', 'photodetectors', 'veto', 'shielding', 'cryostat', 'support', 'cavern',
 )
-_MODEL_ROUND: tuple[str, ...] = ('r_in', 'd_in', 'r_out', 'd_out', 'thickness', 'length', 'z_from', 'z_to', 'depth')
-# shape -> the keys its `dims` may hold.  (`form`, `on`, `at`, `axis`, `repeat` and
-# `faces` are fields of the layer, not dimensions.)
+_MODEL_ROUND: tuple[str, ...] = (
+    'r_in', 'd_in', 'r_out', 'd_out', 'thickness', 'length', 'half_length', 'z_from', 'z_to', 'depth',
+    'phi_from', 'phi_to',
+)
+_MODEL_HALVES: tuple[str, ...] = ('half_length', 'half_width', 'half_height')
+# shape -> the keys its `dims` may hold.  (`form`, `at`, `axis`, `gap_axis`, `face`, `hole`,
+# `rests_on`, `repeat` and `faces` are fields of the layer, not dimensions.)
 MODEL_SHAPES: dict[str, tuple[str, ...]] = {
     'tube': _MODEL_ROUND,
     'disk': _MODEL_ROUND,
-    'box': ('width', 'height', 'length', 'z_from', 'z_to', 'depth', 'wall'),
-    'sphere': ('r_in', 'd_in', 'r_out', 'd_out', 'thickness'),
+    'box': ('width', 'height', 'length', 'z_from', 'z_to', 'depth', 'wall') + _MODEL_HALVES,
+    'sphere': ('r_in', 'd_in', 'r_out', 'd_out', 'thickness', 'phi_from', 'phi_to'),
     'vessel': _MODEL_ROUND + ('wall',),
-    'cone': ('r_from', 'r_to', 'z_from', 'z_to', 'wall'),
-    'plane_stack': ('width', 'height', 'count', 'pitch', 'length', 'z_from'),
-    'toroid': ('count', 'd_in', 'd_out', 'length'),
-    'dipole': ('width', 'height', 'length', 'gap', 'z_from'),
+    'cone': ('r_from', 'r_to', 'z_from', 'z_to', 'wall', 'phi_from', 'phi_to'),
+    'plane_stack': ('width', 'height', 'count', 'pitch', 'length', 'z_from') + _MODEL_HALVES,
+    'toroid': ('count', 'd_in', 'd_out', 'length', 'half_length'),
+    'dipole': ('width', 'height', 'length', 'gap', 'z_from') + _MODEL_HALVES,
     'string_array': ('strings', 'depth_top', 'depth_bottom', 'spacing', 'units_per_string'),
     'surface_array': ('units', 'spacing', 'unit_d', 'unit_height', 'area'),
-    'surface_units': ('count', 'unit_d'),
+    'surface_units': ('on', 'count', 'unit_d'),
 }
 # Every dimension is a length, except these (and a `from_spec` must name a spec of
-# the same dimension).
+# the same dimension).  `on` is not a quantity: it is the id of a layer.
 MODEL_COUNT_DIMS: tuple[str, ...] = ('count', 'strings', 'units', 'units_per_string')
 MODEL_AREA_DIMS: tuple[str, ...] = ('area',)
+MODEL_ANGLE_DIMS: tuple[str, ...] = ('phi_from', 'phi_to')
+MODEL_REFERENCE_DIMS: tuple[str, ...] = ('on',)
+# Positions may be zero or negative, as may every entry of a layer's `at`; other
+# lengths are sizes and stay positive.
+MODEL_POSITION_DIMS: tuple[str, ...] = ('z_from', 'z_to')
+# Length units a model quantity may print, and metres per unit (the resolver converts).
+MODEL_LENGTH_UNITS: dict[str, float] = {'mm': 0.001, 'cm': 0.01, 'm': 1.0, 'km': 1000.0, 'inch': 0.0254}
+MODEL_AXES: tuple[str, ...] = ('x', 'y', 'z')
+MODEL_GAP_AXES: tuple[str, ...] = ('x', 'y')                       # dipole; default 'y'
+MODEL_SURFACE_FACES: tuple[str, ...] = ('inner', 'outer', 'ends')  # surface_units; default 'inner'
+MODEL_HOLE_KEYS: tuple[str, ...] = ('width', 'height')             # a box's sourced beam hole
+MODEL_RESTS_ON: tuple[str, ...] = ('floor',)
 MODEL_FIELD_KINDS: tuple[str, ...] = ('solenoid', 'dipole', 'toroid', 'other')
 MODEL_WHAT_MAX_WORDS = 35
 MODEL_CONFIGURATION_MAX_WORDS = 40

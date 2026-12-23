@@ -249,10 +249,13 @@ class _Context:
     def provenance(self, path: str, tokens: tuple[Any, ...], node: dict, *,
                    entity_id: str | None = None) -> Iterator[Finding]:
         """The rules every sourced value obeys (`_provenance_findings`), plus:
-        every source it cites exists."""
-        yield from _provenance_findings(self, path, entity_id, tokens, node)
+        `sources` is a list and every source it cites exists."""
         cited = node.get('sources')
-        for index, source_id in enumerate(cited if isinstance(cited, list) else []):
+        if not isinstance(cited, list):           # a bare id or a mapping cites nothing
+            cited = []
+            node = {**node, 'sources': cited}
+        yield from _provenance_findings(self, path, entity_id, tokens, node)
+        for index, source_id in enumerate(cited):
             if self.source(source_id) is None:
                 yield self.finding('dangling-reference', path, (*tokens, 'sources', index),
                                    f'cites {source_id!r}, which is not a source of the Atlas',
