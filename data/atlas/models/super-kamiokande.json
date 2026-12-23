@@ -54,7 +54,7 @@
         "count": {
           "from_spec": "pmt_count"
         },
-        "on": "inner-detector",
+        "on": "support-structure",
         "unit_d": {
           "approx": false,
           "confidence": "verified",
@@ -71,6 +71,7 @@
           "verified_at": "2026-12-22"
         }
       },
+      "face": "inner",
       "id": "inner-sensors",
       "name": "Inner detector light sensors",
       "role": "photodetectors",
@@ -192,7 +193,15 @@
     },
     {
       "name": "Light-proof sheets and reflective linings",
-      "reason": "Thin sheets with no published thickness."
+      "reason": "Sheets far too thin to draw at this scale; two layers of the liner between the inner and outer water are 25 µm thick each."
+    },
+    {
+      "name": "Light-collecting plates round the outer sensors",
+      "reason": "Each outer sensor sits in a square plastic plate 1.3 cm thick and 60 cm wide (another section of the 2003 paper says 50 cm); this model draws only the sensors."
+    },
+    {
+      "name": "Protective covers on the inner sensors",
+      "reason": "Since 2002 each inner sensor has had a plastic case with a clear acrylic window; the papers used here give no size for it."
     },
     {
       "name": "Electronics huts, water purification and air systems",
@@ -204,7 +213,7 @@
     },
     {
       "name": "Calibration accelerator (LINAC)",
-      "reason": "It stands beside the tank; no size or position is published."
+      "reason": "It stands in a hall above and behind the tank cavity, and its beam pipe reaches into the tank from above; the detector paper gives no sizes for it in its text."
     },
     {
       "name": "Rock cavern",

@@ -79,7 +79,7 @@
       "name": "Acrylic vessel",
       "role": "cryostat",
       "shape": "vessel",
-      "what": "A clear plastic sphere holds the liquid and lets its light out."
+      "what": "A clear plastic sphere holds the liquid and lets its light out. The gap between it and the steel frame is filled with pure water."
     },
     {
       "dims": {
@@ -93,7 +93,7 @@
           "dimension": "length",
           "display": "20 inch",
           "locator": "arXiv:2511.14590, section 2.1",
-          "note": "",
+          "note": "Drawn on the inner face of the steel frame. The 2021 design paper puts a water buffer 1.42 m thick between the acrylic vessel and the sensor surfaces, so they really sit further in.",
           "quote": "The main system consists of 17596 20-inch PMTs",
           "sources": [
             "src:reactor-solar-verify-juno-cpc-2026-arxiv"
@@ -177,10 +177,10 @@
         ],
         "value": "stainless steel"
       },
-      "name": "Stainless steel support sphere",
+      "name": "Stainless steel support frame",
       "role": "support",
       "shape": "vessel",
-      "what": "It holds up the acrylic vessel by 590 bars and carries the light sensors and their electronics."
+      "what": "An open frame of steel beams. Its 590 bars keep the acrylic vessel in place, which would otherwise float up. It also carries the light sensors and their electronics."
     },
     {
       "dims": {
@@ -253,11 +253,11 @@
   "not_drawn": [
     {
       "name": "Rings of sensors on the water-pool walls",
-      "reason": "They sit in four rings at set heights; this model can only spread sensors over a whole surface."
+      "reason": "348 sensors of 20 inches in two rings 20.66 m and 18.98 m above the centre, and 600 of 8 inches in two rings at 17.05 m and 16.05 m. This model can only spread sensors over a whole surface."
     },
     {
       "name": "Top Tracker",
-      "reason": "Its height above the water pool is not published."
+      "reason": "Three layers of scintillator walls, 47 m by 20 m and 3 m high on the 2021 design drawing (a 2023 paper gives 40 m by 21 m). Its underside is 45 m above the pool floor. It is not drawn: that height is not measured from this model's centre."
     },
     {
       "name": "Chimney and calibration house",

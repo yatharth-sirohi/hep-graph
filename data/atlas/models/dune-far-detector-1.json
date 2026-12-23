@@ -5,7 +5,7 @@
     "sources": [
       "src:dune-fd-tdr-vol-4"
     ],
-    "text": "Far-detector module 1 as designed in the 2020 technical design report (single-phase, horizontal drift). It is not yet complete. Parts are centred: their offsets are not published."
+    "text": "Far-detector module 1 as designed in the 2020 technical design report (single-phase, horizontal drift). It is not yet complete. Parts are drawn centred."
   },
   "detector_id": "detector:dune-far-detector-1",
   "envelope": {
@@ -107,7 +107,7 @@
           "dimension": "length",
           "display": "3.5 m",
           "locator": "arXiv:2002.03010, executive summary, page 1-6",
-          "note": "The paper prints this as the depth of each drift volume; it is used here as the spacing between plane centres, so the stack is drawn about 10 cm wider than the 14.0 m active volume.",
+          "note": "The paper prints this as the depth of each drift volume; it is used here as the spacing between plane centres. The report puts the centre line of the outer anode planes 400 mm from the cryostat's inner wall, which is further out than drawn.",
           "quote": "four 3.5 m drift volumes are created between five alternating anode and cathode walls, each wall having dimensions of 58 m × 12 m.",
           "sources": [
             "src:dune-fd-tdr-vol-4"
@@ -122,7 +122,7 @@
           "dimension": "length",
           "display": "10.2 cm",
           "locator": "arXiv:2002.03010, section on the APA frame design (figure 2.7)",
-          "note": "Depth of an anode frame; the cathode planes are drawn the same.",
+          "note": "Depth of an anode frame. The cathode planes are drawn the same, though their panels are 3 mm sheets; the depth of the frame round them is not taken from the report.",
           "quote": "All hollow sections are 10.2 cm (4 in) deep with varying",
           "sources": [
             "src:dune-fd-tdr-vol-4"
@@ -136,7 +136,7 @@
       "name": "Anode and cathode planes",
       "role": "tracker",
       "shape": "plane_stack",
-      "what": "Three anode planes of fine wires, which collect drifting electrons, alternate with two cathode planes held at high voltage. Four drift volumes lie between them."
+      "what": "Three anode planes of fine wires collect the drifting electrons. Between them stand two cathode planes at high voltage, made of 3 mm sheets and drawn here as thick as the anode frames."
     },
     {
       "dims": {
@@ -179,7 +179,7 @@
   "not_drawn": [
     {
       "name": "Field cage and ground planes",
-      "reason": "No overall size with a thickness is published."
+      "reason": "Rows of aluminium profiles close the top, bottom and two ends of the drift volumes (each end 14.4 m wide and 12 m high), with steel sheets 30 cm outside the top and bottom. Their places are not given from the middle of the detector."
     },
     {
       "name": "Photon detectors (1,500 X-ARAPUCA bars)",
@@ -187,7 +187,7 @@
     },
     {
       "name": "Cryogenics, mezzanine and electronics on top",
-      "reason": "No sizes and positions are published."
+      "reason": "A platform 2.3 m above the cryostat carries 80 electronics racks and cryogenics equipment; its length and width are not given."
     },
     {
       "name": "Readout electronics, data acquisition and calibration systems",
