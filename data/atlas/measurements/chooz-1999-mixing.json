@@ -1,0 +1,42 @@
+{
+  "date": "1999-07-19",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/9907037, submission history",
+  "date_quote": "Submitted on 19 Jul 1999",
+  "experiment_id": "experiment:chooz",
+  "experiment_name": null,
+  "label": "CHOOZ, final sample (1999)",
+  "paper": {
+    "arxiv": "hep-ex/9907037",
+    "doi": "10.1016/S0370-2693(99)01072-2",
+    "journal": "Phys.Lett.B466:415-430,1999",
+    "title": "Limits on Neutrino Oscillations from the CHOOZ Experiment"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "confidence": "verified",
+      "definition": "Two-flavour mixing limit",
+      "draw": false,
+      "key": "theta13",
+      "kind": "limit",
+      "locator": "arXiv:hep-ex/9907037, abstract",
+      "panel": "theta13",
+      "quote": "We find (at 90% confidence level) no evidence for neutrino oscillations in the anti_nue disappearance mode, for the parameter region given by approximately Delta m**2 > 7 x 10**-4 eV^2 for maximum mixing, and sin**2(2 theta) = 0.10 for large Delta m**2.",
+      "series": "other",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "The only number printed is for large mass splittings, not for the atmospheric one that θ₁₃ belongs to; that limit is shown only in a figure."
+    }
+  ],
+  "result_id": "result:chooz-limits-1999",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CHOOZ 1999",
+  "slug": "chooz-1999-mixing",
+  "sources": [
+    "src:chooz-hepex9907037"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,50 @@
+{
+  "date": "2014-06-30",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1406.7763, submission history",
+  "date_quote": "Submitted on 30 Jun 2014 (v1)",
+  "experiment_id": "experiment:double-chooz",
+  "experiment_name": null,
+  "label": "Double Chooz, 468 days (2014)",
+  "paper": {
+    "arxiv": "1406.7763",
+    "doi": "10.1007/JHEP10(2014)086",
+    "journal": "JHEP 10 (2014) 086 [Erratum ibid. 02 (2015) 074]",
+    "title": "Improved measurements of the neutrino mixing angle $\\theta_{13}$ with the Double Chooz detector"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "0.090",
+      "confidence": "verified",
+      "definition": "Energy spectrum, one far detector, 468 days",
+      "key": "theta13",
+      "kind": "value",
+      "locator": "arXiv:1406.7763, abstract",
+      "panel": "theta13",
+      "quote": "The value of $\\theta_{13}$ is measured to be $\\sin^{2}2\\theta_{13} = 0.090 ^{+0.032}_{-0.029}$ from a fit to the observed energy spectrum.",
+      "series": "double-chooz",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.032}_{-0.029}",
+          "minus": 0.029,
+          "plus": 0.032,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.09,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Double Chooz 2014",
+  "slug": "double-chooz-2014-mixing",
+  "sources": [
+    "src:plots-double-chooz-2014"
+  ],
+  "superseded_by": "double-chooz-2019-mixing",
+  "type": "measurement"
+}

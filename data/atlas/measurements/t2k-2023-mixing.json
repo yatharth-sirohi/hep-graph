@@ -1,0 +1,41 @@
+{
+  "date": "2023-03-06",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2303.03222, submission history",
+  "date_quote": "Submitted on 6 Mar 2023 (v1)",
+  "experiment_id": "experiment:t2k",
+  "experiment_name": null,
+  "label": "T2K, 2023 analysis",
+  "paper": {
+    "arxiv": "2303.03222",
+    "doi": "10.1140/epjc/s10052-023-11819-x",
+    "journal": "Eur. Phys. J. C 83, 782 (2023)",
+    "title": "Measurements of neutrino oscillation parameters from the T2K experiment using $3.6\\times10^{21}$ protons on target"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "theta13",
+      "kind": "value",
+      "locator": "arXiv:2303.03222, abstract",
+      "panel": "theta13",
+      "quote": "When the external constraint on $\\sin^2θ_{13}$ is removed, $\\sin^2θ_{13}=28.0^{+2.8}_{-6.5}\\times10^{-3}$, in agreement with measurements from reactor experiments.",
+      "series": "t2k",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "The paper gives sin²θ₁₃, not sin²2θ₁₃, the quantity on this axis; the Atlas does not convert it."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "T2K 2023",
+  "slug": "t2k-2023-mixing",
+  "sources": [
+    "src:plots-t2k-2023"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

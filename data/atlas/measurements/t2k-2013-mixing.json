@@ -1,0 +1,51 @@
+{
+  "date": "2013-11-19",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1311.4750, submission history",
+  "date_quote": "Submitted on 19 Nov 2013 (v1)",
+  "experiment_id": "experiment:t2k",
+  "experiment_name": null,
+  "label": "T2K, electron neutrino appearance (2013)",
+  "paper": {
+    "arxiv": "1311.4750",
+    "doi": "10.1103/PhysRevLett.112.061802",
+    "journal": "Phys. Rev. Lett. 112, 061802 (2014)",
+    "title": "Observation of Electron Neutrino Appearance in a Muon Neutrino Beam"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "0.140",
+      "confidence": "verified",
+      "definition": "Normal ordering, δCP = 0, sin²θ₂₃ = 0.5",
+      "key": "theta13",
+      "kind": "value",
+      "locator": "arXiv:1311.4750, abstract",
+      "note": "Later T2K analyses give sin²θ₁₃ instead, so this stays T2K's last value in this form here.",
+      "panel": "theta13",
+      "quote": "a best-fit value of $\\sin^2 2 \\theta_{13}$ = $0.140^{+0.038}_{-0.032}$ ($0.170^{+0.045}_{-0.037}$) is obtained at $\\delta_{\\mathrm{CP}}=0$",
+      "series": "t2k",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.038}_{-0.032}",
+          "minus": 0.032,
+          "plus": 0.038,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.14,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:t2k-electron-neutrino-appearance-observation-2014",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "T2K 2013",
+  "slug": "t2k-2013-mixing",
+  "sources": [
+    "src:t2k-prl-2014-observation"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

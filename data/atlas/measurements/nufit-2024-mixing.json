@@ -1,0 +1,41 @@
+{
+  "date": "2024-10-07",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2410.05380, submission history",
+  "date_quote": "Submitted on 7 Oct 2024 (v1)",
+  "experiment_id": null,
+  "experiment_name": "NuFIT",
+  "label": "NuFIT 6.0 combined fit (2024)",
+  "paper": {
+    "arxiv": "2410.05380",
+    "doi": "10.1007/JHEP12(2024)216",
+    "journal": "IFT-UAM/CSIC-24-140, YITP-SB-2024-24, IPPP/24/64",
+    "title": "NuFit-6.0: Updated global analysis of three-flavor neutrino oscillations"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "theta13",
+      "kind": "value",
+      "locator": "arXiv:2410.05380, caption of the figure on appearance data, rounded best fit",
+      "panel": "theta13",
+      "quote": "For the other oscillation parameters we have adopted sin2 θ13 = 0.0222",
+      "series": "average",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "The paper gives sin²θ₁₃, not sin²2θ₁₃, the quantity on this axis; the Atlas does not convert it."
+    }
+  ],
+  "result_id": null,
+  "role": "average",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NuFIT 6.0",
+  "slug": "nufit-2024-mixing",
+  "sources": [
+    "src:plots-nufit-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

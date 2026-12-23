@@ -1,0 +1,53 @@
+{
+  "date": "2011-06-14",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1106.2822, submission history",
+  "date_quote": "Submitted on 14 Jun 2011 (v1)",
+  "experiment_id": "experiment:t2k",
+  "experiment_name": null,
+  "label": "T2K, first indication (2011)",
+  "paper": {
+    "arxiv": "1106.2822",
+    "doi": "10.1103/PhysRevLett.107.041801",
+    "journal": "Phys.Rev.Lett.107:041801,2011",
+    "title": "Indication of Electron Neutrino Appearance from an Accelerator-produced Off-axis Muon Neutrino Beam"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": [
+        "0.03",
+        "0.28"
+      ],
+      "confidence": "verified",
+      "definition": "Normal ordering, δCP = 0; the mark is the best fit",
+      "hi": 0.28,
+      "key": "theta13",
+      "kind": "interval",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "lo": 0.03,
+      "locator": "arXiv:1106.2822, conclusions",
+      "panel": "theta13",
+      "quote": "0.03(0.04) < sin2 2θ13 < 0.28(0.34) at 90% C.L. for sin2 2θ23 = 1.0, |∆m223 | = 2.4×10−3 eV2 , δCP = 0 and for normal (inverted) neutrino mass hierarchy. Under the same assumptions, the best fit points are 0.11(0.14)",
+      "series": "t2k",
+      "unit": "",
+      "value": 0.11,
+      "value_as_written": "0.11",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:t2k-electron-neutrino-indication-2011",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "T2K 2011",
+  "slug": "t2k-2011-mixing",
+  "sources": [
+    "src:t2k-prl-2011-indication"
+  ],
+  "superseded_by": "t2k-2013-mixing",
+  "type": "measurement"
+}
