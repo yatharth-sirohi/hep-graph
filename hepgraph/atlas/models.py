@@ -1599,7 +1599,7 @@ def fire_eligibility(bundle: dict) -> dict:
         return {'ok': False, 'reason': reason}
 
     if bundle['template'] != 'collider-barrel' or bundle['level'] != _LAYERED_LEVEL:
-        return no('Not a layered collider barrel.')
+        return no('This works only in a collider detector built in rings around the beam and modelled layer by layer.')
     if not any(f['kind'] == 'solenoid' and f.get('value') and f.get('peak') is False for f in bundle['field']):
         return no('No sourced solenoid field.')
     for role in ('tracker', 'em_calorimeter', 'hadron_calorimeter', 'muon_system'):
@@ -1614,7 +1614,7 @@ def fire_eligibility(bundle: dict) -> dict:
                    and l['geom']['axis'] == 'z'
                    and (l['geom']['z0'] <= 0 <= l['geom']['z1'] or (l['geom']['mirror'] and l['geom']['z0'] == 0))
                    for l in bundle['layers']):
-            return no(f'No sourced barrel tube for the {ROLE_LABELS[role].lower()}.')
+            return no(f'Its model has no full ring around the beam, with sourced sizes, for the {ROLE_LABELS[role].lower()}.')
     if not bundle.get('muon_loss'):
         return no('No sourced energy loss of a muon in the calorimeters.')
     return {'ok': True, 'reason': None}

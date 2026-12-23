@@ -915,7 +915,8 @@ export function createStage(container, {
       const span = Math.max(...extents(entry.drawn));
       // The person comes into the picture only when standing right by the part.
       const middle = new Vector3(...entry.drawn.min).add(new Vector3(...entry.drawn.max)).multiplyScalar(0.5);
-      if (span >= 0.5 && new Vector3(...places.person).distanceTo(middle) < 1.5 * span + 3) boxes.push(figureBoxes.person);
+      // A flat view goes straight to the part, or its middle would slide off the centre.
+      if (!fixed && span >= 0.5 && new Vector3(...places.person).distanceTo(middle) < 1.5 * span + 3) boxes.push(figureBoxes.person);
       goTo(fit(boxes, camera.position.clone().sub(controls.target).normalize()));
     },
     enterWalk,

@@ -123,7 +123,7 @@ function words(kind, outcome, ending) {
 export const radiusWords = (track, det) => (track.radius === null
   ? 'It has no electric charge, so the field does not bend its path.'
   : `At ${track.energy} GeV in a ${det.tesla} T field the curve has a radius of ${formatRadius(track.radius)}.`);
-export const formatRadius = (m) => `${Number(m.toPrecision(3))} m`;
+export const formatRadius = (m) => `${Number(m.toPrecision(3))}\u00a0m`;
 
 /**
  * One particle: {kind, energy, charge, phi, radius, outcome, layer, sentence, note,

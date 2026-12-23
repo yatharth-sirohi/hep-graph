@@ -116,7 +116,7 @@ const noWebGL = () => {
           assert.equal(track.layer, null);
           assert.ok(end > Math.max(...bundle.layers.filter((l) => l.role === 'muon_system' && l.geom.r1 && l.geom.z0 <= 0 && l.geom.z1 >= 0).map((l) => l.geom.r1)));
         }
-        const radius = await page.locator('.fp-radius').innerText();
+        const radius = (await page.locator('.fp-radius').innerText()).replace(/\u00a0/g, ' ');
         if (['electron', 'muon', 'pion'].includes(kind)) {
           const tesla = bundle.field.find((f) => f.kind === 'solenoid').value;
           assert.equal(radius, `At 20 GeV in a ${tesla} T field the curve has a radius of ${Number((20 / (0.3 * tesla)).toPrecision(3))} m.`);
@@ -157,7 +157,7 @@ const noWebGL = () => {
     assert.equal(await atlas.locator('.fp-none').count(), 0);
     await atlas.context().close();
     const alice = await open('/atlas/view/fire/alice', DESKTOP, { ready: false });
-    assert.match(await alice.locator('.fp-none').innerText(), /not offered here\. No sourced barrel tube/);
+    assert.match(await alice.locator('.fp-none').innerText(), /not offered here\. Its model has no full ring around the beam, with sourced sizes, for the electromagnetic calorimeter\./);
   });
 
   await record('the address holds the last track; six at most; clear; another detector', async (open) => {
@@ -271,7 +271,10 @@ const noWebGL = () => {
     await fire(page, 'electron');
     const far = (await state(page)).camera.position[2];
     await page.locator('#fp-zoom').click();
-    await page.waitForFunction((z) => window.__hepAtlasModel.state.camera.position[2] < z * 0.8, far);
+    // Closer, and still centred on the beam: the hadron calorimeter fills the picture.
+    await page.waitForFunction((z) => window.__hepAtlasModel.state.camera.position[2] < z * 0.6, far);
+    const { target } = (await state(page)).camera;
+    assert.ok(Math.hypot(target[0], target[1]) < 0.01, `zoomed in on ${target}`);
     await page.locator('#fp-zoom').click();
     await page.waitForFunction((z) => Math.abs(window.__hepAtlasModel.state.camera.position[2] - z) < z * 0.01, far);
     const dark = (await state(page)).background;
