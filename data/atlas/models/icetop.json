@@ -23,7 +23,7 @@
           "dimension": "length",
           "display": "1.82 m",
           "locator": "arXiv:1207.6326, section 2.3 (PDF page 8)",
-          "note": "",
+          "note": "Inner diameter of one tank.",
           "quote": "1.1 m high, with a 1.82 m inner diameter and are filled with ice to a height of 0.90 m.",
           "sources": [
             "src:geo-polar-icetop-detector-paper-2013"
@@ -38,7 +38,7 @@
           "dimension": "length",
           "display": "1.1 m",
           "locator": "arXiv:1207.6326, section 2.3 (PDF page 8)",
-          "note": "",
+          "note": "Height of the tank itself.",
           "quote": "1.1 m high, with a 1.82 m inner diameter and are filled with ice to a height of 0.90 m.",
           "sources": [
             "src:geo-polar-icetop-detector-paper-2013"
@@ -72,6 +72,10 @@
     {
       "name": "Denser central stations",
       "reason": "Eight central stations sit closer together; they are not drawn differently."
+    },
+    {
+      "name": "Snow around the tanks",
+      "reason": "The tanks are sunk so their tops are level with the snow; they are drawn standing on it."
     }
   ],
   "schema": "hep-atlas/0.2",

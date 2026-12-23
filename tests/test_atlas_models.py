@@ -626,3 +626,10 @@ console.log(JSON.stringify({ out, flat, grid: S.hexGrid(200, 125) }));
     assert not [svg for svg in got["flat"] if "NaN" in svg or "undefined" in svg or "Infinity" in svg]
     ours = models.hex_grid(200, 125)
     assert [v for p in got["grid"] for v in p] == pytest.approx([v for p in ours for v in p])
+
+
+def test_a_stack_with_a_spacing_is_said_as_long_as_all_its_spacings(atlas):
+    """Eight blocks 2.136 m apart are 17.1 m, not the 15.6 m the thin slabs drawn for them span."""
+    nova = models.resolve(atlas.models["nova-near-detector"], atlas.get("detector:nova-near-detector"))
+    assert nova["size_text"] == "17.1 m long, 4.2 m across"
+    assert "17.1 m long" in nova["text"] and "15.6" not in nova["text"]

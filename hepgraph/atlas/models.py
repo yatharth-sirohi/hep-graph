@@ -1154,6 +1154,10 @@ def _measured(layer: dict) -> dict:
     """The geom to say sizes from: a vessel's `length` is its inside, and so is an inner
     size, so that a wall, sourced or only drawn, is never added into a number."""
     g = layer['geom']
+    # A sourced spacing and no thickness: the slabs are only a drawing, so each plane has a
+    # spacing to itself and the stack is as long as all of them.
+    if g['kind'] == 'planes' and 'pitch' in g and 'thickness' not in g:
+        return {k: v for k, v in g.items() if k != 'pitch'}
     if not g.get('closed'):
         return g
     # Only an outer size given, with a sourced wall or none: that outer size is what is said.
