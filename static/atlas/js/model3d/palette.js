@@ -8,6 +8,7 @@
 export const ROLES = Object.freeze({
   beam_pipe: { label: 'Beam pipe', dark: '#d7dee3', projector: '#5b6770' },
   tracker: { label: 'Tracker', dark: '#5cc8f2', projector: '#0b6a94' },
+  particle_id: { label: 'Particle identification', dark: '#c6d84f', projector: '#5f6b00' },
   em_calorimeter: { label: 'Electromagnetic calorimeter', dark: '#58d08a', projector: '#1c7a44' },
   hadron_calorimeter: { label: 'Hadron calorimeter', dark: '#f0a33c', projector: '#a85400' },
   magnet: { label: 'Magnet', dark: '#b9a2ff', projector: '#5b3fb8' },

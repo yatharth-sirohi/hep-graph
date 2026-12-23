@@ -274,7 +274,7 @@ def test_the_innermost_part_holding_a_point() -> None:
 
 # ------------------------------------------------------------------ palette
 
-SPEC_ROLES = ["beam_pipe", "tracker", "em_calorimeter", "hadron_calorimeter", "magnet", "muon_system",
+SPEC_ROLES = ["beam_pipe", "tracker", "particle_id", "em_calorimeter", "hadron_calorimeter", "magnet", "muon_system",
               "target_volume", "photodetectors", "veto", "shielding", "cryostat", "support", "cavern"]
 
 
