@@ -248,7 +248,7 @@ function drawLineup(lineup, width, ppm, timelineState, navigate) {
         const iw = entry.inner.width.metres * ppm;
         const ih = entry.inner.height.metres * ppm;
         link.append(s('path', {
-          class: 'ds-inner', d: outlinePath(entry.shape, left + (wPx - iw) / 2, top + (hPx - ih) / 2, iw, ih),
+          class: 'ds-inner', d: outlinePath(entry.inner.shape, left + (wPx - iw) / 2, top + (hPx - ih) / 2, iw, ih),
         }));
       }
       const cx = left + wPx / 2;
@@ -413,7 +413,7 @@ function dimensionRows(lineup) {
     }
     if (entry.inner) {
       add(entry.inner.width, `${entry.inner.part}: diameter`);
-      add(entry.inner.height, `${entry.inner.part}: height`);
+      if (entry.inner.height.key !== entry.inner.width.key) add(entry.inner.height, `${entry.inner.part}: height`);
     }
   }
   return rows;
@@ -431,7 +431,8 @@ function summaryTable(lineup, link) {
       h('td', { class: 'bs-num', 'data-label': 'Width' }, mText(entry.width)),
       h('td', { class: 'bs-num', 'data-label': 'Height' }, mText(entry.height)),
       h('td', { 'data-label': 'Inside it' }, entry.inner
-        ? `${entry.inner.part}: ${num(entry.inner.width.metres)} × ${num(entry.inner.height.metres)} m (dashed outline)` : '—'),
+        ? `${entry.inner.part}: ${entry.inner.shape === 'sphere' ? `a sphere ${num(entry.inner.width.metres)} m across`
+          : `${num(entry.inner.width.metres)} × ${num(entry.inner.height.metres)} m`} (dashed outline)` : '—'),
     ]))),
   ]));
 }
@@ -636,12 +637,12 @@ function fillMethod(el, { lineup, skipped, total, link, loader, table, getDestro
     h('h3', {}, 'How it is drawn'),
     h('ul', { class: 'ds-method-list' }, [
       h('li', {}, 'Scale: one pixel-per-metre factor for the whole line-up, the same on both axes. The ruler and the grid lines mark whole metres; the person is 1.8 m, a drawing convention and not a record.'),
-      h('li', {}, 'Shapes: a vertical cylinder (Super-Kamiokande, Hyper-Kamiokande, LZ’s water shield) is drawn as its side view, with its diameter as width and its height as height; a horizontal cylinder (ATLAS, CMS, KATRIN’s main spectrometer, the STAR TPC) with its length as width and its diameter as height; a sphere (JUNO, SNO, MiniBooNE) by its diameter; a box (DUNE’s cryostat, the NOvA far detector, ALICE, LHCb) by its length and height. The real instruments are not these simple solids.'),
+      h('li', {}, 'Shapes: a vertical cylinder (Super-Kamiokande, Hyper-Kamiokande, LZ’s water shield, JUNO’s water pool where its size is recorded) is drawn as its side view, with its diameter as width and its height as height; a horizontal cylinder (ATLAS, CMS, KATRIN’s main spectrometer, the STAR TPC) with its length as width and its diameter as height; a sphere (SNO, MiniBooNE, or JUNO’s central detector) by its diameter; a box (DUNE’s cryostat, the NOvA far detector, ALICE, LHCb) by its length and height. The real instruments are not these simple solids.'),
       h('li', {}, 'For the other detectors the shape follows from the sizes recorded: a length and a height make a box; a length and a diameter a lying cylinder; a diameter and a height, or a tank or vessel, an upright cylinder; a cryostat a box. A shield or tank recorded as the detector’s size is drawn as its size. The size of an inner volume is not drawn.'),
-      h('li', {}, 'Super-Kamiokande’s dashed inner outline is its inner detector, drawn centred in the tank; the detector paper says about 2.5 m of water remain on every side of it.'),
+      h('li', {}, 'Super-Kamiokande’s dashed inner outline is its inner detector, drawn centred in the tank; the detector paper says about 2.5 m of water remain on every side of it. JUNO’s central detector, where it is shown inside the water pool, is drawn centred too.'),
       h('li', {}, 'Rows are filled tallest first at one scale; where the page is narrow they wrap. “Larger” and “Smaller” change the scale for every shape together.'),
       h('li', {}, 'IceCube is a kilometre of instrumented ice, which cannot share the line-up’s scale without shrinking every other detector to nothing. It is in its own panel at its own stated scale (the 1 km bar), a linear scale too, with the line-up’s detectors drawn again beside it at that scale. Nothing on the page uses a logarithmic or a broken scale.'),
-      h('li', {}, 'Sizes are overall dimensions as each source states them: some are internal (the DUNE cryostat), some outer (the SK tank), and for a part of a larger instrument (KATRIN’s main spectrometer, the STAR TPC, LZ’s water shield) the part is named; the table of sizes repeats the record’s note on what was measured. The smallest detectors are only a dot at this scale. Detectors are not drawn at their depths.'),
+      h('li', {}, 'Sizes are overall dimensions as each source states them: some are internal (a cryostat recorded by its inside size), some outer (the SK tank), and for a part of a larger instrument (KATRIN’s main spectrometer, the STAR TPC, LZ’s water shield) the part is named; the table of sizes repeats the record’s note on what was measured. The smallest detectors are only a dot at this scale. Detectors are not drawn at their depths.'),
     ]),
     h('h3', {}, 'Every dimension and its source'),
     sourceTable,

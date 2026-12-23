@@ -19,6 +19,7 @@ import { rowsForExperiment, shortPlaceName } from './beam-rows.js';
 import {
   chooseUnit, composeText, convert, formatNumber, isConvertible, parseSimpleDisplay,
 } from './compare-units.js';
+import { NOT_THE_SIZE } from './scale-detectors.js';
 
 export const NOT_RECORDED = 'not recorded';
 /** A row that does not apply to an experiment's kind: a dark-matter detector has no baseline. Unlike
@@ -290,7 +291,7 @@ function sizeLines(exp, ctx) {
   const detectors = (exp.detector_ids || []).map((id) => (ctx.atlas.detectors || {})[id]).filter(Boolean);
   return detectors.flatMap((detector) => SIZE_KEYS.flatMap(([key, label]) => {
     const quantity = (detector.specs || {})[key];
-    if (!usableQuantity(quantity)) return [];
+    if (!usableQuantity(quantity) || (NOT_THE_SIZE[detector.id] || []).includes(key)) return [];
     return [makeLine(quantityText(quantity), {
       label: detectors.length > 1 ? `${detector.name}, ${label.toLowerCase()}` : label,
       noteClaim: claim(detector.id, `/specs/${key}`),

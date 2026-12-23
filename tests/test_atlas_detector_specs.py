@@ -144,6 +144,21 @@ def test_lineup_draws_every_detector_with_two_outer_sizes(sized: dict) -> None:
     assert (drawn["cosine-100"]["w"], drawn["cosine-100"]["h"]) == (3.0, 2.7)  # centimetres on the record
 
 
+def test_lineup_takes_the_outer_tank_or_cryostat_over_the_vessel_inside(sized: dict) -> None:
+    drawn = {entry["id"].split(":")[1]: entry for entry in sized["drawn"]}
+    shape = lambda slug: (drawn[slug]["shape"], drawn[slug]["width"], drawn[slug]["height"])  # noqa: E731
+    assert shape("juno") == ("cylinder-v", "tank_diameter", "tank_height")
+    assert shape("dune-far-detector-1") == ("box", "length", "height")
+    assert shape("kamland") == ("sphere", "central_detector_diameter", "central_detector_diameter")
+
+
+def test_a_distance_recorded_as_length_is_not_the_size(sized: dict) -> None:
+    assert "mainz-neutrino-mass-detector" not in {entry["id"].split(":")[1] for entry in sized["drawn"]}
+    csv = _run(_bundle(True), "mainz-neutrino-mass")["csv"]
+    row = next(line for line in csv.splitlines() if line.startswith("Detector size,"))
+    assert "Diameter: 1 m" in row and "source to detector" not in row
+
+
 def test_lineup_leaves_out_inner_volumes_and_single_sizes_and_says_why(sized: dict) -> None:
     drawn = {entry["id"] for entry in sized["drawn"]}
     why = {row["id"].split(":")[1]: row["why"] for row in sized["skipped"]}
@@ -189,15 +204,31 @@ def test_model_outer_sizes_are_detector_specs() -> None:
             assert spec and spec.get("sources") and (spec.get("quote") or spec.get("note")), where
 
 
+# Papers a model cites that no document record of its detector carries yet (correction 18
+# covers every model): the record is missing, or names the experiment and not the detector.
+# The shell review (S6) owns these; do not add to the list.
+PAPERS_WITHOUT_A_DOCUMENT = {
+    ("belle", "src:belle2-tdr-2010"),
+    ("cangaroo-iii", "src:c2-gr-cangaroo-iii-status-arxiv-2001"),
+    ("icecube-deepcore", "src:icecube-detector-paper-jinst-2017"),
+    ("l3", "src:colliders-lhc-alice-detector-jinst-2008"),
+    ("meg-ii", "src:rf07-meg-ii-design-arxiv-1801-04688"),
+    ("panda", "src:panda-magnet-tdr-arxiv-2009"),
+    ("sctf", "src:colliders2-sctf-cdr-part1"),
+    ("spd-nica", "src:hadron2-spd-tdr-arxiv-2024"),
+}
+
+
 def test_model_papers_are_documents() -> None:
     documents = [_read(path) for path in (DATA / "documents").glob("*.json")]
     for model in _models():
-        if model["detector_id"].split(":")[1] not in FLAGSHIPS:
-            continue
         own = [d for d in documents if model["detector_id"] in d.get("owner_ids", [])]
         for source_id in set(_walk_sources(model)):
             source = _read(DATA / "sources" / f"{source_id.split(':')[1]}.json")
             if source.get("source_type") not in ("detector_paper", "design_report"):
+                continue
+            if (model["slug"], source_id) in PAPERS_WITHOUT_A_DOCUMENT:
+                assert model["slug"] not in FLAGSHIPS
                 continue
             ref = {(k, v) for k, v in (source.get("reference") or {}).items() if k in ("doi", "arxiv")}
             assert any(d.get("source_id") == source_id or ref & set((d.get("reference") or {}).items())
