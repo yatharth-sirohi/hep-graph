@@ -31,11 +31,20 @@ def atlas():
     return loaded
 
 
+def worked_files(measurements):
+    """The three worked files alone, as they were before a later result replaced any of them, so that
+    research entered since does not change what a broken copy is told."""
+    files = {slug: copy.deepcopy(measurements[slug]) for slug in (DAYA, KAMLAND, PROSPECT)}
+    for record in files.values():
+        record["superseded_by"] = None
+    return files
+
+
 @pytest.fixture
 def records(atlas):
-    """Copies of the plots and measurement files to break; the atlas is restored after."""
+    """Copies of the plots and the worked measurement files to break; the atlas is restored after."""
     kept = atlas.plots, atlas.measurements
-    atlas.plots, atlas.measurements = copy.deepcopy(kept[0]), copy.deepcopy(kept[1])
+    atlas.plots, atlas.measurements = copy.deepcopy(kept[0]), worked_files(kept[1])
     yield atlas
     atlas.plots, atlas.measurements = kept
 

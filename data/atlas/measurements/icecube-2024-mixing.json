@@ -1,0 +1,72 @@
+{
+  "date": "2024-05-03",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2405.02163, submission history",
+  "date_quote": "Submitted on 3 May 2024",
+  "experiment_id": "experiment:icecube",
+  "experiment_name": null,
+  "label": "IceCube DeepCore, neural-network analysis (2024)",
+  "paper": {
+    "arxiv": "2405.02163",
+    "doi": null,
+    "journal": null,
+    "title": "Measurement of atmospheric neutrino oscillation parameters using convolutional neural networks with 9.3 years of data in IceCube DeepCore"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "2.40",
+      "confidence": "verified",
+      "definition": "Δm²₃₂, normal ordering",
+      "key": "dm2-32",
+      "kind": "value",
+      "locator": "arXiv:2405.02163, abstract",
+      "panel": "dm2-32",
+      "quote": "the atmospheric neutrino oscillation parameters and their 1$σ$ errors are measured to be $Δ$m$^2_{32}$ = $2.40\\substack{+0.05 \\\\ -0.04} \\times 10^{-3} \\textrm{ eV}^2$ and sin$^2$$θ_{23}$=$0.54\\substack{+0.04 \\\\ -0.03}$.",
+      "series": "telescopes",
+      "uncertainties": [
+        {
+          "as_written": "\\substack{+0.05 \\\\ -0.04}",
+          "minus": 0.04,
+          "plus": 0.05,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.4,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.54",
+      "confidence": "verified",
+      "definition": "sin²θ₂₃, normal ordering",
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:2405.02163, abstract",
+      "panel": "theta23",
+      "quote": "the atmospheric neutrino oscillation parameters and their 1$σ$ errors are measured to be $Δ$m$^2_{32}$ = $2.40\\substack{+0.05 \\\\ -0.04} \\times 10^{-3} \\textrm{ eV}^2$ and sin$^2$$θ_{23}$=$0.54\\substack{+0.04 \\\\ -0.03}$.",
+      "series": "telescopes",
+      "uncertainties": [
+        {
+          "as_written": "\\substack{+0.04 \\\\ -0.03}",
+          "minus": 0.03,
+          "plus": 0.04,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.54,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "IceCube 2024",
+  "slug": "icecube-2024-mixing",
+  "sources": [
+    "src:plots-icecube-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

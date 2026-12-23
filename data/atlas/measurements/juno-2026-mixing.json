@@ -1,0 +1,94 @@
+{
+  "date": "2026-09-29",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2609.37895, submission history",
+  "date_quote": "Submitted on 29 Sep 2026 (v1)",
+  "experiment_id": "experiment:juno",
+  "experiment_name": null,
+  "label": "JUNO, 207 live days (2026)",
+  "paper": {
+    "arxiv": "2609.37895",
+    "doi": null,
+    "journal": null,
+    "title": "Measurement of Neutrino Oscillation Parameters at JUNO and Indication of the Neutrino Mass Ordering"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "7.388",
+      "confidence": "verified",
+      "definition": "JUNO reactor data, 207.2 live days",
+      "key": "dm2-21",
+      "kind": "value",
+      "locator": "arXiv:2609.37895, abstract (version 2)",
+      "panel": "dm2-21",
+      "quote": "obtaining $\\sin^2θ_{12}=0.3036\\pm0.0064$ and $Δm^2_{21}=(7.388\\pm0.078)\\times10^{-5}\\,\\mathrm{eV}^2$",
+      "series": "juno",
+      "uncertainties": [
+        {
+          "as_written": "0.078",
+          "minus": 0.078,
+          "plus": 0.078,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-5 eV^2",
+      "value": 7.388,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.3036",
+      "confidence": "verified",
+      "definition": "JUNO reactor data, 207.2 live days",
+      "key": "theta12",
+      "kind": "value",
+      "locator": "arXiv:2609.37895, abstract (version 2)",
+      "panel": "theta12",
+      "quote": "obtaining $\\sin^2θ_{12}=0.3036\\pm0.0064$ and $Δm^2_{21}=(7.388\\pm0.078)\\times10^{-5}\\,\\mathrm{eV}^2$",
+      "series": "juno",
+      "uncertainties": [
+        {
+          "as_written": "0.0064",
+          "minus": 0.0064,
+          "plus": 0.0064,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.3036,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "2.509",
+      "confidence": "verified",
+      "definition": "Δm²₃₁ (not Δm²₃₂), normal ordering; JUNO with the Daya Bay constraint",
+      "key": "dm2-32",
+      "kind": "value",
+      "locator": "arXiv:2609.37895, abstract (version 2)",
+      "panel": "dm2-32",
+      "quote": "with $Δm^2_{31}=+2.509^{+0.027}_{-0.025}\\times10^{-3}\\,\\mathrm{eV}^2$ for normal ordering",
+      "series": "other",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.027}_{-0.025}",
+          "minus": 0.025,
+          "plus": 0.027,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.509,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "JUNO 2026",
+  "slug": "juno-2026-mixing",
+  "sources": [
+    "src:plots-juno-2026"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

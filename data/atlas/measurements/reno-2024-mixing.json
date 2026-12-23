@@ -1,0 +1,56 @@
+{
+  "date": "2024-12-25",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2412.18711, submission history",
+  "date_quote": "Submitted on 25 Dec 2024",
+  "experiment_id": "experiment:reno",
+  "experiment_name": null,
+  "label": "RENO, complete 3800 days (2024)",
+  "paper": {
+    "arxiv": "2412.18711",
+    "doi": null,
+    "journal": null,
+    "title": "Measurement of reactor antineutrino oscillation amplitude and frequency using 3800 days of complete data sample of the RENO experiment"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "0.0920",
+      "confidence": "verified",
+      "definition": "Spectral analysis, complete sample of 3800 days",
+      "key": "theta13",
+      "kind": "value",
+      "locator": "arXiv:2412.18711, abstract",
+      "panel": "theta13",
+      "quote": "are precisely determined as $\\sin^{2}2θ_{13}=0.0920_{-0.0042}^{+0.0044}(\\text{stat.})_{-0.0041}^{+0.0041}(\\text{syst.})$",
+      "series": "reno",
+      "uncertainties": [
+        {
+          "as_written": "_{-0.0042}^{+0.0044}",
+          "minus": 0.0042,
+          "plus": 0.0044,
+          "type": "stat"
+        },
+        {
+          "as_written": "_{-0.0041}^{+0.0041}",
+          "minus": 0.0041,
+          "plus": 0.0041,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.092,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "RENO 2024",
+  "slug": "reno-2024-mixing",
+  "sources": [
+    "src:reactor-solar-verify-reno-final-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

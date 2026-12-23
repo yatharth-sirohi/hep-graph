@@ -87,7 +87,8 @@ def cache(tmp_path, monkeypatch):
 
 @pytest.fixture(scope="module")
 def pristine(tmp_path_factory):
-    """The real data without the worked files that the tests import again."""
+    """The real data with no measurement file but the worked curve, so that research entered since
+    does not change what an import of the worked files is told."""
     data = tmp_path_factory.mktemp("atlas") / "atlas"
     shutil.copytree(DATA, data)
     # Every researched file goes too (their papers are not in the test cache); PROSPECT stays.
@@ -96,6 +97,13 @@ def pristine(tmp_path_factory):
             path.unlink()
     (data / "sources" / "plots-daya-bay-2016.json").unlink()
     return data
+
+
+def worked(slug) -> bytes:
+    """A worked file as its import writes it: a later result may since have marked it superseded."""
+    record = json.loads((DATA / "measurements" / f"{slug}.json").read_text())
+    record["superseded_by"] = None
+    return am.dump_json(record).encode()
 
 
 @pytest.fixture
@@ -148,7 +156,8 @@ def test_the_worked_value_file_is_reproduced_byte_for_byte(cache, data, tmp_path
     assert listing_of(data) == before and "would write" in capsys.readouterr().out
     assert run_import(tmp_path, data, daya_spec(), "--offline") == 0
     for name in (f"measurements/{DAYA}.json", "sources/plots-daya-bay-2016.json"):
-        assert (data / name).read_bytes() == (DATA / name).read_bytes(), name
+        expected = worked(DAYA) if name == f"measurements/{DAYA}.json" else (DATA / name).read_bytes()
+        assert (data / name).read_bytes() == expected, name
     capsys.readouterr()
     assert run_import(tmp_path, data, daya_spec()) == 0
     assert "unchanged" in capsys.readouterr().out
@@ -290,25 +299,26 @@ def test_the_whole_validator_has_the_last_word(cache, data, tmp_path, capsys):
 
 def test_a_file_that_differs_is_not_overwritten(cache, data, tmp_path, capsys):
     target = data / "measurements" / f"{DAYA}.json"
-    shutil.copy(DATA / "measurements" / f"{DAYA}.json", target)
+    target.write_bytes(worked(DAYA))
     shutil.copy(DATA / "sources" / "plots-daya-bay-2016.json", data / "sources")
     spec = {**daya_spec(), "label": "Daya Bay (2016)"}
     assert run_import(tmp_path, data, spec) == 1
-    assert "--replace" in capsys.readouterr().out and target.read_bytes() == \
-        (DATA / "measurements" / f"{DAYA}.json").read_bytes()
+    assert "--replace" in capsys.readouterr().out and target.read_bytes() == worked(DAYA)
     assert run_import(tmp_path, data, spec, "--replace") == 0
     assert json.loads(target.read_text())["label"] == "Daya Bay (2016)"
 
 
-def test_a_second_current_result_of_one_experiment_is_pointed_out():
+def test_a_second_current_result_of_one_experiment_is_pointed_out(data):
+    (data / "measurements" / f"{DAYA}.json").write_bytes(worked(DAYA))
+    shutil.copy(DATA / "sources" / "plots-daya-bay-2016.json", data / "sources")
     spec = {**daya_spec(), "slug": "daya-bay-2018-mixing"}
-    stores = am.load_stores(DATA)
+    stores = am.load_stores(data)
     with pytest.MonkeyPatch.context() as patch:
         patch.setattr(am, "paper_of", lambda spec, notes: {
             "arxiv": "1809.02261", "doi": None, "title": "t", "journal": None, "url": "https://arxiv.org/abs/1809.02261",
             "date": "2018-09-07", "date_kind": "preprint", "date_quote": "q", "date_locator": "l"})
         patch.setattr(am, "source_texts", lambda record: {record["url"]: DAYA_PAPER})
-        _, _, notes = am.build_record(spec, stores, DATA, False)
+        _, _, notes = am.build_record(spec, stores, data, False)
     assert any(note.startswith(f"{DAYA} (2016-10-16) is also current") for note in notes), notes
 
 
@@ -366,10 +376,10 @@ def test_long_tables_are_thinned_and_hepdata_json_is_read():
 
 def test_the_sheet_has_one_checked_line_per_point(cache, data, tmp_path, capsys):
     target = data / "measurements" / f"{DAYA}.json"
-    shutil.copy(DATA / "measurements" / f"{DAYA}.json", target)
+    target.write_bytes(worked(DAYA))
     shutil.copy(DATA / "sources" / "plots-daya-bay-2016.json", data / "sources")
     out = tmp_path / "sheet.md"
-    assert am.main(["sheet", "neutrino-mixing", "--data", str(data), "--offline", "--out", str(out)]) == 0
+    assert am.main(["sheet", "neutrino-mixing", DAYA, "--data", str(data), "--offline", "--out", str(out)]) == 0
     lines = [line for line in out.read_text().splitlines() if line.startswith(f"[ ] {DAYA}#")]
     assert len(lines) == 1
     for part in ("0.0841", "stat 0.0027", DAYA_QUOTE.replace("|", "\\|"), "arXiv:1610.04802, abstract",
@@ -448,8 +458,9 @@ def test_a_value_from_the_particle_data_group_listing(cache, data, tmp_path, cap
 
 def test_a_published_plot_with_nothing_new_is_named():
     atlas = load.load_atlas(DATA)
+    # Only the 2016 file, so the plot's newest point does not move as batches add later ones.
+    atlas.measurements = {DAYA: {**atlas.measurements[DAYA], "superseded_by": None}}
     atlas.plots["neutrino-mixing"]["status"] = "published"
-    atlas.measurements = {DAYA: atlas.measurements[DAYA]}             # one file of a known date
     named = lambda day: [r for r in atlas_freshness.stale_plots(atlas, day) if "neutrino-mixing" in r]  # noqa: E731
     assert named(dt.date(2017, 10, 1)) == []
     assert named(dt.date(2018, 1, 1)) == ["`neutrino-mixing`: its newest point is Daya Bay, 1230 days (2016), 2016-10-16"]
@@ -471,13 +482,14 @@ def test_all_three_worked_files_from_the_real_papers(data, tmp_path, monkeypatch
     monkeypatch.setattr(ai, "CACHE", SHARED)
     monkeypatch.setattr(ai, "TODAY", "2026-12-22")
     (data / "measurements" / f"{PROSPECT}.json").unlink()
-    worked = json.loads((DATA / "measurements" / f"{PROSPECT}.json").read_text())
-    point = {k: v for k, v in worked["points"][0].items()
+    shipped = json.loads((DATA / "measurements" / f"{PROSPECT}.json").read_text())
+    point = {k: v for k, v in shipped["points"][0].items()
              if k not in ("unit", "verified_at", "confidence", "segments", "thinned", "table")}
-    point["table"] = {k: worked["points"][0]["table"][k] for k in ("kind", "url", "columns", "licence")}
-    prospect = {k: worked[k] for k in ("slug", "plot", "label", "short_label", "experiment_id")}
+    point["table"] = {k: shipped["points"][0]["table"][k] for k in ("kind", "url", "columns", "licence")}
+    prospect = {k: shipped[k] for k in ("slug", "plot", "label", "short_label", "experiment_id")}
     prospect.update(arxiv="1806.02784", points=[point])
     assert run_import(tmp_path, data, [daya_spec(), kamland_spec(), prospect], "--offline") == 0
     for name in (f"measurements/{DAYA}.json", f"measurements/{KAMLAND}.json", f"measurements/{PROSPECT}.json",
                  "sources/plots-daya-bay-2016.json"):
-        assert (data / name).read_bytes() == (DATA / name).read_bytes(), name
+        expected = worked(DAYA) if name == f"measurements/{DAYA}.json" else (DATA / name).read_bytes()
+        assert (data / name).read_bytes() == expected, name
