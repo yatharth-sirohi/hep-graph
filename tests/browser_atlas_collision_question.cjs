@@ -1,5 +1,5 @@
 /* Question-first entry reuses the collision lab, predictor, sources and exporter. */
-const {openStartMore}=require('./browser_support/atlas_shell.cjs');
+const {openMenu,openStartMore}=require('./browser_support/atlas_shell.cjs');
 const {chromium,webkit}=require('playwright');const assert=require('node:assert/strict');
 const fs=require('node:fs');const path=require('node:path');const {openPrimary}=require('./browser_support/primary.cjs');
 const engine=process.env.HEP_BROWSER||'chromium',base=process.env.HEP_URL||'http://127.0.0.1:8876';
@@ -50,7 +50,7 @@ const question='Why do colliders reach higher collision energies?';
   await input.fill('1800');await input.press('Tab');const saved=page.url();
   // Same-URL goto with a hash can be same-document navigation. Open a copied link into a fresh document.
   await page.waitForLoadState('networkidle');await page.goto('about:blank');await visit(saved);await input.waitFor();assert.equal(await input.inputValue(),'1800');await visible(['.collision-lab .collision-plot']);assert.equal(await page.locator('#collision-answer').isVisible(),false);
-  const trigger=page.locator(mobile?'#phone-export-btn':'#export-btn');await trigger.focus();await page.keyboard.press('Enter');await page.locator('#export-popover').waitFor();assert.equal(await page.locator('#export-figure').inputValue(),'collision');
+  const trigger=page.locator(mobile?'#phone-export-btn':'#export-btn');if(!mobile)await openMenu(page);await trigger.focus();await page.keyboard.press('Enter');await page.locator('#export-popover').waitFor();assert.equal(await page.locator('#export-figure').inputValue(),'collision');
   await page.waitForFunction(()=>!document.querySelector('.export-download')?.disabled&&window.__hepAtlasExport?.last?.title==='Proton collision-energy model');
   const notes=(await page.evaluate(()=>window.__hepAtlasExport.last.footerLines)).join('\n');assert(notes.includes('E = 1800 GeV'));assert(notes.includes('/energy-frontier/collision'));
   if((engine==='chromium'&&!mobile)||(engine==='webkit'&&mobile)){const pending=page.waitForEvent('download');await page.locator('.export-download').focus();await page.keyboard.press('Enter');const download=await pending;const file=path.join(out,`${engine}-${size}-collision-question-export.png`);await download.saveAs(file);assert(fs.readFileSync(file).length>15000)}
