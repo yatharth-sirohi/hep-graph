@@ -357,6 +357,22 @@ const results = [];
     await context.close();
   });
 
+  await check("on a projector the whole y title is on the chart", async () => {
+    const { context, page } = await open(null);
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    for (const slug of ["wimp-si", "double-beta-decay"]) {
+      await page.goto(`${base}/atlas/view/plot/${slug}?theme=projector`);
+      await drawn(page);
+      await page.waitForFunction(() => {
+        const svg = document.querySelector(".pp-chart .ch-svg");
+        const title = svg.querySelector(".ch-axis-title[transform]").getBoundingClientRect();
+        const box = svg.getBoundingClientRect();
+        return title.top >= box.top - 1 && title.bottom <= box.bottom + 1;
+      }, null, { timeout: 15000 });
+    }
+    await context.close();
+  });
+
   await check("the timeline year fades later results; at today's year nothing is drawn", async () => {
     const panel = panelOf("double-beta-decay");
     const { context, page } = await open("/atlas/view/plot/double-beta-decay?y=2013");

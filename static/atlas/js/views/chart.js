@@ -19,6 +19,7 @@
 //   point.shape: 'triangle-down' | 'pentagon' | 'star' | 'none'    'none' is a bar with no mark (y may then be left out)
 //   point.role: 'button'                          with no href; Space then works like Enter
 //   point.dash: '8 4'                             with shape 'none': the bar's dashes, to tell its series by
+//   y.short: 'Cross section (cm²)'                said instead of y.label where that does not fit the height
 //   bands:  [{ id, y: [lo, hi], x?: [lo, hi], line?, hatched?, label, tone, aria, tip }]
 //           behind the marks, labelled at the right end; hatched (a prediction) unless hatched is false (an average);
 //           `line` is the y of a centre line
@@ -181,6 +182,26 @@ export function placeLabels(items, bounds, options = {}) {
   const placed = new Map();
   const taken = (options.obstacles || []).slice(); // labels already set down
   const circles = items.map((it) => ({ x: it.x, y: it.y, r: it.r }));
+  // With `clearLeaders` a leader line is kept from running through a name, and names keep off it.
+  const lines = (options.segments || []).slice();
+  const leaderTo = (it, rect) => ({
+    x1: it.x, y1: it.y, x2: Math.max(rect.x, Math.min(it.x, rect.x + rect.w)), y2: Math.max(rect.y, Math.min(it.y, rect.y + rect.h)),
+  });
+  const through = (line) => taken.filter((r) => {
+    for (let i = 0; i <= 24; i += 1) {
+      const px = line.x1 + ((line.x2 - line.x1) * i) / 24;
+      const py = line.y1 + ((line.y2 - line.y1) * i) / 24;
+      if (px >= r.x && px <= r.x + r.w && py >= r.y && py <= r.y + r.h) return true;
+    }
+    return false;
+  }).length;
+  // Nor may it run over another mark, where it would seem to name that one.
+  const over = (line, self) => items.filter((o) => {
+    const dx = line.x2 - line.x1;
+    const dy = line.y2 - line.y1;
+    const at = Math.max(0, Math.min(1, ((o.x - line.x1) * dx + (o.y - line.y1) * dy) / (dx * dx + dy * dy || 1)));
+    return o !== self && Math.hypot(o.x - line.x1 - at * dx, o.y - line.y1 - at * dy) < o.r;
+  }).length;
   const inside = (rect) => rect.x >= bounds.x0 && rect.y >= bounds.y0 && rect.x + rect.w <= bounds.x1 && rect.y + rect.h <= bounds.y1;
 
   const cost = (rect, self) => {
@@ -188,7 +209,7 @@ export function placeLabels(items, bounds, options = {}) {
     if (!inside(rect)) total += 1e5;
     for (const other of taken) total += overlapArea(rect, other) * 40;
     // A label stays off the thin lines of the tracks too (about two pixels of cost for each pixel of line it covers).
-    for (const seg of options.segments || []) {
+    for (const seg of lines) {
       const length = Math.hypot(seg.x2 - seg.x1, seg.y2 - seg.y1);
       const steps = Math.max(1, Math.ceil(length / 3));
       for (let i = 0; i <= steps; i += 1) {
@@ -259,7 +280,8 @@ export function placeLabels(items, bounds, options = {}) {
       let best = null;
       for (const candidate of candidates(it)) {
         const rect = { x: candidate.x, y: candidate.y, w: candidate.w, h: candidate.h };
-        const c = cost(rect, it) + (candidate.leader ? 30 + near(it, rect) : 0);
+        let c = cost(rect, it) + (candidate.leader ? 30 + near(it, rect) : 0);
+        if (options.clearLeaders && candidate.leader) c += 300 * through(leaderTo(it, rect)) + 900 * over(leaderTo(it, rect), it);
         if (!best || c < best.c) best = { c, rect, leader: candidate.leader };
         if (c === 0) break;
       }
@@ -270,6 +292,7 @@ export function placeLabels(items, bounds, options = {}) {
       // A label that has to stand away from its marker is kept only for a marker important enough to need one.
       if (best.leader && (it.priority || 0) < (options.leaderMinPriority || 0)) continue;
       taken.push(best.rect);
+      if (options.clearLeaders && best.leader) lines.push(leaderTo(it, best.rect));
       placed.set(it.id, { ...best.rect, leader: best.leader });
       continue;
     }
@@ -298,6 +321,7 @@ export function placeLabels(items, bounds, options = {}) {
       // The same rule for a stacked label: with crowded labels omitted, one that would lie over another is dropped.
       if (options.omit && taken.some((other) => overlapArea(best.rects[i], other) > 4)) return;
       taken.push(best.rects[i]);
+      if (options.clearLeaders) lines.push(leaderTo(it, best.rects[i]));
       placed.set(it.id, { ...best.rects[i], leader: true });
     });
   }
@@ -701,7 +725,8 @@ export function createChart(container, spec) {
     geometry = { xs, plot };
 
     // ---- points
-    const markR = compact ? 5.5 : 6.5;
+    // The physics plots pack decades of results into a phone's width: smaller marks hide less.
+    const markR = compact ? (spec.roving ? 4.5 : 5.5) : 6.5;
     const trackLayer = s('g', { class: 'ch-tracks', 'aria-hidden': 'true' });
     const bars = s('g', { class: 'ch-bars', 'aria-hidden': 'true' });
     const leaders = s('g', { class: 'ch-leaders', 'aria-hidden': 'true' });
@@ -910,6 +935,12 @@ export function createChart(container, spec) {
     // ---- labels (measured in place, then moved off each other and off the markers)
     stage.querySelector('.ch-svg')?.remove();
     stage.insertBefore(node, tip);
+    // A y title too long for the chart's height (the projector's larger face) gives way to its short form.
+    if (spec.y.short) {
+      const title = node.querySelector('.ch-axis-title[transform]');
+      const middle = (plot.y0 + plot.y1) / 2;
+      if (title.getBBox().width > 2 * Math.min(middle, H - middle)) title.textContent = spec.y.short;
+    }
     // Band labels first: at the right end, above the band, else under it, else inside, clear of one another.
     const taken = [];
     for (const { part, top, bottom, right } of bandNames) {
@@ -942,7 +973,8 @@ export function createChart(container, spec) {
       textFor.set(point.id, t);
       let box = null;
       try { box = t.getBBox(); } catch (error) { box = null; }
-      const w = box && box.width > 0 ? box.width + 2 : estimateWidth(label, labelSize);
+      // Two names set side by side on the physics plots keep a space between them.
+      const w = (box && box.width > 0 ? box.width + 2 : estimateWidth(label, labelSize)) + (spec.roving ? 8 : 0);
       const hgt = box && box.height > 0 ? box.height : labelSize * 1.25;
       const part = next.get(point.id);
       items.push({ id: point.id, x: part.cx, y: part.cy, r: markR + 1, w, h: hgt, priority: point.priority || 0, side: point.labelSide || null });
@@ -974,14 +1006,14 @@ export function createChart(container, spec) {
         segments.push(bar, bar, bar); // a bar through a name is worse than a name set a little further off
       }
     }
-    const placement = placeLabels(items, { x0: plot.x0 + 2, y0: plot.y0 - 2, x1: plot.x1 + margin.right - 4, y1: plot.y1 - 2 }, { segments, obstacles: taken, omit: !!spec.omitCrowdedLabels, leaderMinPriority: compact ? (spec.compactLeaderMinPriority || 0) : 0 });
+    const placement = placeLabels(items, { x0: plot.x0 + 2, y0: plot.y0 - 2, x1: plot.x1 + margin.right - 4, y1: plot.y1 - 2 }, { segments, obstacles: taken, omit: !!spec.omitCrowdedLabels, clearLeaders: !!spec.roving, leaderMinPriority: compact ? (spec.compactLeaderMinPriority || 0) : 0 });
     for (const point of labelNodes) {
       const t = textFor.get(point.id);
       const spot = placement.get(point.id);
       const part = next.get(point.id);
       if (!spot) { t.remove(); continue; }
       const baseline = spot.y + spot.h * 0.76;
-      t.setAttribute('x', f1(spot.x + 1));
+      t.setAttribute('x', f1(spot.x + (spec.roving ? 5 : 1)));
       t.setAttribute('y', f1(baseline));
       if (spot.leader) {
         // From the marker's rim to the nearest edge of the label.

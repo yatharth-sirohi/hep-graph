@@ -62,9 +62,18 @@ export function printedNumber(text) {
     .trim();
 }
 
+const flat = (text) => text.replace(/²/g, '2').replace(/\^/g, '');
+
+/** A printed number without a unit the paper wrote after it (`2.58 × 10⁻⁴⁷ cm2`): the unit
+ * is said once, after it. */
+function withoutUnit(text, unit) {
+  if (!unit || !flat(text).endsWith(` ${flat(unit)}`)) return text;
+  return text.slice(0, text.lastIndexOf(' '));
+}
+
 /** `value` of a point as the paper printed it; the stored number where it was converted. */
-const printedValue = (point, asWritten, number) => (
-  typeof asWritten === 'string' && !point.conversion ? printedNumber(asWritten) : formatValue(number));
+const printedValue = (point, asWritten, number, unit) => (
+  typeof asWritten === 'string' && !point.conversion ? withoutUnit(printedNumber(asWritten), unit) : formatValue(number));
 
 function uncertaintyText(row, converted) {
   const text = String(row.as_written || '');
@@ -87,9 +96,9 @@ function uncertaintiesText(point) {
 }
 
 /** `[lo, hi]` of a plane coordinate in words: null is "to the edge of the plot". */
-function rangeText(value, written, point) {
-  if (!Array.isArray(value)) return printedValue(point, written, value);
-  const [lo, hi] = [0, 1].map((i) => (value[i] === null ? null : printedValue(point, (written || [])[i], value[i])));
+function rangeText(value, written, point, unit) {
+  if (!Array.isArray(value)) return printedValue(point, written, value, unit);
+  const [lo, hi] = [0, 1].map((i) => (value[i] === null ? null : printedValue(point, (written || [])[i], value[i], unit)));
   if (lo === null) return `up to ${hi}`;
   if (hi === null) return `${lo} and above`;
   return `${lo} to ${hi}`;
@@ -101,23 +110,23 @@ export function valueText(point, panel) {
   const written = point.as_written;
   switch (point.kind) {
     case 'value':
-      return join(printedValue(point, written, point.value), uncertaintiesText(point), unit);
+      return join(printedValue(point, written, point.value, unit), uncertaintiesText(point), unit);
     case 'interval': {
       const [a, b] = Array.isArray(written) ? written : [];
-      const range = join(`${printedValue(point, a, point.lo)} to ${printedValue(point, b, point.hi)}`, unit);
+      const range = join(`${printedValue(point, a, point.lo, unit)} to ${printedValue(point, b, point.hi, unit)}`, unit);
       return point.value === undefined ? range
-        : `${range}, best fit ${printedValue(point, point.value_as_written, point.value)}`;
+        : `${range}, best fit ${printedValue(point, point.value_as_written, point.value, unit)}`;
     }
     case 'limit':
-      return join(point.side === 'lower' ? 'more than' : 'less than', printedValue(point, written, point.value), unit);
+      return join(point.side === 'lower' ? 'more than' : 'less than', printedValue(point, written, point.value, unit), unit);
     case 'curve':
       return `${point.allowed ? 'Region' : 'Limit curve'} of ${point.segments.reduce((n, s) => n + s.length, 0)} points`;
     case 'bound':
-      return `${join(rangeText(point.y, point.as_written_y, point), unit)} at ${join(rangeText(point.x, point.as_written_x, point), xUnit)}`;
+      return `${join(rangeText(point.y, point.as_written_y, point, unit), unit)} at ${join(rangeText(point.x, point.as_written_x, point, xUnit), xUnit)}`;
     case 'best_fit': {
       const part = (axis, u) => {
         const bar = axis.minus !== undefined ? uncertaintyText({ ...axis, as_written: '' }, true) : '';
-        return join(printedValue(point, axis.as_written, axis.value), bar, u);
+        return join(printedValue(point, axis.as_written, axis.value, u), bar, u);
       };
       return `${part(point.y, unit)} at ${part(point.x, xUnit)}`;
     }
@@ -511,7 +520,7 @@ export function chartSpec(model, { compact = false } = {}) {
     title: model.panelName,
     description: describe(model),
     x: xAxis,
-    y: { kind: panel.y.kind, domain: y, label: compact ? shortAxisTitle(panel) : panel.y.label },
+    y: { kind: panel.y.kind, domain: y, label: compact ? shortAxisTitle(panel) : panel.y.label, short: shortAxisTitle(panel) },
     ...lists,
     legend: legendFor(model),
     roving: true,
@@ -581,7 +590,7 @@ export function papersOf(model) {
 }
 
 export function citationText(model, { link, accessed }) {
-  const values = papersOf(model).map(([, e]) => `${e.name} (${paperId(e.paper.paper)})`).join('; ');
+  const values = papersOf(model).map(([, e]) => `${e.name} (${paperId(e.paper.paper) || e.paper.sources?.[0]?.title || e.paper.paper?.title})`).join('; ');
   return `HEP Atlas, “${model.panelName}”, data version ${model.version}, ${link}, accessed ${accessed}. Values from: ${values}.`;
 }
 

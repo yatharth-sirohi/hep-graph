@@ -180,6 +180,15 @@ def test_model_marks_each_kind(made):
     assert words["bar"] == "3e-4 eV at up to 20 eV"
 
 
+def test_a_unit_is_said_once(real):
+    """A bound whose `as_written` carries the paper's unit does not get the unit twice."""
+    rows = [i["valueText"] for i in real["wimp-si/main"]["items"] if i["kind"] == "bound"]
+    assert len(rows) == 6
+    for text in rows:
+        assert text.count("cm") == 1 and text.count("GeV") == 1, text
+        assert "cm² at " in text and text.endswith(" GeV/c²"), text
+
+
 def test_superseded_is_hollow(made):
     points = marks(made["made/history"], "points")
     assert points["old"]["hollow"] is True and points["value"]["hollow"] is False

@@ -122,6 +122,8 @@
 .pp-table td:nth-child(2) { width: 22%; }
 .pp-table td:nth-child(4) { width: 34%; }
 .pp-notdrawn td:nth-child(2) { width: 36%; }
+.pp-notdrawn td:nth-child(3) { width: 28%; }
+.pp-notdrawn td:nth-child(4) { width: 18%; }
 .pp-name, .pp-sub, .pp-locator { display: block; }
 .pp-sub, .pp-locator { color: var(--muted); font-size: var(--text-xs); font-weight: 400; margin-top: 2px; }
 .pp-number { display: block; font-variant-numeric: tabular-nums; }
