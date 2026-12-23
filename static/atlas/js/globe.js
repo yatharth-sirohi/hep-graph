@@ -2378,6 +2378,10 @@ export function createGlobe(container, {
       rebuildVisibleLayer();
       if (next && fly) flyToSelection();
     },
+    /** Stop drawing while the globe is off screen (a view holds the stage), and start again. */
+    setPaused(paused) {
+      if (paused) globe.pauseAnimation(); else globe.resumeAnimation();
+    },
     resize() {
       const width = container.clientWidth;
       const height = container.clientHeight;

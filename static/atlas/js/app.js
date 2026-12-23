@@ -710,6 +710,7 @@ async function main() {
     // (views/host.js) holds the whole stage. A view loads its module only now.
     const viewRoute = current.entity && current.entity.type === 'view' ? current.entity : null;
     const mainEl = document.getElementById('atlas-main');
+    globeApi?.setPaused(!!viewRoute); // hidden, it would still draw every frame
     mainEl.classList.toggle('is-view-route', !!viewRoute);
     document.body.classList.toggle('is-view-route', !!viewRoute);
     if (viewRoute) {
