@@ -88,9 +88,40 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:colliders2-besiii-brief-introduction",
-    "src:colliders2-besiii-detector-nim-arxiv"
+    "src:colliders2-besiii-detector-nim-arxiv",
+    "src:bes-iii-cas-facility-page"
   ],
   "specs": {
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "9 m",
+      "locator": "Facility page on BESIII, first paragraph",
+      "note": "The whole BESIII spectrometer.",
+      "quote": "It has a total length of 11 meters, a width of 6.5 meters, a height of 9 meters, and a total weight of approximately 800 tons.",
+      "sources": [
+        "src:bes-iii-cas-facility-page"
+      ],
+      "unit": "m",
+      "value": 9,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "11 m",
+      "locator": "Facility page on BESIII, first paragraph",
+      "note": "The whole BESIII spectrometer.",
+      "quote": "It has a total length of 11 meters, a width of 6.5 meters, a height of 9 meters, and a total weight of approximately 800 tons.",
+      "sources": [
+        "src:bes-iii-cas-facility-page"
+      ],
+      "unit": "m",
+      "value": 11,
+      "verified_at": "2026-12-22"
+    },
     "solenoid_field": {
       "approx": false,
       "confidence": "verified",
@@ -105,6 +136,21 @@
       "unit": "T",
       "value": 1.0,
       "verified_at": "2026-10-26"
+    },
+    "width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "6.5 m",
+      "locator": "Facility page on BESIII, first paragraph",
+      "note": "The whole BESIII spectrometer.",
+      "quote": "It has a total length of 11 meters, a width of 6.5 meters, a height of 9 meters, and a total weight of approximately 800 tons.",
+      "sources": [
+        "src:bes-iii-cas-facility-page"
+      ],
+      "unit": "m",
+      "value": 6.5,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "shutdown",

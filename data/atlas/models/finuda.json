@@ -1,0 +1,70 @@
+{
+  "configuration": {
+    "sources": [
+      "src:colliders2-franzini-moulson-physics-of-dafne-arxiv"
+    ],
+    "text": "This model shows one part of FINUDA: the superconducting solenoid. The iron yoke around it is not drawn."
+  },
+  "detector_id": "detector:finuda",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the solenoid"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.1 m",
+          "locator": "arXiv:hep-ex/0606033, section on FINUDA",
+          "note": "Superconducting solenoid.",
+          "quote": "A superconducting solenoid 1.5 m in radius and 2.1 m in length surrounds the entire experiment and provides a 1 T magnetic field.",
+          "sources": [
+            "src:colliders2-franzini-moulson-physics-of-dafne-arxiv"
+          ],
+          "unit": "m",
+          "value": 2.1,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.5 m",
+          "locator": "arXiv:hep-ex/0606033, section on FINUDA",
+          "note": "Superconducting solenoid.",
+          "quote": "A superconducting solenoid 1.5 m in radius and 2.1 m in length surrounds the entire experiment and provides a 1 T magnetic field.",
+          "sources": [
+            "src:colliders2-franzini-moulson-physics-of-dafne-arxiv"
+          ],
+          "unit": "m",
+          "value": 1.5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "solenoid",
+      "name": "Superconducting solenoid",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A coil that fills the space inside it with a magnetic field, so that the tracks of charged particles bend and their momentum can be measured."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Iron yoke and end caps",
+      "reason": "No size of the yoke was found in the sources read."
+    },
+    {
+      "name": "Targets, trackers and scintillator barrels",
+      "reason": "They sit inside the solenoid."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "finuda",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}
