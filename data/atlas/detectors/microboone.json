@@ -74,6 +74,36 @@
     "src:microboone-fermilab-news-2025-no-sterile"
   ],
   "specs": {
+    "active_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "2.33 m",
+      "locator": "arXiv:1612.05824, section on the time projection chamber",
+      "note": "Active volume of the time projection chamber, inside the cryostat.",
+      "quote": "(2.33 m height)×(2.56 m width)×(10.37 m length) rectangular solid defines the 61.8 m3 active",
+      "sources": [
+        "src:microboone-detector-paper-2017"
+      ],
+      "unit": "m",
+      "value": 2.33,
+      "verified_at": "2026-12-22"
+    },
+    "active_length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "10.37 m",
+      "locator": "arXiv:1612.05824, section on the time projection chamber",
+      "note": "Active volume of the time projection chamber, inside the cryostat.",
+      "quote": "(2.33 m height)×(2.56 m width)×(10.37 m length) rectangular solid defines the 61.8 m3 active",
+      "sources": [
+        "src:microboone-detector-paper-2017"
+      ],
+      "unit": "m",
+      "value": 10.37,
+      "verified_at": "2026-12-22"
+    },
     "active_mass": {
       "approx": false,
       "confidence": "verified",
@@ -88,6 +118,21 @@
       "unit": "t",
       "value": 90,
       "verified_at": "2026-10-25"
+    },
+    "active_width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "2.56 m",
+      "locator": "arXiv:1612.05824, section on the time projection chamber",
+      "note": "Active volume of the time projection chamber, inside the cryostat.",
+      "quote": "(2.33 m height)×(2.56 m width)×(10.37 m length) rectangular solid defines the 61.8 m3 active",
+      "sources": [
+        "src:microboone-detector-paper-2017"
+      ],
+      "unit": "m",
+      "value": 2.56,
+      "verified_at": "2026-12-22"
     },
     "baseline": {
       "approx": false,

@@ -1,75 +1,98 @@
 {
-  "schema": "hep-atlas/0.2",
-  "id": "result:daya-bay-observation-2012",
-  "type": "result",
-  "name": "Observation of electron-antineutrino disappearance at Daya Bay",
   "aliases": [],
-  "experiment_ids": ["experiment:daya-bay"],
-  "collaboration_ids": ["collaboration:daya-bay"],
-  "facility_ids": ["facility:daya-bay-reactor-neutrino-lab"],
-  "detector_ids": ["detector:daya-bay-antineutrino-detectors"],
+  "claim": {
+    "locator": "Phys. Rev. Lett. 108, 171803 (2012), title",
+    "quote": "Observation of electron-antineutrino disappearance at Daya Bay",
+    "sources": [
+      "src:daya-bay-discovery-2012"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:daya-bay"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "B"
+  },
   "date": {
-    "value": "2012-03-08",
-    "sources": ["src:daya-bay-discovery-2012"],
-    "verified_at": "2026-10-25",
     "confidence": "verified",
     "locator": "arXiv:1203.1669, submission history",
     "note": "Preprint submission date; the PRL publication (108, 171803) followed in 2012.",
-    "quote": "Submitted on 8 Mar 2012 (v1)"
+    "quote": "Submitted on 8 Mar 2012 (v1)",
+    "sources": [
+      "src:daya-bay-discovery-2012"
+    ],
+    "value": "2012-03-08",
+    "verified_at": "2026-10-25"
   },
   "date_kind": "preprint",
-  "topic_ids": ["topic:reactor-neutrinos", "topic:neutrino-oscillations"],
-  "result_type": "observation",
-  "title": "Observation of electron-antineutrino disappearance at Daya Bay",
-  "claim": {
-    "quote": "Observation of electron-antineutrino disappearance at Daya Bay",
-    "locator": "Phys. Rev. Lett. 108, 171803 (2012), title",
-    "sources": ["src:daya-bay-discovery-2012"]
-  },
-  "summary": {
-    "plain": "Daya Bay measured a non-zero value of the neutrino mixing angle θ13, with a significance of 5.2σ. It compared antineutrinos from six nuclear reactors in detectors at near and far sites: fewer arrived at the far site, about 1.6 kilometres away, than expected without oscillation.",
-    "technical": "Six antineutrino detectors in two near (flux-weighted baselines 470 m and 576 m) and one far (1648 m) underground halls; 43,000 ton-GW_th-day livetime exposure in 55 days, 10416 (80376) electron antineutrino candidates at the far (near) hall. The ratio of observed to expected antineutrinos at the far hall is R = 0.940 ± 0.011(stat) ± 0.004(syst); a rate-only analysis finds sin²2θ13 = 0.092 ± 0.016(stat) ± 0.005(syst) in a three-neutrino framework, and a non-zero θ13 with a significance of 5.2 standard deviations."
-  },
-  "why_it_matters": {
-    "value": "The paper's introduction says that of the three mixing angles θ13 was the least known before this result; Daya Bay reports a non-zero value with a significance of 5.2 standard deviations.",
-    "sources": ["src:daya-bay-discovery-2012"],
-    "verified_at": "2026-10-25",
-    "confidence": "verified",
-    "quote": "The Daya Bay Reactor Neutrino Experiment has measured a non-zero value for the neutrino mixing angle θ13 with a significance of 5.2 standard deviations. ... Of these mixing angles, θ13 is the least known.",
-    "note": ""
-  },
+  "detector_ids": [
+    "detector:daya-bay-antineutrino-detectors"
+  ],
+  "experiment_ids": [
+    "experiment:daya-bay"
+  ],
+  "facility_ids": [
+    "facility:daya-bay-reactor-neutrino-lab"
+  ],
+  "hepdata": null,
+  "id": "result:daya-bay-observation-2012",
   "key_value": null,
   "key_value_text": {
-    "value": "far-hall observed/expected ratio R = 0.940 ± 0.011(stat) ± 0.004(syst); non-zero θ13 with a significance of 5.2σ",
-    "sources": ["src:daya-bay-discovery-2012"],
-    "verified_at": "2026-10-25",
     "confidence": "verified",
+    "note": "",
     "quote": "R=0.940±0.011(stat)±0.004(syst)",
-    "note": ""
+    "sources": [
+      "src:daya-bay-discovery-2012"
+    ],
+    "value": "far-hall observed/expected ratio R = 0.940 ± 0.011(stat) ± 0.004(syst); non-zero θ13 with a significance of 5.2σ",
+    "verified_at": "2026-10-25"
   },
-  "significance": {
-    "value": "5.2σ (no-oscillation hypothesis excluded)",
-    "sources": ["src:daya-bay-discovery-2012"],
-    "verified_at": "2026-09-17",
-    "confidence": "verified",
-    "quote": "5.2 standard deviations",
-    "note": ""
+  "links": {
+    "website": null
   },
+  "name": "Observation of electron-antineutrino disappearance at Daya Bay",
+  "notes": [],
+  "official_url": null,
   "publication": {
     "arxiv": "1203.1669",
     "doi": "10.1103/PhysRevLett.108.171803",
     "url": "https://arxiv.org/abs/1203.1669"
   },
   "publication_source_id": "src:daya-bay-discovery-2012",
-  "official_url": null,
-  "hepdata": null,
-  "links": {
-    "website": null
+  "result_type": "observation",
+  "schema": "hep-atlas/0.2",
+  "significance": {
+    "confidence": "verified",
+    "note": "",
+    "quote": "5.2 standard deviations",
+    "sources": [
+      "src:daya-bay-discovery-2012"
+    ],
+    "value": "5.2σ (no-oscillation hypothesis excluded)",
+    "verified_at": "2026-09-17"
   },
-  "notes": [],
-  "sources": ["src:daya-bay-discovery-2012"],
-  "coverage": {
-    "tier": "B",
-    "researched": "partial"
+  "sources": [
+    "src:daya-bay-discovery-2012"
+  ],
+  "summary": {
+    "plain": "Daya Bay measured a non-zero value of the neutrino mixing angle θ13, with a significance of 5.2σ. It compared antineutrinos from six nuclear reactors in detectors at near and far sites: fewer arrived at the far site, about 1.6 kilometres away, than expected without oscillation.",
+    "technical": "Six antineutrino detectors in two near (flux-weighted baselines 470 m and 576 m) and one far (1648 m) underground halls; 43,000 ton-GW_th-day livetime exposure in 55 days, 10416 (80376) electron antineutrino candidates at the far (near) hall. The ratio of observed to expected antineutrinos at the far hall is R = 0.940 ± 0.011(stat) ± 0.004(syst); a rate-only analysis finds sin²2θ13 = 0.092 ± 0.016(stat) ± 0.005(syst) in a three-neutrino framework, and a non-zero θ13 with a significance of 5.2 standard deviations."
+  },
+  "title": "Observation of electron-antineutrino disappearance at Daya Bay",
+  "topic_ids": [
+    "topic:reactor-neutrinos",
+    "topic:neutrino-oscillations"
+  ],
+  "type": "result",
+  "why_it_matters": {
+    "confidence": "verified",
+    "note": "",
+    "quote": "The Daya Bay Reactor Neutrino Experiment has measured a non-zero value for the neutrino mixing angle θ13 with a significance of 5.2 standard deviations. ... Of these mixing angles, θ13 is the least known.",
+    "sources": [
+      "src:daya-bay-discovery-2012"
+    ],
+    "value": "The paper's introduction says that of the three mixing angles θ13 was the least known before this result; Daya Bay reports a non-zero value with a significance of 5.2 standard deviations.",
+    "verified_at": "2026-10-25"
   }
 }

@@ -1,0 +1,47 @@
+{
+  "configuration": {
+    "sources": [
+      "src:geo-reactors-daya-bay-nim-2016"
+    ],
+    "text": "One of the eight identical antineutrino detector modules, as described in the Daya Bay detector system paper."
+  },
+  "detector_id": "detector:daya-bay-antineutrino-detectors",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the main vessel"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_in": {
+          "from_spec": "central_detector_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        }
+      },
+      "form": "cylinder",
+      "id": "vessel",
+      "name": "Steel vessel of one detector module",
+      "role": "target_volume",
+      "shape": "vessel",
+      "what": "The steel tank of one module, holding two nested acrylic vessels of scintillator inside mineral oil, watched by light sensors."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Acrylic vessels, light sensors and reflectors",
+      "reason": "This outline shows the steel vessel only."
+    },
+    {
+      "name": "The other seven modules and the water pools",
+      "reason": "One module is drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "daya-bay-antineutrino-detectors",
+  "template": "scintillator-sphere",
+  "type": "detector_model"
+}

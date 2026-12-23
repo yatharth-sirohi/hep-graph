@@ -1,0 +1,52 @@
+{
+  "configuration": {
+    "sources": [
+      "src:dune-nd-cdr"
+    ],
+    "text": "The proposed liquid-argon part (ND-LAr) of the near detector, as in the 2021 conceptual design report."
+  },
+  "detector_id": "detector:dune-near-detector",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the liquid-argon active volume"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "active_height"
+        },
+        "length": {
+          "from_spec": "active_length"
+        },
+        "width": {
+          "from_spec": "active_width"
+        }
+      },
+      "id": "active-volume",
+      "name": "ND-LAr liquid-argon active volume",
+      "role": "target_volume",
+      "shape": "box",
+      "what": "The liquid argon where neutrinos from the nearby beam source are recorded before oscillations have had a long distance to act."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Gaseous-argon spectrometer (ND-GAr)",
+      "reason": "No outer sizes entered; it stands downstream of the drawn volume."
+    },
+    {
+      "name": "On-axis beam monitor (SAND)",
+      "reason": "No outer sizes entered; it stands further downstream."
+    },
+    {
+      "name": "ND-LAr cryostat",
+      "reason": "This outline shows the liquid-argon active volume only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "dune-near-detector",
+  "template": "lar-box",
+  "type": "detector_model"
+}
