@@ -47,6 +47,9 @@ const SHOWER = { em: 0.25, had: 0.45 }; // half angle of the drawn cone, radians
 const SHOWER_LINES = 12;
 const SHOWER_REACH = 0.6; // of the layer's depth
 const END_DEPTH = 0.25; // a particle's end is a quarter of the way into the layer
+// A muon under this many times the calorimeters' loss gets a note that a real one might not get
+// so far: the line says every muon above the loss leaves, and near it that is too kind.
+const LITTLE_TO_SPARE = 2;
 const BEYOND = 1.05; // a particle that leaves is drawn this far out, in outer radii
 
 const zOf = (g) => g.at?.[2] ?? 0;
@@ -134,7 +137,7 @@ export function trace(det, { kind, energy, charge = -1, phi = 0 }) {
   const radius = q ? curveRadius(energy, det.tesla) : null;
   const coil = det.coilRadius;
   let ending = what.ends;
-  if (ending === 'muon') ending = energy < det.muonLoss ? 'had' : 'through';
+  if (ending === 'muon') ending = energy <= det.muonLoss ? 'had' : 'through'; // at the loss itself, nothing is left
   const layerFor = { em: det.em, had: det.had }[ending] ?? null;
 
   const polar = (r, a) => [r * Math.cos(a), r * Math.sin(a)];
@@ -183,8 +186,10 @@ export function trace(det, { kind, energy, charge = -1, phi = 0 }) {
 
   if (ending === 'through' || ending === 'none') {
     const r = det.outer * BEYOND;
+    const note = ending === 'through' && energy < LITTLE_TO_SPARE * det.muonLoss
+      ? 'It had little energy to spare after the calorimeters. A real muon like this might not get so far.' : '';
     const marks = ending === 'through' ? det.muon.map((l) => at((l.geom.r0 + l.geom.r1) / 2).point) : [];
-    return result({ outcome: ending === 'none' ? 'left' : 'through', layer: null, points: pathTo(r), marks });
+    return result({ outcome: ending === 'none' ? 'left' : 'through', layer: null, points: pathTo(r), marks, note });
   }
 
   const { r0, r1 } = layerFor.geom;
@@ -193,7 +198,8 @@ export function trace(det, { kind, energy, charge = -1, phi = 0 }) {
   const { point, heading } = at(end);
   const length = Math.min(SHOWER_REACH * (r1 - r0), r1 - end);
   const half = SHOWER[ending];
-  const shower = Array.from({ length: SHOWER_LINES }, (_, i) => {
+  // A muon runs out of energy bit by bit; it makes no shower.
+  const shower = Array.from({ length: kind === 'muon' ? 0 : SHOWER_LINES }, (_, i) => {
     const a = heading + half * ((2 * i) / (SHOWER_LINES - 1) - 1);
     const l = length * (i % 2 ? 0.7 : 1);
     return [point, [point[0] + l * Math.cos(a), point[1] + l * Math.sin(a)]];
@@ -204,7 +210,7 @@ export function trace(det, { kind, energy, charge = -1, phi = 0 }) {
 /** What the page says it leaves out, for this detector. */
 export function simplifications(det) {
   const outside = det.had.geom.r0 < det.coilRadius
-    ? 'In the real iron yoke outside the coil, muons bend back the other way.'
+    ? 'In the real iron yoke outside the coil, muons bend back the other way and lose more energy; neither is shown.'
     : 'The outer toroid magnets, which bend muons along the beam direction, are not shown bending the track.';
   return [
     'It shows one particle at a time. A real collision makes hundreds.',
@@ -212,7 +218,7 @@ export function simplifications(det) {
     `The field is the same everywhere inside the coil and zero outside it. ${outside}`,
     'The sources say the field runs along the beam, not which way. The drawing points it towards you, so the side a track turns to is a choice. That opposite charges turn opposite ways is not.',
     'Energy is treated as momentum times the speed of light. That is close for light particles and poor for a slow neutron.',
-    `Real particles lose energy on the way; here each curve keeps one radius. Here no muon under ${det.muonLoss} GeV reaches the muon system and every muon from ${det.muonLoss} GeV does (the sourced loss is ${det.muonLossQuantity.display}); real ones vary.`,
+    `Real particles lose energy on the way; here each curve keeps one radius. Here every muon above ${det.muonLoss} GeV reaches the muon system and leaves, and no other does (the sourced loss is ${det.muonLossQuantity.display}). Real ones vary.`,
     'Some hadrons start their shower early, and a few get through. Electrons and photons can begin to shower in the tracker.',
     'Where a particle stops, the shower shapes and the muon hits are drawings. The speed is not real.',
     'Only a thin slice across the middle is drawn: the barrel layers around the beam. End caps and other parts are not.',

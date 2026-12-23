@@ -101,6 +101,11 @@ def test_bend_directions(bundles):
     for (ax, ay), (bx, by) in zip(plus["points"], minus["points"]):
         assert ax == pytest.approx(bx, abs=1e-9)
         assert ay == pytest.approx(-by, abs=1e-9)
+    # It turns that way from the start, and leaves the coil in the direction it was going.
+    assert all(y < 0 for _x, y in plus["points"][1:])
+    way = [math.atan2(y1 - y0, x1 - x0) for (x0, y0), (x1, y1) in zip(plus["points"], plus["points"][1:])]
+    steps = [b - a for a, b in zip(way, way[1:])]
+    assert all(-0.03 < step < 0 for step in steps)
 
 
 @needs_node
@@ -148,8 +153,16 @@ def test_thresholds_of_correction_1(bundles):
     assert (two_and_a_half["outcome"], two_and_a_half["layer"]) == ("stopped", "hcal-barrel")
     assert two_and_a_half["sentence"] == "The muon ran out of energy before the muon system."
     assert five["outcome"] == "through"
+    # At the loss itself (3 GeV) nothing is left; just above it, the page says a real one might not get so far.
+    three, just_above, twenty = cms("muon", 3, 3.5, 20)
+    assert (three["outcome"], three["layer"]) == ("stopped", "hcal-barrel")
+    assert just_above["outcome"] == "through" and "might not get so far" in just_above["note"]
+    assert twenty["outcome"] == "through" and not twenty["note"]
+    # A muon that runs out of energy makes no shower; a pion that ends in the same layer does.
+    assert not two_and_a_half["shower"] and not three["shower"]
     soft, hard = cms("pion", 0.9, 1.2)
     assert (soft["outcome"], hard["outcome"], hard["layer"]) == ("curled", "stopped", "hcal-barrel")
+    assert hard["shower"]
 
 
 @needs_node

@@ -254,7 +254,7 @@ export async function mount(ctx) {
   });
   host.body.append(root);
   host.method.append(
-    h('p', {}, 'A charged particle in a magnetic field goes round a circle of radius r = p / (0.3 × B) metres, with p in GeV/c and B in tesla. Inside the coil the path is that arc; outside it is a straight line. Particles with no charge go straight.'),
+    h('p', {}, 'A charged particle in a magnetic field goes round a circle of radius r = p / (0.3 × B) metres, with p in GeV/c and B in tesla, for one unit of charge; 0.3 is the speed of light in these units. Inside the coil the path is that arc; outside it is a straight line. Particles with no charge go straight.'),
     h('p', {}, 'A charged particle whose circle does not reach as far as the coil, or the part it would end in, turns back inside the tracker. Electrons and photons end in the electromagnetic calorimeter, hadrons in the hadron calorimeter, a quarter of the way into it.'),
   );
 
