@@ -416,7 +416,10 @@ function mark(entry, offset, { shift = 0, labelled = true } = {}) {
   }
   out.x = point.year + shift;
   out.y = point.value === undefined ? null : less(point.value);
-  if (point.value === undefined) out.shape = 'none';
+  if (point.value === undefined) {
+    out.shape = 'none';
+    out.dash = DASHES[entry.style ?? 0] || undefined; // no mark to carry the series' shape
+  }
   if (point.kind === 'limit') out.arrow = point.side === 'lower' ? 'up' : 'down';
   else if (bar) out.yErr = bar;
   const stat = (point.uncertainties || []).find((u) => u.type === 'stat');
@@ -434,7 +437,8 @@ export function legendFor(model) {
     if (entry.style === null || shown.has(entry.series.id)) continue;
     const own = items.filter((i) => i.series.id === entry.series.id);
     const marked = own.find((i) => i.kind === 'point' || (i.kind === 'bound' && !Array.isArray(i.point.x) && !Array.isArray(i.point.y)));
-    const lined = own.some((i) => i.kind === 'curve' || (i.kind === 'bound' && i !== marked));
+    const bare = own.some((i) => i.kind === 'point' && i.point.kind === 'interval' && i.point.value === undefined);
+    const lined = bare || own.some((i) => i.kind === 'curve' || (i.kind === 'bound' && i !== marked));
     shown.set(entry.series.id, {
       text: entry.series.label, tone: entry.tone,
       shape: marked ? (marked.point.kind === 'best_fit' ? 'star' : entry.shape) : undefined,

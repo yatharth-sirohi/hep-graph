@@ -16,6 +16,7 @@ STYLESHEETS = [
     ROOT / "static" / "atlas" / "atlas.css",
     ROOT / "static" / "atlas" / "globe.css",
     ROOT / "static" / "atlas" / "views.css",
+    ROOT / "static" / "atlas" / "plots.css",
     ROOT / "static" / "atlas" / "research.css",
     ROOT / "static" / "atlas" / "tours.css",
     ROOT / "static" / "atlas" / "phone.css",

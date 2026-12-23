@@ -18,6 +18,7 @@
 //   point.arrow: 'up' | 'down'                    a limit: a 22 px arrow from the mark, in place of the y bar
 //   point.shape: 'triangle-down' | 'pentagon' | 'star' | 'none'    'none' is a bar with no mark (y may then be left out)
 //   point.role: 'button'                          with no href; Space then works like Enter
+//   point.dash: '8 4'                             with shape 'none': the bar's dashes, to tell its series by
 //   bands:  [{ id, y: [lo, hi], x?: [lo, hi], line?, hatched?, label, tone, aria, tip }]
 //           behind the marks, labelled at the right end; hatched (a prediction) unless hatched is false (an average);
 //           `line` is the y of a centre line
@@ -861,6 +862,7 @@ export function createChart(container, spec) {
       };
       // A bar with no mark carries its series' tone itself: nothing else on it can.
       if (err && !point.arrow) bar = addBar(barPath(pixel(ys, err[0]), pixel(ys, err[1]), cx, inY, true), point.shape === 'none' && point.tone ? `ch-errbar-bare ch-tone-${point.tone}` : '');
+      if (bar && point.shape === 'none' && point.dash) bar.setAttribute('stroke-dasharray', point.dash);
       if (point.xErr) addBar(barPath(pixel(xs, point.xErr[0]), pixel(xs, point.xErr[1]), cy, inX, false), 'ch-errbar-x');
       if (point.yErrInner && !point.arrow) {
         const d = point.yErrInner.map((v) => pixel(ys, v)).filter((y) => !clip(y, ...inY).out).map((y) => `M${f1(cx - 4)} ${f1(y)}h8`).join('');

@@ -1,0 +1,464 @@
+/* The physics plot page (static/atlas/js/views/plot*.js), in a browser.
+     HEP_URL=http://127.0.0.1:8790 node tests/browser_atlas_plots.cjs
+   Every plot of data/atlas, drafts too, is built by this file from the data and served to the
+   page in place of the published bundles, so the checks do not wait for a plot to be
+   published.  Marks are read back through the axes' own tick labels: a mark must sit AT its
+   value, not merely exist. */
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { execFileSync } = require("node:child_process");
+const { chromium, webkit, firefox } = require("playwright");
+
+const base = process.env.HEP_URL || "http://127.0.0.1:8790";
+const ROOT = path.join(__dirname, "..");
+const SIZES = { desktop: { width: 1440, height: 900 }, phone: { width: 390, height: 844 } };
+
+const built = JSON.parse(execFileSync(process.env.PYTHON || "python", ["-c", `
+import datetime as dt, json
+from hepgraph.atlas import load, plots, validate
+atlas = load.load_atlas(load.DATA_DIR)
+ctx = validate._Context(atlas=atlas, build_date=dt.date(2026, 12, 22), raw=validate._RawIndex(), selection="2026-12")
+print(json.dumps(plots.build_bundles(ctx, drafts=True)))
+`], { cwd: ROOT, maxBuffer: 1 << 28 }).toString());
+
+// A test-only upper limit, so that an arrow that points down is on a page whatever is researched.
+{
+  const half = built["plots/double-beta-decay.json"];
+  const point = half.panels[0].points[0];
+  const mass = built["plots/neutrino-mass--direct.json"];
+  if (!mass.panel.points.length) {
+    mass.panel.points.push({ ...point, panel: "direct", series: mass.panel.series[0].id, side: "upper", value: 0.45, as_written: "0.45", unit: "eV" });
+    mass.papers[point.from] = half.papers[point.from];
+    built["plots/neutrino-mass.json"].panels.find((p) => p.id === "direct").counts.points = 1;
+  }
+}
+for (const bundle of Object.values(built)) bundle.version = "test";
+
+/** Each plot as the loader hands it to the page: `{ slug: { panels: [...], papers } }`. */
+const PLOTS = Object.fromEntries(Object.values(built).filter((b) => b.panels).map((bundle) => {
+  const papers = { ...bundle.papers };
+  const panels = bundle.panels.map((panel) => {
+    if (!panel.bundle) return panel;
+    Object.assign(papers, built[panel.bundle].papers);
+    return built[panel.bundle].panel;
+  });
+  return [bundle.plot, { ...bundle, panels, papers }];
+}));
+const PANELS = Object.values(PLOTS).flatMap((plot) => plot.panels.map((panel) => ({ plot, panel })));
+const FILLED = PANELS.filter(({ panel }) => panel.points.length);
+const address = (plot, panel) => `/atlas/view/plot/${plot.plot}${panel.id === "main" ? "" : `/${panel.id}`}`;
+const panelOf = (slug, id = "main") => PLOTS[slug].panels.find((p) => p.id === id);
+
+const results = [];
+
+(async () => {
+  const browser = await { chromium, webkit, firefox }[process.env.HEP_BROWSER || "chromium"].launch();
+  const manifest = await (await fetch(`${base}/atlas/generated/manifest.json`)).json();
+  for (const name of Object.keys(built)) {
+    if (Array.isArray(manifest.bundles)) { if (!manifest.bundles.includes(name)) manifest.bundles.push(name); } else manifest.bundles[name] = manifest.bundles[name] || {};
+  }
+
+  async function open(route, { size = "desktop", block = null } = {}) {
+    const context = await browser.newContext({ viewport: SIZES[size], hasTouch: size === "phone", acceptDownloads: true });
+    const page = await context.newPage();
+    page.setDefaultTimeout(60000);
+    const errors = [];
+    const fetched = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    // A draft has no page of its own on this server, so its address answers 404 and draws all the same.
+    page.on("console", (message) => { if (message.type() === "error" && !/status of 404|ERR_FAILED/.test(message.text())) errors.push(message.text()); });
+    await page.route("**/atlas/generated/manifest.json", (request) => request.fulfill({ json: manifest }));
+    const state = { blocked: !!block };
+    await page.route("**/atlas/generated/plots/**", (request) => {
+      const name = new URL(request.request().url()).pathname.split("/generated/")[1];
+      fetched.push(name);
+      if (state.blocked && block.test(name)) return request.abort();
+      return built[name] ? request.fulfill({ json: built[name] }) : request.fulfill({ status: 404, body: "" });
+    });
+    if (route) await page.goto(base + route);
+    return { context, page, errors, fetched, state };
+  }
+  const drawn = (page) => page.locator(".pp-chart .ch-svg").waitFor();
+
+  async function check(name, fn) {
+    if (process.env.ONLY && !new RegExp(process.env.ONLY).test(name)) return;
+    try {
+      await fn();
+      console.log(`PASS ${name}`);
+      results.push(true);
+    } catch (error) {
+      console.log(`FAIL ${name}\n  ${String((error && error.stack) || error).slice(0, 2000)}`);
+      results.push(false);
+      await Promise.all(browser.contexts().map((context) => context.close()));
+    }
+  }
+
+  /** The chart's own axes, read from its tick labels, and every mark and curve in pixels. */
+  const readChart = (page) => page.evaluate(() => {
+    const svg = document.querySelector(".pp-chart .ch-svg");
+    const SUPER = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+    const number = (text, log) => {
+      if (log && text.startsWith("10")) {
+        const power = text.slice(2);
+        if (!power) return 1;
+        return Number(`1e${[...power].map((c) => (c === "⁻" ? "-" : SUPER.indexOf(c))).join("")}`);
+      }
+      return text === "1" && log ? 0 : Number(text.replace(/,/g, "").replace("−", "-"));
+    };
+    const ticks = [...svg.querySelectorAll(".ch-axes .ch-tick-label")];
+    const xTicks = ticks.filter((t) => t.getAttribute("text-anchor") === "middle");
+    const yTicks = ticks.filter((t) => t.getAttribute("text-anchor") === "end");
+    const lines = [...svg.querySelectorAll(".ch-axes .ch-axis-line")].map((l) => ["x1", "x2", "y1", "y2"].map((a) => Number(l.getAttribute(a))));
+    const plot = { x0: lines[0][0], x1: lines[0][1], y0: lines[1][2], y1: lines[1][3] };
+    const marks = [...svg.querySelectorAll(".ch-points .ch-point")].map((a) => {
+      const at = /translate\(([-\d.]+) ([-\d.]+)\)/.exec(a.querySelector("g").getAttribute("transform"));
+      const shape = a.querySelector(".ch-mark");
+      return { id: a.dataset.id, x: Number(at[1]), y: Number(at[2]), arrow: a.querySelector(".ch-arrow")?.getAttribute("d") || null,
+        outline: shape ? `${shape.tagName}:${(shape.getAttribute("d") || "").replace(/[-\d.]+/g, "n")}` : null };
+    });
+    const pathsOf = (selector) => Object.fromEntries([...svg.querySelectorAll(selector)].map((a) => {
+      const line = a.querySelector(".ch-curve-line");
+      return [a.dataset.id, line && { dash: line.getAttribute("stroke-dasharray"),
+        points: (line.getAttribute("d").match(/[-\d.]+ [-\d.]+/g) || []).map((p) => p.split(" ").map(Number)) }];
+    }));
+    const bounds = [...svg.querySelectorAll(".ch-bound")].map((a) => {
+      const g = a.querySelector("g g") || a.querySelector("g");
+      const at = a.querySelector(".ch-mark") && /translate\(([-\d.]+) ([-\d.]+)\)/.exec(a.querySelector(".ch-mark").parentNode.getAttribute("transform"));
+      return { id: a.dataset.id, x: at ? Number(at[1]) : null, y: at ? Number(at[2]) : null, g: !!g };
+    });
+    return {
+      plot,
+      xTicks: xTicks.map((t) => [t.textContent, Number(t.getAttribute("x"))]),
+      // A tick label stands 0.35 of its size under its line.
+      yTicks: yTicks.map((t) => [t.textContent, Number(t.previousElementSibling.getAttribute("y1"))]),
+      marks, bounds, curves: pathsOf(".ch-curve"),
+      bars: [...svg.querySelectorAll(".ch-bars path:not(.ch-errbar-x):not(.ch-errbar-inner)")].map((p) => p.getAttribute("d")),
+      number: null,
+    };
+  });
+
+  /** value -> pixel, fitted to the ticks of one axis. */
+  function axisScale(ticks, log) {
+    const SUPER = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+    const value = (text) => {
+      if (log && /^10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]*$/.test(text)) {
+        const power = [...text.slice(2)].map((c) => (c === "⁻" ? "-" : SUPER.indexOf(c))).join("");
+        return power ? Number(`1e${power}`) : 10;
+      }
+      return Number(text.replace(/,/g, "").replace("−", "-"));
+    };
+    const pairs = ticks.map(([text, pixel]) => [log ? Math.log10(value(text)) : value(text), pixel]);
+    assert.ok(pairs.length >= 2, `two ticks to read the axis by: ${JSON.stringify(ticks)}`);
+    const [a, b] = [pairs[0], pairs[pairs.length - 1]];
+    const slope = (b[1] - a[1]) / (b[0] - a[0]);
+    for (const [v, pixel] of pairs) assert.ok(Math.abs(a[1] + slope * (v - a[0]) - pixel) < 0.6, "the axis is straight");
+    return (v) => a[1] + slope * ((log ? Math.log10(v) : v) - a[0]);
+  }
+
+  function assertAtValues(panel, chart, label) {
+    const history = panel.x.kind === "year";
+    const xs = axisScale(chart.xTicks, panel.x.kind === "log");
+    const ys = axisScale(chart.yTicks, panel.y.kind === "log");
+    const { plot } = chart;
+    const tolX = 0.01 * (plot.x1 - plot.x0);
+    const tolY = 0.01 * (plot.y1 - plot.y0);
+    const offset = panel.y.offset || 0;
+    const near = (got, want, tol, what) => assert.ok(Math.abs(got - want) <= tol + 0.2, `${label} ${what}: ${got} px, its value is at ${want} px`);
+    const byId = Object.fromEntries(panel.points.map((p) => [p.id, p]));
+    for (const mark of chart.marks) {
+      const point = byId[mark.id];
+      if (point.kind === "best_fit") {
+        near(mark.x, xs(point.x.value), tolX, `${mark.id} x`);
+        near(mark.y, ys(point.y.value), tolY, `${mark.id} y`);
+        continue;
+      }
+      near(mark.x, xs(point.year), tolX, `${mark.id} year`);
+      if (point.value !== undefined) near(mark.y, ys(point.value - offset), tolY, `${mark.id} value`);
+      if (point.kind === "limit") {
+        assert.ok(mark.arrow && mark.arrow.startsWith(point.side === "lower" ? "M0 0V-22" : "M0 0V22"), `${mark.id}: a ${point.side} limit's arrow is ${mark.arrow}`);
+        continue;
+      }
+      if (!point.bar) continue;
+      const own = chart.bars.filter((d) => Math.abs(Number(/^M([-\d.]+)/.exec(d)[1]) - mark.x) < 0.06);
+      const ends = own.map((d) => /^M[-\d.]+ ([-\d.]+)V([-\d.]+)/.exec(d)).filter(Boolean).map((m) => [Number(m[1]), Number(m[2])]);
+      const want = point.bar.map((v) => Math.min(plot.y1, Math.max(plot.y0, ys(v - offset))));
+      assert.ok(ends.some(([a, b]) => Math.abs(a - want[0]) <= tolY + 0.2 && Math.abs(b - want[1]) <= tolY + 0.2),
+        `${label} ${mark.id}: bar ${JSON.stringify(point.bar)} should run ${want}, found ${JSON.stringify(ends)}`);
+    }
+    for (const point of panel.points) {
+      const segments = point.segments;
+      if (segments) {
+        const got = chart.curves[point.id].points;
+        const all = segments.flat();
+        assert.equal(got.length, all.length, `${point.id}: every point of the curve`);
+        for (const i of [0, Math.floor(all.length / 2), all.length - 1]) {
+          near(got[i][0], xs(all[i][0]), tolX, `${point.id} curve x ${i}`);
+          near(got[i][1], ys(all[i][1]), tolY, `${point.id} curve y ${i}`);
+        }
+      }
+      if (point.kind === "bound" && !Array.isArray(point.x) && !Array.isArray(point.y)) {
+        const mark = chart.bounds.find((b) => b.id === point.id);
+        near(mark.x, xs(point.x), tolX, `${point.id} x`);
+        near(mark.y, ys(point.y), tolY, `${point.id} y`);
+      }
+    }
+    if (history) assert.equal(chart.marks.length, panel.points.length, `${label}: a mark for each point`);
+  }
+
+  const noSideScroll = (page) => page.evaluate(() => {
+    const host = document.querySelector(".view-host");
+    return Math.max(host.scrollWidth - host.clientWidth, document.documentElement.scrollWidth - window.innerWidth);
+  });
+
+  for (const size of ["desktop", "phone"]) {
+    await check(`${size}: each plot and panel opens, and every mark sits at its value`, async () => {
+      const { context, page, errors } = await open(null, { size });
+      for (const { plot, panel } of PANELS) {
+        const label = `${plot.plot}/${panel.id}`;
+        await page.goto(base + address(plot, panel));
+        if (!panel.points.length && !panel.not_drawn.length) {
+          await page.locator(".pp-empty").waitFor();
+          assert.equal(await page.locator(".pp-chart").count(), 0, `${label}: no empty chart`);
+          continue;
+        }
+        if (panel.points.length) await drawn(page);
+        else await page.locator(".pp-notdrawn").waitFor();
+        assert.equal(await page.locator("#view-title").innerText(), plot.title);
+        assert.equal(await page.locator(".pp-chart .ch-point").count(), panel.points.length, `${label}: marks`);
+        if (panel.points.length) assertAtValues(panel, await readChart(page), `${size} ${label}`);
+        assert.equal(await page.locator(".pp-notdrawn tbody tr").count(), panel.not_drawn.length, `${label}: rows not drawn`);
+        assert.ok(await noSideScroll(page) <= 0, `${label}: sideways scroll`);
+      }
+      assert.deepEqual(errors, []);
+      await context.close();
+    });
+  }
+
+  await check("a panel fetches its own file and no other", async () => {
+    const { context, page, fetched } = await open("/atlas/view/plot/neutrino-mixing/theta23");
+    await drawn(page);
+    assert.deepEqual(fetched.filter((name) => name.includes("neutrino")), ["plots/neutrino-mixing.json", "plots/neutrino-mixing--theta23.json"]);
+    await page.locator(".pp-panels a").first().click();
+    await page.waitForFunction(() => location.pathname.endsWith("/dm2-32"));
+    await drawn(page);
+    assert.equal(fetched.filter((name) => name.includes("--")).length, 2);
+    await context.close();
+  });
+
+  for (const [size, how] of [["desktop", "hover and click"], ["phone", "tap"]]) {
+    await check(`${size}: ${how} show the paper's own words`, async () => {
+      const panel = panelOf("double-beta-decay");
+      const { context, page, errors } = await open("/atlas/view/plot/double-beta-decay", { size });
+      await drawn(page);
+      const marks = page.locator(".pp-chart .ch-point");
+      for (const n of [0, Math.floor(panel.points.length / 2), panel.points.length - 1]) {
+        const id = await marks.nth(n).getAttribute("data-id");
+        const centre = async () => {
+          await marks.nth(n).scrollIntoViewIfNeeded();
+          return marks.nth(n).locator(".ch-hit").boundingBox();
+        };
+        const box = await centre();
+        const at = [box.x + box.width / 2, box.y + box.height / 2];
+        if (size === "desktop") {
+          await page.mouse.move(...at);
+          assert.match(await page.locator(".pp-chart .ch-tip").innerText(), /Click for the source/);
+          await page.mouse.click(...at);
+        } else await page.touchscreen.tap(...at);
+        const detail = page.locator(".pp-detail");
+        await detail.waitFor();
+        // Where marks crowd, a tap takes the nearest: the detail says which.
+        const shownId = await detail.getAttribute("data-id");
+        const chosen = panel.points.find((p) => p.id === shownId);
+        if (size === "desktop") assert.equal(shownId, id);
+        const quote = await detail.locator(".quote-view").evaluate((el) => el.dataset.verbatim || el.querySelector(".quote-text").textContent.slice(1, -1));
+        assert.equal(quote, chosen.quote);
+        assert.ok((await detail.innerText()).includes(chosen.locator));
+        assert.ok(await detail.locator('a[href^="https://"]').count() >= 1, "a link to the source");
+      }
+      if (size === "phone") {
+        for (const button of await page.locator(".pp-steps button, .pp-actions button").all()) assert.ok((await button.boundingBox()).height >= 44);
+        const caption = await page.locator(".pp-table caption").boundingBox();
+        assert.ok(caption.width > 200, `the table's caption keeps the width: ${caption.width}`);
+      }
+      assert.deepEqual(errors, []);
+      await context.close();
+    });
+  }
+
+  await check("keyboard: one Tab reaches the chart, the arrows visit every mark, Enter opens, Escape closes", async () => {
+    const panel = panelOf("neutrino-mixing", "theta23");
+    const { context, page } = await open("/atlas/view/plot/neutrino-mixing/theta23");
+    await drawn(page);
+    await page.locator(".pp-panels a").last().focus();
+    await page.keyboard.press("Tab");
+    const current = () => page.evaluate(() => document.activeElement.closest(".pp-chart") && document.activeElement.dataset.id);
+    assert.ok(await current(), "Tab goes from the panel links into the chart");
+    await page.keyboard.press("Home");
+    const seen = new Set([await current()]);
+    for (let i = 1; i < panel.points.length; i += 1) { await page.keyboard.press("ArrowRight"); seen.add(await current()); }
+    assert.equal(seen.size, panel.points.length);
+    assert.equal(await page.locator(".pp-keys").evaluate((el) => el.getBoundingClientRect().width > 100), true, "the key hint shows");
+    const id = await current();
+    await page.keyboard.press("Enter");
+    assert.equal(await page.locator(".pp-detail").getAttribute("data-id"), id);
+    assert.equal(await current(), id, "focus stays on the mark");
+    await page.waitForFunction(() => /Source shown below the plot/.test(document.getElementById("view-status").textContent));
+    await page.keyboard.press("Escape");
+    assert.equal(await page.locator(".pp-detail").isVisible(), false);
+    assert.equal(await current(), id, "focus is not lost");
+    assert.ok(page.url().includes("/plot/neutrino-mixing/theta23"), "Escape closed the result, not the page");
+    await page.keyboard.press("Tab");
+    assert.equal(await current(), null, "the chart is one Tab stop");
+    await context.close();
+  });
+
+  await check("the table holds what the chart does", async () => {
+    const { context, page } = await open(null);
+    for (const { plot, panel } of FILLED) {
+      await page.goto(base + address(plot, panel));
+      await drawn(page);
+      const marks = await page.locator(".pp-chart .ch-point").evaluateAll((list) => list.map((a) => a.dataset.id));
+      const rows = await page.locator(".pp-table:not(.pp-notdrawn) tbody tr").evaluateAll((list) => list.map((tr) => ({ id: tr.dataset.id, quote: tr.querySelector(".quote-text")?.textContent || "" })));
+      assert.deepEqual(rows.map((r) => r.id).sort(), marks.sort(), address(plot, panel));
+      assert.ok(rows.every((r) => r.quote.length > 4), address(plot, panel));
+    }
+    await context.close();
+  });
+
+  await check("not by colour alone: each series has its own shape, each curve its own dash or a name", async () => {
+    const { context, page } = await open(null);
+    for (const { plot, panel } of FILLED) {
+      await page.goto(base + address(plot, panel));
+      await drawn(page);
+      const chart = await readChart(page);
+      const series = Object.fromEntries(panel.points.map((p) => [p.id, p.series]));
+      const shapes = new Map();
+      for (const mark of chart.marks.filter((m) => m.outline)) shapes.set(series[mark.id], mark.outline);
+      assert.equal(new Set(shapes.values()).size, shapes.size, `${address(plot, panel)}: ${JSON.stringify([...shapes])}`);
+      const dashes = new Map();
+      for (const [id, curve] of Object.entries(chart.curves)) dashes.set(series[id], curve.dash);
+      if (new Set(dashes.values()).size !== dashes.size) {
+        const names = await page.locator(".pp-chart .ch-labels .ch-label").count();
+        assert.ok(names >= dashes.size, `${address(plot, panel)}: curves of one dash need names`);
+      }
+    }
+    await context.close();
+  });
+
+  await check("limits point the right way", async () => {
+    const { context, page } = await open("/atlas/view/plot/double-beta-decay");
+    await drawn(page);
+    const up = (await readChart(page)).marks.filter((m) => m.arrow);
+    assert.ok(up.length > 10 && up.every((m) => m.arrow.startsWith("M0 0V-22")), "half-life limits point up");
+    await page.goto(`${base}/atlas/view/plot/neutrino-mass/direct`);
+    await drawn(page);
+    assert.ok((await readChart(page)).marks[0].arrow.startsWith("M0 0V22"), "a mass limit points down");
+    await context.close();
+  });
+
+  await check("the timeline year fades later results; at today's year nothing is drawn", async () => {
+    const panel = panelOf("double-beta-decay");
+    const { context, page } = await open("/atlas/view/plot/double-beta-decay?y=2013");
+    await drawn(page);
+    const later = panel.points.filter((p) => Math.floor(p.year) > 2013).map((p) => p.id).sort();
+    assert.deepEqual((await page.locator(".pp-chart .ch-point.is-faded").evaluateAll((l) => l.map((a) => a.dataset.id))).sort(), later);
+    assert.equal(await page.locator(".pp-chart .ch-xmarker-label").textContent(), "2013");
+    assert.equal(await page.locator(".pp-table tr.is-faded").count(), later.length);
+    await page.goto(`${base}/atlas/view/plot/double-beta-decay`);
+    await drawn(page);
+    assert.equal(await page.locator(".pp-chart .is-faded, .pp-chart .ch-xmarker").count(), 0);
+    await context.close();
+  });
+
+  await check("taking it away: CSV, citation, BibTeX and a picture", async () => {
+    const panel = panelOf("double-beta-decay");
+    const { context, page, errors } = await open("/atlas/view/plot/double-beta-decay");
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
+    await drawn(page);
+    const fileOf = async (name) => {
+      const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name }).click()]);
+      return { name: download.suggestedFilename(), text: fs.readFileSync(await download.path(), "utf8") };
+    };
+    const csv = await fileOf("Download the numbers (CSV)");
+    assert.match(csv.name, /^double-beta-decay\.csv$/);
+    assert.equal(csv.text.split("\r\n").filter((line) => line && !line.replace("﻿", "").startsWith("#")).length, panel.points.length + 1);
+    const bib = await fileOf("Download BibTeX");
+    assert.equal((bib.text.match(/^@/gm) || []).length, new Set(panel.points.map((p) => p.from)).size);
+    await page.getByRole("button", { name: "Copy citation" }).click();
+    await page.locator(".pp-copy .pp-note").waitFor();
+    const copied = (await page.locator(".pp-citation").count()) ? await page.locator(".pp-citation").inputValue() : await page.evaluate(() => navigator.clipboard.readText());
+    assert.match(copied, /^HEP Atlas, “The search for neutrinoless/);
+    assert.match(copied, /data version test/);
+    await page.locator("#export-btn").click();
+    await page.waitForFunction(() => window.__hepAtlasExport?.last && !document.querySelector(".export-download")?.disabled);
+    const [picture] = await Promise.all([page.waitForEvent("download"), page.locator(".export-download").click()]);
+    const png = fs.readFileSync(await picture.path());
+    assert.ok(png.readUInt32BE(16) >= 1200, `the picture is ${png.readUInt32BE(16)} wide`);
+    assert.ok(png.length > 40000, `the picture is not blank (${png.length} bytes)`);
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  await check("the list, unknown addresses, and the old WIMP page is untouched", async () => {
+    const { context, page } = await open("/atlas/view/plot");
+    await page.locator(".pp-plots").waitFor();
+    assert.deepEqual((await page.locator(".pp-plot").evaluateAll((l) => l.map((x) => x.dataset.plot))).sort(), Object.keys(PLOTS).sort());
+    await page.goto(`${base}/atlas/view/plot/nonsense`);
+    await page.getByRole("alert").waitFor();
+    assert.match(await page.getByRole("alert").innerText(), /no plot called “nonsense”/);
+    assert.ok(await page.locator(".pp-choices a").count() >= 10);
+    await page.goto(`${base}/atlas/view/plot/neutrino-mixing/nonsense`);
+    await page.getByRole("alert").waitFor();
+    assert.equal(await page.locator(".pp-choices a").count(), PLOTS["neutrino-mixing"].panels.length);
+    await page.goto(`${base}/atlas/view/plot/wimp-si`);
+    await drawn(page);
+    assert.equal(await page.locator(".pp-chart .ch-point").count(), 9);
+    await page.locator(".pp-own a").click();
+    await page.waitForFunction(() => location.pathname.endsWith("/view/limits/wimp-si"));
+    await page.locator(".lm-figure svg").first().waitFor();
+    assert.equal(await page.locator(".lm-probe, [class*='probe']").count() > 0, true, "the exercise is there");
+    await context.close();
+  });
+
+  await check("failure: a blocked bundle says so with Retry, never an empty chart", async () => {
+    const { context, page, state } = await open("/atlas/view/plot/neutrino-mixing", { block: /--dm2-32/ });
+    await page.getByRole("alert").waitFor();
+    assert.match(await page.getByRole("alert").innerText(), /could not be loaded/);
+    assert.equal(await page.locator(".ch-svg").count(), 0);
+    state.blocked = false;
+    await page.getByRole("button", { name: "Retry" }).click();
+    await drawn(page);
+    await context.close();
+  });
+
+  const axePath = (process.env.NODE_PATH || "").split(":").map((dir) => path.join(dir, "axe-core", "axe.min.js")).find((file) => fs.existsSync(file));
+  for (const theme of ["standard", "projector"]) {
+    for (const size of ["desktop", "phone"]) {
+      await check(`${theme} ${size}: axe finds nothing on a history, a plane and the list`, async () => {
+        assert.ok(axePath, "axe-core 4.10 on NODE_PATH");
+        const { context, page } = await open(null, { size });
+        const found = [];
+        for (const route of ["neutrino-mixing/theta23", "wimp-si", ""]) {
+          await page.goto(`${base}/atlas/view/plot${route ? `/${route}` : ""}?theme=${theme}`);
+          if (route) {
+            await drawn(page);
+            await page.locator(".pp-chart .ch-point[tabindex='0']").focus();
+            await page.keyboard.press("Enter");
+            await page.locator("#view-method summary").click();
+          } else await page.locator(".pp-plots").waitFor();
+          await page.addScriptTag({ content: fs.readFileSync(axePath, "utf8") }).catch(() => page.evaluate(fs.readFileSync(axePath, "utf8")));
+          const violations = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] })).violations);
+          found.push(...violations.map((v) => `${route}: ${v.id} ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(", ")}`));
+        }
+        assert.deepEqual(found, []);
+        await context.close();
+      });
+    }
+  }
+
+  await browser.close();
+  const failed = results.filter((ok) => !ok).length;
+  console.log(`${results.length - failed} passed, ${failed} failed`);
+  process.exitCode = failed ? 1 : 0;
+})();
