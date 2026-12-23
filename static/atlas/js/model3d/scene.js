@@ -29,7 +29,6 @@ const LIGHT_UNITS = 10000; // above this many units a model draws 8-triangle uni
 const MESH_PLANES = 16; // a stack of this few planes is drawn as solids with outlines
 const ARRAYS = new Set(['string-array', 'surface-array']);
 const UPRIGHT = new Set(['water-tank', 'scintillator-sphere', 'xenon-cylinder']);
-const TAU = Math.PI * 2;
 
 let disposedStages = 0;
 
@@ -593,7 +592,7 @@ export function createStage(container, {
   // An array's figures are far too small to see, and their tags stand above the ground:
   // leave them room.
   const headroom = isArray && {
-    min: modelBox.min, max: [modelBox.max[0], modelBox.max[1] + size * 0.12, modelBox.max[2]],
+    min: modelBox.min, max: [modelBox.max[0], modelBox.max[1] + size * 0.2, modelBox.max[2]],
   };
   function homePose() {
     const all = framedBuilding ? Object.values(figureBoxes) : [figureBoxes.person];
@@ -796,12 +795,11 @@ export function createStage(container, {
         box: e.drawn && { min: [...e.drawn.min], max: [...e.drawn.max] },
       })),
       figures: figureGroup.children.map((figure) => {
-        figure.updateMatrixWorld(true);
-        const points = [];
-        figure.children[0].geometry.computeBoundingBox();
-        const { min, max } = figure.children[0].geometry.boundingBox;
-        points.push(min.clone().add(figure.position).toArray(), max.clone().add(figure.position).toArray());
-        return { id: figure.name, visible: figure.visible, box: { min: points[0], max: points[1] } };
+        const { geometry } = figure.children[0];
+        geometry.computeBoundingBox();
+        const { min, max } = geometry.boundingBox;
+        const place = (v) => v.clone().add(figure.position).toArray();
+        return { id: figure.name, visible: figure.visible, box: { min: place(min), max: place(max) } };
       }),
       overlay: overlayGroup.children.length ? { objects: overlayGroup.children.length } : null,
       disposed: disposedStages,
