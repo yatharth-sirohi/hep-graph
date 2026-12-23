@@ -22,7 +22,7 @@
       "kind": "limit",
       "level": {
         "display": "95% CL",
-        "method": null,
+        "method": "bayesian",
         "value": 0.95
       },
       "locator": "PDG 2026, Neutrino Properties listing, ν MASS (electron based) table, row STOEFFL 95; paper: Phys. Rev. Lett. 75, 3237",
@@ -42,7 +42,7 @@
   "short_label": "Livermore 1995",
   "slug": "llnl-1995-neutrino-mass",
   "sources": [
-    "src:plots-los-alamos-1991"
+    "src:plots-pdg-2026-electron-neutrino-mass"
   ],
   "superseded_by": null,
   "type": "measurement"

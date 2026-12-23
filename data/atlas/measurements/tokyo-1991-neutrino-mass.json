@@ -22,7 +22,7 @@
       "kind": "limit",
       "level": {
         "display": "95% CL",
-        "method": null,
+        "method": "bayesian",
         "value": 0.95
       },
       "locator": "PDG 2026, Neutrino Properties listing, ν MASS (electron based) table, row KAWAKAMI 91; paper: Phys. Lett. B256, 105",
@@ -41,7 +41,7 @@
   "short_label": "Tokyo 1991",
   "slug": "tokyo-1991-neutrino-mass",
   "sources": [
-    "src:plots-los-alamos-1991"
+    "src:plots-pdg-2026-electron-neutrino-mass"
   ],
   "superseded_by": null,
   "type": "measurement"

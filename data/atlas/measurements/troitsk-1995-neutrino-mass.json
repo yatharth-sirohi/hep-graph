@@ -22,7 +22,7 @@
       "kind": "limit",
       "level": {
         "display": "95% CL",
-        "method": null,
+        "method": "bayesian",
         "value": 0.95
       },
       "locator": "PDG 2026, Neutrino Properties listing, ν MASS (electron based) table, row BELESEV 95 (fifth value of the column); paper: Phys. Lett. B350, 263",
@@ -41,7 +41,7 @@
   "short_label": "Troitsk 1995",
   "slug": "troitsk-1995-neutrino-mass",
   "sources": [
-    "src:plots-los-alamos-1991"
+    "src:plots-pdg-2026-electron-neutrino-mass"
   ],
   "superseded_by": "troitsk-1999-neutrino-mass",
   "type": "measurement"

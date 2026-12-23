@@ -31,10 +31,14 @@
       },
       "lo": 14,
       "locator": "PDG 1988, Particle Listings, ν_e MASS table (scanned page), row LUBIMOV 80 (the scan reads 46 as '4 6'); paper: Phys. Lett. B94, 266",
-      "note": "A claim by the Moscow group of a non-zero mass, between 14 and 46 eV. Later tritium experiments did not see it.",
+      "note": "A claim by the Moscow group of a non-zero mass, between 14 and 46 eV. The Particle Data Group notes that the 1991 Los Alamos result strongly disagrees with the group's claims.",
       "panel": "direct",
       "quote": "14 to 4 6 99 5 LUBIMOV 80",
       "series": "spectrometer",
+      "sources": [
+        "src:plots-pdg-1988-electron-neutrino-mass",
+        "src:plots-pdg-2026-electron-neutrino-mass"
+      ],
       "unit": "eV",
       "verified_at": "2026-12-22"
     }
@@ -45,7 +49,7 @@
   "short_label": "Moscow 1980",
   "slug": "itep-1980-neutrino-mass",
   "sources": [
-    "src:plots-bergkvist-1972"
+    "src:plots-pdg-1988-electron-neutrino-mass"
   ],
   "superseded_by": null,
   "type": "measurement"
