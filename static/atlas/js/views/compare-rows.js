@@ -19,6 +19,7 @@ import { rowsForExperiment, shortPlaceName } from './beam-rows.js';
 import {
   chooseUnit, composeText, convert, formatNumber, isConvertible, parseSimpleDisplay,
 } from './compare-units.js';
+import { NOT_THE_SIZE } from './scale-detectors.js';
 
 export const NOT_RECORDED = 'not recorded';
 /** A row that does not apply to an experiment's kind: a dark-matter detector has no baseline. Unlike
@@ -43,7 +44,7 @@ export function shortExperimentName(record) {
 // ---- lines -------------------------------------------------------------------------
 function makeLine(text, extra = {}) {
   return {
-    label: null, text, suffix: '', original: null, note: null, route: null, indent: 0, kind: null,
+    label: null, text, suffix: '', original: null, note: null, detail: null, noteClaim: null, route: null, indent: 0, kind: null,
     claims: [], fallback: [], sourceIds: [], firstOnly: false, derived: false,
     ...extra,
   };
@@ -273,6 +274,32 @@ function quantityLines(perExperiment, caps = {}) {
   }));
 }
 
+// The outer sizes a detector's record can carry (plots 5.1), with the words for each. The
+// size of an inner volume (active_*, tpc_*, inner_detector_*) is not the detector's size.
+export const SIZE_KEYS = [
+  ['length', 'Length'], ['width', 'Width'], ['height', 'Height'], ['diameter', 'Diameter'],
+  ['tank_diameter', 'Tank diameter'], ['tank_height', 'Tank height'],
+  ['cryostat_length', 'Cryostat length'], ['cryostat_width', 'Cryostat width'], ['cryostat_height', 'Cryostat height'],
+  ['central_detector_diameter', 'Central detector diameter'],
+  ['main_spectrometer_length', 'Main spectrometer length'], ['main_spectrometer_diameter', 'Main spectrometer diameter'],
+  ['area', 'Area covered'], ['instrumented_volume', 'Instrumented volume'],
+];
+
+/** One line per recorded outer size of each of the experiment's detectors, as recorded (a
+ * diameter in centimetres is not turned into metres), with the record's note on what it is. */
+function sizeLines(exp, ctx) {
+  const detectors = (exp.detector_ids || []).map((id) => (ctx.atlas.detectors || {})[id]).filter(Boolean);
+  return detectors.flatMap((detector) => SIZE_KEYS.flatMap(([key, label]) => {
+    const quantity = (detector.specs || {})[key];
+    if (!usableQuantity(quantity) || (NOT_THE_SIZE[detector.id] || []).includes(key)) return [];
+    return [makeLine(quantityText(quantity), {
+      label: detectors.length > 1 ? `${detector.name}, ${label.toLowerCase()}` : label,
+      noteClaim: claim(detector.id, `/specs/${key}`),
+      claims: [claim(detector.id, `/specs/${key}`)], fallback: [claim(detector.id, '/sources')],
+    })];
+  }));
+}
+
 // ---- the other rows ----------------------------------------------------------------
 function technologyLines(exp, ctx) {
   const groups = new Map();
@@ -362,6 +389,7 @@ export function buildComparison(ctx, experiments) {
     if (!cell.lines.length && !BASELINE_KINDS.has(experiments[index].kind)) cell.notApplicable = true;
   });
   quantity('mass', 'Target or fiducial mass', massCandidates);
+  plain('size', 'Detector size', sizeLines);
   quantity('energy', 'Energy', energyCandidates);
   plain('technology', 'Technology', technologyLines);
   plain('results', 'Key results, with dates', resultLines);
@@ -412,6 +440,9 @@ export function attachSources(model, provenance, sourcesById) {
   for (const row of model.rows) {
     for (const cell of row.cells) {
       for (const line of cell.lines) {
+        // The record's note ("water shield tank") is kept in provenance.json, not in atlas.json.
+        const noted = line.noteClaim && provenance[line.noteClaim.id]?.[line.noteClaim.pointer];
+        line.detail = (noted && noted.note) || null;
         line.sources = lineSourceIds(line, provenance).filter((id) => sourcesById[id] && sourcesById[id].url);
         line.markers = line.sources.map((id) => {
           if (!numbers.has(id)) {
@@ -425,6 +456,10 @@ export function attachSources(model, provenance, sourcesById) {
           return numbers.get(id);
         });
       }
+      // Two sizes of one tank share a note: it is said once, under the second.
+      cell.lines.forEach((line, i) => {
+        if (line.detail && cell.lines[i + 1]?.noteClaim && provenance[cell.lines[i + 1].noteClaim.id]?.[cell.lines[i + 1].noteClaim.pointer]?.note === line.detail) line.detail = null;
+      });
     }
   }
   model.sourceList = list;
@@ -434,7 +469,7 @@ export function attachSources(model, provenance, sourcesById) {
 // ---- CSV ---------------------------------------------------------------------------
 /** A line as text: "Label: value (recorded: original)". */
 export function lineText(line) {
-  return `${line.label ? `${line.label}: ` : ''}${line.text}${line.suffix}${line.original ? ` (recorded: ${line.original})` : ''}`;
+  return `${line.label ? `${line.label}: ` : ''}${line.text}${line.suffix}${line.original ? ` (recorded: ${line.original})` : ''}${line.detail ? ` [${line.detail}]` : ''}`;
 }
 
 export function cellText(cell) {
