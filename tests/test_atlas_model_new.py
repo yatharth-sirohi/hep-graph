@@ -120,6 +120,16 @@ def test_the_argon_volume_the_record_knows_is_taken(atlas):
     assert tool.build("x", "lar-box", {"specs": {}})[0]["layers"][0]["name"] == "Cryostat"
 
 
+def test_an_inner_volume_is_not_sent_to_the_whole_detector_keys():
+    """`diameter` and `length` on a record are read as the detector's size, so the tool says so."""
+    bare = {"specs": {}}
+    record, lines = tool.build("x", "collider-barrel", bare)
+    assert "for the whole detector only" in "\n".join(lines)
+    assert all("not on the record" in node["note"] for node in record["layers"][0]["dims"].values())
+    record, lines = tool.build("x", "xenon-cylinder", bare)  # `tpc_*` name their volume
+    assert "whole detector only" not in "\n".join(lines) + json.dumps(record)
+
+
 def test_the_reading_list_never_offers_a_forbidden_site(capsys):
     assert tool.main(["star", "--template", "collider-barrel"]) == 0
     text = capsys.readouterr().err
@@ -158,3 +168,14 @@ def test_the_ready_shells_validate_from_sourced_specs(atlas, context, slug):
         assert set(quantity["sources"]) <= set(record["configuration"]["sources"])
     bundle = models.resolve(record, atlas.get(f"detector:{slug}"))
     assert bundle["layers"][0]["ghost"] is False
+
+
+@pytest.mark.parametrize("slug", ("kloe", "xenon100"))
+def test_the_two_playbook_trials_validate_and_name_their_volume(atlas, context, slug):
+    record = atlas.models[slug]
+    assert errors(atlas, context, record) == []
+    assert record["level"] == "shell" and record["layers"][0]["name"] != "Whole detector"
+    # An inner volume never fills the keys that Compare and the line-up read as the detector's size.
+    specs = atlas.get(f"detector:{slug}").get("specs") or {}
+    assert not set(specs) & set(tool.OUTER_KEYS)
+    assert models.resolve(record, atlas.get(f"detector:{slug}"))["layers"][0]["ghost"] is False

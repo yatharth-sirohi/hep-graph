@@ -25,6 +25,8 @@ from hepgraph.atlas import schema  # noqa: E402
 from hepgraph.atlas.load import dump_json  # noqa: E402
 
 TODO = 'EXAMPLE'
+# These spec keys are the size of the whole detector: Compare and the line-up read them as that.
+OUTER_KEYS = ('diameter', 'length', 'width', 'height')
 
 
 def size(dim, what, key=None, count=False):
@@ -189,12 +191,17 @@ def build(slug: str, template: str, detector: dict, shape: str | None = None):
         # `dims.length` of a shape reads better than a bare key when there is none.
         where = (f'write it into specs.{spec} of the detector record, then put {{"from_spec": "{spec}"}} here'
                  if spec else 'write it here, with its source, quote and locator')
+        if spec in OUTER_KEYS:
+            where += ' (the whole detector only; a named inner volume is written here, not on the record)'
         dims[item['dim']] = {
             'value': TODO, 'unit': '' if item['count'] else TODO,
             'dimension': 'count' if item['count'] else 'length', 'display': TODO, 'approx': False,
             'confidence': 'verified', 'note': f'{TODO}: {item["what"]}; {where}',
             'sources': [TODO], 'quote': TODO, 'locator': TODO, 'verified_at': TODO}
         line = f'  {item["dim"]}: {item["what"]} -> ' + (f'specs.{spec}' if spec else 'in the model file')
+        if spec in OUTER_KEYS:
+            line += (f'\n      specs.{spec} is for the whole detector only. The size of a named inner volume '
+                     'goes in the model file, not on the record.')
         if item['dim'] in ('d_in', 'd_out'):
             line += (f'\n      If the source prints a radius, rename the dimension to r_{item["dim"][2:]} and write it in the '
                      'model file; never double it.')
