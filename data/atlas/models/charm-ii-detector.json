@@ -1,0 +1,117 @@
+{
+  "configuration": {
+    "sources": [
+      "src:argus-lbl-major-detectors-1985"
+    ],
+    "text": "The target calorimeter as described in 1985, at installation. The veto rack before it and the muon spectrometer behind it are not shown."
+  },
+  "detector_id": "detector:charm-ii-detector",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the target calorimeter"
+  },
+  "layers": [
+    {
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "420 planes",
+          "locator": "LBL-91 Supplement (1985), CHARM II Neutrino Detector, fine grain target calorimeter",
+          "note": "One glass plate in each module; the drawing also says 420 planes.",
+          "quote": "420 modules",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "",
+          "value": 420,
+          "verified_at": "2026-12-22"
+        },
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.7 m",
+          "locator": "LBL-91 Supplement (1985), CHARM II Neutrino Detector, target plate",
+          "note": "Glass target plate.",
+          "quote": "3.7 x 3.7 m 2 and 4.8 cm thick",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "m",
+          "value": 3.7,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "35.67 m",
+          "locator": "LBL-91 Supplement (1985), CHARM II Neutrino Detector, figure of the detector (side view)",
+          "note": "Label on the drawing: target calorimeter, L = 35.67 m.",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "m",
+          "value": 35.67,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.8 cm",
+          "locator": "LBL-91 Supplement (1985), CHARM II Neutrino Detector, target plate",
+          "note": "Glass plate only; the tubes beside it are not drawn.",
+          "quote": "3.7 x 3.7 m 2 and 4.8 cm thick",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "cm",
+          "value": 4.8,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.7 m",
+          "locator": "LBL-91 Supplement (1985), CHARM II Neutrino Detector, target plate",
+          "note": "Glass target plate.",
+          "quote": "3.7 x 3.7 m 2 and 4.8 cm thick",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "m",
+          "value": 3.7,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "target",
+      "name": "Target calorimeter (glass plates)",
+      "role": "target_volume",
+      "shape": "plane_stack",
+      "what": "Glass plates for neutrinos to hit, with streamer tubes between them to follow the particles that come out."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Streamer tubes and scintillators",
+      "reason": "They fill the gaps between the glass plates."
+    },
+    {
+      "name": "Muon spectrometer",
+      "reason": "Iron disks behind the target; the source prints its length but not the disks' diameter."
+    },
+    {
+      "name": "Veto rack",
+      "reason": "A thin rack in front; only its length is printed."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "charm-ii-detector",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

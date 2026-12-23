@@ -78,9 +78,40 @@
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
-    "src:nemo-3-1506-05825"
+    "src:nemo-3-1506-05825",
+    "src:nemo-3-detector-technical-design-2004"
   ],
   "specs": {
+    "diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "5320 mm",
+      "locator": "arXiv:physics/0402115, section 2.6.2 (The magnetic coil)",
+      "note": "Magnet coil, which surrounds the whole detector; the iron and neutron shields outside it are not included.",
+      "quote": "The finished coil is cylindrical, 5320 mm in diameter,\n2713 mm in height",
+      "sources": [
+        "src:nemo-3-detector-technical-design-2004"
+      ],
+      "unit": "mm",
+      "value": 5320,
+      "verified_at": "2026-12-22"
+    },
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "2713 mm",
+      "locator": "arXiv:physics/0402115, section 2.6.2 (The magnetic coil)",
+      "note": "Magnet coil, which surrounds the whole detector; the iron and neutron shields outside it are not included.",
+      "quote": "The finished coil is cylindrical, 5320 mm in diameter,\n2713 mm in height",
+      "sources": [
+        "src:nemo-3-detector-technical-design-2004"
+      ],
+      "unit": "mm",
+      "value": 2713,
+      "verified_at": "2026-12-22"
+    },
     "isotope": {
       "confidence": "verified",
       "locator": "§II",
