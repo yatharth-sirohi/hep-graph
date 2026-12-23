@@ -27,6 +27,9 @@ const MOVE_MS = 400;
 const MARK_PX = 3; // a station smaller than this on screen is marked with a dot
 const LIGHT_UNITS = 10000; // above this many units a model draws 8-triangle units, not 20
 const MESH_PLANES = 16; // a stack of this few planes is drawn as solids with outlines
+const WALK_TURNS = 0.75; // of the way to the last inner part's edge, the walker starts to turn
+const WALK_TURNED = 1.1; // half-widths out, the walker looks straight back
+const OVERHANG = 0.01; // of a container's size on each axis: see seeThroughIds
 const ARRAYS = new Set(['string-array', 'surface-array']);
 const UPRIGHT = new Set(['water-tank', 'scintillator-sphere', 'xenon-cylinder']);
 
@@ -63,26 +66,44 @@ export function figureShown(id, figuresShown, walking) {
   return id === 'person' || (figuresShown && !walking);
 }
 
-// Walking along the beam starts turned this far towards +z: straight across, the cut face
-// shows only level stripes, with no curve and no ends.
+// Inside, a walk across a model starts turned this far from straight along its path: straight
+// on, the eye runs beside the removed quarter and the cut faces show only level stripes, with
+// half the frame empty and no ends.
 const WALK_TURN = (40 * Math.PI) / 180;
+const smooth = (x) => { const t = Math.min(Math.max(x, 0), 1); return t * t * (3 - 2 * t); };
+
+/** The outer edge in x of the last part inside the outermost one, where the walk turns back. */
+export function lastInnerEdge(bundle, halfWidth) {
+  const geoms = new Map(bundle.layers.map((l) => [l.id, l.geom]));
+  const edges = bundle.layers.filter((l) => !l.ghost)
+    .map((l) => geomBounds(l.geom, { hostGeom: geoms.get(l.geom.on) ?? null, segments: 16 }).max[0])
+    .filter((x) => x > 0 && x < 0.99 * halfWidth);
+  return edges.length ? Math.max(...edges) : halfWidth;
+}
+
+/**
+ * How far round to look back, from 0 to 1, `distance` out from the centre: it starts as the
+ * walker reaches the last inner part and is complete just outside the detector.
+ */
+export function walkTurn(distance, halfWidth, lastInner) {
+  const from = WALK_TURNS * lastInner;
+  return smooth((distance - from) / (WALK_TURNED * halfWidth - from));
+}
 
 /**
  * The camera's yaw on the walk. `userYaw` is where the reader has turned; `back` runs from
- * 0 inside to 1 once the eye has come round outside to look back at the detector.
+ * 0 inside to 1 once the eye has come round to look back. `along` (a collider barrel) starts
+ * turned towards +z, so that ends and depth show; `aside` (the other walks across a model)
+ * and `tank` start turned towards -z, the side that is not cut away, where the cut faces are.
  */
 export function walkYaw(userYaw, pathKind, back) {
   if (pathKind === 'up') return userYaw;
   // Along a beam that ends at the last part, the turn goes by way of the side not cut away.
   if (pathKind === 'forward') return userYaw - Math.PI * back;
-  const turn = pathKind === 'along' ? WALK_TURN * (1 - back) : 0;
-  return userYaw - turn + Math.PI * back;
+  const turn = pathKind === 'along' ? -WALK_TURN : pathKind === 'aside' || pathKind === 'tank' ? WALK_TURN : 0;
+  return userYaw + turn * (1 - back) + Math.PI * back;
 }
 
-/**
- * The layers of a bundle that are solid, have no sourced wall and enclose another layer:
- * the stage draws them see-through (SEE_THROUGH_NOTE).
- */
 export function forwardWalkPoint(fraction, end, h) {
   // A forward spectrometer is walked along its beam, downstream from the collision point, on
   // the side that is cut open; the parts are named from a point just beside the beam.
@@ -90,14 +111,21 @@ export function forwardWalkPoint(fraction, end, h) {
   return { eye: [1.4 * h, h, distance], at: [0.68 * h, 0.6 * h, distance], distance };
 }
 
+/**
+ * The layers of a bundle that are solid, have no sourced wall and enclose another layer:
+ * the stage draws them see-through (SEE_THROUGH_NOTE).
+ */
 export function seeThroughIds(bundle) {
   const geoms = new Map(bundle.layers.map((l) => [l.id, l.geom]));
   const boxes = new Map(bundle.layers.map((l) => [l.id, copies(l.geom, geoms.get(l.geom.on) ?? null)]));
   return bundle.layers.filter((outer) => outer.geom.open || !outer.ghost && isSolid(outer.geom) && bundle.layers.some((inner) => {
     if (inner === outer) return false;
-    const slack = Math.max(...extents(union(boxes.get(outer.id)))) * 1e-6;
+    // A part may stick out by 1 % of the outer one and still be hidden by it (DUNE's planes,
+    // 14.10 m across in 14 m of argon); a vessel or shell that wraps it is not inside it.
+    const hollow = inner.geom.closed || inner.geom.wall || inner.geom.r0 > 0;
+    const slack = extents(union(boxes.get(outer.id))).map((size) => size * (hollow ? 1e-6 : OVERHANG));
     return boxes.get(inner.id).every((a) => boxes.get(outer.id).some((b) => (
-      a.min.every((v, i) => v >= b.min[i] - slack) && a.max.every((v, i) => v <= b.max[i] + slack))));
+      a.min.every((v, i) => v >= b.min[i] - slack[i]) && a.max.every((v, i) => v <= b.max[i] + slack[i]))));
   })).map((l) => l.id);
 }
 
@@ -671,14 +699,19 @@ export function createStage(container, {
   function walkHeight() { return Math.min(1.6, halfWidth * 0.1); }
   const forward = first.bundle.template === 'forward-spectrometer';
   const beamEnd = first.bundle.bounds.max[2];
-  const pathKind = forward ? 'forward' : first.bundle.template === 'string-array' ? 'up'
-    : first.bundle.template === 'surface-array' ? 'ground' : UPRIGHT.has(first.bundle.template) ? 'upright' : 'along';
+  const template = first.bundle.template;
+  // Each template is walked as its flagship review found it readable: see walkYaw.
+  const pathKind = forward ? 'forward' : template === 'string-array' ? 'up'
+    : template === 'surface-array' ? 'ground' : template === 'xenon-cylinder' ? 'upright'
+      : UPRIGHT.has(template) ? 'tank' : template === 'collider-barrel' ? 'along' : 'aside';
 
   // A string array is walked from the middle of its sensors (of the layer with most
   // strings) up to the surface, not from half way down to them.
   const mainStrings = first.bundle.layers.filter((l) => l.geom.kind === 'strings')
     .sort((a, b) => b.geom.count - a.geom.count)[0]?.geom;
   const arrayMiddle = mainStrings ? (mainStrings.y0 + mainStrings.y1) / 2 : walkBox.min[1] / 2;
+
+  const lastInner = lastInnerEdge(first.bundle, halfWidth);
 
   /** The camera's position and the point whose layer is named, at a fraction of the path. */
   function walkPoint(fraction) {
@@ -696,22 +729,25 @@ export function createStage(container, {
     // A ground array is kilometres across: the path is fine near the centre and coarse far out.
     const distance = (pathKind === 'ground' ? fraction ** 3 : fraction) * 1.6 * halfWidth;
     if (pathKind === 'ground') return { eye: [ox + distance, 1.6, oz], at: [distance, 0.5, 0], distance };
-    if (pathKind === 'upright') return { eye: [ox + distance, oy, oz + h], at: [distance, 0, 0], distance };
+    if (pathKind === 'upright' || pathKind === 'tank') return { eye: [ox + distance, oy, oz + h], at: [distance, 0, 0], distance };
     return { eye: [ox + distance, oy + h, oz], at: [distance, 0, 0], distance };
   }
 
   function lookAround() {
     const { eye } = walkPoint(walk.fraction);
     camera.position.fromArray(eye);
-    // Outside the detector the eye comes round, so that the walk ends looking back at it
-    // (down at it, from the top of a string array).
-    // Along a beam it turns at the last part, by way of the side that is not cut away: there
-    // is nothing further on to look at.
-    const out = pathKind === 'up' ? (walk.fraction - 0.625) / 0.375
-      : pathKind === 'forward' ? (walkPoint(walk.fraction).distance - 0.94 * beamEnd) / (0.1 * beamEnd)
-      : (walkPoint(walk.fraction).distance - halfWidth) / (0.6 * halfWidth);
-    const t = Math.min(Math.max(out, 0), 1);
-    const back = t * t * (3 - 2 * t);
+    // The walk ends looking back at the detector: down at it from the top of a string array,
+    // and round to it once outside. Along a beam that ends at the last part it turns there, by
+    // way of the side that is not cut away: there is nothing further on to look at.
+    let back;
+    if (pathKind === 'along' || pathKind === 'aside' || pathKind === 'tank') {
+      back = walkTurn(walkPoint(walk.fraction).distance, halfWidth, lastInner);
+    } else {
+      const out = pathKind === 'up' ? (walk.fraction - 0.625) / 0.375
+        : pathKind === 'forward' ? (walkPoint(walk.fraction).distance - 0.94 * beamEnd) / (0.1 * beamEnd)
+        : (walkPoint(walk.fraction).distance - halfWidth) / (0.6 * halfWidth);
+      back = smooth(out);
+    }
     const yaw = walkYaw(walk.yaw, pathKind, back);
     const pitch = Math.max(walk.pitch - (pathKind === 'up' ? 1.2 * back : 0), -1.5);
     camera.rotation.set(pitch, yaw, 0, 'YXZ');

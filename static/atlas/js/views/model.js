@@ -139,22 +139,24 @@ export async function mount(ctx) {
   const panel = createLayerPanel({ bundle, loadSources, onStep: (by) => stepPart(by) });
   const side = h('div', { class: 'm3-side' }, [panel.element, list.element]);
 
+  const version = bundle.configuration;
   const root = h('div', { class: 'm3-root' }, [
     h('p', { class: 'm3-lead' }, WORDS.lead),
     bundle.size_note ? h('p', { class: 'm3-note m3-size-note' }, bundle.size_note) : null,
     h('div', { class: 'm3-grid' }, [
       h('div', { class: 'm3-main' }, [
-        stageWords, stageBox, controls, slider, figuresNote, enlargedNote, keyboard, described,
+        stageWords, stageBox, controls, slider,
+        // under the drawing, so that a phone's first screen still shows the model
+        version?.text ? h('p', { class: 'm3-note m3-version' }, `Which version: ${version.text}`) : null,
+        figuresNote, enlargedNote, keyboard, described,
       ]),
       side,
     ]),
   ]);
   host.body.append(root);
 
-  const version = bundle.configuration;
   host.method.append(
     h('p', {}, WORDS.method),
-    version?.text ? h('p', {}, `Which version: ${version.text}`) : '',
     version?.sources?.length ? evidenceDetails([{
       label: 'Which version of the detector', quote: version.quote, locator: version.locator,
       sourceIds: version.sources,

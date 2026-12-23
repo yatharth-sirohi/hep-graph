@@ -148,3 +148,30 @@ def test_open_frames_peak_fields_and_grouped_rows():
     assert got == {"through": ["yoke"], "fields": ["up to 3.6 T", "2.52 T"], "rows": ["a", ["g", 2]],
                    "ghosts": ["Size only partly sourced.", "Size not sourced."],
                    "notes": ["Drawn see-through: open."]}
+
+
+def test_a_part_that_sticks_out_by_a_hair_is_still_inside():
+    """DUNE's planes are 14.102 m across in 14 m of argon; a vessel round a liquid is not in it."""
+    cases = {
+        "planes": [_layer("planes", _box(7.05)), _layer("argon", _box(7))],
+        "too_far": [_layer("planes", _box(7.3)), _layer("argon", _box(7))],
+        "wrapped": [_layer("liquid", _tube(0, 17.7, -5, 5)), _layer("acrylic", _tube(17.7, 17.82, -5, 5, closed=True))],
+    }
+    got = _node("console.log(JSON.stringify(Object.fromEntries(Object.entries(input)"
+                ".map(([k, b]) => [k, S.seeThroughIds(b)]))));",
+                {name: {"layers": layers} for name, layers in cases.items()})
+    assert got == {"planes": ["planes", "argon"], "too_far": ["planes"], "wrapped": []}
+
+
+def test_walking_looks_at_the_cut_faces_and_turns_back_near_the_last_inner_part():
+    """Looking straight along the edge of the cut left half the frame empty."""
+    bundle = {"layers": [_layer("water", _tube(0, 17, -18, 18)), _layer("frame", _tube(17, 17.45, -18, 18, closed=True)),
+                         _layer("tank", _tube(19.65, 19.7, -20, 20, closed=True))]}
+    got = _node("const edge = S.lastInnerEdge(input, 19.7);"
+                "console.log(JSON.stringify([edge, ...[1, 12, 19, 21.7, 31].map((d) => S.walkYaw(0, 'tank', S.walkTurn(d, 19.7, edge)))]));",
+                bundle)
+    edge, start, inner, outer, turned, far = got
+    assert edge == 17.45
+    assert start == inner == pytest.approx(0.698, abs=0.001), "40 degrees towards the uncut side"
+    assert 1.57 < outer < 2.8, "in the outer water, already looking back across the cut face"
+    assert turned == far == pytest.approx(3.14159, abs=0.001), "looking back"

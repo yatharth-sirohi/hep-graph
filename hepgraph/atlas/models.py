@@ -1349,6 +1349,11 @@ class _Reader:
         bundle['size_text'] = size_text(bundle) + _beside(bundle)
         bundle['fire'] = fire_eligibility(bundle)
         bundle['text'] = describe(bundle)
+        # Last: the sizes said above are worked out from the labels as entered.
+        for layer in layers:
+            if layer['geom'].get('closed') and not _walled(layer):
+                for fact in layer['facts']:
+                    fact['label'] = _BARE_LABELS.get(fact['label'], fact['label'])
         return bundle
 
 
@@ -1446,6 +1451,24 @@ def _about(part: dict, *keys: str) -> str:
 def _given(part: dict, *keys: str) -> bool:
     labels = {_LABELS[k] for k in keys}
     return any(f['label'] in labels for f in part['facts'])
+
+
+def _walled(layer: dict) -> bool:
+    """A vessel with a sourced wall: only there is a size called an inside one (DECISIONS 38)."""
+    return bool(layer['geom'].get('closed')) and _given(layer, 'wall', 'thickness')
+
+
+# Without a wall the words and the facts do not say which side of it a size is measured.
+_BARE_LABELS = {_LABELS['d_in']: 'Diameter', _LABELS['r_in']: 'Radius'}
+
+# Part names that start with one of these take a small letter in mid-sentence; any other first
+# word may be a proper name. The same idea as lowerFirst in model3d/describe.js.
+_ORDINARY_FIRST = frozenset(('Acrylic', 'Central', 'Detector', 'Inner', 'Liquid', 'Outer', 'Sensor',
+                             'Stainless', 'Steel', 'Tank', 'Target', 'Water'))
+
+
+def _mid_sentence(name: str) -> str:
+    return name[0].lower() + name[1:] if name.split()[0] in _ORDINARY_FIRST else name
 
 
 def _length_keys(part: dict) -> tuple:
@@ -1577,8 +1600,9 @@ def _layer_words(layer: dict, geoms: dict, template: str = '') -> str:
     part = {**layer, 'geom': g}
     # A mirrored part that starts at the middle is one long part, not a pair.
     twice = ', at both ends' if g['mirror'] and abs(g.get('z0', 1)) > 1e-9 else ''
-    # "inside" is said only of a size that was entered as an inside size.
-    inner = layer['geom'].get('closed') and _given(layer, *_INNER)
+    # "inside" is said only of an inside size whose wall is sourced (DECISIONS 38).
+    walled = _walled(layer)
+    inner = walled and _given(layer, *_INNER)
     if kind == 'cone':
         across = _about(layer, 'r_from', 'r_to') + _metres(2 * max(g['r_from'], g['r_to']))
         length = _about(layer, 'z_from', 'z_to') + _metres(g['z1'] - g['z0'])
@@ -1598,7 +1622,7 @@ def _layer_words(layer: dict, geoms: dict, template: str = '') -> str:
             return f'{reach} from the beam line{sector}{twice}'
         across = _about(part, *_across_keys(part)) + _metres(2 * g['r1']) + ' across'
         tall = 'tall' if g['axis'] == 'y' else 'long'
-        if layer['geom'].get('closed'):  # a vessel's length is always its inside
+        if walled:  # a vessel's length is always its inside
             tall += ' inside'
             if not inner:  # the length goes first, so that "inside" is not read with the width
                 return f'{length} {tall} and {across}{sector}{twice}'
@@ -1619,7 +1643,7 @@ def _layer_words(layer: dict, geoms: dict, template: str = '') -> str:
         lattice = f' on a {g["grid"]} grid' if 'grid' in g else ''
         return f'{_stations(layer, g)} on the ground, {apart}{lattice}'
     if kind == 'surface_units':
-        return f'{_about(layer, "count")}{g["count"]:,} of them on the {geoms[g["on"]]["name"]}'
+        return f'{_about(layer, "count")}{g["count"]:,} of them on the {_mid_sentence(geoms[g["on"]]["name"])}'
     extents = (g['x1'] - g['x0'], g['y1'] - g['y0'], g['z1'] - g['z0']) if kind == 'planes' else _extents(g)
     x, y, z = (_about(part, *_axis_keys(part, i)) + _metres(v) for i, v in enumerate(extents))
     if g.get('sheet'):
@@ -1649,8 +1673,13 @@ def describe(bundle: dict) -> str:
     else:
         order = 'From the inside out'
     parts = f'{len(layers)} part{"" if len(layers) == 1 else "s"}'
-    sentences = [f'{bundle["name"]} is drawn as {parts}: {bundle["size_text"]}.',
-                 *([bundle['whole_note']] if bundle.get('whole_note') else []), f'{order}:']
+    sentences = [f'{bundle["name"]} is drawn as {parts}: {bundle["size_text"]}.']
+    version = (bundle.get('configuration') or {}).get('text')
+    if version:
+        sentences.append(f'Which version: {version}')
+    if bundle.get('whole_note'):
+        sentences.append(bundle['whole_note'])
+    sentences.append(f'{order}:')
     said_groups = set()
     for layer in layers:
         role = ROLE_LABELS[layer['role']].lower()
