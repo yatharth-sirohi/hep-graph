@@ -74,6 +74,21 @@
     "src:ccm-2507-08887"
   ],
   "specs": {
+    "diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "2.58 m",
+      "locator": "arXiv:2105.14020, section III.B (Physical Description of the Detector)",
+      "note": "Upright cylindrical cryostat of the detector, without the shielding around it.",
+      "quote": "The CAPTAIN detector is an upright cylindrical cryostat 2.58 m in diameter and 2.25 m high and holds 10 tons of LAr.",
+      "sources": [
+        "src:ccm-2105-14020"
+      ],
+      "unit": "m",
+      "value": 2.58,
+      "verified_at": "2026-12-22"
+    },
     "fiducial_mass": {
       "approx": false,
       "confidence": "verified",
@@ -88,6 +103,21 @@
       "unit": "t",
       "value": 7,
       "verified_at": "2026-10-26"
+    },
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "2.25 m",
+      "locator": "arXiv:2105.14020, section III.B (Physical Description of the Detector)",
+      "note": "Upright cylindrical cryostat. A later CCM paper (arXiv:2109.14146) prints 2.26 m.",
+      "quote": "The CAPTAIN detector is an upright cylindrical cryostat 2.58 m in diameter and 2.25 m high and holds 10 tons of LAr.",
+      "sources": [
+        "src:ccm-2105-14020"
+      ],
+      "unit": "m",
+      "value": 2.25,
+      "verified_at": "2026-12-22"
     },
     "phase": {
       "confidence": "verified",

@@ -1,0 +1,84 @@
+{
+  "configuration": {
+    "sources": [
+      "src:stereo-jinst-2018-experiment"
+    ],
+    "text": "The inner detector vessel only, as described in the 2018 detector paper. The shielding and muon veto around it are not drawn."
+  },
+  "detector_id": "detector:stereo-detector",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the vessel"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.505 m",
+          "locator": "arXiv:1804.09052, section 3.1 (Detector design)",
+          "note": "Inside size of the double-walled vessel that holds the target and gamma-catcher cells.",
+          "quote": "stainless steel vessel (inner dimensions L × l × h = 3.096 m × 1.536 m × 1.505 m)",
+          "sources": [
+            "src:stereo-jinst-2018-experiment"
+          ],
+          "unit": "m",
+          "value": 1.505,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.096 m",
+          "locator": "arXiv:1804.09052, section 3.1 (Detector design)",
+          "note": "Inside size of the double-walled vessel that holds the target and gamma-catcher cells.",
+          "quote": "stainless steel vessel (inner dimensions L × l × h = 3.096 m × 1.536 m × 1.505 m)",
+          "sources": [
+            "src:stereo-jinst-2018-experiment"
+          ],
+          "unit": "m",
+          "value": 3.096,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.536 m",
+          "locator": "arXiv:1804.09052, section 3.1 (Detector design)",
+          "note": "Inside size of the double-walled vessel that holds the target and gamma-catcher cells.",
+          "quote": "stainless steel vessel (inner dimensions L × l × h = 3.096 m × 1.536 m × 1.505 m)",
+          "sources": [
+            "src:stereo-jinst-2018-experiment"
+          ],
+          "unit": "m",
+          "value": 1.536,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "vessel",
+      "name": "Stainless-steel detector vessel",
+      "role": "target_volume",
+      "shape": "box",
+      "what": "Holds six target cells of liquid scintillator that catch antineutrinos from the reactor, inside a ring of cells that catch escaping gamma rays. Sizes given are its inner ones."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Lead and polyethylene shielding, muon veto",
+      "reason": "No overall size of the shielded setup is printed in the paper."
+    },
+    {
+      "name": "Target and gamma-catcher cells, photomultiplier tubes",
+      "reason": "This outline shows the vessel only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "stereo-detector",
+  "template": "scintillator-sphere",
+  "type": "detector_model"
+}
