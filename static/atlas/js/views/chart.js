@@ -960,7 +960,12 @@ export function createChart(container, spec) {
         for (let i = 1; i < points.length; i += 1) segments.push({ x1: points[i - 1][0], y1: points[i - 1][1], x2: points[i][0], y2: points[i][1] });
       }
     }
-    // On a roving chart (the physics plots) a label also stays off the bars and limit arrows.
+    // On a roving chart (the physics plots) a label stays off every mark, named or not.
+    for (const point of spec.roving ? spec.points : []) {
+      const { cx, cy } = next.get(point.id);
+      if (!textFor.has(point.id) && point.shape !== 'none') taken.push({ x: cx - markR, y: cy - markR, w: 2 * markR, h: 2 * markR });
+    }
+    // And it stays off the bars and limit arrows.
     for (const point of spec.roving ? spec.points : []) {
       const { cx, cy } = next.get(point.id);
       if (point.arrow) segments.push({ x1: cx, y1: cy, x2: cx, y2: cy + (point.arrow === 'up' ? -22 : 22) });
