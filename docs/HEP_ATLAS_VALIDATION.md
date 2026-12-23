@@ -286,7 +286,7 @@ so `--check` can find the block again.
 
 ## 8. Final validation counts (addendum §41)
 
-Generated at 2026-12-22 by `scripts/atlas_validation_counts.py`. Every figure below is computed directly from the repository at the moment this ran; nothing here is typed by hand. Run with `--check` to confirm this block still matches the current data.
+Generated at 2026-12-23 by `scripts/atlas_validation_counts.py`. Every figure below is computed directly from the repository at the moment this ran; nothing here is typed by hand. Run with `--check` to confirm this block still matches the current data.
 
 ### 8.1 Entities
 
@@ -380,7 +380,8 @@ Source: a local `pytest -q` log (outside the repository tree, path not recorded)
 
 | Outcome | Count |
 | --- | ---: |
-| passed | 903 |
+| passed | 986 |
+| failed | 1 |
 | skipped | 139 |
 
 ### 8.6 Browser test results

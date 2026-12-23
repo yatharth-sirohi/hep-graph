@@ -53,7 +53,36 @@
   "sources": [
     "src:hadron2-spd-tdr-arxiv-2024"
   ],
-  "specs": {},
+  "specs": {
+    "diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "6828 mm",
+      "locator": "arXiv:2404.08317, Figure 4.1(a), sizes in mm",
+      "note": "label on the drawing. Height of the Range System, the outermost structure; its cross-section is eight-sided. Figure 5.1 of the same report labels the yoke 6628 mm.",
+      "sources": [
+        "src:hadron2-spd-tdr-arxiv-2024"
+      ],
+      "unit": "mm",
+      "value": 6828,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "8012 mm",
+      "locator": "arXiv:2404.08317, Figure 4.1(a), sizes in mm",
+      "note": "label on the drawing. Length of the Range System with its end caps. Figure 5.1 of the same report labels the yoke 7712 mm.",
+      "sources": [
+        "src:hadron2-spd-tdr-arxiv-2024"
+      ],
+      "unit": "mm",
+      "value": 8012,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "proposed",
   "subsystems": [],
   "summary": {

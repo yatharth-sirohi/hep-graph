@@ -1,0 +1,67 @@
+{
+  "configuration": {
+    "sources": [
+      "src:argus-lbl-major-detectors-1985"
+    ],
+    "text": "CELLO at PETRA as listed in 1985. The model shows one part, the solenoid magnet. The width drawn is its inner bore; the list does not call the length inside or outside."
+  },
+  "detector_id": "detector:cello",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the solenoid"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.8 m",
+          "locator": "LBL-91 Supplement (1985), entry CELLO, MAGNET",
+          "note": "Length of the solenoid. The list does not say whether it is measured inside or outside.",
+          "quote": "0.75 m inner bore radius\n3.8 m length",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "m",
+          "value": 3.8,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "0.75 m",
+          "locator": "LBL-91 Supplement (1985), entry CELLO, MAGNET",
+          "note": "Inner bore radius of the solenoid.",
+          "quote": "0.75 m inner bore radius\n3.8 m length",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "m",
+          "value": 0.75,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "cylinder",
+      "id": "solenoid",
+      "name": "Thin superconducting solenoid",
+      "role": "magnet",
+      "shape": "vessel",
+      "what": "A thin superconducting coil that bends charged tracks while letting most particles through to the calorimeter outside it."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Liquid-argon calorimeter and muon chambers",
+      "reason": "They surround the magnet; no overall size of the detector is sourced here."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "cello",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

@@ -24,7 +24,7 @@ keyed by entity id and by an RFC 6901 JSON pointer into the *authored* record.
 Usage::
 
     python -m hepgraph.atlas.build [--data DIR] [--out DIR]
-                                   [--build-date YYYY-MM-DD] [--check]
+                                   [--build-date YYYY-MM-DD] [--check | --with-drafts]
 """
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable
 
-from . import geo, load, pages, schema, tours
+from . import geo, load, models, pages, plots, schema, tours
 
 
 def _bundle_text(value: Any) -> str:
@@ -1789,14 +1789,20 @@ def content_version(files: dict[str, str]) -> str:
 # ---------------------------------------------------------------------------
 
 def build(data_dir: Path | str | None = None, out_dir: Path | str | None = None, *,
-          build_date: Any = None, check: bool = False) -> BuildResult:
+          build_date: Any = None, check: bool = False, with_drafts: bool = False) -> BuildResult:
     """Build every bundle from `data_dir`.
 
     With `check=False` the bundles are written to `out_dir` and files that the
     build no longer produces are removed; with `check=True` nothing is written
     and `BuildResult.drift` lists every path that differs, is missing or is
     left over on disk.
+
+    `with_drafts=True` also writes the plots still marked `draft` (A33), for
+    looking at them locally; such output is never committed, so it cannot be
+    combined with `check`.
     """
+    if check and with_drafts:
+        raise ValueError('with_drafts writes bundles that are never committed; it cannot be checked')
     data_path = Path(data_dir) if data_dir is not None else load.DATA_DIR
     out_path = Path(out_dir) if out_dir is not None else load.GENERATED_DIR
     build_day = schema.as_date(build_date) or _dt.date.today()
@@ -1838,12 +1844,20 @@ def build(data_dir: Path | str | None = None, out_dir: Path | str | None = None,
     result.errors.extend(tour_errors)
     limits_bundles = build_limits_bundles(ctx)                       # A29
     files.update(limits_bundles)
+    try:                                                             # A32
+        model_bundles = models.build_bundles(atlas)
+    except models.ModelError as error:
+        model_bundles = {}
+        result.errors.append(f'models: {error}')
+    files.update(model_bundles)
+    plot_bundles = plots.build_bundles(ctx, drafts=with_drafts)      # A33
+    files.update(plot_bundles)
     # Every page's title and description, for the server (link previews, the sitemap).
     files['pages.json'] = pages.build_pages(
         atlas_bundle,
         {'result': files['results.json'], 'document': files['documents.json'],
          'institution': files['institutions.json']},
-        tours_bundle)
+        tours_bundle, model_bundles, plot_bundles)
 
     # `atlas.json` repeats the data version, so the version must be computed
     # from the bundle text with the field blanked, then written back.
@@ -1854,9 +1868,14 @@ def build(data_dir: Path | str | None = None, out_dir: Path | str | None = None,
     # A geometry bundle loads on its own, long after atlas.json, so it repeats
     # the version the rest of the data was built at: a stale cached bundle is
     # then visibly stale rather than silently mixed with fresh records.
-    for path, bundle in {**geometry_bundles, **limits_bundles}.items():
+    for path, bundle in {**geometry_bundles, **limits_bundles, **model_bundles, **plot_bundles}.items():
         bundle['version'] = version
         texts[path] = _bundle_text(bundle)
+    for path in sorted(plot_bundles):                                # A33
+        cap = schema.PLOT_INDEX_MAX_BYTES if path == 'plots/index.json' else schema.PLOT_BUNDLE_MAX_BYTES
+        size = len(texts[path].encode('utf-8'))
+        if size > cap:
+            result.errors.append(f'{path} is {size} bytes, over the {cap} byte limit')
 
     manifest = build_manifest(ctx, texts, sizes)
     manifest['version'] = version
@@ -1968,13 +1987,18 @@ def main(argv: list[str] | None = None) -> int:
                         help='build date used for open intervals (default: today)')
     parser.add_argument('--check', action='store_true',
                         help='compare with the files on disk and fail on any drift')
+    parser.add_argument('--with-drafts', action='store_true',
+                        help='also write draft plots, to look at locally (never commit that output)')
     args = parser.parse_args(argv)
+    if args.check and args.with_drafts:
+        parser.error('--with-drafts cannot be used with --check: draft output is never committed')
 
     build_date = args.build_date
     if build_date is not None and schema.as_date(build_date) is None:
         parser.error(f'--build-date {build_date!r} is not YYYY-MM-DD')
 
-    result = build(args.data, args.out, build_date=build_date, check=args.check)
+    result = build(args.data, args.out, build_date=build_date, check=args.check,
+                   with_drafts=args.with_drafts)
 
     print(size_table(result))
     for warning in result.warnings:

@@ -1,0 +1,118 @@
+{
+  "configuration": {
+    "sources": [
+      "src:nova-far-detector-survey-poster-iwaa-2016"
+    ],
+    "text": "The near detector as built 100 m underground at Fermilab: the eight active blocks."
+  },
+  "detector_id": "detector:nova-near-detector",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the active blocks"
+  },
+  "layers": [
+    {
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "8 blocks",
+          "locator": "IWAA 2016 poster \"Survey of the Fermilab NOvA Detectors\", near detector panel",
+          "note": "24 planes each, 192 planes in all.",
+          "quote": "The Near Detector (ND) consists of 8 blocks:",
+          "sources": [
+            "src:nova-far-detector-survey-poster-iwaa-2016"
+          ],
+          "unit": "",
+          "value": 8,
+          "verified_at": "2026-12-22"
+        },
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.2 m",
+          "locator": "IWAA 2016 poster \"Survey of the Fermilab NOvA Detectors\", near detector panel",
+          "note": "One block. The scintillator cells are 3.9 m long (arXiv:1806.00096).",
+          "quote": "Each block is 4.2 m wide by 4.2 m high by 2.136 m thick",
+          "sources": [
+            "src:nova-far-detector-survey-poster-iwaa-2016"
+          ],
+          "unit": "m",
+          "value": 4.2,
+          "verified_at": "2026-12-22"
+        },
+        "pitch": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.136 m",
+          "locator": "IWAA 2016 poster \"Survey of the Fermilab NOvA Detectors\", near detector panel",
+          "note": "The blocks touch, so one block's thickness is their spacing.",
+          "quote": "Each block is 4.2 m wide by 4.2 m high by 2.136 m thick",
+          "sources": [
+            "src:nova-far-detector-survey-poster-iwaa-2016"
+          ],
+          "unit": "m",
+          "value": 2.136,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.136 m",
+          "locator": "IWAA 2016 poster \"Survey of the Fermilab NOvA Detectors\", near detector panel",
+          "note": "One block: the blocks touch, so their thickness is also their spacing.",
+          "quote": "Each block is 4.2 m wide by 4.2 m high by 2.136 m thick",
+          "sources": [
+            "src:nova-far-detector-survey-poster-iwaa-2016"
+          ],
+          "unit": "m",
+          "value": 2.136,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.2 m",
+          "locator": "IWAA 2016 poster \"Survey of the Fermilab NOvA Detectors\", near detector panel",
+          "note": "One block.",
+          "quote": "Each block is 4.2 m wide by 4.2 m high by 2.136 m thick",
+          "sources": [
+            "src:nova-far-detector-survey-poster-iwaa-2016"
+          ],
+          "unit": "m",
+          "value": 4.2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "blocks",
+      "name": "Active blocks (muon catcher left out)",
+      "role": "target_volume",
+      "shape": "plane_stack",
+      "what": "Blocks of plastic tubes filled with liquid scintillator, close to where the neutrino beam is made."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Muon catcher",
+      "reason": "A stack of steel and scintillator planes behind the blocks; no source read gives its length."
+    },
+    {
+      "name": "Cavern",
+      "reason": "A survey poster gives its size but not where the detector stands in it."
+    },
+    {
+      "name": "Electronics and supports",
+      "reason": "This outline shows the blocks only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "nova-near-detector",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

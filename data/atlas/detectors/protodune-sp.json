@@ -84,6 +84,51 @@
   ],
   "specs": {
     "active_mass": null,
+    "cryostat_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "7.9 m",
+      "locator": "arXiv:2007.06722, section 2.1 (Cryostat); y is vertical and z along the beam (section 2)",
+      "note": "Inside of the membrane cryostat.",
+      "quote": "with internal dimensions of 8.5 m in both the 𝑥 and 𝑧 directions, and 7.9 m in 𝑦.",
+      "sources": [
+        "src:rf04-protodune-sp-performance-arxiv"
+      ],
+      "unit": "m",
+      "value": 7.9,
+      "verified_at": "2026-12-22"
+    },
+    "cryostat_length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "8.5 m",
+      "locator": "arXiv:2007.06722, section 2.1 (Cryostat); y is vertical and z along the beam (section 2)",
+      "note": "Inside of the membrane cryostat.",
+      "quote": "with internal dimensions of 8.5 m in both the 𝑥 and 𝑧 directions, and 7.9 m in 𝑦.",
+      "sources": [
+        "src:rf04-protodune-sp-performance-arxiv"
+      ],
+      "unit": "m",
+      "value": 8.5,
+      "verified_at": "2026-12-22"
+    },
+    "cryostat_width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "8.5 m",
+      "locator": "arXiv:2007.06722, section 2.1 (Cryostat); y is vertical and z along the beam (section 2)",
+      "note": "Inside of the membrane cryostat.",
+      "quote": "with internal dimensions of 8.5 m in both the 𝑥 and 𝑧 directions, and 7.9 m in 𝑦.",
+      "sources": [
+        "src:rf04-protodune-sp-performance-arxiv"
+      ],
+      "unit": "m",
+      "value": 8.5,
+      "verified_at": "2026-12-22"
+    },
     "drift_field": {
       "approx": false,
       "confidence": "verified",

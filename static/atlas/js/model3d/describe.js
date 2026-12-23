@@ -1,0 +1,135 @@
+// describe.js — the words shared by every model view (the viewer, its flat fallback, fire,
+// the room), and the few formatting rules behind them. Pure: no DOM, no fetch, no three.js.
+//
+// The long text description of a model is NOT made here: models.describe (Python) writes it
+// into the built bundle as `text`, so that it exists without any of this code. Sizes of
+// parts are printed from the sourced `display` of their facts; a unit is never converted.
+
+import { ROLES, roleLabel } from './palette.js';
+
+export const WORDS = Object.freeze({
+  lead: 'Drag to turn it. Choose a part to see what it does and where its size comes from.',
+  cut: 'Cut open',
+  walk: 'Walk in from the centre',
+  stepOutside: 'Step outside',
+  showBuilding: 'Show bus and building',
+  hideBuilding: 'Hide bus and building',
+  reset: 'Reset view',
+  previous: 'Previous part',
+  next: 'Next part',
+  notDrawn: 'Not drawn',
+  sizeNotSourced: 'Size not sourced.',
+  ghostDrawing: 'It is drawn faintly, filling the space between its neighbours.',
+  evidence: 'Where these numbers come from',
+  sourcesFailed: 'The sources did not load. Try again.',
+  tryAgain: 'Try again',
+  describeSummary: 'Describe this model in words',
+  distanceLabel: 'Distance from the centre',
+  figuresNote: 'Person, bus and building are typical sizes, for scale.',
+  person: 'Person, 1.8 m',
+  bus: 'Bus, 12 m long',
+  building: 'Ten-storey building, 30 m',
+  tooSmall: ': too small to see from here',
+  noWebGL: 'This browser cannot show the 3D view. Here is a flat drawing at the same scale.',
+  loadFailed: 'The 3D view did not load.',
+  stopped: 'The 3D view stopped. Reload to try again.',
+  method: 'Every solid shape is drawn at one scale, in metres, from the numbers quoted beside it. '
+    + 'Faint shapes have no sourced size. Colours show what a part does; they are not its real colours.',
+  faintNote: 'Faint parts have no sourced size.',
+  enlargedNote: 'Stations are marked larger than they are.',
+  thinned: 'Sensors are thinned, so the inside shows:',
+});
+
+const ARRAYS = new Set(['string-array', 'surface-array']);
+const SPECTROMETERS = new Set(['forward-spectrometer', 'long-spectrometer']);
+
+/** The heading of the list of parts, by the model's template. */
+export function listHeading(template) {
+  if (ARRAYS.has(template)) return 'Parts';
+  return SPECTROMETERS.has(template) ? 'Parts, along the beam' : 'Parts, from the inside out';
+}
+
+export const modelTitle = (name) => `${name}, inside and out`;
+
+export const stageLabel = (name) => `3D model of ${name}. Use the arrow keys to turn it.`;
+
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+/** "21.6 m long, 14.6 m across. 7 parts, 6 with sourced sizes." */
+export function modelSubtitle(bundle) {
+  const parts = bundle.layers.length;
+  const sourced = bundle.layers.filter((l) => !l.ghost).length;
+  const size = bundle.size_text.charAt(0).toUpperCase() + bundle.size_text.slice(1); // may start "about"
+  return `${size}. ${plural(parts, 'part')}, ${sourced} with sourced sizes.`;
+}
+
+/** A number to `digits` significant figures, with no trailing zeros. */
+export function formatNumber(value, digits = 3) {
+  if (!Number.isFinite(value)) return '';
+  const rounded = Number(value.toPrecision(digits));
+  return rounded.toLocaleString('en-US', { maximumFractionDigits: 10 });
+}
+
+/** A length in metres as it is said about a drawn position (not about a sourced size). */
+export function formatMetres(metres, digits = 2) {
+  return `${formatNumber(metres, digits)} m`;
+}
+
+// How a fact's label reads after its value: "6.3 m inside".
+const SUFFIX = {
+  'inner diameter': 'inside', 'outer diameter': 'across', 'inner radius': 'inner radius',
+  'outer radius': 'outer radius', length: 'long', width: 'wide', height: 'tall', thickness: 'thick',
+};
+
+/** One fact in a few words, from its sourced display. */
+export function factPhrase(fact) {
+  const display = fact?.quantity?.display;
+  if (!display) return '';
+  const label = String(fact.label ?? '').toLowerCase();
+  if (Object.hasOwn(SUFFIX, label)) return `${display} ${SUFFIX[label]}`;
+  // A count: "25,587 of them", "494 PMTs", "78 strings" (never "number 494 PMTs").
+  if (label === 'number' || label === 'strings') return /^[\d,. ]+$/.test(display) ? `${display} of them` : display;
+  return label ? `${label} ${display}` : display;
+}
+
+const detail = (layer) => (layer.ghost ? 'size not sourced' : factPhrase(layer.facts?.[0]));
+
+/** The second line of a part's row: "Magnet · 6.3 m inside". */
+export function rowDetail(layer) {
+  const second = detail(layer);
+  return second ? `${roleLabel(layer.role)} · ${second}` : roleLabel(layer.role);
+}
+
+/** What the live region says when a part is chosen. */
+export function announceLayer(layer) {
+  const second = detail(layer);
+  const sentence = second ? ` ${second[0].toUpperCase()}${second.slice(1)}.` : '';
+  return `${layer.name}. ${roleLabel(layer.role)}.${sentence}`;
+}
+
+export const visibilityLabel = (layer, visible) => `${visible ? 'Hide' : 'Show'} ${layer.name}`;
+
+// "Silicon strip tracker" -> "silicon strip tracker". Only these ordinary first words are
+// lowered: a part is named as the experiment names it, so an unknown word may be a proper
+// name ("Borexino", "Cherenkov", "Daya Bay") and keeps its capital.
+const ORDINARY = new Set(('Active Argon Barrel Beam Brass Buffer Calorimeter Central Coil Cryostat Detector '
+  + 'Dipole Electromagnetic Endcap Endcaps Forward Hadron Hadronic Inner Instrumented Iron Lead Light '
+  + 'Liquid Magnet Main Mineral Muon Neutron Outer Photomultiplier Pixel Plastic Shield Silicon Solenoid '
+  + 'Steel Superconducting Surface Target Tank Time Toroid Tracker Tracking Transition Vertex Veto Water '
+  + 'Xenon Acrylic Air Anode Assembly End-cap Field Infill Liquid-argon Photomultipliers Pinch Scintillator '
+  + 'Sensor Stainless Straw Tile Trigger Tritium').split(' '));
+const lowerFirst = (name) => (ORDINARY.has(name.split(/[ ,]/)[0]) ? name[0].toLowerCase() + name.slice(1) : name);
+
+/** The slider's value in words while walking. */
+export function walkText(distance, layer) {
+  return `${formatMetres(distance)}, ${layer ? `in the ${lowerFirst(layer.name)}` : 'between parts'}`;
+}
+
+/** The note added to a saved picture taken from inside. */
+export const walkNote = (distance) => `Seen from inside, ${formatMetres(distance)} from the centre.`;
+
+/** The roles present in a set of layers, in legend order: [{role, label}]. */
+export function legendRoles(layers) {
+  const present = new Set(layers.map((l) => l.role));
+  return Object.keys(ROLES).filter((role) => present.has(role)).map((role) => ({ role, label: roleLabel(role) }));
+}

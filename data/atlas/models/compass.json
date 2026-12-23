@@ -1,0 +1,69 @@
+{
+  "configuration": {
+    "sources": [
+      "src:compass-spectrometer-status-2004",
+      "src:hadron2-compass-detector-nim-arxiv-2007"
+    ],
+    "text": "The spectrometer of the first data-taking years: overall length of about 60 m, drawn with the active width and height of its first muon wall."
+  },
+  "detector_id": "detector:compass",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the spectrometer"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.1 m",
+          "locator": "arXiv:hep-ex/0703049, first muon wall (MW1)",
+          "note": "Active area of one station of the first muon wall, used to give the outline a width and height. It is not the outer size of the spectrometer.",
+          "quote": "each with an active area of 4.8 × 4.1 m2",
+          "sources": [
+            "src:hadron2-compass-detector-nim-arxiv-2007"
+          ],
+          "unit": "m",
+          "value": 4.1,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.8 m",
+          "locator": "arXiv:hep-ex/0703049, first muon wall (MW1)",
+          "note": "Active area of one station of the first muon wall, used to give the outline a width and height. It is not the outer size of the spectrometer.",
+          "quote": "each with an active area of 4.8 × 4.1 m2",
+          "sources": [
+            "src:hadron2-compass-detector-nim-arxiv-2007"
+          ],
+          "unit": "m",
+          "value": 4.8,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "detector",
+      "name": "Whole detector (outline)",
+      "role": "support",
+      "shape": "box",
+      "what": "Two magnetic spectrometers one after the other, which follow the particles thrown forward when a beam hits a fixed target."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Target, magnets, trackers and calorimeters",
+      "reason": "This outline shows only the overall length and one cross-section."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "compass",
+  "template": "forward-spectrometer",
+  "type": "detector_model"
+}

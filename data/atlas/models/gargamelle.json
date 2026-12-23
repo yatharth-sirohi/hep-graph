@@ -1,0 +1,43 @@
+{
+  "configuration": {
+    "sources": [
+      "src:tours-gargamelle-cern-page"
+    ],
+    "text": "The bubble chamber that operated at CERN from 1970 to 1979."
+  },
+  "detector_id": "detector:gargamelle",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the chamber"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_in": {
+          "from_spec": "diameter"
+        },
+        "length": {
+          "from_spec": "length"
+        }
+      },
+      "form": "cylinder",
+      "id": "chamber",
+      "name": "Bubble chamber",
+      "role": "target_volume",
+      "shape": "vessel",
+      "what": "Filled with heavy liquid freon. Charged particles left trails of bubbles that were photographed."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Magnet around the chamber",
+      "reason": "This outline shows the chamber only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "gargamelle",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

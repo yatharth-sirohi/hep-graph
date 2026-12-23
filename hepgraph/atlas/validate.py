@@ -40,7 +40,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable, Iterator
 
-from . import geo, load, schema, tours
+from . import geo, load, models, plots, schema, tours
 
 __all__ = [
     'Finding', 'validate_atlas', 'errors', 'warnings', 'infos', 'group_findings',
@@ -238,6 +238,28 @@ class _Context:
     raw: _RawIndex
     selection: str                                  # build month, 'YYYY-MM'
     segments: dict[str, list[list]] = field(default_factory=dict)
+
+    # -- for the check modules of their own (models.py, plots.py), which do not
+    #    import this one ----------------------------------------------------
+    def finding(self, rule: str, path: str, tokens: tuple[Any, ...], message: str, *,
+                level: str = ERROR, entity_id: str | None = None) -> Finding:
+        """A finding about `path` (relative to the data root) at the pointer `tokens`."""
+        return Finding(level, rule, path, entity_id, _pointer(*tokens), message)
+
+    def provenance(self, path: str, tokens: tuple[Any, ...], node: dict, *,
+                   entity_id: str | None = None) -> Iterator[Finding]:
+        """The rules every sourced value obeys (`_provenance_findings`), plus:
+        `sources` is a list and every source it cites exists."""
+        cited = node.get('sources')
+        if not isinstance(cited, list):           # a bare id or a mapping cites nothing
+            cited = []
+            node = {**node, 'sources': cited}
+        yield from _provenance_findings(self, path, entity_id, tokens, node)
+        for index, source_id in enumerate(cited):
+            if self.source(source_id) is None:
+                yield self.finding('dangling-reference', path, (*tokens, 'sources', index),
+                                   f'cites {source_id!r}, which is not a source of the Atlas',
+                                   entity_id=entity_id)
 
     # -- lookups -----------------------------------------------------------
     def path_of(self, entity_id: str | None) -> str:
@@ -1590,6 +1612,14 @@ def check_sources(ctx: _Context) -> Iterator[Finding]:
         for source_id in term.get('sources') or []:
             if isinstance(source_id, str):
                 cited.add(schema.canonical_id(source_id))
+    # A32/A33: a source may be cited only by a layer model, a plot or a measurement.
+    for table in (ctx.atlas.models, ctx.atlas.plots, ctx.atlas.measurements):
+        for record in table.values():
+            for _tokens, node in _iter_dicts(record):
+                references = node.get('sources')
+                for source_id in references if isinstance(references, list) else []:
+                    if isinstance(source_id, str):
+                        cited.add(schema.canonical_id(source_id))
 
     for entity_id, record in sorted(ctx.atlas.by_type('source').items()):
         path = ctx.path_of(entity_id)
@@ -2972,6 +3002,16 @@ def _check_limit_marker(ctx: _Context, payload: dict, err) -> Iterator[Finding]:
             yield err('limit-reference', _pointer('sources'), f'{source_id!r} is not a source of the Atlas')
 
 
+def check_models(ctx: _Context) -> Iterator[Finding]:
+    """A32: the layer models' own rules (hepgraph/atlas/models.py)."""
+    yield from models.check(ctx)
+
+
+def check_plots(ctx: _Context) -> Iterator[Finding]:
+    """A33: the plot definitions' and measurement files' rules (hepgraph/atlas/plots.py)."""
+    yield from plots.check(ctx)
+
+
 # ===========================================================================
 # Dispatcher and reporting
 # ===========================================================================
@@ -3026,6 +3066,8 @@ CHECKS = (
     check_geometry,
     check_tours,
     check_limits,
+    check_models,
+    check_plots,
 )
 
 

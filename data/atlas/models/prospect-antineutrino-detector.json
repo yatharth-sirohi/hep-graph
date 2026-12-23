@@ -1,0 +1,84 @@
+{
+  "configuration": {
+    "sources": [
+      "src:prospect-nim-2019-detector"
+    ],
+    "text": "The detector as built and described in the 2018 instrument paper. The outline is the inside of the aluminium tank that holds it."
+  },
+  "detector_id": "detector:prospect-antineutrino-detector",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the aluminium tank"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.982 m",
+          "locator": "arXiv:1808.00097, section 7.2 (Secondary containment vessel)",
+          "note": "Inside height (tall).",
+          "quote": "An aluminum tank with internal dimensions of 2.205 m (wide) × 2.255 m (long) × 1.982 m (tall) was constructed to provide secondary containment for the scintillator",
+          "sources": [
+            "src:prospect-nim-2019-detector"
+          ],
+          "unit": "m",
+          "value": 1.982,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.255 m",
+          "locator": "arXiv:1808.00097, section 7.2 (Secondary containment vessel)",
+          "note": "Inside length (long).",
+          "quote": "An aluminum tank with internal dimensions of 2.205 m (wide) × 2.255 m (long) × 1.982 m (tall) was constructed to provide secondary containment for the scintillator",
+          "sources": [
+            "src:prospect-nim-2019-detector"
+          ],
+          "unit": "m",
+          "value": 2.255,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.205 m",
+          "locator": "arXiv:1808.00097, section 7.2 (Secondary containment vessel)",
+          "note": "Inside width.",
+          "quote": "An aluminum tank with internal dimensions of 2.205 m (wide) × 2.255 m (long) × 1.982 m (tall) was constructed to provide secondary containment for the scintillator",
+          "sources": [
+            "src:prospect-nim-2019-detector"
+          ],
+          "unit": "m",
+          "value": 2.205,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "tank",
+      "name": "Aluminium containment tank",
+      "role": "support",
+      "shape": "box",
+      "what": "The sealed tank that holds the segmented liquid-scintillator target, which records antineutrinos from the nearby reactor."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Segmented scintillator target and its light sensors",
+      "reason": "This outline shows the tank only."
+    },
+    {
+      "name": "Lead and polyethylene shielding and water bricks",
+      "reason": "Around the tank; this outline leaves them out."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "prospect-antineutrino-detector",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

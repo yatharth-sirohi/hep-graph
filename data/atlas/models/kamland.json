@@ -1,0 +1,42 @@
+{
+  "configuration": {
+    "sources": [
+      "src:dw-kamland-first-results-2002-fulltext"
+    ],
+    "text": "The inner detector as in the first results (2002): the steel sphere that holds the oil, the balloon and the phototubes. The water detector around it is left out."
+  },
+  "detector_id": "detector:kamland",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the sphere"
+  },
+  "layers": [
+    {
+      "dims": {
+        "d_out": {
+          "from_spec": "central_detector_diameter"
+        }
+      },
+      "id": "vessel",
+      "name": "Stainless-steel sphere",
+      "role": "support",
+      "shape": "sphere",
+      "what": "A steel ball that holds a balloon of liquid scintillator, buffer oil around it and the light sensors."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Balloon of liquid scintillator and light sensors",
+      "reason": "This outline shows the steel sphere only."
+    },
+    {
+      "name": "Water outer detector",
+      "reason": "The sources read print no size for the cavity around the sphere."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "kamland",
+  "template": "scintillator-sphere",
+  "type": "detector_model"
+}

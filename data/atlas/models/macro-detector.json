@@ -1,0 +1,44 @@
+{
+  "configuration": {
+    "sources": [
+      "src:macro-hep-ex0210006"
+    ],
+    "text": "The full detector, run from the middle of 1994 to the end of 2000."
+  },
+  "detector_id": "detector:macro-detector",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the detector"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "detector",
+      "name": "Whole detector",
+      "role": "tracker",
+      "shape": "box",
+      "what": "Scintillator tanks, streamer tubes and track-etch plastic, with crushed rock between them, record muons crossing the mountain."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Six supermodules and the layers inside them",
+      "reason": "This outline shows the overall size only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "macro-detector",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

@@ -67,7 +67,23 @@
     "src:lsnd-nim-1997-detector-paper",
     "src:lsnd-prd-2001-antineutrino-evidence"
   ],
-  "specs": {},
+  "specs": {
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "5.7 m",
+      "locator": "arXiv:nucl-ex/9605002, section 3.1.1 (Detector description)",
+      "note": "Roughly cylindrical steel tank; the paper gives it a flat section on top.",
+      "quote": "The detector proper was contained in a steel tank roughly cylindrical in shape, 8.3 m long internally, with a diameter of 5.7 m",
+      "sources": [
+        "src:lsnd-nim-1997-detector-paper"
+      ],
+      "unit": "m",
+      "value": 5.7,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "completed",
   "subsystems": [],
   "summary": {

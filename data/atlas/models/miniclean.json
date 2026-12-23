@@ -1,0 +1,70 @@
+{
+  "configuration": {
+    "sources": [
+      "src:miniclean-dpf-2011"
+    ],
+    "text": "The Outer Vessel as described in 2011, before installation. It was to stand inside a water shield tank, which is not drawn."
+  },
+  "detector_id": "detector:miniclean",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the Outer Vessel"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "104 inch",
+          "locator": "arXiv:1110.1005, detector design",
+          "note": "Outer Vessel, the vacuum cryostat around the inner vessel, as designed.",
+          "quote": "OV (104 inches in diameter and 106 inches high)",
+          "sources": [
+            "src:miniclean-dpf-2011"
+          ],
+          "unit": "inch",
+          "value": 104,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "106 inch",
+          "locator": "arXiv:1110.1005, detector design",
+          "note": "Outer Vessel, the vacuum cryostat around the inner vessel, as designed.",
+          "quote": "OV (104 inches in diameter and 106 inches high)",
+          "sources": [
+            "src:miniclean-dpf-2011"
+          ],
+          "unit": "inch",
+          "value": 106,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "outer-vessel",
+      "name": "Outer Vessel (vacuum cryostat)",
+      "role": "cryostat",
+      "shape": "tube",
+      "what": "A stainless-steel vacuum vessel that insulates and contains the inner vessel of liquid cryogen, where dark matter particles would make flashes of light."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Water shield tank",
+      "reason": "Its size is printed in feet (18 feet across, 25 feet tall), a unit this model format does not take."
+    },
+    {
+      "name": "Inner vessel, optical modules and detector stand",
+      "reason": "This outline shows the Outer Vessel only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "miniclean",
+  "template": "scintillator-sphere",
+  "type": "detector_model"
+}

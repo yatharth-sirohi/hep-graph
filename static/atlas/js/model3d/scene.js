@@ -1,0 +1,961 @@
+// scene.js — the 3D stage (models 3.2 to 3.5, 3.7, 3.13): one WebGL canvas that draws
+// built model bundles from shapes.js, with the figures for scale, the cutaway, the walk
+// from the centre and a read-only debug hook. It renders on demand only: nothing runs at
+// rest. The viewer (views/model.js) owns the page around it; import this module lazily.
+
+import {
+  BufferAttribute, BufferGeometry, Color, DirectionalLight, EdgesGeometry, Group, HemisphereLight,
+  InstancedMesh, LineBasicMaterial, LineDashedMaterial, LineSegments, Matrix4, Mesh, MeshLambertMaterial,
+  PerspectiveCamera, Points, PointsMaterial, Raycaster, Scene, Vector2, Vector3, WebGLRenderer,
+} from '../../vendor/three/three.module.min.js';
+import { OrbitControls } from '../../vendor/three/OrbitControls.js';
+import { WORDS } from './describe.js';
+import { buildFigure, FIGURES, FIGURES_FROM_M, placeFigures } from './figures.js';
+import { floorY } from './flat.js';
+import { roleColour, stageColours } from './palette.js';
+import { geomBounds, layerAt, solidsOf } from './shapes.js';
+
+/** models.md item 23 / DECISIONS 23: the words for a container drawn see-through. */
+export const SEE_THROUGH_NOTE = 'Drawn see-through so the parts inside can be seen. Its wall thickness is not sourced here.';
+
+const DIRECTION = new Vector3(0.9, 0.55, 0.9).normalize();
+// A spectrometer is a row along the beam: seen from further to the side, its parts do not
+// stand behind one another.
+const SIDE_ON = new Vector3(0.95, 0.45, 0.35).normalize();
+const FOV = 45;
+const MOVE_MS = 400;
+const MARK_PX = 3; // a station smaller than this on screen is marked with a dot
+const LIGHT_UNITS = 10000; // above this many units a model draws 8-triangle units, not 20
+const MESH_PLANES = 16; // a stack of this few planes is drawn as solids with outlines
+const ARRAYS = new Set(['string-array', 'surface-array']);
+const UPRIGHT = new Set(['water-tank', 'scintillator-sphere', 'xenon-cylinder']);
+
+let disposedStages = 0;
+
+// ------------------------------------------------------------------ pure helpers
+
+const union = (boxes) => boxes.reduce((all, b) => (all ? {
+  min: all.min.map((v, i) => Math.min(v, b.min[i])), max: all.max.map((v, i) => Math.max(v, b.max[i])),
+} : b), null);
+const shifted = (b, o) => ({ min: b.min.map((v, i) => v + o[i]), max: b.max.map((v, i) => v + o[i]) });
+const corners = (b) => Array.from({ length: 8 }, (_, k) => new Vector3(
+  k & 1 ? b.max[0] : b.min[0], k & 2 ? b.max[1] : b.min[1], k & 4 ? b.max[2] : b.min[2]));
+const extents = (b) => b.max.map((v, i) => v - b.min[i]);
+
+/** The boxes of each copy of a geom (two for a mirrored one). */
+function copies(geom, hostGeom) {
+  if (!geom.mirror) return [geomBounds(geom, { hostGeom, segments: 16 })];
+  const at = [...(geom.at ?? [0, 0, 0])];
+  const i = ['tube', 'cone', 'toroid'].includes(geom.kind) ? { x: 0, y: 1, z: 2 }[geom.axis ?? 'z'] : 2;
+  at[i] = -at[i];
+  return [
+    geomBounds({ ...geom, mirror: false }, { hostGeom, segments: 16 }),
+    geomBounds({ ...geom, mirror: false, at, z0: -geom.z1, z1: -geom.z0 }, { hostGeom, segments: 16 }),
+  ];
+}
+
+// A solid with no wall of its own: nothing inside it can be seen unless it is see-through.
+const isSolid = (g) => ((g.kind === 'tube' || g.kind === 'sphere') && !g.closed && !(g.r0 > 0))
+  || (g.kind === 'box' && !g.wall);
+
+/**
+ * The layers of a bundle that are solid, have no sourced wall and enclose another layer:
+ * the stage draws them see-through (SEE_THROUGH_NOTE).
+ */
+export function seeThroughIds(bundle) {
+  const geoms = new Map(bundle.layers.map((l) => [l.id, l.geom]));
+  const boxes = new Map(bundle.layers.map((l) => [l.id, copies(l.geom, geoms.get(l.geom.on) ?? null)]));
+  return bundle.layers.filter((outer) => !outer.ghost && isSolid(outer.geom) && bundle.layers.some((inner) => {
+    if (inner === outer) return false;
+    const slack = Math.max(...extents(union(boxes.get(outer.id)))) * 1e-6;
+    return boxes.get(inner.id).every((a) => boxes.get(outer.id).some((b) => (
+      a.min.every((v, i) => v >= b.min[i] - slack) && a.max.every((v, i) => v <= b.max[i] + slack))));
+  })).map((l) => l.id);
+}
+
+// ------------------------------------------------------------------ geometry
+
+function meshGeometry(meshes) {
+  const positions = [];
+  const indices = [];
+  for (const mesh of meshes) {
+    const base = positions.length / 3;
+    for (const v of mesh.positions) positions.push(v);
+    for (const i of mesh.indices) indices.push(i + base);
+  }
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new BufferAttribute(new Float32Array(positions), 3));
+  geometry.setIndex(indices);
+  return geometry;
+}
+
+/** An 8-triangle unit as wide as `mesh`, the 20-triangle ball of shapes.js. */
+function octahedron(mesh) {
+  const r = Math.hypot(...mesh.positions.slice(0, 3));
+  return {
+    positions: [r, 0, 0, -r, 0, 0, 0, r, 0, 0, -r, 0, 0, 0, r, 0, 0, -r],
+    indices: [0, 2, 4, 2, 1, 4, 1, 3, 4, 3, 0, 4, 2, 0, 5, 1, 2, 5, 3, 1, 5, 0, 3, 5],
+  };
+}
+
+function lineGeometry(positions, colours) {
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new BufferAttribute(new Float32Array(positions), 3));
+  if (colours) geometry.setAttribute('color', new BufferAttribute(new Float32Array(colours), 4));
+  return geometry;
+}
+
+function disposeTree(root) {
+  root.traverse((object) => {
+    object.geometry?.dispose();
+    for (const material of [object.material].flat()) material?.dispose();
+    if (object.isInstancedMesh) object.dispose();
+  });
+  root.clear();
+}
+
+// A line drawn again one device pixel to the side, so that the chosen part's outline is 2 px.
+function shiftedMaterial(colour, shift) {
+  const material = new LineBasicMaterial({ color: colour });
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.uShift = { value: shift };
+    shader.vertexShader = `uniform vec2 uShift;\n${shader.vertexShader.replace(
+      '#include <fog_vertex>', '#include <fog_vertex>\ngl_Position.xy += uShift * gl_Position.w;')}`;
+  };
+  material.customProgramCacheKey = () => 'm3-shift';
+  return material;
+}
+
+// ------------------------------------------------------------------ the stage
+
+/**
+ * createStage(container, {theme, models: [{bundle, offset}], reducedMotion, onPick,
+ * onChange, view}) — see models.md 3.2. Throws when there is no WebGL2.
+ *   onPick(layerId | null)  a press on the stage that did not turn it
+ *   onChange(event)         {type: 'walk', walk} | {type: 'marks', enlarged} | {type: 'lost'}
+ * With several models a layer id is "<slug>/<layer>". The stage sets window.__hepAtlasModel.
+ */
+export function createStage(container, {
+  theme = 'standard', models, reducedMotion = false, onPick = () => {}, onChange = () => {}, view = 'model',
+} = {}) {
+  const renderer = new WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio || 1, 2));
+  const canvas = renderer.domElement;
+  canvas.className = 'm3-canvas';
+  Object.assign(canvas.style, { display: 'block', width: '100%', height: '100%', touchAction: 'none' });
+  const tagBox = document.createElement('div');
+  tagBox.className = 'm3-tags';
+  tagBox.setAttribute('aria-hidden', 'true');
+  Object.assign(tagBox.style, { position: 'absolute', inset: '0', overflow: 'hidden', pointerEvents: 'none' });
+  if (getComputedStyle(container).position === 'static') container.style.position = 'relative';
+  container.append(canvas, tagBox);
+
+  const scene = new Scene();
+  const camera = new PerspectiveCamera(FOV, 1, 0.1, 1000);
+  // Bright enough that a lit face has about its role's own colour.
+  scene.add(new HemisphereLight(0xffffff, 0x999999, 2.7));
+  const lamp = new DirectionalLight(0xffffff, 1.2);
+  lamp.position.set(-0.4, 0.7, 0.6);
+  lamp.target.position.set(0, 0, -1);
+  camera.add(lamp, lamp.target);
+  scene.add(camera);
+
+  const layerGroup = new Group();
+  const lineGroup = new Group();
+  const figureGroup = new Group();
+  const floorGroup = new Group();
+  const overlayGroup = new Group();
+  scene.add(layerGroup, lineGroup, figureGroup, floorGroup, overlayGroup);
+
+  // ---------------------------------------------------------------- the layers
+  const several = models.length > 1;
+  const layers = [];
+  const units = models.reduce((n, { bundle }) => n + bundle.layers.reduce((sum, l) => sum
+    + (l.geom.kind === 'surface_units' || l.geom.kind === 'ground_units' ? l.geom.count : 0)
+    + (l.geom.kind === 'strings' ? l.geom.count * (l.geom.units_per_string ?? 0) : 0), 0), 0);
+  for (const { bundle, offset = [0, 0, 0] } of models) {
+    const geoms = new Map(bundle.layers.map((l) => [l.id, l.geom]));
+    const through = new Set(seeThroughIds(bundle));
+    for (const layer of bundle.layers) {
+      const hostGeom = geoms.get(layer.geom.on) ?? null;
+      const box = shifted(geomBounds(layer.geom, { hostGeom }), offset);
+      layers.push({
+        id: several ? `${bundle.slug}/${layer.id}` : layer.id,
+        layer, bundle, offset, hostGeom, box, visible: true, seeThrough: through.has(layer.id),
+        group: new Group(), edges: [], lines: [], enlarged: false, drawn: null, opacity: 1, colour: '',
+      });
+      layerGroup.add(layers.at(-1).group);
+    }
+  }
+  // A grid station that stands where one station is drawn in detail gives way to it.
+  const detailed = layers.filter((e) => e.layer.geom.kind === 'tube' && e.layer.geom.axis === 'y'
+    && ARRAYS.has(e.bundle.template));
+  const hidesUnit = (entry, x, z) => detailed.some((d) => d.bundle === entry.bundle && d.visible
+    && Math.hypot(x - (d.layer.geom.at?.[0] ?? 0), z - (d.layer.geom.at?.[2] ?? 0)) < d.layer.geom.r1);
+
+  // Larger parts are pushed back in depth, so that a part lying inside another one shows on
+  // the faces they share (CMS's outer calorimeter rings in the yoke).
+  const volume = (e) => extents(e.box).reduce((a, b) => a * Math.max(b, 1e-3), 1);
+  [...layers].sort((a, b) => volume(a) - volume(b)).forEach((entry, rank) => { entry.rank = rank; });
+
+  const modelBox = union(layers.map((e) => e.box));
+  const size = Math.max(...extents(modelBox));
+  const floor = Math.min(...models.map(({ bundle, offset = [0, 0, 0] }) => floorY(bundle) + offset[1]));
+  const isArray = models.every(({ bundle }) => ARRAYS.has(bundle.template));
+
+  // ---------------------------------------------------------------- figures
+  // In an array the figures stand by the station drawn in detail, or by the middle: at the
+  // array's edge, kilometres away, they would be beside nothing.
+  const anchor = !isArray ? modelBox : union(detailed.map((e) => e.box))
+    ?? { min: [-2, floor, -2], max: [2, floor, 2] };
+  const direction = models.every(({ bundle }) => bundle.template === 'forward-spectrometer') ? SIDE_ON : DIRECTION;
+  const across = Math.hypot(direction.x, direction.z);
+  const places = placeFigures(anchor, floor, [direction.z / across, -direction.x / across]);
+  const figuresDefault = size >= FIGURES_FROM_M;
+  let figuresShown = figuresDefault;
+  const figureBoxes = Object.fromEntries(FIGURES.map(({ id, size: [w, h, d] }) => {
+    const [x, y, z] = places[id];
+    return [id, { min: [x - w / 2, y, z - d / 2], max: [x + w / 2, y + h, z + d / 2] }];
+  }));
+  const tags = FIGURES.map(({ id, label }) => {
+    const element = document.createElement('div');
+    element.className = 'm3-tag';
+    element.dataset.figure = id;
+    Object.assign(element.style, {
+      position: 'absolute', left: '0', top: '0', padding: '1px 6px', borderRadius: '4px',
+      // The page's smallest type size, which the Projector theme makes larger.
+      font: 'var(--text-xs, 12px)/1.4 system-ui, sans-serif', whiteSpace: 'nowrap', border: '1px solid',
+    });
+    tagBox.append(element);
+    return { id, label, element };
+  });
+  // From an array's lifted tags down to the spot where the figures stand.
+  const leader = document.createElement('div');
+  leader.className = 'm3-leader';
+  Object.assign(leader.style, { position: 'absolute', left: '0', top: '0', width: '1px', display: 'none' });
+  tagBox.append(leader);
+
+  // ---------------------------------------------------------------- state
+  let themeName = theme;
+  let colours = stageColours(themeName);
+  let cut = true;
+  let selected = null;
+  let walk = null; // {fraction, yaw, pitch, saved}
+  let renders = 0;
+  let frameInfo = { drawCalls: 0, triangles: 0 };
+  let queued = 0;
+  let move = null;
+  let destroyed = false;
+  let userMoved = false;
+  let marksOn = false;
+
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = !reducedMotion;
+  controls.dampingFactor = 0.35;
+  controls.minDistance = Math.min(size / 400, 1);
+  controls.maxDistance = size * 12 + 400;
+  controls.maxPolarAngle = Math.PI * 0.98;
+  controls.addEventListener('start', () => { userMoved = true; move = null; });
+  controls.addEventListener('change', () => requestRender());
+
+  function requestRender() {
+    if (queued || destroyed) return;
+    queued = requestAnimationFrame(frame);
+  }
+
+  function frame(now) {
+    queued = 0;
+    if (destroyed) return;
+    let again = false;
+    if (move) {
+      move.start ??= now;
+      const t = Math.min((now - move.start) / MOVE_MS, 1);
+      const s = t * t * (3 - 2 * t);
+      camera.position.lerpVectors(move.fromPosition, move.position, s);
+      controls.target.lerpVectors(move.fromTarget, move.target, s);
+      if (t >= 1) move = null; else again = true;
+      controls.update();
+    } else if (!walk && controls.update()) {
+      again = true; // damping still settling
+    }
+    draw();
+    if (again) requestRender();
+  }
+
+  // Near and far follow the camera: a station of 4 m is looked at inside 60 km of array.
+  function setDepth() {
+    const distance = walk ? Math.min(size / 100, 5) : camera.position.distanceTo(controls.target);
+    camera.near = walk ? Math.max(walkHeight() * 0.05, 0.002) : Math.max(distance / 200, 0.002);
+    camera.far = distance + size * 14 + 1000;
+    camera.updateProjectionMatrix();
+  }
+
+  function draw() {
+    setDepth();
+    markStations();
+    renderer.render(scene, camera);
+    frameInfo = { drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
+    renders += 1;
+    placeTags();
+  }
+
+  // ---------------------------------------------------------------- building the parts
+  function build(entry) {
+    disposeTree(entry.group);
+    entry.edges = [];
+    entry.lines = [];
+    const { layer, offset, hostGeom } = entry;
+    const geom = layer.geom;
+    const solids = solidsOf(geom, { cut, hostGeom });
+    let meshes = solids.meshes;
+    let instances = solids.instances;
+    if (instances && geom.kind === 'planes' && instances.offsets.length <= MESH_PLANES) {
+      meshes = instances.offsets.map(([dx, dy, dz]) => ({
+        positions: instances.mesh.positions.map((v, i) => v + [dx, dy, dz][i % 3]), indices: instances.mesh.indices,
+      }));
+      instances = null;
+    }
+    const measured = [];
+    if (meshes.length) {
+      const geometry = meshGeometry(meshes);
+      const mesh = new Mesh(geometry, new MeshLambertMaterial({ flatShading: true }));
+      entry.group.add(mesh);
+      geometry.computeBoundingBox();
+      measured.push({ min: geometry.boundingBox.min.toArray(), max: geometry.boundingBox.max.toArray() });
+      const edges = new EdgesGeometry(geometry, 30);
+      entry.edges = edges.getAttribute('position').array;
+      edges.dispose();
+    }
+    let offsets = instances?.offsets ?? [];
+    if (geom.kind === 'ground_units') offsets = offsets.filter(([x, , z]) => !hidesUnit(entry, x, z));
+    if (offsets.length) {
+      const light = units > LIGHT_UNITS && (geom.kind === 'surface_units' || geom.kind === 'strings');
+      const unit = light ? octahedron(instances.mesh) : instances.mesh;
+      const geometry = meshGeometry([unit]);
+      const mesh = new InstancedMesh(geometry, new MeshLambertMaterial({ flatShading: true }), offsets.length);
+      const matrix = new Matrix4();
+      offsets.forEach(([x, y, z], i) => mesh.setMatrixAt(i, matrix.makeTranslation(x, y, z)));
+      mesh.computeBoundingSphere();
+      entry.group.add(mesh);
+      geometry.computeBoundingBox();
+      const { min, max } = geometry.boundingBox;
+      for (const p of offsets) {
+        measured.push({ min: min.toArray().map((v, i) => v + p[i]), max: max.toArray().map((v, i) => v + p[i]) });
+      }
+      if (geom.kind === 'ground_units') {
+        const points = new Points(lineGeometry(offsets.flatMap(([x, y, z]) => [x, y + max.y, z])),
+          new PointsMaterial({ size: MARK_PX * renderer.getPixelRatio(), sizeAttenuation: false }));
+        points.userData.unit = max.x - min.x;
+        points.visible = false;
+        entry.group.add(points);
+      }
+    }
+    entry.units = offsets.length;
+    entry.lines = solids.lines.flat(2);
+    for (const [a, b] of solids.lines) {
+      measured.push({ min: a.map((v, i) => Math.min(v, b[i])), max: a.map((v, i) => Math.max(v, b[i])) });
+    }
+    entry.group.position.fromArray(offset);
+    const drawn = union(measured);
+    entry.drawn = drawn && shifted(drawn, offset);
+  }
+
+  // Thinner than a few thousandths of the model: the outline is what makes it visible.
+  const isThin = ({ layer: { geom } }) => {
+    const sides = geom.r1 !== undefined
+      ? [geom.r1 - (geom.r0 ?? 0), geom.z1 === undefined ? Infinity : geom.z1 - geom.z0]
+      : geom.x0 !== undefined && geom.kind === 'box' ? [geom.x1 - geom.x0, geom.y1 - geom.y0, geom.z1 - geom.z0]
+        : [Infinity];
+    return Math.min(...sides) < size * 0.004;
+  };
+
+  /** Materials, then the outlines of all layers as two line sets (few draw calls). */
+  function restyle() {
+    disposeTree(lineGroup);
+    const solid = { positions: [], colours: [] };
+    const dashed = { positions: [], colours: [] };
+    for (const entry of layers) {
+      const { layer, group } = entry;
+      group.visible = entry.visible;
+      const chosen = selected === entry.id;
+      const faded = selected !== null && !chosen;
+      const colour = roleColour(layer.role, themeName);
+      let opacity = 1;
+      if (layer.ghost) opacity = 0.15;
+      else if (entry.seeThrough) opacity = chosen ? 0.35 : faded ? 0.08 : 0.18;
+      else if (faded) opacity = 0.35;
+      entry.opacity = opacity;
+      entry.colour = colour;
+      for (const object of group.children) {
+        const material = object.material;
+        material.color.set(colour);
+        if (object.isPoints) continue;
+        const clear = opacity < 1;
+        if (material.transparent !== clear) material.needsUpdate = true;
+        material.transparent = clear;
+        material.opacity = opacity;
+        material.depthWrite = !clear;
+        material.polygonOffset = true;
+        material.polygonOffsetFactor = 1 + entry.rank * 0.25;
+        material.polygonOffsetUnits = 2 + entry.rank * 2;
+      }
+      if (!entry.visible) continue;
+      const paint = (into, positions, hex, alpha) => {
+        const c = new Color(hex);
+        for (let i = 0; i < positions.length; i += 3) {
+          into.positions.push(positions[i] + entry.offset[0], positions[i + 1] + entry.offset[1],
+            positions[i + 2] + entry.offset[2]);
+          into.colours.push(c.r, c.g, c.b, alpha);
+        }
+      };
+      if (layer.ghost) {
+        paint(dashed, entry.edges, chosen ? colours.selected : colour, chosen ? 1 : faded ? 0.25 : 0.6);
+        if (chosen) paint(solid, entry.edges, colours.selected, 1);
+      } else {
+        const bright = isThin(entry) || entry.seeThrough;
+        paint(solid, entry.edges, bright ? colour : colours.edge, faded ? 0.35 : entry.seeThrough ? 0.8 : 1);
+      }
+      paint(solid, entry.lines, colour, faded ? 0.35 : 0.9);
+      if (chosen && entry.edges.length) {
+        const ratio = renderer.getPixelRatio();
+        const { x, y } = renderer.getSize(new Vector2()).multiplyScalar(ratio);
+        for (const shift of [new Vector2(2 / x, 0), new Vector2(0, 2 / y), new Vector2(0, 0)]) {
+          const outline = new LineSegments(lineGeometry(entry.edges), shiftedMaterial(colours.selected, shift));
+          outline.position.fromArray(entry.offset);
+          outline.renderOrder = 3;
+          lineGroup.add(outline);
+        }
+      }
+    }
+    const add = (set, material) => {
+      if (!set.positions.length) return;
+      const lines = new LineSegments(lineGeometry(set.positions, set.colours), material);
+      if (material.isLineDashedMaterial) lines.computeLineDistances();
+      lines.renderOrder = 2;
+      lineGroup.add(lines);
+    };
+    add(solid, new LineBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false }));
+    add(dashed, new LineDashedMaterial({
+      vertexColors: true, transparent: true, depthWrite: false, dashSize: size / 90, gapSize: size / 130,
+    }));
+    requestRender();
+  }
+
+  function rebuild() {
+    for (const entry of layers) build(entry);
+    restyle();
+  }
+
+  function buildFigures() {
+    disposeTree(figureGroup);
+    disposeTree(floorGroup);
+    for (const { id } of FIGURES) {
+      const figure = buildFigure(id, colours);
+      figure.position.fromArray(places[id]);
+      figure.visible = id === 'person' || figuresShown;
+      figureGroup.add(figure);
+    }
+    // The floor (the ground, for an array) as an outline with a few lines across it.
+    const all = union([modelBox, ...Object.values(figureBoxes)]);
+    const [x0, , z0] = all.min;
+    const [x1, , z1] = all.max;
+    const points = [];
+    for (let k = 0; k <= 8; k++) {
+      const x = x0 + ((x1 - x0) * k) / 8;
+      const z = z0 + ((z1 - z0) * k) / 8;
+      points.push(x, floor, z0, x, floor, z1, x0, floor, z, x1, floor, z);
+    }
+    floorGroup.add(new LineSegments(lineGeometry(points), new LineBasicMaterial({
+      color: colours.floor, transparent: true, opacity: 0.3, depthWrite: false,
+    })));
+  }
+
+  function paintTheme() {
+    colours = stageColours(themeName);
+    renderer.setClearColor(colours.background);
+    leader.style.background = colours.floor;
+    for (const { element } of tags) {
+      Object.assign(element.style, { color: colours.text, background: colours.background, borderColor: colours.floor });
+    }
+    buildFigures();
+  }
+
+  // ---------------------------------------------------------------- marks and tags
+  const pixelsPerMetre = (point) => canvas.clientHeight
+    / (2 * camera.position.distanceTo(point) * Math.tan((camera.fov * Math.PI) / 360));
+
+  function markStations() {
+    let any = false;
+    for (const entry of layers) {
+      const points = entry.group.children.find((o) => o.isPoints);
+      if (!points) continue;
+      const middle = new Vector3(...entry.box.min).add(new Vector3(...entry.box.max)).multiplyScalar(0.5);
+      // Walking, the stations around are far off whatever the nearest one looks like.
+      entry.enlarged = walk !== null || points.userData.unit * pixelsPerMetre(middle) < MARK_PX;
+      points.visible = entry.enlarged;
+      any ||= entry.enlarged && entry.visible;
+    }
+    if (any !== marksOn) {
+      marksOn = any;
+      queueMicrotask(() => { if (!destroyed) onChange({ type: 'marks', enlarged: any }); });
+    }
+  }
+
+  /** A world point as [x, y] in CSS pixels of a width × height picture, null behind. */
+  function project(point, { width = canvas.clientWidth, height = canvas.clientHeight } = {}) {
+    camera.updateMatrixWorld();
+    const p = new Vector3(...point).applyMatrix4(camera.matrixWorldInverse);
+    if (p.z > -camera.near) return null;
+    p.applyMatrix4(camera.projectionMatrix);
+    return [((p.x + 1) / 2) * width, ((1 - p.y) / 2) * height];
+  }
+
+  function placeTags() {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    const taken = [];
+    let spot = null; // under lifted tags: [x, y of the tag, y of the figure]
+    // The highest point of an array's ground on screen.
+    const ground = isArray ? Math.min(...corners(modelBox).map((c) => project(c.toArray())?.[1] ?? Infinity)) : Infinity;
+    for (const { id, label, element } of tags) {
+      const b = figureBoxes[id];
+      const x = (b.min[0] + b.max[0]) / 2;
+      const z = (b.min[2] + b.max[2]) / 2;
+      const top = project([x, b.max[1], z]);
+      const base = project([x, b.min[1], z]);
+      // Named while enough of it is in the picture, not only when its middle is.
+      const across = corners(b).map((c) => project(c.toArray())?.[0]).filter((v) => v !== undefined);
+      const span = [Math.min(...across), Math.max(...across)];
+      const inView = Math.min(span[1], width) - Math.max(span[0], 0);
+      // (all of a speck, or at least 32 px of a larger figure)
+      const shown = (id === 'person' || figuresShown) && !walk && top && base
+        && inView > 0 && inView >= Math.min(32, span[1] - span[0]) && base[1] > 0 && top[1] < height;
+      element.style.display = shown ? 'block' : 'none';
+      if (!shown) continue;
+      const small = Math.abs(base[1] - top[1]) < 6;
+      const text = small ? `${label}${WORDS.tooSmall}` : label;
+      if (element.textContent !== text) element.textContent = text;
+      const w = Math.min(element.offsetWidth, width);
+      const h = element.offsetHeight;
+      const left = Math.min(Math.max(top[0] - w / 2, 2), width - w - 2);
+      // In an array a tag for a speck goes above the whole ground, so that it hides no station.
+      const lifted = small && isArray && ground < top[1];
+      // The person's and the bus's names go under their feet, where the floor is empty, so that
+      // they hide no part of the detector; the building's goes over its roof.
+      const under = !lifted && id !== 'building' && base[1] + h + 6 < height;
+      let y = under ? base[1] + 4 : Math.min(Math.max((lifted ? ground : top[1]) - h - 4, 2), height - h - 2);
+      // Tags that would overlap are stacked, upwards while there is room, else downwards.
+      const clash = () => taken.find((t) => left < t.right && left + w > t.left && y < t.bottom && y + h > t.top);
+      for (let other = clash(), up = !under; other; other = clash()) {
+        if (up && other.top - h - 2 < 2) up = false;
+        y = up ? other.top - h - 2 : other.bottom + 2;
+      }
+      taken.push({ left, right: left + w, top: y, bottom: y + h });
+      if (lifted && !spot) spot = [top[0], y + h, top[1]];
+      element.style.transform = `translate(${Math.round(left)}px, ${Math.round(y)}px)`;
+    }
+    leader.style.display = spot && spot[2] > spot[1] ? 'block' : 'none';
+    if (spot) {
+      leader.style.height = `${Math.max(spot[2] - spot[1], 0)}px`;
+      leader.style.transform = `translate(${Math.round(spot[0])}px, ${Math.round(spot[1])}px)`;
+    }
+  }
+
+  // ---------------------------------------------------------------- camera
+  /** The pose looking along -direction that just holds the boxes. */
+  function fit(boxes, from = direction) {
+    const forward = from.clone().negate();
+    const right = new Vector3().crossVectors(forward, new Vector3(0, 1, 0)).normalize();
+    const up = new Vector3().crossVectors(right, forward);
+    const points = boxes.flatMap(corners);
+    const target = new Vector3(...union(boxes).min).add(new Vector3(...union(boxes).max)).multiplyScalar(0.5);
+    const tv = Math.tan((FOV * Math.PI) / 360) * 0.9;
+    const th = tv * camera.aspect;
+    let distance = 0;
+    // Twice: the second pass puts the middle of the picture, not of the box, in the middle.
+    for (let pass = 0; pass < 3; pass++) {
+      distance = 0;
+      for (const p of points) {
+        const q = p.clone().sub(target);
+        distance = Math.max(distance, q.dot(from) + Math.max(Math.abs(q.dot(right)) / th, Math.abs(q.dot(up)) / tv));
+      }
+      const low = [Infinity, Infinity];
+      const high = [-Infinity, -Infinity];
+      for (const p of points) {
+        const q = p.clone().sub(target);
+        const depth = distance - q.dot(from);
+        [q.dot(right) / depth, q.dot(up) / depth].forEach((v, i) => {
+          low[i] = Math.min(low[i], v);
+          high[i] = Math.max(high[i], v);
+        });
+      }
+      if (pass < 2) {
+        target.addScaledVector(right, ((low[0] + high[0]) / 2) * distance);
+        target.addScaledVector(up, ((low[1] + high[1]) / 2) * distance);
+      }
+    }
+    return { target, position: target.clone().addScaledVector(from, Math.max(distance, 0.05)) };
+  }
+
+  function goTo({ position, target }, animate = true) {
+    if (!animate || reducedMotion) {
+      move = null;
+      camera.position.copy(position);
+      controls.target.copy(target);
+      // Let go of any damping left over from a drag, so that it does not push the new pose.
+      const damping = controls.enableDamping;
+      controls.enableDamping = false;
+      controls.update();
+      controls.enableDamping = damping;
+    } else {
+      move = {
+        position, target, fromPosition: camera.position.clone(), fromTarget: controls.target.clone(), start: null,
+      };
+    }
+    requestRender();
+  }
+
+  // An array's figures are far too small to see, and their tags stand above the ground:
+  // leave them room.
+  const headroom = isArray && {
+    min: modelBox.min, max: [modelBox.max[0], modelBox.max[1] + size * 0.2, modelBox.max[2]],
+  };
+  // Every figure that is shown is inside the frame.
+  function homePose() {
+    const shown = figuresShown ? Object.values(figureBoxes) : [figureBoxes.person];
+    return fit([headroom || modelBox, ...shown]);
+  }
+
+  // ---------------------------------------------------------------- walking
+  const first = models[0];
+  const walkBox = shifted(first.bundle.bounds, first.offset ?? [0, 0, 0]);
+  const halfWidth = Math.max(Math.abs(first.bundle.bounds.min[0]), Math.abs(first.bundle.bounds.max[0]));
+  function walkHeight() { return Math.min(1.6, halfWidth * 0.1); }
+  const pathKind = first.bundle.template === 'string-array' ? 'up'
+    : first.bundle.template === 'surface-array' ? 'ground' : UPRIGHT.has(first.bundle.template) ? 'upright' : 'along';
+
+  // A string array is walked from the middle of its sensors (of the layer with most
+  // strings) up to the surface, not from half way down to them.
+  const mainStrings = first.bundle.layers.filter((l) => l.geom.kind === 'strings')
+    .sort((a, b) => b.geom.count - a.geom.count)[0]?.geom;
+  const arrayMiddle = mainStrings ? (mainStrings.y0 + mainStrings.y1) / 2 : walkBox.min[1] / 2;
+
+  /** The camera's position and the point whose layer is named, at a fraction of the path. */
+  function walkPoint(fraction) {
+    const [ox, oy, oz] = first.offset ?? [0, 0, 0];
+    const h = walkHeight();
+    if (pathKind === 'up') {
+      const y = arrayMiddle * (1 - fraction);
+      return { eye: [ox + h, oy + y, oz + h], at: [0, y, 0], distance: y - arrayMiddle };
+    }
+    // A ground array is kilometres across: the path is fine near the centre and coarse far out.
+    const distance = (pathKind === 'ground' ? fraction ** 3 : fraction) * 1.6 * halfWidth;
+    if (pathKind === 'ground') return { eye: [ox + distance, 1.6, oz], at: [distance, 0.5, 0], distance };
+    if (pathKind === 'upright') return { eye: [ox + distance, oy, oz + h], at: [distance, 0, 0], distance };
+    return { eye: [ox + distance, oy + h, oz], at: [distance, 0, 0], distance };
+  }
+
+  function lookAround() {
+    const { eye } = walkPoint(walk.fraction);
+    camera.position.fromArray(eye);
+    // Outside the detector the eye comes round, so that the walk ends looking back at it
+    // (down at it, from the top of a string array).
+    const out = pathKind === 'up' ? (walk.fraction - 0.625) / 0.375
+      : (walkPoint(walk.fraction).distance - halfWidth) / (0.6 * halfWidth);
+    const t = Math.min(Math.max(out, 0), 1);
+    const back = t * t * (3 - 2 * t);
+    const yaw = walk.yaw + (pathKind === 'up' ? 0 : Math.PI * back);
+    const pitch = Math.max(walk.pitch - (pathKind === 'up' ? 1.2 * back : 0), -1.5);
+    camera.rotation.set(pitch, yaw, 0, 'YXZ');
+    requestRender();
+  }
+
+  function walkState() {
+    if (!walk) return null;
+    const { at, distance } = walkPoint(walk.fraction);
+    const hidden = new Set(layers.filter((e) => e.bundle === first.bundle && !e.visible).map((e) => e.layer.id));
+    return { fraction: walk.fraction, distance, layer: layerAt(first.bundle, at, hidden) };
+  }
+
+  function walkTo(fraction) {
+    if (!walk) return null;
+    walk.fraction = Math.min(Math.max(fraction, 0), 1);
+    lookAround();
+    const state = walkState();
+    onChange({ type: 'walk', walk: state });
+    return state;
+  }
+
+  function enterWalk(fraction = 0.03) {
+    if (!walk) {
+      move = null;
+      walk = {
+        fraction, yaw: -Math.PI / 2, pitch: -0.18,
+        saved: { cut, position: camera.position.clone(), target: controls.target.clone() },
+      };
+      controls.enabled = false;
+      camera.fov = 70;
+      if (!cut) { cut = true; rebuild(); }
+    }
+    return walkTo(fraction);
+  }
+
+  function leaveWalk() {
+    if (!walk) return;
+    const { saved } = walk;
+    walk = null;
+    controls.enabled = true;
+    camera.fov = FOV;
+    if (cut !== saved.cut) { cut = saved.cut; rebuild(); }
+    goTo(saved, false);
+    onChange({ type: 'walk', walk: null });
+  }
+
+  /** Turn and tilt in degrees, zoom by a factor (< 1 goes closer). */
+  function nudge({ turn = 0, tilt = 0, zoom = 1 } = {}) {
+    userMoved = true;
+    if (walk) {
+      walk.yaw -= (turn * Math.PI) / 180;
+      walk.pitch = Math.min(Math.max(walk.pitch + (tilt * Math.PI) / 180, -1.4), 1.4);
+      lookAround();
+      return;
+    }
+    move = null;
+    const offset = camera.position.clone().sub(controls.target);
+    const radius = Math.min(Math.max(offset.length() * zoom, controls.minDistance), controls.maxDistance);
+    const theta = Math.atan2(offset.x, offset.z) + (turn * Math.PI) / 180;
+    const phi = Math.min(Math.max(Math.acos(offset.y / offset.length()) - (tilt * Math.PI) / 180, 0.02),
+      controls.maxPolarAngle);
+    offset.set(Math.sin(phi) * Math.sin(theta), Math.cos(phi), Math.sin(phi) * Math.cos(theta)).multiplyScalar(radius);
+    goTo({ position: controls.target.clone().add(offset), target: controls.target.clone() }, false);
+  }
+
+  // ---------------------------------------------------------------- picking
+  const raycaster = new Raycaster();
+  function pickAt(x, y) {
+    camera.updateMatrixWorld();
+    raycaster.setFromCamera(new Vector2((x / canvas.clientWidth) * 2 - 1, 1 - (y / canvas.clientHeight) * 2), camera);
+    raycaster.params.Line.threshold = 3 / pixelsPerMetre(controls.target);
+    scene.updateMatrixWorld();
+    const hits = [];
+    for (const entry of layers) {
+      if (!entry.visible) continue;
+      let distance = Infinity;
+      for (const object of entry.group.children) {
+        if (object.isPoints) continue;
+        const hit = raycaster.intersectObject(object, false)[0];
+        if (hit) distance = Math.min(distance, hit.distance);
+      }
+      if (entry.lines.length) {
+        const lines = new LineSegments(lineGeometry(entry.lines));
+        lines.position.fromArray(entry.offset);
+        lines.updateMatrixWorld();
+        const hit = raycaster.intersectObject(lines, false)[0];
+        if (hit) distance = Math.min(distance, hit.distance);
+        lines.geometry.dispose();
+      }
+      if (distance < Infinity) {
+        // A faint or see-through part is looked through: it answers only when nothing solid does.
+        hits.push({ entry, distance, faint: entry.layer.ghost || entry.seeThrough });
+      }
+    }
+    // Parts that share a face: the smaller one is the one seen (see the depth offsets).
+    const slack = size * 1e-4;
+    hits.sort((a, b) => a.faint - b.faint
+      || (Math.abs(a.distance - b.distance) < slack ? a.entry.rank - b.entry.rank : a.distance - b.distance));
+    return hits[0]?.entry.id ?? null;
+  }
+
+  let press = null;
+  const pointers = new Set();
+  const listeners = [];
+  const listen = (target, type, handler) => {
+    target.addEventListener(type, handler);
+    listeners.push(() => target.removeEventListener(type, handler));
+  };
+  listen(canvas, 'pointerdown', (event) => {
+    pointers.add(event.pointerId);
+    press = { id: event.pointerId, x: event.clientX, y: event.clientY, lastX: event.clientX, lastY: event.clientY,
+      moved: pointers.size > 1 };
+    if (walk) canvas.setPointerCapture(event.pointerId);
+  });
+  listen(canvas, 'pointermove', (event) => {
+    if (!press || event.pointerId !== press.id) return;
+    if (Math.hypot(event.clientX - press.x, event.clientY - press.y) > 5) press.moved = true;
+    if (walk) {
+      walk.yaw += (event.clientX - press.lastX) * 0.005;
+      walk.pitch = Math.min(Math.max(walk.pitch + (event.clientY - press.lastY) * 0.005, -1.4), 1.4);
+      press.lastX = event.clientX;
+      press.lastY = event.clientY;
+      lookAround();
+    }
+  });
+  listen(canvas, 'pointerup', (event) => {
+    pointers.delete(event.pointerId);
+    if (!press || event.pointerId !== press.id) return;
+    const { moved: dragged } = press;
+    press = null;
+    if (dragged || event.button > 0) return;
+    const r = canvas.getBoundingClientRect();
+    onPick(pickAt(event.clientX - r.left, event.clientY - r.top));
+  });
+  listen(canvas, 'pointercancel', (event) => { pointers.delete(event.pointerId); press = null; });
+  listen(canvas, 'webglcontextlost', (event) => { event.preventDefault(); onChange({ type: 'lost' }); });
+
+  // ---------------------------------------------------------------- size
+  function resize() {
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+    if (!width || !height) return;
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    if (!userMoved && !walk) goTo(homePose(), false);
+    if (selected !== null) restyle(); // the 2 px outline is measured in pixels
+    requestRender();
+  }
+  const observer = new ResizeObserver(() => resize());
+
+  // ---------------------------------------------------------------- debug hook
+  function debug() {
+    return {
+      ready: renders > 0, view, slugs: models.map((m) => m.bundle.slug), renders,
+      triangles: frameInfo.triangles, drawCalls: frameInfo.drawCalls, cut, walk: walk ? walk.fraction : null,
+      selected, fov: camera.fov, width: canvas.clientWidth, height: canvas.clientHeight,
+      background: `#${renderer.getClearColor(new Color()).getHexString()}`,
+      camera: { position: camera.position.toArray(), target: controls.target.toArray() },
+      layers: layers.map((e) => ({
+        id: e.id, role: e.layer.role, ghost: Boolean(e.layer.ghost), seeThrough: e.seeThrough,
+        enlarged: e.enlarged, visible: e.visible, opacity: e.opacity, colour: e.colour,
+        units: e.units, strings: e.lines.length / 6,
+        box: e.drawn && { min: [...e.drawn.min], max: [...e.drawn.max] },
+      })),
+      figures: figureGroup.children.map((figure) => {
+        const { geometry } = figure.children[0];
+        geometry.computeBoundingBox();
+        const { min, max } = geometry.boundingBox;
+        const place = (v) => v.clone().add(figure.position).toArray();
+        return { id: figure.name, visible: figure.visible, box: { min: place(min), max: place(max) } };
+      }),
+      overlay: overlayGroup.children.length ? { objects: overlayGroup.children.length } : null,
+      disposed: disposedStages,
+    };
+  }
+  const hook = Object.freeze({ get state() { return debug(); } });
+
+  // ---------------------------------------------------------------- start
+  paintTheme();
+  resize();
+  rebuild();
+  goTo(homePose(), false);
+  observer.observe(container);
+  window.__hepAtlasModel = hook;
+
+  return {
+    setCut(value) {
+      if (Boolean(value) === cut) return;
+      cut = Boolean(value);
+      rebuild();
+    },
+    setVisible(id, visible) {
+      const entry = layers.find((e) => e.id === id);
+      if (!entry || entry.visible === Boolean(visible)) return;
+      entry.visible = Boolean(visible);
+      if (detailed.includes(entry)) for (const e of layers) if (e.layer.geom.kind === 'ground_units') build(e);
+      restyle();
+    },
+    select(id) {
+      const next = layers.some((e) => e.id === id) ? id : null;
+      if (next === selected) return;
+      selected = next;
+      restyle();
+    },
+    setTheme(value) {
+      themeName = value;
+      paintTheme();
+      restyle();
+    },
+    /** true: show bus and building and frame them; false: hide them and frame without. */
+    setFigures(value) {
+      figuresShown = Boolean(value);
+      for (const figure of figureGroup.children) figure.visible = figure.name === 'person' || figuresShown;
+      userMoved = false;
+      if (!walk) goTo(homePose());
+      requestRender();
+    },
+    home() {
+      leaveWalk();
+      figuresShown = figuresDefault;
+      for (const figure of figureGroup.children) figure.visible = figure.name === 'person' || figuresShown;
+      userMoved = false;
+      selected = null;
+      for (const entry of layers) entry.visible = true;
+      cut = true;
+      rebuild();
+      goTo(homePose());
+    },
+    /** Move close to one part, keeping the direction of view. */
+    frame(id) {
+      const entry = layers.find((e) => e.id === id);
+      if (!entry?.drawn) return;
+      leaveWalk();
+      userMoved = true;
+      const boxes = [entry.drawn];
+      const span = Math.max(...extents(entry.drawn));
+      // The person comes into the picture only when standing right by the part.
+      const middle = new Vector3(...entry.drawn.min).add(new Vector3(...entry.drawn.max)).multiplyScalar(0.5);
+      if (span >= 0.5 && new Vector3(...places.person).distanceTo(middle) < 1.5 * span + 3) boxes.push(figureBoxes.person);
+      goTo(fit(boxes, camera.position.clone().sub(controls.target).normalize()));
+    },
+    enterWalk,
+    walkTo,
+    leaveWalk,
+    walkState,
+    nudge,
+    pickAt,
+    project,
+    addOverlay(object) {
+      overlayGroup.add(object);
+      requestRender();
+    },
+    clearOverlay() {
+      disposeTree(overlayGroup);
+      requestRender();
+    },
+    requestRender,
+    /** A PNG data URL of the present view at the given size (no tags, no words). */
+    snapshot({ width = 1600, height = Math.round(width / camera.aspect) } = {}) {
+      const ratio = renderer.getPixelRatio();
+      const aspect = camera.aspect;
+      renderer.setPixelRatio(1);
+      renderer.setSize(width, height, false);
+      camera.aspect = width / height;
+      setDepth();
+      renderer.render(scene, camera);
+      const url = canvas.toDataURL('image/png');
+      renderer.setPixelRatio(ratio);
+      camera.aspect = aspect;
+      resize();
+      return url;
+    },
+    figuresDefault,
+    seeThrough: layers.filter((e) => e.seeThrough).map((e) => e.id),
+    debug,
+    destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      disposedStages += 1;
+      cancelAnimationFrame(queued);
+      observer.disconnect();
+      for (const off of listeners) off();
+      controls.dispose();
+      for (const entry of layers) disposeTree(entry.group);
+      for (const group of [layerGroup, lineGroup, figureGroup, floorGroup, overlayGroup]) disposeTree(group);
+      renderer.dispose();
+      renderer.forceContextLoss();
+      canvas.remove();
+      tagBox.remove();
+      if (window.__hepAtlasModel === hook) delete window.__hepAtlasModel;
+    },
+  };
+}

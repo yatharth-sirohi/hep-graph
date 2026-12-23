@@ -52,9 +52,41 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:hadron2-solid-home-page",
-    "src:hadron2-solid-overview-arxiv-2022"
+    "src:hadron2-solid-overview-arxiv-2022",
+    "src:solid-jlab-precdr-2014"
   ],
-  "specs": {},
+  "specs": {
+    "diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "5.8 m",
+      "locator": "section on installation, experimental layout",
+      "note": "SoLID magnet and detectors together, as designed in the July 2014 preliminary conceptual design report.",
+      "quote": "The SoLID magnet and detectors encompass an area of 5.8 meters in diameter and 7.3 meters long.",
+      "sources": [
+        "src:solid-jlab-precdr-2014"
+      ],
+      "unit": "m",
+      "value": 5.8,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "7.3 m",
+      "locator": "section on installation, experimental layout",
+      "note": "SoLID magnet and detectors together, as designed in the July 2014 preliminary conceptual design report.",
+      "quote": "The SoLID magnet and detectors encompass an area of 5.8 meters in diameter and 7.3 meters long.",
+      "sources": [
+        "src:solid-jlab-precdr-2014"
+      ],
+      "unit": "m",
+      "value": 7.3,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "proposed",
   "subsystems": [],
   "summary": {

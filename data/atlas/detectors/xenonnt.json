@@ -179,6 +179,36 @@
       "value": "dual-phase",
       "verified_at": "2026-09-17"
     },
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "9.6 m",
+      "locator": "arXiv:2402.10446, Sec. 2.3.1",
+      "note": "Water tank holding the cryostat and both water Cherenkov vetoes.",
+      "quote": "kept inside a cylindrical tank of 10.2 m height and 9.6 m diameter",
+      "sources": [
+        "src:dm-noble-liquid-xenonnt-instrument-paper"
+      ],
+      "unit": "m",
+      "value": 9.6,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "10.2 m",
+      "locator": "arXiv:2402.10446, Sec. 2.3.1",
+      "note": "Water tank holding the cryostat and both water Cherenkov vetoes.",
+      "quote": "kept inside a cylindrical tank of 10.2 m height and 9.6 m diameter",
+      "sources": [
+        "src:dm-noble-liquid-xenonnt-instrument-paper"
+      ],
+      "unit": "m",
+      "value": 10.2,
+      "verified_at": "2026-12-22"
+    },
     "target_medium": {
       "confidence": "verified",
       "note": "",

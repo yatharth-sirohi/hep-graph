@@ -1,0 +1,58 @@
+{
+  "configuration": {
+    "sources": [
+      "src:geo-reactors-reno-proposal-2010"
+    ],
+    "text": "The near and far detectors, which share this design, as planned in the 2010 design report. The outline is the outer veto vessel."
+  },
+  "detector_id": "detector:reno",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the veto vessel"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_in": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        },
+        "wall": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "40 cm",
+          "locator": "arXiv:1003.1391, section 3.4.2 (Structure)",
+          "note": "Concrete wall of the veto vessel.",
+          "quote": "The vessel is constructed with a 40 cm thick concrete vessel.",
+          "sources": [
+            "src:geo-reactors-reno-proposal-2010"
+          ],
+          "unit": "cm",
+          "value": 40,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "cylinder",
+      "id": "veto-vessel",
+      "name": "Outer veto water vessel",
+      "role": "veto",
+      "shape": "vessel",
+      "what": "A concrete vessel of purified water around the inner detector. It flags particles coming from outside and shields against radiation from the rock."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Buffer, gamma-catcher and target vessels, photomultiplier tubes",
+      "reason": "This outline shows the veto vessel only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "reno",
+  "template": "scintillator-sphere",
+  "type": "detector_model"
+}

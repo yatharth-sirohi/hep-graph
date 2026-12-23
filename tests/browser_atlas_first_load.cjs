@@ -136,10 +136,12 @@ const FAILED = "This part could not be loaded. Check the connection and try agai
     const alert = second.page.locator(".map-load-error [role=alert]");
     await alert.waitFor();
     assert.match(await alert.innerText(), new RegExp(FAILED));
+    assert.equal(await second.page.locator("#export-btn").isDisabled(), true, "nothing to make a picture of");
     net.blocked = false;
     await second.page.getByRole("button", { name: "Try again" }).click();
     await second.page.locator("#map-view .leaflet-pane").first().waitFor({ state: "attached" });
     assert.equal(await second.page.locator(".map-load-error").count(), 0);
+    assert.equal(await second.page.locator("#export-btn").isEnabled(), true);
     assert.deepEqual(second.errors, []);
     await second.context.close();
   });

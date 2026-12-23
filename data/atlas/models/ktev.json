@@ -1,0 +1,99 @@
+{
+  "configuration": {
+    "sources": [
+      "src:ktev-epsilon-prime-arxiv-2003"
+    ],
+    "text": "The E832 arrangement from the Mask Anti veto, 123 m from the target, to the muon counters at 192 m, drawn as wide and tall as the opening of its dipole magnet."
+  },
+  "detector_id": "detector:ktev",
+  "field": [],
+  "frame": {
+    "origin": "The kaon production target; z runs along the beam"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 m",
+          "locator": "arXiv:hep-ex/0208007, section on the spectrometer",
+          "note": "From the 3 m by 2 m opening of the dipole magnet, used to give the outline a height. It is not the outer size of the detector.",
+          "quote": "chambers by a 3 × 2 m2 aperture dipole magnet.",
+          "sources": [
+            "src:ktev-epsilon-prime-arxiv-2003"
+          ],
+          "unit": "m",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3 m",
+          "locator": "arXiv:hep-ex/0208007, section on the spectrometer",
+          "note": "From the 3 m by 2 m opening of the dipole magnet, used to give the outline a width. It is not the outer size of the detector.",
+          "quote": "chambers by a 3 × 2 m2 aperture dipole magnet.",
+          "sources": [
+            "src:ktev-epsilon-prime-arxiv-2003"
+          ],
+          "unit": "m",
+          "value": 3,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "z = 123 m",
+          "locator": "arXiv:hep-ex/0208007, the Mask Anti veto",
+          "note": "Position of the Mask Anti veto counter, measured from the kaon production target.",
+          "quote": "lead-scintillator sandwich located at z = 123 m.",
+          "sources": [
+            "src:ktev-epsilon-prime-arxiv-2003"
+          ],
+          "unit": "m",
+          "value": 123,
+          "verified_at": "2026-12-22"
+        },
+        "z_to": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "z = 192 m",
+          "locator": "arXiv:hep-ex/0208007, the veto system",
+          "note": "Position of the muon veto counters behind the steel, measured from the kaon production target.",
+          "quote": "A scintillator bank behind 4 m of steel (z = 192 m in Fig. 2) is used to veto muons",
+          "sources": [
+            "src:ktev-epsilon-prime-arxiv-2003"
+          ],
+          "unit": "m",
+          "value": 192,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "detector",
+      "name": "Detector from veto to muon counters",
+      "role": "support",
+      "shape": "box",
+      "what": "Catches the decays of neutral kaons in flight: drift chambers and a magnet for charged particles, crystals for photons, and counters for escapers."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Decay vessel, drift chambers, magnet, calorimeter and vetoes",
+      "reason": "This outline shows only where the detector starts and ends and one cross-section."
+    },
+    {
+      "name": "Beamline from the target to the detector",
+      "reason": "It is outside the part drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "ktev",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

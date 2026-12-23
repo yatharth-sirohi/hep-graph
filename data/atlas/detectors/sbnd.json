@@ -62,6 +62,36 @@
     "src:sbn-proposal-2015"
   ],
   "specs": {
+    "active_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "4.0 m",
+      "locator": "arXiv:1503.01520, description of the near detector (then called LAr1-ND)",
+      "note": "Designed active TPC volume of the near detector (LAr1-ND, now SBND), from the 2015 proposal.",
+      "quote": "volume is 4.0 m (width) × 4.0 m (height) × 5.0 m (length, beam direction), containing 112",
+      "sources": [
+        "src:sbn-proposal-2015"
+      ],
+      "unit": "m",
+      "value": 4.0,
+      "verified_at": "2026-12-22"
+    },
+    "active_length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "5.0 m",
+      "locator": "arXiv:1503.01520, description of the near detector (then called LAr1-ND)",
+      "note": "Designed active TPC volume of the near detector (LAr1-ND, now SBND), from the 2015 proposal.",
+      "quote": "volume is 4.0 m (width) × 4.0 m (height) × 5.0 m (length, beam direction), containing 112",
+      "sources": [
+        "src:sbn-proposal-2015"
+      ],
+      "unit": "m",
+      "value": 5.0,
+      "verified_at": "2026-12-22"
+    },
     "active_mass": {
       "approx": false,
       "confidence": "verified",
@@ -77,6 +107,21 @@
       "unit": "t",
       "value": 112,
       "verified_at": "2026-09-16"
+    },
+    "active_width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "4.0 m",
+      "locator": "arXiv:1503.01520, description of the near detector (then called LAr1-ND)",
+      "note": "Designed active TPC volume of the near detector (LAr1-ND, now SBND), from the 2015 proposal.",
+      "quote": "volume is 4.0 m (width) × 4.0 m (height) × 5.0 m (length, beam direction), containing 112",
+      "sources": [
+        "src:sbn-proposal-2015"
+      ],
+      "unit": "m",
+      "value": 4.0,
+      "verified_at": "2026-12-22"
     },
     "baseline": {
       "approx": false,

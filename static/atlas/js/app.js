@@ -195,6 +195,7 @@ function showMapLoadError(retry, leave) {
   }
   box.appendChild(inner);
   document.getElementById('atlas-main').appendChild(box);
+  exportLazy.refreshExportButton();
 }
 
 async function main() {
@@ -620,7 +621,11 @@ async function main() {
 
   async function applyEffective(current) {
     const ticket = ++mapTicket;
-    document.querySelector('.map-load-error')?.remove();
+    const mapError = document.querySelector('.map-load-error');
+    if (mapError) {
+      mapError.remove();
+      exportLazy.refreshExportButton();
+    }
     for (const btn of els.modeButtons.querySelectorAll('.mode-toggle')) {
       const on = (btn.dataset.mode || null) === (current.mode || null);
       btn.classList.toggle('is-active', on);
@@ -720,6 +725,8 @@ async function main() {
     // (views/host.js) holds the whole stage. A view loads its module only now.
     const viewRoute = current.entity && current.entity.type === 'view' ? current.entity : null;
     const mainEl = document.getElementById('atlas-main');
+    // Hidden, the globe would still draw every frame, beside a model that draws only on demand.
+    globeApi?.setPaused(!!viewRoute?.slug.startsWith('model/'));
     mainEl.classList.toggle('is-view-route', !!viewRoute);
     document.body.classList.toggle('is-view-route', !!viewRoute);
     if (viewRoute) {

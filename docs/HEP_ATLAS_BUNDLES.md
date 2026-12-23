@@ -27,7 +27,8 @@ Rules that hold for every bundle:
   500 000 bytes gzipped (raised from 1.5 MB raw for the A26 coverage wave) and
   prints a per-type size table; the pilot budget is 400 KB for
   `atlas.json` + `manifest.json` together.  A `geometry/<slug>.json` bundle
-  fails the build above 2 000 000 bytes (A25).
+  fails the build above 2 000 000 bytes (A25), a `plots/<plot>.json` above
+  120 000 bytes and `plots/index.json` above 40 000 (A33).
 
 ## Caching (closes P2-2 / part of P1-2 in `REVIEW_performance.md`)
 
@@ -251,7 +252,8 @@ fields of `schema.LONG_TEXT_FIELDS`:
 ## `pages.json`
 
 Read by the server, not the browser. `{"pages": {"<type>/<slug>":
-[title, description]}}`, one row per record, local map, view and tour. `hepgraph/atlas/pages.py`
+[title, description]}}`, one row per record, local map, view and tour, and the pages the
+layer models (A32) and published plots (A33) name. `hepgraph/atlas/pages.py`
 builds it and turns it into each page's HTML head and `/sitemap.xml`
 (docs/HEP_ATLAS_ARCHITECTURE.md §6a).
 
@@ -561,6 +563,104 @@ needs no other bundle).
 `text` (or of the question's `prompt`/`answer`, then with `"in"`). It is not in
 `provenance.json` or the sources' `cited_by`: a tour walks through entities, it
 does not cite them. Rules: `docs/HEP_ATLAS_ONTOLOGY.md` A28.
+
+## `models/<detector-slug>.json` and `models/index.json` (A32)
+
+Lazy: a model is fetched when it opens, the index by the gallery and the pickers.
+Built by `hepgraph/atlas/models.py` from `data/atlas/models/`; with no model
+records there is no `models/` file. The page asks the manifest whether a detector
+has a model (`models/<slug>.json` in `bundles`); nothing is added to the detector
+record. Everything is in metres and already added up: the viewer converts nothing.
+`version` is the data version. Floats are rounded to 6 decimals.
+
+```json
+{
+  "schema": "hep-atlas/0.2", "slug": "cms", "detector_id": "detector:cms", "name": "CMS",
+  "template": "collider-barrel", "level": "layered",
+  "configuration": {}, "frame": {"origin": "…", "floor_y": -7.3, "floor_sourced": false},
+  "bounds": {"min": [-7.3, -7.3, -12.85], "max": [7.3, 7.3, 12.85]},
+  "size_text": "21.6 m long, 14.6 m across",
+  "layers": [{
+    "id": "solenoid", "name": "Superconducting solenoid", "role": "magnet", "what": "…",
+    "ghost": false, "ghost_reason": null, "drawn_note": null, "beyond_envelope": null,
+    "geom": {"kind": "tube", "axis": "z", "r0": 3.15, "r1": 3.462, "z0": -6.25, "z1": 6.25,
+             "at": [0, 0, 0], "mirror": false},
+    "facts": [{"label": "Inner diameter",
+               "quantity": {"display": "6.3 m", "quote": "…", "locator": "…", "sources": ["src:…"],
+                            "confidence": "verified"}}],
+    "material": null
+  }],
+  "field": [], "not_drawn": [],
+  "fire": {"ok": true}, "envelope": null, "size_note": null, "muon_loss": null,
+  "text": "…generated description…", "version": "…"
+}
+```
+
+`envelope` is `{geom, facts}` or null, and `size_note` is what the notes of the
+envelope's written-out numbers say (a disagreement with the Atlas record), or
+null. `muon_loss` is `{gev, quantity}` or null. A `field` entry is `{id, region,
+kind, peak, quantity}` with `value` (T) or `integral` (T m). `not_drawn` is
+`[{name, reason}]`. A fact's quantity also carries `value` and `unit` as printed,
+and `note` when there is one; a size printed as a label on a drawing has no
+`quote`.
+
+`bounds` covers the drawn layers only; `size_text` comes from the envelope, or,
+without one, from the sourced numbers of an array or the sizes of the parts
+(never counting a wall that is only drawn).
+`facts` lists each dimension that is not a bound once, then the beam hole and the
+`at` positions; a `from_spec` fact copies the detector's quantity and adds
+`"from_spec": "<key>"`. The fields of each `geom` are listed at the top of
+`static/atlas/js/model3d/shapes.js`. `geom.kind` is `tube`,
+`box`, `sphere`, `cone`, `planes`, `toroid`, `dipole`, `strings`, `ground_units`
+or `surface_units`. The index is
+
+```json
+{"schema": "hep-atlas/0.2", "version": "…", "models": {"cms": {
+  "name": "CMS", "template": "collider-barrel", "level": "layered", "size_text": "…",
+  "bounds": {}, "layer_count": 9, "sourced_count": 8, "fire": {"ok": true, "reason": null}}}}
+```
+
+`models/shaft-ride.json` (the muon waypoints of the shaft ride, from
+`data/atlas/models/shaft-ride.json`, `type: "flux_waypoints"`) is built by the
+same module.
+
+## `plots/<plot>.json` and `plots/index.json` (A33)
+
+Lazy, one per **published** plot, built by `hepgraph/atlas/plots.py` from
+`data/atlas/plots/`, `data/atlas/measurements/` and, for `wimp-si`,
+`data/atlas/limits/`; with no plot records there is no `plots/` file.
+`build --with-drafts` also writes draft plots, for local work only: it cannot be
+combined with `--check`, and its output is never committed. The build fails when
+a plot bundle exceeds 120 000 bytes or the index 40 000 bytes.
+
+```json
+{
+  "schema": "hep-atlas/0.2", "plot": "neutrino-mixing", "title": "…", "description": "…",
+  "default_panel": "dm2-32", "full_page": null,
+  "panels": [{"id": "theta13", "x": {}, "y": {}, "series": [], "lede": "", "read": "", "left_out": [],
+    "points": [{"id": "daya-bay-2016-mixing#theta13", "from": "daya-bay-2016-mixing", "year": 2016.79,
+                "bar": [0.0808, 0.0874], "bar_from": "quadrature", "…": "all authored fields"}],
+    "not_drawn": []}],
+  "papers": {"daya-bay-2016-mixing": {"label": "…", "experiment_id": "…", "experiment_text": "Daya Bay",
+              "result_id": null, "result_text": null, "role": "data", "paper": {}, "date": "2016-10-16",
+              "superseded_by": "…",
+              "sources": [{"id": "…", "title": "…", "url": "…", "publisher": "…"}]}},
+  "version": "…"
+}
+```
+
+`year` is the decimal year at the middle of the date's precision. `bar` is the
+drawn uncertainty: the published `total`, else the published parts added in
+quadrature, each side apart; `bar_from` is `total`, `quadrature`, `interval` or
+`none`. Source titles and links are copied in, so the view never loads
+`sources.json`. The index, which leaves out `wimp-si`, is
+
+```json
+{"version": "…",
+ "plots": [{"slug": "…", "title": "…", "panels": [{"id": "…", "title": "…"}]}],
+ "experiments": {"experiment:daya-bay": ["neutrino-mixing/theta13"]},
+ "results": {"result:…": ["neutrino-mixing/theta13"]}}
+```
 
 ## `search.json`
 

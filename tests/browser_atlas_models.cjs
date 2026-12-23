@@ -1,0 +1,635 @@
+/* The walk-in detector pages (models.md 3.14; BUILD_PLAN corrections 16, 32 and 41).
+     HEP_URL=http://127.0.0.1:8790 node tests/browser_atlas_models.cjs
+   Uses the generated data tree. The test browser draws 3D in software: every check waits on
+   state, never on a number of milliseconds, and nothing is asserted about frame rate.
+   HEP_ONLY="words" runs only the checks whose name holds them. */
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const zlib = require('node:zlib');
+const { chromium, webkit, firefox } = require('playwright');
+
+const base = process.env.HEP_URL || 'http://127.0.0.1:8790';
+const engine = process.env.HEP_BROWSER || 'chromium';
+const only = process.env.HEP_ONLY || '';
+const root = path.join(__dirname, '..');
+const read = (file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+const index = read('static/atlas/generated/models/index.json').models;
+const SLUGS = Object.keys(index);
+const FLAGSHIPS = SLUGS.filter((s) => index[s].level === 'layered');
+
+const axePath = (process.env.NODE_PATH || '').split(path.delimiter)
+  .map((dir) => path.join(dir, 'axe-core', 'axe.min.js')).find((file) => file && fs.existsSync(file));
+
+const DESKTOP = { viewport: { width: 1440, height: 900 } };
+const PHONE = { viewport: { width: 360, height: 780 }, hasTouch: true, isMobile: engine !== 'firefox' };
+const PROJECTOR = { viewport: { width: 1920, height: 1080 } };
+
+// ---- small geometry, so that the frame check does not trust the page's own projection
+const sub = (a, b) => a.map((v, i) => v - b[i]);
+const dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
+const unit = (a) => a.map((v) => v / Math.hypot(...a));
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+function camera(state) {
+  const { position, target } = state.camera;
+  const forward = unit(sub(target, position));
+  const right = unit(cross(forward, [0, 1, 0]));
+  const up = cross(right, forward);
+  const tv = Math.tan((state.fov * Math.PI) / 360);
+  return (point) => { // [x, y] as fractions of the half frame, or null behind
+    const p = sub(point, position);
+    const depth = dot(p, forward);
+    return depth > 0 ? [dot(p, right) / depth / (tv * (state.width / state.height)), dot(p, up) / depth / tv] : null;
+  };
+}
+const corners = (box) => Array.from({ length: 8 }, (_, k) => [0, 1, 2].map((i) => box[(k >> i) & 1 ? 'max' : 'min'][i]));
+function assertInFrame(state, box, what) {
+  const see = camera(state);
+  for (const corner of corners(box)) {
+    const at = see(corner);
+    assert.ok(at && Math.abs(at[0]) <= 1 && Math.abs(at[1]) <= 1, `${what} reaches past the frame (${at})`);
+  }
+}
+
+/** The share of pixels in a PNG that differ from its commonest colour. */
+function inked(png, part = [0, 1]) {
+  let at = 8;
+  const data = [];
+  let width = 0;
+  let height = 0;
+  let channels = 4;
+  while (at < png.length) {
+    const length = png.readUInt32BE(at);
+    const type = png.toString('ascii', at + 4, at + 8);
+    const body = png.subarray(at + 8, at + 8 + length);
+    if (type === 'IHDR') { width = body.readUInt32BE(0); height = body.readUInt32BE(4); channels = body[9] === 6 ? 4 : 3; }
+    if (type === 'IDAT') data.push(body);
+    at += length + 12;
+  }
+  const raw = zlib.inflateSync(Buffer.concat(data));
+  const stride = width * channels;
+  const lines = Buffer.alloc(height * stride);
+  for (let y = 0; y < height; y++) {
+    const filter = raw[y * (stride + 1)];
+    for (let x = 0; x < stride; x++) {
+      const v = raw[y * (stride + 1) + 1 + x];
+      const a = x >= channels ? lines[y * stride + x - channels] : 0;
+      const b = y ? lines[(y - 1) * stride + x] : 0;
+      const c = y && x >= channels ? lines[(y - 1) * stride + x - channels] : 0;
+      const p = a + b - c;
+      const paeth = Math.abs(p - a) <= Math.abs(p - b) && Math.abs(p - a) <= Math.abs(p - c) ? a
+        : Math.abs(p - b) <= Math.abs(p - c) ? b : c;
+      lines[y * stride + x] = (v + [0, a, b, (a + b) >> 1, paeth][filter]) & 255;
+    }
+  }
+  const counts = new Map();
+  let total = 0;
+  for (let y = Math.floor(height * part[0]); y < height * part[1]; y++) {
+    for (let x = 0; x < width; x++) {
+      const key = lines.readUIntBE(y * stride + x * channels, 3);
+      counts.set(key, (counts.get(key) || 0) + 1);
+      total += 1;
+    }
+  }
+  return 1 - Math.max(...counts.values()) / total;
+}
+
+const noWebGL = () => {
+  const original = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function patched(type, ...rest) {
+    return type === 'webgl2' ? null : original.call(this, type, ...rest);
+  };
+};
+
+(async () => {
+  const browser = await { chromium, webkit, firefox }[engine].launch();
+  const results = [];
+  async function record(name, fn) {
+    if (only && !name.includes(only)) return;
+    const contexts = [];
+    const errors = [];
+    const open = async (route, options = DESKTOP, { gl = true, ready = true, before = null } = {}) => {
+      const context = await browser.newContext(options);
+      contexts.push(context);
+      if (!gl) await context.addInitScript(noWebGL);
+      const page = await context.newPage();
+      page.setDefaultTimeout(90000);
+      page.on('pageerror', (error) => errors.push(error.message));
+      page.requested = [];
+      page.on('request', (request) => page.requested.push(new URL(request.url()).pathname));
+      if (before) await before(page);
+      await page.goto(base + route);
+      if (ready && route.includes('/view/model/')) {
+        if (gl) await page.waitForFunction(() => window.__hepAtlasModel?.state.ready);
+        else await page.locator('.m3-flat svg').waitFor();
+      }
+      return page;
+    };
+    try {
+      await fn(open);
+      assert.deepEqual(errors, []);
+      console.log(`PASS ${name}`);
+      results.push(true);
+    } catch (error) {
+      console.log(`FAIL ${name}\n  ${String((error && error.stack) || error).slice(0, 2500)}`);
+      results.push(false);
+    } finally {
+      for (const context of contexts) await context.close();
+    }
+  }
+  const state = (page) => page.evaluate(() => new Promise((done) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => done(window.__hepAtlasModel.state)));
+  }));
+  const until = (page, predicate, arg) => page.waitForFunction(predicate, arg);
+  const layer = (s, id) => s.layers.find((l) => l.id === id);
+  const query = (page) => page.evaluate(() => { // (the timeline's year rides along in every address)
+    const all = Object.fromEntries(new URLSearchParams(window.location.search));
+    delete all.y;
+    return all;
+  });
+
+  // 1
+  await record('first load: nothing of the models before one is opened', async (open) => {
+    const page = await open('/atlas');
+    await page.locator('#start-card').waitFor();
+    await page.waitForLoadState('networkidle');
+    assert.deepEqual(page.requested.filter((p) => /three|\/model3d|\/generated\/models\/|views\/model\.js|views\/models-list/.test(p)), []);
+    assert.ok(page.requested.some((p) => p.endsWith('/model-rows.js')), 'the start-up half is there');
+  });
+
+  // 2
+  await record('to scale: what is drawn is the bundle', async (open) => {
+    for (const slug of ['cms', 'katrin', 'icecube']) {
+      const bundle = read(`static/atlas/generated/models/${slug}.json`);
+      const page = await open(`/atlas/view/model/${slug}?mc=0`);
+      const s = await state(page);
+      assert.equal(s.cut, false);
+      const want = await page.evaluate(async (bundle) => {
+        const { geomBounds } = await import('/atlas/js/model3d/shapes.js');
+        const geoms = new Map(bundle.layers.map((l) => [l.id, l.geom]));
+        return bundle.layers.filter((l) => !l.ghost).map((l) => ({
+          id: l.id, unit: l.geom.unit_d ?? 0, box: geomBounds(l.geom, { hostGeom: geoms.get(l.geom.on) ?? null }),
+        }));
+      }, bundle);
+      await page.context().close();
+      assert.ok(want.length >= 2);
+      for (const { id, unit: width, box } of want) {
+        const size = Math.max(...sub(box.max, box.min));
+        for (const end of ['min', 'max']) {
+          box[end].forEach((v, i) => assert.ok(Math.abs(layer(s, id).box[end][i] - v) <= size / 1000 + width / 2,
+            `${slug}/${id} ${end}[${i}]: ${layer(s, id).box[end][i]} is not ${v}`));
+        }
+      }
+      const person = s.figures.find((f) => f.id === 'person').box;
+      assert.ok(Math.abs(person.max[1] - person.min[1] - 1.8) < 0.01);
+      if (slug === 'cms') assert.ok(Math.abs(layer(s, 'solenoid').box.max[0] - 3.462) <= 0.004, 'the coil');
+    }
+  });
+
+  // correction 41: from the authored files, converted here, not by the resolver
+  await record('to scale: the drawn boxes hold the numbers of the authored files', async (open) => {
+    const METRES = { mm: 0.001, cm: 0.01, m: 1, km: 1000, inch: 0.0254 };
+    let checked = 0;
+    for (const slug of FLAGSHIPS) {
+      const record41 = read(`data/atlas/models/${slug}.json`);
+      const detector = read(`data/atlas/detectors/${slug}.json`);
+      const page = await open(`/atlas/view/model/${slug}?mc=0`);
+      const s = await state(page);
+      for (const row of record41.layers) {
+        const drawn = layer(s, row.id);
+        const dims = row.dims || {};
+        const metres = (key) => {
+          let q = dims[key];
+          if (!q || q.bound) return null;
+          if (q.from_spec) q = detector.specs[q.from_spec];
+          return METRES[q.unit] === undefined ? null : q.value * METRES[q.unit];
+        };
+        if (drawn.ghost || !drawn.box || row.phi_from || dims.phi_from) continue;
+        const size = sub(drawn.box.max, drawn.box.min);
+        const mirrored = row.repeat?.mirror;
+        const same = (got, want, what) => {
+          assert.ok(Math.abs(got - want) <= want * 0.01 + 0.001, `${slug}/${row.id} ${what}: drawn ${got}, authored ${want}`);
+          checked += 1;
+        };
+        const k = { x: 0, y: 1, z: 2 }[row.axis || 'z'];
+        const cross2 = [0, 1, 2].filter((i) => i !== k);
+        const round = ['tube', 'disk', 'vessel', 'cone', 'toroid', 'sphere'].includes(row.shape);
+        if (round) {
+          const wall = metres('wall') ?? 0;
+          let radius = metres('r_out') ?? (metres('d_out') !== null ? metres('d_out') / 2 : null);
+          const inner = metres('r_in') ?? (metres('d_in') !== null ? metres('d_in') / 2 : null);
+          if (radius === null && inner !== null) {
+            radius = inner + (metres('thickness') ?? wall);
+            if (row.shape === 'vessel' && !wall) radius = inner + Math.max(0.01, 0.004 * inner);
+          }
+          if (radius !== null && row.shape !== 'cone') {
+            // (a toroid's coils stand between the axes: its box is narrower than the coils reach)
+            for (const i of row.shape === 'toroid' ? [] : (row.shape === 'sphere' || (row.form === 'sphere')) ? [0, 1, 2] : cross2) {
+              same(size[i] / 2, radius, `radius along ${'xyz'[i]}`);
+            }
+          }
+          const length = metres('length') ?? (metres('half_length') !== null ? 2 * metres('half_length') : null);
+          if (length !== null && !mirrored && row.shape !== 'vessel' && row.form !== 'sphere') same(size[k], length, 'length');
+          if (metres('z_to') !== null && !mirrored) {
+            assert.ok(Math.abs(drawn.box.max[k] - metres('z_to')) <= Math.abs(metres('z_to')) * 0.01 + 0.005, `${slug}/${row.id} z_to`);
+            checked += 1;
+          }
+        } else if (['box', 'dipole', 'plane_stack'].includes(row.shape)) {
+          for (const [full, half, i] of [['width', 'half_width', 0], ['height', 'half_height', 1], ['length', 'half_length', 2]]) {
+            const want = metres(full) ?? (metres(half) !== null ? 2 * metres(half) : null);
+            if (want === null || mirrored || (row.shape === 'box' && dims.wall && row.form === 'vessel')) continue;
+            // a stack's own direction is first to last plane, or more by one plane's thickness
+            if (row.shape === 'plane_stack' && i === k) continue;
+            same(size[i], want, full);
+          }
+        } else if (row.shape === 'string_array') {
+          assert.ok(Math.abs(-drawn.box.min[1] - metres('depth_bottom')) <= 20, `${slug}/${row.id} depth`);
+          assert.ok(Math.abs(-drawn.box.max[1] - metres('depth_top')) <= 20, `${slug}/${row.id} top`);
+          checked += 2;
+        }
+      }
+      await page.context().close();
+    }
+    assert.ok(checked > 100, `only ${checked} numbers were compared`);
+    console.log(`  ${checked} authored numbers compared`);
+  });
+
+  // 3
+  await record('ghosts are faint and say so', async (open) => {
+    const page = await open('/atlas/view/model/cms');
+    const s = await state(page);
+    const ghosts = s.layers.filter((l) => l.ghost);
+    assert.ok(ghosts.length >= 2);
+    for (const ghost of ghosts) {
+      assert.ok(ghost.opacity <= 0.2);
+      assert.match(await page.locator(`.m3-pick[data-layer="${ghost.id}"]`).innerText(), /size not sourced/);
+    }
+    for (const solid of s.layers.filter((l) => !l.ghost && !l.seeThrough)) assert.equal(solid.opacity, 1, solid.id);
+    await page.locator(`.m3-pick[data-layer="${ghosts[0].id}"]`).click();
+    assert.match(await page.locator('.m3-panel .m3-ghost').innerText(), /^Size not sourced\..*drawn faintly/s);
+    // DECISIONS 2 and 23
+    const atlas = await open('/atlas/view/model/atlas');
+    assert.match(await atlas.locator('.m3-size-note').innerText(), /46 m/);
+    const dune = await open('/atlas/view/model/dune-far-detector-1');
+    const through = (await state(dune)).layers.find((l) => l.seeThrough);
+    assert.ok(through);
+    await dune.locator(`.m3-pick[data-layer="${through.id}"]`).click();
+    assert.match(await dune.locator('.m3-panel').innerText(), /Drawn see-through/);
+    // and from a pasted address, where the panel is up before the 3D view
+    const linked = await open(`/atlas/view/model/dune-far-detector-1?ml=${through.id}`);
+    assert.match(await linked.locator('.m3-panel').innerText(), /Drawn see-through/);
+  });
+
+  // 4
+  await record('a press on a part opens its number, quote and source', async (open) => {
+    const page = await open('/atlas/view/model/cms');
+    const s = await state(page);
+    await page.locator('.m3-stage').scrollIntoViewIfNeeded();
+    const at = camera(s)([3.3, 0, 2]); // on the coil's horizontal cut face
+    const box = await page.locator('.m3-canvas').boundingBox();
+    await page.mouse.click(box.x + ((at[0] + 1) / 2) * box.width, box.y + ((1 - at[1]) / 2) * box.height);
+    await until(page, () => window.__hepAtlasModel.state.selected === 'solenoid');
+    const panel = page.locator('.m3-panel');
+    assert.equal(await panel.locator('h3').innerText(), 'Superconducting solenoid');
+    assert.match(await panel.locator('.m3-facts').innerText(), /Inner diameter: 6\.3 m/);
+    assert.equal((await query(page)).ml, 'solenoid');
+    await panel.locator('.m3-evidence summary').click();
+    await panel.locator('.claim-group').first().waitFor();
+    assert.match(await panel.locator('.claim-group').first().innerText(), /6\.3-m cold bore/);
+    assert.match(await panel.locator('.claim-group a').first().getAttribute('href'), /^https?:/);
+    assert.match(await page.locator('#view-status').innerText(), /Superconducting solenoid\. Magnet\. 6\.3 m inside\./);
+    await panel.getByRole('button', { name: 'Next part' }).click();
+    assert.notEqual(await panel.locator('h3').innerText(), 'Superconducting solenoid');
+  });
+
+  await record('the sources failing leaves the numbers, and can be tried again', async (open) => {
+    let blocked = true;
+    const page = await open('/atlas/view/model/cms?ml=solenoid', DESKTOP, {
+      before: (p) => p.route(/sources\.json/, (route) => (blocked ? route.abort() : route.continue())),
+    });
+    await page.locator('.m3-evidence summary').first().click();
+    await page.getByText('The sources did not load. Try again.').waitFor();
+    assert.match(await page.locator('.m3-facts').innerText(), /6\.3 m/);
+    blocked = false;
+    await page.locator('.m3-evidence').getByRole('button', { name: 'Try again' }).click();
+    await page.locator('.m3-evidence .claim-group').first().waitFor();
+  });
+
+  // 5
+  await record('keyboard: choose, cut, walk and step out', async (open) => {
+    const page = await open('/atlas/view/model/cms');
+    for (let i = 0; i < 40; i++) {
+      await page.keyboard.press('Tab');
+      if (await page.evaluate(() => document.activeElement.id === 'm3-stage')) break;
+    }
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'm3-stage', 'Tab reaches the stage');
+    const before = await state(page);
+    await page.keyboard.press('ArrowRight');
+    assert.notDeepEqual((await state(page)).camera.position, before.camera.position);
+    await page.keyboard.press('n');
+    await until(page, () => window.__hepAtlasModel.state.selected === 'pixel-barrel');
+    await until(page, () => /Pixel tracker, barrel\. Tracker\./.test(document.getElementById('view-status').textContent));
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'm3-stage', 'N keeps the keyboard on the stage');
+    await page.keyboard.press('c');
+    await until(page, () => !window.__hepAtlasModel.state.cut);
+    assert.equal(await page.locator('#m3-cut').getAttribute('aria-pressed'), 'false');
+    await page.keyboard.press('w');
+    await until(page, () => window.__hepAtlasModel.state.walk !== null && window.__hepAtlasModel.state.cut);
+    const start = (await state(page)).walk;
+    for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowUp');
+    await until(page, (at) => window.__hepAtlasModel.state.walk > at + 0.14, start);
+    await until(page, () => /m, (in the |between parts)/.test(document.getElementById('view-status').textContent));
+    assert.equal(await page.locator('#m3-distance').getAttribute('aria-valuetext'), await page.locator('.m3-distance-text').innerText());
+    await page.keyboard.press('Escape');
+    await until(page, () => window.__hepAtlasModel.state.walk === null && !window.__hepAtlasModel.state.cut);
+    assert.equal(await page.evaluate(() => window.location.pathname), '/atlas/view/model/cms');
+    await page.keyboard.press('Escape'); // lets go of the part, and stays
+    await until(page, () => window.__hepAtlasModel.state.selected === null);
+    assert.equal(await page.evaluate(() => window.location.pathname), '/atlas/view/model/cms');
+    await page.keyboard.press('0');
+    await until(page, () => window.__hepAtlasModel.state.cut);
+    // Enter on a row moves to the panel's heading
+    await page.locator('.m3-pick[data-layer="solenoid"]').focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'm3-panel-name');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('.m3-panel').isHidden(), true);
+  });
+
+  // 6
+  await record('the address holds the part, what is hidden, the cut and the walk', async (open) => {
+    const page = await open('/atlas/view/model/cms?ml=solenoid&mc=0&mh=ecal-barrel');
+    let s = await state(page);
+    assert.equal(s.selected, 'solenoid');
+    assert.equal(s.cut, false);
+    assert.equal(layer(s, 'ecal-barrel').visible, false);
+    assert.equal(await page.locator('.m3-eye[data-layer="ecal-barrel"]').getAttribute('aria-label'), 'Show Electromagnetic calorimeter, barrel');
+    await page.locator('.m3-eye[data-layer="ecal-barrel"]').click();
+    assert.deepEqual(await query(page), { ml: 'solenoid', mc: '0' });
+    const walking = await open('/atlas/view/model/cms?mi=40&mc=0');
+    s = await state(walking);
+    assert.ok(Math.abs(s.walk - 0.4) < 1e-9 && s.cut, 'walking opens the cut');
+    assert.equal(await walking.locator('#m3-distance').inputValue(), '40');
+    await walking.locator('#m3-distance').fill('70');
+    await until(walking, () => new URLSearchParams(window.location.search).get('mi') === '70');
+    await walking.locator('#m3-walk').click();
+    await until(walking, () => !new URLSearchParams(window.location.search).has('mi'));
+    assert.equal((await state(walking)).cut, false, 'the cut is closed again');
+    const nonsense = await open('/atlas/view/model/cms?ml=nothing&mh=never,solenoid');
+    s = await state(nonsense);
+    assert.equal(s.selected, null);
+    assert.deepEqual(await query(nonsense), { mh: 'solenoid' });
+    // Back and forward
+    const nav = await open('/atlas/view/models');
+    await nav.locator('.m3-card[data-model="cms"]').click();
+    await until(nav, () => window.__hepAtlasModel?.state.ready);
+    await nav.locator('.m3-pick[data-layer="solenoid"]').click();
+    await nav.goBack();
+    await nav.locator('.m3-card').first().waitFor();
+    await nav.goForward();
+    await until(nav, () => window.__hepAtlasModel?.state.ready && window.__hepAtlasModel.state.selected === 'solenoid');
+    // Another model starts clean
+    await nav.evaluate(() => import('/atlas/js/state.js').then((m) => m.navigate({ entity: { type: 'view', slug: 'model/lz' } })));
+    await until(nav, () => window.__hepAtlasModel?.state.slugs[0] === 'lz' && window.__hepAtlasModel.state.ready);
+    assert.deepEqual(await query(nav), {});
+  });
+
+  // 7
+  await record('at rest nothing is drawn, and reduced motion means no moving camera', async (open) => {
+    // every WebGL draw on the page is counted: the hidden globe must be still too
+    const page = await open('/atlas/view/model/cms', { ...DESKTOP, reducedMotion: 'reduce' }, {
+      before: (p) => p.addInitScript(() => {
+        window.__draws = 0;
+        const proto = WebGL2RenderingContext.prototype;
+        for (const name of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced']) {
+          const original = proto[name];
+          proto[name] = function counted(...args) { window.__draws += 1; return original.apply(this, args); };
+        }
+      }),
+    });
+    const first = await state(page);
+    await page.waitForTimeout(500);
+    await page.evaluate(() => { window.__draws = 0; });
+    await page.waitForTimeout(1000);
+    assert.equal((await state(page)).renders, first.renders);
+    assert.equal(await page.evaluate(() => window.__draws), 0, 'something draws while the page is at rest');
+    await page.locator('#m3-building').click();
+    const hidden = await state(page);
+    await page.waitForTimeout(600);
+    assert.deepEqual((await state(page)).camera, hidden.camera, 'no camera move after the press');
+    assert.notDeepEqual(hidden.camera, first.camera);
+    assert.equal(hidden.renders <= first.renders + 3, true);
+  });
+
+  // 8
+  await record('ten rounds leave no canvas and no hook', async (open) => {
+    const page = await open('/atlas/view/models');
+    const go = (slug) => page.evaluate((to) => import('/atlas/js/state.js')
+      .then((m) => m.navigate({ entity: { type: 'view', slug: to } })), slug);
+    for (let round = 0; round < 10; round++) {
+      await go('model/cms');
+      await until(page, () => window.__hepAtlasModel?.state.ready);
+      assert.equal(await page.locator('canvas.m3-canvas').count(), 1);
+      await go('models');
+      await page.locator('.m3-card').first().waitFor();
+      assert.equal(await page.evaluate(() => window.__hepAtlasModel), undefined);
+      assert.equal(await page.locator('canvas.m3-canvas, .m3-tags, .export-holder').count(), 0);
+    }
+    await go('model/cms');
+    await until(page, () => window.__hepAtlasModel?.state.ready);
+    assert.equal((await state(page)).disposed, 10);
+  });
+
+  // 9
+  await record('without WebGL: the flat drawing, the list and the panel; no three.js', async (open) => {
+    const page = await open('/atlas/view/model/super-kamiokande', DESKTOP, { gl: false });
+    assert.match(await page.locator('.m3-fallback-words').innerText(), /cannot show the 3D view/);
+    assert.equal(await page.locator('#m3-cut, #m3-walk, #m3-stage').evaluateAll((els) => els.filter((e) => e.offsetParent).length), 0);
+    assert.match(await page.locator('.m3-flat svg').textContent(), /Sensors are thinned.*drawn, near the middle/s);
+    assert.ok((await page.locator('.m3-flat').innerHTML()).length < 200000);
+    for (const figure of ['person', 'bus', 'building']) assert.equal(await page.locator(`.m3-flat g[data-figure=${figure}]`).count(), 1);
+    await page.locator('#m3-building').click();
+    assert.equal(await page.locator('.m3-flat g[data-figure=building]').count(), 0);
+    await page.locator('.m3-pick').first().click();
+    const id = await page.locator('.m3-pick').first().getAttribute('data-layer');
+    assert.equal(await page.locator('.m3-panel h3').isVisible(), true);
+    assert.equal((await query(page)).ml, id);
+    await page.locator('.m3-eye').nth(1).click();
+    const second = await page.locator('.m3-pick').nth(1).getAttribute('data-layer');
+    assert.equal(await page.locator(`.m3-flat g[data-layer="${second}"]`).count(), 0);
+    assert.deepEqual(page.requested.filter((p) => p.includes('/vendor/three/') || p.endsWith('/scene.js')), []);
+    // on a ground array the bus and building are specks, and the drawing says so
+    const array = await open('/atlas/view/model/pierre-auger-observatory', DESKTOP, { gl: false });
+    assert.match(await array.locator('.m3-flat svg').textContent(), /Ten-storey building, 30 m: too small to see from here/);
+  });
+
+  await record('three.js failing to load leaves the drawing and a way to retry', async (open) => {
+    let blocked = true;
+    const page = await open('/atlas/view/model/cms', DESKTOP, {
+      ready: false,
+      before: (p) => p.route(/model3d\/scene\.js/, (route) => (blocked ? route.abort() : route.continue())),
+    });
+    await page.getByText('The 3D view did not load.').waitFor();
+    await page.locator('.m3-flat svg').waitFor();
+    blocked = false;
+    await page.locator('.m3-stage-words').getByRole('button', { name: 'Try again' }).click();
+    // (some browsers keep a failed import for the page's life: then the message stays)
+    await until(page, () => window.__hepAtlasModel?.state.ready || document.querySelector('.m3-flat svg'));
+  });
+
+  // 10
+  await record('the theme changes the stage and the colours without a reload', async (open) => {
+    const page = await open('/atlas/view/model/cms');
+    const dark = await state(page);
+    await page.evaluate(() => { window.__stayed = true; document.getElementById('theme-btn').click(); });
+    await until(page, (was) => window.__hepAtlasModel.state.background !== was, dark.background);
+    const light = await state(page);
+    assert.notEqual(layer(light, 'solenoid').colour, layer(dark, 'solenoid').colour);
+    assert.equal(await page.locator('.m3-pick[data-layer="solenoid"] .m3-swatch').evaluate((e) => e.style.background), 'rgb(91, 63, 184)');
+    assert.equal(await page.evaluate(() => window.__stayed), true);
+  });
+
+  // 11
+  await record('a phone with touch: no sideways scroll, 44 px controls, page under the stage', async (open) => {
+    for (const slug of ['cms', 'atlas']) {
+      const page = await open(`/atlas/view/model/${slug}?ml=${slug === 'cms' ? 'solenoid' : 'solenoid'}`, PHONE);
+      const sizes = await page.evaluate(() => {
+        const host = document.querySelector('.view-host');
+        const small = [...document.querySelectorAll('.m3-root button, .m3-root summary, .m3-root input')]
+          .filter((e) => e.offsetParent && (e.getBoundingClientRect().height < 43.5 || e.getBoundingClientRect().width < 43.5))
+          .map((e) => e.outerHTML.slice(0, 80));
+        return {
+          sideways: Math.max(host.scrollWidth - host.clientWidth, document.documentElement.scrollWidth - innerWidth),
+          small, below: host.scrollHeight - host.clientHeight,
+          stage: document.querySelector('.m3-stage').offsetHeight, height: innerHeight,
+        };
+      });
+      assert.ok(sizes.sideways <= 0, `sideways ${sizes.sideways}`);
+      assert.deepEqual(sizes.small, []);
+      assert.ok(sizes.stage < 0.6 * sizes.height && sizes.below > 200);
+      // one finger turns
+      const before = await state(page);
+      await page.locator('.m3-stage').evaluate((e) => e.scrollIntoView({ block: 'center' }));
+      const box = await page.locator('.m3-canvas').boundingBox();
+      const cdp = engine === 'chromium' ? await page.context().newCDPSession(page) : null;
+      if (cdp) {
+        const touch = (type, x) => cdp.send('Input.dispatchTouchEvent', {
+          type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: box.y + box.height / 2 }],
+        });
+        await touch('touchStart', box.x + 60);
+        for (let x = 80; x <= 220; x += 20) await touch('touchMove', box.x + x);
+        await touch('touchEnd');
+        await until(page, (was) => JSON.stringify(window.__hepAtlasModel.state.camera.position) !== was,
+          JSON.stringify(before.camera.position));
+      }
+    }
+  });
+
+  // 16 / the orchestrator's framing note: every shown figure inside the frame
+  for (const [label, size, theme] of [['1440x900', DESKTOP, ''], ['360x780', PHONE, ''], ['1920x1080 Projector', PROJECTOR, '?theme=projector']]) {
+    await record(`person, bus and building are in every model and wholly in the frame at ${label}`, async (open) => {
+      const page = await open('/atlas/view/models', size);
+      for (const slug of SLUGS) {
+        await page.goto(`${base}/atlas/view/model/${slug}${theme}`);
+        await until(page, () => window.__hepAtlasModel?.state.ready);
+        const s = await state(page);
+        assert.deepEqual(s.figures.map((f) => f.id), ['person', 'bus', 'building'], slug);
+        const bounds = index[slug].bounds;
+        const large = Math.max(...sub(bounds.max, bounds.min)) >= 5;
+        assert.equal(s.figures[1].visible && s.figures[2].visible, large, `${slug}: shown from 5 m up`);
+        assert.equal(await page.locator('#m3-building').innerText(), large ? 'Hide bus and building' : 'Show bus and building');
+        for (const figure of s.figures.filter((f) => f.visible)) assertInFrame(s, figure.box, `${slug} ${figure.id}`);
+      }
+    });
+  }
+
+  // 12
+  await record('Save image: a picture with the model, its words and its sources', async (open) => {
+    for (const gl of [true, false]) {
+      const page = await open('/atlas/view/model/cms?ml=solenoid', DESKTOP, { gl });
+      await page.locator('#export-btn').click();
+      await until(page, () => document.querySelector('.export-download')?.disabled === false
+        && window.__hepAtlasExport?.last?.title === 'CMS detector, inside and out');
+      const promised = page.waitForEvent('download');
+      await page.locator('.export-download').click();
+      const file = await (await promised).path();
+      const png = fs.readFileSync(file);
+      if (process.env.HEP_ATLAS_OUTPUT) {
+        fs.mkdirSync(process.env.HEP_ATLAS_OUTPUT, { recursive: true });
+        fs.writeFileSync(path.join(process.env.HEP_ATLAS_OUTPUT, `models-export-${gl ? '3d' : 'flat'}.png`), png);
+      }
+      assert.ok(inked(png, [0.15, 0.7]) > 0.05, `only ${inked(png, [0.15, 0.7])} of the figure area is drawn`);
+      const lines = (await page.evaluate(() => window.__hepAtlasExport.last.footerLines)).join('\n');
+      assert.match(lines, /CMS as described in its 2008 detector paper/);
+      assert.match(lines, /Faint parts have no sourced size\./);
+      assert.match(lines, /Source: The CMS experiment at the CERN LHC\. https?:/);
+      assert.equal(await page.locator('.export-holder').count(), 0, 'the holder is removed');
+    }
+  });
+
+  // 13
+  await record('every model opens and stays inside its drawing budget', async (open) => {
+    const page = await open('/atlas/view/models');
+    for (const slug of SLUGS) {
+      await page.goto(`${base}/atlas/view/model/${slug}`);
+      await until(page, () => window.__hepAtlasModel?.state.ready);
+      const s = await state(page);
+      assert.ok(s.drawCalls <= 40 && s.triangles <= 500000, `${slug}: ${s.drawCalls} calls, ${s.triangles} triangles`);
+      assert.equal(await page.locator('.m3-pick').count(), index[slug].layer_count, slug);
+    }
+  });
+
+  await record('the gallery, the search box and an unknown model', async (open) => {
+    const page = await open('/atlas/view/models');
+    await page.locator('.m3-card').first().waitFor();
+    assert.equal(await page.locator('#view-title').innerText(), 'Walk-in detectors');
+    assert.equal(await page.locator('.m3-flagships .m3-card').count(), FLAGSHIPS.length);
+    assert.equal(await page.locator('.m3-flagships .m3-card').first().getAttribute('data-model'), 'atlas');
+    assert.equal(await page.locator('.m3-shells .m3-card').count(), SLUGS.length - FLAGSHIPS.length);
+    await page.locator('#m3-filter').fill('no such detector');
+    assert.equal(await page.locator('.m3-shells .m3-card').count(), 0);
+    assert.equal(await page.title(), 'Walk-in detectors · HEP Atlas');
+    const search = page.locator('#atlas-search');
+    await search.fill('walk-in');
+    await page.getByRole('option', { name: /Walk-in detectors/ }).first().waitFor();
+    await search.fill('CMS inside and out');
+    await page.getByRole('option', { name: /CMS detector, inside and out/ }).first().click();
+    await until(page, () => window.__hepAtlasModel?.state.ready);
+    assert.equal(await page.title(), 'CMS detector, inside and out · HEP Atlas');
+    await search.fill('CMS');
+    assert.doesNotMatch(await page.getByRole('option').first().innerText(), /inside and out/);
+    await search.press('Escape');
+    await search.blur();
+    await page.locator('#view-back').click(); // a pasted or searched model goes back to its detector
+    await page.waitForURL(/detector\/cms/);
+    const missing = await open('/atlas/view/model/sno', DESKTOP, { ready: false });
+    await missing.locator('.view-error').waitFor();
+    assert.match(await missing.locator('.view-error').innerText(), /no model of a detector called/);
+  });
+
+  await record('axe: gallery, a model with a ghost and evidence open, the flat drawing, both themes', async (open) => {
+    assert.ok(axePath, 'axe-core is on NODE_PATH');
+    for (const theme of ['standard', 'projector']) {
+      for (const [route, gl] of [['/atlas/view/models', true], ['/atlas/view/model/cms?ml=ecal-endcaps', true],
+        ['/atlas/view/model/juno', false]]) {
+        const page = await open(`${route}${route.includes('?') ? '&' : '?'}theme=${theme}`, DESKTOP, { gl });
+        if (route.includes('/view/model/cms')) {
+          await page.locator('.m3-panel .m3-evidence summary').click();
+          await page.locator('.m3-panel .m3-evidence-body > *').first().waitFor();
+        }
+        if (!route.includes('/view/model/')) await page.locator('.m3-card').first().waitFor();
+        await page.evaluate(fs.readFileSync(axePath, 'utf8')); // (the page's CSP allows no script tag)
+        const found = await page.evaluate(async () => (await window.axe.run('#view-host', {
+          runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
+        })).violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 4).join(', ')}`));
+        assert.deepEqual(found, [], `${route} ${theme}`);
+        await page.context().close();
+      }
+    }
+  });
+
+  await browser.close();
+  const failed = results.filter((ok) => !ok).length;
+  console.log(`${results.length - failed}/${results.length} model checks passed`);
+  process.exit(failed ? 1 : 0);
+})();

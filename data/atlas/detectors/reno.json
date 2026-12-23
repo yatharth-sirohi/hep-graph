@@ -76,9 +76,41 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:reno-discovery-2012",
-    "src:reactor-solar-verify-reno-final-2024"
+    "src:reactor-solar-verify-reno-final-2024",
+    "src:geo-reactors-reno-proposal-2010"
   ],
-  "specs": {},
+  "specs": {
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "8.4 m",
+      "locator": "arXiv:1003.1391, section 3.4.2 (Structure)",
+      "note": "Inside size of the veto vessel, the outermost vessel of each detector, as designed.",
+      "quote": "The inner diameter and height of the veto vessel are 8.4 m and 8.8 m, respectively.",
+      "sources": [
+        "src:geo-reactors-reno-proposal-2010"
+      ],
+      "unit": "m",
+      "value": 8.4,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "8.8 m",
+      "locator": "arXiv:1003.1391, section 3.4.2 (Structure)",
+      "note": "Inside size of the veto vessel, the outermost vessel of each detector, as designed.",
+      "quote": "The inner diameter and height of the veto vessel are 8.4 m and 8.8 m, respectively.",
+      "sources": [
+        "src:geo-reactors-reno-proposal-2010"
+      ],
+      "unit": "m",
+      "value": 8.8,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "completed",
   "subsystems": [],
   "summary": {

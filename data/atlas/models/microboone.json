@@ -1,0 +1,44 @@
+{
+  "configuration": {
+    "sources": [
+      "src:microboone-detector-paper-2017"
+    ],
+    "text": "The MicroBooNE time projection chamber as described in the 2016 design and construction paper."
+  },
+  "detector_id": "detector:microboone",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the liquid-argon active volume"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "active_height"
+        },
+        "length": {
+          "from_spec": "active_length"
+        },
+        "width": {
+          "from_spec": "active_width"
+        }
+      },
+      "id": "active-volume",
+      "name": "Liquid-argon active volume",
+      "role": "target_volume",
+      "shape": "box",
+      "what": "The liquid argon in which the tracks of charged particles are recorded."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Cryostat, light detectors and cosmic-ray taggers",
+      "reason": "This outline shows the liquid-argon active volume only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "microboone",
+  "template": "lar-box",
+  "type": "detector_model"
+}

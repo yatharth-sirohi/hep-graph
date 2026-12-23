@@ -17,6 +17,10 @@ Layout (RESEARCH_AGENT_RULES rule 2; ontology §3):
     data/atlas/topics/*.json                 each a LIST of topic records (§3.10)
     data/atlas/memberships/<collab>.json      one collaboration's roster (§3.11)
     data/atlas/coverage/<workstream>.json     LIST of registry rows (§3.15, A10)
+    data/atlas/limits/<slug>.json             one published limit curve (A29)
+    data/atlas/models/<slug>.json             one detector layer model (A32)
+    data/atlas/plots/<plot>.json              one physics plot's definition (A33)
+    data/atlas/measurements/<slug>.json       one paper's points on one plot (A33)
 """
 from __future__ import annotations
 
@@ -61,6 +65,9 @@ class Atlas:
     coverage: list[dict] = field(default_factory=list)
     glossary: list[dict] = field(default_factory=list)
     limits: dict[str, dict] = field(default_factory=dict)   # A29: curve slug -> file
+    models: dict[str, dict] = field(default_factory=dict)         # A32, by slug
+    plots: dict[str, dict] = field(default_factory=dict)          # A33, by slug
+    measurements: dict[str, dict] = field(default_factory=dict)   # A33, by slug
     files: dict[str, str] = field(default_factory=dict)
     membership_files: dict[str, str] = field(default_factory=dict)
     problems: list[LoadProblem] = field(default_factory=list)
@@ -158,6 +165,12 @@ def load_atlas(root: Path | str = DATA_DIR) -> Atlas:
             _load_glossary(atlas, path, payload)
         elif directory == 'limits':
             _load_limit(atlas, path, payload)
+        elif directory == 'models':
+            _load_model(atlas, path, payload)
+        elif directory == 'plots':
+            _load_plot(atlas, path, payload)
+        elif directory == 'measurements':
+            _load_measurement(atlas, path, payload)
         elif directory == 'topics':
             _load_topics(atlas, path, payload)
         elif directory in schema.DIR_TO_TYPE:
@@ -430,19 +443,39 @@ def _load_glossary(atlas: Atlas, path: Path, payload: Any) -> None:
         seen.add(term_id)
         atlas.glossary.append({**row, '_file': atlas.relative(path)})
     atlas.glossary.sort(key=lambda row: row['id'])
-def _load_limit(atlas: Atlas, path: Path, payload: Any) -> None:
-    """A29: one file per published limit curve (or published minimum), keyed by slug."""
+def _load_by_slug(atlas: Atlas, path: Path, payload: Any, table: dict[str, dict], noun: str) -> None:
+    """One object per file, keyed by a `slug` that equals the file name."""
     if not isinstance(payload, dict):
-        atlas.problem(path, 'limit file must contain one JSON object')
+        atlas.problem(path, f'{noun} file must contain one JSON object')
         return
     slug = payload.get('slug')
     if not isinstance(slug, str) or path.stem != slug:
         atlas.problem(path, f'"slug" must equal the file name ({path.stem!r}), got {slug!r}')
         return
-    if slug in atlas.limits:
-        atlas.problem(path, f'duplicate limit slug {slug!r}')
+    if slug in table:
+        atlas.problem(path, f'duplicate {noun} slug {slug!r}')
         return
-    atlas.limits[slug] = payload
+    table[slug] = payload
+
+
+def _load_limit(atlas: Atlas, path: Path, payload: Any) -> None:
+    """A29: one file per published limit curve (or published minimum), keyed by slug."""
+    _load_by_slug(atlas, path, payload, atlas.limits, 'limit')
+
+
+def _load_model(atlas: Atlas, path: Path, payload: Any) -> None:
+    """A32: one layer model per detector (and the shaft ride's waypoint file)."""
+    _load_by_slug(atlas, path, payload, atlas.models, 'model')
+
+
+def _load_plot(atlas: Atlas, path: Path, payload: Any) -> None:
+    """A33: one plot definition per file."""
+    _load_by_slug(atlas, path, payload, atlas.plots, 'plot')
+
+
+def _load_measurement(atlas: Atlas, path: Path, payload: Any) -> None:
+    """A33: one paper's points on one plot."""
+    _load_by_slug(atlas, path, payload, atlas.measurements, 'measurement')
 
 
 def _load_coverage(atlas: Atlas, path: Path, payload: Any) -> None:

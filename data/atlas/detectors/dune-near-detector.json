@@ -57,6 +57,51 @@
     "src:dune-fd-tdr-vol-1"
   ],
   "specs": {
+    "active_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "3 m",
+      "locator": "arXiv:2103.13910, chapter 2 (ND-LAr)",
+      "note": "Active volume of the liquid-argon part (ND-LAr) only, as designed.",
+      "quote": "active volume dimensions were found to be 7 m wide (transverse to the beam), × 5 m deep (the direction nearly parallel to the beam) and × 3 m (high)",
+      "sources": [
+        "src:dune-nd-cdr"
+      ],
+      "unit": "m",
+      "value": 3,
+      "verified_at": "2026-12-22"
+    },
+    "active_length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "5 m",
+      "locator": "arXiv:2103.13910, chapter 2 (ND-LAr)",
+      "note": "Active volume of the liquid-argon part (ND-LAr) only, as designed.",
+      "quote": "active volume dimensions were found to be 7 m wide (transverse to the beam), × 5 m deep (the direction nearly parallel to the beam) and × 3 m (high)",
+      "sources": [
+        "src:dune-nd-cdr"
+      ],
+      "unit": "m",
+      "value": 5,
+      "verified_at": "2026-12-22"
+    },
+    "active_width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "7 m",
+      "locator": "arXiv:2103.13910, chapter 2 (ND-LAr)",
+      "note": "Active volume of the liquid-argon part (ND-LAr) only, as designed.",
+      "quote": "active volume dimensions were found to be 7 m wide (transverse to the beam), × 5 m deep (the direction nearly parallel to the beam) and × 3 m (high)",
+      "sources": [
+        "src:dune-nd-cdr"
+      ],
+      "unit": "m",
+      "value": 7,
+      "verified_at": "2026-12-22"
+    },
     "target_medium": {
       "confidence": "verified",
       "locator": "ND CDR, §1.2 Overview of the Near Detector",

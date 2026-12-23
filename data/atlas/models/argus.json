@@ -1,0 +1,66 @@
+{
+  "configuration": {
+    "sources": [
+      "src:argus-lbl-major-detectors-1985"
+    ],
+    "text": "ARGUS at DORIS II as listed in 1985. The model shows one part, the solenoid magnet; the return yoke and outer muon chambers are not shown."
+  },
+  "detector_id": "detector:argus",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the magnet"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.8 m",
+          "locator": "LBL-91 Supplement (1985), entry ARGUS, MAGNET",
+          "note": "Diameter of the solenoid magnet.",
+          "quote": "Diameter = 2.8 m, length = 2.9 m",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "m",
+          "value": 2.8,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.9 m",
+          "locator": "LBL-91 Supplement (1985), entry ARGUS, MAGNET",
+          "note": "Length of the solenoid magnet.",
+          "quote": "Diameter = 2.8 m, length = 2.9 m",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "m",
+          "value": 2.9,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "solenoid",
+      "name": "Solenoid magnet",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "Copper coils that make a magnetic field along the beam, so that charged particles curve."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Return yoke and muon chambers",
+      "reason": "No overall size of the detector is sourced here."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "argus",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

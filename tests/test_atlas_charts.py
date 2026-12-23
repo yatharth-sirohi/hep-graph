@@ -121,6 +121,137 @@ def test_log_axis_ticks_are_decades_with_superscripts(result: dict) -> None:
     assert result["superscript"] == "⁻¹⁰"
 
 
+def _node(*args: str) -> str:
+    if NODE is None:
+        pytest.skip("node is not installed")
+    return subprocess.run([NODE, "--input-type=module", *args], capture_output=True, text=True, check=True, timeout=60).stdout
+
+
+def test_new_fields_change_nothing_when_absent() -> None:
+    """A spec with only the old fields draws what chart.js drew before arrows, bands, curves and bounds.
+
+    The stored text was made with that earlier chart.js (tests/chart_old_specs.mjs says what is drawn).
+    """
+    script = (
+        f"const chart = await import('{VIEWS}/chart.js');\n"
+        f"const {{ drawOldSpecs }} = await import('{ROOT}/tests/chart_old_specs.mjs');\n"
+        "process.stdout.write(drawOldSpecs(chart));"
+    )
+    drawn = _node("-e", script)
+    stored = (ROOT / "tests" / "fixtures" / "charts" / "old-specs.txt").read_text(encoding="utf-8")
+    assert drawn == stored
+
+
+@pytest.fixture(scope="module")
+def marks() -> dict:
+    """What chart.js draws for each new field (tests/chart_new_marks.mjs), on a stub DOM 1000 px wide."""
+    if NODE is None:
+        pytest.skip("node is not installed")
+    run = subprocess.run([NODE, str(ROOT / "tests" / "chart_new_marks.mjs"), str(VIEWS)],
+                         capture_output=True, text=True, check=True, timeout=60)
+    return json.loads(run.stdout)
+
+
+PAST = "The bar continues past the edge."
+
+
+def test_limit_arrows_point_the_right_way_and_replace_the_error_bar(marks: dict) -> None:
+    assert marks["arrows"]["up"] == ["M0 0V-22M-4 -17L0 -22L4 -17"]
+    assert marks["arrows"]["down"] == ["M0 0V22M-4 17L0 22L4 17"]
+    # "up" carries a yErr too and gets no bar for it: the bars are long, both (y, x, inner) and iv.
+    assert [kind for kind, _ in marks["bars"]] == ["ch-errbar", "ch-errbar", "ch-errbar ch-errbar-x", "ch-errbar ch-errbar-inner", "ch-errbar"]
+
+
+def test_a_bar_past_the_axis_ends_in_a_chevron_and_says_so(marks: dict) -> None:
+    long_bar = marks["bars"][0][1]
+    top = 14  # the plot's top margin
+    assert f"V{top}" in long_bar, "clipped at the top of the plot"
+    assert long_bar.count("h8") == 1 and "L" in long_bar, "a cap below, an open chevron above"
+    assert "Z" not in long_bar
+    assert marks["longTip"] == ["long", PAST]
+    assert marks["bothTip"] == ["both"]
+    # A band past the axis: cut off and marked too.
+    assert marks["bands"]["avg"]["gone"] and not marks["bands"]["pred"]["gone"]
+    assert float(marks["bands"]["avg"]["area"]["y"]) == top
+
+
+def test_inner_ticks_x_bar_and_a_bar_with_no_mark(marks: dict) -> None:
+    kinds = {kind: d for kind, d in marks["bars"][1:4]}
+    assert kinds["ch-errbar ch-errbar-x"].count("v8") == 2 and "H" in kinds["ch-errbar ch-errbar-x"]
+    assert kinds["ch-errbar ch-errbar-inner"].count("h8") == 2 and "V" not in kinds["ch-errbar ch-errbar-inner"]
+    assert marks["marksOf"]["iv"] == []
+    shapes = [marks["marksOf"][name][0] for name in ("tri", "pen", "star")]
+    assert len(set(shapes)) == 3 and [s.count("L") for s in shapes] == [2, 4, 9]
+
+
+def test_bands_are_hatched_unless_they_are_averages(marks: dict) -> None:
+    pred, avg = marks["bands"]["pred"], marks["bands"]["avg"]
+    assert (pred["hatch"], pred["line"]) == (1, 0)  # no centre line is invented
+    assert (avg["hatch"], avg["line"]) == (0, 1)
+    assert "is-plain" in avg["area"]["class"] and "is-plain" not in pred["area"]["class"]
+    assert float(avg["area"]["x"]) > float(pred["area"]["x"])  # x: [2015, null] starts later and runs to the edge
+
+
+def test_curves_are_shaded_on_the_excluded_side(marks: dict) -> None:
+    fills = marks["fills"]
+    assert [len(fills[k]) for k in ("above", "below", "right", "inside", "null")] == [2, 2, 2, 2, 0]  # one a segment
+    assert fills["above"][0].count(" 14") == 2 and fills["above"][0].endswith("Z")  # along the top edge
+    assert fills["below"][0].count(" 14L") == 0 and fills["below"][0] != fills["above"][0]
+    left, right = fills["right"][0].split("L")[-2:]
+    assert left.split()[0] == right.split()[0] == str(1000 - 26)  # along the right edge of a wide chart
+    assert fills["inside"][0].count("L") == 1
+    assert marks["dash"] == "1 2"
+
+
+def test_bounds_are_a_diamond_or_a_line_with_ticks(marks: dict) -> None:
+    assert marks["bounds"]["diamond"] == 1
+    flat, tall = marks["bounds"]["flat"], marks["bounds"]["tall"]
+    assert "H" in flat and "v-6" in flat and "v6" not in flat  # ticks upward: excluded above
+    assert "V" in tall and "h6" in tall and "h-6" not in tall  # ticks to the right
+    assert "labels" in marks and "diamond" in marks["labels"]
+
+
+def test_marks_without_a_link_are_buttons_and_space_opens_them(marks: dict) -> None:
+    assert marks["roles"]["pred"] == marks["roles"]["c-above"] == marks["roles"]["flat"] == "button"
+    assert marks["roles"]["up"] == "link"  # a point says what it is (point.role)
+    assert marks["opened"] == ["up", "up", "star"]  # Space and Enter; with one Tab stop Space opens a link too
+
+
+def test_one_tab_stop_and_the_arrows_visit_every_mark_once(marks: dict) -> None:
+    walk = marks["walk"]
+    assert marks["atStart"] == [walk[0]]  # one Tab stop as drawn: the leftmost mark
+    assert sorted(walk) == marks["ids"] and len(walk) == len(set(walk)) == 18
+    assert marks["home"] == {"id": walk[0], "prevented": True}
+    assert marks["end"] == walk[-1] and marks["left"] == walk[-2]
+    assert marks["tabbable"] == ["long"]
+    # Up and Down go to the nearest mark of the previous or next series (a, b, p, q, c, d in order of appearance).
+    assert marks["down"] in {"down", "both", "tri", "pen", "star"}
+    assert marks["upAgain"] in {"up", "long", "iv"}
+    assert marks["topmost"] == marks["upAgain"]  # nothing above the first series
+
+
+def test_chosen_faded_and_unlabelled(marks: dict) -> None:
+    assert marks["selected"] == [["avg", "true"]]
+    assert marks["faded"] == ["pred", "up"]
+    assert marks["bareLabels"] == ["Average", "Prediction"]  # bands keep their label
+    assert marks["bareStops"] == 18
+
+
+def test_unnamed_marks_clipped_intervals_and_labels_off_bars(marks: dict) -> None:
+    assert marks["names"] == ["Wide, interval", "nameless", "box"]  # never "undefined"
+    assert 14 < marks["wideAt"] < 500, "an interval running past the axis is anchored inside the plot"
+    # A 13 to 15 px label's baseline is about 4 px under its middle: at that height the bar strikes it through.
+    assert abs(marks["fitLabelDrop"]) > 9, "the label does not sit on the horizontal bar"
+
+
+def test_the_legend_draws_the_new_marks(marks: dict) -> None:
+    arrow, hatched, plain, shaded, line = marks["legend"]
+    assert any(c.startswith("path.ch-arrow") for c in arrow)
+    assert any(c.startswith("path.ch-hatch") for c in hatched) and not any("hatch" in c for c in plain)
+    assert any("ch-curve-fill" in c for c in shaded)
+    assert line == ["line.ch-track ch-tone-plain~"]
+
+
 def test_the_views_are_registered_and_loaded_only_when_asked() -> None:
     registry = (VIEWS / "registry.js").read_text(encoding="utf-8")
     assert "load: () => import('./underground.js')" in registry

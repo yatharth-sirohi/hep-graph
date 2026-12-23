@@ -1,0 +1,420 @@
+{
+  "configuration": {
+    "locator": "arXiv:1910.09124, section 2",
+    "quote": "The central TPC contains 7 tonnes of active LXe which constitutes the WIMP target.",
+    "sources": [
+      "src:lz-detector-paper-nima"
+    ],
+    "text": "LZ from its 2019 detector paper, with vessel and tank sizes from the 2017 design report. Parts are centred: their vertical offsets are not published."
+  },
+  "detector_id": "detector:lz",
+  "envelope": {
+    "axis": "y",
+    "dims": {
+      "d_out": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "7.62 m",
+        "locator": "arXiv:1703.09144, table 1.2.1",
+        "note": "From the 2017 design report. The Atlas detector record keeps 8 m by 6 m, from the laboratory page.",
+        "quote": "Diameter of water tank 7.62 m",
+        "sources": [
+          "src:lz-tdr-arxiv"
+        ],
+        "unit": "m",
+        "value": 7.62,
+        "verified_at": "2026-12-22"
+      },
+      "length": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "5.92 m",
+        "locator": "arXiv:1703.09144, table 1.2.1",
+        "note": "From the 2017 design report. The Atlas detector record keeps 8 m by 6 m, from the laboratory page.",
+        "quote": "Height of water tank 5.92 m",
+        "sources": [
+          "src:lz-tdr-arxiv"
+        ],
+        "unit": "m",
+        "value": 5.92,
+        "verified_at": "2026-12-22"
+      }
+    },
+    "shape": "tube"
+  },
+  "field": [],
+  "frame": {
+    "origin": "The middle of the time projection chamber"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "tpc_diameter"
+        },
+        "length": {
+          "from_spec": "tpc_height"
+        }
+      },
+      "id": "tpc",
+      "material": {
+        "locator": "section 2",
+        "quote": "The central TPC contains 7 tonnes of active LXe",
+        "sources": [
+          "src:lz-detector-paper-nima"
+        ],
+        "value": "liquid xenon"
+      },
+      "name": "Liquid xenon target (TPC)",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "Seven tonnes of liquid xenon. A dark matter particle hitting a nucleus here would make a flash of light and free electrons."
+    },
+    {
+      "axis": "y",
+      "dims": {
+        "d_in": {
+          "from_spec": "tpc_diameter"
+        },
+        "length": {
+          "from_spec": "tpc_height"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "15 mm",
+          "locator": "arXiv:1703.09144, table of TPC parameters (transverse dimensions, cold)",
+          "note": "Design value, from the 2017 design report. Drawn over the drift region.",
+          "quote": "Field cage thickness 15 mm",
+          "sources": [
+            "src:lz-tdr-arxiv"
+          ],
+          "unit": "mm",
+          "value": 15,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "field-cage",
+      "material": {
+        "locator": "arXiv:1910.09124, section 2.3",
+        "quote": "The field cage is constructed of 58 layers of PTFE, which provides insulation and high reflectivity, with a set of embedded titanium electrode rings.",
+        "sources": [
+          "src:lz-detector-paper-nima"
+        ],
+        "value": "PTFE with titanium rings"
+      },
+      "name": "Field cage",
+      "role": "support",
+      "shape": "tube",
+      "what": "A plastic wall with metal rings round the target. It reflects the light and shapes the electric field that moves the electrons."
+    },
+    {
+      "dims": {
+        "count": {
+          "from_spec": "pmt_count"
+        },
+        "on": "tpc",
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3 inch",
+          "locator": "arXiv:1910.09124, section 2.1",
+          "note": "",
+          "quote": "The TPC PMTs are 3–inch diameter Hamamatsu",
+          "sources": [
+            "src:lz-detector-paper-nima"
+          ],
+          "unit": "inch",
+          "value": 3,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "face": "ends",
+      "id": "tpc-sensors",
+      "name": "TPC light sensors",
+      "role": "photodetectors",
+      "shape": "surface_units",
+      "what": "Sensors in two flat arrays, 253 above the liquid and 241 below, catch the flashes of light."
+    },
+    {
+      "axis": "y",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.58 to 1.66 m",
+          "locator": "arXiv:1703.09144, table 1.2.1",
+          "note": "Inside diameter. The vessel is tapered from 1.58 m to 1.66 m; the smaller is drawn.",
+          "quote": "Inner cryostat—inside diameter (tapered), height, wall thickness 1.58 −1.66 m, 2.59 m, 8 −11 mm",
+          "sources": [
+            "src:lz-tdr-arxiv"
+          ],
+          "unit": "m",
+          "value": 1.58,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.59 m",
+          "locator": "arXiv:1703.09144, table 1.2.1",
+          "note": "Height; the table does not say whether it is inside or outside.",
+          "quote": "Inner cryostat—inside diameter (tapered), height, wall thickness 1.58 −1.66 m, 2.59 m, 8 −11 mm",
+          "sources": [
+            "src:lz-tdr-arxiv"
+          ],
+          "unit": "m",
+          "value": 2.59,
+          "verified_at": "2026-12-22"
+        },
+        "wall": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "8 to 11 mm",
+          "locator": "arXiv:1703.09144, table 1.2.1",
+          "note": "The thinnest value is drawn.",
+          "quote": "Inner cryostat—inside diameter (tapered), height, wall thickness 1.58 −1.66 m, 2.59 m, 8 −11 mm",
+          "sources": [
+            "src:lz-tdr-arxiv"
+          ],
+          "unit": "mm",
+          "value": 8,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "cylinder",
+      "id": "inner-cryostat",
+      "material": {
+        "locator": "section 1",
+        "quote": "Both the ICV and OCV are fabricated from low radioactivity titanium",
+        "sources": [
+          "src:lz-detector-paper-nima"
+        ],
+        "value": "titanium"
+      },
+      "name": "Inner cryostat vessel",
+      "role": "cryostat",
+      "shape": "vessel",
+      "what": "A titanium can holds the liquid xenon. The liquid between it and the target is a second, outer layer of detector."
+    },
+    {
+      "axis": "y",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.83 m",
+          "locator": "arXiv:1703.09144, table 1.2.1",
+          "note": "Inside diameter.",
+          "quote": "Outer cryostat—inside diameter, height, wall thickness 1.83 m, 3.04 m, 7 −14 mm",
+          "sources": [
+            "src:lz-tdr-arxiv"
+          ],
+          "unit": "m",
+          "value": 1.83,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.04 m",
+          "locator": "arXiv:1703.09144, table 1.2.1",
+          "note": "Height; the table does not say whether it is inside or outside.",
+          "quote": "Outer cryostat—inside diameter, height, wall thickness 1.83 m, 3.04 m, 7 −14 mm",
+          "sources": [
+            "src:lz-tdr-arxiv"
+          ],
+          "unit": "m",
+          "value": 3.04,
+          "verified_at": "2026-12-22"
+        },
+        "wall": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "7 to 14 mm",
+          "locator": "arXiv:1703.09144, table 1.2.1",
+          "note": "The thinnest value is drawn.",
+          "quote": "Outer cryostat—inside diameter, height, wall thickness 1.83 m, 3.04 m, 7 −14 mm",
+          "sources": [
+            "src:lz-tdr-arxiv"
+          ],
+          "unit": "mm",
+          "value": 7,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "cylinder",
+      "id": "outer-cryostat",
+      "material": {
+        "locator": "section 1",
+        "quote": "Both the ICV and OCV are fabricated from low radioactivity titanium",
+        "sources": [
+          "src:lz-detector-paper-nima"
+        ],
+        "value": "titanium"
+      },
+      "name": "Outer cryostat vessel",
+      "role": "cryostat",
+      "shape": "vessel",
+      "what": "A second titanium can. The empty space between the two insulates the cold xenon."
+    },
+    {
+      "axis": "y",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "375 cm",
+          "locator": "arXiv:1703.09144, section 4.4.1",
+          "note": "Height. Design value.",
+          "quote": "Each of the four side vessels is 375 cm high, extends in radius from 97.5 to 163.5 cm, and covers one-quarter of the full azimuth.",
+          "sources": [
+            "src:lz-tdr-arxiv"
+          ],
+          "unit": "cm",
+          "value": 375,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "97.5 cm",
+          "locator": "arXiv:1703.09144, section 4.4.1",
+          "note": "Design value.",
+          "quote": "Each of the four side vessels is 375 cm high, extends in radius from 97.5 to 163.5 cm, and covers one-quarter of the full azimuth.",
+          "sources": [
+            "src:lz-tdr-arxiv"
+          ],
+          "unit": "cm",
+          "value": 97.5,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "163.5 cm",
+          "locator": "arXiv:1703.09144, section 4.4.1",
+          "note": "Design value.",
+          "quote": "Each of the four side vessels is 375 cm high, extends in radius from 97.5 to 163.5 cm, and covers one-quarter of the full azimuth.",
+          "sources": [
+            "src:lz-tdr-arxiv"
+          ],
+          "unit": "cm",
+          "value": 163.5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "outer-detector",
+      "material": {
+        "locator": "arXiv:1703.09144, section 4.4.1",
+        "quote": "The 17.2 t of scintillator liquid are contained in nine permanent acrylic vessels",
+        "sources": [
+          "src:lz-tdr-arxiv"
+        ],
+        "value": "gadolinium-loaded liquid scintillator in acrylic"
+      },
+      "name": "Outer detector side tanks",
+      "role": "veto",
+      "shape": "tube",
+      "what": "Four acrylic tanks of gadolinium-loaded liquid ring the cryostat. They catch neutrons, so that these are not mistaken for dark matter."
+    },
+    {
+      "axis": "y",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "7.62 m",
+          "locator": "arXiv:1703.09144, table 1.2.1",
+          "note": "From the 2017 design report. The Atlas detector record keeps 8 m by 6 m, from the laboratory page.",
+          "quote": "Diameter of water tank 7.62 m",
+          "sources": [
+            "src:lz-tdr-arxiv"
+          ],
+          "unit": "m",
+          "value": 7.62,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5.92 m",
+          "locator": "arXiv:1703.09144, table 1.2.1",
+          "note": "From the 2017 design report. The Atlas detector record keeps 8 m by 6 m, from the laboratory page.",
+          "quote": "Height of water tank 5.92 m",
+          "sources": [
+            "src:lz-tdr-arxiv"
+          ],
+          "unit": "m",
+          "value": 5.92,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "cylinder",
+      "id": "water-tank",
+      "material": {
+        "locator": "section 1",
+        "quote": "The cryostat stands inside the Davis Campus water tank, which provides shielding from laboratory gammas and neutrons.",
+        "sources": [
+          "src:lz-detector-paper-nima"
+        ],
+        "value": "purified water"
+      },
+      "name": "Water shield tank",
+      "role": "shielding",
+      "shape": "vessel",
+      "what": "Purified water blocks gamma rays and neutrons coming from the rock and the laboratory."
+    }
+  ],
+  "level": "layered",
+  "not_drawn": [
+    {
+      "name": "Xenon skin veto and its sensors (131)",
+      "reason": "The liquid between the target and the inner vessel has no single size; it shows as the gap."
+    },
+    {
+      "name": "Electrode grids",
+      "reason": "They are fine wires stretched across the target."
+    },
+    {
+      "name": "Outer detector top and bottom tanks",
+      "reason": "The design report gives the thickness of their liquid, which varies, but not their width or position."
+    },
+    {
+      "name": "Outer detector light sensors (120)",
+      "reason": "They stand on ladders in the water, at a radius of 282 cm; the model has no part there to carry them."
+    },
+    {
+      "name": "High-voltage feedthrough, pipes and calibration tubes",
+      "reason": "Their sizes and routes are shown only in drawings."
+    },
+    {
+      "name": "Electronics and data acquisition",
+      "reason": "No sizes and positions are published."
+    },
+    {
+      "name": "Cooling and xenon purification systems",
+      "reason": "They stand outside the water tank; no positions are published."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "lz",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

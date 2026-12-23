@@ -1,0 +1,54 @@
+{
+  "configuration": {
+    "sources": [
+      "src:xenon100-instrument-paper-2012"
+    ],
+    "text": "The XENON100 time projection chamber as described in the 2011 instrument paper."
+  },
+  "detector_id": "detector:xenon100",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the active volume"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "length": {
+          "from_spec": "tpc_height"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "15.3 cm",
+          "locator": "arXiv:1107.2155, section on the time projection chamber",
+          "note": "Radius of the time projection chamber.",
+          "quote": "The almost cylindrical XENON100 TPC of 30.5 cm height and of 15.3 cm radius contains the 62 kg LXe target",
+          "sources": [
+            "src:xenon100-instrument-paper-2012"
+          ],
+          "unit": "cm",
+          "value": 15.3,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "active-volume",
+      "name": "Liquid-xenon active volume",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "The liquid xenon watched for flashes and freed electrons when a particle hits a xenon atom."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Veto layer, cryostat and shield",
+      "reason": "This outline shows the active volume only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "xenon100",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

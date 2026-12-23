@@ -59,8 +59,83 @@
     "src:dune-fd-tdr-vol-1"
   ],
   "specs": {
+    "cryostat_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "14.0 m",
+      "locator": "arXiv:2312.03130, chapter 1 (executive summary), in the same order: long, wide, high",
+      "note": "Inside of the cryostat (design).",
+      "quote": "The cryostats, 65.8 m long by 17.8 m wide by 18.9 m high, have interior dimensions 62.0 m by 15.1 m by 14.0 m.",
+      "sources": [
+        "src:dune-fd-vd-tdr-2023"
+      ],
+      "unit": "m",
+      "value": 14.0,
+      "verified_at": "2026-12-22"
+    },
+    "cryostat_length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "62.0 m",
+      "locator": "arXiv:2312.03130, chapter 1 (executive summary), in the same order: long, wide, high",
+      "note": "Inside of the cryostat (design).",
+      "quote": "The cryostats, 65.8 m long by 17.8 m wide by 18.9 m high, have interior dimensions 62.0 m by 15.1 m by 14.0 m.",
+      "sources": [
+        "src:dune-fd-vd-tdr-2023"
+      ],
+      "unit": "m",
+      "value": 62.0,
+      "verified_at": "2026-12-22"
+    },
+    "cryostat_width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "15.1 m",
+      "locator": "arXiv:2312.03130, chapter 1 (executive summary), in the same order: long, wide, high",
+      "note": "Inside of the cryostat (design).",
+      "quote": "The cryostats, 65.8 m long by 17.8 m wide by 18.9 m high, have interior dimensions 62.0 m by 15.1 m by 14.0 m.",
+      "sources": [
+        "src:dune-fd-vd-tdr-2023"
+      ],
+      "unit": "m",
+      "value": 15.1,
+      "verified_at": "2026-12-22"
+    },
     "drift_length": null,
     "fiducial_mass": null,
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "18.9 m",
+      "locator": "arXiv:2312.03130, chapter 1 (executive summary), in the order long, wide, high",
+      "note": "Outer size of the cryostat of one module (design). The cryostat_* values are its inside size. The 2020 horizontal-drift report prints 18.9 m wide and 17.8 m high for its cryostat.",
+      "quote": "The cryostats, 65.8 m long by 17.8 m wide by 18.9 m high, have interior dimensions 62.0 m by 15.1 m by 14.0 m.",
+      "sources": [
+        "src:dune-fd-vd-tdr-2023"
+      ],
+      "unit": "m",
+      "value": 18.9,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "65.8 m",
+      "locator": "arXiv:2312.03130, chapter 1 (executive summary), in the order long, wide, high",
+      "note": "Outer size of the cryostat of one module (design). The cryostat_* values are its inside size.",
+      "quote": "The cryostats, 65.8 m long by 17.8 m wide by 18.9 m high, have interior dimensions 62.0 m by 15.1 m by 14.0 m.",
+      "sources": [
+        "src:dune-fd-vd-tdr-2023"
+      ],
+      "unit": "m",
+      "value": 65.8,
+      "verified_at": "2026-12-22"
+    },
     "phase": {
       "confidence": "uncertain",
       "locator": "abstract",
@@ -94,7 +169,22 @@
       "value": "liquid argon",
       "verified_at": "2026-09-16"
     },
-    "total_mass": null
+    "total_mass": null,
+    "width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "17.8 m",
+      "locator": "arXiv:2312.03130, chapter 1 (executive summary), in the order long, wide, high",
+      "note": "Outer size of the cryostat of one module (design). The cryostat_* values are its inside size. The 2020 horizontal-drift report prints 18.9 m wide and 17.8 m high for its cryostat.",
+      "quote": "The cryostats, 65.8 m long by 17.8 m wide by 18.9 m high, have interior dimensions 62.0 m by 15.1 m by 14.0 m.",
+      "sources": [
+        "src:dune-fd-vd-tdr-2023"
+      ],
+      "unit": "m",
+      "value": 17.8,
+      "verified_at": "2026-12-22"
+    }
   },
   "status": "construction",
   "subsystems": [],
