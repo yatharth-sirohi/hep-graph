@@ -8,7 +8,7 @@ const playwright = require("playwright");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { openMenu, clickMenu, clickMode, openStart, openSection, openMapSections } = require("./browser_support/atlas_shell.cjs");
+const { openMenu, clickMenu, clickMode, openStart, openSection, openSections, openMapSections } = require("./browser_support/atlas_shell.cjs");
 
 const BROWSER_NAME = (process.env.HEP_BROWSER || "chromium").toLowerCase();
 const ENGINES = { chromium: playwright.chromium, firefox: playwright.firefox, webkit: playwright.webkit };
@@ -625,6 +625,7 @@ async function openResultsControls(page) {
   await record("Collaboration mode shows institution dots on the globe", async () => {
     await page.locator(".collab-line .collab-link").first().click();
     await page.locator("#detail-panel h2", { hasText: "DUNE Collaboration" }).waitFor();
+    await openSection(page, "Membership");
     const panelText = await page.locator("#detail-panel").innerText();
     // Ontology amendment A19/A5 wording, sourced from the membership bundle's
     // own `counts.confirmed`/`counts.undated` — not the literal "0 confirmed
@@ -1061,6 +1062,7 @@ async function openResultsControls(page) {
     await page.goto(`${base}/atlas${dataTree}#/experiment/dune`);
     await page.locator("#detail-panel h2").waitFor();
     await page.waitForFunction(() => document.querySelectorAll("#detail-panel .kv-list dd").length > 0);
+    await openSections(page);
     const overflowing = await page.evaluate(() => {
       const panelRight = document.getElementById("detail-panel").getBoundingClientRect().right;
       return [...document.querySelectorAll("#detail-panel .kv-list dd")]
@@ -3165,6 +3167,9 @@ async function openResultsControls(page) {
           const heading = document.querySelector("#detail-panel h2");
           return !!heading && !!document.querySelector("#detail-panel .result-lede") && window.location.pathname === `/atlas/result/${want}`;
         }, slug);
+        await page.locator('#detail-panel:not([aria-busy="true"])').waitFor();
+        await page.evaluate(() => document.querySelectorAll('#detail-panel details[data-title="Experiment"], #detail-panel details[data-title="Tested by"]')
+          .forEach((section) => { section.open = true; }));
         const seen = await page.evaluate(() => ({
           text: document.getElementById("detail-panel").innerText,
           lede: document.querySelector("#detail-panel .result-lede").textContent,
@@ -3198,14 +3203,17 @@ async function openResultsControls(page) {
         await page.goto(`${base}/atlas#/${route}`);
         await page.locator("#detail-panel h2").waitFor();
         await page.waitForFunction(() => /Placements|Detectors placed here/.test(document.getElementById("detail-panel").innerText));
+        await openSections(page);
         const text = await page.locator("#detail-panel").innerText();
         assert.doesNotMatch(text, /\[object Object\]/, `${route} prints an unformatted date object`);
       }
       await page.goto(`${base}/atlas#/detector/nd280`);
-      await page.locator("#detail-panel h2").waitFor();
+      await page.locator("#detail-panel h2", { hasText: "ND280" }).waitFor();
+      await openSection(page, "Placements");
       assert.match(await page.locator("#detail-panel").innerText(), /— Near \(c\. 2009–present\)/, "an approximate start reads as c. 2009");
       await page.goto(`${base}/atlas#/detector/ship`);
-      await page.locator("#detail-panel h2").waitFor();
+      await page.locator("#detail-panel h2", { hasText: "SHiP" }).waitFor();
+      await openSection(page, "Placements");
       assert.match(await page.locator("#detail-panel").innerText(), /— Main \(planned from 2033\)/, "a planned start is not 'present'");
     });
 
