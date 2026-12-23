@@ -1,0 +1,55 @@
+{
+  "date": "2009-08-05",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0908.0766, submission history",
+  "date_quote": "Submitted on 5 Aug 2009 (v1)",
+  "experiment_id": "experiment:d0",
+  "experiment_name": null,
+  "label": "D0 Run II, 1 fb⁻¹ (2009)",
+  "paper": {
+    "arxiv": "0908.0766",
+    "doi": "10.1103/PhysRevLett.103.141801",
+    "journal": "Fermilab-Pub-09/388-E",
+    "title": "Measurement of the W boson mass"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "as_written": "80.401",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1000
+        },
+        "rule": "scale"
+      },
+      "key": "mw",
+      "kind": "value",
+      "locator": "arXiv:0908.0766, abstract",
+      "panel": "main",
+      "quote": "we measure M_W = 80.401 +- 0.043 GeV",
+      "series": "tevatron",
+      "uncertainties": [
+        {
+          "as_written": "0.043",
+          "minus": 43.0,
+          "plus": 43.0,
+          "type": "total"
+        }
+      ],
+      "unit": "MeV",
+      "value": 80401.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "D0 2009",
+  "slug": "d0-2009-w-mass",
+  "sources": [
+    "src:plots-d0-2009"
+  ],
+  "superseded_by": "d0-2012-w-mass",
+  "type": "measurement"
+}

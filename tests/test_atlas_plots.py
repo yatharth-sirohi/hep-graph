@@ -407,6 +407,48 @@ def test_two_limits_at_one_mass_are_the_same_search_only_when_the_masses_meet(re
     assert rules(records) == {"measurement-same-experiment"}
 
 
+def _higgs(records, slug, date, channel=None, **changes):
+    point = {"panel": "main", "series": "atlas", "kind": "value", "value": 125.0, "as_written": "125.0",
+             "uncertainties": [], "quote": "a mass of 125.0 GeV"}
+    if channel:
+        point["channel"] = channel
+    record = add(records, slug, "higgs-mass", [point])
+    record.update(experiment_id="experiment:alice", experiment_name=None, date=date, **changes)  # no real Higgs file
+    return record
+
+
+def test_one_decay_channel_does_not_replace_another(records):
+    _higgs(records, "test-combined", "2023-08-09")
+    single = _higgs(records, "test-photons", "2023-08-14", channel="diphoton")
+    other = _higgs(records, "test-leptons", "2024-09-20", channel="four-lepton")
+    assert findings(records) == []
+    other["points"][0]["channel"] = "diphoton"                       # two current results of one channel
+    assert rules(records) == {"measurement-same-experiment"}
+    del other["points"][0]["channel"], single["points"][0]["channel"]  # two current combinations
+    assert rules(records) == {"measurement-same-experiment"}
+
+
+def test_a_channel_result_may_be_replaced_by_an_earlier_combination(records):
+    combined = _higgs(records, "test-combined", "2023-08-09")
+    single = _higgs(records, "test-photons", "2023-08-14", channel="diphoton", superseded_by="test-combined")
+    assert findings(records) == []
+    del single["points"][0]["channel"]                               # not a single channel: by date again
+    assert rules(records) == {"measurement-superseded"}
+    single["points"][0]["channel"] = "diphoton"
+    combined["points"][0]["channel"] = "four-lepton"                 # the target is not a combination
+    assert rules(records) == {"measurement-superseded"}
+
+
+def test_a_paper_not_drawn_may_sit_under_a_series_of_bands(records):
+    record = add(records, "test-early", "w-mass", [
+        {"panel": "main", "series": "earlier", "kind": "value", "quote": "a mass of about 80 GeV",
+         "draw": False, "why_not": "Too uncertain for the axis."}])
+    assert findings(records) == []
+    record["points"][0].update(draw=True, value=80.0, as_written="80", uncertainties=[],
+                               quote="a mass of 80 GeV")
+    assert "measurement-kind" in rules(records)                      # a drawn mark still needs a shape
+
+
 def test_bars():
     def bar(*parts, **extra):
         rows = [{"type": kind, "minus": minus, "plus": plus} for kind, minus, plus in parts]

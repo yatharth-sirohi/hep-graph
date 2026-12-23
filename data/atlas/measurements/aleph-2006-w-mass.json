@@ -1,0 +1,74 @@
+{
+  "date": "2006-05-04",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0605011, submission history",
+  "date_quote": "Submitted on 4 May 2006",
+  "experiment_id": "experiment:aleph",
+  "experiment_name": null,
+  "label": "ALEPH, full LEP2 data (2006)",
+  "paper": {
+    "arxiv": "hep-ex/0605011",
+    "doi": "10.1140/epjc/s2006-02576-8",
+    "journal": "CERN-PH-EP/2006-004",
+    "title": "Measurement of the W boson mass and width in e+e- collisions at LEP"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "as_written": "80.440",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1000
+        },
+        "rule": "scale"
+      },
+      "key": "mw",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0605011, abstract",
+      "note": "The theory part is final-state interactions; the other part is the LEP beam energy.",
+      "panel": "main",
+      "quote": "The combined result from all channels is Mw = 80.440+-0.043(stat.)+-0.024(syst.)+-0.009(FSI)+-0.009(LEP) GeV/c**2",
+      "series": "lep",
+      "uncertainties": [
+        {
+          "as_written": "0.043",
+          "minus": 43.0,
+          "plus": 43.0,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.024",
+          "minus": 24.0,
+          "plus": 24.0,
+          "type": "syst"
+        },
+        {
+          "as_written": "0.009",
+          "minus": 9.0,
+          "plus": 9.0,
+          "type": "theory"
+        },
+        {
+          "as_written": "0.009",
+          "minus": 9.0,
+          "plus": 9.0,
+          "type": "other"
+        }
+      ],
+      "unit": "MeV",
+      "value": 80440.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ALEPH 2006",
+  "slug": "aleph-2006-w-mass",
+  "sources": [
+    "src:plots-aleph-2006"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

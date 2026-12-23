@@ -1,0 +1,56 @@
+{
+  "date": "2014-06-15",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1406.3827, submission history",
+  "date_quote": "Submitted on 15 Jun 2014",
+  "experiment_id": "experiment:atlas",
+  "experiment_name": null,
+  "label": "ATLAS, Run 1 mass measurement (2014)",
+  "paper": {
+    "arxiv": "1406.3827",
+    "doi": "10.1103/PhysRevD.90.052004",
+    "journal": "CERN-PH-EP-2014-122",
+    "title": "Measurement of the Higgs boson mass from the $H\\rightarrow \\gamma\\gamma$ and $H \\rightarrow ZZ^{*} \\rightarrow 4\\ell$ channels with the ATLAS detector using 25 fb$^{-1}$ of $pp$ collision data"
+  },
+  "plot": "higgs-mass",
+  "points": [
+    {
+      "as_written": "125.36",
+      "confidence": "verified",
+      "definition": "γγ and four-lepton decays combined, 7 and 8 TeV",
+      "key": "mh",
+      "kind": "value",
+      "locator": "arXiv:1406.3827, abstract",
+      "panel": "main",
+      "quote": "The measured value of the Higgs boson mass is $m_H$ = 125.36 $\\pm$ 0.37 (stat) $\\pm$ 0.18 (syst) GeV",
+      "series": "atlas",
+      "uncertainties": [
+        {
+          "as_written": "0.37",
+          "minus": 0.37,
+          "plus": 0.37,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.18",
+          "minus": 0.18,
+          "plus": 0.18,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 125.36,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ATLAS 2014",
+  "slug": "atlas-2014-higgs-mass",
+  "sources": [
+    "src:plots-atlas-2014"
+  ],
+  "superseded_by": "atlas-2018-higgs-mass",
+  "type": "measurement"
+}

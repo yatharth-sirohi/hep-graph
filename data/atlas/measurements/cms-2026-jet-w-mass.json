@@ -1,0 +1,55 @@
+{
+  "date": "2026-03-20",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2603.19963, submission history",
+  "date_quote": "Submitted on 20 Mar 2026 (v1)",
+  "experiment_id": "experiment:cms",
+  "experiment_name": null,
+  "label": "CMS, W decays to jets (2026)",
+  "paper": {
+    "arxiv": "2603.19963",
+    "doi": "10.1007/JHEP07(2026)054",
+    "journal": "CMS-SMP-24-012, CERN-EP-2026-034",
+    "title": "Measurement of the jet mass in hadronic decays of boosted W bosons at 13 TeV and extraction of the W boson mass"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "as_written": "80.83",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1000
+        },
+        "rule": "scale"
+      },
+      "definition": "From the mass of single jets, 13 TeV",
+      "draw": false,
+      "key": "mw",
+      "kind": "value",
+      "locator": "arXiv:2603.19963, abstract",
+      "panel": "main",
+      "quote": "the W boson mass is obtained, with a value of 80.83 $\\pm$ 0.55 GeV",
+      "series": "cms",
+      "uncertainties": [
+        {
+          "as_written": "0.55",
+          "type": "total"
+        }
+      ],
+      "unit": "MeV",
+      "verified_at": "2026-12-22",
+      "why_not": "Its uncertainty is larger than the whole axis."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CMS jets 2026",
+  "slug": "cms-2026-jet-w-mass",
+  "sources": [
+    "src:plots-cms-2026-2"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

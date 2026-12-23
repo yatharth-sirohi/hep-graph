@@ -702,9 +702,15 @@ later file of the same experiment on the same plot, or `null`) and `points`.
 *Point.* `key`, `panel`, `series`, `kind`, `unit` (the panel's, one of
 `schema.PLOT_UNITS`), `quote`, `locator`, `confidence`, `verified_at`;
 optionally `sources`, `note`, `definition` (which quantity exactly, at most 120
-characters), `priority` (0 to 3, labels) and `conversion`. `draw: false` with
+characters), `priority` (0 to 3, labels), `conversion` and `channel` (set only
+on a result of one decay channel, such as `diphoton`: two current results of one
+experiment in one series are warned about only when they name the same channel
+or both name none, and a result whose points all name a channel may be
+`superseded_by` a combination that names none even when the combination was made
+public first). `draw: false` with
 `why_not` keeps a paper in the table of what is not drawn: such a point may leave
-out the values, never the quote and the source. Limits are never given
+out the values, never the quote and the source, and may sit in a series that
+otherwise holds only bands (`style: null`). Limits are never given
 invented error bars.
 
 | `kind` | panel | fields |

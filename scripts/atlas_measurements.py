@@ -81,7 +81,7 @@ SPEC_KEYS = {"slug", "plot", "label", "short_label", "experiment_id", "experimen
 POINT_KEYS = {"key", "panel", "series", "kind", "unit", "value", "as_written", "uncertainties", "value_as_written",
               "lo", "hi", "level", "side", "excluded", "allowed", "segments", "thinned", "table", "x", "y",
               "as_written_x", "as_written_y", "power_law", "slope", "intercept_log10", "x_range", "span", "quote",
-              "locator", "confidence", "note", "definition", "priority", "conversion", "draw", "why_not", "sources"}
+              "locator", "confidence", "note", "definition", "priority", "conversion", "draw", "why_not", "sources", "channel"}
 UNCERTAINTY_KEYS = {"type", "as_written", "minus", "plus"}
 TABLE_KEYS = {"kind", "url", "name", "columns", "licence", "retrieved", "sha256", "rows"}
 SOURCE_KEYS = {"url", "title", "publisher", "source_type", "date"}
@@ -392,6 +392,8 @@ def fill_numbers(point: dict, measurements: dict, what: str) -> None:
                 plus = convert(centre + sides[1]) - convert(centre)
             except (plots.ConversionError, KeyError, TypeError, ValueError, ZeroDivisionError) as error:
                 raise Rejected(f"{what}: {error}") from None
+        if rule:      # a difference of two large converted numbers keeps the noise of their last digits
+            minus, plus = (float(f"{side:.9g}") for side in (minus, plus))
         row.setdefault("minus", _tidy(minus, None if rule else row["as_written"]))
         row.setdefault("plus", _tidy(plus, None if rule else row["as_written"]))
 

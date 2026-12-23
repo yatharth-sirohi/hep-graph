@@ -1,0 +1,58 @@
+{
+  "date": "2023-08-14",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2308.07216, submission history",
+  "date_quote": "Submitted on 14 Aug 2023 (v1)",
+  "experiment_id": "experiment:atlas",
+  "experiment_name": null,
+  "label": "ATLAS, two photons, Run 1 and Run 2 (2023)",
+  "paper": {
+    "arxiv": "2308.07216",
+    "doi": "10.1016/j.physletb.2023.138315",
+    "journal": "CERN-EP-2023-160",
+    "title": "Measurement of the Higgs boson mass with $H \\rightarrow \\gamma\\gamma$ decays in 140 fb$^{-1}$ of $\\sqrt{s}=13$ TeV $pp$ collisions with the ATLAS detector"
+  },
+  "plot": "higgs-mass",
+  "points": [
+    {
+      "as_written": "125.22",
+      "channel": "diphoton",
+      "confidence": "verified",
+      "definition": "H → γγ only, with the 7 and 8 TeV data",
+      "key": "mh",
+      "kind": "value",
+      "locator": "arXiv:2308.07216, abstract",
+      "note": "Part of the combination of 9 August 2023, which was made public five days earlier.",
+      "panel": "main",
+      "quote": "results in a Higgs boson mass measurement of $125.22 \\pm 0.11 \\mathrm{(stat.)} \\pm 0.09 \\mathrm{(syst.)}$ GeV",
+      "series": "atlas",
+      "uncertainties": [
+        {
+          "as_written": "0.11",
+          "minus": 0.11,
+          "plus": 0.11,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.09",
+          "minus": 0.09,
+          "plus": 0.09,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 125.22,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ATLAS γγ 2023",
+  "slug": "atlas-2023-diphoton-higgs-mass",
+  "sources": [
+    "src:plots-atlas-2023-2"
+  ],
+  "superseded_by": "atlas-2023-higgs-mass",
+  "type": "measurement"
+}

@@ -1,0 +1,63 @@
+{
+  "date": "2023-08-09",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2308.04775, submission history",
+  "date_quote": "Submitted on 9 Aug 2023 (v1)",
+  "experiment_id": "experiment:atlas",
+  "experiment_name": null,
+  "label": "ATLAS, Run 1 and Run 2 combined (2023)",
+  "paper": {
+    "arxiv": "2308.04775",
+    "doi": "10.1103/PhysRevLett.131.251802",
+    "journal": "CERN-EP-2023-156",
+    "title": "Combined measurement of the Higgs boson mass from the $H\\to\\gamma\\gamma$ and $H\\to ZZ^{*} \\to 4\\ell$ decay channels with the ATLAS detector using $\\sqrt{s}$ = 7, 8 and 13 TeV $pp$ collision data"
+  },
+  "plot": "higgs-mass",
+  "points": [
+    {
+      "as_written": "125.11",
+      "confidence": "verified",
+      "definition": "γγ and four-lepton decays combined, 2011 to 2018 data",
+      "key": "mh",
+      "kind": "value",
+      "locator": "arXiv:2308.04775, abstract",
+      "panel": "main",
+      "priority": 2,
+      "quote": "combined with the Run 1 ATLAS mass measurement, yielding a Higgs boson mass of 125.11 $\\pm$ 0.09 (stat.) $\\pm$ 0.06 (syst.) = 125.11 $\\pm$ 0.11 GeV",
+      "series": "atlas",
+      "uncertainties": [
+        {
+          "as_written": "0.11",
+          "minus": 0.11,
+          "plus": 0.11,
+          "type": "total"
+        },
+        {
+          "as_written": "0.09",
+          "minus": 0.09,
+          "plus": 0.09,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.06",
+          "minus": 0.06,
+          "plus": 0.06,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 125.11,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ATLAS 2023",
+  "slug": "atlas-2023-higgs-mass",
+  "sources": [
+    "src:plots-atlas-2023"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

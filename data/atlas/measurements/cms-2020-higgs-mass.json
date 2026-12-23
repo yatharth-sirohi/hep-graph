@@ -1,0 +1,51 @@
+{
+  "date": "2020-02-15",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2002.06398, submission history",
+  "date_quote": "Submitted on 15 Feb 2020 (v1)",
+  "experiment_id": "experiment:cms",
+  "experiment_name": null,
+  "label": "CMS, 2011 to 2012 and 2016 data (2020)",
+  "paper": {
+    "arxiv": "2002.06398",
+    "doi": "10.1016/j.physletb.2020.135425",
+    "journal": "CMS-HIG-19-004, CERN-EP-2020-004",
+    "title": "A measurement of the Higgs boson mass in the diphoton decay channel"
+  },
+  "plot": "higgs-mass",
+  "points": [
+    {
+      "as_written": "125.38",
+      "confidence": "verified",
+      "definition": "γγ and four-lepton decays combined, with the 2011 and 2012 data",
+      "key": "mh",
+      "kind": "value",
+      "locator": "arXiv:2002.06398, abstract",
+      "panel": "main",
+      "priority": 2,
+      "quote": "gives a value for the Higgs boson mass of $m_\\mathrm{H} =$ 125.38 $\\pm$ 0.14 GeV",
+      "series": "cms",
+      "uncertainties": [
+        {
+          "as_written": "0.14",
+          "minus": 0.14,
+          "plus": 0.14,
+          "type": "total"
+        }
+      ],
+      "unit": "GeV",
+      "value": 125.38,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CMS 2020",
+  "slug": "cms-2020-higgs-mass",
+  "sources": [
+    "src:plots-cms-2020"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

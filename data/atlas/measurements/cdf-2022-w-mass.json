@@ -1,0 +1,64 @@
+{
+  "date": "2022-04-08",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1126/science.abk1781, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[2022,4,8]]",
+  "experiment_id": "experiment:cdf",
+  "experiment_name": null,
+  "label": "CDF II, 8.8 fb⁻¹ (2022)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1126/science.abk1781",
+    "journal": "Science 376 170-176 (2022)",
+    "title": "High-precision measurement of the  W  boson mass with the CDF II detector"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "as_written": "80.4335",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1000
+        },
+        "rule": "scale"
+      },
+      "definition": "CDF Run II data, as listed by the Particle Data Group",
+      "key": "mw",
+      "kind": "value",
+      "locator": "doi:10.1126/science.abk1781, Particle Data Group W mass listing, AALTONEN 22 CDF",
+      "note": "The LHC–Tevatron study arXiv:2308.09417 writes that \"a 91% probability of compatibility is obtained when the CDF measurement is removed.\"",
+      "panel": "main",
+      "priority": 3,
+      "quote": "80.4335± 0.0064 ± 0.0069",
+      "series": "tevatron",
+      "uncertainties": [
+        {
+          "as_written": "0.0064",
+          "minus": 6.4,
+          "plus": 6.4,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.0069",
+          "minus": 6.9,
+          "plus": 6.9,
+          "type": "syst"
+        }
+      ],
+      "unit": "MeV",
+      "value": 80433.5,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CDF 2022",
+  "slug": "cdf-2022-w-mass",
+  "sources": [
+    "src:plots-cdf-2022"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

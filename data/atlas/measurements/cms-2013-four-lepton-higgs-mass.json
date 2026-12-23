@@ -1,0 +1,57 @@
+{
+  "date": "2013-12-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1312.5353, submission history",
+  "date_quote": "Submitted on 18 Dec 2013 (v1)",
+  "experiment_id": "experiment:cms",
+  "experiment_name": null,
+  "label": "CMS, four leptons, Run 1 (2013)",
+  "paper": {
+    "arxiv": "1312.5353",
+    "doi": "10.1103/PhysRevD.89.092007",
+    "journal": "CMS-HIG-13-002, CERN-PH-EP-2013-220",
+    "title": "Measurement of the properties of a Higgs boson in the four-lepton final state"
+  },
+  "plot": "higgs-mass",
+  "points": [
+    {
+      "as_written": "125.6",
+      "channel": "four-lepton",
+      "confidence": "verified",
+      "definition": "H → ZZ* → 4ℓ only, 7 and 8 TeV",
+      "key": "mh",
+      "kind": "value",
+      "locator": "arXiv:1312.5353, abstract",
+      "panel": "main",
+      "quote": "a measured mass of 125.6 +- 0.4 (stat) +- 0.2 (syst) GeV",
+      "series": "cms",
+      "uncertainties": [
+        {
+          "as_written": "0.4",
+          "minus": 0.4,
+          "plus": 0.4,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.2",
+          "minus": 0.2,
+          "plus": 0.2,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 125.6,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CMS 4ℓ 2013",
+  "slug": "cms-2013-four-lepton-higgs-mass",
+  "sources": [
+    "src:plots-cms-2013"
+  ],
+  "superseded_by": "cms-2014-higgs-mass",
+  "type": "measurement"
+}
