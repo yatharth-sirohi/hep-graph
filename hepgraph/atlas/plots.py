@@ -83,6 +83,32 @@ def parse_uncertainty(as_written) -> tuple[float, float] | None:
     return None
 
 
+# What may stand between a number and the `x 10^n` that belongs to it, in TeX or plain text.
+_TIMES = r'(?:×|\\times|\\cdot|x(?=[\s{]*10))'
+_GAP = r'(?:\s|\\[,;:! ]|[{}$~)\]])*'
+_POWER_FOLLOWS = re.compile(f'{_GAP}{_TIMES}{_GAP}10')
+
+
+def quoted_whole(quote: str, as_written: str, unit: str | None = None) -> bool:
+    """Whether the quote prints `as_written` as a whole number and not as a piece of a
+    longer one: `3.8` is not in `13.8`, nor `0.084` in `0.0841`.  With `unit` given (a
+    number stored without conversion), a power of ten beside it may be left out only when
+    the unit holds one, as `10^-11` does."""
+    start = quote.find(as_written)
+    while start >= 0:
+        before, after = quote[:start], quote[start + len(as_written):]
+        cut = (as_written[0] in '.0123456789' and re.search(r'\d\.?$', before)) \
+            or (re.match(r'\d{3}(?!\d)', as_written) and re.search(r'\d(,|\\,)$', before)) \
+            or (as_written[-1].isdigit() and re.match(f'\\.?\\d|[{_SUPERSCRIPTS}]', after))
+        if unit is not None and not unit.startswith('10^'):
+            cut = cut or _POWER_FOLLOWS.match(after) \
+                or (as_written.startswith('10') and re.search(f'{_TIMES}{_GAP}$', before))
+        if not cut:
+            return True
+        start = quote.find(as_written, start + 1)
+    return False
+
+
 def _number(value) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
@@ -482,8 +508,12 @@ def _check_point(ctx, bad, at, record: dict, point: dict, panel: dict, series: d
 
     def written(value, as_written, tokens, axis='y'):
         """`as_written` is copied from the quote and is the stored number."""
-        if not isinstance(as_written, str) or not as_written or (quote and as_written not in quote):
-            yield bad('measurement-quote', tokens, f'`as_written` {as_written!r} is not in the quote')
+        converted = conversion if history else (conversion or {}).get(axis)
+        unit = None if converted else (panel.get(axis) or {}).get('unit', '')
+        if not isinstance(as_written, str) or not as_written \
+                or (quote and not quoted_whole(quote, as_written, unit)):
+            yield bad('measurement-quote', tokens, f'`as_written` {as_written!r} is not a whole number of the '
+                      f'quote (a longer number, or its power of ten, is cut off)')
             return
         if not _number(value):
             return
@@ -514,7 +544,8 @@ def _check_point(ctx, bad, at, record: dict, point: dict, panel: dict, series: d
         if kind == 'limit' and point.get('uncertainties'):
             yield bad('measurement-kind', (*at, 'uncertainties'), 'a limit is never given error bars')
         if kind == 'value':
-            yield from _check_uncertainties(ctx, bad, at, point, quote, conversion)
+            yield from _check_uncertainties(ctx, bad, at, point, quote, conversion,
+                                            (panel.get('y') or {}).get('unit', ''))
     elif kind == 'interval':
         texts = point.get('as_written')
         if not ('lo' in point and 'hi' in point and isinstance(texts, list) and len(texts) == 2):
@@ -599,7 +630,7 @@ def _check_level(bad, at, point: dict, kind: str):
         yield bad('measurement-kind', (*at, 'level', 'method'), 'frequentist, bayesian or null')
 
 
-def _check_uncertainties(ctx, bad, at, point: dict, quote: str, conversion):
+def _check_uncertainties(ctx, bad, at, point: dict, quote: str, conversion, unit: str):
     rows = point.get('uncertainties')
     if not isinstance(rows, list):
         yield bad('measurement-kind', (*at, 'uncertainties'), 'a value lists its `uncertainties` (may be empty)')
@@ -616,8 +647,10 @@ def _check_uncertainties(ctx, bad, at, point: dict, quote: str, conversion):
             yield bad('measurement-number', here, '`minus` and `plus` are above 0')
             continue
         text = row.get('as_written')
-        if not isinstance(text, str) or not text or (quote and text not in quote):
-            yield bad('measurement-quote', (*here, 'as_written'), f'{text!r} is not in the quote')
+        if not isinstance(text, str) or not text \
+                or (quote and not quoted_whole(quote, text, None if conversion else unit)):
+            yield bad('measurement-quote', (*here, 'as_written'),
+                      f'{text!r} is not a whole number of the quote')
             continue
         printed = parse_uncertainty(text)
         if conversion is None:
@@ -745,8 +778,9 @@ def _adapted(atlas, plot: dict):
         result = atlas.get(limit['result_id']) if limit.get('result_id') else None
         arxiv = (limit.get('paper') or {}).get('arxiv')
         if result:
-            date, kind = schema.lo(result.get('date', {}).get('value')), result.get('date_kind')
-            date = date.isoformat() if date else None
+            date, kind = (result.get('date') or {}).get('value'), result.get('date_kind')
+            if not (isinstance(date, str) and re.fullmatch(r'\d{4}(-\d\d(-\d\d)?)?', date)):
+                date = None
         else:                                   # the arXiv number states the month of the preprint
             match = re.fullmatch(r'(\d\d)(\d\d)\.\d+', arxiv or '')
             date, kind = (f'20{match.group(1)}-{match.group(2)}', 'preprint') if match else (None, None)

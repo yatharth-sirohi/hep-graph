@@ -743,8 +743,10 @@ A conversion's printed number is read from `as_written`; `inputs` holds the rest
 as_written, quote, locator, sources}`), or `line` (`"<file>#<key>"`) and `mass`.
 The definition rules add `plot-bands` (the band limits above).
 
-*The number and its quote.* `as_written` is a substring of the `quote`, copied
-and never tidied. It is parsed into a number (TeX, spaces and a trailing
+*The number and its quote.* `as_written` is copied from the `quote`, never
+tidied, and is a whole number there: not a piece of a longer one, and not a
+number whose power of ten was left behind (unless the unit holds it or a
+conversion is stated). It is parsed into a number (TeX, spaces and a trailing
 uncertainty in brackets removed), any stated conversion is applied, and the
 result must equal the stored number to 1 part in 10^6, so a lost digit, an extra
 digit or a wrong power of ten fails.

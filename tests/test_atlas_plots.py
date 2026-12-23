@@ -272,6 +272,33 @@ def test_a_shorter_number_is_not_found_inside_a_longer_one(records):
     assert rules(records) == {"measurement-written"}
 
 
+@pytest.mark.parametrize("slug, changes", [
+    (DAYA, {"value": 0.084, "as_written": "0.084"}),        # a lost digit, with `as_written` cut to match
+    (DAYA, {"value": 841.0, "as_written": "841"}),          # the tail of a number
+    (KAMLAND, {"value": 3.8, "as_written": "3.8"}),         # the power of ten left out
+    (KAMLAND, {"value": 1e26, "as_written": "10^{26}"}),    # the coefficient left out
+])
+def test_as_written_is_a_whole_number_of_the_quote(records, slug, changes):
+    point(records, slug).update(changes)
+    assert rules(records) == {"measurement-quote"}
+
+
+@pytest.mark.parametrize("quote, as_written, unit, whole", [
+    ("above 13.8 yr", "3.8", "yr", False),
+    ("is 116,592 units", "592", "", False),
+    ("3.8 × 1026 yr", "3.8", "yr", False),
+    ("3.8 × 10⁻⁴⁷ cm²", "3.8 × 10⁻⁴", "cm^2", False),
+    ("$(3.8) \\times 10^{26}$", "3.8", "yr", False),
+    ("(2.45±0.06)×10−3 eV2", "2.45", "10^-3 eV^2", True),       # the unit holds the power
+    ("(2.45±0.06)×10−3 eV2", "0.06", "10^-3 eV^2", True),
+    ("3.8 × 10−47 cm2 at 40 GeV", "3.8 × 10−47", "cm^2", True),
+    ("below 1.1 eV. Then", "1.1", "eV", True),
+    ("13.8 and later 3.8 yr", "3.8", "yr", True),
+])
+def test_quoted_whole(quote, as_written, unit, whole):
+    assert plots.quoted_whole(quote, as_written, unit) is whole
+
+
 @pytest.mark.parametrize("as_written, both", [
     ("0.0027", (0.0027, 0.0027)), ("^{+0.041}_{-0.017}", (0.017, 0.041)), ("+0.038 -0.030", (0.030, 0.038)),
     ("0.1 0.2", None),
