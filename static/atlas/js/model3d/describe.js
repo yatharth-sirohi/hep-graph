@@ -78,7 +78,7 @@ export function formatMetres(metres, digits = 2) {
 // How a fact's label reads after its value: "6.3 m inside".
 const SUFFIX = {
   'inner diameter': 'inside', 'outer diameter': 'across', 'inner radius': 'inner radius',
-  'outer radius': 'outer radius', length: 'long', width: 'wide', height: 'tall', thickness: 'thick',
+  'outer radius': 'outer radius', diameter: 'across', radius: 'radius', length: 'long', width: 'wide', height: 'tall', thickness: 'thick',
 };
 
 /** One fact in a few words, from its sourced display. */

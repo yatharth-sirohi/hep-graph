@@ -418,7 +418,7 @@ def test_a_vessel_is_its_inside_and_the_wall_goes_outward(atlas):
     assert got["skin"]["geom"]["r1"] == 4 and got["skin"]["geom"]["r0"] == pytest.approx(3.99)
     # No wall, sourced or drawn, is ever said as part of a size.
     assert "Thick (cryostat or vessel): 10 m across and 20 m tall inside." in out["text"]
-    assert "Thin (veto): 30 m across and 40 m tall inside." in out["text"]
+    assert "Thin (veto): 30 m across and 40 m tall." in out["text"]
 
 
 def every_new_form():
@@ -961,11 +961,34 @@ def test_inside_is_said_only_of_an_inside_size(atlas):
         layer("ball-outside", "vessel", {"d_out": q(14)}, "support", form="sphere"),
     ]
     text = built(atlas, rec)["text"]
-    assert "Given-inside (cryostat or vessel): 10 m across and 20 m long inside." in text
-    assert "Given-outside (veto): 40 m long inside and 30 m across." in text
+    assert "Given-inside (cryostat or vessel): 10 m across and 20 m long." in text
+    assert "Given-outside (veto): 30 m across and 40 m long." in text
     assert "Walled (veto): 45 m long inside and 50 m across." in text
-    assert "Ball-inside (support structure): a sphere 12 m across inside." in text
+    assert "Ball-inside (support structure): a sphere 12 m across." in text
     assert "Ball-outside (support structure): a sphere 14 m across." in text
+
+
+def test_inside_needs_a_sourced_wall_and_a_host_is_named_mid_sentence(atlas):
+    """DECISIONS 38, and "of them on the inner detector water", not "on the Inner"."""
+    rec = record()
+    rec.pop("envelope")
+    rec.pop("field")
+    rec["level"] = "shell"
+    rec["configuration"] = {**rec["configuration"], "text": "As designed in 2020."}
+    host = layer("bare", "vessel", {"d_in": q(12)}, "support", form="sphere")
+    host["name"] = "Inner steel frame"
+    rec["layers"] = [
+        host,
+        layer("walled", "vessel", {"d_in": q(20), "wall": q(1)}, "cryostat", form="sphere"),
+        layer("eyes", "surface_units", {"on": "bare", "count": count(100), "unit_d": q(20, "cm")}, "photodetectors"),
+    ]
+    out = built(atlas, rec)
+    assert "(support structure): a sphere 12 m across." in out["text"]
+    assert "Walled (cryostat or vessel): a sphere 20 m across inside." in out["text"]
+    assert "100 of them on the inner steel frame." in out["text"]
+    assert ": 20 m long, 20 m across. Which version: As designed in 2020. From the inside out:" in out["text"]
+    labels = {row["id"]: [f["label"] for f in row["facts"]] for row in out["layers"]}
+    assert labels["bare"][0] == "Diameter" and labels["walled"][0] == "Inner diameter"
 
 
 def test_about_is_kept_for_approximate_quantities(atlas):

@@ -270,6 +270,9 @@ const noWebGL = () => {
     // DECISIONS 2 and 23
     const atlas = await open('/atlas/view/model/atlas');
     assert.match(await atlas.locator('.m3-size-note').innerText(), /46 m/);
+    // which version is drawn is on the page, not only in the closed method box
+    assert.ok(await atlas.locator('.m3-version').isVisible());
+    assert.match(await atlas.locator('.m3-version').innerText(), /^Which version: \S/);
     const dune = await open('/atlas/view/model/dune-far-detector-1');
     const through = (await state(dune)).layers.find((l) => l.seeThrough);
     assert.ok(through);

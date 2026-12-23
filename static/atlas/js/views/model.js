@@ -139,8 +139,10 @@ export async function mount(ctx) {
   const panel = createLayerPanel({ bundle, loadSources, onStep: (by) => stepPart(by) });
   const side = h('div', { class: 'm3-side' }, [panel.element, list.element]);
 
+  const version = bundle.configuration;
   const root = h('div', { class: 'm3-root' }, [
     h('p', { class: 'm3-lead' }, WORDS.lead),
+    version?.text ? h('p', { class: 'm3-note m3-version' }, `Which version: ${version.text}`) : null,
     bundle.size_note ? h('p', { class: 'm3-note m3-size-note' }, bundle.size_note) : null,
     h('div', { class: 'm3-grid' }, [
       h('div', { class: 'm3-main' }, [
@@ -151,10 +153,8 @@ export async function mount(ctx) {
   ]);
   host.body.append(root);
 
-  const version = bundle.configuration;
   host.method.append(
     h('p', {}, WORDS.method),
-    version?.text ? h('p', {}, `Which version: ${version.text}`) : '',
     version?.sources?.length ? evidenceDetails([{
       label: 'Which version of the detector', quote: version.quote, locator: version.locator,
       sourceIds: version.sources,
