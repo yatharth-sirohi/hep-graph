@@ -27,6 +27,7 @@ const MOVE_MS = 400;
 const MARK_PX = 3; // a station smaller than this on screen is marked with a dot
 const LIGHT_UNITS = 10000; // above this many units a model draws 8-triangle units, not 20
 const MESH_PLANES = 16; // a stack of this few planes is drawn as solids with outlines
+const OVERHANG = 0.01; // of a container's size on each axis: see seeThroughIds
 const ARRAYS = new Set(['string-array', 'surface-array']);
 const UPRIGHT = new Set(['water-tank', 'scintillator-sphere', 'xenon-cylinder']);
 
@@ -67,9 +68,12 @@ export function seeThroughIds(bundle) {
   const boxes = new Map(bundle.layers.map((l) => [l.id, copies(l.geom, geoms.get(l.geom.on) ?? null)]));
   return bundle.layers.filter((outer) => !outer.ghost && isSolid(outer.geom) && bundle.layers.some((inner) => {
     if (inner === outer) return false;
-    const slack = Math.max(...extents(union(boxes.get(outer.id)))) * 1e-6;
+    // A part may stick out by 1 % of the outer one and still be hidden by it (DUNE's planes,
+    // 14.10 m across in 14 m of argon); a vessel or shell that wraps it is not inside it.
+    const hollow = inner.geom.closed || inner.geom.wall || inner.geom.r0 > 0;
+    const slack = extents(union(boxes.get(outer.id))).map((size) => size * (hollow ? 1e-6 : OVERHANG));
     return boxes.get(inner.id).every((a) => boxes.get(outer.id).some((b) => (
-      a.min.every((v, i) => v >= b.min[i] - slack) && a.max.every((v, i) => v <= b.max[i] + slack))));
+      a.min.every((v, i) => v >= b.min[i] - slack[i]) && a.max.every((v, i) => v <= b.max[i] + slack[i]))));
   })).map((l) => l.id);
 }
 

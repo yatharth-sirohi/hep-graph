@@ -91,3 +91,16 @@ def test_solid_containers_without_a_wall_are_seen_through():
                 ".map(([k, b]) => [k, S.seeThroughIds(b)]))));", bundles)
     assert got == {"nested": ["cryostat", "hall"], "walled": [], "vessel": [], "bored": [],
                    "discs": [], "sensors": ["water"]}
+
+
+def test_a_part_that_sticks_out_by_a_hair_is_still_inside():
+    """DUNE's planes are 14.102 m across in 14 m of argon; a vessel round a liquid is not in it."""
+    cases = {
+        "planes": [_layer("planes", _box(7.05)), _layer("argon", _box(7))],
+        "too_far": [_layer("planes", _box(7.3)), _layer("argon", _box(7))],
+        "wrapped": [_layer("liquid", _tube(0, 17.7, -5, 5)), _layer("acrylic", _tube(17.7, 17.82, -5, 5, closed=True))],
+    }
+    got = _node("console.log(JSON.stringify(Object.fromEntries(Object.entries(input)"
+                ".map(([k, b]) => [k, S.seeThroughIds(b)]))));",
+                {name: {"layers": layers} for name, layers in cases.items()})
+    assert got == {"planes": ["planes", "argon"], "too_far": ["planes"], "wrapped": []}
