@@ -59,6 +59,8 @@ VIEW_PAGES = {
     'view/limits/wimp-si': ('WIMP exclusion plot', 'How far dark matter searches have ruled out WIMPs: published '
                                                    'limits from LZ, XENONnT and PandaX-4T on one plot.'),
     'view/detector-scale': ('Detector line-up', 'Particle detectors drawn side by side at the same scale, next to a person.'),
+    'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
+                                     'Earth, every size drawn to scale from a source.'),
 }
 #: Views whose argument is free (a set of experiments, a researcher): any argument opens
 #: them, and none is a page to list in a search engine.
