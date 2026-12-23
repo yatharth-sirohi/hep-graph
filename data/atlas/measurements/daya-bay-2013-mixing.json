@@ -1,0 +1,50 @@
+{
+  "date": "2013-10-24",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1310.6732, submission history",
+  "date_quote": "Submitted on 24 Oct 2013 (v1)",
+  "experiment_id": "experiment:daya-bay",
+  "experiment_name": null,
+  "label": "Daya Bay, spectral, 217 days (2013)",
+  "paper": {
+    "arxiv": "1310.6732",
+    "doi": "10.1103/PhysRevLett.112.061801",
+    "journal": "Phys. Rev. Lett. 112, 061801 (2014)",
+    "title": "Spectral measurement of electron antineutrino oscillation amplitude and frequency at Daya Bay"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "0.090",
+      "confidence": "verified",
+      "definition": "Rates and energy spectra, 217 days",
+      "key": "theta13",
+      "kind": "value",
+      "locator": "arXiv:1310.6732, abstract",
+      "panel": "theta13",
+      "quote": "An improved measurement of the oscillation amplitude $\\sin^{2}2\\theta_{13} = 0.090^{+0.008}_{-0.009} $",
+      "series": "daya-bay",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.008}_{-0.009}",
+          "minus": 0.009,
+          "plus": 0.008,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.09,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Daya Bay 217 d",
+  "slug": "daya-bay-2013-mixing",
+  "sources": [
+    "src:plots-daya-bay-2013"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
