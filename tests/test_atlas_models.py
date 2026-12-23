@@ -652,6 +652,31 @@ def test_positions_rules(atlas, context, monkeypatch, rule, mutate):
     assert [f[0] for f in findings(atlas, context, rec) if f[2] == "error"] == [rule]
 
 
+def test_a_surface_array_with_positions_is_not_moved_and_not_cut_short(atlas, context, monkeypatch):
+    real = atlas.get
+    many = models.MAX_ARRAY + 1
+    made = {"geometry:test": places((10, 45), (10.001, 45), (10, 45.001)),
+            "geometry:many": places(*[(10 + k * 0.001, 45) for k in range(many)])}
+    monkeypatch.setattr(type(atlas), "get",
+                        lambda self, ident: made.get(ident) or real.__func__(self, ident))
+
+    def errors(rec):
+        return [f[0] for f in findings(atlas, context, rec) if f[2] == "error"]
+
+    rec = array_record(["geometry:test"])
+    rec.update(template="surface-array")
+    rec["layers"] = [layer("array", "surface_array", {"units": count(3), "spacing": q(50)},
+                           "photodetectors", positions_from=["geometry:test"])]
+    assert errors(rec) == []
+    for axis in ("x", "z"):
+        moved = copy.deepcopy(rec)
+        moved["layers"][0]["at"] = {axis: q(10)}
+        assert errors(moved) == ["model-positions"], axis
+    rec["layers"][0].update(positions_from=["geometry:many"])
+    rec["layers"][0]["dims"]["units"] = count(many)
+    assert errors(rec) == ["model-positions"]
+
+
 def test_only_arrays_take_positions(atlas, context):
     rec = record()
     rec["layers"][0]["positions_from"] = ["geometry:icecube-strings-1-78"]
@@ -736,7 +761,7 @@ def test_a_large_count_is_drawn_in_part_and_says_so(atlas):
     assert "Drawn as 5,000 of 100,000 stations." in rows["g"]["drawn_note"]
     assert "Drawn as 64 of 100,000 coils." in rows["t"]["drawn_note"]
     assert "Drawn as 30,000 of 100,000 of them." in rows["u"]["drawn_note"]
-    assert len(models.hex_grid(10**12, 1)) == models.MAX_ARRAY
+    assert len(models.hex_grid(4 * models.MAX_ARRAY, 1)) == models.MAX_ARRAY
     few = every_counted_shape(3)
     few["layers"][0]["dims"].update(strings=count(1000), units_per_string=count(100))
     assert "Drawn as 30 of 100 sensors on each string." in built(atlas, few)["layers"][0]["drawn_note"]
@@ -745,7 +770,7 @@ def test_a_large_count_is_drawn_in_part_and_says_so(atlas):
 @needs_node
 def test_shapes_js_makes_no_more_than_its_caps():
     """A bundle is not trusted either: shapes.js and flat.js cap what they make."""
-    n = 10**12
+    n = 100_000  # past every cap, and small enough that a missing one fails without filling memory
     geoms_ = {
         "s": {"kind": "strings", "count": n, "spacing": 1, "y0": -2, "y1": -1, "units_per_string": n, "unit_d": 0.04},
         "g": {"kind": "ground_units", "count": n, "spacing": 1},
