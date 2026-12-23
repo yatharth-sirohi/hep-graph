@@ -142,6 +142,33 @@ export const VIEWS = {
     parent: models.modelParent,
     pageTitle: models.modelPageTitle,
   },
+  // ---- things to do: the list, and "Fire a particle" (/atlas/view/fire[/<detector-slug>])
+  activities: {
+    title: 'Things to do',
+    load: () => import('./activities.js'),
+    searchEntries: () => [{
+      type: 'view', id: 'view:activities', name: 'Things to do', aliases: ['activities'],
+      subtitle: 'Short things to try in the Atlas',
+    }],
+  },
+  fire: {
+    title: 'Fire a particle',
+    load: () => import('./fire.js'),
+    parent(arg, atlas) {
+      const detector = (atlas.detectors || {})[`detector:${arg}`];
+      return detector ? { route: { type: 'detector', slug: arg }, label: `Back to ${detector.name}` } : null;
+    },
+    async pageTitle(arg, atlas, loader) {
+      if (!arg) return 'Fire a particle';
+      const row = (await loader.getModelIndex()).models[arg];
+      if (!row?.fire?.ok) return null;
+      return `Fire a particle in ${row.name.endsWith('detector') ? 'the ' : ''}${row.name}`;
+    },
+    searchEntries: () => [{
+      type: 'view', id: 'view:fire', name: 'Fire a particle', aliases: ['particle gun', 'what stops a particle'],
+      subtitle: 'See which layer of a detector stops it',
+    }],
+  },
 };
 
 /** `{ name, arg }` from the route's slug (`beam-section/lbnf~1`). */

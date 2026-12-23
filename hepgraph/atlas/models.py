@@ -1736,4 +1736,16 @@ def pages(bundles: dict[str, dict]) -> dict[str, tuple[str, str]]:
            for slug, row in sorted(models.items())}
     if out:
         out['view/models'] = (GALLERY_TITLE, GALLERY_TEXT)
+    out.update(_fire_pages(models))
+    return out
+
+
+def _fire_pages(models: dict) -> dict[str, tuple[str, str]]:
+    """`view/fire` and one `view/fire/<slug>` for each detector "Fire a particle" can use."""
+    text = 'Send an electron, photon, muon, pion, neutron or neutrino into {} and see which layer stops it.'
+    named = lambda name: f'the {name}' if name.endswith('detector') else name
+    out = {f'view/fire/{slug}': (f'Fire a particle in {named(row["name"])}', text.format(named(row['name'])))
+           for slug, row in sorted(models.items()) if (row.get('fire') or {}).get('ok')}
+    if out:
+        out['view/fire'] = ('Fire a particle', text.format('a particle detector'))
     return out
