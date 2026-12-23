@@ -480,6 +480,7 @@ console.log(JSON.stringify([
   D.walkText(2, { name: 'LXe target' }), D.walkText(3, { name: 'Super-Kamiokande inner tank' }),
   D.walkText(4, { name: 'Borexino inner vessel' }), D.walkText(5, { name: 'Daya Bay target' }),
   D.listHeading('long-spectrometer'), D.listHeading('string-array'), D.listHeading('collider-barrel'),
+  D.modelSubtitle({ ...b, size_text: 'about 12 m long, about 12 m across' }),
 ]));
 """, _bundles())
     assert got == [
@@ -496,6 +497,7 @@ console.log(JSON.stringify([
         "Parts, along the beam",
         "Parts",
         "Parts, from the inside out",
+        "About 12 m long, about 12 m across. 7 parts, 6 with sourced sizes.",  # it opens the line
     ]
 
 

@@ -560,6 +560,9 @@ def test_model_pages_wait_for_the_viewer(atlas, monkeypatch):
     assert models.pages(bundles)["view/model/hyper-kamiokande"] == (
         "Hyper-Kamiokande detector, inside and out",
         "68 m across, 71 m tall. Turn it, cut it open and see what each part does.")
+    # an approximate size opens the sentence with a capital
+    bundles["models/index.json"]["models"]["hyper-kamiokande"]["size_text"] = "about 68 m across"
+    assert models.pages(bundles)["view/model/hyper-kamiokande"][1].startswith("About 68 m across. Turn it")
 
 
 # ------------------------------------------------------- published positions
