@@ -141,7 +141,7 @@ export function trace(det, { kind, energy, charge = -1, phi = 0 }) {
   const turnAt = (r) => 2 * Math.asin(Math.min(r / (2 * radius), 1));
   const onArc = (turn) => polar(2 * radius * Math.sin(turn / 2), phi - (q * turn) / 2);
   const arc = (to) => {
-    const n = Math.max(2, Math.ceil(to / 0.03));
+    const n = Math.max(16, Math.ceil(to / 0.03));
     return Array.from({ length: n + 1 }, (_, i) => onArc((to * i) / n));
   };
   // The point of the path at `r` from the beam, and the direction of travel there.
@@ -188,8 +188,8 @@ export function trace(det, { kind, energy, charge = -1, phi = 0 }) {
   }
 
   const { r0, r1 } = layerFor.geom;
-  let end = r0 + END_DEPTH * (r1 - r0);
-  if (q && 2 * radius < Math.min(end, coil)) end = (r0 + Math.min(2 * radius, r1)) / 2;
+  const end = r0 + END_DEPTH * (r1 - r0);
+  // (A circle that reaches the layer but not this far into it ends at its furthest point.)
   const { point, heading } = at(end);
   const length = Math.min(SHOWER_REACH * (r1 - r0), r1 - end);
   const half = SHOWER[ending];
