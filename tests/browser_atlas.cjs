@@ -3399,6 +3399,7 @@ async function openResultsControls(page) {
       await page.waitForFunction(() => /^\/atlas\/institution\/brookhaven/.test(window.location.pathname));
       const known = page.locator("#detail-panel details.panel-section", { has: page.locator("summary", { hasText: /^Collaborations/ }) });
       await known.waitFor();
+      await known.locator(":scope > summary").click();
       assert.match(await page.locator("#detail-panel").innerText(), /Membership in Daya Bay Collaboration/, "the one it was reached from is described");
       const rows = await known.locator("li").allInnerTexts();
       assert.ok(rows.length > 10 && rows.some((row) => /^Daya Bay Collaboration on a paper, \d{4}-\d{2}$/.test(row)), rows.slice(0, 5).join(" | "));
