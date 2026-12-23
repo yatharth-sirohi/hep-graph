@@ -1,0 +1,57 @@
+{
+  "date": "2014-10-14",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1410.3747, submission history",
+  "date_quote": "Submitted on 14 Oct 2014 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Supernova 1987A",
+  "label": "Supernova 1987A gamma rays (2014)",
+  "paper": {
+    "arxiv": "1410.3747",
+    "doi": "10.1088/1475-7516/2015/02/006",
+    "journal": "DESY 14-164",
+    "title": "Revisiting the SN1987A gamma-ray limit on ultralight axion-like particles"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        null,
+        "4.4 × 10−10"
+      ],
+      "as_written_y": "5.3 × 10−12",
+      "confidence": "verified",
+      "definition": "Depends on supernova and Milky Way field models",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "from a 3σ gamma-ray limit",
+        "method": null,
+        "value": 0.997
+      },
+      "locator": "arXiv:1410.3747, abstract; the 3σ level is in section 4.2.4",
+      "note": "The paper states no confidence level for the coupling; it starts from a 3σ limit on gamma rays.",
+      "panel": "main",
+      "quote": "we obtain a new upper limit on the photon–ALP coupling: gaγ . 5.3 × 10−12 GeV−1 , for ma . 4.4 × 10−10 eV ... led to 3σ upper limits on the observed ﬂuence",
+      "series": "stars",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        null,
+        4.4e-10
+      ],
+      "y": 5.3e-12
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "SN 1987A 2014",
+  "slug": "sn1987a-2014-axion",
+  "sources": [
+    "src:plots-sn1987a-2014"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,72 @@
+{
+  "date": "2023-01-23",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2301.09721, submission history",
+  "date_quote": "Submitted on 23 Jan 2023 (v1)",
+  "experiment_id": "experiment:haystac",
+  "experiment_name": null,
+  "label": "HAYSTAC phase 2b (2023)",
+  "paper": {
+    "arxiv": "2301.09721",
+    "doi": null,
+    "journal": null,
+    "title": "New Results from HAYSTAC's Phase II Operation with a Squeezed State Receiver"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "18.44",
+        "18.71"
+      ],
+      "as_written_y": "2.06",
+      "confidence": "derived",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        },
+        "y": {
+          "inputs": {
+            "line": "qcd-axion-2015-coupling#ksvz",
+            "mass": 1.871e-05
+          },
+          "rule": "ksvz-multiple"
+        }
+      },
+      "definition": "All of dark matter is axions",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": "bayesian",
+        "value": 0.9
+      },
+      "locator": "arXiv:2301.09721, section III",
+      "note": "The paper gives 2.06 times the KSVZ coupling. Drawn at the model line for 18.71 µeV, the heaviest mass of the range, so the bar claims no more than the paper.",
+      "panel": "main",
+      "quote": "a 90 % aggregate exclusion of gγ ≥ 2.06×gγKSVZ is found over the entire mass range 18.44– 18.71 µeV/c2",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        1.844e-05,
+        1.871e-05
+      ],
+      "y": 1.5031614e-14
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "HAYSTAC 2023",
+  "slug": "haystac-2023-axion",
+  "sources": [
+    "src:plots-haystac-2023"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,72 @@
+{
+  "date": "2022-07-27",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2207.13597, submission history",
+  "date_quote": "Submitted on 27 Jul 2022",
+  "experiment_id": null,
+  "experiment_name": "CAPP-PACE",
+  "label": "CAPP near 9.5 µeV (2022)",
+  "paper": {
+    "arxiv": "2207.13597",
+    "doi": "10.1103/PhysRevLett.130.091602",
+    "journal": null,
+    "title": "Near-Quantum-Noise Axion Dark Matter Search at CAPP around 9.5 $\\mu$eV"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "9.39",
+        "9.51"
+      ],
+      "as_written_y": "2.7",
+      "confidence": "derived",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        },
+        "y": {
+          "inputs": {
+            "line": "qcd-axion-2015-coupling#ksvz",
+            "mass": 9.51e-06
+          },
+          "rule": "ksvz-multiple"
+        }
+      },
+      "definition": "Sensitivity reached; all of dark matter is axions",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2207.13597, abstract, analysis and conclusion",
+      "note": "The paper gives 2.7 times the KSVZ coupling. Drawn at the model line for 9.51 µeV, the heaviest mass of the range, so the bar claims no more than the paper.",
+      "panel": "main",
+      "quote": "an axion mass range of 9.39–9.51 µeV ... The final confidence level was controlled to 90% ... we obtained a coupling sensitivity of 2.7-fold above the Kim-Shifman-Vainshtein-Zakharov (KSVZ) level",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        9.39e-06,
+        9.51e-06
+      ],
+      "y": 1.001403e-14
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CAPP 9.5 µeV 2022",
+  "slug": "capp-2022-axion",
+  "sources": [
+    "src:plots-capp-2022"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

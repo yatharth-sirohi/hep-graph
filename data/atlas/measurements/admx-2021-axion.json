@@ -1,0 +1,116 @@
+{
+  "date": "2021-10-12",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2110.06096, submission history",
+  "date_quote": "Submitted on 12 Oct 2021 (v1)",
+  "experiment_id": "experiment:admx",
+  "experiment_name": null,
+  "label": "ADMX, 3.3 to 4.2 µeV (2021)",
+  "paper": {
+    "arxiv": "2110.06096",
+    "doi": "10.1103/PhysRevLett.127.261803",
+    "journal": "Phys. Rev. Lett. 127, 261803 (2021)",
+    "title": "Search for \"Invisible\" Axion Dark Matter in the $3.3\\text{-}4.2~{\\mu}$eV Mass Range"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "3.3",
+        "4.2"
+      ],
+      "as_written_y": "KSVZ",
+      "confidence": "derived",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        },
+        "y": {
+          "inputs": {
+            "line": "qcd-axion-2015-coupling#ksvz",
+            "mass": 4.2e-06
+          },
+          "rule": "model-line"
+        }
+      },
+      "definition": "All of dark matter is axions; excludes the KSVZ model",
+      "excluded": "above",
+      "key": "ksvz",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2110.06096, conclusion",
+      "note": "The paper prints no coupling: it excludes KSVZ axions. Drawn at the model line for 4.2 µeV, the heaviest mass of the range, so the bar claims no more than the paper.",
+      "panel": "main",
+      "quote": "we set 90% confidence level (C.L.) upper limits on the axion-photon couplings ... We ruled out KSVZ (DFSZ) axions in the 3.3–4.2 (3.9–4.1) µeV mass range",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        3.3e-06,
+        4.2e-06
+      ],
+      "y": 1.638e-15
+    },
+    {
+      "as_written_x": [
+        "3.9",
+        "4.1"
+      ],
+      "as_written_y": "DFSZ",
+      "confidence": "derived",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        },
+        "y": {
+          "inputs": {
+            "line": "qcd-axion-2015-coupling#dfsz",
+            "mass": 4.1e-06
+          },
+          "rule": "model-line"
+        }
+      },
+      "definition": "All of dark matter is axions; excludes the DFSZ model",
+      "excluded": "above",
+      "key": "dfsz",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2110.06096, conclusion",
+      "note": "The paper prints no coupling: it excludes DFSZ axions. Drawn at the model line for 4.1 µeV, the heaviest mass of the range, so the bar claims no more than the paper.",
+      "panel": "main",
+      "quote": "we set 90% confidence level (C.L.) upper limits on the axion-photon couplings ... We ruled out KSVZ (DFSZ) axions in the 3.3–4.2 (3.9–4.1) µeV mass range",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        3.9e-06,
+        4.1e-06
+      ],
+      "y": 6.20466666665e-16
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ADMX 2021",
+  "slug": "admx-2021-axion",
+  "sources": [
+    "src:plots-admx-2021"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -342,6 +342,15 @@ TABLE = "A curve\nmass\tcoupling\tother\n" + "".join(f"{i}\t{i * 2}\t0\n" for i 
 TABLE_URL = "https://arxiv.org/src/0000.00000v1/anc/curve.txt"
 
 
+def test_a_named_model_is_stored_as_its_line():
+    lines = {"qcd": {"points": [{"key": "ksvz", "kind": "line",
+                                 "power_law": {"coefficient": 3.9e-10, "exponent": 1}}]}}
+    rule = {"rule": "model-line", "inputs": {"line": "qcd#ksvz", "mass": 4e-6}}
+    assert am._stored("KSVZ", rule, lines, "y") == pytest.approx(1.56e-15)
+    with pytest.raises(am.Rejected):
+        am._stored("KSVZ", {"rule": "model-line", "inputs": {"line": "qcd#none", "mass": 4e-6}}, lines, "y")
+
+
 def test_tables_are_copied_not_typed(cache, tmp_path, capsys):
     cache_page(cache, TABLE_URL, TABLE, "text/plain")
     point = {"table": {"kind": "arxiv_ancillary", "url": TABLE_URL, "licence": "not stated",

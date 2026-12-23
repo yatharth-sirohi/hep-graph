@@ -1,0 +1,56 @@
+{
+  "date": "2004-11-09",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0411033, submission history",
+  "date_quote": "Submitted on 9 Nov 2004 (v1)",
+  "experiment_id": "experiment:cast",
+  "experiment_name": null,
+  "label": "CAST solar axion search (2004)",
+  "paper": {
+    "arxiv": "hep-ex/0411033",
+    "doi": "10.1103/PhysRevLett.94.121301",
+    "journal": "Phys.Rev.Lett.94:121301,2005",
+    "title": "First results from the CERN Axion Solar Telescope (CAST)"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        null,
+        "0.02"
+      ],
+      "as_written_y": "1.16 × 10−10",
+      "confidence": "verified",
+      "definition": "Axions from the Sun; vacuum magnet, light axions",
+      "excluded": "above",
+      "key": "gag",
+      "kind": "bound",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:hep-ex/0411033, abstract",
+      "panel": "main",
+      "quote": "implying an upper limit to the axion-photon coupling gaγ < 1.16 × 10−10 GeV −1 at 95% CL for ma < ∼ 0.02 eV",
+      "series": "solar",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        null,
+        0.02
+      ],
+      "y": 1.16e-10
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CAST 2004",
+  "slug": "cast-2004-axion",
+  "sources": [
+    "src:plots-cast-2004"
+  ],
+  "superseded_by": "cast-2007-axion",
+  "type": "measurement"
+}

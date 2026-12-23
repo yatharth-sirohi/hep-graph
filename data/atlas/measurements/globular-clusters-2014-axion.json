@@ -1,0 +1,41 @@
+{
+  "date": "2014-06-23",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1406.6053, submission history",
+  "date_quote": "Submitted on 23 Jun 2014 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Globular cluster stars",
+  "label": "Globular cluster star counts (2014)",
+  "paper": {
+    "arxiv": "1406.6053",
+    "doi": "10.1103/PhysRevLett.113.191302",
+    "journal": null,
+    "title": "Revisiting the bound on axion-photon coupling from Globular Clusters"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "g",
+      "kind": "bound",
+      "locator": "arXiv:1406.6053, abstract",
+      "panel": "main",
+      "quote": "we obtain an upper bound $g_{a\\gamma}<0.66\\times 10^{-10}$ GeV$^{-1}$ at 95$\\%$ confidence level",
+      "series": "stars",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "why_not": "Prints the limit but not the range of axion masses it holds for."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Star clusters 2014",
+  "slug": "globular-clusters-2014-axion",
+  "sources": [
+    "src:plots-globular-clusters-2014"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

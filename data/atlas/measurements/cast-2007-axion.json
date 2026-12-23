@@ -1,0 +1,56 @@
+{
+  "date": "2007-02-02",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0702006, submission history",
+  "date_quote": "Submitted on 2 Feb 2007 (v1)",
+  "experiment_id": "experiment:cast",
+  "experiment_name": null,
+  "label": "CAST solar axion search (2007)",
+  "paper": {
+    "arxiv": "hep-ex/0702006",
+    "doi": "10.1088/1475-7516/2007/04/010",
+    "journal": "JCAP 0704:010,2007",
+    "title": "An improved limit on the axion-photon coupling from the CAST experiment"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        null,
+        "0.02"
+      ],
+      "as_written_y": "8.8 × 10−11",
+      "confidence": "verified",
+      "definition": "Axions from the Sun; vacuum magnet, light axions",
+      "excluded": "above",
+      "key": "gag",
+      "kind": "bound",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:hep-ex/0702006, abstract",
+      "panel": "main",
+      "quote": "we set an upper limit on the axion-photon coupling of gaγ < 8.8 × 10−11 GeV−1 at 95% CL for ma < ∼ 0.02 eV",
+      "series": "solar",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        null,
+        0.02
+      ],
+      "y": 8.8e-11
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CAST 2007",
+  "slug": "cast-2007-axion",
+  "sources": [
+    "src:plots-cast-2007"
+  ],
+  "superseded_by": "cast-2017-axion",
+  "type": "measurement"
+}

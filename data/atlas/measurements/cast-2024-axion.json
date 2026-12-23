@@ -1,0 +1,56 @@
+{
+  "date": "2024-06-24",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2406.16840, submission history",
+  "date_quote": "Submitted on 24 Jun 2024 (v1)",
+  "experiment_id": "experiment:cast",
+  "experiment_name": null,
+  "label": "CAST solar axion search (2024)",
+  "paper": {
+    "arxiv": "2406.16840",
+    "doi": "10.1103/PhysRevLett.133.221005",
+    "journal": "Phys. Rev. Lett. 133, 221005, 2024",
+    "title": "A new upper limit on the axion-photon coupling with an extended CAST run with a Xe-based Micromegas detector"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        null,
+        "0.02"
+      ],
+      "as_written_y": "5.8 × 10−11",
+      "confidence": "verified",
+      "definition": "Axions from the Sun; vacuum magnet, light axions",
+      "excluded": "above",
+      "key": "gag",
+      "kind": "bound",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2406.16840, eq. (7)",
+      "panel": "main",
+      "quote": "For ma ≲ 0.02 eV, the upper limit is set to: gaγ < 5.8 × 10−11 GeV−1 at 95% C.L.",
+      "series": "solar",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        null,
+        0.02
+      ],
+      "y": 5.8e-11
+    }
+  ],
+  "result_id": "result:cast-solar-axion-photon-limit-2024",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CAST 2024",
+  "slug": "cast-2024-axion",
+  "sources": [
+    "src:cast-solar-axion-photon-limit-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

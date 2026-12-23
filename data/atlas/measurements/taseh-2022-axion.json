@@ -1,0 +1,64 @@
+{
+  "date": "2022-05-11",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2205.05574, submission history",
+  "date_quote": "Submitted on 11 May 2022 (v1)",
+  "experiment_id": null,
+  "experiment_name": "TASEH",
+  "label": "TASEH first results (2022)",
+  "paper": {
+    "arxiv": "2205.05574",
+    "doi": "10.1103/PhysRevLett.129.111802",
+    "journal": "Phys. Rev. Lett. 129, 111802 (2022)",
+    "title": "First Results from the Taiwan Axion Search Experiment with Haloscope at 19.6 $\\mu$eV"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "19.4687",
+        "19.8436"
+      ],
+      "as_written_y": "8.2×10−14",
+      "confidence": "verified",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        }
+      },
+      "definition": "Average over the range (5.3 to 8.9e-14); all of dark matter is axions",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2205.05574, summary",
+      "panel": "main",
+      "quote": "19.4687 < ma < 19.8436 µeV was performed by the TASEH Collaboration ... axion-two-photon coupling |gaγγ | & 8.2×10−14 GeV−1 at 95% C.L.",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        1.94687e-05,
+        1.98436e-05
+      ],
+      "y": 8.2e-14
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "TASEH 2022",
+  "slug": "taseh-2022-axion",
+  "sources": [
+    "src:plots-taseh-2022"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

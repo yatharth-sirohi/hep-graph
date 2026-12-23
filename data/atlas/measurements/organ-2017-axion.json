@@ -1,0 +1,66 @@
+{
+  "date": "2017-06-01",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1706.00209, submission history",
+  "date_quote": "Submitted on 1 Jun 2017 (v1)",
+  "experiment_id": null,
+  "experiment_name": "ORGAN",
+  "label": "ORGAN pathfinder (2017)",
+  "paper": {
+    "arxiv": "1706.00209",
+    "doi": "10.1016/j.dark.2017.09.010",
+    "journal": "Physics of the Dark Universe Volume 18, December 2017, Pages 67-72",
+    "title": "The ORGAN Experiment: An axion haloscope above 15 GHz"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": "110",
+      "as_written_y": "50",
+      "confidence": "derived",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        },
+        "y": {
+          "inputs": {
+            "line": "qcd-axion-2015-coupling#ksvz",
+            "mass": 0.00011
+          },
+          "rule": "ksvz-multiple"
+        }
+      },
+      "definition": "A 2.5 neV window; all of dark matter is axions",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1706.00209, conclusion; 110 µeV in the abstract",
+      "note": "The paper gives 50 times the KSVZ coupling. Drawn at the model line for 110 µeV, the heaviest mass of the range, so the bar claims no more than the paper. The paper prints the coupling itself as 2.02e-12 \"eV^-1\", evidently for GeV^-1, so the KSVZ multiple is used.",
+      "panel": "main",
+      "quote": "at 26.531 GHz, or 110 µeV, in a span of 2.5 neV ... with 90% confidence ... ∼50 times KSVZ at this frequency",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": 0.00011,
+      "y": 2.145e-12
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ORGAN 2017",
+  "slug": "organ-2017-axion",
+  "sources": [
+    "src:plots-organ-2017"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

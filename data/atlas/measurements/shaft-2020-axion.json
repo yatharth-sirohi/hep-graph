@@ -1,0 +1,58 @@
+{
+  "date": "2020-03-06",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2003.03348, submission history",
+  "date_quote": "Submitted on 6 Mar 2020 (v1)",
+  "experiment_id": null,
+  "experiment_name": "SHAFT",
+  "label": "SHAFT toroidal magnets (2020)",
+  "paper": {
+    "arxiv": "2003.03348",
+    "doi": "10.1038/s41567-020-1006-6",
+    "journal": "Nature Physics 17, 79-84 (2021)",
+    "title": "Search for axion-like dark matter with ferromagnets"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": "20",
+      "as_written_y": "4.0 × 10−11",
+      "confidence": "verified",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-12
+          },
+          "rule": "scale"
+        }
+      },
+      "definition": "Best limit, at one mass; the search covered 12 peV to 12 neV",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2003.03348, abstract",
+      "panel": "main",
+      "quote": "at 20 peV reaching 4.0 × 10−11 GeV−1 (95% confidence level)",
+      "series": "broadband",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": 2e-11,
+      "y": 4e-11
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "SHAFT 2020",
+  "slug": "shaft-2020-axion",
+  "sources": [
+    "src:plots-shaft-2020"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
