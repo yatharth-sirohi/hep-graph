@@ -472,7 +472,7 @@ def test_all_three_worked_files_from_the_real_papers(data, tmp_path, monkeypatch
              if k not in ("unit", "verified_at", "confidence", "segments", "thinned", "table")}
     point["table"] = {k: worked["points"][0]["table"][k] for k in ("kind", "url", "columns", "licence")}
     prospect = {k: worked[k] for k in ("slug", "plot", "label", "short_label", "experiment_id")}
-    prospect.update(arxiv="1806.02784", points=[point])
+    prospect.update(arxiv="1806.02784", points=[point], superseded_by=worked["superseded_by"])
     assert run_import(tmp_path, data, [daya_spec(), kamland_spec(), prospect], "--offline") == 0
     for name in (f"measurements/{DAYA}.json", f"measurements/{KAMLAND}.json", f"measurements/{PROSPECT}.json",
                  "sources/plots-daya-bay-2016.json"):
