@@ -3386,7 +3386,7 @@ async function openResultsControls(page) {
 
     await record("A roster read from a paper says so and lists its institutions by country; an institution lists every collaboration it is known in", async () => {
       await page.goto(`${base}/atlas/collaboration/daya-bay`);
-      await openSection(page, "Membership");
+      await page.locator("#detail-panel details.panel-section > summary", { hasText: /^Membership/ }).click();
       await page.locator("#detail-panel .membership-count").waitFor();
       assert.match(await page.locator("#detail-panel .membership-count").innerText(), /^\d+ institutions listed on a collaboration paper of \d{4}-\d{2}\. Others may have been members before or after it$/);
       assert.equal(await page.locator("#view-on-globe").isEnabled(), true, "the roster can be put on the globe");
@@ -5160,7 +5160,8 @@ async function openResultsControls(page) {
       // A topic lists the tours with a step about it; each opens at the first such step.
       await p.goto(`${base}/atlas#/topic/higgs-physics`);
       const link = p.locator(".topic-tours a", { hasText: higgs.name });
-      await openSection(p, "Guided tours");
+      // The topic's sections start closed; its tours arrive after the panel is drawn.
+      await p.locator(".topic-tours details > summary").click();
       await link.waitFor();
       assert.match(await p.locator(".topic-tours").innerText(), /of 8 steps/);
       await link.click();
