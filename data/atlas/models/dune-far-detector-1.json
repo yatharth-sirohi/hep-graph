@@ -115,6 +115,21 @@
           "unit": "m",
           "value": 3.5,
           "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "10.2 cm",
+          "locator": "arXiv:2002.03010, section on the APA frame design (figure 2.7)",
+          "note": "Depth of an anode frame; the cathode planes are drawn the same.",
+          "quote": "All hollow sections are 10.2 cm (4 in) deep with varying",
+          "sources": [
+            "src:dune-fd-tdr-vol-4"
+          ],
+          "unit": "cm",
+          "value": 10.2,
+          "verified_at": "2026-12-22"
         }
       },
       "id": "anode-cathode-planes",
