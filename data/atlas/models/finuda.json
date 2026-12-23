@@ -3,7 +3,7 @@
     "sources": [
       "src:colliders2-franzini-moulson-physics-of-dafne-arxiv"
     ],
-    "text": "This model shows one part of FINUDA: the superconducting solenoid. The iron yoke around it is not drawn."
+    "text": "This model shows one part of FINUDA: the superconducting solenoid. The magnet yoke around it is not drawn."
   },
   "detector_id": "detector:finuda",
   "field": [],
@@ -55,7 +55,7 @@
   "level": "shell",
   "not_drawn": [
     {
-      "name": "Iron yoke and end caps",
+      "name": "Magnet yoke and end caps",
       "reason": "No size of the yoke was found in the sources read."
     },
     {
