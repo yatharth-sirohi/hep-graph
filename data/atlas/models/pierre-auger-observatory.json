@@ -50,6 +50,7 @@
       "form": "cylinder",
       "id": "tank-water",
       "name": "Water in one station",
+      "rests_on": "floor",
       "role": "target_volume",
       "shape": "vessel",
       "what": "Ultrapure water in a lined bag. Fast particles from an air shower give off light as they cross it."
@@ -146,6 +147,7 @@
       "form": "cylinder",
       "id": "station-tank",
       "name": "Tank of one station",
+      "rests_on": "floor",
       "role": "cryostat",
       "shape": "vessel",
       "what": "A light-tight plastic tank that holds the water and carries the solar power, radio and GPS."
@@ -272,7 +274,7 @@
   "not_drawn": [
     {
       "name": "Fluorescence telescopes at four sites",
-      "reason": "The paper gives no positions or building sizes that could place them."
+      "reason": "Neither the 2015 detector paper nor the fluorescence detector paper gives a building size or a position that could place them."
     },
     {
       "name": "High Elevation Auger Telescopes",
