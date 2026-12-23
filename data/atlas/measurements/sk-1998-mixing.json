@@ -1,0 +1,73 @@
+{
+  "date": "1998-07-03",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/9807003, submission history",
+  "date_quote": "Submitted on 3 Jul 1998 (v1)",
+  "experiment_id": "experiment:super-kamiokande",
+  "experiment_name": null,
+  "label": "Super-Kamiokande, 535 days of atmospheric neutrinos (1998)",
+  "paper": {
+    "arxiv": "hep-ex/9807003",
+    "doi": "10.1103/PhysRevLett.81.1562",
+    "journal": "ICRR-Report-422-98-18,BUHEP-98-17,UCI-98-8,KEK preprint 98-95,LSU-HEPA-5-98,UMD-98-003,SBHEP98-5,TKU-PAP-98-06,TIT-HPE-98-09,CSUDH-HE P-98-04",
+    "title": "Evidence for oscillation of atmospheric neutrinos"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": [
+        "5 × 10−4",
+        "6 × 10−3"
+      ],
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1000
+        },
+        "note": "printed in eV^2",
+        "rule": "scale"
+      },
+      "definition": "two-flavour νμ↔ντ Δm², not Δm²₃₂; full 90% range",
+      "hi": 6.0,
+      "key": "dm2",
+      "kind": "interval",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "lo": 0.5,
+      "locator": "arXiv:hep-ex/9807003, abstract (90% range); text (best fit)",
+      "panel": "dm2-32",
+      "quote": "two-flavor νµ ↔ ντ oscillations with sin2 2θ > 0.82 and\n5 × 10−4 < ∆m2 < 6 × 10−3 eV2 at 90% confidence level ... 1.0, ∆m2 = 2.2 × 10−3 eV2 ) inside the physical region",
+      "series": "sk-k2k",
+      "unit": "10^-3 eV^2",
+      "value": 2.2,
+      "value_as_written": "2.2 × 10−3",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/9807003, abstract",
+      "panel": "theta23",
+      "quote": "two-flavor νµ ↔ ντ oscillations with sin2 2θ > 0.82 and\n5 × 10−4 < ∆m2 < 6 × 10−3 eV2 at 90% confidence level",
+      "series": "sk-k2k",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "The paper gives sin²2θ only, which does not say on which side of 45° the angle lies, so sin²θ₂₃ is not fixed."
+    }
+  ],
+  "result_id": "result:sk-atmospheric-oscillation-evidence-1998",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Super-K 1998",
+  "slug": "sk-1998-mixing",
+  "sources": [
+    "src:sk-prl-1998-atmospheric"
+  ],
+  "superseded_by": "sk-2005-mixing",
+  "type": "measurement"
+}

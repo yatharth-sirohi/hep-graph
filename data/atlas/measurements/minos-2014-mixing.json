@@ -1,0 +1,74 @@
+{
+  "date": "2014-03-04",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1403.0867, submission history",
+  "date_quote": "Submitted on 4 Mar 2014 (v1)",
+  "experiment_id": "experiment:minos",
+  "experiment_name": null,
+  "label": "MINOS, three-flavour disappearance and appearance (2014)",
+  "paper": {
+    "arxiv": "1403.0867",
+    "doi": "10.1103/PhysRevLett.112.191801",
+    "journal": "FERMILAB-PUB-14-028-E-PPD",
+    "title": "Combined analysis of $\\nu_{\\mu}$ disappearance and $\\nu_{\\mu} \\rightarrow \\nu_{e}$ appearance in MINOS using accelerator and atmospheric neutrinos"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": [
+        "2.28",
+        "2.46"
+      ],
+      "confidence": "verified",
+      "definition": "|Δm²₃₂|, normal hierarchy, three-flavour, 68% range",
+      "hi": 2.46,
+      "key": "dm2",
+      "kind": "interval",
+      "level": {
+        "display": "68% CL",
+        "method": null,
+        "value": 0.68
+      },
+      "lo": 2.28,
+      "locator": "arXiv:1403.0867, abstract",
+      "panel": "dm2-32",
+      "quote": "We measure |∆m232 | = [2.28 − 2.46] × 10−3 eV2 (68% C.L.)",
+      "series": "minos",
+      "unit": "10^-3 eV^2",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": [
+        "0.35",
+        "0.65"
+      ],
+      "confidence": "verified",
+      "definition": "normal hierarchy, three-flavour, 90% range",
+      "hi": 0.65,
+      "key": "theta23",
+      "kind": "interval",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "lo": 0.35,
+      "locator": "arXiv:1403.0867, abstract",
+      "panel": "theta23",
+      "quote": "sin2 θ23 =\n0.35 − 0.65 (90% C.L.) in the normal hierarchy",
+      "series": "minos",
+      "unit": "",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MINOS 2014",
+  "slug": "minos-2014-mixing",
+  "sources": [
+    "src:plots-minos-2014"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

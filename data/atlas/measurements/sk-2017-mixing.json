@@ -1,0 +1,72 @@
+{
+  "date": "2017-10-25",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1710.09126, submission history",
+  "date_quote": "Submitted on 25 Oct 2017 (v1)",
+  "experiment_id": "experiment:super-kamiokande",
+  "experiment_name": null,
+  "label": "Super-Kamiokande I-IV atmospheric neutrinos, θ13 constrained (2017)",
+  "paper": {
+    "arxiv": "1710.09126",
+    "doi": "10.1103/PhysRevD.97.072001",
+    "journal": "Phys. Rev. D 97, 072001 (2018)",
+    "title": "Atmospheric neutrino oscillation analysis with external constraints in Super-Kamiokande I-IV"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "2.50",
+      "confidence": "verified",
+      "definition": "|Δm²₃₂|, normal ordering, atmospheric data with θ13 from reactors",
+      "key": "dm2",
+      "kind": "value",
+      "locator": "arXiv:1710.09126, Table V, SK θ13 constrained, normal hierarchy",
+      "panel": "dm2-32",
+      "quote": "SK θ13 Constrained\n\nsin2 θ23\n\n|∆m232,31 | [×10−3 eV2 ] ... 2.50+0.13\n−0.20",
+      "series": "sk-k2k",
+      "uncertainties": [
+        {
+          "as_written": "+0.13\n−0.20",
+          "minus": 0.2,
+          "plus": 0.13,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.5,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.588",
+      "confidence": "verified",
+      "definition": "normal ordering, atmospheric data with θ13 from reactors",
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:1710.09126, Table V, SK θ13 constrained, normal hierarchy",
+      "panel": "theta23",
+      "quote": "SK θ13 Constrained\n\nsin2 θ23\n\n|∆m232,31 | [×10−3 eV2 ] ... 0.588+0.031\n−0.064",
+      "series": "sk-k2k",
+      "uncertainties": [
+        {
+          "as_written": "+0.031\n−0.064",
+          "minus": 0.064,
+          "plus": 0.031,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.588,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Super-K I-IV 2017",
+  "slug": "sk-2017-mixing",
+  "sources": [
+    "src:plots-sk-2017"
+  ],
+  "superseded_by": "sk-2023-mixing",
+  "type": "measurement"
+}

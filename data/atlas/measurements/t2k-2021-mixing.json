@@ -1,0 +1,72 @@
+{
+  "date": "2021-01-11",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2101.03779, submission history",
+  "date_quote": "Submitted on 11 Jan 2021 (v1)",
+  "experiment_id": "experiment:t2k",
+  "experiment_name": null,
+  "label": "T2K, 3.13×10²¹ protons on target (2021)",
+  "paper": {
+    "arxiv": "2101.03779",
+    "doi": "10.1103/PhysRevD.103.112008",
+    "journal": "Phys. Rev. D 103, 112008 (2021)",
+    "title": "Improved constraints on neutrino mixing from the T2K experiment with $\\mathbf{3.13\\times10^{21}}$ protons on target"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "2.45",
+      "confidence": "verified",
+      "definition": "Δm²₃₂, normal ordering, θ13 from reactors",
+      "key": "dm2",
+      "kind": "value",
+      "locator": "arXiv:2101.03779, abstract",
+      "panel": "dm2-32",
+      "quote": "$Δm^2_{32} = (2.45 \\pm 0.07) \\times 10^{-3}$ eV$^{2}$c$^{-4}$",
+      "series": "t2k",
+      "uncertainties": [
+        {
+          "as_written": "0.07",
+          "minus": 0.07,
+          "plus": 0.07,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.45,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.53",
+      "confidence": "verified",
+      "definition": "normal ordering, θ13 from reactors",
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:2101.03779, abstract",
+      "panel": "theta23",
+      "quote": "For fits including a constraint on \\ssqthonethree from reactor data and assuming normal mass ordering T2K measures $\\sin^2θ_{23} = 0.53^{+0.03}_{-0.04}$",
+      "series": "t2k",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.03}_{-0.04}",
+          "minus": 0.04,
+          "plus": 0.03,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.53,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "T2K 2021",
+  "slug": "t2k-2021-mixing",
+  "sources": [
+    "src:plots-t2k-2021"
+  ],
+  "superseded_by": "t2k-2023-mixing",
+  "type": "measurement"
+}

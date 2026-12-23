@@ -1,0 +1,53 @@
+{
+  "date": "2006-06-15",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0606032, submission history",
+  "date_quote": "Submitted on 15 Jun 2006 (v1)",
+  "experiment_id": "experiment:k2k",
+  "experiment_name": null,
+  "label": "K2K, final analysis (2006)",
+  "paper": {
+    "arxiv": "hep-ex/0606032",
+    "doi": "10.1103/PhysRevD.74.072003",
+    "journal": "Phys.Rev.D74:072003,2006",
+    "title": "Measurement of Neutrino Oscillation by the K2K Experiment"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": [
+        "1.9",
+        "3.5"
+      ],
+      "confidence": "verified",
+      "definition": "two-flavour νμ↔ντ Δm², not Δm²₃₂; best fit and 90% range at sin²2θ = 1",
+      "hi": 3.5,
+      "key": "dm2",
+      "kind": "interval",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "lo": 1.9,
+      "locator": "arXiv:hep-ex/0606032, abstract",
+      "panel": "dm2-32",
+      "quote": "In a two flavor oscillation scenario, the allowed ∆m2\nregion at sin2 2θ = 1 is between 1.9 and 3.5 × 10−3 eV2 at the 90 % C.L. with a best-fit value of\n2.8 × 10−3 eV2",
+      "series": "sk-k2k",
+      "unit": "10^-3 eV^2",
+      "value": 2.8,
+      "value_as_written": "2.8",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:k2k-oscillation-measurement-2006",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "K2K 2006",
+  "slug": "k2k-2006-mixing",
+  "sources": [
+    "src:k2k-prd-2006"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

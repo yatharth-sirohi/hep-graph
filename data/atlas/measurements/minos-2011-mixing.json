@@ -1,0 +1,63 @@
+{
+  "date": "2011-03-02",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1103.0340, submission history",
+  "date_quote": "Submitted on 2 Mar 2011",
+  "experiment_id": "experiment:minos",
+  "experiment_name": null,
+  "label": "MINOS, 7.25×10²⁰ protons on target (2011)",
+  "paper": {
+    "arxiv": "1103.0340",
+    "doi": "10.1103/PhysRevLett.106.181801",
+    "journal": "FERMILAB-PUB-11-040-PPD and BNL-94498-2010-JA",
+    "title": "Measurement of the neutrino mass splitting and flavor mixing by MINOS"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "2.32",
+      "confidence": "verified",
+      "definition": "two-flavour fit, |Δm²|",
+      "key": "dm2",
+      "kind": "value",
+      "locator": "arXiv:1103.0340, abstract",
+      "panel": "dm2-32",
+      "quote": "A fit to neutrino oscillations yields values of $|Δm^2| = (2.32^{+0.12}_{-0.08})\\times10^{-3}$\\,eV$^2$ for the atmospheric mass splitting",
+      "series": "minos",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.12}_{-0.08}",
+          "minus": 0.08,
+          "plus": 0.12,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.32,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:1103.0340, abstract",
+      "panel": "theta23",
+      "quote": "$\\rm \\sin^2\\!(2θ) > 0.90$ (90%\\,C.L.) for the mixing angle",
+      "series": "minos",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "The paper gives sin²2θ only, which does not say on which side of 45° the angle lies, so sin²θ₂₃ is not fixed."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MINOS 2011",
+  "slug": "minos-2011-mixing",
+  "sources": [
+    "src:plots-minos-2011"
+  ],
+  "superseded_by": "minos-2013-mixing",
+  "type": "measurement"
+}

@@ -1,0 +1,64 @@
+{
+  "date": "2006-07-28",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0607088, submission history",
+  "date_quote": "Submitted on 28 Jul 2006 (v1)",
+  "experiment_id": "experiment:minos",
+  "experiment_name": null,
+  "label": "MINOS, first year of beam (2006)",
+  "paper": {
+    "arxiv": "hep-ex/0607088",
+    "doi": "10.1103/PhysRevLett.97.191801",
+    "journal": "FERMILAB-PUB-06-243, BNL-76806-2006-JA",
+    "title": "Observation of muon neutrino disappearance with the MINOS detectors and the NuMI neutrino beam"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "2.74",
+      "confidence": "verified",
+      "definition": "two-flavour fit, printed as |Δm²₂₃|",
+      "key": "dm2",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0607088, abstract",
+      "panel": "dm2-32",
+      "quote": "The data are consistent with muon neutrino disappearance via oscillation with |Δm^2_{23}| = 2.74^{+0.44}_{-0.26} x 10^{-3} eV^2/c^4",
+      "series": "minos",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.44}_{-0.26}",
+          "minus": 0.26,
+          "plus": 0.44,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.74,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0607088, abstract of the paper",
+      "note": "The paper's text and summary say 68% C.L.; the arXiv listing's abstract says 60%.",
+      "panel": "theta23",
+      "quote": "sin (2θ23 ) > 0.87 (68% C.L.)",
+      "series": "minos",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "The paper gives sin²2θ only, which does not say on which side of 45° the angle lies, so sin²θ₂₃ is not fixed."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MINOS 2006",
+  "slug": "minos-2006-mixing",
+  "sources": [
+    "src:plots-minos-2006"
+  ],
+  "superseded_by": "minos-2008-mixing",
+  "type": "measurement"
+}
