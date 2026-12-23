@@ -21,11 +21,17 @@
       "key": "dm2",
       "kind": "value",
       "locator": "arXiv:1308.0465, abstract (version 2)",
-      "note": "The paper prints +0.17 and -0.15; its text layout separates the two, so no bar is drawn.",
       "panel": "dm2-32",
       "quote": "mass splitting |∆m232 | = 2.44+0.17\neV2 /c4 . Our\n−0.15 × 10",
       "series": "t2k",
-      "uncertainties": [],
+      "uncertainties": [
+        {
+          "as_written": "+0.17\neV2 /c4 . Our\n−0.15",
+          "minus": 0.15,
+          "plus": 0.17,
+          "type": "total"
+        }
+      ],
       "unit": "10^-3 eV^2",
       "value": 2.44,
       "verified_at": "2026-12-22"
