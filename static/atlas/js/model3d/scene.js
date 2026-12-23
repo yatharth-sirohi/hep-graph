@@ -677,12 +677,14 @@ export function createStage(container, {
     camera.position.fromArray(eye);
     // Outside the detector the eye comes round, so that the walk ends looking back at it
     // (down at it, from the top of a string array).
+    // Along a beam it turns at the last part, by way of the side that is not cut away: there
+    // is nothing further on to look at.
     const out = pathKind === 'up' ? (walk.fraction - 0.625) / 0.375
-      : pathKind === 'forward' ? (walkPoint(walk.fraction).distance - beamEnd) / (0.25 * beamEnd)
+      : pathKind === 'forward' ? (walkPoint(walk.fraction).distance - 0.94 * beamEnd) / (0.1 * beamEnd)
       : (walkPoint(walk.fraction).distance - halfWidth) / (0.6 * halfWidth);
     const t = Math.min(Math.max(out, 0), 1);
     const back = t * t * (3 - 2 * t);
-    const yaw = walk.yaw + (pathKind === 'up' ? 0 : Math.PI * back);
+    const yaw = walk.yaw + (pathKind === 'up' ? 0 : Math.PI * (pathKind === 'forward' ? -back : back));
     const pitch = Math.max(walk.pitch - (pathKind === 'up' ? 1.2 * back : 0), -1.5);
     camera.rotation.set(pitch, yaw, 0, 'YXZ');
     requestRender();

@@ -1642,7 +1642,8 @@ def describe(bundle: dict) -> str:
         if group:
             if group not in said_groups:
                 said_groups.add(group)
-                sentences.append(_group_words(group, [m for m in layers if m.get('group') == group], geoms))
+                sentences.append(_group_words(group, [m for m in layers if m.get('group') == group], geoms,
+                                              bundle['frame']['origin']))
             continue
         if layer['ghost'] and partly_sourced(layer):
             sentences.append(f'{layer["name"]} ({role}) is drawn faintly because its size is only partly sourced.')
@@ -1660,7 +1661,7 @@ def describe(bundle: dict) -> str:
     return ' '.join(sentences)
 
 
-def _group_words(group: str, members: list, geoms: dict) -> str:
+def _group_words(group: str, members: list, geoms: dict, origin: str) -> str:
     """One sentence for parts that are alike and differ only in where they stand along z."""
     first = members[0]
     each = {_layer_words(m, geoms) for m in members}
@@ -1668,11 +1669,14 @@ def _group_words(group: str, members: list, geoms: dict) -> str:
         return ' '.join(f'{m["name"]}: {_layer_words(m, geoms)}.' for m in members)
     places = [m['geom']['at'][2] + (m['geom']['z0'] + m['geom']['z1']) / 2 for m in members]
 
+    origin = origin.split(';')[0].rstrip('.')
+    origin = 'the ' + origin[4:] if origin.startswith('The ') else origin
+
     def side(z):
         return f'{_metres(abs(z))} {"before" if z < 0 else "after"}'
 
     return (f'{group} ({ROLE_LABELS[first["role"]].lower()}): each {each.pop()}, with their middles from '
-            f'{side(min(places))} to {side(max(places))} the point (0, 0, 0) along the beam.')
+            f'{side(min(places))} to {side(max(places))} {origin}, along the beam.')
 
 
 def fire_eligibility(bundle: dict) -> dict:
