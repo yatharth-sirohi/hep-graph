@@ -335,7 +335,7 @@ def _higgs(records, slug, date, channel=None, **changes):
     if channel:
         point["channel"] = channel
     record = add(records, slug, "higgs-mass", [point])
-    record.update(experiment_id="experiment:atlas", experiment_name=None, date=date, **changes)
+    record.update(experiment_id="experiment:alice", experiment_name=None, date=date, **changes)  # no real Higgs file
     return record
 
 
