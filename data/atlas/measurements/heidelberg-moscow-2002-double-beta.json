@@ -1,0 +1,61 @@
+{
+  "date": "2002-01-24",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ph/0201231, submission history",
+  "date_quote": "Submitted on 24 Jan 2002",
+  "experiment_id": null,
+  "experiment_name": "Part of Heidelberg-Moscow",
+  "label": "Claimed signal, part of Heidelberg-Moscow (2002)",
+  "paper": {
+    "arxiv": "hep-ph/0201231",
+    "doi": "10.1142/S0217732301005825",
+    "journal": "Mod.Phys.Lett.A16:2409-2420,2001",
+    "title": "Evidence for Neutrinoless Double Beta Decay"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": [
+        "0.8",
+        "18.3"
+      ],
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+25
+        },
+        "note": "The paper prints the range and best value in units of 10^25 years.",
+        "rule": "scale"
+      },
+      "definition": "A claimed observation, not a limit: half-life range with best value",
+      "hi": 1.83e+26,
+      "key": "ge76-claim",
+      "kind": "interval",
+      "level": {
+        "display": "95% CL",
+        "method": "bayesian",
+        "value": 0.95
+      },
+      "lo": 8e+24,
+      "locator": "arXiv:hep-ph/0201231, abstract",
+      "note": "A claim by part of the collaboration. Later experiments with the same isotope did not see it.",
+      "panel": "main",
+      "quote": "The half-life of the process is found with the Bayesian method to be T_{1/2}^{0\\nu} = (0.8 - 18.3) x 10^{25} y (95% c.l.) with a best value of 1.5 x 10^{25} y.",
+      "series": "ge76",
+      "unit": "yr",
+      "value": 1.5e+25,
+      "value_as_written": "1.5",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:heidelberg-moscow-evidence-claim-2001",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Claimed signal 2002",
+  "slug": "heidelberg-moscow-2002-double-beta",
+  "sources": [
+    "src:heidelberg-moscow-hep-ph0201231"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

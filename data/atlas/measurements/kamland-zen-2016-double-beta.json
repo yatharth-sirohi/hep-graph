@@ -1,0 +1,48 @@
+{
+  "date": "2016-05-10",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1605.02889, submission history",
+  "date_quote": "Submitted on 10 May 2016 (v1)",
+  "experiment_id": "experiment:kamland-zen",
+  "experiment_name": null,
+  "label": "KamLAND-Zen, phases 1 and 2 (2016)",
+  "paper": {
+    "arxiv": "1605.02889",
+    "doi": "10.1103/PhysRevLett.117.082503",
+    "journal": "Phys. Rev. Lett. 117, 082503 (2016)",
+    "title": "Search for Majorana Neutrinos near the Inverted Mass Hierarchy Region with KamLAND-Zen"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "1.07 \\times 10^{26}",
+      "confidence": "verified",
+      "definition": "First and second phase combined",
+      "key": "xe136",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1605.02889, abstract",
+      "panel": "main",
+      "quote": "Combining the results from the first and second phase, we obtain a lower limit for the $0\\nu\\beta\\beta$ decay half-life of $T_{1/2}^{0\\nu} > 1.07 \\times 10^{26}$ yr at 90% C.L.",
+      "series": "xe136",
+      "side": "lower",
+      "unit": "yr",
+      "value": 1.07e+26,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "KamLAND-Zen 2016",
+  "slug": "kamland-zen-2016-double-beta",
+  "sources": [
+    "src:plots-kamland-zen-2016"
+  ],
+  "superseded_by": "kamland-zen-2022-double-beta",
+  "type": "measurement"
+}
