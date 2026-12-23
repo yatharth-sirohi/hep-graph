@@ -125,6 +125,21 @@
       "unit": "",
       "value": 111,
       "verified_at": "2026-10-26"
+    },
+    "station_spacing": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "1 km",
+      "locator": "AGASA home page, description of the array",
+      "note": "Nearest-neighbour separation of the surface detectors.",
+      "quote": "Each surface detector is placed with a nearest-neighbor separation of about 1 km",
+      "sources": [
+        "src:c2-cr-agasa-official-page"
+      ],
+      "unit": "km",
+      "value": 1,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",

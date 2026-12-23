@@ -1,0 +1,46 @@
+{
+  "configuration": {
+    "sources": [
+      "src:kascade-grande-spectrum-2012"
+    ],
+    "text": "The KASCADE array of 252 detector stations. The central detector and the muon tracking detector are not drawn."
+  },
+  "detector_id": "detector:kascade",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the array, on the ground"
+  },
+  "layers": [
+    {
+      "dims": {
+        "spacing": {
+          "from_spec": "station_spacing"
+        },
+        "units": {
+          "from_spec": "station_count"
+        }
+      },
+      "grid": "square",
+      "id": "stations",
+      "name": "Array stations",
+      "role": "detector_units",
+      "shape": "surface_array",
+      "what": "Detectors on a square grid count the electrons of an air shower; in the outer clusters, others under iron and lead count its muons."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Central detector and calorimeter",
+      "reason": "This outline shows the array stations only."
+    },
+    {
+      "name": "Muon tracking detector",
+      "reason": "No size is entered for it."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "kascade",
+  "template": "surface-array",
+  "type": "detector_model"
+}
