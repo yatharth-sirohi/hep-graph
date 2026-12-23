@@ -137,6 +137,8 @@ function shiftedMaterial(colour, shift) {
  */
 export function createStage(container, {
   theme = 'standard', models, reducedMotion = false, onPick = () => {}, onChange = () => {}, view = 'model',
+  // A flat view (Fire a particle): the direction to look from, no turning, a call after each picture.
+  from = null, fixed = false, onDraw = () => {},
 } = {}) {
   const renderer = new WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio || 1, 2));
@@ -208,7 +210,8 @@ export function createStage(container, {
   // array's edge, kilometres away, they would be beside nothing.
   const anchor = !isArray ? modelBox : union(detailed.map((e) => e.box))
     ?? { min: [-2, floor, -2], max: [2, floor, 2] };
-  const direction = models.every(({ bundle }) => bundle.template === 'forward-spectrometer') ? SIDE_ON : DIRECTION;
+  const direction = from ? new Vector3(...from).normalize()
+    : models.every(({ bundle }) => bundle.template === 'forward-spectrometer') ? SIDE_ON : DIRECTION;
   const across = Math.hypot(direction.x, direction.z);
   const places = placeFigures(anchor, floor, [direction.z / across, -direction.x / across]);
   const figuresDefault = size >= FIGURES_FROM_M;
@@ -260,6 +263,10 @@ export function createStage(container, {
   controls.maxPolarAngle = Math.PI * 0.98;
   controls.addEventListener('start', () => { userMoved = true; move = null; });
   controls.addEventListener('change', () => requestRender());
+  if (fixed) {
+    controls.enabled = false;
+    canvas.style.touchAction = 'auto'; // a finger on the picture scrolls the page
+  }
 
   function requestRender() {
     if (queued || destroyed) return;
@@ -300,6 +307,7 @@ export function createStage(container, {
     frameInfo = { drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
     renders += 1;
     placeTags();
+    onDraw();
   }
 
   // ---------------------------------------------------------------- building the parts
@@ -840,7 +848,10 @@ export function createStage(container, {
         const place = (v) => v.clone().add(figure.position).toArray();
         return { id: figure.name, visible: figure.visible, box: { min: place(min), max: place(max) } };
       }),
-      overlay: overlayGroup.children.length ? { objects: overlayGroup.children.length } : null,
+      overlay: overlayGroup.children.length ? {
+        objects: overlayGroup.children.length,
+        tracks: overlayGroup.children.map((o) => o.userData.track).filter(Boolean),
+      } : null,
       disposed: disposedStages,
     };
   }
@@ -907,7 +918,8 @@ export function createStage(container, {
       const span = Math.max(...extents(entry.drawn));
       // The person comes into the picture only when standing right by the part.
       const middle = new Vector3(...entry.drawn.min).add(new Vector3(...entry.drawn.max)).multiplyScalar(0.5);
-      if (span >= 0.5 && new Vector3(...places.person).distanceTo(middle) < 1.5 * span + 3) boxes.push(figureBoxes.person);
+      // A flat view goes straight to the part, or its middle would slide off the centre.
+      if (!fixed && span >= 0.5 && new Vector3(...places.person).distanceTo(middle) < 1.5 * span + 3) boxes.push(figureBoxes.person);
       goTo(fit(boxes, camera.position.clone().sub(controls.target).normalize()));
     },
     enterWalk,

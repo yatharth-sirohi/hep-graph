@@ -1613,7 +1613,7 @@ def fire_eligibility(bundle: dict) -> dict:
         return {'ok': False, 'reason': reason}
 
     if bundle['template'] != 'collider-barrel' or bundle['level'] != _LAYERED_LEVEL:
-        return no('Not a layered collider barrel.')
+        return no('This works only in a collider detector built in rings around the beam and modelled layer by layer.')
     if not any(f['kind'] == 'solenoid' and f.get('value') and f.get('peak') is False for f in bundle['field']):
         return no('No sourced solenoid field.')
     for role in ('tracker', 'em_calorimeter', 'hadron_calorimeter', 'muon_system'):
@@ -1628,7 +1628,7 @@ def fire_eligibility(bundle: dict) -> dict:
                    and l['geom']['axis'] == 'z'
                    and (l['geom']['z0'] <= 0 <= l['geom']['z1'] or (l['geom']['mirror'] and l['geom']['z0'] == 0))
                    for l in bundle['layers']):
-            return no(f'No sourced barrel tube for the {ROLE_LABELS[role].lower()}.')
+            return no(f'Its model has no full ring around the beam, with sourced sizes, for the {ROLE_LABELS[role].lower()}.')
     if not bundle.get('muon_loss'):
         return no('No sourced energy loss of a muon in the calorimeters.')
     return {'ok': True, 'reason': None}
@@ -1750,4 +1750,16 @@ def pages(bundles: dict[str, dict]) -> dict[str, tuple[str, str]]:
            for slug, row in sorted(models.items())}
     if out:
         out['view/models'] = (GALLERY_TITLE, GALLERY_TEXT)
+    out.update(_fire_pages(models))
+    return out
+
+
+def _fire_pages(models: dict) -> dict[str, tuple[str, str]]:
+    """`view/fire` and one `view/fire/<slug>` for each detector "Fire a particle" can use."""
+    text = 'Send an electron, photon, muon, pion, neutron or neutrino into {} and see which layer stops it.'
+    named = lambda name: f'the {name}' if name.endswith('detector') else name
+    out = {f'view/fire/{slug}': (f'Fire a particle in {named(row["name"])}', text.format(named(row['name'])))
+           for slug, row in sorted(models.items()) if (row.get('fire') or {}).get('ok')}
+    if out:
+        out['view/fire'] = ('Fire a particle', text.format('a particle detector'))
     return out

@@ -58,6 +58,8 @@ VIEW_PAGES = {
     'view/results-story': ('Results as a story', 'Landmark results of particle physics on a timeline, one lane for each topic.'),
     'view/limits/wimp-si': ('WIMP exclusion plot', 'How far dark matter searches have ruled out WIMPs: published '
                                                    'limits from LZ, XENONnT and PandaX-4T on one plot.'),
+    'view/activities': ('Things to do', 'Short things to try in the Atlas, such as firing a particle into a '
+                                          'detector to see which layer stops it.'),
     'view/detector-scale': ('Detector line-up', 'Particle detectors drawn side by side at the same scale, next to a person.'),
 }
 #: Views whose argument is free (a set of experiments, a researcher): any argument opens
