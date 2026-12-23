@@ -1,0 +1,39 @@
+{
+  "configuration": {
+    "sources": [
+      "src:miniboone-detector-paper-2009"
+    ],
+    "text": "The spherical oil tank, as described in the detector paper."
+  },
+  "detector_id": "detector:miniboone",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the tank"
+  },
+  "layers": [
+    {
+      "dims": {
+        "d_in": {
+          "from_spec": "tank_diameter"
+        }
+      },
+      "form": "sphere",
+      "id": "tank",
+      "name": "Oil tank",
+      "role": "target_volume",
+      "shape": "vessel",
+      "what": "A sphere of mineral oil. Particles from neutrino collisions make light in it."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Light sensors, inner barrier and veto region",
+      "reason": "This outline shows the tank only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "miniboone",
+  "template": "scintillator-sphere",
+  "type": "detector_model"
+}

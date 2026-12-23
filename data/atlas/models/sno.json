@@ -1,0 +1,39 @@
+{
+  "configuration": {
+    "sources": [
+      "src:sno-official-site"
+    ],
+    "text": "The detector as built, with its acrylic vessel of heavy water."
+  },
+  "detector_id": "detector:sno",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the acrylic vessel"
+  },
+  "layers": [
+    {
+      "dims": {
+        "d_in": {
+          "from_spec": "tank_diameter"
+        }
+      },
+      "form": "sphere",
+      "id": "acrylic-vessel",
+      "name": "Acrylic vessel",
+      "role": "target_volume",
+      "shape": "vessel",
+      "what": "Holds the heavy water. Neutrinos reacting in it make flashes of light."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Light sensors, their support and the water-filled cavity",
+      "reason": "This outline shows the vessel only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "sno",
+  "template": "scintillator-sphere",
+  "type": "detector_model"
+}

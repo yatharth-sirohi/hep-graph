@@ -1,0 +1,42 @@
+{
+  "configuration": {
+    "sources": [
+      "src:heavy-ions-star-tpc-paper"
+    ],
+    "text": "The time projection chamber, the central subsystem of STAR."
+  },
+  "detector_id": "detector:star",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the time projection chamber"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "from_spec": "diameter"
+        },
+        "length": {
+          "from_spec": "length"
+        }
+      },
+      "id": "tpc",
+      "name": "Time projection chamber",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "A large volume of gas. Charged particles leave trails of ionisation that drift to the ends and are recorded."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Magnet, calorimeters and the rest of STAR",
+      "reason": "This outline shows only the time projection chamber, the volume the sourced sizes describe."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "star",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}
