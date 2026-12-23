@@ -1,0 +1,51 @@
+{
+  "date": "2020-06-08",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2006.04822, submission history",
+  "date_quote": "Submitted on 8 Jun 2020 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Muon g-2 Theory Initiative",
+  "label": "Standard Model, Theory Initiative (2020)",
+  "paper": {
+    "arxiv": "2006.04822",
+    "doi": "10.1016/j.physrep.2020.07.006",
+    "journal": "FERMILAB-PUB-20-207-T, INT-PUB-20-021, KEK Preprint 2020-5, MITP/20-028, CERN-TH-2020-075, IFT-UAM/CSIC-20-74, LMU-ASC 18/20, LTH 1234, LU TP 20-20, MAN/HEP/2020/003, PSI-PR-20-06, UWThPh 2020-14, ZU-TH 18/20",
+    "title": "The anomalous magnetic moment of the muon in the Standard Model"
+  },
+  "plot": "muon-g-2",
+  "points": [
+    {
+      "as_written": "116\\,591\\,810",
+      "confidence": "verified",
+      "definition": "Theory Initiative 2020 Standard Model prediction; strong-force term from electron-positron data",
+      "key": "amu",
+      "kind": "value",
+      "locator": "arXiv:2006.04822, abstract",
+      "panel": "value",
+      "quote": "The final result reads $a_μ^\\text{SM}=116\\,591\\,810(43)\\times 10^{-11}$",
+      "series": "prediction",
+      "span": "from_date",
+      "uncertainties": [
+        {
+          "as_written": "43",
+          "minus": 43,
+          "plus": 43,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-11",
+      "value": 116591810,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "prediction",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Theory 2020",
+  "slug": "theory-2020-g-2",
+  "sources": [
+    "src:plots-theory-2020"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

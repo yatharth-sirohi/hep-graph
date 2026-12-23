@@ -69,10 +69,18 @@ def parse_number(as_written) -> float | None:
     return None
 
 
-def parse_uncertainty(as_written) -> tuple[float, float] | None:
-    """(minus, plus) as printed: one number for both sides, or a `+a` and a `-b`."""
+def parse_uncertainty(as_written, centre=None) -> tuple[float, float] | None:
+    """(minus, plus) as printed: one number for both sides, a `+a` and a `-b`, or `(61)`,
+    which counts in the last printed digits of `centre`: `7.73(61)` is 7.73 +- 0.61."""
     if not isinstance(as_written, str):
         return None
+    if bracket := re.fullmatch(r'\((\d+)\)', _plain(as_written)):
+        number = _NUMBER.fullmatch(re.sub(r'\(\d+\)(?=$|x10|[eE])', '', _plain(centre or '')))
+        if not number:
+            return None
+        places = len(number.group(1).partition('.')[2])
+        side = float(f'{bracket.group(1)}e{int(number.group(2) or 0) - places}')
+        return side, side
     single = parse_number(as_written)
     if single is not None:
         return abs(single), abs(single)
@@ -689,7 +697,7 @@ def _check_uncertainties(ctx, bad, at, point: dict, quote: str, conversion, unit
             yield bad('measurement-quote', (*here, 'as_written'),
                       f'{text!r} is not a whole number of the quote')
             continue
-        printed = parse_uncertainty(text)
+        printed = parse_uncertainty(text, point.get('as_written'))
         if conversion is None:
             if printed is None or not (_close(printed[0], row['minus']) and _close(printed[1], row['plus'])):
                 yield bad('measurement-written', here,

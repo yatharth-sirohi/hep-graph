@@ -1,0 +1,41 @@
+{
+  "date": "2020-02-27",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2002.12347, submission history",
+  "date_quote": "Submitted on 27 Feb 2020 (v1)",
+  "experiment_id": null,
+  "experiment_name": "BMW lattice collaboration",
+  "label": "Lattice calculation, BMW (2020)",
+  "paper": {
+    "arxiv": "2002.12347",
+    "doi": "10.1038/s41586-021-03418-1",
+    "journal": null,
+    "title": "Leading hadronic contribution to the muon magnetic moment from lattice QCD"
+  },
+  "plot": "muon-g-2",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "lo-hvp",
+      "kind": "value",
+      "locator": "arXiv:2002.12347, abstract",
+      "panel": "value",
+      "quote": "We compute the leading order hadronic vacuum polarization (LO-HVP) contribution to the anomalous magnetic moment of the muon",
+      "series": "prediction",
+      "unit": "10^-11",
+      "verified_at": "2026-12-22",
+      "why_not": "One lattice calculation of one strong-force term, not a prediction of the whole quantity; it is an input to the 2025 value."
+    }
+  ],
+  "result_id": null,
+  "role": "prediction",
+  "schema": "hep-atlas/0.2",
+  "short_label": "BMW lattice 2020",
+  "slug": "theory-bmw-2020-g-2",
+  "sources": [
+    "src:plots-theory-bmw-2020"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

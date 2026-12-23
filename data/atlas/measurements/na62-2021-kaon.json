@@ -1,0 +1,56 @@
+{
+  "date": "2021-03-29",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2103.15389, submission history",
+  "date_quote": "Submitted on 29 Mar 2021 (v1)",
+  "experiment_id": "experiment:na62",
+  "experiment_name": null,
+  "label": "NA62, 2016-2018 data (2021)",
+  "paper": {
+    "arxiv": "2103.15389",
+    "doi": "10.1007/JHEP06(2021)093",
+    "journal": null,
+    "title": "Measurement of the very rare $K^+\\rightarrow\\pi^+\\nu\\bar{\\nu}$ decay"
+  },
+  "plot": "rare-kaon-decays",
+  "points": [
+    {
+      "as_written": "10.6",
+      "confidence": "verified",
+      "definition": "2016-2018 data",
+      "key": "bkpi",
+      "kind": "value",
+      "locator": "arXiv:2103.15389, abstract",
+      "panel": "charged",
+      "quote": "BR$(K^+ \\rightarrow π^+ ν\\barν) = (10.6^{+4.0}_{-3.4} |_{\\rm stat} \\pm 0.9_{\\rm syst}) \\times 10 ^{-11}$",
+      "series": "na62",
+      "uncertainties": [
+        {
+          "as_written": "^{+4.0}_{-3.4}",
+          "minus": 3.4,
+          "plus": 4.0,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.9",
+          "minus": 0.9,
+          "plus": 0.9,
+          "type": "syst"
+        }
+      ],
+      "unit": "10^-11",
+      "value": 10.6,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:na62-jhep-2021-measurement",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NA62 2021",
+  "slug": "na62-2021-kaon",
+  "sources": [
+    "src:na62-jhep-2021-measurement"
+  ],
+  "superseded_by": "na62-2024-kaon",
+  "type": "measurement"
+}

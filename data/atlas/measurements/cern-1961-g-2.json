@@ -1,0 +1,54 @@
+{
+  "date": "1961-02-01",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.6.128, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1961,2,1]]",
+  "experiment_id": null,
+  "experiment_name": "CERN g-2 at the synchro-cyclotron",
+  "label": "CERN, first measurement (1961)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.6.128",
+    "journal": "Physical Review Letters 6 128-132 (1961)",
+    "title": "Measurement of the Anomalous Magnetic Moment of the Muon"
+  },
+  "plot": "muon-g-2",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "amu",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0602035, Table I",
+      "panel": "value",
+      "quote": "CERN I 1961 µ+ 11 450 000(220 000)",
+      "series": "cern",
+      "unit": "10^-11",
+      "verified_at": "2026-12-22",
+      "why_not": "The value panel starts with the Brookhaven years."
+    },
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "ppm",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0602035, Table I",
+      "panel": "precision",
+      "quote": "CERN I 1961 µ+ 11 450 000(220 000)",
+      "series": "cern",
+      "unit": "ppm",
+      "verified_at": "2026-12-22",
+      "why_not": "No precision in ppm is printed for this result: the 4300 ppm beside it in the table belongs to the 1962 paper it cites."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CERN 1961",
+  "slug": "cern-1961-g-2",
+  "sources": [
+    "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

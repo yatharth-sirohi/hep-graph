@@ -1,0 +1,41 @@
+{
+  "date": "1990-01-01",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.64.21, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1990,1,1]]",
+  "experiment_id": null,
+  "experiment_name": "E787",
+  "label": "BNL E787, first search (1990)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.64.21",
+    "journal": "Physical Review Letters 64 21-24 (1990)",
+    "title": "Search for the decay     K    +     →     π    +     νν¯"
+  },
+  "plot": "rare-kaon-decays",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "bkpi",
+      "kind": "limit",
+      "locator": "PDG 2025 listing of K+, pi+ nu nubar (Atiya et al. 1990)",
+      "panel": "charged",
+      "quote": "< 340 90 ATIYA 90 B787 +",
+      "series": "bnl",
+      "unit": "10^-11",
+      "verified_at": "2026-12-22",
+      "why_not": "A ceiling far above the measured rate, not a measurement: drawing it would squeeze the axis flat."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "E787 1990",
+  "slug": "e787-1990-kaon",
+  "sources": [
+    "src:plots-e787-1990"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

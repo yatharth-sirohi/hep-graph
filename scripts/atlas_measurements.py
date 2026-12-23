@@ -379,7 +379,7 @@ def fill_numbers(point: dict, measurements: dict, what: str) -> None:
         known(row, UNCERTAINTY_KEYS, f"{what} uncertainty")
         if row.get("minus") is not None and row.get("plus") is not None:
             continue
-        sides = plots.parse_uncertainty(row.get("as_written"))
+        sides = plots.parse_uncertainty(row.get("as_written"), point.get("as_written"))
         if sides is None:
             raise Rejected(f"{what}: cannot read an uncertainty from {row.get('as_written')!r}")
         minus, plus = sides
