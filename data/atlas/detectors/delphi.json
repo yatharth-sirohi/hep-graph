@@ -68,6 +68,36 @@
     "src:delphi-collaboration-detector-page"
   ],
   "specs": {
+    "diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "10 m",
+      "locator": "home.cern DELPHI page",
+      "note": "Whole detector.",
+      "quote": "It was 10 metres in length and diameter, and weighed 3500 tonnes.",
+      "sources": [
+        "src:delphi-cern-experiment-page"
+      ],
+      "unit": "m",
+      "value": 10,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "10 m",
+      "locator": "home.cern DELPHI page",
+      "note": "Whole detector.",
+      "quote": "It was 10 metres in length and diameter, and weighed 3500 tonnes.",
+      "sources": [
+        "src:delphi-cern-experiment-page"
+      ],
+      "unit": "m",
+      "value": 10,
+      "verified_at": "2026-12-22"
+    },
     "tracker": {
       "confidence": "verified",
       "locator": "delphi-www.web.cern.ch, pubdet2.html",

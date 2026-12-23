@@ -1,0 +1,134 @@
+{
+  "configuration": {
+    "sources": [
+      "src:colliders-historical-d0-upgraded-detector-nim-2006"
+    ],
+    "text": "D0 as upgraded for Run II. Only the two end toroids of its muon system are shown."
+  },
+  "detector_id": "detector:d0",
+  "field": [],
+  "frame": {
+    "origin": "The interaction point"
+  },
+  "layers": [
+    {
+      "dims": {
+        "half_height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "426 cm",
+          "locator": "arXiv:physics/0507191, section 6.1",
+          "note": "",
+          "quote": "in x and y the magnets extend 426 cm from the beamline",
+          "sources": [
+            "src:colliders-historical-d0-upgraded-detector-nim-2006"
+          ],
+          "unit": "cm",
+          "value": 426,
+          "verified_at": "2026-12-22"
+        },
+        "half_width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "426 cm",
+          "locator": "arXiv:physics/0507191, section 6.1",
+          "note": "",
+          "quote": "in x and y the magnets extend 426 cm from the beamline",
+          "sources": [
+            "src:colliders-historical-d0-upgraded-detector-nim-2006"
+          ],
+          "unit": "cm",
+          "value": 426,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "454 cm",
+          "locator": "arXiv:physics/0507191, section 6.1",
+          "note": "",
+          "quote": "The two end toroids are located at 454 ≤ |z| ≤ 610 cm.",
+          "sources": [
+            "src:colliders-historical-d0-upgraded-detector-nim-2006"
+          ],
+          "unit": "cm",
+          "value": 454,
+          "verified_at": "2026-12-22"
+        },
+        "z_to": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "610 cm",
+          "locator": "arXiv:physics/0507191, section 6.1",
+          "note": "",
+          "quote": "The two end toroids are located at 454 ≤ |z| ≤ 610 cm.",
+          "sources": [
+            "src:colliders-historical-d0-upgraded-detector-nim-2006"
+          ],
+          "unit": "cm",
+          "value": 610,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "hole": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "183 cm",
+          "locator": "arXiv:physics/0507191, section 6.1",
+          "note": "",
+          "quote": "In the center of each end toroid is a 183 cm square hole centered on the beamline",
+          "sources": [
+            "src:colliders-historical-d0-upgraded-detector-nim-2006"
+          ],
+          "unit": "cm",
+          "value": 183,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "183 cm",
+          "locator": "arXiv:physics/0507191, section 6.1",
+          "note": "",
+          "quote": "In the center of each end toroid is a 183 cm square hole centered on the beamline",
+          "sources": [
+            "src:colliders-historical-d0-upgraded-detector-nim-2006"
+          ],
+          "unit": "cm",
+          "value": 183,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "end-toroids",
+      "name": "End toroid magnets",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "magnet",
+      "shape": "box",
+      "what": "Two thick square slabs of magnetised iron, one at each end, which bend muons so their momentum can be measured."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Central toroid",
+      "reason": "Its inner distance and thickness are printed, but not its length along the beam."
+    },
+    {
+      "name": "Muon chambers, calorimeter and tracker",
+      "reason": "This outline shows only the end toroids."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "d0",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

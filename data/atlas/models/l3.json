@@ -1,0 +1,85 @@
+{
+  "configuration": {
+    "sources": [
+      "src:colliders-lhc-alice-detector-jinst-2008"
+    ],
+    "text": "The magnet L3 built at LEP, with sizes from the ALICE paper that describes its reuse."
+  },
+  "detector_id": "detector:l3",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the magnet"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "15.8 m",
+          "locator": "JINST 3 S08002, table 2.2, L3 solenoid magnet characteristics",
+          "note": "The yoke is eight-sided; it is drawn round.",
+          "quote": "Overall dimensions (D×L) … 15.8×14.1",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 15.8,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "14.1 m",
+          "locator": "JINST 3 S08002, table 2.2, L3 solenoid magnet characteristics",
+          "note": "",
+          "quote": "Overall dimensions (D×L) … 15.8×14.1",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 14.1,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5930 mm",
+          "locator": "JINST 3 S08002, table 2.2, L3 solenoid magnet characteristics",
+          "note": "",
+          "quote": "Inner radius of coil … 5930",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 5930,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "magnet",
+      "name": "Magnet (coil and yoke)",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "L3's large warm magnet, which surrounded the whole L3 detector. ALICE later reused it."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Detectors inside the magnet",
+      "reason": "This outline shows only the magnet."
+    },
+    {
+      "name": "Muon chambers on the magnet doors",
+      "reason": "No size for them is given in the source used here."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "l3",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}
