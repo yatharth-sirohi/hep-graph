@@ -1,0 +1,42 @@
+{
+  "configuration": {
+    "sources": [
+      "src:dm-noble-liquid-pandax-4t-commissioning-run-2021"
+    ],
+    "text": "The water shield tank as described in the 2021 commissioning-run paper."
+  },
+  "detector_id": "detector:pandax-4t",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the water tank"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        }
+      },
+      "id": "water-shield",
+      "name": "Water shield tank",
+      "role": "shielding",
+      "shape": "tube",
+      "what": "A steel tank of ultrapure water around the cryostat that holds the liquid xenon, shielding it from outside radiation."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Cryostat and time projection chamber",
+      "reason": "This outline shows the water tank only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "pandax-4t",
+  "template": "water-tank",
+  "type": "detector_model"
+}

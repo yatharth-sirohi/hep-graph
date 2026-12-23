@@ -1,0 +1,42 @@
+{
+  "configuration": {
+    "sources": [
+      "src:nexo-arxiv-1805-pcdr"
+    ],
+    "text": "Proposed detector, not built: the water tank assumed in the 2018 pre-conceptual design report."
+  },
+  "detector_id": "detector:nexo",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the water tank"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        }
+      },
+      "id": "water-shield",
+      "name": "Water shield tank (design)",
+      "role": "shielding",
+      "shape": "tube",
+      "what": "A tank of purified water around the cryostat, planned to block radiation from the rock and to flag passing cosmic-ray muons."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Cryostat and liquid-xenon time projection chamber",
+      "reason": "This outline shows the water tank only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "nexo",
+  "template": "water-tank",
+  "type": "detector_model"
+}
