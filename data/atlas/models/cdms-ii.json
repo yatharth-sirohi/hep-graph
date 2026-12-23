@@ -1,0 +1,70 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cdms-ii-first-run-soudan-2005"
+    ],
+    "text": "This model shows one part only: the innermost of the six cryostat cans of CDMS II at Soudan, which holds the crystals."
+  },
+  "detector_id": "detector:cdms-ii",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the can"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "30 cm",
+          "locator": "arXiv:astro-ph/0507190, section on the apparatus",
+          "note": "Innermost of the six nested cryostat cans, which holds the detectors.",
+          "quote": "is 30 cm in diameter and 30 cm high, and can accommodate up to seven stacks",
+          "sources": [
+            "src:cdms-ii-first-run-soudan-2005"
+          ],
+          "unit": "cm",
+          "value": 30,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "30 cm",
+          "locator": "arXiv:astro-ph/0507190, section on the apparatus",
+          "note": "Innermost of the six nested cryostat cans, which holds the detectors.",
+          "quote": "is 30 cm in diameter and 30 cm high, and can accommodate up to seven stacks",
+          "sources": [
+            "src:cdms-ii-first-run-soudan-2005"
+          ],
+          "unit": "cm",
+          "value": 30,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "inner-can",
+      "name": "Innermost cryostat can",
+      "role": "cryostat",
+      "shape": "tube",
+      "what": "A cold copper can that holds the stacks of germanium and silicon crystals, kept at about one-twentieth of a degree above absolute zero."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The crystals",
+      "reason": "Where each one sits inside the can is not drawn."
+    },
+    {
+      "name": "Outer five cans, shield layers and muon veto",
+      "reason": "No overall sizes for them were found in the paper read."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "cdms-ii",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

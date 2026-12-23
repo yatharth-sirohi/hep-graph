@@ -49,7 +49,8 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:dm-noble-liquid-darkside-20k-jinst-2024",
-    "src:dm-noble-liquid-darkside-lngs-page"
+    "src:dm-noble-liquid-darkside-lngs-page",
+    "src:darkside-20k-daq-2026"
   ],
   "specs": {
     "active_mass": {
@@ -96,6 +97,36 @@
       ],
       "value": "liquid argon",
       "verified_at": "2026-09-17"
+    },
+    "tpc_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "350 cm",
+      "locator": "arXiv:2604.03059, introduction",
+      "note": "Argon time projection chamber, an octagonal prism; drawn round.",
+      "quote": "The TPC is a 348 cm tall octagonal prism made of transparent acrylic with a 350 cm inner diameter",
+      "sources": [
+        "src:darkside-20k-daq-2026"
+      ],
+      "unit": "cm",
+      "value": 350,
+      "verified_at": "2026-12-22"
+    },
+    "tpc_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "348 cm",
+      "locator": "arXiv:2604.03059, introduction",
+      "note": "Argon time projection chamber, an octagonal prism; drawn round.",
+      "quote": "The TPC is a 348 cm tall octagonal prism made of transparent acrylic with a 350 cm inner diameter",
+      "sources": [
+        "src:darkside-20k-daq-2026"
+      ],
+      "unit": "cm",
+      "value": 348,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "construction",
