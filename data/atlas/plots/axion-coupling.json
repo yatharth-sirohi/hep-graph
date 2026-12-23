@@ -14,7 +14,8 @@
       "lede": "The axion is a hypothetical particle that might be the dark matter. This map shows which combinations of mass and strength have been ruled out.",
       "left_out": [
         "Bars show the limit each paper states for a range of masses. The full curves have more structure.",
-        "Some papers say only that they rule out a named model. Their bars sit on that model's line, at its value for the heaviest mass searched.",
+        "Some papers give a limit only as a model they rule out, or a multiple of it. Their bars use that model's value at the heaviest mass of the range.",
+        "Some bars show a paper's best or average value for its range. Parts of that range are weaker.",
         "Haloscope limits assume that axions are all of the dark matter near the Earth.",
         "Papers that give only a figure and no number are listed below the plot, not drawn."
       ],
@@ -62,7 +63,7 @@
       "y": {
         "domain": null,
         "kind": "log",
-        "label": "Coupling to light |g_aγγ| (GeV⁻¹)",
+        "label": "Coupling of axions to light (GeV⁻¹)",
         "offset": 0,
         "unit": "GeV^-1"
       }

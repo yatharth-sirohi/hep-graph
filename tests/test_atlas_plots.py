@@ -373,6 +373,22 @@ def test_searches_of_different_masses_do_not_replace_each_other(records):
     assert rules(records) == {"measurement-same-experiment"}
 
 
+def test_two_limits_at_one_mass_are_the_same_search_only_when_the_masses_meet(records):
+    def point(slug, mass):
+        record = add(records, slug, "axion-coupling", [
+            {"panel": "main", "series": "haloscope", "kind": "bound", "x": mass, "y": 1e-14,
+             "as_written_x": str(mass), "as_written_y": "1e-14", "excluded": "above",
+             "level": CL, "quote": f"1e-14 at {mass}"}])
+        record.update(experiment_id="experiment:admx", experiment_name=None)
+        return record["points"][0]
+
+    point("test-first", 2.0)
+    second = point("test-second", 3.0)
+    assert findings(records) == []
+    second.update(x=2.0, as_written_x="2.0", quote="1e-14 at 2.0")
+    assert rules(records) == {"measurement-same-experiment"}
+
+
 def test_bars():
     def bar(*parts, **extra):
         rows = [{"type": kind, "minus": minus, "plus": plus} for kind, minus, plus in parts]
