@@ -14,18 +14,17 @@
     {
       "axis": "y",
       "dims": {
-        "d_in": {
+        "d_out": {
           "from_spec": "central_detector_diameter"
         },
         "length": {
           "from_spec": "tank_height"
         }
       },
-      "form": "cylinder",
       "id": "vessel",
       "name": "Steel vessel",
       "role": "target_volume",
-      "shape": "vessel",
+      "shape": "tube",
       "what": "The welded steel tank holding the detector: a gadolinium-loaded scintillator target, more liquid scintillator around it, and light sensors."
     }
   ],

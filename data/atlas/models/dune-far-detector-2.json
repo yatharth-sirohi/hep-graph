@@ -14,17 +14,17 @@
     {
       "dims": {
         "height": {
-          "from_spec": "cryostat_height"
+          "from_spec": "height"
         },
         "length": {
-          "from_spec": "cryostat_length"
+          "from_spec": "length"
         },
         "width": {
-          "from_spec": "cryostat_width"
+          "from_spec": "width"
         }
       },
-      "id": "cryostat",
-      "name": "Cryostat (inside)",
+      "id": "cryostat-outside",
+      "name": "Cryostat, outer structure",
       "role": "cryostat",
       "shape": "box",
       "what": "The insulated tank that keeps the liquid argon cold around the charge readout planes and cathode."
@@ -34,11 +34,11 @@
   "not_drawn": [
     {
       "name": "Cathode, charge readout planes and photon detectors",
-      "reason": "This outline shows the inside of the cryostat only."
+      "reason": "This outline shows the outside of the cryostat only."
     },
     {
-      "name": "Cryostat insulation and steel frame",
-      "reason": "This outline shows the inside of the cryostat only."
+      "name": "Inside of the cryostat (62.0 m × 15.1 m × 14.0 m)",
+      "reason": "This outline shows the outside of the cryostat only."
     }
   ],
   "schema": "hep-atlas/0.2",
