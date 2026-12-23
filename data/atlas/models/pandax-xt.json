@@ -14,18 +14,17 @@
     {
       "axis": "y",
       "dims": {
-        "d_in": {
+        "d_out": {
           "from_spec": "tank_diameter"
         },
         "length": {
           "from_spec": "tank_height"
         }
       },
-      "form": "cylinder",
       "id": "tank",
       "name": "Water tank (shield and outer veto)",
       "role": "veto",
-      "shape": "vessel",
+      "shape": "tube",
       "what": "Water that stops radiation from the cavern; the plan is for light sensors in it to flag neutrons and some gamma rays."
     }
   ],

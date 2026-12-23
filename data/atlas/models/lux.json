@@ -14,18 +14,17 @@
     {
       "axis": "y",
       "dims": {
-        "d_in": {
+        "d_out": {
           "from_spec": "tank_diameter"
         },
         "length": {
           "from_spec": "tank_height"
         }
       },
-      "form": "cylinder",
       "id": "tank",
       "name": "Water tank (shield and muon tagger)",
       "role": "shielding",
-      "shape": "vessel",
+      "shape": "tube",
       "what": "Water that stops outside radiation before it reaches the liquid xenon; light sensors in it spot passing cosmic muons."
     }
   ],
