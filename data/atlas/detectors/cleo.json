@@ -64,9 +64,56 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:colliders2-classe-cleo-page",
-    "src:colliders2-cleo-ii-detector-nim-1992"
+    "src:colliders2-cleo-ii-detector-nim-1992",
+    "src:cleo-classe-cleo-ii-page"
   ],
-  "specs": {},
+  "specs": {
+    "height": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 6 m",
+      "locator": "CLASSE page \"The CLEO II Detector\"",
+      "note": "Height of the whole CLEO II detector: the page gives one figure for every side.",
+      "quote": "The detector itself is about 6 meters on a side",
+      "sources": [
+        "src:cleo-classe-cleo-ii-page"
+      ],
+      "unit": "m",
+      "value": 6,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 6 m",
+      "locator": "CLASSE page \"The CLEO II Detector\"",
+      "note": "Length of the whole CLEO II detector: the page gives one figure for every side.",
+      "quote": "The detector itself is about 6 meters on a side",
+      "sources": [
+        "src:cleo-classe-cleo-ii-page"
+      ],
+      "unit": "m",
+      "value": 6,
+      "verified_at": "2026-12-22"
+    },
+    "width": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 6 m",
+      "locator": "CLASSE page \"The CLEO II Detector\"",
+      "note": "Width of the whole CLEO II detector: the page gives one figure for every side.",
+      "quote": "The detector itself is about 6 meters on a side",
+      "sources": [
+        "src:cleo-classe-cleo-ii-page"
+      ],
+      "unit": "m",
+      "value": 6,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "completed",
   "subsystems": [],
   "summary": {
