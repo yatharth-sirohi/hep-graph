@@ -2175,20 +2175,20 @@ async function prepareCard(type, id, timelineState) {
   }
 }
 
-/** Name; kind and status; the card; the sentence. A topic's question comes before its card. */
+/** Name; kind and status; the card; the sentence. A topic's question comes right after its name. */
 function placeCard(panel, card, status) {
   const child = (selector) => panel.querySelector(`:scope > ${selector}`);
   let meta = child('.panel-meta');
+  const question = child('.plain-question');
   if (status) {
     if (!meta) {
       meta = h('div', { class: 'panel-meta' });
-      child('h2').after(meta);
+      (question || child('h2')).after(meta);
     }
     meta.appendChild(h('p', { class: 'card-status' }, status));
   }
-  const question = child('.plain-question');
   const lede = child('.panel-lede');
-  if (question) question.after(card);
+  if (question) (meta || question).after(card);
   else if (lede) lede.before(card);
   else (child('.status-follow-up, .status-context') || meta || child('h2')).after(card);
 }

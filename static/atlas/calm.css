@@ -199,4 +199,8 @@ body.is-map-route .header-export {
 /* The researcher page's closed sections, under its card. */
 details.pv-section > summary { display: list-item; min-height: 44px; cursor: pointer; }
 details.pv-section > summary > h3 { display: inline-block; margin: 0; }
+/* The map's card stands in a narrow column: two numbers to a row. */
+.map-layers .rc-facts[data-count] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.map-layers .rc-facts[data-count] > li { grid-column: auto; }
+.map-layers .rc-facts[data-count] > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 /* ================================================================== end record card (C6) */

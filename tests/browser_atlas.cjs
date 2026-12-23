@@ -8,7 +8,7 @@ const playwright = require("playwright");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { openMenu, clickMenu, clickMode, openStart } = require("./browser_support/atlas_shell.cjs");
+const { openMenu, clickMenu, clickMode, openStart, openSection, openMapSections } = require("./browser_support/atlas_shell.cjs");
 
 const BROWSER_NAME = (process.env.HEP_BROWSER || "chromium").toLowerCase();
 const ENGINES = { chromium: playwright.chromium, firefox: playwright.firefox, webkit: playwright.webkit };
@@ -231,6 +231,8 @@ async function openResultsControls(page) {
     await page.locator(".search-result", { hasText: "DUNE" }).first().waitFor();
     await page.locator(".search-result", { hasText: duneLabel }).first().click();
     await page.locator("#detail-panel h2", { hasText: duneHeading }).waitFor();
+    assert.match(await page.locator("#detail-panel .record-card").innerText(), /1,?285 ?km\s+baseline/);
+    await openSection(page, "Key specifications");
     const panelText = await page.locator("#detail-panel").innerText();
     assert.match(panelText, /Baseline/);
     assert.match(panelText, /1285 ?km|1,285 ?km/);
@@ -553,12 +555,23 @@ async function openResultsControls(page) {
     assert.equal(topic.questionAfterHeading, true);
     assert.match(topic.questionText, /^Why do neutrinos change from one type into another/);
     assert.equal(topic.sections[0].title, "Experiments", JSON.stringify(topic.sections));
-    assert.equal(topic.sections[0].open, true);
+    assert.equal(topic.sections[0].open, false);
     const overview = topic.sections.find((section) => section.title === "Technical overview");
     assert.ok(overview && overview.open === false, "the technical overview is there, closed");
     assert.equal(topic.stray, 0, "the overview paragraph is no longer loose in the panel");
     assert.ok(topic.experimentLinks >= 20, `the list of experiments is the answer: ${topic.experimentLinks}`);
-    assert.ok(topic.experimentsTop < 400, `the experiments start on the first screen, got y=${topic.experimentsTop}`);
+    // The number of experiments is on the first screen, and pressing it opens the list.
+    const counted = p.locator('#detail-panel .record-card [data-key="experiments"] .rc-fact-btn');
+    const countedTop = (await counted.boundingBox()).y;
+    assert.ok(countedTop < 400, `the number of experiments is on the first screen, got y=${countedTop}`);
+    await counted.click();
+    const opened = await p.evaluate(() => ({
+      title: document.activeElement.textContent, open: document.activeElement.parentElement.open,
+      links: [...document.activeElement.parentElement.querySelectorAll("a")].filter((a) => a.getBoundingClientRect().height > 0).length,
+    }));
+    assert.match(opened.title, /^Experiments/);
+    assert.equal(opened.open, true);
+    assert.ok(opened.links >= 20, `opened, the list of experiments is shown: ${opened.links}`);
     // The camera shows the world, not the densest region of it: lit places in North
     // America, Europe and Asia are all on screen.
     await p.waitForTimeout(2500);
@@ -573,7 +586,9 @@ async function openResultsControls(page) {
     // How far does a neutrino beam travel? T2K, and the beam on the globe, 295 km.
     await p.goto(`${base}/atlas#/experiment/t2k`);
     await p.locator("#detail-panel h2").waitFor();
-    assert.match(await p.locator("#detail-panel .plain-summary").first().innerText(), /295 km/);
+    const lede = p.locator("#detail-panel .plain-summary").first();
+    if (!/295 km/.test(await lede.innerText())) await p.locator("#detail-panel .lede-more").click();
+    assert.match(await lede.innerText(), /295 km/);
     await ctx.close();
   });
 
@@ -1689,6 +1704,7 @@ async function openResultsControls(page) {
         await p.goto(mapURL(extra), { waitUntil: "domcontentloaded" });
         await p.locator(".leaflet-container").waitFor({ timeout: 20000 });
         await p.locator("[data-feature-row], .map-section").first().waitFor({ timeout: 20000 });
+        await openMapSections(p);
         return { mapContext, p };
       };
 
@@ -3047,6 +3063,7 @@ async function openResultsControls(page) {
       await p.goto(`${base}/atlas#/map/${slug}`, { waitUntil: "domcontentloaded" });
       await p.locator(".leaflet-container").waitFor({ timeout: 20000 });
       await p.locator(".map-section").first().waitFor({ timeout: 20000 });
+      await openMapSections(p);
       await p.waitForTimeout(1500);
       return { mapContext, p };
     };
