@@ -403,7 +403,7 @@ def test_embed_mode_hides_the_chrome_and_keeps_the_open_link() -> None:
     css = _strip_comments(CLASSROOM_CSS.read_text(encoding="utf-8"))
     hidden = css[css.index("html.is-embed .atlas-header .brand"):]
     hidden = hidden[: hidden.index("}")]
-    for selector in (".search-wrap", "#mode-buttons", "#start-card", "#filters-btn"):
+    for selector in (".search-wrap", "#mode-buttons", "#start-card", "#filters-btn", "#start-here-link", "#browse-btn", "#menu-btn"):
         assert selector in hidden, f"embed mode must hide {selector}"
     # The footer goes but for one line: coverage is partial, and an embedded figure must not read as the whole field.
     assert ".atlas-footer" not in hidden, "the footer is not hidden whole in embed mode"

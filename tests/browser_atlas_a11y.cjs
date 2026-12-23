@@ -15,6 +15,7 @@ const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const { openMenu, openBrowse, clickMenu, openStart } = require("./browser_support/atlas_shell.cjs");
 
 const base = process.env.HEP_URL || "http://127.0.0.1:8790";
 const output = process.env.HEP_ATLAS_OUTPUT || path.join(__dirname, "../test-results/atlas");
@@ -312,8 +313,7 @@ function dismissWelcomeByDefault(browserInstance) {
 // The filter groups live in the Filters drawer, which is shut until the header's
 // Filters button opens it (a calm first view). Phone-width pages use a sheet instead.
 async function openFilters(page) {
-  const button = page.locator("#filters-btn");
-  if ((await button.getAttribute("aria-expanded")) !== "true") await button.click();
+  if ((await page.locator("#filters-btn").getAttribute("aria-expanded")) !== "true") await clickMenu(page, "#filters-btn");
   await page.locator("#filters-panel.is-open").waitFor();
   // It slides in: wait until it has stopped, so a click does not land on a moving drawer.
   await page.waitForFunction(() => getComputedStyle(document.getElementById("filters-panel")).transform === "none");
@@ -428,7 +428,7 @@ async function openFilters(page) {
       await page.locator("#key-popover").waitFor();
       await page.keyboard.press("Shift+Tab");
       await page.waitForFunction(() => document.getElementById("key-popover").hidden);
-      assert.equal((await state()).active, "filters-btn", "Shift+Tab goes to the button before it, and closes it");
+      assert.equal((await state()).active, "menu-btn", "Shift+Tab goes to the button before it in the page, and closes it");
       // A click inside the popover is not leaving it, and a click on the button toggles (does not reopen).
       await page.locator("#key-btn").click();
       await page.locator("#key-popover").waitFor();
@@ -439,6 +439,18 @@ async function openFilters(page) {
       await page.waitForTimeout(250);
       assert.equal((await state()).hidden, true, "clicking the Key button again closes it, and it stays closed");
     });
+
+    for (const [name, open] of [["Menu", openMenu], ["Browse", openBrowse]]) {
+      await record(`[${tree.label}] axe: ${name} open`, async () => {
+        await page.goto(`${base}/atlas${dataTree}`);
+        await page.waitForFunction(() => document.querySelectorAll(".atlas-marker").length > 0, { timeout: 15000 });
+        await open(page);
+        const scanned = await runAxe(page, tree.label, `${name} popover (open)`);
+        assert.deepEqual(scanned.violations, [], `expected 0 WCAG axe violations with ${name} open, got ${JSON.stringify(scanned.violations)}`);
+        await page.keyboard.press("Escape");
+        await page.locator(`#${name.toLowerCase()}-popover`).waitFor({ state: "hidden" });
+      });
+    }
 
     await record(`[${tree.label}] axe: timeline moved to a past year`, async () => {
       await page.goto(`${base}/atlas${dataTree}`);
@@ -701,7 +713,7 @@ async function openFilters(page) {
         await exportPage.goto(`${base}/atlas${dataTree}#/view/limits/wimp-si`);
         await exportPage.locator(".lm-svg").waitFor();
         await exportPage.waitForFunction(() => !document.getElementById("export-btn").disabled);
-        await exportPage.locator("#export-btn").click();
+        await clickMenu(exportPage, "#export-btn");
         await exportPage.waitForFunction(() => { const b = document.querySelector(".export-download"); return b && !b.disabled; });
         // The Download button turns from disabled to teal through a colour transition: measure it after.
         await exportPage.waitForFunction(() => document.querySelector(".export-download").getAnimations().length === 0);
@@ -945,8 +957,10 @@ async function openFilters(page) {
       const chipsLive = await kbPage.locator(".filter-chips").getAttribute("aria-live");
       assert.equal(chipsLive, "polite", "the active-filters chip row must be a polite live region");
 
-      // Keyboard route to the drawer: the header's Filters button, Enter, and focus
+      // Keyboard route to the drawer: Menu, Enter, the Filters row, Enter, and focus
       // lands in the drawer.
+      await kbPage.locator("#menu-btn").focus();
+      await kbPage.keyboard.press("Enter");
       await kbPage.locator("#filters-btn").focus();
       await kbPage.keyboard.press("Enter");
       await kbPage.locator("#filters-panel.is-open").waitFor();
@@ -969,17 +983,16 @@ async function openFilters(page) {
       await kbPage.goto(`${base}/atlas${dataTree}`);
       await kbPage.waitForFunction(() => document.querySelectorAll(".atlas-marker").length > 0, { timeout: 15000 });
 
+      await kbPage.locator("#browse-btn").focus();
+      await kbPage.keyboard.press("Enter");
       const topicsBtn = kbPage.locator('.mode-toggle[data-mode="topic"]');
       await topicsBtn.focus();
       await kbPage.keyboard.press("Enter");
       await kbPage.locator("#mode-panel .topic-tree").waitFor();
       await kbPage.keyboard.press("Escape");
       await kbPage.waitForFunction(() => document.getElementById("mode-panel").classList.contains("hidden"));
-      const focusedId = await kbPage.evaluate(() => {
-        const el = document.activeElement;
-        return el && (el.dataset ? el.dataset.mode : null);
-      });
-      assert.equal(focusedId, "topic", "Escape must return focus to the mode button that opened the panel");
+      const focusedId = await kbPage.evaluate(() => document.activeElement && document.activeElement.id);
+      assert.equal(focusedId, "browse-btn", "Escape must return focus to Browse, which holds the button that opened the panel");
       await kbContext.close();
     });
 
@@ -1004,10 +1017,11 @@ async function openFilters(page) {
       const cPage = await cContext.newPage();
       await cPage.goto(`${base}/atlas${dataTree}#/experiment/dune`);
       await cPage.locator("#detail-panel h2").waitFor();
+      await openMenu(cPage);
       const checks = [
         { selector: "#detail-panel .panel-subtitle", min: 4.5, label: "panel subtitle (muted text)" },
         { selector: "#detail-panel .kv-list dt", min: 4.5, label: "key-spec label (muted text)" },
-        { selector: "#data-version-label", min: 4.5, label: "footer data-version label (muted text)" },
+        { selector: "#data-version-label", min: 4.5, label: "Menu data-version label (muted text)" },
         { selector: "#atlas-search", min: 4.5, label: "search input text" },
       ];
       for (const check of checks) {
@@ -1075,7 +1089,7 @@ async function openFilters(page) {
       assert.equal(await startPage.evaluate(() => document.activeElement && document.activeElement.id), "atlas-search",
         "Escape on the first-visit card puts focus in the search box, not on the body");
       // Contrast of the card's own text, measured on the rendered page.
-      await startPage.locator("#start-here-link").click();
+      await openStart(startPage);
       for (const selector of [".start-lede", ".start-question-text", ".start-question-hint", ".start-kicker", ".start-heading"]) {
         const measured = await contrastOf(startPage, `#start-card ${selector}`);
         assert.ok(measured && measured.ratio >= 4.5, `${selector} contrast ${measured && measured.ratio.toFixed(2)}:1 is below 4.5:1`);

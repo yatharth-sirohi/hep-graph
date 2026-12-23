@@ -71,16 +71,6 @@
           </div>
         </div>
         <button type="button" id="key-btn" class="tool-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="key-popover" title="Map key: what the symbols, colours, numbers and lines on the globe mean">Map key</button>
-        <div id="key-popover" class="key-popover" role="dialog" aria-label="Key to the map and the colours" tabindex="-1" hidden>
-          <p class="key-intro">What you see on the globe. Click any symbol to read about that place.</p>
-          <div id="key-body" class="key-body">
-            <div id="marker-legend" class="marker-legend"></div>
-            <div class="key-col">
-              <div id="key-status" class="key-status"></div>
-              <div id="key-globe" class="marker-legend"></div>
-            </div>
-          </div>
-        </div>
         <div class="header-pop">
           <button type="button" id="menu-btn" class="tool-btn" aria-expanded="false" aria-controls="menu-popover"
                   title="Menu: filters, Projector mode, save image, share, help and about">Menu<span id="menu-badge" class="tool-badge" hidden></span></button>
@@ -105,6 +95,18 @@
             <a href="mailto:yatharth-sirohi@uiowa.edu?subject=HEP%20Atlas%3A%20error%20report" class="footer-link menu-row">Report an error</a>
             <a class="brand menu-row" href="/">Back to HEP Graph</a>
             <span id="data-version-label" class="data-version-label"></span>
+          </div>
+        </div>
+        <!-- After Menu, so that Shift+Tab or Tab out of the Key reaches another control or the page,
+             and the Key closes behind it. -->
+        <div id="key-popover" class="key-popover" role="dialog" aria-label="Key to the map and the colours" tabindex="-1" hidden>
+          <p class="key-intro">What you see on the globe. Click any symbol to read about that place.</p>
+          <div id="key-body" class="key-body">
+            <div id="marker-legend" class="marker-legend"></div>
+            <div class="key-col">
+              <div id="key-status" class="key-status"></div>
+              <div id="key-globe" class="marker-legend"></div>
+            </div>
           </div>
         </div>
       </div>

@@ -1,4 +1,5 @@
 /* Question-first entry reuses the collision lab, predictor, sources and exporter. */
+const {openStartMore}=require('./browser_support/atlas_shell.cjs');
 const {chromium,webkit}=require('playwright');const assert=require('node:assert/strict');
 const fs=require('node:fs');const path=require('node:path');const {openPrimary}=require('./browser_support/primary.cjs');
 const engine=process.env.HEP_BROWSER||'chromium',base=process.env.HEP_URL||'http://127.0.0.1:8876';
@@ -9,7 +10,7 @@ const question='Why do colliders reach higher collision energies?';
   const context=await browser.newContext({viewport:mobile?{width:360,height:780}:{width:1440,height:1000},...(mobile?{isMobile:true,hasTouch:true}:{}),reducedMotion:'reduce',acceptDownloads:true});
   const page=await context.newPage();active=page;size=mobile?'360':'desktop';page.setDefaultTimeout(30000);page.on('pageerror',e=>errors.push(e.message));
   const visit=u=>page.goto(u,{waitUntil:'networkidle'});
-  async function openStart(){if(!await page.locator('#start-card').isVisible())await page.locator('#start-here-link').click()}
+  async function openStart(){await openStartMore(page)}
   async function nativePresenterQuestion(title,address,blank=false){
    await visit(`${base}/atlas?data=generated&theme=projector&step=5&present=1&e=1.2&th=15&le=1#/tour/neutrino-beams-through-the-earth`);await page.locator('.tour-question').waitFor();await openStart();
    await page.keyboard.press('Escape');assert.equal(await page.locator('#start-card').isVisible(),false);assert.equal(new URL(page.url()).searchParams.get('present'),'1','Escape closes Start before the presenter');await openStart();

@@ -1,4 +1,5 @@
 /* Historical energy frontier → ideal proton collision energies → primary/export. */
+const {openMenu}=require('./browser_support/atlas_shell.cjs');
 const {chromium,webkit}=require('playwright');const assert=require('node:assert/strict');
 const fs=require('node:fs');const path=require('node:path');const {openPrimary}=require('./browser_support/primary.cjs');
 const engine=process.env.HEP_BROWSER||'chromium',base=process.env.HEP_URL||'http://127.0.0.1:8876';
@@ -36,7 +37,7 @@ const out=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/atl
   const destination=page.url();await visit(destination);await input.waitFor();await check(450);assert.equal(await answer.isVisible(),false);
   const point=page.locator('#ef-chart .ch-point').first();await point.focus();await page.keyboard.press('Enter');await page.waitForURL(u=>u.pathname.startsWith('/atlas/accelerator/'));assert(!new URL(page.url()).searchParams.has('ce'));
   await page.goBack();await input.waitFor();await check(450);
-  const trigger=page.locator(mobile?'#phone-export-btn':'#export-btn');await trigger.focus();await page.keyboard.press('Enter');await page.locator('#export-popover').waitFor();
+  const trigger=page.locator(mobile?'#phone-export-btn':'#export-btn');if(!mobile)await openMenu(page);await trigger.focus();await page.keyboard.press('Enter');await page.locator('#export-popover').waitFor();
   assert.equal(await page.locator('#export-figure').inputValue(),'history');await page.locator('#export-figure').selectOption('collision');
   await page.waitForFunction(()=>!document.querySelector('.export-download')?.disabled&&window.__hepAtlasExport?.last?.title==='Proton collision-energy model');
   const meta=await page.evaluate(()=>window.__hepAtlasExport.last);const notes=meta.footerLines.join('\n');for(const text of ['E = 450 GeV','0.938272','49.2','two accelerated beams','ce=450'])assert(notes.includes(text),text);

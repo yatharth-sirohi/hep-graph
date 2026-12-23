@@ -6,6 +6,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const zlib = require("node:zlib");
+const { openMenu, clickMenu } = require("./browser_support/atlas_shell.cjs");
 const { chromium, webkit, firefox } = require("playwright");
 
 const base = process.env.HEP_URL || "http://127.0.0.1:8790";
@@ -170,6 +171,7 @@ const FAILED = "This part could not be loaded. Check the connection and try agai
     // The button is on once the view's figure is ready (the app has wired it by then).
     await page.waitForFunction(() => window.__hepAtlasExport && !document.getElementById("export-btn").disabled
       && document.querySelector(".view-host svg"));
+    await openMenu(page);
     await button.click();
     const alert = page.locator("#export-popover [role=alert]");
     await alert.waitFor();
@@ -177,8 +179,8 @@ const FAILED = "This part could not be loaded. Check the connection and try agai
     assert.equal(await button.isEnabled(), true);
     await page.keyboard.press("Escape");
     assert.equal(await page.locator("#export-popover").isHidden(), true);
-    assert.equal(await page.evaluate(() => document.activeElement.id), "export-btn");
-    await button.click();
+    assert.equal(await page.evaluate(() => document.activeElement.id), "menu-btn");
+    await clickMenu(page, "#export-btn");
     await alert.waitFor();
     net.blocked = false;
     await page.getByRole("button", { name: "Try again" }).click();

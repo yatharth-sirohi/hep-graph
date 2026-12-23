@@ -1,4 +1,5 @@
 /* Two-flavor learning: selected energy drives both outcomes, with no color dependency. */
+const {openStartMore}=require('./browser_support/atlas_shell.cjs');
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -54,7 +55,7 @@ fs.mkdirSync(out,{recursive:true});
    const source=page.locator('.osc-flavors a[href^="https://t2k-experiment.org/"]');
    assert.equal(await source.getAttribute('href'),'https://t2k-experiment.org/neutrinos/beyond-the-standard-model/');
    await page.reload();await summary.waitFor();await open();await values(1285,5.22);
-   await page.locator('#start-here-link').click();await page.locator('[data-start-action=results]').click();
+   await openStartMore(page);await page.locator('[data-start-action=results]').click();
    await page.goBack();await page.waitForFunction(()=>document.querySelector('#osc-energy')?.value==='5.22');
    await open();await values(1285,5.22);
    if(mobile) {

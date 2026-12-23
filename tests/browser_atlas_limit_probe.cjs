@@ -1,4 +1,5 @@
 /* Published LZ limit → hypothetical point → interpretation → exact primary. */
+const {openMenu}=require('./browser_support/atlas_shell.cjs');
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');const path=require('node:path');
@@ -67,7 +68,7 @@ const out=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/atl
   const method=lab.locator('.limit-probe-method');for(const phrase of ['not a 90% probability','no interpolation','power-constrained','limit_unconstr'])assert((await method.innerText()).includes(phrase),phrase);
   const primary=method.locator('a[href="https://arxiv.org/pdf/2410.17036v3#page=8"]');
   if((engine==='chromium'&&!mobile)||(engine==='webkit'&&mobile))await openPrimary(context,page,{click:async()=>{await primary.focus();await page.keyboard.press('Enter')}},{url:'https://arxiv.org/pdf/2410.17036v3#page=8',engine,viewport:size,output:out,artifactName:'lz-2024-limit',requirePDF:true});
-  await page.bringToFront();const trigger=page.locator(mobile?'#phone-export-btn':'#export-btn');await trigger.focus();await page.keyboard.press('Enter');await page.locator('#export-popover').waitFor();
+  await page.bringToFront();const trigger=page.locator(mobile?'#phone-export-btn':'#export-btn');if(!mobile)await openMenu(page);await trigger.focus();await page.keyboard.press('Enter');await page.locator('#export-popover').waitFor();
   await page.waitForFunction(()=>!document.querySelector('.export-download')?.disabled&&window.__hepAtlasExport?.last?.footerLines.some(n=>n.includes('Hypothetical:')));
   const meta=await page.evaluate(()=>window.__hepAtlasExport.last);const notes=meta.footerLines.join('\n');for(const phrase of ['0.1 × limit','2.1816833824484827e-48','not a measurement','not a detection','2410.17036v3#page=8','155182.v2/t1','wp=40%2C0.1'])assert(notes.includes(phrase),phrase);
   if((engine==='chromium'&&!mobile)||(engine==='webkit'&&mobile)){const pending=page.waitForEvent('download');await page.locator('.export-download').focus();await page.keyboard.press('Enter');const download=await pending;const file=path.join(out,`${engine}-${size}-limit-probe-export.png`);await download.saveAs(file);const bytes=fs.readFileSync(file);assert.equal(bytes.subarray(1,4).toString(),'PNG');assert(bytes.length>15000);assert.equal(bytes.readUInt32BE(16),meta.width);assert.equal(bytes.readUInt32BE(20),meta.height)}

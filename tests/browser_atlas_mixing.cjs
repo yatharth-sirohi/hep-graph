@@ -1,4 +1,5 @@
 /* A selected teaching angle belongs to the existing lab, curve, URL and export. */
+const {clickMenu,openStartMore}=require('./browser_support/atlas_shell.cjs');
 const {chromium,webkit}=require('playwright');const assert=require('node:assert/strict');
 const fs=require('node:fs');const path=require('node:path');const {openPrimary}=require('./browser_support/primary.cjs');
 const engine=process.env.HEP_BROWSER||'chromium',base=process.env.HEP_URL||'http://127.0.0.1:8876';
@@ -37,7 +38,7 @@ const out=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/atl
   assert.equal(new URL(page.url()).searchParams.get('th'),'15');assert.equal(await page.locator('#osc-energy').inputValue(),'5.22');
   await page.goBack();await page.waitForFunction(()=>document.querySelector('#osc-baseline')?.value==='j-parc-neutrino');assert.equal(await angle.inputValue(),'15');
   const saved=page.url();await page.reload({waitUntil:'networkidle'});await angle.waitFor();assert.equal(await angle.inputValue(),'15');
-  await page.locator('#start-here-link').click();await page.locator('[data-start-action=results]').click();await page.waitForURL(/m=results/);assert.equal(new URL(page.url()).searchParams.has('th'),false);
+  await openStartMore(page);await page.locator('[data-start-action=results]').click();await page.waitForURL(/m=results/);assert.equal(new URL(page.url()).searchParams.has('th'),false);
   await page.goBack();await angle.waitFor();assert.equal(await angle.inputValue(),'15');
   if(mobile){
    // macOS WebKit includes native sliders with Option-Tab, as verified on the actual control.
@@ -48,7 +49,7 @@ const out=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/atl
   }else await angle.focus();
   if(mobile)await page.waitForFunction(()=>{const frame=document.querySelector('#view-host').getBoundingClientRect(),a=document.querySelector('#osc-angle').getBoundingClientRect(),p=document.querySelector('.osc-plot').getBoundingClientRect(),e=document.querySelector('#osc-energy').getBoundingClientRect();return e.top>=frame.top&&e.bottom<=frame.bottom&&a.top>=frame.top&&a.bottom<=frame.bottom&&p.top>=frame.top&&p.bottom<=frame.bottom},null,{timeout:5000});
   assert(await page.locator('.osc-lab').evaluate(n=>n.scrollWidth<=n.clientWidth+1));await page.screenshot({path:path.join(out,`${engine}-${size}-mixing.png`)});
-  await page.locator(mobile?'#phone-export-btn':'#export-btn').click();await page.locator('#export-figure').selectOption('oscillation');
+  await (mobile?page.locator('#phone-export-btn').click():clickMenu(page,'#export-btn'));await page.locator('#export-figure').selectOption('oscillation');
   const exportReady=theta=>page.waitForFunction(t=>!document.querySelector('.export-download')?.disabled&&window.__hepAtlasExport?.last?.title==='Oscillation lab'&&window.__hepAtlasExport.last.footerLines.some(s=>s.includes(`θ = ${t}°`)),theta);
   await exportReady(15);let meta=await page.evaluate(()=>window.__hepAtlasExport.last);assert.match(meta.footerLines.join('\n'),/th=15/);assert.match(meta.footerLines.join('\n'),/PDG|pdg.lbl.gov/);
   const pending=page.waitForEvent('download');await page.locator('.export-download').click();await (await pending).saveAs(path.join(out,`${engine}-${size}-mixing15-export.png`));

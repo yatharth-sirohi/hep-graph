@@ -1,4 +1,5 @@
 /* Source-context panel -> existing Fermilab player -> predict/trace -> primary papers. */
+const {clickMenu}=require('./browser_support/atlas_shell.cjs');
 const {chromium,webkit}=require('playwright');const assert=require('node:assert/strict');
 const fs=require('node:fs');const path=require('node:path');const {openPrimary}=require('./browser_support/primary.cjs');
 const engine=process.env.HEP_BROWSER||'chromium';const base=process.env.HEP_URL||'http://127.0.0.1:8876';
@@ -10,7 +11,7 @@ const output=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/
   const page=await context.newPage();page.setDefaultTimeout(30000);page.on('pageerror',e=>errors.push(e.message));
   await page.goto(`${base}/atlas?data=generated&y=2026&r=2025-2026&lv=old-map-level&sel=old-map-feature&theme=projector#/experiment/nova`,{waitUntil:'networkidle'});
   const lesson=page.locator('.status-context a[data-map-step-link]');await lesson.waitFor();
-  if(!mobile){await page.locator('#theme-btn').click();await page.waitForURL(u=>u.searchParams.get('theme')==='standard')}
+  if(!mobile){await clickMenu(page,'#theme-btn');await page.waitForURL(u=>u.searchParams.get('theme')==='standard')}
   const href=await lesson.getAttribute('href');const native=new URL(href,page.url());
   assert.equal(native.pathname,'/atlas/map/fermilab');assert.equal(native.searchParams.get('y'),'2016');assert.equal(native.searchParams.get('proton'),'7');
   assert.equal(native.searchParams.get('data'),'generated');assert.equal(native.searchParams.get('theme'),mobile?'projector':'standard');

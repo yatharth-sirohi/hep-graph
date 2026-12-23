@@ -8,6 +8,7 @@ const playwright = require("playwright");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const { openMenu, clickMenu, clickMode, openStart } = require("./browser_support/atlas_shell.cjs");
 
 const BROWSER_NAME = (process.env.HEP_BROWSER || "chromium").toLowerCase();
 const ENGINES = { chromium: playwright.chromium, firefox: playwright.firefox, webkit: playwright.webkit };
@@ -138,8 +139,7 @@ function dismissWelcomeByDefault(browserInstance) {
 // The filter groups live in the Filters drawer, which is shut until the header's
 // Filters button opens it (a calm first view). Phone-width pages use a sheet instead.
 async function openFilters(page) {
-  const button = page.locator("#filters-btn");
-  if ((await button.getAttribute("aria-expanded")) !== "true") await button.click();
+  if ((await page.locator("#filters-btn").getAttribute("aria-expanded")) !== "true") await clickMenu(page, "#filters-btn");
   await page.locator("#filters-panel.is-open").waitFor();
   // It slides in: wait until it has stopped, so a click does not land on a moving drawer.
   await page.waitForFunction(() => getComputedStyle(document.getElementById("filters-panel")).transform === "none");
@@ -173,7 +173,10 @@ async function openResultsControls(page) {
     await page.locator("canvas").first().waitFor({ timeout: 15000 });
     await page.waitForFunction(() => document.querySelectorAll(".atlas-marker").length > 0, { timeout: 15000 });
     assert.ok(await page.locator("canvas").count() > 0, "expected a <canvas> element");
-    assert.equal(await page.locator("#data-version-label").innerText().then((t) => t.length > 0), true);
+    await openMenu(page);
+    assert.equal(await page.locator("#data-version-label").isVisible(), true, "the data version is in the Menu");
+    assert.match(await page.locator("#data-version-label").innerText(), /data version/);
+    await page.keyboard.press("Escape");
   });
 
   await record("Clicking a facility marker opens its detail panel (never a different one)", async () => {
@@ -317,7 +320,7 @@ async function openResultsControls(page) {
   });
 
   // ---- Start here (static/atlas/js/start.js) ---------------------------------------
-  await record("Start here: a first visit shows a labelled card with a tour row and four real deep links, Escape dismisses it for good, the footer reopens it", async () => {
+  await record("Start here: a first visit shows a labelled card with a tour row and four real deep links, Escape dismisses it for good, Start reopens it", async () => {
     if (process.env.HEP_ATLAS_DATA !== "generated") {
       // The curated questions name records of the real bundle. Against the fixture
       // tree only the rule "an address with a query never opens the card" applies.
@@ -388,18 +391,18 @@ async function openResultsControls(page) {
       }
       assert.match(new URL(p.url()).pathname, expected.url);
       assert.equal(await p.evaluate(() => window.localStorage.getItem("hep-atlas.start-here")), "dismissed");
-      // Reopen from the footer for the next one: it reopens, and aria-expanded follows.
+      // Reopen from Start for the next one: it reopens, and aria-expanded follows.
       await p.locator("#start-here-link").click();
       await p.locator("#start-card").waitFor();
       assert.equal(await p.locator("#start-here-link").getAttribute("aria-expanded"), "true");
     }
     // Escape closes it, and it stays closed on the next cold visit. (The loop above left it
-    // reopened from the footer after the last question.)
+    // reopened from Start after the last question.)
     await p.locator("#start-card").waitFor();
     await p.keyboard.press("Escape");
     await p.waitForFunction(() => document.getElementById("start-card").hidden);
     assert.equal(await p.evaluate(() => document.activeElement && document.activeElement.id), "start-here-link",
-      "Escape returns focus to the footer button that reopened the card, not to the body");
+      "Escape returns focus to the Start button that reopened the card, not to the body");
     await p.goto(`${base}/atlas`);
     await p.waitForFunction(() => document.querySelectorAll(".atlas-marker").length > 0, { timeout: 30000 });
     await p.waitForTimeout(500);
@@ -708,7 +711,7 @@ async function openResultsControls(page) {
       const { ctx, p } = await freshReader();
       await p.goto(`${base}/atlas${dataTree}`);
       await p.waitForFunction(() => document.querySelectorAll(".atlas-marker").length > 0, { timeout: 15000 });
-      await p.locator('#mode-buttons [data-mode="topic"]').click();
+      await clickMode(p, "topic");
       await p.locator(".topic-link", { hasText: "Neutrino oscillations" }).click();
       await p.locator("#detail-panel h2", { hasText: "Neutrino oscillations" }).waitFor();
       // The highlight used to be set by the click and wiped by the route change
@@ -731,7 +734,7 @@ async function openResultsControls(page) {
       const { ctx, p } = await freshReader();
       await p.goto(`${base}/atlas${dataTree}`);
       await p.waitForFunction(() => document.querySelectorAll(".atlas-marker").length > 0, { timeout: 15000 });
-      await p.locator('#mode-buttons [data-mode="results"]').click();
+      await clickMode(p, "results");
       await p.locator("#results-mode-list li").first().waitFor();
       await openResultsControls(p);
       await p.selectOption("#results-filter-topic", "topic:higgs-physics");
@@ -893,7 +896,7 @@ async function openResultsControls(page) {
       });
       await p.goto(`${base}/atlas${dataTree}`);
       await p.waitForFunction(() => document.querySelectorAll(".atlas-marker").length > 0, { timeout: 15000 });
-      await p.locator("#share-link").click();
+      await clickMenu(p, "#share-link");
       const field = p.locator("#share-status input.share-url");
       await field.waitFor();
       assert.equal(await field.getAttribute("readonly"), "");
@@ -1322,7 +1325,7 @@ async function openResultsControls(page) {
     // Opens the Export popover, picks a size, waits for the preview, downloads, and
     // returns what the PNG holds.
     const exportAs = async (p, preset) => {
-      if (await p.locator("#export-popover").isHidden()) await p.locator("#export-btn").click();
+      if (await p.locator("#export-popover").isHidden()) await clickMenu(p, "#export-btn");
       await p.locator("#export-popover").waitFor({ state: "visible" });
       await p.locator(`input[name="export-size"][value="${preset}"]`).check();
       await p.waitForFunction(() => {
@@ -1397,8 +1400,8 @@ async function openResultsControls(page) {
       }
       await p.keyboard.press("Escape");
       assert.equal(await p.locator("#export-popover").isHidden(), true, "Escape closes the dialog");
-      assert.equal(await p.evaluate(() => document.activeElement && document.activeElement.id), "export-btn",
-        "focus returns to the Export button");
+      assert.equal(await p.evaluate(() => document.activeElement && document.activeElement.id), "menu-btn",
+        "focus returns to Menu, which holds the Save image row");
       await exportCtx.close();
 
       if (!exportMaps.length) { console.log("SKIP: export of a local map — this tree publishes no maps."); return; }
@@ -3402,7 +3405,7 @@ async function openResultsControls(page) {
     await noGlContext.close();
   });
 
-  await record("Footer links: Methodology and the coverage-report link resolve to about.html, Report an error is an e-mail link", async () => {
+  await record("Footer links: Partial coverage stays in the footer, Methodology and Report an error are in the Menu, and every one resolves", async () => {
     // The shared top-level `context`/`page` were deliberately closed above
     // (see the comment before "Without WebGL2..."), so this and every
     // remaining check opens its own context.
@@ -3410,6 +3413,14 @@ async function openResultsControls(page) {
     const footerPage = await footerContext.newPage();
     await footerPage.goto(`${base}/atlas${dataTree}`);
     await footerPage.waitForFunction(() => document.querySelectorAll(".atlas-marker").length > 0, { timeout: 15000 });
+    const partial = footerPage.locator(".atlas-footer a.footer-coverage");
+    assert.equal(await partial.isVisible(), true, "the partial-coverage link is always on screen");
+    assert.equal((await partial.innerText()).trim(), "Partial coverage");
+    assert.equal(await partial.getAttribute("href"), "/atlas/about.html#coverage");
+    await openMenu(footerPage);
+    for (const name of ["Methodology", "Report an error"]) {
+      assert.equal(await footerPage.getByRole("link", { name }).isVisible(), true, `${name} is in the Menu`);
+    }
     const methodologyHref = await footerPage.locator("a.footer-link", { hasText: "Methodology" }).getAttribute("href");
     assert.equal(methodologyHref, "/atlas/about.html");
     const reportHref = await footerPage.locator("a.footer-link", { hasText: "Report an error" }).getAttribute("href");
@@ -4815,6 +4826,8 @@ async function openResultsControls(page) {
       const { ctx, p } = await viewContext();
       await p.goto(viewURL(""));
       await p.waitForFunction(() => document.querySelectorAll(".atlas-marker").length > 0, { timeout: 30000 });
+      await p.locator("#browse-btn").click();
+      assert.equal(await p.locator('#mode-buttons [data-mode="docs"]').isVisible(), true, "Browse is open");
       assert.equal(await p.locator("#tours-mode-btn").isHidden(), true);
       await ctx.close();
     });
@@ -5093,6 +5106,7 @@ async function openResultsControls(page) {
       await p.waitForTimeout(600);
       assert.deepEqual(requested.filter((url) => /tours\.json/.test(url)), [], "the cold load does not fetch the tours");
       // The header's Tours button lists every tour with its length and a way in.
+      await p.locator("#browse-btn").click();
       assert.equal(await p.locator("#tours-mode-btn").isVisible(), true);
       await p.locator("#tours-mode-btn").click();
       await p.locator(".tour-list .tour-row").first().waitFor();
@@ -5106,7 +5120,7 @@ async function openResultsControls(page) {
       // Presenting from the list opens the tour in presenter mode.
       await p.locator(".tour-close").click();
       await p.locator("#tour-card").waitFor({ state: "hidden" });
-      await p.locator("#tours-mode-btn").click();
+      await clickMode(p, "tours");
       await p.locator(".tour-row", { hasText: higgs.name }).locator("a.tour-start-present").click();
       await p.waitForFunction(() => document.body.classList.contains("is-presenting"));
       await p.locator(".tour-close").click();
