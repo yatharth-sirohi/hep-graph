@@ -1362,6 +1362,8 @@ def size_text(bundle: dict) -> str:
 
 
 def _layer_words(layer: dict, geoms: dict) -> str:
+    if layer['geom']['kind'] == 'ground_units' and layer['geom']['count'] == 1:
+        return 'one on the ground'
     g = _measured(layer)
     kind = g['kind']
     # A mirrored part that starts at the middle is one long part, not a pair.
@@ -1386,8 +1388,6 @@ def _layer_words(layer: dict, geoms: dict) -> str:
         return f'{g["count"]} coils, {_metres(2 * g["r1"])} across and {_metres(g["z1"] - g["z0"])} long'
     if kind == 'strings':
         return f'{g["count"]:,} strings from {_metres(-g["y1"])} to {_metres(-g["y0"])} below the surface'
-    if kind == 'ground_units' and g['count'] == 1:
-        return 'one on the ground'
     if kind == 'ground_units':
         return f'{g["count"]:,} stations on the ground, {_metres(g["spacing"])} apart'
     if kind == 'surface_units':
