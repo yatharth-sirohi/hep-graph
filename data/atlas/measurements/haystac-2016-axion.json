@@ -1,0 +1,64 @@
+{
+  "date": "2016-10-08",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1610.02580, submission history",
+  "date_quote": "Submitted on 8 Oct 2016 (v1)",
+  "experiment_id": "experiment:haystac",
+  "experiment_name": null,
+  "label": "HAYSTAC first results (2016)",
+  "paper": {
+    "arxiv": "1610.02580",
+    "doi": "10.1103/PhysRevLett.118.061302",
+    "journal": "Phys. Rev. Lett. 118, 061302 (2017)",
+    "title": "First results from a microwave cavity axion search at 24 micro-eV"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "23.55",
+        "24.0"
+      ],
+      "as_written_y": "2 × 10−14",
+      "confidence": "verified",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        }
+      },
+      "definition": "All of dark matter is axions",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "at least 90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1610.02580, abstract; \"≥ 90% confidence\" in the text",
+      "panel": "main",
+      "quote": "We exclude axion models with two-photon coupling gaγγ & 2 × 10−14 GeV−1 over the range 23.55 < ma < 24.0 µeV",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        2.355e-05,
+        2.4e-05
+      ],
+      "y": 2e-14
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "HAYSTAC 2016",
+  "slug": "haystac-2016-axion",
+  "sources": [
+    "src:plots-haystac-2016"
+  ],
+  "superseded_by": "haystac-2018-axion",
+  "type": "measurement"
+}

@@ -1,0 +1,116 @@
+{
+  "date": "2020-08-04",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2008.01853, submission history",
+  "date_quote": "Submitted on 4 Aug 2020",
+  "experiment_id": "experiment:haystac",
+  "experiment_name": null,
+  "label": "HAYSTAC with squeezed states (2020)",
+  "paper": {
+    "arxiv": "2008.01853",
+    "doi": "10.1038/s41586-021-03226-7",
+    "journal": null,
+    "title": "A quantum-enhanced search for dark matter axions"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "16.96",
+        "17.12"
+      ],
+      "as_written_y": "1.38",
+      "confidence": "derived",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        },
+        "y": {
+          "inputs": {
+            "line": "qcd-axion-2015-coupling#ksvz",
+            "mass": 1.712e-05
+          },
+          "rule": "ksvz-multiple"
+        }
+      },
+      "definition": "All of dark matter is axions",
+      "excluded": "above",
+      "key": "low",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": "bayesian",
+        "value": 0.9
+      },
+      "locator": "arXiv:2008.01853, abstract",
+      "note": "The paper gives 1.38 times the KSVZ coupling. Drawn at the model line for 17.12 µeV, the heaviest mass of the range, so the bar claims no more than the paper.",
+      "panel": "main",
+      "quote": "combined $16.96-17.12$ and $17.14-17.28\\space\\mu\\text{eV}/c^2$ mass window for axion-photon couplings above $g_{\\gamma} = 1.38\\times g_{\\gamma}^\\text{KSVZ}$, reporting exclusion at the 90% level",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        1.696e-05,
+        1.712e-05
+      ],
+      "y": 9.213984e-15
+    },
+    {
+      "as_written_x": [
+        "17.14",
+        "17.28"
+      ],
+      "as_written_y": "1.38",
+      "confidence": "derived",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        },
+        "y": {
+          "inputs": {
+            "line": "qcd-axion-2015-coupling#ksvz",
+            "mass": 1.728e-05
+          },
+          "rule": "ksvz-multiple"
+        }
+      },
+      "definition": "All of dark matter is axions",
+      "excluded": "above",
+      "key": "high",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": "bayesian",
+        "value": 0.9
+      },
+      "locator": "arXiv:2008.01853, abstract",
+      "note": "The paper gives 1.38 times the KSVZ coupling. Drawn at the model line for 17.28 µeV, the heaviest mass of the range, so the bar claims no more than the paper.",
+      "panel": "main",
+      "quote": "combined $16.96-17.12$ and $17.14-17.28\\space\\mu\\text{eV}/c^2$ mass window for axion-photon couplings above $g_{\\gamma} = 1.38\\times g_{\\gamma}^\\text{KSVZ}$, reporting exclusion at the 90% level",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        1.714e-05,
+        1.728e-05
+      ],
+      "y": 9.300096e-15
+    }
+  ],
+  "result_id": "result:haystac-squeezed-state-axion-search-2020",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "HAYSTAC 2020",
+  "slug": "haystac-2020-axion",
+  "sources": [
+    "src:haystac-squeezed-state-axion-search-2020"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

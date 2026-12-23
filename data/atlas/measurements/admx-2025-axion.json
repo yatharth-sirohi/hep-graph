@@ -1,0 +1,72 @@
+{
+  "date": "2025-04-09",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2504.07279, submission history",
+  "date_quote": "Submitted on 9 Apr 2025 (v1)",
+  "experiment_id": "experiment:admx",
+  "experiment_name": null,
+  "label": "ADMX, 1.10 to 1.31 GHz (2025)",
+  "paper": {
+    "arxiv": "2504.07279",
+    "doi": "10.1103/d7mg-6sqq",
+    "journal": "Phys. Rev. Lett. 135, 191001 (2025)",
+    "title": "Search for Axion Dark Matter from 1.1 to 1.3 GHz with ADMX"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "4.54",
+        "5.41"
+      ],
+      "as_written_y": "KSVZ",
+      "confidence": "derived",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        },
+        "y": {
+          "inputs": {
+            "line": "qcd-axion-2015-coupling#ksvz",
+            "mass": 5.41e-06
+          },
+          "rule": "model-line"
+        }
+      },
+      "definition": "Excludes the KSVZ model; gaps at mode crossings",
+      "excluded": "above",
+      "key": "ksvz",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2504.07279, introduction and summary; 90% confidence level in the limit-setting section",
+      "note": "The paper prints no coupling: it excludes KSVZ axions. Drawn at the model line for 5.41 µeV, the heaviest mass of the range, so the bar claims no more than the paper.",
+      "panel": "main",
+      "quote": "covering the frequency range from 1.10-1.31 GHz (4.54-5.41 µeV), over which we achieved sensitivity ... These limits exclude KSVZ axions even at fractional dark matter densities",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        4.54e-06,
+        5.41e-06
+      ],
+      "y": 2.1099e-15
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ADMX 2025",
+  "slug": "admx-2025-axion",
+  "sources": [
+    "src:axions-admx-prl-2025-1p1-1p3ghz"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

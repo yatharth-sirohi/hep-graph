@@ -1,0 +1,64 @@
+{
+  "date": "2022-11-05",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2211.02902, submission history",
+  "date_quote": "Submitted on 5 Nov 2022",
+  "experiment_id": null,
+  "experiment_name": "CAST-CAPP",
+  "label": "CAST-CAPP haloscope (2022)",
+  "paper": {
+    "arxiv": "2211.02902",
+    "doi": "10.1038/s41467-022-33913-6",
+    "journal": "Nature Commun. 13, 6180 (2022)",
+    "title": "Search for Dark Matter Axions with CAST-CAPP"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "19.74",
+        "22.47"
+      ],
+      "as_written_y": "8 × 10−14",
+      "confidence": "verified",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        }
+      },
+      "definition": "Best value (\"down to\"); weaker elsewhere in the range",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2211.02902, abstract",
+      "panel": "main",
+      "quote": "in the 19.74 µeV to 22.47 µeV mass range ... we exclude axion-photon couplings for virialized galactic axions down to gaγγ = 8 × 10−14 GeV−1 at the 90% confidence level",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        1.974e-05,
+        2.247e-05
+      ],
+      "y": 8e-14
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CAST-CAPP 2022",
+  "slug": "cast-capp-2022-axion",
+  "sources": [
+    "src:plots-cast-capp-2022"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

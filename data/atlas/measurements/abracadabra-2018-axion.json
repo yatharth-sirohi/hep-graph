@@ -1,0 +1,56 @@
+{
+  "date": "2018-10-29",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1810.12257, submission history",
+  "date_quote": "Submitted on 29 Oct 2018 (v1)",
+  "experiment_id": "experiment:abracadabra",
+  "experiment_name": null,
+  "label": "ABRACADABRA-10 cm, first results (2018)",
+  "paper": {
+    "arxiv": "1810.12257",
+    "doi": "10.1103/PhysRevLett.122.121802",
+    "journal": "Phys. Rev. Lett. 122, 121802 (2019)",
+    "title": "First Results from ABRACADABRA-10 cm: A Search for Sub-$\\mu$eV Axion Dark Matter"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "3.1 × 10−10",
+        "8.3 × 10−9"
+      ],
+      "as_written_y": "3.3 × 10−9",
+      "confidence": "verified",
+      "definition": "Limit over the whole range; all of dark matter is axions",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:1810.12257, conclusion; 95% C.L. in the abstract",
+      "panel": "main",
+      "quote": "mass range 3.1 × 10−10 eV – 8.3 × 10−9 eV and place upper limits on the axion-photon coupling gaγγ of at least 3.3 × 10−9 GeV−1 over the full mass range",
+      "series": "broadband",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        3.1e-10,
+        8.3e-09
+      ],
+      "y": 3.3e-09
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ABRACADABRA 2018",
+  "slug": "abracadabra-2018-axion",
+  "sources": [
+    "src:axions-abracadabra-prl-2019-first-results"
+  ],
+  "superseded_by": "abracadabra-2021-axion",
+  "type": "measurement"
+}

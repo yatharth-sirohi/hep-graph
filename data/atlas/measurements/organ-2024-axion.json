@@ -1,0 +1,65 @@
+{
+  "date": "2024-07-26",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2407.18586, submission history",
+  "date_quote": "Submitted on 26 Jul 2024 (v1)",
+  "experiment_id": null,
+  "experiment_name": "ORGAN",
+  "label": "ORGAN-Q around 26 µeV (2024)",
+  "paper": {
+    "arxiv": "2407.18586",
+    "doi": "10.1103/PhysRevD.111.095007",
+    "journal": "Phys. Rev. D 111, 095007 (2025)",
+    "title": "Near-quantum-limited axion dark matter search with the ORGAN experiment around 26 $\\mu$eV"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "25.45",
+        "26.27"
+      ],
+      "as_written_y": "2.8\\times10^{-13}",
+      "confidence": "verified",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        }
+      },
+      "definition": "All of dark matter is axions",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2407.18586, abstract",
+      "note": "The abstract prints the number without its unit, GeV^-1.",
+      "panel": "main",
+      "quote": "Covering the $25.45 - 26.27\\,\\mu\\text{eV}$ ... with $|g_{a\\gamma\\gamma}| \\gtrsim 2.8\\times10^{-13}$ at a 95\\% confidence level",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        2.545e-05,
+        2.627e-05
+      ],
+      "y": 2.8e-13
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ORGAN 2024",
+  "slug": "organ-2024-axion",
+  "sources": [
+    "src:plots-organ-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

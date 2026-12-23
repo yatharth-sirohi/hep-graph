@@ -1,0 +1,116 @@
+{
+  "date": "2024-09-13",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2409.08998, submission history",
+  "date_quote": "Submitted on 13 Sep 2024 (v1)",
+  "experiment_id": "experiment:haystac",
+  "experiment_name": null,
+  "label": "HAYSTAC phase 2 (2024)",
+  "paper": {
+    "arxiv": "2409.08998",
+    "doi": "10.1103/PhysRevLett.134.151006",
+    "journal": "Phys. Rev. Lett. 134, 151006 (2025)",
+    "title": "Dark Matter Axion Search with HAYSTAC Phase II"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "17.28",
+        "18.44"
+      ],
+      "as_written_y": "2.75",
+      "confidence": "derived",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        },
+        "y": {
+          "inputs": {
+            "line": "qcd-axion-2015-coupling#ksvz",
+            "mass": 1.844e-05
+          },
+          "rule": "ksvz-multiple"
+        }
+      },
+      "definition": "All of dark matter is axions",
+      "excluded": "above",
+      "key": "low",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": "bayesian",
+        "value": 0.9
+      },
+      "locator": "arXiv:2409.08998, abstract",
+      "note": "The paper gives 2.75 times the KSVZ coupling. Drawn at the model line for 18.44 µeV, the heaviest mass of the range, so the bar claims no more than the paper.",
+      "panel": "main",
+      "quote": "mass ranges 17.28–18.44 µeV and 18.71–19.46 µeV. No statistically significant evidence of an axion signal was observed, excluding couplings |gγ | ≥ 2.75×|gγKSVZ | and |gγ | ≥ 2.96×|gγKSVZ | at the 90% confidence level",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        1.728e-05,
+        1.844e-05
+      ],
+      "y": 1.97769e-14
+    },
+    {
+      "as_written_x": [
+        "18.71",
+        "19.46"
+      ],
+      "as_written_y": "2.96",
+      "confidence": "derived",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        },
+        "y": {
+          "inputs": {
+            "line": "qcd-axion-2015-coupling#ksvz",
+            "mass": 1.946e-05
+          },
+          "rule": "ksvz-multiple"
+        }
+      },
+      "definition": "All of dark matter is axions",
+      "excluded": "above",
+      "key": "high",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": "bayesian",
+        "value": 0.9
+      },
+      "locator": "arXiv:2409.08998, abstract",
+      "note": "The paper gives 2.96 times the KSVZ coupling. Drawn at the model line for 19.46 µeV, the heaviest mass of the range, so the bar claims no more than the paper.",
+      "panel": "main",
+      "quote": "mass ranges 17.28–18.44 µeV and 18.71–19.46 µeV. No statistically significant evidence of an axion signal was observed, excluding couplings |gγ | ≥ 2.75×|gγKSVZ | and |gγ | ≥ 2.96×|gγKSVZ | at the 90% confidence level",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        1.871e-05,
+        1.946e-05
+      ],
+      "y": 2.2464624e-14
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "HAYSTAC 2024",
+  "slug": "haystac-2024-axion",
+  "sources": [
+    "src:axions-haystac-prl-2025-phase-ii"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
