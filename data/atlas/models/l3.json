@@ -50,7 +50,7 @@
           "dimension": "length",
           "display": "5930 mm",
           "locator": "JINST 3 S08002, table 2.2, L3 solenoid magnet characteristics",
-          "note": "",
+          "note": "Inner radius of the coil. The same paper gives 5.75 m as the radius of the space inside.",
           "quote": "Inner radius of coil … 5930",
           "sources": [
             "src:colliders-lhc-alice-detector-jinst-2008"
@@ -64,7 +64,7 @@
       "name": "Magnet (coil and yoke)",
       "role": "magnet",
       "shape": "tube",
-      "what": "L3's large warm magnet, which surrounded the whole L3 detector. ALICE later reused it."
+      "what": "The room-temperature solenoid magnet built for the L3 experiment at LEP, with an eight-sided coil and steel yoke. ALICE now reuses it."
     }
   ],
   "level": "shell",
@@ -74,8 +74,8 @@
       "reason": "This outline shows only the magnet."
     },
     {
-      "name": "Muon chambers on the magnet doors",
-      "reason": "No size for them is given in the source used here."
+      "name": "The magnet's end doors",
+      "reason": "The drawing is a tube with open ends. The real yoke is closed by doors, whose own size is not given in the source used here."
     }
   ],
   "schema": "hep-atlas/0.2",
