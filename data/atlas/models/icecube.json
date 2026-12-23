@@ -158,28 +158,13 @@
           "unit": "",
           "value": 8,
           "verified_at": "2026-12-22"
-        },
-        "units_per_string": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "count",
-          "display": "10 sensors",
-          "locator": "arXiv:1612.05093, section 1.1.2 (PDF page 9)",
-          "note": "",
-          "quote": "The remaining 10 DOMs are deployed at",
-          "sources": [
-            "src:icecube-detector-paper-jinst-2017"
-          ],
-          "unit": "",
-          "value": 10,
-          "verified_at": "2026-12-22"
         }
       },
       "id": "deepcore-veto-cap",
       "name": "DeepCore veto cap",
       "role": "veto",
       "shape": "string_array",
-      "what": "The upper sensors of the DeepCore strings. They help reject muons arriving from above."
+      "what": "The upper ten sensors of each DeepCore string, 10 m apart, which help reject muons from above. The band shows the depth limits the paper states, not sensor positions."
     },
     {
       "dims": {

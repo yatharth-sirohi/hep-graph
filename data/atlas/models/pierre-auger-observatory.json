@@ -217,7 +217,7 @@
       "name": "Infill array, 750 m spacing",
       "role": "photodetectors",
       "shape": "surface_array",
-      "what": "Water tanks set closer together in one corner, to catch the smaller showers of lower-energy cosmic rays."
+      "what": "Water tanks set closer together over a smaller area, to catch the smaller showers of lower-energy cosmic rays."
     },
     {
       "dims": {
@@ -289,6 +289,14 @@
     {
       "name": "AugerPrime scintillators and antennas",
       "reason": "Added after the configuration shown here."
+    },
+    {
+      "name": "Atmospheric monitoring installations",
+      "reason": "Weather stations, lasers and lidars that check the air; no sizes or positions were taken from the paper."
+    },
+    {
+      "name": "Communications and data acquisition",
+      "reason": "The radio links and computers that collect the data; no sizes to draw."
     }
   ],
   "schema": "hep-atlas/0.2",

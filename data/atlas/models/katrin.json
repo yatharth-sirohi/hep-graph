@@ -3,7 +3,8 @@
     "locator": "arXiv:2103.04755, figure 1 caption (PDF page 8)",
     "quote": "The overall length of the setup is about 70 m.",
     "sources": [
-      "src:geo-kit-katrin-design-paper"
+      "src:geo-kit-katrin-design-paper",
+      "src:geo-kit-katrin-aircoil-2013"
     ],
     "text": "The beam line as built, described in the 2021 design and commissioning paper; air coil positions from the 2013 coil design paper."
   },
@@ -1240,6 +1241,14 @@
     {
       "name": "Earth-field compensation coils",
       "reason": "Loops of wire, not a solid part."
+    },
+    {
+      "name": "Calibration, monitoring and control",
+      "reason": "Calibration sources, monitors and computing systems; no sizes or positions to draw."
+    },
+    {
+      "name": "Tritium loop system",
+      "reason": "Pipework that circulates the gas; no sizes or positions were found."
     }
   ],
   "schema": "hep-atlas/0.2",
