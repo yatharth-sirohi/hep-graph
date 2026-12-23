@@ -346,6 +346,7 @@ export function createStage(container, {
         entry.group.add(points);
       }
     }
+    entry.units = offsets.length;
     entry.lines = solids.lines.flat(2);
     for (const [a, b] of solids.lines) {
       measured.push({ min: a.map((v, i) => Math.min(v, b[i])), max: a.map((v, i) => Math.max(v, b[i])) });
@@ -791,6 +792,7 @@ export function createStage(container, {
       layers: layers.map((e) => ({
         id: e.id, role: e.layer.role, ghost: Boolean(e.layer.ghost), seeThrough: e.seeThrough,
         enlarged: e.enlarged, visible: e.visible, opacity: e.opacity, colour: e.colour,
+        units: e.units, strings: e.lines.length / 6,
         box: e.drawn && { min: [...e.drawn.min], max: [...e.drawn.max] },
       })),
       figures: figureGroup.children.map((figure) => {
