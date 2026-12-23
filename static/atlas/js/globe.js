@@ -53,6 +53,10 @@ const FACILITY_CLUSTER_ALTITUDE = 0.6;
 // "medium zoom: experiments/sites"); at or above it only facility-tier
 // markers (individual or clustered) are drawn.
 const SITE_VISIBLE_ALTITUDE = 1.3;
+// Below this altitude facilities and beams are named at rest. At or above it a name
+// appears only for the marker that is hovered, keyboard-focused or selected (cluster
+// numbers always show). It equals SITE_VISIBLE_ALTITUDE, so names arrive with the sites.
+export const LABEL_ALTITUDE = SITE_VISIBLE_ALTITUDE;
 // At or below this altitude, clustering is disabled outright — every
 // facility/institution renders as its own marker, however close together.
 // This is what makes cluster expansion *terminate*: whatever altitude an
@@ -1663,6 +1667,7 @@ export function createGlobe(container, {
     const stage = container.getBoundingClientRect();
     if (!stage.width || !stage.height) return { pending };
     const items = [];
+    const hide = new Map(); // element -> true/false (marker) or { hidden, ... } (beam)
     const pov = globe.pointOfView();
     const horizonDeg = (Math.acos(1 / (1 + pov.altitude)) * 180) / Math.PI;
     const limbDeg = LIMB_LABEL_FRACTION * horizonDeg;
@@ -1683,7 +1688,10 @@ export function createGlobe(container, {
       const selected = el.classList.contains('is-selected');
       const hovered = el.matches(':hover') || el === document.activeElement;
       const cluster = !!meta.cluster;
-      const labelled = selected || hovered || cluster || meta.tier === 'facility';
+      const labelled = selected || hovered || cluster || (meta.tier === 'facility' && pov.altitude < LABEL_ALTITUDE);
+      // A facility that is not named at this height has its caption hidden; hover and
+      // keyboard focus still show it (atlas.css).
+      if (!labelled && meta.tier === 'facility') hide.set(el, true);
       const label = labelled ? el.querySelector('.atlas-marker-label') : null;
       const nearLimb = !!meta.pos
         && greatCircleDeg(pov.lat, pov.lng, meta.pos.lat, meta.pos.lng) > limbDeg;
@@ -1760,7 +1768,6 @@ export function createGlobe(container, {
     }));
     const orderIndex = new Map(order.map((it, i) => [it, i]));
     const placed = [];
-    const hide = new Map(); // element -> true/false (marker) or { hidden, ... } (beam)
     const moves = new Map(); // element -> placement of a selected caption
     // LABEL_BUDGET (spec §70) caps how many captions are on screen at once;
     // clusters, the selection and the hovered marker are always inside it.
@@ -1774,6 +1781,10 @@ export function createGlobe(container, {
         const idle = !it.selected && !it.hovered;
         // While a beam is the subject, the other beams' labels stay out of its way
         // (hover or focus still brings one up).
+        // High up, a beam is named only on hover, focus or selection. Its pill then stays
+        // focusable but unseen (is-resting, globe.css), so the keyboard still reaches it.
+        decision.resting = idle && pov.altitude >= LABEL_ALTITUDE;
+        if (decision.resting) continue;
         if (idle && (it.lengthPx < Math.max(BEAM_LABEL_MIN_PX, it.shortW * 0.9) || budgetLeft <= 0 || beamIsSubject)) continue;
         // The full name when the arc is long enough to carry it (or the beam is the
         // one a panel is open for), else the distance alone: a short label is tried
@@ -1860,8 +1871,9 @@ export function createGlobe(container, {
       el.style.setProperty('--label-y', `${spot.dy.toFixed(1)}px`);
       applyLeader(el, it.leader, spot, it.half + RING_REACH - 3, it.cx, it.cy);
     }
-    for (const { it, hidden, short, spot } of beamDecisions) {
+    for (const { it, hidden, short, spot, resting } of beamDecisions) {
       const { outer, pill, leader } = it.parts;
+      outer.classList.toggle('is-resting', !!resting);
       labelHidden.set(it.name, hidden);
       if (outer.classList.contains('is-label-hidden') !== hidden) outer.classList.toggle('is-label-hidden', hidden);
       if (outer.classList.contains('is-short') !== short) outer.classList.toggle('is-short', short);

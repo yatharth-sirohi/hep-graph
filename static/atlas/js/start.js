@@ -1,13 +1,15 @@
-// start.js — the "Start here" card.
+// start.js — the front door (#start-card).
 //
 // A first visit (a bare /atlas: no hash, no query, nothing remembered) opens on a
-// card over the stage that says what the Atlas is and offers four ways in that all
-// work today: a question (each a real deep link), the Results view, the search box,
-// and the globe itself. The header's "Start" button reopens it. Return visitors
+// card over the stage with four picture tiles (a detector to walk into, a beam, the
+// underground, the big results), each a real deep link, and the globe itself. The
+// questions, the tour, the how-to, Browse results and Search are one click down in
+// "Questions and help". The header's "Start" button reopens it with that closed; the
+// Menu's "Questions, tours and help" opens it with that open. Return visitors
 // and anyone arriving through a shared link — which always carries a hash or a query
 // — never see it unasked.
 //
-// A "Take a tour" row leads the options when the data build carries guided tours (js/tours.js):
+// A "Take a tour" row leads those options when the data build carries guided tours (js/tours.js):
 // it opens the Tours list. The row is hidden otherwise, and its text counts the tours.
 //
 // The card is a non-modal dialog: labelled, described, focused when it opens,
@@ -24,9 +26,9 @@ export const STORAGE_KEY = 'hep-atlas.start-here';
 
 // The camera the globe frames behind the card, for a globe that can be told where to
 // look (`globeApi.showView`): North America and the western edge of Europe, one hemisphere
-// that holds Fermilab, its neutrino beam to South Dakota (drawn, labelled "1,285 km", and
-// the first thing a visitor can click) and CERN with Gran Sasso at the far limb. Lower
-// than the old whole-Atlantic marble (2.6), where no beam was long enough to draw.
+// that holds Fermilab, its neutrino beam to South Dakota and CERN with Gran Sasso at the far
+// limb. Nothing is named at this height (globe.js LABEL_ALTITUDE): the glyphs, the cluster
+// numbers and the beam arcs are what show.
 export const FIRST_VIEW = { lat: 44, lng: -70, altitude: 1.8 };
 
 function readDismissed() {
@@ -69,6 +71,7 @@ export function createStartHere({
       hint.textContent = `${tourCount} short, sourced walk${tourCount === 1 ? '' : 's'} through the Atlas, each with a question or two on the way`;
     }
   }
+  const more = card.querySelector('#start-more');
   let opener = null;
   let before = null; // what had focus when the card opened, for a card that was opened by no control
   let lastRoute = null;
@@ -99,9 +102,13 @@ export function createStartHere({
     before = document.activeElement && document.activeElement !== document.body && !card.contains(document.activeElement)
       ? document.activeElement : null;
     card.hidden = false;
+    // Set on every opening, so what was open last time never carries over.
+    const help = !!helpButton && trigger === helpButton;
+    if (more) more.open = help;
+    card.scrollTop = 0;
     for (const button of openers) button.setAttribute('aria-expanded', 'true');
     lastRoute = routeKey(state.get());
-    card.focus({ preventScroll: true });
+    (help && more ? more.querySelector('summary') : card).focus({ preventScroll: true });
     if (frame) frameGlobe();
   }
 
