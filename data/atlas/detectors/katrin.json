@@ -69,9 +69,25 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:katrin-official-site",
-    "src:katrin-arxiv-2406-13516"
+    "src:katrin-arxiv-2406-13516",
+    "src:geo-kit-katrin-design-paper"
   ],
   "specs": {
+    "length": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 70 m",
+      "locator": "arXiv:2103.04755, figure 1 caption (PDF page 8)",
+      "note": "The whole beam line from the rear system to the detector.",
+      "quote": "The overall length of the setup is about 70 m.",
+      "sources": [
+        "src:geo-kit-katrin-design-paper"
+      ],
+      "unit": "m",
+      "value": 70,
+      "verified_at": "2026-12-22"
+    },
     "main_spectrometer_diameter": {
       "approx": false,
       "confidence": "verified",

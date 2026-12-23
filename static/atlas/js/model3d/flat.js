@@ -8,7 +8,7 @@
 import { PERSON_HEIGHT_M } from '../views/scale-detectors.js';
 import { WORDS, formatNumber } from './describe.js';
 import { ROLES, roleColour, roleLabel, stageColours } from './palette.js';
-import { boundsOf, geomBounds, planeCentres, solidsOf, stringLayout } from './shapes.js';
+import { DRAWING, azimuthSpans, boundsOf, geomBounds, planeCentres, solidsOf, spanAngles, stringLayout } from './shapes.js';
 
 const rect = (u0, u1, v0, v1) => ({ type: 'polygon', points: [[u0, v0], [u1, v0], [u1, v1], [u0, v1]] });
 const ringPoints = (cu, cv, r, n = 72) => Array.from({ length: n }, (_, i) => {
@@ -24,6 +24,39 @@ const hollowRect = (u0, u1, v0, v1, wall) => ({
   hole: wall > 0 && 2 * wall < Math.min(u1 - u0, v1 - v0)
     ? rect(u0 + wall, u1 - wall, v0 + wall, v1 - wall).points : null,
 });
+
+const RAD = Math.PI / 180;
+/** Is the direction `deg` inside the geom's sector? */
+const covers = (geom, deg) => geom.phi_from === undefined
+  || ((((deg - geom.phi_from) % 360) + 360) % 360) <= geom.phi_to - geom.phi_from + 1e-9;
+
+/**
+ * A round part of a sector seen along its axis: a slice of a ring. `flip` exchanges the
+ * two screen directions (about x the sector turns from y towards z, and z runs right).
+ */
+function slice(cu, cv, r0, r1, geom, flip) {
+  const angles = azimuthSpans(geom.phi_from, geom.phi_to).spans.flatMap((span) => spanAngles(span));
+  const point = (r, a) => {
+    const [u, v] = [r * Math.cos(a * RAD), r * Math.sin(a * RAD)];
+    return flip ? [cu + v, cv + u] : [cu + u, cv + v];
+  };
+  const inner = r0 > 0 ? [...angles].reverse().map((a) => point(r0, a)) : [[cu, cv]];
+  return { type: 'polygon', points: [...angles.map((a) => point(r1, a)), ...inner] };
+}
+
+/**
+ * The cross reach of a sector seen from the side: [[lo, hi]] multiples of the radius at
+ * each section met through the middle, where `first` is the angle of the screen's cross
+ * direction. A sector that misses both is drawn as its silhouette.
+ */
+function sectorBands(geom, r0, r1, first) {
+  const met = [[first, 1], [first + 180, -1]].filter(([deg]) => covers(geom, deg))
+    .map(([, s]) => [s * r0, s * r1]);
+  if (met.length) return met;
+  const reach = azimuthSpans(geom.phi_from, geom.phi_to).spans.flatMap((span) => spanAngles(span))
+    .flatMap((a) => [r0, r1].map((r) => r * Math.cos((a - first) * RAD)));
+  return [[Math.min(...reach), Math.max(...reach)]];
+}
 
 /** Outlines of one geom: [{type:'polygon', points, hole?} | {type:'line', from, to} | {type:'dot', at, r}]. */
 function outlines(geom, view, hostGeom) {
@@ -51,11 +84,20 @@ function outlines(geom, view, hostGeom) {
       if (axisIsDepth) {
         const r = Math.max(from, to);
         // Through the middle of a closed vessel, its end walls are not met: a ring.
-        return [disc(cu, cv, inner(r), r)];
+        return [geom.phi_from === undefined ? disc(cu, cv, inner(r), r)
+          : slice(cu, cv, inner(r), r, geom, axis === 'x')];
       }
       const t0 = geom.z0 + (axis === 'y' ? cv : cu);
       const t1 = geom.z1 + (axis === 'y' ? cv : cu);
       const p = axis === 'y' ? (t, r) => [cu + r, t] : (t, r) => [t, cv + r];
+      if (geom.phi_from !== undefined) {
+        // The screen's cross direction is the shape's first cross direction (0 degrees) or its second (90).
+        const first = { z: view === 'end' ? 0 : 90, y: view === 'end' ? 90 : 0, x: 0 }[axis];
+        const low = sectorBands(geom, inner(from), from, first);
+        return sectorBands(geom, inner(to), to, first).map(([a, b], i) => ({
+          type: 'polygon', points: [p(t0, low[i][0]), p(t1, a), p(t1, b), p(t0, low[i][1])],
+        }));
+      }
       if (geom.closed) {
         const wall = geom.r1 - geom.r0;
         return [axis === 'y' ? hollowRect(cu - geom.r1, cu + geom.r1, t0, t1, wall)
@@ -69,14 +111,27 @@ function outlines(geom, view, hostGeom) {
         points: [p(t0, s * inner(from)), p(t1, s * inner(to)), p(t1, s * to), p(t0, s * from)],
       }));
     }
-    case 'sphere': return [disc(cu, cv, geom.r0 ?? 0, geom.r1)];
+    case 'sphere': {
+      if (geom.phi_from === undefined) return [disc(cu, cv, geom.r0 ?? 0, geom.r1)];
+      // About y from z towards x: the side view meets 0 degrees (+z), the end view 90 (+x).
+      const first = view === 'end' ? 90 : 0;
+      const half = (r, s, a) => [cu + s * r * Math.sin(a * RAD), cv - r * Math.cos(a * RAD)];
+      const arc = Array.from({ length: 37 }, (_, i) => i * 5);
+      const met = [[first, 1], [first + 180, -1]].filter(([deg]) => covers(geom, deg));
+      if (!met.length) return [disc(cu, cv, geom.r0 ?? 0, geom.r1)];
+      return met.map(([, s]) => ({
+        type: 'polygon',
+        points: [...arc.map((a) => half(geom.r1, s, a)), ...[...arc].reverse().map((a) => half(geom.r0 ?? 0, s, a))],
+      }));
+    }
     case 'toroid': {
       if (view !== 'end') {
         return [1, -1].map((s) => rect(cu + geom.z0, cu + geom.z1, cv + s * geom.r0, cv + s * geom.r1));
       }
       const half = 0.08 * geom.r1;
-      return Array.from({ length: geom.count }, (_, k) => {
-        const phi = ((k + 0.5) / geom.count) * Math.PI * 2;
+      const n = Math.min(geom.count, DRAWING.maxCoils);
+      return Array.from({ length: n }, (_, k) => {
+        const phi = ((k + 0.5) / n) * Math.PI * 2;
         const c = Math.cos(phi);
         const s = Math.sin(phi);
         const at2 = (r, t) => [cu + r * c - t * s, cv + r * s + t * c];
@@ -85,27 +140,43 @@ function outlines(geom, view, hostGeom) {
     }
     case 'box': {
       const [a0, a1] = view === 'end' ? [geom.x0, geom.x1] : [geom.z0, geom.z1];
-      return [hollowRect(cu + a0, cu + a1, cv + geom.y0, cv + geom.y1, geom.wall ?? 0)];
+      const [y0, y1] = [cv + geom.y0, cv + geom.y1];
+      if (!geom.hole) return [hollowRect(cu + a0, cu + a1, y0, y1, geom.wall ?? 0)];
+      const [w, h2] = [geom.hole[0] / 2, geom.hole[1] / 2];
+      const mid = (y0 + y1) / 2;
+      // From the side, the section through the middle meets the hole: two bands.
+      if (view !== 'end') return [rect(cu + a0, cu + a1, mid + h2, y1), rect(cu + a0, cu + a1, y0, mid - h2)];
+      const cx = cu + (a0 + a1) / 2;
+      return [{ ...rect(cu + a0, cu + a1, y0, y1), hole: rect(cx - w, cx + w, mid - h2, mid + h2).points }];
     }
     case 'dipole': {
       const [y0, y1] = [cv + geom.y0, cv + geom.y1];
       const mid = (y0 + y1) / 2;
+      const sideways = geom.gap_axis === 'x';
+      // Gap across x: from the side the section through the middle is in the opening, and
+      // the limbs beyond it fill the outline; from the end the opening is upright.
       if (view !== 'end') {
+        if (sideways) return [rect(cu + geom.z0, cu + geom.z1, y0, y1)];
         return [rect(cu + geom.z0, cu + geom.z1, mid + geom.gap / 2, y1),
           rect(cu + geom.z0, cu + geom.z1, y0, mid - geom.gap / 2)];
       }
-      const width = geom.x1 - geom.x0;
-      let limb = (y1 - y0 - geom.gap) / 2;
-      if (limb >= width / 2) limb = width / 4;
-      return [{
-        ...rect(cu + geom.x0, cu + geom.x1, y0, y1),
-        hole: rect(cu + geom.x0 + limb, cu + geom.x1 - limb, mid - geom.gap / 2, mid + geom.gap / 2).points,
-      }];
+      const [across, along] = sideways ? [y1 - y0, geom.x1 - geom.x0] : [geom.x1 - geom.x0, y1 - y0];
+      let limb = (along - geom.gap) / 2;
+      if (limb >= across / 2) limb = across / 4;
+      const centre = cu + (geom.x0 + geom.x1) / 2;
+      const opening = sideways ? rect(centre - geom.gap / 2, centre + geom.gap / 2, y0 + limb, y1 - limb)
+        : rect(cu + geom.x0 + limb, cu + geom.x1 - limb, mid - geom.gap / 2, mid + geom.gap / 2);
+      return [{ ...rect(cu + geom.x0, cu + geom.x1, y0, y1), hole: opening.points }];
     }
     case 'planes': {
-      if (view === 'end') return [rect(cu + geom.x0, cu + geom.x1, cv + geom.y0, cv + geom.y1)];
+      const [a0, a1] = view === 'end' ? [geom.x0, geom.x1] : [geom.z0, geom.z1];
+      const stack = geom.axis ?? 'z';
       const { thickness, centres } = planeCentres(geom);
-      return centres.map((z) => rect(cu + z - thickness / 2, cu + z + thickness / 2, cv + geom.y0, cv + geom.y1));
+      const half = thickness / 2;
+      if (stack === 'y') return centres.map((y) => rect(cu + a0, cu + a1, cv + y - half, cv + y + half));
+      // Stacked towards the viewer: one outline.
+      if (stack !== (view === 'end' ? 'x' : 'z')) return [rect(cu + a0, cu + a1, cv + geom.y0, cv + geom.y1)];
+      return centres.map((u) => rect(cu + u - half, cu + u + half, cv + geom.y0, cv + geom.y1));
     }
     case 'strings': {
       const { strings } = stringLayout(geom);
@@ -220,6 +291,10 @@ export function flatSvg(bundle, {
   const footerFor = (count) => lineH * (1 + count + Math.ceil(roles.length / perRow)) + 8;
   // A ground array is far wider than its stations: keep a line for saying they are enlarged.
   const marks = layers.flatMap((l) => l.shapes).filter((s) => s.mark);
+  // Where the marks are not stations but the units in them, the note says their word.
+  const words = new Set(bundle.layers.filter((l) => l.geom.kind === 'ground_units' && !hidden.includes(l.id))
+    .map((l) => l.geom.unit_word ?? 'stations'));
+  const [unit] = words.size === 1 ? words : ['stations'];
   let footer = footerFor(notes.length + (marks.length ? 1 : 0));
   const k = pxPerM ?? Math.min(
     (width - 2 * margin) / (right - left),
@@ -292,7 +367,9 @@ export function flatSvg(bundle, {
   for (const note of notes) {
     line += lineH;
     if (note === 'faint') out.push(text(margin, WORDS.faintNote));
-    else if (note === 'enlarged') out.push(text(margin, WORDS.enlargedNote));
+    else if (note === 'enlarged') {
+      out.push(text(margin, WORDS.enlargedNote.replace('Stations', unit[0].toUpperCase() + unit.slice(1))));
+    }
     else {
       out.push(`<circle cx="${margin + 4}" cy="${n2(line - font / 3)}" r="4" fill="${colours.person}"/>`);
       out.push(text(margin + 14, `${WORDS.person}${PERSON_HEIGHT_M * k < 6 ? WORDS.tooSmall : ''}`));

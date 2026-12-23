@@ -58,7 +58,8 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 export function modelSubtitle(bundle) {
   const parts = bundle.layers.length;
   const sourced = bundle.layers.filter((l) => !l.ghost).length;
-  return `${bundle.size_text}. ${plural(parts, 'part')}, ${sourced} with sourced sizes.`;
+  const size = bundle.size_text.charAt(0).toUpperCase() + bundle.size_text.slice(1); // may start "about"
+  return `${size}. ${plural(parts, 'part')}, ${sourced} with sourced sizes.`;
 }
 
 /** A number to `digits` significant figures, with no trailing zeros. */

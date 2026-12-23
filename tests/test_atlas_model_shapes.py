@@ -73,6 +73,10 @@ SOLIDS = {
                    [[-1, -2, 3], [1, 2, 9]], 48 - 1.6 * 3.6 * 5.6, (0, 1)),
     "dipole": ({"kind": "dipole", "x0": -5, "x1": 5, "y0": -4, "y1": 4, "z0": -2, "z1": 2, "gap": 3},
                [[-5, -4, -2], [5, 4, 2]], None, (0, 1)),
+    "box with a beam hole": ({"kind": "box", "x0": -1, "x1": 1, "y0": -2, "y1": 2, "z0": 3, "z1": 9, "hole": [0.5, 1]},
+                            [[-1, -2, 3], [1, 2, 9]], (8 - 0.5) * 6, (0, 1)),
+    "dipole, gap across x": ({"kind": "dipole", "x0": -5, "x1": 5, "y0": -4, "y1": 4, "z0": -2, "z1": 2, "gap": 3,
+                              "gap_axis": "x"}, [[-5, -4, -2], [5, 4, 2]], None, (0, 1)),
     "toroid": ({"kind": "toroid", "axis": "z", "count": 8, "r0": 4, "r1": 10, "z0": -12, "z1": 12},
                None, None, (0, 1)),
 }
@@ -272,10 +276,119 @@ def test_the_innermost_part_holding_a_point() -> None:
     assert nested == ["sphere", "tube-y"]
 
 
+def test_azimuth_sectors() -> None:
+    """A sourced part of the circle: closed solids, the right angles, about every axis."""
+    geoms = {
+        "z": {"kind": "tube", "axis": "z", "r0": 4, "r1": 5, "z0": -3, "z1": 3, "phi_from": 80, "phi_to": 187},
+        "y": {"kind": "tube", "axis": "y", "r0": 0, "r1": 2, "z0": 0, "z1": 1, "phi_from": 0, "phi_to": 90},
+        "x": {"kind": "tube", "axis": "x", "r0": 1, "r1": 2, "z0": 0, "z1": 1, "phi_from": 90, "phi_to": 180},
+        "low": {"kind": "tube", "axis": "z", "r0": 1, "r1": 2, "z0": 0, "z1": 1, "phi_from": 250, "phi_to": 320},
+        "ball": {"kind": "sphere", "r0": 1, "r1": 2, "phi_from": 0, "phi_to": 180},
+    }
+    got = _node(MEASURE, geoms)
+    at = lambda r, deg: (r * math.cos(math.radians(deg)), r * math.sin(math.radians(deg)))  # noqa: E731
+    for name, part in got.items():
+        assert part["full"]["open"] == 0 and part["cut"]["open"] == 0, name
+    areas = {"z": math.pi * 9 * 6 * 107 / 360, "y": math.pi * 4 / 4, "x": math.pi * 3 / 4,
+             "low": math.pi * 3 * 70 / 360, "ball": 4 / 3 * math.pi * 7 / 2}
+    for name, volume in areas.items():
+        assert got[name]["full"]["volume"] == pytest.approx(volume, rel=0.01), name
+    # about z, from x towards y
+    low, high = got["z"]["full"]["bounds"]["min"], got["z"]["full"]["bounds"]["max"]
+    assert high[1] == pytest.approx(5) and high[0] == pytest.approx(at(5, 80)[0])
+    assert low[0] == pytest.approx(-5) and low[1] == pytest.approx(at(5, 187)[1])
+    # about y, from z towards x; about x, from y towards z
+    assert got["y"]["full"]["bounds"]["min"] == pytest.approx([0, 0, 0])
+    assert got["y"]["full"]["bounds"]["max"] == pytest.approx([2, 1, 2])
+    assert got["x"]["full"]["bounds"]["min"] == pytest.approx([0, -2, 0])
+    assert got["x"]["full"]["bounds"]["max"] == pytest.approx([1, 0, 2])
+    # the cutaway takes only what the sector has in the quarter 0 to 90 degrees
+    assert got["z"]["cut"]["volume"] == pytest.approx(math.pi * 9 * 6 * 97 / 360, rel=0.01)
+    assert got["low"]["cut"]["volume"] == pytest.approx(got["low"]["full"]["volume"])
+    assert got["y"]["cut"]["meshes"] == 0  # wholly inside the removed quarter
+
+
+def test_plane_stacks_along_any_axis() -> None:
+    base = {"kind": "planes", "x0": -4, "x1": 4, "y0": -3, "y1": 3, "z0": -5, "z1": 5, "count": 5, "thickness": 0.2}
+    got = _node(r"""
+console.log(JSON.stringify(['x', 'y', 'z'].map((axis) => {
+  const geom = { ...input, axis };
+  const s = S.solidsOf(geom);
+  const cut = S.solidsOf(geom, { cut: true });
+  return { offsets: s.instances.offsets, unit: S.boundsOf(s.instances.mesh.positions),
+    cut: S.boundsOf(cut.instances.mesh.positions), bounds: S.geomBounds(geom),
+    side: F.flatOutlines({ layers: [{ id: 'p', name: 'p', role: 'tracker', geom }] })[0].shapes.length,
+    end: F.flatOutlines({ layers: [{ id: 'p', name: 'p', role: 'tracker', geom }] }, { view: 'end' })[0].shapes.length };
+})));
+""", base)
+    for d, stack in enumerate(got):
+        assert stack["bounds"] == {"min": [-4, -3, -5], "max": [4, 3, 5]}
+        assert stack["unit"]["max"][d] == pytest.approx(0.1)
+        assert [o[d] for o in stack["offsets"]] == pytest.approx(
+            [low + 0.1 + i * (-2 * low - 0.2) / 4 for i, low in ((i, [-4, -3, -5][d]) for i in range(5))])
+        assert all(o[e] == 0 for o in stack["offsets"] for e in range(3) if e != d)
+    assert [(s["side"], s["end"]) for s in got] == [(1, 5), (5, 5), (5, 1)]
+
+
+def test_sensor_faces() -> None:
+    got = _node(r"""
+const tube = { kind: 'tube', axis: 'y', r0: 4, r1: 5, z0: -6, z1: 6, closed: true };
+const box = { kind: 'box', x0: -2, x1: 2, y0: -3, y1: 3, z0: -4, z1: 4 };
+const ball = { kind: 'sphere', r0: 4, r1: 5 };
+const run = (host, face) => S.solidsOf({ kind: 'surface_units', on: 'h', count: 101, unit_d: 0.2, face },
+  { hostGeom: host }).instances.offsets;
+console.log(JSON.stringify({ outer: run(tube, 'outer'), ends: run(tube, 'ends'), boxEnds: run(box, 'ends'),
+  boxOuter: run(box, 'outer'), ballOuter: run(ball, 'outer') }));
+""")
+    radius = lambda p: math.hypot(p[0], p[2])  # noqa: E731
+    assert all(len(v) == 101 for v in got.values())
+    assert all(radius(p) == pytest.approx(5.1) or abs(p[1]) == pytest.approx(6.1) for p in got["outer"])
+    assert max(radius(p) for p in got["outer"]) == pytest.approx(5.1)
+    # ends: two discs inside the end walls, the odd one on top
+    assert sorted({round(p[1], 6) for p in got["ends"]}) == [-4.9, 4.9]
+    assert sum(p[1] > 0 for p in got["ends"]) == 51 and max(map(radius, got["ends"])) <= 3.9
+    assert {round(p[2], 6) for p in got["boxEnds"]} == {-3.9, 3.9}
+    assert max(abs(p[0]) for p in got["boxOuter"]) == pytest.approx(2.1)
+    assert all(math.hypot(*p) == pytest.approx(5.1) for p in got["ballOuter"])
+
+
+def test_flat_drawing_of_holes_sectors_and_sideways_gaps() -> None:
+    got = _node(r"""
+const one = (geom, view) => F.flatOutlines({ layers: [{ id: 'a', name: 'a', role: 'tracker', geom }] }, { view })[0].shapes;
+const box = { kind: 'box', x0: -3, x1: 3, y0: -2, y1: 2, z0: 5, z1: 6, hole: [1, 0.5] };
+const emcal = { kind: 'tube', axis: 'z', r0: 4, r1: 5, z0: -3, z1: 3, phi_from: 80, phi_to: 187 };
+const phos = { ...emcal, phi_from: 300, phi_to: 340 };
+const dipole = { kind: 'dipole', x0: -5, x1: 5, y0: -4, y1: 4, z0: -2, z1: 2, gap: 3, gap_axis: 'x' };
+console.log(JSON.stringify({ boxSide: one(box, 'side'), boxEnd: one(box, 'end'), emcalSide: one(emcal, 'side'),
+  emcalEnd: one(emcal, 'end'), phosSide: one(phos, 'side'), dipoleEnd: one(dipole, 'end'), dipoleSide: one(dipole, 'side') }));
+""")
+    span = lambda points, d: (min(p[d] for p in points), max(p[d] for p in points))  # noqa: E731
+    assert [span(s["points"], 1) for s in got["boxSide"]] == [(0.25, 2), (-2, -0.25)]
+    assert span(got["boxEnd"][0]["hole"], 0) == (-0.5, 0.5) and span(got["boxEnd"][0]["hole"], 1) == (-0.25, 0.25)
+    assert [span(s["points"], 1) for s in got["emcalSide"]] == [(4, 5)]  # 90 degrees is covered, 270 is not
+    ring = got["emcalEnd"][0]["points"]
+    assert span(ring, 1)[1] == pytest.approx(5) and span(ring, 0)[0] == pytest.approx(-5)
+    assert span(ring, 1)[0] > -0.7 and span(ring, 0)[1] < 0.9
+    assert span(got["phosSide"][0]["points"], 1)[1] < 0  # met by neither half: its silhouette, below the beam
+    assert span(got["dipoleEnd"][0]["hole"], 0) == (-1.5, 1.5)
+    assert len(got["dipoleSide"]) == 1
+
+
+def test_a_dipole_gap_opens_across_its_gap_axis() -> None:
+    got = _node(r"""
+console.log(JSON.stringify(['x', 'y'].map((gap_axis) => S.solidsOf({ kind: 'dipole', x0: -5, x1: 5, y0: -4, y1: 4,
+  z0: -2, z1: 2, gap: 6, gap_axis }).meshes.slice(1).map((m) => S.boundsOf([m])))));
+""")
+    for coils, d in zip(got, (0, 1)):  # the two coils lie on the two faces of the gap
+        assert sorted(c["min"][d] for c in coils)[0] == pytest.approx(-3)
+        assert sorted(c["max"][d] for c in coils)[1] == pytest.approx(3)
+        assert all(c["max"][1 - d] - c["min"][1 - d] > 2 for c in coils)
+
+
 # ------------------------------------------------------------------ palette
 
 SPEC_ROLES = ["beam_pipe", "tracker", "particle_id", "em_calorimeter", "hadron_calorimeter", "magnet", "muon_system",
-              "target_volume", "photodetectors", "veto", "shielding", "cryostat", "support", "cavern"]
+              "target_volume", "photodetectors", "detector_units", "veto", "shielding", "cryostat", "support", "cavern"]
 
 
 def _luminance(colour: str) -> float:
@@ -367,6 +480,7 @@ console.log(JSON.stringify([
   D.walkText(2, { name: 'LXe target' }), D.walkText(3, { name: 'Super-Kamiokande inner tank' }),
   D.walkText(4, { name: 'Borexino inner vessel' }), D.walkText(5, { name: 'Daya Bay target' }),
   D.listHeading('long-spectrometer'), D.listHeading('string-array'), D.listHeading('collider-barrel'),
+  D.modelSubtitle({ ...b, size_text: 'about 12 m long, about 12 m across' }),
 ]));
 """, _bundles())
     assert got == [
@@ -383,6 +497,7 @@ console.log(JSON.stringify([
         "Parts, along the beam",
         "Parts",
         "Parts, from the inside out",
+        "About 12 m long, about 12 m across. 7 parts, 6 with sourced sizes.",  # it opens the line
     ]
 
 

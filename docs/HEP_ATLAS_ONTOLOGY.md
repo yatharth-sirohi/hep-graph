@@ -559,8 +559,8 @@ particle).
 
 *Layer.* `id` (a slug, unique in the file, never `envelope`), `name` (at most 40
 characters, the experiment's own name first), `role`, `what` (what it does, plain
-words, at most 35), `shape` with its `axis`, `dims`, `at`, `repeat`, `faces`, and
-optionally `material` (a sourced value, omitted when not sourced),
+words, at most 35), `shape` with its `axis` (required for `tube`, `disk`, `cone` and a cylindrical
+`vessel`), `dims`, `at`, `repeat`, and optionally `material` (a sourced value, omitted when not sourced),
 `beyond_envelope` (one sentence: why the layer reaches past the envelope) and
 `ghost_reason` (required when any dimension is a bound, at most 25 words). A
 `vessel` also has `form` (`cylinder` or `sphere`), and `repeat: {"mirror": true}`
@@ -570,7 +570,8 @@ the gap opens); a `plane_stack` takes `axis` (the stacking direction, default
 `z`); `surface_units` takes `face` (`inner`, `outer` or `ends`, default
 `inner`); a `box` may take `hole`, a sourced beam hole `{width, height}`
 (without it the box is solid and `drawn_note` says "The beam hole is not
-drawn."); and any layer may take `rests_on: "floor"`, which puts its lowest
+drawn."); a `string_array` or `surface_array` may take `positions_from` (below);
+and any layer may take `rests_on: "floor"`, which puts its lowest
 point on `y = 0` (the tanks of a surface array).
 
 *Dimensions.* Each entry of `dims` has exactly one of three forms: (1) an Atlas
@@ -609,21 +610,87 @@ sourced is not drawn.
 | `sphere` | outer `r_out`\|`d_out`; inner `r_in`, `d_in`, `thickness` or none | shell |
 | `vessel` | as `tube` or `sphere` (by `form`), optional `wall`; `d_in`, `r_in` and `length` are its inside and `wall` goes outward | closed shell |
 | `cone` | `r_from`, `r_to`, `z_from`, `z_to`, optional `wall` | frustum |
-| `plane_stack` | `width`, `height`, `count`, and `pitch`\|`length`; optional `z_from` | thin boxes |
+| `plane_stack` | `width` (x), `height` (y), `length` (z), `count` (at least 2); `pitch` may stand for the one along the stacking `axis`, never both; optional `z_from` and `thickness` of one plane (at most `pitch`) | thin boxes, exactly `pitch` apart when it is given; the stack ends at the outer planes' faces, so it is (`count` - 1) x `pitch` + `thickness` long, and `count` x `pitch` when `thickness` equals `pitch` (they touch). Without `thickness` a plane is drawn 0.3 of `pitch` thick |
 | `toroid` | `count`, `d_in`, `d_out`, `length` | that many racetrack coils |
 | `dipole` | `width`, `height`, `length`, `gap`; optional `z_from` | yoke, gap open along z, two coils |
-| `string_array` | `strings`, `depth_top`, `depth_bottom`, `spacing`; optional `units_per_string` | vertical lines with units |
-| `surface_array` | `units`, `spacing`; optional `unit_d`, `unit_height`, `area` | cylinders on the ground |
+| `string_array` | `strings`, `spacing`, and either `depth_top` + `depth_bottom` or `floor_depth` + `height_first` + `height_last`; optional `units_per_string` | vertical lines with units |
+| `surface_array` | `units`, `spacing`; optional `stations`, `unit_d`, `unit_height`, `area` | cylinders on the ground |
 | `surface_units` | `on`, `count`; optional `unit_d` | units spread over `face` of the layer `on` |
 
 Wherever `length`, `width` or `height` appears above (tube, disk, vessel, box,
 plane_stack, toroid, dipole), its half may be given instead.
 
+*Vessels, holes and bounds.* A vessel's `length` is always its inside. With
+`d_in` or `r_in` the wall goes outward; with only `d_out` or `r_out` it goes
+inward. A wall is given once: `wall`, `thickness`, or both diameters. A box
+takes `wall` or `hole`, not both. A bound fills only `r_in`, `r_out`, `r_from`,
+`r_to` (from a face `r0` or `r1`) and `z_from`, `z_to` (from the two faces along
+the shape's own axis). `surface_units` sits on a `tube`, `disk`, `vessel`,
+`sphere` or `box` that is neither mirrored, a sector nor a ghost; a sphere has
+no `ends`. A mirrored part lies wholly on one side of 0.
+
+*Heights above the floor.* A `string_array` in water may give, instead of its
+depths, the sourced `floor_depth` of the sea or lake floor and the sourced
+`height_first` and `height_last` of its lowest and highest sensors above it
+(`height_first` < `height_last` < `floor_depth`). The resolver places the
+instrumented part from `floor_depth - height_last` to `floor_depth -
+height_first` below the surface. That is a definition, not a guess, and
+`drawn_note` states it. The two forms are never mixed.
+
+*Surface arrays.* The optional layer field `grid` (`triangular` or `square`,
+`schema.MODEL_GRIDS`) records the pattern when the source says which; the
+regular grid drawn and the text then name it, and without it a triangular grid
+is drawn and no pattern is claimed. Where each station holds several units,
+`units` counts the units, `stations` the stations, the layer field `unit_word`
+(`tanks`, `counters` or `antennas`) names a unit, and `positions_from` places
+each unit; the three go together, `spacing` is between stations and the text
+reads "162 tanks in 81 stations".
+
+*Words.* The generated text says "about" before a size or a number whose
+quantity is approximate, and "inside" only of an inside size: a vessel's
+`d_in` or `r_in`, and a cylindrical vessel's `length`. A vessel given only an
+outer diameter reads "1.2 m tall inside and 3.6 m across".
+
+*Published positions.* `positions_from` is a list of `geometry:` ids of this
+Atlas, whose records place each string, station or unit (points, or one polygon each,
+whose middle is taken). Their number must equal the layer's sourced `strings` or
+`units`, and a `grid` is not given with them. The build lays them flat with an azimuthal equidistant projection on a
+sphere of radius 6,371,008.8 m about one centre for the whole model, the middle
+of every place any layer names: `x` east there, `z` south. It writes them as
+`geom.positions` ([[x, z]], metres, at most 5,000), adds one "Positions" fact per
+record with the record's sources, and `drawn_note` says they are the published
+ones. `at` may not move them in `x` or `z`. Without the field the grid is drawn.
+
+*Counts.* No count, nor `strings` x `units_per_string`, may pass 1,000,000
+(`schema.MODEL_MAX_COUNT`, rule `model-count`). A bundle carries counts and
+spacings, never a list made from them; the viewer makes at most 5,000 strings or
+stations, 30,000 sensors on a layer, 64 toroid coils and 400 planes, and the
+layer's `drawn_note` says "Drawn as n of count".
+
+*Field and energy loss.* A `field` entry has `value` (a quantity in T, mT or G,
+with `peak` true or false) or `integral` (dimension `field_integral`, unit
+`T m`, no `peak`), never both; neither is converted into the other. `muon_loss`
+is an energy quantity.
+
+*Rules* (`hepgraph/atlas/models.py`; errors unless said): `model-type`,
+`model-detector`, `model-layer-id`, `model-role`, `model-shape` (also an unknown
+field), `model-dimension`, `model-quote` (a locator, and a quote or the words
+"label on the drawing" in the note), `model-from-spec`, `model-bound`,
+`model-order`, `model-envelope`, `model-ghost-reason`, `model-level`,
+`model-words`, `model-field`, `model-example`, `model-waypoints`,
+`model-count`, `model-positions`, and the
+warnings `model-overlap` and `model-layered-thin`, besides the rules every
+sourced value obeys. "Fire a particle" needs a layered `collider-barrel` with a
+`muon_loss`, a solenoid field with `peak` false, and barrel tubes for the
+tracker, both calorimeters and the muon system; the muon tubes may be ghosts in
+length when both radii are sourced.
+
 *Drawing choices that are not measurements* are fixed, and the panel shows the
 sentence that says so (`drawn_note`): a wall with no sourced thickness is max(1
 cm, 0.4 % of the radius); a plane stack above 400 planes is drawn as 400 evenly
-spaced ones; arrays fill a centred hexagonal grid at the sourced spacing and are
-labelled schematic (number and spacing sourced, positions not); `surface_units`
+spaced ones; arrays with no published positions fill a centred hexagonal grid at
+the sourced spacing (square when `grid` says so) and are labelled schematic (number and spacing sourced,
+positions not); `surface_units`
 are spread evenly, 0.3 m across unless `unit_d` is given; a dipole's or toroid's
 coil cross-section is 8 % of the outer size. Parts of an array with different
 spacing (IceCube's DeepCore strings, Auger's infill) are layers of their own or
@@ -636,7 +703,9 @@ spacing (IceCube's DeepCore strings, Auger's infill) are layers of their own or
 not a separate drawing path. *Roles* (`schema.MODEL_ROLES`, in legend order;
 words and colours are the viewer's): `beam_pipe`, `tracker`, `particle_id`, `em_calorimeter`,
 `hadron_calorimeter`, `magnet`, `muon_system`, `target_volume`, `photodetectors`,
-`veto`, `shielding`, `cryostat`, `support`, `cavern`; `particle_id` is "Particle
+`detector_units`, `veto`, `shielding`, `cryostat`, `support`, `cavern`;
+`detector_units` is "Detector units" (units of an array that are not light
+sensors: scintillator counters, radio antennas, whole tanks counted as units); `particle_id` is "Particle
 identification" (time-of-flight, Cherenkov and transition-radiation detectors).
 
 *Levels.* **layered** (the flagships): at least two fully sourced layers (no

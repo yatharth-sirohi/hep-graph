@@ -591,13 +591,26 @@ record. Everything is in metres and already added up: the viewer converts nothin
     "material": null
   }],
   "field": [], "not_drawn": [],
-  "fire": {"ok": true}, "text": "…generated description…", "version": "…"
+  "fire": {"ok": true}, "envelope": null, "size_note": null, "muon_loss": null,
+  "text": "…generated description…", "version": "…"
 }
 ```
 
-`bounds` covers the drawn layers only; `size_text` comes from the envelope.
-`facts` lists each dimension that is not a bound once; a `from_spec` fact copies
-the detector's quantity and adds `"from_spec": "<key>"`. `geom.kind` is `tube`,
+`envelope` is `{geom, facts}` or null, and `size_note` is what the notes of the
+envelope's written-out numbers say (a disagreement with the Atlas record), or
+null. `muon_loss` is `{gev, quantity}` or null. A `field` entry is `{id, region,
+kind, peak, quantity}` with `value` (T) or `integral` (T m). `not_drawn` is
+`[{name, reason}]`. A fact's quantity also carries `value` and `unit` as printed,
+and `note` when there is one; a size printed as a label on a drawing has no
+`quote`.
+
+`bounds` covers the drawn layers only; `size_text` comes from the envelope, or,
+without one, from the sourced numbers of an array or the sizes of the parts
+(never counting a wall that is only drawn).
+`facts` lists each dimension that is not a bound once, then the beam hole and the
+`at` positions; a `from_spec` fact copies the detector's quantity and adds
+`"from_spec": "<key>"`. The fields of each `geom` are listed at the top of
+`static/atlas/js/model3d/shapes.js`. `geom.kind` is `tube`,
 `box`, `sphere`, `cone`, `planes`, `toroid`, `dipole`, `strings`, `ground_units`
 or `surface_units`. The index is
 
