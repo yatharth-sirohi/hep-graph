@@ -70,6 +70,54 @@ function fill(element) {
   element.toggleAttribute('data-summary-fallback', mode === 'technical' && kind === 'plain');
 }
 
+// ---- one plain sentence first -------------------------------------------
+// The record's sentence (its lede) shows one sentence, with the rest behind "More". The
+// whole text stays in the paragraph: only the rest is hidden.
+const ABBREVIATION = /(?:\b(?:St|Mt|Dr|vs|No|Fig|al|approx|etc|ca|c)|\bU\.S|\be\.g|\bi\.e|\b[A-Z])\.$/;
+
+/** The first sentence of a text, and the rest of it ('' when it is one sentence). */
+export function firstSentence(text) {
+  const parts = String(text || '').split(/(?<=[.!?])\s+(?=[A-Z0-9])/);
+  let first = parts.shift() || '';
+  while (parts.length && ABBREVIATION.test(first)) first += ` ${parts.shift()}`;
+  return [first, parts.join(' ')];
+}
+
+// Lede element -> whether its reader opened it (kept when the reading level refills it).
+const unfolded = new WeakMap();
+
+function foldLede(lede) {
+  const next = lede.nextElementSibling;
+  if (next && next.classList.contains('lede-more')) next.remove();
+  const [first, rest] = firstSentence(lede.textContent);
+  if (!rest) return;
+  // The first sentence's end, found in the text nodes: glossary buttons sit among them.
+  const walker = document.createTreeWalker(lede, NodeFilter.SHOW_TEXT);
+  let seen = 0;
+  let node = walker.nextNode();
+  while (node && seen + node.length < first.length) { seen += node.length; node = walker.nextNode(); }
+  if (!node) return;
+  const range = document.createRange();
+  range.setStart(node, Math.min(node.length, first.length - seen));
+  range.setEnd(lede, lede.childNodes.length);
+  const tail = document.createElement('span');
+  tail.className = 'lede-rest';
+  tail.append(range.extractContents());
+  const more = document.createElement('button');
+  more.type = 'button';
+  more.className = 'text-btn lede-more';
+  const show = (open) => {
+    tail.hidden = !open;
+    unfolded.set(lede, open);
+    more.textContent = open ? 'Less' : 'More';
+    more.setAttribute('aria-expanded', String(open));
+  };
+  show(!!unfolded.get(lede));
+  more.addEventListener('click', () => show(tail.hidden));
+  lede.append(tail);
+  lede.after(more);
+}
+
 /**
  * The summary paragraph of a record, or null when it has neither summary. `className`
  * goes on the <p>; `data-summary` marks it for decorate().
@@ -132,6 +180,8 @@ async function refresh(container, toggle) {
     }
     toggle.querySelector('.summary-toggle-note').hidden = !paragraphs.some((el) => el.hasAttribute('data-summary-fallback'));
   }
+  const lede = container.querySelector('.panel-lede[data-summary]');
+  if (lede) foldLede(lede);
   const terms = await glossary.loadTerms();
   if (!terms.length || !container.isConnected) return;
   // The mode may have changed while the glossary loaded: annotate what is on the page.
@@ -140,6 +190,8 @@ async function refresh(container, toggle) {
     if (element.hasAttribute('data-summary')) fill(element);
     glossary.annotate(element, seen, terms);
   }
+  // Again: refilling and annotating undid the fold.
+  if (lede && lede.isConnected) foldLede(lede);
 }
 
 /**
@@ -158,10 +210,11 @@ export function decorate(container) {
       glossary.closePopover({ restoreFocus: false });
       refresh(container, toggle);
     });
-    // Just above the summary it changes (the panel's lede), so the switch and the
-    // sentence it switches are read together.
-    const anchor = container.querySelector('.panel-lede') || container.querySelector('.panel-section');
-    if (anchor) anchor.before(toggle); else container.appendChild(toggle);
+    // Just after the sentence it changes (and its "More"), so nothing stands between the
+    // card's numbers and that sentence.
+    const lede = container.querySelector('.panel-lede');
+    const section = container.querySelector('.panel-section');
+    if (lede) lede.after(toggle); else if (section) section.before(toggle); else container.appendChild(toggle);
   }
   return refresh(container, toggle);
 }

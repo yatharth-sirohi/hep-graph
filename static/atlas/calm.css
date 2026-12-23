@@ -141,3 +141,62 @@ body.is-map-route .header-export {
 .timeline-bar > .timeline-readout {
   min-width: 0;
 }
+
+/* ====================================================================== record card (C6)
+   The card every record opens with (js/record-card.js), its one sentence (js/summary.js)
+   and the status line of a record that has no lifecycle of its own. */
+.record-card { margin: 0 0 var(--space-3); }
+.card-status { margin: 0; font-size: var(--text-sm); color: var(--muted); }
+.rc-life > summary { list-style: none; cursor: pointer; }
+.rc-life > summary::-webkit-details-marker { display: none; }
+.rc-bar { display: block; margin-bottom: var(--space-3); }
+.rc-bar-svg { display: block; width: 100%; height: 10px; border-radius: 5px; overflow: hidden; }
+.rc-bar-svg.is-activity { height: 24px; border-radius: 0; }
+.rc-bar-track { fill: var(--panel-2); }
+.rc-band.is-active { fill: var(--status-active); }
+.rc-band.is-upgrade { fill: var(--status-upgrade); }
+.rc-band.is-construction { fill: var(--status-construction); }
+.rc-band.is-planned { fill: var(--status-planned); }
+.rc-band.is-completed { fill: var(--status-completed); }
+.rc-band.is-retired { fill: var(--status-retired); }
+.rc-band.is-soft { opacity: .5; }
+.rc-band.is-plan { opacity: .45; stroke: var(--white); stroke-dasharray: 2 2; vector-effect: non-scaling-stroke; }
+.rc-bar-now { fill: var(--white); }
+.rc-bar-ends { display: flex; justify-content: space-between; gap: var(--space-2); margin-top: 2px; font-size: var(--text-xs); color: var(--muted); font-variant-numeric: tabular-nums; }
+.rc-life-list { margin: 0 0 var(--space-3); font-size: var(--text-sm); }
+.rc-life-none { margin: 0 0 var(--space-3); font-size: var(--text-sm); color: var(--muted); }
+.rc-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 0; padding: 0; list-style: none; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.rc-facts[data-count='1'] { grid-template-columns: minmax(0, 1fr); }
+.rc-facts[data-count='2'],
+.rc-facts[data-count='4'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rc-facts[data-count='5'] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.rc-facts[data-count='5'] > li { grid-column: span 2; }
+.rc-facts[data-count='5'] > li:nth-child(n+4) { grid-column: span 3; }
+.rc-fact { background: var(--panel); min-width: 0; display: flex; flex-direction: column; }
+.rc-fact:not(:has(button)),
+.rc-fact-btn { padding: var(--space-2); gap: 1px; }
+.rc-fact:not(:has(button)) { align-items: flex-start; }
+.rc-fact-btn { appearance: none; flex: 1; display: flex; flex-direction: column; align-items: flex-start; width: 100%; min-height: 44px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.rc-fact-btn:hover,
+.rc-fact-btn[aria-expanded='true'] { background: var(--panel-2); }
+.rc-fact-btn:focus-visible { outline-offset: -2px; }
+.rc-figure { font-size: var(--text-lg); font-weight: 650; line-height: 1.2; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.rc-figure.is-worded { font-size: var(--text-sm); }
+.rc-unit { font-size: var(--text-sm); font-weight: 600; }
+.rc-label { font-size: var(--text-xs); line-height: 1.3; color: var(--white); overflow-wrap: anywhere; }
+.rc-mark { font-size: var(--text-xs); color: var(--muted); }
+.rc-fact-btn .rc-mark { color: var(--teal); text-decoration: underline dotted; }
+.rc-evidence { padding: var(--space-3); border: 1px solid var(--line); border-top: 0; font-size: var(--text-sm); overflow-wrap: anywhere; }
+.rc-evidence > :first-child { margin-top: 0; }
+.rc-note,
+.rc-few { margin: var(--space-1) 0 0; font-size: var(--text-xs); color: var(--muted); }
+.lede-more { display: inline-block; margin: calc(-1 * var(--space-2)) 0 var(--space-3); }
+@media (max-width: 900px) {
+  .rc-life > summary,
+  .lede-more { min-height: 44px; min-width: 44px; }
+  .rc-life > summary { display: block; padding-top: var(--space-2); }
+}
+/* The researcher page's closed sections, under its card. */
+details.pv-section > summary { display: list-item; min-height: 44px; cursor: pointer; }
+details.pv-section > summary > h3 { display: inline-block; margin: 0; }
+/* ================================================================== end record card (C6) */
