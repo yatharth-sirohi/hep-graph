@@ -27,6 +27,9 @@ const MOVE_MS = 400;
 const MARK_PX = 3; // a station smaller than this on screen is marked with a dot
 const LIGHT_UNITS = 10000; // above this many units a model draws 8-triangle units, not 20
 const MESH_PLANES = 16; // a stack of this few planes is drawn as solids with outlines
+const WALK_ASIDE = (40 * Math.PI) / 180;
+const WALK_TURNS = 0.75; // of the way to the last inner part's edge, the walker starts to turn
+const WALK_TURNED = 1.1; // half-widths out, the walker looks straight back
 const OVERHANG = 0.01; // of a container's size on each axis: see seeThroughIds
 const ARRAYS = new Set(['string-array', 'surface-array']);
 const UPRIGHT = new Set(['water-tank', 'scintillator-sphere', 'xenon-cylinder']);
@@ -75,6 +78,28 @@ export function seeThroughIds(bundle) {
     return boxes.get(inner.id).every((a) => boxes.get(outer.id).some((b) => (
       a.min.every((v, i) => v >= b.min[i] - slack[i]) && a.max.every((v, i) => v <= b.max[i] + slack[i]))));
   })).map((l) => l.id);
+}
+
+/** The outer edge in x of the last part inside the outermost one, where the walk turns back. */
+export function lastInnerEdge(bundle, halfWidth) {
+  const geoms = new Map(bundle.layers.map((l) => [l.id, l.geom]));
+  const edges = bundle.layers.filter((l) => !l.ghost)
+    .map((l) => geomBounds(l.geom, { hostGeom: geoms.get(l.geom.on) ?? null, segments: 16 }).max[0])
+    .filter((x) => x > 0 && x < 0.99 * halfWidth);
+  return edges.length ? Math.max(...edges) : halfWidth;
+}
+
+/**
+ * How the walker's head is turned `distance` out from the centre, as angles added to looking
+ * straight along the path. Inside, the eye runs beside the removed quarter, so it is turned
+ * towards the side that is left, where the cut faces are; as it reaches the last inner part
+ * it starts to come round to look back.
+ */
+export function walkYaw(distance, halfWidth, lastInner) {
+  const from = WALK_TURNS * lastInner;
+  const t = Math.min(Math.max((distance - from) / (WALK_TURNED * halfWidth - from), 0), 1);
+  const back = t * t * (3 - 2 * t);
+  return { back, yaw: WALK_ASIDE * (1 - back) + Math.PI * back };
 }
 
 // ------------------------------------------------------------------ geometry
@@ -644,6 +669,8 @@ export function createStage(container, {
     .sort((a, b) => b.geom.count - a.geom.count)[0]?.geom;
   const arrayMiddle = mainStrings ? (mainStrings.y0 + mainStrings.y1) / 2 : walkBox.min[1] / 2;
 
+  const lastInner = lastInnerEdge(first.bundle, halfWidth);
+
   /** The camera's position and the point whose layer is named, at a fraction of the path. */
   function walkPoint(fraction) {
     const [ox, oy, oz] = first.offset ?? [0, 0, 0];
@@ -662,14 +689,22 @@ export function createStage(container, {
   function lookAround() {
     const { eye } = walkPoint(walk.fraction);
     camera.position.fromArray(eye);
-    // Outside the detector the eye comes round, so that the walk ends looking back at it
-    // (down at it, from the top of a string array).
-    const out = pathKind === 'up' ? (walk.fraction - 0.625) / 0.375
-      : (walkPoint(walk.fraction).distance - halfWidth) / (0.6 * halfWidth);
-    const t = Math.min(Math.max(out, 0), 1);
-    const back = t * t * (3 - 2 * t);
-    const yaw = walk.yaw + (pathKind === 'up' ? 0 : Math.PI * back);
-    const pitch = Math.max(walk.pitch - (pathKind === 'up' ? 1.2 * back : 0), -1.5);
+    // The walk ends looking back at the detector: down at it from the top of a string array,
+    // and round to it from across a ground array, once outside.
+    let turned = 0;
+    let down = 0;
+    if (pathKind === 'up' || pathKind === 'ground') {
+      const out = pathKind === 'up' ? (walk.fraction - 0.625) / 0.375
+        : (walkPoint(walk.fraction).distance - halfWidth) / (0.6 * halfWidth);
+      const t = Math.min(Math.max(out, 0), 1);
+      const back = t * t * (3 - 2 * t);
+      if (pathKind === 'up') down = 1.2 * back;
+      else turned = Math.PI * back;
+    } else {
+      turned = walkYaw(walkPoint(walk.fraction).distance, halfWidth, lastInner).yaw;
+    }
+    const yaw = walk.yaw + turned;
+    const pitch = Math.max(walk.pitch - down, -1.5);
     camera.rotation.set(pitch, yaw, 0, 'YXZ');
     requestRender();
   }
