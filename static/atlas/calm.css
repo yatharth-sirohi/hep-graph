@@ -266,10 +266,9 @@ body.is-map-route .header-export {
     padding-bottom: var(--space-3);
   }
   .start-more > summary {
-    display: flex;
-    align-items: center;
     min-height: var(--phone-touch);
     padding: 0;
+    line-height: var(--phone-touch);
   }
   .start-extra .start-action {
     min-height: var(--phone-touch);

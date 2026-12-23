@@ -15,7 +15,7 @@ const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { openMenu, openBrowse, clickMenu, openStart } = require("./browser_support/atlas_shell.cjs");
+const { openMenu, openBrowse, clickMenu, openStartMore } = require("./browser_support/atlas_shell.cjs");
 
 const base = process.env.HEP_URL || "http://127.0.0.1:8790";
 const output = process.env.HEP_ATLAS_OUTPUT || path.join(__dirname, "../test-results/atlas");
@@ -1073,13 +1073,16 @@ async function openFilters(page) {
       await startPage.goto(`${base}/atlas`);
       await startPage.locator("#start-card").waitFor({ timeout: 30000 });
       await runAxe(startPage, "generated", "Start here card");
-      // Tab order inside the card: close, the tour, four questions, then the three entries.
+      // Tab order inside the card: close, the four tiles, "Questions and help" (its tour, four
+      // questions and two entries wait behind it), then the globe.
       const order = await startPage.evaluate(() => {
         const card = document.getElementById("start-card");
-        return [...card.querySelectorAll("button, a[href]")].map((el) => el.textContent.trim() || el.getAttribute("aria-label"));
+        return [...card.querySelectorAll("button, a[href], summary")].filter((el) => el.checkVisibility())
+          .map((el) => el.textContent.trim() || el.getAttribute("aria-label"));
       });
       assert.equal(order[0], "\u00d7", "the close button is the first control in the card");
-      assert.equal(order.length, 9, `one close, a tour, four questions, three entries: ${JSON.stringify(order)}`);
+      assert.deepEqual(order.slice(1), ["Walk into a detector", "Ride a beam", "Go underground", "See the big results",
+        "Questions and help", "Explore the globe"], `one close, four tiles, the questions and the globe: ${JSON.stringify(order)}`);
       await startPage.keyboard.press("Tab");
       const inside = await startPage.evaluate(() => document.getElementById("start-card").contains(document.activeElement));
       assert.equal(inside, true, "Tab from the card's own focus stop goes to its first control");
@@ -1089,8 +1092,9 @@ async function openFilters(page) {
       assert.equal(await startPage.evaluate(() => document.activeElement && document.activeElement.id), "atlas-search",
         "Escape on the first-visit card puts focus in the search box, not on the body");
       // Contrast of the card's own text, measured on the rendered page.
-      await openStart(startPage);
-      for (const selector of [".start-lede", ".start-question-text", ".start-question-hint", ".start-kicker", ".start-heading"]) {
+      await openStartMore(startPage);
+      await runAxe(startPage, "generated", "Start here card, questions open");
+      for (const selector of [".start-lede", ".door-name", ".start-pictures", ".start-question-text", ".start-question-hint", ".start-heading"]) {
         const measured = await contrastOf(startPage, `#start-card ${selector}`);
         assert.ok(measured && measured.ratio >= 4.5, `${selector} contrast ${measured && measured.ratio.toFixed(2)}:1 is below 4.5:1`);
       }

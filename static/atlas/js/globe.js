@@ -2470,5 +2470,8 @@ export function createGlobe(container, {
     // but it does change what is visible of it.
     for (const el of coverElements) if (el) resizeObserver.observe(el);
   }
+  // A test hook (tests/browser_atlas.cjs, the label checks): the camera can be put at an
+  // exact altitude. Nothing in the app reads it.
+  container.atlasGlobe = api;
   return api;
 }

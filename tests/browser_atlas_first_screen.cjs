@@ -1,9 +1,9 @@
 /* How many words the first screen asks a newcomer to read, before any click.
      HEP_URL=http://127.0.0.1:8790 node tests/browser_atlas_first_screen.cjs
-   Uses the generated data tree. The limits are 60 words on a laptop and 35 on a phone.
-   This file holds the header, timeline and footer to their authored words and to the limits
-   together with the cluster numbers. The front door's words, the first visit and the globe's
-   names are added with the front door and the label rule. */
+   Uses the generated data tree. The limits are 60 words on a laptop and 35 on a phone, on a
+   first visit (the front door open) and on a return visit. Everything a reader can see counts,
+   cluster numbers included; no facility or beam is named at rest. The header, front door,
+   timeline and footer are also held to their authored words. */
 const assert = require("node:assert/strict");
 const { chromium, webkit, firefox } = require("playwright");
 const { visibleWords } = require("./browser_support/visible_words.cjs");
@@ -13,9 +13,14 @@ const SIZES = [
   { width: 1440, height: 900, limit: 60 }, { width: 1280, height: 720, limit: 60 },
   { width: 360, height: 780, limit: 35 }, { width: 390, height: 844, limit: 35 },
 ];
+const TILES = "Walk into a detector Ride a beam Go underground See the big results Questions and help Explore the globe";
 const AUTHORED = {
-  laptop: { header: "HEP Atlas Search the Atlas Start Browse Map key Menu", timeline: "2026", footer: "Partial coverage" },
-  phone: { header: "HEP Atlas Search the atlas Start Menu", timeline: "2026", footer: "Partial coverage" },
+  laptop: {
+    header: "HEP Atlas Search the Atlas Start Browse Map key Menu",
+    door: `Where to first? Particle physics, mapped and sourced. ${TILES}`,
+    timeline: "2026", footer: "Partial coverage",
+  },
+  phone: { header: "HEP Atlas Search the atlas Start Menu", door: `Where to first? ${TILES}`, timeline: "2026", footer: "Partial coverage" },
 };
 const sorted = (words) => [...words].sort().join(" ");
 
@@ -49,47 +54,67 @@ const sorted = (words) => [...words].sort().join(" ");
     await context.close();
   });
 
-  async function arrive(size, query = "") {
+  // A first visit opens the front door on a bare /atlas; a return visit remembers it was dismissed.
+  // Projector is the remembered theme, so that the address stays bare.
+  async function arrive(size, theme, visit) {
     const phone = size.width <= 900;
     const context = await browser.newContext({
       viewport: { width: size.width, height: size.height }, ...(phone ? { hasTouch: true } : {}),
     });
-    await context.addInitScript(() => {
-      try { window.localStorage.setItem("hep-atlas.start-here", "dismissed"); } catch (error) { /* no storage */ }
-    });
+    await context.addInitScript(([projector, returning]) => {
+      try {
+        window.localStorage.clear();
+        if (projector) window.localStorage.setItem("hep-atlas.theme", "projector");
+        if (returning) window.localStorage.setItem("hep-atlas.start-here", "dismissed");
+      } catch (error) { /* no storage */ }
+    }, [theme === "projector", visit === "return"]);
     const page = await context.newPage();
-    await page.goto(`${base}/atlas${query}`);
+    await page.goto(`${base}/atlas`);
     await page.waitForFunction(() => document.querySelectorAll(".atlas-marker").length > 0, null, { timeout: 45000 });
     await page.waitForLoadState("networkidle");
+    assert.equal(await page.locator("#start-card").isVisible(), visit === "first", "the front door opens on a first visit only");
+    assert.equal(await page.evaluate(() => document.documentElement.getAttribute("data-theme") === "projector"), theme === "projector");
     return { context, page, phone };
   }
 
   for (const size of SIZES) {
     for (const theme of ["standard", "projector"]) {
-      const label = `${size.width}x${size.height}, ${theme}`;
-      await record(`first screen: the header, timeline and footer say exactly their words (${label})`, async () => {
-        const { context, page, phone } = await arrive(size, theme === "projector" ? "?theme=projector" : "");
-        const seen = await visibleWords(page);
-        for (const [region, words] of Object.entries(AUTHORED[phone ? "phone" : "laptop"])) {
-          assert.equal(sorted(seen.regions[region] || []), sorted(words.split(" ")), `${region}: ${JSON.stringify(seen.regions)}`);
-        }
-        await context.close();
-      });
-      await record(`first screen: a return visit is within ${size.limit} words, names on the globe aside (${label})`, async () => {
-        const { context, page } = await arrive(size, theme === "projector" ? "?theme=projector" : "");
-        // The globe turns, so the cluster numbers in view change: the highest of six samples.
-        let highest = { counted: 0 };
-        for (let sample = 0; sample < 6; sample += 1) {
-          const seen = await visibleWords(page);
-          const named = (seen.regions["globe labels"] || []).length + (seen.regions["beam labels"] || []).length;
-          if (seen.total - named > highest.counted) highest = { counted: seen.total - named, ...seen };
-          await page.waitForTimeout(2500);
-        }
-        console.log(`  ${highest.counted} words (${highest.total} with the globe's names) at ${label}`);
-        assert.ok(highest.counted > 0, "something was counted");
-        assert.ok(highest.counted <= size.limit, `${highest.counted} words: ${JSON.stringify(highest.regions)}`);
-        await context.close();
-      });
+      for (const visit of ["first", "return"]) {
+        const label = `${size.width}x${size.height}, ${theme}, ${visit} visit`;
+        let samples = [];
+        let phone = false;
+        await record(`first screen: at most ${size.limit} words (${label})`, async () => {
+          const arrived = await arrive(size, theme, visit);
+          phone = arrived.phone;
+          // The globe turns, so the cluster numbers in view change: six samples over fifteen seconds.
+          for (let sample = 0; sample < 6; sample += 1) {
+            samples.push(await visibleWords(arrived.page));
+            if (sample < 5) await arrived.page.waitForTimeout(3000);
+          }
+          await arrived.context.close();
+          const highest = samples.reduce((top, seen) => (seen.total > top.total ? seen : top));
+          console.log(`  ${highest.total} words (${(highest.regions["cluster counts"] || []).length} cluster numbers) at ${label}`);
+          assert.ok(highest.total > 0, "something was counted");
+          assert.ok(highest.total <= size.limit, `${highest.total} words: ${JSON.stringify(highest.regions)}`);
+        });
+        await record(`first screen: exactly the authored words (${label})`, async () => {
+          assert.ok(samples.length, "the page was sampled");
+          const expected = AUTHORED[phone ? "phone" : "laptop"];
+          const seen = samples[0];
+          for (const region of ["header", "door", "timeline", "footer"]) {
+            const words = region === "door" && visit === "return" ? "" : expected[region];
+            assert.equal(sorted(seen.regions[region] || []), sorted(words.split(" ").filter(Boolean)), `${region}: ${JSON.stringify(seen.regions)}`);
+          }
+          assert.deepEqual(seen.regions.other || [], [], "nothing else is on the first screen");
+        });
+        await record(`first screen: no facility or beam names at rest (${label})`, async () => {
+          assert.ok(samples.length, "the page was sampled");
+          for (const seen of samples) {
+            assert.deepEqual(seen.regions["globe labels"] || [], []);
+            assert.deepEqual(seen.regions["beam labels"] || [], []);
+          }
+        });
+      }
     }
   }
 
