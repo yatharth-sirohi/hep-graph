@@ -1,0 +1,46 @@
+{
+  "configuration": {
+    "sources": [
+      "src:borexino-detector-paper-2008"
+    ],
+    "text": "The Borexino water tank as described in the 2008 detector paper. Its domed top is drawn as a flat cylinder of the greatest height."
+  },
+  "detector_id": "detector:borexino",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the water tank"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        }
+      },
+      "id": "water-tank",
+      "name": "Water tank",
+      "role": "shielding",
+      "shape": "tube",
+      "what": "A large tank of ultra-pure water around the steel sphere. It screens out radiation from outside and flags passing muons."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Steel sphere, nylon balloons and light sensors",
+      "reason": "This outline shows the outer water tank only."
+    },
+    {
+      "name": "The domed top",
+      "reason": "Drawn flat: no size of the dome alone is printed."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "borexino",
+  "template": "scintillator-sphere",
+  "type": "detector_model"
+}

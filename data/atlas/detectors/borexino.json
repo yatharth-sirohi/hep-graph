@@ -66,7 +66,8 @@
     "src:borexino-cno-evidence-2020",
     "src:borexino-pp-first-detection-2014",
     "src:rfua-borexino-about",
-    "src:dw-borexino-cno-2020-fulltext"
+    "src:dw-borexino-cno-2020-fulltext",
+    "src:borexino-detector-paper-2008"
   ],
   "specs": {
     "fiducial_mass": {
@@ -82,6 +83,36 @@
       "unit": "t",
       "value": 100,
       "verified_at": "2026-09-17"
+    },
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "18 m",
+      "locator": "arXiv:0806.2400, section 2 (General description)",
+      "note": "Water tank around the stainless-steel sphere.",
+      "quote": "The tank (see Fig. 4) has a cylindrical base with a diameter of 18 m and a hemispherical top with a maximum height of 16.9 m.",
+      "sources": [
+        "src:borexino-detector-paper-2008"
+      ],
+      "unit": "m",
+      "value": 18,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "16.9 m",
+      "locator": "arXiv:0806.2400, section 2 (General description)",
+      "note": "Maximum height of the water tank, to the top of its dome.",
+      "quote": "The tank (see Fig. 4) has a cylindrical base with a diameter of 18 m and a hemispherical top with a maximum height of 16.9 m.",
+      "sources": [
+        "src:borexino-detector-paper-2008"
+      ],
+      "unit": "m",
+      "value": 16.9,
+      "verified_at": "2026-12-22"
     },
     "target_mass": {
       "approx": false,

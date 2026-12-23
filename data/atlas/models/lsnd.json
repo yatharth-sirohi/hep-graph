@@ -1,0 +1,58 @@
+{
+  "configuration": {
+    "sources": [
+      "src:lsnd-nim-1997-detector-paper"
+    ],
+    "text": "The LSND tank as described in the 1996 detector paper: a roughly cylindrical steel tank lying along the beam. Its length is measured inside."
+  },
+  "detector_id": "detector:lsnd",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the tank"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "8.3 m",
+          "locator": "arXiv:nucl-ex/9605002, section 3.1.1 (Detector description)",
+          "note": "Length, which the paper gives as measured internally.",
+          "quote": "The detector proper was contained in a steel tank roughly cylindrical in shape, 8.3 m long internally, with a diameter of 5.7 m",
+          "sources": [
+            "src:lsnd-nim-1997-detector-paper"
+          ],
+          "unit": "m",
+          "value": 8.3,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "tank",
+      "name": "Detector tank",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "A lying steel tank of lightly scintillating oil. Phototubes on the walls see the light made by particles."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Veto shield and lead shielding",
+      "reason": "This outline shows the detector tank only."
+    },
+    {
+      "name": "Flat top and base of the tank",
+      "reason": "The tank is drawn as a plain cylinder; the paper calls it roughly cylindrical."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "lsnd",
+  "template": "scintillator-sphere",
+  "type": "detector_model"
+}

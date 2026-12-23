@@ -1,0 +1,58 @@
+{
+  "configuration": {
+    "sources": [
+      "src:juno-tao-cdr-2020"
+    ],
+    "text": "The central detector as designed in the 2020 conceptual design report, out to its thermal insulation."
+  },
+  "detector_id": "detector:juno-tao-detector",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the central detector"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "central_detector_diameter"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.626 m",
+          "locator": "arXiv:2005.08745, chapter 3, text with Table 3-1",
+          "note": "Height of the central detector.",
+          "quote": "The diameter of the CD is 2.506 m. The height is 2.626 m.",
+          "sources": [
+            "src:juno-tao-cdr-2020"
+          ],
+          "unit": "m",
+          "value": 2.626,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "central-detector",
+      "name": "Central detector with insulation",
+      "role": "cryostat",
+      "shape": "tube",
+      "what": "The insulated steel tank holding a ball of liquid scintillator and its light sensors, kept very cold."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Water tanks, polyethylene and lead shields, muon veto",
+      "reason": "This outline shows the central detector only."
+    },
+    {
+      "name": "Acrylic sphere, copper shell and light sensors",
+      "reason": "Inside the tank; this outline shows the outer size only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "juno-tao-detector",
+  "template": "scintillator-sphere",
+  "type": "detector_model"
+}
