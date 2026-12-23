@@ -1,0 +1,45 @@
+{
+  "date": "1985-09",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0370-2693(85)90890-1, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1985,9]]",
+  "experiment_id": null,
+  "experiment_name": "Moscow (ITEP)",
+  "label": "ITEP Moscow (1985)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0370-2693(85)90890-1",
+    "journal": "Physics Letters B 159 217-222 (1985)",
+    "title": "The neutrino mass from the tritium beta spectrum in valine"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": [
+        "20",
+        "4 5"
+      ],
+      "confidence": "verified",
+      "draw": false,
+      "key": "mnu",
+      "kind": "interval",
+      "locator": "PDG 1988, Particle Listings, ν_e MASS table (scanned page), row BORIS 85; paper: Phys. Lett. B159, 217",
+      "panel": "direct",
+      "quote": "20 tO 4 5 2 BORIS 85",
+      "series": "spectrometer",
+      "unit": "eV",
+      "verified_at": "2026-12-22",
+      "why_not": "The listing gives the range 20 to 45 eV but no confidence level for it, so it is not drawn."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Moscow 1985",
+  "slug": "itep-1985-neutrino-mass",
+  "sources": [
+    "src:plots-bergkvist-1972"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

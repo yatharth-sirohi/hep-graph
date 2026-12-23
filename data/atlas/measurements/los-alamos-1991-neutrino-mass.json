@@ -1,0 +1,48 @@
+{
+  "date": "1991-08-19",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.67.957, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1991,8,19]]",
+  "experiment_id": null,
+  "experiment_name": "Los Alamos",
+  "label": "Los Alamos gaseous tritium (1991)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.67.957",
+    "journal": "Physical Review Letters 67 957-960 (1991)",
+    "title": "Limit on ν     ¯    e     mass from observation of the β decay of molecular tritium"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "9.3",
+      "confidence": "verified",
+      "definition": "Effective electron-neutrino mass from tritium beta decay",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "PDG 2026, Neutrino Properties listing, ν MASS (electron based) table, row ROBERTSON 91; paper: Phys. Rev. Lett. 67, 957",
+      "panel": "direct",
+      "quote": "< 9.3 95 ROBERTSON 91",
+      "series": "spectrometer",
+      "side": "upper",
+      "unit": "eV",
+      "value": 9.3,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Los Alamos 1991",
+  "slug": "los-alamos-1991-neutrino-mass",
+  "sources": [
+    "src:plots-los-alamos-1991"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

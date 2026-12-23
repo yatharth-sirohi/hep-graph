@@ -1,0 +1,49 @@
+{
+  "date": "1999-08",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/S0370-2693(99)00781-9, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1999,8]]",
+  "experiment_id": "experiment:troitsk-nu-mass",
+  "experiment_name": null,
+  "label": "Troitsk (1999)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/S0370-2693(99)00781-9",
+    "journal": "Physics Letters B 460 227-235 (1999)",
+    "title": "Direct search for mass of neutrino and anomaly in the tritium beta-spectrum"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "2.5",
+      "confidence": "verified",
+      "definition": "Fit with two extra parameters for an anomaly near the endpoint",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "PDG 2026, Neutrino Properties listing, ν MASS (electron based) table, row LOBASHEV 99 (third value of the column); paper: Phys. Lett. B460, 227",
+      "note": "The fit needed two extra parameters to describe an unexplained step near the endpoint; later analysis no longer needed them.",
+      "panel": "direct",
+      "quote": "< 21.7 < 5.7 < 2.5 < 2.8 < 4.35 < 12.4 < 92 ... 10 LOBASHEV 99 11 WEINHEIMER 99 12 BELESEV 95",
+      "series": "spectrometer",
+      "side": "upper",
+      "unit": "eV",
+      "value": 2.5,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Troitsk 1999",
+  "slug": "troitsk-1999-neutrino-mass",
+  "sources": [
+    "src:plots-los-alamos-1991"
+  ],
+  "superseded_by": "troitsk-2011-neutrino-mass",
+  "type": "measurement"
+}

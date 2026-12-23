@@ -1,0 +1,48 @@
+{
+  "date": "2024-04-03",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2404.03002, submission history",
+  "date_quote": "Submitted on 3 Apr 2024 (v1)",
+  "experiment_id": "experiment:desi",
+  "experiment_name": null,
+  "label": "DESI first year, with the microwave background (2024)",
+  "paper": {
+    "arxiv": "2404.03002",
+    "doi": "10.1088/1475-7516/2025/02/021",
+    "journal": "JCAP 02 (2025) 021",
+    "title": "DESI 2024 VI: Cosmological Constraints from the Measurements of Baryon Acoustic Oscillations"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "0.072",
+      "confidence": "verified",
+      "definition": "Standard cosmology, any sum above zero; 0.113 eV if the sum must exceed 0.059 eV",
+      "key": "summnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2404.03002, abstract",
+      "panel": "cosmology",
+      "quote": "combining the DESI and CMB data yields an upper limit $\\sum m_ν< 0.072$ $(0.113)$ eV at 95% confidence for a $\\sum m_ν>0$ $(\\sum m_ν>0.059)$ eV prior",
+      "series": "surveys",
+      "side": "upper",
+      "unit": "eV",
+      "value": 0.072,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:desi-dr1-bao-cosmology-2024",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "DESI 2024",
+  "slug": "desi-2024-neutrino-mass",
+  "sources": [
+    "src:c2-de-desi-2024-vi-bao-arxiv"
+  ],
+  "superseded_by": "desi-2025-neutrino-mass",
+  "type": "measurement"
+}

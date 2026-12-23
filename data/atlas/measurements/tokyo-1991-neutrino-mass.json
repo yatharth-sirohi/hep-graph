@@ -1,0 +1,48 @@
+{
+  "date": "1991-02",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0370-2693(91)90226-G, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1991,2]]",
+  "experiment_id": null,
+  "experiment_name": "Tokyo (INS)",
+  "label": "INS Tokyo tritium experiment (1991)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0370-2693(91)90226-G",
+    "journal": "Physics Letters B 256 105-111 (1991)",
+    "title": "New upper bound on the electron anti-neutrino mass"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "13.1",
+      "confidence": "verified",
+      "definition": "Bayesian limit, as the Particle Data Group works it out",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "PDG 2026, Neutrino Properties listing, ν MASS (electron based) table, row KAWAKAMI 91; paper: Phys. Lett. B256, 105",
+      "panel": "direct",
+      "quote": "< 13.1 95 KAWAKAMI 91",
+      "series": "spectrometer",
+      "side": "upper",
+      "unit": "eV",
+      "value": 13.1,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Tokyo 1991",
+  "slug": "tokyo-1991-neutrino-mass",
+  "sources": [
+    "src:plots-los-alamos-1991"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

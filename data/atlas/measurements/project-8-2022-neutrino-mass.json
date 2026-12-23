@@ -1,0 +1,48 @@
+{
+  "date": "2022-12-09",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2212.05048, submission history",
+  "date_quote": "Submitted on 9 Dec 2022 (v1)",
+  "experiment_id": "experiment:project-8",
+  "experiment_name": null,
+  "label": "Project 8, first frequency-based limit (2022)",
+  "paper": {
+    "arxiv": "2212.05048",
+    "doi": "10.1103/PhysRevLett.131.102502",
+    "journal": "Phys. Rev. Lett. 131 (2023) 102502",
+    "title": "Tritium Beta Spectrum and Neutrino Mass Limit from Cyclotron Radiation Emission Spectroscopy"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "155",
+      "confidence": "verified",
+      "definition": "Bayesian limit; frequentist 152 eV",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": "bayesian",
+        "value": 0.9
+      },
+      "locator": "arXiv:2212.05048, abstract; the level (90%) is in Table I of the paper",
+      "panel": "direct",
+      "quote": "a limit of $m_\\beta{<}$155 eV ($152$ eV) is extracted from the background-free measurement of the continuous tritium beta spectrum in a Bayesian (frequentist) analysis",
+      "series": "radio",
+      "side": "upper",
+      "unit": "eV",
+      "value": 155,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:project-8-first-cres-neutrino-mass-limit-2022",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Project 8 2022",
+  "slug": "project-8-2022-neutrino-mass",
+  "sources": [
+    "src:currency2-project8-arxiv-2212-05048"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

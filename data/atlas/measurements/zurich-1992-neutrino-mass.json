@@ -1,0 +1,48 @@
+{
+  "date": "1992-08",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0370-2693(92)91000-Y, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1992,8]]",
+  "experiment_id": null,
+  "experiment_name": "Zurich",
+  "label": "Zurich tritium experiment (1992)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0370-2693(92)91000-Y",
+    "journal": "Physics Letters B 287 381-388 (1992)",
+    "title": "Measurement of the electron neutrino mass from tritium β-decay"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "11.7",
+      "confidence": "verified",
+      "definition": "Limit as the Particle Data Group works it out from the measured mass squared",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "PDG 2026, Neutrino Properties listing, ν MASS (electron based) table, row HOLZSCHUH 92B; paper: Phys. Lett. B287, 381",
+      "panel": "direct",
+      "quote": "17 HOLZSCHUH 92B SPEC 3 H β decay < 11.7 95",
+      "series": "spectrometer",
+      "side": "upper",
+      "unit": "eV",
+      "value": 11.7,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Zurich 1992",
+  "slug": "zurich-1992-neutrino-mass",
+  "sources": [
+    "src:plots-los-alamos-1991"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
