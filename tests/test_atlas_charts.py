@@ -237,6 +237,13 @@ def test_chosen_faded_and_unlabelled(marks: dict) -> None:
     assert marks["bareStops"] == 18
 
 
+def test_unnamed_marks_clipped_intervals_and_labels_off_bars(marks: dict) -> None:
+    assert marks["names"] == ["Wide, interval", "nameless", "box"]  # never "undefined"
+    assert 14 < marks["wideAt"] < 500, "an interval running past the axis is anchored inside the plot"
+    # A 13 to 15 px label's baseline is about 4 px under its middle: at that height the bar strikes it through.
+    assert abs(marks["fitLabelDrop"]) > 9, "the label does not sit on the horizontal bar"
+
+
 def test_the_legend_draws_the_new_marks(marks: dict) -> None:
     arrow, hatched, plain, shaded, line = marks["legend"]
     assert any(c.startswith("path.ch-arrow") for c in arrow)

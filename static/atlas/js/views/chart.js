@@ -518,7 +518,9 @@ export function createChart(container, spec) {
       const labelFaded = group.every((member) => fade.ids.has(member));
       if (part.label) part.label.classList.toggle('is-faded', labelFaded);
       if (part.leader) part.leader.classList.toggle('is-faded', labelFaded);
-      const base = `${highlights.has(id) ? `Comparison ${highlights.get(id)}. ` : ''}${part.point.aria || part.point.label}`;
+      // A mark given neither `aria` nor `label` (a bound may have no label) is named by its tip, never "undefined".
+      const name = part.point.aria || part.point.label || [].concat(part.point.tip || []).join(', ') || (part.extra ? id : undefined);
+      const base = `${highlights.has(id) ? `Comparison ${highlights.get(id)}. ` : ''}${name}`;
       part.link.setAttribute('aria-label', faded && fade.note ? `${base}. ${fade.note}` : base);
     }
     for (const [id, line] of tracks) line.classList.toggle('is-faded', fade.ids.has(id));
@@ -739,7 +741,7 @@ export function createChart(container, spec) {
         ]);
         wire(link, item, at.x, at.y, !tap);
         layer.appendChild(link);
-        const part = { link, label: null, leader: null, point: item, cx: at.x, cy: at.y, past, tap, series: seriesOf(item, shape) };
+        const part = { link, label: null, leader: null, point: item, cx: at.x, cy: at.y, past, tap, extra: true, series: seriesOf(item, shape) };
         next.set(item.id, part);
         return part;
       };
@@ -838,9 +840,12 @@ export function createChart(container, spec) {
             s('path', { class: `ch-bound-line ${tone}`, d: d + ticks + gone }),
           ], { x: (x0 + x1) / 2, y: (y0 + y1) / 2 }, { shape: 'bound', past: !!gone });
         }
-        if (flatX !== flatY) {
-          const [a, b] = flatY ? range(bound.x, xs, inX) : range(bound.y, ys, inY);
-          part.segments = [flatY ? [[a.at, part.cy], [b.at, part.cy]] : [[part.cx, a.at], [part.cx, b.at]]];
+        // The lines labels should stay off: the one line, or the four sides of a box.
+        if (!flatX || !flatY) {
+          const [a, b] = flatX ? [{ at: part.cx }, { at: part.cx }] : range(bound.x, xs, inX);
+          const [c, d] = flatY ? [{ at: part.cy }, { at: part.cy }] : range(bound.y, ys, inY);
+          part.segments = [flatX || flatY ? [[a.at, c.at], [b.at, d.at]]
+            : [[a.at, c.at], [b.at, c.at], [b.at, d.at], [a.at, d.at], [a.at, c.at]]];
         }
         if (bound.label && spec.showLabels !== false) labelNodes.push(bound);
       }
@@ -849,8 +854,8 @@ export function createChart(container, spec) {
     for (const point of spec.points) {
       const cx = xs(point.x);
       const err = point.yErr && Number.isFinite(point.yErr[0]) && Number.isFinite(point.yErr[1]) ? point.yErr : null;
-      // A bar with no mark (an interval) stands in the middle of its bar.
-      const cy = point.y == null && err ? (ys(err[0]) + ys(err[1])) / 2 : ys(point.y);
+      // A bar with no mark (an interval) stands in the middle of the part of its bar that is in the plot.
+      const cy = point.y == null && err ? (clip(pixel(ys, err[0]), ...inY).at + clip(pixel(ys, err[1]), ...inY).at) / 2 : ys(point.y);
       let bar = null;
       let past = false;
       const addBar = (made, kind = '') => {
@@ -951,6 +956,15 @@ export function createChart(container, spec) {
         const to = next.get(line.ids[i]);
         if (from && to) segments.push({ x1: from.cx, y1: from.cy, x2: to.cx, y2: to.cy });
       }
+    }
+    // A label stays off a horizontal bar and a limit's arrow too, or they would read as strokes through the word.
+    for (const point of spec.points) {
+      const { cx, cy } = next.get(point.id);
+      if (point.xErr) {
+        const [x1, x2] = point.xErr.map((v) => clip(pixel(xs, v), ...inX).at);
+        segments.push({ x1, y1: cy, x2, y2: cy });
+      }
+      if (point.arrow) segments.push({ x1: cx, y1: cy, x2: cx, y2: cy + (point.arrow === 'up' ? -22 : 22) });
     }
     for (const item of [...(spec.curves || []), ...(spec.bounds || [])]) {
       for (const points of next.get(item.id).segments || []) {

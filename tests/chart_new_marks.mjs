@@ -95,6 +95,22 @@ made.setFaded(['pred', 'up'], 'Later');
 out.selected = marks().filter((n) => n.classList.contains('is-selected')).map((n) => [n.attrs['data-id'], n.attrs['aria-current']]);
 out.faded = marks().filter((n) => n.classList.contains('is-faded')).map((n) => n.attrs['data-id']).sort();
 
+// names when `aria` and `label` are left out; an interval reaching past the axis; labels against bars and boxes
+const bare = chart.createChart(dom.container(WIDTH), {
+  id: 'b', title: 'T', description: 'D', x: spec.x, y: spec.y,
+  points: [
+    { id: 'wide', x: 2012, yErr: [2, 30], shape: 'none', tip: ['Wide', 'interval'] },
+    { id: 'fit', x: 2015, y: 2, xErr: [2011, 2019], label: 'best fit' },
+  ],
+  bounds: [{ id: 'nameless', x: 2018, y: [1.2, 1.6], excluded: 'right' }, { id: 'box', x: [2013, 2017], y: [2.4, 2.6], excluded: 'below' }],
+});
+const bareMark = (id) => bare.svg().all((n) => n.attrs['data-id'] === id)[0];
+out.names = ['wide', 'nameless', 'box'].map((id) => bareMark(id).attrs['aria-label']);
+out.wideAt = Number(bareMark('wide').all((n) => n.attrs.transform)[0].attrs.transform.split(' ')[1].replace(')', ''));
+const fitLabel = bare.svg().byClass('ch-label').find((n) => n.textContent === 'best fit').attrs;
+const fitAt = bareMark('fit').all((n) => n.attrs.transform)[0].attrs.transform.match(/[\d.]+/g).map(Number);
+out.fitLabelDrop = Number(fitLabel.y) - fitAt[1]; // the label's baseline, below (+) or above (-) the bar through the mark
+
 // without labels beside the marks, and with one stop a point
 const plain = chart.createChart(dom.container(WIDTH), { ...spec, roving: false, showLabels: false });
 out.bareLabels = plain.svg().byClass('ch-label').map((n) => n.textContent).sort();
