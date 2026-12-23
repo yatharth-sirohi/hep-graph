@@ -871,3 +871,11 @@ console.log(JSON.stringify({ out, flat, grid: S.hexGrid(200, 125) }));
     assert not [svg for svg in got["flat"] if "NaN" in svg or "undefined" in svg or "Infinity" in svg]
     ours = models.hex_grid(200, 125)
     assert [v for p in got["grid"] for v in p] == pytest.approx([v for p in ours for v in p])
+
+
+def test_a_lone_unit_is_not_said_to_stand_apart_from_others(atlas):
+    """H.E.S.S.'s central telescope is an array layer of one: no "1 stations, ... apart"."""
+    record = atlas.models['h-e-s-s']
+    text = models.resolve(record, atlas.get('detector:h-e-s-s'), atlas.get)['text']
+    assert 'The 28 m telescope (light sensors): one on the ground.' in text
+    assert '1 stations' not in text
