@@ -51,6 +51,21 @@
     "src:essnusb-cdr-2022"
   ],
   "specs": {
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "9.4 m",
+      "locator": "arXiv:2206.01208, near water Cherenkov detector section",
+      "note": "Proposed: the water Cherenkov tank only, one part of the near detector.",
+      "quote": "Due to restrictions imposed by the PMT installations, the diameter and length of the tank are set to 9.4 m and 10.8 m respectively",
+      "sources": [
+        "src:essnusb-cdr-2022"
+      ],
+      "unit": "m",
+      "value": 9.4,
+      "verified_at": "2026-12-22"
+    },
     "total_mass": {
       "approx": false,
       "confidence": "verified",

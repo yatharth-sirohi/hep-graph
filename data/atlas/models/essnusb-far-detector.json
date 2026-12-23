@@ -1,0 +1,50 @@
+{
+  "configuration": {
+    "sources": [
+      "src:essnusb-cdr-2022"
+    ],
+    "text": "One of two identical far-detector tanks in the 2022 conceptual design, not built. The paper also gives this 78 m size for the cavern that holds the water."
+  },
+  "detector_id": "detector:essnusb-far-detector",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the tank"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        }
+      },
+      "id": "water-tank",
+      "name": "Water tank (one of two)",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "A planned water-filled cylinder: an inner detector lined with light sensors, surrounded by an outer water layer that rejects particles coming from outside."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Second tank",
+      "reason": "The design has two alike; their separation is not used here."
+    },
+    {
+      "name": "Inner detector",
+      "reason": "The inner structure, 74 m across and 74 m tall inside, is not drawn in this outline."
+    },
+    {
+      "name": "Dome",
+      "reason": "The cavern space above the tank for access is not drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "essnusb-far-detector",
+  "template": "water-tank",
+  "type": "detector_model"
+}
