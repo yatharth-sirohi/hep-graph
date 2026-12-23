@@ -460,6 +460,15 @@ def test_a_cap_of_sensors_from_its_lowest_depth_and_the_record_s_total_of_string
     assert "8 strings from 1.91 km to 2 km below" in out["text"]
 
 
+def test_an_array_drawn_whole_at_its_places_says_its_own_number_of_strings(atlas):
+    """Baikal-GVD is drawn as it stood in 2021: the headline must not say the record's 96 strings."""
+    out = models.resolve(atlas.models["baikal-gvd"], atlas.get("detector:baikal-gvd"), atlas.get)
+    assert out["size_text"].startswith("64 strings, ")
+    assert atlas.get("detector:baikal-gvd")["specs"]["string_count"]["value"] > 64
+    icecube = models.resolve(atlas.models["icecube"], atlas.get("detector:icecube"), atlas.get)
+    assert icecube["size_text"].startswith("86 strings, ")
+
+
 def test_fewer_published_places_than_units_only_when_the_layer_says_why(atlas):
     geometry = {"geometry:test": places((0.0, 0.0), (0.01, 0.0))}
     rec = array_record(["geometry:test"])

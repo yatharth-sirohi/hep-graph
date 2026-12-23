@@ -1624,7 +1624,9 @@ def size_text(bundle: dict, total_strings: dict | None = None) -> str:
     """The overall size: the envelope's, or for arrays their sourced numbers, or the parts'.
 
     A detector's strings may stand in several layers, some of them the same strings twice, so
-    they are not added up: the detector record's `string_count` (`total_strings`) is said."""
+    they are not added up: the detector record's `string_count` (`total_strings`) is said. Not
+    where one layer draws the whole array at its published places: that is the array as the
+    model shows it (Baikal-GVD as it stood in 2021, 64 strings of the record's 96)."""
     if bundle.get('envelope'):
         return _solid_size(bundle['envelope'])
     parts = [{**layer, 'geom': _measured(layer)} for layer in bundle['layers']]
@@ -1637,7 +1639,8 @@ def size_text(bundle: dict, total_strings: dict | None = None) -> str:
             top, bottom = _string_depths(part, main)
             number = f'{_about(part, "strings")}{main["count"]:,}'
             total = total_strings or {}
-            if _number(total.get('value')) and total['value'] >= main['count']:
+            whole = len(arrays) == 1 and 'positions' in main
+            if not whole and _number(total.get('value')) and total['value'] >= main['count']:
                 number = f'{"about " if total.get("approx") else ""}{int(total["value"]):,}'
             return f'{number} strings, {top} to {bottom} deep'
         return f'{_stations(part, main)}, {_about(part, "spacing")}{_metres(main["spacing"])} apart'
