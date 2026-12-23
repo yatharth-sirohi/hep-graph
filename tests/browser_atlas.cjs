@@ -1994,6 +1994,7 @@ async function openResultsControls(page) {
           p.setDefaultTimeout(30000);
           await p.goto(`${base}/atlas${dataTree}#/map/${slug}`, { waitUntil: "domcontentloaded" });
           await p.locator(".leaflet-container").waitFor({ timeout: 20000 });
+          await openMapSections(p, ["View"]);
           await p.waitForTimeout(1200);
           const info = await p.evaluate(() => {
             const m = window.__hepAtlasLocalMap;
@@ -2363,6 +2364,7 @@ async function openResultsControls(page) {
         // On a phone the layer list is a bottom sheet behind a header button
         // (js/phone.js); the feature rows are only reachable once it is open.
         await phone.locator("#phone-layers-btn").tap();
+        await openMapSections(phone, ["Features on this map"]);
         await phone.locator("[data-feature-row]").first().tap();
         await phone.locator("#map-drawer-title").waitFor({ timeout: 15000 });
         const sheet = await phone.locator(".map-drawer").boundingBox();
