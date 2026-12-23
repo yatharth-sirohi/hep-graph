@@ -1,0 +1,127 @@
+{
+  "aliases": [
+    "muon g-2",
+    "anomalous magnetic moment",
+    "muon magnetic moment"
+  ],
+  "default_panel": "value",
+  "description": "Measurements and predictions of the muon’s anomalous magnetic moment, year by year, each one cited.",
+  "order": 6,
+  "panels": [
+    {
+      "id": "value",
+      "lede": "The muon is a tiny magnet, slightly stronger than the simplest theory says. This is the size of that extra strength, measured and predicted.",
+      "left_out": [
+        "The two predictions treat the largest strong-force term differently and differ by much more than either uncertainty.",
+        "No tension between measurement and prediction is worked out here.",
+        "Later results reuse earlier data, so the marks are not independent of one another."
+      ],
+      "read": "Marks are measurements; hatched bands are predictions, each starting when it was published. The prediction moved when the hardest part of the calculation was done a new way. A gap between marks and band would hint at unknown particles.",
+      "series": [
+        {
+          "id": "cern",
+          "label": "CERN",
+          "style": 0
+        },
+        {
+          "id": "bnl",
+          "label": "Brookhaven",
+          "style": 1
+        },
+        {
+          "id": "fnal",
+          "label": "Fermilab",
+          "style": 2
+        },
+        {
+          "id": "prediction",
+          "label": "Prediction",
+          "style": null
+        },
+        {
+          "id": "average",
+          "label": "World average",
+          "style": null
+        }
+      ],
+      "short": "Value",
+      "title": "The size of the extra magnetism",
+      "x": {
+        "kind": "year",
+        "label": "Year the result was first public"
+      },
+      "y": {
+        "domain": null,
+        "kind": "linear",
+        "label": "aμ − 116 590 000 (10⁻¹¹)",
+        "offset": 116590000,
+        "unit": "10^-11"
+      }
+    },
+    {
+      "id": "precision",
+      "lede": "How finely each generation of experiments has measured the muon’s magnetism.",
+      "left_out": [
+        "Older values used older physical constants and are shown as published.",
+        "Later results reuse earlier data, so the marks are not independent of one another.",
+        "Papers that give only a figure and no number are listed below the plot, not drawn."
+      ],
+      "read": "Lower is more precise. Each step down is ten times finer.",
+      "series": [
+        {
+          "id": "cern",
+          "label": "CERN",
+          "style": 0
+        },
+        {
+          "id": "bnl",
+          "label": "Brookhaven",
+          "style": 1
+        },
+        {
+          "id": "fnal",
+          "label": "Fermilab",
+          "style": 2
+        },
+        {
+          "id": "prediction",
+          "label": "Prediction",
+          "style": null
+        },
+        {
+          "id": "average",
+          "label": "World average",
+          "style": null
+        }
+      ],
+      "short": "Precision",
+      "title": "How finely it has been measured",
+      "x": {
+        "kind": "year",
+        "label": "Year the result was first public"
+      },
+      "y": {
+        "domain": null,
+        "kind": "log",
+        "label": "Total relative uncertainty (parts per million)",
+        "offset": 0,
+        "unit": "ppm"
+      }
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "muon-g-2",
+  "status": "draft",
+  "title": "The muon’s magnetism",
+  "topics": [
+    {
+      "panel": "value",
+      "topic_id": "topic:muon-precision-physics"
+    },
+    {
+      "panel": "precision",
+      "topic_id": "topic:precision-and-rare-processes"
+    }
+  ],
+  "type": "plot"
+}

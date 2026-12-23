@@ -1,0 +1,188 @@
+{
+  "aliases": [
+    "proton lifetime",
+    "nucleon decay",
+    "grand unification"
+  ],
+  "default_panel": "e-pi0",
+  "description": "The lower limits on the lifetime of the proton in the decay channels unified theories single out, each one cited.",
+  "order": 3,
+  "panels": [
+    {
+      "id": "e-pi0",
+      "lede": "Some theories say protons should eventually fall apart. Experiments have watched enormous tanks for decades and seen none do it.",
+      "left_out": [
+        "A limit holds for one way of decaying only.",
+        "No prediction is drawn: theories differ by orders of magnitude.",
+        "Papers that give only a figure and no number are listed below the plot, not drawn."
+      ],
+      "read": "Each mark is a lower limit: if every proton decayed this way, the average life would be at least this long. The arrows point up because the real answer is longer or never. The rise with time comes from bigger tanks and longer watching.",
+      "series": [
+        {
+          "id": "sk",
+          "label": "Super-Kamiokande",
+          "style": 0
+        },
+        {
+          "id": "kamiokande",
+          "label": "Kamiokande",
+          "style": 1
+        },
+        {
+          "id": "imb",
+          "label": "IMB",
+          "style": 2
+        },
+        {
+          "id": "soudan-frejus",
+          "label": "Soudan 2 and Fréjus",
+          "style": 3
+        },
+        {
+          "id": "kamland",
+          "label": "KamLAND",
+          "style": 4
+        },
+        {
+          "id": "sno",
+          "label": "SNO and SNO+",
+          "style": 5
+        }
+      ],
+      "short": "e⁺π⁰",
+      "title": "Proton to positron and neutral pion",
+      "x": {
+        "kind": "year",
+        "label": "Year the result was first public"
+      },
+      "y": {
+        "domain": null,
+        "kind": "log",
+        "label": "Lifetime divided by the fraction that decay this way (years)",
+        "offset": 0,
+        "unit": "yr"
+      }
+    },
+    {
+      "id": "nu-kaon",
+      "lede": "Some theories say protons should eventually fall apart. Experiments have watched enormous tanks for decades and seen none do it.",
+      "left_out": [
+        "A limit holds for one way of decaying only.",
+        "No prediction is drawn: theories differ by orders of magnitude.",
+        "Papers that give only a figure and no number are listed below the plot, not drawn."
+      ],
+      "read": "Each mark is a lower limit: if every proton decayed this way, the average life would be at least this long. The arrows point up because the real answer is longer or never. The rise with time comes from bigger tanks and longer watching.",
+      "series": [
+        {
+          "id": "sk",
+          "label": "Super-Kamiokande",
+          "style": 0
+        },
+        {
+          "id": "kamiokande",
+          "label": "Kamiokande",
+          "style": 1
+        },
+        {
+          "id": "imb",
+          "label": "IMB",
+          "style": 2
+        },
+        {
+          "id": "soudan-frejus",
+          "label": "Soudan 2 and Fréjus",
+          "style": 3
+        },
+        {
+          "id": "kamland",
+          "label": "KamLAND",
+          "style": 4
+        },
+        {
+          "id": "sno",
+          "label": "SNO and SNO+",
+          "style": 5
+        }
+      ],
+      "short": "ν̄K⁺",
+      "title": "Proton to antineutrino and kaon",
+      "x": {
+        "kind": "year",
+        "label": "Year the result was first public"
+      },
+      "y": {
+        "domain": null,
+        "kind": "log",
+        "label": "Lifetime divided by the fraction that decay this way (years)",
+        "offset": 0,
+        "unit": "yr"
+      }
+    },
+    {
+      "id": "invisible",
+      "lede": "Some theories say protons should eventually fall apart. Experiments have watched enormous tanks for decades and seen none do it.",
+      "left_out": [
+        "A limit holds for one way of decaying only.",
+        "No prediction is drawn: theories differ by orders of magnitude.",
+        "Papers that give only a figure and no number are listed below the plot, not drawn."
+      ],
+      "read": "Each mark is a lower limit: if every proton decayed this way, the average life would be at least this long. The arrows point up because the real answer is longer or never. The rise with time comes from bigger tanks and longer watching.",
+      "series": [
+        {
+          "id": "sk",
+          "label": "Super-Kamiokande",
+          "style": 0
+        },
+        {
+          "id": "kamiokande",
+          "label": "Kamiokande",
+          "style": 1
+        },
+        {
+          "id": "imb",
+          "label": "IMB",
+          "style": 2
+        },
+        {
+          "id": "soudan-frejus",
+          "label": "Soudan 2 and Fréjus",
+          "style": 3
+        },
+        {
+          "id": "kamland",
+          "label": "KamLAND",
+          "style": 4
+        },
+        {
+          "id": "sno",
+          "label": "SNO and SNO+",
+          "style": 5
+        }
+      ],
+      "short": "Invisible",
+      "title": "Neutron to nothing visible",
+      "x": {
+        "kind": "year",
+        "label": "Year the result was first public"
+      },
+      "y": {
+        "domain": null,
+        "kind": "log",
+        "label": "Lifetime divided by the fraction that decay this way (years)",
+        "offset": 0,
+        "unit": "yr"
+      }
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "proton-decay",
+  "status": "draft",
+  "title": "How long does a proton live?",
+  "topics": [
+    {
+      "panel": "e-pi0",
+      "topic_id": "topic:nucleon-decay"
+    }
+  ],
+  "type": "plot"
+}
