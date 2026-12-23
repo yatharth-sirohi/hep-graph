@@ -1,9 +1,10 @@
 {
   "configuration": {
     "sources": [
-      "src:clas12-spectrometer-nim-2020-accepted"
+      "src:clas12-spectrometer-nim-2020-accepted",
+      "src:clas12-torus-quench-analysis-2014"
     ],
-    "text": "The CLAS12 detector as operating: overall length of 13 m, drawn round with the 4.5 m diameter of one part, the container of its first gas Cherenkov counter."
+    "text": "The CLAS12 detector as operating: 13 m long, drawn round with the 8 m diameter of its torus magnet, which is not the outer size of the whole detector."
   },
   "detector_id": "detector:clas12",
   "field": [],
@@ -15,18 +16,18 @@
       "axis": "z",
       "dims": {
         "d_out": {
-          "approx": true,
+          "approx": false,
           "confidence": "verified",
           "dimension": "length",
-          "display": "about 4.5 m",
-          "locator": "Figure 15, High Threshold Cherenkov Counter",
-          "note": "Container of the High Threshold Cherenkov Counter, used to give the outline a width. It is not the outer size of the detector.",
-          "quote": "container spans a diameter of about 4.5 m.",
+          "display": "8 m",
+          "locator": "OSTI 1163954, abstract",
+          "note": "Diameter of the six-coil torus magnet system, used to give the outline a width. It is not the outer size of the detector.",
+          "quote": "The large magnet system dimensions (8 m diameter and 14 MJ of stored energy) dictate the need for quench protection.",
           "sources": [
-            "src:clas12-spectrometer-nim-2020-accepted"
+            "src:clas12-torus-quench-analysis-2014"
           ],
           "unit": "m",
-          "value": 4.5,
+          "value": 8,
           "verified_at": "2026-12-22"
         },
         "length": {
@@ -44,7 +45,7 @@
   "not_drawn": [
     {
       "name": "Magnets, trackers, Cherenkov counters and calorimeters",
-      "reason": "This outline shows only the overall length and one diameter."
+      "reason": "This outline shows only the overall length and the torus magnet's diameter."
     }
   ],
   "schema": "hep-atlas/0.2",

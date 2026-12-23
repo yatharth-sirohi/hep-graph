@@ -3,7 +3,7 @@
     "sources": [
       "src:ktev-epsilon-prime-arxiv-2003"
     ],
-    "text": "The E832 arrangement from the first veto counter, 123 m from the target, to the muon counters at 192 m, drawn as wide and tall as its crystal calorimeter."
+    "text": "The E832 arrangement from the Mask Anti veto, 123 m from the target, to the muon counters at 192 m, drawn as wide and tall as the opening of its dipole magnet."
   },
   "detector_id": "detector:ktev",
   "field": [],
@@ -17,30 +17,30 @@
           "approx": false,
           "confidence": "verified",
           "dimension": "length",
-          "display": "1.9 m",
-          "locator": "arXiv:hep-ex/0208007, section on the CsI calorimeter",
-          "note": "Transverse size of the caesium iodide calorimeter, used to give the outline a height. It is not the outer size of the detector.",
-          "quote": "The transverse size of the calorimeter is 1.9 × 1.9 m2",
+          "display": "2 m",
+          "locator": "arXiv:hep-ex/0208007, section on the spectrometer",
+          "note": "From the 3 m by 2 m opening of the dipole magnet, used to give the outline a height. It is not the outer size of the detector.",
+          "quote": "chambers by a 3 × 2 m2 aperture dipole magnet.",
           "sources": [
             "src:ktev-epsilon-prime-arxiv-2003"
           ],
           "unit": "m",
-          "value": 1.9,
+          "value": 2,
           "verified_at": "2026-12-22"
         },
         "width": {
           "approx": false,
           "confidence": "verified",
           "dimension": "length",
-          "display": "1.9 m",
-          "locator": "arXiv:hep-ex/0208007, section on the CsI calorimeter",
-          "note": "Transverse size of the caesium iodide calorimeter, used to give the outline a width. It is not the outer size of the detector.",
-          "quote": "The transverse size of the calorimeter is 1.9 × 1.9 m2",
+          "display": "3 m",
+          "locator": "arXiv:hep-ex/0208007, section on the spectrometer",
+          "note": "From the 3 m by 2 m opening of the dipole magnet, used to give the outline a width. It is not the outer size of the detector.",
+          "quote": "chambers by a 3 × 2 m2 aperture dipole magnet.",
           "sources": [
             "src:ktev-epsilon-prime-arxiv-2003"
           ],
           "unit": "m",
-          "value": 1.9,
+          "value": 3,
           "verified_at": "2026-12-22"
         },
         "z_from": {
