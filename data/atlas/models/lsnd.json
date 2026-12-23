@@ -3,7 +3,7 @@
     "sources": [
       "src:lsnd-nim-1997-detector-paper"
     ],
-    "text": "The LSND tank as described in the 1996 detector paper: a roughly cylindrical steel tank lying along the beam."
+    "text": "The LSND tank as described in the 1996 detector paper: a roughly cylindrical steel tank lying along the beam. Its length is measured inside."
   },
   "detector_id": "detector:lsnd",
   "field": [],
@@ -14,7 +14,7 @@
     {
       "axis": "z",
       "dims": {
-        "d_in": {
+        "d_out": {
           "from_spec": "tank_diameter"
         },
         "length": {
@@ -23,7 +23,7 @@
           "dimension": "length",
           "display": "8.3 m",
           "locator": "arXiv:nucl-ex/9605002, section 3.1.1 (Detector description)",
-          "note": "Length inside the tank.",
+          "note": "Length, which the paper gives as measured internally.",
           "quote": "The detector proper was contained in a steel tank roughly cylindrical in shape, 8.3 m long internally, with a diameter of 5.7 m",
           "sources": [
             "src:lsnd-nim-1997-detector-paper"
@@ -33,11 +33,10 @@
           "verified_at": "2026-12-22"
         }
       },
-      "form": "cylinder",
       "id": "tank",
       "name": "Detector tank",
       "role": "target_volume",
-      "shape": "vessel",
+      "shape": "tube",
       "what": "A lying steel tank of lightly scintillating oil. Phototubes on the walls see the light made by particles."
     }
   ],
