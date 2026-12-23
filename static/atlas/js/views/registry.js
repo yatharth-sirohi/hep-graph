@@ -148,7 +148,7 @@ export const VIEWS = {
     load: () => import('./shaft.js'),
     pageTitle(arg, atlas) {
       const site = (atlas.sites || {})[`site:${arg || 'snolab-underground-lab'}`];
-      return site?.muon_flux && site.depth_mwe && site.depth ? `Shaft ride: ${site.name.replace(/\s*\([^)]*\)/g, '')}` : null;
+      return site?.muon_flux && site.depth_mwe && site.depth ? `Shaft ride: ${site.name.replace(/\s*\([^)]*\)| surface campus/g, '')}` : null;
     },
     searchEntries: () => [{
       type: 'view', id: 'view:shaft', name: 'Shaft ride', aliases: ['ride down', 'go underground'],

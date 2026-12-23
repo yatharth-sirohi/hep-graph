@@ -332,7 +332,7 @@ correlations).
 
 **A27. Cosmic-ray muon flux underground (2026-10-26).** New quantity
 dimension `muon_flux` with units `cm^-2 s^-1` (base), `m^-2 s^-1`,
-`m^-2 d^-1` and `cm^-2 min^-1` (the sea-level rule of thumb) (a source quoting per hour or per year is converted, and the
+`m^-2 d^-1` and `cm^-2 min^-1` (for the sea-level rule of thumb; a source quoting per hour or per year is converted, and the
 conversion is said in `note`), and an optional site field
 `site.muon_flux: Q(muon_flux)`. The value is the **total** flux of
 cosmic-ray muons at the site: muons per unit area per unit time summed over

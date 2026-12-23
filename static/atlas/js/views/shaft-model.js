@@ -36,6 +36,9 @@ const SAME_LAB = { 'lngs-hall-b': 'lngs-hall-a', 'lngs-hall-c': 'lngs-hall-a' };
 // Every other one is described as reached by road or tunnel: no lift is claimed for it.
 const LIFT_SITES = new Set(['boulby-mine', 'snolab-underground-lab', 'soudan-minos-far-detector', 'wipp-surface-campus']);
 
+/** The site's full name; WIPP's record is named for its surface campus, which is not where the ride goes. */
+export const placeName = (record) => record.name.replace(' surface campus', '');
+
 export const nameOf = (row) => NAMES[row.slug] || row.label;
 
 const metres = (quantity) => (quantity && quantity.unit === 'm' && quantity.value > 0 ? quantity.value : null);
@@ -138,10 +141,10 @@ export function rateSentence(flux) {
   return `about ${number} ${number === '1' ? 'muon' : 'muons'} ${period} through your hand`;
 }
 
-/** A flux in muons per square metre per day, to three figures. */
-export function fluxPerDay(flux) {
+/** A flux in muons per square metre per day: three figures at a measured point, else two. */
+export function fluxPerDay(flux, digits = 3) {
   const value = flux * 1e4 * 86400;
-  return Number(value.toPrecision(3)).toLocaleString('en-US', { maximumSignificantDigits: 3 });
+  return Number(value.toPrecision(digits)).toLocaleString('en-US', { maximumSignificantDigits: digits });
 }
 
 export const metresText = (value) => Math.round(value).toLocaleString('en-US');
@@ -152,19 +155,22 @@ export function siteNotes(site) {
   const notes = [];
   if (/simulat/i.test(shown)) notes.push('This laboratory\u2019s number is simulated, not measured.');
   const threshold = /E\s*>\s*(\d+(?:\.\d+)?)\s*GeV/.exec(shown);
-  if (threshold) notes.push(`This number counts only muons above ${threshold[1]} GeV.`);
+  if (threshold) notes.push(`This laboratory\u2019s number counts only muons above ${threshold[1]} GeV.`);
   notes.push('Rock above a laboratory is rarely flat, so sites at the same depth can differ.');
   return notes;
 }
 
-/** How people get down, claimed only where the record says so. */
+// JUNO's own records describe a sloping and a vertical shaft, so neither sentence fits it.
+const OTHER_ACCESS = new Set(['juno-jiangmen-underground-lab']);
+
+/** How people get down, claimed only where the record says so. The recorded depth can be that of
+ * the detector and not of the lift's last stop (SNOLAB), so the lift itself is given no depth. */
 export function accessText(site) {
+  if (OTHER_ACCESS.has(site.slug)) return 'The ride shows the rock above this laboratory, not a real lift.';
   if (!LIFT_SITES.has(site.slug)) {
     return 'People reach this laboratory by road or tunnel. The ride shows the rock above it, not a real lift.';
   }
-  const depth = site.site.depth;
-  const about = depth.approx ? 'about ' : '';
-  return `The lift goes down ${about}${metresText(site.depthM)} m. The record gives the depth as ${depth.display}.`;
+  return `People go down by a mine lift. The depth on record: ${site.site.depth.display}.`;
 }
 
 export const hasLift = (site) => LIFT_SITES.has(site.slug);
@@ -177,5 +183,5 @@ export function statusText(point, site) {
   }
   if (point.id === 'sea-level') return 'At the surface: the Particle Data Group\u2019s rule of thumb';
   if (point.site && /simulat/i.test(String(point.quantity.display || ''))) return `Simulated for ${point.label}, not measured`;
-  return `Measured at ${point.label}`;
+  return `Measured at ${point.label}${point.site ? '' : ', another laboratory this deep'}`;
 }

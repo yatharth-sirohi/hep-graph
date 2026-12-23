@@ -60,6 +60,7 @@ const PHONE = { viewport: { width: 360, height: 780 }, hasTouch: true, isMobile:
     assert.equal(await text(page, '#sh-reading'), 'about 100 muons a minute through your hand');
     assert.equal(await depth(page), 'Depth: 0 m.w.e.');
     assert.equal(await rock(page), 0);
+    assert.equal(await text(page, '#sh-flux'), 'About 14,000,000 muons per square metre per day.');
     assert.match(await text(page, '#sh-status'), /Particle Data Group/);
     assert.match(await page.locator('#sh-source a').first().getAttribute('href'), /pdg\.lbl\.gov\/2022\//);
     assert.match(await page.title(), /^Shaft ride: SNOLAB underground laboratory/);
@@ -151,7 +152,7 @@ const PHONE = { viewport: { width: 360, height: 780 }, hasTouch: true, isMobile:
     const page = await open();
     const options = await page.locator('#sh-site option').allInnerTexts();
     assert.ok(options.includes('Gran Sasso') && !options.some((o) => /Hall/.test(o)) && options.length === 12, options.join());
-    assert.match(await page.locator('.sh-access').innerText(), /^The lift goes down 2,039 m/);
+    assert.match(await page.locator('.sh-access').innerText(), /mine lift.*2039 m \(detector vessel centre\)/);
     await page.selectOption('#sh-site', 'juno-jiangmen-underground-lab');
     await page.waitForFunction(() => document.querySelector('#view-title').textContent === 'Ride down to JUNO');
     await page.locator('.sh-svg').waitFor();

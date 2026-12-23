@@ -6,7 +6,7 @@ import * as state from '../state.js';
 import { fluxText } from './underground-rows.js';
 import {
   DEFAULT_SITE, HAND_AREA_CM2, RIDE_MS, SLIDER_STEPS, accessText, cageMetres, clampDepth, fluxAt, fluxPerDay,
-  handRate, hasLift, metresText, pickerSites, rateSentence, ridePoints, rideSites, siteNotes, sliderDepth,
+  handRate, hasLift, metresText, pickerSites, placeName, rateSentence, ridePoints, rideSites, siteNotes, sliderDepth,
   sliderIndex, statusText, stopFrom, waypointPoints,
 } from './shaft-model.js';
 
@@ -86,7 +86,7 @@ export async function mount(ctx) {
   let destroyed = false;
 
   host.setTitle(`Ride down to ${site.name}`);
-  host.setSubtitle(site.site.name);
+  host.setSubtitle(placeName(site.site));
 
   const yOf = (mwe) => TOP + ((FOOT - TOP) * mwe) / max;
   const sourceLinks = (ids) => (ids || []).map((id) => sources.byId?.[id]).filter((src) => src?.url)
@@ -180,7 +180,7 @@ export async function mount(ctx) {
     s('rect', { class: 'sh-cavern', x: SHAFT_X - 30, y: FOOT, width: RIGHT - SHAFT_X + 20, height: 46, rx: 14 }),
     s('text', { class: 'sh-label sh-strong', x: (SHAFT_X + RIGHT) / 2 + 12, y: FOOT + 29, 'text-anchor': 'middle' }, site.name),
     ...marks,
-    s('line', { class: 'sh-surface', x1: 8, x2: 354, y1: TOP, y2: TOP }),
+    s('line', { class: 'sh-surface', x1: LEFT - 8, x2: 354, y1: TOP, y2: TOP }),
     s('text', { class: 'sh-small', x: RIGHT, y: TOP - 6, 'text-anchor': 'end' }, 'Surface'),
     hasLift(site) ? s('path', { class: 'sh-head', d: `M${SHAFT_X - 16} ${TOP}l8-22h16l8 22M${SHAFT_X - 8} ${TOP - 22}h16` }) : null,
     ...scale,
@@ -219,7 +219,7 @@ export async function mount(ctx) {
   function show() {
     const { flux, point } = fluxAt(points, depth);
     const rock = cageMetres(site, depth);
-    const overheadWords = depth === 0 ? 'No rock overhead yet' : `${depth === max ? '' : 'about '}${metresText(rock)} m of rock overhead`;
+    const overheadWords = depth === 0 ? 'No rock overhead yet' : `${depth === max && !site.site.depth.approx ? '' : 'about '}${metresText(rock)} m of rock overhead`;
     const cageY = yOf(depth);
 
     reading.textContent = rateSentence(flux);
@@ -230,7 +230,8 @@ export async function mount(ctx) {
     sourceLine.replaceChildren();
     const ids = point ? [...new Set([...cited(point), ...(point.site ? depthCited : [])])] : [];
     for (const link of sourceLinks(ids)) sourceLine.append(sourceLine.childNodes.length ? '; ' : 'Source: ', link);
-    fluxLine.textContent = `${point ? '' : 'About '}${fluxPerDay(flux)} muons per square metre per day`
+    const rough = !point || Boolean(point.quantity.approx);
+    fluxLine.textContent = `${rough ? 'About ' : ''}${fluxPerDay(flux, rough ? 2 : 3)} muons per square metre per day`
       + (point?.site ? `. The record: ${point.quantity.display}.` : '.');
     depthLine.textContent = `${metresText(depth)} m.w.e. (metres of water equivalent: the depth of water that would stop as much) \u00b7 `
       + (depth === 0 ? overheadWords : `${overheadWords}${depth === max ? '' : ', as if the rock were the same all the way'}`);
@@ -248,7 +249,7 @@ export async function mount(ctx) {
     overheadText.textContent = overheadWords;
     noteText.textContent = depth === 0 || depth === max ? '' : 'as if the rock were the same all the way';
     title.textContent = `Ride down to ${site.name}: ${overheadWords}`;
-    desc.textContent = `A cross-section to scale: the surface, ${metresText(site.depthM)} metres of rock and the laboratory `
+    desc.textContent = `A cross-section, to scale in depth only: the surface, ${metresText(site.depthM)} metres of rock and the laboratory `
       + `at the bottom. The cage is at ${depthWords.slice(7)} ${rateSentence(flux)}.`;
     host.exportChanged();
   }
@@ -289,9 +290,8 @@ export async function mount(ctx) {
   }
 
   // ------------------------------------------------------------------ the page
-  const simulated = siteNotes(site).some((note) => note.includes('simulated'));
   const table = h('table', { class: 'sh-table' }, [
-    h('caption', {}, `All ${['two', 'three', 'four'][points.length - 2]} ${simulated ? 'sourced' : 'measured'} points`),
+    h('caption', {}, `All ${['two', 'three', 'four'][points.length - 2]} sourced points`),
     h('thead', {}, h('tr', {}, ['Point', 'Depth (m.w.e.)', 'Flux (cm\u207b\u00b2 s\u207b\u00b9)', 'Muons through a hand', 'Source']
       .map((words) => h('th', { scope: 'col' }, words)))),
     h('tbody', {}, points.map((p) => {
@@ -333,8 +333,11 @@ export async function mount(ctx) {
     list([
       'Only the numbers at the four stops are sourced. Between them the page draws a straight line on a log scale, '
         + 'which puts the rate too high just below the surface.',
+      `Daya Bay is another laboratory, in China. Its halls are not above ${site.name}: they are stops because the muons `
+        + 'were counted there at those depths.',
+      'The cage, the person and the laboratory are drawn far too big. Only the depth is to scale.',
       'The rock is treated as the same all the way down. No kinds of rock are drawn.',
-      'The surface number is a rule of thumb for muons with about 1 GeV or more; recent measurements suggest 10 to 15% fewer.',
+      'The surface number is a rule of thumb for sea level, whatever the height of the ground here. It is for muons with about 1 GeV or more; recent measurements suggest 10 to 15% fewer.',
       'The Daya Bay numbers count muons crossing a sphere, not a flat hand. Laboratories also differ in which '
         + 'angles and energies they count.',
       'Muons arrive at random: \u201cabout 1 a year\u201d is an average.',
@@ -360,7 +363,7 @@ export async function mount(ctx) {
       figures: [svg],
       notes: [
         `${rateSentence(flux)} (${HAND_AREA_CM2} cm\u00b2 hand). ${statusText(point, site)}.`,
-        'Drawn to scale in depth; the rock is treated as the same all the way.',
+        'Only the depth is to scale; the rock is treated as the same all the way.',
         `Sources: Particle Data Group 2022 (surface); Daya Bay, arXiv:1708.01265 and 1407.0275; the Atlas record of ${site.name}.`,
         ...siteNotes(site),
       ],

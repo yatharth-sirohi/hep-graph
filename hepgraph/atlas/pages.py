@@ -254,7 +254,7 @@ def shaft_pages(sites: dict) -> dict[str, tuple[str, str]]:
     for site_id, record in sorted(sites.items()):
         if not (record.get('muon_flux') and record.get('depth_mwe') and record.get('depth')):
             continue
-        name = re.sub(r'\s*\([^)]*\)', '', record['name'])
+        name = re.sub(r'\s*\([^)]*\)| surface campus', '', record['name'])  # the ride goes below WIPP's
         row = (f'Shaft ride: {name}', f'Ride from the surface down to {name}: the rock overhead grows and the '
                                       'cosmic-ray muons through your hand count down.')
         slug = site_id.split(':', 1)[1]

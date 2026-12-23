@@ -119,6 +119,7 @@ def test_a_sourced_point_is_exact_and_between_points_is_an_illustration(result):
             assert mid["point"] is None and mid["flux"] == pytest.approx(mid["mean"]), slug
             assert mid["words"].endswith("an illustration."), slug
         assert site["snapped"] == [0, 250, 860, site["depthMwe"]], "the slider can stop on every point"
+    assert result["sites"]["cjpl-ii"]["at"][1]["words"] == "Measured at Daya Bay hall 1, another laboratory this deep"
     assert result["sites"]["cjpl-ii"]["between"][0]["words"] == "Between measured points: an illustration."
     juno = result["sites"]["juno-jiangmen-underground-lab"]
     assert juno["between"][0]["words"] == "Between sourced points: an illustration."
@@ -150,13 +151,17 @@ def test_the_notes_appear_where_they_apply(result):
 
 
 def test_a_lift_is_claimed_only_for_a_mine_with_a_shaft(result):
-    lifts = sorted(s for s, site in result["sites"].items() if site["access"].startswith("The lift goes down"))
+    lifts = sorted(s for s, site in result["sites"].items() if "mine lift" in site["access"])
     assert lifts == ["boulby-mine", "snolab-underground-lab", "soudan-minos-far-detector", "wipp-surface-campus"]
     assert all("not a real lift" in site["access"] for s, site in result["sites"].items() if s not in lifts)
+    access = {s: site["access"] for s, site in result["sites"].items()}
+    assert access["snolab-underground-lab"].endswith("2039 m (detector vessel centre)."), "the detector's depth, not the lift's"
+    assert "tunnel" not in access["juno-jiangmen-underground-lab"], "its records describe shafts"
     assert result["clamp"] == [0, 6000, 0, 860]
 
 
 def test_the_server_lists_the_same_laboratories_and_no_other(result, atlas):
     listed = pages.shaft_pages(atlas["sites"])
     assert set(listed) == {f"view/shaft/{slug}" for slug in result["sites"]} | {"view/shaft"}
+    assert listed["view/shaft/wipp-surface-campus"][0] == "Shaft ride: WIPP, Carlsbad, New Mexico"
     assert listed["view/shaft"] == listed["view/shaft/snolab-underground-lab"]
