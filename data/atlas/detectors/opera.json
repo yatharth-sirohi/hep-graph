@@ -68,9 +68,56 @@
   "sources": [
     "src:opera-prl-2015-discovery",
     "src:rf08-opera-news-wayback",
-    "src:opera-cern-cngs-page"
+    "src:opera-cern-cngs-page",
+    "src:opera-first-events-2008"
   ],
-  "specs": {},
+  "specs": {
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "10 m",
+      "locator": "arXiv:0805.3243, section on the detector",
+      "note": "Whole detector.",
+      "quote": "OPERA is a large detector (10 m × 10 m × 20 m)",
+      "sources": [
+        "src:opera-first-events-2008"
+      ],
+      "unit": "m",
+      "value": 10,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "20 m",
+      "locator": "arXiv:0805.3243, section on the detector",
+      "note": "Whole detector.",
+      "quote": "OPERA is a large detector (10 m × 10 m × 20 m)",
+      "sources": [
+        "src:opera-first-events-2008"
+      ],
+      "unit": "m",
+      "value": 20,
+      "verified_at": "2026-12-22"
+    },
+    "width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "10 m",
+      "locator": "arXiv:0805.3243, section on the detector",
+      "note": "Whole detector.",
+      "quote": "OPERA is a large detector (10 m × 10 m × 20 m)",
+      "sources": [
+        "src:opera-first-events-2008"
+      ],
+      "unit": "m",
+      "value": 10,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "completed",
   "subsystems": [],
   "summary": {

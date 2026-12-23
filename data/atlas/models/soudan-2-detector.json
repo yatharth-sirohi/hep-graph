@@ -1,0 +1,44 @@
+{
+  "configuration": {
+    "sources": [
+      "src:soudan-2-hep-ex9901024"
+    ],
+    "text": "Soudan 2 calorimeter of 224 modules. The veto shield on the cavern walls is not drawn."
+  },
+  "detector_id": "detector:soudan-2-detector",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the calorimeter"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "calorimeter",
+      "name": "Iron tracking calorimeter",
+      "role": "hadron_calorimeter",
+      "shape": "box",
+      "what": "Iron modules threaded with gas-filled plastic tubes that record the tracks and energy of particles passing through them."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Active shield of proportional tubes",
+      "reason": "Mounted on the cavern walls; no size is printed for it."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "soudan-2-detector",
+  "template": "plane-stack",
+  "type": "detector_model"
+}
