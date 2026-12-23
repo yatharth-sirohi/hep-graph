@@ -1,0 +1,46 @@
+{
+  "configuration": {
+    "sources": [
+      "src:h1-klest-thesis-2024"
+    ],
+    "text": "The H1 central detector at HERA, as a thesis on its data describes it, about 15 m long and 12 m across."
+  },
+  "detector_id": "detector:h1",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the detector"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "from_spec": "diameter"
+        },
+        "length": {
+          "from_spec": "length"
+        }
+      },
+      "id": "detector",
+      "name": "H1 central detector",
+      "role": "support",
+      "shape": "tube",
+      "what": "Layers of tracking chambers, calorimeters, a superconducting coil and an iron yoke that together record what comes out of electron-proton collisions at HERA."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Tracking, calorimeters, coil and yoke",
+      "reason": "This outline shows the whole central detector as one volume."
+    },
+    {
+      "name": "Taggers and other beamline detectors",
+      "reason": "They stand outside the H1 hall."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "h1",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}
