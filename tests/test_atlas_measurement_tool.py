@@ -90,8 +90,11 @@ def pristine(tmp_path_factory):
     """The real data without the worked files that the tests import again."""
     data = tmp_path_factory.mktemp("atlas") / "atlas"
     shutil.copytree(DATA, data)
-    for name in (f"measurements/{DAYA}.json", f"measurements/{KAMLAND}.json", "sources/plots-daya-bay-2016.json"):
-        (data / name).unlink()
+    # Every researched file goes too (their papers are not in the test cache); PROSPECT stays.
+    for path in (data / "measurements").glob("*.json"):
+        if path.stem != PROSPECT:
+            path.unlink()
+    (data / "sources" / "plots-daya-bay-2016.json").unlink()
     return data
 
 
@@ -446,6 +449,7 @@ def test_a_value_from_the_particle_data_group_listing(cache, data, tmp_path, cap
 def test_a_published_plot_with_nothing_new_is_named():
     atlas = load.load_atlas(DATA)
     atlas.plots["neutrino-mixing"]["status"] = "published"
+    atlas.measurements = {DAYA: atlas.measurements[DAYA]}             # one file of a known date
     named = lambda day: [r for r in atlas_freshness.stale_plots(atlas, day) if "neutrino-mixing" in r]  # noqa: E731
     assert named(dt.date(2017, 10, 1)) == []
     assert named(dt.date(2018, 1, 1)) == ["`neutrino-mixing`: its newest point is Daya Bay, 1230 days (2016), 2016-10-16"]
