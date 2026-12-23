@@ -1249,10 +1249,21 @@ class _Reader:
             'bounds': {'min': low, 'max': high}, 'envelope': envelope, 'size_note': size_note,
             'layers': layers, 'field': fields, 'muon_loss': muon_loss, 'not_drawn': not_drawn, 'version': '',
         }
-        bundle['size_text'] = size_text(bundle)
+        bundle['size_text'] = size_text(bundle) + _beside(bundle)
         bundle['fire'] = fire_eligibility(bundle)
         bundle['text'] = describe(bundle)
         return bundle
+
+
+def _beside(bundle: dict) -> str:
+    """An array's headline counts its largest layer only: say that a lone unit stands beside it
+    (H.E.S.S.: four telescopes on a square and a fifth in the middle)."""
+    counts = [layer['geom']['count'] for layer in bundle['layers']
+              if layer['geom']['kind'] == 'ground_units']
+    lone = counts.count(1)
+    if bundle['template'] != 'surface-array' or lone == len(counts) or not lone:
+        return ''
+    return f', and {"one" if lone == 1 else lone} more'
 
 
 def _overlaps(a: dict, b: dict) -> bool:
