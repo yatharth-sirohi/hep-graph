@@ -6,7 +6,7 @@
 
 import * as state from '../state.js';
 import { WORDS, announceLayer } from '../model3d/describe.js';
-import { createLayerList, createLayerPanel, h } from '../model3d/layer-list.js';
+import { createLayerList, createLayerPanel, h, layerClaims } from '../model3d/layer-list.js';
 import { stageColours } from '../model3d/palette.js';
 import { ensureStyles } from './model.js';
 import { TEMPLATE_WORDS } from './models-list.js';
@@ -370,8 +370,8 @@ export async function mount(ctx) {
     if (destroyed) return;
     flats = box;
     paint();
-    host.setExporter(() => ({
-      figures: [...flats.querySelectorAll('svg')], layout: 'row', notes: exportNotes(),
+    host.setExporter(async () => ({
+      figures: [...flats.querySelectorAll('svg')], layout: 'row', notes: await exportNotes(),
     }));
   }
   const resized = new ResizeObserver(() => {
@@ -380,8 +380,22 @@ export async function mount(ctx) {
   resized.observe(root);
 
   // ------------------------------------------------------------------ Save image
-  const exportNotes = () => [sizeSentence(a), sizeSentence(b), ratioSentence(a, b), ...bundles.flatMap(roomNotes)];
-  function exportPicture() {
+  async function exportNotes() {
+    const notes = [sizeSentence(a), sizeSentence(b), ratioSentence(a, b), ...bundles.flatMap(roomNotes)];
+    const used = new Set(bundles.flatMap((m) => m.layers.flatMap((l) => layerClaims(m, l).flatMap((c) => c.sourceIds ?? []))));
+    try {
+      const sources = await loader.getSources();
+      for (const id of used) {
+        const source = sources.byId[id];
+        notes.push(`Source: ${source ? [source.title, source.url].filter(Boolean).join('. ') : id}`);
+      }
+    } catch (error) {
+      notes.push(`Sources: ${[...used].join(', ')}`);
+    }
+    return notes;
+  }
+  async function exportPicture() {
+    const notes = await exportNotes();
     const width = 800;
     const height = Math.round((width * stageBox.clientHeight) / stageBox.clientWidth);
     const url = stage.snapshot({ width: width * 2, height: height * 2 });
@@ -405,7 +419,7 @@ export async function mount(ctx) {
     const holder = h('div', { class: 'export-holder', 'aria-hidden': 'true' });
     holder.append(svg);
     document.body.append(holder);
-    return { figures: [svg], notes: exportNotes(), release: () => holder.remove() };
+    return { figures: [svg], notes, release: () => holder.remove() };
   }
 
   // ------------------------------------------------------------------ the 3D stage
