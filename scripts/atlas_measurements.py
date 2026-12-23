@@ -81,7 +81,7 @@ SPEC_KEYS = {"slug", "plot", "label", "short_label", "experiment_id", "experimen
 POINT_KEYS = {"key", "panel", "series", "kind", "unit", "value", "as_written", "uncertainties", "value_as_written",
               "lo", "hi", "level", "side", "excluded", "allowed", "segments", "thinned", "table", "x", "y",
               "as_written_x", "as_written_y", "power_law", "slope", "intercept_log10", "x_range", "span", "quote",
-              "locator", "confidence", "note", "definition", "priority", "conversion", "draw", "why_not", "sources"}
+              "locator", "confidence", "note", "definition", "priority", "conversion", "draw", "why_not", "sources", "channel"}
 UNCERTAINTY_KEYS = {"type", "as_written", "minus", "plus"}
 TABLE_KEYS = {"kind", "url", "name", "columns", "licence", "retrieved", "sha256", "rows"}
 SOURCE_KEYS = {"url", "title", "publisher", "source_type", "date"}

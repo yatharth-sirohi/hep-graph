@@ -399,7 +399,7 @@ def _check_measurement(ctx, slug: str, record: dict, seen: dict, current: dict):
         target = ctx.atlas.measurements.get(target_slug)
         if (target is None or target_slug == slug or target.get('plot') != record.get('plot')
                 or (target.get('experiment_id'), target.get('experiment_name')) != (experiment_id, name)
-                or str(target.get('date')) < str(date)):
+                or (str(target.get('date')) < str(date) and not _channel_of_combination(record, target))):
             yield bad('measurement-superseded', ('superseded_by',),
                       f'{target_slug!r} must be a later file of the same experiment on the same plot')
 
@@ -438,11 +438,21 @@ def _check_measurement(ctx, slug: str, record: dict, seen: dict, current: dict):
         yield from _check_point(ctx, bad, at, record, point, panel, series[point['series']])
 
         if _drawn(point) and not target_slug and experiment_id:
-            identity = (record.get('plot'), point.get('panel'), point.get('series'), experiment_id)
+            identity = (record.get('plot'), point.get('panel'), point.get('series'), experiment_id,
+                        point.get('channel'))     # one decay channel does not replace another
             if current.setdefault(identity, slug) != slug:
                 yield bad('measurement-same-experiment', at,
                           f'{current[identity]} is also a current result of {experiment_id} here: '
                           f'is one of them superseded?', level='warning')
+
+
+def _channel_of_combination(record: dict, target: dict) -> bool:
+    """A result of one decay channel (every drawn point names its `channel`) may be replaced by a
+    combination of channels (no drawn point names one) that was made public before it."""
+    def channels(row):
+        return [bool(p.get('channel')) for p in _points(row) if _drawn(p)]
+    mine, theirs = channels(record), channels(target)
+    return bool(mine) and all(mine) and bool(theirs) and not any(theirs)
 
 
 def _check_point(ctx, bad, at, record: dict, point: dict, panel: dict, series: dict):
@@ -469,7 +479,7 @@ def _check_point(ctx, bad, at, record: dict, point: dict, panel: dict, series: d
     if kind not in allowed:
         yield bad('measurement-kind', (*at, 'kind'), f'this panel takes {list(allowed)}, not {kind!r}')
         return
-    if series.get('style') is None and record.get('role') == 'data':
+    if series.get('style') is None and record.get('role') == 'data' and _drawn(point):
         yield bad('measurement-kind', (*at, 'series'), 'a series without a style holds only bands and lines')
     if kind == 'line' and record.get('role') != 'prediction':
         yield bad('measurement-kind', (*at, 'kind'), 'a `line` is only for predictions')
