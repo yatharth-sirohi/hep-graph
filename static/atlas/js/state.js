@@ -44,7 +44,7 @@ function parseResultsView(params) {
 const MODEL_ID = /^[a-z0-9][a-z0-9-]*$/;
 
 function parseModelView(params) {
-  const layer = MODEL_ID.test(params.get('ml') || '') ? params.get('ml') : null;
+  const layer = /^([a-z0-9][a-z0-9-]*\/)?[a-z0-9][a-z0-9-]*$/.test(params.get('ml') || '') ? params.get('ml') : null;
   const hidden = (params.get('mh') || '').split(',').filter((id) => MODEL_ID.test(id));
   const walk = /^(100|\d{1,2})$/.test(params.get('mi') || '') ? Number(params.get('mi')) : null;
   return { layer, hidden, cut: params.get('mc') !== '0', walk };
@@ -60,6 +60,10 @@ function writeModelView(params, view) {
   if (view.walk != null) params.set('mi', String(view.walk));
 }
 // ---- walk-in model view -- end -----------------------------------------------
+
+// ---- two detectors in one room (views/room.js): `ml` (<detector>/<part>) and `mc` ----
+const onRoom = (entity) => entity?.type === 'view' && /^room(\/|$)/.test(String(entity.slug));
+// ---- room -- end --------------------------------------------------------------
 
 const subscribers = new Set();
 let current = null;
@@ -250,7 +254,7 @@ function buildURL(state) {
       if (state.results[key] && state.results[key] !== defaults[key]) params.set(param, state.results[key]);
     }
   }
-  if (onModel(state.entity)) writeModelView(params, state.modelView);
+  if (onModel(state.entity) || onRoom(state.entity)) writeModelView(params, state.modelView);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }

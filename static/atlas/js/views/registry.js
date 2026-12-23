@@ -142,6 +142,20 @@ export const VIEWS = {
     parent: models.modelParent,
     pageTitle: models.modelPageTitle,
   },
+  // ---- two detectors in one room: /atlas/view/room[/<a>,<b>] (views/room.js)
+  room: {
+    title: 'Two detectors in one room',
+    load: () => import('./room.js'),
+    pageTitle: (arg, atlas) => {
+      const names = String(arg).split(',').map((slug) => atlas.detectors?.[`detector:${slug}`]?.name?.replace(/( central)? detector$/, ''));
+      return names.length === 2 && names[0] && names[1] && names[0] !== names[1]
+        ? `${names[0]} and ${names[1]} in one room` : 'Two detectors in one room';
+    },
+    searchEntries: () => [{
+      type: 'view', id: 'view:room', name: 'Two detectors in one room',
+      aliases: ['detectors side by side'], subtitle: '3D, at the same scale',
+    }],
+  },
 };
 
 /** `{ name, arg }` from the route's slug (`beam-section/lbnf~1`). */

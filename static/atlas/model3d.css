@@ -70,3 +70,20 @@
   .m3-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .m3-lead { font-size: var(--text-md); }
 }
+
+/* ---- two detectors in one room (views/room.js) ---- */
+.rm-picker { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-3); }
+.rm-picker label { display: flex; flex-direction: column; gap: 2px; flex: 1 1 130px; min-width: 0; font-size: var(--text-sm); color: var(--muted); }
+.rm-picker select { width: 100%; min-height: 44px; padding: 0 8px; background: var(--panel); color: var(--white); border: 1px solid var(--line-strong); border-radius: var(--radius); font: inherit; font-size: var(--text-md); }
+.rm-words { margin-top: var(--space-3); }
+.rm-sentence { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+.rm-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.rm-table th, .rm-table td { padding: 4px 10px 4px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.rm-side details.rm-parts > summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 600; }
+.rm-side details.rm-parts > summary::before { content: '▸'; margin-right: 8px; }
+.rm-side details.rm-parts[open] > summary::before { content: '▾'; }
+.rm-flats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); align-items: start; }
+.rm-flats figure { margin: 0; min-width: 0; }
+@media (max-width: 900px) {
+  .rm-flats { grid-template-columns: minmax(0, 1fr); }
+}

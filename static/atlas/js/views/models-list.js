@@ -8,7 +8,7 @@ import { h } from '../model3d/layer-list.js';
 
 const LEAD = 'Turn a detector around, cut it open, and walk through it. Every one is drawn to scale.';
 
-const TEMPLATE_WORDS = {
+export const TEMPLATE_WORDS = {
   'collider-barrel': 'Collider detectors',
   'forward-spectrometer': 'Forward spectrometers',
   'long-spectrometer': 'Long spectrometers',

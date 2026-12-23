@@ -25,6 +25,8 @@ const SIDE_ON = new Vector3(0.95, 0.45, 0.35).normalize();
 const FOV = 45;
 const MOVE_MS = 400;
 const MARK_PX = 3; // a station smaller than this on screen is marked with a dot
+// "In one room": a model smaller than this on screen, in both directions, is worth going to.
+const SMALL_PX = 40;
 const LIGHT_UNITS = 10000; // above this many units a model draws 8-triangle units, not 20
 const MESH_PLANES = 16; // a stack of this few planes is drawn as solids with outlines
 const ARRAYS = new Set(['string-array', 'surface-array']);
@@ -134,10 +136,15 @@ function shiftedMaterial(colour, shift) {
  *   onPick(layerId | null)  a press on the stage that did not turn it
  *   onChange(event)         {type: 'walk', walk} | {type: 'marks', enlarged} | {type: 'lost'}
  * With several models a layer id is "<slug>/<layer>". The stage sets window.__hepAtlasModel.
+ * `room` is for two models side by side (views/room.js); it changes nothing when absent:
+ * {places, figuresDefault, square, viewFrom, fov, names: {slug: words}}. The figures stand
+ * at `places`, the floor is ruled in squares of `square` metres, each model carries its
+ * name, and onChange gets {type: 'small', slug | null} for a model too small to see.
  */
 export function createStage(container, {
-  theme = 'standard', models, reducedMotion = false, onPick = () => {}, onChange = () => {}, view = 'model',
+  theme = 'standard', models, reducedMotion = false, onPick = () => {}, onChange = () => {}, view = 'model', room = null,
 } = {}) {
+  const lens = room?.fov ?? FOV; // a long lens keeps two models at one scale on screen
   const renderer = new WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio || 1, 2));
   const canvas = renderer.domElement;
@@ -151,7 +158,7 @@ export function createStage(container, {
   container.append(canvas, tagBox);
 
   const scene = new Scene();
-  const camera = new PerspectiveCamera(FOV, 1, 0.1, 1000);
+  const camera = new PerspectiveCamera(lens, 1, 0.1, 1000);
   // Bright enough that a lit face has about its role's own colour.
   scene.add(new HemisphereLight(0xffffff, 0x999999, 2.7));
   const lamp = new DirectionalLight(0xffffff, 1.2);
@@ -201,17 +208,19 @@ export function createStage(container, {
   const modelBox = union(layers.map((e) => e.box));
   const size = Math.max(...extents(modelBox));
   const floor = Math.min(...models.map(({ bundle, offset = [0, 0, 0] }) => floorY(bundle) + offset[1]));
-  const isArray = models.every(({ bundle }) => ARRAYS.has(bundle.template));
+  // (in one room, one array is enough for the names to need the air above the ground)
+  const isArray = models[room ? 'some' : 'every'](({ bundle }) => ARRAYS.has(bundle.template));
 
   // ---------------------------------------------------------------- figures
   // In an array the figures stand by the station drawn in detail, or by the middle: at the
   // array's edge, kilometres away, they would be beside nothing.
   const anchor = !isArray ? modelBox : union(detailed.map((e) => e.box))
     ?? { min: [-2, floor, -2], max: [2, floor, 2] };
-  const direction = models.every(({ bundle }) => bundle.template === 'forward-spectrometer') ? SIDE_ON : DIRECTION;
+  const direction = room ? new Vector3(...room.viewFrom).normalize()
+    : models.every(({ bundle }) => bundle.template === 'forward-spectrometer') ? SIDE_ON : DIRECTION;
   const across = Math.hypot(direction.x, direction.z);
-  const places = placeFigures(anchor, floor, [direction.z / across, -direction.x / across]);
-  const figuresDefault = size >= FIGURES_FROM_M;
+  const places = room?.places ?? placeFigures(anchor, floor, [direction.z / across, -direction.x / across]);
+  const figuresDefault = room?.figuresDefault ?? size >= FIGURES_FROM_M;
   let figuresShown = figuresDefault;
   const figureBoxes = Object.fromEntries(FIGURES.map(({ id, size: [w, h, d] }) => {
     const [x, y, z] = places[id];
@@ -229,6 +238,20 @@ export function createStage(container, {
     tagBox.append(element);
     return { id, label, element };
   });
+  // In one room each model carries its name, above it.
+  const nameTags = models.filter(({ bundle }) => room?.names?.[bundle.slug]).map(({ bundle }) => {
+    const element = document.createElement('div');
+    element.className = 'm3-tag';
+    element.dataset.model = bundle.slug;
+    element.textContent = room.names[bundle.slug];
+    Object.assign(element.style, {
+      position: 'absolute', left: '0', top: '0', padding: '1px 6px', borderRadius: '4px',
+      font: '600 var(--text-xs, 12px)/1.4 system-ui, sans-serif', whiteSpace: 'nowrap', border: '1px solid',
+    });
+    tagBox.append(element);
+    return { slug: bundle.slug, element };
+  });
+  let small = null; // the slug of a model too small to see in the view as framed
   // From an array's lifted tags down to the spot where the figures stand.
   const leader = document.createElement('div');
   leader.className = 'm3-leader';
@@ -253,7 +276,7 @@ export function createStage(container, {
   controls.enableDamping = !reducedMotion;
   controls.dampingFactor = 0.35;
   controls.minDistance = Math.min(size / 400, 1);
-  controls.maxDistance = size * 12 + 400;
+  controls.maxDistance = size * (room ? 100 : 12) + 400; // (a long lens stands far off)
   controls.maxPolarAngle = Math.PI * 0.98;
   controls.addEventListener('start', () => { userMoved = true; move = null; });
   controls.addEventListener('change', () => requestRender());
@@ -285,7 +308,8 @@ export function createStage(container, {
   // Near and far follow the camera: a station of 4 m is looked at inside 60 km of array.
   function setDepth() {
     const distance = walk ? Math.min(size / 100, 5) : camera.position.distanceTo(controls.target);
-    camera.near = walk ? Math.max(walkHeight() * 0.05, 0.002) : Math.max(distance / 200, 0.002);
+    camera.near = walk ? Math.max(walkHeight() * 0.05, 0.002)
+      : Math.max(distance / 200, room ? distance - size * 3 : 0, 0.002);
     camera.far = distance + size * 14 + 1000;
     camera.updateProjectionMatrix();
   }
@@ -297,6 +321,28 @@ export function createStage(container, {
     frameInfo = { drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
     renders += 1;
     placeTags();
+    if (room) findSmall();
+  }
+
+  // ---------------------------------------------------------------- one room
+  const boxOf = (slug) => union(layers.filter((e) => e.bundle.slug === slug).map((e) => e.drawn ?? e.box));
+
+  /** A box's width and height on screen, CSS pixels. */
+  function screenSize(box) {
+    const points = corners(box).map((c) => project(c.toArray())).filter(Boolean);
+    return [0, 1].map((i) => (points.length
+      ? Math.max(...points.map((p) => p[i])) - Math.min(...points.map((p) => p[i])) : 0));
+  }
+
+  // Looked for only in a view the stage framed itself: going close to the small one must not
+  // take the control for it away.
+  function findSmall() {
+    if (userMoved || move) return;
+    const found = models.map(({ bundle }) => ({ slug: bundle.slug, px: Math.max(...screenSize(boxOf(bundle.slug))) }))
+      .filter((m) => m.px < SMALL_PX).sort((a, b) => a.px - b.px)[0]?.slug ?? null;
+    if (found === small) return;
+    small = found;
+    queueMicrotask(() => { if (!destroyed) onChange({ type: 'small', slug: found }); });
   }
 
   // ---------------------------------------------------------------- building the parts
@@ -460,10 +506,17 @@ export function createStage(container, {
     const [x0, , z0] = all.min;
     const [x1, , z1] = all.max;
     const points = [];
-    for (let k = 0; k <= 8; k++) {
-      const x = x0 + ((x1 - x0) * k) / 8;
-      const z = z0 + ((z1 - z0) * k) / 8;
-      points.push(x, floor, z0, x, floor, z1, x0, floor, z, x1, floor, z);
+    if (room) { // squares of a stated size, out to the next whole square on every side
+      const s = room.square;
+      const [a0, a1, b0, b1] = [Math.floor(x0 / s), Math.ceil(x1 / s), Math.floor(z0 / s), Math.ceil(z1 / s)];
+      for (let k = a0; k <= a1; k++) points.push(k * s, floor, b0 * s, k * s, floor, b1 * s);
+      for (let k = b0; k <= b1; k++) points.push(a0 * s, floor, k * s, a1 * s, floor, k * s);
+    } else {
+      for (let k = 0; k <= 8; k++) {
+        const x = x0 + ((x1 - x0) * k) / 8;
+        const z = z0 + ((z1 - z0) * k) / 8;
+        points.push(x, floor, z0, x, floor, z1, x0, floor, z, x1, floor, z);
+      }
     }
     floorGroup.add(new LineSegments(lineGeometry(points), new LineBasicMaterial({
       color: colours.floor, transparent: true, opacity: 0.3, depthWrite: false,
@@ -474,7 +527,7 @@ export function createStage(container, {
     colours = stageColours(themeName);
     renderer.setClearColor(colours.background);
     leader.style.background = colours.floor;
-    for (const { element } of tags) {
+    for (const { element } of [...tags, ...nameTags]) {
       Object.assign(element.style, { color: colours.text, background: colours.background, borderColor: colours.floor });
     }
     buildFigures();
@@ -546,12 +599,36 @@ export function createStage(container, {
       let y = under ? base[1] + 4 : Math.min(Math.max((lifted ? ground : top[1]) - h - 4, 2), height - h - 2);
       // Tags that would overlap are stacked, upwards while there is room, else downwards.
       const clash = () => taken.find((t) => left < t.right && left + w > t.left && y < t.bottom && y + h > t.top);
-      for (let other = clash(), up = !under; other; other = clash()) {
+      for (let other = clash(), up = !under, turned = false; other; other = clash()) {
+        if (up && other.top - h - 2 < 2) up = false;
+        // (in one room a tag never leaves the picture: at the bottom edge it goes up instead)
+        else if (room && !up && !turned && other.bottom + h + 4 > height) { up = true; turned = true; }
+        y = up ? other.top - h - 2 : other.bottom + 2;
+      }
+      if (room) y = Math.min(Math.max(y, 2), height - h - 2);
+      taken.push({ left, right: left + w, top: y, bottom: y + h });
+      if (lifted && !spot) spot = [top[0], y + h, top[1]];
+      element.style.transform = `translate(${Math.round(left)}px, ${Math.round(y)}px)`;
+    }
+    for (const { slug, element } of nameTags) {
+      const b = boxOf(slug);
+      const points = corners(b).map((c) => project(c.toArray())).filter(Boolean);
+      const xs = points.map((p) => p[0]);
+      const ys = points.map((p) => p[1]);
+      const shown = points.length && Math.max(...xs) > 0 && Math.min(...xs) < width
+        && Math.max(...ys) > 0 && Math.min(...ys) < height;
+      element.style.display = shown ? 'block' : 'none';
+      if (!shown) continue;
+      const w = Math.min(element.offsetWidth, width);
+      const h = element.offsetHeight;
+      const left = Math.min(Math.max((Math.min(...xs) + Math.max(...xs)) / 2 - w / 2, 2), width - w - 2);
+      let y = Math.min(Math.max(Math.min(...ys) - h - 4, 2), height - h - 2);
+      const clash = () => taken.find((t) => left < t.right && left + w > t.left && y < t.bottom && y + h > t.top);
+      for (let other = clash(), up = true; other; other = clash()) {
         if (up && other.top - h - 2 < 2) up = false;
         y = up ? other.top - h - 2 : other.bottom + 2;
       }
       taken.push({ left, right: left + w, top: y, bottom: y + h });
-      if (lifted && !spot) spot = [top[0], y + h, top[1]];
       element.style.transform = `translate(${Math.round(left)}px, ${Math.round(y)}px)`;
     }
     leader.style.display = spot && spot[2] > spot[1] ? 'block' : 'none';
@@ -569,7 +646,7 @@ export function createStage(container, {
     const up = new Vector3().crossVectors(right, forward);
     const points = boxes.flatMap(corners);
     const target = new Vector3(...union(boxes).min).add(new Vector3(...union(boxes).max)).multiplyScalar(0.5);
-    const tv = Math.tan((FOV * Math.PI) / 360) * 0.9;
+    const tv = Math.tan((lens * Math.PI) / 360) * (room ? 0.84 : 0.9); // (room for names under feet)
     const th = tv * camera.aspect;
     let distance = 0;
     // Twice: the second pass puts the middle of the picture, not of the box, in the middle.
@@ -623,6 +700,11 @@ export function createStage(container, {
   // Every figure that is shown is inside the frame.
   function homePose() {
     const shown = figuresShown ? Object.values(figureBoxes) : [figureBoxes.person];
+    // In one room each model's own box is held, so the empty air between them is not framed.
+    if (room) {
+      const held = models.map(({ bundle }) => union(layers.filter((e) => e.bundle === bundle).map((e) => e.box)));
+      return fit([...held, ...shown, ...(headroom ? [{ min: [0, floor, 0], max: [0, modelBox.max[1] + size * 0.25, 0] }] : [])]);
+    }
     return fit([headroom || modelBox, ...shown]);
   }
 
@@ -705,7 +787,7 @@ export function createStage(container, {
     const { saved } = walk;
     walk = null;
     controls.enabled = true;
-    camera.fov = FOV;
+    camera.fov = lens;
     if (cut !== saved.cut) { cut = saved.cut; rebuild(); }
     goTo(saved, false);
     onChange({ type: 'walk', walk: null });
@@ -837,6 +919,8 @@ export function createStage(container, {
         const place = (v) => v.clone().add(figure.position).toArray();
         return { id: figure.name, visible: figure.visible, box: { min: place(min), max: place(max) } };
       }),
+      square: room?.square ?? null,
+      small,
       overlay: overlayGroup.children.length ? { objects: overlayGroup.children.length } : null,
       disposed: disposedStages,
     };
@@ -893,6 +977,12 @@ export function createStage(container, {
       cut = true;
       rebuild();
       goTo(homePose());
+    },
+    /** Move close to one whole model of several, keeping the direction of view. */
+    frameModel(slug) {
+      if (!models.some(({ bundle }) => bundle.slug === slug)) return;
+      userMoved = true;
+      goTo(fit([boxOf(slug)], camera.position.clone().sub(controls.target).normalize()));
     },
     /** Move close to one part, keeping the direction of view. */
     frame(id) {
