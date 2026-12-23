@@ -3,7 +3,7 @@
 // of CMS; `pt` is the power of ten of the metres shown across the shorter side of the picture.
 
 export const PT_MIN = 0.4;
-export const PT_MAX = 7.25;
+export const PT_MAX = 7.4;
 /** How much of the shorter side an object fills at its own stop. */
 export const FILL = 0.6;
 /** Air between the person and the end of the detector, metres (a placement, not a size). */

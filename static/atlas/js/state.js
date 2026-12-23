@@ -63,7 +63,7 @@ function writeModelView(params, view) {
 
 // ---- powers of ten (views/powers.js): `pt`, the power of ten of the metres shown
 const onPowers = (entity) => entity?.type === 'view' && /^powers\/?$/.test(entity.slug);
-const powersPt = (value) => (Number.isFinite(value) ? Math.round(Math.min(7.25, Math.max(0.4, value)) * 100) / 100 : null);
+const powersPt = (value) => (Number.isFinite(value) ? Math.round(Math.min(7.4, Math.max(0.4, value)) * 100) / 100 : null);
 
 const subscribers = new Set();
 let current = null;
