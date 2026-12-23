@@ -74,7 +74,9 @@ export async function mount(ctx) {
 
   let selected = null;
   let hidden = new Set();
-  let cut = true;
+  // Arrays start closed: see scene.cutByDefault (the same rule, needed before three.js loads).
+  const cutDefault = !['string-array', 'surface-array'].includes(bundle.template);
+  let cut = cutDefault;
   let walk = null; // percent of the path, or null
   const [x, y, z] = bundle.bounds.max.map((v, i) => v - bundle.bounds.min[i]);
   let figures = Math.max(x, y, z) >= 5;
@@ -99,6 +101,11 @@ export async function mount(ctx) {
   const figureButton = button('m3-building', WORDS.showBuilding, () => toggleFigures());
   const homeButton = button('m3-home', WORDS.reset, () => reset());
   const controls = h('div', { class: 'm3-controls' }, [cutButton, walkButton, figureButton, homeButton]);
+  const goButton = button('m3-go', WORDS.goTo, () => {
+    stage?.frame(selected);
+    goButton.hidden = true;
+  });
+  goButton.hidden = true;
 
   const distance = h('input', {
     type: 'range', id: 'm3-distance', min: '0', max: '100', step: '1', value: '3',
@@ -137,7 +144,7 @@ export async function mount(ctx) {
     onToggle: (id) => toggleLayer(id),
   });
   const panel = createLayerPanel({ bundle, loadSources, onStep: (by) => stepPart(by) });
-  const side = h('div', { class: 'm3-side' }, [panel.element, list.element]);
+  const side = h('div', { class: 'm3-side' }, [goButton, panel.element, list.element]);
 
   const root = h('div', { class: 'm3-root' }, [
     h('p', { class: 'm3-lead' }, WORDS.lead),
@@ -166,7 +173,7 @@ export async function mount(ctx) {
     window.clearTimeout(urlTimer);
     urlTimer = 0;
     if (destroyed) return;
-    const view = { layer: selected, hidden: [...hidden], cut, walk };
+    const view = { layer: selected, hidden: [...hidden], cut: cut === cutDefault ? null : cut, walk };
     written = JSON.stringify(view);
     const current = state.get();
     if (current.entity?.type === 'view' && current.entity.slug === `model/${slug}`) state.patchQuietly({ modelView: view });
@@ -176,7 +183,7 @@ export async function mount(ctx) {
     if (!urlTimer) urlTimer = window.setTimeout(writeURL, 250);
   }
 
-  const extraNote = (id) => (stage?.seeThrough.includes(id) ? seeThroughNote : null);
+  const extraNote = (id) => (stage?.seeThrough.includes(id) ? seeThroughNote(byId.get(id)) : null);
   let seeThroughNote = null;
 
   function paint() {
@@ -189,6 +196,7 @@ export async function mount(ctx) {
     figureButton.textContent = figures ? WORDS.hideBuilding : WORDS.showBuilding;
     walkButton.textContent = walk === null || !stage ? WORDS.walk : WORDS.stepOutside;
     slider.hidden = walk === null || !stage;
+    goButton.hidden = !(selected && !hidden.has(selected) && stage?.isSmall(selected));
     drawFlat();
   }
 
@@ -247,7 +255,7 @@ export async function mount(ctx) {
   function reset() {
     selected = null;
     hidden = new Set();
-    cut = true;
+    cut = cutDefault;
     stage?.home();
     walk = null;
     figures = stage ? stage.figuresDefault : Math.max(x, y, z) >= 5;
@@ -258,10 +266,10 @@ export async function mount(ctx) {
 
   /** Put the page and the picture into the state an address names; unknown ids are dropped. */
   function apply(view) {
-    const next = view ?? { layer: null, hidden: [], cut: true, walk: null };
+    const next = view ?? { layer: null, hidden: [], cut: null, walk: null };
     selected = ids.has(next.layer) ? next.layer : null;
     hidden = new Set((next.hidden ?? []).filter((id) => ids.has(id)));
-    cut = next.cut !== false;
+    cut = next.cut ?? cutDefault;
     const target = next.walk ?? null;
     if (stage) {
       stage.leaveWalk();
@@ -398,7 +406,7 @@ export async function mount(ctx) {
     try {
       const scene = await import('../model3d/scene.js');
       if (destroyed) return;
-      seeThroughNote = scene.SEE_THROUGH_NOTE;
+      seeThroughNote = scene.seeThroughNote;
       stage = scene.createStage(stageBox, {
         theme: themeNow(), models: [{ bundle }], reducedMotion, onChange: onStageChange,
         onPick: (id) => select(id),
@@ -511,7 +519,7 @@ export async function mount(ctx) {
 
   return {
     update(next) {
-      const view = next.modelView ?? { layer: null, hidden: [], cut: true, walk: null };
+      const view = next.modelView ?? { layer: null, hidden: [], cut: null, walk: null };
       if (JSON.stringify(view) !== written) apply(view);
     },
     destroy() {

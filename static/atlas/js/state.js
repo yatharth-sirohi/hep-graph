@@ -47,7 +47,9 @@ function parseModelView(params) {
   const layer = MODEL_ID.test(params.get('ml') || '') ? params.get('ml') : null;
   const hidden = (params.get('mh') || '').split(',').filter((id) => MODEL_ID.test(id));
   const walk = /^(100|\d{1,2})$/.test(params.get('mi') || '') ? Number(params.get('mi')) : null;
-  return { layer, hidden, cut: params.get('mc') !== '0', walk };
+  // null: the model's own default (cut open, except for an array).
+  const cut = { 0: false, 1: true }[params.get('mc')] ?? null;
+  return { layer, hidden, cut, walk };
 }
 
 const onModel = (entity) => entity?.type === 'view' && String(entity.slug).startsWith('model/');
@@ -56,7 +58,7 @@ function writeModelView(params, view) {
   if (!view) return;
   if (view.layer) params.set('ml', view.layer);
   if (view.hidden?.length) params.set('mh', view.hidden.join(','));
-  if (view.cut === false) params.set('mc', '0');
+  if (view.cut === false || view.cut === true) params.set('mc', view.cut ? '1' : '0');
   if (view.walk != null) params.set('mi', String(view.walk));
 }
 // ---- walk-in model view -- end -----------------------------------------------

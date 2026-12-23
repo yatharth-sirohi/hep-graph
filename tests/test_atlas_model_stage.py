@@ -8,6 +8,7 @@ The stage itself is tested in the browser: tests/browser_atlas_stage.cjs.
 from __future__ import annotations
 
 import json
+import math
 import shutil
 import subprocess
 from pathlib import Path
@@ -91,3 +92,17 @@ def test_solid_containers_without_a_wall_are_seen_through():
                 ".map(([k, b]) => [k, S.seeThroughIds(b)]))));", bundles)
     assert got == {"nested": ["cryostat", "hall"], "walled": [], "vessel": [], "bored": [],
                    "discs": [], "sensors": ["water"]}
+
+
+def test_arrays_start_closed_and_the_walk_leaves_away_from_the_cut():
+    got = _node("console.log(JSON.stringify({"
+                " cut: ['string-array', 'surface-array', 'xenon-cylinder'].map(S.cutByDefault),"
+                " walk: S.walkAway(10, 1.6),"
+                " notes: ['target_volume', 'cryostat'].map((role) => S.seeThroughNote({ role })) }));")
+    assert got["cut"] == [False, False, True]
+    x, y, z = got["walk"]["eye"]
+    assert x < 0 and z < 0 and y == 1.6 and (x * x + z * z) ** 0.5 == pytest.approx(10)
+    # a yaw of 0 looks along -z, and turns towards -x
+    forward = (-math.sin(got["walk"]["yaw"]), -math.cos(got["walk"]["yaw"]))
+    assert forward == pytest.approx((x / 10, z / 10))
+    assert "wall" not in got["notes"][0] and "wall thickness is not sourced" in got["notes"][1]
