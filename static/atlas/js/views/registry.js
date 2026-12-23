@@ -160,9 +160,9 @@ export const VIEWS = {
     },
     async pageTitle(arg, atlas, loader) {
       if (!arg) return 'Fire a particle';
-      const row = (await loader.getModelIndex()).models[arg];
-      if (!row?.fire?.ok) return null;
-      return `Fire a particle in ${row.name.endsWith('detector') ? 'the ' : ''}${row.name}`;
+      const name = (atlas.detectors || {})[`detector:${arg}`]?.name;
+      if (!name || (loader?.getModelIndex && !(await loader.getModelIndex()).models[arg]?.fire?.ok)) return null;
+      return `Fire a particle in ${name.endsWith('detector') ? 'the ' : ''}${name}`;
     },
     searchEntries: () => [{
       type: 'view', id: 'view:fire', name: 'Fire a particle', aliases: ['particle gun', 'what stops a particle'],

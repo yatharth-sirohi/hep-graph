@@ -212,7 +212,7 @@ export function simplifications(det) {
     `The field is the same everywhere inside the coil and zero outside it. ${outside}`,
     'The sources say the field runs along the beam, not which way. The drawing points it towards you, so the side a track turns to is a choice. That opposite charges turn opposite ways is not.',
     'Energy is treated as momentum times the speed of light. That is close for light particles and poor for a slow neutron.',
-    `Real particles lose energy on the way; here each curve keeps one radius. Every muon under ${det.muonLossQuantity.display} is stopped and every muon from ${det.muonLoss} GeV gets through, though real ones vary.`,
+    `Real particles lose energy on the way; here each curve keeps one radius. Here no muon under ${det.muonLoss} GeV reaches the muon system and every muon from ${det.muonLoss} GeV does (the sourced loss is ${det.muonLossQuantity.display}); real ones vary.`,
     'Some hadrons start their shower early, and a few get through. Electrons and photons can begin to shower in the tracker.',
     'Where a particle stops, the shower shapes and the muon hits are drawings. The speed is not real.',
     'Only a thin slice across the middle is drawn: the barrel layers around the beam. End caps and other parts are not.',

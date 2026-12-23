@@ -560,7 +560,10 @@ def test_model_pages_wait_for_the_viewer(atlas, monkeypatch):
     assert models.pages(bundles) == {}
     monkeypatch.undo()
     assert models.VIEWER_ROUTE_EXISTS
-    assert set(models.pages(bundles)) == {"view/models"} | {f"view/model/{slug}" for slug in atlas.models}
+    index = bundles["models/index.json"]["models"]
+    fire = {f"view/fire/{slug}" for slug, row in index.items() if row["fire"]["ok"]}   # "Fire a particle"
+    assert set(models.pages(bundles)) == ({"view/models", "view/fire"} | fire
+                                          | {f"view/model/{slug}" for slug in atlas.models})
     assert models.pages(bundles)["view/model/hyper-kamiokande"] == (
         "Hyper-Kamiokande detector, inside and out",
         "68 m across, 71 m tall. Turn it, cut it open and see what each part does.")

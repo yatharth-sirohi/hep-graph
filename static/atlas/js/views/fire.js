@@ -153,7 +153,8 @@ export async function mount(ctx) {
     latest.replaceChildren(...(last ? [
       h('p', { class: 'fp-sentence' }, last.sentence),
       h('p', { class: 'fp-radius' }, radiusWords(last, det)),
-    ] : [h('p', { class: 'm3-note' }, 'No particle fired yet.')]));
+      last.note ? h('p', { class: 'm3-note' }, last.note) : null,
+    ] : [h('p', { class: 'm3-note' }, 'No particle fired yet.')]).filter(Boolean));
     list.replaceChildren(...tracks.map((t) => h('li', { value: String(t.n), 'data-outcome': t.outcome }, [
       h('strong', {}, `${trackName(t)} (${WAYS[t.slot][1]})`),
       h('span', {}, ` ${t.sentence} ${radiusWords(t, det)}${t.note ? ` ${t.note}` : ''}${t.dashed ? ' Dashed line: it leaves no track.' : ''}`),
