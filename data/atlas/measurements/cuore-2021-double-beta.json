@@ -1,0 +1,47 @@
+{
+  "date": "2021-04-14",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2104.06906, submission history",
+  "date_quote": "Submitted on 14 Apr 2021 (v1)",
+  "experiment_id": "experiment:cuore",
+  "experiment_name": null,
+  "label": "CUORE, one tonne-year (2021)",
+  "paper": {
+    "arxiv": "2104.06906",
+    "doi": "10.1038/s41586-022-04497-4",
+    "journal": "Nature 604, 53 (2022)",
+    "title": "Search for Majorana neutrinos exploiting millikelvin cryogenics with CUORE"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "2.2 \\times 10^{25}",
+      "confidence": "verified",
+      "key": "te130",
+      "kind": "limit",
+      "level": {
+        "display": "90% CI",
+        "method": "bayesian",
+        "value": 0.9
+      },
+      "locator": "arXiv:2104.06906, abstract (version 2)",
+      "panel": "main",
+      "quote": "set a lower bound of $T_{1/2}^{0 \\nu} > 2.2 \\times 10^{25}$ years at a 90% credibility interval",
+      "series": "te130",
+      "side": "lower",
+      "unit": "yr",
+      "value": 2.2e+25,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CUORE 2021",
+  "slug": "cuore-2021-double-beta",
+  "sources": [
+    "src:plots-cuore-2021"
+  ],
+  "superseded_by": "cuore-2024-double-beta",
+  "type": "measurement"
+}

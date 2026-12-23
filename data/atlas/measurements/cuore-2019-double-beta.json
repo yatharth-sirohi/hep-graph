@@ -1,0 +1,47 @@
+{
+  "date": "2019-12-23",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1912.10966, submission history",
+  "date_quote": "Submitted on 23 Dec 2019",
+  "experiment_id": "experiment:cuore",
+  "experiment_name": null,
+  "label": "CUORE, 372.5 kg·yr (2019)",
+  "paper": {
+    "arxiv": "1912.10966",
+    "doi": "10.1103/PhysRevLett.124.122501",
+    "journal": null,
+    "title": "Improved Limit on Neutrinoless Double-Beta Decay in $^{130}$Te with CUORE"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "3.2\\cdot10^{25}",
+      "confidence": "verified",
+      "key": "te130",
+      "kind": "limit",
+      "level": {
+        "display": "90% CI",
+        "method": "bayesian",
+        "value": 0.9
+      },
+      "locator": "arXiv:1912.10966, abstract",
+      "panel": "main",
+      "quote": "set a $90\\%$ CI Bayesian lower limit of $3.2\\cdot10^{25}$ yr on the $^{130}$Te half-life",
+      "series": "te130",
+      "side": "lower",
+      "unit": "yr",
+      "value": 3.2e+25,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CUORE 2019",
+  "slug": "cuore-2019-double-beta",
+  "sources": [
+    "src:plots-cuore-2019"
+  ],
+  "superseded_by": "cuore-2021-double-beta",
+  "type": "measurement"
+}

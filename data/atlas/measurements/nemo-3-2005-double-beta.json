@@ -1,0 +1,66 @@
+{
+  "date": "2005-07-19",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0507083, submission history",
+  "date_quote": "Submitted on 19 Jul 2005 (v1)",
+  "experiment_id": "experiment:nemo-3",
+  "experiment_name": null,
+  "label": "NEMO-3, Phase I (2005)",
+  "paper": {
+    "arxiv": "hep-ex/0507083",
+    "doi": "10.1103/PhysRevLett.95.182302",
+    "journal": "Phys.Rev.Lett.95:182302,2005",
+    "title": "First results of the search of neutrinoless double beta decay with the NEMO 3 detector"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "4.6 x 10^23",
+      "confidence": "verified",
+      "key": "mo100",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/0507083, abstract (version 2)",
+      "panel": "main",
+      "quote": "The corresponding lower limits for the half-lives are 4.6 x 10^23 years for 100Mo and 1.0 x10^23 years for 82Se (90% C.L.)",
+      "series": "mo100",
+      "side": "lower",
+      "unit": "yr",
+      "value": 4.6e+23,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "1.0 x10^23",
+      "confidence": "verified",
+      "key": "se82",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/0507083, abstract (version 2)",
+      "panel": "main",
+      "quote": "The corresponding lower limits for the half-lives are 4.6 x 10^23 years for 100Mo and 1.0 x10^23 years for 82Se (90% C.L.)",
+      "series": "se82",
+      "side": "lower",
+      "unit": "yr",
+      "value": 1e+23,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NEMO-3 2005",
+  "slug": "nemo-3-2005-double-beta",
+  "sources": [
+    "src:plots-nemo-3-2005"
+  ],
+  "superseded_by": "nemo-3-2013-double-beta",
+  "type": "measurement"
+}
