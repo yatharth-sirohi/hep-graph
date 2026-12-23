@@ -57,6 +57,19 @@
       "unit": "",
       "value": 0.561,
       "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "theta13",
+      "kind": "value",
+      "locator": "arXiv:2303.03222, abstract",
+      "panel": "theta13",
+      "quote": "When the external constraint on $\\sin^2θ_{13}$ is removed, $\\sin^2θ_{13}=28.0^{+2.8}_{-6.5}\\times10^{-3}$, in agreement with measurements from reactor experiments.",
+      "series": "t2k",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "The paper gives sin²θ₁₃, not sin²2θ₁₃, the quantity on this axis; the Atlas does not convert it."
     }
   ],
   "result_id": null,

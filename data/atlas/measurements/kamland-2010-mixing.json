@@ -1,0 +1,42 @@
+{
+  "date": "2010-09-24",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1009.4771, submission history",
+  "date_quote": "Submitted on 24 Sep 2010 (v1)",
+  "experiment_id": "experiment:kamland",
+  "experiment_name": null,
+  "label": "KamLAND and solar data (2010)",
+  "paper": {
+    "arxiv": "1009.4771",
+    "doi": "10.1103/PhysRevD.83.052002",
+    "journal": "Phys.Rev.D83:052002,2011",
+    "title": "Constraints on $\\theta_{13}$ from A Three-Flavor Oscillation Analysis of Reactor Antineutrinos at KamLAND"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "confidence": "verified",
+      "definition": "Three-flavour fit to KamLAND and solar data",
+      "draw": false,
+      "key": "theta13",
+      "kind": "value",
+      "locator": "arXiv:1009.4771, section on the results of the analysis",
+      "panel": "theta13",
+      "quote": "the combined analysis of the solar and KamLAND data gives sin2 θ13 = 0.020+0.016 −0.016",
+      "series": "other",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "The paper gives sin²θ₁₃, not sin²2θ₁₃, the quantity on this axis; the Atlas does not convert it."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "KamLAND 2010",
+  "slug": "kamland-2010-mixing",
+  "sources": [
+    "src:plots-kamland-2010"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

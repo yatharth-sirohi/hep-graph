@@ -5,7 +5,7 @@
   "date_quote": "Submitted on 5 Feb 2015 (v1)",
   "experiment_id": "experiment:t2k",
   "experiment_name": null,
-  "label": "T2K, appearance and disappearance with reactor data (2015)",
+  "label": "T2K, appearance and disappearance (2015)",
   "paper": {
     "arxiv": "1502.01550",
     "doi": "10.1103/PhysRevD.91.072010",
@@ -57,6 +57,20 @@
       "unit": "",
       "value": 0.528,
       "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "definition": "Normal ordering, joint fit without reactor data",
+      "draw": false,
+      "key": "theta13",
+      "kind": "value",
+      "locator": "arXiv:1502.01550, section on the joint analysis without reactor data",
+      "panel": "theta13",
+      "quote": "sin2 θ13 = 0.042+0.013 −0.021 (NH)",
+      "series": "t2k",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "The paper gives sin²θ₁₃, not sin²2θ₁₃, the quantity on this axis; the Atlas does not convert it."
     }
   ],
   "result_id": null,

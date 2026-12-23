@@ -1,0 +1,42 @@
+{
+  "date": "2001-07-04",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0107009, submission history",
+  "date_quote": "Submitted on 4 Jul 2001",
+  "experiment_id": "experiment:palo-verde",
+  "experiment_name": null,
+  "label": "Palo Verde, final result (2001)",
+  "paper": {
+    "arxiv": "hep-ex/0107009",
+    "doi": "10.1103/PhysRevD.64.112001",
+    "journal": "Phys.Rev.D64:112001,2001",
+    "title": "Final results from the Palo Verde Neutrino Oscillation Experiment"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "confidence": "verified",
+      "definition": "Two-flavour mixing limit",
+      "draw": false,
+      "key": "theta13",
+      "kind": "limit",
+      "locator": "arXiv:hep-ex/0107009, abstract",
+      "panel": "theta13",
+      "quote": "was excluded at 90% CL for ∆m2 > 1.1 × 10−3 eV2 at full mixing, and sin2 2θ > 0.17 at large ∆m2",
+      "series": "other",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "The only number printed is for large mass splittings, not for the atmospheric one that θ₁₃ belongs to; that limit is shown only in a figure."
+    }
+  ],
+  "result_id": "result:palo-verde-final-results-2001",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Palo Verde 2001",
+  "slug": "palo-verde-2001-mixing",
+  "sources": [
+    "src:palo-verde-prd-2001-final"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
