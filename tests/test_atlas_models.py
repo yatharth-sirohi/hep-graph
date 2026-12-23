@@ -497,6 +497,14 @@ def test_every_new_form_resolves(atlas, context):
     assert "(particle identification)" in out["text"]
 
 
+def test_a_horizontal_xenon_vessel_is_not_told_from_a_beam_line(atlas):
+    rec = json.loads(
+        (Path(__file__).resolve().parents[1] / "data/atlas/models/next-white.json").read_text())
+    text = built(atlas, rec)["text"]
+    assert "from the beam line" not in text
+    assert "66.4 cm across and 95 cm long" in text
+
+
 def test_facts_text_and_fire(atlas):
     out = built(atlas, record())
     facts = {row["id"]: row["facts"] for row in out["layers"]}

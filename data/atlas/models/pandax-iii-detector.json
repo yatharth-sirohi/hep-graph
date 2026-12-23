@@ -3,7 +3,7 @@
     "sources": [
       "src:pandax-iii-2001-01356"
     ],
-    "text": "The PandaX-III detector as designed in the 2020 paper. The model shows the steel pressure vessel."
+    "text": "The PandaX-III detector as designed in the 2020 paper. The model shows its steel pressure vessel as a plain cylinder: the main body's outer diameter and the paper's total height."
   },
   "detector_id": "detector:pandax-iii-detector",
   "field": [],
@@ -30,6 +30,10 @@
   ],
   "level": "shell",
   "not_drawn": [
+    {
+      "name": "Rounded ends and top flange of the vessel",
+      "reason": "The vessel is drawn as a plain cylinder."
+    },
     {
       "name": "Lead and polyethylene shield",
       "reason": "Its overall size is not given in the paper."

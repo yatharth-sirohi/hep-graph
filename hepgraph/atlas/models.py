@@ -1503,7 +1503,7 @@ def size_text(bundle: dict) -> str:
     return f'{said[2]} long, {said[0]} wide, {said[1]} tall'
 
 
-def _layer_words(layer: dict, geoms: dict) -> str:
+def _layer_words(layer: dict, geoms: dict, template: str = '') -> str:
     g = _measured(layer)
     kind = g['kind']
     part = {**layer, 'geom': g}
@@ -1521,7 +1521,8 @@ def _layer_words(layer: dict, geoms: dict) -> str:
             sector = (f', from {_about(layer, "phi_from")}{_three(g["phi_from"])} to '
                       f'{_about(layer, "phi_to")}{_three(g["phi_to"])} degrees around')
         length = _about(layer, *_length_keys(layer)) + _metres(g['z1'] - g['z0'])
-        if g['axis'] == 'z' and g['r0'] > 0 and not g.get('closed'):
+        # A xenon cylinder lying along z has no beam: its wall is told by its width, like any vessel.
+        if g['axis'] == 'z' and g['r0'] > 0 and not g.get('closed') and template != 'xenon-cylinder':
             near, far = _metres(g['r0']), _metres(g['r1'])
             near_about, far_about = _about(layer, *_INNER), _about(part, *_across_keys(part))
             reach = (f'{near_about or far_about}{near}' if near == far
@@ -1582,7 +1583,7 @@ def describe(bundle: dict) -> str:
         if layer['ghost']:
             sentences.append(f'{layer["name"]} ({role}) is drawn faintly because its size is not sourced.')
         else:
-            sentences.append(f'{layer["name"]} ({role}): {_layer_words(layer, geoms)}.')
+            sentences.append(f'{layer["name"]} ({role}): {_layer_words(layer, geoms, template)}.')
     if template not in ('string-array', 'surface-array'):
         ratio = (bundle['bounds']['max'][1] - bundle['frame']['floor_y']) / 1.8
         if ratio < 1.5:
