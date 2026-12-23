@@ -194,6 +194,7 @@ function showMapLoadError(retry, leave) {
   }
   box.appendChild(inner);
   document.getElementById('atlas-main').appendChild(box);
+  exportLazy.refreshExportButton();
 }
 
 async function main() {
@@ -605,7 +606,11 @@ async function main() {
 
   async function applyEffective(current) {
     const ticket = ++mapTicket;
-    document.querySelector('.map-load-error')?.remove();
+    const mapError = document.querySelector('.map-load-error');
+    if (mapError) {
+      mapError.remove();
+      exportLazy.refreshExportButton();
+    }
     for (const btn of els.modeButtons.querySelectorAll('.mode-toggle')) {
       const on = (btn.dataset.mode || null) === (current.mode || null);
       btn.classList.toggle('is-active', on);

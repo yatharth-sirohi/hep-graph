@@ -46,7 +46,9 @@ export function refreshExportButton() {
   const button = document.getElementById('export-btn');
   if (!button) return '';
   const info = activeViewExportState();
-  const reason = info && !info.ready ? info.reason || 'This view has no figure to export.' : '';
+  // A map whose module never arrived (app.js) has nothing on screen to make a picture from.
+  let reason = info && !info.ready ? info.reason || 'This view has no figure to export.' : '';
+  if (document.querySelector('.map-load-error')) reason = 'The local map could not be loaded.';
   button.disabled = !!reason;
   button.title = reason ? `Save image: unavailable. ${reason}`
     : 'Save image: download what is on screen as a picture for a slide, with its title, year and citation';
