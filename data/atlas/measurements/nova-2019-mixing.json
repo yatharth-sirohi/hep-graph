@@ -1,0 +1,72 @@
+{
+  "date": "2019-06-12",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1906.04907, submission history",
+  "date_quote": "Submitted on 12 Jun 2019 (v1)",
+  "experiment_id": "experiment:nova",
+  "experiment_name": null,
+  "label": "NOvA, neutrinos and antineutrinos (2019)",
+  "paper": {
+    "arxiv": "1906.04907",
+    "doi": "10.1103/PhysRevLett.123.151803",
+    "journal": "Phys. Rev. Lett. 123, 151803 (2019)",
+    "title": "First measurement of neutrino oscillation parameters using neutrinos and antineutrinos by NOvA"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "2.48",
+      "confidence": "verified",
+      "definition": "|Δm²₃₂|, normal ordering",
+      "key": "dm2-32",
+      "kind": "value",
+      "locator": "arXiv:1906.04907, abstract",
+      "panel": "dm2-32",
+      "quote": "This new antineutrino data is combined with neutrino data to measure the oscillation parameters $|\\Delta m^2_{32}| = 2.48^{+0.11}_{-0.06}\\times10^{-3}$ eV$^2/c^4$, $\\sin^2 \\theta_{23} = 0.56^{+0.04}_{-0.03}$ in the normal neutrino mass hierarchy and upper octant",
+      "series": "nova",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.11}_{-0.06}",
+          "minus": 0.06,
+          "plus": 0.11,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.48,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.56",
+      "confidence": "verified",
+      "definition": "sin²θ₂₃, normal ordering, upper octant",
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:1906.04907, abstract",
+      "panel": "theta23",
+      "quote": "This new antineutrino data is combined with neutrino data to measure the oscillation parameters $|\\Delta m^2_{32}| = 2.48^{+0.11}_{-0.06}\\times10^{-3}$ eV$^2/c^4$, $\\sin^2 \\theta_{23} = 0.56^{+0.04}_{-0.03}$ in the normal neutrino mass hierarchy and upper octant",
+      "series": "nova",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.04}_{-0.03}",
+          "minus": 0.03,
+          "plus": 0.04,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.56,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NOvA 2019",
+  "slug": "nova-2019-mixing",
+  "sources": [
+    "src:plots-nova-2019"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
