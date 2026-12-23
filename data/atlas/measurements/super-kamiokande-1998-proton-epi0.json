@@ -1,0 +1,48 @@
+{
+  "date": "1998-06-16",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/9806014, submission history",
+  "date_quote": "Submitted on 16 Jun 1998",
+  "experiment_id": "experiment:super-kamiokande",
+  "experiment_name": null,
+  "label": "Super-Kamiokande (1998)",
+  "paper": {
+    "arxiv": "hep-ex/9806014",
+    "doi": "10.1103/PhysRevLett.81.3319",
+    "journal": "ICRR-Report-419-98-15, SBHEP98-4, UCI-98-12, KEK preprint 98-46, LSU-HEPA-4-98, UMD 98-115,OULNS 98-03, TKU-PAP-98-04,TIT-HPE-98-07, UWSEA PUB 98-05",
+    "title": "Search for Proton Decay via p -> e+ pi0 in a Large Water Cherenkov Detector"
+  },
+  "plot": "proton-decay",
+  "points": [
+    {
+      "as_written": "1.6E33",
+      "confidence": "verified",
+      "definition": "p → e⁺π⁰; 25.5 kton-year exposure",
+      "key": "e-pi0",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/9806014, abstract",
+      "panel": "e-pi0",
+      "quote": "we set a lower limit on the partial lifetime of the proton to be 1.6E33 years at a 90% confidence level.",
+      "series": "sk",
+      "side": "lower",
+      "unit": "yr",
+      "value": 1.6e+33,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Super-K 1998",
+  "slug": "super-kamiokande-1998-proton-epi0",
+  "sources": [
+    "src:plots-super-kamiokande-1998"
+  ],
+  "superseded_by": "super-kamiokande-2009-proton-epi0",
+  "type": "measurement"
+}

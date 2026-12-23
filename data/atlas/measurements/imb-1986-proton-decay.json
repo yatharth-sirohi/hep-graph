@@ -1,0 +1,82 @@
+{
+  "date": "1986-10-20",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.57.1986, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1986,10,20]]",
+  "experiment_id": "experiment:imb",
+  "experiment_name": null,
+  "label": "IMB (1986)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.57.1986",
+    "journal": "Physical Review Letters 57 1986-1989 (1986)",
+    "title": "Calculation of Atmospheric Neutrino-Induced Backgrounds in a Nucleon-Decay Search"
+  },
+  "plot": "proton-decay",
+  "points": [
+    {
+      "as_written": "250",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+30
+        },
+        "rule": "scale"
+      },
+      "definition": "p → e⁺π⁰; PDG's p entry under N → e⁺π",
+      "key": "e-pi0",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2026 proton listing, HAINES 86; the paper is doi:10.1103/PhysRevLett.57.1986",
+      "note": "Quoted from the Particle Data Group listing (limit in units of 10³⁰ years); the paper itself was not read.",
+      "panel": "e-pi0",
+      "quote": "τ N → e+ π LIMIT (1030 years) ... > 250 p 90 0 0.3 HAINES 86",
+      "series": "imb",
+      "side": "lower",
+      "unit": "yr",
+      "value": 2.5e+32,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "10",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+30
+        },
+        "rule": "scale"
+      },
+      "definition": "p → ν̄K⁺; PDG's p entry under N → νK",
+      "key": "nu-kaon",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2026 proton listing, HAINES 86; the paper is doi:10.1103/PhysRevLett.57.1986",
+      "note": "Quoted from the Particle Data Group listing (limit in units of 10³⁰ years); the paper itself was not read.",
+      "panel": "nu-kaon",
+      "quote": "τ N → νK LIMIT (1030 years) ... > 10 p 90 6 5 HAINES 86",
+      "series": "imb",
+      "side": "lower",
+      "unit": "yr",
+      "value": 1e+31,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "IMB 1986",
+  "slug": "imb-1986-proton-decay",
+  "sources": [
+    "src:plots-imb-1985"
+  ],
+  "superseded_by": "imb-1988-proton-epi0",
+  "type": "measurement"
+}

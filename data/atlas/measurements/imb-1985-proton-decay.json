@@ -1,0 +1,82 @@
+{
+  "date": "1985-11-11",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.55.2114, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1985,11,11]]",
+  "experiment_id": "experiment:imb",
+  "experiment_name": null,
+  "label": "IMB (1985)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.55.2114",
+    "journal": "Physical Review Letters 55 2114-2117 (1985)",
+    "title": "Experimental Limits on the Free-Proton Lifetime for Two- and Three-Body Decay Modes"
+  },
+  "plot": "proton-decay",
+  "points": [
+    {
+      "as_written": "250",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+30
+        },
+        "rule": "scale"
+      },
+      "definition": "p → e⁺π⁰; PDG's p entry under N → e⁺π",
+      "key": "e-pi0",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2026 proton listing, BLEWITT 85; the paper is doi:10.1103/PhysRevLett.55.2114",
+      "note": "Quoted from the Particle Data Group listing (limit in units of 10³⁰ years); the paper itself was not read.",
+      "panel": "e-pi0",
+      "quote": "τ N → e+ π LIMIT (1030 years) ... > 250 p 90 0 0.2 BLEWITT 85",
+      "series": "imb",
+      "side": "lower",
+      "unit": "yr",
+      "value": 2.5e+32,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "9.6",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+30
+        },
+        "rule": "scale"
+      },
+      "definition": "p → ν̄K⁺; PDG's p entry under N → νK",
+      "key": "nu-kaon",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2026 proton listing, BLEWITT 85; the paper is doi:10.1103/PhysRevLett.55.2114",
+      "note": "Quoted from the Particle Data Group listing (limit in units of 10³⁰ years); the paper itself was not read.",
+      "panel": "nu-kaon",
+      "quote": "τ N → νK LIMIT (1030 years) ... > 9.6 p 90 6 5 BLEWITT 85",
+      "series": "imb",
+      "side": "lower",
+      "unit": "yr",
+      "value": 9.6e+30,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "IMB 1985",
+  "slug": "imb-1985-proton-decay",
+  "sources": [
+    "src:plots-imb-1985"
+  ],
+  "superseded_by": "imb-1986-proton-decay",
+  "type": "measurement"
+}
