@@ -1,0 +1,102 @@
+{
+  "configuration": {
+    "sources": [
+      "src:candles-2008-09288"
+    ],
+    "text": "CANDLES III as described in the 2020 low-background paper. The model shows the water tank and the liquid-scintillator vessel inside it."
+  },
+  "detector_id": "detector:candles-detector",
+  "envelope": {
+    "axis": "y",
+    "dims": {
+      "d_out": {
+        "from_spec": "tank_diameter"
+      },
+      "length": {
+        "from_spec": "tank_height"
+      }
+    },
+    "shape": "tube"
+  },
+  "field": [],
+  "frame": {
+    "origin": "The middle of the water tank"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.4 m",
+          "locator": "arXiv:2008.09288, section II, detector setup",
+          "note": "Liquid-scintillator vessel.",
+          "quote": "an acrylic, cylindrical tank (LS vessel) 1.4 m in diameter and 1.4 m in height",
+          "sources": [
+            "src:candles-2008-09288"
+          ],
+          "unit": "m",
+          "value": 1.4,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.4 m",
+          "locator": "arXiv:2008.09288, section II, detector setup",
+          "note": "Liquid-scintillator vessel.",
+          "quote": "an acrylic, cylindrical tank (LS vessel) 1.4 m in diameter and 1.4 m in height",
+          "sources": [
+            "src:candles-2008-09288"
+          ],
+          "unit": "m",
+          "value": 1.4,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "ls-vessel",
+      "name": "Liquid-scintillator vessel",
+      "role": "veto",
+      "shape": "tube",
+      "what": "An acrylic vessel of liquid scintillator that holds the calcium fluoride crystals and tags radiation from outside them."
+    },
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        }
+      },
+      "id": "tank",
+      "name": "Water tank",
+      "role": "shielding",
+      "shape": "tube",
+      "what": "A stainless-steel tank of water around the scintillator vessel and light sensors."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Calcium fluoride crystals",
+      "reason": "The 96 crystal modules inside the vessel are not placed individually here."
+    },
+    {
+      "name": "Photomultiplier tubes",
+      "reason": "Their positions are not entered here."
+    },
+    {
+      "name": "Lead shield and boron sheets",
+      "reason": "No overall sizes are entered for them."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "candles-detector",
+  "template": "water-tank",
+  "type": "detector_model"
+}
