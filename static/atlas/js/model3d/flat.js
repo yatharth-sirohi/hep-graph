@@ -318,7 +318,8 @@ export function flatSvg(bundle, {
   const perRow = Math.max(1, Math.floor((width - 2 * margin) / (font * 17)));
   const notes = [
     ...(person ? ['person'] : []),
-    ...(figures ? ['bus'] : []),
+    // (the scale is not known yet: the two names get a line each, in case both are too small)
+    ...(figures ? ['bus', 'building'] : []),
     ...(layers.some((l) => l.ghost) ? ['faint'] : []),
   ];
   const thinnedLayers = layers.map((l) => l.shapes.thinned).filter(Boolean);
@@ -409,7 +410,10 @@ export function flatSvg(bundle, {
   for (const note of notes) {
     line += lineH;
     if (note === 'faint') out.push(text(margin, WORDS.faintNote));
-    else if (note === 'bus') out.push(text(margin, `${WORDS.bus}. ${WORDS.building}.`));
+    else if (note === 'bus' || note === 'building') {
+      // the building is 30 m tall: under 6 px, neither it nor the bus can be made out
+      out.push(text(margin, `${WORDS[note]}${30 * k < 6 ? WORDS.tooSmall : ''}`));
+    }
     else if (note === 'thinned') out.push(text(margin, WORDS.thinned));
     else if (note === 'thinned2') {
       out.push(text(margin, `${thinned[0].toLocaleString('en-US')} of ${thinned[1].toLocaleString('en-US')} drawn, near the middle.`));

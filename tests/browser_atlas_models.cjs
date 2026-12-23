@@ -275,6 +275,9 @@ const noWebGL = () => {
     assert.ok(through);
     await dune.locator(`.m3-pick[data-layer="${through.id}"]`).click();
     assert.match(await dune.locator('.m3-panel').innerText(), /Drawn see-through/);
+    // and from a pasted address, where the panel is up before the 3D view
+    const linked = await open(`/atlas/view/model/dune-far-detector-1?ml=${through.id}`);
+    assert.match(await linked.locator('.m3-panel').innerText(), /Drawn see-through/);
   });
 
   // 4
@@ -455,6 +458,9 @@ const noWebGL = () => {
     const second = await page.locator('.m3-pick').nth(1).getAttribute('data-layer');
     assert.equal(await page.locator(`.m3-flat g[data-layer="${second}"]`).count(), 0);
     assert.deepEqual(page.requested.filter((p) => p.includes('/vendor/three/') || p.endsWith('/scene.js')), []);
+    // on a ground array the bus and building are specks, and the drawing says so
+    const array = await open('/atlas/view/model/pierre-auger-observatory', DESKTOP, { gl: false });
+    assert.match(await array.locator('.m3-flat svg').textContent(), /Ten-storey building, 30 m: too small to see from here/);
   });
 
   await record('three.js failing to load leaves the drawing and a way to retry', async (open) => {

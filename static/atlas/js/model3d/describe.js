@@ -115,7 +115,8 @@ const ORDINARY = new Set(('Active Argon Barrel Beam Brass Buffer Calorimeter Cen
   + 'Dipole Electromagnetic Endcap Endcaps Forward Hadron Hadronic Inner Instrumented Iron Lead Light '
   + 'Liquid Magnet Main Mineral Muon Neutron Outer Photomultiplier Pixel Plastic Shield Silicon Solenoid '
   + 'Steel Superconducting Surface Target Tank Time Toroid Tracker Tracking Transition Vertex Veto Water '
-  + 'Xenon').split(' '));
+  + 'Xenon Acrylic Air Anode Assembly End-cap Field Infill Liquid-argon Photomultipliers Pinch Scintillator '
+  + 'Sensor Stainless Straw Tile Trigger Tritium').split(' '));
 const lowerFirst = (name) => (ORDINARY.has(name.split(/[ ,]/)[0]) ? name[0].toLowerCase() + name.slice(1) : name);
 
 /** The slider's value in words while walking. */

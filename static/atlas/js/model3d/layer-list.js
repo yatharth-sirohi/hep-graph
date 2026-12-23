@@ -129,7 +129,7 @@ export function createLayerPanel({ bundle, loadSources, onStep }) {
   const element = h('section', {
     class: 'm3-panel', 'aria-live': 'off', 'aria-labelledby': 'm3-panel-name', hidden: true,
   });
-  let shown = null;
+  let shown = null; // the part and note on screen; the note arrives with the 3D stage
   const step = (words, by) => {
     const button = h('button', { type: 'button', class: 'text-btn m3-step', 'data-step': String(by) }, words);
     button.addEventListener('click', () => onStep(by));
@@ -147,7 +147,8 @@ export function createLayerPanel({ bundle, loadSources, onStep }) {
       return;
     }
     const heading = h('h3', { class: 'm3-panel-name', id: 'm3-panel-name', tabindex: '-1' }, layer.name);
-    if (shown !== id) {
+    const key = `${id}|${extraNote ?? ''}`;
+    if (shown !== key) {
       const facts = layer.facts.map((f) => [f.label, f.quantity.display]);
       if (layer.material) facts.push(['Material', layer.material.display ?? layer.material.value]);
       for (const field of bundle.field ?? []) {
@@ -175,7 +176,7 @@ export function createLayerPanel({ bundle, loadSources, onStep }) {
       );
       // "Next part" pressed from the keyboard keeps its place while the panel is rebuilt.
       if (hadFocus) element.querySelector(`[data-step="${hadFocus}"]`)?.focus({ preventScroll: true });
-      shown = id;
+      shown = key;
     }
     if (focus) element.querySelector('#m3-panel-name').focus({ preventScroll: true });
   }
