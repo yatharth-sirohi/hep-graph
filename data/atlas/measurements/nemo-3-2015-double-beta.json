@@ -1,0 +1,47 @@
+{
+  "date": "2015-06-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1506.05825, submission history",
+  "date_quote": "Submitted on 18 Jun 2015 (v1)",
+  "experiment_id": "experiment:nemo-3",
+  "experiment_name": null,
+  "label": "NEMO-3, 100Mo final (2015)",
+  "paper": {
+    "arxiv": "1506.05825",
+    "doi": null,
+    "journal": "Physical Review D 92(2015) 072011",
+    "title": "Result of the search for neutrinoless double-$\\beta$ decay in $^{100}$Mo with the NEMO-3 experiment"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "1.1 \\times 10^{24}",
+      "confidence": "verified",
+      "key": "mo100",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1506.05825, abstract (version 4)",
+      "panel": "main",
+      "quote": "lower limit on the half-life of $0\\nu\\beta\\beta$ decays in $^{100}$Mo of $T_{1/2}(0\\nu\\beta\\beta)> 1.1 \\times 10^{24}$ yr at the $90\\%$ Confidence Level",
+      "series": "mo100",
+      "side": "lower",
+      "unit": "yr",
+      "value": 1.1e+24,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:nemo-3-mo100-final-limit-2015",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NEMO-3 Mo 2015",
+  "slug": "nemo-3-2015-double-beta",
+  "sources": [
+    "src:nemo-3-1506-05825"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

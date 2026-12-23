@@ -1,0 +1,47 @@
+{
+  "date": "2018-06-14",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1806.05553, submission history",
+  "date_quote": "Submitted on 14 Jun 2018 (v1)",
+  "experiment_id": "experiment:nemo-3",
+  "experiment_name": null,
+  "label": "NEMO-3, 82Se final (2018)",
+  "paper": {
+    "arxiv": "1806.05553",
+    "doi": null,
+    "journal": null,
+    "title": "Final results on $^\\textbf{82}$Se double beta decay to the ground state of $^\\textbf{82}$Kr from the NEMO-3 experiment"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "2.5 \\times 10^{23}",
+      "confidence": "verified",
+      "key": "se82",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1806.05553, abstract (version 2)",
+      "panel": "main",
+      "quote": "The resulting half-life limit of $T_{1/2}^{0\\nu} > 2.5 \\times 10^{23} \\,\\mbox{y} \\,(90\\%\\,\\mbox{C.L.})$",
+      "series": "se82",
+      "side": "lower",
+      "unit": "yr",
+      "value": 2.5e+23,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NEMO-3 Se 2018",
+  "slug": "nemo-3-2018-double-beta",
+  "sources": [
+    "src:plots-nemo-3-2018"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

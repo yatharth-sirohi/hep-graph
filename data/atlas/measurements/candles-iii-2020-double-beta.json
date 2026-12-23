@@ -1,0 +1,48 @@
+{
+  "date": "2020-08-21",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2008.09288, submission history",
+  "date_quote": "Submitted on 21 Aug 2020 (v1)",
+  "experiment_id": "experiment:candles",
+  "experiment_name": null,
+  "label": "CANDLES-III (2020)",
+  "paper": {
+    "arxiv": "2008.09288",
+    "doi": "10.1103/PhysRevD.103.092008",
+    "journal": "Phys. Rev. D 103, 092008 (2021)",
+    "title": "Low background measurement in CANDLES-III for studying the neutrino-less double beta decay of $^{48}$Ca"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "5.6 × 1022",
+      "confidence": "verified",
+      "definition": "Limit from the 21 high-purity CaF2 crystals",
+      "key": "ca48",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2008.09288, text of the analysis section (PDF)",
+      "panel": "main",
+      "quote": "The half-life limit with 90% C.L. obtained by selecting 21 high purity CaF2 crystals was 5.6 × 1022 year",
+      "series": "ca48",
+      "side": "lower",
+      "unit": "yr",
+      "value": 5.6e+22,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:candles-iii-low-background-48ca-2020",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CANDLES-III 2020",
+  "slug": "candles-iii-2020-double-beta",
+  "sources": [
+    "src:candles-2008-09288"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

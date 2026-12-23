@@ -1,0 +1,47 @@
+{
+  "date": "2013-11-22",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1311.5695, submission history",
+  "date_quote": "Submitted on 22 Nov 2013 (v1)",
+  "experiment_id": "experiment:nemo-3",
+  "experiment_name": null,
+  "label": "NEMO-3, 100Mo (2013)",
+  "paper": {
+    "arxiv": "1311.5695",
+    "doi": "10.1103/PhysRevD.89.111101",
+    "journal": "Phys. Rev. D 89, 111101 (2014)",
+    "title": "Search for Neutrinoless Double-Beta Decay of $^{100}$Mo with the NEMO-3 Detector"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "1.1 \\times 10^{24}",
+      "confidence": "verified",
+      "key": "mo100",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1311.5695, abstract (version 3)",
+      "panel": "main",
+      "quote": "yielding a limit for the light Majorana neutrino mass mechanism of $T_{1/2}(0\\nu\\beta\\beta)>1.1 \\times 10^{24}$ years (90% C.L.)",
+      "series": "mo100",
+      "side": "lower",
+      "unit": "yr",
+      "value": 1.1e+24,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NEMO-3 Mo 2013",
+  "slug": "nemo-3-2013-double-beta",
+  "sources": [
+    "src:plots-nemo-3-2013"
+  ],
+  "superseded_by": "nemo-3-2015-double-beta",
+  "type": "measurement"
+}
