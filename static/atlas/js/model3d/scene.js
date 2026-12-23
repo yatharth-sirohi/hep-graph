@@ -224,11 +224,17 @@ export function createStage(container, {
     element.dataset.figure = id;
     Object.assign(element.style, {
       position: 'absolute', left: '0', top: '0', padding: '1px 6px', borderRadius: '4px',
-      font: '12px/1.4 system-ui, sans-serif', whiteSpace: 'nowrap', border: '1px solid',
+      // The page's smallest type size, which the Projector theme makes larger.
+      font: 'var(--text-xs, 12px)/1.4 system-ui, sans-serif', whiteSpace: 'nowrap', border: '1px solid',
     });
     tagBox.append(element);
     return { id, label, element };
   });
+  // From an array's lifted tags down to the spot where the figures stand.
+  const leader = document.createElement('div');
+  leader.className = 'm3-leader';
+  Object.assign(leader.style, { position: 'absolute', left: '0', top: '0', width: '1px', display: 'none' });
+  tagBox.append(leader);
 
   // ---------------------------------------------------------------- state
   let themeName = theme;
@@ -468,6 +474,7 @@ export function createStage(container, {
   function paintTheme() {
     colours = stageColours(themeName);
     renderer.setClearColor(colours.background);
+    leader.style.background = colours.floor;
     for (const { element } of tags) {
       Object.assign(element.style, { color: colours.text, background: colours.background, borderColor: colours.floor });
     }
@@ -508,22 +515,33 @@ export function createStage(container, {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
     const taken = [];
+    let spot = null; // under lifted tags: [x, y of the tag, y of the figure]
+    // The highest point of an array's ground on screen.
+    const ground = isArray ? Math.min(...corners(modelBox).map((c) => project(c.toArray())?.[1] ?? Infinity)) : Infinity;
     for (const { id, label, element } of tags) {
       const b = figureBoxes[id];
       const x = (b.min[0] + b.max[0]) / 2;
       const z = (b.min[2] + b.max[2]) / 2;
       const top = project([x, b.max[1], z]);
       const base = project([x, b.min[1], z]);
+      // Named while enough of it is in the picture, not only when its middle is.
+      const across = corners(b).map((c) => project(c.toArray())?.[0]).filter((v) => v !== undefined);
+      const span = [Math.min(...across), Math.max(...across)];
+      const inView = Math.min(span[1], width) - Math.max(span[0], 0);
+      // (all of a speck, or at least 32 px of a larger figure)
       const shown = (id === 'person' || figuresShown) && !walk && top && base
-        && top[0] > 0 && top[0] < width && base[1] > 0 && top[1] < height;
+        && inView > 0 && inView >= Math.min(32, span[1] - span[0]) && base[1] > 0 && top[1] < height;
       element.style.display = shown ? 'block' : 'none';
       if (!shown) continue;
-      const text = Math.abs(base[1] - top[1]) < 6 ? `${label}${WORDS.tooSmall}` : label;
+      const small = Math.abs(base[1] - top[1]) < 6;
+      const text = small ? `${label}${WORDS.tooSmall}` : label;
       if (element.textContent !== text) element.textContent = text;
       const w = Math.min(element.offsetWidth, width);
       const h = element.offsetHeight;
       const left = Math.min(Math.max(top[0] - w / 2, 2), width - w - 2);
-      let y = Math.min(Math.max(top[1] - h - 4, 2), height - h - 2);
+      // In an array a tag for a speck goes above the whole ground, so that it hides no station.
+      const lifted = small && isArray && ground < top[1];
+      let y = Math.min(Math.max((lifted ? ground : top[1]) - h - 4, 2), height - h - 2);
       // Tags that would overlap are stacked, upwards while there is room, else downwards.
       const clash = () => taken.find((t) => left < t.right && left + w > t.left && y < t.bottom && y + h > t.top);
       for (let other = clash(), up = true; other; other = clash()) {
@@ -531,7 +549,13 @@ export function createStage(container, {
         y = up ? other.top - h - 2 : other.bottom + 2;
       }
       taken.push({ left, right: left + w, top: y, bottom: y + h });
+      if (lifted && !spot) spot = [top[0], y + h, top[1]];
       element.style.transform = `translate(${Math.round(left)}px, ${Math.round(y)}px)`;
+    }
+    leader.style.display = spot && spot[2] > spot[1] ? 'block' : 'none';
+    if (spot) {
+      leader.style.height = `${Math.max(spot[2] - spot[1], 0)}px`;
+      leader.style.transform = `translate(${Math.round(spot[0])}px, ${Math.round(spot[1])}px)`;
     }
   }
 
@@ -621,7 +645,8 @@ export function createStage(container, {
       const y = arrayMiddle * (1 - fraction);
       return { eye: [ox + h, oy + y, oz + h], at: [0, y, 0], distance: y - arrayMiddle };
     }
-    const distance = fraction * 1.6 * halfWidth;
+    // A ground array is kilometres across: the path is fine near the centre and coarse far out.
+    const distance = (pathKind === 'ground' ? fraction ** 3 : fraction) * 1.6 * halfWidth;
     if (pathKind === 'ground') return { eye: [ox + distance, 1.6, oz], at: [distance, 0.5, 0], distance };
     if (pathKind === 'upright') return { eye: [ox + distance, oy, oz + h], at: [distance, 0, 0], distance };
     return { eye: [ox + distance, oy + h, oz], at: [distance, 0, 0], distance };
@@ -630,7 +655,15 @@ export function createStage(container, {
   function lookAround() {
     const { eye } = walkPoint(walk.fraction);
     camera.position.fromArray(eye);
-    camera.rotation.set(walk.pitch, walk.yaw, 0, 'YXZ');
+    // Outside the detector the eye comes round, so that the walk ends looking back at it
+    // (down at it, from the top of a string array).
+    const out = pathKind === 'up' ? (walk.fraction - 0.625) / 0.375
+      : (walkPoint(walk.fraction).distance - halfWidth) / (0.6 * halfWidth);
+    const t = Math.min(Math.max(out, 0), 1);
+    const back = t * t * (3 - 2 * t);
+    const yaw = walk.yaw + (pathKind === 'up' ? 0 : Math.PI * back);
+    const pitch = Math.max(walk.pitch - (pathKind === 'up' ? 1.2 * back : 0), -1.5);
+    camera.rotation.set(pitch, yaw, 0, 'YXZ');
     requestRender();
   }
 

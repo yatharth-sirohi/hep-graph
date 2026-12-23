@@ -180,7 +180,80 @@ const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/atlas_
   state = await run('window.stage.leaveWalk();');
   assert.deepEqual([state.cut, state.walk], [false, null]);
   state.camera.position.forEach((v, i) => near(v, outside[i], 0.01, 'back where it was'));
+
+  // The walk ends outside, looking back: the middle of the model is ahead again.
+  const ahead = () => page.evaluate(() => Boolean(window.stage.project([0, 0, 0])));
+  await page.evaluate(() => { window.stage.enterWalk(0.3); });
+  assert.equal(await ahead(), false, 'inside, looking outwards');
+  await page.evaluate(() => { window.stage.walkTo(1); });
+  assert.equal(await ahead(), true, 'at the end, looking back');
+  // A string array is left upwards, and looked down on from the surface.
+  await open('every_kind');
+  const depths = await page.evaluate(() => {
+    window.open3d({ ...window.bundles.every_kind, template: 'string-array',
+      bounds: { min: [-500, -2450, -500], max: [500, 1, 500] },
+      layers: [{ id: 'deep', role: 'photodetectors', ghost: false, geom: { kind: 'strings', count: 7,
+        spacing: 125, unit_d: 5, units_per_string: 10, y0: -2450, y1: -1450, at: [0, 0, 0] } }] });
+    const point = [0, -1950, 0];
+    window.stage.enterWalk(0.3);
+    const inside = window.stage.project(point);
+    window.stage.walkTo(1);
+    const top = window.stage.project(point);
+    return { inside: inside && inside[1], top: top && top[1], height: window.__hepAtlasModel.state.height };
+  });
+  assert.ok(depths.top !== null && depths.top > 0 && depths.top < depths.height, `looking down: ${JSON.stringify(depths)}`);
+  // A ground array is kilometres across: the first steps stay by the middle.
+  const ground = await page.evaluate(() => {
+    window.open3d({ ...window.bundles.every_kind, template: 'surface-array',
+      bounds: { min: [-30000, 0, -30000], max: [30000, 2, 30000] } });
+    window.stage.enterWalk();
+    return [window.stage.walkState().distance, window.stage.walkTo(1).distance];
+  });
+  assert.ok(ground[0] < 5, `starts close to the middle: ${ground[0]} m`);
+  near(ground[1], 48000, 1, 'and still reaches the edge and beyond');
   pass('walking');
+
+  // Tags: a figure is named while part of it is in the picture, and in an array the tags of
+  // figures too small to see stand above the ground, not over the stations.
+  const tagged = await page.evaluate(async () => {
+    window.open3d({ ...window.bundles.collider, slug: 'array', template: 'surface-array',
+      bounds: { min: [-30000, 0, -30000], max: [30000, 2, 30000] },
+      layers: [{ id: 'g', role: 'photodetectors', ghost: false,
+        geom: { kind: 'ground_units', count: 900, spacing: 1500, unit_d: 4, unit_height: 1.2, at: [0, 0, 0] } }] });
+    await window.settled();
+    const { min, max } = window.__hepAtlasModel.state.layers[0].box;
+    const corners = [min[0], max[0]].flatMap((x) => [min[2], max[2]].map((z) => window.stage.project([x, max[1], z])[1]));
+    const bottoms = [...document.querySelectorAll('.m3-tag')].filter((t) => t.offsetParent)
+      .map((t) => t.getBoundingClientRect().bottom - document.getElementById('host').getBoundingClientRect().top);
+    return { ground: Math.min(...corners), bottoms, leader: document.querySelector('.m3-leader').style.display };
+  });
+  assert.equal(tagged.bottoms.length, 3);
+  for (const bottom of tagged.bottoms) assert.ok(bottom <= tagged.ground, `a tag covers the array: ${JSON.stringify(tagged)}`);
+  assert.equal(tagged.leader, 'block');
+  // Push the bus's middle out of the picture, leaving its near end in it.
+  await open('collider');
+  const edge = await page.evaluate(async () => {
+    const { min, max } = window.__hepAtlasModel.state.figures[1].box;
+    const middle = () => window.stage.project([(min[0] + max[0]) / 2, max[1], (min[2] + max[2]) / 2]);
+    const host = document.getElementById('host');
+    const xs = [min[0], max[0]].flatMap((x) => [min[2], max[2]].map((z) => [x, min[1], z]));
+    for (let width = 900; width > 100; width -= 10) {
+      host.style.width = `${width}px`;
+      await window.settled();
+      await window.settled();
+      const near = Math.min(...xs.map((p) => window.stage.project(p)[0]));
+      if (middle()[0] > width && near < width - 40) {
+        const shown = Boolean(document.querySelector('.m3-tag[data-figure=bus]').offsetParent);
+        host.style.width = '900px';
+        return { width, shown };
+      }
+    }
+    host.style.width = '900px';
+    return null;
+  });
+  assert.ok(edge, 'a width at which only part of the bus is in view');
+  assert.equal(edge.shown, true, 'the part in view is named');
+  pass('tags');
 
   // Arrays are cut too: the units in the quarter x > 0, z > 0 go.
   state = await open('every_kind');
