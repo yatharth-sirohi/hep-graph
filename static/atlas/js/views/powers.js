@@ -114,7 +114,7 @@ export async function mount(ctx) {
   ]);
   const keys = h('details', { class: 'pw-keys' }, [
     h('summary', {}, 'Keyboard'),
-    h('p', {}, 'On the picture: + or ↓ zooms in, − or ↑ zooms out, Page Up and Page Down move ten times at once in halves, Home and End go to the ends, 1 to 5 go to the objects, N and P to the next and previous object.'),
+    h('p', {}, 'On the picture: + or ↓ zooms in, − or ↑ zooms out, Page Up and Page Down zoom by half a power of ten, Home and End go to the ends, 1 to 5 go to the objects, N and P to the next and previous object.'),
   ]);
   const notes = h('section', { class: 'pw-notes' }, [
     h('h3', {}, 'An illustration: what is simplified'),
@@ -410,7 +410,7 @@ export async function mount(ctx) {
     holder.innerHTML = picture(960, 640);
     document.body.append(holder);
     const near = between(pt, rows).near;
-    const used = new Set(['cms', 'cavern', 'ring', 'earth'].flatMap((id) => captions[id === 'cms' ? 'detector' : id].claims.flatMap((c) => c.sourceIds)));
+    const used = new Set(Object.values(captions).flatMap((c) => c.claims.flatMap((claimed) => claimed.sourceIds)));
     const lines = [`${near.name}: ${sizes[near.id]}.`, ...SIMPLIFIED, 'Outline of the ring © OpenStreetMap contributors.'];
     try {
       const sources = await loadSources();
