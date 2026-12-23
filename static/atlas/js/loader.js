@@ -246,6 +246,31 @@ export async function getLimits(plot) {
   return fetchJSON(bundlePath);
 }
 
+// ---- physics plots (A33) ------------------------------------------------
+/** One plot's bundle (`plots/<plot>.json`) with the points of one panel. A plot with several
+ * panels keeps each panel's points in a file of its own, fetched only when that panel is
+ * asked for (`panelId`, else the default panel). A plot the build did not write is an
+ * error marked `unknown`. */
+export async function getPlot(slug, panelId = null) {
+  const bundlePath = `plots/${slug}.json`;
+  if (!/^[a-z0-9-]+$/.test(slug) || slug === 'index' || !(await isBundleListed(bundlePath))) {
+    throw Object.assign(new Error(`The Atlas has no plot called \u201c${slug}\u201d.`), { unknown: true });
+  }
+  const bundle = await fetchJSON(bundlePath);
+  const wanted = panelId || bundle.default_panel;
+  const row = bundle.panels.find((panel) => panel.id === wanted);
+  if (!row || !row.bundle) return bundle;
+  const part = await fetchJSON(row.bundle);
+  return { ...bundle, panels: bundle.panels.map((panel) => (panel === row ? part.panel : panel)), papers: part.papers };
+}
+
+/** Which plots there are and which records appear on them (`plots/index.json`); empty
+ * when the data has none. */
+export async function getPlotIndex() {
+  if (!(await isBundleListed('plots/index.json'))) return { plots: [], experiments: {}, results: {} };
+  return fetchJSON('plots/index.json');
+}
+
 export async function getSearchEntries() {
   const raw = await fetchJSON('search.json');
   const entries = Array.isArray(raw) ? raw : (raw.entries || []);

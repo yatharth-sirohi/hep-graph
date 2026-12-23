@@ -6,6 +6,7 @@
 
 import { hasTex, readableText } from './tex.js';
 import { getView, parseViewSlug } from './views/registry.js';
+import { plotPageTitle } from './views/plot-rows.js';
 
 const SITE = 'HEP Atlas';
 const HOME = 'HEP Atlas · Explore facilities, experiments and results';
@@ -48,6 +49,7 @@ function viewTitle(slug, atlas) {
   const view = getView(name);
   if (!view) return null;
   if (name === 'energy-frontier' && arg.startsWith('collision')) return 'Collision energies';
+  if (name === 'plot') return plotPageTitle(arg) || view.title;
   const about = name === 'beam-section' ? (atlas.beamlines || {})[`beamline:${arg.split('~')[0]}`]
     : name === 'results-story' && arg ? (atlas.topics || {})[`topic:${arg}`] : null;
   return about ? `${view.title}: ${about.name}` : view.title;

@@ -1,0 +1,639 @@
+// plot-model.js — pure: one panel of a plot bundle (hepgraph/atlas/plots.py, A33) as the
+// marks to draw, the words for each of them, the table rows, the CSV and the citation.
+// No DOM, so tests/test_atlas_plot_view.py runs it under Node.
+//
+// Nothing here computes a value.  A number on screen is the paper's own, as printed where
+// the record keeps it (`as_written`), else the stored number; the only arithmetic is the
+// build's (the bar in quadrature, a stated conversion) and the axis offset.
+
+import { formatNumber, logTicks, powerOfTen, superscript } from './chart.js';
+import { buildCsv } from '../research/files.js';
+import { citationFor } from '../research/bibtex.js';
+
+export const SHAPES = ['circle', 'square', 'diamond', 'triangle', 'triangle-down', 'pentagon'];
+export const DASHES = [null, '8 4', '2 3', '10 3 2 3', '16 5', '4 2 1 2'];
+const ALLOWED_DASH = '2 6';
+const CROWDED = 10;
+const LINE_DASH = '12 6';
+
+/** `[after the number, in an axis title]` for each unit of schema.PLOT_UNITS. */
+export const UNIT_TEXT = {
+  '': ['', ''],
+  '10^-3 eV^2': ['× 10⁻³ eV²', '10⁻³ eV²'],
+  '10^-5 eV^2': ['× 10⁻⁵ eV²', '10⁻⁵ eV²'],
+  yr: ['years', 'years'],
+  eV: ['eV', 'eV'],
+  MeV: ['MeV', 'MeV'],
+  GeV: ['GeV', 'GeV'],
+  'GeV^-1': ['GeV⁻¹', 'GeV⁻¹'],
+  'eV^2': ['eV²', 'eV²'],
+  'cm^2': ['cm²', 'cm²'],
+  'GeV/c^2': ['GeV/c²', 'GeV/c²'],
+  '10^-11': ['× 10⁻¹¹', '10⁻¹¹'],
+  ppm: ['ppm', 'ppm'],
+  '10^-10': ['× 10⁻¹⁰', '10⁻¹⁰'],
+  '10^-9': ['× 10⁻⁹', '10⁻⁹'],
+};
+
+const join = (...parts) => parts.filter(Boolean).join(' ');
+
+/** A stored number: `3.8 × 10²⁶` outside everyday sizes. */
+export function formatValue(value) {
+  if (value === 0) return '0';
+  const size = Math.abs(value);
+  if (size >= 1e5 || size < 1e-3) {
+    const exponent = Math.floor(Math.log10(size) + 1e-9);
+    const mantissa = Number((value / 10 ** exponent).toPrecision(12));
+    return mantissa === 1 ? `10${superscript(exponent)}` : `${mantissa} × 10${superscript(exponent)}`;
+  }
+  return String(Number(value.toPrecision(12)));
+}
+
+/** A number copied from a paper (TeX or PDF text) made readable, digits untouched. */
+export function printedNumber(text) {
+  return String(text)
+    .replace(/\$/g, '')
+    .replace(/\\[,;:! ]/g, ' ')
+    .replace(/\\(?:times|cdot)|×|·|(?<=\d)\s*x\s*(?=10)/g, ' × ')
+    .replace(/10\^\{?\s*([+−-]?\d+)\s*\}?/g, (all, e) => `10${superscript(e.replace('−', '-'))}`)
+    .replace(/× +10\s*([−-])(\d+)/g, (all, sign, e) => `× 10${superscript(`-${e}`)}`)
+    .replace(/[{}]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** `value` of a point as the paper printed it; the stored number where it was converted. */
+const printedValue = (point, asWritten, number) => (
+  typeof asWritten === 'string' && !point.conversion ? printedNumber(asWritten) : formatValue(number));
+
+function uncertaintyText(row, converted) {
+  const text = String(row.as_written || '');
+  const plus = /\+\s*\{?\s*(\d*\.?\d+)/.exec(text);
+  const minus = /[-−]\s*\{?\s*(\d*\.?\d+)/.exec(text);
+  if (plus && minus && !converted) return `+${plus[1]} −${minus[1]}`;
+  if (row.minus === row.plus) {
+    const plain = /^\d*\.?\d+$/.test(text.trim()) && !converted;
+    return `± ${plain ? text.trim() : formatValue(row.plus)}`;
+  }
+  return `+${formatValue(row.plus)} −${formatValue(row.minus)}`;
+}
+
+function uncertaintiesText(point) {
+  const rows = point.uncertainties || [];
+  return rows.map((row) => {
+    const name = row.type === 'total' && rows.length === 1 ? '' : `(${row.type})`;
+    return join(uncertaintyText(row, !!point.conversion), name);
+  }).join(' ');
+}
+
+/** `[lo, hi]` of a plane coordinate in words: null is "to the edge of the plot". */
+function rangeText(value, written, point) {
+  if (!Array.isArray(value)) return printedValue(point, written, value);
+  const [lo, hi] = [0, 1].map((i) => (value[i] === null ? null : printedValue(point, (written || [])[i], value[i])));
+  if (lo === null) return `up to ${hi}`;
+  if (hi === null) return `${lo} and above`;
+  return `${lo} to ${hi}`;
+}
+
+export function valueText(point, panel) {
+  const unit = UNIT_TEXT[point.unit]?.[0] ?? point.unit;
+  const xUnit = UNIT_TEXT[(panel.x || {}).unit || '']?.[0] || '';
+  const written = point.as_written;
+  switch (point.kind) {
+    case 'value':
+      return join(printedValue(point, written, point.value), uncertaintiesText(point), unit);
+    case 'interval': {
+      const [a, b] = Array.isArray(written) ? written : [];
+      const range = join(`${printedValue(point, a, point.lo)} to ${printedValue(point, b, point.hi)}`, unit);
+      return point.value === undefined ? range
+        : `${range}, best fit ${printedValue(point, point.value_as_written, point.value)}`;
+    }
+    case 'limit':
+      return join(point.side === 'lower' ? 'more than' : 'less than', printedValue(point, written, point.value), unit);
+    case 'curve':
+      return `${point.allowed ? 'Region' : 'Limit curve'} of ${point.segments.reduce((n, s) => n + s.length, 0)} points`;
+    case 'bound':
+      return `${join(rangeText(point.y, point.as_written_y, point), unit)} at ${join(rangeText(point.x, point.as_written_x, point), xUnit)}`;
+    case 'best_fit': {
+      const part = (axis, u) => {
+        const bar = axis.minus !== undefined ? uncertaintyText({ ...axis, as_written: '' }, true) : '';
+        return join(printedValue(point, axis.as_written, axis.value), bar, u);
+      };
+      return `${part(point.y, unit)} at ${part(point.x, xUnit)}`;
+    }
+    case 'line':
+      return 'A theory’s line';
+    default:
+      return '';
+  }
+}
+
+export function kindText(point, role) {
+  const level = point.level?.display;
+  const prefix = role === 'average' ? 'average' : role === 'prediction' ? 'prediction' : null;
+  const name = {
+    value: prefix || 'measured',
+    interval: join(prefix, 'range'),
+    limit: `${point.side === 'lower' ? 'lower' : 'upper'} limit`,
+    curve: point.allowed ? 'region pointed to' : 'excluded region',
+    bound: 'limit',
+    best_fit: 'best fit',
+    line: 'prediction',
+  }[point.kind];
+  return level ? `${name}, ${level}` : name;
+}
+
+function barNote(point) {
+  if (point.bar_from === 'quadrature' && (point.uncertainties || []).length > 1) {
+    return 'Bar: statistical and systematic, added in quadrature';
+  }
+  return point.level?.display || null;
+}
+
+/** "arXiv:1610.04802", else "doi:…". */
+export function paperId(paper) {
+  if (paper?.arxiv) return `arXiv:${paper.arxiv}`;
+  return paper?.doi ? `doi:${paper.doi}` : '';
+}
+
+function yNumbers(item) {
+  const p = item.point;
+  if (item.plane) return [];
+  return [p.value, ...(p.bar || [])].filter((v) => typeof v === 'number');
+}
+
+const median = (list) => {
+  const sorted = list.slice().sort((a, b) => a - b);
+  return sorted.length ? sorted[Math.floor((sorted.length - 1) / 2)] : 0;
+};
+
+/** What an automatic linear y axis spans: every value, and every bar end that is not far
+ * longer than the rest (more than four times the median half bar): such a bar runs off the
+ * plot and ends in a chevron, so that one early range does not flatten all the others. */
+function linearExtent(items) {
+  const half = (p) => (p.bar ? (p.bar[1] - p.bar[0]) / 2 : 0);
+  const typical = median(items.map((i) => half(i.point)).filter((w) => w > 0));
+  const numbers = [];
+  let clipped = false;
+  for (const { point } of items) {
+    if (point.value !== undefined) numbers.push(point.value);
+    if (!point.bar) continue;
+    const short = !typical || half(point) <= 4 * typical;
+    const middle = point.value ?? (point.bar[0] + point.bar[1]) / 2;
+    if (point.value === undefined) numbers.push(middle);
+    for (const end of point.bar) {
+      if (short || Math.abs(end - middle) <= 4 * typical) numbers.push(end);
+      else clipped = true;
+    }
+  }
+  return { numbers, clipped };
+}
+
+function linearDomain(numbers) {
+  if (!numbers.length) return [0, 1];
+  const min = Math.min(...numbers);
+  const max = Math.max(...numbers);
+  const pad = (max - min) * 0.08 || Math.abs(max) * 0.08 || 1;
+  if (min >= 0 && min <= 0.2 * max) return [0, max + pad];
+  return [min >= 0 ? Math.max(0, min - pad) : min - pad, max + pad];
+}
+
+/** Whole decades around the numbers, with `room` (a part of a decade) kept free at either
+ * end: a history plot's limits carry arrows. */
+function logDomain(numbers, room = 0.25) {
+  const positive = numbers.filter((v) => v > 0);
+  if (!positive.length) return [1, 10];
+  const min = Math.log10(Math.min(...positive));
+  const max = Math.log10(Math.max(...positive));
+  let lo = Math.floor(min + 1e-9);
+  let hi = Math.ceil(max - 1e-9);
+  if (min - lo < room) lo -= 1;
+  if (hi - max < room) hi += 1;
+  if (hi <= lo) hi = lo + 1;
+  return [Number(`1e${lo}`), Number(`1e${hi}`)];
+}
+
+function yearTicks([lo, hi], most) {
+  const step = [1, 2, 5, 10, 20, 50].find((s) => (hi - lo) / s <= most) || 100;
+  const ticks = [];
+  for (let year = Math.ceil(lo / step) * step; year <= hi; year += step) ticks.push(year);
+  return ticks;
+}
+
+function decadeTicks(domain, most) {
+  const major = logTicks(...domain).major;
+  const step = Math.max(1, Math.ceil(major.length / most));
+  return major.filter((t) => t.exponent % step === 0).map((t) => t.value);
+}
+
+const powerLabel = (value) => {
+  const exponent = Math.round(Math.log10(value));
+  return Math.abs(exponent) >= 4 ? powerOfTen(exponent) : formatNumber(value);
+};
+
+function lineSegments(point) {
+  const law = point.power_law;
+  const at = (x) => (law ? law.coefficient * x ** law.exponent
+    : 10 ** (point.slope * Math.log10(x) + point.intercept_log10));
+  return [point.x_range.map((x) => [x, at(x)])];
+}
+
+/** One panel: `{ panel, items, notDrawn, papers, … }` from a bundle that holds its points. */
+export function buildModel(bundle, panelId) {
+  const panel = bundle.panels.find((p) => p.id === (panelId || bundle.default_panel));
+  if (!panel || !panel.points) return null;
+  const history = panel.x.kind === 'year';
+  const series = new Map(panel.series.map((row, index) => [row.id, { ...row, index }]));
+
+  const item = (point) => {
+    const paper = bundle.papers[point.from] || {};
+    const row = series.get(point.series) || { id: point.series, label: point.series, style: null, index: 99 };
+    const style = Number.isInteger(row.style) ? row.style : null;
+    let kind = 'point';
+    if (history && paper.role !== 'data' && (point.kind === 'value' || point.kind === 'interval')) kind = 'band';
+    else if (point.kind === 'curve' || point.kind === 'line') kind = 'curve';
+    else if (point.kind === 'bound') kind = 'bound';
+    const year = point.year ? Math.floor(point.year) : null;
+    const name = paper.short_label || paper.label || point.from;
+    const text = point.draw === false ? '' : valueText(point, panel);
+    return {
+      id: point.id, kind, point, paper, plane: !history, series: row, style, year, name,
+      fullName: paper.label || name, date: paper.date || null,
+      tone: style === null ? 'plain' : `s${style}`,
+      shape: style === null ? 'circle' : SHAPES[style],
+      hollow: !!paper.superseded_by || point.kind === 'best_fit',
+      superseded: !!paper.superseded_by,
+      valueText: text, kindText: point.draw === false ? '' : kindText(point, paper.role),
+    };
+  };
+  const bySeries = (a, b) => (a.series.index - b.series.index) || ((a.point.year || 0) - (b.point.year || 0))
+    || a.id.localeCompare(b.id);
+  const items = panel.points.map(item).sort(bySeries);
+  const notDrawn = (panel.not_drawn || []).map(item).sort(bySeries);
+  return {
+    plot: bundle.plot, title: bundle.title, version: bundle.version, fullPage: bundle.full_page,
+    panel, panelId: panel.id, history, items, notDrawn,
+    panelName: panel.id === 'main' ? bundle.title : `${bundle.title}: ${panel.title}`,
+  };
+}
+
+const whenText = (entry) => (entry.year ? `${entry.name} (${entry.year})` : entry.name);
+
+export const ariaText = (entry) => `${whenText(entry)}: ${entry.valueText}. ${entry.kindText}`
+  + `${entry.superseded ? ', replaced by a later result' : ''}.`;
+
+export const tipLines = (entry) => [...new Set([
+  entry.name.includes(String(entry.year)) ? entry.name : whenText(entry),
+  entry.valueText,
+  barNote(entry.point) || entry.kindText,
+  'Click for the source',
+])];
+
+/** The axes' domains, and whether a far longer bar was left to run off the plot. */
+export function domains(model) {
+  const { panel, items, history } = model;
+  const offset = panel.y.offset || 0;
+  let x;
+  let y;
+  let clipped = false;
+  if (history) {
+    const years = items.map((i) => i.point.year).filter(Boolean);
+    x = years.length ? [Math.floor(Math.min(...years)) - 1, Math.floor(Math.max(...years)) + 2] : [2000, 2001];
+    if (panel.y.kind === 'log') y = logDomain(items.flatMap(yNumbers));
+    else {
+      const extent = linearExtent(items);
+      clipped = extent.clipped;
+      y = linearDomain(extent.numbers.map((v) => v - offset));
+    }
+  } else {
+    const xs = [];
+    const ys = [];
+    for (const { point } of items) {
+      if (point.segments || point.kind === 'line') {
+        for (const [a, b] of (point.segments || lineSegments(point)).flat()) { xs.push(a); ys.push(b); }
+      } else if (point.kind === 'bound') {
+        xs.push(...[point.x].flat().filter((v) => v !== null));
+        ys.push(...[point.y].flat().filter((v) => v !== null));
+      } else if (point.kind === 'best_fit') {
+        xs.push(point.x.value);
+        ys.push(point.y.value);
+      }
+    }
+    x = panel.x.kind === 'log' ? logDomain(xs, 0) : linearDomain(xs);
+    y = panel.y.kind === 'log' ? logDomain(ys, 0) : linearDomain(ys);
+  }
+  return { x: panel.x.domain || x, y: panel.y.domain || y, clipped };
+}
+
+/** The y title on a narrow chart: the panel's short name, with the unit. */
+function shortAxisTitle(panel) {
+  if (panel.y.offset) return panel.y.label;
+  const unit = UNIT_TEXT[panel.y.unit]?.[1];
+  return unit ? `${panel.short} (${unit})` : panel.short;
+}
+
+/** How far a mark is moved sideways, as a part of the year axis, when two would hide one
+ * another. Under the one part in a hundred a mark may stand from its value. */
+export const DODGE = 0.006;
+
+/** Marks of a history plot whose year and height (or bars) all but coincide are set a
+ * little apart sideways, earlier one to the left: `Map(id -> years to add)`. */
+export function dodges(model) {
+  const moved = new Map();
+  if (!model.history) return moved;
+  const { x, y } = domains(model);
+  const offset = model.panel.y.offset || 0;
+  const log = model.panel.y.kind === 'log';
+  const place = (v) => {
+    const [lo, hi] = log ? y.map(Math.log10) : y;
+    return ((log ? Math.log10(v) : v - offset) - lo) / (hi - lo);
+  };
+  const extent = ({ point }) => {
+    const values = point.bar || [point.value];
+    return [place(values[0]) - 0.012, place(values[values.length - 1]) + 0.012];
+  };
+  const list = model.items.filter((i) => i.kind === 'point').sort((a, b) => (a.point.year - b.point.year) || a.id.localeCompare(b.id));
+  const groups = [];
+  for (const entry of list) {
+    const [lo, hi] = extent(entry);
+    const near = groups.find((group) => group.some((other) => {
+      const [a, b] = extent(other);
+      const close = Math.abs(entry.point.year - other.point.year) < 2 * DODGE * (x[1] - x[0]);
+      const sameMark = entry.point.value !== undefined && other.point.value !== undefined
+        && Math.abs(place(entry.point.value) - place(other.point.value)) < 0.04;
+      const sameBar = !!entry.point.bar && !!other.point.bar && lo < b && a < hi;
+      return close && (sameMark || sameBar);
+    }));
+    if (near) near.push(entry);
+    else groups.push([entry]);
+  }
+  for (const group of groups.filter((g) => g.length > 1)) {
+    group.forEach((entry, i) => moved.set(entry.id, (i / (group.length - 1) * 2 - 1) * DODGE * (x[1] - x[0])));
+  }
+  return moved;
+}
+
+/** The mark of one entry, in chart.js's words, with the list of spec it belongs to. */
+function mark(entry, offset, { shift = 0, labelled = true } = {}) {
+  const { point } = entry;
+  const base = {
+    id: point.id, series: entry.series.id, tone: entry.tone, label: labelled ? entry.name : undefined,
+    aria: ariaText(entry), tip: tipLines(entry),
+  };
+  const less = (value) => (value === undefined ? value : value - offset);
+  const bar = point.bar ? point.bar.map(less) : undefined;
+  if (entry.kind === 'band') {
+    const centre = less(point.value);
+    return ['bands', {
+      ...base,
+      x: point.span === 'from_date' ? [point.year, null] : null,
+      y: bar || [centre, centre], line: centre,
+      hatched: entry.paper.role === 'prediction',
+    }];
+  }
+  if (entry.kind === 'curve') {
+    const isLine = point.kind === 'line';
+    return ['curves', {
+      ...base,
+      segments: isLine ? lineSegments(point) : point.segments,
+      excluded: isLine || point.allowed ? null : point.excluded,
+      dash: isLine ? LINE_DASH : point.allowed ? ALLOWED_DASH : DASHES[entry.style ?? 0],
+    }];
+  }
+  if (entry.kind === 'bound') {
+    return ['bounds', {
+      ...base, x: point.x, y: point.y, excluded: point.excluded, shape: entry.shape, hollow: entry.superseded,
+    }];
+  }
+  const out = {
+    ...base, hollow: entry.hollow, shape: entry.shape, role: 'button',
+    // Current results are labelled first; a replaced one only where there is room.
+    priority: (point.priority || 0) * 10 + (entry.superseded ? 0 : 5),
+  };
+  if (point.kind === 'best_fit') {
+    const range = (axis) => (axis.minus === undefined ? undefined : [axis.value - axis.minus, axis.value + axis.plus]);
+    return ['points', { ...out, x: point.x.value, y: point.y.value, xErr: range(point.x), yErr: range(point.y), shape: 'star' }];
+  }
+  out.x = point.year + shift;
+  out.y = point.value === undefined ? null : less(point.value);
+  if (point.value === undefined) out.shape = 'none';
+  if (point.kind === 'limit') out.arrow = point.side === 'lower' ? 'up' : 'down';
+  else if (bar) out.yErr = bar;
+  const stat = (point.uncertainties || []).find((u) => u.type === 'stat');
+  if (stat && (point.uncertainties || []).some((u) => u.type === 'syst')) {
+    out.yErrInner = [point.value - stat.minus, point.value + stat.plus].map(less);
+  }
+  return ['points', out];
+}
+
+/** The legend: the series drawn, then what each way of drawing that occurs means. */
+export function legendFor(model) {
+  const { items } = model;
+  const shown = new Map();
+  for (const entry of items) {
+    if (entry.style === null || shown.has(entry.series.id)) continue;
+    const own = items.filter((i) => i.series.id === entry.series.id);
+    const marked = own.find((i) => i.kind === 'point' || (i.kind === 'bound' && !Array.isArray(i.point.x) && !Array.isArray(i.point.y)));
+    const lined = own.some((i) => i.kind === 'curve' || (i.kind === 'bound' && i !== marked));
+    shown.set(entry.series.id, {
+      text: entry.series.label, tone: entry.tone,
+      shape: marked ? (marked.point.kind === 'best_fit' ? 'star' : entry.shape) : undefined,
+      hollow: marked?.point.kind === 'best_fit' || undefined,
+      line: lined || undefined,
+      dash: lined ? DASHES[entry.style] || undefined : undefined,
+    });
+  }
+  const has = (test) => items.some(test);
+  const keys = [];
+  if (has((i) => i.superseded)) keys.push({ shape: 'circle', tone: 'plain', hollow: true, text: 'Hollow: replaced by a later result of the same experiment' });
+  const limits = items.filter((i) => i.point.kind === 'limit');
+  if (limits.length) keys.push({ arrow: limits[0].point.side === 'lower' ? 'up' : 'down', tone: 'plain', text: 'Arrow: a limit; the true value lies that way' });
+  if (has((i) => i.point.kind === 'interval' && i.point.value === undefined && i.kind === 'point')) {
+    keys.push({ line: true, tone: 'plain', text: 'A bar with no mark: a range, with no best value stated' });
+  }
+  if (has((i) => i.kind === 'band' && i.paper.role === 'prediction')) keys.push({ band: 'hatched', tone: 'plain', text: 'Hatched band: prediction' });
+  if (has((i) => i.kind === 'band' && i.paper.role !== 'prediction')) keys.push({ band: 'plain', tone: 'plain', text: 'Plain band: average of several experiments' });
+  if (has((i) => (i.kind === 'curve' && i.point.excluded && !i.point.allowed) || (i.kind === 'bound' && i.point.excluded))) {
+    keys.push({ shaded: true, tone: 'plain', text: 'Shading or ticks: the ruled-out side' });
+  }
+  if (has((i) => i.point.allowed)) keys.push({ line: true, dash: ALLOWED_DASH, tone: 'plain', text: 'Dotted outline: region an experiment’s excess points to' });
+  if (has((i) => i.point.kind === 'line')) keys.push({ line: true, dash: LINE_DASH, tone: 'plain', text: 'Dashed line: a theory’s prediction' });
+  return [{ items: [...shown.values()] }, { items: keys }];
+}
+
+/** The words of the figure for a screen reader. */
+export function describe(model) {
+  const { items, panel, history } = model;
+  const parts = [`${items.length} results.`];
+  if (history && items.length) {
+    const years = items.map((i) => i.year).filter(Boolean);
+    parts.push(`From ${Math.min(...years)} to ${Math.max(...years)}.`);
+    const latest = new Map();
+    for (const entry of items) {
+      if (!entry.superseded) latest.set(entry.series.id, entry);
+    }
+    parts.push(`Latest of each series: ${[...latest.values()].map((e) => `${e.series.label}, ${e.valueText}`).join('; ')}.`);
+  }
+  parts.push(`Vertical axis: ${panel.y.label}. The same numbers are in the table below.`);
+  return parts.join(' ');
+}
+
+/** The chart.js spec of a panel. `compact` is a chart narrower than 560 px. */
+export function chartSpec(model, { compact = false } = {}) {
+  const { panel, history } = model;
+  const { x, y } = domains(model);
+  const offset = panel.y.offset || 0;
+  const lists = { points: [], bands: [], curves: [], bounds: [] };
+  const moved = dodges(model);
+  // On a crowded plot only results still standing are named beside their marks.
+  const crowded = model.items.length > CROWDED;
+  for (const entry of model.items) {
+    const [name, made] = mark(entry, offset, {
+      shift: moved.get(entry.id) || 0,
+      labelled: !(crowded && (entry.superseded || (entry.point.kind === 'interval' && entry.point.value === undefined))),
+    });
+    made.aria = made.aria || entry.name;
+    lists[name].push(made);
+  }
+  const xAxis = { kind: history ? 'linear' : panel.x.kind, domain: x, label: compact && history ? 'Year first public' : panel.x.label };
+  if (history) {
+    xAxis.ticks = yearTicks(x, compact ? 4 : 9);
+    xAxis.tickLabel = String;
+  } else if (panel.x.kind === 'log') {
+    xAxis.ticks = decadeTicks(x, compact ? 5 : 9);
+    xAxis.tickLabel = powerLabel;
+  }
+  return {
+    title: model.panelName,
+    description: describe(model),
+    x: xAxis,
+    y: { kind: panel.y.kind, domain: y, label: compact ? shortAxisTitle(panel) : panel.y.label },
+    ...lists,
+    legend: legendFor(model),
+    roving: true,
+  };
+}
+
+// ------------------------------------------------------------------ taking it away
+
+export const CSV_HEADER = ['id', 'name', 'experiment', 'date', 'series', 'kind', 'value', 'minus_total', 'plus_total',
+  'bar_from', 'minus_stat', 'plus_stat', 'minus_syst', 'plus_syst', 'minus_theory', 'plus_theory', 'minus_other',
+  'plus_other', 'lo', 'hi', 'side', 'x', 'x_minus', 'x_plus', 'segment', 'unit', 'confidence_level', 'superseded_by',
+  'quote', 'locator', 'arxiv', 'doi', 'source_url'];
+
+const range = (value) => (Array.isArray(value) ? value.map((v) => (v === null ? '' : v)).join('..') : value);
+
+function csvRows(entry) {
+  const { point, paper } = entry;
+  const part = (type, side) => (point.uncertainties || []).find((u) => u.type === type)?.[side];
+  const total = (side, i) => part('total', side) ?? (point.bar && point.bar_from === 'quadrature' && point.value !== undefined
+    ? Number(Math.abs(point.value - point.bar[i]).toPrecision(12)) : undefined);
+  const source = (paper.sources || []).find((s) => (point.sources || []).includes(s.id));
+  const base = {
+    id: point.id, name: entry.fullName, experiment: paper.experiment_text, date: entry.date, series: entry.series.label,
+    kind: entry.kindText, value: point.value, minus_total: total('minus', 0), plus_total: total('plus', 1),
+    bar_from: point.bar_from, minus_stat: part('stat', 'minus'), plus_stat: part('stat', 'plus'),
+    minus_syst: part('syst', 'minus'), plus_syst: part('syst', 'plus'), minus_theory: part('theory', 'minus'),
+    plus_theory: part('theory', 'plus'), minus_other: part('other', 'minus'), plus_other: part('other', 'plus'),
+    lo: point.lo, hi: point.hi, side: point.side, unit: point.unit, confidence_level: point.level?.value,
+    superseded_by: paper.superseded_by, quote: point.quote, locator: point.locator, arxiv: paper.paper?.arxiv,
+    doi: paper.paper?.doi, source_url: source?.url,
+  };
+  const row = (more = {}) => { const all = { ...base, ...more }; return CSV_HEADER.map((key) => all[key] ?? ''); };
+  if (point.segments || point.kind === 'line') {
+    return (point.segments || lineSegments(point))
+      .flatMap((segment, n) => segment.map(([x, value]) => row({ x, value, segment: n + 1 })));
+  }
+  if (point.kind === 'bound') return [row({ x: range(point.x), value: range(point.y) })];
+  if (point.kind === 'best_fit') {
+    return [row({
+      x: point.x.value, x_minus: point.x.minus, x_plus: point.x.plus,
+      value: point.y.value, minus_total: point.y.minus, plus_total: point.y.plus,
+    })];
+  }
+  return [row()];
+}
+
+export function csvText(model, { link, accessed }) {
+  return buildCsv({
+    preamble: [
+      `HEP Atlas plot: ${model.title}`,
+      ...(model.panelId === 'main' ? [] : [`Panel: ${model.panel.title}`]),
+      `Link: ${link}`,
+      `Data version: ${model.version}`,
+      `Accessed: ${accessed}`,
+      'Quoted values are the papers’ own; bars marked quadrature were combined by HEP Atlas.',
+    ],
+    header: CSV_HEADER,
+    rows: model.items.flatMap(csvRows),
+  });
+}
+
+/** Each paper drawn on the panel, once. */
+export function papersOf(model) {
+  const found = new Map();
+  for (const entry of model.items) if (!found.has(entry.point.from)) found.set(entry.point.from, entry);
+  return [...found.entries()];
+}
+
+export function citationText(model, { link, accessed }) {
+  const values = papersOf(model).map(([, e]) => `${e.name} (${paperId(e.paper.paper)})`).join('; ');
+  return `HEP Atlas, “${model.panelName}”, data version ${model.version}, ${link}, accessed ${accessed}. Values from: ${values}.`;
+}
+
+export function bibtexText(model) {
+  return `${papersOf(model).map(([slug, e]) => citationFor({
+    type: 'result', id: `measurement:${slug}`, title: e.paper.paper?.title, date: e.paper.date,
+    date_kind: e.paper.date_kind, publication: e.paper.paper,
+  })).filter((made) => made.ok).map((made) => made.text.trim()).join('\n\n')}\n`;
+}
+
+// ------------------------------------------------------------------ the method
+
+const CONVERSIONS = {
+  scale: (c) => `the printed number × ${formatValue(c.inputs.factor)}`,
+  'sin2-from-tan2': () => 't / (1 + t) from the printed tan²θ = t',
+  'sin2-from-sin2-2theta-low': () => '(1 − √(1 − s)) / 2 from the printed sin²2θ = s, in the lower octant',
+  'sin2-from-degrees': () => 'sin² of the printed angle in degrees',
+  'mass-from-frequency': () => 'mass = h × frequency / c², with h and e as quoted',
+  'ksvz-multiple': () => 'the printed multiple × the KSVZ line at the stated mass',
+};
+
+/** The sentences of "Inputs and method". */
+export function methodLines(model) {
+  const lines = [
+    'Each result is placed at the date it was first public: the first arXiv version, else the journal date, else a sourced announcement.',
+  ];
+  const added = model.items.filter((i) => i.point.bar_from === 'quadrature' && (i.point.uncertainties || []).length > 1).length;
+  if (added) lines.push(`For ${added} of the marks, HEP Atlas added the statistical and systematic parts in quadrature to draw the bar; the parts are shown as published.`);
+  const converted = [...model.items, ...model.notDrawn].filter((i) => i.point.conversion);
+  for (const entry of converted) {
+    const rule = entry.point.conversion.rule;
+    lines.push(`${entry.name}: converted, ${CONVERSIONS[rule] ? CONVERSIONS[rule](entry.point.conversion) : rule}.`);
+  }
+  for (const entry of model.items.filter((i) => i.point.table)) {
+    const table = entry.point.table;
+    lines.push(`${entry.name}: the curve is the table “${table.name}”, retrieved ${table.retrieved}, ${table.rows} rows${entry.point.thinned ? ', thinned' : ''}, SHA-256 ${table.sha256}.`);
+  }
+  if (model.items.some((i) => i.superseded)) lines.push('Hollow marks are results that the same experiment later replaced.');
+  if (dodges(model).size) lines.push('Marks that would hide one another are set a little apart sideways, by under one part in a hundred of the time axis; the table gives each date.');
+  if (domains(model).clipped) lines.push('A bar far longer than the others runs off the plot and ends in an open chevron; the table gives its ends.');
+  if (model.panel.y.kind === 'linear' && domains(model).y[0] > 0) lines.push('The vertical axis does not start at zero; the break mark at its foot says so.');
+  lines.push('Nothing is fitted, smoothed or read off a picture.');
+  return lines;
+}
+
+/** Which of the panel's marks were first public after the timeline's year or range. */
+export function fadedByTime(model, { year = null, range: span = null } = {}) {
+  const [from, to] = span || [null, year];
+  if (!model.history || to === null) return { ids: [], marker: null, note: '' };
+  const out = model.items.filter((i) => i.year && (i.year > to || (from !== null && i.year < from)));
+  if (!out.length) return { ids: [], marker: null, note: '' };
+  return {
+    ids: out.map((i) => i.id),
+    marker: to + 1,
+    markerText: String(to),
+    note: span ? `First public outside ${from} to ${to}.` : `First public after ${to}.`,
+  };
+}
+

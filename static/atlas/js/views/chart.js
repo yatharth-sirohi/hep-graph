@@ -859,7 +859,8 @@ export function createChart(container, spec) {
         past = past || made.past;
         return el;
       };
-      if (err && !point.arrow) bar = addBar(barPath(pixel(ys, err[0]), pixel(ys, err[1]), cx, inY, true));
+      // A bar with no mark carries its series' tone itself: nothing else on it can.
+      if (err && !point.arrow) bar = addBar(barPath(pixel(ys, err[0]), pixel(ys, err[1]), cx, inY, true), point.shape === 'none' && point.tone ? `ch-errbar-bare ch-tone-${point.tone}` : '');
       if (point.xErr) addBar(barPath(pixel(xs, point.xErr[0]), pixel(xs, point.xErr[1]), cy, inX, false), 'ch-errbar-x');
       if (point.yErrInner && !point.arrow) {
         const d = point.yErrInner.map((v) => pixel(ys, v)).filter((y) => !clip(y, ...inY).out).map((y) => `M${f1(cx - 4)} ${f1(y)}h8`).join('');
@@ -955,6 +956,15 @@ export function createChart(container, spec) {
     for (const item of [...(spec.curves || []), ...(spec.bounds || [])]) {
       for (const points of next.get(item.id).segments || []) {
         for (let i = 1; i < points.length; i += 1) segments.push({ x1: points[i - 1][0], y1: points[i - 1][1], x2: points[i][0], y2: points[i][1] });
+      }
+    }
+    // On a roving chart (the physics plots) a label also stays off the bars and limit arrows.
+    for (const point of spec.roving ? spec.points : []) {
+      const { cx, cy } = next.get(point.id);
+      if (point.arrow) segments.push({ x1: cx, y1: cy, x2: cx, y2: cy + (point.arrow === 'up' ? -22 : 22) });
+      else if (point.yErr) {
+        const bar = { x1: cx, y1: pixel(ys, point.yErr[0]), x2: cx, y2: pixel(ys, point.yErr[1]) };
+        segments.push(bar, bar, bar); // a bar through a name is worse than a name set a little further off
       }
     }
     const placement = placeLabels(items, { x0: plot.x0 + 2, y0: plot.y0 - 2, x1: plot.x1 + margin.right - 4, y1: plot.y1 - 2 }, { segments, obstacles: taken, omit: !!spec.omitCrowdedLabels, leaderMinPriority: compact ? (spec.compactLeaderMinPriority || 0) : 0 });

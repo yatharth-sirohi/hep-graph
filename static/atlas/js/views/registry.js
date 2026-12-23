@@ -71,6 +71,7 @@ import {
 import {
   VIEW_NAME as SCALE_VIEW_NAME, WORKING_TITLE as SCALE_WORKING_TITLE, scaleSearchEntries,
 } from './scale-detectors.js';
+import * as plots from './plot-rows.js';
 
 export const VIEWS = {
   [VIEW_NAME]: {
@@ -126,6 +127,13 @@ export const VIEWS = {
     title: SCALE_WORKING_TITLE,
     load: () => import('./detector-scale.js'),
     searchEntries: scaleSearchEntries,
+  },
+  // ---- the physics plots (A33): /atlas/view/plot[/<plot>[/<panel>]] (views/plot*.js)
+  [plots.VIEW_NAME]: {
+    title: plots.WORKING_TITLE,
+    load: () => import('./plot.js'),
+    parent: plots.plotParent,
+    searchEntries: plots.plotSearchEntries,
   },
 };
 
