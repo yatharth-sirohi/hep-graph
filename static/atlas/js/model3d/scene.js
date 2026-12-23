@@ -58,6 +58,25 @@ function copies(geom, hostGeom) {
 const isSolid = (g) => ((g.kind === 'tube' || g.kind === 'sphere') && !g.closed && !(g.r0 > 0))
   || (g.kind === 'box' && !g.wall);
 
+/** The person is in every view; the bus and the building step aside while walking inside. */
+export function figureShown(id, figuresShown, walking) {
+  return id === 'person' || (figuresShown && !walking);
+}
+
+// Walking along the beam starts turned this far towards +z: straight across, the cut face
+// shows only level stripes, with no curve and no ends.
+const WALK_TURN = (40 * Math.PI) / 180;
+
+/**
+ * The camera's yaw on the walk. `userYaw` is where the reader has turned; `back` runs from
+ * 0 inside to 1 once the eye has come round outside to look back at the detector.
+ */
+export function walkYaw(userYaw, pathKind, back) {
+  if (pathKind === 'up') return userYaw;
+  const turn = pathKind === 'along' ? WALK_TURN * (1 - back) : 0;
+  return userYaw - turn + Math.PI * back;
+}
+
 /**
  * The layers of a bundle that are solid, have no sourced wall and enclose another layer:
  * the stage draws them see-through (SEE_THROUGH_NOTE).
@@ -455,7 +474,7 @@ export function createStage(container, {
     for (const { id } of FIGURES) {
       const figure = buildFigure(id, colours);
       figure.position.fromArray(places[id]);
-      figure.visible = id === 'person' || figuresShown;
+      figure.visible = figureShown(id, figuresShown, Boolean(walk));
       figureGroup.add(figure);
     }
     // The floor (the ground, for an array) as an outline with a few lines across it.
@@ -531,7 +550,7 @@ export function createStage(container, {
       const span = [Math.min(...across), Math.max(...across)];
       const inView = Math.min(span[1], width) - Math.max(span[0], 0);
       // (all of a speck, or at least 32 px of a larger figure)
-      const shown = (id === 'person' || figuresShown) && !walk && top && base
+      const shown = figureShown(id, figuresShown, Boolean(walk)) && !walk && top && base
         && inView > 0 && inView >= Math.min(32, span[1] - span[0]) && base[1] > 0 && top[1] < height;
       element.style.display = shown ? 'block' : 'none';
       if (!shown) continue;
@@ -629,6 +648,10 @@ export function createStage(container, {
     return fit([headroom || modelBox, ...shown]);
   }
 
+  function showFigures() {
+    for (const figure of figureGroup.children) figure.visible = figureShown(figure.name, figuresShown, Boolean(walk));
+  }
+
   // ---------------------------------------------------------------- walking
   const first = models[0];
   const walkBox = shifted(first.bundle.bounds, first.offset ?? [0, 0, 0]);
@@ -667,7 +690,7 @@ export function createStage(container, {
       : (walkPoint(walk.fraction).distance - halfWidth) / (0.6 * halfWidth);
     const t = Math.min(Math.max(out, 0), 1);
     const back = t * t * (3 - 2 * t);
-    const yaw = walk.yaw + (pathKind === 'up' ? 0 : Math.PI * back);
+    const yaw = walkYaw(walk.yaw, pathKind, back);
     const pitch = Math.max(walk.pitch - (pathKind === 'up' ? 1.2 * back : 0), -1.5);
     camera.rotation.set(pitch, yaw, 0, 'YXZ');
     requestRender();
@@ -698,6 +721,7 @@ export function createStage(container, {
       };
       controls.enabled = false;
       camera.fov = 70;
+      showFigures();
       if (!cut) { cut = true; rebuild(); }
     }
     return walkTo(fraction);
@@ -707,6 +731,7 @@ export function createStage(container, {
     if (!walk) return;
     const { saved } = walk;
     walk = null;
+    showFigures();
     controls.enabled = true;
     camera.fov = FOV;
     if (cut !== saved.cut) { cut = saved.cut; rebuild(); }
@@ -881,7 +906,7 @@ export function createStage(container, {
     /** true: show bus and building and frame them; false: hide them and frame without. */
     setFigures(value) {
       figuresShown = Boolean(value);
-      for (const figure of figureGroup.children) figure.visible = figure.name === 'person' || figuresShown;
+      showFigures();
       userMoved = false;
       if (!walk) goTo(homePose());
       requestRender();
@@ -889,7 +914,7 @@ export function createStage(container, {
     home() {
       leaveWalk();
       figuresShown = figuresDefault;
-      for (const figure of figureGroup.children) figure.visible = figure.name === 'person' || figuresShown;
+      showFigures();
       userMoved = false;
       selected = null;
       for (const entry of layers) entry.visible = true;

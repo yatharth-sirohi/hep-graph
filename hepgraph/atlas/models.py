@@ -11,6 +11,7 @@ import it.  With no records every public function returns nothing.
 from __future__ import annotations
 
 import math
+import re
 from typing import Any
 
 from . import schema
@@ -1569,8 +1570,11 @@ def _layer_words(layer: dict, geoms: dict, template: str = '') -> str:
     x, y, z = (_about(part, *_axis_keys(part, i)) + _metres(v) for i, v in enumerate(extents))
     size = f'{x} wide, {y} tall and {z} long'
     if kind == 'planes':
-        count = next((f['quantity']['value'] for f in layer['facts'] if f['label'] == 'Number'), g['count'])
-        return f'{_about(layer, "count")}{int(count):,} planes, {size} in all{twice}'
+        said = next((f['quantity'] for f in layer['facts'] if f['label'] == 'Number'), {'value': g['count']})
+        # The count's own words ("2 stations"), so that stations of two planes are not called planes.
+        noun = re.fullmatch(r'[\d, ]+([a-z][a-z -]*)', said.get('display') or '')
+        noun = noun.group(1) if noun else 'planes'
+        return f'{_about(layer, "count")}{int(said["value"]):,} {noun}, {size} in all{twice}'
     return f'{size}{twice}'
 
 

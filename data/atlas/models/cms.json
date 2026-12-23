@@ -176,19 +176,19 @@
     {
       "axis": "z",
       "dims": {
-        "length": {
+        "half_length": {
           "approx": false,
           "confidence": "verified",
           "dimension": "length",
-          "display": "5.8 m",
-          "locator": "chapter 3, introduction, page 26",
-          "note": "Length of the whole inner tracker. A later CMS paper (arXiv:1706.04965) gives 5.6 m.",
-          "quote": "It surrounds the interaction point and has a length of 5.8 m and a diameter of 2.5 m.",
+          "display": "±118 cm",
+          "locator": "chapter 3, section 3.1.2, page 30",
+          "note": "Extent of the outer barrel; the inner barrel and inner disks lie inside it.",
+          "quote": "The TOB extends in z between ±118 cm.",
           "sources": [
             "src:cms-jinst-2008-detector-paper"
           ],
-          "unit": "m",
-          "value": 5.8,
+          "unit": "cm",
+          "value": 118,
           "verified_at": "2026-12-22"
         },
         "r_in": {
@@ -223,10 +223,83 @@
         }
       },
       "id": "strip-tracker",
-      "name": "Silicon strip tracker",
+      "name": "Silicon strip tracker, barrel",
       "role": "tracker",
       "shape": "tube",
       "what": "Thin silicon strips record where each charged particle passed, so its curved path can be redrawn."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "22.5 cm",
+          "locator": "chapter 3, section 3.1.2, page 30",
+          "note": "",
+          "quote": "cover the region 124 cm < |z| < 282 cm and 22.5 cm < |r| < 113.5 cm.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "cm",
+          "value": 22.5,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "113.5 cm",
+          "locator": "chapter 3, section 3.1.2, page 30",
+          "note": "",
+          "quote": "cover the region 124 cm < |z| < 282 cm and 22.5 cm < |r| < 113.5 cm.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "cm",
+          "value": 113.5,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "124 cm",
+          "locator": "chapter 3, section 3.1.2, page 30",
+          "note": "",
+          "quote": "cover the region 124 cm < |z| < 282 cm and 22.5 cm < |r| < 113.5 cm.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "cm",
+          "value": 124,
+          "verified_at": "2026-12-22"
+        },
+        "z_to": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "282 cm",
+          "locator": "chapter 3, section 3.1.2, page 30",
+          "note": "The paper's length for the support tube is 5.30 m, so the drawn endcaps reach 17 cm past each end of it.",
+          "quote": "cover the region 124 cm < |z| < 282 cm and 22.5 cm < |r| < 113.5 cm.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "cm",
+          "value": 282,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "strip-tracker-endcaps",
+      "name": "Silicon strip tracker, endcaps",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "tracker",
+      "shape": "disk",
+      "what": "Nine disks of silicon strips at each end record charged particles leaving at small angles."
     },
     {
       "axis": "z",
@@ -336,7 +409,7 @@
       "name": "Electromagnetic calorimeter, barrel",
       "role": "em_calorimeter",
       "shape": "tube",
-      "what": "Dense lead tungstate crystals stop electrons and photons and turn their energy into light."
+      "what": "Dense lead tungstate crystals, 23 cm long, stop electrons and photons and turn their energy into light. The thickness drawn also holds their supports, cooling and electronics."
     },
     {
       "axis": "z",
@@ -437,7 +510,7 @@
       "name": "Hadron calorimeter, barrel",
       "role": "hadron_calorimeter",
       "shape": "tube",
-      "what": "Layers of brass and plastic scintillator stop particles made of quarks, such as protons and pions."
+      "what": "Layers of brass and plastic scintillator stop particles made of quarks, such as protons and pions. Its sloping ends are drawn square."
     },
     {
       "axis": "z",
@@ -474,7 +547,7 @@
           "verified_at": "2026-12-22"
         }
       },
-      "ghost_reason": "No published outer radius. Drawn out to the barrel part it meets.",
+      "ghost_reason": "No published outer radius. Drawn out to the barrel. The two overlap here because the real joint slopes, and the slope is not drawn.",
       "id": "hcal-endcaps",
       "name": "Hadron calorimeter, endcaps",
       "repeat": {
@@ -768,7 +841,7 @@
           "dimension": "length",
           "display": "13 m",
           "locator": "table 2.1, page 9",
-          "note": "",
+          "note": "The paper's ring width and ring positions (section 5.3) give a little more, so the outermost calorimeter rings reach slightly past this block.",
           "quote": "Length of barrel 13 m",
           "sources": [
             "src:cms-jinst-2008-detector-paper"
@@ -995,6 +1068,10 @@
     {
       "name": "Beam pipe",
       "reason": "The detector paper prints no beam-pipe length or radius."
+    },
+    {
+      "name": "Vacuum tank of the solenoid",
+      "reason": "The coil sits in a vacuum tank that fills the gaps on both sides of it. Figure 7.47 labels its box from 2.950 to 3.800 m in radius and out to 6.500 m from the middle. Drawn solid, it would hide the coil."
     },
     {
       "name": "Preshower",
