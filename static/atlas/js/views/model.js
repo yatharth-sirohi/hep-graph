@@ -142,11 +142,13 @@ export async function mount(ctx) {
   const version = bundle.configuration;
   const root = h('div', { class: 'm3-root' }, [
     h('p', { class: 'm3-lead' }, WORDS.lead),
-    version?.text ? h('p', { class: 'm3-note m3-version' }, `Which version: ${version.text}`) : null,
     bundle.size_note ? h('p', { class: 'm3-note m3-size-note' }, bundle.size_note) : null,
     h('div', { class: 'm3-grid' }, [
       h('div', { class: 'm3-main' }, [
-        stageWords, stageBox, controls, slider, figuresNote, enlargedNote, keyboard, described,
+        stageWords, stageBox, controls, slider,
+        // under the drawing, so that a phone's first screen still shows the model
+        version?.text ? h('p', { class: 'm3-note m3-version' }, `Which version: ${version.text}`) : null,
+        figuresNote, enlargedNote, keyboard, described,
       ]),
       side,
     ]),
