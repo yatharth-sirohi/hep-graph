@@ -1,0 +1,306 @@
+{
+  "configuration": {
+    "locator": "arXiv:1612.05093, section 1.1.1 (PDF page 8)",
+    "quote": "5160 DOMs are deployed between 1450 m and 2450 m below the surface of the ice on 86 vertical strings.",
+    "sources": [
+      "src:icecube-detector-paper-jinst-2017"
+    ],
+    "text": "The completed array of 86 strings with IceTop, as described in the 2017 instrumentation paper, before the Upgrade strings."
+  },
+  "detector_id": "detector:icecube",
+  "field": [],
+  "frame": {
+    "origin": "The ice surface above the centre of the array"
+  },
+  "layers": [
+    {
+      "dims": {
+        "depth_bottom": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2,450 m",
+          "locator": "arXiv:1612.05093, section 1.1.2 (PDF page 9)",
+          "note": "",
+          "quote": "The eight specialized DeepCore strings have a DOM-to-DOM spacing of 7 m for the bottom 50 DOMs, deployed at depths of 2100 m to 2450 m.",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "m",
+          "value": 2450,
+          "verified_at": "2026-12-22"
+        },
+        "depth_top": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2,100 m",
+          "locator": "arXiv:1612.05093, section 1.1.2 (PDF page 9)",
+          "note": "",
+          "quote": "The eight specialized DeepCore strings have a DOM-to-DOM spacing of 7 m for the bottom 50 DOMs, deployed at depths of 2100 m to 2450 m.",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "m",
+          "value": 2100,
+          "verified_at": "2026-12-22"
+        },
+        "spacing": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "72 m",
+          "locator": "arXiv:1612.05093, section 1.1.2 (PDF page 9)",
+          "note": "An average: spacings run from 41 m to 105 m.",
+          "quote": "The inter-string spacing in DeepCore varies from 41 m to 105 m, with an average spacing of 72 m.",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "m",
+          "value": 72,
+          "verified_at": "2026-12-22"
+        },
+        "strings": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "8 strings",
+          "locator": "arXiv:1612.05093, section 1.1.2 (PDF page 9)",
+          "note": "",
+          "quote": "This sub-array, DeepCore [22], consists of eight specialized and closely-spaced strings of sensors in the center of the array",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "",
+          "value": 8,
+          "verified_at": "2026-12-22"
+        },
+        "units_per_string": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "50 sensors",
+          "locator": "arXiv:1612.05093, section 1.1.2 (PDF page 9)",
+          "note": "",
+          "quote": "The eight specialized DeepCore strings have a DOM-to-DOM spacing of 7 m for the bottom 50 DOMs, deployed at depths of 2100 m to 2450 m.",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "",
+          "value": 50,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "deepcore",
+      "name": "DeepCore, dense lower strings",
+      "role": "target_volume",
+      "shape": "string_array",
+      "what": "Eight closely spaced strings in very clear ice, to see neutrinos of lower energy. Drawn as a regular grid, not at the real string positions."
+    },
+    {
+      "dims": {
+        "depth_bottom": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2,000 m",
+          "locator": "arXiv:1612.05093, section 1.1.2 (PDF page 10)",
+          "note": "The paper says \"shallower than 2000 m\".",
+          "quote": "depths shallower than 2000 m with a spacing of 10 m to form a veto cap",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "m",
+          "value": 2000,
+          "verified_at": "2026-12-22"
+        },
+        "depth_top": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1,750 m",
+          "locator": "arXiv:1612.05093, section 1.1.2 (PDF page 9)",
+          "note": "The paper says the denser sensors lie deeper than 1750 m; that bound is used as the top of the cap.",
+          "quote": "A subset of in-ice DOMs is deployed deeper than 1750 m with a denser instrumented volume",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "m",
+          "value": 1750,
+          "verified_at": "2026-12-22"
+        },
+        "spacing": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "72 m",
+          "locator": "arXiv:1612.05093, section 1.1.2 (PDF page 9)",
+          "note": "An average: spacings run from 41 m to 105 m.",
+          "quote": "The inter-string spacing in DeepCore varies from 41 m to 105 m, with an average spacing of 72 m.",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "m",
+          "value": 72,
+          "verified_at": "2026-12-22"
+        },
+        "strings": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "8 strings",
+          "locator": "arXiv:1612.05093, section 1.1.2 (PDF page 9)",
+          "note": "",
+          "quote": "This sub-array, DeepCore [22], consists of eight specialized and closely-spaced strings of sensors in the center of the array",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "",
+          "value": 8,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "deepcore-veto-cap",
+      "name": "DeepCore veto cap",
+      "role": "veto",
+      "shape": "string_array",
+      "what": "The upper ten sensors of each DeepCore string, 10 m apart, which help reject muons from above. The band shows the depth limits the paper states, not sensor positions."
+    },
+    {
+      "dims": {
+        "depth_bottom": {
+          "from_spec": "depth_max"
+        },
+        "depth_top": {
+          "from_spec": "depth_min"
+        },
+        "spacing": {
+          "from_spec": "string_spacing"
+        },
+        "strings": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "78 strings",
+          "locator": "arXiv:1612.05093, section 1.1.1 (PDF page 8)",
+          "note": "",
+          "quote": "The primary in-ice array consists of 78 strings with a vertical separation of the DOMs of 17 m.",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "",
+          "value": 78,
+          "verified_at": "2026-12-22"
+        },
+        "units_per_string": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "60 sensors",
+          "locator": "arXiv:1612.05093, section 1.1.1 (PDF page 8)",
+          "note": "",
+          "quote": "string consists of 60 DOMs deployed along a single cable",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "",
+          "value": 60,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "in-ice-array",
+      "name": "In-ice array, 78 primary strings",
+      "role": "photodetectors",
+      "shape": "string_array",
+      "what": "Light sensors frozen deep in the ice catch faint blue light from particles made in neutrino collisions. Drawn as a regular grid, not at the real string positions."
+    },
+    {
+      "dims": {
+        "spacing": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "125 m",
+          "locator": "arXiv:1207.6326, section 2.2 (PDF page 6)",
+          "note": "A mean grid spacing.",
+          "quote": "It consists of 162 ice Cherenkov tanks, placed at 81 stations and distributed over an area of 1 km2 on a grid with mean spacing of 125 m.",
+          "sources": [
+            "src:geo-polar-icetop-detector-paper-2013"
+          ],
+          "unit": "m",
+          "value": 125,
+          "verified_at": "2026-12-22"
+        },
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.82 m",
+          "locator": "arXiv:1207.6326, section 2.3 (PDF page 8)",
+          "note": "",
+          "quote": "1.1 m high, with a 1.82 m inner diameter and are filled with ice to a height of 0.90 m.",
+          "sources": [
+            "src:geo-polar-icetop-detector-paper-2013"
+          ],
+          "unit": "m",
+          "value": 1.82,
+          "verified_at": "2026-12-22"
+        },
+        "unit_height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.1 m",
+          "locator": "arXiv:1207.6326, section 2.3 (PDF page 8)",
+          "note": "",
+          "quote": "1.1 m high, with a 1.82 m inner diameter and are filled with ice to a height of 0.90 m.",
+          "sources": [
+            "src:geo-polar-icetop-detector-paper-2013"
+          ],
+          "unit": "m",
+          "value": 1.1,
+          "verified_at": "2026-12-22"
+        },
+        "units": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "81 stations",
+          "locator": "arXiv:1207.6326, section 2.2 (PDF page 6)",
+          "note": "",
+          "quote": "It consists of 162 ice Cherenkov tanks, placed at 81 stations and distributed over an area of 1 km2 on a grid with mean spacing of 125 m.",
+          "sources": [
+            "src:geo-polar-icetop-detector-paper-2013"
+          ],
+          "unit": "",
+          "value": 81,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "icetop",
+      "name": "IceTop surface stations",
+      "role": "photodetectors",
+      "shape": "surface_array",
+      "what": "Tanks of clear ice on the surface record air showers from cosmic rays. Each station has two tanks 10 m apart; one is drawn."
+    }
+  ],
+  "level": "layered",
+  "not_drawn": [
+    {
+      "name": "IceCube Laboratory",
+      "reason": "The paper gives no size for the building at the surface."
+    },
+    {
+      "name": "Cables and drill holes",
+      "reason": "Too thin to draw at this scale."
+    },
+    {
+      "name": "IceCube Upgrade strings",
+      "reason": "Added after the paper this model follows; not part of this configuration."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "icecube",
+  "template": "string-array",
+  "type": "detector_model"
+}
