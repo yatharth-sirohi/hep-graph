@@ -1,0 +1,41 @@
+{
+  "date": "2012-11-30",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1211.7193, submission history",
+  "date_quote": "Submitted on 30 Nov 2012 (v1)",
+  "experiment_id": "experiment:troitsk-nu-mass",
+  "experiment_name": null,
+  "label": "Troitsk nu-mass experiment (2012)",
+  "paper": {
+    "arxiv": "1211.7193",
+    "doi": "10.1134/S0021364013020033",
+    "journal": null,
+    "title": "An upper limit on additional neutrino mass eigenstate in 2 to 100 eV region from \"Troitsk nu-mass\" data"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "electron",
+      "kind": "bound",
+      "locator": "arXiv:1211.7193, conclusion",
+      "panel": "electron",
+      "quote": "an upper limit at 95% C.L. quickly goes down to Ue4 = 0.01 and then stays close to this level",
+      "series": "tritium",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "why_not": "The limit is on |Ue4|² against a mass in eV, not on sin²2θ against Δm²; it is not converted."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Troitsk 2012",
+  "slug": "troitsk-2012-sterile",
+  "sources": [
+    "src:plots-troitsk-2012"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

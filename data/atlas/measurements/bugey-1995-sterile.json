@@ -1,0 +1,41 @@
+{
+  "date": "1995-01",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0550-3213(94)00513-E, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1995,1]]",
+  "experiment_id": "experiment:bugey",
+  "experiment_name": null,
+  "label": "Bugey-3 reactor experiment (1995)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0550-3213(94)00513-E",
+    "journal": "Nuclear Physics B 434 503-532 (1995)",
+    "title": "Search for neutrino oscillations at 15, 40 and 95 meters from a nuclear power reactor at Bugey"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "electron",
+      "kind": "curve",
+      "locator": "arXiv:nucl-ex/0005002, section 3.2 (a review of the 1995 paper)",
+      "panel": "electron",
+      "quote": "The 95 m experiment provided the most stringent results for the mass parameter",
+      "series": "reactor",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "why_not": "The 1995 paper could not be read here, and the review read instead states no sterile mixing numbers."
+    }
+  ],
+  "result_id": "result:bugey-oscillation-search-1995",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Bugey 1995",
+  "slug": "bugey-1995-sterile",
+  "sources": [
+    "src:bugey-review-2000-reactor-oscillations"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

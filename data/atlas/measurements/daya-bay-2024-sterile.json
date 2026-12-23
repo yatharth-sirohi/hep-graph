@@ -1,0 +1,57 @@
+{
+  "date": "2024-04-02",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2404.01687, submission history",
+  "date_quote": "Submitted on 2 Apr 2024 (v1)",
+  "experiment_id": "experiment:daya-bay",
+  "experiment_name": null,
+  "label": "Daya Bay, full data set (2024)",
+  "paper": {
+    "arxiv": "2404.01687",
+    "doi": null,
+    "journal": null,
+    "title": "Search for a sub-eV sterile neutrino using Daya Bay's full dataset"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "as_written_x": "0.01",
+      "as_written_y": [
+        "0.01",
+        "0.1"
+      ],
+      "confidence": "approximate",
+      "definition": "sin²2θ₁₄ of about 0.01 and above excluded over this mass range",
+      "excluded": "right",
+      "key": "electron",
+      "kind": "bound",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2404.01687, abstract",
+      "note": "The paper prints \"about\" signs for the mixing and both ends of the mass range.",
+      "panel": "electron",
+      "quote": "Light sterile neutrino mixing with $\\sin^2 2θ_{14} \\gtrsim 0.01$ can be excluded at 95\\% confidence level in the region of $0.01$ eV$^2 \\lesssim |Δm^{2}_{41}| \\lesssim 0.1 $ eV$^2$",
+      "series": "reactor",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": 0.01,
+      "y": [
+        0.01,
+        0.1
+      ]
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Daya Bay 2024",
+  "slug": "daya-bay-2024-sterile",
+  "sources": [
+    "src:plots-daya-bay-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
