@@ -3,7 +3,7 @@
 // A first visit (a bare /atlas: no hash, no query, nothing remembered) opens on a
 // card over the stage that says what the Atlas is and offers four ways in that all
 // work today: a question (each a real deep link), the Results view, the search box,
-// and the globe itself. A footer "Start here" button reopens it. Return visitors
+// and the globe itself. The header's "Start" button reopens it. Return visitors
 // and anyone arriving through a shared link — which always carries a hash or a query
 // — never see it unasked.
 //
@@ -58,7 +58,7 @@ export function isFirstVisit(loc = window.location) {
 export function createStartHere({
   card, reopenButton, helpButton = null, searchInput, getGlobe, firstVisit, tours = false, tourCount = null, defaultYear = null,
 }) {
-  // The footer's "Start here" and the header's "Help" both open the card.
+  // The header's "Start" and the Menu's "Questions, tours and help" both open the card.
   const openers = [reopenButton, helpButton].filter(Boolean);
   if (!card) return { openFirstVisit() {}, open() {}, close() {} };
   const toursRow = document.getElementById('start-tours');
@@ -92,7 +92,10 @@ export function createStartHere({
 
   function open({ trigger = null, frame = false } = {}) {
     refreshLinks();
-    opener = trigger;
+    // A row of the Menu (or of the phone's sheet) is hidden again by now: focus goes back to Menu.
+    opener = (trigger?.closest('.menu-popover') && document.getElementById('menu-btn'))
+      || (trigger?.closest('.phone-section') && document.getElementById('phone-filters-btn'))
+      || trigger;
     before = document.activeElement && document.activeElement !== document.body && !card.contains(document.activeElement)
       ? document.activeElement : null;
     card.hidden = false;
@@ -151,7 +154,8 @@ export function createStartHere({
 
   for (const button of openers) {
     button.addEventListener('click', () => {
-      if (isOpen()) close({ remember: false });
+      // "Start" opens and closes; the help row only ever opens.
+      if (isOpen() && button !== helpButton) close({ remember: false });
       else open({ trigger: button });
     });
   }

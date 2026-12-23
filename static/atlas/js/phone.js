@@ -1,13 +1,14 @@
 // phone.js — the behaviour half of the phone layout (viewports <= 900 px, phones and portrait tablets).
 // The look lives in phone.css; this file only does what CSS cannot:
 //
-//   * a header button that opens the filters/legend sheet (and, on a local
-//     map, "Back to globe" and "Map layers" buttons that stay on screen),
+//   * a header "Menu" button that opens the sheet of views, filters, key and
+//     the rest, with "Start" beside it (and, on a local map, "Back to globe"
+//     and "Map layers" buttons that stay on screen),
 //   * a grab bar on every bottom sheet — expand to full height, close —
 //     with dialog semantics, focus moving in on open and back on close,
 //   * resizing the globe/map stage to the strip the sheet leaves free, so
 //     the thing you just selected is not hidden behind its own panel,
-//   * moving two long footer/timeline texts into the filters sheet,
+//   * moving the laptop header's controls and texts into the Menu sheet,
 //   * hiding map-marker captions that would sit on top of each other.
 //
 // It never touches app state: it clicks the buttons the other modules
@@ -31,7 +32,6 @@ const els = {
   mode: document.getElementById('mode-panel'),
   detail: document.getElementById('detail-panel'),
   timelineBar: document.getElementById('timeline-bar'),
-  footer: document.querySelector('.atlas-footer'),
   versionLabel: document.getElementById('data-version-label'),
   search: document.getElementById('atlas-search'),
   filterControls: document.getElementById('filters-controls'),
@@ -56,9 +56,9 @@ const SHEETS = {
     get: () => els.filters,
     toggled: true,
     opener: () => document.getElementById('phone-filters-btn'),
-    closeLabel: 'Close views and filters',
-    heading: 'Views & filters',
-    dialogLabel: () => 'Views, filters and key',
+    closeLabel: 'Close menu',
+    heading: 'Menu',
+    dialogLabel: () => 'Menu, views, filters and key',
   },
   layers: {
     get: () => $('.map-layers'),
@@ -235,7 +235,7 @@ function buildHeaderButtons() {
   const wrap = document.createElement('div');
   wrap.className = 'phone-actions';
   const filters = headerButton('phone-filters-btn',
-    `${ICON_SLIDERS}<span class="phone-action-text">Views &amp; filters</span><span class="phone-badge" hidden></span>`,
+    `${ICON_SLIDERS}<span class="phone-action-text">Menu</span><span class="phone-badge" hidden></span>`,
     { 'aria-haspopup': 'dialog', 'aria-controls': 'filters-panel', 'aria-expanded': 'false' });
   const back = headerButton('phone-map-back-btn',
     '<span aria-hidden="true">←</span><span class="phone-action-text">Back to globe</span>');
@@ -285,6 +285,18 @@ function buildHeaderButtons() {
   });
   undo.push(() => wrap.remove());
   headerButtons = { wrap, filters, back, layers, save };
+  // "Start" is the header's own button, moved beside Menu.
+  const start = document.getElementById('start-here-link');
+  if (start) {
+    start.classList.add('phone-action');
+    moveInto(start, wrap, filters);
+    const onStart = () => closeToggled(SHEETS.filters, false);
+    start.addEventListener('click', onStart);
+    undo.push(() => {
+      start.classList.remove('phone-action');
+      start.removeEventListener('click', onStart);
+    });
+  }
 }
 
 function updateFilterBadge() {
@@ -295,7 +307,7 @@ function updateFilterBadge() {
   badge.hidden = count === 0;
   badge.textContent = String(count);
   headerButtons.filters.setAttribute('aria-label',
-    count ? `Views & filters, ${count} filter${count === 1 ? '' : 's'} active` : 'Views & filters');
+    count ? `Menu, ${count} filter${count === 1 ? '' : 's'} active` : 'Menu');
 }
 
 let lastMapRoute = null;
@@ -306,7 +318,6 @@ function syncRoute() {
   // the globe's filters and map tools step aside.
   const isView = els.main.classList.contains('is-view-route');
   document.body.classList.toggle('phone-map', isMap);
-  headerButtons.filters.hidden = isMap || isView;
   headerButtons.save.hidden = !isView;
   headerButtons.back.hidden = !isMap;
   headerButtons.layers.hidden = !isMap;
@@ -416,15 +427,13 @@ function watchSheets() {
 }
 
 // ------------------------------------------------------- moved long texts
-// The timeline's colour legend and the footer's data-version sentence are
-// the two things that made the bottom of the screen 330 px tall. Both move
-// into the filters sheet, where they are read once, and move back when the
-// layout leaves phone width.
-function moveInto(node, host) {
+// The laptop header's Browse popover, Key and Menu rows live in the Menu sheet
+// here, and move back when the layout leaves phone width.
+function moveInto(node, host, before = null) {
   if (!node || !host || node.parentNode === host) return;
   const parent = node.parentNode;
   const next = node.nextSibling;
-  host.appendChild(node);
+  host.insertBefore(node, before);
   undo.push(() => parent.insertBefore(node, next && next.parentNode === parent ? next : null));
 }
 
@@ -452,15 +461,13 @@ function ensureSheetSection(id, title, { open = true, first = false, before = nu
 }
 
 function moveLongTexts() {
-  // The laptop header's view switcher and Key popover content live in the sheet
-  // here, as its first section and a collapsed "Key" (markers, dots and the
-  // status colours, which the timeline's legend is part of) before the filters.
+  // The view switcher is the sheet's first section, then Projector mode, then a
+  // collapsed "Key" (markers, dots and the status colours, which the timeline's
+  // legend is part of) before the filters.
   const views = document.getElementById('mode-buttons');
-  if (views && views.parentNode === els.header) {
+  if (views && !views.closest('.phone-section')) {
     moveInto(views, ensureSheetSection('phone-views-section', 'View', { first: true }));
   }
-  // Projector mode (js/classroom.js) is a header button at laptop width; here it is
-  // a row of its own under the view switcher.
   const theme = document.getElementById('theme-btn');
   if (theme && !theme.closest('.phone-section')) {
     const filtersFirst = $(':scope > .filters-disclosure', els.filters);
@@ -471,7 +478,15 @@ function moveLongTexts() {
     const filtersSection = $(':scope > .filters-disclosure', els.filters);
     moveInto(key, ensureSheetSection('phone-key-section', 'Key', { open: false, before: filtersSection }));
   }
-  if (els.versionLabel && els.versionLabel.textContent.trim() && els.versionLabel.parentNode === els.footer) {
+  // The rest of the laptop's Menu, after the filters; the data version closes the sheet.
+  const more = ['#share-link', '#share-status', '#help-btn', '#menu-popover a.menu-row']
+    .flatMap((selector) => [...document.querySelectorAll(selector)])
+    .filter((node) => !node.closest('.phone-section'));
+  if (more.length) {
+    const host = ensureSheetSection('phone-more-section', 'More');
+    for (const node of more) moveInto(node, host);
+  }
+  if (els.versionLabel && els.versionLabel.textContent.trim() && !els.versionLabel.closest('.phone-section')) {
     moveInto(els.versionLabel, ensureSheetSection('phone-data-section', 'About this data'));
   }
 }
@@ -571,6 +586,14 @@ function activate() {
   decorate(SHEETS.mode);
   decorate(SHEETS.detail);
 
+  // The help row opens the Start card, and the sheet steps out of its way.
+  const help = document.getElementById('help-btn');
+  if (help) {
+    const onHelp = () => closeToggled(SHEETS.filters, false);
+    help.addEventListener('click', onHelp);
+    undo.push(() => help.removeEventListener('click', onHelp));
+  }
+
   // Choosing a view from the sheet is the end of the sheet's job.
   const modeButtons = document.getElementById('mode-buttons');
   if (modeButtons) {
@@ -599,7 +622,7 @@ function activate() {
   });
   lateObserver.observe(els.main, { childList: true, attributes: true, attributeFilter: ['class'] });
   if (els.timelineBar) lateObserver.observe(els.timelineBar, { childList: true });
-  if (els.footer) lateObserver.observe(els.footer, { childList: true, subtree: true, characterData: true });
+  if (els.versionLabel) lateObserver.observe(els.versionLabel, { childList: true, subtree: true, characterData: true });
   if (els.filterControls) lateObserver.observe(els.filterControls, { childList: true, subtree: true });
   undo.push(() => lateObserver.disconnect());
 

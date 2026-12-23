@@ -12,6 +12,7 @@ import * as search from './search.js';
 import * as fallback from './fallback.js';
 import * as filtersModule from './filters.js';
 import { createChrome } from './chrome.js';
+import { createHeaderMenus } from './header-menus.js';
 import * as classroom from './classroom.js';
 import * as startModule from './start.js';
 import { createViewHost } from './views/host.js';
@@ -197,6 +198,17 @@ function showMapLoadError(retry, leave) {
 }
 
 async function main() {
+  // The header's Browse and Menu popovers. First, so that an open one takes Escape before the
+  // map, the tour or a record behind it; `chrome` is made below, before anything can be pressed.
+  let chrome = null;
+  createHeaderMenus({
+    pairs: [['browse-btn', 'browse-popover'], ['menu-btn', 'menu-popover']],
+    onOpen: (button) => {
+      chrome?.closeKey();
+      // Closing the save-image dialog puts focus back where it was opened from: not here.
+      if (exportLazy.closeDialog()) button.focus({ preventScroll: true });
+    },
+  });
   // The map's Escape (the depth diagram, then the drawer) answers first, ahead of every other
   // capture listener registered below.
   document.addEventListener('keydown', (event) => localmap?.onEscape(event), true);
@@ -214,7 +226,7 @@ async function main() {
   // The header's Key and Filters buttons answer from the first paint, not only once
   // the data has arrived (the Key's marker legend needs none of it).
   renderLegend();
-  const chrome = createChrome();
+  chrome = createChrome();
   // Projector theme button, embed link and timeline (answers from the first paint too).
   classroom.init();
 
@@ -464,7 +476,10 @@ async function main() {
   els.modeButtons.addEventListener('click', (event) => {
     const btn = event.target.closest('.mode-toggle');
     if (!btn) return;
-    state.navigate({ mode: btn.dataset.mode || null });
+    const mode = btn.dataset.mode || null;
+    // A map and a view cover the lists and the globe, so choosing one from there leaves them.
+    const covering = ['map', 'view'].includes(state.get().entity?.type);
+    state.navigate(covering ? { mode, entity: null } : { mode });
   });
   els.arcsToggle.addEventListener('change', () => {
     state.navigate({ arcs: els.arcsToggle.checked }, { replace: true });

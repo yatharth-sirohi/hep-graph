@@ -21,13 +21,11 @@ function captionButton(button, full, short) {
   button.replaceChildren(span('tl-long', full), brief);
 }
 
-// The play glyph is decoration; the word carries the name. Same rendered text
-// as before ("▶ Play" / "⏸ Pause") — phone.css can drop the word and keep the
-// glyph without touching the accessible name.
+// The play glyph is what shows; the word is visually hidden and carries the name.
 function setPlayCaption(button, playing) {
   const glyph = span('tl-glyph', playing ? '⏸' : '▶');
   glyph.setAttribute('aria-hidden', 'true');
-  button.replaceChildren(glyph, span('tl-play-text', playing ? ' Pause' : ' Play'));
+  button.replaceChildren(glyph, span('tl-play-text visually-hidden', playing ? ' Pause' : ' Play'));
 }
 
 export function createTimeline(container, { minYear, maxYear, defaultYear, onChange }) {
@@ -42,6 +40,7 @@ export function createTimeline(container, { minYear, maxYear, defaultYear, onCha
 
   const modeRow = document.createElement('div');
   modeRow.className = 'timeline-modes';
+  modeRow.id = 'timeline-options-row';
   const yearBtn = document.createElement('button');
   yearBtn.type = 'button';
   yearBtn.className = 'mode-btn is-active';
@@ -70,7 +69,33 @@ export function createTimeline(container, { minYear, maxYear, defaultYear, onCha
   speedBtn.className = 'mode-btn speed-btn';
   speedBtn.id = 'timeline-speed';
   speedBtn.title = 'Playback speed: press to go faster';
-  modeRow.append(yearBtn, rangeBtn, playBtn, speedBtn);
+  modeRow.append(yearBtn, rangeBtn, speedBtn);
+  modeRow.hidden = true;
+
+  // One year or a range, and the playback speed, wait behind one button.
+  const optionsBtn = document.createElement('button');
+  optionsBtn.type = 'button';
+  optionsBtn.className = 'mode-btn timeline-options-btn';
+  optionsBtn.id = 'timeline-options';
+  optionsBtn.textContent = '\u22ef';
+  optionsBtn.title = 'Timeline options';
+  optionsBtn.setAttribute('aria-label', 'Timeline options: one year or a range, and playback speed');
+  optionsBtn.setAttribute('aria-controls', modeRow.id);
+  function setOptionsOpen(open) {
+    modeRow.hidden = !open;
+    optionsBtn.setAttribute('aria-expanded', String(open));
+  }
+  setOptionsOpen(false);
+  optionsBtn.addEventListener('click', () => setOptionsOpen(modeRow.hidden));
+  // Escape in the open row (or on its button) closes the row and nothing behind it.
+  function onOptionsEscape(event) {
+    if (event.key !== 'Escape' || modeRow.hidden) return;
+    event.stopPropagation();
+    setOptionsOpen(false);
+    optionsBtn.focus({ preventScroll: true });
+  }
+  modeRow.addEventListener('keydown', onOptionsEscape);
+  optionsBtn.addEventListener('keydown', onOptionsEscape);
 
   const sliderRow = document.createElement('div');
   sliderRow.className = 'timeline-sliders';
@@ -117,12 +142,16 @@ export function createTimeline(container, { minYear, maxYear, defaultYear, onCha
 
   // What the bar is, in words: a newcomer meets a slider and a year with nothing saying
   // that the year is the one the globe (and every status on it) shows.
-  const caption = span('timeline-caption', 'Year on the globe');
-  caption.setAttribute('aria-hidden', 'true');
-  container.append(caption, modeRow, sliderRow, readout, legend);
+  // Not shown: it names the sliders' group.
+  const caption = span('timeline-caption visually-hidden', 'Year on the globe');
+  caption.id = 'timeline-caption';
+  sliderRow.setAttribute('role', 'group');
+  sliderRow.setAttribute('aria-labelledby', caption.id);
+  container.append(caption, playBtn, sliderRow, readout, optionsBtn, modeRow, legend);
 
   let mode = 'year';
   let playing = false;
+  let synced = false; // whether the address has been applied once
   let timer = null;
 
   function legendHTML() {
@@ -262,6 +291,9 @@ export function createTimeline(container, { minYear, maxYear, defaultYear, onCha
      * re-emitting onChange — emitting here would re-call state.navigate and
      * loop forever between state.js and this module. */
     syncFromState({ year, range }) {
+      // An address that names a range arrives with the row open, to show what is set.
+      if (!synced && range) setOptionsOpen(true);
+      synced = true;
       // Which timeline mode to show follows from what the URL carries. The
       // caller's `mode` is the view mode ("collab"), not this one, so reading
       // it here silently dropped every shared range.

@@ -1,0 +1,143 @@
+/* calm.css — the calm shell: the header's four actions, its Browse and Menu popovers, the
+   one-line footer and the quiet timeline. Loaded after the sheets it overrides and before
+   classroom.css (Projector and embed modes). */
+
+/* ------------------------------------------------------------------ header */
+.header-pop {
+  position: relative;
+  display: flex;
+}
+.menu-popover {
+  position: absolute;
+  top: calc(100% + var(--space-3));
+  right: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 264px;
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  padding: var(--space-2);
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elev-3);
+}
+.menu-popover[hidden] {
+  display: none;
+}
+.menu-row {
+  appearance: none;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--white);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.menu-row:hover {
+  background: var(--panel-2);
+}
+.menu-row:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+.menu-row.theme-btn {
+  justify-content: space-between;
+}
+.menu-row.theme-btn[aria-pressed='true'] {
+  background: var(--teal);
+  color: var(--on-accent);
+}
+.menu-popover a.menu-row,
+.phone-section a.menu-row {
+  color: var(--teal);
+  text-decoration: underline;
+}
+.menu-popover .mode-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.menu-popover .mode-toggle {
+  min-height: 40px;
+  border-radius: var(--radius-sm);
+  text-align: left;
+}
+.menu-popover .mode-toggle[hidden] {
+  display: none;
+}
+.menu-popover .export-label {
+  display: inline;
+}
+.menu-popover .data-version-label {
+  flex: none;
+  padding: var(--space-2) var(--space-3) var(--space-1);
+  border-top: 1px solid var(--line);
+  font-size: var(--text-xs);
+}
+.menu-popover .data-version-id,
+.phone-section .data-version-id {
+  white-space: normal;
+}
+/* Copy share link without the clipboard: the selected field stays inside the Menu (or the
+   phone's sheet), which stays open. */
+.menu-popover .share-status:empty {
+  display: none;
+}
+.menu-popover .share-status,
+.menu-popover .share-status.is-fallback,
+.phone-section .share-status.is-fallback {
+  position: static;
+  flex: none;
+  width: auto;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-xs);
+}
+.tool-btn.has-mode {
+  border-color: var(--teal);
+  box-shadow: inset 0 -2px 0 var(--teal);
+}
+/* The save-image dialog hangs from the right end of the header; its button is in the Menu. */
+.atlas-header .header-export,
+body.is-map-route .header-export {
+  align-self: stretch;
+  margin-left: calc(-1 * var(--space-4));
+}
+
+/* ------------------------------------------------------------------ footer */
+.atlas-footer {
+  justify-content: flex-end;
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+.atlas-footer .footer-coverage {
+  display: inline;
+}
+
+/* ---------------------------------------------------------------- timeline */
+.timeline-modes[hidden] {
+  display: none;
+}
+.timeline-bar > .mode-btn {
+  flex: none;
+  min-width: 32px;
+}
+.timeline-bar > .timeline-readout {
+  min-width: 0;
+}
