@@ -307,6 +307,15 @@ def test_uncertainty_as_written(as_written, both):
     assert plots.parse_uncertainty(as_written) == both
 
 
+@pytest.mark.parametrize("text, centre, side", [
+    ("(61)", "7.73(61)", 0.61), ("(29)", "2.59(29) × 10−11", 0.29e-11), ("(62)", "116\\,592\\,033(62)", 62),
+    ("(61)", "a few", None), ("(61)", None, None),
+])
+def test_uncertainty_in_brackets_counts_in_the_last_digits(text, centre, side):
+    found = plots.parse_uncertainty(text, centre)
+    assert found == (None if side is None else pytest.approx((side, side), rel=1e-12))
+
+
 def test_conversions():
     def convert(rule, value, measurements=None, **inputs):
         return plots.converter({"rule": rule, "inputs": inputs}, measurements)(value)

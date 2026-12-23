@@ -1,0 +1,65 @@
+{
+  "date": "2023-08-11",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2308.06230, submission history",
+  "date_quote": "Submitted on 11 Aug 2023 (v1)",
+  "experiment_id": "experiment:muon-g-2",
+  "experiment_name": null,
+  "label": "Fermilab, Runs 1-3 (2023)",
+  "paper": {
+    "arxiv": "2308.06230",
+    "doi": "10.1103/PhysRevLett.131.161802",
+    "journal": "FERMILAB-PUB-23-385-AD-CSAID-PPD",
+    "title": "Measurement of the Positive Muon Anomalous Magnetic Moment to 0.20 ppm"
+  },
+  "plot": "muon-g-2",
+  "points": [
+    {
+      "as_written": "116\\,592\\,055",
+      "confidence": "verified",
+      "definition": "Fermilab combination of its 2018 to 2020 data",
+      "key": "amu",
+      "kind": "value",
+      "locator": "arXiv:2308.06230, abstract",
+      "panel": "value",
+      "quote": "a_μ\\text{(FNAL)} = 116\\,592\\,055(24) \\times 10^{-11}$ (0.20 ppm)",
+      "series": "fnal",
+      "uncertainties": [
+        {
+          "as_written": "24",
+          "minus": 24,
+          "plus": 24,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-11",
+      "value": 116592055,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.20",
+      "confidence": "verified",
+      "definition": "Fermilab combination of its 2018 to 2020 data",
+      "key": "ppm",
+      "kind": "value",
+      "locator": "arXiv:2308.06230, abstract",
+      "panel": "precision",
+      "quote": "a_μ\\text{(FNAL)} = 116\\,592\\,055(24) \\times 10^{-11}$ (0.20 ppm)",
+      "series": "fnal",
+      "uncertainties": [],
+      "unit": "ppm",
+      "value": 0.2,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:muon-g-2-measurement-2023",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Fermilab 2023",
+  "slug": "muon-g-2-2023-g-2",
+  "sources": [
+    "src:muons-arxiv-2308-06230"
+  ],
+  "superseded_by": "muon-g-2-2025-g-2",
+  "type": "measurement"
+}

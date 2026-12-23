@@ -1,0 +1,47 @@
+{
+  "date": "2020-12-14",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2012.07571, submission history",
+  "date_quote": "Submitted on 14 Dec 2020 (v1)",
+  "experiment_id": "experiment:koto",
+  "experiment_name": null,
+  "label": "KOTO, 2016-18 data (2020)",
+  "paper": {
+    "arxiv": "2012.07571",
+    "doi": "10.1103/PhysRevLett.126.121801",
+    "journal": "Phys. Rev. Lett. 126, 121801 (2021)",
+    "title": "Study of the $K_L \\!\\to\\! \\pi^0 \\nu \\overline{\\nu}$ Decay at the J-PARC KOTO Experiment"
+  },
+  "plot": "rare-kaon-decays",
+  "points": [
+    {
+      "as_written": "4.9 \\times 10^{-9}",
+      "confidence": "verified",
+      "key": "bkl",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2012.07571, abstract",
+      "panel": "neutral",
+      "quote": "we set an upper limit of $4.9 \\times 10^{-9}$ on the branching fraction of $K_L \\!\\to\\! π^0 ν\\overlineν$ at the 90% confidence level",
+      "series": "koto",
+      "side": "upper",
+      "unit": "",
+      "value": 4.9e-09,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "KOTO 2020",
+  "slug": "koto-2020-kaon",
+  "sources": [
+    "src:plots-koto-2020"
+  ],
+  "superseded_by": "koto-2024-kaon",
+  "type": "measurement"
+}

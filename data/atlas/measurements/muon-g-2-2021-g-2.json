@@ -1,0 +1,65 @@
+{
+  "date": "2021-04-07",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2104.03281, submission history",
+  "date_quote": "Submitted on 7 Apr 2021",
+  "experiment_id": "experiment:muon-g-2",
+  "experiment_name": null,
+  "label": "Fermilab, first run (2021)",
+  "paper": {
+    "arxiv": "2104.03281",
+    "doi": "10.1103/PhysRevLett.126.141801",
+    "journal": "FERMILAB-PUB-21-132-E",
+    "title": "Measurement of the Positive Muon Anomalous Magnetic Moment to 0.46 ppm"
+  },
+  "plot": "muon-g-2",
+  "points": [
+    {
+      "as_written": "116\\,592\\,040",
+      "confidence": "verified",
+      "definition": "Fermilab 2018 data alone",
+      "key": "amu",
+      "kind": "value",
+      "locator": "arXiv:2104.03281, abstract",
+      "panel": "value",
+      "quote": "a_μ({\\rm FNAL}) = 116\\,592\\,040(54)\\times 10^{-11}$ (0.46\\,ppm)",
+      "series": "fnal",
+      "uncertainties": [
+        {
+          "as_written": "54",
+          "minus": 54,
+          "plus": 54,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-11",
+      "value": 116592040,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.46",
+      "confidence": "verified",
+      "definition": "Fermilab 2018 data alone",
+      "key": "ppm",
+      "kind": "value",
+      "locator": "arXiv:2104.03281, abstract",
+      "panel": "precision",
+      "quote": "a_μ({\\rm FNAL}) = 116\\,592\\,040(54)\\times 10^{-11}$ (0.46\\,ppm)",
+      "series": "fnal",
+      "uncertainties": [],
+      "unit": "ppm",
+      "value": 0.46,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:muon-g-2-measurement-2021",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Fermilab 2021",
+  "slug": "muon-g-2-2021-g-2",
+  "sources": [
+    "src:muons-arxiv-2104-03281"
+  ],
+  "superseded_by": "muon-g-2-2023-g-2",
+  "type": "measurement"
+}

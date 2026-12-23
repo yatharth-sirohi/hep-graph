@@ -1,0 +1,73 @@
+{
+  "date": "2025-05-27",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2505.21476, submission history",
+  "date_quote": "Submitted on 27 May 2025 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Muon g-2 Theory Initiative",
+  "label": "Standard Model, Theory Initiative (2025)",
+  "paper": {
+    "arxiv": "2505.21476",
+    "doi": "10.1016/j.physrep.2025.08.002",
+    "journal": "CERN-TH-2025-101, FERMILAB-PUB-25-0344-T, INT-PUB-25-015, IPARCOS-UCM-25-029, KEK Preprint 2025-22, LTH 1403, MITP-25-037, UWThPh 2025-15, ZU-TH 37/25",
+    "title": "The anomalous magnetic moment of the muon in the Standard Model: an update"
+  },
+  "plot": "muon-g-2",
+  "points": [
+    {
+      "as_written": "116\\,592\\,033",
+      "confidence": "verified",
+      "definition": "Theory Initiative 2025 Standard Model prediction; strong-force term from lattice QCD",
+      "key": "amu",
+      "kind": "value",
+      "locator": "arXiv:2505.21476, abstract",
+      "panel": "value",
+      "quote": "the total SM prediction, which now reads $a_μ^\\text{SM} = 116\\,592\\,033(62)\\times 10^{-11}$ (530 ppb)",
+      "series": "prediction",
+      "span": "from_date",
+      "uncertainties": [
+        {
+          "as_written": "62",
+          "minus": 62,
+          "plus": 62,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-11",
+      "value": 116592033,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "530",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 0.001
+        },
+        "rule": "scale"
+      },
+      "definition": "Precision of the Theory Initiative 2025 prediction",
+      "key": "ppm",
+      "kind": "value",
+      "locator": "arXiv:2505.21476, abstract",
+      "panel": "precision",
+      "quote": "the total SM prediction, which now reads $a_μ^\\text{SM} = 116\\,592\\,033(62)\\times 10^{-11}$ (530 ppb)",
+      "series": "prediction",
+      "span": "from_date",
+      "uncertainties": [],
+      "unit": "ppm",
+      "value": 0.53,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "prediction",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Theory 2025",
+  "slug": "theory-2025-g-2",
+  "sources": [
+    "src:topic-review-muon-g-2-theory-initiative-2025"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

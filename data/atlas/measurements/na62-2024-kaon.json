@@ -1,0 +1,50 @@
+{
+  "date": "2024-12-16",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2412.12015, submission history",
+  "date_quote": "Submitted on 16 Dec 2024 (v1)",
+  "experiment_id": "experiment:na62",
+  "experiment_name": null,
+  "label": "NA62, 2016-2022 data (2024)",
+  "paper": {
+    "arxiv": "2412.12015",
+    "doi": "10.1007/JHEP02(2025)191",
+    "journal": "CERN-EP-2024-343",
+    "title": "Observation of the $K^{+}\\rightarrow\\pi^{+}\\nu\\bar{\\nu}$ decay and measurement of its branching ratio"
+  },
+  "plot": "rare-kaon-decays",
+  "points": [
+    {
+      "as_written": "13.0",
+      "confidence": "verified",
+      "definition": "2016-2022 data combined",
+      "key": "bkpi",
+      "kind": "value",
+      "locator": "arXiv:2412.12015, abstract",
+      "panel": "charged",
+      "quote": "$B(K^{+}\\rightarrowπ^{+}ν\\barν) = \\left( 13.0^{+ 3.3}_{- 3.0} \\right)\\times10^{-11}$",
+      "series": "na62",
+      "uncertainties": [
+        {
+          "as_written": "^{+ 3.3}_{- 3.0}",
+          "minus": 3.0,
+          "plus": 3.3,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-11",
+      "value": 13.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:na62-jhep-2025-observation",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NA62 2024",
+  "slug": "na62-2024-kaon",
+  "sources": [
+    "src:na62-jhep-2025-observation"
+  ],
+  "superseded_by": "na62-2026-kaon",
+  "type": "measurement"
+}

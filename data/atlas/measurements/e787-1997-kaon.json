@@ -1,0 +1,56 @@
+{
+  "date": "1997-08-20",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/9708031, submission history",
+  "date_quote": "Submitted on 20 Aug 1997 (v1)",
+  "experiment_id": null,
+  "experiment_name": "E787",
+  "label": "BNL E787, first event (1997)",
+  "paper": {
+    "arxiv": "hep-ex/9708031",
+    "doi": "10.1103/PhysRevLett.79.2204",
+    "journal": "BNL-64631,PRINCETON/HEP/97-12,TRI--PP--97--28,KEK Preprint 97-115",
+    "title": "Evidence for the Decay K+ --> pi+ nu anti-nu"
+  },
+  "plot": "rare-kaon-decays",
+  "points": [
+    {
+      "as_written": "4.2",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 10
+        },
+        "rule": "scale"
+      },
+      "definition": "One event",
+      "key": "bkpi",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/9708031, abstract",
+      "panel": "charged",
+      "quote": "the branching ratio is (4.2 +9.7/-3.5) x E-10",
+      "series": "bnl",
+      "uncertainties": [
+        {
+          "as_written": "+9.7/-3.5",
+          "minus": 35.0,
+          "plus": 97.0,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-11",
+      "value": 42.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "E787 1997",
+  "slug": "e787-1997-kaon",
+  "sources": [
+    "src:plots-e787-1997"
+  ],
+  "superseded_by": "e787-2000-kaon",
+  "type": "measurement"
+}

@@ -1,0 +1,71 @@
+{
+  "date": "2000-09-12",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0009029, submission history",
+  "date_quote": "Submitted on 12 Sep 2000",
+  "experiment_id": "experiment:e821",
+  "experiment_name": null,
+  "label": "Brookhaven E821, 1998 data (2000)",
+  "paper": {
+    "arxiv": "hep-ex/0009029",
+    "doi": "10.1103/PhysRevD.62.091101",
+    "journal": "Phys.Rev.D62:091101,2000",
+    "title": "Improved Measurement of the Positive Muon Anomalous Magnetic Moment"
+  },
+  "plot": "muon-g-2",
+  "points": [
+    {
+      "as_written": "11~659~191",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 10
+        },
+        "rule": "scale"
+      },
+      "definition": "Positive muons, 1998 data",
+      "key": "amu",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0009029, abstract",
+      "panel": "value",
+      "quote": "a_{mu^+} = 11~659~191(59) times 10^{-10} (pm 5 ppm)",
+      "series": "bnl",
+      "uncertainties": [
+        {
+          "as_written": "59",
+          "minus": 590.0,
+          "plus": 590.0,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-11",
+      "value": 116591910.0,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "5",
+      "confidence": "verified",
+      "definition": "Positive muons, 1998 data",
+      "key": "ppm",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0009029, abstract",
+      "panel": "precision",
+      "quote": "a_{mu^+} = 11~659~191(59) times 10^{-10} (pm 5 ppm)",
+      "series": "bnl",
+      "uncertainties": [],
+      "unit": "ppm",
+      "value": 5,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Brookhaven 2000",
+  "slug": "e821-2000-g-2",
+  "sources": [
+    "src:plots-e821-2000"
+  ],
+  "superseded_by": "e821-2006-g-2",
+  "type": "measurement"
+}

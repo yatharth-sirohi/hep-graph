@@ -1,0 +1,78 @@
+{
+  "date": "2021-05-06",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2105.02868, submission history",
+  "date_quote": "Submitted on 6 May 2021",
+  "experiment_id": null,
+  "experiment_name": "Brod, Gorbahn and Stamou",
+  "label": "Standard Model: Brod, Gorbahn, Stamou (2021)",
+  "paper": {
+    "arxiv": "2105.02868",
+    "doi": null,
+    "journal": null,
+    "title": "Updated Standard Model Prediction for $K \\to \\pi \\nu \\bar{\\nu}$ and $\\epsilon_K$"
+  },
+  "plot": "rare-kaon-decays",
+  "points": [
+    {
+      "as_written": "7.73",
+      "confidence": "verified",
+      "definition": "Standard Model prediction for K+, Brod, Gorbahn and Stamou 2021",
+      "key": "sm-charged",
+      "kind": "value",
+      "locator": "arXiv:2105.02868, abstract",
+      "panel": "charged",
+      "quote": "¯ = 7.73(61) × 10−11 and",
+      "series": "prediction",
+      "uncertainties": [
+        {
+          "as_written": "(61)",
+          "minus": 0.61,
+          "plus": 0.61,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-11",
+      "value": 7.73,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "2.59",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e-11
+        },
+        "rule": "scale"
+      },
+      "definition": "Standard Model prediction for K_L, Brod, Gorbahn and Stamou 2021",
+      "key": "sm-neutral",
+      "kind": "value",
+      "locator": "arXiv:2105.02868, conclusions",
+      "panel": "neutral",
+      "quote": "¯ = 2.59(29) × 10−11 (all uncertainties have been added in quadrature)",
+      "series": "prediction",
+      "uncertainties": [
+        {
+          "as_written": "(29)",
+          "minus": 2.9e-12,
+          "plus": 2.9e-12,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 2.59e-11,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "prediction",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Brod et al. 2021",
+  "slug": "theory-bgs-2021-kaon",
+  "sources": [
+    "src:plots-theory-bgs-2021"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
