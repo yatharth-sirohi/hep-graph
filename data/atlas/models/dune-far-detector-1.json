@@ -54,7 +54,23 @@
       "what": "Charged particles knock electrons off argon atoms. An electric field drifts them sideways to wire planes."
     },
     {
+      "axis": "x",
       "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "5 planes",
+          "locator": "arXiv:2002.03010, executive summary, page 1-6",
+          "note": "Three anode and two cathode planes.",
+          "quote": "four 3.5 m drift volumes are created between five alternating anode and cathode walls, each wall having dimensions of 58 m × 12 m.",
+          "sources": [
+            "src:dune-fd-tdr-vol-4"
+          ],
+          "unit": "",
+          "value": 5,
+          "verified_at": "2026-12-22"
+        },
         "height": {
           "approx": false,
           "confidence": "verified",
@@ -85,27 +101,27 @@
           "value": 58.2,
           "verified_at": "2026-12-22"
         },
-        "width": {
+        "pitch": {
           "approx": false,
           "confidence": "verified",
           "dimension": "length",
-          "display": "10.2 cm",
-          "locator": "arXiv:2002.03010, section on the APA frame design (figure 2.7)",
-          "note": "Depth of the steel frame; the wire planes on its two faces add a few millimetres.",
-          "quote": "All hollow sections are 10.2 cm (4 in) deep with varying",
+          "display": "3.5 m",
+          "locator": "arXiv:2002.03010, executive summary, page 1-6",
+          "note": "Given as the depth of each drift volume between neighbouring planes.",
+          "quote": "four 3.5 m drift volumes are created between five alternating anode and cathode walls, each wall having dimensions of 58 m × 12 m.",
           "sources": [
             "src:dune-fd-tdr-vol-4"
           ],
-          "unit": "cm",
-          "value": 10.2,
+          "unit": "m",
+          "value": 3.5,
           "verified_at": "2026-12-22"
         }
       },
-      "id": "middle-anode-plane",
-      "name": "Anode plane (middle one of three)",
+      "id": "anode-cathode-planes",
+      "name": "Anode and cathode planes",
       "role": "tracker",
-      "shape": "box",
-      "what": "Frames strung with fine wires collect the drifting electrons and record where particles went."
+      "shape": "plane_stack",
+      "what": "Three anode planes of fine wires, which collect drifting electrons, alternate with two cathode planes held at high voltage. Four drift volumes lie between them."
     },
     {
       "dims": {
@@ -146,10 +162,6 @@
   ],
   "level": "layered",
   "not_drawn": [
-    {
-      "name": "The other two anode planes and the two cathode planes",
-      "reason": "Five anode and cathode planes alternate, 3.5 m apart. This model cannot draw a stack of thin planes at the right places, so only the middle one is drawn."
-    },
     {
       "name": "Field cage and ground planes",
       "reason": "No overall size with a thickness is published."

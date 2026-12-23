@@ -592,7 +592,7 @@
       "name": "Outer hadron calorimeter, middle ring",
       "role": "hadron_calorimeter",
       "shape": "tube",
-      "what": "Scintillator outside the magnet coil catches the tail of hadron showers. In the middle ring two layers, with iron between, are drawn as one."
+      "what": "Scintillator set inside the iron yoke, just outside the magnet coil, catching the tail of hadron showers. The middle ring has two layers with iron between, drawn as one."
     },
     {
       "at": {
@@ -667,7 +667,7 @@
       },
       "role": "hadron_calorimeter",
       "shape": "tube",
-      "what": "Scintillator outside the magnet coil catches the tail of hadron showers."
+      "what": "Scintillator set inside the iron yoke, as the first sensitive layer of the ring, catching the tail of hadron showers."
     },
     {
       "at": {
@@ -742,7 +742,7 @@
       },
       "role": "hadron_calorimeter",
       "shape": "tube",
-      "what": "Scintillator outside the magnet coil catches the tail of hadron showers."
+      "what": "Scintillator set inside the iron yoke, as the first sensitive layer of the ring, catching the tail of hadron showers."
     },
     {
       "axis": "z",
@@ -797,7 +797,7 @@
       "name": "Iron yoke and muon stations 1-3, barrel",
       "role": "muon_system",
       "shape": "tube",
-      "what": "Iron carries the magnet field back. Three of the four barrel muon stations sit between its layers; muons pass through everything inside to reach them."
+      "what": "Iron carries the magnet field back. The outer hadron calorimeter and three of the four barrel muon stations sit inside this block, between layers of iron; muons pass through to reach them."
     },
     {
       "axis": "z",

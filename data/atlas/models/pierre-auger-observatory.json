@@ -22,7 +22,7 @@
           "dimension": "length",
           "display": "3.6 m",
           "locator": "arXiv:1502.01323, section 3.1 (PDF page 15)",
-          "note": "",
+          "note": "The paper gives one diameter, for the tank. The water fills it, so its drawn edge lies in the tank wall.",
           "quote": "A surface detector station consists of a 3.6 m diameter water tank containing a sealed liner with a reflective inner surface.",
           "sources": [
             "src:geo-arrays-auger-nim-2015"
@@ -72,6 +72,7 @@
           "value": 3,
           "verified_at": "2026-12-22"
         },
+        "on": "tank-water",
         "unit_d": {
           "approx": false,
           "confidence": "verified",
@@ -90,7 +91,6 @@
       },
       "id": "tank-photomultipliers",
       "name": "Photomultipliers in one station",
-      "on": "tank-water",
       "role": "photodetectors",
       "shape": "surface_units",
       "what": "Three light sensors look down into the water and record the flashes."
@@ -119,7 +119,7 @@
           "dimension": "length",
           "display": "at most 1.6 m",
           "locator": "arXiv:1502.01323, section 3.2 (PDF page 16)",
-          "note": "The paper gives this only as a maximum height.",
+          "note": "The paper gives only a maximum, so that tanks can travel by road: an outside height. The 1.2 m elsewhere in the paper is the water. The format draws the 1.3 cm wall outside this length.",
           "quote": "The tanks do not exceed 1.6 m in height so that they can be shipped over the roads",
           "sources": [
             "src:geo-arrays-auger-nim-2015"
