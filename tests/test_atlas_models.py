@@ -187,7 +187,9 @@ RULES = {
     "model-bound": [put("layers", 5, "dims", "r_in", {"bound": "nothing.r1"}),
                     put("layers", 5, "dims", "r_in", {"bound": "tracker.z1"}),
                     put("layers", 5, "dims", "z_from", {"bound": "yoke.r1"})],
-    "model-order": [put("layers", 0, "dims", "r_in", "value", 200),
+    "model-order": [add(layer("p", "plane_stack", {"height": q(1), "length": q(1), "count": count(3), "pitch": q(1),
+                                                "thickness": q(1)}, axis="x")),
+                    put("layers", 0, "dims", "r_in", "value", 200),
                     put("layers", 2, "dims", "z_from", "value", -1)],
     "model-envelope": [put("layers", 4, "dims", "r_out", "value", 8)],
     "model-ghost-reason": [drop("layers", 5, "ghost_reason"), put("layers", 0, "ghost_reason", "Why.")],
@@ -292,6 +294,8 @@ def test_what_fire_refuses_and_what_the_text_and_notes_say(atlas):
     out = built(atlas, rec)
     assert "Fwd (veto): 2 m across and 1 m long, at both ends." in out["text"]
     assert out["layers"][-1]["drawn_note"] == f"{models.NOTE_ARRAY} {models.NOTE_UNIT}"
+    rec["layers"][-1]["dims"]["unit_d"] = q(1)  # a sourced width says nothing about the height
+    assert built(atlas, rec)["layers"][-1]["drawn_note"] == f"{models.NOTE_ARRAY} {models.NOTE_UNIT_HEIGHT}"
 
 
 def test_level_and_overlap_warnings(atlas, context):
@@ -433,6 +437,8 @@ def every_new_form():
               "tracker", axis="x"),
         layer("floors", "plane_stack", {"width": q(4), "pitch": q(2), "length": q(5), "count": count(4)},
               "tracker", axis="y"),
+        layer("frames", "plane_stack", {"height": q(3), "pitch": q(2), "length": q(5), "count": count(5),
+                                        "thickness": q(10, "cm")}, "tracker", axis="x"),
         layer("pid", "cone", {"r_from": q(1), "r_to": q(2), "z_from": q(1), "z_to": q(3)}, "particle_id"),
         layer("coils", "toroid", {"count": count(8), "d_in": q(9.4), "d_out": q(20.1), "half_length": q(12.65)},
               "magnet"),
@@ -474,6 +480,9 @@ def test_every_new_form_resolves(atlas, context):
     assert (geom["sideways"]["x0"], geom["sideways"]["x1"], geom["sideways"]["z0"]) == (-2, 2, -2.5)
     assert (geom["floors"]["y0"], geom["floors"]["y1"]) == (-4, 4)  # four planes, 2 m apart
     assert geom["floors"]["pitch"] == 2 and "pitch" not in geom["sideways"]
+    # A sourced thickness: five planes 2 m apart and 10 cm thick end at the outer faces, not half a pitch out.
+    assert (geom["frames"]["x0"], geom["frames"]["x1"], geom["frames"]["thickness"]) == (-4.05, 4.05, 0.1)
+    assert [models.geom_bounds(geom["frames"])[i][0] for i in (0, 1)] == [-4.05, 4.05]
     assert (geom["coils"]["z0"], geom["coils"]["z1"], geom["coils"]["r1"]) == (-12.65, 12.65, 10.05)
     assert geom["outer-pmts"]["face"] == "outer" and geom["end-pmts"]["face"] == "ends"
     assert (geom["lines"]["y0"], geom["lines"]["y1"]) == (-2450, -2100)

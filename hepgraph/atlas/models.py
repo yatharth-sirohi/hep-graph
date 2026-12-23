@@ -39,6 +39,7 @@ NOTE_SURFACE = 'The number is sourced. The positions are drawn evenly spread.'
 NOTE_COIL = "The overall size is sourced. The coil's cross-section is a drawing."
 NOTE_HOLE = 'The beam hole is not drawn.'
 NOTE_UNIT = 'The size of each one is a drawing.'
+NOTE_UNIT_HEIGHT = 'The height of each one is a drawing.'
 
 # The drawing choices of shapes.js, repeated here to work out bounds (a test compares).
 MAX_PLANES = 400
@@ -171,7 +172,8 @@ def _own_bounds(geom: dict, host: dict | None) -> tuple[list[float], list[float]
         low, high = [geom['x0'], geom['y0'], geom['z0']], [geom['x1'], geom['y1'], geom['z1']]
         if 'pitch' in geom:  # the outer planes stand inside the stack's ends
             i, pitch = _AXIS[geom['axis']], geom['pitch']
-            mid, half = (low[i] + high[i]) / 2, ((geom['count'] - 1) + PLANE_FILL) * pitch / 2
+            mid = (low[i] + high[i]) / 2
+            half = ((geom['count'] - 1) * pitch + geom.get('thickness', PLANE_FILL * pitch)) / 2
             low[i], high[i] = mid - half, mid + half
         return low, high
     if kind == 'tube':
@@ -559,13 +561,19 @@ class _Reader:
                 stack = layer.get('axis', 'z')
                 count = v['count']
                 if 'pitch' in v:
+                    # A sourced plane `thickness` puts the planes' centres `pitch` apart and ends
+                    # the stack at the outer faces; without it each plane has a pitch to itself.
+                    if v.get('thickness', 0.0) >= v['pitch']:
+                        self.error('model-order', tokens, 'a plane is as thick as the spacing between planes')
+                        return None
+                    span = ((count - 1) * v['pitch'] + v['thickness']) if 'thickness' in v else count * v['pitch']
                     if stack == 'z':
-                        z0 = v.get('z_from', -count * v['pitch'] / 2)
-                        z1 = z0 + count * v['pitch']
+                        z0 = v.get('z_from', -span / 2)
+                        z1 = z0 + span
                     elif stack == 'x':
-                        x0, x1 = -count * v['pitch'] / 2, count * v['pitch'] / 2
+                        x0, x1 = -span / 2, span / 2
                     else:
-                        y0, y1 = -count * v['pitch'] / 2, count * v['pitch'] / 2
+                        y0, y1 = -span / 2, span / 2
                 if count < 2:
                     self.error('model-order', tokens, 'a stack has at least 2 planes; draw one as a box')
                     return None
@@ -588,6 +596,8 @@ class _Reader:
                 geom.update(kind='planes', axis=layer.get('axis', 'z'), count=drawn)
                 if 'pitch' in v and drawn == v['count']:
                     geom['pitch'] = v['pitch']
+                if 'thickness' in v:
+                    geom['thickness'] = v['thickness']
                 if drawn < v['count']:
                     notes.append(NOTE_PLANES.format(n=drawn, count=v['count']))
         elif shape == 'string_array':
@@ -605,6 +615,8 @@ class _Reader:
             notes.append(NOTE_ARRAY)
             if 'unit_d' not in v:
                 notes.append(NOTE_UNIT)
+            elif 'unit_height' not in v:
+                notes.append(NOTE_UNIT_HEIGHT)
         else:  # surface_units
             geom = {'kind': 'surface_units', 'on': layer['dims']['on'], 'count': v['count'],
                     'unit_d': v.get('unit_d', SURFACE_UNIT_M), 'face': layer.get('face', 'inner')}

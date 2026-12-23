@@ -1,0 +1,205 @@
+{
+  "configuration": {
+    "locator": "arXiv:2002.03010, section 1.3",
+    "quote": "Figure 1.2: A 10 kt DUNE far detector (FD) SP module",
+    "sources": [
+      "src:dune-fd-tdr-vol-4"
+    ],
+    "text": "Far-detector module 1 as designed in the 2020 technical design report (single-phase, horizontal drift). It is not yet complete. Parts are centred: their offsets are not published."
+  },
+  "detector_id": "detector:dune-far-detector-1",
+  "envelope": {
+    "dims": {
+      "height": {
+        "from_spec": "height"
+      },
+      "length": {
+        "from_spec": "length"
+      },
+      "width": {
+        "from_spec": "width"
+      }
+    },
+    "shape": "box"
+  },
+  "field": [],
+  "frame": {
+    "origin": "The centre of the time projection chamber; z runs along the 58.2 m side"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "active_height"
+        },
+        "length": {
+          "from_spec": "active_length"
+        },
+        "width": {
+          "from_spec": "active_width"
+        }
+      },
+      "id": "active-argon",
+      "material": {
+        "locator": "section 1.2",
+        "quote": "A large volume of LAr is subjected to a strong electric field",
+        "sources": [
+          "src:dune-fd-tdr-vol-4"
+        ],
+        "value": "liquid argon"
+      },
+      "name": "Time projection chamber (liquid argon)",
+      "role": "target_volume",
+      "shape": "box",
+      "what": "Charged particles knock electrons off argon atoms. An electric field drifts them sideways to wire planes."
+    },
+    {
+      "axis": "x",
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "5 planes",
+          "locator": "arXiv:2002.03010, executive summary, page 1-6",
+          "note": "Three anode and two cathode planes.",
+          "quote": "four 3.5 m drift volumes are created between five alternating anode and cathode walls, each wall having dimensions of 58 m × 12 m.",
+          "sources": [
+            "src:dune-fd-tdr-vol-4"
+          ],
+          "unit": "",
+          "value": 5,
+          "verified_at": "2026-12-22"
+        },
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "12.0 m",
+          "locator": "arXiv:2002.03010, caption of figure 1.2",
+          "note": "",
+          "quote": "alternating 58.2 m long (into the page), 12.0 m high anode (A) and cathode (C) planes",
+          "sources": [
+            "src:dune-fd-tdr-vol-4"
+          ],
+          "unit": "m",
+          "value": 12.0,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "58.2 m",
+          "locator": "arXiv:2002.03010, caption of figure 1.2",
+          "note": "",
+          "quote": "alternating 58.2 m long (into the page), 12.0 m high anode (A) and cathode (C) planes",
+          "sources": [
+            "src:dune-fd-tdr-vol-4"
+          ],
+          "unit": "m",
+          "value": 58.2,
+          "verified_at": "2026-12-22"
+        },
+        "pitch": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.5 m",
+          "locator": "arXiv:2002.03010, executive summary, page 1-6",
+          "note": "Given as the depth of each drift volume between neighbouring planes.",
+          "quote": "four 3.5 m drift volumes are created between five alternating anode and cathode walls, each wall having dimensions of 58 m × 12 m.",
+          "sources": [
+            "src:dune-fd-tdr-vol-4"
+          ],
+          "unit": "m",
+          "value": 3.5,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "10.2 cm",
+          "locator": "arXiv:2002.03010, section on the APA frame design (figure 2.7)",
+          "note": "Depth of an anode frame; the cathode planes are drawn the same.",
+          "quote": "All hollow sections are 10.2 cm (4 in) deep with varying",
+          "sources": [
+            "src:dune-fd-tdr-vol-4"
+          ],
+          "unit": "cm",
+          "value": 10.2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "anode-cathode-planes",
+      "name": "Anode and cathode planes",
+      "role": "tracker",
+      "shape": "plane_stack",
+      "what": "Three anode planes of fine wires, which collect drifting electrons, alternate with two cathode planes held at high voltage. Four drift volumes lie between them."
+    },
+    {
+      "dims": {
+        "height": {
+          "from_spec": "cryostat_height"
+        },
+        "length": {
+          "from_spec": "cryostat_length"
+        },
+        "width": {
+          "from_spec": "cryostat_width"
+        }
+      },
+      "id": "cryostat-inside",
+      "name": "Cryostat, inside size",
+      "role": "cryostat",
+      "shape": "box",
+      "what": "A thin steel membrane holds the argon, which must stay at about minus 185 degrees Celsius."
+    },
+    {
+      "dims": {
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "cryostat-outside",
+      "name": "Cryostat, outer structure",
+      "role": "support",
+      "shape": "box",
+      "what": "Insulation inside a steel frame keeps the cold in and carries the weight of the argon."
+    }
+  ],
+  "level": "layered",
+  "not_drawn": [
+    {
+      "name": "Field cage and ground planes",
+      "reason": "No overall size with a thickness is published."
+    },
+    {
+      "name": "Photon detectors (1,500 X-ARAPUCA bars)",
+      "reason": "They sit inside the anode frames; this model cannot place them there."
+    },
+    {
+      "name": "Cryogenics, mezzanine and electronics on top",
+      "reason": "No sizes and positions are published."
+    },
+    {
+      "name": "Readout electronics, data acquisition and calibration systems",
+      "reason": "No sizes and positions are published."
+    },
+    {
+      "name": "Detector caverns",
+      "reason": "Each cavern is 144.5 m long, 19.8 m wide and 28 m high and holds two modules; where this one stands inside is not given as numbers."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "dune-far-detector-1",
+  "template": "lar-box",
+  "type": "detector_model"
+}

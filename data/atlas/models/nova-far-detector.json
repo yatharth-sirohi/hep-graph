@@ -1,0 +1,154 @@
+{
+  "configuration": {
+    "locator": "arXiv:2512.20294, section on the NOvA far detector (PDF page 3)",
+    "quote": "the 14 kt Far Detector (FD) is located on the surface, 810 km from the target, near Ash River, Minnesota",
+    "sources": [
+      "src:nova-arxiv-2025-monopole-search"
+    ],
+    "text": "The far detector as built on the surface near Ash River, Minnesota."
+  },
+  "detector_id": "detector:nova-far-detector",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the detector"
+  },
+  "layers": [
+    {
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "896 planes",
+          "locator": "arXiv:2512.20294, section on the NOvA far detector (PDF page 3)",
+          "note": "Alternately upright and flat. Each plane is 12 modules of 32 cells (arXiv:1807.02665). Cells are given as 3.9 x 6.6 cm here and in arXiv:1807.02665, 4 x 6 cm in arXiv:2001.07240 and 3.6 x 5.6 cm in arXiv:1710.03891.",
+          "quote": "It is a segmented tracking calorimeter, of dimensions 15.5 m × 15.5 m × 59.8 m, with 896 planes of 384 PVC cells",
+          "sources": [
+            "src:nova-arxiv-2025-monopole-search"
+          ],
+          "unit": "",
+          "value": 896,
+          "verified_at": "2026-12-22"
+        },
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "planes",
+      "name": "Tracking calorimeter planes",
+      "role": "target_volume",
+      "shape": "plane_stack",
+      "what": "Planes of long plastic tubes filled with liquid scintillator, alternately upright and flat. Particles leave flashes of light that show their paths."
+    },
+    {
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "28 blocks",
+          "locator": "arXiv:1807.02665, section 2 (PDF page 2)",
+          "note": "Also built up as 14 \"di-blocks\" of two blocks each (arXiv:1710.03891).",
+          "quote": "The far detector is composed of 28 blocks, each consisting of 32 planes, for a total of 896 planes.",
+          "sources": [
+            "src:nova-far-detector-power-distribution-2018"
+          ],
+          "unit": "",
+          "value": 28,
+          "verified_at": "2026-12-22"
+        },
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "15.6 m",
+          "locator": "IWAA 2016 poster \"Survey of the Fermilab NOvA Detectors\", panel \"Far Detector Block Assembly\"",
+          "note": "The 2025 paper (arXiv:2512.20294) gives the whole detector as 15.5 m wide and high.",
+          "quote": "Each block is 15.6 m wide by 15.6 m high by 2.141 m thick.",
+          "sources": [
+            "src:nova-far-detector-survey-poster-iwaa-2016"
+          ],
+          "unit": "m",
+          "value": 15.6,
+          "verified_at": "2026-12-22"
+        },
+        "pitch": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.141 m",
+          "locator": "IWAA 2016 poster \"Survey of the Fermilab NOvA Detectors\", panel \"Far Detector Block Assembly\"",
+          "note": "The thickness of one block, used as the spacing. 28 such blocks make 59.9 m; arXiv:2512.20294 gives 59.8 m for the whole detector.",
+          "quote": "Each block is 15.6 m wide by 15.6 m high by 2.141 m thick.",
+          "sources": [
+            "src:nova-far-detector-survey-poster-iwaa-2016"
+          ],
+          "unit": "m",
+          "value": 2.141,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "15.6 m",
+          "locator": "IWAA 2016 poster \"Survey of the Fermilab NOvA Detectors\", panel \"Far Detector Block Assembly\"",
+          "note": "The 2025 paper (arXiv:2512.20294) gives the whole detector as 15.5 m wide and high.",
+          "quote": "Each block is 15.6 m wide by 15.6 m high by 2.141 m thick.",
+          "sources": [
+            "src:nova-far-detector-survey-poster-iwaa-2016"
+          ],
+          "unit": "m",
+          "value": 15.6,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "blocks",
+      "name": "Assembly blocks of 32 planes",
+      "role": "target_volume",
+      "shape": "plane_stack",
+      "what": "The detector was built in blocks of 32 planes, stood upright one after another. They fill the same space as the planes; each is drawn as a thin slab."
+    }
+  ],
+  "level": "layered",
+  "not_drawn": [
+    {
+      "name": "Concrete and barite overburden",
+      "reason": "Its thickness is published, though the papers give different values, but no width or length is."
+    },
+    {
+      "name": "PVC modules, cells and scintillator",
+      "reason": "Each cell is too thin to draw separately at this scale."
+    },
+    {
+      "name": "Wavelength-shifting fibres",
+      "reason": "Too thin to draw; one loop runs inside each cell."
+    },
+    {
+      "name": "Avalanche photodiodes and electronics",
+      "reason": "No sizes or positions were found in the papers read."
+    },
+    {
+      "name": "Detector hall",
+      "reason": "One paper prints the building as 100.8 m long, 20.16 m wide and 20.16 m high (its own figures in feet disagree); a survey poster prints the hall as 20.4 m wide and 113.8 m long. Neither says where the detector stands in it, and no wall thickness is printed."
+    },
+    {
+      "name": "Granite berm",
+      "reason": "It banks three sides of the building; no size is printed."
+    },
+    {
+      "name": "Upright and flat planes as separate sets",
+      "reason": "The papers say the planes alternate but print no count of each."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "nova-far-detector",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

@@ -392,7 +392,7 @@ MODEL_SHAPES: dict[str, tuple[str, ...]] = {
     'sphere': ('r_in', 'd_in', 'r_out', 'd_out', 'thickness', 'phi_from', 'phi_to'),
     'vessel': _MODEL_ROUND + ('wall',),
     'cone': ('r_from', 'r_to', 'z_from', 'z_to', 'wall', 'phi_from', 'phi_to'),
-    'plane_stack': ('width', 'height', 'count', 'pitch', 'length', 'z_from') + _MODEL_HALVES,
+    'plane_stack': ('width', 'height', 'count', 'pitch', 'length', 'z_from', 'thickness') + _MODEL_HALVES,
     'toroid': ('count', 'd_in', 'd_out', 'length', 'half_length'),
     'dipole': ('width', 'height', 'length', 'gap', 'z_from') + _MODEL_HALVES,
     'string_array': ('strings', 'depth_top', 'depth_bottom', 'spacing', 'units_per_string'),

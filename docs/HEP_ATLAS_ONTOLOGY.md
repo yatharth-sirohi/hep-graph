@@ -609,7 +609,7 @@ sourced is not drawn.
 | `sphere` | outer `r_out`\|`d_out`; inner `r_in`, `d_in`, `thickness` or none | shell |
 | `vessel` | as `tube` or `sphere` (by `form`), optional `wall`; `d_in`, `r_in` and `length` are its inside and `wall` goes outward | closed shell |
 | `cone` | `r_from`, `r_to`, `z_from`, `z_to`, optional `wall` | frustum |
-| `plane_stack` | `width` (x), `height` (y), `length` (z), `count` (at least 2); `pitch` may stand for the one along the stacking `axis`, never both; optional `z_from` | thin boxes, exactly `pitch` apart when it is given |
+| `plane_stack` | `width` (x), `height` (y), `length` (z), `count` (at least 2); `pitch` may stand for the one along the stacking `axis`, never both; optional `z_from` and `thickness` of one plane | thin boxes, exactly `pitch` apart when it is given; with a sourced `thickness` the stack ends at the outer planes' faces |
 | `toroid` | `count`, `d_in`, `d_out`, `length` | that many racetrack coils |
 | `dipole` | `width`, `height`, `length`, `gap`; optional `z_from` | yoke, gap open along z, two coils |
 | `string_array` | `strings`, `depth_top`, `depth_bottom`, `spacing`; optional `units_per_string` | vertical lines with units |

@@ -1,0 +1,1271 @@
+{
+  "configuration": {
+    "sources": [
+      "src:colliders-lhc-alice-detector-jinst-2008"
+    ],
+    "text": "ALICE as described in its 2008 detector paper (LHC Run 1), before the later upgrade of its inner tracker and TPC readout."
+  },
+  "detector_id": "detector:alice",
+  "envelope": {
+    "axis": "z",
+    "dims": {
+      "d_out": {
+        "from_spec": "diameter"
+      },
+      "length": {
+        "from_spec": "length"
+      }
+    },
+    "shape": "tube"
+  },
+  "field": [
+    {
+      "id": "l3-field",
+      "kind": "solenoid",
+      "peak": false,
+      "region": "l3-magnet",
+      "value": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "magnetic_field",
+        "display": "0.5 T",
+        "locator": "JINST 3 S08002, section 1.2.2",
+        "note": "",
+        "quote": "in a moderate field of 0.5 T",
+        "sources": [
+          "src:colliders-lhc-alice-detector-jinst-2008"
+        ],
+        "unit": "T",
+        "value": 0.5,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "id": "muon-dipole-field",
+      "kind": "dipole",
+      "peak": false,
+      "region": "muon-dipole",
+      "value": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "magnetic_field",
+        "display": "0.67 T",
+        "locator": "JINST 3 S08002, section 2.3.2, Dipole",
+        "note": "Nominal; 3 T m integrated.",
+        "quote": "The magnetic flux density (Bnom = 0.67 T, 3 Tm field integral between IP and muon filter)",
+        "sources": [
+          "src:colliders-lhc-alice-detector-jinst-2008"
+        ],
+        "unit": "T",
+        "value": 0.67,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
+  "frame": {
+    "origin": "The collision point. z points along the beam towards the muon arm, opposite to ALICE's own z axis."
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "58 mm",
+          "locator": "JINST 3 S08002, section 2.4, Beam pipe",
+          "note": "",
+          "quote": "internal diameter 58 mm and 0.8 mm thick wall",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 58,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "0.8 mm",
+          "locator": "JINST 3 S08002, section 2.4, Beam pipe",
+          "note": "Wall.",
+          "quote": "internal diameter 58 mm and 0.8 mm thick wall",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 0.8,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4000 mm before the collision point",
+          "locator": "JINST 3 S08002, figure 2.3, label 4000",
+          "note": "Label on the drawing; negative means away from the muon arm. The text of section 2.4 gives -3585 to 365 mm in a way that does not fit this drawing or table 2.4.",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": -4000,
+          "verified_at": "2026-12-22"
+        },
+        "z_to": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "820 mm",
+          "locator": "JINST 3 S08002, figure 2.3, label 820",
+          "note": "Label on the drawing: where the central section ends on the muon-arm side.",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 820,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "beam-pipe",
+      "name": "Beam pipe (central section)",
+      "role": "beam_pipe",
+      "shape": "tube",
+      "what": "The thin vacuum tube the beams travel in. Only its central section, mostly beryllium, is drawn."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "320 cm from the collision point",
+          "locator": "JINST 3 S08002, table 5.3, FMD1 geometry, z position",
+          "note": "Printed as z = 320 cm in ALICE coordinates. This model's z points the other way to ALICE's.",
+          "quote": "FMD1 geometry\ninner ring\nInner ring z position\n320 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": -320,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "325 µm",
+          "locator": "JINST 3 S08002, table 5.3, silicon sensor thickness",
+          "note": "Silicon sensor only, printed as 325 ± 3 µm.",
+          "quote": "Silicon sensor thickness\n325 ± 3 µm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 0.325,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.2 cm",
+          "locator": "JINST 3 S08002, table 5.3, inner ring, sensor inner radius",
+          "note": "",
+          "quote": "Sensor inner radius\n4.2 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 4.2,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "17.2 cm",
+          "locator": "JINST 3 S08002, table 5.3, inner ring, sensor outer radius",
+          "note": "",
+          "quote": "Sensor outer radius\n17.2 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 17.2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "fmd1",
+      "name": "FMD1 silicon ring",
+      "role": "tracker",
+      "shape": "disk",
+      "what": "A thin flat ring of silicon that counts charged particles flying close to the beam."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "83.4 cm from the collision point",
+          "locator": "JINST 3 S08002, table 5.3, FMD2 geometry, z position",
+          "note": "Printed as z = 83.4 cm in ALICE coordinates. This model's z points the other way to ALICE's.",
+          "quote": "FMD2 geometry\ninner and outer ring\nInner ring z position\n83.4 cm\nOuter ring z position\n75.2 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": -83.4,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "325 µm",
+          "locator": "JINST 3 S08002, table 5.3, silicon sensor thickness",
+          "note": "Silicon sensor only, printed as 325 ± 3 µm.",
+          "quote": "Silicon sensor thickness\n325 ± 3 µm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 0.325,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.2 cm",
+          "locator": "JINST 3 S08002, table 5.3, inner ring, sensor inner radius",
+          "note": "",
+          "quote": "Sensor inner radius\n4.2 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 4.2,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "17.2 cm",
+          "locator": "JINST 3 S08002, table 5.3, inner ring, sensor outer radius",
+          "note": "",
+          "quote": "Sensor outer radius\n17.2 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 17.2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "fmd2-inner",
+      "name": "FMD2 inner silicon ring",
+      "role": "tracker",
+      "shape": "disk",
+      "what": "A thin flat ring of silicon that counts charged particles flying close to the beam."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "75.2 cm from the collision point",
+          "locator": "JINST 3 S08002, table 5.3, FMD2 geometry, z position",
+          "note": "Printed as z = 75.2 cm in ALICE coordinates. This model's z points the other way to ALICE's.",
+          "quote": "FMD2 geometry\ninner and outer ring\nInner ring z position\n83.4 cm\nOuter ring z position\n75.2 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": -75.2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "325 µm",
+          "locator": "JINST 3 S08002, table 5.3, silicon sensor thickness",
+          "note": "Silicon sensor only, printed as 325 ± 3 µm.",
+          "quote": "Silicon sensor thickness\n325 ± 3 µm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 0.325,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "15.4 cm",
+          "locator": "JINST 3 S08002, table 5.3, outer ring, sensor inner radius",
+          "note": "",
+          "quote": "Sensor inner radius\n15.4 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 15.4,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "28.4 cm",
+          "locator": "JINST 3 S08002, table 5.3, outer ring, sensor outer radius",
+          "note": "",
+          "quote": "Sensor outer radius\n28.4 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 28.4,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "fmd2-outer",
+      "name": "FMD2 outer silicon ring",
+      "role": "tracker",
+      "shape": "disk",
+      "what": "A thin flat ring of silicon that counts charged particles flying close to the beam."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "62.8 cm from the collision point",
+          "locator": "JINST 3 S08002, table 5.3, FMD3 geometry, z position",
+          "note": "Printed as z = −62.8 cm in ALICE coordinates. This model's z points the other way to ALICE's.",
+          "quote": "FMD3 geometry\ninner and outer ring\nInner ring z position\n−62.8 cm\nOuter ring z position\n−75.2 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 62.8,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "325 µm",
+          "locator": "JINST 3 S08002, table 5.3, silicon sensor thickness",
+          "note": "Silicon sensor only, printed as 325 ± 3 µm.",
+          "quote": "Silicon sensor thickness\n325 ± 3 µm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 0.325,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.2 cm",
+          "locator": "JINST 3 S08002, table 5.3, inner ring, sensor inner radius",
+          "note": "",
+          "quote": "Sensor inner radius\n4.2 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 4.2,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "17.2 cm",
+          "locator": "JINST 3 S08002, table 5.3, inner ring, sensor outer radius",
+          "note": "",
+          "quote": "Sensor outer radius\n17.2 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 17.2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "fmd3-inner",
+      "name": "FMD3 inner silicon ring",
+      "role": "tracker",
+      "shape": "disk",
+      "what": "A thin flat ring of silicon that counts charged particles flying close to the beam."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "75.2 cm from the collision point",
+          "locator": "JINST 3 S08002, table 5.3, FMD3 geometry, z position",
+          "note": "Printed as z = −75.2 cm in ALICE coordinates. This model's z points the other way to ALICE's.",
+          "quote": "FMD3 geometry\ninner and outer ring\nInner ring z position\n−62.8 cm\nOuter ring z position\n−75.2 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 75.2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "325 µm",
+          "locator": "JINST 3 S08002, table 5.3, silicon sensor thickness",
+          "note": "Silicon sensor only, printed as 325 ± 3 µm.",
+          "quote": "Silicon sensor thickness\n325 ± 3 µm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 0.325,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "15.4 cm",
+          "locator": "JINST 3 S08002, table 5.3, outer ring, sensor inner radius",
+          "note": "",
+          "quote": "Sensor inner radius\n15.4 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 15.4,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "28.4 cm",
+          "locator": "JINST 3 S08002, table 5.3, outer ring, sensor outer radius",
+          "note": "",
+          "quote": "Sensor outer radius\n28.4 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 28.4,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "fmd3-outer",
+      "name": "FMD3 outer silicon ring",
+      "role": "tracker",
+      "shape": "disk",
+      "what": "A thin flat ring of silicon that counts charged particles flying close to the beam."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "half_length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "±14.1 cm",
+          "locator": "JINST 3 S08002, table 3.1, layer 1, column ±z (cm), value 1 of six",
+          "note": "Active area.",
+          "quote": "±z (cm) Area (m2 ) Channels 14.1 14.1 22.2 29.7 43.1 48.9",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 14.1,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.9 cm",
+          "locator": "JINST 3 S08002, table 3.1, layer 1, column r (cm)",
+          "note": "The radius printed for this layer; the sensors of a layer are staggered about it.",
+          "quote": "pixel 3.9 pixel 7.6 drift 15.0 drift 23.9 strip 38.0 strip 43.0",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 3.9,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "200 µm",
+          "locator": "JINST 3 S08002, section 3.1.1.1, pixel ladder",
+          "note": "Silicon sensor only, without its supports. Printed as 200 µm.",
+          "quote": "The thickness of the sensor is 200 µm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 0.2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "its-1",
+      "name": "Inner tracker layer 1 (SPD)",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "Silicon pixels close to the beam pipe. They pin down where particles were born."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "half_length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "±14.1 cm",
+          "locator": "JINST 3 S08002, table 3.1, layer 2, column ±z (cm), value 2 of six",
+          "note": "Active area.",
+          "quote": "±z (cm) Area (m2 ) Channels 14.1 14.1 22.2 29.7 43.1 48.9",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 14.1,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "7.6 cm",
+          "locator": "JINST 3 S08002, table 3.1, layer 2, column r (cm)",
+          "note": "The radius printed for this layer; the sensors of a layer are staggered about it.",
+          "quote": "pixel 3.9 pixel 7.6 drift 15.0 drift 23.9 strip 38.0 strip 43.0",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 7.6,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "200 µm",
+          "locator": "JINST 3 S08002, section 3.1.1.1, pixel ladder",
+          "note": "Silicon sensor only, without its supports. Printed as 200 µm.",
+          "quote": "The thickness of the sensor is 200 µm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 0.2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "its-2",
+      "name": "Inner tracker layer 2 (SPD)",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "Silicon pixels close to the beam pipe. They pin down where particles were born."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "half_length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "±22.2 cm",
+          "locator": "JINST 3 S08002, table 3.1, layer 3, column ±z (cm), value 3 of six",
+          "note": "Active area.",
+          "quote": "±z (cm) Area (m2 ) Channels 14.1 14.1 22.2 29.7 43.1 48.9",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 22.2,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "15.0 cm",
+          "locator": "JINST 3 S08002, table 3.1, layer 3, column r (cm)",
+          "note": "The radius printed for this layer; the sensors of a layer are staggered about it.",
+          "quote": "pixel 3.9 pixel 7.6 drift 15.0 drift 23.9 strip 38.0 strip 43.0",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 15.0,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "300 µm",
+          "locator": "JINST 3 S08002, section 3.1.2.1, Sensor layout",
+          "note": "Silicon sensor only, without its supports. Printed as 300 µm.",
+          "quote": "high-resistivity (3 kΩcm) 300 µm thick Neutron Transmutation Doped (NTD) silicon",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 0.3,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "its-3",
+      "name": "Inner tracker layer 3 (SDD)",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "Silicon drift sensors. They add track points and measure how much energy a particle leaves."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "half_length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "±29.7 cm",
+          "locator": "JINST 3 S08002, table 3.1, layer 4, column ±z (cm), value 4 of six",
+          "note": "Active area.",
+          "quote": "±z (cm) Area (m2 ) Channels 14.1 14.1 22.2 29.7 43.1 48.9",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 29.7,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "23.9 cm",
+          "locator": "JINST 3 S08002, table 3.1, layer 4, column r (cm)",
+          "note": "The radius printed for this layer; the sensors of a layer are staggered about it.",
+          "quote": "pixel 3.9 pixel 7.6 drift 15.0 drift 23.9 strip 38.0 strip 43.0",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 23.9,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "300 µm",
+          "locator": "JINST 3 S08002, section 3.1.2.1, Sensor layout",
+          "note": "Silicon sensor only, without its supports. Printed as 300 µm.",
+          "quote": "high-resistivity (3 kΩcm) 300 µm thick Neutron Transmutation Doped (NTD) silicon",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 0.3,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "its-4",
+      "name": "Inner tracker layer 4 (SDD)",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "Silicon drift sensors. They add track points and measure how much energy a particle leaves."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "half_length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "±43.1 cm",
+          "locator": "JINST 3 S08002, table 3.1, layer 5, column ±z (cm), value 5 of six",
+          "note": "Active area.",
+          "quote": "±z (cm) Area (m2 ) Channels 14.1 14.1 22.2 29.7 43.1 48.9",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 43.1,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "38.0 cm",
+          "locator": "JINST 3 S08002, table 3.1, layer 5, column r (cm)",
+          "note": "The radius printed for this layer; the sensors of a layer are staggered about it.",
+          "quote": "pixel 3.9 pixel 7.6 drift 15.0 drift 23.9 strip 38.0 strip 43.0",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 38.0,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "300 µm",
+          "locator": "JINST 3 S08002, section 3.1.3.2, strip sensors",
+          "note": "Silicon sensor only, without its supports. Printed as 300 µm.",
+          "quote": "The sensors are 300 µm thick",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 0.3,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "its-5",
+      "name": "Inner tracker layer 5 (SSD)",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "Two-sided silicon strips. They link tracks in the inner layers to those in the gas chamber."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "half_length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "±48.9 cm",
+          "locator": "JINST 3 S08002, table 3.1, layer 6, column ±z (cm), value 6 of six",
+          "note": "Active area.",
+          "quote": "±z (cm) Area (m2 ) Channels 14.1 14.1 22.2 29.7 43.1 48.9",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 48.9,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "43.0 cm",
+          "locator": "JINST 3 S08002, table 3.1, layer 6, column r (cm)",
+          "note": "The radius printed for this layer; the sensors of a layer are staggered about it.",
+          "quote": "pixel 3.9 pixel 7.6 drift 15.0 drift 23.9 strip 38.0 strip 43.0",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 43.0,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "300 µm",
+          "locator": "JINST 3 S08002, section 3.1.3.2, strip sensors",
+          "note": "Silicon sensor only, without its supports. Printed as 300 µm.",
+          "quote": "The sensors are 300 µm thick",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 0.3,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "its-6",
+      "name": "Inner tracker layer 6 (SSD)",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "Two-sided silicon strips. They link tracks in the inner layers to those in the gas chamber."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "500 cm",
+          "locator": "JINST 3 S08002, section 3.2.2, Detector layout",
+          "note": "Active volume.",
+          "quote": "the active volume has an inner radius of about 85 cm, an outer radius of about 250 cm, and an overall length along the beam direction of 500 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 500,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "848 mm",
+          "locator": "JINST 3 S08002, table 3.12, row Radial position (active volume)",
+          "note": "Inner edge of the active gas, not of the containment vessel (606.5 mm).",
+          "quote": "848 < r < 2466 mm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 848,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2466 mm",
+          "locator": "JINST 3 S08002, table 3.12, row Radial position (active volume)",
+          "note": "Outer edge of the active gas; the containment vessel reaches 2780 mm.",
+          "quote": "848 < r < 2466 mm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 2466,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "tpc",
+      "name": "Time Projection Chamber (TPC)",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "A large gas-filled drum. Charged particles leave trails of electrons that drift to the ends, giving each track many points."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "7.8 m",
+          "locator": "JINST 3 S08002, section 3.3.2, Detector layout",
+          "note": "Overall length of a super module; the active length is 7 m.",
+          "quote": "the overall length of the entire super module is 7.8 m",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 7.8,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.90 m",
+          "locator": "JINST 3 S08002, table 1.1, position column (inner and outer radius)",
+          "note": "",
+          "quote": "TRD ±0.84 2.90, 3.68",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 2.9,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.68 m",
+          "locator": "JINST 3 S08002, table 1.1, position column (inner and outer radius)",
+          "note": "",
+          "quote": "TRD ±0.84 2.90, 3.68",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 3.68,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "trd",
+      "name": "Transition Radiation Detector (TRD)",
+      "role": "particle_id",
+      "shape": "tube",
+      "what": "Six layers of chambers that add track points and tell electrons apart from heavier particles."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "741 cm",
+          "locator": "JINST 3 S08002, section 3.4.2, Detector layout",
+          "note": "Active region.",
+          "quote": "The overall TOF barrel length is 741 cm (active region).",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 741,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "370 cm",
+          "locator": "JINST 3 S08002, section 3.4.2, Detector layout",
+          "note": "",
+          "quote": "inscribed in a cylindrical shell with an internal radius of 370 cm and an external one of 399 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 370,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "399 cm",
+          "locator": "JINST 3 S08002, section 3.4.2, Detector layout",
+          "note": "",
+          "quote": "inscribed in a cylindrical shell with an internal radius of 370 cm and an external one of 399 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 399,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "tof",
+      "name": "Time-Of-Flight (TOF) detector",
+      "role": "particle_id",
+      "shape": "tube",
+      "what": "Times each particle as it arrives. With its momentum, the time of flight tells which kind of particle it was."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "15.8 m",
+          "locator": "JINST 3 S08002, table 2.2, L3 solenoid magnet characteristics",
+          "note": "The yoke is eight-sided; it is drawn round.",
+          "quote": "Overall dimensions (D×L) … 15.8×14.1",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 15.8,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "14.1 m",
+          "locator": "JINST 3 S08002, table 2.2, L3 solenoid magnet characteristics",
+          "note": "",
+          "quote": "Overall dimensions (D×L) … 15.8×14.1",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 14.1,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5930 mm",
+          "locator": "JINST 3 S08002, table 2.2, L3 solenoid magnet characteristics",
+          "note": "The paper also gives an internal radius of 5.75 m and internal length of 12.1 m for the space inside the magnet (section 2.1.1).",
+          "quote": "Inner radius of coil … 5930",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 5930,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "l3-magnet",
+      "name": "L3 solenoid magnet",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A warm aluminium coil inside an eight-sided steel yoke, reused from the L3 experiment. Its field along the beam bends charged particles."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "9.87 m",
+          "locator": "JINST 3 S08002, section 2.3.2, Dipole",
+          "note": "Table 4.1 gives 9.94 m for the centre of the dipole coils.",
+          "quote": "The distance of the centre of the dipole yoke from the IP is 9.87 m.",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 9.87,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "dims": {
+        "gap": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.5 m",
+          "locator": "JINST 3 S08002, section 2.3.2, Dipole",
+          "note": "The poles slope: the free gap runs from 2.972 to 3.956 m (table 4.1). The gap is horizontal, as the field is.",
+          "quote": "The size (free gap between poles 3.5 m, height of the yoke 9 m, total weight about 900 t)",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 3.5,
+          "verified_at": "2026-12-22"
+        },
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "9 m",
+          "locator": "JINST 3 S08002, section 2.3.2, Dipole",
+          "note": "",
+          "quote": "The size (free gap between poles 3.5 m, height of the yoke 9 m, total weight about 900 t)",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 9,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.97 m",
+          "locator": "JINST 3 S08002, table 4.1, muon spectrometer, Dipole magnet",
+          "note": "Section 2.3.2 says the coils limit the length to 5 m.",
+          "quote": "Overall magnet length … 4.97 m",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 4.97,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.7 m",
+          "locator": "CERN TS-Note-2004-003, table 1, Overall Dimensions (H x W x L)",
+          "note": "Middle figure of H x W x L. A 2004 technical note; the detector paper gives no width.",
+          "quote": "Overall Dimensions(H x W x L) Value 0.67 3.00 3.30 1.97 5.86 590 3.46 1.00 10.9 30 835 9.0 x 6.7 x 5.0",
+          "sources": [
+            "src:alice-dipole-magnet-swoboda-2004"
+          ],
+          "unit": "m",
+          "value": 6.7,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "gap_axis": "x",
+      "id": "muon-dipole",
+      "name": "Muon spectrometer dipole magnet",
+      "role": "magnet",
+      "shape": "dipole",
+      "what": "A second magnet beside the barrel. Its sideways field bends muons going forward, so their momentum can be measured."
+    },
+    {
+      "beyond_envelope": "The published 26 m length is not centred on the collision point; the outline is drawn centred, so the muon arm reaches past it.",
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "2 stations",
+          "locator": "JINST 3 S08002, section 4.5, Trigger system",
+          "note": "Each station has two planes.",
+          "quote": "The trigger system consists of four RPC planes arranged in two stations, one metre apart from each other, placed behind the muon filter.",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        },
+        "height": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "~6.5 m",
+          "locator": "arXiv:2403.13618, section 2",
+          "note": "",
+          "quote": "Each detection plane is ∼5.5 m wide and ∼6.5 m tall",
+          "sources": [
+            "src:alice-muon-identifier-rpc-arxiv-2024"
+          ],
+          "unit": "m",
+          "value": 6.5,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1 m",
+          "locator": "JINST 3 S08002, section 4.5, Trigger system",
+          "note": "The two stations are one metre apart.",
+          "quote": "The trigger system consists of four RPC planes arranged in two stations, one metre apart from each other, placed behind the muon filter.",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 1,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "~5.5 m",
+          "locator": "arXiv:2403.13618, section 2",
+          "note": "Each detection plane. The paper calls the system the Muon Identifier, its later name.",
+          "quote": "Each detection plane is ∼5.5 m wide and ∼6.5 m tall",
+          "sources": [
+            "src:alice-muon-identifier-rpc-arxiv-2024"
+          ],
+          "unit": "m",
+          "value": 5.5,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "16 120 mm",
+          "locator": "JINST 3 S08002, table 4.1, Trigger chambers, row Longitudinal position of stations",
+          "note": "Distance from the collision point towards the muon arm.",
+          "quote": "−z = 16 120, 17 120 mm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 16120,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "muon-trigger",
+      "name": "Muon trigger chambers",
+      "role": "muon_system",
+      "shape": "plane_stack",
+      "what": "Two stations of flat gas chambers behind an iron wall. Only muons get this far, so a hit here flags a muon."
+    }
+  ],
+  "level": "layered",
+  "not_drawn": [
+    {
+      "name": "Beam pipe outside the central section",
+      "reason": "Conical and copper sections reaching 19 m; the paper prints inner diameters but no wall thickness for them."
+    },
+    {
+      "name": "Electromagnetic calorimeter (EMCal)",
+      "reason": "It covers 107 degrees of the circle at 4.30 to 4.55 m radius, but the papers we read print no length along the beam."
+    },
+    {
+      "name": "Photon Spectrometer (PHOS)",
+      "reason": "Five modules of 1.2 by 1.4 m at 4.6 m radius. The papers we read do not say which side lies along the beam."
+    },
+    {
+      "name": "High-Momentum PID detector (HMPID)",
+      "reason": "Seven flat modules about 5 m from the beam, over about 1 to 59 degrees of the circle. The papers we read print no length along the beam."
+    },
+    {
+      "name": "Front absorber",
+      "reason": "It runs from 0.90 to 5.03 m along the muon arm; we found no radii printed for it."
+    },
+    {
+      "name": "Beam shield",
+      "reason": "A conical absorber tube round the beam pipe; we found no radii printed for it."
+    },
+    {
+      "name": "Muon tracking chambers",
+      "reason": "Five stations at 5.36 to 14.22 m. The paper prints their positions, but no outer sizes."
+    },
+    {
+      "name": "Muon filter (iron wall)",
+      "reason": "It is 1.2 m thick, but we found no width, height or position printed for it."
+    },
+    {
+      "name": "PMD, T0 and V0 detectors",
+      "reason": "Small forward detectors near the beam pipe. Their distances are printed, but we found no inner and outer radius for them."
+    },
+    {
+      "name": "Zero Degree Calorimeters (ZDC)",
+      "reason": "They sit in the accelerator tunnel about 114 m away, outside this model."
+    },
+    {
+      "name": "Cosmic ray detector (ACORDE)",
+      "reason": "Scintillators on top of the L3 magnet; no overall size of the array is printed."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "alice",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

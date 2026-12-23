@@ -1,0 +1,989 @@
+{
+  "configuration": {
+    "sources": [
+      "src:colliders-lhc-lhcb-detector-jinst-2008"
+    ],
+    "text": "LHCb as described in its 2008 detector paper (LHC Runs 1 and 2), before the Upgrade I replacement of its tracking and trigger."
+  },
+  "detector_id": "detector:lhcb",
+  "envelope": {
+    "dims": {
+      "height": {
+        "from_spec": "height"
+      },
+      "length": {
+        "from_spec": "length"
+      },
+      "width": {
+        "from_spec": "width"
+      }
+    },
+    "shape": "box"
+  },
+  "field": [
+    {
+      "id": "dipole-field",
+      "integral": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "field_integral",
+        "display": "4 Tm",
+        "locator": "JINST 3 S08005, section 2.1, Detector layout",
+        "note": "Bending power. Table 4.1 gives 0.1159 and 3.615 Tm for the regions before and after the TT.",
+        "quote": "a warm dipole magnet providing an integrated field of 4 Tm",
+        "sources": [
+          "src:colliders-lhc-lhcb-detector-jinst-2008"
+        ],
+        "unit": "T m",
+        "value": 4,
+        "verified_at": "2026-12-22"
+      },
+      "kind": "dipole",
+      "region": "magnet"
+    }
+  ],
+  "frame": {
+    "origin": "The collision point. z points along the beam into the spectrometer."
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.1 m",
+          "locator": "JINST 3 S08005, section 5.1",
+          "note": "",
+          "quote": "The two detector boxes are placed in a 1.4 m long vacuum vessel with a diameter of 1.1 m.",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 1.1,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.4 m",
+          "locator": "JINST 3 S08005, section 5.1",
+          "note": "",
+          "quote": "The two detector boxes are placed in a 1.4 m long vacuum vessel with a diameter of 1.1 m.",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 1.4,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "velo-vessel",
+      "name": "VELO vacuum vessel",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "Holds the Vertex Locator: silicon sensors around the collision point that find where particles were born. Drawn centred on the collision point; its exact position is not sourced."
+    },
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4000 mm",
+          "locator": "JINST 3 S08005, section 6.1.1, RICH 1 magnetic shielding",
+          "note": "y of (x, y, z).",
+          "quote": "The overall dimensions (x, y, z) of the shield are 1950 mm× 4000 mm×1175 mm.",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 4000,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1950 mm",
+          "locator": "JINST 3 S08005, section 6.1.1, RICH 1 magnetic shielding",
+          "note": "x of (x, y, z): the magnetic shield round the detector.",
+          "quote": "The overall dimensions (x, y, z) of the shield are 1950 mm× 4000 mm×1175 mm.",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 1950,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "990 mm",
+          "locator": "JINST 3 S08005, section 6.1.1, RICH 1",
+          "note": "",
+          "quote": "It is aligned to the LHCb coordinate axes and occupies the region 990 < z < 2165 mm.",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 990,
+          "verified_at": "2026-12-22"
+        },
+        "z_to": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2165 mm",
+          "locator": "JINST 3 S08005, section 6.1.1, RICH 1",
+          "note": "",
+          "quote": "It is aligned to the LHCb coordinate axes and occupies the region 990 < z < 2165 mm.",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 2165,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "rich1",
+      "name": "RICH1 Cherenkov detector",
+      "role": "particle_id",
+      "shape": "box",
+      "what": "Light cones in a gel and a gas tell pions, kaons and protons apart at lower momenta. Drawn as the outline of its iron magnetic shield."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2500 mm",
+          "locator": "JINST 3 S08005, section 6.1.1, RICH 1 magnetic shielding",
+          "note": "",
+          "quote": "the field integral between the IP (z = 0) and the TT (z = 2500 mm) is 0.12 Tm",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 2500,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "2 pairs of layers",
+          "locator": "JINST 3 S08005, section 5.2.1",
+          "note": "",
+          "quote": "the four detection layers are arranged in two pairs, (x,u) and (v,x), that are separated by approximately 27 cm along the LHC beam axis",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        },
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "130 cm",
+          "locator": "JINST 3 S08005, section 5.2, Silicon Tracker",
+          "note": "",
+          "quote": "The TT is a 150 cm wide and 130 cm high planar tracking station that is located upstream of the LHCb dipole magnet",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 130,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "~27 cm",
+          "locator": "JINST 3 S08005, section 5.2.1",
+          "note": "The two pairs are about 27 cm apart along the beam.",
+          "quote": "the four detection layers are arranged in two pairs, (x,u) and (v,x), that are separated by approximately 27 cm along the LHC beam axis",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 27,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "150 cm",
+          "locator": "JINST 3 S08005, section 5.2, Silicon Tracker",
+          "note": "",
+          "quote": "The TT is a 150 cm wide and 130 cm high planar tracking station that is located upstream of the LHCb dipole magnet",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 150,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "tt",
+      "name": "Trigger Tracker (TT)",
+      "role": "tracker",
+      "shape": "plane_stack",
+      "what": "Silicon strip planes before the magnet. They record where charged particles pass before the field bends them further."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "~5 m",
+          "locator": "arXiv:hep-ex/0412046, section 3.2.1",
+          "note": "From a 2004 status report; the detector paper does not state the position.",
+          "quote": "The warm magnet has an aluminium conductor and is centred at z ∼ 5m.",
+          "sources": [
+            "src:lhcb-status-perret-arxiv-2004"
+          ],
+          "unit": "m",
+          "value": 5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "8 m",
+          "locator": "JINST 3 S08005, table 4.1, Measured main parameters of the LHCb magnet",
+          "note": "V in H x V x L: vertical.",
+          "quote": "Overall dimensions H x V x L … 11m x 8 m x 5 m",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 8,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5 m",
+          "locator": "JINST 3 S08005, table 4.1, Measured main parameters of the LHCb magnet",
+          "note": "Table 4.1. A label of 2700 mm on figure 4.1 measures a part of the yoke, not this length.",
+          "quote": "Overall dimensions H x V x L … 11m x 8 m x 5 m",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 5,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "11 m",
+          "locator": "JINST 3 S08005, table 4.1, Measured main parameters of the LHCb magnet",
+          "note": "H in H x V x L: horizontal.",
+          "quote": "Overall dimensions H x V x L … 11m x 8 m x 5 m",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 11,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "magnet",
+      "name": "Dipole magnet",
+      "role": "magnet",
+      "shape": "box",
+      "what": "A warm magnet whose vertical field bends charged particles sideways; the bend gives their momentum. Its central opening is not drawn."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "~8.5 m",
+          "locator": "arXiv:1708.00819, section 8, Use of time information",
+          "note": "The centre of the Outer Tracker.",
+          "quote": "at the centre of the OT - about 8.5 m from the interaction point",
+          "sources": [
+            "src:lhcb-outer-tracker-run2-arxiv-2017"
+          ],
+          "unit": "m",
+          "value": 8.5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4850 mm",
+          "locator": "JINST 3 S08005, section 5.3.1, Detector layout",
+          "note": "Active height of one station.",
+          "quote": "total active area of a station is 5971×4850 mm2",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 4850,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.9 mm",
+          "locator": "JINST 3 S08005, section 5.3.1, Detector layout",
+          "note": "One straw's width: the depth of a station is not printed, so the sheet is that thin.",
+          "quote": "two staggered layers (monolayers) of drift-tubes with inner diameters of 4.9 mm",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 4.9,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5971 mm",
+          "locator": "JINST 3 S08005, section 5.3.1, Detector layout",
+          "note": "Active width of one station.",
+          "quote": "total active area of a station is 5971×4850 mm2",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 5971,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "t-stations",
+      "name": "Tracking stations T1 to T3",
+      "role": "tracker",
+      "shape": "box",
+      "what": "Straw tubes and silicon strips measure tracks behind the magnet. One thin sheet stands for all three stations, at the centre of the outer tracker; their separate places are not printed."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1210 cm",
+          "locator": "JINST 3 S08005, table 6.5, column M1, row z",
+          "note": "Distance of the station from the collision point.",
+          "quote": "1210\n384\n320",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 1210,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "beyond_envelope": "The published 21 m length is not centred on the collision point; the outline is drawn centred, so this part reaches past it.",
+      "dims": {
+        "half_height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "320 cm",
+          "locator": "JINST 3 S08005, table 6.5, column M1, row ∆y",
+          "note": "A quarter of the station is this high, so it is the half-height.",
+          "quote": "1210\n384\n320",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 320,
+          "verified_at": "2026-12-22"
+        },
+        "half_width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "384 cm",
+          "locator": "JINST 3 S08005, table 6.5, column M1, row ∆x",
+          "note": "A quarter of the station is this wide, so it is the half-width.",
+          "quote": "1210\n384\n320",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 384,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5 mm",
+          "locator": "JINST 3 S08005, section 6.3, Multi-wire proportional chambers",
+          "note": "One gas gap: a station's depth is not printed, so the sheet is that thin.",
+          "quote": "symmetrically placed in a 5 mm gas gap",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "m1",
+      "name": "Muon station M1",
+      "role": "muon_system",
+      "shape": "box",
+      "what": "Gas chambers in front of the calorimeters. They sharpen the first estimate of a muon's momentum. Drawn as one thin sheet."
+    },
+    {
+      "beyond_envelope": "The published 21 m length is not centred on the collision point; the outline is drawn centred, so this part reaches past it.",
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.2 m",
+          "locator": "JINST 3 S08005, section 6.2.3, The pad/preshower detector",
+          "note": "Sensitive height.",
+          "quote": "The sensitive area of the detector is 7.6 m wide and 6.2 m high.",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 6.2,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "7.6 m",
+          "locator": "JINST 3 S08005, section 6.2.3, The pad/preshower detector",
+          "note": "Sensitive width.",
+          "quote": "The sensitive area of the detector is 7.6 m wide and 6.2 m high.",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 7.6,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "bound": "m1.z1"
+        },
+        "z_to": {
+          "bound": "ecal.z0"
+        }
+      },
+      "ghost_reason": "No position is printed. It sits between the first muon station and the electromagnetic calorimeter, in a space the paper calls 180 mm.",
+      "id": "spd-ps",
+      "name": "Scintillator pad and preshower (SPD/PS)",
+      "role": "em_calorimeter",
+      "shape": "box",
+      "what": "Two planes of scintillator pads with a lead sheet between them. They help tell electrons, photons and pions apart before the calorimeter."
+    },
+    {
+      "beyond_envelope": "The published 21 m length is not centred on the collision point; the outline is drawn centred, so this part reaches past it.",
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "630 cm",
+          "locator": "JINST 3 S08005, table 6.4, outer section, y",
+          "note": "y of x × y.",
+          "quote": "Outer dimension, x × y, cm2 … 776 × 630",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 630,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "42 cm",
+          "locator": "JINST 3 S08005, section 6.2.4",
+          "note": "Depth of the lead and scintillator stack.",
+          "quote": "the 66 Pb and scintillator layers form a 42 cm stack corresponding to 25 X0",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 42,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "776 cm",
+          "locator": "JINST 3 S08005, table 6.4, outer section, x",
+          "note": "x of x × y.",
+          "quote": "Outer dimension, x × y, cm2 … 776 × 630",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 776,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "12.5 m",
+          "locator": "JINST 3 S08005, section 6.2.4",
+          "note": "",
+          "quote": "is placed at 12.5 m from the interaction point",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 12.5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "hole": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "65 cm",
+          "locator": "JINST 3 S08005, table 6.4, inner section, y",
+          "note": "Opening round the beam.",
+          "quote": "Inner dimension, x × y, cm2 … 65 × 65",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 65,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "65 cm",
+          "locator": "JINST 3 S08005, table 6.4, inner section, x",
+          "note": "Opening round the beam.",
+          "quote": "Inner dimension, x × y, cm2 … 65 × 65",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 65,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "ecal",
+      "name": "Electromagnetic calorimeter (ECAL)",
+      "role": "em_calorimeter",
+      "shape": "box",
+      "what": "A wall of lead and scintillator tiles that stops electrons and photons and measures their energy."
+    },
+    {
+      "beyond_envelope": "The published 21 m length is not centred on the collision point; the outline is drawn centred, so this part reaches past it.",
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.8 m",
+          "locator": "JINST 3 S08005, section 6.2.5, Hadron calorimeter",
+          "note": "The sentence gives 8.4 m as the height and 6.8 m as the width, but the same section gives ±4202 mm in x (horizontal) and ±3414 mm in y, so 8.4 m is drawn as the width.",
+          "quote": "positioned at a distance from the interaction point of z=13.33 m with dimensions of 8.4 m in height, 6.8 m in width and 1.65 m in depth",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 6.8,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.65 m",
+          "locator": "JINST 3 S08005, section 6.2.5, Hadron calorimeter",
+          "note": "",
+          "quote": "positioned at a distance from the interaction point of z=13.33 m with dimensions of 8.4 m in height, 6.8 m in width and 1.65 m in depth",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 1.65,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "8.4 m",
+          "locator": "JINST 3 S08005, section 6.2.5, Hadron calorimeter",
+          "note": "The sentence gives 8.4 m as the height and 6.8 m as the width, but the same section gives ±4202 mm in x (horizontal) and ±3414 mm in y, so 8.4 m is drawn as the width.",
+          "quote": "positioned at a distance from the interaction point of z=13.33 m with dimensions of 8.4 m in height, 6.8 m in width and 1.65 m in depth",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 8.4,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "13.33 m",
+          "locator": "JINST 3 S08005, section 6.2.5, Hadron calorimeter",
+          "note": "",
+          "quote": "positioned at a distance from the interaction point of z=13.33 m with dimensions of 8.4 m in height, 6.8 m in width and 1.65 m in depth",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "m",
+          "value": 13.33,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "hcal",
+      "name": "Hadron calorimeter (HCAL)",
+      "role": "hadron_calorimeter",
+      "shape": "box",
+      "what": "A wall of iron and scintillator tiles that stops hadrons such as pions and protons and samples their energy."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1527 cm",
+          "locator": "JINST 3 S08005, table 6.5, column M2, row z",
+          "note": "Distance of the station from the collision point.",
+          "quote": "M2\n1527\n480\n400",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 1527,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "beyond_envelope": "The published 21 m length is not centred on the collision point; the outline is drawn centred, so this part reaches past it.",
+      "dims": {
+        "half_height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "400 cm",
+          "locator": "JINST 3 S08005, table 6.5, column M2, row ∆y",
+          "note": "A quarter of the station is this high, so it is the half-height.",
+          "quote": "M2\n1527\n480\n400",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 400,
+          "verified_at": "2026-12-22"
+        },
+        "half_width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "480 cm",
+          "locator": "JINST 3 S08005, table 6.5, column M2, row ∆x",
+          "note": "A quarter of the station is this wide, so it is the half-width.",
+          "quote": "M2\n1527\n480\n400",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 480,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5 mm",
+          "locator": "JINST 3 S08005, section 6.3, Multi-wire proportional chambers",
+          "note": "One gas gap: a station's depth is not printed, so the sheet is that thin.",
+          "quote": "symmetrically placed in a 5 mm gas gap",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "m2",
+      "name": "Muon station M2",
+      "role": "muon_system",
+      "shape": "box",
+      "what": "Gas chambers behind thick iron. Muons are the particles that get this far. Drawn as one thin sheet."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1647 cm",
+          "locator": "JINST 3 S08005, table 6.5, column M3, row z",
+          "note": "Distance of the station from the collision point.",
+          "quote": "M3\n1647\n518\n432",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 1647,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "beyond_envelope": "The published 21 m length is not centred on the collision point; the outline is drawn centred, so this part reaches past it.",
+      "dims": {
+        "half_height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "432 cm",
+          "locator": "JINST 3 S08005, table 6.5, column M3, row ∆y",
+          "note": "A quarter of the station is this high, so it is the half-height.",
+          "quote": "M3\n1647\n518\n432",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 432,
+          "verified_at": "2026-12-22"
+        },
+        "half_width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "518 cm",
+          "locator": "JINST 3 S08005, table 6.5, column M3, row ∆x",
+          "note": "A quarter of the station is this wide, so it is the half-width.",
+          "quote": "M3\n1647\n518\n432",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 518,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5 mm",
+          "locator": "JINST 3 S08005, section 6.3, Multi-wire proportional chambers",
+          "note": "One gas gap: a station's depth is not printed, so the sheet is that thin.",
+          "quote": "symmetrically placed in a 5 mm gas gap",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "m3",
+      "name": "Muon station M3",
+      "role": "muon_system",
+      "shape": "box",
+      "what": "Gas chambers behind thick iron. Muons are the particles that get this far. Drawn as one thin sheet."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1767 cm",
+          "locator": "JINST 3 S08005, table 6.5, column M4, row z",
+          "note": "Distance of the station from the collision point.",
+          "quote": "M4\n1767\n556\n464",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 1767,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "beyond_envelope": "The published 21 m length is not centred on the collision point; the outline is drawn centred, so this part reaches past it.",
+      "dims": {
+        "half_height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "464 cm",
+          "locator": "JINST 3 S08005, table 6.5, column M4, row ∆y",
+          "note": "A quarter of the station is this high, so it is the half-height.",
+          "quote": "M4\n1767\n556\n464",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 464,
+          "verified_at": "2026-12-22"
+        },
+        "half_width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "556 cm",
+          "locator": "JINST 3 S08005, table 6.5, column M4, row ∆x",
+          "note": "A quarter of the station is this wide, so it is the half-width.",
+          "quote": "M4\n1767\n556\n464",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 556,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5 mm",
+          "locator": "JINST 3 S08005, section 6.3, Multi-wire proportional chambers",
+          "note": "One gas gap: a station's depth is not printed, so the sheet is that thin.",
+          "quote": "symmetrically placed in a 5 mm gas gap",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "m4",
+      "name": "Muon station M4",
+      "role": "muon_system",
+      "shape": "box",
+      "what": "Gas chambers behind thick iron. Muons are the particles that get this far. Drawn as one thin sheet."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1887 cm",
+          "locator": "JINST 3 S08005, table 6.5, column M5, row z",
+          "note": "Distance of the station from the collision point.",
+          "quote": "M5\n1887\n594\n495",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 1887,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "beyond_envelope": "The published 21 m length is not centred on the collision point; the outline is drawn centred, so this part reaches past it.",
+      "dims": {
+        "half_height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "495 cm",
+          "locator": "JINST 3 S08005, table 6.5, column M5, row ∆y",
+          "note": "A quarter of the station is this high, so it is the half-height.",
+          "quote": "M5\n1887\n594\n495",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 495,
+          "verified_at": "2026-12-22"
+        },
+        "half_width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "594 cm",
+          "locator": "JINST 3 S08005, table 6.5, column M5, row ∆x",
+          "note": "A quarter of the station is this wide, so it is the half-width.",
+          "quote": "M5\n1887\n594\n495",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 594,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5 mm",
+          "locator": "JINST 3 S08005, section 6.3, Multi-wire proportional chambers",
+          "note": "One gas gap: a station's depth is not printed, so the sheet is that thin.",
+          "quote": "symmetrically placed in a 5 mm gas gap",
+          "sources": [
+            "src:colliders-lhc-lhcb-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "m5",
+      "name": "Muon station M5",
+      "role": "muon_system",
+      "shape": "box",
+      "what": "Gas chambers behind thick iron. Muons are the particles that get this far. Drawn as one thin sheet."
+    }
+  ],
+  "level": "layered",
+  "not_drawn": [
+    {
+      "name": "Beam pipe",
+      "reason": "A 19 m chain of cones; the paper gives opening angles, not radii at stated places."
+    },
+    {
+      "name": "RICH2",
+      "reason": "It starts 9.5 m out, is 2.33 m deep and a drawing labels it 7.2 m high, but we found no width printed."
+    },
+    {
+      "name": "Iron muon filters",
+      "reason": "Iron walls 80 cm thick between the muon stations; no width, height or position is printed."
+    },
+    {
+      "name": "Magnet coils and pole gap",
+      "reason": "The magnet is drawn as a solid block: the paper prints no size for the gap between its poles."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "lhcb",
+  "template": "forward-spectrometer",
+  "type": "detector_model"
+}
