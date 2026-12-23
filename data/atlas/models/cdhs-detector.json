@@ -1,0 +1,42 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cdhs-hep-ex9707015"
+    ],
+    "text": "The upgraded CDHS detector, as used by CDHSW and described in a 1998 review."
+  },
+  "detector_id": "detector:cdhs-detector",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the calorimeter"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "from_spec": "diameter"
+        },
+        "length": {
+          "from_spec": "length"
+        }
+      },
+      "id": "detector",
+      "name": "Magnetised iron calorimeter",
+      "role": "hadron_calorimeter",
+      "shape": "tube",
+      "what": "Magnetised iron plates with scintillators and drift chambers between them measure the particle shower and bend the muon."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Individual iron plates, scintillators and drift chambers",
+      "reason": "This outline shows the calorimeter as one solid."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "cdhs-detector",
+  "template": "plane-stack",
+  "type": "detector_model"
+}
