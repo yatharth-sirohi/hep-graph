@@ -6,9 +6,9 @@
 // right, y up. Shapes are drawn as sections through the middle; nothing is cut away.
 
 import { PERSON_HEIGHT_M } from '../views/scale-detectors.js';
-import { WORDS, formatNumber } from './describe.js';
+import { WORDS, formatNumber, ghostWords } from './describe.js';
 import { ROLES, roleColour, roleLabel, stageColours } from './palette.js';
-import { DRAWING, azimuthSpans, boundsOf, geomBounds, planeCentres, solidsOf, spanAngles, stringLayout } from './shapes.js';
+import { DRAWING, azimuthSpans, boundsOf, geomBounds, outlineOnlyIds, planeCentres, solidsOf, spanAngles, stringLayout } from './shapes.js';
 
 const rect = (u0, u1, v0, v1) => ({ type: 'polygon', points: [[u0, v0], [u1, v0], [u1, v1], [u0, v1]] });
 const ringPoints = (cu, cv, r, n = 72) => Array.from({ length: n }, (_, i) => {
@@ -224,6 +224,7 @@ function outlines(geom, view, hostGeom) {
 export function flatOutlines(bundle, { view = 'side', hidden = [] } = {}) {
   const skip = new Set(hidden);
   const geoms = new Map(bundle.layers.map((l) => [l.id, l.geom]));
+  const outlined = new Set(outlineOnlyIds(bundle));
   const h = view === 'end' ? 0 : 2;
   return bundle.layers.filter((l) => !skip.has(l.id)).map((layer) => {
     const hostGeom = geoms.get(layer.geom.on) ?? null;
@@ -233,6 +234,9 @@ export function flatOutlines(bundle, { view = 'side', hidden = [] } = {}) {
       name: layer.name,
       role: layer.role,
       ghost: Boolean(layer.ghost),
+      ghostWords: layer.ghost ? ghostWords(layer) : '',
+      open: Boolean(layer.geom.open), // an open frame drawn as a box: see-through
+      outline: outlined.has(layer.id),
       area: (box.max[h] - box.min[h]) * (box.max[1] - box.min[1]),
       shapes: outlines(layer.geom, view, hostGeom),
     };
@@ -371,11 +375,11 @@ export function flatSvg(bundle, {
     const colour = roleColour(layer.role, theme);
     const chosen = layer.id === selected;
     const faded = selected && !chosen;
-    const fill = layer.ghost ? 0.15 : 0.55;
+    const fill = layer.outline ? 0 : layer.ghost || layer.open ? 0.15 : 0.55;
     const stroke = chosen ? colours.selected : colour;
     const dash = layer.ghost && !chosen ? ' stroke-dasharray="5 4"' : '';
     out.push(`<g data-layer="${esc(layer.id)}"${layer.ghost ? ' data-ghost="1"' : ''}${faded ? ' opacity="0.35"' : ''}>`
-      + `<title>${esc(`${layer.name}. ${roleLabel(layer.role)}.${layer.ghost ? ` ${WORDS.sizeNotSourced}` : ''}`)}</title>`);
+      + `<title>${esc(`${layer.name}. ${roleLabel(layer.role)}.${layer.ghost ? ` ${layer.ghostWords}` : ''}`)}</title>`);
     for (const s of layer.shapes) {
       if (s.type === 'line') {
         out.push(`<line x1="${X(s.from[0])}" y1="${Y(s.from[1])}" x2="${X(s.to[0])}" y2="${Y(s.to[1])}" stroke="${stroke}" stroke-width="${chosen ? 2 : 1}"${dash}/>`);

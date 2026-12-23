@@ -41,6 +41,10 @@
 
 .m3-list { margin: 0; padding: 0; list-style: none; }
 .m3-row { display: flex; gap: 4px; margin-bottom: 4px; }
+.m3-group { margin-bottom: 4px; }
+.m3-group summary { cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+.m3-group summary::before { content: "\25B8"; color: var(--muted); }
+.m3-group details[open] > summary::before { content: "\25BE"; }
 .m3-pick, .m3-eye { min-height: 44px; background: var(--panel); color: var(--white); border: 1px solid var(--line); border-radius: var(--radius); font: inherit; cursor: pointer; }
 .m3-pick { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; flex: 1; min-width: 0; padding: 4px 8px; text-align: left; }
 .m3-eye { flex: 0 0 auto; min-width: 52px; font-size: var(--text-sm); }

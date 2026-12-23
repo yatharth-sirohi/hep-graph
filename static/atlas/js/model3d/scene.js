@@ -13,7 +13,7 @@ import { WORDS } from './describe.js';
 import { buildFigure, FIGURES, FIGURES_FROM_M, placeFigures } from './figures.js';
 import { floorY } from './flat.js';
 import { roleColour, stageColours } from './palette.js';
-import { geomBounds, layerAt, solidsOf } from './shapes.js';
+import { geomBounds, layerAt, outlineOnlyIds, solidsOf } from './shapes.js';
 
 /** models.md item 23 / DECISIONS 23: the words for a container drawn see-through. */
 export const SEE_THROUGH_NOTE = 'Drawn see-through so the parts inside can be seen. Its wall thickness is not sourced here.';
@@ -73,6 +73,8 @@ const WALK_TURN = (40 * Math.PI) / 180;
  */
 export function walkYaw(userYaw, pathKind, back) {
   if (pathKind === 'up') return userYaw;
+  // Along a beam that ends at the last part, the turn goes by way of the side not cut away.
+  if (pathKind === 'forward') return userYaw - Math.PI * back;
   const turn = pathKind === 'along' ? WALK_TURN * (1 - back) : 0;
   return userYaw - turn + Math.PI * back;
 }
@@ -81,10 +83,17 @@ export function walkYaw(userYaw, pathKind, back) {
  * The layers of a bundle that are solid, have no sourced wall and enclose another layer:
  * the stage draws them see-through (SEE_THROUGH_NOTE).
  */
+export function forwardWalkPoint(fraction, end, h) {
+  // A forward spectrometer is walked along its beam, downstream from the collision point, on
+  // the side that is cut open; the parts are named from a point just beside the beam.
+  const distance = fraction * 1.25 * end;
+  return { eye: [1.4 * h, h, distance], at: [0.68 * h, 0.6 * h, distance], distance };
+}
+
 export function seeThroughIds(bundle) {
   const geoms = new Map(bundle.layers.map((l) => [l.id, l.geom]));
   const boxes = new Map(bundle.layers.map((l) => [l.id, copies(l.geom, geoms.get(l.geom.on) ?? null)]));
-  return bundle.layers.filter((outer) => !outer.ghost && isSolid(outer.geom) && bundle.layers.some((inner) => {
+  return bundle.layers.filter((outer) => outer.geom.open || !outer.ghost && isSolid(outer.geom) && bundle.layers.some((inner) => {
     if (inner === outer) return false;
     const slack = Math.max(...extents(union(boxes.get(outer.id)))) * 1e-6;
     return boxes.get(inner.id).every((a) => boxes.get(outer.id).some((b) => (
@@ -195,12 +204,14 @@ export function createStage(container, {
   for (const { bundle, offset = [0, 0, 0] } of models) {
     const geoms = new Map(bundle.layers.map((l) => [l.id, l.geom]));
     const through = new Set(seeThroughIds(bundle));
+    const outlined = new Set(outlineOnlyIds(bundle));
     for (const layer of bundle.layers) {
       const hostGeom = geoms.get(layer.geom.on) ?? null;
       const box = shifted(geomBounds(layer.geom, { hostGeom }), offset);
       layers.push({
         id: several ? `${bundle.slug}/${layer.id}` : layer.id,
         layer, bundle, offset, hostGeom, box, visible: true, seeThrough: through.has(layer.id),
+        outline: outlined.has(layer.id),
         group: new Group(), edges: [], lines: [], enlarged: false, drawn: null, opacity: 1, colour: '',
       });
       layerGroup.add(layers.at(-1).group);
@@ -331,7 +342,7 @@ export function createStage(container, {
     const solids = solidsOf(geom, { cut, hostGeom });
     let meshes = solids.meshes;
     let instances = solids.instances;
-    if (instances && geom.kind === 'planes' && instances.offsets.length <= MESH_PLANES) {
+    if (instances && geom.kind === 'planes' && (entry.outline || instances.offsets.length <= MESH_PLANES)) {
       meshes = instances.offsets.map(([dx, dy, dz]) => ({
         positions: instances.mesh.positions.map((v, i) => v + [dx, dy, dz][i % 3]), indices: instances.mesh.indices,
       }));
@@ -341,6 +352,7 @@ export function createStage(container, {
     if (meshes.length) {
       const geometry = meshGeometry(meshes);
       const mesh = new Mesh(geometry, new MeshLambertMaterial({ flatShading: true }));
+      mesh.visible = !entry.outline; // still there to be measured and picked
       entry.group.add(mesh);
       geometry.computeBoundingBox();
       measured.push({ min: geometry.boundingBox.min.toArray(), max: geometry.boundingBox.max.toArray() });
@@ -434,7 +446,7 @@ export function createStage(container, {
         paint(dashed, entry.edges, chosen ? colours.selected : colour, chosen ? 1 : faded ? 0.25 : 0.6);
         if (chosen) paint(solid, entry.edges, colours.selected, 1);
       } else {
-        const bright = isThin(entry) || entry.seeThrough;
+        const bright = (isThin(entry) || entry.seeThrough) && !entry.outline;
         paint(solid, entry.edges, bright ? colour : colours.edge, faded ? 0.35 : entry.seeThrough ? 0.8 : 1);
       }
       paint(solid, entry.lines, colour, faded ? 0.35 : 0.9);
@@ -657,7 +669,9 @@ export function createStage(container, {
   const walkBox = shifted(first.bundle.bounds, first.offset ?? [0, 0, 0]);
   const halfWidth = Math.max(Math.abs(first.bundle.bounds.min[0]), Math.abs(first.bundle.bounds.max[0]));
   function walkHeight() { return Math.min(1.6, halfWidth * 0.1); }
-  const pathKind = first.bundle.template === 'string-array' ? 'up'
+  const forward = first.bundle.template === 'forward-spectrometer';
+  const beamEnd = first.bundle.bounds.max[2];
+  const pathKind = forward ? 'forward' : first.bundle.template === 'string-array' ? 'up'
     : first.bundle.template === 'surface-array' ? 'ground' : UPRIGHT.has(first.bundle.template) ? 'upright' : 'along';
 
   // A string array is walked from the middle of its sensors (of the layer with most
@@ -674,6 +688,11 @@ export function createStage(container, {
       const y = arrayMiddle * (1 - fraction);
       return { eye: [ox + h, oy + y, oz + h], at: [0, y, 0], distance: y - arrayMiddle };
     }
+    if (pathKind === 'forward') {
+      const point = forwardWalkPoint(fraction, beamEnd, h);
+      const moved = (p) => [ox + p[0], oy + p[1], oz + p[2]];
+      return { eye: moved(point.eye), at: point.at, distance: point.distance };
+    }
     // A ground array is kilometres across: the path is fine near the centre and coarse far out.
     const distance = (pathKind === 'ground' ? fraction ** 3 : fraction) * 1.6 * halfWidth;
     if (pathKind === 'ground') return { eye: [ox + distance, 1.6, oz], at: [distance, 0.5, 0], distance };
@@ -686,7 +705,10 @@ export function createStage(container, {
     camera.position.fromArray(eye);
     // Outside the detector the eye comes round, so that the walk ends looking back at it
     // (down at it, from the top of a string array).
+    // Along a beam it turns at the last part, by way of the side that is not cut away: there
+    // is nothing further on to look at.
     const out = pathKind === 'up' ? (walk.fraction - 0.625) / 0.375
+      : pathKind === 'forward' ? (walkPoint(walk.fraction).distance - 0.94 * beamEnd) / (0.1 * beamEnd)
       : (walkPoint(walk.fraction).distance - halfWidth) / (0.6 * halfWidth);
     const t = Math.min(Math.max(out, 0), 1);
     const back = t * t * (3 - 2 * t);
@@ -716,7 +738,7 @@ export function createStage(container, {
     if (!walk) {
       move = null;
       walk = {
-        fraction, yaw: -Math.PI / 2, pitch: -0.18,
+        fraction, yaw: pathKind === 'forward' ? Math.PI - 0.25 : -Math.PI / 2, pitch: -0.18,
         saved: { cut, position: camera.position.clone(), target: controls.target.clone() },
       };
       controls.enabled = false;
@@ -784,7 +806,7 @@ export function createStage(container, {
       }
       if (distance < Infinity) {
         // A faint or see-through part is looked through: it answers only when nothing solid does.
-        hits.push({ entry, distance, faint: entry.layer.ghost || entry.seeThrough });
+        hits.push({ entry, distance, faint: entry.layer.ghost || entry.seeThrough || entry.outline });
       }
     }
     // Parts that share a face: the smaller one is the one seen (see the depth offsets).
@@ -853,7 +875,7 @@ export function createStage(container, {
       background: `#${renderer.getClearColor(new Color()).getHexString()}`,
       camera: { position: camera.position.toArray(), target: controls.target.toArray() },
       layers: layers.map((e) => ({
-        id: e.id, role: e.layer.role, ghost: Boolean(e.layer.ghost), seeThrough: e.seeThrough,
+        id: e.id, role: e.layer.role, ghost: Boolean(e.layer.ghost), seeThrough: e.seeThrough, outline: e.outline,
         enlarged: e.enlarged, visible: e.visible, opacity: e.opacity, colour: e.colour,
         units: e.units, strings: e.lines.length / 6,
         box: e.drawn && { min: [...e.drawn.min], max: [...e.drawn.max] },

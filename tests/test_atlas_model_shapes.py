@@ -489,7 +489,7 @@ console.log(JSON.stringify({ side, end, svg, fixed, path, all: all.map((a) => ({
     assert (feet - (float(person[2]) - float(person[3]))) / k == pytest.approx(1.8, rel=0.01)
     bar = re.search(r'data-scalebar="([\d.]+)" d="M[\d.]+ [\d.]+v8h([\d.]+)v-8"', svg)
     assert float(bar[2]) / float(bar[1]) == pytest.approx(k, rel=0.001)
-    assert "Person, 1.8 m" in svg and "Faint parts have no sourced size." in svg
+    assert "Person, 1.8 m" in svg and "Faint parts have no fully sourced size." in svg
     assert 'aria-label="Fixture collider is a made-up model for tests."' in svg
     assert got["fixed"]["pxPerM"] == k
     # a path drawn over the end view stays inside the picture

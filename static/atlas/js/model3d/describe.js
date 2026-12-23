@@ -19,6 +19,7 @@ export const WORDS = Object.freeze({
   next: 'Next part',
   notDrawn: 'Not drawn',
   sizeNotSourced: 'Size not sourced.',
+  sizePartlySourced: 'Size only partly sourced.',
   ghostDrawing: 'It is drawn faintly, filling the space between its neighbours.',
   evidence: 'Where these numbers come from',
   sourcesFailed: 'The sources did not load. Try again.',
@@ -35,7 +36,7 @@ export const WORDS = Object.freeze({
   stopped: 'The 3D view stopped. Reload to try again.',
   method: 'Every solid shape is drawn at one scale, in metres, from the numbers quoted beside it. '
     + 'Faint shapes have no sourced size. Colours show what a part does; they are not its real colours.',
-  faintNote: 'Faint parts have no sourced size.',
+  faintNote: 'Faint parts have no fully sourced size.',
   enlargedNote: 'Stations are marked larger than they are.',
   thinned: 'Sensors are thinned, so the inside shows:',
 });
@@ -45,7 +46,7 @@ const SPECTROMETERS = new Set(['forward-spectrometer', 'long-spectrometer']);
 
 /** The heading of the list of parts, by the model's template. */
 export function listHeading(template) {
-  if (ARRAYS.has(template)) return 'Parts';
+  if (ARRAYS.has(template) || template === 'plane-stack') return 'Parts';
   return SPECTROMETERS.has(template) ? 'Parts, along the beam' : 'Parts, from the inside out';
 }
 
@@ -92,7 +93,40 @@ export function factPhrase(fact) {
   return label ? `${label} ${display}` : display;
 }
 
-const detail = (layer) => (layer.ghost ? 'size not sourced' : factPhrase(layer.facts?.[0]));
+/** What is said of a faint part: it may still have a sourced width or height of its own. */
+export function ghostWords(layer) {
+  const partly = (layer.facts ?? []).some((f) => f.label !== 'Number' && !String(f.label).startsWith('Position'));
+  return partly ? WORDS.sizePartlySourced : WORDS.sizeNotSourced;
+}
+
+/** The notes under a part's numbers; a part is not said to be see-through twice. */
+export function panelNotes(layer, extraNote) {
+  const twice = layer.drawn_note?.includes('Drawn see-through');
+  return [layer.drawn_note, twice ? null : extraNote, layer.beyond_envelope].filter(Boolean);
+}
+
+/** A field as said: a peak is the most it reaches, not what it is. */
+export function fieldText(field) {
+  const display = field.quantity.display;
+  return field.peak && !/^(up to|at most|peak|max)/i.test(display) ? `up to ${display}` : display;
+}
+
+/** The list's rows: a part each, and one row holding the parts that share a `group`. */
+export function listRows(layers) {
+  const rows = [];
+  const groups = new Map();
+  for (const layer of layers) {
+    if (!layer.group) rows.push({ layer });
+    else if (groups.has(layer.group)) groups.get(layer.group).layers.push(layer);
+    else {
+      groups.set(layer.group, { group: layer.group, layers: [layer] });
+      rows.push(groups.get(layer.group));
+    }
+  }
+  return rows;
+}
+
+const detail = (layer) => (layer.ghost ? ghostWords(layer).slice(0, -1).toLowerCase() : factPhrase(layer.facts?.[0]));
 
 /** The second line of a part's row: "Magnet · 6.3 m inside". */
 export function rowDetail(layer) {

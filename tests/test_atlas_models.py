@@ -738,6 +738,9 @@ def test_novas_blocks_touch_and_say_their_length(atlas):
     assert blocks["thickness"] == blocks["pitch"] == 2.141
     assert blocks["z1"] - blocks["z0"] == pytest.approx(28 * 2.141)
     assert "28 blocks, 15.6 m wide, 15.6 m tall and 59.9 m long" in out["text"]
+    assert "The parts:" in out["text"] and "From the inside out" not in out["text"]
+    labels = [f["label"] for row in out["layers"] if row["id"] == "blocks" for f in row["facts"]]
+    assert "Spacing" in labels and "Spacing between planes" not in labels
 
 
 def test_a_stack_is_said_in_the_counts_own_words(atlas):
@@ -1115,3 +1118,54 @@ def test_a_stack_with_a_spacing_is_said_as_long_as_all_its_spacings(atlas):
     nova = models.resolve(atlas.models["nova-near-detector"], atlas.get("detector:nova-near-detector"))
     assert nova["size_text"] == "17.1 m long, 4.2 m across"
     assert "17.1 m long" in nova["text"] and "15.6" not in nova["text"]
+
+
+# ------------------------------------------------ sheets, open frames, groups, size notes
+
+def test_a_sheet_is_placed_but_its_depth_is_never_said(atlas, context):
+    rec = record()
+    rec.pop("envelope")
+    rec.pop("field")
+    rec.pop("muon_loss")
+    rec["template"] = "forward-spectrometer"
+    rec["layers"] = [layer("chambers", "box", {"width": q(9.6), "height": q(8)}, "muon_system",
+                           sheet=True, at={"z": q(15)}),
+                     layer("frame", "box", {"width": q(11), "height": q(8), "length": q(2)}, "magnet",
+                           opening_not_drawn=True, at={"z": q(5)})]
+    assert [f for f in findings(atlas, context, rec) if f[2] == "error"] == []
+    out = built(atlas, rec)
+    sheet, frame = out["layers"]
+    assert sheet["geom"]["sheet"] and sheet["drawn_note"].startswith(models.NOTE_SHEET)
+    assert [f["label"] for f in sheet["facts"]][:2] == ["Width", "Height"]
+    assert "9.6 m wide and 8 m tall." in out["text"]
+    assert frame["geom"]["open"] and frame["drawn_note"] == models.NOTE_OPEN
+    rec["layers"][0]["dims"]["length"] = q(5, "mm")
+    assert [f for f in findings(atlas, context, rec) if f[2] == "error"]
+
+
+def test_a_forward_spectrometer_is_not_measured_against_an_uncentred_length(atlas, context):
+    rec = record()
+    rec.pop("field")
+    rec.pop("muon_loss")
+    rec["envelope"] = {"shape": "box", "dims": {"width": q(10), "height": q(10), "length": q(20)}}
+    rec["layers"] = [layer(name, "box", {"width": q(8), "height": q(8), "length": q(1)}, at={"z": q(z)})
+                    for name, z in (("near", 3), ("far", 18))]
+    errors = lambda: [f for f in findings(atlas, context, rec) if f[2] == "error"]  # noqa: E731
+    assert errors()
+    rec["template"] = "forward-spectrometer"
+    assert errors() == []
+
+
+def test_the_flagships_say_no_more_than_their_papers(atlas):
+    def made(slug):
+        return models.resolve(atlas.models[slug], atlas.get(f"detector:{slug}"), atlas.get)
+
+    lhcb = made("lhcb")
+    assert "5 mm" not in lhcb["text"] and "size is only partly sourced" in lhcb["text"]
+    katrin = made("katrin")
+    note = "The whole beam line is about 70 m long."
+    assert note in katrin["size_note"] and note in katrin["text"]
+    assert "14 air coils (magnet): each" in katrin["text"] and "Air coil 3 of 14" not in katrin["text"]
+    files = models.build_bundles(atlas)
+    assert note in models.pages(files)["view/model/katrin"][1]
+    assert "2 pairs of layers" in lhcb["text"]

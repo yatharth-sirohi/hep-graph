@@ -6,7 +6,9 @@
 // locator and sources); nothing is converted or computed here.
 
 import { renderEvidenceItem } from '../provenance.js';
-import { WORDS, listHeading, rowDetail, visibilityLabel } from './describe.js';
+import {
+  WORDS, fieldText, ghostWords, listHeading, listRows, panelNotes, rowDetail, visibilityLabel,
+} from './describe.js';
 import { roleColour, roleLabel } from './palette.js';
 
 export function h(tag, attrs = {}, children = []) {
@@ -31,7 +33,8 @@ export function h(tag, attrs = {}, children = []) {
 export function createLayerList({ bundle, onPick, onToggle }) {
   const rows = new Map();
   const list = h('ul', { class: 'm3-list', id: 'm3-list' });
-  for (const layer of bundle.layers) {
+  const groups = []; // {details, swatch, layers}
+  const addRow = (layer, into) => {
     const swatch = h('span', { class: 'm3-swatch', 'aria-hidden': 'true' });
     const pick = h('button', {
       type: 'button', class: 'm3-pick', 'data-layer': layer.id, 'aria-pressed': 'false',
@@ -41,7 +44,19 @@ export function createLayerList({ bundle, onPick, onToggle }) {
     eye.addEventListener('click', () => onToggle(layer.id));
     const row = h('li', { class: `m3-row${layer.ghost ? ' is-ghost' : ''}` }, [pick, eye]);
     rows.set(layer.id, { layer, row, pick, eye, swatch });
-    list.append(row);
+    into.append(row);
+  };
+  for (const item of listRows(bundle.layers)) {
+    if (item.layer) {
+      addRow(item.layer, list);
+      continue;
+    }
+    const swatch = h('span', { class: 'm3-swatch', 'aria-hidden': 'true' });
+    const inner = h('ul', { class: 'm3-list' });
+    for (const layer of item.layers) addRow(layer, inner);
+    const details = h('details', {}, [h('summary', {}, [swatch, item.group]), inner]);
+    groups.push({ details, swatch, layers: item.layers });
+    list.append(h('li', { class: 'm3-group' }, details));
   }
   const element = h('div', { class: 'm3-parts' }, [
     h('h3', { class: 'm3-heading', id: 'm3-list-heading' }, listHeading(bundle.template)),
@@ -54,6 +69,8 @@ export function createLayerList({ bundle, onPick, onToggle }) {
   return {
     element,
     update({ selected, hidden }) {
+      // The chosen part's row is shown, also when it was chosen on the picture.
+      for (const { details, layers } of groups) if (layers.some((l) => l.id === selected)) details.open = true;
       for (const [id, { layer, row, pick, eye }] of rows) {
         const visible = !hidden.has(id);
         pick.setAttribute('aria-pressed', String(id === selected));
@@ -65,6 +82,7 @@ export function createLayerList({ bundle, onPick, onToggle }) {
     },
     setTheme(theme) {
       for (const { layer, swatch } of rows.values()) swatch.style.background = roleColour(layer.role, theme);
+      for (const { layers, swatch } of groups) swatch.style.background = roleColour(layers[0].role, theme);
     },
   };
 }
@@ -85,7 +103,9 @@ export function layerClaims(bundle, layer) {
   const claims = layer.facts.map((f) => evidence(f.label, f.quantity));
   if (layer.material) claims.push(evidence('Material', layer.material));
   for (const field of bundle.field ?? []) {
-    if (field.region === layer.id) claims.push(evidence(fieldLabel(field), field.quantity));
+    if (field.region === layer.id) {
+      claims.push(evidence(fieldLabel(field), { ...field.quantity, display: fieldText(field) }));
+    }
   }
   return claims;
 }
@@ -152,7 +172,7 @@ export function createLayerPanel({ bundle, loadSources, onStep }) {
       const facts = layer.facts.map((f) => [f.label, f.quantity.display]);
       if (layer.material) facts.push(['Material', layer.material.display ?? layer.material.value]);
       for (const field of bundle.field ?? []) {
-        if (field.region === layer.id) facts.push([fieldLabel(field), field.quantity.display]);
+        if (field.region === layer.id) facts.push([fieldLabel(field), fieldText(field)]);
       }
       const hadFocus = element.contains(document.activeElement) ? document.activeElement.dataset.step : null;
       element.replaceChildren(
@@ -160,14 +180,14 @@ export function createLayerPanel({ bundle, loadSources, onStep }) {
           heading,
           h('p', { class: 'm3-role' }, roleLabel(layer.role)),
           layer.ghost ? h('p', { class: 'm3-ghost' }, [
-            h('strong', {}, WORDS.sizeNotSourced),
+            h('strong', {}, ghostWords(layer)),
             ` ${[layer.ghost_reason, WORDS.ghostDrawing].filter(Boolean).join(' ')}`,
           ]) : null,
           h('p', {}, layer.what),
           facts.length ? h('dl', { class: 'm3-facts' }, facts.map(([label, value]) => h('div', {}, [
             h('dt', {}, `${label}:`), ' ', h('dd', {}, value),
           ]))) : null,
-          ...[layer.drawn_note, extraNote, layer.beyond_envelope].filter(Boolean)
+          ...panelNotes(layer, extraNote)
             .map((note) => h('p', { class: 'm3-note' }, note)),
           layer.facts.length || layer.material || (bundle.field ?? []).some((f) => f.region === id)
             ? evidenceDetails(layerClaims(bundle, layer), loadSources) : null,

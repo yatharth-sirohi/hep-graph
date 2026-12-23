@@ -16,6 +16,8 @@
 //   cone          axis, r_from (at z0), r_to (at z1), z0, z1; wall (absent = solid)
 //   box           x0, x1, y0, y1, z0, z1; wall (absent = solid; a walled box is closed);
 //                 hole [width, height]: a beam hole along z through the middle
+//                 sheet: true: the depth is not sourced (a thin one is drawn and never said)
+//                 open: true: an open frame whose opening is not sourced (drawn see-through)
 //   planes        x0, x1, y0, y1, z0, z1 (the whole stack), axis 'x'|'y'|'z' (stacking,
 //                 default 'z'), count (planes drawn, at most 400); thickness (absent =
 //                 0.3 of the pitch). pitch (only when sourced): the planes stand exactly
@@ -656,6 +658,22 @@ export function geomBounds(geom, options) {
 const EPS = 1e-9;
 const within = (v, lo, hi) => v >= lo - EPS && v <= hi + EPS;
 
+const SHEET_REACH_M = 0.15;
+
+/**
+ * Plane stacks that fill the space of a stack with more planes (NOvA's blocks around its
+ * planes): solid, neither could be seen, so these are drawn as their outlines only.
+ */
+export function outlineOnlyIds(bundle) {
+  const stacks = bundle.layers.filter((l) => l.geom.kind === 'planes' && !l.ghost)
+    .map((l) => ({ id: l.id, count: l.geom.count, box: geomBounds(l.geom) }));
+  const volume = (min, max) => max.reduce((product, v, i) => product * Math.max(v - min[i], 0), 1);
+  const shared = (a, b) => volume(a.min.map((v, i) => Math.max(v, b.min[i])), a.max.map((v, i) => Math.min(v, b.max[i])));
+  return stacks.filter((a) => stacks.some((b) => b.count > a.count
+    && shared(a.box, b.box) > 0.9 * Math.max(volume(a.box.min, a.box.max), volume(b.box.min, b.box.max))))
+    .map((a) => a.id);
+}
+
 /** Is the point inside this layer's volume (ignoring the cut)? Units and arrays: false. */
 export function containsPoint(geom, point) {
   if (geom.mirror) {
@@ -681,8 +699,12 @@ export function containsPoint(geom, point) {
       return within(t, 0, 1) && within(radius, geom.wall ? r - geom.wall : 0, r);
     }
     case 'sphere': return within(Math.hypot(...p), geom.closed ? 0 : geom.r0 ?? 0, geom.r1);
-    case 'box': case 'dipole': case 'planes':
-      return within(p[0], geom.x0, geom.x1) && within(p[1], geom.y0, geom.y1) && within(p[2], geom.z0, geom.z1);
+    case 'box': case 'dipole': case 'planes': {
+      // A sheet's depth is a drawing: walking, it is met a step to either side.
+      const pad = geom.sheet ? SHEET_REACH_M : 0;
+      return within(p[0], geom.x0, geom.x1) && within(p[1], geom.y0, geom.y1)
+        && within(p[2], geom.z0 - pad, geom.z1 + pad);
+    }
     default: return false;
   }
 }

@@ -262,11 +262,11 @@ const noWebGL = () => {
     assert.ok(ghosts.length >= 2);
     for (const ghost of ghosts) {
       assert.ok(ghost.opacity <= 0.2);
-      assert.match(await page.locator(`.m3-pick[data-layer="${ghost.id}"]`).innerText(), /size not sourced/);
+      assert.match(await page.locator(`.m3-pick[data-layer="${ghost.id}"]`).innerText(), /size (not|only partly) sourced/);
     }
     for (const solid of s.layers.filter((l) => !l.ghost && !l.seeThrough)) assert.equal(solid.opacity, 1, solid.id);
     await page.locator(`.m3-pick[data-layer="${ghosts[0].id}"]`).click();
-    assert.match(await page.locator('.m3-panel .m3-ghost').innerText(), /^Size not sourced\..*drawn faintly/s);
+    assert.match(await page.locator('.m3-panel .m3-ghost').innerText(), /^Size (not|only partly) sourced\..*drawn faintly/s);
     // DECISIONS 2 and 23
     const atlas = await open('/atlas/view/model/atlas');
     assert.match(await atlas.locator('.m3-size-note').innerText(), /46 m/);
@@ -561,7 +561,7 @@ const noWebGL = () => {
       assert.ok(inked(png, [0.15, 0.7]) > 0.05, `only ${inked(png, [0.15, 0.7])} of the figure area is drawn`);
       const lines = (await page.evaluate(() => window.__hepAtlasExport.last.footerLines)).join('\n');
       assert.match(lines, /CMS as described in its 2008 detector paper/);
-      assert.match(lines, /Faint parts have no sourced size\./);
+      assert.match(lines, /Faint parts have no fully sourced size\./);
       assert.match(lines, /Source: The CMS experiment at the CERN LHC\. https?:/);
       assert.equal(await page.locator('.export-holder').count(), 0, 'the holder is removed');
     }
