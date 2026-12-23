@@ -726,6 +726,13 @@ def build_record(spec: dict, stores: dict, data: Path, replace: bool) -> tuple[d
         quote = str(point.get("quote"))
         if point.get("kind") == "value" and not point.get("uncertainties") and re.search(r"±|\\pm", quote):
             notes.append(f"point {point['key']}: the quote has a ± but no uncertainty is entered")
+    here = {(p["panel"], p["series"]) for p in points if p.get("draw") is not False}
+    for other, have in sorted(stores["measurements"].items()):
+        if other != slug and have.get("plot") == spec["plot"] and not have.get("superseded_by") \
+                and spec.get("experiment_id") and have.get("experiment_id") == spec["experiment_id"] \
+                and here & {(p.get("panel"), p.get("series")) for p in have.get("points") or []}:
+            notes.append(f"{other} ({have.get('date')}) is also current in the same series: if the later paper says "
+                         f"it replaces the earlier one, give the earlier file `superseded_by`")
     record = {
         **date, "experiment_id": spec.get("experiment_id"), "experiment_name": spec.get("experiment_name"),
         "label": spec["label"], "paper": {k: paper[k] for k in ("arxiv", "doi", "journal", "title")},
@@ -996,7 +1003,8 @@ def main(argv=None) -> int:
     common.add_argument("--data", default=str(ai.ATLAS), help=argparse.SUPPRESS)
     common.add_argument("--offline", action="store_true", help="read only the cache")
     commands = parser.add_subparsers(dest="command", required=True)
-    one = commands.add_parser("import", parents=[common])
+    one = commands.add_parser("import", parents=[common], epilog=__doc__,
+                              formatter_class=argparse.RawDescriptionHelpFormatter)
     one.add_argument("spec")
     one.add_argument("--dry-run", action="store_true")
     one.add_argument("--replace", action="store_true", help="overwrite a measurement file that differs")

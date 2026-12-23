@@ -271,6 +271,18 @@ def test_a_file_that_differs_is_not_overwritten(cache, data, tmp_path, capsys):
     assert json.loads(target.read_text())["label"] == "Daya Bay (2016)"
 
 
+def test_a_second_current_result_of_one_experiment_is_pointed_out():
+    spec = {**daya_spec(), "slug": "daya-bay-2018-mixing"}
+    stores = am.load_stores(DATA)
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(am, "paper_of", lambda spec, notes: {
+            "arxiv": "1809.02261", "doi": None, "title": "t", "journal": None, "url": "https://arxiv.org/abs/1809.02261",
+            "date": "2018-09-07", "date_kind": "preprint", "date_quote": "q", "date_locator": "l"})
+        patch.setattr(am, "source_texts", lambda record: {record["url"]: DAYA_PAPER})
+        _, _, notes = am.build_record(spec, stores, DATA, False)
+    assert any(note.startswith(f"{DAYA} (2016-10-16) is also current") for note in notes), notes
+
+
 # ------------------------------------------------------------------- numbers and tables
 
 def test_numbers_are_worked_out_from_the_printed_strings():
