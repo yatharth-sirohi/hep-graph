@@ -47,6 +47,7 @@ const PLOTS = Object.fromEntries(Object.values(built).filter((b) => b.panels).ma
 }));
 const PANELS = Object.values(PLOTS).flatMap((plot) => plot.panels.map((panel) => ({ plot, panel })));
 const FILLED = PANELS.filter(({ panel }) => panel.points.length);
+const PLOTS_PAPERS = Object.assign({}, ...Object.values(PLOTS).map((plot) => plot.papers));
 const address = (plot, panel) => `/atlas/view/plot/${plot.plot}${panel.id === "main" ? "" : `/${panel.id}`}`;
 const panelOf = (slug, id = "main") => PLOTS[slug].panels.find((p) => p.id === id);
 
@@ -115,7 +116,7 @@ const results = [];
       const at = /translate\(([-\d.]+) ([-\d.]+)\)/.exec(a.querySelector("g").getAttribute("transform"));
       const shape = a.querySelector(".ch-mark");
       return { id: a.dataset.id, x: Number(at[1]), y: Number(at[2]), arrow: a.querySelector(".ch-arrow")?.getAttribute("d") || null,
-        outline: shape ? `${shape.tagName}:${(shape.getAttribute("d") || "").replace(/[-\d.]+/g, "n")}` : null };
+        outline: shape ? `${shape.tagName}:${(shape.getAttribute("d") || "").replace(/[\d.]+/g, "n")}` : null };
     });
     const pathsOf = (selector) => Object.fromEntries([...svg.querySelectorAll(selector)].map((a) => {
       const line = a.querySelector(".ch-curve-line");
@@ -133,6 +134,7 @@ const results = [];
       // A tick label stands 0.35 of its size under its line.
       yTicks: yTicks.map((t) => [t.textContent, Number(t.previousElementSibling.getAttribute("y1"))]),
       marks, bounds, curves: pathsOf(".ch-curve"),
+      bandLines: Object.fromEntries([...svg.querySelectorAll(".ch-band")].map((a) => [a.dataset.id, Number(a.querySelector(".ch-band-line")?.getAttribute("y1"))])),
       bars: [...svg.querySelectorAll(".ch-bars path:not(.ch-errbar-x):not(.ch-errbar-inner)")].map((p) => p.getAttribute("d")),
       number: null,
     };
@@ -203,7 +205,15 @@ const results = [];
         near(mark.y, ys(point.y), tolY, `${point.id} y`);
       }
     }
-    if (history) assert.equal(chart.marks.length, panel.points.length, `${label}: a mark for each point`);
+    if (history) {
+      // An average or a prediction is a band across the plot, not a mark: its line stands at its value.
+      const isBand = (p) => (p.kind === "value" || p.kind === "interval") && PLOTS_PAPERS[p.from].role !== "data";
+      const bands = panel.points.filter(isBand);
+      assert.equal(chart.marks.length, panel.points.length - bands.length, `${label}: a mark for each point`);
+      for (const point of bands.filter((p) => p.value !== undefined)) {
+        near(chart.bandLines[point.id], ys(point.value - offset), tolY, `${point.id} band line`);
+      }
+    }
   }
 
   const noSideScroll = (page) => page.evaluate(() => {
@@ -234,6 +244,24 @@ const results = [];
       await context.close();
     });
   }
+
+  await check("at 360 px every panel tab is whole", async () => {
+    const { context, page } = await open(null, { size: "phone" });
+    await page.setViewportSize({ width: 360, height: 780 });
+    for (const { plot, panel } of PANELS.filter(({ plot }) => plot.panels.length > 1)) {
+      await page.goto(base + address(plot, panel));
+      await page.locator(".pp-panels a").first().waitFor();
+      const cut = await page.locator(".pp-panels").evaluate((nav) => {
+        const list = nav.querySelector("ul").getBoundingClientRect();
+        return [...nav.querySelectorAll("a")].filter((a) => {
+          const box = a.getBoundingClientRect();
+          return box.left < list.left - 0.5 || box.right > list.right + 0.5 || a.scrollWidth > a.clientWidth;
+        }).map((a) => a.textContent);
+      });
+      assert.deepEqual(cut, [], `${plot.plot}/${panel.id}: tabs cut off`);
+    }
+    await context.close();
+  });
 
   await check("a panel fetches its own file and no other", async () => {
     const { context, page, fetched } = await open("/atlas/view/plot/neutrino-mixing/theta23");
