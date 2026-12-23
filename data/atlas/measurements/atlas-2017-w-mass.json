@@ -1,0 +1,51 @@
+{
+  "date": "2017-01-25",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1701.07240, submission history",
+  "date_quote": "Submitted on 25 Jan 2017 (v1)",
+  "experiment_id": "experiment:atlas",
+  "experiment_name": null,
+  "label": "ATLAS, 7 TeV data (2017)",
+  "paper": {
+    "arxiv": "1701.07240",
+    "doi": "10.1140/epjc/s10052-017-5475-4",
+    "journal": "CERN-EP-2016-305",
+    "title": "Measurement of the $W$-boson mass in pp collisions at $\\sqrt{s}=7$ TeV with the ATLAS detector"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "as_written": "80370",
+      "confidence": "verified",
+      "definition": "First LHC measurement",
+      "key": "mw",
+      "kind": "value",
+      "locator": "arXiv:1701.07240, abstract",
+      "note": "Statistical 7, experimental 11 and modelling 14 MeV.",
+      "panel": "main",
+      "quote": "80370 \\pm 7 \\, (\\textrm{stat.}) \\pm 11 \\, (\\textrm{exp. syst.}) \\pm 14 \\, (\\textrm{mod. syst.}) \\, \\textrm{MeV} &=& 80370 \\pm 19 \\, \\textrm{MeV}",
+      "series": "atlas",
+      "uncertainties": [
+        {
+          "as_written": "19",
+          "minus": 19,
+          "plus": 19,
+          "type": "total"
+        }
+      ],
+      "unit": "MeV",
+      "value": 80370,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:atlas-wmass-measurement-2017",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ATLAS 2017",
+  "slug": "atlas-2017-w-mass",
+  "sources": [
+    "src:atlas-wmass-arxiv-1701-07240"
+  ],
+  "superseded_by": "atlas-2024-w-mass",
+  "type": "measurement"
+}

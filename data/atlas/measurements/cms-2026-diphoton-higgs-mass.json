@@ -1,0 +1,64 @@
+{
+  "date": "2026-07-30",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2607.28396, submission history",
+  "date_quote": "Submitted on 30 Jul 2026 (v1)",
+  "experiment_id": "experiment:cms",
+  "experiment_name": null,
+  "label": "CMS, two photons, Run 1 and Run 2 (2026)",
+  "paper": {
+    "arxiv": "2607.28396",
+    "doi": "10.1016/j.physletb.2026.141105",
+    "journal": "CMS-HIG-24-007, CERN-EP-2026-195",
+    "title": "A measurement of the Higgs boson mass in the diphoton decay channel in proton-proton collisions at $\\sqrt{s}$ = 13 TeV"
+  },
+  "plot": "higgs-mass",
+  "points": [
+    {
+      "as_written": "125.06",
+      "channel": "diphoton",
+      "confidence": "verified",
+      "definition": "H → γγ only, with the 7 and 8 TeV data",
+      "key": "mh",
+      "kind": "value",
+      "locator": "arXiv:2607.28396, abstract",
+      "panel": "main",
+      "priority": 2,
+      "quote": "resulting in $m_\\mathrm{H}$ = 125.06 $\\pm$ 0.14 GeV = 125.06 $\\pm$ 0.09 (stat) $\\pm$ 0.11 (syst) GeV",
+      "series": "cms",
+      "uncertainties": [
+        {
+          "as_written": "0.14",
+          "minus": 0.14,
+          "plus": 0.14,
+          "type": "total"
+        },
+        {
+          "as_written": "0.09",
+          "minus": 0.09,
+          "plus": 0.09,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.11",
+          "minus": 0.11,
+          "plus": 0.11,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 125.06,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CMS γγ 2026",
+  "slug": "cms-2026-diphoton-higgs-mass",
+  "sources": [
+    "src:plots-cms-2026"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

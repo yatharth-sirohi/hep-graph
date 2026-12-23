@@ -1,0 +1,50 @@
+{
+  "date": "2024-09-17",
+  "date_kind": "announcement",
+  "date_locator": "CMS news article, dated 17 September 2024",
+  "date_quote": "By CMS Collaboration 17 September 2024",
+  "experiment_id": "experiment:cms",
+  "experiment_name": null,
+  "label": "CMS, 2016 data (2024)",
+  "paper": {
+    "arxiv": "2412.13872",
+    "doi": "10.1038/s41586-026-10168-5",
+    "journal": "CMS-SMP-23-002, CERN-EP-2024-308",
+    "title": "High-precision measurement of the W boson mass with the CMS experiment"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "as_written": "80 360.2",
+      "confidence": "verified",
+      "key": "mw",
+      "kind": "value",
+      "locator": "arXiv:2412.13872, abstract",
+      "panel": "main",
+      "priority": 3,
+      "quote": "we reach a precise measurement of the W mass, of 80 360.2 $\\pm$ 9.9 MeV",
+      "series": "cms",
+      "uncertainties": [
+        {
+          "as_written": "9.9",
+          "minus": 9.9,
+          "plus": 9.9,
+          "type": "total"
+        }
+      ],
+      "unit": "MeV",
+      "value": 80360.2,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:cms-w-boson-mass-measurement-2024",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CMS 2024",
+  "slug": "cms-2024-w-mass",
+  "sources": [
+    "src:cms-w-mass-arxiv-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

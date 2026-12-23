@@ -1,0 +1,51 @@
+{
+  "date": "2017-06-29",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1706.09936, submission history",
+  "date_quote": "Submitted on 29 Jun 2017 (v1)",
+  "experiment_id": "experiment:cms",
+  "experiment_name": null,
+  "label": "CMS, four leptons, 2016 data (2017)",
+  "paper": {
+    "arxiv": "1706.09936",
+    "doi": "10.1007/JHEP11(2017)047",
+    "journal": "CMS-HIG-16-041, CERN-EP-2017-123",
+    "title": "Measurements of properties of the Higgs boson decaying into the four-lepton final state in pp collisions at sqrt(s) = 13 TeV"
+  },
+  "plot": "higgs-mass",
+  "points": [
+    {
+      "as_written": "125.26",
+      "channel": "four-lepton",
+      "confidence": "verified",
+      "definition": "H → ZZ* → 4ℓ only, 13 TeV",
+      "key": "mh",
+      "kind": "value",
+      "locator": "arXiv:1706.09936, abstract",
+      "panel": "main",
+      "quote": "The Higgs boson mass is measured to be m[H] = 125.26 +/- 0.21 GeV",
+      "series": "cms",
+      "uncertainties": [
+        {
+          "as_written": "0.21",
+          "minus": 0.21,
+          "plus": 0.21,
+          "type": "total"
+        }
+      ],
+      "unit": "GeV",
+      "value": 125.26,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CMS 4ℓ 2017",
+  "slug": "cms-2017-four-lepton-higgs-mass",
+  "sources": [
+    "src:plots-cms-2017"
+  ],
+  "superseded_by": "cms-2020-higgs-mass",
+  "type": "measurement"
+}

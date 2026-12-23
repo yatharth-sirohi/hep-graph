@@ -1,0 +1,61 @@
+{
+  "date": "2007-07-01",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0707.0085, submission history",
+  "date_quote": "Submitted on 1 Jul 2007 (v1)",
+  "experiment_id": "experiment:cdf",
+  "experiment_name": null,
+  "label": "CDF II, first Run II (2007)",
+  "paper": {
+    "arxiv": "0707.0085",
+    "doi": "10.1103/PhysRevLett.99.151801",
+    "journal": "Phys.Rev.Lett.99:151801,2007",
+    "title": "First Measurement of the W Boson Mass in Run II of the Tevatron"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "as_written": "80413",
+      "confidence": "verified",
+      "key": "mw",
+      "kind": "value",
+      "locator": "arXiv:0707.0085, abstract",
+      "panel": "main",
+      "quote": "we measure M_W = (80413 +- 34 (stat) +- 34 (syst) = 80413 +- 48) MeV/c^2",
+      "series": "tevatron",
+      "uncertainties": [
+        {
+          "as_written": "48",
+          "minus": 48,
+          "plus": 48,
+          "type": "total"
+        },
+        {
+          "as_written": "34",
+          "minus": 34,
+          "plus": 34,
+          "type": "stat"
+        },
+        {
+          "as_written": "34",
+          "minus": 34,
+          "plus": 34,
+          "type": "syst"
+        }
+      ],
+      "unit": "MeV",
+      "value": 80413,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CDF 2007",
+  "slug": "cdf-2007-w-mass",
+  "sources": [
+    "src:plots-cdf-2007"
+  ],
+  "superseded_by": "cdf-2012-w-mass",
+  "type": "measurement"
+}

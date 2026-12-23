@@ -1,0 +1,63 @@
+{
+  "date": "2024-03-22",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2403.15085, submission history",
+  "date_quote": "Submitted on 22 Mar 2024 (v1)",
+  "experiment_id": "experiment:atlas",
+  "experiment_name": null,
+  "label": "ATLAS, 7 TeV data re-analysed (2024)",
+  "paper": {
+    "arxiv": "2403.15085",
+    "doi": "10.1140/epjc/s10052-024-13190-x",
+    "journal": "CERN-EP-2024-074",
+    "title": "Measurement of the W-boson mass and width with the ATLAS detector using proton-proton collisions at $\\sqrt{s}$ = 7 TeV"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "as_written": "80366.5",
+      "confidence": "verified",
+      "definition": "Re-analysis of the 2011 data",
+      "key": "mw",
+      "kind": "value",
+      "locator": "arXiv:2403.15085, abstract",
+      "panel": "main",
+      "priority": 2,
+      "quote": "yields a value of $m_W = 80366.5 \\pm 9.8 (stat.) \\pm 12.5 (syst.)$ MeV = $80366.5 \\pm 15.9$ MeV",
+      "series": "atlas",
+      "uncertainties": [
+        {
+          "as_written": "15.9",
+          "minus": 15.9,
+          "plus": 15.9,
+          "type": "total"
+        },
+        {
+          "as_written": "9.8",
+          "minus": 9.8,
+          "plus": 9.8,
+          "type": "stat"
+        },
+        {
+          "as_written": "12.5",
+          "minus": 12.5,
+          "plus": 12.5,
+          "type": "syst"
+        }
+      ],
+      "unit": "MeV",
+      "value": 80366.5,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ATLAS 2024",
+  "slug": "atlas-2024-w-mass",
+  "sources": [
+    "src:plots-atlas-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

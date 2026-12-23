@@ -1,0 +1,50 @@
+{
+  "date": "2018-06-01",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1806.00242, submission history",
+  "date_quote": "Submitted on 1 Jun 2018 (v1)",
+  "experiment_id": "experiment:atlas",
+  "experiment_name": null,
+  "label": "ATLAS, Run 1 and 2015 to 2016 data (2018)",
+  "paper": {
+    "arxiv": "1806.00242",
+    "doi": "10.1016/j.physletb.2018.07.050",
+    "journal": "CERN-EP-2018-085",
+    "title": "Measurement of the Higgs boson mass in the $H\\rightarrow ZZ^* \\rightarrow 4\\ell$ and $H \\rightarrow \\gamma\\gamma$ channels with $\\sqrt{s}=13$ TeV $pp$ collisions using the ATLAS detector"
+  },
+  "plot": "higgs-mass",
+  "points": [
+    {
+      "as_written": "124.97",
+      "confidence": "verified",
+      "definition": "γγ and four-lepton decays combined, with the 7 and 8 TeV data",
+      "key": "mh",
+      "kind": "value",
+      "locator": "arXiv:1806.00242, abstract",
+      "panel": "main",
+      "quote": "Combining these results with the ATLAS measurement based on 7 TeV and 8 TeV proton-proton collision data yields a Higgs boson mass of $m_H=124.97 \\pm 0.24$ GeV",
+      "series": "atlas",
+      "uncertainties": [
+        {
+          "as_written": "0.24",
+          "minus": 0.24,
+          "plus": 0.24,
+          "type": "total"
+        }
+      ],
+      "unit": "GeV",
+      "value": 124.97,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ATLAS 2018",
+  "slug": "atlas-2018-higgs-mass",
+  "sources": [
+    "src:plots-atlas-2018"
+  ],
+  "superseded_by": "atlas-2023-higgs-mass",
+  "type": "measurement"
+}

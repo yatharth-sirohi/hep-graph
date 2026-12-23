@@ -1,0 +1,56 @@
+{
+  "date": "2013-07-04",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1307.1427, submission history",
+  "date_quote": "Submitted on 4 Jul 2013 (v1)",
+  "experiment_id": "experiment:atlas",
+  "experiment_name": null,
+  "label": "ATLAS, diboson decays (2013)",
+  "paper": {
+    "arxiv": "1307.1427",
+    "doi": "10.1016/j.physletb.2013.08.010",
+    "journal": "CERN-PH-EP-2013-103",
+    "title": "Measurements of Higgs boson production and couplings in diboson final states with the ATLAS detector at the LHC"
+  },
+  "plot": "higgs-mass",
+  "points": [
+    {
+      "as_written": "125.5",
+      "confidence": "verified",
+      "definition": "γγ and four-lepton decays, in a paper on the couplings",
+      "key": "mh",
+      "kind": "value",
+      "locator": "arXiv:1307.1427, equation (2)",
+      "panel": "main",
+      "quote": "mH = 125.5 ± 0.2 (stat) +0.5 −0.6 (sys) GeV",
+      "series": "atlas",
+      "uncertainties": [
+        {
+          "as_written": "0.2",
+          "minus": 0.2,
+          "plus": 0.2,
+          "type": "stat"
+        },
+        {
+          "as_written": "+0.5 −0.6",
+          "minus": 0.6,
+          "plus": 0.5,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 125.5,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ATLAS 2013",
+  "slug": "atlas-2013-higgs-mass",
+  "sources": [
+    "src:plots-atlas-2013"
+  ],
+  "superseded_by": "atlas-2014-higgs-mass",
+  "type": "measurement"
+}

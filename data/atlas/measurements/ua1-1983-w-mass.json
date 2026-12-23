@@ -1,0 +1,41 @@
+{
+  "date": "1983-02",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0370-2693(83)91177-2, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1983,2]]",
+  "experiment_id": "experiment:ua1",
+  "experiment_name": null,
+  "label": "UA1, discovery of the W (1983)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0370-2693(83)91177-2",
+    "journal": "Physics Letters B 122 103-116 (1983)",
+    "title": "Experimental observation of isolated large transverse energy electrons with associated missing energy at"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "mw",
+      "kind": "value",
+      "locator": "doi:10.1016/0370-2693(83)91177-2, abstract",
+      "panel": "main",
+      "quote": "Both searches converge to the same events, which have the signature of a two-body decay of a particle of mass ~ 80 GeV/c2",
+      "series": "earlier",
+      "unit": "MeV",
+      "verified_at": "2026-12-22",
+      "why_not": "Its uncertainty is larger than the whole axis."
+    }
+  ],
+  "result_id": "result:ua1-w-boson-observation-1983",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "UA1 1983",
+  "slug": "ua1-1983-w-mass",
+  "sources": [
+    "src:rv-l-ua1-w-plb122-103-mit"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,68 @@
+{
+  "date": "2021-09-02",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2109.01113, submission history",
+  "date_quote": "Submitted on 2 Sep 2021 (v1)",
+  "experiment_id": "experiment:lhcb",
+  "experiment_name": null,
+  "label": "LHCb, 2016 data (2021)",
+  "paper": {
+    "arxiv": "2109.01113",
+    "doi": "10.1007/JHEP01(2022)036",
+    "journal": "LHCb-PAPER-2021-024, CERN-EP-2021-170",
+    "title": "Measurement of the W boson mass"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "as_written": "80354",
+      "confidence": "verified",
+      "key": "mw",
+      "kind": "value",
+      "locator": "arXiv:2109.01113, abstract",
+      "note": "Other part: parton distribution functions.",
+      "panel": "main",
+      "quote": "m_{W} = 80354 \\pm 23_{\\rm stat} \\pm 10_{\\rm exp} \\pm 17_{\\rm theory} \\pm 9_{\\rm PDF}~\\mathrm{MeV}",
+      "series": "lhcb",
+      "uncertainties": [
+        {
+          "as_written": "23",
+          "minus": 23,
+          "plus": 23,
+          "type": "stat"
+        },
+        {
+          "as_written": "10",
+          "minus": 10,
+          "plus": 10,
+          "type": "syst"
+        },
+        {
+          "as_written": "17",
+          "minus": 17,
+          "plus": 17,
+          "type": "theory"
+        },
+        {
+          "as_written": "9",
+          "minus": 9,
+          "plus": 9,
+          "type": "other"
+        }
+      ],
+      "unit": "MeV",
+      "value": 80354,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LHCb 2021",
+  "slug": "lhcb-2021-w-mass",
+  "sources": [
+    "src:plots-lhcb-2021"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

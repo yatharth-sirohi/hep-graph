@@ -1,0 +1,56 @@
+{
+  "date": "2013-02-14",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1302.3415, submission history",
+  "date_quote": "Submitted on 14 Feb 2013 (v1)",
+  "experiment_id": null,
+  "experiment_name": "ALEPH, DELPHI, L3 and OPAL",
+  "label": "LEP experiments combined (2013)",
+  "paper": {
+    "arxiv": "1302.3415",
+    "doi": "10.1016/j.physrep.2013.07.004",
+    "journal": "CERN-PH-EP/2013-022",
+    "title": "Electroweak Measurements in Electron-Positron Collisions at W-Boson-Pair Energies at LEP"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "as_written": "80.376",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1000
+        },
+        "rule": "scale"
+      },
+      "definition": "combination",
+      "key": "mw",
+      "kind": "value",
+      "locator": "arXiv:1302.3415, section 7.7",
+      "panel": "main",
+      "quote": "The final results of the four LEP experiments on the mass and width of the W boson are combined taking into account correlated systematic uncertainties, with the result: mW = 80.376 ± 0.033 GeV",
+      "series": "combination",
+      "uncertainties": [
+        {
+          "as_written": "0.033",
+          "minus": 33.0,
+          "plus": 33.0,
+          "type": "total"
+        }
+      ],
+      "unit": "MeV",
+      "value": 80376.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LEP 2013",
+  "slug": "lep-2013-w-mass",
+  "sources": [
+    "src:fu2-arxiv-1302-3415"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
