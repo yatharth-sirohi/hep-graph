@@ -1,0 +1,72 @@
+{
+  "date": "2014-03-06",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1403.1532, submission history",
+  "date_quote": "Submitted on 6 Mar 2014 (v1)",
+  "experiment_id": "experiment:t2k",
+  "experiment_name": null,
+  "label": "T2K, 6.57×10²⁰ protons on target, disappearance (2014)",
+  "paper": {
+    "arxiv": "1403.1532",
+    "doi": null,
+    "journal": "Phys. Rev. Lett. 112, 181801, 2014",
+    "title": "Precise Measurement of the Neutrino Mixing Parameter \\theta_{23} from Muon Neutrino Disappearance in an Off-axis Beam"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "2.51",
+      "confidence": "verified",
+      "definition": "Δm²₃₂, normal hierarchy, disappearance",
+      "key": "dm2",
+      "kind": "value",
+      "locator": "arXiv:1403.1532, abstract",
+      "panel": "dm2-32",
+      "quote": "The best-fit mass-squared splitting for normal hierarchy is Delta m^2_{32} = (2.51 +- 0.10) x 10^{-3} eV^2/c^4",
+      "series": "t2k",
+      "uncertainties": [
+        {
+          "as_written": "0.10",
+          "minus": 0.1,
+          "plus": 0.1,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.51,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.514",
+      "confidence": "verified",
+      "definition": "normal hierarchy, disappearance",
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:1403.1532, abstract",
+      "panel": "theta23",
+      "quote": "Marginalizing over the values of other oscillation parameters yields sin^2 (theta_{23}) = 0.514 +0.055/-0.056 (0.511 +- 0.055), assuming normal (inverted) mass hierarchy",
+      "series": "t2k",
+      "uncertainties": [
+        {
+          "as_written": "+0.055/-0.056",
+          "minus": 0.056,
+          "plus": 0.055,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.514,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "T2K 2014",
+  "slug": "t2k-2014-mixing",
+  "sources": [
+    "src:plots-t2k-2014"
+  ],
+  "superseded_by": "t2k-2015-mixing",
+  "type": "measurement"
+}

@@ -1,0 +1,66 @@
+{
+  "date": "2013-08-02",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1308.0465, submission history",
+  "date_quote": "Submitted on 2 Aug 2013 (v1)",
+  "experiment_id": "experiment:t2k",
+  "experiment_name": null,
+  "label": "T2K, 3.01×10²⁰ protons on target (2013)",
+  "paper": {
+    "arxiv": "1308.0465",
+    "doi": "10.1103/PhysRevLett.111.211803",
+    "journal": "Phys. Rev. Lett. 111, 211803 (2013)",
+    "title": "Measurement of Neutrino Oscillation Parameters from Muon Neutrino Disappearance with an Off-axis Beam"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "2.44",
+      "confidence": "verified",
+      "definition": "|Δm²₃₂|, three flavours, normal hierarchy",
+      "key": "dm2",
+      "kind": "value",
+      "locator": "arXiv:1308.0465, abstract (version 2)",
+      "note": "The paper prints +0.17 and -0.15; its text layout separates the two, so no bar is drawn.",
+      "panel": "dm2-32",
+      "quote": "mass splitting |∆m232 | = 2.44+0.17\neV2 /c4 . Our\n−0.15 × 10",
+      "series": "t2k",
+      "uncertainties": [],
+      "unit": "10^-3 eV^2",
+      "value": 2.44,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.514",
+      "confidence": "verified",
+      "definition": "three flavours, normal hierarchy",
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:1308.0465, abstract (version 2)",
+      "panel": "theta23",
+      "quote": "yields a best-fit\n−3\nmixing angle sin2 (θ23 ) = 0.514 ± 0.082",
+      "series": "t2k",
+      "uncertainties": [
+        {
+          "as_written": "0.082",
+          "minus": 0.082,
+          "plus": 0.082,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.514,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "T2K 2013",
+  "slug": "t2k-2013-mixing",
+  "sources": [
+    "src:plots-t2k-2013"
+  ],
+  "superseded_by": "t2k-2014-mixing",
+  "type": "measurement"
+}

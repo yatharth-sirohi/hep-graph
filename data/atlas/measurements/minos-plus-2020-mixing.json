@@ -1,0 +1,72 @@
+{
+  "date": "2020-06-26",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2006.15208, submission history",
+  "date_quote": "Submitted on 26 Jun 2020 (v1)",
+  "experiment_id": "experiment:minos-plus",
+  "experiment_name": null,
+  "label": "MINOS and MINOS+, final three-flavour analysis (2020)",
+  "paper": {
+    "arxiv": "2006.15208",
+    "doi": "10.1103/PhysRevLett.125.131802",
+    "journal": "FERMILAB-PUB-20-253-ND",
+    "title": "Precision constraints for three-flavor neutrino oscillations from the full MINOS+ and MINOS data set"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "2.40",
+      "confidence": "verified",
+      "definition": "|Δm²₃₂|, normal hierarchy, all MINOS and MINOS+ data",
+      "key": "dm2",
+      "kind": "value",
+      "locator": "arXiv:2006.15208, abstract",
+      "panel": "dm2-32",
+      "quote": "yields $|Δm^2_{32}|=2.40^{+0.08}_{-0.09}~(2.45^{+0.07}_{-0.08}) \\times 10^{-3}$ eV$^2$",
+      "series": "minos",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.08}_{-0.09}",
+          "minus": 0.09,
+          "plus": 0.08,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.4,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.43",
+      "confidence": "verified",
+      "definition": "normal hierarchy, all MINOS and MINOS+ data",
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:2006.15208, abstract",
+      "panel": "theta23",
+      "quote": "$\\sin^2θ_{23} = 0.43^{+0.20}_{-0.04} ~(0.42^{+0.07}_{-0.03})$ at 68% C.L. for Normal (Inverted) Hierarchy.",
+      "series": "minos",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.20}_{-0.04}",
+          "minus": 0.04,
+          "plus": 0.2,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.43,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:minos-plus-final-three-flavor-oscillations-2020",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MINOS+ 2020",
+  "slug": "minos-plus-2020-mixing",
+  "sources": [
+    "src:minos-plus-final-three-flavor-oscillations-2020"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

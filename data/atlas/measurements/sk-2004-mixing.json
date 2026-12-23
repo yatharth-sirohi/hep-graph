@@ -1,0 +1,66 @@
+{
+  "date": "2004-04-27",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0404034, submission history",
+  "date_quote": "Submitted on 27 Apr 2004",
+  "experiment_id": "experiment:super-kamiokande",
+  "experiment_name": null,
+  "label": "Super-Kamiokande, L/E dip analysis (2004)",
+  "paper": {
+    "arxiv": "hep-ex/0404034",
+    "doi": "10.1103/PhysRevLett.93.101801",
+    "journal": "Phys.Rev.Lett.93:101801,2004",
+    "title": "Evidence for an oscillatory signature in atmospheric neutrino oscillation"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": [
+        "1.9",
+        "3.0"
+      ],
+      "confidence": "verified",
+      "definition": "two-flavour νμ↔ντ Δm², not Δm²₃₂; L/E analysis, 90% range",
+      "hi": 3.0,
+      "key": "dm2",
+      "kind": "interval",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "lo": 1.9,
+      "locator": "arXiv:hep-ex/0404034, abstract",
+      "panel": "dm2-32",
+      "quote": "1.9 × 10−3 < ∆m2 < 3.0 × 10−3 eV2 and\nsin2 2θ > 0.90 at 90% confidence level ... (sin2 2θ, ∆m2 ) = (1.00, 2.4 × 10−3 eV2 )",
+      "series": "sk-k2k",
+      "unit": "10^-3 eV^2",
+      "value": 2.4,
+      "value_as_written": "2.4",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0404034, abstract",
+      "panel": "theta23",
+      "quote": "1.9 × 10−3 < ∆m2 < 3.0 × 10−3 eV2 and\nsin2 2θ > 0.90 at 90% confidence level",
+      "series": "sk-k2k",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "The paper gives sin²2θ only, which does not say on which side of 45° the angle lies, so sin²θ₂₃ is not fixed."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Super-K L/E 2004",
+  "slug": "sk-2004-mixing",
+  "sources": [
+    "src:plots-sk-2004"
+  ],
+  "superseded_by": "sk-2010-mixing",
+  "type": "measurement"
+}

@@ -1,0 +1,72 @@
+{
+  "date": "2015-02-05",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1502.01550, submission history",
+  "date_quote": "Submitted on 5 Feb 2015 (v1)",
+  "experiment_id": "experiment:t2k",
+  "experiment_name": null,
+  "label": "T2K, appearance and disappearance with reactor data (2015)",
+  "paper": {
+    "arxiv": "1502.01550",
+    "doi": "10.1103/PhysRevD.91.072010",
+    "journal": "Phys. Rev. D 91, 072010 (2015)",
+    "title": "Measurements of neutrino oscillation in appearance and disappearance channels by the T2K experiment with 6.6E20 protons on target"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "2.51",
+      "confidence": "verified",
+      "definition": "|Δm²₃₂|, most probable value, T2K with reactor data, 68% credible",
+      "key": "dm2",
+      "kind": "value",
+      "locator": "arXiv:1502.01550, abstract",
+      "panel": "dm2-32",
+      "quote": "sin2 θ23 = 0.528+0.055\n−0.038\n\nand |∆m232 | = (2.51 ± 0.11) × 10−3 eV2/c4",
+      "series": "t2k",
+      "uncertainties": [
+        {
+          "as_written": "0.11",
+          "minus": 0.11,
+          "plus": 0.11,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.51,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.528",
+      "confidence": "verified",
+      "definition": "most probable value, T2K with reactor data, 68% credible",
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:1502.01550, abstract",
+      "panel": "theta23",
+      "quote": "sin2 θ23 = 0.528+0.055\n−0.038",
+      "series": "t2k",
+      "uncertainties": [
+        {
+          "as_written": "+0.055\n−0.038",
+          "minus": 0.038,
+          "plus": 0.055,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.528,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "T2K 2015",
+  "slug": "t2k-2015-mixing",
+  "sources": [
+    "src:plots-t2k-2015"
+  ],
+  "superseded_by": "t2k-2017-mixing",
+  "type": "measurement"
+}

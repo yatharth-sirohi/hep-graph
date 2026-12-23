@@ -1,0 +1,72 @@
+{
+  "date": "2025-06-06",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2506.05889, submission history",
+  "date_quote": "Submitted on 6 Jun 2025 (v1)",
+  "experiment_id": "experiment:t2k",
+  "experiment_name": null,
+  "label": "T2K with a new muon-like far-detector sample (2025)",
+  "paper": {
+    "arxiv": "2506.05889",
+    "doi": "10.1103/gh5j-5cwv",
+    "journal": "Phys. Rev. Lett. 135, 261801 (2025)",
+    "title": "Results from the T2K experiment on neutrino mixing including a new far detector $\\mu$-like sample"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "2.506",
+      "confidence": "verified",
+      "definition": "Δm²₃₂, best fit, normal ordering",
+      "key": "dm2",
+      "kind": "value",
+      "locator": "arXiv:2506.05889, abstract",
+      "panel": "dm2-32",
+      "quote": "$Δm^2_{32}=(+2.506\\substack{+0.039 \\\\ -0.052})\\times 10^{-3}$ eV$^{2}$",
+      "series": "t2k",
+      "uncertainties": [
+        {
+          "as_written": "+0.039 \\\\ -0.052",
+          "minus": 0.052,
+          "plus": 0.039,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.506,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.559",
+      "confidence": "verified",
+      "definition": "best fit, normal ordering",
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:2506.05889, abstract",
+      "panel": "theta23",
+      "quote": "$\\sin^2θ_{23}=0.559\\substack{+0.018 \\\\ -0.078}$",
+      "series": "t2k",
+      "uncertainties": [
+        {
+          "as_written": "+0.018 \\\\ -0.078",
+          "minus": 0.078,
+          "plus": 0.018,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.559,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "T2K 2025",
+  "slug": "t2k-2025-mixing",
+  "sources": [
+    "src:plots-t2k-2025"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

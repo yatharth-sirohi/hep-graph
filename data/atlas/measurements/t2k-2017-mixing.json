@@ -1,0 +1,72 @@
+{
+  "date": "2017-07-04",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1707.01048, submission history",
+  "date_quote": "Submitted on 4 Jul 2017 (v1)",
+  "experiment_id": "experiment:t2k",
+  "experiment_name": null,
+  "label": "T2K with a new electron-neutrino sample (2017)",
+  "paper": {
+    "arxiv": "1707.01048",
+    "doi": "10.1103/PhysRevD.96.092006",
+    "journal": "Phys. Rev. D 96, 092006 (2017)",
+    "title": "Measurement of neutrino and antineutrino oscillations by the T2K experiment including a new additional sample of $\\nu_e$ interactions at the far detector"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "2.54",
+      "confidence": "verified",
+      "definition": "Δm²₃₂, normal ordering",
+      "key": "dm2",
+      "kind": "value",
+      "locator": "arXiv:1707.01048, introduction",
+      "panel": "dm2-32",
+      "quote": "parameters for normal (inverted) ordering are ∆m232 = 2.54 ± 0.08 (2.51 ± 0.08) ×10−3 eV2 /c4",
+      "series": "t2k",
+      "uncertainties": [
+        {
+          "as_written": "0.08",
+          "minus": 0.08,
+          "plus": 0.08,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.54,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.55",
+      "confidence": "verified",
+      "definition": "normal ordering",
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:1707.01048, introduction",
+      "panel": "theta23",
+      "quote": "sin2 θ23 = 0.55+0.05\n−0.09 (0.55−0.08 ), compatible with maximal mixing",
+      "series": "t2k",
+      "uncertainties": [
+        {
+          "as_written": "+0.05\n−0.09",
+          "minus": 0.09,
+          "plus": 0.05,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.55,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "T2K 2017",
+  "slug": "t2k-2017-mixing",
+  "sources": [
+    "src:plots-t2k-2017"
+  ],
+  "superseded_by": "t2k-2018-mixing",
+  "type": "measurement"
+}
