@@ -128,10 +128,10 @@
         }
       },
       "id": "beam-pipe",
-      "name": "Beam pipe",
+      "name": "Beam pipe (central section)",
       "role": "beam_pipe",
       "shape": "tube",
-      "what": "An empty beryllium tube that carries the two proton beams to the collision point."
+      "what": "The vacuum tube the beams travel in. Only the central section is drawn: a beryllium wall 0.8 mm thick, wrapped in layers used to heat it clean."
     },
     {
       "axis": "z",
@@ -850,7 +850,7 @@
           "bound": "barrel-toroid.z1"
         }
       },
-      "ghost_reason": "No overall length printed. Drawn as long as the toroid; the thickness shown is the gap between two chamber radii.",
+      "ghost_reason": "No overall length printed. Drawn as long as the toroid; the real layer stops before the inner end-cap wheel, 7.3 m from the middle.",
       "id": "muon-barrel-inner",
       "name": "Muon chambers, inner barrel layer",
       "role": "muon_system",
@@ -897,7 +897,7 @@
           "bound": "barrel-toroid.z1"
         }
       },
-      "ghost_reason": "No overall length printed. Drawn as long as the toroid; the thickness shown is the gap between two chamber radii.",
+      "ghost_reason": "No overall length printed. Drawn as long as the toroid; figure 6.2 of the paper shows it shorter.",
       "id": "muon-barrel-middle",
       "name": "Muon chambers, middle barrel layer",
       "role": "muon_system",
@@ -1022,7 +1022,7 @@
       },
       "role": "muon_system",
       "shape": "disk",
-      "what": "The first wheel of chambers beyond the calorimeters, also called the small wheel near the beam pipe."
+      "what": "The first wheel of chambers beyond the calorimeters, also called the small wheel near the beam pipe. Drawn as one block from the first chambers to the last."
     },
     {
       "axis": "z",
@@ -1095,7 +1095,7 @@
       },
       "role": "muon_system",
       "shape": "disk",
-      "what": "The big wheel of precision and trigger chambers, after the end-cap toroid has bent the muons."
+      "what": "Thin wheels of trigger and drift-tube chambers with gaps between them, drawn as one block from the first to the last. They measure muons after the end-cap toroid has bent them."
     },
     {
       "axis": "z",
@@ -1163,6 +1163,10 @@
   },
   "not_drawn": [
     {
+      "name": "Beam pipe outside the central section",
+      "reason": "Six more steel sections make the pipe 38 m long in all. Their diameters are printed (60 to 120 mm), but not where each begins and ends."
+    },
+    {
       "name": "Tile calorimeter, extended barrels",
       "reason": "Their radii and length are published, but not where along the beam they sit. Neither the 2008 detector paper nor the Run 3 detector paper (arXiv:2305.16623) prints it."
     },
@@ -1192,15 +1196,15 @@
     },
     {
       "name": "Muon trigger chambers in the barrel",
-      "reason": "Thin chambers mounted on the drift tube layers, drawn with them."
+      "reason": "Thin chambers mounted on the drift tube layers; not drawn separately."
     },
     {
       "name": "Forward detectors (LUCID, ALFA, ZDC)",
-      "reason": "LUCID, 17 m out, has no printed outer size. ZDC and ALFA are far beyond the ends of the detector."
+      "reason": "LUCID, about 17 m out, is a vessel about 1.5 m long and at most 31 cm across (figure 7.2), tiny beside the detector. ZDC and ALFA are far beyond its ends."
     },
     {
       "name": "Shielding",
-      "reason": "Blocks of many shapes; no single overall size."
+      "reason": "Blocks of many shapes. Among them, a steel disk 8.72 m across carries the inner wheel; we found no printed thickness or position for it."
     },
     {
       "name": "Support feet and services",
