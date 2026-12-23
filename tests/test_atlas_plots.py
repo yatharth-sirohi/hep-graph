@@ -358,13 +358,55 @@ def drafts(atlas):
 
 
 def plot_bundles(bundles):
-    return {path: b for path, b in bundles.items() if path != "plots/index.json"}
+    """Each plot put together again: a plot with several panels is written as one file for
+    the definition and one for each panel."""
+    found = {}
+    for path, b in bundles.items():
+        if path == "plots/index.json" or "panels" not in b:
+            continue
+        panels, papers = [], dict(b["papers"])
+        for one in b["panels"]:
+            if "bundle" in one:
+                part = bundles[one["bundle"]]
+                papers.update(part["papers"])
+                one = part["panel"]
+            panels.append(one)
+        found[path] = {**b, "panels": panels, "papers": papers}
+    return found
 
 
 def test_only_published_plots_are_built(atlas, drafts):
-    published = {f"plots/{slug}.json" for slug, p in atlas.plots.items() if p["status"] == "published"}
-    assert set(plots.build_bundles(context(atlas))) == published | {"plots/index.json"}
-    assert set(drafts) == {f"plots/{slug}.json" for slug in atlas.plots} | {"plots/index.json"}
+    def files(slugs):
+        found = {"plots/index.json"}
+        for slug in slugs:
+            panels = atlas.plots[slug]["panels"]
+            found.add(f"plots/{slug}.json")
+            if len(panels) > 1:
+                found |= {f"plots/{slug}--{p['id']}.json" for p in panels}
+        return found
+
+    assert set(plots.build_bundles(context(atlas))) == files(
+        [slug for slug, p in atlas.plots.items() if p["status"] == "published"])
+    assert set(drafts) == files(atlas.plots)
+
+
+def test_a_plot_with_several_panels_is_one_file_a_panel(atlas, drafts):
+    """The definition file carries no point; each panel's file carries that panel's points and
+    only their papers, so a page loads only what it draws."""
+    main = drafts["plots/neutrino-mixing.json"]
+    assert main["papers"] == {}
+    assert [p["id"] for p in main["panels"]] == [p["id"] for p in atlas.plots["neutrino-mixing"]["panels"]]
+    for row in main["panels"]:
+        assert "points" not in row and "not_drawn" not in row and row["lede"]
+        part = drafts[row["bundle"]]
+        assert row["bundle"] == f"plots/neutrino-mixing--{row['id']}.json"
+        one = part["panel"]
+        assert one["id"] == row["id"]
+        assert {p["panel"] for p in one["points"] + one["not_drawn"]} <= {row["id"]}
+        assert row["counts"] == {"points": len(one["points"]), "not_drawn": len(one["not_drawn"])}
+        assert set(part["papers"]) == {p["from"] for p in one["points"] + one["not_drawn"]}
+    single = drafts["plots/double-beta-decay.json"]["panels"][0]
+    assert single["points"] and "bundle" not in single
 
 
 def test_every_drawn_point_has_quote_source_and_link(drafts):
@@ -392,7 +434,7 @@ def test_every_measurement_reaches_its_bundle(atlas, drafts):
 def test_a_row_not_drawn_is_listed_apart(records):
     record = records.measurements[DAYA]
     record["points"].append({**record["points"][0], "key": "not", "draw": False, "why_not": "A test."})
-    one = plots.build_bundles(context(records), drafts=True)["plots/neutrino-mixing.json"]
+    one = plot_bundles(plots.build_bundles(context(records), drafts=True))["plots/neutrino-mixing.json"]
     theta13 = next(p for p in one["panels"] if p["id"] == "theta13")
     assert [p["id"] for p in theta13["points"]] == [f"{DAYA}#theta13"]
     assert [p["id"] for p in theta13["not_drawn"]] == [f"{DAYA}#not"]

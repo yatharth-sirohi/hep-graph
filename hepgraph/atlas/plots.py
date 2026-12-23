@@ -835,9 +835,35 @@ def _bundle(atlas, slug: str, plot: dict) -> dict:
     }
 
 
+def panel_path(slug: str, panel_id: str) -> str:
+    return f'plots/{slug}--{panel_id}.json'
+
+
+def _files(bundle: dict) -> dict[str, dict]:
+    """The files one plot is written as.  A plot with one panel is one file.  A plot with
+    several is `plots/<plot>.json` (the definition, the captions, the panel list and the
+    counts) and one `plots/<plot>--<panel>.json` for each panel, with that panel's points and
+    their papers: a page loads only the panel it draws, and the size cap holds per file."""
+    slug = bundle['plot']
+    if len(bundle['panels']) < 2:
+        return {f'plots/{slug}.json': bundle}
+    found: dict[str, dict] = {}
+    panels = []
+    for panel in bundle['panels']:
+        path = panel_path(slug, panel['id'])
+        rows = panel['points'] + panel['not_drawn']
+        found[path] = {'schema': bundle['schema'], 'plot': slug, 'panel': panel,
+                       'papers': {p['from']: bundle['papers'][p['from']] for p in rows}, 'version': ''}
+        panels.append({**{k: v for k, v in panel.items() if k not in ('points', 'not_drawn')},
+                       'bundle': path, 'counts': {'points': len(panel['points']),
+                                                  'not_drawn': len(panel['not_drawn'])}})
+    return {f'plots/{slug}.json': {**bundle, 'panels': panels, 'papers': {}}, **found}
+
+
 def build_bundles(ctx, *, drafts: bool = False) -> dict[str, dict]:
-    """Bundle path (`plots/<plot>.json`, `plots/index.json`) -> bundle.  Draft plots are
-    written only when `drafts` is true; the build holds the size caps."""
+    """Bundle path (`plots/<plot>.json`, `plots/<plot>--<panel>.json` for a plot with several
+    panels, `plots/index.json`) -> bundle.  Draft plots are written only when `drafts` is true;
+    the build holds the size caps, per file."""
     atlas = ctx.atlas
     plots = sorted(((slug, plot) for slug, plot in atlas.plots.items()
                     if drafts or plot.get('status') == 'published'),
@@ -849,10 +875,10 @@ def build_bundles(ctx, *, drafts: bool = False) -> dict[str, dict]:
     links: dict[str, dict[str, list[str]]] = {'experiments': {}, 'results': {}}
     for slug, plot in plots:
         bundle = _bundle(atlas, slug, plot)
-        bundles[f'plots/{slug}.json'] = bundle
+        bundles.update(_files(bundle))
         if plot.get('adapter'):
             continue                            # limits-rows.js already links the WIMP plot
-        rows.append({'slug': slug, 'title': plot.get('title'),
+        rows.append({'slug': slug, 'title': plot.get('title'), 'description': plot.get('description'),
                      'panels': [{'id': p.get('id'), 'title': p.get('title')} for p in bundle['panels']]})
         for panel in bundle['panels']:
             for point in panel['points']:
@@ -870,11 +896,13 @@ def build_bundles(ctx, *, drafts: bool = False) -> dict[str, dict]:
 
 
 def pages(bundles: dict[str, dict]) -> dict[str, tuple[str, str]]:
-    """Page path (`view/plot/<plot>[/<panel>]`) -> (title, description)."""
+    """Page path (`view/plot`, `view/plot/<plot>[/<panel>]`) -> (title, description)."""
     found: dict[str, tuple[str, str]] = {}
     for path, bundle in bundles.items():
-        if 'plot' not in bundle:                        # the index
+        if 'panels' not in bundle:                      # the index, or one panel's file
             continue
+        found['view/plot'] = ('Physics plots', 'Sourced plots of particle physics, every mark with the '
+                                               'words of the paper it comes from.')
         slug, title, text = bundle['plot'], bundle['title'], bundle.get('description') or ''
         found[f'view/plot/{slug}'] = (title, text)
         for panel in bundle['panels']:
