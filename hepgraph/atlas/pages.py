@@ -238,6 +238,13 @@ def build_pages(atlas_bundle: dict, lazy: dict[str, dict], tours: dict,
             title = f'{BEAM_TITLE}: {record["name"]}'
             add(f'view/{BEAM_SECTION}/{beamline_id.split(":", 1)[1]}', title,
                 f'The path of the {record["name"]} through the Earth, drawn from the surface positions of its two ends.')
+    # ---- ride the beam (views/ride.js): the proton's ride and one for each beam with a baseline.
+    add('view/ride/lhc', 'Ride the beam: a proton to a collision',
+        'Follow a proton through CERN\u2019s accelerators to a collision in the LHC, stop by stop.')
+    for beamline_id, record in (atlas_bundle.get('beamlines') or {}).items():
+        if record.get('baselines'):
+            add(f'view/ride/{beamline_id.split(":", 1)[1]}', f'Ride the beam: {record["name"]}',
+                f'Follow a neutrino of the {record["name"]} through the Earth to its far detector.')
     for path, (title, text) in {**models.pages(model_bundles or {}),            # A32
                                 **plots.pages(plot_bundles or {})}.items():     # A33
         add(path, title, text)
@@ -309,7 +316,7 @@ class PageIndex:
         view, _, argument = slug.partition('/')
         if kind == 'view' and view == 'tour' and argument:      # the same tour by its other address
             key = f'tour/{argument}'
-        if kind == 'view' and view == BEAM_SECTION:             # `lbnf~1`: another row of the same beam
+        if kind == 'view' and view in (BEAM_SECTION, 'ride'):   # `lbnf~1`: another row of the same beam
             key = key.split('~', 1)[0]
         if key in pages:
             title, text = pages[key]

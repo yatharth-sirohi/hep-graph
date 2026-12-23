@@ -1,0 +1,75 @@
+/* ride.css — "Ride the beam" (views/ride.js). Loaded by that view only. Colours and sizes are
+   atlas.css's tokens. */
+.ride-pick > summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--teal); }
+.ride-pick > summary::before { content: '▸'; margin-right: 8px; }
+.ride-pick[open] > summary::before { content: '▾'; }
+.ride-pick ul { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-3); padding: 0; list-style: none; }
+.ride-pick a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius); color: var(--teal); text-decoration: none; }
+.ride-pick a[aria-current="page"] { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); color: var(--white); }
+.ride-lead { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+.ride-badge { margin: 0 0 var(--space-2); color: var(--muted); font-size: var(--text-sm); }
+
+.ride-stage { position: relative; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.ride-canvas-box { height: clamp(220px, 44vh, 600px); }
+.ride-canvas { display: block; width: 100%; height: 100%; }
+.ride-webgl { margin: 0; padding: var(--space-3); color: var(--muted); }
+.ride-flash { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: var(--space-2) var(--space-3); background: var(--panel); border-top: 2px solid var(--amber); }
+.ride-flash[hidden] { display: none; }
+.ride-stage.is-flat .ride-flash { position: static; }
+
+.ride-earth { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2); }
+.ride-section-box { flex: 1 1 320px; min-width: 0; }
+.ride-section { display: block; max-width: 100%; height: auto; }
+.ride-globe { display: block; width: 190px; max-width: 100%; margin: var(--space-2) auto; }
+
+.ride-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: var(--space-3) 0; }
+.ride-btn { min-height: 44px; min-width: 44px; }
+.ride-btn[aria-disabled="true"] { opacity: 0.5; }
+.ride-btn[hidden] { display: none; }
+.ride-slide { display: flex; flex: 1 1 240px; align-items: center; gap: var(--space-2); }
+.ride-slide input { flex: 1; min-width: 0; min-height: 44px; }
+.ride-readout { flex: 1 1 100%; color: var(--muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+
+.ride-stop { padding: var(--space-3) var(--space-4); background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius); overflow-wrap: anywhere; }
+.ride-stop h3 { margin: 0; font-size: var(--text-xl); }
+.ride-count { margin: 0; color: var(--muted); font-size: var(--text-sm); }
+.ride-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--space-2) var(--space-4); margin: var(--space-3) 0; }
+.ride-facts dt { color: var(--muted); font-size: var(--text-sm); }
+.ride-facts dd { margin: 0; }
+.ride-how { color: var(--muted); font-size: var(--text-sm); }
+.ride-evidence > summary, .ride-leaves > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.ride-evidence > summary::before, .ride-leaves > summary::before { content: '▸'; margin-right: 8px; }
+.ride-evidence[open] > summary::before, .ride-leaves[open] > summary::before { content: '▾'; }
+.ride-evidence .claim-list { padding-left: 0; list-style: none; }
+.ride-links a { display: inline-block; padding: 10px 0; }
+
+.ride-strip { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-3); }
+.ride-strip figure { flex: 1 1 280px; margin: 0; max-width: 480px; }
+.ride-strip figcaption, .ride-osm { color: var(--muted); font-size: var(--text-sm); }
+.ride-osm { flex: 1 1 100%; margin: 0; }
+.ride-map { display: block; width: 100%; height: auto; background: var(--panel); border-radius: var(--radius); }
+.ride-map-ring { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+.ride-map-ring.is-here { stroke: var(--teal); stroke-width: 3; }
+.ride-map-dot { fill: var(--amber); stroke: var(--paper); stroke-width: 2; }
+.ride-map-point { fill: none; stroke: var(--amber); stroke-width: 2; }
+.ride-map-scale, .ride-scale { fill: none; stroke: var(--white); stroke-width: 1.5; }
+.ride-map-text, .ride-svg-text { fill: var(--white); font-size: 12px; font-family: var(--font-ui); }
+
+.ride-ground { fill: var(--panel-2); stroke: none; }
+.ride-surface { fill: none; stroke: var(--teal); stroke-width: 2.5; }
+.ride-crust { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.ride-crust-ring { fill: none; stroke: var(--teal); }
+.ride-path { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 4; }
+.ride-globe .ride-path { stroke: var(--amber); stroke-width: 3; stroke-dasharray: none; }
+.ride-done { fill: none; stroke: var(--amber); stroke-width: 3; }
+.ride-depth { fill: none; stroke: var(--white); stroke-width: 1; }
+.ride-dot { fill: var(--amber); stroke: var(--white); stroke-width: 1.5; }
+.ride-end { fill: var(--white); }
+
+.ride-leaves { margin-top: var(--space-4); }
+.ride-leaves li { margin-bottom: var(--space-1); }
+.ride-all ol { padding-left: var(--space-4); }
+.ride-all li { margin-bottom: var(--space-3); }
+.ride-all p { margin: var(--space-1) 0; }
+.ride-all [aria-current="step"] { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+.ride-line { color: var(--muted); font-size: var(--text-sm); overflow-wrap: anywhere; }

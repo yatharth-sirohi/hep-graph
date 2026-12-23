@@ -57,7 +57,7 @@
 //   * Respect prefers-reduced-motion (no animation) and give the SVG a <title>/<desc>
 //     and its numbers in a table.
 
-import { VIEW_NAME, WORKING_TITLE, beamSearchEntries, parseArg } from './beam-rows.js';
+import { VIEW_NAME, WORKING_TITLE, beamRows, beamSearchEntries, parseArg } from './beam-rows.js';
 import * as underground from './underground-rows.js';
 import * as frontier from './frontier-rows.js';
 import { PERSON_VIEW, PERSON_VIEW_TITLE } from '../hepgraph.js';
@@ -141,6 +141,23 @@ export const VIEWS = {
     load: () => import('./model.js'),
     parent: models.modelParent,
     pageTitle: models.modelPageTitle,
+  },
+  // ---- ride the beam (ride.js): a proton through CERN's chain (`ride/lhc`), or a neutrino
+  // through the Earth (`ride/<beamline>[~<row>]`).
+  ride: {
+    title: 'Ride the beam',
+    load: () => import('./ride.js'),
+    pageTitle(arg, atlas) {
+      if (arg === 'lhc') return 'Ride the beam: a proton to a collision';
+      const parsed = parseArg(arg);
+      const beamline = parsed && (atlas.beamlines || {})[`beamline:${parsed.slug}`];
+      return beamline ? `Ride the beam: ${beamline.name}` : null;
+    },
+    searchEntries: (atlas) => [['lhc', 'a proton to a collision', ['ride a beam', 'proton journey', 'LHC ride']],
+      ...beamRows(atlas).filter((r) => r.sourcedKm).map((r) => [r.arg, `a neutrino, ${r.label}`, [`${r.to.short} ride`, `${r.beamline.name} ride`]])]
+      .map(([arg, what, aliases]) => ({
+        type: 'view', id: `view:ride/${arg}`, name: `Ride the beam: ${what}`, aliases, subtitle: 'A ride along the beam',
+      })),
   },
 };
 

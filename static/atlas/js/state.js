@@ -61,6 +61,10 @@ function writeModelView(params, view) {
 }
 // ---- walk-in model view -- end -----------------------------------------------
 
+// ---- ride the beam (views/ride.js): `rs`, the stop of the ride, counted from 1.
+const onRide = (entity) => entity?.type === 'view' && String(entity.slug).startsWith('ride/');
+const parseRideStop = (params) => (/^[1-9]$/.test(params.get('rs') || '') ? Number(params.get('rs')) : null);
+
 const subscribers = new Set();
 let current = null;
 
@@ -97,6 +101,7 @@ function parseSearch(search) {
     results: parseResultsView(params),
     // ---- walk-in model: `ml` part, `mh` hidden parts, `mc=0` cut closed, `mi` walk (%) ----
     modelView: parseModelView(params),
+    rideStop: parseRideStop(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -251,6 +256,7 @@ function buildURL(state) {
     }
   }
   if (onModel(state.entity)) writeModelView(params, state.modelView);
+  if (onRide(state.entity) && state.rideStop) params.set('rs', String(state.rideStop));
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -302,6 +308,7 @@ export function navigate(patch, { replace = false } = {}) {
   }
   // A model's chosen part belongs to that model: another route starts clean.
   if ('entity' in patch && !('modelView' in patch) && previousEntity?.slug !== current.entity?.slug) current.modelView = null;
+  if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   const url = buildURL(current);
   if (replace) {
     window.history.replaceState(current, '', url);

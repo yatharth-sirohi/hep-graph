@@ -1656,6 +1656,33 @@ def _waypoints(record: dict) -> _Reader:
 
 
 # ---------------------------------------------------------------------------
+# The numbers "Ride the beam" computes with (views/ride.js)
+# ---------------------------------------------------------------------------
+
+RIDE_FACTS_SLUG = 'ride-facts'
+RIDE_FACTS = {'earth_radius': 'length', 'continental_crust': 'length', 'proton_rest_energy': 'energy'}
+
+
+def _is_ride_facts(record: dict) -> bool:
+    return record.get('type') == 'ride_facts'
+
+
+def _ride_facts(record: dict) -> _Reader:
+    """The findings about `ride-facts.json`, in a reader that reads no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    facts = record.get('facts')
+    if record.get('schema') != SCHEMA or record.get('slug') != RIDE_FACTS_SLUG \
+            or not isinstance(facts, dict) or set(facts) != set(RIDE_FACTS):
+        reader.error('model-type', (), 'the ride file needs `schema`, `slug` "ride-facts" and `facts` '
+                     + ', '.join(RIDE_FACTS))
+        return reader
+    for key, dimension in RIDE_FACTS.items():
+        reader.value(facts[key], ('facts', key), dimension, schema.UNITS[dimension])
+    return reader
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -1667,6 +1694,8 @@ def _read(atlas, slug: str) -> _Reader:
     record = atlas.models[slug]
     if _is_waypoints(record):
         return _waypoints(record)
+    if _is_ride_facts(record):
+        return _ride_facts(record)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -1703,8 +1732,8 @@ def build_bundles(atlas) -> dict[str, dict]:
     index: dict[str, dict] = {}
     for slug in sorted(atlas.models):
         record = atlas.models[slug]
-        if _is_waypoints(record):
-            reader = _waypoints(record)
+        if _is_waypoints(record) or _is_ride_facts(record):
+            reader = _read(atlas, slug)
             if reader.failed:
                 rule, tokens, message, _ = reader.problems[0]
                 raise ModelError(rule, f'{slug}#/{"/".join(map(str, tokens))}', message)
