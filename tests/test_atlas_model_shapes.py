@@ -238,6 +238,18 @@ console.log(JSON.stringify(S.solidsOf({ kind: 'surface_units', on: 'tank', count
     assert max(math.hypot(p[0], p[2]) for p in got) == pytest.approx(4 - 0.1)
 
 
+def test_a_ring_of_units_on_top_of_an_upright_tube() -> None:
+    got = _node(r"""
+const host = { kind: 'tube', axis: 'y', r0: 0, r1: 1.8, z0: -0.6, z1: 0.6, at: [0, 0.6, 0] };
+const geom = { kind: 'surface_units', on: 'w', face: 'top', count: 3, ring_radius: 1.2, unit_d: 0.2 };
+const at = (cut) => S.solidsOf(geom, { cut, hostGeom: host }).instances.offsets;
+console.log(JSON.stringify({ whole: at(false), cut: at(true) }));
+""")
+    assert len(got["whole"]) == len(got["cut"]) == 3  # none stands in the removed quarter
+    for x, y, z in got["whole"]:
+        assert math.hypot(x, z) == pytest.approx(1.2) and y == pytest.approx(1.1)
+
+
 def test_flat_closed_vessels_lying_down() -> None:
     got = _node(r"""
 const geom = { kind: 'tube', axis: 'x', r0: 4, r1: 5, z0: -11, z1: 11, closed: true };

@@ -651,6 +651,19 @@ quantity is approximate, and "inside" only of an inside size: a vessel's
 `d_in` or `r_in`, and a cylindrical vessel's `length`. A vessel given only an
 outer diameter reads "1.2 m tall inside and 3.6 m across".
 
+*Lengths, caps, rings and totals.* A cylindrical vessel may say `length_is`
+(`outside` or `unstated`, `schema.MODEL_VESSEL_LENGTHS`): the end walls then
+stay within `length` and the text does not call it an inside length. A quantity
+whose `display` begins "at most " is said as an upper limit. A `string_array`
+may give `depth_bottom`, `unit_spacing` and `units_per_string` without
+`depth_top`; the highest sensor is then one spacing per step above the lowest.
+Its optional `unit_d` is shown as a fact, while the sensors stay drawn large and
+the note says so. `surface_units` with `face: "top"` take a sourced
+`ring_radius` and stand on that circle at the upper end of an upright tube.
+The overall size of a string array says the detector record's `string_count`
+when it has one. A layer with `positions_from` may place fewer units than its
+count only with `positions_partial`, words saying why, which the note repeats.
+
 *Published positions.* `positions_from` is a list of `geometry:` ids of this
 Atlas, whose records place each string, station or unit (points, or one polygon each,
 whose middle is taken). Their number must equal the layer's sourced `strings` or

@@ -397,9 +397,9 @@ MODEL_SHAPES: dict[str, tuple[str, ...]] = {
     'toroid': ('count', 'd_in', 'd_out', 'length', 'half_length'),
     'dipole': ('width', 'height', 'length', 'gap', 'z_from') + _MODEL_HALVES,
     'string_array': ('strings', 'depth_top', 'depth_bottom', 'floor_depth', 'height_first', 'height_last',
-                     'spacing', 'units_per_string'),
+                     'spacing', 'units_per_string', 'unit_spacing', 'unit_d'),
     'surface_array': ('units', 'stations', 'spacing', 'unit_d', 'unit_height', 'area'),
-    'surface_units': ('on', 'count', 'unit_d'),
+    'surface_units': ('on', 'count', 'unit_d', 'ring_radius'),
 }
 # Every dimension is a length, except these (and a `from_spec` must name a spec of
 # the same dimension).  `on` is not a quantity: it is the id of a layer.
@@ -414,7 +414,9 @@ MODEL_POSITION_DIMS: tuple[str, ...] = ('z_from', 'z_to')
 MODEL_LENGTH_UNITS: dict[str, float] = {'mm': 0.001, 'cm': 0.01, 'm': 1.0, 'km': 1000.0, 'inch': 0.0254}
 MODEL_AXES: tuple[str, ...] = ('x', 'y', 'z')
 MODEL_GAP_AXES: tuple[str, ...] = ('x', 'y')                       # dipole; default 'y'
-MODEL_SURFACE_FACES: tuple[str, ...] = ('inner', 'outer', 'ends')  # surface_units; default 'inner'
+MODEL_SURFACE_FACES: tuple[str, ...] = ('inner', 'outer', 'ends', 'top')  # surface_units; default 'inner'
+# What a cylindrical vessel's `length` is when the paper does not give an inside length.
+MODEL_VESSEL_LENGTHS: tuple[str, ...] = ('outside', 'unstated')
 MODEL_HOLE_KEYS: tuple[str, ...] = ('width', 'height')             # a box's sourced beam hole
 MODEL_RESTS_ON: tuple[str, ...] = ('floor',)
 MODEL_GRIDS: tuple[str, ...] = ('triangular', 'square')             # surface_array; default triangular

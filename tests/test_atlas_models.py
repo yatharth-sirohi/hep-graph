@@ -395,6 +395,71 @@ def test_positions_half_sizes_and_standing_on_the_floor(atlas):
     assert got["sensors"]["face"] == "inner" and got["sensors"]["unit_d"] == pytest.approx(0.2286)
 
 
+def test_a_length_that_is_not_an_inside_length_keeps_the_walls_within_it(atlas):
+    rec = record()
+    del rec["envelope"]
+    rec["field"] = []
+    limit = q(1.6, display="at most 1.6 m")
+    rec["layers"] = [
+        layer("can", "vessel", {"d_in": q(1.8), "length": q(3.04), "wall": q(7, "mm")}, "cryostat",
+              form="cylinder", axis="y", length_is="outside"),
+        layer("tank", "vessel", {"d_out": q(3.6), "length": limit, "wall": q(13, "mm")}, "cryostat",
+              form="cylinder", axis="y", rests_on="floor", length_is="unstated"),
+    ]
+    out = built(atlas, rec)
+    got = {row["id"]: row["geom"] for row in out["layers"]}
+    assert (got["can"]["z0"], got["can"]["z1"]) == (-1.52, 1.52)
+    assert (got["tank"]["z0"], got["tank"]["z1"]) == (-0.8, 0.8)
+    assert "3.04 m tall and 1.8 m across inside." in out["text"]
+    assert "3.6 m across and at most 1.6 m tall." in out["text"]
+
+
+def test_a_ring_of_units_on_top_and_units_split_between_the_ends(atlas, context):
+    rec = record()
+    del rec["envelope"]
+    rec["field"] = []
+    tank = layer("tank", "tube", {"d_out": q(3.6), "length": q(1.2)}, "target_volume", axis="y")
+    ring = layer("ring", "surface_units", {"on": "tank", "count": count(3), "unit_d": q(9, "inch"),
+                                           "ring_radius": q(1.2)}, "photodetectors", face="top")
+    ends = layer("ends", "surface_units", {"on": "tank", "count": count(494)}, "photodetectors", face="ends")
+    rec["layers"] = [tank, ring, ends]
+    rows = {row["id"]: row for row in built(atlas, rec)["layers"]}
+    assert rows["ring"]["geom"]["ring_radius"] == 1.2
+    assert rows["ring"]["drawn_note"] == models.NOTE_RING
+    assert models.NOTE_ENDS in rows["ends"]["drawn_note"]
+    del ring["dims"]["ring_radius"]
+    assert ("model-shape", "/layers/1", "error") in findings(atlas, context, rec)
+
+
+def test_a_cap_of_sensors_from_its_lowest_depth_and_the_record_s_total_of_strings(atlas):
+    rec = array_record(["geometry:test"])
+    del rec["layers"][0]["positions_from"]
+    rec["layers"][0]["dims"] = {
+        "strings": count(8), "spacing": q(72), "depth_bottom": q(2000), "unit_spacing": q(10),
+        "units_per_string": count(10), "unit_d": q(13, "inch")}
+    detector = copy.deepcopy(atlas.get("detector:cms"))
+    detector["specs"]["string_count"] = count(86)
+    out = models.resolve(rec, detector)
+    geom = out["layers"][0]["geom"]
+    assert (geom["y0"], geom["y1"]) == (-2000, -1910)
+    assert geom["unit_d"] == pytest.approx(72 * models.STRING_UNIT_FILL)  # drawn large, and said so
+    assert models.NOTE_SENSORS in out["layers"][0]["drawn_note"]
+    assert "13 inch" in [f["quantity"]["display"] for f in out["layers"][0]["facts"]]
+    assert out["size_text"] == "86 strings, 1.91 km to 2 km deep"
+    assert "8 strings from 1.91 km to 2 km below" in out["text"]
+
+
+def test_fewer_published_places_than_units_only_when_the_layer_says_why(atlas):
+    geometry = {"geometry:test": places((0.0, 0.0), (0.01, 0.0))}
+    rec = array_record(["geometry:test"])
+    with pytest.raises(models.ModelError):
+        resolved_array(atlas, rec, geometry)
+    rec["layers"][0]["positions_partial"] = "The third was not surveyed."
+    out = resolved_array(atlas, rec, geometry)
+    assert out["geom"]["count"] == 3 and len(out["geom"]["positions"]) == 2
+    assert "2 are drawn at published places, of the 3 said here. The third was not surveyed." in out["drawn_note"]
+
+
 def test_a_vessel_is_its_inside_and_the_wall_goes_outward(atlas):
     rec = record()
     rec["layers"] = [

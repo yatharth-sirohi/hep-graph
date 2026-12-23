@@ -39,6 +39,13 @@ NOTE_GRID = ('The number and spacing are sourced. The exact positions are not: t
              'a regular {grid} grid.')
 NOTE_FLOOR = ('Each depth is the sourced depth of the floor less the sourced height above the floor.')
 NOTE_SURFACE = 'The number is sourced. The positions are drawn evenly spread.'
+NOTE_ENDS = 'They are drawn split evenly between the two ends.'
+NOTE_RING = ('The number and the distance from the axis are sourced. Which way the ring is turned '
+             'is a drawing.')
+NOTE_SENSORS = 'The sensors are drawn much larger than they are.'
+NOTE_UNIT_SPACING = ('The highest sensor is placed at the depth of the lowest less the spacing between '
+                     'sensors, once for each step between them.')
+NOTE_PARTIAL = '{n:,} are drawn at published places, of the {count:,} said here.'
 NOTE_COIL = "The overall size is sourced. The coil's cross-section is a drawing."
 NOTE_HOLE = 'The beam hole is not drawn.'
 NOTE_UNIT = 'The size of each one is a drawing.'
@@ -74,6 +81,7 @@ _SHAPE_FIELDS = {
     'gap_axis': ('dipole',), 'face': ('surface_units',), 'hole': ('box',),
     'positions_from': ('string_array', 'surface_array'),
     'grid': ('surface_array',), 'unit_word': ('surface_array',),
+    'positions_partial': ('string_array', 'surface_array'), 'length_is': ('vessel',),
 }
 _ROUND_SHAPES = ('tube', 'disk', 'vessel', 'cone', 'toroid')
 _NO_MIRROR = ('string_array', 'surface_array', 'surface_units', 'sphere')
@@ -98,7 +106,8 @@ _LABELS = {
     'floor_depth': 'Depth of the floor', 'height_first': 'Lowest, above the floor',
     'height_last': 'Highest, above the floor', 'unit_d': 'Size of each',
     'unit_height': 'Height of each', 'area': 'Area covered', 'r_from': 'Radius at the start',
-    'r_to': 'Radius at the end',
+    'r_to': 'Radius at the end', 'unit_spacing': 'Spacing between sensors',
+    'ring_radius': 'Distance from the axis',
 }
 
 
@@ -506,7 +515,12 @@ class _Reader:
             facts.append(('Positions', {
                 'display': f'{len(found):,} published positions',
                 **{k: source[k] for k in ('sources', 'locator', 'confidence', 'note') if k in source}}))
-        if len(points) != count:
+        partial = 'positions_partial' in layer
+        if partial and not (_text(layer['positions_partial']) and len(points) < count):
+            self.error('model-positions', (*tokens, 'positions_partial'), '`positions_partial` says in words '
+                       f'why fewer are placed: the geometry places {len(points):,} of {count:,}')
+            return None
+        if not partial and len(points) != count:
             self.error('model-positions', where, f'the geometry places {len(points):,} and the layer\'s '
                        f'sourced count is {count:,}: they must agree')
             return None
@@ -608,6 +622,12 @@ class _Reader:
                            '(`floor_depth`, `height_first`, `height_last`), not both')
             elif floor:
                 need('floor_depth', 'height_first', 'height_last')
+                if 'unit_spacing' in dims:
+                    self.error('model-shape', tokens, '`unit_spacing` goes with `depth_bottom`')
+            elif 'unit_spacing' in dims:
+                need('depth_bottom', 'units_per_string')
+                if 'depth_top' in dims:
+                    self.error('model-shape', tokens, 'give `depth_top` or `unit_spacing`, not both')
             else:
                 need('depth_top', 'depth_bottom')
         elif shape == 'surface_array':
@@ -682,7 +702,9 @@ class _Reader:
                 low, high = self.z_extent(v)
                 if not order(low, high, 'start and end'):
                     return None
-                if shape == 'vessel':  # `length` is the inside; the end walls go outward
+                if shape == 'vessel' and 'length_is' in layer:
+                    geom['length_is'] = layer['length_is']  # the end walls stay within the length
+                elif shape == 'vessel':  # `length` is the inside; the end walls go outward
                     low, high = low - (outer - inner), high + (outer - inner)
                 geom.update(axis=axis, z0=low, z1=high)
         elif shape == 'cone':
@@ -760,6 +782,12 @@ class _Reader:
                     return None
                 top, bottom = floor - last, floor - first
                 notes.append(NOTE_FLOOR)
+            elif 'unit_spacing' in v:
+                each, bottom = v['units_per_string'], v['depth_bottom']
+                top = bottom - (each - 1) * v['unit_spacing']
+                if not order(0, top, 'the surface and the highest sensor') or not order(top, bottom, 'sensors'):
+                    return None
+                notes.append(NOTE_UNIT_SPACING)
             else:
                 top, bottom = v['depth_top'], v['depth_bottom']
                 if not order(top, bottom, 'top and bottom depth'):
@@ -772,6 +800,8 @@ class _Reader:
             if not self.plausible(strings * each, (*tokens, 'dims', 'units_per_string')):
                 return None
             notes.append(NOTE_POSITIONS if 'positions_from' in layer else NOTE_ARRAY)
+            if each:  # a sourced `unit_d` is shown as a fact; the drawn balls are far larger
+                notes.append(NOTE_SENSORS)
             drawn = min(strings, MAX_ARRAY)
             if drawn < strings:
                 notes.append(NOTE_CAPPED.format(n=drawn, count=strings, things='strings'))
@@ -810,7 +840,16 @@ class _Reader:
         else:  # surface_units
             geom = {'kind': 'surface_units', 'on': layer['dims']['on'], 'count': v['count'],
                     'unit_d': v.get('unit_d', SURFACE_UNIT_M), 'face': layer.get('face', 'inner')}
-            notes.append(NOTE_SURFACE)
+            if (geom['face'] == 'top') != ('ring_radius' in v):
+                self.error('model-shape', tokens, 'the face "top" and `ring_radius` go together')
+                return None
+            if geom['face'] == 'top':
+                geom['ring_radius'] = v['ring_radius']
+                notes.append(NOTE_RING)
+            else:
+                notes.append(NOTE_SURFACE)
+            if geom['face'] == 'ends':
+                notes.append(NOTE_ENDS)
             if v['count'] > MAX_UNITS:
                 notes.append(NOTE_CAPPED.format(n=MAX_UNITS, count=v['count'], things='of them'))
 
@@ -847,6 +886,12 @@ class _Reader:
         if round_axis and layer.get('axis') not in schema.MODEL_AXES:
             self.error('model-shape', (*tokens, 'axis'), 'needs `axis`: "z" along the beam, "y" upright, "x" across')
             ok = False
+        if 'length_is' in layer and layer.get('form') == 'sphere':
+            self.error('model-shape', (*tokens, 'length_is'), 'a sphere has no length')
+            ok = False
+        if 'positions_partial' in layer and 'positions_from' not in layer:
+            self.error('model-positions', (*tokens, 'positions_partial'), 'goes with `positions_from`')
+            ok = False
         if shape == 'vessel' and layer.get('form') == 'sphere' and 'axis' in layer:
             self.error('model-shape', (*tokens, 'axis'), 'a sphere takes no `axis`')
             ok = False
@@ -855,7 +900,8 @@ class _Reader:
             ok = False
         for key, values in (('axis', schema.MODEL_AXES), ('gap_axis', schema.MODEL_GAP_AXES),
                             ('face', schema.MODEL_SURFACE_FACES), ('rests_on', schema.MODEL_RESTS_ON),
-                            ('grid', schema.MODEL_GRIDS), ('unit_word', schema.MODEL_UNIT_WORDS)):
+                            ('grid', schema.MODEL_GRIDS), ('unit_word', schema.MODEL_UNIT_WORDS),
+                            ('length_is', schema.MODEL_VESSEL_LENGTHS)):
             if key in layer and layer[key] not in values:
                 self.error('model-shape', (*tokens, key), f'`{key}` is one of {", ".join(values)}')
                 ok = False
@@ -979,6 +1025,9 @@ class _Reader:
             if read is None:
                 return None
             geom['positions'], position_facts = read
+            if 'positions_partial' in layer:
+                notes.append(NOTE_PARTIAL.format(n=len(geom['positions']), count=geom['count']))
+                notes.append(layer['positions_partial'])
         host = self.layers[geom['on']]['geom'] if shape == 'surface_units' else None
         if geom['mirror']:
             axial = _AXIS[geom.get('axis', 'z')] if geom['kind'] in ('tube', 'cone', 'toroid') else 2
@@ -1050,6 +1099,13 @@ class _Reader:
         if base['mirror'] or 'phi_from' in base:
             self.error('model-bound', where, 'units cannot sit on a mirrored part or on a sector')
             return False
+        if geom['face'] == 'top':
+            if base['kind'] != 'tube' or base['axis'] != 'y':
+                self.error('model-bound', where, 'the face "top" is the upper end of an upright tube')
+                return False
+            if geom['ring_radius'] + geom['unit_d'] / 2 > (base['r0'] or base['r1']):
+                self.error('model-order', where, 'the ring does not fit inside its host')
+                return False
         if base['kind'] == 'sphere' and geom['face'] == 'ends':
             self.error('model-bound', where, 'a sphere has no ends')
             return False
@@ -1304,7 +1360,7 @@ class _Reader:
             'bounds': {'min': low, 'max': high}, 'envelope': envelope, 'size_note': size_note,
             'layers': layers, 'field': fields, 'muon_loss': muon_loss, 'not_drawn': not_drawn, 'version': '',
         }
-        bundle['size_text'] = size_text(bundle)
+        bundle['size_text'] = size_text(bundle, (self.detector.get('specs') or {}).get('string_count'))
         bundle['fire'] = fire_eligibility(bundle)
         bundle['text'] = describe(bundle)
         return bundle
@@ -1368,6 +1424,9 @@ def _measured(layer: dict) -> dict:
     g = layer['geom']
     if not g.get('closed'):
         return g
+    if 'length_is' in g:  # the length is what was entered: nothing to take off the ends
+        inner = any(f['label'].startswith('Inner') for f in layer['facts'])
+        return {**g, 'r1': g['r0'], 'r0': 0.0, 'closed': False} if inner else g
     # Only an outer size given, with a sourced wall or none: that outer size is what is said.
     inner = any(f['label'].startswith('Inner') for f in layer['facts'])
     wall = g['r1'] - g['r0']
@@ -1387,7 +1446,10 @@ _OUTER = ('r_out', 'd_out')
 def _about(part: dict, *keys: str) -> str:
     """"about " when one of these dimensions of a layer (or the envelope) is approximate."""
     labels = {_LABELS[k] for k in keys}
-    return 'about ' if any(f['label'] in labels and f['quantity'].get('approx') for f in part['facts']) else ''
+    given = [f['quantity'] for f in part['facts'] if f['label'] in labels]
+    if any(str(q.get('display', '')).startswith('at most ') for q in given):
+        return 'at most '  # a published upper limit: its `display` says so
+    return 'about ' if any(q.get('approx') for q in given) else ''
 
 
 def _given(part: dict, *keys: str) -> bool:
@@ -1429,7 +1491,8 @@ def _axis_keys(part: dict, axis: int) -> tuple:
     if kind == 'toroid':
         return _length_keys(part) if axis == 2 else ('d_out',)
     if kind == 'strings':
-        return (('depth_top', 'depth_bottom', 'floor_depth', 'height_first', 'height_last') if axis == 1
+        return (('depth_top', 'depth_bottom', 'floor_depth', 'height_first', 'height_last', 'unit_spacing')
+                if axis == 1
                 else () if 'positions' in g else ('spacing', 'strings'))
     if kind == 'ground_units':
         return (('unit_height', 'unit_d') if axis == 1
@@ -1455,7 +1518,10 @@ def _solid_size(part: dict) -> str:
 
 def _string_depths(layer: dict, g: dict) -> tuple[str, str]:
     """(top, bottom) as said; from a floor, each depth is the floor's less a height."""
-    top = _about(layer, 'depth_top', 'floor_depth', 'height_last') + _metres(-g['y1'])
+    keys = ('depth_top', 'floor_depth', 'height_last')
+    if _given(layer, 'unit_spacing'):
+        keys = ('depth_bottom', 'unit_spacing')
+    top = _about(layer, *keys) + _metres(-g['y1'])
     return top, _about(layer, 'depth_bottom', 'floor_depth', 'height_first') + _metres(-g['y0'])
 
 
@@ -1467,8 +1533,11 @@ def _stations(layer: dict, g: dict) -> str:
     return f'{number} {g["unit_word"]} in {_about(layer, "stations")}{g["stations"]:,} stations'
 
 
-def size_text(bundle: dict) -> str:
-    """The overall size: the envelope's, or for arrays their sourced numbers, or the parts'."""
+def size_text(bundle: dict, total_strings: dict | None = None) -> str:
+    """The overall size: the envelope's, or for arrays their sourced numbers, or the parts'.
+
+    A detector's strings may stand in several layers, some of them the same strings twice, so
+    they are not added up: the detector record's `string_count` (`total_strings`) is said."""
     if bundle.get('envelope'):
         return _solid_size(bundle['envelope'])
     parts = [{**layer, 'geom': _measured(layer)} for layer in bundle['layers']]
@@ -1479,7 +1548,11 @@ def size_text(bundle: dict) -> str:
         main = part['geom']
         if kind == 'strings':
             top, bottom = _string_depths(part, main)
-            return f'{_about(part, "strings")}{main["count"]:,} strings, {top} to {bottom} deep'
+            number = f'{_about(part, "strings")}{main["count"]:,}'
+            total = total_strings or {}
+            if _number(total.get('value')) and total['value'] >= main['count']:
+                number = f'{"about " if total.get("approx") else ""}{int(total["value"]):,}'
+            return f'{number} strings, {top} to {bottom} deep'
         return f'{_stations(part, main)}, {_about(part, "spacing")}{_metres(main["spacing"])} apart'
     if len(parts) == 1 and parts[0]['geom']['kind'] in ('tube', 'sphere'):
         return _solid_size(parts[0])
@@ -1529,7 +1602,10 @@ def _layer_words(layer: dict, geoms: dict) -> str:
             return f'{reach} from the beam line{sector}{twice}'
         across = _about(part, *_across_keys(part)) + _metres(2 * g['r1']) + ' across'
         tall = 'tall' if g['axis'] == 'y' else 'long'
-        if layer['geom'].get('closed'):  # a vessel's length is always its inside
+        if layer['geom'].get('closed') and 'length_is' in layer['geom']:
+            if inner:
+                return f'{length} {tall} and {across} inside{sector}{twice}'
+        elif layer['geom'].get('closed'):  # a vessel's length is otherwise its inside
             tall += ' inside'
             if not inner:  # the length goes first, so that "inside" is not read with the width
                 return f'{length} {tall} and {across}{sector}{twice}'
