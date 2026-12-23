@@ -7,7 +7,7 @@
 
 import { renderEvidenceItem } from '../provenance.js';
 import {
-  WORDS, fieldText, ghostWords, listHeading, listRows, rowDetail, visibilityLabel,
+  WORDS, fieldText, ghostWords, listHeading, listRows, panelNotes, rowDetail, visibilityLabel,
 } from './describe.js';
 import { roleColour, roleLabel } from './palette.js';
 
@@ -187,7 +187,7 @@ export function createLayerPanel({ bundle, loadSources, onStep }) {
           facts.length ? h('dl', { class: 'm3-facts' }, facts.map(([label, value]) => h('div', {}, [
             h('dt', {}, `${label}:`), ' ', h('dd', {}, value),
           ]))) : null,
-          ...[layer.drawn_note, extraNote, layer.beyond_envelope].filter(Boolean)
+          ...panelNotes(layer, extraNote)
             .map((note) => h('p', { class: 'm3-note' }, note)),
           layer.facts.length || layer.material || (bundle.field ?? []).some((f) => f.region === id)
             ? evidenceDetails(layerClaims(bundle, layer), loadSources) : null,

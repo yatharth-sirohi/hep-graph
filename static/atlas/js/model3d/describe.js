@@ -99,6 +99,12 @@ export function ghostWords(layer) {
   return partly ? WORDS.sizePartlySourced : WORDS.sizeNotSourced;
 }
 
+/** The notes under a part's numbers; a part is not said to be see-through twice. */
+export function panelNotes(layer, extraNote) {
+  const twice = layer.drawn_note?.includes('Drawn see-through');
+  return [layer.drawn_note, twice ? null : extraNote, layer.beyond_envelope].filter(Boolean);
+}
+
 /** A field as said: a peak is the most it reaches, not what it is. */
 export function fieldText(field) {
   const display = field.quantity.display;

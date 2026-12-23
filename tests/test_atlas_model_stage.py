@@ -120,7 +120,8 @@ def test_open_frames_peak_fields_and_grouped_rows():
             "console.log(JSON.stringify({through: S.seeThroughIds(input.bundle),"
             " fields: input.fields.map(D.fieldText),"
             " rows: D.listRows(input.rows).map((r) => r.group ? [r.group, r.layers.length] : r.layer.id),"
-            " ghosts: input.ghosts.map(D.ghostWords)}));")
+            " ghosts: input.ghosts.map(D.ghostWords),"
+            " notes: D.panelNotes({drawn_note: 'Drawn see-through: open.'}, 'Again.')}));")
     got = _node(body, {
         "bundle": {"layers": [_layer("yoke", _box(3, open=True))]},
         "fields": [{"peak": True, "quantity": {"display": "3.6 T"}},
@@ -129,4 +130,5 @@ def test_open_frames_peak_fields_and_grouped_rows():
         "ghosts": [{"facts": [{"label": "Width"}]}, {"facts": [{"label": "Position along z"}]}],
     })
     assert got == {"through": ["yoke"], "fields": ["up to 3.6 T", "2.52 T"], "rows": ["a", ["g", 2]],
-                   "ghosts": ["Size only partly sourced.", "Size not sourced."]}
+                   "ghosts": ["Size only partly sourced.", "Size not sourced."],
+                   "notes": ["Drawn see-through: open."]}

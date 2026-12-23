@@ -262,11 +262,11 @@ const noWebGL = () => {
     assert.ok(ghosts.length >= 2);
     for (const ghost of ghosts) {
       assert.ok(ghost.opacity <= 0.2);
-      assert.match(await page.locator(`.m3-pick[data-layer="${ghost.id}"]`).innerText(), /size not sourced/);
+      assert.match(await page.locator(`.m3-pick[data-layer="${ghost.id}"]`).innerText(), /size (not|only partly) sourced/);
     }
     for (const solid of s.layers.filter((l) => !l.ghost && !l.seeThrough)) assert.equal(solid.opacity, 1, solid.id);
     await page.locator(`.m3-pick[data-layer="${ghosts[0].id}"]`).click();
-    assert.match(await page.locator('.m3-panel .m3-ghost').innerText(), /^Size not sourced\..*drawn faintly/s);
+    assert.match(await page.locator('.m3-panel .m3-ghost').innerText(), /^Size (not|only partly) sourced\..*drawn faintly/s);
     // DECISIONS 2 and 23
     const atlas = await open('/atlas/view/model/atlas');
     assert.match(await atlas.locator('.m3-size-note').innerText(), /46 m/);
