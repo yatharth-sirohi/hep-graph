@@ -1,0 +1,48 @@
+{
+  "date": "1995-05",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0370-2693(95)00335-I, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1995,5]]",
+  "experiment_id": "experiment:troitsk-nu-mass",
+  "experiment_name": null,
+  "label": "Troitsk, first result (1995)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0370-2693(95)00335-I",
+    "journal": "Physics Letters B 350 263-272 (1995)",
+    "title": "Results of the troitsk experiment on the search for the electron antineutrino rest mass in tritium beta-decay"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "4.35",
+      "confidence": "verified",
+      "definition": "Bayesian limit",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": "bayesian",
+        "value": 0.95
+      },
+      "locator": "PDG 2026, Neutrino Properties listing, ν MASS (electron based) table, row BELESEV 95 (fifth value of the column); paper: Phys. Lett. B350, 263",
+      "panel": "direct",
+      "quote": "< 21.7 < 5.7 < 2.5 < 2.8 < 4.35 < 12.4 < 92 ... 10 LOBASHEV 99 11 WEINHEIMER 99 12 BELESEV 95",
+      "series": "spectrometer",
+      "side": "upper",
+      "unit": "eV",
+      "value": 4.35,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Troitsk 1995",
+  "slug": "troitsk-1995-neutrino-mass",
+  "sources": [
+    "src:plots-pdg-2026-electron-neutrino-mass"
+  ],
+  "superseded_by": "troitsk-1999-neutrino-mass",
+  "type": "measurement"
+}

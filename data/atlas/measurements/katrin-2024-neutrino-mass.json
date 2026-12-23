@@ -1,0 +1,48 @@
+{
+  "date": "2024-06-19",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2406.13516, submission history",
+  "date_quote": "Submitted on 19 Jun 2024",
+  "experiment_id": "experiment:katrin",
+  "experiment_name": null,
+  "label": "KATRIN, 259 days (2024)",
+  "paper": {
+    "arxiv": "2406.13516",
+    "doi": "10.1126/science.adq9592",
+    "journal": "Science 388, 180-185 (2025)",
+    "title": "Direct neutrino-mass measurement based on 259 days of KATRIN data"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "{0.45}",
+      "confidence": "verified",
+      "definition": "First five campaigns",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2406.13516, abstract",
+      "panel": "direct",
+      "quote": "resulting in an upper limit of $m_\\nu < {0.45}~\\mathrm{eV}$ at 90 % confidence level",
+      "series": "spectrometer",
+      "side": "upper",
+      "unit": "eV",
+      "value": 0.45,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:katrin-neutrino-mass-upper-limit-2025",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "KATRIN 2024",
+  "slug": "katrin-2024-neutrino-mass",
+  "sources": [
+    "src:katrin-arxiv-2406-13516"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

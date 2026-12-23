@@ -1,0 +1,48 @@
+{
+  "date": "2004-12-20",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0412056, submission history",
+  "date_quote": "Submitted on 20 Dec 2004 (v1)",
+  "experiment_id": "experiment:mainz-neutrino-mass",
+  "experiment_name": null,
+  "label": "Mainz, final result (2004)",
+  "paper": {
+    "arxiv": "hep-ex/0412056",
+    "doi": "10.1140/epjc/s2005-02139-7",
+    "journal": "Eur.Phys.J.C40:447-468,2005",
+    "title": "Final Results from phase II of the Mainz Neutrino Mass Search in Tritium $\\beta$ Decay"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "2.3",
+      "confidence": "verified",
+      "definition": "Effective electron-neutrino mass from tritium beta decay",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:hep-ex/0412056, abstract",
+      "panel": "direct",
+      "quote": "We derive an upper limit of $m(\\nu_e)\\leq 2.3$ eV/c$^2$ at 95% confidence level for the mass itself.",
+      "series": "spectrometer",
+      "side": "upper",
+      "unit": "eV",
+      "value": 2.3,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:mainz-final-neutrino-mass-limit-2004",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Mainz 2004",
+  "slug": "mainz-2004-neutrino-mass",
+  "sources": [
+    "src:mainz-neutrino-mass-hep-ex0412056"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

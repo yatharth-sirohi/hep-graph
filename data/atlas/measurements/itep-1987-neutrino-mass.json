@@ -1,0 +1,45 @@
+{
+  "date": "1987-05-18",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.58.2019, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1987,5,18]]",
+  "experiment_id": null,
+  "experiment_name": "Moscow (ITEP)",
+  "label": "ITEP Moscow (1987)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.58.2019",
+    "journal": "Physical Review Letters 58 2019-2022 (1987)",
+    "title": "Neutrino Mass from the Beta Spectrum in the Decay of Tritium"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": [
+        "17",
+        "40"
+      ],
+      "confidence": "verified",
+      "draw": false,
+      "key": "mnu",
+      "kind": "interval",
+      "locator": "PDG 1988, Particle Listings, ν_e MASS table (scanned page), row BORIS 87; paper: Phys. Rev. Lett. 58, 2019",
+      "panel": "direct",
+      "quote": "17 to 40 I BORIS 87",
+      "series": "spectrometer",
+      "unit": "eV",
+      "verified_at": "2026-12-22",
+      "why_not": "The listing gives the range 17 to 40 eV but no confidence level for it, so it is not drawn."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Moscow 1987",
+  "slug": "itep-1987-neutrino-mass",
+  "sources": [
+    "src:plots-pdg-1988-electron-neutrino-mass"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

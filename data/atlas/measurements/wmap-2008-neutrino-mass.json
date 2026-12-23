@@ -1,0 +1,48 @@
+{
+  "date": "2008-03-04",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0803.0547, submission history",
+  "date_quote": "Submitted on 4 Mar 2008 (v1)",
+  "experiment_id": null,
+  "experiment_name": "WMAP",
+  "label": "WMAP five-year (2008)",
+  "paper": {
+    "arxiv": "0803.0547",
+    "doi": "10.1088/0067-0049/180/2/330",
+    "journal": "Astrophys.J.Suppl.180:330-376,2009",
+    "title": "Five-Year Wilkinson Microwave Anisotropy Probe (WMAP) Observations: Cosmological Interpretation"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "0.67",
+      "confidence": "verified",
+      "definition": "WMAP five-year data with distance and supernova data",
+      "key": "summnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:0803.0547, abstract",
+      "panel": "cosmology",
+      "quote": "We find the limit on the total mass of neutrinos, sum(m_nu)<0.67 eV (95% CL)",
+      "series": "wmap",
+      "side": "upper",
+      "unit": "eV",
+      "value": 0.67,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "WMAP 5-year",
+  "slug": "wmap-2008-neutrino-mass",
+  "sources": [
+    "src:plots-wmap-2008"
+  ],
+  "superseded_by": "wmap-2010-neutrino-mass",
+  "type": "measurement"
+}

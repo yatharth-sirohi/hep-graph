@@ -1,0 +1,48 @@
+{
+  "date": "1987-05-18",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.58.2023, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1987,5,18]]",
+  "experiment_id": null,
+  "experiment_name": "Los Alamos",
+  "label": "Los Alamos gaseous tritium (1987)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.58.2023",
+    "journal": "Physical Review Letters 58 2023-2026 (1987)",
+    "title": "Limit on ν̄ₑ Mass from Free-Molecular-Tritium Beta Decay"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "27",
+      "confidence": "verified",
+      "definition": "Effective electron-neutrino mass from tritium beta decay",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "PDG 1988, Particle Listings, ν_e MASS table (scanned page), row WILKERSON 87; paper: Phys. Rev. Lett. 58, 2023",
+      "panel": "direct",
+      "quote": "< 27 95 WILKERSON 87",
+      "series": "spectrometer",
+      "side": "upper",
+      "unit": "eV",
+      "value": 27,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Los Alamos 1987",
+  "slug": "los-alamos-1987-neutrino-mass",
+  "sources": [
+    "src:plots-pdg-1988-electron-neutrino-mass"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
