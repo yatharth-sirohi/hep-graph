@@ -1,0 +1,48 @@
+{
+  "date": "2014-08-06",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1408.1195, submission history",
+  "date_quote": "Submitted on 6 Aug 2014",
+  "experiment_id": "experiment:super-kamiokande",
+  "experiment_name": null,
+  "label": "Super-Kamiokande (2014)",
+  "paper": {
+    "arxiv": "1408.1195",
+    "doi": "10.1103/PhysRevD.90.072005",
+    "journal": "Phys. Rev. D 90, 072005 (2014)",
+    "title": "Search for Proton Decay via $p \\rightarrow \\nu K^{+}$ using 260 kiloton$\\cdot$year data of Super-Kamiokande"
+  },
+  "plot": "proton-decay",
+  "points": [
+    {
+      "as_written": "5.9 \\times 10^{33}",
+      "confidence": "verified",
+      "definition": "p → ν̄K⁺; 260 kiloton-year exposure, April 1996 to February 2013",
+      "key": "nu-kaon",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1408.1195, abstract",
+      "panel": "nu-kaon",
+      "quote": "A lower limit of the proton lifetime is set to $5.9 \\times 10^{33}$ years at 90% confidence level.",
+      "series": "sk",
+      "side": "lower",
+      "unit": "yr",
+      "value": 5.9e+33,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Super-K 2014",
+  "slug": "super-kamiokande-2014-proton-nu-kaon",
+  "sources": [
+    "src:plots-super-kamiokande-2014"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
