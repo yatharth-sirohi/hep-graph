@@ -302,9 +302,9 @@ Generated at 2026-12-23 by `scripts/atlas_validation_counts.py`. Every figure be
 | Institutions | 1512 |
 | People | 12 |
 | Results | 670 |
-| Documents | 87 |
+| Documents | 146 |
 | Topics | 49 |
-| Sources | 4785 |
+| Sources | 4815 |
 | Local maps | 50 |
 | Geometry features | 368 |
 | Membership rosters | 347 |
@@ -312,11 +312,11 @@ Generated at 2026-12-23 by `scripts/atlas_validation_counts.py`. Every figure be
 
 50 local map(s) drawing 368 feature(s): 219 georeferenced, 101 derived, 42 surveyed, 6 inferred direction. 153 cross-check(s) are re-measured by the validator on every run, 45 entit(y/ies) are admitted as unlocated, and 53 facilit(y/ies) have no local map at all.
 
-Of 4785 sources, 1704 (36%) carry a recorded link-check status (`link_check.last_checked` or `link_check.http_status` is not null); the rest have never been through `python -m hepgraph.atlas.linkcheck`.
+Of 4815 sources, 1705 (35%) carry a recorded link-check status (`link_check.last_checked` or `link_check.http_status` is not null); the rest have never been through `python -m hepgraph.atlas.linkcheck`.
 
 Results by the type their publication used: 207 limit, 164 measurement, 95 technology milestone, 84 observation, 51 precision measurement, 35 evidence, 17 anomaly, 11 first detection, 6 discovery.
 
-Link-check outcomes by HTTP status: 1488 × 200, 15 × no response, 13 × 403, 10 × 503, 6 × 406, 4 × 404.
+Link-check outcomes by HTTP status: 1487 × 200, 15 × no response, 13 × 403, 10 × 503, 6 × 406, 4 × 404.
 
 ### 8.2 Coverage registry, by tier and researched state
 
@@ -336,7 +336,7 @@ Link-check outcomes by HTTP status: 1488 × 200, 15 × no response, 13 × 403, 1
 | Level | Count |
 | --- | ---: |
 | error | 0 |
-| warning | 1894 |
+| warning | 1903 |
 | info | 17 |
 
 ### 8.4 Integration issues (`docs/atlas-worklog/INTEGRATION_ISSUES.md`)
@@ -376,13 +376,7 @@ Link-check outcomes by HTTP status: 1488 × 200, 15 × no response, 13 × 403, 1
 
 ### 8.5 Python test suite
 
-Source: a local `pytest -q` log (outside the repository tree, path not recorded).
-
-| Outcome | Count |
-| --- | ---: |
-| passed | 986 |
-| failed | 1 |
-| skipped | 139 |
+Not provided this run. Regenerate with `--pytest-log <(pytest -q)` or `--junit-xml <path>` to include real counts instead of this notice.
 
 ### 8.6 Browser test results
 

@@ -602,7 +602,7 @@ const noWebGL = () => {
     await search.blur();
     await page.locator('#view-back').click(); // a pasted or searched model goes back to its detector
     await page.waitForURL(/detector\/cms/);
-    const missing = await open('/atlas/view/model/sno', DESKTOP, { ready: false });
+    const missing = await open('/atlas/view/model/no-such-detector', DESKTOP, { ready: false });
     await missing.locator('.view-error').waitFor();
     assert.match(await missing.locator('.view-error').innerText(), /no model of a detector called/);
   });
