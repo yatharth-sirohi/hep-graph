@@ -4,9 +4,10 @@
     "quote": "The overall length of the setup is about 70 m.",
     "sources": [
       "src:geo-kit-katrin-design-paper",
-      "src:geo-kit-katrin-aircoil-2013"
+      "src:geo-kit-katrin-aircoil-2013",
+      "src:katrin-focal-plane-detector-paper-2015"
     ],
-    "text": "The beam line as built, described in the 2021 design and commissioning paper; air coil positions from the 2013 coil design paper."
+    "text": "The beam line as built, from the 2021 design paper; magnet and air coil positions from the 2013 coil design paper, magnet sizes from the 2015 detector paper."
   },
   "detector_id": "detector:katrin",
   "field": [
@@ -1210,6 +1211,150 @@
       "role": "magnet",
       "shape": "tube",
       "what": "A ring of wire around the main spectrometer that fine-tunes the weak magnetic field inside it."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "12.18 m",
+          "locator": "arXiv:1304.6569, Table 1 (PDF page 6)",
+          "note": "The column for PCH (the pinch magnet). Measured from the centre of the main spectrometer; design position of the coil centre.",
+          "quote": "zc (m) -38.87 -27.25 -20.58 -16.46 -12.10 12.18 13.78",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": 12.18,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "454 mm",
+          "locator": "arXiv:1404.2925, table 1 (PDF page 6)",
+          "note": "Table rows in order: coil length, cryostat length, cryostat inner diameter, coil inner diameter, coil outer diameter.",
+          "quote": "Pinch 500 mm 711 mm 346 mm 454 mm 498 mm",
+          "sources": [
+            "src:katrin-focal-plane-detector-paper-2015"
+          ],
+          "unit": "mm",
+          "value": 454,
+          "verified_at": "2026-12-22"
+        },
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "498 mm",
+          "locator": "arXiv:1404.2925, table 1 (PDF page 6)",
+          "note": "Table rows in order: coil length, cryostat length, cryostat inner diameter, coil inner diameter, coil outer diameter.",
+          "quote": "Pinch 500 mm 711 mm 346 mm 454 mm 498 mm",
+          "sources": [
+            "src:katrin-focal-plane-detector-paper-2015"
+          ],
+          "unit": "mm",
+          "value": 498,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "500 mm",
+          "locator": "arXiv:1404.2925, table 1 (PDF page 6)",
+          "note": "Table rows in order: coil length, cryostat length, cryostat inner diameter, coil inner diameter, coil outer diameter.",
+          "quote": "Pinch 500 mm 711 mm 346 mm 454 mm 498 mm",
+          "sources": [
+            "src:katrin-focal-plane-detector-paper-2015"
+          ],
+          "unit": "mm",
+          "value": 500,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "pinch-magnet",
+      "name": "Pinch magnet coil",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A superconducting coil with a very strong field at the exit of the main spectrometer. Only electrons steered through it reach the detector."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "13.78 m",
+          "locator": "arXiv:1304.6569, Table 1 (PDF page 6)",
+          "note": "The column for DET (the detector magnet). Measured from the centre of the main spectrometer; design position of the coil centre.",
+          "quote": "zc (m) -38.87 -27.25 -20.58 -16.46 -12.10 12.18 13.78",
+          "sources": [
+            "src:geo-kit-katrin-aircoil-2013"
+          ],
+          "unit": "m",
+          "value": 13.78,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "540 mm",
+          "locator": "arXiv:1404.2925, table 1 (PDF page 6)",
+          "note": "Table rows in order: coil length, cryostat length, cryostat inner diameter, coil inner diameter, coil outer diameter.",
+          "quote": "Detector 700 mm 910 mm 448 mm 540 mm 680 mm",
+          "sources": [
+            "src:katrin-focal-plane-detector-paper-2015"
+          ],
+          "unit": "mm",
+          "value": 540,
+          "verified_at": "2026-12-22"
+        },
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "680 mm",
+          "locator": "arXiv:1404.2925, table 1 (PDF page 6)",
+          "note": "Table rows in order: coil length, cryostat length, cryostat inner diameter, coil inner diameter, coil outer diameter.",
+          "quote": "Detector 700 mm 910 mm 448 mm 540 mm 680 mm",
+          "sources": [
+            "src:katrin-focal-plane-detector-paper-2015"
+          ],
+          "unit": "mm",
+          "value": 680,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "700 mm",
+          "locator": "arXiv:1404.2925, table 1 (PDF page 6)",
+          "note": "Table rows in order: coil length, cryostat length, cryostat inner diameter, coil inner diameter, coil outer diameter.",
+          "quote": "Detector 700 mm 910 mm 448 mm 540 mm 680 mm",
+          "sources": [
+            "src:katrin-focal-plane-detector-paper-2015"
+          ],
+          "unit": "mm",
+          "value": 700,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "detector-magnet",
+      "name": "Detector magnet coil",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "The superconducting coil that holds the detector. It guides the electrons onto a silicon wafer that counts them."
     }
   ],
   "level": "layered",
@@ -1220,19 +1365,19 @@
     },
     {
       "name": "Differential and cryogenic pumping sections",
-      "reason": "The papers give the positions of their magnets but not the width or diameter of either section."
+      "reason": "Their lengths and magnet positions are published, but no outer width or diameter."
     },
     {
       "name": "Pre-spectrometer",
-      "reason": "Its vessel size is published, but its position along the beam line was not found."
+      "reason": "Its vessel size is published. A position is printed only for the magnet on each side of it, not for the vessel."
     },
     {
-      "name": "Superconducting beam-line magnets",
-      "reason": "Positions are published, sizes are not."
+      "name": "Other superconducting magnets",
+      "reason": "The source, pumping and pre-spectrometer magnets have positions but no published outer size."
     },
     {
       "name": "Focal plane detector, shield and veto",
-      "reason": "The detector sits inside its magnet, but no position along the beam line is given."
+      "reason": "The detector sits inside its magnet, but its own position along the beam line is not printed."
     },
     {
       "name": "Monitor spectrometer",
