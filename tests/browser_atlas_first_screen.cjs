@@ -42,7 +42,7 @@ const sorted = (words) => [...words].sort().join(" ");
       <p>one two <b>three</b> &middot; &rarr;</p>
       <p style="display:none">none</p><p style="visibility:hidden">invisible</p><p style="opacity:0.01">faint</p>
       <span class="clip">clipped</span><p style="position:absolute;left:0;top:200px;margin:0">covered</p><div class="cover"></div>
-      <p style="position:absolute;top:900px">below</p><details><summary></summary>folded</details>`);
+      <p style="position:absolute;top:900px">below</p><p style="position:fixed;left:590px;top:100px;margin:0;white-space:nowrap">mostly-outside-the-window</p><details><summary></summary>folded</details>`);
     const seen = await visibleWords(page);
     assert.deepEqual(seen.words, ["one", "two", "three"]);
     assert.equal(seen.total, 3);
