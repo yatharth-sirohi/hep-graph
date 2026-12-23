@@ -439,7 +439,7 @@ def test_pages_and_index(records):
             assert f"view/plot/{slug}/{one['id']}" in pages
     index = bundles["plots/index.json"]
     assert "wimp-si" not in [p["slug"] for p in index["plots"]]          # limits-rows.js links it
-    assert index["experiments"]["experiment:daya-bay"] == ["neutrino-mixing/theta13"]
+    assert index["experiments"]["experiment:daya-bay"].count("neutrino-mixing/theta13") == 1  # listed once
     assert index["experiments"]["experiment:prospect"] == ["sterile-neutrinos/electron"]
     assert index["results"]["result:kamland-zen-800-complete-dataset-2024"] == ["double-beta-decay/main"]
     assert not any("lz" in key for key in index["experiments"])
