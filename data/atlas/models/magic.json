@@ -1,0 +1,60 @@
+{
+  "configuration": {
+    "sources": [
+      "src:magic-telescopes-performance-2009"
+    ],
+    "text": "MAGIC with both telescopes, MAGIC-I and MAGIC-II."
+  },
+  "detector_id": "detector:magic",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the two telescopes, on the ground"
+  },
+  "layers": [
+    {
+      "dims": {
+        "spacing": {
+          "from_spec": "station_spacing"
+        },
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "17 m",
+          "locator": "arXiv:0907.0960, section I",
+          "note": "Diameter of each mirror dish.",
+          "quote": "The MAGIC telescopes are a system of two 17 m",
+          "sources": [
+            "src:magic-telescopes-performance-2009"
+          ],
+          "unit": "m",
+          "value": 17,
+          "verified_at": "2026-12-22"
+        },
+        "units": {
+          "from_spec": "telescope_count"
+        }
+      },
+      "id": "stations",
+      "name": "Two 17 m Cherenkov telescopes",
+      "positions_from": [
+        "geometry:roque-magic-i",
+        "geometry:roque-magic-ii"
+      ],
+      "role": "detector_units",
+      "shape": "surface_array",
+      "what": "Each dish catches the faint flashes of light that air showers make, and two views together fix the shower direction."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Telescope mounts, cameras and buildings",
+      "reason": "Each telescope is drawn only as a drum as wide as its mirror."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "magic",
+  "template": "surface-array",
+  "type": "detector_model"
+}

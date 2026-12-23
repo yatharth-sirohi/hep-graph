@@ -75,9 +75,25 @@
   "sources": [
     "src:cosmic-gamma-magic-arxiv-2004-status",
     "src:cosmic-gamma-magic-arxiv-2009-magic-ii-status",
-    "src:cosmic-gamma-magic-arxiv-2014-upgrade"
+    "src:cosmic-gamma-magic-arxiv-2014-upgrade",
+    "src:magic-telescopes-performance-2009"
   ],
   "specs": {
+    "station_spacing": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "85 m",
+      "locator": "arXiv:0907.0960, section I",
+      "note": "Distance between the two telescopes.",
+      "quote": "at a distance of 85 m from MAGIC-I",
+      "sources": [
+        "src:magic-telescopes-performance-2009"
+      ],
+      "unit": "m",
+      "value": 85,
+      "verified_at": "2026-12-22"
+    },
     "telescope_count": {
       "approx": false,
       "confidence": "verified",
