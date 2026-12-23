@@ -423,3 +423,47 @@ def test_the_summary_does_not_offer_one_channel_as_the_latest_value():
     assert "Latest of each series: One, 125.38 eV." in both["history"]["description"]
     only = words(history=[value("old", 2020.5, 125.1, channel="a"), value("new", 2026.5, 125.2, channel="b")])
     assert "Latest of each series: One, 125.2 eV." in only["history"]["description"]
+
+
+SPEC = r"""
+import fs from 'node:fs';
+const model = await import(`${process.argv[1]}/plot-model.js`);
+const bundle = JSON.parse(fs.readFileSync(0, 'utf8'));
+const out = {};
+for (const panel of bundle.panels) {
+  const m = model.buildModel(bundle, panel.id);
+  const spec = model.chartSpec(m);
+  out[panel.id] = { labels: Object.fromEntries([...spec.points, ...spec.bounds].map((p) => [p.id, p.label ?? null])),
+    replaced: spec.bounds.filter((b) => b.replaced).map((b) => b.id),
+    y: model.chartSpec(m, { compact: true }).y.label,
+    legend: spec.legend.flatMap((g) => g.items).map((i) => i.text) };
+}
+console.log(JSON.stringify(out));
+"""
+
+
+def test_one_paper_is_named_once_and_a_replaced_range_is_faint():
+    bundle = made_bundle()
+    value = point("sno", "value", 2011.5, value=2.0, as_written="2.0", uncertainties=[])
+    second = {**value, "id": "sno#b", "key": "b", "value": 2.5, "priority": 1}
+    ranged = point("old", "bound", 2012.5, x=[None, 20], y=3e-4, as_written_x=[None, "20"],
+                   as_written_y="3e-4", excluded="above", level=LEVEL)
+    # A current range with no best value keeps its name, however crowded the plot.
+    moscow = point("moscow", "interval", 1980.5, lo=2.0, hi=3.0, as_written=["2.0", "3.0"], level=LEVEL,
+                   bar=[2.0, 3.0])
+    many = [point(f"m{i}", "value", 1990 + i, value=2.0, as_written="2.0", uncertainties=[]) for i in range(10)]
+    bundle["panels"][0]["points"] = [value, second, moscow, *many]
+    bundle["panels"][0]["not_drawn"] = []
+    bundle["panels"][0]["y"]["label"] = "sin²θ₂₃"
+    bundle["panels"][0]["short"] = "θ₂₃"
+    bundle["panels"][1]["points"] = [ranged]
+    for one in [value, ranged, moscow, *many]:
+        bundle["papers"][one["from"]] = paper(one["from"])
+    bundle["papers"]["old"]["superseded_by"] = "sno"
+    out = run(SPEC, [str(VIEWS)], json.dumps(bundle))
+    labels = out["history"]["labels"]
+    assert (labels["sno#k"], labels["sno#b"]) == (None, "sno")
+    assert labels["moscow#k"] == "moscow"
+    assert out["history"]["y"] == "sin²θ₂₃"
+    assert out["plane"]["replaced"] == ["old#k"]
+    assert "Hollow or faint: replaced by a later result of the same experiment" in out["plane"]["legend"]

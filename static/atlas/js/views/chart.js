@@ -24,7 +24,8 @@
 //           behind the marks, labelled at the right end; hatched (a prediction) unless hatched is false (an average);
 //           `line` is the y of a centre line
 //   curves: [{ id, segments: [[[x, y], ...], ...], excluded: 'above'|'below'|'right'|'inside'|null, dash, tone, label, aria, tip }]
-//   bounds: [{ id, x, y, excluded, tone, label, hollow, aria, tip }]   x, y: a number, or [lo, hi] with null for
+//   bounds: [{ id, x, y, excluded, tone, label, hollow, replaced, aria, tip }]  (`replaced`: its line is faint)
+//             x, y: a number, or [lo, hi] with null for
 //           "to the edge of the plot"; two numbers draw a diamond, else a line with ticks on the excluded side
 //   roving: true                                  one Tab stop: Left/Right by x, Up/Down by series, Home/End
 //   showLabels: false                             no text beside marks (bands keep their label)
@@ -861,7 +862,7 @@ export function createChart(container, spec) {
           if (bottom.out) gone += chevron((x0 + x1) / 2, y1, 'down');
           part = finish(bound, lineLayer, 'ch-bound', [
             s('path', { class: 'ch-curve-hit', d }),
-            s('path', { class: `ch-bound-line ${tone}`, d: d + ticks + gone }),
+            s('path', { class: `ch-bound-line ${tone}${bound.replaced ? ' is-replaced' : ''}`, d: d + ticks + gone }),
           ], { x: (x0 + x1) / 2, y: (y0 + y1) / 2 }, { shape: 'bound', past: !!gone });
         }
         if (flatX !== flatY) {

@@ -8,6 +8,8 @@
 .ch-tone-s4 { --tone: var(--limit-4); }
 .ch-tone-s5 { --tone: var(--limit-5); }
 
+.pp-figure .ch-bound-line.is-replaced,
+.topic-figure .ch-bound-line.is-replaced { opacity: 0.45; }
 .pp-figure .ch-errbar-bare,
 .topic-figure .ch-errbar-bare { stroke: var(--tone); stroke-width: 2.5; }
 

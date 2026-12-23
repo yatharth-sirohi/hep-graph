@@ -373,9 +373,10 @@ export function domains(model) {
   return { x: panel.x.domain || x, y: panel.y.domain || y, clipped };
 }
 
-/** The y title on a narrow chart: the panel's short name, with the unit. */
+/** The y title on a narrow chart: the axis's own where that is short (`sin²θ₂₃` is not to be
+ * cut to `θ₂₃`, which names another number), else the panel's short name with the unit. */
 function shortAxisTitle(panel) {
-  if (panel.y.offset) return panel.y.label;
+  if (panel.y.offset || panel.y.label.length <= 24) return panel.y.label;
   const unit = UNIT_TEXT[panel.y.unit]?.[1];
   return unit ? `${panel.short} (${unit})` : panel.short;
 }
@@ -451,6 +452,7 @@ function mark(entry, offset, { shift = 0, labelled = true } = {}) {
   if (entry.kind === 'bound') {
     return ['bounds', {
       ...base, x: point.x, y: point.y, excluded: point.excluded, shape: entry.shape, hollow: entry.superseded,
+      replaced: entry.superseded,
     }];
   }
   const out = {
@@ -498,7 +500,9 @@ export function legendFor(model) {
   }
   const has = (test) => items.some(test);
   const keys = [];
-  if (has((i) => i.superseded)) keys.push({ shape: 'circle', tone: 'plain', hollow: true, text: 'Hollow: replaced by a later result of the same experiment' });
+  // A range has no mark to leave hollow: its line is faint instead.
+  const faint = has((i) => i.superseded && i.kind === 'bound' && (Array.isArray(i.point.x) || Array.isArray(i.point.y)));
+  if (has((i) => i.superseded)) keys.push({ shape: 'circle', tone: 'plain', hollow: true, text: `${faint ? 'Hollow or faint' : 'Hollow'}: replaced by a later result of the same experiment` });
   const limits = items.filter((i) => i.point.kind === 'limit');
   if (limits.length) keys.push({ arrow: limits[0].point.side === 'lower' ? 'up' : 'down', tone: 'plain', text: 'Arrow: a limit; the true value lies that way' });
   if (has((i) => i.point.kind === 'interval' && i.point.value === undefined && i.kind === 'point')) {
@@ -543,10 +547,18 @@ export function chartSpec(model, { compact = false } = {}) {
   const moved = dodges(model);
   // On a crowded plot only results still standing are named beside their marks.
   const crowded = model.items.length > CROWDED;
+  // One paper's several results (two analyses, two mass ranges) carry its name once: on the
+  // first of those with the highest priority.
+  const named = new Map();
+  for (const entry of model.items) {
+    const key = `${entry.point.from} ${entry.name}`;
+    const held = named.get(key);
+    if (!held || (entry.point.priority || 0) > (held.point.priority || 0)) named.set(key, entry);
+  }
   for (const entry of model.items) {
     const [name, made] = mark(entry, offset, {
       shift: moved.get(entry.id) || 0,
-      labelled: !(crowded && (entry.superseded || (entry.point.kind === 'interval' && entry.point.value === undefined))),
+      labelled: named.get(`${entry.point.from} ${entry.name}`) === entry && !(crowded && entry.superseded),
     });
     made.aria = made.aria || entry.name;
     lists[name].push(made);
