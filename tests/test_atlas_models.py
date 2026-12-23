@@ -292,6 +292,8 @@ def test_what_fire_refuses_and_what_the_text_and_notes_say(atlas):
     out = built(atlas, rec)
     assert "Fwd (veto): 2 m across and 1 m long, at both ends." in out["text"]
     assert out["layers"][-1]["drawn_note"] == f"{models.NOTE_ARRAY} {models.NOTE_UNIT}"
+    rec["layers"][-1]["dims"]["unit_d"] = q(1)  # a sourced width says nothing about the height
+    assert built(atlas, rec)["layers"][-1]["drawn_note"] == f"{models.NOTE_ARRAY} {models.NOTE_UNIT_HEIGHT}"
 
 
 def test_level_and_overlap_warnings(atlas, context):

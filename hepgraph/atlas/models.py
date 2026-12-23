@@ -39,6 +39,7 @@ NOTE_SURFACE = 'The number is sourced. The positions are drawn evenly spread.'
 NOTE_COIL = "The overall size is sourced. The coil's cross-section is a drawing."
 NOTE_HOLE = 'The beam hole is not drawn.'
 NOTE_UNIT = 'The size of each one is a drawing.'
+NOTE_UNIT_HEIGHT = 'The height of each one is a drawing.'
 
 # The drawing choices of shapes.js, repeated here to work out bounds (a test compares).
 MAX_PLANES = 400
@@ -605,6 +606,8 @@ class _Reader:
             notes.append(NOTE_ARRAY)
             if 'unit_d' not in v:
                 notes.append(NOTE_UNIT)
+            elif 'unit_height' not in v:
+                notes.append(NOTE_UNIT_HEIGHT)
         else:  # surface_units
             geom = {'kind': 'surface_units', 'on': layer['dims']['on'], 'count': v['count'],
                     'unit_d': v.get('unit_d', SURFACE_UNIT_M), 'face': layer.get('face', 'inner')}
