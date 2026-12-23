@@ -66,7 +66,8 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:c2-gr-hagar-crab-arxiv-2019",
-    "src:c2-gr-hagar-asstr-2011"
+    "src:c2-gr-hagar-asstr-2011",
+    "src:hagar-fermi-symposium-2011-arxiv"
   ],
   "specs": {
     "altitude": {
@@ -98,6 +99,21 @@
       "unit": "m^2",
       "value": 31,
       "verified_at": "2026-10-26"
+    },
+    "station_spacing": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "50 m",
+      "locator": "arXiv:1110.6795, HAGAR telescope array",
+      "note": "Distance between neighbouring telescopes.",
+      "quote": "Each telescope is separated by 50 meters distance from its neighboring telescope.",
+      "sources": [
+        "src:hagar-fermi-symposium-2011-arxiv"
+      ],
+      "unit": "m",
+      "value": 50,
+      "verified_at": "2026-12-22"
     },
     "telescope_count": {
       "approx": false,
