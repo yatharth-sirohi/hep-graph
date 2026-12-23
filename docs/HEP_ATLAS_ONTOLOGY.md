@@ -559,8 +559,8 @@ particle).
 
 *Layer.* `id` (a slug, unique in the file, never `envelope`), `name` (at most 40
 characters, the experiment's own name first), `role`, `what` (what it does, plain
-words, at most 35), `shape` with its `axis`, `dims`, `at`, `repeat`, `faces`, and
-optionally `material` (a sourced value, omitted when not sourced),
+words, at most 35), `shape` with its `axis` (required for `tube`, `disk`, `cone` and a cylindrical
+`vessel`), `dims`, `at`, `repeat`, and optionally `material` (a sourced value, omitted when not sourced),
 `beyond_envelope` (one sentence: why the layer reaches past the envelope) and
 `ghost_reason` (required when any dimension is a bound, at most 25 words). A
 `vessel` also has `form` (`cylinder` or `sphere`), and `repeat: {"mirror": true}`
@@ -609,7 +609,7 @@ sourced is not drawn.
 | `sphere` | outer `r_out`\|`d_out`; inner `r_in`, `d_in`, `thickness` or none | shell |
 | `vessel` | as `tube` or `sphere` (by `form`), optional `wall`; `d_in`, `r_in` and `length` are its inside and `wall` goes outward | closed shell |
 | `cone` | `r_from`, `r_to`, `z_from`, `z_to`, optional `wall` | frustum |
-| `plane_stack` | `width`, `height`, `count`, and `pitch`\|`length`; optional `z_from` | thin boxes |
+| `plane_stack` | `width` (x), `height` (y), `length` (z), `count` (at least 2); `pitch` may stand for the one along the stacking `axis`; optional `z_from` | thin boxes |
 | `toroid` | `count`, `d_in`, `d_out`, `length` | that many racetrack coils |
 | `dipole` | `width`, `height`, `length`, `gap`; optional `z_from` | yoke, gap open along z, two coils |
 | `string_array` | `strings`, `depth_top`, `depth_bottom`, `spacing`; optional `units_per_string` | vertical lines with units |
@@ -618,6 +618,32 @@ sourced is not drawn.
 
 Wherever `length`, `width` or `height` appears above (tube, disk, vessel, box,
 plane_stack, toroid, dipole), its half may be given instead.
+
+*Vessels, holes and bounds.* A vessel's `length` is always its inside. With
+`d_in` or `r_in` the wall goes outward; with only `d_out` or `r_out` it goes
+inward. A wall is given once: `wall`, `thickness`, or both diameters. A box
+takes `wall` or `hole`, not both. A bound fills only `r_in`, `r_out`, `r_from`,
+`r_to` (from a face `r0` or `r1`) and `z_from`, `z_to` (from the two faces along
+the shape's own axis). `surface_units` sits on a `tube`, `disk`, `vessel`,
+`sphere` or `box` that is neither mirrored, a sector nor a ghost; a sphere has
+no `ends`. A mirrored part lies wholly on one side of 0.
+
+*Field and energy loss.* A `field` entry has `value` (a quantity in T, mT or G,
+with `peak` true or false) or `integral` (dimension `field_integral`, unit
+`T m`, no `peak`), never both; neither is converted into the other. `muon_loss`
+is an energy quantity.
+
+*Rules* (`hepgraph/atlas/models.py`; errors unless said): `model-type`,
+`model-detector`, `model-layer-id`, `model-role`, `model-shape` (also an unknown
+field), `model-dimension`, `model-quote` (a locator, and a quote or the words
+"label on the drawing" in the note), `model-from-spec`, `model-bound`,
+`model-order`, `model-envelope`, `model-ghost-reason`, `model-level`,
+`model-words`, `model-field`, `model-example`, `model-waypoints`, and the
+warnings `model-overlap` and `model-layered-thin`, besides the rules every
+sourced value obeys. "Fire a particle" needs a layered `collider-barrel` with a
+`muon_loss`, a solenoid field with `peak` false, and barrel tubes for the
+tracker, both calorimeters and the muon system; the muon tubes may be ghosts in
+length when both radii are sourced.
 
 *Drawing choices that are not measurements* are fixed, and the panel shows the
 sentence that says so (`drawn_note`): a wall with no sourced thickness is max(1

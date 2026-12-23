@@ -68,6 +68,10 @@ _AXIS = {'x': 0, 'y': 1, 'z': 2}
 _CROSS = {'z': (0, 1), 'y': (2, 0), 'x': (1, 2)}
 _SHELL_LEVEL, _LAYERED_LEVEL = 'shell', 'layered'
 
+# The server must not list a page the browser cannot show (tests/test_atlas_pages.py):
+# set this when the route `view/model/<slug>` is in views/registry.js.
+VIEWER_ROUTE_EXISTS = False
+
 _LABELS = {
     'r_in': 'Inner radius', 'd_in': 'Inner diameter', 'r_out': 'Outer radius', 'd_out': 'Outer diameter',
     'thickness': 'Thickness', 'length': 'Length', 'half_length': 'Half-length', 'width': 'Width',
@@ -1126,18 +1130,19 @@ def _extents(geom: dict, host: dict | None = None) -> list[float]:
 
 
 def _measured(layer: dict) -> dict:
-    """The geom to say sizes from: a vessel sized from inside is said from inside, so that
-    a wall, sourced or only drawn, is never added into a number."""
+    """The geom to say sizes from: a vessel's `length` is its inside, and so is an inner
+    size, so that a wall, sourced or only drawn, is never added into a number."""
     g = layer['geom']
     if not g.get('closed'):
         return g
+    # Only an outer size given, with a sourced wall or none: that outer size is what is said.
     inner = any(f['label'].startswith('Inner') for f in layer['facts'])
-    if not inner and NOTE_WALL not in (layer.get('drawn_note') or ''):
-        return g
     wall = g['r1'] - g['r0']
     bare = {**g, 'r1': g['r0'] if inner else g['r1'], 'r0': 0.0, 'closed': False}
     if g['kind'] == 'tube':
         bare.update(z0=_round(g['z0'] + wall), z1=_round(g['z1'] - wall))
+    elif not inner and NOTE_WALL not in (layer.get('drawn_note') or ''):
+        return g
     return bare
 
 
@@ -1194,7 +1199,7 @@ def _layer_words(layer: dict, geoms: dict) -> str:
             return f'{reach} from the beam line{sector}{twice}'
         tall = 'tall' if g['axis'] == 'y' else 'long'
         if layer['geom'].get('closed'):
-            tall += ' inside' if g is not layer['geom'] else ''
+            tall += ' inside'
         return f'{_metres(2 * g["r1"])} across and {length} {tall}{sector}{twice}'
     if kind == 'sphere':
         inside = ' inside' if g is not layer['geom'] else ''
@@ -1377,8 +1382,10 @@ def build_bundles(atlas) -> dict[str, dict]:
 
 
 def pages(bundles: dict[str, dict]) -> dict[str, tuple[str, str]]:
-    """Page path (`view/model/<slug>`) -> (title, description), from `build_bundles`."""
-    models = (bundles.get('models/index.json') or {}).get('models') or {}
+    """Page path (`view/model/<slug>`) -> (title, description), from `build_bundles`;
+    nothing until the viewer's route exists."""
+    index = bundles.get('models/index.json') if VIEWER_ROUTE_EXISTS else None
+    models = (index or {}).get('models') or {}
     return {f'view/model/{slug}': (f'{row["name"]}, inside and out',
                                    f'{row["size_text"]}. Turn it, cut it open and see what each part does.')
             for slug, row in sorted(models.items())}

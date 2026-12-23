@@ -451,9 +451,16 @@ def test_bundle_and_index(tmp_path):
     assert index["level"] == "shell" and index["layer_count"] == index["sourced_count"] == 1
     assert index["size_text"] == "68 m across, 71 m tall" and index["fire"]["ok"] is False
     assert "models" not in json.loads(first.files["atlas.json"])
-    pages = json.loads(first.files["pages.json"])["pages"]
-    assert pages["view/model/hyper-kamiokande"][0] == "Hyper-Kamiokande detector, inside and out"
     assert build.build(DATA, tmp_path / "out", build_date=DAY, check=True).ok
+
+
+def test_model_pages_wait_for_the_viewer(atlas, monkeypatch):
+    bundles = models.build_bundles(atlas)
+    assert models.pages(bundles) == {}
+    monkeypatch.setattr(models, "VIEWER_ROUTE_EXISTS", True)
+    assert models.pages(bundles)["view/model/hyper-kamiokande"] == (
+        "Hyper-Kamiokande detector, inside and out",
+        "68 m across, 71 m tall. Turn it, cut it open and see what each part does.")
 
 
 def test_without_models_every_answer_is_empty():
