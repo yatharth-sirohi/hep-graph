@@ -103,6 +103,79 @@
     {
       "axis": "z",
       "dims": {
+        "r_in": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 6 cm",
+          "locator": "section 3.2, page 34",
+          "note": "",
+          "quote": "The FPix disks extending from ≈6 to 15 cm in radius, will be placed on each side at z=±34.5 and z=±46.5 cm.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "cm",
+          "value": 6,
+          "verified_at": "2026-12-23"
+        },
+        "r_out": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 15 cm",
+          "locator": "section 3.2, page 34",
+          "note": "",
+          "quote": "The FPix disks extending from ≈6 to 15 cm in radius, will be placed on each side at z=±34.5 and z=±46.5 cm.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "cm",
+          "value": 15,
+          "verified_at": "2026-12-23"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "34.5 cm",
+          "locator": "section 3.2, page 34",
+          "note": "",
+          "quote": "The FPix disks extending from ≈6 to 15 cm in radius, will be placed on each side at z=±34.5 and z=±46.5 cm.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "cm",
+          "value": 34.5,
+          "verified_at": "2026-12-23"
+        },
+        "z_to": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "46.5 cm",
+          "locator": "section 3.2, page 34",
+          "note": "",
+          "quote": "The FPix disks extending from ≈6 to 15 cm in radius, will be placed on each side at z=±34.5 and z=±46.5 cm.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "cm",
+          "value": 46.5,
+          "verified_at": "2026-12-23"
+        }
+      },
+      "id": "pixel-endcaps",
+      "name": "Pixel tracker, forward disks",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "tracker",
+      "shape": "disk",
+      "what": "Two thin pixel disks at each end record particles leaving at smaller angles. They are drawn as one block from the first disk to the second."
+    },
+    {
+      "axis": "z",
+      "dims": {
         "length": {
           "approx": false,
           "confidence": "verified",
@@ -154,6 +227,61 @@
       "role": "tracker",
       "shape": "tube",
       "what": "Thin silicon strips record where each charged particle passed, so its curved path can be redrawn."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.38 m",
+          "locator": "section 3.1.4",
+          "note": "",
+          "quote": "The tracker support tube is a large cylinder 5.30 m long with an inner diameter of 2.38 m.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 2.38,
+          "verified_at": "2026-12-23"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5.30 m",
+          "locator": "section 3.1.4",
+          "note": "",
+          "quote": "The tracker support tube is a large cylinder 5.30 m long with an inner diameter of 2.38 m.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 5.3,
+          "verified_at": "2026-12-23"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "30 mm",
+          "locator": "section 3.1.4",
+          "note": "",
+          "quote": "The 30-mm-thick wall of the cylinder",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "mm",
+          "value": 30,
+          "verified_at": "2026-12-23"
+        }
+      },
+      "id": "tracker-support-tube",
+      "name": "Tracker support tube",
+      "role": "support",
+      "shape": "tube",
+      "what": "A carbon fibre cylinder that holds all the parts of the tracker and hangs from the hadron calorimeter."
     },
     {
       "axis": "z",
@@ -259,13 +387,28 @@
     {
       "axis": "z",
       "dims": {
+        "half_length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.33 m",
+          "locator": "Eur. Phys. J. C 57 (2008) 653, section 1, page 654",
+          "note": "Printed as the length of each of the two halves, which meet at the middle.",
+          "quote": "made out of two halves each 4.33 m long",
+          "sources": [
+            "src:cms-hcal-outer-epjc-2008"
+          ],
+          "unit": "m",
+          "value": 4.33,
+          "verified_at": "2026-12-23"
+        },
         "r_in": {
           "approx": false,
           "confidence": "verified",
           "dimension": "length",
           "display": "1.77 m",
           "locator": "chapter 5, introduction, page 122",
-          "note": "A 2026 review (doi:10.3390/particles9010001) gives 1.806 m.",
+          "note": "",
           "quote": "between the outer extent of the electromagnetic calorimeter (R = 1.77 m) and the inner extent of the magnet coil (R = 2.95 m)",
           "sources": [
             "src:cms-jinst-2008-detector-paper"
@@ -288,45 +431,12 @@
           "unit": "m",
           "value": 2.95,
           "verified_at": "2026-12-22"
-        },
-        "z_from": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "0 m",
-          "locator": "Particles 9 (2026) 1, description of the hadron barrel",
-          "note": "The two halves meet at the middle, z = 0.",
-          "quote": "two cylindrical halves symmetrically about z = 0",
-          "sources": [
-            "src:cms-hcal-review-particles-2026"
-          ],
-          "unit": "m",
-          "value": 0,
-          "verified_at": "2026-12-22"
-        },
-        "z_to": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "4.33 m",
-          "locator": "Eur. Phys. J. C 57 (2008) 653, section 1, page 654",
-          "note": "",
-          "quote": "made out of two halves each 4.33 m long",
-          "sources": [
-            "src:cms-hcal-outer-epjc-2008"
-          ],
-          "unit": "m",
-          "value": 4.33,
-          "verified_at": "2026-12-22"
         }
       },
       "id": "hcal-barrel",
       "name": "Hadron calorimeter, barrel",
-      "repeat": {
-        "mirror": true
-      },
       "role": "hadron_calorimeter",
-      "shape": "disk",
+      "shape": "tube",
       "what": "Layers of brass and plastic scintillator stop particles made of quarks, such as protons and pions."
     },
     {
@@ -436,6 +546,226 @@
           "approx": false,
           "confidence": "verified",
           "dimension": "length",
+          "display": "2.536 m",
+          "locator": "section 5.3, page 137",
+          "note": "Width of the yoke ring that holds this part of the layer.",
+          "quote": "the magnetic field is returned through an iron yoke designed in the form of five 2.536 m wide (along z-axis) rings.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 2.536,
+          "verified_at": "2026-12-23"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.82 m",
+          "locator": "section 5.3, page 137",
+          "note": "",
+          "quote": "at radial distances of 3.82 m and 4.07 m, respectively. All other rings have a single HO layer at a radial distance of 4.07 m.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 3.82,
+          "verified_at": "2026-12-23"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.07 m",
+          "locator": "section 5.3, page 137",
+          "note": "",
+          "quote": "at radial distances of 3.82 m and 4.07 m, respectively. All other rings have a single HO layer at a radial distance of 4.07 m.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 4.07,
+          "verified_at": "2026-12-23"
+        }
+      },
+      "id": "outer-hcal-middle",
+      "name": "Outer hadron calorimeter, middle ring",
+      "role": "hadron_calorimeter",
+      "shape": "tube",
+      "what": "Scintillator outside the magnet coil catches the tail of hadron showers. In the middle ring two layers, with iron between, are drawn as one."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.686 m",
+          "locator": "section 5.3, page 137",
+          "note": "",
+          "quote": "the nominal central z positions of the five rings are respectively −5.342 m, −2.686 m, 0, +2.686 m and +5.342 m.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 2.686,
+          "verified_at": "2026-12-23"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.536 m",
+          "locator": "section 5.3, page 137",
+          "note": "Width of the yoke ring that holds this part of the layer.",
+          "quote": "the magnetic field is returned through an iron yoke designed in the form of five 2.536 m wide (along z-axis) rings.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 2.536,
+          "verified_at": "2026-12-23"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.07 m",
+          "locator": "section 5.3, page 137",
+          "note": "",
+          "quote": "at radial distances of 3.82 m and 4.07 m, respectively. All other rings have a single HO layer at a radial distance of 4.07 m.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 4.07,
+          "verified_at": "2026-12-23"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "40 mm",
+          "locator": "section 5.3, page 140",
+          "note": "Space allowed for one layer in the radial direction.",
+          "quote": "In the radial direction each HO layer has been allocated a total of 40 mm",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "mm",
+          "value": 40,
+          "verified_at": "2026-12-23"
+        }
+      },
+      "id": "outer-hcal-rings-1",
+      "name": "Outer hadron calorimeter, rings ±1",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "hadron_calorimeter",
+      "shape": "tube",
+      "what": "Scintillator outside the magnet coil catches the tail of hadron showers."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5.342 m",
+          "locator": "section 5.3, page 137",
+          "note": "",
+          "quote": "the nominal central z positions of the five rings are respectively −5.342 m, −2.686 m, 0, +2.686 m and +5.342 m.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 5.342,
+          "verified_at": "2026-12-23"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.536 m",
+          "locator": "section 5.3, page 137",
+          "note": "Width of the yoke ring that holds this part of the layer.",
+          "quote": "the magnetic field is returned through an iron yoke designed in the form of five 2.536 m wide (along z-axis) rings.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 2.536,
+          "verified_at": "2026-12-23"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.07 m",
+          "locator": "section 5.3, page 137",
+          "note": "",
+          "quote": "at radial distances of 3.82 m and 4.07 m, respectively. All other rings have a single HO layer at a radial distance of 4.07 m.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 4.07,
+          "verified_at": "2026-12-23"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "40 mm",
+          "locator": "section 5.3, page 140",
+          "note": "Space allowed for one layer in the radial direction.",
+          "quote": "In the radial direction each HO layer has been allocated a total of 40 mm",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "mm",
+          "value": 40,
+          "verified_at": "2026-12-23"
+        }
+      },
+      "id": "outer-hcal-rings-2",
+      "name": "Outer hadron calorimeter, rings ±2",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "hadron_calorimeter",
+      "shape": "tube",
+      "what": "Scintillator outside the magnet coil catches the tail of hadron showers."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "14 m",
+          "locator": "table 2.1, page 9",
+          "note": "Diameter of the iron across its flat faces.",
+          "quote": "Outer diameter of the iron flats 14 m",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 14,
+          "verified_at": "2026-12-23"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
           "display": "13 m",
           "locator": "table 2.1, page 9",
           "note": "",
@@ -461,28 +791,58 @@
           "unit": "m",
           "value": 4,
           "verified_at": "2026-12-22"
+        }
+      },
+      "id": "yoke-barrel",
+      "name": "Iron yoke and muon stations 1-3, barrel",
+      "role": "muon_system",
+      "shape": "tube",
+      "what": "Iron carries the magnet field back. Three of the four barrel muon stations sit between its layers; muons pass through everything inside to reach them."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "7.100 m",
+          "locator": "Figure 7.47 (quarter view), page 198, label \"7.100 m\" on the drawing",
+          "note": "Label on the drawing.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "unit": "m",
+          "value": 7.1,
+          "verified_at": "2026-12-23"
         },
         "r_out": {
           "approx": false,
           "confidence": "verified",
           "dimension": "length",
-          "display": "7.4 m",
-          "locator": "arXiv:0910.5530, section 3",
-          "note": "Table 2.1 of the detector paper gives 14 m for the outer diameter of the iron flats.",
-          "quote": "a distortion in the region instrumented with muon detectors (4 < R < 7.4 m)",
+          "display": "7.380 m",
+          "locator": "Figure 7.47 (quarter view), page 198, label \"7.380 m\" on the drawing",
+          "note": "Label on the drawing.",
           "sources": [
-            "src:cms-field-map-arxiv-2009"
+            "src:cms-jinst-2008-detector-paper"
           ],
           "unit": "m",
-          "value": 7.4,
-          "verified_at": "2026-12-22"
+          "value": 7.38,
+          "verified_at": "2026-12-23"
+        },
+        "z_from": {
+          "bound": "yoke-barrel.z0"
+        },
+        "z_to": {
+          "bound": "yoke-barrel.z1"
         }
       },
-      "id": "yoke-barrel",
-      "name": "Iron yoke and muon chambers, barrel",
+      "ghost_reason": "No length printed for these chambers. Drawn as long as the iron barrel that carries them.",
+      "id": "muon-barrel-4",
+      "name": "Outer barrel muon chambers (MB4)",
       "role": "muon_system",
       "shape": "tube",
-      "what": "Iron carries the magnet field back. Chambers between the iron layers catch muons, which pass through everything inside."
+      "what": "The fourth ring of drift tubes, outside the last iron layer, measures muons leaving through the sides."
     },
     {
       "axis": "z",
@@ -634,23 +994,19 @@
   "not_drawn": [
     {
       "name": "Beam pipe",
-      "reason": "The detector paper gives no beam-pipe radius."
-    },
-    {
-      "name": "Forward pixel disks",
-      "reason": "Two thin disks at each end; no thickness is given."
+      "reason": "The detector paper prints no beam-pipe length or radius."
     },
     {
       "name": "Preshower",
-      "reason": "Thin layer in front of the endcap crystals; no radii are given."
+      "reason": "A thin layer in front of the endcap crystals. Its thickness is printed, but not its radii."
     },
     {
-      "name": "Outer hadron calorimeter (tail catcher)",
-      "reason": "Thin scintillator layers inside the iron, at radii 3.82 and 4.07 m; no thickness for them."
+      "name": "Muon barrel stations 1 to 3",
+      "reason": "Figure 7.47 labels their inner radii, but no thickness is printed. They lie inside the drawn iron block."
     },
     {
-      "name": "Separate muon chamber stations",
-      "reason": "Drawn together with the iron that holds them."
+      "name": "Endcap muon stations and iron disks",
+      "reason": "Drawn as one block. Disk thicknesses are listed without saying which disk, and station radii are not printed."
     },
     {
       "name": "CASTOR",
@@ -658,7 +1014,7 @@
     },
     {
       "name": "Zero-degree calorimeters",
-      "reason": "About 140 m from the collision point, far outside this model."
+      "reason": "Very far along the beam, outside this model."
     },
     {
       "name": "TOTEM",
@@ -666,7 +1022,7 @@
     },
     {
       "name": "Trigger and data acquisition",
-      "reason": "Electronics, not a part with a size of its own."
+      "reason": "Electronics, not a part with a single place or size."
     }
   ],
   "schema": "hep-atlas/0.2",
