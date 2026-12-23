@@ -181,6 +181,15 @@ const noWebGL = () => {
     }
   });
 
+  // The longest tags there are, where the picture is narrowest and the type largest.
+  await record('a tag too long for a phone takes a second line instead of leaving the picture', async (open) => {
+    for (const route of ['cms,icecube', 'dune-far-detector-1,lz']) {
+      const page = await open(`/atlas/view/room/${route}?theme=projector`, PHONE);
+      await assertFramed(page, `${route} on a Projector phone`);
+      await page.context().close();
+    }
+  });
+
   await record('selects, swap, Back, and an address that names no pair', async (open) => {
     const page = await open('/atlas/view/room');
     assert.deepEqual(await page.locator('#rm-left optgroup').evaluateAll((g) => g.slice(0, 2).map((x) => x.label)),
@@ -221,6 +230,7 @@ const noWebGL = () => {
     assert.ok(modelBoxes(s).icecube.max[1] < 3 && Math.abs(modelBoxes(s).lz.min[1]) < 0.1, 'the floor is the ice surface');
     assert.equal(s.square, 100);
     assert.equal(s.small, 'lz');
+    assert.ok(s.drawCalls > 0 && s.drawCalls <= 80 && s.triangles <= 1e6, `${s.drawCalls} calls, ${s.triangles} triangles`);
     await page.locator('#rm-smaller').click();
     await page.waitForFunction(() => {
       const now = window.__hepAtlasModel.state;

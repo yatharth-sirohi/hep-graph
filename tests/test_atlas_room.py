@@ -119,6 +119,50 @@ def test_an_array_under_the_ice_says_how_deep_and_compares_depth():
 
 
 @needs_node
+@pytest.mark.parametrize("pair", [("hawc", "exo-200"), ("xenon10", "swgo")])
+def test_an_outline_of_one_tank_stands_on_the_floor_like_any_other(pair):
+    """It is an array's template, but one tank is drawn: the figures keep clear of it, and
+    heights are compared, not widths."""
+    got = _out("[L.roomLayout(models[0], models[1]), L.ratioSentence(models[0], models[1])]", *pair)
+    layout, ratio = got
+    bus = layout["places"]["bus"]
+    assert bus[2] - 1.25 > max(box["max"][2] for box in layout["boxes"])
+    assert " times as tall as " in ratio
+
+
+@needs_node
+def test_no_model_is_hidden_behind_a_figure_or_behind_the_other_one():
+    """Every pair of built models that brings the bus and the building: seen along the direction
+    of the home view (views/room.js VIEW_FROM), no model's front is mostly behind a figure or
+    behind the other model. (Spread arrays are far larger than anything that could hide them.)"""
+    view = re.search(r"VIEW_FROM = \[([^\]]+)\]", (JS / "views" / "room.js").read_text(encoding="utf-8"))[1]
+    every = sorted(p.stem for p in BUILT.glob("*.json") if p.stem != "index")
+    hidden = _node("""
+const D = input.data.view, sizes = {person: [0.5, 1.8, 0.3], bus: [12, 3, 2.5], building: [15, 30, 15]};
+const behind = (p, box) => { let lo = 0, hi = Infinity; for (let i = 0; i < 3; i++) {
+  const a = (box.min[i] - p[i]) / D[i], b = (box.max[i] - p[i]) / D[i];
+  lo = Math.max(lo, Math.min(a, b)); hi = Math.min(hi, Math.max(a, b)); } return lo <= hi; };
+const out = [];
+for (const a of models) for (const b of models) {
+  if (a === b) continue;
+  const l = L.roomLayout(a, b);
+  if (!l.figuresDefault) continue;
+  [a, b].forEach((m, k) => {
+    const box = l.boxes[k];
+    if (box.max[0] - box.min[0] > 50) return;
+    const figures = Object.entries(sizes).map(([id, [w, h, d]]) => { const [x, y, z] = l.places[id];
+      return {min: [x - w / 2, y, z - d / 2], max: [x + w / 2, y + h, z + d / 2]}; });
+    const points = [0.1, 0.5, 0.9].flatMap((u) => [0.1, 0.5, 0.9].map((v) => [
+      box.min[0] + u * (box.max[0] - box.min[0]), box.min[1] + v * (box.max[1] - box.min[1]), box.max[2]]));
+    const n = points.filter((p) => [...figures, l.boxes[1 - k]].some((c) => behind(p, c))).length;
+    if (n > points.length * 0.4) out.push([a.slug, b.slug, m.slug, n]);
+  });
+}
+console.log(JSON.stringify(out.slice(0, 10)));""", *every, data={"view": [float(v) for v in view.split(",")]})
+    assert hidden == []
+
+
+@needs_node
 def test_the_table_and_the_notes_say_where_the_drawing_is_larger_or_differs():
     rows = _out("L.sizeRows(models[0], models[1])", "atlas", "cms")
     bounds = json.loads((BUILT / "cms.json").read_text(encoding="utf-8"))["bounds"]
@@ -129,6 +173,13 @@ def test_the_table_and_the_notes_say_where_the_drawing_is_larger_or_differs():
     assert any(n.startswith("ATLAS: The 2008 detector paper gives 44 m") for n in notes[0])  # DECISIONS 2
     assert any("beyond the stated size" in n for n in notes[1])
     assert any("faint parts" in n for n in notes[1])
+
+
+@needs_node
+def test_a_drawing_that_adds_a_wall_to_the_size_given_says_so():
+    notes = _out("[L.roomNotes(models[0]), L.roomNotes(models[1])]", "reno", "xenonnt")
+    assert any("drawing adds the wall" in n for n in notes[0])
+    assert not any("drawing adds the wall" in n for n in notes[1])
 
 
 @needs_node

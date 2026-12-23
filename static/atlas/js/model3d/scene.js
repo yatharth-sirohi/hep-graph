@@ -27,6 +27,8 @@ const MOVE_MS = 400;
 const MARK_PX = 3; // a station smaller than this on screen is marked with a dot
 // "In one room": a model smaller than this on screen, in both directions, is worth going to.
 const SMALL_PX = 40;
+// Its tags take a second line rather than run past the picture (a narrow phone, large type).
+const WRAPPING_TAG = { whiteSpace: 'normal', width: 'max-content', maxWidth: 'calc(100% - 4px)', boxSizing: 'border-box' };
 const LIGHT_UNITS = 10000; // above this many units a model draws 8-triangle units, not 20
 const MESH_PLANES = 16; // a stack of this few planes is drawn as solids with outlines
 const ARRAYS = new Set(['string-array', 'surface-array']);
@@ -235,6 +237,7 @@ export function createStage(container, {
       // The page's smallest type size, which the Projector theme makes larger.
       font: 'var(--text-xs, 12px)/1.4 system-ui, sans-serif', whiteSpace: 'nowrap', border: '1px solid',
     });
+    if (room) Object.assign(element.style, WRAPPING_TAG);
     tagBox.append(element);
     return { id, label, element };
   });
@@ -248,6 +251,7 @@ export function createStage(container, {
       position: 'absolute', left: '0', top: '0', padding: '1px 6px', borderRadius: '4px',
       font: '600 var(--text-xs, 12px)/1.4 system-ui, sans-serif', whiteSpace: 'nowrap', border: '1px solid',
     });
+    Object.assign(element.style, WRAPPING_TAG);
     tagBox.append(element);
     return { slug: bundle.slug, element };
   });

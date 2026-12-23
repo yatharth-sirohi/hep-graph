@@ -12,9 +12,17 @@ const SQUARES = [1, 10, 100, 1000];
 const LEAST_SQUARES = 6;
 const BUS = { x: 12, z: 2.5 };
 const BUILDING = { x: 15, height: 30, z: 15 };
+/** A model lower than this can be hidden by the bus or a deeper neighbour; the bus this far
+ * in front of it hides none of it. */
+const LOW_M = 8;
+const CLEAR_M = 7;
 const ARRAYS = new Set(['string-array', 'surface-array']);
+/** An array outline that draws one tank alone is this narrow or narrower, in metres. */
+const SPREAD_FROM_M = 50;
 
 const extent = (box, i) => box.max[i] - box.min[i];
+// An array that is really drawn spread out, not the one unit of it that an outline draws.
+const spread = (bundle) => ARRAYS.has(bundle.template) && extent(bundle.bounds, 0) > SPREAD_FROM_M;
 const moved = (box, offset) => ({ min: box.min.map((v, i) => v + offset[i]), max: box.max.map((v, i) => v + offset[i]) });
 
 /** The two slugs an address names (none: the default pair), or null when it names no pair. */
@@ -30,7 +38,7 @@ export function gridSquare(width) {
 
 /**
  * Where the pair stands. Both on one floor at y = 0 (arrays keep their depth: their floor is
- * the surface), side by side along x about x = 0, each centred on z = 0.
+ * the surface), side by side along x about x = 0, each centred on z = 0 (a low one: see below).
  * Returns {offsets, boxes, gap, width, square, places, figuresDefault}.
  */
 export function roomLayout(a, b) {
@@ -42,13 +50,24 @@ export function roomLayout(a, b) {
     -(bundle.bounds.min[2] + bundle.bounds.max[2]) / 2 + 0,
   ]);
   const boxes = pair.map((bundle, i) => moved(bundle.bounds, offsets[i]));
+  // A low one does not stand back beside a deeper one, which (seen from the front right) would
+  // be in front of it: their fronts are then in one line.
+  boxes.forEach((box, i) => {
+    const other = boxes[1 - i];
+    if (spread(pair[i]) || spread(pair[1 - i]) || box.max[1] >= LOW_M || other.max[2] <= box.max[2]) return;
+    offsets[i][2] += other.max[2] - box.max[2];
+    boxes[i] = moved(pair[i].bounds, offsets[i]);
+  });
   const width = boxes[1].max[0] - boxes[0].min[0];
   const figuresDefault = pair.some((bundle) => Math.max(...[0, 1, 2].map((i) => extent(bundle.bounds, i))) >= FIGURES_FROM_M);
 
   // The figures stand by what stands on the floor: an array is far wider than they are.
-  const standing = boxes.filter((_, i) => !ARRAYS.has(pair[i].template));
+  const standing = boxes.filter((_, i) => !spread(pair[i]));
   const front = standing.length ? Math.max(...standing.map((box) => box.max[2])) : 0;
-  const busZ = front + 3 + BUS.z / 2;
+  // A low one just behind the bus would be out of sight (seen from above, the bus hides the
+  // floor for twice its height): the bus then stands farther forward.
+  const covered = standing.filter((box) => box.max[1] < LOW_M && box.min[0] < BUS.x / 2 && box.max[0] > -BUS.x / 2 - 2);
+  const busZ = Math.max(front + 3, ...covered.map((box) => box.max[2] + CLEAR_M)) + BUS.z / 2;
   // The building goes behind the lower of the two, so that it is not hidden; beside its
   // outer end when even that one is as tall as the building.
   const low = standing.length
@@ -133,11 +152,11 @@ const times = (r) => r.toLocaleString('en-US', { minimumFractionDigits: 1, maxim
 
 /**
  * How the two compare, from the drawn boxes (the bundles' bounds): heights; the depth an
- * array under ice or water reaches against the other's height; widths when an array stands
- * on the ground, whose height is only that of one station.
+ * array under ice or water reaches against the other's height; widths when an array is spread
+ * over the ground, where its height is only that of one station.
  */
 export function ratioSentence(a, b) {
-  const surface = [a, b].some((m) => m.template === 'surface-array');
+  const surface = [a, b].some((m) => m.template === 'surface-array' && spread(m));
   const axis = surface ? 0 : 1;
   const [big, small] = extent(a.bounds, axis) >= extent(b.bounds, axis) ? [a, b] : [b, a];
   const ratio = extent(big.bounds, axis) / extent(small.bounds, axis);
@@ -175,6 +194,10 @@ export function sizeRows(a, b) {
   ];
 }
 
+/** An outline of one vessel, given by its inside size and a sourced wall that the drawing adds. */
+const walled = (bundle) => Boolean(drawnPart(bundle))
+  && ['Inner diameter', 'Wall thickness'].every((label) => bundle.layers[0].facts.some((f) => f.label === label));
+
 /** The notes under the sentence: depth, parts drawn beyond the stated size, faint parts, the model's own note. */
 export function roomNotes(bundle) {
   const name = sentenceStart(shortName(bundle));
@@ -183,6 +206,7 @@ export function roomNotes(bundle) {
     depthNote(bundle),
     drawnPart(bundle) ? bundle.configuration?.text : null,
     beyond.length ? `${name}: ${beyond.join(', ')} ${beyond.length === 1 ? 'reaches' : 'reach'} beyond the stated size, so the drawing is larger than the sentence says.` : null,
+    walled(bundle) ? `${name}: the size given is inside the wall. The drawing adds the wall, so it is larger.` : null,
     bundle.size_note ? `${name}: ${bundle.size_note}` : null,
     bundle.layers.some((l) => l.ghost) ? `${name}: faint parts have no sourced size.` : null,
   ].filter(Boolean);
