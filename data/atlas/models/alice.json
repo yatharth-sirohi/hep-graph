@@ -135,6 +135,366 @@
       "what": "The thin vacuum tube the beams travel in. Only its central section, mostly beryllium, is drawn."
     },
     {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "320 cm from the collision point",
+          "locator": "JINST 3 S08002, table 5.3, FMD1 geometry, z position",
+          "note": "Printed as z = 320 cm in ALICE coordinates. This model's z points the other way to ALICE's.",
+          "quote": "FMD1 geometry\ninner ring\nInner ring z position\n320 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": -320,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "325 µm",
+          "locator": "JINST 3 S08002, table 5.3, silicon sensor thickness",
+          "note": "Silicon sensor only, printed as 325 ± 3 µm.",
+          "quote": "Silicon sensor thickness\n325 ± 3 µm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 0.325,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.2 cm",
+          "locator": "JINST 3 S08002, table 5.3, inner ring, sensor inner radius",
+          "note": "",
+          "quote": "Sensor inner radius\n4.2 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 4.2,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "17.2 cm",
+          "locator": "JINST 3 S08002, table 5.3, inner ring, sensor outer radius",
+          "note": "",
+          "quote": "Sensor outer radius\n17.2 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 17.2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "fmd1",
+      "name": "FMD1 silicon ring",
+      "role": "tracker",
+      "shape": "disk",
+      "what": "A thin flat ring of silicon that counts charged particles flying close to the beam."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "83.4 cm from the collision point",
+          "locator": "JINST 3 S08002, table 5.3, FMD2 geometry, z position",
+          "note": "Printed as z = 83.4 cm in ALICE coordinates. This model's z points the other way to ALICE's.",
+          "quote": "FMD2 geometry\ninner and outer ring\nInner ring z position\n83.4 cm\nOuter ring z position\n75.2 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": -83.4,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "325 µm",
+          "locator": "JINST 3 S08002, table 5.3, silicon sensor thickness",
+          "note": "Silicon sensor only, printed as 325 ± 3 µm.",
+          "quote": "Silicon sensor thickness\n325 ± 3 µm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 0.325,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.2 cm",
+          "locator": "JINST 3 S08002, table 5.3, inner ring, sensor inner radius",
+          "note": "",
+          "quote": "Sensor inner radius\n4.2 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 4.2,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "17.2 cm",
+          "locator": "JINST 3 S08002, table 5.3, inner ring, sensor outer radius",
+          "note": "",
+          "quote": "Sensor outer radius\n17.2 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 17.2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "fmd2-inner",
+      "name": "FMD2 inner silicon ring",
+      "role": "tracker",
+      "shape": "disk",
+      "what": "A thin flat ring of silicon that counts charged particles flying close to the beam."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "75.2 cm from the collision point",
+          "locator": "JINST 3 S08002, table 5.3, FMD2 geometry, z position",
+          "note": "Printed as z = 75.2 cm in ALICE coordinates. This model's z points the other way to ALICE's.",
+          "quote": "FMD2 geometry\ninner and outer ring\nInner ring z position\n83.4 cm\nOuter ring z position\n75.2 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": -75.2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "325 µm",
+          "locator": "JINST 3 S08002, table 5.3, silicon sensor thickness",
+          "note": "Silicon sensor only, printed as 325 ± 3 µm.",
+          "quote": "Silicon sensor thickness\n325 ± 3 µm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 0.325,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "15.4 cm",
+          "locator": "JINST 3 S08002, table 5.3, outer ring, sensor inner radius",
+          "note": "",
+          "quote": "Sensor inner radius\n15.4 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 15.4,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "28.4 cm",
+          "locator": "JINST 3 S08002, table 5.3, outer ring, sensor outer radius",
+          "note": "",
+          "quote": "Sensor outer radius\n28.4 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 28.4,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "fmd2-outer",
+      "name": "FMD2 outer silicon ring",
+      "role": "tracker",
+      "shape": "disk",
+      "what": "A thin flat ring of silicon that counts charged particles flying close to the beam."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "62.8 cm from the collision point",
+          "locator": "JINST 3 S08002, table 5.3, FMD3 geometry, z position",
+          "note": "Printed as z = −62.8 cm in ALICE coordinates. This model's z points the other way to ALICE's.",
+          "quote": "FMD3 geometry\ninner and outer ring\nInner ring z position\n−62.8 cm\nOuter ring z position\n−75.2 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 62.8,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "325 µm",
+          "locator": "JINST 3 S08002, table 5.3, silicon sensor thickness",
+          "note": "Silicon sensor only, printed as 325 ± 3 µm.",
+          "quote": "Silicon sensor thickness\n325 ± 3 µm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 0.325,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.2 cm",
+          "locator": "JINST 3 S08002, table 5.3, inner ring, sensor inner radius",
+          "note": "",
+          "quote": "Sensor inner radius\n4.2 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 4.2,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "17.2 cm",
+          "locator": "JINST 3 S08002, table 5.3, inner ring, sensor outer radius",
+          "note": "",
+          "quote": "Sensor outer radius\n17.2 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 17.2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "fmd3-inner",
+      "name": "FMD3 inner silicon ring",
+      "role": "tracker",
+      "shape": "disk",
+      "what": "A thin flat ring of silicon that counts charged particles flying close to the beam."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "75.2 cm from the collision point",
+          "locator": "JINST 3 S08002, table 5.3, FMD3 geometry, z position",
+          "note": "Printed as z = −75.2 cm in ALICE coordinates. This model's z points the other way to ALICE's.",
+          "quote": "FMD3 geometry\ninner and outer ring\nInner ring z position\n−62.8 cm\nOuter ring z position\n−75.2 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 75.2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "325 µm",
+          "locator": "JINST 3 S08002, table 5.3, silicon sensor thickness",
+          "note": "Silicon sensor only, printed as 325 ± 3 µm.",
+          "quote": "Silicon sensor thickness\n325 ± 3 µm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 0.325,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "15.4 cm",
+          "locator": "JINST 3 S08002, table 5.3, outer ring, sensor inner radius",
+          "note": "",
+          "quote": "Sensor inner radius\n15.4 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 15.4,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "28.4 cm",
+          "locator": "JINST 3 S08002, table 5.3, outer ring, sensor outer radius",
+          "note": "",
+          "quote": "Sensor outer radius\n28.4 cm",
+          "sources": [
+            "src:colliders-lhc-alice-detector-jinst-2008"
+          ],
+          "unit": "cm",
+          "value": 28.4,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "fmd3-outer",
+      "name": "FMD3 outer silicon ring",
+      "role": "tracker",
+      "shape": "disk",
+      "what": "A thin flat ring of silicon that counts charged particles flying close to the beam."
+    },
+    {
       "axis": "z",
       "dims": {
         "half_length": {
@@ -873,7 +1233,7 @@
     },
     {
       "name": "High-Momentum PID detector (HMPID)",
-      "reason": "Seven flat modules of about 1.5 by 1.5 m, about 5 m from the beam. No positions or thickness are printed."
+      "reason": "Seven flat modules about 5 m from the beam, over about 1 to 59 degrees of the circle. The papers we read print no length along the beam."
     },
     {
       "name": "Front absorber",
@@ -892,8 +1252,8 @@
       "reason": "It is 1.2 m thick, but we found no width, height or position printed for it."
     },
     {
-      "name": "FMD, PMD, T0 and V0 detectors",
-      "reason": "Small detectors close to the beam pipe; their positions are printed but not their sizes and thickness."
+      "name": "PMD, T0 and V0 detectors",
+      "reason": "Small forward detectors near the beam pipe. Their distances are printed, but we found no inner and outer radius for them."
     },
     {
       "name": "Zero Degree Calorimeters (ZDC)",
