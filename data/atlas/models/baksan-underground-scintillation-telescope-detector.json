@@ -1,0 +1,62 @@
+{
+  "configuration": {
+    "sources": [
+      "src:baksan-bust-1907-03019",
+      "src:geo-baksan-inr-bust"
+    ],
+    "text": "The four-storey telescope building that carries the planes of scintillation counters, in its tunnel at Baksan."
+  },
+  "detector_id": "detector:baksan-underground-scintillation-telescope-detector",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the building"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "17 m",
+          "locator": "arXiv:1907.03019, section 2",
+          "note": "Side of the square plan. The INR laboratory page gives the base as 16.7 x 16.7 m and the height as 11.1 m.",
+          "quote": "The facility has dimensions 17 × 17 × 11 m3",
+          "sources": [
+            "src:baksan-bust-1907-03019",
+            "src:geo-baksan-inr-bust"
+          ],
+          "unit": "m",
+          "value": 17,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "telescope-building",
+      "name": "Telescope building",
+      "role": "detector_units",
+      "shape": "box",
+      "what": "A four-storey block whose horizontal and vertical planes of liquid-scintillator counters record the track and timing of passing particles."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Counter planes",
+      "reason": "The planes and counters inside are not drawn in this outline."
+    },
+    {
+      "name": "Rock and tunnel",
+      "reason": "The cavern around the telescope has no size used here."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "baksan-underground-scintillation-telescope-detector",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

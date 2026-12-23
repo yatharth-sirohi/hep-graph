@@ -1,0 +1,110 @@
+{
+  "configuration": {
+    "sources": [
+      "src:danss-jinst-2016-detector"
+    ],
+    "text": "The sensitive scintillator block of DANSS under a Kalinin reactor. Its shielding and lifting platform are not shown."
+  },
+  "detector_id": "detector:danss-detector",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the block"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "50",
+          "locator": "arXiv:1606.02896, figure 21 and section 5.1",
+          "note": "Label on the drawing: one of fifty X-Y planes.",
+          "sources": [
+            "src:danss-jinst-2016-detector"
+          ],
+          "unit": "",
+          "value": 50,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1 m",
+          "locator": "arXiv:1606.02896, figure 21 and section 5.1",
+          "note": "Label on the drawing: one X-Y plane is 1 m × 1 m × 2 cm.",
+          "sources": [
+            "src:danss-jinst-2016-detector"
+          ],
+          "unit": "m",
+          "value": 1,
+          "verified_at": "2026-12-22"
+        },
+        "pitch": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 cm",
+          "locator": "arXiv:1606.02896, figure 21 and section 5.1",
+          "note": "Label on the drawing: one X-Y plane is 1 m × 1 m × 2 cm. The planes are stacked on each other.",
+          "sources": [
+            "src:danss-jinst-2016-detector"
+          ],
+          "unit": "cm",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 cm",
+          "locator": "arXiv:1606.02896, figure 21 and section 5.1",
+          "note": "Label on the drawing: one X-Y plane is 1 m × 1 m × 2 cm. The planes are stacked on each other.",
+          "sources": [
+            "src:danss-jinst-2016-detector"
+          ],
+          "unit": "cm",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1 m",
+          "locator": "arXiv:1606.02896, figure 21 and section 5.1",
+          "note": "Label on the drawing: one X-Y plane is 1 m × 1 m × 2 cm.",
+          "sources": [
+            "src:danss-jinst-2016-detector"
+          ],
+          "unit": "m",
+          "value": 1,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "scintillator-planes",
+      "name": "Scintillator strip planes",
+      "role": "target_volume",
+      "shape": "plane_stack",
+      "what": "Fifty stacked planes of plastic scintillator strips that glow when a reactor antineutrino interacts."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Shielding",
+      "reason": "The copper, lead and borated polyethylene shield has no overall size in this paper."
+    },
+    {
+      "name": "Muon veto plates and platform",
+      "reason": "Not drawn in this outline."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "danss-detector",
+  "template": "plane-stack",
+  "type": "detector_model"
+}
