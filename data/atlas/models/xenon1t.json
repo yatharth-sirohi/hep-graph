@@ -1,0 +1,47 @@
+{
+  "configuration": {
+    "sources": [
+      "src:dm-noble-liquid-xenon1t-detector-paper"
+    ],
+    "text": "The XENON1T water tank at Gran Sasso, which holds the cryostat, as described in the 2017 detector paper."
+  },
+  "detector_id": "detector:xenon1t",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the water tank"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_in": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        }
+      },
+      "form": "cylinder",
+      "id": "tank",
+      "name": "Water tank (shield and muon veto)",
+      "role": "veto",
+      "shape": "vessel",
+      "what": "Water that stops outside radiation; its light sensors flag cosmic muons and the particles they knock loose."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Cryostat and time projection chamber",
+      "reason": "This outline shows the water tank only."
+    },
+    {
+      "name": "Light sensors and support structures",
+      "reason": "This outline shows the water tank only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "xenon1t",
+  "template": "water-tank",
+  "type": "detector_model"
+}

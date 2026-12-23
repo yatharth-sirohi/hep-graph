@@ -210,6 +210,36 @@
       "value": 1404,
       "verified_at": "2026-10-26"
     },
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "2.9 m",
+      "locator": "arXiv:1510.07754, Sec. II",
+      "note": "Water tank around the pressure vessel of the bubble chamber.",
+      "quote": "The pressure vessel is located in a 2.9-m-diameter by 3.7-m-tall water tank in the Ladder Labs area of SNOLAB",
+      "sources": [
+        "src:pico-60-cf3i-2016"
+      ],
+      "unit": "m",
+      "value": 2.9,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "3.7 m",
+      "locator": "arXiv:1510.07754, Sec. II",
+      "note": "Water tank around the pressure vessel of the bubble chamber.",
+      "quote": "The pressure vessel is located in a 2.9-m-diameter by 3.7-m-tall water tank in the Ladder Labs area of SNOLAB",
+      "sources": [
+        "src:pico-60-cf3i-2016"
+      ],
+      "unit": "m",
+      "value": 3.7,
+      "verified_at": "2026-12-22"
+    },
     "target_mass": {
       "approx": false,
       "confidence": "verified",

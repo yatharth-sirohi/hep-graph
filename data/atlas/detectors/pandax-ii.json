@@ -145,6 +145,36 @@
       "unit": "kg",
       "value": 500,
       "verified_at": "2026-10-26"
+    },
+    "tpc_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "646 mm",
+      "locator": "arXiv:1602.06563, time projection chamber",
+      "note": "Inner diameter of the reflector panels around the sensitive liquid xenon.",
+      "quote": "reflective panels with an inner diameter of 646 mm and a maximum drift length of 600 mm",
+      "sources": [
+        "src:pandax-ii-commissioning-run-2016"
+      ],
+      "unit": "mm",
+      "value": 646,
+      "verified_at": "2026-12-22"
+    },
+    "tpc_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "600 mm",
+      "locator": "arXiv:1602.06563, time projection chamber",
+      "note": "Maximum drift length of the sensitive liquid xenon.",
+      "quote": "reflective panels with an inner diameter of 646 mm and a maximum drift length of 600 mm",
+      "sources": [
+        "src:pandax-ii-commissioning-run-2016"
+      ],
+      "unit": "mm",
+      "value": 600,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",

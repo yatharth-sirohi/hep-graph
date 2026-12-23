@@ -1,0 +1,47 @@
+{
+  "configuration": {
+    "sources": [
+      "src:pico-60-cf3i-2016"
+    ],
+    "text": "PICO-60 at SNOLAB in its 2013 to 2014 run with CF3I: the water tank around the pressure vessel."
+  },
+  "detector_id": "detector:pico-60",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the water tank"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_in": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        }
+      },
+      "form": "cylinder",
+      "id": "tank",
+      "name": "Water tank (shield)",
+      "role": "shielding",
+      "shape": "vessel",
+      "what": "Water that shields the bubble chamber from outside radiation and helps hold its temperature steady."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Pressure vessel and bubble chamber",
+      "reason": "This outline shows the water tank only."
+    },
+    {
+      "name": "Light sensors and support structures",
+      "reason": "This outline shows the water tank only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "pico-60",
+  "template": "water-tank",
+  "type": "detector_model"
+}
