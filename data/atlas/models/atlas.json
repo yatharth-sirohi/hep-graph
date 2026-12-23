@@ -666,8 +666,8 @@
           "dimension": "length",
           "display": "3560 mm",
           "locator": "section 5.5, page 136",
-          "note": "The position of counters mounted on the front face of the end-cap cryostat.",
-          "quote": "They are located at |z| = 3560 mm, the innermost set covers radii between 153 mm and 426 mm",
+          "note": "This is where the trigger counters mounted on the front face of the cryostat sit.",
+          "quote": "installed on the front face of the end-cap calorimeter cryostats will be used to trigger on minimum-bias events. Each set of counters is segmented in eight units in φ and two units in η. They are located at |z| = 3560 mm",
           "sources": [
             "src:atlas-detector-jinst-2008"
           ],
@@ -1196,7 +1196,7 @@
     },
     {
       "name": "Forward detectors (LUCID, ALFA, ZDC)",
-      "reason": "Small detectors far along the beam; no overall sizes used here."
+      "reason": "LUCID, 17 m out, has no printed outer size. ZDC and ALFA are far beyond the ends of the detector."
     },
     {
       "name": "Shielding",

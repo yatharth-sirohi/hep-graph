@@ -822,7 +822,7 @@
           "dimension": "length",
           "display": "7.380 m",
           "locator": "Figure 7.47 (quarter view), page 198, label \"7.380 m\" on the drawing",
-          "note": "Label on the drawing.",
+          "note": "Label on the drawing. Twice this, 14.76 m, is a little more than the paper's overall diameter of 14.6 m.",
           "sources": [
             "src:cms-jinst-2008-detector-paper"
           ],
@@ -882,7 +882,7 @@
           "dimension": "length",
           "display": "10.880 m",
           "locator": "Figure 7.47 (quarter view), page 198, label \"10.880 m\" on the drawing",
-          "note": "Label on the drawing.",
+          "note": "Label on the drawing. Twice this, 21.76 m, is a little more than the paper's overall length of 21.6 m.",
           "sources": [
             "src:cms-jinst-2008-detector-paper"
           ],
@@ -902,7 +902,7 @@
     },
     {
       "axis": "z",
-      "beyond_envelope": "The published length of 21.6 m does not include the forward calorimeters.",
+      "beyond_envelope": "It starts 11.2 m from the middle, which is past half of the published length of 21.6 m.",
       "dims": {
         "depth": {
           "approx": false,
@@ -1006,7 +1006,11 @@
     },
     {
       "name": "Endcap muon stations and iron disks",
-      "reason": "Drawn as one block. Disk thicknesses are listed without saying which disk, and station radii are not printed."
+      "reason": "Drawn as one block; disk thicknesses and station radii are not assigned or printed. The inner first-station chambers sit nearer the middle than the block."
+    },
+    {
+      "name": "Resistive plate chambers",
+      "reason": "Thin trigger chambers mounted among the muon chambers and iron; not drawn separately."
     },
     {
       "name": "CASTOR",
