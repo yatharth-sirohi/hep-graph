@@ -65,7 +65,8 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:c2-cr-kascade-grande-official-page",
-    "src:c2-cr-kg-knee"
+    "src:c2-cr-kg-knee",
+    "src:kascade-grande-spectrum-2012"
   ],
   "specs": {
     "altitude": {
@@ -97,6 +98,36 @@
       "unit": "km^2",
       "value": 0.04,
       "verified_at": "2026-10-26"
+    },
+    "station_count": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "252 detector stations",
+      "locator": "arXiv:1206.3834, section 2.1",
+      "note": "",
+      "quote": "The KASCADE array is composed of 252 detector stations on a square grid with 13 m spacing.",
+      "sources": [
+        "src:kascade-grande-spectrum-2012"
+      ],
+      "unit": "",
+      "value": 252,
+      "verified_at": "2026-12-22"
+    },
+    "station_spacing": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "13 m",
+      "locator": "arXiv:1206.3834, section 2.1",
+      "note": "",
+      "quote": "The KASCADE array is composed of 252 detector stations on a square grid with 13 m spacing.",
+      "sources": [
+        "src:kascade-grande-spectrum-2012"
+      ],
+      "unit": "m",
+      "value": 13,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",

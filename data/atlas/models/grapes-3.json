@@ -1,0 +1,42 @@
+{
+  "configuration": {
+    "sources": [
+      "src:c2-cr-g3-angres"
+    ],
+    "text": "The 400 scintillator detectors of the GRAPES-3 air-shower array. The muon telescope is not drawn."
+  },
+  "detector_id": "detector:grapes-3",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the array, on the ground"
+  },
+  "layers": [
+    {
+      "dims": {
+        "spacing": {
+          "from_spec": "station_spacing"
+        },
+        "units": {
+          "from_spec": "station_count"
+        }
+      },
+      "grid": "triangular",
+      "id": "stations",
+      "name": "Scintillator detectors",
+      "role": "detector_units",
+      "shape": "surface_array",
+      "what": "Plastic scintillators flash when shower particles cross them; their arrival times give the direction of the cosmic ray."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Muon telescope",
+      "reason": "This outline shows the scintillator array only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "grapes-3",
+  "template": "surface-array",
+  "type": "detector_model"
+}

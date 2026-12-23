@@ -1,0 +1,54 @@
+{
+  "configuration": {
+    "sources": [
+      "src:arianna-hra-design-2014"
+    ],
+    "text": "The pilot Hexagonal Radio Array of seven stations, as its 2014 design paper describes it. A much larger array was proposed."
+  },
+  "detector_id": "detector:arianna",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the array, on the ground"
+  },
+  "layers": [
+    {
+      "dims": {
+        "spacing": {
+          "from_spec": "station_spacing"
+        },
+        "units": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "7 stations",
+          "locator": "arXiv:1410.7369, section II",
+          "note": "The Hexagonal Radio Array. The detector record gives up to 8 stations, from the official research page.",
+          "quote": "Radio Array (HRA), consisting of 7 stations dispersed on the ice in a hexagonal grid with 1 km between neighboring stations.",
+          "sources": [
+            "src:arianna-hra-design-2014"
+          ],
+          "unit": "",
+          "value": 7,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "grid": "triangular",
+      "id": "stations",
+      "name": "Radio stations",
+      "role": "detector_units",
+      "shape": "surface_array",
+      "what": "Antennas on the ice shelf listen for the radio pulse of a neutrino, reflected from the sea water below."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Stations of other designs, including cosmic-ray stations",
+      "reason": "Only the hexagonal array is drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "arianna",
+  "template": "surface-array",
+  "type": "detector_model"
+}
