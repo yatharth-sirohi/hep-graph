@@ -331,8 +331,8 @@ measurements), `antimatter` and `neutron_precision` (EDM, lifetime, decay
 correlations).
 
 **A27. Cosmic-ray muon flux underground (2026-10-26).** New quantity
-dimension `muon_flux` with units `cm^-2 s^-1` (base), `m^-2 s^-1` and
-`m^-2 d^-1` (a source quoting per hour or per year is converted, and the
+dimension `muon_flux` with units `cm^-2 s^-1` (base), `m^-2 s^-1`,
+`m^-2 d^-1` and `cm^-2 min^-1` (for the sea-level rule of thumb; a source quoting per hour or per year is converted, and the
 conversion is said in `note`), and an optional site field
 `site.muon_flux: Q(muon_flux)`. The value is the **total** flux of
 cosmic-ray muons at the site: muons per unit area per unit time summed over
@@ -950,7 +950,7 @@ Recognised dimensions and units (the validator rejects mismatches):
 | `integrated_luminosity` | pb^-1, fb^-1, ab^-1 |
 | `magnetic_field` | T |
 | `depth_mwe` | m.w.e. |
-| `muon_flux` | cm^-2 s^-1, m^-2 s^-1, m^-2 d^-1 (A27) |
+| `muon_flux` | cm^-2 s^-1, m^-2 s^-1, m^-2 d^-1, cm^-2 min^-1 (A27) |
 | `volume` | m^3, km^3 |
 | `count` | (unit `""`) |
 | `time` | s, ms, ns, d, yr |

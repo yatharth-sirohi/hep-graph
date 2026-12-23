@@ -646,7 +646,7 @@ UNITS: dict[str, tuple[str, ...]] = {
     'magnetic_field': ('T', 'mT', 'G'),
     'electric_field': ('V/cm', 'kV/cm', 'kV/m'),
     'depth_mwe': ('m.w.e.',),
-    'muon_flux': ('cm^-2 s^-1', 'm^-2 s^-1', 'm^-2 d^-1'),            # A27
+    'muon_flux': ('cm^-2 s^-1', 'm^-2 s^-1', 'm^-2 d^-1', 'cm^-2 min^-1'),  # A27
     'volume': ('m^3', 'km^3', 'L'),
     'exposure': ('kg d', 'kg yr', 't yr', 'kt yr'),
     'fraction': ('%', ''),
@@ -682,7 +682,8 @@ UNIT_SCALE: dict[str, dict[str, float]] = {
     'electric_field': {'V/cm': 1.0, 'kV/cm': 1e3, 'kV/m': 10.0},
     'depth_mwe': {'m.w.e.': 1.0},
     # A27: base cm^-2 s^-1; 1 m^-2 = 1e-4 cm^-2; 1 d = 86400 s.
-    'muon_flux': {'cm^-2 s^-1': 1.0, 'm^-2 s^-1': 1e-4, 'm^-2 d^-1': 1e-4 / 86400.0},
+    'muon_flux': {'cm^-2 s^-1': 1.0, 'm^-2 s^-1': 1e-4, 'm^-2 d^-1': 1e-4 / 86400.0,
+                  'cm^-2 min^-1': 1.0 / 60.0},
     'volume': {'m^3': 1.0, 'km^3': 1e9, 'L': 1e-3},
     # Base kg d.
     'exposure': {'kg d': 1.0, 'kg yr': 365.25, 't yr': 365.25e3, 'kt yr': 365.25e6},

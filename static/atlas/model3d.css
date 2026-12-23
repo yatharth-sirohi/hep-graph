@@ -105,3 +105,69 @@
   #fp-kind { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fp-sentence { font-size: var(--text-md); }
 }
+
+/* ---- shaft ride (views/shaft.js) -- begin --------------------------------------------- */
+.sh-lead { margin: 0 0 var(--space-3); font-size: var(--text-lg); }
+.sh-pick select { min-height: 44px; margin-left: 8px; padding: 0 8px; background: var(--panel); color: var(--white); border: 1px solid var(--line-strong); border-radius: var(--radius); font: inherit; }
+.sh-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "pic number" "pic controls" "pic stops" "pic detail"; grid-template-rows: auto auto auto 1fr; gap: var(--space-3) var(--space-5, 24px); align-items: start; }
+.sh-number { grid-area: number; min-width: 0; }
+.sh-controls { grid-area: controls; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); min-width: 0; }
+.sh-picture { grid-area: pic; margin: 0; min-width: 0; }
+.sh-stops { grid-area: stops; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.sh-detail { grid-area: detail; min-width: 0; overflow-wrap: anywhere; }
+.sh-detail p { margin: var(--space-2) 0; }
+.sh-reading { margin: 0; scroll-margin-top: var(--space-2); font-size: var(--text-3xl); line-height: 1.2; font-weight: 600; font-variant-numeric: tabular-nums; min-height: 2.4em; }
+.sh-status { margin: var(--space-1, 4px) 0; }
+.sh-between { font-style: italic; }
+.sh-note { margin: var(--space-1, 4px) 0; color: var(--muted); font-size: var(--text-sm); }
+.sh-note[hidden] { display: none; }
+.sh-btn { min-height: 44px; min-width: 44px; }
+.sh-btn[aria-pressed="true"] { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+.sh-slider { display: flex; flex: 1 1 220px; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); }
+.sh-slider input { flex: 1 1 180px; min-height: 44px; }
+.sh-depth-text { font-variant-numeric: tabular-nums; }
+
+.sh-svg { display: block; width: 100%; max-width: 480px; max-height: 60vh; margin: 0 auto; overflow: hidden; }
+.sh-svg text { fill: var(--white); font: 12px var(--font-ui); }
+.sh-svg text.sh-label { font-size: 15px; }
+.sh-svg text.sh-strong { font-weight: 600; }
+.sh-ahead { fill: none; stroke: var(--line-strong); stroke-dasharray: 3 4; }
+.sh-rock { fill: var(--line-strong); fill-opacity: 0.45; }
+.sh-channel { fill: var(--panel); }
+.sh-cable { stroke: var(--white); stroke-width: 1.5; }
+.sh-head { fill: none; stroke: var(--white); stroke-width: 1.5; }
+.sh-cavern { fill: var(--panel); stroke: var(--line-strong); stroke-width: 1.5; }
+.sh-surface { stroke: var(--white); stroke-width: 2; }
+.sh-axis { stroke: var(--line-strong); }
+.sh-mark { stroke: var(--white); stroke-width: 1; stroke-dasharray: 5 4; opacity: 0.6; }
+.sh-cage rect { fill: var(--panel); stroke: var(--teal); stroke-width: 2; }
+.sh-cage circle, .sh-cage path { fill: none; stroke: var(--white); stroke-width: 1.5; }
+.sh-dot { fill: var(--teal); transform: translateY(var(--rest)); }
+@media (prefers-reduced-motion: no-preference) {
+  .sh-riding .sh-dot { animation: sh-fall 3s linear infinite; }
+}
+@keyframes sh-fall { from { transform: translateY(0); opacity: 1; } 85% { opacity: 1; } to { transform: translateY(var(--fall)); opacity: 0; } }
+
+.sh-table { width: 100%; margin-top: var(--space-4); border-collapse: collapse; font-size: var(--text-sm); }
+.sh-table caption { text-align: left; font-weight: 600; margin-bottom: var(--space-2); }
+.sh-table th, .sh-table td { padding: 4px 10px 4px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+
+@media (max-width: 900px) {
+  .sh-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "number" "controls" "pic" "stops" "detail"; grid-template-rows: none; }
+  .sh-reading { font-size: var(--text-2xl); }
+  .sh-lead { font-size: var(--text-md); }
+  .sh-svg { max-height: 46vh; max-height: 46dvh; }
+  .sh-svg text { font-size: 16px; }
+  .sh-svg text.sh-label { font-size: 18px; }
+  .sh-grid { row-gap: var(--space-2); }
+  .sh-controls { flex-wrap: nowrap; }
+  .sh-slider { flex: 1 1 0; min-width: 0; }
+  .sh-slider input { flex: 1 1 100%; min-width: 0; }
+  .sh-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sh-table tr, .sh-table th, .sh-table td { display: block; border: 0; }
+  .sh-table tr { padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+  .sh-table td:nth-of-type(1)::before { content: 'Depth, m.w.e.: '; }
+  .sh-table td:nth-of-type(2)::before { content: 'Flux: '; }
+  .sh-table td:nth-of-type(3)::before { content: 'Through a hand: '; }
+}
+/* ---- shaft ride -- end ----------------------------------------------------------------- */

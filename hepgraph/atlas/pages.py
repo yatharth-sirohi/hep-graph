@@ -69,6 +69,7 @@ FREE_VIEWS = {
     'person': ('Researcher on the Atlas', 'Where the Atlas places one HEP Graph researcher.'),
 }
 RESULTS_STORY, BEAM_SECTION = 'results-story', 'beam-section'
+DEFAULT_SHAFT_SITE = 'snolab-underground-lab'  # views/shaft-model.js DEFAULT_SITE
 BEAM_TITLE = 'Beam through the Earth'
 
 #: Bundle table -> route type of the records in atlas.json.
@@ -240,10 +241,29 @@ def build_pages(atlas_bundle: dict, lazy: dict[str, dict], tours: dict,
             title = f'{BEAM_TITLE}: {record["name"]}'
             add(f'view/{BEAM_SECTION}/{beamline_id.split(":", 1)[1]}', title,
                 f'The path of the {record["name"]} through the Earth, drawn from the surface positions of its two ends.')
+    for path, (title, text) in shaft_pages(atlas_bundle.get('sites') or {}).items():
+        add(path, title, text)
     for path, (title, text) in {**models.pages(model_bundles or {}),            # A32
                                 **plots.pages(plot_bundles or {})}.items():     # A33
         add(path, title, text)
     return {'pages': dict(sorted(pages.items()))}
+
+
+def shaft_pages(sites: dict) -> dict[str, tuple[str, str]]:
+    """The shaft ride's addresses: one for each site with a muon flux and a depth both in
+    metres and in m.w.e. (views/shaft-model.js `rideSites`), and `view/shaft` for the default."""
+    out = {}
+    for site_id, record in sorted(sites.items()):
+        if not (record.get('muon_flux') and record.get('depth_mwe') and record.get('depth')):
+            continue
+        name = re.sub(r'\s*\([^)]*\)| surface campus', '', record['name'])  # the ride goes below WIPP's
+        row = (f'Shaft ride: {name}', f'Ride from the surface down to {name}: the rock overhead grows and the '
+                                      'cosmic-ray muons through your hand count down.')
+        slug = site_id.split(':', 1)[1]
+        out[f'view/shaft/{slug}'] = row
+        if slug == DEFAULT_SHAFT_SITE:
+            out['view/shaft'] = row
+    return out
 
 
 # --------------------------------------------------------------- the server

@@ -26,6 +26,7 @@ export const MUON_FLUX_SCALE = Object.freeze({
   'cm^-2 s^-1': 1,
   'm^-2 s^-1': 1e-4,
   'm^-2 d^-1': 1e-4 / 86400,
+  'cm^-2 min^-1': 1 / 60,
 });
 
 /** A recorded muon flux in cm⁻² s⁻¹, or null when it has no usable number or a unit the A27 table does not list. */
