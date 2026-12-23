@@ -10,6 +10,7 @@ from __future__ import annotations
 import copy
 import datetime as dt
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -552,11 +553,23 @@ def test_bundle_and_index(tmp_path):
 
 def test_model_pages_wait_for_the_viewer(atlas, monkeypatch):
     bundles = models.build_bundles(atlas)
+    monkeypatch.setattr(models, "VIEWER_ROUTE_EXISTS", False)
     assert models.pages(bundles) == {}
-    monkeypatch.setattr(models, "VIEWER_ROUTE_EXISTS", True)
+    monkeypatch.undo()
+    assert models.VIEWER_ROUTE_EXISTS
+    assert set(models.pages(bundles)) == {"view/models"} | {f"view/model/{slug}" for slug in atlas.models}
     assert models.pages(bundles)["view/model/hyper-kamiokande"] == (
         "Hyper-Kamiokande detector, inside and out",
         "68 m across, 71 m tall. Turn it, cut it open and see what each part does.")
+
+
+def test_layered_set_in_js_matches_data(atlas):
+    """model-rows.js names the layered detectors without fetching anything: it must agree."""
+    text = (ROOT / "static" / "atlas" / "js" / "views" / "model-rows.js").read_text(encoding="utf-8")
+    listed = re.findall(r"'([a-z0-9-]+)'", re.search(r"export const LAYERED = \[(.*?)\];", text, re.S).group(1))
+    layered = sorted(slug for slug, record in atlas.models.items() if record.get("level") == "layered")
+    assert sorted(listed) == layered
+    assert len(listed) == len(set(listed)) == 12
 
 
 def test_without_models_every_answer_is_empty():

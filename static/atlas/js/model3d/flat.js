@@ -58,6 +58,25 @@ function sectorBands(geom, r0, r1, first) {
   return [[Math.min(...reach), Math.max(...reach)]];
 }
 
+// Sensors all over a wall would cover everything behind them in a drawing: only those near
+// the section through the middle are drawn, and never more than MOST_SENSORS of a layer.
+const SLAB = 0.04; // half the thickness of the section, as a share of the wall's own depth
+const MOST_SENSORS = 400;
+
+function middleSensors(offsets, depth) {
+  if (offsets.length <= 120) return offsets;
+  let low = Infinity;
+  let high = -Infinity;
+  for (const p of offsets) {
+    low = Math.min(low, p[depth]);
+    high = Math.max(high, p[depth]);
+  }
+  const near = offsets.filter((p) => Math.abs(p[depth] - (low + high) / 2) <= SLAB * (high - low));
+  const from = near.length >= 24 ? near : offsets;
+  const step = Math.max(from.length / MOST_SENSORS, 1);
+  return Array.from({ length: Math.floor(from.length / step) }, (_, i) => from[Math.floor(i * step)]);
+}
+
 /** Outlines of one geom: [{type:'polygon', points, hole?} | {type:'line', from, to} | {type:'dot', at, r}]. */
 function outlines(geom, view, hostGeom) {
   if (geom.mirror) {
@@ -186,11 +205,15 @@ function outlines(geom, view, hostGeom) {
       const { instances } = solidsOf(geom, { hostGeom });
       const unit = boundsOf(instances.mesh.positions);
       const half = (unit.max[0] - unit.min[0]) / 2;
+      const drawn = geom.kind === 'surface_units' ? middleSensors(instances.offsets, view === 'end' ? 2 : 0)
+        : instances.offsets;
       const seen = new Map();
-      for (const p of instances.offsets) seen.set(`${p[h].toFixed(2)},${p[1].toFixed(2)}`, p);
-      return [...seen.values()].map((p) => (geom.kind === 'ground_units'
+      for (const p of drawn) seen.set(`${p[h].toFixed(2)},${p[1].toFixed(2)}`, p);
+      const shapes = [...seen.values()].map((p) => (geom.kind === 'ground_units'
         ? { ...rect(p[h] - half, p[h] + half, p[1], p[1] + unit.max[1]), mark: true }
         : { type: 'dot', at: [p[h], p[1]], r: half }));
+      if (drawn.length < instances.offsets.length) shapes.thinned = [drawn.length, instances.offsets.length];
+      return shapes;
     }
     default: throw new Error(`unknown geom kind: ${geom.kind}`);
   }
@@ -244,11 +267,13 @@ function roundLength(metres) {
  *   view, hidden   as flatOutlines;   selected  a layer id
  *   paths          [{points: [[u, v]] in metres, dashed, colour}], drawn over the model
  *   person, legend false to leave them out
- * Returns {svg, width, height, pxPerM}.
+ *   figures        true to draw the bus and the building too, right of the model
+ * Returns {svg, width, height, pxPerM, thinned}: thinned is null, or [drawn, total] sensors
+ * when some were left out (the drawing says so).
  */
 export function flatSvg(bundle, {
   theme = 'standard', view = 'side', width = 640, height = 420, pxPerM = null,
-  hidden = [], selected = null, paths = [], person = true, legend = true,
+  hidden = [], selected = null, paths = [], person = true, legend = true, figures = false,
 } = {}) {
   const colours = stageColours(theme);
   const layers = flatOutlines(bundle, { view, hidden });
@@ -270,11 +295,19 @@ export function flatSvg(bundle, {
     left = Math.min(left, u); right = Math.max(right, u);
     bottom = Math.min(bottom, v); top = Math.max(top, v);
   }
-  const personU = left - Math.max(0.6, (right - left) * 0.04);
+  const gap = Math.max(0.6, (right - left) * 0.04);
+  const personU = left - gap;
+  const busU = right + Math.min(gap, 4) + 6; // the middle of the bus, then of the building
+  const buildingU = busU + 6 + Math.min(gap, 4) + 7.5;
   if (person) {
     left = personU - 0.6;
     bottom = Math.min(bottom, floor);
     top = Math.max(top, floor + PERSON_HEIGHT_M);
+  }
+  if (figures) {
+    right = buildingU + 7.5;
+    bottom = Math.min(bottom, floor);
+    top = Math.max(top, floor + 30);
   }
 
   // Room for the words under the drawing, in pixels.
@@ -285,8 +318,13 @@ export function flatSvg(bundle, {
   const perRow = Math.max(1, Math.floor((width - 2 * margin) / (font * 17)));
   const notes = [
     ...(person ? ['person'] : []),
+    ...(figures ? ['bus'] : []),
     ...(layers.some((l) => l.ghost) ? ['faint'] : []),
   ];
+  const thinnedLayers = layers.map((l) => l.shapes.thinned).filter(Boolean);
+  const thinned = thinnedLayers.length
+    ? thinnedLayers.reduce(([a, b], [c, d]) => [a + c, b + d], [0, 0]) : null;
+  if (thinned) notes.push('thinned', 'thinned2');
   const footerFor = (count) => lineH * (1 + count + Math.ceil(roles.length / perRow)) + 8;
   // A ground array is far wider than its stations: keep a line for saying they are enlarged.
   const marks = layers.flatMap((l) => l.shapes).filter((s) => s.mark);
@@ -354,6 +392,15 @@ export function flatSvg(bundle, {
     if (tall * k < 6) out.push(`<path d="M${X(personU)} ${n2(Y(floor) + 2)}l4 7h-8z" fill="${colours.person}"/>`);
   }
 
+  if (figures) {
+    const box2 = (u0, u1, v0, v1) => d([[u0, v0], [u1, v0], [u1, v1], [u0, v1]]);
+    const floors = Array.from({ length: 9 }, (_, i) => `M${X(buildingU - 7.5)} ${Y(floor + 3 * (i + 1))}H${X(buildingU + 7.5)}`).join('');
+    out.push(`<g data-figure="bus" fill="${colours.floor}"><path d="${box2(busU - 6, busU + 6, floor + 0.6, floor + 3)}"/>`
+      + [-4, 4].map((u) => `<circle cx="${X(busU + u)}" cy="${Y(floor + 0.45)}" r="${n2(0.45 * k)}"/>`).join('') + '</g>');
+    out.push(`<g data-figure="building"><path d="${box2(buildingU - 7.5, buildingU + 7.5, floor, floor + 30)}" fill="${colours.floor}" fill-opacity="0.4" stroke="${colours.floor}"/>`
+      + `<path d="${floors}" stroke="${colours.floor}" fill="none"/></g>`);
+  }
+
   let line = margin + drawH + margin + font;
   const text = (x, s, extra = '') => `<text x="${n2(x)}" y="${n2(line)}" fill="${colours.text}" font-size="${font}"${extra}>${esc(s)}</text>`;
   const bar = roundLength((width - 2 * margin) / 4 / k);
@@ -362,6 +409,11 @@ export function flatSvg(bundle, {
   for (const note of notes) {
     line += lineH;
     if (note === 'faint') out.push(text(margin, WORDS.faintNote));
+    else if (note === 'bus') out.push(text(margin, `${WORDS.bus}. ${WORDS.building}.`));
+    else if (note === 'thinned') out.push(text(margin, WORDS.thinned));
+    else if (note === 'thinned2') {
+      out.push(text(margin, `${thinned[0].toLocaleString('en-US')} of ${thinned[1].toLocaleString('en-US')} drawn, near the middle.`));
+    }
     else if (note === 'enlarged') out.push(text(margin, WORDS.enlargedNote));
     else {
       out.push(`<circle cx="${margin + 4}" cy="${n2(line - font / 3)}" r="4" fill="${colours.person}"/>`);
@@ -378,5 +430,5 @@ export function flatSvg(bundle, {
   const label = bundle.text || `${bundle.name}: a flat drawing to scale.`;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(label)}" font-family="Inter, system-ui, sans-serif">`
     + `<rect width="${W}" height="${H}" fill="${colours.background}"/>${out.join('')}</svg>`;
-  return { svg, width: W, height: H, pxPerM: k };
+  return { svg, width: W, height: H, pxPerM: k, thinned };
 }

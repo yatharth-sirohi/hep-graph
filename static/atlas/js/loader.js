@@ -343,3 +343,21 @@ export async function getLandOutline() {
   cache.set(key, promise);
   return promise;
 }
+
+// ---- walk-in detector models (A32): lazy, one bundle per detector ------------
+/** `models/index.json`: `{ models: { slug: { name, template, level, size_text, … } } }`. */
+export async function getModelIndex() {
+  if (!(await isBundleListed('models/index.json'))) throw new Error('this Atlas data has no detector models');
+  return fetchJSON('models/index.json');
+}
+
+/** One built model, `models/<slug>.json`. A detector with none is an error with a sentence
+ * a reader can act on, never an empty model. */
+export async function getModel(slug) {
+  const bundlePath = `models/${slug}.json`;
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || ['index', 'shaft-ride'].includes(slug)
+      || !(await isBundleListed(bundlePath))) {
+    throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
+  }
+  return fetchJSON(bundlePath);
+}

@@ -213,7 +213,6 @@ export function createStage(container, {
   const places = placeFigures(anchor, floor, [direction.z / across, -direction.x / across]);
   const figuresDefault = size >= FIGURES_FROM_M;
   let figuresShown = figuresDefault;
-  let framedBuilding = false;
   const figureBoxes = Object.fromEntries(FIGURES.map(({ id, size: [w, h, d] }) => {
     const [x, y, z] = places[id];
     return [id, { min: [x - w / 2, y, z - d / 2], max: [x + w / 2, y + h, z + d / 2] }];
@@ -541,10 +540,13 @@ export function createStage(container, {
       const left = Math.min(Math.max(top[0] - w / 2, 2), width - w - 2);
       // In an array a tag for a speck goes above the whole ground, so that it hides no station.
       const lifted = small && isArray && ground < top[1];
-      let y = Math.min(Math.max((lifted ? ground : top[1]) - h - 4, 2), height - h - 2);
+      // The person's and the bus's names go under their feet, where the floor is empty, so that
+      // they hide no part of the detector; the building's goes over its roof.
+      const under = !lifted && id !== 'building' && base[1] + h + 6 < height;
+      let y = under ? base[1] + 4 : Math.min(Math.max((lifted ? ground : top[1]) - h - 4, 2), height - h - 2);
       // Tags that would overlap are stacked, upwards while there is room, else downwards.
       const clash = () => taken.find((t) => left < t.right && left + w > t.left && y < t.bottom && y + h > t.top);
-      for (let other = clash(), up = true; other; other = clash()) {
+      for (let other = clash(), up = !under; other; other = clash()) {
         if (up && other.top - h - 2 < 2) up = false;
         y = up ? other.top - h - 2 : other.bottom + 2;
       }
@@ -618,9 +620,10 @@ export function createStage(container, {
   const headroom = isArray && {
     min: modelBox.min, max: [modelBox.max[0], modelBox.max[1] + size * 0.2, modelBox.max[2]],
   };
+  // Every figure that is shown is inside the frame.
   function homePose() {
-    const all = framedBuilding ? Object.values(figureBoxes) : [figureBoxes.person];
-    return fit([headroom || modelBox, ...all]);
+    const shown = figuresShown ? Object.values(figureBoxes) : [figureBoxes.person];
+    return fit([headroom || modelBox, ...shown]);
   }
 
   // ---------------------------------------------------------------- walking
@@ -872,10 +875,9 @@ export function createStage(container, {
       paintTheme();
       restyle();
     },
-    /** true: show bus and building and step back to see them; false: the first view. */
+    /** true: show bus and building and frame them; false: hide them and frame without. */
     setFigures(value) {
-      framedBuilding = Boolean(value);
-      figuresShown = framedBuilding || figuresDefault;
+      figuresShown = Boolean(value);
       for (const figure of figureGroup.children) figure.visible = figure.name === 'person' || figuresShown;
       userMoved = false;
       if (!walk) goTo(homePose());
@@ -883,7 +885,6 @@ export function createStage(container, {
     },
     home() {
       leaveWalk();
-      framedBuilding = false;
       figuresShown = figuresDefault;
       for (const figure of figureGroup.children) figure.visible = figure.name === 'person' || figuresShown;
       userMoved = false;

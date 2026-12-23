@@ -250,6 +250,36 @@ console.log(JSON.stringify(['end', 'side'].map((view) => F.flatOutlines(b, { vie
     assert max(math.hypot(*p) for p in side[0]["hole"]) == pytest.approx(4)  # through the middle: a ring
 
 
+def test_flat_thins_sensors_so_the_inside_shows() -> None:
+    """A wall of thousands of sensors would hide everything in a flat drawing: only those near
+    the middle section are drawn, at most 400 a layer, and the drawing says so."""
+    got = _node(r"""
+const tank = { id: 't', name: 't', role: 'cryostat', geom: { kind: 'tube', axis: 'y', r0: 19, r1: 20, z0: -20, z1: 20, closed: true } };
+const pmts = { id: 'p', name: 'p', role: 'photodetectors', geom: { kind: 'surface_units', on: 't', count: 30000, unit_d: 0.5 } };
+const few = { ...pmts, geom: { ...pmts.geom, count: 100 } };
+const b = (l) => ({ name: 'a', template: 'water-tank', frame: {}, bounds: { min: [-20, -20, -20], max: [20, 20, 20] }, layers: [tank, l] });
+const many = F.flatSvg(b(pmts), { width: 336 });
+const some = F.flatSvg(b(few), { width: 336 });
+console.log(JSON.stringify({ thinned: many.thinned, dots: many.svg.split('<circle').length - 1, svg: many.svg.length,
+  words: many.svg.includes('Sensors are thinned'), few: some.thinned, all: some.svg.split('<circle').length - 1 }));
+""")
+    assert got["thinned"][1] == 30000 and got["thinned"][0] <= 400
+    assert got["dots"] <= 401 and got["svg"] < 60_000 and got["words"]  # 401: the person's head
+    assert got["few"] is None and got["all"] > 90
+
+
+def test_flat_bus_and_building_stand_beside_the_model() -> None:
+    got = _node(r"""
+const b = input.collider;
+const plain = F.flatSvg(b, { width: 700, height: 500 });
+const figures = F.flatSvg(b, { width: 700, height: 500, figures: true });
+console.log(JSON.stringify({ plain: plain.svg, figures: figures.svg, ratio: figures.pxPerM / plain.pxPerM }));
+""", _bundles())
+    assert 'data-figure="bus"' not in got["plain"] and 'data-figure="building"' not in got["plain"]
+    assert 'data-figure="bus"' in got["figures"] and 'data-figure="building"' in got["figures"]
+    assert got["ratio"] < 1 and "Bus, 12 m long" in got["figures"]
+
+
 def test_flat_ground_stations_stay_visible() -> None:
     got = _node(r"""
 const geom = { kind: 'ground_units', count: 100, spacing: 1500, unit_d: 3.6, unit_height: 1.2 };

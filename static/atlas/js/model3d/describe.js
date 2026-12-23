@@ -12,8 +12,8 @@ export const WORDS = Object.freeze({
   cut: 'Cut open',
   walk: 'Walk in from the centre',
   stepOutside: 'Step outside',
-  showBuilding: 'Show building',
-  hideBuilding: 'Hide building',
+  showBuilding: 'Show bus and building',
+  hideBuilding: 'Hide bus and building',
   reset: 'Reset view',
   previous: 'Previous part',
   next: 'Next part',
@@ -37,6 +37,7 @@ export const WORDS = Object.freeze({
     + 'Faint shapes have no sourced size. Colours show what a part does; they are not its real colours.',
   faintNote: 'Faint parts have no sourced size.',
   enlargedNote: 'Stations are marked larger than they are.',
+  thinned: 'Sensors are thinned, so the inside shows:',
 });
 
 const ARRAYS = new Set(['string-array', 'surface-array']);

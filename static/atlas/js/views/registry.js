@@ -16,6 +16,8 @@
 //              parent(arg, atlas),       optional: { route, label } where "Back" goes
 //                                        when the reader did not arrive from inside the
 //                                        Atlas (a pasted link); `route` is { type, slug }
+//              pageTitle(arg, atlas, loader), optional: the tab's title (or a promise of
+//                                        it), null for an address with nothing behind it
 //              searchEntries(atlas),     optional: search rows { type: 'view',
 //                                        id: 'view:<name>/<arg>', name, aliases,
 //                                        subtitle } so the search box reaches the view.
@@ -71,6 +73,7 @@ import {
 import {
   VIEW_NAME as SCALE_VIEW_NAME, WORKING_TITLE as SCALE_WORKING_TITLE, scaleSearchEntries,
 } from './scale-detectors.js';
+import * as models from './model-rows.js';
 
 export const VIEWS = {
   [VIEW_NAME]: {
@@ -126,6 +129,18 @@ export const VIEWS = {
     title: SCALE_WORKING_TITLE,
     load: () => import('./detector-scale.js'),
     searchEntries: scaleSearchEntries,
+  },
+  // ---- walk-in detectors: the gallery and one viewer per built model (model-rows.js)
+  [models.GALLERY_NAME]: {
+    title: models.GALLERY_TITLE,
+    load: () => import('./models-list.js'),
+    searchEntries: models.modelSearchEntries,
+  },
+  [models.VIEW_NAME]: {
+    title: models.WORKING_TITLE,
+    load: () => import('./model.js'),
+    parent: models.modelParent,
+    pageTitle: models.modelPageTitle,
   },
 };
 

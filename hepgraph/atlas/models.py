@@ -71,7 +71,7 @@ _SHELL_LEVEL, _LAYERED_LEVEL = 'shell', 'layered'
 
 # The server must not list a page the browser cannot show (tests/test_atlas_pages.py):
 # set this when the route `view/model/<slug>` is in views/registry.js.
-VIEWER_ROUTE_EXISTS = False
+VIEWER_ROUTE_EXISTS = True
 
 _LABELS = {
     'r_in': 'Inner radius', 'd_in': 'Inner diameter', 'r_out': 'Outer radius', 'd_out': 'Outer diameter',
@@ -1411,11 +1411,18 @@ def build_bundles(atlas) -> dict[str, dict]:
     return files
 
 
+GALLERY_TITLE = 'Walk-in detectors'
+GALLERY_TEXT = 'Turn a detector around, cut it open, and walk through it. Every one is drawn to scale.'
+
+
 def pages(bundles: dict[str, dict]) -> dict[str, tuple[str, str]]:
     """Page path (`view/model/<slug>`) -> (title, description), from `build_bundles`;
     nothing until the viewer's route exists."""
     index = bundles.get('models/index.json') if VIEWER_ROUTE_EXISTS else None
     models = (index or {}).get('models') or {}
-    return {f'view/model/{slug}': (f'{row["name"]}, inside and out',
-                                   f'{row["size_text"]}. Turn it, cut it open and see what each part does.')
-            for slug, row in sorted(models.items())}
+    out = {f'view/model/{slug}': (f'{row["name"]}, inside and out',
+                                  f'{row["size_text"]}. Turn it, cut it open and see what each part does.')
+           for slug, row in sorted(models.items())}
+    if out:
+        out['view/models'] = (GALLERY_TITLE, GALLERY_TEXT)
+    return out

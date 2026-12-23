@@ -89,10 +89,34 @@ const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/atlas_
   }
   assert.equal(await page.locator('.m3-tag:visible').count() > 0, true);
   assert.match(await page.locator('.m3-tag[data-figure=person]').innerText(), /^Person, 1\.8 m/);
-  const before = state.camera.position;
-  state = await run('window.stage.setFigures(true);');
-  assert.notDeepEqual(state.camera.position, before, '"Show building" steps back');
+  // Every figure that is shown is wholly inside the picture from the start.
+  const inFrame = (seen) => {
+    const { position, target } = seen.camera;
+    const sub = (a, b) => a.map((v, i) => v - b[i]);
+    const unit = (a) => a.map((v) => v / Math.hypot(...a));
+    const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    const dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
+    const forward = unit(sub(target, position));
+    const right = unit(cross(forward, [0, 1, 0]));
+    const up = cross(right, forward);
+    const tv = Math.tan((seen.fov * Math.PI) / 360);
+    for (const figure of seen.figures.filter((f) => f.visible)) {
+      for (let k = 0; k < 8; k++) {
+        const p = sub([0, 1, 2].map((i) => figure.box[(k >> i) & 1 ? 'max' : 'min'][i]), position);
+        const depth = dot(p, forward);
+        assert.ok(depth > 0 && Math.abs(dot(p, right)) <= depth * tv * (seen.width / seen.height) && Math.abs(dot(p, up)) <= depth * tv,
+          `${figure.id} reaches past the frame`);
+      }
+    }
+  };
+  inFrame(state);
   assert.equal(await page.locator('.m3-tag[data-figure=building]').isVisible(), true);
+  const before = state.camera.position;
+  state = await run('window.stage.setFigures(false);');
+  assert.deepEqual(state.figures.map((f) => f.visible), [true, false, false]);
+  assert.notDeepEqual(state.camera.position, before, 'hiding them comes closer');
+  state = await run('window.stage.setFigures(true);');
+  inFrame(state);
   state = await run(`window.open3d({ ...window.bundles.collider, slug: 'small',
     bounds: { min: [-1, -1, -1], max: [1, 1, 1] },
     layers: [{ id: 'a', role: 'tracker', ghost: false, geom: { kind: 'tube', r0: 0, r1: 1, z0: -1, z1: 1 } }] });`);
@@ -236,6 +260,8 @@ const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/atlas_
     const { min, max } = window.__hepAtlasModel.state.figures[1].box;
     const middle = () => window.stage.project([(min[0] + max[0]) / 2, max[1], (min[2] + max[2]) / 2]);
     const host = document.getElementById('host');
+    window.stage.nudge({ zoom: 0.6 }); // the reader has moved closer: a new width no longer frames it afresh
+    await window.settled();
     const xs = [min[0], max[0]].flatMap((x) => [min[2], max[2]].map((z) => [x, min[1], z]));
     for (let width = 900; width > 100; width -= 10) {
       host.style.width = `${width}px`;
