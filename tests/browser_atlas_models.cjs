@@ -328,6 +328,13 @@ const noWebGL = () => {
       const s = window.__hepAtlasModel.state;
       return Math.hypot(...s.camera.position.map((v, i) => v - s.camera.target[i])) < 50;
     });
+    // and from beside the tank, the way back to a part kilometres across
+    await page.locator('.m3-pick[data-layer="infill-array"]').click();
+    await page.locator('#m3-go').click();
+    await until(page, () => {
+      const s = window.__hepAtlasModel.state;
+      return Math.hypot(...s.camera.position.map((v, i) => v - s.camera.target[i])) > 3000;
+    });
     await page.locator('#m3-cut').click();
     await until(page, () => window.__hepAtlasModel.state.cut);
     assert.equal((await query(page)).mc, '1');

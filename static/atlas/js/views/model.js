@@ -196,7 +196,7 @@ export async function mount(ctx) {
     figureButton.textContent = figures ? WORDS.hideBuilding : WORDS.showBuilding;
     walkButton.textContent = walk === null || !stage ? WORDS.walk : WORDS.stepOutside;
     slider.hidden = walk === null || !stage;
-    goButton.hidden = !(selected && !hidden.has(selected) && stage?.isSmall(selected));
+    goButton.hidden = !(selected && !hidden.has(selected) && stage?.isOutOfScale(selected));
     drawFlat();
   }
 

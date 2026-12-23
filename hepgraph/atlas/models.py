@@ -502,7 +502,7 @@ class _Reader:
                 isinstance(i, str) and i.startswith('geometry:') for i in ids) or len(set(ids)) != len(ids):
             self.error('model-positions', where, '`positions_from` is a list of different geometry ids')
             return None
-        points, facts = [], []
+        points, groups = [], []
         for ident in ids:
             record = self.lookup(ident)
             found = _published(record)
@@ -512,9 +512,13 @@ class _Reader:
                 return None
             points += found
             source = record['geometry']
-            facts.append(('Positions', {
-                'display': f'{len(found):,} published positions',
-                **{k: source[k] for k in ('sources', 'locator', 'confidence', 'note') if k in source}}))
+            said = {k: source[k] for k in ('sources', 'locator', 'confidence', 'note') if k in source}
+            rest = {k: v for k, v in said.items() if k != 'locator'}
+            if groups and groups[-1][1] == rest:  # one table, cut into several records: one fact
+                groups[-1][0] += len(found)
+                groups[-1][3] = said
+            else:
+                groups.append([len(found), rest, said, None])
         partial = 'positions_partial' in layer
         if partial and not (_text(layer['positions_partial']) and len(points) < count):
             self.error('model-positions', (*tokens, 'positions_partial'), '`positions_partial` says in words '
@@ -527,6 +531,12 @@ class _Reader:
         if len(points) > MAX_ARRAY:
             self.error('model-positions', where, f'at most {MAX_ARRAY:,} positions are written')
             return None
+        facts = []
+        for number, _, first, last in groups:
+            quantity = {'display': f'{number:,} published positions', **first}
+            if last and last.get('locator') != first.get('locator'):
+                quantity['locator'] = f'from {first.get("locator")}; to {last.get("locator")}'
+            facts.append(('Positions', quantity))
         return project(points, self.centre), facts
 
     # -- shapes ------------------------------------------------------------

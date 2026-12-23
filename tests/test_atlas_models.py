@@ -681,6 +681,15 @@ def test_published_positions_are_laid_flat_about_their_centre(atlas):
     assert (low[0], high[0]) == pytest.approx((here[0] - 1, east[0] + 1), abs=0.01)  # units 2 m across
 
 
+def test_a_table_of_positions_cut_into_several_records_is_one_fact(atlas):
+    geometry = {f"geometry:{k}": places((10 + k * 0.001, 45)) for k in range(3)}
+    for k in range(3):
+        geometry[f"geometry:{k}"]["geometry"]["locator"] = f"row {k}"
+    row = resolved_array(atlas, array_record(list(geometry)), geometry)
+    said = [f["quantity"] for f in row["facts"] if f["label"] == "Positions"]
+    assert [(q["display"], q["locator"]) for q in said] == [("3 published positions", "from row 0; to row 2")]
+
+
 def test_published_positions_are_right_at_the_pole_and_shared_between_layers(atlas):
     """IceCube: every distance between two strings, of either layer, is the great-circle
     distance between their published places, and the middle of them all is (0, 0)."""
