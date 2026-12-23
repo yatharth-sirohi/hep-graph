@@ -79,7 +79,8 @@
     "src:gerda-mpi-hd-official-site",
     "src:gerda-mpp-institute-page",
     "src:gerda-searching-conf-2017",
-    "src:gerda-final-results-prl-2020"
+    "src:gerda-final-results-prl-2020",
+    "src:gerda-experiment-paper-2013"
   ],
   "specs": {
     "isotope": {
@@ -108,6 +109,36 @@
       "unit": "kg",
       "value": 40,
       "verified_at": "2026-09-17"
+    },
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "10 m",
+      "locator": "arXiv:1212.4067, section 4.2.1, The water tank",
+      "note": "Cylindrical shell of the water tank around the cryostat.",
+      "quote": "It consists of a cylinder of 10 m diameter and 8.3 m height covered by a conically-shaped roof which extends up to 8.9 m",
+      "sources": [
+        "src:gerda-experiment-paper-2013"
+      ],
+      "unit": "m",
+      "value": 10,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "8.3 m",
+      "locator": "arXiv:1212.4067, section 4.2.1, The water tank",
+      "note": "Cylindrical part of the water tank; its conical roof extends up to 8.9 m.",
+      "quote": "It consists of a cylinder of 10 m diameter and 8.3 m height covered by a conically-shaped roof which extends up to 8.9 m",
+      "sources": [
+        "src:gerda-experiment-paper-2013"
+      ],
+      "unit": "m",
+      "value": 8.3,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",

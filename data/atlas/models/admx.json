@@ -1,0 +1,70 @@
+{
+  "configuration": {
+    "sources": [
+      "src:admx-design-operations-2020"
+    ],
+    "text": "ADMX as described in the 2020 design paper. The model shows one part, the insert that goes into the magnet; the magnet is not drawn."
+  },
+  "detector_id": "detector:admx",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the insert"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "0.59 m",
+          "locator": "arXiv:2010.00169, section on the detector",
+          "note": "Diameter of the cylindrical insert.",
+          "quote": "The cylindrical insert (0.59 m diameter, 3 m height) contains the microwave cavity",
+          "sources": [
+            "src:admx-design-operations-2020"
+          ],
+          "unit": "m",
+          "value": 0.59,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3 m",
+          "locator": "arXiv:2010.00169, section on the detector",
+          "note": "Height of the cylindrical insert.",
+          "quote": "The cylindrical insert (0.59 m diameter, 3 m height) contains the microwave cavity",
+          "sources": [
+            "src:admx-design-operations-2020"
+          ],
+          "unit": "m",
+          "value": 3,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "insert",
+      "name": "Insert with microwave cavity",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "Holds the tuned metal cavity and cold electronics that listen for axions turning into faint microwaves."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Superconducting solenoid magnet",
+      "reason": "Its outer size is not given in the paper."
+    },
+    {
+      "name": "Cavity, tuning rods and refrigerator inside the insert",
+      "reason": "This outline shows the insert only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "admx",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}
