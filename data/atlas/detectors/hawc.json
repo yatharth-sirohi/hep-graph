@@ -41,9 +41,7 @@
     "website": null
   },
   "name": "HAWC water-Cherenkov array",
-  "notes": [
-    "The tank count (commonly cited elsewhere as 300) is not recorded: no source consulted states it (the design paper's text could not be extracted and the official site was unreachable). A technical source that states it would settle it."
-  ],
+  "notes": [],
   "parent_detector_id": null,
   "placements": [
     {
@@ -63,7 +61,8 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:cosmic-gamma-hawc-design-paper-arxiv-2013",
-    "src:cosmic-gamma-hawc-crab-nebula-arxiv-2017"
+    "src:cosmic-gamma-hawc-crab-nebula-arxiv-2017",
+    "src:hawc-primary-detector-arxiv-2023"
   ],
   "specs": {
     "altitude": {
@@ -79,18 +78,48 @@
       "unit": "m",
       "value": 4100,
       "verified_at": "2026-09-17"
+    },
+    "area": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "area",
+      "display": "over 22,000 m²",
+      "locator": "arXiv:2304.00730, section 2, overview of the primary detector",
+      "note": "Area covered by the 300 tanks of the primary array.",
+      "quote": "These WCDs cover an area of over 22,000 m2",
+      "sources": [
+        "src:hawc-primary-detector-arxiv-2023"
+      ],
+      "unit": "m^2",
+      "value": 22000,
+      "verified_at": "2026-12-22"
+    },
+    "station_count": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "300 water tanks",
+      "locator": "arXiv:2304.00730, section 2, overview of the primary detector",
+      "note": "Tanks of the primary array; outriggers not counted.",
+      "quote": "HAWC is an array of 300 steel water tanks equipped with large-area photomultiplier tubes",
+      "sources": [
+        "src:hawc-primary-detector-arxiv-2023"
+      ],
+      "unit": "",
+      "value": 300,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "active",
   "subsystems": [],
   "summary": {
     "plain": "An array of closed water tanks on a Mexican volcano that sense the faint flashes of light left by particles from gamma-ray and cosmic-ray showers as they pass through the water.",
-    "technical": "Water-Cherenkov extensive-air-shower array at 4100 m on Sierra Negra, Mexico; full-array operations since March 2015. Tank count and individual tank dimensions are not recorded (the source papers with those specifications could not be read)."
+    "technical": "Water-Cherenkov extensive-air-shower array at 4100 m on Sierra Negra, Mexico; full-array operations since March 2015. The primary array is 300 water tanks; the smaller outrigger tanks are not counted."
   },
   "superseded_by": null,
   "technology": {
     "confidence": "verified",
-    "note": "Named for its detection technique; exact tank count and geometry are not sourced (see notes).",
+    "note": "Named for its detection technique.",
     "quote": "High Altitude Water Cherenkov Observatory",
     "sources": [
       "src:cosmic-gamma-hawc-crab-nebula-arxiv-2017"

@@ -1,0 +1,58 @@
+{
+  "configuration": {
+    "sources": [
+      "src:rf05-faser-detector-paper"
+    ],
+    "text": "The FASER detector of LHC Run 3: its active part, 10 cm in radius, over its total length. FASERν is wider."
+  },
+  "detector_id": "detector:faser",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the detector, on the beam line-of-sight"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "from_spec": "length"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "10 cm",
+          "locator": "arXiv:2207.11427, section 1, detector location",
+          "note": "Radius of the active part of the detector.",
+          "quote": "including the 10 cm radius transverse-size of the active part of the detector and the total length of about 7 m",
+          "sources": [
+            "src:rf05-faser-detector-paper"
+          ],
+          "unit": "cm",
+          "value": 10,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "detector",
+      "name": "Active part of the detector",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "Magnets, tracking stations and a calorimeter in a row, looking for particles made in LHC collisions."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "FASERν and the scintillators",
+      "reason": "They are wider than this active part (FASERν is 25 × 30 cm²)."
+    },
+    {
+      "name": "Magnet outer bodies and support",
+      "reason": "This outline shows the active part only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "faser",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

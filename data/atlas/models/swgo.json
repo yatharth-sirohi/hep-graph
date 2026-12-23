@@ -1,0 +1,67 @@
+{
+  "configuration": {
+    "sources": [
+      "src:c2-swgo-science-prospects-2025"
+    ],
+    "text": "This model shows one part of the planned SWGO: a single water tank of the baseline inner array, not yet built."
+  },
+  "detector_id": "detector:swgo",
+  "field": [],
+  "frame": {
+    "origin": "The middle of one tank, on the ground"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5.2 m",
+          "locator": "arXiv:2506.01786, section 3.3, water Cherenkov detector unit design",
+          "note": "Diameter of one inner-array tank (baseline design).",
+          "quote": "a cylindrical steel tank, 5.2 m in diameter and 4.1 m in height",
+          "sources": [
+            "src:c2-swgo-science-prospects-2025"
+          ],
+          "unit": "m",
+          "value": 5.2,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.1 m",
+          "locator": "arXiv:2506.01786, section 3.3, water Cherenkov detector unit design",
+          "note": "Height of one inner-array tank (baseline design).",
+          "quote": "a cylindrical steel tank, 5.2 m in diameter and 4.1 m in height",
+          "sources": [
+            "src:c2-swgo-science-prospects-2025"
+          ],
+          "unit": "m",
+          "value": 4.1,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "tank",
+      "name": "One planned water tank",
+      "rests_on": "floor",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "A steel tank of water with light sensors, designed to see the particles of air showers."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The other tanks of the planned array",
+      "reason": "They stand in three zones of different density, with no single spacing."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "swgo",
+  "template": "surface-array",
+  "type": "detector_model"
+}
