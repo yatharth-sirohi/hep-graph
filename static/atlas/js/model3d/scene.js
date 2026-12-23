@@ -253,7 +253,10 @@ export function createStage(container, {
   controls.enableDamping = !reducedMotion;
   controls.dampingFactor = 0.35;
   controls.minDistance = Math.min(size / 400, 1);
-  controls.maxDistance = size * 12 + 400;
+  // A short array far under its floor (two lines on the sea bed) is framed from as far as
+  // its depth asks, not its own size.
+  const reach = Math.max(size, floor - modelBox.min[1]);
+  controls.maxDistance = reach * 12 + 400;
   controls.maxPolarAngle = Math.PI * 0.98;
   controls.addEventListener('start', () => { userMoved = true; move = null; });
   controls.addEventListener('change', () => requestRender());
@@ -286,7 +289,7 @@ export function createStage(container, {
   function setDepth() {
     const distance = walk ? Math.min(size / 100, 5) : camera.position.distanceTo(controls.target);
     camera.near = walk ? Math.max(walkHeight() * 0.05, 0.002) : Math.max(distance / 200, 0.002);
-    camera.far = distance + size * 14 + 1000;
+    camera.far = distance + reach * 14 + 1000;
     camera.updateProjectionMatrix();
   }
 

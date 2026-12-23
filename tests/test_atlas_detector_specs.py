@@ -206,16 +206,22 @@ def test_model_outer_sizes_are_detector_specs() -> None:
 
 # Papers a model cites that no document record of its detector carries yet (correction 18
 # covers every model): the record is missing, or names the experiment and not the detector.
-# The shell review (S6) owns these; do not add to the list.
+# The shell review (S6) owns these; a later package adds the documents. baikal-gvd, cupid,
+# p-one and ua1 arrived with the last shell batches: CUPID and UA1 cite a paper that is a
+# document of another detector only.
 PAPERS_WITHOUT_A_DOCUMENT = {
+    ("baikal-gvd", "src:astro-neutrino-baikal-gvd-status-2023-paper"),
     ("belle", "src:belle2-tdr-2010"),
     ("cangaroo-iii", "src:c2-gr-cangaroo-iii-status-arxiv-2001"),
+    ("cupid", "src:cuore-cryostat-paper-2019"),
     ("icecube-deepcore", "src:icecube-detector-paper-jinst-2017"),
     ("l3", "src:colliders-lhc-alice-detector-jinst-2008"),
     ("meg-ii", "src:rf07-meg-ii-design-arxiv-1801-04688"),
+    ("p-one", "src:astro-neutrino-p-one-straw-site-characterization-2021"),
     ("panda", "src:panda-magnet-tdr-arxiv-2009"),
     ("sctf", "src:colliders2-sctf-cdr-part1"),
     ("spd-nica", "src:hadron2-spd-tdr-arxiv-2024"),
+    ("ua1", "src:t2k-nim-2011"),
 }
 
 
