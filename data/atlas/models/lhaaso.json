@@ -1,0 +1,69 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cosmic-gamma-lhaaso-science-book-arxiv-2019"
+    ],
+    "text": "The central array of KM2A electromagnetic particle detectors as built. The other detector arrays of LHAASO are not drawn."
+  },
+  "detector_id": "detector:lhaaso",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the array, on the ground"
+  },
+  "layers": [
+    {
+      "dims": {
+        "spacing": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "15 m",
+          "locator": "arXiv:1905.02773, chapter 1, the KM2A electromagnetic detector (ED) array",
+          "note": "Spacing in the central array.",
+          "quote": "the central array consisting of 4911 EDs with 15 m spacing in a circle area with radius of 575 m",
+          "sources": [
+            "src:cosmic-gamma-lhaaso-science-book-arxiv-2019"
+          ],
+          "unit": "m",
+          "value": 15,
+          "verified_at": "2026-12-22"
+        },
+        "units": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "4911",
+          "locator": "arXiv:1905.02773, chapter 1, the KM2A electromagnetic detector (ED) array",
+          "note": "Electromagnetic particle detectors (ED) of the central array.",
+          "quote": "the central array consisting of 4911 EDs with 15 m spacing in a circle area with radius of 575 m",
+          "sources": [
+            "src:cosmic-gamma-lhaaso-science-book-arxiv-2019"
+          ],
+          "unit": "",
+          "value": 4911,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "stations",
+      "name": "Electron detectors, central array",
+      "role": "photodetectors",
+      "shape": "surface_array",
+      "what": "Flat detectors on the ground that count the particles of an air shower as it arrives."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Guard ring of 305 electron detectors",
+      "reason": "Spaced 30 m apart around the central array; this outline shows the central array only."
+    },
+    {
+      "name": "Muon detectors, water Cherenkov array and telescopes",
+      "reason": "This outline shows the central electron detectors only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "lhaaso",
+  "template": "surface-array",
+  "type": "detector_model"
+}

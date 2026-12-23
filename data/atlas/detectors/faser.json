@@ -90,9 +90,26 @@
   "sources": [
     "src:colliders-lhc-faser-inspire-experiment-record",
     "src:colliders-lhc-faser-home-cern-page",
-    "src:cern-ls3-farewell-2026"
+    "src:cern-ls3-farewell-2026",
+    "src:rf05-faser-detector-paper"
   ],
-  "specs": {},
+  "specs": {
+    "length": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 7 m",
+      "locator": "arXiv:2207.11427, section 1, detector location",
+      "note": "Total length of the detector.",
+      "quote": "including the 10 cm radius transverse-size of the active part of the detector and the total length of about 7 m",
+      "sources": [
+        "src:rf05-faser-detector-paper"
+      ],
+      "unit": "m",
+      "value": 7,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "shutdown",
   "subsystems": [],
   "summary": {

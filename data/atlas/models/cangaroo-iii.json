@@ -1,0 +1,57 @@
+{
+  "configuration": {
+    "sources": [
+      "src:c2-gr-cangaroo-iii-design-study-arxiv-2001",
+      "src:c2-gr-cangaroo-iii-status-arxiv-2001"
+    ],
+    "text": "The four telescopes at Woomera as designed, at the corners of a diamond with sides of about 100 m. The drawing does not place them as a diamond."
+  },
+  "detector_id": "detector:cangaroo-iii",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the array, on the ground"
+  },
+  "layers": [
+    {
+      "dims": {
+        "spacing": {
+          "from_spec": "station_spacing"
+        },
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "10 m",
+          "locator": "arXiv:astro-ph/0107578, introduction",
+          "note": "Diameter of one telescope.",
+          "quote": "The four 10 m diameter telescopes can operate independently or as an array.",
+          "sources": [
+            "src:c2-gr-cangaroo-iii-design-study-arxiv-2001"
+          ],
+          "unit": "m",
+          "value": 10,
+          "verified_at": "2026-12-22"
+        },
+        "units": {
+          "from_spec": "telescope_count"
+        }
+      },
+      "id": "stations",
+      "name": "Cherenkov telescopes",
+      "role": "photodetectors",
+      "shape": "surface_array",
+      "what": "Large mirrors that catch the faint flashes of light made when gamma rays hit the air."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Cameras, mounts and electronics huts",
+      "reason": "This outline shows only where the telescopes stand and how large they are."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "cangaroo-iii",
+  "template": "surface-array",
+  "type": "detector_model"
+}

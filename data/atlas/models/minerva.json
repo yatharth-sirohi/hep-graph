@@ -1,0 +1,46 @@
+{
+  "configuration": {
+    "sources": [
+      "src:minerva-detector-paper-2014"
+    ],
+    "text": "The main MINERvA detector as built. Its cross-section is a hexagon, drawn here as round with the drawn height as its width."
+  },
+  "detector_id": "detector:minerva",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the main detector"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        }
+      },
+      "id": "detector",
+      "name": "Main detector",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "A row of 120 hexagonal modules of scintillator, targets and steel that record the particles a neutrino makes."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Veto wall, steel shield and liquid-helium target",
+      "reason": "They stand upstream of the main detector."
+    },
+    {
+      "name": "MINOS near detector",
+      "reason": "A separate detector downstream, used as the muon spectrometer."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "minerva",
+  "template": "plane-stack",
+  "type": "detector_model"
+}
