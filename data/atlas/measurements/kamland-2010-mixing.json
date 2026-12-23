@@ -5,7 +5,7 @@
   "date_quote": "Submitted on 24 Sep 2010 (v1)",
   "experiment_id": "experiment:kamland",
   "experiment_name": null,
-  "label": "KamLAND and solar data (2010)",
+  "label": "KamLAND, three-flavour analysis (2010)",
   "paper": {
     "arxiv": "1009.4771",
     "doi": "10.1103/PhysRevD.83.052002",
@@ -14,6 +14,56 @@
   },
   "plot": "neutrino-mixing",
   "points": [
+    {
+      "as_written": "7.50",
+      "confidence": "verified",
+      "definition": "KamLAND data alone, two-flavour",
+      "key": "dm2-21",
+      "kind": "value",
+      "locator": "arXiv:1009.4771, two-flavour treatment",
+      "panel": "dm2-21",
+      "quote": "KamLAND-only analysis are ∆m221 = −5 7.50+0.20 eV2 and tan2 θ12 = 0.492+0.086 −0.20 × 10 −0.067",
+      "series": "kamland",
+      "uncertainties": [
+        {
+          "as_written": "0.20",
+          "minus": 0.2,
+          "plus": 0.2,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-5 eV^2",
+      "value": 7.5,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.492",
+      "confidence": "derived",
+      "conversion": {
+        "inputs": {},
+        "note": "The paper gives tan²θ₁₂.",
+        "rule": "sin2-from-tan2"
+      },
+      "definition": "KamLAND data alone, two-flavour",
+      "key": "theta12",
+      "kind": "value",
+      "locator": "arXiv:1009.4771, table of oscillation parameter values, KamLAND two-flavour",
+      "note": "Converted from tan²θ₁₂ to sin²θ₁₂.",
+      "panel": "theta12",
+      "quote": "tan2 θ12 0.492+0.086 −0.067",
+      "series": "kamland",
+      "uncertainties": [
+        {
+          "as_written": "+0.086 −0.067",
+          "minus": 0.0315130991016,
+          "plus": 0.0365277253931,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.329758713137,
+      "verified_at": "2026-12-22"
+    },
     {
       "confidence": "verified",
       "definition": "Three-flavour fit to KamLAND and solar data",
@@ -37,6 +87,6 @@
   "sources": [
     "src:plots-kamland-2010"
   ],
-  "superseded_by": null,
+  "superseded_by": "kamland-2013-mixing",
   "type": "measurement"
 }

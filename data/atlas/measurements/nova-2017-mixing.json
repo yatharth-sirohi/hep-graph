@@ -1,0 +1,96 @@
+{
+  "date": "2017-01-20",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1701.05891, submission history",
+  "date_quote": "Submitted on 20 Jan 2017 (v1)",
+  "experiment_id": "experiment:nova",
+  "experiment_name": null,
+  "label": "NOvA, mixing angle θ23 (2017)",
+  "paper": {
+    "arxiv": "1701.05891",
+    "doi": "10.1103/PhysRevLett.118.151802",
+    "journal": "Phys. Rev. Lett. 118, 151802 (2017)",
+    "title": "Measurement of the neutrino mixing angle $\\theta_{23}$ in NOvA"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "2.67",
+      "confidence": "verified",
+      "definition": "Δm²₃₂ (the abstract writes Δm²), normal ordering",
+      "key": "dm2-32",
+      "kind": "value",
+      "locator": "arXiv:1701.05891, abstract",
+      "panel": "dm2-32",
+      "quote": "Assuming the normal mass hierarchy, we find $\\Delta m^2 = (2.67 \\pm 0.11)\\times 10^{-3}$ eV$^2$",
+      "series": "nova",
+      "uncertainties": [
+        {
+          "as_written": "0.11",
+          "minus": 0.11,
+          "plus": 0.11,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.67,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.404",
+      "confidence": "verified",
+      "definition": "sin²θ₂₃, lower-octant solution, normal ordering",
+      "key": "theta23-low",
+      "kind": "value",
+      "locator": "arXiv:1701.05891, abstract",
+      "note": "One of two equally good solutions; both are drawn.",
+      "panel": "theta23",
+      "quote": "and $\\sin^2 \\theta_{23}$ at the two statistically degenerate values $0.404^{+0.030}_{-0.022}$ and $0.624^{+0.022}_{-0.030}$, both at the 68% confidence level.",
+      "series": "nova",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.030}_{-0.022}",
+          "minus": 0.022,
+          "plus": 0.03,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.404,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.624",
+      "confidence": "verified",
+      "definition": "sin²θ₂₃, upper-octant solution, normal ordering",
+      "key": "theta23-high",
+      "kind": "value",
+      "locator": "arXiv:1701.05891, abstract",
+      "note": "One of two equally good solutions; both are drawn.",
+      "panel": "theta23",
+      "quote": "and $\\sin^2 \\theta_{23}$ at the two statistically degenerate values $0.404^{+0.030}_{-0.022}$ and $0.624^{+0.022}_{-0.030}$, both at the 68% confidence level.",
+      "series": "nova",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.022}_{-0.030}",
+          "minus": 0.03,
+          "plus": 0.022,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.624,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NOvA 2017",
+  "slug": "nova-2017-mixing",
+  "sources": [
+    "src:plots-nova-2017"
+  ],
+  "superseded_by": "nova-2018-mixing",
+  "type": "measurement"
+}

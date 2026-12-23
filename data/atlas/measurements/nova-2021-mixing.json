@@ -1,0 +1,72 @@
+{
+  "date": "2021-08-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2108.08219, submission history",
+  "date_quote": "Submitted on 18 Aug 2021 (v1)",
+  "experiment_id": "experiment:nova",
+  "experiment_name": null,
+  "label": "NOvA, improved oscillation measurement (2021)",
+  "paper": {
+    "arxiv": "2108.08219",
+    "doi": "10.1103/PhysRevD.106.032004",
+    "journal": "FERMILAB-PUB-21-373-ND",
+    "title": "An Improved Measurement of Neutrino Oscillation Parameters by the NOvA Experiment"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "2.41",
+      "confidence": "verified",
+      "definition": "Δm²₃₂, normal ordering",
+      "key": "dm2-32",
+      "kind": "value",
+      "locator": "arXiv:2108.08219, abstract",
+      "panel": "dm2-32",
+      "quote": "yield a best-fit point in the normal mass ordering and the upper octant of the $\\theta_{23}$ mixing angle, with $\\Delta m^{2}_{32} = (2.41\\pm0.07)\\times 10^{-3}$ eV$^2$ and $\\sin^2\\theta_{23} = 0.57^{+0.03}_{-0.04}$.",
+      "series": "nova",
+      "uncertainties": [
+        {
+          "as_written": "0.07",
+          "minus": 0.07,
+          "plus": 0.07,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.41,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.57",
+      "confidence": "verified",
+      "definition": "sin²θ₂₃, normal ordering, upper octant",
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:2108.08219, abstract",
+      "panel": "theta23",
+      "quote": "yield a best-fit point in the normal mass ordering and the upper octant of the $\\theta_{23}$ mixing angle, with $\\Delta m^{2}_{32} = (2.41\\pm0.07)\\times 10^{-3}$ eV$^2$ and $\\sin^2\\theta_{23} = 0.57^{+0.03}_{-0.04}$.",
+      "series": "nova",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.03}_{-0.04}",
+          "minus": 0.04,
+          "plus": 0.03,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.57,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:nova-oscillation-parameters-2022",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NOvA 2021",
+  "slug": "nova-2021-mixing",
+  "sources": [
+    "src:nova-prd-2022-oscillation-parameters"
+  ],
+  "superseded_by": "nova-2025-mixing",
+  "type": "measurement"
+}

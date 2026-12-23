@@ -1,0 +1,79 @@
+{
+  "date": "2018-05-31",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1806.00096, submission history",
+  "date_quote": "Submitted on 31 May 2018 (v1)",
+  "experiment_id": "experiment:nova",
+  "experiment_name": null,
+  "label": "NOvA, muon-neutrino and electron-neutrino joint fit (2018)",
+  "paper": {
+    "arxiv": "1806.00096",
+    "doi": "10.1103/PhysRevD.98.032012",
+    "journal": "Phys. Rev. D 98, 032012 (2018)",
+    "title": "New constraints on oscillation parameters from $\\nu_e$ appearance and $\\nu_\\mu$ disappearance in the NOvA experiment"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": [
+        "2.37",
+        "2.52"
+      ],
+      "confidence": "verified",
+      "definition": "Δm²₃₂, normal ordering",
+      "hi": 2.52,
+      "key": "dm2-32",
+      "kind": "interval",
+      "level": {
+        "display": "68.3% CL",
+        "method": null,
+        "value": 0.683
+      },
+      "lo": 2.37,
+      "locator": "arXiv:1806.00096, abstract",
+      "panel": "dm2-32",
+      "quote": "$\\Delta m^2_{32} = 2.44\\times 10^{-3}{{\\rm eV}^2}/c^4$ ... The 68.3% confidence intervals in the normal mass hierarchy are $\\Delta m^2_{32} \\in [2.37,2.52]\\times 10^{-3}",
+      "series": "nova",
+      "unit": "10^-3 eV^2",
+      "value": 2.44,
+      "value_as_written": "2.44",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": [
+        "0.52",
+        "0.60"
+      ],
+      "confidence": "verified",
+      "definition": "sin²θ₂₃, normal ordering",
+      "hi": 0.6,
+      "key": "theta23",
+      "kind": "interval",
+      "level": {
+        "display": "68.3% CL",
+        "method": null,
+        "value": 0.683
+      },
+      "lo": 0.52,
+      "locator": "arXiv:1806.00096, abstract",
+      "note": "The 68.3% region has a second part, 0.43 to 0.51, below maximal mixing; only the part holding the best fit is drawn.",
+      "panel": "theta23",
+      "quote": "$\\sin^2\\theta_{23} = 0.56$, and $\\delta_{CP} = 1.21\\pi$. ... $\\sin^2\\theta_{23} \\in [0.43,0.51] \\cup [0.52,0.60]$",
+      "series": "nova",
+      "unit": "",
+      "value": 0.56,
+      "value_as_written": "0.56",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NOvA 2018",
+  "slug": "nova-2018-mixing",
+  "sources": [
+    "src:plots-nova-2018"
+  ],
+  "superseded_by": "nova-2019-mixing",
+  "type": "measurement"
+}

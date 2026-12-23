@@ -1,0 +1,73 @@
+{
+  "date": "2025-10-22",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2510.19888, submission history",
+  "date_quote": "Submitted on 22 Oct 2025 (v1)",
+  "experiment_id": null,
+  "experiment_name": "T2K and NOvA",
+  "label": "T2K and NOvA joint analysis (2025)",
+  "paper": {
+    "arxiv": "2510.19888",
+    "doi": "10.1038/s41586-025-09599-3",
+    "journal": "Nature 646, 818-824 (2025)",
+    "title": "Joint neutrino oscillation analysis from the T2K and NOvA experiments"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "2.43",
+      "confidence": "verified",
+      "definition": "Δm²₃₂, normal ordering; T2K and NOvA joint fit",
+      "key": "dm2-32",
+      "kind": "value",
+      "locator": "arXiv:2510.19888, abstract",
+      "panel": "dm2-32",
+      "quote": "This analysis provides new precision on the $\\Delta m^2_{32}$ mass difference, finding $2.43^{+0.04}_{-0.03}\\ \\left(-2.48^{+0.03}_{-0.04}\\right)\\times 10^{-3}~\\mathrm{eV}^2$ in the normal (inverted) ordering",
+      "series": "other",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.04}_{-0.03}",
+          "minus": 0.03,
+          "plus": 0.04,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.43,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.56",
+      "confidence": "verified",
+      "definition": "sin²θ₂₃, both orderings; T2K and NOvA joint fit with reactor constraint",
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:2510.19888, results section",
+      "note": "1σ (68.27%) credible interval, as the paper states for its measured parameters.",
+      "panel": "theta23",
+      "quote": "We find sin2 θ23 = 0.56+0.03 −0.05 without any assumptions on the ordering of the neutrino masses.",
+      "series": "other",
+      "uncertainties": [
+        {
+          "as_written": "+0.03 −0.05",
+          "minus": 0.05,
+          "plus": 0.03,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.56,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:nova-t2k-joint-oscillation-analysis-2025",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "T2K + NOvA 2025",
+  "slug": "t2k-nova-2025-mixing",
+  "sources": [
+    "src:flagship-depth-nova-t2k-joint-2025"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
