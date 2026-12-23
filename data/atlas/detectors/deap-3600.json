@@ -211,6 +211,36 @@
       "value": "2 km of rock overburden (6000 m.w.e.) at SNOLAB; the detector sits inside a 7.8 m diameter shield tank of ultra-pure water instrumented with 48 PMTs that serve as a muon veto.",
       "verified_at": "2026-10-25"
     },
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "7.8 m",
+      "locator": "arXiv:1712.01982, section 7 (Detector Infrastructure)",
+      "note": "Water shield tank around the steel shell.",
+      "quote": "The steel shell is surrounded by a cylindrical water shield tank with a diameter and height of 7.8 m made from curved galvanized steel panels.",
+      "sources": [
+        "src:dm-noble-liquid-deap-3600-detector-paper"
+      ],
+      "unit": "m",
+      "value": 7.8,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "7.8 m",
+      "locator": "arXiv:1712.01982, section 7 (Detector Infrastructure)",
+      "note": "Water shield tank around the steel shell.",
+      "quote": "The steel shell is surrounded by a cylindrical water shield tank with a diameter and height of 7.8 m made from curved galvanized steel panels.",
+      "sources": [
+        "src:dm-noble-liquid-deap-3600-detector-paper"
+      ],
+      "unit": "m",
+      "value": 7.8,
+      "verified_at": "2026-12-22"
+    },
     "target_medium": {
       "confidence": "verified",
       "locator": "Astropart. Phys. 108 (2019) 1-23, Introduction",

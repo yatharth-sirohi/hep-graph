@@ -114,6 +114,21 @@
     "src:rf04-double-chooz-detectors-2022"
   ],
   "specs": {
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "6810 mm",
+      "locator": "arXiv:2201.13285, section 2.3 (Inner Veto)",
+      "note": "Height of the inner-veto vessel, the outer tank of each detector.",
+      "quote": "The cylindrical IV vessel was 6810 mm high and had a radius of 3240 mm.",
+      "sources": [
+        "src:rf04-double-chooz-detectors-2022"
+      ],
+      "unit": "mm",
+      "value": 6810,
+      "verified_at": "2026-12-22"
+    },
     "target_mass": {
       "approx": true,
       "confidence": "approximate",
