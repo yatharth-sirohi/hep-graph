@@ -325,6 +325,11 @@ def _tidy(value: float, printed: str | None = None):
 
 
 def _stored(as_written, rule, measurements: dict, what: str):
+    if rule and rule.get("rule") == "model-line":     # `as_written` is the model's name
+        try:
+            return _tidy(plots.converter(rule, measurements)(None))
+        except (plots.ConversionError, KeyError, TypeError) as error:
+            raise Rejected(f"{what}: {error}") from None
     printed = plots.parse_number(as_written)
     if printed is None:
         raise Rejected(f"{what}: cannot read one number from as_written {as_written!r}")

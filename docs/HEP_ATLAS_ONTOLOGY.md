@@ -731,7 +731,11 @@ arithmetic (to the tolerance under "The number and its quote"). Rules
 (`schema.PLOT_CONVERSIONS`): `scale` (value times a factor: unit prefixes and
 powers of ten), `sin2-from-tan2`, `sin2-from-sin2-2theta-low` (lower octant, only
 when the paper states it), `sin2-from-degrees`, `ksvz-multiple` (a multiple of
-the KSVZ `line` point at the stated mass) and `mass-from-frequency` (m = h nu /
+the KSVZ `line` point at the stated mass), `model-line` (the paper says it
+excludes a named axion model and prints no number: `as_written` is the model's
+name, KSVZ or DFSZ, and the value is that model's `line` point at the stated
+mass, the heaviest of the range so that no bar claims more than the paper) and
+`mass-from-frequency` (m = h nu /
 c^2, with h and e quoted from a source). Uncertainties convert at both ends. A
 plane point names a conversion per axis, `conversion: {x?: ..., y?: ...}`. A
 converted point has `confidence: "derived"` and a `note`, except after `scale`.
@@ -741,6 +745,9 @@ An axis of a plane panel may name its `unit` (`x.unit`) and a `domain`. A
 A conversion's printed number is read from `as_written`; `inputs` holds the rest:
 `factor` (a power of ten), `frequency_unit` with `h` and `e` (each `{value,
 as_written, quote, locator, sources}`), or `line` (`"<file>#<key>"`) and `mass`.
+Two current files of one experiment in one series are warned about only when
+their `bound` mass ranges overlap (by more than a tenth of the narrower one) or
+when a point has no range: searches of different masses do not replace each other.
 The definition rules add `plot-bands` (the band limits above).
 
 *The number and its quote.* `as_written` is copied from the `quote`, never

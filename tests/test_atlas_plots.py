@@ -329,6 +329,50 @@ def test_conversions():
             plots.converter(bad)(1)
 
 
+def test_a_named_model_is_drawn_on_its_own_line():
+    lines = {"qcd": {"points": [{"key": "dfsz", "kind": "line",
+                                 "power_law": {"coefficient": 1.5e-10, "exponent": 1}}]}}
+    rule = {"rule": "model-line", "inputs": {"line": "qcd#dfsz", "mass": 3e-6}}
+    assert plots.converter(rule, lines)(None) == pytest.approx(4.5e-16)
+
+
+def test_model_line_needs_the_name_and_the_line(records):
+    add(records, "test-line", "axion-coupling", [
+        {"key": "dfsz", "panel": "main", "series": "prediction", "kind": "line", "x_range": [1e-6, 1],
+         "power_law": {"coefficient": 1.5e-10, "exponent": 1}, "quote": "the DFSZ line"},
+    ], role="prediction")
+    records.measurements["test-line"]["points"][0]["key"] = "dfsz"
+    add(records, "test-model", "axion-coupling", [
+        {"panel": "main", "series": "haloscope", "kind": "bound", "x": [2e-6, 3e-6], "y": 4.5e-16,
+         "as_written_x": ["2", "3"], "as_written_y": "DFSZ", "excluded": "above", "level": CL,
+         "conversion": {"x": {"rule": "scale", "inputs": {"factor": 1e-6}},
+                        "y": {"rule": "model-line", "inputs": {"line": "test-line#dfsz", "mass": 3e-6}}},
+         "confidence": "derived", "note": "On the DFSZ line.", "quote": "DFSZ axions of 2 to 3 are excluded"},
+    ])
+    assert findings(records) == []
+    bound = records.measurements["test-model"]["points"][0]
+    bound["y"] = 4.4e-16                                          # off the line
+    assert rules(records) == {"measurement-conversion"}
+    bound.update(y=4.5e-16, as_written_y="axions")                # not the model the line is for
+    assert rules(records) == {"measurement-conversion"}
+
+
+def test_searches_of_different_masses_do_not_replace_each_other(records):
+    def bound(slug, low, high):
+        record = add(records, slug, "axion-coupling", [
+            {"panel": "main", "series": "haloscope", "kind": "bound", "x": [low, high], "y": 1e-14,
+             "as_written_x": [str(low), str(high)], "as_written_y": "1e-14", "excluded": "above",
+             "level": CL, "quote": f"1e-14 from {low} to {high}"}])
+        record.update(experiment_id="experiment:admx", experiment_name=None)
+        return record["points"][0]
+
+    bound("test-first", 2.0, 3.0)
+    second = bound("test-second", 2.99, 4.0)                      # a hundredth shared
+    assert findings(records) == []
+    second.update(x=[2.5, 4.0], as_written_x=["2.5", "4.0"], quote="1e-14 from 2.5 to 4.0")
+    assert rules(records) == {"measurement-same-experiment"}
+
+
 def test_bars():
     def bar(*parts, **extra):
         rows = [{"type": kind, "minus": minus, "plus": plus} for kind, minus, plus in parts]

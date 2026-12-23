@@ -28,6 +28,8 @@ SHORT_LABEL_MAX = 24
 DEFINITION_MAX = 120
 REL_TOL = 1e-6                                     # the stored number against its printed form
 BANDS_MAX = {'average': 1, 'prediction': 2}        # per history panel
+MODEL_NAMES = ('KSVZ', 'DFSZ')                    # what `model-line` may name
+SAME_RANGE = 0.1                                   # overlap (of the narrower range) that is one search
 FREQUENCY_UNITS = {'Hz': 1.0, 'kHz': 1e3, 'MHz': 1e6, 'GHz': 1e9, 'THz': 1e12}
 
 
@@ -163,12 +165,15 @@ def converter(conversion: dict, measurements: dict | None = None):
         h, e = _quoted_constant(inputs, 'h'), _quoted_constant(inputs, 'e')
         return lambda frequency: h * frequency * scale / e          # eV/c^2
     # ksvz-multiple: a multiple of the KSVZ line at the stated mass.
+    # model-line: the paper excludes a named model and prints no number; the named line itself.
     slug, _, key = str(inputs.get('line')).partition('#')
     line = next((p for p in ((measurements or {}).get(slug) or {}).get('points') or []
                  if p.get('key') == key and p.get('kind') == 'line'), None)
     mass = inputs.get('mass')
     if line is None or not (_number(mass) and mass > 0):
         raise ConversionError('`inputs` name a `line` point ("<file>#<key>") and the `mass` in eV')
+    if rule == 'model-line':
+        return lambda _: _line_value(line, mass)
     return lambda multiple: multiple * _line_value(line, mass)
 
 
@@ -439,10 +444,34 @@ def _check_measurement(ctx, slug: str, record: dict, seen: dict, current: dict):
 
         if _drawn(point) and not target_slug and experiment_id:
             identity = (record.get('plot'), point.get('panel'), point.get('series'), experiment_id)
-            if current.setdefault(identity, slug) != slug:
+            span = _span(point)
+            earlier = current.setdefault(identity, [])
+            other = next((s for s, theirs in earlier if s != slug and _same_range(span, theirs)), None)
+            if other:
                 yield bad('measurement-same-experiment', at,
-                          f'{current[identity]} is also a current result of {experiment_id} here: '
+                          f'{other} is also a current result of {experiment_id} here: '
                           f'is one of them superseded?', level='warning')
+            earlier.append((slug, span))
+
+
+def _span(point: dict) -> tuple[float, float] | None:
+    """The range of x a `bound` covers; None for every other kind."""
+    x = point.get('x')
+    if point.get('kind') != 'bound':
+        return None
+    low, high = x if isinstance(x, list) and len(x) == 2 else (x, x)
+    low, high = (0 if low is None else low), (math.inf if high is None else high)
+    return (low, high) if _number(low) and (_number(high) or high == math.inf) else None
+
+
+def _same_range(a, b) -> bool:
+    """Whether two current results of one experiment cover the same ground.  Searches of
+    different mass ranges do not replace each other; anything without a range is the same."""
+    if a is None or b is None:
+        return True
+    shared = min(a[1], b[1]) - max(a[0], b[0])
+    narrower = min(a[1] - a[0], b[1] - b[0])
+    return shared >= 0 if narrower == 0 else shared > SAME_RANGE * narrower
 
 
 def _check_point(ctx, bad, at, record: dict, point: dict, panel: dict, series: dict):
@@ -526,7 +555,15 @@ def _check_point(ctx, bad, at, record: dict, point: dict, panel: dict, series: d
         try:
             convert = converter(rule, ctx.atlas.measurements)
             stated = (rule.get('inputs') or {}).get('value')
-            if parsed is None or (stated is not None and not _close(stated, parsed)) \
+            if rule.get('rule') == 'model-line':
+                # What is copied from the quote is the model's name, which names the line.
+                named = str((rule.get('inputs') or {}).get('line')).rpartition('#')[2]
+                if as_written not in MODEL_NAMES or as_written.lower() != named:
+                    yield bad('measurement-conversion', tokens,
+                              f'{as_written!r} is not the model of the line `{named}`')
+                elif not _close(convert(None), value):
+                    yield bad('measurement-conversion', tokens, f'{value!r} is not on that line')
+            elif parsed is None or (stated is not None and not _close(stated, parsed)) \
                     or not _close(convert(parsed), value):
                 yield bad('measurement-conversion', tokens,
                           f'{rule["rule"]} of {as_written!r} does not give {value!r}')
