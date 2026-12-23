@@ -235,6 +235,32 @@ def test_wrong_spec_fields_are_refused(cache, data, tmp_path, capsys, case):
     assert listing_of(data) == before
 
 
+SLIPS = {
+    "a minus sign left behind": ("x = \u22120.15 was found", "0.15", ""),
+    "a spaced minus sign left behind": ("x = \u2212 0.15 was found", "0.15", ""),
+    "another occurrence has the power": ("above 3.8 \u00d7 10^26 yr at 3.8 sigma", "3.8", "yr"),
+    "a power of ten that is not the unit's": ("a splitting of 0.75 \u00d7 10^-4 eV2", "0.75", "10^-5 eV^2"),
+}
+
+
+@pytest.mark.parametrize("case", sorted(SLIPS))
+def test_a_number_that_means_something_else_is_refused(case):
+    source, number, unit = SLIPS[case]
+    quote = source.split(" \u00d7 10^26")[0]
+    point = {"kind": "value", "as_written": number, "quote": quote}
+    with pytest.raises(am.Rejected):
+        am.check_quote({"u": source}, point, {"y": {"unit": unit}}, "p")
+
+
+def test_signs_ranges_and_the_units_own_power_are_accepted():
+    for source, number, unit in (("x = \u22120.15 was found", "\u22120.15", ""),
+                                 ("between 1.2 - 1.5 units", "1.5", ""),
+                                 ("in the range 1.2-1.5 units", "1.5", ""),
+                                 ("a splitting of 7.5 \u00d7 10^-5 eV2", "7.5", "10^-5 eV^2")):
+        point = {"kind": "value", "as_written": number, "quote": source}
+        assert am.check_quote({"u": source}, point, {"y": {"unit": unit}}, "p") == "u"
+
+
 def test_the_unit_is_the_panels(cache, data, tmp_path, capsys):
     assert run_import(tmp_path, data, daya_spec(unit="eV")) == 1
     assert "the panel's unit" in capsys.readouterr().out
@@ -347,14 +373,72 @@ def test_the_sheet_has_one_checked_line_per_point(cache, data, tmp_path, capsys)
                  "https://arxiv.org/abs/1610.04802", "machine: ok"):
         assert part in lines[0], part
 
-    record = json.loads(target.read_text())                       # a file edited by hand afterwards
+    good = target.read_text()
+    for change, words in (
+            (lambda r: r["points"][0].update(value=0.0814), "0.0814 is not what"),
+            (lambda r: r["points"][0]["uncertainties"][0].update(plus=0.0072), "is not what '0.0027' says"),
+            (lambda r: r.update(date="2015-01-01", date_quote="Submitted on 1 Jan 2015"), "first version is")):
+        record = json.loads(good)                                 # the quote still right, a number not
+        change(record)
+        target.write_text(json.dumps(record))
+        capsys.readouterr()
+        assert am.main(["sheet", "neutrino-mixing", DAYA, "--data", str(data)]) == 1
+        text = capsys.readouterr().out
+        assert "machine: FAIL" in text and words in text, text
+
+    record = json.loads(good)                                     # a file edited by hand afterwards
     record["points"][0]["quote"] = record["points"][0]["quote"].replace("0.0027", "0.0072")
     target.write_text(json.dumps(record))
     capsys.readouterr()
     assert am.main(["sheet", "neutrino-mixing", DAYA, "--data", str(data)]) == 1
     text = capsys.readouterr().out
-    assert "machine: FAIL" in text and "1 failing" in text
+    assert "machine: FAIL" in text and "1 line(s) failing" in text
     assert am.main(["sheet", "wimp-si", "--data", str(data)]) == 1
+
+
+def test_an_earlier_file_is_superseded_without_its_spec(cache, data, tmp_path, capsys):
+    assert run_import(tmp_path, data, daya_spec()) == 0
+    later = json.loads((data / "measurements" / f"{DAYA}.json").read_text())
+    later.update(slug="daya-bay-2018-mixing", date="2018-09-07",
+                 paper={**later["paper"], "arxiv": "1809.02261", "doi": None})
+    (data / "measurements" / "daya-bay-2018-mixing.json").write_text(json.dumps(later))
+    target = data / "measurements" / f"{DAYA}.json"
+    before = target.read_bytes()
+    assert am.main(["supersede", "daya-bay-2018-mixing", DAYA, "--data", str(data)]) == 1     # backwards
+    assert target.read_bytes() == before
+    assert am.main(["supersede", DAYA, "daya-bay-2018-mixing", "--data", str(data)]) == 0
+    assert json.loads(target.read_text())["superseded_by"] == "daya-bay-2018-mixing"
+
+
+# ------------------------------------------------------------------- the other two ways in
+
+CROSSREF = "https://api.crossref.org/works/10.1103/other.1"
+
+
+def test_a_paper_with_only_a_doi(cache, data, tmp_path, capsys):
+    message = {"title": [DAYA_TITLE], "published-print": {"date-parts": [[1998, 9]]}, "volume": "1", "page": "2",
+               "container-title": ["Phys. Rev. Lett."], "abstract": f"<p>{DAYA_PAPER}</p>"}
+    cache_page(cache, CROSSREF, json.dumps({"message": message}, separators=(",", ":")), "application/json")
+    cache_page(cache, "https://doi.org/10.1103/other.1", DAYA_PAPER, "text/plain")
+    spec = daya_spec(locator="doi:10.1103/other.1, abstract")
+    del spec["arxiv"]
+    spec.update(slug="daya-bay-1998-mixing", doi="10.1103/other.1")
+    assert run_import(tmp_path, data, spec) == 0, capsys.readouterr().out
+    record = json.loads((data / "measurements" / "daya-bay-1998-mixing.json").read_text())
+    assert (record["date"], record["date_kind"]) == ("1998-09", "publication")
+    assert am.main(["sheet", "neutrino-mixing", "daya-bay-1998-mixing", "--data", str(data)]) == 0
+
+
+def test_a_value_from_the_particle_data_group_listing(cache, data, tmp_path, capsys):
+    url = "https://pdg.lbl.gov/2004/listings/x000.pdf"
+    cache_page(cache, url, DAYA_PAPER, "text/plain")
+    spec = {**daya_spec(), "source": {"url": url, "title": "PDG listing 2004", "publisher": "Particle Data Group",
+                                      "source_type": "pdg", "date": "2004"}}
+    (data / "measurements" / f"{DAYA}.json").unlink(missing_ok=True)
+    assert run_import(tmp_path, data, spec) == 0, capsys.readouterr().out
+    record = json.loads((data / "measurements" / f"{DAYA}.json").read_text())
+    source = json.loads((data / "sources" / f"{record['sources'][0][4:]}.json").read_text())
+    assert source["url"] == url and source["source_type"] == "pdg" and not source["reference"]
 
 
 # ------------------------------------------------------------------- freshness

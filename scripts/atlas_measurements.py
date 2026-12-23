@@ -12,6 +12,10 @@
         The checker's sheet: one line per point, each re-verified against the fetched
         source.  Exits 1 when a line fails.  --refetch downloads curve tables again.
 
+    python scripts/atlas_measurements.py supersede OLD NEW [--dry-run]
+        Set `superseded_by` of the measurement file OLD to NEW (a later file of the same
+        experiment on the same plot), when the later paper says it replaces the earlier one.
+
     python scripts/atlas_measurements.py table --kind hepdata|arxiv_ancillary|paper_table|collaboration_file URL
             [--x COLUMN --y COLUMN] [--out FILE]
         Download a published table; print its columns, row count and SHA-256.  With --x and
@@ -182,13 +186,54 @@ def whole_in_source(source: str, placed: list, as_written: str, unit: str | None
     for part, at in placed:
         k = part.find(number)
         while k >= 0:
-            if plots.quoted_whole(part, number, None):
-                start = at + k
-                window = source[max(0, start - 20):start + len(number) + 40]
-                if plots.quoted_whole(window, number, unit):
-                    return True
+            # This very occurrence, not another of the same digits close by.
+            start = at + k
+            if plots.quoted_whole(part, number, None, at=k) and plots.quoted_whole(source, number, unit, at=start) \
+                    and not other_power(source[start + len(number):start + len(number) + 40], unit):
+                return True
             k = part.find(number, k + 1)
     return False
+
+
+def other_power(after: str, unit: str | None) -> bool:
+    """Whether the number is followed by a power of ten that is not the one the unit holds:
+    0.75 x 10^-4 copied as 0.75 onto a panel in 10^-5 eV^2 is ten times too small."""
+    held = re.match(r"10\^([+-]?\d+)", unit or "")
+    found = held and plots._POWER_FOLLOWS.match(after)
+    power = found and re.match(r"[\s^{]*([+-]?\d+)", after[found.end():])
+    return bool(power) and int(power.group(1)) != int(held.group(1))
+
+
+# A minus sign: a dash glued to the number after a space or a sign of relation, or a spaced
+# one after a sign of relation.  "1.2-1.5" and "1.2 - 1.5" are ranges.
+_MINUS = re.compile(r"(?:(?:^|[\s=<>({\[$~,:])-|[=<>({\[$~]\s*-\s*)$")
+
+
+def minus_dropped(text: str, quote: str, number: str) -> bool:
+    """Whether every place `text` prints the quoted passage has a minus sign before the
+    number that `number` leaves out."""
+    if number.startswith(("-", "+", "^", "_")):
+        return False
+
+    def spaced(value):
+        return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", value).translate(qc._MAP)).strip()
+
+    text, number = spaced(text), spaced(number)
+    signs = []
+    for part in SEGMENT_SPLIT.split(quote):
+        part = flat(part)
+        if flat(number) not in part:
+            continue
+        pattern = r"\s*-\s*".join(map(re.escape, part.split("-")))
+        for match in re.finditer(pattern, text):
+            start = max(0, match.start() - 3)           # the sign may stand just before the quote
+            around = text[start:match.end()]
+            k = around.find(number)
+            while k >= 0:
+                if plots.quoted_whole(around, number, None, at=k):
+                    signs.append(bool(_MINUS.search(around[:k])))
+                k = around.find(number, k + 1)
+    return bool(signs) and all(signs)
 
 
 def source_texts(source: dict) -> dict[str, str]:
@@ -248,10 +293,15 @@ def check_quote(texts: dict[str, str], point: dict, panel: dict, what: str) -> s
                 continue
             for number, axis in printed_numbers(point):
                 unit = None if axis_conversion(point, axis) else (panel.get(axis) or {}).get("unit", "")
+                sized = number in {r.get("as_written") for r in point.get("uncertainties") or []
+                                   if isinstance(r, dict)}
+                if not sized and minus_dropped(text, quote, number):
+                    cut = f"{what}: {url} prints {number!r} with a minus sign; copy the sign into as_written"
+                    break
                 if not plots.quoted_whole(flat(quote), flat(number), None) or not \
                         whole_in_source(source, placed, number, unit):
                     cut = (f"{what}: {number!r} is not a whole number of the quote as {url} prints it "
-                           "(part of a longer number, or its power of ten is left out)")
+                           "(part of a longer number, or its power of ten is left out or is not the unit's)")
                     break
             else:
                 return url
@@ -821,6 +871,27 @@ def cmd_import(args) -> int:
     return 0
 
 
+def cmd_supersede(args) -> int:
+    """Say that a later file replaces an earlier one, without the earlier file's spec."""
+    data = Path(args.data)
+    records = load_stores(data)["measurements"]
+    missing = [s for s in (args.old, args.new) if s not in records]
+    if missing:
+        raise Rejected(f"no measurement file {', '.join(missing)}")
+    name = f"measurements/{args.old}.json"
+    text = dump_json({**records[args.old], "superseded_by": args.new})
+    errors = validate_staged(data, {name: text}, args.build_date)
+    for error in errors:
+        print(f"REJECTED by the validator: {error}")
+    if errors:
+        print("Nothing was written.")
+        return 1
+    if not args.dry_run:
+        (data / name).write_text(text, encoding="utf-8")
+    print(f"{'would write' if args.dry_run else 'wrote'} {data / name}")
+    return 0
+
+
 # ------------------------------------------------------------------- the checker's sheet
 
 def _cell(value) -> str:
@@ -911,6 +982,41 @@ def verify_point(point: dict, sources: list, stores: dict, panels: dict, refetch
     return problems
 
 
+def rule_findings(data: Path, day: str) -> list:
+    """The plot rules on the files as they are now: stored numbers against `as_written`,
+    conversions, levels, references.  A file edited by hand is caught here."""
+    context = validate._Context(atlas=load.load_atlas(data), build_date=schema.as_date(day),
+                                raw=validate._RawIndex(), selection=day[:7])
+    return [f for f in plots.check(context) if f.level == validate.ERROR]
+
+
+def verify_date(record: dict, stores: dict) -> tuple[list[str], list[str]]:
+    """(failures, things to look at) for a file's date and its wording."""
+    paper, quote = record.get("paper") or {}, str(record.get("date_quote") or "")
+    try:
+        if record.get("date_kind") == "preprint" and paper.get("arxiv"):
+            found = ai.arxiv_meta(paper["arxiv"])
+            if found["date"] != record.get("date"):
+                return [f"the listing's first version is {found['date']}, not {record.get('date')}"], []
+            if quote == found["date_quote"]:
+                return [], []
+        elif record.get("date_kind") == "publication" and paper.get("doi"):
+            found = ai.crossref_meta(paper["doi"])
+            text = ai.raw(f"https://api.crossref.org/works/{urllib.parse.quote(paper['doi'], safe='/')}")
+            if quote and quote in text and found["date"] == record.get("date"):
+                return [], []
+    except (Rejected, KeyError, ValueError) as error:
+        return [], [f"date not re-checked: {error}"]
+    for source_id in record.get("sources") or []:
+        try:
+            texts = source_texts(stores["sources"][source_id])
+        except (Rejected, KeyError):
+            continue
+        if quote and any(locate(source, quote) for text in texts.values() for source in forms(text)):
+            return [], ["the date wording is in the source; check that it dates this result"]
+    return [], ["the date wording was not found by the machine: open its locator and read it"]
+
+
 def cmd_sheet(args) -> int:
     stores = load_stores(Path(args.data))
     plot = stores["plots"].get(args.plot)
@@ -929,27 +1035,40 @@ def cmd_sheet(args) -> int:
     scratch = tempfile.TemporaryDirectory() if args.refetch and not args.offline else None
     refetch = ai.SharedFetcher(Path(scratch.name), retry_429=True) if scratch else None
 
+    findings = rule_findings(Path(args.data), ai.TODAY)
+
     lines = [f"# Checker's sheet: {plot['title']} ({args.plot}), {ai.TODAY}", "",
              "For each line, open the source and tick the box only if all of these hold: the quote is at the "
              "stated place and is about this quantity; every digit, power of ten and unit; statistical and "
              "systematic not swapped, signs the right way round; the kind (value, limit side, range) and the "
              "confidence level; the definition; the date is the first public one; supersession is what the later "
              "paper says; a conversion redone by hand; a curve compared by eye with the paper's figure.",
-             "`machine` says only that the quote and numbers are in the fetched source. It does not replace you.",
+             "`machine: ok` says only that the quote and the printed numbers are in the fetched source and that "
+             "the stored numbers follow from them. It does not replace you.",
              "Then: name any result that is missing, and look at the whole plot for a point that stands out.", ""]
     failures = total = 0
     for slug, record in records.items():
         paper = record.get("paper") or {}
         who = record.get("experiment_id") or record.get("experiment_name")
+        own = [f for f in findings if f.path == f"measurements/{slug}.json"]
+        source_paths = {f"sources/{s.split(':', 1)[-1]}.json" for s in record.get("sources") or []}
+        date_problems, date_looks = verify_date(record, stores)
+        whole = [f"{f.rule}: {f.message}" for f in findings if f.path in source_paths]
+        whole += [f"{f.rule}: {f.message}" for f in own if not f.pointer.startswith("/points/")]
+        whole += date_problems
+        failures += bool(whole)
         lines += ["", f"## {slug}: {record.get('label')}",
                   f"{who}; role {record.get('role')}; arXiv {paper.get('arxiv')}; doi {paper.get('doi')}; "
                   f"{paper.get('title')}",
                   f"[ ] date {record.get('date')} ({record.get('date_kind')}): \"{record.get('date_quote')}\", "
                   f"{record.get('date_locator')}; [ ] superseded_by {record.get('superseded_by')}; "
-                  f"result {record.get('result_id')}", ""]
-        for point in record.get("points") or []:
+                  f"result {record.get('result_id')} | machine: "
+                  f"{'FAIL ' + _cell('; '.join(whole)) if whole else 'ok'}"
+                  + "".join(f" | look: {_cell(w)}" for w in date_looks), ""]
+        for index, point in enumerate(record.get("points") or []):
             total += 1
             problems = verify_point(point, record.get("sources") or [], stores, panels, refetch)
+            problems += [f"{f.rule}: {f.message}" for f in own if f"{f.pointer}/".startswith(f"/points/{index}/")]
             failures += bool(problems)
             urls = [str((stores["sources"].get(s) or {}).get("url")) for s in point.get("sources", record.get("sources"))]
             tail = [f"machine: {'FAIL ' + _cell('; '.join(problems)) if problems else 'ok'}"]
@@ -960,13 +1079,14 @@ def cmd_sheet(args) -> int:
                 f"[ ] {slug}#{point.get('key')}", f"{point.get('panel')}/{point.get('series')} {point.get('kind')}",
                 _cell(as_printed(point)), f"\"{_cell(point.get('quote'))}\"", _cell(point.get("locator")),
                 " ".join(urls), *tail]))
-    lines += ["", f"{total} point(s), {failures} failing the machine check."]
+    summary = f"{total} point(s), {failures} line(s) failing the machine check."
+    lines += ["", summary]
     if scratch:
         scratch.cleanup()
     text = "\n".join(lines) + "\n"
     if args.out:
         Path(args.out).write_text(text, encoding="utf-8")
-        print(f"{total} point(s), {failures} failing the machine check; sheet written to {args.out}")
+        print(f"{summary[:-1]}; sheet written to {args.out}")
     else:
         print(text, end="")
     return 1 if failures else 0
@@ -1016,6 +1136,12 @@ def main(argv=None) -> int:
     sheet.add_argument("--refetch", action="store_true", help="download curve tables again")
     sheet.add_argument("--out")
     sheet.set_defaults(run=cmd_sheet)
+    old = commands.add_parser("supersede", parents=[common])
+    old.add_argument("old")
+    old.add_argument("new")
+    old.add_argument("--dry-run", action="store_true")
+    old.add_argument("--build-date", default=ai.TODAY)
+    old.set_defaults(run=cmd_supersede)
     table = commands.add_parser("table", parents=[common])
     table.add_argument("url")
     table.add_argument("--kind", required=True, choices=schema.PLOT_TABLE_KINDS)

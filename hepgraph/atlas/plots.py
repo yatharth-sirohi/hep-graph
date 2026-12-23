@@ -89,12 +89,12 @@ _GAP = r'(?:\s|\\[,;:! ]|[{}$~)\]])*'
 _POWER_FOLLOWS = re.compile(f'{_GAP}{_TIMES}{_GAP}10')
 
 
-def quoted_whole(quote: str, as_written: str, unit: str | None = None) -> bool:
+def quoted_whole(quote: str, as_written: str, unit: str | None = None, at: int | None = None) -> bool:
     """Whether the quote prints `as_written` as a whole number and not as a piece of a
     longer one: `3.8` is not in `13.8`, nor `0.084` in `0.0841`.  With `unit` given (a
     number stored without conversion), a power of ten beside it may be left out only when
-    the unit holds one, as `10^-11` does."""
-    start = quote.find(as_written)
+    the unit holds one, as `10^-11` does.  With `at`, only the occurrence there counts."""
+    start = quote.find(as_written) if at is None else at
     while start >= 0:
         before, after = quote[:start], quote[start + len(as_written):]
         cut = (as_written[0] in '.0123456789' and re.search(r'\d\.?$', before)) \
@@ -105,7 +105,7 @@ def quoted_whole(quote: str, as_written: str, unit: str | None = None) -> bool:
                 or (as_written.startswith('10') and re.search(f'{_TIMES}{_GAP}$', before))
         if not cut:
             return True
-        start = quote.find(as_written, start + 1)
+        start = quote.find(as_written, start + 1) if at is None else -1
     return False
 
 
