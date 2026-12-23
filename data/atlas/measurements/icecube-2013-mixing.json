@@ -1,0 +1,63 @@
+{
+  "date": "2013-05-16",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1305.3909, submission history",
+  "date_quote": "Submitted on 16 May 2013",
+  "experiment_id": "experiment:icecube",
+  "experiment_name": null,
+  "label": "IceCube, atmospheric oscillations (2013)",
+  "paper": {
+    "arxiv": "1305.3909",
+    "doi": "10.1103/PhysRevLett.111.081801",
+    "journal": "Phys. Rev. Lett. 111, 081801 (2013)",
+    "title": "Measurement of Atmospheric Neutrino Oscillations with IceCube"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "2.3",
+      "confidence": "verified",
+      "definition": "two-flavour Δm² (the paper writes Δm²₂₃), not Δm²₃₂ of a three-flavour fit",
+      "key": "dm2-32",
+      "kind": "value",
+      "locator": "arXiv:1305.3909, abstract",
+      "panel": "dm2-32",
+      "quote": "In a two-neutrino flavor formalism, our data are best described by the atmospheric neutrino oscillation parameters $Δm^2_{23}= (2.3^{+0.6}_{-0.5})\\cdot 10^{-3}$ eV$^2$ and $\\sin^2(2 θ_{23})>0.93$, and maximum mixing is favored.",
+      "series": "telescopes",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.6}_{-0.5}",
+          "minus": 0.5,
+          "plus": 0.6,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.3,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:1305.3909, abstract",
+      "panel": "theta23",
+      "quote": "In a two-neutrino flavor formalism, our data are best described by the atmospheric neutrino oscillation parameters $Δm^2_{23}= (2.3^{+0.6}_{-0.5})\\cdot 10^{-3}$ eV$^2$ and $\\sin^2(2 θ_{23})>0.93$, and maximum mixing is favored.",
+      "series": "telescopes",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "Only a lower bound on sin²2θ₂₃ is given, which does not fix sin²θ₂₃."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "IceCube 2013",
+  "slug": "icecube-2013-mixing",
+  "sources": [
+    "src:plots-icecube-2013"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

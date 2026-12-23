@@ -1,0 +1,50 @@
+{
+  "date": "2012-06-04",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1206.0645, submission history",
+  "date_quote": "Submitted on 4 Jun 2012 (v1)",
+  "experiment_id": "experiment:antares",
+  "experiment_name": null,
+  "label": "ANTARES, first oscillation measurement (2012)",
+  "paper": {
+    "arxiv": "1206.0645",
+    "doi": "10.1016/j.physletb.2012.07.002",
+    "journal": null,
+    "title": "Measurement of Atmospheric Neutrino Oscillations with the ANTARES Neutrino Telescope"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "3.1",
+      "confidence": "verified",
+      "definition": "two-flavour fit assuming maximal mixing",
+      "key": "dm2-32",
+      "kind": "value",
+      "locator": "arXiv:1206.0645, abstract",
+      "panel": "dm2-32",
+      "quote": "Assuming maximum mixing, a mass difference of $Δm_{32}^2=(3.1\\pm 0.9)\\cdot 10^{-3}$ eV$^2$ is obtained",
+      "series": "telescopes",
+      "uncertainties": [
+        {
+          "as_written": "0.9",
+          "minus": 0.9,
+          "plus": 0.9,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 3.1,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ANTARES 2012",
+  "slug": "antares-2012-mixing",
+  "sources": [
+    "src:plots-antares-2012"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

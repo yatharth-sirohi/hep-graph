@@ -1,0 +1,72 @@
+{
+  "date": "2014-10-27",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1410.7227, submission history",
+  "date_quote": "Submitted on 27 Oct 2014 (v1)",
+  "experiment_id": "experiment:icecube",
+  "experiment_name": null,
+  "label": "IceCube DeepCore, three years (2014)",
+  "paper": {
+    "arxiv": "1410.7227",
+    "doi": "10.1103/PhysRevD.91.072004",
+    "journal": "Phys. Rev. D 91, 072004 (2015)",
+    "title": "Determining neutrino oscillation parameters from atmospheric muon neutrino disappearance with three years of IceCube DeepCore data"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "2.72",
+      "confidence": "verified",
+      "definition": "Δm²₃₂, normal ordering",
+      "key": "dm2-32",
+      "kind": "value",
+      "locator": "arXiv:1410.7227, abstract",
+      "panel": "dm2-32",
+      "quote": "with the best fit given by $Δm^2_{32}=2.72^{+0.19}_{-0.20}\\times 10^{-3}\\,\\mathrm{eV}^2$ and $\\sin^2θ_{23} = 0.53^{+0.09}_{-0.12}$ (normal mass hierarchy assumed).",
+      "series": "telescopes",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.19}_{-0.20}",
+          "minus": 0.2,
+          "plus": 0.19,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.72,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.53",
+      "confidence": "verified",
+      "definition": "sin²θ₂₃, normal ordering",
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:1410.7227, abstract",
+      "panel": "theta23",
+      "quote": "with the best fit given by $Δm^2_{32}=2.72^{+0.19}_{-0.20}\\times 10^{-3}\\,\\mathrm{eV}^2$ and $\\sin^2θ_{23} = 0.53^{+0.09}_{-0.12}$ (normal mass hierarchy assumed).",
+      "series": "telescopes",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.09}_{-0.12}",
+          "minus": 0.12,
+          "plus": 0.09,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.53,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "IceCube 2014",
+  "slug": "icecube-2014-mixing",
+  "sources": [
+    "src:plots-icecube-2014"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
