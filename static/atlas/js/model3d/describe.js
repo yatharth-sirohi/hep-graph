@@ -86,6 +86,8 @@ export function factPhrase(fact) {
   if (!display) return '';
   const label = String(fact.label ?? '').toLowerCase();
   if (Object.hasOwn(SUFFIX, label)) return `${display} ${SUFFIX[label]}`;
+  // A count: "25,587 of them", "494 PMTs", "78 strings" (never "number 494 PMTs").
+  if (label === 'number' || label === 'strings') return /^[\d,. ]+$/.test(display) ? `${display} of them` : display;
   return label ? `${label} ${display}` : display;
 }
 
