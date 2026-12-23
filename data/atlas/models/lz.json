@@ -1,11 +1,12 @@
 {
   "configuration": {
-    "locator": "arXiv:1910.09124, section 2",
+    "locator": "arXiv:1910.09124, section 2; arXiv:1703.09144, figure 5.4.1 (label 1017 mm)",
     "quote": "The central TPC contains 7 tonnes of active LXe which constitutes the WIMP target.",
     "sources": [
-      "src:lz-detector-paper-nima"
+      "src:lz-detector-paper-nima",
+      "src:lz-tdr-arxiv"
     ],
-    "text": "LZ from its 2019 detector paper, with vessel and tank sizes from the 2017 design report. Parts are centred: their vertical offsets are not published."
+    "text": "LZ from its 2019 detector paper, with vessel and tank sizes from the 2017 design report. Parts are drawn centred on one another; the real cryostat stands on legs, its lowest point 1.017 m above their feet."
   },
   "detector_id": "detector:lz",
   "envelope": {
@@ -17,7 +18,7 @@
         "dimension": "length",
         "display": "7.62 m",
         "locator": "arXiv:1703.09144, table 1.2.1",
-        "note": "From the 2017 design report. The Atlas detector record keeps 8 m by 6 m, from the laboratory page.",
+        "note": "From the 2017 design report. The Atlas detector record keeps 8 m by 6 m, from the laboratory page. The 2019 detector paper describes the tank as 25 feet across and 20 feet tall.",
         "quote": "Diameter of water tank 7.62 m",
         "sources": [
           "src:lz-tdr-arxiv"
@@ -32,7 +33,7 @@
         "dimension": "length",
         "display": "5.92 m",
         "locator": "arXiv:1703.09144, table 1.2.1",
-        "note": "From the 2017 design report. The Atlas detector record keeps 8 m by 6 m, from the laboratory page.",
+        "note": "From the 2017 design report. The Atlas detector record keeps 8 m by 6 m, from the laboratory page. The 2019 detector paper describes the tank as 25 feet across and 20 feet tall.",
         "quote": "Height of water tank 5.92 m",
         "sources": [
           "src:lz-tdr-arxiv"
@@ -88,7 +89,7 @@
           "dimension": "length",
           "display": "15 mm",
           "locator": "arXiv:1703.09144, table of TPC parameters (transverse dimensions, cold)",
-          "note": "Design value, from the 2017 design report. Drawn over the drift region.",
+          "note": "Design value, from the 2017 design report. Drawn over the drift region only; the real cage goes on 137.5 mm below it.",
           "quote": "Field cage thickness 15 mm",
           "sources": [
             "src:lz-tdr-arxiv"
@@ -150,7 +151,7 @@
           "dimension": "length",
           "display": "1.58 to 1.66 m",
           "locator": "arXiv:1703.09144, table 1.2.1",
-          "note": "Inside diameter. The vessel is tapered from 1.58 m to 1.66 m; the smaller is drawn.",
+          "note": "Inside diameter. Narrow (1.58 m) at the top, widening over a 0.6 m cone to 1.66 m at the level of the cathode; the narrow size is drawn all the way down.",
           "quote": "Inner cryostat—inside diameter (tapered), height, wall thickness 1.58 −1.66 m, 2.59 m, 8 −11 mm",
           "sources": [
             "src:lz-tdr-arxiv"
@@ -165,7 +166,7 @@
           "dimension": "length",
           "display": "2.59 m",
           "locator": "arXiv:1703.09144, table 1.2.1",
-          "note": "Height; the table does not say whether it is inside or outside.",
+          "note": "Height; neither the table nor figure 5.4.1 says whether it is inside or outside.",
           "quote": "Inner cryostat—inside diameter (tapered), height, wall thickness 1.58 −1.66 m, 2.59 m, 8 −11 mm",
           "sources": [
             "src:lz-tdr-arxiv"
@@ -192,6 +193,7 @@
       },
       "form": "cylinder",
       "id": "inner-cryostat",
+      "length_is": "unstated",
       "material": {
         "locator": "section 1",
         "quote": "Both the ICV and OCV are fabricated from low radioactivity titanium",
@@ -203,7 +205,7 @@
       "name": "Inner cryostat vessel",
       "role": "cryostat",
       "shape": "vessel",
-      "what": "A titanium can holds the liquid xenon. The liquid between it and the target is a second, outer layer of detector."
+      "what": "A titanium can holds the liquid xenon. The liquid between it and the target is a second, outer layer of detector. Its rounded ends are drawn flat."
     },
     {
       "axis": "y",
@@ -229,7 +231,7 @@
           "dimension": "length",
           "display": "3.04 m",
           "locator": "arXiv:1703.09144, table 1.2.1",
-          "note": "Height; the table does not say whether it is inside or outside.",
+          "note": "Outside height, top port to bottom port: figure 5.4.1 prints 599 + 1142 + 1298 mm.",
           "quote": "Outer cryostat—inside diameter, height, wall thickness 1.83 m, 3.04 m, 7 −14 mm",
           "sources": [
             "src:lz-tdr-arxiv"
@@ -256,6 +258,7 @@
       },
       "form": "cylinder",
       "id": "outer-cryostat",
+      "length_is": "outside",
       "material": {
         "locator": "section 1",
         "quote": "Both the ICV and OCV are fabricated from low radioactivity titanium",
@@ -267,7 +270,7 @@
       "name": "Outer cryostat vessel",
       "role": "cryostat",
       "shape": "vessel",
-      "what": "A second titanium can. The empty space between the two insulates the cold xenon."
+      "what": "A second titanium can. The empty space between the two insulates the cold xenon. Its rounded ends are drawn flat."
     },
     {
       "axis": "y",
@@ -341,7 +344,7 @@
           "dimension": "length",
           "display": "7.62 m",
           "locator": "arXiv:1703.09144, table 1.2.1",
-          "note": "From the 2017 design report. The Atlas detector record keeps 8 m by 6 m, from the laboratory page.",
+          "note": "From the 2017 design report. The Atlas detector record keeps 8 m by 6 m, from the laboratory page. The 2019 detector paper describes the tank as 25 feet across and 20 feet tall.",
           "quote": "Diameter of water tank 7.62 m",
           "sources": [
             "src:lz-tdr-arxiv"
@@ -356,7 +359,7 @@
           "dimension": "length",
           "display": "5.92 m",
           "locator": "arXiv:1703.09144, table 1.2.1",
-          "note": "From the 2017 design report. The Atlas detector record keeps 8 m by 6 m, from the laboratory page.",
+          "note": "From the 2017 design report. The Atlas detector record keeps 8 m by 6 m, from the laboratory page. The 2019 detector paper describes the tank as 25 feet across and 20 feet tall.",
           "quote": "Height of water tank 5.92 m",
           "sources": [
             "src:lz-tdr-arxiv"
@@ -386,7 +389,7 @@
   "not_drawn": [
     {
       "name": "Xenon skin veto and its sensors (131)",
-      "reason": "The liquid between the target and the inner vessel has no single size; it shows as the gap."
+      "reason": "4 cm of liquid at the top, widening to 8 cm at the cathode; it shows as the gap between the field cage and the inner vessel."
     },
     {
       "name": "Electrode grids",
@@ -411,6 +414,22 @@
     {
       "name": "Cooling and xenon purification systems",
       "reason": "They stand outside the water tank; no positions are published."
+    },
+    {
+      "name": "Reverse-field region below the target",
+      "reason": "137.5 mm of xenon between the cathode and the grid above the lower sensors; the lower sensors are drawn at the cathode instead."
+    },
+    {
+      "name": "Cryostat legs and shelves",
+      "reason": "Three legs hold the cryostat; the drawing puts its lowest point 1.017 m above their feet, but gives no size for each leg."
+    },
+    {
+      "name": "Foam round the cryostat",
+      "reason": "Fills the gap between the outer vessel and the side tanks; no thickness is printed."
+    },
+    {
+      "name": "Tyvek curtain",
+      "reason": "A white reflecting sheet 115 cm outside the acrylic tanks."
     }
   ],
   "schema": "hep-atlas/0.2",

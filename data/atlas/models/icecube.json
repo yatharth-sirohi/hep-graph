@@ -75,6 +75,21 @@
           "value": 8,
           "verified_at": "2026-12-22"
         },
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "13 inches",
+          "locator": "section 2.2.1",
+          "note": "The sensor's glass sphere.",
+          "quote": "The glass sphere housing has an outer diameter of 13′′",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "inch",
+          "value": 13,
+          "verified_at": "2026-12-22"
+        },
         "units_per_string": {
           "approx": false,
           "confidence": "verified",
@@ -96,7 +111,7 @@
       "positions_from": [
         "geometry:icecube-deepcore-strings-79-86"
       ],
-      "role": "target_volume",
+      "role": "photodetectors",
       "shape": "string_array",
       "what": "Eight closely spaced strings in very clear ice, to see neutrinos of lower energy."
     },
@@ -106,30 +121,15 @@
           "approx": true,
           "confidence": "verified",
           "dimension": "length",
-          "display": "2,000 m",
-          "locator": "arXiv:1612.05093, section 1.1.2 (PDF page 10)",
-          "note": "The paper says \"shallower than 2000 m\".",
-          "quote": "depths shallower than 2000 m with a spacing of 10 m to form a veto cap",
+          "display": "about 2000 m",
+          "locator": "section 2",
+          "note": "The lowest sensor of the cap, taken as 2000 m: the paper says the cap is directly above the uninstrumented layer that starts there.",
+          "quote": "The region between 2000 and 2100 m depths is not instrumented … the remaining 10 DOMs of each of the eight high-density DeepCore strings are placed directly above this region",
           "sources": [
-            "src:icecube-detector-paper-jinst-2017"
+            "src:icecube-deepcore-design-2012"
           ],
           "unit": "m",
           "value": 2000,
-          "verified_at": "2026-12-22"
-        },
-        "depth_top": {
-          "approx": true,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "1,750 m",
-          "locator": "arXiv:1612.05093, section 1.1.2 (PDF page 9)",
-          "note": "The paper says the denser sensors lie deeper than 1750 m; that bound is used as the top of the cap.",
-          "quote": "A subset of in-ice DOMs is deployed deeper than 1750 m with a denser instrumented volume",
-          "sources": [
-            "src:icecube-detector-paper-jinst-2017"
-          ],
-          "unit": "m",
-          "value": 1750,
           "verified_at": "2026-12-22"
         },
         "spacing": {
@@ -161,6 +161,51 @@
           "unit": "",
           "value": 8,
           "verified_at": "2026-12-22"
+        },
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "13 inches",
+          "locator": "section 2.2.1",
+          "note": "The sensor's glass sphere.",
+          "quote": "The glass sphere housing has an outer diameter of 13′′",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "inch",
+          "value": 13,
+          "verified_at": "2026-12-22"
+        },
+        "unit_spacing": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "10 m",
+          "locator": "section 1.1.2",
+          "note": "",
+          "quote": "The remaining 10 DOMs are deployed at … depths shallower than 2000 m with a spacing of 10 m to form a veto cap",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "m",
+          "value": 10,
+          "verified_at": "2026-12-22"
+        },
+        "units_per_string": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "10",
+          "locator": "section 1.1.2",
+          "note": "",
+          "quote": "The remaining 10 DOMs are deployed at … depths shallower than 2000 m with a spacing of 10 m to form a veto cap",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "",
+          "value": 10,
+          "verified_at": "2026-12-22"
         }
       },
       "id": "deepcore-veto-cap",
@@ -170,7 +215,7 @@
       ],
       "role": "veto",
       "shape": "string_array",
-      "what": "The upper ten sensors of each DeepCore string, 10 m apart, which help reject muons from above. The band shows the depth limits the paper states, not sensor positions."
+      "what": "Ten more sensors on each DeepCore string, 10 m apart, just above a layer of dusty ice. They help reject muons from above."
     },
     {
       "dims": {
@@ -196,6 +241,21 @@
           ],
           "unit": "",
           "value": 78,
+          "verified_at": "2026-12-22"
+        },
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "13 inches",
+          "locator": "section 2.2.1",
+          "note": "The sensor's glass sphere.",
+          "quote": "The glass sphere housing has an outer diameter of 13′′",
+          "sources": [
+            "src:icecube-detector-paper-jinst-2017"
+          ],
+          "unit": "inch",
+          "value": 13,
           "verified_at": "2026-12-22"
         },
         "units_per_string": {
@@ -327,6 +387,10 @@
     {
       "name": "IceCube Upgrade strings",
       "reason": "Added after the paper this model follows; not part of this configuration."
+    },
+    {
+      "name": "The ice and the bedrock",
+      "reason": "Clear ice fills all the space between the strings and up to the surface; the rock begins at 2820 m (label on figure 1)."
     }
   ],
   "schema": "hep-atlas/0.2",

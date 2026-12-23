@@ -15,6 +15,7 @@ export const WORDS = Object.freeze({
   showBuilding: 'Show bus and building',
   hideBuilding: 'Hide bus and building',
   reset: 'Reset view',
+  goTo: 'Go to this part',
   previous: 'Previous part',
   next: 'Next part',
   notDrawn: 'Not drawn',

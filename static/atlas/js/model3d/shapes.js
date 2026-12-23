@@ -468,6 +468,16 @@ function surfacePoints(geom, host, d) {
     return { points: spiralOnSphere(geom.count, r).map((p) => add(p, at)), axis: 'y', centre: at };
   }
   const half = [Math.ceil(geom.count / 2), Math.floor(geom.count / 2)];
+  if (face === 'top') {
+    // A ring just under the upper end of an upright tube. The first unit stands at 100
+    // degrees from +z, so that of three none is in the quarter the cutaway removes.
+    const y = host.z1 - (host.closed ? host.r1 - (host.r0 || host.r1) : 0) - d / 2;
+    const points = Array.from({ length: geom.count }, (_, k) => {
+      const a = ((100 + (360 * k) / geom.count) * Math.PI) / 180;
+      return add([geom.ring_radius * Math.sin(a), y, geom.ring_radius * Math.cos(a)], at);
+    });
+    return { points, axis: 'y', centre: add([0, (host.z0 + host.z1) / 2, 0], at) };
+  }
   if (host.kind === 'tube') {
     const axis = host.axis ?? 'z';
     const to = AXIS[axis];

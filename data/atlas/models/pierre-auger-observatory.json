@@ -10,7 +10,7 @@
   "detector_id": "detector:pierre-auger-observatory",
   "field": [],
   "frame": {
-    "origin": "The ground under one station at the middle of the array"
+    "origin": "The ground at the middle of the array, where one station is drawn in detail"
   },
   "layers": [
     {
@@ -47,12 +47,11 @@
           "verified_at": "2026-12-22"
         }
       },
-      "form": "cylinder",
       "id": "tank-water",
       "name": "Water in one station",
       "rests_on": "floor",
       "role": "target_volume",
-      "shape": "vessel",
+      "shape": "tube",
       "what": "Ultrapure water in a lined bag. Fast particles from an air shower give off light as they cross it."
     },
     {
@@ -73,6 +72,21 @@
           "verified_at": "2026-12-22"
         },
         "on": "tank-water",
+        "ring_radius": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.20 m",
+          "locator": "section 3.1",
+          "note": "",
+          "quote": "are symmetrically distributed on the surface of the liner at a distance of 1.20 m from the tank center axis and look downward",
+          "sources": [
+            "src:geo-arrays-auger-nim-2015"
+          ],
+          "unit": "m",
+          "value": 1.2,
+          "verified_at": "2026-12-22"
+        },
         "unit_d": {
           "approx": false,
           "confidence": "verified",
@@ -89,11 +103,12 @@
           "verified_at": "2026-12-22"
         }
       },
+      "face": "top",
       "id": "tank-photomultipliers",
       "name": "Photomultipliers in one station",
       "role": "photodetectors",
       "shape": "surface_units",
-      "what": "Three light sensors look down into the water and record the flashes."
+      "what": "Three light sensors on top of the water look down into it and record the flashes."
     },
     {
       "axis": "y",
@@ -114,12 +129,12 @@
           "verified_at": "2026-12-22"
         },
         "length": {
-          "approx": true,
+          "approx": false,
           "confidence": "verified",
           "dimension": "length",
           "display": "at most 1.6 m",
           "locator": "arXiv:1502.01323, section 3.2 (PDF page 16)",
-          "note": "The paper gives only a maximum, so that tanks can travel by road: an outside height. The 1.2 m elsewhere in the paper is the water. Here the 1.3 cm wall is added outside it, so the tank is drawn about 3 cm taller than that maximum.",
+          "note": "The paper gives only a maximum, so that tanks can travel by road: an outside height. The 1.2 m elsewhere in the paper is the water.",
           "quote": "The tanks do not exceed 1.6 m in height so that they can be shipped over the roads",
           "sources": [
             "src:geo-arrays-auger-nim-2015"
@@ -146,11 +161,12 @@
       },
       "form": "cylinder",
       "id": "station-tank",
+      "length_is": "outside",
       "name": "Tank of one station",
       "rests_on": "floor",
       "role": "cryostat",
       "shape": "vessel",
-      "what": "A light-tight plastic tank that holds the water and carries the solar power, radio and GPS."
+      "what": "A light-tight plastic tank that holds the water and carries the solar power, radio and GPS. One of the 1,660 stations, drawn at the centre."
     },
     {
       "dims": {
@@ -188,15 +204,15 @@
           "approx": false,
           "confidence": "verified",
           "dimension": "length",
-          "display": "1.2 m",
-          "locator": "arXiv:1502.01323, section 3.1 (PDF page 15)",
-          "note": "The paper calls this the tank height; the liner holds water up to 1.2 m.",
-          "quote": "The tank height of 1.2 m makes it also sensitive to high energy photons",
+          "display": "at most 1.6 m",
+          "locator": "arXiv:1502.01323, section 3.2 (PDF page 16)",
+          "note": "The paper gives only a maximum, so that tanks can travel by road: an outside height. The 1.2 m elsewhere in the paper is the water.",
+          "quote": "The tanks do not exceed 1.6 m in height so that they can be shipped over the roads",
           "sources": [
             "src:geo-arrays-auger-nim-2015"
           ],
           "unit": "m",
-          "value": 1.2,
+          "value": 1.6,
           "verified_at": "2026-12-22"
         },
         "units": {
@@ -217,9 +233,13 @@
       },
       "id": "infill-array",
       "name": "Infill array, 750 m spacing",
-      "role": "photodetectors",
+      "positions_from": [
+        "geometry:auger-sd750-infill-stations"
+      ],
+      "positions_partial": "22 more of its stations also belong to the main array and are drawn there; the 2024 open data list 71 for it, the 2015 paper 61.",
+      "role": "detector_units",
       "shape": "surface_array",
-      "what": "Water tanks set closer together over a smaller area, to catch the smaller showers of lower-energy cosmic rays."
+      "what": "Tanks set closer together near the western edge of the main array, to catch the smaller showers of lower-energy cosmic rays."
     },
     {
       "dims": {
@@ -248,15 +268,15 @@
           "approx": false,
           "confidence": "verified",
           "dimension": "length",
-          "display": "1.2 m",
-          "locator": "arXiv:1502.01323, section 3.1 (PDF page 15)",
-          "note": "The paper calls this the tank height; the liner holds water up to 1.2 m.",
-          "quote": "The tank height of 1.2 m makes it also sensitive to high energy photons",
+          "display": "at most 1.6 m",
+          "locator": "arXiv:1502.01323, section 3.2 (PDF page 16)",
+          "note": "The paper gives only a maximum, so that tanks can travel by road: an outside height. The 1.2 m elsewhere in the paper is the water.",
+          "quote": "The tanks do not exceed 1.6 m in height so that they can be shipped over the roads",
           "sources": [
             "src:geo-arrays-auger-nim-2015"
           ],
           "unit": "m",
-          "value": 1.2,
+          "value": 1.6,
           "verified_at": "2026-12-22"
         },
         "units": {
@@ -265,9 +285,32 @@
       },
       "id": "main-array",
       "name": "Main surface array, 1500 m spacing",
-      "role": "photodetectors",
+      "positions_from": [
+        "geometry:auger-sd1500-stations-band-01",
+        "geometry:auger-sd1500-stations-band-02",
+        "geometry:auger-sd1500-stations-band-03",
+        "geometry:auger-sd1500-stations-band-04",
+        "geometry:auger-sd1500-stations-band-05",
+        "geometry:auger-sd1500-stations-band-06",
+        "geometry:auger-sd1500-stations-band-07",
+        "geometry:auger-sd1500-stations-band-08",
+        "geometry:auger-sd1500-stations-band-09",
+        "geometry:auger-sd1500-stations-band-10",
+        "geometry:auger-sd1500-stations-band-11",
+        "geometry:auger-sd1500-stations-band-12",
+        "geometry:auger-sd1500-stations-band-13",
+        "geometry:auger-sd1500-stations-band-14",
+        "geometry:auger-sd1500-stations-band-15",
+        "geometry:auger-sd1500-stations-band-16",
+        "geometry:auger-sd1500-stations-band-17",
+        "geometry:auger-sd1500-stations-band-18",
+        "geometry:auger-sd1500-stations-band-19",
+        "geometry:auger-sd1500-stations-band-20"
+      ],
+      "positions_partial": "They are the stations still working in the Collaboration's 2024 open data.",
+      "role": "detector_units",
       "shape": "surface_array",
-      "what": "Water tanks spread over the plain sample the shower of particles that reaches the ground."
+      "what": "Water tanks on a triangular grid across the plain sample the shower of particles that reaches the ground."
     }
   ],
   "level": "layered",
@@ -282,11 +325,11 @@
     },
     {
       "name": "Buried muon detectors (AMIGA)",
-      "reason": "Module lengths are given, but not widths or positions."
+      "reason": "In 2015 seven infill stations had 30 square metres of scintillator buried 2.3 m deep beside the tank, as a prototype; how the modules lie beside each tank is shown only in a drawing."
     },
     {
       "name": "Radio antennas (AERA)",
-      "reason": "Their spacing varies and no positions are given."
+      "reason": "153 stations over 17 square kilometres, 150 m to 750 m apart; the paper prints no position for each."
     },
     {
       "name": "AugerPrime scintillators and antennas",

@@ -244,7 +244,10 @@ const noWebGL = () => {
           }
         } else if (row.shape === 'string_array') {
           assert.ok(Math.abs(-drawn.box.min[1] - metres('depth_bottom')) <= 20, `${slug}/${row.id} depth`);
-          assert.ok(Math.abs(-drawn.box.max[1] - metres('depth_top')) <= 20, `${slug}/${row.id} top`);
+          // or so many steps of the sourced sensor spacing above the lowest sensor
+          const top = metres('depth_top')
+            ?? metres('depth_bottom') - (dims.units_per_string.value - 1) * metres('unit_spacing');
+          assert.ok(Math.abs(-drawn.box.max[1] - top) <= 20, `${slug}/${row.id} top`);
           checked += 2;
         }
       }
@@ -316,6 +319,28 @@ const noWebGL = () => {
     blocked = false;
     await page.locator('.m3-evidence').getByRole('button', { name: 'Try again' }).click();
     await page.locator('.m3-evidence .claim-group').first().waitFor();
+  });
+
+  await record('an array starts closed, and a part too small to see can be gone to', async (open) => {
+    const page = await open('/atlas/view/model/pierre-auger-observatory');
+    assert.equal((await state(page)).cut, false);
+    assert.equal(await page.locator('#m3-go').isVisible(), false);
+    await page.locator('.m3-pick[data-layer="station-tank"]').click();
+    await page.locator('#m3-go').click();
+    await until(page, () => {
+      const s = window.__hepAtlasModel.state;
+      return Math.hypot(...s.camera.position.map((v, i) => v - s.camera.target[i])) < 50;
+    });
+    // and from beside the tank, the way back to a part kilometres across
+    await page.locator('.m3-pick[data-layer="infill-array"]').click();
+    await page.locator('#m3-go').click();
+    await until(page, () => {
+      const s = window.__hepAtlasModel.state;
+      return Math.hypot(...s.camera.position.map((v, i) => v - s.camera.target[i])) > 3000;
+    });
+    await page.locator('#m3-cut').click();
+    await until(page, () => window.__hepAtlasModel.state.cut);
+    assert.equal((await query(page)).mc, '1');
   });
 
   // 5

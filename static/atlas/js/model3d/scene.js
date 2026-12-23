@@ -18,6 +18,22 @@ import { geomBounds, layerAt, outlineOnlyIds, solidsOf } from './shapes.js';
 /** models.md item 23 / DECISIONS 23: the words for a container drawn see-through. */
 export const SEE_THROUGH_NOTE = 'Drawn see-through so the parts inside can be seen. Its wall thickness is not sourced here.';
 
+/** The words for a see-through part: a liquid has no wall to speak of. */
+export const seeThroughNote = (layer) => (layer.role === 'target_volume'
+  ? 'Drawn see-through so the parts inside can be seen.' : SEE_THROUGH_NOTE);
+
+/** An array is open already: a cut would only take strings or stations away, so it starts closed. */
+export const cutByDefault = (template) => !ARRAYS.has(template);
+
+/**
+ * Where the eye is on a walk that leaves an upright or ground model: away from the quarter
+ * the cutaway removes (x, z > 0), so that the walls stand on both sides of the view.
+ */
+export function walkAway(distance, y) {
+  const d = distance * Math.SQRT1_2;
+  return { eye: [-d, y, -d], at: [-d, -d], yaw: Math.PI / 4 };
+}
+
 const DIRECTION = new Vector3(0.9, 0.55, 0.9).normalize();
 // A spectrometer is a row along the beam: seen from further to the side, its parts do not
 // stand behind one another.
@@ -25,12 +41,14 @@ const SIDE_ON = new Vector3(0.95, 0.45, 0.35).normalize();
 const FOV = 45;
 const MOVE_MS = 400;
 const MARK_PX = 3; // a station smaller than this on screen is marked with a dot
+const SMALL_PX = 12; // a chosen part smaller than this is offered "Go to this part"
+const LOST_SPANS = 20; // and so is one this many times larger than the view is deep
+const ARRAYS = new Set(['string-array', 'surface-array']);
 const LIGHT_UNITS = 10000; // above this many units a model draws 8-triangle units, not 20
 const MESH_PLANES = 16; // a stack of this few planes is drawn as solids with outlines
 const WALK_TURNS = 0.75; // of the way to the last inner part's edge, the walker starts to turn
 const WALK_TURNED = 1.1; // half-widths out, the walker looks straight back
 const OVERHANG = 0.01; // of a container's size on each axis: see seeThroughIds
-const ARRAYS = new Set(['string-array', 'surface-array']);
 const UPRIGHT = new Set(['water-tank', 'scintillator-sphere', 'xenon-cylinder']);
 
 let disposedStages = 0;
@@ -296,7 +314,8 @@ export function createStage(container, {
   // ---------------------------------------------------------------- state
   let themeName = theme;
   let colours = stageColours(themeName);
-  let cut = true;
+  const closedAtStart = models.every(({ bundle }) => !cutByDefault(bundle.template));
+  let cut = !closedAtStart;
   let selected = null;
   let walk = null; // {fraction, yaw, pitch, saved}
   let renders = 0;
@@ -728,8 +747,11 @@ export function createStage(container, {
     }
     // A ground array is kilometres across: the path is fine near the centre and coarse far out.
     const distance = (pathKind === 'ground' ? fraction ** 3 : fraction) * 1.6 * halfWidth;
-    if (pathKind === 'ground') return { eye: [ox + distance, 1.6, oz], at: [distance, 0.5, 0], distance };
-    if (pathKind === 'upright' || pathKind === 'tank') return { eye: [ox + distance, oy, oz + h], at: [distance, 0, 0], distance };
+    if (pathKind === 'ground' || pathKind === 'upright') {
+      const { eye: [ex, ey, ez], at: [ax, az] } = walkAway(distance, pathKind === 'ground' ? 1.6 : 0);
+      return { eye: [ox + ex, (pathKind === 'ground' ? 0 : oy) + ey, oz + ez], at: [ax, pathKind === 'ground' ? 0.5 : 0, az], distance };
+    }
+    if (pathKind === 'tank') return { eye: [ox + distance, oy, oz + h], at: [distance, 0, 0], distance };
     return { eye: [ox + distance, oy + h, oz], at: [distance, 0, 0], distance };
   }
 
@@ -774,13 +796,17 @@ export function createStage(container, {
     if (!walk) {
       move = null;
       walk = {
-        fraction, yaw: pathKind === 'forward' ? Math.PI - 0.25 : -Math.PI / 2, pitch: -0.18,
+        fraction,
+        yaw: pathKind === 'ground' || pathKind === 'upright' ? walkAway(1, 0).yaw
+          : pathKind === 'forward' ? Math.PI - 0.25 : -Math.PI / 2,
+        // inside an upright cylinder of sensors they are below: start looking down at them
+        pitch: pathKind === 'upright' ? -0.5 : -0.18,
         saved: { cut, position: camera.position.clone(), target: controls.target.clone() },
       };
       controls.enabled = false;
       camera.fov = 70;
       showFigures();
-      if (!cut) { cut = true; rebuild(); }
+      if (!cut && !closedAtStart) { cut = true; rebuild(); }
     }
     return walkTo(fraction);
   }
@@ -976,9 +1002,22 @@ export function createStage(container, {
       userMoved = false;
       selected = null;
       for (const entry of layers) entry.visible = true;
-      cut = true;
+      cut = !closedAtStart;
       rebuild();
       goTo(homePose());
+    },
+    /**
+     * Can this part not be made out from here: too small, or (a kilometres-wide array, from
+     * beside one of its tanks) far larger than the piece of the model in view?
+     */
+    isOutOfScale(id) {
+      const entry = layers.find((e) => e.id === id);
+      if (!entry?.drawn || walk) return false;
+      camera.updateMatrixWorld();
+      const middle = new Vector3(...entry.drawn.min).add(new Vector3(...entry.drawn.max)).multiplyScalar(0.5);
+      const span = Math.max(...extents(entry.drawn));
+      return span * pixelsPerMetre(middle) < SMALL_PX
+        || span > LOST_SPANS * camera.position.distanceTo(controls.target);
     },
     /** Move close to one part, keeping the direction of view. */
     frame(id) {

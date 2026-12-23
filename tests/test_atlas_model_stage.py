@@ -175,3 +175,17 @@ def test_walking_looks_at_the_cut_faces_and_turns_back_near_the_last_inner_part(
     assert start == inner == pytest.approx(0.698, abs=0.001), "40 degrees towards the uncut side"
     assert 1.57 < outer < 2.8, "in the outer water, already looking back across the cut face"
     assert turned == far == pytest.approx(3.14159, abs=0.001), "looking back"
+
+
+def test_arrays_start_closed_and_the_walk_leaves_away_from_the_cut():
+    got = _node("console.log(JSON.stringify({"
+                " cut: ['string-array', 'surface-array', 'xenon-cylinder'].map(S.cutByDefault),"
+                " walk: S.walkAway(10, 1.6),"
+                " notes: ['target_volume', 'cryostat'].map((role) => S.seeThroughNote({ role })) }));")
+    assert got["cut"] == [False, False, True]
+    x, y, z = got["walk"]["eye"]
+    assert x < 0 and z < 0 and y == 1.6 and (x * x + z * z) ** 0.5 == pytest.approx(10)
+    # a yaw of 0 looks along -z, and turns towards -x
+    forward = (-math.sin(got["walk"]["yaw"]), -math.cos(got["walk"]["yaw"]))
+    assert forward == pytest.approx((x / 10, z / 10))
+    assert "wall" not in got["notes"][0] and "wall thickness is not sourced" in got["notes"][1]
