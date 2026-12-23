@@ -1,0 +1,41 @@
+{
+  "configuration": {
+    "sources": [
+      "src:c2-cr-hires-gzk"
+    ],
+    "text": "The two stations of HiRes as used from 1997 to 2006. The direction from one to the other in this drawing is not sourced."
+  },
+  "detector_id": "detector:hires",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the two stations, on the ground"
+  },
+  "layers": [
+    {
+      "dims": {
+        "spacing": {
+          "from_spec": "station_spacing"
+        },
+        "units": {
+          "from_spec": "station_count"
+        }
+      },
+      "id": "stations",
+      "name": "Fluorescence stations",
+      "role": "photodetectors",
+      "shape": "surface_array",
+      "what": "Mirrors and cameras at two sites watch the night sky for the faint glow that cosmic-ray showers leave in the air."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Telescope mirrors and buildings",
+      "reason": "The paper gives the mirror area, not the size of a mirror or a station building."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "hires",
+  "template": "surface-array",
+  "type": "detector_model"
+}

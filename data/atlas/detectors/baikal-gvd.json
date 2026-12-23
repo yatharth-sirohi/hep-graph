@@ -60,15 +60,17 @@
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
-    "src:astro-neutrino-baikal-gvd-status-2023-paper"
+    "src:astro-neutrino-baikal-gvd-status-2023-paper",
+    "src:geo-arrays-baikal-positioning-2021",
+    "src:baikal-gvd-present-nearest-future-2021"
   ],
   "specs": {
     "depth_max": {
       "approx": false,
       "confidence": "verified",
       "dimension": "length",
-      "display": "~1366 m",
-      "note": "",
+      "display": "~1366 m (lake bed)",
+      "note": "This is the depth of the lake bed, not of the lowest sensor: the sensors reach 1,275 m (arXiv:2108.00212, introduction).",
       "quote": "The lakebed reaches its plateu at a nearly constant depth of 1 366 m.",
       "sources": [
         "src:astro-neutrino-baikal-gvd-status-2023-paper"
@@ -76,6 +78,21 @@
       "unit": "m",
       "value": 1366,
       "verified_at": "2026-09-17"
+    },
+    "depth_min": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "750 m",
+      "locator": "arXiv:2108.00212, section 1 (Introduction)",
+      "note": "Depth of the highest sensors below the lake surface.",
+      "quote": "installed on flexible cables at the depths between 750 and 1275 meters.",
+      "sources": [
+        "src:geo-arrays-baikal-positioning-2021"
+      ],
+      "unit": "m",
+      "value": 750,
+      "verified_at": "2026-12-22"
     },
     "sensor_count": {
       "approx": false,
@@ -104,6 +121,21 @@
       "unit": "",
       "value": 96,
       "verified_at": "2026-09-17"
+    },
+    "string_spacing": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "~60 m",
+      "locator": "arXiv:2109.14344, section 2",
+      "note": "Spacing of the strings inside one cluster. The clusters stand about 300 m apart.",
+      "quote": "seven peripheral strings, with an average horizontal spacing between the strings of ~ 60 m.",
+      "sources": [
+        "src:baikal-gvd-present-nearest-future-2021"
+      ],
+      "unit": "m",
+      "value": 60,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "commissioning",

@@ -110,6 +110,17 @@ def test_shipped_models_load_and_validate(atlas, context):
     assert [f for f in models.check(context) if f.level == "error"] == []
 
 
+def test_a_lone_unit_is_not_said_to_stand_apart_from_others(atlas):
+    """H.E.S.S.'s central telescope is an array layer of one: no "1 stations, ... apart"."""
+    record = atlas.models['h-e-s-s']
+    built = models.resolve(record, atlas.get('detector:h-e-s-s'), atlas.get)
+    text = built['text']
+    # The headline must not read as if the array had four telescopes.
+    assert built['size_text'] == '4 stations, 120 m apart, and one more'
+    assert 'The 28 m telescope (light sensors): one on the ground.' in text
+    assert '1 stations' not in text
+
+
 def test_the_made_up_record_is_clean(atlas, context):
     assert findings(atlas, context, record()) == []
 
