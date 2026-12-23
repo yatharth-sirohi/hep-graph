@@ -86,13 +86,68 @@
         "count": {
           "from_spec": "pmt_count"
         },
-        "on": "steel-structure"
+        "on": "steel-structure",
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "20 inch",
+          "locator": "arXiv:2511.14590, section 2.1",
+          "note": "",
+          "quote": "The main system consists of 17596 20-inch PMTs",
+          "sources": [
+            "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+          ],
+          "unit": "inch",
+          "value": 20,
+          "verified_at": "2026-12-22"
+        }
       },
       "id": "large-sensors",
       "name": "20-inch light sensors",
       "role": "photodetectors",
       "shape": "surface_units",
       "what": "Sensors on the steel sphere look inwards and count the light from each event."
+    },
+    {
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "25,587",
+          "locator": "arXiv:2511.14590, section 2.1",
+          "note": "",
+          "quote": "In addition, 25587 3-inch PMTs",
+          "sources": [
+            "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+          ],
+          "unit": "",
+          "value": 25587,
+          "verified_at": "2026-12-22"
+        },
+        "on": "steel-structure",
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3 inch",
+          "locator": "arXiv:2511.14590, section 2.1",
+          "note": "",
+          "quote": "In addition, 25587 3-inch PMTs",
+          "sources": [
+            "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+          ],
+          "unit": "inch",
+          "value": 3,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "small-sensors",
+      "name": "3-inch light sensors",
+      "role": "photodetectors",
+      "shape": "surface_units",
+      "what": "Many small sensors fill the gaps between the large ones. They also look inwards at the liquid."
     },
     {
       "dims": {
@@ -128,6 +183,47 @@
       "what": "It holds up the acrylic vessel by 590 bars and carries the light sensors and their electronics."
     },
     {
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "2,404",
+          "locator": "arXiv:2511.14590, section 2.2",
+          "note": "",
+          "quote": "by 2404 20-inch MCP-PMTs positioned on the SS structure and facing the outer walls of the water pool.",
+          "sources": [
+            "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+          ],
+          "unit": "",
+          "value": 2404,
+          "verified_at": "2026-12-22"
+        },
+        "on": "steel-structure",
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "20 inch",
+          "locator": "arXiv:2511.14590, section 2.2",
+          "note": "",
+          "quote": "by 2404 20-inch MCP-PMTs positioned on the SS structure and facing the outer walls of the water pool.",
+          "sources": [
+            "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+          ],
+          "unit": "inch",
+          "value": 20,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "face": "outer",
+      "id": "veto-sensors",
+      "name": "Water pool light sensors",
+      "role": "photodetectors",
+      "shape": "surface_units",
+      "what": "Sensors on the outside of the steel sphere look into the water. They flag muons crossing the pool."
+    },
+    {
       "axis": "y",
       "dims": {
         "d_in": {
@@ -156,12 +252,8 @@
   "level": "layered",
   "not_drawn": [
     {
-      "name": "3-inch light sensors (25,587)",
-      "reason": "Their size is printed only in inches, which this format cannot hold, so they would be drawn far too big."
-    },
-    {
-      "name": "Water-pool veto sensors and their rings",
-      "reason": "They face outwards from the steel sphere or sit on the pool walls, which this model cannot place."
+      "name": "Rings of sensors on the water-pool walls",
+      "reason": "They sit in four rings at set heights; this model can only spread sensors over a whole surface."
     },
     {
       "name": "Top Tracker",

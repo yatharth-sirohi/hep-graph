@@ -95,6 +95,51 @@
     "src:dune-collaboration-site"
   ],
   "specs": {
+    "active_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "12.0 m",
+      "locator": "arXiv:2002.03010, table 1.1",
+      "note": "Time projection chamber of one module (high).",
+      "quote": "12.0 m ×14.0 m×58.2 m",
+      "sources": [
+        "src:dune-fd-tdr-vol-4"
+      ],
+      "unit": "m",
+      "value": 12.0,
+      "verified_at": "2026-12-22"
+    },
+    "active_length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "58.2 m",
+      "locator": "arXiv:2002.03010, table 1.1",
+      "note": "Time projection chamber of one module (long).",
+      "quote": "12.0 m ×14.0 m×58.2 m",
+      "sources": [
+        "src:dune-fd-tdr-vol-4"
+      ],
+      "unit": "m",
+      "value": 58.2,
+      "verified_at": "2026-12-22"
+    },
+    "active_width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "14.0 m",
+      "locator": "arXiv:2002.03010, table 1.1",
+      "note": "Time projection chamber of one module (wide, along the drift).",
+      "quote": "12.0 m ×14.0 m×58.2 m",
+      "sources": [
+        "src:dune-fd-tdr-vol-4"
+      ],
+      "unit": "m",
+      "value": 14.0,
+      "verified_at": "2026-12-22"
+    },
     "cryostat_count": {
       "approx": false,
       "confidence": "verified",

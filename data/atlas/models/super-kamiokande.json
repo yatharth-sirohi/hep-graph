@@ -5,7 +5,7 @@
     "sources": [
       "src:super-kamiokande-calibration-arxiv-2013"
     ],
-    "text": "Super-Kamiokande as run since 2006 (SK-III and SK-IV), with 11,129 inner light sensors. Sizes are those of the tank and structure."
+    "text": "Super-Kamiokande in its SK-III and SK-IV phases (from 2006), with 11,129 inner light sensors. Sizes are those of the tank and structure."
   },
   "detector_id": "detector:super-kamiokande",
   "envelope": {
@@ -118,6 +118,47 @@
       "what": "A steel frame holds the sensors and keeps light from the outer water out of the inner water."
     },
     {
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "1,885",
+          "locator": "arXiv:1307.0162, section 4",
+          "note": "",
+          "quote": "There are 1885 8-inch PMTs installed in the OD, they are mounted on the outside of the steel structure that divides the inner and outer detectors.",
+          "sources": [
+            "src:super-kamiokande-calibration-arxiv-2013"
+          ],
+          "unit": "",
+          "value": 1885,
+          "verified_at": "2026-12-22"
+        },
+        "on": "support-structure",
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "8 inch",
+          "locator": "arXiv:1307.0162, section 4",
+          "note": "The 2003 detector paper (section 2) gives 20 cm.",
+          "quote": "There are 1885 8-inch PMTs installed in the OD, they are mounted on the outside of the steel structure that divides the inner and outer detectors.",
+          "sources": [
+            "src:super-kamiokande-calibration-arxiv-2013"
+          ],
+          "unit": "inch",
+          "value": 8,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "face": "outer",
+      "id": "outer-sensors",
+      "name": "Outer detector light sensors",
+      "role": "photodetectors",
+      "shape": "surface_units",
+      "what": "Smaller sensors face outwards into the outer water. They catch the light of particles arriving from outside."
+    },
+    {
       "axis": "y",
       "dims": {
         "d_in": {
@@ -145,10 +186,6 @@
   ],
   "level": "layered",
   "not_drawn": [
-    {
-      "name": "Outer detector light sensors (1,885)",
-      "reason": "They face outwards from the support structure, and this model can only put sensors on the inner side of a part."
-    },
     {
       "name": "Geomagnetic compensation coils (26 sets)",
       "reason": "They run round the inner surfaces of the tank; no coil sizes are published."

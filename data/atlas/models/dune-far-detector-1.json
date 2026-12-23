@@ -5,7 +5,7 @@
     "sources": [
       "src:dune-fd-tdr-vol-4"
     ],
-    "text": "Far-detector module 1 as designed in the 2020 technical design report (single-phase, horizontal drift). It is not yet complete."
+    "text": "Far-detector module 1 as designed in the 2020 technical design report (single-phase, horizontal drift). It is not yet complete. Parts are centred: their offsets are not published."
   },
   "detector_id": "detector:dune-far-detector-1",
   "envelope": {
@@ -30,49 +30,13 @@
     {
       "dims": {
         "height": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "12.0 m",
-          "locator": "arXiv:2002.03010, caption of figure 1.2",
-          "note": "",
-          "quote": "alternating 58.2 m long (into the page), 12.0 m high anode (A) and cathode (C) planes",
-          "sources": [
-            "src:dune-fd-tdr-vol-4"
-          ],
-          "unit": "m",
-          "value": 12.0,
-          "verified_at": "2026-12-22"
+          "from_spec": "active_height"
         },
         "length": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "58.2 m",
-          "locator": "arXiv:2002.03010, caption of figure 1.2",
-          "note": "",
-          "quote": "alternating 58.2 m long (into the page), 12.0 m high anode (A) and cathode (C) planes",
-          "sources": [
-            "src:dune-fd-tdr-vol-4"
-          ],
-          "unit": "m",
-          "value": 58.2,
-          "verified_at": "2026-12-22"
+          "from_spec": "active_length"
         },
         "width": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "14.0 m",
-          "locator": "arXiv:2002.03010, table 1.1",
-          "note": "Across the drift direction: four 3.5 m drift volumes side by side.",
-          "quote": "12.0 m ×14.0 m×58.2 m",
-          "sources": [
-            "src:dune-fd-tdr-vol-4"
-          ],
-          "unit": "m",
-          "value": 14.0,
-          "verified_at": "2026-12-22"
+          "from_spec": "active_width"
         }
       },
       "id": "active-argon",
@@ -184,7 +148,7 @@
   "not_drawn": [
     {
       "name": "The other two anode planes and the two cathode planes",
-      "reason": "The paper gives their order and the 3.5 m drift, but no positions as numbers and no cathode thickness."
+      "reason": "Five anode and cathode planes alternate, 3.5 m apart. This model cannot draw a stack of thin planes at the right places, so only the middle one is drawn."
     },
     {
       "name": "Field cage and ground planes",
@@ -203,8 +167,8 @@
       "reason": "No sizes and positions are published."
     },
     {
-      "name": "Caverns (144.5 m long, 19.8 m wide, 28 m high)",
-      "reason": "Each holds two modules; where this module stands inside is not given as numbers."
+      "name": "Detector caverns",
+      "reason": "Each cavern is 144.5 m long, 19.8 m wide and 28 m high and holds two modules; where this one stands inside is not given as numbers."
     }
   ],
   "schema": "hep-atlas/0.2",

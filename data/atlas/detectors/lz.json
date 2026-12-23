@@ -244,6 +244,36 @@
       "unit": "t",
       "value": 10,
       "verified_at": "2026-10-25"
+    },
+    "tpc_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "145.6 cm",
+      "locator": "arXiv:1910.09124, section 2.3",
+      "note": "Liquid xenon target (TPC drift region).",
+      "quote": "The drift region is 145.6 cm long between cathode and gate electrodes, and 145.6 cm in diameter",
+      "sources": [
+        "src:lz-detector-paper-nima"
+      ],
+      "unit": "cm",
+      "value": 145.6,
+      "verified_at": "2026-12-22"
+    },
+    "tpc_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "145.6 cm",
+      "locator": "arXiv:1910.09124, section 2.3",
+      "note": "Liquid xenon target (TPC), cathode to gate electrode.",
+      "quote": "The drift region is 145.6 cm long between cathode and gate electrodes, and 145.6 cm in diameter",
+      "sources": [
+        "src:lz-detector-paper-nima"
+      ],
+      "unit": "cm",
+      "value": 145.6,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "active",

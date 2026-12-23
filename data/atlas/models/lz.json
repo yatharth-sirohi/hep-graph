@@ -53,34 +53,10 @@
       "axis": "y",
       "dims": {
         "d_out": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "145.6 cm",
-          "locator": "arXiv:1910.09124, section 2.3",
-          "note": "",
-          "quote": "The drift region is 145.6 cm long between cathode and gate electrodes, and 145.6 cm in diameter",
-          "sources": [
-            "src:lz-detector-paper-nima"
-          ],
-          "unit": "cm",
-          "value": 145.6,
-          "verified_at": "2026-12-22"
+          "from_spec": "tpc_diameter"
         },
         "length": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "145.6 cm",
-          "locator": "arXiv:1910.09124, section 2.3",
-          "note": "Height, from the cathode to the gate electrode.",
-          "quote": "The drift region is 145.6 cm long between cathode and gate electrodes, and 145.6 cm in diameter",
-          "sources": [
-            "src:lz-detector-paper-nima"
-          ],
-          "unit": "cm",
-          "value": 145.6,
-          "verified_at": "2026-12-22"
+          "from_spec": "tpc_height"
         }
       },
       "id": "tpc",
@@ -96,6 +72,74 @@
       "role": "target_volume",
       "shape": "tube",
       "what": "Seven tonnes of liquid xenon. A dark matter particle hitting a nucleus here would make a flash of light and free electrons."
+    },
+    {
+      "axis": "y",
+      "dims": {
+        "d_in": {
+          "from_spec": "tpc_diameter"
+        },
+        "length": {
+          "from_spec": "tpc_height"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "15 mm",
+          "locator": "arXiv:1703.09144, table of TPC parameters (transverse dimensions, cold)",
+          "note": "Design value, from the 2017 design report. Drawn over the drift region.",
+          "quote": "Field cage thickness 15 mm",
+          "sources": [
+            "src:lz-tdr-arxiv"
+          ],
+          "unit": "mm",
+          "value": 15,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "field-cage",
+      "material": {
+        "locator": "arXiv:1910.09124, section 2.3",
+        "quote": "The field cage is constructed of 58 layers of PTFE, which provides insulation and high reflectivity, with a set of embedded titanium electrode rings.",
+        "sources": [
+          "src:lz-detector-paper-nima"
+        ],
+        "value": "PTFE with titanium rings"
+      },
+      "name": "Field cage",
+      "role": "support",
+      "shape": "tube",
+      "what": "A plastic wall with metal rings round the target. It reflects the light and shapes the electric field that moves the electrons."
+    },
+    {
+      "dims": {
+        "count": {
+          "from_spec": "pmt_count"
+        },
+        "on": "tpc",
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3 inch",
+          "locator": "arXiv:1910.09124, section 2.1",
+          "note": "",
+          "quote": "The TPC PMTs are 3–inch diameter Hamamatsu",
+          "sources": [
+            "src:lz-detector-paper-nima"
+          ],
+          "unit": "inch",
+          "value": 3,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "face": "ends",
+      "id": "tpc-sensors",
+      "name": "TPC light sensors",
+      "role": "photodetectors",
+      "shape": "surface_units",
+      "what": "Sensors in two flat arrays, 253 above the liquid and 241 below, catch the flashes of light."
     },
     {
       "axis": "y",
@@ -121,7 +165,7 @@
           "dimension": "length",
           "display": "2.59 m",
           "locator": "arXiv:1703.09144, table 1.2.1",
-          "note": "Inside height.",
+          "note": "Height; the table does not say whether it is inside or outside.",
           "quote": "Inner cryostat—inside diameter (tapered), height, wall thickness 1.58 −1.66 m, 2.59 m, 8 −11 mm",
           "sources": [
             "src:lz-tdr-arxiv"
@@ -185,7 +229,7 @@
           "dimension": "length",
           "display": "3.04 m",
           "locator": "arXiv:1703.09144, table 1.2.1",
-          "note": "Inside height.",
+          "note": "Height; the table does not say whether it is inside or outside.",
           "quote": "Outer cryostat—inside diameter, height, wall thickness 1.83 m, 3.04 m, 7 −14 mm",
           "sources": [
             "src:lz-tdr-arxiv"
@@ -228,37 +272,65 @@
     {
       "axis": "y",
       "dims": {
-        "r_in": {
-          "bound": "outer-cryostat.r1"
-        },
-        "thickness": {
+        "length": {
           "approx": false,
           "confidence": "verified",
           "dimension": "length",
-          "display": "at least 0.61 m",
-          "locator": "arXiv:1703.09144, table 1.2.1",
-          "note": "The minimum thickness.",
-          "quote": "Minimum thickness of scintillator 0.61 m",
+          "display": "375 cm",
+          "locator": "arXiv:1703.09144, section 4.4.1",
+          "note": "Height. Design value.",
+          "quote": "Each of the four side vessels is 375 cm high, extends in radius from 97.5 to 163.5 cm, and covers one-quarter of the full azimuth.",
           "sources": [
             "src:lz-tdr-arxiv"
           ],
-          "unit": "m",
-          "value": 0.61,
+          "unit": "cm",
+          "value": 375,
           "verified_at": "2026-12-22"
         },
-        "z_from": {
-          "bound": "outer-cryostat.y0"
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "97.5 cm",
+          "locator": "arXiv:1703.09144, section 4.4.1",
+          "note": "Design value.",
+          "quote": "Each of the four side vessels is 375 cm high, extends in radius from 97.5 to 163.5 cm, and covers one-quarter of the full azimuth.",
+          "sources": [
+            "src:lz-tdr-arxiv"
+          ],
+          "unit": "cm",
+          "value": 97.5,
+          "verified_at": "2026-12-22"
         },
-        "z_to": {
-          "bound": "outer-cryostat.y1"
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "163.5 cm",
+          "locator": "arXiv:1703.09144, section 4.4.1",
+          "note": "Design value.",
+          "quote": "Each of the four side vessels is 375 cm high, extends in radius from 97.5 to 163.5 cm, and covers one-quarter of the full azimuth.",
+          "sources": [
+            "src:lz-tdr-arxiv"
+          ],
+          "unit": "cm",
+          "value": 163.5,
+          "verified_at": "2026-12-22"
         }
       },
-      "ghost_reason": "Its inner size and height are not published; drawn against the outer vessel at the published minimum thickness.",
       "id": "outer-detector",
-      "name": "Outer detector (liquid scintillator)",
+      "material": {
+        "locator": "arXiv:1703.09144, section 4.4.1",
+        "quote": "The 17.2 t of scintillator liquid are contained in nine permanent acrylic vessels",
+        "sources": [
+          "src:lz-tdr-arxiv"
+        ],
+        "value": "gadolinium-loaded liquid scintillator in acrylic"
+      },
+      "name": "Outer detector side tanks",
       "role": "veto",
       "shape": "tube",
-      "what": "Acrylic tanks of gadolinium-loaded liquid catch neutrons, so that they are not mistaken for dark matter."
+      "what": "Four acrylic tanks of gadolinium-loaded liquid ring the cryostat. They catch neutrons, so that these are not mistaken for dark matter."
     },
     {
       "axis": "y",
@@ -313,20 +385,20 @@
   "level": "layered",
   "not_drawn": [
     {
-      "name": "TPC light sensors (494)",
-      "reason": "They form flat arrays above and below the target, which this model cannot place."
-    },
-    {
       "name": "Xenon skin veto and its sensors (131)",
       "reason": "The liquid between the target and the inner vessel has no single size; it shows as the gap."
     },
     {
-      "name": "Field cage and electrode grids",
-      "reason": "No wall thickness is published for the field cage, and the grids are fine wires."
+      "name": "Electrode grids",
+      "reason": "They are fine wires stretched across the target."
+    },
+    {
+      "name": "Outer detector top and bottom tanks",
+      "reason": "The design report gives the thickness of their liquid, which varies, but not their width or position."
     },
     {
       "name": "Outer detector light sensors (120)",
-      "reason": "They stand in the water on their own support, whose size is not published."
+      "reason": "They stand on ladders in the water, at a radius of 282 cm; the model has no part there to carry them."
     },
     {
       "name": "High-voltage feedthrough, pipes and calibration tubes",
