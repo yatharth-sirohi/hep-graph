@@ -1,0 +1,215 @@
+/* The first screen's download budget, and the parts that wait to be asked for.
+     HEP_URL=http://127.0.0.1:8790 node tests/browser_atlas_first_load.cjs
+   A new context with an empty cache opens /atlas at 1440x900. Bytes are the response bodies as
+   served (gzip, by hepgraph.server). Uses the generated data tree. */
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const zlib = require("node:zlib");
+const { chromium, webkit, firefox } = require("playwright");
+
+const base = process.env.HEP_URL || "http://127.0.0.1:8790";
+// The cold load measured before the calm Atlas work. Raise it only by the orchestrator's decision.
+const CEILING = 2213982;
+// The view modules the first screen is allowed to fetch: the rows, addresses and small models that
+// search, the panels and the URL need. A view's drawing code waits for its view. plot-rows.js,
+// topic-figure.js and model-rows.js are the start-up halves of the plots and the models.
+const VIEW_MODULES = [
+  "beam-geometry.js", "beam-rows.js", "collision-model.js", "compare-route.js", "frontier-rows.js",
+  "host.js", "limit-probe-model.js", "limits-rows.js", "oscillation-model.js", "registry.js",
+  "results-rows.js", "scale-detectors.js", "underground-compare.js", "underground-rows.js",
+  "plot-rows.js", "topic-figure.js", "model-rows.js",
+];
+const LATER = [
+  /three/i, /\/model3d\//, /\/generated\/models\//, /\/generated\/plots\//, /localmap/, /mapstyle/,
+  /unlocated/, /\/export\.js/, /exportpaint/, /provenance\.json/, /\/plots\.css/, /\/model3d\.css/,
+  /\/(plot|plot-draw|plot-model)\.js/,
+];
+const PICTURES = ["detector", "beam", "underground", "results"];
+const FAILED = "This part could not be loaded. Check the connection and try again.";
+
+(async () => {
+  const browser = await { chromium, webkit, firefox }[process.env.HEP_BROWSER || "chromium"].launch();
+  const results = [];
+  async function record(name, fn) {
+    try {
+      const skipped = await fn();
+      console.log(`${skipped ? `SKIP (${skipped})` : "PASS"} ${name}`);
+      results.push(true);
+    } catch (error) {
+      await Promise.all(browser.contexts().map((context) => context.close()));
+      console.log(`FAIL ${name}\n  ${String((error && error.stack) || error).slice(0, 2000)}`);
+      results.push(false);
+    }
+  }
+  async function fresh(route = "/atlas") {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await context.newPage();
+    page.setDefaultTimeout(45000);
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    const finished = [];
+    let last = Date.now();
+    page.on("request", () => { last = Date.now(); });
+    page.on("requestfinished", (request) => { last = Date.now(); if (/^https?:/.test(request.url())) finished.push(request); });
+    const settle = async () => {
+      await page.waitForLoadState("networkidle");
+      while (Date.now() - last < 3000) await page.waitForTimeout(250);
+    };
+    if (route) await page.goto(base + route);
+    return { context, page, errors, finished, settle };
+  }
+
+  // ---- the first screen ---------------------------------------------------
+  const cold = await fresh();
+  await cold.page.locator("#start-card").waitFor();
+  await cold.settle();
+  const rows = [];
+  for (const request of cold.finished) {
+    const url = new URL(request.url());
+    rows.push({ address: url.pathname + url.search, bytes: (await request.sizes()).responseBodySize, request });
+  }
+  const total = rows.reduce((sum, row) => sum + row.bytes, 0);
+
+  await record("first load: no more bytes than before", async () => {
+    console.log(`  ${total} bytes in ${rows.length} requests (ceiling ${CEILING}); the ten largest:`);
+    for (const row of [...rows].sort((a, b) => b.bytes - a.bytes).slice(0, 10)) console.log(`    ${row.bytes}  ${row.address}`);
+    assert.ok(rows.length > 40, `the page was measured (${rows.length} requests)`);
+    const packed = await rows.find((row) => row.address.endsWith("/atlas.json")).request.response();
+    assert.equal((await packed.allHeaders())["content-encoding"], "gzip", "bytes are counted as served with gzip");
+    assert.ok(total <= CEILING, `${total} bytes is over the ceiling of ${CEILING}`);
+  });
+
+  await record("first load: nothing that only a later page needs", async () => {
+    const early = rows.map((row) => row.address).filter((address) => LATER.some((pattern) => pattern.test(address))
+      || (/\/js\/views\//.test(address) && !VIEW_MODULES.includes(address.split("/").pop())));
+    assert.deepEqual(early, []);
+    assert.deepEqual(cold.errors, []);
+  });
+
+  await record("first load: each file once", async () => {
+    const seen = new Set();
+    const twice = rows.map((row) => row.address).filter((address) => seen.size === seen.add(address).size);
+    assert.deepEqual(twice, []);
+  });
+
+  await record("first load: the four pictures are small", async () => {
+    const door = rows.filter((row) => row.address.startsWith("/atlas/door/"));
+    // Until the front door has pictures there is nothing to measure; from then on all four are required.
+    if (!door.length && !fs.existsSync(path.join(__dirname, "..", "static", "atlas", "door"))) return "no front-door pictures yet";
+    const found = new Map(door.map((row) => [row.address.split("/").pop().replace(/\.(svg|webp)$/, ""), row]));
+    assert.deepEqual(PICTURES.filter((name) => !found.has(name)), [], "all four are on the first screen");
+    const render = door.some((row) => row.address.endsWith("detector.webp"));
+    let sum = 0;
+    for (const row of found.values()) {
+      const body = await (await row.request.response()).body();
+      sum += row.address.endsWith(".svg") ? Math.min(row.bytes, zlib.gzipSync(body).length) : row.bytes;
+    }
+    const limit = (render ? 45 : 15) * 1024;
+    assert.ok(sum <= limit, `the pictures are ${sum} bytes, over ${limit}`);
+    return undefined;
+  });
+  await cold.context.close();
+
+  // ---- what waits still opens ----------------------------------------------
+  // Each opens from an empty cache. With its module blocked the message appears; then it works.
+  async function gate(page, pattern) {
+    const state = { blocked: true };
+    await page.route(pattern, (route) => (state.blocked ? route.abort() : route.continue()));
+    return state;
+  }
+  const exportReady = (page) => page.waitForFunction(() => {
+    const download = document.querySelector(".export-download");
+    return download && !download.disabled && window.__hepAtlasExport.last;
+  });
+
+  await record("deferred parts still open: a map address", async () => {
+    const { context, page, errors } = await fresh("/atlas/map/cern");
+    await page.locator("#map-view .leaflet-pane").first().waitFor({ state: "attached" });
+    assert.equal(await page.locator(".map-load-error").count(), 0);
+    assert.deepEqual(errors, []);
+    await context.close();
+    const second = await fresh(null);
+    const net = await gate(second.page, /\/js\/localmap\.js/);
+    await second.page.goto(`${base}/atlas/map/cern`);
+    const alert = second.page.locator(".map-load-error [role=alert]");
+    await alert.waitFor();
+    assert.match(await alert.innerText(), new RegExp(FAILED));
+    net.blocked = false;
+    await second.page.getByRole("button", { name: "Try again" }).click();
+    await second.page.locator("#map-view .leaflet-pane").first().waitFor({ state: "attached" });
+    assert.equal(await second.page.locator(".map-load-error").count(), 0);
+    assert.deepEqual(second.errors, []);
+    await second.context.close();
+  });
+
+  await record("deferred parts still open: a map left before it arrives is not drawn", async () => {
+    const { context, page, errors } = await fresh(null);
+    let release;
+    const held = new Promise((resolve) => { release = resolve; });
+    await page.route(/\/js\/localmap\.js/, async (route) => { await held; await route.continue(); });
+    await page.goto(`${base}/atlas`);
+    await page.locator("#start-card").waitFor();
+    const go = (to) => page.evaluate((href) => import("/atlas/js/state.js").then((state) => state.navigate(href)), to);
+    await go({ entity: { type: "map", slug: "cern" } });
+    await go({ entity: { type: "facility", slug: "cern" } });
+    release();
+    await page.waitForTimeout(1500);
+    assert.equal(await page.locator("#atlas-main.is-map-route").count(), 0);
+    assert.equal(await page.locator("#map-view").count(), 0, "the map is not opened over the record");
+    assert.equal(await page.locator("#detail-panel h2").isVisible(), true);
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  await record("deferred parts still open: Save image on a view", async () => {
+    const { context, page, errors } = await fresh(null);
+    const net = await gate(page, /\/js\/export\.js/);
+    await page.goto(`${base}/atlas/view/limits/wimp-si`);
+    const button = page.locator("#export-btn");
+    // The button is on once the view's figure is ready (the app has wired it by then).
+    await page.waitForFunction(() => window.__hepAtlasExport && !document.getElementById("export-btn").disabled
+      && document.querySelector(".view-host svg"));
+    await button.click();
+    const alert = page.locator("#export-popover [role=alert]");
+    await alert.waitFor();
+    assert.equal(await alert.innerText(), FAILED);
+    assert.equal(await button.isEnabled(), true);
+    await page.keyboard.press("Escape");
+    assert.equal(await page.locator("#export-popover").isHidden(), true);
+    assert.equal(await page.evaluate(() => document.activeElement.id), "export-btn");
+    await button.click();
+    await alert.waitFor();
+    net.blocked = false;
+    await page.getByRole("button", { name: "Try again" }).click();
+    await exportReady(page);
+    assert.equal(await page.locator(".export-title").count(), 1, "one dialog");
+    await page.keyboard.press("Escape");
+    assert.equal(await page.locator("#export-popover").isHidden(), true);
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  await record("deferred parts still open: Print facility sheet", async () => {
+    const { context, page, errors } = await fresh(null);
+    const net = await gate(page, /\/js\/export\.js/);
+    await page.goto(`${base}/atlas/facility/cern`);
+    await page.locator("#detail-panel h2").waitFor();
+    await page.evaluate(() => { window.__printCalls = 0; window.print = () => { window.__printCalls += 1; }; });
+    const button = page.locator(".print-sheet-btn");
+    await button.click();
+    await page.locator(".print-sheet-note", { hasText: FAILED }).waitFor();
+    assert.equal(await button.isEnabled(), true);
+    net.blocked = false;
+    await button.click();
+    await page.waitForFunction(() => window.__printCalls > 0);
+    assert.equal(await page.locator("#print-sheet .ps-map img").count(), 1, "the sheet has its map");
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  await browser.close();
+  const failed = results.filter((ok) => !ok).length;
+  console.log(`${results.length - failed}/${results.length} first-load checks passed`);
+  process.exit(failed ? 1 : 0);
+})();

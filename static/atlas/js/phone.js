@@ -17,7 +17,7 @@
 // and deactivate() puts every moved node back — so the desktop DOM and
 // layout are exactly what they were without this file.
 
-import { toggleDialog as toggleImageExport } from './export.js';
+import { toggleDialog as toggleImageExport } from './export-lazy.js';
 
 const PHONE_QUERY = '(max-width: 900px)';
 const mq = window.matchMedia(PHONE_QUERY);

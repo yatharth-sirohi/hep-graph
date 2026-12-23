@@ -11,7 +11,6 @@ import * as modes from './modes.js';
 import * as search from './search.js';
 import * as fallback from './fallback.js';
 import * as filtersModule from './filters.js';
-import * as localmap from './localmap.js';
 import { createChrome } from './chrome.js';
 import * as classroom from './classroom.js';
 import * as startModule from './start.js';
@@ -20,7 +19,7 @@ import { mountTray } from './research/compare-tray.js';
 import * as tourModule from './tours.js';
 import { viewSearchEntries } from './views/registry.js';
 import { syncPageTitle } from './page-title.js';
-import * as exportModule from './export.js';
+import * as exportLazy from './export-lazy.js';
 import {
   buildIndex, topicMarkerIds, markerPoints, worldView, statusColor,
 } from './model.js';
@@ -167,7 +166,41 @@ function renderLegend() {
   );
 }
 
+// The local map (js/localmap.js, with its styles) is fetched with the first map route, not on
+// the first screen.
+let localmap = null;
+let mapTicket = 0; // each route change: a map still on its way for an older one is dropped
+
+/** Where the map would have been, when its module could not be fetched. */
+function showMapLoadError(retry, leave) {
+  const box = document.createElement('section');
+  box.className = 'map-view map-load-error';
+  box.style.display = 'block';
+  const inner = document.createElement('div');
+  inner.className = 'view-error';
+  inner.setAttribute('role', 'alert');
+  inner.style.margin = 'var(--space-4)';
+  const message = document.createElement('p');
+  message.textContent = exportLazy.LOAD_FAILED;
+  inner.appendChild(message);
+  for (const [label, action] of [['Try again', retry], ['Back to globe', leave]]) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'text-btn';
+    button.textContent = label;
+    button.style.marginRight = 'var(--space-3)';
+    button.addEventListener('click', action);
+    inner.appendChild(button);
+  }
+  box.appendChild(inner);
+  document.getElementById('atlas-main').appendChild(box);
+}
+
 async function main() {
+  // The map's Escape (the depth diagram, then the drawer) answers first, ahead of every other
+  // capture listener registered below.
+  document.addEventListener('keydown', (event) => localmap?.onEscape(event), true);
+
   // Read the URL before anything else. The components created below call
   // state.navigate() as they initialise, and navigate() rebuilds the address
   // from the current state — so if the route has not been parsed yet, the
@@ -287,7 +320,9 @@ async function main() {
   });
   const hasGL2 = globeModule.supportsWebGL2();
   // "Take it to a slide": the header's Export image control and the facility sheet.
-  exportModule.init({ atlas, index, manifest, getGlobe: () => globeApi });
+  exportLazy.initExport({
+    atlas, index, manifest, getGlobe: () => globeApi, getLocalmap: () => localmap,
+  });
 
   function renderFallbackIfActive(current) {
     if (!fallbackActive) return;
@@ -343,7 +378,7 @@ async function main() {
     main: document.getElementById('atlas-main'), atlas, index, loader, navigate: state.navigate,
   });
   // "Export image" makes a picture from a view's figure: the host says whether it has one.
-  exportModule.attachViews(views);
+  exportLazy.attachViews(views);
 
   modes.init({
     container: els.modePanel,
@@ -569,6 +604,8 @@ async function main() {
   }
 
   async function applyEffective(current) {
+    const ticket = ++mapTicket;
+    document.querySelector('.map-load-error')?.remove();
     for (const btn of els.modeButtons.querySelectorAll('.mode-toggle')) {
       const on = (btn.dataset.mode || null) === (current.mode || null);
       btn.classList.toggle('is-active', on);
@@ -677,7 +714,7 @@ async function main() {
       modes.show(null);
       els.detailPanel.classList.add('hidden');
       els.detailPanel.innerHTML = '';
-      if (localmap.isOpen()) {
+      if (localmap?.isOpen()) {
         localmap.hide();
         panels.init({
           el: els.detailPanel, atlas, index, navigate: panelNavigate, focusGlobe, viewOnGlobe,
@@ -708,6 +745,20 @@ async function main() {
       modes.show(null);
       els.detailPanel.classList.add('hidden');
       els.detailPanel.innerHTML = '';
+      if (!localmap) {
+        let module = null;
+        try {
+          module = await import('./localmap.js');
+        } catch (error) {
+          window.console.error(error);
+        }
+        localmap = module || localmap;
+        if (ticket !== mapTicket) return;
+        if (!localmap) {
+          showMapLoadError(() => applyState(state.get()), () => state.navigate({ entity: null }));
+          return;
+        }
+      }
       panels.init({
         el: localmap.drawerPanelEl(), atlas, index, navigate: state.navigate, focusGlobe, viewOnGlobe,
         closeButton: false,
@@ -720,7 +771,7 @@ async function main() {
       });
       return;
     }
-    if (localmap.isOpen()) {
+    if (localmap?.isOpen()) {
       localmap.hide();
       panels.init({
         el: els.detailPanel, atlas, index, navigate: panelNavigate, focusGlobe, viewOnGlobe,

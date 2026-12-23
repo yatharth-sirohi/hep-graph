@@ -30,7 +30,7 @@
 
 import * as state from './state.js';
 import * as loader from './loader.js';
-import * as localmap from './localmap.js';
+import { activeViewExportState, refreshExportButton as refreshHeaderButton } from './export-lazy.js';
 import { cssToken } from './globeicons.js';
 import {
   kindLabel, regionName, statusForTimeline, timelineAbsenceReason, titleCase, quantityText,
@@ -50,7 +50,10 @@ const TILE_WAIT_MS = 9000;
 const MAX_SHEET_EXPERIMENTS = 30;
 const MAX_SHEET_SOURCES = 8;
 
-let env = null; // { atlas, index, manifest, getGlobe, views }
+let env = null; // { atlas, index, manifest, getGlobe, getLocalmap, views }
+
+// The local map is loaded by app.js with the first map route; until then there is no map.
+const localmap = { exportInfo: () => env?.getLocalmap()?.exportInfo() || null };
 
 const nextFrame = () => new Promise((resolve) => window.requestAnimationFrame(() => resolve()));
 const sleep = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
@@ -90,24 +93,6 @@ function dataVersion() {
 
 export function citationLine(date = todayISO()) {
   return `HEP Atlas — ${SITE_ADDRESS} — data version ${dataVersion()} — accessed ${date}`;
-}
-
-/** What the view host says about the view on screen (see views/host.js exportState). */
-function viewExportState(slug, figure) {
-  if (!env || !env.views) return { ready: false, reason: 'Views cannot be exported yet.' };
-  return env.views.exportState(slug, figure);
-}
-
-
-// Tours can be showing a chart/beam view even while the URL names the tour.
-function activeViewExportState(figure) {
-  const entity = state.get().entity;
-  if (entity?.type === 'view') return viewExportState(entity.slug, figure);
-  if (entity?.type === 'tour') {
-    const info = viewExportState(undefined, figure);
-    if (info.open) return info;
-  }
-  return null;
 }
 
 function panelHeading() {
@@ -1048,22 +1033,8 @@ function createDialog() {
   let current = null;
   let refreshTimer = 0;
 
-  // On a view the button is offered only while there is a figure to make the picture from. Where
-  // there is none (a table, an error, a view still loading) it is disabled and says why, in its
-  // tooltip and for a screen reader: it never opens a dialog that cannot do anything.
-  const reasonEl = h('span', { class: 'visually-hidden', id: 'export-reason' });
-  button.after(reasonEl);
   function refreshButton() {
-    let reason = '';
-    const info = activeViewExportState();
-    if (info && !info.ready) reason = info.reason || 'This view has no figure to export.';
-    button.disabled = !!reason;
-    button.title = reason ? `Save image: unavailable. ${reason}`
-      : 'Save image: download what is on screen as a picture for a slide, with its title, year and citation';
-    reasonEl.textContent = reason ? `Export is unavailable. ${reason}` : '';
-    if (reason) button.setAttribute('aria-describedby', 'export-reason');
-    else button.removeAttribute('aria-describedby');
-    if (reason && open) setOpen(false, { restoreFocus: false });
+    if (refreshHeaderButton() && open) setOpen(false, { restoreFocus: false });
   }
 
   const presetValue = () => (radios.double.checked ? 'double' : 'slide');
@@ -1171,11 +1142,6 @@ function createDialog() {
     refreshButton();
     if (!button.disabled) setOpen(!open, { opener: opener || button });
   };
-  button.addEventListener('click', () => toggleExportDialog(button));
-  // Native export controls own their keys, including inside a presenter tour.
-  button.addEventListener('keydown', event => {
-    if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
-  });
   popover.addEventListener('keydown', event => event.stopPropagation());
   closeX.addEventListener('click', () => setOpen(false));
   dismiss.addEventListener('click', () => setOpen(false));
@@ -1556,36 +1522,13 @@ export async function printFacilitySheet(facilityId) {
   return sheet;
 }
 
-/** The "Print facility sheet" action for a facility panel (panels.js): a button and the
- * line that says what is happening, or what went wrong. */
-export function facilityPrintAction(facilityId) {
-  const button = h('button', { type: 'button', class: 'text-btn print-sheet-btn' }, 'Print facility sheet');
-  const note = h('span', { class: 'print-sheet-note', role: 'status', 'aria-live': 'polite' });
-  button.addEventListener('click', async () => {
-    const label = button.textContent;
-    button.disabled = true;
-    button.textContent = 'Preparing the sheet\u2026';
-    note.textContent = '';
-    try {
-      await printFacilitySheet(facilityId);
-    } catch (error) {
-      window.console.error(error);
-      note.textContent = `The sheet could not be made: ${error.message}`;
-    } finally {
-      button.disabled = false;
-      button.textContent = label;
-    }
-  });
-  return h('p', { class: 'panel-actions' }, [button, note]);
-}
-
 // ------------------------------------------------------------------- init
 
 export function init({
-  atlas, index, manifest, getGlobe,
+  atlas, index, manifest, getGlobe, getLocalmap,
 }) {
   env = {
-    atlas, index, manifest, getGlobe, views: null,
+    atlas, index, manifest, getGlobe, getLocalmap, views: null,
   };
   window.__hepAtlasExport = window.__hepAtlasExport || {};
   createDialog();
