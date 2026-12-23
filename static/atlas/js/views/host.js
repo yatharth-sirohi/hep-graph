@@ -122,6 +122,7 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
       undergroundPair: state.undergroundPair,
       collisionEnergyGeV: state.collisionEnergy,
       wimpProbe: state.wimpProbe,
+      modelView: state.modelView,
       atlas,
       index,
       loader,

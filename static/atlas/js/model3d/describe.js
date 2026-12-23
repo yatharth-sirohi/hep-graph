@@ -12,8 +12,8 @@ export const WORDS = Object.freeze({
   cut: 'Cut open',
   walk: 'Walk in from the centre',
   stepOutside: 'Step outside',
-  showBuilding: 'Show building',
-  hideBuilding: 'Hide building',
+  showBuilding: 'Show bus and building',
+  hideBuilding: 'Hide bus and building',
   reset: 'Reset view',
   previous: 'Previous part',
   next: 'Next part',
@@ -37,6 +37,7 @@ export const WORDS = Object.freeze({
     + 'Faint shapes have no sourced size. Colours show what a part does; they are not its real colours.',
   faintNote: 'Faint parts have no sourced size.',
   enlargedNote: 'Stations are marked larger than they are.',
+  thinned: 'Sensors are thinned, so the inside shows:',
 });
 
 const ARRAYS = new Set(['string-array', 'surface-array']);
@@ -86,6 +87,8 @@ export function factPhrase(fact) {
   if (!display) return '';
   const label = String(fact.label ?? '').toLowerCase();
   if (Object.hasOwn(SUFFIX, label)) return `${display} ${SUFFIX[label]}`;
+  // A count: "25,587 of them", "494 PMTs", "78 strings" (never "number 494 PMTs").
+  if (label === 'number' || label === 'strings') return /^[\d,. ]+$/.test(display) ? `${display} of them` : display;
   return label ? `${label} ${display}` : display;
 }
 
@@ -113,7 +116,8 @@ const ORDINARY = new Set(('Active Argon Barrel Beam Brass Buffer Calorimeter Cen
   + 'Dipole Electromagnetic Endcap Endcaps Forward Hadron Hadronic Inner Instrumented Iron Lead Light '
   + 'Liquid Magnet Main Mineral Muon Neutron Outer Photomultiplier Pixel Plastic Shield Silicon Solenoid '
   + 'Steel Superconducting Surface Target Tank Time Toroid Tracker Tracking Transition Vertex Veto Water '
-  + 'Xenon').split(' '));
+  + 'Xenon Acrylic Air Anode Assembly End-cap Field Infill Liquid-argon Photomultipliers Pinch Scintillator '
+  + 'Sensor Stainless Straw Tile Trigger Tritium').split(' '));
 const lowerFirst = (name) => (ORDINARY.has(name.split(/[ ,]/)[0]) ? name[0].toLowerCase() + name.slice(1) : name);
 
 /** The slider's value in words while walking. */

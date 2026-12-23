@@ -1,0 +1,72 @@
+/* model3d.css — the walk-in detector pages (views/model.js, views/models-list.js). Loaded by
+   those views only. Colours and sizes are atlas.css's tokens. */
+
+.m3-lead { margin: 0 0 var(--space-3); font-size: var(--text-lg); }
+.m3-note { margin: var(--space-2) 0; color: var(--muted); font-size: var(--text-sm); }
+.m3-heading { margin: var(--space-4) 0 var(--space-2); font-size: var(--text-md); }
+
+.m3-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+.m3-main, .m3-side { min-width: 0; }
+.m3-side { position: sticky; top: var(--space-2); max-height: calc(100vh - 140px); overflow-y: auto; overscroll-behavior: auto; padding-right: 4px; }
+.m3-side > .m3-parts > .m3-heading:first-child { margin-top: 0; }
+
+.m3-stage { position: relative; height: 62vh; min-height: 420px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.m3-stage[hidden], .m3-slider[hidden], .m3-panel[hidden], .m3-note[hidden], .m3-keyboard[hidden], .m3-btn[hidden] { display: none; }
+.m3-stage:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+.m3-controls { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+.m3-btn { min-height: 44px; min-width: 44px; }
+.m3-btn[aria-pressed="true"] { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+.m3-btn:disabled { opacity: 0.5; }
+
+.m3-slider { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-2); }
+.m3-slider input { flex: 1 1 200px; min-height: 44px; }
+
+.m3-keyboard > summary, .m3-describe > summary, .m3-evidence > summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; }
+.m3-keyboard > summary::before, .m3-describe > summary::before, .m3-evidence > summary::before { content: '▸'; margin-right: 8px; }
+.m3-keyboard[open] > summary::before, .m3-describe[open] > summary::before, .m3-evidence[open] > summary::before { content: '▾'; }
+.m3-keyboard table { border-collapse: collapse; font-size: var(--text-sm); }
+.m3-keyboard th, .m3-keyboard td { padding: 3px 12px 3px 0; text-align: left; vertical-align: top; }
+
+.m3-panel { margin-bottom: var(--space-4); padding: var(--space-3) var(--space-4); background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.m3-panel p { margin: var(--space-2) 0; }
+.m3-panel-name { margin: 0; font-size: var(--text-xl); scroll-margin-top: var(--space-4); }
+.m3-role { color: var(--muted); font-size: var(--text-sm); }
+.m3-facts > div { margin: 2px 0; }
+.m3-facts dt, .m3-facts dd { display: inline; margin: 0; }
+.m3-facts dt { color: var(--muted); }
+.m3-evidence ul.claim-list { padding-left: 0; list-style: none; overflow-wrap: anywhere; }
+.m3-steps { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+.m3-steps .text-btn { min-height: 44px; }
+
+.m3-list { margin: 0; padding: 0; list-style: none; }
+.m3-row { display: flex; gap: 4px; margin-bottom: 4px; }
+.m3-pick, .m3-eye { min-height: 44px; background: var(--panel); color: var(--white); border: 1px solid var(--line); border-radius: var(--radius); font: inherit; cursor: pointer; }
+.m3-pick { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; flex: 1; min-width: 0; padding: 4px 8px; text-align: left; }
+.m3-eye { flex: 0 0 auto; min-width: 52px; font-size: var(--text-sm); }
+.m3-swatch { align-self: center; width: 12px; height: 12px; border-radius: 2px; }
+.m3-row-detail { grid-column: 2; color: var(--muted); font-size: var(--text-sm); }
+.m3-row.is-selected .m3-pick { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+.m3-row.is-ghost .m3-swatch { opacity: 0.45; outline: 1px dashed var(--muted); }
+.m3-row.is-hidden .m3-row-name { text-decoration: line-through; }
+.m3-not-drawn ul { padding-left: 1.2em; font-size: var(--text-sm); color: var(--muted); }
+
+.m3-flat { overflow: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.m3-flat svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.m3-flat g[data-layer] { cursor: pointer; }
+
+.m3-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.view-host a.m3-card { display: flex; flex-direction: column; gap: 4px; height: 100%; min-height: 44px; padding: var(--space-3); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; }
+.view-host a.m3-card:hover { border-color: var(--teal); }
+.m3-card-name { font-weight: 600; }
+.m3-card-size { color: var(--muted); font-size: var(--text-sm); }
+.m3-filter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.m3-filter input { min-height: 44px; padding: 0 10px; background: var(--panel); color: var(--white); border: 1px solid var(--line-strong); border-radius: var(--radius); font: inherit; }
+
+@media (max-width: 900px) {
+  .m3-grid { grid-template-columns: minmax(0, 1fr); }
+  .m3-side { position: static; max-height: none; overflow: visible; padding-right: 0; }
+  .m3-stage { height: 52vh; height: 52dvh; min-height: 280px; }
+  .m3-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .m3-lead { font-size: var(--text-md); }
+}

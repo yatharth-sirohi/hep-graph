@@ -40,6 +40,27 @@ function parseResultsView(params) {
   return view;
 }
 
+// ---- walk-in model view (views/model.js) -- begin ---------------------------
+const MODEL_ID = /^[a-z0-9][a-z0-9-]*$/;
+
+function parseModelView(params) {
+  const layer = MODEL_ID.test(params.get('ml') || '') ? params.get('ml') : null;
+  const hidden = (params.get('mh') || '').split(',').filter((id) => MODEL_ID.test(id));
+  const walk = /^(100|\d{1,2})$/.test(params.get('mi') || '') ? Number(params.get('mi')) : null;
+  return { layer, hidden, cut: params.get('mc') !== '0', walk };
+}
+
+const onModel = (entity) => entity?.type === 'view' && String(entity.slug).startsWith('model/');
+
+function writeModelView(params, view) {
+  if (!view) return;
+  if (view.layer) params.set('ml', view.layer);
+  if (view.hidden?.length) params.set('mh', view.hidden.join(','));
+  if (view.cut === false) params.set('mc', '0');
+  if (view.walk != null) params.set('mi', String(view.walk));
+}
+// ---- walk-in model view -- end -----------------------------------------------
+
 const subscribers = new Set();
 let current = null;
 
@@ -74,6 +95,8 @@ function parseSearch(search) {
     collisionEnergy: params.has('ce') ? normaliseCollisionEnergy(params.get('ce')) : null,
     wimpProbe: normaliseLimitProbe(params.get('wp')),
     results: parseResultsView(params),
+    // ---- walk-in model: `ml` part, `mh` hidden parts, `mc=0` cut closed, `mi` walk (%) ----
+    modelView: parseModelView(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -227,6 +250,7 @@ function buildURL(state) {
       if (state.results[key] && state.results[key] !== defaults[key]) params.set(param, state.results[key]);
     }
   }
+  if (onModel(state.entity)) writeModelView(params, state.modelView);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -276,6 +300,8 @@ export function navigate(patch, { replace = false } = {}) {
   if ('mode' in patch && (patch.mode || null) !== (previousMode || null) && !('results' in patch)) {
     current.results = defaultResultsView();
   }
+  // A model's chosen part belongs to that model: another route starts clean.
+  if ('entity' in patch && !('modelView' in patch) && previousEntity?.slug !== current.entity?.slug) current.modelView = null;
   const url = buildURL(current);
   if (replace) {
     window.history.replaceState(current, '', url);

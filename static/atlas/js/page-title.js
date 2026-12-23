@@ -59,7 +59,10 @@ export async function pageTitle({ entity, mode }, { atlas, loader }) {
   const { type, slug } = entity;
   if (type === 'tour') return null;
   let title = MISSING;
-  if (type === 'view') title = viewTitle(slug, atlas) || MISSING;
+  const { name, arg } = type === 'view' ? parseViewSlug(slug) : {};
+  const named = type === 'view' && getView(name)?.pageTitle;
+  if (named) title = await named(arg, atlas, loader) || MISSING;
+  else if (type === 'view') title = viewTitle(slug, atlas) || MISSING;
   else if (type === 'map') {
     const facility = atlas.facilities[`facility:${slug}`];
     title = facility ? `Map of ${recordTitle('facility', facility)}` : MISSING;
