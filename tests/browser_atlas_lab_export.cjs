@@ -14,7 +14,7 @@ const out=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/atl
     const trigger=page.locator(mobile?'#phone-export-btn':'#export-btn');
     await trigger.waitFor();await trigger.focus();await page.keyboard.press('Enter');
     await page.locator('#export-popover').waitFor();
-    await page.waitForFunction(()=>!document.querySelector('.export-download')?.disabled);
+    await page.waitForFunction(()=>document.querySelector('.export-download')?.disabled===false);
    }
    async function ready(energy) {
     await page.waitForFunction(e=>{

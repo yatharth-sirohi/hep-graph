@@ -36,7 +36,11 @@ async function probe(base) {
     // If-None-Match — manifest.json is never served stale, it just avoids
     // re-downloading identical bytes when nothing changed.
     const response = await fetch(`${base}manifest.json`);
-    return response.ok;
+    if (!response.ok) return false;
+    // Kept for getManifest(), so the manifest travels once; a body that is not JSON
+    // counts as a failed probe.
+    cache.set(`${base}manifest.json`, Promise.resolve(await response.json()));
+    return true;
   } catch (error) {
     return false;
   }

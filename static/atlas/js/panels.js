@@ -8,7 +8,7 @@ import {
   quantityText, fmtDate, fmtInterval, titleCase, kindLabel, regionName, statusEra, statusForTimeline, timelineAbsenceReason,
 } from './model.js';
 import * as provenance from './provenance.js';
-import { greatCircleM, initialBearing } from './localmap.js';
+import { greatCircleM, initialBearing } from './geo.js';
 import {
   VIEW_NAME, WORKING_TITLE, rowGeometry, rowsForBeamline, rowsForExperiment,
 } from './views/beam-rows.js';
@@ -25,7 +25,7 @@ import { tourMeta, tourSlug, toursCoveringTopic } from './tour-data.js';
 import { createTourStepLink, createMapStepLink, syncTourLinkThemes } from './tour-link.js';
 import { beamDependencyAvailable, DEPENDENCY_ENTRY } from './proton-dependency.js';
 import { unconfirmedRestart } from './restart-context.js';
-import { facilityPrintAction } from './export.js';
+import { facilityPrintAction } from './export-lazy.js';
 import {
   HEP_GRAPH_SEARCH_URL, authorIdOf, hepGraphPersonUrl, personViewRoute, rosterPeople,
 } from './hepgraph.js';
