@@ -3938,6 +3938,10 @@ async function openResultsControls(page) {
 
     // 1. A researcher the Atlas names: its own rows show, and HEP Graph's failure is said, not hidden.
     await p.goto(viewURL(`#/view/person/${known.id}`));
+    // Under the researcher's record card the two sections start closed: open them.
+    for (const title of ["Where the Atlas places them", "In HEP Graph"]) {
+      await p.locator("details.pv-section > summary", { hasText: title }).click();
+    }
     await p.locator(".pv-table tbody tr").first().waitFor();
     assert.equal(await p.locator("#view-title").innerText(), known.name);
     assert.ok(await p.locator(".pv-table tbody tr").count() >= 1, "the Atlas's membership rows are listed");
