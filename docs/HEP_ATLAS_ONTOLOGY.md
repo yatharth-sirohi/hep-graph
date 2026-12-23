@@ -572,7 +572,17 @@ the gap opens); a `plane_stack` takes `axis` (the stacking direction, default
 (without it the box is solid and `drawn_note` says "The beam hole is not
 drawn."); a `string_array` or `surface_array` may take `positions_from` (below);
 and any layer may take `rests_on: "floor"`, which puts its lowest
-point on `y = 0` (the tanks of a surface array).
+point on `y = 0` (the tanks of a surface array). A `box` whose depth is not
+printed takes `sheet: true` (no `length`, placed by `at.z`: a thin sheet is drawn and
+no depth is said); a `box` that stands for an open frame whose opening is not printed
+takes `opening_not_drawn: true` (drawn see-through). Layers that are alike may share a
+`group` (the words of one row, for example "14 air coils"): one row in the list and one
+sentence in the text. The file may hold a `size_note` (`text`, `sources`, `quote`,
+`locator`) saying what the drawn size is not, shown with the model, in the text and in
+the page's description. A plane stack whose count has a `display` naming other things
+than planes ("28 blocks") is said in those words; a stack filling the space of a stack
+with more planes is drawn as outlines. In a `forward-spectrometer` the envelope's
+length is not compared with the layers, because it does not start at the collision point.
 
 *Dimensions.* Each entry of `dims` has exactly one of three forms: (1) an Atlas
 quantity with `sources`, `quote` and `locator`; (2) `{"from_spec": "<key>"}`, the

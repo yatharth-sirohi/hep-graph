@@ -249,7 +249,7 @@
           "dimension": "length",
           "display": "~5 m",
           "locator": "arXiv:hep-ex/0412046, section 3.2.1",
-          "note": "From a 2004 status report; the detector paper does not state the position.",
+          "note": "From a 2004 status report; the detector paper does not state the position. The iron yoke is assumed to be centred at the same place.",
           "quote": "The warm magnet has an aluminium conductor and is centred at z ∼ 5m.",
           "sources": [
             "src:lhcb-status-perret-arxiv-2004"
@@ -279,15 +279,14 @@
           "approx": false,
           "confidence": "verified",
           "dimension": "length",
-          "display": "5 m",
-          "locator": "JINST 3 S08005, table 4.1, Measured main parameters of the LHCb magnet",
-          "note": "Table 4.1. A label of 2700 mm on figure 4.1 measures a part of the yoke, not this length.",
-          "quote": "Overall dimensions H x V x L … 11m x 8 m x 5 m",
+          "display": "2700 mm",
+          "locator": "JINST 3 S08005, figure 4.1, Perspective view of the LHCb dipole magnet (units in mm)",
+          "note": "A label on the drawing, along the beam, at the iron yoke. Table 4.1 gives 5 m as the magnet's overall length. The yoke is assumed centred at the magnet's centre.",
           "sources": [
             "src:colliders-lhc-lhcb-detector-jinst-2008"
           ],
-          "unit": "m",
-          "value": 5,
+          "unit": "mm",
+          "value": 2700,
           "verified_at": "2026-12-22"
         },
         "width": {
@@ -307,10 +306,11 @@
         }
       },
       "id": "magnet",
-      "name": "Dipole magnet",
+      "name": "Dipole magnet, iron yoke",
+      "opening_not_drawn": true,
       "role": "magnet",
       "shape": "box",
-      "what": "A warm magnet whose vertical field bends charged particles sideways; the bend gives their momentum. Its central opening is not drawn."
+      "what": "A warm magnet whose vertical field bends charged particles sideways; the bend gives their momentum. The box is its iron yoke, assumed centred on the magnet; the whole magnet is 5 m long."
     },
     {
       "at": {
@@ -346,21 +346,6 @@
           "value": 4850,
           "verified_at": "2026-12-22"
         },
-        "length": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "4.9 mm",
-          "locator": "JINST 3 S08005, section 5.3.1, Detector layout",
-          "note": "One straw's width: the depth of a station is not printed, so the sheet is that thin.",
-          "quote": "two staggered layers (monolayers) of drift-tubes with inner diameters of 4.9 mm",
-          "sources": [
-            "src:colliders-lhc-lhcb-detector-jinst-2008"
-          ],
-          "unit": "mm",
-          "value": 4.9,
-          "verified_at": "2026-12-22"
-        },
         "width": {
           "approx": false,
           "confidence": "verified",
@@ -381,6 +366,7 @@
       "name": "Tracking stations T1 to T3",
       "role": "tracker",
       "shape": "box",
+      "sheet": true,
       "what": "Straw tubes and silicon strips measure tracks behind the magnet. One thin sheet stands for all three stations, at the centre of the outer tracker; their separate places are not printed."
     },
     {
@@ -401,7 +387,6 @@
           "verified_at": "2026-12-22"
         }
       },
-      "beyond_envelope": "The published 21 m length is not centred on the collision point; the outline is drawn centred, so this part reaches past it.",
       "dims": {
         "half_height": {
           "approx": false,
@@ -432,31 +417,16 @@
           "unit": "cm",
           "value": 384,
           "verified_at": "2026-12-22"
-        },
-        "length": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "5 mm",
-          "locator": "JINST 3 S08005, section 6.3, Multi-wire proportional chambers",
-          "note": "One gas gap: a station's depth is not printed, so the sheet is that thin.",
-          "quote": "symmetrically placed in a 5 mm gas gap",
-          "sources": [
-            "src:colliders-lhc-lhcb-detector-jinst-2008"
-          ],
-          "unit": "mm",
-          "value": 5,
-          "verified_at": "2026-12-22"
         }
       },
       "id": "m1",
       "name": "Muon station M1",
       "role": "muon_system",
       "shape": "box",
+      "sheet": true,
       "what": "Gas chambers in front of the calorimeters. They sharpen the first estimate of a muon's momentum. Drawn as one thin sheet."
     },
     {
-      "beyond_envelope": "The published 21 m length is not centred on the collision point; the outline is drawn centred, so this part reaches past it.",
       "dims": {
         "height": {
           "approx": false,
@@ -495,7 +465,7 @@
           "bound": "ecal.z0"
         }
       },
-      "ghost_reason": "No position is printed. It sits between the first muon station and the electromagnetic calorimeter, in a space the paper calls 180 mm.",
+      "ghost_reason": "No position is printed. The paper gives it only 180 mm, less than drawn here, because M1 is drawn as a thin sheet.",
       "id": "spd-ps",
       "name": "Scintillator pad and preshower (SPD/PS)",
       "role": "em_calorimeter",
@@ -503,7 +473,6 @@
       "what": "Two planes of scintillator pads with a lead sheet between them. They help tell electrons, photons and pions apart before the calorimeter."
     },
     {
-      "beyond_envelope": "The published 21 m length is not centred on the collision point; the outline is drawn centred, so this part reaches past it.",
       "dims": {
         "height": {
           "approx": false,
@@ -605,7 +574,6 @@
       "what": "A wall of lead and scintillator tiles that stops electrons and photons and measures their energy."
     },
     {
-      "beyond_envelope": "The published 21 m length is not centred on the collision point; the outline is drawn centred, so this part reaches past it.",
       "dims": {
         "height": {
           "approx": false,
@@ -692,7 +660,6 @@
           "verified_at": "2026-12-22"
         }
       },
-      "beyond_envelope": "The published 21 m length is not centred on the collision point; the outline is drawn centred, so this part reaches past it.",
       "dims": {
         "half_height": {
           "approx": false,
@@ -723,28 +690,14 @@
           "unit": "cm",
           "value": 480,
           "verified_at": "2026-12-22"
-        },
-        "length": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "5 mm",
-          "locator": "JINST 3 S08005, section 6.3, Multi-wire proportional chambers",
-          "note": "One gas gap: a station's depth is not printed, so the sheet is that thin.",
-          "quote": "symmetrically placed in a 5 mm gas gap",
-          "sources": [
-            "src:colliders-lhc-lhcb-detector-jinst-2008"
-          ],
-          "unit": "mm",
-          "value": 5,
-          "verified_at": "2026-12-22"
         }
       },
       "id": "m2",
       "name": "Muon station M2",
       "role": "muon_system",
       "shape": "box",
-      "what": "Gas chambers behind thick iron. Muons are the particles that get this far. Drawn as one thin sheet."
+      "sheet": true,
+      "what": "Gas chambers just behind the calorimeters, which stop most other particles. Muons get through. Drawn as one thin sheet."
     },
     {
       "at": {
@@ -764,7 +717,6 @@
           "verified_at": "2026-12-22"
         }
       },
-      "beyond_envelope": "The published 21 m length is not centred on the collision point; the outline is drawn centred, so this part reaches past it.",
       "dims": {
         "half_height": {
           "approx": false,
@@ -795,27 +747,13 @@
           "unit": "cm",
           "value": 518,
           "verified_at": "2026-12-22"
-        },
-        "length": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "5 mm",
-          "locator": "JINST 3 S08005, section 6.3, Multi-wire proportional chambers",
-          "note": "One gas gap: a station's depth is not printed, so the sheet is that thin.",
-          "quote": "symmetrically placed in a 5 mm gas gap",
-          "sources": [
-            "src:colliders-lhc-lhcb-detector-jinst-2008"
-          ],
-          "unit": "mm",
-          "value": 5,
-          "verified_at": "2026-12-22"
         }
       },
       "id": "m3",
       "name": "Muon station M3",
       "role": "muon_system",
       "shape": "box",
+      "sheet": true,
       "what": "Gas chambers behind thick iron. Muons are the particles that get this far. Drawn as one thin sheet."
     },
     {
@@ -836,7 +774,6 @@
           "verified_at": "2026-12-22"
         }
       },
-      "beyond_envelope": "The published 21 m length is not centred on the collision point; the outline is drawn centred, so this part reaches past it.",
       "dims": {
         "half_height": {
           "approx": false,
@@ -867,27 +804,13 @@
           "unit": "cm",
           "value": 556,
           "verified_at": "2026-12-22"
-        },
-        "length": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "5 mm",
-          "locator": "JINST 3 S08005, section 6.3, Multi-wire proportional chambers",
-          "note": "One gas gap: a station's depth is not printed, so the sheet is that thin.",
-          "quote": "symmetrically placed in a 5 mm gas gap",
-          "sources": [
-            "src:colliders-lhc-lhcb-detector-jinst-2008"
-          ],
-          "unit": "mm",
-          "value": 5,
-          "verified_at": "2026-12-22"
         }
       },
       "id": "m4",
       "name": "Muon station M4",
       "role": "muon_system",
       "shape": "box",
+      "sheet": true,
       "what": "Gas chambers behind thick iron. Muons are the particles that get this far. Drawn as one thin sheet."
     },
     {
@@ -908,7 +831,6 @@
           "verified_at": "2026-12-22"
         }
       },
-      "beyond_envelope": "The published 21 m length is not centred on the collision point; the outline is drawn centred, so this part reaches past it.",
       "dims": {
         "half_height": {
           "approx": false,
@@ -939,27 +861,13 @@
           "unit": "cm",
           "value": 594,
           "verified_at": "2026-12-22"
-        },
-        "length": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "5 mm",
-          "locator": "JINST 3 S08005, section 6.3, Multi-wire proportional chambers",
-          "note": "One gas gap: a station's depth is not printed, so the sheet is that thin.",
-          "quote": "symmetrically placed in a 5 mm gas gap",
-          "sources": [
-            "src:colliders-lhc-lhcb-detector-jinst-2008"
-          ],
-          "unit": "mm",
-          "value": 5,
-          "verified_at": "2026-12-22"
         }
       },
       "id": "m5",
       "name": "Muon station M5",
       "role": "muon_system",
       "shape": "box",
+      "sheet": true,
       "what": "Gas chambers behind thick iron. Muons are the particles that get this far. Drawn as one thin sheet."
     }
   ],
@@ -967,7 +875,7 @@
   "not_drawn": [
     {
       "name": "Beam pipe",
-      "reason": "A 19 m chain of cones; the paper gives opening angles, not radii at stated places."
+      "reason": "A 19 m chain of four cones. The paper prints their lengths and some diameters (65 to 262 mm), but not where along the beam each one starts."
     },
     {
       "name": "RICH2",
@@ -975,11 +883,11 @@
     },
     {
       "name": "Iron muon filters",
-      "reason": "Iron walls 80 cm thick between the muon stations; no width, height or position is printed."
+      "reason": "Four iron walls, each 80 cm thick: three between stations M2 to M5 and one behind M5. No width, height or position is printed."
     },
     {
       "name": "Magnet coils and pole gap",
-      "reason": "The magnet is drawn as a solid block: the paper prints no size for the gap between its poles."
+      "reason": "Only the iron yoke is drawn, as a see-through box: the paper prints no size for the opening between its poles, or for the coils."
     }
   ],
   "schema": "hep-atlas/0.2",

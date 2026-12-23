@@ -14,21 +14,21 @@
     {
       "id": "source-field",
       "kind": "solenoid",
-      "peak": true,
+      "peak": false,
       "region": "source-tube",
       "value": {
         "approx": false,
         "confidence": "verified",
         "dimension": "magnetic_field",
-        "display": "3.6 T",
-        "locator": "arXiv:2103.04755, section 3.1 (PDF page 14)",
-        "note": "The design maximum. Table 1 of the same paper gives 2.52 T as the standard setting.",
-        "quote": "Superconducting solenoids generate a homogeneous magnetic field of up to 3.6 T",
+        "display": "2.52 T",
+        "locator": "arXiv:2103.04755, table 1, row 'Source magnetic field', column 'Standard Setting'",
+        "note": "The standard setting. The design report's value, and the most the magnets are built for, is 3.6 T.",
+        "quote": "The second column shows the current standard KATRIN operational settings ... 3.6 T 2.52 T",
         "sources": [
           "src:geo-kit-katrin-design-paper"
         ],
         "unit": "T",
-        "value": 3.6,
+        "value": 2.52,
         "verified_at": "2026-12-22"
       }
     },
@@ -113,7 +113,7 @@
       "name": "Tritium source tube",
       "role": "target_volume",
       "shape": "tube",
-      "what": "Cold tritium gas in this narrow tube decays. The energies of the released electrons carry the clue to the neutrino mass."
+      "what": "Cold tritium gas in this narrow tube decays, releasing electrons that carry the clue to the neutrino mass. The pumping sections and pre-spectrometer, which fill the gap to the big tank, are not drawn."
     },
     {
       "axis": "z",
@@ -123,6 +123,21 @@
         },
         "length": {
           "from_spec": "main_spectrometer_length"
+        },
+        "wall": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "32 mm",
+          "locator": "arXiv:2103.04755, section 5.2, paragraph before 5.2.1",
+          "note": "",
+          "quote": "led to a wall thickness of 10 mm for the PS and 32 mm for the MS",
+          "sources": [
+            "src:geo-kit-katrin-design-paper"
+          ],
+          "unit": "mm",
+          "value": 32,
+          "verified_at": "2026-12-22"
         }
       },
       "form": "cylinder",
@@ -130,7 +145,7 @@
       "name": "Main spectrometer vessel",
       "role": "cryostat",
       "shape": "vessel",
-      "what": "A huge vacuum tank with a retarding voltage. Only electrons with enough energy get through to be counted."
+      "what": "A vacuum tank whose voltage lets only the most energetic electrons through. The real tank narrows to cones at both ends; their length is not printed, so it is drawn as a cylinder."
     },
     {
       "at": {
@@ -198,6 +213,7 @@
           "verified_at": "2026-12-22"
         }
       },
+      "group": "14 air coils",
       "id": "air-coil-1",
       "name": "Air coil 1 of 14",
       "role": "magnet",
@@ -270,6 +286,7 @@
           "verified_at": "2026-12-22"
         }
       },
+      "group": "14 air coils",
       "id": "air-coil-2",
       "name": "Air coil 2 of 14",
       "role": "magnet",
@@ -342,6 +359,7 @@
           "verified_at": "2026-12-22"
         }
       },
+      "group": "14 air coils",
       "id": "air-coil-3",
       "name": "Air coil 3 of 14",
       "role": "magnet",
@@ -414,6 +432,7 @@
           "verified_at": "2026-12-22"
         }
       },
+      "group": "14 air coils",
       "id": "air-coil-4",
       "name": "Air coil 4 of 14",
       "role": "magnet",
@@ -486,6 +505,7 @@
           "verified_at": "2026-12-22"
         }
       },
+      "group": "14 air coils",
       "id": "air-coil-5",
       "name": "Air coil 5 of 14",
       "role": "magnet",
@@ -558,6 +578,7 @@
           "verified_at": "2026-12-22"
         }
       },
+      "group": "14 air coils",
       "id": "air-coil-6",
       "name": "Air coil 6 of 14",
       "role": "magnet",
@@ -630,6 +651,7 @@
           "verified_at": "2026-12-22"
         }
       },
+      "group": "14 air coils",
       "id": "air-coil-7",
       "name": "Air coil 7 of 14",
       "role": "magnet",
@@ -702,6 +724,7 @@
           "verified_at": "2026-12-22"
         }
       },
+      "group": "14 air coils",
       "id": "air-coil-8",
       "name": "Air coil 8 of 14",
       "role": "magnet",
@@ -774,6 +797,7 @@
           "verified_at": "2026-12-22"
         }
       },
+      "group": "14 air coils",
       "id": "air-coil-9",
       "name": "Air coil 9 of 14",
       "role": "magnet",
@@ -846,6 +870,7 @@
           "verified_at": "2026-12-22"
         }
       },
+      "group": "14 air coils",
       "id": "air-coil-10",
       "name": "Air coil 10 of 14",
       "role": "magnet",
@@ -918,6 +943,7 @@
           "verified_at": "2026-12-22"
         }
       },
+      "group": "14 air coils",
       "id": "air-coil-11",
       "name": "Air coil 11 of 14",
       "role": "magnet",
@@ -990,6 +1016,7 @@
           "verified_at": "2026-12-22"
         }
       },
+      "group": "14 air coils",
       "id": "air-coil-12",
       "name": "Air coil 12 of 14",
       "role": "magnet",
@@ -1062,6 +1089,7 @@
           "verified_at": "2026-12-22"
         }
       },
+      "group": "14 air coils",
       "id": "air-coil-13",
       "name": "Air coil 13 of 14",
       "role": "magnet",
@@ -1134,6 +1162,7 @@
           "verified_at": "2026-12-22"
         }
       },
+      "group": "14 air coils",
       "id": "air-coil-14a",
       "name": "Air coil 14 of 14, winding a",
       "role": "magnet",
@@ -1206,6 +1235,7 @@
           "verified_at": "2026-12-22"
         }
       },
+      "group": "14 air coils",
       "id": "air-coil-14b",
       "name": "Air coil 14 of 14, winding b",
       "role": "magnet",
@@ -1360,12 +1390,16 @@
   "level": "layered",
   "not_drawn": [
     {
+      "name": "Conical ends of the main spectrometer",
+      "reason": "The tank narrows to a cone at each end, but the papers read print no length for the cones."
+    },
+    {
       "name": "Rear system and rear wall",
       "reason": "No position along the beam line was found."
     },
     {
       "name": "Differential and cryogenic pumping sections",
-      "reason": "Their lengths and magnet positions are published, but no outer width or diameter."
+      "reason": "Magnet positions are published. The cryogenic section's cryostat is 7 m long and 4 m high, but no width is printed."
     },
     {
       "name": "Pre-spectrometer",
@@ -1373,7 +1407,7 @@
     },
     {
       "name": "Other superconducting magnets",
-      "reason": "The source, pumping and pre-spectrometer magnets have positions but no published outer size."
+      "reason": "The source magnets share a 16 m long cryostat, but no width or height is printed; the others have positions but no outer size."
     },
     {
       "name": "Focal plane detector, shield and veto",
@@ -1385,7 +1419,7 @@
     },
     {
       "name": "Earth-field compensation coils",
-      "reason": "Loops of wire, not a solid part."
+      "reason": "Loops of single cables on a cylinder around the tank, too thin to draw."
     },
     {
       "name": "Calibration, monitoring and control",
@@ -1397,6 +1431,14 @@
     }
   ],
   "schema": "hep-atlas/0.2",
+  "size_note": {
+    "locator": "arXiv:2103.04755, caption of figure 1",
+    "quote": "The overall length of the setup is about 70 m.",
+    "sources": [
+      "src:geo-kit-katrin-design-paper"
+    ],
+    "text": "The size given is of the parts drawn. The whole beam line is about 70 m long."
+  },
   "slug": "katrin",
   "template": "long-spectrometer",
   "type": "detector_model"

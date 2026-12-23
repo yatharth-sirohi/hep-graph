@@ -561,7 +561,7 @@ const noWebGL = () => {
       assert.ok(inked(png, [0.15, 0.7]) > 0.05, `only ${inked(png, [0.15, 0.7])} of the figure area is drawn`);
       const lines = (await page.evaluate(() => window.__hepAtlasExport.last.footerLines)).join('\n');
       assert.match(lines, /CMS as described in its 2008 detector paper/);
-      assert.match(lines, /Faint parts have no sourced size\./);
+      assert.match(lines, /Faint parts have no fully sourced size\./);
       assert.match(lines, /Source: The CMS experiment at the CERN LHC\. https?:/);
       assert.equal(await page.locator('.export-holder').count(), 0, 'the holder is removed');
     }

@@ -91,3 +91,42 @@ def test_solid_containers_without_a_wall_are_seen_through():
                 ".map(([k, b]) => [k, S.seeThroughIds(b)]))));", bundles)
     assert got == {"nested": ["cryostat", "hall"], "walled": [], "vessel": [], "bored": [],
                    "discs": [], "sensors": ["water"]}
+
+
+def test_a_forward_spectrometer_is_walked_down_its_beam():
+    got = _node("console.log(JSON.stringify([0, 0.5, 1].map((f) => S.forwardWalkPoint(f, 20, 0.6))));")
+    assert [p["distance"] for p in got] == [0, 12.5, 25]
+    for point in got:
+        assert point["eye"][2] == point["at"][2] == point["distance"]
+        x, y = point["at"][:2]
+        assert x > 0.325 and y > 0 and (x * x + y * y) ** 0.5 < 0.55  # past a beam hole, in the VELO
+
+
+def test_a_stack_filling_another_is_drawn_as_outlines():
+    def stack(name, count, half, z=30):
+        return _layer(name, {"kind": "planes", "axis": "z", "count": count, "x0": -half, "x1": half,
+                             "y0": -half, "y1": half, "z0": -z, "z1": z})
+
+    cases = {"nova": [stack("planes", 400, 7.75), stack("blocks", 28, 7.8)],
+             "apart": [stack("one", 40, 2, 1), stack("two", 4, 7, 30)]}
+    got = _node("const G = await import(" + json.dumps((MODEL3D / "shapes.js").as_uri()) + ");\n"
+                "console.log(JSON.stringify(Object.fromEntries(Object.entries(input)"
+                ".map(([k, l]) => [k, G.outlineOnlyIds({layers: l})]))));", cases)
+    assert got == {"nova": ["blocks"], "apart": []}
+
+
+def test_open_frames_peak_fields_and_grouped_rows():
+    body = ("const D = await import(" + json.dumps((MODEL3D / "describe.js").as_uri()) + ");\n"
+            "console.log(JSON.stringify({through: S.seeThroughIds(input.bundle),"
+            " fields: input.fields.map(D.fieldText),"
+            " rows: D.listRows(input.rows).map((r) => r.group ? [r.group, r.layers.length] : r.layer.id),"
+            " ghosts: input.ghosts.map(D.ghostWords)}));")
+    got = _node(body, {
+        "bundle": {"layers": [_layer("yoke", _box(3, open=True))]},
+        "fields": [{"peak": True, "quantity": {"display": "3.6 T"}},
+                   {"peak": False, "quantity": {"display": "2.52 T"}}],
+        "rows": [{"id": "a"}, {"id": "b", "group": "g"}, {"id": "c", "group": "g"}],
+        "ghosts": [{"facts": [{"label": "Width"}]}, {"facts": [{"label": "Position along z"}]}],
+    })
+    assert got == {"through": ["yoke"], "fields": ["up to 3.6 T", "2.52 T"], "rows": ["a", ["g", 2]],
+                   "ghosts": ["Size only partly sourced.", "Size not sourced."]}

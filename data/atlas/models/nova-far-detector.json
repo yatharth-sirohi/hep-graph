@@ -21,7 +21,7 @@
           "dimension": "count",
           "display": "896 planes",
           "locator": "arXiv:2512.20294, section on the NOvA far detector (PDF page 3)",
-          "note": "Alternately upright and flat. Each plane is 12 modules of 32 cells (arXiv:1807.02665). Cells are given as 3.9 x 6.6 cm here and in arXiv:1807.02665, 4 x 6 cm in arXiv:2001.07240 and 3.6 x 5.6 cm in arXiv:1710.03891.",
+          "note": "The tubes run vertically in one plane and horizontally in the next. Each plane is 12 modules of 32 cells (arXiv:1807.02665). Cells are given as 3.9 x 6.6 cm here and in arXiv:1807.02665, 4 x 6 cm in arXiv:2001.07240 and 3.6 x 5.6 cm in arXiv:1710.03891.",
           "quote": "It is a segmented tracking calorimeter, of dimensions 15.5 m × 15.5 m × 59.8 m, with 896 planes of 384 PVC cells",
           "sources": [
             "src:nova-arxiv-2025-monopole-search"
@@ -44,7 +44,7 @@
       "name": "Tracking calorimeter planes",
       "role": "target_volume",
       "shape": "plane_stack",
-      "what": "Planes of long plastic tubes filled with liquid scintillator, alternately upright and flat. Particles leave flashes of light that show their paths."
+      "what": "Upright planes of long plastic tubes filled with liquid scintillator. The tubes run up and down in one plane and side to side in the next. Flashes of light in them show a particle's path."
     },
     {
       "dims": {
@@ -158,8 +158,8 @@
       "reason": "It banks three sides of the building; no size is printed."
     },
     {
-      "name": "Upright and flat planes as separate sets",
-      "reason": "The papers say the planes alternate but print no count of each."
+      "name": "Direction of the tubes in each plane",
+      "reason": "Half the planes have vertical tubes and half horizontal (32 of each in every 64-plane di-block). The drawing shows fewer planes than are real, so the two kinds are not told apart."
     }
   ],
   "schema": "hep-atlas/0.2",
