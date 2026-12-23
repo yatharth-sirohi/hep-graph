@@ -381,7 +381,8 @@ class _Reader:
             self.error('model-shape', tokens, f'needs one of {", ".join(keys)}')
         return given[0] if len(given) == 1 else None
 
-    def check_groups(self, shape: str, form: str | None, dims: dict, tokens: tuple, envelope: bool) -> None:
+    def check_groups(self, shape: str, form: str | None, dims: dict, tokens: tuple, envelope: bool,
+                     stack: str = 'z') -> None:
         """Which dimensions a shape must and may have, before any value is read."""
         def need(*keys):
             for key in keys:
@@ -395,7 +396,7 @@ class _Reader:
             chosen = self.one_of(dims, keys, tokens)
             if z and chosen in ('z_to', 'depth') and 'z_from' not in dims:
                 self.error('model-shape', tokens, f'`{chosen}` needs `z_from`')
-            if z and 'z_from' in dims and chosen == f'half_{full}':
+            if (z or full == 'length') and 'z_from' in dims and chosen == f'half_{full}':
                 self.error('model-shape', tokens, '`half_length` is symmetric: it cannot take `z_from`')
 
         if shape == 'sphere' or (shape == 'vessel' and form == 'sphere'):
@@ -446,6 +447,14 @@ class _Reader:
             along('width')
             along('height')
             along('length', pair=False)
+        elif shape == 'plane_stack':
+            need('count')
+            for full, axis in (('width', 'x'), ('height', 'y'), ('length', 'z')):
+                if axis != stack or 'pitch' not in dims:
+                    along(full, pair=False)
+                elif full in dims or f'half_{full}' in dims:
+                    self.error('model-shape', tokens, f'planes stacked along {stack} take `pitch` or '
+                               f'`{full}`, not both')
         elif shape == 'string_array':
             need('strings', 'depth_top', 'depth_bottom', 'spacing')
         elif shape == 'surface_array':
@@ -658,7 +667,8 @@ class _Reader:
         for key in unknown:
             self.error('model-shape', (*tokens, 'dims', key), f'a {shape} has no dimension `{key}`')
         before = len(self.problems)
-        self.check_groups(shape, layer.get('form'), dims, (*tokens, 'dims'), envelope)
+        self.check_groups(shape, layer.get('form'), dims, (*tokens, 'dims'), envelope,
+                          layer.get('axis', 'z'))
         if unknown or len(self.problems) > before:
             return None
 
@@ -1011,7 +1021,8 @@ class _Reader:
         return {'gev': _round(number * scale[node['unit']] / scale['GeV']), 'quantity': _fact(node)}
 
     def cross_rules(self, rows: list, layers: list) -> None:
-        geoms = {layer['id']: layer['geom'] for layer in layers}
+        # An id or a role of the wrong type already has its finding; it must not stop the others.
+        geoms = {str(layer['id']): layer['geom'] for layer in layers}
         if self.envelope:
             low, high = geom_bounds(self.envelope['geom'])
             for index, layer in enumerate(layers):
@@ -1033,7 +1044,7 @@ class _Reader:
         sourced = [layer for layer in layers if not layer['ghost']]
         level = self.record.get('level')
         if level == _LAYERED_LEVEL:
-            roles = {layer['role'] for layer in sourced}
+            roles = {str(layer['role']) for layer in sourced}
             if len(sourced) < 2:
                 self.error('model-level', ('level',), 'a layered model needs at least two fully sourced layers')
             elif len(sourced) < 4 or len(roles) < 3:

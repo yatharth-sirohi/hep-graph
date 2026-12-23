@@ -160,13 +160,19 @@ def only_one_solid(rec):
 RULES = {
     "model-type": [put("level", "full"), drop("not_drawn"), put("extra", 1), put("template", "barrel")],
     "model-detector": [put("detector_id", "detector:atlas"), put("slug", "atlas")],
-    "model-layer-id": [put("layers", 1, "id", "tracker"), put("layers", 1, "id", "envelope")],
-    "model-role": [put("layers", 0, "role", "counter")],
+    "model-layer-id": [put("layers", 1, "id", "tracker"), put("layers", 1, "id", "envelope"),
+                       put("layers", 1, "id", [])],
+    "model-role": [put("layers", 0, "role", "counter"), put("layers", 0, "role", {})],
     "model-shape": [
         put("layers", 0, "shape", "torus"), put("layers", 0, "dims", "gap", q(1)), drop("layers", 0, "axis"),
         put("layers", 0, "dims", "d_in", q(1)), drop("layers", 0, "dims", "length"),
         put("layers", 1, "dims", "z_from", q(1)), put("layers", 0, "faces", 1), put("layers", 0, "on", "ecal"),
         add(layer("v", "vessel", {"d_in": q(1), "length": q(1)})),
+        add(layer("p", "plane_stack", {"width": q(1), "height": q(1), "length": q(1)})),  # no count
+        add(layer("p", "plane_stack", {"width": q(1), "height": q(1), "length": q(1), "pitch": q(1),
+                                       "count": count(3)})),
+        add(layer("p", "plane_stack", {"width": q(1), "half_width": q(1), "height": q(1), "length": q(1),
+                                       "count": count(3)})),
     ],
     "model-dimension": [
         put("layers", 0, "dims", "r_in", "value", -1), put("layers", 0, "dims", "r_in", "value", 0),
@@ -206,6 +212,86 @@ def test_rule(atlas, context, rule, mutate):
     mutate(rec)
     errors = {found for found, _, level in findings(atlas, context, rec) if level == "error"}
     assert errors == {rule}
+
+
+def box(dims=(), **extra):
+    """A box along the beam line, inside the made-up envelope."""
+    return add(layer("b", "box", {"width": q(2), "height": q(2), "length": q(1), **dict(dims)}, **extra))
+
+
+def on_host(face="inner", **host):
+    """Sensors on a new tube layer that takes `host` as extra fields, or on a ball."""
+    def mutate(rec):
+        if face == "ends":
+            rec["layers"].append(layer("h", "sphere", {"d_out": q(1)}))
+        else:
+            dims = dict(host.get("dims", {}))
+            rec["layers"].append(layer("h", "tube", {"r_out": q(1), "z_from": q(1), "depth": q(1), **dims},
+                                       **{k: v for k, v in host.items() if k != "dims"}))
+        rec["layers"].append(layer("s", "surface_units", {"on": "h", "count": count(4)}, face=face))
+    return mutate
+
+
+HOLE = {"width": q(3), "height": q(1)}
+SECTOR = {"phi_from": q(10, "deg", "angle"), "phi_to": q(5, "deg", "angle")}
+
+# The narrower conditions inside a rule, each of which needs its own case.
+FORMS = {
+    "model-order": [
+        box(hole=HOLE),  # wider than the box
+        add(layer("s", "tube", {"r_out": q(1), "length": q(1), **SECTOR})),
+        add(layer("p", "plane_stack", {"width": q(1), "height": q(1), "length": q(1), "count": count(1)})),
+    ],
+    "model-bound": [on_host(repeat={"mirror": True}), on_host("ends"),
+                    on_host(dims={"phi_from": q(0, "deg", "angle"), "phi_to": q(90, "deg", "angle")})],
+    "model-field": [lambda rec: rec["field"].__setitem__(
+        0, {"id": "f", "region": "solenoid", "kind": "solenoid", "peak": False,
+            "integral": q(4, "T m", "field_integral")})],
+    "model-shape": [
+        box({"wall": q(10, "cm")}, hole={"width": q(1), "height": q(1)}),
+        box({"z_from": q(0)}, at={"z": q(1)}),
+        box(at={"y": q(1)}, rests_on="floor"),
+        add(layer("v", "vessel", {"d_in": q(1), "d_out": q(2), "wall": q(1, "cm"), "length": q(1)},
+                  form="cylinder")),
+        add(layer("t", "tube", {"r_out": q(1), "depth": q(1)})),
+    ],
+    "model-dimension": [add(layer("p", "plane_stack", {"width": q(1), "height": q(1), "length": q(1),
+                                                       "count": count(2.5)}))],
+}
+
+
+@pytest.mark.parametrize("rule, mutate", [
+    pytest.param(rule, mutate, id=f"{rule}-{i}") for rule, list_ in FORMS.items() for i, mutate in enumerate(list_)])
+def test_rule_on_the_new_forms(atlas, context, rule, mutate):
+    rec = record()
+    mutate(rec)
+    errors = {found for found, _, level in findings(atlas, context, rec) if level == "error"}
+    assert errors == {rule}
+
+
+def test_sensors_may_be_listed_before_the_part_they_sit_on(atlas):
+    rec = record()
+    rec["layers"].insert(0, layer("pmts", "surface_units", {"on": "solenoid", "count": count(5)}, "photodetectors"))
+    assert geoms(atlas, rec)["pmts"]["on"] == "solenoid"
+
+
+def test_what_fire_refuses_and_what_the_text_and_notes_say(atlas):
+    rec = record()
+    rec["field"][0]["peak"] = True  # a peak is not the field a track bends in
+    assert built(atlas, rec)["fire"] == {"ok": False, "reason": "No sourced solenoid field."}
+    rec = record()  # a ghost tracker does not count, even between sourced radii
+    del rec["layers"][0]["dims"]["length"]
+    rec["layers"][0]["dims"].update(z_from={"bound": "solenoid.z0"}, z_to={"bound": "solenoid.z1"})
+    rec["layers"][0]["ghost_reason"] = "No length is printed."
+    rec["layers"][5]["dims"]["r_in"] = q(1.1)
+    assert "tracker" in built(atlas, rec)["fire"]["reason"]
+    rec = record()
+    rec["layers"].append(layer("fwd", "disk", {"r_out": q(1), "z_from": q(9), "depth": q(1)},
+                               "veto", repeat={"mirror": True}))
+    rec["layers"].append(layer("array", "surface_array", {"units": count(3), "spacing": q(1)}, "veto"))
+    out = built(atlas, rec)
+    assert "Fwd (veto): 2 m across and 1 m long, at both ends." in out["text"]
+    assert out["layers"][-1]["drawn_note"] == f"{models.NOTE_ARRAY} {models.NOTE_UNIT}"
 
 
 def test_level_and_overlap_warnings(atlas, context):
