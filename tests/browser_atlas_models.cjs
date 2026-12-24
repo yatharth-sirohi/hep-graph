@@ -653,9 +653,9 @@ const noWebGL = () => {
     }
     await go('detector-scale', '.view-body svg');
     assert.equal(await page.locator('#timeline-bar').isVisible(), true, 'back where the year is read');
-    // and on arrival, without scrolling: every figure's name is in sight
-    for (const slug of ['cms', 'lz']) {
-      const model = await open(`/atlas/view/model/${slug}`, PHONE);
+    // and on arrival, without scrolling: every figure's name is in sight, in the room too
+    for (const slug of ['model/cms', 'model/lz', 'room/cms,super-kamiokande']) {
+      const model = await open(`/atlas/view/${slug}`, PHONE);
       await state(model);
       const seen = await model.evaluate(() => ({
         bottom: document.querySelector('.view-host').getBoundingClientRect().bottom,
