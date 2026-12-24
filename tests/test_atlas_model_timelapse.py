@@ -74,6 +74,16 @@ def test_the_month_a_date_counts_from(bundles):
     assert alice["muon-dipole"]["text"] == "summer 2005" and alice["muon-dipole"]["month"] == "2005-08"
 
 
+def test_two_sources_that_disagree_give_the_later_month(bundles):
+    atlas = {l["id"]: l["installed"] for l in dated(bundles["atlas"])}
+    for part in ("solenoid", "lar-barrel", "tile-barrel"):  # one paper says October, the other November
+        assert atlas[part]["month"] == "2005-11" and "October 2005" in atlas[part]["note"]
+    for part in ("sct-endcaps", "trt-endcaps"):
+        assert atlas[part]["month"] == "2007-06" and "May 2007" in atlas[part]["note"]
+    cms = {l["id"]: l["installed"] for l in dated(bundles["cms"])}
+    assert cms["pixel-barrel"]["month"] == "2008-08" and "July 2008" in cms["pixel-barrel"]["note"]
+
+
 def test_icecube_counts_strings_season_by_season(bundles):
     count = next(l for l in dated(bundles["icecube"]) if l["id"] == "in-ice-array")["installed"]["count"]
     assert count["total"] == 86

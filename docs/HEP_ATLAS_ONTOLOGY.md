@@ -882,8 +882,8 @@ was installed, lowered into place, completed or first operated at its site.
 `confidence` and `verified_at` are required. Approval, funding, first physics
 data of the experiment, delivery to the laboratory, or the whole detector's
 completion used for one part are not installation dates: the source must name the
-part. A part with no source is left undated; a date is never worked out. A season is entered as the last month of the season, with the season in
-`display` and `confidence: derived`; a `note` is required when the quote does not
+part. A part with no source is left undated; a date is never worked out. A season
+is entered as the last month of the season, with the season in `display` and `confidence: derived`; a `note` is required when the quote does not
 print the year. Where two sources disagree, the later month is entered and the
 `note` gives the other.
 
