@@ -125,7 +125,10 @@ export function createTimelapse({ bundle, loadSources, reducedMotion, onChange, 
       Array.from({ length: count.total }, () => h('span')));
     return { count, words, marks, element: h('div', { class: 'm3-tally' }, [words, marks]) };
   });
-  const rows = steps(bundle).map((step) => {
+  const list = h('ol', { class: 'm3-steps' });
+  let rows = [];
+  // Built on the first opening: a closed time-lapse adds nothing to the page's own parts and sources.
+  const fill = () => { rows = steps(bundle).map((step) => {
     const go = h('button', { type: 'button', class: 'text-btn m3-step-date' }, step.text);
     go.addEventListener('click', () => { stop(); set(step.month, { byUser: true }); });
     const what = step.what.join('; ');
@@ -136,8 +139,9 @@ export function createTimelapse({ bundle, loadSources, reducedMotion, onChange, 
         label: `${step.text}: ${what}`, quote: step.quote, locator: step.locator, sourceIds: step.sources,
       }], loadSources),
     ]);
+    list.append(element);
     return { step, element };
-  });
+  }); };
   const undated = bundle.layers.filter((l) => !l.installed);
   // Under the picture, so that what moves and what moves it are seen together.
   const transport = h('div', { class: 'm3-transport', id: 'm3-transport', hidden: true }, [
@@ -155,7 +159,7 @@ export function createTimelapse({ bundle, loadSources, reducedMotion, onChange, 
       + 'says it was put in; how it was carried and assembled is not drawn. Parts under "not drawn" are '
       + `left out.${tallies.length ? ' The picture adds a group once all of it is in. Which units went in '
         + 'first is not drawn from data: the marks count them and are not positions.' : ''}`),
-    h('ol', { class: 'm3-steps' }, rows.map((r) => r.element)),
+    list,
     undated.length ? h('p', { class: 'm3-note', id: 'm3-undated' },
       `${NO_DATE}, so shown with the last dated step: ${undated.map((l) => l.name).join('; ')}.`) : null,
   ]);
@@ -175,6 +179,7 @@ export function createTimelapse({ bundle, loadSources, reducedMotion, onChange, 
     element.hidden = !month;
     transport.hidden = !month;
     if (!month) return;
+    if (!rows.length) fill();
     const at = monthNumber(month);
     slider.value = String(at);
     slider.setAttribute('aria-valuetext', monthWords(month));

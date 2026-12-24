@@ -92,6 +92,17 @@
         }
       },
       "id": "stations",
+      "installed": {
+        "confidence": "verified",
+        "date": "2010-12",
+        "locator": "arXiv 1207.6326, caption of figure 1",
+        "note": "The date is that of the finished array; the source gives no date for single stations.",
+        "quote": "The IceCube detector with its components DeepCore and IceTop in the final configuration (December 2010).",
+        "sources": [
+          "src:geo-polar-icetop-detector-paper-2013"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "IceTop surface stations",
       "positions_from": [
         "geometry:icetop-tanks-stations-01-27",

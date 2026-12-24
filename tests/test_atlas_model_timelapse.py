@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MODULE = ROOT / "static" / "atlas" / "js" / "views" / "model-timelapse.js"
 NODE = shutil.which("node")
 DATED = ("alice", "atlas", "cms", "icecube", "juno")
-TOO_FEW = ("katrin", "lhcb", "pierre-auger-observatory")
+TOO_FEW = ("icetop", "katrin", "lhcb", "pierre-auger-observatory")
 
 
 @pytest.fixture(scope="module")
