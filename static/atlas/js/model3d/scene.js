@@ -14,7 +14,7 @@ import { defaultFigures } from './figure-sizes.js';
 import { buildFigure, FIGURES, placeFigures } from './figures.js';
 import { floorY } from './flat.js';
 import { roleColour, stageColours } from './palette.js';
-import { geomBounds, layerAt, outlineOnlyIds, solidsOf } from './shapes.js';
+import { geomBounds, layerAt, outlineOnlyIds, outsideOutline, solidsOf } from './shapes.js';
 
 /** models.md item 23 / DECISIONS 23: the words for a container drawn see-through. */
 export const SEE_THROUGH_NOTE = 'Drawn see-through so the parts inside can be seen. Its wall thickness is not sourced here.';
@@ -893,7 +893,7 @@ export function createStage(container, {
 
   /** {fraction, distance, layer, where}: `layer` holds the eye (where: 'inside') or, down a
    * spectrometer's beam, the point looked at, or is what the eye faces ('facing'); outside
-   * every part and past the model's box, where is 'outside'. */
+   * every part and past the model's outline, where is 'outside'. */
   function walkState() {
     if (!walk) return null;
     const { local, distance } = walkPoint(walk.fraction);
@@ -909,7 +909,7 @@ export function createStage(container, {
       const [ex, , ez] = local.eye;
       const outside = ground
         ? Math.hypot(ex, ez) > Math.hypot(Math.max(-min[0], max[0]), Math.max(-min[2], max[2]))
-        : !beam && local.eye.some((v, i) => v < min[i] || v > max[i]);
+        : !beam && outsideOutline(first.bundle, local.eye);
       where = outside ? 'outside' : 'facing';
       if (!outside) {
         const id = pickAt(canvas.clientWidth / 2, canvas.clientHeight / 2);

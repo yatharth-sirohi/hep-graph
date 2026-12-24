@@ -724,6 +724,28 @@ export function containsPoint(geom, point) {
   }
 }
 
+/** The axis (0, 1 or 2) of a model whose outline is a cylinder, or null: its envelope is a
+ * tube or, with no envelope, a whole tube about the middle reaches as far out as anything. */
+function roundAxis({ envelope, layers, bounds: { min, max } }) {
+  const axisOf = (geom) => ({ x: 0, y: 1, z: 2 }[geom.axis ?? 'z']);
+  if (envelope) return envelope.geom.kind === 'tube' ? axisOf(envelope.geom) : null;
+  const reaches = ({ geom }) => geom.kind === 'tube' && geom.phi_from === undefined
+    && [0, 1, 2].every((i) => i === axisOf(geom) || (!(geom.at?.[i]) && geom.r1 >= 0.98 * Math.max(-min[i], max[i])));
+  const outer = layers.find(reaches);
+  return outer ? axisOf(outer.geom) : null;
+}
+
+/** Is the point past the model's outline? A cylinder is met by radius and length (the corners
+ * of its box are outside it), anything else by its box. */
+export function outsideOutline(bundle, point) {
+  const { min, max } = bundle.bounds;
+  const axis = roundAxis(bundle);
+  const past = (i) => point[i] < min[i] || point[i] > max[i];
+  if (axis === null) return point.some((_, i) => past(i));
+  const radius = Math.max(...[0, 1, 2].filter((i) => i !== axis).flatMap((i) => [-min[i], max[i]]));
+  return past(axis) || Math.hypot(...point.filter((_, i) => i !== axis)) > radius;
+}
+
 /** The innermost (smallest) visible layer of a built model holding the point, or null. */
 export function layerAt(bundle, point, hidden = new Set()) {
   let best = null;

@@ -544,6 +544,38 @@ console.log(JSON.stringify([
     ]
 
 
+def test_the_slider_says_in_a_part_only_from_inside_it() -> None:
+    got = _node(r"""
+const part = { name: 'Pixel tracker, barrel' };
+console.log(JSON.stringify(['inside', 'facing', 'outside'].flatMap((w) => [D.walkText(9.5, part, w), D.walkText(9.5, null, w)])));
+""")
+    assert got == [
+        "9.5 m, in the pixel tracker, barrel", "9.5 m, between parts",
+        "9.5 m, facing the pixel tracker, barrel", "9.5 m, between parts",
+        "9.5 m, outside the detector", "9.5 m, outside the detector",
+    ]
+    assert not [text for text in got[2:] if "in the" in text]
+    view = (ATLAS / "js" / "views" / "model.js").read_text(encoding="utf-8")
+    assert "walkText(metres, layer, where)" in view
+
+
+def test_a_cylinder_is_left_by_radius_not_by_the_corner_of_its_box() -> None:
+    bounds = {"min": [-4, -3, -4], "max": [4, 3, 4]}
+    tank = {"kind": "tube", "axis": "y", "r0": 0, "r1": 4, "z0": -3, "z1": 3}
+    box = {"kind": "box", "x0": -4, "x1": 4, "y0": -3, "y1": 3, "z0": -4, "z1": 4}
+    got = _node(r"""
+const eyes = [[3.5, 0, 3.5], [2, 0, 2], [0, 3.5, 0]];
+console.log(JSON.stringify(input.map((b) => eyes.map((e) => S.outsideOutline(b, e)))));
+""", [
+        {"bounds": bounds, "envelope": {"geom": tank}, "layers": []},
+        {"bounds": bounds, "layers": [{"geom": tank}]},
+        {"bounds": bounds, "envelope": {"geom": box}, "layers": [{"geom": tank}]},
+        {"bounds": bounds, "layers": [{"geom": {**tank, "r1": 1}}, {"geom": box}]},
+    ])
+    round_outline, box_outline = [True, False, True], [False, False, True]
+    assert got == [round_outline, round_outline, box_outline, box_outline]
+
+
 def test_the_pure_modules_import_no_three_and_touch_no_page() -> None:
     for module in MODULES:
         source = (MODEL3D / f"{module}.js").read_text(encoding="utf-8")
