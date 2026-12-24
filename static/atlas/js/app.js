@@ -284,6 +284,7 @@ async function main() {
   versionText.textContent = ` \u00b7 data version ${manifest.data_version || manifest.version || ''}, updated ${manifest.coverage_updated || manifest.build_date || ''}`;
   versionText.title = 'The version of the Atlas data on screen: cite it with anything you take from here';
   els.versionLabel.appendChild(versionText);
+  classroom.carryTheme(); // the coverage link above was made after classroom.init()
   if (manifest.fixture && manifest.banner) {
     els.bannerLabel.textContent = manifest.banner;
     els.bannerLabel.classList.remove('hidden');

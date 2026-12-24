@@ -479,7 +479,7 @@ function moveLongTexts() {
     moveInto(key, ensureSheetSection('phone-key-section', 'Key', { open: false, before: filtersSection }));
   }
   // The rest of the laptop's Menu, after the filters; the data version closes the sheet.
-  const more = ['#share-link', '#share-status', '#help-btn', '#menu-popover a.menu-row']
+  const more = ['#export-btn', '#share-link', '#share-status', '#help-btn', '#menu-popover a.menu-row']
     .flatMap((selector) => [...document.querySelectorAll(selector)])
     .filter((node) => !node.closest('.phone-section'));
   if (more.length) {
@@ -604,6 +604,14 @@ function activate() {
     const onHelp = () => closeToggled(SHEETS.filters, false);
     help.addEventListener('click', onHelp);
     undo.push(() => help.removeEventListener('click', onHelp));
+  }
+
+  // Save image opens its dialog, and the sheet steps out of its way.
+  const image = document.getElementById('export-btn');
+  if (image) {
+    const onImage = () => closeToggled(SHEETS.filters, false);
+    image.addEventListener('click', onImage);
+    undo.push(() => image.removeEventListener('click', onImage));
   }
 
   // Choosing a view from the sheet is the end of the sheet's job.
