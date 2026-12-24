@@ -3698,7 +3698,7 @@ async function openResultsControls(page) {
   await record("Beam through the Earth: reached from the beamline and experiment panels, search and a pasted link; Back, Escape, history and the year behave", async () => {
     const { ctx, p } = await viewContext();
     await p.goto(viewURL("#/beamline/lbnf"));
-    const cta = p.locator("#detail-panel .beam-section-link").first();
+    const cta = p.locator("#detail-panel .beam-section-link", { hasText: "Beam through the Earth" }).first();
     await cta.waitFor();
     assert.match(await cta.innerText(), /Beam through the Earth/);
     await cta.click();
@@ -3716,7 +3716,7 @@ async function openResultsControls(page) {
     await p.locator("#view-back").click();
     await p.locator("#detail-panel h2").waitFor();
     assert.match(new URL(p.url()).pathname, /^\/atlas\/beamline\/lbnf$/);
-    await p.locator("#detail-panel .beam-section-link").first().click();
+    await p.locator("#detail-panel .beam-section-link", { hasText: "Beam through the Earth" }).first().click();
     await p.locator("#view-host:not(.hidden) svg.bs-svg").first().waitFor();
     await p.keyboard.press("Escape");
     await p.locator("#detail-panel h2").waitFor();
