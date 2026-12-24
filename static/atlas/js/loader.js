@@ -246,6 +246,31 @@ export async function getLimits(plot) {
   return fetchJSON(bundlePath);
 }
 
+// ---- physics plots (A33) ------------------------------------------------
+/** One plot's bundle (`plots/<plot>.json`) with the points of one panel. A plot with several
+ * panels keeps each panel's points in a file of its own, fetched only when that panel is
+ * asked for (`panelId`, else the default panel). A plot the build did not write is an
+ * error marked `unknown`. */
+export async function getPlot(slug, panelId = null) {
+  const bundlePath = `plots/${slug}.json`;
+  if (!/^[a-z0-9-]+$/.test(slug) || slug === 'index' || !(await isBundleListed(bundlePath))) {
+    throw Object.assign(new Error(`The Atlas has no plot called \u201c${slug}\u201d.`), { unknown: true });
+  }
+  const bundle = await fetchJSON(bundlePath);
+  const wanted = panelId || bundle.default_panel;
+  const row = bundle.panels.find((panel) => panel.id === wanted);
+  if (!row || !row.bundle) return bundle;
+  const part = await fetchJSON(row.bundle);
+  return { ...bundle, panels: bundle.panels.map((panel) => (panel === row ? part.panel : panel)), papers: part.papers };
+}
+
+/** Which plots there are and which records appear on them (`plots/index.json`); empty
+ * when the data has none. */
+export async function getPlotIndex() {
+  if (!(await isBundleListed('plots/index.json'))) return { plots: [], experiments: {}, results: {} };
+  return fetchJSON('plots/index.json');
+}
+
 export async function getSearchEntries() {
   const raw = await fetchJSON('search.json');
   const entries = Array.isArray(raw) ? raw : (raw.entries || []);
@@ -345,6 +370,11 @@ export async function getLandOutline() {
 }
 
 // ---- walk-in detector models (A32): lazy, one bundle per detector ------------
+// ---- ride the beam (views/ride.js): the sourced constants it computes with.
+export async function getRideFacts() {
+  return fetchJSON('models/ride-facts.json');
+}
+
 /** `models/index.json`: `{ models: { slug: { name, template, level, size_text, … } } }`. */
 export async function getModelIndex() {
   if (!(await isBundleListed('models/index.json'))) throw new Error('this Atlas data has no detector models');
@@ -355,7 +385,7 @@ export async function getModelIndex() {
  * a reader can act on, never an empty model. */
 export async function getModel(slug) {
   const bundlePath = `models/${slug}.json`;
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || ['index', 'shaft-ride'].includes(slug)
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || ['index', 'shaft-ride', 'powers-of-ten', 'ride-facts'].includes(slug)
       || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
   }
@@ -366,4 +396,10 @@ export async function getModel(slug) {
 export async function getShaftRide() {
   if (!(await isBundleListed('models/shaft-ride.json'))) throw new Error('this Atlas data has no shaft ride points');
   return fetchJSON('models/shaft-ride.json');
+}
+
+// ---- powers of ten (A34): the lengths views/powers.js zooms through ------------
+export async function getScaleStops() {
+  if (!(await isBundleListed('models/powers-of-ten.json'))) throw new Error('this Atlas data has no lengths to zoom through');
+  return fetchJSON('models/powers-of-ten.json');
 }

@@ -801,7 +801,8 @@ which cannot be combined with `--check`, writes the drafts too for local work),
 history, `log` or `linear` for a plane; `label`), `y` (`kind` `linear` or `log`,
 `label`, `unit`, `domain` `null` or `[lo, hi]`, `offset`: the axis prints value
 minus offset and its label says so), `series` (`{id, label, style 0..5}`; style
-fixes colour and marker shape together), `lede` (at most 35 words), `read` (at
+fixes colour and marker shape together; `null` for a series that holds only bands
+or lines), `lede` (at most 35 words), `read` (at
 most 60) and `left_out`. Neither `lede` nor `read` holds an ASCII digit: a number
 on screen is a sourced point. One panel per y-quantity; a single panel is `main`.
 A published panel has at least 5 drawn points, at most one `average` band and at
@@ -815,20 +816,36 @@ combinations are marks in a series of their own, with `definition` "combination"
 `journal`, `title`; at least an arXiv number or a DOI), `date`, `date_kind`
 (`preprint`, the first arXiv version; else `publication`; else a sourced
 `announcement`), `date_quote`, `date_locator`, `sources`, `superseded_by` (a
-later file of the same experiment on the same plot, or `null`) and `points`.
+later file on the same plot, or `null`) and `points`.
+
+*Supersession* is worked out per point. A point may carry its own
+`superseded_by`; `"<slug>"` means its own series and `"<slug>#<series>"` the
+named one, and the point is shown as replaced only if that file draws a result
+there. A file of another experiment may replace it only where one of its points
+says so: `includes_data_of: ["<slug>", …]` with the paper's words in
+`includes_quote` and `includes_locator`. `run` names a run of one experiment;
+another run does not replace it without `includes_data_of`. `tag` tells two
+marks of one name apart. `maximal_mixing: true` puts a limit stated "for maximal
+mixing" at sin²2θ = 1, which is the definition, with a `note` saying so.
 
 *Point.* `key`, `panel`, `series`, `kind`, `unit` (the panel's, one of
 `schema.PLOT_UNITS`), `quote`, `locator`, `confidence`, `verified_at`;
 optionally `sources`, `note`, `definition` (which quantity exactly, at most 120
-characters), `priority` (0 to 3, labels) and `conversion`. `draw: false` with
+characters), `priority` (0 to 3, labels), `conversion` and `channel` (set only
+on a result of one decay channel, such as `diphoton`: two current results of one
+experiment in one series are warned about only when they name the same channel
+or both name none, and a result whose points all name a channel may be
+`superseded_by` a combination that names none even when the combination was made
+public first). `draw: false` with
 `why_not` keeps a paper in the table of what is not drawn: such a point may leave
-out the values, never the quote and the source. Limits are never given
+out the values, never the quote and the source, and may sit in a series that
+otherwise holds only bands (`style: null`). Limits are never given
 invented error bars.
 
 | `kind` | panel | fields |
 |---|---|---|
 | `value` | history | `value`, `as_written`, `uncertainties[]` (`{type: total\|stat\|syst\|theory\|other, minus, plus, as_written}`; `total` only when the paper prints one) |
-| `interval` | history | `lo`, `hi`, `level`, `as_written`, optional `value` |
+| `interval` | history | `lo`, `hi`, `level`, `as_written` (`[lower end, upper end]`), optional `value` with `value_as_written` |
 | `limit` | history | `value`, `side` (`upper`\|`lower`), `level`, `as_written` |
 | `curve` | plane | `segments` (`[[[x,y],...],...]`), `level`, `table`, and one of `excluded` or `allowed: true` |
 | `bound` | plane | `x`, `y` (a number or `[lo, hi]`; `null` in the pair: to the edge), `excluded`, `level`, `as_written_x`, `as_written_y` |
@@ -849,13 +866,29 @@ arithmetic (to the tolerance under "The number and its quote"). Rules
 (`schema.PLOT_CONVERSIONS`): `scale` (value times a factor: unit prefixes and
 powers of ten), `sin2-from-tan2`, `sin2-from-sin2-2theta-low` (lower octant, only
 when the paper states it), `sin2-from-degrees`, `ksvz-multiple` (a multiple of
-the KSVZ `line` point at the stated mass) and `mass-from-frequency` (m = h nu /
+the KSVZ `line` point at the stated mass), `model-line` (the paper says it
+excludes a named axion model and prints no number: `as_written` is the model's
+name, KSVZ or DFSZ, and the value is that model's `line` point at the stated
+mass, the heaviest of the range so that no bar claims more than the paper) and
+`mass-from-frequency` (m = h nu /
 c^2, with h and e quoted from a source). Uncertainties convert at both ends. A
 plane point names a conversion per axis, `conversion: {x?: ..., y?: ...}`. A
 converted point has `confidence: "derived"` and a `note`, except after `scale`.
 
-*The number and its quote.* `as_written` is a substring of the `quote`, copied
-and never tidied. It is parsed into a number (TeX, spaces and a trailing
+An axis of a plane panel may name its `unit` (`x.unit`) and a `domain`. A
+`bound` given as a pair has `as_written_x` / `as_written_y` of the same shape.
+A conversion's printed number is read from `as_written`; `inputs` holds the rest:
+`factor` (a power of ten), `frequency_unit` with `h` and `e` (each `{value,
+as_written, quote, locator, sources}`), or `line` (`"<file>#<key>"`) and `mass`.
+Two current files of one experiment in one series are warned about only when
+their `bound` mass ranges overlap (by more than a tenth of the narrower one) or
+when a point has no range: searches of different masses do not replace each other.
+The definition rules add `plot-bands` (the band limits above).
+
+*The number and its quote.* `as_written` is copied from the `quote`, never
+tidied, and is a whole number there: not a piece of a longer one, and not a
+number whose power of ten was left behind (unless the unit holds it or a
+conversion is stated). It is parsed into a number (TeX, spaces and a trailing
 uncertainty in brackets removed), any stated conversion is applied, and the
 result must equal the stored number to 1 part in 10^6, so a lost digit, an extra
 digit or a wrong power of ten fails.
@@ -867,6 +900,20 @@ of A31: `active_length`, `active_width`, `active_height` (a liquid-argon active
 volume), `tpc_diameter`, `tpc_height` (a xenon or argon TPC's active volume) and
 `station_spacing` (a surface array). `note` names the volume measured. A verified
 spec is never overwritten with a different number.
+
+**A34. Stretch data: the lengths of the powers-of-ten zoom (2026-12-22).**
+`data/atlas/models/powers-of-ten.json` has `type: "scale_stops"`. It holds only
+the lengths no other record holds: `cavern` (`name`; sourced `length`, `width`,
+`height` of the experiment cavern) and `earth` (`name`; sourced `mean_radius`,
+in `m` or `km`). Everything else is named, not copied: `detector_id` (its built
+model is drawn), `accelerator_id` (its sourced `circumference`),
+`ring_geometry_id` (the ring's outline) and `site_id` (where the outline is
+centred). The built outline is moved as a whole so that it passes through the
+site, because the detector stands on the beam; the page says by how much. `hepgraph/atlas/scale_stops.py` checks it with the layer models' rules
+for sourced values, plus `model-reference` (a named record is missing) and
+`model-outline` (the outline's length differs from the circumference by more than
+2 %). It is not a detector model: it has no page under `view/model/` and no row
+in the model index. A person's height, 1.8 m, is nominal and is not data.
 
 ## 0. Ground rules
 

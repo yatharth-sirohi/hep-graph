@@ -1,0 +1,72 @@
+{
+  "date": "2018-04-16",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1804.05750, submission history",
+  "date_quote": "Submitted on 16 Apr 2018 (v1)",
+  "experiment_id": "experiment:admx",
+  "experiment_name": null,
+  "label": "ADMX, first DFSZ sensitivity (2018)",
+  "paper": {
+    "arxiv": "1804.05750",
+    "doi": "10.1103/PhysRevLett.120.151301",
+    "journal": "Phys. Rev. Lett. 120, 151301 (2018)",
+    "title": "A Search for Invisible Axion Dark Matter with the Axion Dark Matter Experiment"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "2.66",
+        "2.81"
+      ],
+      "as_written_y": "DFSZ",
+      "confidence": "derived",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        },
+        "y": {
+          "inputs": {
+            "line": "qcd-axion-2015-coupling#dfsz",
+            "mass": 2.81e-06
+          },
+          "rule": "model-line"
+        }
+      },
+      "definition": "All of dark matter is axions; excludes the DFSZ model",
+      "excluded": "above",
+      "key": "dfsz",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1804.05750, introduction and results",
+      "note": "The paper prints no coupling: it excludes DFSZ axions. Drawn at the model line for 2.81 µeV, the heaviest mass of the range, so the bar claims no more than the paper.",
+      "panel": "main",
+      "quote": "masses between 2.66 and 2.81 µeV ... a 90% upper confidence limit on the axion photon coupling ... We are able to exclude both DFSZ axions distributed in the isothermal halo model that make up 100% of dark matter",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        2.66e-06,
+        2.81e-06
+      ],
+      "y": 4.25246666666e-16
+    }
+  ],
+  "result_id": "result:admx-dfsz-axion-search-2018",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ADMX 2018",
+  "slug": "admx-2018-axion",
+  "sources": [
+    "src:admx-dfsz-axion-search-2018"
+  ],
+  "superseded_by": "admx-2019-axion",
+  "type": "measurement"
+}

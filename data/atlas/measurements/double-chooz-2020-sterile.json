@@ -1,0 +1,41 @@
+{
+  "date": "2020-09-11",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2009.05515, submission history",
+  "date_quote": "Submitted on 11 Sep 2020 (v1)",
+  "experiment_id": "experiment:double-chooz",
+  "experiment_name": null,
+  "label": "Double Chooz (2020)",
+  "paper": {
+    "arxiv": "2009.05515",
+    "doi": "10.1140/epjc/s10052-021-09459-0",
+    "journal": "Eur. Phys. J. C 81, 775 (2021)",
+    "title": "Search for Signatures of Sterile Neutrinos with Double Chooz"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "electron",
+      "kind": "curve",
+      "locator": "arXiv:2009.05515, abstract",
+      "panel": "electron",
+      "quote": "No significant disappearance additionally to the conventional disappearance related to $\\theta_{13} $ is observed and correspondingly exclusion bounds on the sterile mixing parameter $\\theta_{14} $ as function of $ \\Delta m^2_{41} $ are obtained.",
+      "series": "reactor",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "why_not": "Gives a sensitivity in words but no limit; the exclusion contour is a figure."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Double Chooz 2020",
+  "slug": "double-chooz-2020-sterile",
+  "sources": [
+    "src:geo-chooz-dc-sterile-2021"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

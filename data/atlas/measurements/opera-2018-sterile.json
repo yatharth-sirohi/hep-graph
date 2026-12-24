@@ -1,0 +1,80 @@
+{
+  "date": "2018-03-30",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1803.11400, submission history",
+  "date_quote": "Submitted on 30 Mar 2018 (v1)",
+  "experiment_id": "experiment:opera",
+  "experiment_name": null,
+  "label": "OPERA, full data set (2018)",
+  "paper": {
+    "arxiv": "1803.11400",
+    "doi": null,
+    "journal": null,
+    "title": "Final results of the search for $\\nu_{\\mu} \\to \\nu_{e}$ oscillations with the OPERA detector in the CNGS beam"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "as_written_x": "0.021",
+      "as_written_y": [
+        "0.1",
+        null
+      ],
+      "confidence": "verified",
+      "definition": "Limit for large mass splittings",
+      "excluded": "right",
+      "key": "appearance-large-dm2",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1803.11400, abstract",
+      "panel": "appearance",
+      "quote": "At high $\\Delta m^{2}_{41}$ $( \\gtrsim 0.1~\\textrm{eV}^{2})$, an upper limit on $\\sin^2 2\\theta_{\\mu e}$ is set to 0.021 at 90% C.L. and $\\Delta m^2_{41} \\gtrsim 4 \\times 10^{-3}~\\textrm{eV}^{2}$ is excluded for maximal mixing",
+      "series": "exclusions",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": 0.021,
+      "y": [
+        0.1,
+        null
+      ]
+    },
+    {
+      "as_written_y": "4 \\times 10^{-3}",
+      "confidence": "verified",
+      "definition": "Limit on the mass splitting at maximal mixing",
+      "excluded": "above",
+      "key": "appearance-maximal-mixing",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1803.11400, abstract",
+      "maximal_mixing": true,
+      "note": "The paper says \"maximal mixing\", which means sin²2θ = 1.",
+      "panel": "appearance",
+      "quote": "At high $\\Delta m^{2}_{41}$ $( \\gtrsim 0.1~\\textrm{eV}^{2})$, an upper limit on $\\sin^2 2\\theta_{\\mu e}$ is set to 0.021 at 90% C.L. and $\\Delta m^2_{41} \\gtrsim 4 \\times 10^{-3}~\\textrm{eV}^{2}$ is excluded for maximal mixing",
+      "series": "exclusions",
+      "tag": "maximal mixing",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": 1,
+      "y": 0.004
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "OPERA 2018",
+  "slug": "opera-2018-sterile",
+  "sources": [
+    "src:plots-opera-2018"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

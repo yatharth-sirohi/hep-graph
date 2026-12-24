@@ -1,0 +1,64 @@
+{
+  "date": "2022-03-23",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2203.12152, submission history",
+  "date_quote": "Submitted on 23 Mar 2022",
+  "experiment_id": null,
+  "experiment_name": "ORGAN",
+  "label": "ORGAN phase 1a (2022)",
+  "paper": {
+    "arxiv": "2203.12152",
+    "doi": "10.1126/sciadv.abq3765",
+    "journal": "Science Advances, Vol 8, Issue 27, eabq3765, 6 Jul 2022",
+    "title": "Direct Search for Dark Matter Axions Excluding ALP Cogenesis in the 63-67 micro-eV Range, with The ORGAN Experiment"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "63.2",
+        "67.1"
+      ],
+      "as_written_y": "3 × 10−12",
+      "confidence": "verified",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        }
+      },
+      "definition": "All of dark matter is axions",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2203.12152, abstract",
+      "panel": "main",
+      "quote": "sets a new limit on the coupling of axions to two photons of gaγγ ≥ 3 × 10−12 GeV−1 over the mass range 63.2 to 67.1 µeV with 95% confidence",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        6.32e-05,
+        6.71e-05
+      ],
+      "y": 3e-12
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ORGAN 2022",
+  "slug": "organ-2022-axion",
+  "sources": [
+    "src:plots-organ-2022"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

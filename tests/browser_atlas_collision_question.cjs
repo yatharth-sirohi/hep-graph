@@ -1,4 +1,5 @@
 /* Question-first entry reuses the collision lab, predictor, sources and exporter. */
+const {openMenu,openStartMore}=require('./browser_support/atlas_shell.cjs');
 const {chromium,webkit}=require('playwright');const assert=require('node:assert/strict');
 const fs=require('node:fs');const path=require('node:path');const {openPrimary}=require('./browser_support/primary.cjs');
 const engine=process.env.HEP_BROWSER||'chromium',base=process.env.HEP_URL||'http://127.0.0.1:8876';
@@ -9,7 +10,7 @@ const question='Why do colliders reach higher collision energies?';
   const context=await browser.newContext({viewport:mobile?{width:360,height:780}:{width:1440,height:1000},...(mobile?{isMobile:true,hasTouch:true}:{}),reducedMotion:'reduce',acceptDownloads:true});
   const page=await context.newPage();active=page;size=mobile?'360':'desktop';page.setDefaultTimeout(30000);page.on('pageerror',e=>errors.push(e.message));
   const visit=u=>page.goto(u,{waitUntil:'networkidle'});
-  async function openStart(){if(!await page.locator('#start-card').isVisible())await page.locator('#start-here-link').click()}
+  async function openStart(){await openStartMore(page)}
   async function nativePresenterQuestion(title,address,blank=false){
    await visit(`${base}/atlas?data=generated&theme=projector&step=5&present=1&e=1.2&th=15&le=1#/tour/neutrino-beams-through-the-earth`);await page.locator('.tour-question').waitFor();await openStart();
    await page.keyboard.press('Escape');assert.equal(await page.locator('#start-card').isVisible(),false);assert.equal(new URL(page.url()).searchParams.get('present'),'1','Escape closes Start before the presenter');await openStart();
@@ -49,7 +50,7 @@ const question='Why do colliders reach higher collision energies?';
   await input.fill('1800');await input.press('Tab');const saved=page.url();
   // Same-URL goto with a hash can be same-document navigation. Open a copied link into a fresh document.
   await page.waitForLoadState('networkidle');await page.goto('about:blank');await visit(saved);await input.waitFor();assert.equal(await input.inputValue(),'1800');await visible(['.collision-lab .collision-plot']);assert.equal(await page.locator('#collision-answer').isVisible(),false);
-  const trigger=page.locator(mobile?'#phone-export-btn':'#export-btn');await trigger.focus();await page.keyboard.press('Enter');await page.locator('#export-popover').waitFor();assert.equal(await page.locator('#export-figure').inputValue(),'collision');
+  const trigger=page.locator(mobile?'#phone-export-btn':'#export-btn');if(!mobile)await openMenu(page);await trigger.focus();await page.keyboard.press('Enter');await page.locator('#export-popover').waitFor();assert.equal(await page.locator('#export-figure').inputValue(),'collision');
   await page.waitForFunction(()=>!document.querySelector('.export-download')?.disabled&&window.__hepAtlasExport?.last?.title==='Proton collision-energy model');
   const notes=(await page.evaluate(()=>window.__hepAtlasExport.last.footerLines)).join('\n');assert(notes.includes('E = 1800 GeV'));assert(notes.includes('/energy-frontier/collision'));
   if((engine==='chromium'&&!mobile)||(engine==='webkit'&&mobile)){const pending=page.waitForEvent('download');await page.locator('.export-download').focus();await page.keyboard.press('Enter');const download=await pending;const file=path.join(out,`${engine}-${size}-collision-question-export.png`);await download.saveAs(file);assert(fs.readFileSync(file).length>15000)}

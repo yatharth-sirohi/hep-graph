@@ -1,0 +1,48 @@
+{
+  "date": "2008-10-27",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0810.4746, submission history",
+  "date_quote": "Submitted on 27 Oct 2008",
+  "experiment_id": null,
+  "experiment_name": "ELEGANT VI",
+  "label": "ELEGANT VI (2008)",
+  "paper": {
+    "arxiv": "0810.4746",
+    "doi": "10.1103/PhysRevC.78.058501",
+    "journal": "Phys.Rev.C78:058501,2008",
+    "title": "Neutrino-less Double Beta Decay of 48Ca studied by CaF2(Eu) Scintillators"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "5.8 x 10^22",
+      "confidence": "verified",
+      "key": "ca48",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:0810.4746, abstract",
+      "note": "90% confidence level as stated in the preceding sentence of the abstract.",
+      "panel": "main",
+      "quote": "Combined with our previous data for 1553 kg days, we obtained more stringent limit of T > 5.8 x 10^22 year",
+      "series": "ca48",
+      "side": "lower",
+      "unit": "yr",
+      "value": 5.8e+22,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ELEGANT VI 2008",
+  "slug": "elegant-vi-2008-double-beta",
+  "sources": [
+    "src:plots-elegant-vi-2008"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

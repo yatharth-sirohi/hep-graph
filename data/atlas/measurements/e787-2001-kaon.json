@@ -1,0 +1,56 @@
+{
+  "date": "2001-11-28",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0111091, submission history",
+  "date_quote": "Submitted on 28 Nov 2001 (v1)",
+  "experiment_id": null,
+  "experiment_name": "E787",
+  "label": "BNL E787, two events (2001)",
+  "paper": {
+    "arxiv": "hep-ex/0111091",
+    "doi": "10.1103/PhysRevLett.88.041803",
+    "journal": null,
+    "title": "Further Evidence for the Decay K+ to pi+ neutrino-antineutrino"
+  },
+  "plot": "rare-kaon-decays",
+  "points": [
+    {
+      "as_written": "1.57",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 10
+        },
+        "rule": "scale"
+      },
+      "definition": "Two events, all E787 data to then",
+      "key": "bkpi",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0111091, abstract",
+      "panel": "charged",
+      "quote": "The branching ratio is B=1.57^{+1.75}_{-0.82} 10^{-10}",
+      "series": "bnl",
+      "uncertainties": [
+        {
+          "as_written": "^{+1.75}_{-0.82}",
+          "minus": 8.2,
+          "plus": 17.5,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-11",
+      "value": 15.7,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "E787 2001",
+  "slug": "e787-2001-kaon",
+  "sources": [
+    "src:plots-e787-2001"
+  ],
+  "superseded_by": "e949-2008-kaon",
+  "type": "measurement"
+}

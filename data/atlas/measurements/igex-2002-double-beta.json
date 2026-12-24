@@ -1,0 +1,48 @@
+{
+  "date": "2002-02-12",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0202026, submission history",
+  "date_quote": "Submitted on 12 Feb 2002",
+  "experiment_id": null,
+  "experiment_name": "IGEX",
+  "label": "IGEX, 117 mole yr (2002)",
+  "paper": {
+    "arxiv": "hep-ex/0202026",
+    "doi": "10.1103/PhysRevD.65.092007",
+    "journal": "Phys.Rev.D65:092007,2002",
+    "title": "The Igex 76ge Neutrinoless Double-Beta Decay Experiment: Prospects for Next Generation Experiments"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "1.57 \\times 10^{25}",
+      "confidence": "verified",
+      "definition": "117 mole yr, pulse-shape discrimination on the more recent data",
+      "key": "ge76",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/0202026, abstract",
+      "panel": "main",
+      "quote": "the lower bound on the half-life for neutrinoless double-beta decay of 76Ge is: $T_{1/2}(0\\nu)> 1.57 \\times 10^{25}$ yr (90% C.L.)",
+      "series": "ge76",
+      "side": "lower",
+      "unit": "yr",
+      "value": 1.57e+25,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "IGEX 2002",
+  "slug": "igex-2002-double-beta",
+  "sources": [
+    "src:plots-igex-2002"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

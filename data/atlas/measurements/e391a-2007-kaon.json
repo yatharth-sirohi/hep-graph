@@ -1,0 +1,47 @@
+{
+  "date": "2007-12-27",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0712.4164, submission history",
+  "date_quote": "Submitted on 27 Dec 2007 (v1)",
+  "experiment_id": null,
+  "experiment_name": "E391a",
+  "label": "E391a, second run (2007)",
+  "paper": {
+    "arxiv": "0712.4164",
+    "doi": "10.1103/PhysRevLett.100.201802",
+    "journal": null,
+    "title": "Search for the Decay $K^0_L \\to \\pi^0 \\nu \\bar{\\nu}$"
+  },
+  "plot": "rare-kaon-decays",
+  "points": [
+    {
+      "as_written": "6.7 \\times 10^{-8}",
+      "confidence": "verified",
+      "key": "bkl",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:0712.4164, abstract",
+      "panel": "neutral",
+      "quote": "An upper limit on the branching ratio for the decay was set to be $6.7 \\times 10^{-8}$ at the 90% confidence level",
+      "series": "e391a",
+      "side": "upper",
+      "unit": "",
+      "value": 6.7e-08,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "E391a 2007",
+  "slug": "e391a-2007-kaon",
+  "sources": [
+    "src:plots-e391a-2007"
+  ],
+  "superseded_by": "e391a-2009-kaon",
+  "type": "measurement"
+}

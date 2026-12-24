@@ -1,0 +1,64 @@
+{
+  "date": "2021-04-28",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2104.13798, submission history",
+  "date_quote": "Submitted on 28 Apr 2021 (v1)",
+  "experiment_id": null,
+  "experiment_name": "CAST-RADES",
+  "label": "CAST-RADES haloscope (2021)",
+  "paper": {
+    "arxiv": "2104.13798",
+    "doi": "10.1007/JHEP10(2021)075",
+    "journal": null,
+    "title": "First results of the CAST-RADES haloscope search for axions at 34.67 $\\mu$eV"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "34.6738",
+        "34.6771"
+      ],
+      "as_written_y": "4 × 10−13",
+      "confidence": "verified",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        }
+      },
+      "definition": "All of dark matter is axions",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "95% credibility",
+        "method": "bayesian",
+        "value": 0.95
+      },
+      "locator": "arXiv:2104.13798, abstract",
+      "panel": "main",
+      "quote": "An exclusion limit with a 95% credibility level on the axion-photon coupling constant of gaγ & 4 × 10−13 GeV−1 over a mass range of 34.6738 µeV < ma < 34.6771 µeV is set",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        3.46738e-05,
+        3.46771e-05
+      ],
+      "y": 4e-13
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CAST-RADES 2021",
+  "slug": "cast-rades-2021-axion",
+  "sources": [
+    "src:plots-cast-rades-2021"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

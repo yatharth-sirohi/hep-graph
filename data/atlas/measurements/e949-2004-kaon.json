@@ -1,0 +1,56 @@
+{
+  "date": "2004-03-23",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0403036, submission history",
+  "date_quote": "Submitted on 23 Mar 2004 (v1)",
+  "experiment_id": "experiment:e949",
+  "experiment_name": null,
+  "label": "BNL E949, three events (2004)",
+  "paper": {
+    "arxiv": "hep-ex/0403036",
+    "doi": "10.1103/PhysRevLett.93.031801",
+    "journal": "Phys.Rev.Lett.93:031801,2004",
+    "title": "Improved Measurement of the K+ to pi+ nu nubar Branching Ratio"
+  },
+  "plot": "rare-kaon-decays",
+  "points": [
+    {
+      "as_written": "1.47",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 10
+        },
+        "rule": "scale"
+      },
+      "definition": "Combined with E787",
+      "key": "bkpi",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0403036, abstract",
+      "panel": "charged",
+      "quote": "B(K+ to pi+ nu nubar)= 1.47 (+1.30, - 0.89) x 10-10 based on three events",
+      "series": "bnl",
+      "uncertainties": [
+        {
+          "as_written": "+1.30, - 0.89",
+          "minus": 8.9,
+          "plus": 13.0,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-11",
+      "value": 14.7,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "E949 2004",
+  "slug": "e949-2004-kaon",
+  "sources": [
+    "src:plots-e949-2004"
+  ],
+  "superseded_by": "e949-2008-kaon",
+  "type": "measurement"
+}

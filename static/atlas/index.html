@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="/atlas/research.css" />
     <link rel="stylesheet" href="/atlas/phone.css" />
     <link rel="stylesheet" href="/atlas/export.css" />
+    <link rel="stylesheet" href="/atlas/calm.css" />
     <link rel="stylesheet" href="/atlas/classroom.css" />
     <!-- Classic, render-blocking and tiny: it sets the theme (?theme=, or the remembered
          choice) and the embed class (?embed=1) before the first paint, so a projector or
@@ -30,25 +31,14 @@
     <a class="skip-link" href="#atlas-main">Skip to atlas</a>
     <!-- page:body -->
     <header class="atlas-header">
-      <a class="brand" href="/" aria-label="Back to HEP Graph">&larr; HEP Graph</a>
       <h1 class="atlas-title">HEP <b>Atlas</b></h1>
-      <!-- The view switcher: a segmented control in the header on a laptop; on a
-           phone (phone.js) the same element moves into the Views sheet. -->
-      <div id="mode-buttons" class="mode-buttons" role="group" aria-label="View">
-        <button type="button" class="mode-toggle is-active" data-mode="" aria-pressed="true" title="The globe: every facility in the Atlas on a 3D Earth">Globe</button>
-        <button type="button" class="mode-toggle" data-mode="topic" aria-pressed="false" title="Topics: browse by physics question, such as neutrino oscillations or dark matter">Topics</button>
-        <button type="button" class="mode-toggle" data-mode="results" aria-pressed="false" title="Results: what experiments found, landmarks first">Results</button>
-        <button type="button" class="mode-toggle" data-mode="docs" aria-pressed="false" title="Documents: design reports and other papers about the facilities and experiments">Documents</button>
-        <!-- Guided tours (js/tours.js). Hidden by app.js when the data build has no tours.json. -->
-        <button type="button" class="mode-toggle" id="tours-mode-btn" data-mode="tours" aria-pressed="false" title="Tours: short guided walks through the Atlas" hidden>Tours</button>
-      </div>
       <div class="search-wrap">
         <label for="atlas-search" class="visually-hidden">Search the atlas</label>
         <input
           id="atlas-search"
           type="text"
           autocomplete="off"
-          placeholder="Search facilities, experiments, results…"
+          placeholder="Search the Atlas"
           title="Find any facility, experiment, result or topic by name"
           role="combobox"
           aria-expanded="false"
@@ -59,15 +49,56 @@
         <span id="search-status" class="visually-hidden" role="status" aria-live="polite"></span>
       </div>
       <span id="fixture-banner" class="fixture-banner hidden" role="note"></span>
-      <!-- Key and Filters: two quiet buttons. The Key opens a compact popover;
-           Filters opens the left drawer (chrome.js). Both are hidden on a phone,
-           where "Views & filters" (phone.js) is the one entry to all of it. -->
+      <!-- Four actions and no more: Start, Browse, Map key, Menu. Browse and Menu are disclosures
+           (js/header-menus.js), the Key and the Filters drawer are js/chrome.js. On a phone the row
+           is hidden: Start moves beside the Menu button and everything else into its sheet (phone.js). -->
       <div class="header-tools">
+        <button type="button" id="start-here-link" class="tool-btn" aria-haspopup="dialog" aria-controls="start-card" aria-expanded="false"
+                title="Start: where to begin, with a guided tour and questions to start from">Start</button>
+        <div class="header-pop">
+          <button type="button" id="browse-btn" class="tool-btn" aria-expanded="false" aria-controls="browse-popover"
+                  title="Browse: the globe, topics, results, documents and tours">Browse</button>
+          <div id="browse-popover" class="menu-popover" hidden>
+            <!-- The view switcher. On a phone (phone.js) the same element moves into the Menu sheet. -->
+            <div id="mode-buttons" class="mode-buttons" role="group" aria-label="View">
+              <button type="button" class="mode-toggle is-active" data-mode="" aria-pressed="true" title="The globe: every facility in the Atlas on a 3D Earth">Globe</button>
+              <button type="button" class="mode-toggle" data-mode="topic" aria-pressed="false" title="Topics: browse by physics question, such as neutrino oscillations or dark matter">Topics</button>
+              <button type="button" class="mode-toggle" data-mode="results" aria-pressed="false" title="Results: what experiments found, landmarks first">Results</button>
+              <button type="button" class="mode-toggle" data-mode="docs" aria-pressed="false" title="Documents: design reports and other papers about the facilities and experiments">Documents</button>
+              <!-- Guided tours (js/tours.js). Hidden by app.js when the data build has no tours.json. -->
+              <button type="button" class="mode-toggle" id="tours-mode-btn" data-mode="tours" aria-pressed="false" title="Tours: short guided walks through the Atlas" hidden>Tours</button>
+            </div>
+          </div>
+        </div>
         <button type="button" id="key-btn" class="tool-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="key-popover" title="Map key: what the symbols, colours, numbers and lines on the globe mean">Map key</button>
-        <button type="button" id="filters-btn" class="tool-btn" aria-expanded="false" aria-controls="filters-panel"
-                title="Filters: show only some places on the globe, by status, topic, kind or region">
-          Filters<span id="filters-badge" class="tool-badge" hidden></span>
-        </button>
+        <div class="header-pop">
+          <button type="button" id="menu-btn" class="tool-btn" aria-expanded="false" aria-controls="menu-popover"
+                  title="Menu: filters, Projector mode, save image, share, help and about">Menu<span id="menu-badge" class="tool-badge" hidden></span></button>
+          <div id="menu-popover" class="menu-popover" hidden>
+            <button type="button" id="filters-btn" class="menu-row" aria-expanded="false" aria-controls="filters-panel"
+                    title="Filters: show only some places on the globe, by status, topic, kind or region">Filters<span id="filters-badge" class="tool-badge" hidden></span></button>
+            <!-- Projector mode (js/classroom.js): a light, high-contrast theme with larger type. -->
+            <button type="button" id="theme-btn" class="menu-row theme-btn" aria-pressed="false" aria-label="Projector mode"
+                    title="Projector mode: a light, high-contrast theme with larger type, for showing the Atlas in a lecture hall">
+              <span class="theme-btn-label">Projector</span><span class="theme-btn-state" aria-hidden="true">Off</span>
+            </button>
+            <!-- "Take it to a slide" (js/export.js): the globe or map on screen as a PNG. -->
+            <button type="button" id="export-btn" class="menu-row" aria-label="Save image" title="Save image: download what is on screen as a picture for a slide, with its title, year and citation" aria-haspopup="dialog" aria-expanded="false" aria-controls="export-popover">
+              <svg class="export-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 2v8m0 0L5 7m3 3 3-3M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="export-label">Save image</span>
+            </button>
+            <button type="button" id="share-link" class="menu-row">Copy share link</button>
+            <span id="share-status" role="status" aria-live="polite" class="share-status"></span>
+            <button type="button" id="help-btn" class="menu-row" aria-haspopup="dialog" aria-controls="start-card" aria-expanded="false"
+                    title="Help: how to use the Atlas, with a guided tour and questions to start from">Questions, tours and help</button>
+            <a href="/atlas/about.html" class="footer-link menu-row">Methodology</a>
+            <a href="mailto:yatharth-sirohi@uiowa.edu?subject=HEP%20Atlas%3A%20error%20report" class="footer-link menu-row">Report an error</a>
+            <a class="brand menu-row" href="/">Back to HEP Graph</a>
+            <span id="data-version-label" class="data-version-label"></span>
+          </div>
+        </div>
+        <!-- After Menu, so that Shift+Tab or Tab out of the Key reaches another control or the page,
+             and the Key closes behind it. -->
         <div id="key-popover" class="key-popover" role="dialog" aria-label="Key to the map and the colours" tabindex="-1" hidden>
           <p class="key-intro">What you see on the globe. Click any symbol to read about that place.</p>
           <div id="key-body" class="key-body">
@@ -78,22 +109,9 @@
             </div>
           </div>
         </div>
-        <button type="button" id="help-btn" class="tool-btn help-btn" aria-haspopup="dialog" aria-controls="start-card" aria-expanded="false"
-                title="Help: how to use the Atlas, with a guided tour and questions to start from">Help</button>
-        <!-- Projector mode (js/classroom.js): a light, high-contrast theme with larger type.
-             On a phone this button moves into the "Views & filters" sheet (phone.js). -->
-        <button type="button" id="theme-btn" class="tool-btn theme-btn" aria-pressed="false" aria-label="Projector mode"
-                title="Projector mode: a light, high-contrast theme with larger type, for showing the Atlas in a lecture hall">
-          <span class="theme-btn-label">Projector</span><span class="theme-btn-state" aria-hidden="true">Off</span>
-        </button>
       </div>
-      <!-- "Take it to a slide" (js/export.js): the globe or map on screen as a PNG, in a
-           popover like the Key. Phone views open the same dialog from their header. -->
+      <!-- The save-image dialog (js/export.js), at the right end of the header. -->
       <div class="header-export">
-        <button type="button" id="export-btn" class="tool-btn" aria-label="Save image" title="Save image: download what is on screen as a picture for a slide, with its title, year and citation" aria-haspopup="dialog" aria-expanded="false" aria-controls="export-popover">
-          <svg class="export-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 2v8m0 0L5 7m3 3 3-3M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span class="export-label">Save image</span>
-        </button>
         <div id="export-popover" class="export-popover" role="dialog" tabindex="-1" hidden></div>
       </div>
       <!-- Embed mode only (?embed=1, classroom.css): the same view at full size, in a new tab.
@@ -150,8 +168,10 @@
            the stage on a laptop, a bottom sheet on a phone. It is empty until a tour opens. -->
       <section id="tour-card" class="tour-card" tabindex="-1" hidden></section>
 
-      <!-- The Start-here card (js/start.js): shown unasked on a first visit to a bare
-           /atlas, reopened by the footer's "Start here". Every link is a real deep link. -->
+      <!-- The front door (js/start.js): shown unasked on a first visit to a bare /atlas, reopened
+           by the header's "Start". Four picture tiles, each a real deep link; the questions, the
+           tour and the how-to are one click down. The pictures are drawn by
+           scripts/atlas_door_pictures.cjs; their alt is empty because the link already has a name. -->
       <section
         id="start-card"
         class="start-card"
@@ -161,12 +181,21 @@
         tabindex="-1"
         hidden
       >
-        <button type="button" class="start-close" data-start-action="close" aria-label="Close Start here">&times;</button>
-        <p class="start-kicker">HEP Atlas</p>
-        <h2 id="start-title" class="start-title">Start here</h2>
-        <p id="start-lede" class="start-lede">
-          Laboratories, detectors and discoveries of particle physics on one globe, with every fact traced to its source.
-        </p>
+        <button type="button" class="start-close" data-start-action="close" aria-label="Close">&times;</button>
+        <h2 id="start-title" class="start-title">Where to first?</h2>
+        <p id="start-lede" class="start-lede">Particle physics, mapped and sourced.</p>
+        <ul class="door-tiles">
+          <li><a class="door-tile" data-start-link data-door="detector" href="/atlas/view/model/atlas">
+            <img src="/atlas/door/detector.svg" width="640" height="400" alt="" decoding="async"><span class="door-name">Walk into a detector</span></a></li>
+          <li><a class="door-tile" data-start-link data-door="beam" href="/atlas/map/cern?y=2024&amp;proton=1">
+            <img src="/atlas/door/beam.svg" width="640" height="400" alt="" decoding="async"><span class="door-name">Ride a beam</span></a></li>
+          <li><a class="door-tile" data-start-link data-door="underground" href="/atlas/view/underground">
+            <img src="/atlas/door/underground.svg" width="640" height="400" alt="" decoding="async"><span class="door-name">Go underground</span></a></li>
+          <li><a class="door-tile" data-start-link data-door="results" href="/atlas?m=results">
+            <img src="/atlas/door/results.svg" width="640" height="400" alt="" decoding="async"><span class="door-name">See the big results</span></a></li>
+        </ul>
+        <details class="start-more" id="start-more">
+        <summary>Questions and help</summary>
         <div class="start-grid">
         <div class="start-col">
         <!-- How to read the globe: the laptop controls it names (Map key, Filters) are in
@@ -227,9 +256,13 @@
         </ul>
         </div>
         </div>
-        <div class="start-actions">
+        <p class="start-pictures">The four pictures are drawn by the Atlas. They are symbols, not scale drawings; the bars in the last one count the results in the Atlas for each year, with seven landmark years starred.</p>
+        <div class="start-extra">
           <button type="button" class="text-btn start-action" data-start-action="results">Browse results</button>
           <button type="button" class="text-btn start-action" data-start-action="search">Search</button>
+        </div>
+        </details>
+        <div class="start-actions">
           <button type="button" class="primary-btn start-action" data-start-action="globe">Explore the globe</button>
         </div>
       </section>
@@ -238,16 +271,8 @@
     <div id="timeline-bar" class="timeline-bar" aria-label="Timeline"></div>
 
     <footer class="atlas-footer">
-      <span id="data-version-label" class="data-version-label"></span>
-      <!-- Phone only (phone.css): the data-version sentence above moves into the
-           filters sheet at phone width, so the honesty statement it carries
-           keeps one short, always-visible form here. -->
-      <a href="/atlas/about.html#coverage" class="footer-link footer-coverage">Coverage: partial — see the coverage report</a>
-      <button id="start-here-link" type="button" class="text-btn" aria-haspopup="dialog" aria-controls="start-card" aria-expanded="false">Start here</button>
-      <a href="/atlas/about.html" class="footer-link">Methodology</a>
-      <a href="mailto:yatharth-sirohi@uiowa.edu?subject=HEP%20Atlas%3A%20error%20report" class="footer-link">Report an error</a>
-      <button id="share-link" type="button" class="text-btn">Copy share link</button>
-      <span id="share-status" role="status" aria-live="polite" class="share-status"></span>
+      <a href="/atlas/about.html#coverage" class="footer-link footer-coverage"
+         title="The Atlas does not hold every experiment. See the coverage report.">Partial coverage</a>
     </footer>
 
     <script type="module" src="/atlas/js/app.js"></script>

@@ -1,0 +1,49 @@
+{
+  "date": "2019-06-27",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1906.11457, submission history",
+  "date_quote": "Submitted on 27 Jun 2019",
+  "experiment_id": "experiment:pandax-ii",
+  "experiment_name": null,
+  "label": "PandaX-II (2019)",
+  "paper": {
+    "arxiv": "1906.11457",
+    "doi": "10.1088/1674-1137/43/11/113001",
+    "journal": null,
+    "title": "Searching for Neutrino-less Double Beta Decay of $^{136}$Xe with PandaX-II Liquid Xenon Detector"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "2.4 $ \\times 10^{23} $",
+      "confidence": "verified",
+      "definition": "Natural-xenon dark matter detector, 403.1 live days",
+      "key": "xe136",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1906.11457, abstract",
+      "note": "NLDBD is the paper's abbreviation for neutrinoless double-beta decay.",
+      "panel": "main",
+      "quote": "We find no evidence of NLDBD in PandaX-II and establish a lower limit for decay half-life of 2.4 $ \\times 10^{23} $ yr at the 90% confidence level",
+      "series": "xe136",
+      "side": "lower",
+      "unit": "yr",
+      "value": 2.4e+23,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "PandaX-II 2019",
+  "slug": "pandax-ii-2019-double-beta",
+  "sources": [
+    "src:plots-pandax-ii-2019"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

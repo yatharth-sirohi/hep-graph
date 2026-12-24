@@ -1,0 +1,41 @@
+{
+  "date": "1983-03",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0370-2693(83)91605-2, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1983,3]]",
+  "experiment_id": "experiment:ua2",
+  "experiment_name": null,
+  "label": "UA2, discovery of the W (1983)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0370-2693(83)91605-2",
+    "journal": "Physics Letters B 122 476-485 (1983)",
+    "title": "Observation of single isolated electrons of high transverse momentum in events with missing transverse energy at the CERN p collider"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "mw",
+      "kind": "value",
+      "locator": "doi:10.1016/0370-2693(83)91605-2, abstract",
+      "panel": "main",
+      "quote": "Above 15 GeV/e, four events are found having large missing transverse energy along a direction opposite in azimuth",
+      "series": "earlier",
+      "unit": "MeV",
+      "verified_at": "2026-12-22",
+      "why_not": "Its uncertainty is larger than the whole axis."
+    }
+  ],
+  "result_id": "result:ua2-w-boson-observation-1983",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "UA2 1983",
+  "slug": "ua2-1983-w-mass",
+  "sources": [
+    "src:rv-l-ua2-w-plb122-476-mit"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

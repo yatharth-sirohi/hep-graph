@@ -1,0 +1,72 @@
+{
+  "date": "2025-09-04",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2509.04361, submission history",
+  "date_quote": "Submitted on 4 Sep 2025 (v1)",
+  "experiment_id": "experiment:nova",
+  "experiment_name": null,
+  "label": "NOvA, ten years of data (2025)",
+  "paper": {
+    "arxiv": "2509.04361",
+    "doi": "10.1103/x53y-2b86",
+    "journal": null,
+    "title": "Precision measurement of neutrino oscillation parameters with 10 years of data from the NOvA experiment"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "2.431",
+      "confidence": "verified",
+      "definition": "Δm²₃₂, normal ordering",
+      "key": "dm2-32",
+      "kind": "value",
+      "locator": "arXiv:2509.04361, abstract",
+      "panel": "dm2-32",
+      "quote": "the most precise single-experiment constraint on the atmospheric neutrino mass splitting, $\\Delta m^2_{32}= 2.431^{+0.036}_{-0.034} (-2.479^{+0.036}_{-0.036}) \\times 10^{-3}~\\mathrm{eV}^2$ if the mass ordering is normal (inverted).",
+      "series": "nova",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.036}_{-0.034}",
+          "minus": 0.034,
+          "plus": 0.036,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.431,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.55",
+      "confidence": "verified",
+      "definition": "sin²θ₂₃, both orderings",
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:2509.04361, abstract",
+      "panel": "theta23",
+      "quote": "In both orderings, a region close to maximal mixing with $\\sin^2 \\theta_{23}=0.55^{+0.02}_{-0.06}$ is preferred.",
+      "series": "nova",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.02}_{-0.06}",
+          "minus": 0.06,
+          "plus": 0.02,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.55,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NOvA 2025",
+  "slug": "nova-2025-mixing",
+  "sources": [
+    "src:plots-nova-2025"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

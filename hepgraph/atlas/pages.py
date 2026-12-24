@@ -61,6 +61,8 @@ VIEW_PAGES = {
     'view/activities': ('Things to do', 'Short things to try in the Atlas, such as firing a particle into a '
                                           'detector to see which layer stops it.'),
     'view/detector-scale': ('Detector line-up', 'Particle detectors drawn side by side at the same scale, next to a person.'),
+    'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
+                                     'Earth, every size drawn to scale from a source.'),
 }
 #: Views whose argument is free (a set of experiments, a researcher): any argument opens
 #: them, and none is a page to list in a search engine.
@@ -244,10 +246,24 @@ def build_pages(atlas_bundle: dict, lazy: dict[str, dict], tours: dict,
                 f'The path of the {record["name"]} through the Earth, drawn from the surface positions of its two ends.')
     for path, (title, text) in shaft_pages(atlas_bundle.get('sites') or {}).items():
         add(path, title, text)
+    for path, (title, text) in ride_pages(atlas_bundle.get('beamlines') or {}).items():
+        add(path, title, text)
     for path, (title, text) in {**models.pages(model_bundles or {}),            # A32
                                 **plots.pages(plot_bundles or {})}.items():     # A33
         add(path, title, text)
     return {'pages': dict(sorted(pages.items()))}
+
+
+def ride_pages(beamlines: dict) -> dict[str, tuple[str, str]]:
+    """Ride the beam (views/ride.js): the proton's ride and one for each beam with a baseline."""
+    out = {'view/ride/lhc': ('Ride the beam: a proton to a collision',
+                             'Follow a proton through CERN\u2019s accelerators to a collision in the LHC, stop by stop.')}
+    for beamline_id, record in beamlines.items():
+        if record.get('baselines'):
+            out[f'view/ride/{beamline_id.split(":", 1)[1]}'] = (
+                f'Ride the beam: {record["name"]}',
+                f'Follow a neutrino of the {record["name"]} through the Earth to its far detector.')
+    return out
 
 
 def shaft_pages(sites: dict) -> dict[str, tuple[str, str]]:
@@ -332,7 +348,7 @@ class PageIndex:
         view, _, argument = slug.partition('/')
         if kind == 'view' and view == 'tour' and argument:      # the same tour by its other address
             key = f'tour/{argument}'
-        if kind == 'view' and view == BEAM_SECTION:             # `lbnf~1`: another row of the same beam
+        if kind == 'view' and view in (BEAM_SECTION, 'ride'):   # `lbnf~1`: another row of the same beam
             key = key.split('~', 1)[0]
         if key in pages:
             title, text = pages[key]

@@ -1,0 +1,48 @@
+{
+  "date": "2017-03-02",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1703.00570, submission history",
+  "date_quote": "Submitted on 2 Mar 2017 (v1)",
+  "experiment_id": "experiment:gerda",
+  "experiment_name": null,
+  "label": "GERDA Phase I and first Phase II (2017)",
+  "paper": {
+    "arxiv": "1703.00570",
+    "doi": "10.1038/nature21717",
+    "journal": "Nature, Volume 544, Number 7648, pp5-132 (2017)",
+    "title": "Background free search for neutrinoless double beta decay with GERDA Phase II"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "5.3\\cdot10^{25}",
+      "confidence": "verified",
+      "definition": "GERDA Phase I and the first Phase II data combined",
+      "key": "ge76",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1703.00570, abstract",
+      "panel": "main",
+      "quote": "Combining Phase I and II data we find no signal and deduce a new lower limit for the half-life of $5.3\\cdot10^{25}$ yr at 90 % C.L.",
+      "series": "ge76",
+      "side": "lower",
+      "unit": "yr",
+      "value": 5.3e+25,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "GERDA 2017",
+  "slug": "gerda-2017-double-beta",
+  "sources": [
+    "src:plots-gerda-2017"
+  ],
+  "superseded_by": "gerda-2018-double-beta",
+  "type": "measurement"
+}

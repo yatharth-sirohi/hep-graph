@@ -1,6 +1,7 @@
 /* Connected learning regression against real generated Atlas data.
    HEP_URL=http://127.0.0.1:8876 HEP_BROWSER=chromium|webkit node tests/browser_atlas_learning.cjs
    Output includes 360px screenshots; no network or data mocks. */
+const {openStartMore}=require('./browser_support/atlas_shell.cjs');
 const { chromium, webkit } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -44,7 +45,7 @@ const questions = [
    for(const [question,view,tour,step] of questions){
     await page.goto(`${base}/atlas`);
     await page.waitForFunction(()=>document.getElementById('tours-mode-btn')?.hidden===false);
-    if(!await page.locator('#start-card').isVisible()) await page.locator('#start-here-link').click();
+    await openStartMore(page);
     await page.getByRole('link',{name:question,exact:false}).click();
     await page.waitForURL(u=>u.pathname===`/atlas/tour/${tour}`&&u.searchParams.get('step')===String(step));
     await page.locator('#view-title').waitFor({state:'visible'});
@@ -159,7 +160,7 @@ const questions = [
    // Copy/paste and actual in-app navigation/Back preserve the lab state.
    await page.goto(shared);
    await page.waitForFunction(()=>document.querySelector('#osc-energy')?.value==='2.59');
-   await page.locator('#start-here-link').click();
+   await openStartMore(page);
    await page.locator('[data-start-action=results]').click();
    await page.goBack();
    await page.waitForFunction(()=>document.querySelector('#osc-energy')?.value==='2.59');

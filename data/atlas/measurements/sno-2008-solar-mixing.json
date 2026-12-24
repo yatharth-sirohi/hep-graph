@@ -1,0 +1,78 @@
+{
+  "date": "2008-06-05",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0806.0989, submission history",
+  "date_quote": "Submitted on 5 Jun 2008 (v1)",
+  "experiment_id": "experiment:sno",
+  "experiment_name": null,
+  "label": "SNO, helium-3 counter phase (2008)",
+  "paper": {
+    "arxiv": "0806.0989",
+    "doi": "10.1103/PhysRevLett.101.111301",
+    "journal": null,
+    "title": "Independent Measurement of the Total Active 8B Solar Neutrino Flux Using an Array of 3He Proportional Counters at the Sudbury Neutrino Observatory"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "7.59",
+      "confidence": "verified",
+      "definition": "global fit to solar and reactor results, SNO helium-3 phase included",
+      "key": "dm2-21",
+      "kind": "value",
+      "locator": "arXiv:0806.0989, abstract",
+      "panel": "dm2-21",
+      "quote": "A global analysis of solar and reactor neutrino results yields Delta m^2 = 7.59(+0.19/-0.21) x 10^-5 eV^2 and theta = 34.4(+1.3/-1.2) degrees.",
+      "series": "sno",
+      "uncertainties": [
+        {
+          "as_written": "+0.19/-0.21",
+          "minus": 0.21,
+          "plus": 0.19,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-5 eV^2",
+      "value": 7.59,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "34.4",
+      "confidence": "derived",
+      "conversion": {
+        "inputs": {},
+        "note": "The paper gives θ₁₂ in degrees.",
+        "rule": "sin2-from-degrees"
+      },
+      "definition": "global fit to solar and reactor results, SNO helium-3 phase included",
+      "key": "theta12",
+      "kind": "value",
+      "locator": "arXiv:0806.0989, abstract",
+      "note": "Converted from degrees to sin²θ₁₂.",
+      "panel": "theta12",
+      "quote": "A global analysis of solar and reactor neutrino results yields Delta m^2 = 7.59(+0.19/-0.21) x 10^-5 eV^2 and theta = 34.4(+1.3/-1.2) degrees.",
+      "series": "sno",
+      "uncertainties": [
+        {
+          "as_written": "+1.3/-1.2",
+          "minus": 0.0193622312374,
+          "plus": 0.021332630392,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.319187714959,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "SNO 2008",
+  "slug": "sno-2008-solar-mixing",
+  "sources": [
+    "src:plots-sno-2008"
+  ],
+  "superseded_by": "sno-2011-solar-mixing",
+  "type": "measurement"
+}

@@ -1,0 +1,42 @@
+{
+  "date": "1992-02",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0370-2693(92)90332-x, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1992,2]]",
+  "experiment_id": "experiment:ua2",
+  "experiment_name": null,
+  "label": "UA2, from the W to Z mass ratio (1992)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0370-2693(92)90332-x",
+    "journal": "Physics Letters B 276 354-364 (1992)",
+    "title": "An improved determination of the ratio of W and Z masses at the CERN p collider"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "confidence": "verified",
+      "definition": "As listed by the Particle Data Group, without the LEP Z mass",
+      "draw": false,
+      "key": "mw",
+      "kind": "value",
+      "locator": "doi:10.1016/0370-2693(92)90332-x, Particle Data Group W mass listing, ALITTI 92B",
+      "panel": "main",
+      "quote": "80.84 ± 0.22 ± 0.83 2065 20 ALITTI 92B UA2",
+      "series": "earlier",
+      "unit": "MeV",
+      "verified_at": "2026-12-22",
+      "why_not": "Its uncertainty is larger than the whole axis."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "UA2 1992",
+  "slug": "ua2-1992-w-mass",
+  "sources": [
+    "src:plots-pdg-2025-w-listing"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

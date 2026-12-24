@@ -1,0 +1,55 @@
+{
+  "date": "1986-03-15",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1143/JPSJ.55.711, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1986,3,15]]",
+  "experiment_id": "experiment:kamiokande",
+  "experiment_name": null,
+  "label": "Kamiokande (1986)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1143/JPSJ.55.711",
+    "journal": "Journal of the Physical Society of Japan 55 711-714 (1986)",
+    "title": "Search for Nucleon Decays into Anti-Neutrino+Mesons"
+  },
+  "plot": "proton-decay",
+  "points": [
+    {
+      "as_written": "28",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+30
+        },
+        "rule": "scale"
+      },
+      "definition": "p → ν̄K⁺; PDG's p entry under N → νK",
+      "key": "nu-kaon",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2026 proton listing, KAJITA 86; the paper is doi:10.1143/JPSJ.55.711",
+      "note": "Quoted from the Particle Data Group listing (limit in units of 10³⁰ years); the paper itself was not read.",
+      "panel": "nu-kaon",
+      "quote": "τ N → νK LIMIT (1030 years) ... > 28 p 90 3 3 KAJITA 86",
+      "series": "kamiokande",
+      "side": "lower",
+      "unit": "yr",
+      "value": 2.8e+31,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Kamiokande 1986",
+  "slug": "kamiokande-1986-proton-nu-kaon",
+  "sources": [
+    "src:plots-pdg-2026-proton-listing"
+  ],
+  "superseded_by": "kamiokande-1989-proton-decay",
+  "type": "measurement"
+}

@@ -1,0 +1,57 @@
+{
+  "date": "2016-10-17",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1610.05134, submission history",
+  "date_quote": "Submitted on 17 Oct 2016 (v1)",
+  "experiment_id": "experiment:neos",
+  "experiment_name": null,
+  "label": "NEOS at Hanbit (2016)",
+  "paper": {
+    "arxiv": "1610.05134",
+    "doi": "10.1103/PhysRevLett.118.121802",
+    "journal": "Phys. Rev. Lett. 118, 121802 (2017)",
+    "title": "Sterile neutrino search at NEOS Experiment"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "as_written_x": "0.1",
+      "as_written_y": [
+        "0.2",
+        "2.3"
+      ],
+      "confidence": "approximate",
+      "definition": "Mixing of 0.1 and above excluded over this mass range",
+      "excluded": "right",
+      "key": "electron",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1610.05134, abstract",
+      "note": "The paper says the limit goes below 0.1 in this range (significantly less, its conclusion says): the bar is conservative.",
+      "panel": "electron",
+      "quote": "The parameter space of $\\sin^{2}2θ_{14}$ down below 0.1 for $Δm^{2}_{41}$ ranging from 0.2 eV$^{2}$ to 2.3 eV$^{2}$ and the optimum point for the previously reported reactor antineutrino anomaly are excluded with a confidence level higher than 90%",
+      "series": "reactor",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": 0.1,
+      "y": [
+        0.2,
+        2.3
+      ]
+    }
+  ],
+  "result_id": "result:neos-sterile-neutrino-search-2017",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NEOS 2016",
+  "slug": "neos-2016-sterile",
+  "sources": [
+    "src:neos-prl-2017-sterile-search"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

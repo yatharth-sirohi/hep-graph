@@ -1,0 +1,92 @@
+{
+  "aliases": [
+    "w boson mass",
+    "w mass",
+    "electroweak fit"
+  ],
+  "default_panel": "main",
+  "description": "Measurements of the mass of the W boson against what theory predicts, each one cited.",
+  "order": 8,
+  "panels": [
+    {
+      "id": "main",
+      "lede": "Theory predicts how heavy the W boson should be. Every measurement here is a check on that prediction.",
+      "left_out": [
+        "The first measurements, at CERN’s proton and antiproton collider, have uncertainties larger than the whole axis and are listed below the plot.",
+        "Combinations reuse the measurements they combine, so the marks are not independent."
+      ],
+      "read": "The hatched band is the prediction. A mark whose line crosses the band agrees with it. One very precise result stands well away from both the band and the other recent marks, and physicists are still working out why.",
+      "series": [
+        {
+          "id": "earlier",
+          "label": "UA1 and UA2",
+          "style": null
+        },
+        {
+          "id": "lep",
+          "label": "LEP experiments",
+          "style": 0
+        },
+        {
+          "id": "tevatron",
+          "label": "CDF and D0 (Tevatron)",
+          "style": 1
+        },
+        {
+          "id": "atlas",
+          "label": "ATLAS",
+          "style": 2
+        },
+        {
+          "id": "cms",
+          "label": "CMS",
+          "style": 3
+        },
+        {
+          "id": "lhcb",
+          "label": "LHCb",
+          "style": 4
+        },
+        {
+          "id": "combination",
+          "label": "Combinations",
+          "style": 5
+        },
+        {
+          "id": "prediction",
+          "label": "Prediction",
+          "style": null
+        },
+        {
+          "id": "average",
+          "label": "World average",
+          "style": null
+        }
+      ],
+      "short": "Mass",
+      "title": "W boson mass",
+      "x": {
+        "kind": "year",
+        "label": "Year the result was first public"
+      },
+      "y": {
+        "domain": null,
+        "kind": "linear",
+        "label": "Mass (MeV)",
+        "offset": 0,
+        "unit": "MeV"
+      }
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "w-mass",
+  "status": "published",
+  "title": "The mass of the W boson",
+  "topics": [
+    {
+      "panel": "main",
+      "topic_id": "topic:electroweak-physics"
+    }
+  ],
+  "type": "plot"
+}

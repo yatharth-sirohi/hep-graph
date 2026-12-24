@@ -1,0 +1,77 @@
+{
+  "date": "2002-07-31",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0208001, submission history",
+  "date_quote": "Submitted on 31 Jul 2002 (v1)",
+  "experiment_id": "experiment:e821",
+  "experiment_name": null,
+  "label": "Brookhaven E821, 2000 data (2002)",
+  "paper": {
+    "arxiv": "hep-ex/0208001",
+    "doi": "10.1103/PhysRevLett.89.101804",
+    "journal": "Phys.Rev.Lett.89:101804,2002; Erratum-ibid.89:129903,2002",
+    "title": "Measurement of the Positive Muon Anomalous Magnetic Moment to 0.7 ppm"
+  },
+  "plot": "muon-g-2",
+  "points": [
+    {
+      "as_written": "11 659 204",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 10
+        },
+        "rule": "scale"
+      },
+      "definition": "Positive muons, 2000 data",
+      "key": "amu",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0208001, abstract",
+      "panel": "value",
+      "quote": "The result a_{mu^+} = 11 659 204(7)(5) times 10^{-10} (0.7 ppm)",
+      "series": "bnl",
+      "uncertainties": [
+        {
+          "as_written": "7",
+          "minus": 70.0,
+          "plus": 70.0,
+          "type": "stat"
+        },
+        {
+          "as_written": "5",
+          "minus": 50.0,
+          "plus": 50.0,
+          "type": "syst"
+        }
+      ],
+      "unit": "10^-11",
+      "value": 116592040.0,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.7",
+      "confidence": "verified",
+      "definition": "Positive muons, 2000 data",
+      "key": "ppm",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0208001, abstract",
+      "panel": "precision",
+      "quote": "The result a_{mu^+} = 11 659 204(7)(5) times 10^{-10} (0.7 ppm)",
+      "series": "bnl",
+      "uncertainties": [],
+      "unit": "ppm",
+      "value": 0.7,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Brookhaven 2002",
+  "slug": "e821-2002-g-2",
+  "sources": [
+    "src:plots-e821-2002"
+  ],
+  "superseded_by": "e821-2006-g-2",
+  "type": "measurement"
+}

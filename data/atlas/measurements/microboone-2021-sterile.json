@@ -1,0 +1,46 @@
+{
+  "date": "2021-10-26",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2110.14054, submission history",
+  "date_quote": "Submitted on 26 Oct 2021 (v1)",
+  "experiment_id": "experiment:microboone",
+  "experiment_name": null,
+  "label": "MicroBooNE search for the low-energy excess (2021)",
+  "paper": {
+    "arxiv": "2110.14054",
+    "doi": null,
+    "journal": null,
+    "title": "Search for an Excess of Electron Neutrino Interactions in MicroBooNE Using Multiple Final State Topologies"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "appearance",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2110.14054, abstract",
+      "panel": "appearance",
+      "quote": "no excess of electron neutrino events is observed",
+      "series": "exclusions",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "why_not": "The paper counts electron neutrino events and finds no excess; it gives no limit on the mixing or the mass splitting."
+    }
+  ],
+  "result_id": "result:microboone-no-low-energy-excess-2021",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MicroBooNE 2021",
+  "slug": "microboone-2021-sterile",
+  "sources": [
+    "src:microboone-arxiv-2021-no-low-energy-excess"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

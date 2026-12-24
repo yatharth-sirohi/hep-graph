@@ -1,0 +1,48 @@
+{
+  "date": "2010-01-25",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1001.4538, submission history",
+  "date_quote": "Submitted on 25 Jan 2010 (v1)",
+  "experiment_id": null,
+  "experiment_name": "WMAP",
+  "label": "WMAP seven-year (2010)",
+  "paper": {
+    "arxiv": "1001.4538",
+    "doi": "10.1088/0067-0049/192/2/18",
+    "journal": "Astrophys.J.Suppl.192:18,2011",
+    "title": "Seven-Year Wilkinson Microwave Anisotropy Probe (WMAP) Observations: Cosmological Interpretation"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "0.58",
+      "confidence": "verified",
+      "definition": "WMAP with galaxy-clustering distances and the Hubble constant",
+      "key": "summnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:1001.4538, abstract; the level (95% CL) is in the body",
+      "panel": "cosmology",
+      "quote": "Notable examples of improved parameters are the total mass of neutrinos, sum(m_nu)<0.58eV",
+      "series": "wmap",
+      "side": "upper",
+      "unit": "eV",
+      "value": 0.58,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "WMAP 7-year",
+  "slug": "wmap-2010-neutrino-mass",
+  "sources": [
+    "src:plots-wmap-2010"
+  ],
+  "superseded_by": "wmap-2012-neutrino-mass",
+  "type": "measurement"
+}

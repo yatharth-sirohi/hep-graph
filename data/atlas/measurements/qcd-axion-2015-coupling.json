@@ -1,0 +1,70 @@
+{
+  "date": "2015-11-09",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1511.02867, submission history",
+  "date_quote": "Submitted on 9 Nov 2015 (v1)",
+  "experiment_id": null,
+  "experiment_name": "QCD axion theory",
+  "label": "QCD axion: KSVZ and DFSZ models",
+  "paper": {
+    "arxiv": "1511.02867",
+    "doi": "10.1007/JHEP01(2016)034",
+    "journal": null,
+    "title": "The QCD axion, precisely"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "confidence": "derived",
+      "definition": "KSVZ-like axion, E/N = 0",
+      "key": "ksvz",
+      "kind": "line",
+      "locator": "arXiv:1511.02867, eq. (41) and the text after it",
+      "note": "Eq. (41) gives g = [0.203(3) E/N - 0.39(1)] m_a/GeV². With E/N = 0 the size is 0.39 m_a/GeV², that is 3.9e-10 GeV⁻¹ for each eV of axion mass.",
+      "panel": "main",
+      "power_law": {
+        "coefficient": 3.9e-10,
+        "exponent": 1
+      },
+      "quote": "− 1.92(4) = 0.203(3) − 0.39(1) ... For the three reference models with respectively E/N = 0 (such as hadronic or KSVZ-like",
+      "series": "prediction",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x_range": [
+        5e-07,
+        0.5
+      ]
+    },
+    {
+      "confidence": "derived",
+      "definition": "DFSZ axion, E/N = 8/3",
+      "key": "dfsz",
+      "kind": "line",
+      "locator": "arXiv:1511.02867, eq. (41) and the text after it",
+      "note": "Eq. (41) with E/N = 8/3: |0.203 x 8/3 - 0.39| = 0.1513, that is 1.51e-10 GeV⁻¹ for each eV of axion mass.",
+      "panel": "main",
+      "power_law": {
+        "coefficient": 1.51333333333e-10,
+        "exponent": 1
+      },
+      "quote": "− 1.92(4) = 0.203(3) − 0.39(1) ... E/N = 8/3 (as in DFSZ models",
+      "series": "prediction",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x_range": [
+        5e-07,
+        0.5
+      ]
+    }
+  ],
+  "result_id": null,
+  "role": "prediction",
+  "schema": "hep-atlas/0.2",
+  "short_label": "QCD axion models",
+  "slug": "qcd-axion-2015-coupling",
+  "sources": [
+    "src:plots-qcd-axion-2015"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

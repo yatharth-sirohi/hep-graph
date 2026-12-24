@@ -1,0 +1,49 @@
+{
+  "date": "1987-03",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0370-2693(87)90099-2, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1987,3]]",
+  "experiment_id": null,
+  "experiment_name": "Tokyo (INS)",
+  "label": "INS Tokyo tritium experiment (1987)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0370-2693(87)90099-2",
+    "journal": "Physics Letters B 187 198-204 (1987)",
+    "title": "An upper limit for the mass of the electron anti-neutrino from the INS experiment"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "32",
+      "confidence": "verified",
+      "definition": "Effective electron-neutrino mass from tritium beta decay",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "PDG 1988, Particle Listings, ν_e MASS table (scanned page), row KAWAKAMI 87; paper: Phys. Lett. B187, 198",
+      "note": "The listing it is read from does not say whether a later result of the group replaces it, so it is not marked as replaced.",
+      "panel": "direct",
+      "quote": "< 32 95 KAWAKAMI 87",
+      "series": "spectrometer",
+      "side": "upper",
+      "unit": "eV",
+      "value": 32,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Tokyo 1987",
+  "slug": "tokyo-1987-neutrino-mass",
+  "sources": [
+    "src:plots-pdg-1988-electron-neutrino-mass"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

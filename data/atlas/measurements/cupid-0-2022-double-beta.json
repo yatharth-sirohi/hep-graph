@@ -1,0 +1,54 @@
+{
+  "date": "2022-06-10",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2206.05130, submission history",
+  "date_quote": "Submitted on 10 Jun 2022",
+  "experiment_id": null,
+  "experiment_name": "CUPID-0",
+  "label": "CUPID-0, final result (2022)",
+  "paper": {
+    "arxiv": "2206.05130",
+    "doi": "10.1103/PhysRevLett.129.111801",
+    "journal": null,
+    "title": "Final Result on the Neutrinoless Double Beta Decay of $^{82}$Se with CUPID-0"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "4.6",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+24
+        },
+        "note": "The paper prints the power of ten in a form kept here as a factor.",
+        "rule": "scale"
+      },
+      "key": "se82",
+      "kind": "limit",
+      "level": {
+        "display": "90% CI",
+        "method": "bayesian",
+        "value": 0.9
+      },
+      "locator": "arXiv:2206.05130, abstract",
+      "panel": "main",
+      "quote": "We set a limit on the half-life of $^{82}$Se to the ground state of $^{82}$Kr of T$^{0\\nu}_{1/2}$($^{82}$Se)$>$ 4.6$\\times \\mathrm{10}^{24}$ yr (90\\% credible interval)",
+      "series": "se82",
+      "side": "lower",
+      "unit": "yr",
+      "value": 4.6e+24,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CUPID-0 2022",
+  "slug": "cupid-0-2022-double-beta",
+  "sources": [
+    "src:plots-cupid-0-2022"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

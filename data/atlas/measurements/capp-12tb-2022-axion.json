@@ -1,0 +1,64 @@
+{
+  "date": "2022-10-20",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2210.10961, submission history",
+  "date_quote": "Submitted on 20 Oct 2022 (v1)",
+  "experiment_id": null,
+  "experiment_name": "CAPP-12TB",
+  "label": "CAPP-12TB haloscope (2022)",
+  "paper": {
+    "arxiv": "2210.10961",
+    "doi": "10.1103/PhysRevLett.130.071002",
+    "journal": "Physical Review Letters 130, 071002 (2023)",
+    "title": "Axion Dark Matter Search around 4.55 $\\mu$eV with Dine-Fischler-Srednicki-Zhitnitskii Sensitivity"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "4.51",
+        "4.59"
+      ],
+      "as_written_y": "6.2 × 10−16",
+      "confidence": "verified",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        }
+      },
+      "definition": "Best value in the range (“down to about”); all of dark matter is axions",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2210.10961, abstract",
+      "panel": "main",
+      "quote": "excluded the axion–photon coupling gaγγ down to about 6.2 × 10−16 GeV−1 over the axion mass range between 4.51 and 4.59 µeV at a 90% confidence level",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        4.51e-06,
+        4.59e-06
+      ],
+      "y": 6.2e-16
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CAPP-12TB 2022",
+  "slug": "capp-12tb-2022-axion",
+  "sources": [
+    "src:plots-capp-12tb-2022"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

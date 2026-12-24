@@ -1,0 +1,48 @@
+{
+  "date": "2016-06-27",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1606.08494, submission history",
+  "date_quote": "Submitted on 27 Jun 2016 (v1)",
+  "experiment_id": "experiment:nemo-3",
+  "experiment_name": null,
+  "label": "NEMO-3, neodymium-150 (2016)",
+  "paper": {
+    "arxiv": "1606.08494",
+    "doi": "10.1103/PhysRevD.94.072003",
+    "journal": "Phys. Rev. D 94, 072003 (2016)",
+    "title": "Measurement of the 2$\\nu\\beta\\beta$ decay half-life of $^{150}$Nd and a search for 0$\\nu\\beta\\beta$ decay processes with the full exposure from the NEMO-3 detector"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "2.0 $\\times 10^{22}$",
+      "confidence": "verified",
+      "definition": "Neodymium-150, light Majorana neutrino exchange",
+      "key": "nd150",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1606.08494, abstract",
+      "panel": "main",
+      "quote": "The observed lower limit, assuming light Majorana neutrino exchange mediates the decay, is $T^{0\\nu}_{1/2} >$ 2.0 $\\times 10^{22}$ y at the 90% C.L.",
+      "series": "other",
+      "side": "lower",
+      "unit": "yr",
+      "value": 2e+22,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NEMO-3 ¹⁵⁰Nd 2016",
+  "slug": "nemo-3-2016-neodymium-double-beta",
+  "sources": [
+    "src:plots-nemo-3-2016-2"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

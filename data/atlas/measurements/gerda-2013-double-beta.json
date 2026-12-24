@@ -1,0 +1,55 @@
+{
+  "date": "2013-07-17",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1307.4720, submission history",
+  "date_quote": "Submitted on 17 Jul 2013",
+  "experiment_id": "experiment:gerda",
+  "experiment_name": null,
+  "label": "GERDA Phase I (2013)",
+  "paper": {
+    "arxiv": "1307.4720",
+    "doi": "10.1103/PhysRevLett.111.122503",
+    "journal": "Phys. Rev. Lett 111 (2013) 122503",
+    "title": "Results on neutrinoless double beta decay of 76Ge from GERDA Phase I"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "2.1",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+25
+        },
+        "note": "The power of ten, 10^25, is printed after the number in a form the reader of numbers does not take.",
+        "rule": "scale"
+      },
+      "definition": "GERDA Phase I alone, 21.6 kg yr",
+      "key": "ge76",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1307.4720, abstract",
+      "panel": "main",
+      "quote": "a lower limit is derived for the half-life of neutrinoless double beta decay of 76Ge, T_1/2 > 2.1 10^{25} yr (90% C.L.)",
+      "series": "ge76",
+      "side": "lower",
+      "unit": "yr",
+      "value": 2.1e+25,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "GERDA 2013",
+  "slug": "gerda-2013-double-beta",
+  "sources": [
+    "src:heidelberg-moscow-1307-4720"
+  ],
+  "superseded_by": "gerda-2017-double-beta",
+  "type": "measurement"
+}
