@@ -452,7 +452,7 @@ def test_dune_hyper_k_and_juno_side_by_side(out: dict) -> None:
     assert c["tech"] == [["Liquid-Argon TPC"], ["Water Cherenkov"], ["Liquid Scintillator"]]
     assert [line[:13] for line in c["results"][1]] == ["2026-02-16 · "], "Hyper-Kamiokande's cavern: a milestone, not a measurement"
     assert c["results"][2][0].startswith("2025-11-18 · ")
-    assert c["collab"][0] == ["1,500 members (as of 2026-09)", "228 institutions in 38 countries"]
+    assert c["collab"][0] == ["over 1,500 members (as of 2026-09)", "228 institutions in 38 countries"]
     assert c["sourceCount"] > 10
     assert c["unsourced"] == [], "every value of the record has a source marker here"
 
