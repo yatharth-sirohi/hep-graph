@@ -16,28 +16,30 @@
       "confidence": "verified",
       "end": "2008",
       "label": "Construction",
+      "locator": "CMS news item \"30 years of CMS\", paragraph on Point 5",
       "note": "Starts with the excavation of the Point 5 caverns in 1998 and ends when the last detector element was lowered in January 2008.",
-      "quote": "Between 1998 and 2005 a total of almost 250,000 m3 of soil and rock was excavated",
+      "quote": "The excavations started in 1998 and lasted for six and a half years, reaching 100 meters underground with a huge cavern to locate CMS.",
       "sources": [
-        "src:cms-official-assembly-page",
-        "src:cms-official-excavation-page"
+        "src:cms-official-30-years-news",
+        "src:cms-cern-lowering-press-2008"
       ],
       "start": "1998",
       "status": "construction",
-      "verified_at": "2026-09-16"
+      "verified_at": "2026-12-22"
     },
     {
-      "confidence": "verified",
+      "confidence": "derived",
       "end": "2008-01-22",
       "label": "Detector lowering",
-      "note": "",
-      "quote": "The first lowering took place in November 2006, and the last on 22 January 2008.",
+      "locator": "CERN press release, 22 January 2008",
+      "note": "CERN press release of 22 January 2008. The start month, November 2006, is 14 months before that date.",
+      "quote": "Geneva, 22 January 2008. In the early hours of the morning the final element ... The journey started 14 months ago, when the first of 15 elements of the CMS detector was carefully lowered",
       "sources": [
-        "src:cms-official-assembly-page"
+        "src:cms-cern-lowering-press-2008"
       ],
       "start": "2006-11",
       "status": "construction",
-      "verified_at": "2026-09-16"
+      "verified_at": "2026-12-22"
     },
     {
       "confidence": "derived",
@@ -162,18 +164,18 @@
   "parent_detector_id": null,
   "placements": [
     {
-      "confidence": "verified",
+      "confidence": "derived",
       "end": null,
-      "note": "Start is the first lowering of a detector element into the Point 5 cavern; assembly of those elements took place in the surface hall above the same site from 1999.",
-      "quote": "The first lowering took place in November 2006, and the last on 22 January 2008.",
+      "locator": "CERN press release, 22 January 2008",
+      "note": "Start is the lowering of the first of the 15 elements into the Point 5 cavern, 14 months before 22 January 2008. The elements were first assembled for eight years in the surface hall on the same site.",
+      "quote": "Geneva, 22 January 2008. In the early hours of the morning the final element ... The journey started 14 months ago, when the first of 15 elements of the CMS detector was carefully lowered",
       "role": "main",
       "site_id": "site:cern-point-5-cms",
       "sources": [
-        "src:cms-official-assembly-page",
-        "src:cms-official-detector-page"
+        "src:cms-cern-lowering-press-2008"
       ],
       "start": "2006-11",
-      "verified_at": "2026-09-16"
+      "verified_at": "2026-12-22"
     }
   ],
   "schema": "hep-atlas/0.2",
@@ -181,10 +183,9 @@
     "src:cms-jinst-2008-detector-paper",
     "src:cms-magnet-flux-loops-2022",
     "src:cms-official-detector-page",
-    "src:cms-official-magnet-page",
-    "src:cms-official-muon-page",
-    "src:cms-official-tracker-page",
-    "src:cms-official-trigger-page"
+    "src:cms-run3-detector-arxiv-2023",
+    "src:cms-cern-lowering-press-2008",
+    "src:cms-official-30-years-news"
   ],
   "specs": {
     "calorimeters": {
@@ -227,11 +228,11 @@
     },
     "muon_system": {
       "confidence": "verified",
-      "note": "Chamber technologies and counts from the CMS muon page: \"In total there are 1400 muon chambers: 250 drift tubes (DTs) and 540 cathode strip chambers (CSCs) ... 610 resistive plate chambers (RPCs) and 72 gas electron multiplier chambers (GEMs)\".",
+      "note": "Chamber counts from the CMS Run 3 detector paper (arXiv:2309.05466): 250 drift tube, 540 cathode strip, 1056 resistive plate and 72 GEM chambers.",
       "quote": "The iron yoke of the flux-return is instrumented with four stations of muon detectors covering most of the 4π solid angle.",
       "sources": [
         "src:cms-jinst-2008-detector-paper",
-        "src:cms-official-muon-page"
+        "src:cms-run3-detector-arxiv-2023"
       ],
       "value": "four stations of muon detectors instrumenting the iron flux-return yoke: drift tubes and resistive plate chambers in the barrel, cathode strip chambers, resistive plate chambers and GEM chambers in the endcaps",
       "verified_at": "2026-09-16"
@@ -286,46 +287,86 @@
       "verified_at": "2026-09-16"
     },
     "trigger_rate": {
-      "approx": false,
+      "approx": true,
       "confidence": "verified",
       "dimension": "rate",
-      "display": "100 kHz",
-      "note": "Level-1 trigger output rate. The High-Level Trigger reduces this further: \"They select 100 events per second and the remaining 99,900 are thrown out.\"",
-      "quote": "select the best 100,000 events or 'issues' each second from the billion available",
+      "display": "about 100 kHz",
+      "locator": "arXiv:2309.05466, description of the two-level trigger",
+      "note": "Level-1 trigger output rate. The High-Level Trigger then keeps events \"at a rate on the order of a few kHz\" in Run 3 (arXiv:2309.05466).",
+      "quote": "level-one (L1) trigger, described in Section 10, implemented in custom electronics, which selects approximately 100 kHz of events based on coarse information from the calorimeters and the muon detectors",
       "sources": [
-        "src:cms-official-trigger-page"
+        "src:cms-run3-detector-arxiv-2023"
       ],
       "unit": "kHz",
       "value": 100,
-      "verified_at": "2026-09-16"
+      "verified_at": "2026-12-22"
     }
   },
   "status": "upgrade",
   "subsystems": [
     {
-      "description": {
-        "confidence": "verified",
-        "note": "",
-        "quote": "weighs 12,000 tonnes",
-        "sources": [
-          "src:cms-official-magnet-page"
-        ],
-        "value": "The largest superconducting magnet ever built; its coils and iron return yoke dominate the detector mass and the yoke is 14 m in diameter.",
-        "verified_at": "2026-09-16"
-      },
+      "description": [
+        {
+          "confidence": "verified",
+          "locator": "CMS news item \"30 years of CMS\"",
+          "note": "",
+          "quote": "the design of the detector was developed 30 years ago around the idea of the biggest solenoid magnet ever made that could achieve 4 Tesla",
+          "sources": [
+            "src:cms-official-30-years-news"
+          ],
+          "value": "Built around what CMS calls the biggest solenoid magnet ever made, designed for a 4 T field.",
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "locator": "2008 JINST 3 S08004, chapter 2, magnet parameters table",
+          "note": "",
+          "quote": "Outer diameter of the iron flats 14 m",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "value": "The iron return yoke is 14 m across.",
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "locator": "2008 JINST 3 S08004, chapter 2, magnet parameters table",
+          "note": "",
+          "quote": "Total mass of iron in return yoke 10 000 t",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "value": "The return yoke holds 10 000 t of iron.",
+          "verified_at": "2026-12-22"
+        }
+      ],
       "name": "Superconducting solenoid"
     },
     {
-      "description": {
-        "confidence": "verified",
-        "note": "",
-        "quote": "The tracker employs sensors covering an area the size of a tennis court, with 135 million separate electronic readout channels",
-        "sources": [
-          "src:cms-official-tracker-page"
-        ],
-        "value": "All-silicon pixel and strip tracker covering an area the size of a tennis court with 135 million readout channels and ~10 µm single-point accuracy.",
-        "verified_at": "2026-09-16"
-      },
+      "description": [
+        {
+          "confidence": "verified",
+          "locator": "2008 JINST 3 S08004, section on the tracker layout",
+          "note": "Layout of the 2008 detector; the pixel detector was replaced later.",
+          "quote": "the pixel detector covers an area of about 1 m2 and has 66 million pixels",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "value": "Silicon pixel detector with 66 million pixels.",
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "locator": "2008 JINST 3 S08004, section on the tracker layout",
+          "note": "",
+          "quote": "The CMS silicon strip tracker has a total of 9.3 million strips and 198 m2 of active silicon area.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "value": "Silicon strip tracker with 9.3 million strips and 198 m2 of active silicon.",
+          "verified_at": "2026-12-22"
+        }
+      ],
       "name": "Silicon tracker"
     },
     {
@@ -356,28 +397,76 @@
       "name": "Hadron calorimeter (HCAL)"
     },
     {
-      "description": {
-        "confidence": "verified",
-        "note": "",
-        "quote": "In total there are 1400 muon chambers: 250 drift tubes (DTs) and 540 cathode strip chambers (CSCs)",
-        "sources": [
-          "src:cms-official-muon-page"
-        ],
-        "value": "1400 muon chambers embedded in the steel return yoke: drift tubes, cathode strip chambers, resistive plate chambers and GEM chambers.",
-        "verified_at": "2026-09-16"
-      },
+      "description": [
+        {
+          "confidence": "verified",
+          "locator": "arXiv:2309.05466, chapter on the muon system",
+          "note": "",
+          "quote": "drift tubes (DTs) with labels MB, cathode strip chambers (CSCs) with labels ME, resistive plate chambers (RPCs) with labels RB and RE, and gas electron multipliers (GEMs) with labels GE",
+          "sources": [
+            "src:cms-run3-detector-arxiv-2023"
+          ],
+          "value": "Muon chambers of four kinds: drift tubes, cathode strip chambers, resistive plate chambers and GEM chambers.",
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "locator": "arXiv:2309.05466, chapter on the muon system",
+          "note": "",
+          "quote": "A total of 250 DT chambers, covering a pseudorapidity range up to |η | < 1.2",
+          "sources": [
+            "src:cms-run3-detector-arxiv-2023"
+          ],
+          "value": "250 drift tube chambers in the barrel.",
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "locator": "arXiv:2309.05466, chapter on the muon system",
+          "note": "",
+          "quote": "At the start of the LHC operation, a total of 468 trapezoidal CSC modules ... The original design included 72 ME4/2 chambers that were descoped ... and instead were built and installed during LS1",
+          "sources": [
+            "src:cms-run3-detector-arxiv-2023"
+          ],
+          "value": "540 cathode strip chambers in the endcaps: 468 at the start of LHC running and 72 added in 2013-2014.",
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "locator": "arXiv:2309.05466, chapter on the muon system",
+          "note": "",
+          "quote": "The RPC system consists of 1056 chambers, covering an area of about 3950 m2",
+          "sources": [
+            "src:cms-run3-detector-arxiv-2023"
+          ],
+          "value": "1056 resistive plate chambers.",
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "locator": "arXiv:2309.05466, chapter on the muon system",
+          "note": "",
+          "quote": "Each endcap GE1/1 detector consists of 36 double-layered triple GEM chambers",
+          "sources": [
+            "src:cms-run3-detector-arxiv-2023"
+          ],
+          "value": "72 GEM chambers in the first endcap station, 36 at each end.",
+          "verified_at": "2026-12-22"
+        }
+      ],
       "name": "Muon system"
     },
     {
       "description": {
         "confidence": "verified",
+        "locator": "arXiv:2309.05466, description of the High-Level Trigger",
         "note": "",
-        "quote": "They select 100 events per second and the remaining 99,900 are thrown out",
+        "quote": "The HLT performs the second stage of event filtering, analyzing at a rate of approximately 100 kHz, the events selected by the L1 trigger, and accepting events at a rate on the order of a few kHz.",
         "sources": [
-          "src:cms-official-trigger-page"
+          "src:cms-run3-detector-arxiv-2023"
         ],
-        "value": "A two-level trigger reduces the 40 MHz bunch-crossing rate to about 100 kHz at Level-1 and to about 100 events per second after the High-Level Trigger.",
-        "verified_at": "2026-09-16"
+        "value": "A two-level trigger: Level-1 passes about 100 kHz of events to the High-Level Trigger, which keeps a few kHz (Run 3).",
+        "verified_at": "2026-12-22"
       },
       "name": "Trigger and data acquisition"
     }
