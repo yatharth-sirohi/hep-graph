@@ -14,6 +14,7 @@ tests/test_atlas_pages.py runs both and compares them.
 """
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass
 import html
 import json
@@ -237,15 +238,39 @@ def fit_title(title: str, extra: str = '') -> str:
     return _cut(title, TITLE_MAX - len(extra)) + extra
 
 
+#: An institution's description, "A research institute in Kyiv, Ukraine.", names its city.
+_PLACE = re.compile(r'An? [a-z ]+ in ([^,.]+)[,.]')
+
 #: Which of two pages with one name keeps it bare (the rest say what they are).
 _FIRST_NAMED = ('view', 'tour', 'topic', 'facility', 'experiment')
 
 
+_CLAUSE = re.compile(r'(?:(?<=[:,]) |(?<= )(?=(?:to|from|with|in|at|of|for) ))')
+
+
+def _last_words(title: str) -> str | None:
+    """The end of a long title, from a comma, a colon or a small word: "Gruppo Collegato di
+    Siena", "to 127 ppb". The longest that leaves half of a preview to the title's start,
+    or else a third."""
+    ends = [title[m.end():] for m in _CLAUSE.finditer(title)]
+    return next((end for room in (TITLE_MAX // 2, TITLE_MAX * 2 // 3) for end in ends if len(end) <= room), None)
+
+
+def _both_ends(title: str) -> str | None:
+    """A long title with its middle left out."""
+    end = _last_words(title)
+    return f'{_cut(title, TITLE_MAX - len(end) - 1)} {end}' if end else None
+
+
 def share_titles(pages: dict[str, list[str]]) -> dict[str, str]:
-    """path -> preview title, for every page whose preview title is not its tab title:
-    a long name is cut, and of pages with one name all but one say what tells them apart."""
+    """path -> preview title, for every page whose preview title is not its tab title: a long
+    name is cut (in the middle, where two names begin alike), and of pages with one name
+    all but one say what tells them apart."""
     taken = {title for title, _ in LIST_PAGES.values()} | {HOME_TITLE}
     out: dict[str, str] = {}
+    alike: dict[str, set[str]] = {}
+    for title, _ in pages.values():
+        alike.setdefault(fit_title(title), set()).add(title)
 
     def order(path: str) -> tuple:
         kind = path.partition('/')[0]
@@ -257,9 +282,20 @@ def share_titles(pages: dict[str, list[str]]) -> dict[str, str]:
         slug = path.rsplit('/', 1)[-1]
         if path == 'view/shaft':     # the same ride as the default laboratory's own address
             title = 'Shaft ride down to an underground laboratory'
+        if path.count('/') == 3 and path.startswith('view/plot/') and len(title) > TITLE_MAX:
+            whole = pages.get(path.rpartition('/')[0], [''])[0]     # the panel's own name first
+            if title.startswith(f'{whole}: '):
+                title = f'{title[len(whole) + 2:]} · {whole}'
         noun = 'paper' if kind == 'document' else 'chart' if path.startswith('view/plot/') else KIND_NOUNS.get(kind, 'page')
+        if noun == 'site' and 'site' in title.lower():     # "Hanford Site (site)"
+            noun = 'location'
         words = [w for w in slug.split('-') if w.lower() not in title.lower()]
         tries = [fit_title(title), fit_title(title, f' ({noun})')]
+        if len(alike.get(fit_title(title), ())) > 1 and (ends := _both_ends(title)):
+            tries.insert(0, ends)
+        place = _PLACE.match(pages[path][1]) if kind == 'institution' else None
+        if place:       # two institutes with one name: the city, not the word "institution"
+            tries.insert(-1, fit_title(title, f' ({place.group(1)})'))
         if words:
             tries.append(fit_title(title, f' ({" ".join(words[-3:])})'))
         found = next((t for t in tries if t not in taken), None)
@@ -299,10 +335,12 @@ def model_text(row: dict, bundle: dict, detector: dict) -> str:
     size = row['size_text'][:1].upper() + row['size_text'][1:]
     draws = row.get('draws') or bundle.get('draws')
     layers = [layer.get('name') for layer in bundle.get('layers') or []]
+    only = re.sub(r' \([^()]*\)$', '', layers[0]) if len(layers) == 1 else ''    # it goes in brackets
     if draws == 'part':
-        drawn = f'{_DRAWS[draws]} is drawn{f" ({layers[0]})" if len(layers) == 1 else ""}: {row["size_text"]}.'
+        drawn = f'{_DRAWS[draws]} is drawn{f" ({only})" if only else ""}: {row["size_text"]}.'
     elif draws in _DRAWS:
-        drawn = f'{_DRAWS[draws]}: {row["size_text"]}.'
+        named = f' ({only})' if draws == 'main_volume' and only else ''
+        drawn = f'{_DRAWS[draws]}{named}: {row["size_text"]}.'
     elif row.get('level') == 'shell' and len(layers) == 1:     # an outline: name what is drawn
         drawn = f'{layers[0]}: {row["size_text"]}.'
     else:
@@ -331,22 +369,31 @@ def model_texts(atlas_bundle: dict, bundles: dict[str, dict]) -> dict[str, str]:
 
 
 def plot_texts(bundles: dict[str, dict]) -> dict[str, str]:
-    """A plot page: what the plot shows, and how many papers its drawn values come from."""
+    """A plot page: what the plot shows, and how many papers its drawn values come from.
+    A panel with an introduction of its own uses that: the plot's description need not hold
+    for it (neutrons, in the plot of the proton's lifetime)."""
     out: dict[str, str] = {}
     for bundle in bundles.values():
         if not isinstance(bundle.get('panels'), list):
             continue
         slug, everywhere = bundle['plot'], set()
-        by_panel = {}
+        by_panel, own = {}, {}
+        ledes = Counter(panel.get('lede') for panel in bundle['panels'])
         for panel in bundle['panels']:
             full = bundles.get(panel.get('bundle') or '', {}).get('panel', panel)
             by_panel[panel.get('id')] = {p['from'] for p in full.get('points') or []}
             everywhere |= by_panel[panel.get('id')]
+            if len(bundle['panels']) > 1 and panel.get('lede') and ledes[panel['lede']] == 1:
+                own[f'view/plot/{slug}/{panel.get("id")}'] = panel['lede']
         for path, found in [(f'view/plot/{slug}', everywhere),
                             *((f'view/plot/{slug}/{key}', papers) for key, papers in by_panel.items())]:
             count = len(found)
             tail = f' Results from {count} paper{"" if count == 1 else "s"}, each cited.' if count else ''
-            out[path] = fit_text(bundle.get('description') or '', TEXT_MAX - len(tail)) + tail
+            about = bundle.get('description') or ''
+            if tail:        # the tail says it
+                about = about.replace(', each one cited.', '.')
+            lede = fit_text(own.get(path, ''), TEXT_MAX - len(tail))
+            out[path] = (lede if lede and not lede.endswith('…') else fit_text(about, TEXT_MAX - len(tail))) + tail
     return out
 
 
@@ -371,8 +418,10 @@ def build_pages(atlas_bundle: dict, lazy: dict[str, dict], tours: dict,
         text = summary.get('plain') if isinstance(summary, dict) else None
         if not text and record.get('question'):      # a topic is its question
             text = record['question']
+        if entity_type == 'institution':        # "A agency in Beijing, China."
+            text = re.sub(r'^A (?=[aeio])', 'An ', text or '')
         add(f'{entity_type}/{entity_id.split(":", 1)[1]}', title,
-            text or f'{title}: a {KIND_NOUNS[entity_type]} in the HEP Atlas.')
+            text or f'{title}: {"an" if entity_type[0] in "aei" else "a"} {KIND_NOUNS[entity_type]} in the HEP Atlas.')
 
     for table, entity_type in ATLAS_TABLES.items():
         for entity_id, record in (atlas_bundle.get(table) or {}).items():
@@ -431,8 +480,9 @@ def shaft_pages(sites: dict) -> dict[str, tuple[str, str]]:
         if not (record.get('muon_flux') and record.get('depth_mwe') and record.get('depth')):
             continue
         name = re.sub(r'\s*\([^)]*\)| surface campus', '', record['name'])  # the ride goes below WIPP's
-        row = (f'Shaft ride: {name}', f'Ride from the surface down to {name}: the rock overhead grows and the '
-                                      'cosmic-ray muons through your hand count down.')
+        text = 'Ride from the surface down to {}: the rock overhead grows and the cosmic-ray muons through your hand count down.'
+        short = name if len(text.format(name)) <= TEXT_MAX else name.split(',')[0]
+        row = (f'Shaft ride: {name}', text.format(short))
         slug = site_id.split(':', 1)[1]
         out[f'view/shaft/{slug}'] = row
         if slug == DEFAULT_SHAFT_SITE:

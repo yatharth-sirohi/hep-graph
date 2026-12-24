@@ -9,6 +9,7 @@ from collections import Counter
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+import re
 import subprocess
 import threading
 import urllib.error
@@ -246,6 +247,14 @@ def test_a_preview_never_gives_a_detector_two_lengths():
 
 def test_every_shell_that_draws_one_part_says_so():
     listed, _ = built()
+    # any shell, were its record to say `part`: the check below is empty until one does
+    atlas = json.loads((GENERATED / 'atlas.json').read_text())
+    bundles = {f'models/{path.name}': json.loads(path.read_text()) for path in (GENERATED / 'models').glob('*.json')}
+    shells = {slug: {**row, 'draws': 'part'} for slug, row in bundles['models/index.json']['models'].items() if row['level'] == 'shell'}
+    said = pages.model_texts(atlas, {**bundles, 'models/index.json': {'models': shells}})
+    assert len(shells) > 100
+    assert [s for s in shells if not said[f'view/model/{s}'].startswith('One part only is drawn')
+            or 'walk into it.' not in said[f'view/model/{s}'] or len(said[f'view/model/{s}']) > pages.TEXT_MAX] == []
     index = json.loads((GENERATED / 'models' / 'index.json').read_text())['models']
     parts = [slug for slug, row in index.items() if row.get('draws') == 'part']
     assert [s for s in parts if not listed[f'view/model/{s}'][1].startswith('One part only')] == []
@@ -262,6 +271,30 @@ def test_a_plot_page_says_how_many_papers_its_values_come_from():
             papers |= {point['from'] for point in full['points']}
         assert papers and listed[f'view/plot/{row["slug"]}'][1].endswith(
             f' Results from {len(papers)} paper{"" if len(papers) == 1 else "s"}, each cited.')
+
+
+def test_two_names_that_begin_alike_are_told_apart_by_their_ends():
+    alike = {f'document/tdr-{n}': [f'Deep Underground Neutrino Experiment (DUNE), Far Detector Technical Design Report, Volume {n}', 'A report.'] for n in 'AB'}
+    assert pages.share_titles(alike) == {f'document/tdr-{n}': f'Deep Underground Neutrino Experiment (DUNE), Far… Volume {n}' for n in 'AB'}
+    twins = {'institution/institute-of-physics': ['Institute of Physics', 'A research institute in Warsaw, Poland.'],
+             'institution/institute-of-physics-hanoi': ['Institute of Physics', 'A research institute in Hanoi, Vietnam.'],
+             'facility/x-site': ['X Site', 'A site.'], 'site/x-site': ['X Site', 'A site.']}
+    assert pages.share_titles(twins) == {'institution/institute-of-physics-hanoi': 'Institute of Physics (Hanoi)',
+                                         'site/x-site': 'X Site (location)'}
+
+
+def test_a_plot_panel_is_described_by_what_it_shows():
+    listed, share = built()
+    title, text = listed['view/plot/proton-decay/invisible']
+    assert text.startswith('A neutron in an atomic nucleus') and 'proton' not in text, 'this panel is not about the proton'
+    assert share['view/plot/sterile-neutrinos/electron'].startswith('Electron neutrinos disappearing · ')
+    assert [key for key, (_, words) in listed.items() if key.startswith('view/plot/') and words.count('cited') > 1] == []
+
+
+def test_no_description_begins_with_the_wrong_article():
+    listed, _ = built()
+    assert [key for key, (_, text) in listed.items() if key.startswith('institution/') and re.match(r'A [aeio]', text)] == []
+    assert [key for key, (_, text) in listed.items() if re.search(r': a [aeio]\w+ in the HEP Atlas', text)] == []
 
 
 def test_long_text_is_cut_at_a_sentence_or_a_word():
