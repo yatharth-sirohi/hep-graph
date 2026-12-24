@@ -176,17 +176,21 @@ const ORDINARY = new Set(('Active Argon Barrel Beam Brass Buffer Calorimeter Cen
   + 'Sensor Stainless Straw Tile Trigger Tritium').split(' '));
 const lowerFirst = (name) => (ORDINARY.has(name.split(/[ ,]/)[0]) ? name[0].toLowerCase() + name.slice(1) : name);
 
-/** The slider's value in words while walking: "in the" a part only for an eye inside it
- * (`where` of walkState: 'inside', 'facing' or 'outside'). */
+/** The slider's value in words while walking. `where` is walkState's ('inside', 'facing' or
+ * 'outside'): a part is one the eye is "in" only when it holds the eye. */
 export function walkText(distance, layer, where = 'inside') {
   const part = layer
     ? `${where === 'inside' ? 'in' : 'facing'} the ${lowerFirst(layer.name)}` : 'between parts';
   return `${formatMetres(distance)}, ${where === 'outside' ? 'outside the detector' : part}`;
 }
 
-/** The note added to a picture saved while walking (`where` as in walkText). */
-export const walkNote = (distance, where = 'inside') => (
-  `Seen from ${where === 'outside' ? 'outside the detector' : 'inside'}, ${formatMetres(distance)} from the centre.`);
+/** The note added to a picture saved while walking (`where` as in walkText). Down a beam line
+ * the distance is that of the point looked at, and the eye is beside the line. */
+export function walkNote(distance, where = 'inside', template) {
+  const from = `${formatMetres(distance)} from the centre`;
+  if (/-spectrometer$/.test(template ?? '')) return `Seen from beside the beam line, looking at a point ${from}.`;
+  return `Seen from ${where === 'outside' ? 'outside the detector' : 'inside'}, ${from}.`;
+}
 
 /** The roles present in a set of layers, in legend order: [{role, label}]. */
 export function legendRoles(layers) {

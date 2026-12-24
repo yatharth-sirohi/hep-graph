@@ -850,7 +850,7 @@
           "bound": "barrel-toroid.z1"
         }
       },
-      "ghost_reason": "No overall length printed. Drawn as long as the toroid; the real layer stops before the inner end-cap wheel, 7.3 m from the middle.",
+      "ghost_reason": "No overall length printed. Drawn as long as the toroid; the real layer stops before the inner end-cap wheel, 7 m from the middle.",
       "id": "muon-barrel-inner",
       "name": "Muon chambers, inner barrel layer",
       "role": "muon_system",
@@ -988,16 +988,16 @@
           "approx": false,
           "confidence": "verified",
           "dimension": "length",
-          "display": "7261 mm",
-          "locator": "table 6.4, page 174, column \"Location in |z|\"",
-          "note": "Small-sector chambers, EIS (dimensions in mm).",
-          "quote": "in |z| 7261 7675 10276 11322 13878 14294 21424 21840",
+          "display": "6983 mm",
+          "locator": "table 6.11, page 198",
+          "note": "Centre of the first trigger chambers, FI, the small wheel (dimensions in mm).",
+          "quote": "13440 14733 15153 1900 2526 2610 10682 11917 11917 I layer FI (small wheel) EI doublet doublet 6983 7370 2170 4700 4434 6190",
           "sources": [
             "src:atlas-detector-jinst-2008"
           ],
           "unit": "mm",
-          "value": 7261,
-          "verified_at": "2026-12-23"
+          "value": 6983,
+          "verified_at": "2026-12-22"
         },
         "z_to": {
           "approx": false,

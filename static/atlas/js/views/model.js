@@ -460,7 +460,7 @@ export async function mount(ctx) {
     if (bundle.size_note) notes.push(bundle.size_note);
     if (walk !== null && stage) {
       const { distance: metres, where } = stage.walkState();
-      notes.push(walkNote(metres, where));
+      notes.push(walkNote(metres, where, bundle.template));
     }
     const used = new Set(shown.flatMap((l) => layerClaims(bundle, l).flatMap((c) => c.sourceIds ?? [])));
     try {
