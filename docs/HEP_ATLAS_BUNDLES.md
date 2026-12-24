@@ -627,7 +627,8 @@ same module.
 `models/powers-of-ten.json` (A34, `scale_stops.py`) is the lazy bundle of
 `/atlas/view/powers`: `person: {m}`, `detector_slug`, `cavern` (`name` and
 `length`/`width`/`height`), `ring` (`name`, `site`, `circumference`, `outline` as
-`[east, north]` metres from the site as the geometry record has it, `outline_m`,
+`[east, north]` metres from the site: the geometry record's outline, moved as a
+whole so that it passes through the site; `shift_m` says how far; `outline_m`,
 `outline_sources`, `outline_locator`) and `earth` (`name`, `mean_radius`,
 `centre: {lat, lon}`). Each length is `{m, display, quote, locator, sources,
 confidence, note?}`.

@@ -84,7 +84,14 @@ def test_the_bundle_is_the_sources_in_metres(atlas, record, bundle):
         assert part["quote"] and part["sources"] and part["locator"]
     # The outline is centred on Point 5, so it passes by the collision point.
     outline = bundle["ring"]["outline"]
-    assert min(math.hypot(*p) for p in outline) < 100
+    assert 0 < bundle["ring"]["shift_m"] < 60
+
+    def from_origin(a, b):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        t = min(1.0, max(0.0, -(a[0] * dx + a[1] * dy) / ((dx * dx + dy * dy) or 1)))
+        return math.hypot(a[0] + t * dx, a[1] + t * dy)
+
+    assert min(from_origin(outline[i - 1], p) for i, p in enumerate(outline)) < 0.2
     length = sum(math.dist(outline[i - 1], outline[i]) for i in range(len(outline)))
     assert length == pytest.approx(bundle["ring"]["outline_m"], abs=1)
     assert length == pytest.approx(26659, rel=scale_stops.TOLERANCE)

@@ -44,6 +44,21 @@ def _outline(geometry: dict, site: dict, radius_m: float) -> tuple[list, float]:
     return flat, sum(math.dist(flat[i - 1], flat[i]) for i in range(len(flat)))
 
 
+def _through_site(points: list) -> tuple[list, float]:
+    """Move the whole outline so that it passes through the site, and say how far it moved.
+
+    The detector stands on the beam, but the site's published position and the mapped outline
+    differ by tens of metres: more than half the cavern's length. A move changes no length."""
+    def nearest(a, b):
+        along = (b[0] - a[0], b[1] - a[1])
+        t = -(a[0] * along[0] + a[1] * along[1]) / ((along[0] ** 2 + along[1] ** 2) or 1)
+        t = min(1.0, max(0.0, t))
+        return a[0] + t * along[0], a[1] + t * along[1]
+
+    x, y = min((nearest(points[i - 1], p) for i, p in enumerate(points)), key=lambda q: math.hypot(*q))
+    return [[round(p[0] - x, 1), round(p[1] - y, 1)] for p in points], round(math.hypot(x, y), 1)
+
+
 def read(reader, record: dict, lookup, schema_name: str, radius_m: float) -> dict:
     """Put the findings on `reader`; return the values the bundle needs."""
     out: dict = {}
@@ -82,7 +97,9 @@ def read(reader, record: dict, lookup, schema_name: str, radius_m: float) -> dic
         reader.error('model-outline', ('ring_geometry_id',), f'the outline is {length:,.0f} m long and the '
                      f'published circumference {circumference["value"]:,} m: they must agree within 2 %')
         return out
-    out.update(records=found, circumference=circumference, points=points, outline_m=round(length, 1))
+    points, shift = _through_site(points)
+    out.update(records=found, circumference=circumference, points=points, outline_m=round(length, 1),
+               shift_m=shift)
     return out
 
 
@@ -107,6 +124,7 @@ def build(record: dict, values: dict) -> dict:
         'ring': {'name': records['accelerator_id']['name'], 'site': site.get('name'),
                  'circumference': fact((float(circumference['value']), circumference)),
                  'outline': values['points'], 'outline_m': values['outline_m'],
+                 'shift_m': values['shift_m'],
                  'outline_sources': shape.get('sources') or [], 'outline_locator': shape.get('locator', '')},
         'earth': {'name': values['earth']['name'], 'mean_radius': fact(values['earth']['mean_radius']),
                   'centre': {'lat': site['coordinates']['lat'], 'lon': site['coordinates']['lon']}},

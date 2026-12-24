@@ -35,11 +35,12 @@ const esc = (text) => String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const n2 = (v) => Math.round(v * 100) / 100;
 
 const LEAD = 'Drag the slider, or pinch the picture, to zoom out from a person to the Earth. Everything is drawn to one scale.';
-const SIMPLIFIED = [
+const simplified = (shift) => [
   'One scale, but not one viewpoint: the person, the detector and the cavern are seen from the side; the ring and the Earth from above.',
   'The person is a nominal 1.8 m figure, placed beside the detector for scale.',
   'The cavern is a plain box of its three published sizes, centred on the detector, with its length drawn along the beam. The source does not give its shape, its direction or where the detector stands in it.',
   'The ring is drawn flat: its depth and tilt are not shown, and its outline, from OpenStreetMap, is stretched slightly so that its length equals the published circumference.',
+  `The mapped outline passes about ${Math.round(shift)} m from the detector’s published position. The whole ring is moved by that much, so that it runs through the detector as the beam does.`,
   'The Earth is a perfect sphere of its mean radius, with coarse coastlines.',
 ];
 
@@ -65,6 +66,7 @@ export async function mount(ctx) {
   const layers = flatOutlines(model, { view: 'side' });
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const circumference = data.ring.circumference;
+  const notDrawnAsIs = simplified(data.ring.shift_m);
   const sizes = {
     person: `${lengthWords(data.person.m)} tall (nominal)`,
     detector: `${detector.lengthFact.display} long, ${detector.diameterFact.display} across`,
@@ -114,11 +116,11 @@ export async function mount(ctx) {
   ]);
   const keys = h('details', { class: 'pw-keys' }, [
     h('summary', {}, 'Keyboard'),
-    h('p', {}, 'On the picture: + or ↓ zooms in, − or ↑ zooms out, Page Up and Page Down zoom by half a power of ten, Home and End go to the ends, 1 to 5 go to the objects, N and P to the next and previous object.'),
+    h('p', {}, 'On the picture: +, ↓ or ← zooms in; −, ↑ or → zooms out; Page Up and Page Down zoom by half a power of ten, Home and End go to the ends, 1 to 5 go to the objects, N and P to the next and previous object.'),
   ]);
   const notes = h('section', { class: 'pw-notes' }, [
     h('h3', {}, 'An illustration: what is simplified'),
-    h('ul', {}, SIMPLIFIED.map((words) => h('li', {}, words))),
+    h('ul', {}, notDrawnAsIs.map((words) => h('li', {}, words))),
   ]);
   const root = h('div', { class: 'pw-root' }, [
     h('p', { class: 'pw-lead' }, LEAD),
@@ -206,6 +208,7 @@ export async function mount(ctx) {
     const shown = (across) => across * k >= 1.5 && across * k <= 40 * most;
     const out = [`<rect width="${width}" height="${height}" fill="${colours.background}"/>`];
     const labels = [];
+    const taken = []; // boxes of the names already placed
     /** A name centred on x with its baseline at y; `above` grows upwards when it must break. */
     const label = (x, y, words, id, above = true) => {
       if (x < 0 || x > width) return; // an object whose middle is off the picture is not named
@@ -214,7 +217,14 @@ export async function mount(ctx) {
       const w = Math.max(...parts.map(wide));
       const at = Math.min(Math.max(x, w / 2 + 4), width - w / 2 - 4);
       const extra = (parts.length - 1) * (font + 3);
-      const first = Math.min(Math.max(above ? y - extra : y, font + 4), height - 48 - extra);
+      let first = Math.min(Math.max(above ? y - extra : y, font + 4), height - 48 - extra);
+      // A name that would be written over an earlier one moves below it.
+      for (const box of taken) {
+        if (Math.abs(at - box.at) < (w + box.w) / 2 && first - font < box.bottom && first + extra + 3 > box.top) {
+          first = box.bottom + font;
+        }
+      }
+      taken.push({ at, w, top: first - font, bottom: first + extra + 3 });
       const spans = parts.map((t, i) => `<tspan x="${n2(at)}" y="${n2(first + i * (font + 3))}">${esc(t)}</tspan>`).join('');
       labels.push(`<text data-label="${id}" text-anchor="middle" fill="${colours.text}" font-size="${font}" stroke="${colours.background}" stroke-width="3" paint-order="stroke">${spans}</text>`);
     };
@@ -411,7 +421,7 @@ export async function mount(ctx) {
     document.body.append(holder);
     const near = between(pt, rows).near;
     const used = new Set(Object.values(captions).flatMap((c) => c.claims.flatMap((claimed) => claimed.sourceIds)));
-    const lines = [`${near.name}: ${sizes[near.id]}.`, ...SIMPLIFIED, 'Outline of the ring © OpenStreetMap contributors.'];
+    const lines = [`${near.name}: ${sizes[near.id]}.`, ...notDrawnAsIs, 'Outline of the ring © OpenStreetMap contributors.'];
     try {
       const sources = await loadSources();
       for (const id of used) {

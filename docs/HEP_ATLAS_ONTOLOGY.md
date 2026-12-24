@@ -825,7 +825,8 @@ the lengths no other record holds: `cavern` (`name`; sourced `length`, `width`,
 in `m` or `km`). Everything else is named, not copied: `detector_id` (its built
 model is drawn), `accelerator_id` (its sourced `circumference`),
 `ring_geometry_id` (the ring's outline) and `site_id` (where the outline is
-centred). `hepgraph/atlas/scale_stops.py` checks it with the layer models' rules
+centred). The built outline is moved as a whole so that it passes through the
+site, because the detector stands on the beam; the page says by how much. `hepgraph/atlas/scale_stops.py` checks it with the layer models' rules
 for sourced values, plus `model-reference` (a named record is missing) and
 `model-outline` (the outline's length differs from the circumference by more than
 2 %). It is not a detector model: it has no page under `view/model/` and no row

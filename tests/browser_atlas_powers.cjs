@@ -125,9 +125,9 @@ const IDS = Object.keys(TRUE);
     assert.deepEqual(page.requested.filter((p) => /powers|\/model3d|\/generated\/models\//.test(p)), []);
   });
 
-  for (const [size, options] of [['laptop', DESKTOP], ['phone', PHONE], ['projector', PROJECTOR]]) {
+  for (const [size, options, theme] of [['laptop', DESKTOP, ''], ['phone', PHONE, ''], ['projector', PROJECTOR, '?theme=projector'], ['phone projector', PHONE, '?theme=projector']]) {
     await record(`to scale at five zooms and half-way, ${size}`, async (open) => {
-      const page = await open('/atlas/view/powers', { ...options, reducedMotion: 'reduce' });
+      const page = await open(`/atlas/view/powers${theme}`, { ...options, reducedMotion: 'reduce' });
       const pts = [];
       for (const id of IDS) {
         await at(page, id);
@@ -143,13 +143,22 @@ const IDS = Object.keys(TRUE);
       assert.ok(pts.every((v, i) => !i || v > pts[i - 1]), `the stops go outwards: ${pts}`);
       for (let i = 1; i < pts.length; i++) {
         const middle = (pts[i] + pts[i - 1]) / 2;
-        await page.locator('#pw-zoom').fill(middle.toFixed(2));
+        await page.locator('#pw-zoom').fill(String(Number(middle.toFixed(2))));
         const seen = await measure(page);
         assert.ok(Math.abs(seen.pt - middle) <= 0.01);
         assert.match(await page.locator('.pw-where').innerText(), /^(Between|At)/);
         toScale(seen, `${size} between ${IDS[i - 1]} and ${IDS[i]}`);
       }
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), 0, 'no sideways scroll');
+      const names = () => page.evaluate(() => {
+        const found = [...document.querySelectorAll('#pw-stage svg [data-label]')].map((t) => [t.dataset.label, t.getBoundingClientRect()]);
+        return found.flatMap(([a, p], i) => found.slice(i + 1).filter(([, q]) => p.left < q.right && q.left < p.right
+          && p.top < q.bottom - 2 && q.top < p.bottom - 2).map(([b]) => `${a} over ${b}`));
+      });
+      for (let pt = 0.4; pt < 7.45; pt += 0.1) {
+        await page.locator('#pw-zoom').fill(String(Number(pt.toFixed(2))));
+        assert.deepEqual(await names(), [], `names at ${pt.toFixed(2)}`);
+      }
     });
   }
 
@@ -202,6 +211,7 @@ const IDS = Object.keys(TRUE);
     assert.match(page_, /An illustration: what is simplified/);
     assert.match(page_, /One scale, but not one viewpoint/);
     assert.match(page_, /OpenStreetMap/);
+    assert.match(page_, /moved by that much/);
     await page.locator('.pw-describe summary').click();
     assert.match(await page.locator('#pw-text').innerText(), /Five objects share one scale[\s\S]*26 659 m round/);
     assert.ok((await page.locator('#pw-stage svg').getAttribute('aria-label')).length > 20);
