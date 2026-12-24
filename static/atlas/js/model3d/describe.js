@@ -196,9 +196,12 @@ export function partPhrase(name) {
   return `the ${/^[A-Z][a-z]+ [A-Z][a-z]/.test(name) ? name : lowerFirst(name)}`;
 }
 
-/** The slider's value in words while walking. */
-export function walkText(distance, layer) {
-  return `${formatMetres(distance)}, ${layer ? `in ${partPhrase(layer.name)}` : 'between parts'}`;
+/** The slider's value in words while walking. `where` is the stage's word for the place:
+ * 'inside' the part, 'facing' it (the eye is not in it) or 'outside' the detector. */
+export function walkText(distance, layer, where = 'inside') {
+  const place = where === 'outside' ? 'outside the detector'
+    : !layer ? 'between parts' : `${where === 'facing' ? 'facing' : 'in'} ${partPhrase(layer.name)}`;
+  return `${formatMetres(distance)}, ${place}`;
 }
 
 /** The note added to a saved picture taken from inside. */

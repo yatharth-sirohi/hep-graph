@@ -7,7 +7,7 @@
 import * as state from '../state.js';
 import { renderEvidenceItem } from '../provenance.js';
 import {
-  WORDS, enlargedWords, announceLayer, partPhrase, formatMetres, legendRoles, modelSubtitle, modelTitle, stageLabel, walkNote, walkText,
+  WORDS, enlargedWords, announceLayer, partPhrase, legendRoles, modelSubtitle, modelTitle, stageLabel, walkNote, walkText,
 } from '../model3d/describe.js';
 import { defaultFigures, figureWords, nextFigures } from '../model3d/figure-sizes.js';
 import { createLayerList, createLayerPanel, evidenceDetails, h, layerClaims } from '../model3d/layer-list.js';
@@ -328,7 +328,7 @@ export async function mount(ctx) {
       const entering = walk === null;
       const { fraction, distance: metres, layer, where } = event.walk;
       walk = Math.round(fraction * 100);
-      const words = where === 'outside' ? `${formatMetres(metres)}, outside the detector` : walkText(metres, layer);
+      const words = walkText(metres, layer, where);
       const said = whereWords(where, layer);
       distance.value = String(walk);
       distance.setAttribute('aria-valuetext', words);

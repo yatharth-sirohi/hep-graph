@@ -523,6 +523,8 @@ console.log(JSON.stringify([
   D.walkText(2, { name: 'LXe target' }), D.walkText(3, { name: 'Super-Kamiokande inner tank' }),
   D.walkText(4, { name: 'Borexino inner vessel' }), D.walkText(5, { name: 'Daya Bay target' }),
   D.walkText(6, { name: 'Time Projection Chamber (TPC)' }), D.walkText(7, { name: 'One germanium crystal' }),
+  D.walkText(8, { name: 'Muon system' }, 'facing'), D.walkText(9, { name: 'Muon system' }, 'outside'),
+  D.walkText(10, null, 'facing'), D.walkText(11, null, 'outside'),
   D.listHeading('long-spectrometer'), D.listHeading('string-array'), D.listHeading('collider-barrel'),
   D.modelSubtitle({ ...b, size_text: 'about 12 m long, about 12 m across' }),
 ]));
@@ -540,6 +542,10 @@ console.log(JSON.stringify([
         "5 m, in the Daya Bay target",
         "6 m, in the Time Projection Chamber (TPC)",
         "7 m, in one germanium crystal",
+        "8 m, facing the muon system",  # the eye is not in it: the slider says so, as the line under the stage does
+        "9 m, outside the detector",
+        "10 m, between parts",
+        "11 m, outside the detector",
         "Parts, along the beam",
         "Parts",
         "Parts, from the inside out",
