@@ -31,6 +31,14 @@ ROLE_LABELS: dict[str, str] = {
     'cryostat': 'Cryostat or vessel', 'support': 'Support structure', 'cavern': 'Cavern',
 }
 
+# What a model's `draws` is said as (model3d/describe.js has the same; a test compares).
+DRAWS_WORDS: dict[str, str] = {
+    'whole': "The whole detector's outline", 'outer_structure': "The detector's outermost structure",
+    'main_volume': 'The main sensitive volume', 'part': 'One inner part of the detector',
+}
+# In a shell of one `support` layer that is the whole outline, the legend says this instead.
+OUTLINE_ROLE_WORDS = {'whole': "Whole detector's outline", 'outer_structure': 'Outermost structure'}
+
 # The sentences shown when something is a drawing and not a measurement.
 NOTE_WALL = 'The wall is drawn thick enough to see. Its real thickness is not sourced here.'
 NOTE_PLANES = 'Drawn as {n} evenly spaced planes; the detector has {count}.'
@@ -75,7 +83,7 @@ COIL_SECTION = 0.08
 SEGMENTS = 72
 
 _TOP_KEYS = ('schema', 'type', 'slug', 'detector_id', 'template', 'level', 'configuration', 'frame',
-             'envelope', 'layers', 'field', 'muon_loss', 'not_drawn', 'size_note')
+             'envelope', 'layers', 'field', 'muon_loss', 'not_drawn', 'size_note', 'draws')
 _REQUIRED = ('schema', 'type', 'slug', 'detector_id', 'template', 'level', 'configuration', 'frame',
              'layers', 'not_drawn')
 _LAYER_KEYS = ('id', 'name', 'role', 'what', 'shape', 'dims', 'at', 'repeat', 'material',
@@ -1163,6 +1171,9 @@ class _Reader:
                             ('template', schema.MODEL_TEMPLATES), ('level', schema.MODEL_LEVELS)):
             if key in r and r[key] not in values:
                 self.error('model-type', (key,), f'`{key}` is {r[key]!r}; expected one of {", ".join(values)}')
+        if 'draws' in r and r['draws'] not in schema.MODEL_DRAWS:
+            self.error('model-type', ('draws',), f'`draws` is {r["draws"]!r}; expected one of '
+                       f'{", ".join(schema.MODEL_DRAWS)}')
         for tokens, text in _strings(r):
             if 'EXAMPLE' in text:
                 self.error('model-example', tokens, 'the word EXAMPLE marks a placeholder that must be replaced')
@@ -1412,6 +1423,11 @@ class _Reader:
         }
         if said_note:
             bundle['whole_note'] = said_note  # also said in the text and the page's description
+        if 'draws' in r:
+            bundle['draws'] = r['draws']
+            if r['level'] == _SHELL_LEVEL and len(layers) == 1 and layers[0]['role'] == 'support' \
+                    and r['draws'] in OUTLINE_ROLE_WORDS:
+                layers[0]['role_words'] = OUTLINE_ROLE_WORDS[r['draws']]
         bundle['size_text'] = (size_text(bundle, (self.detector.get('specs') or {}).get('string_count'))
                                + _beside(bundle))
         bundle['fire'] = fire_eligibility(bundle)
@@ -1751,6 +1767,10 @@ _ORDINALS = {2: 'half', 3: 'one third', 4: 'one quarter', 5: 'one fifth', 6: 'on
              8: 'one eighth', 9: 'one ninth', 10: 'one tenth'}
 
 
+def _lower_first(words: str) -> str:
+    return words[:1].lower() + words[1:]
+
+
 def describe(bundle: dict) -> str:
     """The text description (section 3.8): one sentence a layer, without any 3-D code."""
     layers = bundle['layers']
@@ -1764,6 +1784,8 @@ def describe(bundle: dict) -> str:
         order = 'From the inside out'
     parts = f'{len(layers)} part{"" if len(layers) == 1 else "s"}'
     sentences = [f'{bundle["name"]} is drawn as {parts}: {bundle["size_text"]}.']
+    if 'draws' in bundle:
+        sentences.append(f'What is drawn: {_lower_first(DRAWS_WORDS[bundle["draws"]])}.')
     version = (bundle.get('configuration') or {}).get('text')
     if version:
         sentences.append(f'Which version: {version}')
@@ -1772,7 +1794,7 @@ def describe(bundle: dict) -> str:
     sentences.append(f'{order}:')
     said_groups = set()
     for layer in layers:
-        role = ROLE_LABELS[layer['role']].lower()
+        role = _lower_first(layer.get('role_words') or ROLE_LABELS[layer['role']])
         group = layer.get('group')
         if group:
             if group not in said_groups:
@@ -1937,7 +1959,7 @@ def build_bundles(atlas) -> dict[str, dict]:
             'name': built['name'], 'template': built['template'], 'level': built['level'],
             'size_text': built['size_text'], 'bounds': built['bounds'], 'layer_count': len(built['layers']),
             'sourced_count': sum(not layer['ghost'] for layer in built['layers']), 'fire': built['fire'],
-            **({'whole_note': built['whole_note']} if 'whole_note' in built else {}),
+            **{k: built[k] for k in ('whole_note', 'draws') if k in built},
         }
     if index:
         files['models/index.json'] = {'schema': SCHEMA, 'version': '', 'models': index}
@@ -1956,6 +1978,7 @@ def pages(bundles: dict[str, dict]) -> dict[str, tuple[str, str]]:
     out = {f'view/model/{slug}': (f'{row["name"]}, inside and out',
                                   ' '.join(filter(None, [
                                       f'{row["size_text"][:1].upper()}{row["size_text"][1:]}.', row.get('whole_note'),
+                                      f'{DRAWS_WORDS[row["draws"]]}.' if 'draws' in row else None,
                                       'Turn it, cut it open and see what each part does.'])))
            for slug, row in sorted(models.items())}
     if out:

@@ -1283,3 +1283,64 @@ def test_the_flagships_say_no_more_than_their_papers(atlas):
     files = models.build_bundles(atlas)
     assert note in models.pages(files)["view/model/katrin"][1]
     assert "2 pairs of layers" in lhcb["text"]
+
+
+# ------------------------------------------------ what a model draws (`draws`)
+
+def outline_record(draws=None, role="support"):
+    rec = record()
+    for key in ("envelope", "field", "muon_loss"):
+        rec.pop(key)
+    rec.update(level="shell")
+    rec["layers"] = [layer("outline", "tube", {"d_out": q(12), "length": q(20)}, role)]
+    if draws:
+        rec["draws"] = draws
+    return rec
+
+
+def described(body, data):
+    script = ("import fs from 'node:fs';\n"
+              f"const D = await import({json.dumps((MODEL3D / 'describe.js').as_uri())});\n"
+              f"const F = await import({json.dumps((MODEL3D / 'flat.js').as_uri())});\n"
+              "const input = JSON.parse(fs.readFileSync(0, 'utf8'));\n" + body)
+    result = subprocess.run([NODE, "--no-warnings", "--input-type=module", "-e", script],
+                            input=json.dumps(data), capture_output=True, text=True, timeout=60)
+    assert result.returncode == 0, result.stderr
+    return json.loads(result.stdout)
+
+
+def test_what_is_drawn_is_validated_bundled_and_said(atlas, context):
+    assert findings(atlas, context, outline_record("whole")) == []
+    assert [f[:2] for f in findings(atlas, context, outline_record("everything"))] == [("model-type", "/draws")]
+    plain, said = built(atlas, outline_record()), built(atlas, outline_record("outer_structure"))
+    assert "draws" not in plain and "What is drawn" not in plain["text"]
+    assert said["draws"] == "outer_structure"
+    assert "What is drawn: the detector's outermost structure." in said["text"]
+    assert said["layers"][0]["role_words"] == "Outermost structure"
+    assert "(outermost structure)" in said["text"] and "support structure" not in said["text"]
+    # Only a lone support layer that is the whole outline changes its role's words.
+    for draws, role in (("main_volume", "support"), ("part", "support"), ("whole", "target_volume")):
+        assert "role_words" not in built(atlas, outline_record(draws, role))["layers"][0]
+    saved, atlas.models = atlas.models, {"cms": outline_record("whole")}
+    try:
+        files = models.build_bundles(atlas)
+    finally:
+        atlas.models = saved
+    assert files["models/index.json"]["models"]["cms"]["draws"] == "whole"
+    assert "The whole detector's outline." in models.pages(files)["view/model/cms"][1]
+
+
+@needs_node
+def test_the_viewer_says_what_is_drawn(atlas):
+    assert tuple(models.DRAWS_WORDS) == schema.MODEL_DRAWS
+    bundle = built(atlas, outline_record("whole"))
+    got = described("""console.log(JSON.stringify({
+  draws: Object.fromEntries(Object.entries(D.DRAWS).map(([k, v]) => [k, v.words])),
+  subtitle: D.modelSubtitle(input), legend: D.legendRoles(input.layers).map((r) => r.label),
+  row: D.rowDetail(input.layers[0]), svg: F.flatSvg(input).svg }));""", bundle)
+    assert got["draws"] == models.DRAWS_WORDS
+    assert got["subtitle"] == "The whole detector's outline: 20 m long, 12 m across. 1 part, 1 with sourced sizes."
+    assert got["legend"] == ["Whole detector's outline"]
+    assert got["row"].startswith("Whole detector's outline · ")
+    assert "Support structure" not in got["svg"] and ">Whole detector&apos;s outline<" not in got["svg"]
+    assert "Whole detector's outline</text>" in got["svg"]

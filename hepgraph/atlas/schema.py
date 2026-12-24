@@ -373,6 +373,8 @@ MODEL_TEMPLATES: tuple[str, ...] = (
     'xenon-cylinder', 'plane-stack', 'string-array', 'surface-array', 'long-spectrometer',
 )
 MODEL_LEVELS: tuple[str, ...] = ('layered', 'shell')
+# What a model draws (`draws`, optional): models.DRAWS_WORDS says each in words.
+MODEL_DRAWS: tuple[str, ...] = ('whole', 'outer_structure', 'main_volume', 'part')
 # In legend order.  The words and colours are model3d/palette.js's.
 MODEL_ROLES: tuple[str, ...] = (
     'beam_pipe', 'tracker', 'particle_id', 'em_calorimeter', 'hadron_calorimeter', 'magnet',

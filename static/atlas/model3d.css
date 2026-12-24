@@ -65,7 +65,7 @@
 .m3-card-name { font-weight: 600; }
 .m3-card-size { color: var(--muted); font-size: var(--text-sm); }
 .m3-filter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-.m3-filter input { min-height: 44px; padding: 0 10px; background: var(--panel); color: var(--white); border: 1px solid var(--line-strong); border-radius: var(--radius); font: inherit; }
+.m3-filter input, .m3-filter select { min-height: 44px; padding: 0 10px; background: var(--panel); color: var(--white); border: 1px solid var(--line-strong); border-radius: var(--radius); font: inherit; }
 
 @media (max-width: 900px) {
   .m3-grid { grid-template-columns: minmax(0, 1fr); }

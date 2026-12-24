@@ -7,9 +7,9 @@
 
 import { renderEvidenceItem } from '../provenance.js';
 import {
-  WORDS, fieldText, ghostWords, listHeading, listRows, panelNotes, rowDetail, visibilityLabel,
+  WORDS, fieldText, ghostWords, layerRole, listHeading, listRows, panelNotes, rowDetail, visibilityLabel,
 } from './describe.js';
-import { roleColour, roleLabel } from './palette.js';
+import { roleColour } from './palette.js';
 
 export function h(tag, attrs = {}, children = []) {
   const el = document.createElement(tag);
@@ -178,7 +178,7 @@ export function createLayerPanel({ bundle, loadSources, onStep }) {
       element.replaceChildren(
         ...[
           heading,
-          h('p', { class: 'm3-role' }, roleLabel(layer.role)),
+          h('p', { class: 'm3-role' }, layerRole(layer)),
           layer.ghost ? h('p', { class: 'm3-ghost' }, [
             h('strong', {}, ghostWords(layer)),
             ` ${[layer.ghost_reason, WORDS.ghostDrawing].filter(Boolean).join(' ')}`,
