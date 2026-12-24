@@ -345,6 +345,11 @@ export async function getLandOutline() {
 }
 
 // ---- walk-in detector models (A32): lazy, one bundle per detector ------------
+// ---- ride the beam (views/ride.js): the sourced constants it computes with.
+export async function getRideFacts() {
+  return fetchJSON('models/ride-facts.json');
+}
+
 /** `models/index.json`: `{ models: { slug: { name, template, level, size_text, … } } }`. */
 export async function getModelIndex() {
   if (!(await isBundleListed('models/index.json'))) throw new Error('this Atlas data has no detector models');
@@ -355,7 +360,7 @@ export async function getModelIndex() {
  * a reader can act on, never an empty model. */
 export async function getModel(slug) {
   const bundlePath = `models/${slug}.json`;
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || ['index', 'shaft-ride', 'powers-of-ten'].includes(slug)
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || ['index', 'shaft-ride', 'powers-of-ten', 'ride-facts'].includes(slug)
       || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
   }

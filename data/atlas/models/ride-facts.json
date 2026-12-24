@@ -1,0 +1,52 @@
+{
+  "facts": {
+    "continental_crust": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 30 km",
+      "locator": "\"Inside the Earth\", the paragraph on the crust",
+      "note": "An average; the crust under a particular route can be thinner or much thicker.",
+      "quote": "The thickness of the crust beneath continents is much more variable but averages about 30 km",
+      "sources": [
+        "src:ride-usgs-crust"
+      ],
+      "unit": "km",
+      "value": 30,
+      "verified_at": "2026-12-22"
+    },
+    "earth_radius": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "6371 km (mean radius)",
+      "locator": "Earth Fact Sheet, Bulk parameters",
+      "note": "",
+      "quote": "Volumetric mean radius (km) 6371.000",
+      "sources": [
+        "src:tours-nasa-earth-fact-sheet"
+      ],
+      "unit": "km",
+      "value": 6371,
+      "verified_at": "2026-12-22"
+    },
+    "proton_rest_energy": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "energy",
+      "display": "938.272 MeV",
+      "locator": "CODATA value table, \"Numerical value\"",
+      "note": "",
+      "quote": "938.272 089 43 MeV",
+      "sources": [
+        "src:ride-nist-proton-mass"
+      ],
+      "unit": "MeV",
+      "value": 938.27208943,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "schema": "hep-atlas/0.2",
+  "slug": "ride-facts",
+  "type": "ride_facts"
+}
