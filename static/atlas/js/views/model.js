@@ -7,7 +7,7 @@
 import * as state from '../state.js';
 import { renderEvidenceItem } from '../provenance.js';
 import {
-  WORDS, announceLayer, formatMetres, legendRoles, modelSubtitle, modelTitle, stageLabel, walkNote, walkText,
+  WORDS, enlargedWords, announceLayer, formatMetres, legendRoles, modelSubtitle, modelTitle, stageLabel, walkNote, walkText,
 } from '../model3d/describe.js';
 import { defaultFigures, figureWords, nextFigures } from '../model3d/figure-sizes.js';
 import { createLayerList, createLayerPanel, evidenceDetails, h, layerClaims } from '../model3d/layer-list.js';
@@ -141,7 +141,7 @@ export async function mount(ctx) {
   const walkingNote = h('p', { class: 'm3-note', id: 'm3-walking-note', hidden: true },
     'While you walk, liquids and closed vessels are drawn see-through.');
   const figuresNote = h('p', { class: 'm3-note' }, WORDS.figuresNote);
-  const enlargedNote = h('p', { class: 'm3-note', id: 'm3-enlarged', hidden: true }, WORDS.enlargedNote);
+  const enlargedNote = h('p', { class: 'm3-note', id: 'm3-enlarged', hidden: true });
 
   const keyboard = h('details', { class: 'm3-keyboard' }, [
     h('summary', {}, 'Keyboard'),
@@ -319,6 +319,7 @@ export async function mount(ctx) {
       walk = null;
       startFlat(WORDS.stopped);
     } else if (event.type === 'marks') {
+      enlargedNote.textContent = enlargedWords(event.marked);
       enlargedNote.hidden = !event.enlarged;
     } else if (event.type === 'walk') {
       if (!event.walk) {

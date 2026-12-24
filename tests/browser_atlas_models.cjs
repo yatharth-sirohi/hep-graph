@@ -477,6 +477,16 @@ const noWebGL = () => {
     }
   });
 
+  await record('the note on marked units names the kind of unit', async (open) => {
+    for (const [slug, words] of [['telescope-array', 'Counters are marked larger than they are.'],
+      ['grand', 'Antennas are marked larger than they are.']]) {
+      const page = await open(`/atlas/view/model/${slug}`);
+      await page.locator('#m3-enlarged').waitFor();
+      assert.equal(await page.locator('#m3-enlarged').innerText(), words, slug);
+      await page.context().close();
+    }
+  });
+
   // 6
   await record('the address holds the part, what is hidden, the cut and the walk', async (open) => {
     const page = await open('/atlas/view/model/cms?ml=solenoid&mc=0&mh=ecal-barrel');

@@ -1645,3 +1645,19 @@ def test_a_shell_of_one_part_says_it_is_not_the_whole_detector(atlas):
     assert said
     assert sorted(slug for slug, text in said.items()
                   if not re.match(r"One [^.:]*, not the whole (detector|apparatus):", text)) == []
+
+
+@needs_node
+def test_the_note_under_a_3d_drawing_names_the_marked_units():
+    got = described("""console.log(JSON.stringify([
+      D.enlargedWords([{unit: 'telescopes', count: 4}, {unit: 'telescopes', count: 1}]),
+      D.enlargedWords([{unit: 'eyes', count: 2}]),
+      D.enlargedWords([{unit: 'telescopes', count: 1}]),
+      D.enlargedWords([{unit: 'tanks', count: 162}, {unit: 'stations', count: 9}]),
+      D.enlargedWords([])]));""", None)
+    assert got == ["Telescopes are marked larger than they are.", "Eyes are marked larger than they are.",
+                   "The telescope is marked larger than it is.",
+                   "Tanks are marked larger than they are. Stations are marked larger than they are.", ""]
+    for view in ("model.js", "room.js"):
+        source = (ROOT / "static" / "atlas" / "js" / "views" / view).read_text(encoding="utf-8")
+        assert "enlargedWords(event.marked)" in source and "WORDS.enlargedNote" not in source, view

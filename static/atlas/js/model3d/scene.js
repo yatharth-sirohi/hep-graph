@@ -244,7 +244,7 @@ function shiftedMaterial(colour, shift) {
  * createStage(container, {theme, models: [{bundle, offset}], reducedMotion, onPick,
  * onChange, view}) — see models.md 3.2. Throws when there is no WebGL2.
  *   onPick(layerId | null)  a press on the stage that did not turn it
- *   onChange(event)         {type: 'walk', walk} | {type: 'marks', enlarged} | {type: 'lost'}
+ *   onChange(event)         {type: 'walk', walk} | {type: 'marks', enlarged, marked: [{unit, count}]} | {type: 'lost'}
  * With several models a layer id is "<slug>/<layer>". The stage sets window.__hepAtlasModel.
  * `room` is for two models side by side (views/room.js); it changes nothing when absent:
  * {places, figuresDefault, square, viewFrom, fov, names: {slug: words}}. The figures stand
@@ -389,7 +389,7 @@ export function createStage(container, {
   let move = null;
   let destroyed = false;
   let userMoved = false;
-  let marksOn = false;
+  let marksSaid = '[]';
 
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = !reducedMotion;
@@ -675,7 +675,7 @@ export function createStage(container, {
     / (2 * camera.position.distanceTo(point) * Math.tan((camera.fov * Math.PI) / 360));
 
   function markStations() {
-    let any = false;
+    const marked = [];
     for (const entry of layers) {
       const points = entry.group.children.find((o) => o.isPoints);
       if (!points) continue;
@@ -683,11 +683,13 @@ export function createStage(container, {
       // Walking, the stations around are far off whatever the nearest one looks like.
       entry.enlarged = walk !== null || points.userData.unit * pixelsPerMetre(middle) < MARK_PX;
       points.visible = entry.enlarged;
-      any ||= entry.enlarged && entry.visible;
+      const { unit_word: unit = 'stations', count } = entry.layer.geom;
+      if (entry.enlarged && entry.visible) marked.push({ unit, count });
     }
-    if (any !== marksOn) {
-      marksOn = any;
-      queueMicrotask(() => { if (!destroyed) onChange({ type: 'marks', enlarged: any }); });
+    const said = JSON.stringify(marked);
+    if (said !== marksSaid) {
+      marksSaid = said;
+      queueMicrotask(() => { if (!destroyed) onChange({ type: 'marks', enlarged: marked.length > 0, marked }); });
     }
   }
 
