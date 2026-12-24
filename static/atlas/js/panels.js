@@ -176,18 +176,32 @@ function recordLinks(records) {
 
 const EXTERNAL_NAMES = { inspire_experiment: 'INSPIRE experiment', greybook: 'CERN Greybook' };
 
-/** The "current" experiments of a facility or topic. The word takes in more than the card's
- * "active in 2026", so the list says so and puts the ones that number counted first, marked. */
-function currentLinks(records, timelineState) {
+/** The experiments of a facility or topic that the card's "active in 2026" counted: they come
+ * first in each of the lists and are marked, so the lists add up to the card's number. */
+function eraLinks(records, timelineState) {
   if (!records.length) return null;
-  const t = timelineState.range || timelineState.year ? timelineState : { year: new Date().getFullYear() };
-  const when = t.range ? `${t.range[0]}–${t.range[1]}` : String(t.year);
-  const running = new Set(records.filter((r) => activeIn(r.state_segments, t)));
+  const { running, when } = activeOf(records, timelineState);
   const ordered = [...running, ...records.filter((r) => !running.has(r))];
+  return h('ul', { class: 'entity-list' }, ordered.map((r) => h('li', {}, [linkTo(idRoute(r.id), r.name),
+    running.has(r) ? h('span', { class: 'entity-meta current-mark' }, ` · active in ${when}`) : null])));
+}
+
+function activeOf(records, timelineState) {
+  const t = timelineState && (timelineState.range || timelineState.year) ? timelineState : { year: new Date().getFullYear() };
+  return { running: new Set(records.filter((r) => activeIn(r.state_segments, t))), when: t.range ? `${t.range[0]}–${t.range[1]}` : String(t.year) };
+}
+
+/** The "current" list. The word takes in more than the card's "active in 2026", so the list
+ * says so; it also says how many the card counted that are listed as historical (`ended`). */
+function currentLinks(records, ended, timelineState) {
+  if (!records.length) return null;
+  const { running, when } = activeOf(records, timelineState);
+  const since = activeOf(ended, timelineState).running.size;
   return [
-    h('p', { class: 'panel-hint current-note' }, `Running, being built, upgraded or paused.${running.size ? ` Those active in ${when} come first, marked.` : ''}`),
-    h('ul', { class: 'entity-list' }, ordered.map((r) => h('li', {}, [linkTo(idRoute(r.id), r.name),
-      running.has(r) ? h('span', { class: 'entity-meta current-mark' }, ` · active in ${when}`) : null]))),
+    h('p', { class: 'panel-hint current-note' }, ['Running, being built, upgraded or paused.',
+      running.size ? `Those active in ${when} come first, marked.` : '',
+      since ? `${since} more active in ${when} ${since === 1 ? 'has' : 'have'} ended since: see the historical list.` : ''].filter(Boolean).join(' ')),
+    eraLinks(records, timelineState),
   ];
 }
 
@@ -714,8 +728,8 @@ async function renderFacility(id, timelineState) {
   const specRows = Object.entries(facility.specs || {}).map(([k, v]) => [specLabel(k), quantityText(v)]);
   sections.add('Technical information', keyValueList(specRows));
 
-  sections.add('Current experiments', currentLinks(current, timelineState), { lists: 'experiments' });
-  sections.add('Historical experiments', recordLinks(historical), { lists: 'experiments' });
+  sections.add('Current experiments', currentLinks(current, historical, timelineState), { lists: 'experiments' });
+  sections.add('Historical experiments', eraLinks(historical, timelineState), { lists: 'experiments' });
   sections.add('Future / planned experiments', recordLinks(future), { lists: 'experiments' });
   sections.add('Results', resultLinks(results), { lists: 'results' });
   sections.add('Documents', documentLinks(documents));
@@ -1435,8 +1449,8 @@ async function renderTopic(id, timelineState = {}) {
   }
   const counted = (title, list) => `${title} (${list.length})`;
   sections.groups('Experiments', [
-    [counted('Current', current), currentLinks(current, timelineState), 'Current experiments'],
-    [counted('Historical', historical), recordLinks(historical), 'Historical experiments'],
+    [counted('Current', current), currentLinks(current, historical, timelineState), 'Current experiments'],
+    [counted('Historical', historical), eraLinks(historical, timelineState), 'Historical experiments'],
     [counted('Future / planned', future), recordLinks(future), 'Future / planned experiments'],
   ], { lists: 'experiments' });
 

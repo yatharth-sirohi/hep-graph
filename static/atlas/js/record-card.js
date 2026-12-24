@@ -121,14 +121,25 @@ export function lifecycleOf(record) {
     if (prev && prev.status === status) prev.b = b;
     else runs.push({ a, b, status });
   }
+  for (const run of runs) statedYears(run, record.intervals || []);
   const isBy = by != null && from === by;
   return { from, to: Math.max(last + 1, ...bands.map((x) => x.b)), by: isBy, bands, runs,
     words: [...runs.map((run, i) => runText(run, isBy && !i)),
       ...plans.map(([a, , iv]) => `Planned ${monthToYear(a)}: ${readable(iv.label || 'next step')}`)].join('; ') };
 }
-function runText({ a, b, status }, by) {
-  const from = monthToYear(a);
-  const to = monthToYear(b);
+/** A stage given as "2008 to 2010" loses its last year to the stage after it, which has the
+ * same year for its start (and its first year to the one before): say the years as stated. */
+function statedYears(run, intervals) {
+  run.from = monthToYear(run.a);
+  run.to = monthToYear(run.b);
+  const year = (value) => { const m = value && !value.planned ? monthOf(value) : null; return m == null ? null : monthToYear(m); };
+  for (const iv of intervals) {
+    if (iv.status !== run.status) continue;
+    if (year(iv.start) === run.from - 1) run.from -= 1;
+    if (year(iv.end) === run.to + 1) run.to += 1;
+  }
+}
+function runText({ from, to, status }, by) {
   return `${titleCase(status)} ${by ? 'by ' : ''}${from}${to !== from ? `–${to}` : ''}`;
 }
 
@@ -257,7 +268,8 @@ export function recordCard(type, id, record, ctx) {
     const dated = life && life.rows && life.rows.some((r) => (r.state_segments || []).length);
     card.append(h('p', { class: 'rc-life-none' }, dated
       ? `None of the ${life.noun.toLowerCase()} here has a recorded active year.`
-      : 'No dates recorded in the Atlas.'));
+      // A topic's results are dated even where no experiment is filed under it.
+      : type === 'topic' ? 'No experiment is recorded under this topic.' : 'No dates recorded in the Atlas.'));
   }
   if (facts.length) {
     evidenceBoxes += 1;

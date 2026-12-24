@@ -383,6 +383,18 @@ const rootOf = (type) => (type === "map" ? "#map-layers" : type === "person" ? "
     }
   });
 
+  await record("card: the lists mark as many experiments as the card counts active", async () => {
+    // CERN in 2026 counts ATRAP, which has ended since and is listed as historical.
+    for (const [type, slug, query] of [["facility", "cern", ""], ["facility", "cern", "data=generated&y=1995"], ["topic", "dark-matter", ""]]) {
+      const page = query ? await open("facility", "fermilab") : await open(type, slug);
+      if (query) await show(page, type, slug, query);
+      const count = await page.locator('#detail-panel .rc-facts [data-key="running"] .rc-figure').textContent();
+      assert.equal(await page.locator("#detail-panel .current-mark").count(), Number(count), `${type} ${slug} ${query}`);
+      assert.match(await page.locator("#detail-panel .current-note").textContent(), /ended since: see the historical list/);
+      await page.context().close();
+    }
+  });
+
   await record("card: a roster says both counts where they differ", async () => {
     const page = await open("collaboration", "atlas");
     await page.locator("#detail-panel details.panel-section > summary", { hasText: /^Membership/ }).click();

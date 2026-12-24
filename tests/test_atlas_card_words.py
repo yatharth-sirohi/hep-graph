@@ -84,7 +84,8 @@ def test_years_known_only_as_years_are_counted_and_called_about():
                         ["record-card.js", "lifecycleOf", pen])
     years = next(f for f in facts if f["key"] == "years")
     assert (years["figure"], years["label"]) == ("≈2", "years active")
-    assert life["words"] == "Active 2008–2009; Completed 2010"
+    # 2010 is stated as the end, though its months go to the stage after.
+    assert life["words"] == "Active 2008–2010; Completed 2010"
 
 
 def test_a_start_known_only_by_a_year_is_said_as_by():
