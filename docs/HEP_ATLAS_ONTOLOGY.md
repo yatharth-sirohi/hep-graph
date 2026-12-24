@@ -657,9 +657,10 @@ each unit; the three go together, `spacing` is between stations and the text
 reads "162 tanks in 81 stations".
 
 *Words.* The generated text says "about" before a size or a number whose
-quantity is approximate, and "inside" only of an inside size: a vessel's
-`d_in` or `r_in`, and a cylindrical vessel's `length`. A vessel given only an
-outer diameter reads "1.2 m tall inside and 3.6 m across".
+quantity is approximate, and "inside" only of a vessel with a sourced `wall`
+(or `thickness`): there its `d_in` or `r_in`, and a cylindrical vessel's
+`length`, are inside sizes. A vessel without a sourced wall says neither
+"inside" nor "Inner": its facts are labelled "Diameter" and "Radius".
 
 *Lengths, caps, rings and totals.* A cylindrical vessel may say `length_is`
 (`outside` or `unstated`, `schema.MODEL_VESSEL_LENGTHS`): the end walls then
@@ -671,17 +672,19 @@ Its optional `unit_d` is shown as a fact, while the sensors stay drawn large and
 the note says so. `surface_units` with `face: "top"` take a sourced
 `ring_radius` and stand on that circle at the upper end of an upright tube.
 The overall size of a string array says the detector record's `string_count`
-when it has one. A layer with `positions_from` may place fewer units than its
+when it has one and it is no smaller than the model's largest layer, except where
+a single layer draws the whole array at its published places: then that layer's
+own count is said (Baikal-GVD as it stood in 2021). A layer with `positions_from` may place fewer units than its
 count only with `positions_partial`, words saying why, which the note repeats.
 
 *Published positions.* `positions_from` is a list of `geometry:` ids of this
 Atlas, whose records place each string, station or unit (points, or one polygon each,
 whose middle is taken). Their number must equal the layer's sourced `strings` or
-`units`, and a `grid` is not given with them. The build lays them flat with an azimuthal equidistant projection on a
+`units` (fewer only with `positions_partial`, above), and a `grid` is not given with them. The build lays them flat with an azimuthal equidistant projection on a
 sphere of radius 6,371,008.8 m about one centre for the whole model, the middle
 of every place any layer names: `x` east there, `z` south. It writes them as
-`geom.positions` ([[x, z]], metres, at most 5,000), adds one "Positions" fact per
-record with the record's sources, and `drawn_note` says they are the published
+`geom.positions` ([[x, z]], metres, at most 5,000), adds a "Positions" fact with the
+records' sources (one fact for consecutive records that differ only in their locator), and `drawn_note` says they are the published
 ones. `at` may not move them in `x` or `z`. Without the field the grid is drawn.
 
 *Counts.* No count, nor `strings` x `units_per_string`, may pass 1,000,000
