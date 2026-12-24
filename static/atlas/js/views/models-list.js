@@ -9,15 +9,17 @@ import { h } from '../model3d/layer-list.js';
 
 const LEAD = 'Turn a detector around, cut it open, and walk through it. Every one is drawn to scale.';
 
+// A group is named for what its models draw, not for the first use of its template: the
+// "xenon-cylinder" shape also draws crystals, cavities and shields.
 export const TEMPLATE_WORDS = {
   'collider-barrel': 'Collider detectors',
   'forward-spectrometer': 'Forward spectrometers',
   'long-spectrometer': 'Long spectrometers',
-  'water-tank': 'Water tanks',
-  'scintillator-sphere': 'Scintillator spheres',
-  'lar-box': 'Liquid-argon boxes',
-  'xenon-cylinder': 'Xenon cylinders',
-  'plane-stack': 'Stacked planes',
+  'water-tank': 'Water tanks and ponds',
+  'scintillator-sphere': 'Spheres, tanks and vessels',
+  'lar-box': 'Liquid-argon detectors',
+  'xenon-cylinder': 'Chambers, crystals, cavities and shields',
+  'plane-stack': 'Planes, chambers and targets',
   'string-array': 'Strings in ice or water',
   'surface-array': 'Surface arrays',
 };

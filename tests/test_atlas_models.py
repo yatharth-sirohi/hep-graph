@@ -1513,3 +1513,16 @@ def test_a_small_model_is_compared_truthfully(atlas, width, tall, words):
 def test_a_large_model_keeps_its_share_of_the_way_up(atlas):
     rec = outline_record()  # 12 m across
     assert built(atlas, rec)["text"].endswith("A 1.8 m person would reach about one seventh of the way up.")
+
+
+# ------------------------------------------------ gallery headings
+
+def test_no_gallery_heading_claims_a_material_that_its_group_does_not_hold(atlas):
+    """The "xenon-cylinder" shape also draws crystals and cavities (HAYSTAC, EDELWEISS)."""
+    source = (ROOT / "static" / "atlas" / "js" / "views" / "models-list.js").read_text(encoding="utf-8")
+    table = source[source.index("export const TEMPLATE_WORDS"):]
+    words = dict(re.findall(r"'([a-z-]+)': '([^']+)'", table[:table.index("};")]))
+    assert set(words) == set(schema.MODEL_TEMPLATES)
+    drawn = {slug for slug, rec in atlas.models.items() if rec.get("template") == "xenon-cylinder"}
+    assert {"haystac", "edelweiss", "cuoricino-detector"} <= drawn
+    assert "xenon" not in words["xenon-cylinder"].lower()
