@@ -95,7 +95,7 @@ export const PLOTS = {
       { topic_id: 'topic:muon-precision-physics', panel: 'value' },
       { topic_id: 'topic:precision-and-rare-processes', panel: 'precision' },
     ],
-    aliases: ['muon g-2', 'anomalous magnetic moment', 'muon magnetic moment'],
+    aliases: ['muon g-2', 'anomalous magnetic moment', 'muon magnetic moment', 'g minus 2'],
   },
   'higgs-mass': {
     slug: 'higgs-mass',

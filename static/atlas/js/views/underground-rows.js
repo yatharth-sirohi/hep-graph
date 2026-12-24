@@ -208,6 +208,7 @@ export function undergroundSearchEntries(atlas) {
       'meters water equivalent',
       'm.w.e.',
       'how deep are the underground labs',
+      'deepest lab',
       'underground laboratories chart',
       'cosmic ray shielding',
     ],
