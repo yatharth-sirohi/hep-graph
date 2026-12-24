@@ -35,6 +35,13 @@
 // Observation, only the earliest of them for the research topic the query names.
 // Nothing is named in the code: the kinds and years come from the entries.
 //
+// What a newcomer types is forgiven in a few small ways:
+//   - a name typed apart or run together is the name ("ice cube", "superk", "belle 2");
+//   - "CMS experiment" is CMS, among experiments (the last word names the kind of record);
+//   - a country's name finds the facilities there, whose subtitle only carries its code;
+//   - one slip of the fingers ("tevetron", "atlass", "dark mater") is corrected, but only when no
+//     name holds the query as typed; "grand sasso" is found inside a longer name the same way.
+//
 // Rows are ordered by how directly they answer: an exact or prefix match on a
 // name or alias first (as before), then the words together in a name or alias,
 // then spread over name and subtitle, then through a topic. The type order
@@ -58,6 +65,7 @@ const STOPWORDS = new Set([
 // keyed by the relaxed (stemmed) form. Kept deliberately tiny.
 const SYNONYMS = new Map([
   ['discover', ['observation']],
+  ['graph', ['plot']], // the Atlas calls its graphs plots
 ]);
 
 /** Lower-case, accent-free, superscript-free text. */
@@ -152,10 +160,39 @@ function pieceQuality(pieces, variant) {
   return best;
 }
 
+// A last word that names the kind of record wanted.
+const KIND_WORDS = new Map(['experiment', 'detector', 'accelerator', 'collaboration', 'facility']
+  .flatMap((kind) => [[kind, kind], [kind === 'facility' ? 'facilities' : `${kind}s`, kind]]));
+
+const COUNTRY_NAMES = typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames(['en'], { type: 'region' }) : null;
+
+/** The country's English name for a subtitle that ends in its code ("Underground laboratory · IT"). */
+function countryName(entry) {
+  if (entry.type !== 'facility' && entry.type !== 'institution') return '';
+  const match = /\u00b7\s*([A-Z]{2})$/.exec(String(entry.subtitle || ''));
+  const name = match && COUNTRY_NAMES ? COUNTRY_NAMES.of(match[1]) : '';
+  return name && name !== match[1] ? fold(name) : '';
+}
+
+/** Whether `b` is `a` with at most one letter added, dropped, changed, or two neighbours swapped. */
+export function oneSlip(a, b) {
+  if (a === b) return true;
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i += 1;
+  if (a.length === b.length) {
+    return a.slice(i + 1) === b.slice(i + 1)
+      || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  }
+  const [long, short] = a.length > b.length ? [a, b] : [b, a];
+  return long.slice(i + 1) === short.slice(i);
+}
+
 /** A word with a simple plural taken off ("oscillations" -> "oscillation"), for comparing a typed
  * phrase with a name word for word. Only a final "s" after four letters or more that is not "ss",
  * "us" or "is": "atlas" and "physics" are left as the names they are. */
 function singular(word) {
+  if (word.length >= 6 && word.endsWith('ies')) return `${word.slice(0, -3)}y`;
   return word.length >= 5 && word.endsWith('s') && !/(?:ss|us|is)$/.test(word) ? word.slice(0, -1) : word;
 }
 
@@ -187,11 +224,21 @@ export function createMatcher(entries, related = new Map()) {
       own,
       ownKeys: [tokenize(entry.name).join(' '), ...(entry.aliases || []).map((a) => tokenize(a).join(' '))],
       ownWords: [tokenize(entry.name), ...(entry.aliases || []).map(tokenize)],
-      subtitle: [piece(entry.subtitle)],
+      subtitle: [piece(entry.subtitle), piece(countryName(entry))],
+      country: countryName(entry),
+      squeezed: [piece(entry.name), ...(entry.aliases || []).map(piece)].map((p) => p.squeezed),
       topics,
       rank: typeRank(entry.type),
     };
   });
+
+  // Every word of every name and alias, with how often it appears: what a slip is corrected to.
+  const vocabulary = new Map();
+  for (const row of rows) {
+    for (const words of row.ownWords) {
+      for (const word of words) vocabulary.set(word, (vocabulary.get(word) || 0) + 1);
+    }
+  }
 
   /** For one row and one word (with its spellings): where it is found. */
   function locate(row, variants) {
@@ -216,12 +263,26 @@ export function createMatcher(entries, related = new Map()) {
     return best;
   }
 
-  function score(row, wordVariants, phrase) {
+  function score(row, wordVariants, phrase, joined = '') {
+    // "CMS experiment" against an experiment is "CMS".
+    if (wordVariants.length > 1 && KIND_WORDS.get(wordVariants[wordVariants.length - 1][0]) === row.entry.type) {
+      const rest = wordVariants.slice(0, -1);
+      const words = rest.map((variants) => variants[0]);
+      const named = score(row, rest, words.join(' '), words.join(''));
+      if (named && named.complete && named.tier < 3) return named;
+    }
+    // The name typed apart ("ice cube") or run together ("superk"); "2" also reads as "II".
+    let squeezed;
+    if (joined.length >= 4) {
+      const spellings = [joined, joined.replace(/2$/, 'ii')];
+      if (row.squeezed.some((key) => spellings.includes(key))) squeezed = 0;
+      else if (phrase.includes(' ') && row.squeezed.some((key) => spellings.some((s) => key.startsWith(s)))) squeezed = 1;
+    }
     const located = wordVariants.map((variants) => locate(row, variants));
     const matched = located.filter((l) => l.level < Infinity);
-    if (!matched.length) return null;
-    const complete = matched.length === wordVariants.length;
-    const level = Math.max(...matched.map((l) => l.level));
+    if (!matched.length && squeezed === undefined) return null;
+    const complete = matched.length === wordVariants.length || squeezed !== undefined;
+    const level = matched.length ? Math.max(...matched.map((l) => l.level)) : 0;
     const quality = matched.reduce((sum, l) => sum + l.quality, 0);
     let tier;
     if (complete && phrase) {
@@ -233,6 +294,9 @@ export function createMatcher(entries, related = new Map()) {
       const folded = row.ownWords.map((words) => phraseTier(words, phrase.split(' '))).filter((t) => t !== undefined);
       if (folded.length) tier = Math.min(tier === undefined ? Infinity : tier, ...folded);
     }
+    // A country's name asks for what is there, ahead of names that merely contain it.
+    if (row.country && phrase === row.country && row.entry.type === 'facility') tier = Math.min(tier ?? 2, 2);
+    if (squeezed !== undefined) tier = Math.min(tier ?? squeezed, squeezed);
     if (tier === undefined) tier = 3 + level;
     const via = matched.find((l) => l.via);
     return {
@@ -244,6 +308,51 @@ export function createMatcher(entries, related = new Map()) {
     || a.quality - b.quality
     || a.row.rank - b.row.rank
     || a.row.entry.name.length - b.row.entry.name.length;
+
+  /** Rows whose name holds the query with one slip corrected, ranked just behind a name that holds it
+   * as typed (tier 2.5 and up). */
+  function corrections(words, joined) {
+    const found = new Map();
+    const keep = (row, tier, quality) => {
+      const had = found.get(row);
+      if (!had || tier < had.tier) found.set(row, { row, complete: true, count: words.length, tier, quality, via: null });
+    };
+    // A word no name has, against the words names do have (the commonest few).
+    let spellings = [words];
+    words.forEach((word, i) => {
+      if (word.length < 5 || vocabulary.has(word)) return;
+      const near = [...vocabulary.keys()].filter((known) => known.length >= 4 && oneSlip(word, known))
+        .sort((a, b) => vocabulary.get(b) - vocabulary.get(a)).slice(0, 4);
+      if (near.length) spellings = spellings.flatMap((list) => near.map((known) => list.map((w, j) => (j === i ? known : w)))).slice(0, 8);
+    });
+    // A slip in words that are each real ("grand sasso"): a run of as many words inside a name.
+    if (words.length >= 2 && joined.length >= 8) {
+      const runs = new Map();
+      for (const row of rows) {
+        for (const own of row.ownWords) {
+          for (let i = 0; i + words.length <= own.length; i += 1) {
+            const run = own.slice(i, i + words.length);
+            if (oneSlip(joined, run.join(''))) runs.set(run.join(' '), run);
+          }
+        }
+      }
+      spellings = [...spellings, ...[...runs.values()].slice(0, 4)];
+    }
+    for (const list of spellings) {
+      if (list === words) continue;
+      for (const row of rows) {
+        const s = score(row, list.map((word) => [word]), list.join(' '), list.join(''));
+        if (s && s.complete && s.tier < 3) keep(row, 2.5 + s.tier / 10, s.quality);
+      }
+    }
+    // The whole query, run together, against a whole name run together ("grand sasso", "ice qube").
+    if (joined.length >= 6) {
+      for (const row of rows) {
+        if (row.squeezed.some((key) => oneSlip(joined, key))) keep(row, 2.5, 0);
+      }
+    }
+    return [...found.values()];
+  }
 
   /** The matches of a discovery query: a name that is the query itself first as
    * ever; then the discovery papers (see the header), the headline ones before
@@ -290,7 +399,9 @@ export function createMatcher(entries, related = new Map()) {
     if (!allWords.length) return [];
     const phrase = allWords.join(' ');
     const meaningful = allWords.filter((word) => !STOPWORDS.has(word));
-    const words = meaningful.length ? meaningful : allWords;
+    let words = meaningful.length ? meaningful : allWords;
+    // "particle accelerator" is an accelerator: every accelerator here is a particle accelerator.
+    if (words.length === 2 && words[0] === 'particle' && KIND_WORDS.get(words[1]) === 'accelerator') words = [words[1]];
 
     const asTyped = words.map((word) => [word]);
     const relaxed = words.map((word) => {
@@ -302,13 +413,24 @@ export function createMatcher(entries, related = new Map()) {
     // every word, after all of those (a sentence about a "discovered" Higgs
     // still reaches the "Observation of ..." papers, but "discovery" papers
     // that say exactly that stay on top).
-    const exact = rows.map((row) => score(row, asTyped, phrase)).filter((s) => s && s.complete);
+    const joined = words.join('');
+    const exact = rows.map((row) => score(row, asTyped, phrase, joined)).filter((s) => s && s.complete);
     const seen = new Set(exact.map((s) => s.row));
-    const looser = rows.filter((row) => !seen.has(row)).map((row) => score(row, relaxed, phrase))
+    const looser = rows.filter((row) => !seen.has(row)).map((row) => score(row, relaxed, phrase, joined))
       .filter((s) => s && s.complete)
       .map((s) => ({ ...s, tier: s.tier + 10 }));
-    if (exact.length || looser.length) {
-      const complete = [...exact, ...looser];
+    const complete = [...exact, ...looser];
+    // No name holds the query as typed: see whether one slip of the fingers explains that.
+    // Not slips: "graphs" means plots (not GRAPES), and "India" is a country (not Indiana).
+    const otherWord = (words.length === 1 && SYNONYMS.has(stem(words[0]))) || rows.some((row) => row.country === phrase);
+    if (!otherWord && !complete.some((s) => s.tier % 10 < 3)) {
+      for (const fix of corrections(words, joined)) {
+        const at = complete.findIndex((s) => s.row === fix.row);
+        if (at < 0) complete.push(fix);
+        else if (fix.tier < complete[at].tier) complete[at] = fix;
+      }
+    }
+    if (complete.length) {
       const ordered = words.some((word) => stem(word) === 'discover')
         ? orderForDiscovery(complete, words.filter((word) => stem(word) !== 'discover'))
         : complete.sort(byRank);
