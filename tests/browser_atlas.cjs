@@ -616,6 +616,12 @@ async function openResultsControls(page) {
     assert.match(topic.questionText, /^Why do neutrinos change from one type into another/);
     assert.equal(topic.sections[0].title, "Experiments", JSON.stringify(topic.sections));
     assert.equal(topic.sections[0].open, false);
+    // The topic's plot comes right under its card; the fixtures have no plot bundles, so none there.
+    if (process.env.HEP_ATLAS_DATA === "generated") {
+      await p.locator("#detail-panel .record-card + .topic-figure .ch-point").first().waitFor();
+    } else {
+      assert.equal(await p.locator("#detail-panel .topic-figure").count(), 0, "no bundle, no figure");
+    }
     const overview = topic.sections.find((section) => section.title === "Technical overview");
     assert.ok(overview && overview.open === false, "the technical overview is there, closed");
     assert.equal(topic.stray, 0, "the overview paragraph is no longer loose in the panel");

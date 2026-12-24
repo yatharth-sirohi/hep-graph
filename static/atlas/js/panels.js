@@ -34,6 +34,8 @@ import { RESULT_TYPE_HELP } from './result-types.js';
 import { compareControl } from './research/compare-tray.js';
 import { citeBody } from './research/cite-panel.js';
 import { isPlainClick, routeHref } from './address.js';
+// Physics plots (A33): the figure on a topic page, and the lines to the plots a record is on.
+import { placeTopicFigure, plotLinksFor } from './topic-figure.js';
 
 let ATLAS = null;
 let INDEX = null;
@@ -1014,7 +1016,10 @@ async function renderExperiment(id, timelineState) {
   if (experimentBeamRows.length) frag.appendChild(beamSectionLinkLine(experimentBeamRows));
   // "Add to compare": the tray of research/compare-tray.js, up to four experiments.
   frag.appendChild(compareControl(exp, CALLBACKS.navigate));
-  const experimentLimits = viewLinkLine([limitsLinkForRecord(ATLAS, exp)]);
+  const experimentLimits = viewLinkLine([
+    limitsLinkForRecord(ATLAS, exp),
+    ...(await plotLinksFor(id)), // the plots its results are points of
+  ]);
   if (experimentLimits) frag.appendChild(experimentLimits);
 
   const expPlainSummary = summaryParagraph(exp, t, 'plain-summary');
@@ -1642,7 +1647,10 @@ async function renderResult(id) {
   // The paper's wording of the claim follows under a label that says where it was
   // taken from, so it reads as an excerpt and not as the Atlas speaking; a quote that
   // is only the paper's title is not repeated (the title is already on the page).
-  const resultLimits = viewLinkLine([limitsLinkForRecord(ATLAS, result)]);
+  const resultLimits = viewLinkLine([
+    limitsLinkForRecord(ATLAS, result),
+    ...(await plotLinksFor(id)), // the plots this result is a point of
+  ]);
   if (resultLimits) frag.appendChild(resultLimits);
   const claim = (t.claim && t.claim.quote) || (result.claim && result.claim.quote) || '';
   const locator = (t.claim && t.claim.locator) || (result.claim && result.claim.locator) || '';
@@ -2202,6 +2210,7 @@ export async function render(route, timelineState = { year: new Date().getFullYe
     container.innerHTML = '';
     container.classList.add('hidden');
     lastRenderedId = null;
+    placeTopicFigure(container, null); // physics plots: nothing left drawing in a closed panel
     // Return keyboard focus to whatever opened this panel — otherwise
     // closing it (the close button or Escape) drops focus to <body> and a
     // keyboard user loses their place entirely.
@@ -2244,6 +2253,8 @@ export async function render(route, timelineState = { year: new Date().getFullYe
     container.appendChild(frag);
     arrangePanel(container);
     if (addCard) addCard(container);
+    // Physics plots: the figure goes under the card (only now, so a stale render makes none).
+    placeTopicFigure(container, route.type === 'topic' ? id : null, timelineState, CALLBACKS.navigate);
     container.dataset.record = id;
     for (const details of container.querySelectorAll('details.panel-section[data-title]')) {
       if (opened.includes(details.dataset.title)) details.open = true;

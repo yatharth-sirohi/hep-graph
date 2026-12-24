@@ -51,6 +51,8 @@ export async function drawPlot(container, bundle, panelId, options = {}) {
 
   function make(again = false) {
     const width = container.clientWidth;
+    // Held out of the page (a panel being drawn again): no width to draw at.
+    if (width === 0 && chart && !again) return;
     const narrow = width > 0 && width < NARROW;
     if (narrow === compact && !again) return;
     if (!narrow) since = null;               // the control is a narrow screen's
