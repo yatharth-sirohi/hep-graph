@@ -217,7 +217,7 @@ const noWebGL = () => {
 
   // correction 41: from the authored files, converted here, not by the resolver
   await record('to scale: the drawn boxes hold the numbers of the authored files', async (open) => {
-    const METRES = { mm: 0.001, cm: 0.01, m: 1, km: 1000, inch: 0.0254 };
+    const METRES = { mm: 0.001, cm: 0.01, m: 1, km: 1000, inch: 0.0254, ft: 0.3048 };
     let checked = 0;
     for (const slug of FLAGSHIPS) {
       const record41 = read(`data/atlas/models/${slug}.json`);

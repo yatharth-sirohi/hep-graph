@@ -522,6 +522,7 @@ console.log(JSON.stringify([
   D.walkText(0.7, { name: 'Silicon strip tracker' }), D.walkText(12.34, null),
   D.walkText(2, { name: 'LXe target' }), D.walkText(3, { name: 'Super-Kamiokande inner tank' }),
   D.walkText(4, { name: 'Borexino inner vessel' }), D.walkText(5, { name: 'Daya Bay target' }),
+  D.walkText(6, { name: 'Time Projection Chamber (TPC)' }), D.walkText(7, { name: 'One germanium crystal' }),
   D.listHeading('long-spectrometer'), D.listHeading('string-array'), D.listHeading('collider-barrel'),
   D.modelSubtitle({ ...b, size_text: 'about 12 m long, about 12 m across' }),
 ]));
@@ -537,6 +538,8 @@ console.log(JSON.stringify([
         "3 m, in the Super-Kamiokande inner tank",
         "4 m, in the Borexino inner vessel",
         "5 m, in the Daya Bay target",
+        "6 m, in the Time Projection Chamber (TPC)",
+        "7 m, in one germanium crystal",
         "Parts, along the beam",
         "Parts",
         "Parts, from the inside out",
