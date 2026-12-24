@@ -46,7 +46,7 @@ const plainClick = (event) => event.button === 0 && !event.metaKey && !event.ctr
 export async function mount(ctx) {
   const { atlas, loader, host, navigate } = ctx;
   const body = host.body;
-  host.setExportReason('The comparison is a table and a sketch of sizes, and no image is made from it. “Download CSV” on the page exports the table itself.');
+  host.setExportReason('The comparison is a table and a sketch of sizes, so there is no figure to make an image from. “Download CSV” on the page exports the table itself.');
 
   // The page opened with nothing named (the search box, a bare link): the tray's list is
   // what the reader was collecting, so open that.

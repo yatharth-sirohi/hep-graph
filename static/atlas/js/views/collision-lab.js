@@ -43,7 +43,7 @@ export function createCollisionLab(ctx) {
   const caption=h('p',{class:'ch-caption'},'One linear scale, from zero to 2E. Outline: proton on a target at rest; filled bar: two equal beams head-on.');
   if(questionEntry){
     root.classList.add('is-question-entry');heading.classList.add('visually-hidden');
-    root.append(heading,answerFirst,entryContext,plot,label,input,error,help,readout,reset,prediction,introduction,budget,caption,method);
+    root.append(heading,answerFirst,plot,label,input,error,entryContext,help,readout,reset,prediction,introduction,budget,caption,method);
   }else root.append(heading,answerFirst,introduction,budget,label,input,help,error,readout,plot,caption,reset,prediction,method);
 
   function figure(width,fontSize=14,prefix='collision-plot') {
@@ -60,8 +60,8 @@ export function createCollisionLab(ctx) {
     for(const [value,anchor]of [[0,'start'],[energy,'middle'],[2*energy,'end']]){
       svg.append(svgNode('line',{x1:x(value),x2:x(value),y1:130*scale,y2:136*scale,class:'collision-axis'}),text(x(value),153,fmt(value),anchor));
     }
-    const axisName=text((left+right)/2,178,'Energy available in the collision (√s), GeV','middle');
-    axisName.setAttribute('style',`font-size:${Math.min(fontSize,width/24)}px`);svg.append(axisName);return svg;
+    // A narrow drawing takes the shorter name: the type never shrinks below the rest of the plot's.
+    svg.append(text((left+right)/2,178,width<23*fontSize?'Energy available (√s), GeV':'Energy available in the collision (√s), GeV','middle'));return svg;
   }
   function draw(){if(!destroyed)plot.replaceChildren(figure(Math.max(260,Math.round(plot.getBoundingClientRect().width||800)),figureScale()>1?22:14))}
   function clearAnswer(){answer.hidden=true;answer.textContent='';test.setAttribute('aria-expanded','false')}

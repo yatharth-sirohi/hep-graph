@@ -1699,9 +1699,11 @@ async function openResultsControls(page) {
             const out = await exportAs(p, preset);
             assert.match(out.name, new RegExp(`^hep-atlas_${name}_\\d{4}\\.png$`), `${name}: the file name says what it is`);
             assert.ok(out.promised.includes(`${out.sample.W} × ${out.sample.H}`), `${name}: the dialog promised "${out.promised}", the PNG is ${out.sample.W} x ${out.sample.H}`);
-            if (preset === "slide" && name !== "results-story") assert.deepEqual([out.sample.W, out.sample.H], [1920, 1080], `${name}: the slide preset is 1920 x 1080`);
-            if (name === "results-story" && preset === "slide") {
-              assert.equal(out.sample.W, 1920, "the timeline is 1920 px wide, and as tall as it needs to be");
+            // The timeline and the line-up are too tall for a slide: 1920 px wide, and called a full figure.
+            const tall = name === "results-story" || name === "detector-scale";
+            if (preset === "slide" && !tall) assert.deepEqual([out.sample.W, out.sample.H], [1920, 1080], `${name}: the slide preset is 1920 x 1080`);
+            if (tall && preset === "slide") {
+              assert.equal(out.sample.W, 1920, `${name}: 1920 px wide, and as tall as it needs to be`);
               assert.ok(out.sample.H > 1080, "taller than a slide: on one it would be too small to read");
               assert.ok(out.last.footerLines.some((line) => /taller than a slide/.test(line)), "and the footer says so");
             }
@@ -3863,8 +3865,9 @@ async function openResultsControls(page) {
       return { title: !!svg.querySelector("title").textContent, desc: svg.querySelector("desc").textContent.length > 50, labelled: !!svg.getAttribute("aria-labelledby") };
     });
     assert.deepEqual(named, { title: true, desc: true, labelled: true });
-    // Hollow: the records marked approximate or simulated (JUNO; LNGS Hall B), and the legend says so.
-    assert.equal(await p.locator("#ug-chart .ch-point .ch-mark.is-hollow").count(), 2);
+    // Hollow: the record marked approximate or simulated (JUNO), and the legend says so. LNGS Hall B's value is
+    // MACRO's measurement quoted by a later paper: it is drawn as measured.
+    assert.equal(await p.locator("#ug-chart .ch-point .ch-mark.is-hollow").count(), 1);
     assert.match(await p.locator("#ug-chart .ch-legend").innerText(), /Approximate, or a simulation/);
     assert.deepEqual(await labelProblems(p), [], "labels neither overlap nor leave the chart");
     // A point opens its site.

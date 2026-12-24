@@ -1309,6 +1309,13 @@ body.is-presenting.is-view-route .bs-stat-value {
   font-size: var(--text-lg);
   font-weight: 600;
 }
+/* A phone's question entry: the answer stays first and the bars stay on the first screen. */
+@media (max-width: 760px) {
+  .is-question-entry .collision-answer-first {
+    margin: 0 0 var(--space-1);
+    font-size: var(--text-sm);
+  }
+}
 .ch-picked:not(:empty) {
   display: flex;
   flex-wrap: wrap;
