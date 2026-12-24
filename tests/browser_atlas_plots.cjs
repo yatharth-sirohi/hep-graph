@@ -447,7 +447,8 @@ const results = [];
     const { context, page, errors } = await open("/atlas/view/plot/neutrino-mixing/dm2-32");
     await page.setViewportSize({ width: 1440, height: 900 });
     await drawn(page);
-    await page.locator(".pp-chart .ch-point[data-id='nova-2025-mixing#dm2']").click();
+    // Sent to the mark itself, so that nothing scrolls before the page does (T2K + NOvA overlaps it).
+    await page.locator(".pp-chart .ch-point[data-id='nova-2025-mixing#dm2-32']").dispatchEvent("click");
     await page.locator(".pp-detail .pp-value").waitFor();
     const seen = await page.evaluate(() => ({ value: document.querySelector(".pp-detail .pp-value").getBoundingClientRect().bottom,
       view: document.querySelector(".view-host").getBoundingClientRect().bottom }));
@@ -493,15 +494,16 @@ const results = [];
   await check("on a projector the whole y title is on the chart", async () => {
     const { context, page } = await open(null);
     await page.setViewportSize({ width: 1920, height: 1080 });
-    for (const slug of ["wimp-si", "double-beta-decay"]) {
-      await page.goto(`${base}/atlas/view/plot/${slug}?theme=projector`);
-      await drawn(page);
-      await page.waitForFunction(() => {
-        const svg = document.querySelector(".pp-chart .ch-svg");
-        const title = svg.querySelector(".ch-axis-title[transform]").getBoundingClientRect();
+    for (const [route, chart, title] of [["limits/wimp-si", ".lm-svg", ".lm-axis-title[transform]"],
+      ["plot/double-beta-decay", ".pp-chart .ch-svg", ".ch-axis-title[transform]"]]) {
+      await page.goto(`${base}/atlas/view/${route}?theme=projector`);
+      await page.locator(chart).waitFor();
+      await page.waitForFunction(([chart, title]) => {
+        const svg = document.querySelector(chart);
+        const words = svg.querySelector(title).getBoundingClientRect();
         const box = svg.getBoundingClientRect();
-        return title.top >= box.top - 1 && title.bottom <= box.bottom + 1;
-      }, null, { timeout: 15000 });
+        return words.top >= box.top - 1 && words.bottom <= box.bottom + 1;
+      }, [chart, title], { timeout: 15000 });
     }
     await context.close();
   });

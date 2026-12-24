@@ -101,7 +101,7 @@
 .pp-detail[hidden] { display: none; }
 .pp-detail h3 { margin: 0 0 var(--space-1); font-size: var(--text-lg); }
 .pp-value { margin: 0 0 var(--space-3); font-size: var(--text-md); font-variant-numeric: tabular-nums; }
-.pp-modelled { margin: 0 0 var(--space-3); font-size: var(--text-sm); }
+.pp-modelled, .pp-worked { margin: 0 0 var(--space-3); font-size: var(--text-sm); }
 .pp-says { margin: 0 0 var(--space-1); color: var(--muted); font-size: var(--text-sm); }
 .pp-evidence { margin: 0 0 var(--space-3); padding: 0; list-style: none; }
 .pp-facts { margin: 0 0 var(--space-3); font-size: var(--text-sm); }

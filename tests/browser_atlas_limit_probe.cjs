@@ -30,8 +30,8 @@ const out=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/atl
   await disclosure.focus();await page.keyboard.press('Enter');await overlay.waitFor();
   assert.equal(new URL(page.url()).searchParams.get('wp'),'40,10');assert.equal(await mass.inputValue(),'40');
   assert.equal(await lab.locator('.limit-probe-choices input:checked').count(),0);assert.equal(await check.isDisabled(),true);
-  assert.match(await page.locator('#limit-probe-published').innerText(),/2\.182.*10\^-48.*cm².*40/s);
-  assert.match(await page.locator('#limit-probe-model').innerText(),/2\.182.*10\^-47.*10 ×/s);
+  assert.match(await page.locator('#limit-probe-published').innerText(),/2\.182.*10⁻⁴⁸.*cm².*40/s);
+  assert.match(await page.locator('#limit-probe-model').innerText(),/2\.182.*10⁻⁴⁷.*10 ×/s);
   async function choice(value){const radio=lab.locator(`input[value="${value}"]`);await radio.focus();await page.keyboard.press('Space');await check.focus();await page.keyboard.press('Enter');await feedback.waitFor()}
   await choice('below');assert.equal(await feedback.getAttribute('data-outcome'),'revise');assert.match(await feedback.innerText(),/Excluded at 90% CL/);
   await setFactor('.1');assert.equal(await feedback.isVisible(),false);assert.equal(await check.isDisabled(),true);assert.equal(await lab.locator('.limit-probe-choices input:checked').count(),0);

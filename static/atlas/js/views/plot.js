@@ -234,7 +234,7 @@ export async function mount(ctx) {
         sourceIds: point.sources,
       }, sources)),
       point.confidence === 'derived' && point.conversion
-        ? h('p', { class: 'pp-modelled' }, 'Worked out by HEP Atlas from the printed number (see Conversion).') : null,
+        ? h('p', { class: 'pp-worked' }, 'Worked out by HEP Atlas from the printed number (see Conversion).') : null,
       h('dl', { class: 'pp-facts' }, facts.map(([name, value]) => h('div', {}, [h('dt', {}, name), h('dd', {}, value)]))),
     ].filter(Boolean);
   }
