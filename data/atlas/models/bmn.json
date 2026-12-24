@@ -1,0 +1,85 @@
+{
+  "configuration": {
+    "sources": [
+      "src:hadron2-bmn-spectrometer-arxiv-2023"
+    ],
+    "text": "One part, not the whole detector: the space between the poles of the SP-41 magnet, where the target and inner trackers sit. The rest of the spectrometer is not shown."
+  },
+  "detector_id": "detector:bmn",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the magnet gap"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.07 m",
+          "locator": "arXiv:2312.17573, section on the SP-41 magnet",
+          "note": "Space between the two poles of the analysing magnet: the pole face size and the gap.",
+          "quote": "The dimensions of the SP-41 pole in X and Z directions are about 1.4 and 2.5 m, respectively, while the vertical distance between the upper and lower poles after the upgrade is 1.07 m",
+          "sources": [
+            "src:hadron2-bmn-spectrometer-arxiv-2023"
+          ],
+          "unit": "m",
+          "value": 1.07,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 2.5 m",
+          "locator": "arXiv:2312.17573, section on the SP-41 magnet",
+          "note": "Space between the two poles of the analysing magnet: the pole face size and the gap.",
+          "quote": "The dimensions of the SP-41 pole in X and Z directions are about 1.4 and 2.5 m, respectively, while the vertical distance between the upper and lower poles after the upgrade is 1.07 m",
+          "sources": [
+            "src:hadron2-bmn-spectrometer-arxiv-2023"
+          ],
+          "unit": "m",
+          "value": 2.5,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 1.4 m",
+          "locator": "arXiv:2312.17573, section on the SP-41 magnet",
+          "note": "Space between the two poles of the analysing magnet: the pole face size and the gap.",
+          "quote": "The dimensions of the SP-41 pole in X and Z directions are about 1.4 and 2.5 m, respectively, while the vertical distance between the upper and lower poles after the upgrade is 1.07 m",
+          "sources": [
+            "src:hadron2-bmn-spectrometer-arxiv-2023"
+          ],
+          "unit": "m",
+          "value": 1.4,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "magnet-gap",
+      "name": "Magnet pole gap (tracking space)",
+      "role": "magnet",
+      "shape": "box",
+      "what": "The magnetic field here bends charged particles so that their momentum can be measured."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Magnet yoke and coils",
+      "reason": "No outer size of the magnet is printed."
+    },
+    {
+      "name": "Detectors outside the magnet",
+      "reason": "No overall length of the spectrometer is printed."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "bmn",
+  "template": "forward-spectrometer",
+  "type": "detector_model"
+}

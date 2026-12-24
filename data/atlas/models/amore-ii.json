@@ -1,0 +1,71 @@
+{
+  "configuration": {
+    "sources": [
+      "src:amore-ii-preparation-status-pos-2023"
+    ],
+    "text": "One part, not the whole detector: the innermost space of the cryostat, which takes the towers of crystals. The lead, the polyethylene and the muon counters around it are not shown."
+  },
+  "detector_id": "detector:amore-ii",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the innermost volume"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 1 m",
+          "locator": "PoS(TAUP2023)214, section on the cryostat",
+          "note": "Innermost volume of the cryostat, which takes the crystal towers.",
+          "quote": "The most inner volume of the cryogenic system is about 1 m in both diameter and height.",
+          "sources": [
+            "src:amore-ii-preparation-status-pos-2023"
+          ],
+          "unit": "m",
+          "value": 1,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 1 m",
+          "locator": "PoS(TAUP2023)214, section on the cryostat",
+          "note": "Innermost volume of the cryostat, which takes the crystal towers.",
+          "quote": "The most inner volume of the cryogenic system is about 1 m in both diameter and height.",
+          "sources": [
+            "src:amore-ii-preparation-status-pos-2023"
+          ],
+          "unit": "m",
+          "value": 1,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "inner-volume",
+      "name": "Cryostat inner volume for the crystals",
+      "role": "cryostat",
+      "shape": "tube",
+      "what": "The coldest space, where the lithium-molybdate crystals sit at a few thousandths of a degree above absolute zero."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Crystal towers",
+      "reason": "The paper does not print the size of the assembled array."
+    },
+    {
+      "name": "Shielding and muon veto",
+      "reason": "Their thicknesses are given but not the outer size."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "amore-ii",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}
