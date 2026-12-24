@@ -21,7 +21,7 @@
       "key": "mw",
       "kind": "value",
       "locator": "arXiv:1701.07240, abstract",
-      "note": "Statistical 7, experimental 11 and modelling 14 MeV.",
+      "note": "The systematic part is the experimental one; the theory part is the physics-modelling uncertainty.",
       "panel": "main",
       "quote": "80370 \\pm 7 \\, (\\textrm{stat.}) \\pm 11 \\, (\\textrm{exp. syst.}) \\pm 14 \\, (\\textrm{mod. syst.}) \\, \\textrm{MeV} &=& 80370 \\pm 19 \\, \\textrm{MeV}",
       "series": "atlas",
@@ -31,6 +31,24 @@
           "minus": 19,
           "plus": 19,
           "type": "total"
+        },
+        {
+          "as_written": "7",
+          "minus": 7,
+          "plus": 7,
+          "type": "stat"
+        },
+        {
+          "as_written": "11",
+          "minus": 11,
+          "plus": 11,
+          "type": "syst"
+        },
+        {
+          "as_written": "14",
+          "minus": 14,
+          "plus": 14,
+          "type": "theory"
         }
       ],
       "unit": "MeV",
