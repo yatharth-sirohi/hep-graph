@@ -71,6 +71,7 @@ export const MUON_HALF_DEG = 1.3; // half width of the drawn muon ring
 export const ELECTRON_SIGMA_DEG = 7; // spread of the drawn electron ring
 export const TRACK_REACH_M = 90; // how far from a track a sensor still lights
 export const CASCADE_REACH_M = 220;
+export const LIT_M = 15; // how large every lit sensor in the ice is drawn, metres
 export const SLOWDOWN = 2e6; // the light-up is played this many times slower
 export const SEEDS = 9999;
 
@@ -98,6 +99,7 @@ export const WAY_NAMES = {
 };
 const CASCADE_PLACES = { a: [0, -1950, 0], b: [20, -2280, 40], c: [330, -1750, -150] };
 
+export const wayLegend = (kind) => (kind === 'cascade' ? 'Where it is' : 'Where it goes');
 export const wayName = (slug, kind, way) => (slug === 'icecube' ? WAY_NAMES[kind][way]
   : CHOICES[slug].ways.find(([id]) => id === way)[1]);
 
@@ -276,6 +278,16 @@ export function timeColour(fraction) {
   return `#${channel(0)}${channel(8)}${channel(4)}`;
 }
 
+/** The time colours as drawn: darker on white, and the dark blues lifted a little on black. */
+export function drawnColour(fraction, onWhite) {
+  const lift = onWhite ? 0 : 0.35 * Math.min(Math.max(fraction, 0), 1) ** 2;
+  const hex = timeColour(fraction);
+  return `#${[1, 3, 5].map((i) => {
+    const v = parseInt(hex.slice(i, i + 2), 16);
+    return Math.round(onWhite ? v * 0.72 : v + (255 - v) * lift).toString(16).padStart(2, '0');
+  }).join('')}`;
+}
+
 // ------------------------------------------------------------------ words
 
 export const BADGE = 'A made-up event, not data. A simplified drawing, not a simulation.';
@@ -284,7 +296,7 @@ const degrees = (v) => `${v.toFixed(1)}°`;
 
 export function ringWords(event) {
   const where = event.face === 'floor' ? 'floor' : 'wall';
-  let shape = 'The wall is curved and parts of the ring can fall on the floor, so on the tank it is stretched out of a circle.';
+  let shape = 'The wall is curved and parts of the ring can fall on the roof or the floor, so on the tank it is stretched out of a circle.';
   if (event.dir[1] === -1) shape = 'The floor is flat and square on to this particle, so the ring is a circle of that radius round the cross; where it would reach past the floor’s edge it climbs the wall.';
   else if (event.face === 'floor') shape = 'The particle meets the floor at a slant, so there the ring is stretched out of a circle.';
   return `The light leaves at ${degrees(event.angle)} to the particle’s path. Straight ahead, the ${where} is ${event.distance.toFixed(1)} m from where the particle started, so on a flat surface facing it the ring’s radius would be ${event.distance.toFixed(1)} m × tan ${degrees(event.angle)} = ${event.ring.toFixed(1)} m. ${shape}`;

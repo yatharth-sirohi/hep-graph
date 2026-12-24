@@ -126,6 +126,7 @@ const noWebGL = () => {
     await page.getByRole('radio', { name: /Cascade/ }).check();
     const burst = await shown(page);
     assert.ok(burst.event.startsWith('cascade.') && burst.stage === burst.lit, JSON.stringify(burst));
+    assert.equal(await page.locator('#se-way legend').innerText(), 'Where it is');
     await page.getByText(/220 m of the burst/).waitFor();
     for (const words of [/slowed 2,000,000 times/, /not data/]) await page.locator('#view-host').getByText(words).first().waitFor();
   });

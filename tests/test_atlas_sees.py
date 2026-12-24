@@ -151,6 +151,26 @@ def test_the_light_of_a_track_leaves_on_the_cone_and_travels_at_the_pulse_speed(
 def test_red_is_early_and_blue_is_late():
     assert run("console.log(JSON.stringify([0, 0.5, 1].map(M.timeColour)))") == ["#ff0000", "#00ff00", "#0000ff"]
 
+    def light(colour):
+        parts = [int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        parts = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in parts]
+        return 0.2126 * parts[0] + 0.7152 * parts[1] + 0.0722 * parts[2]
+
+    # The first and last lights stand out from either background (3 to 1), and stay red and blue.
+    drawn = run("console.log(JSON.stringify([false, true].map((w) => [0, 1].map((f) => M.drawnColour(f, w)))))")
+    for (early, late), ground in zip(drawn, ("#0b1620", "#ffffff")):
+        for colour in (early, late):
+            a, b = sorted((light(colour), light(ground)))
+            assert (b + 0.05) / (a + 0.05) > 3, (colour, ground)
+        assert int(early[1:3], 16) > 150 > int(early[5:7], 16)
+        assert int(late[5:7], 16) > 150 > int(late[1:3], 16)
+
+
+@needs_node
+def test_a_burst_has_a_place_and_a_track_a_way():
+    assert run("console.log(JSON.stringify(['cascade', 'track', 'muon'].map(M.wayLegend)))") == [
+        "Where it is", "Where it goes", "Where it goes"]
+
 
 @needs_node
 def test_the_opened_out_tank_joins_up_and_the_dark_front_is_the_side_facing_the_reader():

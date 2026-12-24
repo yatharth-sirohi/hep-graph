@@ -8,9 +8,9 @@ import * as state from '../state.js';
 import { evidenceDetails, h } from '../model3d/layer-list.js';
 import { stageColours } from '../model3d/palette.js';
 import {
-  BADGE, CHOICES, CLAIMS, ICE_ANGLE, ICE_LAYERS, ICE_UM, LIGHT_M_PER_NS, SEEDS, SK_SENSORS, SLOWDOWN,
-  WATER_ANGLE, WATER_INDEX, ICE, caseText, iceEvent, iceUnits, iceWords, inFront, leftOut, parseCase,
-  random, ringWords, tankOf, timeColour, unitPlaces, unroll, wallDistance, waterEvent, waterWords, wayName,
+  BADGE, CHOICES, CLAIMS, ICE_ANGLE, ICE_LAYERS, ICE_UM, LIGHT_M_PER_NS, LIT_M, SEEDS, SK_SENSORS, SLOWDOWN,
+  WATER_ANGLE, WATER_INDEX, ICE, caseText, drawnColour, iceEvent, iceUnits, iceWords, inFront, leftOut, parseCase,
+  random, ringWords, tankOf, unitPlaces, unroll, wallDistance, waterEvent, waterWords, wayLegend, wayName,
 } from './sees-model.js';
 import { ensureStyles } from './model.js';
 
@@ -35,12 +35,7 @@ const INK = {
   standard: { lit: '#ffe08a', dim: '#3b5265', mark: '#ff7d6b' },
   projector: { lit: '#9a3c00', dim: '#c2ccd4', mark: '#1746a2' },
 };
-/** The time colours, darkened on white. */
-const shade = (fraction) => {
-  const hex = timeColour(fraction);
-  if (themeNow() !== 'projector') return hex;
-  return `#${[1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.72).toString(16).padStart(2, '0')).join('')}`;
-};
+const shade = (fraction) => drawnColour(fraction, themeNow() === 'projector');
 
 let styles = null;
 function ownStyles() {
@@ -192,15 +187,18 @@ export async function mount(ctx) {
       return;
     }
     for (const layer of ICE_LAYERS) {
+      const large = LIT_M / bundle.layers.find((l) => l.id === layer).geom.unit_d; // the same for every string
       stage.styleUnits(layer, (i) => {
         const t = litAt.get(`${layer}:${i}`);
         return t === undefined || t > now ? { colour: ink.dim, scale: 0.8 }
-          : { colour: shade(t / duration()), scale: 3, lit: true };
+          : { colour: shade(t / duration()), scale: large, lit: true };
       });
     }
   };
 
   function drawFlat() {
+    // The key shows the colours as they are drawn in this theme.
+    if (clock) clock.querySelector('.se-key-bar').style.background = `linear-gradient(90deg, ${[0, 0.25, 0.5, 0.75, 1].map(shade).join(', ')})`;
     const width = Math.max(Math.floor(canvas.parentElement.clientWidth), 260);
     const limit = water ? 640 : 760;
     const w = Math.min(width, limit);
@@ -320,6 +318,7 @@ export async function mount(ctx) {
       input.checked = input.value === choice.way;
       input.nextElementSibling.textContent = wayName(slug, choice.kind, input.value);
     }
+    waySet.querySelector('legend').textContent = wayLegend(choice.kind);
     number.textContent = `Made-up event number ${choice.seed}`;
     event = water ? waterEvent(places, choice) : iceEvent(units, choice);
     if (water) {

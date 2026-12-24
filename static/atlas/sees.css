@@ -12,7 +12,7 @@
 .se-clock label { display: block; }
 .se-clock input { width: 100%; min-height: 44px; }
 .se-key { display: flex; gap: var(--space-2); align-items: center; font-size: var(--text-sm); }
-.se-key-bar { flex: 1; max-width: 260px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff); }
+.se-key-bar { flex: 1; max-width: 260px; height: 10px; border-radius: 5px; }
 .se-flat { display: block; max-width: 100%; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--radius); }
 .se-leaves ul { padding-left: 1.2em; }
 @media (max-width: 900px) {
