@@ -467,6 +467,14 @@ const noWebGL = () => {
       }
     }
     assert.deepEqual(thin, []);
+    // two stations in a line, and a name that counts
+    for (const [slug, words] of [['flys-eye', /^You are (inside|facing|between) /], ['kims', /^You are inside one CsI\(Tl\) crystal\.$/]]) {
+      await page.goto(`${base}/atlas/view/model/${slug}`);
+      await until(page, () => window.__hepAtlasModel?.state.ready);
+      await page.locator('#m3-walk').click();
+      await until(page, () => window.__hepAtlasModel.state.walk === 0);
+      assert.match(await page.locator('#m3-where').innerText(), words, slug);
+    }
   });
 
   // 6

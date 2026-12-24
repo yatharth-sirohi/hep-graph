@@ -905,7 +905,11 @@ export function createStage(container, {
       const { min, max } = first.bundle.bounds;
       // (over a ground array one is still among its stations, however high the eye)
       const ground = walkPathKind(first.bundle.template) === 'ground';
-      const outside = !beam && local.eye.some((v, i) => !(ground && i === 1) && (v < min[i] || v > max[i]));
+      // (two stations in a line make a box with no width: how far out counts, not which way)
+      const [ex, , ez] = local.eye;
+      const outside = ground
+        ? Math.hypot(ex, ez) > Math.hypot(Math.max(-min[0], max[0]), Math.max(-min[2], max[2]))
+        : !beam && local.eye.some((v, i) => v < min[i] || v > max[i]);
       where = outside ? 'outside' : 'facing';
       if (!outside) {
         const id = pickAt(canvas.clientWidth / 2, canvas.clientHeight / 2);
