@@ -461,6 +461,13 @@ const noWebGL = () => {
         const seen = (await page.evaluate(() => window.__hepAtlasModel.inView())).filter((l) => l.share >= 0.005);
         if (seen.length < 2 || seen.every((l) => l.faint)) thin.push(`${slug} at ${at} per cent: ${JSON.stringify(seen)}`);
         assert.match(await page.locator('#m3-where').innerText(), /^You are (inside|facing|outside|between) .+\.$/, `${slug} ${at}`);
+        // a part ahead of the eye is not one it is "in": the slider agrees with the line above it
+        if (/^You are facing /.test(await page.locator('#m3-where').innerText())) {
+          for (const said of [await page.locator('#m3-distance').getAttribute('aria-valuetext'),
+            await page.locator('.m3-distance-text').textContent()]) {
+            assert.doesNotMatch(said, /, in /, `${slug} ${at}`);
+          }
+        }
         // the walk starts in the middle of the detector, an array laid on the ground included
         if (at === 0) assert.doesNotMatch(await page.locator('#m3-where').innerText(), /outside/, slug);
         if (slug === 'alice' && at === 0) assert.equal(await page.locator('#m3-where').innerText(), 'You are inside the Time Projection Chamber (TPC).');

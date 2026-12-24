@@ -176,11 +176,18 @@ const ORDINARY = new Set(('Active Argon Barrel Beam Brass Buffer Calorimeter Cen
   + 'Sensor Stainless Straw Tile Trigger Tritium').split(' '));
 const lowerFirst = (name) => (ORDINARY.has(name.split(/[ ,]/)[0]) ? name[0].toLowerCase() + name.slice(1) : name);
 
+/** A part as it is named inside a sentence: "the hadron calorimeter, barrel". A name in
+ * capitals all through ("Time Projection Chamber") keeps its first one, and a name that
+ * counts ("One CsI(Tl) crystal", "The two eyes") takes no second "the". */
+export function namedPart(name) {
+  if (/^(The|A|An|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten) /.test(name)) return `${name[0].toLowerCase()}${name.slice(1)}`;
+  return `the ${/^[A-Z][a-z]+ [A-Z][a-z]/.test(name) ? name : lowerFirst(name)}`;
+}
+
 /** The slider's value in words while walking. `where` is walkState's ('inside', 'facing' or
  * 'outside'): a part is one the eye is "in" only when it holds the eye. */
 export function walkText(distance, layer, where = 'inside') {
-  const part = layer
-    ? `${where === 'inside' ? 'in' : 'facing'} the ${lowerFirst(layer.name)}` : 'between parts';
+  const part = layer ? `${where === 'inside' ? 'in' : 'facing'} ${namedPart(layer.name)}` : 'between parts';
   return `${formatMetres(distance)}, ${where === 'outside' ? 'outside the detector' : part}`;
 }
 
