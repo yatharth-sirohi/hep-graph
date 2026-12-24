@@ -266,5 +266,13 @@ export function frontierSearchEntries(atlas) {
       'accelerator energy history',
     ],
     subtitle: `Chart · energy against year, ${rows.length} accelerators`,
+  }, {
+    // The lesson has a name of its own: "collision lab" finds it, not two underground halls.
+    type: 'view',
+    id: `view:${VIEW_NAME}/collision`,
+    name: 'Collision lab: head-on or fixed target',
+    aliases: ['collision lab', 'collision lesson', 'collision energies', 'compare collision energies', 'fixed target',
+      'head-on collision', 'collider', 'why colliders reach higher collision energies'],
+    subtitle: 'Why colliders reach higher collision energies',
   }];
 }

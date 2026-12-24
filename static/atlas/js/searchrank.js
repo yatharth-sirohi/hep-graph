@@ -243,6 +243,8 @@ export function createMatcher(entries, related = new Map()) {
   const byRank = (a, b) => a.tier - b.tier
     || a.quality - b.quality
     || a.row.rank - b.row.rank
+    // A view's "every question" page before its single topics (entry.lead).
+    || Number(!!b.row.entry.lead) - Number(!!a.row.entry.lead)
     || a.row.entry.name.length - b.row.entry.name.length;
 
   /** The matches of a discovery query: a name that is the query itself first as

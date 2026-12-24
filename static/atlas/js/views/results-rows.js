@@ -280,9 +280,18 @@ export function resultsSearchEntries(atlas) {
     type: 'view',
     id: `view:${VIEW_NAME}/all`,
     name: `${WORKING_TITLE}: every question`,
-    aliases: [WORKING_TITLE, 'results timeline', 'timeline of results', 'discoveries timeline', 'results by year',
+    aliases: [WORKING_TITLE, 'results story', 'results timeline', 'timeline of results', 'discoveries timeline', 'results by year',
       'physics results story', 'evidence and observation timeline'],
     subtitle: 'Timeline of the Atlas’s results by physics question',
+    lead: true, // ranked above its single-topic rows when a query matches them equally
+  }, {
+    // The Results list opens on its hand-picked landmarks: not a view, so the row says where it goes.
+    type: 'view',
+    id: 'view:landmark-results',
+    name: 'Landmark results: the list',
+    aliases: ['landmark results', 'landmarks', 'famous results', 'greatest discoveries'],
+    subtitle: 'The results to meet first, hand-picked',
+    patch: { entity: null, mode: 'results' },
   }];
   for (const id of ids) {
     const name = topics[id].name;
