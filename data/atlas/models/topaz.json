@@ -71,8 +71,12 @@
   "level": "shell",
   "not_drawn": [
     {
-      "name": "Solenoid, calorimeters, magnet yoke and muon detector",
-      "reason": "No printed size for the whole detector was found, so only this part is drawn."
+      "name": "Solenoid",
+      "reason": "The same page prints it (inner diameter 2.88 m, length 5.1 m). This outline shows only the time projection chamber inside it."
+    },
+    {
+      "name": "Calorimeters, magnet yoke and muon detector",
+      "reason": "No printed size for the whole detector was found, so only one part is drawn."
     }
   ],
   "schema": "hep-atlas/0.2",

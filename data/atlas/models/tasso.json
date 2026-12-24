@@ -71,8 +71,12 @@
   "level": "shell",
   "not_drawn": [
     {
-      "name": "Solenoid, hadron arms, calorimeters and muon chambers",
-      "reason": "No printed size for the whole detector was found, so only this part is drawn."
+      "name": "Solenoid",
+      "reason": "The same page prints it (inner radius 135 cm, length 440 cm). This outline shows only the drift chamber inside it."
+    },
+    {
+      "name": "Hadron arms, calorimeters and muon chambers",
+      "reason": "No printed size for the whole detector was found, so only one part is drawn."
     }
   ],
   "schema": "hep-atlas/0.2",
