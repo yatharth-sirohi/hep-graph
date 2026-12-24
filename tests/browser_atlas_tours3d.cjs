@@ -8,6 +8,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium, webkit, firefox } = require('playwright');
+const { clickMenu } = require('./browser_support/atlas_shell.cjs');
 
 const base = process.env.HEP_URL || 'http://127.0.0.1:8903';
 const engine = process.env.HEP_BROWSER || 'chromium';
@@ -173,7 +174,7 @@ const PHONE = { viewport: { width: 360, height: 780 }, hasTouch: true, isMobile:
   async function poster(page) {
     // A globe or a map that is still opening says so instead of making a picture: ask again.
     for (let attempt = 1; ; attempt += 1) {
-      await page.locator('#export-btn:not([disabled])').click();
+      await clickMenu(page, '#export-btn:not([disabled])'); // Save image is a row of the header's Menu
       await page.waitForFunction(() => /^Ready/.test(document.querySelector('.export-status')?.textContent || '')
         || document.querySelector('.export-error'), null, { timeout: 240000 });
       if (!(await page.locator('.export-error').count())) break;
