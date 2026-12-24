@@ -3,7 +3,7 @@
     "sources": [
       "src:astro-neutrino-km3net-loi-2016"
     ],
-    "text": "One part, not the whole detector: one of the two planned building blocks, as studied in the 2016 design (115 strings, 90 m apart)."
+    "text": "One part, not the whole detector: one of the two planned building blocks, as studied in the 2016 design (115 strings, 90 m apart on average)."
   },
   "detector_id": "detector:km3net-arca",
   "draws": "part",
@@ -63,6 +63,10 @@
     {
       "name": "Strings, light sensors, anchors and cables",
       "reason": "The paper gives the height of the lowest sensor but not of the highest, so only the volume is drawn."
+    },
+    {
+      "name": "Gap between the sea floor and the block",
+      "reason": "The paper says the light sensors start about 80 m from the sea floor. The volume is drawn standing on the ground line instead."
     }
   ],
   "schema": "hep-atlas/0.2",
