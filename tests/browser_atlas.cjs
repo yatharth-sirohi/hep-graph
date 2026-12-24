@@ -4809,7 +4809,7 @@ async function openResultsControls(page) {
     const doc = JSON.parse(file.text);
     assert.equal(doc.meta.list, "Documents");
     assert.equal(doc.meta.data_version, version);
-    assert.match(doc.meta.filter, /title or owner contains “dune”/);
+    assert.match(doc.meta.filter, /title or experiment contains “dune”/);
     assert.equal(doc.rows.length, shown);
     assert.deepEqual(doc.rows.map((r) => r.name), names, "in the order on screen");
     assert.ok(doc.rows.every((r) => r.id.startsWith("document:") && Array.isArray(r.owners) && "doi" in r && "arxiv" in r && Array.isArray(r.source_urls)));

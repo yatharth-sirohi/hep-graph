@@ -1152,6 +1152,24 @@ body.is-map-route .atlas-header > .mode-buttons {
 .mode-panel.hidden {
   display: none;
 }
+/* The list panels close like the record panel: an x at the top right, over the empty
+   band above the heading. A phone's sheet has a close button of its own. */
+.mode-panel {
+  position: relative;
+}
+.mode-panel > .mode-close {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  min-width: 32px;
+  min-height: 32px;
+  z-index: 2;
+}
+@media (max-width: 900px) {
+  .mode-panel > .mode-close {
+    display: none;
+  }
+}
 /* The column between the panel and .mode-scroll: without it .mode-body grew
    to its content (8,460 px of results) and the panel's overflow:hidden clipped
    the list, so it could not scroll at all. */
@@ -1270,7 +1288,9 @@ body.is-map-route .atlas-header > .mode-buttons {
 }
 .result-date {
   color: var(--muted);
-  min-width: 70px;
+  flex: none;
+  width: 6.5em; /* one width, so every title starts on one line */
+  font-variant-numeric: tabular-nums;
   padding-top: 1px;
 }
 .result-main {

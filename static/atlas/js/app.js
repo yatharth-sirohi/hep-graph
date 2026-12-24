@@ -418,6 +418,7 @@ async function main() {
         index,
         onSelect: (route) => state.navigate({ entity: route }),
         coverElements: [els.detailPanel, els.modePanel],
+        sideElements: [els.modePanel, document.getElementById('start-card')],
       });
       globeApi.ready();
       window.addEventListener('resize', () => globeApi.resize());

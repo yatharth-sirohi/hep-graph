@@ -425,7 +425,7 @@ function coordsOf(record) {
  * visible, so a selected marker is not parked underneath one.
  */
 export function createGlobe(container, {
-  atlas, index, onSelect, coverElements = [],
+  atlas, index, onSelect, coverElements = [], sideElements = [],
 }) {
   const Globe = window.Globe;
   // `animateIn` scales and spins the globe into place over ~1 s at start-up
@@ -2097,7 +2097,7 @@ export function createGlobe(container, {
   /** The part of the stage a fitted view may use, as fitView wants it: clear of a
    * phone's sheet, with room round the edges for a glyph and its caption. */
   function freeBox() {
-    const width = container.clientWidth;
+    const width = container.clientWidth - coveredLeft();
     const height = container.clientHeight;
     const free = height - coveredBottom();
     return {
@@ -2163,6 +2163,22 @@ export function createGlobe(container, {
     // left on screen.
     return Math.min(covered, stage.height * 0.7);
   }
+  /** How many px of the stage's left side a panel lies over (the lists, the Start card on a
+   * laptop or projector), so that the globe can stand clear of it. A view asked to clear
+   * that very element (showView's `clearOf`) accounts for it itself. */
+  function coveredLeft() {
+    const stage = container.getBoundingClientRect();
+    let covered = 0;
+    for (const el of sideElements) {
+      if (!el || el.getClientRects().length === 0) continue;
+      if (viewRequest && viewRequest.clearOf === el) continue;
+      const box = el.getBoundingClientRect();
+      const beside = box.width < stage.width * 0.7 && box.left <= stage.left + 80
+        && Math.min(box.bottom, stage.bottom) - Math.max(box.top, stage.top) > stage.height * 0.4;
+      if (beside) covered = Math.max(covered, box.right - stage.left);
+    }
+    return Math.max(0, Math.min(covered, stage.width * 0.5));
+  }
   // While a phone's sheet leaves the globe a strip this short, the markers are
   // reduced to their glyphs: a world of captions and cluster counts in a 150 px strip
   // is a pile of overprinted numbers (the sheet itself names what is selected).
@@ -2173,11 +2189,12 @@ export function createGlobe(container, {
   }
   function applyViewInset(width, height) {
     const inset = Math.round(coveredBottom());
+    const side = Math.round(coveredLeft());
     // globe.gl's own `globeOffset` moves the picture by this many pixels (right, down)
     // and keeps doing so through resizes and the library's own start-up digest, which
     // clear a view window set on the camera directly. A bottom sheet moves the picture
     // up by half of what it covers, so its subject sits mid-way in what is left.
-    const shiftX = Math.round(framing.x);
+    const shiftX = Math.round(framing.x + side / 2);
     const shiftY = Math.round(framing.y - inset / 2);
     const key = `${width}x${height}:${shiftX},${shiftY}`;
     if (key === insetKey) return;
@@ -2358,7 +2375,8 @@ export function createGlobe(container, {
       const dx = Number(offset && offset.x);
       const dy = Number(offset && offset.y);
       const extra = { x: Number.isFinite(dx) ? dx : 0, y: Number.isFinite(dy) ? dy : 0 };
-      if (viewRequest && viewRequest.clearOf && viewRequest.clearOf !== clearOf && resizeObserver) {
+      if (viewRequest && viewRequest.clearOf && viewRequest.clearOf !== clearOf && resizeObserver
+        && !sideElements.includes(viewRequest.clearOf)) {
         resizeObserver.unobserve(viewRequest.clearOf);
       }
       viewRequest = {
@@ -2547,7 +2565,7 @@ export function createGlobe(container, {
     resizeObserver.observe(container);
     // A bottom sheet appearing or changing height does not resize the stage,
     // but it does change what is visible of it.
-    for (const el of coverElements) if (el) resizeObserver.observe(el);
+    for (const el of [...coverElements, ...sideElements]) if (el) resizeObserver.observe(el);
   }
   // A test hook (tests/browser_atlas.cjs, the label checks): the camera can be put at an
   // exact altitude. Nothing in the app reads it.
