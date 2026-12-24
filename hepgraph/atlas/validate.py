@@ -1434,6 +1434,23 @@ def check_schema_tag(ctx: _Context) -> Iterator[Finding]:
                           f'A11: `schema` must be {schema.SCHEMA_TAG!r}, got {tag!r}')
 
 
+_RECORD_ID = re.compile(r'\b(?:experiment|facility|site|detector|accelerator|collaboration|beamline|'
+                        r'geometry|src):[a-z0-9][a-z0-9-]*')
+
+
+def check_summary_words(ctx: _Context) -> Iterator[Finding]:
+    """A record's two summaries are read by people: they name a thing, never its record id."""
+    rows = [(entity_id, ctx.path_of(entity_id), record)
+            for _type, entity_id, record in ctx.atlas.iter_entities()]
+    for entity_id, path, record in rows:
+        summary = record.get('summary')
+        for name in ('plain', 'technical'):
+            found = _RECORD_ID.search(str((summary or {}).get(name) or '')) if isinstance(summary, dict) else None
+            if found:
+                yield Finding(ERROR, 'summary-record-id', path, entity_id, _pointer('summary', name),
+                              f'`summary.{name}` prints the record id {found[0]!r}: write the name')
+
+
 def check_claim_evidence(ctx: _Context) -> Iterator[Finding]:
     """A15: coordinates, `key_specs` quantities, baselines, a result's `date`
     and `significance`, official membership rows, a collaboration's
@@ -3049,6 +3066,7 @@ CHECKS = (
     check_evidence_classes,
     check_membership_files,
     check_record_sources,
+    check_summary_words,
     check_derived_fields,
     check_slist_shapes,
     check_duplicate_externals,
