@@ -176,13 +176,17 @@ const ORDINARY = new Set(('Active Argon Barrel Beam Brass Buffer Calorimeter Cen
   + 'Sensor Stainless Straw Tile Trigger Tritium').split(' '));
 const lowerFirst = (name) => (ORDINARY.has(name.split(/[ ,]/)[0]) ? name[0].toLowerCase() + name.slice(1) : name);
 
-/** The slider's value in words while walking. */
-export function walkText(distance, layer) {
-  return `${formatMetres(distance)}, ${layer ? `in the ${lowerFirst(layer.name)}` : 'between parts'}`;
+/** The slider's value in words while walking: "in the" a part only for an eye inside it
+ * (`where` of walkState: 'inside', 'facing' or 'outside'). */
+export function walkText(distance, layer, where = 'inside') {
+  const part = layer
+    ? `${where === 'inside' ? 'in' : 'facing'} the ${lowerFirst(layer.name)}` : 'between parts';
+  return `${formatMetres(distance)}, ${where === 'outside' ? 'outside the detector' : part}`;
 }
 
-/** The note added to a saved picture taken from inside. */
-export const walkNote = (distance) => `Seen from inside, ${formatMetres(distance)} from the centre.`;
+/** The note added to a picture saved while walking (`where` as in walkText). */
+export const walkNote = (distance, where = 'inside') => (
+  `Seen from ${where === 'outside' ? 'outside the detector' : 'inside'}, ${formatMetres(distance)} from the centre.`);
 
 /** The roles present in a set of layers, in legend order: [{role, label}]. */
 export function legendRoles(layers) {

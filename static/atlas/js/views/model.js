@@ -7,7 +7,7 @@
 import * as state from '../state.js';
 import { renderEvidenceItem } from '../provenance.js';
 import {
-  WORDS, announceLayer, formatMetres, legendRoles, modelSubtitle, modelTitle, stageLabel, walkNote, walkText,
+  WORDS, announceLayer, legendRoles, modelSubtitle, modelTitle, stageLabel, walkNote, walkText,
 } from '../model3d/describe.js';
 import { defaultFigures, figureWords, nextFigures } from '../model3d/figure-sizes.js';
 import { createLayerList, createLayerPanel, evidenceDetails, h, layerClaims } from '../model3d/layer-list.js';
@@ -333,7 +333,7 @@ export async function mount(ctx) {
       const entering = walk === null;
       const { fraction, distance: metres, layer, where } = event.walk;
       walk = Math.round(fraction * 100);
-      const words = where === 'outside' ? `${formatMetres(metres)}, outside the detector` : walkText(metres, layer);
+      const words = walkText(metres, layer, where);
       const said = whereWords(where, layer);
       distance.value = String(walk);
       distance.setAttribute('aria-valuetext', words);
@@ -458,7 +458,10 @@ export async function mount(ctx) {
     if (version?.text) notes.push(version.text);
     if (shown.some((l) => l.ghost)) notes.push(WORDS.faintNote);
     if (bundle.size_note) notes.push(bundle.size_note);
-    if (walk !== null && stage) notes.push(walkNote(stage.walkState().distance));
+    if (walk !== null && stage) {
+      const { distance: metres, where } = stage.walkState();
+      notes.push(walkNote(metres, where));
+    }
     const used = new Set(shown.flatMap((l) => layerClaims(bundle, l).flatMap((c) => c.sourceIds ?? [])));
     try {
       const sources = await loader.getSources();
