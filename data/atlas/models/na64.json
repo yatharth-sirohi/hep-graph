@@ -1,0 +1,86 @@
+{
+  "configuration": {
+    "sources": [
+      "src:na64-invisible-search-arxiv-2017",
+      "src:na64-dark-sector-review-arxiv-2020"
+    ],
+    "text": "One part, not the whole detector: the calorimeters of the 2020 review, drawn as wide and tall as a hadron module. Beam detectors, magnets and vacuum vessel are not drawn."
+  },
+  "detector_id": "detector:na64",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the calorimeters"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "60 cm",
+          "locator": "arXiv:1710.00971, section on the experimental setup (hadronic calorimeter)",
+          "note": "Lateral height of a hadron calorimeter module, the widest part of the two calorimeters.",
+          "quote": "with a lateral size of 60 × 60 cm2",
+          "sources": [
+            "src:na64-invisible-search-arxiv-2017"
+          ],
+          "unit": "cm",
+          "value": 60,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.5 m",
+          "locator": "arXiv:2003.07257, estimate of the decay length (section on visible decays of chi2)",
+          "note": "Length from the front of the electromagnetic calorimeter to the end of the last hadron calorimeter module, in the set-up with three hadron calorimeter modules. The 2017 search paper describes four modules.",
+          "quote": "end of NA64 experiment) is lexp = 6.5 m.",
+          "sources": [
+            "src:na64-dark-sector-review-arxiv-2020"
+          ],
+          "unit": "m",
+          "value": 6.5,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "60 cm",
+          "locator": "arXiv:1710.00971, section on the experimental setup (hadronic calorimeter)",
+          "note": "Lateral width of a hadron calorimeter module, the widest part of the two calorimeters.",
+          "quote": "with a lateral size of 60 × 60 cm2",
+          "sources": [
+            "src:na64-invisible-search-arxiv-2017"
+          ],
+          "unit": "cm",
+          "value": 60,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "calorimeters",
+      "name": "Calorimeters, front to back",
+      "role": "hadron_calorimeter",
+      "shape": "box",
+      "what": "The electromagnetic calorimeter is the target and absorbs the beam electron; the hadron calorimeter behind it catches anything that leaks out, so that missing energy shows."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Beam trackers, magnets and vacuum vessel",
+      "reason": "They stand upstream; only the calorimeters are drawn."
+    },
+    {
+      "name": "Veto counters",
+      "reason": "Too small for this outline."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "na64",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}
