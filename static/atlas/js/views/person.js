@@ -371,9 +371,8 @@ export async function mount(ctx) {
       : `The Atlas has no membership recorded for INSPIRE author ${authorId}. That is unknown, not none.`));
     page.appendChild(h('p', { class: 'pv-partial', role: 'note' }, [
       h('strong', {}, 'The Atlas’s institution rosters are only partial. '),
-      `It names ${plural(knownPeople.size, 'researcher')} with an INSPIRE author id, in ${plural(knownCollaborations.size, 'collaboration')} `
-      + `(${plural(scan.bundleCount, 'people file')}); every other researcher is simply not in its rosters. A person or a membership `
-      + 'missing here is unknown to the Atlas, not evidence that it does not exist.',
+      `It names only ${plural(knownPeople.size, 'researcher')} so far, in ${plural(knownCollaborations.size, 'collaboration')}. `
+      + 'A person or a membership missing here is unknown to the Atlas, not evidence that it does not exist.',
     ]));
 
     if (rows.length) {
