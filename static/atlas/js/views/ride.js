@@ -276,7 +276,7 @@ export async function mount(ctx) {
   reduced.addEventListener('change', onMotion);
 
   // ---------------------------------------------------------------- the picture
-  picture = isProton ? await tunnelPicture(ride, stage, strip, () => destroyed) : earthPicture(ride, resolved.row, view, stage);
+  picture = isProton ? await tunnelPicture(ride, stage, strip, () => destroyed) : earthPicture(ride, resolved.row, view, stage, controls);
   if (destroyed) { picture?.destroy(); return {}; }
   const fromAddress = Number(ctx.rideStop) - 1;
   if (fromAddress > 0) u = startOf(Math.min(fromAddress, top));
@@ -322,7 +322,7 @@ function protonStops(ride, fromRecord, fromFact, computed, words) {
   const told = {
     linac4: 'A straight machine gives the particle its first push. It starts as a hydrogen ion: a proton with two electrons.',
     psb: 'The two electrons are stripped off on the way in, leaving a proton. The Booster is four rings stacked on one another; this ride goes once round one.',
-    ps: 'The Proton Synchrotron, CERN’s oldest working ring.',
+    ps: 'The Proton Synchrotron takes the protons from the Booster and hands them on to the next, much larger ring.',
     sps: 'The Super Proton Synchrotron, the last machine before the LHC.',
     lhc: 'The Large Hadron Collider. Two beams go round opposite ways; this ride goes once round with one of them, and ends at the ATLAS detector.',
   };
@@ -352,7 +352,7 @@ function protonStops(ride, fromRecord, fromFact, computed, words) {
     facts: [
       fromRecord(`Energy of the collision, ${ride.year}`, q(energy), 'accelerator:lhc', energy.pointer),
       words('Where', ride.collision.site.name),
-      computed('Distance ridden', lengthWords(ride.total), 'one pass through each machine, added up'),
+      computed('Distance ridden', `about ${lengthWords(ride.total)}`, 'one pass through each machine, added up'),
     ],
     links: [
       { href: viewHref('model/atlas'), words: 'Walk into the ATLAS detector' },
@@ -383,8 +383,11 @@ function protonStops(ride, fromRecord, fromFact, computed, words) {
     leaves: [
       `The tunnel is a drawing: a tube ${TUNNEL_RADIUS_M} m in radius. It is not the size or shape of any of these tunnels.`,
       `The hoops every ${FRAME_EVERY_M} m are there to show movement. They are not where the magnets or cavities are.`,
+      'The ride is slowed enormously: each stop says by how much. Every ring takes the same time on screen whatever its size, so how fast the tunnel goes by says nothing about how fast the proton is.',
       'The real ride is far longer: a proton goes round each ring very many times while it is pushed faster. This goes round once.',
-      'The pipes that carry the beam from one machine to the next are not drawn, so the ride jumps between machines.',
+      'The pipes that carry the beam from one machine to the next are not drawn, so the ride jumps between machines. Where each lap starts is chosen for the picture.',
+      'The real machines are underground. Their depths and any slope are not shown: the whole ride is at one level.',
+      'Where a published length is a round figure (the Booster’s, the SPS’s), the ride uses that figure.',
       'The energy is given only on the way in and on the way out. How it rises in between is not shown.',
       'The ring outlines are OpenStreetMap drawings, stretched or shrunk to the published length. Linac4’s line is drawn straight inside its building, which is all the map shows.',
       'A real beam is bunches of many protons, not one proton. The speeds take the published energies as energy of motion.',
@@ -529,10 +532,12 @@ function buildMaps(ride) {
 }
 
 // ==================================================================== the neutrino
-/** The detectors at the far end of a beam. */
+/** The detectors at the far end of a beam that belong to one of the beam's experiments: a
+ * laboratory also houses detectors that have nothing to do with the beam. */
 function farDetectors(atlas, row) {
-  return Object.values(atlas.detectors || {}).filter((d) => (d.placements || [])
-    .some((p) => p.site_id === row.to.id && (p.role === 'far' || p.role === 'main')));
+  const ofBeam = new Set(row.beamline.experiment_ids || []);
+  return Object.values(atlas.detectors || {}).filter((d) => (d.experiment_ids || []).some((id) => ofBeam.has(id))
+    && (d.placements || []).some((p) => p.site_id === row.to.id && (p.role === 'far' || p.role === 'main')));
 }
 
 function neutrinoStops(ride, row, atlas, modelled, prov, fromRecord, fromFact, computed, words) {
@@ -540,6 +545,20 @@ function neutrinoStops(ride, row, atlas, modelled, prov, fromRecord, fromFact, c
   const { geometry, chord, crust } = ride;
   const id = beamline.id;
   const status = beamStatusAt(row, null);
+  const ended = status.status === 'completed' || status.status === 'decommissioned';
+  const unbuilt = ['construction', 'approved', 'proposed', 'planned', 'absent'].includes(status.status);
+  // A row's own status is about its far end: the beam itself may be running (Hyper-K).
+  const farEndOnly = unbuilt && beamline.status === 'active';
+  // A beam can outlive its far detector (NuMI runs on after MINOS).
+  const detectors = farDetectors(atlas, row);
+  const retired = !ended && detectors.length > 0
+    && detectors.every((d) => d.status === 'completed' || d.status === 'decommissioned');
+  let standing = '';
+  if (retired) standing = ` ${row.to.short} has stopped taking data: the trip is one neutrinos made while it ran.`;
+  else if (ended) standing = ' This beam has stopped: the trip is one neutrinos made while it ran.';
+  else if (farEndOnly) standing = ` ${row.to.short} is ${status.phrase}: it has recorded none of these neutrinos yet.`;
+  else if (unbuilt) standing = ` This beam is ${status.phrase}: no neutrino has made this trip yet.`;
+  else if (!status.flowing) standing = ` This beam is ${status.phrase} at present.`;
   const km = (v) => `${v.toFixed(v < 10 ? 2 : 1)} km`;
   const distance = fromRecord('From the target to the detector', baseline.distance.display, id, `/baselines/${row.index}/distance`);
   const radius = fromFact('The Earth’s mean radius', ride.facts.earth_radius);
@@ -549,7 +568,6 @@ function neutrinoStops(ride, row, atlas, modelled, prov, fromRecord, fromFact, c
   const time = (s) => computed('Time since the start', s ? timeWords(s / 299792.458) : 'none', 'the distance covered at the speed of light');
   const spec = beamline.specs || {};
   const primary = beamline.primary_beam; // the bundle holds the values without their sources
-  const detectors = farDetectors(atlas, row);
   const offAxis = offAxisFor(atlas, row);
   const site = row.to.record;
   const depth = site.depth
@@ -596,7 +614,11 @@ function neutrinoStops(ride, row, atlas, modelled, prov, fromRecord, fromFact, c
     },
     {
       title: `Arrival at ${row.to.short}`,
-      text: `The path comes up again at ${site.name}. Only a very few of the neutrinos leave a mark in the detector; the rest carry on into space.`,
+      text: `The path comes up again at ${site.name}. ${ended || retired
+        ? 'Only a very few of the neutrinos left a mark in the detector; the rest carried on into space.'
+        : unbuilt
+          ? 'Once the detector runs, only a very few of the neutrinos will leave a mark in it; the rest will carry on into space.'
+          : 'Only a very few of the neutrinos leave a mark in the detector; the rest carry on into space.'}`,
       facts: [
         distance,
         computed('Time for the whole trip', timeWords(ride.realSeconds), 'distance ÷ the speed of light'),
@@ -620,10 +642,6 @@ function neutrinoStops(ride, row, atlas, modelled, prov, fromRecord, fromFact, c
     const k = Math.min(2, Math.floor(u + 1e-9));
     return positions[k] + (positions[k + 1] - positions[k]) * Math.min(1, Math.max(0, u - k));
   };
-  const standing = status.flowing ? ''
-    : status.status === 'completed' || status.status === 'decommissioned'
-      ? ' This beam has stopped: the trip is one neutrinos made while it ran.'
-      : ` This beam is ${status.phrase}: no neutrino has made this trip yet.`;
   return {
     count: 3,
     stops,
@@ -640,6 +658,7 @@ function neutrinoStops(ride, row, atlas, modelled, prov, fromRecord, fromFact, c
       'The Earth is drawn as a perfect ball of its mean radius.',
       'The sourced distance, from the target to the detector, is used as a straight line between two points on the surface. How deep the target and the detector sit is left out of the depth.',
       'Depth is stretched in the large picture, by the factor written on it. The small picture of the whole Earth is not stretched.',
+      'The ride is slowed enormously: the last stop says by how much.',
       'One dot stands for a whole beam of neutrinos, which spreads out as it goes and is far wider than a dot by the end.',
       'Mountains, rivers and the layers of rock under this route are not drawn. The crust line is a world average, not a measurement of this route.',
       'Neutrinos change from one kind to another on the way. The ride does not show it; the section view of this beam does.',
@@ -653,7 +672,7 @@ function neutrinoStops(ride, row, atlas, modelled, prov, fromRecord, fromFact, c
   };
 }
 
-function earthPicture(ride, row, view, box) {
+function earthPicture(ride, row, view, box, controls) {
   const { chord, radius, crust, geometry } = ride;
   const sagitta = geometry.sagittaKm;
   const showCrust = sagitta >= crust / 4;
@@ -663,7 +682,9 @@ function earthPicture(ride, row, view, box) {
   const section = s('svg', { class: 'ride-section', 'data-export-figure': true, role: 'img' });
   const globe = s('svg', { class: 'ride-globe', 'data-export-figure': true, viewBox: '0 0 220 220', role: 'img' });
   const sectionBox = h('div', { class: 'ride-section-box' }, section);
-  box.append(sectionBox, globe);
+  box.append(sectionBox);
+  // On a phone the whole Earth sits under the buttons, so that they stay on the first screen.
+  const narrow = window.matchMedia('(max-width: 600px)');
 
   const R = 90;
   const end = (sign) => [110 + sign * R * Math.sin(half), 110 - R * Math.cos(half)];
@@ -683,6 +704,8 @@ function earthPicture(ride, row, view, box) {
   let width = 0;
   let last = 0;
   function build() {
+    if (narrow.matches) controls.after(globe);
+    else box.append(globe);
     width = Math.max(280, Math.round(sectionBox.clientWidth));
     const pad = 24;
     const scale = (width - pad * 2) / chord;
@@ -724,8 +747,9 @@ function earthPicture(ride, row, view, box) {
         : (width < 520 ? `Crust: about ${crust} km, far below` : `The crust goes on to about ${crust} km, far below this picture`)),
       s('path', { d: `M${pad} ${height - 26}v8h${bar * scale}v-8`, class: 'ride-scale' }),
       label(pad + bar * scale + 8, height - 18, `${bar} km along`),
-      s('path', { d: `M${width - pad - 4} ${height - 18 - deep * k * scale}h8M${width - pad} ${height - 18 - deep * k * scale}V${height - 18}m-4 0h8`, class: 'ride-scale' }),
-      label(width - pad - 10, height - 18, `${deep} km down`, 'end'),
+      // The depth bar stands in the sky above the start, where no line or name can cross it.
+      s('path', { d: `M${pad - 4} 12h8M${pad} 12v${deep * k * scale}m-4 0h8`, class: 'ride-scale' }),
+      label(pad + 9, 22, `${deep} km down`),
       label(width / 2, height - 3, `Depth stretched ×${k}`, 'middle'),
       dot,
     ].filter(Boolean));

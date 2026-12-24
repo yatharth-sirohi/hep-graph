@@ -131,6 +131,7 @@ const noWebGL = () => {
       await page.keyboard.press('Enter');
       assert.equal(await attr(page, 'data-stop'), '2', route);
       assert.equal(await page.locator('.ride-all [aria-current="step"]').getAttribute('data-stop'), '2');
+      await page.context().close();
     }
   });
 
@@ -144,6 +145,7 @@ const noWebGL = () => {
         requestAnimationFrame(() => requestAnimationFrame(() => done(document.querySelector('.ride').dataset.u)));
       }));
       assert.equal(later, '1.000', route);
+      await page.context().close();
     }
   });
 
@@ -168,11 +170,45 @@ const noWebGL = () => {
       });
       assert.ok(Math.abs(share - 0.5) < 0.001, `${route}: ${share}`);
       assert.match(await page.locator('.ride-leaves').innerText(), /What this leaves out/);
+      assert.match(await page.locator('.ride-leaves').innerText(), /slowed enormously/);
       assert.ok(await page.locator('.ride-leaves li').first().isVisible(), 'the list is open');
       assert.ok(!page.requested.some((p) => p.includes('ride-3d')), 'no tunnel code for a neutrino');
+      await page.context().close();
     }
+    // NuMI still runs, but MINOS, the far detector of its first row, has finished.
+    const minos = await open('/atlas/view/ride/numi?rs=4');
+    assert.match(await minos.locator('.ride-lead').innerText(), /MINOS has stopped taking data/);
+    assert.match(await card(minos), /left a mark in the detector/);
+    await minos.context().close();
     const dune = await open('/atlas/view/ride/lbnf');
     assert.match(await dune.locator('.ride-lead').innerText(), /under construction: no neutrino has made this trip yet/);
+    // J-PARC's beam runs: only Hyper-K, at the far end of the second row, is being built.
+    const hk = await open('/atlas/view/ride/j-parc-neutrino~1?rs=4');
+    const lead = await hk.locator('.ride-lead').innerText();
+    assert.match(lead, /Hyper-K is under construction: it has recorded none of these neutrinos yet/);
+    assert.ok(!lead.includes('This beam is'), lead);
+    assert.match(await card(hk), /will leave a mark in it/);
+    // The depth bar crosses neither a site's dot nor its name.
+    const crossed = await hk.evaluate(() => {
+      const box = (el) => el.getBoundingClientRect();
+      const bar = box(document.querySelectorAll('.ride-section .ride-scale')[1]);
+      return [...document.querySelectorAll('.ride-section .ride-end, .ride-section text')].filter((el) => {
+        const b = box(el);
+        return b.left < bar.right && b.right > bar.left && b.top < bar.bottom && b.bottom > bar.top;
+      }).map((el) => el.textContent);
+    });
+    assert.deepEqual(crossed, []);
+  });
+
+  await record('arrival: only the detectors of the beam’s own experiments are linked', async (open) => {
+    for (const [route, wanted] of [['kek-neutrino', ['super-kamiokande']], ['cngs', ['opera']],
+      ['j-parc-neutrino', ['super-kamiokande']], ['numi', ['minos-far-detector']], ['numi~1', ['nova-far-detector']]]) {
+      const page = await open(`/atlas/view/ride/${route}?rs=4`);
+      const linked = await page.locator('.ride-stop .ride-links a').evaluateAll((links) => links
+        .map((a) => new URL(a.href).pathname).filter((p) => /\/(model|detector)\//.test(p)).map((p) => p.split('/').at(-1)));
+      assert.deepEqual(linked.sort(), wanted, route);
+      await page.context().close();
+    }
   });
 
   await record('every number can be traced: the sources of a stop, and a failure to load them', async (open) => {
@@ -183,6 +219,8 @@ const noWebGL = () => {
     assert.match(words, /30 km/);
     assert.match(words, /averages about 30 km/);
     assert.match(words, /Volumetric mean radius \(km\) 6371\.000/);
+    // An open page goes on drawing the globe behind it: close each before the next.
+    await page.context().close();
     const proton = await open('/atlas/view/ride/lhc?rs=5');
     await proton.locator('.ride-evidence summary').click();
     await proton.locator('.ride-evidence .claim-group').first().waitFor();
@@ -239,13 +277,27 @@ const noWebGL = () => {
     for (const route of ['/atlas/view/ride/lhc', '/atlas/view/ride/lbnf']) {
       const page = await open(route, PHONE);
       await noSideways(page, route);
+      // The picture begins near the top, not below the first screenful of words.
+      assert.ok((await page.locator('.ride-stage').boundingBox()).y < 360, `${route}: the picture starts too low`);
       for (const selector of ['#ride-prev', '#ride-play', '#ride-next', '#ride-slider', '.ride-pick summary',
         '.ride-evidence summary']) {
         const box = await page.locator(selector).boundingBox();
         assert.ok(box.height >= 44 && box.width >= 44, `${route} ${selector} is ${box.width} x ${box.height}`);
       }
+      // The play button can be pressed as the page opens: the bars at the foot do not cover it.
+      assert.ok(await page.locator('#ride-play').evaluate((button) => {
+        const b = button.getBoundingClientRect();
+        return [b.top + 2, b.bottom - 2].every((y) => document.elementFromPoint(b.left + b.width / 2, y) === button);
+      }), `${route}: the play button is below the first screen`);
       await page.locator('#ride-next').tap();
       assert.equal(await attr(page, 'data-stop'), '1');
+      // Turned on its side the page is wide again, and the whole Earth goes back beside the section.
+      if (route.endsWith('lbnf')) {
+        assert.equal(await page.locator('.ride-stage .ride-globe').count(), 0);
+        await page.setViewportSize({ width: 780, height: 360 });
+        await page.locator('.ride-stage .ride-globe').waitFor();
+      }
+      await page.context().close();
     }
   });
 
