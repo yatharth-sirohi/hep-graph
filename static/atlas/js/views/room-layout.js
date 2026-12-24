@@ -51,18 +51,21 @@ export function roomLayout(a, b) {
   ]);
   const boxes = pair.map((bundle, i) => moved(bundle.bounds, offsets[i]));
   // A low one does not stand back beside a deeper one, which (seen from the front right) would
-  // be in front of it: their fronts are then in one line.
+  // be in front of it: their fronts are then in one line. A spread array hides only what hangs
+  // below the floor, as it does itself (a few short strings on the sea bed beside IceCube).
+  const sunk = (box) => box.max[1] < 0;
   boxes.forEach((box, i) => {
     const other = boxes[1 - i];
-    if (spread(pair[i]) || spread(pair[1 - i]) || box.max[1] >= LOW_M || other.max[2] <= box.max[2]) return;
+    if (spread(pair[i]) || (spread(pair[1 - i]) && !sunk(box)) || box.max[1] >= LOW_M || other.max[2] <= box.max[2]) return;
     offsets[i][2] += other.max[2] - box.max[2];
     boxes[i] = moved(pair[i].bounds, offsets[i]);
   });
   const width = boxes[1].max[0] - boxes[0].min[0];
   const figuresDefault = pair.some((bundle) => Math.max(...[0, 1, 2].map((i) => extent(bundle.bounds, i))) >= FIGURES_FROM_M);
 
-  // The figures stand by what stands on the floor: an array is far wider than they are.
-  const standing = boxes.filter((_, i) => !spread(pair[i]));
+  // The figures stand by what stands on the floor: an array is far wider than they are, and
+  // what hangs wholly below the floor is not by them.
+  const standing = boxes.filter((box, i) => !spread(pair[i]) && !sunk(box));
   const front = standing.length ? Math.max(...standing.map((box) => box.max[2])) : 0;
   // A low one just behind the bus would be out of sight (seen from above, the bus hides the
   // floor for twice its height): the bus then stands farther forward.
@@ -116,7 +119,8 @@ function inSentence(name) {
 export function drawnPart(bundle) {
   if (bundle.level !== 'shell' || bundle.layers.length !== 1) return null;
   const { id, name } = bundle.layers[0];
-  if (id === 'planes' || id === 'strings' || /whole|outline/i.test(name)) return null;
+  // A stack of planes is the whole only when its name says planes: NuTeV's calorimeter is a part.
+  if ((id === 'planes' && /planes/i.test(name)) || id === 'strings' || /whole|outline/i.test(name)) return null;
   const words = name.replace(/ \((of [\d,]+)\)/, ' $1').replace(/ \([^)]*\)/g, '');
   return inSentence(words);
 }

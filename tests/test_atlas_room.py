@@ -38,6 +38,10 @@ def _out(expression: str, *slugs: str, data=None):
     return _node(f"console.log(JSON.stringify({expression}));", *slugs, data=data)
 
 
+def _detector_models() -> list[str]:
+    """The built detector models: the index's, not the shaft ride's waypoint file beside them."""
+    return sorted(json.loads((BUILT / "index.json").read_text(encoding="utf-8"))["models"])
+
 @needs_node
 def test_an_address_names_two_different_known_detectors_or_opens_the_picker():
     known = ["cms", "super-kamiokande", "lz"]
@@ -98,12 +102,12 @@ def test_an_outline_of_one_part_names_the_part_and_a_whole_one_does_not():
     assert got == ["XENONnT (its water tank)", "BaBar (its drift chamber)",
                    "the HAWC water-Cherenkov array (one water tank of 300)", "ALEPH", "MINOS far detector", "CMS"]
     # every single-part outline says what it draws, unless it draws the whole
-    every = [p.stem for p in BUILT.glob("*.json") if p.stem != "index"]
-    for slug, (part, name, level) in zip(every, _out(
-            "models.map((m) => [L.drawnPart(m), m.layers[0].name, m.level])", *every)):
+    every = _detector_models()
+    for slug, (part, name, level, parts) in zip(every, _out(
+            "models.map((m) => [L.drawnPart(m), m.layers[0].name, m.level, m.layers.length])", *every)):
         if part is not None:
             assert level == "shell", slug
-        elif level == "shell":
+        elif level == "shell" and parts == 1:  # a shell of two parts is no single-part outline
             assert re.search(r"whole|outline|planes|strings", name, re.I), (slug, name)
 
 
@@ -136,7 +140,7 @@ def test_no_model_is_hidden_behind_a_figure_or_behind_the_other_one():
     of the home view (views/room.js VIEW_FROM), no model's front is mostly behind a figure or
     behind the other model. (Spread arrays are far larger than anything that could hide them.)"""
     view = re.search(r"VIEW_FROM = \[([^\]]+)\]", (JS / "views" / "room.js").read_text(encoding="utf-8"))[1]
-    every = sorted(p.stem for p in BUILT.glob("*.json") if p.stem != "index")
+    every = _detector_models()
     hidden = _node("""
 const D = input.data.view, sizes = {person: [0.5, 1.8, 0.3], bus: [12, 3, 2.5], building: [15, 30, 15]};
 const behind = (p, box) => { let lo = 0, hi = Infinity; for (let i = 0; i < 3; i++) {
