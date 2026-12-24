@@ -166,14 +166,20 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
     }
     dom.title.textContent = view.title;
     const parent = view.parent ? view.parent(arg, atlas) : null;
+    // A view left while it was still loading goes on to the end of its mount before it can be
+    // destroyed. Until then it writes on a spare page: the real one is another view's now.
+    let mounted = false;
+    const left = () => ticket !== serial && !mounted;
+    const spare = h('div', {}, [h('div', {}), h('details', {}, h('div', {}))]);
     const host = {
-      body: dom.body,
-      method: dom.methodBody,
-      setTitle: (text) => { dom.title.textContent = text; },
-      setSubtitle: (value) => { dom.subtitle.replaceChildren(value == null ? '' : value); },
-      setBack,
-      announce: (text) => { dom.status.textContent = ''; window.setTimeout(() => { dom.status.textContent = text; }, 30); },
+      get body() { return left() ? spare.firstChild : dom.body; },
+      get method() { return left() ? spare.lastChild.firstChild : dom.methodBody; },
+      setTitle: (text) => { if (!left()) dom.title.textContent = text; },
+      setSubtitle: (value) => { if (!left()) dom.subtitle.replaceChildren(value == null ? '' : value); },
+      setBack: (spec) => { if (!left()) setBack(spec); },
+      announce: (text) => { if (left()) return; dom.status.textContent = ''; window.setTimeout(() => { dom.status.textContent = text; }, 30); },
       fail: (message, options = {}) => {
+        if (left()) return;
         if (current && current.host === host) current.failed = true;
         showError(message, options.retry);
         changed();
@@ -220,6 +226,7 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
         if (controller && typeof controller.destroy === 'function') controller.destroy();
         return;
       }
+      mounted = true;
       current.controller = controller || null;
       current.settled = true;
       if (controller && typeof controller.update === 'function' && current.latest) controller.update(current.latest);

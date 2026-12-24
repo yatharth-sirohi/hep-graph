@@ -680,3 +680,13 @@ console.log(JSON.stringify([draw('bus'), draw(true)].map(({ svg, pxPerM }) => ({
     assert 'data-figure="bus"' in bus["svg"] and "Bus, 12 m long" in bus["svg"]
     assert 'data-figure="building"' not in bus["svg"] and "Building" not in bus["svg"]
     assert bus["pxPerM"] >= both["pxPerM"]
+
+
+def test_a_note_beside_a_size_is_in_a_readers_words():
+    """The sources of a part show the note of its size without the names of data fields."""
+    got = _node("""
+const { layerClaims } = await import(%s);
+const quantity = { value: 8, display: '8 m', note: 'Context only: no atlas entity depicts it.', sources: [] };
+console.log(JSON.stringify(layerClaims({}, { id: 'a', facts: [{ label: 'Length', quantity }] })));
+""" % json.dumps((MODEL3D / "layer-list.js").as_uri()), {})
+    assert got[0]["note"] == "Context only: no Atlas record depicts it."

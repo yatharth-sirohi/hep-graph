@@ -152,7 +152,10 @@ function picture(design, kinds, verdicts, theme) {
 
 export async function mount(ctx) {
   const { host, loader } = ctx;
+  const loading = h('p', { class: 'loading-note', role: 'status' }, 'Loading…');
+  host.body.replaceChildren(loading);
   await Promise.all([ensureStyles(), ownStyles()]);
+  loading.remove();
 
   let now = read(ctx.designView);
   let written = JSON.stringify(write(now));

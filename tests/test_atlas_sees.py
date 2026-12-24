@@ -293,3 +293,30 @@ def test_nothing_of_it_is_fetched_before_it_is_opened():
     assert "load: () => import('./sees.js')" in (JS / "views" / "registry.js").read_text(encoding="utf-8")
     view = (JS / "views" / "sees.js").read_text(encoding="utf-8")
     assert "from '../model3d/scene.js'" not in view and "import('../model3d/scene.js')" in view
+
+
+@needs_node
+def test_every_activity_keeps_its_own_address_and_drops_it_elsewhere():
+    """Four branches each added a key to state.js on the same lines: all four are read, written
+    and forgotten on another page."""
+    script = """
+const at = (path) => { window.location = new URL('http://atlas.test' + path); };
+globalThis.window = { location: null, addEventListener() {},
+  history: { pushState: (s, t, url) => at(url), replaceState: (s, t, url) => at(url) } };
+const out = [];
+at('/atlas');
+const state = await import(%s);
+state.init();
+for (const [slug, key, value] of [['sees/icecube', 'cs', 'nu.mu.12'], ['powers', 'pt', '3'], ['ride/lhc', 'rs', '2'], ['design', 'dl', 'ecal']]) {
+  state.navigate({ entity: { type: 'view', slug: 'activities' } });
+  const patch = state.patchFromLink(`/atlas/view/${slug}?${key}=${value}`);
+  state.navigate(patch);
+  const kept = window.location.search;
+  state.navigate({ entity: { type: 'view', slug: 'fire' } });
+  out.push([kept, window.location.search]);
+}
+console.log(JSON.stringify(out));
+""" % json.dumps((JS / "state.js").as_uri())
+    done = subprocess.run([NODE, "--input-type=module", "-e", script], capture_output=True, text=True, timeout=60)
+    assert done.returncode == 0, done.stderr
+    assert json.loads(done.stdout) == [["?cs=nu.mu.12", ""], ["?pt=3", ""], ["?rs=2", ""], ["?dl=ecal", ""]]

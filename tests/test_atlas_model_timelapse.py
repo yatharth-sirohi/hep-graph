@@ -176,3 +176,9 @@ def test_the_steps_are_in_order_and_each_is_sourced(bundles):
         assert months == sorted(months)
         assert all(s["quote"] and s["sources"] and s["locator"] and s["what"] for s in out["steps"])
         assert out["held"][1] == months[-1] and out["held"][0] < months[0]
+
+
+def test_the_view_leaves_out_the_parts_not_yet_built_as_it_does_the_hidden_ones():
+    view = (Path(__file__).resolve().parents[1] / "static/atlas/js/views/model.js").read_text(encoding="utf-8")
+    assert "const away = () => new Set([...hidden, ...unbuilt]);" in view
+    assert "hidden: [...away()], selected," in view, "the drawing without WebGL follows the month too"
