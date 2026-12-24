@@ -512,6 +512,26 @@ console.log(JSON.stringify({ side, end, svg, fixed, path, all: all.map((a) => ({
         assert drawing["width"] <= 336 and not re.search(r"NaN|Infinity|undefined", drawing["svg"])
 
 
+def test_walk_words_say_in_only_for_a_part_that_holds_the_walker() -> None:
+    got = _node(r"""
+const lhcb = { template: 'forward-spectrometer', frame: { origin: 'The collision point. z points along the beam.' } };
+const tank = { name: 'Tank of one station' };
+console.log(JSON.stringify([
+  D.walkText(4.7, tank, { where: 'facing' }), D.walkText(4.7, tank, { where: 'inside' }),
+  D.walkText(14, { name: 'Muon station M1' }, { where: 'facing', zero: D.beamZero(lhcb) }),
+  D.walkNote(14, D.beamZero(lhcb)), D.walkLabel(lhcb), D.beamZero({ template: 'collider-barrel' }),
+]));
+""", _bundles())
+    assert got == [
+        "4.7 m, facing the tank of one station",
+        "4.7 m, in the tank of one station",
+        "Looking at a point 14 m from the collision point, facing the muon station M1",
+        "Seen while walking, looking at a point 14 m from the collision point.",
+        "Place along the beam",
+        None,
+    ]
+
+
 def test_shared_words() -> None:
     got = _node(r"""
 const b = input.collider;

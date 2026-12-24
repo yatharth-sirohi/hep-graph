@@ -176,13 +176,30 @@ const ORDINARY = new Set(('Active Argon Barrel Beam Brass Buffer Calorimeter Cen
   + 'Sensor Stainless Straw Tile Trigger Tritium').split(' '));
 const lowerFirst = (name) => (ORDINARY.has(name.split(/[ ,]/)[0]) ? name[0].toLowerCase() + name.slice(1) : name);
 
-/** The slider's value in words while walking. */
-export function walkText(distance, layer) {
-  return `${formatMetres(distance)}, ${layer ? `in the ${lowerFirst(layer.name)}` : 'between parts'}`;
+/** Down a spectrometer's beam, what the walk's distances are measured from, in the words of the
+ * model's frame ("the collision point"); null for every other template. */
+export function beamZero(bundle) {
+  if (!SPECTROMETERS.has(bundle.template)) return null;
+  const words = bundle.frame?.origin?.split(/[.;](?:\s|$)/)[0];
+  return words ? words[0].toLowerCase() + words.slice(1) : 'the zero of the model';
 }
 
-/** The note added to a saved picture taken from inside. */
-export const walkNote = (distance) => `Seen from inside, ${formatMetres(distance)} from the centre.`;
+/** The label of the walk's slider. */
+export const walkLabel = (bundle) => (beamZero(bundle) ? 'Place along the beam' : WORDS.distanceLabel);
+
+/** The slider's value in words while walking. `where` is walkState's: only a part that holds
+ * the walker is one they are "in". Down a beam (`zero`: beamZero) the distance is that of
+ * the point looked at. */
+export function walkText(distance, layer, { where = 'inside', zero = null } = {}) {
+  const place = layer ? `${where === 'facing' ? 'facing' : 'in'} the ${lowerFirst(layer.name)}` : 'between parts';
+  const metres = formatMetres(distance);
+  return `${zero ? `Looking at a point ${metres} from ${zero}` : metres}, ${place}`;
+}
+
+/** The note added to a saved picture taken while walking. */
+export const walkNote = (distance, zero = null) => (zero
+  ? `Seen while walking, looking at a point ${formatMetres(distance)} from ${zero}.`
+  : `Seen from inside, ${formatMetres(distance)} from the centre.`);
 
 /** The roles present in a set of layers, in legend order: [{role, label}]. */
 export function legendRoles(layers) {

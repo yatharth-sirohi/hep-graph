@@ -7,7 +7,7 @@
 import * as state from '../state.js';
 import { renderEvidenceItem } from '../provenance.js';
 import {
-  WORDS, announceLayer, formatMetres, legendRoles, modelSubtitle, modelTitle, stageLabel, walkNote, walkText,
+  WORDS, announceLayer, formatMetres, legendRoles, modelSubtitle, modelTitle, stageLabel, walkNote, walkText, beamZero, walkLabel,
 } from '../model3d/describe.js';
 import { defaultFigures, figureWords, nextFigures } from '../model3d/figure-sizes.js';
 import { createLayerList, createLayerPanel, evidenceDetails, h, layerClaims } from '../model3d/layer-list.js';
@@ -127,7 +127,7 @@ export async function mount(ctx) {
   });
   const distanceText = h('span', { class: 'm3-distance-text', 'aria-hidden': 'true' });
   const slider = h('div', { class: 'm3-slider', hidden: true }, [
-    h('label', { for: 'm3-distance' }, WORDS.distanceLabel), distance, distanceText,
+    h('label', { for: 'm3-distance' }, walkLabel(bundle)), distance, distanceText,
   ]);
   distance.addEventListener('input', () => stage?.walkTo(Number(distance.value) / 100));
 
@@ -333,7 +333,7 @@ export async function mount(ctx) {
       const entering = walk === null;
       const { fraction, distance: metres, layer, where } = event.walk;
       walk = Math.round(fraction * 100);
-      const words = where === 'outside' ? `${formatMetres(metres)}, outside the detector` : walkText(metres, layer);
+      const words = where === 'outside' ? `${formatMetres(metres)}, outside the detector` : walkText(metres, layer, { where, zero: beamZero(bundle) });
       const said = whereWords(where, layer);
       distance.value = String(walk);
       distance.setAttribute('aria-valuetext', words);
@@ -458,7 +458,7 @@ export async function mount(ctx) {
     if (version?.text) notes.push(version.text);
     if (shown.some((l) => l.ghost)) notes.push(WORDS.faintNote);
     if (bundle.size_note) notes.push(bundle.size_note);
-    if (walk !== null && stage) notes.push(walkNote(stage.walkState().distance));
+    if (walk !== null && stage) notes.push(walkNote(stage.walkState().distance, beamZero(bundle)));
     const used = new Set(shown.flatMap((l) => layerClaims(bundle, l).flatMap((c) => c.sourceIds ?? [])));
     try {
       const sources = await loader.getSources();

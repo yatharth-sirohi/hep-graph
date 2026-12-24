@@ -226,10 +226,11 @@ def test_the_walk_backs_out_of_the_cut_quarter_looking_at_the_centre():
 
 def test_a_spectrometer_is_walked_down_its_beam_from_the_cut_side():
     poses = _poses("forward-spectrometer", [-6, -5, -1], [6, 5, 20], [])
-    assert [p["distance"] for p in poses] == [0, 5, 10, 15, 20]
+    assert [p["at"][2] for p in poses] == pytest.approx([7.2, 12.2, 17.2, 22.2, 27.2])
     for pose in poses:
+        assert pose["distance"] == pose["at"][2], "the distance told is that of the point looked at"
         assert pose["eye"][0] > 0 and pose["eye"][1] > 0
-        assert pose["eye"][2] < pose["distance"] < pose["at"][2] and pose["at"][:2] == [0, 0], "looking on"
+        assert pose["eye"][2] < pose["at"][2] and pose["at"][:2] == [0, 0], "looking on"
 
 
 def test_a_string_array_is_left_upwards_and_a_ground_array_starts_by_its_station():
