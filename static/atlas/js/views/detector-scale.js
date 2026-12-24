@@ -20,7 +20,7 @@ import {
   ICECUBE, LEFT_OUT, PERSON_HEIGHT_M, WORKING_TITLE, buildLineup, lengthSpec, packRows,
 } from './scale-detectors.js';
 import { EARTH_RADIUS_M, boundsCentre, vertices } from './scale-geometry.js';
-import { statusForTimeline, timelineAbsenceReason } from '../model.js';
+import { readerNote, statusForTimeline, timelineAbsenceReason } from '../model.js';
 import { routeHref } from '../address.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -721,12 +721,13 @@ async function loadCitations(el, table, rows, loader, token, getDestroyed) {
         claim.locator ? h('div', { class: 'ds-locator' }, claim.locator) : null,
         h('div', { class: 'ds-locator' }, `${claim.confidence || 'confidence not recorded'}${claim.verified_at ? `, checked ${claim.verified_at}` : ''}`),
       );
+      const note = readerNote(claim.note);
       put(quote,
         claim.quote ? h('q', {}, claim.quote) : h('span', {}, '—'),
-        claim.note ? h('div', { class: 'ds-spec-note' }, claim.note) : null);
+        note ? h('div', { class: 'ds-spec-note' }, note) : null);
       const measured = table.querySelector(`[data-measured="${row.detectorId}"]`);
-      if (claim.note && measured && ![...measured.children].some((el2) => el2.textContent === claim.note)) {
-        measured.append(h('div', { class: 'ds-spec-note' }, claim.note));
+      if (note && measured && ![...measured.children].some((el2) => el2.textContent === note)) {
+        measured.append(h('div', { class: 'ds-spec-note' }, note));
       }
     }
   } catch (error) {

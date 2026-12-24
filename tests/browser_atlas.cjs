@@ -489,7 +489,7 @@ async function openResultsControls(page) {
       "/atlas/view/energy-frontier/collision?ce=450",
     ]);
     assert.deepEqual(help.links.map((l) => l.text), [
-      "try one of the things to do", "Follow a guided tour", "Why do neutrino beams go through the Earth?", "How did ATLAS and CMS establish the Higgs discovery?",
+      "Try one of the things to do", "Follow a guided tour", "Why do neutrino beams go through the Earth?", "How did ATLAS and CMS establish the Higgs discovery?",
       "Why are some detectors underground?", "Why do colliders reach higher collision energies?",
     ]);
     assert.deepEqual(help.headings, ["How to use the Atlas", "Take a tour", "Or start from a question"]);

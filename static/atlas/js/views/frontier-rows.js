@@ -255,6 +255,8 @@ export function frontierSearchEntries(atlas) {
       // The title without its article, so "energy frontier" matches exactly (and, with `view` first in the
       // search's type order, leads here and not to the topic of the same name).
       'energy frontier',
+      'highest collision energy',
+      'highest energy',
       'Livingston chart',
       'Livingston plot',
       'accelerator energy against year',

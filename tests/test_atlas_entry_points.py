@@ -36,7 +36,7 @@ const queries = {};
 for (const activity of rows.ACTIVITY_ROWS) {
   for (const words of [activity.title, ...(rows.ACTIVITY_WORDS[activity.slug] || [])]) queries[words.toLowerCase()] = first(words);
 }
-for (const words of ['walk-in detectors', 'things to do', 'physics plots',
+for (const words of ['biggest detector', 'biggest water tank', 'highest collision energy', 'walk-in detectors', 'things to do', 'physics plots',
   ...Object.values(plots.PLOTS).map((plot) => plot.title)]) queries[words.toLowerCase()] = first(words);
 
 // A row nobody has written a search entry for: the next activity somebody adds.
@@ -95,6 +95,9 @@ def test_the_lists_and_every_plot_are_found_by_name(out):
     assert q["walk-in detectors"][0] == "view:models"
     assert q["things to do"][0] == "view:activities"
     assert q["physics plots"][0] == "view:plot"
+    # What a newcomer types before knowing either page's name.
+    assert q["biggest detector"][0] == q["biggest water tank"][0] == "view:detector-scale"
+    assert q["highest collision energy"][0] == "view:energy-frontier"
     for plot in out["plots"].values():
         address = plot.get("page") or f"plot/{plot['slug']}"
         assert q[plot["title"].lower()][0] == f"view:{address}", plot["title"]
