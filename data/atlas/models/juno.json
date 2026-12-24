@@ -307,7 +307,7 @@
           "dimension": "length",
           "display": "1.5 m",
           "locator": "arXiv:2104.02565, section on the Top Tracker",
-          "note": "The same report's figure 13 labels the whole stack 3 m high; each layer is drawn with a thickness of its own.",
+          "note": "The same report's figure 13 labels the whole stack 3 m high; each layer is drawn with a thickness of its own. The same section moves the three middle walls up, closer together: \"with a separation of only 23 cm\".",
           "quote": "The TT walls will be distributed on 3 horizontal layers, separated by 1.5 m, on a 3 × 7 horizontal grid",
           "sources": [
             "src:juno-physics-detector-arxiv-2021"
@@ -335,7 +335,7 @@
       "name": "Top Tracker",
       "role": "veto",
       "shape": "plane_stack",
-      "what": "Walls of plastic scintillator above the pool record where cosmic muons come in. Each layer is drawn as one sheet; which way it is turned is a drawing."
+      "what": "Plastic scintillator walls above the pool record cosmic muons. Each layer is drawn as one full sheet; its direction is a drawing. Its real middle wall sits higher, leaving room for the chimney."
     }
   ],
   "level": "layered",
