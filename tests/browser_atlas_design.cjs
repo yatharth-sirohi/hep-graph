@@ -134,7 +134,7 @@ const ALL_NAMED = { electron: 'named', photon: 'named', muon: 'named', pion: 'na
 
   await record('the two real designs: their orders, their words, their links, all six', async (open) => {
     const page = await open();
-    const text = await page.locator('.dd-real').innerText();
+    const text = await page.locator('.dd-start').innerText();
     assert.ok(text.includes('Both put the tracker inside and the muon chambers outside. CMS’s coil sits outside its calorimeters; ATLAS’s central solenoid sits inside its calorimeters.'), text);
     for (const [slug, order] of [['cms', ['tracker', 'ecal', 'hcal', 'coil', 'muon']], ['atlas', ['tracker', 'coil', 'ecal', 'hcal', 'muon']]]) {
       assert.equal(await page.locator(`[data-real="${slug}"] a`).getAttribute('href'), `/atlas/view/model/${slug}`);

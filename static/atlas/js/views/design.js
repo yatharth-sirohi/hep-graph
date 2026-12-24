@@ -165,6 +165,7 @@ export async function mount(ctx) {
   const layersList = h('ol', { class: 'dd-layers', id: 'dd-layers' });
   const addRow = h('div', { class: 'dd-add', id: 'dd-add' });
   const presetRow = h('div', { class: 'dd-presets' });
+  const compareWords = h('p', { class: 'dd-compare' });
   const presetWords = h('div', { class: 'dd-preset-words' });
   const figure = h('div', { class: 'dd-picture', id: 'dd-picture' });
   const legend = h('p', { class: 'm3-note dd-legend' }, 'Solid line: a charged particle. Dashed line: no electric charge. Dots, squares and short lines: what a layer records. A faint path was not recorded at all. The numbers are your layers.');
@@ -228,8 +229,8 @@ export async function mount(ctx) {
       'data-preset': slug, disabled: !real?.[slug], 'aria-pressed': String(Boolean(real?.[slug]) && sameDesign(now.layers, real[slug].order)),
     }, () => change({ layers: [...real[slug].order] }))));
     if (!real) return;
+    compareWords.textContent = compareReal(real.cms.order, real.atlas.order);
     presetWords.replaceChildren(...[
-      real.cms && real.atlas ? h('p', { class: 'dd-compare' }, compareReal(real.cms.order, real.atlas.order)) : null,
       ...REAL.filter(([slug]) => real[slug]).map(([slug, name]) => h('p', { class: 'm3-note', 'data-real': slug }, [
         `${name}, from the inside out: ${list(real[slug].order.map((id) => layer(id).name.toLowerCase()))}.`,
         real[slug].leftOut.length ? ` The real detector also has ${list(real[slug].leftOut)}, not drawn here.` : '',
@@ -301,7 +302,7 @@ export async function mount(ctx) {
     h('div', { class: 'dd-grid' }, [
       h('div', { class: 'dd-console' }, [
         section('build', 'Your detector, from the inside out', [layersList, addRow]),
-        section('real', 'Or start from a real one', [presetRow, presetWords]),
+        section('start', 'Or start from a real one', [presetRow, compareWords]),
       ]),
       h('div', { class: 'dd-view' }, [
         particleSet,
@@ -311,6 +312,7 @@ export async function mount(ctx) {
         section('tell', 'What your detector can tell', [results]),
       ]),
     ]),
+    section('real', 'CMS and ATLAS, as modelled in the Atlas', [presetWords]),
     section('leaves', 'What this leaves out', [h('ul', {}, LEAVES_OUT.map((words) => h('li', {}, words)))]),
   ]);
   host.body.append(root);
