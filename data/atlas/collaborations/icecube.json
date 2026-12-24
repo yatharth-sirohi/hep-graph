@@ -67,7 +67,7 @@
     "institution_count": {
       "confidence": "verified",
       "locator": "IceCube collaboration page, text under the map of participating institutions",
-      "note": "The IceCube pages gave 58 institutions when first read for this record (16 September 2026). The collaboration page (map \"as of November 2026\") and the Quick Facts page now both give 59.",
+      "note": "The IceCube pages gave 58 institutions when first read for this record (16 September 2026). The collaboration page (map \"as of November 2026\") and the Quick Facts page now both give 59. The Atlas roster lists the same 59: 58 from the author list of a November 2026 paper and the University of Mississippi from the collaboration's own institution list.",
       "quote": "Currently, the collaboration includes more than 450 people from 59 institutions in 14 countries.",
       "sources": [
         "src:icecube-official-collaboration-page"
@@ -108,6 +108,12 @@
       "sources": [
         "src:icecube-official-collaboration-page"
       ]
+    },
+    {
+      "as_of": "2026-11",
+      "sources": [
+        "src:icecube-official-collaboration-page"
+      ]
     }
   ],
   "schema": "hep-atlas/0.2",
@@ -120,7 +126,7 @@
   ],
   "status": "active",
   "summary": {
-    "plain": "The international team that runs the IceCube telescope at the South Pole: about 450 scientists at 58 universities and laboratories in 14 countries. It grew out of the earlier AMANDA team in 1999.",
+    "plain": "The international team that runs the IceCube telescope at the South Pole: more than 450 people from 59 universities and laboratories in 14 countries. It grew out of the earlier AMANDA team in 1999.",
     "technical": "International collaboration formed in 1999 with the first IceCube proposal (lead institution University of Wisconsin–Madison, which holds the NSF maintenance and operations grant); more than 450 people from 59 institutions in 14 countries as of November 2026. Absorbed the AMANDA Collaboration on 20 March 2005."
   },
   "type": "collaboration"

@@ -787,6 +787,22 @@
     {
       "confidence": "verified",
       "end": null,
+      "evidence_class": "official_institution_list",
+      "institution_id": "institution:university-of-mississippi",
+      "known_since": "2025-04",
+      "known_until": "2026-11",
+      "locator": "Institution List page, table row",
+      "note": "Join date not published; the list is headed \"As of April 2025\" and was read in December 2026. The November 2026 paper behind the other rows does not list this institution.",
+      "quote": "University of Mississippi",
+      "sources": [
+        "src:icecube-official-institution-list"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
       "evidence_class": "publication_affiliation_current",
       "evidence_date": "2026-11",
       "institution_id": "institution:university-of-munster",
@@ -992,6 +1008,12 @@
   "membership_history": "unknown",
   "roster_snapshots": [
     {
+      "as_of": "2025-04",
+      "sources": [
+        "src:icecube-official-institution-list"
+      ]
+    },
+    {
       "as_of": "2026-11",
       "sources": [
         "src:icecube-roster-2026-11"
@@ -999,7 +1021,8 @@
     }
   ],
   "roster_sources": [
-    "src:icecube-roster-2026-11"
+    "src:icecube-roster-2026-11",
+    "src:icecube-official-institution-list"
   ],
   "schema": "hep-atlas/0.2"
 }

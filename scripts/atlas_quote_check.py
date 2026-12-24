@@ -56,6 +56,7 @@ TIMEOUT, WORKERS, MAX_BYTES = 30, 4, 200 * 1024 * 1024
 HOST_GAP = {"arxiv.org": 1.5, "web.archive.org": 3.0}  # seconds between requests to one host (default 1)
 HOST_UA = {"web.archive.org": "HEP-Atlas-quote-check/1.0 (research script)"}  # archive.org rate-limits browser UAs
 NEAR_THRESHOLD, SEGMENT_MIN = 0.85, 12
+NOT_CACHED = "not cached (offline)"
 CLASS_ORDER = ["verbatim", "segments", "near", "missing", "unfetchable", "skipped"]
 
 
@@ -156,10 +157,12 @@ class Fetcher:
             retry = self.retry_failed or err.startswith("response too large") or (self.retry_429 and err == "HTTP 429")
             if meta.get("error") and retry and not self.offline:
                 meta_p.unlink()
+            elif txt_p.exists() and raw_p.exists() and "json" in str(meta.get("content_type")).lower():
+                return extract_text(raw_p.read_bytes(), meta["content_type"], raw_p), meta  # text stored before keys were kept
             else:
                 return (txt_p.read_text() if txt_p.exists() else None), meta
         if self.offline:
-            return None, {"url": url, "error": "not cached (offline)"}
+            return None, {"url": url, "error": NOT_CACHED}
         meta = self._download(url, raw_p)
         text = None
         if not meta.get("error"):
@@ -253,7 +256,7 @@ def extract_text(body: bytes, content_type: str, raw_path: Path) -> str:
         s = body.decode(enc, "replace")
     except LookupError:
         s = body.decode("utf-8", "replace")
-    if "json" in content_type.lower():  # an API record: its strings, one a line
+    if "json" in content_type.lower():  # an API record: its strings, one a line, then the record as sent (keys too)
         strings: list[str] = []
 
         def collect(node):
@@ -263,7 +266,7 @@ def extract_text(body: bytes, content_type: str, raw_path: Path) -> str:
                 collect(one)
         try:
             collect(json.loads(s))
-            return "\n".join(strings)
+            return "\n".join(strings) + "\n" + s
         except ValueError:
             pass
     parser = _TextExtractor()
@@ -462,6 +465,8 @@ def check_source(sid: str, src: dict, quotes: list[dict], fetcher: Fetcher) -> d
     attempt(primary)
     if fallback and len(errors) == len(primary):  # primary entirely unfetchable
         attempt(fallback)
+    if any(e.endswith(NOT_CACHED) for e in errors):  # a page nobody has read yet: no verdict on what the others lack
+        best.clear()
     for i in range(len(quotes)):
         if i not in results:
             results[i] = best.get(i) or {"class": "unfetchable", "note": "; ".join(errors)}
