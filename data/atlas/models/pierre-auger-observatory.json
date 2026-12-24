@@ -232,6 +232,16 @@
         }
       },
       "id": "infill-array",
+      "installed": {
+        "confidence": "verified",
+        "date": "2011-09",
+        "locator": "arXiv 1502.01323, section 9",
+        "quote": "The SD 750 m array was completed in September 2011",
+        "sources": [
+          "src:geo-arrays-auger-nim-2015"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Infill array, 750 m spacing",
       "positions_from": [
         "geometry:auger-sd750-infill-stations"
@@ -284,6 +294,16 @@
         }
       },
       "id": "main-array",
+      "installed": {
+        "confidence": "verified",
+        "date": "2008",
+        "locator": "arXiv 1502.01323, section 12.2, Surface detector performance",
+        "quote": "Since completion of the array in 2008",
+        "sources": [
+          "src:geo-arrays-auger-nim-2015"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Main surface array, 1500 m spacing",
       "positions_from": [
         "geometry:auger-sd1500-stations-band-01",

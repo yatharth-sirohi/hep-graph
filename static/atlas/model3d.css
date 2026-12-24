@@ -198,3 +198,27 @@
 @media (max-width: 900px) {
   .rm-flats { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---- build time-lapse (views/model-timelapse.js) ---- */
+.m3-timelapse[hidden], .m3-transport[hidden] { display: none; }
+.m3-root.is-building .m3-main { scroll-margin-top: var(--space-2); }
+.m3-root.is-building .m3-stage { height: max(300px, calc(100vh - 480px)); min-height: 300px; }
+@media (max-width: 900px) {
+  .m3-root.is-building .m3-stage { height: 280px; min-height: 280px; }
+}
+.m3-transport .m3-controls { margin-top: var(--space-2); }
+.m3-eye:disabled { opacity: 0.5; }
+@media (max-width: 900px) {
+  .m3-transport .m3-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.m3-month-words { margin: var(--space-2) 0; font-weight: 600; min-height: 1.5em; }
+.m3-tally-words { margin: var(--space-2) 0 4px; }
+.m3-tally-marks { display: flex; flex-wrap: wrap; gap: 3px; }
+.m3-tally-marks span { width: 6px; height: 16px; border: 1px solid var(--line-strong); border-radius: 2px; }
+.m3-tally-marks span.is-in { background: var(--teal); border-color: var(--teal); }
+.m3-steps { list-style: none; margin: 0; padding: 0; }
+.m3-step-row { display: block; width: 100%; max-width: none; padding: var(--space-2) 0 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.m3-step-row .m3-step-date { min-height: 44px; min-width: 44px; margin-right: var(--space-2); }
+.m3-step-row.is-now .m3-step-date { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+.m3-step-note { display: block; color: var(--muted); font-size: var(--text-sm); }
+.m3-row-date { display: block; }

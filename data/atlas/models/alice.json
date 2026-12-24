@@ -295,6 +295,17 @@
         }
       },
       "id": "its-3",
+      "installed": {
+        "confidence": "derived",
+        "date": "2007-03",
+        "locator": "CERN Courier, 4 June 2007",
+        "note": "The article is dated 4 June 2007. It says the four outermost layers have been installed; the two pixel layers were still to come.",
+        "quote": "On 15 March 100 physicists and engineers gathered in the ALICE underground cavern to witness the end of a 15 year journey of development, construction, commissioning and testing before the Inner Tracking System (ITS) was inserted into the time projection chamber (TPC)",
+        "sources": [
+          "src:alice-courier-its-arrives-2007"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Inner tracker layer 3 (SDD)",
       "role": "tracker",
       "shape": "tube",
@@ -350,6 +361,17 @@
         }
       },
       "id": "its-4",
+      "installed": {
+        "confidence": "derived",
+        "date": "2007-03",
+        "locator": "CERN Courier, 4 June 2007",
+        "note": "The article is dated 4 June 2007. It says the four outermost layers have been installed; the two pixel layers were still to come.",
+        "quote": "On 15 March 100 physicists and engineers gathered in the ALICE underground cavern to witness the end of a 15 year journey of development, construction, commissioning and testing before the Inner Tracking System (ITS) was inserted into the time projection chamber (TPC)",
+        "sources": [
+          "src:alice-courier-its-arrives-2007"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Inner tracker layer 4 (SDD)",
       "role": "tracker",
       "shape": "tube",
@@ -405,6 +427,17 @@
         }
       },
       "id": "its-5",
+      "installed": {
+        "confidence": "derived",
+        "date": "2007-03",
+        "locator": "CERN Courier, 4 June 2007",
+        "note": "The article is dated 4 June 2007. It says the four outermost layers have been installed; the two pixel layers were still to come.",
+        "quote": "On 15 March 100 physicists and engineers gathered in the ALICE underground cavern to witness the end of a 15 year journey of development, construction, commissioning and testing before the Inner Tracking System (ITS) was inserted into the time projection chamber (TPC)",
+        "sources": [
+          "src:alice-courier-its-arrives-2007"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Inner tracker layer 5 (SSD)",
       "role": "tracker",
       "shape": "tube",
@@ -460,6 +493,17 @@
         }
       },
       "id": "its-6",
+      "installed": {
+        "confidence": "derived",
+        "date": "2007-03",
+        "locator": "CERN Courier, 4 June 2007",
+        "note": "The article is dated 4 June 2007. It says the four outermost layers have been installed; the two pixel layers were still to come.",
+        "quote": "On 15 March 100 physicists and engineers gathered in the ALICE underground cavern to witness the end of a 15 year journey of development, construction, commissioning and testing before the Inner Tracking System (ITS) was inserted into the time projection chamber (TPC)",
+        "sources": [
+          "src:alice-courier-its-arrives-2007"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Inner tracker layer 6 (SSD)",
       "role": "tracker",
       "shape": "tube",
@@ -944,6 +988,18 @@
         }
       },
       "id": "tpc",
+      "installed": {
+        "confidence": "verified",
+        "date": "2007-01",
+        "locator": "JINST 3 S08002, section 3.2, Time-Projection Chamber",
+        "note": "CERN Courier, 2 March 2007: the move into the cavern, in early January, took four days and ended close to the final place.",
+        "quote": "Before installation of the TPC in the ALICE cavern in January 2007",
+        "sources": [
+          "src:colliders-lhc-alice-detector-jinst-2008",
+          "src:alice-courier-tpc-arrives-2007"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Time Projection Chamber (TPC)",
       "role": "tracker",
       "shape": "tube",
@@ -1054,6 +1110,17 @@
         }
       },
       "id": "tof",
+      "installed": {
+        "confidence": "derived",
+        "date": "2008-04",
+        "locator": "CERN Courier, 8 July 2008",
+        "note": "The article is dated 8 July 2008. Taken from CERN Courier, not from a detector paper.",
+        "quote": "During the last week of April, the ALICE experiment’s time-of-flight (TOF) detector was completed and installed in the experimental cavern.",
+        "sources": [
+          "src:alice-courier-tof-complete-2008"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Time-Of-Flight (TOF) detector",
       "role": "particle_id",
       "shape": "tube",
@@ -1196,6 +1263,18 @@
       },
       "gap_axis": "x",
       "id": "muon-dipole",
+      "installed": {
+        "confidence": "derived",
+        "date": "2005-08",
+        "display": "summer 2005",
+        "locator": "CERN Courier, 20 November 2007",
+        "note": "The source names the season; shown from its last month.",
+        "quote": "the complete magnet was installed in its final position underground in summer 2005",
+        "sources": [
+          "src:alice-courier-muon-pairs-2007"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Muon spectrometer dipole magnet",
       "role": "magnet",
       "shape": "dipole",
@@ -1281,6 +1360,17 @@
         }
       },
       "id": "muon-trigger",
+      "installed": {
+        "confidence": "derived",
+        "date": "2006-07",
+        "locator": "CERN Courier, 20 November 2007",
+        "note": "Taken from CERN Courier, not from a detector paper. The article says installation went on after this month.",
+        "quote": "dimuon trigger and tracking chambers were the first detectors to be installed in ALICE’s underground cavern in July 2006.",
+        "sources": [
+          "src:alice-courier-muon-pairs-2007"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Muon trigger chambers",
       "role": "muon_system",
       "shape": "plane_stack",

@@ -49,7 +49,9 @@ function parseModelView(params) {
   const walk = /^(100|\d{1,2})$/.test(params.get('mi') || '') ? Number(params.get('mi')) : null;
   // null: the model's own default (cut open, except for an array).
   const cut = { 0: false, 1: true }[params.get('mc')] ?? null;
-  return { layer, hidden, cut, walk };
+  // `mt`: the month of the build time-lapse; the view holds it inside the model's own range.
+  const month = /^(19|20)\d\d-(0[1-9]|1[0-2])$/.test(params.get('mt') || '') ? params.get('mt') : null;
+  return { layer, hidden, cut, walk, month };
 }
 
 const onModel = (entity) => entity?.type === 'view' && String(entity.slug).startsWith('model/');
@@ -60,6 +62,7 @@ function writeModelView(params, view) {
   if (view.hidden?.length) params.set('mh', view.hidden.join(','));
   if (view.cut === false || view.cut === true) params.set('mc', view.cut ? '1' : '0');
   if (view.walk != null) params.set('mi', String(view.walk));
+  if (view.month) params.set('mt', view.month);
 }
 // ---- walk-in model view -- end -----------------------------------------------
 

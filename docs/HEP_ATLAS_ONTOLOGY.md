@@ -868,6 +868,37 @@ volume), `tpc_diameter`, `tpc_height` (a xenon or argon TPC's active volume) and
 `station_spacing` (a surface array). `note` names the volume measured. A verified
 spec is never overwritten with a different number.
 
+**A34. When a part of a layer model was put in (2026-12-22).** A layer of a
+detector model (A32) may carry `installed`: a sourced date saying when that part
+was installed, lowered into place, completed or first operated at its site.
+
+```json
+{"date": "2007-12-15", "sources": ["src:..."], "quote": "On 15 December 2007, ...",
+ "locator": "...", "confidence": "verified", "verified_at": "2026-12-22",
+ "note": "", "display": ""}
+```
+
+`date` is `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. `sources`, `quote`, `locator`,
+`confidence` and `verified_at` are required. Approval, funding, first physics
+data of the experiment, delivery to the laboratory, or the whole detector's
+completion used for one part are not installation dates: the source must name the
+part. A part with no source is left undated; a date is never worked out. A season
+is entered as the last month of the season, with the season in `display` and `confidence: derived`; a `note` is required when the quote does not
+print the year. Where two sources disagree, the later month is entered and the
+`note` gives the other.
+
+A group that went in over several seasons (strings in ice) may also carry
+`installed.count`: `{total, word, steps}`, each step a sourced date of the same
+form with a `count`. Steps rise in date and in count, the last one reaches
+`total` in the month of `installed.date`. Which units came first is not data and
+is never drawn.
+
+The build gives each dated layer the month it counts from (a year counts from its
+December) and the words to show. The viewer offers the time-lapse ("Watch it
+being built", address key `mt=YYYY-MM`) only for a model with at least four dated
+layers; at a month it shows exactly the parts dated on or before it, and a part
+without a date appears with the last dated one, its row saying "Date not found".
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human

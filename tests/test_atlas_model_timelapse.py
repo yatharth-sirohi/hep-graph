@@ -1,0 +1,178 @@
+"""The build time-lapse: when a part was put in (amendment A34, hepgraph/atlas/models.py) and,
+under Node, which parts static/atlas/js/views/model-timelapse.js shows at a month.
+
+The controls themselves are tested in the browser: tests/browser_atlas_timelapse.cjs.
+"""
+from __future__ import annotations
+
+import copy
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from hepgraph.atlas import load, models
+
+ROOT = Path(__file__).resolve().parent.parent
+MODULE = ROOT / "static" / "atlas" / "js" / "views" / "model-timelapse.js"
+NODE = shutil.which("node")
+DATED = ("alice", "atlas", "cms", "icecube", "juno")
+TOO_FEW = ("icetop", "lhcb", "pierre-auger-observatory")
+
+
+@pytest.fixture(scope="module")
+def atlas():
+    return load.load_atlas()
+
+
+def record(slug):
+    return json.loads((ROOT / "data" / "atlas" / "models" / f"{slug}.json").read_text())
+
+
+def check(atlas, slug, rec):
+    detector = atlas.get(rec["detector_id"])
+    return models._Reader(rec, detector, slug, atlas.get)
+
+
+def errors(model):
+    return [(rule, message) for rule, _, message, level in model.problems if level == "error"]
+
+
+@pytest.fixture(scope="module")
+def bundles(atlas):
+    out = {}
+    for slug in DATED + TOO_FEW:
+        model = check(atlas, slug, record(slug))
+        assert not errors(model), (slug, errors(model))
+        out[slug] = model.bundle
+    return out
+
+
+def dated(bundle):
+    return [l for l in bundle["layers"] if "installed" in l]
+
+
+def test_which_models_have_four_dated_parts(bundles):
+    assert all(len(dated(bundles[s])) >= 4 for s in DATED)
+    assert all(0 < len(dated(bundles[s])) < 4 for s in TOO_FEW)
+    every = [p.stem for p in (ROOT / "data" / "atlas" / "models").glob("*.json")
+             if any("installed" in l for l in json.loads(p.read_text()).get("layers", []))]
+    assert sorted(every) == sorted(DATED + TOO_FEW)
+
+
+def test_the_month_a_date_counts_from(bundles):
+    cms = {l["id"]: l["installed"] for l in dated(bundles["cms"])}
+    assert cms["strip-tracker"]["month"] == "2007-12"
+    assert cms["strip-tracker"]["text"] == "15 December 2007"
+    assert cms["ecal-barrel"]["text"] == "July 2007"
+    # A year alone counts from its December: never before the part was certainly in.
+    auger = {l["id"]: l["installed"] for l in dated(bundles["pierre-auger-observatory"])}
+    assert auger["main-array"]["month"] == "2008-12" and auger["main-array"]["text"] == "2008"
+    alice = {l["id"]: l["installed"] for l in dated(bundles["alice"])}
+    assert alice["muon-dipole"]["text"] == "summer 2005" and alice["muon-dipole"]["month"] == "2005-08"
+
+
+def test_two_sources_that_disagree_give_the_later_month(bundles):
+    atlas = {l["id"]: l["installed"] for l in dated(bundles["atlas"])}
+    for part in ("solenoid", "lar-barrel", "tile-barrel"):  # one paper says October, the other November
+        assert atlas[part]["month"] == "2005-11" and "October 2005" in atlas[part]["note"]
+    for part in ("sct-endcaps", "trt-endcaps"):
+        assert atlas[part]["month"] == "2007-06" and "May 2007" in atlas[part]["note"]
+    cms = {l["id"]: l["installed"] for l in dated(bundles["cms"])}
+    assert cms["pixel-barrel"]["month"] == "2008-08" and "July 2008" in cms["pixel-barrel"]["note"]
+
+
+def test_icecube_counts_strings_season_by_season(bundles):
+    count = next(l for l in dated(bundles["icecube"]) if l["id"] == "in-ice-array")["installed"]["count"]
+    assert count["total"] == 86
+    assert [s["count"] for s in count["steps"]] == [1, 9, 22, 40, 59, 79, 86]
+    assert [s["month"] for s in count["steps"]] == [
+        "2005-02", "2006-02", "2007-02", "2008-02", "2009-02", "2010-02", "2010-12"]
+
+
+def _layer(rec, ident):
+    return next(l for l in rec["layers"] if l["id"] == ident)
+
+
+@pytest.mark.parametrize("slug, ident, mutate", [
+    ("cms", "solenoid", lambda d: d.pop("quote")),
+    ("cms", "solenoid", lambda d: d.pop("sources")),
+    ("cms", "solenoid", lambda d: d.pop("locator")),
+    ("cms", "solenoid", lambda d: d.pop("confidence")),
+    ("cms", "solenoid", lambda d: d.pop("verified_at")),
+    ("cms", "solenoid", lambda d: d.update(date="February 2007")),
+    ("cms", "solenoid", lambda d: d.update(date="2007-02-30")),
+    ("cms", "solenoid", lambda d: d.update(date="2031-01")),
+    ("cms", "solenoid", lambda d: d.update(approved="1996")),
+    ("cms", "solenoid", lambda d: d.pop("note")),          # its quote prints no year
+    ("icecube", "in-ice-array", lambda d: d["count"]["steps"][1].update(count=1)),
+    ("icecube", "in-ice-array", lambda d: d["count"]["steps"][1].update(date="2005-02")),
+    ("icecube", "in-ice-array", lambda d: d["count"]["steps"].pop()),
+    ("icecube", "in-ice-array", lambda d: d["count"]["steps"][0].update(count=87)),
+    ("icecube", "in-ice-array", lambda d: d["count"]["steps"][-1].update(count=85)),
+    ("icecube", "in-ice-array", lambda d: d["count"]["steps"][0].pop("quote")),
+    ("icecube", "in-ice-array", lambda d: d["count"].pop("word")),
+])
+def test_a_date_without_its_support_is_refused(atlas, slug, ident, mutate):
+    rec = copy.deepcopy(record(slug))
+    mutate(_layer(rec, ident)["installed"])
+    found = errors(check(atlas, slug, rec))
+    assert found and {rule for rule, _ in found} <= {"model-installed", "model-quote"}, found
+
+
+# ---- which parts are shown at a month (Node) --------------------------------------------
+def _node(body, data):
+    script = (f"import fs from 'node:fs';\nconst T = await import({json.dumps(MODULE.as_uri())});\n"
+              "const input = JSON.parse(fs.readFileSync(0, 'utf8'));\n" + body)
+    result = subprocess.run([NODE, "--no-warnings", "--input-type=module", "-e", script],
+                            input=json.dumps(data), capture_output=True, text=True, timeout=60)
+    assert result.returncode == 0, result.stderr
+    return json.loads(result.stdout)
+
+
+@pytest.mark.skipif(NODE is None, reason="node is not installed")
+@pytest.mark.parametrize("slug", DATED)
+def test_at_every_month_the_parts_shown_are_those_dated_by_then(bundles, slug):
+    bundle = bundles[slug]
+    out = _node("""const r = T.monthRange(input);
+        const months = [];
+        for (let n = r.min; n <= r.max; n += 1) months.push([T.monthOf(n), [...T.visibleAt(input, T.monthOf(n))]]);
+        console.log(JSON.stringify({ has: T.hasTimelapse(input), months }));""", bundle)
+    assert out["has"]
+    have = {l["id"]: l["installed"]["month"] for l in dated(bundle)}
+    last = max(have.values())
+    assert out["months"][0][1] == [], "the slider starts before anything is there"
+    assert out["months"][-1][0] == last
+    for month, shown in out["months"]:
+        want = {i for i, m in have.items() if m <= month}
+        if month >= last:                              # an undated part comes with the last dated one
+            want |= {l["id"] for l in bundle["layers"]}
+        assert set(shown) == want, month
+
+
+@pytest.mark.skipif(NODE is None, reason="node is not installed")
+def test_fewer_than_four_dated_parts_give_no_time_lapse(bundles):
+    out = _node("console.log(JSON.stringify(input.map((b) => T.hasTimelapse(b))));",
+                [bundles[s] for s in TOO_FEW])
+    assert out == [False] * len(TOO_FEW)
+    three = copy.deepcopy(bundles["juno"])
+    kept = [l["id"] for l in dated(three)][:4]
+    for row in three["layers"]:
+        if row["id"] not in kept:
+            row.pop("installed", None)
+    four = copy.deepcopy(three)
+    next(l for l in three["layers"] if l["id"] == kept[0]).pop("installed")
+    assert _node("console.log(JSON.stringify(input.map((b) => T.hasTimelapse(b))));", [four, three]) == [True, False]
+
+
+@pytest.mark.skipif(NODE is None, reason="node is not installed")
+def test_the_steps_are_in_order_and_each_is_sourced(bundles):
+    for slug in DATED:
+        out = _node("console.log(JSON.stringify({steps: T.steps(input), held: "
+                    "[T.clampMonth(input, '1900-01'), T.clampMonth(input, '2099-12')]}));", bundles[slug])
+        months = [s["month"] for s in out["steps"]]
+        assert months == sorted(months)
+        assert all(s["quote"] and s["sources"] and s["locator"] and s["what"] for s in out["steps"])
+        assert out["held"][1] == months[-1] and out["held"][0] < months[0]

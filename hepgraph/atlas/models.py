@@ -88,7 +88,7 @@ _TOP_KEYS = ('schema', 'type', 'slug', 'detector_id', 'template', 'level', 'conf
 _REQUIRED = ('schema', 'type', 'slug', 'detector_id', 'template', 'level', 'configuration', 'frame',
              'layers', 'not_drawn')
 _LAYER_KEYS = ('id', 'name', 'role', 'what', 'shape', 'dims', 'at', 'repeat', 'material',
-               'beyond_envelope', 'ghost_reason', 'rests_on', 'group')
+               'beyond_envelope', 'ghost_reason', 'rests_on', 'group', 'installed')
 # layer field -> the shapes that take it.
 _SHAPE_FIELDS = {
     'axis': ('tube', 'disk', 'vessel', 'cone', 'toroid', 'plane_stack'), 'form': ('vessel',),
@@ -102,6 +102,8 @@ _ROUND_SHAPES = ('tube', 'disk', 'vessel', 'cone', 'toroid')
 _NO_MIRROR = ('string_array', 'surface_array', 'surface_units', 'sphere')
 _HOSTS = ('tube', 'disk', 'vessel', 'sphere', 'box')
 _AXIS = {'x': 0, 'y': 1, 'z': 2}
+MONTH_NAMES = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September',
+               'October', 'November', 'December')
 # The two coordinates of each axis's cross-section: angles turn from the first to the second.
 _CROSS = {'z': (0, 1), 'y': (2, 0), 'x': (1, 2)}
 _SHELL_LEVEL, _LAYERED_LEVEL = 'shell', 'layered'
@@ -1330,6 +1332,7 @@ class _Reader:
                 if isinstance(row.get('id'), str):
                     self.unread.add(row['id'])
                 continue
+            out['installed'] = self.installed(row, ('layers', index))
             built[index] = out
             # A ghost is never a neighbour, so it is not offered to bounds or units.
             if not out['ghost'] and isinstance(row.get('id'), str):
@@ -1360,7 +1363,86 @@ class _Reader:
             'beyond_envelope': row.get('beyond_envelope'), 'geom': out['geom'], 'facts': out['facts'],
             'material': _fact(material) if isinstance(material, dict) else None,
             **({'group': row['group']} if 'group' in row else {}),
+            **({'installed': out['installed']} if out.get('installed') else {}),
         }
+
+    # -- when a part was put in (amendment A34) -----------------------------
+
+    def when(self, node: Any, tokens: tuple, extra: tuple) -> dict | None:
+        """One sourced date: {date, sources, quote, locator, confidence, verified_at}, as built."""
+        allowed = ('date', 'display', 'note', 'sources', 'quote', 'locator', 'confidence', 'verified_at', *extra)
+        if not isinstance(node, dict):
+            self.error('model-installed', tokens, 'a date is an object: date, sources, quote, locator')
+            return None
+        unknown = sorted(set(node) - set(allowed))
+        if unknown:
+            self.error('model-installed', tokens, f'unknown field {", ".join(unknown)}')
+        ok = self.cited({k: v for k, v in node.items() if k != 'count'}, tokens) and not unknown
+        for key in ('sources', 'confidence', 'verified_at', 'quote'):
+            if not node.get(key):
+                self.error('model-installed', (*tokens, key), f'a date needs `{key}`')
+                ok = False
+        try:
+            parsed = schema.parse_date(node.get('date')) if isinstance(node.get('date'), str) else None
+        except schema.DateError as exc:
+            self.error('model-installed', (*tokens, 'date'), str(exc))
+            return None
+        if parsed is None:
+            self.error('model-installed', (*tokens, 'date'), '`date` is YYYY, YYYY-MM or YYYY-MM-DD')
+            return None
+        seen = schema.try_parse_date(node.get('verified_at'))
+        if seen and parsed.lo() > seen.hi():
+            self.error('model-installed', (*tokens, 'date'), 'the date is after `verified_at`: a part is '
+                       'dated when it is in, not when it is planned')
+            ok = False
+        # A year the quote does not print was read from somewhere else: the note says where.
+        if str(parsed.year) not in _text(node.get('quote')) and not _text(node.get('note')):
+            self.error('model-installed', (*tokens, 'note'), f'the quote does not print {parsed.year}: '
+                       '`note` says where the year comes from')
+            ok = False
+        if not ok:
+            return None
+        # The month it counts from: a date known only to the year counts from that year's end.
+        month = f'{parsed.year:04d}-{parsed.month or 12:02d}'
+        words = _text(node.get('display')) or (
+            f'{parsed.day} {MONTH_NAMES[parsed.month - 1]} {parsed.year}' if parsed.day
+            else f'{MONTH_NAMES[parsed.month - 1]} {parsed.year}' if parsed.month else str(parsed.year))
+        return {'date': parsed.text, 'month': month, 'text': words, 'note': node.get('note') or None,
+                'quote': node['quote'], 'locator': node['locator'], 'sources': list(node['sources'])}
+
+    def installed(self, layer: dict, tokens: tuple) -> dict | None:
+        """`installed`, and for a group that went in over several seasons its `count` steps."""
+        if 'installed' not in layer:
+            return None
+        node, tokens = layer['installed'], (*tokens, 'installed')
+        out = self.when(node, tokens, ('count',))
+        count = node.get('count') if isinstance(node, dict) else None
+        if out is None or count is None:
+            return out
+        tokens = (*tokens, 'count')
+        total, word, steps = (count.get(k) for k in ('total', 'word', 'steps')) if isinstance(count, dict) else (None,) * 3
+        if not (isinstance(total, int) and total > 0 and _text(word) and isinstance(steps, list) and len(steps) > 1
+                and set(count) == {'total', 'word', 'steps'}):
+            self.error('model-installed', tokens, '`count` is {total, word, steps}, with two steps or more')
+            return out
+        built = []
+        for index, step in enumerate(steps):
+            here = (*tokens, 'steps', index)
+            row = self.when(step, here, ('count',))
+            if row is None:
+                return out
+            number = step.get('count')
+            if not (isinstance(number, int) and 0 < number <= total):
+                self.error('model-installed', (*here, 'count'), f'a step counts 1 to {total}')
+                return out
+            if built and not (number > built[-1]['count'] and row['month'] > built[-1]['month']):
+                self.error('model-installed', here, 'steps go up in both date and count')
+                return out
+            built.append({**row, 'count': number})
+        if built[-1]['count'] != total or built[-1]['month'] != out['month']:
+            self.error('model-installed', tokens, 'the last step reaches `total` in the month of the part\'s own date')
+            return out
+        return {**out, 'count': {'total': total, 'word': word, 'steps': built}}
 
     def read_fields(self, ids: list) -> list[dict]:
         rows = self.record.get('field', [])

@@ -32,6 +32,17 @@
         }
       },
       "id": "liquid-scintillator",
+      "installed": {
+        "confidence": "verified",
+        "date": "2025-08-22",
+        "locator": "arXiv 2511.14590, section 1",
+        "note": "The day the filling with liquid scintillator ended.",
+        "quote": "The water in the CD was exchanged with purified LS between 8 February 2025 and 22 August 2025.",
+        "sources": [
+          "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "material": {
         "locator": "section 2.1",
         "quote": "The CD is a 20 kton LS target contained in a spherical acrylic vessel",
@@ -68,6 +79,17 @@
       },
       "form": "sphere",
       "id": "acrylic-vessel",
+      "installed": {
+        "confidence": "derived",
+        "date": "2024-10",
+        "locator": "IHEP news, 23 October 2024",
+        "note": "The news item of 23 October 2024 reports it as done; it gives no day of completion.",
+        "quote": "The Jiangmen Underground Neutrino Observatory (JUNO) has completed its innermost acrylic sphere",
+        "sources": [
+          "src:juno-news-acrylic-sphere-2024"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "material": {
         "locator": "section 2.1",
         "quote": "spherical acrylic vessel with an inner diameter of 35.4 m",
@@ -104,6 +126,16 @@
         }
       },
       "id": "large-sensors",
+      "installed": {
+        "confidence": "verified",
+        "date": "2024-12-17",
+        "locator": "arXiv 2511.14590, section 1",
+        "quote": "The installation of the photomultiplier tube (PMT) modules and electronics boxes started on 23 October 2022 and finished on 17 December 2024.",
+        "sources": [
+          "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "20-inch light sensors",
       "role": "photodetectors",
       "shape": "surface_units",
@@ -144,6 +176,16 @@
         }
       },
       "id": "small-sensors",
+      "installed": {
+        "confidence": "verified",
+        "date": "2024-12-17",
+        "locator": "arXiv 2511.14590, section 1",
+        "quote": "The installation of the photomultiplier tube (PMT) modules and electronics boxes started on 23 October 2022 and finished on 17 December 2024.",
+        "sources": [
+          "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "3-inch light sensors",
       "role": "photodetectors",
       "shape": "surface_units",
@@ -169,6 +211,17 @@
       },
       "form": "sphere",
       "id": "steel-structure",
+      "installed": {
+        "confidence": "verified",
+        "date": "2022-06-24",
+        "locator": "IHEP news, 23 July 2022",
+        "note": "The news item is dated 23 July 2022.",
+        "quote": "Assembly and installation of the main structure for the central detector of the Jiangmen Underground Neutrino Observatory (JUNO) were successfully completed on June 24.",
+        "sources": [
+          "src:juno-news-main-structure-2022"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "material": {
         "locator": "section 2.1",
         "quote": "connect the acrylic sphere to a stainless steel (SS) structure which supports the CD",
@@ -235,6 +288,17 @@
       },
       "form": "cylinder",
       "id": "water-pool",
+      "installed": {
+        "confidence": "verified",
+        "date": "2025-02-02",
+        "locator": "arXiv 2511.14590, section 1",
+        "note": "The day the water filling ended.",
+        "quote": "CD and WCD were filled with purified water between 18 December 2024 and 2 February 2025.",
+        "sources": [
+          "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "material": {
         "locator": "arXiv:2104.02565, \"Water Cherenkov Detector (WCD)\"",
         "quote": "which is filled with 35 ktons of ultrapure water",
@@ -332,6 +396,16 @@
         }
       },
       "id": "top-tracker",
+      "installed": {
+        "confidence": "verified",
+        "date": "2025-06-11",
+        "locator": "arXiv 2511.14590, section 1",
+        "quote": "The TT started to be assembled on 7 January 2025, after the top of the WCD was closed, and it was completed on 11 June 2025.",
+        "sources": [
+          "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Top Tracker",
       "role": "veto",
       "shape": "plane_stack",
