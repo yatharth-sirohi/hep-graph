@@ -408,3 +408,13 @@ def test_a_shields_size_is_named_as_the_shields_on_the_card(cards):
         facts = [f for f in cards["types"]["detector"][record] if f["label"] in ("long", "wide", "high")]
         assert labels <= {f["label"] for f in facts}, (record, facts)
         assert {f["note"] for f in facts} == {word}, (record, facts)
+
+
+def test_a_hedged_count_is_not_printed_as_exact(cards):
+    """Backlog 1.11: "over 5500" read "≈5,500" and "about 1565" read "1,565"."""
+    for record, key, figure in (("collaboration:atlas", "members", "over 5,500"),
+                                ("collaboration:lhcb", "members", "about 1,565"),
+                                ("collaboration:alice", "members", "almost 2,000"),
+                                ("collaboration:super-kamiokande", "institutions", "about 60")):
+        facts = {f["key"]: f["figure"] for f in cards["types"]["collaboration"][record]}
+        assert facts[key] == figure, (record, facts)

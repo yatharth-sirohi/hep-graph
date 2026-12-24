@@ -2224,3 +2224,27 @@ def months_between(earlier: Any, later: Any) -> int | None:
     """Whole months from `earlier` to `later` (negative when reversed)."""
     a, b = month_index(earlier), month_index(later)
     return None if a is None or b is None else b - a
+
+
+#: Ontology §3.7: how a source hedges one of a collaboration's counts, and the words
+#: (or a "+" after the number) by which its quote says so. A card prints the key.
+COUNT_QUALIFIERS: dict[str, tuple[str, ...]] = {
+    'over': ('over', 'more than', 'upwards of', 'in excess of'),
+    'about': ('about', 'around', 'approximately', 'approx.', 'roughly', 'circa', '~', '≈', 'some'),
+    'almost': ('almost', 'nearly', 'close to', 'up to'),
+}
+COUNT_KEYS = ('member_count', 'institution_count', 'country_count')
+
+
+def quoted_qualifier(value: int, quote: str) -> str | None:
+    """The qualifier `quote` puts on the number `value`, or None."""
+    number = f'(?:{value}|{value:,})'
+    hits: set[str] = set()
+    for qualifier, words in COUNT_QUALIFIERS.items():
+        lead = '|'.join(re.escape(word) for word in words)
+        # One word may stand between: "over some 500".
+        if re.search(rf'(?:(?<![a-z])(?:{lead}))\s*(?:[a-z]+\s)?(?<![\d,.]){number}(?![\d]|[,.]\d)', quote, re.I):
+            hits.add(qualifier)
+    if re.search(rf'(?<![\d,.]){number}\s*\+', quote):
+        hits.add('over')
+    return next((q for q in COUNT_QUALIFIERS if q in hits), None)

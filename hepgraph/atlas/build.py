@@ -615,6 +615,14 @@ def _atlas_record(ctx: _Context, entity_type: str, entity_id: str,
         # note and sources stay in provenance.json under /experiment_ids/<n>.
         record['experiment_ids'] = schema.ref_ids(record['experiment_ids'])
 
+    if entity_type == 'collaboration' and isinstance(record.get('membership'), dict):
+        # The counts collapse to bare numbers; "over" / "about" / "almost" travels beside them.
+        authored_counts = authored.get('membership') or {}
+        qualifiers = {key: authored_counts[key]['qualifier'] for key in schema.COUNT_KEYS
+                      if isinstance(authored_counts.get(key), dict) and authored_counts[key].get('qualifier')}
+        if qualifiers:
+            record['membership'] = dict(record['membership'], qualifiers=qualifiers)
+
     if entity_type == 'experiment':
         lineage = list(record.get('lineage') or [])
         lineage.extend(ctx.lineage.get(entity_id, ()))

@@ -960,6 +960,25 @@ def check_quantities(ctx: _Context) -> Iterator[Finding]:
                               f'{(ratio - 1) * 100:.1f} % (A21 warns above 5 %)')
 
 
+def check_count_qualifiers(ctx: _Context) -> Iterator[Finding]:
+    """§3.7: a collaboration count whose quote says "over", "about" or "almost" carries
+    that word in `qualifier`, so that no card prints the number as exact."""
+    for entity_type, entity_id, record in ctx.atlas.iter_entities():
+        if entity_type != 'collaboration':
+            continue
+        membership = record.get('membership') or {}
+        for key in schema.COUNT_KEYS:
+            node = membership.get(key)
+            if not isinstance(node, dict) or not isinstance(node.get('value'), int):
+                continue
+            quoted = schema.quoted_qualifier(node['value'], node.get('quote') or '')
+            if node.get('qualifier') != quoted:
+                yield Finding(ERROR, 'count-qualifier', ctx.path_of(entity_id), entity_id,
+                              _pointer('membership', key, 'qualifier'),
+                              f'the quote hedges {node["value"]} as {quoted!r}, `qualifier` '
+                              f'is {node.get("qualifier")!r} (§3.7)')
+
+
 def check_sourced_values(ctx: _Context) -> Iterator[Finding]:
     """§2.1 / A17: every sourced value cites at least one source, explains a
     `confidence` other than `verified`, and backs a `verified` value with a
@@ -3042,6 +3061,7 @@ CHECKS = (
     check_dates,
     check_verified_at_order,
     check_result_dates,
+    check_count_qualifiers,
     check_membership_dates,
     check_timeline_warnings,
     check_status_matches_state,

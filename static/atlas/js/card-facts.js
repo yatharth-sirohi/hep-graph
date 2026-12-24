@@ -132,8 +132,9 @@ const date = (key, year, label, extra = {}) => (year
   ? { key, figure: String(year), unit: '', label, kind: 'date', detail: '', ...extra } : null);
 const derived = (key, figure, label, detail, unit = '') => ({ key, figure, unit, label, kind: 'derived', detail });
 
+const bare = (figure) => figure.replace(/^(?:≈|over |about |almost )/, '');
 /** Whether two facts print the same number: one card never says it twice. */
-const sameNumber = (a, b) => Boolean(a && b) && a.unit === b.unit && a.figure.replace('≈', '') === b.figure.replace('≈', '');
+const sameNumber = (a, b) => Boolean(a && b) && a.unit === b.unit && bare(a.figure) === bare(b.figure);
 const unlessShown = (fact, shown) => (shown.some((other) => sameNumber(other, fact)) ? null : fact);
 // Countries that take "the" after "in".
 const THE = new Set(['AE', 'GB', 'NL', 'PH', 'US']);
@@ -269,12 +270,15 @@ const PROPER = /^(?:Bevatron|Cherenkov|Fly|Gd|Ge|Grande|Higgs|Low Background Cha
 const lower = (label) => (/^[A-Z][a-z]+(?=$|[\s:,]|-[a-z])/.test(label) && !PROPER.test(label)
   ? label[0].toLowerCase() + label.slice(1) : label);
 
-/** A collaboration's own headline count. The bundle keeps the bare number, not whether the source
- * rounded it ("over 5500"), so a round hundred is printed as approximate; the quote says the rest. */
+/** A collaboration's own headline count, with the "over", "about" or "almost" its source
+ * puts on it. A round hundred with no such word is still printed as approximate. */
 function headline(key, label, m) {
-  const n = m[`${{ members: 'member', institutions: 'institution', countries: 'country' }[key]}_count`];
-  return { key, figure: `${key !== 'countries' && n >= 100 && n % 100 === 0 ? '≈' : ''}${n.toLocaleString('en-US')}`, unit: '', label, kind: 'sourced',
-    pointer: `/membership/${{ members: 'member', institutions: 'institution', countries: 'country' }[key]}_count`,
+  const field = `${{ members: 'member', institutions: 'institution', countries: 'country' }[key]}_count`;
+  const n = m[field];
+  const word = m.qualifiers && m.qualifiers[field];
+  const lead = word ? `${word} ` : (key !== 'countries' && n >= 100 && n % 100 === 0 ? '≈' : '');
+  return { key, figure: `${lead}${n.toLocaleString('en-US')}`, unit: '', label, kind: 'sourced',
+    pointer: `/membership/${field}`,
     detail: m.as_of ? `The collaboration's own count, as of ${m.as_of}` : "The collaboration's own count" };
 }
 

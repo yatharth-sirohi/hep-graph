@@ -1133,6 +1133,12 @@ recommended keys per class in Appendix A), `subsystems: [{"name", "description":
 `leadership: [{"role": "spokesperson", "person_id", "start", "end", "sources"}]`
 (optional, sourced), `host_facility_id`, `host_site_id`.
 
+Each of the three counts takes an optional `qualifier`: `over`, `about` or
+`almost`, as its quote says ("over 5500", "about 240 people", "1500+"). The
+validator rule `count-qualifier` fails where the quote and the field disagree. The
+build writes them as `membership.qualifiers`, and every page prints the word before
+the number.
+
 Institution memberships are **not** embedded here; see §3.11.
 
 ### 3.8 Institution

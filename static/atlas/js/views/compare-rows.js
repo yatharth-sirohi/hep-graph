@@ -345,14 +345,19 @@ function collaborationLines(exp, ctx) {
     const prefix = collaborations.length > 1 ? `${collaboration.name}: ` : '';
     const asOf = membership.as_of ? ` (as of ${membership.as_of})` : '';
     const sources = { sourceIds: membership.roster_source_ids || [] };
+    // The count with the "over", "about" or "almost" its source puts on it.
+    const own = (field) => {
+      const word = (membership.qualifiers || {})[field];
+      return `${word ? `${word} ` : ''}${formatNumber(membership[field])}`;
+    };
     if (typeof membership.member_count === 'number') {
-      lines.push(makeLine(`${prefix}${formatNumber(membership.member_count)} members${asOf}`, {
+      lines.push(makeLine(`${prefix}${own('member_count')} members${asOf}`, {
         claims: [claim(collaboration.id, '/membership/member_count')], ...sources,
       }));
     }
     if (typeof membership.institution_count === 'number') {
-      const countries = typeof membership.country_count === 'number' ? ` in ${formatNumber(membership.country_count)} countries` : '';
-      lines.push(makeLine(`${prefix}${formatNumber(membership.institution_count)} institutions${countries}${typeof membership.member_count === 'number' ? '' : asOf}`, {
+      const countries = typeof membership.country_count === 'number' ? ` in ${own('country_count')} countries` : '';
+      lines.push(makeLine(`${prefix}${own('institution_count')} institutions${countries}${typeof membership.member_count === 'number' ? '' : asOf}`, {
         claims: [claim(collaboration.id, '/membership/institution_count')], ...sources,
       }));
     }
