@@ -629,7 +629,7 @@ or `surface_units`. The index is
 `data/atlas/models/shaft-ride.json`, `type: "flux_waypoints"`) is built by the
 same module.
 
-`models/discovery-higgs.json` (A34) is `data/atlas/models/discovery-higgs.json` as
+`models/discovery-higgs.json` (A36) is `data/atlas/models/discovery-higgs.json` as
 authored: the sourced `facts` and reported `stages` of "Watch a discovery grow"
 (`views/discovery.js`). Like the other files that are not detector models it is not
 in `models/index.json`.
