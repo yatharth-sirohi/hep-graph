@@ -63,8 +63,12 @@ class Element extends Target {
   // (a canvas and a box of tags fill their container, as the stage's styles say)
   get clientWidth() { return this.size?.[0] ?? this.parentNode?.clientWidth ?? 0; }
   get clientHeight() { return this.size?.[1] ?? this.parentNode?.clientHeight ?? 0; }
-  get offsetWidth() { return 90; }
-  get offsetHeight() { return 18; }
+  // No text is laid out here. A tag is taken to be about as wide as its words, and to wrap
+  // (as the stage's style for tags says) rather than be wider than the picture less 4 px.
+  get offsetWidth() { return Math.min(this.#natural(), this.#most()); }
+  get offsetHeight() { return 4 + 16 * Math.max(1, Math.ceil(this.#natural() / this.#most())); }
+  #natural() { return this.textContent ? Math.round(14 + 6.5 * this.textContent.length) : 0; }
+  #most() { return Math.max((this.parentNode?.clientWidth ?? Infinity) - 4, 1); }
   getBoundingClientRect() {
     return { left: 0, top: 0, right: this.clientWidth, bottom: this.clientHeight, width: this.clientWidth, height: this.clientHeight };
   }

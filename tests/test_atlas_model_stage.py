@@ -421,9 +421,10 @@ def test_the_opening_view_shows_the_subject_of_every_built_model():
     the_subject_is_shown(opening_views())
 
 
-def room_units(pairs: list[list[str]], model3d: Path = MODEL3D) -> list[dict]:
-    """Each pair of built models opened as the room opens them (under Node): is the cut on,
-    and how many units does each array layer draw?"""
+def room_units(pairs: list[list], model3d: Path = MODEL3D) -> list[dict]:
+    """Each pair of built models ([left, right] or [left, right, width, height] of the stage's
+    box) opened as the room opens them, under Node: is the cut on, how many units does each
+    array layer draw, which tags lie over a unit of an array of a few, which leave the picture?"""
     tests = Path(__file__).resolve().parent
     built = tests.parent / "static" / "atlas" / "generated" / "models"
     script = f"""
@@ -431,20 +432,40 @@ import fs from 'node:fs';
 const {{ installPage }} = await import({json.dumps((tests / 'model_stage_stub.mjs').as_uri())});
 const page = installPage();
 const {{ createStage }} = await import({json.dumps((model3d / 'scene.js').as_uri())});
-const {{ roomLayout }} = await import({json.dumps((model3d.parent / 'views' / 'room-layout.js').as_uri())});
+const {{ solidsOf }} = await import({json.dumps((model3d / 'shapes.js').as_uri())});
+const {{ roomLayout, sentenceStart, shortName }} = await import({json.dumps((model3d.parent / 'views' / 'room-layout.js').as_uri())});
 const read = (slug) => JSON.parse(fs.readFileSync({json.dumps(str(built))} + '/' + slug + '.json', 'utf8'));
 const out = [];
-for (const pair of JSON.parse(fs.readFileSync(0, 'utf8'))) {{
-  const bundles = pair.map(read);
+for (const [left, right, width = 742, height = 558] of JSON.parse(fs.readFileSync(0, 'utf8'))) {{
+  const bundles = [left, right].map(read);
   const layout = roomLayout(...bundles);
-  const stage = createStage(page.box(742, 558), {{
+  const box = page.box(width, height);
+  const stage = createStage(box, {{
     view: 'room', reducedMotion: true, models: bundles.map((bundle, i) => ({{ bundle, offset: layout.offsets[i] }})),
     room: {{ places: layout.places, figuresDefault: layout.figuresDefault, square: layout.square,
-      viewFrom: [0.157, 0.423, 0.892], fov: 6, names: {{}} }},
+      viewFrom: [0.157, 0.423, 0.892], fov: 6,
+      names: Object.fromEntries(bundles.map((m) => [m.slug, sentenceStart(shortName(m))])) }},
   }});
   page.frames();
   const state = globalThis.__hepAtlasModel.state;
-  out.push({{ cut: state.cut, units: Object.fromEntries(state.layers.filter((l) => l.units).map((l) => [l.id, l.units])) }});
+  const tags = box.children[1].children.filter((e) => e.className === 'm3-tag' && e.style.display !== 'none').map((e) => {{
+    const [x, y] = /translate\\((-?[\\d.]+)px, (-?[\\d.]+)px\\)/.exec(e.style.transform).slice(1).map(Number);
+    return {{ words: e.textContent, left: x, top: y, right: x + e.offsetWidth, bottom: y + e.offsetHeight }};
+  }});
+  const covered = [];
+  for (const [i, bundle] of bundles.entries()) {{
+    const units = bundle.layers.filter((l) => l.geom.kind === 'ground_units').flatMap((l) => solidsOf(l.geom).instances?.offsets ?? []);
+    if (units.length > 30) continue;
+    for (const at of units) {{
+      const p = stage.project(at.map((v, k) => v + layout.offsets[i][k]));
+      for (const t of tags) if (p && p[0] >= t.left && p[0] <= t.right && p[1] >= t.top && p[1] <= t.bottom) covered.push(`${{t.words}} / ${{bundle.slug}}`);
+    }}
+  }}
+  out.push({{
+    cut: state.cut, units: Object.fromEntries(state.layers.filter((l) => l.units).map((l) => [l.id, l.units])),
+    tags: tags.map((t) => t.words), covered,
+    outside: tags.filter((t) => t.left < 0 || t.top < 0 || t.right > width || t.bottom > height).map((t) => t.words),
+  }});
   stage.destroy();
 }}
 console.log(JSON.stringify(out));
@@ -459,6 +480,20 @@ def test_in_one_room_the_cut_takes_no_unit_of_a_small_array_away():
     """ "Cut both open" is on at first beside a detector that can be cut: it took two of the
     H.E.S.S. telescopes away. An array of a few units keeps them all; a large one is cut."""
     veritas, hess, auger = room_units([["veritas", "cms"], ["cms", "h-e-s-s"], ["pierre-auger-observatory", "cms"]])
-    assert veritas == {"cut": True, "units": {"veritas/stations": 4}}
-    assert hess == {"cut": True, "units": {"h-e-s-s/small-telescopes": 4, "h-e-s-s/large-telescope": 1}}
+    assert (veritas["cut"], veritas["units"]) == (True, {"veritas/stations": 4})
+    assert (hess["cut"], hess["units"]) == (True, {"h-e-s-s/small-telescopes": 4, "h-e-s-s/large-telescope": 1})
     assert auger["cut"] is True and 0 < min(auger["units"].values()) < 1660  # a quarter of the stations is away
+
+
+def test_in_one_room_no_tag_is_laid_over_a_unit_of_a_small_array():
+    """Beside IceTop the building's name covered two of the H.E.S.S. telescopes. On a laptop and
+    in the room's box on a phone: the names of the figures and of the two models are all shown
+    somewhere in the picture, none over a unit of an array of a few. (Tag sizes are estimated
+    from their words here; the browser suite measures the real ones.)"""
+    pairs = [["h-e-s-s", "icetop"], ["veritas", "icetop"], ["hagar", "cms"], ["magic", "veritas"], ["hegra", "icetop"]]
+    for box in ([742, 558], [326, 290]):
+        for pair, got in zip(pairs, room_units([[*pair, *box] for pair in pairs])):
+            what = (pair, box)
+            assert len(got["tags"]) >= 3, (what, got["tags"])  # the two names and at least one figure's
+            assert got["covered"] == [], (what, got["covered"])
+            assert got["outside"] == [], (what, got["outside"])
