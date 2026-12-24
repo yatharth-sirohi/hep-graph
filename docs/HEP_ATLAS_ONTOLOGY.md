@@ -538,7 +538,12 @@ horizontal axis, `x` across. `frame.origin` says in words which point is
 `(0,0,0)`. `axis` of a round shape is `x`, `y` or `z` (colliders `z`, upright
 tanks `y`). A shape is centred on the origin unless `at` (sourced quantities,
 never bare numbers) or `z_from`/`z_to` says otherwise. `at` is an object of
-quantities by axis, `{"z": {...}}`. `z_from`, `z_to` and the entries of `at`
+quantities by axis, `{"z": {...}}`. `at.y` may instead be
+`{"from_face": "<layer-id>.y0"|"<layer-id>.y1", "plus": {...}}`, when the source
+prints the relation: this part's lowest point then stands `plus` above that
+layer's bottom or top (of a vessel, its inside floor or ceiling). The layer named
+is a solid with sourced sizes, never a ghost (`model-bound`). The facts and, for a
+plane stack, the text say "... above the bottom of the ...". `z_from`, `z_to` and the entries of `at`
 are positions, not sizes: they may be zero or negative. Sizes are positive. `frame.floor_y` is an
 optional sourced quantity; without it the floor is the lowest point of the
 non-cavern layers, and the build writes `floor_sourced: false`. String and
@@ -553,9 +558,15 @@ locator?}`: which version of the detector, at most 40 words), `frame`, `layers`
 empty). Optional: `envelope` (one solid for the overall size, drawn only when no
 layer is visible), `field` (`[{id, region, kind, value, peak, ...}]`, `value` a
 quantity in T, `region` a layer id, `kind` `solenoid`, `dipole`, `toroid` or
-`other`) and `muon_loss` (a sourced energy quantity: what a muon loses in the
+`other`), `muon_loss` (a sourced energy quantity: what a muon loses in the
 calorimeters before the muon system; a model without it cannot be used to fire a
-particle).
+particle) and `draws` (`schema.MODEL_DRAWS`: `whole`, the whole detector's
+outline; `outer_structure`, its outermost structure such as a yoke, outer tank or
+shield; `main_volume`, its main sensitive volume; `part`, one inner part). `draws`
+is in the bundle and the index; the gallery shows it on each card and can group
+and count by it; the model's subtitle, description and page description say it.
+In a `shell` of one `support` layer drawing `whole` or `outer_structure`, the
+legend and the list say that instead of "Support structure".
 
 *Layer.* `id` (a slug, unique in the file, never `envelope`), `name` (at most 40
 characters, the experiment's own name first), `role`, `what` (what it does, plain
@@ -623,8 +634,8 @@ sourced is not drawn.
 | `plane_stack` | `width` (x), `height` (y), `length` (z), `count` (at least 2); `pitch` may stand for the one along the stacking `axis`, never both; optional `z_from` and `thickness` of one plane (at most `pitch`) | thin boxes, exactly `pitch` apart when it is given; the stack ends at the outer planes' faces, so it is (`count` - 1) x `pitch` + `thickness` long, and `count` x `pitch` when `thickness` equals `pitch` (they touch). Without `thickness` a plane is drawn 0.3 of `pitch` thick |
 | `toroid` | `count`, `d_in`, `d_out`, `length` | that many racetrack coils |
 | `dipole` | `width`, `height`, `length`, `gap`; optional `z_from` | yoke, gap open along z, two coils |
-| `string_array` | `strings`, `spacing`, and either `depth_top` + `depth_bottom` or `floor_depth` + `height_first` + `height_last`; optional `units_per_string` | vertical lines with units |
-| `surface_array` | `units`, `spacing`; optional `stations`, `unit_d`, `unit_height`, `area` | cylinders on the ground |
+| `string_array` | `strings`, `spacing` (not needed for one string), and either `depth_top` + `depth_bottom` or `floor_depth` + `height_first` + `height_last`; optional `units_per_string` | vertical lines with units |
+| `surface_array` | `units`, `spacing` (not needed for one unit); optional `stations`, `unit_d`, `unit_height`, `area` | cylinders on the ground; two stand one each side of the middle, along `z` |
 | `surface_units` | `on`, `count`; optional `unit_d` | units spread over `face` of the layer `on` |
 
 Wherever `length`, `width` or `height` appears above (tube, disk, vessel, box,
@@ -650,17 +661,30 @@ height_first` below the surface. That is a definition, not a guess, and
 *Surface arrays.* The optional layer field `grid` (`triangular` or `square`,
 `schema.MODEL_GRIDS`) records the pattern when the source says which; the
 regular grid drawn and the text then name it, and without it a triangular grid
-is drawn and no pattern is claimed. Where each station holds several units,
-`units` counts the units, `stations` the stations, the layer field `unit_word`
-(`tanks`, `counters` or `antennas`) names a unit, and `positions_from` places
-each unit; the three go together, `spacing` is between stations and the text
-reads "162 tanks in 81 stations".
+is drawn and no pattern is claimed. A lone unit needs no `spacing`; the note
+says it is drawn in the middle. Where each station holds several units, `units`
+counts the units, `stations` the stations and `positions_from` places each unit
+(`stations` needs `unit_word` and `positions_from`); `spacing` is between
+stations and the text reads "162 tanks in 81 stations".
+
+*Unit words.* A `surface_array` or `string_array` may take `unit_word`, the
+source's own word for many of its units ("telescopes", "eyes", "counters",
+"antennas", "tanks", "optical detectors": lower case, plural,
+`schema.MODEL_UNIT_WORD_RE`); one is said in the singular. On strings it names
+the sensors ("4 antennas on each"). Named units at published positions with no
+`stations` say their spacing only as the source gives it: its printed range ("81
+to 127 m apart") when the spacing's `display` is one, nothing when it is only an
+approximate figure, "85 m apart" when it is exact.
 
 *Words.* The generated text says "about" before a size or a number whose
 quantity is approximate, and "inside" only of a vessel with a sourced `wall`
 (or `thickness`): there its `d_in` or `r_in`, and a cylindrical vessel's
 `length`, are inside sizes. A vessel without a sourced wall says neither
-"inside" nor "Inner": its facts are labelled "Diameter" and "Radius".
+"inside" nor "Inner": its facts are labelled "Diameter" and "Radius". A `d_out`
+or `r_out` with no inner size beside it (`r_in`, `d_in`, `thickness`) is
+labelled "Diameter" or "Radius", not "Outer". Except for arrays, the description
+ends by comparing the model with a 1.8 m person, or, under 0.3 m in every
+direction, with a hand.
 
 *Lengths, caps, rings and totals.* A cylindrical vessel may say `length_is`
 (`outside` or `unstated`, `schema.MODEL_VESSEL_LENGTHS`): the end walls then
