@@ -1,0 +1,71 @@
+{
+  "configuration": {
+    "sources": [
+      "src:astro-neutrino-grand-prototypes-jinst-2026"
+    ],
+    "text": "The dense region of GRANDProto300, a prototype of GRAND in the Gobi Desert: 55 of the 65 antennas of its present stage. The final 300-antenna stage is not built."
+  },
+  "detector_id": "detector:grand",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the dense region, on the ground"
+  },
+  "layers": [
+    {
+      "dims": {
+        "spacing": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "577 m",
+          "locator": "arXiv:2509.21306, section 2, site and array layout",
+          "note": "Spacing in the dense region.",
+          "quote": "The array has a 55-DU dense region to the east, with a DU spacing of 577 m",
+          "sources": [
+            "src:astro-neutrino-grand-prototypes-jinst-2026"
+          ],
+          "unit": "m",
+          "value": 577,
+          "verified_at": "2026-12-22"
+        },
+        "units": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "55",
+          "locator": "arXiv:2509.21306, section 2, site and array layout",
+          "note": "Detection units (antennas) of the dense region.",
+          "quote": "The array has a 55-DU dense region to the east, with a DU spacing of 577 m",
+          "sources": [
+            "src:astro-neutrino-grand-prototypes-jinst-2026"
+          ],
+          "unit": "",
+          "value": 55,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "stations",
+      "name": "Antennas of the dense region",
+      "role": "detector_units",
+      "shape": "surface_array",
+      "unit_word": "antennas",
+      "what": "Radio antennas that listen for the short radio pulse made by a shower of particles in the air."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Sparse region of 10 antennas",
+      "reason": "West of the dense region, 1000 m apart; this outline shows the dense region only."
+    },
+    {
+      "name": "Central station",
+      "reason": "This outline shows the antennas only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "grand",
+  "template": "surface-array",
+  "type": "detector_model"
+}
