@@ -1,4 +1,4 @@
-"""Guided tours (A28): the six launch tours are valid, and the validator can fail.
+"""Guided tours (A28): the committed tours are valid, and the validator can fail.
 
 Like `test_atlas_geometry_data.py`, this runs against the committed tree: a
 fixture would only prove the code works, not that the tours are true to the
@@ -22,6 +22,7 @@ LAUNCH = {
     'going-underground-dark-matter', 'neutrino-beams-through-the-earth',
     'how-a-collider-complex-works',
 }
+WALK_IN = {'higgs-mass', 'what-stops-a-particle'}  # they visit a plot and an activity
 BUILD_DATE = '2026-10-26'
 
 
@@ -40,8 +41,8 @@ def _tour(atlas, slug='neutrino-oscillation-story'):
 
 # -- the committed data ------------------------------------------------------
 
-def test_the_six_launch_tours_exist_and_validate_clean(atlas) -> None:
-    assert {tid.split(':', 1)[1] for tid in atlas.by_type('tour')} == LAUNCH
+def test_the_committed_tours_exist_and_validate_clean(atlas) -> None:
+    assert {tid.split(':', 1)[1] for tid in atlas.by_type('tour')} == LAUNCH | WALK_IN
     findings = [f for f in v.validate_atlas(atlas, build_date=BUILD_DATE) if f.rule.startswith('tour-')]
     assert findings == [], '\n'.join(f'{f.level} {f.rule} {f.path}{f.pointer}: {f.message}' for f in findings)
 
@@ -162,7 +163,8 @@ def test_the_bundle_resolves_every_reference_and_links_every_step(atlas) -> None
     assert errors == []
     assert [tid.split(':', 1)[1] for tid in bundle['order']] == [
         'neutrino-oscillation-story', 'w-and-z-at-cern', 'higgs-hunt',
-        'going-underground-dark-matter', 'neutrino-beams-through-the-earth', 'how-a-collider-complex-works']
+        'going-underground-dark-matter', 'neutrino-beams-through-the-earth', 'how-a-collider-complex-works',
+        'higgs-mass', 'what-stops-a-particle']
     for tour in bundle['tours'].values():
         assert tour['sources'] and tour['estimated_minutes']
         for step in tour['steps']:

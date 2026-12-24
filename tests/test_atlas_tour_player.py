@@ -1,6 +1,6 @@
 """Unit checks for the guided-tour player (static/atlas/js/tour-data.js, state.js, tours.js).
 
-The player itself needs a browser (tests/browser_atlas.cjs plays all six tours). What does
+The player itself needs a browser (tests/browser_atlas.cjs plays all the tours). What does
 not is checked here, under Node on the real tours the build writes:
 
   * every step's `href` reads back as the year, selection, map or view its own fields name,

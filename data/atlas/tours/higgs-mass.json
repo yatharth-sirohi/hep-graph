@@ -1,0 +1,412 @@
+{
+  "audience": "First-year physics students; no particle physics needed.",
+  "estimated_minutes": 7,
+  "id": "tour:higgs-mass",
+  "name": "How heavy is the Higgs boson?",
+  "notes": [
+    "Every value is a result or a point of the plot higgs-mass, with that record's quote."
+  ],
+  "order": 7,
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:atlas-higgs-observation-arxiv-1207-7214",
+    "src:cms-higgs-observation-arxiv-2012",
+    "src:plots-atlas-2023",
+    "src:plots-atlas-cms-2015",
+    "src:plots-cms-2024",
+    "src:plots-cms-2026"
+  ],
+  "steps": [
+    {
+      "claims": [
+        {
+          "covers": "On 4 July 2012 ATLAS and CMS presented early results in the search for the Higgs particle",
+          "field": "date",
+          "ref": "result:atlas-higgs-observation-2012"
+        },
+        {
+          "covers": "a neutral boson with a measured mass of 126.0 ± 0.4 (stat.) ± 0.4 (sys.) GeV",
+          "field": "key_value",
+          "ref": "result:atlas-higgs-observation-2012"
+        }
+      ],
+      "id": "atlas-2012",
+      "select": "result:atlas-higgs-observation-2012",
+      "text": "On 4 July 2012 ATLAS and CMS presented early results in the search for the Higgs particle. ATLAS's paper reported a neutral boson with a measured mass of 126.0 ± 0.4 (stat.) ± 0.4 (sys.) GeV.",
+      "title": "A new particle, and its mass"
+    },
+    {
+      "claims": [
+        {
+          "covers": "CMS reported an excess near 125 GeV, signalling the production of a new particle",
+          "field": "claim",
+          "ref": "result:cms-higgs-boson-observation-2012"
+        },
+        {
+          "covers": "A fit to its signals gave a mass of 125.3 ± 0.4 (stat.) ± 0.5 (syst.) GeV",
+          "field": "key_value",
+          "ref": "result:cms-higgs-boson-observation-2012"
+        }
+      ],
+      "id": "cms-2012",
+      "question": {
+        "answer": "126.0 − 125.3 = 0.7 GeV. Both papers quote uncertainties of several tenths of a GeV, so compare the gap with those, not with zero.",
+        "calculation": [
+          {
+            "field": "key_value",
+            "name": "a",
+            "ref": "result:atlas-higgs-observation-2012",
+            "unit": "GeV"
+          },
+          {
+            "field": "key_value",
+            "name": "c",
+            "ref": "result:cms-higgs-boson-observation-2012",
+            "unit": "GeV"
+          },
+          {
+            "digits": 1,
+            "expression": "a - c",
+            "name": "gap",
+            "unit": "GeV",
+            "value": 0.7
+          }
+        ],
+        "claims": [
+          {
+            "covers": "126.0 GeV",
+            "field": "key_value",
+            "in": "prompt",
+            "ref": "result:atlas-higgs-observation-2012"
+          },
+          {
+            "covers": "125.3 GeV",
+            "field": "key_value",
+            "in": "prompt",
+            "ref": "result:cms-higgs-boson-observation-2012"
+          },
+          {
+            "confidence": "verified",
+            "covers": "Both papers quote uncertainties of several tenths of a GeV",
+            "in": "answer",
+            "locator": "arXiv:1207.7235, abstract",
+            "quote": "a fit to these signals gives a mass of 125.3 +/- 0.4 (stat.) +/- 0.5 (syst.) GeV",
+            "sources": [
+              "src:cms-higgs-observation-arxiv-2012"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "compare the gap with those",
+            "in": "answer",
+            "locator": "arXiv:1207.7214, abstract",
+            "quote": "Clear evidence for the production of a neutral boson with a measured mass of 126.0 +/- 0.4(stat) +/- 0.4(sys) GeV is presented.",
+            "sources": [
+              "src:atlas-higgs-observation-arxiv-1207-7214"
+            ],
+            "verified_at": "2026-12-22"
+          }
+        ],
+        "prompt": "ATLAS found 126.0 GeV and CMS found 125.3 GeV. How far apart are the two central values?"
+      },
+      "select": "result:cms-higgs-boson-observation-2012",
+      "text": "CMS reported an excess near 125 GeV, signalling the production of a new particle. A fit to its signals gave a mass of 125.3 ± 0.4 (stat.) ± 0.5 (syst.) GeV.",
+      "title": "CMS weighs it too"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "the first ATLAS and CMS marks are their 2012 papers",
+          "locator": "arXiv:1207.7214, submission history",
+          "quote": "Submitted on 31 Jul 2012 (v1)",
+          "sources": [
+            "src:atlas-higgs-observation-arxiv-1207-7214"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "ATLAS sits at 126.0 GeV",
+          "locator": "arXiv:1207.7214, abstract",
+          "quote": "Clear evidence for the production of a neutral boson with a measured mass of 126.0 +/- 0.4(stat) +/- 0.4(sys) GeV is presented.",
+          "sources": [
+            "src:atlas-higgs-observation-arxiv-1207-7214"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "CMS at 125.3 GeV",
+          "locator": "arXiv:1207.7235, abstract",
+          "quote": "a fit to these signals gives a mass of 125.3 +/- 0.4 (stat.) +/- 0.5 (syst.) GeV",
+          "sources": [
+            "src:cms-higgs-observation-arxiv-2012"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "first-marks",
+      "text": "On this plot, the first ATLAS and CMS marks are their 2012 papers. ATLAS sits at 126.0 GeV and CMS at 125.3 GeV.",
+      "title": "The first marks on the plot",
+      "view": {
+        "arg": "higgs-mass",
+        "name": "plot"
+      }
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "In 2015",
+          "locator": "arXiv:1503.07589, submission history",
+          "quote": "Submitted on 26 Mar 2015",
+          "sources": [
+            "src:plots-atlas-cms-2015"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "ATLAS and CMS published a combined measurement",
+          "locator": "title of the paper",
+          "quote": "Combined Measurement of the Higgs Boson Mass in pp Collisions at \\sqrt{s}=7 and 8 TeV with the ATLAS and CMS Experiments",
+          "sources": [
+            "src:plots-atlas-cms-2015"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "Their two-experiment mark on this plot reads 125.09 GeV",
+          "locator": "arXiv:1503.07589, abstract",
+          "quote": "The combined measured mass of the Higgs boson is $m_{H} = 125.09\\pm0.21\\,\\mathrm{(stat.)}\\pm0.11\\,\\mathrm{(syst.)}~\\mathrm{GeV}$",
+          "sources": [
+            "src:plots-atlas-cms-2015"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "combined-2015",
+      "text": "In 2015 ATLAS and CMS published a combined measurement. Their two-experiment mark on this plot reads 125.09 GeV.",
+      "title": "2015: the two teams combine",
+      "view": {
+        "arg": "higgs-mass",
+        "name": "plot"
+      }
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "ATLAS's 2023 paper",
+          "locator": "arXiv:2308.04775, submission history",
+          "quote": "Submitted on 9 Aug 2023 (v1)",
+          "sources": [
+            "src:plots-atlas-2023"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "combined decays to two photons and to four leptons",
+          "locator": "title of the paper",
+          "quote": "Combined measurement of the Higgs boson mass from the H\\to\\gamma\\gamma and H\\to ZZ^{*} \\to 4\\ell decay channels with the ATLAS detector using \\sqrt{s} = 7, 8 and 13 TeV pp collision data",
+          "sources": [
+            "src:plots-atlas-2023"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "It found 125.11 ± 0.11 GeV",
+          "locator": "arXiv:2308.04775, abstract",
+          "quote": "combined with the Run 1 ATLAS mass measurement, yielding a Higgs boson mass of 125.11 $\\pm$ 0.09 (stat.) $\\pm$ 0.06 (syst.) = 125.11 $\\pm$ 0.11 GeV",
+          "sources": [
+            "src:plots-atlas-2023"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "atlas-2023",
+      "question": {
+        "answer": "Adding the parts of the first one in quadrature gives √(0.4² + 0.4²) ≈ 0.57 GeV. Dividing 0.57 by 0.11 gives about 5.",
+        "calculation": [
+          {
+            "field": "key_value",
+            "name": "stat",
+            "number": "0.4",
+            "ref": "result:atlas-higgs-observation-2012",
+            "unit": "GeV"
+          },
+          {
+            "confidence": "verified",
+            "locator": "arXiv:2308.04775, abstract",
+            "name": "total",
+            "quote": "combined with the Run 1 ATLAS mass measurement, yielding a Higgs boson mass of 125.11 $\\pm$ 0.09 (stat.) $\\pm$ 0.06 (syst.) = 125.11 $\\pm$ 0.11 GeV",
+            "sources": [
+              "src:plots-atlas-2023"
+            ],
+            "unit": "GeV",
+            "value": 0.11,
+            "verified_at": "2026-12-22"
+          },
+          {
+            "digits": 2,
+            "expression": "sqrt(stat**2 + stat**2)",
+            "name": "old",
+            "unit": "GeV",
+            "value": 0.57
+          },
+          {
+            "digits": 1,
+            "expression": "old / total",
+            "name": "times",
+            "unit": "",
+            "value": 5
+          }
+        ],
+        "claims": [
+          {
+            "confidence": "verified",
+            "covers": "0.4 GeV statistical and 0.4 GeV systematic uncertainty",
+            "in": "prompt",
+            "locator": "arXiv:1207.7214, abstract",
+            "quote": "Clear evidence for the production of a neutral boson with a measured mass of 126.0 +/- 0.4(stat) +/- 0.4(sys) GeV is presented.",
+            "sources": [
+              "src:atlas-higgs-observation-arxiv-1207-7214"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "its combined value has 0.11 GeV in total",
+            "in": "prompt",
+            "locator": "arXiv:2308.04775, abstract",
+            "quote": "combined with the Run 1 ATLAS mass measurement, yielding a Higgs boson mass of 125.11 $\\pm$ 0.09 (stat.) $\\pm$ 0.06 (syst.) = 125.11 $\\pm$ 0.11 GeV",
+            "sources": [
+              "src:plots-atlas-2023"
+            ],
+            "verified_at": "2026-12-22"
+          }
+        ],
+        "prompt": "ATLAS's first value had 0.4 GeV statistical and 0.4 GeV systematic uncertainty; its combined value has 0.11 GeV in total. About how many times smaller is that?"
+      },
+      "select": "experiment:atlas",
+      "text": "ATLAS's 2023 paper combined decays to two photons and to four leptons. It found 125.11 ± 0.11 GeV.",
+      "title": "ATLAS sharpens its value"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "CMS measured one kind of decay at a time",
+          "locator": "title of the paper",
+          "quote": "A measurement of the Higgs boson mass in the diphoton decay channel in proton-proton collisions at \\sqrt{s} = 13 TeV",
+          "sources": [
+            "src:plots-cms-2026"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "in two recent papers",
+          "locator": "title of the paper",
+          "quote": "Measurement of the Higgs boson mass and width using the four-lepton final state in proton-proton collisions at \\sqrt{s} = 13 TeV",
+          "sources": [
+            "src:plots-cms-2024"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "Four leptons gave 125.04 ± 0.12 GeV",
+          "locator": "arXiv:2409.13663, abstract",
+          "quote": "This yields the most precise single measurement of the Higgs boson mass to date, 125.04 $\\pm$ 0.12 GeV",
+          "sources": [
+            "src:plots-cms-2024"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "in 2024",
+          "locator": "arXiv:2409.13663, submission history",
+          "quote": "Submitted on 20 Sep 2024 (v1)",
+          "sources": [
+            "src:plots-cms-2024"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "two photons gave 125.06 ± 0.14 GeV",
+          "locator": "arXiv:2607.28396, abstract",
+          "quote": "resulting in $m_\\mathrm{H}$ = 125.06 $\\pm$ 0.14 GeV = 125.06 $\\pm$ 0.09 (stat) $\\pm$ 0.11 (syst) GeV",
+          "sources": [
+            "src:plots-cms-2026"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "in 2026",
+          "locator": "arXiv:2607.28396, submission history",
+          "quote": "Submitted on 30 Jul 2026 (v1)",
+          "sources": [
+            "src:plots-cms-2026"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "cms-newest",
+      "select": "experiment:cms",
+      "text": "CMS measured one kind of decay at a time in two recent papers. Four leptons gave 125.04 ± 0.12 GeV in 2024, and two photons gave 125.06 ± 0.14 GeV in 2026.",
+      "title": "CMS's newest values"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "Open any mark on this plot to find its paper",
+          "locator": "arXiv:2409.13663, abstract",
+          "quote": "This yields the most precise single measurement of the Higgs boson mass to date, 125.04 $\\pm$ 0.12 GeV",
+          "sources": [
+            "src:plots-cms-2024"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "CMS's four-lepton value, 125.04 ± 0.12 GeV",
+          "locator": "arXiv:2409.13663, abstract",
+          "quote": "This yields the most precise single measurement of the Higgs boson mass to date, 125.04 $\\pm$ 0.12 GeV",
+          "sources": [
+            "src:plots-cms-2024"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "ATLAS's combined 125.11 ± 0.11 GeV",
+          "locator": "arXiv:2308.04775, abstract",
+          "quote": "combined with the Run 1 ATLAS mass measurement, yielding a Higgs boson mass of 125.11 $\\pm$ 0.09 (stat.) $\\pm$ 0.06 (syst.) = 125.11 $\\pm$ 0.11 GeV",
+          "sources": [
+            "src:plots-atlas-2023"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "explore",
+      "text": "Open any mark on this plot to find its paper. Start by comparing CMS's four-lepton value, 125.04 ± 0.12 GeV, with ATLAS's combined 125.11 ± 0.11 GeV.",
+      "title": "See every paper",
+      "view": {
+        "arg": "higgs-mass",
+        "name": "plot"
+      }
+    }
+  ],
+  "summary": "From the two announcements of 2012 to the newest measurements of the mass, on one plot.",
+  "type": "tour"
+}
