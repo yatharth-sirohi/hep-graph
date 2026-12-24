@@ -177,6 +177,8 @@
 
 /* The figure under the record card of a topic page (views/plot-topic.js). */
 .topic-figure { margin: var(--space-4) 0; min-width: 0; }
+.topic-figure-name { margin: 0 0 var(--space-1); }
+.topic-figure-name span { display: block; color: var(--muted); font-size: var(--text-xs); }
 .topic-figure-lede { margin: 0 0 var(--space-2); font-size: var(--text-md); line-height: var(--leading-body); }
 .topic-figure-chart { min-width: 0; }
 .topic-figure-detail {

@@ -1,4 +1,4 @@
-// plot-topic.js — what the figure at the top of a topic page holds (A33): the panel's lede,
+// plot-topic.js — what the figure at the top of a topic page holds (A33): the panel's name, lede,
 // the chart and its legend, one line for the chosen mark with its paper's words, the link to
 // the full plot, and "How to read it", closed. Loaded by topic-figure.js.
 import { h } from './chart.js';
@@ -25,6 +25,8 @@ export async function fillTopicFigure(element, { plot, panel: panelId }, timelin
     navigate({ entity: route });
   });
   element.replaceChildren(
+    // Which quantity this is: the lede may lean on it, and a small chart's axis names it in short.
+    h('p', { class: 'topic-figure-name' }, [h('strong', {}, panel.title), panel.y.compact ? h('span', {}, panel.y.label) : null].filter(Boolean)),
     h('p', { class: 'topic-figure-lede' }, panel.lede),
     holder, detail, full,
     h('details', { class: 'topic-figure-read' }, [h('summary', {}, 'How to read it'), h('p', {}, panel.read)]),
@@ -52,8 +54,8 @@ export async function fillTopicFigure(element, { plot, panel: panelId }, timelin
       link ? h('p', {}, ['Paper: ', h('a', { href: link[0], target: '_blank', rel: 'noopener noreferrer' }, link[1])]) : null,
     ].filter(Boolean));
     detail.hidden = false;
-    // On a touch screen the tip would stay over the chart: the words are now shown below it.
-    if (window.matchMedia('(pointer: coarse)').matches) holder.querySelector('.ch-tip')?.setAttribute('hidden', '');
+    // The tip would stay over the chart: its words, and more, are now shown below it.
+    holder.querySelector('.ch-tip')?.setAttribute('hidden', '');
   };
 
   figure = await drawPlot(holder, bundle, panelId, { time: timelineState, onOpen: choose, showLabels: false, height: () => 264 });

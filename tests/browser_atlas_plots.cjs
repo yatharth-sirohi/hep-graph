@@ -635,6 +635,8 @@ const results = [];
       assert.equal(await page.locator(".topic-figure").count(), 1, slug);
       assert.equal(await page.evaluate(() => document.querySelector("#detail-panel > .topic-figure").previousElementSibling.className), "record-card", `${slug}: right under the card`);
       assert.equal(await page.locator(".topic-figure-lede").innerText(), panel.lede, slug);
+      const name = await page.locator(".topic-figure-name").innerText();
+      assert.ok(name.startsWith(panel.title) && (!panel.y.compact || name.includes(panel.y.label)), `${slug}: the quantity is named in full: ${name}`);
       assert.equal(await page.locator(".topic-figure-full").getAttribute("href"), fullPage([plot, id]), slug);
       assert.equal(await page.locator(".topic-figure-read").getAttribute("open"), null);
       assert.ok(await page.locator("#detail-panel").evaluate((el) => el.scrollWidth <= el.clientWidth), `${slug}: no sideways scroll`);
@@ -726,6 +728,7 @@ const results = [];
         return shownId;
       };
       await shows();
+      assert.equal(await page.locator(".topic-figure .ch-tip").isVisible(), false, "the tip no longer covers the chart");
       // The keyboard: an arrow moves to another result, Enter shows it, Escape closes the words
       // and not the record.
       await page.locator(".topic-figure .ch-point[tabindex='0']").focus();
