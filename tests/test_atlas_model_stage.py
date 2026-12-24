@@ -416,3 +416,46 @@ def test_the_opening_view_shows_the_subject_of_every_built_model():
     it; every unit of an array of thirty or fewer is in the frame and no figure stands
     between the eye and it (VERITAS showed three of four; EDELWEISS's person filled a phone)."""
     the_subject_is_shown(opening_views())
+
+
+def room_units(pairs: list[list[str]], model3d: Path = MODEL3D) -> list[dict]:
+    """Each pair of built models opened as the room opens them (under Node): is the cut on,
+    and how many units does each array layer draw?"""
+    tests = Path(__file__).resolve().parent
+    built = tests.parent / "static" / "atlas" / "generated" / "models"
+    script = f"""
+import fs from 'node:fs';
+const {{ installPage }} = await import({json.dumps((tests / 'model_stage_stub.mjs').as_uri())});
+const page = installPage();
+const {{ createStage }} = await import({json.dumps((model3d / 'scene.js').as_uri())});
+const {{ roomLayout }} = await import({json.dumps((model3d.parent / 'views' / 'room-layout.js').as_uri())});
+const read = (slug) => JSON.parse(fs.readFileSync({json.dumps(str(built))} + '/' + slug + '.json', 'utf8'));
+const out = [];
+for (const pair of JSON.parse(fs.readFileSync(0, 'utf8'))) {{
+  const bundles = pair.map(read);
+  const layout = roomLayout(...bundles);
+  const stage = createStage(page.box(742, 558), {{
+    view: 'room', reducedMotion: true, models: bundles.map((bundle, i) => ({{ bundle, offset: layout.offsets[i] }})),
+    room: {{ places: layout.places, figuresDefault: layout.figuresDefault, square: layout.square,
+      viewFrom: [0.157, 0.423, 0.892], fov: 6, names: {{}} }},
+  }});
+  page.frames();
+  const state = globalThis.__hepAtlasModel.state;
+  out.push({{ cut: state.cut, units: Object.fromEntries(state.layers.filter((l) => l.units).map((l) => [l.id, l.units])) }});
+  stage.destroy();
+}}
+console.log(JSON.stringify(out));
+"""
+    result = subprocess.run([NODE, "--no-warnings", "--input-type=module", "-e", script],
+                            input=json.dumps(pairs), capture_output=True, text=True, timeout=300)
+    assert result.returncode == 0, result.stderr[-3000:]
+    return json.loads(result.stdout)
+
+
+def test_in_one_room_the_cut_takes_no_unit_of_a_small_array_away():
+    """ "Cut both open" is on at first beside a detector that can be cut: it took two of the
+    H.E.S.S. telescopes away. An array of a few units keeps them all; a large one is cut."""
+    veritas, hess, auger = room_units([["veritas", "cms"], ["cms", "h-e-s-s"], ["pierre-auger-observatory", "cms"]])
+    assert veritas == {"cut": True, "units": {"veritas/stations": 4}}
+    assert hess == {"cut": True, "units": {"h-e-s-s/small-telescopes": 4, "h-e-s-s/large-telescope": 1}}
+    assert auger["cut"] is True and 0 < min(auger["units"].values()) < 1660  # a quarter of the stations is away
