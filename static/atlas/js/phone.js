@@ -92,7 +92,7 @@ const SHEETS = {
   // close; it is listed only so the globe shrinks to the strip above it.
   start: {
     get: () => document.getElementById('start-card'),
-    dialogLabel: () => 'Start here',
+    dialogLabel: () => 'Where to first?',
   },
   // The guided-tour card (tours.js) is a bottom sheet too: listed so the stage above it
   // shrinks to the strip it leaves (the card steps aside while the record sheet is open).
