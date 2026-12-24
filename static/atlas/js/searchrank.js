@@ -38,7 +38,11 @@
 // Rows are ordered by how directly they answer: an exact or prefix match on a
 // name or alias first (as before), then the words together in a name or alias,
 // then spread over name and subtitle, then through a topic. The type order
-// (experiment before facility before ...) and shorter names break ties.
+// (experiment before facility before ...) and shorter names break ties. Two
+// exceptions, for a reader who typed one broad word: a research topic whose name
+// begins with it comes straight after any exact match, and the many near-alike
+// "Beam through the Earth" rows give up all but one of the first ten places
+// unless the query asks for a beam.
 
 //: Which kind of thing a person most likely means when several records match. A view (a chart, a
 //: section) has a name of its own and few rivals for it, so when it matches as well as a record does,
@@ -235,12 +239,17 @@ export function createMatcher(entries, related = new Map()) {
     }
     if (tier === undefined) tier = 3 + level;
     const via = matched.find((l) => l.via);
+    const topicLead = !!phrase && row.entry.type === 'topic' && tokenize(row.entry.name).join(' ').startsWith(phrase);
     return {
-      row, complete, count: matched.length, tier, quality, via: level === 2 && via ? via.via : null,
+      row, complete, count: matched.length, tier, quality, topicLead, via: level === 2 && via ? via.via : null,
     };
   }
 
-  const byRank = (a, b) => a.tier - b.tier
+  /** 0 for an exact name; 1 for a topic whose name begins with the query; else 2. */
+  const lead = (s) => (s.tier === 0 ? 0 : s.topicLead ? 1 : 2);
+
+  const byRank = (a, b) => lead(a) - lead(b)
+    || a.tier - b.tier
     || a.quality - b.quality
     || a.row.rank - b.row.rank
     || a.row.entry.name.length - b.row.entry.name.length;
@@ -283,6 +292,21 @@ export function createMatcher(entries, related = new Map()) {
     return [...head, ...tail];
   }
 
+  /** At most one beam section among the first ten, unless a beam is what was asked for. */
+  function spread(ordered, words) {
+    if (words.some((word) => stem(word) === 'beam')) return ordered;
+    const first = [];
+    const later = [];
+    let beams = 0;
+    let at = 0;
+    for (; at < ordered.length && first.length < 10; at += 1) {
+      const beam = ordered[at].row.entry.id.startsWith('view:beam-section/');
+      if (beam) beams += 1;
+      (beam && beams > 1 ? later : first).push(ordered[at]);
+    }
+    return [...first, ...later, ...ordered.slice(at)];
+  }
+
   /** Entries answering `query`, best first, as `{ entry, via }` (`via` names
    * the topic an entry was reached through, else null). */
   return function search(query, limit = 40) {
@@ -312,7 +336,7 @@ export function createMatcher(entries, related = new Map()) {
       const ordered = words.some((word) => stem(word) === 'discover')
         ? orderForDiscovery(complete, words.filter((word) => stem(word) !== 'discover'))
         : complete.sort(byRank);
-      return ordered.slice(0, limit).map((s) => ({ entry: s.row.entry, via: s.via }));
+      return spread(ordered, words).slice(0, limit).map((s) => ({ entry: s.row.entry, via: s.via }));
     }
     const any = rows.map((row) => score(row, relaxed, null)).filter(Boolean);
     return any
@@ -320,6 +344,21 @@ export function createMatcher(entries, related = new Map()) {
       .slice(0, limit)
       .map((s) => ({ entry: s.row.entry, via: s.via }));
   };
+}
+
+// What a "view" row is, in a reader's words, by the first part of its route.
+const VIEW_WORDS = {
+  plot: 'Plot', limits: 'Plot', 'energy-frontier': 'Plot', 'results-story': 'Story', model: '3D model', models: '3D models',
+  activities: 'Activity', fire: 'Activity', shaft: 'Activity', room: 'Activity', ride: 'Activity',
+};
+
+/** The word after a search row's name ("Experiment", "Plot"), or '' when the name already
+ * ends with it ("ATLAS detector"). */
+export function typeWord(entry) {
+  const word = entry.type === 'view'
+    ? VIEW_WORDS[String(entry.id).replace(/^view:/, '').split('/')[0]] || 'Picture'
+    : String(entry.type).replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
+  return fold(entry.name).endsWith(fold(word)) ? '' : word;
 }
 
 /** The research topics each searchable record is filed under, from the Atlas's

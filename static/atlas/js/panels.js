@@ -5,7 +5,7 @@
 
 import * as loader from './loader.js';
 import {
-  quantityText, fmtDate, fmtInterval, titleCase, specLabel, kindLabel, regionName, readerNote, statusEra, statusForTimeline, timelineAbsenceReason,
+  quantityText, fmtDate, fmtInterval, titleCase, specLabel, kindLabel, regionName, readerNote, statusEra, statusForTimeline, timelineAbsenceReason, topicFamily,
 } from './model.js';
 import * as provenance from './provenance.js';
 import { greatCircleM, initialBearing } from './geo.js';
@@ -1395,14 +1395,17 @@ async function renderTopic(id) {
   // list of derived inverse lists, which does not include topic). The link
   // does exist the other way round (`experiment.topic_ids`, `result.topic_ids`),
   // so resolve it here instead of reading a field that is always undefined.
-  const experiments = Object.values(ATLAS.experiments || {}).filter((e) => (e.topic_ids || []).includes(id));
+  const family = topicFamily(ATLAS, id);
+  const onTopic = (record) => (record.topic_ids || []).some((topicId) => family.has(topicId));
+  const experiments = Object.values(ATLAS.experiments || {}).filter(onTopic);
   const current = experiments.filter((e) => statusEra(e.status) === 'current');
   const historical = experiments.filter((e) => statusEra(e.status) === 'historical');
   const future = experiments.filter((e) => statusEra(e.status) === 'future');
   if (experiments.length) {
     // Coverage is partial, so the count is of what the Atlas holds, said as such.
     frag.appendChild(h('p', { class: 'panel-hint topic-count' },
-      `${experiments.length} experiment${experiments.length === 1 ? '' : 's'} in the Atlas study this. `
+      `${experiments.length} experiment${experiments.length === 1 ? '' : 's'} in the Atlas study this`
+      + `${family.size > 1 ? ', counting its sub-topics' : ''}. `
       + 'Their sites are lit on the globe; the rest is dimmed.'));
   }
   const counted = (title, list) => `${title} (${list.length})`;
@@ -1413,7 +1416,7 @@ async function renderTopic(id) {
   ], { lists: 'experiments' });
 
   const { list: allResults } = await loader.getResults();
-  const results = allResults.filter((r) => (r.topic_ids || []).includes(id));
+  const results = allResults.filter(onTopic);
   // Physics results first. A technology milestone (a cavern excavated, a
   // prototype's performance, a luminosity record) belongs to the topic's
   // instruments, not to what the topic has found, so it follows under its own
@@ -2142,7 +2145,8 @@ async function prepareCard(type, id, timelineState) {
       status = type === 'document' ? 'Published'
         : { announcement: 'Announced', preprint: 'Preprint', publication: 'Published' }[record.date_kind];
     } else if (type === 'topic') {
-      life = { rows: Object.values(ATLAS.experiments).filter((e) => (e.topic_ids || []).includes(id)), noun: 'Experiments' };
+      const family = topicFamily(ATLAS, id);
+      life = { rows: Object.values(ATLAS.experiments).filter((e) => (e.topic_ids || []).some((t) => family.has(t))), noun: 'Experiments' };
     } else if (type === 'institution') {
       life = { rows: (record.collaboration_ids || []).map(find).filter(Boolean), noun: 'Collaborations' };
     }

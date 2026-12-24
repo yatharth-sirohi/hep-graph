@@ -266,6 +266,18 @@ export function kindLabel(value) {
   return KIND_LABELS[value] || titleCase(value);
 }
 
+/** A topic and every topic under it: what "a result on neutrino physics" covers, oscillations
+ * and double-beta decay included. The record, its counts, the lit places and the topic filter
+ * all read a parent topic this way. */
+export function topicFamily(atlas, topicId) {
+  const family = new Set([topicId]);
+  const topics = Object.values((atlas && atlas.topics) || {});
+  for (const id of family) {
+    for (const topic of topics) if (topic.parent_id === id) family.add(topic.id);
+  }
+  return family;
+}
+
 /** The globe markers that stand for a research topic: the facilities and sites
  * of the experiments that carry it in `topic_ids` — exactly the experiments the
  * topic panel lists. (A topic record carries no experiment list of its own; the
@@ -273,11 +285,12 @@ export function kindLabel(value) {
  * in the Atlas is tagged with, which callers must treat as "nothing to
  * highlight" rather than "mute the whole globe". */
 export function topicMarkerIds(atlas, topicId) {
+  const family = topicFamily(atlas, topicId);
   const ids = new Set();
   const facilities = atlas.facilities || {};
   const sites = atlas.sites || {};
   for (const experiment of Object.values(atlas.experiments || {})) {
-    if (!(experiment.topic_ids || []).includes(topicId)) continue;
+    if (!(experiment.topic_ids || []).some((id) => family.has(id))) continue;
     for (const facilityId of experiment.facility_ids || []) {
       if (facilities[facilityId]) ids.add(facilityId);
     }

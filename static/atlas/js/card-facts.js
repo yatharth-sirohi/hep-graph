@@ -152,8 +152,14 @@ export function joinsOf(atlas, results = NONE, documents = NONE) {
   const detectors = Object.values(atlas.detectors || {});
   j.resultsByExperiment = group(results, (r) => r.experiment_ids || []);
   j.resultsByFacility = group(results, (r) => r.facility_ids || []);
-  j.resultsByTopic = group(results, (r) => r.topic_ids || []);
-  j.experimentsByTopic = group(experiments, (e) => e.topic_ids || []);
+  // A topic counts what is filed under its sub-topics too.
+  const withParents = (row) => (row.topic_ids || []).flatMap((id) => {
+    const chain = [];
+    for (let at = id; at && !chain.includes(at); at = ((atlas.topics || {})[at] || {}).parent_id) chain.push(at);
+    return chain;
+  });
+  j.resultsByTopic = group(results, withParents);
+  j.experimentsByTopic = group(experiments, withParents);
   j.detectorsBySite = group(detectors, (d) => (d.placements || []).map((p) => p.site_id));
   j.acceleratorsBySite = group(Object.values(atlas.accelerators || {}), (a) => [a.site_id]);
   j.documentsByOwner = group(documents, (d) => d.owner_ids || []);

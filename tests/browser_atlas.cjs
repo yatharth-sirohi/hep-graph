@@ -992,7 +992,8 @@ async function openResultsControls(page) {
   // navigate() silently rewrote the URL and dropped the route on cold load.
   for (const [type, meta] of Object.entries(DETAIL_ENTITIES)) {
     const typeLabel = type[0].toUpperCase() + type.slice(1);
-    const resultLabel = `${meta.name} — ${typeLabel}`;
+    // A name that already ends with its kind ("ATLAS detector") does not say it twice.
+    const resultLabel = meta.name.toLowerCase().endsWith(type) ? meta.name : `${meta.name} — ${typeLabel}`;
     const address = `/atlas/${type}/${meta.slug}`;
 
     await record(`${typeLabel} panel: search finds "${meta.name}", opens its panel, and Escape returns focus to search`, async () => {

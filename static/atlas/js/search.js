@@ -9,9 +9,8 @@
 //
 // What matches, and in what order, is searchrank.js's job.
 
-import { titleCase } from './model.js';
 import { readableName } from './tex.js';
-import { createMatcher, buildRelatedTopics } from './searchrank.js';
+import { createMatcher, buildRelatedTopics, typeWord } from './searchrank.js';
 
 // Said when a query matches nothing: the same partial-coverage honesty as every other empty state.
 export const NO_MATCH = 'No match in the Atlas. Coverage is partial, so this is not evidence the experiment doesn\u2019t exist.';
@@ -26,7 +25,8 @@ export function init({ inputEl, listEl, entries, navigate, atlas = null, results
   const statusEl = document.getElementById('search-status');
 
   function label(entry) {
-    return `${readableName(entry)} — ${titleCase(entry.type)}`;
+    const type = typeWord(entry);
+    return type ? `${readableName(entry)} — ${type}` : readableName(entry);
   }
 
   function announce(text) {
@@ -91,7 +91,15 @@ export function init({ inputEl, listEl, entries, navigate, atlas = null, results
         li.setAttribute('aria-selected', 'false');
         // One inline box, so the phone's flex rows keep the label and the note in one line of text.
         const text = document.createElement('span');
-        text.textContent = label(entry);
+        text.textContent = readableName(entry);
+        const type = typeWord(entry);
+        if (type) {
+          // The dash is for a screen reader and for copying; the eye has the small grey word.
+          text.append(
+            Object.assign(document.createElement('span'), { className: 'search-sep', textContent: ' — ' }),
+            Object.assign(document.createElement('span'), { className: 'search-type', textContent: type }),
+          );
+        }
         // A row reached through a research topic (ATLAS for "Higgs") says so, so
         // it is not mistaken for a record that has the word in its own name.
         if (reached[i]) {
