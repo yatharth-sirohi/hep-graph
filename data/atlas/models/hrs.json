@@ -1,0 +1,71 @@
+{
+  "configuration": {
+    "sources": [
+      "src:argus-lbl-major-detectors-1985"
+    ],
+    "text": "One part, not the whole detector: the superconducting magnet of the High Resolution Spectrometer at PEP."
+  },
+  "detector_id": "detector:hrs",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the magnet"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4 m",
+          "locator": "LBL-91 Supplement (1985), HRS entry, Magnet",
+          "note": "The magnet as listed; not the whole detector.",
+          "quote": "Diameter = 4 m, length = 3.8 m",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "m",
+          "value": 4,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.8 m",
+          "locator": "LBL-91 Supplement (1985), HRS entry, Magnet",
+          "note": "The magnet as listed; not the whole detector.",
+          "quote": "Diameter = 4 m, length = 3.8 m",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "m",
+          "value": 3.8,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "magnet",
+      "name": "Superconducting magnet",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "The large superconducting magnet that bends charged particles so that their momentum can be measured."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Iron pole pieces and return yoke",
+      "reason": "Their size is not given."
+    },
+    {
+      "name": "Chambers and shower counters",
+      "reason": "They sit inside the magnet."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "hrs",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}
