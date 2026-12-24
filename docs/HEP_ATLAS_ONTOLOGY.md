@@ -398,6 +398,20 @@ claims and arithmetic are validated and resolved by the same rules, and the
 existing player puts it behind a “Go deeper” disclosure in the answer. This
 keeps a short prediction while preserving the instructor’s sourced exercise.
 
+*The walk-in pages.* A step's `view` may also open a plot or an activity. The
+address is `#/view/<name>/<arg>` (no `/<arg>` when empty), and a wrong `arg` is
+the error `tour-view-arg`:
+
+| name | `arg` | must be |
+|---|---|---|
+| `plot` | `<plot>` or `<plot>/<panel>` | a published plot and, if given, one of its panels |
+| `shaft` | `<site-slug>` | a site the shaft ride offers (muon flux, depth in m and in m.w.e.) |
+| `fire` | `<detector-slug>` (`cms`, `atlas`) | a detector "Fire a particle" can use |
+| `ride` | `lhc` or `<beamline-slug>` | the proton's ride, or a beamline with a sourced baseline |
+| `powers` | empty | |
+| `room` | `<a>,<b>` | two different detector models |
+| `detector-scale` | empty | |
+
 Validator rules (`hepgraph/atlas/tours.py`, reported through `validate.py`;
 errors unless marked warn): the entity or field a reference names does not
 exist or is not sourced; a quote or locator is empty; a step has no text or

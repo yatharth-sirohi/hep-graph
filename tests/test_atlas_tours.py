@@ -185,3 +185,43 @@ def test_number_matching_reads_a_rounded_figure() -> None:
     assert not T.number_matches('1480', [1478.0])   # one: exact only
     assert not T.number_matches('295', [395.0])
     assert [t for t, _s, _e in T.number_tokens('T2K at DEAP-3600 in Run 3: 2.5 km')] == ['2.5']
+
+
+# -- the walk-in pages a step may open ------------------------------------------
+
+WALK_ARGS = {  # view name: (an arg the page shows, args it cannot show)
+    'plot': ('higgs-mass/main', ['no-such-plot', 'higgs-mass/no-such-panel', 'higgs-mass/', '']),
+    'shaft': ('snolab-underground-lab', ['cern-meyrin', 'no-such-site', '']),
+    'fire': ('cms', ['super-kamiokande', 'no-such-detector', '']),
+    'ride': ('lhc', ['no-such-beam', '']),
+    'powers': ('', ['cms']),
+    'room': ('cms,atlas', ['cms', 'cms,cms', 'cms,no-such-model', '']),
+    'detector-scale': ('', ['cms']),
+}
+
+
+def _view_issues(atlas, name, arg):
+    tour = _tour(atlas)
+    tour['steps'][0]['view'] = {'name': name, 'arg': arg}
+    return [i for i in T.validate_tour(atlas, tour, BUILD_DATE) if i.rule.startswith('tour-view')]
+
+
+def test_every_walk_in_view_is_covered() -> None:
+    assert set(WALK_ARGS) == set(T.WALK_VIEW_NAMES) <= set(T.VIEW_NAMES)
+
+
+@pytest.mark.parametrize('name', sorted(WALK_ARGS))
+def test_a_walk_in_view_takes_a_real_arg_and_refuses_a_wrong_one(atlas, name) -> None:
+    good, bad = WALK_ARGS[name]
+    assert _view_issues(atlas, name, good) == []
+    suffix = f'/{good}' if good else ''
+    assert T.step_href({'view': {'name': name, 'arg': good}}) == f'#/view/{name}{suffix}'
+    for arg in bad:
+        assert [i.rule for i in _view_issues(atlas, name, arg)] == ['tour-view-arg'], (name, arg)
+
+
+def test_a_ride_may_follow_a_beamline_and_an_unpublished_plot_is_refused(atlas) -> None:
+    assert _view_issues(atlas, 'ride', 'numi') == []
+    draft = copy.deepcopy(atlas)
+    draft.plots['higgs-mass']['status'] = 'draft'
+    assert [i.rule for i in _view_issues(draft, 'plot', 'higgs-mass')] == ['tour-view-arg']

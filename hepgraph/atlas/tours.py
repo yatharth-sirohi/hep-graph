@@ -51,6 +51,10 @@ WARNING = 'warning'
 #: of the Earth along one beamline (M2); its `arg` is the beamline slug.
 VIEW_NAMES: tuple[str, ...] = ('beam-section', 'underground', 'results-story')
 
+# ---- the walk-in pages a step may also open (plots and activities); `check_walk_view` ----
+WALK_VIEW_NAMES: tuple[str, ...] = ('plot', 'shaft', 'fire', 'ride', 'powers', 'room', 'detector-scale')
+VIEW_NAMES += WALK_VIEW_NAMES
+
 #: The entity types the app can route to (`TYPE_PREFIX` in static/atlas/js/state.js;
 #: `tests/test_atlas_tours.py` keeps the two in step).  A step may `select` only these.
 ROUTABLE_TYPES: tuple[str, ...] = (
@@ -373,6 +377,51 @@ def round_sig(value: float, digits: int) -> float:
 
 
 # ---------------------------------------------------------------------------
+# The walk-in pages a step may open
+# ---------------------------------------------------------------------------
+
+def _walk_view_problem(atlas: Any, name: str, arg: str) -> str | None:
+    """Why `/atlas/view/<name>/<arg>` would not show what it names, or None."""
+    from . import models, pages  # late: both are heavier than a tour needs
+
+    if name in ('powers', 'detector-scale'):
+        return f'{name} takes an empty argument' if arg else None
+    if name == 'plot':
+        slug, _, panel = arg.partition('/')
+        plot = atlas.plots.get(slug)
+        if plot is None:
+            return f'there is no plot {slug!r}'
+        if plot.get('status') != 'published':
+            return f'the plot {slug!r} is not published'
+        if '/' in arg and panel not in [p.get('id') for p in plot.get('panels') or []]:
+            return f'the plot {slug!r} has no panel {panel!r}'
+        return None
+    if name == 'shaft':
+        if arg and f'view/shaft/{arg}' in pages.shaft_pages(atlas.by_type('site')):
+            return None
+        return f'the shaft ride does not go to a site {arg!r}'
+    if name == 'ride':
+        if arg == 'lhc':
+            return None
+        beamline = atlas.get(f'beamline:{arg}')
+        if beamline and any(row.get('distance') for row in beamline.get('baselines') or []):
+            return None
+        return f'there is no ride {arg!r} (`lhc`, or a beamline with a sourced baseline)'
+    detectors = [slug for slug in atlas.models if atlas.has(f'detector:{slug}')]
+    if name == 'fire':
+        if arg in detectors and models.resolve(atlas.models[arg], atlas.get(f'detector:{arg}'),
+                                               atlas.get)['fire']['ok']:
+            return None
+        return f'"Fire a particle" cannot use {arg!r}'
+    if name == 'room':
+        pair = arg.split(',')
+        if len(pair) == 2 and pair[0] != pair[1] and all(slug in detectors for slug in pair):
+            return None
+        return f'the room takes two different detector models `<a>,<b>`, not {arg!r}'
+    return f'no argument rule for the view {name!r}'
+
+
+# ---------------------------------------------------------------------------
 # Validation
 # ---------------------------------------------------------------------------
 
@@ -639,6 +688,10 @@ class _Checker:
             elif view['name'] not in VIEW_NAMES:
                 self.error('tour-view', _pointer(*base, 'view', 'name'),
                            f'view name {view["name"]!r} is not one of {list(VIEW_NAMES)}')
+            elif not isinstance(view['arg'], str):
+                self.error('tour-view-arg', _pointer(*base, 'view', 'arg'), '`arg` is text (empty for a page with none)')
+            elif view['name'] in WALK_VIEW_NAMES:
+                self.check_walk_view(base, view['name'], view['arg'])
             elif view['name'] == 'underground' and view['arg'] != '':
                 self.error('tour-view-arg', _pointer(*base, 'view', 'arg'), 'underground takes an empty argument')
             elif view['name'] == 'results-story' and view['arg'] and not self.atlas.has(f'topic:{view["arg"]}'):
@@ -646,6 +699,12 @@ class _Checker:
             elif view['name'] == 'beam-section' and not self.atlas.has(f'beamline:{view["arg"]}'):
                 self.warn('tour-view-arg', _pointer(*base, 'view', 'arg'),
                           f'beam-section takes a beamline slug; there is no beamline:{view["arg"]}')
+
+    def check_walk_view(self, base: tuple, name: str, arg: str) -> None:
+        """The `arg` of a walk-in page must name something that page can show."""
+        problem = _walk_view_problem(self.atlas, name, arg)
+        if problem:
+            self.error('tour-view-arg', _pointer(*base, 'view', 'arg'), problem)
 
     def check_present(self, base: tuple, entity_id: str, record: dict, year: int) -> None:
         """A selection the timeline hides at `year` would open a blank view."""
