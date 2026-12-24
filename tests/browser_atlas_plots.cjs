@@ -561,6 +561,235 @@ const results = [];
     await context.close();
   });
 
+  // ---- the figure on a topic page (plots.md 4; correction 22) -----------------------
+  // The published bundles as the server has them, not the drafts this file builds.
+  const published = (name) => JSON.parse(fs.readFileSync(path.join(ROOT, "static", "atlas", "generated", name), "utf8"));
+  const publishedPanel = (plot, id) => {
+    const head = published(`plots/${plot}.json`).panels.find((p) => p.id === id);
+    return head.bundle ? published(head.bundle).panel : head;
+  };
+  const MIXING = "neutrino-mixing";
+  const TOPICS = {
+    "neutrino-physics": [MIXING, "theta13"], "neutrino-oscillations": [MIXING, "dm2-32"], "reactor-neutrinos": [MIXING, "theta13"],
+    "solar-neutrinos": [MIXING, "theta12"], "atmospheric-neutrinos": [MIXING, "theta23"],
+    "neutrinoless-double-beta-decay": ["double-beta-decay", "main"], "neutrino-mass-direct": ["neutrino-mass", "direct"],
+    cosmology: ["neutrino-mass", "cosmology"], cmb: ["neutrino-mass", "cosmology"], "nucleon-decay": ["proton-decay", "e-pi0"],
+    "muon-precision-physics": ["muon-g-2", "value"], "precision-and-rare-processes": ["muon-g-2", "precision"],
+    "higgs-physics": ["higgs-mass", "main"], "collider-physics": ["higgs-mass", "main"], "electroweak-physics": ["w-mass", "main"],
+    "rare-kaon-physics": ["rare-kaon-decays", "charged"], "flavor-physics": ["rare-kaon-decays", "neutral"],
+    "sterile-neutrinos": ["sterile-neutrinos", "electron"], "axions-alps": ["axion-coupling", "main"],
+    "dark-matter": ["wimp-si", "main"], "direct-dark-matter-detection": ["wimp-si", "main"],
+  };
+  const fullPage = ([plot, panel]) => (plot === "wimp-si" ? "/atlas/view/limits/wimp-si"
+    : `/atlas/view/plot/${plot}${panel === "main" ? "" : `/${panel}`}`);
+
+  /** A page on the server's own bundles, with a count of the resize observers still watching
+   * anything inside a topic figure: a chart thrown away but not destroyed keeps its own. */
+  async function openAtlas(route, { size = "desktop", block = null } = {}) {
+    const context = await browser.newContext({ viewport: SIZES[size], hasTouch: size === "phone" });
+    const page = await context.newPage();
+    page.setDefaultTimeout(60000);
+    const errors = [];
+    const fetched = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    page.on("console", (message) => { if (message.type() === "error" && !/ERR_FAILED/.test(message.text())) errors.push(message.text()); });
+    page.on("request", (request) => { const at = request.url().split("/generated/")[1]; if (at && at.startsWith("plots/")) fetched.push(at); });
+    await page.addInitScript(() => {
+      const watching = new Set();
+      const Native = window.ResizeObserver;
+      window.ResizeObserver = class extends Native {
+        observe(el) { this.target = el; watching.add(this); super.observe(el); }
+        disconnect() { watching.delete(this); super.disconnect(); }
+      };
+      window.__figureObservers = () => [...watching].filter((o) => o.target.closest(".topic-figure")).length;
+    });
+    const state = { blocked: !!block };
+    if (block) await page.route(block, (request) => (state.blocked ? request.abort() : request.continue()));
+    await page.goto(base + route);
+    return { context, page, errors, fetched, state };
+  }
+  const figureDrawn = (page) => page.locator("#detail-panel .topic-figure .ch-point").first().waitFor();
+  /** Another record in the same page, as a link does it. */
+  async function goTo(page, type, slug) {
+    await page.evaluate((url) => { window.history.pushState(null, "", url); window.dispatchEvent(new PopStateEvent("popstate")); }, `/atlas/${type}/${slug}`);
+    await page.locator(`#detail-panel[data-record="${type}:${slug}"]:not([aria-busy])`).waitFor();
+  }
+
+  await check("topic figure: every plotted topic opens with its plot under the card, the others are unchanged", async () => {
+    const topics = Object.keys(published("atlas.json").topics).map((id) => id.split(":")[1]);
+    assert.equal(topics.length, 49);
+    assert.equal(Object.keys(TOPICS).length, 21);
+    assert.deepEqual(Object.keys(TOPICS).filter((slug) => !topics.includes(slug)), []);
+    const { context, page, errors, fetched } = await openAtlas("/atlas/topic/top-physics");
+    await page.locator("#detail-panel .record-card").waitFor();
+    for (const slug of topics.filter((t) => !TOPICS[t])) {
+      await goTo(page, "topic", slug);
+      assert.equal(await page.locator(".topic-figure").count(), 0, `${slug}: no figure`);
+    }
+    assert.deepEqual(fetched, [], "a topic without a plot asks for nothing under plots/");
+    for (const [slug, [plot, id]] of Object.entries(TOPICS)) {
+      await goTo(page, "topic", slug);
+      await figureDrawn(page);
+      const panel = publishedPanel(plot, id);
+      await page.waitForFunction((n) => document.querySelectorAll(".topic-figure .ch-point").length === n, panel.points.length);
+      assert.equal(await page.locator(".topic-figure").count(), 1, slug);
+      assert.equal(await page.evaluate(() => document.querySelector("#detail-panel > .topic-figure").previousElementSibling.className), "record-card", `${slug}: right under the card`);
+      assert.equal(await page.locator(".topic-figure-lede").innerText(), panel.lede, slug);
+      const name = await page.locator(".topic-figure-name").innerText();
+      assert.ok(name.startsWith(panel.title) && (!panel.y.compact || name.includes(panel.y.label)), `${slug}: the quantity is named in full: ${name}`);
+      assert.equal(await page.locator(".topic-figure-full").getAttribute("href"), fullPage([plot, id]), slug);
+      assert.equal(await page.locator(".topic-figure-read").getAttribute("open"), null);
+      assert.ok(await page.locator("#detail-panel").evaluate((el) => el.scrollWidth <= el.clientWidth), `${slug}: no sideways scroll`);
+    }
+    await page.locator(".topic-figure-full").click();
+    await page.waitForFunction(() => location.pathname === "/atlas/view/limits/wimp-si");
+    await goTo(page, "topic", "higgs-physics");
+    await figureDrawn(page);
+    await page.locator(".topic-figure-full").click();
+    await page.waitForFunction(() => location.pathname === "/atlas/view/plot/higgs-mass");
+    await page.locator(".pp-chart .ch-svg").waitFor();
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  await check("topic figure: one live chart after ten topic changes, none after the panel closes", async () => {
+    const { context, page, errors } = await openAtlas("/atlas/topic/neutrino-oscillations");
+    await figureDrawn(page);
+    const live = await page.evaluate(() => window.__figureObservers());
+    assert.ok(live > 0, "the count sees a live chart");
+    const ten = ["solar-neutrinos", "dark-matter", "top-physics", "higgs-physics", "nucleon-decay",
+      "axions-alps", "cosmology", "sterile-neutrinos", "w-boson", "atmospheric-neutrinos"].map((s) => (s === "w-boson" ? "electroweak-physics" : s));
+    for (const slug of ten) await goTo(page, "topic", slug);
+    await figureDrawn(page);
+    assert.equal(await page.locator(".topic-figure .ch-svg").count(), 1);
+    await page.waitForFunction((n) => window.__figureObservers() === n, live);
+    await goTo(page, "experiment", "t2k");
+    await page.waitForFunction(() => window.__figureObservers() === 0);
+    await goTo(page, "topic", "higgs-physics");
+    await figureDrawn(page);
+    await page.locator("#close-detail").click();
+    await page.waitForFunction(() => window.__figureObservers() === 0);
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  await check("topic figure: the year moves the figure, which stays where it is", async () => {
+    const panel = publishedPanel("double-beta-decay", "main");
+    const { context, page, errors } = await openAtlas("/atlas/topic/neutrinoless-double-beta-decay");
+    await figureDrawn(page);
+    const live = await page.evaluate(() => window.__figureObservers());
+    const where = () => page.evaluate(() => {
+      const figure = document.querySelector("#detail-panel > .topic-figure").getBoundingClientRect();
+      const card = document.querySelector("#detail-panel > .record-card").getBoundingClientRect();
+      return { top: figure.top - card.bottom, height: figure.height };
+    });
+    const before = await where();
+    await page.locator(".topic-figure .ch-point").first().focus();
+    await page.keyboard.press("Enter");
+    const chosen = await page.locator(".topic-figure-detail").getAttribute("data-id");
+    await page.locator(".topic-figure").evaluate((el) => { el.dataset.same = "yes"; });
+    const chosenHeight = (await where()).height;
+    await page.locator("#timeline-bar input[type=range]").first().fill("2013");
+    const later = panel.points.filter((p) => Math.floor(p.year) > 2013).map((p) => p.id).sort();
+    await page.waitForFunction((n) => document.querySelectorAll(".topic-figure .ch-point.is-faded").length === n, later.length);
+    assert.equal(await page.locator(".topic-figure .ch-svg").count(), 1);
+    assert.equal(await page.locator(".topic-figure").getAttribute("data-same"), "yes", "the same figure, not a new one");
+    assert.equal(await page.locator(".topic-figure-detail").getAttribute("data-id"), chosen, "the chosen mark is kept");
+    const after = await where();
+    assert.ok(Math.abs(after.top - before.top) <= 2, `jumped from ${before.top} to ${after.top}`);
+    assert.ok(Math.abs(after.height - chosenHeight) <= 2, `grew from ${chosenHeight} to ${after.height}`);
+    await page.waitForFunction((n) => window.__figureObservers() === n, live);
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  for (const [size, slug] of [["desktop", "higgs-physics"], ["phone", "neutrino-oscillations"]]) {
+    await check(`topic figure, ${size}: a mark shows its paper's words, by pointer and keyboard`, async () => {
+      const [plot, id] = TOPICS[slug];
+      const panel = publishedPanel(plot, id);
+      const { context, page, errors } = await openAtlas(`/atlas/topic/${slug}`, { size });
+      await figureDrawn(page);
+      const mark = page.locator(".topic-figure .ch-point").last();
+      await mark.scrollIntoViewIfNeeded();
+      await mark.evaluate((el) => el.scrollIntoView({ block: "center" }));
+      const box = await mark.locator(".ch-hit").boundingBox();
+      const at = [box.x + box.width / 2, box.y + box.height / 2];
+      if (size === "phone") await page.touchscreen.tap(...at);
+      else await page.mouse.click(...at);
+      const detail = page.locator(".topic-figure-detail");
+      await detail.waitFor();
+      const shows = async () => {
+        const shownId = await detail.getAttribute("data-id");
+        const point = panel.points.find((p) => p.id === shownId);
+        const quote = await detail.locator(".quote-view").evaluate((el) => el.dataset.verbatim || el.querySelector(".quote-text").textContent.slice(1, -1));
+        assert.equal(quote, point.quote);
+        assert.ok((await detail.innerText()).includes(point.locator));
+        assert.match(await detail.locator('a[href^="https://"]').first().getAttribute("href"), /^https:\/\//);
+        return shownId;
+      };
+      await shows();
+      assert.equal(await page.locator(".topic-figure .ch-tip").isVisible(), false, "the tip no longer covers the chart");
+      // The keyboard: an arrow moves to another result, Enter shows it, Escape closes the words
+      // and not the record.
+      await page.locator(".topic-figure .ch-point[tabindex='0']").focus();
+      await page.keyboard.press("Home");
+      await page.keyboard.press("Enter");
+      const first = await page.evaluate(() => document.activeElement.dataset.id);
+      assert.equal(await shows(), first);
+      await page.keyboard.press("Escape");
+      assert.equal(await detail.isVisible(), false);
+      assert.equal(await page.locator("#detail-panel .topic-figure").count(), 1, "the record is still open");
+      if (size === "phone") {
+        for (const target of [".topic-figure-full", ".topic-figure-read summary"]) assert.ok((await page.locator(target).boundingBox()).height >= 44, target);
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "no sideways scroll");
+        assert.ok(await page.locator("#detail-panel").evaluate((el) => el.scrollWidth <= el.clientWidth), "none in the sheet");
+      }
+      assert.deepEqual(errors, []);
+      await context.close();
+    });
+  }
+
+  await check("topic figure: a blocked bundle says so with Retry; a plot the data has no bundle for is absent", async () => {
+    const { context, page, state } = await openAtlas("/atlas/topic/higgs-physics", { block: "**/generated/plots/higgs-mass.json*" });
+    await page.locator(".topic-figure", { hasText: "could not be loaded" }).waitFor();
+    assert.equal(await page.locator(".topic-figure .ch-svg").count(), 0);
+    assert.ok(await page.locator("#detail-panel details.panel-section").count() > 0, "the rest of the page is there");
+    state.blocked = false;
+    await page.getByRole("button", { name: "Retry" }).click();
+    await figureDrawn(page);
+    await context.close();
+    const without = published("manifest.json");
+    if (Array.isArray(without.bundles)) without.bundles = without.bundles.filter((name) => !name.startsWith("plots/"));
+    else for (const name of Object.keys(without.bundles)) if (name.startsWith("plots/")) delete without.bundles[name];
+    const bare = await openAtlas("/atlas/topic/top-physics");
+    await bare.page.route("**/atlas/generated/manifest.json", (request) => request.fulfill({ json: without }));
+    await bare.page.goto(`${base}/atlas/topic/higgs-physics`);
+    await bare.page.locator('#detail-panel[data-record="topic:higgs-physics"] .record-card').waitFor();
+    await bare.page.waitForLoadState("networkidle");
+    assert.equal(await bare.page.locator(".topic-figure").count(), 0);
+    assert.deepEqual(bare.errors, []);
+    await bare.context.close();
+  });
+
+  await check("experiment and result panels link to the plots they are on", async () => {
+    const index = published("plots/index.json");
+    const { context, page, errors } = await openAtlas("/atlas/experiment/super-kamiokande");
+    const expected = (table, id) => [...new Set((index[table][id] || []).map((place) => place.split("/")[0]))];
+    for (const [type, slug] of [["experiment", "super-kamiokande"], ["experiment", "cms"], ["result", Object.keys(index.results).find((id) => /admx/.test(id)).split(":")[1]]]) {
+      await goTo(page, type, slug);
+      const plots = expected(`${type}s`, `${type}:${slug}`);
+      assert.ok(plots.length, `${slug} is on a plot`);
+      const links = await page.locator('#detail-panel .beam-section-links a[href^="/atlas/view/plot"]').evaluateAll((l) => l.map((a) => a.getAttribute("href")));
+      assert.equal(links.length, plots.length > 3 ? 4 : plots.length, `${slug}: ${links}`);
+      plots.slice(0, 3).forEach((plot, i) => assert.ok(links[i].startsWith(`/atlas/view/plot/${plot}`), links[i]));
+    }
+    await page.locator('#detail-panel .beam-section-links a[href^="/atlas/view/plot"]').first().click();
+    await page.locator(".pp-chart .ch-svg").waitFor();
+    await goTo(page, "experiment", "t2k");
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
   const axePath = (process.env.NODE_PATH || "").split(":").map((dir) => path.join(dir, "axe-core", "axe.min.js")).find((file) => fs.existsSync(file));
   for (const theme of ["standard", "projector"]) {
     for (const size of ["desktop", "phone"]) {

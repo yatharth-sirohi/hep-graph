@@ -174,3 +174,25 @@
 .pp-figure .pp-recent { display: none; min-height: 44px; margin-bottom: var(--space-2); }
 .pp-figure .pp-recent[aria-pressed="true"] { border-color: var(--white); }
 @media (max-width: 599px) { .pp-figure .pp-recent { display: inline-flex; align-items: center; } }
+
+/* The figure under the record card of a topic page (views/plot-topic.js). */
+.topic-figure { margin: var(--space-4) 0; min-width: 0; }
+.topic-figure-name { margin: 0 0 var(--space-1); }
+.topic-figure-name span { display: block; color: var(--muted); font-size: var(--text-xs); }
+.topic-figure-lede { margin: 0 0 var(--space-2); font-size: var(--text-md); line-height: var(--leading-body); }
+.topic-figure-chart { min-width: 0; }
+.topic-figure-detail {
+  margin: var(--space-2) 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--teal);
+  border-radius: var(--radius);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+.topic-figure-detail[hidden] { display: none; }
+.topic-figure-detail p { margin: 0 0 var(--space-1); }
+.topic-figure-value { font-variant-numeric: tabular-nums; font-weight: 650; }
+.topic-figure-locator, .topic-figure-note { color: var(--muted); font-size: var(--text-xs); }
+.topic-figure-full { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-sm); }
+.topic-figure-read summary { min-height: 44px; box-sizing: border-box; padding: 12px 0; line-height: 20px; cursor: pointer; font-size: var(--text-sm); }   /* a list item: keeps its marker */
+.topic-figure-read p { margin: 0 0 var(--space-2); font-size: var(--text-sm); line-height: var(--leading-body); }
