@@ -516,7 +516,7 @@ async function openResultsControls(page) {
 
   await record("front door: fits a phone", async () => {
     if (process.env.HEP_ATLAS_DATA !== "generated") return;
-    for (const viewport of [{ width: 360, height: 780 }, { width: 390, height: 844 }]) {
+    for (const viewport of [{ width: 360, height: 780 }, { width: 390, height: 844 }, { width: 360, height: 640 }]) {
       const { ctx, p } = await newcomer({ viewport, ...MOBILE });
       const box = await p.evaluate(() => {
         const rect = (el) => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, b: r.bottom }; };

@@ -49,6 +49,19 @@ def test_the_results_picture_has_one_bar_for_each_year_of_results() -> None:
     assert len(bars) == len(years), "rerun: node scripts/atlas_door_pictures.cjs"
 
 
+def test_the_starred_years_are_years_of_the_atlas_landmarks() -> None:
+    """Seven gold bars, each in a year that has a result on the Results list's landmark band."""
+    results = json.loads((GENERATED / "results.json").read_text(encoding="utf-8"))
+    rows = results.get("results", results)
+    dates = {key: row["date"][:4] for key, row in rows.items() if isinstance(row, dict) and row.get("date")}
+    source = (ROOT / "static" / "atlas" / "js" / "result-types.js").read_text(encoding="utf-8")
+    landmarks = {dates[found] for found in re.findall(r"'(result:[^']+)'", source)}
+    first, last = int(min(dates.values())), int(max(dates.values()))
+    lit = re.findall(r'<rect x="([\d.]+)"[^>]*fill="#f2b441"', read("results"))
+    starred = {str(first + round((float(x) - 20.8) / (600 / (last - first + 1)))) for x in lit}
+    assert len(starred) == 7 and starred <= landmarks, sorted(starred - landmarks)
+
+
 def test_the_script_draws_the_same_pictures_every_time(tmp_path: Path) -> None:
     node = shutil.which("node")
     if not node:

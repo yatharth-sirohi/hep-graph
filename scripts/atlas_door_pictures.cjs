@@ -68,7 +68,12 @@ function underground(){
 // 4. the Atlas's own results, one bar a year, the landmark years lit (real counts)
 function resultsPic(){
  let r=JSON.parse(fs.readFileSync(path.join(bundles,'results.json')));r=Object.values(r.results||r).filter(x=>x&&x.date);
- const lit=new Set(['1956','1974','1983','1995','1998','2012','2015']);const by={};for(const x of r){const y=x.date.slice(0,4);by[y]=(by[y]||0)+1}
+ // The starred years are those of seven of the Results list's landmarks (js/result-types.js
+ // LANDMARK_IDS): neutrino, J particle, W, top quark, neutrino oscillation, Higgs, COHERENT.
+ const lit=new Set(['cowan-reines-neutrino-detection-1956','aubert-ting-j-particle-observation-1974','ua1-w-boson-observation-1983',
+  'cdf-top-quark-observation-1995','sk-atmospheric-oscillation-evidence-1998','atlas-higgs-observation-2012','coherent-observation-2017'].map(slug=>{
+   const found=r.find(x=>x.id==='result:'+slug);if(!found)throw new Error(`no result ${slug}`);return found.date.slice(0,4)}));
+ const by={};for(const x of r){const y=x.date.slice(0,4);by[y]=(by[y]||0)+1}
  const y0=Math.min(...Object.keys(by)),y1=Math.max(...Object.keys(by)),n=y1-y0+1,max=Math.max(...Object.values(by)),bw=600/n;
  let b=`<rect width="${W}" height="${H}" fill="url(#bg)"/>`;for(let i=1;i<6;i++)b+=`<path d="M20 ${350-i*58}H620" stroke="#fff" stroke-opacity=".07"/>`;
  for(let y=y0;y<=y1;y++){const c=by[y]||0;if(!c)continue;const h=c/max*270,x=20+(y-y0)*bw,on=lit.has(String(y));b+=`<rect x="${(x+.8).toFixed(1)}" y="${(350-h).toFixed(1)}" width="${(bw-1.6).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" fill="${on?'#f2b441':'url(#bar)'}"/>`;if(on)b+=`<path d="M${(x+bw/2).toFixed(1)} ${(350-h-10).toFixed(1)}V${(350-h-34).toFixed(1)}" stroke="#f2b441" stroke-width="1.5"/><path d="M0-13L3.4-4.2L12.5-4L5.4 1.8L7.8 10.6L0 5.6L-7.8 10.6L-5.4 1.8L-12.5-4L-3.4-4.2z" fill="#ffd98a" transform="translate(${(x+bw/2).toFixed(1)} ${(350-h-46).toFixed(1)})"/>`}
