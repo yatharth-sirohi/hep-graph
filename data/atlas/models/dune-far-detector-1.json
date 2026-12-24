@@ -120,15 +120,15 @@
           "approx": false,
           "confidence": "verified",
           "dimension": "length",
-          "display": "10.2 cm",
-          "locator": "arXiv:2002.03010, section on the APA frame design (figure 2.7)",
-          "note": "Depth of an anode frame. The cathode planes are drawn the same, though their panels are 3 mm sheets, held flat by frames 6 cm thick.",
-          "quote": "All hollow sections are 10.2 cm (4 in) deep with varying",
+          "display": "15 cm",
+          "locator": "arXiv:2002.03010, section 2.2.1 APA Design Parameters (page 2-26)",
+          "note": "Thickness of one anode plane assembly; its steel frame is 10.2 cm deep. The cathode planes are drawn the same, though their panels are 3 mm sheets, held flat by frames 6 cm thick.",
+          "quote": "Each APA is 6 m high, 2.3 m wide, and 15 cm thick.",
           "sources": [
             "src:dune-fd-tdr-vol-4"
           ],
           "unit": "cm",
-          "value": 10.2,
+          "value": 15,
           "verified_at": "2026-12-22"
         }
       },
@@ -136,7 +136,7 @@
       "name": "Anode and cathode planes",
       "role": "tracker",
       "shape": "plane_stack",
-      "what": "Three anode planes of fine wires collect the drifting electrons. Between them stand two cathode planes at high voltage, made of 3 mm sheets and drawn here as thick as the anode frames."
+      "what": "Three anode planes of fine wires collect the drifting electrons. Between them stand two cathode planes at high voltage, made of 3 mm sheets and drawn here as thick as the anode planes."
     },
     {
       "dims": {
@@ -191,7 +191,7 @@
     },
     {
       "name": "Readout electronics, data acquisition and calibration systems",
-      "reason": "No sizes and positions are published."
+      "reason": "Electronics sit at the top and bottom ends of the anode planes, and the data acquisition is in a separate cavern and above ground. Two neutron calibration sources, about 0.8 m wide and 1 m high, are planned at corner ports at opposite ends of the roof, but no numbers give their exact place."
     },
     {
       "name": "Detector caverns",

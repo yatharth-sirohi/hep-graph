@@ -7,7 +7,7 @@
 import * as state from '../state.js';
 import { renderEvidenceItem } from '../provenance.js';
 import {
-  WORDS, announceLayer, legendRoles, modelSubtitle, modelTitle, namedPart, stageLabel, walkNote, walkText,
+  WORDS, announceLayer, beamZero, legendRoles, modelSubtitle, modelTitle, stageLabel, walkLabel, walkNote, walkText, whereWords,
 } from '../model3d/describe.js';
 import { defaultFigures, figureWords, nextFigures } from '../model3d/figure-sizes.js';
 import { createLayerList, createLayerPanel, evidenceDetails, h, layerClaims } from '../model3d/layer-list.js';
@@ -27,13 +27,6 @@ export function ensureStyles() {
     document.head.append(link);
   });
   return styles;
-}
-
-/** "You are inside the hadron calorimeter, barrel." The part is named as the slider names it. */
-function whereWords(where, layer) {
-  if (where === 'outside') return 'You are outside the detector.';
-  if (!layer) return 'You are between parts.';
-  return `You are ${where} ${namedPart(layer.name)}.`;
 }
 
 const themeNow = () => (document.documentElement.getAttribute('data-theme') === 'projector' ? 'projector' : 'standard');
@@ -121,7 +114,7 @@ export async function mount(ctx) {
   });
   const distanceText = h('span', { class: 'm3-distance-text', 'aria-hidden': 'true' });
   const slider = h('div', { class: 'm3-slider', hidden: true }, [
-    h('label', { for: 'm3-distance' }, WORDS.distanceLabel), distance, distanceText,
+    h('label', { for: 'm3-distance' }, walkLabel(bundle)), distance, distanceText,
   ]);
   distance.addEventListener('input', () => stage?.walkTo(Number(distance.value) / 100));
 
@@ -327,7 +320,7 @@ export async function mount(ctx) {
       const entering = walk === null;
       const { fraction, distance: metres, layer, where } = event.walk;
       walk = Math.round(fraction * 100);
-      const words = walkText(metres, layer, where);
+      const words = walkText(metres, layer, where, beamZero(bundle));
       const said = whereWords(where, layer);
       distance.value = String(walk);
       distance.setAttribute('aria-valuetext', words);
@@ -454,7 +447,7 @@ export async function mount(ctx) {
     if (bundle.size_note) notes.push(bundle.size_note);
     if (walk !== null && stage) {
       const { distance: metres, where } = stage.walkState();
-      notes.push(walkNote(metres, where, bundle.template));
+      notes.push(walkNote(metres, where, beamZero(bundle)));
     }
     const used = new Set(shown.flatMap((l) => layerClaims(bundle, l).flatMap((c) => c.sourceIds ?? [])));
     try {

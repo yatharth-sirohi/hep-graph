@@ -512,6 +512,26 @@ console.log(JSON.stringify({ side, end, svg, fixed, path, all: all.map((a) => ({
         assert drawing["width"] <= 336 and not re.search(r"NaN|Infinity|undefined", drawing["svg"])
 
 
+def test_walk_words_say_in_only_for_a_part_that_holds_the_walker() -> None:
+    got = _node(r"""
+const lhcb = { template: 'forward-spectrometer', frame: { origin: 'The collision point. z points along the beam.' } };
+const tank = { name: 'Tank of one station' };
+console.log(JSON.stringify([
+  D.walkText(4.7, tank, 'facing'), D.walkText(4.7, tank, 'inside'),
+  D.walkText(14, { name: 'Muon station M1' }, 'facing', D.beamZero(lhcb)),
+  D.walkNote(14, 'facing', D.beamZero(lhcb)), D.walkLabel(lhcb), D.beamZero({ template: 'collider-barrel' }),
+]));
+""", _bundles())
+    assert got == [
+        "4.7 m, facing the tank of one station",
+        "4.7 m, in the tank of one station",
+        "Looking at a point 14 m from the collision point",
+        "Seen from beside the beam line, looking at a point 14 m from the collision point.",
+        "Place along the beam",
+        None,
+    ]
+
+
 def test_shared_words() -> None:
     got = _node(r"""
 const b = input.collider;
@@ -525,8 +545,8 @@ console.log(JSON.stringify([
   // down a beam line the eye faces the part, it is not in it
   D.walkText(0, { name: 'Main spectrometer vessel' }, 'facing'), D.walkText(1, null, 'facing'),
   D.walkText(2, { name: 'LXe target' }, 'inside'),
-  D.walkNote(0, 'facing', 'long-spectrometer'), D.walkNote(3, 'inside', 'collider-barrel'),
-  D.walkNote(900, 'outside', 'surface-array'),
+  D.walkNote(0, 'facing', 'the centre'), D.walkNote(3, 'inside'),
+  D.walkNote(900, 'outside'),
   D.listHeading('long-spectrometer'), D.listHeading('string-array'), D.listHeading('collider-barrel'),
   D.modelSubtitle({ ...b, size_text: 'about 12 m long, about 12 m across' }),
 ]));
@@ -555,6 +575,38 @@ console.log(JSON.stringify([
     ]
 
 
+def test_the_slider_and_the_line_above_it_name_the_same_place_in_every_flagship() -> None:
+    """Every part of every layered model, from inside, facing and outside, on both kinds of walk."""
+    records = [json.loads(path.read_text(encoding="utf-8"))
+               for path in sorted((ROOT / "data" / "atlas" / "models").glob("*.json"))]
+    flagships = [r for r in records if r.get("level") == "layered"]
+    assert len(flagships) >= 12
+    got = _node(r"""
+console.log(JSON.stringify(input.flatMap((m) => {
+  const zero = D.beamZero(m);
+  return ['inside', 'facing', 'outside'].flatMap((where) => [null, ...m.layers].map((layer) => (
+    [m.template, where, layer?.name ?? null, D.walkText(3, layer, where, zero), D.whereWords(where, layer), zero])));
+})));
+""", [{"template": r["template"], "frame": r.get("frame"), "layers": [{"name": l["name"]} for l in r["layers"]]}
+      for r in flagships])
+    beams = 0
+    for template, where, name, slider, line, zero in got:
+        assert line.startswith("You are ") and line.endswith("."), line
+        if template.endswith("-spectrometer"):
+            beams += 1
+            assert zero and slider == f"Looking at a point 3 m from {zero}", slider
+            continue
+        assert zero is None
+        said = slider.removeprefix("3 m, ")
+        if where == "outside":
+            assert (said, line) == ("outside the detector", "You are outside the detector.")
+        elif name is None:
+            assert (said, line) == ("between parts", "You are between parts.")
+        else:
+            assert line == f"You are {said.replace('in ', 'inside ', 1) if where == 'inside' else said}."
+    assert beams, "a spectrometer is among the flagships"
+
+
 def test_the_slider_says_in_a_part_only_from_inside_it() -> None:
     got = _node(r"""
 const part = { name: 'Pixel tracker, barrel' };
@@ -567,7 +619,7 @@ console.log(JSON.stringify(['inside', 'facing', 'outside'].flatMap((w) => [D.wal
     ]
     assert not [text for text in got[2:] if "in the" in text]
     view = (ATLAS / "js" / "views" / "model.js").read_text(encoding="utf-8")
-    assert "walkText(metres, layer, where)" in view
+    assert "walkText(metres, layer, where, beamZero(bundle))" in view
 
 
 def test_a_picture_saved_from_outside_does_not_say_inside() -> None:
@@ -577,7 +629,7 @@ def test_a_picture_saved_from_outside_does_not_say_inside() -> None:
         "Seen from outside the detector, 9.5 m from the centre.",
     ]
     view = (ATLAS / "js" / "views" / "model.js").read_text(encoding="utf-8")
-    assert "walkNote(metres, where, " in view
+    assert "walkNote(metres, where, beamZero(bundle))" in view
 
 
 def test_a_cylinder_is_left_by_radius_not_by_the_corner_of_its_box() -> None:

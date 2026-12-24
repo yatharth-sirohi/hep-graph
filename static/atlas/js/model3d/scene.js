@@ -123,9 +123,9 @@ export function walkPose(bundle, fraction) {
   if (kind === 'beam') {
     const along = fraction * max[2];
     const [w, h] = half;
-    return {
-      eye: [0.75 * w, 0.65 * h, along - 1.6 * w], at: [0, 0, along + 1.2 * w], distance: along,
-    };
+    // the distance told to the reader is that of the point looked at
+    const ahead = along + 1.2 * w;
+    return { eye: [0.75 * w, 0.65 * h, along - 1.6 * w], at: [0, 0, ahead], distance: ahead };
   }
   const direction = unitVector(OUT[bundle.template] ?? OUT_UPRIGHT);
   let centre = [0, 0, 0];

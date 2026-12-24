@@ -184,19 +184,41 @@ export function namedPart(name) {
   return `the ${/^[A-Z][a-z]+ [A-Z][a-z]/.test(name) ? name : lowerFirst(name)}`;
 }
 
-/** The slider's value in words while walking. `where` is walkState's ('inside', 'facing' or
- * 'outside'): a part is one the eye is "in" only when it holds the eye. */
-export function walkText(distance, layer, where = 'inside') {
-  const part = layer ? `${where === 'inside' ? 'in' : 'facing'} ${namedPart(layer.name)}` : 'between parts';
-  return `${formatMetres(distance)}, ${where === 'outside' ? 'outside the detector' : part}`;
+/** Down a spectrometer's beam, what the walk's distances are measured from, in the words of the
+ * model's frame ("the collision point"); null for every other template. */
+export function beamZero(bundle) {
+  if (!SPECTROMETERS.has(bundle.template)) return null;
+  const words = bundle.frame?.origin?.split(/[.;](?:\s|$)/)[0];
+  return words ? words[0].toLowerCase() + words.slice(1) : 'the zero of the model';
 }
 
-/** The note added to a picture saved while walking (`where` as in walkText). Down a beam line
- * the distance is that of the point looked at, and the eye is beside the line. */
-export function walkNote(distance, where = 'inside', template) {
-  const from = `${formatMetres(distance)} from the centre`;
-  if (/-spectrometer$/.test(template ?? '')) return `Seen from beside the beam line, looking at a point ${from}.`;
-  return `Seen from ${where === 'outside' ? 'outside the detector' : 'inside'}, ${from}.`;
+/** The label of the walk's slider. */
+export const walkLabel = (bundle) => (beamZero(bundle) ? 'Place along the beam' : WORDS.distanceLabel);
+
+/** The line that says where the walker is: "You are inside the hadron calorimeter, barrel."
+ * `where` is walkState's ('inside', 'facing' or 'outside'). */
+export function whereWords(where, layer) {
+  if (where === 'outside') return 'You are outside the detector.';
+  if (!layer) return 'You are between parts.';
+  return `You are ${where} ${namedPart(layer.name)}.`;
+}
+
+/** The slider's value in words while walking, agreeing with whereWords: a part is one the eye
+ * is "in" only when it holds the eye. Down a beam (`zero`: beamZero) the distance is that of
+ * the point looked at and stands alone: the part faced may be metres nearer. */
+export function walkText(distance, layer, where = 'inside', zero = null) {
+  const metres = formatMetres(distance);
+  if (zero) return `Looking at a point ${metres} from ${zero}`;
+  if (where === 'outside') return `${metres}, outside the detector`;
+  return `${metres}, ${layer ? `${where === 'inside' ? 'in' : 'facing'} ${namedPart(layer.name)}` : 'between parts'}`;
+}
+
+/** The note added to a picture saved while walking (`where` and `zero` as in walkText). Down a
+ * beam the eye is beside the line, so the picture is not said to be taken from inside. */
+export function walkNote(distance, where = 'inside', zero = null) {
+  const metres = formatMetres(distance);
+  if (zero) return `Seen from beside the beam line, looking at a point ${metres} from ${zero}.`;
+  return `Seen from ${where === 'outside' ? 'outside the detector' : 'inside'}, ${metres} from the centre.`;
 }
 
 /** The roles present in a set of layers, in legend order: [{role, label}]. */
