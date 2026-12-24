@@ -206,6 +206,7 @@ const PHONE = { viewport: { width: 360, height: 780 }, hasTouch: true, isMobile:
       return { title: share(90, 130), citation: share(canvas.height - 90, 60) };
     });
     assert.ok(ink.title > 0.02 && ink.citation > 0.02, `ink ${JSON.stringify(ink)}`);
+    assert.ok(last.texts.includes(last.timeline), 'the timeline year is printed');
     return { words: last.texts.join(' '), last, size };
   }
 

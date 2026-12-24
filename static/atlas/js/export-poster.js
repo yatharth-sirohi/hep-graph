@@ -12,6 +12,7 @@ const MARGIN = 100;
 const SOURCE_PX = 34;
 const SOURCE_MIN_PX = 22;
 const SOURCES_SHARE = 0.28; // of the sheet's height, at most
+const ABOUT_ROWS = 14;
 const SOURCE_LINE = /^(Sources?:|Geometry:|Figure:|Basemap )/;
 
 /** Lines of at most `width` pixels; a word longer than that (an address) is cut. */
@@ -44,6 +45,7 @@ function linksOnScreen() {
   const seen = new Map();
   for (const a of document.querySelectorAll('#view-host:not(.hidden) a[href^="http"], #detail-panel:not(.hidden) a[href^="http"]')) {
     if (a.hostname === window.location.hostname || seen.has(a.href)) continue;
+    if (a.textContent.trim() === 'PDF') continue; // the second link of a paper already listed
     seen.set(a.href, `Source: ${a.textContent.trim().replace(/\s+/g, ' ')}. ${a.href}`);
   }
   return [...seen.values()];
@@ -89,7 +91,7 @@ export function posterWords(kind, notes, footerLines, address, links = []) {
   if (!sources.length) sources = links;
   if (!sources.length) {
     sources = [kind === 'figure'
-      ? `Each value in this figure is listed with its source and quote at ${address}`
+      ? `The records this figure is drawn from list their sources; open them from ${address}`
       : 'Positions and names come from the records of the HEP Atlas; each record lists its sources.'];
   }
   return { about, sources };
@@ -149,11 +151,20 @@ export async function composePoster(info, {
   // Title, what it is, the size.
   let y = MARGIN + 100;
   let px = 120;
+  // The timeline's year stands at the right, as on a slide: what is drawn depends on it.
+  const { label: whenLabel, value: when } = info.timeline;
   ctx.font = `700 ${px}px ${family}`;
-  while (px > 64 && ctx.measureText(info.title).width > inner) { px -= 4; ctx.font = `700 ${px}px ${family}`; }
-  for (const line of wrap(ctx, info.title, inner)) { write(line, MARGIN, y, 700, px, ink); y += px * 1.15; }
+  const whenWidth = ctx.measureText(when).width;
+  ctx.font = `500 36px ${family}`;
+  const labelWidth = ctx.measureText(whenLabel).width;
+  write(when, W - MARGIN - whenWidth, y, 700, px, ink);
+  write(whenLabel, W - MARGIN - labelWidth, y + 60, 500, 36, muted);
+  const beside = inner - Math.max(whenWidth, labelWidth) - 80; // the room left of it
+  ctx.font = `700 ${px}px ${family}`;
+  while (px > 64 && ctx.measureText(info.title).width > beside) { px -= 4; ctx.font = `700 ${px}px ${family}`; }
+  for (const line of wrap(ctx, info.title, beside)) { write(line, MARGIN, y, 700, px, ink); y += px * 1.15; }
   ctx.font = `500 52px ${family}`;
-  for (const line of wrap(ctx, info.subtitle, inner)) { write(line, MARGIN, y - 20, 500, 52, muted); y += 64; }
+  for (const line of wrap(ctx, info.subtitle, beside)) { write(line, MARGIN, y - 20, 500, 52, muted); y += 64; }
   if (big.poster?.size && !info.subtitle.includes(big.poster.size)) { // (not said twice)
     ctx.font = `700 62px ${family}`;
     for (const line of wrap(ctx, big.poster.size, inner)) { write(line, MARGIN, y + 4, 700, 62, ink); y += 78; }
@@ -169,7 +180,14 @@ export async function composePoster(info, {
   const gap = 60;
   const columnWidth = (inner - gap * (columns - 1)) / columns;
   ctx.font = `500 36px ${family}`;
-  const aboutRows = about.flatMap((line) => wrap(ctx, line, inner)).slice(0, 14);
+  let aboutRows = about.flatMap((line) => wrap(ctx, line, inner));
+  if (aboutRows.length > ABOUT_ROWS) { // (cut between notes, and say so)
+    let keep = about.length;
+    do {
+      keep -= 1;
+      aboutRows = [...about.slice(0, keep), `…and ${about.length - keep} more, at ${address}`].flatMap((line) => wrap(ctx, line, inner));
+    } while (keep > 0 && aboutRows.length > ABOUT_ROWS);
+  }
   const set = setSources(ctx, family, sources, columns, columnWidth, H * SOURCES_SHARE - aboutRows.length * 46, address);
   const legend = big.poster?.legend || [];
   const perRow = landscape ? 6 : 3;
@@ -203,6 +221,12 @@ export async function composePoster(info, {
     write(line, MARGIN + column * (columnWidth + gap), y + (i % set.per) * set.lead, 400, set.px, muted);
   });
   write(citation, MARGIN, H - MARGIN / 2, 500, 34, ink);
+  if (!citation.includes(`${address} `)) { // where to open this view
+    const room = inner - ctx.measureText(citation).width - gap;
+    let small = 34;
+    while (small > 20 && ctx.measureText(address).width > room) { small -= 2; ctx.font = `500 ${small}px ${family}`; }
+    write(address, W - MARGIN - ctx.measureText(address).width, H - MARGIN / 2, 500, small, ink);
+  }
 
   return {
     canvas,

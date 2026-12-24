@@ -6,9 +6,9 @@
 
 import { figureWords, nextFigures } from '../model3d/figure-sizes.js';
 import * as state from '../state.js';
-import { WORDS, announceLayer } from '../model3d/describe.js';
+import { WORDS, announceLayer, legendRoles } from '../model3d/describe.js';
 import { createLayerList, createLayerPanel, h, layerClaims } from '../model3d/layer-list.js';
-import { stageColours } from '../model3d/palette.js';
+import { roleColour, stageColours } from '../model3d/palette.js';
 import { ensureStyles } from './model.js';
 import { TEMPLATE_WORDS } from './models-list.js';
 import {
@@ -424,7 +424,9 @@ export async function mount(ctx) {
     const holder = h('div', { class: 'export-holder', 'aria-hidden': 'true' });
     holder.append(svg);
     document.body.append(holder);
-    return { figures: [svg], notes, release: () => holder.remove() };
+    const legend = legendRoles(bundles.flatMap((m) => m.layers))
+      .map(({ role, label }) => ({ colour: roleColour(role, themeNow()), label }));
+    return { figures: [svg], notes, poster: { legend }, release: () => holder.remove() };
   }
 
   // ------------------------------------------------------------------ the 3D stage

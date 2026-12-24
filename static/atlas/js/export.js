@@ -100,6 +100,13 @@ function panelHeading() {
   return heading ? heading.textContent.trim() : '';
 }
 
+/** Where this view opens: a view, a local map, a record beside the globe, or the globe itself. */
+function posterAddress(info) {
+  const { entity } = state.get();
+  if (info.viewRoute) return `${SITE_ADDRESS}/view/${info.viewRoute}`;
+  return entity ? `${SITE_ADDRESS}/${entity.type}/${entity.slug}` : SITE_ADDRESS;
+}
+
 /** What the picture is of: its kind, title, a line under the title, the timeline words,
  * and the file name. */
 function describeView(options = {}) {
@@ -937,7 +944,7 @@ export async function composeView(options = {}) {
     await ensureFonts();
     result = await poster.composePoster(info, {
       compose: (more) => compose(info, { ...options, preset: 'slide', bands: false, ...more }),
-      citation: citationLine(), date: todayISO(), address: `${SITE_ADDRESS}/view/${info.viewRoute || ''}`,
+      citation: citationLine(), date: todayISO(), address: posterAddress(info),
       fontFamily: fontFamily(),
     });
     info.filename = info.filename.replace(/\.png$/, '_poster.png');

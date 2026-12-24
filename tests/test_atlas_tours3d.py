@@ -240,10 +240,10 @@ globalThis.document = {
 const { composePoster, LONG_SIDE, SHORT_SIDE } = await import(`${process.argv[1]}/export-poster.js`);
 const out = [];
 for (const c of input) {
-  const made = await composePoster({ kind: 'figure', title: c.title, subtitle: 'What it is' }, {
+  const made = await composePoster({ kind: 'figure', title: c.title, subtitle: 'What it is', timeline: { label: 'Timeline year', value: '1975' } }, {
     compose: async () => ({
       canvas: { width: c.width, height: c.height },
-      notes: ['A note about the figure.', ...c.sources],
+      notes: ['A note about the figure.', ...(c.notes || []), ...c.sources],
       poster: { size: '21.6 m long', legend: c.legend },
     }),
     citation: 'HEP Atlas, the citation line', address: 'atlas.invalid/view/x', fontFamily: 'x',
@@ -267,6 +267,8 @@ def test_the_poster_sheet_holds_the_picture_and_every_word() -> None:
         {'title': 'A wide picture', 'width': 3800, 'height': 1900, 'sources': some, 'legend': legend},
         {'title': 'A tall picture', 'width': 1500, 'height': 2600, 'sources': some, 'legend': legend},
         {'title': 'A very long list ' * 8, 'width': 3800, 'height': 2400, 'sources': many, 'legend': legend},
+        {'title': 'Many notes', 'width': 3800, 'height': 2400, 'sources': some, 'legend': legend,
+         'notes': [f'Note number {i}.' for i in range(30)]},
     ]
     sheets = _node(POSTER_SCRIPT, cases)
     for case, sheet in zip(cases, sheets):
@@ -286,6 +288,11 @@ def test_the_poster_sheet_holds_the_picture_and_every_word() -> None:
             assert not inside, f'words over the picture: {word["words"]}'
         words = ' '.join(sheet['texts'])
         for wanted in (case['title'].split()[0], 'What it is', '21.6 m long', 'Role 7', 'A note about the figure.',
-                       'Sources', 'Paper number 0', 'HEP Atlas, the citation line'):
+                       'Sources', 'Paper number 0', 'HEP Atlas, the citation line', '1975', 'Timeline year'):
             assert wanted in words, wanted
+    assert '…and 18 more, at atlas.invalid/view/x' in ' '.join(sheets[3]['texts']), 'notes left out are counted'
+    for sheet in sheets:
+        assert sheet['texts'][-1] == 'atlas.invalid/view/x', 'where to open the view'
+        year = next(w for w in sheet['written'] if w['words'] == '1975')
+        assert all(w['right'] < year['x'] for w in sheet['written'] if w is not year and w['y'] == year['y']), 'beside the title'
     assert 'more, listed at atlas.invalid/view/x' in ' '.join(sheets[2]['texts']), 'a list too long says so'
