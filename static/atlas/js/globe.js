@@ -201,6 +201,42 @@ function greatCircleDeg(aLat, aLon, bLat, bLon) {
 }
 
 // ---- beam helpers --------------------------------------------------------------
+/** What a beam is called in a few letters: "CNGS", "NuMI", "K2K", else its name without "beamline". */
+export function beamShortName(beamline) {
+  const short = (beamline.aliases || []).find((name) => name.length <= 6) || (/\(([A-Z0-9]{2,6})\)/.exec(beamline.name) || [])[1];
+  return short || beamline.name.replace(/\s*\(.*?\)/g, '').replace(/\s+beam(line)?s?$/i, '');
+}
+
+/** The beamlines that belong to what is open, or null when nothing is (every beam is then drawn).
+ * `experimentIds` are a result's experiments. */
+export function relatedBeams(id, experimentIds, atlas) {
+  if (!id) return null;
+  const beamlines = Object.values(atlas.beamlines || {});
+  const experiments = new Set(experimentIds);
+  const [type] = id.split(':');
+  const record = type === 'topic' ? (atlas.topics || {})[id] : (atlas[`${type}s`] || atlas[type === 'facility' ? 'facilities' : ''] || {})[id];
+  if (type === 'experiment') experiments.add(id);
+  if (type === 'collaboration') for (const e of (record && record.experiment_ids) || []) experiments.add(e);
+  if (type === 'detector') for (const e of Object.values(atlas.experiments || {})) if ((e.detector_ids || []).includes(id)) experiments.add(e.id);
+  if (type === 'topic') {
+    const below = new Set([id]);
+    for (let grew = true; grew;) {
+      grew = false;
+      for (const t of Object.values(atlas.topics || {})) if (below.has(t.parent_id) && !below.has(t.id)) { below.add(t.id); grew = true; }
+    }
+    for (const e of Object.values(atlas.experiments || {})) if ((e.topic_ids || []).some((t) => below.has(t))) experiments.add(e.id);
+  }
+  const sites = (b) => [...(b.near_detector_site_ids || []), ...(b.far_detector_site_ids || []),
+    ...(b.baselines || []).flatMap((row) => [row.from_site_id, row.to_site_id])];
+  return new Set(beamlines.filter((b) => b.id === id
+    || b.accelerator_id === id
+    || (type === 'facility' && b.facility_id === id)
+    || (type === 'site' && sites(b).includes(id))
+    || (b.experiment_ids || []).some((e) => experiments.has(e))
+    || [...experiments].some((e) => (((atlas.experiments || {})[e] || {}).beamline_ids || []).includes(b.id)))
+    .map((b) => b.id));
+}
+
 // A baseline row is `{ from_site_id, to_site_id, distance: { value, unit, display,
 // approx }, status? }`. The globe never invents a distance: the label formats the
 // recorded value (the full `display`, with its uncertainty, is in the panel and the
@@ -908,6 +944,7 @@ export function createGlobe(container, {
           toName,
           distanceDisplay: baseline.distance ? baseline.distance.display || distanceText : '',
           nameText: `${source} → ${far}`,
+          beamName: beamShortName(beamline),
           distanceText,
         });
       });
@@ -935,8 +972,8 @@ export function createGlobe(container, {
 
   /** The beam arc's state for the current timeline selection: null when its
    * beamline had not yet begun then (the arc is not drawn), else the status it is
-   * drawn in. A beam that has ended stays on the globe as a completed one — CNGS
-   * and K2K are history, not absent — while a baseline row's own status wins over
+   * drawn in. A beam that ended before the selected year is drawn, as a completed
+   * one, only while it (or an experiment of it) is open, while a baseline row's own status wins over
    * its beamline's: the Hyper-K arm is under construction while the beamline it
    * hangs from is running. */
   function beamStatus(arc) {
@@ -947,6 +984,8 @@ export function createGlobe(container, {
       if (present) {
         status = present.status;
       } else if (timelineAbsenceReason(beamline.state_segments, filterTimelineState()) === 'ended') {
+        // A beam that ended before the selected year is drawn only when it is what is open.
+        if (!selection.beamlineIds.has(beamline.id)) return null;
         status = ENDED_STATUSES.has(beamline.status) ? beamline.status : 'completed';
       } else {
         // Not yet built in the selected year: drawn only for the beam a panel is
@@ -1081,7 +1120,7 @@ export function createGlobe(container, {
     pill.setAttribute('role', 'button');
     pill.setAttribute('tabindex', '0');
     const phrase = arc.statusPhrase ? `, ${arc.statusPhrase}` : '';
-    const text = `${arc.nameText}${arc.distanceText ? ` · ${arc.distanceText}` : ''}${arc.statusPhrase ? ` · ${arc.statusPhrase}` : ''}`;
+    const text = `${arc.beamName}: ${arc.nameText}${arc.distanceText ? ` · ${arc.distanceText}` : ''}${arc.statusPhrase ? ` · ${arc.statusPhrase}` : ''}`;
     const aria = `${arc.beamline.name}: ${arc.fromName} to ${arc.toName}`
       + `${arc.distanceDisplay ? `, ${arc.distanceDisplay} baseline` : ''}${phrase}. Press Enter to open the beamline.`;
     pill.setAttribute('aria-label', aria);
@@ -1093,7 +1132,7 @@ export function createGlobe(container, {
     long.textContent = text;
     const short = document.createElement('span');
     short.className = 'bl-short';
-    short.textContent = arc.distanceText || arc.nameText;
+    short.textContent = [arc.beamName, arc.distanceText].filter(Boolean).join(' · ');
     pill.appendChild(long);
     pill.appendChild(short);
     const leader = document.createElement('span');
@@ -1439,6 +1478,9 @@ export function createGlobe(container, {
     beamEls.clear();
     const beamLayer = [];
     for (const arc of beamArcs) {
+      // With a record, a topic or a tour step open, only its own beams are drawn: a long bright
+      // line that has nothing to do with it is otherwise the loudest thing on the map.
+      if (selection.relatedBeams && !selection.relatedBeams.has(arc.beamline.id)) continue;
       const status = beamStatus(arc);
       if (status == null) continue; // the beamline did not exist in the selected year
       placeBeamArc(arc);
@@ -2382,10 +2424,11 @@ export function createGlobe(container, {
      * collaboration mode where setCollaboration() owns the camera — flies there.
      * Selecting what is already selected does nothing, so re-rendering the panel
      * (a filter or a timeline move) never yanks the camera back. */
-    select(id, { fly = true } = {}) {
+    select(id, { fly = true, experimentIds = [] } = {}) {
       const next = id || null;
       if (next === selection.id) return;
       selection = resolveSelection(next);
+      selection.relatedBeams = relatedBeams(next, experimentIds || [], atlas);
       if (next) stopAutoRotate();
       rebuildVisibleLayer();
       if (next && fly) flyToSelection();

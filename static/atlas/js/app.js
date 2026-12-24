@@ -665,7 +665,11 @@ async function main() {
       const entity = selectionFor(current.entity);
       const cameraOwnedByCollaboration = current.mode === 'collab'
         && !!current.entity && current.entity.type === 'collaboration';
-      globeApi.select(entity, { fly: !cameraOwnedByCollaboration && !tourPlayer.ownsCamera() });
+      globeApi.select(entity, {
+        fly: !cameraOwnedByCollaboration && !tourPlayer.ownsCamera(),
+        // A result's beams are those of its experiments (the globe holds no results).
+        experimentIds: (resultsBundle.byId.get(entity) || {}).experiment_ids,
+      });
     }
 
     timeline.syncFromState(current);
