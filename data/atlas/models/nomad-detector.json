@@ -1,0 +1,85 @@
+{
+  "configuration": {
+    "sources": [
+      "src:nomad-detector-drift-chambers-2001"
+    ],
+    "text": "The space inside NOMAD's dipole magnet. The long side is drawn along the beam, a reading of the printed volume. The magnet itself and detectors outside it are not drawn."
+  },
+  "detector_id": "detector:nomad-detector",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the magnet's internal volume"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.5 m",
+          "locator": "arXiv:hep-ex/0104012, section 2.2",
+          "note": "Internal volume of the dipole magnet, printed as 7 × 3.5 × 3.5 m3. Taken across the beam.",
+          "quote": "It is placed in a dipole magnet of internal volume 7 × 3.5 × 3.5 m3 operated at 0.4 Tesla.",
+          "sources": [
+            "src:nomad-detector-drift-chambers-2001"
+          ],
+          "unit": "m",
+          "value": 3.5,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "7 m",
+          "locator": "arXiv:hep-ex/0104012, section 2.2",
+          "note": "Internal volume of the dipole magnet, printed as 7 × 3.5 × 3.5 m3. The paper names no axis: the long side is taken along the beam.",
+          "quote": "It is placed in a dipole magnet of internal volume 7 × 3.5 × 3.5 m3 operated at 0.4 Tesla.",
+          "sources": [
+            "src:nomad-detector-drift-chambers-2001"
+          ],
+          "unit": "m",
+          "value": 7,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.5 m",
+          "locator": "arXiv:hep-ex/0104012, section 2.2",
+          "note": "Internal volume of the dipole magnet, printed as 7 × 3.5 × 3.5 m3. Taken across the beam.",
+          "quote": "It is placed in a dipole magnet of internal volume 7 × 3.5 × 3.5 m3 operated at 0.4 Tesla.",
+          "sources": [
+            "src:nomad-detector-drift-chambers-2001"
+          ],
+          "unit": "m",
+          "value": 3.5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "outline",
+      "name": "Space inside the dipole magnet",
+      "role": "tracker",
+      "shape": "box",
+      "what": "The drift chambers, which are also the neutrino target, and the detectors behind them sit in this magnetised space."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Magnet coils and yoke",
+      "reason": "The paper read here gives only the internal volume."
+    },
+    {
+      "name": "Front calorimeter and muon chambers",
+      "reason": "They stand outside this space and their overall sizes are not sourced here."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "nomad-detector",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

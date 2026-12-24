@@ -1,0 +1,47 @@
+{
+  "configuration": {
+    "sources": [
+      "src:troitsk-nu-mass-detector-detritiation-2020"
+    ],
+    "text": "The larger spectrometer vessel now in use at Troitsk, with its total length. The tritium source beside it is not drawn."
+  },
+  "detector_id": "detector:troitsk-nu-mass-detector",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the spectrometer"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "from_spec": "main_spectrometer_diameter"
+        },
+        "length": {
+          "from_spec": "main_spectrometer_length"
+        }
+      },
+      "id": "outline",
+      "name": "Electrostatic spectrometer",
+      "role": "support",
+      "shape": "tube",
+      "what": "A vacuum vessel whose electric field lets only the fastest electrons from tritium decay through to a detector."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Gaseous tritium source and pumping",
+      "reason": "It stands beside the spectrometer; its overall size is not drawn."
+    },
+    {
+      "name": "Electrode and superconducting magnets",
+      "reason": "This outline shows the vessel only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "troitsk-nu-mass-detector",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

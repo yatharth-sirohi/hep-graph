@@ -1,0 +1,71 @@
+{
+  "configuration": {
+    "sources": [
+      "src:colliders2-padme-commissioning-arxiv"
+    ],
+    "text": "One part, not the whole detector: PADME's main calorimeter. The target, dipole magnet, vacuum chamber and other detectors are not drawn."
+  },
+  "detector_id": "detector:padme",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the calorimeter"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "230 mm",
+          "locator": "arXiv:2205.03430, section 3.2",
+          "note": "Length of the crystals, which lie along the beam.",
+          "quote": "616 scintillating bismuth germanate (BGO) crystals each of dimensions 21 × 21 × 230 mm3",
+          "sources": [
+            "src:colliders2-padme-commissioning-arxiv"
+          ],
+          "unit": "mm",
+          "value": 230,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 29 cm",
+          "locator": "arXiv:2205.03430, section 3.2",
+          "note": "External radius of the electromagnetic calorimeter.",
+          "quote": "the external radius is approximately 29 cm",
+          "sources": [
+            "src:colliders2-padme-commissioning-arxiv"
+          ],
+          "unit": "cm",
+          "value": 29,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "outline",
+      "name": "Electromagnetic calorimeter",
+      "role": "em_calorimeter",
+      "shape": "tube",
+      "what": "A disc of 616 bismuth germanate crystals that measures the photons made when positrons hit the target."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Central square hole",
+      "reason": "A round solid is drawn; the hole of 5 × 5 crystals is left out."
+    },
+    {
+      "name": "Target, magnet, vetoes and small-angle calorimeter",
+      "reason": "No overall size of the set-up is printed in the papers read."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "padme",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

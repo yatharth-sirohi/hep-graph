@@ -63,7 +63,8 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:troitsk-nu-mass-1108-5034",
-    "src:troitsk-nu-mass-1504-00544"
+    "src:troitsk-nu-mass-1504-00544",
+    "src:troitsk-nu-mass-detector-detritiation-2020"
   ],
   "specs": {
     "energy_resolution": {
@@ -87,6 +88,36 @@
       ],
       "value": "3H",
       "verified_at": "2026-10-26"
+    },
+    "main_spectrometer_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "2.75 m",
+      "locator": "arXiv:2012.03752, section \"Spectrometer\"",
+      "note": "Outer diameter of the spectrometer vessel.",
+      "quote": "The spectrometer outer diameter is 2.75 m, the cylindrical part length is 6 m",
+      "sources": [
+        "src:troitsk-nu-mass-detector-detritiation-2020"
+      ],
+      "unit": "m",
+      "value": 2.75,
+      "verified_at": "2026-12-22"
+    },
+    "main_spectrometer_length": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 10 m",
+      "locator": "arXiv:2012.03752, section \"Spectrometer\"",
+      "note": "Whole spectrometer; the tritium source is not included.",
+      "quote": "The total spectrometer length is approximately 10 meters",
+      "sources": [
+        "src:troitsk-nu-mass-detector-detritiation-2020"
+      ],
+      "unit": "m",
+      "value": 10,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "active",

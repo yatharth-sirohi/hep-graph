@@ -1,0 +1,49 @@
+{
+  "configuration": {
+    "sources": [
+      "src:na57-lambda-xi-arxiv-2002"
+    ],
+    "text": "The NA57 silicon pixel telescope: the sensitive area of its planes and its length. It is drawn level; in the experiment it was inclined."
+  },
+  "detector_id": "detector:na57",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the telescope"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "outline",
+      "name": "Silicon pixel telescope",
+      "role": "tracker",
+      "shape": "box",
+      "what": "A row of 13 planes of silicon pixel detectors that records the tracks of strange particles from lead collisions."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Goliath magnet",
+      "reason": "The telescope sits inside it; this outline shows the telescope only."
+    },
+    {
+      "name": "Target and centrality detectors",
+      "reason": "They are separate, upstream of and beside the telescope."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "na57",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

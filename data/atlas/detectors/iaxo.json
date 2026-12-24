@@ -37,9 +37,41 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:axions-iaxo-official-site",
-    "src:axions-iaxo-strategy-2025"
+    "src:axions-iaxo-strategy-2025",
+    "src:iaxo-conceptual-design-2014"
   ],
-  "specs": {},
+  "specs": {
+    "main_spectrometer_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "5.2 m",
+      "locator": "arXiv:1401.3233, section on the magnet",
+      "note": "Magnet system of the full IAXO as designed in 2014, not of BabyIAXO.",
+      "quote": "The innovative magnet system is sized 5.2 m in diameter and 25 m in length.",
+      "sources": [
+        "src:iaxo-conceptual-design-2014"
+      ],
+      "unit": "m",
+      "value": 5.2,
+      "verified_at": "2026-12-22"
+    },
+    "main_spectrometer_length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "25 m",
+      "locator": "arXiv:1401.3233, section on the magnet",
+      "note": "Magnet system of the full IAXO as designed in 2014, not of BabyIAXO.",
+      "quote": "The innovative magnet system is sized 5.2 m in diameter and 25 m in length.",
+      "sources": [
+        "src:iaxo-conceptual-design-2014"
+      ],
+      "unit": "m",
+      "value": 25,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "construction",
   "subsystems": [],
   "summary": {

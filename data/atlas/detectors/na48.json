@@ -62,9 +62,39 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:na48-final-epsilon-prime-arxiv-2002",
-    "src:na48-kaon-experiments-arxiv-2011"
+    "src:na48-kaon-experiments-arxiv-2011",
+    "src:na48-epsilon-prime-measurement-2001"
   ],
-  "specs": {},
+  "specs": {
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "2.7 m",
+      "locator": "arXiv:hep-ex/0110019, Figure 2 (the detector)",
+      "note": "Label on the drawing: height at the downstream end. No width is labelled.",
+      "sources": [
+        "src:na48-epsilon-prime-measurement-2001"
+      ],
+      "unit": "m",
+      "value": 2.7,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "34.8 m",
+      "locator": "arXiv:hep-ex/0110019, Figure 2 (the detector)",
+      "note": "Label on the drawing: from the Kevlar window to the end of the detector.",
+      "sources": [
+        "src:na48-epsilon-prime-measurement-2001"
+      ],
+      "unit": "m",
+      "value": 34.8,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "completed",
   "subsystems": [],
   "summary": {
