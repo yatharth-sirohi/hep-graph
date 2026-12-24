@@ -188,6 +188,7 @@ const ALL_NAMED = { electron: 'named', photon: 'named', muon: 'named', pion: 'na
     await page.reload();
     await page.locator('[data-real="atlas"]').waitFor();
     assert.deepEqual(await design(page), []);
+    await page.context().close(); // the globe behind an open page starves a second one
     const junk = await open('/atlas/view/design?dl=nonsense.ecal.ecal&dp=axion&dg=win');
     assert.deepEqual(await design(junk), ['ecal']);
     assert.equal(await junk.locator('#dd-goal').inputValue(), '');

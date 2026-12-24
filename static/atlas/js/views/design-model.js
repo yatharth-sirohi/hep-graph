@@ -258,8 +258,10 @@ export function way(design, kind) {
   const outer = Math.max(3, drawn.at(-1)?.r1 ?? 0);
   const coil = drawn.find((r) => r.id === 'coil');
   const stop = rec.stop === null ? null : geom(drawn[rec.stopAt]);
+  // For the drawing: a curve that can be seen to bend, however small the coil.
+  const bend = coil ? coil.r0 * 2.2 : outer * 2.2;
   const det = {
-    tesla: 20 / (0.3 * outer * 2.2), // for the drawing: a curve of radius 2.2 x the outer ring
+    tesla: 20 / (0.3 * bend),
     coilRadius: coil ? coil.r0 : 1e-6, // no coil: the paths are straight
     tracker: [], em: stop, had: stop,
     muon: rec.marks.includes('muon') ? drawn.filter((r) => r.id === 'muon').map(geom) : [],

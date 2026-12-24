@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import itertools
 import json
+import math
 import shutil
 import subprocess
 from pathlib import Path
@@ -186,6 +187,20 @@ def test_the_drawn_paths_end_where_the_words_say(judged):
             assert len(way["marks"]) == int(reached), (design, kind)
             for x, y in way["marks"]:
                 assert rings["muon"][0] <= (x * x + y * y) ** 0.5 <= rings["muon"][1] + 0.1, (design, kind)
+
+
+@needs_node
+def test_a_track_called_curved_is_drawn_curved(judged):
+    def turn(points):
+        first, last = [math.atan2(b[1] - a[1], b[0] - a[0]) for a, b in (points[:2], points[-2:])]
+        return abs(math.remainder(last - first, 2 * math.pi))
+
+    for design, row in judged.items():
+        for way in row["ways"]:
+            if row["verdicts"][way["kind"]]["record"]["bends"] and way["kind"] == "muon":
+                assert turn(way["points"]) > math.radians(15), design
+            if way["dashed"] or "coil" not in design:
+                assert turn(way["points"]) < 1e-6, (design, way["kind"])
 
 
 @needs_node
