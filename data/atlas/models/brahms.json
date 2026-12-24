@@ -1,0 +1,81 @@
+{
+  "configuration": {
+    "sources": [
+      "src:brahms-experiment-nim-2003"
+    ],
+    "text": "One part, not the whole detector: TPM1, one time projection chamber of the mid-rapidity spectrometer arm. Both spectrometer arms are otherwise not shown."
+  },
+  "detector_id": "detector:brahms",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the chamber"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "34 cm",
+          "locator": "NIM A 499 (2003) 437, table of TPC main characteristics, row TPM1, column Overall (x; y; z) cm3",
+          "note": "Overall size of the first time projection chamber of the mid-rapidity spectrometer.",
+          "quote": "Overall (x; y; z) cm3 ... TPM1 ... 67 34 67",
+          "sources": [
+            "src:brahms-experiment-nim-2003"
+          ],
+          "unit": "cm",
+          "value": 34,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "67 cm",
+          "locator": "NIM A 499 (2003) 437, table of TPC main characteristics, row TPM1, column Overall (x; y; z) cm3",
+          "note": "Overall size of the first time projection chamber of the mid-rapidity spectrometer.",
+          "quote": "Overall (x; y; z) cm3 ... TPM1 ... 67 34 67",
+          "sources": [
+            "src:brahms-experiment-nim-2003"
+          ],
+          "unit": "cm",
+          "value": 67,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "67 cm",
+          "locator": "NIM A 499 (2003) 437, table of TPC main characteristics, row TPM1, column Overall (x; y; z) cm3",
+          "note": "Overall size of the first time projection chamber of the mid-rapidity spectrometer.",
+          "quote": "Overall (x; y; z) cm3 ... TPM1 ... 67 34 67",
+          "sources": [
+            "src:brahms-experiment-nim-2003"
+          ],
+          "unit": "cm",
+          "value": 67,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "tpm1",
+      "name": "TPM1 time projection chamber",
+      "role": "tracker",
+      "shape": "box",
+      "what": "A box of gas that records the tracks of charged particles leaving the collision."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Magnets, other chambers, time-of-flight and Cherenkov detectors",
+      "reason": "No overall size of either spectrometer arm is printed."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "brahms",
+  "template": "forward-spectrometer",
+  "type": "detector_model"
+}
