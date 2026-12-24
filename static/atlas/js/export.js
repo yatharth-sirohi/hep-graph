@@ -100,6 +100,13 @@ function panelHeading() {
   return heading ? heading.textContent.trim() : '';
 }
 
+/** Where this view opens: a view, a local map, a record beside the globe, or the globe itself. */
+function posterAddress(info) {
+  const { entity } = state.get();
+  if (info.viewRoute) return `${SITE_ADDRESS}/view/${info.viewRoute}`;
+  return entity ? `${SITE_ADDRESS}/${entity.type}/${entity.slug}` : SITE_ADDRESS;
+}
+
 /** What the picture is of: its kind, title, a line under the title, the timeline words,
  * and the file name. */
 function describeView(options = {}) {
@@ -214,7 +221,8 @@ function planLayout(options, stageW, stageH, footerLines) {
     return { headerH, footerH };
   };
   if (options.bands === false) {
-    const s = options.scale || 2;
+    // (`fit`: the largest scale at which the stage fits a box of this many pixels; a poster)
+    const s = options.fit ? Math.min(options.fit.width / stageW, options.fit.height / stageH) : options.scale || 2;
     return {
       W: Math.ceil(stageW * s), H: Math.ceil(stageH * s), s, u: Math.max(1, s), headerH: 0, footerH: 0, dx: 0, dy: 0,
     };
@@ -848,9 +856,14 @@ async function composeFigure(info, options) {
   if (!env.views) throw new ExportError('Views cannot be exported yet.');
   let exported = null;
   try {
-    exported = await env.views.exportFigure(options.figure);
+    exported = await env.views.exportFigure(options.figure, options.poster && { poster: options.poster });
   } catch (error) {
     throw new ExportError(error.message);
+  }
+  // A view that drew its own pixels for the poster hands them straight over.
+  if (exported.poster?.picture) {
+    exported.release();
+    return { canvas: exported.poster.picture, notes: exported.notes, poster: exported.poster };
   }
   try {
     await ensureFonts();
@@ -901,7 +914,7 @@ async function composeFigure(info, options) {
       paintFooter(ctx, layout, footerLines);
     }
     return {
-      canvas, layout, info, footerLines, date, tiles: null, scaleBar: null,
+      canvas, layout, info, footerLines, date, tiles: null, scaleBar: null, notes: exported.notes, poster: exported.poster,
     };
   } finally {
     exported.release();
@@ -920,7 +933,24 @@ export async function composeView(options = {}) {
   if (!env) throw new ExportError('Export is not ready yet.');
   const info = describeView(options);
   const compose = { map: composeMap, figure: composeFigure, globe: composeGlobe }[info.kind];
-  const result = await compose(info, options);
+  let result;
+  if (options.preset === 'poster') {
+    let poster = null;
+    try {
+      poster = await import('./export-poster.js');
+    } catch (error) {
+      throw new ExportError('The poster part could not be loaded. Check the connection and try again.');
+    }
+    await ensureFonts();
+    result = await poster.composePoster(info, {
+      compose: (more) => compose(info, { ...options, preset: 'slide', bands: false, ...more }),
+      citation: citationLine(), date: todayISO(), address: posterAddress(info),
+      fontFamily: fontFamily(),
+    });
+    info.filename = info.filename.replace(/\.png$/, '_poster.png');
+  } else {
+    result = await compose(info, options);
+  }
   const summary = {
     kind: info.kind,
     filename: info.filename,
@@ -933,6 +963,7 @@ export async function composeView(options = {}) {
     tiles: result.tiles,
     scaleBar: result.scaleBar,
     preset: options.preset || 'slide',
+    ...(result.boxes ? { boxes: result.boxes, texts: result.texts } : {}),
   };
   window.__hepAtlasExport = { ...(window.__hepAtlasExport || {}), last: summary };
   return { ...summary, canvas: result.canvas };
@@ -1008,7 +1039,7 @@ function createDialog() {
   const sizes = h('fieldset', { class: 'export-sizes' }, [h('legend', {}, 'Size')]);
   const radios = {};
   const dims = {};
-  for (const [value, label] of [['slide', 'Slide'], ['double', 'Twice the figure size']]) {
+  for (const [value, label] of [['slide', 'Slide'], ['double', 'Twice the figure size'], ['poster', 'Poster (A3)']]) {
     const input = h('input', { type: 'radio', name: 'export-size', value });
     const dim = h('span', { class: 'export-dim' });
     radios[value] = input;
@@ -1037,7 +1068,7 @@ function createDialog() {
     if (refreshHeaderButton() && open) setOpen(false, { restoreFocus: false });
   }
 
-  const presetValue = () => (radios.double.checked ? 'double' : 'slide');
+  const presetValue = () => Object.keys(radios).find((key) => radios[key].checked) || 'slide';
 
   function say(text) { status.textContent = text; }
 
@@ -1083,6 +1114,7 @@ function createDialog() {
       : document.getElementById(routeType() === 'map' ? 'map-canvas' : 'globe-container');
     const rect = stage ? stage.getBoundingClientRect() : null;
     dims.slide.textContent = `${SLIDE.width} × ${SLIDE.height} px`;
+    dims.poster.textContent = 'about 4000 px on the long side';
     dims.double.textContent = rect && rect.width ? `about ${Math.round(rect.width * 2)} × ${Math.round(rect.height * 2)} px` : '';
   }
 

@@ -123,6 +123,7 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
       collisionEnergyGeV: state.collisionEnergy,
       wimpProbe: state.wimpProbe,
       modelView: state.modelView,
+      tourKey: state.tourKey, // set while a tour step is what put this view on screen
       fireView: state.fire,
       shaftDepth: state.shaftDepth,
       rideStop: state.rideStop,
@@ -299,12 +300,18 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
 
   /** The figure to draw into the picture: `{ figures, layout, notes, release }` (see setExporter).
    * Throws when the view has none, or it is not drawn yet. */
-  async function exportFigure(requested) {
+  async function exportFigure(requested, options) {
     const state = exportState(null, requested);
     if (!state.ready) throw new Error(state.reason);
-    const made = current.exporter ? await (state.choice ? current.exporter(state.choice) : current.exporter()) : { figures: markedFigures() };
+    // `options.poster` ({width, height}) asks a view that draws its own pixels for them at that size.
+    let made = { figures: markedFigures() };
+    if (current.exporter) {
+      made = await (options ? current.exporter(state.choice, options)
+        : state.choice ? current.exporter(state.choice) : current.exporter());
+    }
     const figures = ((made && made.figures) || []).filter((svg) => svg && svg.isConnected);
-    if (!figures.length) {
+    const poster = made?.poster || null;
+    if (!figures.length && !poster?.picture) {
       made?.release?.();
       throw new Error('The figure has not been drawn yet. Try again in a moment.');
     }
@@ -313,6 +320,7 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
       layout: (made && made.layout) || 'column',
       notes: (made && made.notes) || [],
       release: (made && made.release) || (() => {}),
+      poster,
     };
   }
 

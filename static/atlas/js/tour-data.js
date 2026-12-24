@@ -51,15 +51,17 @@ function readHref(href) {
 
 /**
  * What a step asks the page to show, read from its `href`:
- *   { year, sel, entity, stage }
+ *   { year, sel, entity, stage, modelView }
  * `entity` is the route the page would open ({ type, slug }) or null, and `stage` says
  * which part of the page holds it: 'globe' (a selection beside the globe; also a step
  * with no route at all), 'map' (a local map, `sel` the feature in its drawer) or 'view'
  * (a full-stage view such as the beam section). The build lets a view beat a map and a
  * map beat a selection, and this follows its href rather than the step's own fields.
+ * `modelView` is what a walk-in model step asks of the model (`ml`, `mc`, `mi` in the
+ * href, the same names state.js reads from an address), or null on any other step.
  */
 export function stepTarget(step) {
-  const target = { year: null, sel: null, entity: null, stage: 'globe' };
+  const target = { year: null, sel: null, entity: null, stage: 'globe', modelView: null };
   if (!step) return target;
   const url = step.href ? readHref(step.href) : null;
   if (url) {
@@ -69,6 +71,13 @@ export function stepTarget(step) {
     if (sel) target.sel = sel;
     const match = /^#\/([a-z]+)\/(.+)$/.exec(url.hash || '');
     if (match) target.entity = { type: match[1], slug: decodeURIComponent(match[2]) };
+    if (target.entity?.type === 'view' && target.entity.slug.startsWith('model/')) {
+      const q = url.searchParams;
+      target.modelView = {
+        layer: q.get('ml'), hidden: [], cut: { 0: false, 1: true }[q.get('mc')] ?? null,
+        walk: q.has('mi') ? Number(q.get('mi')) : null,
+      };
+    }
   } else if (Number.isFinite(Number(step.year))) {
     target.year = Number(step.year);
   }

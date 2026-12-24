@@ -14,6 +14,8 @@ import { defaultFigures, figureWords, nextFigures } from '../model3d/figure-size
 import { createLayerList, createLayerPanel, evidenceDetails, h, layerClaims } from '../model3d/layer-list.js';
 import { roleColour, stageColours } from '../model3d/palette.js';
 import { createTimelapse, hasTimelapse, monthWords, visibleAt } from './model-timelapse.js';
+import { createTilt } from './model-tilt.js';
+import { createTourCamera } from './model-tour.js';
 
 const CSS_HREF = '/atlas/model3d.css';
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -117,8 +119,10 @@ export async function mount(ctx) {
       if (byUser) writeSoon();
     },
   }) : null;
+  const tiltButton = button('m3-tilt', 'Tilt to look around', () => {});
+  const tilt = createTilt({ button: tiltButton, turn: (by) => stage?.nudge(by) });
   const controls = h('div', { class: 'm3-controls' },
-    [cutButton, walkButton, figureButton, homeButton, timelapse?.button ?? null]);
+    [cutButton, walkButton, tiltButton, figureButton, homeButton, timelapse?.button ?? null]);
   const goButton = button('m3-go', WORDS.goTo, () => {
     stage?.frame(selected);
     goButton.hidden = true;
@@ -139,6 +143,7 @@ export async function mount(ctx) {
     'aria-label': stageLabel(bundle.name), 'aria-describedby': 'm3-description',
   });
   const stageWords = h('div', { class: 'm3-stage-words' });
+  const tourCamera = createTourCamera({ getStage: () => stage, getFigures: () => figures, picture: stageBox });
   // While walking: the part the eye is in or facing (said aloud through the view's status line).
   const whereLine = h('p', { class: 'm3-where', id: 'm3-where', hidden: true });
   const walkingNote = h('p', { class: 'm3-note', id: 'm3-walking-note', hidden: true },
@@ -228,6 +233,7 @@ export async function mount(ctx) {
     figureButton.textContent = figureWords(figures, size);
     walkButton.textContent = walk === null || !stage ? walkButtonWords(bundle) : WORDS.stepOutside;
     slider.hidden = walk === null || !stage;
+    tilt.sync(!slider.hidden);
     whereLine.hidden = slider.hidden;
     walkingNote.hidden = slider.hidden || !bundle.layers.some((l) => l.geom.closed || l.role === 'target_volume');
     goButton.hidden = !(selected && !away().has(selected) && stage?.isOutOfScale(selected));
@@ -423,7 +429,7 @@ export async function mount(ctx) {
     });
     const again = retry ? button(null, WORDS.tryAgain, () => { startStage(); }) : null;
     stageWords.replaceChildren(...[h('p', { class: 'm3-fallback-words' }, message), again, box].filter(Boolean));
-    host.setExporter(() => exportPicture());
+    host.setExporter(exportPicture);
     try {
       flatModule ??= await import('../model3d/flat.js');
     } catch (error) {
@@ -464,8 +470,9 @@ export async function mount(ctx) {
       return;
     }
     stage.setFigures(figures); // what was chosen while three.js travelled
-    host.setExporter(() => exportPicture());
+    host.setExporter(exportPicture);
     apply(JSON.parse(written || JSON.stringify(ctx.modelView ?? null)));
+    if (tourStep) tourCamera.go(tourStep.key, tourStep.view);
   }
 
   // ------------------------------------------------------------------ Save image
@@ -493,8 +500,59 @@ export async function mount(ctx) {
     return notes;
   }
 
-  async function exportPicture() {
+  // The poster wants the stage's own pixels, far larger than the screen (export-poster.js).
+  function posterPicture({ width: maxWidth, height: maxHeight }, notes) {
+    const aspect = stageBox.clientWidth / stageBox.clientHeight;
+    const width = Math.round(Math.min(maxWidth, maxHeight * aspect));
+    const height = Math.round(width / aspect);
+    const picture = stage.picture({ width, height });
+    const paper = picture.getContext('2d');
+    const colours = stageColours(themeNow());
+    const unit = width / 100;
+    paper.font = `600 ${Math.round(unit * 1.4)}px Inter, system-ui, sans-serif`;
+    paper.fillStyle = colours.text;
+    paper.strokeStyle = colours.text;
+    paper.lineWidth = unit / 6;
+    const seen = stage.debug();
+    if (walk === null) {
+      const person = seen.figures.find((f) => f.id === 'person').box;
+      const top = stage.project([(person.min[0] + person.max[0]) / 2, person.max[1], (person.min[2] + person.max[2]) / 2],
+        { width, height });
+      if (top) {
+        // ringed in the ground's colour, so that it reads over whatever stands behind it
+        const at = [top[0] - unit * 3, Math.max(top[1] - unit, unit * 2)];
+        paper.save();
+        paper.strokeStyle = colours.background;
+        paper.lineWidth = unit / 2;
+        paper.strokeText(WORDS.person, ...at);
+        paper.restore();
+        paper.fillText(WORDS.person, ...at);
+      }
+      const away = Math.hypot(...seen.camera.position.map((v, i) => v - seen.camera.target[i]));
+      const perMetre = height / (2 * away * Math.tan((seen.fov * Math.PI) / 360));
+      const bar = roundLength(width / 4 / perMetre);
+      const y = height - unit * 2;
+      paper.beginPath();
+      paper.moveTo(unit, y - unit);
+      paper.lineTo(unit, y);
+      paper.lineTo(unit + bar * perMetre, y);
+      paper.lineTo(unit + bar * perMetre, y - unit);
+      paper.stroke();
+      paper.fillText(`${bar.toLocaleString('en-US')} m at the middle of the model`, unit * 2 + bar * perMetre, y);
+    }
+    const shown = bundle.layers.filter((l) => !away().has(l.id));
+    return {
+      figures: [], notes,
+      poster: {
+        picture, size: bundle.size_text,
+        legend: legendRoles(shown).map(({ role, label }) => ({ colour: roleColour(role, themeNow()), label })),
+      },
+    };
+  }
+
+  async function exportPicture(_choice, options) {
     const notes = await exportNotes();
+    if (stage && options?.poster) return posterPicture(options.poster, notes);
     if (!stage) {
       return { figures: [flat?.box.querySelector('svg')].filter(Boolean), notes };
     }
@@ -565,17 +623,27 @@ export async function mount(ctx) {
   list.setTheme(themeNow());
   list.update({ selected, hidden });
   // The page is usable while three.js travels: apply the address again once the stage is up.
+  let tourStep = ctx.tourKey ? { key: ctx.tourKey, view: ctx.modelView } : null;
   apply(ctx.modelView);
   startStage();
 
   return {
     update(next) {
       const view = next.modelView ?? { layer: null, hidden: [], cut: null, walk: null, month: null };
+      if (next.tourKey) {
+        if (!tourCamera.isNew(next.tourKey)) return;
+        tourStep = { key: next.tourKey, view };
+        apply(view);
+        tourCamera.go(tourStep.key, view);
+        return;
+      }
+      tourStep = null;
       if (JSON.stringify(view) !== written) apply(view);
     },
     destroy() {
       destroyed = true;
       timelapse?.destroy();
+      tilt.stop();
       window.clearTimeout(urlTimer);
       document.removeEventListener('atlas:themechange', onTheme);
       resized.disconnect();

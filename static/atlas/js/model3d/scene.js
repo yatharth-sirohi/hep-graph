@@ -15,6 +15,7 @@ import { buildFigure, FIGURES, placeFigures } from './figures.js';
 import { floorY } from './flat.js';
 import { roleColour, stageColours } from './palette.js';
 import { geomBounds, layerAt, outlineOnlyIds, outsideOutline, solidsOf } from './shapes.js';
+import { tilePlan } from './tiles.js';
 
 /** models.md item 23 / DECISIONS 23: the words for a container drawn see-through. */
 export const SEE_THROUGH_NOTE = 'Drawn see-through so the parts inside can be seen. Its wall thickness is not sourced here.';
@@ -1280,6 +1281,7 @@ export function createStage(container, {
       selected, fov: camera.fov, width: canvas.clientWidth, height: canvas.clientHeight,
       background: `#${renderer.getClearColor(new Color()).getHexString()}`,
       camera: { position: camera.position.toArray(), target: controls.target.toArray() },
+      gaze: camera.getWorldDirection(new Vector3()).toArray(), // where the eye faces
       layers: layers.map((e) => ({
         id: e.id, role: e.layer.role, ghost: Boolean(e.layer.ghost), seeThrough: e.seeThrough, outline: e.outline,
         enlarged: e.enlarged, visible: e.visible, opacity: e.opacity, colour: e.colour,
@@ -1301,7 +1303,50 @@ export function createStage(container, {
       disposed: disposedStages,
     };
   }
-  const hook = Object.freeze({ get state() { return debug(); }, inView: () => inView() });
+  /** The present view as a canvas of width × height, far larger than the screen if wanted:
+   * drawn in tiles of at most `tile` pixels (tiles.js), each with a margin that is cut off again, so
+   * that a point mark lying across a join is not lost. Point marks grow with the picture. */
+  function picture({ width, height, tile = 1536, margin = 64 }) {
+    const ratio = renderer.getPixelRatio();
+    const { aspect } = camera;
+    const out = document.createElement('canvas');
+    out.width = width;
+    out.height = height;
+    const paper = out.getContext('2d');
+    const grow = width / Math.max(canvas.clientWidth, 1) / ratio;
+    const marks = new Map();
+    scene.traverse((o) => { if (o.isPoints) marks.set(o.material, o.material.size); });
+    for (const [material, size] of marks) material.size = size * grow;
+    try {
+      renderer.setPixelRatio(1);
+      camera.aspect = width / height;
+      setDepth();
+      const { view, tiles } = tilePlan(width, height, tile, margin);
+      renderer.setSize(view.width, view.height, false);
+      for (const part of tiles) {
+        camera.setViewOffset(width, height, part.offsetX, part.offsetY, view.width, view.height);
+        renderer.render(scene, camera);
+        // before the frame is handed back
+        paper.drawImage(canvas, margin, margin, part.width, part.height, part.x, part.y, part.width, part.height);
+      }
+    } finally {
+      // Back to the screen's size with the camera where it was: `resize` would also send an
+      // untouched view home, out of a flight or away from what `debug` is about to report.
+      camera.clearViewOffset();
+      for (const [material, size] of marks) material.size = size;
+      renderer.setPixelRatio(ratio);
+      renderer.setSize(container.clientWidth, container.clientHeight, false);
+      camera.aspect = aspect;
+      draw();
+    }
+    return out;
+  }
+
+  const hook = Object.freeze({
+    get state() { return debug(); },
+    inView: () => inView(),
+    picture: (size) => picture(size).toDataURL('image/png'),
+  });
 
   // ---------------------------------------------------------------- start
   paintTheme();
@@ -1422,6 +1467,7 @@ export function createStage(container, {
       resize();
       return url;
     },
+    picture,
     figuresDefault,
     seeThrough: layers.filter((e) => e.seeThrough).map((e) => e.id),
     debug,
