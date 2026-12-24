@@ -296,9 +296,14 @@ const FLATTENED = [
   [/(m\^\{−2\}[ ·]?)s(?:ec)?[−–-]1(?!\d)/g, '$1s^{−1}'],
 ];
 
-/** `text` with powers flattened by copying raised again, as bare TeX groups. */
+const RAISED = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const raisedFigures = (_, power) => [...power].map((c) => RAISED[c] || '⁻').join('');
+
+/** `text` with powers flattened by copying raised again, in superscript characters. Nothing
+ * else of the text is touched. */
 export function raisePowers(text) {
-  return FLATTENED.reduce((out, [find, put]) => out.replace(find, put), String(text || ''));
+  return FLATTENED.reduce((out, [find, put]) => out.replace(find, put), String(text || ''))
+    .replace(/\^\{([−–-]?\d+)\}/g, raisedFigures);
 }
 
 /**
@@ -314,13 +319,14 @@ export function quoteView(quote) {
   const text = document.createElement('span');
   text.className = 'quote-text';
   wrap.appendChild(text);
-  const source = raisePowers(quote);
-  if (!hasTex(source)) {
+  const tex = hasTex(quote);
+  const raised = tex ? quote : raisePowers(quote);
+  if (!tex && raised === quote) {
     text.textContent = `“${quote}”`;
     return wrap;
   }
   wrap.dataset.verbatim = quote;
-  const readable = readableNodes(source);
+  const readable = tex ? readableNodes(quote) : [document.createTextNode(raised)];
   const show = (verbatim) => {
     text.replaceChildren(document.createTextNode('“'),
       ...(verbatim ? [document.createTextNode(quote)] : readable.map((node) => node.cloneNode(true))),

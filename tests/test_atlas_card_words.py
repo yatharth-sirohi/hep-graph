@@ -127,9 +127,9 @@ def test_a_quote_copied_from_a_pdf_shows_its_powers_raised():
                  ["tex.js", "raisePowers", "7 × 107 decay events"],
                  ["tex.js", "raisePowers", "100 × 100 mm, 1,034 cm and 2 × 10 cm"])
     assert said == [
-        "a centre-of-mass energy of √𝑠 = 14 TeV with a luminosity of L = 10^{34} cm^{−2} s^{−1}",
-        "(3.31±0.09)×10^{−10} µ/s/cm2",
-        "7 × 10^{7} decay events",
+        "a centre-of-mass energy of √𝑠 = 14 TeV with a luminosity of L = 10³⁴ cm⁻² s⁻¹",
+        "(3.31±0.09)×10⁻¹⁰ µ/s/cm2",
+        "7 × 10⁷ decay events",
         "100 × 100 mm, 1,034 cm and 2 × 10 cm",
     ]
 
