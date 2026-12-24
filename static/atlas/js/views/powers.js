@@ -144,9 +144,10 @@ export async function mount(ctx) {
     confidence: fact.confidence ?? '', sourceIds: fact.sources ?? [],
   });
   const captions = {
-    person: { words: 'A nominal height for scale, not a measurement of anyone.', claims: [] },
+    person: { words: 'Seen from the side. A nominal height for scale, not a measurement of anyone.', claims: [] },
     detector: {
       words: [
+        'Seen from the side.',
         'Its outline and parts come from the walk-in model, built from the CMS detector paper. The faint dashed parts have no published size.',
         model.layers.find((l) => l.beyond_envelope) ? `The ${model.layers.find((l) => l.beyond_envelope).name.toLowerCase()} reaches past the published length.` : '',
       ].join(' '),
@@ -154,7 +155,7 @@ export async function mount(ctx) {
       link: { href: `/atlas/view/model/${data.detector_slug}`, words: 'Walk into this detector' },
     },
     cavern: {
-      words: 'The hall under ground that holds the detector.',
+      words: 'The hall under ground that holds the detector, seen from the side. Drawn as a plain box centred on the detector with its length along the beam: an assumption, not a plan of the hall.',
       claims: ['length', 'width', 'height'].map((k) => claim(`Cavern ${k}`, data.cavern[k])),
     },
     ring: {
@@ -231,7 +232,10 @@ export async function mount(ctx) {
     const roomy = (across) => across * k >= 70 && across * k <= 2.5 * most;
 
     const R = data.earth.mean_radius.m;
-    if (shown(2 * R)) {
+    // The Earth fades in: close up it would fill the whole picture with one colour at once.
+    const earthFade = Math.min(1, Math.max(0, (pt - 5.3) / 0.5));
+    if (earthFade > 0 && shown(2 * R)) {
+      out.push(`<g opacity="${n2(earthFade)}">`);
       out.push(`<circle data-object="earth" cx="${X(0)}" cy="${Y(0)}" r="${R * k}" fill="${tints.sea}" stroke="${colours.text}" stroke-width="1"/>`);
       if (land && R * k < 20 * most) {
         const paths = [];
@@ -244,6 +248,7 @@ export async function mount(ctx) {
         }
         out.push(`<path data-land d="${paths.join('')}" fill="${tints.land}"/>`);
       }
+      out.push('</g>');
       if (roomy(2 * R)) label(X(0), Y(R) - 8, `${data.earth.name}: radius ${data.earth.mean_radius.display}`, 'earth');
     }
 

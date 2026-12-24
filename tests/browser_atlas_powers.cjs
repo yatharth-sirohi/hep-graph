@@ -189,6 +189,21 @@ const IDS = Object.keys(TRUE);
     assert.deepEqual([...met].sort(), [...IDS].sort());
   });
 
+  await record('the Earth comes in by degrees, not all at once', async (open) => {
+    const page = await open('/atlas/view/powers?pt=5', { ...DESKTOP, reducedMotion: 'reduce' });
+    let last = 0;
+    for (let i = 0; i <= 12; i++) {
+      await page.locator('#pw-zoom').fill(String(Number((5.1 + i * 0.1).toFixed(2))));
+      const seen = await page.evaluate(() => {
+        const earth = document.querySelector('#pw-stage [data-object="earth"]');
+        return earth ? Number(earth.parentNode.getAttribute('opacity') ?? 1) : 0;
+      });
+      assert.ok(seen >= last && seen - last <= 0.25, `at ${5.1 + i * 0.1}: ${last} to ${seen}`);
+      last = seen;
+    }
+    assert.equal(last, 1);
+  });
+
   await record('each caption gives the size with its source and quote', async (open) => {
     const page = await open('/atlas/view/powers', { ...DESKTOP, reducedMotion: 'reduce' });
     const want = {
@@ -206,6 +221,10 @@ const IDS = Object.keys(TRUE);
       await card.locator('summary').click();
       await card.locator('.claim-source a').first().waitFor();
       assert.match(await card.innerText(), quote);
+    }
+    for (const [id, view] of [['person', /seen from the side/i], ['detector', /seen from the side/i], ['cavern', /seen from the side[\s\S]*an assumption/i], ['ring', /seen from above/i], ['earth', /seen from above/i]]) {
+      await at(page, id);
+      assert.match(await page.locator('#pw-card').innerText(), view, `${id}: which way it is seen`);
     }
     const page_ = await page.locator('.view-page').innerText();
     assert.match(page_, /An illustration: what is simplified/);
