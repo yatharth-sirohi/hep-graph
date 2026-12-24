@@ -22,7 +22,7 @@ import { viewSearchEntries } from './views/registry.js';
 import { syncPageTitle } from './page-title.js';
 import * as exportLazy from './export-lazy.js';
 import {
-  buildIndex, topicMarkerIds, markerPoints, worldView, statusColor,
+  buildIndex, topicMarkerIds, statusColor,
 } from './model.js';
 import {
   facilityKeyEntries, buildGlyph, cssToken, beamKeyGlyph,
@@ -457,7 +457,23 @@ async function main() {
       else globeApi.setYear(timelineState.year);
     }
     filterPanel.updateForTimeline(timelineState);
+    sayIfNoPlaces(filterPanel.getFilters(), timelineState);
   }
+  // A filter that leaves nothing on the globe says so there, with the way out.
+  function sayIfNoPlaces(filters, timelineState) {
+    const box = document.getElementById('filter-empty');
+    if (!box) return;
+    const shown = filtersModule.isEmptyFilterState(filters) ? null
+      : filtersModule.shownPlaceCounts(atlas, filters, timelineState, siteExperimentIndex, topicIndex);
+    box.hidden = !shown || shown.facilities > 0;
+    if (box.hidden) return;
+    document.getElementById('filter-empty-text').textContent = shown.sites
+      ? `No laboratories match. Zoom in to see the matching site${shown.sites === 1 ? '' : 's'} (${shown.sites}).`
+      : 'No places match.';
+  }
+  document.getElementById('filter-empty-clear')?.addEventListener('click', () => {
+    state.navigate(filtersModule.filtersToPatch(filtersModule.emptyFilterState()), { replace: true });
+  });
   const timeline = createTimeline(els.timelineBar, {
     minYear: (manifest.timeline && manifest.timeline.min_year) || 1950,
     maxYear: (manifest.timeline && manifest.timeline.max_year) || new Date().getFullYear() + 10,
@@ -561,24 +577,6 @@ async function main() {
     shareTimer = window.setTimeout(clearShareStatus, 4000);
   });
 
-  // The camera for a topic: all of what is lit in one view. Places within a continent
-  // or two are framed by the globe's own fit (fitHighlight); a topic whose places are
-  // on opposite sides of the Earth (neutrino oscillations: Japan, Europe, North
-  // America, the South Pole) cannot be fitted that way, and the globe's fit would fall
-  // back on the densest region and hide the rest. For those, the camera goes out to a
-  // whole-Earth view from the spot that shows the most of them (showView).
-  function frameTopic(markers) {
-    const points = markerPoints(atlas, markers);
-    if (!points.length) return;
-    const fit = globeModule.fitView(points);
-    if (fit && fit.whole) {
-      globeApi.fitHighlight();
-      return;
-    }
-    const world = worldView(points);
-    if (world) globeApi.showView(world);
-  }
-
   // What the globe selects for an open record. A result has no place of its own, but
   // it says where it was done, so the globe goes to that facility and marks it
   // (the panel's "Where:" line names the same place). Anything else is selected as itself.
@@ -638,6 +636,7 @@ async function main() {
     filterPanel.setFilters(filters);
     chrome.setFilterCount(Object.values(filters).reduce((sum, list) => sum + list.length, 0));
     if (globeApi) globeApi.setFilters(filters);
+    sayIfNoPlaces(filters, current.range ? { range: current.range } : { year: current.year });
     renderFallbackIfActive(current);
 
     // An open topic highlights the facilities and sites of its experiments and
@@ -654,7 +653,7 @@ async function main() {
         globeApi.setHighlight(markers && markers.size ? markers : null);
         // The camera goes to what is lit: the places the topic is about (a tour step names
         // its own camera).
-        if (markers && markers.size && !tourPlayer.ownsCamera()) frameTopic(markers);
+        if (markers && markers.size && !tourPlayer.ownsCamera()) globeApi.fitHighlight();
       }
     }
 

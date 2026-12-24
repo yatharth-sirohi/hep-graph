@@ -138,7 +138,7 @@
           <h2 class="drawer-title">Filters</h2>
           <button type="button" id="filters-close" class="drawer-close" aria-label="Close filters">&times;</button>
         </div>
-        <p class="drawer-intro">Show only some of the places on the globe. The number beside each choice is how many match it.</p>
+        <p class="drawer-intro">Show only some of the places on the globe. A number beside a choice counts the places (laboratories) that match it, unless it says experiments.</p>
         <details class="drawer-options">
           <summary>Display options</summary>
           <label class="option-row">
@@ -157,6 +157,10 @@
 
       <section id="globe-stage" class="globe-stage" aria-label="Globe">
         <div id="globe-container" class="globe-container"></div>
+        <div id="filter-empty" class="filter-empty" role="status" hidden>
+          <span id="filter-empty-text"></span>
+          <button type="button" id="filter-empty-clear">Clear filters</button>
+        </div>
         <div id="fallback-container" class="fallback-container hidden"></div>
       </section>
 

@@ -14,7 +14,7 @@
 // DOM nodes than are actually going to be visible.
 
 import {
-  facilityShape, statusAtMonth, statusInRange, statusColor, timelineAbsenceReason, DIMMED_STATUSES,
+  facilityShape, statusAtMonth, statusInRange, statusColor, timelineAbsenceReason, DIMMED_STATUSES, frameFor,
 } from './model.js';
 import * as filtersModule from './filters.js';
 import { buildGlyph, cssToken, withAlpha } from './globeicons.js';
@@ -286,18 +286,7 @@ function escapeHtml(text) {
   }[c]));
 }
 
-// ---- fitting the camera to a set of places ---------------------------------
-// Opening a topic mutes every marker but the ones it is about; the camera should
-// go where they are. `fitView` answers where: the centre of the set and an
-// altitude that shows all of it. A set that spans most of the globe cannot be
-// shown whole at any altitude the overview uses, and flying in on part of it
-// would hide the rest, so the view then only turns to its densest region (the
-// most points within FIT_DENSE_RADIUS_DEG) and stays at overview height.
-const FIT_MAX_ALTITUDE = 2.4; // the opening overview
-const FIT_MIN_ALTITUDE = FOCUS_ALTITUDE;
-const FIT_OVERVIEW_ALTITUDE = 2;
-const FIT_DENSE_RADIUS_DEG = 25;
-
+// The centre of a set of `{lat, lon}` places (a beam's ends).
 function unitVector(lat, lon) {
   const rad = Math.PI / 180;
   return [Math.cos(lat * rad) * Math.cos(lon * rad), Math.cos(lat * rad) * Math.sin(lon * rad), Math.sin(lat * rad)];
@@ -315,31 +304,6 @@ function centreOf(points) {
   if (norm < 1e-9) return { lat: points[0].lat, lon: points[0].lon };
   const deg = 180 / Math.PI;
   return { lat: Math.asin(sum[2] / norm) * deg, lon: Math.atan2(sum[1], sum[0]) * deg };
-}
-
-// The camera altitude whose visible cap (half-angle acos(1 / (1 + altitude)))
-// covers `spreadDeg` around the centre with a margin.
-function altitudeForSpread(spreadDeg) {
-  const half = clamp(spreadDeg * 1.3 + 6, 10, 85) * (Math.PI / 180);
-  return clamp(1 / Math.cos(half) - 1, FIT_MIN_ALTITUDE, FIT_MAX_ALTITUDE);
-}
-
-/** `{ lat, lon, altitude, whole }` for a set of `{lat, lon}` places: the view
- * that shows all of them, or, when they span most of the globe (`whole` false),
- * the overview turned to their densest region. null for an empty set. */
-export function fitView(points) {
-  if (!points || !points.length) return null;
-  const centre = centreOf(points);
-  const spread = Math.max(...points.map((p) => greatCircleDeg(centre.lat, centre.lon, p.lat, p.lon)));
-  const half = clamp(spread * 1.3 + 6, 10, 85);
-  const needed = 1 / Math.cos(half * (Math.PI / 180)) - 1;
-  if (needed <= FIT_MAX_ALTITUDE) return { ...centre, altitude: altitudeForSpread(spread), whole: true };
-  let best = null;
-  for (const anchor of points) {
-    const near = points.filter((p) => greatCircleDeg(anchor.lat, anchor.lon, p.lat, p.lon) <= FIT_DENSE_RADIUS_DEG);
-    if (!best || near.length > best.length) best = near;
-  }
-  return { ...centreOf(best), altitude: FIT_OVERVIEW_ALTITUDE, whole: false };
 }
 
 function angularDistDeg(aLat, aLon, bLat, bLon) {
@@ -1154,6 +1118,11 @@ export function createGlobe(container, {
       return;
     }
     const result = segmentsPresence(segments);
+    if (!result && filtersModule.asksForEnded(segments, filterState, filterTimelineState())) {
+      el.classList.remove('is-absent', 'is-possible');
+      el.classList.add('is-dimmed');
+      return;
+    }
     if (!result) {
       el.classList.add('is-absent');
       el.classList.remove('is-dimmed', 'is-possible');
@@ -1197,7 +1166,8 @@ export function createGlobe(container, {
     // stay as (hidden) single markers, which is what they are on their own.
     const absentInSelection = (f) => !!timelineMode
       && !!(f.record.state_segments && f.record.state_segments.length)
-      && !segmentsPresence(f.record.state_segments);
+      && !segmentsPresence(f.record.state_segments)
+      && !filtersModule.asksForEnded(f.record.state_segments, filterState, filterTimelineState());
     const presentFacilities = clusterableFacilities.filter((f) => !absentInSelection(f));
     const absentFacilities = clusterableFacilities.filter(absentInSelection);
     const facilityClustered = (currentAltitude >= FACILITY_CLUSTER_ALTITUDE && currentAltitude > MIN_CLUSTER_ALTITUDE)
@@ -1441,6 +1411,8 @@ export function createGlobe(container, {
     for (const arc of beamArcs) {
       const status = beamStatus(arc);
       if (status == null) continue; // the beamline did not exist in the selected year
+      if (!selection.beamlineIds.has(arc.beamline.id)
+        && !filtersModule.beamlineMatches(arc.beamline, filterState, tls, atlas, topicIndex)) continue;
       placeBeamArc(arc);
       styleBeamArc(arc, status);
       if (!arc.quiet) arcs.push(arc.glow); // under the beam itself
@@ -2068,25 +2040,48 @@ export function createGlobe(container, {
     );
   }
 
-  /** Flies the camera to the places the current highlight (a topic's
-   * facilities and sites) is about: all of them in view, or the densest region
-   * when they span most of the globe (see fitView). Instant under
-   * prefers-reduced-motion. */
-  function fitHighlight() {
-    if (!highlightSet || !highlightSet.size) return;
+  /** The part of the stage a fitted view may use, as fitView wants it: clear of a
+   * phone's sheet, with room round the edges for a glyph and its caption. */
+  function freeBox() {
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+    const free = height - coveredBottom();
+    return {
+      height,
+      halfW: width / 2 - Math.min(40, width * 0.12),
+      halfH: free / 2 - Math.min(40, free * 0.2),
+    };
+  }
+
+  function highlightPoints() {
     const points = [];
-    for (const id of highlightSet) {
+    for (const id of highlightSet || []) {
       const at = atlas.sites && atlas.sites[id] ? siteCoords(id) : facilityAnchor(id);
       if (at) points.push({ lat: at.lat, lon: at.lon });
     }
-    const view = fitView(points);
-    if (!view) return;
+    return points;
+  }
+
+  /** Flies the camera to the places the current highlight (a topic's
+   * facilities and sites) is about: all of them on the free stage, or a whole-Earth
+   * view when they span too much of the globe (see frameFor). Framed again when the
+   * stage changes size (the record's panel opening). Instant under
+   * prefers-reduced-motion. */
+  function fitHighlight() {
+    const points = highlightPoints();
+    if (!points.length) return;
+    const view = frameFor(points, freeBox());
     stopAutoRotate();
     endViewRequest(true);
+    viewRequest = {
+      view, offset: { x: 0, y: 0 }, clearOf: null, held: true, altitude: view.altitude, points,
+    };
+    if (reducedMotion()) currentAltitude = view.altitude;
     globe.pointOfView(
-      { lat: view.lat, lng: view.lon, altitude: view.altitude },
+      { lat: view.lat, lng: view.lng, altitude: view.altitude },
       reducedMotion() ? 0 : FOCUS_FLIGHT_MS,
     );
+    if (reducedMotion()) rebuildVisibleLayer();
   }
 
   // ---- a panel laid over the bottom of the stage ---------------------------
@@ -2215,6 +2210,20 @@ export function createGlobe(container, {
   }
   function reframe(animate) {
     if (!viewRequest) return;
+    if (viewRequest.points) {
+      if (!viewRequest.held) return;
+      const next = frameFor(viewRequest.points, freeBox());
+      const was = viewRequest.view;
+      if (Math.abs(next.altitude - was.altitude) < 0.01 && Math.abs(next.lat - was.lat) < 0.5
+        && Math.abs(next.lng - was.lng) < 0.5) return;
+      viewRequest.view = next;
+      globe.pointOfView({ lat: next.lat, lng: next.lng, altitude: next.altitude }, reducedMotion() ? 0 : FOCUS_FLIGHT_MS);
+      if (reducedMotion()) {
+        currentAltitude = next.altitude;
+        rebuildVisibleLayer();
+      }
+      return;
+    }
     const { view, offset, clearOf } = viewRequest;
     const shift = clearanceShift(clearOf);
     moveFraming({ x: shift.x + offset.x, y: shift.y + offset.y }, animate ? 450 : 0);
@@ -2338,6 +2347,7 @@ export function createGlobe(container, {
     },
     setHighlight(idSet) {
       highlightSet = idSet;
+      if (viewRequest && viewRequest.points) viewRequest = null; // a fit belongs to its highlight
       for (const [id, el] of markerEls) {
         const lit = isHighlighted(id);
         el.classList.toggle('is-highlighted', lit);
