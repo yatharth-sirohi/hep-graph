@@ -62,6 +62,8 @@ function num(value) {
   return Number(value.toFixed(digits)).toLocaleString('en-US');
 }
 const mText = (spec) => `${spec.approx ? '~' : ''}${num(spec.metres)} m`;
+const POSTER_WIDTH = 1200; // CSS pixels of the line-up as a poster draws it
+const POSTER_ICE_WIDTH = 460;
 const dimsText = (entry) => `${entry.width.approx ? '~' : ''}${num(entry.width.metres)} × ${entry.height.approx ? '~' : ''}${num(entry.height.metres)} m`;
 
 const STATUS_WORDS = {
@@ -562,7 +564,17 @@ export async function mount(ctx) {
   drawAll();
   window.requestAnimationFrame(drawAll);
   // "Export image": the line-up, and IceCube's panel beside it once it has been drawn.
-  host.setExporter(() => ({
+  // A narrow screen stacks the line-up into one long column, which on a poster's sheet is a
+  // thread: there the poster's copy is laid out as on a wide screen, off the page.
+  function wideCopy() {
+    const { svg } = drawLineup(lineup, POSTER_WIDTH, autoScale(POSTER_WIDTH), timelineState, navigate);
+    const figures = [svg, ice && ice.record ? drawIceCube(ice, lineup, POSTER_ICE_WIDTH, timelineState) : null].filter(Boolean);
+    const holder = h('div', { class: 'export-holder', 'aria-hidden': 'true' });
+    holder.append(...figures);
+    figureWrap.after(holder);
+    return { figures, layout: 'row', release: () => holder.remove() };
+  }
+  host.setExporter((_choice, options) => (options?.poster && lastWidth < POSTER_WIDTH - 200 ? wideCopy() : {
     figures: [figureWrap.querySelector('svg'), iceWrap.querySelector('svg')].filter(Boolean),
     layout: 'row',
   }));
