@@ -22,7 +22,7 @@ pytestmark = pytest.mark.skipif(NODE is None, reason="node is not installed")
 KNOWN_MISSES = {
     "the God particle": "no record's sources use the nickname",
     "god particle": "no record's sources use the nickname",
-    "ghost particle": "no record's sources use the nickname",
+    "ghost particle": "only a news headline cited by NOvA says it; the neutrino topic's own sources do not",
     "big bang machine": "no record's sources use the nickname",
     "antineutrinos from reactors": "the words are spread over result titles before the reactor-neutrino topic",
     "Antarctic ice": "the phrase is in quotes and summaries, which the index does not carry",
@@ -54,7 +54,7 @@ def test_every_query_finds_its_page_in_the_first_three_except_the_known_misses(s
 
 
 def test_most_queries_open_the_right_page_on_enter(score: dict) -> None:
-    # Enter opens the first row. 163 of 194 when written (124 before); a ranking change may trade a few.
+    # Enter opens the first row. 184 of 214 when written (130 before); a ranking change may trade a few.
     assert score["first"] / score["total"] >= 0.8
 
 
@@ -65,6 +65,8 @@ const entry = (type, id, name, subtitle = '', aliases = []) => ({ type, id, name
 const search = createMatcher([
   entry('experiment', 'ice', 'IceCube'),
   entry('experiment', 'belle', 'Belle II'),
+  entry('experiment', 'belle-one', 'Belle'),
+  entry('institution', 'italy-name', 'Italy Academy'),
   entry('experiment', 'cms', 'CMS'),
   entry('site', 'pit', 'CMS cavern'),
   entry('facility', 'lab', 'Laboratori Nazionali del Gran Sasso', 'Underground laboratory \u00b7 IT'),
@@ -72,6 +74,7 @@ const search = createMatcher([
   entry('accelerator', 'tev', 'Tevatron'),
   entry('accelerator', 'ring', 'Large Accelerator'),
   entry('experiment', 'grapes', 'GRAPES'),
+  entry('accelerator', 'lin', 'Next Collider'),
   entry('view', 'plots', 'Mass plot'),
   entry('facility', 'sas', 'Grand Hall'),
   entry('facility', 'indio', 'Indio Mine', 'Laboratory \u00b7 US'),
@@ -80,10 +83,18 @@ const search = createMatcher([
   entry('experiment', 'g2', 'Muon g-2'),
   entry('detector', 'array', 'IceCube in-ice array', 'Ice cherenkov', ['IceCube']),
   entry('site', 'hall', 'CMS experiment cavern'),
+  entry('collaboration', 'one', 'Mark I Collaboration'),
+  entry('collaboration', 'two', 'Mark II Collaboration'),
+  entry('detector', 'juno', 'JUNO central detector'),
+  entry('view', 'juno-model', 'JUNO central detector in 3D'),
+  entry('facility', 'uk-lab', 'Boulby', 'Underground laboratory \u00b7 GB'),
+  entry('institution', 'ukr', 'Ukrainian Academy'),
+  entry('facility', 'cern', 'CERN', 'Accelerator laboratory \u00b7 CH'),
   entry('experiment', 'spread', 'DarkQuest', 'Particle search at an accelerator'),
 ]);
 const top = (q) => search(q, 5).map((r) => r.entry.id);
-const queries = ['ice cube', 'belle 2', 'CMS experiment', 'italy', 'tevetron', 'grand sasso', 'particle accelerator', 'graphs', 'gminus2', 'india'];
+const queries = ['ice cube', 'belle 2', 'CMS experiment', 'italy', 'tevetron', 'grand sasso', 'particle accelerator', 'graphs', 'gminus2', 'india',
+  'uk', 'cerm', 'particle colider', 'Mark I Collaboration', 'JUNO central detector'];
 console.log(JSON.stringify({
   top: Object.fromEntries(queries.map((q) => [q, top(q)])),
   slips: [['abc', 'abc'], ['abc', 'abd'], ['abc', 'acb'], ['abc', 'abcd'], ['abc', 'ade'], ['abc', 'abcde']].map(([a, b]) => oneSlip(a, b)),
@@ -108,6 +119,11 @@ def rules() -> dict:
     ("particle accelerator", "ring"),  # every accelerator is a particle accelerator
     ("graphs", "plots"),  # graphs are plots, not GRAPES
     ("gminus2", "g2"),  # g-2 read aloud
+    ("uk", "uk-lab"),  # a country's everyday name, not the start of another word
+    ("cerm", "cern"),  # a four-letter slip, when nothing else matches
+    ("particle colider", "lin"),  # a particle collider is a collider
+    ("Mark I Collaboration", "one"),  # a full name typed exactly wins over the kind rule
+    ("JUNO central detector", "juno"),  # the same, against the 3D view of it
 ])
 def test_each_forgiving_rule(rules: dict, query: str, first: str) -> None:
     assert rules["top"][query][:1] == [first], rules["top"][query]

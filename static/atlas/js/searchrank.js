@@ -164,6 +164,12 @@ function pieceQuality(pieces, variant) {
 const KIND_WORDS = new Map(['experiment', 'detector', 'accelerator', 'collaboration', 'facility']
   .flatMap((kind) => [[kind, kind], [kind === 'facility' ? 'facilities' : `${kind}s`, kind]]));
 
+// Everyday names of countries, when they are the whole query.
+const EVERYDAY_COUNTRIES = new Map([
+  ['usa', ['united', 'states']], ['america', ['united', 'states']],
+  ['uk', ['united', 'kingdom']], ['britain', ['united', 'kingdom']], ['great britain', ['united', 'kingdom']],
+]);
+
 const COUNTRY_NAMES = typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames(['en'], { type: 'region' }) : null;
 
 /** The country's English name for a subtitle that ends in its code ("Underground laboratory · IT"). */
@@ -264,13 +270,18 @@ export function createMatcher(entries, related = new Map()) {
   }
 
   function score(row, wordVariants, phrase, joined = '') {
-    // "CMS experiment" against an experiment is "CMS".
+    const plain = scoreWords(row, wordVariants, phrase, joined);
+    // "CMS experiment" against an experiment is "CMS", unless its own name says it better ("JUNO central detector").
     if (wordVariants.length > 1 && KIND_WORDS.get(wordVariants[wordVariants.length - 1][0]) === row.entry.type) {
       const rest = wordVariants.slice(0, -1);
       const words = rest.map((variants) => variants[0]);
       const named = score(row, rest, words.join(' '), words.join(''));
-      if (named && named.complete && named.tier < 3) return named;
+      if (named && named.complete && named.tier < 3 && !(plain && plain.complete && plain.tier <= named.tier)) return named;
     }
+    return plain;
+  }
+
+  function scoreWords(row, wordVariants, phrase, joined) {
     // The name typed apart ("ice cube") or run together ("superk"); "2" also reads as "II".
     let squeezed;
     if (joined.length >= 4) {
@@ -295,8 +306,8 @@ export function createMatcher(entries, related = new Map()) {
       const folded = row.ownWords.map((words) => phraseTier(words, phrase.split(' '))).filter((t) => t !== undefined);
       if (folded.length) tier = Math.min(tier === undefined ? Infinity : tier, ...folded);
     }
-    // A country's name asks for what is there, ahead of names that merely contain it.
-    if (row.country && phrase === row.country && row.entry.type === 'facility') tier = Math.min(tier ?? 2, 2);
+    // A country's name asks for what is there, ahead of names that merely contain it or start with it.
+    if (row.country && phrase === row.country && row.entry.type === 'facility') tier = Math.min(tier ?? 0.5, 0.5);
     if (squeezed !== undefined) tier = Math.min(tier ?? squeezed, squeezed);
     if (tier === undefined) tier = 3 + level;
     const via = matched.find((l) => l.via);
@@ -312,7 +323,7 @@ export function createMatcher(entries, related = new Map()) {
 
   /** Rows whose name holds the query with one slip corrected, ranked just behind a name that holds it
    * as typed (tier 2.5 and up). */
-  function corrections(words, joined) {
+  function corrections(words, joined, shortest) {
     const found = new Map();
     const keep = (row, tier, quality) => {
       const had = found.get(row);
@@ -321,7 +332,7 @@ export function createMatcher(entries, related = new Map()) {
     // A word no name has, against the words names do have (the commonest few).
     let spellings = [words];
     words.forEach((word, i) => {
-      if (word.length < 5 || vocabulary.has(word)) return;
+      if (word.length < shortest || vocabulary.has(word)) return;
       const near = [...vocabulary.keys()].filter((known) => known.length >= 4 && oneSlip(word, known))
         .sort((a, b) => vocabulary.get(b) - vocabulary.get(a)).slice(0, 4);
       if (near.length) spellings = spellings.flatMap((list) => near.map((known) => list.map((w, j) => (j === i ? known : w)))).slice(0, 8);
@@ -341,7 +352,10 @@ export function createMatcher(entries, related = new Map()) {
     }
     for (const list of spellings) {
       if (list === words) continue;
+      const head = list[0].slice(0, 4);
       for (const row of rows) {
+        // Only a name that holds the start of the first word can score under 3: skip the rest, this runs per keystroke.
+        if (!row.country && !row.squeezed.some((key) => key.includes(head))) continue;
         const s = score(row, list.map((word) => [word]), list.join(' '), list.join(''));
         if (s && s.complete && s.tier < 3) keep(row, 2.5 + s.tier / 10, s.quality);
       }
@@ -396,14 +410,16 @@ export function createMatcher(entries, related = new Map()) {
   /** Entries answering `query`, best first, as `{ entry, via }` (`via` names
    * the topic an entry was reached through, else null). */
   return function search(query, limit = 40) {
-    // "g minus 2" is "g-2" read aloud.
-    const allWords = tokenize(fold(query).replace(/\bg[\s-]*minus[\s-]*(?:2|two)\b/, 'g 2'));
+    // "g minus 2" is "g-2" read aloud; "USA" and "UK" are the countries' everyday names.
+    const typed = tokenize(fold(query).replace(/\bg[\s-]*minus[\s-]*(?:2|two)\b/, 'g 2'));
+    const allWords = EVERYDAY_COUNTRIES.get(typed.join(' ')) || typed;
     if (!allWords.length) return [];
     const phrase = allWords.join(' ');
     const meaningful = allWords.filter((word) => !STOPWORDS.has(word));
     let words = meaningful.length ? meaningful : allWords;
-    // "particle accelerator" is an accelerator: every accelerator here is a particle accelerator.
-    if (words.length === 2 && words[0] === 'particle' && KIND_WORDS.get(words[1]) === 'accelerator') words = [words[1]];
+    // "particle accelerator" is an accelerator: every accelerator here is a particle accelerator (and so a collider).
+    if (words.length === 2 && words[0] === 'particle' && (KIND_WORDS.get(words[1]) === 'accelerator'
+      || oneSlip(singular(words[1]), 'collider'))) words = [words[1]];
 
     const asTyped = words.map((word) => [word]);
     const relaxed = words.map((word) => {
@@ -426,7 +442,7 @@ export function createMatcher(entries, related = new Map()) {
     // Not slips: "graphs" means plots (not GRAPES), and "India" is a country (not Indiana).
     const otherWord = (words.length === 1 && SYNONYMS.has(stem(words[0]))) || rows.some((row) => row.country === phrase);
     if (!otherWord && !complete.some((s) => s.tier % 10 < 3)) {
-      for (const fix of corrections(words, joined)) {
+      for (const fix of corrections(words, joined, complete.length ? 5 : 4)) {
         const at = complete.findIndex((s) => s.row === fix.row);
         if (at < 0) complete.push(fix);
         else if (fix.tier < complete[at].tier) complete[at] = fix;

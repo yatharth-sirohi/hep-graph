@@ -14,6 +14,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const JS = process.env.ATLAS_SEARCH_JS || path.join(ROOT, 'static', 'atlas', 'js');
 
 // A target is an entry id; a trailing `*` matches any id with that start. Several targets: any one will do.
+// `country:XX` is a facility whose subtitle ends in that country code.
 const e = (s) => `experiment:${s}`;
 const d = (s) => `detector:${s}`;
 const f = (s) => `facility:${s}`;
@@ -80,7 +81,11 @@ export const QUERIES = [
   ['SURF', [f('sanford-underground-research-facility'), 'site:surf*', f('surf')]], ['sanford lab', [f('sanford-underground-research-facility'), 'site:surf*', f('surf')]], ['homestake', [e('homestake'), d('homestake'), f('sanford-underground-research-facility')]],
   ['the God particle', HIGGS], ['god particle', HIGGS], ['ghost particle', [t('neutrino-physics'), t('neutrino-oscillations')]], ['antimatter', [a('cern-ad'), t('cp-violation'), t('antimatter*'), e('alpha*')]],
   ['big bang machine', LHC], ['particle accelerator', ['accelerator:*', v('energy-frontier'), 'tour:how-a-collider-complex-works']],
+  ['particle collider', ['accelerator:*', v('energy-frontier'), t('collider-physics')]], ['particle colider', ['accelerator:*', v('energy-frontier'), t('collider-physics')]],
+  ['cerm', CERN], ['anti matter', [a('cern-ad'), t('antimatter*')]], ['dark energy', [t('dark-energy')]], ['wimp', [v('limits/wimp-si'), t('direct-dark-matter-detection')]],
+  ['neutrino telescope', [e('km3net'), e('antares'), ...ICECUBE]], ['fcc', [a('fcc-ee')]], ['lhc experiments', [...ATLAS, ...CMS, e('lhcb'), e('alice')]],
   // the words of a question
+  ['what is dark matter', DM], ['discovery of the top quark', [r('cdf-top*'), r('d0-top*')]],
   ['biggest detector', BIGGEST], ['largest detector', BIGGEST], ['how big is a detector', BIGGEST], ['biggest collider', [...LHC, v('energy-frontier')]],
   ['highest energy', [v('energy-frontier'), ...LHC]], ['energy frontier', [v('energy-frontier')]], ['dark matter', DM], ['has dark matter been seen', DM],
   ['neutrino mass', NUMASS], ['how heavy is a neutrino', NUMASS], ['neutrino', [t('neutrino-physics'), t('neutrino-oscillations'), v('plot/neutrino-mass')]],
@@ -98,9 +103,11 @@ export const QUERIES = [
   ['dark matter experiments', [t('dark-matter'), 'experiment:*', v('limits/wimp-si')]], ['underground labs', UNDERGROUND.concat(SNOLAB)],
   // places
   ['Geneva', [...CERN, ...LHC, 'institution:university-of-geneva']], ['South Pole', POLE], ['antarctica', POLE], ['Japan', ['facility:j-parc', f('kek'), f('kamioka-observatory')]],
-  ['Italy', ['facility:*', 'site:lngs*']], ['Canada', [...SNOLAB, f('triumf')]], ['China', ['facility:*', 'experiment:juno', 'site:*']], ['France', ['facility:*', 'site:*', 'experiment:*']],
+  ['Italy', ['country:IT']], ['Canada', [...SNOLAB, f('triumf')]], ['China', ['country:CN']], ['France', ['country:FR']],
   ['Switzerland', ['facility:cern', 'facility:psi']], ['Chicago', [...FNAL, 'institution:university-of-chicago']], ['Antarctic ice', POLE], ['Mediterranean', [e('antares'), e('km3net'), f('km3net'), 'site:antares*', 'site:km3net*']],
   ['Lake Baikal', [e('baikal-gvd'), f('baikal*'), d('baikal-gvd'), 'site:baikal*', 'map:baikal*']], ['Argentina', AUGER], ['South Dakota', ['site:surf*', f('sanford-underground-research-facility'), f('surf'), ...DUNE]],
+  ['Germany', ['country:DE']], ['Spain', ['country:ES']], ['India', ['country:IN']], ['Russia', ['country:RU']], ['South Korea', ['country:KR']],
+  ['United States', ['country:US']], ['USA', ['country:US']], ['UK', ['country:GB']], ['where is cern', CERN],
   // people are not in the search box (ontology A14); institutions are
   ['Aalto University', ['institution:aalto-university']], ['MIT', ['institution:massachusetts-institute-of-technology']], ['Oxford', ['institution:university-of-oxford', 'institution:oxford*']],
   // the new pages
@@ -132,8 +139,11 @@ export async function run(dir) {
   const failures = [];
   let first = 0;
   for (const [query, targets] of QUERIES) {
-    const top = search(query, 3).map((x) => x.entry.id);
-    const at = top.findIndex((id) => targets.some((target) => matches(id, target)));
+    const found = search(query, 3).map((x) => x.entry);
+    const top = found.map((entry) => entry.id);
+    const at = found.findIndex((entry) => targets.some((target) => (target.startsWith('country:')
+      ? entry.type === 'facility' && entry.subtitle.endsWith(`\u00b7 ${target.slice(8)}`)
+      : matches(entry.id, target))));
     if (at === 0) first += 1;
     if (at < 0) failures.push({ query, top });
   }
