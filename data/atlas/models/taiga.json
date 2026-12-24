@@ -1,0 +1,46 @@
+{
+  "configuration": {
+    "sources": [
+      "src:c2-cr-taiga-2022",
+      "src:taiga-hiscore-transients-2021"
+    ],
+    "text": "The 120 TAIGA-HiSCORE Cherenkov stations only. The telescopes, particle counters, radio antennas and Tunka-133 array of TAIGA are not shown."
+  },
+  "detector_id": "detector:taiga",
+  "field": [],
+  "frame": {
+    "origin": "The ground at the middle of the array"
+  },
+  "layers": [
+    {
+      "dims": {
+        "spacing": {
+          "from_spec": "station_spacing"
+        },
+        "units": {
+          "from_spec": "station_count"
+        }
+      },
+      "id": "hiscore",
+      "name": "HiSCORE light stations",
+      "role": "photodetectors",
+      "shape": "surface_array",
+      "what": "Stations on the ground that catch the faint flash of light made by air showers on dark nights."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Imaging telescopes",
+      "reason": "Their places in the valley are not given here."
+    },
+    {
+      "name": "Tunka-133, Tunka-Grande, muon counters and radio antennas",
+      "reason": "Other instruments of the complex; only the HiSCORE stations are drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "taiga",
+  "template": "surface-array",
+  "type": "detector_model"
+}

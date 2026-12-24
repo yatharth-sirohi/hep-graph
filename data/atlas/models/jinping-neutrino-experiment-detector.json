@@ -1,0 +1,50 @@
+{
+  "configuration": {
+    "sources": [
+      "src:jinping-cpc-2017-physics-prospects"
+    ],
+    "text": "One of the two proposed detectors, as in the 2016 letter of intent. It has not been built."
+  },
+  "detector_id": "detector:jinping-neutrino-experiment-detector",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the tank"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        }
+      },
+      "id": "steel-tank",
+      "name": "Stainless-steel tank",
+      "role": "support",
+      "shape": "tube",
+      "what": "The planned outer tank: it would hold pure water, the light sensors and a central vessel of liquid scintillator."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Central vessel",
+      "reason": "The acrylic vessel inside, 14 m across, is not drawn in this outline; its shape (cylinder or sphere) was still open."
+    },
+    {
+      "name": "Light sensors",
+      "reason": "No unit size or final number is used in this outline."
+    },
+    {
+      "name": "Second detector",
+      "reason": "The hall would hold two alike; one is drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "jinping-neutrino-experiment-detector",
+  "template": "scintillator-sphere",
+  "type": "detector_model"
+}

@@ -1,0 +1,84 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cuoricino-0802-3439"
+    ],
+    "text": "One part only: a single 5 cm tellurium dioxide crystal of the CUORICINO tower. The tower of 13 planes, cryostat and shields are not shown."
+  },
+  "detector_id": "detector:cuoricino-detector",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the crystal"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5 cm",
+          "locator": "arXiv:0802.3439, description of the CUORICINO tower",
+          "note": "One TeO2 crystal of the tower, not the whole detector.",
+          "quote": "each of the upper 10 planes and the lowest one consists of four 5 × 5 × 5 cm3 T eO2 crystals",
+          "sources": [
+            "src:cuoricino-0802-3439"
+          ],
+          "unit": "cm",
+          "value": 5,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5 cm",
+          "locator": "arXiv:0802.3439, description of the CUORICINO tower",
+          "note": "One TeO2 crystal of the tower, not the whole detector.",
+          "quote": "each of the upper 10 planes and the lowest one consists of four 5 × 5 × 5 cm3 T eO2 crystals",
+          "sources": [
+            "src:cuoricino-0802-3439"
+          ],
+          "unit": "cm",
+          "value": 5,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5 cm",
+          "locator": "arXiv:0802.3439, description of the CUORICINO tower",
+          "note": "One TeO2 crystal of the tower, not the whole detector.",
+          "quote": "each of the upper 10 planes and the lowest one consists of four 5 × 5 × 5 cm3 T eO2 crystals",
+          "sources": [
+            "src:cuoricino-0802-3439"
+          ],
+          "unit": "cm",
+          "value": 5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "teo2-crystal",
+      "name": "One tellurium dioxide crystal",
+      "role": "target_volume",
+      "shape": "box",
+      "what": "One of the ultra-cold crystals that warm very slightly when a particle leaves energy in them."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The other crystals",
+      "reason": "The tower holds 62 crystals in 13 planes; the papers used print no height for it."
+    },
+    {
+      "name": "Cryostat and shields",
+      "reason": "No overall size is entered here."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "cuoricino-detector",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

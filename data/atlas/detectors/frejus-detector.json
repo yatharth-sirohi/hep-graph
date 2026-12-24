@@ -80,7 +80,8 @@
   "sources": [
     "src:frejus-plb269-227-1991",
     "src:frejus-plb245-305-1990",
-    "src:geo-euro-ug-pandola-2011"
+    "src:geo-euro-ug-pandola-2011",
+    "src:frejus-hep-ph0407297"
   ],
   "specs": {
     "fiducial_mass": {
@@ -98,6 +99,36 @@
       "value": 700,
       "verified_at": "2026-10-26"
     },
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "6 m",
+      "locator": "arXiv:hep-ph/0407297, section 3.2 (Fréjus experiment)",
+      "note": "Whole detector.",
+      "quote": "The detector dimensions were 6 m (wide) × 12.3 m (deep) × 6 m (high).",
+      "sources": [
+        "src:frejus-hep-ph0407297"
+      ],
+      "unit": "m",
+      "value": 6,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "12.3 m",
+      "locator": "arXiv:hep-ph/0407297, section 3.2 (Fréjus experiment)",
+      "note": "Whole detector, the depth of the stack of planes.",
+      "quote": "The detector dimensions were 6 m (wide) × 12.3 m (deep) × 6 m (high).",
+      "sources": [
+        "src:frejus-hep-ph0407297"
+      ],
+      "unit": "m",
+      "value": 12.3,
+      "verified_at": "2026-12-22"
+    },
     "total_mass": {
       "approx": false,
       "confidence": "verified",
@@ -112,6 +143,21 @@
       "unit": "t",
       "value": 912,
       "verified_at": "2026-10-26"
+    },
+    "width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "6 m",
+      "locator": "arXiv:hep-ph/0407297, section 3.2 (Fréjus experiment)",
+      "note": "Whole detector, across.",
+      "quote": "The detector dimensions were 6 m (wide) × 12.3 m (deep) × 6 m (high).",
+      "sources": [
+        "src:frejus-hep-ph0407297"
+      ],
+      "unit": "m",
+      "value": 6,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",

@@ -1,0 +1,44 @@
+{
+  "configuration": {
+    "sources": [
+      "src:opera-first-events-2008"
+    ],
+    "text": "The OPERA detector as built in Hall C at Gran Sasso: two super-modules, drawn as one overall box."
+  },
+  "detector_id": "detector:opera",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the detector"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "detector",
+      "name": "OPERA detector, overall",
+      "role": "target_volume",
+      "shape": "box",
+      "what": "Walls of lead and film bricks, with electronic trackers and two muon spectrometers, look for tau neutrinos from CERN."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Bricks, target trackers and muon spectrometers",
+      "reason": "The model is the overall outline only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "opera",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

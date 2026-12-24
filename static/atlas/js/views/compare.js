@@ -201,6 +201,8 @@ export async function mount(ctx) {
       }
     }
     parts.push(marks);
+    // What a size was measured on, from the record's note ("water shield tank").
+    if (line.detail) parts.push(h('span', { class: 'cmp-detail' }, line.detail));
     return h('li', { class: `cmp-line${line.indent ? ' is-sub' : ''}${line.kind ? ` kind-${line.kind}` : ''}` }, parts);
   }
 
@@ -313,6 +315,7 @@ export async function mount(ctx) {
       h('li', {}, [h('strong', {}, 'Depth or overburden. '), 'Key specifications labelled as a depth or an overburden, and the depth and water-equivalent depth of the experiment’s sites. Metres of rock and metres water equivalent are different quantities and are never converted into each other.']),
       h('li', {}, [h('strong', {}, 'Baseline. '), 'Key specifications labelled as a baseline or a distance from the source; for a beam experiment with none, the sourced baseline of its beamline. A baseline is a quantity of accelerator-neutrino and reactor-neutrino experiments only: for any other kind (a dark-matter detector, a collider) with none recorded the cell reads “not applicable”, not “not recorded”.']),
       h('li', {}, [h('strong', {}, 'Target or fiducial mass. '), 'Every mass among the key specifications except magnets and equipment. The label stays beside each value, because a “detector mass” is not a target mass.']),
+      h('li', {}, [h('strong', {}, 'Detector size. '), 'The outer sizes each of the experiment’s detector records carries (length, width, height, diameter, tank, cryostat, central detector or spectrometer vessel, area or instrumented volume), shown as recorded with the record’s note on what was measured. The size of an inner volume, such as a time projection chamber, is left out.']),
       h('li', {}, [h('strong', {}, 'Energy. '), 'The recorded energy regime, and beam or collision energies; resolutions, thresholds and Q-values are not energies of the experiment and are left out.']),
       h('li', {}, [h('strong', {}, 'Technology. '), 'The technology class of the experiment’s detectors.']),
       h('li', {}, [h('strong', {}, 'Key results. '), 'The results the Atlas records for the experiment, oldest first, with their dates.']),

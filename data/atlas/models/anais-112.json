@@ -1,0 +1,70 @@
+{
+  "configuration": {
+    "sources": [
+      "src:anais-112-performance-first-year-2019"
+    ],
+    "text": "This model shows one part only: a single sodium-iodide crystal of the nine in ANAIS-112 at the Canfranc laboratory."
+  },
+  "detector_id": "detector:anais-112",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the crystal"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.75 inch",
+          "locator": "arXiv:1812.01472, Sec. 2",
+          "note": "One of the nine sodium iodide crystals, not the whole set-up.",
+          "quote": "Each crystal is cylindrical (4.75\" diameter and 11.75\" length), with a mass of 12.5 kg",
+          "sources": [
+            "src:anais-112-performance-first-year-2019"
+          ],
+          "unit": "inch",
+          "value": 4.75,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "11.75 inch",
+          "locator": "arXiv:1812.01472, Sec. 2",
+          "note": "One of the nine sodium iodide crystals, not the whole set-up.",
+          "quote": "Each crystal is cylindrical (4.75\" diameter and 11.75\" length), with a mass of 12.5 kg",
+          "sources": [
+            "src:anais-112-performance-first-year-2019"
+          ],
+          "unit": "inch",
+          "value": 11.75,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "crystal",
+      "name": "One sodium-iodide crystal (of nine)",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "A crystal that gives a small flash of light when a particle strikes it; two light sensors record it."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The other eight crystals",
+      "reason": "The model shows one crystal only."
+    },
+    {
+      "name": "Lead, anti-radon box, muon veto and neutron shield",
+      "reason": "No overall size of the set-up is printed in the paper."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "anais-112",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

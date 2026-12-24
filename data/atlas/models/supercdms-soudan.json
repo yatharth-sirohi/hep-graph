@@ -1,0 +1,71 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cdms-ii-first-run-soudan-2005",
+      "src:supercdms-soudan-low-mass-wimp-search-2014"
+    ],
+    "text": "One part only: the innermost copper can of the CDMS II cryostat. SuperCDMS at Soudan ran in the same location with the same low-radioactivity setup."
+  },
+  "detector_id": "detector:supercdms-soudan",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the can"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "30 cm",
+          "locator": "arXiv:astro-ph/0507190, section II B, Cryogenics",
+          "note": "Innermost can of the CDMS II cryostat (2005 paper); SuperCDMS Soudan reused the setup (arXiv:1402.7137).",
+          "quote": "is 30 cm in diameter and 30 cm high, and can accommodate up to seven stacks",
+          "sources": [
+            "src:cdms-ii-first-run-soudan-2005"
+          ],
+          "unit": "cm",
+          "value": 30,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "30 cm",
+          "locator": "arXiv:astro-ph/0507190, section II B, Cryogenics",
+          "note": "Innermost can of the CDMS II cryostat (2005 paper); SuperCDMS Soudan reused the setup (arXiv:1402.7137).",
+          "quote": "is 30 cm in diameter and 30 cm high, and can accommodate up to seven stacks",
+          "sources": [
+            "src:cdms-ii-first-run-soudan-2005"
+          ],
+          "unit": "cm",
+          "value": 30,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "detector-can",
+      "name": "Innermost cold can",
+      "role": "cryostat",
+      "shape": "tube",
+      "what": "The coldest copper can of the refrigerator, which held the towers of germanium crystal detectors."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Outer cryostat cans and shielding",
+      "reason": "No overall size is given."
+    },
+    {
+      "name": "Crystal towers",
+      "reason": "This outline shows the can only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "supercdms-soudan",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

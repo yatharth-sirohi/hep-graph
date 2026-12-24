@@ -110,6 +110,17 @@ def test_shipped_models_load_and_validate(atlas, context):
     assert [f for f in models.check(context) if f.level == "error"] == []
 
 
+def test_a_lone_unit_is_not_said_to_stand_apart_from_others(atlas):
+    """H.E.S.S.'s central telescope is an array layer of one: no "1 stations, ... apart"."""
+    record = atlas.models['h-e-s-s']
+    built = models.resolve(record, atlas.get('detector:h-e-s-s'), atlas.get)
+    text = built['text']
+    # The headline must not read as if the array had four telescopes.
+    assert built['size_text'] == '4 stations, 120 m apart, and one more'
+    assert 'The 28 m telescope (light sensors): one on the ground.' in text
+    assert '1 stations' not in text
+
+
 def test_the_made_up_record_is_clean(atlas, context):
     assert findings(atlas, context, record()) == []
 
@@ -498,6 +509,14 @@ def test_every_new_form_resolves(atlas, context):
     assert "(particle identification)" in out["text"]
 
 
+def test_a_horizontal_xenon_vessel_is_not_told_from_a_beam_line(atlas):
+    rec = json.loads(
+        (Path(__file__).resolve().parents[1] / "data/atlas/models/next-white.json").read_text())
+    text = built(atlas, rec)["text"]
+    assert "from the beam line" not in text
+    assert "66.4 cm across and 95 cm long" in text
+
+
 def test_facts_text_and_fire(atlas):
     out = built(atlas, record())
     facts = {row["id"]: row["facts"] for row in out["layers"]}
@@ -560,8 +579,10 @@ def test_model_pages_wait_for_the_viewer(atlas, monkeypatch):
     assert models.pages(bundles) == {}
     monkeypatch.undo()
     assert models.VIEWER_ROUTE_EXISTS
-    drawn = [slug for slug, record in atlas.models.items() if record.get("type") != "scale_stops"]  # A34
-    assert set(models.pages(bundles)) == {"view/models"} | {f"view/model/{slug}" for slug in drawn}
+    index = bundles["models/index.json"]["models"]
+    fire = {f"view/fire/{slug}" for slug, row in index.items() if row["fire"]["ok"]}   # "Fire a particle"
+    assert set(models.pages(bundles)) == ({"view/models", "view/fire"} | fire
+                                          | {f"view/model/{slug}" for slug in atlas.models if slug != models.WAYPOINTS_SLUG and atlas.models[slug].get("type") != "scale_stops"})
     assert models.pages(bundles)["view/model/hyper-kamiokande"] == (
         "Hyper-Kamiokande detector, inside and out",
         "68 m across, 71 m tall. Turn it, cut it open and see what each part does.")

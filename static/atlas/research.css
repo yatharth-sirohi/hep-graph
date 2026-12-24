@@ -205,6 +205,12 @@
   color: var(--muted);
   font-size: var(--text-xs);
 }
+.cmp-detail {
+  display: block;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
 .cmp-text {
   font-variant-numeric: tabular-nums;
 }

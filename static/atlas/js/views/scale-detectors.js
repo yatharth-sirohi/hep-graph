@@ -2,11 +2,13 @@
 // recorded `specs` give each one its size. Pure data and arithmetic over atlas.json
 // (no DOM, no fetch), so the view and the browser check read the same table.
 //
-// The ROSTER holds no sizes. It says, for each detector, what SHAPE to draw and which
-// spec key supplies each dimension; every number comes from the detector's record
-// (`specs.<key>`, a sourced quantity — its quote and sources are listed on the page).
-// A detector whose record lacks a key is not drawn, and the view says so: a missing
-// number is never filled in.
+// Every detector whose record carries two outer sizes is drawn. The ROSTER holds no sizes:
+// for the detectors in it, it says what SHAPE to draw and which spec key supplies each
+// dimension; for every other detector, RULES take the shape from which sizes the record
+// has. Every number comes from the detector's record (`specs.<key>`, a sourced quantity —
+// its quote and sources are listed on the page). A detector that lacks a number is not
+// drawn, and the view counts it and says why: a missing number is never filled in, and the
+// size of an inner volume (active_*, tpc_*) is never drawn as the detector.
 
 export const VIEW_NAME = 'detector-scale';
 // The owner names features; this is the working title and the only place it is written.
@@ -23,7 +25,9 @@ export const PERSON_HEIGHT_M = 1.8;
  *   'box'         a box seen from the side: width = length, height = height
  * `label` is the short name drawn under the shape (presentation, not a fact); `part`
  * names the piece of the instrument that is measured when it is not all of it.
- * `inner` is a second, inner outline of the same shape (a volume inside the first).
+ * `inner` is a second, inner outline (a volume inside the first), of the same shape unless it
+ * names its own. `prefer` lists sizes to take instead when the record carries them: the
+ * outer tank or the outer cryostat rather than the vessel inside it.
  */
 export const ROSTER = [
   { id: 'detector:hyper-kamiokande', label: 'Hyper-Kamiokande', shape: 'cylinder-v', width: 'tank_diameter', height: 'tank_height', part: 'tank' },
@@ -31,10 +35,19 @@ export const ROSTER = [
     id: 'detector:super-kamiokande', label: 'Super-Kamiokande', shape: 'cylinder-v', width: 'tank_diameter', height: 'tank_height', part: 'tank',
     inner: { width: 'inner_detector_diameter', height: 'inner_detector_height', part: 'inner detector' },
   },
-  { id: 'detector:dune-far-detector-1', label: 'DUNE far-detector module', shape: 'box', width: 'cryostat_length', height: 'cryostat_height', part: 'one module’s cryostat' },
+  {
+    id: 'detector:dune-far-detector-1', label: 'DUNE far-detector module', shape: 'box', width: 'cryostat_length', height: 'cryostat_height', part: 'one module’s cryostat',
+    prefer: [{ width: 'length', height: 'height', part: 'one module’s cryostat, outside' }],
+  },
   { id: 'detector:nova-far-detector', label: 'NOvA far detector', shape: 'box', width: 'length', height: 'height', part: 'far detector' },
   { id: 'detector:atlas', label: 'ATLAS', shape: 'cylinder-h', width: 'length', height: 'diameter' },
-  { id: 'detector:juno', label: 'JUNO', shape: 'sphere', width: 'central_detector_diameter', height: 'central_detector_diameter', part: 'central detector' },
+  {
+    id: 'detector:juno', label: 'JUNO', shape: 'sphere', width: 'central_detector_diameter', height: 'central_detector_diameter', part: 'central detector',
+    prefer: [{
+      shape: 'cylinder-v', width: 'tank_diameter', height: 'tank_height', part: 'water pool',
+      inner: { shape: 'sphere', width: 'central_detector_diameter', height: 'central_detector_diameter', part: 'central detector' },
+    }],
+  },
   { id: 'detector:alice', label: 'ALICE', shape: 'box', width: 'length', height: 'diameter' },
   { id: 'detector:katrin', label: 'KATRIN', shape: 'cylinder-h', width: 'main_spectrometer_length', height: 'main_spectrometer_diameter', part: 'main spectrometer' },
   { id: 'detector:cms', label: 'CMS', shape: 'cylinder-h', width: 'length', height: 'diameter' },
@@ -76,36 +89,100 @@ export function lengthSpec(record, key) {
   return { key, metres, display: quantity.display || `${quantity.value} ${quantity.unit}`, approx: !!quantity.approx };
 }
 
+// The shape a detector outside the ROSTER gets, from the sizes its record has: the first
+// rule with both wins. The whole detector's size comes before a structure around or in it.
+const RULES = [
+  { shape: 'box', width: 'length', height: 'height' },
+  { shape: 'cylinder-h', width: 'length', height: 'diameter' },
+  { shape: 'box', width: 'width', height: 'height' },
+  { shape: 'cylinder-v', width: 'diameter', height: 'height' },
+  { shape: 'cylinder-v', width: 'tank_diameter', height: 'tank_height', part: 'tank' },
+  { shape: 'box', width: 'cryostat_length', height: 'cryostat_height', part: 'cryostat' },
+  { shape: 'box', width: 'cryostat_width', height: 'cryostat_height', part: 'cryostat' },
+  // a scintillator vessel recorded as its diameter and its height (a detector with a water
+  // tank round a central detector records the tank's diameter too, and matched above)
+  { shape: 'cylinder-v', width: 'central_detector_diameter', height: 'tank_height', part: 'vessel' },
+  // only where no size of the whole detector is recorded: else this is a part of it
+  { shape: 'cylinder-h', width: 'main_spectrometer_length', height: 'main_spectrometer_diameter', part: 'main spectrometer', alone: true },
+];
+// Balls of which one diameter is recorded (a shape, not a number, is what the code adds).
+const SPHERES = {
+  'detector:sno-plus': { key: 'central_detector_diameter' },
+  'detector:darksphere': { key: 'diameter' },
+  'detector:kamland': { key: 'central_detector_diameter', part: 'containment vessel' },
+};
+
+/** Specs that carry a size's key and are not the size of the detector: Mainz's `length` is
+ * the distance from its source to its detector, not the length of the vessel. */
+export const NOT_THE_SIZE = { 'detector:mainz-neutrino-mass-detector': ['length'] };
+
+const WHOLE_KEYS = ['length', 'width', 'height', 'diameter'];
+const OUTER_KEYS = [...WHOLE_KEYS, 'tank_diameter', 'tank_height', 'cryostat_length', 'cryostat_width', 'cryostat_height',
+  'central_detector_diameter', 'main_spectrometer_length', 'main_spectrometer_diameter', 'sphere_diameter_s140', 'sphere_diameter_sedine'];
+const INNER_KEY = /^(active_(length|width|height|volume)|tpc_(diameter|height)|inner_detector_|drift_length|fiducial_volume|sensitive_volume|demonstrator_volume)/;
+const EXTENT_KEYS = ['area', 'instrumented_volume', 'depth_max', 'string_spacing', 'station_spacing', 'mirror_area'];
+
+/** Why a detector can be left out, in the order the page counts them. */
+export const LEFT_OUT = {
+  one: 'record an outer size, but not the two a shape needs',
+  extent: 'record an area, a volume, a depth or a spacing, not a width and a height (arrays, strings, mirrors)',
+  inner: 'record only the size of an inner volume, which is not the size of the detector',
+  none: 'have no sourced size in their record',
+};
+
+function leftOutWhy(record) {
+  const keys = Object.keys(record.specs || {});
+  if (keys.some((key) => OUTER_KEYS.includes(key) && lengthSpec(record, key))) return 'one';
+  if (keys.some((key) => EXTENT_KEYS.includes(key))) return 'extent';
+  return keys.some((key) => INNER_KEY.test(key)) ? 'inner' : 'none';
+}
+
+/** How one record is drawn (shape, part, width, height, inner), or null. */
+export function lineupEntry(record, roster = ROSTER) {
+  if (!record || record.id === ICECUBE.id) return null;
+  const size = (key) => ((NOT_THE_SIZE[record.id] || []).includes(key) ? null : lengthSpec(record, key));
+  const make = (rule, label) => {
+    const width = size(rule.width);
+    const height = size(rule.height);
+    if (!width || !height) return null;
+    let inner = null;
+    if (rule.inner) {
+      const iw = lengthSpec(record, rule.inner.width);
+      const ih = lengthSpec(record, rule.inner.height);
+      // An inner outline that is missing or larger than the outer one is left out, not guessed.
+      if (iw && ih && iw.metres <= width.metres && ih.metres <= height.metres) inner = { width: iw, height: ih, part: rule.inner.part, shape: rule.inner.shape || rule.shape };
+    }
+    return { id: record.id, label, record, shape: rule.shape, part: rule.part || null, width, height, inner };
+  };
+  const listed = roster.find((entry) => entry.id === record.id);
+  if (listed) {
+    for (const rule of [...(listed.prefer || []).map((better) => ({ ...listed, ...better })), listed]) {
+      const entry = make(rule, listed.label);
+      if (entry) return entry;
+    }
+  }
+  const whole = WHOLE_KEYS.some((key) => size(key));
+  for (const rule of RULES) {
+    if (rule.alone && whole) continue;
+    const entry = make(rule, record.name);
+    if (entry) return entry;
+  }
+  const ball = SPHERES[record.id];
+  return ball ? make({ shape: 'sphere', width: ball.key, height: ball.key, part: ball.part }, record.name) : null;
+}
+
 /**
- * The drawable line-up: for each ROSTER entry whose record carries every spec it needs,
- * its shape and dimensions; and for each one that does not, what was missing.
+ * The line-up of every detector in the data: `drawn` entries, and `skipped` — every other
+ * detector with the LEFT_OUT key that says why (IceCube, drawn in its own panel, is neither).
  */
 export function buildLineup(atlas, roster = ROSTER) {
   const drawn = [];
   const skipped = [];
-  for (const entry of roster) {
-    const record = (atlas.detectors || {})[entry.id];
-    if (!record) {
-      skipped.push({ id: entry.id, name: entry.id, reason: 'the record is not in this data build' });
-      continue;
-    }
-    const width = lengthSpec(record, entry.width);
-    const height = lengthSpec(record, entry.height);
-    const missing = [entry.width, entry.height].filter((key, i) => !(i === 0 ? width : height));
-    if (missing.length) {
-      skipped.push({ id: entry.id, name: record.name, reason: `its record has no sourced ${missing.join(' / ')}` });
-      continue;
-    }
-    let inner = null;
-    if (entry.inner) {
-      const iw = lengthSpec(record, entry.inner.width);
-      const ih = lengthSpec(record, entry.inner.height);
-      // An inner outline that is missing or larger than the outer one is left out, not guessed.
-      if (iw && ih && iw.metres <= width.metres && ih.metres <= height.metres) inner = { width: iw, height: ih, part: entry.inner.part };
-    }
-    drawn.push({
-      id: entry.id, label: entry.label, record, shape: entry.shape, part: entry.part || null, width, height, inner,
-    });
+  for (const record of Object.values(atlas.detectors || {})) {
+    if (record.id === ICECUBE.id) continue;
+    const entry = lineupEntry(record, roster);
+    if (entry) drawn.push(entry);
+    else skipped.push({ id: record.id, name: record.name, why: leftOutWhy(record) });
   }
   return { drawn, skipped };
 }

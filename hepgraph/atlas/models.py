@@ -1304,10 +1304,21 @@ class _Reader:
             'bounds': {'min': low, 'max': high}, 'envelope': envelope, 'size_note': size_note,
             'layers': layers, 'field': fields, 'muon_loss': muon_loss, 'not_drawn': not_drawn, 'version': '',
         }
-        bundle['size_text'] = size_text(bundle)
+        bundle['size_text'] = size_text(bundle) + _beside(bundle)
         bundle['fire'] = fire_eligibility(bundle)
         bundle['text'] = describe(bundle)
         return bundle
+
+
+def _beside(bundle: dict) -> str:
+    """An array's headline counts its largest layer only: say that a lone unit stands beside it
+    (H.E.S.S.: four telescopes on a square and a fifth in the middle)."""
+    counts = [layer['geom']['count'] for layer in bundle['layers']
+              if layer['geom']['kind'] == 'ground_units']
+    lone = counts.count(1)
+    if bundle['template'] != 'surface-array' or lone == len(counts) or not lone:
+        return ''
+    return f', and {"one" if lone == 1 else lone} more'
 
 
 def _overlaps(a: dict, b: dict) -> bool:
@@ -1503,7 +1514,9 @@ def size_text(bundle: dict) -> str:
     return f'{said[2]} long, {said[0]} wide, {said[1]} tall'
 
 
-def _layer_words(layer: dict, geoms: dict) -> str:
+def _layer_words(layer: dict, geoms: dict, template: str = '') -> str:
+    if layer['geom']['kind'] == 'ground_units' and layer['geom']['count'] == 1:
+        return 'one on the ground'
     g = _measured(layer)
     kind = g['kind']
     part = {**layer, 'geom': g}
@@ -1521,7 +1534,8 @@ def _layer_words(layer: dict, geoms: dict) -> str:
             sector = (f', from {_about(layer, "phi_from")}{_three(g["phi_from"])} to '
                       f'{_about(layer, "phi_to")}{_three(g["phi_to"])} degrees around')
         length = _about(layer, *_length_keys(layer)) + _metres(g['z1'] - g['z0'])
-        if g['axis'] == 'z' and g['r0'] > 0 and not g.get('closed'):
+        # A xenon cylinder lying along z has no beam: its wall is told by its width, like any vessel.
+        if g['axis'] == 'z' and g['r0'] > 0 and not g.get('closed') and template != 'xenon-cylinder':
             near, far = _metres(g['r0']), _metres(g['r1'])
             near_about, far_about = _about(layer, *_INNER), _about(part, *_across_keys(part))
             reach = (f'{near_about or far_about}{near}' if near == far
@@ -1582,7 +1596,7 @@ def describe(bundle: dict) -> str:
         if layer['ghost']:
             sentences.append(f'{layer["name"]} ({role}) is drawn faintly because its size is not sourced.')
         else:
-            sentences.append(f'{layer["name"]} ({role}): {_layer_words(layer, geoms)}.')
+            sentences.append(f'{layer["name"]} ({role}): {_layer_words(layer, geoms, template)}.')
     if template not in ('string-array', 'surface-array'):
         ratio = (bundle['bounds']['max'][1] - bundle['frame']['floor_y']) / 1.8
         if ratio < 1.5:
@@ -1599,7 +1613,7 @@ def fire_eligibility(bundle: dict) -> dict:
         return {'ok': False, 'reason': reason}
 
     if bundle['template'] != 'collider-barrel' or bundle['level'] != _LAYERED_LEVEL:
-        return no('Not a layered collider barrel.')
+        return no('This works only in a collider detector built in rings around the beam and modelled layer by layer.')
     if not any(f['kind'] == 'solenoid' and f.get('value') and f.get('peak') is False for f in bundle['field']):
         return no('No sourced solenoid field.')
     for role in ('tracker', 'em_calorimeter', 'hadron_calorimeter', 'muon_system'):
@@ -1614,7 +1628,7 @@ def fire_eligibility(bundle: dict) -> dict:
                    and l['geom']['axis'] == 'z'
                    and (l['geom']['z0'] <= 0 <= l['geom']['z1'] or (l['geom']['mirror'] and l['geom']['z0'] == 0))
                    for l in bundle['layers']):
-            return no(f'No sourced barrel tube for the {ROLE_LABELS[role].lower()}.')
+            return no(f'Its model has no full ring around the beam, with sourced sizes, for the {ROLE_LABELS[role].lower()}.')
     if not bundle.get('muon_loss'):
         return no('No sourced energy loss of a muon in the calorimeters.')
     return {'ok': True, 'reason': None}
@@ -1752,4 +1766,16 @@ def pages(bundles: dict[str, dict]) -> dict[str, tuple[str, str]]:
            for slug, row in sorted(models.items())}
     if out:
         out['view/models'] = (GALLERY_TITLE, GALLERY_TEXT)
+    out.update(_fire_pages(models))
+    return out
+
+
+def _fire_pages(models: dict) -> dict[str, tuple[str, str]]:
+    """`view/fire` and one `view/fire/<slug>` for each detector "Fire a particle" can use."""
+    text = 'Send an electron, photon, muon, pion, neutron or neutrino into {} and see which layer stops it.'
+    named = lambda name: f'the {name}' if name.endswith('detector') else name
+    out = {f'view/fire/{slug}': (f'Fire a particle in {named(row["name"])}', text.format(named(row['name'])))
+           for slug, row in sorted(models.items()) if (row.get('fire') or {}).get('ok')}
+    if out:
+        out['view/fire'] = ('Fire a particle', text.format('a particle detector'))
     return out

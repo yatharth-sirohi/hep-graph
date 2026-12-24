@@ -2482,6 +2482,20 @@ a.rs-lane-link {
 .ds-skipped {
   margin-bottom: var(--space-4);
 }
+.ds-skipped ul {
+  padding-left: var(--space-5);
+}
+.ds-skipped summary,
+.ds-method-list summary {
+  cursor: pointer;
+  min-height: 44px;
+  line-height: 44px;
+}
+.ds-spec-note {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
 .ds-svg text {
   font-family: var(--font-ui);
   font-size: 12.5px;

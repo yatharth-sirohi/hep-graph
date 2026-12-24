@@ -102,6 +102,36 @@
       "value": "30 t organic liquid scintillator neutron veto inside a 1 kt water-Cherenkov muon veto",
       "verified_at": "2026-09-17"
     },
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "11 m",
+      "locator": "arXiv:1410.0653, description of the water Cherenkov detector",
+      "note": "Water tank of the muon veto, around the scintillator sphere and the argon chamber.",
+      "quote": "The WCD is an 11 m-diameter, 10 m-high cylindrical tank filled with high purity water.",
+      "sources": [
+        "src:dm-noble-liquid-darkside-50-first-results-2015"
+      ],
+      "unit": "m",
+      "value": 11,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "10 m",
+      "locator": "arXiv:1410.0653, description of the water Cherenkov detector",
+      "note": "Water tank of the muon veto, around the scintillator sphere and the argon chamber.",
+      "quote": "The WCD is an 11 m-diameter, 10 m-high cylindrical tank filled with high purity water.",
+      "sources": [
+        "src:dm-noble-liquid-darkside-50-first-results-2015"
+      ],
+      "unit": "m",
+      "value": 10,
+      "verified_at": "2026-12-22"
+    },
     "target_medium": {
       "confidence": "verified",
       "note": "",

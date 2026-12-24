@@ -1,0 +1,60 @@
+{
+  "configuration": {
+    "sources": [
+      "src:frejus-hep-ph0407297",
+      "src:frejus-plb269-227-1991"
+    ],
+    "text": "The completed detector, about 900 tons, that took data until 1988."
+  },
+  "detector_id": "detector:frejus-detector",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the stack"
+  },
+  "layers": [
+    {
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "912 planes",
+          "locator": "Phys. Lett. B 269 (1991) 227, section on the experiment",
+          "note": "Flash-chamber planes.",
+          "quote": "a sandwich structure consisting of 912 flash chambers (5 mm × 5 mm cells) and iron ( 3 mm) planes",
+          "sources": [
+            "src:frejus-plb269-227-1991"
+          ],
+          "unit": "",
+          "value": 912,
+          "verified_at": "2026-12-22"
+        },
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "planes",
+      "name": "Planes of iron plates and flash chambers",
+      "role": "target_volume",
+      "shape": "plane_stack",
+      "what": "Thin iron plates give protons a place to decay or neutrinos to strike; gas-filled tubes between them flash along the tracks."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Geiger-tube trigger planes",
+      "reason": "Their positions inside the stack are not printed."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "frejus-detector",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

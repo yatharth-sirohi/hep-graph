@@ -107,6 +107,36 @@
       "value": "dual-phase",
       "verified_at": "2026-09-17"
     },
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "9.6 m",
+      "locator": "arXiv:1708.07051, water Cherenkov muon veto",
+      "note": "Water tank around the cryostat, run as a muon veto.",
+      "quote": "The tank has a diameter of 9.6 m and a height of 10.2 m.",
+      "sources": [
+        "src:dm-noble-liquid-xenon1t-detector-paper"
+      ],
+      "unit": "m",
+      "value": 9.6,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "10.2 m",
+      "locator": "arXiv:1708.07051, water Cherenkov muon veto",
+      "note": "Water tank around the cryostat, run as a muon veto.",
+      "quote": "The tank has a diameter of 9.6 m and a height of 10.2 m.",
+      "sources": [
+        "src:dm-noble-liquid-xenon1t-detector-paper"
+      ],
+      "unit": "m",
+      "value": 10.2,
+      "verified_at": "2026-12-22"
+    },
     "target_medium": {
       "confidence": "verified",
       "note": "",

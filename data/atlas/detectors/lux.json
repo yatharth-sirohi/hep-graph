@@ -137,6 +137,36 @@
       "value": "dual-phase",
       "verified_at": "2026-10-26"
     },
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "7.6 m",
+      "locator": "arXiv:1211.3788, Sec. 8.1",
+      "note": "Water tank that holds the cryostat.",
+      "quote": "The LUX cryostat is shielded from background radiation with a 7.6-m diameter, 6.1-m high water tank",
+      "sources": [
+        "src:lux-detector-paper-nima"
+      ],
+      "unit": "m",
+      "value": 7.6,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "6.1 m",
+      "locator": "arXiv:1211.3788, Sec. 8.1",
+      "note": "Water tank that holds the cryostat.",
+      "quote": "The LUX cryostat is shielded from background radiation with a 7.6-m diameter, 6.1-m high water tank",
+      "sources": [
+        "src:lux-detector-paper-nima"
+      ],
+      "unit": "m",
+      "value": 6.1,
+      "verified_at": "2026-12-22"
+    },
     "target_medium": {
       "confidence": "verified",
       "locator": "arXiv:1608.07648, abstract",

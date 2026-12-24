@@ -1,0 +1,58 @@
+{
+  "configuration": {
+    "sources": [
+      "src:hadron2-epic-detector-page"
+    ],
+    "text": "The designed ePIC central detector for the Electron-Ion Collider. The far forward and backward detectors are not shown."
+  },
+  "detector_id": "detector:epic",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the central detector"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "from_spec": "length"
+        },
+        "r_out": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 2.67 m",
+          "locator": "ePIC Detector page, Central Detector",
+          "note": "Central detector.",
+          "quote": "The ePIC Central Detector is very compact spanning a cylindrical volume that is about 9.5m longitudinally and 2.67m radially",
+          "sources": [
+            "src:hadron2-epic-detector-page"
+          ],
+          "unit": "m",
+          "value": 2.67,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "central-detector",
+      "name": "Central detector",
+      "role": "support",
+      "shape": "tube",
+      "what": "Trackers, particle identification, calorimeters and a superconducting solenoid that together record electron-ion collisions."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Subsystems of the central detector",
+      "reason": "This outline shows the central detector as one volume."
+    },
+    {
+      "name": "Far detectors",
+      "reason": "They sit along the beam lines, outside this volume."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "epic",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

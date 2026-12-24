@@ -119,6 +119,36 @@
       "value": 62,
       "verified_at": "2026-10-26"
     },
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "3 m",
+      "locator": "arXiv:2008.09288, section II, detector setup",
+      "note": "Stainless-steel water tank; inside or outside not stated.",
+      "quote": "The LS vessel and PMTs were installed in a stainless-steel water tank of 3 m in diameter and 4 m in height.",
+      "sources": [
+        "src:candles-2008-09288"
+      ],
+      "unit": "m",
+      "value": 3,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "4 m",
+      "locator": "arXiv:2008.09288, section II, detector setup",
+      "note": "Stainless-steel water tank.",
+      "quote": "The LS vessel and PMTs were installed in a stainless-steel water tank of 3 m in diameter and 4 m in height.",
+      "sources": [
+        "src:candles-2008-09288"
+      ],
+      "unit": "m",
+      "value": 4,
+      "verified_at": "2026-12-22"
+    },
     "target_mass": {
       "approx": false,
       "confidence": "verified",

@@ -1,0 +1,70 @@
+{
+  "configuration": {
+    "sources": [
+      "src:supercdms-snolab-sensitivity-2016"
+    ],
+    "text": "One part only: a single germanium or silicon crystal detector, as designed in the 2016 sensitivity paper. The experiment holds several."
+  },
+  "detector_id": "detector:supercdms",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the crystal"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "100 mm",
+          "locator": "arXiv:1610.00006, section II, experimental setup",
+          "note": "One crystal detector (design).",
+          "quote": "These detectors consist of cylindrical crystals, 100 mm in diameter and 33.3 mm thick.",
+          "sources": [
+            "src:supercdms-snolab-sensitivity-2016"
+          ],
+          "unit": "mm",
+          "value": 100,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "33.3 mm",
+          "locator": "arXiv:1610.00006, section II, experimental setup",
+          "note": "Thickness of one crystal detector (design).",
+          "quote": "These detectors consist of cylindrical crystals, 100 mm in diameter and 33.3 mm thick.",
+          "sources": [
+            "src:supercdms-snolab-sensitivity-2016"
+          ],
+          "unit": "mm",
+          "value": 33.3,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "crystal",
+      "name": "One crystal detector",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "One disc-shaped germanium or silicon crystal with sensors on it. A particle striking an atom makes it vibrate very slightly."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Other crystal detectors and towers",
+      "reason": "This model shows one crystal only."
+    },
+    {
+      "name": "Cryostat and shields",
+      "reason": "No overall width is given for them here."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "supercdms",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

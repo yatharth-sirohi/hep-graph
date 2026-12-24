@@ -83,7 +83,38 @@
     "src:c2-cr-sokolsky-thomson",
     "src:c2-cr-fe-anisotropy"
   ],
-  "specs": {},
+  "specs": {
+    "station_count": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "2 eyes",
+      "locator": "arXiv:0706.1248, section on the Fly's Eye",
+      "note": "Fly's Eye I and Fly's Eye II.",
+      "quote": "There were two detectors, Fly’s Eye I consisting of 67 spherical mirrors of 1.5 m diameter and Fly’s Eye II, consisting of 36 similar mirrors located 3.3 km away.",
+      "sources": [
+        "src:c2-cr-sokolsky-thomson"
+      ],
+      "unit": "",
+      "value": 2,
+      "verified_at": "2026-12-22"
+    },
+    "station_spacing": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "3.3 km",
+      "locator": "arXiv:0706.1248, section on the Fly's Eye",
+      "note": "Distance between the two eyes. The group's 1994 paper (arXiv:astro-ph/9410067) says 3.4 km.",
+      "quote": "There were two detectors, Fly’s Eye I consisting of 67 spherical mirrors of 1.5 m diameter and Fly’s Eye II, consisting of 36 similar mirrors located 3.3 km away.",
+      "sources": [
+        "src:c2-cr-sokolsky-thomson"
+      ],
+      "unit": "km",
+      "value": 3.3,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "completed",
   "subsystems": [],
   "summary": {

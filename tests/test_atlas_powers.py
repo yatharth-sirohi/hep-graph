@@ -177,7 +177,7 @@ def test_the_address_keeps_pt_only_on_its_own_view():
 def test_the_page_and_its_one_activity_row():
     assert "view/powers" in pages.VIEW_PAGES
     lines = [line.strip() for line in (JS / "views" / "activity-rows.js").read_text().splitlines()]
-    rows = [line for line in lines if line.startswith("{ slug:")]
+    rows = [line for line in lines if line.startswith("{ slug: 'powers'")]
     assert len(rows) == 1 and "href: '/atlas/view/powers'" in rows[0]
     assert all(f"{key}:" in rows[0] for key in ("slug", "title", "lead", "href"))
     assert "load: () => import('./powers.js')" in (JS / "views" / "registry.js").read_text()

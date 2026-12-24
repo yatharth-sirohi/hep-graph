@@ -1,0 +1,84 @@
+{
+  "configuration": {
+    "sources": [
+      "src:t2k-nim-2011"
+    ],
+    "text": "The outer size of the UA1 magnet, as printed for its later reuse in the ND280 detector in Japan. Muon chambers and other parts of UA1 outside the magnet are not shown."
+  },
+  "detector_id": "detector:ua1",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the magnet"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.1 m",
+          "locator": "arXiv:1106.1238, section 4.3.1 (UA1 Magnet)",
+          "note": "UA1 magnet with its iron yoke, as reused by the ND280 detector. The paper prints three sizes without naming them; they are read as length (along the UA1 beam), width and height.",
+          "quote": "The external dimensions are 7.6 m × 5.6 m × 6.1 m",
+          "sources": [
+            "src:t2k-nim-2011"
+          ],
+          "unit": "m",
+          "value": 6.1,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "7.6 m",
+          "locator": "arXiv:1106.1238, section 4.3.1 (UA1 Magnet)",
+          "note": "UA1 magnet with its iron yoke, as reused by the ND280 detector. The paper prints three sizes without naming them; they are read as length (along the UA1 beam), width and height.",
+          "quote": "The external dimensions are 7.6 m × 5.6 m × 6.1 m",
+          "sources": [
+            "src:t2k-nim-2011"
+          ],
+          "unit": "m",
+          "value": 7.6,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5.6 m",
+          "locator": "arXiv:1106.1238, section 4.3.1 (UA1 Magnet)",
+          "note": "UA1 magnet with its iron yoke, as reused by the ND280 detector. The paper prints three sizes without naming them; they are read as length (along the UA1 beam), width and height.",
+          "quote": "The external dimensions are 7.6 m × 5.6 m × 6.1 m",
+          "sources": [
+            "src:t2k-nim-2011"
+          ],
+          "unit": "m",
+          "value": 5.6,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "magnet-outline",
+      "name": "Magnet and iron yoke (outer size)",
+      "role": "magnet",
+      "shape": "box",
+      "what": "Aluminium coils and an iron yoke. The magnetic field inside curves the paths of charged particles so that their momentum can be measured."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Central detector and calorimeters",
+      "reason": "They sat inside or around the magnet; this outline shows the magnet's outer size only."
+    },
+    {
+      "name": "Muon chambers",
+      "reason": "No size was found for them."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "ua1",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

@@ -1,0 +1,46 @@
+{
+  "configuration": {
+    "sources": [
+      "src:nemo-3-detector-technical-design-2004"
+    ],
+    "text": "NEMO 3 as installed at Modane. This shows its magnet coil, which surrounds the whole detector; the shields outside the coil are not shown."
+  },
+  "detector_id": "detector:nemo-3-detector",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the coil"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "diameter"
+        },
+        "length": {
+          "from_spec": "height"
+        }
+      },
+      "id": "coil",
+      "name": "Magnet coil around the detector",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A copper coil around the whole detector. Its magnetic field bends electrons so that their charge can be told apart."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Source foils, tracking cells and scintillator blocks",
+      "reason": "All sit inside the coil; this outline shows only the coil."
+    },
+    {
+      "name": "Iron, water and wood shields",
+      "reason": "They surround the coil; the paper gives their thickness, not their outer size."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "nemo-3-detector",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

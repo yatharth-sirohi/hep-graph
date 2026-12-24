@@ -95,6 +95,21 @@
       "value": 54.0,
       "verified_at": "2026-10-26"
     },
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "368 cm",
+      "locator": "arXiv:1405.2882, passive shield section",
+      "note": "Height of the passive shield.",
+      "quote": "It is shaped as an octagonal structure with a 316-cm width and a 368-cm height.",
+      "sources": [
+        "src:pandax-i-detector-2014"
+      ],
+      "unit": "cm",
+      "value": 368,
+      "verified_at": "2026-12-22"
+    },
     "phase": {
       "confidence": "verified",
       "locator": "arXiv:1408.5114, abstract",
@@ -131,6 +146,21 @@
       ],
       "value": "liquid xenon",
       "verified_at": "2026-10-26"
+    },
+    "width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "316 cm",
+      "locator": "arXiv:1405.2882, passive shield section",
+      "note": "Width across the eight-sided passive shield.",
+      "quote": "It is shaped as an octagonal structure with a 316-cm width and a 368-cm height.",
+      "sources": [
+        "src:pandax-i-detector-2014"
+      ],
+      "unit": "cm",
+      "value": 316,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",

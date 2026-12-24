@@ -66,9 +66,41 @@
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
-    "src:colliders-historical-h1-inspire-experiment-record"
+    "src:colliders-historical-h1-inspire-experiment-record",
+    "src:h1-klest-thesis-2024"
   ],
-  "specs": {},
+  "specs": {
+    "diameter": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 12 m",
+      "locator": "arXiv:2409.06876, section 2.2, The H1 Detector",
+      "note": "The H1 central detector; beamline detectors outside the H1 hall are not included.",
+      "quote": "The detector is around 15 m long, and 12 m in diameter.",
+      "sources": [
+        "src:h1-klest-thesis-2024"
+      ],
+      "unit": "m",
+      "value": 12,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 15 m",
+      "locator": "arXiv:2409.06876, section 2.2, The H1 Detector",
+      "note": "The H1 central detector; beamline detectors outside the H1 hall are not included.",
+      "quote": "The detector is around 15 m long, and 12 m in diameter.",
+      "sources": [
+        "src:h1-klest-thesis-2024"
+      ],
+      "unit": "m",
+      "value": 15,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "completed",
   "subsystems": [],
   "summary": {

@@ -63,6 +63,36 @@
       "value": 43,
       "verified_at": "2026-10-26"
     },
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "10 m",
+      "locator": "arXiv:2402.03596, outer veto",
+      "note": "Water tank of PandaX-4T, to be used as the outer veto of PandaX-xT.",
+      "quote": "contained in a stainless steel (SS) tank with a total volume of 900 m3 (13 m height and 10 m diameter)",
+      "sources": [
+        "src:pandax-xt-proposal-2024"
+      ],
+      "unit": "m",
+      "value": 10,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "13 m",
+      "locator": "arXiv:2402.03596, outer veto",
+      "note": "Water tank of PandaX-4T, to be used as the outer veto of PandaX-xT.",
+      "quote": "contained in a stainless steel (SS) tank with a total volume of 900 m3 (13 m height and 10 m diameter)",
+      "sources": [
+        "src:pandax-xt-proposal-2024"
+      ],
+      "unit": "m",
+      "value": 13,
+      "verified_at": "2026-12-22"
+    },
     "target_medium": {
       "confidence": "verified",
       "locator": "arXiv:2402.03596, abstract",

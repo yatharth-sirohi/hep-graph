@@ -113,6 +113,21 @@
       "unit": "m^2",
       "value": 65700,
       "verified_at": "2026-10-26"
+    },
+    "station_spacing": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "7.5 m",
+      "locator": "Tibet experiment page, the air shower array",
+      "note": "The page counts 697 counters at 7.5 m and 36 at 15 m; the 2019 paper counts 597 in all.",
+      "quote": "Our air shower array consists of 697 scintillation counters which are placed at a lattice with 7.5 m spacing",
+      "sources": [
+        "src:c2-cr-tibet-official-experiment-page"
+      ],
+      "unit": "m",
+      "value": 7.5,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "active",

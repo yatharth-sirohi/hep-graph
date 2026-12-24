@@ -1,0 +1,46 @@
+{
+  "configuration": {
+    "sources": [
+      "src:pandax-ii-commissioning-run-2016"
+    ],
+    "text": "The PandaX-II time projection chamber as described for the 2015 commissioning run. Only its sensitive liquid-xenon volume is shown."
+  },
+  "detector_id": "detector:pandax-ii",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the sensitive volume"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "tpc_diameter"
+        },
+        "length": {
+          "from_spec": "tpc_height"
+        }
+      },
+      "id": "active-volume",
+      "name": "Liquid-xenon sensitive volume",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "The liquid xenon watched for flashes and freed electrons when a particle hits a xenon atom."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Cryostat, light sensors and electrodes",
+      "reason": "This outline shows the sensitive volume only."
+    },
+    {
+      "name": "Passive shield",
+      "reason": "This outline shows the sensitive volume only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "pandax-ii",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

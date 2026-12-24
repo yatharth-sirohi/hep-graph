@@ -136,6 +136,36 @@
       "verified_at": "2026-09-17"
     },
     "phase": null,
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "10 m",
+      "locator": "arXiv:2107.13438, section on the PandaX-4T detector",
+      "note": "Stainless steel tank of the ultrapure water shield.",
+      "quote": "shield in a stainless steel tank with a diameter of 10 m and a depth of 13 m.",
+      "sources": [
+        "src:dm-noble-liquid-pandax-4t-commissioning-run-2021"
+      ],
+      "unit": "m",
+      "value": 10,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "13 m",
+      "locator": "arXiv:2107.13438, section on the PandaX-4T detector",
+      "note": "Water shield tank; the paper calls this its depth.",
+      "quote": "shield in a stainless steel tank with a diameter of 10 m and a depth of 13 m.",
+      "sources": [
+        "src:dm-noble-liquid-pandax-4t-commissioning-run-2021"
+      ],
+      "unit": "m",
+      "value": 13,
+      "verified_at": "2026-12-22"
+    },
     "target_medium": {
       "confidence": "verified",
       "note": "",

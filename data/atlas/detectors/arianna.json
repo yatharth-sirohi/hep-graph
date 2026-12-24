@@ -79,7 +79,8 @@
     "src:astro-neutrino-arianna-arxiv-prototype-2010",
     "src:astro-neutrino-arianna-arxiv-testbed-2019",
     "src:astro-neutrino-arianna-official-research-page",
-    "src:astro-neutrino-arianna-official-home-page"
+    "src:astro-neutrino-arianna-official-home-page",
+    "src:arianna-hra-design-2014"
   ],
   "specs": {
     "station_count": {
@@ -95,6 +96,21 @@
       "unit": "",
       "value": 8,
       "verified_at": "2026-09-17"
+    },
+    "station_spacing": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "1 km",
+      "locator": "arXiv:1410.7369, section II",
+      "note": "Hexagonal Radio Array, the pilot array.",
+      "quote": "Radio Array (HRA), consisting of 7 stations dispersed on the ice in a hexagonal grid with 1 km between neighboring stations.",
+      "sources": [
+        "src:arianna-hra-design-2014"
+      ],
+      "unit": "km",
+      "value": 1,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "decommissioned",
