@@ -753,6 +753,7 @@ export function createChart(container, spec) {
     const inX = [plot.x0, plot.x1];
     const inY = [plot.y0, plot.y1];
     const bandNames = [];
+    const bandBoxes = [];
     const seriesOf = (item, shape) => item.series || item.group || `${shape || ''} ${item.tone || ''}`;
     const extras = [...(spec.bands || []), ...(spec.curves || []), ...(spec.bounds || [])];
     if (extras.length) drawExtras();
@@ -808,6 +809,7 @@ export function createChart(container, spec) {
         if (right.out) gone += chevron(plot.x1, (top.at + bottom.at) / 2, 'right');
         if (gone) shapes.push(s('path', { class: 'ch-errbar', d: gone }));
         const part = finish(band, bandLayer, 'ch-band', shapes, { x: right.at - 10, y: (top.at + bottom.at) / 2 }, { shape: 'band', past: !!gone });
+        bandBoxes.push({ x: left.at, y: high, w, h: low - high });
         if (band.label) bandNames.push({ part, top: top.at, bottom: bottom.at, right: right.at });
       }
 
@@ -1037,7 +1039,7 @@ export function createChart(container, spec) {
         segments.push(bar, bar, bar); // a bar through a name is worse than a name set a little further off
       }
     }
-    const placement = placeLabels(items, { x0: plot.x0 + 2, y0: plot.y0 - 2, x1: plot.x1 + margin.right - 4, y1: plot.y1 - 2 }, { segments, obstacles: taken, omit: !!spec.omitCrowdedLabels, clearLeaders: !!spec.roving, leaderMinPriority: compact ? (spec.compactLeaderMinPriority || 0) : 0 });
+    const placement = placeLabels(items, { x0: plot.x0 + 2, y0: plot.y0 - 2, x1: plot.x1 + margin.right - 4, y1: plot.y1 - 2 }, { segments, obstacles: spec.roving ? [...taken, ...bandBoxes] : taken, omit: !!spec.omitCrowdedLabels, clearLeaders: !!spec.roving, leaderMinPriority: compact ? (spec.compactLeaderMinPriority || 0) : 0 });
     for (const point of labelNodes) {
       const t = textFor.get(point.id);
       const spot = placement.get(point.id);

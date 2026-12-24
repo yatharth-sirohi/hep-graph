@@ -596,8 +596,9 @@ export function standingEntries(model) {
     if (entry.superseded) continue;
     // A range with no best value has no mark for the eye to find: it keeps its name.
     if ((entry.point.priority || 0) >= 2 || (entry.point.kind === 'interval' && entry.point.value === undefined)) chosen.add(entry);
-    if (entry.kind === 'band') continue;
-    const key = model.history ? entry.series.id : `${entry.paper.experiment_text || entry.name} ${entry.series.id}`;
+    if (entry.kind === 'band') { chosen.add(entry); continue; }
+    const key = model.history ? entry.series.id
+      : `${entry.paper.experiment_text || entry.name} ${entry.series.id} ${entry.point.tag || ''}`;
     const held = latest.get(key);
     const better = !held || (!!held.point.channel && !entry.point.channel)
       || (!!held.point.channel === !!entry.point.channel && ((entry.point.year || 0) - (held.point.year || 0)
