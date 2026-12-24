@@ -1,0 +1,67 @@
+{
+  "configuration": {
+    "sources": [
+      "src:athena-cold-antihydrogen-overview-2004"
+    ],
+    "text": "One part, not the whole detector: the ATHENA Penning trap, holding the capture and mixing traps."
+  },
+  "detector_id": "detector:athena",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the trap"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "25 mm",
+          "locator": "arXiv:hep-ex/0406074, section 2, Experimental Setup",
+          "note": "Penning trap (capture and mixing traps), not the whole apparatus.",
+          "quote": "parts of a long cylindrical Penning trap (diameter 25 mm, total length ≈1 m; see Fig. 2)",
+          "sources": [
+            "src:athena-cold-antihydrogen-overview-2004"
+          ],
+          "unit": "mm",
+          "value": 25,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 1 m",
+          "locator": "arXiv:hep-ex/0406074, section 2, Experimental Setup",
+          "note": "Penning trap (capture and mixing traps), not the whole apparatus.",
+          "quote": "parts of a long cylindrical Penning trap (diameter 25 mm, total length ≈1 m; see Fig. 2)",
+          "sources": [
+            "src:athena-cold-antihydrogen-overview-2004"
+          ],
+          "unit": "m",
+          "value": 1,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "penning-trap",
+      "name": "Penning trap",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "A narrow line of electrodes that held antiprotons and positrons so they could join into antihydrogen atoms."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Superconducting magnet, annihilation detector and positron accumulator",
+      "reason": "No printed size for the whole detector was found, so only this part is drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "athena",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}
