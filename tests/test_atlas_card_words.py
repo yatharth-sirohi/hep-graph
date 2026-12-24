@@ -132,3 +132,15 @@ def test_a_quote_copied_from_a_pdf_shows_its_powers_raised():
         "7 × 10^{7} decay events",
         "100 × 100 mm, 1,034 cm and 2 × 10 cm",
     ]
+
+
+def test_a_quantity_that_says_what_it_is_of_is_labelled_so():
+    detector = {"specs": {"total_mass": {"label": "liquid xenon in all", "value": 10, "unit": "t",
+                                         "dimension": "mass", "display": "10 t"}}}
+    facts = calls(["card-facts.js", "cardFacts", "detector", detector, {"atlas": {"sites": {}, "experiments": {}}}])[0]
+    assert [f["label"] for f in facts if f["key"] == "total_mass"] == ["liquid xenon in all"]
+
+
+def test_lz_mass_is_its_xenon():
+    lz = json.loads((ROOT / "data" / "atlas" / "detectors" / "lz.json").read_text(encoding="utf-8"))
+    assert lz["specs"]["total_mass"]["label"] == "liquid xenon in all"

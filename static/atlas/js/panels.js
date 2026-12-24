@@ -174,6 +174,8 @@ function recordLinks(records) {
     : null;
 }
 
+const EXTERNAL_NAMES = { inspire_experiment: 'INSPIRE experiment', greybook: 'CERN Greybook' };
+
 /** The "current" experiments of a facility or topic. The word takes in more than the card's
  * "active in 2026", so the list says so and puts the ones that number counted first, marked. */
 function currentLinks(records, timelineState) {
@@ -656,11 +658,12 @@ function experimentBadge(record, timelineState) {
     return group;
   }
   const reason = timelineAbsenceReason(segments, timelineState || {});
+  // No history at all: the card says so in words, once, and there is no status to badge.
+  if (reason === 'no_history') return document.createDocumentFragment();
   const text = {
     not_yet: `Not yet proposed in ${when}`,
     ended: `No longer active in ${when}`,
     gap: `No recorded status in ${when}`,
-    no_history: 'No timeline data recorded',
   }[reason] || 'No timeline data recorded';
   return h('div', { class: 'status-badge is-outside-timeline' }, text);
 }
@@ -1048,7 +1051,7 @@ async function renderExperiment(id, timelineState) {
     t.summary_technical ? h('p', { 'data-hide-when': 'technical' }, t.summary_technical) : null,
     keyValueList([
       ['Energy regime', exp.energy_regime],
-      ['External IDs', exp.external ? Object.entries(exp.external).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join(' · ') : ''],
+      ['External IDs', Object.entries(exp.external || {}).filter(([, v]) => v).map(([k, v]) => `${EXTERNAL_NAMES[k] || titleCase(k)} ${v}`).join(' · ')],
     ]),
   ], { missing: [!t.summary_technical && 'Technical summary'] });
 
@@ -1823,6 +1826,37 @@ async function renderSite(id, timelineState) {
 }
 
 // ------------------------------------------------------------------ detector
+const DETECTOR_PHRASES = {
+  general_purpose_collider: 'General-purpose collider detector', spectrometer: 'Spectrometer',
+  magnetic_spectrometer: 'Magnetic spectrometer', forward_spectrometer: 'Forward spectrometer',
+  noble_liquid_tpc: 'Noble-liquid detector', lar_tpc: 'Liquid-argon detector', argon_tpc: 'Liquid-argon detector',
+  xenon_tpc: 'Liquid-xenon detector', scintillating_crystal: 'Scintillating-crystal detector',
+  tracking_calorimeter: 'Tracking calorimeter', liquid_scintillator: 'Liquid-scintillator detector',
+  germanium: 'Germanium detector', cryogenic_bolometer: 'Cryogenic bolometer',
+  cryogenic_phonon_detector: 'Cryogenic phonon detector', air_shower_array: 'Air-shower array',
+  gaseous_tpc: 'Gas time projection chamber', water_cherenkov: 'Water Cherenkov detector',
+  ice_cherenkov: 'Ice Cherenkov detector', sea_cherenkov: 'Sea-water Cherenkov telescope',
+  imaging_atmospheric_cherenkov: 'Imaging air Cherenkov telescope', radio: 'Radio detector',
+  emulsion: 'Nuclear emulsion detector', skipper_ccd: 'Skipper-CCD detector',
+  lumped_element_resonator: 'Resonant-circuit axion detector', haloscope: 'Axion haloscope',
+  helioscope: 'Axion helioscope', spherical_proportional_counter: 'Spherical proportional counter',
+  light_shining_through_wall: 'Light-shining-through-wall experiment',
+};
+
+/** One readable phrase for what a detector is, or ''. */
+function detectorPhrase(detector) {
+  const wording = detector.technology || '';
+  const classes = detector.technology_classes || [];
+  const main = detector.technology_class || classes.find((c) => c !== 'other');
+  if (main === 'xenon_tpc') {
+    if (/two[- ]phase|dual[- ]phase/i.test(wording)) return 'Two-phase liquid-xenon detector';
+    if (/\bgas/i.test(wording)) return 'Xenon gas detector';
+  }
+  if (DETECTOR_PHRASES[main]) return DETECTOR_PHRASES[main];
+  // "Other" names nothing: a short description of its own does, else nothing is printed.
+  return wording.length <= 60 ? wording : '';
+}
+
 async function renderDetector(id, timelineState) {
   const detector = ATLAS.detectors[id];
   if (!detector) return emptyNote('Unknown detector.');
@@ -1832,12 +1866,10 @@ async function renderDetector(id, timelineState) {
   const frag = document.createDocumentFragment();
   const sections = panelSections(frag);
   frag.appendChild(h('h2', {}, detector.name));
-  // The line under the name says what kind of thing it is. A technology description longer than
-  // a phrase would push the card off a phone's screen: it is read in the first section instead.
-  const longTechnology = (detector.technology || '').length > 60 && (detector.technology_classes || []).length;
-  const techLabel = [longTechnology ? null : detector.technology, (detector.technology_classes || []).map(kindLabel).join(', ')]
-    .filter(Boolean).join(' · ');
-  if (techLabel) frag.appendChild(h('p', { class: 'panel-subtitle' }, techLabel));
+  // The line under the name says, in one phrase, what kind of thing it is. The fuller wording
+  // of its technology is read in the first section.
+  const phrase = detectorPhrase(detector);
+  if (phrase) frag.appendChild(h('p', { class: 'panel-subtitle' }, phrase));
   frag.appendChild(experimentBadge(detector, timelineState));
   // ---- local map view hook (§4): the compact subtitle-area affordance
   const mapChip = await localMapChip(detector);
@@ -1852,10 +1884,10 @@ async function renderDetector(id, timelineState) {
   const detectorSummary = summaryParagraph(detector, t);
   sections.add('Overview', [
     detectorSummary,
-    keyValueList([['Technology', longTechnology ? detector.technology : null], ['Aliases', (detector.aliases || []).join(', ')]]),
+    keyValueList([['Technology', detector.technology && detector.technology !== phrase ? detector.technology : null], ['Aliases', (detector.aliases || []).join(', ')]]),
   ], { missing: [!detectorSummary && 'Plain-language summary'] });
 
-  const specRows = Object.entries(detector.specs || {}).map(([k, v]) => [specLabel(k), quantityText(v)]);
+  const specRows = Object.entries(detector.specs || {}).map(([k, v]) => [(v && v.label) ? v.label[0].toUpperCase() + v.label.slice(1) : specLabel(k), quantityText(v)]);
   sections.add('Specifications', keyValueList(specRows));
 
   const placements = detector.placements || [];

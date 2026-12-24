@@ -88,6 +88,13 @@ function fallbackLabel(segs) {
 // indexed by each row's authored `source_index` (panels.js builds this from
 // the loaded membership bundle) so `/members/N` resolves to the right
 // institution rather than whatever the display-sorted roster put at N.
+// Pointers whose field names are not words a reader knows.
+const POINTER_NAMES = {
+  '/depth': 'Depth', '/depth_mwe': 'Depth (water equivalent)', '/depth_rock': 'Depth of rock', '/muon_flux': 'Cosmic-ray muon flux',
+  '/primary_beam/value/energy': 'Primary beam energy', '/membership/member_count': 'Number of members',
+  '/membership/institution_count': 'Number of institutions', '/membership/country_count': 'Number of countries',
+};
+
 export function claimLabel(pointer, record) {
   const field = String(pointer || '');
   const segs = pointerSegments(field);
@@ -95,6 +102,7 @@ export function claimLabel(pointer, record) {
   const val = (path) => getPath(record, path);
 
   if (!segs.length) return { label: 'Record', field };
+  if (Object.hasOwn(POINTER_NAMES, field)) return { label: POINTER_NAMES[field], field };
 
   // A22: the record-level `sources` pointer covers identity claims (name,
   // aliases, kind, external ids, summary, links, topic_ids, country, place).
@@ -124,7 +132,7 @@ export function claimLabel(pointer, record) {
   if (segs[0] === 'specs' && segs.length === 2) {
     const key = segs[1];
     const value = val(['specs', key]);
-    return { label: `${specLabel(key)}: ${quantityText(value)}`, field };
+    return { label: `${(value && value.label) ? value.label[0].toUpperCase() + value.label.slice(1) : specLabel(key)}: ${quantityText(value)}`, field };
   }
 
   // /key_specs/N or /key_specs/N/quantity — the experiment panel's own

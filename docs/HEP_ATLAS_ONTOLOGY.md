@@ -985,6 +985,10 @@ different `label`s (e.g. `construction` and `commissioning` may overlap).
 }
 ```
 
+`label` (optional) says what the quantity is of, where the field's own name would mislead: a
+`total_mass` that is the stock of liquid xenon is labelled "liquid xenon in all", so that it is not
+read as the weight of the apparatus. Record cards and panels print it in place of the field name.
+
 Recognised dimensions and units (the validator rejects mismatches):
 
 | dimension | units |

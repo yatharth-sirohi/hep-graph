@@ -244,7 +244,8 @@ const when = (t) => (t && t.range ? `${t.range[0]}–${t.range[1]}` : String((t 
 
 const specFacts = (record, keys) => keys.map(([key, label, one]) => {
   const q = record.specs && record.specs[key];
-  const fact = q && typeof q === 'object' ? sourced(key, label, q, `/specs/${key}`) : null;
+  // A quantity may say itself what it is of ("liquid xenon in all", not "total mass").
+  const fact = q && typeof q === 'object' ? sourced(key, q.label || label, q, `/specs/${key}`) : null;
   if (fact && one && fact.figure === '1') fact.label = one;
   return fact;
 });

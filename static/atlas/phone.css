@@ -908,6 +908,22 @@
   }
 }
 
+/* The reading level, and the links of a result's "Where:" line, are touch targets. */
+@media (max-width: 900px) {
+  .summary-toggle-btn {
+    min-height: 44px;
+    padding-inline: 16px;
+  }
+  .result-where > a,
+  .result-where-map > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 /* Small phones: the header's two map buttons and the three footer links have
    to fit in 320-360 px, so the buttons give up their padding first. */
 @media (max-width: 420px) {

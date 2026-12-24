@@ -2061,7 +2061,7 @@ INTERVAL_KEYS: tuple[str, ...] = ('label', 'status', 'start', 'end', 'kind', 'sp
                                   'verified_at', 'confidence', 'note', 'quote', 'locator')
 COORDINATE_KEYS: tuple[str, ...] = ('lat', 'lon', 'precision_m', 'kind', 'sources', 'verified_at',
                                     'confidence', 'note', 'quote', 'locator')
-QUANTITY_KEYS: tuple[str, ...] = ('value', 'min', 'max', 'unit', 'dimension', 'approx', 'display',
+QUANTITY_KEYS: tuple[str, ...] = ('label', 'value', 'min', 'max', 'unit', 'dimension', 'approx', 'display',
                                   'sources', 'verified_at', 'confidence', 'note', 'quote', 'locator')
 PLACEMENT_KEYS: tuple[str, ...] = ('site_id', 'role', 'start', 'end', 'sources', 'verified_at',
                                    'confidence', 'note', 'quote', 'locator')
