@@ -125,6 +125,7 @@ out.units = {
     { display: '17.5 kt', value: 17.5, unit: 'kt' }, { display: 'at least 10 kt', value: 10, unit: 'kt' }, { display: '~295 km', value: 295, unit: 'km' },
     { display: '260 kt total, 188 kt fiducial', value: 260, unit: 'kt' }, { display: '700 m granite overburden', value: 700, unit: 'm' },
     { display: '1285 km', value: 1000, unit: 'km' }, { display: '400 GeV/c', value: 400, unit: 'GeV' }, { display: '1,285 km', value: 1285, unit: 'km' },
+    { display: '505 cm (neutron shield)', value: 505, unit: 'cm' }, { display: '16 m (height/width)', value: 16, unit: 'm' },
   ].map((q) => units.parseSimpleDisplay(q)),
   text: [units.composeText('at least', 10000, 't'), units.composeText('~', 0.295, 'km'), units.composeText('', 17500, 't')],
   number: [units.formatNumber(17500), units.formatNumber(0.1 + 0.2), units.formatNumber(1285.0000001)],
@@ -389,10 +390,13 @@ def test_units_convert_by_powers_of_ten_and_only_within_a_dimension(out: dict) -
 
 def test_only_a_one_figure_one_unit_wording_is_converted(out: dict) -> None:
     simple = out["units"]["simple"]
-    assert simple[0] == {"prefix": "", "number": 17.5, "unit": "kt"}
+    assert simple[0] == {"prefix": "", "number": 17.5, "unit": "kt", "suffix": ""}
     assert simple[1]["prefix"] == "at least" and simple[2]["prefix"] == "~"
     assert simple[3:7] == [None, None, None, None]  # more than one figure; trailing words; wrong value; unit GeV/c
     assert simple[7]["number"] == 1285
+    # A shield's size converts and keeps saying whose size it is; any other bracket stays as written.
+    assert simple[8] == {"prefix": "", "number": 505, "unit": "cm", "suffix": " (neutron shield)"}
+    assert simple[9] is None
     assert out["units"]["text"] == ["at least 10,000 t", "~0.295 km", "17,500 t"]
 
 

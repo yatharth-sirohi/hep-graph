@@ -398,3 +398,13 @@ def test_an_earlier_laboratory_does_not_date_the_card(built, cards):
         assert any(label.startswith("Predecessor:") for label in labels), facility
         start = [f for f in cards["types"]["facility"][facility] if f["key"] == "start"]
         assert [(f["figure"], f["label"]) for f in start] == [(year, "operating from")], facility
+
+
+def test_a_shields_size_is_named_as_the_shields_on_the_card(cards):
+    """Backlog 1.14: the card printed "300 cm long" for the frame of a shield."""
+    for record, labels, word in (("detector:cosine-100", {"long"}, "shield frame"),
+                                 ("detector:ardm", {"high"}, "neutron shield"),
+                                 ("detector:pandax-i", {"high"}, "passive shield")):
+        facts = [f for f in cards["types"]["detector"][record] if f["label"] in ("long", "wide", "high")]
+        assert labels <= {f["label"] for f in facts}, (record, facts)
+        assert {f["note"] for f in facts} == {word}, (record, facts)

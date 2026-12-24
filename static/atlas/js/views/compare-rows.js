@@ -268,7 +268,7 @@ function quantityLines(perExperiment, caps = {}) {
         ...base, note: 'Shown as recorded: its wording has more than one figure, so it is not converted.',
       });
     }
-    return makeLine(composeText(simple.prefix, convert(simple.number, q.dimension, simple.unit, unit), unit), {
+    return makeLine(composeText(simple.prefix, convert(simple.number, q.dimension, simple.unit, unit), unit) + simple.suffix, {
       ...base, original: q.display,
     });
   }));

@@ -247,3 +247,12 @@ def test_document_links_avoid_inspire() -> None:
         record = _read(path)
         if record["id"] not in OLD_INSPIRE_DOCUMENTS:
             assert "inspirehep.net" not in (record.get("reference") or {}).get("url", ""), record["id"]
+
+
+def test_a_shields_size_is_named_as_the_shields_in_the_line_up(real: dict) -> None:
+    """Backlog 1.14: COSINE-100 and PandaX-I were drawn as boxes with no word about the shield."""
+    parts = {entry["id"]: entry["part"] for entry in real["drawn"]}
+    assert parts["detector:cosine-100"] == "shield frame"
+    assert parts["detector:pandax-i"] == "passive shield"
+    # A bracket that says something else does not become the name of a part.
+    assert parts.get("detector:alice") != "height/width"
