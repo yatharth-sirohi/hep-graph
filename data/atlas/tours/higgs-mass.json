@@ -171,7 +171,7 @@
           "confidence": "verified",
           "covers": "ATLAS and CMS published a combined measurement",
           "locator": "title of the paper",
-          "quote": "Combined Measurement of the Higgs Boson Mass in pp Collisions at \\sqrt{s}=7 and 8 TeV with the ATLAS and CMS Experiments",
+          "quote": "Combined Measurement of the Higgs Boson Mass in $pp$ Collisions at $\\sqrt{s}=7$ and 8 TeV with the ATLAS and CMS Experiments",
           "sources": [
             "src:plots-atlas-cms-2015"
           ],
@@ -212,7 +212,7 @@
           "confidence": "verified",
           "covers": "combined decays to two photons and to four leptons",
           "locator": "title of the paper",
-          "quote": "Combined measurement of the Higgs boson mass from the H\\to\\gamma\\gamma and H\\to ZZ^{*} \\to 4\\ell decay channels with the ATLAS detector using \\sqrt{s} = 7, 8 and 13 TeV pp collision data",
+          "quote": "Combined measurement of the Higgs boson mass from the $H\\to\\gamma\\gamma$ and $H\\to ZZ^{*} \\to 4\\ell$ decay channels with the ATLAS detector using $\\sqrt{s}$ = 7, 8 and 13 TeV $pp$ collision data",
           "sources": [
             "src:plots-atlas-2023"
           ],
@@ -293,9 +293,12 @@
         ],
         "prompt": "ATLAS's first value had 0.4 GeV statistical and 0.4 GeV systematic uncertainty; its combined value has 0.11 GeV in total. About how many times smaller is that?"
       },
-      "select": "experiment:atlas",
       "text": "ATLAS's 2023 paper combined decays to two photons and to four leptons. It found 125.11 ± 0.11 GeV.",
-      "title": "ATLAS sharpens its value"
+      "title": "ATLAS sharpens its value",
+      "view": {
+        "arg": "higgs-mass",
+        "name": "plot"
+      }
     },
     {
       "claims": [
@@ -303,7 +306,7 @@
           "confidence": "verified",
           "covers": "CMS measured one kind of decay at a time",
           "locator": "title of the paper",
-          "quote": "A measurement of the Higgs boson mass in the diphoton decay channel in proton-proton collisions at \\sqrt{s} = 13 TeV",
+          "quote": "A measurement of the Higgs boson mass in the diphoton decay channel in proton-proton collisions at $\\sqrt{s}$ = 13 TeV",
           "sources": [
             "src:plots-cms-2026"
           ],
@@ -313,7 +316,7 @@
           "confidence": "verified",
           "covers": "in two recent papers",
           "locator": "title of the paper",
-          "quote": "Measurement of the Higgs boson mass and width using the four-lepton final state in proton-proton collisions at \\sqrt{s} = 13 TeV",
+          "quote": "Measurement of the Higgs boson mass and width using the four-lepton final state in proton-proton collisions at $\\sqrt{s}$ = 13 TeV",
           "sources": [
             "src:plots-cms-2024"
           ],
@@ -361,22 +364,15 @@
         }
       ],
       "id": "cms-newest",
-      "select": "experiment:cms",
       "text": "CMS measured one kind of decay at a time in two recent papers. Four leptons gave 125.04 ± 0.12 GeV in 2024, and two photons gave 125.06 ± 0.14 GeV in 2026.",
-      "title": "CMS's newest values"
+      "title": "CMS's newest values",
+      "view": {
+        "arg": "higgs-mass",
+        "name": "plot"
+      }
     },
     {
       "claims": [
-        {
-          "confidence": "verified",
-          "covers": "Open any mark on this plot to find its paper",
-          "locator": "arXiv:2409.13663, abstract",
-          "quote": "This yields the most precise single measurement of the Higgs boson mass to date, 125.04 $\\pm$ 0.12 GeV",
-          "sources": [
-            "src:plots-cms-2024"
-          ],
-          "verified_at": "2026-12-22"
-        },
         {
           "confidence": "verified",
           "covers": "CMS's four-lepton value, 125.04 ± 0.12 GeV",
@@ -399,7 +395,7 @@
         }
       ],
       "id": "explore",
-      "text": "Open any mark on this plot to find its paper. Start by comparing CMS's four-lepton value, 125.04 ± 0.12 GeV, with ATLAS's combined 125.11 ± 0.11 GeV.",
+      "text": "Open any mark on this plot to find its paper, starting with CMS's four-lepton value, 125.04 ± 0.12 GeV, and ATLAS's combined 125.11 ± 0.11 GeV.",
       "title": "See every paper",
       "view": {
         "arg": "higgs-mass",

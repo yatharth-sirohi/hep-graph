@@ -97,9 +97,9 @@
         "claims": [
           {
             "confidence": "verified",
-            "covers": "A charged pion and a neutron cross the tracker",
+            "covers": "A charged pion and a neutron",
             "in": "prompt",
-            "locator": "arXiv:1706.04965, section 1, Introduction",
+            "locator": "arXiv:1706.04965, Figure 1, key",
             "quote": "Charged Hadron (e.g. Pion) Neutral Hadron (e.g. Neutron)",
             "sources": [
               "src:cms-particle-flow-arxiv-2017"
@@ -110,7 +110,7 @@
             "confidence": "verified",
             "covers": "The charged pion",
             "in": "answer",
-            "locator": "arXiv:1706.04965, section 1, Introduction",
+            "locator": "arXiv:1706.04965, Figure 1, key",
             "quote": "Charged Hadron (e.g. Pion)",
             "sources": [
               "src:cms-particle-flow-arxiv-2017"
@@ -132,7 +132,7 @@
             "confidence": "verified",
             "covers": "the neutron is a neutral hadron",
             "in": "answer",
-            "locator": "arXiv:1706.04965, section 1, Introduction",
+            "locator": "arXiv:1706.04965, Figure 1, key",
             "quote": "Neutral Hadron (e.g. Neutron)",
             "sources": [
               "src:cms-particle-flow-arxiv-2017"
@@ -174,7 +174,7 @@
         {
           "confidence": "verified",
           "covers": "Hadrons, such as pions and neutrons",
-          "locator": "arXiv:1706.04965, section 1, Introduction",
+          "locator": "arXiv:1706.04965, Figure 1, key",
           "quote": "Charged Hadron (e.g. Pion) Neutral Hadron (e.g. Neutron)",
           "sources": [
             "src:cms-particle-flow-arxiv-2017"
@@ -314,19 +314,9 @@
         },
         {
           "confidence": "verified",
-          "covers": "Fire an electron, then a neutrino, into CMS",
+          "covers": "an electron, which is absorbed in the electromagnetic calorimeter",
           "locator": "arXiv:1706.04965, section 1, Introduction",
           "quote": "Electrons and photons are then absorbed in an electromagnetic calorimeter (ECAL).",
-          "sources": [
-            "src:cms-particle-flow-arxiv-2017"
-          ],
-          "verified_at": "2026-12-22"
-        },
-        {
-          "confidence": "verified",
-          "covers": "compare where their paths end",
-          "locator": "arXiv:1706.04965, section 1, Introduction",
-          "quote": "Muons and neutrinos traverse the calorimeters with little or no interactions.",
           "sources": [
             "src:cms-particle-flow-arxiv-2017"
           ],
@@ -334,7 +324,7 @@
         }
       ],
       "id": "fire",
-      "text": "Neutrinos escape undetected, so no layer here stops them. Fire an electron, then a neutrino, into CMS and compare where their paths end.",
+      "text": "Neutrinos escape undetected, so no layer here stops them. Compare one with an electron, which is absorbed in the electromagnetic calorimeter: fire both into CMS.",
       "title": "Fire one yourself",
       "view": {
         "arg": "cms",
