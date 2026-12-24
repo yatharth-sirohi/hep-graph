@@ -18,36 +18,40 @@ export const FIGURES = Object.freeze([
   { id: 'building', label: WORDS.building, size: [15, 30, 15] },
 ]);
 
-/** Bus and building are shown from the start when a model is at least this large, metres. */
-export const FIGURES_FROM_M = 5;
-
 /**
- * Where each figure's base centre goes: in a row towards screen right of the first view,
- * on the floor, outside the footprint `anchor` ({min, max}) of what it stands beside.
+ * Where each figure's base centre goes, on the floor, outside the footprint `anchor`
+ * ({min, max}) of what it stands beside: the person and the bus in a row towards screen
+ * right of the first view; the building behind, a little to the right, so that the
+ * detector stays the subject of the picture and the frame is not widened by 15 m of wall.
  * `right` is screen right on the ground, [x, z] of length 1.
  * Returns {person: [x, y, z], bus, building}.
  */
 export function placeFigures(anchor, floor, right = [Math.SQRT1_2, -Math.SQRT1_2]) {
   const [rx, rz] = right;
+  const back = [rz, -rx]; // away from the eye of the first view
   const centre = [(anchor.min[0] + anchor.max[0]) / 2, (anchor.min[2] + anchor.max[2]) / 2];
   const half = [(anchor.max[0] - anchor.min[0]) / 2, (anchor.max[2] - anchor.min[2]) / 2];
   const gap = Math.min(Math.max(0.6, 0.04 * (half[0] + half[1])), 4);
-  let along = Math.abs(rx) * half[0] + Math.abs(rz) * half[1]; // the silhouette's half width on screen
+  // Half the extent of a footprint along a direction on the ground.
+  const reach = ([u, v], w, d) => (Math.abs(u) * w + Math.abs(v) * d) / 2;
+  const silhouette = reach(right, 2 * half[0], 2 * half[1]);
+  const at = (across, away) => [centre[0] + rx * across + back[0] * away, floor,
+    centre[1] + rz * across + back[1] * away];
   const places = {};
-  for (const { id, size: [w, , d] } of FIGURES) {
-    const reach = (Math.abs(rx) * w + Math.abs(rz) * d) / 2; // the figure's half width on screen
-    along += gap + reach;
-    const spot = () => [centre[0] + rx * along, floor, centre[1] + rz * along];
-    let at = spot();
+  let along = silhouette;
+  let deepest = reach(back, 2 * half[0], 2 * half[1]);
+  for (const { id, size: [w, , d] } of FIGURES.slice(0, 2)) {
+    const side = reach(right, w, d);
+    along += gap + side;
     // Never inside: step on until the footprints part.
-    while (Math.abs(at[0] - centre[0]) < half[0] + w / 2 + gap / 2
-      && Math.abs(at[2] - centre[1]) < half[1] + d / 2 + gap / 2) {
-      along += gap;
-      at = spot();
-    }
-    places[id] = at;
-    along += reach;
+    while (Math.abs(at(along, 0)[0] - centre[0]) < half[0] + w / 2 + gap / 2
+      && Math.abs(at(along, 0)[2] - centre[1]) < half[1] + d / 2 + gap / 2) along += gap;
+    places[id] = at(along, 0);
+    along += side;
+    deepest = Math.max(deepest, reach(back, w, d));
   }
+  const [{ size: [w, , d] }] = FIGURES.slice(2);
+  places.building = at(0.6 * silhouette, deepest + gap + reach(back, w, d));
   return places;
 }
 

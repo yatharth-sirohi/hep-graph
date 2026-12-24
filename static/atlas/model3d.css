@@ -70,7 +70,8 @@
 @media (max-width: 900px) {
   .m3-grid { grid-template-columns: minmax(0, 1fr); }
   .m3-side { position: static; max-height: none; overflow: visible; padding-right: 0; }
-  .m3-stage { height: 52vh; height: 52dvh; min-height: 280px; }
+  /* (the second height ends the stage on the first screen, under the header and the title) */
+  .m3-stage { height: 52vh; height: clamp(280px, calc(100dvh - 460px), 52dvh); min-height: 280px; }
   .m3-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .m3-lead { font-size: var(--text-md); }
 }

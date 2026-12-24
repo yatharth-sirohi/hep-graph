@@ -4,6 +4,7 @@
 // The same pair is always said in words: a sentence and a table of sizes. The arithmetic is
 // room-layout.js; the chosen part and the cut live in the address (`ml`, `mc`).
 
+import { figureWords, nextFigures } from '../model3d/figure-sizes.js';
 import * as state from '../state.js';
 import { WORDS, announceLayer } from '../model3d/describe.js';
 import { createLayerList, createLayerPanel, h, layerClaims } from '../model3d/layer-list.js';
@@ -111,6 +112,7 @@ export async function mount(ctx) {
 
   let selected = null;
   let cut = true;
+  const largest = Math.max(...bundles.flatMap((m) => m.bounds.max.map((v, i) => v - m.bounds.min[i])));
   let figures = layout.figuresDefault;
   let smaller = null;
   let stage = null;
@@ -134,7 +136,7 @@ export async function mount(ctx) {
   };
   const swapButton = button('rm-swap', 'Swap sides', () => go([pair[1], pair[0]], 'rm-swap', cut));
   const cutButton = button('rm-cut', 'Cut both open', () => toggleCut());
-  const figureButton = button('rm-building', WORDS.showBuilding, () => toggleFigures());
+  const figureButton = button('rm-building', figureWords(figures, largest), () => toggleFigures());
   const smallButton = button('rm-smaller', 'Go to the smaller one', () => {
     stage?.frameModel(smaller);
     host.announce(`Looking at ${shortName(bundles[pair.indexOf(smaller)])}. Reset view shows both again.`);
@@ -229,7 +231,7 @@ export async function mount(ctx) {
       panels[i].show(id, { extraNote: stage?.seeThrough.includes(selected) ? seeThroughNote : null });
     });
     cutButton.setAttribute('aria-pressed', String(cut));
-    figureButton.textContent = figures ? WORDS.hideBuilding : WORDS.showBuilding;
+    figureButton.textContent = figureWords(figures, largest);
     smallButton.hidden = !stage || !smaller;
     drawFlat();
   }
@@ -275,7 +277,7 @@ export async function mount(ctx) {
   }
 
   function toggleFigures() {
-    figures = !figures;
+    figures = nextFigures(figures, largest);
     stage?.setFigures(figures);
     paint();
   }
@@ -338,7 +340,7 @@ export async function mount(ctx) {
     const width = Math.max(240, Math.floor(total / columns) - 12);
     const options = (i, more) => ({
       theme: themeNow(), width, height: Math.max(320, Math.floor(window.innerHeight * 0.55)),
-      figures, person: true, hidden: [...hidden].filter((id) => parts.get(id).side === i).map((id) => parts.get(id).layer.id),
+      figures: figures.building ? true : figures.bus && 'bus', person: true, hidden: [...hidden].filter((id) => parts.get(id).side === i).map((id) => parts.get(id).layer.id),
       selected: selected && parts.get(selected).side === i ? parts.get(selected).layer.id : null, ...more,
     });
     // One scale for both: the smaller of the two that each would take alone.

@@ -9,6 +9,7 @@ import { renderEvidenceItem } from '../provenance.js';
 import {
   WORDS, announceLayer, legendRoles, modelSubtitle, modelTitle, stageLabel, walkNote, walkText,
 } from '../model3d/describe.js';
+import { defaultFigures, figureWords, nextFigures } from '../model3d/figure-sizes.js';
 import { createLayerList, createLayerPanel, evidenceDetails, h, layerClaims } from '../model3d/layer-list.js';
 import { roleColour, stageColours } from '../model3d/palette.js';
 
@@ -79,7 +80,8 @@ export async function mount(ctx) {
   let cut = cutDefault;
   let walk = null; // percent of the path, or null
   const [x, y, z] = bundle.bounds.max.map((v, i) => v - bundle.bounds.min[i]);
-  let figures = Math.max(x, y, z) >= 5;
+  const size = Math.max(x, y, z);
+  let figures = defaultFigures(size); // {bus, building} beside the person
   let stage = null;
   let flat = null; // {box, width}
   let walkLayer;
@@ -98,7 +100,7 @@ export async function mount(ctx) {
   };
   const cutButton = button('m3-cut', WORDS.cut, () => toggleCut());
   const walkButton = button('m3-walk', WORDS.walk, () => toggleWalk());
-  const figureButton = button('m3-building', WORDS.showBuilding, () => toggleFigures());
+  const figureButton = button('m3-building', figureWords(figures, size), () => toggleFigures());
   const homeButton = button('m3-home', WORDS.reset, () => reset());
   const controls = h('div', { class: 'm3-controls' }, [cutButton, walkButton, figureButton, homeButton]);
   const goButton = button('m3-go', WORDS.goTo, () => {
@@ -195,7 +197,7 @@ export async function mount(ctx) {
     cutButton.setAttribute('aria-pressed', String(debugCut));
     cutButton.disabled = walk !== null && Boolean(stage);
     figureButton.disabled = walk !== null && Boolean(stage);
-    figureButton.textContent = figures ? WORDS.hideBuilding : WORDS.showBuilding;
+    figureButton.textContent = figureWords(figures, size);
     walkButton.textContent = walk === null || !stage ? WORDS.walk : WORDS.stepOutside;
     slider.hidden = walk === null || !stage;
     goButton.hidden = !(selected && !hidden.has(selected) && stage?.isOutOfScale(selected));
@@ -249,7 +251,7 @@ export async function mount(ctx) {
   }
 
   function toggleFigures() {
-    figures = !figures;
+    figures = nextFigures(figures, size);
     stage?.setFigures(figures);
     paint();
   }
@@ -260,7 +262,7 @@ export async function mount(ctx) {
     cut = cutDefault;
     stage?.home();
     walk = null;
-    figures = stage ? stage.figuresDefault : Math.max(x, y, z) >= 5;
+    figures = defaultFigures(size);
     paint();
     host.announce('View reset.');
     writeURL();
@@ -361,7 +363,9 @@ export async function mount(ctx) {
     const width = Math.max(280, Math.floor(flat.box.clientWidth || 640));
     const drawn = flatModule.flatSvg(bundle, {
       theme: themeNow(), width, height: Math.max(320, Math.floor(window.innerHeight * 0.55)),
-      hidden: [...hidden], selected, figures,
+      hidden: [...hidden], selected,
+      // ('bus': the flat drawing does not yet draw one without the other)
+      figures: figures.building ? true : figures.bus && 'bus',
     });
     flat.width = width;
     flat.box.innerHTML = drawn.svg;
@@ -418,7 +422,7 @@ export async function mount(ctx) {
       if (!destroyed) await startFlat(WORDS.loadFailed, { retry: true });
       return;
     }
-    figures = stage.figuresDefault;
+    stage.setFigures(figures); // what was chosen while three.js travelled
     host.setExporter(() => exportPicture());
     apply(JSON.parse(written || JSON.stringify(ctx.modelView ?? null)));
   }

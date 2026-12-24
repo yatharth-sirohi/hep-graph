@@ -240,10 +240,13 @@ const noWebGL = () => {
     assertInFrame(s, modelBoxes(s).lz, 'LZ, visited');
     assert.ok(await page.locator('#rm-smaller').isVisible(), 'the control stays while looking');
     await page.locator('#rm-home').click();
-    await page.waitForFunction(() => {
+    await page.waitForFunction(() => { // (and the camera has come to rest: it moves there in steps)
       const now = window.__hepAtlasModel.state;
-      return Math.hypot(...now.camera.position.map((v, i) => v - now.camera.target[i])) > 5000;
-    });
+      const at = JSON.stringify(now.camera);
+      const rests = at === window.__last;
+      window.__last = at;
+      return rests && Math.hypot(...now.camera.position.map((v, i) => v - now.camera.target[i])) > 5000;
+    }, null, { polling: 500 });
     await assertFramed(page, 'after reset');
     const even = await open('/atlas/view/room/cms,super-kamiokande');
     assert.equal(await even.locator('#rm-smaller').isVisible(), false);

@@ -78,7 +78,7 @@ def test_the_two_stand_on_one_floor_side_by_side_with_the_figures_clear_of_both(
     bus, person, building = (got["places"][k] for k in ("bus", "person", "building"))
     assert person[2] - 0.15 > front and person[1] == 0
     assert bus[2] - 1.25 > front
-    if got["figuresDefault"]:
+    if got["figuresDefault"]["bus"]:
         assert person[0] + 0.25 < bus[0] - 6  # beside the bus, not inside it
     assert all(building[2] + 7.5 < box["min"][2] for box in standing if box["min"][0] - 7.5 < building[0] < box["max"][0] + 7.5)
 
@@ -150,11 +150,11 @@ const out = [];
 for (const a of models) for (const b of models) {
   if (a === b) continue;
   const l = L.roomLayout(a, b);
-  if (!l.figuresDefault) continue;
+  if (!l.figuresDefault.bus) continue;
   [a, b].forEach((m, k) => {
     const box = l.boxes[k];
     if (box.max[0] - box.min[0] > 50) return;
-    const figures = Object.entries(sizes).map(([id, [w, h, d]]) => { const [x, y, z] = l.places[id];
+    const figures = Object.entries(sizes).filter(([id]) => id === 'person' || l.figuresDefault[id]).map(([id, [w, h, d]]) => { const [x, y, z] = l.places[id];
       return {min: [x - w / 2, y, z - d / 2], max: [x + w / 2, y + h, z + d / 2]}; });
     const points = [0.1, 0.5, 0.9].flatMap((u) => [0.1, 0.5, 0.9].map((v) => [
       box.min[0] + u * (box.max[0] - box.min[0]), box.min[1] + v * (box.max[1] - box.min[1]), box.max[2]]));

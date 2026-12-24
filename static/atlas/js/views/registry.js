@@ -22,6 +22,8 @@
 //                                        id: 'view:<name>/<arg>', name, aliases,
 //                                        subtitle } so the search box reaches the view.
 //                                        Imported statically, so keep it small and pure.
+//              readsYear,                does the figure follow the timeline's year or
+//                                        range? Without it the year bar is not shown.
 //            }
 //
 // THE MODULE exports  mount(ctx)  and may return { update(ctx), destroy() }, directly
@@ -79,6 +81,7 @@ export const VIEWS = {
   [VIEW_NAME]: {
     title: WORKING_TITLE,
     load: () => import('./beam-section.js'),
+    readsYear: true,
     parent(arg, atlas) {
       const parsed = parseArg(arg);
       const beamline = parsed && (atlas.beamlines || {})[`beamline:${parsed.slug}`];
@@ -89,11 +92,13 @@ export const VIEWS = {
   [underground.VIEW_NAME]: {
     title: underground.WORKING_TITLE,
     load: () => import('./underground.js'),
+    readsYear: false,
     searchEntries: underground.undergroundSearchEntries,
   },
   [frontier.VIEW_NAME]: {
     title: frontier.WORKING_TITLE,
     load: () => import('./energy-frontier.js'),
+    readsYear: true,
     searchEntries: frontier.frontierSearchEntries,
   },
   // `/atlas/view/person/<inspire-author-id>`: where the Atlas places one HEP Graph researcher.
@@ -102,23 +107,27 @@ export const VIEWS = {
   [PERSON_VIEW]: {
     title: PERSON_VIEW_TITLE,
     load: () => import('./person.js'),
+    readsYear: false,
   },
   // Two to four experiments side by side: /atlas/view/compare/dune,juno (compare-route.js).
   [COMPARE_NAME]: {
     title: COMPARE_TITLE,
     load: () => import('./compare.js'),
+    readsYear: true,
     searchEntries: compareSearchEntries,
   },
   // ---- M4: results timeline and the exclusion plot (views/results-*.js, views/limits*.js)
   [RESULTS_VIEW]: {
     title: RESULTS_TITLE,
     load: () => import('./results-story.js'),
+    readsYear: true,
     parent: resultsParent,
     searchEntries: resultsSearchEntries,
   },
   [LIMITS_VIEW]: {
     title: LIMITS_TITLE,
     load: () => import('./limits.js'),
+    readsYear: false,
     parent: limitsParent,
     searchEntries: limitsSearchEntries,
   },
@@ -128,17 +137,20 @@ export const VIEWS = {
   [SCALE_VIEW_NAME]: {
     title: SCALE_WORKING_TITLE,
     load: () => import('./detector-scale.js'),
+    readsYear: true,
     searchEntries: scaleSearchEntries,
   },
   // ---- walk-in detectors: the gallery and one viewer per built model (model-rows.js)
   [models.GALLERY_NAME]: {
     title: models.GALLERY_TITLE,
     load: () => import('./models-list.js'),
+    readsYear: false,
     searchEntries: models.modelSearchEntries,
   },
   [models.VIEW_NAME]: {
     title: models.WORKING_TITLE,
     load: () => import('./model.js'),
+    readsYear: false,
     parent: models.modelParent,
     pageTitle: models.modelPageTitle,
   },
@@ -146,6 +158,7 @@ export const VIEWS = {
   activities: {
     title: 'Things to do',
     load: () => import('./activities.js'),
+    readsYear: false,
     searchEntries: () => [{
       type: 'view', id: 'view:activities', name: 'Things to do', aliases: ['activities'],
       subtitle: 'Short things to try in the Atlas',
@@ -154,6 +167,7 @@ export const VIEWS = {
   fire: {
     title: 'Fire a particle',
     load: () => import('./fire.js'),
+    readsYear: false,
     parent(arg, atlas) {
       const detector = (atlas.detectors || {})[`detector:${arg}`];
       return detector ? { route: { type: 'detector', slug: arg }, label: `Back to ${detector.name}` } : null;
@@ -173,6 +187,7 @@ export const VIEWS = {
   shaft: {
     title: 'Shaft ride',
     load: () => import('./shaft.js'),
+    readsYear: false,
     pageTitle(arg, atlas) {
       const site = (atlas.sites || {})[`site:${arg || 'snolab-underground-lab'}`];
       return site?.muon_flux && site.depth_mwe && site.depth ? `Shaft ride: ${site.name.replace(/\s*\([^)]*\)| surface campus/g, '')}` : null;
@@ -186,6 +201,7 @@ export const VIEWS = {
   room: {
     title: 'Two detectors in one room',
     load: () => import('./room.js'),
+    readsYear: false,
     pageTitle: (arg, atlas) => {
       const names = String(arg).split(',').map((slug) => atlas.detectors?.[`detector:${slug}`]?.name?.replace(/( central)?(?<! far| near) detector$/i, ''));
       return names.length === 2 && names[0] && names[1] && names[0] !== names[1]

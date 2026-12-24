@@ -10,7 +10,8 @@ import {
 } from '../../vendor/three/three.module.min.js';
 import { OrbitControls } from '../../vendor/three/OrbitControls.js';
 import { WORDS } from './describe.js';
-import { buildFigure, FIGURES, FIGURES_FROM_M, placeFigures } from './figures.js';
+import { defaultFigures } from './figure-sizes.js';
+import { buildFigure, FIGURES, placeFigures } from './figures.js';
 import { floorY } from './flat.js';
 import { roleColour, stageColours } from './palette.js';
 import { geomBounds, layerAt, outlineOnlyIds, solidsOf } from './shapes.js';
@@ -83,9 +84,10 @@ function copies(geom, hostGeom) {
 const isSolid = (g) => ((g.kind === 'tube' || g.kind === 'sphere') && !g.closed && !(g.r0 > 0))
   || (g.kind === 'box' && !g.wall);
 
-/** The person is in every view; the bus and the building step aside while walking inside. */
-export function figureShown(id, figuresShown, walking) {
-  return id === 'person' || (figuresShown && !walking);
+/** The person is in every view; the bus and the building step aside while walking inside.
+ * `shown` is {bus, building}, or true or false for both. */
+export function figureShown(id, shown, walking) {
+  return id === 'person' || (!walking && Boolean(shown === true || shown?.[id]));
 }
 
 // Inside, a walk across a model starts turned this far from straight along its path: straight
@@ -314,7 +316,7 @@ export function createStage(container, {
     : models.every(({ bundle }) => bundle.template === 'forward-spectrometer') ? SIDE_ON : DIRECTION;
   const across = Math.hypot(direction.x, direction.z);
   const places = room?.places ?? placeFigures(anchor, floor, [direction.z / across, -direction.x / across]);
-  const figuresDefault = room?.figuresDefault ?? size >= FIGURES_FROM_M;
+  const figuresDefault = room?.figuresDefault ?? defaultFigures(size);
   let figuresShown = figuresDefault;
   const figureBoxes = Object.fromEntries(FIGURES.map(({ id, size: [w, h, d] }) => {
     const [x, y, z] = places[id];
@@ -813,7 +815,7 @@ export function createStage(container, {
   };
   // Every figure that is shown is inside the frame.
   function homePose() {
-    const shown = figuresShown ? Object.values(figureBoxes) : [figureBoxes.person];
+    const shown = FIGURES.filter(({ id }) => figureShown(id, figuresShown, false)).map(({ id }) => figureBoxes[id]);
     // In one room each model's own box is held, so the empty air between them is not framed.
     if (room) {
       const held = models.map(({ bundle }) => union(layers.filter((e) => e.bundle === bundle).map((e) => e.box)));
@@ -1101,9 +1103,9 @@ export function createStage(container, {
       paintTheme();
       restyle();
     },
-    /** true: show bus and building and frame them; false: hide them and frame without. */
+    /** {bus, building}, true (both) or false (the person alone): show those and frame them. */
     setFigures(value) {
-      figuresShown = Boolean(value);
+      figuresShown = typeof value === 'object' ? { ...value } : Boolean(value);
       showFigures();
       userMoved = false;
       if (!walk) goTo(homePose());

@@ -1,6 +1,7 @@
 """The parts of the 3D stage that need no browser (static/atlas/js/model3d/), under Node.
 
-  * figures.js: typical sizes, a row by size on the floor, never inside the detector.
+  * figures.js: typical sizes on the floor, never inside the detector; the person and the bus
+    in a row, the building behind. figure-sizes.js: which are shown by size (DECISIONS 43).
   * scene.js: which containers are drawn see-through (DECISIONS 23).
 
 The stage itself is tested in the browser: tests/browser_atlas_stage.cjs.
@@ -9,6 +10,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -26,7 +28,7 @@ pytestmark = pytest.mark.skipif(NODE is None, reason="node is not installed")
 def _node(body: str, data=None):
     script = "import fs from 'node:fs';\n" + "".join(
         f"const {name} = await import({json.dumps((MODEL3D / (module + '.js')).as_uri())});\n"
-        for name, module in (("F", "figures"), ("S", "scene"))
+        for name, module in (("F", "figures"), ("S", "scene"), ("Z", "figure-sizes"))
     ) + "const input = JSON.parse(fs.readFileSync(0, 'utf8'));\n" + body
     result = subprocess.run(
         [NODE, "--no-warnings", "--input-type=module", "-e", script],
@@ -43,7 +45,7 @@ ANCHORS = [([-7, -13], [7, 13]), ([-30, -30], [30, 30]), ([-9, -33], [9, 33]), (
 
 @pytest.mark.parametrize("low, high", ANCHORS)
 @pytest.mark.parametrize("right", [[0.7071, -0.7071], [0.3459, -0.9383]])
-def test_figures_stand_in_a_row_outside_the_detector(low, high, right):
+def test_figures_stand_outside_the_detector_with_the_building_behind(low, high, right):
     anchor = {"min": [low[0], -5, low[1]], "max": [high[0], 5, high[1]]}
     out = _node("console.log(JSON.stringify({places: F.placeFigures(input.anchor, -5, input.right),"
                 " sizes: F.FIGURES.map((f) => [f.id, f.size])}));", {"anchor": anchor, "right": right})
@@ -59,8 +61,29 @@ def test_figures_stand_in_a_row_outside_the_detector(low, high, right):
     detector = (low[0], high[0], low[1], high[1])
     for name, box in boxes.items():
         assert apart(box, detector), f"the {name} stands inside the detector"
-    along = [p[0] * right[0] + p[2] * right[1] for p in (out["places"][n] for n in ("person", "bus", "building"))]
-    assert along == sorted(along), "left to right by size on screen"
+    person, bus, building = (out["places"][n] for n in ("person", "bus", "building"))
+    across = lambda p: p[0] * right[0] + p[2] * right[1]
+    away = lambda p: p[0] * right[1] - p[2] * right[0]  # away from the eye
+    assert across(person) < across(bus), "left to right by size on screen"
+    # the building stands behind the whole footprint, and no further right than the bus
+    deep = max(away([x, 0, z]) for x in (low[0], high[0]) for z in (low[1], high[1]))
+    nearest = min(away([x, 0, z]) for x in boxes["building"][:2] for z in boxes["building"][2:])
+    assert nearest > deep, "behind the detector"
+    assert across([(low[0] + high[0]) / 2, 0, (low[1] + high[1]) / 2]) < across(building) < across(bus)
+
+
+def test_the_bus_comes_from_5_m_and_the_building_from_15():
+    out = _node("console.log(JSON.stringify({"
+                " at: [4.9, 5, 14.9, 15, 400].map((s) => Object.values(Z.defaultFigures(s))),"
+                " presses: [3, 8, 20].map((s) => { let f = Z.defaultFigures(s); return [0, 1, 2].map(() => {"
+                " const seen = [Z.figureWords(f, s), f.bus, f.building]; f = Z.nextFigures(f, s); return seen; }); }) }));")
+    assert out["at"] == [[False, False], [True, False], [True, False], [True, True], [True, True]]
+    small, middle, large = out["presses"]
+    assert small == [["Show bus and building", False, False], ["Hide bus and building", True, True],
+                     ["Show bus and building", False, False]]
+    assert middle == [["Show building", True, False], ["Hide building", True, True], ["Show building", True, False]]
+    assert large == [["Hide bus and building", True, True], ["Show bus and building", False, False],
+                     ["Hide bus and building", True, True]]
 
 
 def _layer(name, geom, ghost=False):
@@ -98,8 +121,9 @@ def test_solid_containers_without_a_wall_are_seen_through():
 
 def test_bus_and_building_step_aside_while_walking():
     out = _node("console.log(JSON.stringify(['person', 'bus', 'building'].map((id) =>"
-                " [S.figureShown(id, true, false), S.figureShown(id, true, true), S.figureShown(id, false, false)])));")
-    assert out == [[True, True, True], [True, False, False], [True, False, False]]
+                " [S.figureShown(id, true, false), S.figureShown(id, true, true), S.figureShown(id, false, false),"
+                " S.figureShown(id, {bus: true, building: false}, false)])));")
+    assert out == [[True, True, True, True], [True, False, False, True], [True, False, False, False]]
 
 
 def test_the_walk_starts_turned_along_the_beam_and_ends_looking_back():
@@ -203,3 +227,17 @@ def test_each_template_keeps_the_walk_its_review_settled():
         "long-spectrometer": "aside",
     }
 
+
+
+def test_every_view_declares_whether_it_reads_the_year():
+    """app.js hides the year bar for a view with readsYear: false: every view says which it
+    is, and those whose module reads the year or the range say true."""
+    views = MODEL3D.parent / "views"
+    out = _node("const R = await import(" + json.dumps((views / "registry.js").as_uri()) + ");\n"
+                "console.log(JSON.stringify(Object.fromEntries(Object.entries(R.VIEWS)"
+                ".map(([name, v]) => [name, [v.readsYear, String(v.load)]]))));")
+    reads = re.compile(r"timelineState|state\.(year|range)\b")
+    for name, (flag, load) in out.items():
+        assert isinstance(flag, bool), name
+        module = re.search(r"'\./([\w-]+\.js)'", load)[1]
+        assert flag == bool(reads.search((views / module).read_text(encoding="utf-8"))), name

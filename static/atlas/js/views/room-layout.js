@@ -2,12 +2,11 @@
 // where the two built models stand, where the figures and the floor's squares go, and the
 // sentence that says their sizes. Pure: no DOM, no fetch, no three.js.
 
+import { defaultFigures } from '../model3d/figure-sizes.js';
 import { floorY } from '../model3d/flat.js';
 
 export const DEFAULT_PAIR = Object.freeze(['cms', 'super-kamiokande']);
 export const CHOOSE_WORDS = 'Choose two different detectors.';
-/** A detector whose largest side is this many metres or more brings bus and building at once. */
-const FIGURES_FROM_M = 5;
 const SQUARES = [1, 10, 100, 1000];
 const LEAST_SQUARES = 6;
 const BUS = { x: 12, z: 2.5 };
@@ -61,7 +60,8 @@ export function roomLayout(a, b) {
     boxes[i] = moved(pair[i].bounds, offsets[i]);
   });
   const width = boxes[1].max[0] - boxes[0].min[0];
-  const figuresDefault = pair.some((bundle) => Math.max(...[0, 1, 2].map((i) => extent(bundle.bounds, i))) >= FIGURES_FROM_M);
+  // The bus and the building come with the larger of the two (DECISIONS 43).
+  const figuresDefault = defaultFigures(Math.max(...pair.flatMap((bundle) => [0, 1, 2].map((i) => extent(bundle.bounds, i)))));
 
   // The figures stand by what stands on the floor: an array is far wider than they are, and
   // what hangs wholly below the floor is not by them.
@@ -93,7 +93,7 @@ export function roomLayout(a, b) {
   const places = {
     // beside each other, so that their names do not fall on one another
     // (in a pair too small to bring them, the person stands close, so as not to shrink the pair)
-    person: figuresDefault ? [-BUS.x / 2 - 2, 0, busZ + BUS.z / 2] : [0, 0, front + 1],
+    person: figuresDefault.bus ? [-BUS.x / 2 - 2, 0, busZ + BUS.z / 2] : [0, 0, front + 1],
     bus: [0, 0, busZ],
     building: [buildingX, 0, back - 4 - BUILDING.z / 2],
   };

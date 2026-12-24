@@ -553,6 +553,37 @@ const noWebGL = () => {
     }
   });
 
+  await record('the year bar is shown only where the year is read, and nothing covers the stage on a phone', async (open) => {
+    const page = await open('/atlas/view/detector-scale', PHONE, { ready: false });
+    await page.locator('#timeline-bar').waitFor();
+    const go = async (route, ready) => {
+      await page.evaluate((slug) => import('/atlas/js/state.js')
+        .then((m) => m.navigate({ entity: { type: 'view', slug } })), route);
+      await page.locator(ready).first().waitFor();
+    };
+    for (const [route, ready] of [['model/cms', '.m3-canvas'], ['models', '.m3-card'], ['fire/cms', '.fp-stage canvas'],
+      ['room/cms,lz', '.m3-canvas']]) {
+      await go(route, ready);
+      assert.equal(await page.locator('#timeline-bar').isVisible(), false, route);
+    }
+    await go('detector-scale', '.view-body svg');
+    assert.equal(await page.locator('#timeline-bar').isVisible(), true, 'back where the year is read');
+    // and on arrival, without scrolling: every figure's name is in sight
+    for (const slug of ['cms', 'lz']) {
+      const model = await open(`/atlas/view/model/${slug}`, PHONE);
+      await state(model);
+      const seen = await model.evaluate(() => ({
+        bottom: document.querySelector('.view-host').getBoundingClientRect().bottom,
+        stage: document.querySelector('.m3-stage').getBoundingClientRect().bottom,
+        tags: [...document.querySelectorAll('.m3-tag')].filter((e) => e.offsetParent)
+          .map((e) => [e.textContent, e.getBoundingClientRect().bottom]),
+      }));
+      assert.ok(seen.tags.length >= 2, slug);
+      assert.ok(seen.stage <= seen.bottom, `${slug}: the stage ends at ${seen.stage}, under ${seen.bottom}`);
+      for (const [words, bottom] of seen.tags) assert.ok(bottom <= seen.bottom, `${slug}: ${words} at ${bottom}, under ${seen.bottom}`);
+    }
+  });
+
   // 16 / the orchestrator's framing note: every shown figure inside the frame
   for (const [label, size, theme] of [['1440x900', DESKTOP, ''], ['360x780', PHONE, ''], ['1920x1080 Projector', PROJECTOR, '?theme=projector']]) {
     await record(`person, bus and building are in every model and wholly in the frame at ${label}`, async (open) => {
@@ -563,9 +594,10 @@ const noWebGL = () => {
         const s = await state(page);
         assert.deepEqual(s.figures.map((f) => f.id), ['person', 'bus', 'building'], slug);
         const bounds = index[slug].bounds;
-        const large = Math.max(...sub(bounds.max, bounds.min)) >= 5;
-        assert.equal(s.figures[1].visible && s.figures[2].visible, large, `${slug}: shown from 5 m up`);
-        assert.equal(await page.locator('#m3-building').innerText(), large ? 'Hide bus and building' : 'Show bus and building');
+        const size = Math.max(...sub(bounds.max, bounds.min));
+        assert.deepEqual(s.figures.map((f) => f.visible), [true, size >= 5, size >= 15], `${slug}: bus from 5 m, building from 15 m`);
+        assert.equal(await page.locator('#m3-building').innerText(), size >= 15 ? 'Hide bus and building'
+          : size >= 5 ? 'Show building' : 'Show bus and building');
         for (const figure of s.figures.filter((f) => f.visible)) assertInFrame(s, figure.box, `${slug} ${figure.id}`);
       }
     });

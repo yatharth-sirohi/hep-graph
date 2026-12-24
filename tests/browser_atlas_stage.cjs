@@ -77,7 +77,7 @@ const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/atlas_
   }
   pass('drawn sizes are the sizes of the bundle');
 
-  // Figures: always there, typical sizes, on the floor, never inside; bus and building from 5 m.
+  // Figures: always there, typical sizes, on the floor, never inside; bus from 5 m, building from 15 m.
   state = await open('collider');
   assert.deepEqual(state.figures.map((f) => [f.id, f.visible]), [['person', true], ['bus', true], ['building', true]]);
   const person = state.figures[0].box;
@@ -121,6 +121,13 @@ const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/atlas_
     bounds: { min: [-1, -1, -1], max: [1, 1, 1] },
     layers: [{ id: 'a', role: 'tracker', ghost: false, geom: { kind: 'tube', r0: 0, r1: 1, z0: -1, z1: 1 } }] });`);
   assert.deepEqual(state.figures.map((f) => f.visible), [true, false, false], 'under 5 m, one press away');
+  state = await run(`window.open3d({ ...window.bundles.collider, slug: 'middle',
+    bounds: { min: [-5, -5, -5], max: [5, 5, 5] },
+    layers: [{ id: 'a', role: 'tracker', ghost: false, geom: { kind: 'tube', r0: 0, r1: 5, z0: -5, z1: 5 } }] });`);
+  assert.deepEqual(state.figures.map((f) => f.visible), [true, true, false], 'from 5 m the bus, the building from 15 m');
+  state = await run(`window.open3d({ ...window.bundles.collider, slug: 'small',
+    bounds: { min: [-1, -1, -1], max: [1, 1, 1] },
+    layers: [{ id: 'a', role: 'tracker', ghost: false, geom: { kind: 'tube', r0: 0, r1: 1, z0: -1, z1: 1 } }] });`);
   state = await run('window.stage.setFigures(true);');
   assert.deepEqual(state.figures.map((f) => f.visible), [true, true, true]);
   pass('person, bus and building');

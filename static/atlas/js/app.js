@@ -17,7 +17,7 @@ import * as startModule from './start.js';
 import { createViewHost } from './views/host.js';
 import { mountTray } from './research/compare-tray.js';
 import * as tourModule from './tours.js';
-import { viewSearchEntries } from './views/registry.js';
+import { getView, parseViewSlug, viewSearchEntries } from './views/registry.js';
 import { syncPageTitle } from './page-title.js';
 import * as exportLazy from './export-lazy.js';
 import {
@@ -714,6 +714,8 @@ async function main() {
     globeApi?.setPaused(/^(model\/|room(\/|$))/.test(viewRoute?.slug ?? ''));
     mainEl.classList.toggle('is-view-route', !!viewRoute);
     document.body.classList.toggle('is-view-route', !!viewRoute);
+    // A view that does not follow the year (registry.js, readsYear) has the room the year bar took.
+    els.timelineBar.style.display = viewRoute && getView(parseViewSlug(viewRoute.slug).name)?.readsYear === false ? 'none' : '';
     if (viewRoute) {
       mainEl.classList.remove('is-map-route');
       document.body.classList.remove('is-map-route');
