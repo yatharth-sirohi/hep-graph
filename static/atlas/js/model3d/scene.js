@@ -26,15 +26,6 @@ export const seeThroughNote = (layer) => (layer.role === 'target_volume'
 /** An array is open already: a cut would only take strings or stations away, so it starts closed. */
 export const cutByDefault = (template) => !ARRAYS.has(template);
 
-/**
- * Where the eye is on a walk that leaves an upright or ground model: away from the quarter
- * the cutaway removes (x, z > 0), so that the walls stand on both sides of the view.
- */
-export function walkAway(distance, y) {
-  const d = distance * Math.SQRT1_2;
-  return { eye: [-d, y, -d], at: [-d, -d], yaw: Math.PI / 4 };
-}
-
 const DIRECTION = new Vector3(0.9, 0.55, 0.9).normalize();
 // A spectrometer is a row along the beam: seen from further to the side, its parts do not
 // stand behind one another.
@@ -51,10 +42,8 @@ const SMALL_PX = 40;
 const WRAPPING_TAG = { whiteSpace: 'normal', width: 'max-content', maxWidth: 'calc(100% - 4px)', boxSizing: 'border-box' };
 const LIGHT_UNITS = 10000; // above this many units a model draws 8-triangle units, not 20
 const MESH_PLANES = 16; // a stack of this few planes is drawn as solids with outlines
-const WALK_TURNS = 0.75; // of the way to the last inner part's edge, the walker starts to turn
-const WALK_TURNED = 1.1; // half-widths out, the walker looks straight back
 const OVERHANG = 0.01; // of a container's size on each axis: see seeThroughIds
-const UPRIGHT = new Set(['water-tank', 'scintillator-sphere', 'xenon-cylinder']);
+const LOOK = [32, 24]; // the grid of rays that says which parts are in the picture
 
 let disposedStages = 0;
 
@@ -90,63 +79,85 @@ export function figureShown(id, shown, walking) {
   return id === 'person' || (!walking && Boolean(shown === true || shown?.[id]));
 }
 
-// Inside, a walk across a model starts turned this far from straight along its path: straight
-// on, the eye runs beside the removed quarter and the cut faces show only level stripes, with
-// half the frame empty and no ends.
-const WALK_TURN = (40 * Math.PI) / 180;
-const smooth = (x) => { const t = Math.min(Math.max(x, 0), 1); return t * t * (3 - 2 * t); };
+// ------------------------------------------------------------------ the walk
+//
+// The eye starts near the centre, inside the quarter the cutaway removes, and backs out of it,
+// looking at what it left: the two cut faces then show the parts nested in one another at every
+// step. A spectrometer is a row along its beam instead, so it is walked down the beam, from
+// the cut side. Where the eye stands and looks is worked out here, from the bundle alone.
 
-/** The outer edge in x of the last part inside the outermost one, where the walk turns back. */
-export function lastInnerEdge(bundle, halfWidth) {
-  const geoms = new Map(bundle.layers.map((l) => [l.id, l.geom]));
-  const edges = bundle.layers.filter((l) => !l.ghost)
-    .map((l) => geomBounds(l.geom, { hostGeom: geoms.get(l.geom.on) ?? null, segments: 16 }).max[0])
-    .filter((x) => x > 0 && x < 0.99 * halfWidth);
-  return edges.length ? Math.max(...edges) : halfWidth;
-}
-
-/**
- * How far round to look back, from 0 to 1, `distance` out from the centre: it starts as the
- * walker reaches the last inner part and is complete just outside the detector.
- */
-export function walkTurn(distance, halfWidth, lastInner) {
-  const from = WALK_TURNS * lastInner;
-  return smooth((distance - from) / (WALK_TURNED * halfWidth - from));
-}
-
-/**
- * The camera's yaw on the walk. `userYaw` is where the reader has turned; `back` runs from
- * 0 inside to 1 once the eye has come round to look back. `along` (a collider barrel) starts
- * turned towards +z, so that ends and depth show; `aside` (the other walks across a model)
- * and `tank` start turned towards -z, the side that is not cut away, where the cut faces are.
- */
-export function walkYaw(userYaw, pathKind, back) {
-  if (pathKind === 'up') return userYaw;
-  // Along a beam that ends at the last part, the turn goes by way of the side not cut away.
-  if (pathKind === 'forward') return userYaw - Math.PI * back;
-  const turn = pathKind === 'along' ? -WALK_TURN : pathKind === 'aside' || pathKind === 'tank' ? WALK_TURN : 0;
-  return userYaw + turn * (1 - back) + Math.PI * back;
-}
-
-/**
- * How a template is walked (walkYaw names the turns): each as its flagship review found it
- * readable. 'up' a string, 'ground' and 'upright' away from the cut, 'tank' across towards the
- * cut faces, 'along' a barrel, 'forward' down the beam, 'aside' the rest.
- */
+/** Which walk a template gets: 'beam' down a spectrometer, else 'out' from the centre
+ * ('up' out of a string array to the surface, 'ground' over an array laid on it). */
 export function walkPathKind(template) {
   const kinds = {
-    'forward-spectrometer': 'forward', 'string-array': 'up', 'surface-array': 'ground',
-    'xenon-cylinder': 'upright', 'collider-barrel': 'along',
+    'forward-spectrometer': 'beam', 'long-spectrometer': 'beam', 'string-array': 'up', 'surface-array': 'ground',
   };
-  return kinds[template] ?? (UPRIGHT.has(template) ? 'tank' : 'aside');
+  return kinds[template] ?? 'out';
 }
 
-export function forwardWalkPoint(fraction, end, h) {
-  // A forward spectrometer is walked along its beam, downstream from the collision point, on
-  // the side that is cut open; the parts are named from a point just beside the beam.
-  const distance = fraction * 1.25 * end;
-  return { eye: [1.4 * h, h, distance], at: [0.68 * h, 0.6 * h, distance], distance };
+// The direction from the centre to the eye: into the removed quarter, whichever two axes a
+// shape is cut across. Upright shapes are looked at from lower, to keep their floor in sight.
+const OUT = {
+  'collider-barrel': [0.66, 0.5, 0.56], 'lar-box': [0.6, 0.5, 0.62], 'plane-stack': [0.6, 0.5, 0.62],
+  'string-array': [0.45, 0.77, 0.45], 'surface-array': [0.66, 0.36, 0.66],
+};
+const OUT_UPRIGHT = [0.66, 0.36, 0.66];
+const unitVector = (v) => v.map((x) => x / Math.hypot(...v));
+
+/** How far from the axis (or centre) each drawn part reaches, smallest first. */
+function partReaches(bundle) {
+  return bundle.layers.filter((l) => !l.ghost && l.geom.r1 !== undefined).map((l) => l.geom.r1).sort((a, b) => a - b);
 }
+
+/**
+ * The eye, the point it looks at and the distance walked (metres) at a fraction of the path,
+ * for a bundle drawn at the origin: {eye, at, distance}.
+ */
+export function walkPose(bundle, fraction) {
+  const { min, max } = bundle.bounds;
+  const half = [0, 1, 2].map((i) => Math.max(Math.abs(min[i]), Math.abs(max[i])));
+  const kind = walkPathKind(bundle.template);
+  if (kind === 'beam') {
+    const along = fraction * max[2];
+    const [w, h] = half;
+    return {
+      eye: [0.75 * w, 0.65 * h, along - 1.6 * w], at: [0, 0, along + 1.2 * w], distance: along,
+    };
+  }
+  const direction = unitVector(OUT[bundle.template] ?? OUT_UPRIGHT);
+  let centre = [0, 0, 0];
+  let near;
+  let far;
+  if (kind === 'up') {
+    // the middle of the layer with most strings
+    const main = bundle.layers.filter((l) => l.geom.kind === 'strings')
+      .sort((a, b) => b.geom.count - a.geom.count)[0]?.geom;
+    centre = [0, main ? (main.y0 + main.y1) / 2 : min[1] / 2, 0];
+    far = 1.2 * -centre[1] / direction[1]; // out through the surface
+    near = 0.08 * far;
+  } else if (kind === 'ground') {
+    // from beside the one station drawn in detail, out to the whole array
+    centre = [0, max[1] / 2, 0];
+    far = 0.9 * Math.max(half[0], half[2]);
+    near = Math.min(2.6 * Math.max(partReaches(bundle)[0] ?? 2, 1), 0.3 * far);
+  } else {
+    far = 1.3 * Math.max(...half);
+    const reaches = partReaches(bundle);
+    // close enough that the innermost parts fill the picture, far enough to see two of them
+    near = Math.min(Math.max(1.2 * (reaches[1] ?? reaches[0] ?? 0), 0.06 * far), 0.3 * far);
+  }
+  // Each step is the same share further out; over the ground, slower at first, by the station.
+  const distance = near * (far / near) ** (kind === 'ground' ? fraction ** 2 : fraction);
+  // Leaving a string array the gaze lifts a little, so that the surface comes into the picture.
+  const at = kind === 'up' ? [0, centre[1] * (1 - 0.4 * fraction), 0] : centre;
+  return { eye: centre.map((c, i) => c + direction[i] * distance), at, distance };
+}
+
+/**
+ * A liquid (or ice) that would fill the walker's view from inside it, or a closed vessel's
+ * walls: drawn see-through while walking, so that the parts around them show.
+ */
+export const opensOnWalk = ({ role, geom }) => Boolean(geom.closed) || (role === 'target_volume' && isSolid(geom));
 
 /**
  * The layers of a bundle that are solid, have no sourced wall and enclose another layer:
@@ -284,6 +295,7 @@ export function createStage(container, {
         id: several ? `${bundle.slug}/${layer.id}` : layer.id,
         layer, bundle, offset, hostGeom, box, visible: true, seeThrough: through.has(layer.id),
         outline: outlined.has(layer.id),
+        opensOnWalk: opensOnWalk(layer),
         group: new Group(), edges: [], lines: [], enlarged: false, drawn: null, opacity: 1, colour: '',
       });
       layerGroup.add(layers.at(-1).group);
@@ -413,8 +425,8 @@ export function createStage(container, {
 
   // Near and far follow the camera: a station of 4 m is looked at inside 60 km of array.
   function setDepth() {
-    const distance = walk ? Math.min(size / 100, 5) : camera.position.distanceTo(controls.target);
-    camera.near = walk ? Math.max(walkHeight() * 0.05, 0.002)
+    const distance = walk ? walkPoint(walk.fraction).distance : camera.position.distanceTo(controls.target);
+    camera.near = walk ? Math.max(distance / 200, 0.002)
       : Math.max(distance / 200, room ? distance - reach * 3 : 0, 0.002);
     camera.far = distance + reach * 14 + 1000;
     camera.updateProjectionMatrix();
@@ -544,7 +556,7 @@ export function createStage(container, {
       const colour = roleColour(layer.role, themeName);
       let opacity = 1;
       if (layer.ghost) opacity = 0.15;
-      else if (entry.seeThrough) opacity = chosen ? 0.35 : faded ? 0.08 : 0.18;
+      else if (entry.seeThrough || (walk && entry.opensOnWalk)) opacity = chosen ? 0.35 : faded ? 0.08 : 0.18;
       else if (faded) opacity = 0.35;
       entry.opacity = opacity;
       entry.colour = colour;
@@ -574,8 +586,9 @@ export function createStage(container, {
         paint(dashed, entry.edges, chosen ? colours.selected : colour, chosen ? 1 : faded ? 0.25 : 0.6);
         if (chosen) paint(solid, entry.edges, colours.selected, 1);
       } else {
-        const bright = (isThin(entry) || entry.seeThrough) && !entry.outline;
-        paint(solid, entry.edges, bright ? colour : colours.edge, faded ? 0.35 : entry.seeThrough ? 0.8 : 1);
+        const clear = entry.seeThrough || (walk && entry.opensOnWalk);
+        const bright = (isThin(entry) || clear) && !entry.outline;
+        paint(solid, entry.edges, bright ? colour : colours.edge, faded ? 0.35 : clear ? 0.8 : 1);
       }
       paint(solid, entry.lines, colour, faded ? 0.35 : 0.9);
       if (chosen && entry.edges.length) {
@@ -830,71 +843,47 @@ export function createStage(container, {
 
   // ---------------------------------------------------------------- walking
   const first = models[0];
-  const walkBox = shifted(first.bundle.bounds, first.offset ?? [0, 0, 0]);
-  const halfWidth = Math.max(Math.abs(first.bundle.bounds.min[0]), Math.abs(first.bundle.bounds.max[0]));
-  function walkHeight() { return Math.min(1.6, halfWidth * 0.1); }
-  const forward = first.bundle.template === 'forward-spectrometer';
-  const beamEnd = first.bundle.bounds.max[2];
-  const template = first.bundle.template;
-  const pathKind = walkPathKind(template);
 
-  // A string array is walked from the middle of its sensors (of the layer with most
-  // strings) up to the surface, not from half way down to them.
-  const mainStrings = first.bundle.layers.filter((l) => l.geom.kind === 'strings')
-    .sort((a, b) => b.geom.count - a.geom.count)[0]?.geom;
-  const arrayMiddle = mainStrings ? (mainStrings.y0 + mainStrings.y1) / 2 : walkBox.min[1] / 2;
-
-  const lastInner = lastInnerEdge(first.bundle, halfWidth);
-
-  /** The camera's position and the point whose layer is named, at a fraction of the path. */
+  /** The walk's pose in the scene (walkPose, moved to where the model stands). */
   function walkPoint(fraction) {
-    const [ox, oy, oz] = first.offset ?? [0, 0, 0];
-    const h = walkHeight();
-    if (pathKind === 'up') {
-      const y = arrayMiddle * (1 - fraction);
-      return { eye: [ox + h, oy + y, oz + h], at: [0, y, 0], distance: y - arrayMiddle };
-    }
-    if (pathKind === 'forward') {
-      const point = forwardWalkPoint(fraction, beamEnd, h);
-      const moved = (p) => [ox + p[0], oy + p[1], oz + p[2]];
-      return { eye: moved(point.eye), at: point.at, distance: point.distance };
-    }
-    // A ground array is kilometres across: the path is fine near the centre and coarse far out.
-    const distance = (pathKind === 'ground' ? fraction ** 3 : fraction) * 1.6 * halfWidth;
-    if (pathKind === 'ground' || pathKind === 'upright') {
-      const { eye: [ex, ey, ez], at: [ax, az] } = walkAway(distance, pathKind === 'ground' ? 1.6 : 0);
-      return { eye: [ox + ex, (pathKind === 'ground' ? 0 : oy) + ey, oz + ez], at: [ax, pathKind === 'ground' ? 0.5 : 0, az], distance };
-    }
-    if (pathKind === 'tank') return { eye: [ox + distance, oy, oz + h], at: [distance, 0, 0], distance };
-    return { eye: [ox + distance, oy + h, oz], at: [distance, 0, 0], distance };
+    const offset = first.offset ?? [0, 0, 0];
+    const pose = walkPose(first.bundle, fraction);
+    const moved = (p) => p.map((v, i) => v + offset[i]);
+    return { eye: moved(pose.eye), at: moved(pose.at), local: pose, distance: pose.distance };
   }
 
+  // The reader's own turning (walk.yaw, walk.pitch) is added to the path's gaze.
   function lookAround() {
-    const { eye } = walkPoint(walk.fraction);
+    const { eye, at } = walkPoint(walk.fraction);
+    const gaze = unitVector(at.map((v, i) => v - eye[i]));
     camera.position.fromArray(eye);
-    // The walk ends looking back at the detector: down at it from the top of a string array,
-    // and round to it once outside. Along a beam that ends at the last part it turns there, by
-    // way of the side that is not cut away: there is nothing further on to look at.
-    let back;
-    if (pathKind === 'along' || pathKind === 'aside' || pathKind === 'tank') {
-      back = walkTurn(walkPoint(walk.fraction).distance, halfWidth, lastInner);
-    } else {
-      const out = pathKind === 'up' ? (walk.fraction - 0.625) / 0.375
-        : pathKind === 'forward' ? (walkPoint(walk.fraction).distance - 0.94 * beamEnd) / (0.1 * beamEnd)
-        : (walkPoint(walk.fraction).distance - halfWidth) / (0.6 * halfWidth);
-      back = smooth(out);
-    }
-    const yaw = walkYaw(walk.yaw, pathKind, back);
-    const pitch = Math.max(walk.pitch - (pathKind === 'up' ? 1.2 * back : 0), -1.5);
-    camera.rotation.set(pitch, yaw, 0, 'YXZ');
+    camera.rotation.set(Math.min(Math.max(Math.asin(gaze[1]) + walk.pitch, -1.5), 1.5),
+      Math.atan2(-gaze[0], -gaze[2]) + walk.yaw, 0, 'YXZ');
     requestRender();
   }
 
+  const hiddenIds = () => new Set(layers.filter((e) => e.bundle === first.bundle && !e.visible).map((e) => e.layer.id));
+
+  /** {fraction, distance, layer, where}: `layer` holds the eye (where: 'inside') or, down a
+   * spectrometer's beam, the point looked at, or is what the eye faces ('facing'); outside
+   * every part and past the model's box, where is 'outside'. */
   function walkState() {
     if (!walk) return null;
-    const { at, distance } = walkPoint(walk.fraction);
-    const hidden = new Set(layers.filter((e) => e.bundle === first.bundle && !e.visible).map((e) => e.layer.id));
-    return { fraction: walk.fraction, distance, layer: layerAt(first.bundle, at, hidden) };
+    const { local, distance } = walkPoint(walk.fraction);
+    const hidden = hiddenIds();
+    const beam = walkPathKind(first.bundle.template) === 'beam';
+    let layer = layerAt(first.bundle, beam ? local.at : local.eye, hidden);
+    let where = beam ? 'facing' : 'inside';
+    if (!layer) {
+      const { min, max } = first.bundle.bounds;
+      const outside = !beam && local.eye.some((v, i) => v < min[i] || v > max[i]);
+      where = outside ? 'outside' : 'facing';
+      if (!outside) {
+        const id = pickAt(canvas.clientWidth / 2, canvas.clientHeight / 2);
+        layer = id && layers.find((e) => e.id === id && !e.layer.ghost)?.layer;
+      }
+    }
+    return { fraction: walk.fraction, distance, layer: layer ?? null, where };
   }
 
   function walkTo(fraction) {
@@ -906,21 +895,19 @@ export function createStage(container, {
     return state;
   }
 
-  function enterWalk(fraction = 0.03) {
+  function enterWalk(fraction = 0) {
     if (!walk) {
       move = null;
       walk = {
         fraction,
-        yaw: pathKind === 'ground' || pathKind === 'upright' ? walkAway(1, 0).yaw
-          : pathKind === 'forward' ? Math.PI - 0.25 : -Math.PI / 2,
-        // inside an upright cylinder of sensors they are below: start looking down at them
-        pitch: pathKind === 'upright' ? -0.5 : -0.18,
+        yaw: 0,
+        pitch: 0,
         saved: { cut, position: camera.position.clone(), target: controls.target.clone() },
       };
       controls.enabled = false;
       camera.fov = 70;
       showFigures();
-      if (!cut && !closedAtStart) { cut = true; rebuild(); }
+      if (!cut) { cut = true; rebuild(); } else restyle();
     }
     return walkTo(fraction);
   }
@@ -932,7 +919,7 @@ export function createStage(container, {
     showFigures();
     controls.enabled = true;
     camera.fov = lens;
-    if (cut !== saved.cut) { cut = saved.cut; rebuild(); }
+    if (cut !== saved.cut) { cut = saved.cut; rebuild(); } else restyle();
     goTo(saved, false);
     onChange({ type: 'walk', walk: null });
   }
@@ -954,6 +941,81 @@ export function createStage(container, {
       controls.maxPolarAngle);
     offset.set(Math.sin(phi) * Math.sin(theta), Math.cos(phi), Math.sin(phi) * Math.cos(theta)).multiplyScalar(radius);
     goTo({ position: controls.target.clone().add(offset), target: controls.target.clone() }, false);
+  }
+
+  // ---------------------------------------------------------------- what is in the picture
+  const isClear = (entry) => entry.seeThrough || Boolean(walk && entry.opensOnWalk);
+  /**
+   * Which drawn parts the picture shows, from a grid of rays (surfaces) and the projected
+   * places of units, strings and outlines: [{id, share of the grid, faint}]. `faint` is a part
+   * drawn see-through, counted where it tints the picture whatever lies behind it. Unsourced
+   * (ghost) parts and hidden surfaces are not counted. Worked out only when asked.
+   */
+  function inView([cols, rows] = LOOK) {
+    camera.updateMatrixWorld();
+    scene.updateMatrixWorld();
+    const shown = layers.filter((e) => e.visible && !e.layer.ghost);
+    // Planes are wide sheets: a ray meets them. Sensors and tanks are marked at their places.
+    const sheets = (e, o) => o.isMesh && o.visible && (!o.isInstancedMesh || e.layer.geom.kind === 'planes');
+    const surfaces = shown.flatMap((e) => e.group.children.filter((o) => sheets(e, o))
+      .map((object) => ({ id: e.id, object, rank: e.rank, faint: isClear(e) })));
+    const depth = new Array(cols * rows).fill(Infinity);
+    const owner = new Array(cols * rows).fill(null);
+    const tints = new Map();
+    const slack = size * 1e-4;
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        raycaster.setFromCamera(new Vector2(((x + 0.5) / cols) * 2 - 1, 1 - ((y + 0.5) / rows) * 2), camera);
+        raycaster.near = camera.near;
+        const k = y * cols + x;
+        const through = [];
+        for (const { id, object, rank, faint } of surfaces) {
+          const hit = raycaster.intersectObject(object, false)[0];
+          if (!hit) continue;
+          if (faint) through.push({ id, distance: hit.distance });
+          // (of two parts that share a face the smaller one is seen, as in pickAt)
+          else if (hit.distance < depth[k] - slack || (hit.distance < depth[k] + slack && rank < owner[k]?.rank)) {
+            depth[k] = hit.distance;
+            owner[k] = { id, rank };
+          }
+        }
+        for (const { id, distance } of through) if (distance < depth[k]) tints.set(id, (tints.get(id) ?? 0) + 1);
+        raycaster.near = 0;
+      }
+    }
+    const mark = (id, point) => {
+      const at = project(point.toArray(), { width: cols, height: rows });
+      if (!at || at[0] < 0 || at[1] < 0 || at[0] >= cols || at[1] >= rows) return;
+      const k = Math.floor(at[1]) * cols + Math.floor(at[0]);
+      const away = camera.position.distanceTo(point);
+      if (away < depth[k] - slack || owner[k]?.id === id) { depth[k] = Math.min(depth[k], away); owner[k] = { id, rank: -1 }; }
+    };
+    const matrix = new Matrix4();
+    const point = new Vector3();
+    for (const entry of shown) {
+      const offset = new Vector3(...entry.offset);
+      for (const object of entry.group.children) {
+        if (!object.isInstancedMesh || sheets(entry, object)) continue;
+        for (let i = 0; i < object.count; i++) {
+          object.getMatrixAt(i, matrix);
+          mark(entry.id, point.setFromMatrixPosition(matrix).add(offset));
+        }
+      }
+      // Strings, and the outlines that are all that shows of a thin part or an outline one.
+      for (const lines of [entry.lines, entry.outline || isThin(entry) ? entry.edges : []]) {
+        for (let i = 0; i + 5 < lines.length; i += 6) {
+          const a = new Vector3(lines[i], lines[i + 1], lines[i + 2]).add(offset);
+          const b = new Vector3(lines[i + 3], lines[i + 4], lines[i + 5]).add(offset);
+          for (let t = 0; t <= 1; t += 0.02) mark(entry.id, point.lerpVectors(a, b, t));
+        }
+      }
+    }
+    const counts = new Map();
+    for (const seen of owner) if (seen) counts.set(seen.id, (counts.get(seen.id) ?? 0) + 1);
+    const faint = new Set(shown.filter(isClear).map((e) => e.id));
+    for (const [id, n] of tints) counts.set(id, Math.max(n, counts.get(id) ?? 0));
+    return [...counts].map(([id, n]) => ({ id, share: n / (cols * rows), faint: faint.has(id) }))
+      .sort((a, b) => b.share - a.share);
   }
 
   // ---------------------------------------------------------------- picking
@@ -1069,7 +1131,7 @@ export function createStage(container, {
       disposed: disposedStages,
     };
   }
-  const hook = Object.freeze({ get state() { return debug(); } });
+  const hook = Object.freeze({ get state() { return debug(); }, inView: () => inView() });
 
   // ---------------------------------------------------------------- start
   paintTheme();

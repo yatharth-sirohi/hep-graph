@@ -198,50 +198,44 @@ const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/atlas_
   assert.equal(still.moved, true, 'reduced motion moves at once');
   pass('render on demand');
 
-  // Walking: from just off the centre, outwards, naming the part; stepping outside restores.
+  // Walking: from by the centre, outwards, naming the part; stepping outside restores.
   state = await open('collider');
   const outside = state.camera.position;
   const walk = await page.evaluate(() => { window.stage.setCut(false); window.stage.enterWalk(); return window.stage.walkTo(0.1); });
-  near(walk.distance, 1.12, 0.001, 'a tenth of 1.6 half-widths');
-  assert.equal(walk.layer.id, 'tracker');
+  assert.equal(walk.where, 'inside');
+  const holds = await page.evaluate(() => window.G.layerAt(window.bundles.collider,
+    window.__hepAtlasModel.state.camera.position).id);
+  assert.equal(walk.layer.id, holds, 'the part the eye is in is named');
   state = await page.evaluate(() => window.state());
   assert.deepEqual([state.cut, state.walk], [true, 0.1]);
-  near(state.camera.position[0], 1.12, 0.001, 'along +x');
-  near(state.camera.position[1], 0.7, 0.001, 'above the cut face');
+  near(Math.hypot(...state.camera.position), walk.distance, 0.001, 'that far from the centre');
+  assert.ok(state.camera.position.every((v) => v > 0), 'in the quarter that is cut away');
+  assert.ok(await page.evaluate(() => window.__hepAtlasModel.inView().length >= 2), 'two parts in the picture');
   state = await run('window.stage.leaveWalk();');
   assert.deepEqual([state.cut, state.walk], [false, null]);
   state.camera.position.forEach((v, i) => near(v, outside[i], 0.01, 'back where it was'));
 
-  // The walk ends outside, looking back: the middle of the model is ahead again.
+  // The walk ends outside, still looking at the middle; turning one's head is added to it.
   const ahead = () => page.evaluate(() => Boolean(window.stage.project([0, 0, 0])));
-  await page.evaluate(() => { window.stage.enterWalk(0.3); });
-  assert.equal(await ahead(), false, 'inside, looking outwards');
-  await page.evaluate(() => { window.stage.walkTo(1); });
-  assert.equal(await ahead(), true, 'at the end, looking back');
-  // A string array is left upwards, and looked down on from the surface.
+  const end = await page.evaluate(() => { window.stage.enterWalk(); return window.stage.walkTo(1); });
+  assert.equal(end.where, 'outside');
+  assert.ok(end.distance > walk.distance);
+  assert.equal(await ahead(), true, 'the centre is ahead');
+  await page.evaluate(() => { window.stage.nudge({ turn: 180 }); });
+  assert.equal(await ahead(), false, 'and behind after turning round');
+  // A string array is left upwards, and looked down on from above the surface.
   await open('every_kind');
   const depths = await page.evaluate(() => {
     window.open3d({ ...window.bundles.every_kind, template: 'string-array',
       bounds: { min: [-500, -2450, -500], max: [500, 1, 500] },
       layers: [{ id: 'deep', role: 'photodetectors', ghost: false, geom: { kind: 'strings', count: 7,
         spacing: 125, unit_d: 5, units_per_string: 10, y0: -2450, y1: -1450, at: [0, 0, 0] } }] });
-    const point = [0, -1950, 0];
-    window.stage.enterWalk(0.3);
-    const inside = window.stage.project(point);
-    window.stage.walkTo(1);
-    const top = window.stage.project(point);
-    return { inside: inside && inside[1], top: top && top[1], height: window.__hepAtlasModel.state.height };
+    window.stage.enterWalk(1);
+    const top = window.stage.project([0, -1950, 0]);
+    return { top: top && top[1], eye: window.__hepAtlasModel.state.camera.position[1],
+      height: window.__hepAtlasModel.state.height };
   });
-  assert.ok(depths.top !== null && depths.top > 0 && depths.top < depths.height, `looking down: ${JSON.stringify(depths)}`);
-  // A ground array is kilometres across: the first steps stay by the middle.
-  const ground = await page.evaluate(() => {
-    window.open3d({ ...window.bundles.every_kind, template: 'surface-array',
-      bounds: { min: [-30000, 0, -30000], max: [30000, 2, 30000] } });
-    window.stage.enterWalk();
-    return [window.stage.walkState().distance, window.stage.walkTo(1).distance];
-  });
-  assert.ok(ground[0] < 5, `starts close to the middle: ${ground[0]} m`);
-  near(ground[1], 48000, 1, 'and still reaches the edge and beyond');
+  assert.ok(depths.eye > 0 && depths.top > 0 && depths.top < depths.height, `looking down: ${JSON.stringify(depths)}`);
   pass('walking');
 
   // Tags: a figure is named while part of it is in the picture, and in an array the tags of

@@ -126,24 +126,6 @@ def test_bus_and_building_step_aside_while_walking():
     assert out == [[True, True, True, True], [True, False, False, True], [True, False, False, False]]
 
 
-def test_the_walk_starts_turned_along_the_beam_and_ends_looking_back():
-    out = _node("const y = -Math.PI / 2; console.log(JSON.stringify([S.walkYaw(y, 'along', 0),"
-                " S.walkYaw(y, 'along', 1), S.walkYaw(y, 'upright', 0), S.walkYaw(y, 'up', 1)]));")
-    # Yaw 0 looks towards -z, so the gaze on the ground is (-sin, -cos).
-    x, z = -math.sin(out[0]), -math.cos(out[0])
-    assert 35 <= math.degrees(math.atan2(z, x)) <= 45, "from +x towards +z"
-    assert out[1:] == pytest.approx([math.pi / 2, -math.pi / 2, -math.pi / 2])
-
-
-def test_a_forward_spectrometer_is_walked_down_its_beam():
-    got = _node("console.log(JSON.stringify([0, 0.5, 1].map((f) => S.forwardWalkPoint(f, 20, 0.6))));")
-    assert [p["distance"] for p in got] == [0, 12.5, 25]
-    for point in got:
-        assert point["eye"][2] == point["at"][2] == point["distance"]
-        x, y = point["at"][:2]
-        assert x > 0.325 and y > 0 and (x * x + y * y) ** 0.5 < 0.55  # past a beam hole, in the VELO
-
-
 def test_a_stack_filling_another_is_drawn_as_outlines():
     def stack(name, count, half, z=30):
         return _layer(name, {"kind": "planes", "axis": "z", "count": count, "x0": -half, "x1": half,
@@ -189,44 +171,71 @@ def test_a_part_that_sticks_out_by_a_hair_is_still_inside():
     assert got == {"planes": ["planes", "argon"], "too_far": ["planes"], "wrapped": []}
 
 
-def test_walking_looks_at_the_cut_faces_and_turns_back_near_the_last_inner_part():
-    """Looking straight along the edge of the cut left half the frame empty."""
-    bundle = {"layers": [_layer("water", _tube(0, 17, -18, 18)), _layer("frame", _tube(17, 17.45, -18, 18, closed=True)),
-                         _layer("tank", _tube(19.65, 19.7, -20, 20, closed=True))]}
-    got = _node("const edge = S.lastInnerEdge(input, 19.7);"
-                "console.log(JSON.stringify([edge, ...[1, 12, 19, 21.7, 31].map((d) => S.walkYaw(0, 'tank', S.walkTurn(d, 19.7, edge)))]));",
-                bundle)
-    edge, start, inner, outer, turned, far = got
-    assert edge == 17.45
-    assert start == inner == pytest.approx(0.698, abs=0.001), "40 degrees towards the uncut side"
-    assert 1.57 < outer < 2.8, "in the outer water, already looking back across the cut face"
-    assert turned == far == pytest.approx(3.14159, abs=0.001), "looking back"
-
-
-def test_arrays_start_closed_and_the_walk_leaves_away_from_the_cut():
+def test_arrays_start_closed():
     got = _node("console.log(JSON.stringify({"
                 " cut: ['string-array', 'surface-array', 'xenon-cylinder'].map(S.cutByDefault),"
-                " walk: S.walkAway(10, 1.6),"
                 " notes: ['target_volume', 'cryostat'].map((role) => S.seeThroughNote({ role })) }));")
     assert got["cut"] == [False, False, True]
-    x, y, z = got["walk"]["eye"]
-    assert x < 0 and z < 0 and y == 1.6 and (x * x + z * z) ** 0.5 == pytest.approx(10)
-    # a yaw of 0 looks along -z, and turns towards -x
-    forward = (-math.sin(got["walk"]["yaw"]), -math.cos(got["walk"]["yaw"]))
-    assert forward == pytest.approx((x / 10, z / 10))
     assert "wall" not in got["notes"][0] and "wall thickness is not sourced" in got["notes"][1]
 
 
-def test_each_template_keeps_the_walk_its_review_settled():
+def test_each_template_has_its_walk():
     got = _node("console.log(JSON.stringify(Object.fromEntries(input.map((t) => [t, S.walkPathKind(t)]))));",
                 list(schema.MODEL_TEMPLATES))
     assert got == {
-        "collider-barrel": "along", "forward-spectrometer": "forward", "water-tank": "tank",
-        "scintillator-sphere": "tank", "xenon-cylinder": "upright", "string-array": "up",
-        "surface-array": "ground", "lar-box": "aside", "plane-stack": "aside",
-        "long-spectrometer": "aside",
+        "collider-barrel": "out", "forward-spectrometer": "beam", "water-tank": "out",
+        "scintillator-sphere": "out", "xenon-cylinder": "out", "string-array": "up",
+        "surface-array": "ground", "lar-box": "out", "plane-stack": "out",
+        "long-spectrometer": "beam",
     }
 
+
+def _poses(template, low, high, layers):
+    bundle = {"template": template, "bounds": {"min": low, "max": high}, "layers": layers}
+    return _node("console.log(JSON.stringify([0, 0.25, 0.5, 0.75, 1].map((f) => S.walkPose(input, f))));", bundle)
+
+
+def _round(r, **more):
+    return _layer(f"r{r}", {"kind": "tube", "axis": "z", "r0": 0, "r1": r, "z0": -1, "z1": 1}, **more)
+
+
+def test_the_walk_backs_out_of_the_cut_quarter_looking_at_the_centre():
+    poses = _poses("collider-barrel", [-7, -7, -13], [7, 7, 13], [_round(0.1), _round(0.15), _round(1.2), _round(7)])
+    distances = [p["distance"] for p in poses]
+    assert distances == sorted(distances) and distances[0] < 0.1 * 13, "it starts by the centre"
+    assert distances[-1] > 13, "and ends outside"
+    steps = [b / a for a, b in zip(distances, distances[1:])]
+    assert steps == pytest.approx([steps[0]] * 4), "each step the same share further out"
+    for pose in poses:
+        assert all(v > 0 for v in pose["eye"]), "in the quarter the cutaway removes"
+        assert pose["at"] == [0, 0, 0]
+        assert math.hypot(*pose["eye"]) == pytest.approx(pose["distance"])
+
+
+def test_a_spectrometer_is_walked_down_its_beam_from_the_cut_side():
+    poses = _poses("forward-spectrometer", [-6, -5, -1], [6, 5, 20], [])
+    assert [p["distance"] for p in poses] == [0, 5, 10, 15, 20]
+    for pose in poses:
+        assert pose["eye"][0] > 0 and pose["eye"][1] > 0
+        assert pose["eye"][2] < pose["distance"] < pose["at"][2] and pose["at"][:2] == [0, 0], "looking on"
+
+
+def test_a_string_array_is_left_upwards_and_a_ground_array_starts_by_its_station():
+    strings = _layer("s", {"kind": "strings", "count": 80, "y0": -2450, "y1": -1450, "spacing": 125})
+    poses = _poses("string-array", [-550, -2450, -550], [550, 1, 550], [strings])
+    assert poses[0]["at"] == [0, -1950, 0], "the middle of the sensors"
+    assert poses[-1]["at"] == pytest.approx([0, -1170, 0]), "and the gaze lifts towards the surface"
+    assert poses[0]["eye"][1] < -1700 and poses[-1]["eye"][1] > 0, "from among them to above the surface"
+    ground = _poses("surface-array", [-30000, 0, -30000], [30000, 2, 30000], [_round(1.8)])
+    assert ground[0]["distance"] < 6 and ground[1]["distance"] < 15, "by the one station at first"
+    assert ground[-1]["distance"] == pytest.approx(27000)
+
+
+def test_liquids_and_closed_vessels_are_seen_through_on_the_walk():
+    cases = [("target_volume", _box(1)), ("cryostat", _tube(1, 1.1, -1, 1, closed=True)),
+             ("magnet", _box(1)), ("target_volume", _box(1, wall=0.1))]
+    got = _node("console.log(JSON.stringify(input.map(([role, geom]) => S.opensOnWalk({ role, geom }))));", cases)
+    assert got == [True, True, False, False]
 
 
 def test_every_view_declares_whether_it_reads_the_year():

@@ -19,6 +19,9 @@
 .m3-btn[aria-pressed="true"] { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
 .m3-btn:disabled { opacity: 0.5; }
 
+.m3-where { margin: var(--space-2) 0 0; min-height: 1.5em; font-weight: 600; }
+.m3-where[hidden] { display: none; }
+
 .m3-slider { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-2); }
 .m3-slider input { flex: 1 1 200px; min-height: 44px; }
 

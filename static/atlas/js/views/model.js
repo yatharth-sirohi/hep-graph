@@ -7,7 +7,7 @@
 import * as state from '../state.js';
 import { renderEvidenceItem } from '../provenance.js';
 import {
-  WORDS, announceLayer, legendRoles, modelSubtitle, modelTitle, stageLabel, walkNote, walkText,
+  WORDS, announceLayer, formatMetres, legendRoles, modelSubtitle, modelTitle, stageLabel, walkNote, walkText,
 } from '../model3d/describe.js';
 import { defaultFigures, figureWords, nextFigures } from '../model3d/figure-sizes.js';
 import { createLayerList, createLayerPanel, evidenceDetails, h, layerClaims } from '../model3d/layer-list.js';
@@ -27,6 +27,13 @@ export function ensureStyles() {
     document.head.append(link);
   });
   return styles;
+}
+
+/** "You are inside the hadron calorimeter, barrel." The part is named as the slider names it. */
+function whereWords(where, layer) {
+  if (where === 'outside') return 'You are outside the detector.';
+  if (!layer) return 'You are between parts.';
+  return `You are ${where} ${walkText(0, layer).replace(/^.*?, in /, '')}.`;
 }
 
 const themeNow = () => (document.documentElement.getAttribute('data-theme') === 'projector' ? 'projector' : 'standard');
@@ -84,7 +91,7 @@ export async function mount(ctx) {
   let figures = defaultFigures(size); // {bus, building} beside the person
   let stage = null;
   let flat = null; // {box, width}
-  let walkLayer;
+  let walkSaid;
   let destroyed = false;
   let urlTimer = 0;
   let written = '';
@@ -123,6 +130,10 @@ export async function mount(ctx) {
     'aria-label': stageLabel(bundle.name), 'aria-describedby': 'm3-description',
   });
   const stageWords = h('div', { class: 'm3-stage-words' });
+  // While walking: the part the eye is in or facing (said aloud through the view's status line).
+  const whereLine = h('p', { class: 'm3-where', id: 'm3-where', hidden: true });
+  const walkingNote = h('p', { class: 'm3-note', id: 'm3-walking-note', hidden: true },
+    'While you walk, liquids and closed vessels are drawn see-through.');
   const figuresNote = h('p', { class: 'm3-note' }, WORDS.figuresNote);
   const enlargedNote = h('p', { class: 'm3-note', id: 'm3-enlarged', hidden: true }, WORDS.enlargedNote);
 
@@ -154,7 +165,7 @@ export async function mount(ctx) {
     bundle.size_note ? h('p', { class: 'm3-note m3-size-note' }, bundle.size_note) : null,
     h('div', { class: 'm3-grid' }, [
       h('div', { class: 'm3-main' }, [
-        stageWords, stageBox, controls, slider,
+        stageWords, stageBox, whereLine, controls, slider, walkingNote,
         // under the drawing, so that a phone's first screen still shows the model
         version?.text ? h('p', { class: 'm3-note m3-version' }, `Which version: ${version.text}`) : null,
         figuresNote, enlargedNote, keyboard, described,
@@ -200,6 +211,8 @@ export async function mount(ctx) {
     figureButton.textContent = figureWords(figures, size);
     walkButton.textContent = walk === null || !stage ? WORDS.walk : WORDS.stepOutside;
     slider.hidden = walk === null || !stage;
+    whereLine.hidden = slider.hidden;
+    walkingNote.hidden = slider.hidden || !bundle.layers.some((l) => l.geom.closed || l.role === 'target_volume');
     goButton.hidden = !(selected && !hidden.has(selected) && stage?.isOutOfScale(selected));
     drawFlat();
   }
@@ -301,7 +314,7 @@ export async function mount(ctx) {
     } else if (event.type === 'walk') {
       if (!event.walk) {
         walk = null;
-        walkLayer = undefined;
+        walkSaid = undefined;
         if (document.activeElement === distance) walkButton.focus({ preventScroll: true });
         paint();
         host.announce('Outside.');
@@ -309,14 +322,16 @@ export async function mount(ctx) {
         return;
       }
       const entering = walk === null;
-      const { fraction, distance: metres, layer } = event.walk;
+      const { fraction, distance: metres, layer, where } = event.walk;
       walk = Math.round(fraction * 100);
-      const words = walkText(metres, layer);
+      const words = where === 'outside' ? `${formatMetres(metres)}, outside the detector` : walkText(metres, layer);
+      const said = whereWords(where, layer);
       distance.value = String(walk);
       distance.setAttribute('aria-valuetext', words);
       distanceText.textContent = words;
-      if (entering || walkLayer !== (layer?.id ?? null)) host.announce(words);
-      walkLayer = layer?.id ?? null;
+      whereLine.textContent = said;
+      if (entering || walkSaid !== said) host.announce(said);
+      walkSaid = said;
       if (entering) paint();
       writeSoon();
     }

@@ -366,7 +366,8 @@ const noWebGL = () => {
     const start = (await state(page)).walk;
     for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowUp');
     await until(page, (at) => window.__hepAtlasModel.state.walk > at + 0.14, start);
-    await until(page, () => /m, (in the |between parts)/.test(document.getElementById('view-status').textContent));
+    await until(page, () => /^You are (inside|facing|outside|between) /.test(document.getElementById('view-status').textContent));
+    assert.equal(await page.locator('#m3-where').innerText(), await page.locator('#view-status').innerText(), 'said under the stage too');
     assert.equal(await page.locator('#m3-distance').getAttribute('aria-valuetext'), await page.locator('.m3-distance-text').innerText());
     await page.keyboard.press('Escape');
     await until(page, () => window.__hepAtlasModel.state.walk === null && !window.__hepAtlasModel.state.cut);
@@ -382,6 +383,25 @@ const noWebGL = () => {
     assert.equal(await page.evaluate(() => document.activeElement.id), 'm3-panel-name');
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('.m3-panel').isHidden(), true);
+  });
+
+  // M6a: every flagship shows its inside at every step of the walk
+  await record('walking in shows parts at every step of every flagship, and says where you are', async (open) => {
+    const page = await open('/atlas/view/models');
+    const thin = [];
+    for (const slug of FLAGSHIPS) {
+      await page.goto(`${base}/atlas/view/model/${slug}`);
+      await until(page, () => window.__hepAtlasModel?.state.ready);
+      await page.locator('#m3-walk').click();
+      for (const at of [0, 25, 50, 75, 100]) {
+        await page.locator('#m3-distance').fill(String(at));
+        await until(page, (walk) => window.__hepAtlasModel.state.walk === walk, at / 100);
+        const seen = (await page.evaluate(() => window.__hepAtlasModel.inView())).filter((l) => l.share >= 0.005);
+        if (seen.length < 2 || seen.every((l) => l.faint)) thin.push(`${slug} at ${at} per cent: ${JSON.stringify(seen)}`);
+        assert.match(await page.locator('#m3-where').innerText(), /^You are (inside|facing|outside|between) .+\.$/, `${slug} ${at}`);
+      }
+    }
+    assert.deepEqual(thin, []);
   });
 
   // 6
