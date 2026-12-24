@@ -8,6 +8,7 @@
 import { renderEvidenceItem } from '../provenance.js';
 import { WORDS, listHeading, rowDetail, visibilityLabel } from './describe.js';
 import { roleColour, roleLabel } from './palette.js';
+import { readerNote } from '../model.js';
 
 export function h(tag, attrs = {}, children = []) {
   const el = document.createElement(tag);
@@ -74,7 +75,7 @@ function evidence(label, quantity) {
   const notes = [quantity.note, quantity.from_spec ? 'The same number the detector’s own record holds.' : ''];
   return {
     label: `${label}: ${quantity.display ?? quantity.value}`,
-    note: notes.filter(Boolean).join(' ') || null,
+    note: readerNote(notes.filter(Boolean).join(' ')) || null,
     quote: quantity.quote, locator: quantity.locator, confidence: quantity.confidence,
     sourceIds: quantity.sources,
   };

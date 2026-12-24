@@ -166,6 +166,71 @@ export function regionName(code) {
   }
 }
 
+// Labels for the keys of `specs` whose plain Title Case reads badly ("Tpc Diameter",
+// "Depth Max"); any other key is Title Cased.
+export const SPEC_LABELS = {
+  tpc_diameter: 'TPC Diameter',
+  tpc_height: 'TPC Height',
+  tank_diameter: 'Tank Diameter',
+  tank_height: 'Tank Height',
+  station_count: 'Number of Stations',
+  station_spacing: 'Spacing Between Stations',
+  string_count: 'Number of Strings',
+  string_spacing: 'Spacing Between Strings',
+  telescope_count: 'Number of Telescopes',
+  sensor_count: 'Number of Sensors',
+  module_count: 'Number of Modules',
+  cryostat_count: 'Number of Cryostats',
+  crystal_count: 'Number of Crystals',
+  pixel_count: 'Number of Pixels',
+  pmt_count: 'Number of Photomultiplier Tubes',
+  ccd_count: 'Number of CCDs',
+  ccd_mass: 'CCD Mass',
+  detector_count: 'Number of Detectors',
+  ge_detector_count: 'Number of Germanium Detectors',
+  ge_detector_mass: 'Germanium Detector Mass',
+  si_detector_count: 'Number of Silicon Detectors',
+  si_detector_mass: 'Silicon Detector Mass',
+  cms_energy: 'Collision Energy',
+  depth_max: 'Greatest Depth',
+  depth_min: 'Shallowest Depth',
+  area: 'Area Covered',
+  off_axis_angle: 'Angle Off the Beam Axis',
+  sphere_diameter_s140: 'Sphere Diameter (S140 Sphere)',
+  sphere_diameter_sedine: 'Sphere Diameter (SEDINE Sphere)',
+  gigatracker_track_time_resolution: 'GigaTracker Track Time Resolution',
+  pseudorapidity_coverage: 'Angular (Pseudorapidity) Coverage',
+  muon_system: 'Muon System',
+};
+
+export function specLabel(key) {
+  return SPEC_LABELS[key] || titleCase(key);
+}
+
+// Names of data fields that maintainers' notes use as words. Only these are replaced, and only
+// where they stand alone (not inside a web address, a file name or a `key=value` tag).
+const FIELD_WORDS = {
+  date_proposed: 'proposal date', date_approved: 'approval date', date_started: 'start date', date_completed: 'end date',
+  key_value: 'key value', state_segments: 'timeline', facility_roles: 'roles', accuracy_m: 'stated accuracy',
+  precision_m: 'stated precision', depth_m: 'depth', beam_energy: 'beam energy',
+};
+const FIELD_PATTERN = new RegExp(`(?<![\\w/.:="'-])(${Object.keys(FIELD_WORDS).join('|')})(?![\\w=/-]|\\.\\w)`, 'g');
+
+/** A record's note as a reader sees it: the maintainers' own words (a data key, "see the
+ * record notes") are replaced or dropped. Quotes from sources are never passed through this. */
+export function readerNote(text) {
+  return String(text || '')
+    .replace(FIELD_PATTERN, (key) => FIELD_WORDS[key])
+    .replace(/\batlas (accelerator )?entity\b/gi, (match, kind) => `Atlas ${kind || ''}record`)
+    .replace(/The cryostat_\* values are its inside size\./g, 'The cryostat length, width and height are its inside size.')
+    .replace(/tank_diameter x tank_height/g, 'given by the tank diameter and tank height')
+    .replace(/\s*[(—–;,-]*\s*\bsee (?:the )?(?:record notes|conflicts|notes|record-level note|note on the [a-z ]+ value)\b\)?/gi, '')
+    .replace(/\s+([.,;])/g, '$1')
+    // A whole sentence dropped above leaves its full stop behind; an ellipsis is left alone.
+    .replace(/(?<!\.)\.\.(?!\.)/g, '.')
+    .trim();
+}
+
 // Display labels for the schema's `kind` / `technology_class` enums
 // (hepgraph/atlas/schema.py FACILITY_KINDS, EXPERIMENT_KINDS, ACCELERATOR_KINDS,
 // TECHNOLOGY_CLASSES). The ids stay the slugs the data uses — this is only

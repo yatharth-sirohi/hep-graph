@@ -1,5 +1,5 @@
 /* Results → existing Higgs mass question: real data, native links and tour player. */
-const {clickMenu}=require('./browser_support/atlas_shell.cjs');
+const {clickMenu,openSection}=require('./browser_support/atlas_shell.cjs');
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -59,6 +59,7 @@ fs.mkdirSync(out,{recursive:true});
     // Existing topic links use the same helper and must name their own step,
     // even when the page being left has an unrelated step in its query.
     await visit(`${base}/atlas?data=generated&embed=1&theme=projector&step=99#/topic/higgs-physics`);
+    await openSection(page,'Guided tours');
     const topicTour=page.locator('.tour-links a').first();await topicTour.waitFor();
     const target=new URL(await topicTour.getAttribute('href'),page.url());
     assert(Number(target.searchParams.get('step'))>=1);
@@ -71,7 +72,8 @@ fs.mkdirSync(out,{recursive:true});
     assert.equal(new URL(page.url()).searchParams.get('step'),target.searchParams.get('step'));
     for(const [route,selector] of [['result/atlas-higgs-observation-2012','.evidence-next-question a'],['topic/higgs-physics','.tour-links a']]) {
      await visit(`${base}/atlas?data=generated&theme=projector#/${route}`);
-     const lesson=page.locator(selector).first();await lesson.waitFor();
+     if(selector==='.tour-links a') await openSection(page,'Guided tours');
+      const lesson=page.locator(selector).first();await lesson.waitFor();
      await clickMenu(page,'#theme-btn');
      await page.waitForURL(url=>url.searchParams.get('theme')==='standard');
      const changed=new URL(await lesson.getAttribute('href'),page.url());

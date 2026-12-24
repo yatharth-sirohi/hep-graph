@@ -15,7 +15,7 @@ const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { openMenu, openBrowse, clickMenu, openStartMore } = require("./browser_support/atlas_shell.cjs");
+const { openMenu, openBrowse, clickMenu, openStart, openStartMore, openMapSections } = require("./browser_support/atlas_shell.cjs");
 
 const base = process.env.HEP_URL || "http://127.0.0.1:8790";
 const output = process.env.HEP_ATLAS_OUTPUT || path.join(__dirname, "../test-results/atlas");
@@ -764,6 +764,8 @@ async function openFilters(page) {
       mapPage.setDefaultTimeout(30000);
       await mapPage.goto(`${base}/atlas${dataTree}#/map/${slug}`, { waitUntil: "domcontentloaded" });
       await mapPage.locator(".leaflet-container").waitFor({ timeout: 20000 });
+      // The sidebar's sections start closed under the map's card: open them as a reader does.
+      await openMapSections(mapPage);
       await mapPage.locator("[data-feature-row]").first().waitFor({ timeout: 20000 });
       await runAxe(mapPage, tree.label, "local map view");
 

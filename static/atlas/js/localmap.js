@@ -19,12 +19,12 @@
 // globe's cold load must not pay for a map engine nobody has opened yet.
 
 import {
-  titleCase, kindLabel, quantityText, statusForTimeline, timelineAbsenceReason, monthToYear,
-} from './model.js';
+  titleCase, kindLabel, quantityText, statusForTimeline, timelineAbsenceReason, monthToYear, readerNote } from './model.js';
 import * as mapstyle from './mapstyle.js';
 import { EARTH_R, greatCircleM, initialBearing } from './geo.js';
 import { plainReason, researchNotes } from './unlocated.js';
 import { routeHref } from './address.js';
+import { recordCard } from './record-card.js';
 
 const LEAFLET_JS = '/atlas/vendor/leaflet/leaflet.js';
 const LEAFLET_CSS = '/atlas/vendor/leaflet/leaflet.css';
@@ -67,6 +67,9 @@ let showOutside = false;
 // "Compare with…" (localmap-compare.js): loaded the first time a map is opened, never on the globe.
 let compare = null;
 let compareOpen = false;
+// The sidebar's sections start closed; what the reader opens stays open while the sidebar is
+// redrawn (each map its own).
+const openedSections = new Map();
 let depthOpen = false;
 let selOpener = null;
 let lastAnnouncedSel = null;
@@ -1714,8 +1717,12 @@ function toggleButton(label, pressed, onClick, extraClass) {
   return btn;
 }
 
-function panelSection(titleText, nodes, { open = true, className = '' } = {}) {
-  const details = h('details', { class: `map-section ${className}`.trim(), open: open ? '' : null });
+function panelSection(titleText, nodes, { open = false, className = '' } = {}) {
+  const key = `${currentMapId}|${titleText}`;
+  const details = h('details', {
+    class: `map-section ${className}`.trim(), open: (openedSections.get(key) ?? open) ? '' : null,
+  });
+  details.addEventListener('toggle', () => openedSections.set(key, details.open));
   details.appendChild(h('summary', {}, titleText));
   details.appendChild(h('div', { class: 'map-section-body' }, nodes));
   return details;
@@ -1943,6 +1950,23 @@ function sourceTitle(sid) {
   return row.title || sid;
 }
 
+/** The map's record card and its one sentence, composed from recorded fields (a map record
+ * has no summary). A card fault is logged and the sidebar drawn without it. */
+function appendMapCard(layers) {
+  try {
+    const status = mapMeta.state_segments ? statusForTimeline(mapMeta.state_segments, view.timelineState) : null;
+    if (status) {
+      layers.appendChild(h('div', { class: 'panel-meta' },
+        h('div', { class: `status-badge status-${status.status}` }, titleCase(status.status))));
+    }
+    layers.appendChild(recordCard('map', currentMapId, mapMeta, { atlas: ATLAS, timelineState: view.timelineState }));
+    const drawn = `${mapMeta.to_scale_count} thing${mapMeta.to_scale_count === 1 ? '' : 's'} drawn to scale`;
+    layers.appendChild(h('p', { class: 'panel-lede' }, `A map of ${mapMeta.name}, with ${drawn}.`));
+  } catch (error) {
+    console.error('record card', currentMapId, error);
+  }
+}
+
 function renderSidebar() {
   const { layers } = dom;
   layers.innerHTML = '';
@@ -1955,12 +1979,14 @@ function renderSidebar() {
 
   layers.appendChild(h('h2', { class: 'map-title', id: 'map-title', tabindex: '-1' }, mapMeta.name));
   const facility = (ATLAS.facilities || {})[mapMeta.facility_id];
-  layers.appendChild(h('p', { class: 'map-subtitle' }, [
+  const countLine = h('p', { class: 'map-subtitle' }, [
     `${mapMeta.to_scale_count} feature${mapMeta.to_scale_count === 1 ? '' : 's'} drawn to scale`,
     mapMeta.unlocated_count
-      ? ` · ${mapMeta.unlocated_count} entit${mapMeta.unlocated_count === 1 ? 'y' : 'ies'} not drawn (geometry not verified)`
+      ? ` · ${mapMeta.unlocated_count} thing${mapMeta.unlocated_count === 1 ? '' : 's'} not drawn (geometry not verified)`
       : '',
-  ]));
+  ]);
+  layers.appendChild(countLine);
+  appendMapCard(layers);
   if (facility) {
     const facLink = h('a', {
       href: routeHref({ type: 'facility', slug: facility.id.split(':')[1] }), class: 'entity-link',
@@ -2056,8 +2082,8 @@ function renderSidebar() {
   layers.appendChild(panelSection('Features on this map', featureNodes));
 
   layers.appendChild(panelSection('Unlocated / geometry not verified', renderUnlocated()));
-  layers.appendChild(panelSection('Linked maps and far sites', renderLinked(), { open: false }));
-  layers.appendChild(panelSection('Schematics (not to scale)', renderSchematics(), { open: false }));
+  layers.appendChild(panelSection('Linked maps and far sites', renderLinked()));
+  layers.appendChild(panelSection('Schematics (not to scale)', renderSchematics()));
   // A map whose only drawn things are positions (and stand-in shapes) is read
   // through its legend — it says what the circles are — so it starts open there.
   layers.appendChild(panelSection('Legend', renderLegend(), { open: mapstyle.isPositionOnlyMap(bundle.features) }));
@@ -2148,7 +2174,7 @@ function factsFor(feature) {
     prov.verified_at ? `Verified ${prov.verified_at}` : null,
     prov.locator ? `Locator: ${prov.locator}` : null,
     prov.quote ? `“${prov.quote}”` : null,
-    prov.note || null,
+    prov.note ? readerNote(prov.note) : null,
   ].filter(Boolean);
   if (provMeta.length) nodes.push(h('p', { class: 'source-meta' }, provMeta.join(' · ')));
 

@@ -69,6 +69,16 @@ async function openSections(page) {
   while (await closed.count()) await closed.first().click();
 }
 
+/** A local map's sidebar sections start closed under its card: open the ones a check reads,
+ * by clicking. The sidebar is redrawn as the map is used; what was opened stays open. */
+async function openMapSections(page, titles = ["View", "Levels", "Features on this map", "Unlocated / geometry not verified"]) {
+  for (const title of titles) {
+    const summary = page.locator("#map-layers details.map-section > summary", { hasText: title }).first();
+    await summary.waitFor();
+    if ((await summary.locator("xpath=..").getAttribute("open")) === null) await summary.click();
+  }
+}
+
 module.exports = {
-  openMenu, openBrowse, clickMenu, clickMode, openStart, openStartMore, openTimelineOptions, openSection, openSections,
+  openMenu, openBrowse, clickMenu, clickMode, openStart, openStartMore, openTimelineOptions, openSection, openSections, openMapSections,
 };
