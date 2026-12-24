@@ -1,0 +1,76 @@
+{
+  "configuration": {
+    "sources": [
+      "src:astro-neutrino-km3net-loi-2016"
+    ],
+    "text": "One part, not the whole detector: one of the two planned building blocks, as studied in the 2016 design (115 strings, 90 m apart on average)."
+  },
+  "detector_id": "detector:km3net-arca",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the bottom of the volume, drawn on the ground line"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "612 m",
+          "locator": "arXiv:1601.07459, Figure 15 caption",
+          "note": "Height of the instrumented volume of one block.",
+          "quote": "The instrumented volume is 0.48 km3 (R=500 m, z=612 m).",
+          "sources": [
+            "src:astro-neutrino-km3net-loi-2016"
+          ],
+          "unit": "m",
+          "value": 612,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "500 m",
+          "locator": "arXiv:1601.07459, Figure 15 caption",
+          "note": "Radius of the instrumented volume of one block.",
+          "quote": "The instrumented volume is 0.48 km3 (R=500 m, z=612 m).",
+          "sources": [
+            "src:astro-neutrino-km3net-loi-2016"
+          ],
+          "unit": "m",
+          "value": 500,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "block",
+      "name": "Volume of one ARCA building block",
+      "rests_on": "floor",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "Seawater that one block of light-sensor strings watches for the faint blue light left by particles from neutrino interactions."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Second building block",
+      "reason": "The design has two blocks. One is shown."
+    },
+    {
+      "name": "Strings, light sensors, anchors and cables",
+      "reason": "The paper gives the height of the lowest sensor but not of the highest, so only the volume is drawn."
+    },
+    {
+      "name": "Gap between the sea floor and the block",
+      "reason": "The paper says the light sensors start about 80 m from the sea floor. The volume is drawn standing on the ground line instead."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "km3net-arca",
+  "template": "string-array",
+  "type": "detector_model"
+}

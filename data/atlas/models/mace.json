@@ -1,0 +1,55 @@
+{
+  "configuration": {
+    "sources": [
+      "src:c2-gr-mace-sensitivity-arxiv-2017"
+    ],
+    "text": "The single MACE telescope at Hanle in Ladakh."
+  },
+  "detector_id": "detector:mace",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the telescope, on the ground"
+  },
+  "layers": [
+    {
+      "dims": {
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "21 m",
+          "locator": "arXiv:1701.01120, abstract",
+          "note": "Diameter of the mirror dish.",
+          "quote": "The MACE (Major Atmospheric Cherenkov Experiment) is a 21 m diameter γ-ray telescope",
+          "sources": [
+            "src:c2-gr-mace-sensitivity-arxiv-2017"
+          ],
+          "unit": "m",
+          "value": 21,
+          "verified_at": "2026-12-22"
+        },
+        "units": {
+          "from_spec": "telescope_count"
+        }
+      },
+      "id": "telescope",
+      "name": "The 21 m Cherenkov telescope",
+      "role": "detector_units",
+      "shape": "surface_array",
+      "unit_word": "telescopes",
+      "what": "A large mirror that gathers the faint flashes of light made by particle showers from gamma rays in the air."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Mount, camera and buildings",
+      "reason": "The telescope is drawn only as a drum as wide as its mirror. No height of the telescope is sourced here."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "mace",
+  "template": "surface-array",
+  "type": "detector_model"
+}

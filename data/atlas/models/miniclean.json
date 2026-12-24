@@ -3,13 +3,13 @@
     "sources": [
       "src:miniclean-dpf-2011"
     ],
-    "text": "The Outer Vessel as described in 2011, before installation. It was to stand inside a water shield tank, which is not drawn."
+    "text": "The water shield tank as described in 2011: built by then, with the detector still to go inside it."
   },
   "detector_id": "detector:miniclean",
   "draws": "outer_structure",
   "field": [],
   "frame": {
-    "origin": "The middle of the Outer Vessel"
+    "origin": "The middle of the water tank"
   },
   "layers": [
     {
@@ -19,49 +19,45 @@
           "approx": false,
           "confidence": "verified",
           "dimension": "length",
-          "display": "104 inch",
-          "locator": "arXiv:1110.1005, detector design",
-          "note": "Outer Vessel, the vacuum cryostat around the inner vessel, as designed.",
-          "quote": "OV (104 inches in diameter and 106 inches high)",
+          "display": "18 feet",
+          "locator": "arXiv:1110.1005, Figure 4 caption",
+          "note": "Water shield tank.",
+          "quote": "The shield tank for MiniCLEAN is 18 feet in diameter and 25 feet high",
           "sources": [
             "src:miniclean-dpf-2011"
           ],
-          "unit": "inch",
-          "value": 104,
+          "unit": "ft",
+          "value": 18,
           "verified_at": "2026-12-22"
         },
         "length": {
           "approx": false,
           "confidence": "verified",
           "dimension": "length",
-          "display": "106 inch",
-          "locator": "arXiv:1110.1005, detector design",
-          "note": "Outer Vessel, the vacuum cryostat around the inner vessel, as designed.",
-          "quote": "OV (104 inches in diameter and 106 inches high)",
+          "display": "25 feet",
+          "locator": "arXiv:1110.1005, Figure 4 caption",
+          "note": "Height of the water shield tank.",
+          "quote": "The shield tank for MiniCLEAN is 18 feet in diameter and 25 feet high",
           "sources": [
             "src:miniclean-dpf-2011"
           ],
-          "unit": "inch",
-          "value": 106,
+          "unit": "ft",
+          "value": 25,
           "verified_at": "2026-12-22"
         }
       },
-      "id": "outer-vessel",
-      "name": "Outer Vessel (vacuum cryostat)",
-      "role": "cryostat",
+      "id": "water-tank",
+      "name": "Water shield tank",
+      "role": "shielding",
       "shape": "tube",
-      "what": "A stainless-steel vacuum vessel that insulates and contains the inner vessel of liquid cryogen, where dark matter particles would make flashes of light."
+      "what": "A tank of water around the whole detector that screens out stray particles, with light sensors that flag passing muons."
     }
   ],
   "level": "shell",
   "not_drawn": [
     {
-      "name": "Water shield tank",
-      "reason": "Its size is printed in feet (18 feet across, 25 feet tall), a unit this model format does not take."
-    },
-    {
-      "name": "Inner vessel, optical modules and detector stand",
-      "reason": "This outline shows the Outer Vessel only."
+      "name": "Outer Vessel, inner vessel, optical modules and stand",
+      "reason": "They sit inside the water tank. This outline shows the tank only."
     }
   ],
   "schema": "hep-atlas/0.2",
