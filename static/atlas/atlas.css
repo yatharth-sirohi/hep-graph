@@ -3625,3 +3625,9 @@ a.local-map-chip {
   font-size: var(--text-xs);
   white-space: nowrap;
 }
+/* On the highlighted row the kind takes the row's own colour, which is legible on the fill. */
+.search-result.is-active .search-type,
+.search-result:hover .search-type {
+  color: inherit;
+  font-weight: 400;
+}

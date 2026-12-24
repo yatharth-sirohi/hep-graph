@@ -162,6 +162,18 @@ const PHONE = { width: 360, height: 780 };
     await context.close();
   });
 
+  await record("Search: the kind is readable on the highlighted row", async () => {
+    const { context, page } = await open(PHONE, "/atlas?welcome=0");
+    await page.locator("#atlas-search").fill("neutrino");
+    await page.locator(".search-result .search-type").first().waitFor();
+    await page.keyboard.press("ArrowDown");
+    const colours = await page.locator(".search-result.is-active").evaluate((row) => ({
+      row: getComputedStyle(row).color, kind: getComputedStyle(row.querySelector(".search-type")).color,
+    }));
+    assert.equal(colours.kind, colours.row);
+    await context.close();
+  });
+
   await record("Save image paints the beam labels that are seen, and no others", async () => {
     const { context, page } = await open(LAPTOP, "/atlas?welcome=0");
     const count = await page.evaluate(async () => {
