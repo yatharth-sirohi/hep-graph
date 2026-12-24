@@ -567,7 +567,7 @@ words, at most 35), `shape` with its `axis` (required for `tube`, `disk`, `cone`
 draws the pair at plus and minus `z`. Further fields, each for the shapes named:
 a `dipole` takes `gap_axis` (`x` or `y`, default `y`: the direction across which
 the gap opens); a `plane_stack` takes `axis` (the stacking direction, default
-`z`); `surface_units` takes `face` (`inner`, `outer` or `ends`, default
+`z`); `surface_units` takes `face` (`inner`, `outer`, `ends` or `top`, default
 `inner`); a `box` may take `hole`, a sourced beam hole `{width, height}`
 (without it the box is solid and `drawn_note` says "The beam hole is not
 drawn."); a `string_array` or `surface_array` may take `positions_from` (below);
