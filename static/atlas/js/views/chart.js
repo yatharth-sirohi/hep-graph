@@ -90,6 +90,21 @@ export function s(tag, attrs = {}, children = []) {
 
 const f1 = (value) => (Math.round(value * 10) / 10).toString();
 
+// -------------------------------------------------------------------- the projector
+/** How much larger a figure is drawn in Projector mode on a wide screen: its layout is made for a
+ * stage that many times narrower and then enlarged, so its text is about 20 px and its labels are
+ * placed for that size. 1 everywhere else. */
+export function figureScale() {
+  return document.documentElement.getAttribute('data-theme') === 'projector' && window.innerWidth >= 1200 ? 1.7 : 1;
+}
+
+/** Enlarge a drawn SVG (which has a viewBox) by `by`. */
+export function enlarge(svg, by) {
+  if (by === 1 || !svg) return svg;
+  for (const side of ['width', 'height']) svg.setAttribute(side, Number(svg.getAttribute(side)) * by);
+  return svg;
+}
+
 // ------------------------------------------------------------------------ numbers
 const SUPERSCRIPTS = {
   0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹',
@@ -537,6 +552,7 @@ export function createChart(container, spec) {
   let markerLayer = null;
   let destroyed = false;
   let frame = 0;
+  let zoom = 1; // figureScale() at the last drawing
   let current = null; // roving: the mark that holds the one Tab stop
   let selected = null;
 
@@ -556,6 +572,8 @@ export function createChart(container, spec) {
     const stageWidth = stage.clientWidth;
     const w = tip.offsetWidth;
     const hgt = tip.offsetHeight;
+    cx *= zoom;
+    cy *= zoom;
     let left = cx + 14;
     if (left + w > stageWidth - 4) left = cx - 14 - w;
     left = Math.max(4, Math.min(left, stageWidth - w - 4));
@@ -621,7 +639,7 @@ export function createChart(container, spec) {
     link.addEventListener('pointerenter', (event) => {
       if (!extra) { showTip(item, cx, cy); return; }
       const box = stage.getBoundingClientRect();
-      showTip(item, event.clientX - box.left, event.clientY - box.top);
+      showTip(item, (event.clientX - box.left) / zoom, (event.clientY - box.top) / zoom);
     });
     link.addEventListener('pointerleave', hideTip);
     link.addEventListener('focus', () => {
@@ -674,8 +692,8 @@ export function createChart(container, spec) {
       if (!event.detail || event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       if (event.target.closest('.ch-label')) return;
       const box = node.getBoundingClientRect();
-      const x = event.clientX - box.left;
-      const y = event.clientY - box.top;
+      const x = (event.clientX - box.left) / zoom;
+      const y = (event.clientY - box.top) / zoom;
       let best = null;
       for (const entry of parts.values()) {
         if (!entry.tap) continue;
@@ -706,7 +724,8 @@ export function createChart(container, spec) {
   }
 
   function draw() {
-    const W = width;
+    zoom = figureScale();
+    const W = width / zoom;
     const compact = W < 560;
     const wide = W >= 1000;
     const labelSize = wide ? 15 : 13;
@@ -727,14 +746,16 @@ export function createChart(container, spec) {
       bottom: compact ? 54 : 60,
       left: Math.ceil(yLabelWidth) + (compact ? 34 : 42),
     };
-    const H = spec.height ? spec.height(W) : Math.round(Math.min(compact ? 520 : 600, Math.max(compact ? 380 : 400, W * (compact ? 1.12 : (wide ? 0.46 : 0.55)))));
+    const full = spec.height ? spec.height(W) : Math.round(Math.min(compact ? 520 : 600, Math.max(compact ? 380 : 400, W * (compact ? 1.12 : (wide ? 0.46 : 0.55)))));
+    // Enlarged, it still fits the screen it is shown on.
+    const H = zoom > 1 ? Math.min(full, Math.round((window.innerHeight * 0.8) / zoom)) : full;
     const plot = { x0: margin.left, x1: W - margin.right, y0: margin.top, y1: H - margin.bottom };
     const xs = createScale({ kind: spec.x.kind || 'linear', domain: spec.x.domain, range: [plot.x0, plot.x1] });
     const ys = createScale({ kind: spec.y.kind || 'linear', domain: spec.y.domain, range: [plot.y1, plot.y0] });
 
     const node = s('svg', {
       class: `ch-svg${compact ? ' is-compact' : ''}${wide ? ' is-wide' : ''}`,
-      viewBox: `0 0 ${W} ${H}`, width: W, height: H,
+      viewBox: `0 0 ${W} ${H}`, width: W * zoom, height: H * zoom,
       role: 'group', 'aria-labelledby': `${uid}-t`, 'aria-describedby': `${uid}-d`, focusable: 'false',
     });
     node.append(
@@ -1170,6 +1191,8 @@ export function createChart(container, spec) {
   }
   measure();
   frame = window.requestAnimationFrame(measure);
+  const onTheme = () => { width = 0; window.requestAnimationFrame(measure); };
+  document.addEventListener('atlas:themechange', onTheme);
   // Labels are measured in the face the page uses: when the fonts arrive after the first drawing, draw again.
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
@@ -1224,6 +1247,7 @@ export function createChart(container, spec) {
     destroy() {
       destroyed = true;
       window.cancelAnimationFrame(frame);
+      document.removeEventListener('atlas:themechange', onTheme);
       if (observer) observer.disconnect();
     },
   };

@@ -16,6 +16,7 @@
 // The arithmetic is beam-geometry.js (shared with the unit check), the row logic is
 // beam-rows.js. This file only draws. Mounted by host.js through registry.js.
 
+import { enlarge, figureScale } from './chart.js';
 import {
   EARTH_RADIUS_KM, EARTH_RADIUS_POLAR_KM, EARTH_RADIUS_EQUATORIAL_KM, LIGHT_SPEED_KM_S,
   agreesWithin, chooseExaggeration, niceLength, surfaceProfile,
@@ -468,17 +469,18 @@ export function mount(ctx) {
   function drawFigures() {
     const wA = Math.floor(sectionWrap.clientWidth || 0);
     const wB = Math.floor(earthWrap.clientWidth || 0);
-    if (wB >= 200) earthWrap.replaceChildren(drawEarth(model, wB));
+    const by = figureScale(); // Projector mode: laid out narrower, then enlarged
+    if (wB >= 200) earthWrap.replaceChildren(enlarge(drawEarth(model, Math.floor(wB / by)), by));
     // Beside the Earth panel (a wide stage) the section matches its height; stacked (a phone) it does not.
     // (Its own drawn height, not the stretched panel's: that would chase itself.)
     const earthSvg = earthWrap.querySelector('svg');
     const beside = earthWrap.getBoundingClientRect().left >= sectionWrap.getBoundingClientRect().right - 1;
     const earthHeight = earthSvg ? Number(earthSvg.getAttribute('height')) : 0;
-    if (wA >= 240) sectionWrap.replaceChildren(drawSection(model, status, wA, beside ? earthHeight : 0));
+    if (wA >= 240) sectionWrap.replaceChildren(enlarge(drawSection(model, status, Math.floor(wA / by), beside ? earthHeight / by : 0), by));
     if (offAxisWrap) {
       const wC = Math.floor(offAxisWrap.clientWidth || 0);
       const holder = offAxisWrap.querySelector('.bs-offaxis-fig');
-      if (wC >= 200 && holder) holder.replaceChildren(drawOffAxis(wC));
+      if (wC >= 200 && holder) holder.replaceChildren(enlarge(drawOffAxis(Math.floor(wC / by)), by));
     }
   }
 

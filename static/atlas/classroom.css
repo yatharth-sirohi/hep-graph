@@ -90,6 +90,11 @@
   --elev-3: 0 16px 48px #00000040, 0 2px 8px #00000033;
 }
 
+/* A view's figures use the width of the room's screen (their text is enlarged in the scripts). */
+:root[data-theme='projector'] .view-page {
+  max-width: 1600px;
+}
+
 /* The timeline's slider and every checkbox take the theme's accent, not the browser's blue. */
 :root[data-theme='projector'] input[type='range'],
 :root[data-theme='projector'] input[type='checkbox'] {

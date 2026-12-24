@@ -19,6 +19,7 @@
 import {
   ICECUBE, LEFT_OUT, PERSON_HEIGHT_M, WORKING_TITLE, buildLineup, lengthSpec, packRows, statusWord,
 } from './scale-detectors.js';
+import { enlarge, figureScale } from './chart.js';
 import { EARTH_RADIUS_M, boundsCentre, vertices } from './scale-geometry.js';
 import { routeHref } from '../address.js';
 
@@ -512,11 +513,12 @@ export async function mount(ctx) {
     const width = Math.floor(figureWrap.clientWidth || body.clientWidth || 360);
     if (width < 240) return;
     lastWidth = width;
-    scale = manual == null ? autoScale(width) : manual;
-    const { svg, step } = drawLineup(lineup, width, scale, timelineState, navigate);
-    figureWrap.replaceChildren(svg);
+    const by = figureScale(); // Projector mode: laid out narrower, then enlarged
+    scale = manual == null ? autoScale(width / by) : manual;
+    const { svg, step } = drawLineup(lineup, Math.floor(width / by), scale, timelineState, navigate);
+    figureWrap.replaceChildren(enlarge(svg, by));
     scaleNote.replaceChildren(
-      h('strong', {}, `Scale: ${scale >= 10 ? scale.toFixed(0) : scale.toFixed(1)} pixels to the metre, the same horizontally and vertically. `),
+      h('strong', {}, `Scale: ${scale * by >= 10 ? (scale * by).toFixed(0) : (scale * by).toFixed(1)} pixels to the metre, the same horizontally and vertically. `),
       `The grey ruler marks every ${step} m. No log scale, no broken axis: one linear scale for every shape here. `,
       'IceCube’s kilometre does not fit on it, so it has its own panel below, with its own scale bar. ',
       `The status under a name (“under construction”, “temporarily shut down”, “no longer operating”) is the record’s, at the end of (or today, for this year) ${timelineState && timelineState.range ? `${timelineState.range[0]}–${timelineState.range[1]}` : (timelineState && timelineState.year != null ? timelineState.year : 'the selected year')} on the timeline.`,
@@ -525,7 +527,7 @@ export async function mount(ctx) {
     zoomIn.disabled = scale >= 40;
     if (ice && ice.record) {
       const w = Math.floor(iceWrap.clientWidth || width);
-      iceWrap.replaceChildren(drawIceCube(ice, lineup, Math.max(w, 280), timelineState));
+      iceWrap.replaceChildren(enlarge(drawIceCube(ice, lineup, Math.max(Math.floor(w / by), 280), timelineState), by));
     }
   }
   zoomIn.addEventListener('click', () => { manual = Math.min(40, scale * 1.5); drawAll(); host.announce(`Scale ${manual.toFixed(1)} pixels to the metre.`); });

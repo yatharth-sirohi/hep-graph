@@ -1,5 +1,5 @@
 // A derived comparison beside the historical energy chart; no machine point is converted.
-import { h } from './chart.js';
+import { figureScale, h } from './chart.js';
 import { patchQuietly } from '../state.js';
 import { COLLISION_ENERGY as RANGE, COLLISION_MODEL as MODEL, collisionEnergies, normaliseCollisionEnergy, quadrupleExperiment } from './collision-model.js';
 const fmt=value=>Number(value.toPrecision(4)).toLocaleString('en-US',{maximumSignificantDigits:4});
@@ -63,7 +63,7 @@ export function createCollisionLab(ctx) {
     const axisName=text((left+right)/2,178,'Energy available in the collision (√s), GeV','middle');
     axisName.setAttribute('style',`font-size:${Math.min(fontSize,width/24)}px`);svg.append(axisName);return svg;
   }
-  function draw(){if(!destroyed)plot.replaceChildren(figure(Math.max(260,Math.round(plot.getBoundingClientRect().width||800))))}
+  function draw(){if(!destroyed)plot.replaceChildren(figure(Math.max(260,Math.round(plot.getBoundingClientRect().width||800)),figureScale()>1?22:14))}
   function clearAnswer(){answer.hidden=true;answer.textContent='';test.setAttribute('aria-expanded','false')}
   function clearError(){error.hidden=true;error.textContent='';input.removeAttribute('aria-invalid')}
   function render(){
