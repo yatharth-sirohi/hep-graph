@@ -267,3 +267,14 @@ sensors on a layer, 64 toroid coils, 400 planes.
 dimension `field_integral`, unit `T m`, no `peak`. One per entry; never convert one into the other.
 `kind`: `solenoid`, `dipole`, `toroid`, `other`. `muon_loss` is an energy quantity (needed for
 "Fire a particle", with a non-peak solenoid field and barrel tubes for tracker, EM, hadron and muon).
+
+## When a part was put in (`installed`, optional; amendment A34)
+
+On a layer: `"installed": {"date": "2007-12-15", "sources": ["src:..."], "quote": "...", "locator": "...",
+"confidence": "verified", "verified_at": "2026-12-22", "note": "", "display": ""}`. It is the date that part
+was installed, lowered, completed or first operated, never an approval or the experiment's first data. A
+season goes in as its last month with the season in `display` (`confidence: derived`). A year not printed in
+the quote needs a `note` saying where it comes from. A secondary source (rank over 10) cannot be `verified`.
+A group built up over seasons adds `"count": {"total": 86, "word": "strings in the ice", "steps":
+[{"date", "count", "sources", "quote", "locator", "confidence", "verified_at"}, ...]}`; the last step reaches
+`total` in the month of `installed.date`. The time-lapse needs at least four dated layers.
