@@ -261,7 +261,7 @@ export function placeLabels(items, bounds, options = {}) {
     const own = near(it, rect);
     return (options.marks || []).some((mark) => mark.id !== it.id
       && Math.hypot(mark.x - it.x, mark.y - it.y) > it.r * 1.1        // a stack is told apart by its order
-      && near(mark, rect) < (leader ? Math.max(it.r + 7, own - 0.5) : own - 0.5));
+      && near(mark, rect) < (leader ? Math.max(it.r + 7, it.priority >= 30 ? 0 : own - 0.5) : own - 0.5));
   };
   const inside = (rect) => rect.x >= bounds.x0 && rect.y >= bounds.y0 && rect.x + rect.w <= bounds.x1 && rect.y + rect.h <= bounds.y1;
 
@@ -304,12 +304,19 @@ export function placeLabels(items, bounds, options = {}) {
       { x: x - near0 * 0.8 - w, y: y - r - hgt, leader: false },
       { x: x - near0 * 0.8 - w, y: y + r * 0.6, leader: false },
     ];
-    for (const distance of [18, 30, 46, 66, 90]) {
+    // A mark a file makes a landmark may look further for a clear place for its name.
+    for (const distance of it.priority >= 30 ? [18, 30, 46, 66, 90, 125, 165] : [18, 30, 46, 66, 90]) {
       for (let k = 0; k < 12; k += 1) {
         const angle = (k * Math.PI) / 6;
         const cx = x + Math.cos(angle) * (distance + w / 2 * Math.abs(Math.cos(angle)));
         const cy = y + Math.sin(angle) * distance;
         list.push({ x: cx - w / 2, y: cy - hgt / 2, leader: true });
+      }
+    }
+    // A landmark near the right edge may also stand straight above or below, ending at the edge.
+    if (it.priority >= 30) {
+      for (const d of [40, 65, 95, 135]) {
+        for (const at of [y - d - hgt, y + d]) list.push({ x: Math.min(bounds.x1 - w, x - w / 2), y: at, leader: true });
       }
     }
     // A marker that is the start of a line (a machine's track runs to the right) prefers its label on the left.
@@ -764,7 +771,7 @@ export function createChart(container, spec) {
       bottom: compact ? 54 : 60,
       left: Math.ceil(yLabelWidth) + (compact ? 34 : 42),
     };
-    const H = spec.height ? spec.height(W) : Math.round(Math.min(compact ? 520 : (projected ? 720 : 600), Math.max(compact ? 380 : 400, W * (compact ? 1.12 : (wide ? 0.46 : 0.55)))));
+    const H = spec.height ? spec.height(W) : Math.round(Math.min(compact ? 520 : (projected ? 660 : 600), Math.max(compact ? 380 : 400, W * (compact ? 1.12 : (wide ? 0.46 : 0.55)))));
     const plot = { x0: margin.left, x1: W - margin.right, y0: margin.top, y1: H - margin.bottom };
     const xs = createScale({ kind: spec.x.kind || 'linear', domain: spec.x.domain, range: [plot.x0, plot.x1] });
     const ys = createScale({ kind: spec.y.kind || 'linear', domain: spec.y.domain, range: [plot.y1, plot.y0] });

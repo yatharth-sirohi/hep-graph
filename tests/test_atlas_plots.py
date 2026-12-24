@@ -803,3 +803,14 @@ def test_no_forbidden_source(atlas):
     bad = [(who, url) for who, url in urls
            if any(word in (urlsplit(url).netloc + urlsplit(url).path).lower() for word in forbidden)]
     assert bad == []
+
+
+def test_a_doi_with_a_space_is_refused_and_none_is_shipped():
+    """Two DOIs in one field make a link that leads nowhere (screen review)."""
+    atlas = ROOT / "data" / "atlas"
+    for path in [*(atlas / "measurements").glob("*.json"), *(atlas / "sources").glob("plots-*.json")]:
+        record = json.loads(path.read_text(encoding="utf-8"))
+        doi = (record.get("paper") or record.get("reference") or {}).get("doi")
+        assert not doi or " " not in doi.strip(), path.name
+    source = (ROOT / "hepgraph" / "atlas" / "validate.py").read_text(encoding="utf-8")
+    assert "'source-doi-space'" in source

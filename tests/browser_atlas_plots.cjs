@@ -443,6 +443,26 @@ const results = [];
     await context.close();
   });
 
+  await check("a chosen result is in view on a laptop, the projector's figure is wide and the list has pictures", async () => {
+    const { context, page, errors } = await open("/atlas/view/plot/neutrino-mixing/dm2-32");
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await drawn(page);
+    await page.locator(".pp-chart .ch-point[data-id='nova-2025-mixing#dm2']").click();
+    await page.locator(".pp-detail .pp-value").waitFor();
+    const seen = await page.evaluate(() => ({ value: document.querySelector(".pp-detail .pp-value").getBoundingClientRect().bottom,
+      view: document.querySelector(".view-host").getBoundingClientRect().bottom }));
+    assert.ok(seen.value <= seen.view, `the record's value is in view: ${JSON.stringify(seen)}`);
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    await page.goto(`${base}/atlas/view/plot/neutrino-mixing/dm2-32?theme=projector`);
+    await drawn(page);
+    await page.waitForFunction(() => document.querySelector(".pp-chart svg")?.getBoundingClientRect().width > 1400);
+    assert.ok(await page.locator(".pp-chart .ch-tick-label").first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize)) >= 18);
+    await page.goto(`${base}/atlas/view/plot`);
+    await page.waitForFunction(() => document.querySelectorAll(".pp-plot .pp-thumb").length >= 10);
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
   await check("a limit at one mixing has its ticks, a replaced curve is faint, and no name covers a mark", async () => {
     const { context, page } = await open("/atlas/view/plot/sterile-neutrinos/muon");
     await drawn(page);

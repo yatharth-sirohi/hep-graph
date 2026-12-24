@@ -589,3 +589,34 @@ console.log(JSON.stringify({
     assert out["star"] == "Δm²₄₁ = 2.24 eV², sin²2θ₁₄ = 0.50"
     assert out["long"] == ["116 592 070.5", "116 592 055"]
     assert out["names"] == ["", "sin²θ₂₃", "Mass", "Decay fraction", "Value"]
+
+
+def test_a_mark_says_what_sets_it_apart(real):
+    """Screen review: a fit that uses other experiments' data, a mark with no bar and a 90% range each look
+    different and are named in the legend; a mark of another quantity says which."""
+    legend = lambda name: " | ".join(i["text"] for g in real[name]["legend"] for i in g["items"])
+    theta12 = real["neutrino-mixing/theta12"]
+    points = {p["id"]: p for p in theta12["spec"]["points"]}
+    assert points["sno-plus-2025-mixing#theta12"]["core"] and "other experiments" in legend("neutrino-mixing/theta12")
+    assert points["kamland-2008-mixing#theta12"]["unbarred"] and "not zero" in legend("neutrino-mixing/theta12")
+    assert any("No bar" in line for line in points["kamland-2008-mixing#theta12"]["tip"])
+    dm2 = {p["id"]: p for p in real["neutrino-mixing/dm2-21"]["spec"]["points"]}
+    assert dm2["kamland-2013-mixing#dm2-21"]["yErr"] == pytest.approx([7.36, 7.73])   # entered, not "not drawn"
+    split = real["neutrino-mixing/dm2-32"]
+    juno = next(p for p in split["spec"]["points"] if p["id"] == "juno-2026-mixing#dm2-32")
+    assert "Δm²₃₁" in juno["label"] and any(line.startswith("Δm²₃₁ = ") for line in juno["tip"])
+    assert "Δm²₃₁" in split["spec"]["bands"][0]["label"]
+    assert any(p.get("wideCap") for p in split["spec"]["points"]) and "90% range" in legend("neutrino-mixing/dm2-32")
+    assert "Inner ticks" in legend("higgs-mass/main") and "runs beyond" in legend("neutrino-mixing/dm2-32")
+    assert "one mass only" in legend("axion-coupling/main")
+    # A narrow chart names every band in its legend.
+    words = " | ".join(i["text"] for g in real["muon-g-2/value"]["compact"]["legend"] for i in g["items"])
+    assert all(band["label"] in words for band in real["muon-g-2/value"]["compact"]["bands"])
+
+
+def test_a_bibtex_year_is_the_journals(real):
+    bib = real["neutrino-mixing/dm2-32"]["bibtex"]
+    for entry in bib.split("\n\n"):
+        journal = re.search(r"journal = \{.*?(?:\((\d{4})\)|,\s?(\d{4})\})", entry)
+        if journal:
+            assert re.search(r"year = \{?" + (journal.group(1) or journal.group(2)), entry), entry

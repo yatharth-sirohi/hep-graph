@@ -113,6 +113,11 @@
 .pp-steps .text-btn,
 .pp-actions .text-btn { min-height: 44px; }
 .pp-steps .text-btn[disabled] { opacity: 0.45; cursor: default; }
+.pp-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); margin: 0 0 var(--space-2); }
+.pp-head h3 { margin: 0; }
+.pp-closer { min-height: 44px; margin-bottom: var(--space-2); }
+.pp-closer[aria-pressed="true"] { border-color: var(--white); }
+.pp-panels .pp-tab-short { display: none; }
 .pp-actions { margin: 0 0 var(--space-3); }
 .pp-copy { margin: 0 0 var(--space-4); }
 .pp-citation {
@@ -157,11 +162,22 @@
 .pp-plot p { margin: 0 0 var(--space-2); color: var(--muted); font-size: var(--text-sm); }
 .pp-plot .pp-panel-links { margin: 0; }
 .pp-choices { font-size: var(--text-md); }
+.pp-plots { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.pp-thumb { display: block; width: 100%; max-width: 320px; height: auto; margin: 0 0 var(--space-2); }
+.pp-thumb-axis { fill: none; stroke: var(--line-strong); }
+.pp-thumb-line { fill: none; stroke: var(--tone, var(--white)); stroke-width: 1.5; }
+.pp-thumb-mark { fill: var(--tone, var(--white)); }
+.pp-thumb-band { fill: var(--tone, var(--white)); fill-opacity: 0.18; stroke: none; }
 
 @media (max-width: 560px) {
   .pp-lede { font-size: var(--text-md); }
-  /* The tabs wrap: in one sideways row a long one was cut off at the edge. */
-  .pp-panels a { white-space: normal; padding-top: var(--space-1); padding-bottom: var(--space-1); }
+  /* Short names, so that the tabs stand in one row and the picture starts higher; they wrap
+     rather than be cut off. */
+  .pp-panels .pp-tab-long { display: none; }
+  .pp-panels .pp-tab-short { display: inline; }
+  .pp-panels a { justify-content: center; min-width: 44px; white-space: normal; padding: var(--space-1) var(--space-2); }
+  .pp-panels ul { gap: var(--space-1); }
+  .pp-lede { font-size: var(--text-sm); }
   .pp-facts > div { display: block; }
 }
 /* Below this the rows are cards (views.css .ch-table): the caption keeps the full width. */
@@ -171,7 +187,7 @@
 }
 
 /* "Recent years only" is for narrow screens, where results of a few years sit together. */
-.pp-figure .pp-recent { display: none; min-height: 44px; margin-bottom: var(--space-2); }
+.pp-figure .pp-recent { display: none; min-height: 44px; margin-top: var(--space-2); }
 .pp-figure .pp-recent[aria-pressed="true"] { border-color: var(--white); }
 @media (max-width: 599px) { .pp-figure .pp-recent { display: inline-flex; align-items: center; } }
 

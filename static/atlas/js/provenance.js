@@ -9,7 +9,7 @@
 // it gets the same shape (a labelled claim, never a bespoke one-off row).
 
 import { titleCase, specLabel, readerNote, fmtDate, quantityText } from './model.js';
-import { quoteView } from './tex.js';
+import { hasTex, quoteView, readableText, readableView } from './tex.js';
 
 // A flat id -> record index (facilities/sites/accelerators/beamlines/
 // experiments/detectors/collaborations/topics — the same one model.js's
@@ -374,9 +374,9 @@ function sourceRow(src) {
   const href = src.url || '#';
   const titleIsPdf = !!pdf && pdf === href;
   return h('li', { class: 'claim-source' }, [
-    h('a', { href, target: '_blank', rel: 'noopener' }, src.title || src.id),
+    h('a', { href, target: '_blank', rel: 'noopener' }, src.title ? readableView(src.title) : src.id),
     titleIsPdf ? h('span', { class: 'source-type' }, 'PDF') : null,
-    pdf && !titleIsPdf ? h('a', { class: 'source-pdf', href: pdf, target: '_blank', rel: 'noopener', 'aria-label': `PDF of ${src.title || src.id}` }, 'PDF') : null,
+    pdf && !titleIsPdf ? h('a', { class: 'source-pdf', href: pdf, target: '_blank', rel: 'noopener', 'aria-label': `PDF of ${src.title ? (hasTex(src.title) ? readableText(src.title) : src.title) : src.id}` }, 'PDF') : null,
     h('span', { class: 'source-type' }, sourceTypeWord(src.source_type)),
     src.accessed ? h('span', { class: 'source-access' }, `Accessed ${src.accessed}`) : null,
   ]);

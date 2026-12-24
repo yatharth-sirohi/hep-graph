@@ -1986,7 +1986,7 @@ a.rs-lane-link {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin: 0 0 var(--space-3);
+  margin: var(--space-3) 0;
 }
 .lm-chip {
   appearance: none;
@@ -2753,3 +2753,9 @@ a.rs-lane-link {
 .osc-angle-controls input { min-width: 0; width: 100%; min-height: 44px; accent-color: var(--white); }
 .osc-angle-controls output { padding: 0; text-align: right; line-height: 1.3; }
 .osc-angle-experiment .text-btn { margin: .25rem .5rem .25rem 0; }
+
+.quote-note { display: block; color: var(--muted); font-size: var(--text-xs); }
+
+/* Projector mode: the exclusion plot takes the room's width, with type to match (limits.js). */
+:root[data-theme='projector'] .view-page:has(.lm-figure) { max-width: 1680px; }
+:root[data-theme='projector'] .lm-svg.is-projected :is(.lm-tick, .lm-axis-title, .lm-label, .lm-region-note) { font-size: 18px; }

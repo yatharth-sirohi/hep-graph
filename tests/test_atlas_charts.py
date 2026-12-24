@@ -259,3 +259,24 @@ def test_the_views_are_registered_and_loaded_only_when_asked() -> None:
     for path in (ROOT / "static/atlas/js").rglob("*.js"):
         text = path.read_text(encoding="utf-8")
         assert not re.search(r"^import .* from '[^']*(chart|underground|energy-frontier)\.js'", text, re.M) or path.parent == VIEWS, path.name
+
+
+def test_band_names_stand_in_the_order_of_their_values() -> None:
+    """The higher band is named above and the lower one below, whichever is listed first; a single-value
+    limit is one arrow, not a bracket."""
+    script = (
+        f"const chart = await import('{VIEWS}/chart.js');\n"
+        f"const {{ installDom }} = await import('{ROOT}/tests/chart_dom_stub.mjs');\n"
+        "const dom = installDom(); const box = dom.container(1000);\n"
+        "const made = chart.createChart(box, { title: 'T', description: 'D', roving: true,\n"
+        "  x: { kind: 'linear', domain: [2000, 2020], label: 'x' }, y: { kind: 'linear', domain: [0, 10], label: 'y' },\n"
+        "  points: [], bounds: [{ id: 'one', x: 2005, y: 2, excluded: 'above', label: 'one' }],\n"
+        "  bands: [{ id: 'low', series: 'p', y: [4.8, 5.4], line: 5.1, label: 'Lower' },\n"
+        "          { id: 'high', series: 'p', y: [5.0, 5.8], line: 5.5, label: 'Higher', back: true }] });\n"
+        "const y = (id) => Number(made.svg().all((n) => n.attrs['data-for'] === id)[0].attrs.y);\n"
+        "const limit = made.svg().byClass('ch-bound-limit')[0].attrs.d;\n"
+        "process.stdout.write(JSON.stringify({ low: y('low'), high: y('high'), limit }));"
+    )
+    drawn = json.loads(_node("-e", script))
+    assert drawn["high"] < drawn["low"]
+    assert drawn["limit"].startswith("M0 0V-18") and "H" not in drawn["limit"]

@@ -6,7 +6,7 @@
 // the chart does.  What each mark is and says is plot-model.js; the drawing is plot-draw.js.
 
 import { h, dataTable, rich } from './chart.js';
-import { drawPlot, ensureStyles } from './plot-draw.js';
+import { drawPlot, ensureStyles, thumbnail } from './plot-draw.js';
 import { bibtexText, buildModel, citationText, conversionText, csvText, fadedByTime, methodLines, modelNote, paperId, printedNumber, quantityName, recentFrom } from './plot-model.js';
 import { PLOTS, VIEW_NAME, plotFor, plotHref } from './plot-rows.js';
 import { isPlainClick, routeHref, routePath } from '../address.js';
@@ -71,7 +71,18 @@ async function mountList(ctx) {
     ]))),
   ]);
   host.body.append(root);
-  return { destroy() {} };
+  let destroyed = false;
+  // The pictures come after the words, one plot at a time: each is drawn from its default panel.
+  (async () => {
+    for (const card of root.querySelectorAll('.pp-plot')) {
+      try {
+        const bundle = await loader.getPlot(card.dataset.plot, null);
+        if (destroyed) return;
+        card.prepend(thumbnail(bundle));
+      } catch (error) { /* a plot with no file keeps its words alone */ }
+    }
+  })();
+  return { destroy() { destroyed = true; } };
 }
 
 // ------------------------------------------------------------------------ one plot
@@ -114,7 +125,8 @@ export async function mount(ctx) {
   root.append(h('p', { class: 'pp-lede' }, panel.lede));
   if (bundle.panels.length > 1) {
     root.append(h('nav', { class: 'pp-panels', 'aria-label': 'Quantities on this plot' },
-      h('ul', {}, bundle.panels.map((p) => h('li', {}, plotLink(ctx, slug, p.id, p.title,
+      h('ul', {}, bundle.panels.map((p) => h('li', {}, plotLink(ctx, slug, p.id,
+        [h('span', { class: 'pp-tab-long' }, p.title), h('span', { class: 'pp-tab-short' }, rich(p.short || p.title))],
         p.id === panel.id ? { 'aria-current': 'page' } : {}))))));
   }
   if (bundle.full_page) {
@@ -168,7 +180,16 @@ export async function mount(ctx) {
       recent.setAttribute('aria-pressed', String(on));
       figure.setSince(on ? from : null);
     });
-    figureBox.prepend(recent);
+    holder.after(recent);
+  }
+  if (figure && panel.closer) {
+    const closer = h('button', { type: 'button', class: 'text-btn pp-closer', 'aria-pressed': 'false' }, panel.closer.label);
+    closer.addEventListener('click', () => {
+      const on = closer.getAttribute('aria-pressed') !== 'true';
+      closer.setAttribute('aria-pressed', String(on));
+      figure.setWindow(on ? panel.closer : null);
+    });
+    holder.before(closer);
   }
 
   // ---- the chosen result
@@ -200,16 +221,21 @@ export async function mount(ctx) {
     const close = h('button', { type: 'button', class: 'text-btn pp-close' }, 'Close');
     close.addEventListener('click', () => { dismiss(); figure.focus(entry.id); });
     return [
-      h('h3', {}, entry.fullName),
+      h('div', { class: 'pp-head' }, [
+        h('h3', {}, entry.fullName),
+        h('div', { class: 'pp-steps' }, [step(ordered[at - 1], 'Previous result'), step(ordered[at + 1], 'Next result'), close]),
+      ]),
       h('p', { class: 'pp-value' }, rich(`${point.quantity || named ? `${point.quantity || named}: ` : ''}${entry.valueText} (${entry.kindText})`)),
       modelNote(point) ? h('p', { class: 'pp-modelled' }, modelNote(point)) : null,
       h('p', { class: 'pp-says' }, 'What the paper says:'),
       h('ul', { class: 'pp-evidence' }, renderEvidenceItem({
-        quote: point.quote, locator: point.locator, confidence: point.confidence === 'verified' ? '' : point.confidence,
+        quote: point.quote, locator: point.locator,
+        confidence: point.confidence === 'verified' || (point.confidence === 'derived' && point.conversion) ? '' : point.confidence,
         sourceIds: point.sources,
       }, sources)),
+      point.confidence === 'derived' && point.conversion
+        ? h('p', { class: 'pp-modelled' }, 'Worked out by HEP Atlas from the printed number (see Conversion).') : null,
       h('dl', { class: 'pp-facts' }, facts.map(([name, value]) => h('div', {}, [h('dt', {}, name), h('dd', {}, value)]))),
-      h('div', { class: 'pp-steps' }, [step(ordered[at - 1], 'Previous result'), step(ordered[at + 1], 'Next result'), close]),
     ].filter(Boolean);
   }
 
@@ -228,7 +254,29 @@ export async function mount(ctx) {
       const again = [...detail.querySelectorAll('button')].find((b) => b.textContent === focusedStep && !b.disabled);
       (again || detail.querySelector('button:not([disabled])'))?.focus({ preventScroll: true });
     }
+    reveal(id, !!focusedStep);
     host.announce(`${entry.name}: ${entry.valueText}. Source shown below the plot.`);
+  }
+
+  /** Scroll just far enough to show the record's name and value, keeping the chosen mark in view
+   * where both fit; after a step through the results, bring the record's top into view. At once,
+   * with no animation. */
+  function reveal(id, stepped) {
+    const scroller = detail.closest('.view-host');
+    const value = detail.querySelector('.pp-value');
+    if (!scroller || !value) return;
+    const view = scroller.getBoundingClientRect();
+    const bottom = Math.min(view.bottom, window.innerHeight);
+    const top = detail.getBoundingClientRect().top;
+    const need = value.getBoundingClientRect().bottom + 12 - bottom;
+    let by = 0;
+    if (stepped && (top < view.top || need > 0)) by = top - view.top - 8;
+    else if (need > 0) {
+      const mark = holder.querySelector(`.ch-point[data-id="${CSS.escape(id)}"] .ch-focus`);
+      const room = mark ? mark.getBoundingClientRect().top - view.top - 8 : need;
+      by = room > 0 ? Math.min(need, room) : need;
+    }
+    if (by) scroller.scrollBy({ top: by, behavior: 'instant' });
   }
 
   function dismiss() {

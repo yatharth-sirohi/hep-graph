@@ -671,10 +671,23 @@ export function recentFrom(model) {
   return kept >= 5 && years.length - kept >= 3 ? from : null;
 }
 
+/** Whether any of a plane point stands inside a window: a range by overlap, a number by value.
+ * A curve and a theory's line are cut at the edge by the drawing, so they stay. */
+function inWindow(point, window) {
+  const meets = (value, [lo, hi]) => {
+    const [a, b] = Array.isArray(value) ? value : [value, value];
+    return (a === null || a <= hi) && (b === null || b >= lo);
+  };
+  if (point.kind === 'bound') return meets(point.x, window.x) && meets(point.y, window.y);
+  if (point.kind === 'best_fit') return meets(point.x.value, window.x) && meets(point.y.value, window.y);
+  return true;
+}
+
 /** The chart.js spec of a panel. `compact` is a chart narrower than 560 px. */
-export function chartSpec(model, { compact = false } = {}) {
+export function chartSpec(model, { compact = false, window = null } = {}) {
   const { panel, history } = model;
-  const { x, y } = domains(model);
+  // `window`: a closer look at part of a plane, `{ x: [lo, hi], y: [lo, hi] }` from the plot's file.
+  const { x, y } = window || domains(model);
   const offset = panel.y.offset || 0;
   const lists = { points: [], bands: [], curves: [], bounds: [] };
   const moved = dodges(model);
@@ -691,6 +704,7 @@ export function chartSpec(model, { compact = false } = {}) {
   }
   const standing = crowded ? standingEntries(model) : null;
   for (const entry of model.items) {
+    if (window && !inWindow(entry.point, window)) continue;
     const [name, made] = mark(entry, offset, {
       shift: moved.get(entry.id) || 0,
       noBar: unbarred(model, entry),

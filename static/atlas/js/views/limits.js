@@ -111,10 +111,14 @@ const LABEL_LINE = 17;
  * stops short is named at its end. The diamonds sit close together near the minimum of every
  * experiment, so their names are stacked above them, in the excluded region where nothing else is
  * drawn, each with a thin line to its diamond. */
-function placeLabels(series, { lx, ly, area, compact }) {
+function placeLabels(series, { lx, ly, area, compact, projected }) {
+  const line = projected ? LABEL_LINE + 6 : LABEL_LINE;
+  const letter = projected ? 10.5 : 7.6;
   const out = [];
   const markers = [];
   for (const one of series) {
+    // A phone has no room for six diamonds' names: the chips under the plot name them.
+    if (one.isMarker && compact) continue;
     if (one.isMarker) {
       markers.push({ one, x: lx(one.points[0][0]), y: ly(one.points[0][1]) });
       continue;
@@ -125,11 +129,11 @@ function placeLabels(series, { lx, ly, area, compact }) {
     else {
       // Below and left of its end, where a falling curve leaves room; a phone has room for the year only.
       const text = compact ? one.short.replace(/^(.*?\d{4}).*$/, '$1') : one.short;
-      out.push({ one, text, x: Math.max(area.left + 6, x - 12 - text.length * 7.6), y: Math.min(y + (compact ? 30 : LABEL_LINE), area.bottom - 8), anchor: 'start' });
+      out.push({ one, text, x: Math.max(area.left + 6, x - 12 - text.length * letter), y: Math.min(y + (compact ? 30 : line), area.bottom - 8), anchor: 'start' });
     }
   }
   // A diamond with room round it carries its name beside it.
-  const near = (a, b) => a !== b && Math.abs(a.x - b.x) < 180 && Math.abs(a.y - b.y) < LABEL_LINE + 4;
+  const near = (a, b) => a !== b && Math.abs(a.x - b.x) < 180 && Math.abs(a.y - b.y) < line + 4;
   const crowded = markers.filter((m) => markers.some((other) => near(m, other)));
   const beside = markers.filter((m) => !crowded.includes(m)).map((m) => ({ one: m.one, x: m.x + 12, y: m.y + 4, anchor: 'start' }));
   out.push(...beside);
@@ -137,7 +141,7 @@ function placeLabels(series, { lx, ly, area, compact }) {
     crowded.sort((a, b) => a.x - b.x || a.y - b.y); // leftmost on top: the lines do not cross
     const left = Math.max(...crowded.map((m) => m.x)) + (compact ? 14 : 44);
     // On a phone the names are a little smaller and go right under the ones beside a diamond.
-    const step = compact ? 14 : LABEL_LINE;
+    const step = compact ? 14 : line;
     const base = compact ? Math.max(area.top + 14, ...beside.map((label) => label.y + step + 1))
       : Math.max(area.top + 14, Math.min(...crowded.map((m) => m.y)) - 62 - (crowded.length - 1) * step);
     crowded.forEach((m, i) => {
@@ -153,9 +157,11 @@ function drawPlot(model, bundle, width, comparison = null) {
   const domain = comparisonDomain(model.domain, comparison);
   const id = `lm${++uid}`;
   const compact = width < 560;
-  const margin = { left: compact ? 56 : 74, right: compact ? 10 : 18, top: 14, bottom: compact ? 48 : 54 };
   const W = width;
-  const H = compact ? 480 : 500;
+  // In Projector mode a wide plot is read from the back of a room (views.css sets the larger type).
+  const projected = W >= 1000 && document.documentElement.getAttribute('data-theme') === 'projector';
+  const margin = { left: compact ? 70 : (projected ? 104 : 74), right: compact ? 10 : 18, top: 14, bottom: compact ? 48 : (projected ? 64 : 54) };
+  const H = compact ? 480 : (projected ? 640 : 500);
   const pw = W - margin.left - margin.right;
   const ph = H - margin.top - margin.bottom;
   const lx = (v) => margin.left + ((Math.log10(v) - Math.log10(domain.x0)) / (Math.log10(domain.x1) - Math.log10(domain.x0))) * pw;
@@ -166,7 +172,7 @@ function drawPlot(model, bundle, width, comparison = null) {
 
   const svg = s('svg', {
     // A group, not an image: the points inside it are focusable (an image's children are presentational).
-    class: 'lm-svg', viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'group',
+    class: projected ? 'lm-svg is-projected' : 'lm-svg', viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'group',
     'aria-labelledby': `${id}-t ${id}-d`, focusable: 'false',
   });
   const curveNames = model.series.filter((one) => !one.isMarker).map((one) => one.label).join('; ');
@@ -213,7 +219,7 @@ function drawPlot(model, bundle, width, comparison = null) {
     s('rect', { class: 'lm-frame', x: margin.left, y: margin.top, width: pw, height: ph }),
     s('text', { class: 'lm-axis-title', x: fx(margin.left + pw / 2), y: H - 10, 'text-anchor': 'middle', text: `${bundle.x.label} (${xUnit})` }),
     s('text', {
-      class: 'lm-axis-title', transform: `translate(14 ${fx(margin.top + ph / 2)}) rotate(-90)`, 'text-anchor': 'middle',
+      class: 'lm-axis-title', transform: `translate(${compact ? 12 : 14} ${fx(margin.top + ph / 2)}) rotate(-90)`, 'text-anchor': 'middle',
       text: compact ? `SI cross section (${yUnit})` : `${bundle.y.label} (${yUnit})`,
     }),
   );
@@ -254,7 +260,7 @@ function drawPlot(model, bundle, width, comparison = null) {
 
   // ---- direct labels: at the line end for a curve, beside the diamond for a marker
   const area = { left: margin.left, right: margin.left + pw, top: margin.top + 26, bottom: margin.top + ph };
-  for (const at of placeLabels(model.series, { lx, ly, area, compact })) {
+  for (const at of placeLabels(model.series, { lx, ly, area, compact, projected })) {
     if (at.leader) labels.append(s('path', { class: `lm-leader ${at.one.className}`, 'data-slug': at.one.slug, d: at.leader }));
     labels.append(s('text', { class: `lm-label ${at.one.className}${at.small ? ' is-small' : ''}`, x: fx(at.x), y: fx(at.y), 'text-anchor': at.anchor, 'data-slug': at.one.slug, text: at.text || at.one.short }));
   }
@@ -378,11 +384,9 @@ export async function mount(ctx) {
   host.setSubtitle(bundle.title);
 
   // ---- the lede
-  const lede = h('p', { class: 'lm-lede' }, [
-    'A dark-matter search can constrain a model without detecting a WIMP. At each mass, a model whose spin-independent cross section on a nucleon is ',
-    h('strong', {}, 'above'), ' the published upper-limit line is excluded at 90% confidence under that result’s assumptions. A point below the line is not excluded by that result; this is not a detection. ',
-    'Lower upper limits exclude smaller cross sections under the stated assumptions. The lines are the numbers the collaborations published; nothing here is fitted or smoothed.',
-  ]);
+  const lede = h('p', { class: 'lm-lede' }, 'No experiment has found a WIMP. Each line shows what one search has ruled out: everything above it.');
+  // What a limit means in full stands in "How to read it", under the plot.
+  const meaning = 'A dark-matter search can constrain a model without detecting a WIMP. At each mass, a model whose spin-independent cross section on a nucleon is above the published upper-limit line is excluded at 90% confidence under that result’s assumptions. A point below the line is not excluded by that result; this is not a detection. The lines are the numbers the collaborations published; nothing here is fitted or smoothed. ';
 
   // ---- the legend (also the way to pick one series out of the others)
   const legend = h('div', { class: 'lm-legend', role: 'group', 'aria-label': 'Curves: press one to pick it out' },
@@ -395,9 +399,10 @@ export async function mount(ctx) {
   const probeKey = h('p', { class:'lm-probe-key' }, '○ Selected published LZ limit · △ Hypothetical model point (exercise only)');
   probeKey.hidden = true;
   const figure = h('figure', { class: 'lm-figure' }, [
-    legend, plotWrap, readout, probeKey,
+    plotWrap, legend, readout, probeKey,
     h('figcaption', { class: 'lm-caption' }, [
       h('strong', {}, 'How to read it. '),
+      meaning,
       'Both axes are logarithmic. The region above a line is excluded at 90% confidence by that result; a lower curve excludes more. Each experiment has one colour; a dashed curve is one that the same experiment has since improved on. ',
       'Hollow diamonds are not curves: each marks the one number a paper states, for papers whose limit curve is not on HEPData. That is the lowest point of its limit, except where the name gives another mass.',
     ]),
