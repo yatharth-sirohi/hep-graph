@@ -26,7 +26,7 @@ rank, with the commit id and the check that was run. An item is not closed by a 
 
 **Where things were checked.** The staging branch at commit `420945da` (the main line plus the record
 cards, the data clean-up and the worklog draft). "Here" below means that tree. Side branches were read
-with `git log` and `git grep` between 13:50 and 14:00 UTC; several were still being worked on, so their
+with `git log` and `git grep` between 13:50 and 14:10 UTC; several were still being worked on, so their
 states move: read `git log wp/<name>` before trusting one. `reports/` is the walk-in build's report folder
 (`walkin/reports/` in the build's scratch area, not in the repository). Where a check in the repository
 exists, the item gives it, because the scratch area may be cleared.
@@ -38,37 +38,38 @@ at the end of rank 3 when it slows the build or its checks, and at the end of ra
 "still open", "not fixed", "needs decision" and "could not check" notes), the orchestrator's plan and decisions,
 the viewer findings and shell count, the worklog draft (sections 7 and 8), `docs/HEP_ATLAS_VALIDATION.md`,
 `docs/HEP_ATLAS_COVERAGE.md`, the follow-up lists `FOLLOWUPS*.md` and `INTEGRATION_ISSUES.md`, a validator
-run, a build of the bundles into a scratch folder, and a cache-only run of the quote checker. No browser
-was used.
+run, a build of the bundles into a scratch folder, and a cache-only run of the quote checker (item 1.20
+says how much it could check). No browser was used; the plot faults were seen in the screen review's
+pictures. A second agent then checked 25 items, picked at random across the four ranks, and the ten below.
 
-**Not looked at yet.** The screen review of the whole site (first screen, cards, plots and older views
-are under review now; activities and 3D models wait for the final run) has not reported: its findings
-join this list. Search quality has no audit yet (a 150-query test is being written, item 2.5). The HEP
-Graph side has not been mapped.
+**Not looked at yet.** The screen review of the whole site has reported on the plots only (items 1.6,
+1.7 and 2.12); the first screen, the cards and the older views are under review, and activities and 3D
+models wait for the final run. Those findings join this list. Search quality has no audit yet (a 150-query
+test is being written, item 2.5). The HEP Graph side has not been mapped.
 
 ---
 
 ## The ten to build first
 
 All ten are open: nobody is on them. Work that is already on a side branch is not in this ten; the
-largest of it (items 1.1 to 1.5, 2.1 to 2.3) should be merged and checked before anything new is built,
+largest of it (items 1.1 to 1.7, 2.1 to 2.3) should be merged and checked before anything new is built,
 because those faults are in front of readers today.
 
-1. **1.19 Check every quote again, across the whole Atlas.** The owner's first rule is a verbatim quote
-   for every number, and the last whole-Atlas check on record covered 3,832 of today's 20,449 quotes.
-2. **1.13 Ten experiments begin before the laboratory that hosts them exists.** The year slider is the
+1. **1.20 About 100 quotes in 59 records are not found in the source they cite.** The owner's first rule is
+   a verbatim quote for every number, and these are the ones a reader who checks would find wanting.
+2. **1.15 Ten experiments begin before the laboratory that hosts them exists.** The year slider is the
    Atlas's main control, and in the 1990s SNO and Super-Kamiokande are dated years ahead of their hosts.
-3. **1.9 Collaboration sizes lose "over" and "about".** These are the key numbers on the cards of the
-   largest collaborations, and 44 of 149 state less than their own quote.
-4. **1.12 Compare shows a shield's size as the detector's size.** Three detectors read far larger than
-   they are in a table made for comparing sizes.
-5. **1.6 The walk button promises "from the centre" on beam-line detectors.** It is on flagship pages
-   (LHCb, KATRIN) and takes one line to make true.
-6. **1.14 Four SNOLAB source links are recorded as not found.** SNOLAB is the laboratory the shaft ride
-   starts with, so a newcomer who asks "says who?" there should get a page that opens.
-7. **1.11 The KamLAND detector page leaves out KamLAND-Zen.** A reader who opens the detector cannot reach
+3. **1.9 ATLAS's barrel muon layers are drawn through the end-cap wheels.** It is a wrong picture on the
+   model a newcomer is most likely to open first.
+4. **1.13 The KamLAND detector page leaves out KamLAND-Zen.** A reader who opens the detector cannot reach
    the double-beta experiment that uses it.
-8. **2.12 The shaft ride leaves out Super-Kamiokande and the Sanford laboratory.** They are the
+5. **1.14 A shield's size stands as the detector's size.** The cards of three detectors, and the line-up
+   for two of them, show the shield's size and say nothing about it.
+6. **1.11 Collaboration sizes lose "over" and "about".** These are key numbers on cards, and 30 counts
+   read as exact when their own quote says they are not.
+7. **1.8 The walk button promises "from the centre" on beam-line detectors.** It is on flagship pages
+   (LHCb, KATRIN) and takes one line to make true.
+8. **2.13 The shaft ride leaves out Super-Kamiokande and the Sanford laboratory.** They are the
    underground places a newcomer is most likely to look for, and each lacks one sourced number.
 9. **3.2 The start-up data file is at 91% of its limit.** Research now waiting to merge adds to it, and
    one byte over the limit fails the build for everyone.
@@ -95,8 +96,8 @@ nose; two locators name section 4.1 for a sentence in section 4.2. ATLAS: two lo
 page 10. JUNO: the Top Tracker text does not say the real layers leave room for the chimney. Check:
 `git grep -c "section 4.1, page 92" -- data/atlas/models/cms.json` and
 `git grep -c "section 1.3, page 11" -- data/atlas/models/atlas.json` (2 each today).
-Size S. Helps: physicist. State: JUNO on branch `wp/F7c` (`30216d3f`), ATLAS on branch `wp/F7b`
-(`ceea66a8`); CMS was being fixed in the `wp/F7a` worktree, not committed at 13:57 UTC.
+Size S. Helps: physicist. State: on branches `wp/F7a` (CMS, `00f276bc`), `wp/F7b` (ATLAS, `ceea66a8`) and
+`wp/F7c` (JUNO, `30216d3f`); none is in `wp/MJ` yet.
 
 **1.3 The model pages use words that are not true.**
 Evidence, all here: the gallery heading "Xenon cylinders" stands over crystals and a microwave cavity
@@ -121,56 +122,89 @@ Evidence: `static/atlas/about.html` lines 328 to 340 tell the reader to use "the
 header" and, on a phone, "Views & filters"; both moved into Menu.
 Size S. Helps: newcomer, teacher. State: on branch `wp/EC` (`04174b93`).
 
+**1.6 Several plots draw unlike things as if they were the same.**
+Evidence: `reports/review-VC-1.json` (all 21 plot panels and the WIMP page, looked at in three sizes);
+the ones marked * were confirmed again in the data. On `/atlas/view/plot/neutrino-mixing/dm2-32` the
+NuFIT band, JUNO 2026 and KM3NeT are a different mass splitting from the axis title*. Marks whose error
+bar could not be entered (KamLAND 2013*, Super-Kamiokande with T2K 2024) look the most precise, because
+the page says "shorter means better known". Fits to several experiments stand under "as each experiment
+measured them" (SNO+ 2025 on the angle θ₁₂*). 90% ranges and 68% errors share one line style (K2K*). The
+W-mass "World average" leaves out CDF 2022, and only the table says so*. On the W-mass and kaon plots,
+predictions from 2018 and 2021 are drawn back to the 1990s. On the kaon plots the names of the two theory
+bands stand by the wrong band. Axion limits at one mass are drawn like a range. KOTO 2018 reads
+"replaced" by a weaker limit from other data*. The short axis title for proton decay changes the
+quantity*. The Higgs list promises "every published measurement"*. The sterile-neutrino appearance plot
+does not say that its strongest exclusions are missing.
+Size M. Helps: physicist, teacher, newcomer. State: on branch `wp/VC` (data and wording being fixed, not
+committed at 14:06 UTC; the drawing code had not been touched).
+
+**1.7 Some names, links and formulas on the plot pages are broken.**
+Evidence: `reports/review-VC-1.json`. On a phone, names collide on `/atlas/view/limits/wimp-si` and the
+axis title is printed over the numbers. The link of E391a 2006 holds two DOIs in one address
+(`grep -n '"doi"' data/atlas/measurements/e391a-2006-kaon.json`). Source links show raw LaTeX, because
+`sourceRow` in `static/atlas/js/provenance.js` (line 372) prints the title as stored. Downloaded BibTeX
+gives the preprint's year beside the journal's (K2K 2002: journal 2003). Some quotes lose their powers of
+ten ("1.9 × 1029 years"). Notes say "the importer cannot quote it"
+(`grep -rl importer data/atlas/measurements`: 3 files).
+Size M. Helps: newcomer, physicist. State: on branch `wp/VC` (data part being fixed, not committed at
+14:06 UTC; the code part had not been touched).
+
 ### Open
 
-**1.6 The walk button says "Walk in from the centre" on detectors where the walk runs along the beam.**
+**1.8 The walk button says "Walk in from the centre" on detectors where the walk runs along the beam.**
 **[first ten]**
 Evidence: `static/atlas/js/model3d/describe.js` line 13 has one label for every template (the same on
 `wp/MJ`), while the list beside it is headed "Parts, along the beam" and, on the models branches, the
 slider is labelled "Place along the beam"; `reports/verify-F6d-1.json`. See `/atlas/view/model/lhcb`.
 Size S. Helps: newcomer, teacher. State: open.
 
-**1.7 ATLAS's barrel muon layers are drawn through the end-cap wheels.**
+**1.9 ATLAS's barrel muon layers are drawn through the end-cap wheels.** **[first ten]**
 Evidence: `data/atlas/models/atlas.json`, layers `muon-barrel-inner`, `-middle`, `-outer`: `z_from` and
 `z_to` are bound to the barrel toroid's ends (the same on `wp/MJ`). The text says the real layers stop
 before the wheels; the picture does not. `reports/fix-F5a-1.json`, `build-M6a-1.json`.
 Size M (the format needs a bound that can name a mirrored neighbour's inner face). Helps: physicist,
 teacher. State: open.
 
-**1.8 LZ's cryostat is drawn in the middle of its water tank, not at its printed height.**
+**1.10 LZ's cryostat is drawn in the middle of its water tank, not at its printed height.**
 Evidence: `data/atlas/models/lz.json`: `inner-cryostat` and `outer-cryostat` have no position (the same on
 `wp/MJ`); the page's own text gives the 1.017 m from the design report. `reports/verify-F5d-1.json`. A part
 can now be placed from another part's face (decision 42, on the models branches).
 Size S once the models branches are merged. Helps: physicist. State: open.
 
-**1.9 Collaboration sizes lose "over" and "about".** **[first ten]**
-Evidence: in `data/atlas/collaborations/*.json`, 44 of 149 sourced counts under `membership` have a quote
-that puts such a word before the number: ATLAS "over 5500", ALICE "almost 2000", Belle II "over 1100",
-BaBar "more than 500". The record holds the bare number, and the card prints "≈" for round hundreds only
-(`static/atlas/js/card-facts.js`, comment at line 270). Seven of the 44 are marked "verified". See
-`/atlas/collaboration/atlas`.
+**1.11 Collaboration sizes lose "over" and "about".** **[first ten]**
+Evidence: in `data/atlas/collaborations/*.json`, 46 of 149 counts under `membership` have a quote that
+puts such a word before the number. The card prints "≈" for round hundreds only
+(`static/atlas/js/card-facts.js`, `headline`, line 271). So 16 read as "about" even where the source says
+"over" or "almost" (ATLAS "over 5500", Belle II "over 1100", ALICE "almost 2000"), and 30 read as exact
+(LHCb "about 1565", Super-Kamiokande "about 240", IceCube "About 450", CDF "about 60 institutions"). Seven
+of the 46 are marked "verified". See `/atlas/collaboration/super-kamiokande`.
 Size S. Helps: newcomer, physicist. State: open; see question 5.
 
-**1.10 The Super-Kamiokande site card says "above sea level" for a height that is not.**
+**1.12 The Super-Kamiokande site card says "above sea level" for a height that is not.**
 Evidence: `data/atlas/sites/kamioka-mozumi-mine-super-kamiokande.json`, `altitude`: "370 m above the
 conventional (WGS-84) geodetic ellipsoid"; the card's label for every altitude is "above sea level"
 (`static/atlas/js/card-facts.js` line 260). One site. `reports/C5-build.json`.
 Size S. Helps: physicist. State: open.
 
-**1.11 The KamLAND detector page leaves out KamLAND-Zen.** **[first ten]**
+**1.13 The KamLAND detector page leaves out KamLAND-Zen.** **[first ten]**
 Evidence: `data/atlas/detectors/kamland.json`, `experiment_ids`: the second entry is an object with an id
 and a note, not an id. The built `atlas.json` keeps the object, and `static/atlas/js/panels.js` line 1850
-keeps only entries that are ids. See the experiments listed on `/atlas/detector/kamland`.
+keeps only entries that are ids, while the card above counts both. See `/atlas/detector/kamland`. While
+there: the card of the experiment (`data/atlas/experiments/kamland.json`, `summary.plain`) says "the first
+direct proof", and its own technical summary says "evidence" (`reports/check-W1-1.json`).
 Size S. Helps: newcomer. State: open.
 
-**1.12 Compare shows a shield's size as the detector's size.** **[first ten]**
+**1.14 A shield's size stands as the detector's size.** **[first ten]**
 Evidence: the `width`, `height` and `length` of `data/atlas/detectors/cosine-100.json` (220, 270, 300 cm),
-`ardm.json` (505 cm) and `pandax-i.json` (316, 368 cm) are shield sizes; each note says so, but notes are
-not in `atlas.json`, and Compare's "Detector size" row (`static/atlas/js/views/compare-rows.js` line 392)
-prints the numbers bare. `reports/build-S4a-1.json`, `build-S4b-1.json`.
+`ardm.json` (505 cm) and `pandax-i.json` (316, 368 cm) are shield sizes. Each note says so, but the
+record's card prints the number bare: "300 cm long", "505 cm high", "368 cm high"
+(`/atlas/detector/ardm`). The line-up (`/atlas/view/detector-scale`) draws COSINE-100 and PandaX-I as
+boxes of that size with no word about the shield (`static/atlas/js/views/scale-detectors.js`,
+`lineupEntry` gives no `part`). Compare is right: it prints the note under the size.
+`reports/build-S4a-1.json`, `build-S4b-1.json`.
 Size S. Helps: physicist, teacher. State: open.
 
-**1.13 Ten experiments begin before the laboratory that hosts them exists.** **[first ten]**
+**1.15 Ten experiments begin before the laboratory that hosts them exists.** **[first ten]**
 Evidence: validator rule `experiment-before-facility`, 10 findings
 (`python -m hepgraph.atlas.validate --build-date 2026-12-22 | grep -A10 '^experiment-before-facility'`):
 SNO 1990 against SNOLAB 2011, Super-Kamiokande 1991 against Kamioka Observatory 1995, Homestake 1965
@@ -179,30 +213,27 @@ ELEGANT V. `docs/atlas-worklog/FOLLOWUPS.md`, "Unresolved". Each host needs a so
 (the mine, the earlier laboratory).
 Size M. Helps: newcomer, teacher. State: open.
 
-**1.14 Four SNOLAB source links are recorded as not found.** **[first ten]**
+**1.16 Four SNOLAB source links are recorded as not found.**
 Evidence: `link_check.http_status` is 404 in `data/atlas/sources/snolab-facility-page.json`,
 `snolab-underground-facilities.json`, `snolab-about-us.json` and
 `dm-noble-liquid-deap-3600-snolab-page.json`. They are the only four 404s among the sources that have
-been link-checked. Re-check them; if the pages moved, re-point the sources and re-quote.
+been link-checked. The check was on 25 October, and three of the four records note that the laboratory's
+whole site then showed a maintenance page, so the pages may be back. Re-check them first; only if the
+pages moved, re-point the sources and re-quote.
 Size S. Helps: newcomer, physicist. State: open.
 
-**1.15 Two SNO+ quotes are no longer on the page they cite.**
-Evidence: a cache-only run of `scripts/atlas_quote_check.py --offline` classes
+**1.17 Two SNO+ quotes are no longer on the page they cite.**
+Evidence: the run in item 1.20 classes
 `data/atlas/experiments/sno-plus.json` `/physics_goals/1` and `/physics_goals/2` as "missing" against
 `src:sno-plus-official-site`.
 Size S. Helps: physicist. State: open.
 
-**1.16 Re-importing institutions would bring type keys back into their summaries.**
-Evidence: `scripts/atlas_import.py` line 670 still writes "national_laboratory (ROR ...)"; commit
-`004bbb70` reworded exactly that in 1,482 institution files.
-Size S. Helps: maintainer. State: open.
-
-**1.17 On a phone the front door is announced as "Start here", its old name.**
+**1.18 On a phone the front door is announced as "Start here", its old name.**
 Evidence: `static/atlas/js/phone.js` line 95 (`dialogLabel`); the header action is now "Start" and the
 card's title is "Where to first?". A screen reader says the old name. `reports/build-C34-1.json`.
 Size S. Helps: newcomer. State: open.
 
-**1.18 Cut open, some tanks are a solid block and others a hollow shell.**
+**1.19 Cut open, some tanks are a solid block and others a hollow shell.**
 Evidence: `data/atlas/models/borexino.json` draws its water tank as a solid `tube`, because the paper
 prints one size and does not say inside or outside; `xenonnt.json` draws a hollow `vessel`
 (`reports/integrate-wave-2a-(models-stream)-1.json`, point 3; `reports/build-S4c-1.json` gives the reason
@@ -210,43 +241,46 @@ and names DarkSide-50, LEGEND-200 and PICO-40L as entered the same way). A conta
 is already drawn see-through when it holds other parts (decision 23); a lone tank is not.
 Size M. Helps: newcomer, teacher. State: open; confirm on the pictures in the final run.
 
-### Checks to run (each turns into errors a reader can see, or into nothing)
+### Quotes and checks (each turns into errors a reader can see, or into nothing)
 
-**1.19 Check every quote again, across the whole Atlas.** **[first ten]**
-Evidence: the last whole-Atlas check on record is `docs/atlas-worklog/RELEASE_QUOTE_CHECK.md` (25 October:
-3,832 quotes). The data now holds 20,449; 8,867 of them are roster lines, of which 8,650 were checked on
-22 December (`SHARE_LANDMARKS_ROSTERS_2026-12-22.md`). In the walk-in work only the model files, the
-detector records they read and the plot points were checked; that run could not fetch 60 of 1,563 quotes
-again (worklog section 7). The clean-up builder saw missing quotes
-on result records (PandaX-I, PandaX-II, PICO, KASCADE) and on PICO-2L and left them
-(`reports/build-D1-1.json`). Other suspects named in reports: the CLAS detector's placement quote, which
-no longer matches the PDF its source now points at (`build-S2a-1.json`), and three HAYSTAC detector quotes
-(`build-S9a-1.json`). Run `python scripts/atlas_quote_check.py` per record type, politely, and triage
-"missing" and "near".
+**1.20 About 100 quotes in 59 records are not found in the source they cite.** **[first ten]**
+Evidence: `python scripts/atlas_quote_check.py --offline --cache "$HEP_ATLAS_CACHE"` on 24 December, with
+the build's stored copies of the sources and no new fetching. Of 20,449 quotes, 18,025 are word for word
+in their source, 333 are "missing", 101 are "near", 1,802 could not be checked (no stored copy, or the
+site refused) and 188 are skipped (item 1.21 and map look-ups). Sorted by a script: 202 of the 333 are
+dates or journal lines, many of them quoted from an arXiv listing page but checked against the PDF, and 35
+are lines of CERN's experiment database; those look like the checker's limit, to be confirmed. The other
+96 are sentences: 46 in results, 22 in experiments, 17 in detectors, 7 in collaborations, 4 elsewhere.
+Examples: "weighs 12,000 tonnes" in `data/atlas/detectors/cms.json`, the claims of
+`milagro-10tev-excess-2008.json` and `meg-ii-mu-to-e-gamma-limit-2024.json`. Some pages may have been
+reworded since. Work: triage the 96, then the 101 "near", then fetch the 1,802 politely. The last
+whole-Atlas check on record (`docs/atlas-worklog/RELEASE_QUOTE_CHECK.md`, 25 October) covered 3,832
+quotes. Other suspects named in reports: the CLAS detector's placement quote (`build-S2a-1.json`) and
+three HAYSTAC detector quotes (`build-S9a-1.json`).
 Size M. Helps: physicist. State: open.
 
-**1.20 138 quotes rest only on INSPIRE records, which we never contact, so nobody can re-check them.**
-Evidence: the quote checker skips them (88 in experiments, 26 in detectors, 20 in collaborations, 4 in
+**1.21 157 quotes rest only on INSPIRE records, which we never contact, so nobody can re-check them.**
+Evidence: the quote checker skips them (97 in experiments, 34 in detectors, 22 in collaborations, 4 in
 results); 165 files in `data/atlas/sources/` have an inspirehep.net address
 (`grep -rl inspirehep.net data/atlas/sources | wc -l`). Each needs the published paper or the
 laboratory's page as its source instead.
 Size L. Helps: physicist. State: open.
 
-**1.21 Six research streams, 270 experiments, were never checked by a second agent.**
+**1.22 Six research streams, 270 experiments, were never checked by a second agent.**
 Evidence: `docs/HEP_ATLAS_COVERAGE.md`, "Independent verification by workstream": colliders-2 (46),
 cosmic-2 (36), dark-matter-2 (71), hadron-2 (45), neutrino-2 (41), precision-2 (31); also discoveries (10).
 Earlier verifiers found paraphrased quotes in every stream they opened
 (`docs/HEP_ATLAS_VALIDATION.md` section 6).
 Size L. Helps: physicist. State: open.
 
-**1.22 About 3,350 of 5,070 sources have never been link-checked.**
+**1.23 About 3,350 of 5,070 sources have never been link-checked.**
 Evidence: `link_check` in `data/atlas/sources/*.json` is filled in for 1,721 sources
 (`docs/HEP_ATLAS_VALIDATION.md` section 8.1 counts them): 1,673 answered 200, 15 gave no answer, 13 gave
-403, 10 gave 503, 6 gave 406 and 4 gave 404 (item 1.14). Run `python -m hepgraph.atlas.linkcheck` on the
+403, 10 gave 503, 6 gave 406 and 4 gave 404 (item 1.16). Run `python -m hepgraph.atlas.linkcheck` on the
 rest.
 Size M. Helps: physicist, maintainer. State: open.
 
-**1.23 Things the flagship reviewers could not check.**
+**1.24 Things the flagship reviewers could not check.**
 Evidence: the "could not check" notes of `reports/review-F5*.json`, `review-F6*.json` and
 `review-F7*.json`. The web pages behind several headline sizes were not reopened (Super-Kamiokande's
 39.3 m by 41.4 m and 11,129 sensors, LZ's 494 sensors, ATLAS's 25 m, IceCube's depths, LHCb's 21 by 13 by
@@ -256,14 +290,14 @@ row by row. DUNE's inside sizes were not read in the design report itself. NOvA 
 drawing. Labels read off drawings (seven on CMS figure 7.47, two on LHCb) have no quote to machine-check.
 Size M. Helps: physicist. State: open.
 
-**1.24 Nobody has judged the 3D pictures since the fixes of rounds two and three.**
+**1.25 Nobody has judged the 3D pictures since the fixes of rounds two and three.**
 Evidence: by the owner's rule of 24 December the 3D browser suites and 3D screenshots wait for the final
 run; round three checked numbers only (`reports/review-F7*-1.json`). The models, stage, room, activities,
 sees, tours, time-lapse and ride suites must each run once on a quiet machine, and reviewers then look at
 the pictures.
 Size M. Helps: newcomer, teacher, physicist. State: open; it waits for the final run.
 
-**1.25 Several outlines rest on a choice between two published sizes.**
+**1.26 Several outlines rest on a choice between two published sizes.**
 Evidence: the research reports each ask for a second look: CLAS12, 13 m used against "about 20 m" in a
 later paper (`reports/build-S2b-1.json`); KamLAND's steel sphere, 18 m used against "diameter 9m"
 (`build-S3b-1.json`); ZEPLIN-III, 40 cm used against "~190 mm diameter" (`build-S4a-1.json`; the note is in
@@ -273,7 +307,7 @@ size against the as-built 5.4 by 5.8 m (`build-S3c-1.json`). Confirm each agains
 the other value on the model page as ATLAS and LZ do.
 Size M. Helps: physicist. State: open.
 
-**1.26 Which older neutrino-mass results a later one replaced is not settled.**
+**1.27 Which older neutrino-mass results a later one replaced is not settled.**
 Evidence: `reports/build-R8-1.json`, point 5: no replacement is set for the Zurich, Tokyo, Los Alamos and
 Moscow tritium results because no later text was read, and the Mainz, Troitsk, WMAP and Planck links rest
 on footnotes of the Particle Data Group listing or on successive releases; worklog section 8. See
@@ -307,9 +341,9 @@ Size M. Helps: newcomer, teacher. State: on branch `wp/P5`.
 Evidence: `reports/build-W1-1.json` and `build-W1b-1.json`: 390 of 760 detector, facility, accelerator,
 site and beamline records, and 361 experiment, collaboration, topic and result records, had a card
 sentence that was not one sentence, ran past 35 words, said nothing, or opened with jargon. Both batches
-are rewritten and not yet checked by a second agent. The checker should look at the country and state
-adjectives the rewrite added ("Japanese", "in New York"): they come from linked records.
-Size M. Helps: newcomer. State: on branches `wp/W1` and `wp/W1b`.
+are rewritten, and a second agent checked each and corrected 45 records (`reports/check-W1-1.json`,
+`check-W1b-1.json`). The new sentences have not been seen on a page.
+Size M. Helps: newcomer. State: on branches `wp/W1` (`333049a9`) and `wp/W1b` (`fbf44ace`).
 
 **2.5 Search has never been measured against the words a newcomer types.**
 Evidence: brief `briefs/W2.md` (a 150-query test: nicknames, misspellings, "biggest detector", places,
@@ -354,7 +388,16 @@ Size M. Helps: newcomer, teacher. State: on branches `wp/M6c` and `wp/MJ`; to be
 
 ### Open
 
-**2.12 The shaft ride leaves out Super-Kamiokande and the Sanford laboratory.** **[first ten]**
+**2.12 The plot pages are hard to use on every screen size.**
+Evidence: `reports/review-VC-1.json`. On a laptop, clicking a mark opens its record below the visible
+part of the page, so nothing seems to happen. On a phone the plot starts more than half a screen down,
+"Next result" leaves the reader at the foot of the new record, and only some bands have names. On a
+projector the plot does not grow with the text. The axion searches near the theory lines are specks. The
+axis symbols, the inner error ticks and some arrows are never explained. The list of plots has no picture.
+Size M. Helps: newcomer, teacher. State: open; follow-up to items 1.6 and 1.7, best given to the same
+engineer.
+
+**2.13 The shaft ride leaves out Super-Kamiokande and the Sanford laboratory.** **[first ten]**
 Evidence: `hepgraph/atlas/pages.py`, `shaft_pages`: a site needs `muon_flux`, `depth_mwe` and `depth`.
 `data/atlas/sites/kamioka-mozumi-mine-super-kamiokande.json` has no `muon_flux`;
 `surf-davis-campus-lz.json` (LZ) has no `depth` in metres, though the facility record holds 1,478 m;
@@ -362,35 +405,35 @@ Evidence: `hepgraph/atlas/pages.py`, `shaft_pages`: a site needs `muon_flux`, `d
 `muon_flux`. Fourteen laboratories ride today.
 Size S for each site (one sourced number). Helps: newcomer, teacher. State: open.
 
-**2.13 The short address for the SNOLAB ride does not exist.**
+**2.14 The short address for the SNOLAB ride does not exist.**
 Evidence: `/atlas/view/shaft/snolab` answers 404; the ride is at `/atlas/view/shaft/snolab-underground-lab`
 (`reports/integrate-wave-3a-resumed-(the-three-core-activities)-1.json`).
 Size S. Helps: teacher. State: needs the owner's decision (question 8).
 
-**2.14 Twelve institutions on rosters are not drawn, because they have no coordinates.**
+**2.15 Twelve institutions on rosters are not drawn, because they have no coordinates.**
 Evidence: validator rule `membership-institution-without-coordinates`, 12 findings (on the CMS roster:
 SAEGIS Campus, Shandong University at Qingdao, the University of Sonora, Tunis El Manar University, ...).
 Size S. Helps: newcomer. State: open.
 
-**2.15 Most experiments lack something a newcomer looks for.**
+**2.16 Most experiments lack something a newcomer looks for.**
 Evidence: `docs/HEP_ATLAS_COVERAGE.md`, "Coverage by category": of 413 experiments, 282 have no document,
 40 no history, 23 no membership, 12 no results; 106 are complete. The validator also reports 32 intervals
 whose start is unknown (`interval-start-unknown`), which the page says as "start unknown".
 Size L. Helps: newcomer, physicist. State: open.
 
-**2.16 53 of 101 facilities have no local map.**
+**2.17 53 of 101 facilities have no local map.**
 Evidence: `docs/HEP_ATLAS_COVERAGE.md`, "Facilities without a local map (53)", named there (TRIUMF, GSI and
 FAIR, Frascati, Dubna, the Institute of High Energy Physics in Beijing, Yemilab, ...).
 Size L. Helps: newcomer, teacher. State: open.
 
-**2.17 Nothing has been tried on a real phone, in Safari or Firefox, or with a screen reader.**
+**2.18 Nothing has been tried on a real phone, in Safari or Firefox, or with a screen reader.**
 Evidence: worklog section 7. Phone checks are a desktop browser at phone size; neither WebKit nor Firefox
 is installed in the build machine (the September release ran all three:
 `docs/HEP_ATLAS_VALIDATION.md` section 8.7); tilt and touch were only emulated.
 Size M. Helps: newcomer. State: needs the owner's decision (question 4).
 
-**2.18 About 69 result cards still open with a sentence that is too long or uses insiders' words.**
-Evidence: `reports/build-W1-1.json`: 145 results were flagged and 76 rewritten; the rest are listed in
+**2.19 About 68 result cards still open with a sentence that is too long or uses insiders' words.**
+Evidence: `reports/build-W1-1.json`: 145 results were flagged and 76 rewritten; the 69 left (one a false alarm) are listed in
 `W1-scratch/remaining.txt` (for example `result:atlas-wmass-measurement-2017`). Rerun the scan after the
 card-sentence branches merge (item 2.4).
 Size M. Helps: newcomer. State: open.
@@ -443,17 +486,21 @@ Evidence: a test browser's graphics process reached 10.6 GB and was killed (orch
 December 08:37). After the merge, run the check that commit adds (many models opened in one tab).
 Size S to verify. Helps: teacher (a lesson opens many models). State: on branch `wp/M6c` (`21ac8674`).
 
-**3.7 Dragging the globe in a large collaboration's view runs at 15 to 20 frames a second.**
-Evidence: `docs/atlas-worklog/INTEGRATION_ISSUES.md` row 35, open since September; the comment at
-`tests/browser_atlas.cjs` line 3043. Not measured again since: the test machine has no graphics card.
-Size M. Helps: teacher, newcomer. State: open.
+**3.7 Dragging the globe in a large collaboration's view has not been measured on a real graphics card
+since it was improved.**
+Evidence: it ran at 15 to 20 frames a second in September. A fix (grouped markers, fewer arcs) made it 1.5
+to 1.9 times faster on the test machine, which has no graphics card; the expected 30 to 40 was never
+measured (`docs/atlas-worklog/REVIEW_performance.md`, "Closure of P1-3"). `INTEGRATION_ISSUES.md` row 35
+still says "open". The main suite's check at `tests/browser_atlas.cjs` line 3041 asks for 30 frames a
+second on a real card: run it once on one.
+Size S. Helps: teacher, newcomer. State: open; it needs a machine with a graphics card (question 4).
 
 ### The build and its checks
 
 **3.8 The validator prints 1,908 warnings, and 1,479 of them say nothing useful.**
 Evidence: `python -m hepgraph.atlas.validate --build-date 2026-12-22`: `derived-field` 1,287 (a field the
 build ignores is still written in the record) and `experiment-without-active-beam` 192 (it fires for
-experiments that use no beam at all: ADMX, ACT, ABRACADABRA). Real findings, such as items 1.13 and 2.14,
+experiments that use no beam at all: ADMX, ACT, ABRACADABRA). Real findings, such as items 1.15 and 2.15,
 are buried under them. The builder also still warns that `atlas.json` is "over the pilot budget of
 400000 bytes", a budget dropped long ago (`hepgraph/atlas/build.py` line 1902).
 Size M. Helps: maintainer. State: open.
@@ -518,7 +565,8 @@ Size M. Helps: teacher. State: on branch `wp/W6` (not committed).
 **4.4 More detector outlines.**
 Evidence: `docs/atlas-worklog/walk-in/SHELL_COUNT.md`: 60 candidates were handed back with no outline and
 41 outlines draw one part only; about 56 collider and spectrometer candidates were never tried. In
-progress: `wp/S9b` (ANTARES, MACE, Whipple 10 m, MiniCLEAN's tank), `wp/S2e` (NA35, WA97) and 22 more
+progress: `wp/S9b` (ANTARES, MACE, Whipple 10 m, one KM3NeT ARCA block, one CTAO telescope, MiniCLEAN's
+tank), `wp/S2e` (KOTO, KOTO II, LHCf, NA35, NA64, SpinQuest, WA97) and 22 more
 research batches waiting for a slot. The radiochemical tanks (Homestake, SAGE, GALLEX) are allowed since
 decision 45 and are on no branch yet.
 Size L. Helps: newcomer, physicist. State: partly on branches; the rest open.
@@ -626,6 +674,11 @@ characters); ten sources are cited by nothing (`uncited-source`); builders' shor
 notes (question 1).
 Size S. Helps: maintainer. State: open.
 
+**4.21 Re-importing institutions would bring type keys back into their summaries.**
+Evidence: `scripts/atlas_import.py` line 670 still writes "national_laboratory (ROR ...)"; commit
+`004bbb70` reworded exactly that in 1,482 institution files. No reader sees it until someone re-imports.
+Size S. Helps: maintainer. State: open.
+
 ---
 
 ## Questions for the owner
@@ -644,11 +697,11 @@ Decisions an agent asked for that nobody answered, or that only you can give.
    archive refuse automated reading (ATLAS and LHCb design reports, IMB 1983, ADMX 1998, Bugey-3, CDHS,
    CCFR). Options: you put the PDFs in the shared cache and we quote from them; for an old paper, allow a
    quote from its abstract as the open index OpenAlex holds it; leave these parts and points out (today).
-4. **Real devices.** Nothing was tried on a real phone, in Safari or Firefox, with a screen reader, or in
-   a headset. Options: allow WebKit and Firefox to be installed in the build machine; try a short
+4. **Real devices.** Nothing was tried on a real phone, a computer with a graphics card, in Safari or
+   Firefox, with a screen reader, or in a headset. Options: allow WebKit and Firefox to be installed in the build machine; try a short
    checklist yourself on your own devices; leave it untested and say so (today). Headset mode stays
    unbuilt unless you can test it.
-5. **"Over 5,500 members."** Should a card say "over" or "about" when the source does (item 1.9), or keep
+5. **"Over 5,500 members."** Should a card say "over" or "about" when the source does (item 1.11), or keep
    the bare number with "≈" on round hundreds (today)?
 6. **One old commit subject begins with a product's name** (`git log -1 --format=%s f2a086d9`). The house
    rules allow no such name outside the attribution lines, and they also forbid rewriting history.
@@ -658,7 +711,7 @@ Decisions an agent asked for that nobody answered, or that only you can give.
    `/S9a-scratch`; copies of fetched papers and small scripts). Agents were refused permission to remove
    them. Options: you delete them; you allow an agent to.
 8. **A short address for the SNOLAB ride.** Should `/atlas/view/shaft/snolab` lead to the ride (item
-   2.13), or is the full address enough?
+   2.14), or is the full address enough?
 
 Decided by the orchestrator in your place; say so if you would decide otherwise: the three.js warning is
 accepted (item 3.5); on a phone the card keeps the order status, numbers, bar, sentence, which puts the
