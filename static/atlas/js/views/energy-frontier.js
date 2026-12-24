@@ -63,7 +63,7 @@ export function mount(ctx) {
   const todayCount = allPoints.filter((point) => point.kind === 'today').length;
 
   const historicalSubtitle=`${rows.length} accelerators · ${allPoints.length} points · energy against the year each energy began to apply`;
-  host.setSubtitle(questionEntry?'Same total E per moving proton':historicalSubtitle);
+  host.setSubtitle(questionEntry?'A proton on a target at rest, or two beams head-on':historicalSubtitle);
 
   // ---- the sentence a newcomer can read
   const colliderPoints = allPoints.filter((point) => point.machine.collider);

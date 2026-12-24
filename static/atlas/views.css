@@ -1260,6 +1260,10 @@ body.is-presenting.is-view-route .bs-stat-value {
   border-collapse: collapse;
   font-size: var(--text-sm);
 }
+.collision-answer-first {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
 .ch-picked:not(:empty) {
   display: flex;
   flex-wrap: wrap;
