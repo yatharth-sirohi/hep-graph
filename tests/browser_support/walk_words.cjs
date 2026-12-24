@@ -5,6 +5,8 @@
    It knows the agreed words, not the code that writes them. */
 
 const LABELS = { centre: 'Distance from the centre', beam: 'Place along the beam' };
+// the button that starts the walk, as it reads before the walk begins
+const BUTTONS = { centre: 'Walk in from the centre', beam: 'Walk along the beam' };
 
 /** What is wrong between the line, the slider's text, its aria-valuetext and its label; or null. */
 function walkWordsDisagree({ line, text, aria, label }) {
@@ -25,4 +27,12 @@ function walkWordsDisagree({ line, text, aria, label }) {
   return said[1] === want ? null : `the slider says "${said[1]}" under the line "${line}"`;
 }
 
-module.exports = { LABELS, walkWordsDisagree };
+/** What is wrong between the button that starts the walk and the slider's label; or null. A
+ * walk along a beam does not start "from the centre" (backlog 1.8). */
+function walkButtonDisagrees({ button, label }) {
+  const kind = Object.keys(LABELS).find((key) => LABELS[key] === label);
+  if (!kind) return `the slider is labelled "${label}"`;
+  return button === BUTTONS[kind] ? null : `the button reads "${button}" above a slider labelled "${label}"`;
+}
+
+module.exports = { BUTTONS, LABELS, walkButtonDisagrees, walkWordsDisagree };

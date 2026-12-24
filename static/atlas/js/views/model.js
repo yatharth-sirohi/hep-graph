@@ -7,7 +7,8 @@
 import * as state from '../state.js';
 import { renderEvidenceItem } from '../provenance.js';
 import {
-  WORDS, enlargedWords, announceLayer, beamZero, legendRoles, modelSubtitle, modelTitle, stageLabel, walkLabel, walkNote, walkText, whereWords,
+  WORDS, enlargedWords, announceLayer, beamZero, legendRoles, modelSubtitle, modelTitle, stageLabel, walkButtonWords, walkLabel, walkNote,
+  walkText, whereWords,
 } from '../model3d/describe.js';
 import { defaultFigures, figureWords, nextFigures } from '../model3d/figure-sizes.js';
 import { createLayerList, createLayerPanel, evidenceDetails, h, layerClaims } from '../model3d/layer-list.js';
@@ -102,7 +103,7 @@ export async function mount(ctx) {
     return el;
   };
   const cutButton = button('m3-cut', WORDS.cut, () => toggleCut());
-  const walkButton = button('m3-walk', WORDS.walk, () => toggleWalk());
+  const walkButton = button('m3-walk', walkButtonWords(bundle), () => toggleWalk());
   const figureButton = button('m3-building', figureWords(figures, size), () => toggleFigures());
   const homeButton = button('m3-home', WORDS.reset, () => reset());
   const timelapse = hasTimelapse(bundle) ? createTimelapse({
@@ -225,7 +226,7 @@ export async function mount(ctx) {
     cutButton.disabled = walk !== null && Boolean(stage);
     figureButton.disabled = walk !== null && Boolean(stage);
     figureButton.textContent = figureWords(figures, size);
-    walkButton.textContent = walk === null || !stage ? WORDS.walk : WORDS.stepOutside;
+    walkButton.textContent = walk === null || !stage ? walkButtonWords(bundle) : WORDS.stepOutside;
     slider.hidden = walk === null || !stage;
     whereLine.hidden = slider.hidden;
     walkingNote.hidden = slider.hidden || !bundle.layers.some((l) => l.geom.closed || l.role === 'target_volume');

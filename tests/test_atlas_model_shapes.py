@@ -520,6 +520,7 @@ console.log(JSON.stringify([
   D.walkText(4.7, tank, 'facing'), D.walkText(4.7, tank, 'inside'),
   D.walkText(14, { name: 'Muon station M1' }, 'facing', D.beamZero(lhcb)),
   D.walkNote(14, 'facing', D.beamZero(lhcb)), D.walkLabel(lhcb), D.beamZero({ template: 'collider-barrel' }),
+  D.walkButtonWords(lhcb), D.walkButtonWords({ template: 'collider-barrel' }),
 ]));
 """, _bundles())
     assert got == [
@@ -529,6 +530,8 @@ console.log(JSON.stringify([
         "Seen from beside the beam line, looking at a point 14 m from the collision point.",
         "Place along the beam",
         None,
+        "Walk along the beam",
+        "Walk in from the centre",
     ]
 
 

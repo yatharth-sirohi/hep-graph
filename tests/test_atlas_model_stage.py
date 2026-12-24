@@ -494,6 +494,35 @@ def test_every_model_walked_down_a_beam_names_its_own_zero_point():
     assert zeros["lhcb"] == "the collision point" and zeros["katrin"] == "the centre of the main spectrometer"
 
 
+def test_the_walk_button_names_the_walk_the_model_has():
+    """On a spectrometer the walk runs beside the beam line from the model's zero point on, so
+    its button reads "Walk along the beam"; every other model's reads "Walk in from the
+    centre". The view takes the words from describe.js, and the browser judge knows the pairs."""
+    records = [json.loads(path.read_text(encoding="utf-8")) for path in sorted((DATA / "models").glob("*.json"))]
+    records = [r for r in records if r.get("template")]
+    got = _node("const D = await import(" + json.dumps((MODEL3D / "describe.js").as_uri()) + ");\n"
+                "const { BUTTONS, walkButtonDisagrees } = (await import("
+                + json.dumps((SUPPORT / "walk_words.cjs").as_uri()) + ")).default;\n"
+                "const said = input.map((m) => ({ button: D.walkButtonWords(m), label: D.walkLabel(m) }));\n"
+                "console.log(JSON.stringify({ said, wrong: said.map(walkButtonDisagrees), BUTTONS, faults: ["
+                "{ button: BUTTONS.centre, label: D.walkLabel(input[0]) }, "
+                "{ button: BUTTONS.beam, label: 'Distance from the centre' }, "
+                "{ button: BUTTONS.beam, label: 'Distance' }].map(walkButtonDisagrees) }));",
+                [{"template": r["template"], "frame": r.get("frame")}
+                 for r in sorted(records, key=lambda r: not str(r["template"]).endswith("-spectrometer"))])
+    beams = sum(str(r["template"]).endswith("-spectrometer") for r in records)
+    assert beams >= 16 and len(records) - beams >= 150
+    assert got["BUTTONS"] == {"centre": "Walk in from the centre", "beam": "Walk along the beam"}
+    assert [row["button"] for row in got["said"]] == (["Walk along the beam"] * beams
+                                                      + ["Walk in from the centre"] * (len(records) - beams))
+    assert got["wrong"] == [None] * len(records)
+    assert all(isinstance(reason, str) and reason for reason in got["faults"]), got["faults"]
+    view = (MODEL3D.parent / "views" / "model.js").read_text(encoding="utf-8")
+    assert "button('m3-walk', walkButtonWords(bundle), " in view
+    assert "walk === null || !stage ? walkButtonWords(bundle) : WORDS.stepOutside" in view
+    assert "WORDS.walk" not in view.replace("WORDS.walking", ""), "the view asks describe.js for the button's words"
+
+
 def test_the_judge_of_the_walk_words_refuses_each_fault_the_reviews_found():
     fine = [
         ("You are inside the hadron calorimeter, barrel.", "2.3 m, in the hadron calorimeter, barrel", CENTRE),

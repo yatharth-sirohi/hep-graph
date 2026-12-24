@@ -11,7 +11,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium, webkit, firefox } = require('playwright');
-const { LABELS, walkWordsDisagree } = require('./browser_support/walk_words.cjs');
+const { LABELS, walkButtonDisagrees, walkWordsDisagree } = require('./browser_support/walk_words.cjs');
 
 const base = process.env.HEP_URL || 'http://127.0.0.1:8790';
 const engine = process.env.HEP_BROWSER || 'chromium';
@@ -39,8 +39,13 @@ const STEPS = [0, 25, 50, 75, 100];
       try {
         await page.goto(`${base}/atlas/view/model/${slug}`);
         await page.waitForFunction(() => window.__hepAtlasModel?.state.ready);
+        // the button names the walk this model has: along the beam, or in from the centre
+        const button = await page.locator('#m3-walk').textContent();
         await page.locator('#m3-walk').click();
         await page.waitForFunction(() => window.__hepAtlasModel.state.walk !== null);
+        const start = walkButtonDisagrees({ button, label: await page.locator('label[for="m3-distance"]').textContent() });
+        console.log(`BUTTON ${slug} | ${size} | ${button}`);
+        if (start) wrong.push(`${slug} at ${size}: ${start}`);
         for (const at of STEPS) {
           await page.locator('#m3-distance').fill(String(at));
           await page.waitForFunction((walk) => window.__hepAtlasModel.state.walk === walk, at / 100);

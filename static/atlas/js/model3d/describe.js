@@ -11,6 +11,7 @@ export const WORDS = Object.freeze({
   lead: 'Drag to turn it. Choose a part to see what it does and where its size comes from.',
   cut: 'Cut open',
   walk: 'Walk in from the centre',
+  walkBeam: 'Walk along the beam',
   stepOutside: 'Step outside',
   showBuilding: 'Show bus and building',
   hideBuilding: 'Hide bus and building',
@@ -201,6 +202,10 @@ export function beamZero(bundle) {
   const words = bundle.frame?.origin?.split(/[.;](?:\s|$)/)[0];
   return words ? words[0].toLowerCase() + words.slice(1) : 'the zero of the model';
 }
+
+/** The words on the button that starts the walk. Down a spectrometer's beam the walk runs
+ * beside the beam line, from the model's zero point on: it does not start from a centre. */
+export const walkButtonWords = (bundle) => (beamZero(bundle) ? WORDS.walkBeam : WORDS.walk);
 
 /** The label of the walk's slider. */
 export const walkLabel = (bundle) => (beamZero(bundle) ? 'Place along the beam' : WORDS.distanceLabel);
