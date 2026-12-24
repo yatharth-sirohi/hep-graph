@@ -38,7 +38,7 @@
   "feature_type": "ring",
   "geometry": {
     "confidence": "approximate",
-    "locator": "OSM way 309914733, timestamp_osm_base 2026-09-18T20:18:05Z",
+    "locator": "OSM way 309914733, map data as of 2026-09-18T20:18:05Z",
     "note": "Kept 'approximate': the cross-check figure (157.1 m) is my own computation from a published radius, not a directly published circumference.",
     "sources": [
       "src:geo-cern-osm-psb-way",
@@ -190,7 +190,7 @@
     "website": null
   },
   "map_id": "map:cern",
-  "method": "OpenStreetMap way 309914733 (highway=corridor, tunnel=yes, layer=-1), used verbatim. Expected circumference for the check is the ~157 m that CERN's PSB operations page prints for each of the four rings (the CERN Courier radius of 25 m, 2*pi*25 = 157.08 m, agrees); confidence is left at 'approximate' because the OSM way is a tunnel corridor, not a surveyed ring.",
+  "method": "OpenStreetMap way 309914733 (highway: corridor, tunnel, layer: -1), used verbatim. Expected circumference for the check is the ~157 m that CERN's PSB operations page prints for each of the four rings (the CERN Courier radius of 25 m, 2*pi*25 = 157.08 m, agrees); confidence is left at 'approximate' because the OSM way is a tunnel corridor, not a surveyed ring.",
   "name": "PS Booster tunnel, full ring",
   "notes": [],
   "osm": {

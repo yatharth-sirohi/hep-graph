@@ -43,7 +43,7 @@
   },
   "name": "FENICE detector",
   "notes": [
-    "The detector technology is not described in the sources fetched, so `technology` is null."
+    "The detector technology is not described in the sources consulted, so `technology` is null."
   ],
   "parent_detector_id": null,
   "placements": [
@@ -51,7 +51,7 @@
       "confidence": "approximate",
       "end": "1993-04-26",
       "locator": "INFN-LNF ADONE history page",
-      "note": "Campus-grade placement: no fetched source locates the ADONE experimental straight sections; the marker is the LNF campus point. The ADONE building later housed DAΦNE.",
+      "note": "Campus-grade placement: no source consulted locates the ADONE experimental straight sections; the marker is the LNF campus point. The ADONE building later housed DAΦNE.",
       "quote": "Four out of the 12 avalaible straight sections could host the experimental detectors devoted to the study of the beam collision products.",
       "role": "main",
       "site_id": "site:infn-lnf-frascati",
@@ -71,8 +71,8 @@
   "status": "completed",
   "subsystems": [],
   "summary": {
-    "plain": "The FENICE detector at ADONE, built to detect neutron-antineutron pairs from electron-positron annihilation near threshold. The sources fetched do not describe its components.",
-    "technical": "FENICE detector: technology not described in the sources fetched (the INFN-LNF page shows a picture only)."
+    "plain": "The FENICE detector at ADONE, built to detect neutron-antineutron pairs from electron-positron annihilation near threshold. The sources consulted do not describe its components.",
+    "technical": "FENICE detector: technology not described in the sources consulted (the INFN-LNF page shows a picture only)."
   },
   "technology": null,
   "technology_class": "general_purpose_collider",

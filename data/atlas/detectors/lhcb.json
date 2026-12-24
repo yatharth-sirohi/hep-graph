@@ -16,8 +16,8 @@
       "confidence": "uncertain",
       "end": "2008-09",
       "label": "construction and installation",
-      "locator": "INSPIRE experiment record 1110643, fields date_approved and date_completed",
-      "note": "Mirrors experiment:lhcb's construction interval. Confidence is 'uncertain': experiment:lhcb's matching interval note explains why INSPIRE's date_completed field ('2008-09') should not be taken at face value for an active, non-terminal experiment (ATLAS's and LHCf's records show the placeholder '9999' in the same field).",
+      "locator": "INSPIRE experiment record 1110643, approval date and end date fields",
+      "note": "Mirrors experiment:lhcb's construction interval. Confidence is 'uncertain': experiment:lhcb's matching interval note explains why INSPIRE's end date field ('2008-09') should not be taken at face value for an active, non-terminal experiment (ATLAS's and LHCf's records show the placeholder '9999' in the same field).",
       "sources": [
         "src:colliders-lhc-lhcb-inspire-experiment-record"
       ],
@@ -33,7 +33,7 @@
         "note": "Ends at the LHC-wide start of Long Shutdown 3 (June 2026); LHCb cannot record collisions the LHC is not delivering."
       },
       "label": "operating",
-      "locator": "INSPIRE experiment record 1110643, field date_started",
+      "locator": "INSPIRE experiment record 1110643, start date field",
       "note": "The detector has recorded data (with the Upgrade I replacement of its tracking/trigger subsystems in 2019-2023) continuously since first collisions; see experiment:lhcb for the full run/shutdown history.",
       "sources": [
         "src:colliders-lhc-lhcb-inspire-experiment-record"
@@ -137,7 +137,7 @@
       "dimension": "mass",
       "display": "5600 t",
       "locator": "CERN LHCb experiment page, \"LHCb\" overview paragraph",
-      "note": "Sources disagree: lhcb-outreach.web.cern.ch's own detector page gives '4,500 tonne'; see the experiment:lhcb key_specs note. The 5600 t figure is the CERN experiment page's.",
+      "note": "Sources disagree: lhcb-outreach.web.cern.ch's own detector page gives '4,500 tonne'; see the experiment:lhcb key figures note. The 5600 t figure is the CERN experiment page's.",
       "quote": "The 5600-tonne LHCb detector is made up of a forward spectrometer and planar detectors.",
       "sources": [
         "src:lep-cern-lhcb-experiment-page"

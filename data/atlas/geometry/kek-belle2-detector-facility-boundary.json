@@ -11,7 +11,7 @@
   "feature_type": "boundary",
   "geometry": {
     "confidence": "approximate",
-    "locator": "OSM way 560185030, timestamp_osm_base 2026-09-18T22:22:35Z",
+    "locator": "OSM way 560185030, map data as of 2026-09-18T22:22:35Z",
     "note": "OSM landuse polygon alone; context feature, broader than geometry:kek-tsukuba-hall's own building footprint.",
     "sources": [
       "src:geo-kek-osm-belle2-facility"
@@ -84,7 +84,7 @@
     "website": null
   },
   "map_id": "map:kek",
-  "method": "OpenStreetMap landuse=industrial way 560185030, name 'Belle II Detector Facility', used verbatim.",
+  "method": "OpenStreetMap landuse: industrial way 560185030, name 'Belle II Detector Facility', used verbatim.",
   "name": "Belle II Detector Facility (industrial landuse zone)",
   "notes": [
     "Context feature only (entity_id null), to avoid double-accounting site:kek-tsukuba-belle-ii (already drawn via geometry:kek-tsukuba-hall)."

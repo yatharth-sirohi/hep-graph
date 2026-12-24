@@ -34,8 +34,8 @@
       "confidence": "verified",
       "end": null,
       "label": "proposed",
-      "locator": "INSPIRE experiment record 1110249, field date_proposed",
-      "note": "Day-precision date from the INSPIRE experiment record's date_proposed field.",
+      "locator": "INSPIRE experiment record 1110249, proposal date field",
+      "note": "Day-precision date from the INSPIRE experiment record's proposal date field.",
       "sources": [
         "src:axions-cast-inspire-experiment"
       ],
@@ -47,8 +47,8 @@
       "confidence": "verified",
       "end": null,
       "label": "approved",
-      "locator": "INSPIRE experiment record 1110249, field date_approved",
-      "note": "Day-precision date from the INSPIRE experiment record's date_approved field.",
+      "locator": "INSPIRE experiment record 1110249, approval date field",
+      "note": "Day-precision date from the INSPIRE experiment record's approval date field.",
       "sources": [
         "src:axions-cast-inspire-experiment"
       ],
@@ -60,7 +60,7 @@
       "confidence": "verified",
       "end": "2022-12-31",
       "label": "data taking",
-      "locator": "INSPIRE experiment record 1110249, fields date_started / date_completed",
+      "locator": "INSPIRE experiment record 1110249, start date / end date fields",
       "note": "Day-precision dates from the INSPIRE experiment record's date_started/date_completed fields, which follow the CERN Greybook record (data taking ended).",
       "sources": [
         "src:axions-cast-inspire-experiment"
@@ -123,7 +123,7 @@
   },
   "name": "CAST",
   "notes": [
-    "The magnet field (9 T) and length (10 m) in key_specs come from the description field of the cited INSPIRE experiment record (checked 2026-09-17)."
+    "The magnet field (9 T) and length (10 m) in the key figures come from the description field of the cited INSPIRE experiment record (checked 2026-09-17)."
   ],
   "physics_goals": [
     {

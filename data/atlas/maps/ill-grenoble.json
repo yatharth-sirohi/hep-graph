@@ -36,7 +36,7 @@
   "name": "Institut Laue-Langevin — reactor building and guide halls on the EPN campus",
   "notes": [
     "No accelerator or beamline record exists for ILL; the guide halls depict facility:ill-grenoble.",
-    "The ILL's neutron guides and beam tubes between the reactor and the guide halls are not mapped in any fetched source and are not drawn."
+    "The ILL's neutron guides and beam tubes between the reactor and the guide halls are not mapped in any source consulted and are not drawn."
   ],
   "schema": "hep-atlas/0.2",
   "schematics": [],
@@ -58,7 +58,7 @@
     {
       "backlog": "Find a Ricochet installation drawing or paper that gives the CryoCube room position or its bearing from the core (the Ricochet commissioning paper or an ILL experimental-area plan), then place it on the circle of radius 8.8 m about the core cylinder drawn here.",
       "entity_id": "detector:ricochet-cryocube",
-      "reason": "Ricochet CryoCube: sourced only as 8.8 m from the reactor core ('8.8 meters away from the 58 MW research nuclear reactor core'). That fixes a distance, not a position: no fetched source gives the bearing or room, so the detector can lie anywhere on a 8.8 m circle about the core and is not drawn. Its site, the reactor building, is drawn.",
+      "reason": "Ricochet CryoCube: sourced only as 8.8 m from the reactor core ('8.8 meters away from the 58 MW research nuclear reactor core'). That fixes a distance, not a position: no source consulted gives the bearing or room, so the detector can lie anywhere on a 8.8 m circle about the core and is not drawn. Its site, the reactor building, is drawn.",
       "sources": [
         "src:cevns-ricochet-fast-neutron-2022"
       ],

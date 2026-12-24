@@ -28,7 +28,7 @@
   "feature_type": "other",
   "geometry": {
     "confidence": "approximate",
-    "locator": "OSM node/664910895 v3 (2026-10-08T06:05:59Z); extract: OSM API map call, bbox -110.970,31.662,-110.935,31.690, fetched 2026-10-25T10:39:02Z",
+    "locator": "OSM node/664910895 v3 (2026-10-08T06:05:59Z); extract: OSM API map call, bbox -110.970,31.662,-110.935,31.690, read 2026-10-25",
     "note": "OpenStreetMap point (rank 11), so confidence is capped at approximate. The distance checks use a 7 % tolerance, which is what a 10-15 m placement error on a 100 m spacing amounts to; the published spacings are integers read from labels on an aerial photograph.",
     "sources": [
       "src:geo-arrays2-veritas-osm-t1",
@@ -54,7 +54,7 @@
     "website": null
   },
   "map_id": "map:fred-lawrence-whipple-observatory",
-  "method": "OpenStreetMap node 664910895 (man_made=telescope, name=VERITAS, ref=1, telescope:diameter=12), a single point used verbatim. The node's position is the mapper's placement of the telescope, traced from aerial imagery (source=yahoo); the tracing accuracy on a 12 m dish is taken as 15 m. T1 stands at its position after the 2009 relocation (the OSM T1-T4 distance is 172 m, not the 35 m of the old layout). Distance checks measure this node against the neighbours named in Figure 1 of Perkins and Maier 2009.",
+  "method": "OpenStreetMap node 664910895 (mapped as VERITAS telescope number 1, 12 m across), a single point used verbatim. The node's position is the mapper's placement of the telescope, traced from aerial imagery (the map says it used Yahoo imagery); the tracing accuracy on a 12 m dish is taken as 15 m. T1 stands at its position after the 2009 relocation (the OSM T1-T4 distance is 172 m, not the 35 m of the old layout). Distance checks measure this node against the neighbours named in Figure 1 of Perkins and Maier 2009.",
   "name": "VERITAS telescope T1 (12 m)",
   "notes": [
     "T1 was relocated in summer 2009 (Perkins and Maier 2009); this point is its position after the move."

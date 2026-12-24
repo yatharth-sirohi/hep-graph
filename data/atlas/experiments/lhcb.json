@@ -63,8 +63,8 @@
       "confidence": "verified",
       "end": "1998-09-17",
       "label": "Letter of Intent",
-      "locator": "INSPIRE experiment record 1110643, field date_proposed; lhcb-outreach 30th-anniversary article",
-      "note": "End = the INSPIRE experiment record's date_approved.",
+      "locator": "INSPIRE experiment record 1110643, proposal date field; lhcb-outreach 30th-anniversary article",
+      "note": "End = the INSPIRE experiment record's approval date.",
       "quote": "In August 1995 a Letter of Intent was submitted for the LHCb experiment, the world's first dedicated B-physics experiment exploiting the unique potential of high-energy hadron-hadron collisions.",
       "sources": [
         "src:colliders-lhc-lhcb-inspire-experiment-record",
@@ -78,8 +78,8 @@
       "confidence": "uncertain",
       "end": "2008-09",
       "label": "construction and installation",
-      "locator": "INSPIRE experiment record 1110643, fields date_approved and date_completed",
-      "note": "Start = date_approved (1998-09-17). End = INSPIRE's date_completed field, which reads '2008-09'. That field is not a routine construction-milestone field: on ATLAS's INSPIRE record (1108541) and on LHCf's (1126263) the same field reads '9999', which both records treat as INSPIRE's placeholder for 'ongoing, not completed' rather than a real date. LHCb is likewise an active, non-terminal experiment, so a literal 'completed' date is implausible; the value is most likely either an INSPIRE data-entry anomaly or a differently scoped milestone (for example detector installation or construction complete, consistent with first collisions 14 months later). No source independent of this one INSPIRE field corroborates a September 2008 construction-complete date for LHCb, so confidence is 'uncertain' and the interval is given the non-terminal status 'construction', not 'completed'; it must not be read as asserting that LHCb completed in 2008. The LHCb JINST detector paper or an LHCb-specific installation announcement would settle it.",
+      "locator": "INSPIRE experiment record 1110643, approval date and end date fields",
+      "note": "Start = approval date (1998-09-17). End = INSPIRE's end date field, which reads '2008-09'. That field is not a routine construction-milestone field: on ATLAS's INSPIRE record (1108541) and on LHCf's (1126263) the same field reads '9999', which both records treat as INSPIRE's placeholder for 'ongoing, not completed' rather than a real date. LHCb is likewise an active, non-terminal experiment, so a literal 'completed' date is implausible; the value is most likely either an INSPIRE data-entry anomaly or a differently scoped milestone (for example detector installation or construction complete, consistent with first collisions 14 months later). No source independent of this one INSPIRE field corroborates a September 2008 construction-complete date for LHCb, so confidence is 'uncertain' and the interval is given the non-terminal status 'construction', not 'completed'; it must not be read as asserting that LHCb completed in 2008. The LHCb JINST detector paper or an LHCb-specific installation announcement would settle it.",
       "sources": [
         "src:colliders-lhc-lhcb-inspire-experiment-record"
       ],
@@ -91,8 +91,8 @@
       "confidence": "verified",
       "end": "2009-11-23",
       "label": "commissioning and first collisions",
-      "locator": "INSPIRE experiment record 1110643, field date_started",
-      "note": "date_started (2009-11-23) matches the LHC-wide first collisions date also used for experiment:atlas.",
+      "locator": "INSPIRE experiment record 1110643, start date field",
+      "note": "Start date (2009-11-23) matches the LHC-wide first collisions date also used for experiment:atlas.",
       "sources": [
         "src:colliders-lhc-lhcb-inspire-experiment-record"
       ],
@@ -218,7 +218,7 @@
         "dimension": "mass",
         "display": "5600 t",
         "locator": "INSPIRE experiment record 1110643, field description (verbatim CERN wording, also on home.cern)",
-        "note": "LHCb's outreach site gives its own detector page's mass as '4,500 tonne' without a breakdown. This record uses the 5600 t figure because both the INSPIRE experiment registry and home.cern state it verbatim, whereas the outreach-page figure could not be confirmed with a verbatim quote; the two figures are not reconciled.",
+        "note": "LHCb's outreach site gives its own detector page's mass as '4,500 tonne' without a breakdown. This page uses the 5600 t figure because both the INSPIRE experiment registry and home.cern state it verbatim, whereas the outreach-page figure could not be confirmed with a verbatim quote; the two figures are not reconciled.",
         "quote": "The 5600-tonne LHCb detector is made up of a forward spectrometer and planar detectors.",
         "sources": [
           "src:colliders-lhc-lhcb-inspire-experiment-record",
@@ -284,7 +284,7 @@
   "notes": [
     "A joint CMS+LHCb result, result:cms-lhcb-bs-to-mumu-observation-2015 (the 2015 observation of the rare decay Bs⁰→μ⁺μ⁻), has its own record and is not duplicated here.",
     "CERN Greybook was not consulted (external.greybook is null); INSPIRE experiment record 1110643 was used instead (Greybook and the INSPIRE experiment record share source rank 3).",
-    "Pseudorapidity coverage, dipole magnet field integral and RICH/VELO technical specs were sought (LHCb outreach detector page, JINST detector paper), but the JINST PDF was blocked by CERN's bot protection and exceeded the fetch size limit at its mirror; only the abstract was retrieved, via the INSPIRE literature API. These specs are left out rather than guessed."
+    "Pseudorapidity coverage, dipole magnet field integral and RICH/VELO technical specs were sought (LHCb outreach detector page, JINST detector paper), but the JINST PDF was blocked by CERN's bot protection and exceeded the reading size limit at its mirror; only the abstract was retrieved, via the INSPIRE literature API. These specs are left out rather than guessed."
   ],
   "physics_goals": [
     {

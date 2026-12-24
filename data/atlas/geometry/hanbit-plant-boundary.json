@@ -12,7 +12,7 @@
   "geometry": {
     "confidence": "approximate",
     "locator": "OSM way 387266330 as of 2026-06-01T08:52:28Z",
-    "note": "OSM's power=plant boundary polygon for the Hanbit Nuclear Power Plant campus, drawn for surface context only; it is not a claim about either RENO detector hall (both are underground, offset from this boundary -- see geometry:reno-near-detector and geometry:reno-far-detector).",
+    "note": "OSM's power: plant boundary polygon for the Hanbit Nuclear Power Plant campus, drawn for surface context only; it is not a claim about either RENO detector hall (both are underground, offset from this boundary -- see geometry:reno-near-detector and geometry:reno-far-detector).",
     "sources": [
       "src:geo-reactors-osm-hanbit-reactors"
     ],
@@ -380,7 +380,7 @@
     "website": null
   },
   "map_id": "map:yonggwang-hanbit-reactor-site",
-  "method": "OpenStreetMap way 387266330 (power=plant, name '한빛원자력발전소' / Hanbit Nuclear Power Plant), nodes kept verbatim from an Overpass extract.",
+  "method": "OpenStreetMap way 387266330 (power: plant, name '한빛원자력발전소' / Hanbit Nuclear Power Plant), nodes kept verbatim from an Overpass extract.",
   "name": "Hanbit Nuclear Power Plant campus boundary",
   "notes": [
     "Context feature only (entity_id null); site-level accounting for site:reno-near-detector and site:reno-far-detector comes from their own derived hall-point features (geometry:reno-near-detector, geometry:reno-far-detector), not this campus boundary."

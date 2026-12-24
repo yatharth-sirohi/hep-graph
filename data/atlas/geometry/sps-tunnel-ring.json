@@ -36,7 +36,7 @@
   "feature_type": "ring",
   "geometry": {
     "confidence": "approximate",
-    "locator": "OSM way 66473762, timestamp_osm_base 2026-09-18T20:18:05Z; CERN 'The Super Proton Synchrotron' page",
+    "locator": "OSM way 66473762, map data as of 2026-09-18T20:18:05Z; CERN 'The Super Proton Synchrotron' page",
     "note": "Kept 'approximate' despite a passing length check: the OSM way's own 'source' tag says it is a fitted circle through surface access points, not a walked/surveyed trace of the tunnel.",
     "sources": [
       "src:geo-cern-osm-sps-way",
@@ -332,7 +332,7 @@
     "website": null
   },
   "map_id": "map:cern",
-  "method": "OpenStreetMap way 66473762 (highway=corridor, tunnel=yes, layer=-4), used verbatim. The way's own 'source' tag reads: 'A regular circle set as close as possible to intersect each surface site on the collider route. Surface sites drawn in from Yahoo! aerial imagery.' -- i.e. this is a mapper-fitted circle constrained by visible surface access points, not a direct survey trace of the tunnel walls. accuracy_m widened to 30 m (ring-road/fitted-circle tier) to reflect this, and confidence is kept at 'approximate' rather than 'verified' even though the length check passes, because the shape itself documents that it is a fit, not a trace.",
+  "method": "OpenStreetMap way 66473762 (highway: corridor, tunnel, layer: -4), used verbatim. The way's own 'source' tag reads: 'A regular circle set as close as possible to intersect each surface site on the collider route. Surface sites drawn in from Yahoo! aerial imagery.' -- i.e. this is a mapper-fitted circle constrained by visible surface access points, not a direct survey trace of the tunnel walls. The stated accuracy widened to 30 m (ring-road/fitted-circle tier) to reflect this, and confidence is kept at 'approximate' rather than 'verified' even though the length check passes, because the shape itself documents that it is a fit, not a trace.",
   "name": "SPS tunnel, full ring",
   "notes": [],
   "osm": {

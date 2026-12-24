@@ -7,7 +7,7 @@
   "formation": {
     "confidence": "uncertain",
     "locator": "detector/run description",
-    "note": "No fetched source states an explicit collaboration formation date. '1990' is the experiment's own sourced operational start (KARMEN 1), used here only as a lower bound, not as a formation date; the collaboration necessarily formed no later than this.",
+    "note": "No source consulted states an explicit collaboration formation date. '1990' is the experiment's own sourced operational start (KARMEN 1), used here only as a lower bound, not as a formation date; the collaboration necessarily formed no later than this.",
     "sources": [
       "src:karmen-prd-2002-numubar-nuebar-limits"
     ],
@@ -23,7 +23,7 @@
       "end": null,
       "label": "collaboration",
       "locator": "detector/run description",
-      "note": "True formation date not sourced; start is a lower bound taken from the sourced start of KARMEN 1 data taking. The collaboration is not known to still exist; no fetched source states a dissolution date, so end is left null rather than guessed (the experiment itself is 'completed' as of March 2001).",
+      "note": "True formation date not sourced; start is a lower bound taken from the sourced start of KARMEN 1 data taking. The collaboration is not known to still exist; no source consulted states a dissolution date, so end is left null rather than guessed (the experiment itself is 'completed' as of March 2001).",
       "quote": "since 1990",
       "sources": [
         "src:karmen-prd-2002-numubar-nuebar-limits"
@@ -39,7 +39,7 @@
   },
   "name": "KARMEN Collaboration",
   "notes": [
-    "Membership counts are left null: no fetched source states an official institution/member count for the collaboration. The 1998 PRC paper's ~25 named authors are affiliations on one publication, not an official roster; no count is taken from them.",
+    "Membership counts are left null: no source consulted states an official institution/member count for the collaboration. The 1998 PRC paper's ~25 named authors are affiliations on one publication, not an official roster; no count is taken from them.",
     "No leadership list is recorded in the Atlas for this collaboration."
   ],
   "schema": "hep-atlas/0.2",

@@ -51,7 +51,7 @@
       "confidence": "verified",
       "end": "1978-06-29",
       "label": "proposal",
-      "locator": "INSPIRE experiment record 1109643, field date_proposed",
+      "locator": "INSPIRE experiment record 1109643, proposal date field",
       "note": "",
       "quote": "\"date_proposed\":\"1978-01-30\"",
       "sources": [
@@ -65,7 +65,7 @@
       "confidence": "verified",
       "end": "1981-07-17",
       "label": "approval",
-      "locator": "INSPIRE experiment record 1109643, field date_approved",
+      "locator": "INSPIRE experiment record 1109643, approval date field",
       "note": "",
       "quote": "\"date_approved\":\"1978-06-29\"",
       "sources": [
@@ -95,7 +95,7 @@
       "end": "1990-02",
       "label": "SppS data taking",
       "locator": "home.cern UA1 page",
-      "note": "INSPIRE's date_started (1981-07-17) is used as the sourced start; home.cern's own narrative ('It ran from 1981 until 1990') and the archives guide's 'In summer 1981 the first collision ... was recorded' corroborate the year. The run had short accelerator shutdowns within this span (e.g. Dec 1982-Apr 1983 per the archives guide) that are not modelled as separate intervals.",
+      "note": "INSPIRE's start date (1981-07-17) is used as the sourced start; home.cern's own narrative ('It ran from 1981 until 1990') and the archives guide's 'In summer 1981 the first collision ... was recorded' corroborate the year. The run had short accelerator shutdowns within this span (e.g. Dec 1982-Apr 1983 per the archives guide) that are not modelled as separate intervals.",
       "quote": "It ran from 1981 until 1990, when the SPS was used as a proton-antiproton collider, searching for traces of W and Z particles in collisions.",
       "sources": [
         "src:ua1-inspire-experiment-record",
@@ -123,7 +123,7 @@
       "confidence": "verified",
       "end": null,
       "label": "completed",
-      "locator": "INSPIRE experiment record 1109643, field date_completed",
+      "locator": "INSPIRE experiment record 1109643, end date field",
       "note": "",
       "quote": "\"date_completed\":\"1990-02\"",
       "sources": [
@@ -189,7 +189,7 @@
   "name": "UA1",
   "notes": [
     "The INSPIRE experiment record's own long_name is 'A 4-pi Solid Angle Detector for the SPS Used as a pp-bar Collider at a c.m. Energy of 630 GeV' (src:ua1-inspire-experiment-record); the 1983 discovery papers instead quote a c.m. energy of 540 GeV, reflecting the SppS's staged energy increase.",
-    "home.cern's own UA1 page and the CERN archives guide give slightly different early narratives (archives guide: project conception in 1976, first proton-antiproton collisions in summer 1981, 'first experiments' in November 1981; INSPIRE: date_started 1981-07-17). The INSPIRE date is used as the sourced start of physics data-taking; the narrative dates are recorded in this note rather than as separate sourced intervals."
+    "home.cern's own UA1 page and the CERN archives guide give slightly different early narratives (archives guide: project conception in 1976, first proton-antiproton collisions in summer 1981, 'first experiments' in November 1981; INSPIRE: start date 1981-07-17). The INSPIRE date is used as the sourced start of physics data-taking; the narrative dates are recorded in this note rather than as separate sourced intervals."
   ],
   "physics_goals": [
     {

@@ -13,7 +13,7 @@
   "feature_type": "tunnel",
   "geometry": {
     "confidence": "approximate",
-    "locator": "OSM way 297515305, timestamp_osm_base 2026-09-18T22:24:35Z",
+    "locator": "OSM way 297515305, map data as of 2026-09-18T22:24:35Z",
     "note": "Measured length 2296.4 m is consistent with PETRA III's commonly cited circumference of about 2304 m (0.3% residual), but no official or published source confirming that figure was found (checked 2026-09-18), so it is reported here rather than asserted as a length check.",
     "sources": [
       "src:geo-desy-osm-petra-iii-tunnel"
@@ -376,7 +376,7 @@
     "website": null
   },
   "map_id": "map:desy",
-  "method": "OpenStreetMap way 297515305 ('PETRA III', tunnel=yes, layer=-4), a single closed way, used verbatim. Drawn as a context feature not linked to any accelerator: the Atlas has no PETRA accelerator record yet, so there is nothing to attach this ring to, and it is drawn as a tunnel rather than as an accelerator ring.",
+  "method": "OpenStreetMap way 297515305 ('PETRA III', tunnel, layer: -4), a single closed way, used verbatim. Drawn as a context feature not linked to any accelerator: the Atlas has no PETRA accelerator record yet, so there is nothing to attach this ring to, and it is drawn as a tunnel rather than as an accelerator ring.",
   "name": "PETRA III storage-ring tunnel",
   "notes": [],
   "osm": {

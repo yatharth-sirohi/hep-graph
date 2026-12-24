@@ -9,7 +9,7 @@
     "lat": 37.8769588,
     "locator": "Nominatim result 1: OSM way 502495343 (Lawrence Berkeley National Laboratory), lat/lon fields",
     "lon": -122.2456303,
-    "note": "Geocoder centroid of the laboratory property, not a surveyed building coordinate; the Bevatron's own position is not given by any fetched source.",
+    "note": "Geocoder centroid of the laboratory property, not a surveyed building coordinate; the Bevatron's own position is not given by any source consulted.",
     "precision_m": 1000,
     "quote": "\"osm_id\":502495343,\"lat\":\"37.8769588\",\"lon\":\"-122.2456303\"",
     "sources": [
@@ -30,7 +30,7 @@
   },
   "name": "Lawrence Berkeley National Laboratory campus",
   "notes": [
-    "The point is the OpenStreetMap centroid of the laboratory property (bounding box about 0.8 km by 1.8 km). The Bevatron site is described by Berkeley Lab as the site of the Integrative Genomics Building (src:disc-lbl-elements-bevatron-40-years), but no coordinate for it was fetched."
+    "The point is the OpenStreetMap centroid of the laboratory property (bounding box about 0.8 km by 1.8 km). The Bevatron site is described by Berkeley Lab as the site of the Integrative Genomics Building (src:disc-lbl-elements-bevatron-40-years), but no coordinate for it was read."
   ],
   "place": {
     "city": "Berkeley",

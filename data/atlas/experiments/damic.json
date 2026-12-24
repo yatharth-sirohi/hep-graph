@@ -31,8 +31,8 @@
       "confidence": "approximate",
       "end": "2012-04",
       "facility_id": "facility:fermilab",
-      "locator": "INSPIRE experiment record 1108203 (FNAL-T-0987), fields date_approved / date_completed",
-      "note": "Original shallow-depth Fermilab prototype phase, before the SNOLAB deployment. INSPIRE experiment record 1108203 gives date_approved 2008-12-15 and an explicit terminal date_completed 2012-04-09. This phase is recorded only here, as a dated placement, and not as a lifecycle interval: it was a small-scale R&D prototype, not a revived full science programme (contrast experiment:supercdms-soudan, which has its own experiment record because it ran a multi-year science campaign with its own terminal INSPIRE record).",
+      "locator": "INSPIRE experiment record 1108203 (FNAL-T-0987), approval date / end date fields",
+      "note": "Original shallow-depth Fermilab prototype phase, before the SNOLAB deployment. INSPIRE experiment record 1108203 gives approval date 2008-12-15 and an explicit terminal end date 2012-04-09. This phase is recorded only here, as a dated placement, and not as a lifecycle interval: it was a small-scale R&D prototype, not a revived full science programme (contrast experiment:supercdms-soudan, which has its own experiment record because it ran a multi-year science campaign with its own terminal INSPIRE record).",
       "role": "prototype_host",
       "sources": [
         "src:damic-inspire-experiment-original"
@@ -158,7 +158,7 @@
   "links": {
     "website": {
       "confidence": "uncertain",
-      "note": "URL from the INSPIRE record; the page itself returned HTTP 404 when fetched directly on 2026-09-17.",
+      "note": "URL from the INSPIRE record; the page itself returned HTTP 404 when read directly on 2026-09-17.",
       "sources": [
         "src:damic-inspire-experiment-snolab"
       ],

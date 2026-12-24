@@ -427,7 +427,7 @@ export async function mount(ctx) {
     if (one.isMarker) {
       rows.push(['Why a diamond', row.hepdata_note]);
       rows.push(['What the paper says', h('blockquote', { class: 'lm-quote' }, `“${row.quote}”`)]);
-      rows.push(['Where', `${row.locator}. Taken from the Atlas record named above; not re-fetched for this page.`]);
+      rows.push(['Where', `${row.locator}. Taken from the Atlas record named above; not read again for this page.`]);
       rows.push(['The point', `${massText(row.point.x)} ${unitText(row.columns.x.unit)}, ${sci(row.point.y)} ${unitText(row.columns.y.unit)}`]);
     } else {
       const hd = row.hepdata;

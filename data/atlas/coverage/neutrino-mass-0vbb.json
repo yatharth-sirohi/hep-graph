@@ -8,11 +8,11 @@
       "collaboration formation date",
       "collaboration membership/leadership counts",
       "INSPIRE experiment recid",
-      "results (only key_specs recorded, no results/ file)",
+      "results (only key figures recorded, no results/ file)",
       "a source that states Hall A specifically for CUORE (the cited LBL press release only says 'Gran Sasso National Laboratory' generally; see detector note)"
     ],
     "name": "CUORE",
-    "notes": "experiment/detector/collaboration written. Began operating 2017 (commissioning), steady data-taking since 2019, status active; 988 TeO2 crystals, ~0.8 t crystal mass; 2024 result T1/2>3.5e25 yr (90% C.I., verbatim from abstract - note C.I. not C.L.), 2 tonne-yr exposure. Lineage: predecessor of CUPID. Independent verification (2026-09-17, src:0vbb-verify-*): re-fetched the arXiv abstract and LBL press release, both confirmed verbatim; the Hall A placement's confidence was downgraded from 'verified' to 'approximate' because the cited source does not itself say 'Hall A' (see detector note).",
+    "notes": "experiment/detector/collaboration written. Began operating 2017 (commissioning), steady data-taking since 2019, status active; 988 TeO2 crystals, ~0.8 t crystal mass; 2024 result T1/2>3.5e25 yr (90% C.I., verbatim from abstract - note C.I. not C.L.), 2 tonne-yr exposure. Lineage: predecessor of CUPID. Independent verification (2026-09-17, src:0vbb-verify-*): re-read the arXiv abstract and LBL press release, both confirmed verbatim; the Hall A placement's confidence was downgraded from 'verified' to 'approximate' because the cited source does not itself say 'Hall A' (see detector note).",
     "owner": "neutrino-mass-0vbb",
     "priority": 3,
     "researched": "partial",
@@ -29,7 +29,7 @@
       "collaboration membership/leadership counts",
       "INSPIRE experiment recid",
       "confirmed construction-start / CD stage (only 'proposed' recorded; secondary summaries mention CD-0 and a mid-2025 prototype but were not re-verified against a primary source)",
-      "a source that states Hall A specifically for CUPID (only general LNGS confirmed; CUPID is expected to reuse the CUORE cryostat, which is in Hall A, but no fetched source says so directly for CUPID)"
+      "a source that states Hall A specifically for CUPID (only general LNGS confirmed; CUPID is expected to reuse the CUORE cryostat, which is in Hall A, but no source consulted says so directly for CUPID)"
     ],
     "name": "CUPID",
     "notes": "Records exist for the experiment, detector and collaboration. Status is 'proposed' (the official site describes it only in future tense; a web search corroborated CD-0 status circa 2019 but found no retrievable primary source for a later CD stage or construction start). Planned ~1500 Li2MoO4 crystals, 240 kg of 100Mo, Qbb=3034 keV. Successor of CUORE, reusing its cryostat. The official site and the arXiv:2503.02894 abstract were re-read on 2026-09-17 and confirmed verbatim.",
@@ -69,7 +69,7 @@
       "sourced interval for the 2013-06 to 2015-11 gap between Phase I and Phase II (upgrade/shutdown period; 30 months unrecorded)"
     ],
     "name": "GERDA",
-    "notes": "experiment/detector/collaboration written. Completed 2011-2019/2020; 127.2 kg·yr exposure, T1/2>1.8e26 yr (90% C.L.). Collaboration: ~120 members, 16 institutes, 6 countries. Lineage: predecessor of LEGEND. Independent verification (2026-09-17, src:0vbb-verify-*): re-fetched the final-results and Phase I status papers directly; corrected two paraphrased 'quote' fields to verbatim text (total exposure and Phase I dates).",
+    "notes": "experiment/detector/collaboration written. Completed 2011-2019/2020; 127.2 kg·yr exposure, T1/2>1.8e26 yr (90% C.L.). Collaboration: ~120 members, 16 institutes, 6 countries. Lineage: predecessor of LEGEND. Independent verification (2026-09-17, src:0vbb-verify-*): re-read the final-results and Phase I status papers directly; corrected two paraphrased 'quote' fields to verbatim text (total exposure and Phase I dates).",
     "owner": "neutrino-mass-0vbb",
     "priority": 3,
     "researched": "partial",
@@ -124,7 +124,7 @@
       "LEGEND-1000 host site and start date (both discussed in secondary literature as LNGS or SNOLAB, not confirmed by a primary source; no detector:legend-1000 record exists)"
     ],
     "name": "LEGEND",
-    "notes": "experiment + detector:legend-200 + collaboration written. Active since 2023 (LEGEND-200); >250 researchers, ~50 institutions. First result (2025): T1/2(LEGEND-200)>0.5e26 yr, combined GERDA+MJD+LEGEND-200 T1/2>1.9e26 yr (90% CL). LEGEND-1000 recorded as proposed with no site. Independent verification (2026-09-17, src:0vbb-verify-*): re-fetched arXiv:2509.21166 abstract, both half-life limits confirmed verbatim. The previously cited source for the detector's Hall A placement (LEGEND official site) does not itself say 'Hall A'; added src:0vbb-verify-legend-200-hall-a-lbl (LBL Nuclear Science Division), which does, and cited it alongside.",
+    "notes": "experiment + detector:legend-200 + collaboration written. Active since 2023 (LEGEND-200); >250 researchers, ~50 institutions. First result (2025): T1/2(LEGEND-200)>0.5e26 yr, combined GERDA+MJD+LEGEND-200 T1/2>1.9e26 yr (90% CL). LEGEND-1000 recorded as proposed with no site. Independent verification (2026-09-17, src:0vbb-verify-*): re-read arXiv:2509.21166 abstract, both half-life limits confirmed verbatim. The previously cited source for the detector's Hall A placement (LEGEND official site) does not itself say 'Hall A'; added src:0vbb-verify-legend-200-hall-a-lbl (LBL Nuclear Science Division), which does, and cited it alongside.",
     "owner": "neutrino-mass-0vbb",
     "priority": 3,
     "researched": "partial",
@@ -176,7 +176,7 @@
     "missing_fields": [
       "collaboration formation date",
       "INSPIRE experiment recid",
-      "NEXT-White exact start/end dates (2016/2021 carried from secondary summaries, not independently re-verified against a directly fetched primary NEXT-White paper)",
+      "NEXT-White exact start/end dates (2016/2021 carried from secondary summaries, not independently re-verified against a NEXT-White primary paper)",
       "leadership (the spokesperson is named on the official site but is not recorded as a person record)"
     ],
     "name": "NEXT",

@@ -33,7 +33,7 @@
       "confidence": "approximate",
       "end": "2008",
       "label": "commissioning (first beam on target, 28 April 2006)",
-      "locator": "ORNL news, 1 May 2006 (\"First neutrons produced by DOE's Spallation Neutron Source\"): the SNS generated its first neutrons on Friday 28 April 2006 (\"Just after 2 p.m. Friday, a pulse of protons from the SNS's accelerator complex ...\"; the site refuses scripted requests, so this wording was read in an automated fetch and is not machine-checked). The end is the start of the user program: ORNL news, 24 April 2026 (\"Twenty years of discovery science at the Spallation Neutron Source\"): \"Since user experiments began in 2008\".",
+      "locator": "ORNL news, 1 May 2006 (\"First neutrons produced by DOE's Spallation Neutron Source\"): the SNS generated its first neutrons on Friday 28 April 2006 (\"Just after 2 p.m. Friday, a pulse of protons from the SNS's accelerator complex ...\"; the site refuses scripted requests, so this wording was read in an automated request and is not machine-checked). The end is the start of the user program: ORNL news, 24 April 2026 (\"Twenty years of discovery science at the Spallation Neutron Source\"): \"Since user experiments began in 2008\".",
       "note": "The facility \"has been commissioned in stages\" (ORNL, 1 May 2006); the first beam reached the target on 28 April 2006, before the project's formal finish at the end of May 2006, so this row overlaps the construction row by one month. The end (2008) is the year ORNL says user experiments began, not a reported end of commissioning.",
       "sources": [
         "src:rc-ornl-news-2006-first-neutrons",
@@ -104,7 +104,7 @@
   },
   "name": "Spallation Neutron Source",
   "notes": [
-    "kind is recorded as `linac`; the SNS accelerator complex also includes an accumulator ring, which this record does not model separately."
+    "kind is recorded as `linac`; the SNS accelerator complex also includes an accumulator ring, which this page does not model separately."
   ],
   "particles": [
     "proton"

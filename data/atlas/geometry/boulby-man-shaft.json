@@ -26,7 +26,7 @@
   "geometry": {
     "confidence": "approximate",
     "locator": "OSM way 104138958 as of 2026-10-25T11:18:36Z; arXiv:2310.08183 Sec. 8.4.2",
-    "note": "OpenStreetMap alone yields at most 'approximate'. Mapped from Bing imagery (source:geometry=Bing); no official shaft diameter was found, so there is no checks[] row.",
+    "note": "OpenStreetMap alone yields at most 'approximate'. Mapped from Bing imagery (source geometry: Bing); no official shaft diameter was found, so there is no checks[] row.",
     "sources": [
       "src:geo-boulby-osm-shafts",
       "src:geo-boulby-aion-workshop-2023"
@@ -99,7 +99,7 @@
     "website": null
   },
   "map_id": "map:boulby-underground-laboratory",
-  "method": "OpenStreetMap way 104138958 (man_made=mineshaft, name 'Man Shaft (Downcast)', 11 vertices, 104 m2) kept verbatim: the shaft collar at the surface. The shaft runs vertically to about 1.1 km; the OSM name matches one of the two primary shafts that the Boulby workshop summary describes as 'two 1.1 km primary shafts for people access and rock/product removal'.",
+  "method": "OpenStreetMap way 104138958 (mapped as a mine shaft, name 'Man Shaft (Downcast)', 11 vertices, 104 m2) kept verbatim: the shaft collar at the surface. The shaft runs vertically to about 1.1 km; the OSM name matches one of the two primary shafts that the Boulby workshop summary describes as 'two 1.1 km primary shafts for people access and rock/product removal'.",
   "name": "Boulby mine Man Shaft (Downcast) (shaft collar, OpenStreetMap)",
   "notes": [
     "The third (tailings) shaft, 180 m deep, is not mapped in OSM and is not drawn."

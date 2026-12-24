@@ -12,7 +12,7 @@
   "geometry": {
     "confidence": "approximate",
     "locator": "OSM way 64549604 (version 13, last edited 2025-01-03T09:11:43Z), read from the OSM API 0.6 at 2026-10-25T10:51:18Z",
-    "note": "OpenStreetMap alone yields at most 'approximate'; no official campus boundary or area figure was fetched.",
+    "note": "OpenStreetMap alone yields at most 'approximate'; no official campus boundary or area figure was read.",
     "sources": [
       "src:geo-ill-osm-epn-campus"
     ],
@@ -240,7 +240,7 @@
     "website": null
   },
   "map_id": "map:ill-grenoble",
-  "method": "OpenStreetMap way 64549604, name 'European Photon and Neutron Science Campus' (short_name EPN campus, barrier=fence, source=cadastre-dgi-fr, updated 2010), used verbatim; nodes kept as fetched.",
+  "method": "OpenStreetMap way 64549604, name 'European Photon and Neutron Science Campus' (short_name EPN campus, barrier: fence, source: cadastre-dgi-fr, updated 2010), used verbatim; nodes kept as downloaded.",
   "name": "European Photon and Neutron (EPN) Science Campus boundary",
   "notes": [
     "The campus polygon is shared with the ESRF (not an atlas facility); only the ILL buildings are drawn inside it."
