@@ -733,6 +733,12 @@ const noWebGL = () => {
             .flatMap((l) => solidsOf(l.geom).instances?.offsets ?? []);
         }, read(`static/atlas/generated/models/${slug}.json`));
         assert.ok(units.length >= 1, slug);
+        // every one is drawn: the drawn boxes together reach the outermost units
+        const drawn = s.layers.filter((l) => l.box && (!route.startsWith('room/') || l.id.startsWith(`${slug}/`))).map((l) => l.box);
+        for (const i of [0, 2]) {
+          const span = (lists) => Math.max(...lists.map((l) => l[1])) - Math.min(...lists.map((l) => l[0]));
+          assert.ok(span(drawn.map((b) => [b.min[i], b.max[i]])) >= span(units.map((u) => [u[i], u[i]])) - 1e-6, `${route}: a unit is not drawn (${'xyz'[i]})`);
+        }
         const see = camera(s);
         const eye = s.camera.position;
         // (in one room the array is moved: by as much as its first layer's box)

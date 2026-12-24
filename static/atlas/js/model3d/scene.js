@@ -499,7 +499,9 @@ export function createStage(container, {
     entry.lines = [];
     const { layer, offset, hostGeom } = entry;
     const geom = layer.geom;
-    const solids = solidsOf(geom, { cut, hostGeom });
+    // In one room, a handful of units is never cut away: there is nothing to see inside.
+    const whole = room && geom.kind === 'ground_units' && geom.count <= FEW_UNITS;
+    const solids = solidsOf(geom, { cut: cut && !whole, hostGeom });
     let meshes = solids.meshes;
     let instances = solids.instances;
     if (instances && geom.kind === 'planes' && (entry.outline || instances.offsets.length <= MESH_PLANES)) {
