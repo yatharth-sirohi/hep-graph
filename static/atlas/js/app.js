@@ -22,7 +22,7 @@ import { viewSearchEntries } from './views/registry.js';
 import { syncPageTitle } from './page-title.js';
 import * as exportLazy from './export-lazy.js';
 import {
-  buildIndex, topicMarkerIds,
+  buildIndex, topicMarkerIds, statusForTimeline,
 } from './model.js';
 import {
   facilityKeyEntries, buildGlyph, cssToken, beamKeyGlyph,
@@ -468,10 +468,32 @@ async function main() {
   document.getElementById('filter-empty-clear')?.addEventListener('click', () => {
     state.navigate(filtersModule.filtersToPatch(filtersModule.emptyFilterState()), { replace: true });
   });
+  // Playing from the early years: the first places are in North America, so the resting
+  // globe turns there, and east across the Atlantic as Europe's laboratories open. Once only
+  // under reduced motion; never after the reader has taken the camera, or with a record open.
+  let following = false;
+  function followPlay(year, starting) {
+    if (!globeApi) return;
+    if (starting) {
+      following = year <= 1945 && !state.get().entity;
+      if (following) globeApi.showView({ lat: 38, lng: -98, altitude: 2.4 });
+      return;
+    }
+    if (!following || state.get().entity || !globeApi.viewHeld()) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (year === 1950) globeApi.showView({ lat: 42, lng: -48, altitude: 2.4 });
+    if (year === 1954) globeApi.showView({ lat: 40, lng: -15, altitude: 2.4 });
+  }
   const timeline = createTimeline(els.timelineBar, {
     minYear: (manifest.timeline && manifest.timeline.min_year) || 1950,
     maxYear: (manifest.timeline && manifest.timeline.max_year) || new Date().getFullYear() + 10,
     defaultYear,
+    describeYear: (year) => {
+      const there = Object.values(atlas.facilities || {})
+        .filter((f) => statusForTimeline(f.state_segments, { year })).length;
+      return `${there} ${there === 1 ? 'laboratory' : 'laboratories'}`;
+    },
+    onPlayYear: followPlay,
     onChange: (t) => {
       const timelineState = t.mode === 'year' ? { year: t.year } : { range: t.range };
       applyTimelineToGlobe(timelineState);

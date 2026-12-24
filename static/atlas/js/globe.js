@@ -2420,6 +2420,10 @@ export function createGlobe(container, {
       }
     },
     fitHighlight,
+    /** True while the last showView still stands: nothing else has moved the camera since. */
+    viewHeld() {
+      return !!(viewRequest && viewRequest.held);
+    },
     async setCollaboration(collaborationId, membership) {
       institutionCollaborationId = collaborationId;
       const collaboration = index.get(collaborationId);
