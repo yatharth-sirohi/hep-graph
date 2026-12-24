@@ -85,6 +85,36 @@
     "src:cern-ls3-farewell-2026"
   ],
   "specs": {
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "80 cm",
+      "locator": "home.cern, LHCf experiment page",
+      "note": "One of the two LHCf detectors, overall.",
+      "quote": "Each of the two detectors weighs only 40 kilograms and measures 30 cm long by 80 cm high and 10 cm wide.",
+      "sources": [
+        "src:colliders-lhc-lhcf-home-cern-page"
+      ],
+      "unit": "cm",
+      "value": 80,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "30 cm",
+      "locator": "home.cern, LHCf experiment page",
+      "note": "One of the two LHCf detectors, overall.",
+      "quote": "Each of the two detectors weighs only 40 kilograms and measures 30 cm long by 80 cm high and 10 cm wide.",
+      "sources": [
+        "src:colliders-lhc-lhcf-home-cern-page"
+      ],
+      "unit": "cm",
+      "value": 30,
+      "verified_at": "2026-12-22"
+    },
     "total_mass": {
       "approx": false,
       "confidence": "verified",
@@ -99,6 +129,21 @@
       "unit": "kg",
       "value": 40,
       "verified_at": "2026-09-17"
+    },
+    "width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "10 cm",
+      "locator": "home.cern, LHCf experiment page",
+      "note": "One of the two LHCf detectors, overall.",
+      "quote": "Each of the two detectors weighs only 40 kilograms and measures 30 cm long by 80 cm high and 10 cm wide.",
+      "sources": [
+        "src:colliders-lhc-lhcf-home-cern-page"
+      ],
+      "unit": "cm",
+      "value": 10,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "shutdown",
