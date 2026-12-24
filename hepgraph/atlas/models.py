@@ -31,6 +31,14 @@ ROLE_LABELS: dict[str, str] = {
     'cryostat': 'Cryostat or vessel', 'support': 'Support structure', 'cavern': 'Cavern',
 }
 
+# What a model's `draws` is said as (model3d/describe.js has the same; a test compares).
+DRAWS_WORDS: dict[str, str] = {
+    'whole': "The whole detector's outline", 'outer_structure': "The detector's outermost structure",
+    'main_volume': 'The main sensitive volume', 'part': 'One inner part of the detector',
+}
+# In a shell of one `support` layer that is the whole outline, the legend says this instead.
+OUTLINE_ROLE_WORDS = {'whole': "Whole detector's outline", 'outer_structure': 'Outermost structure'}
+
 # The sentences shown when something is a drawing and not a measurement.
 NOTE_WALL = 'The wall is drawn thick enough to see. Its real thickness is not sourced here.'
 NOTE_PLANES = 'Drawn as {n} evenly spaced planes; the detector has {count}.'
@@ -39,6 +47,7 @@ NOTE_ARRAY = ('The number and spacing are sourced. The exact positions are not: 
 NOTE_GRID = ('The number and spacing are sourced. The exact positions are not: they are drawn as '
              'a regular {grid} grid.')
 NOTE_FLOOR = ('Each depth is the sourced depth of the floor less the sourced height above the floor.')
+NOTE_LONE = 'Its exact position is not sourced: it is drawn in the middle.'
 NOTE_SURFACE = 'The number is sourced. The positions are drawn evenly spread.'
 NOTE_ENDS = 'They are drawn split evenly between the two ends.'
 NOTE_RING = ('The number and the distance from the axis are sourced. Which way the ring is turned '
@@ -75,7 +84,7 @@ COIL_SECTION = 0.08
 SEGMENTS = 72
 
 _TOP_KEYS = ('schema', 'type', 'slug', 'detector_id', 'template', 'level', 'configuration', 'frame',
-             'envelope', 'layers', 'field', 'muon_loss', 'not_drawn', 'size_note')
+             'envelope', 'layers', 'field', 'muon_loss', 'not_drawn', 'size_note', 'draws')
 _REQUIRED = ('schema', 'type', 'slug', 'detector_id', 'template', 'level', 'configuration', 'frame',
              'layers', 'not_drawn')
 _LAYER_KEYS = ('id', 'name', 'role', 'what', 'shape', 'dims', 'at', 'repeat', 'material',
@@ -86,7 +95,7 @@ _SHAPE_FIELDS = {
     'gap_axis': ('dipole',), 'face': ('surface_units',), 'hole': ('box',),
     'sheet': ('box',), 'opening_not_drawn': ('box',),
     'positions_from': ('string_array', 'surface_array'),
-    'grid': ('surface_array',), 'unit_word': ('surface_array',),
+    'grid': ('surface_array',), 'unit_word': ('surface_array', 'string_array'),
     'positions_partial': ('string_array', 'surface_array'), 'length_is': ('vessel',),
 }
 _ROUND_SHAPES = ('tube', 'disk', 'vessel', 'cone', 'toroid')
@@ -216,9 +225,16 @@ def project(directions: list, centre: tuple) -> list[list[float]]:
 # Geometry: the same points shapes.js draws, for the bounds
 # ---------------------------------------------------------------------------
 
+def _pair(spacing: float) -> list[tuple[float, float]]:
+    """Two units, one each side of the middle, along z so that the side view shows both."""
+    return [(0.0, -spacing / 2), (0.0, spacing / 2)]
+
+
 def hex_grid(count: int, spacing: float) -> list[tuple[float, float]]:
     """shapes.js `hexGrid`: nearest the middle first, then by angle from +x towards +z."""
     count = min(count, MAX_ARRAY)
+    if count == 2:
+        return _pair(spacing)
     reach = math.ceil(math.sqrt(count)) + 2
     points = []
     for i in range(-2 * reach, 2 * reach + 1):
@@ -232,6 +248,8 @@ def hex_grid(count: int, spacing: float) -> list[tuple[float, float]]:
 def square_grid(count: int, spacing: float) -> list[tuple[float, float]]:
     """shapes.js `squareGrid`: in `hex_grid`'s order, on a square lattice."""
     count = min(count, MAX_ARRAY)
+    if count == 2:
+        return _pair(spacing)
     reach = math.ceil(math.sqrt(count)) + 2
     points = [(i * i + j * j, math.atan2(j, i) % math.tau, i, j)
               for i in range(-reach, reach + 1) for j in range(-reach, reach + 1)]
@@ -633,7 +651,7 @@ class _Reader:
                     self.error('model-shape', tokens, f'planes stacked along {stack} take `pitch` or '
                                f'`{full}`, not both')
         elif shape == 'string_array':
-            need('strings', 'spacing')
+            need('strings')  # `spacing` too, for more than one (see `geometry`)
             depths = [k for k in ('depth_top', 'depth_bottom') if k in dims]
             floor = [k for k in ('floor_depth', 'height_first', 'height_last') if k in dims]
             if depths and floor:
@@ -650,7 +668,7 @@ class _Reader:
             else:
                 need('depth_top', 'depth_bottom')
         elif shape == 'surface_array':
-            need('units', 'spacing')
+            need('units')
         elif shape == 'surface_units':
             need('on', 'count')
 
@@ -819,14 +837,20 @@ class _Reader:
                 top, bottom = v['depth_top'], v['depth_bottom']
                 if not order(top, bottom, 'top and bottom depth'):
                     return None
-            geom = {'kind': 'strings', 'count': v['strings'], 'spacing': v['spacing'],
+            if v['strings'] > 1 and 'spacing' not in v:
+                self.error('model-shape', tokens, 'more than one string needs `spacing`')
+                return None
+            spacing = v.get('spacing', 0.0)
+            geom = {'kind': 'strings', 'count': v['strings'], 'spacing': spacing,
                     'y0': -bottom, 'y1': -top,
                     'units_per_string': v.get('units_per_string', 0),
-                    'unit_d': v['spacing'] * STRING_UNIT_FILL}
+                    'unit_d': (spacing or bottom - top) * STRING_UNIT_FILL}
             strings, each = v['strings'], v.get('units_per_string', 0)
             if not self.plausible(strings * each, (*tokens, 'dims', 'units_per_string')):
                 return None
-            notes.append(NOTE_POSITIONS if 'positions_from' in layer else NOTE_ARRAY)
+            if 'unit_word' in layer:
+                geom['unit_word'] = layer['unit_word']
+            notes.append(NOTE_POSITIONS if 'positions_from' in layer else NOTE_LONE if strings == 1 else NOTE_ARRAY)
             if each:  # a sourced `unit_d` is shown as a fact; the drawn balls are far larger
                 notes.append(NOTE_SENSORS)
             drawn = min(strings, MAX_ARRAY)
@@ -837,27 +861,32 @@ class _Reader:
                                                 things='sensors on each string'))
         elif shape == 'surface_array':
             size = v.get('unit_d', GROUND_UNIT_M)
-            geom = {'kind': 'ground_units', 'count': v['units'], 'spacing': v['spacing'], 'unit_d': size,
+            if v['units'] > 1 and 'spacing' not in v:
+                self.error('model-shape', tokens, 'more than one unit needs `spacing`')
+                return None
+            geom = {'kind': 'ground_units', 'count': v['units'], 'spacing': v.get('spacing', 0.0), 'unit_d': size,
                     'unit_height': v.get('unit_height', size / 3)}
             grid = layer.get('grid')
             if 'positions_from' in layer:
                 notes.append(NOTE_POSITIONS)
             else:
-                notes.append(NOTE_GRID.format(grid=grid) if grid else NOTE_ARRAY)
+                notes.append(NOTE_LONE if v['units'] == 1 else NOTE_GRID.format(grid=grid) if grid else NOTE_ARRAY)
             if grid:
                 if 'positions_from' in layer:
                     self.error('model-shape', tokens, 'published positions have their own pattern: no `grid`')
                     return None
                 geom['grid'] = grid
-            if 'stations' in v or 'unit_word' in layer:
-                if 'stations' not in v or 'unit_word' not in layer or 'positions_from' not in layer:
-                    self.error('model-shape', tokens, '`stations`, `unit_word` and `positions_from` go '
-                               'together: a grid would not stand the units in their stations')
+            if 'unit_word' in layer:
+                geom['unit_word'] = layer['unit_word']
+            if 'stations' in v:
+                if 'unit_word' not in layer or 'positions_from' not in layer:
+                    self.error('model-shape', tokens, '`stations` needs `unit_word` and `positions_from`: '
+                               'a grid would not stand the units in their stations')
                     return None
                 if v['stations'] > v['units']:
                     self.error('model-order', tokens, 'more stations than units')
                     return None
-                geom.update(stations=v['stations'], unit_word=layer['unit_word'])
+                geom['stations'] = v['stations']
             if v['units'] > MAX_ARRAY:
                 notes.append(NOTE_CAPPED.format(n=MAX_ARRAY, count=v['units'], things='stations'))
             if 'unit_d' not in v:
@@ -927,11 +956,16 @@ class _Reader:
             ok = False
         for key, values in (('axis', schema.MODEL_AXES), ('gap_axis', schema.MODEL_GAP_AXES),
                             ('face', schema.MODEL_SURFACE_FACES), ('rests_on', schema.MODEL_RESTS_ON),
-                            ('grid', schema.MODEL_GRIDS), ('unit_word', schema.MODEL_UNIT_WORDS),
+                            ('grid', schema.MODEL_GRIDS),
                             ('length_is', schema.MODEL_VESSEL_LENGTHS)):
             if key in layer and layer[key] not in values:
                 self.error('model-shape', (*tokens, key), f'`{key}` is one of {", ".join(values)}')
                 ok = False
+        word = layer.get('unit_word', 'units')
+        if not isinstance(word, str) or not schema.MODEL_UNIT_WORD_RE.fullmatch(word):
+            self.error('model-shape', (*tokens, 'unit_word'), '`unit_word` names many of them in small letters, '
+                       'such as "telescopes" or "optical detectors"')
+            ok = False
         for key in ('sheet', 'opening_not_drawn'):
             if key in layer and layer[key] is not True:
                 self.error('model-shape', (*tokens, key), f'`{key}` is true or absent')
@@ -990,7 +1024,7 @@ class _Reader:
             else:
                 values[key], quantities[key] = read
 
-        at, at_facts, hole = [0.0, 0.0, 0.0], [], None
+        at, at_facts, hole, from_face = [0.0, 0.0, 0.0], [], None, None
         positions = layer.get('at')
         if positions is not None:
             if not isinstance(positions, dict) or not positions or set(positions) - set(_AXIS):
@@ -1004,6 +1038,11 @@ class _Reader:
                 self.error('model-shape', (*tokens, 'at'), f'a {shape} takes no `at`')
                 ok = False
             for name in sorted(positions):
+                if isinstance(positions[name], dict) and 'from_face' in positions[name]:
+                    from_face = self.from_face(layer, name, positions[name], (*tokens, 'at', name))
+                    if from_face is None:
+                        ok = False
+                    continue
                 number = self.value(positions[name], (*tokens, 'at', name), 'length',
                                     tuple(schema.MODEL_LENGTH_UNITS), position=True)
                 if number is None:
@@ -1072,6 +1111,10 @@ class _Reader:
                 self.error('model-order', (*tokens, 'repeat'), 'a mirrored part lies on one side of 0; '
                            'this one crosses it and would be drawn over its own image')
                 return None
+        if from_face:
+            face, plus, label = from_face
+            geom['at'][1] = face + plus[0] - geom_bounds(geom, host)[0][1]
+            at_facts.append((label, plus[1]))
         if layer.get('rests_on') == 'floor':
             if positions and 'y' in positions:
                 self.error('model-shape', (*tokens, 'rests_on'), '`rests_on` already places it in y')
@@ -1124,6 +1167,34 @@ class _Reader:
         low, high = geom_bounds(geom)
         return (low if face[1] == '0' else high)[_AXIS[face[0]]]
 
+    def from_face(self, layer: dict, axis: str, node: dict, tokens: tuple) -> tuple | None:
+        """`at.y` as {"from_face": "<layer>.y0|y1", "plus": quantity}: this part's lowest point
+        stands `plus` above another part's bottom or top (DECISIONS 42).  Of a vessel, the
+        faces are its inside floor and ceiling.  -> (face in metres, (metres, quantity), label)."""
+        target = node.get('from_face')
+        name, _, face = str(target).rpartition('.')
+        if axis != 'y' or set(node) != {'from_face', 'plus'} or face not in ('y0', 'y1') or name == layer.get('id'):
+            self.error('model-bound', tokens, 'only `at.y` takes {"from_face": "<another layer>.y0" or ".y1", '
+                       '"plus": quantity}')
+            return None
+        plus = self.dim('z_from', node['plus'], (*tokens, 'plus'))  # a position: any sign
+        if name in self.unread:
+            return None
+        found = self.layers.get(name)
+        if found is None:
+            self.error('model-bound', tokens, f'{target!r}: there is no solid layer {name!r} read before this '
+                       'one (never a ghost)')
+            return None
+        geom = found['geom']
+        low, high = geom_bounds({**geom, 'mirror': False})
+        value = (low if face == 'y0' else high)[1]
+        if geom.get('closed'):  # the floor and the ceiling a vessel holds
+            wall = geom['r1'] - geom['r0']
+            value += wall if face == 'y0' else -wall
+        row = next(r for r in self.record['layers'] if r.get('id') == name)
+        words = f'Lowest point above the {"bottom" if face == "y0" else "top"} of the {_mid_sentence(row["name"].split(" (")[0])}'
+        return None if plus is None else (value, plus, words)
+
     def on_host(self, geom: dict, tokens: tuple) -> bool:
         if geom['on'] in self.unread:
             return False
@@ -1163,6 +1234,9 @@ class _Reader:
                             ('template', schema.MODEL_TEMPLATES), ('level', schema.MODEL_LEVELS)):
             if key in r and r[key] not in values:
                 self.error('model-type', (key,), f'`{key}` is {r[key]!r}; expected one of {", ".join(values)}')
+        if 'draws' in r and r['draws'] not in schema.MODEL_DRAWS:
+            self.error('model-type', ('draws',), f'`draws` is {r["draws"]!r}; expected one of '
+                       f'{", ".join(schema.MODEL_DRAWS)}')
         for tokens, text in _strings(r):
             if 'EXAMPLE' in text:
                 self.error('model-example', tokens, 'the word EXAMPLE marks a placeholder that must be replaced')
@@ -1244,7 +1318,9 @@ class _Reader:
             dims = row.get('dims') if isinstance(row.get('dims'), dict) else {}
             if row.get('shape') == 'surface_units':
                 return 2
-            return 1 if any(isinstance(d, dict) and 'bound' in d for d in dims.values()) else 0
+            places = row.get('at') if isinstance(row.get('at'), dict) else {}
+            return 1 if any(isinstance(d, dict) and ('bound' in d or 'from_face' in d)
+                            for d in (*dims.values(), *places.values())) else 0
 
         self.centre_of_positions(rows)
         built: dict[int, dict] = {}
@@ -1412,15 +1488,27 @@ class _Reader:
         }
         if said_note:
             bundle['whole_note'] = said_note  # also said in the text and the page's description
+        if 'draws' in r:
+            bundle['draws'] = r['draws']
+            if r['level'] == _SHELL_LEVEL and len(layers) == 1 and layers[0]['role'] == 'support' \
+                    and r['draws'] in OUTLINE_ROLE_WORDS:
+                layers[0]['role_words'] = OUTLINE_ROLE_WORDS[r['draws']]
         bundle['size_text'] = (size_text(bundle, (self.detector.get('specs') or {}).get('string_count'))
                                + _beside(bundle))
         bundle['fire'] = fire_eligibility(bundle)
         bundle['text'] = describe(bundle)
         # Last: the sizes said above are worked out from the labels as entered.
         for layer in layers:
+            _bare_outer(layer['facts'])
+            if layer['geom']['kind'] == 'strings' and 'unit_word' in layer['geom']:
+                for fact in layer['facts']:
+                    if fact['label'] == _LABELS['units_per_string']:
+                        fact['label'] = f'{layer["geom"]["unit_word"].capitalize()} per string'
             if layer['geom'].get('closed') and not _walled(layer):
                 for fact in layer['facts']:
                     fact['label'] = _BARE_LABELS.get(fact['label'], fact['label'])
+        if envelope:
+            _bare_outer(envelope['facts'])
         return bundle
 
 
@@ -1533,6 +1621,16 @@ def _walled(layer: dict) -> bool:
 
 # Without a wall the words and the facts do not say which side of it a size is measured.
 _BARE_LABELS = {_LABELS['d_in']: 'Diameter', _LABELS['r_in']: 'Radius'}
+# With no inner size beside it, a size entered as `d_out`/`r_out` is just "the diameter": the
+# paper need not have said "outer".
+_LONE_LABELS = {_LABELS['d_out']: 'Diameter', _LABELS['r_out']: 'Radius'}
+
+
+def _bare_outer(facts: list) -> None:
+    if any(f['label'] in (_LABELS['r_in'], _LABELS['d_in'], _LABELS['thickness']) for f in facts):
+        return
+    for fact in facts:
+        fact['label'] = _LONE_LABELS.get(fact['label'], fact['label'])
 
 # Part names that start with one of these take a small letter in mid-sentence; any other first
 # word may be a proper name. The same idea as lowerFirst in model3d/describe.js.
@@ -1612,12 +1710,39 @@ def _string_depths(layer: dict, g: dict) -> tuple[str, str]:
     return top, _about(layer, 'depth_bottom', 'floor_depth', 'height_first') + _metres(-g['y0'])
 
 
+def _noun(word: str, count: int) -> str:
+    """A plural unit word as said of `count`: "1 telescope", "1 battery", "1 box"."""
+    if count != 1:
+        return word
+    if word.endswith('ies'):
+        return word[:-3] + 'y'
+    return word[:-2] if word.endswith(('xes', 'ches', 'shes', 'sses')) else word[:-1]
+
+
 def _stations(layer: dict, g: dict) -> str:
-    """"162 tanks in 81 stations", or "81 stations"."""
-    number = f'{_about(layer, "units")}{g["count"]:,}'
+    """"162 tanks in 81 stations", "4 telescopes", or "81 stations"."""
+    number = f'{_about(layer, "units")}{g["count"]:,} {_noun(g.get("unit_word", "stations"), g["count"])}'
     if 'stations' not in g:
-        return f'{number} stations'
-    return f'{number} {g["unit_word"]} in {_about(layer, "stations")}{g["stations"]:,} stations'
+        return number
+    return f'{number} in {_about(layer, "stations")}{g["stations"]:,} {_noun("stations", g["stations"])}'
+
+
+_RANGE_RE = re.compile(r'(about )?[\d.,]+ to [\d.,]+ (mm|cm|m|km)')
+
+
+def _apart(layer: dict, g: dict) -> str:
+    """"125 m apart", or nothing: for one unit, or for named units at their published places
+    whose spacing is only an average (their source's own range is said, if it prints one)."""
+    if g['count'] == 1:
+        return ''
+    if 'unit_word' in g and 'positions' in g and 'stations' not in g:
+        printed = next((str(f['quantity'].get('display', '')) for f in layer['facts']
+                        if f['label'] == _LABELS['spacing']), '')
+        if _RANGE_RE.fullmatch(printed):
+            return f'{printed} apart'
+        if _about(layer, 'spacing'):
+            return ''
+    return f'{_about(layer, "spacing")}{_metres(g["spacing"])} apart'
 
 
 def size_text(bundle: dict, total_strings: dict | None = None) -> str:
@@ -1643,7 +1768,10 @@ def size_text(bundle: dict, total_strings: dict | None = None) -> str:
             if not whole and _number(total.get('value')) and total['value'] >= main['count']:
                 number = f'{"about " if total.get("approx") else ""}{int(total["value"]):,}'
             return f'{number} strings, {top} to {bottom} deep'
-        return f'{_stations(part, main)}, {_about(part, "spacing")}{_metres(main["spacing"])} apart'
+        said = [_stations(part, main), _apart(part, main)]
+        if main['count'] == 1 and _given(part, 'unit_d'):
+            said.append(f'{_about(part, "unit_d")}{_metres(main["unit_d"])} across')
+        return ', '.join(filter(None, said))
     if len(parts) == 1 and parts[0]['geom']['kind'] in ('tube', 'sphere'):
         return _solid_size(parts[0])
     by_id = {p['geom'].get('on'): None for p in parts}
@@ -1676,12 +1804,14 @@ def _stacked(count: dict | None) -> str:
 
 def partly_sourced(layer: dict) -> bool:
     """A ghost that still has a sourced size of its own (a width, say)."""
-    return any(f['label'] != 'Number' and not f['label'].startswith('Position') for f in layer['facts'])
+    return any(f['label'] != 'Number' and not f['label'].startswith(('Position', 'Lowest point'))
+               for f in layer['facts'])
 
 
 def _layer_words(layer: dict, geoms: dict, template: str = '') -> str:
-    if layer['geom']['kind'] == 'ground_units' and layer['geom']['count'] == 1:
-        return 'one on the ground'
+    g = layer['geom']
+    if g['kind'] == 'ground_units' and g['count'] == 1:
+        return f'{_stations(layer, g) if "unit_word" in g else "one"} on the ground'
     g = _measured(layer)
     kind = g['kind']
     part = {**layer, 'geom': g}
@@ -1725,13 +1855,18 @@ def _layer_words(layer: dict, geoms: dict, template: str = '') -> str:
                 f'across and {_about(layer, *_length_keys(layer))}{_metres(g["z1"] - g["z0"])} long')
     if kind == 'strings':
         top, bottom = _string_depths(layer, g)
-        return f'{_about(layer, "strings")}{g["count"]:,} strings from {top} to {bottom} below the surface'
+        said = (f'{_about(layer, "strings")}{g["count"]:,} {_noun("strings", g["count"])} from {top} to '
+                f'{bottom} below the surface')
+        each = g['units_per_string']
+        if 'unit_word' in g and each:
+            said += f', {_about(layer, "units_per_string")}{each:,} {_noun(g["unit_word"], each)} on each'
+        return said
     if kind == 'ground_units':
-        apart = f'{_about(layer, "spacing")}{_metres(g["spacing"])} apart'
+        apart = _apart(layer, g)
         if 'stations' in g:
             return f'{_stations(layer, g)} on the ground, the stations {apart}'
         lattice = f' on a {g["grid"]} grid' if 'grid' in g else ''
-        return f'{_stations(layer, g)} on the ground, {apart}{lattice}'
+        return f'{_stations(layer, g)} on the ground{", " + apart if apart else ""}{lattice}'
     if kind == 'surface_units':
         return f'{_about(layer, "count")}{g["count"]:,} of them on the {_mid_sentence(geoms[g["on"]]["name"])}'
     extents = (g['x1'] - g['x0'], g['y1'] - g['y0'], g['z1'] - g['z0']) if kind == 'planes' else _extents(g)
@@ -1743,12 +1878,18 @@ def _layer_words(layer: dict, geoms: dict, template: str = '') -> str:
         quantity = next((f['quantity'] for f in layer['facts'] if f['label'] == 'Number'), None)
         count = quantity['value'] if quantity else g['count']
         noun = _stacked(quantity) or 'planes'
-        return f'{_about(layer, "count")}{int(count):,} {noun}, {size} in all{twice}'
+        placed = ''.join(f', its lowest point {f["quantity"]["display"]}{f["label"][len("Lowest point"):]}'
+                         for f in layer['facts'] if f['label'].startswith('Lowest point above'))
+        return f'{_about(layer, "count")}{int(count):,} {noun}, {size} in all{twice}{placed}'
     return f'{size}{twice}'
 
 
 _ORDINALS = {2: 'half', 3: 'one third', 4: 'one quarter', 5: 'one fifth', 6: 'one sixth', 7: 'one seventh',
              8: 'one eighth', 9: 'one ninth', 10: 'one tenth'}
+
+
+def _lower_first(words: str) -> str:
+    return words[:1].lower() + words[1:]
 
 
 def describe(bundle: dict) -> str:
@@ -1764,6 +1905,8 @@ def describe(bundle: dict) -> str:
         order = 'From the inside out'
     parts = f'{len(layers)} part{"" if len(layers) == 1 else "s"}'
     sentences = [f'{bundle["name"]} is drawn as {parts}: {bundle["size_text"]}.']
+    if 'draws' in bundle:
+        sentences.append(f'What is drawn: {_lower_first(DRAWS_WORDS[bundle["draws"]])}.')
     version = (bundle.get('configuration') or {}).get('text')
     if version:
         sentences.append(f'Which version: {version}')
@@ -1772,7 +1915,7 @@ def describe(bundle: dict) -> str:
     sentences.append(f'{order}:')
     said_groups = set()
     for layer in layers:
-        role = ROLE_LABELS[layer['role']].lower()
+        role = _lower_first(layer.get('role_words') or ROLE_LABELS[layer['role']])
         group = layer.get('group')
         if group:
             if group not in said_groups:
@@ -1787,13 +1930,35 @@ def describe(bundle: dict) -> str:
         else:
             sentences.append(f'{layer["name"]} ({role}): {_layer_words(layer, geoms, template)}.')
     if template not in ('string-array', 'surface-array'):
-        ratio = (bundle['bounds']['max'][1] - bundle['frame']['floor_y']) / 1.8
-        if ratio < 1.5:
-            sentences.append('A 1.8 m person is about as tall as the whole model, or taller.')
-        else:
-            share = _ORDINALS.get(round(ratio), f'1/{round(ratio):,}')
-            sentences.append(f'A 1.8 m person would reach about {share} of the way up.')
+        sentences.append(_beside_a_person(bundle))
     return ' '.join(sentences)
+
+
+# Below each height in metres, where a model that tall comes to on a 1.8 m person.
+_UP_TO = ((0.45, 'stands lower than a 1.8 m person\'s knee'),
+          (0.65, 'comes up to about a 1.8 m person\'s knee'),
+          (0.9, 'comes up to about a 1.8 m person\'s thigh'),
+          (1.15, 'comes up to about a 1.8 m person\'s waist'),
+          (1.5, 'comes up to about a 1.8 m person\'s chest'),
+          (2.1, 'is about as tall as a 1.8 m person'),
+          (2.7, 'is a little taller than a 1.8 m person'))
+
+
+def _beside_a_person(bundle: dict) -> str:
+    """How the model compares with a person, or with a hand, true at every size."""
+    height = bundle['bounds']['max'][1] - bundle['frame']['floor_y']
+    largest = max(high - low for low, high in zip(bundle['bounds']['min'], bundle['bounds']['max']))
+    if largest <= 0.1:
+        return 'The whole model is small enough to hold in one hand.'
+    if largest <= 0.3:
+        return 'The whole model is small enough to hold in two hands.'
+    for limit, words in _UP_TO:
+        if height < limit:
+            return f'The whole model {words}.'
+    if height < 3.1:  # above that the nearest round share is a half, then a third
+        return 'A 1.8 m person would reach about two thirds of the way up.'
+    ratio = round(height / 1.8)
+    return f'A 1.8 m person would reach about {_ORDINALS.get(ratio, f"1/{ratio:,}")} of the way up.'
 
 
 def _group_words(group: str, members: list, geoms: dict, origin: str, template: str) -> str:
@@ -1827,7 +1992,8 @@ def fire_eligibility(bundle: dict) -> dict:
         # The muon chambers may be a ghost in length, as long as both radii are sourced
         # (the particle is followed across them, not along them).
         def sourced(layer):
-            radii = [f for f in layer['facts'] if 'radius' in f['label'] or 'diameter' in f['label']
+            radii = [f for f in layer['facts']
+                     if 'radius' in f['label'].lower() or 'diameter' in f['label'].lower()
                      or f['label'] == 'Thickness']
             return not layer['ghost'] or (role == 'muon_system' and len(radii) == 2)
 
@@ -1937,7 +2103,7 @@ def build_bundles(atlas) -> dict[str, dict]:
             'name': built['name'], 'template': built['template'], 'level': built['level'],
             'size_text': built['size_text'], 'bounds': built['bounds'], 'layer_count': len(built['layers']),
             'sourced_count': sum(not layer['ghost'] for layer in built['layers']), 'fire': built['fire'],
-            **({'whole_note': built['whole_note']} if 'whole_note' in built else {}),
+            **{k: built[k] for k in ('whole_note', 'draws') if k in built},
         }
     if index:
         files['models/index.json'] = {'schema': SCHEMA, 'version': '', 'models': index}
@@ -1956,6 +2122,7 @@ def pages(bundles: dict[str, dict]) -> dict[str, tuple[str, str]]:
     out = {f'view/model/{slug}': (f'{row["name"]}, inside and out',
                                   ' '.join(filter(None, [
                                       f'{row["size_text"][:1].upper()}{row["size_text"][1:]}.', row.get('whole_note'),
+                                      f'{DRAWS_WORDS[row["draws"]]}.' if 'draws' in row else None,
                                       'Turn it, cut it open and see what each part does.'])))
            for slug, row in sorted(models.items())}
     if out:

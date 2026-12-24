@@ -373,6 +373,8 @@ MODEL_TEMPLATES: tuple[str, ...] = (
     'xenon-cylinder', 'plane-stack', 'string-array', 'surface-array', 'long-spectrometer',
 )
 MODEL_LEVELS: tuple[str, ...] = ('layered', 'shell')
+# What a model draws (`draws`, optional): models.DRAWS_WORDS says each in words.
+MODEL_DRAWS: tuple[str, ...] = ('whole', 'outer_structure', 'main_volume', 'part')
 # In legend order.  The words and colours are model3d/palette.js's.
 MODEL_ROLES: tuple[str, ...] = (
     'beam_pipe', 'tracker', 'particle_id', 'em_calorimeter', 'hadron_calorimeter', 'magnet',
@@ -411,7 +413,7 @@ MODEL_REFERENCE_DIMS: tuple[str, ...] = ('on',)
 # lengths are sizes and stay positive.
 MODEL_POSITION_DIMS: tuple[str, ...] = ('z_from', 'z_to')
 # Length units a model quantity may print, and metres per unit (the resolver converts).
-MODEL_LENGTH_UNITS: dict[str, float] = {'mm': 0.001, 'cm': 0.01, 'm': 1.0, 'km': 1000.0, 'inch': 0.0254}
+MODEL_LENGTH_UNITS: dict[str, float] = {'mm': 0.001, 'cm': 0.01, 'm': 1.0, 'km': 1000.0, 'inch': 0.0254, 'ft': 0.3048}
 MODEL_AXES: tuple[str, ...] = ('x', 'y', 'z')
 MODEL_GAP_AXES: tuple[str, ...] = ('x', 'y')                       # dipole; default 'y'
 MODEL_SURFACE_FACES: tuple[str, ...] = ('inner', 'outer', 'ends', 'top')  # surface_units; default 'inner'
@@ -421,7 +423,7 @@ MODEL_HOLE_KEYS: tuple[str, ...] = ('width', 'height')             # a box's sou
 MODEL_RESTS_ON: tuple[str, ...] = ('floor',)
 MODEL_GRIDS: tuple[str, ...] = ('triangular', 'square')             # surface_array; default triangular
 # What the units of a surface array with `stations` are called.
-MODEL_UNIT_WORDS: tuple[str, ...] = ('tanks', 'counters', 'antennas')
+MODEL_UNIT_WORD_RE = re.compile(r'[a-z][a-z -]{1,28}s')  # `unit_word`: plural, lower case
 MODEL_FIELD_KINDS: tuple[str, ...] = ('solenoid', 'dipole', 'toroid', 'other')
 MODEL_WHAT_MAX_WORDS = 35
 MODEL_CONFIGURATION_MAX_WORDS = 40

@@ -4,19 +4,22 @@
 
 import { LAYERED } from './model-rows.js';
 import { ensureStyles } from './model.js';
+import { DRAWS } from '../model3d/describe.js';
 import { h } from '../model3d/layer-list.js';
 
 const LEAD = 'Turn a detector around, cut it open, and walk through it. Every one is drawn to scale.';
 
+// A group is named for what its models draw, not for the first use of its template: the
+// "xenon-cylinder" shape also draws crystals, cavities and shields.
 export const TEMPLATE_WORDS = {
   'collider-barrel': 'Collider detectors',
   'forward-spectrometer': 'Forward spectrometers',
   'long-spectrometer': 'Long spectrometers',
-  'water-tank': 'Water tanks',
-  'scintillator-sphere': 'Scintillator spheres',
-  'lar-box': 'Liquid-argon boxes',
-  'xenon-cylinder': 'Xenon cylinders',
-  'plane-stack': 'Stacked planes',
+  'water-tank': 'Water tanks and ponds',
+  'scintillator-sphere': 'Spheres, tanks and vessels',
+  'lar-box': 'Liquid-argon detectors',
+  'xenon-cylinder': 'Chambers, crystals, cavities and shields',
+  'plane-stack': 'Planes, chambers and targets',
   'string-array': 'Strings in ice or water',
   'surface-array': 'Surface arrays',
 };
@@ -27,6 +30,7 @@ function entry(slug, row) {
   return h('li', {}, [h('a', { class: 'm3-card', href: `/atlas/view/model/${slug}`, 'data-model': slug }, [
     h('span', { class: 'm3-card-name' }, row.name),
     h('span', { class: 'm3-card-size' }, `${row.size_text} · ${parts(row.layer_count)}`),
+    row.draws ? h('span', { class: 'm3-card-size' }, DRAWS[row.draws].words) : null,
   ])]);
 }
 
@@ -44,20 +48,33 @@ export async function mount(ctx) {
   const layered = models.filter(([, row]) => row.level === 'layered').sort(([a], [b]) => order(a) - order(b));
   const shells = models.filter(([, row]) => row.level !== 'layered').sort(([, a], [, b]) => a.name.localeCompare(b.name));
 
+  // The outlines, grouped by kind of detector or by what they draw.
+  const stated = shells.some(([, row]) => row.draws);
+  const by = h('select', { id: 'm3-group-by' }, [
+    h('option', { value: 'template' }, 'Kind of detector'),
+    h('option', { value: 'draws' }, 'What is drawn'),
+  ]);
+  const groupings = {
+    template: Object.entries(TEMPLATE_WORDS),
+    draws: [...Object.entries(DRAWS).map(([key, d]) => [key, d.heading]), [undefined, 'Not stated']],
+  };
   const groups = h('div', { class: 'm3-shells' });
   const count = h('p', { class: 'm3-note', role: 'status' });
   function fill(filter) {
     const words = filter.trim().toLowerCase();
     const found = shells.filter(([, row]) => `${row.name} ${TEMPLATE_WORDS[row.template] ?? row.template}`
       .toLowerCase().includes(words));
-    groups.replaceChildren(...Object.entries(TEMPLATE_WORDS).flatMap(([template, heading]) => {
-      const rows = found.filter(([, row]) => row.template === template);
-      return rows.length ? [h('h4', {}, heading), h('ul', { class: 'm3-cards' }, rows.map(([s, r]) => entry(s, r)))] : [];
+    groups.replaceChildren(...groupings[by.value].flatMap(([key, heading]) => {
+      const rows = found.filter(([, row]) => row[by.value] === key);
+      return rows.length
+        ? [h('h4', {}, `${heading} (${rows.length})`), h('ul', { class: 'm3-cards' }, rows.map(([s, r]) => entry(s, r)))]
+        : [];
     }));
     count.textContent = words ? `${found.length} of ${shells.length} outlines shown.` : '';
   }
   const filter = h('input', { type: 'search', id: 'm3-filter', autocomplete: 'off' });
   filter.addEventListener('input', () => fill(filter.value));
+  by.addEventListener('change', () => fill(filter.value));
   fill('');
 
   host.body.append(h('div', { class: 'm3-gallery' }, [
@@ -66,6 +83,7 @@ export async function mount(ctx) {
     h('ul', { class: 'm3-cards m3-flagships' }, layered.map(([slug, row]) => entry(slug, row))),
     shells.length ? h('h3', { class: 'm3-heading' }, 'Simple outlines') : null,
     shells.length ? h('p', { class: 'm3-filter' }, [h('label', { for: 'm3-filter' }, 'Filter the outlines'), filter]) : null,
+    stated ? h('p', { class: 'm3-filter' }, [h('label', { for: 'm3-group-by' }, 'Group them by'), by]) : null,
     count,
     groups,
   ].filter(Boolean)));

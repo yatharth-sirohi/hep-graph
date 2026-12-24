@@ -116,9 +116,9 @@ def test_a_lone_unit_is_not_said_to_stand_apart_from_others(atlas):
     built = models.resolve(record, atlas.get('detector:h-e-s-s'), atlas.get)
     text = built['text']
     # The headline must not read as if the array had four telescopes.
-    assert built['size_text'] == '4 stations, 120 m apart, and one more'
-    assert 'The 28 m telescope (light sensors): one on the ground.' in text
-    assert '1 stations' not in text
+    assert built['size_text'] == '4 telescopes, 120 m apart, and one more'
+    assert 'The 28 m telescope (light sensors): 1 telescope on the ground.' in text
+    assert '1 stations' not in text and '1 telescopes' not in text
 
 
 def test_the_made_up_record_is_clean(atlas, context):
@@ -190,7 +190,7 @@ RULES = {
     ],
     "model-dimension": [
         put("layers", 0, "dims", "r_in", "value", -1), put("layers", 0, "dims", "r_in", "value", 0),
-        put("layers", 0, "dims", "r_in", "unit", "ft"), put("layers", 0, "dims", "r_in", "dimension", "area"),
+        put("layers", 0, "dims", "r_in", "unit", "yd"), put("layers", 0, "dims", "r_in", "dimension", "area"),
         put("layers", 0, "dims", "r_in", {"min": 1, "max": 2, "unit": "m", "dimension": "length"}),
         put("layers", 0, "dims", "r_in", "from_spec", "diameter"),
     ],
@@ -346,7 +346,7 @@ def test_a_waypoint_file_is_told_apart_by_its_type(atlas, context):
 
 def test_one_fault_is_reported_once(atlas, context):
     rec = record()
-    rec["layers"][0]["dims"]["r_in"]["unit"] = "ft"  # the ghost leans on this layer
+    rec["layers"][0]["dims"]["r_in"]["unit"] = "yd"  # the ghost leans on this layer
     assert [rule for rule, _, _ in findings(atlas, context, rec)] == ["model-dimension"]
 
 
@@ -1206,7 +1206,7 @@ def test_icetop_is_162_tanks_in_81_stations_where_they_are(atlas):
 @pytest.mark.parametrize("rule, changes", [
     ("model-shape", {}),                                     # stations without positions
     ("model-shape", {"unit_word": None}),
-    ("model-shape", {"unit_word": "buckets"}),
+    ("model-shape", {"unit_word": "One Tank", "positions": True}),
     ("model-order", {"stations": count(163), "positions": True}),
 ])
 def test_station_rules(atlas, context, rule, changes):
@@ -1283,3 +1283,313 @@ def test_the_flagships_say_no_more_than_their_papers(atlas):
     files = models.build_bundles(atlas)
     assert note in models.pages(files)["view/model/katrin"][1]
     assert "2 pairs of layers" in lhcb["text"]
+
+
+# ------------------------------------------------ what a model draws (`draws`)
+
+def outline_record(draws=None, role="support"):
+    rec = record()
+    for key in ("envelope", "field", "muon_loss"):
+        rec.pop(key)
+    rec.update(level="shell")
+    rec["layers"] = [layer("outline", "tube", {"d_out": q(12), "length": q(20)}, role)]
+    if draws:
+        rec["draws"] = draws
+    return rec
+
+
+def described(body, data):
+    script = ("import fs from 'node:fs';\n"
+              f"const D = await import({json.dumps((MODEL3D / 'describe.js').as_uri())});\n"
+              f"const F = await import({json.dumps((MODEL3D / 'flat.js').as_uri())});\n"
+              "const input = JSON.parse(fs.readFileSync(0, 'utf8'));\n" + body)
+    result = subprocess.run([NODE, "--no-warnings", "--input-type=module", "-e", script],
+                            input=json.dumps(data), capture_output=True, text=True, timeout=60)
+    assert result.returncode == 0, result.stderr
+    return json.loads(result.stdout)
+
+
+def test_what_is_drawn_is_validated_bundled_and_said(atlas, context):
+    assert findings(atlas, context, outline_record("whole")) == []
+    assert [f[:2] for f in findings(atlas, context, outline_record("everything"))] == [("model-type", "/draws")]
+    plain, said = built(atlas, outline_record()), built(atlas, outline_record("outer_structure"))
+    assert "draws" not in plain and "What is drawn" not in plain["text"]
+    assert said["draws"] == "outer_structure"
+    assert "What is drawn: the detector's outermost structure." in said["text"]
+    assert said["layers"][0]["role_words"] == "Outermost structure"
+    assert "(outermost structure)" in said["text"] and "support structure" not in said["text"]
+    # Only a lone support layer that is the whole outline changes its role's words.
+    for draws, role in (("main_volume", "support"), ("part", "support"), ("whole", "target_volume")):
+        assert "role_words" not in built(atlas, outline_record(draws, role))["layers"][0]
+    saved, atlas.models = atlas.models, {"cms": outline_record("whole")}
+    try:
+        files = models.build_bundles(atlas)
+    finally:
+        atlas.models = saved
+    assert files["models/index.json"]["models"]["cms"]["draws"] == "whole"
+    assert "The whole detector's outline." in models.pages(files)["view/model/cms"][1]
+
+
+@needs_node
+def test_the_viewer_says_what_is_drawn(atlas):
+    assert tuple(models.DRAWS_WORDS) == schema.MODEL_DRAWS
+    bundle = built(atlas, outline_record("whole"))
+    got = described("""console.log(JSON.stringify({
+  draws: Object.fromEntries(Object.entries(D.DRAWS).map(([k, v]) => [k, v.words])),
+  subtitle: D.modelSubtitle(input), legend: D.legendRoles(input.layers).map((r) => r.label),
+  row: D.rowDetail(input.layers[0]), svg: F.flatSvg(input).svg }));""", bundle)
+    assert got["draws"] == models.DRAWS_WORDS
+    assert got["subtitle"] == "The whole detector's outline: 20 m long, 12 m across. 1 part, 1 with sourced sizes."
+    assert got["legend"] == ["Whole detector's outline"]
+    assert got["row"].startswith("Whole detector's outline · ")
+    assert "Support structure" not in got["svg"] and ">Whole detector&apos;s outline<" not in got["svg"]
+    assert "Whole detector's outline</text>" in got["svg"]
+
+
+# ------------------------------------------------ "Diameter" unless inner or outer is known
+
+def test_a_lone_diameter_is_not_called_outer(atlas):
+    def labels(dims, shape="tube", **extra):
+        rec = outline_record()
+        rec["layers"] = [layer("outline", shape, dims, "magnet", **extra)]
+        return [f["label"] for f in built(atlas, rec)["layers"][0]["facts"]]
+
+    assert labels({"d_out": q(90, "mm"), "length": q(10)}) == ["Diameter", "Length"]
+    assert labels({"r_out": q(1), "length": q(10)}) == ["Radius", "Length"]
+    for inner in ({"d_in": q(1)}, {"r_in": q(0.5)}):
+        assert "Outer diameter" in labels({"d_out": q(2), "length": q(10), **inner})
+    sphere = labels({"d_out": q(12)}, "sphere")
+    assert sphere == ["Diameter"]
+    envelope = built(atlas, record())["envelope"]["facts"]
+    assert [f["label"] for f in envelope] == ["Diameter", "Length"]
+
+
+# ------------------------------------------------ "inside" needs a sourced wall (item 38)
+
+def walled_vessel(row):
+    """A vessel with a sourced wall, read from the built facts and not from the code under test."""
+    return bool(row["geom"].get("closed")) and bool({f["label"] for f in row["facts"]}
+                                                    & {"Wall thickness", "Thickness"})
+
+
+def test_no_built_model_says_inside_without_a_sourced_wall(atlas):
+    """Over every shipped model: the generated words and the fact labels that the viewer reads
+    as "inside" ("6.3 m inside" in the list of parts)."""
+    said = 0
+    for slug, rec in sorted(atlas.models.items()):
+        if rec.get("type") == "flux_waypoints":
+            continue
+        out = models.resolve(rec, atlas.get(f"detector:{slug}"), atlas.get)
+        by_id = {row["id"]: row for row in out["layers"]}
+        for row in out["layers"]:
+            labels = {f["label"] for f in row["facts"]}
+            walled = walled_vessel(row)
+            if not row["ghost"] and not row.get("group"):
+                if re.search(r"\binside\b", models._layer_words(row, by_id, out["template"])):
+                    said += 1
+                    assert walled, (slug, row["id"])
+            if labels & {"Inner diameter", "Inner radius"} and not row["ghost"] and not walled:
+                # A hollow tube: its wall is the difference of two sourced sizes.
+                assert not row["geom"].get("closed") and labels & {
+                    "Outer diameter", "Outer radius", "Thickness", "Wall thickness"}, (slug, row["id"])
+        if re.search(r"\binside\b", out["size_text"]):
+            assert any(walled_vessel(row) for row in out["layers"]), slug
+    assert said >= 5
+
+
+# ------------------------------------------------ feet (item 40)
+
+def test_feet_are_kept_as_printed_and_drawn_in_metres(atlas, context):
+    rec = outline_record()
+    rec["layers"] = [layer("tank", "tube", {"d_out": q(18, "ft"), "length": q(25, "ft")}, "shielding")]
+    assert findings(atlas, context, rec) == []
+    out = built(atlas, rec)
+    geom = out["layers"][0]["geom"]
+    assert (geom["r1"], geom["z1"] - geom["z0"]) == (pytest.approx(9 * 0.3048), pytest.approx(25 * 0.3048))
+    assert out["size_text"] == "7.62 m long, 5.49 m across"
+    assert [f["quantity"]["display"] for f in out["layers"][0]["facts"]] == ["18 ft", "25 ft"]
+    assert [f["quantity"]["unit"] for f in out["layers"][0]["facts"]] == ["ft", "ft"]
+
+
+# ------------------------------------------------ unit words
+
+def test_unit_words_are_free_and_singular_when_one(atlas, context):
+    def said(**dims):
+        rec = surface_record(**dims)
+        assert not [f for f in findings(atlas, context, rec) if f[2] == "error"]
+        out = built(atlas, rec)
+        return out["size_text"], out["text"]
+
+    size, text = said(units=count(4), unit_word="optical detectors")
+    assert size == "4 optical detectors, 750 m apart"
+    assert "4 optical detectors on the ground, 750 m apart." in text
+    for word, one in (("telescopes", "1 telescope"), ("eyes", "1 eye"),
+                      ("optical detectors", "1 optical detector"), ("batteries", "1 battery")):
+        rec = surface_record(units=count(1), unit_word=word)
+        del rec["layers"][0]["dims"]["spacing"]
+        assert not [f for f in findings(atlas, context, rec) if f[2] == "error"]
+        out = built(atlas, rec)
+        assert out["size_text"] == one and f"{one} on the ground." in out["text"]
+        assert out["layers"][0]["drawn_note"].startswith(models.NOTE_LONE)
+    for word in ("Telescopes", "telescope", "2 eyes"):
+        rec = surface_record(unit_word=word)
+        assert [f[0] for f in findings(atlas, context, rec) if f[2] == "error"] == ["model-shape"], word
+
+
+def test_named_units_at_published_places_say_a_printed_range_or_no_average(atlas):
+    def made(slug, **spacing):
+        rec = copy.deepcopy(atlas.models[slug])
+        rec["layers"][0]["dims"]["spacing"] = {**q(102), **spacing} if spacing else rec["layers"][0]["dims"]["spacing"]
+        return models.resolve(rec, atlas.get(f"detector:{slug}"), atlas.get)["size_text"]
+
+    assert made("veritas") == "4 telescopes, 81 to 127 m apart"
+    assert made("veritas", approx=True, display="102 m") == "4 telescopes"
+    assert made("magic") == "2 telescopes, 85 m apart"
+
+
+def test_sensors_on_strings_take_a_unit_word(atlas, context):
+    rec = atlas.models["ara"]
+    worded = copy.deepcopy(rec)
+    worded["layers"][0]["unit_word"] = "antennas"
+    plain, out = (models.resolve(r, atlas.get("detector:ara"), atlas.get) for r in (rec, worded))
+    assert "antennas on each" not in plain["text"] and "4 antennas on each." in out["text"]
+    assert "Antennas per string" in [f["label"] for f in out["layers"][0]["facts"]]
+
+
+@needs_node
+def test_the_flat_drawing_uses_the_unit_word(atlas):
+    bundle = models.resolve(atlas.models["tunka-133"], atlas.get("detector:tunka-133"), atlas.get)
+    got = described("console.log(JSON.stringify([F.flatSvg(input, {}).svg, D.enlargedNote('telescopes', true)]));",
+                    bundle)
+    assert "Optical detectors are marked larger than they are." in got[0]
+    assert got[1] == "The telescope is marked larger than it is."
+
+
+# ------------------------------------------------ one unit, two units
+
+def test_one_unit_needs_no_spacing_and_two_stand_about_the_middle(atlas, context):
+    rec = surface_record(units=count(1), unit_d=q(10))
+    del rec["layers"][0]["dims"]["spacing"]
+    assert not [f for f in findings(atlas, context, rec) if f[2] == "error"]
+    out = built(atlas, rec)
+    assert out["size_text"] == "1 station, 10 m across"
+    assert models.geom_bounds(out["layers"][0]["geom"])[0][::2] == [-5, -5]
+    rec["layers"][0]["dims"]["units"] = count(2)
+    assert [f[0] for f in findings(atlas, context, rec) if f[2] == "error"] == ["model-shape"]
+    for grid in (models.hex_grid, models.square_grid):
+        assert grid(2, 100) == [(0, -50), (0, 50)]
+    for grid in ({}, {"grid": "square"}):
+        low, high = models.geom_bounds(built(atlas, surface_record(units=count(2), **grid))["layers"][0]["geom"])
+        assert [low[i] + high[i] for i in (0, 2)] == [0, 0]
+
+
+@needs_node
+def test_the_flat_drawing_shows_both_of_two_units(atlas):
+    grid = built(atlas, surface_record(units=count(2), unit_d=q(100)))
+    across = copy.deepcopy(grid)  # two published places that differ mostly across x
+    across["layers"][0]["geom"]["positions"] = [[-375, 0], [375, 0]]
+    across["bounds"] = {"min": [-425, 0, -51], "max": [425, 34, 51]}
+    got = described("""console.log(JSON.stringify(input.map((b) => new Set(
+  F.flatSvg(b).svg.match(/<g data-layer="array">.*?<\\/g>/)[0].match(/M[\\d.]+ /g)).size)));""",
+                    [grid, across])
+    assert got == [2, 2]
+
+
+@needs_node
+def test_two_units_are_drawn_the_same_in_both_languages():
+    got = node("console.log(JSON.stringify([S.hexGrid(2, 100), S.squareGrid(2, 100)]));", None)
+    assert got == [[[0, -50], [0, 50]]] * 2
+
+
+def test_every_telescope_array_is_said_in_telescopes(atlas):
+    for slug, rec in atlas.models.items():
+        for row in rec.get("layers", []):
+            if row["shape"] == "surface_array" and "telescope" in row["name"].lower():
+                assert row.get("unit_word") == "telescopes", (slug, row["name"])
+
+
+# ------------------------------------------------ small models beside a person
+
+@pytest.mark.parametrize("width, tall, words", [
+    (0.03, 0.03, "is small enough to hold in one hand"), (0.2, 0.1, "is small enough to hold in two hands"),
+    (2, 0.2, "stands lower than a 1.8 m person's knee"), (0.5, 0.5, "comes up to about a 1.8 m person's knee"),
+    (0.8, 0.8, "comes up to about a 1.8 m person's thigh"), (1, 1, "comes up to about a 1.8 m person's waist"),
+    (1.3, 1.3, "comes up to about a 1.8 m person's chest"), (1.8, 1.8, "is about as tall as a 1.8 m person"),
+    (2.4, 2.4, "is a little taller than a 1.8 m person"),
+])
+def test_a_small_model_is_compared_truthfully(atlas, width, tall, words):
+    rec = outline_record()
+    rec["layers"] = [layer("small", "box", {"width": q(width), "height": q(tall), "length": q(width)}, "support")]
+    assert built(atlas, rec)["text"].endswith(f"The whole model {words}.")
+
+
+@pytest.mark.parametrize("tall, share", [(2.7, "two thirds"), (3.0, "two thirds"), (3.2, "half")])
+def test_the_share_of_the_way_up_is_close_to_the_truth(atlas, tall, share):
+    rec = outline_record()
+    rec["layers"] = [layer("small", "box", {"width": q(2), "height": q(tall), "length": q(2)}, "support")]
+    assert built(atlas, rec)["text"].endswith(f"A 1.8 m person would reach about {share} of the way up.")
+
+
+def test_a_large_model_keeps_its_share_of_the_way_up(atlas):
+    rec = outline_record()  # 12 m across
+    assert built(atlas, rec)["text"].endswith("A 1.8 m person would reach about one seventh of the way up.")
+
+
+# ------------------------------------------------ gallery headings
+
+def test_no_gallery_heading_claims_a_material_that_its_group_does_not_hold(atlas):
+    """The "xenon-cylinder" shape also draws crystals and cavities (HAYSTAC, EDELWEISS)."""
+    source = (ROOT / "static" / "atlas" / "js" / "views" / "models-list.js").read_text(encoding="utf-8")
+    table = source[source.index("export const TEMPLATE_WORDS"):]
+    words = dict(re.findall(r"'([a-z-]+)': '([^']+)'", table[:table.index("};")]))
+    assert set(words) == set(schema.MODEL_TEMPLATES)
+    drawn = {slug for slug, rec in atlas.models.items() if rec.get("template") == "xenon-cylinder"}
+    assert {"haystac", "edelweiss", "cuoricino-detector"} <= drawn
+    assert "xenon" not in words["xenon-cylinder"].lower()
+
+
+def test_the_icetop_outline_takes_the_icecube_layer_and_counter_arrays_are_not_light_sensors(atlas):
+    def row(slug, ident):
+        return next(l for l in atlas.models[slug]["layers"] if l["id"] == ident)
+
+    shell, inside = row("icetop", "stations"), row("icecube", "icetop")
+    assert {k: v for k, v in shell.items() if k != "id"} == {k: v for k, v in inside.items() if k != "id"}
+    out = models.resolve(atlas.models["icetop"], atlas.get("detector:icetop"), atlas.get)
+    assert out["size_text"] == "162 tanks in 81 stations, about 125 m apart"
+    assert row("lhaaso", "stations")["role"] == "detector_units"
+    assert "outline is drawn" not in json.dumps(atlas.models["alice"])
+
+
+# ------------------------------------------------ placed from another part's face (item 42)
+
+def test_a_part_is_placed_above_another_parts_floor(atlas, context):
+    def rec(**at):
+        out = outline_record()
+        pool = layer("pool", "vessel", {"d_in": q(10), "length": q(8), "wall": q(1)}, "veto",
+                     form="cylinder", axis="y")
+        top = layer("top", "box", {"width": q(4), "height": q(2), "length": q(4)}, "veto",
+                    at=at or {"y": {"from_face": "pool.y0", "plus": q(9)}},
+                    beyond_envelope="Above the pool.")
+        out["layers"] = [top, pool]  # the part named may come later in the file
+        return out
+
+    assert findings(atlas, context, rec()) == []
+    top, pool = built(atlas, rec())["layers"]
+    low = models.geom_bounds(top["geom"])[0][1]
+    assert low == pytest.approx(-4 + 9)  # the inside floor of the vessel, not under its wall
+    assert [(f["label"], f["quantity"]["display"]) for f in top["facts"]][-1] == (
+        "Lowest point above the bottom of the Pool", "9 m")
+    for at in ({"z": {"from_face": "pool.y0", "plus": q(9)}}, {"y": {"from_face": "pool.z0", "plus": q(9)}},
+               {"y": {"from_face": "nothing.y0", "plus": q(9)}}, {"y": {"from_face": "top.y0", "plus": q(9)}},
+               {"y": {"from_face": "pool.y0"}}):
+        assert {f[0] for f in findings(atlas, context, rec(**at)) if f[2] == "error"} == {"model-bound"}, at
+
+
+def test_junos_top_tracker_stands_45_m_above_the_pool_floor(atlas):
+    out = models.resolve(atlas.models["juno"], atlas.get("detector:juno"), atlas.get)
+    by_id = {row["id"]: row for row in out["layers"]}
+    floor = by_id["water-pool"]
+    inside = floor["geom"]["z0"] + floor["geom"]["r1"] - floor["geom"]["r0"]
+    assert models.geom_bounds(by_id["top-tracker"]["geom"])[0][1] - inside == pytest.approx(45)
+    assert "its lowest point 45 m above the bottom of the water pool." in out["text"]
+    assert not [n for n in out["not_drawn"] if n["name"] == "Top Tracker"]

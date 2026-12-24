@@ -55,6 +55,25 @@ export const modelTitle = (name) => `${name}, inside and out`;
 
 export const stageLabel = (name) => `3D model of ${name}. Use the arrow keys to turn it.`;
 
+/** A model's `draws` in words (hepgraph/atlas/models.py DRAWS_WORDS; a test compares), and
+ * the gallery's heading for the outlines that draw it. */
+export const DRAWS = Object.freeze({
+  whole: { words: "The whole detector's outline", heading: 'Whole detectors' },
+  outer_structure: { words: "The detector's outermost structure", heading: 'Outermost structures' },
+  main_volume: { words: 'The main sensitive volume', heading: 'Main sensitive volumes' },
+  part: { words: 'One inner part of the detector', heading: 'One inner part' },
+});
+
+/** "Telescopes are marked larger than they are.", or of one: "The telescope is marked ...". */
+export function enlargedNote(unit, lone = false) {
+  if (!lone) return WORDS.enlargedNote.replace('Stations', unit.charAt(0).toUpperCase() + unit.slice(1));
+  const one = unit.replace(/ies$/, 'y').replace(/(x|ch|sh|ss)es$/, '$1').replace(/s$/, '');
+  return `The ${one} is marked larger than it is.`;
+}
+
+/** A part's role as said: an outline of a whole detector is not called support structure. */
+export const layerRole = (layer) => layer.role_words ?? roleLabel(layer.role);
+
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 /** "21.6 m long, 14.6 m across. 7 parts, 6 with sourced sizes." */
@@ -62,7 +81,9 @@ export function modelSubtitle(bundle) {
   const parts = bundle.layers.length;
   const sourced = bundle.layers.filter((l) => !l.ghost).length;
   const size = bundle.size_text.charAt(0).toUpperCase() + bundle.size_text.slice(1); // may start "about"
-  return `${size}. ${plural(parts, 'part')}, ${sourced} with sourced sizes.`;
+  const said = `${plural(parts, 'part')}, ${sourced} with sourced sizes.`;
+  if (!bundle.draws) return `${size}. ${said}`;
+  return `${DRAWS[bundle.draws].words}: ${bundle.size_text}. ${said}`;
 }
 
 /** A number to `digits` significant figures, with no trailing zeros. */
@@ -96,7 +117,7 @@ export function factPhrase(fact) {
 
 /** What is said of a faint part: it may still have a sourced width or height of its own. */
 export function ghostWords(layer) {
-  const partly = (layer.facts ?? []).some((f) => f.label !== 'Number' && !String(f.label).startsWith('Position'));
+  const partly = (layer.facts ?? []).some((f) => f.label !== 'Number' && !/^(Position|Lowest point)/.test(f.label));
   return partly ? WORDS.sizePartlySourced : WORDS.sizeNotSourced;
 }
 
@@ -132,14 +153,14 @@ const detail = (layer) => (layer.ghost ? ghostWords(layer).slice(0, -1).toLowerC
 /** The second line of a part's row: "Magnet · 6.3 m inside". */
 export function rowDetail(layer) {
   const second = detail(layer);
-  return second ? `${roleLabel(layer.role)} · ${second}` : roleLabel(layer.role);
+  return second ? `${layerRole(layer)} · ${second}` : layerRole(layer);
 }
 
 /** What the live region says when a part is chosen. */
 export function announceLayer(layer) {
   const second = detail(layer);
   const sentence = second ? ` ${second[0].toUpperCase()}${second.slice(1)}.` : '';
-  return `${layer.name}. ${roleLabel(layer.role)}.${sentence}`;
+  return `${layer.name}. ${layerRole(layer)}.${sentence}`;
 }
 
 export const visibilityLabel = (layer, visible) => `${visible ? 'Hide' : 'Show'} ${layer.name}`;
@@ -165,6 +186,8 @@ export const walkNote = (distance) => `Seen from inside, ${formatMetres(distance
 
 /** The roles present in a set of layers, in legend order: [{role, label}]. */
 export function legendRoles(layers) {
-  const present = new Set(layers.map((l) => l.role));
-  return Object.keys(ROLES).filter((role) => present.has(role)).map((role) => ({ role, label: roleLabel(role) }));
+  return Object.keys(ROLES).flatMap((role) => {
+    const labels = [...new Set(layers.filter((l) => l.role === role).map(layerRole))];
+    return labels.map((label) => ({ role, label }));
+  });
 }
