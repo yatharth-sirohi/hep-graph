@@ -1982,7 +1982,7 @@ function renderSidebar() {
   const countLine = h('p', { class: 'map-subtitle' }, [
     `${mapMeta.to_scale_count} feature${mapMeta.to_scale_count === 1 ? '' : 's'} drawn to scale`,
     mapMeta.unlocated_count
-      ? ` · ${mapMeta.unlocated_count} entit${mapMeta.unlocated_count === 1 ? 'y' : 'ies'} not drawn (geometry not verified)`
+      ? ` · ${mapMeta.unlocated_count} thing${mapMeta.unlocated_count === 1 ? '' : 's'} not drawn (geometry not verified)`
       : '',
   ]);
   layers.appendChild(countLine);

@@ -368,7 +368,7 @@ function sourcesDisclosure(entityId, record, { approximateSites = [], membership
       body.innerHTML = '';
       body.appendChild(items.length
         ? h('ul', { class: 'source-list' }, items)
-        : emptyNote('No sourced fields recorded for this entity yet.'));
+        : emptyNote('No sourced fields recorded for this record yet.'));
       loaded = true;
       details.dataset.state = 'loaded';
     } catch (error) {
@@ -649,8 +649,8 @@ function experimentBadge(record, timelineState) {
     not_yet: `Not yet proposed in ${when}`,
     ended: `No longer active in ${when}`,
     gap: `No recorded status in ${when}`,
-    no_history: 'No timeline data recorded for this entity',
-  }[reason] || 'No timeline data recorded for this entity';
+    no_history: 'No timeline data recorded',
+  }[reason] || 'No timeline data recorded';
   return h('div', { class: 'status-badge is-outside-timeline' }, text);
 }
 
