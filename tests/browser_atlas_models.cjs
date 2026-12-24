@@ -18,6 +18,26 @@ const index = read('static/atlas/generated/models/index.json').models;
 const SLUGS = Object.keys(index);
 const FLAGSHIPS = SLUGS.filter((s) => index[s].level === 'layered');
 
+// The checks that open a model at a time run on a fixed sample, so that the suite stays quick:
+// the flagships, a shell of each template, and an array of each kind (what its layers are and
+// how their units are placed). The stage suite opens every built model once within its drawing
+// budget. HEP_ALL=1 runs them on every model.
+const SAMPLE = (() => {
+  if (process.env.HEP_ALL) return SLUGS;
+  const kinds = new Map();
+  for (const slug of [...SLUGS].sort()) {
+    const { template, layers } = read(`static/atlas/generated/models/${slug}.json`);
+    const keys = [`${template} ${index[slug].level}`];
+    if (template === 'string-array' || template === 'surface-array') {
+      for (const { geom } of layers) {
+        keys.push(`${template} ${geom.kind} ${['positions', 'grid', 'stations', 'on'].filter((k) => geom[k]).join(' ')}`);
+      }
+    }
+    for (const key of keys) if (!kinds.has(key)) kinds.set(key, slug);
+  }
+  return [...new Set([...FLAGSHIPS, ...kinds.values()])];
+})();
+
 const axePath = (process.env.NODE_PATH || '').split(path.delimiter)
   .map((dir) => path.join(dir, 'axe-core', 'axe.min.js')).find((file) => file && fs.existsSync(file));
 
@@ -108,6 +128,7 @@ const noWebGL = () => {
     if (only && !name.includes(only)) return;
     const contexts = [];
     const errors = [];
+    const began = Date.now();
     const open = async (route, options = DESKTOP, { gl = true, ready = true, before = null } = {}) => {
       const context = await browser.newContext(options);
       contexts.push(context);
@@ -129,6 +150,7 @@ const noWebGL = () => {
       await fn(open);
       assert.deepEqual(errors, []);
       console.log(`PASS ${name}`);
+      console.log(`  ${Math.round((Date.now() - began) / 1000)} s`);
       results.push(true);
     } catch (error) {
       console.log(`FAIL ${name}\n  ${String((error && error.stack) || error).slice(0, 2500)}`);
@@ -646,9 +668,9 @@ const noWebGL = () => {
 
   // 16 / the orchestrator's framing note: every shown figure inside the frame
   for (const [label, size, theme] of [['1440x900', DESKTOP, ''], ['360x780', PHONE, ''], ['1920x1080 Projector', PROJECTOR, '?theme=projector']]) {
-    await record(`person, bus and building are in every model and wholly in the frame at ${label}`, async (open) => {
+    await record(`person, bus and building are in the sampled models and wholly in the frame at ${label}`, async (open) => {
       const page = await open('/atlas/view/models', size);
-      for (const slug of SLUGS) {
+      for (const slug of SAMPLE) {
         await page.goto(`${base}/atlas/view/model/${slug}${theme}`);
         await until(page, () => window.__hepAtlasModel?.state.ready);
         const s = await state(page);
@@ -688,9 +710,10 @@ const noWebGL = () => {
   });
 
   // 13
-  await record('every model opens and stays inside its drawing budget', async (open) => {
+  console.log(`  ${SAMPLE.length} of ${SLUGS.length} models in the sample`);
+  await record('the sampled models open and stay inside its drawing budget', async (open) => {
     const page = await open('/atlas/view/models');
-    for (const slug of SLUGS) {
+    for (const slug of SAMPLE) {
       await page.goto(`${base}/atlas/view/model/${slug}`);
       await until(page, () => window.__hepAtlasModel?.state.ready);
       const s = await state(page);

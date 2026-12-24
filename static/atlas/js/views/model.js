@@ -160,12 +160,15 @@ export async function mount(ctx) {
   const side = h('div', { class: 'm3-side' }, [goButton, panel.element, list.element]);
 
   const version = bundle.configuration;
+  // A phone's first screen is for the picture: there the note about the size goes under it.
+  const sizeNote = bundle.size_note ? h('p', { class: 'm3-note m3-size-note' }, bundle.size_note) : null;
   const root = h('div', { class: 'm3-root' }, [
     h('p', { class: 'm3-lead' }, WORDS.lead),
-    bundle.size_note ? h('p', { class: 'm3-note m3-size-note' }, bundle.size_note) : null,
+    narrow.matches ? null : sizeNote,
     h('div', { class: 'm3-grid' }, [
       h('div', { class: 'm3-main' }, [
         stageWords, stageBox, whereLine, controls, slider, walkingNote,
+        narrow.matches ? sizeNote : null,
         // under the drawing, so that a phone's first screen still shows the model
         version?.text ? h('p', { class: 'm3-note m3-version' }, `Which version: ${version.text}`) : null,
         figuresNote, enlargedNote, keyboard, described,

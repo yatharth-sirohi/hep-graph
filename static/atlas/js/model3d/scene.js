@@ -138,7 +138,7 @@ export function walkPose(bundle, fraction) {
   } else if (kind === 'ground') {
     // from beside the one station drawn in detail, out to the whole array
     centre = [0, max[1] / 2, 0];
-    far = 0.9 * Math.max(half[0], half[2]);
+    far = 0.6 * Math.max(half[0], half[2]);
     near = Math.min(2.6 * Math.max(partReaches(bundle)[0] ?? 2, 1), 0.3 * far);
   } else {
     far = 1.3 * Math.max(...half);
@@ -999,9 +999,12 @@ export function createStage(container, {
       const at = project(point.toArray(), { width: cols, height: rows });
       if (!at || at[0] < 0 || at[1] < 0 || at[0] >= cols || at[1] >= rows) return;
       const k = Math.floor(at[1]) * cols + Math.floor(at[0]);
-      const away = camera.position.distanceTo(point);
-      if (away < depth[k] - slack || owner[k]?.id === id) { depth[k] = Math.min(depth[k], away); owner[k] = { id, rank: -1 }; }
+      // Units and strings are specks: they hide a surface behind them, not one another.
+      if (camera.position.distanceTo(point) >= depth[k] - slack) return;
+      if (!specks.has(id)) specks.set(id, new Set());
+      specks.get(id).add(k);
     };
+    const specks = new Map();
     const matrix = new Matrix4();
     const point = new Vector3();
     for (const entry of shown) {
@@ -1022,7 +1025,8 @@ export function createStage(container, {
         }
       }
     }
-    const counts = new Map();
+    for (const cells of specks.values()) for (const k of cells) owner[k] = null;
+    const counts = new Map([...specks].map(([id, cells]) => [id, cells.size]));
     for (const seen of owner) if (seen) counts.set(seen.id, (counts.get(seen.id) ?? 0) + 1);
     const faint = new Set(shown.filter(isClear).map((e) => e.id));
     for (const [id, n] of tints) counts.set(id, Math.max(n, counts.get(id) ?? 0));
