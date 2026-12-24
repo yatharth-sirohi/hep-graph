@@ -101,7 +101,7 @@ export async function mount(ctx) {
   const slider = h('input', { type: 'range', id: 'dc-lumi', min: '0', max: String(LUMI_MAX * 10), step: '1' });
   const sliderText = h('span', { class: 'dc-num', id: 'dc-lumi-text' });
   slider.addEventListener('input', () => { stop(); setLumi(Number(slider.value) / 10); });
-  const paper = button('dc-paper', `The 2012 amount (${lumiText(p.lumi)} fb\u207b\u00b9)`, () => { stop(); setLumi(p.lumi, { speak: true }); });
+  const paper = button('dc-paper', `As in the 2012 paper (${lumiText(p.lumi)} fb\u207b\u00b9)`, () => { stop(); setLumi(p.lumi, { speak: true }); });
   const restart = button('dc-restart', 'Start again', () => { stop(); setLumi(0, { speak: true }); });
   const another = button('dc-another', 'Another run', () => { setSeed(seed >= SEED_MAX ? 1 : seed + 1); });
   const seedInput = h('input', { type: 'number', id: 'dc-seed', min: '1', max: String(SEED_MAX), step: '1', inputmode: 'numeric' });
@@ -173,8 +173,8 @@ export async function mount(ctx) {
       h('div', {}, [h('dt', {}, 'Expected there from background alone'), background]),
     ]),
     zOut, gauge, gaugeScale, chance, firstLine,
-    h('p', { class: 'dc-formula', id: 'dc-formula' }, 'How the number is worked out: suppose there were no Higgs. '
-      + 'Then the window holds background only, arriving at random. We add up the chance (Poisson) of seeing as many events '
+    h('p', { class: 'dc-formula', id: 'dc-formula' }, 'How this significance is worked out: suppose there were no Higgs, only background, and that we knew exactly how much to expect. '
+      + 'We count the events in the window and add up the chance (Poisson) of seeing as many '
       + 'as this or more, and say how many standard deviations out on a bell curve has the same chance, on one side. '
       + 'Five standard deviations is a chance of about 1 in 3.5 million. If background alone would do as well at least half the time, we write 0.'),
   ]);
@@ -213,7 +213,7 @@ export async function mount(ctx) {
     expected.setAttribute('y1', String(y(perBin)));
     expected.setAttribute('y2', String(y(perBin)));
     stamp.textContent = `MADE-UP EVENTS, run ${seed}${higgs ? '' : ', Higgs switched off'}`;
-    amount.textContent = `Data collected: ${lumiText(lumi)} fb\u207b\u00b9`;
+    amount.textContent = `Data collected: ${lumiText(lumi)} fb\u207b\u00b9; in the window: ${zText(now.z)} \u03c3`;
     title.textContent = `Made-up four-lepton events, run ${seed}, after ${lumiText(lumi)} inverse femtobarns`;
     const sentence = `${events(now.window)} in the window where ${sized(now.background)} are expected from background alone: ${zText(now.z)} standard deviations.`;
     desc.textContent = `A histogram of ${events(now.total)} between ${MASS_LO} and ${MASS_HI} GeV; the dashed line is the expected background. ${sentence}`;
@@ -313,7 +313,7 @@ export async function mount(ctx) {
   // ------------------------------------------------------------------ the stages of this run
   const tbody = h('tbody', {});
   const table = h('div', { class: 'dc-scroll', tabindex: '0', role: 'region', 'aria-labelledby': 'dc-stages-caption' }, h('table', { class: 'dc-table', id: 'dc-stages' }, [
-    h('caption', { id: 'dc-stages-caption' }, 'This made-up run at six amounts of data (the histogram as numbers)'),
+    h('caption', { id: 'dc-stages-caption' }, 'This made-up run at six amounts of data (the reading as numbers)'),
     h('thead', {}, h('tr', {}, ['Data (fb\u207b\u00b9)', 'All events', 'In window', 'Expected background', '\u03c3']
       .map((words) => h('th', { scope: 'col' }, words)))),
     tbody,
@@ -321,7 +321,7 @@ export async function mount(ctx) {
   function drawTable() {
     tbody.replaceChildren(...TABLE_AT.map((at) => {
       const row = snapshot(p, run, at);
-      return h('tr', {}, [h('th', { scope: 'row' }, `${at}${at === p.lumi ? ' (2012)' : ''}`),
+      return h('tr', {}, [h('th', { scope: 'row' }, `${at}${at === p.lumi ? ' (paper)' : ''}`),
         ...[row.total, row.window, sized(row.background), zText(row.z)].map((v) => h('td', {}, String(v)))]);
     }));
   }
@@ -342,7 +342,7 @@ export async function mount(ctx) {
           .map((value, i) => h('td', { role: 'cell', 'data-label': REPORT_COLUMNS[i + 1] }, value)),
       ]))),
     ])),
-    h('p', { class: 'dc-note' }, `The 2011 values are as the ATLAS paper prints them for both experiments. In these papers neither experiment\u2019s four-lepton result reached five on its own: the discovery combined several channels.`),
+    h('p', { class: 'dc-note' }, `The 2011 values are as the ATLAS paper prints them for both experiments. In these papers neither experiment\u2019s four-lepton result reached five on its own: the discovery combined several channels. The four-lepton and combined values are local: each is for a bump at that one mass, before allowing for the look-elsewhere effect described below. A dash means that the paper prints no expected value for that number.`),
   ]);
 
   const why = h('section', { class: 'dc-why', 'aria-labelledby': 'dc-why-head' }, [
@@ -360,7 +360,7 @@ export async function mount(ctx) {
     h('h3', { id: 'dc-left-head' }, 'What this leaves out'),
     h('ul', {}, [
       'One channel only (two Z bosons decaying to four electrons or muons). The discovery combined several channels, which is how ATLAS and CMS reached five.',
-      'Counting in one window. The real analyses fit the whole shape of the mass distribution, and weigh events by how well they were measured, so they do better than counting.',
+      'Counting in one window. The real analyses fit the shape of the mass distribution, separately for each mix of electrons and muons, so they do better than counting.',
       `The look-elsewhere effect. A bump could turn up at any mass, so a chance bump somewhere is more likely than one at a mass chosen beforehand. ATLAS reports ${observation.sigma.toFixed(1)} \u03c3 at its mass and about ${observation.global_sigma.toFixed(1)} \u03c3 allowing for that, over masses from 110 to 600 GeV.`,
       'The window and the mass here are chosen knowing where the answer is.',
       'Systematic uncertainties: the expected background is treated as exactly known. It is not.',
@@ -368,13 +368,13 @@ export async function mount(ctx) {
       'The background is drawn flat from 100 to 160 GeV. Real backgrounds have shapes; only the number expected in the window is from the paper.',
       'One Gaussian shape for the signal. Real resolutions differ between electrons and muons, and have tails.',
       'The two collision energies of 2011 and 2012 are mixed into one rate per amount of data.',
-      'Real events are not measured one by one like this: each is picked out of an enormous number of collisions and reconstructed, and the rest are not shown.',
+      'Real events are not drawn from a formula: each is picked out of an enormous number of collisions and reconstructed from the tracks and energy its particles leave.',
     ].map((words) => h('li', {}, words))),
   ]);
 
   const root = h('div', { class: 'dc-page' }, [
     intro,
-    h('div', { class: 'dc-controls' }, [
+    h('div', { class: 'dc-controls dc-run' }, [
       play,
       h('label', { class: 'dc-slider' }, [h('span', {}, 'Data collected'), slider, sliderText]),
       paper, restart,
@@ -406,10 +406,11 @@ export async function mount(ctx) {
     h('p', {}, `Added up: ${p.signalInWindow.toFixed(2)} signal and ${p.backgroundInWindow.toFixed(2)} background events expected in the window for ${lumiText(p.lumi)} fb\u207b\u00b9. `
       + `Our assumptions: both grow in step with the data; the background is flat from ${MASS_LO} to ${MASS_HI} GeV; the signal is a Gaussian of width ${p.sigma.toFixed(1)} GeV `
       + `(the printed resolutions weighted by expected signal) about ${p.mass.toFixed(1)} GeV; ${(100 * p.inside).toFixed(0)}% of it falls in the window.`),
-    h('p', {}, 'The significance is the exact Poisson tail for a counting experiment with a known background: p = P(N \u2265 n | b), Z = the one-sided Gaussian equivalent. '
-      + `The \u201ctypical run\u201d uses the large-sample form Z\u00b2 = 2[(s+b) ln(1+s/b) \u2212 s] (Cowan et al.).`),
+    h('p', {}, ['The significance is the exact Poisson tail for a counting experiment with a known background: p = P(N \u2265 n | b), Z = the one-sided Gaussian equivalent. '
+      + 'The \u201ctypical run\u201d uses the large-sample form Z\u00b2 = 2[(s+b) ln(1+s/b) \u2212 s], equation 97 of ',
+    h('a', { href: 'https://arxiv.org/abs/1007.1727', target: '_blank', rel: 'noopener noreferrer' }, 'Cowan, Cranmer, Gross and Vitells'), '.']),
     h('p', {}, `As a check of how much counting loses: the paper\u2019s own table has ${p.observed} observed events where ${p.backgroundInWindow.toFixed(2)} background are expected. `
-      + `This page\u2019s counting formula would give ${zText(snapshotOfPaper())} \u03c3; ATLAS, fitting the shapes, reported 3.6 \u03c3.`),
+      + `This page\u2019s counting formula would give ${zText(snapshotOfPaper())} \u03c3; ATLAS, fitting the shapes, reported ${data.stages.find((s_) => s_.id === 'atlas-4l').sigma.toFixed(1)} \u03c3.`),
   );
 
   function snapshotOfPaper() {

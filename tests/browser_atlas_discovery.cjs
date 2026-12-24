@@ -190,6 +190,14 @@ const PAPER = 10.6; // fb^-1 behind the paper's four-lepton table
     const small = await page.locator('.dc-controls button, .dc-controls input[type="range"], .dc-controls input[type="number"], .dc-check')
       .evaluateAll((els) => els.filter((el) => el.getBoundingClientRect().height < 43.5).map((el) => el.id || el.className));
     assert.deepEqual(small, []);
+    // The histogram and Play are on the first screen together, above the year bar.
+    const seen = await page.evaluate(() => {
+      const box = (q) => document.querySelector(q).getBoundingClientRect();
+      const reach = (q) => { const b = box(q); return document.elementFromPoint(b.x + b.width / 2, b.bottom - 4)?.closest(q) != null; };
+      return { figure: reach('.dc-figure'), play: reach('#dc-play'), below: box('#dc-play').top >= box('.dc-svg').bottom };
+    });
+    assert.deepEqual(seen, { figure: true, play: true, below: true });
+    assert.match(await page.locator('.dc-svg').textContent(), /40\.0 fb.*in the window: \d\.\d \u03c3/);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   });
 

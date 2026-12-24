@@ -48,6 +48,13 @@
 .dc-left ul { margin: 0; padding-left: 1.2em; max-width: 80ch; }
 @media (prefers-reduced-motion: reduce) { .dc-dot { display: none; } }
 @media (max-width: 600px) {
+  /* The histogram comes first, so that it and Play share the first screen. */
+  .dc-page > * { order: 4; }
+  .dc-page > .dc-stage { display: contents; }
+  .dc-figure { order: 0; }
+  .dc-page > .dc-run { order: 1; }
+  .dc-page > .dc-intro { order: 2; }
+  .dc-readout { order: 3; }
   .dc-controls .dc-btn { flex: 1 1 40%; }
   #dc-stages th, #dc-stages td { padding: 6px 3px; font-size: var(--text-xs); }
   #dc-stages thead th { overflow-wrap: anywhere; }
