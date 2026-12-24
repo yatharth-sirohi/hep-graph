@@ -600,7 +600,7 @@ and `phi_to` angles in degrees, `on` a layer id, everything else a length, and a
 *As the paper prints it.* A published half-size is entered as such,
 `half_length`, `half_width` or `half_height`: the part is then symmetric about
 the origin, or about `at`, and the resolver doubles it, which is a definition and
-not a guess. A length may be in `mm`, `cm`, `m`, `km` or `inch`: the quantity
+not a guess. A length may be in `mm`, `cm`, `m`, `km`, `inch` or `ft` (feet): the quantity
 keeps the unit as printed and the resolver converts. A size printed only as a
 label on a drawing has a `locator` naming the figure, a `note` saying "label on
 the drawing", and no `quote`. A sourced range ("1.58 to 1.66 m") is entered as

@@ -413,7 +413,7 @@ MODEL_REFERENCE_DIMS: tuple[str, ...] = ('on',)
 # lengths are sizes and stay positive.
 MODEL_POSITION_DIMS: tuple[str, ...] = ('z_from', 'z_to')
 # Length units a model quantity may print, and metres per unit (the resolver converts).
-MODEL_LENGTH_UNITS: dict[str, float] = {'mm': 0.001, 'cm': 0.01, 'm': 1.0, 'km': 1000.0, 'inch': 0.0254}
+MODEL_LENGTH_UNITS: dict[str, float] = {'mm': 0.001, 'cm': 0.01, 'm': 1.0, 'km': 1000.0, 'inch': 0.0254, 'ft': 0.3048}
 MODEL_AXES: tuple[str, ...] = ('x', 'y', 'z')
 MODEL_GAP_AXES: tuple[str, ...] = ('x', 'y')                       # dipole; default 'y'
 MODEL_SURFACE_FACES: tuple[str, ...] = ('inner', 'outer', 'ends', 'top')  # surface_units; default 'inner'

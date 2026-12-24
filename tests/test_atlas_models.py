@@ -1389,3 +1389,17 @@ def test_no_built_model_says_inside_without_a_sourced_wall(atlas):
         if re.search(r"\binside\b", out["size_text"]):
             assert any(models._walled(row) for row in out["layers"]), slug
     assert said >= 5
+
+
+# ------------------------------------------------ feet (item 40)
+
+def test_feet_are_kept_as_printed_and_drawn_in_metres(atlas, context):
+    rec = outline_record()
+    rec["layers"] = [layer("tank", "tube", {"d_out": q(18, "ft"), "length": q(25, "ft")}, "shielding")]
+    assert findings(atlas, context, rec) == []
+    out = built(atlas, rec)
+    geom = out["layers"][0]["geom"]
+    assert (geom["r1"], geom["z1"] - geom["z0"]) == (pytest.approx(9 * 0.3048), pytest.approx(25 * 0.3048))
+    assert out["size_text"] == "7.62 m long, 5.49 m across"
+    assert [f["quantity"]["display"] for f in out["layers"][0]["facts"]] == ["18 ft", "25 ft"]
+    assert [f["quantity"]["unit"] for f in out["layers"][0]["facts"]] == ["ft", "ft"]
