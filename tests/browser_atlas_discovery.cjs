@@ -96,6 +96,7 @@ const PAPER = 10.6; // fb^-1 behind the paper's four-lepton table
       assert.ok(await page.evaluate(() => document.querySelector('#view-host').scrollTop === 0));
       assert.match(await page.locator('.dc-svg .dc-stamp').textContent(), /MADE-UP EVENTS, run 1/);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+      await page.context().close(); // one page at a time, as in the axe check
     }
   });
 
