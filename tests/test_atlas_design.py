@@ -131,6 +131,19 @@ def test_each_goal_is_met_exactly_when_the_rules_say(judged):
 
 
 @needs_node
+def test_the_reason_a_neutrino_is_not_noticed_names_only_what_escapes_unmeasured(judged):
+    plural = {"electron": "Electrons", "photon": "Photons", "pion": "Charged hadrons", "neutron": "Neutral hadrons"}
+    for design, row in judged.items():
+        calorimeters = {"ecal", "hcal"} & set(design)
+        lost = [k for k in ("electron", "photon", "pion", "neutron")
+                if not (calorimeters if k in ("electron", "photon") else "hcal" in design)
+                and not (k in ("electron", "pion") and _bends_muon(list(design)))]
+        why = row["goals"]["neutrino"]["why"]
+        for kind, name in plural.items():
+            assert (name.lower() in why.lower()) is (kind in lost), (design, why)
+
+
+@needs_node
 def test_the_cases_a_reader_meets_first(judged):
     def status(*design):
         return {k: v["status"] for k, v in judged[design]["verdicts"].items()}
@@ -203,6 +216,19 @@ console.log(JSON.stringify(out));
     for slug in ("cms", "atlas"):
         statuses = [real[slug]["verdicts"][k]["status"] for k in KINDS]
         assert statuses == ["named"] * 5 + ["missing"], slug
+
+
+@needs_node
+def test_the_words_do_not_claim_more_than_the_physics(judged):
+    # Told from none of several: "or", never "and".
+    alone = judged[("tracker",)]["verdicts"]["muon"]["sentence"]
+    assert "cannot be told from an electron or a charged hadron" in alone
+    # Real muon chambers in a field measure momentum too; only this page's do not.
+    assert "(here that takes a tracker inside the magnet coil)" in judged[("tracker", "hcal")]["goals"]["neutrino"]["why"]
+    page = (JS / "views" / "design.js").read_text(encoding="utf-8")
+    # An electron-positron collider can check the momentum along the beam as well.
+    assert "At a proton collider such as the LHC, only the momentum across the beam can be checked." in page
+    assert "so the muon chambers measure momentum too" in page
 
 
 @needs_node

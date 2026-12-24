@@ -17,7 +17,7 @@
 .dd-choice { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius); cursor: pointer; }
 .dd-choice:has(input:checked) { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
 .dd-goal { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-2); }
-.dd-goal select { min-height: 44px; max-width: 100%; }
+.dd-goal select { min-height: 44px; max-width: 100%; padding: 0 8px; font: inherit; color: var(--white); background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius); }
 .dd-verdict { margin: var(--space-2) 0; padding: var(--space-2) var(--space-3); border: 1px dashed var(--line-strong); border-radius: var(--radius); }
 .dd-verdict[data-met="true"] { border-style: solid; border-color: var(--teal); }
 .dd-picture { max-width: min(100%, 62vh); margin: var(--space-2) auto 0; }

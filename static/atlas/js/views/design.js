@@ -31,8 +31,8 @@ const LEAVES_OUT = [
   'It sends one particle of each kind, far apart. A real collision makes hundreds at once.',
   'Real detectors use more than which layers were reached: the shape of a shower, and its energy compared with the track’s momentum.',
   'Here a track that gets through a hadron calorimeter is enough to name a muon. Real experiments want muon chambers to confirm it.',
-  'Noticing a neutrino needs a detector closed all round, with end caps, and good measurements of energy. At a collider only the momentum across the beam can be checked.',
-  'The field is only inside the coil. The return field outside it, and ATLAS’s toroid magnets, are not drawn.',
+  'Noticing a neutrino needs a detector closed all round, with end caps, and good measurements of energy. At a proton collider such as the LHC, only the momentum across the beam can be checked.',
+  'The field is only inside the coil. The return field outside it, and ATLAS’s toroid magnets, are not drawn. In the real CMS and ATLAS they bend muons a second time, so the muon chambers measure momentum too.',
   'No cost and no size: what fits, and what it would take to build, are not considered.',
 ];
 

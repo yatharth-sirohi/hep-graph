@@ -129,7 +129,7 @@ const ALL_NAMED = { electron: 'named', photon: 'named', muon: 'named', pion: 'na
     await act(page, 'hcal', 'remove');
     [met, words] = await verdict(page);
     assert.equal(met, 'false');
-    assert.match(words, /can get out too/);
+    assert.match(words, /^Not yet\. Neutral hadrons can get out unmeasured too/);
   });
 
   await record('the two real designs: their orders, their words, their links, all six', async (open) => {
@@ -171,12 +171,14 @@ const ALL_NAMED = { electron: 'named', photon: 'named', muon: 'named', pion: 'na
     assert.equal(await page.evaluate(() => document.querySelector('.dd-root').getAnimations({ subtree: true }).length), 0);
   });
 
-  await record('the address restores the design, and Back leaves no trace', async (open) => {
+  await record('the address restores the design, and changes add no Back steps', async (open) => {
     const page = await open('/atlas/view/design?dl=coil.hcal.muon&dp=pion&dg=muon');
     assert.deepEqual(await design(page), ['coil', 'hcal', 'muon']);
     assert.equal(await page.locator('#dd-particle input[value="pion"]').isChecked(), true);
     assert.equal(await page.locator('#dd-goal').inputValue(), 'muon');
+    const steps = await page.evaluate(() => window.history.length);
     await act(page, 'tracker', 'add');
+    assert.equal(await page.evaluate(() => window.history.length), steps);
     assert.deepEqual(await query(page), { dl: 'coil.hcal.muon.tracker', dp: 'pion', dg: 'muon' });
     await page.reload();
     await page.locator('[data-real="atlas"]').waitFor();

@@ -10,9 +10,9 @@ import { PARTICLES, barrelLayers, particle, trace } from '../model3d/particle-mo
 
 export const LAYERS = [
   { id: 'tracker', name: 'Tracker', short: 'Tracker', role: 'tracker', does: 'Records the path of a charged particle. Stops nothing.' },
-  { id: 'coil', name: 'Magnet coil', short: 'Coil', role: 'magnet', does: 'Makes a magnetic field inside itself, which bends charged particles. Stops nothing.' },
-  { id: 'ecal', name: 'Electromagnetic calorimeter', short: 'ECAL', role: 'em_calorimeter', does: 'Stops electrons and photons and records them.' },
-  { id: 'hcal', name: 'Hadron calorimeter', short: 'HCAL', role: 'hadron_calorimeter', does: 'Stops charged and neutral hadrons, and any electron or photon that reaches it.' },
+  { id: 'coil', name: 'Magnet coil', short: 'Coil', role: 'magnet', does: 'Makes a magnetic field in the space it surrounds, which bends charged particles there. Stops nothing.' },
+  { id: 'ecal', name: 'Electromagnetic calorimeter', short: 'ECAL', role: 'em_calorimeter', does: 'Stops electrons and photons and measures their energy.' },
+  { id: 'hcal', name: 'Hadron calorimeter', short: 'HCAL', role: 'hadron_calorimeter', does: 'Stops charged and neutral hadrons, and any electron or photon that reaches it, and measures their energy.' },
   { id: 'muon', name: 'Muon chambers', short: 'Muon', role: 'muon_system', does: 'Records charged particles that get this far. Stops nothing.' },
 ];
 export const LAYER_IDS = LAYERS.map((l) => l.id);
@@ -28,8 +28,8 @@ export const NAMES = {
 export const SYMBOLS = { electron: 'e', photon: 'γ', muon: 'μ', pion: 'π', neutron: 'n', neutrino: 'ν' };
 const the = (kind) => `${kind === 'electron' ? 'an' : 'a'} ${NAMES[kind]}`;
 const cap = (words) => words[0].toUpperCase() + words.slice(1);
-export const list = (items) => (items.length < 2 ? items.join('')
-  : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`);
+export const list = (items, last = 'and') => (items.length < 2 ? items.join('')
+  : `${items.slice(0, -1).join(', ')} ${last} ${items.at(-1)}`);
 
 export const DEFAULT_DESIGN = ['tracker', 'ecal'];
 
@@ -73,12 +73,16 @@ const reachedTracker = (design, rec) => {
 
 /** Why this design cannot notice a neutrino as missing, or null when it can. */
 function neutrinoLacks(design) {
-  const unstopped = KINDS.filter((k) => ['em', 'had'].includes(particle(k).ends) && record(design, k).stop === null);
-  if (unstopped.length) {
-    return { code: 'escape', words: `${list(unstopped.map((k) => `${NAMES[k]}s`))} can get out too, so missing momentum could be any of them` };
+  // A charged particle that gets out is still accounted for when its curved track was measured.
+  const lost = KINDS.filter((k) => {
+    const rec = record(design, k);
+    return ['em', 'had'].includes(particle(k).ends) && rec.stop === null && !rec.bends;
+  });
+  if (lost.length) {
+    return { code: 'escape', words: `${list(lost.map((k) => `${NAMES[k]}s`))} can get out unmeasured too, so missing momentum could be ${lost.length > 1 ? 'any of them' : 'one of those'}` };
   }
   if (!record(design, 'muon').bends) {
-    return { code: 'muon', words: 'a muon’s momentum is not measured (that takes a tracker inside the magnet coil), so missing momentum could be a muon’s' };
+    return { code: 'muon', words: 'a muon’s momentum is not measured (here that takes a tracker inside the magnet coil), so missing momentum could be a muon’s' };
   }
   return null;
 }
@@ -99,13 +103,13 @@ export function judge(design) {
       status = lacks ? 'unseen' : 'missing';
       sentence = lacks
         ? `${who} gets through unseen, and this design cannot notice that it is missing: ${lacks.words}.`
-        : `${who} leaves nothing, but is noticed as missing: every other kind is caught and measured here, so momentum across the beam that does not add up gives it away, if the detector is closed all round.`;
+        : `${who} leaves nothing, but is noticed as missing: every other kind is stopped and recorded here, or has its momentum measured, so momentum across the beam that does not add up gives it away, if the detector is closed all round.`;
     } else if (!seen) {
       status = 'unseen';
       sentence = `${who} gets through unseen: no layer here records it.`;
     } else if (twins.length) {
       status = 'confused';
-      sentence = `${who} is seen, but cannot be told from ${list(twins.map(the).map((t) => t))}: each leaves ${evidence(design, rec)}.`;
+      sentence = `${who} is seen, but cannot be told from ${list(twins.map(the), 'or')}: each leaves ${evidence(design, rec)}.`;
     } else {
       status = 'named';
       const noTrack = !particle(kind).charged && reachedTracker(design, rec) ? ', and no track' : '';
@@ -143,7 +147,7 @@ export function meets(design, id) {
     // The pion need not be seen: a muon that is seen and leaves another record is told from it.
     const verdicts = judge(design);
     const [mu, pi] = [verdicts.muon, verdicts.pion];
-    if (mu.status === 'unseen') return { met: false, why: 'The muon gets through unseen; only a tracker or muon chambers can record it.' };
+    if (mu.status === 'unseen') return { met: false, why: 'The muon gets through unseen; here only a tracker or muon chambers can record it.' };
     const [x, y] = [evidence(design, mu.record), evidence(design, pi.record)];
     if (signature(mu.record) === signature(pi.record)) {
       return { met: false, why: `The muon and the charged hadron (a pion) both leave ${x}; add a hadron calorimeter, which stops the pion and lets the muon through.` };
@@ -158,7 +162,7 @@ export function meets(design, id) {
   }
   if (id === 'neutrino') {
     const lacks = neutrinoLacks(design);
-    if (!lacks) return { met: true, why: 'Every other kind is caught and measured, so in a detector closed all round, momentum across the beam that does not add up gives the neutrino away.' };
+    if (!lacks) return { met: true, why: 'Every other kind is stopped and recorded, or has its momentum measured, so in a detector closed all round, momentum across the beam that does not add up gives the neutrino away.' };
     return { met: false, why: `${cap(lacks.words)}.` };
   }
   return null;
