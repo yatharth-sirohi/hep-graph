@@ -880,11 +880,9 @@ was installed, lowered into place, completed or first operated at its site.
 
 `date` is `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. `sources`, `quote`, `locator`,
 `confidence` and `verified_at` are required. Approval, funding, first physics
-data of the experiment, or the whole detector's completion used for one part are
-not installation dates, except that a source saying the whole detector was
-complete may date a part it is made of when nothing finer is printed, with a
-`note` saying so. A part with no source is left undated; a date is never worked
-out. A season is entered as the last month of the season, with the season in
+data of the experiment, delivery to the laboratory, or the whole detector's
+completion used for one part are not installation dates: the source must name the
+part. A part with no source is left undated; a date is never worked out. A season is entered as the last month of the season, with the season in
 `display` and `confidence: derived`; a `note` is required when the quote does not
 print the year. Where two sources disagree, the later month is entered and the
 `note` gives the other.
@@ -900,7 +898,6 @@ December) and the words to show. The viewer offers the time-lapse ("Watch it
 being built", address key `mt=YYYY-MM`) only for a model with at least four dated
 layers; at a month it shows exactly the parts dated on or before it, and a part
 without a date appears with the last dated one, its row saying "Date not found".
-
 
 ## 0. Ground rules
 

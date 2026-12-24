@@ -414,7 +414,8 @@ export async function mount(ctx) {
     if (!flat || !flatModule) return;
     const width = Math.max(280, Math.floor(flat.box.clientWidth || 640));
     const drawn = flatModule.flatSvg(bundle, {
-      theme: themeNow(), width, height: Math.max(320, Math.floor(window.innerHeight * 0.55)),
+      theme: themeNow(), width, // (on a phone the time-lapse's slider must share the screen with the drawing)
+      height: timelapse?.month && narrow.matches ? 320 : Math.max(320, Math.floor(window.innerHeight * 0.55)),
       hidden: [...away()], selected,
       // ('bus': the flat drawing does not yet draw one without the other)
       figures: figures.building ? true : figures.bus && 'bus',

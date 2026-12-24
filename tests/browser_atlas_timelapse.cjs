@@ -117,7 +117,7 @@ function noWebGL() {
       // the list of parts says when each went in, or that no date was found
       for (const row of bundle.layers) {
         const words = await page.locator(`button.m3-pick[data-layer="${row.id}"] .m3-row-date`).textContent();
-        assert.ok(words.startsWith(row.installed ? `In place: ${row.installed.text}` : 'Date not found'), `${slug}/${row.id}: ${words}`);
+        assert.ok(words.startsWith(row.installed ? `Date: ${row.installed.text}` : 'Date not found'), `${slug}/${row.id}: ${words}`);
       }
     }
     const far = await open('/atlas/view/model/cms?mt=2099-12'); // held inside the model's own range

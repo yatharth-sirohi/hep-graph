@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MODULE = ROOT / "static" / "atlas" / "js" / "views" / "model-timelapse.js"
 NODE = shutil.which("node")
 DATED = ("alice", "atlas", "cms", "icecube", "juno")
-TOO_FEW = ("icetop", "katrin", "lhcb", "pierre-auger-observatory")
+TOO_FEW = ("icetop", "lhcb", "pierre-auger-observatory")
 
 
 @pytest.fixture(scope="module")
@@ -68,8 +68,8 @@ def test_the_month_a_date_counts_from(bundles):
     assert cms["strip-tracker"]["text"] == "15 December 2007"
     assert cms["ecal-barrel"]["text"] == "July 2007"
     # A year alone counts from its December: never before the part was certainly in.
-    katrin = {l["id"]: l["installed"] for l in dated(bundles["katrin"])}
-    assert katrin["source-tube"]["month"] == "2015-12" and katrin["source-tube"]["text"] == "2015"
+    auger = {l["id"]: l["installed"] for l in dated(bundles["pierre-auger-observatory"])}
+    assert auger["main-array"]["month"] == "2008-12" and auger["main-array"]["text"] == "2008"
     alice = {l["id"]: l["installed"] for l in dated(bundles["alice"])}
     assert alice["muon-dipole"]["text"] == "summer 2005" and alice["muon-dipole"]["month"] == "2005-08"
 
@@ -101,6 +101,7 @@ def _layer(rec, ident):
     ("icecube", "in-ice-array", lambda d: d["count"]["steps"][1].update(date="2005-02")),
     ("icecube", "in-ice-array", lambda d: d["count"]["steps"].pop()),
     ("icecube", "in-ice-array", lambda d: d["count"]["steps"][0].update(count=87)),
+    ("icecube", "in-ice-array", lambda d: d["count"]["steps"][-1].update(count=85)),
     ("icecube", "in-ice-array", lambda d: d["count"]["steps"][0].pop("quote")),
     ("icecube", "in-ice-array", lambda d: d["count"].pop("word")),
 ])

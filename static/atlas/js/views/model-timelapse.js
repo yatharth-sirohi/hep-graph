@@ -157,7 +157,7 @@ export function createTimelapse({ bundle, loadSources, reducedMotion, onChange, 
     h('h3', { class: 'm3-heading', id: 'm3-timelapse-name' }, 'Watch it being built: the dated steps'),
     h('p', { class: 'm3-note', id: 'm3-timelapse-limits' },
       'A simplified picture: each part appears, finished and in its final place, in the month its source '
-      + 'says it was put in; how it was carried and assembled is not drawn. Parts under "not drawn" are '
+      + 'gives for putting it in or finishing it; how it was carried and assembled is not drawn. Parts under "not drawn" are '
       + `left out.${tallies.length ? ' The picture adds a group once all of it is in. Which units went in '
         + 'first is not drawn from data: the marks count them and are not positions.' : ''}`),
     list,
@@ -246,7 +246,7 @@ export function createTimelapse({ bundle, loadSources, reducedMotion, onChange, 
       eye.disabled = absent;
       if (!there) continue;
       pick.append(h('span', { class: 'm3-row-detail m3-row-date' },
-        `${layer.installed ? `In place: ${layer.installed.text}` : NO_DATE}${absent ? '. Not there yet.' : ''}`));
+        `${layer.installed ? `Date: ${layer.installed.text}` : NO_DATE}${absent ? '. Not there yet.' : ''}`));
       if (absent && !userHidden.has(layer.id)) pick.parentElement.classList.add('is-hidden');
     }
   }

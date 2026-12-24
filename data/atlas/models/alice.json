@@ -989,12 +989,13 @@
       },
       "id": "tpc",
       "installed": {
-        "confidence": "derived",
+        "confidence": "verified",
         "date": "2007-01",
-        "locator": "CERN Courier, 2 March 2007",
-        "note": "The article is dated 2 March 2007. Taken from CERN Courier, not from a detector paper. The article says it was lowered into the cavern and moved close to its final place.",
-        "quote": "In early January ALICE's time projection chamber (TPC) moved 300 m from the assembly hall to the experiment cavern",
+        "locator": "JINST 3 S08002, section 3.2, Time-Projection Chamber",
+        "note": "CERN Courier, 2 March 2007: the move into the cavern, in early January, took four days and ended close to the final place.",
+        "quote": "Before installation of the TPC in the ALICE cavern in January 2007",
         "sources": [
+          "src:colliders-lhc-alice-detector-jinst-2008",
           "src:alice-courier-tpc-arrives-2007"
         ],
         "verified_at": "2026-12-22"
@@ -1359,6 +1360,17 @@
         }
       },
       "id": "muon-trigger",
+      "installed": {
+        "confidence": "derived",
+        "date": "2006-07",
+        "locator": "CERN Courier, 20 November 2007",
+        "note": "Taken from CERN Courier, not from a detector paper. The article says installation went on after this month.",
+        "quote": "dimuon trigger and tracking chambers were the first detectors to be installed in ALICE’s underground cavern in July 2006.",
+        "sources": [
+          "src:alice-courier-muon-pairs-2007"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Muon trigger chambers",
       "role": "muon_system",
       "shape": "plane_stack",
