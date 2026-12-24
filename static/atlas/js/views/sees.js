@@ -170,7 +170,7 @@ export async function mount(ctx) {
   host.method.append(...(water ? [
     h('p', {}, `A particle moving at speed β (as a share of the speed of light) in water of refractive index n gives off light at an angle θ to its path, with cos θ = 1 / (n β). With n = ${WATER_INDEX} and β = 1, θ = ${WATER_ANGLE.toFixed(1)}°. A sensor lights when the line from the particle’s starting point to the sensor makes about that angle with its path. On a flat surface at distance d, square on to the path, that is a circle of radius d × tan θ.`),
   ] : [
-    h('p', {}, `The ice’s refractive index at ${ICE_UM * 1000} nm, from the formulas of the South Pole ice study, is ${ICE.phase.toFixed(3)} for the angle (θ = ${ICE_ANGLE.toFixed(1)}°) and ${ICE.group.toFixed(3)} for the speed of a pulse of light. The muon moves at the speed of light in vacuum, c = ${LIGHT_M_PER_NS} m per nanosecond.`),
+    h('p', {}, `The ice’s refractive index at ${ICE_UM * 1000} nm, from the formulas of the South Pole ice study, is ${ICE.phase.toFixed(3)} for the angle (θ = ${ICE_ANGLE.toFixed(1)}°) and ${ICE.group.toFixed(3)} for the speed of a pulse of light. The muon is taken to move at practically the speed of light in vacuum, c = ${LIGHT_M_PER_NS} m per nanosecond.`),
     h('p', {}, 'For a sensor at distance r from the track, at s along it, the light left the muon at s − r / tan θ and travelled r / sin θ through the ice. For a cascade the light travels straight from one point.'),
   ]));
 

@@ -296,9 +296,9 @@ const degrees = (v) => `${v.toFixed(1)}°`;
 
 export function ringWords(event) {
   const where = event.face === 'floor' ? 'floor' : 'wall';
-  let shape = 'The wall is curved and parts of the ring can fall on the roof or the floor, so on the tank it is stretched out of a circle.';
+  let shape = 'The wall curves in on both sides and catches the light sooner there, so the ring is narrower than it is tall. Its top or foot can reach the roof or the floor.';
   if (event.dir[1] === -1) shape = 'The floor is flat and square on to this particle, so the ring is a circle of that radius round the cross; where it would reach past the floor’s edge it climbs the wall.';
-  else if (event.face === 'floor') shape = 'The particle meets the floor at a slant, so there the ring is stretched out of a circle.';
+  else if (event.dir[1] < 0) shape = `The particle meets the ${where} at a slant, so the ring is not a circle there: part of it lies on the floor and part on the wall.`;
   return `The light leaves at ${degrees(event.angle)} to the particle’s path. Straight ahead, the ${where} is ${event.distance.toFixed(1)} m from where the particle started, so on a flat surface facing it the ring’s radius would be ${event.distance.toFixed(1)} m × tan ${degrees(event.angle)} = ${event.ring.toFixed(1)} m. ${shape}`;
 }
 
@@ -319,7 +319,7 @@ export function iceWords(choice, event, total) {
 export function leftOut(slug, kind) {
   if (slug === 'super-kamiokande') {
     return [
-      'This is one made-up event, not data. The number at the end of the address chooses it.',
+      'This is one made-up event, not data. Its number, shown above, always gives the same event again.',
       'There is no noise: no sensor lights from anything but this particle.',
       'Which sensors light inside the ring is drawn at random, not worked out from how much light reaches them.',
       `The particle is treated as giving off all its light at one point. A real muon gives light all along its path, which fills in the ring from inside; if it reaches the wall, it makes a filled patch.`,
@@ -334,11 +334,11 @@ export function leftOut(slug, kind) {
   }
   const own = kind === 'track'
     ? [`A sensor can light if it is within ${TRACK_REACH_M} m of the muon’s path, and the farther it is the less likely. That distance is our choice, not a calculation of how far light gets in the ice.`,
-      'The muon goes straight at the speed of light in vacuum and loses no energy. Sudden bright bursts along a real track are left out.']
+      'The muon is taken to go straight, at practically the speed of light in vacuum, and to lose no energy. Sudden bright bursts along a real track are left out.']
     : [`A sensor can light if it is within ${CASCADE_REACH_M} m of the burst, and the farther it is the less likely. That distance is our choice; in reality it grows with the energy.`,
       'The burst is a single point that shines equally in all directions. A real cascade has a length and is only roughly round.'];
   return [
-    'This is one made-up event, not data. The number at the end of the address chooses it.',
+    'This is one made-up event, not data. Its number, shown above, always gives the same event again.',
     'There is no noise: no sensor lights from anything but this event.',
     ...own,
     'Light is not scattered or absorbed in the ice. In the real ice both happen, and scattering makes some of the light arrive later than shown.',

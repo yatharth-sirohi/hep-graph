@@ -229,6 +229,35 @@ def test_the_ring_words_give_the_sum_the_event_was_drawn_with():
 
 
 @needs_node
+def test_what_is_said_of_the_ring_s_shape_is_what_the_lit_sensors_show():
+    made = run("""
+      const p = sk(); const tank = M.tankOf(p); const out = [];
+      for (const way of ['side', 'floor', 'corner']) for (let seed = 1; seed <= 12; seed += 1) {
+        const e = M.waterEvent(p, { kind: 'muon', way, seed });
+        out.push({ way, face: e.face, words: M.ringWords(e), hits: e.hits.map((i) => p[i]) });
+      }
+      console.log(JSON.stringify({ tank, out }));
+    """)
+    radius, half = made["tank"]["radius"], made["tank"]["half"]
+    faces = set()
+    for e in made["out"]:
+        wall = [h for h in e["hits"] if abs(h[1]) < half - 1e-6]
+        floor = [h for h in e["hits"] if h[1] < -half + 1e-6]
+        if e["way"] == "side":  # it heads for -x: across is the arc either side of that
+            turns = [math.atan2(z, -x) * radius for x, _, z in wall]
+            across, tall = max(turns) - min(turns), max(h[1] for h in wall) - min(h[1] for h in wall)
+            assert across < 0.95 * tall and "narrower than it is tall" in e["words"]
+        elif e["way"] == "corner":
+            faces.add(e["face"])
+            assert len(wall) > 20 and len(floor) > 20
+            assert f"meets the {e['face']} at a slant" in e["words"]
+            assert "part of it lies on the floor and part on the wall" in e["words"]
+        else:
+            assert "the ring is a circle" in e["words"]
+    assert faces == {"wall", "floor"}
+
+
+@needs_node
 def test_every_number_used_is_in_a_quote_of_a_source_record():
     claims = run("console.log(JSON.stringify(M.CLAIMS))")
     records = load.load_atlas(ROOT / "data" / "atlas")
