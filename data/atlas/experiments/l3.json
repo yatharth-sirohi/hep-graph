@@ -79,7 +79,7 @@
       "end": "1989-08",
       "label": "construction",
       "locator": "INSPIRE experiment record 1109313, fields date_approved and date_started (construction interval bounded by these, not independently sourced)",
-      "note": "No experiment-specific 'construction began' sentence was fetched; bounded by the sourced CERN LEPC approval date and the sourced start of data-taking. The LEP tunnel itself was excavated 1985-1988 (accelerator:lep intervals).",
+      "note": "No experiment-specific 'construction began' sentence was read; bounded by the sourced CERN LEPC approval date and the sourced start of data-taking. The LEP tunnel itself was excavated 1985-1988 (accelerator:lep intervals).",
       "sources": [
         "src:l3-inspire-experiment-record"
       ],
@@ -153,7 +153,7 @@
   },
   "name": "L3",
   "notes": [
-    "INSPIRE's own long_name for this record is simply 'L3 Experiment' (src:l3-inspire-experiment-record); no fetched source gives an expansion of 'L3' as an acronym, consistent with it denoting 'the third LEP experiment' proposal rather than an acronym.",
+    "INSPIRE's own long_name for this experiment is simply 'L3 Experiment' (src:l3-inspire-experiment-record); no source consulted gives an expansion of 'L3' as an acronym, consistent with it denoting 'the third LEP experiment' proposal rather than an acronym.",
     "The L3+C cosmic-ray extension (recognised as a CERN experiment from April 1998, using L3's magnet and muon chambers) is mentioned by CERN Courier but is out of scope here as a separate, un-owned experiment id."
   ],
   "physics_goals": [

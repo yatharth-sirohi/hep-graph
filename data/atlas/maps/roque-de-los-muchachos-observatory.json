@@ -37,7 +37,7 @@
   "name": "Roque de los Muchachos — MAGIC and CTAO-North",
   "notes": [
     "Telescope footprints are OpenStreetMap ways (MAGIC I and II, LST-1, three newer LSTs), read with the OSM API map call on 2026-10-25 because Overpass answered 502 at capacity. The MAGIC separation (85 m) and the LST-1 distance from MAGIC ('~100 m') come from the joint LST-1/MAGIC paper (arXiv:2310.01954).",
-    "The three newer LSTs are not numbered in OSM or in any fetched source; they are named by OSM way. CTAO announced the inauguration of the four-LST sub-array on 2026-10-15 and says the telescopes will now be commissioned. All CTAO features inherit experiment:ctao's 'construction' status, so LST-1 (observing since 2018) is drawn with the same status as the new LSTs.",
+    "The three newer LSTs are not numbered in OSM or in any source consulted; they are named by OSM way. CTAO announced the inauguration of the four-LST sub-array on 2026-10-15 and says the telescopes will now be commissioned. All CTAO features inherit experiment:ctao's 'construction' status, so LST-1 (observing since 2018) is drawn with the same status as the new LSTs.",
     "The planned CTAO-North layout (four LSTs and nine MSTs over about 0.5 km2) is published only as an unscaled figure; the nine MSTs are not drawn. OSM also maps FACT (a small Cherenkov telescope that is not an atlas entity) and many optical telescopes, which are not part of this facility's inventory."
   ],
   "schema": "hep-atlas/0.2",

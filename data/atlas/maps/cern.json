@@ -134,7 +134,7 @@
     {
       "backlog": "A CERN document that gives the Linac2 building number (the TE-EPC Long Shutdown 2 page lists Meyrin-side building ranges 355-356, 361-363 and 365-367 without saying which is Linac2); once the number is known, MapCERN Facilities (https://maps.cern.ch/arcgis/rest/services/Hosted/Etages_v2_public/FeatureServer/114, field numero) gives its outline and the OSM way with that name gives a traced footprint.",
       "entity_id": "accelerator:linac2",
-      "reason": "Linac2 (in operation 1978-2018, switched off for the last time on 12 November 2018) has no OpenStreetMap building trace by name and no fetched CERN page gives a building number: the CERN Open Days page lists it only by a site-map grid reference (\"ME.62\", which is not a coordinate; the page returned HTTP 503 when re-fetched), and the public MapCERN layers carry building numbers and acronyms (Facilities) but no entry that names Linac2.",
+      "reason": "Linac2 (in operation 1978-2018, switched off for the last time on 12 November 2018) has no OpenStreetMap building trace by name and no read CERN page gives a building number: the CERN Open Days page lists it only by a site-map grid reference (\"ME.62\", which is not a coordinate; the page returned HTTP 503 when re-read), and the public MapCERN layers carry building numbers and acronyms (Facilities) but no entry that names Linac2.",
       "sources": [
         "src:cern-linac2-page"
       ],
@@ -143,7 +143,7 @@
     {
       "backlog": "An SPS North Area civil-engineering plan or the NA-CONS drawings with coordinates or a scale bar (TT20 transfer line, TDC2 splitter cavern, TCC2 target cavern, TT81-TT85 beam tunnels, TCC8/K12), georeferenced against the surveyed EHN1 and ECN3 buildings; none was found in the public NA-CONS and BE-EA pages.",
       "entity_id": "beamline:cern-north-area",
-      "reason": "The North Area beamlines (the TT20 transfer line from the SPS, the TCC2 target cavern and the secondary beamlines H2 to H8, M2 and K12) are underground or inside halls and no fetched source gives coordinates or a plan with a scale bar for them. The surface buildings EHN1 (887) and ECN3 (911, 918) are drawn as context features linked to their sites; the beamline itself is not drawn.",
+      "reason": "The North Area beamlines (the TT20 transfer line from the SPS, the TCC2 target cavern and the secondary beamlines H2 to H8, M2 and K12) are underground or inside halls and no source consulted gives coordinates or a plan with a scale bar for them. The surface buildings EHN1 (887) and ECN3 (911, 918) are drawn as context features linked to their sites; the beamline itself is not drawn.",
       "sources": [
         "src:geo-cern-north-area-infrastructure",
         "src:na62-cern-north-area-page"

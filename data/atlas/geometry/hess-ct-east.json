@@ -29,7 +29,7 @@
   "feature_type": "other",
   "geometry": {
     "confidence": "approximate",
-    "locator": "OSM way/171900954 v5 (2026-10-08T06:07:50Z); extract: OSM API map call, bbox 16.485,-23.285,16.515,-23.258, fetched 2026-10-25T10:35:43Z",
+    "locator": "OSM way/171900954 v5 (2026-10-08T06:07:50Z); extract: OSM API map call, bbox 16.485,-23.285,16.515,-23.258, read 2026-10-25",
     "note": "OpenStreetMap trace (rank 11), so confidence is capped at approximate even though the neighbour-distance check passes: that check confirms the telescopes' relative placement, not the outline of this polygon.",
     "sources": [
       "src:geo-arrays2-hess-osm-ct-east",
@@ -84,10 +84,10 @@
     "website": null
   },
   "map_id": "map:hess-khomas-highland",
-  "method": "OpenStreetMap way 171900954 (building=yes, man_made=telescope, name=H.E.S.S., telescope:diameter=12m), a closed 7-node polygon used verbatim, no simplification. The way is one of four traced by OSM mappers at the corners of the CT1-CT4 square; OSM does not say which of CT1-CT4 it is, so the corner is named instead. The distance check measures its centroid to the centroid of the south corner telescope against the published 120 m side.",
+  "method": "OpenStreetMap way 171900954 (mapped as a telescope named H.E.S.S., 12 m across), a closed 7-node polygon used verbatim, no simplification. The way is one of four traced by OSM mappers at the corners of the CT1-CT4 square; OSM does not say which of CT1-CT4 it is, so the corner is named instead. The distance check measures its centroid to the centroid of the south corner telescope against the published 120 m side.",
   "name": "H.E.S.S. 12 m telescope, east corner of the CT1-CT4 square",
   "notes": [
-    "Which of CT1-CT4 stands at this corner is not stated by any fetched source (the H.E.S.S. Telescopes page says only that the square's diagonal runs north-south). Backlog: a H.E.S.S. instrument paper or array-layout table that numbers the telescopes."
+    "Which of CT1-CT4 stands at this corner is not stated by any source consulted (the H.E.S.S. Telescopes page says only that the square's diagonal runs north-south). Backlog: a H.E.S.S. instrument paper or array-layout table that numbers the telescopes."
   ],
   "osm": {
     "elements": [

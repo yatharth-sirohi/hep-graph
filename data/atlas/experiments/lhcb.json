@@ -218,7 +218,7 @@
         "dimension": "mass",
         "display": "5600 t",
         "locator": "INSPIRE experiment record 1110643, field description (verbatim CERN wording, also on home.cern)",
-        "note": "LHCb's outreach site gives its own detector page's mass as '4,500 tonne' without a breakdown. This record uses the 5600 t figure because both the INSPIRE experiment registry and home.cern state it verbatim, whereas the outreach-page figure could not be confirmed with a verbatim quote; the two figures are not reconciled.",
+        "note": "LHCb's outreach site gives its own detector page's mass as '4,500 tonne' without a breakdown. This page uses the 5600 t figure because both the INSPIRE experiment registry and home.cern state it verbatim, whereas the outreach-page figure could not be confirmed with a verbatim quote; the two figures are not reconciled.",
         "quote": "The 5600-tonne LHCb detector is made up of a forward spectrometer and planar detectors.",
         "sources": [
           "src:colliders-lhc-lhcb-inspire-experiment-record",
@@ -284,7 +284,7 @@
   "notes": [
     "A joint CMS+LHCb result, result:cms-lhcb-bs-to-mumu-observation-2015 (the 2015 observation of the rare decay Bs⁰→μ⁺μ⁻), has its own record and is not duplicated here.",
     "CERN Greybook was not consulted (external.greybook is null); INSPIRE experiment record 1110643 was used instead (Greybook and the INSPIRE experiment record share source rank 3).",
-    "Pseudorapidity coverage, dipole magnet field integral and RICH/VELO technical specs were sought (LHCb outreach detector page, JINST detector paper), but the JINST PDF was blocked by CERN's bot protection and exceeded the fetch size limit at its mirror; only the abstract was retrieved, via the INSPIRE literature API. These specs are left out rather than guessed."
+    "Pseudorapidity coverage, dipole magnet field integral and RICH/VELO technical specs were sought (LHCb outreach detector page, JINST detector paper), but the JINST PDF was blocked by CERN's bot protection and exceeded the reading size limit at its mirror; only the abstract was retrieved, via the INSPIRE literature API. These specs are left out rather than guessed."
   ],
   "physics_goals": [
     {

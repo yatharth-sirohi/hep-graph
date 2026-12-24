@@ -28,7 +28,7 @@
   "feature_type": "other",
   "geometry": {
     "confidence": "approximate",
-    "locator": "OSM way/288251656 v9 (2026-10-08T06:00:37Z); extract: OSM API map call, bbox -17.915,28.745,-17.875,28.775, fetched 2026-10-25T10:38:47Z",
+    "locator": "OSM way/288251656 v9 (2026-10-08T06:00:37Z); extract: OSM API map call, bbox -17.915,28.745,-17.875,28.775, read 2026-10-25",
     "note": "OpenStreetMap trace (rank 11), so confidence is capped at approximate even where the distance check passes.",
     "sources": [
       "src:geo-arrays2-roque-osm-magic-ii",
@@ -134,7 +134,7 @@
     "website": null
   },
   "map_id": "map:roque-de-los-muchachos-observatory",
-  "method": "OpenStreetMap way 288251656 (building=yes, man_made=telescope, short_name='MAGIC II', telescope:diameter=17), a closed 20-node polygon used verbatim, no simplification. The distance check measures its centroid to MAGIC-I's against the published 85 m separation.",
+  "method": "OpenStreetMap way 288251656 (mapped as a telescope, short name 'MAGIC II', 17 m across), a closed 20-node polygon used verbatim, no simplification. The distance check measures its centroid to MAGIC-I's against the published 85 m separation.",
   "name": "MAGIC-II telescope (17 m)",
   "notes": [],
   "osm": {

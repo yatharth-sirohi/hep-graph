@@ -27,7 +27,7 @@
   "feature_type": "array",
   "geometry": {
     "confidence": "approximate",
-    "locator": "OSM ways 541455344..541455690 (300 ways, version 1, 2017-11-18T02:50:47Z..2017-11-18T02:51:36Z); extract: OSM API map call, bbox -97.325,18.980,-97.295,19.005, fetched 2026-10-25T10:38:54Z",
+    "locator": "OSM ways 541455344..541455690 (300 ways, version 1, 2017-11-18T02:50:47Z..2017-11-18T02:51:36Z); extract: OSM API map call, bbox -97.325,18.980,-97.295,19.005, read 2026-10-25",
     "note": "OpenStreetMap tracing (rank 11), so confidence is capped at approximate even though the area check passes. The area check is on the sum of the 300 polygons against 300 circles of the published diameter.",
     "quote": "Each tank is a cylinder of 7.3m in diameter and 5m in height filled with water",
     "sources": [
@@ -16852,7 +16852,7 @@
     "website": null
   },
   "map_id": "map:sierra-negra",
-  "method": "Union as one MultiPolygon, in way-id order and verbatim (13-node closed polygons, no simplification), of the 300 OpenStreetMap ways tagged building=storage_tank, man_made=storage_tank, content=water, height=5 (ids 541455344 to 541455690), which were traced as one set in 2017 and number exactly the 300 tanks of the array. Each polygon encloses 43.8 m2 against 41.9 m2 for a 7.3 m circle (an equivalent-circle diameter of 7.47 m, longest chord 7.65 m), i.e. the mappers drew each tank about 2 % wider than its nominal diameter; that over-size is the +4.7 % in the area check below. The 5 m height tag agrees with the published 5 m tank height.",
+  "method": "Union as one MultiPolygon, in way-id order and verbatim (13-node closed polygons, no simplification), of the 300 OpenStreetMap ways mapped as water storage tanks 5 m high (map numbers 541455344 to 541455690), which were traced as one set in 2017 and number exactly the 300 tanks of the array. Each polygon encloses 43.8 m2 against 41.9 m2 for a 7.3 m circle (an equivalent-circle diameter of 7.47 m, longest chord 7.65 m), i.e. the mappers drew each tank about 2 % wider than its nominal diameter; that over-size is the +4.7 % in the area check below. The 5 m height given on the map agrees with the published 5 m tank height.",
   "name": "HAWC water Cherenkov detector tanks (300 footprints)",
   "notes": [
     "Tanks are drawn as OSM footprints; individual tanks are not named or numbered by any source."

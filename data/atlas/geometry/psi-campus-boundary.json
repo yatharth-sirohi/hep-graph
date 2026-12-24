@@ -11,8 +11,8 @@
   "feature_type": "boundary",
   "geometry": {
     "confidence": "approximate",
-    "locator": "OSM ways 28028409, 26680824, 26680821 (Nominatim polygon_geojson extract, accessed 2026-09-18)",
-    "note": "OpenStreetMap alone yields at most 'approximate' confidence; no official PSI campus-boundary figure was fetched to check the perimeter/area against.",
+    "locator": "OSM ways 28028409, 26680824, 26680821 (full outlines from Nominatim, accessed 2026-09-18)",
+    "note": "OpenStreetMap alone yields at most 'approximate' confidence; no official PSI campus-boundary figure was read to check the perimeter/area against.",
     "sources": [
       "src:geo-psi-osm-campus-boundary",
       "src:facilities-verify-psi-hipa-page"
@@ -519,7 +519,7 @@
     "website": null
   },
   "map_id": "map:psi",
-  "method": "Three OpenStreetMap campus polygons combined into one MultiPolygon, used verbatim: way 28028409 and way 26680824 (both named 'Paul Scherrer Institut', research_institute, on the Villigen/west bank -- corroborated by the separately fetched named locality node 'PSI West' at 47.5368N, 8.2222E, which falls inside way 28028409's own bounding box) and way 26680821 (same name, on the Wurenlingen/east bank, corroborated by locality node 'PSI Ost' at 47.5386N, 8.2300E). The two-bank split matches PSI's own official description: 'located in the Canton of Aargau in the municipalities Villigen and Wurenlingen on either side of the River Aare.' Fetched through Nominatim's polygon_geojson=1 output; the geometry is the same underlying OpenStreetMap way data as a direct extract would give.",
+  "method": "Three OpenStreetMap campus polygons combined into one MultiPolygon, used verbatim: way 28028409 and way 26680824 (both named 'Paul Scherrer Institut', mapped as a research institute, on the Villigen/west bank -- corroborated by the separately mapped named locality node 'PSI West' at 47.5368N, 8.2222E, which falls inside way 28028409's own bounding box) and way 26680821 (same name, on the Wurenlingen/east bank, corroborated by locality node 'PSI Ost' at 47.5386N, 8.2300E). The two-bank split matches PSI's own official description: 'located in the Canton of Aargau in the municipalities Villigen and Wurenlingen on either side of the River Aare.' Read through the Nominatim map search service; the geometry is the same underlying OpenStreetMap way data as a direct extract would give.",
   "name": "PSI Villigen/Wurenlingen campus boundary",
   "notes": [
     "This shape is context: it shows where the PSI Villigen/Würenlingen campus is, not an experiment or detector, so it is drawn in every year. It is tied to its site by place only; the site's own record follows the experiments hosted there, which would have drawn the campus only from the date of the first hosted experiment.",

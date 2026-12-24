@@ -9,8 +9,8 @@
   "distinct_from": [],
   "formation": {
     "confidence": "uncertain",
-    "locator": "no formation date stated in the fetched sources",
-    "note": "No source read states a formation date. The name \"ACT Collaboration\" is used for the team behind the ACT data releases; none of the fetched pages (the ACT website returned HTTP 403) uses that exact phrase.",
+    "locator": "no formation date stated in the sources consulted",
+    "note": "No source consulted states a formation date. The name \"ACT Collaboration\" is used for the team behind the ACT data releases; none of the pages consulted (the ACT website returned HTTP 403) uses that exact phrase.",
     "quote": null,
     "sources": [
       "src:c2-cmb-act-dr6-maps"
@@ -27,7 +27,7 @@
       "end": null,
       "label": "collaboration active",
       "locator": "abstract (arXiv:1007.0290)",
-      "note": "Start is the commissioning year of ACT, used as a lower bound; the collaboration still publishes ACT results (DR6, 2025) after the telescope was decommissioned in 2022. No fetched source states a formation date.",
+      "note": "Start is the commissioning year of ACT, used as a lower bound; the collaboration still publishes ACT results (DR6, 2025) after the telescope was decommissioned in 2022. No source consulted states a formation date.",
       "quote": "The telescope was commissioned in 2007 and has completed its third year of operations.",
       "sources": [
         "src:c2-cmb-act-receiver"
@@ -51,7 +51,7 @@
   },
   "name": "ACT Collaboration",
   "notes": [
-    "Membership counts left null: no member count was read from a fetched source.",
+    "Membership counts left null: no member count was read from a source consulted.",
     "The official ACT website (act.princeton.edu) returned HTTP 403 to every request, so it is not cited; LAMBDA's ACT overview and the ACT papers are used instead."
   ],
   "schema": "hep-atlas/0.2",

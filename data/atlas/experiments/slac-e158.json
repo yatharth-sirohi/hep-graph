@@ -67,7 +67,7 @@
       "end": "2002",
       "label": "2001 runs (spectrometer commissioning)",
       "locator": "E158 site, '2001 Runs' page ('February Stuff')",
-      "note": "The official 2001 runs page lists February, April, May and June 2001 shift schedules and a spectrometer commissioning plan for the first three days under 'February Stuff'; no fetched source calls the 2001 runs 'commissioning' in words, and the first production data were taken in 2002. The end ('2002') is the start of the data runs.",
+      "note": "The official 2001 runs page lists February, April, May and June 2001 shift schedules and a spectrometer commissioning plan for the first three days under 'February Stuff'; no source consulted calls the 2001 runs 'commissioning' in words, and the first production data were taken in 2002. The end ('2002') is the start of the data runs.",
       "quote": "Spectrometer Commissioning Plan -- first three days",
       "sources": [
         "src:hadron2-e158-2001-runs-page"
@@ -85,7 +85,7 @@
       "end": "2003",
       "label": "data taking (three production runs, 2002 and 2003)",
       "locator": "arXiv:hep-ex/0504049, experimental apparatus and data sample",
-      "note": "The official site names a spring 2002 run, a fall 2002 run and a 2003 run; the proceedings of SLAC Summer Institute 2003 say the experiment performed three physics runs in 2002 and 2003. Month-level dates are not published in the fetched sources.",
+      "note": "The official site names a spring 2002 run, a fall 2002 run and a 2003 run; the proceedings of SLAC Summer Institute 2003 say the experiment performed three physics runs in 2002 and 2003. Month-level dates are not published in the sources consulted.",
       "quote": "collected over three data runs in 2002 and 2003.",
       "sources": [
         "src:hadron2-e158-weak-mixing-angle-arxiv-2005"
@@ -187,9 +187,9 @@
   },
   "name": "SLAC E158",
   "notes": [
-    "Campus-grade placement: End Station A is not a separate site record, so the experiment's detector is placed at site:slac-menlo-park-campus (an approximate campus point of 2 km precision); the position of ESA inside the campus is not given by any fetched source.",
+    "Campus-grade placement: End Station A is not a separate site record, so the experiment's detector is placed at site:slac-menlo-park-campus (an approximate campus point of 2 km precision); the position of ESA inside the campus is not given by any source consulted.",
     "Successor: MOLLER at Jefferson Lab is the proposed improvement on this measurement (lineage row added on experiment:moller).",
-    "Month-level run dates are not published in the fetched sources: the official site names '2002 spring run', '2002 fall run' and '2003 run' pages, and the proceedings state three physics runs in 2002 and 2003.",
+    "Month-level run dates are not published in the sources consulted: the official site names '2002 spring run', '2002 fall run' and '2003 run' pages, and the proceedings state three physics runs in 2002 and 2003.",
     "The official site's main page is written in the future tense ('will use ... in a 5 month run') from before the runs; it is cited only for the beam and hall.",
     "The collaboration roster page (last modified 22 October 1999) lists CEA Saclay, Caltech, Kent State, Princeton, Smith College, SLAC, Syracuse, Jefferson Lab, UC Berkeley, UMass and Virginia.",
     "INSPIRE experiment id not looked up: inspirehep.net is off-limits to coverage streams (STREAM_RULES); external.inspire_experiment left null for the integrator."

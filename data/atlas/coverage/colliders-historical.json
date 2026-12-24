@@ -5,7 +5,7 @@
     "experiment_id": "experiment:babar",
     "facility": "SLAC",
     "missing_fields": [
-      "collaboration institution_count (member_count and country_count sourced from INSPIRE; institution count not stated by any source fetched)",
+      "collaboration institution_count (member_count and country_count sourced from INSPIRE; institution count not stated by any source consulted)",
       "key_specs quantities (detector paper abstract gave qualitative technology description only, no numeric dimensions/fields)",
       "official website link (no live BaBar or PEP-II URL could be confirmed, so none is given rather than an unverified address)",
       "documents (TDR/CDR) - full-depth extra, not attempted (non-flagship)",
@@ -51,7 +51,7 @@
       "documents (TDR/CDR) - full-depth extra, not attempted (non-flagship)"
     ],
     "name": "D0",
-    "notes": "Mandatory bar complete plus the optional 1995 top-quark bonus: experiment/detector/collaboration/site (site:fermilab-d0-collision-hall, created by this owner) with a 7-interval sourced history (proposed 1983-09-09 to completed 2011-09-30/12) and one result (result:d0-top-quark-observation-1995, PRL 74, 2632, result_type observation per the paper's own title). Flags a real conflict: INSPIRE's own date_completed=2001 field is contradicted by its own description text (\"the DZero experiment ran from 2001 to 2011\"); the 2011 date is used. INSPIRE experiment recid 1109214. Reuses facility:fermilab and accelerator:fermilab-tevatron (fermilab-dune, pre-existing).",
+    "notes": "Mandatory bar complete plus the optional 1995 top-quark bonus: experiment/detector/collaboration/site (site:fermilab-d0-collision-hall, created by this owner) with a 7-interval sourced history (proposed 1983-09-09 to completed 2011-09-30/12) and one result (result:d0-top-quark-observation-1995, PRL 74, 2632, result_type observation per the paper's own title). Flags a real conflict: INSPIRE's own completion date of 2001 is contradicted by its own description text (\"the DZero experiment ran from 2001 to 2011\"); the 2011 date is used. INSPIRE experiment recid 1109214. Reuses facility:fermilab and accelerator:fermilab-tevatron (fermilab-dune, pre-existing).",
     "owner": "colliders-historical",
     "priority": 2,
     "researched": "partial",

@@ -12,7 +12,7 @@
   "geometry": {
     "confidence": "approximate",
     "locator": "OSM way 331249628 as of 2026-06-01T08:52:28Z",
-    "note": "Reactor containment building, named directly in OSM (building=yes, power=generator, generator:source=nuclear, generator:output:electricity=1500 MW).",
+    "note": "Reactor containment building, named directly in OSM (building, power: generator, generator source: nuclear, generator output electricity: 1500 MW).",
     "sources": [
       "src:geo-reactors-osm-chooz-reactors"
     ],
@@ -164,7 +164,7 @@
     "website": null
   },
   "map_id": "map:chooz",
-  "method": "OpenStreetMap way 331249628 (building=yes, name 'Chooz B2', power=generator, generator:source=nuclear), nodes kept verbatim from an Overpass extract.",
+  "method": "OpenStreetMap way 331249628 (building, name 'Chooz B2', power: generator, generator source: nuclear), nodes kept verbatim from an Overpass extract.",
   "name": "Chooz B2 reactor building",
   "notes": [],
   "osm": {

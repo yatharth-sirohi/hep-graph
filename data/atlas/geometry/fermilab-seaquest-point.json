@@ -11,7 +11,7 @@
   "feature_type": "other",
   "geometry": {
     "confidence": "approximate",
-    "locator": "OpenStreetMap node 4425992583, fetched 2026-09-21",
+    "locator": "OpenStreetMap node 4425992583, read 2026-09-21",
     "note": "OpenStreetMap node named and tagged for this experiment; confidence is approximate because no primary source independently confirms this exact point.",
     "quote": "addr:housenumber NM4 description High energy physics experiment studying anti quark distribution name SeaQuest office research",
     "sources": [
@@ -37,7 +37,7 @@
     "website": null
   },
   "map_id": "map:fermilab",
-  "method": "OpenStreetMap node 4425992583, used verbatim (a point of interest, not a building footprint). A search of OpenStreetMap for the literal string 'NM4' returns nothing, but a search for the experiment's own name ('SeaQuest') finds this node, tagged name=SeaQuest and addr:housenumber=NM4 (fetched 2026-09-21 from https://api.openstreetmap.org/api/0.6/node/4425992583.json). accuracy_m is 10 m, the floor for an OpenStreetMap point or building-scale feature; the feature type is 'other' (not 'hall') because this is a single address-point node, not a traced building footprint.",
+  "method": "OpenStreetMap node 4425992583, used verbatim (a point of interest, not a building footprint). A search of OpenStreetMap for the literal string 'NM4' returns nothing, but a search for the experiment's own name ('SeaQuest') finds this node, labelled name: SeaQuest and addr housenumber: NM4 (read 2026-09-21 from https://api.openstreetmap.org/api/0.6/node/4425992583.json). accuracy_m is 10 m, the floor for an OpenStreetMap point or building-scale feature; the feature type is 'other' (not 'hall') because this is a single address-point node, not a traced building footprint.",
   "name": "SeaQuest / DarkQuest spectrometer (NM4 building)",
   "notes": [
     "detector:seaquest and site:fermilab-nm4-hall are drawn (since 2026-09-21) and are no longer listed as unlocated on the map."

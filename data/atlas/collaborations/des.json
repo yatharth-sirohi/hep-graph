@@ -11,7 +11,7 @@
   "formation": {
     "confidence": "uncertain",
     "locator": "NOIRLab release noao1901",
-    "note": "No fetched source gives a formation date for the DES Collaboration.",
+    "note": "No source consulted gives a formation date for the DES Collaboration.",
     "quote": "DES Collaboration, which is a Fermilab-led international collaboration of more than 400 scientists from over 25 institutions around the world",
     "sources": [
       "src:c2-de-noirlab-des-legacy-release-2019"
@@ -28,7 +28,7 @@
       "end": null,
       "label": "collaboration active",
       "locator": "arXiv:astro-ph/0510346, abstract (submitted October 2005)",
-      "note": "Lower bound only: the date of the earliest DES Collaboration document fetched (the 2005 DES white paper), not a formation date. The collaboration continues to publish (DES Y6 results, January and May 2026).",
+      "note": "Lower bound only: the date of the earliest DES Collaboration document consulted (the 2005 DES white paper), not a formation date. The collaboration continues to publish (DES Y6 results, January and May 2026).",
       "quote": "We describe the Dark Energy Survey (DES), a proposed optical-near infrared survey of 5000 sq. deg of the South Galactic Cap",
       "sources": [
         "src:c2-de-des-white-paper-arxiv-2005"
@@ -59,7 +59,7 @@
     "institution_count": {
       "confidence": "approximate",
       "locator": "NOIRLab release noao1901 (8 Jan 2019)",
-      "note": "Lower bound (\"over 25 institutions\") from a NOIRLab press release, not from the collaboration's own roster; darkenergysurvey.org returned HTTP 504 or timed out on every fetch of its collaboration pages.",
+      "note": "Lower bound (\"over 25 institutions\") from a NOIRLab press release, not from the collaboration's own roster; darkenergysurvey.org returned HTTP 504 or timed out on every attempt of its collaboration pages.",
       "quote": "DES Collaboration, which is a Fermilab-led international collaboration of more than 400 scientists from over 25 institutions around the world",
       "sources": [
         "src:c2-de-noirlab-des-legacy-release-2019"
@@ -82,7 +82,7 @@
   },
   "name": "Dark Energy Survey Collaboration",
   "notes": [
-    "Membership counts come from a 2019 NOIRLab press release because the DES website could not be fetched; country count not recorded."
+    "Membership counts come from a 2019 NOIRLab press release because the DES website could not be read; country count not recorded."
   ],
   "schema": "hep-atlas/0.2",
   "sources": [

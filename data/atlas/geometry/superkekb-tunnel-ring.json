@@ -272,7 +272,7 @@
     "website": null
   },
   "map_id": "map:kek",
-  "method": "OpenStreetMap way 138322704, name 'KEKB加速器' / 'KEKB (accelerator)' (man_made=particle_accelerator, tunnel=yes, layer=-1, area=no, highway=footway); a closed way (area=no, so read as a ring LineString, not a polygon); nodes kept verbatim, no simplification.",
+  "method": "OpenStreetMap way 138322704, name 'KEKB加速器' / 'KEKB (accelerator)' (mapped as a particle accelerator in an underground tunnel); a closed line, read as a ring and not as a filled area; nodes kept verbatim, no simplification.",
   "name": "SuperKEKB storage ring, tunnel",
   "notes": [
     "`valid` left null: the feature inherits accelerator:superkekb's own state_segments (construction from 2011-11-18, active from 2019-03-11). The tunnel is the same KEKB tunnel, reused in place.",

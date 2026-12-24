@@ -8,7 +8,7 @@
       "collaboration formation date",
       "collaboration membership counts (institution/country/scientist totals; only qualitative 'hundreds of scientists' found)",
       "collaboration leadership (person records owned elsewhere)",
-      "detector sensor_count / depth_min specs for ARCA and ORCA (per-string counts sourced, array-wide totals not stated by any fetched source)",
+      "detector sensor_count / depth_min specs for ARCA and ORCA (per-string counts sourced, array-wide totals not stated by any source consulted)",
       "collaboration membership history (one dated institution list is recorded)"
     ],
     "name": "KM3NeT",
@@ -28,7 +28,7 @@
       "collaboration formation confirmed as an exact date (source gives year 1996 only)",
       "collaboration membership institution/country counts (only an approximate scientist count, ~150, found)",
       "collaboration leadership (person records owned elsewhere)",
-      "precise sea-floor coordinates from a rank<=7 source giving explicit degrees (only an official page's coarse '43°N' latitude and a collaboration paper's qualitative '40 km offshore' were fetched directly; the specific 42°48'N 6°10'E value is corroborated only indirectly, via the KM3NeT LoI's statement that ORCA sits ~10 km west of ANTARES)"
+      "precise sea-floor coordinates from a rank<=7 source giving explicit degrees (only an official page's coarse '43°N' latitude and a collaboration paper's qualitative '40 km offshore' were read directly; the specific 42°48'N 6°10'E value is corroborated only indirectly, via the KM3NeT LoI's statement that ORCA sits ~10 km west of ANTARES)"
     ],
     "name": "ANTARES",
     "notes": "Completed (switched off 2022-02-12 after nearly 16 years). Site, experiment, detector and collaboration are all sourced from the collaboration's own 2025 detector paper (arXiv:2504.09473) and official site. The sea-floor coordinate is only indirectly corroborated (see missing fields).",
@@ -86,7 +86,7 @@
       "collaboration formation date",
       "collaboration membership counts",
       "collaboration leadership",
-      "post-2024 status update (deployment paused in 2023 per the most recent source fetched; current 2026 status not independently re-confirmed)"
+      "post-2024 status update (deployment paused in 2023 per the most recent source consulted; current 2026 status not independently re-confirmed)"
     ],
     "name": "RNO-G",
     "notes": "facility:summit-station-greenland created with sourced coordinates/altitude; array site coordinates (72°35'46\"N 38°25'19\"W) sourced directly from the collaboration's own JINST design paper (arXiv:2010.12279), a rank-4 design_report. 7 of a planned 35 stations built (2021-2022 seasons); status 'construction' (paused for evaluation since 2023, not cancelled).",

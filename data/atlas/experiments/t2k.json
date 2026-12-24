@@ -65,7 +65,7 @@
       "kind": "lifecycle",
       "label": "proposed",
       "locator": "INSPIRE experiment record (recid 1108444), proposed-date field",
-      "note": "Date is the INSPIRE experiment record's proposal metadata field, retrieved via the INSPIRE API and paraphrased by the fetch tool rather than read as continuous prose; treated as approximate.",
+      "note": "Date is the INSPIRE experiment record's proposal metadata field, retrieved via the INSPIRE API and paraphrased by the reading tool rather than read as continuous prose; treated as approximate.",
       "sources": [
         "src:t2k-inspire-experiment"
       ],
@@ -155,7 +155,7 @@
       "kind": "lifecycle",
       "label": "shutdown after the J-PARC hadron-hall radiation accident",
       "locator": "t2k-experiment.org news, June 2014",
-      "note": "Start month is estimated by subtracting the stated 'one-year shutdown' from the confirmed 26 May 2014 resumption date; no source fetched gives the exact 2013 shutdown start date.",
+      "note": "Start month is estimated by subtracting the stated 'one-year shutdown' from the confirmed 26 May 2014 resumption date; no source consulted gives the exact 2013 shutdown start date.",
       "quote": "T2K resumed data taking on 26 May 2014 after a 1-year shutdown caused by the hadron hall radiation accident.",
       "sources": [
         "src:t2k-antineutrino-news-2014"
@@ -294,7 +294,7 @@
     {
       "confidence": "approximate",
       "experiment_id": "experiment:k2k",
-      "note": "T2K is the direct successor to K2K as the second KEK/J-PARC-to-Kamioka long-baseline programme; no single fetched source states the 'predecessor' relation in those words, so this is inferred from both experiments' own descriptions of the KEK/J-PARC-to-Kamioka programme.",
+      "note": "T2K is the direct successor to K2K as the second KEK/J-PARC-to-Kamioka long-baseline programme; no single source consulted states the 'predecessor' relation in those words, so this is inferred from both experiments' own descriptions of the KEK/J-PARC-to-Kamioka programme.",
       "quote": "a long-baseline neutrino-oscillation experiment linking up 250km distance to Kamioka",
       "relation": "predecessor",
       "sources": [

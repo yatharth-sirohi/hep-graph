@@ -12,7 +12,7 @@
   "geometry": {
     "confidence": "approximate",
     "locator": "OSM relation 65066 (version 26, last edited 2026-08-18T15:42:05Z), read from the OSM API 0.6 at 2026-10-25T11:00:46Z",
-    "note": "OpenStreetMap alone yields at most 'approximate'; no official campus boundary or area figure was fetched to check the perimeter or area against.",
+    "note": "OpenStreetMap alone yields at most 'approximate'; no official campus boundary or area figure was read to check the perimeter or area against.",
     "sources": [
       "src:geo-mit-osm-campus"
     ],
@@ -1006,7 +1006,7 @@
     "website": null
   },
   "map_id": "map:mit",
-  "method": "OpenStreetMap multipolygon relation 65066, name 'Massachusetts Institute of Technology' (amenity=university; 13 outer member ways joined end to end into 11 closed rings; MultiPolygon, no inner rings, nodes kept as fetched, no simplification).",
+  "method": "OpenStreetMap multipolygon relation 65066, name 'Massachusetts Institute of Technology' (amenity: university; 13 outer member ways joined end to end into 11 closed rings; MultiPolygon, no inner rings, nodes kept as downloaded, no simplification).",
   "name": "MIT campus outline",
   "notes": [
     "This shape is context: it shows where the MIT campus is, not an experiment or detector, so it is drawn in every year. It is tied to its site by place only; the site's own record follows the experiments hosted there and ends when they end, which would have hidden the campus from the years after its last experiment completed.",

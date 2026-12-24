@@ -231,10 +231,10 @@
     "website": null
   },
   "map_id": "map:ill-grenoble",
-  "method": "OpenStreetMap way 191447189, name:en 'Reactor Hall', ref 'ILL 5' (roof:shape=dome, source=cadastre-dgi-fr, updated 2012), used verbatim: a 42-node near-circular outline with vertex distances from its centroid between 29.76 m and 29.96 m. Its largest extent (59.79 m) is checked against the 60 m diameter of the reactor building's inner shell stated in an ILL engineering paper.",
+  "method": "OpenStreetMap way 191447189, name:en 'Reactor Hall', ref 'ILL 5' (roof shape: dome, source: cadastre-dgi-fr, updated 2012), used verbatim: a 42-node near-circular outline with vertex distances from its centroid between 29.76 m and 29.96 m. Its largest extent (59.79 m) is checked against the 60 m diameter of the reactor building's inner shell stated in an ILL engineering paper.",
   "name": "ILL reactor building (ILL 5), the reactor hall",
   "notes": [
-    "OSM tags the building 'ILL 5'; the ILL's own building numbering ('reactor building (ILL5)') was seen in a web-search snippet of ILL's installations page, which returned HTTP 503 when fetched, so the name-to-number link rests on the OSM tag and on the passing 60 m diameter check."
+    "OSM tags the building 'ILL 5'; the ILL's own building numbering ('reactor building (ILL5)') was seen in a web-search snippet of ILL's installations page, which returned HTTP 503 when read, so the name-to-number link rests on the OSM tag and on the passing 60 m diameter check."
   ],
   "osm": {
     "elements": [
