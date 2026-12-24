@@ -18,11 +18,15 @@ export const FIGURES = Object.freeze([
   { id: 'building', label: WORDS.building, size: [15, 30, 15] },
 ]);
 
+/** A detector standing this share of the building's height or more would hide it from view. */
+const HIDES = 0.6;
+
 /**
  * Where each figure's base centre goes, on the floor, outside the footprint `anchor`
  * ({min, max}) of what it stands beside: the person and the bus in a row towards screen
  * right of the first view; the building behind, a little to the right, so that the
  * detector stays the subject of the picture and the frame is not widened by 15 m of wall.
+ * A detector tall enough to hide the building gets it clear of its silhouette instead.
  * `right` is screen right on the ground, [x, z] of length 1.
  * Returns {person: [x, y, z], bus, building}.
  */
@@ -51,7 +55,9 @@ export function placeFigures(anchor, floor, right = [Math.SQRT1_2, -Math.SQRT1_2
     deepest = Math.max(deepest, reach(back, w, d));
   }
   const [{ size: [w, , d] }] = FIGURES.slice(2);
-  places.building = at(0.6 * silhouette, deepest + gap + reach(back, w, d));
+  const hides = anchor.max[1] - floor > HIDES * FIGURES[2].size[1];
+  const across = hides ? silhouette + gap + reach(right, w, d) : 0.6 * silhouette;
+  places.building = at(across, deepest + gap + reach(back, w, d));
   return places;
 }
 

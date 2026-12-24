@@ -102,6 +102,8 @@ const OUT = {
   'string-array': [0.45, 0.77, 0.45], 'surface-array': [0.66, 0.36, 0.66],
 };
 const OUT_UPRIGHT = [0.66, 0.36, 0.66];
+// How far along (in equal shares further out) a ground walk is at 0, 25, 50, 75 and 100 per cent.
+const GROUND_PACE = [0, 0.1, 0.7, 0.87, 1];
 const unitVector = (v) => v.map((x) => x / Math.hypot(...v));
 
 /** How far from the axis (or centre) each drawn part reaches, smallest first. */
@@ -146,11 +148,17 @@ export function walkPose(bundle, fraction) {
     // close enough that the innermost parts fill the picture, far enough to see two of them
     near = Math.min(Math.max(1.2 * (reaches[1] ?? reaches[0] ?? 0), 0.06 * far), 0.3 * far);
   }
-  // Each step is the same share further out; over the ground, slower at first, by the station.
-  const distance = near * (far / near) ** (kind === 'ground' ? fraction ** 2 : fraction);
+  // Each step is the same share further out. Over the ground the stations stand kilometres
+  // apart: the walk stays by the one at first, then soon leaves the empty ground between them.
+  const step = Math.min(Math.floor(4 * fraction), 3);
+  const share = kind !== 'ground' ? fraction
+    : GROUND_PACE[step] + (GROUND_PACE[step + 1] - GROUND_PACE[step]) * (4 * fraction - step);
+  const distance = near * (far / near) ** share;
   // Leaving a string array the gaze lifts a little, so that the surface comes into the picture.
   const at = kind === 'up' ? [0, centre[1] * (1 - 0.4 * fraction), 0] : centre;
-  return { eye: centre.map((c, i) => c + direction[i] * distance), at, distance };
+  // Over the ground the gaze steepens on the way out, or a sparse array is a line on the horizon.
+  const gaze = kind === 'ground' ? unitVector([direction[0], direction[1] + 0.6 * fraction, direction[2]]) : direction;
+  return { eye: centre.map((c, i) => c + gaze[i] * distance), at, distance };
 }
 
 /**
@@ -876,6 +884,13 @@ export function createStage(container, {
 
   const hiddenIds = () => new Set(layers.filter((e) => e.bundle === first.bundle && !e.visible).map((e) => e.layer.id));
 
+  /** Under 12 px, or under 2 per cent of the frame where that is more. */
+  function isSpeck(entry) {
+    camera.updateMatrixWorld();
+    const middle = new Vector3(...entry.drawn.min).add(new Vector3(...entry.drawn.max)).multiplyScalar(0.5);
+    return Math.max(...extents(entry.drawn)) * pixelsPerMetre(middle) < Math.max(TINY_PART_PX, 0.02 * canvas.clientWidth);
+  }
+
   /** {fraction, distance, layer, where}: `layer` holds the eye (where: 'inside') or, down a
    * spectrometer's beam, the point looked at, or is what the eye faces ('facing'); outside
    * every part and past the model's box, where is 'outside'. */
@@ -888,11 +903,18 @@ export function createStage(container, {
     let where = beam ? 'facing' : 'inside';
     if (!layer) {
       const { min, max } = first.bundle.bounds;
-      const outside = !beam && local.eye.some((v, i) => v < min[i] || v > max[i]);
+      // (over a ground array one is still among its stations, however high the eye)
+      const ground = walkPathKind(first.bundle.template) === 'ground';
+      const outside = !beam && local.eye.some((v, i) => !(ground && i === 1) && (v < min[i] || v > max[i]));
       where = outside ? 'outside' : 'facing';
       if (!outside) {
         const id = pickAt(canvas.clientWidth / 2, canvas.clientHeight / 2);
-        layer = id && layers.find((e) => e.id === id && !e.layer.ghost)?.layer;
+        const faced = id ? layers.find((e) => e.id === id && !e.layer.ghost) : null;
+        layer = faced && !isSpeck(faced) ? faced.layer : null;
+        // nothing to make out at the very middle (see-through walls, gaps, a far station): the
+        // part that fills most of the view
+        const most = layer ? null : inView([16, 12])[0]?.id;
+        if (most) layer = layers.find((e) => e.id === most).layer;
       }
     }
     return { fraction: walk.fraction, distance, layer: layer ?? null, where };
@@ -1207,12 +1229,7 @@ export function createStage(container, {
     isOutOfScale(id) {
       const entry = layers.find((e) => e.id === id);
       if (!entry?.drawn || walk) return false;
-      camera.updateMatrixWorld();
-      const middle = new Vector3(...entry.drawn.min).add(new Vector3(...entry.drawn.max)).multiplyScalar(0.5);
-      const span = Math.max(...extents(entry.drawn));
-      // under 12 px, or under 2 per cent of the frame where that is more
-      return span * pixelsPerMetre(middle) < Math.max(TINY_PART_PX, 0.02 * canvas.clientWidth)
-        || span > LOST_SPANS * camera.position.distanceTo(controls.target);
+      return isSpeck(entry) || Math.max(...extents(entry.drawn)) > LOST_SPANS * camera.position.distanceTo(controls.target);
     },
     /** Move close to one whole model of several, keeping the direction of view. */
     frameModel(slug) {

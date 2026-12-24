@@ -461,6 +461,9 @@ const noWebGL = () => {
         const seen = (await page.evaluate(() => window.__hepAtlasModel.inView())).filter((l) => l.share >= 0.005);
         if (seen.length < 2 || seen.every((l) => l.faint)) thin.push(`${slug} at ${at} per cent: ${JSON.stringify(seen)}`);
         assert.match(await page.locator('#m3-where').innerText(), /^You are (inside|facing|outside|between) .+\.$/, `${slug} ${at}`);
+        // the walk starts in the middle of the detector, an array laid on the ground included
+        if (at === 0) assert.doesNotMatch(await page.locator('#m3-where').innerText(), /outside/, slug);
+        if (slug === 'alice' && at === 0) assert.equal(await page.locator('#m3-where').innerText(), 'You are inside the Time Projection Chamber (TPC).');
       }
     }
     assert.deepEqual(thin, []);

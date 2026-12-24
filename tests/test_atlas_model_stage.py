@@ -72,6 +72,18 @@ def test_figures_stand_outside_the_detector_with_the_building_behind(low, high, 
     assert across([(low[0] + high[0]) / 2, 0, (low[1] + high[1]) / 2]) < across(building) < across(bus)
 
 
+@pytest.mark.parametrize("right", [[0.7071, -0.7071], [0.3459, -0.9383]])
+def test_a_detector_tall_enough_to_hide_the_building_has_it_clear_of_its_outline(right):
+    """Super-Kamiokande is 41 m tall: a 30 m building straight behind it would not be seen."""
+    low, high = [-20, -20], [20, 20]
+    places = _node("console.log(JSON.stringify(F.placeFigures(input.anchor, 0, input.right)));",
+                   {"anchor": {"min": [low[0], 0, low[1]], "max": [high[0], 41, high[1]]}, "right": right})
+    across = lambda x, z: x * right[0] + z * right[1]
+    outline = max(across(x, z) for x in (low[0], high[0]) for z in (low[1], high[1]))
+    x, _, z = places["building"]
+    assert min(across(x + dx, z + dz) for dx in (-7.5, 7.5) for dz in (-7.5, 7.5)) > outline
+
+
 def test_the_bus_comes_from_5_m_and_the_building_from_15():
     out = _node("console.log(JSON.stringify({"
                 " at: [4.9, 5, 14.9, 15, 400].map((s) => Object.values(Z.defaultFigures(s))),"

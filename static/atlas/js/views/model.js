@@ -33,7 +33,10 @@ export function ensureStyles() {
 function whereWords(where, layer) {
   if (where === 'outside') return 'You are outside the detector.';
   if (!layer) return 'You are between parts.';
-  return `You are ${where} ${walkText(0, layer).replace(/^.*?, in /, '')}.`;
+  // A name in capitals all through ("Time Projection Chamber") keeps its first one.
+  const named = /^[A-Z][a-z]+ [A-Z][a-z]/.test(layer.name)
+    ? `the ${layer.name}` : walkText(0, layer).replace(/^.*?, in /, '');
+  return `You are ${where} ${named}.`;
 }
 
 const themeNow = () => (document.documentElement.getAttribute('data-theme') === 'projector' ? 'projector' : 'standard');
