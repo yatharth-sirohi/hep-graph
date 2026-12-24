@@ -291,7 +291,7 @@
       "confidence": "verified",
       "dimension": "rate",
       "display": "about 100 kHz",
-      "locator": "arXiv:2309.05466, description of the two-level trigger",
+      "locator": "arXiv:2309.05466, section 9.1 (PDF page 147)",
       "note": "Level-1 trigger output rate. The High-Level Trigger then keeps events \"at a rate on the order of a few kHz\" in Run 3 (arXiv:2309.05466).",
       "quote": "level-one (L1) trigger, described in Section 10, implemented in custom electronics, which selects approximately 100 kHz of events based on coarse information from the calorimeters and the muon detectors",
       "sources": [
@@ -310,7 +310,7 @@
           "confidence": "verified",
           "locator": "CMS news item \"30 years of CMS\"",
           "note": "",
-          "quote": "the design of the detector was developed 30 years ago around the idea of the biggest solenoid magnet ever made that could achieve 4 Tesla",
+          "quote": "The design of the detector was developed 30 years ago around the idea of the biggest solenoid magnet ever made that could achieve 4 Tesla",
           "sources": [
             "src:cms-official-30-years-news"
           ],
@@ -319,7 +319,7 @@
         },
         {
           "confidence": "verified",
-          "locator": "2008 JINST 3 S08004, chapter 2, magnet parameters table",
+          "locator": "2008 JINST 3 S08004, section 2.2, table of magnet parameters (PDF page 35)",
           "note": "",
           "quote": "Outer diameter of the iron flats 14 m",
           "sources": [
@@ -330,7 +330,7 @@
         },
         {
           "confidence": "verified",
-          "locator": "2008 JINST 3 S08004, chapter 2, magnet parameters table",
+          "locator": "2008 JINST 3 S08004, section 2.2, table of magnet parameters (PDF page 35)",
           "note": "",
           "quote": "Total mass of iron in return yoke 10 000 t",
           "sources": [
@@ -346,18 +346,29 @@
       "description": [
         {
           "confidence": "verified",
-          "locator": "2008 JINST 3 S08004, section on the tracker layout",
-          "note": "Layout of the 2008 detector; the pixel detector was replaced later.",
+          "locator": "2008 JINST 3 S08004, section 3.1.2 (PDF page 56)",
+          "note": "Layout of the 2008 detector; a new pixel detector was installed at the beginning of 2017 (arXiv:2309.05466, section 3.1).",
           "quote": "the pixel detector covers an area of about 1 m2 and has 66 million pixels",
           "sources": [
             "src:cms-jinst-2008-detector-paper"
           ],
-          "value": "Silicon pixel detector with 66 million pixels.",
+          "value": "First silicon pixel detector (2008): 66 million pixels.",
           "verified_at": "2026-12-22"
         },
         {
           "confidence": "verified",
-          "locator": "2008 JINST 3 S08004, section on the tracker layout",
+          "locator": "arXiv:2309.05466, section 1 (PDF page 6)",
+          "note": "Installed at the beginning of 2017 (section 3.1 of the same paper).",
+          "quote": "In its current form, the pixel detector is composed of four barrel layers and three disks of silicon sensors on each side of the interaction point, with a total of 124 million readout channels.",
+          "sources": [
+            "src:cms-run3-detector-arxiv-2023"
+          ],
+          "value": "Present silicon pixel detector: 124 million readout channels.",
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "locator": "2008 JINST 3 S08004, section 3.1.2 (PDF page 57)",
           "note": "",
           "quote": "The CMS silicon strip tracker has a total of 9.3 million strips and 198 m2 of active silicon area.",
           "sources": [
@@ -400,7 +411,7 @@
       "description": [
         {
           "confidence": "verified",
-          "locator": "arXiv:2309.05466, chapter on the muon system",
+          "locator": "arXiv:2309.05466, section 6 (PDF page 61)",
           "note": "",
           "quote": "drift tubes (DTs) with labels MB, cathode strip chambers (CSCs) with labels ME, resistive plate chambers (RPCs) with labels RB and RE, and gas electron multipliers (GEMs) with labels GE",
           "sources": [
@@ -411,7 +422,7 @@
         },
         {
           "confidence": "verified",
-          "locator": "arXiv:2309.05466, chapter on the muon system",
+          "locator": "arXiv:2309.05466, section 6.1.1 (PDF page 63)",
           "note": "",
           "quote": "A total of 250 DT chambers, covering a pseudorapidity range up to |η | < 1.2",
           "sources": [
@@ -421,9 +432,9 @@
           "verified_at": "2026-12-22"
         },
         {
-          "confidence": "verified",
-          "locator": "arXiv:2309.05466, chapter on the muon system",
-          "note": "",
+          "confidence": "derived",
+          "locator": "arXiv:2309.05466, section 6.2.1 (PDF page 77)",
+          "note": "Sum: 468 + 72 = 540. The paper dates LS1 (Long Shutdown 1) to 2013-2014.",
           "quote": "At the start of the LHC operation, a total of 468 trapezoidal CSC modules ... The original design included 72 ME4/2 chambers that were descoped ... and instead were built and installed during LS1",
           "sources": [
             "src:cms-run3-detector-arxiv-2023"
@@ -433,7 +444,7 @@
         },
         {
           "confidence": "verified",
-          "locator": "arXiv:2309.05466, chapter on the muon system",
+          "locator": "arXiv:2309.05466, section 6.3.1 (PDF page 86)",
           "note": "",
           "quote": "The RPC system consists of 1056 chambers, covering an area of about 3950 m2",
           "sources": [
@@ -443,9 +454,9 @@
           "verified_at": "2026-12-22"
         },
         {
-          "confidence": "verified",
-          "locator": "arXiv:2309.05466, chapter on the muon system",
-          "note": "",
+          "confidence": "derived",
+          "locator": "arXiv:2309.05466, section 6.4.1 (PDF page 101)",
+          "note": "Two endcaps with 36 chambers each: 72.",
           "quote": "Each endcap GE1/1 detector consists of 36 double-layered triple GEM chambers",
           "sources": [
             "src:cms-run3-detector-arxiv-2023"
@@ -459,7 +470,7 @@
     {
       "description": {
         "confidence": "verified",
-        "locator": "arXiv:2309.05466, description of the High-Level Trigger",
+        "locator": "arXiv:2309.05466, section 9.5 (PDF page 155)",
         "note": "",
         "quote": "The HLT performs the second stage of event filtering, analyzing at a rate of approximately 100 kHz, the events selected by the L1 trigger, and accepting events at a rate on the order of a few kHz.",
         "sources": [
