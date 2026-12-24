@@ -1,0 +1,67 @@
+{
+  "configuration": {
+    "sources": [
+      "src:kedr-coil-page"
+    ],
+    "text": "One part, not the whole detector: the main superconducting coil of KEDR."
+  },
+  "detector_id": "detector:kedr",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the coil"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3268 mm",
+          "locator": "KEDR web site, Superconducting coil page",
+          "note": "Diameter of the coil. The page does not say inner or outer.",
+          "quote": "The main superconducting (SC) coil is a one-layer solenoid 3268 mm in diameter and 2940 mm long",
+          "sources": [
+            "src:kedr-coil-page"
+          ],
+          "unit": "mm",
+          "value": 3268,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2940 mm",
+          "locator": "KEDR web site, Superconducting coil page",
+          "note": "",
+          "quote": "The main superconducting (SC) coil is a one-layer solenoid 3268 mm in diameter and 2940 mm long",
+          "sources": [
+            "src:kedr-coil-page"
+          ],
+          "unit": "mm",
+          "value": 2940,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "solenoid",
+      "name": "Main superconducting coil",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A one-layer coil that makes the magnetic field which bends the paths of charged particles."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Tracking chambers, calorimeters, muon system and yoke",
+      "reason": "The outline shows one part, whose whole size is printed."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "kedr",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}
