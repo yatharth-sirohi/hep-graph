@@ -489,12 +489,12 @@ export async function localMapLinks(record) {
   const items = rows.map(({ mapId, meta, how }) => {
     const drawn = `${meta.to_scale_count} feature${meta.to_scale_count === 1 ? '' : 's'} drawn to scale`;
     const unlocated = meta.unlocated_count
-      ? ` \u00b7 ${meta.unlocated_count} not drawn (geometry not verified)` : '';
+      ? ` \u00b7 ${meta.unlocated_count} not drawn: position not verified` : '';
     const note = {
       direction: noun === 'beamline'
         ? 'Draws only an inferred beam direction \u2014 a bearing, not to scale'
         : `Draws only an inferred direction toward this ${noun} \u2014 a bearing, not to scale`,
-      none: `This map covers its area, but nothing is drawn for this ${noun} (geometry not verified)`,
+      none: `This map covers its area, but nothing is drawn for this ${noun}: its position is not verified`,
       site: 'Its site is drawn to scale on this map',
     }[how] || `${drawn}${unlocated}`;
     return h('li', { class: 'entity-link-with-meta' }, [
@@ -549,7 +549,7 @@ export async function localMapHeader(record) {
   for (const { mapId, meta } of rows) {
     const drawn = `${meta.to_scale_count} feature${meta.to_scale_count === 1 ? '' : 's'} drawn to scale`;
     const unlocated = meta.unlocated_count
-      ? ` \u00b7 ${meta.unlocated_count} not drawn (geometry not verified)` : '';
+      ? ` \u00b7 ${meta.unlocated_count} not drawn: position not verified` : '';
     wrap.appendChild(h('p', { class: 'local-map-entry' }, [
       linkTo(idRoute(mapId), `\u25ce Open local map: ${meta.name}`, 'local-map-chip local-map-link'),
       h('span', { class: 'source-meta' }, `${drawn}${unlocated}`),

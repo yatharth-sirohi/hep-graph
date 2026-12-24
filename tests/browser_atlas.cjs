@@ -2437,9 +2437,9 @@ async function openResultsControls(page) {
           document.querySelectorAll("[data-feature-row]"),
         ).map((el) => el.innerText));
         for (const row of rows) {
-          assert.match(row, /(±\s?\d+\s?m|inferred bearing|accuracy not recorded)/,
+          assert.match(row, /(within \d+ m|inferred bearing|accuracy not recorded)/,
             `a list row must state its positional accuracy: ${JSON.stringify(row)}`);
-          assert.match(row, /(surveyed|georeferenced|derived|inferred direction)/i,
+          assert.match(row, /(surveyed|placed from map data|computed from sourced figures|inferred direction)/i,
             `a list row must state its representation class: ${JSON.stringify(row)}`);
         }
         // The unlocated list is present and sourced: silence about an entity

@@ -686,7 +686,7 @@ function tooltipFor(feature) {
   const level = levelById(feature.level_id);
   const s = featureStatus(feature);
   const statusText = s.timeless
-    ? 'drawn in every year (context feature)'
+    ? 'shown for orientation, in every year'
     : (s.status ? mapstyle.statusStyle(s.status).label : `not present in ${whenLabel()}`);
   const lines = [
     feature.entity_name || feature.name,
@@ -1737,7 +1737,7 @@ function featureRow(feature) {
   const ghost = !s.timeless && !s.status;
   const selected = view.sel && (view.sel === feature.entity_id || view.sel === feature.id);
   const statusText = s.timeless
-    ? 'every year (context feature)'
+    ? 'shown for orientation, in every year'
     : (s.status ? mapstyle.statusStyle(s.status).label
       : `${{
         not_yet: 'not yet built', ended: 'no longer present', gap: 'no recorded status',
@@ -1755,7 +1755,7 @@ function featureRow(feature) {
       `${t.label} · ${level ? level.name : feature.level_id}`),
     h('span', { class: 'map-feature-meta' },
       `${statusText} · ${mapstyle.accuracyText(feature)}`),
-    isPoint ? h('span', { class: 'map-feature-meta' }, 'position only — no sourced footprint') : null,
+    isPoint ? h('span', { class: 'map-feature-meta' }, 'position only: no source gives its shape') : null,
   ]);
   btn.addEventListener('click', () => selectFrom(feature, btn));
   // Hovering or focusing a row shows that feature's map label even if the
@@ -1807,7 +1807,7 @@ function nameForId(id) {
   return record && record.name ? record.name : null;
 }
 
-/** One entry of "Unlocated / geometry not verified": what is not drawn, the one
+/** One entry of "Not drawn: position not verified": what is not drawn, the one
  *  plain reason, the sources it rests on, and — collapsed — the research notes
  *  (the full recorded reason, what would settle it, and the record ids). */
 function unlocatedRow(row) {
@@ -1986,7 +1986,7 @@ function renderSidebar() {
   const countLine = h('p', { class: 'map-subtitle' }, [
     `${mapMeta.to_scale_count} feature${mapMeta.to_scale_count === 1 ? '' : 's'} drawn to scale`,
     mapMeta.unlocated_count
-      ? ` · ${mapMeta.unlocated_count} thing${mapMeta.unlocated_count === 1 ? '' : 's'} not drawn (geometry not verified)`
+      ? ` · ${mapMeta.unlocated_count} thing${mapMeta.unlocated_count === 1 ? '' : 's'} not drawn: position not verified`
       : '',
   ]);
   layers.appendChild(countLine);
@@ -2085,7 +2085,7 @@ function renderSidebar() {
   }
   layers.appendChild(panelSection('Features on this map', featureNodes));
 
-  layers.appendChild(panelSection('Unlocated / geometry not verified', renderUnlocated()));
+  layers.appendChild(panelSection('Not drawn: position not verified', renderUnlocated()));
   layers.appendChild(panelSection('Linked maps and far sites', renderLinked()));
   layers.appendChild(panelSection('Schematics (not to scale)', renderSchematics()));
   // A map whose only drawn things are positions (and stand-in shapes) is read
@@ -2127,7 +2127,7 @@ function factsFor(feature) {
     ['Representation', `${r.label} — ${r.hint}`],
     ['Positional accuracy', feature.accuracy_m != null ? `± ${feature.accuracy_m} m`
       : 'not applicable — an inferred bearing, not a structure'],
-    ['Status in ' + whenLabel(), s.timeless ? 'Context feature — drawn in every year'
+    ['Status in ' + whenLabel(), s.timeless ? 'Shown for orientation, in every year'
       : (s.status ? mapstyle.statusStyle(s.status).label : 'Not present in this year')],
     ['Method', feature.method],
     ['Measured', [
@@ -2764,7 +2764,7 @@ export async function show(current, ctx) {
     if (route.type === 'geometry') {
       dom.drawerPanel.innerHTML = '';
       dom.drawerPanel.appendChild(h('p', { class: 'empty-note' },
-        'This is a context feature: it depicts no atlas entity, so it has no record of its own.'));
+        'This is shown for orientation: it is no entry of the Atlas, so it has no record of its own.'));
     } else {
       await PANELS.render(route, view.timelineState);
     }

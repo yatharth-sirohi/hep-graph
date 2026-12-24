@@ -491,6 +491,11 @@
   transform: translateX(-100%);
 }
 
+/* The chip is a sentence ("Temporarily shut down in 2026"), not a status word. */
+.pr-chips .status-badge {
+  text-transform: none;
+}
+
 /* While the player is open it has its own close button: the map's control steps aside. */
 .proton-open .pr-control {
   display: none;

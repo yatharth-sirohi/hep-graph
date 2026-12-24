@@ -71,7 +71,7 @@ async function openSections(page) {
 
 /** A local map's sidebar sections start closed under its card: open the ones a check reads,
  * by clicking. The sidebar is redrawn as the map is used; what was opened stays open. */
-async function openMapSections(page, titles = ["View", "Levels", "Features on this map", "Unlocated / geometry not verified"]) {
+async function openMapSections(page, titles = ["View", "Levels", "Features on this map", "Not drawn: position not verified"]) {
   for (const title of titles) {
     const summary = page.locator("#map-layers details.map-section > summary", { hasText: title }).first();
     await summary.waitFor();

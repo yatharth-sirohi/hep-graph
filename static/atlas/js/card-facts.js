@@ -444,14 +444,19 @@ const BY_TYPE = {
       count('observables', (r.observables || []).length, 'thing measured', 'things measured', { opens: 'observables' }),
     ];
   },
-  map(r) {
+  map(r, { atlas, t }) {
+    // The first number of a ring's laboratory is the ring: the largest one there, running that year.
+    const ring = Object.values((atlas && atlas.accelerators) || {})
+      .filter((a) => a.facility_id === r.facility_id && a.specs && a.specs.circumference && a.specs.circumference.value >= 1000
+        && ['active', 'upgrade', 'shutdown', 'commissioning'].includes((statusForTimeline(a.state_segments, t && (t.year != null || t.range) ? t : { year: new Date().getFullYear() }) || {}).status))
+      .sort((a, b) => b.specs.circumference.value - a.specs.circumference.value)[0];
     const km = r.extent_m / 1000;
     const below = (r.levels || []).filter((l) => l.depth_m).length;
     return [
+      ring ? sourced('ring', `around the ${(ring.aliases || []).filter((n) => n.length >= 3).sort((a, b) => a.length - b.length)[0] || ring.name}`, ring.specs.circumference, '/specs/circumference', { of: ring.id }) : null,
       derived('extent', km >= 1 ? km.toLocaleString('en-US', { maximumFractionDigits: 1 }) : String(r.extent_m), 'across', 'Width of the area the map draws', km >= 1 ? 'km' : 'm'),
       count('drawn', r.to_scale_count, 'thing drawn to scale', 'things drawn to scale'),
       count('unlocated', r.unlocated_count, 'thing not drawn: position not verified', 'things not drawn: positions not verified'),
-      count('levels', (r.levels || []).length, 'level', undefined),
       count('below', below, 'level underground', 'levels underground'),
       count('sites', (r.site_ids || []).length, 'site'),
     ];

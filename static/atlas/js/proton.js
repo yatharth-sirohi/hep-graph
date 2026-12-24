@@ -190,12 +190,22 @@ export function createPlayer(host) {
   }
 
   // ------------------------------------------------------------- the stage text
+  /** "ended 27 June 2026" or "from 5 July 2022", for a run that does not cover the year's middle. */
+  function edgeText(spec) {
+    const raw = spec && spec.edge && (typeof spec.edgeDate === 'object' && spec.edgeDate ? spec.edgeDate.date : spec.edgeDate);
+    const m = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/.exec(String(raw || ''));
+    if (!m) return '';
+    const month = m[2] ? new Date(Date.UTC(2000, Number(m[2]) - 1, 1)).toLocaleString('en-GB', { month: 'long', timeZone: 'UTC' }) : '';
+    const date = [m[3] ? Number(m[3]) : '', month, m[1]].filter(Boolean).join(' ');
+    return `${spec.edge === 'end' ? 'ended' : 'from'} ${date}`;
+  }
+
   function energyText(spec, year) {
     if (!spec) return null;
     const q = spec.quantity;
     const text = q.display || `${q.value} ${q.unit}`;
     let note = '';
-    if (spec.origin === 'interval' && spec.label) note = ` (${spec.label})`;
+    if (spec.origin === 'interval' && spec.label) note = ` (${[spec.label, edgeText(spec)].filter(Boolean).join(', ')})`;
     else if (spec.eraGap) note = ` (the record's design or current value: no run is recorded in ${year})`;
     return { text, note };
   }
@@ -322,7 +332,7 @@ export function createPlayer(host) {
 
   function statusChip(stage, year) {
     if (!stage.status) return null;
-    const label = statusStyle(stage.status).label;
+    const label = { shutdown: 'Temporarily shut down', upgrade: 'Being upgraded' }[stage.status] || statusStyle(stage.status).label;
     const approx = stage.certainty === 'possible' ? ' (dates for this year are approximate)' : '';
     return h('span', { class: `status-badge status-${stage.status}` }, `${label} in ${year}${approx}`);
   }
@@ -437,7 +447,8 @@ export function createPlayer(host) {
     const counter = h('p', { class: 'pr-counter', id: 'pr-counter' });
     const content = h('div', { class: 'pr-content' });
     const checkpoint = h('div', { class: 'pr-checkpoint-slot' });
-    const hint = h('p', { class: 'pr-hint' }, 'Left and right arrow keys step; Escape closes. The dot is a marker for where the stage lies, not a measurement of the beam.');
+    const hint = h('p', { class: 'pr-hint' }, 'Left and right arrow keys step; Escape closes.');
+    const dotNote = h('p', { class: 'pr-hint pr-dot-note' }, 'The dot is a marker for where the stage lies, not a measurement of the beam.');
     const method = h('details', { class: 'pr-method' }, [
       h('summary', {}, 'How this is worked out'),
       h('p', {}, [h('strong', {}, 'Which machines, in what order. '),
@@ -448,9 +459,9 @@ export function createPlayer(host) {
         'Only geometry in the Atlas’s own map record is lit. A transfer line, a beam line inside a building footprint and an inferred direction are never drawn. The dot runs once along a ring or line when there is one; it marks where the stage lies, not how fast the beam goes, and a real beam makes many thousands of turns.']),
     ]);
     status = h('p', { class: 'visually-hidden', role: 'status', 'aria-live': 'polite', id: 'pr-status' });
-    card = h('section', { class: 'pr-card hidden', id: 'pr-card', 'aria-labelledby': 'pr-title' }, [head, transport, counter, progress, checkpoint, content, method, hint, status]);
+    card = h('section', { class: 'pr-card hidden', id: 'pr-card', 'aria-labelledby': 'pr-title' }, [head, transport, counter, progress, checkpoint, content, method, hint, dotNote, status]);
     card.addEventListener('keydown', onCardKey);
-    card._parts = { heading, context, prev, play, nextBtn, progress, counter, content, checkpoint };
+    card._parts = { heading, context, prev, play, nextBtn, progress, counter, content, checkpoint, dotNote };
     host.stage.appendChild(card);
   }
 
@@ -499,10 +510,13 @@ export function createPlayer(host) {
     parts.progress.replaceChildren();
     if (!total) {
       parts.counter.textContent = '';
+      parts.dotNote.hidden = true;
       parts.content.replaceChildren(...emptyContent(info).filter(Boolean));
       return;
     }
     const item = c.steps[step - 1];
+    // Said only where there is a dot: a stage with a traced path to run it along.
+    parts.dotNote.hidden = !(item && item.stage && item.stage.geometry && item.stage.geometry.path);
     const stageCount = c.stages.length;
     parts.counter.textContent = item.kind === 'stage'
       ? `Step ${step} of ${total} · stage ${item.stageNumber} of ${stageCount}`
@@ -525,8 +539,10 @@ export function createPlayer(host) {
     const inn = e.energyIn && e.energyIn.quantity;
     const text = (q) => (q ? (q.display || '') : '');
     if (row.step.stage.type === 'beamline') return `${text(out)} on target`;
-    if (inn && out) return `${text(inn)} → ${text(out)}`;
-    return out ? `→ ${text(out)}` : 'energy not recorded';
+    const edge = edgeText(e.energyOut);
+    const when = edge ? ` (${edge})` : '';
+    if (inn && out) return `${text(inn)} → ${text(out)}${when}`;
+    return out ? `→ ${text(out)}${when}` : 'energy not recorded';
   }
 
   function ladderEl() {
