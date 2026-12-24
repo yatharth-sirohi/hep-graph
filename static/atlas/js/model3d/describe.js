@@ -117,7 +117,7 @@ export function factPhrase(fact) {
 
 /** What is said of a faint part: it may still have a sourced width or height of its own. */
 export function ghostWords(layer) {
-  const partly = (layer.facts ?? []).some((f) => f.label !== 'Number' && !String(f.label).startsWith('Position'));
+  const partly = (layer.facts ?? []).some((f) => f.label !== 'Number' && !/^(Position|Lowest point)/.test(f.label));
   return partly ? WORDS.sizePartlySourced : WORDS.sizeNotSourced;
 }
 

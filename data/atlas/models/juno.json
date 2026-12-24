@@ -247,6 +247,95 @@
       "role": "veto",
       "shape": "vessel",
       "what": "Pure water shields the sphere from the rock. Cosmic muons crossing it give off light and are flagged."
+    },
+    {
+      "at": {
+        "y": {
+          "from_face": "water-pool.y0",
+          "plus": {
+            "approx": false,
+            "confidence": "verified",
+            "dimension": "length",
+            "display": "45 m",
+            "locator": "arXiv:2303.05172, PDF page 14, text of figure 20",
+            "note": "",
+            "quote": "Note that the bottom of the WCD is 45 m below the bottom of the TT",
+            "sources": [
+              "src:juno-top-tracker-arxiv-2023"
+            ],
+            "unit": "m",
+            "value": 45,
+            "verified_at": "2026-12-22"
+          }
+        }
+      },
+      "axis": "y",
+      "beyond_envelope": "It stands on a bridge above the water pool.",
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "3 layers",
+          "locator": "arXiv:2104.02565, section on the Top Tracker",
+          "note": "",
+          "quote": "The TT walls will be distributed on 3 horizontal layers, separated by 1.5 m, on a 3 × 7 horizontal grid",
+          "sources": [
+            "src:juno-physics-detector-arxiv-2021"
+          ],
+          "unit": "",
+          "value": 3,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "47 m",
+          "locator": "arXiv:2104.02565, figure 13",
+          "note": "Label on the drawing. A 2023 paper (arXiv:2303.05172) gives 40 m. Which way it is turned here is a drawing.",
+          "sources": [
+            "src:juno-physics-detector-arxiv-2021"
+          ],
+          "unit": "m",
+          "value": 47,
+          "verified_at": "2026-12-22"
+        },
+        "pitch": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.5 m",
+          "locator": "arXiv:2104.02565, section on the Top Tracker",
+          "note": "The same report's figure 13 labels the whole stack 3 m high; each layer is drawn with a thickness of its own.",
+          "quote": "The TT walls will be distributed on 3 horizontal layers, separated by 1.5 m, on a 3 × 7 horizontal grid",
+          "sources": [
+            "src:juno-physics-detector-arxiv-2021"
+          ],
+          "unit": "m",
+          "value": 1.5,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "20 m",
+          "locator": "arXiv:2104.02565, figure 13",
+          "note": "Label on the drawing. A 2023 paper (arXiv:2303.05172) gives 21 m.",
+          "sources": [
+            "src:juno-physics-detector-arxiv-2021"
+          ],
+          "unit": "m",
+          "value": 20,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "top-tracker",
+      "name": "Top Tracker",
+      "role": "veto",
+      "shape": "plane_stack",
+      "what": "Walls of plastic scintillator above the pool that record where cosmic muons come in from above."
     }
   ],
   "level": "layered",
@@ -254,10 +343,6 @@
     {
       "name": "Rings of sensors on the water-pool walls",
       "reason": "348 sensors of 20 inches in two rings 20.66 m and 18.98 m above the centre, and 600 of 8 inches in two rings at 17.05 m and 16.05 m. This model can only spread sensors over a whole surface."
-    },
-    {
-      "name": "Top Tracker",
-      "reason": "Three layers of scintillator walls, 47 m by 20 m and 3 m high on the 2021 design drawing (a 2023 paper gives 40 m by 21 m). Its underside is 45 m above the pool floor. It is not drawn: that height is not measured from this model's centre."
     },
     {
       "name": "Chimney and calibration house",

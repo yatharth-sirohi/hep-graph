@@ -1538,3 +1538,38 @@ def test_the_icetop_outline_takes_the_icecube_layer_and_counter_arrays_are_not_l
     assert out["size_text"] == "162 tanks in 81 stations, about 125 m apart"
     assert row("lhaaso", "stations")["role"] == "detector_units"
     assert "outline is drawn" not in json.dumps(atlas.models["alice"])
+
+
+# ------------------------------------------------ placed from another part's face (item 42)
+
+def test_a_part_is_placed_above_another_parts_floor(atlas, context):
+    def rec(**at):
+        out = outline_record()
+        pool = layer("pool", "vessel", {"d_in": q(10), "length": q(8), "wall": q(1)}, "veto",
+                     form="cylinder", axis="y")
+        top = layer("top", "box", {"width": q(4), "height": q(2), "length": q(4)}, "veto",
+                    at=at or {"y": {"from_face": "pool.y0", "plus": q(9)}},
+                    beyond_envelope="Above the pool.")
+        out["layers"] = [top, pool]  # the part named may come later in the file
+        return out
+
+    assert findings(atlas, context, rec()) == []
+    top, pool = built(atlas, rec())["layers"]
+    low = models.geom_bounds(top["geom"])[0][1]
+    assert low == pytest.approx(-4 + 9)  # the inside floor of the vessel, not under its wall
+    assert [(f["label"], f["quantity"]["display"]) for f in top["facts"]][-1] == (
+        "Lowest point above the bottom of the Pool", "9 m")
+    for at in ({"z": {"from_face": "pool.y0", "plus": q(9)}}, {"y": {"from_face": "pool.z0", "plus": q(9)}},
+               {"y": {"from_face": "nothing.y0", "plus": q(9)}}, {"y": {"from_face": "top.y0", "plus": q(9)}},
+               {"y": {"from_face": "pool.y0"}}):
+        assert {f[0] for f in findings(atlas, context, rec(**at)) if f[2] == "error"} == {"model-bound"}, at
+
+
+def test_junos_top_tracker_stands_45_m_above_the_pool_floor(atlas):
+    out = models.resolve(atlas.models["juno"], atlas.get("detector:juno"), atlas.get)
+    by_id = {row["id"]: row for row in out["layers"]}
+    floor = by_id["water-pool"]
+    inside = floor["geom"]["z0"] + floor["geom"]["r1"] - floor["geom"]["r0"]
+    assert models.geom_bounds(by_id["top-tracker"]["geom"])[0][1] - inside == pytest.approx(45)
+    assert "its lowest point 45 m above the bottom of the water pool." in out["text"]
+    assert not [n for n in out["not_drawn"] if n["name"] == "Top Tracker"]

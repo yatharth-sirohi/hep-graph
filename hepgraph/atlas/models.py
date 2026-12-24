@@ -1024,7 +1024,7 @@ class _Reader:
             else:
                 values[key], quantities[key] = read
 
-        at, at_facts, hole = [0.0, 0.0, 0.0], [], None
+        at, at_facts, hole, from_face = [0.0, 0.0, 0.0], [], None, None
         positions = layer.get('at')
         if positions is not None:
             if not isinstance(positions, dict) or not positions or set(positions) - set(_AXIS):
@@ -1038,6 +1038,11 @@ class _Reader:
                 self.error('model-shape', (*tokens, 'at'), f'a {shape} takes no `at`')
                 ok = False
             for name in sorted(positions):
+                if isinstance(positions[name], dict) and 'from_face' in positions[name]:
+                    from_face = self.from_face(layer, name, positions[name], (*tokens, 'at', name))
+                    if from_face is None:
+                        ok = False
+                    continue
                 number = self.value(positions[name], (*tokens, 'at', name), 'length',
                                     tuple(schema.MODEL_LENGTH_UNITS), position=True)
                 if number is None:
@@ -1106,6 +1111,10 @@ class _Reader:
                 self.error('model-order', (*tokens, 'repeat'), 'a mirrored part lies on one side of 0; '
                            'this one crosses it and would be drawn over its own image')
                 return None
+        if from_face:
+            face, plus, label = from_face
+            geom['at'][1] = face + plus[0] - geom_bounds(geom, host)[0][1]
+            at_facts.append((label, plus[1]))
         if layer.get('rests_on') == 'floor':
             if positions and 'y' in positions:
                 self.error('model-shape', (*tokens, 'rests_on'), '`rests_on` already places it in y')
@@ -1157,6 +1166,34 @@ class _Reader:
             return geom[face]
         low, high = geom_bounds(geom)
         return (low if face[1] == '0' else high)[_AXIS[face[0]]]
+
+    def from_face(self, layer: dict, axis: str, node: dict, tokens: tuple) -> tuple | None:
+        """`at.y` as {"from_face": "<layer>.y0|y1", "plus": quantity}: this part's lowest point
+        stands `plus` above another part's bottom or top (DECISIONS 42).  Of a vessel, the
+        faces are its inside floor and ceiling.  -> (face in metres, (metres, quantity), label)."""
+        target = node.get('from_face')
+        name, _, face = str(target).rpartition('.')
+        if axis != 'y' or set(node) != {'from_face', 'plus'} or face not in ('y0', 'y1') or name == layer.get('id'):
+            self.error('model-bound', tokens, 'only `at.y` takes {"from_face": "<another layer>.y0" or ".y1", '
+                       '"plus": quantity}')
+            return None
+        plus = self.dim('z_from', node['plus'], (*tokens, 'plus'))  # a position: any sign
+        if name in self.unread:
+            return None
+        found = self.layers.get(name)
+        if found is None:
+            self.error('model-bound', tokens, f'{target!r}: there is no solid layer {name!r} read before this '
+                       'one (never a ghost)')
+            return None
+        geom = found['geom']
+        low, high = geom_bounds({**geom, 'mirror': False})
+        value = (low if face == 'y0' else high)[1]
+        if geom.get('closed'):  # the floor and the ceiling a vessel holds
+            wall = geom['r1'] - geom['r0']
+            value += wall if face == 'y0' else -wall
+        row = next(r for r in self.record['layers'] if r.get('id') == name)
+        words = f'Lowest point above the {"bottom" if face == "y0" else "top"} of the {_mid_sentence(row["name"].split(" (")[0])}'
+        return None if plus is None else (value, plus, words)
 
     def on_host(self, geom: dict, tokens: tuple) -> bool:
         if geom['on'] in self.unread:
@@ -1281,7 +1318,9 @@ class _Reader:
             dims = row.get('dims') if isinstance(row.get('dims'), dict) else {}
             if row.get('shape') == 'surface_units':
                 return 2
-            return 1 if any(isinstance(d, dict) and 'bound' in d for d in dims.values()) else 0
+            places = row.get('at') if isinstance(row.get('at'), dict) else {}
+            return 1 if any(isinstance(d, dict) and ('bound' in d or 'from_face' in d)
+                            for d in (*dims.values(), *places.values())) else 0
 
         self.centre_of_positions(rows)
         built: dict[int, dict] = {}
@@ -1765,7 +1804,8 @@ def _stacked(count: dict | None) -> str:
 
 def partly_sourced(layer: dict) -> bool:
     """A ghost that still has a sourced size of its own (a width, say)."""
-    return any(f['label'] != 'Number' and not f['label'].startswith('Position') for f in layer['facts'])
+    return any(f['label'] != 'Number' and not f['label'].startswith(('Position', 'Lowest point'))
+               for f in layer['facts'])
 
 
 def _layer_words(layer: dict, geoms: dict, template: str = '') -> str:
@@ -1838,7 +1878,9 @@ def _layer_words(layer: dict, geoms: dict, template: str = '') -> str:
         quantity = next((f['quantity'] for f in layer['facts'] if f['label'] == 'Number'), None)
         count = quantity['value'] if quantity else g['count']
         noun = _stacked(quantity) or 'planes'
-        return f'{_about(layer, "count")}{int(count):,} {noun}, {size} in all{twice}'
+        placed = ''.join(f', its lowest point {f["quantity"]["display"]}{f["label"][len("Lowest point"):]}'
+                         for f in layer['facts'] if f['label'].startswith('Lowest point above'))
+        return f'{_about(layer, "count")}{int(count):,} {noun}, {size} in all{twice}{placed}'
     return f'{size}{twice}'
 
 
