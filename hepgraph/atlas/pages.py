@@ -61,6 +61,8 @@ VIEW_PAGES = {
     'view/activities': ('Things to do', 'Short things to try in the Atlas, such as firing a particle into a '
                                           'detector to see which layer stops it.'),
     'view/detector-scale': ('Detector line-up', 'Particle detectors drawn side by side at the same scale, next to a person.'),
+    'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
+                                     'Earth, every size drawn to scale from a source.'),
 }
 #: Views whose argument is free (a set of experiments, a researcher): any argument opens
 #: them, and none is a page to list in a search engine.

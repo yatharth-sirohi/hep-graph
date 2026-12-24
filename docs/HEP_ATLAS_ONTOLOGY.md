@@ -818,6 +818,20 @@ volume), `tpc_diameter`, `tpc_height` (a xenon or argon TPC's active volume) and
 `station_spacing` (a surface array). `note` names the volume measured. A verified
 spec is never overwritten with a different number.
 
+**A34. Stretch data: the lengths of the powers-of-ten zoom (2026-12-22).**
+`data/atlas/models/powers-of-ten.json` has `type: "scale_stops"`. It holds only
+the lengths no other record holds: `cavern` (`name`; sourced `length`, `width`,
+`height` of the experiment cavern) and `earth` (`name`; sourced `mean_radius`,
+in `m` or `km`). Everything else is named, not copied: `detector_id` (its built
+model is drawn), `accelerator_id` (its sourced `circumference`),
+`ring_geometry_id` (the ring's outline) and `site_id` (where the outline is
+centred). The built outline is moved as a whole so that it passes through the
+site, because the detector stands on the beam; the page says by how much. `hepgraph/atlas/scale_stops.py` checks it with the layer models' rules
+for sourced values, plus `model-reference` (a named record is missing) and
+`model-outline` (the outline's length differs from the circumference by more than
+2 %). It is not a detector model: it has no page under `view/model/` and no row
+in the model index. A person's height, 1.8 m, is nominal and is not data.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human

@@ -196,6 +196,16 @@ export const VIEWS = {
       aliases: ['detectors side by side'], subtitle: '3D, at the same scale',
     }],
   },
+  // ---- powers of ten: one zoom from a person to the Earth (views/powers.js) ----
+  powers: {
+    title: 'Powers of ten',
+    load: () => import('./powers.js'),
+    searchEntries: () => [{
+      type: 'view', id: 'view:powers', name: 'Powers of ten',
+      aliases: ['how big is CMS', 'zoom from a person to the Earth', 'scale of the LHC'],
+      subtitle: 'One zoom from a person to the detector, the ring and the Earth',
+    }],
+  },
 };
 
 /** `{ name, arg }` from the route's slug (`beam-section/lbnf~1`). */

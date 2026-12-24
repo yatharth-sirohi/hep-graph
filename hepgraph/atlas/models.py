@@ -13,7 +13,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
-from . import schema
+from . import schema, scale_stops
 
 SCHEMA = 'hep-atlas/0.2'
 WAYPOINTS_SLUG = 'shaft-ride'
@@ -1677,8 +1677,17 @@ def _is_waypoints(record: dict) -> bool:
     return record.get('type') == 'flux_waypoints'
 
 
+def _stops(record: dict, lookup) -> tuple[_Reader, dict]:
+    """A34: `powers-of-ten.json`, read by scale_stops.py with a reader of no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    return reader, scale_stops.read(reader, record, lookup, SCHEMA, EARTH_RADIUS_M)
+
+
 def _read(atlas, slug: str) -> _Reader:
     record = atlas.models[slug]
+    if scale_stops.is_stops(record):                                 # A34
+        return _stops(record, atlas.get)[0]
     if _is_waypoints(record):
         return _waypoints(record)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
@@ -1723,6 +1732,13 @@ def build_bundles(atlas) -> dict[str, dict]:
                 rule, tokens, message, _ = reader.problems[0]
                 raise ModelError(rule, f'{slug}#/{"/".join(map(str, tokens))}', message)
             files[f'models/{slug}.json'] = {**record, 'version': ''}
+            continue
+        if scale_stops.is_stops(record):                             # A34
+            reader, values = _stops(record, atlas.get)
+            if reader.failed:
+                rule, tokens, message, _ = reader.problems[0]
+                raise ModelError(rule, f'{slug}#/{"/".join(map(str, tokens))}', message)
+            files[scale_stops.BUNDLE] = scale_stops.build(record, values)
             continue
         built = resolve(record, atlas.get(f'detector:{slug}'), atlas.get)
         files[f'models/{slug}.json'] = built

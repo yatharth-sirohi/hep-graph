@@ -90,6 +90,9 @@ const shaftDepth = (value) => (/^\d{1,5}$/.test(String(value ?? '')) ? Number(va
 // ---- two detectors in one room (views/room.js): `ml` (<detector>/<part>) and `mc` ----
 const onRoom = (entity) => entity?.type === 'view' && /^room(\/|$)/.test(String(entity.slug));
 // ---- room -- end --------------------------------------------------------------
+// ---- powers of ten (views/powers.js): `pt`, the power of ten of the metres shown
+const onPowers = (entity) => entity?.type === 'view' && /^powers\/?$/.test(entity.slug);
+const powersPt = (value) => (Number.isFinite(value) ? Math.round(Math.min(7.4, Math.max(0.4, value)) * 100) / 100 : null);
 
 const subscribers = new Set();
 let current = null;
@@ -129,6 +132,7 @@ function parseSearch(search) {
     modelView: parseModelView(params),
     fire: parseFire(params),
     shaftDepth: shaftDepth(params.get('sd')),
+    powersPt: powersPt(parseFloat(params.get('pt'))),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -285,6 +289,7 @@ function buildURL(state) {
   if (onModel(state.entity) || onRoom(state.entity)) writeModelView(params, state.modelView);
   if (onFire(state.entity)) writeFire(params, state.fire);
   if (onShaft(state.entity) && shaftDepth(state.shaftDepth) != null) params.set('sd', String(state.shaftDepth));
+  if (onPowers(state.entity) && powersPt(state.powersPt) != null) params.set('pt', String(powersPt(state.powersPt)));
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -338,6 +343,7 @@ export function navigate(patch, { replace = false } = {}) {
   if ('entity' in patch && !('modelView' in patch) && previousEntity?.slug !== current.entity?.slug) current.modelView = null;
   if ('entity' in patch && !('fire' in patch) && previousEntity?.slug !== current.entity?.slug) current.fire = null;
   if ('entity' in patch && !('shaftDepth' in patch) && previousEntity?.slug !== current.entity?.slug) current.shaftDepth = null;
+  if (!onPowers(current.entity)) current.powersPt = null;
   const url = buildURL(current);
   if (replace) {
     window.history.replaceState(current, '', url);
@@ -410,7 +416,7 @@ export function patchFromLink(href) {
   const entity = canonicalEntity(routeOf(url));
   if (entity) patch.entity = entity;
   const named = [['y', 'year'], ['t', 'topic'], ['s', 'status'], ['er', 'era'], ['fk', 'facilityKind'],
-    ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe'], ['fp', 'fire']];
+    ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe'], ['fp', 'fire'], ['pt', 'powersPt']];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }
