@@ -17,10 +17,9 @@
 // Mounted by host.js through registry.js.
 
 import {
-  ICECUBE, LEFT_OUT, PERSON_HEIGHT_M, WORKING_TITLE, buildLineup, lengthSpec, packRows,
+  ICECUBE, LEFT_OUT, PERSON_HEIGHT_M, WORKING_TITLE, buildLineup, lengthSpec, packRows, statusWord,
 } from './scale-detectors.js';
 import { EARTH_RADIUS_M, boundsCentre, vertices } from './scale-geometry.js';
-import { statusForTimeline, timelineAbsenceReason } from '../model.js';
 import { routeHref } from '../address.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -63,24 +62,6 @@ function num(value) {
 }
 const mText = (spec) => `${spec.approx ? '~' : ''}${num(spec.metres)} m`;
 const dimsText = (entry) => `${entry.width.approx ? '~' : ''}${num(entry.width.metres)} × ${entry.height.approx ? '~' : ''}${num(entry.height.metres)} m`;
-
-const STATUS_WORDS = {
-  active: '', upgrade: '', construction: 'under construction', commissioning: 'commissioning',
-  proposed: 'proposed', approved: 'approved', planned: 'planned', completed: 'completed',
-  decommissioned: 'decommissioned', shutdown: 'shut down',
-};
-function statusWord(record, timelineState) {
-  const segments = record.state_segments || [];
-  const resolved = statusForTimeline(segments, timelineState || {});
-  const status = resolved ? resolved.status : null;
-  if (!status) {
-    const reason = timelineAbsenceReason(segments, timelineState || { year: 2026 });
-    if (reason === 'ended') return 'no longer operating';
-    if (reason === 'not_yet') return 'not yet built';
-    return 'no state recorded';
-  }
-  return Object.prototype.hasOwnProperty.call(STATUS_WORDS, status) ? STATUS_WORDS[status] : status;
-}
 
 const NICE_STEPS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
 function niceStep(minMetres) {
@@ -155,7 +136,7 @@ function wrap(text, most = 24) {
 }
 
 function labelLines(entry, timelineState) {
-  const status = statusWord(entry.record, timelineState);
+  const status = statusWord(entry.record.state_segments, timelineState);
   return [
     ...wrap(entry.label).map((text) => ({ text, cls: 'ds-t-name' })),
     entry.part ? { text: entry.part, cls: 'ds-t-part' } : null,
@@ -360,16 +341,20 @@ function drawIceCube(ice, lineup, width, timelineState) {
   const textX = xBlock + blockW + 14;
   const dTop = yAt(depthMin.metres);
   const dBot = yAt(depthMax.metres);
+  // Where the panel is narrow the name and sizes stand above the box; beside it they would run
+  // off the panel and under the scale bar.
+  const nameX = compact ? xBlock : textX;
+  const nameY = compact ? dTop - 44 : (dTop + dBot) / 2 - 14;
   svg.append(
     s('line', { class: 'ds-dim', x1: xBlock - 10, x2: xBlock - 10, y1: dTop, y2: dBot }),
-    s('text', { class: 'ds-t-name', x: textX, y: (dTop + dBot) / 2 - 14, text: 'IceCube' }),
-    s('text', { class: 'ds-t-dims', x: textX, y: (dTop + dBot) / 2 + 3, text: `${depthMin.metres.toLocaleString('en-US')}–${depthMax.metres.toLocaleString('en-US')} m deep` }),
-    s('text', { class: 'ds-t-part', x: textX, y: (dTop + dBot) / 2 + 19, text: footprint
+    s('text', { class: 'ds-t-name', x: nameX, y: nameY, text: 'IceCube' }),
+    s('text', { class: 'ds-t-dims', x: nameX, y: nameY + 17, text: `${depthMin.metres.toLocaleString('en-US')}–${depthMax.metres.toLocaleString('en-US')} m deep` }),
+    s('text', { class: 'ds-t-part', x: nameX, y: nameY + 33, text: footprint
       ? `${num(footprint.widthM)} m across, ${num(footprint.heightM)} m north–south` : 'footprint not drawn' }),
   );
   // a scale bar of 1 km, vertical, in this panel's own scale
   const barX = width - 22;
-  const barTop = yAt(axisDepth) - 1000 * kpm;
+  const barTop = yAt(axisDepth) - 1000 * kpm; // below 2,000 m, clear of the words above the box
   svg.append(
     s('line', { class: 'ds-bar', x1: barX, x2: barX, y1: barTop, y2: yAt(axisDepth) }),
     s('line', { class: 'ds-bar', x1: barX - 5, x2: barX + 5, y1: barTop, y2: barTop }),
@@ -533,7 +518,7 @@ export async function mount(ctx) {
       h('strong', {}, `Scale: ${scale >= 10 ? scale.toFixed(0) : scale.toFixed(1)} pixels to the metre, the same horizontally and vertically. `),
       `The grey ruler marks every ${step} m. No log scale, no broken axis: one linear scale for every shape here. `,
       'IceCube’s kilometre does not fit on it, so it has its own panel below, with its own scale bar. ',
-      `The status under a name (“under construction”, “no longer operating”) is the record’s, for ${timelineState && timelineState.range ? `${timelineState.range[0]}–${timelineState.range[1]}` : (timelineState && timelineState.year != null ? timelineState.year : 'the selected year')} on the timeline.`,
+      `The status under a name (“under construction”, “temporarily shut down”, “no longer operating”) is the record’s, at the end of (or today, for this year) ${timelineState && timelineState.range ? `${timelineState.range[0]}–${timelineState.range[1]}` : (timelineState && timelineState.year != null ? timelineState.year : 'the selected year')} on the timeline.`,
     );
     zoomOut.disabled = scale <= 1.01;
     zoomIn.disabled = scale >= 40;
@@ -577,17 +562,18 @@ export async function mount(ctx) {
       return;
     }
     const f = result.footprint;
+    drawAll();
     iceCaption.replaceChildren(
       h('strong', {}, 'A different scale. '),
-      `The bar at the right is 1 km. The instrumented ice lies ${result.depthMin.metres.toLocaleString('en-US')}–${result.depthMax.metres.toLocaleString('en-US')} m below the surface`,
+      `The vertical bar in this panel is 1 km. The instrumented ice lies ${result.depthMin.metres.toLocaleString('en-US')}–${result.depthMax.metres.toLocaleString('en-US')} m below the surface`,
       result.volume ? `, holding ${result.volume.display}` : '',
       result.spacing ? `, on strings ${mText(result.spacing)} apart` : '',
       '. ',
       f ? `The footprint (${num(f.widthM)} × ${num(f.heightM)} m${f.areaM2 ? `, ${(f.areaM2 / 1e6).toFixed(2)} km² for the 78 standard strings` : ''}) and every string are drawn from the Atlas’s own South Pole geometry records. ` : '',
-      'The detectors of the line-up above stand on the surface line at this same scale, to show how small they are beside it (they are not at IceCube’s depth).',
+      iceWrap.querySelector('.ds-strip')
+        ? 'The detectors of the line-up above stand on the surface line at this same scale, to show how small they are beside it (they are not at IceCube’s depth).' : '',
       result.note ? ` ${result.note}` : '',
     );
-    drawAll();
     fillIceMethod(host.method, result);
   }).catch((error) => {
     if (destroyed) return;

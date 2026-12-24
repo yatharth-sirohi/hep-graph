@@ -10,6 +10,8 @@
 // drawn, and the view counts it and says why: a missing number is never filled in, and the
 // size of an inner volume (active_*, tpc_*) is never drawn as the detector.
 
+import { monthIndex, statusAtMonth, timelineAbsenceReason, statusForTimeline } from '../model.js';
+
 export const VIEW_NAME = 'detector-scale';
 // The owner names features; this is the working title and the only place it is written.
 export const WORKING_TITLE = 'Detector line-up';
@@ -222,4 +224,37 @@ export function scaleSearchEntries() {
       'scale comparison', 'detectors to scale', 'Super-Kamiokande size', 'ATLAS size', 'IceCube size'],
     subtitle: 'Detectors drawn at one true scale beside a person',
   }];
+}
+
+// ---- the word under a name -----------------------------------------------------------
+const STATUS_WORDS = {
+  active: '', upgrade: '', construction: 'under construction', commissioning: 'commissioning',
+  proposed: 'proposed', approved: 'approved', planned: 'planned', completed: 'completed',
+  decommissioned: 'decommissioned', shutdown: 'temporarily shut down',
+};
+
+/** A detector's state for the timeline, in words ('' while it runs). One selected year is read at
+ * its end, and the current year today, so a pause that is over does not stand under a name. A
+ * shutdown is a pause, and is never worded like an end. */
+export function statusWord(segments, timelineState, now = new Date()) {
+  const state = timelineState || {};
+  let resolved = null;
+  let month = null;
+  if (!state.range && state.year != null) {
+    month = monthIndex(state.year, state.year === now.getFullYear() ? now.getMonth() + 1 : 12);
+    resolved = statusAtMonth(segments || [], month);
+  } else {
+    resolved = statusForTimeline(segments || [], state);
+  }
+  const status = resolved ? resolved.status : null;
+  if (!status) {
+    let reason = timelineAbsenceReason(segments || [], state.range || state.year != null ? state : { year: 2026 });
+    if (month !== null && segments && segments.length) {
+      reason = month > segments[segments.length - 1][1] ? 'ended' : (month < segments[0][0] ? 'not_yet' : 'gap');
+    }
+    if (reason === 'ended') return 'no longer operating';
+    if (reason === 'not_yet') return 'not yet built';
+    return 'no state recorded';
+  }
+  return Object.prototype.hasOwnProperty.call(STATUS_WORDS, status) ? STATUS_WORDS[status] : status;
 }

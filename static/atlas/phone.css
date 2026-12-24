@@ -673,6 +673,9 @@
   .map-tile-notice {
     left: 64px;
   }
+  .ds-controls .text-btn {
+    min-height: var(--phone-touch);
+  }
   /* A stated significance carries its own qualification: it wraps, never cut at the edge. */
   .result-tag.result-significance {
     display: inline-block;

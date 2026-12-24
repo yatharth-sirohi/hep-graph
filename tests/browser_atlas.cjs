@@ -4967,7 +4967,7 @@ async function openResultsControls(page) {
       assert.match(note, /No log scale, no broken axis/);
       // IceCube, at its own scale, with its own 1 km bar.
       assert.match(await p.locator(".ds-ice-svg").textContent(), /1,450–2,450 m deep/);
-      assert.match(await p.locator("#ds-ice-caption").innerText(), /The bar at the right is 1 km/);
+      assert.match(await p.locator("#ds-ice-caption").innerText(), /The vertical bar in this panel is 1 km/);
       // Method: every dimension with its source and a verbatim quote.
       await p.locator("#view-method > summary").click();
       await p.locator('[data-quote="detector:katrin|main_spectrometer_length"] q').waitFor();
