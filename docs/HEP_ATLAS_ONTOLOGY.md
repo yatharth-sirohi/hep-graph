@@ -363,8 +363,11 @@ radii, 0.05-4), `year` (the timeline position, 1900 to the build year),
 collaboration, institution, topic, result, document, site, detector,
 accelerator, beamline, map), `map` (the slug of a local map), `view`
 `{"name", "arg"}` (name from `beam-section`, whose `arg` is a beamline slug;
-`underground`, whose argument is empty; or `results-story`, whose argument
-is empty or a known topic slug), and `question`. **Every factual claim in
+`underground`, whose argument is empty; `results-story`, whose argument
+is empty or a known topic slug; or `model`, whose `arg` is a walk-in model
+slug and which may add `state` `{"layer": <part id>, "cut": true|false,
+"walk": 0-100}`: the chosen part, whether the model is cut open and how far
+into the walk from the centre the reader stands), and `question`. **Every factual claim in
 `text` is a claim.** A claim names the phrase it supports, `covers` (a
 verbatim substring of the text), and is either an *own claim* (`quote`
 verbatim and non-empty, `locator`, `sources`, `confidence`, `verified_at`;

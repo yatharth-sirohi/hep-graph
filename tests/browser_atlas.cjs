@@ -4861,8 +4861,8 @@ async function openResultsControls(page) {
       return step;
     }
 
-    await record("Tours: all six launch tours play from step 1 to Finish with Next; each step applies its year and its route, and Finish returns to the globe", async () => {
-      assert.equal(tourList.length, 6);
+    await record("Tours: all seven launch tours play from step 1 to Finish with Next; each step applies its year and its route, and Finish returns to the globe", async () => {
+      assert.equal(tourList.length, 7);
       const { ctx, p } = await viewContext({ viewport: { width: 1440, height: 900 } });
       for (const tour of tourList) {
         await p.goto(tourURL(slugOf(tour)));
@@ -5135,7 +5135,7 @@ async function openResultsControls(page) {
       await w.goto(`${base}/atlas`);
       await w.locator("#start-card").waitFor({ timeout: 30000 });
       assert.equal(await w.locator("#start-tours").isVisible(), true);
-      assert.match(await w.locator("#start-tours-hint").innerText(), /6 short, sourced walks/);
+      assert.match(await w.locator("#start-tours-hint").innerText(), /7 short, sourced walks/);
       // How to read the globe, then the tour (the first of the card's options), then the questions.
       assert.deepEqual(await w.locator("#start-card h3").allTextContents(),
         ["How to use the Atlas", "Take a tour", "Or start from a question"], "the tour is the first of the card's options");

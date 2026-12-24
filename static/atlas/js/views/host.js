@@ -123,6 +123,7 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
       collisionEnergyGeV: state.collisionEnergy,
       wimpProbe: state.wimpProbe,
       modelView: state.modelView,
+      tourKey: state.tourKey, // set while a tour step is what put this view on screen
       fireView: state.fire,
       shaftDepth: state.shaftDepth,
       atlas,

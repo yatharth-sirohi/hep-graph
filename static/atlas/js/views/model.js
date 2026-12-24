@@ -12,6 +12,7 @@ import {
 import { defaultFigures, figureWords, nextFigures } from '../model3d/figure-sizes.js';
 import { createLayerList, createLayerPanel, evidenceDetails, h, layerClaims } from '../model3d/layer-list.js';
 import { roleColour, stageColours } from '../model3d/palette.js';
+import { createTourCamera } from './model-tour.js';
 
 const CSS_HREF = '/atlas/model3d.css';
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -136,6 +137,7 @@ export async function mount(ctx) {
     'aria-label': stageLabel(bundle.name), 'aria-describedby': 'm3-description',
   });
   const stageWords = h('div', { class: 'm3-stage-words' });
+  const tourCamera = createTourCamera({ getStage: () => stage, getFigures: () => figures, picture: stageBox });
   // While walking: the part the eye is in or facing (said aloud through the view's status line).
   const whereLine = h('p', { class: 'm3-where', id: 'm3-where', hidden: true });
   const walkingNote = h('p', { class: 'm3-note', id: 'm3-walking-note', hidden: true },
@@ -449,6 +451,7 @@ export async function mount(ctx) {
     stage.setFigures(figures); // what was chosen while three.js travelled
     host.setExporter(() => exportPicture());
     apply(JSON.parse(written || JSON.stringify(ctx.modelView ?? null)));
+    if (tourStep) tourCamera.go(tourStep.key, tourStep.view);
   }
 
   // ------------------------------------------------------------------ Save image
@@ -544,12 +547,21 @@ export async function mount(ctx) {
   list.setTheme(themeNow());
   list.update({ selected, hidden });
   // The page is usable while three.js travels: apply the address again once the stage is up.
+  let tourStep = ctx.tourKey ? { key: ctx.tourKey, view: ctx.modelView } : null;
   apply(ctx.modelView);
   startStage();
 
   return {
     update(next) {
       const view = next.modelView ?? { layer: null, hidden: [], cut: null, walk: null };
+      if (next.tourKey) {
+        if (!tourCamera.isNew(next.tourKey)) return;
+        tourStep = { key: next.tourKey, view };
+        apply(view);
+        tourCamera.go(tourStep.key, view);
+        return;
+      }
+      tourStep = null;
       if (JSON.stringify(view) !== written) apply(view);
     },
     destroy() {

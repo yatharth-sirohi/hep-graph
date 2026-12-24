@@ -694,6 +694,7 @@ export function createPlayer({
     updateRecordButton();
     return {
       ...raw, entity: target.entity, mode: null, collab: null, tourKey: key,
+      modelView: target.modelView ?? raw.modelView,
     };
   }
 

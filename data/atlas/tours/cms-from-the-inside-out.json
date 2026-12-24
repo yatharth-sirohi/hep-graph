@@ -1,0 +1,379 @@
+{
+  "audience": "Anyone curious about what is inside a detector; no particle physics needed.",
+  "estimated_minutes": 6,
+  "id": "tour:cms-from-the-inside-out",
+  "name": "CMS from the inside out",
+  "notes": [
+    "Each step names a part of the walk-in model of CMS and says what its quoted source says."
+  ],
+  "order": 7,
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:cms-jinst-2008-detector-paper"
+  ],
+  "steps": [
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "Three layers of silicon pixels",
+          "locator": "chapter 1, page 3",
+          "quote": "3 layers of silicon pixel detectors are placed close to the interaction region",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "closest to the collisions",
+          "locator": "section 3.2.1, page 33",
+          "quote": "The pixel system is the part of the tracking system that is closest to the interaction region.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "record where each charged particle passed",
+          "locator": "section 3.1, page 26",
+          "quote": "provide a precise and efficient measurement of the trajectories of charged particles emerging from the LHC collisions",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "collision-point",
+      "text": "Three layers of silicon pixels sit closest to the collisions. They record where each charged particle passed.",
+      "title": "The collision point",
+      "view": {
+        "arg": "cms",
+        "name": "model",
+        "state": {
+          "layer": "pixel-barrel",
+          "walk": 0
+        }
+      }
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "thin silicon strips fill the region from 20 cm to 116 cm in radius",
+          "locator": "chapter 3, section 3.1.2, page 29",
+          "quote": "The radial region between 20 cm and 116 cm is occupied by the silicon strip tracker",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "measure the paths of charged particles",
+          "locator": "section 3.1, page 26",
+          "quote": "provide a precise and efficient measurement of the trajectories of charged particles emerging from the LHC collisions",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "tracker",
+      "text": "Around them, thin silicon strips fill the region from 20 cm to 116 cm in radius. Together they measure the paths of charged particles.",
+      "title": "The tracker",
+      "view": {
+        "arg": "cms",
+        "name": "model",
+        "state": {
+          "cut": true,
+          "layer": "strip-tracker"
+        }
+      }
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "lead tungstate crystals",
+          "locator": "chapter 4, page 90",
+          "quote": "The electromagnetic calorimeter of CMS (ECAL) is a hermetic homogeneous calorimeter made of 61 200 lead tungstate (PbWO4 ) crystals",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "energy of electrons and photons",
+          "locator": "section 4.8, page 112",
+          "quote": "The final goal of calibration is to achieve the most accurate energy measurements for electrons and photons.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "into light",
+          "locator": "section 4.1, page 90",
+          "quote": "The crystals emit blue-green scintillation light",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "front faces are 1.29 m from the beam",
+          "locator": "section 4.1, page 92",
+          "quote": "The centres of the front faces of the crystals are at a radius 1.29 m.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "ecal",
+      "question": {
+        "answer": "Electrons and photons: the crystals are built to measure their energy accurately.",
+        "claims": [
+          {
+            "confidence": "verified",
+            "covers": "Electrons and photons",
+            "in": "answer",
+            "locator": "section 4.8, page 112",
+            "quote": "The final goal of calibration is to achieve the most accurate energy measurements for electrons and photons.",
+            "sources": [
+              "src:cms-jinst-2008-detector-paper"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "crystals",
+            "in": "answer",
+            "locator": "chapter 4, page 90",
+            "quote": "a hermetic homogeneous calorimeter made of 61 200 lead tungstate (PbWO4 ) crystals",
+            "sources": [
+              "src:cms-jinst-2008-detector-paper"
+            ],
+            "verified_at": "2026-12-22"
+          }
+        ],
+        "prompt": "Which particles leave their energy in these crystals?"
+      },
+      "text": "Dense lead tungstate crystals turn the energy of electrons and photons into light. In the barrel, the crystals' front faces are 1.29 m from the beam.",
+      "title": "The electromagnetic calorimeter",
+      "view": {
+        "arg": "cms",
+        "name": "model",
+        "state": {
+          "cut": true,
+          "layer": "ecal-barrel"
+        }
+      }
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "Layers of brass",
+          "locator": "chapter 1, page 4",
+          "quote": "The ECAL is surrounded by a brass/scintillator sampling hadron calorimeter (HCAL)",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "plastic scintillator",
+          "locator": "section 5.1, page 125",
+          "quote": "The HB baseline active material is 3.7-mm-thick Kuraray SCSN81 plastic scintillator",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "measure jets of hadrons",
+          "locator": "chapter 5, introduction, page 122",
+          "quote": "The hadron calorimeters are particularly important for the measurement of hadron jets",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "from 1.77 m to 2.95 m in radius",
+          "locator": "chapter 5, introduction, page 122",
+          "quote": "between the outer extent of the electromagnetic calorimeter (R = 1.77 m) and the inner extent of the magnet coil (R = 2.95 m)",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "hcal",
+      "text": "Layers of brass and plastic scintillator measure jets of hadrons, particles made of quarks. This barrel reaches from 1.77 m to 2.95 m in radius.",
+      "title": "The hadron calorimeter",
+      "view": {
+        "arg": "cms",
+        "name": "model",
+        "state": {
+          "cut": true,
+          "layer": "hcal-barrel"
+        }
+      }
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "12.5 m long, with a 6.3 m bore",
+          "locator": "section 2.2.1, page 6",
+          "quote": "The dimensions of the solenoid are very large (6.3-m cold bore, 12.5-m length, 220-t mass).",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "superconducting coil",
+          "locator": "chapter 1, page 2",
+          "quote": "large-bore superconducting solenoid surrounding an all-silicon pixel and strip tracker",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "large bending power curves the paths of charged particles, so their momentum can be measured",
+          "locator": "chapter 1, page 2",
+          "note": "The sentence continues: to measure precisely the momentum of high-energy charged particles.",
+          "quote": "Large bending power is needed",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "solenoid",
+      "text": "A superconducting coil 12.5 m long, with a 6.3 m bore, surrounds the calorimeters. Its large bending power curves the paths of charged particles, so their momentum can be measured.",
+      "title": "The solenoid",
+      "view": {
+        "arg": "cms",
+        "name": "model",
+        "state": {
+          "cut": true,
+          "layer": "solenoid"
+        }
+      }
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "the magnetic field returns through an iron yoke",
+          "locator": "section 5.3, page 138",
+          "quote": "Outside the vacuum tank of the solenoid, the magnetic field is returned through an iron yoke",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "Muon stations are set into the iron",
+          "locator": "abstract",
+          "quote": "The iron yoke of the flux-return is instrumented with four stations of muon detectors",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "also stops other particles so that muons can be identified",
+          "locator": "chapter 7, page 162",
+          "quote": "The latter also serves as a hadron absorber for the identification of muons.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "muon-system",
+      "question": {
+        "answer": "Muons get through the iron, which absorbs hadrons, so what reaches the chambers can be identified as muons.",
+        "claims": [
+          {
+            "confidence": "verified",
+            "covers": "absorbs hadrons",
+            "in": "answer",
+            "locator": "chapter 7, page 162",
+            "quote": "The latter also serves as a hadron absorber for the identification of muons.",
+            "sources": [
+              "src:cms-jinst-2008-detector-paper"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "identified as muons",
+            "in": "answer",
+            "locator": "chapter 7, page 162",
+            "quote": "The latter also serves as a hadron absorber for the identification of muons.",
+            "sources": [
+              "src:cms-jinst-2008-detector-paper"
+            ],
+            "verified_at": "2026-12-22"
+          }
+        ],
+        "prompt": "Why are the muon chambers on the outside?"
+      },
+      "text": "Outside the coil, the magnetic field returns through an iron yoke. Muon stations are set into the iron, which also stops other particles so that muons can be identified.",
+      "title": "The yoke and muon chambers",
+      "view": {
+        "arg": "cms",
+        "name": "model",
+        "state": {
+          "cut": true,
+          "layer": "yoke-barrel"
+        }
+      }
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "All of CMS is 21.6 m long, 14.6 m across and 12,500 t",
+          "locator": "abstract",
+          "quote": "The overall dimensions of the CMS detector are a length of 21.6 m, a diameter of 14.6 m and a total weight of 12500 t.",
+          "sources": [
+            "src:cms-jinst-2008-detector-paper"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "whole",
+      "text": "All of CMS is 21.6 m long, 14.6 m across and 12,500 t; a person is drawn beside it for scale.",
+      "title": "The whole detector, and a person",
+      "view": {
+        "arg": "cms",
+        "name": "model",
+        "state": {
+          "cut": false
+        }
+      }
+    }
+  ],
+  "summary": "Walk outwards through the CMS detector at the Large Hadron Collider, from the collision point to the muon chambers.",
+  "type": "tour"
+}

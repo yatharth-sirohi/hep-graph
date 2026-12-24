@@ -79,6 +79,8 @@
   .rm-picker + .m3-grid .m3-stage { height: clamp(260px, calc(100dvh - 490px), 52dvh); min-height: 260px; }
   .m3-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .m3-lead { font-size: var(--text-md); }
+  /* A guided tour's sheet takes the lower half of a phone: the picture fits above it. */
+  body.is-touring .m3-stage { height: 30dvh; min-height: 200px; }
 }
 
 /* ---- Fire a particle (views/fire.js) ---- */
