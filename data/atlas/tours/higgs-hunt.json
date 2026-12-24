@@ -132,12 +132,12 @@
           "confidence": "verified",
           "covers": "In their 2011 data ATLAS and CMS reported excesses compatible with SM Higgs boson production in the mass region 124–126 GeV, with significances of 2.9 and 3.1 standard deviations, respectively",
           "locator": "ATLAS Higgs paper (arXiv:1207.7214), Section 1, Introduction",
-          "note": "The sentence runs from the foot of the left column to the top of the right column on page 2 of the PDF; text extraction puts the page footer ('Preprint submitted to Physics Letters B') between 'standard' and 'deviations'. The '...' stands for 'of proton-proton (pp) collisions at centre-of-mass energy sqrt(s) = 7 TeV at the LHC,'. The quote is otherwise verbatim.",
-          "quote": "Both the ATLAS and CMS Collaborations reported excesses of events in their 2011 datasets ... which were compatible with SM Higgs boson production and decay in the mass region 124–126 GeV, with significances of 2.9 and 3.1 standard deviations (σ), respectively",
+          "note": "The sentence runs from the foot of the left column to the top of the right column on page 2 of the PDF. The first '...' stands for 'of proton-proton (pp) collisions at centre-of-mass energy sqrt(s) = 7 TeV at the LHC,'; the second for the page footer 'Preprint submitted to Physics Letters B'. The quote is otherwise verbatim.",
+          "quote": "Both the ATLAS and CMS Collaborations reported excesses of events in their 2011 datasets ... which were compatible with SM Higgs boson production and decay in the mass region 124–126 GeV, with significances of 2.9 and 3.1 standard ... deviations (σ), respectively",
           "sources": [
             "src:tours-atlas-higgs-observation-arxiv-1207-7214-pdf"
           ],
-          "verified_at": "2026-10-26"
+          "verified_at": "2026-12-22"
         }
       ],
       "id": "lhc",
@@ -249,39 +249,6 @@
             "value": 590
           }
         ],
-        "claims": [
-          {
-            "covers": "a background fluctuation probability of 1.7×10⁻⁹",
-            "field": "claim",
-            "in": "prompt",
-            "ref": "result:atlas-higgs-observation-2012"
-          },
-          {
-            "in": "answer",
-            "locator": "ATLAS arXiv:1207.7214v1, §7, printed p.16 (PDF page 17), first paragraph",
-            "sources": [
-              "src:tours-atlas-higgs-observation-arxiv-1207-7214-pdf"
-            ],
-            "confidence": "verified",
-            "verified_at": "2026-11-19",
-            "covers": "At a fixed tested mass, this is a background-only probability of an excess at least as signal-like as the observed one; it is not the probability that no new particle exists.",
-            "quote": "the probability that the background can produce a fluctuation greater than or equal to the excess observed in data",
-            "note": "The statement about model probability interprets the conditional background-only definition; the paper does not assign a posterior probability to a model."
-          },
-          {
-            "in": "answer",
-            "locator": "ATLAS arXiv:1207.7214v1, §7, printed p.16 (PDF page 17), first paragraph",
-            "sources": [
-              "src:tours-atlas-higgs-observation-arxiv-1207-7214-pdf"
-            ],
-            "confidence": "verified",
-            "verified_at": "2026-11-19",
-            "covers": "A probability for an excess anywhere in the mass scan is global and includes the look-elsewhere effect.",
-            "quote": "correcting for the “look-elsewhere” effect",
-            "note": "The same paragraph defines the global significance for a local excess anywhere in the search region."
-          }
-        ],
-        "prompt": "Look for the separate ATLAS and CMS observations on the results chart. In the later paper, ATLAS quoted a background fluctuation probability of 1.7×10⁻⁹. Predict: which interpretation is justified?",
         "choices": [
           {
             "id": "local-background",
@@ -296,16 +263,49 @@
             "label": "Chance of a background excess anywhere in the mass scan"
           }
         ],
-        "correct_choice": "local-background"
+        "claims": [
+          {
+            "covers": "a background fluctuation probability of 1.7×10⁻⁹",
+            "field": "claim",
+            "in": "prompt",
+            "ref": "result:atlas-higgs-observation-2012"
+          },
+          {
+            "confidence": "verified",
+            "covers": "At a fixed tested mass, this is a background-only probability of an excess at least as signal-like as the observed one; it is not the probability that no new particle exists.",
+            "in": "answer",
+            "locator": "ATLAS arXiv:1207.7214v1, §7, printed p.16 (PDF page 17), first paragraph",
+            "note": "The statement about model probability interprets the conditional background-only definition; the paper does not assign a posterior probability to a model.",
+            "quote": "the probability that the background can produce a fluctuation greater than or equal to the excess observed in data",
+            "sources": [
+              "src:tours-atlas-higgs-observation-arxiv-1207-7214-pdf"
+            ],
+            "verified_at": "2026-11-19"
+          },
+          {
+            "confidence": "verified",
+            "covers": "A probability for an excess anywhere in the mass scan is global and includes the look-elsewhere effect.",
+            "in": "answer",
+            "locator": "ATLAS arXiv:1207.7214v1, §7, printed p.16 (PDF page 17), first paragraph",
+            "note": "The same paragraph defines the global probability for the most significant excess anywhere in the search region.",
+            "quote": "The ratio of the global to the local probabilities, the trials factor used to correct for the ”look elsewhere” effect, increases with the range of Higgs boson mass hypotheses considered",
+            "sources": [
+              "src:tours-atlas-higgs-observation-arxiv-1207-7214-pdf"
+            ],
+            "verified_at": "2026-12-22"
+          }
+        ],
+        "correct_choice": "local-background",
+        "prompt": "Look for the separate ATLAS and CMS observations on the results chart. In the later paper, ATLAS quoted a background fluctuation probability of 1.7×10⁻⁹. Predict: which interpretation is justified?"
       },
       "select": "result:atlas-higgs-observation-2012",
       "text": "On 4 July 2012 ATLAS and CMS presented their latest preliminary results in the search for the Higgs particle. The later ATLAS paper reported a neutral boson with a measured mass of 126.0 ± 0.4 (stat) ± 0.4 (sys) GeV, in an observation with a local significance of 5.9 standard deviations.",
       "title": "ATLAS's result",
-      "year": 2012,
       "view": {
-        "name": "results-story",
-        "arg": "higgs-physics"
-      }
+        "arg": "higgs-physics",
+        "name": "results-story"
+      },
+      "year": 2012
     },
     {
       "camera": {
