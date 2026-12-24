@@ -5,9 +5,11 @@ a link preview, a search engine. The browser sets the same titles (js/page-title
 """
 from __future__ import annotations
 
+from collections import Counter
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+import re
 import subprocess
 import threading
 import urllib.error
@@ -175,3 +177,140 @@ def test_the_browser_gives_every_page_the_title_the_server_wrote():
     assert all(browser[key] is None for key in listed if key.startswith('tour/')), 'the tour player writes its own, with the step'
     assert browser[''] == pages.HOME_TITLE
     assert {mode: browser[f'?m={mode}'] for mode in pages.LIST_PAGES} == {mode: f'{title} · HEP Atlas' for mode, (title, _) in pages.LIST_PAGES.items()}
+
+
+# ------------------------------------------------- what a pasted link shows
+
+def built() -> tuple[dict, dict]:
+    """pages.json: path -> [title, description], and path -> the preview title where it differs."""
+    found = json.loads((GENERATED / 'pages.json').read_text())
+    return found['pages'], found['share']
+
+
+def test_every_page_has_a_preview_title_of_its_own_and_a_description_that_fits():
+    listed, share = built()
+    kinds = {key.split('/')[0] if not key.startswith('view/') else '/'.join(key.split('/')[:2]) for key in listed}
+    assert {'experiment', 'document', 'institution', 'result', 'map', 'tour', 'view/model', 'view/models', 'view/plot',
+            'view/fire', 'view/shaft', 'view/ride', 'view/activities', 'view/powers'} <= kinds
+    index = pages.PageIndex(GENERATED / 'pages.json')
+    found = [index.find(key, {}) for key in listed]
+    found += [index.find('', {}), *(index.find('', {'m': mode}) for mode in pages.LIST_PAGES)]
+    titles = [page.share_title for page in found]
+    assert [t for t in titles if not t or len(t) > pages.TITLE_MAX or t == pages.SITE_NAME] == []
+    assert sorted(t for t, n in Counter(titles).items() if n > 1) == []
+    assert [(p.path, p.text) for p in found if not p.text or len(p.text) > pages.TEXT_MAX] == []
+    assert set(share) <= set(listed)
+    free = [index.find(f'view/{name}/x', {}) for name in pages.FREE_VIEWS]
+    free += [index.find('view/results-story/neutrino-oscillations', {}), index.find('nothing/here', {})]
+    assert [p.path for p in free if len(p.share_title) > pages.TITLE_MAX or not 0 < len(p.text) <= pages.TEXT_MAX] == []
+
+
+def test_the_preview_of_a_shared_link_uses_the_short_title_and_the_tab_keeps_the_whole_name(base):
+    listed, share = built()
+    key = next(k for k in share if k.startswith('document/') and len(listed[k][0]) > pages.TITLE_MAX)
+    _, _, text = fetch(f'{base}/atlas/{key}')
+    head = Head(text)
+    assert head.meta['og:title'] == share[key] and share[key].endswith('…')
+    assert head.title == f'{listed[key][0]} · HEP Atlas'
+
+
+def test_every_model_page_says_its_size_and_that_it_can_be_walked_into():
+    listed, _ = built()
+    index = json.loads((GENERATED / 'models' / 'index.json').read_text())['models']
+    assert len(index) > 100
+    for slug, row in index.items():
+        text = listed[f'view/model/{slug}'][1]
+        assert row['size_text'].lower() in text.lower() and 'walk into it' in text, (slug, text)
+    assert listed['view/models'][1].startswith(f'{len(index)} detectors ')
+
+
+def test_a_model_that_draws_one_part_says_so_in_its_description():
+    row = {'size_text': '2.76 m long, 1.62 m across', 'level': 'shell', 'draws': 'part'}
+    detector = {'summary': {'plain': 'A detector at SLAC that recorded electron-positron collisions. ' * 4}}
+    text = pages.model_text(row, {'layers': [{'name': 'Drift chamber'}]}, detector)
+    assert text.startswith('One part only is drawn (Drift chamber): 2.76 m long, 1.62 m across. Turn it')
+    assert 'A detector at SLAC' in text and len(text) <= pages.TEXT_MAX
+    whole = pages.model_text({**row, 'draws': 'whole'}, {}, None)
+    assert whole.startswith('The whole detector’s outline: ') and 'One part' not in whole
+    # without `draws`, an outline of one layer names that layer rather than pass for the detector
+    bare = {'size_text': '2.76 m long, 1.62 m across', 'level': 'shell'}
+    assert pages.model_text(bare, {'layers': [{'name': 'Drift chamber'}]}, None).startswith('Drift chamber: 2.76 m')
+
+
+def test_a_preview_never_gives_a_detector_two_lengths():
+    row = {'size_text': '44 m long, 25 m across', 'level': 'layered'}
+    record = {'summary': {'plain': 'A cylinder 46 metres long and 25 metres across. Layers wrap around the point.'}}
+    assert pages.model_text(row, {}, record) == '44 m long, 25 m across. Turn it, cut it open and walk into it. Layers wrap around the point.'
+    rounded = {'summary': {'plain': 'A tank 39 metres across and 41 metres tall.'}}
+    assert pages.model_text({**row, 'size_text': '39.3 m across, 41.4 m tall'}, {}, rounded).endswith('41 metres tall.')
+
+
+def test_every_shell_that_draws_one_part_says_so():
+    listed, _ = built()
+    # any shell, were its record to say `part`: the check below is empty until one does
+    atlas = json.loads((GENERATED / 'atlas.json').read_text())
+    bundles = {f'models/{path.name}': json.loads(path.read_text()) for path in (GENERATED / 'models').glob('*.json')}
+    shells = {slug: {**row, 'draws': 'part'} for slug, row in bundles['models/index.json']['models'].items() if row['level'] == 'shell'}
+    said = pages.model_texts(atlas, {**bundles, 'models/index.json': {'models': shells}})
+    assert len(shells) > 100
+    assert [s for s in shells if not said[f'view/model/{s}'].startswith('One part only is drawn')
+            or 'walk into it.' not in said[f'view/model/{s}'] or len(said[f'view/model/{s}']) > pages.TEXT_MAX] == []
+    index = json.loads((GENERATED / 'models' / 'index.json').read_text())['models']
+    parts = [slug for slug, row in index.items() if row.get('draws') == 'part']
+    assert [s for s in parts if not listed[f'view/model/{s}'][1].startswith('One part only')] == []
+
+
+def test_a_plot_page_says_how_many_papers_its_values_come_from():
+    listed, _ = built()
+    folder = GENERATED / 'plots'
+    for row in json.loads((folder / 'index.json').read_text())['plots']:
+        plot = json.loads((folder / f'{row["slug"]}.json').read_text())
+        papers = set()
+        for panel in plot['panels']:
+            full = json.loads((GENERATED / panel['bundle']).read_text())['panel'] if 'bundle' in panel else panel
+            papers |= {point['from'] for point in full['points']}
+        assert papers and listed[f'view/plot/{row["slug"]}'][1].endswith(
+            f' Results from {len(papers)} paper{"" if len(papers) == 1 else "s"}, each cited.')
+
+
+def test_two_names_that_begin_alike_are_told_apart_by_their_ends():
+    alike = {f'document/tdr-{n}': [f'Deep Underground Neutrino Experiment (DUNE), Far Detector Technical Design Report, Volume {n}', 'A report.'] for n in 'AB'}
+    assert pages.share_titles(alike) == {f'document/tdr-{n}': f'Deep Underground Neutrino Experiment (DUNE), Far… Volume {n}' for n in 'AB'}
+    twins = {'institution/institute-of-physics': ['Institute of Physics', 'A research institute in Warsaw, Poland.'],
+             'institution/institute-of-physics-hanoi': ['Institute of Physics', 'A research institute in Hanoi, Vietnam.'],
+             'facility/x-site': ['X Site', 'A site.'], 'site/x-site': ['X Site', 'A site.']}
+    assert pages.share_titles(twins) == {'institution/institute-of-physics-hanoi': 'Institute of Physics (Hanoi)',
+                                         'site/x-site': 'X Site (location)'}
+
+
+def test_a_plot_panel_is_described_by_what_it_shows():
+    listed, share = built()
+    title, text = listed['view/plot/proton-decay/invisible']
+    assert text.startswith('A neutron in an atomic nucleus') and 'proton' not in text, 'this panel is not about the proton'
+    assert share['view/plot/sterile-neutrinos/electron'].startswith('Electron neutrinos disappearing · ')
+    assert [key for key, (_, words) in listed.items() if key.startswith('view/plot/') and words.count('cited') > 1] == []
+
+
+def test_no_description_begins_with_the_wrong_article():
+    listed, _ = built()
+    assert [key for key, (_, text) in listed.items() if key.startswith('institution/') and re.match(r'A [aeio]', text)] == []
+    assert [key for key, (_, text) in listed.items() if re.search(r': a [aeio]\w+ in the HEP Atlas', text)] == []
+
+
+def test_long_text_is_cut_at_a_sentence_or_a_word():
+    first = 'It measures the mass of the W boson in the U.S. Fermilab ring, e.g. With great care, over many years.'
+    assert pages.fit_text(f'{first} {"More words follow here. " * 9}', 110) == first
+    cut = pages.fit_text('word ' * 60)
+    assert cut.endswith('word…') and len(cut) <= pages.TEXT_MAX
+    assert pages.fit_title('A' * 30 + ' ' + 'B' * 40 + ', inside and out') == 'A' * 30 + '…, inside and out'
+
+
+def test_two_detectors_in_one_room_are_named_in_the_preview(base):
+    _, _, text = fetch(f'{base}/atlas/view/room/cms,atlas')
+    head = Head(text)
+    assert head.meta['og:title'] == 'CMS and ATLAS in one room' and head.meta['robots'] == 'noindex'
+
+
+def test_the_page_file_on_disk_describes_the_globe_as_the_server_does():
+    head = Head((ROOT / 'static' / 'atlas' / 'index.html').read_text(encoding='utf-8'))
+    assert head.meta['description'] == pages.HOME_TEXT

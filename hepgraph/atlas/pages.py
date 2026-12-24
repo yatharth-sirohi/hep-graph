@@ -14,6 +14,7 @@ tests/test_atlas_pages.py runs both and compares them.
 """
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass
 import html
 import json
@@ -32,9 +33,11 @@ SHARE_IMAGE = '/atlas/share.jpg'
 SHARE_IMAGE_ALT = 'The HEP Atlas globe, with particle-physics laboratories and experiments marked on it'
 
 HOME_TITLE = 'HEP Atlas · Explore facilities, experiments and results'
-HOME_TEXT = ('An interactive 3D globe of particle- and astro-physics facilities, experiments, '
-             'collaborations and results, each fact with its source. Partial coverage of the field, '
-             'not a complete registry.')
+HOME_TEXT = ('A 3D globe of particle and astroparticle physics: facilities, experiments and results, '
+             'each fact with its source. Partial coverage, not a registry.')
+
+#: What a link preview shows before it cuts: the preview title and the description.
+TITLE_MAX, TEXT_MAX = 60, 160
 
 #: The lists, which are the globe's address with `?m=`.
 LIST_PAGES = {
@@ -207,6 +210,203 @@ def record_title(entity_type: str, record: dict) -> str:
     return f'{name} ({short})' if short else name
 
 
+# ----------------------------------------------------------- what a preview holds
+
+# A full stop that does not end a sentence: "e.g.", "U.S.", "St.".
+_SENTENCE_END = re.compile(r'(?<![. (][A-Za-z])(?<!\bvs)(?<!\bSt)(?<!\bDr)(?<!\bMt)(?<!\bapprox)[.!?](?= +[A-Z0-9])')
+
+
+def _cut(text: str, room: int) -> str:
+    """At most `room` characters, cut at a word and marked as cut."""
+    if len(text) <= room:
+        return text
+    head = text[:room - 1]
+    if text[room - 1] != ' ' and ' ' in head:
+        head = head.rsplit(' ', 1)[0]
+    head = head.rstrip(' ,;:-–—(')
+    if head.count('(') > head.count(')') and head.rindex('(') > len(head) // 2:
+        head = head[:head.rindex('(')].rstrip(' ,;:-–—')
+    return f'{head}…'
+
+
+def fit_text(text: str, room: int = TEXT_MAX) -> str:
+    """A description that a preview shows whole: whole sentences where they say enough,
+    or else the start of the text, cut at a word."""
+    text = re.sub(r'\s+', ' ', text or '').strip()
+    if len(text) <= room:
+        return text
+    ends = [m.end() for m in _SENTENCE_END.finditer(text) if m.end() <= room]
+    return text[:ends[-1]] if ends and ends[-1] >= room // 2 else _cut(text, room)
+
+
+def fit_title(title: str, extra: str = '') -> str:
+    """A preview title of at most TITLE_MAX characters, ending in `extra`.  A model page
+    keeps its ", inside and out"."""
+    tail = ', inside and out'
+    if title.endswith(tail):
+        title, extra = title[:-len(tail)], tail + extra
+    return _cut(title, TITLE_MAX - len(extra)) + extra
+
+
+#: An institution's description, "A research institute in Kyiv, Ukraine.", names its city.
+_PLACE = re.compile(r'An? [a-z ]+ in ([^,.]+)[,.]')
+
+#: Which of two pages with one name keeps it bare (the rest say what they are).
+_FIRST_NAMED = ('view', 'tour', 'topic', 'facility', 'experiment')
+
+
+_CLAUSE = re.compile(r'(?:(?<=[:,]) |(?<= )(?=(?:to|from|with|in|at|of|for) ))')
+
+
+def _last_words(title: str) -> str | None:
+    """The end of a long title, from a comma, a colon or a small word: "Gruppo Collegato di
+    Siena", "to 127 ppb". The longest that leaves half of a preview to the title's start,
+    or else a third."""
+    ends = [title[m.end():] for m in _CLAUSE.finditer(title)]
+    return next((end for room in (TITLE_MAX // 2, TITLE_MAX * 2 // 3) for end in ends if len(end) <= room), None)
+
+
+def _both_ends(title: str) -> str | None:
+    """A long title with its middle left out."""
+    end = _last_words(title)
+    return f'{_cut(title, TITLE_MAX - len(end) - 1)} {end}' if end else None
+
+
+def share_titles(pages: dict[str, list[str]]) -> dict[str, str]:
+    """path -> preview title, for every page whose preview title is not its tab title: a long
+    name is cut (in the middle, where two names begin alike), and of pages with one name
+    all but one say what tells them apart."""
+    taken = {title for title, _ in LIST_PAGES.values()} | {HOME_TITLE}
+    out: dict[str, str] = {}
+    alike: dict[str, set[str]] = {}
+    for title, _ in pages.values():
+        alike.setdefault(fit_title(title), set()).add(title)
+
+    def order(path: str) -> tuple:
+        kind = path.partition('/')[0]
+        rank = _FIRST_NAMED.index(kind) if kind in _FIRST_NAMED else len(_FIRST_NAMED)
+        return rank, path.count('/'), path
+
+    for path in sorted(pages, key=order):
+        title, kind = pages[path][0], path.partition('/')[0]
+        slug = path.rsplit('/', 1)[-1]
+        if path == 'view/shaft':     # the same ride as the default laboratory's own address
+            title = 'Shaft ride down to an underground laboratory'
+        if path.count('/') == 3 and path.startswith('view/plot/') and len(title) > TITLE_MAX:
+            whole = pages.get(path.rpartition('/')[0], [''])[0]     # the panel's own name first
+            if title.startswith(f'{whole}: '):
+                title = f'{title[len(whole) + 2:]} · {whole}'
+        noun = 'paper' if kind == 'document' else 'chart' if path.startswith('view/plot/') else KIND_NOUNS.get(kind, 'page')
+        if noun == 'site' and 'site' in title.lower():     # "Hanford Site (site)"
+            noun = 'location'
+        words = [w for w in slug.split('-') if w.lower() not in title.lower()]
+        tries = [fit_title(title), fit_title(title, f' ({noun})')]
+        if len(alike.get(fit_title(title), ())) > 1 and (ends := _both_ends(title)):
+            tries.insert(0, ends)
+        place = _PLACE.match(pages[path][1]) if kind == 'institution' else None
+        if place:       # two institutes with one name: the city, not the word "institution"
+            tries.insert(-1, fit_title(title, f' ({place.group(1)})'))
+        if words:
+            tries.append(fit_title(title, f' ({" ".join(words[-3:])})'))
+        found = next((t for t in tries if t not in taken), None)
+        number = 2
+        while found is None:
+            t = fit_title(title, f' ({noun} {number})')
+            found, number = (t if t not in taken else None), number + 1
+        taken.add(found)
+        if found != pages[path][0]:
+            out[path] = found
+    return out
+
+
+# ----------------------------------------------- descriptions built from bundles
+
+_DRAWS = {'whole': 'The whole detector’s outline', 'outer_structure': 'The detector’s outermost structure',
+          'main_volume': 'The main sensitive volume', 'part': 'One part only'}
+_WALK = 'Turn it, cut it open and walk into it.'
+_STATED = re.compile(r'(\d+(?:\.\d+)?)[ -](?:m|metres?)[ -](long|across|tall|wide)\b')
+
+
+def _agreeing_words(about: str, size_text: str) -> str:
+    """The record's sentences, less any that gives the detector a length more than 4% from
+    the drawn one (ATLAS: 46 m on the record, 44 m in its paper): a preview has no room
+    to explain the two."""
+    drawn = {word: float(value) for value, word in _STATED.findall(size_text)}
+    ends = [0, *(m.end() for m in _SENTENCE_END.finditer(about)), len(about)]
+    kept = (about[a:b].strip() for a, b in zip(ends, ends[1:]))
+    return ' '.join(s for s in kept if s and all(
+        abs(float(value) - drawn[word]) <= 0.04 * drawn[word]
+        for value, word in _STATED.findall(s) if word in drawn))
+
+
+def model_text(row: dict, bundle: dict, detector: dict) -> str:
+    """A model page: its size, what of the detector is drawn, what you can do, and as much
+    of the detector record's own words as there is room for."""
+    size = row['size_text'][:1].upper() + row['size_text'][1:]
+    draws = row.get('draws') or bundle.get('draws')
+    layers = [layer.get('name') for layer in bundle.get('layers') or []]
+    only = re.sub(r' \([^()]*\)$', '', layers[0]) if len(layers) == 1 else ''    # it goes in brackets
+    if draws == 'part':
+        drawn = f'{_DRAWS[draws]} is drawn{f" ({only})" if only else ""}: {row["size_text"]}.'
+    elif draws in _DRAWS:
+        named = f' ({only})' if draws == 'main_volume' and only else ''
+        drawn = f'{_DRAWS[draws]}{named}: {row["size_text"]}.'
+    elif row.get('level') == 'shell' and len(layers) == 1:     # an outline: name what is drawn
+        drawn = f'{layers[0]}: {row["size_text"]}.'
+    else:
+        drawn = f'{size}.'
+    text = f'{drawn} {_WALK}'
+    note = row.get('whole_note')
+    if note and len(text) + 1 + len(note) <= TEXT_MAX:
+        text = f'{drawn} {note} {_WALK}'
+    about = ((detector or {}).get('summary') or {}).get('plain')
+    about = _agreeing_words(about or '', row['size_text'])
+    room = TEXT_MAX - len(text) - 1
+    if about and room >= 40:
+        text = f'{text} {fit_text(about, room)}'
+    return text
+
+
+def model_texts(atlas_bundle: dict, bundles: dict[str, dict]) -> dict[str, str]:
+    index = (bundles.get('models/index.json') or {}).get('models') or {}
+    detectors = atlas_bundle.get('detectors') or {}
+    out = {f'view/model/{slug}': model_text(row, bundles.get(f'models/{slug}.json') or {},
+                                            detectors.get(f'detector:{slug}'))
+           for slug, row in index.items()}
+    out['view/models'] = (f'{len(index)} detectors to turn around, cut open and walk through, '
+                          'each drawn to scale from a source.')
+    return out
+
+
+def plot_texts(bundles: dict[str, dict]) -> dict[str, str]:
+    """A plot page: what the plot shows, and how many papers its drawn values come from.
+    A panel with an introduction of its own uses that: the plot's description need not hold
+    for it (neutrons, in the plot of the proton's lifetime)."""
+    out: dict[str, str] = {}
+    for bundle in bundles.values():
+        if not isinstance(bundle.get('panels'), list):
+            continue
+        slug, everywhere = bundle['plot'], set()
+        by_panel, own = {}, {}
+        ledes = Counter(panel.get('lede') for panel in bundle['panels'])
+        for panel in bundle['panels']:
+            full = bundles.get(panel.get('bundle') or '', {}).get('panel', panel)
+            by_panel[panel.get('id')] = {p['from'] for p in full.get('points') or []}
+            everywhere |= by_panel[panel.get('id')]
+            if len(bundle['panels']) > 1 and panel.get('lede') and ledes[panel['lede']] == 1:
+                own[f'view/plot/{slug}/{panel.get("id")}'] = panel['lede']
+        for path, found in [(f'view/plot/{slug}', everywhere),
+                            *((f'view/plot/{slug}/{key}', papers) for key, papers in by_panel.items())]:
+            count = len(found)
+            tail = f' Results from {count} paper{"" if count == 1 else "s"}, each cited.' if count else ''
+            about = bundle.get('description') or ''
+            if tail:        # the tail says it
+                about = about.replace(', each one cited.', '.')
+            lede = fit_text(own.get(path, ''), TEXT_MAX - len(tail))
+            out[path] = (lede if lede and not lede.endswith('…') else fit_text(about, TEXT_MAX - len(tail))) + tail
+    return out
+
+
 # ---------------------------------------------------------------- the build
 
 def build_pages(atlas_bundle: dict, lazy: dict[str, dict], tours: dict,
@@ -220,7 +420,7 @@ def build_pages(atlas_bundle: dict, lazy: dict[str, dict], tours: dict,
     pages: dict[str, list[str]] = {}
 
     def add(path: str, title: str, text: str) -> None:
-        pages[path] = [title, re.sub(r'\s+', ' ', text or '').strip()]
+        pages[path] = [title, fit_text(text) or fit_text(f'{title}, in the HEP Atlas.')]
 
     def add_record(entity_type: str, entity_id: str, record: dict) -> None:
         title = record_title(entity_type, record)
@@ -228,8 +428,10 @@ def build_pages(atlas_bundle: dict, lazy: dict[str, dict], tours: dict,
         text = summary.get('plain') if isinstance(summary, dict) else None
         if not text and record.get('question'):      # a topic is its question
             text = record['question']
+        if entity_type == 'institution':        # "A agency in Beijing, China."
+            text = re.sub(r'^A (?=[aeio])', 'An ', text or '')
         add(f'{entity_type}/{entity_id.split(":", 1)[1]}', title,
-            text or f'{title}: a {KIND_NOUNS[entity_type]} in the HEP Atlas.')
+            text or f'{title}: {"an" if entity_type[0] in "aei" else "a"} {KIND_NOUNS[entity_type]} in the HEP Atlas.')
 
     for table, entity_type in ATLAS_TABLES.items():
         for entity_id, record in (atlas_bundle.get(table) or {}).items():
@@ -261,7 +463,11 @@ def build_pages(atlas_bundle: dict, lazy: dict[str, dict], tours: dict,
     for path, (title, text) in {**models.pages(model_bundles or {}),            # A32
                                 **plots.pages(plot_bundles or {})}.items():     # A33
         add(path, title, text)
-    return {'pages': dict(sorted(pages.items()))}
+    for path, text in {**model_texts(atlas_bundle, model_bundles or {}),
+                       **plot_texts(plot_bundles or {})}.items():
+        if path in pages:
+            pages[path][1] = fit_text(text)
+    return {'pages': dict(sorted(pages.items())), 'share': dict(sorted(share_titles(pages).items()))}
 
 
 def ride_pages(beamlines: dict) -> dict[str, tuple[str, str]]:
@@ -284,8 +490,9 @@ def shaft_pages(sites: dict) -> dict[str, tuple[str, str]]:
         if not (record.get('muon_flux') and record.get('depth_mwe') and record.get('depth')):
             continue
         name = re.sub(r'\s*\([^)]*\)| surface campus', '', record['name'])  # the ride goes below WIPP's
-        row = (f'Shaft ride: {name}', f'Ride from the surface down to {name}: the rock overhead grows and the '
-                                      'cosmic-ray muons through your hand count down.')
+        text = 'Ride from the surface down to {}: the rock overhead grows and the cosmic-ray muons through your hand count down.'
+        short = name if len(text.format(name)) <= TEXT_MAX else name.split(',')[0]
+        row = (f'Shaft ride: {name}', text.format(short))
         slug = site_id.split(':', 1)[1]
         out[f'view/shaft/{slug}'] = row
         if slug == DEFAULT_SHAFT_SITE:
@@ -302,6 +509,11 @@ class Page:
     path: str                 # the canonical address, from the site's root
     status: int = 200
     index: bool = True        # whether a search engine should list it
+    share: str = ''           # the preview title, where it is not the page's title
+
+    @property
+    def share_title(self) -> str:
+        return self.share or fit_title(self.title)
 
     @property
     def full_title(self) -> str:
@@ -325,6 +537,11 @@ def route_key(path: str) -> str | None:
     return key.rstrip('/')
 
 
+def _short_detector(row: list[str] | None) -> str:
+    name = re.sub(r' \([A-Z0-9-]+\)$', '', row[0]) if row else ''
+    return re.sub(r'( central)?(?<! far)(?<! near) detector$', '', name, flags=re.I)
+
+
 class PageIndex:
     """`pages.json`, re-read when the file changes (a rebuild during development)."""
 
@@ -333,6 +550,7 @@ class PageIndex:
         self._lock = threading.Lock()
         self._stamp: tuple | None = None
         self._pages: dict[str, list[str]] = {}
+        self._share: dict[str, str] = {}
 
     def pages(self) -> dict[str, list[str]]:
         try:
@@ -342,7 +560,8 @@ class PageIndex:
             return {}
         with self._lock:
             if stamp != self._stamp:
-                self._pages = json.loads(self.path.read_text(encoding='utf-8')).get('pages') or {}
+                found = json.loads(self.path.read_text(encoding='utf-8'))
+                self._pages, self._share = found.get('pages') or {}, found.get('share') or {}
                 self._stamp = stamp
             return self._pages
 
@@ -362,11 +581,16 @@ class PageIndex:
             key = key.split('~', 1)[0]
         if key in pages:
             title, text = pages[key]
-            return Page(title, text, path=f'{ATLAS_ROOT}/{urllib.parse.quote(key)}')
+            return Page(title, text, path=f'{ATLAS_ROOT}/{urllib.parse.quote(key)}', share=self._share.get(key, ''))
         if kind == 'view' and view == RESULTS_STORY and f'topic/{argument}' in pages:
             topic, story = pages[f'topic/{argument}'][0], VIEW_PAGES[f'view/{RESULTS_STORY}']
-            return Page(f'{story[0]}: {topic}', f'Landmark results on a timeline: {topic}.',
+            return Page(f'{story[0]}: {topic}', fit_text(f'Landmark results on a timeline: {topic}.'),
                         path=f'{ATLAS_ROOT}/{urllib.parse.quote(key)}')
+        if kind == 'view' and view == 'room':
+            names = [_short_detector(pages.get(f'detector/{slug}')) for slug in argument.split(',')]
+            if len(names) == 2 and all(names) and names[0] != names[1]:     # as js/views/registry.js says it
+                return Page(f'{names[0]} and {names[1]} in one room', FREE_VIEWS['room'][1],
+                            path=f'{ATLAS_ROOT}/{urllib.parse.quote(key, safe="/,")}', index=False)
         if kind == 'view' and view in FREE_VIEWS:
             return Page(*FREE_VIEWS[view], path=f'{ATLAS_ROOT}/{urllib.parse.quote(key, safe="/,")}', index=False)
         if not pages:       # no page list in this data build: the browser will still find the record
@@ -388,7 +612,7 @@ def render(shell: str, page: Page, site: str) -> str:
         f'<link rel="canonical" href="{address}" />' if page.index else '<meta name="robots" content="noindex" />',
         f'<meta property="og:site_name" content="{SITE_NAME}" />',
         '<meta property="og:type" content="website" />',
-        f'<meta property="og:title" content="{html.escape(page.title)}" />',
+        f'<meta property="og:title" content="{html.escape(page.share_title)}" />',
         f'<meta property="og:description" content="{text}" />',
         f'<meta property="og:url" content="{address}" />',
         f'<meta property="og:image" content="{image}" />',
