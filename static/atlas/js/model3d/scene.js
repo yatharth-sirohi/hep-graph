@@ -1173,7 +1173,49 @@ export function createStage(container, {
       disposed: disposedStages,
     };
   }
-  const hook = Object.freeze({ get state() { return debug(); }, inView: () => inView() });
+  /** The present view as a canvas of width × height, far larger than the screen if wanted:
+   * drawn in tiles of at most `tile` pixels, each with a margin that is cut off again, so
+   * that a point mark lying across a join is not lost. Point marks grow with the picture. */
+  function picture({ width, height, tile = 1536, margin = 64 }) {
+    const ratio = renderer.getPixelRatio();
+    const { aspect } = camera;
+    const out = document.createElement('canvas');
+    out.width = width;
+    out.height = height;
+    const paper = out.getContext('2d');
+    const grow = width / Math.max(canvas.clientWidth, 1) / ratio;
+    const marks = new Map();
+    scene.traverse((o) => { if (o.isPoints) marks.set(o.material, o.material.size); });
+    for (const [material, size] of marks) material.size = size * grow;
+    try {
+      renderer.setPixelRatio(1);
+      camera.aspect = width / height;
+      setDepth();
+      for (let y = 0; y < height; y += tile) {
+        for (let x = 0; x < width; x += tile) {
+          const w = Math.min(tile, width - x);
+          const h = Math.min(tile, height - y);
+          renderer.setSize(w + 2 * margin, h + 2 * margin, false);
+          camera.setViewOffset(width, height, x - margin, y - margin, w + 2 * margin, h + 2 * margin);
+          renderer.render(scene, camera);
+          paper.drawImage(canvas, margin, margin, w, h, x, y, w, h); // before the frame is handed back
+        }
+      }
+    } finally {
+      camera.clearViewOffset();
+      for (const [material, size] of marks) material.size = size;
+      renderer.setPixelRatio(ratio);
+      camera.aspect = aspect;
+      resize();
+    }
+    return out;
+  }
+
+  const hook = Object.freeze({
+    get state() { return debug(); },
+    inView: () => inView(),
+    picture: (size) => picture(size).toDataURL('image/png'),
+  });
 
   // ---------------------------------------------------------------- start
   paintTheme();
@@ -1286,6 +1328,7 @@ export function createStage(container, {
       resize();
       return url;
     },
+    picture,
     figuresDefault,
     seeThrough: layers.filter((e) => e.seeThrough).map((e) => e.id),
     debug,

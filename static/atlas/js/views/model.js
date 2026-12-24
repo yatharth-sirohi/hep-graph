@@ -408,7 +408,7 @@ export async function mount(ctx) {
     });
     const again = retry ? button(null, WORDS.tryAgain, () => { startStage(); }) : null;
     stageWords.replaceChildren(...[h('p', { class: 'm3-fallback-words' }, message), again, box].filter(Boolean));
-    host.setExporter(() => exportPicture());
+    host.setExporter(exportPicture);
     try {
       flatModule ??= await import('../model3d/flat.js');
     } catch (error) {
@@ -449,7 +449,7 @@ export async function mount(ctx) {
       return;
     }
     stage.setFigures(figures); // what was chosen while three.js travelled
-    host.setExporter(() => exportPicture());
+    host.setExporter(exportPicture);
     apply(JSON.parse(written || JSON.stringify(ctx.modelView ?? null)));
     if (tourStep) tourCamera.go(tourStep.key, tourStep.view);
   }
@@ -475,8 +475,59 @@ export async function mount(ctx) {
     return notes;
   }
 
-  async function exportPicture() {
+  // The poster wants the stage's own pixels, far larger than the screen (export-poster.js).
+  function posterPicture({ width: maxWidth, height: maxHeight }, notes) {
+    const aspect = stageBox.clientWidth / stageBox.clientHeight;
+    const width = Math.round(Math.min(maxWidth, maxHeight * aspect));
+    const height = Math.round(width / aspect);
+    const picture = stage.picture({ width, height });
+    const paper = picture.getContext('2d');
+    const colours = stageColours(themeNow());
+    const unit = width / 100;
+    paper.font = `600 ${Math.round(unit * 1.4)}px Inter, system-ui, sans-serif`;
+    paper.fillStyle = colours.text;
+    paper.strokeStyle = colours.text;
+    paper.lineWidth = unit / 6;
+    const seen = stage.debug();
+    if (walk === null) {
+      const person = seen.figures.find((f) => f.id === 'person').box;
+      const top = stage.project([(person.min[0] + person.max[0]) / 2, person.max[1], (person.min[2] + person.max[2]) / 2],
+        { width, height });
+      if (top) {
+        // ringed in the ground's colour, so that it reads over whatever stands behind it
+        const at = [top[0] - unit * 3, Math.max(top[1] - unit, unit * 2)];
+        paper.save();
+        paper.strokeStyle = colours.background;
+        paper.lineWidth = unit / 2;
+        paper.strokeText(WORDS.person, ...at);
+        paper.restore();
+        paper.fillText(WORDS.person, ...at);
+      }
+      const away = Math.hypot(...seen.camera.position.map((v, i) => v - seen.camera.target[i]));
+      const perMetre = height / (2 * away * Math.tan((seen.fov * Math.PI) / 360));
+      const bar = roundLength(width / 4 / perMetre);
+      const y = height - unit * 2;
+      paper.beginPath();
+      paper.moveTo(unit, y - unit);
+      paper.lineTo(unit, y);
+      paper.lineTo(unit + bar * perMetre, y);
+      paper.lineTo(unit + bar * perMetre, y - unit);
+      paper.stroke();
+      paper.fillText(`${bar.toLocaleString('en-US')} m at the middle of the model`, unit * 2 + bar * perMetre, y);
+    }
+    const shown = bundle.layers.filter((l) => !hidden.has(l.id));
+    return {
+      figures: [], notes,
+      poster: {
+        picture, size: bundle.size_text,
+        legend: legendRoles(shown).map(({ role, label }) => ({ colour: roleColour(role, themeNow()), label })),
+      },
+    };
+  }
+
+  async function exportPicture(_choice, options) {
     const notes = await exportNotes();
+    if (stage && options?.poster) return posterPicture(options.poster, notes);
     if (!stage) {
       return { figures: [flat?.box.querySelector('svg')].filter(Boolean), notes };
     }
