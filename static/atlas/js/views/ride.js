@@ -69,8 +69,10 @@ function allRides(atlas) {
 
 export async function mount(ctx) {
   const { atlas, loader, host, arg } = ctx;
-  host.body.replaceChildren(h('p', { class: 'loading-note', role: 'status' }, 'Loading…'));
+  const loading = h('p', { class: 'loading-note', role: 'status' }, 'Loading…');
+  host.body.replaceChildren(loading);
   await ensureStyles();
+  if (!loading.isConnected) return {}; // the reader has gone on: the page is another view's now
   const isProton = arg === 'lhc';
   const resolved = isProton ? null : resolveRow(atlas, arg);
   if (resolved?.error) { host.fail(resolved.error); return {}; }
@@ -82,6 +84,7 @@ export async function mount(ctx) {
       loader.getRideFacts(), loader.getProvenance(), isProton ? loader.getGeometry(GEOMETRY_BUNDLE) : null,
     ]);
   } catch (error) {
+    if (!loading.isConnected) return {};
     host.fail(`The numbers for this ride could not be loaded: ${error.message}.`);
     return {};
   }
@@ -123,6 +126,7 @@ export async function mount(ctx) {
     view = neutrinoStops(ride, resolved.row, atlas, modelled, prov, fromRecord, fromFact, computed, words);
   }
 
+  if (!loading.isConnected) return {};
   // ---------------------------------------------------------------- the page
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   host.setTitle('Ride the beam');
