@@ -51,43 +51,40 @@
     }
   },
   "membership": {
-    "as_of": "2025-01",
+    "as_of": "2026-11",
     "country_count": {
       "confidence": "verified",
-      "locator": "IceCube Quick Facts, “Science” list",
+      "locator": "IceCube collaboration page, text under the map of participating institutions",
       "note": "",
-      "quote": "About 450 scientists at 58 institutions in 14 countries conduct IceCube science (as of January 2025).",
+      "quote": "Currently, the collaboration includes more than 450 people from 59 institutions in 14 countries.",
       "sources": [
-        "src:icecube-official-quick-facts",
         "src:icecube-official-collaboration-page"
       ],
       "value": 14,
-      "verified_at": "2026-09-16"
+      "verified_at": "2026-12-22"
     },
     "evidence_class": "official_institution_list",
     "institution_count": {
       "confidence": "verified",
-      "locator": "IceCube Quick Facts, “Science” list",
-      "note": "",
-      "quote": "About 450 scientists at 58 institutions in 14 countries conduct IceCube science (as of January 2025).",
+      "locator": "IceCube collaboration page, text under the map of participating institutions",
+      "note": "The IceCube pages gave 58 institutions when first read for this record (16 September 2026). The collaboration page (map \"as of November 2026\") and the Quick Facts page now both give 59. The Atlas roster lists the same 59: 58 from the author list of a November 2026 paper and the University of Mississippi from the collaboration's own institution list.",
+      "quote": "Currently, the collaboration includes more than 450 people from 59 institutions in 14 countries.",
       "sources": [
-        "src:icecube-official-quick-facts",
         "src:icecube-official-collaboration-page"
       ],
-      "value": 58,
-      "verified_at": "2026-09-16"
+      "value": 59,
+      "verified_at": "2026-12-22"
     },
     "member_count": {
       "confidence": "approximate",
-      "locator": "IceCube Quick Facts, “Science” list",
-      "note": "“About 450 scientists”; the collaboration page (map dated April 2025) says “more than 450 people from 58 institutions in 14 countries”. No exact roster count is published.",
-      "quote": "About 450 scientists at 58 institutions in 14 countries conduct IceCube science (as of January 2025).",
+      "locator": "IceCube collaboration page, text under the map of participating institutions",
+      "note": "“More than 450 people”; no exact roster count is published.",
+      "quote": "Currently, the collaboration includes more than 450 people from 59 institutions in 14 countries.",
       "sources": [
-        "src:icecube-official-quick-facts",
         "src:icecube-official-collaboration-page"
       ],
       "value": 450,
-      "verified_at": "2026-09-16"
+      "verified_at": "2026-12-22"
     },
     "roster_source_ids": [
       "src:icecube-official-quick-facts",
@@ -111,6 +108,12 @@
       "sources": [
         "src:icecube-official-collaboration-page"
       ]
+    },
+    {
+      "as_of": "2026-11",
+      "sources": [
+        "src:icecube-official-collaboration-page"
+      ]
     }
   ],
   "schema": "hep-atlas/0.2",
@@ -123,8 +126,8 @@
   ],
   "status": "active",
   "summary": {
-    "plain": "The international team that runs the IceCube telescope at the South Pole: about 450 scientists at 58 universities and laboratories in 14 countries. It grew out of the earlier AMANDA team in 1999.",
-    "technical": "International collaboration formed in 1999 with the first IceCube proposal (lead institution University of Wisconsin–Madison, which holds the NSF maintenance and operations grant); about 450 scientists at 58 institutions in 14 countries as of January 2025. Absorbed the AMANDA Collaboration on 20 March 2005."
+    "plain": "The international team that runs the IceCube telescope at the South Pole: more than 450 people from 59 universities and laboratories in 14 countries. It grew out of the earlier AMANDA team in 1999.",
+    "technical": "International collaboration formed in 1999 with the first IceCube proposal (lead institution University of Wisconsin–Madison, which holds the NSF maintenance and operations grant); more than 450 people from 59 institutions in 14 countries as of November 2026. Absorbed the AMANDA Collaboration on 20 March 2005."
   },
   "type": "collaboration"
 }
