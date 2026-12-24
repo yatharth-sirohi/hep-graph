@@ -1,0 +1,56 @@
+{
+  "date": "2014-10-31",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1410.8811, submission history",
+  "date_quote": "Submitted on 31 Oct 2014",
+  "experiment_id": "experiment:t2k",
+  "experiment_name": null,
+  "label": "T2K, electron neutrino disappearance (2014)",
+  "paper": {
+    "arxiv": "1410.8811",
+    "doi": "10.1103/PhysRevD.91.051102",
+    "journal": null,
+    "title": "Search for short baseline $\\nu_e$ disappearance with the T2K near detector"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "as_written_x": "0.3",
+      "as_written_y": [
+        "7",
+        null
+      ],
+      "confidence": "verified",
+      "definition": "sin²2θee, which in a four-neutrino model is sin²2θ₁₄; the paper says approximately",
+      "excluded": "right",
+      "key": "nue",
+      "kind": "bound",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:1410.8811, abstract",
+      "panel": "electron",
+      "quote": "the excluded region at 95\\% CL is approximately $sin^2 2 \\theta_{ee} > 0.3$ for $\\Delta m^2_{eff} > 7 eV^2 / c^4$",
+      "series": "accelerator",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": 0.3,
+      "y": [
+        7,
+        null
+      ]
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "T2K 2014",
+  "slug": "t2k-2014-nue-disappearance-sterile",
+  "sources": [
+    "src:plots-t2k-2014-2"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

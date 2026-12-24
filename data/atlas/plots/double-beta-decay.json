@@ -48,6 +48,11 @@
           "id": "ca48",
           "label": "⁴⁸Ca",
           "style": 5
+        },
+        {
+          "id": "other",
+          "label": "Other isotopes",
+          "style": 6
         }
       ],
       "short": "Half-life",
@@ -57,6 +62,7 @@
         "label": "Year the result was first public"
       },
       "y": {
+        "compact": "Half-life (years)",
         "domain": null,
         "kind": "log",
         "label": "Half-life at least (years)",

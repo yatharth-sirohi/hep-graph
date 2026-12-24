@@ -16,7 +16,7 @@
 //   point.xErr: [lo, hi]                          a horizontal bar
 //   point.yErrInner: [lo, hi]                     inner ticks (the statistical part of the bar)
 //   point.arrow: 'up' | 'down'                    a limit: a 22 px arrow from the mark, in place of the y bar
-//   point.shape: 'triangle-down' | 'pentagon' | 'star' | 'none'    'none' is a bar with no mark (y may then be left out)
+//   point.shape: 'triangle-down' | 'pentagon' | 'hexagon' | 'star' | 'star4' | 'none'    'none' is a bar with no mark (y may then be left out)
 //   point.role: 'button'                          with no href; Space then works like Enter
 //   point.dash: '8 4'                             with shape 'none': the bar's dashes, to tell its series by
 //   y.short: 'Cross section (cm²)'                said instead of y.label where that does not fit the height
@@ -348,6 +348,8 @@ export function markerShape(shape, r) {
     case 'triangle-down': return s('path', { d: `M0 ${r * 1.2}L${r * 1.15} ${-r * 0.85}L${-r * 1.15} ${-r * 0.85}Z` });
     case 'pentagon': return s('path', { d: polygon(5, () => r * 1.18) });
     case 'star': return s('path', { d: polygon(10, (i) => r * (i % 2 ? 0.66 : 1.5)) });
+    case 'star4': return s('path', { d: polygon(8, (i) => r * (i % 2 ? 0.55 : 1.6)) });
+    case 'hexagon': return s('path', { d: polygon(6, () => r * 1.15) });
     default: return s('circle', { r });
   }
 }

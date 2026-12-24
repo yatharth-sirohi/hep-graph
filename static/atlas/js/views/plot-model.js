@@ -10,8 +10,8 @@ import { formatNumber, logTicks, powerOfTen, superscript } from './chart.js';
 import { buildCsv } from '../research/files.js';
 import { citationFor } from '../research/bibtex.js';
 
-export const SHAPES = ['circle', 'square', 'diamond', 'triangle', 'triangle-down', 'pentagon'];
-export const DASHES = [null, '8 4', '2 3', '10 3 2 3', '16 5', '4 2 1 2'];
+export const SHAPES = ['circle', 'square', 'diamond', 'triangle', 'triangle-down', 'pentagon', 'hexagon'];
+export const DASHES = [null, '8 4', '2 3', '10 3 2 3', '16 5', '4 2 1 2', '1 5'];
 const ALLOWED_DASH = '2 6';
 const CROWDED = 10;
 const LINE_DASH = '12 6';
@@ -312,13 +312,16 @@ export function buildModel(bundle, panelId) {
     const year = point.year ? Math.floor(point.year) : null;
     // A theory's line is named by its model: two lines of one paper would read alike.
     const model = point.kind === 'line' && /^(ksvz|dfsz)$/.test(point.key) ? point.key.toUpperCase() : null;
-    const name = model || paper.short_label || paper.label || point.from;
+    // `tag` tells two marks of one paper apart ("SNO 2011, all solar").
+    const tagged = (text) => (point.tag ? `${text}, ${point.tag}` : text);
+    const name = model || tagged(paper.short_label || paper.label || point.from);
     const text = point.draw === false ? '' : valueText(point, panel);
     return {
       id: point.id, kind, point, paper, plane: !history, series: row, style, year, name,
-      fullName: model ? `${model} model, from ${paper.label || paper.short_label}` : paper.label || name, date: paper.date || null,
+      fullName: model ? `${model} model, from ${paper.label || paper.short_label}` : tagged(paper.label || paper.short_label || name), date: paper.date || null,
       tone: style === null ? 'plain' : `s${style}`,
       shape: style === null ? 'circle' : SHAPES[style],
+      star: row.id === 'gallium' ? 'star4' : 'star',
       hollow: !!point.superseded_by || point.kind === 'best_fit',
       superseded: !!point.superseded_by,
       valueText: text, kindText: point.draw === false ? '' : kindText(point, paper.role),
@@ -386,6 +389,7 @@ export function domains(model) {
 /** The y title on a narrow chart: the axis's own where that is short (`sin²θ₂₃` is not to be
  * cut to `θ₂₃`, which names another number), else the panel's short name with the unit. */
 function shortAxisTitle(panel) {
+  if (panel.y.compact) return panel.y.compact;
   if (panel.y.offset || panel.y.label.length <= 24) return panel.y.label;
   const unit = UNIT_TEXT[panel.y.unit]?.[1];
   return unit ? `${panel.short} (${unit})` : panel.short;
@@ -473,7 +477,7 @@ function mark(entry, offset, { shift = 0, labelled = true } = {}) {
   if (point.kind === 'best_fit') {
     const range = (axis) => (axis.minus === undefined && axis.plus === undefined ? undefined
       : [axis.value - (axis.minus || 0), axis.value + (axis.plus || 0)]);
-    return ['points', { ...out, x: point.x.value, y: point.y.value, xErr: range(point.x), yErr: range(point.y), shape: 'star' }];
+    return ['points', { ...out, x: point.x.value, y: point.y.value, xErr: range(point.x), yErr: range(point.y), shape: entry.star }];
   }
   out.x = point.year + shift;
   out.y = point.value === undefined ? null : less(point.value);
@@ -502,7 +506,7 @@ export function legendFor(model) {
     const lined = bare || own.some((i) => i.kind === 'curve' || (i.kind === 'bound' && i !== marked));
     shown.set(entry.series.id, {
       text: entry.series.label, tone: entry.tone,
-      shape: marked ? (marked.point.kind === 'best_fit' ? 'star' : entry.shape) : undefined,
+      shape: marked ? (marked.point.kind === 'best_fit' ? marked.star : entry.shape) : undefined,
       hollow: marked?.point.kind === 'best_fit' || undefined,
       line: lined || undefined,
       dash: lined ? DASHES[entry.style] || undefined : undefined,

@@ -43,7 +43,7 @@ SPEC (* = required)
                     (layout "edges": a contour listed as the x values where it crosses each y)
                     line: power_law | slope + intercept_log10, x_range
                     optional: note, definition, priority, conversion, confidence, draw, why_not, sources,
-                    channel, run, superseded_by ("<slug>[#<series>]"), maximal_mixing (x is 1 by
+                    channel, run, tag (words that tell two marks of one name apart), superseded_by ("<slug>[#<series>]"), maximal_mixing (x is 1 by
                     definition), includes_data_of [slugs] with includes_quote and includes_locator
                     `value`, `x`, `y`, `minus`, `plus` are worked out from the printed strings
                     when left out.  `unit` and `verified_at` are filled in.
@@ -86,7 +86,7 @@ POINT_KEYS = {"key", "panel", "series", "kind", "unit", "value", "as_written", "
               "lo", "hi", "level", "side", "excluded", "allowed", "segments", "thinned", "table", "x", "y",
               "as_written_x", "as_written_y", "power_law", "slope", "intercept_log10", "x_range", "span", "quote",
               "locator", "confidence", "note", "definition", "priority", "conversion", "draw", "why_not", "sources", "channel",
-              "run", "superseded_by", "includes_data_of", "includes_quote", "includes_locator", "maximal_mixing"}
+              "run", "tag", "superseded_by", "includes_data_of", "includes_quote", "includes_locator", "maximal_mixing"}
 UNCERTAINTY_KEYS = {"type", "as_written", "minus", "plus"}
 TABLE_KEYS = {"kind", "url", "name", "columns", "licence", "retrieved", "sha256", "rows", "layout"}
 SOURCE_KEYS = {"url", "title", "publisher", "source_type", "date"}
@@ -571,6 +571,15 @@ def same_title(a: str, b: str) -> bool:
     return qc.squash(a) == qc.squash(b)
 
 
+_JOURNAL = re.compile(r"Phys|Nature|Science|Nucl|JHEP|Eur|Astro|JCAP|Prog|PTEP|Chin|Rev|JINST|Front|Universe|Symmetry")
+
+
+def journal_of(text: str | None) -> str | None:
+    """A journal reference.  arXiv's field may hold a run of report numbers instead, which
+    names no journal and is not stored."""
+    return text if text and _JOURNAL.search(text) else None
+
+
 def paper_of(spec: dict, notes: list) -> dict:
     """What the listing page (or Crossref) says about the paper."""
     aid = ai.arxiv_id(spec.get("arxiv") or "")
@@ -600,11 +609,15 @@ def paper_of(spec: dict, notes: list) -> dict:
                 break
     if not found["title"]:
         raise Rejected("the listing gives no title")
+    # A listing may drop or scatter the symbols of a title; then the title given is kept.
+    if spec.get("title") and re.search(r"\s{2,}| of from ", found["title"]):
+        notes.append(f"title as given; the listing has {found['title']!r}")
+        found = {**found, "title": spec["title"]}
     if spec.get("title") and not same_title(spec["title"], found["title"]):
         raise Rejected(f"the listing's title is {found['title']!r}, not {spec['title']!r}")
     if spec.get("journal") and found["journal"] and flat(spec["journal"]) != flat(found["journal"]):
         notes.append(f"journal as given; the listing has {found['journal']!r}")
-    return {"arxiv": aid, "doi": doi, "title": found["title"], "journal": spec.get("journal") or found["journal"],
+    return {"arxiv": aid, "doi": doi, "title": found["title"], "journal": spec.get("journal") or journal_of(found["journal"]),
             "date": found["date"], "date_kind": date_kind, "date_quote": date_quote, "date_locator": date_locator,
             "url": found["url"]}
 

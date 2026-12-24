@@ -15,9 +15,10 @@
       "left_out": [
         "The searches use different statistical methods, so neighbouring lines cannot be compared finely.",
         "Electron, muon and appearance searches test different mixings and are never drawn on one plane.",
-        "Papers that give only a figure and no number are listed below the plot, not drawn."
+        "Papers that give only a figure and no number are listed below the plot, not drawn.",
+        "Several reactor and tritium limits are published only as figures, or as tables on a data site that does not allow automated reading; their curves are not drawn."
       ],
-      "read": "Stars and dotted outlines are hints. Shaded areas have been searched and ruled out: everything to the right of a line. Where a star sits inside a shaded area, two experiments disagree.",
+      "read": "Stars are hints. A shaded area, or the ticked side of a line, has been searched and ruled out: there the mixing would have been seen. Where a star sits inside ruled-out ground, two experiments disagree.",
       "series": [
         {
           "id": "reactor",
@@ -35,6 +36,11 @@
           "style": 2
         },
         {
+          "id": "accelerator",
+          "label": "Accelerator",
+          "style": 4
+        },
+        {
           "id": "hints",
           "label": "Hints",
           "style": 3
@@ -43,7 +49,10 @@
       "short": "Electron",
       "title": "Electron neutrinos disappearing",
       "x": {
-        "domain": null,
+        "domain": [
+          0.003,
+          1
+        ],
         "kind": "log",
         "label": "sin²2θ₁₄",
         "unit": ""
@@ -64,7 +73,7 @@
         "Electron, muon and appearance searches test different mixings and are never drawn on one plane.",
         "Papers that give only a figure and no number are listed below the plot, not drawn."
       ],
-      "read": "Stars and dotted outlines are hints. Shaded areas have been searched and ruled out: everything to the right of a line. Where a star sits inside a shaded area, two experiments disagree.",
+      "read": "Stars and dotted outlines are hints. The ticked side of each line has been searched and ruled out. Where a star or an outline lies on that side, two experiments disagree.",
       "series": [
         {
           "id": "exclusions",
@@ -101,7 +110,7 @@
         "Electron, muon and appearance searches test different mixings and are never drawn on one plane.",
         "Papers that give only a figure and no number are listed below the plot, not drawn."
       ],
-      "read": "Stars and dotted outlines are hints. Shaded areas have been searched and ruled out: everything to the right of a line. Where a star sits inside a shaded area, two experiments disagree.",
+      "read": "Each mark or line is a ceiling on the mixing: more mixing than that, to the right, is ruled out. A diamond holds at one mass splitting only; a ticked line holds over a range of them.",
       "series": [
         {
           "id": "accelerator",
@@ -123,7 +132,10 @@
         "unit": ""
       },
       "y": {
-        "domain": null,
+        "domain": [
+          0.1,
+          10
+        ],
         "kind": "log",
         "label": "Δm²₄₁ (eV²)",
         "offset": 0,

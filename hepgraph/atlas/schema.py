@@ -441,7 +441,7 @@ PLOT_UNITS: tuple[str, ...] = (
 PLOT_LEDE_MAX_WORDS = 35
 PLOT_READ_MAX_WORDS = 60
 PLOT_MIN_POINTS = 5            # drawn points on a published panel
-PLOT_MAX_STYLES = 6            # series styles 0..5
+PLOT_MAX_STYLES = 7            # series styles 0..6
 PLOT_MAX_CURVE_POINTS = LIMIT_MAX_POINTS
 # Raw size caps of `plots/<plot>.json` and `plots/index.json`; the build fails over them.
 PLOT_BUNDLE_MAX_BYTES = 120_000

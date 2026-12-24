@@ -34,13 +34,14 @@
           "style": null
         }
       ],
-      "short": "K⁺",
+      "short": "Charged kaon",
       "title": "Charged kaon decay",
       "x": {
         "kind": "year",
         "label": "Year the result was first public"
       },
       "y": {
+        "compact": "Charged kaon (10⁻¹¹)",
         "domain": null,
         "kind": "linear",
         "label": "Branching ratio of K⁺ → π⁺νν̄ (10⁻¹¹)",
@@ -78,16 +79,17 @@
           "style": null
         }
       ],
-      "short": "K_L",
+      "short": "Neutral kaon",
       "title": "Neutral kaon decay",
       "x": {
         "kind": "year",
         "label": "Year the result was first public"
       },
       "y": {
+        "compact": "Fraction at most",
         "domain": null,
         "kind": "log",
-        "label": "Branching ratio of K_L → π⁰νν̄ at most",
+        "label": "Long-lived neutral kaon to π⁰νν̄: fraction at most",
         "offset": 0,
         "unit": ""
       }
