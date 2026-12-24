@@ -273,3 +273,54 @@ def test_the_name_of_what_is_drawn_reads_as_english_for_every_model():
     assert under["p-one"].startswith("The P-ONE pathfinder instruments (STRAW / STRAW-b / P-ONE-1) lie under water. Their top is ")
     assert " lies under water. " in under["trident-detector"]
     assert got[4].startswith("The MAGIC telescopes and ")
+
+
+@needs_node
+def test_an_array_in_a_line_is_as_wide_as_it_is_far_apart():
+    """Fly's Eye and HiRes are two stations in a line from front to back: a box 1 m wide and
+    kilometres deep. The room took them for one small thing standing on the floor: "MAGIC is
+    64.8 times as wide as Fly's Eye", "CMS is 44.3 times as tall as Fly's Eye", the figures
+    1.7 km from CMS at one of the eyes, and 1 m squares over 12.6 km of floor."""
+    said = _out("[[0, 1], [2, 1], [3, 1], [2, 3]].map(([i, k]) => L.ratioSentence(models[i], models[k]))",
+                "magic", "flys-eye", "cms", "hires")
+    assert said[0] == ("Fly's Eye air-fluorescence (the two eyes) is 37.1 times as wide as "
+                       "the MAGIC telescopes (their two 17 m Cherenkov telescopes).")
+    assert said[1] == "Fly's Eye air-fluorescence (the two eyes) is 223.6 times as wide as CMS."
+    assert said[2].endswith(" is 3.8 times as wide as Fly's Eye air-fluorescence (the two eyes).")
+    assert said[3].startswith("HiRes air-fluorescence detector (") and said[3].endswith(" times as wide as CMS.")
+    beside_cms, two_lines = _out("[L.roomLayout(models[0], models[1]), L.roomLayout(models[2], models[1])]",
+                                 "cms", "flys-eye", "hires")
+    # the figures stand by CMS, which stands on the floor; the squares suit the 3.3 km
+    assert 0 < beside_cms["places"]["bus"][2] < 40 and 0 < beside_cms["places"]["person"][2] < 40
+    assert beside_cms["square"] == 100 and two_lines["square"] == 1000
+    # two lines side by side are a twentieth of the longer one apart, not 2 m
+    assert two_lines["gap"] == pytest.approx(0.05 * 12601, rel=1e-3)
+    assert two_lines["boxes"][1]["min"][0] - two_lines["boxes"][0]["max"][0] == pytest.approx(two_lines["gap"])
+
+
+@needs_node
+def test_every_pair_has_a_floor_that_can_be_drawn_and_the_wider_array_is_called_wider():
+    """Every pair of built models: the floor's squares are few enough to rule (the line arrays
+    asked for 12,648 lines), and where a ground array is compared by width, the one called
+    wider is the one that reaches farther over the ground."""
+    every = _detector_models()
+    got = _node("""
+const reach = (m) => Math.max(m.bounds.max[0] - m.bounds.min[0], m.bounds.max[2] - m.bounds.min[2]);
+let most = 0;
+const wrong = [];
+for (const a of models) for (const b of models) {
+  if (a === b) continue;
+  const layout = L.roomLayout(a, b);
+  const depth = Math.max(...layout.boxes.map((x) => x.max[2])) - Math.min(...layout.boxes.map((x) => x.min[2]));
+  most = Math.max(most, (layout.width + depth) / layout.square);
+  if (![a, b].every((m) => m.template === 'surface-array' && reach(m) > 50)) continue;
+  const said = L.ratioSentence(a, b);
+  const [big, small] = reach(a) >= reach(b) ? [a, b] : [b, a];
+  const first = L.subjectName(big);
+  if (!/ as wide as /.test(said) || !(said.startsWith(first[0].toUpperCase() + first.slice(1) + ' ') || / are about as wide as each other/.test(said))) wrong.push(said);
+}
+console.log(JSON.stringify({ most, wrong: wrong.slice(0, 5), pairs: models.length * (models.length - 1) }));
+""", *every)
+    assert got["pairs"] > 30000
+    assert got["wrong"] == []
+    assert got["most"] <= 400, got["most"]

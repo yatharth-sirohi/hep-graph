@@ -20,8 +20,11 @@ const ARRAYS = new Set(['string-array', 'surface-array']);
 const SPREAD_FROM_M = 50;
 
 const extent = (box, i) => box.max[i] - box.min[i];
+/** How far a model reaches over the ground: the larger of its two extents there. */
+const across = (bundle) => Math.max(extent(bundle.bounds, 0), extent(bundle.bounds, 2));
 // An array that is really drawn spread out, not the one unit of it that an outline draws.
-const spread = (bundle) => ARRAYS.has(bundle.template) && extent(bundle.bounds, 0) > SPREAD_FROM_M;
+// (Two stations in a line make a box with no width: how far apart counts, not which way.)
+const spread = (bundle) => ARRAYS.has(bundle.template) && across(bundle) > SPREAD_FROM_M;
 const moved = (box, offset) => ({ min: box.min.map((v, i) => v + offset[i]), max: box.max.map((v, i) => v + offset[i]) });
 
 /** The two slugs an address names (none: the default pair), or null when it names no pair. */
@@ -42,7 +45,10 @@ export function gridSquare(width) {
  */
 export function roomLayout(a, b) {
   const pair = [a, b];
-  const gap = Math.max(2, 0.05 * Math.max(extent(a.bounds, 0), extent(b.bounds, 0)));
+  // (an array in a line from front to back is as wide, for this, as it is long: two such
+  // lines a couple of metres apart would be one line)
+  const wide = (bundle) => (spread(bundle) ? across(bundle) : extent(bundle.bounds, 0));
+  const gap = Math.max(2, 0.05 * Math.max(wide(a), wide(b)));
   const offsets = pair.map((bundle, i) => [
     i === 0 ? -gap / 2 - bundle.bounds.max[0] : gap / 2 - bundle.bounds.min[0],
     -floorY(bundle) + 0, // (+ 0: never a negative zero)
@@ -60,6 +66,9 @@ export function roomLayout(a, b) {
     boxes[i] = moved(pair[i].bounds, offsets[i]);
   });
   const width = boxes[1].max[0] - boxes[0].min[0];
+  // The floor's squares are sized for the width, or for an array that reaches farther front to
+  // back than the pair is wide (two eyes 12.6 km apart in a line, beside anything).
+  const reach = Math.max(width, ...pair.filter(spread).map((bundle) => extent(bundle.bounds, 2)));
   // The bus and the building come with the larger of the two (DECISIONS 43).
   const figuresDefault = defaultFigures(Math.max(...pair.flatMap((bundle) => [0, 1, 2].map((i) => extent(bundle.bounds, i)))));
 
@@ -97,7 +106,7 @@ export function roomLayout(a, b) {
     bus: [0, 0, busZ],
     building: [buildingX, 0, back - 4 - BUILDING.z / 2],
   };
-  return { offsets, boxes, gap, width, square: gridSquare(width), places, figuresDefault };
+  return { offsets, boxes, gap, width, square: gridSquare(reach), places, figuresDefault };
 }
 
 export const squareWords = (square) => `Each square is ${square.toLocaleString('en-US')} m.`;
@@ -179,9 +188,10 @@ const times = (r) => r.toLocaleString('en-US', { minimumFractionDigits: 1, maxim
  */
 export function ratioSentence(a, b) {
   const surface = [a, b].some((m) => m.template === 'surface-array' && spread(m));
-  const axis = surface ? 0 : 1;
-  const [big, small] = extent(a.bounds, axis) >= extent(b.bounds, axis) ? [a, b] : [b, a];
-  const ratio = extent(big.bounds, axis) / extent(small.bounds, axis);
+  // (an array is as wide as it reaches, whichever way its stations lie)
+  const size = (m) => (!surface ? extent(m.bounds, 1) : spread(m) ? across(m) : extent(m.bounds, 0));
+  const [big, small] = size(a) >= size(b) ? [a, b] : [b, a];
+  const ratio = size(big) / size(small);
   const [B, S] = [sentenceStart(subjectName(big)), subjectName(small)];
   const word = surface ? 'wide' : 'tall';
   if (times(ratio) === '1.0') return `${B} and ${S} are about as ${word} as each other.`;
