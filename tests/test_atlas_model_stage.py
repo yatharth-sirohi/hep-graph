@@ -228,7 +228,7 @@ def test_a_string_array_is_left_upwards_and_a_ground_array_starts_by_its_station
     assert poses[0]["eye"][1] < -1700 and poses[-1]["eye"][1] > 0, "from among them to above the surface"
     ground = _poses("surface-array", [-30000, 0, -30000], [30000, 2, 30000], [_round(1.8)])
     assert ground[0]["distance"] < 6 and ground[1]["distance"] < 15, "by the one station at first"
-    assert ground[-1]["distance"] == pytest.approx(27000)
+    assert ground[-1]["distance"] == pytest.approx(0.6 * 30000), "and ends well out over the array"
 
 
 def test_liquids_and_closed_vessels_are_seen_through_on_the_walk():

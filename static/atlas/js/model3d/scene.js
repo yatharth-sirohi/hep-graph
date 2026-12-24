@@ -136,7 +136,7 @@ export function walkPose(bundle, fraction) {
     far = 1.2 * -centre[1] / direction[1]; // out through the surface
     near = 0.08 * far;
   } else if (kind === 'ground') {
-    // from beside the one station drawn in detail, out to the whole array
+    // from beside the one station drawn in detail, well out over the array
     centre = [0, max[1] / 2, 0];
     far = 0.6 * Math.max(half[0], half[2]);
     near = Math.min(2.6 * Math.max(partReaches(bundle)[0] ?? 2, 1), 0.3 * far);
