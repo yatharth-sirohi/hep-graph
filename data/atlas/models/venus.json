@@ -1,0 +1,67 @@
+{
+  "configuration": {
+    "sources": [
+      "src:argus-lbl-major-detectors-1985"
+    ],
+    "text": "One part, not the whole detector: the VENUS magnet coil, as listed in 1985 before the detector first ran."
+  },
+  "detector_id": "detector:venus",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the solenoid"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "354 cm",
+          "locator": "LBL-91 Supplement (1985), page headed VENUS, Magnet",
+          "note": "Superconducting solenoid coil, not the whole detector.",
+          "quote": "5-7 kG superconducting solenoid, 0.52X o package, coil diameter 354cm, 564 cm long,",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "cm",
+          "value": 354,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "564 cm",
+          "locator": "LBL-91 Supplement (1985), page headed VENUS, Magnet",
+          "note": "Superconducting solenoid coil, not the whole detector.",
+          "quote": "5-7 kG superconducting solenoid, 0.52X o package, coil diameter 354cm, 564 cm long,",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "cm",
+          "value": 564,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "solenoid",
+      "name": "Superconducting solenoid",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A thin superconducting coil that makes the magnetic field which bends the paths of charged particles."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Lead glass, muon detector and iron return yoke",
+      "reason": "No printed size for the whole detector was found, so only this part is drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "venus",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}
