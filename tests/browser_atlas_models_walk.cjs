@@ -65,14 +65,15 @@ const STEPS = [0, 25, 50, 75, 100];
     await context.close();
   }
   await browser.close();
+  const name = 'the slider, its spoken value and the line agree at every step of every flagship';
   try {
     assert.deepEqual(wrong, []);
     assert.equal(rows, SIZES.length * FLAGSHIPS.length * STEPS.length, 'every row was read');
     assert.ok(only || FLAGSHIPS.length === 12, `${FLAGSHIPS.length} layered models`);
-    console.log(`PASS the slider, its spoken value and the line agree at every step of every flagship (${rows} rows)`);
+    console.log(`PASS ${name} (${rows} rows)`);
     process.exit(0);
   } catch (error) {
-    console.log(`FAIL the slider, its spoken value and the line agree at every step of every flagship\n  ${String((error && error.stack) || error).slice(0, 4000)}`);
+    console.log(`FAIL ${name}\n  ${String((error && error.stack) || error).slice(0, 4000)}`);
     process.exit(1);
   }
 })();

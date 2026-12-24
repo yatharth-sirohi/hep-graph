@@ -479,7 +479,8 @@ def test_every_model_walked_down_a_beam_names_its_own_zero_point():
     beams = [r for r in records if str(r.get("template", "")).endswith("-spectrometer")]
     assert {"katrin", "lhcb"} <= {r["slug"] for r in beams}
     got = _node("const D = await import(" + json.dumps((MODEL3D / "describe.js").as_uri()) + ");\n"
-                "console.log(JSON.stringify(input.map((m) => [D.beamZero(m), D.walkLabel(m), D.walkText(3, null, 'facing', D.beamZero(m))])));",
+                "console.log(JSON.stringify(input.map((m) => "
+                "[D.beamZero(m), D.walkLabel(m), D.walkText(3, null, 'facing', D.beamZero(m))])));",
                 [{"template": r["template"], "frame": r.get("frame")} for r in beams])
     for record, (zero, label, text) in zip(beams, got):
         assert re.fullmatch(r"the [a-z0-9][^.;]*[^.; ]", zero), (record["slug"], zero)
@@ -509,7 +510,8 @@ def test_the_judge_of_the_walk_words_refuses_each_fault_the_reviews_found():
         ("You are facing the acrylic vessel.", "24 m, facing the liquid scintillator", CENTRE),
         # down a beam: a distance joined to a part, a line that puts the eye in or outside
         ("You are facing the muon station M1.", "21 m, facing the muon station M1", BEAM),
-        ("You are facing the muon station M1.", "Looking at a point 21 m from the collision point, facing the muon station M1.", BEAM),
+        ("You are facing the muon station M1.",
+         "Looking at a point 21 m from the collision point, facing the muon station M1.", BEAM),
         ("You are inside the dipole magnet, iron yoke.", "Looking at a point 5 m from the collision point", BEAM),
         ("You are outside the detector.", "Looking at a point 26 m from the collision point", BEAM),
         # the wrong label for the words, no place, no words
