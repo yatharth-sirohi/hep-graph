@@ -257,6 +257,10 @@ layer models (A32) and published plots (A33) name. `hepgraph/atlas/pages.py`
 builds it and turns it into each page's HTML head and `/sitemap.xml`
 (docs/HEP_ATLAS_ARCHITECTURE.md §6a).
 
+`"share": {"<type>/<slug>": title}` gives the link-preview title (`og:title`) where it is
+not the page's title: cut to 60 characters, or told apart from a page of the same name.
+Every description is 160 characters at most.
+
 ## `results.json`
 
 ```json
