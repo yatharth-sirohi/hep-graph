@@ -716,6 +716,11 @@ def test_a_table_of_positions_cut_into_several_records_is_one_fact(atlas):
     row = resolved_array(atlas, array_record(list(geometry)), geometry)
     said = [f["quantity"] for f in row["facts"] if f["label"] == "Positions"]
     assert [(q["display"], q["locator"]) for q in said] == [("3 published positions", "from row 0; to row 2")]
+    for k in range(3):  # sources that differ keep the records apart
+        geometry[f"geometry:{k}"]["geometry"]["sources"] = [f"src:{k}"]
+    said = [f["quantity"]["display"] for f in resolved_array(atlas, array_record(list(geometry)), geometry)["facts"]
+            if f["label"] == "Positions"]
+    assert said == ["1 published position"] * 3
 
 
 def test_published_positions_are_right_at_the_pole_and_shared_between_layers(atlas):

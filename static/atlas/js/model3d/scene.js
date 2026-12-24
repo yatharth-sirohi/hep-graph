@@ -41,7 +41,7 @@ const SIDE_ON = new Vector3(0.95, 0.45, 0.35).normalize();
 const FOV = 45;
 const MOVE_MS = 400;
 const MARK_PX = 3; // a station smaller than this on screen is marked with a dot
-const SMALL_PX = 12; // a chosen part smaller than this is offered "Go to this part"
+const TINY_PART_PX = 12; // a chosen part smaller than this is offered "Go to this part"
 const LOST_SPANS = 20; // and so is one this many times larger than the view is deep
 const ARRAYS = new Set(['string-array', 'surface-array']);
 const LIGHT_UNITS = 10000; // above this many units a model draws 8-triangle units, not 20
@@ -1026,7 +1026,7 @@ export function createStage(container, {
       camera.updateMatrixWorld();
       const middle = new Vector3(...entry.drawn.min).add(new Vector3(...entry.drawn.max)).multiplyScalar(0.5);
       const span = Math.max(...extents(entry.drawn));
-      return span * pixelsPerMetre(middle) < SMALL_PX
+      return span * pixelsPerMetre(middle) < TINY_PART_PX
         || span > LOST_SPANS * camera.position.distanceTo(controls.target);
     },
     /** Move close to one part, keeping the direction of view. */

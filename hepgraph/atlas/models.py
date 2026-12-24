@@ -539,7 +539,7 @@ class _Reader:
             return None
         facts = []
         for number, _, first, last in groups:
-            quantity = {'display': f'{number:,} published positions', **first}
+            quantity = {'display': f'{number:,} published position{"" if number == 1 else "s"}', **first}
             if last and last.get('locator') != first.get('locator'):
                 quantity['locator'] = f'from {first.get("locator")}; to {last.get("locator")}'
             facts.append(('Positions', quantity))
