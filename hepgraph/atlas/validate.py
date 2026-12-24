@@ -3018,6 +3018,32 @@ def check_plots(ctx: _Context) -> Iterator[Finding]:
 
 #: Every check, in the order they run.  The result is sorted afterwards, so
 #: this order only affects which defect a reader meets first while debugging.
+_READER_TEXT_KEYS = frozenset({'note', 'display', 'plain', 'technical'})
+_BARE_ERROR_AFTER_POWER = re.compile(r'×\s*10(?:[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+|\^\{?-?\d+\}?)[^()×]*\(\s*[±+](?![^)]*×\s*10)')
+_SNAKE_WORD = re.compile(r'(?<![\w./:-])[a-z][a-z0-9]*(?:_[a-z0-9]+)+(?![\w/])(?!\.\w)')
+
+
+def check_reader_text(ctx: _Context) -> Iterator[Finding]:
+    """Text a reader sees is written in words: no record field names (``tank_diameter``), and an
+    uncertainty stands inside the bracket its power of ten multiplies, ``(3.432 ± 0.003) × 10⁻⁴``."""
+    records = list(ctx.atlas.iter_entities())
+    fields = {key for _type, _id, record in records for _tokens, node in _iter_dicts(record)
+              for key in node if '_' in key}
+    for _entity_type, entity_id, record in records:
+        for tokens, node in _iter_dicts(record):
+            for key, value in node.items():
+                if key not in _READER_TEXT_KEYS or not isinstance(value, str):
+                    continue
+                named = sorted(set(_SNAKE_WORD.findall(value)) & fields)
+                if named:
+                    yield Finding(ERROR, 'field-name-in-text', ctx.path_of(entity_id), entity_id,
+                                  _pointer(*tokens, key), f'write words, not field names: {", ".join(named)}')
+                if key == 'display' and _BARE_ERROR_AFTER_POWER.search(value):
+                    yield Finding(ERROR, 'uncertainty-outside-power', ctx.path_of(entity_id), entity_id,
+                                  _pointer(*tokens, key),
+                                  'put the value and its uncertainty in one bracket before the power of ten')
+
+
 CHECKS = (
     check_load_problems,
     check_duplicate_ids,
@@ -3031,6 +3057,7 @@ CHECKS = (
     check_results,
     check_quantities,
     check_sourced_values,
+    check_reader_text,
     check_topics,
     check_documents,
     check_people,
