@@ -222,6 +222,12 @@ input {
   outline: 2px solid var(--amber);
   outline-offset: 2px;
 }
+/* A record's name takes focus so that a screen reader starts there. It cannot be operated,
+   so it gets no ring: the ring is for controls. */
+h2[tabindex='-1']:focus,
+h2[tabindex='-1']:focus-visible {
+  outline: none;
+}
 
 /* ---------------------------------------------------------------- header */
 .atlas-header {

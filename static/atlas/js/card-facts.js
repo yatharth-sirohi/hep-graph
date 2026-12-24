@@ -225,8 +225,10 @@ function yearsRunning(record) {
   if (months.possible > months.certain) return null;
   const years = Math.round((months.certain + months.possible) / 12);
   if (years < 1) return null;
-  const detail = `Months the Atlas records it as active, added up${months.possible ? '; about, because some of its dates are not exact' : ''}`;
-  return derived('years', `${months.possible ? '≈' : ''}${years}`, plural(years, 'year active', 'years active'), detail);
+  // A month or so in doubt (a start given to the month) does not make the figure "about".
+  const about = months.possible >= 6;
+  const detail = `Months the Atlas records it as active, added up${about ? '; about, because some of its dates are not exact' : ''}`;
+  return derived('years', `${about ? '≈' : ''}${years}`, plural(years, 'year active', 'years active'), detail);
 }
 /** Where it is. Every place has coordinates, so they say little: see cardFacts(). */
 function placeFact(coordinates, of) {

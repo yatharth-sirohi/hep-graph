@@ -142,7 +142,7 @@ function markAt(at, text) {
   return el;
 }
 
-function drawBar(life, { mark = null, markText = '', caption }) {
+function drawBar(life, { mark = null, markText = '', caption, opens = false }) {
   const span = Math.max(12, life.to - life.from);
   const x = (m) => ((m - life.from) / span) * 100;
   const svg = s('svg', { class: 'rc-bar-svg', viewBox: '0 0 100 10', preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false' });
@@ -156,10 +156,13 @@ function drawBar(life, { mark = null, markText = '', caption }) {
   // The year under the middle stands under its own tick.
   const at = marked && markText ? Math.min(99.6, x(mark) + 0.4) : null;
   const edge = (text, hidden) => h('span', hidden ? { class: 'is-covered' } : {}, text);
-  return h('span', { class: 'rc-bar' }, [svg, h('span', { class: 'rc-bar-ends' }, [
+  // "Show the dates" stands in the middle of the year row, or below it where a year is there.
+  const more = opens ? h('span', { class: 'rc-bar-more' }, 'Show the dates') : null;
+  return h('span', { class: `rc-bar${more && at != null ? ' has-more-below' : ''}` }, [svg, h('span', { class: 'rc-bar-ends' }, [
     edge(start, at != null && (at < MARK_ROOM || markText === String(monthToYear(life.from)))),
-    at != null ? markAt(at, markText) : null,
+    at != null ? markAt(at, markText) : more,
     edge(end, at != null && (at > 100 - MARK_ROOM || markText === end))]),
+  at != null ? more : null,
   h('span', { class: 'visually-hidden' }, caption)]);
 }
 
@@ -237,6 +240,7 @@ export function recordCard(type, id, record, ctx) {
         mark: at,
         markText: life && life.date ? String(life.date).slice(0, 4) : '',
         caption: `${life ? `${owner.name}: ` : ''}${span.words}`,
+        opens: true,
       });
       const marked = at != null && at >= span.from && at <= span.to;
       if (marked) tick = life && life.date ? (type === 'result' ? 'the paper’s date' : 'the document’s date') : 'the year on the timeline';
@@ -245,7 +249,7 @@ export function recordCard(type, id, record, ctx) {
   }
   if (bar && stages) {
     card.append(h('details', { class: 'rc-life' }, [
-      h('summary', {}, [bar, h('span', { class: 'rc-bar-more' }, 'Show the dates')]), ...stages]));
+      h('summary', {}, bar), ...stages]));
   } else if (bar) card.append(h('div', { class: 'rc-life is-plain' }, bar));
   else {
     // A record can have dates and no active year (every experiment of a topic still only

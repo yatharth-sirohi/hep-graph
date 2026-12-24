@@ -910,6 +910,9 @@
 
 /* The reading level, and the links of a result's "Where:" line, are touch targets. */
 @media (max-width: 900px) {
+  .rc-life > summary {
+    min-height: 44px;
+  }
   .summary-toggle-btn {
     min-height: 44px;
     padding-inline: 16px;

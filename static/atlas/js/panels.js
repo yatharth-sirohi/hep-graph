@@ -1142,6 +1142,10 @@ const ROSTER_ROW_WORDS = {
     + `${asOf.replace(' as of ', ' of ')}. Others may have been members before or after it`,
 };
 
+// Why a collaboration's own count is lower than the rows, where its list says why (atlaspo's
+// institutions page: 175 institutions, 21 of them clusters, 246 institutes).
+const ROSTER_COUNT_REASONS = { 'collaboration:atlas': ', because some are clusters of several institutes' };
+
 /** A roster's institutions as links, by country, with what could not be placed named below. */
 function rosterList(membership) {
   const byCountry = new Map();
@@ -1194,10 +1198,8 @@ function rosterCountLabel(membership, own) {
     }
     const theirs = own && own !== rows.length ? ` The collaboration itself counts ${own} institutions` : '';
     if (theirs && byClass.size === 1 && byClass.has('official_institution_list')) {
-      // ATLAS counts a cluster of institutes as one institution; its snapshot note says so.
-      const clusters = own < rows.length && (membership.roster_snapshots || []).some((snapshot) => /cluster/i.test(snapshot.note || ''));
       return `${rows.length} entries of the official list matched in the Atlas${asOf}, not individually dated.${theirs}`
-        + `${clusters ? ', because some are clusters of several institutes' : ''}.`;
+        + `${(own < rows.length && ROSTER_COUNT_REASONS[membership.collaboration_id]) || ''}.`;
     }
     const sentence = [...byClass].map(([key, group]) => {
       const words = ROSTER_ROW_WORDS[key];
