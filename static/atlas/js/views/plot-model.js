@@ -160,7 +160,7 @@ const axisName = (panel) => String(panel.y.label || '').replace(/\s*\([^()]*\)$/
 export function quantityName(panel) {
   if (String((panel.x || {}).label || '').startsWith('sin')) return '';
   if ((panel.x || {}).kind === 'year' && !panel.y.offset && !/at (least|most)/.test(panel.y.label)) return axisName(panel);
-  return panel.y.compact ? panel.y.compact.replace(/\s*\([^()]*\)$/, '').replace(/ at (least|most)$/, '') : panel.short;
+  return panel.y.compact ? panel.y.compact.replace(/\s*\([^()]*\)$/, '').replace(/,? at (least|most)$/, '') : panel.short;
 }
 
 /** A plane limit on a mixing: "sin²θ < 0.016 at 0.5 eV²", "Δm² < 0.4 eV² at sin²2θ = 1". */
@@ -234,7 +234,7 @@ export function kindText(point, role) {
     best_fit: 'best fit',
     line: 'prediction',
   }[point.kind];
-  const whole = level ? `${name}, ${level}` : name;
+  const whole = [name, level, point.with_others ? 'fit with other experiments’ data' : null].filter(Boolean).join(', ');
   return point.channel ? `${whole}, one channel only` : whole;
 }
 
@@ -352,7 +352,8 @@ export function buildModel(bundle, panelId) {
     // A theory's line is named by its model: two lines of one paper would read alike.
     const model = point.kind === 'line' && /^(ksvz|dfsz)$/.test(point.key) ? point.key.toUpperCase() : null;
     // `tag` tells two marks of one paper apart ("SNO 2011, all solar").
-    const tagged = (text) => (point.tag ? `${text}, ${point.tag}` : text);
+    // `quantity` says that a mark is not quite the axis's own quantity (Δm²₃₁ among Δm²₃₂).
+    const tagged = (text) => `${point.tag ? `${text}, ${point.tag}` : text}${point.quantity ? ` (${point.quantity})` : ''}`;
     const channel = CHANNELS[point.channel];
     const short = paper.short_label || paper.label || point.from;
     // One channel's result says which in its name.
@@ -386,10 +387,20 @@ const whenText = (entry) => (entry.year ? `${entry.name} (${entry.year})` : entr
 export const ariaText = (entry) => `${whenText(entry)}: ${entry.valueText}. ${entry.kindText}`
   + `${entry.superseded ? ', replaced by a later result' : ''}.`;
 
-export const tipLines = (entry) => [...new Set([
+const WITH_OTHERS = 'A fit that also uses other experiments’ data';
+const NO_BAR = 'No bar: the uncertainty is not drawn here, not zero';
+const ninety = (point) => point.level?.value === 0.9 && !!point.bar;
+
+/** Whether a mark of a history panel lacks the bar that its neighbours have. */
+const unbarred = (model, entry) => model.history && entry.kind === 'point' && entry.point.kind === 'value' && !entry.point.bar
+  && model.items.some((other) => other.kind === 'point' && other.point.bar);
+
+export const tipLines = (entry, noBar = false) => [...new Set([
   entry.name.includes(String(entry.year)) ? entry.name : whenText(entry),
-  entry.valueText,
+  entry.point.quantity ? `${entry.point.quantity} = ${entry.valueText}` : entry.valueText,
   barNote(entry.point) || entry.kindText,
+  ...(entry.point.with_others ? [WITH_OTHERS] : []),
+  ...(noBar ? [NO_BAR] : []),
   'Click for the source',
 ])];
 
@@ -480,11 +491,11 @@ export function dodges(model) {
 }
 
 /** The mark of one entry, in chart.js's words, with the list of spec it belongs to. */
-function mark(entry, offset, { shift = 0, labelled = true } = {}) {
+function mark(entry, offset, { shift = 0, labelled = true, noBar = false } = {}) {
   const { point } = entry;
   const base = {
     id: point.id, series: entry.series.id, tone: entry.tone, label: labelled ? entry.name : undefined,
-    aria: ariaText(entry), tip: tipLines(entry),
+    aria: `${ariaText(entry)}${noBar ? ` ${NO_BAR}.` : ''}`, tip: tipLines(entry, noBar),
   };
   const less = (value) => (value === undefined ? value : value - offset);
   const bar = point.bar ? point.bar.map(less) : undefined;
@@ -519,6 +530,9 @@ function mark(entry, offset, { shift = 0, labelled = true } = {}) {
     // Current results are labelled first; a replaced one only where there is room.
     priority: (point.priority || 0) * 10 + (entry.superseded ? 0 : 5),
     ...(point.channel ? { small: true } : {}),
+    ...(point.with_others ? { core: true } : {}),
+    ...(noBar ? { unbarred: true } : {}),
+    ...(ninety(point) ? { wideCap: true } : {}),
   };
   if (point.kind === 'best_fit') {
     const range = (axis) => (axis.minus === undefined && axis.plus === undefined ? undefined
@@ -573,6 +587,23 @@ export function legendFor(model) {
   if (limits.length) keys.push({ arrow: limits[0].point.side === 'lower' ? 'up' : 'down', tone: 'plain', text: 'Arrow: a limit; the true value lies that way' });
   if (has((i) => i.point.kind === 'interval' && i.point.value === undefined && i.kind === 'point')) {
     keys.push({ line: true, tone: 'plain', text: 'A bar with no mark: a range, with no best value stated' });
+  }
+  if (has((i) => i.point.with_others)) keys.push({ shape: 'circle', tone: 'plain', core: true, text: 'A dot in the mark: the fit also uses other experiments’ data' });
+  if (has((i) => unbarred(model, i))) keys.push({ shape: 'circle', tone: 'plain', unbarred: true, text: `Dotted ring. ${NO_BAR}` });
+  if (has((i) => i.kind === 'point' && ninety(i.point))) keys.push({ bar: 'double', text: 'Double end caps: a 90% range, longer than a 68% error' });
+  if (has((i) => i.kind === 'point' && i.point.bar_from !== 'interval' && ['stat', 'syst'].every((type) => (i.point.uncertainties || []).some((u) => u.type === type)))) {
+    keys.push({ bar: 'inner', text: 'Inner ticks: the statistical part of the uncertainty' });
+  }
+  if (model.history && has((i) => i.kind === 'point' && i.point.bar)) {
+    const [lo, hi] = domains(model).y;
+    const offset = model.panel.y.offset || 0;
+    if (has((i) => i.kind === 'point' && (i.point.bar || []).some((v) => v - offset < lo || v - offset > hi))) {
+      keys.push({ bar: 'past', text: 'Arrowhead at the end of a bar: it runs beyond the plot' });
+    }
+  }
+  if (!model.history && has((i) => i.kind === 'bound' && i.point.excluded && !Array.isArray(i.point.x) && !Array.isArray(i.point.y))) {
+    const one = /mass/i.test(model.panel.x.label) ? 'one mass' : 'one mass splitting';
+    keys.push({ single: true, shape: 'circle', tone: 'plain', text: `A mark with an arrow: a limit at ${one} only, ruled out the way it points` });
   }
   if (has((i) => i.kind === 'band' && i.paper.role === 'prediction')) keys.push({ band: 'hatched', tone: 'plain', text: 'Hatched band: prediction' });
   if (has((i) => i.kind === 'band' && i.paper.role !== 'prediction')) keys.push({ band: 'plain', tone: 'plain', text: 'Plain band: average of several experiments' });
@@ -662,10 +693,22 @@ export function chartSpec(model, { compact = false } = {}) {
   for (const entry of model.items) {
     const [name, made] = mark(entry, offset, {
       shift: moved.get(entry.id) || 0,
+      noBar: unbarred(model, entry),
       labelled: named.get(`${entry.point.from} ${entry.name}`) === entry && (!standing || standing.has(entry)),
     });
     made.aria = made.aria || entry.name;
     lists[name].push(made);
+  }
+  // A second prediction is hatched the other way, so that the legend can tell the two apart.
+  lists.bands.filter((band) => band.hatched).slice(1, 2).forEach((band) => { band.back = true; });
+  const legend = legendFor(model);
+  // A narrow chart has no room for every name beside its band: the legend names each.
+  if (compact && lists.bands.length) {
+    const names = lists.bands.map((band) => ({
+      band: band.hatched ? (band.back ? 'back' : 'hatched') : 'plain', tone: band.tone,
+      text: `${model.items.find((i) => i.id === band.id).name}${band.hatched ? ' (prediction)' : ''}`,
+    }));
+    legend[1].items.push(...names);
   }
   const xAxis = { kind: history ? 'linear' : panel.x.kind, domain: x, label: compact && history ? 'Year first public' : panel.x.label };
   if (history) {
@@ -681,7 +724,7 @@ export function chartSpec(model, { compact = false } = {}) {
     x: xAxis,
     y: { kind: panel.y.kind, domain: y, label: compact ? shortAxisTitle(panel) : panel.y.label, short: shortAxisTitle(panel) },
     ...lists,
-    legend: legendFor(model),
+    legend,
     roving: true,
   };
 }
@@ -811,7 +854,7 @@ export function fadedByTime(model, { year = null, range: span = null } = {}) {
   return {
     ids: out.map((i) => i.id),
     marker: to + 1,
-    markerText: String(to),
+    markerText: `end of ${to}`,
     note: span ? `First public outside ${from} to ${to}.` : `First public after ${to}.`,
   };
 }

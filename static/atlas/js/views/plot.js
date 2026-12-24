@@ -5,7 +5,7 @@
 // (the quote, the place in the paper, the sources) and in the table, which holds everything
 // the chart does.  What each mark is and says is plot-model.js; the drawing is plot-draw.js.
 
-import { h, dataTable } from './chart.js';
+import { h, dataTable, rich } from './chart.js';
 import { drawPlot, ensureStyles } from './plot-draw.js';
 import { bibtexText, buildModel, citationText, conversionText, csvText, fadedByTime, methodLines, modelNote, paperId, printedNumber, quantityName, recentFrom } from './plot-model.js';
 import { PLOTS, VIEW_NAME, plotFor, plotHref } from './plot-rows.js';
@@ -146,6 +146,8 @@ export async function mount(ctx) {
   const keys = h('p', { class: 'pp-keys' }, KEY_HINT);
   const detail = h('section', { class: 'pp-detail', 'aria-live': 'polite', 'aria-label': 'Selected result', hidden: true });
   const figureBox = h('figure', { class: 'pp-figure' }, [holder, keys, hint]);
+  // What the picture would mislead about without it stands right under it.
+  if (panel.warning) figureBox.append(h('p', { class: 'pp-warning' }, panel.warning));
   if (panel.points.length) root.append(figureBox, detail);
 
   let chosen = null;
@@ -199,7 +201,7 @@ export async function mount(ctx) {
     close.addEventListener('click', () => { dismiss(); figure.focus(entry.id); });
     return [
       h('h3', {}, entry.fullName),
-      h('p', { class: 'pp-value' }, `${named ? `${named}: ` : ''}${entry.valueText} (${entry.kindText})`),
+      h('p', { class: 'pp-value' }, rich(`${point.quantity || named ? `${point.quantity || named}: ` : ''}${entry.valueText} (${entry.kindText})`)),
       modelNote(point) ? h('p', { class: 'pp-modelled' }, modelNote(point)) : null,
       h('p', { class: 'pp-says' }, 'What the paper says:'),
       h('ul', { class: 'pp-evidence' }, renderEvidenceItem({
@@ -307,7 +309,7 @@ export async function mount(ctx) {
         {
           label: 'Value',
           cell: (e) => [
-            h('span', { class: 'pp-number' }, e.valueText),
+            h('span', { class: 'pp-number' }, rich(e.valueText)),
             modelNote(e.point) ? h('span', { class: 'pp-sub' }, modelNote(e.point)) : null,
             e.point.definition ? h('span', { class: 'pp-sub' }, e.point.definition) : null,
             e.point.note ? h('span', { class: 'pp-sub' }, e.point.note) : null,

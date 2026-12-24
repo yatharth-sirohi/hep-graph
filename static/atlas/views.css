@@ -1117,7 +1117,7 @@ body.is-presenting.is-view-route .bs-stat-value {
   text-decoration: underline;
 }
 .ch-leader {
-  stroke: var(--muted);
+  stroke: var(--tone, var(--muted));
   stroke-width: 1;
 }
 .ch-errbar {
@@ -1435,6 +1435,10 @@ body.is-presenting.is-view-route .bs-stat-value {
 }
 .ch-arrow { stroke-width: 2; }
 .ch-errbar-inner { stroke-width: 3; }
+.ch-errbar.is-faded { opacity: 0.3; }
+.ch-core { fill: var(--paper); stroke: var(--white); stroke-width: 1; pointer-events: none; }
+.ch-nobar { fill: none; stroke: var(--white); stroke-width: 1.5; stroke-dasharray: 1.5 3; }
+.ch-label-bg { fill: var(--panel); fill-opacity: 0.9; pointer-events: none; }
 .ch-axis-break { stroke: var(--line-strong); stroke-width: 1.25; fill: none; }
 .ch-band-area {
   fill: var(--tone, var(--white));

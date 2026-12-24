@@ -457,6 +457,8 @@ def _check_measurement(ctx, slug: str, record: dict, seen: dict, current: dict):
     paper = record.get('paper') if isinstance(record.get('paper'), dict) else {}
     if not (paper.get('arxiv') or paper.get('doi')) or not paper.get('title'):
         yield bad('measurement-paper', ('paper',), '`paper` needs an arXiv number or a DOI, and a title')
+    if re.search(r'\s', str(paper.get('doi') or '')):
+        yield bad('measurement-paper', ('paper', 'doi'), 'one DOI, with no space; a second one goes in a note')
 
     date = record.get('date')
     day = schema.as_date(date) if isinstance(date, str) and re.fullmatch(r'\d{4}(-\d\d(-\d\d)?)?', date) else None

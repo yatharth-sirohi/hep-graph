@@ -30,6 +30,9 @@
 //   roving: true                                  one Tab stop: Left/Right by x, Up/Down by series, Home/End
 //   showLabels: false                             no text beside marks (bands keep their label)
 //   point.small                                   a smaller mark (one channel of a measurement)
+//   point.core, point.unbarred                    a dot inside the mark; a dotted ring round it (no bar is drawn)
+//   point.wideCap                                 a second cap at each end of the y bar
+//   bands[].back                                  hatched the other way
 //   point.replaced                                drawn faint (a star is hollow already)
 //   curves[].replaced                             drawn faint, as `bounds[].replaced`
 //   omitCrowdedLabels                             also leaves out a band's name that would cover a mark
@@ -84,6 +87,35 @@ export function s(tag, attrs = {}, children = []) {
 }
 
 const f1 = (value) => (Math.round(value * 10) / 10).toString();
+
+// ------------------------------------------------------------------- subscripts
+// Greek letters have no subscript forms in Unicode, so sin²2θμe, |Uμ4|² and aμ would read as
+// products. These runs are set as real subscripts.
+const SUBSCRIPTED = /((?<=θ)μe|(?<=U)μ4|(?<=\ba)μ)/;
+
+/** `text` cut into plain runs (even places) and subscript runs (odd places). */
+export const subscriptParts = (text) => String(text).split(SUBSCRIPTED);
+
+/** `text` as children for `h()`, with its subscripts as <sub>. */
+export const rich = (text) => subscriptParts(text).map((part, i) => (i % 2 ? h('sub', { text: part }) : part)).filter((part) => part !== '');
+
+/** The same inside an SVG <text>: tspans moved down and back (baseline-shift is not in every browser). */
+function richSvg(node, text) {
+  const parts = subscriptParts(text);
+  if (parts.length === 1) { node.textContent = text; return node; }
+  node.textContent = '';
+  let down = 0;
+  parts.forEach((part, i) => {
+    if (!part) return;
+    const at = i % 2 ? 3 : 0;
+    node.appendChild(s('tspan', { dy: at - down, 'font-size': i % 2 ? '80%' : null, text: part }));
+    down = at;
+  });
+  return node;
+}
+
+/** An axis title: a text node as before, or tspans where it has a subscript. */
+const axisTitle = (attrs, text) => (subscriptParts(text).length > 1 ? richSvg(s('text', attrs), text) : s('text', attrs, text));
 
 // ------------------------------------------------------------------------ numbers
 const SUPERSCRIPTS = {
@@ -191,6 +223,10 @@ export function placeLabels(items, bounds, options = {}) {
   const circles = items.map((it) => ({ x: it.x, y: it.y, r: it.r }));
   // With `clearLeaders` a leader line is kept from running through a name, and names keep off it.
   const lines = (options.segments || []).slice();
+  const leaders = []; // those already drawn: a new one does not cross them
+  const turn = (ax, ay, bx, by, cx, cy) => Math.sign((bx - ax) * (cy - ay) - (by - ay) * (cx - ax));
+  const crosses = (a, b) => turn(a.x1, a.y1, a.x2, a.y2, b.x1, b.y1) * turn(a.x1, a.y1, a.x2, a.y2, b.x2, b.y2) < 0
+    && turn(b.x1, b.y1, b.x2, b.y2, a.x1, a.y1) * turn(b.x1, b.y1, b.x2, b.y2, a.x2, a.y2) < 0;
   const leaderTo = (it, rect) => ({
     x1: it.x, y1: it.y, x2: Math.max(rect.x, Math.min(it.x, rect.x + rect.w)), y2: Math.max(rect.y, Math.min(it.y, rect.y + rect.h)),
   });
@@ -225,7 +261,7 @@ export function placeLabels(items, bounds, options = {}) {
     const own = near(it, rect);
     return (options.marks || []).some((mark) => mark.id !== it.id
       && Math.hypot(mark.x - it.x, mark.y - it.y) > it.r * 1.1        // a stack is told apart by its order
-      && near(mark, rect) < (leader ? it.r + 7 : own - 0.5));
+      && near(mark, rect) < (leader ? Math.max(it.r + 7, own - 0.5) : own - 0.5));
   };
   const inside = (rect) => rect.x >= bounds.x0 && rect.y >= bounds.y0 && rect.x + rect.w <= bounds.x1 && rect.y + rect.h <= bounds.y1;
 
@@ -306,7 +342,10 @@ export function placeLabels(items, bounds, options = {}) {
       for (const candidate of candidates(it)) {
         const rect = { x: candidate.x, y: candidate.y, w: candidate.w, h: candidate.h };
         let c = cost(rect, it) + (candidate.leader ? 30 + near(it, rect) : 0);
-        if (options.clearLeaders && candidate.leader) c += 300 * through(leaderTo(it, rect)) + 900 * over(leaderTo(it, rect), it);
+        if (options.clearLeaders && candidate.leader) {
+          const line = leaderTo(it, rect);
+          c += 300 * through(line) + 900 * over(line, it) + 1000 * leaders.filter((other) => crosses(line, other)).length;
+        }
         if (candidate.leader && hiddenLeader(rect, it)) c += 600;
         if (misread(rect, it, candidate.leader)) c += 1000;
         if (!best || c < best.c) best = { c, rect, leader: candidate.leader };
@@ -319,7 +358,7 @@ export function placeLabels(items, bounds, options = {}) {
       // A label that has to stand away from its marker is kept only for a marker important enough to need one.
       if (best.leader && (it.priority || 0) < (options.leaderMinPriority || 0)) continue;
       taken.push(best.rect);
-      if (options.clearLeaders && best.leader) lines.push(leaderTo(it, best.rect));
+      if (options.clearLeaders && best.leader) { lines.push(leaderTo(it, best.rect)); leaders.push(leaderTo(it, best.rect)); }
       placed.set(it.id, { ...best.rect, leader: best.leader });
       continue;
     }
@@ -384,12 +423,14 @@ function polygon(n, radius) {
 const arrowPath = (dir, from, to) => `M0 ${from * dir}V${to * dir}M-4 ${(to - 5) * dir}L0 ${to * dir}L4 ${(to - 5) * dir}`;
 
 /** 45 degree hatching of a rectangle, as line segments (a pattern would not reach the exported picture). */
-function hatchPath(x0, y0, x1, y1, step = 8) {
+function hatchPath(x0, y0, x1, y1, step = 8, back = false) {
+  const way = back ? -1 : 1; // the second prediction of a panel is hatched the other way
+  if (back) [x0, x1] = [-x1, -x0];
   let d = '';
   for (let c = x0 + y0 + step; c < x1 + y1; c += step) {
     const from = Math.max(x0, c - y1);
     const to = Math.min(x1, c - y0);
-    if (to > from) d += `M${f1(from)} ${f1(c - from)}L${f1(to)} ${f1(c - to)}`;
+    if (to > from) d += `M${f1(way * from)} ${f1(c - from)}L${f1(way * to)} ${f1(c - to)}`;
   }
   return d;
 }
@@ -417,13 +458,15 @@ function clip(value, lo, hi) {
 }
 
 /** A bar from value pixel `a` to `b` along y (`vertical`) or x, at `across`: capped, or a chevron where it leaves. */
-function barPath(a, b, across, [lo, hi], vertical) {
+function barPath(a, b, across, [lo, hi], vertical, double = false) {
   const ends = [clip(a, lo, hi), clip(b, lo, hi)];
   const [p, q] = ends;
   let d = vertical ? `M${f1(across)} ${f1(p.at)}V${f1(q.at)}` : `M${f1(p.at)} ${f1(across)}H${f1(q.at)}`;
   for (const end of ends) {
     if (vertical) d += end.out ? chevron(across, end.at, end.out < 0 ? 'up' : 'down') : `M${f1(across - 4)} ${f1(end.at)}h8`;
     else d += end.out ? chevron(end.at, across, end.out < 0 ? 'left' : 'right') : `M${f1(end.at)} ${f1(across - 4)}v8`;
+    // A second cap just inside the first marks a wider range (a 90% one among 68% errors).
+    if (vertical && double && !end.out) d += `M${f1(across - 4)} ${f1(end.at + (end.at === Math.min(p.at, q.at) ? 3 : -3))}h8`;
   }
   return { d, past: !!(p.out || q.out) };
 }
@@ -431,18 +474,32 @@ function barPath(a, b, across, [lo, hi], vertical) {
 const wideSwatch = (item) => !!(item.line || item.band || item.shaded);
 
 function legendSwatch(item) {
-  const { shape, tone, hollow, ring, line, dash, arrow, band, shaded, small, faint } = item;
+  const { shape, tone, hollow, ring, line, dash, arrow, band, shaded, small, faint, core, unbarred, bar, single } = item;
   const wide = wideSwatch(item);
   const svg = s('svg', { class: 'ch-swatch', width: wide ? 34 : 22, height: 22, viewBox: wide ? '-17 -11 34 22' : '-11 -11 22 22', 'aria-hidden': 'true', focusable: 'false' });
   const toned = `ch-tone-${tone || 'plain'}`;
   if (band || shaded) {
     svg.appendChild(s('rect', { class: `${band ? `ch-band-area${band === 'plain' ? ' is-plain' : ''}` : 'ch-curve-fill'} ${toned}`, x: -15, y: -7, width: 30, height: 14 }));
-    if (band === 'hatched') svg.appendChild(s('path', { class: `ch-hatch ${toned}`, d: hatchPath(-15, -7, 15, 7, 7) }));
+    if (band === 'hatched' || band === 'back') svg.appendChild(s('path', { class: `ch-hatch ${toned}`, d: hatchPath(-15, -7, 15, 7, 7, band === 'back') }));
     if (shaded) svg.appendChild(s('line', { class: `ch-curve-line ${toned}`, x1: -15, x2: 15, y1: -7, y2: -7 }));
     return svg;
   }
   if (line) svg.appendChild(s('line', { class: `ch-track ${toned}${faint ? ' is-replaced' : ''}`, x1: -15, x2: 15, y1: 0, y2: 0, 'stroke-dasharray': dash }));
   if (ring) svg.appendChild(s('circle', { class: `ch-ring ${toned}`, r: 9 }));
+  if (bar) { // a way of drawing an error bar: 'double' caps, 'inner' ticks, 'past' the edge
+    const ends = { double: 'M-4 -9h8M-4 -6h8M-4 9h8M-4 6h8', inner: 'M-4 -9h8M-4 9h8', past: `${chevron(0, -10, 'up')}M-4 9h8` }[bar];
+    svg.appendChild(s('path', { class: 'ch-errbar', d: `M0 ${bar === 'past' ? -10 : -9}V9${ends}` }));
+    if (bar === 'inner') svg.appendChild(s('path', { class: 'ch-errbar ch-errbar-inner', d: 'M-4 -4h8M-4 4h8' }));
+    return svg;
+  }
+  if (single) {
+    const mark = markerShape(shape || 'circle', 4.5);
+    mark.setAttribute('class', `ch-mark ${toned}`);
+    mark.setAttribute('transform', 'translate(-4 0)');
+    svg.append(s('path', { class: `ch-bound-line ${toned}`, d: 'M-4 0H10M5 -4L10 0L5 4' }), mark);
+    return svg;
+  }
+  if (unbarred) svg.appendChild(s('circle', { class: 'ch-nobar', r: 9 }));
   if (arrow) {
     const dir = arrow === 'up' ? -1 : 1;
     const mark = markerShape(shape || 'circle', 4);
@@ -456,6 +513,7 @@ function legendSwatch(item) {
     mark.setAttribute('class', `ch-mark ch-tone-${tone || 'plain'}${hollow ? ' is-hollow' : ''}`);
     svg.appendChild(mark);
   }
+  if (core) svg.appendChild(s('circle', { class: 'ch-core', r: 2.2 }));
   return svg;
 }
 
@@ -543,7 +601,7 @@ export function createChart(container, spec) {
     if (parts.get(point.id)?.past) lines.push(PAST_EDGE);
     if (fade.ids.has(point.id) && fade.note) lines.push(fade.note);
     if (!lines.length) return;
-    tip.replaceChildren(...lines.map((line, i) => h('span', { class: i === 0 ? 'ch-tip-head' : 'ch-tip-line' }, line)));
+    tip.replaceChildren(...lines.map((line, i) => h('span', { class: i === 0 ? 'ch-tip-head' : 'ch-tip-line' }, rich(line))));
     tip.hidden = false;
     const stageWidth = stage.clientWidth;
     const w = tip.offsetWidth;
@@ -567,6 +625,7 @@ export function createChart(container, spec) {
     for (const [id, part] of parts) {
       const faded = fade.ids.has(id);
       part.link.classList.toggle('is-faded', faded);
+      for (const el of part.bars || []) el.classList.toggle('is-faded', faded);
       // A label belongs to a machine, not to one of its points: it fades when all of them have.
       const group = groups.get(part.point.group || part.point.id) || [id];
       const labelFaded = group.every((member) => fade.ids.has(member));
@@ -685,8 +744,10 @@ export function createChart(container, spec) {
     const W = width;
     const compact = W < 560;
     const wide = W >= 1000;
-    const labelSize = wide ? 15 : 13;
-    const tickSize = wide ? 14 : 12;
+    // In Projector mode a wide chart is read from the back of a room (plots.css sets the same sizes).
+    const projected = wide && !!spec.roving && document.documentElement?.getAttribute('data-theme') === 'projector';
+    const labelSize = projected ? 19 : (wide ? 15 : 13);
+    const tickSize = projected ? 19 : (wide ? 14 : 12);
     const xTicks = spec.x.ticks || (spec.x.kind === 'log' ? logTicks(...spec.x.domain).major.map((t) => t.value) : linearTicks(...spec.x.domain, compact ? 5 : 8).ticks);
     const yLog = spec.y.kind === 'log' ? logTicks(...spec.y.domain) : null;
     const yTicks = yLog ? yLog.major.map((t) => t.value) : (spec.y.ticks || linearTicks(...spec.y.domain, 6).ticks);
@@ -703,7 +764,7 @@ export function createChart(container, spec) {
       bottom: compact ? 54 : 60,
       left: Math.ceil(yLabelWidth) + (compact ? 34 : 42),
     };
-    const H = spec.height ? spec.height(W) : Math.round(Math.min(compact ? 520 : 600, Math.max(compact ? 380 : 400, W * (compact ? 1.12 : (wide ? 0.46 : 0.55)))));
+    const H = spec.height ? spec.height(W) : Math.round(Math.min(compact ? 520 : (projected ? 720 : 600), Math.max(compact ? 380 : 400, W * (compact ? 1.12 : (wide ? 0.46 : 0.55)))));
     const plot = { x0: margin.left, x1: W - margin.right, y0: margin.top, y1: H - margin.bottom };
     const xs = createScale({ kind: spec.x.kind || 'linear', domain: spec.x.domain, range: [plot.x0, plot.x1] });
     const ys = createScale({ kind: spec.y.kind || 'linear', domain: spec.y.domain, range: [plot.y1, plot.y0] });
@@ -743,8 +804,8 @@ export function createChart(container, spec) {
     axes.append(
       s('line', { class: 'ch-axis-line', x1: plot.x0, x2: plot.x1, y1: plot.y1, y2: plot.y1 }),
       s('line', { class: 'ch-axis-line', x1: plot.x0, x2: plot.x0, y1: plot.y0, y2: plot.y1 }),
-      s('text', { class: 'ch-axis-title', x: (plot.x0 + plot.x1) / 2, y: H - 8, 'text-anchor': 'middle' }, spec.x.label),
-      s('text', { class: 'ch-axis-title', transform: `translate(${14} ${(plot.y0 + plot.y1) / 2}) rotate(-90)`, 'text-anchor': 'middle' }, spec.y.label),
+      axisTitle({ class: 'ch-axis-title', x: (plot.x0 + plot.x1) / 2, y: H - 8, 'text-anchor': 'middle' }, spec.x.label),
+      axisTitle({ class: 'ch-axis-title', transform: `translate(${projected ? 18 : 14} ${(plot.y0 + plot.y1) / 2}) rotate(-90)`, 'text-anchor': 'middle' }, spec.y.label),
     );
     // A linear y axis that does not start from zero says so at its foot.
     if (!yLog && (Math.min(...spec.y.domain) > 0 || Math.max(...spec.y.domain) < 0)) {
@@ -757,7 +818,7 @@ export function createChart(container, spec) {
 
     // ---- points
     // The physics plots pack decades of results into a phone's width: smaller marks hide less.
-    const markR = compact ? (spec.roving ? 4.5 : 5.5) : 6.5;
+    const markR = compact ? (spec.roving ? 4.5 : 5.5) : (projected ? 8.5 : 6.5);
     const trackLayer = s('g', { class: 'ch-tracks', 'aria-hidden': 'true' });
     const bars = s('g', { class: 'ch-bars', 'aria-hidden': 'true' });
     const leaders = s('g', { class: 'ch-leaders', 'aria-hidden': 'true' });
@@ -813,7 +874,7 @@ export function createChart(container, spec) {
         const thin = Math.max(0, least - (bottom.at - top.at)) / 2;
         const [high, low] = [top.at - thin, bottom.at + thin];
         const shapes = [s('rect', { class: `ch-band-area${plain ? ' is-plain' : ''} ${tone}`, x: f1(left.at), y: f1(high), width: f1(w), height: f1(Math.max(1, low - high)) })];
-        if (!plain) shapes.push(s('path', { class: `ch-hatch ${tone}`, d: hatchPath(left.at, high, right.at, low) }));
+        if (!plain) shapes.push(s('path', { class: `ch-hatch ${tone}`, d: hatchPath(left.at, high, right.at, low, 8, !!band.back) }));
         if (band.line != null) {
           const y = pixel(ys, band.line);
           if (!clip(y, ...inY).out) shapes.push(s('line', { class: `ch-band-line ${tone}`, x1: f1(left.at), x2: f1(right.at), y1: f1(y), y2: f1(y) }));
@@ -826,7 +887,8 @@ export function createChart(container, spec) {
         if (gone) shapes.push(s('path', { class: 'ch-errbar', d: gone }));
         const part = finish(band, bandLayer, 'ch-band', shapes, { x: right.at - 10, y: (top.at + bottom.at) / 2 }, { shape: 'band', past: !!gone });
         bandBoxes.push({ x: left.at, y: high, w, h: low - high });
-        if (band.label) bandNames.push({ part, top: top.at, bottom: bottom.at, left: left.at, right: right.at });
+        const centre = band.line != null ? pixel(ys, band.line) : (top.at + bottom.at) / 2;
+        if (band.label) bandNames.push({ part, centre, top: high, bottom: low, left: left.at, right: right.at });
       }
 
       for (const curve of spec.curves || []) {
@@ -872,8 +934,9 @@ export function createChart(container, spec) {
           let limit = null;
           if (side) {
             const [dx, dy] = side;
-            const ticks = [-9, 0, 9].map((t) => (dx ? `M0 ${t}h${7 * dx}` : `M${t} 0v${7 * dy}`)).join('');
-            limit = s('path', { class: `ch-bound-line ch-bound-limit ${tone}${bound.replaced ? ' is-replaced' : ''}`, d: `${dx ? 'M0 -10V10' : 'M-10 0H10'}${ticks}` });
+            // One arrow, not a bracket: a bracket reads as a range, and this limit holds at one value only.
+            const d = dx ? `M0 0H${18 * dx}M${13 * dx} -4L${18 * dx} 0L${13 * dx} 4` : `M0 0V${18 * dy}M-4 ${13 * dy}L0 ${18 * dy}L4 ${13 * dy}`;
+            limit = s('path', { class: `ch-bound-line ch-bound-limit ${tone}${bound.replaced ? ' is-replaced' : ''}`, d });
           }
           part = finish(bound, lineLayer, 'ch-bound', [s('g', { transform: `translate(${f1(at.x)} ${f1(at.y)})` }, [s('circle', { class: 'ch-hit', r: 12 }), limit, mark].filter(Boolean))], at, { shape: bound.shape || 'diamond', tap: true });
         } else {
@@ -928,14 +991,16 @@ export function createChart(container, spec) {
       const cy = point.y == null && err ? (clip(pixel(ys, err[0]), ...inY).at + clip(pixel(ys, err[1]), ...inY).at) / 2 : ys(point.y);
       let bar = null;
       let past = false;
+      const drawnBars = [];
       const addBar = (made, kind = '') => {
         const el = s('path', { class: kind ? `ch-errbar ${kind}` : 'ch-errbar', d: made.d });
         bars.appendChild(el);
+        drawnBars.push(el);
         past = past || made.past;
         return el;
       };
       // A bar with no mark carries its series' tone itself: nothing else on it can.
-      if (err && !point.arrow) bar = addBar(barPath(pixel(ys, err[0]), pixel(ys, err[1]), cx, inY, true), point.shape === 'none' && point.tone ? `ch-errbar-bare ch-tone-${point.tone}` : '');
+      if (err && !point.arrow) bar = addBar(barPath(pixel(ys, err[0]), pixel(ys, err[1]), cx, inY, true, !!point.wideCap), point.shape === 'none' && point.tone ? `ch-errbar-bare ch-tone-${point.tone}` : '');
       if (bar && point.shape === 'none' && point.dash) bar.setAttribute('stroke-dasharray', point.dash);
       if (point.xErr) addBar(barPath(pixel(xs, point.xErr[0]), pixel(xs, point.xErr[1]), cy, inX, false), 'ch-errbar-x');
       if (point.yErrInner && !point.arrow) {
@@ -952,12 +1017,14 @@ export function createChart(container, spec) {
         s('circle', { class: 'ch-focus', r: markR + 6 }),
         point.ring ? s('circle', { class: `ch-ring ch-tone-${point.tone || 'plain'}`, r: markR + 3.5 }) : null,
         point.arrow ? s('path', { class: `ch-arrow ch-tone-${point.tone || 'plain'}`, d: arrowPath(point.arrow === 'up' ? -1 : 1, 0, 22) }) : null,
+        point.unbarred ? s('circle', { class: 'ch-nobar', r: markR + 3.5 }) : null,
         mark,
+        point.core ? s('circle', { class: 'ch-core', r: markR * 0.36 }) : null,
       ].filter(Boolean));
       link.appendChild(g);
       wire(link, point, cx, cy);
       marks.appendChild(link);
-      next.set(point.id, { link, label: null, leader: null, point, cx, cy, bar, past, tap: true, series: seriesOf(point, point.shape || 'circle') });
+      next.set(point.id, { link, label: null, leader: null, point, cx, cy, bar, bars: drawnBars, past, tap: true, series: seriesOf(point, point.shape || 'circle') });
       if (point.label && spec.showLabels !== false) labelNodes.push(point);
     }
 
@@ -988,7 +1055,7 @@ export function createChart(container, spec) {
     if (spec.y.short) {
       const title = node.querySelector('.ch-axis-title[transform]');
       const middle = (plot.y0 + plot.y1) / 2;
-      if (title.getBBox().width > 2 * Math.min(middle, H - middle)) title.textContent = spec.y.short;
+      if (title.getBBox().width > 2 * Math.min(middle, H - middle)) richSvg(title, spec.y.short);
     }
     // Band labels first: at the right end, above the band, else under it, else inside, clear of one another.
     // On a roving chart the left end is tried too, and a name keeps its distance from a mark, whose
@@ -1000,27 +1067,71 @@ export function createChart(container, spec) {
     }) : [];
     const clear = markR + (spec.roving ? 10 : 2);
     const taken = [];
-    for (const { part, top, bottom, left, right } of bandNames) {
+    // Higher values first, so that names stand in the order of their bands.
+    const order = bandNames.slice().sort((p, q) => p.centre - q.centre);
+    const named = [];
+    for (const entry of order) {
+      const { part, centre, top, bottom, left, right } = entry;
       const band = part.point;
-      const t = s('text', { class: 'ch-label ch-band-label', 'data-for': band.id, 'text-anchor': 'end', x: f1(right - 4) }, band.label);
+      const t = richSvg(s('text', { class: 'ch-label ch-band-label', 'data-for': band.id, 'text-anchor': 'end' }), band.label);
+      t.setAttribute('x', f1(right - 4));
       labels.appendChild(t);
       let box = null;
       try { box = t.getBBox(); } catch (error) { box = null; }
       const w = box && box.width > 0 ? box.width + 2 : estimateWidth(band.label, labelSize);
-      const at = [top - 5, bottom + labelSize + 2, top + labelSize + 1, bottom - 5];
-      const tries = (spec.roving && right - left > 2 * w + 8 ? [right - 4 - w, left + 4] : [right - 4 - w])
-        .flatMap((x) => at.map((y) => ({ y, rect: { x, y: y - labelSize, w, h: labelSize * 1.25 } })));
-      // The first of those inside the plot that covers no mark and no other band's label; else the one that covers least.
-      const covers = ({ rect }) => (rect.y < plot.y0 - 12 || rect.y + rect.h > plot.y1 + 2 ? 1e6 : 0)
-        + taken.reduce((sum, other) => sum + overlapArea(rect, other), 0)
-        + [...next.values()].filter((e) => e.tap).reduce((sum, e) => sum + rectCircleOverlap(rect, { x: e.cx, y: e.cy, r: clear }), 0);
-      const crossed = ({ rect }) => uprights.reduce((sum, bar) => sum + overlapArea(rect, bar), 0);
-      const spot = tries.reduce((best, candidate) => ((covers(candidate) - covers(best) || crossed(candidate) - crossed(best)) < 0 ? candidate : best));
-      // With no clear place the name is left to the tip and the table.
-      if (spec.omitCrowdedLabels && covers(spot) > 0) { t.remove(); continue; }
+      const rowH = labelSize * 1.25;
+      // The other bands that share part of its width: their names must not be taken for its own.
+      const beside = order.filter((o) => o !== entry && o.left < right && left < o.right);
+      const hasLower = beside.some((o) => o.centre > centre);
+      const hasHigher = beside.some((o) => o.centre <= centre);
+      const rows = spec.roving ? [0, 1, 2, 3, 4, 5] : [0];
+      const above = rows.map((k) => top - 5 - k * rowH);
+      const below = rows.map((k) => bottom + labelSize + 2 + k * rowH);
+      const inside = [top + labelSize + 1, bottom - 5];
+      const at = hasLower && !hasHigher ? [above[0], inside[0], ...above.slice(1), below[0], inside[1], ...below.slice(1)]
+        : hasHigher && !hasLower ? [below[0], inside[1], ...below.slice(1), above[0], inside[0], ...above.slice(1)]
+          : [above[0], below[0], ...inside, ...above.slice(1), ...below.slice(1)];
+      const xsAt = [right - 4 - w];
+      if (spec.roving && right - left > 2 * w + 8) xsAt.push(left + 4);
+      if (spec.roving) for (const part_ of [0.75, 0.5, 0.25]) xsAt.push(Math.max(plot.x0 + 4, Math.min(plot.x1 - w - 4, left + (right - left - w) * part_)));
+      const tries = xsAt.flatMap((x) => at.map((y) => ({ y, rect: { x, y: y - labelSize, w, h: rowH } })));
+      const marksHere = [...next.values()].filter((e) => e.tap);
+      // What makes a place bad, worst first; compared in this order.
+      const score = ({ y, rect }) => {
+        const middle = rect.y + rect.h / 2;
+        const out = rect.y < plot.y0 - 12 || rect.y + rect.h > plot.y1 + 2 ? 1 : 0;
+        const covered = taken.reduce((sum, other) => sum + overlapArea(rect, other), 0)
+          + marksHere.reduce((sum, e) => sum + rectCircleOverlap(rect, { x: e.cx, y: e.cy, r: clear }), 0);
+        const swapped = named.filter((o) => beside.includes(o.entry) && (o.entry.centre < centre ? y <= o.y : y >= o.y)).length;
+        const misread = beside.filter((o) => Math.abs(middle - o.centre) + 0.5 < Math.abs(middle - centre)).length;
+        const crossed = uprights.reduce((sum, bar) => sum + overlapArea(rect, bar), 0);
+        const gap = Math.max(0, top - (rect.y + rect.h), rect.y - bottom);
+        return [out, covered, spec.roving ? swapped : 0, spec.roving ? misread : 0, spec.roving ? Math.round(gap / rowH) : 0, crossed];
+      };
+      const worse = (p, q) => p.reduce((found, v, i) => found || v - q[i], 0);
+      let spot = null;
+      let best = null;
+      for (const candidate of tries) {
+        const got = score(candidate);
+        if (!best || worse(got, best) < 0) { spot = candidate; best = got; }
+      }
+      // With no clear place the name is left to the legend, the tip and the table.
+      if (spec.omitCrowdedLabels && (best[0] || best[1] > 0)) { t.remove(); continue; }
       taken.push(spot.rect);
+      named.push({ entry, y: spot.y });
       t.setAttribute('x', f1(spot.rect.x + w));
       t.setAttribute('y', f1(spot.y));
+      // A plain panel behind the letters, so that no line runs through them.
+      if (spec.roving) {
+        labels.insertBefore(s('rect', { class: 'ch-label-bg', x: f1(spot.rect.x - 2), y: f1(spot.y - labelSize * 0.9), width: f1(w + 3), height: f1(labelSize * 1.15) }), t);
+        // A name set away from its band points back to the band's line.
+        if (Math.max(top - (spot.rect.y + spot.rect.h), spot.rect.y - bottom) > 8) {
+          const x = spot.rect.x + w / 2;
+          const line = s('line', { class: `ch-leader ch-tone-${band.tone || 'plain'}`, x1: f1(x), y1: f1(spot.rect.y > centre ? spot.rect.y : spot.rect.y + spot.rect.h), x2: f1(x), y2: f1(centre) });
+          leaders.appendChild(line);
+          part.leader = line;
+        }
+      }
       t.addEventListener('click', (event) => activate(band, event));
       t.addEventListener('pointerenter', () => showTip(band, spot.rect.x + w / 2, spot.y - labelSize));
       t.addEventListener('pointerleave', hideTip);
@@ -1079,7 +1190,7 @@ export function createChart(container, spec) {
       }
       else if (point.yErr) {
         const bar = { x1: cx, y1: pixel(ys, point.yErr[0]), x2: cx, y2: pixel(ys, point.yErr[1]) };
-        segments.push(bar, bar, bar); // a bar through a name is worse than a name set a little further off
+        segments.push(bar, bar, bar, bar, bar, bar); // a bar through a name is worse than a name set a little further off
       }
       if (point.xErr) {
         const bar = { x1: pixel(xs, point.xErr[0]), y1: cy, x2: pixel(xs, point.xErr[1]), y2: cy };
@@ -1102,7 +1213,7 @@ export function createChart(container, spec) {
         const dx = lx - part.cx;
         const dy = ly - part.cy;
         const len = Math.hypot(dx, dy) || 1;
-        const line = s('line', { class: 'ch-leader', x1: f1(part.cx + (dx / len) * markR), y1: f1(part.cy + (dy / len) * markR), x2: f1(lx), y2: f1(ly) });
+        const line = s('line', { class: spec.roving ? `ch-leader ch-tone-${point.tone || 'plain'}` : 'ch-leader', x1: f1(part.cx + (dx / len) * markR), y1: f1(part.cy + (dy / len) * markR), x2: f1(lx), y2: f1(ly) });
         leaders.appendChild(line);
         part.leader = line;
       }
@@ -1146,6 +1257,8 @@ export function createChart(container, spec) {
   }
   measure();
   frame = window.requestAnimationFrame(measure);
+  const retheme = () => window.requestAnimationFrame(() => { width = 0; measure(); });
+  document.addEventListener?.('atlas:themechange', retheme);
   // Labels are measured in the face the page uses: when the fonts arrive after the first drawing, draw again.
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
@@ -1199,6 +1312,7 @@ export function createChart(container, spec) {
     },
     destroy() {
       destroyed = true;
+      document.removeEventListener?.('atlas:themechange', retheme);
       window.cancelAnimationFrame(frame);
       if (observer) observer.disconnect();
     },

@@ -492,7 +492,7 @@ const results = [];
     await drawn(page);
     const later = panel.points.filter((p) => Math.floor(p.year) > 2013).map((p) => p.id).sort();
     assert.deepEqual((await page.locator(".pp-chart .ch-point.is-faded").evaluateAll((l) => l.map((a) => a.dataset.id))).sort(), later);
-    assert.equal(await page.locator(".pp-chart .ch-xmarker-label").textContent(), "2013");
+    assert.equal(await page.locator(".pp-chart .ch-xmarker-label").textContent(), "end of 2013");
     assert.equal(await page.locator(".pp-table tr.is-faded").count(), later.length);
     await page.goto(`${base}/atlas/view/plot/double-beta-decay`);
     await drawn(page);

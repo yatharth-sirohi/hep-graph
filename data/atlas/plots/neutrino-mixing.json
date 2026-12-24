@@ -11,13 +11,15 @@
   "panels": [
     {
       "id": "dm2-32",
-      "lede": "Neutrinos change type as they travel. These are the numbers that say how strongly and how fast, as each experiment measured them.",
+      "lede": "Neutrinos change type as they travel. These are the numbers that say how strongly and how fast, one published result at a time.",
       "left_out": [
+        "Some lines are 90% ranges, which are longer than the 68% errors of the others; the table gives the level.",
+        "The band, JUNO 2026 and KM3NeT show Δm²₃₁, which is larger than Δm²₃₂ by Δm²₂₁, about 0.075 in the units of this axis. They are not converted.",
         "Papers use different definitions of the mass splitting; each mark says which, and none is converted into another.",
         "Later results reuse earlier data, so the marks are not independent of one another.",
         "Where a paper depends on the order of the neutrino masses, the normal ordering is shown."
       ],
-      "read": "Time runs to the right. The line through each mark is its uncertainty, so shorter means better known. Marks that agree across very different experiments are the reason physicists trust the picture. The band is a combined fit to many experiments.",
+      "read": "Time runs to the right. A shorter line through a mark means better known; some early lines are wider ranges. The band and the marks labelled Δm²₃₁ show a slightly larger quantity than this axis: that shift is not a disagreement. The band is a combined fit to many experiments.",
       "series": [
         {
           "id": "sk-k2k",
@@ -71,13 +73,14 @@
     },
     {
       "id": "theta23",
-      "lede": "Neutrinos change type as they travel. These are the numbers that say how strongly and how fast, as each experiment measured them.",
+      "lede": "Neutrinos change type as they travel. These are the numbers that say how strongly and how fast, one published result at a time.",
       "left_out": [
+        "Some lines are 90% ranges, which are longer than the 68% errors of the others; the table gives the level.",
         "Results that could not be drawn are listed below the plot, each with the reason.",
         "The angle can lie on either side of maximal mixing; the best value the paper states is drawn.",
         "Later results reuse earlier data, so the marks are not independent of one another."
       ],
-      "read": "Time runs to the right. The line through each mark is its uncertainty, so shorter means better known. Marks that agree across very different experiments are the reason physicists trust the picture. The band is a combined fit to many experiments.",
+      "read": "Time runs to the right. Higher means more mixing, up to one half, which is maximal mixing. A shorter line through a mark means better known; some early lines are wider ranges. The band is a combined fit to many experiments.",
       "series": [
         {
           "id": "sk-k2k",
@@ -131,13 +134,14 @@
     },
     {
       "id": "theta13",
-      "lede": "Neutrinos change type as they travel. These are the numbers that say how strongly and how fast, as each experiment measured them.",
+      "lede": "Neutrinos change type as they travel. These are the numbers that say how strongly and how fast, one published result at a time.",
       "left_out": [
+        "Some lines are 90% ranges, which are longer than the 68% errors of the others; the table gives the level.",
         "Results that could not be drawn are listed below the plot, each with the reason.",
         "Where a paper depends on the order of the neutrino masses, the normal ordering is shown.",
         "Later results reuse earlier data, so the marks are not independent of one another."
       ],
-      "read": "Time runs to the right. The line through each mark is its uncertainty, so shorter means better known. Marks that agree across very different experiments are the reason physicists trust the picture.",
+      "read": "Time runs to the right. Higher means stronger mixing. A shorter line through a mark means better known; some early lines are wider ranges. Marks that agree across very different experiments are why physicists trust the picture.",
       "series": [
         {
           "id": "daya-bay",
@@ -186,12 +190,13 @@
     },
     {
       "id": "dm2-21",
-      "lede": "Neutrinos change type as they travel. These are the numbers that say how strongly and how fast, as each experiment measured them.",
+      "lede": "Neutrinos change type as they travel. These are the numbers that say how strongly and how fast, one published result at a time.",
       "left_out": [
+        "Several marks are fits that also use other experiments’ data. Each has a dot, and the table says which data.",
         "Results that could not be drawn are listed below the plot, each with the reason.",
         "Later results reuse earlier data, so the marks are not independent of one another."
       ],
-      "read": "Time runs to the right. The line through each mark is its uncertainty, so shorter means better known. Marks that agree across very different experiments are the reason physicists trust the picture. The band is a combined fit to many experiments.",
+      "read": "Time runs to the right. The height is the difference between two squared neutrino masses. A shorter line through a mark means better known. A dot marks a fit that also uses other experiments’ data. The band is a combined fit to many experiments.",
       "series": [
         {
           "id": "sno",
@@ -240,13 +245,14 @@
     },
     {
       "id": "theta12",
-      "lede": "Neutrinos change type as they travel. These are the numbers that say how strongly and how fast, as each experiment measured them.",
+      "lede": "Neutrinos change type as they travel. These are the numbers that say how strongly and how fast, one published result at a time.",
       "left_out": [
+        "Several marks are fits that also use other experiments’ data. Each has a dot, and the table says which data.",
         "Results that could not be drawn are listed below the plot, each with the reason.",
         "Values printed as another function of the angle are converted, and the conversion is shown.",
         "Later results reuse earlier data, so the marks are not independent of one another."
       ],
-      "read": "Time runs to the right. The line through each mark is its uncertainty, so shorter means better known. Marks that agree across very different experiments are the reason physicists trust the picture. The band is a combined fit to many experiments.",
+      "read": "Time runs to the right. Higher means stronger mixing. A shorter line through a mark means better known. A dot marks a fit that also uses other experiments’ data. The band is a combined fit to many experiments.",
       "series": [
         {
           "id": "sno",

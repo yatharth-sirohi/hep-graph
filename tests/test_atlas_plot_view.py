@@ -288,7 +288,7 @@ def test_citation_names_every_paper(real, shipped):
 
 def test_the_year_fades_later_marks(made):
     faded = made["made/history"]["faded"]
-    assert faded["marker"] == 2015 and faded["markerText"] == "2014"
+    assert faded["marker"] == 2015 and faded["markerText"] == "end of 2014"
     assert set(faded["ids"]) == {"mean#k", "theory#k"}          # the mark of 2014 itself stays
     assert made["made/plane"]["faded"]["ids"] == []
 
