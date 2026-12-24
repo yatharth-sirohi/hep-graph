@@ -64,6 +64,8 @@ const KEYS = [
 
 export async function mount(ctx) {
   const { host, loader, arg: slug } = ctx;
+  const loading = h('p', { class: 'loading-note', role: 'status' }, 'Loading…');
+  host.body.replaceChildren(loading);
   let bundle;
   try {
     [bundle] = await Promise.all([loader.getModel(slug), ensureStyles()]);
@@ -71,6 +73,7 @@ export async function mount(ctx) {
     host.fail(`This model could not be shown: ${error.message}.`, { retry: () => window.location.reload() });
     return null;
   }
+  loading.remove();
 
   const ids = new Set(bundle.layers.map((l) => l.id));
   const byId = new Map(bundle.layers.map((l) => [l.id, l]));

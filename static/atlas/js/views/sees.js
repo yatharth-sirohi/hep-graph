@@ -73,6 +73,8 @@ export async function mount(ctx) {
   }
   const water = slug === 'super-kamiokande';
   const page = PAGES[slug];
+  const loading = h('p', { class: 'loading-note', role: 'status' }, 'Loading…');
+  host.body.replaceChildren(loading);
   let bundle;
   try {
     [bundle] = await Promise.all([loader.getModel(slug), ensureStyles(), ownStyles()]);
@@ -80,6 +82,7 @@ export async function mount(ctx) {
     host.fail(`This detector could not be loaded: ${error.message}.`, { retry: () => window.location.reload() });
     return null;
   }
+  loading.remove();
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const places = water ? unitPlaces(bundle, SK_SENSORS) : null;

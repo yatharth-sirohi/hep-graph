@@ -330,8 +330,11 @@ const IDS = Object.keys(TRUE);
     assert.equal(await page.locator('.export-holder').count(), 0);
   });
 
-  await record('left while it loads, neither the zoom nor a ride takes the next page over', async (open) => {
-    for (const [route, slow] of [['powers', /powers-of-ten[^/]*\.json/], ['ride/numi', /ride-facts[^/]*\.json/]]) {
+  await record('left while it loads, no view takes the next page over', async (open) => {
+    for (const [route, slow] of [['powers', /powers-of-ten[^/]*\.json/], ['ride/numi', /ride-facts[^/]*\.json/],
+      // (these three write on whatever page the host hands them: host.js hands them a spare one)
+      ['design', /design[^/]*\.css/], ['sees/super-kamiokande', /models\/super-kamiokande[^/]*\.json/],
+      ['model/lhcb', /models\/lhcb[^/]*\.json/]]) {
       const page = await open('/atlas/view/underground');
       await page.locator('#view-body svg').first().waitFor();
       const title = await page.locator('#view-title').innerText();
@@ -343,14 +346,16 @@ const IDS = Object.keys(TRUE);
       await page.evaluate((to) => { window.history.pushState(null, '', to); window.dispatchEvent(new PopStateEvent('popstate')); }, `/atlas/view/${route}`);
       await page.waitForFunction(() => document.querySelector('#view-host .loading-note')?.textContent === 'Loading…');
       while (!asked) await page.waitForTimeout(50);
+      assert.equal(await page.locator('#view-host .loading-note').count(), 1, `${route} says that it is loading`);
       await page.goBack();
       await page.locator('#view-body svg').first().waitFor();
       const done = page.waitForResponse((response) => slow.test(response.url()));
       release();
       await (await done).finished();
-      await page.waitForLoadState('networkidle');
+      // (the late view shows nothing when it is right, so there is no state to wait for: give it time to be wrong)
+      await page.waitForTimeout(2500);
       assert.ok(answered >= 1);
-      assert.equal(await page.locator('#view-host .ride, #pw-stage').count(), 0, `${route} is not drawn over the next page`);
+      assert.equal(await page.locator('#view-host .ride, #pw-stage, #dd-layers, #m3-walk, .m3-stage').count(), 0, `${route} is not drawn over the next page`);
       assert.ok(await page.locator('#view-body svg').count() >= 1, `${route}: the next page keeps its figure`);
       assert.equal(await page.locator('#view-title').innerText(), title);
       await page.context().close();

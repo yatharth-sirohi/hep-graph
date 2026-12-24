@@ -189,6 +189,8 @@ const here = await fresh('/atlas/view/discovery/higgs?ds=7&df=40&dh=0', 1);
 const opened = { run: here.get().discovery, design: here.get().designView };
 here.patchQuietly({ discovery: { seed: 7, lumi: 12.5, higgs: true } });
 const written = window.location.search;
+// A link inside the app keeps the run, whichever of its keys the link carries.
+const linked = ['?df=25', '?dh=0', '?ds=3'].map((q) => here.patchFromLink('/atlas/view/discovery/higgs' + q).discovery);
 here.navigate({ entity: { type: 'view', slug: 'design' } });
 const left = { search: window.location.search, run: here.get().discovery };
 // Opened on the design page, then on to the discovery page: no half-read run comes along.
@@ -196,7 +198,7 @@ const there = await fresh('/atlas/view/design?dl=coil.tracker&dp=muon', 2);
 const design = { run: there.get().discovery, design: there.get().designView };
 there.navigate({ entity: { type: 'view', slug: 'discovery/higgs' } });
 const arrived = { search: window.location.search, run: there.get().discovery, design: there.get().designView };
-console.log(JSON.stringify({ opened, written, left, design, arrived }));
+console.log(JSON.stringify({ opened, written, linked, left, design, arrived }));
 """
 
 
@@ -213,6 +215,8 @@ def test_the_address_keeps_the_run_and_shares_no_key_with_design_a_detector() ->
     got = json.loads(run.stdout)
     assert got["opened"] == {"run": {"seed": 7, "lumi": 40, "higgs": False}, "design": None}
     assert got["written"] == "?ds=7&df=12.5"
+    assert got["linked"] == [{"seed": None, "lumi": 25, "higgs": True}, {"seed": None, "lumi": None, "higgs": False},
+                             {"seed": 3, "lumi": None, "higgs": True}]
     assert got["left"] == {"search": "", "run": None}
     assert got["design"] == {"run": None, "design": {"layers": "coil.tracker", "particle": "muon", "goal": None}}
     assert got["arrived"] == {"search": "", "run": None, "design": None}
