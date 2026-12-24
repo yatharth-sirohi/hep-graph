@@ -714,10 +714,26 @@ export function createStage(container, {
     return [((p.x + 1) / 2) * width, ((1 - p.y) / 2) * height];
   }
 
+  /** The units of every array here that has only a few of them: {at, half}, in the scene. */
+  function fewUnits() {
+    return models.flatMap(({ bundle }) => {
+      const units = layers.filter((e) => e.bundle === bundle && e.visible && e.layer.geom.kind === 'ground_units')
+        .flatMap((e) => (solidsOf(e.layer.geom, { hostGeom: e.hostGeom }).instances?.offsets ?? [])
+          .map((p) => ({ at: p.map((v, i) => v + e.offset[i]), half: e.layer.geom.unit_d / 2 })));
+      return units.length <= FEW_UNITS ? units : [];
+    });
+  }
+
   function placeTags() {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
-    const taken = [];
+    // No tag is laid over a unit of a small array: each is a place already taken.
+    const taken = (walk ? [] : fewUnits()).flatMap(({ at, half }) => {
+      const p = project(at);
+      if (!p) return [];
+      const r = Math.max(half * pixelsPerMetre(new Vector3(...at)), MARK_PX) + 1;
+      return [{ left: p[0] - r, right: p[0] + r, top: p[1] - r, bottom: p[1] + r }];
+    });
     let spot = null; // under lifted tags: [x, y of the tag, y of the figure]
     // The highest point of an array's ground on screen.
     const ground = isArray ? Math.min(...corners(modelBox).map((c) => project(c.toArray())?.[1] ?? Infinity)) : Infinity;
@@ -885,10 +901,8 @@ export function createStage(container, {
   /** In an array of a few units the figures stand by the middle, where they can be between
    * the eye and a unit: move the one that is, sideways, until every unit is seen. */
   function keepUnitsInSight() {
-    const units = !room && isArray ? layers.filter((e) => e.layer.geom.kind === 'ground_units').flatMap((e) => (
-      (solidsOf(e.layer.geom, { hostGeom: e.hostGeom }).instances?.offsets ?? [])
-        .map((p) => ({ at: p.map((v, i) => v + e.offset[i]), half: e.layer.geom.unit_d / 2 })))) : [];
-    if (!units.length || units.length > FEW_UNITS) return;
+    const units = !room && isArray ? fewUnits() : [];
+    if (!units.length) return;
     const aside = [direction.z / across, -direction.x / across];
     for (let pass = 0; pass < 2; pass++) {
       const eye = homePose().position.toArray();

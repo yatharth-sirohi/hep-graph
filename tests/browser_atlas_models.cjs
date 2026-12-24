@@ -722,8 +722,9 @@ const noWebGL = () => {
         const foot = see([(person.min[0] + person.max[0]) / 2, floor[1], (person.min[2] + person.max[2]) / 2]);
         assert.ok(foot && Math.abs(foot[0]) <= 1 && Math.abs(foot[1]) <= 1, `${slug}: the person's feet`);
       }
-      for (const slug of ['veritas', 'h-e-s-s', 'hegra', 'hagar']) {
-        await page.goto(`${base}/atlas/view/model/${slug}`);
+      for (const route of ['model/veritas', 'model/h-e-s-s', 'model/hegra', 'model/hagar', 'room/h-e-s-s,icetop']) {
+        const slug = route.split('/')[1].split(',')[0];
+        await page.goto(`${base}/atlas/view/${route}`);
         await until(page, () => window.__hepAtlasModel?.state.ready);
         const s = await state(page);
         const units = await page.evaluate(async (bundle) => {
@@ -734,9 +735,21 @@ const noWebGL = () => {
         assert.ok(units.length >= 1, slug);
         const see = camera(s);
         const eye = s.camera.position;
-        for (const at of units) {
+        // (in one room the array is moved: by as much as its first layer's box)
+        const bundle = read(`static/atlas/generated/models/${slug}.json`);
+        const moved = route.startsWith('room/') ? await page.evaluate(async ([a, b]) => {
+          const { roomLayout } = await import('/atlas/js/views/room-layout.js');
+          return roomLayout(a, b).offsets[0];
+        }, [bundle, read('static/atlas/generated/models/icetop.json')]) : [0, 0, 0];
+        const tags = await page.locator('.m3-tag:visible').evaluateAll((els) => {
+          const frame = document.querySelector('.m3-canvas').getBoundingClientRect();
+          return els.map((e) => { const r = e.getBoundingClientRect(); return [r.left - frame.left, r.top - frame.top, r.right - frame.left, r.bottom - frame.top, e.textContent]; });
+        });
+        for (const at of units.map((u) => u.map((v, i) => v + moved[i]))) {
           const p = see(at);
           assert.ok(p && Math.abs(p[0]) <= 1 && Math.abs(p[1]) <= 1, `${slug}: the unit at ${at} is out of the frame (${p})`);
+          const [x, y] = [(p[0] + 1) * s.width / 2, (1 - p[1]) * s.height / 2];
+          for (const [l, t, r, b, words] of tags) assert.ok(x < l || x > r || y < t || y > b, `${route}: "${words}" covers the unit at ${at}`);
           // and no figure stands between the eye and it
           for (const figure of s.figures.filter((f) => f.visible)) {
             let [lo, hi] = [0, 0.999];
