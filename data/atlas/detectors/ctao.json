@@ -80,7 +80,9 @@
   "sources": [
     "src:cosmic-gamma-ctao-official-technology-page",
     "src:cosmic-gamma-ctao-official-about-us-page",
-    "src:ctao-lst-report-2016"
+    "src:ctao-lst-report-2016",
+    "src:geo-arrays2-ctao-north-array-page",
+    "src:cosmic-gamma-verify-ctao-south-site-page"
   ],
   "specs": {
     "energy_range": {
@@ -97,15 +99,16 @@
       "approx": true,
       "confidence": "approximate",
       "dimension": "count",
-      "display": "up to ~64 telescopes total (design)",
-      "note": "Sum of the design maximums (4 LST + 23 MST + 37 SST = 64) stated across CTAO's technology page; not itself a single quoted total figure.",
-      "quote": "four Large-Sized Telescopes... up to 23 Medium-Sized Telescopes... up to 37 Small-Sized Telescopes",
+      "display": "up to ~66 telescopes total (design)",
+      "locator": "ctao.org Telescopes page",
+      "note": "Sum of the design numbers of the Beta Configuration (6 LST + 23 MST + up to 37 SST = 66) on CTAO's telescopes page; not itself a single quoted total figure.",
+      "quote": "the CTAO is planning six Large-Sized Telescopes for its low-energy range (20 GeV to 3 TeV), and 23 Medium-Sized Telescopes for its core energy range (80 GeV to 50 TeV), distributed over both array sites and up to 37 Small-Sized Telescopes",
       "sources": [
         "src:cosmic-gamma-ctao-official-technology-page"
       ],
       "unit": "",
-      "value": 64,
-      "verified_at": "2026-09-17"
+      "value": 66,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "construction",
@@ -114,13 +117,36 @@
       "description": [
         {
           "confidence": "verified",
+          "locator": "ctao.org Telescopes page",
           "note": "",
-          "quote": "four Large-Sized Telescopes in the northern hemisphere for its low-energy range... 20 GeV to 3 TeV",
+          "quote": "the CTAO is planning six Large-Sized Telescopes for its low-energy range (20 GeV to 3 TeV)",
           "sources": [
             "src:cosmic-gamma-ctao-official-technology-page"
           ],
-          "value": "Four Large-Sized Telescopes planned in the northern array (La Palma) for the lowest energies, 20 GeV to 3 TeV.",
-          "verified_at": "2026-09-17"
+          "value": "Six Large-Sized Telescopes planned for the lowest energies, 20 GeV to 3 TeV.",
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "locator": "ctao.org CTAO-North page, array configuration",
+          "note": "",
+          "quote": "four Large-Sized Telescopes (LSTs) and nine Medium-Sized Telescopes (MSTs)",
+          "sources": [
+            "src:geo-arrays2-ctao-north-array-page"
+          ],
+          "value": "Four of them are on La Palma, at CTAO-North.",
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "locator": "ctao.org CTAO-South page, Beta Configuration",
+          "note": "",
+          "quote": "two Large-Sized Telescopes to cover the low energies, 14 Medium-Sized Telescopes",
+          "sources": [
+            "src:cosmic-gamma-verify-ctao-south-site-page"
+          ],
+          "value": "Two of them are planned at CTAO-South, in Chile.",
+          "verified_at": "2026-12-22"
         }
       ],
       "name": "Large-Sized Telescopes (LST)"
@@ -129,13 +155,14 @@
       "description": [
         {
           "confidence": "verified",
+          "locator": "ctao.org Telescopes page",
           "note": "",
-          "quote": "up to 23 Medium-Sized Telescopes distributed over both array sites... 80 GeV to 50 TeV",
+          "quote": "23 Medium-Sized Telescopes for its core energy range (80 GeV to 50 TeV), distributed over both array sites",
           "sources": [
             "src:cosmic-gamma-ctao-official-technology-page"
           ],
-          "value": "Up to 23 Medium-Sized Telescopes distributed over both array sites, covering 80 GeV to 50 TeV.",
-          "verified_at": "2026-09-17"
+          "value": "23 Medium-Sized Telescopes planned over both array sites, covering 80 GeV to 50 TeV.",
+          "verified_at": "2026-12-22"
         }
       ],
       "name": "Medium-Sized Telescopes (MST)"
@@ -158,18 +185,19 @@
   ],
   "summary": {
     "plain": "Two big groups of gamma-ray telescopes, one in Spain and one in Chile, coming in three different sizes so together they can see the whole range of gamma-ray energies.",
-    "technical": "Imaging-atmospheric-Cherenkov arrays at two sites (La Palma / Paranal), using Large-, Medium- and Small-Sized Telescope classes (design maximum 4 LST + 23 MST + 37 SST) to cover 20 GeV-300 TeV; under construction as of 2026-10-25 (CTAO press release of 2026-10-15 on the completed LST sub-array)."
+    "technical": "Imaging-atmospheric-Cherenkov arrays at two sites (La Palma / Paranal), using Large-, Medium- and Small-Sized Telescope classes (Beta Configuration: 6 LST, 23 MST and up to 37 SST) to cover 20 GeV-300 TeV; under construction as of 2026-10-25 (CTAO press release of 2026-10-15 on the completed LST sub-array)."
   },
   "superseded_by": null,
   "technology": {
     "confidence": "verified",
+    "locator": "ctao.org Telescopes page",
     "note": "",
-    "quote": "four Large-Sized Telescopes... up to 23 Medium-Sized Telescopes... up to 37 Small-Sized Telescopes",
+    "quote": "three classes of telescope are required to cover the CTAO’s broad energy range (20 GeV to 300 TeV)",
     "sources": [
       "src:cosmic-gamma-ctao-official-technology-page"
     ],
     "value": "Two ground-based arrays of imaging atmospheric Cherenkov telescopes in three size classes (Large, Medium, Small).",
-    "verified_at": "2026-09-17"
+    "verified_at": "2026-12-22"
   },
   "technology_class": "imaging_atmospheric_cherenkov",
   "technology_classes": [

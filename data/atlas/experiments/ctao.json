@@ -95,32 +95,36 @@
         "approx": false,
         "confidence": "verified",
         "dimension": "count",
-        "display": "4 LSTs (North)",
-        "note": "",
-        "quote": "four Large-Sized Telescopes in the northern hemisphere for its low-energy range",
+        "display": "6 LSTs (4 North, 2 South)",
+        "locator": "ctao.org Telescopes page",
+        "note": "Four at CTAO-North (ctao.org CTAO-North page) and two at CTAO-South (CTAO-South page, Beta Configuration).",
+        "quote": "the CTAO is planning six Large-Sized Telescopes for its low-energy range (20 GeV to 3 TeV)",
         "sources": [
-          "src:cosmic-gamma-ctao-official-technology-page"
+          "src:cosmic-gamma-ctao-official-technology-page",
+          "src:geo-arrays2-ctao-north-array-page",
+          "src:cosmic-gamma-verify-ctao-south-site-page"
         ],
         "unit": "",
-        "value": 4,
-        "verified_at": "2026-09-17"
+        "value": 6,
+        "verified_at": "2026-12-22"
       }
     },
     {
       "label": "Medium-Sized Telescopes (planned)",
       "quantity": {
-        "approx": true,
+        "approx": false,
         "confidence": "verified",
         "dimension": "count",
-        "display": "up to 23 MSTs (both sites)",
+        "display": "23 MSTs (both sites)",
+        "locator": "ctao.org Telescopes page",
         "note": "",
-        "quote": "up to 23 Medium-Sized Telescopes distributed over both array sites",
+        "quote": "23 Medium-Sized Telescopes for its core energy range (80 GeV to 50 TeV), distributed over both array sites",
         "sources": [
           "src:cosmic-gamma-ctao-official-technology-page"
         ],
         "unit": "",
         "value": 23,
-        "verified_at": "2026-09-17"
+        "verified_at": "2026-12-22"
       }
     },
     {
@@ -167,12 +171,14 @@
     "src:cosmic-gamma-ctao-official-homepage",
     "src:cosmic-gamma-ctao-official-about-us-page",
     "src:cosmic-gamma-ctao-official-technology-page",
-    "src:cosmic-gamma-inspire-cta-experiment-record"
+    "src:cosmic-gamma-inspire-cta-experiment-record",
+    "src:geo-arrays2-ctao-north-array-page",
+    "src:cosmic-gamma-verify-ctao-south-site-page"
   ],
   "status": "construction",
   "summary": {
     "plain": "CTAO is a gamma-ray observatory being built in Spain and Chile, with dozens of telescopes to see the whole sky in this very energetic light. Telescopes of three sizes give it the widest range of gamma-ray energies of any single project.",
-    "technical": "Cherenkov Telescope Array Observatory: two-site (La Palma, Spain / Paranal, Chile) imaging-atmospheric-Cherenkov array using Large-, Medium- and Small-Sized Telescope classes (up to 4 LST + 23 MST north, up to 23 MST + 37 SST south, per the observatory's own technology page) to cover 20 GeV-300 TeV. Headquarters in Bologna, Italy; Science Data Management Centre in Zeuthen, Germany. Under construction as of 2026-10-25 (CTAO press release of 2026-10-15 on the completed LST sub-array)."
+    "technical": "Cherenkov Telescope Array Observatory: two-site (La Palma, Spain / Paranal, Chile) imaging-atmospheric-Cherenkov array using Large-, Medium- and Small-Sized Telescope classes (Beta Configuration: 4 LST and 9 MST north; 2 LST, 14 MST and up to 37 SST south, per the observatory's own pages) to cover 20 GeV-300 TeV. Headquarters in Bologna, Italy; Science Data Management Centre in Zeuthen, Germany. Under construction as of 2026-10-25 (CTAO press release of 2026-10-15 on the completed LST sub-array)."
   },
   "superseded_by": null,
   "topic_ids": [

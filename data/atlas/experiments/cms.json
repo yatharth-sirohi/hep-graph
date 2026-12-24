@@ -77,28 +77,30 @@
       "confidence": "verified",
       "end": "2008",
       "label": "Construction",
+      "locator": "CMS news item \"30 years of CMS\", paragraph on Point 5",
       "note": "Excavation of the Point 5 caverns began in 1998; the last detector element was lowered on 22 January 2008.",
-      "quote": "Between 1998 and 2005 a total of almost 250,000 m3 of soil and rock was excavated",
+      "quote": "The excavations started in 1998 and lasted for six and a half years, reaching 100 meters underground with a huge cavern to locate CMS.",
       "sources": [
-        "src:cms-official-assembly-page",
-        "src:cms-official-excavation-page"
+        "src:cms-official-30-years-news",
+        "src:cms-cern-lowering-press-2008"
       ],
       "start": "1998",
       "status": "construction",
-      "verified_at": "2026-09-16"
+      "verified_at": "2026-12-22"
     },
     {
-      "confidence": "verified",
+      "confidence": "derived",
       "end": "2008-01-22",
       "label": "Detector lowering",
-      "note": "",
-      "quote": "The first lowering took place in November 2006, and the last on 22 January 2008.",
+      "locator": "CERN press release, 22 January 2008",
+      "note": "CERN press release of 22 January 2008. The start month, November 2006, is 14 months before that date.",
+      "quote": "Geneva, 22 January 2008. In the early hours of the morning the final element ... The journey started 14 months ago, when the first of 15 elements of the CMS detector was carefully lowered",
       "sources": [
-        "src:cms-official-assembly-page"
+        "src:cms-cern-lowering-press-2008"
       ],
       "start": "2006-11",
       "status": "construction",
-      "verified_at": "2026-09-16"
+      "verified_at": "2026-12-22"
     },
     {
       "confidence": "derived",
@@ -277,18 +279,19 @@
     {
       "label": "Level-1 trigger rate",
       "quantity": {
-        "approx": false,
+        "approx": true,
         "confidence": "verified",
         "dimension": "rate",
-        "display": "100 kHz",
+        "display": "about 100 kHz",
+        "locator": "arXiv:2309.05466, section 9.1 (PDF page 147)",
         "note": "",
-        "quote": "select the best 100,000 events or 'issues' each second from the billion available",
+        "quote": "level-one (L1) trigger, described in Section 10, implemented in custom electronics, which selects approximately 100 kHz of events based on coarse information from the calorimeters and the muon detectors",
         "sources": [
-          "src:cms-official-trigger-page"
+          "src:cms-run3-detector-arxiv-2023"
         ],
         "unit": "kHz",
         "value": 100,
-        "verified_at": "2026-09-16"
+        "verified_at": "2026-12-22"
       }
     }
   ],
@@ -371,24 +374,26 @@
   "unique_capabilities": [
     {
       "confidence": "verified",
+      "locator": "CMS news item \"30 years of CMS\"",
       "note": "",
-      "quote": "the largest superconducting magnet ever built",
+      "quote": "The design of the detector was developed 30 years ago around the idea of the biggest solenoid magnet ever made that could achieve 4 Tesla",
       "sources": [
-        "src:cms-magnet-flux-loops-2022",
-        "src:cms-official-magnet-page"
+        "src:cms-official-30-years-news",
+        "src:cms-magnet-flux-loops-2022"
       ],
-      "value": "A 3.8 T superconducting solenoid — the largest superconducting magnet ever built — whose iron return yoke doubles as the absorber of the muon system",
-      "verified_at": "2026-09-16"
+      "value": "A 3.8 T superconducting solenoid, which CMS calls the biggest solenoid magnet ever made, whose iron return yoke doubles as the absorber of the muon system",
+      "verified_at": "2026-12-22"
     },
     {
       "confidence": "verified",
+      "locator": "CERN press release, 22 January 2008",
       "note": "",
-      "quote": "The concept of building large objects on the surface and transferring them completed to the underground area was the clear way to go",
+      "quote": "the experiment is the first of its kind to be constructed above ground and then lowered, element by element, 100 metres below. ... the first of 15 elements of the CMS detector was carefully lowered",
       "sources": [
-        "src:cms-official-assembly-page"
+        "src:cms-cern-lowering-press-2008"
       ],
-      "value": "Built in fifteen sections in a surface hall and lowered complete into the cavern 100 m below, a first for a collider detector",
-      "verified_at": "2026-09-16"
+      "value": "Built as 15 elements in a surface hall and lowered into the cavern 100 m below, the first experiment of its kind to be built this way",
+      "verified_at": "2026-12-22"
     }
   ]
 }
