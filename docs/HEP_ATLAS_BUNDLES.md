@@ -265,6 +265,10 @@ builds it and turns it into each page's HTML head and `/sitemap.xml`
 
 ## `results.json`
 
+Not part of the first screen.  Loaded by the first thing that reads it: a record panel,
+the Results list, the search box, a view, or an address that names a result or opens on
+the list (and at start on a page without WebGL, whose tables list the results).
+
 ```json
 {"result:demo-oscillation-observation-2020": {
   "id": "result:demo-oscillation-observation-2020",
@@ -307,6 +311,9 @@ across the generated bundle 37 of 109 results had `official_url` equal to
 their own arXiv link before this was added.
 
 ## `documents.json`
+
+Not part of the first screen.  Loaded with the first record panel or when the Documents
+list is opened.
 
 `{document_id: stripped record}` — `doc_type`, `date`, `owner_ids`,
 `reference`, `volumes`, `source_id`, `name`, `summary.plain`.
@@ -686,6 +693,9 @@ quadrature, each side apart; `bar_from` is `total`, `quadrature`, `interval` or
 ```
 
 ## `search.json`
+
+Not part of the first screen.  Loaded the first time the search box takes focus
+(`js/search.js`), together with `results.json`, which ranks a record by its topics.
 
 ```json
 {"schema": "hep-atlas/0.2",

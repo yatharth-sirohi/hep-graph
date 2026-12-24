@@ -29,12 +29,12 @@ FIRST_SCREEN_SHEETS = [
     'calm.css', 'classroom.css',
 ]
 # What a cold first visit fetches besides its page, stylesheets and modules, as the browser
-# test measured it: the two faces, the globe and its three pictures, and four data bundles.
+# test measured it: the two faces, the globe and its three pictures, and two data bundles.
 FONTS = ['vendor/fonts/inter-latin-wght-normal.woff2', 'vendor/fonts/stix-two-math-subset.woff2']
 GLOBE = ['vendor/globe.gl.min.js', 'vendor/earth-dark-4096.webp', 'vendor/countries-borders-110m.json',
          'vendor/land-110m.json']
 DOOR = ['door/detector.svg', 'door/beam.svg', 'door/underground.svg', 'door/results.svg']
-BUNDLES = ['manifest.json', 'atlas.json', 'results.json', 'documents.json']
+BUNDLES = ['manifest.json', 'atlas.json']
 # The server packs these types when that makes them smaller (hepgraph/server.py `_compressible`).
 PACKED = {'.html', '.js', '.css', '.json', '.svg'}
 
@@ -82,7 +82,8 @@ def test_the_lists_were_read_from_the_browser_test() -> None:
     assert {'registry.js', 'host.js', 'plot-rows.js', 'model-rows.js'} <= VIEW_MODULES
     assert len(LATER) >= 12
     assert any(pattern.search('/atlas/vendor/three/three.module.min.js') for pattern in LATER)
-    assert any(pattern.search('/atlas/generated/search.json') for pattern in LATER)
+    for bundle in ('search.json', 'results.json', 'documents.json', 'provenance.json'):
+        assert any(pattern.search(f'/atlas/generated/{bundle}') for pattern in LATER), bundle
     assert not any(pattern.search('/atlas/js/views/registry.js') for pattern in LATER)
     assert CEILING == 2213982, 'the ceiling is raised only by the orchestrator\'s decision'
 
@@ -119,10 +120,32 @@ def test_the_search_data_is_asked_for_by_the_search_box_only() -> None:
     app = callers['app.js']
     assert app.count('getSearchEntries') == 1
     call = re.search(r'search\.init\(\{.*?\n  \}\);', app, re.DOTALL)[0]
-    assert re.search(r'load: async \(\) => \(\{\s*entries: \[\.\.\.await loader\.getSearchEntries\(\)', call)
+    assert re.search(r'load: async \(\) => \{\s*const \[rows, results\] = await Promise\.all\('
+                     r'\[loader\.getSearchEntries\(\), loader\.getResults\(\)\]\);', call)
     search = (ATLAS / 'js' / 'search.js').read_text(encoding='utf-8')
     assert "inputEl.addEventListener('focus', () => { clearTimeout(blurTimer); ensure(); });" in search
     assert static_import_specifiers(search) == ['./model.js', './tex.js', './searchrank.js']
+
+
+def test_results_and_documents_are_not_fetched_for_the_globe() -> None:
+    # app.js's main() may fetch results.json and documents.json before the first draw only
+    # for an address that opens on their list, and results.json for the page without WebGL.
+    # Everything else asks when it needs them (the browser test proves each still opens).
+    app = (ATLAS / 'js' / 'app.js').read_text(encoding='utf-8')
+    main = app[app.index('async function main()'):]
+    start = main[:main.index('  async function applyState(')]
+    calls = re.findall(r'[^\n]*loader\.get(?:Results|Documents)\b[^\n]*', start)
+    assert [line.strip() for line in calls] == [
+        "results: opening.mode === 'results' ? await loader.getResults() : null,",
+        "documents: opening.mode === 'docs' ? await loader.getDocuments() : null,",
+        'fallbackResults = await loader.getResults();',
+        'loadResults: loader.getResults,',
+        'loadDocuments: loader.getDocuments,',
+        'const [rows, results] = await Promise.all([loader.getSearchEntries(), loader.getResults()]);',
+    ]
+    # The lists draw a note and ask when their data is not there (modes.js).
+    modes = (ATLAS / 'js' / 'modes.js').read_text(encoding='utf-8')
+    assert 'container.appendChild(data && !ctx[data.key] ? renderWaiting(mode) : MODE_RENDERERS[mode]());' in modes
 
 
 def test_the_files_of_the_first_screen_fit_under_the_ceiling() -> None:

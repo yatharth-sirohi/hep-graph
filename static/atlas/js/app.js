@@ -252,9 +252,16 @@ async function main() {
   // is not read until a collaboration or an institution is opened; search.json
   // waits for the first use of the search box (search.init below).
   const [manifest, atlas] = await Promise.all([loader.getManifest(), loader.getAtlas()]);
-  const [resultsBundle, documentsBundle] = await Promise.all([
-    loader.getResults(), loader.getDocuments(),
-  ]);
+  // results.json and documents.json are not part of the first screen either. Each arrives
+  // with the first thing that reads it: a record panel, the Results or Documents list
+  // (modes.js), the search box, a view, the globe's selection for a result (applyEffective)
+  // or the page without WebGL (useFallback). An address that opens on one of the two lists
+  // is given its data before the first draw, as it always was.
+  const opening = state.get();
+  const lists = {
+    results: opening.mode === 'results' ? await loader.getResults() : null,
+    documents: opening.mode === 'docs' ? await loader.getDocuments() : null,
+  };
 
   // Replace the loading text with the fixture-fallback notice, if any, or
   // clear it now that the cold load has actually finished.
@@ -335,13 +342,22 @@ async function main() {
     atlas, index, manifest, getGlobe: () => globeApi, getLocalmap: () => localmap,
   });
 
+  // Without WebGL the page is tables, and one of them lists the results.
+  let fallbackResults = null;
   function renderFallbackIfActive(current) {
     if (!fallbackActive) return;
     const filters = filtersModule.filtersFromState(current);
     const timelineState = current.range ? { range: current.range } : { year: current.year };
     fallback.render(els.fallbackContainer, {
-      atlas, results: resultsBundle, navigate: state.navigate, filters, timelineState, topicIndex, siteExperimentIndex,
+      atlas, results: fallbackResults, navigate: state.navigate, filters, timelineState, topicIndex, siteExperimentIndex,
     });
+  }
+  async function useFallback() {
+    els.globeContainer.classList.add('hidden');
+    els.fallbackContainer.classList.remove('hidden');
+    fallbackResults = await loader.getResults();
+    fallbackActive = true;
+    renderFallbackIfActive(state.get());
   }
 
   // The camera follows the *selection* (applyState -> globeApi.select), which
@@ -394,8 +410,10 @@ async function main() {
   modes.init({
     container: els.modePanel,
     atlas,
-    results: resultsBundle,
-    documents: documentsBundle,
+    results: lists.results,
+    documents: lists.documents,
+    loadResults: loader.getResults,
+    loadDocuments: loader.getDocuments,
     navigate: state.navigate,
     getState: state.get,
     setTimelineYear: (year) => timeline.setYear(year),
@@ -407,13 +425,16 @@ async function main() {
   search.init({
     inputEl: els.searchInput,
     listEl: els.searchResults,
-    load: async () => ({
-      entries: [...await loader.getSearchEntries(), ...viewSearchEntries(atlas)],
-      // Experiments, facilities and results are also found through the research
-      // topic they are filed under (search "Higgs", reach ATLAS, CMS and CERN).
-      atlas,
-      results: resultsBundle.list,
-    }),
+    load: async () => {
+      const [rows, results] = await Promise.all([loader.getSearchEntries(), loader.getResults()]);
+      return {
+        entries: [...rows, ...viewSearchEntries(atlas)],
+        // Experiments, facilities and results are also found through the research
+        // topic they are filed under (search "Higgs", reach ATLAS, CMS and CERN).
+        atlas,
+        results: results.list,
+      };
+    },
     navigate: state.navigate,
   });
 
@@ -430,16 +451,10 @@ async function main() {
       window.addEventListener('resize', () => globeApi.resize());
     } catch (error) {
       window.console.error(error);
-      els.globeContainer.classList.add('hidden');
-      els.fallbackContainer.classList.remove('hidden');
-      fallbackActive = true;
-      renderFallbackIfActive(state.get());
+      await useFallback();
     }
   } else {
-    els.globeContainer.classList.add('hidden');
-    els.fallbackContainer.classList.remove('hidden');
-    fallbackActive = true;
-    renderFallbackIfActive(state.get());
+    await useFallback();
   }
 
   // ---- timeline -------------------------------------------------------
@@ -583,10 +598,11 @@ async function main() {
   // What the globe selects for an open record. A result has no place of its own, but
   // it says where it was done, so the globe goes to that facility and marks it
   // (the panel's "Where:" line names the same place). Anything else is selected as itself.
+  let resultsById = lists.results && lists.results.byId;
   function selectionFor(entity) {
     if (!entity || entity.type === 'map' || entity.type === 'view') return null;
-    if (entity.type === 'result' && resultsBundle.byId) {
-      const result = resultsBundle.byId.get(`result:${entity.slug}`);
+    if (entity.type === 'result' && resultsById) {
+      const result = resultsById.get(`result:${entity.slug}`);
       const facilityId = ((result && result.facility_ids) || []).find((fid) => atlas.facilities[fid]);
       if (facilityId) return facilityId;
     }
@@ -663,6 +679,17 @@ async function main() {
     // (a no-op while it is unchanged). In collaboration mode setCollaboration()
     // below owns the camera, so only the highlight is applied.
     if (globeApi) {
+      if (current.entity && current.entity.type === 'result' && !resultsById) {
+        // The facility of a result is named in results.json, which the record's panel reads too.
+        // A failure is the panel's to report; the globe then has no place to mark.
+        try {
+          resultsById = (await loader.getResults()).byId;
+        } catch (error) {
+          window.console.error(error);
+        }
+        // Another route was opened while it travelled: that call draws everything.
+        if (ticket !== mapTicket) return;
+      }
       const entity = selectionFor(current.entity);
       const cameraOwnedByCollaboration = current.mode === 'collab'
         && !!current.entity && current.entity.type === 'collaboration';

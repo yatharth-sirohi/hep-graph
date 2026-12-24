@@ -6,7 +6,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const zlib = require("node:zlib");
-const { openMenu, clickMenu } = require("./browser_support/atlas_shell.cjs");
+const { openMenu, clickMenu, clickMode } = require("./browser_support/atlas_shell.cjs");
 const { chromium, webkit, firefox } = require("playwright");
 
 const base = process.env.HEP_URL || "http://127.0.0.1:8790";
@@ -25,8 +25,9 @@ const LATER = [
   /three/i, /\/model3d\//, /\/generated\/models\//, /\/generated\/plots\//, /localmap/, /mapstyle/,
   /unlocated/, /\/export\.js/, /exportpaint/, /provenance\.json/, /\/plots\.css/, /\/model3d\.css/,
   /\/(plot|plot-draw|plot-model)\.js/,
-  // The search data waits for the first use of the search box.
-  /\/search\.json/,
+  // The search data waits for the first use of the search box; the results and the documents
+  // for a record, their list, the search or a view.
+  /\/search\.json/, /\/results\.json/, /\/documents\.json/,
 ];
 const PICTURES = ["detector", "beam", "underground", "results"];
 const FAILED = "This part could not be loaded. Check the connection and try again.";
@@ -266,6 +267,55 @@ const FAILED = "This part could not be loaded. Check the connection and try agai
     assert.equal(await second.page.locator("#search-results").isHidden(), true);
     assert.deepEqual(second.errors, []);
     await second.context.close();
+  });
+
+  await record("deferred parts still open: the Results and Documents lists, and a result's place on the globe", async () => {
+    // Results, blocked: the list's heading over the message; Retry draws the list.
+    const { context, page, errors } = await fresh(null);
+    const asked = [];
+    page.on("request", (request) => { if (/\/(results|documents)\.json/.test(request.url())) asked.push(request.url().split("/").pop()); });
+    const net = await gate(page, /\/results\.json/);
+    await page.goto(`${base}/atlas`);
+    await page.locator("#start-card").waitFor();
+    assert.deepEqual(asked, [], "neither is fetched for the first screen");
+    await page.locator('#start-card [data-start-action="globe"]').click();
+    await clickMode(page, "results");
+    const alert = page.locator("#mode-panel [role=alert]");
+    await alert.waitFor();
+    assert.equal(await alert.innerText(), "The results could not be loaded. Check the connection and try again.");
+    assert.equal(await page.locator("#mode-panel h2").innerText(), "Results");
+    assert.equal(await page.locator('#mode-buttons [data-mode="results"]').getAttribute("aria-pressed"), "true");
+    net.blocked = false;
+    await page.locator("#mode-panel").getByRole("button", { name: "Retry" }).click();
+    await page.locator("#results-mode-list li").first().waitFor();
+    assert.match(await page.locator("#results-count").innerText(), /^Showing \d+ of \d+ results$/);
+    assert.equal(await page.locator("#mode-panel h2").count(), 1, "one list, not two");
+    // Documents, held back: the note, then the list in its place.
+    let release;
+    const held = new Promise((resolve) => { release = resolve; });
+    await page.route(/\/documents\.json/, async (route) => { await held; await route.continue(); });
+    await clickMode(page, "docs");
+    const note = page.locator("#mode-panel .loading-note");
+    await note.waitFor();
+    assert.equal(await note.innerText(), "Loading the documents\u2026");
+    assert.equal(await page.locator("#mode-panel h2").innerText(), "Document library");
+    release();
+    await page.locator("#docs-count").waitFor();
+    assert.match(await page.locator("#docs-count").innerText(), /^Showing \d+ of \d+ documents$/);
+    assert.equal(await note.count(), 0);
+    assert.deepEqual(errors, []);
+    await context.close();
+
+    // An address that opens on the list is drawn with it, and a result still marks its laboratory.
+    const direct = await fresh("/atlas?m=results");
+    await direct.page.locator("#results-mode-list li").first().waitFor();
+    assert.equal(await direct.page.locator("#mode-panel .loading-note").count(), 0);
+    await direct.context.close();
+    const result = await fresh("/atlas/result/atlas-higgs-observation-2012");
+    await result.page.waitForFunction(() => [...document.querySelectorAll(".atlas-marker.is-selected")]
+      .some((el) => /CERN/.test(el.getAttribute("aria-label") || "")));
+    assert.deepEqual(result.errors, []);
+    await result.context.close();
   });
 
   await browser.close();

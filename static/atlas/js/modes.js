@@ -1,6 +1,10 @@
 // modes.js — the browsing modes that sit beside the default globe view: a
 // research-topic tree, a filterable results list, the document library and the
 // list of guided tours. Each renders into the #mode-panel container.
+//
+// results.json and documents.json are not fetched with the first screen. A list whose
+// data is not here yet opens on a note, asks for it (ctx.loadResults, ctx.loadDocuments)
+// and is drawn when it arrives; a failure says so with a Retry, as the tours list does.
 
 import { titleCase, fmtDate, buildIndex } from './model.js';
 import * as loader from './loader.js';
@@ -10,7 +14,7 @@ import { RESULT_TYPE_HELP, RESULT_BANDS, compareLandmarksFirst, resultBand } fro
 import { isPlainClick, routeHref } from './address.js';
 import { readableName } from './tex.js';
 
-let ctx = null; // { container, atlas, results, documents, navigate, getState, setTimelineYear }
+let ctx = null; // { container, atlas, results, documents, loadResults, loadDocuments, navigate, getState, setTimelineYear }
 // Flat id->record index over atlas.json (same groups buildIndex covers:
 // facilities/sites/accelerators/beamlines/experiments/detectors/
 // collaborations/topics), built once per init() and reused to resolve a
@@ -645,6 +649,50 @@ const MODE_RENDERERS = {
   topic: renderTopicMode, results: renderResultsMode, docs: renderDocsMode, tours: renderToursMode,
 };
 
+// The lists drawn from a bundle that may not be here yet: where it is kept on `ctx`, what
+// fetches it, and the heading and words to show meanwhile.
+const MODE_DATA = {
+  results: { key: 'results', load: 'loadResults', title: 'Results', noun: 'results' },
+  docs: { key: 'documents', load: 'loadDocuments', title: 'Document library', noun: 'documents' },
+};
+
+/** The list's own heading over a note, until its data arrives and the list replaces it. */
+function renderWaiting(mode) {
+  const { container } = ctx;
+  const data = MODE_DATA[mode];
+  const body = h('div', { class: 'mode-body' }, h('h2', {}, data.title));
+  const note = h('div', {});
+  body.appendChild(note);
+
+  async function fill() {
+    note.replaceChildren(h('p', { class: 'loading-note', role: 'status' }, `Loading the ${data.noun}\u2026`));
+    try {
+      ctx[data.key] = await ctx[data.load]();
+    } catch (error) {
+      if (!body.isConnected) return;
+      const retry = h('button', { type: 'button', class: 'text-btn' }, 'Retry');
+      retry.addEventListener('click', fill);
+      note.replaceChildren(h('p', { class: 'error-note', role: 'alert' }, `The ${data.noun} could not be loaded. Check the connection and try again.`), retry);
+      return;
+    }
+    // Left for another list, or closed, while it travelled: that one is on screen now.
+    if (!body.isConnected || lastMode !== mode) return;
+    // Focus that was on this heading (the Start card puts it there) stays on the list's.
+    const held = body.contains(document.activeElement);
+    container.replaceChildren(MODE_RENDERERS[mode]());
+    if (held) {
+      const heading = container.querySelector('h2');
+      if (heading) {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  fill();
+  return body;
+}
+
 // §23 "focus returning to the trigger" — same contract as panels.js's
 // openerElement: capture whatever was focused (the Topics/Results/Documents
 // button) only on a real mode change, restore it when the mode panel closes
@@ -681,5 +729,6 @@ export function show(mode, current = null) {
   }
   container.classList.remove('hidden');
   container.innerHTML = '';
-  container.appendChild(MODE_RENDERERS[mode]());
+  const data = MODE_DATA[mode];
+  container.appendChild(data && !ctx[data.key] ? renderWaiting(mode) : MODE_RENDERERS[mode]());
 }
