@@ -156,7 +156,8 @@ Size M. Helps: newcomer, physicist. State: on branch `wp/VC` (data part being fi
 Evidence: `static/atlas/js/model3d/describe.js` line 13 has one label for every template (the same on
 `wp/MJ`), while the list beside it is headed "Parts, along the beam" and, on the models branches, the
 slider is labelled "Place along the beam"; `reports/verify-F6d-1.json`. See `/atlas/view/model/lhcb`.
-Size S. Helps: newcomer, teacher. State: open.
+Size S. Helps: newcomer, teacher. State: on branch `wp/MI` (`4ea7c7d4`): spectrometers say "Walk along the
+beam".
 
 **1.9 ATLAS's inner barrel muon layer is drawn through the small end-cap wheel.** **[first ten]**
 Evidence: `data/atlas/models/atlas.json` (the same on `wp/MJ`): the three barrel layers have `z_from` and
