@@ -1493,3 +1493,23 @@ def test_the_flat_drawing_shows_both_of_two_units(atlas):
 def test_two_units_are_drawn_the_same_in_both_languages():
     got = node("console.log(JSON.stringify([S.hexGrid(2, 100), S.squareGrid(2, 100)]));", None)
     assert got == [[[0, -50], [0, 50]]] * 2
+
+
+# ------------------------------------------------ small models beside a person
+
+@pytest.mark.parametrize("width, tall, words", [
+    (0.03, 0.03, "is small enough to hold in one hand"), (0.2, 0.1, "is small enough to hold in two hands"),
+    (2, 0.2, "stands lower than a 1.8 m person's knee"), (0.5, 0.5, "comes up to about a 1.8 m person's knee"),
+    (0.8, 0.8, "comes up to about a 1.8 m person's thigh"), (1, 1, "comes up to about a 1.8 m person's waist"),
+    (1.3, 1.3, "comes up to about a 1.8 m person's chest"), (1.8, 1.8, "is about as tall as a 1.8 m person"),
+    (2.4, 2.4, "is a little taller than a 1.8 m person"),
+])
+def test_a_small_model_is_compared_truthfully(atlas, width, tall, words):
+    rec = outline_record()
+    rec["layers"] = [layer("small", "box", {"width": q(width), "height": q(tall), "length": q(width)}, "support")]
+    assert built(atlas, rec)["text"].endswith(f"The whole model {words}.")
+
+
+def test_a_large_model_keeps_its_share_of_the_way_up(atlas):
+    rec = outline_record()  # 12 m across
+    assert built(atlas, rec)["text"].endswith("A 1.8 m person would reach about one seventh of the way up.")

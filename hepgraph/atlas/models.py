@@ -1888,13 +1888,33 @@ def describe(bundle: dict) -> str:
         else:
             sentences.append(f'{layer["name"]} ({role}): {_layer_words(layer, geoms, template)}.')
     if template not in ('string-array', 'surface-array'):
-        ratio = (bundle['bounds']['max'][1] - bundle['frame']['floor_y']) / 1.8
-        if ratio < 1.5:
-            sentences.append('A 1.8 m person is about as tall as the whole model, or taller.')
-        else:
-            share = _ORDINALS.get(round(ratio), f'1/{round(ratio):,}')
-            sentences.append(f'A 1.8 m person would reach about {share} of the way up.')
+        sentences.append(_beside_a_person(bundle))
     return ' '.join(sentences)
+
+
+# Below each height in metres, where a model that tall comes to on a 1.8 m person.
+_UP_TO = ((0.45, 'stands lower than a 1.8 m person\'s knee'),
+          (0.65, 'comes up to about a 1.8 m person\'s knee'),
+          (0.9, 'comes up to about a 1.8 m person\'s thigh'),
+          (1.15, 'comes up to about a 1.8 m person\'s waist'),
+          (1.5, 'comes up to about a 1.8 m person\'s chest'),
+          (2.1, 'is about as tall as a 1.8 m person'),
+          (2.7, 'is a little taller than a 1.8 m person'))
+
+
+def _beside_a_person(bundle: dict) -> str:
+    """How the model compares with a person, or with a hand, true at every size."""
+    height = bundle['bounds']['max'][1] - bundle['frame']['floor_y']
+    largest = max(high - low for low, high in zip(bundle['bounds']['min'], bundle['bounds']['max']))
+    if largest <= 0.1:
+        return 'The whole model is small enough to hold in one hand.'
+    if largest <= 0.3:
+        return 'The whole model is small enough to hold in two hands.'
+    for limit, words in _UP_TO:
+        if height < limit:
+            return f'The whole model {words}.'
+    ratio = round(height / 1.8)
+    return f'A 1.8 m person would reach about {_ORDINALS.get(ratio, f"1/{ratio:,}")} of the way up.'
 
 
 def _group_words(group: str, members: list, geoms: dict, origin: str, template: str) -> str:
