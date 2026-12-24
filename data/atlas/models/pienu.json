@@ -1,0 +1,67 @@
+{
+  "configuration": {
+    "sources": [
+      "src:precision-2-pienu-status-2015-arxiv-1509-08437"
+    ],
+    "text": "One part, not the whole detector: the large sodium iodide crystal of the PIENU calorimeter."
+  },
+  "detector_id": "detector:pienu",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the crystal"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "48 cm",
+          "locator": "arXiv:1509.08437, detector description",
+          "note": "The single sodium iodide crystal, not the whole detector.",
+          "quote": "single NaI(Tl) crystal calorimeter (48 cm diameter × 48 cm width)",
+          "sources": [
+            "src:precision-2-pienu-status-2015-arxiv-1509-08437"
+          ],
+          "unit": "cm",
+          "value": 48,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "48 cm",
+          "locator": "arXiv:1509.08437, detector description",
+          "note": "The single sodium iodide crystal, not the whole detector.",
+          "quote": "single NaI(Tl) crystal calorimeter (48 cm diameter × 48 cm width)",
+          "sources": [
+            "src:precision-2-pienu-status-2015-arxiv-1509-08437"
+          ],
+          "unit": "cm",
+          "value": 48,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "nai-crystal",
+      "name": "NaI(Tl) crystal",
+      "role": "em_calorimeter",
+      "shape": "tube",
+      "what": "One large crystal that flashes when a positron enters it, to measure the positron's energy."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Beam counters, wire chambers and pure CsI crystals",
+      "reason": "No printed size for the whole detector was found, so only this part is drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "pienu",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}
