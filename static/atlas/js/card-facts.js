@@ -122,6 +122,8 @@ export function figureOf(q, { keepUnit = false } = {}) {
 const sourced = (key, label, q, pointer, extra = {}, options = {}) => {
   const f = figureOf(q, options);
   if (!f) return null;
+  // A height measured from the WGS-84 ellipsoid (a GPS figure) is not one above the sea.
+  if (label === 'above sea level' && /ellipsoid/i.test(q.display || '')) label = 'above the WGS-84 ellipsoid';
   // Not "aperture (aperture)".
   if (f.note && label.toLowerCase().includes(f.note.toLowerCase())) f.note = '';
   return { key, label, kind: 'sourced', pointer, ...f, ...extra };
@@ -132,8 +134,9 @@ const date = (key, year, label, extra = {}) => (year
   ? { key, figure: String(year), unit: '', label, kind: 'date', detail: '', ...extra } : null);
 const derived = (key, figure, label, detail, unit = '') => ({ key, figure, unit, label, kind: 'derived', detail });
 
+const bare = (figure) => figure.replace(/^(?:≈|over |about |almost )/, '');
 /** Whether two facts print the same number: one card never says it twice. */
-const sameNumber = (a, b) => Boolean(a && b) && a.unit === b.unit && a.figure.replace('≈', '') === b.figure.replace('≈', '');
+const sameNumber = (a, b) => Boolean(a && b) && a.unit === b.unit && bare(a.figure) === bare(b.figure);
 const unlessShown = (fact, shown) => (shown.some((other) => sameNumber(other, fact)) ? null : fact);
 // Countries that take "the" after "in".
 const THE = new Set(['AE', 'GB', 'NL', 'PH', 'US']);
@@ -163,11 +166,14 @@ export function joinsOf(atlas, results = NONE, documents = NONE) {
 
 // ---- lifecycle --------------------------------------------------------------
 const TOOK_DATA = new Set(['active']);
+/** An interval of the laboratory that stood here before this one (the SNO cavern before
+ * SNOLAB). It dates the place on the year slider, not this laboratory on its card. */
+const earlier = (iv) => /^Predecessor:/.test(iv.label || '');
 /** The first lifecycle interval that says the thing ran, with its pointer. */
 function firstRun(record) {
   let best = null;
   (record.intervals || []).forEach((iv, i) => {
-    if (!TOOK_DATA.has(iv.status) || (iv.start && iv.start.planned)) return;
+    if (!TOOK_DATA.has(iv.status) || (iv.start && iv.start.planned) || earlier(iv)) return;
     const y = yearOf(iv.start);
     if (y && (!best || y < best.year)) best = { year: y, pointer: `/intervals/${i}` };
   });
@@ -176,7 +182,7 @@ function firstRun(record) {
 function firstStart(record) {
   let best = null;
   (record.intervals || []).forEach((iv, i) => {
-    if (iv.start && iv.start.planned) return;
+    if ((iv.start && iv.start.planned) || earlier(iv)) return;
     const y = yearOf(iv.start);
     if (y && (!best || y < best.year)) best = { year: y, pointer: `/intervals/${i}`, status: iv.status };
   });
@@ -201,7 +207,9 @@ function intervalDate(record, key, found, label) {
 }
 function startFact(record, word) {
   const run = firstRun(record);
-  if (run) return intervalDate(record, 'start', run, word);
+  // MIT is older than its campus here (and than the years the Atlas can date): not "operating from 1916".
+  const moved = run && /^Moved here:/.test(record.intervals[run.pointer.split('/')[2]].label || '');
+  if (run) return intervalDate(record, 'start', run, moved ? 'on this site from' : word);
   const start = firstStart(record);
   if (start) return intervalDate(record, 'start', start, STARTED[start.status] || 'first recorded');
   const plan = firstPlan(record);
@@ -266,12 +274,15 @@ const PROPER = /^(?:Bevatron|Cherenkov|Fly|Gd|Ge|Grande|Higgs|Low Background Cha
 const lower = (label) => (/^[A-Z][a-z]+(?=$|[\s:,]|-[a-z])/.test(label) && !PROPER.test(label)
   ? label[0].toLowerCase() + label.slice(1) : label);
 
-/** A collaboration's own headline count. The bundle keeps the bare number, not whether the source
- * rounded it ("over 5500"), so a round hundred is printed as approximate; the quote says the rest. */
+/** A collaboration's own headline count, with the "over", "about" or "almost" its source
+ * puts on it. A round hundred with no such word is still printed as approximate. */
 function headline(key, label, m) {
-  const n = m[`${{ members: 'member', institutions: 'institution', countries: 'country' }[key]}_count`];
-  return { key, figure: `${key !== 'countries' && n >= 100 && n % 100 === 0 ? '≈' : ''}${n.toLocaleString('en-US')}`, unit: '', label, kind: 'sourced',
-    pointer: `/membership/${{ members: 'member', institutions: 'institution', countries: 'country' }[key]}_count`,
+  const field = `${{ members: 'member', institutions: 'institution', countries: 'country' }[key]}_count`;
+  const n = m[field];
+  const word = m.qualifiers && m.qualifiers[field];
+  const lead = word ? `${word} ` : (key !== 'countries' && n >= 100 && n % 100 === 0 ? '≈' : '');
+  return { key, figure: `${lead}${n.toLocaleString('en-US')}`, unit: '', label, kind: 'sourced',
+    pointer: `/membership/${field}`,
     detail: m.as_of ? `The collaboration's own count, as of ${m.as_of}` : "The collaboration's own count" };
 }
 

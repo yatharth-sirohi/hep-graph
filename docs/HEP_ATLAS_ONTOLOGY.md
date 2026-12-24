@@ -151,8 +151,11 @@ listed experiment's earliest commissioning/active start error; result dated
 after build date error; future date without `planned` error; `verified_at`
 earlier than a non-planned date in the same value error; membership
 `start`/`end` > `as_of` error; `known_since ≤ known_until ≤ as_of` error;
-warn: hull gap ≥ 12 months, `active` before `construction`, experiment before
-its facility's founding, experiment active while no listed accelerator/beamline
+warn: hull gap ≥ 12 months, `active` before `construction`, experiment at a
+facility (in any role, from the role's own `start` where it has one) before the
+facility's first dated interval (a laboratory that stood there earlier is an
+interval of the facility whose `label` begins `Predecessor:`; one founded elsewhere
+begins `Moved here:`, and its card says "on this site from"), experiment active while no listed accelerator/beamline
 is active, membership `end: null` for a completed collaboration (clamped at
 build), build date − `verified_at` > 18 months, `approx` on a day-precision
 date, `planned` date passed without a non-planned interval, membership row
@@ -1237,6 +1240,12 @@ recommended keys per class in Appendix A), `subsystems: [{"name", "description":
 `membership: {"as_of": "2026-09", "evidence_class": <§5>, "institution_count": S(int), "country_count": S(int), "member_count": S(int), "roster_source_ids": [...]}`,
 `leadership: [{"role": "spokesperson", "person_id", "start", "end", "sources"}]`
 (optional, sourced), `host_facility_id`, `host_site_id`.
+
+Each of the three counts takes an optional `qualifier`: `over`, `about` or
+`almost`, as its quote says ("over 5500", "about 240 people", "1500+"). The
+validator rule `count-qualifier` fails where the quote and the field disagree. The
+build writes them as `membership.qualifiers`, and every page prints the word before
+the number.
 
 Institution memberships are **not** embedded here; see §3.11.
 

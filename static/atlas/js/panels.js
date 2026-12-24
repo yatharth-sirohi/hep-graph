@@ -1187,6 +1187,12 @@ function rosterCountLabel(membership) {
     : `${confirmed} confirmed institutions (+${undated} undated)${asOf}`;
 }
 
+/** A collaboration's own count, after the "over" or "about" its source puts on it. */
+function ownCount(membership, field) {
+  const word = membership && membership.qualifiers && membership.qualifiers[field];
+  return word ? `${word} ${membership[field]}` : membership && membership[field];
+}
+
 async function renderCollaboration(id, timelineState) {
   const collab = ATLAS.collaborations[id];
   if (!collab) return emptyNote('Unknown collaboration.');
@@ -1236,8 +1242,8 @@ async function renderCollaboration(id, timelineState) {
     sections.add('Membership', [
       h('p', { class: 'membership-count' }, rosterCountLabel(membership)),
       keyValueList([
-        ['Institutions (collaboration’s own count)', collab.membership && collab.membership.institution_count],
-        ['Countries (collaboration’s own count)', collab.membership && collab.membership.country_count],
+        ['Institutions (collaboration’s own count)', ownCount(collab.membership, 'institution_count')],
+        ['Countries (collaboration’s own count)', ownCount(collab.membership, 'country_count')],
         ['As of', collab.membership && collab.membership.as_of],
       ]),
     ]);

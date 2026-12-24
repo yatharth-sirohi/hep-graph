@@ -78,7 +78,7 @@ export function chooseUnit(dimension, values, cap = null) {
 }
 
 const PREFIXES = '(?:(?:at least|about|around|approximately|up to|over|under|roughly|more than|less than)\\s+|[~≈<>≤≥]\\s*)';
-const SIMPLE = new RegExp(`^(${PREFIXES})?(\\d[\\d,]*(?:\\.\\d+)?)\\s*([^\\s\\d,;()]+)$`, 'i');
+const SIMPLE = new RegExp(`^(${PREFIXES})?(\\d[\\d,]*(?:\\.\\d+)?)\\s*([^\\s\\d,;()]+)(\\s+\\([^()\\d]*shield[^()\\d]*\\))?$`, 'i');
 
 /**
  * `{ prefix, number, unit }` when the record's own wording of a quantity is exactly one
@@ -92,7 +92,8 @@ export function parseSimpleDisplay(quantity) {
   if (!match) return null;
   const number = Number(match[2].replace(/,/g, ''));
   if (!Number.isFinite(number) || number !== quantity.value || match[3] !== quantity.unit) return null;
-  return { prefix: (match[1] || '').trim(), number, unit: match[3] };
+  // "(neutron shield)" says whose size it is: kept, so a converted figure says it too.
+  return { prefix: (match[1] || '').trim(), number, unit: match[3], suffix: match[4] || '' };
 }
 
 /** "at least 10 kt", "~295 km", "17,500 t": the prefix, the figure, the unit. */

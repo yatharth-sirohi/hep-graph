@@ -137,6 +137,10 @@ function leftOutWhy(record) {
   return keys.some((key) => INNER_KEY.test(key)) ? 'inner' : 'none';
 }
 
+// Where a record's size is a shield's and not the detector's, its wording says so in
+// brackets ("505 cm (neutron shield)"), and the line-up writes that under the shape.
+const shieldPart = (quantity) => (/\(([^()]*shield[^()]*)\)$/i.exec(quantity.display) || [])[1] || null;
+
 /** How one record is drawn (shape, part, width, height, inner), or null. */
 export function lineupEntry(record, roster = ROSTER) {
   if (!record || record.id === ICECUBE.id) return null;
@@ -152,7 +156,7 @@ export function lineupEntry(record, roster = ROSTER) {
       // An inner outline that is missing or larger than the outer one is left out, not guessed.
       if (iw && ih && iw.metres <= width.metres && ih.metres <= height.metres) inner = { width: iw, height: ih, part: rule.inner.part, shape: rule.inner.shape || rule.shape };
     }
-    return { id: record.id, label, record, shape: rule.shape, part: rule.part || null, width, height, inner };
+    return { id: record.id, label, record, shape: rule.shape, part: rule.part || shieldPart(width) || shieldPart(height), width, height, inner };
   };
   const listed = roster.find((entry) => entry.id === record.id);
   if (listed) {

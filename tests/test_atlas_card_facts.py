@@ -388,3 +388,49 @@ def test_labels_read_as_english(cards):
     assert not [t for t in labels if re.search(r" in (United |Netherlands|Philippines)", t)]
     # Names keep every capital; a detector not yet built has not "stood" anywhere.
     assert not [t for t in labels if re.match(r"(low Background|nuclear Track|technical Run)|places? it has stood", t)]
+
+
+def test_an_earlier_laboratory_does_not_date_the_card(built, cards):
+    """SNOLAB and SURF carry the laboratory that stood there before them (for the year slider);
+    their own cards still say when they themselves began."""
+    for facility, year in (("facility:snolab", "2011"), ("facility:surf", "2007")):
+        labels = [i.get("label", "") for i in built["atlas.json"]["facilities"][facility]["intervals"]]
+        assert any(label.startswith("Predecessor:") for label in labels), facility
+        start = [f for f in cards["types"]["facility"][facility] if f["key"] == "start"]
+        assert [(f["figure"], f["label"]) for f in start] == [(year, "operating from")], facility
+
+
+def test_the_year_mit_moved_to_its_campus_is_not_the_year_it_began(cards):
+    start = [f for f in cards["types"]["facility"]["facility:mit"] if f["key"] == "start"]
+    assert [(f["figure"], f["label"]) for f in start] == [("1916", "on this site from")]
+
+
+def test_a_shields_size_is_named_as_the_shields_on_the_card(cards):
+    """Backlog 1.14: the card printed "300 cm long" for the frame of a shield."""
+    for record, labels, word in (("detector:cosine-100", {"long"}, "shield frame"),
+                                 ("detector:ardm", {"high"}, "neutron shield"),
+                                 ("detector:pandax-i", {"high"}, "passive shield")):
+        facts = [f for f in cards["types"]["detector"][record] if f["label"] in ("long", "wide", "high")]
+        assert labels <= {f["label"] for f in facts}, (record, facts)
+        assert {f["note"] for f in facts} == {word}, (record, facts)
+
+
+def test_a_hedged_count_is_not_printed_as_exact(cards):
+    """Backlog 1.11: "over 5500" read "≈5,500" and "about 1565" read "1,565"."""
+    for record, key, figure in (("collaboration:atlas", "members", "over 5,500"),
+                                ("collaboration:lhcb", "members", "about 1,565"),
+                                ("collaboration:alice", "members", "almost 2,000"),
+                                ("collaboration:super-kamiokande", "institutions", "about 60"),
+                                ("collaboration:delphi", "members", "about 550"),
+                                ("collaboration:next", "institutions", "over 20"),
+                                ("collaboration:belle", "institutions", "over 60")):
+        facts = {f["key"]: f["figure"] for f in cards["types"]["collaboration"][record]}
+        assert facts[key] == figure, (record, facts)
+
+
+def test_a_gps_height_is_not_called_height_above_sea_level(cards):
+    """Backlog 1.12: Super-Kamiokande's 370 m is above the WGS-84 ellipsoid."""
+    card = cards["types"]["site"]["site:kamioka-mozumi-mine-super-kamiokande"]
+    fact = next(f for f in card if f["figure"] == "370")
+    assert fact["label"] == "above the WGS-84 ellipsoid" and not fact["note"], fact
+    assert any(f["label"] == "above sea level" for facts in cards["types"]["site"].values() for f in facts)

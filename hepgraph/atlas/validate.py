@@ -960,6 +960,25 @@ def check_quantities(ctx: _Context) -> Iterator[Finding]:
                               f'{(ratio - 1) * 100:.1f} % (A21 warns above 5 %)')
 
 
+def check_count_qualifiers(ctx: _Context) -> Iterator[Finding]:
+    """§3.7: a collaboration count whose quote says "over", "about" or "almost" carries
+    that word in `qualifier`, so that no card prints the number as exact."""
+    for entity_type, entity_id, record in ctx.atlas.iter_entities():
+        if entity_type != 'collaboration':
+            continue
+        membership = record.get('membership') or {}
+        for key in schema.COUNT_KEYS:
+            node = membership.get(key)
+            if not isinstance(node, dict) or not isinstance(node.get('value'), int):
+                continue
+            quoted = schema.quoted_qualifier(node['value'], node.get('quote') or '')
+            if node.get('qualifier') != quoted:
+                yield Finding(ERROR, 'count-qualifier', ctx.path_of(entity_id), entity_id,
+                              _pointer('membership', key, 'qualifier'),
+                              f'the quote hedges {node["value"]} as {quoted!r}, `qualifier` '
+                              f'is {node.get("qualifier")!r} (§3.7)')
+
+
 def check_sourced_values(ctx: _Context) -> Iterator[Finding]:
     """§2.1 / A17: every sourced value cites at least one source, explains a
     `confidence` other than `verified`, and backs a `verified` value with a
@@ -1325,26 +1344,30 @@ def _check_planned_dates_passed(ctx: _Context, path: str, entity_id: str,
 
 
 def _check_experiment_timeline(ctx: _Context) -> Iterator[Finding]:
-    """A12: an experiment older than its host facility, or `active` in a month
-    when none of its accelerators or beamlines is."""
+    """A12: an experiment at a laboratory before the laboratory's first recorded
+    date, or `active` in a month when none of its accelerators or beamlines is."""
     for entity_id, record in sorted(ctx.atlas.by_type('experiment').items()):
         path = ctx.path_of(entity_id)
         starts = [schema.lo(row.get('start')) for row in _intervals(record)]
         starts = [day for day in starts if day is not None]
         if starts:
+            # Every laboratory link, from the later of the experiment's start and
+            # the link's own: the year slider never shows one before the other.
             for role in record.get('facility_roles') or []:
-                if not isinstance(role, dict) or role.get('role') != 'host':
+                if not isinstance(role, dict):
                     continue
                 facility = ctx.resolve(role.get('facility_id'))
                 if facility is None:
                     continue
                 founded = [schema.lo(row.get('start')) for row in _intervals(facility)]
                 founded = [day for day in founded if day is not None]
-                if founded and min(starts) < min(founded):
+                since = schema.lo(role.get('start'))
+                begins = max(min(starts), since) if since is not None else min(starts)
+                if founded and begins < min(founded):
                     yield Finding(WARNING, 'experiment-before-facility', path, entity_id,
                                   _pointer('intervals'),
-                                  f'A12: the experiment starts {min(starts).isoformat()}, before '
-                                  f'its host facility {facility.get("id")} '
+                                  f'A12: the experiment is at {facility.get("id")} from '
+                                  f'{begins.isoformat()}, before that facility\'s first date '
                                   f'({min(founded).isoformat()})')
         beams: set[int] = set()
         for field_name in ('accelerator_ids', 'beamline_ids'):
@@ -3038,6 +3061,7 @@ CHECKS = (
     check_dates,
     check_verified_at_order,
     check_result_dates,
+    check_count_qualifiers,
     check_membership_dates,
     check_timeline_warnings,
     check_status_matches_state,
