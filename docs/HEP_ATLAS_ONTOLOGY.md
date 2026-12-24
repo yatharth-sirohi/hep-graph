@@ -562,7 +562,7 @@ quantity in T, `region` a layer id, `kind` `solenoid`, `dipole`, `toroid` or
 calorimeters before the muon system; a model without it cannot be used to fire a
 particle) and `draws` (`schema.MODEL_DRAWS`: `whole`, the whole detector's
 outline; `outer_structure`, its outermost structure such as a yoke, outer tank or
-shield; `main_volume`, its main sensitive volume; `part`, one inner part). `draws`
+shield; `main_volume`, its main sensitive volume; `part`, one part of it). `draws`
 is in the bundle and the index; the gallery shows it on each card and can group
 and count by it; the model's subtitle, description and page description say it.
 In a `shell` of one `support` layer drawing `whole` or `outer_structure`, the

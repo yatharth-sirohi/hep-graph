@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import copy
 import datetime as dt
+import hashlib
 import json
 import math
 import re
@@ -659,10 +660,10 @@ def test_model_pages_wait_for_the_viewer(atlas, monkeypatch):
                                           | {f"view/model/{slug}" for slug in atlas.models if slug != models.WAYPOINTS_SLUG})
     assert models.pages(bundles)["view/model/hyper-kamiokande"] == (
         "Hyper-Kamiokande detector, inside and out",
-        "68 m across, 71 m tall. Turn it, cut it open and see what each part does.")
+        "68 m across, 71 m tall. The whole detector's outline. Turn it, cut it open and see what each part does.")
     # an approximate size opens the sentence with a capital
     bundles["models/index.json"]["models"]["hyper-kamiokande"]["size_text"] = "about 68 m across"
-    assert models.pages(bundles)["view/model/hyper-kamiokande"][1].startswith("About 68 m across. Turn it")
+    assert models.pages(bundles)["view/model/hyper-kamiokande"][1].startswith("About 68 m across. The whole detector's outline.")
 
 
 # ------------------------------------------------------- published positions
@@ -1593,3 +1594,54 @@ def test_junos_top_tracker_stands_45_m_above_the_pool_floor(atlas):
     assert models.geom_bounds(by_id["top-tracker"]["geom"])[0][1] - inside == pytest.approx(45)
     assert "its lowest point 45 m above the bottom of the water pool." in out["text"]
     assert not [n for n in out["not_drawn"] if n["name"] == "Top Tracker"]
+
+
+FLAGSHIP_MODELS = ("atlas", "cms", "alice", "lhcb", "super-kamiokande", "juno", "dune-far-detector-1", "lz",
+                   "nova-far-detector", "icecube", "katrin", "pierre-auger-observatory")
+
+
+def _shells(atlas) -> dict:
+    return {slug: record for slug, record in atlas.models.items()
+            if record["type"] == "detector_model" and slug not in FLAGSHIP_MODELS}
+
+
+def _quotes(node, detector):
+    """Every quote a model rests on: its own, and those of the detector specs it reads."""
+    if isinstance(node, dict):
+        if "from_spec" in node:
+            yield detector["specs"][node["from_spec"]].get("quote", "")
+        if node.get("quote"):
+            yield node["quote"]
+        node = list(node.values())
+    if isinstance(node, list):
+        for item in node:
+            yield from _quotes(item, detector)
+
+
+def test_flagships_and_shell_count(atlas):
+    """The twelve flagships are layered; every other model says what it draws, and at least
+    100 draw the whole detector, its outermost structure or its main sensitive volume. A
+    shell of one part is not counted (DECISIONS 27)."""
+    assert [atlas.models[slug]["level"] for slug in FLAGSHIP_MODELS] == ["layered"] * 12
+    shells = _shells(atlas)
+    assert sorted(slug for slug, record in shells.items() if record.get("draws") not in schema.MODEL_DRAWS) == []
+    # only a shell whose quotes the quote checker found counts (BUILD_PLAN correction 44)
+    # or the reviewer signed it off
+    report = json.loads((ROOT / "tests" / "fixtures" / "atlas_shell_quote_check.json").read_text())
+    checked = [slug for slug, record in shells.items()
+               if slug in report["signed_off"] or {hashlib.sha1(quote.encode()).hexdigest()[:12]
+                   for quote in _quotes(record, atlas.get(f"detector:{slug}"))} <= set(report["verified"].get(slug, ()))]
+    parts = [slug for slug in checked if shells[slug]["draws"] == "part"]
+    counted = len(checked) - len(parts)
+    said = f"{counted} shells count, {len(parts)} draw one part only, {len(shells) - len(checked)} unchecked"
+    print(said)
+    assert counted >= 100, said
+
+
+def test_a_shell_of_one_part_says_it_is_not_the_whole_detector(atlas):
+    """The words a reader meets first under "Which version" name the part and say so."""
+    said = {slug: record["configuration"]["text"] for slug, record in _shells(atlas).items()
+            if record["draws"] == "part"}
+    assert said
+    assert sorted(slug for slug, text in said.items()
+                  if not re.match(r"One [^.:]*, not the whole (detector|apparatus):", text)) == []

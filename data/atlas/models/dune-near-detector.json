@@ -3,9 +3,10 @@
     "sources": [
       "src:dune-nd-cdr"
     ],
-    "text": "Shows one part of the near detector only: the proposed liquid-argon part (ND-LAr), as in the 2021 conceptual design report."
+    "text": "One part of the DUNE near detector, not the whole detector: the proposed liquid-argon part (ND-LAr). As in the 2021 conceptual design report."
   },
   "detector_id": "detector:dune-near-detector",
+  "draws": "part",
   "field": [],
   "frame": {
     "origin": "The middle of the liquid-argon active volume"

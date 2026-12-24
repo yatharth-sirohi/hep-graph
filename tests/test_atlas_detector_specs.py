@@ -205,27 +205,6 @@ def test_model_outer_sizes_are_detector_specs() -> None:
             assert spec and spec.get("sources") and (spec.get("quote") or spec.get("note")), where
 
 
-# Papers a model cites that no document record of its detector carries yet (correction 18
-# covers every model): the record is missing, or names the experiment and not the detector.
-# The shell review (S6) owns these; a later package adds the documents. baikal-gvd, cupid,
-# p-one and ua1 arrived with the last shell batches: CUPID and UA1 cite a paper that is a
-# document of another detector only.
-PAPERS_WITHOUT_A_DOCUMENT = {
-    ("baikal-gvd", "src:astro-neutrino-baikal-gvd-status-2023-paper"),
-    ("belle", "src:belle2-tdr-2010"),
-    ("cangaroo-iii", "src:c2-gr-cangaroo-iii-status-arxiv-2001"),
-    ("cupid", "src:cuore-cryostat-paper-2019"),
-    ("icecube-deepcore", "src:icecube-detector-paper-jinst-2017"),
-    ("l3", "src:colliders-lhc-alice-detector-jinst-2008"),
-    ("meg-ii", "src:rf07-meg-ii-design-arxiv-1801-04688"),
-    ("p-one", "src:astro-neutrino-p-one-straw-site-characterization-2021"),
-    ("panda", "src:panda-magnet-tdr-arxiv-2009"),
-    ("sctf", "src:colliders2-sctf-cdr-part1"),
-    ("spd-nica", "src:hadron2-spd-tdr-arxiv-2024"),
-    ("ua1", "src:t2k-nim-2011"),
-}
-
-
 def test_model_papers_are_documents() -> None:
     documents = [_read(path) for path in (DATA / "documents").glob("*.json")]
     for model in _models():
@@ -233,9 +212,6 @@ def test_model_papers_are_documents() -> None:
         for source_id in set(_walk_sources(model)):
             source = _read(DATA / "sources" / f"{source_id.split(':')[1]}.json")
             if source.get("source_type") not in ("detector_paper", "design_report"):
-                continue
-            if (model["slug"], source_id) in PAPERS_WITHOUT_A_DOCUMENT:
-                assert model["slug"] not in FLAGSHIPS
                 continue
             ref = {(k, v) for k, v in (source.get("reference") or {}).items() if k in ("doi", "arxiv")}
             assert any(d.get("source_id") == source_id or ref & set((d.get("reference") or {}).items())

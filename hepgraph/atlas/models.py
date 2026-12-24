@@ -34,7 +34,7 @@ ROLE_LABELS: dict[str, str] = {
 # What a model's `draws` is said as (model3d/describe.js has the same; a test compares).
 DRAWS_WORDS: dict[str, str] = {
     'whole': "The whole detector's outline", 'outer_structure': "The detector's outermost structure",
-    'main_volume': 'The main sensitive volume', 'part': 'One inner part of the detector',
+    'main_volume': 'The main sensitive volume', 'part': 'One part of the detector',
 }
 # In a shell of one `support` layer that is the whole outline, the legend says this instead.
 OUTLINE_ROLE_WORDS = {'whole': "Whole detector's outline", 'outer_structure': 'Outermost structure'}
