@@ -46,16 +46,19 @@ const simplified = (shift) => [
 
 export async function mount(ctx) {
   const { host, loader } = ctx;
-  host.body.replaceChildren(h('p', { class: 'loading-note', role: 'status' }, 'Loading…'));
+  const loading = h('p', { class: 'loading-note', role: 'status' }, 'Loading…');
+  host.body.replaceChildren(loading);
   let data;
   let model;
   try {
     [data] = await Promise.all([loader.getScaleStops(), ensureStyles(), ownStyles()]);
     model = await loader.getModel(data.detector_slug);
   } catch (error) {
+    if (!loading.isConnected) return null;
     host.fail(`The zoom could not be drawn: ${error.message}.`, { retry: () => window.location.reload() });
     return null;
   }
+  if (!loading.isConnected) return null; // the reader has gone on: the page is another view's now
   let land = null;
   loader.getLandOutline().then((outline) => { land = outline; draw(); }).catch(() => {});
 

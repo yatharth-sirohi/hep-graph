@@ -100,7 +100,7 @@ def test_an_outline_of_one_part_names_the_part_and_a_whole_one_does_not():
     slugs = ("xenonnt", "babar", "hawc", "aleph", "minos-far-detector", "cms")
     got = _out("models.map((m) => L.subjectName(m))", *slugs)
     assert got == ["XENONnT (its water tank)", "BaBar (its drift chamber)",
-                   "the HAWC water-Cherenkov array (one water tank of 300)", "ALEPH", "MINOS far detector", "CMS"]
+                   "the HAWC water-Cherenkov array (one water tank of 300)", "ALEPH", "the MINOS far detector", "CMS"]
     # every single-part outline says what it draws, unless it draws the whole
     every = _detector_models()
     for slug, (part, name, level, parts) in zip(every, _out(
@@ -278,24 +278,31 @@ def test_the_name_of_what_is_drawn_reads_as_english_for_every_model():
         assert not re.search(r"\b(its|their) (the|an?|one) ", subject), (slug, subject)
         assert ") (" not in subject and "; )" not in subject and subject.count("(") == subject.count(")"), (slug, subject)
         assert not re.search(r"\((The|An?|One) ", subject), (slug, subject)
+        # "detector" is left out after a name only, and stays with an article where it is said
+        assert not re.search(r"\b(hybrid|neutrino|fluorescence)( \(| has | is |$)", subject + " "), (slug, subject)
+        assert not re.match(r"[^(]*\b[Dd]etector( \(|$)", subject) or subject.startswith("the "), (slug, subject)
+        assert not re.search(r"\b(its|their) [^)]* of ", subject), (slug, subject)
         assert sentence.startswith(subject[0].upper() + subject[1:] + " "), (slug, sentence)
         many = re.search(r"(stations|telescopes|instruments)( \(|$)", subject.split(";")[0].split(" (its")[0].split(" (their")[0])
         assert bool(re.search(r"\) (have|are) | (have|are) (about )?\d", sentence)) == bool(many), (slug, sentence)
-    assert said["flys-eye"][1] == "Fly's Eye air-fluorescence (the two eyes) has 2 eyes, 3.3 km apart."
+    assert said["flys-eye"][1] == "The Fly's Eye air-fluorescence detector (the two eyes) has 2 eyes, 3.3 km apart."
     assert said["kascade-grande"][1].startswith("The Grande array with the KASCADE detectors (its Grande stations) has 37 stations, ")
     assert said["reno"][0].startswith("one of the RENO detectors (its ")
     assert said["ingrid"][0] == "INGRID (T2K on-axis near detector; one INGRID module of 16)"
-    assert said["hires"][1].startswith("HiRes air-fluorescence detector (HiRes-I and HiRes-II; its fluorescence stations) has 2 detector stations, ")
+    assert said["hires"][1].startswith("The HiRes air-fluorescence detector (HiRes-I and HiRes-II; its fluorescence stations) has 2 detector stations, ")
     assert said["swgo"][0] == "the SWGO water-Cherenkov array (planned; one planned water tank)"
     assert said["kims"][0] == "the KIMS CsI(Tl) array (one CsI(Tl) crystal)"  # (a bracket inside a name is not one after it)
     assert said["magic"][1] == "The MAGIC telescopes (their two 17 m Cherenkov telescopes) have 2 telescopes, 85 m apart."
+    assert said["pierre-auger-observatory"][1] == "The Pierre Auger Observatory hybrid detector has 1,660 stations, 1.5 km apart."
+    assert said["ccfr-detector"][0] == "the CCFR Lab E neutrino detector (its steel target calorimeter)"
+    assert said["faser"][0] == "FASER (the active part of the detector)"
     # the same agreement where two are compared, and where an array hangs under the ice
     got = _out("[L.ratioSentence(models[0], models[1]), L.ratioSentence(models[2], models[1]), L.ratioSentence(models[3], models[1]),"
                " L.depthNote(models[3]), L.roomTitle(models[0], models[1])]", "magic", "edelweiss", "veritas", "ara")
     assert re.fullmatch(r"The MAGIC telescopes \(their two 17 m Cherenkov telescopes\) are [\d,.]+ times as wide as "
                         r"EDELWEISS germanium bolometer array \(one germanium crystal\)\.", got[0].replace("the EDELWEISS", "EDELWEISS")), got[0]
     assert " is " in got[1] and " are " not in got[1], got[1]
-    assert re.fullmatch(r"The ARA stations \(their radio antennas of one station\) reach [\d,.]+ times as far down as .+ is tall\.", got[2]), got[2]
+    assert re.fullmatch(r"The ARA stations \(the radio antennas of one station\) reach [\d,.]+ times as far down as .+ is tall\.", got[2]), got[2]
     # ARA's model does not say what its strings hang in: the page does not say water
     assert got[3] == "The ARA stations lie below the surface. Their top is 170 m down."
     under = dict(zip(("icecube", "baikal-gvd", "p-one", "trident-detector"),
@@ -315,11 +322,11 @@ def test_an_array_in_a_line_is_as_wide_as_it_is_far_apart():
     1.7 km from CMS at one of the eyes, and 1 m squares over 12.6 km of floor."""
     said = _out("[[0, 1], [2, 1], [3, 1], [2, 3]].map(([i, k]) => L.ratioSentence(models[i], models[k]))",
                 "magic", "flys-eye", "cms", "hires")
-    assert said[0] == ("Fly's Eye air-fluorescence (the two eyes) is 37.1 times as wide as "
+    assert said[0] == ("The Fly's Eye air-fluorescence detector (the two eyes) is 37.1 times as wide as "
                        "the MAGIC telescopes (their two 17 m Cherenkov telescopes).")
-    assert said[1] == "Fly's Eye air-fluorescence (the two eyes) is 223.6 times as wide as CMS."
-    assert said[2].endswith(" is 3.8 times as wide as Fly's Eye air-fluorescence (the two eyes).")
-    assert said[3].startswith("HiRes air-fluorescence detector (") and said[3].endswith(" times as wide as CMS.")
+    assert said[1] == "The Fly's Eye air-fluorescence detector (the two eyes) is 223.6 times as wide as CMS."
+    assert said[2].endswith(" is 3.8 times as wide as the Fly's Eye air-fluorescence detector (the two eyes).")
+    assert said[3].startswith("The HiRes air-fluorescence detector (") and said[3].endswith(" times as wide as CMS.")
     beside_cms, two_lines = _out("[L.roomLayout(models[0], models[1]), L.roomLayout(models[2], models[1])]",
                                  "cms", "flys-eye", "hires")
     # the figures stand by CMS, which stands on the floor; the squares suit the 3.3 km

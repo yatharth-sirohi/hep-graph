@@ -330,6 +330,33 @@ const IDS = Object.keys(TRUE);
     assert.equal(await page.locator('.export-holder').count(), 0);
   });
 
+  await record('left while it loads, neither the zoom nor a ride takes the next page over', async (open) => {
+    for (const [route, slow] of [['powers', /powers-of-ten[^/]*\.json/], ['ride/numi', /ride-facts[^/]*\.json/]]) {
+      const page = await open('/atlas/view/underground');
+      await page.locator('#view-body svg').first().waitFor();
+      const title = await page.locator('#view-title').innerText();
+      let release;
+      const held = new Promise((resolve) => { release = resolve; });
+      let asked = 0;
+      let answered = 0;
+      await page.route(slow, async (request) => { asked += 1; await held; await request.continue(); answered += 1; });
+      await page.evaluate((to) => { window.history.pushState(null, '', to); window.dispatchEvent(new PopStateEvent('popstate')); }, `/atlas/view/${route}`);
+      await page.waitForFunction(() => document.querySelector('#view-host .loading-note')?.textContent === 'Loading…');
+      while (!asked) await page.waitForTimeout(50);
+      await page.goBack();
+      await page.locator('#view-body svg').first().waitFor();
+      const done = page.waitForResponse((response) => slow.test(response.url()));
+      release();
+      await (await done).finished();
+      await page.waitForLoadState('networkidle');
+      assert.ok(answered >= 1);
+      assert.equal(await page.locator('#view-host .ride, #pw-stage').count(), 0, `${route} is not drawn over the next page`);
+      assert.ok(await page.locator('#view-body svg').count() >= 1, `${route}: the next page keeps its figure`);
+      assert.equal(await page.locator('#view-title').innerText(), title);
+      await page.context().close();
+    }
+  });
+
   await record('axe: the zoom with a source open, both themes, laptop and phone', async (open) => {
     assert.ok(axePath, 'axe-core is on NODE_PATH');
     for (const theme of ['standard', 'projector']) {

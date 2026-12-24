@@ -14,6 +14,13 @@ export const LAYERED = [
   'nova-far-detector', 'icecube', 'katrin', 'pierre-auger-observatory',
 ];
 
+/** A detector's name without its last word: "CMS", "Super-Kamiokande". The word stays where the
+ * rest names nothing without it ("Pierre Auger Observatory hybrid detector"). */
+export function detectorName(name) {
+  const bare = name.replace(/( central)?(?<! far| near) detector$/i, '');
+  return /(hybrid|neutrino|fluorescence)$/i.test(bare) ? name : bare;
+}
+
 export const pageName = (name) => `${name}, inside and out`;
 
 const record = (atlas, slug) => (atlas.detectors || {})[`detector:${slug}`];
