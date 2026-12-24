@@ -525,7 +525,7 @@ console.log(JSON.stringify([
     assert got == [
         "4.7 m, facing the tank of one station",
         "4.7 m, in the tank of one station",
-        "Looking at a point 14 m from the collision point, facing the muon station M1",
+        "Looking at a point 14 m from the collision point",
         "Seen while walking, looking at a point 14 m from the collision point.",
         "Place along the beam",
         None,

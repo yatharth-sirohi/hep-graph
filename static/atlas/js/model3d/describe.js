@@ -188,12 +188,12 @@ export function beamZero(bundle) {
 export const walkLabel = (bundle) => (beamZero(bundle) ? 'Place along the beam' : WORDS.distanceLabel);
 
 /** The slider's value in words while walking. `where` is walkState's: only a part that holds
- * the walker is one they are "in". Down a beam (`zero`: beamZero) the distance is that of
- * the point looked at. */
+ * the walker is one they are "in". Down a beam (`zero`: beamZero) the distance is that of the
+ * point looked at, and stands alone: the part faced may be metres nearer. */
 export function walkText(distance, layer, { where = 'inside', zero = null } = {}) {
-  const place = layer ? `${where === 'facing' ? 'facing' : 'in'} the ${lowerFirst(layer.name)}` : 'between parts';
   const metres = formatMetres(distance);
-  return `${zero ? `Looking at a point ${metres} from ${zero}` : metres}, ${place}`;
+  if (zero) return `Looking at a point ${metres} from ${zero}`;
+  return `${metres}, ${layer ? `${where === 'facing' ? 'facing' : 'in'} the ${lowerFirst(layer.name)}` : 'between parts'}`;
 }
 
 /** The note added to a saved picture taken while walking. */
