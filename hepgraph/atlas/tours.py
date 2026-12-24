@@ -48,14 +48,8 @@ ERROR = 'error'
 WARNING = 'warning'
 
 #: A28: the computed views a step may open.  `beam-section` is the cross-section
-#: of the Earth along one beamline (M2); its `arg` is the beamline slug.  `model` is a
-#: walk-in detector model: its `arg` is the model slug, and it may carry a `state` (which
-#: part is chosen, whether the model is cut open, how far into the walk).
-VIEW_NAMES: tuple[str, ...] = ('beam-section', 'underground', 'results-story', 'model')
-
-#: The keys of a model view's `state`, and the address parameter each is written to
-#: (`ml`, `mc`, `mi` in static/atlas/js/state.js).
-MODEL_STATE: dict[str, str] = {'layer': 'ml', 'cut': 'mc', 'walk': 'mi'}
+#: of the Earth along one beamline (M2); its `arg` is the beamline slug.
+VIEW_NAMES: tuple[str, ...] = ('beam-section', 'underground', 'results-story')
 
 #: The entity types the app can route to (`TYPE_PREFIX` in static/atlas/js/state.js;
 #: `tests/test_atlas_tours.py` keeps the two in step).  A step may `select` only these.
@@ -63,6 +57,13 @@ ROUTABLE_TYPES: tuple[str, ...] = (
     'facility', 'experiment', 'collaboration', 'institution', 'topic', 'result',
     'document', 'site', 'detector', 'accelerator', 'beamline', 'map',
 )
+
+# ---- 3D tour steps: a step may open a walk-in detector model; `check_model_view` ----
+#: `arg` is the model slug, and the view may carry a `state` (which part is chosen, whether
+#: the model is cut open, how far into the walk). Each key of the state is written to the
+#: address parameter static/atlas/js/state.js reads (`ml`, `mc`, `mi`).
+VIEW_NAMES += ('model',)
+MODEL_STATE: dict[str, str] = {'layer': 'ml', 'cut': 'mc', 'walk': 'mi'}
 
 STEP_MIN, STEP_MAX = 5, 9
 QUESTION_MIN, QUESTION_MAX = 2, 3
@@ -599,6 +600,32 @@ class _Checker:
         if 'question' in step and step['question'] is not None:
             self.check_question(base + ('question',), step['question'])
 
+    def check_model_view(self, base: tuple, view: Any) -> None:
+        """The model and the state a 3D step names must exist (nothing to say of other views)."""
+        if not isinstance(view, dict) or view.get('name') != 'model' or 'arg' not in view:
+            return
+        base = base + ('view',)
+        model = self.atlas.models.get(view['arg']) if isinstance(view['arg'], str) else None
+        if model is None:
+            self.error('tour-view-arg', _pointer(*base, 'arg'),
+                       f'model takes the slug of a walk-in model; there is no model {view["arg"]!r}')
+            return
+        state = view.get('state', {})
+        if not isinstance(state, dict) or set(state) - set(MODEL_STATE):
+            self.error('tour-view-state', _pointer(*base, 'state'),
+                       f'a model view\'s `state` takes only {sorted(MODEL_STATE)}')
+            return
+        layers = {layer.get('id') for layer in model.get('layers') or []}
+        if 'layer' in state and state['layer'] not in layers:
+            self.error('tour-view-state', _pointer(*base, 'state', 'layer'),
+                       f'{view["arg"]} has no part {state["layer"]!r}')
+        if 'cut' in state and not isinstance(state['cut'], bool):
+            self.error('tour-view-state', _pointer(*base, 'state', 'cut'), '`cut` is true or false')
+        walk = state.get('walk')
+        if 'walk' in state and (not isinstance(walk, int) or isinstance(walk, bool) or not 0 <= walk <= 100):
+            self.error('tour-view-state', _pointer(*base, 'state', 'walk'),
+                       '`walk` is a whole number, 0 (the centre) to 100')
+
     def check_placement(self, base: tuple, step: dict) -> None:
         camera = step.get('camera')
         if camera is not None:
@@ -638,6 +665,7 @@ class _Checker:
             if not isinstance(local_map, str) or not self.atlas.has(f'map:{local_map}'):
                 self.error('tour-map', _pointer(*base, 'map'),
                            f'`map` is the slug of a local map; there is no map:{local_map}')
+        self.check_model_view(base, step.get('view'))  # a 3D step
         view = step.get('view')
         if view is not None:
             keys = set(view) if isinstance(view, dict) else set()
@@ -647,8 +675,6 @@ class _Checker:
             elif view['name'] not in VIEW_NAMES:
                 self.error('tour-view', _pointer(*base, 'view', 'name'),
                            f'view name {view["name"]!r} is not one of {list(VIEW_NAMES)}')
-            elif view['name'] == 'model':
-                self.check_model_view(base + ('view',), view)
             elif view['name'] == 'underground' and view['arg'] != '':
                 self.error('tour-view-arg', _pointer(*base, 'view', 'arg'), 'underground takes an empty argument')
             elif view['name'] == 'results-story' and view['arg'] and not self.atlas.has(f'topic:{view["arg"]}'):
@@ -656,28 +682,6 @@ class _Checker:
             elif view['name'] == 'beam-section' and not self.atlas.has(f'beamline:{view["arg"]}'):
                 self.warn('tour-view-arg', _pointer(*base, 'view', 'arg'),
                           f'beam-section takes a beamline slug; there is no beamline:{view["arg"]}')
-
-    def check_model_view(self, base: tuple, view: dict) -> None:
-        model = self.atlas.models.get(view['arg']) if isinstance(view['arg'], str) else None
-        if model is None:
-            self.error('tour-view-arg', _pointer(*base, 'arg'),
-                       f'model takes the slug of a walk-in model; there is no model {view["arg"]!r}')
-            return
-        state = view.get('state', {})
-        if not isinstance(state, dict) or set(state) - set(MODEL_STATE):
-            self.error('tour-view-state', _pointer(*base, 'state'),
-                       f'a model view\'s `state` takes only {sorted(MODEL_STATE)}')
-            return
-        layers = {layer.get('id') for layer in model.get('layers') or []}
-        if 'layer' in state and state['layer'] not in layers:
-            self.error('tour-view-state', _pointer(*base, 'state', 'layer'),
-                       f'{view["arg"]} has no part {state["layer"]!r}')
-        if 'cut' in state and not isinstance(state['cut'], bool):
-            self.error('tour-view-state', _pointer(*base, 'state', 'cut'), '`cut` is true or false')
-        walk = state.get('walk')
-        if 'walk' in state and (not isinstance(walk, int) or isinstance(walk, bool) or not 0 <= walk <= 100):
-            self.error('tour-view-state', _pointer(*base, 'state', 'walk'),
-                       '`walk` is a whole number, 0 (the centre) to 100')
 
     def check_present(self, base: tuple, entity_id: str, record: dict, year: int) -> None:
         """A selection the timeline hides at `year` would open a blank view."""

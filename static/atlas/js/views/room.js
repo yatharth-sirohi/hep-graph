@@ -396,11 +396,14 @@ export async function mount(ctx) {
     }
     return notes;
   }
-  async function exportPicture() {
+  async function exportPicture(options) {
     const notes = await exportNotes();
     const width = 800;
     const height = Math.round((width * stageBox.clientHeight) / stageBox.clientWidth);
-    const url = stage.snapshot({ width: width * 2, height: height * 2 });
+    // A poster is drawn large, so the stage draws itself in tiles at the sheet's own width.
+    const url = options?.poster
+      ? stage.picture({ width: width * 4.75, height: Math.round(height * 4.75) }).toDataURL('image/png')
+      : stage.snapshot({ width: width * 2, height: height * 2 });
     const colours = stageColours(themeNow());
     const NS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(NS, 'svg');
@@ -464,7 +467,7 @@ export async function mount(ctx) {
       if (!destroyed) await startFlat(WORDS.loadFailed);
       return;
     }
-    host.setExporter(() => exportPicture());
+    host.setExporter((_choice, options) => exportPicture(options));
     apply(JSON.parse(written));
   }
 

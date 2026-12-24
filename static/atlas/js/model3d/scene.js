@@ -15,6 +15,7 @@ import { buildFigure, FIGURES, placeFigures } from './figures.js';
 import { floorY } from './flat.js';
 import { roleColour, stageColours } from './palette.js';
 import { geomBounds, layerAt, outlineOnlyIds, solidsOf } from './shapes.js';
+import { tilePlan } from './tiles.js';
 
 /** models.md item 23 / DECISIONS 23: the words for a container drawn see-through. */
 export const SEE_THROUGH_NOTE = 'Drawn see-through so the parts inside can be seen. Its wall thickness is not sourced here.';
@@ -1175,7 +1176,7 @@ export function createStage(container, {
     };
   }
   /** The present view as a canvas of width × height, far larger than the screen if wanted:
-   * drawn in tiles of at most `tile` pixels, each with a margin that is cut off again, so
+   * drawn in tiles of at most `tile` pixels (tiles.js), each with a margin that is cut off again, so
    * that a point mark lying across a join is not lost. Point marks grow with the picture. */
   function picture({ width, height, tile = 1536, margin = 64 }) {
     const ratio = renderer.getPixelRatio();
@@ -1192,22 +1193,23 @@ export function createStage(container, {
       renderer.setPixelRatio(1);
       camera.aspect = width / height;
       setDepth();
-      for (let y = 0; y < height; y += tile) {
-        for (let x = 0; x < width; x += tile) {
-          const w = Math.min(tile, width - x);
-          const h = Math.min(tile, height - y);
-          renderer.setSize(w + 2 * margin, h + 2 * margin, false);
-          camera.setViewOffset(width, height, x - margin, y - margin, w + 2 * margin, h + 2 * margin);
-          renderer.render(scene, camera);
-          paper.drawImage(canvas, margin, margin, w, h, x, y, w, h); // before the frame is handed back
-        }
+      const { view, tiles } = tilePlan(width, height, tile, margin);
+      renderer.setSize(view.width, view.height, false);
+      for (const part of tiles) {
+        camera.setViewOffset(width, height, part.offsetX, part.offsetY, view.width, view.height);
+        renderer.render(scene, camera);
+        // before the frame is handed back
+        paper.drawImage(canvas, margin, margin, part.width, part.height, part.x, part.y, part.width, part.height);
       }
     } finally {
+      // Back to the screen's size with the camera where it was: `resize` would also send an
+      // untouched view home, out of a flight or away from what `debug` is about to report.
       camera.clearViewOffset();
       for (const [material, size] of marks) material.size = size;
       renderer.setPixelRatio(ratio);
+      renderer.setSize(container.clientWidth, container.clientHeight, false);
       camera.aspect = aspect;
-      resize();
+      draw();
     }
     return out;
   }
