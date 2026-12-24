@@ -1366,6 +1366,12 @@ def test_a_lone_diameter_is_not_called_outer(atlas):
 
 # ------------------------------------------------ "inside" needs a sourced wall (item 38)
 
+def walled_vessel(row):
+    """A vessel with a sourced wall, read from the built facts and not from the code under test."""
+    return bool(row["geom"].get("closed")) and bool({f["label"] for f in row["facts"]}
+                                                    & {"Wall thickness", "Thickness"})
+
+
 def test_no_built_model_says_inside_without_a_sourced_wall(atlas):
     """Over every shipped model: the generated words and the fact labels that the viewer reads
     as "inside" ("6.3 m inside" in the list of parts)."""
@@ -1377,7 +1383,7 @@ def test_no_built_model_says_inside_without_a_sourced_wall(atlas):
         by_id = {row["id"]: row for row in out["layers"]}
         for row in out["layers"]:
             labels = {f["label"] for f in row["facts"]}
-            walled = models._walled(row)
+            walled = walled_vessel(row)
             if not row["ghost"] and not row.get("group"):
                 if re.search(r"\binside\b", models._layer_words(row, by_id, out["template"])):
                     said += 1
@@ -1387,7 +1393,7 @@ def test_no_built_model_says_inside_without_a_sourced_wall(atlas):
                 assert not row["geom"].get("closed") and labels & {
                     "Outer diameter", "Outer radius", "Thickness", "Wall thickness"}, (slug, row["id"])
         if re.search(r"\binside\b", out["size_text"]):
-            assert any(models._walled(row) for row in out["layers"]), slug
+            assert any(walled_vessel(row) for row in out["layers"]), slug
     assert said >= 5
 
 
@@ -1495,6 +1501,13 @@ def test_two_units_are_drawn_the_same_in_both_languages():
     assert got == [[[0, -50], [0, 50]]] * 2
 
 
+def test_every_telescope_array_is_said_in_telescopes(atlas):
+    for slug, rec in atlas.models.items():
+        for row in rec.get("layers", []):
+            if row["shape"] == "surface_array" and "telescope" in row["name"].lower():
+                assert row.get("unit_word") == "telescopes", (slug, row["name"])
+
+
 # ------------------------------------------------ small models beside a person
 
 @pytest.mark.parametrize("width, tall, words", [
@@ -1508,6 +1521,13 @@ def test_a_small_model_is_compared_truthfully(atlas, width, tall, words):
     rec = outline_record()
     rec["layers"] = [layer("small", "box", {"width": q(width), "height": q(tall), "length": q(width)}, "support")]
     assert built(atlas, rec)["text"].endswith(f"The whole model {words}.")
+
+
+@pytest.mark.parametrize("tall, share", [(2.7, "two thirds"), (3.0, "two thirds"), (3.2, "half")])
+def test_the_share_of_the_way_up_is_close_to_the_truth(atlas, tall, share):
+    rec = outline_record()
+    rec["layers"] = [layer("small", "box", {"width": q(2), "height": q(tall), "length": q(2)}, "support")]
+    assert built(atlas, rec)["text"].endswith(f"A 1.8 m person would reach about {share} of the way up.")
 
 
 def test_a_large_model_keeps_its_share_of_the_way_up(atlas):

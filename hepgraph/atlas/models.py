@@ -1955,6 +1955,8 @@ def _beside_a_person(bundle: dict) -> str:
     for limit, words in _UP_TO:
         if height < limit:
             return f'The whole model {words}.'
+    if height < 3.1:  # above that the nearest round share is a half, then a third
+        return 'A 1.8 m person would reach about two thirds of the way up.'
     ratio = round(height / 1.8)
     return f'A 1.8 m person would reach about {_ORDINALS.get(ratio, f"1/{ratio:,}")} of the way up.'
 
