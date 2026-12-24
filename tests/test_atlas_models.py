@@ -1362,3 +1362,30 @@ def test_a_lone_diameter_is_not_called_outer(atlas):
     assert sphere == ["Diameter"]
     envelope = built(atlas, record())["envelope"]["facts"]
     assert [f["label"] for f in envelope] == ["Diameter", "Length"]
+
+
+# ------------------------------------------------ "inside" needs a sourced wall (item 38)
+
+def test_no_built_model_says_inside_without_a_sourced_wall(atlas):
+    """Over every shipped model: the generated words and the fact labels that the viewer reads
+    as "inside" ("6.3 m inside" in the list of parts)."""
+    said = 0
+    for slug, rec in sorted(atlas.models.items()):
+        if rec.get("type") == "flux_waypoints":
+            continue
+        out = models.resolve(rec, atlas.get(f"detector:{slug}"), atlas.get)
+        by_id = {row["id"]: row for row in out["layers"]}
+        for row in out["layers"]:
+            labels = {f["label"] for f in row["facts"]}
+            walled = models._walled(row)
+            if not row["ghost"] and not row.get("group"):
+                if re.search(r"\binside\b", models._layer_words(row, by_id, out["template"])):
+                    said += 1
+                    assert walled, (slug, row["id"])
+            if labels & {"Inner diameter", "Inner radius"} and not row["ghost"] and not walled:
+                # A hollow tube: its wall is the difference of two sourced sizes.
+                assert not row["geom"].get("closed") and labels & {
+                    "Outer diameter", "Outer radius", "Thickness", "Wall thickness"}, (slug, row["id"])
+        if re.search(r"\binside\b", out["size_text"]):
+            assert any(models._walled(row) for row in out["layers"]), slug
+    assert said >= 5
