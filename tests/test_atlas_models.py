@@ -1481,7 +1481,7 @@ def test_one_unit_needs_no_spacing_and_two_stand_about_the_middle(atlas, context
 def test_the_flat_drawing_shows_both_of_two_units(atlas):
     grid = built(atlas, surface_record(units=count(2), unit_d=q(100)))
     across = copy.deepcopy(grid)  # two published places that differ mostly across x
-    across["layers"][0]["geom"]["positions"] = [[-375, 1], [375, -1]]
+    across["layers"][0]["geom"]["positions"] = [[-375, 0], [375, 0]]
     across["bounds"] = {"min": [-425, 0, -51], "max": [425, 34, 51]}
     got = described("""console.log(JSON.stringify(input.map((b) => new Set(
   F.flatSvg(b).svg.match(/<g data-layer="array">.*?<\\/g>/)[0].match(/M[\\d.]+ /g)).size)));""",
