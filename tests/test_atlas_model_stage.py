@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pytest
 
-from hepgraph.atlas import schema
+from hepgraph.atlas import load, models, schema
 
 MODEL3D = Path(__file__).resolve().parent.parent / "static" / "atlas" / "js" / "model3d"
 NODE = shutil.which("node")
@@ -26,14 +26,14 @@ NODE = shutil.which("node")
 pytestmark = pytest.mark.skipif(NODE is None, reason="node is not installed")
 
 
-def _node(body: str, data=None):
+def _node(body: str, data=None, timeout=60):
     script = "import fs from 'node:fs';\n" + "".join(
         f"const {name} = await import({json.dumps((MODEL3D / (module + '.js')).as_uri())});\n"
         for name, module in (("F", "figures"), ("S", "scene"), ("Z", "figure-sizes"))
     ) + "const input = JSON.parse(fs.readFileSync(0, 'utf8'));\n" + body
     result = subprocess.run(
         [NODE, "--no-warnings", "--input-type=module", "-e", script],
-        input=json.dumps(data), capture_output=True, text=True, timeout=60,
+        input=json.dumps(data), capture_output=True, text=True, timeout=timeout,
     )
     assert result.returncode == 0, result.stderr
     return json.loads(result.stdout)
@@ -332,6 +332,181 @@ def test_liquids_and_closed_vessels_are_seen_through_on_the_walk():
              ("magnet", _box(1)), ("target_volume", _box(1, wall=0.1))]
     got = _node("console.log(JSON.stringify(input.map(([role, geom]) => S.opensOnWalk({ role, geom }))));", cases)
     assert got == [True, True, False, False]
+
+
+# ------------------------------------------------------------------ what the walk says, twice
+#
+# The line under the stage ("You are facing the solenoid.") and the slider's value (the text
+# beside it and its aria-valuetext) are written by describe.js from the stage's walkState. All
+# of that but the part found in the picture is worked out from numbers (scene.js walkPose and
+# walkPlace), so the layered models are walked here without a browser. The same judge of whether
+# the texts agree (browser_support/walk_words.cjs) reads them off the page in
+# tests/browser_atlas_models.cjs and tests/browser_atlas_models_walk.cjs.
+
+DATA = Path(__file__).resolve().parent.parent / "data" / "atlas"
+SUPPORT = Path(__file__).resolve().parent / "browser_support"
+BEAM, CENTRE = "Place along the beam", "Distance from the centre"
+JUDGE = ("const { walkWordsDisagree } = (await import("
+         + json.dumps((SUPPORT / "walk_words.cjs").as_uri()) + ")).default;\n")
+
+
+@pytest.fixture(scope="module")
+def flagships():
+    """The layered models, built from their files as the bundles are."""
+    atlas = load.load_atlas(DATA)
+    return {slug: models.resolve(record, atlas.get(f"detector:{slug}"), atlas.get)
+            for slug, record in sorted(atlas.models.items()) if record.get("level") == "layered"}
+
+
+def _walk_rows(bundles, steps):
+    """A row for each model and step: {slug, percent, label, where, pictured, metres, note, said}.
+    `said` is [{part, text, line, wrong}]: one entry where the numbers name the part (or say there
+    is none to name); where the picture finds the part faced (`pictured`), an entry for every
+    drawn part it could give and one for none. `wrong` is the judge's verdict."""
+    return _node("const D = await import(" + json.dumps((MODEL3D / "describe.js").as_uri()) + ");\n" + JUDGE + r"""
+const rows = [];
+for (const [slug, bundle] of Object.entries(input.bundles)) {
+  const zero = D.beamZero(bundle);
+  const label = D.walkLabel(bundle);
+  for (const percent of input.steps) {
+    const pose = S.walkPose(bundle, percent / 100);
+    const { layer, where } = S.walkPlace(bundle, pose);
+    const parts = layer || where !== 'facing' ? [layer] : [null, ...bundle.layers.filter((l) => !l.ghost)];
+    const said = parts.map((part) => {
+      const text = D.walkText(pose.distance, part, where, zero);
+      const line = D.whereWords(where, part);
+      return { part: part?.name ?? null, text, line, wrong: walkWordsDisagree({ line, text, aria: text, label }) };
+    });
+    rows.push({ slug, percent, label, where, pictured: parts.length > 1, metres: D.formatMetres(pose.distance),
+      note: D.walkNote(pose.distance, where, zero), said });
+  }
+}
+console.log(JSON.stringify(rows));
+""", {"bundles": bundles, "steps": steps}, timeout=240)
+
+
+@pytest.fixture(scope="module")
+def walk_rows(flagships):
+    return _walk_rows(flagships, list(range(0, 101, 5)))
+
+
+def test_the_slider_and_the_line_agree_at_every_step_of_every_flagship(flagships, walk_rows):
+    assert len(flagships) == 12 and len(walk_rows) == 12 * 21
+    for row in walk_rows:
+        at = (row["slug"], row["percent"])
+        beam = flagships[row["slug"]]["template"].endswith("-spectrometer")
+        assert row["label"] == (BEAM if beam else CENTRE), at
+        for said in row["said"]:
+            assert said["wrong"] is None, (at, said)
+            # "in" is for the part that holds the eye, and for no other
+            assert (", in " in said["text"]) == (row["where"] == "inside"), (at, said)
+        if beam:  # the eye is beside the beam line: in no part, and never said to be outside
+            assert row["where"] == "facing", at
+            assert row["note"].startswith("Seen from beside the beam line, looking at a point " + row["metres"]), at
+        else:
+            seen_from = "outside the detector" if row["where"] == "outside" else "inside"
+            assert row["note"] == f"Seen from {seen_from}, {row['metres']} from the centre.", at
+    assert {row["where"] for row in walk_rows} == {"inside", "facing", "outside"}
+    assert sorted({row["slug"] for row in walk_rows if row["label"] == BEAM}) == ["katrin", "lhcb"]
+    view = (MODEL3D.parent / "views" / "model.js").read_text(encoding="utf-8")
+    for wiring in ("const words = walkText(metres, layer, where, beamZero(bundle));",
+                   "const said = whereWords(where, layer);",
+                   "distance.setAttribute('aria-valuetext', words);", "distanceText.textContent = words;",
+                   "whereLine.textContent = said;", "h('label', { for: 'm3-distance' }, walkLabel(bundle))"):
+        assert wiring in view, wiring
+
+
+# What the checker of each round-two fix branch read off that branch's own models, as the one
+# rule gives it: (model, per cent of the walk, slider text, line). Where the part faced is found
+# in the picture, the pair must be among those the picture could give.
+OUTSIDE = "You are outside the detector."
+VERIFIED = [
+    # CMS, LZ, Super-Kamiokande: a cylinder is left by its radius, not by the corner of its box
+    ("cms", 80, "9.5 m, outside the detector", OUTSIDE),
+    ("lz", 80, "3.5 m, in the water shield tank", "You are inside the water shield tank."),
+    ("lz", 90, "4.2 m, outside the detector", OUTSIDE),
+    ("super-kamiokande", 70, "19 m, in the steel tank and outer detector water",
+     "You are inside the steel tank and outer detector water."),
+    ("super-kamiokande", 80, "21 m, outside the detector", OUTSIDE),
+    # ATLAS, IceCube, KATRIN: "in" where the eye is in a part, "facing" among strings; KATRIN is
+    # walked down its beam, so its slider gives the place looked at and the line the part faced
+    ("atlas", 0, "1.7 m, in the liquid-argon EM calorimeter, barrel",
+     "You are inside the liquid-argon EM calorimeter, barrel."),
+    ("icecube", 0, "240 m, facing the In-ice array, 78 primary strings",
+     "You are facing the In-ice array, 78 primary strings."),
+    ("katrin", 0, "Looking at a point 7.6 m from the centre of the main spectrometer",
+     "You are facing the main spectrometer vessel."),
+    # ALICE, JUNO: a part ahead is faced, a proper name keeps its capitals; past the round
+    # outline (ALICE from 70 per cent, JUNO from 80) both texts say outside
+    ("alice", 0, "1.3 m, in the Time Projection Chamber (TPC)", "You are inside the Time Projection Chamber (TPC)."),
+    ("alice", 30, "3.1 m, facing the beam pipe (central section)", "You are facing the beam pipe (central section)."),
+    ("alice", 50, "5.5 m, facing the beam pipe (central section)", "You are facing the beam pipe (central section)."),
+    ("alice", 70, "9.6 m, outside the detector", OUTSIDE),
+    ("juno", 70, "24 m, facing the liquid scintillator", "You are facing the liquid scintillator."),
+    ("juno", 80, "27 m, outside the detector", OUTSIDE),
+    ("juno", 90, "30 m, outside the detector", OUTSIDE),
+    # LHCb, Pierre Auger: down a beam the distance of the point looked at stands alone, from the
+    # model's own zero; beside a station the tank is faced
+    ("lhcb", 0, "Looking at a point 7.1 m from the collision point", "You are facing the dipole magnet, iron yoke."),
+    ("lhcb", 75, "Looking at a point 21 m from the collision point", "You are facing the muon station M1."),
+    ("pierre-auger-observatory", 0, "4.7 m, facing the tank of one station", "You are facing the tank of one station."),
+    ("pierre-auger-observatory", 25, "11 m, facing the tank of one station", "You are facing the tank of one station."),
+]
+
+
+@pytest.mark.parametrize("slug, percent, text, line", VERIFIED)
+def test_each_fix_branch_reads_as_its_checker_read_it(walk_rows, slug, percent, text, line):
+    row = next(r for r in walk_rows if (r["slug"], r["percent"]) == (slug, percent))
+    pairs = [(said["text"], said["line"]) for said in row["said"]]
+    assert (text, line) in pairs, pairs
+    if not row["pictured"]:
+        assert pairs == [(text, line)]
+
+
+def test_a_picture_saved_on_the_walk_says_where_it_was_taken_from(walk_rows):
+    notes = {(r["slug"], r["percent"]): r["note"] for r in walk_rows}
+    assert notes[("cms", 80)] == "Seen from outside the detector, 9.5 m from the centre."
+    assert notes[("alice", 0)] == "Seen from inside, 1.3 m from the centre."
+    assert notes[("katrin", 0)] == ("Seen from beside the beam line, looking at a point 7.6 m from the centre of "
+                                    "the main spectrometer.")
+    assert notes[("lhcb", 75)] == "Seen from beside the beam line, looking at a point 21 m from the collision point."
+
+
+def test_the_judge_of_the_walk_words_refuses_each_fault_the_reviews_found():
+    fine = [
+        ("You are inside the hadron calorimeter, barrel.", "2.3 m, in the hadron calorimeter, barrel", CENTRE),
+        ("You are facing the liquid scintillator.", "24 m, facing the liquid scintillator", CENTRE),
+        ("You are outside the detector.", "9.5 m, outside the detector", CENTRE),
+        ("You are between parts.", "1,600 m, between parts", CENTRE),
+        ("You are inside one CsI(Tl) crystal.", "0.05 m, in one CsI(Tl) crystal", CENTRE),
+        ("You are facing the muon station M1.", "Looking at a point 21 m from the collision point", BEAM),
+        ("You are between parts.", "Looking at a point 21 m from the collision point", BEAM),
+    ]
+    faults = [
+        # the four reviews: "in" a part that is only faced; a proper name broken in one of the two
+        ("You are facing the pixel tracker, barrel.", "9.5 m, in the pixel tracker, barrel", CENTRE),
+        ("You are facing the main spectrometer vessel.", "0 m, in the main spectrometer vessel", BEAM),
+        ("You are inside the Time Projection Chamber (TPC).", "1.3 m, in the time Projection Chamber (TPC)", CENTRE),
+        ("You are outside the detector.", "27 m, facing the liquid scintillator", CENTRE),
+        ("You are facing the liquid scintillator.", "27 m, outside the detector", CENTRE),
+        ("You are facing the acrylic vessel.", "24 m, facing the liquid scintillator", CENTRE),
+        # down a beam: a distance joined to a part, a line that puts the eye in or outside
+        ("You are facing the muon station M1.", "21 m, facing the muon station M1", BEAM),
+        ("You are facing the muon station M1.", "Looking at a point 21 m from the collision point, facing the muon station M1.", BEAM),
+        ("You are inside the dipole magnet, iron yoke.", "Looking at a point 5 m from the collision point", BEAM),
+        ("You are outside the detector.", "Looking at a point 26 m from the collision point", BEAM),
+        # the wrong label for the words, no place, no words
+        ("You are facing the muon station M1.", "Looking at a point 21 m from the collision point", CENTRE),
+        ("You are facing the muon station M1.", "21 m, facing the muon station M1", "Distance"),
+        ("Outside.", "9.5 m, outside the detector", CENTRE),
+        ("You are outside the detector.", "", CENTRE),
+    ]
+    got = _node(JUDGE + "console.log(JSON.stringify(input.map(([line, text, label, aria]) => "
+                "walkWordsDisagree({ line, text, aria: aria ?? text, label }))));",
+                [*fine, *faults, (*fine[0], "2.3 m")])
+    assert got[:len(fine)] == [None] * len(fine)
+    assert all(isinstance(reason, str) and reason for reason in got[len(fine):]), got[len(fine):]
+    assert "announced" in got[-1], "the screen reader hears what is shown"
 
 
 def test_every_view_declares_whether_it_reads_the_year():

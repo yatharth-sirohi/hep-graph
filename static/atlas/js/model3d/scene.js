@@ -163,6 +163,27 @@ export function walkPose(bundle, fraction) {
 }
 
 /**
+ * Where a pose of the walk is, as far as the numbers alone say: {layer, where}. `layer` holds
+ * the eye (where: 'inside') or, down a spectrometer's beam, the point looked at ('facing').
+ * With no such part, where is 'outside' past the model's outline and 'facing' short of it,
+ * and the stage finds the part faced in its picture. `hidden` is the ids of the parts not shown.
+ */
+export function walkPlace(bundle, pose, hidden = new Set()) {
+  const kind = walkPathKind(bundle.template);
+  const beam = kind === 'beam';
+  const layer = layerAt(bundle, beam ? pose.at : pose.eye, hidden);
+  if (layer) return { layer, where: beam ? 'facing' : 'inside' };
+  const { min, max } = bundle.bounds;
+  // (over a ground array one is still among its stations, however high the eye; two stations
+  // in a line make a box with no width: how far out counts, not which way)
+  const [ex, , ez] = pose.eye;
+  const outside = kind === 'ground'
+    ? Math.hypot(ex, ez) > Math.hypot(Math.max(-min[0], max[0]), Math.max(-min[2], max[2]))
+    : !beam && outsideOutline(bundle, pose.eye);
+  return { layer: null, where: outside ? 'outside' : 'facing' };
+}
+
+/**
  * A liquid (or ice) that would fill the walker's view from inside it, or a closed vessel's
  * walls: drawn see-through while walking, so that the parts around them show.
  */
@@ -898,29 +919,15 @@ export function createStage(container, {
   function walkState() {
     if (!walk) return null;
     const { local, distance } = walkPoint(walk.fraction);
-    const hidden = hiddenIds();
-    const beam = walkPathKind(first.bundle.template) === 'beam';
-    let layer = layerAt(first.bundle, beam ? local.at : local.eye, hidden);
-    let where = beam ? 'facing' : 'inside';
-    if (!layer) {
-      const { min, max } = first.bundle.bounds;
-      // (over a ground array one is still among its stations, however high the eye)
-      const ground = walkPathKind(first.bundle.template) === 'ground';
-      // (two stations in a line make a box with no width: how far out counts, not which way)
-      const [ex, , ez] = local.eye;
-      const outside = ground
-        ? Math.hypot(ex, ez) > Math.hypot(Math.max(-min[0], max[0]), Math.max(-min[2], max[2]))
-        : !beam && outsideOutline(first.bundle, local.eye);
-      where = outside ? 'outside' : 'facing';
-      if (!outside) {
-        const id = pickAt(canvas.clientWidth / 2, canvas.clientHeight / 2);
-        const faced = id ? layers.find((e) => e.id === id && !e.layer.ghost) : null;
-        layer = faced && !isSpeck(faced) ? faced.layer : null;
-        // nothing to make out at the very middle (see-through walls, gaps, a far station): the
-        // part that fills most of the view
-        const most = layer ? null : inView([16, 12])[0]?.id;
-        if (most) layer = layers.find((e) => e.id === most).layer;
-      }
+    let { layer, where } = walkPlace(first.bundle, local, hiddenIds());
+    if (!layer && where === 'facing') {
+      const id = pickAt(canvas.clientWidth / 2, canvas.clientHeight / 2);
+      const faced = id ? layers.find((e) => e.id === id && !e.layer.ghost) : null;
+      layer = faced && !isSpeck(faced) ? faced.layer : null;
+      // nothing to make out at the very middle (see-through walls, gaps, a far station): the
+      // part that fills most of the view
+      const most = layer ? null : inView([16, 12])[0]?.id;
+      if (most) layer = layers.find((e) => e.id === most).layer;
     }
     return { fraction: walk.fraction, distance, layer: layer ?? null, where };
   }
