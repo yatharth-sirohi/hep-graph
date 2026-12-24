@@ -8,6 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const zlib = require('node:zlib');
 const { chromium, webkit, firefox } = require('playwright');
+const { walkWordsDisagree } = require('./browser_support/walk_words.cjs');
 
 const base = process.env.HEP_URL || 'http://127.0.0.1:8790';
 const engine = process.env.HEP_BROWSER || 'chromium';
@@ -468,6 +469,13 @@ const noWebGL = () => {
             assert.doesNotMatch(said, /, in /, `${slug} ${at}`);
           }
         }
+        // the slider's text, what a screen reader hears of it and the line name one place
+        assert.equal(walkWordsDisagree({
+          line: await page.locator('#m3-where').textContent(),
+          text: await page.locator('.m3-distance-text').textContent(),
+          aria: await page.locator('#m3-distance').getAttribute('aria-valuetext'),
+          label: await page.locator('label[for="m3-distance"]').textContent(),
+        }), null, `${slug} ${at}`);
         // the walk starts in the middle of the detector, an array laid on the ground included
         if (at === 0) assert.doesNotMatch(await page.locator('#m3-where').innerText(), /outside/, slug);
         if (slug === 'alice' && at === 0) assert.equal(await page.locator('#m3-where').innerText(), 'You are inside the Time Projection Chamber (TPC).');
