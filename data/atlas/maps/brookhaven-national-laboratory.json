@@ -6,7 +6,7 @@
     "lat": 40.8839221,
     "locator": "Arithmetic mean of the 34 vertices of the RHIC ring (OSM way/50074088)",
     "lon": -72.8760526,
-    "note": "Map centre only; not a claim about any structure. precision_m is set loosely because this is a naive vertex-average centroid, not an area centroid.",
+    "note": "Map centre only; not a claim about any structure. The stated precision is set loosely because this is a naive vertex-average centroid, not an area centroid.",
     "precision_m": 700,
     "sources": [
       "src:geo-bnl-osm-rhic-ring"
@@ -33,7 +33,7 @@
       "id": "rhic-tunnel",
       "kind": "underground",
       "name": "RHIC tunnel",
-      "note": "OpenStreetMap tags the ring tunnel: yes/indoor=yes/layer=-5, confirming it is underground; no source consulted states a metres-below-surface figure for the RHIC tunnel specifically, so the depth is left blank rather than guessed."
+      "note": "OpenStreetMap maps the ring as an indoor underground tunnel, at layer -5, confirming it is underground; no source consulted states a metres-below-surface figure for the RHIC tunnel specifically, so the depth is left blank rather than guessed."
     },
     {
       "depth_m": null,
@@ -72,7 +72,7 @@
   ],
   "summary": {
     "plain": "Brookhaven National Laboratory's main campus in Upton, New York: the 3.8-km RHIC ring with the STAR and PHENIX/sPHENIX detector halls at two of its interaction points, the older 807-m AGS ring that now injects into RHIC, and nearby accelerator buildings, drawn to scale from OpenStreetMap and BNL's own published figures.",
-    "technical": "One local map for facility:brookhaven-national-laboratory spanning the RHIC and AGS ring footprints and the adjoining accelerator-complex buildings on the Upton campus. Geometry sourced from OpenStreetMap (way 50074088 for the RHIC ring, labelled tunnel: yes/indoor=yes; way 289305285 for the AGS ring, labelled place: locality) cross-checked against BNL's published RHIC circumference (2.4 mi) and the AGS's 1960 design-specification mean radius (421.5 ft), plus OSM building footprints for the STAR (1006/1006A) and PHENIX/sPHENIX (1008/1008A) halls corroborated against BNL's own central-campus-map building-number key."
+    "technical": "One local map for facility:brookhaven-national-laboratory spanning the RHIC and AGS ring footprints and the adjoining accelerator-complex buildings on the Upton campus. Geometry sourced from OpenStreetMap (way 50074088 for the RHIC ring, mapped as an indoor tunnel; way 289305285 for the AGS ring, labelled place: locality) cross-checked against BNL's published RHIC circumference (2.4 mi) and the AGS's 1960 design-specification mean radius (421.5 ft), plus OSM building footprints for the STAR (1006/1006A) and PHENIX/sPHENIX (1008/1008A) halls corroborated against BNL's own central-campus-map building-number key."
   },
   "type": "map",
   "unlocated": [

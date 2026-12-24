@@ -37,7 +37,7 @@
       "end": null,
       "label": "experiment proposed (FNAL-E-0973)",
       "locator": "M. J. Syphers, arXiv:0910.3657 (DPF-2009 proceedings), reference [3]",
-      "note": "Month precision. Re-sourced 2026-10-29 from the INSPIRE experiment record's date_proposed (2008-10-18): the day could not be confirmed. This reference gives 10 October 2008 for the submission of Proposal P-973 (the Mu2e document MU2E-doc-388), the INSPIRE record gives 18 October 2008, and the proposals page on mu2e.fnal.gov returns HTTP 403 and could not be read. Only the month, on which both agree, is recorded.",
+      "note": "Month precision. Re-sourced 2026-10-29 from the INSPIRE experiment record's proposal date (2008-10-18): the day could not be confirmed. This reference gives 10 October 2008 for the submission of Proposal P-973 (the Mu2e document MU2E-doc-388), the INSPIRE record gives 18 October 2008, and the proposals page on mu2e.fnal.gov returns HTTP 403 and could not be read. Only the month, on which both agree, is recorded.",
       "quote": "Proposal P-973 submitted to Fermilab, 10 Oct. 2008; available as, MU2E-doc-388 (2008)",
       "sources": [
         "src:fu3-arxiv-0910-3657-syphers-muon-accelerator"
@@ -51,7 +51,7 @@
       "end": null,
       "label": "experiment approved",
       "locator": "INSPIRE experiment record 1108209, metadata.date_approved",
-      "note": "'date_approved' field of the INSPIRE experiment record.",
+      "note": "Approval date field of the INSPIRE experiment record.",
       "sources": [
         "src:muons-inspire-experiment-mu2e"
       ],
@@ -133,7 +133,7 @@
     "A documented lineage exists to the cancelled Brookhaven proposal MECO (Muon-to-Electron COnversion); no source describing this lineage was consulted, so it is not recorded here rather than asserted from memory.",
     "external.inspire_experiment (1108209) is sourced from https://inspirehep.net/api/experiments?q=mu2e, confirmed at https://inspirehep.net/experiments/1108209.",
     "2026-09-18 verification: the \"25 m long superconducting solenoidal system\" key spec was removed — the quoted sentence does not appear in the cited status paper (PoS WIFAI2025 020, INSPIRE 3189846) or its abstract, and no source consulted states the length; the 2027 quote was made verbatim (lower-case). 2026-10-29: the Fermilab news feature of 19 May 2023 does state a length, \"An “S”-shaped, 82-foot-long system of superconducting solenoids\", so the unique-capabilities text uses it; the quoted sentence of the earlier text is still not in the status paper and was replaced.",
-    "2026-10-29 INSPIRE re-sourcing: the \"experiment approved\" interval (2010-08) still rests only on the INSPIRE experiment record's date_approved field. No source that could be read states it; arXiv:0910.3657 (October 2009) already says Mu2e \"has been given relatively high priority by HEPAP and Stage-I Approval from the Fermilab PAC\", so 2010-08 cannot be the first approval. The date is kept until a readable source is found (the Mu2e status and proposals pages on mu2e.fnal.gov return HTTP 403). The website link and the INSPIRE experiment id are identifiers and keep their INSPIRE basis."
+    "2026-10-29 INSPIRE re-sourcing: the \"experiment approved\" interval (2010-08) still rests only on the INSPIRE experiment record's approval date field. No source that could be read states it; arXiv:0910.3657 (October 2009) already says Mu2e \"has been given relatively high priority by HEPAP and Stage-I Approval from the Fermilab PAC\", so 2010-08 cannot be the first approval. The date is kept until a readable source is found (the Mu2e status and proposals pages on mu2e.fnal.gov return HTTP 403). The website link and the INSPIRE experiment id are identifiers and keep their INSPIRE basis."
   ],
   "physics_goals": [
     {

@@ -31,7 +31,7 @@
       "confidence": "approximate",
       "end": "2009",
       "facility_id": "facility:soudan-underground-laboratory",
-      "note": "The results paper confirms the Soudan location but not the exact start year of hosting; 2003 (move underground) to 2009 (final exposure) is the commonly bounded span from the INSPIRE registry (date_started 2005, date_completed 2009) and the final-results paper (submitted Dec 2009); treated as approximate.",
+      "note": "The results paper confirms the Soudan location but not the exact start year of hosting; 2003 (move underground) to 2009 (final exposure) is the commonly bounded span from the INSPIRE registry (start date 2005, end date 2009) and the final-results paper (submitted Dec 2009); treated as approximate.",
       "quote": "The Cryogenic Dark Matter Search (CDMS II) experiment, located at the Soudan Underground Laboratory, uses 19 Ge (~230 g) and 11 Si (~100 g) particle detectors",
       "role": "host",
       "sources": [
@@ -48,7 +48,7 @@
       "confidence": "approximate",
       "end": "2002",
       "label": "proposal",
-      "locator": "INSPIRE experiment record 1108506, field date_proposed",
+      "locator": "INSPIRE experiment record 1108506, proposal date field",
       "note": "Year-precision dates from the INSPIRE experiment registry (rank 3); no proposal document read separately.",
       "sources": [
         "src:cdms-ii-inspire-experiment"
@@ -61,7 +61,7 @@
       "confidence": "approximate",
       "end": "2005",
       "label": "approval",
-      "locator": "INSPIRE experiment record 1108506, field date_approved",
+      "locator": "INSPIRE experiment record 1108506, approval date field",
       "note": "Year-precision dates from the INSPIRE experiment registry.",
       "sources": [
         "src:cdms-ii-inspire-experiment"
@@ -74,7 +74,7 @@
       "confidence": "approximate",
       "end": "2009",
       "label": "data taking at Soudan",
-      "note": "INSPIRE gives date_started 2005; the final-exposure results paper (submitted 2009-12-18) confirms data-taking continued through 2009. Exact run-by-run boundaries were not checked against a detector paper (checked 2026-09-17).",
+      "note": "INSPIRE gives start date 2005; the final-exposure results paper (submitted 2009-12-18) confirms data-taking continued through 2009. Exact run-by-run boundaries were not checked against a detector paper (checked 2026-09-17).",
       "quote": "We report results from a blind analysis of the final data taken with the Cryogenic Dark Matter Search experiment (CDMS II) at the Soudan Underground Laboratory, Minnesota, USA.",
       "sources": [
         "src:cdms-ii-inspire-experiment",
@@ -87,7 +87,7 @@
     {
       "confidence": "verified",
       "label": "completed",
-      "note": "Terminal status; INSPIRE date_completed is 2009, matching the final-exposure paper submitted 2009-12-18. No end date is given beyond the year, since this is the final status.",
+      "note": "Terminal status; INSPIRE end date is 2009, matching the final-exposure paper submitted 2009-12-18. No end date is given beyond the year, since this is the final status.",
       "quote": "A total raw exposure of 612 kg-days was analyzed for this work.",
       "sources": [
         "src:cdms-ii-inspire-experiment",

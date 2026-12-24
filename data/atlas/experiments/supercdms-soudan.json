@@ -42,7 +42,7 @@
       "confidence": "approximate",
       "end": "2006",
       "label": "proposal",
-      "locator": "INSPIRE experiment record 1298909, field date_proposed",
+      "locator": "INSPIRE experiment record 1298909, proposal date field",
       "note": "Year-precision date from the INSPIRE experiment registry (rank 3); no proposal document read separately.",
       "sources": [
         "src:supercdms-inspire-experiment-soudan"
@@ -55,7 +55,7 @@
       "confidence": "approximate",
       "end": "2009",
       "label": "approval",
-      "locator": "INSPIRE experiment record 1298909, field date_approved",
+      "locator": "INSPIRE experiment record 1298909, approval date field",
       "note": "Year-precision date from the INSPIRE experiment registry.",
       "sources": [
         "src:supercdms-inspire-experiment-soudan"
@@ -68,8 +68,8 @@
       "confidence": "verified",
       "end": "2015",
       "label": "data taking (iZIP detectors)",
-      "locator": "INSPIRE experiment record 1298909, field date_started; Symmetry Magazine, 2018-05-07",
-      "note": "INSPIRE gives date_started 2009-01-01 and date_completed 2015-01-01 for this experiment code (recid 1298909); Symmetry Magazine independently confirms operations at Soudan ended in 2015. The interval is bounded and is followed by its own terminal marker below.",
+      "locator": "INSPIRE experiment record 1298909, start date field; Symmetry Magazine, 2018-05-07",
+      "note": "INSPIRE gives start date 2009-01-01 and end date 2015-01-01 for this experiment code (recid 1298909); Symmetry Magazine independently confirms operations at Soudan ended in 2015. The interval is bounded and is followed by its own terminal marker below.",
       "quote": "The most recent version, located at the Soudan Mine in Minnesota, completed operations in 2015.",
       "sources": [
         "src:supercdms-inspire-experiment-soudan",
@@ -83,7 +83,7 @@
       "confidence": "verified",
       "end": null,
       "label": "completed",
-      "note": "Terminal marker; INSPIRE date_completed is 2015-01-01, matching Symmetry Magazine's 'completed operations in 2015'.",
+      "note": "Terminal marker; INSPIRE end date is 2015-01-01, matching Symmetry Magazine's 'completed operations in 2015'.",
       "quote": "The most recent version, located at the Soudan Mine in Minnesota, completed operations in 2015.",
       "sources": [
         "src:supercdms-inspire-experiment-soudan",

@@ -51,7 +51,7 @@
       "end": "1982-11-18",
       "label": "proposal",
       "locator": "INSPIRE experiments search 'LEP'",
-      "note": "INSPIRE's date_proposed is recorded at year precision '1982' for DELPHI, L3 and OPAL, and as '1982-01-01' for ALEPH; the day-of-January value for ALEPH looks like a default rather than a sourced day, so all four are treated here as year-precision 1982. (ALEPH experiment record 1109311 gives date_proposed '1982-01-01')",
+      "note": "INSPIRE's proposal date is recorded at year precision '1982' for DELPHI, L3 and OPAL, and as '1982-01-01' for ALEPH; the day-of-January value for ALEPH looks like a default rather than a sourced day, so all four are treated here as year-precision 1982. (ALEPH experiment record 1109311 gives proposal date '1982-01-01')",
       "quote": "CERN-LEP-ALEPH / CERN-LEP-DELPHI / CERN-LEP-L3 / CERN-LEP-OPAL: approved 1982-11-18, started 1989-08",
       "sources": [
         "src:lep-inspire-experiment-search"
@@ -64,7 +64,7 @@
       "confidence": "verified",
       "end": "1989-08",
       "label": "approval (CERN LEPC)",
-      "locator": "INSPIRE experiment record, field date_approved",
+      "locator": "INSPIRE experiment record, approval date field",
       "note": "",
       "quote": "\"date_approved\":\"1982-11-18\"",
       "sources": [
@@ -78,7 +78,7 @@
       "confidence": "approximate",
       "end": "1989-08",
       "label": "construction",
-      "locator": "INSPIRE experiment record 1109311, fields date_approved and date_started (construction interval bounded by these, not independently sourced)",
+      "locator": "INSPIRE experiment record 1109311, approval date and start date fields (construction interval bounded by these, not independently sourced)",
       "note": "No experiment-specific 'construction began' sentence was read; bounded by the sourced CERN LEPC approval date and the sourced start of data-taking. The LEP tunnel itself was excavated 1985-1988 (accelerator:lep intervals).",
       "sources": [
         "src:aleph-inspire-experiment-record"
@@ -92,7 +92,7 @@
       "end": "2000-11",
       "label": "LEP data taking",
       "locator": "home.cern ALEPH page",
-      "note": "home.cern's own ALEPH page gives 'July 1989' for first measured events; the CERN Courier retrospective gives 'began data-taking in July 1989 and operated for 11 years until the end of LEP programme'; INSPIRE's date_completed is '2000-11'.",
+      "note": "home.cern's own ALEPH page gives 'July 1989' for first measured events; the CERN Courier retrospective gives 'began data-taking in July 1989 and operated for 11 years until the end of LEP programme'; INSPIRE's end date is '2000-11'.",
       "quote": "ALEPH first measured events in LEP in July 1989.",
       "sources": [
         "src:aleph-cern-courier-article",
@@ -107,7 +107,7 @@
       "confidence": "verified",
       "end": null,
       "label": "completed",
-      "locator": "INSPIRE experiment record 1109311, field date_completed",
+      "locator": "INSPIRE experiment record 1109311, end date field",
       "note": "",
       "quote": "\"date_completed\":\"2000-11\"",
       "sources": [

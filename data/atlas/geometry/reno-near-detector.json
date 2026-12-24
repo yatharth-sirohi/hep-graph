@@ -179,7 +179,7 @@
   "method": "Worked out from distances: this hall's position is the point whose distances to the six Hanbit reactor buildings on OpenStreetMap best match the distances in Table 1.2 of the RENO proposal (arXiv:1003.1391). The proposal gives no reactor coordinates and does not say which building is which reactor; numbering them from southwest to northeast is the only choice that fits (to within 3-5 m on distances of 300-1560 m, where every other choice is off by hundreds of metres), so it is used on that basis alone. The stated accuracy also allows for the roughly 8 m accuracy of the building outlines and for the table being a 2010 design figure, not a survey of the hall as built (the collaboration's later papers give only averaged distances, 294 m and 1383 m, arXiv:1204.0626).",
   "name": "RENO near detector hall position (derived point)",
   "notes": [
-    "Checks against units 3–6 sit 3.3–3.8 % (10–28 m) from the TDR distances; over 300–740 m baselines that is the expected size of the offset between a reactor-building centroid and the core centre, so the tolerance is 5 % and accuracy_m 30 m rather than the fit residual alone.",
+    "Checks against units 3–6 sit 3.3–3.8 % (10–28 m) from the TDR distances; over 300–740 m baselines that is the expected size of the offset between a reactor-building centroid and the core centre, so the tolerance is 5 % and a stated accuracy of 30 m rather than the fit residual alone.",
     "The shape is derived from or copied from OpenStreetMap data (src:geo-reactors-osm-hanbit-reactors), which makes it a derivative database under the ODbL regardless of the derivation step in between."
   ],
   "osm": null,

@@ -11,7 +11,7 @@
   "feature_type": "beamline",
   "geometry": {
     "confidence": "approximate",
-    "locator": "OpenStreetMap way/26309158, way/26309159, timestamp_osm_base 2026-09-18T22:23:35Z",
+    "locator": "OpenStreetMap way/26309158, way/26309159, map data as of 2026-09-18T22:23:35Z",
     "note": "OpenStreetMap alone supports at most 'approximate' confidence; the shape is also an incomplete, unclosed ring-road proxy for the buried beam tunnel, not the tunnel itself.",
     "sources": [
       "src:geo-slac-osm-pep-ring-road",
@@ -427,7 +427,7 @@
     "website": null
   },
   "map_id": "map:slac",
-  "method": "Two OpenStreetMap ways named 'PEP Ring Road' (access: private, highway: unclassified), kept as two separate LineStrings because their endpoints do not meet: together they trace only part of the collider ring's circumference, not a closed loop. A ring road is not the buried beam tunnel itself (docs/HEP_ATLAS_GEOMETRY.md Sec1.2); accuracy_m is widened to the ring-road-proxy tier and feature_type is 'beamline' rather than 'ring' because the shape is neither closed nor a claim about the tunnel's exact path.",
+  "method": "Two OpenStreetMap ways named 'PEP Ring Road' (access: private, highway: unclassified), kept as two separate LineStrings because their endpoints do not meet: together they trace only part of the collider ring's circumference, not a closed loop. A ring road is not the buried beam tunnel itself (docs/HEP_ATLAS_GEOMETRY.md Sec1.2); the stated accuracy is widened to the ring-road-proxy tier and feature_type is 'beamline' rather than 'ring' because the shape is neither closed nor a claim about the tunnel's exact path.",
   "name": "PEP-II ring, partially-traced surface access road",
   "notes": [
     "PEP-II's circumference is officially 2,200 m (PEP-II Conceptual Design Report: 'each with a circumference of 2200 m'), but the two mapped road segments together measure only 1,320.2 m + 699.0 m = 2,019.2 m and do not close into a loop, so no length check is asserted (a check against an incomplete, unclosed shape would not be a meaningful circumference measurement).",

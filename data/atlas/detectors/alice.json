@@ -38,7 +38,7 @@
         "note": "Ends at the LHC-wide start of Long Shutdown 3 (June 2026); ALICE cannot record collisions the LHC is not delivering."
       },
       "label": "operating",
-      "locator": "INSPIRE experiment record 1110642, field date_started",
+      "locator": "INSPIRE experiment record 1110642, start date field",
       "note": "The original ITS1/MWPC-TPC configuration operated 2009-2018; the upgraded ITS2/GEM-TPC configuration (ALICE 2) operates from 2021. Both are recorded as a single 'operating' interval since the detector identity (detector:alice) persists across the upgrade; the upgrade itself is a separate interval below.",
       "sources": [
         "src:colliders-lhc-alice-inspire-experiment-record"
@@ -92,7 +92,7 @@
   "name": "ALICE detector",
   "notes": [
     "specs.total_mass/length/diameter reflect the as-built (2008) detector; the ALICE 2 upgrade (2021) replaced the ITS and TPC internals but no source consulted gives updated overall mass/dimension figures, so the original detector-paper values are kept with a note.",
-    "Placed at site:cern-point-2-alice, whose coordinate is an approximate geocoder-derived campus point (see that record's notes) rather than a surveyed cavern coordinate.",
+    "Placed at site:cern-point-2-alice, whose coordinate is an approximate geocoder-derived campus point (see the notes on that page) rather than a surveyed cavern coordinate.",
     "The detector record carries the same Long Shutdown 3 interval and status as experiment:alice, so that the two agree."
   ],
   "parent_detector_id": null,

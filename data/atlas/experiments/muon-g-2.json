@@ -37,7 +37,7 @@
       "end": "2010-01",
       "label": "experiment proposed",
       "locator": "INSPIRE experiment record 1108252, metadata.date_proposed",
-      "note": "Start is the 'date_proposed' field of the INSPIRE experiment record. The interval ends in January 2010, where the next interval (approval, from the record's 'date_approved' field) begins.",
+      "note": "Start is the proposal date field of the INSPIRE experiment record. The interval ends in January 2010, where the next interval (approval, from the record's approval date field) begins.",
       "sources": [
         "src:muons-inspire-experiment-muon-g2"
       ],
@@ -50,7 +50,7 @@
       "end": "2013",
       "label": "experiment approved",
       "locator": "INSPIRE experiment record 1108252, metadata.date_approved",
-      "note": "'date_approved' field of the INSPIRE experiment record. End date capped at the start of the ring-relocation/construction interval below so it does not bleed into the later, separately-documented 2014-08..2017-04 gap (during which the ring was known to be under physical reassembly, not merely 'approved').",
+      "note": "Approval date field of the INSPIRE experiment record. End date capped at the start of the ring-relocation/construction interval below so it does not bleed into the later, separately-documented 2014-08..2017-04 gap (during which the ring was known to be under physical reassembly, not merely 'approved').",
       "sources": [
         "src:muons-inspire-experiment-muon-g2"
       ],

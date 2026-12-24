@@ -49,7 +49,7 @@
       "confidence": "verified",
       "end": "1994-03",
       "label": "proposal",
-      "locator": "INSPIRE experiment record KEK-BF-BELLE, date_proposed / date_approved",
+      "locator": "INSPIRE experiment record KEK-BF-BELLE, proposal date / approval date",
       "note": "INSPIRE records the proposal in 1994 and approval in March 1994.",
       "sources": [
         "src:belle-inspire-experiment"
@@ -62,7 +62,7 @@
       "confidence": "verified",
       "end": "1999-05",
       "label": "approved and under construction",
-      "locator": "INSPIRE experiment record KEK-BF-BELLE, date_approved 'March 1994', date_started 'May 1999'",
+      "locator": "INSPIRE experiment record KEK-BF-BELLE, approval date 'March 1994', start date 'May 1999'",
       "note": "No separate construction interval is recorded: no source consulted dates the start of Belle detector construction.",
       "sources": [
         "src:belle-inspire-experiment"
@@ -75,8 +75,8 @@
       "confidence": "verified",
       "end": "2010-06-30",
       "label": "data taking",
-      "locator": "INSPIRE experiment record KEK-BF-BELLE, date_started 'May 1999'; belle.kek.jp for the end date",
-      "note": "INSPIRE gives date_started May 1999 and notes 'Data taking began in FY 1998/99'. Secondary accounts date the first B-meson events to 1 June 1999; that was not confirmed on a source consulted (checked 2026-09-16), so the INSPIRE month is used.",
+      "locator": "INSPIRE experiment record KEK-BF-BELLE, start date 'May 1999'; belle.kek.jp for the end date",
+      "note": "INSPIRE gives start date May 1999 and notes 'Data taking began in FY 1998/99'. Secondary accounts date the first B-meson events to 1 June 1999; that was not confirmed on a source consulted (checked 2026-09-16), so the INSPIRE month is used.",
       "sources": [
         "src:belle-inspire-experiment",
         "src:belle-legacy-site"
