@@ -128,6 +128,17 @@ export function createStartHere({
     before = null;
   }
 
+  // A list (the results) has no control of its own to take the focus that the card held: it goes
+  // to the list's heading, once drawn, so a keyboard or screen-reader user is not left on the page.
+  function focusList() {
+    window.requestAnimationFrame(() => {
+      const heading = document.querySelector('#mode-panel h2');
+      if (!heading || (document.activeElement !== document.body && !card.contains(document.activeElement))) return;
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    });
+  }
+
   card.addEventListener('keydown', (event) => {
     const blank = document.getElementById('tour-blank');
     if ((!blank || blank.hidden) && ['Enter',' '].includes(event.key) && event.target.closest('a,button')) event.stopPropagation();
@@ -148,13 +159,14 @@ export function createStartHere({
       }
       state.navigate(patch);
       if(sameView)document.getElementById('view-title')?.focus({preventScroll:true});
+      if(patch.mode && !patch.entity)focusList();
       return;
     }
     const button = event.target.closest('[data-start-action]');
     if (!button) return;
     const action = button.dataset.startAction;
     close({ restoreFocus: false });
-    if (action === 'results') state.navigate({ mode: 'results', entity: null });
+    if (action === 'results') { state.navigate({ mode: 'results', entity: null }); focusList(); }
     else if (action === 'search' && searchInput) searchInput.focus();
     // "globe" and "close": closing is all there is to do.
   });

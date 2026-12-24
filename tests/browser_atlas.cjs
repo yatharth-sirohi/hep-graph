@@ -378,6 +378,8 @@ async function openResultsControls(page) {
       await tile.lands(p);
       assert.equal(new URL(p.url()).pathname, tile.path, `${tile.name} lands on its page`);
       assert.equal(await doorStored(p), "dismissed");
+      // The keyboard is not left on the page: focus is in what the tile opened.
+      await p.waitForFunction(() => document.activeElement && document.activeElement !== document.body, null, { timeout: 15000 });
       await openStart(p);
     }
     await ctx.close();
