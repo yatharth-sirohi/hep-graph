@@ -1847,7 +1847,7 @@ function renderUnlocated() {
   }
   return [
     h('p', { class: 'map-note' },
-      'These belong to this facility but are deliberately not drawn: no fetched public source '
+      'These belong to this facility but are deliberately not drawn: no public source consulted '
       + 'supports a shape for them. They are missing evidence, not missing from the laboratory.'),
     h('ul', { class: 'map-unlocated-list' }, rows),
   ];
