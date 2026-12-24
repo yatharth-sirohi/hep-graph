@@ -977,13 +977,13 @@
           "verified_at": "2026-12-23"
         },
         "z_from": {
-          "bound": "barrel-toroid.z0"
+          "bound": "muon-wheel-inner.-z0"
         },
         "z_to": {
-          "bound": "barrel-toroid.z1"
+          "bound": "muon-wheel-inner.z0"
         }
       },
-      "ghost_reason": "No overall length printed. Drawn as long as the toroid; the real layer stops before the inner end-cap wheel, 7 m from the middle.",
+      "ghost_reason": "No overall length printed. Drawn up to the inner end-cap wheel, 7 m from the middle; the real layer stops before it.",
       "id": "muon-barrel-inner",
       "name": "Muon chambers, inner barrel layer",
       "role": "muon_system",

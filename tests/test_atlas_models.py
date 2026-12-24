@@ -382,6 +382,36 @@ def test_bounds_fill_from_neighbours(atlas):
     assert refused.value.rule == "model-bound"
 
 
+def test_a_bound_can_name_the_other_copy_of_a_mirrored_neighbour(atlas, context):
+    """A37: one unmirrored part ends at both copies of an end-cap wheel."""
+    rec = record()
+    rec["layers"].append(layer("wheel", "disk", {"r_out": q(4), "z_from": q(7), "z_to": q(8)},
+                               "muon_system", repeat={"mirror": True}))
+    rec["layers"].append(layer("inner", "tube", {"r_in": q(3.3), "r_out": q(3.5),
+                                                 "z_from": {"bound": "wheel.-z0"}, "z_to": {"bound": "wheel.z0"}},
+                               "muon_system", ghost_reason="No length is printed."))
+    got = geoms(atlas, rec)["inner"]
+    assert (got["z0"], got["z1"]) == (-7, 7)
+    far = copy.deepcopy(rec)
+    far["layers"][-1]["dims"]["z_from"] = {"bound": "wheel.-z1"}
+    assert geoms(atlas, far)["inner"]["z0"] == -8
+    for key, target in (("z_from", "yoke.-z0"),   # not mirrored: there is no other copy
+                        ("r_in", "wheel.-r1"),    # a radius has no sign
+                        ("z_from", "wheel.--z0")):
+        bad = copy.deepcopy(rec)
+        bad["layers"][-1]["dims"][key] = {"bound": target}
+        assert ("model-bound", f"/layers/{len(bad['layers']) - 1}/dims/{key}", "error") in findings(
+            atlas, context, bad), target
+
+
+def test_atlas_inner_barrel_muon_layer_stops_at_the_inner_end_cap_wheel(atlas):
+    """It was drawn as long as the toroid, straight through the small wheel."""
+    got = geoms(atlas, atlas.models["atlas"])
+    barrel, wheel = got["muon-barrel-inner"], got["muon-wheel-inner"]
+    assert wheel["mirror"] and barrel["r0"] < wheel["r1"]  # they would meet if they overlapped in z
+    assert (barrel["z0"], barrel["z1"]) == (-wheel["z0"], wheel["z0"])
+
+
 def test_positions_half_sizes_and_standing_on_the_floor(atlas):
     rec = record()
     rec["layers"] = [

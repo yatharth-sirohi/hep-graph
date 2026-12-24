@@ -1135,8 +1135,14 @@ class _Reader:
                 'facts': [{'label': label, 'quantity': _fact(q)} for label, q in facts]}
 
     def bound(self, layer: dict, key: str, target: Any, tokens: tuple) -> float | None:
-        """The face `<layer>.<face>` that fills `key`: a radius for r_*, a position for z_*."""
+        """The face `<layer>.<face>` that fills `key`: a radius for r_*, a position for z_*.
+
+        `-z0` and `-z1` name the face of a mirrored neighbour's other copy, at minus
+        that position (A37).
+        """
         name, _, face = target.partition('.') if isinstance(target, str) else ('', '', '')
+        image = face.startswith('-')
+        face = face[1:] if image else face
         axis = layer.get('axis', 'z')
         allowed = {'r_in': ('r0', 'r1'), 'r_out': ('r0', 'r1'), 'r_from': ('r0', 'r1'), 'r_to': ('r0', 'r1'),
                    'z_from': (f'{axis}0', f'{axis}1'), 'z_to': (f'{axis}0', f'{axis}1')}.get(key)
@@ -1144,7 +1150,7 @@ class _Reader:
             self.error('model-bound', tokens, f'a bound cannot fill `{key}`; only r_in, r_out, r_from, '
                        'r_to, z_from and z_to take one')
             return None
-        if face not in allowed:
+        if face not in allowed or (image and face[0] != 'z'):
             self.error('model-bound', tokens, f'{target!r}: `{key}` takes the face {" or ".join(allowed)}')
             return None
         if name in self.unread:  # its own findings say why; one fault is reported once
@@ -1160,6 +1166,9 @@ class _Reader:
             self.error('model-bound', tokens, f'{target!r}: {name!r} is not a solid that can be drawn; a '
                        'bound names a neighbour with sourced sizes, never a ghost')
             return None
+        if image and not found['geom'].get('mirror'):
+            self.error('model-bound', tokens, f'{target!r}: {name!r} is not mirrored, so it has no `-{face}`')
+            return None
         geom = {**found['geom'], 'mirror': False}
         if face[0] == 'r':
             if geom['kind'] not in ('tube', 'sphere', 'toroid'):
@@ -1167,7 +1176,8 @@ class _Reader:
                 return None
             return geom[face]
         low, high = geom_bounds(geom)
-        return (low if face[1] == '0' else high)[_AXIS[face[0]]]
+        value = (low if face[1] == '0' else high)[_AXIS[face[0]]]
+        return -value if image else value
 
     def from_face(self, layer: dict, axis: str, node: dict, tokens: tuple) -> tuple | None:
         """`at.y` as {"from_face": "<layer>.y0|y1", "plus": quantity}: this part's lowest point
