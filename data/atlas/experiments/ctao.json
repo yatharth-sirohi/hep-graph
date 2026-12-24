@@ -96,31 +96,33 @@
         "confidence": "verified",
         "dimension": "count",
         "display": "4 LSTs (North)",
+        "locator": "ctao.org CTAO-North page, array configuration",
         "note": "",
-        "quote": "four Large-Sized Telescopes in the northern hemisphere for its low-energy range",
+        "quote": "The layout of the CTAO Northern array includes the geographical location of 13 telescopes distributed over an area of about 0.5 km2: four Large-Sized Telescopes (LSTs)",
         "sources": [
-          "src:cosmic-gamma-ctao-official-technology-page"
+          "src:geo-arrays2-ctao-north-array-page"
         ],
         "unit": "",
         "value": 4,
-        "verified_at": "2026-09-17"
+        "verified_at": "2026-12-22"
       }
     },
     {
       "label": "Medium-Sized Telescopes (planned)",
       "quantity": {
-        "approx": true,
+        "approx": false,
         "confidence": "verified",
         "dimension": "count",
-        "display": "up to 23 MSTs (both sites)",
+        "display": "23 MSTs (both sites)",
+        "locator": "ctao.org Telescopes page",
         "note": "",
-        "quote": "up to 23 Medium-Sized Telescopes distributed over both array sites",
+        "quote": "23 Medium-Sized Telescopes for its core energy range (80 GeV to 50 TeV), distributed over both array sites",
         "sources": [
           "src:cosmic-gamma-ctao-official-technology-page"
         ],
         "unit": "",
         "value": 23,
-        "verified_at": "2026-09-17"
+        "verified_at": "2026-12-22"
       }
     },
     {
@@ -167,12 +169,13 @@
     "src:cosmic-gamma-ctao-official-homepage",
     "src:cosmic-gamma-ctao-official-about-us-page",
     "src:cosmic-gamma-ctao-official-technology-page",
-    "src:cosmic-gamma-inspire-cta-experiment-record"
+    "src:cosmic-gamma-inspire-cta-experiment-record",
+    "src:geo-arrays2-ctao-north-array-page"
   ],
   "status": "construction",
   "summary": {
     "plain": "CTAO is a gamma-ray observatory being built in Spain and Chile, with dozens of telescopes to see the whole sky in this very energetic light. Telescopes of three sizes give it the widest range of gamma-ray energies of any single project.",
-    "technical": "Cherenkov Telescope Array Observatory: two-site (La Palma, Spain / Paranal, Chile) imaging-atmospheric-Cherenkov array using Large-, Medium- and Small-Sized Telescope classes (up to 4 LST + 23 MST north, up to 23 MST + 37 SST south, per the observatory's own technology page) to cover 20 GeV-300 TeV. Headquarters in Bologna, Italy; Science Data Management Centre in Zeuthen, Germany. Under construction as of 2026-10-25 (CTAO press release of 2026-10-15 on the completed LST sub-array)."
+    "technical": "Cherenkov Telescope Array Observatory: two-site (La Palma, Spain / Paranal, Chile) imaging-atmospheric-Cherenkov array using Large-, Medium- and Small-Sized Telescope classes (Beta Configuration: 4 LST and 9 MST north; 2 LST, 14 MST and up to 37 SST south, per the observatory's own pages) to cover 20 GeV-300 TeV. Headquarters in Bologna, Italy; Science Data Management Centre in Zeuthen, Germany. Under construction as of 2026-10-25 (CTAO press release of 2026-10-15 on the completed LST sub-array)."
   },
   "superseded_by": null,
   "topic_ids": [
