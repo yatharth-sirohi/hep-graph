@@ -1601,7 +1601,7 @@ body.is-presenting.is-view-route .bs-stat-value {
 }
 .rs-group {
   position: relative;
-  height: 30px;
+  min-height: 30px;
   margin-top: var(--space-2);
   border-top: 1px solid var(--line-strong);
 }
@@ -1610,6 +1610,8 @@ body.is-presenting.is-view-route .bs-stat-value {
   left: 0;
   z-index: 2;
   display: inline-block;
+  box-sizing: border-box;
+  max-width: calc(var(--rs-head-w, 210px) - 8px); /* the first year's number stays clear */
   padding: 6px var(--space-3) 0;
   background: var(--panel);
   color: var(--teal);
@@ -1617,6 +1619,21 @@ body.is-presenting.is-view-route .bs-stat-value {
   font-weight: 650;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+.rs-group.is-bare {
+  border-top: 0;
+  margin-top: 0;
+}
+/* Stacked (a phone): the numbers have a line of their own under the group's name. */
+.rs-canvas.is-stacked .rs-group:not(.is-bare) {
+  padding-bottom: 20px;
+}
+.rs-canvas.is-stacked .rs-group-name {
+  max-width: var(--rs-view-w);
+}
+.rs-canvas.is-stacked .rs-group:not(.is-bare) .rs-axis-tick {
+  top: auto;
+  bottom: 2px;
 }
 .rs-axis {
   position: absolute;
@@ -1722,6 +1739,20 @@ a.rs-lane-link {
   fill: none;
   stroke: currentColor;
   stroke-width: 2.3;
+}
+.rs-mark-label.is-landmark {
+  color: var(--white);
+}
+/* A label owed to the selected year may lie over its band: solid, so the dashed edge is not read through it. */
+.rs-mark-label.is-selected-year {
+  background: var(--panel);
+  color: var(--white);
+}
+.rs-key-star {
+  flex: none;
+  width: 20px;
+  text-align: center;
+  color: var(--white);
 }
 .rs-mark-label {
   position: absolute;
