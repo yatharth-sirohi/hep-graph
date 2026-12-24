@@ -1,0 +1,573 @@
+{
+  "about": "Quotes of the outline models (model files, and the detector specs they read with from_spec) that scripts/atlas_quote_check.py found verbatim or in segments: the first 12 hex digits of each quote's SHA-1. tests/test_atlas_models.py counts a shell only if all its quotes are here (BUILD_PLAN correction 44). After changing a quote, run the checker with --only models/ and --only detectors/ (always with --json), and update the shell's line only for quotes it classed verbatim or segments. signed_off lists shells with a size printed only on a drawing (DECISIONS 14j), checked by eye.",
+  "checked": "2026-12-24",
+  "signed_off": {
+    "minerva": "No quote: 5 m and 3.45 m are labels on arXiv:1305.5199 Figure 1; read on the rendered page by the S6 reviewer.",
+    "seaquest": "No quote: 25 m is a label on arXiv:1706.09990 Figure 1; read on the rendered page by the S6 reviewer.",
+    "spd-nica": "No quote: 8012 mm and 6828 mm are labels on arXiv:2404.08317 Figure 4.1(a); read on the rendered page by the S6 reviewer."
+  },
+  "verified": {
+    "admx": [
+      "9684eafc7f55"
+    ],
+    "agasa": [
+      "7947196d9615",
+      "e8a23c128654"
+    ],
+    "aleph": [
+      "08706f2d6d47"
+    ],
+    "amy": [
+      "491ea9edaafb"
+    ],
+    "anais-112": [
+      "e4c7505b68dd"
+    ],
+    "annie-detector": [
+      "ea9b894df901"
+    ],
+    "ara": [
+      "006b894b5c2b",
+      "4dfbe868767e",
+      "84ac177a33c3",
+      "e08136a4b37b"
+    ],
+    "ardm": [
+      "2d97089cad7e",
+      "6fb85243e642"
+    ],
+    "argoneut-detector": [
+      "4514839b1809"
+    ],
+    "argus": [
+      "78e30a7c46cb"
+    ],
+    "arianna": [
+      "ec7c740ddc2a"
+    ],
+    "babar": [
+      "7726a95900eb",
+      "859b8a9e0495"
+    ],
+    "baikal-gvd": [
+      "030378261afc",
+      "99a034cc3a8e",
+      "b017d2bd0f10",
+      "fbaccd19338f"
+    ],
+    "baksan-underground-scintillation-telescope-detector": [
+      "30ce43a89d79"
+    ],
+    "belle": [
+      "edcf0d6eb9d6"
+    ],
+    "belle-ii": [
+      "edcf0d6eb9d6"
+    ],
+    "bes-iii": [
+      "f26f7df0b4b7"
+    ],
+    "borexino": [
+      "659d398432c5"
+    ],
+    "candles-detector": [
+      "0ebf54e5b231",
+      "42f37f1eaaab"
+    ],
+    "cangaroo-iii": [
+      "6bd5cb91062e",
+      "efd28686bc43",
+      "f2bc72abb24e"
+    ],
+    "ccfr-detector": [
+      "872828e3c4f1",
+      "f65a42c4e1ce"
+    ],
+    "ccm-detector": [
+      "8f67cf53e00b"
+    ],
+    "cdf": [
+      "86b6f1ca3ead"
+    ],
+    "cdhs-detector": [
+      "4c606c419514"
+    ],
+    "cdms-ii": [
+      "973ebcee5b4c"
+    ],
+    "cello": [
+      "e4c8927cca1e"
+    ],
+    "charm-ii-detector": [
+      "6275930016b8",
+      "68b3e1c5bba9"
+    ],
+    "chooz-detector": [
+      "e67ec5fd75a2"
+    ],
+    "clas": [
+      "b0349ef3b347"
+    ],
+    "clas12": [
+      "a14f30258a8c",
+      "f11f523c6eed"
+    ],
+    "cleo": [
+      "5ece896a9d3f"
+    ],
+    "comet": [
+      "1391e103046f",
+      "82038a244258",
+      "8a9e083dc613"
+    ],
+    "compass": [
+      "51eb8a87b856",
+      "9ba7bb03222d"
+    ],
+    "cosine-100": [
+      "6dd5fe448a08"
+    ],
+    "cosinus": [
+      "c406f1fe5adf"
+    ],
+    "cuore": [
+      "6ad4c2b61d2a"
+    ],
+    "cuoricino-detector": [
+      "3c5f30e20420"
+    ],
+    "cupid": [
+      "6ad4c2b61d2a"
+    ],
+    "cygno": [
+      "004ca7c1839b"
+    ],
+    "d0": [
+      "0d7c7c85d567",
+      "2c95259d1758",
+      "4f349a2bc8ba"
+    ],
+    "danss-detector": [],
+    "darkside-20k": [
+      "cf5a3b3c883d"
+    ],
+    "darkside-50": [
+      "6bb01da87d80"
+    ],
+    "darkside-lowmass": [
+      "59c8003285a1",
+      "8b8b27f101de",
+      "eedcb99e3945"
+    ],
+    "darksphere": [
+      "3a1262b98b54"
+    ],
+    "daya-bay-antineutrino-detectors": [
+      "681b0a504a3b"
+    ],
+    "deap-3600": [
+      "8f05c1910a18"
+    ],
+    "delphi": [
+      "d6a9f0aaad73"
+    ],
+    "donut": [
+      "038f01d39e6a",
+      "af4c766f8272"
+    ],
+    "double-chooz": [
+      "efbfe412471b"
+    ],
+    "drift": [
+      "395d491d48c8"
+    ],
+    "dune-far-detector-2": [
+      "02dd0b401218"
+    ],
+    "dune-near-detector": [
+      "06e5424e4786"
+    ],
+    "edelweiss": [
+      "541535bf5e80"
+    ],
+    "epic": [
+      "2f599850d022",
+      "e2f0c6eed5b9"
+    ],
+    "essnusb-far-detector": [
+      "1039ec58b518"
+    ],
+    "essnusb-near-detector": [
+      "ffe3cb0c9335"
+    ],
+    "exo-200": [
+      "86a2feccece8"
+    ],
+    "faser": [
+      "03306760e1ed"
+    ],
+    "finuda": [
+      "4fe48b73be76"
+    ],
+    "flys-eye": [
+      "32285028c6f1"
+    ],
+    "frejus-detector": [
+      "f4d3ad1754a7",
+      "fe30e7cafb80"
+    ],
+    "g0": [
+      "6d9715a924ca"
+    ],
+    "gargamelle": [
+      "99145589c93f",
+      "e3b61de0fe28"
+    ],
+    "gerda": [
+      "61248f373062"
+    ],
+    "gluex": [
+      "9072c5b0828c"
+    ],
+    "grand": [
+      "e7463f6f3ef0"
+    ],
+    "grapes-3": [
+      "3e094de85e5f",
+      "c136a21b0763"
+    ],
+    "h-e-s-s": [
+      "2de3742474a2",
+      "6f7344b4923c",
+      "c04ce8e11477"
+    ],
+    "h1": [
+      "58be92594355"
+    ],
+    "hagar": [
+      "37a7cae55789",
+      "440f199022ef"
+    ],
+    "hawc": [
+      "bde627694317"
+    ],
+    "haystac": [
+      "52d319db78ac"
+    ],
+    "hegra": [
+      "9d1d716aee36"
+    ],
+    "hires": [
+      "65b818f5858c"
+    ],
+    "hyper-kamiokande": [
+      "304e9c64cdcf"
+    ],
+    "icarus-t600": [
+      "73501e78e15b"
+    ],
+    "icecube-deepcore": [
+      "249f193ff5f1",
+      "58f4da69d2c8",
+      "ba2758edb29d"
+    ],
+    "icetop": [
+      "1e30389c81cc",
+      "5edec0eab427"
+    ],
+    "ingrid": [
+      "530022112801"
+    ],
+    "jinping-neutrino-experiment-detector": [
+      "6f7458d7c35d"
+    ],
+    "jsns2-detector": [
+      "f61d3d55bd3c"
+    ],
+    "juno-tao-detector": [
+      "588587bbe936"
+    ],
+    "kamland": [
+      "e5523abad97e"
+    ],
+    "karmen": [
+      "ccbb9293e3c8"
+    ],
+    "kascade": [
+      "227d5bb3c7c2"
+    ],
+    "kascade-grande": [
+      "6083d5b11190",
+      "f7f819064086"
+    ],
+    "kims": [
+      "17472e18002c"
+    ],
+    "kloe": [
+      "24fc22ea2c69"
+    ],
+    "ktev": [
+      "0f8e3ce6a28d",
+      "73f01d980647",
+      "d33cb16e31e4"
+    ],
+    "l3": [
+      "17a08ff6362a",
+      "c9e56d913c4d"
+    ],
+    "legend-200": [
+      "61248f373062"
+    ],
+    "lhaaso": [
+      "00b997257873"
+    ],
+    "lsnd": [
+      "92b30faa3d38"
+    ],
+    "lux": [
+      "9eca0f825008"
+    ],
+    "macro-detector": [
+      "7e477c18ac47"
+    ],
+    "magic": [
+      "7844d1df7a04",
+      "deccd9920c32",
+      "e12f4d3c90a3"
+    ],
+    "meg-ii": [
+      "58b8e9f435f3"
+    ],
+    "microboone": [
+      "d74ff12180c0"
+    ],
+    "milagro": [
+      "f91923062878"
+    ],
+    "mimac": [
+      "27c74b92d114",
+      "725545c790d3"
+    ],
+    "minerva": [],
+    "miniboone": [
+      "bdc1c11c7310"
+    ],
+    "miniclean": [
+      "f2b04f9eea9d"
+    ],
+    "minos-far-detector": [
+      "92cb129a9517",
+      "a9d450d80e2c"
+    ],
+    "minos-near-detector": [
+      "099735afb468",
+      "77b4c2d688e7",
+      "8062f9821474"
+    ],
+    "mu2e": [
+      "7c463fe7f12d"
+    ],
+    "na45-ceres": [
+      "46142fd5d220",
+      "c0e02c23a212"
+    ],
+    "na49": [
+      "dbb768fa04fe"
+    ],
+    "na61-shine": [
+      "d45762bedba6"
+    ],
+    "na62": [
+      "513eafd7ab39",
+      "789e1e4afa0e"
+    ],
+    "nd280": [
+      "ab39ab0d8748"
+    ],
+    "nemo-3-detector": [
+      "8f0077806dff"
+    ],
+    "neos-detector": [
+      "816d0c6dbec5"
+    ],
+    "neutrino-4-detector": [
+      "bb40d9d3dfa0"
+    ],
+    "news-g": [
+      "6b40222bb3e6"
+    ],
+    "nexo": [
+      "3783b8f2f261"
+    ],
+    "next-100": [
+      "7f765c37db41"
+    ],
+    "next-white": [
+      "6ac9b935f6a7"
+    ],
+    "nova-near-detector": [
+      "4e1d41c6d31f",
+      "cc6bf325f285"
+    ],
+    "nutev-detector": [
+      "3985542dcb5c",
+      "fe12c4753565"
+    ],
+    "opal": [
+      "3c4c7e2f9093"
+    ],
+    "opera": [
+      "d724e55bc59e"
+    ],
+    "p-one": [
+      "1920b7b69d54",
+      "907f3475f167",
+      "96b3fde69c3d"
+    ],
+    "panda": [
+      "5480b21cd464",
+      "68b2979d8284"
+    ],
+    "pandax-4t": [
+      "dc9d4386a87c"
+    ],
+    "pandax-i": [
+      "b8acc1d4f532"
+    ],
+    "pandax-ii": [
+      "ff613c705ef3"
+    ],
+    "pandax-iii-detector": [
+      "8160b684a8e5",
+      "d6d8ee9cd911"
+    ],
+    "pandax-xt": [
+      "5ca45aa36bb6"
+    ],
+    "pico-40l": [
+      "8daae6270872"
+    ],
+    "pico-60": [
+      "aaa144ff0cc4"
+    ],
+    "prospect-antineutrino-detector": [
+      "4b0bdeb82cab"
+    ],
+    "protodune-dp": [
+      "34f8a6885223"
+    ],
+    "protodune-sp": [
+      "3986e2194f52"
+    ],
+    "reno": [
+      "4d3187a51077",
+      "a92525be1e52"
+    ],
+    "rno-g": [
+      "0c040c96215c",
+      "17ecd81d99d0"
+    ],
+    "sabre-south": [
+      "0912736ae19c"
+    ],
+    "sbnd": [
+      "48dac2e49c0e"
+    ],
+    "sctf": [
+      "8483b7e59935"
+    ],
+    "seaquest": [
+      "85ae54a71f93"
+    ],
+    "sno": [
+      "33bbc8347c63"
+    ],
+    "sno-plus": [
+      "8f7c267e12b9",
+      "ea9d0910b4ab"
+    ],
+    "solid-jlab": [
+      "8f6e227a8609"
+    ],
+    "soudan-2-detector": [
+      "3c76330559f4"
+    ],
+    "spd-nica": [],
+    "sphenix": [
+      "4f8c3eb53d90"
+    ],
+    "star": [
+      "7568caeaac2e"
+    ],
+    "stcf": [
+      "b9870b1345fb"
+    ],
+    "stereo-detector": [
+      "2d798b6d25f3"
+    ],
+    "supercdms": [
+      "da6c08cc078f"
+    ],
+    "supercdms-soudan": [
+      "973ebcee5b4c"
+    ],
+    "supernemo-demonstrator-detector": [
+      "b243308667e5"
+    ],
+    "swgo": [
+      "4ddf9ef31ff0"
+    ],
+    "taiga": [
+      "7bfeeb01ca1d",
+      "cfe2e42f16cd"
+    ],
+    "telescope-array": [
+      "a0b051be2962"
+    ],
+    "tibet-asgamma": [
+      "35cda365467a",
+      "456adb1bd48d",
+      "d1678a84e196"
+    ],
+    "trex-dm": [
+      "eb8cb7bcd08a"
+    ],
+    "trident-detector": [
+      "21eecc9c32ec",
+      "822e4f966198",
+      "d6f7f0d95286"
+    ],
+    "tunka-133": [
+      "38d73b9ba374",
+      "ba0570f789e7",
+      "bfeae8e137d6"
+    ],
+    "ua1": [
+      "ab39ab0d8748"
+    ],
+    "veritas": [
+      "df66df21bb92"
+    ],
+    "warp-2-3-litre": [
+      "87bfd314cd85"
+    ],
+    "xenon10": [
+      "46fa1d46599b"
+    ],
+    "xenon100": [
+      "60c38be0c9d7"
+    ],
+    "xenon1t": [
+      "ae8bb0375257"
+    ],
+    "xenonnt": [
+      "60df641b6bcd"
+    ],
+    "xmass": [
+      "2d4154667dd3"
+    ],
+    "zeplin-iii": [
+      "098ea300683a"
+    ]
+  }
+}

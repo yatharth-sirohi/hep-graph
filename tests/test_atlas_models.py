@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import copy
 import datetime as dt
+import hashlib
 import json
 import math
 import re
@@ -1584,15 +1585,37 @@ def _shells(atlas) -> dict:
             if record["type"] == "detector_model" and slug not in FLAGSHIP_MODELS}
 
 
+def _quotes(node, detector):
+    """Every quote a model rests on: its own, and those of the detector specs it reads."""
+    if isinstance(node, dict):
+        if "from_spec" in node:
+            yield detector["specs"][node["from_spec"]].get("quote", "")
+        if node.get("quote"):
+            yield node["quote"]
+        node = list(node.values())
+    if isinstance(node, list):
+        for item in node:
+            yield from _quotes(item, detector)
+
+
 def test_flagships_and_shell_count(atlas):
     """The twelve flagships are layered; every other model says what it draws, and at least
     100 draw the whole detector, its outermost structure or its main sensitive volume. A
-    shell of one inner part is not counted (DECISIONS 27)."""
+    shell of one part is not counted (DECISIONS 27)."""
     assert [atlas.models[slug]["level"] for slug in FLAGSHIP_MODELS] == ["layered"] * 12
     shells = _shells(atlas)
     assert sorted(slug for slug, record in shells.items() if record.get("draws") not in schema.MODEL_DRAWS) == []
-    counted = [slug for slug, record in shells.items() if record["draws"] != "part"]
-    assert len(counted) >= 100, f"{len(counted)} shells count, {len(shells) - len(counted)} draw one part only"
+    # only a shell whose quotes the quote checker found counts (BUILD_PLAN correction 44)
+    # or the reviewer signed it off
+    report = json.loads((ROOT / "tests" / "fixtures" / "atlas_shell_quote_check.json").read_text())
+    checked = [slug for slug, record in shells.items()
+               if slug in report["signed_off"] or {hashlib.sha1(quote.encode()).hexdigest()[:12]
+                   for quote in _quotes(record, atlas.get(f"detector:{slug}"))} <= set(report["verified"].get(slug, ()))]
+    parts = [slug for slug in checked if shells[slug]["draws"] == "part"]
+    counted = len(checked) - len(parts)
+    said = f"{counted} shells count, {len(parts)} draw one part only, {len(shells) - len(checked)} unchecked"
+    print(said)
+    assert counted >= 100, said
 
 
 def test_a_shell_of_one_part_says_it_is_not_the_whole_detector(atlas):

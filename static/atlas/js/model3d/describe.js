@@ -61,7 +61,7 @@ export const DRAWS = Object.freeze({
   whole: { words: "The whole detector's outline", heading: 'Whole detectors' },
   outer_structure: { words: "The detector's outermost structure", heading: 'Outermost structures' },
   main_volume: { words: 'The main sensitive volume', heading: 'Main sensitive volumes' },
-  part: { words: 'One inner part of the detector', heading: 'One inner part' },
+  part: { words: 'One part of the detector', heading: 'One part' },
 });
 
 /** "Telescopes are marked larger than they are.", or of one: "The telescope is marked ...". */
