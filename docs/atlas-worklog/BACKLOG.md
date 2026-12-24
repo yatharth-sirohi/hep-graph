@@ -59,8 +59,8 @@ because those faults are in front of readers today.
    a verbatim quote for every number, and these are the ones a reader who checks would find wanting.
 2. **1.15 Ten experiments begin before the laboratory that hosts them exists.** The year slider is the
    Atlas's main control, and in the 1990s SNO and Super-Kamiokande are dated years ahead of their hosts.
-3. **1.9 ATLAS's barrel muon layers are drawn through the end-cap wheels.** It is a wrong picture on the
-   model a newcomer is most likely to open first.
+3. **1.9 ATLAS's inner barrel muon layer is drawn through the small end-cap wheel.** It is a
+   wrong picture on the model a newcomer is most likely to open first.
 4. **1.13 The KamLAND detector page leaves out KamLAND-Zen.** A reader who opens the detector cannot reach
    the double-beta experiment that uses it.
 5. **1.14 A shield's size stands as the detector's size.** The cards of three detectors, and the line-up
@@ -158,10 +158,12 @@ Evidence: `static/atlas/js/model3d/describe.js` line 13 has one label for every 
 slider is labelled "Place along the beam"; `reports/verify-F6d-1.json`. See `/atlas/view/model/lhcb`.
 Size S. Helps: newcomer, teacher. State: open.
 
-**1.9 ATLAS's barrel muon layers are drawn through the end-cap wheels.** **[first ten]**
-Evidence: `data/atlas/models/atlas.json`, layers `muon-barrel-inner`, `-middle`, `-outer`: `z_from` and
-`z_to` are bound to the barrel toroid's ends (the same on `wp/MJ`). The text says the real layers stop
-before the wheels; the picture does not. `reports/fix-F5a-1.json`, `build-M6a-1.json`.
+**1.9 ATLAS's inner barrel muon layer is drawn through the small end-cap wheel.** **[first ten]**
+Evidence: `data/atlas/models/atlas.json` (the same on `wp/MJ`): the three barrel layers have `z_from` and
+`z_to` bound to the barrel toroid's ends, 12.65 m from the centre. The inner layer (4.55 to 4.95 m from the
+beam) therefore runs through the inner wheel (0.88 to 6.19 m from the beam, 6.98 to 7.68 m from the centre). The
+other two layers miss the wheels, but their ends are the magnet's, not their own. The text says the real
+layers stop before the wheels; the picture does not. `reports/fix-F5a-1.json`, `build-M6a-1.json`.
 Size M (the format needs a bound that can name a mirrored neighbour's inner face). Helps: physicist,
 teacher. State: open.
 
@@ -245,7 +247,8 @@ Size M. Helps: newcomer, teacher. State: open; confirm on the pictures in the fi
 
 **1.20 About 100 quotes in 59 records are not found in the source they cite.** **[first ten]**
 Evidence: `python scripts/atlas_quote_check.py --offline --cache "$HEP_ATLAS_CACHE"` on 24 December, with
-the build's stored copies of the sources and no new fetching. Of 20,449 quotes, 18,025 are word for word
+the build's stored copies of the sources and no new fetching. (Give `--report` a scratch file too: without it the
+run overwrites `RELEASE_QUOTE_CHECK.md`.) Of 20,449 quotes, 18,025 are word for word
 in their source, 333 are "missing", 101 are "near", 1,802 could not be checked (no stored copy, or the
 site refused) and 188 are skipped (item 1.21 and map look-ups). Sorted by a script: 202 of the 333 are
 dates or journal lines, many of them quoted from an arXiv listing page but checked against the PDF, and 35
