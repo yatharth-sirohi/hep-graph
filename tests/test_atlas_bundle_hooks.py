@@ -229,7 +229,7 @@ def test_the_vocabulary_holds_what_the_papers_print():
                 "half_length", "half_width", "half_height"):
         assert key in allowed, key
     assert "particle_id" in schema.MODEL_ROLES
-    assert set(schema.MODEL_SHAPES["surface_units"]) == {"on", "count", "unit_d"}
+    assert set(schema.MODEL_SHAPES["surface_units"]) == {"on", "count", "unit_d", "ring_radius"}
     assert schema.MODEL_LENGTH_UNITS["inch"] == 0.0254
     for unit in schema.UNITS["length"]:
         assert schema.MODEL_LENGTH_UNITS[unit] == schema.UNIT_SCALE["length"][unit]
