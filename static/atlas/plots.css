@@ -192,5 +192,5 @@
 .topic-figure-value { font-variant-numeric: tabular-nums; font-weight: 650; }
 .topic-figure-locator, .topic-figure-note { color: var(--muted); font-size: var(--text-xs); }
 .topic-figure-full { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-sm); }
-.topic-figure-read summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-size: var(--text-sm); }
+.topic-figure-read summary { min-height: 44px; box-sizing: border-box; padding: 12px 0; line-height: 20px; cursor: pointer; font-size: var(--text-sm); }   /* a list item: keeps its marker */
 .topic-figure-read p { margin: 0 0 var(--space-2); font-size: var(--text-sm); line-height: var(--leading-body); }

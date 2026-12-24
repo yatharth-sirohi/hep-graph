@@ -2,7 +2,7 @@
 // the chart and its legend, one line for the chosen mark with its paper's words, the link to
 // the full plot, and "How to read it", closed. Loaded by topic-figure.js.
 import { h } from './chart.js';
-import { drawPlot } from './plot-draw.js';
+import { drawPlot, ensureStyles } from './plot-draw.js';
 import { conversionText, modelNote, tipLines } from './plot-model.js';
 import { PLOTS, VIEW_NAME } from './plot-rows.js';
 import * as loader from '../loader.js';
@@ -10,7 +10,7 @@ import { isPlainClick, routeHref } from '../address.js';
 import { quoteView } from '../tex.js';
 
 export async function fillTopicFigure(element, { plot, panel: panelId }, timelineState, navigate) {
-  const bundle = await loader.getPlot(plot, panelId);
+  const [bundle] = await Promise.all([loader.getPlot(plot, panelId), ensureStyles()]);
   const panel = bundle.panels.find((p) => p.id === panelId);
   if (!panel) throw new Error(`The plot has no panel called “${panelId}”.`);
   const route = { type: 'view', slug: PLOTS[plot].page || [VIEW_NAME, plot, panelId === 'main' ? null : panelId].filter(Boolean).join('/') };
