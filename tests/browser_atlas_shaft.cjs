@@ -6,6 +6,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium, webkit, firefox } = require('playwright');
+const { clickMenu } = require('./browser_support/atlas_shell.cjs');
 
 const base = process.env.HEP_URL || 'http://127.0.0.1:8790';
 const engine = process.env.HEP_BROWSER || 'chromium';
@@ -229,7 +230,7 @@ const PHONE = { viewport: { width: 360, height: 780 }, hasTouch: true, isMobile:
 
   await record('save image makes a picture of the ride', async (open) => {
     const page = await open('/atlas/view/shaft?sd=860', { ...DESKTOP, acceptDownloads: true });
-    await page.getByRole('button', { name: 'Save image' }).click();
+    await clickMenu(page, '#export-btn');
     const [download] = await Promise.all([
       page.waitForEvent('download'),
       page.locator('#export-panel button, [role="dialog"] button').filter({ hasText: /download|save|png/i }).first().click(),
