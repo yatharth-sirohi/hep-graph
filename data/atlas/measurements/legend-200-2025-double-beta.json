@@ -15,9 +15,15 @@
   "plot": "double-beta-decay",
   "points": [
     {
-      "as_written": "1.9 \\times 10^{26}",
+      "as_written": "0.5",
       "confidence": "verified",
-      "definition": "Combined GERDA, Majorana Demonstrator and LEGEND-200 (61.0 kg yr from LEGEND-200)",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+26
+        },
+        "rule": "scale"
+      },
+      "definition": "LEGEND-200 data alone (61.0 kg yr)",
       "key": "ge76",
       "kind": "limit",
       "level": {
@@ -25,14 +31,14 @@
         "method": null,
         "value": 0.9
       },
-      "locator": "arXiv:2505.10440, abstract",
-      "note": "The abstract's headline is the combined fit, not LEGEND-200 alone. The paper's sensitivity, 2.8×10^26 yr, is not plotted.",
+      "locator": "arXiv:2505.10440, analysis of the LEGEND-200 data",
+      "note": "The abstract’s headline, 1.9 × 10²⁶ yr, combines these data with GERDA’s and the Majorana Demonstrator’s.",
       "panel": "main",
-      "quote": "A combined analysis of data from GERDA, the MAJORANA DEMONSTRATOR, and LEGEND-200, ... sets a new observed lower limit at $T^{0\\nu}_{1/2} > 1.9 \\times 10^{26}$ yr (90% confidence level).",
+      "quote": "resulting in a lower limit on the halflife of 0νββ decay of 0.5×1026 yr at 90% confidence level (C.L.).",
       "series": "ge76",
       "side": "lower",
       "unit": "yr",
-      "value": 1.9e+26,
+      "value": 5e+25,
       "verified_at": "2026-12-22"
     }
   ],

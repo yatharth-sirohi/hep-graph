@@ -88,6 +88,28 @@ def test_shipped_plots_validate(atlas):
     assert {DAYA, KAMLAND, PROSPECT} <= set(atlas.measurements)
 
 
+def test_the_headline_and_supersession_rules_in_the_shipped_data(atlas):
+    """Items 28, 37, 39, 41 and 44 of the publishing package, on the files they changed."""
+    def first(slug):
+        return atlas.measurements[slug]["points"][0]
+
+    def later(slug, index=0):
+        record = atlas.measurements[slug]
+        return plots.successor(record, record["points"][index], atlas.measurements)
+
+    assert [first(s)["value"] for s in ("legend-200-2025-double-beta", "cuore-2017-double-beta",
+                                        "cuore-0-2015-double-beta")] == [0.5e26, 1.3e25, 2.7e24]
+    assert later("minos-2014-mixing") == "minos-plus-2020-mixing"
+    assert later("minos-2016-sterile") == "minos-plus-2017-sterile"
+    assert later("cuoricino-2010-double-beta") == later("cuore-0-2015-double-beta") == "cuore-2017-double-beta"
+    assert later("e787-2001-kaon") == "e949-2008-kaon"
+    assert [later("nemo-3-2005-double-beta", i) for i in (0, 1)] == ["nemo-3-2013-double-beta",
+                                                                    "nemo-3-2018-double-beta"]
+    assert later("cdf-2000-w-mass") is None and later("d0-2002-w-mass") is None
+    for slug in ("karmen-2002-sterile", "nomad-2003-sterile", "opera-2018-sterile"):
+        assert [p for p in atlas.measurements[slug]["points"] if p.get("x") == 1 and p["y"] in (0.055, 0.4, 4e-3)]
+
+
 def test_the_worked_files_cover_a_value_a_limit_and_a_curve(atlas):
     assert [point(atlas, slug)["kind"] for slug in (DAYA, KAMLAND, PROSPECT)] == ["value", "limit", "curve"]
     curve = point(atlas, PROSPECT)
@@ -141,6 +163,7 @@ BROKEN = {
     "measurement-example": lambda a: point(a, DAYA).update(note="EXAMPLE only."),
     "measurement-duplicate": _duplicate,
     "measurement-same-experiment": _same_experiment,
+    "measurement-maximal": lambda a: _maximal(a, note="Assumed."),
     "confidence-note-required": lambda a: point(a, DAYA).update(confidence="derived"),
 }
 
@@ -437,6 +460,91 @@ def test_a_channel_result_may_be_replaced_by_an_earlier_combination(records):
     single["points"][0]["channel"] = "diphoton"
     combined["points"][0]["channel"] = "four-lepton"                 # the target is not a combination
     assert rules(records) == {"measurement-superseded"}
+
+
+def _rows(records, slug, date, series=("atlas",), **changes):
+    """A Higgs file of its own experiment (none of the real ones) with one value in each series."""
+    record = add(records, slug, "higgs-mass", [
+        {"panel": "main", "series": name, "kind": "value", "value": 125.0, "as_written": "125.0",
+         "uncertainties": [], "quote": "a mass of 125.0 GeV"} for name in series])
+    record.update(experiment_id="experiment:alice", experiment_name=None, date=date, **changes)
+    return record
+
+
+def _replaced(records, slug):
+    return [plots.successor(records.measurements[slug], p, records.measurements)
+            for p in records.measurements[slug]["points"]]
+
+
+def test_another_experiment_replaces_a_result_only_where_it_says_it_holds_the_data(records):
+    _rows(records, "test-old", "2014-01-01", superseded_by="test-new")
+    new = _rows(records, "test-new", "2017-01-01")
+    new.update(experiment_id=None, experiment_name="The upgrade")
+    assert rules(records) == {"measurement-superseded"}
+    new["points"][0].update(includes_data_of=["test-old"], includes_quote="using all data of both",
+                            includes_locator="abstract")
+    assert findings(records) == [] and _replaced(records, "test-old") == ["test-new"]
+    del new["points"][0]["includes_quote"]                        # the paper's words are required
+    assert rules(records) == {"measurement-quote", "measurement-superseded"}
+    new["points"][0].update(includes_quote="words", includes_data_of=["no-such-file", "test-old"])
+    assert rules(records) == {"measurement-superseded"}
+
+
+def test_a_later_file_replaces_only_the_series_it_reports(records):
+    old = _rows(records, "test-old", "2014-01-01", series=("atlas", "cms"), superseded_by="test-mo")
+    _rows(records, "test-mo", "2015-01-01", series=("atlas",))
+    _rows(records, "test-se", "2018-01-01", series=("cms",))
+    assert _replaced(records, "test-old") == ["test-mo", None]     # the cms row is still current
+    assert rules(records) == {"measurement-same-experiment"}       # beside the other file's
+    old["points"][1]["superseded_by"] = "test-se"                  # a point may name its own successor
+    assert _replaced(records, "test-old") == ["test-mo", "test-se"] and findings(records) == []
+    old["points"][1]["superseded_by"] = "test-mo"                  # which draws nothing in its series
+    assert "measurement-superseded" in rules(records)
+    old["points"][1]["superseded_by"] = "test-mo#atlas"            # unless the series is named
+    assert _replaced(records, "test-old") == ["test-mo", "test-mo"] and findings(records) == []
+    old.update(superseded_by="test-se#atlas")                      # test-se draws nothing under atlas
+    assert "measurement-superseded" in rules(records)
+    old.update(superseded_by="test-mo")
+    old["points"][1]["superseded_by"] = "test-se"
+    bundle = plots.build_bundles(context(records), drafts=True)["plots/higgs-mass.json"]
+    drawn = {p["id"]: p["superseded_by"] for p in bundle["panels"][0]["points"] if p["from"] == "test-old"}
+    assert drawn == {"test-old#k0": "test-mo", "test-old#k1": "test-se"}
+
+
+def test_another_run_is_not_replaced_without_the_paper_saying_so(records):
+    old = _rows(records, "test-old", "2002-01-01")
+    new = _rows(records, "test-new", "2012-01-01")
+    old["points"][0]["run"], new["points"][0]["run"] = "Run I", "Run II"
+    assert findings(records) == []                                # both current, and no warning
+    old["superseded_by"] = "test-new"
+    assert rules(records) == {"measurement-superseded"}
+    new["points"][0].update(includes_data_of=["test-old"], includes_quote="with the Run I data",
+                            includes_locator="abstract")
+    assert findings(records) == []
+
+
+def _maximal(records, **changes):
+    point = {"panel": "appearance", "series": "exclusions", "kind": "bound", "x": 1, "y": 0.4,
+             "as_written_y": "0.4", "excluded": "above", "level": CL, "maximal_mixing": True,
+             "quote": "Δm² < 0.4 eV² for maximal mixing",
+             "note": "The paper says maximal mixing, which means sin²2θ = 1.", **changes}
+    point["note"] = point["note"].replace("says maximal mixing", 'says "maximal mixing"')
+    return add(records, "test-maximal", "sterile-neutrinos", [point])
+
+
+def test_maximal_mixing_is_sin2_of_one_by_definition(records):
+    _maximal(records, note='It says "maximal mixing", which means sin²2θ = 1.')
+    found = records.measurements["test-maximal"]["points"][0]
+    found["note"] = 'The paper says "maximal mixing", which means sin²2θ = 1.'
+    assert findings(records) == []                                # no printed "1" is needed
+    for wrong in ({"x": 0.5}, {"quote": "Δm² < 0.4 eV²"}, {"note": "Assumed."}):
+        kept = dict(found)
+        found.update(wrong)
+        assert rules(records) == {"measurement-maximal"}, wrong
+        found.clear()
+        found.update(kept)
+    del found["maximal_mixing"]
+    assert findings(records) != []                                # an unprinted 1 is refused
 
 
 def test_a_paper_not_drawn_may_sit_under_a_series_of_bands(records):

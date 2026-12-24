@@ -31,7 +31,6 @@
         "value": 0.9
       },
       "locator": "arXiv:1803.11400, abstract",
-      "note": "The paper also excludes Δm²₄₁ above about 4 × 10⁻³ eV² at maximal mixing; it prints no mixing value there, so that limit is not drawn.",
       "panel": "appearance",
       "quote": "At high $\\Delta m^{2}_{41}$ $( \\gtrsim 0.1~\\textrm{eV}^{2})$, an upper limit on $\\sin^2 2\\theta_{\\mu e}$ is set to 0.021 at 90% C.L. and $\\Delta m^2_{41} \\gtrsim 4 \\times 10^{-3}~\\textrm{eV}^{2}$ is excluded for maximal mixing",
       "series": "exclusions",
@@ -42,6 +41,29 @@
         0.1,
         null
       ]
+    },
+    {
+      "as_written_y": "4 \\times 10^{-3}",
+      "confidence": "verified",
+      "definition": "Limit on the mass splitting at maximal mixing",
+      "excluded": "above",
+      "key": "appearance-maximal-mixing",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1803.11400, abstract",
+      "maximal_mixing": true,
+      "note": "The paper says \"maximal mixing\", which means sin²2θ = 1.",
+      "panel": "appearance",
+      "quote": "At high $\\Delta m^{2}_{41}$ $( \\gtrsim 0.1~\\textrm{eV}^{2})$, an upper limit on $\\sin^2 2\\theta_{\\mu e}$ is set to 0.021 at 90% C.L. and $\\Delta m^2_{41} \\gtrsim 4 \\times 10^{-3}~\\textrm{eV}^{2}$ is excluded for maximal mixing",
+      "series": "exclusions",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": 1,
+      "y": 0.004
     }
   ],
   "result_id": null,

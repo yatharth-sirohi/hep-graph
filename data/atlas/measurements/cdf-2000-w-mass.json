@@ -27,8 +27,10 @@
       "key": "mw",
       "kind": "value",
       "locator": "arXiv:hep-ex/0007044, abstract",
+      "note": "A Run I result. No later paper says it replaces it, and the 2012 Tevatron combination (arXiv:1204.0042) still uses Run I beside Run II.",
       "panel": "main",
       "quote": "When combined with previously published CDF measurements, we obtain Mw = 80.433 +- 0.079 GeV/c^2.",
+      "run": "Run I",
       "series": "tevatron",
       "uncertainties": [
         {
@@ -51,6 +53,6 @@
   "sources": [
     "src:plots-cdf-2000"
   ],
-  "superseded_by": "cdf-2007-w-mass",
+  "superseded_by": null,
   "type": "measurement"
 }

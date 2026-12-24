@@ -169,7 +169,7 @@ export async function mount(ctx) {
     const { point, paper } = entry;
     const experiment = paper.experiment_id;
     const sources = { byId: Object.fromEntries((paper.sources || []).map((s) => [s.id, s])) };
-    const later = paper.superseded_by ? (bundle.papers[paper.superseded_by]?.label || 'a later result') : null;
+    const later = point.superseded_by ? (bundle.papers[point.superseded_by]?.label || 'a later result') : null;
     const conversion = point.conversion ? `Converted by HEP Atlas: ${conversionText(point, panel)}.` : null;
     const facts = [
       ['Paper', [readableView(paper.paper?.title || ''), journalText(paper.paper?.journal) ? `, ${journalText(paper.paper.journal)}` : '', '. ', ...paperLinks(paper)]],

@@ -27,8 +27,10 @@
       "key": "mw",
       "kind": "value",
       "locator": "arXiv:hep-ex/0204014, abstract",
+      "note": "A Run I result. No later paper says it replaces it, and the 2012 Tevatron combination (arXiv:1204.0042) still uses Run I beside Run II.",
       "panel": "main",
       "quote": "When the current measurement is combined with previous D0 W boson mass measurements, we obtain M_W = 80.483 +/- 0.084 GeV.",
+      "run": "Run I",
       "series": "tevatron",
       "uncertainties": [
         {
@@ -51,6 +53,6 @@
   "sources": [
     "src:plots-d0-2002"
   ],
-  "superseded_by": "d0-2009-w-mass",
+  "superseded_by": null,
   "type": "measurement"
 }

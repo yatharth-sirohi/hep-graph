@@ -41,6 +41,10 @@ const join = (...parts) => parts.filter(Boolean).join(' ');
  * out from a printed one keeps as many significant digits as that one has. */
 export function formatValue(value, digits) {
   if (value === 0) return '0';
+  // A long whole number (aμ × 10¹¹) reads as papers print it, not as a power of ten.
+  if (Number.isInteger(value) && Math.abs(value) >= 1e7 && Math.abs(value) < 1e10) {
+    return String(value).replace(/\B(?=(\d{3})+$)/g, ' ');
+  }
   if (digits) {
     const [mantissa, exponent] = value.toExponential(digits - 1).split('e').map((part, i) => (i ? Number(part) : part));
     if (Math.abs(value) >= 1e5 || Math.abs(value) < 1e-3) return `${mantissa} × 10${superscript(exponent)}`;
@@ -72,7 +76,9 @@ export function printedNumber(text) {
     // A gap left inside a number by a scanned page ("4 6" is 46). Groups of three digits
     // ("11 659 208") are how papers print long numbers, and stay.
     .replace(/(?<=\d) (?!\d{3}(?!\d))(?=\d)/g, '')
-    .trim();
+    .trim()
+    // Five digits are written as one number ("80 360.2" is 80360.2), as the rest of a plot is.
+    .replace(/^(\d{2}) (\d{3})(?=(\.\d+)?($| ×| ±| [a-zA-Z(]))/, '$1$2');
 }
 
 /** How many significant digits a printed number has: at least two, so that a round "3"
@@ -313,8 +319,8 @@ export function buildModel(bundle, panelId) {
       fullName: model ? `${model} model, from ${paper.label || paper.short_label}` : paper.label || name, date: paper.date || null,
       tone: style === null ? 'plain' : `s${style}`,
       shape: style === null ? 'circle' : SHAPES[style],
-      hollow: !!paper.superseded_by || point.kind === 'best_fit',
-      superseded: !!paper.superseded_by,
+      hollow: !!point.superseded_by || point.kind === 'best_fit',
+      superseded: !!point.superseded_by,
       valueText: text, kindText: point.draw === false ? '' : kindText(point, paper.role),
     };
   };
@@ -611,7 +617,7 @@ function csvRows(entry) {
     minus_syst: part('syst', 'minus'), plus_syst: part('syst', 'plus'), minus_theory: part('theory', 'minus'),
     plus_theory: part('theory', 'plus'), minus_other: part('other', 'minus'), plus_other: part('other', 'plus'),
     lo: point.lo, hi: point.hi, side: point.side, unit: point.unit, confidence_level: point.level?.value,
-    superseded_by: paper.superseded_by, quote: point.quote, locator: point.locator, arxiv: paper.paper?.arxiv,
+    superseded_by: point.superseded_by, quote: point.quote, locator: point.locator, arxiv: paper.paper?.arxiv,
     doi: paper.paper?.doi, source_url: source?.url,
   };
   const row = (more = {}) => { const all = { ...base, ...more }; return CSV_HEADER.map((key) => all[key] ?? ''); };

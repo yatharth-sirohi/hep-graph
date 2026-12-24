@@ -29,6 +29,7 @@ DEFINITION_MAX = 120
 REL_TOL = 1e-6                                     # the stored number against its printed form
 BANDS_MAX = {'average': 1, 'prediction': 2}        # per history panel
 MODEL_NAMES = ('KSVZ', 'DFSZ')                    # what `model-line` may name
+_MAXIMAL = re.compile(r'maximal(ly)?[\s-]+mix|full[\s-]+mixing', re.I)
 SAME_RANGE = 0.1                                   # overlap (of the narrower range) that is one search
 FREQUENCY_UNITS = {'Hz': 1.0, 'kHz': 1e3, 'MHz': 1e6, 'GHz': 1e9, 'THz': 1e12}
 
@@ -226,6 +227,98 @@ def _paper_keys(record: dict) -> set[str]:
 
 
 # ---------------------------------------------------------------------------
+# Supersession
+# ---------------------------------------------------------------------------
+
+def _named(record: dict, point: dict) -> tuple[str, str] | None:
+    """(file, series) a point says replaced it: its own `superseded_by`, else its file's;
+    `"<slug>"` means the point's own series, `"<slug>#<series>"` the named one."""
+    raw = point.get('superseded_by') or record.get('superseded_by')
+    if not isinstance(raw, str):
+        return None
+    slug, _, series = raw.partition('#')
+    return slug, series or point.get('series')
+
+
+def _in_series(record: dict, panel, series) -> list[dict]:
+    return [p for p in _points(record) if _drawn(p) and p.get('panel') == panel and p.get('series') == series]
+
+
+def successor(record: dict, point: dict, measurements: dict) -> str | None:
+    """The file that replaces this point: the one it names, and only if that file draws a
+    result in the same panel and series (or the named series).  A later paper says nothing
+    about a quantity it does not report."""
+    named = _named(record, point)
+    if named is None or not _in_series(measurements.get(named[0]) or {}, point.get('panel'), named[1]):
+        return None
+    return named[0]
+
+
+def includes(record: dict, slug: str) -> bool:
+    """Whether some point of this file says, in its paper's words, that it holds the data of `slug`."""
+    return any(slug in (p.get('includes_data_of') or []) and p.get('includes_quote') for p in _points(record))
+
+
+def _experiment(record: dict) -> tuple:
+    return record.get('experiment_id'), record.get('experiment_name')
+
+
+def _check_superseded(ctx, bad, slug: str, record: dict):
+    """Every `superseded_by` of a file and of its points."""
+    measurements = ctx.atlas.measurements
+    points = _points(record)
+    claims = [(('superseded_by',), record.get('superseded_by'), points)]
+    claims += [(('points', i, 'superseded_by'), p.get('superseded_by'), [p])
+               for i, p in enumerate(points) if p.get('superseded_by') is not None]
+    for at, raw, rows in claims:
+        if raw is None:
+            continue
+        name, _, series = str(raw).partition('#')
+        target = measurements.get(name)
+        same = target is not None and _experiment(target) == _experiment(record)
+        if (target is None or name == slug or target.get('plot') != record.get('plot')
+                or not (same or includes(target, slug))
+                or (str(target.get('date')) < str(record.get('date')) and not _channel_of_combination(record, target))):
+            yield bad('measurement-superseded', at,
+                      f'{raw!r} must be a later file on the same plot, of the same experiment or one '
+                      f'whose point names this file in `includes_data_of`')
+            continue
+        found = [(p, _in_series(target, p.get('panel'), series or p.get('series'))) for p in rows]
+        if at[0] == 'points' or series:
+            if not any(theirs for _, theirs in found):
+                yield bad('measurement-superseded', at, f'{name} draws nothing in the series that {raw!r} names')
+                continue
+        elif not any(theirs for _, theirs in found) and any(_drawn(p) for p in rows):
+            yield bad('measurement-superseded', at, f'{name} draws nothing in any series of this file')
+            continue
+        for point, theirs in found:
+            if theirs and point.get('run') and not includes(target, slug) \
+                    and all(other.get('run') != point['run'] for other in theirs):
+                yield bad('measurement-superseded', at,
+                          f'a result of {point["run"]} is not replaced by another run unless the later '
+                          f'paper says it includes the data (`includes_data_of`)')
+                break
+
+
+def _check_includes(ctx, bad, at, record: dict, point: dict):
+    named = point.get('includes_data_of')
+    if named is None:
+        return
+    if not (isinstance(named, list) and named):
+        yield bad('measurement-superseded', (*at, 'includes_data_of'), '`includes_data_of` is a list of files')
+        return
+    for name in named:
+        earlier = ctx.atlas.measurements.get(name)
+        if earlier is None or earlier.get('plot') != record.get('plot') \
+                or str(earlier.get('date')) > str(record.get('date')):
+            yield bad('measurement-superseded', (*at, 'includes_data_of'),
+                      f'{name!r} is not an earlier file of the same plot')
+    if not point.get('includes_quote') or not point.get('includes_locator'):
+        yield bad('measurement-quote', (*at, 'includes_quote'),
+                  '`includes_data_of` needs the later paper\'s words: `includes_quote` and `includes_locator`')
+
+
+# ---------------------------------------------------------------------------
 # Validation
 # ---------------------------------------------------------------------------
 
@@ -407,14 +500,7 @@ def _check_measurement(ctx, slug: str, record: dict, seen: dict, current: dict):
     if not isinstance(file_sources, list) or not file_sources:
         yield bad('measurement-reference', ('sources',), '`sources` lists the sources that hold the quotes')
 
-    target_slug = record.get('superseded_by')
-    if target_slug is not None:
-        target = ctx.atlas.measurements.get(target_slug)
-        if (target is None or target_slug == slug or target.get('plot') != record.get('plot')
-                or (target.get('experiment_id'), target.get('experiment_name')) != (experiment_id, name)
-                or (str(target.get('date')) < str(date) and not _channel_of_combination(record, target))):
-            yield bad('measurement-superseded', ('superseded_by',),
-                      f'{target_slug!r} must be a later file of the same experiment on the same plot')
+    yield from _check_superseded(ctx, bad, slug, record)
 
     points = record.get('points')
     if not isinstance(points, list) or not points or len(_points(record)) != len(points):
@@ -449,10 +535,11 @@ def _check_measurement(ctx, slug: str, record: dict, seen: dict, current: dict):
             yield from ctx.provenance(path, at, {**point, 'sources': own})
 
         yield from _check_point(ctx, bad, at, record, point, panel, series[point['series']])
+        yield from _check_includes(ctx, bad, at, record, point)
 
-        if _drawn(point) and not target_slug and experiment_id:
+        if _drawn(point) and experiment_id and successor(record, point, ctx.atlas.measurements) is None:
             identity = (record.get('plot'), point.get('panel'), point.get('series'), experiment_id,
-                        point.get('channel'))     # one decay channel does not replace another
+                        point.get('channel'), point.get('run'))   # nor one channel or run another
             span = _span(point)
             earlier = current.setdefault(identity, [])
             other = next((s for s, theirs in earlier if s != slug and _same_range(span, theirs)), None)
@@ -617,8 +704,20 @@ def _check_point(ctx, bad, at, record: dict, point: dict, panel: dict, series: d
     elif kind == 'bound':
         if point.get('excluded') not in EXCLUDED_SIDES:
             yield missing(f'`excluded`: {", ".join(EXCLUDED_SIDES)}')
+        maximal = point.get('maximal_mixing') is True
+        if maximal:                  # by definition sin²2θ = 1: the paper's words, not a number
+            note = str(point.get('note'))
+            if point.get('x') != 1 or 'sin²2θ' not in str((panel.get('x') or {}).get('label')):
+                yield bad('measurement-maximal', (*at, 'x'), '`maximal_mixing` puts the point at sin²2θ = 1')
+            if not _MAXIMAL.search(quote):
+                yield bad('measurement-maximal', (*at, 'quote'), 'the quote says "maximal mixing" or "full mixing"')
+            if 'maximal mixing' not in note or 'sin²2θ = 1' not in note:
+                yield bad('measurement-maximal', (*at, 'note'),
+                          'the note says: the paper says "maximal mixing", which means sin²2θ = 1')
         for axis in ('x', 'y'):
             value, text = point.get(axis), point.get(f'as_written_{axis}')
+            if maximal and axis == 'x':
+                continue
             if isinstance(value, list):
                 if not (len(value) == 2 and isinstance(text, list) and len(text) == 2
                         and any(v is not None for v in value)):
@@ -810,16 +909,17 @@ def _paper_row(atlas, record: dict, sources: list[str]) -> dict:
     result = atlas.get(record['result_id']) if record.get('result_id') else None
     row = {key: record.get(key) for key in
            ('label', 'short_label', 'experiment_id', 'result_id', 'role', 'paper', 'date', 'date_kind',
-            'date_quote', 'date_locator', 'superseded_by')}
+            'date_quote', 'date_locator')}
     row['experiment_text'] = experiment.get('name') if experiment else record.get('experiment_name')
     row['result_text'] = (result.get('title') or result.get('name')) if result else None
     row['sources'] = [_source_row(atlas, source_id) for source_id in sources]
     return row
 
 
-def _bundle_point(slug: str, point: dict, sources: list, date: str | None) -> dict:
+def _bundle_point(slug: str, point: dict, sources: list, date: str | None,
+                  replaced_by: str | None = None) -> dict:
     row = {**point, 'id': f'{slug}#{point["key"]}', 'from': slug, 'sources': point.get('sources', sources),
-           'year': decimal_year(date)}
+           'year': decimal_year(date), 'superseded_by': replaced_by}
     if _drawn(point):
         row['bar'], row['bar_from'] = drawn_bar(point)
     return row
@@ -856,7 +956,7 @@ def _adapted(atlas, plot: dict):
                      'as_written_x': limit['mass_as_written'], 'as_written_y': limit['value_as_written'],
                      'quote': limit['quote'], 'locator': limit['locator'], 'sources': limit['sources']}
         points.append(_bundle_point(slug, point, [], date))
-        record = {**limit, 'role': 'data', 'date': date, 'date_kind': kind, 'superseded_by': None}
+        record = {**limit, 'role': 'data', 'date': date, 'date_kind': kind}
         papers[slug] = _paper_row(atlas, record, point['sources'])
     return points, papers
 
@@ -872,7 +972,8 @@ def _bundle(atlas, slug: str, plot: dict) -> dict:
                 continue
             cited = list(record.get('sources') or [])
             for point in _points(record):
-                points.append(_bundle_point(name, point, record.get('sources') or [], record.get('date')))
+                points.append(_bundle_point(name, point, record.get('sources') or [], record.get('date'),
+                                            successor(record, point, atlas.measurements)))
                 cited += [s for s in point.get('sources') or [] if s not in cited]
             papers[name] = _paper_row(atlas, record, cited)
         points.sort(key=lambda p: (p['year'] or 0, p['id']))

@@ -57,10 +57,10 @@ def run(script: str, args: list[str], stdin: str = "") -> dict:
     return json.loads(done.stdout)
 
 
-def paper(slug, role="data", superseded=None, arxiv="1"):
+def paper(slug, role="data", arxiv="1"):
     return {"label": slug.upper(), "short_label": slug, "experiment_text": slug, "role": role,
             "paper": {"arxiv": f"2001.{arxiv}", "title": f"Paper {slug}", "doi": None, "journal": None},
-            "date": "2012-05-01", "date_kind": "preprint", "superseded_by": superseded, "sources": [
+            "date": "2012-05-01", "date_kind": "preprint", "sources": [
                 {"id": "src:a", "url": "https://example.org", "title": "A"}]}
 
 
@@ -99,7 +99,7 @@ def made_bundle():
     ]
     papers = {p["from"]: paper(p["from"], arxiv=str(n)) for n, p in enumerate(history + plane)}
     papers["mean"]["role"], papers["theory"]["role"] = "average", "prediction"
-    papers["old"]["superseded_by"] = "value"
+    history[-1]["superseded_by"] = "value"
     series = [{"id": "one", "label": "One", "style": 0}, {"id": "band", "label": "Bands", "style": None}]
     gone = point("gone", "value", 2009.5, draw=False, why_not="A test.")
     papers["gone"] = paper("gone", arxiv="99")
@@ -464,7 +464,7 @@ def test_one_paper_is_named_once_and_a_replaced_range_is_faint():
     bundle["panels"][1]["points"] = [ranged]
     for one in [value, ranged, moscow, *many]:
         bundle["papers"][one["from"]] = paper(one["from"])
-    bundle["papers"]["old"]["superseded_by"] = "sno"
+    ranged["superseded_by"] = "sno"
     out = run(SPEC, [str(VIEWS)], json.dumps(bundle))
     labels = out["history"]["labels"]
     assert (labels["sno#k"], labels["sno#b"]) == (None, "sno")

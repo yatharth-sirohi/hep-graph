@@ -42,7 +42,9 @@ SPEC (* = required)
                     curve: table {kind, url, columns {x, y}, licence, name?, layout?}, excluded | allowed, level
                     (layout "edges": a contour listed as the x values where it crosses each y)
                     line: power_law | slope + intercept_log10, x_range
-                    optional: note, definition, priority, conversion, confidence, draw, why_not, sources
+                    optional: note, definition, priority, conversion, confidence, draw, why_not, sources,
+                    channel, run, superseded_by ("<slug>[#<series>]"), maximal_mixing (x is 1 by
+                    definition), includes_data_of [slugs] with includes_quote and includes_locator
                     `value`, `x`, `y`, `minus`, `plus` are worked out from the printed strings
                     when left out.  `unit` and `verified_at` are filled in.
 """
@@ -83,7 +85,8 @@ SPEC_KEYS = {"slug", "plot", "label", "short_label", "experiment_id", "experimen
 POINT_KEYS = {"key", "panel", "series", "kind", "unit", "value", "as_written", "uncertainties", "value_as_written",
               "lo", "hi", "level", "side", "excluded", "allowed", "segments", "thinned", "table", "x", "y",
               "as_written_x", "as_written_y", "power_law", "slope", "intercept_log10", "x_range", "span", "quote",
-              "locator", "confidence", "note", "definition", "priority", "conversion", "draw", "why_not", "sources", "channel"}
+              "locator", "confidence", "note", "definition", "priority", "conversion", "draw", "why_not", "sources", "channel",
+              "run", "superseded_by", "includes_data_of", "includes_quote", "includes_locator", "maximal_mixing"}
 UNCERTAINTY_KEYS = {"type", "as_written", "minus", "plus"}
 TABLE_KEYS = {"kind", "url", "name", "columns", "licence", "retrieved", "sha256", "rows", "layout"}
 SOURCE_KEYS = {"url", "title", "publisher", "source_type", "date"}
@@ -279,6 +282,16 @@ def axis_conversion(point: dict, axis: str):
     return rule if "rule" in rule else rule.get(axis)
 
 
+def _prints(texts: dict[str, str], quote: str) -> bool:
+    """Whether a cited page prints `quote`; for an arXiv listing, the paper itself counts too
+    (a sentence about which data a result holds is often only in the body)."""
+    def found(text):
+        return any(locate(source, quote) for source in forms(text))
+    if any(found(text) for text in texts.values()):
+        return True
+    return any(found(fetch_text(url.replace("/abs/", "/pdf/"))) for url in texts if "arxiv.org/abs/" in url)
+
+
 def check_quote(texts: dict[str, str], point: dict, panel: dict, what: str) -> str:
     """The URL whose text prints the point's quote and each of its numbers, or a Rejected."""
     quote = point.get("quote")
@@ -287,6 +300,9 @@ def check_quote(texts: dict[str, str], point: dict, panel: dict, what: str) -> s
     if len(quote) > ai.MAX_QUOTE:
         raise Rejected(f"{what}: quote is {len(quote)} characters (limit {ai.MAX_QUOTE}); "
                        "elide with ... between parts of 12 characters or more")
+    included = point.get("includes_quote")
+    if included and not _prints(texts, included):
+        raise Rejected(f"{what}: `includes_quote` is not in {', '.join(texts)} word for word")
     cut = None
     for url, text in texts.items():
         for source in forms(text):

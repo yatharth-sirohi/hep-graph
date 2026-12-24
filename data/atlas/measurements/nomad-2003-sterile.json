@@ -15,10 +15,34 @@
   "plot": "sterile-neutrinos",
   "points": [
     {
+      "as_written_y": "0.4",
       "confidence": "verified",
-      "definition": "sin²2θ < 1.4 × 10⁻³ for large Δm²; Δm² < 0.4 eV² for maximal mixing (90% CL)",
+      "definition": "Limit on the mass splitting at maximal mixing",
+      "draw": true,
+      "excluded": "above",
+      "key": "appearance-maximal-mixing",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/0306037, abstract",
+      "maximal_mixing": true,
+      "note": "The paper says \"maximal mixing\", which means sin²2θ = 1.",
+      "panel": "appearance",
+      "quote": "The 90% confidence limits obtained are ∆m2 < 0.4 eV2 for maximal mixing and sin2 (2θ) < 1.4 × 10−3 for large ∆m2",
+      "series": "exclusions",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": 1,
+      "y": 0.4
+    },
+    {
+      "confidence": "verified",
+      "definition": "sin²2θ < 1.4 × 10⁻³ for large Δm² (90% CL)",
       "draw": false,
-      "key": "appearance",
+      "key": "appearance-large-dm2",
       "kind": "bound",
       "level": {
         "display": "90% CL",
@@ -31,7 +55,7 @@
       "series": "exclusions",
       "unit": "eV^2",
       "verified_at": "2026-12-22",
-      "why_not": "Neither limit can be placed: “large” mass splittings has no number, and “maximal mixing” is stated without the value sin²2θ = 1 printed."
+      "why_not": "“Large” mass splittings has no number, so the limit cannot be placed."
     }
   ],
   "result_id": null,
