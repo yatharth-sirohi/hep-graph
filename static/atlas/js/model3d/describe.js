@@ -64,6 +64,13 @@ export const DRAWS = Object.freeze({
   part: { words: 'One inner part of the detector', heading: 'One inner part' },
 });
 
+/** "Telescopes are marked larger than they are.", or of one: "The telescope is marked ...". */
+export function enlargedNote(unit, lone = false) {
+  if (!lone) return WORDS.enlargedNote.replace('Stations', unit.charAt(0).toUpperCase() + unit.slice(1));
+  const one = unit.replace(/ies$/, 'y').replace(/(x|ch|sh|ss)es$/, '$1').replace(/s$/, '');
+  return `The ${one} is marked larger than it is.`;
+}
+
 /** A part's role as said: an outline of a whole detector is not called support structure. */
 export const layerRole = (layer) => layer.role_words ?? roleLabel(layer.role);
 

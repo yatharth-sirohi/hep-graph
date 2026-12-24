@@ -47,6 +47,7 @@ NOTE_ARRAY = ('The number and spacing are sourced. The exact positions are not: 
 NOTE_GRID = ('The number and spacing are sourced. The exact positions are not: they are drawn as '
              'a regular {grid} grid.')
 NOTE_FLOOR = ('Each depth is the sourced depth of the floor less the sourced height above the floor.')
+NOTE_LONE = 'Its exact position is not sourced: it is drawn in the middle.'
 NOTE_SURFACE = 'The number is sourced. The positions are drawn evenly spread.'
 NOTE_ENDS = 'They are drawn split evenly between the two ends.'
 NOTE_RING = ('The number and the distance from the axis are sourced. Which way the ring is turned '
@@ -94,7 +95,7 @@ _SHAPE_FIELDS = {
     'gap_axis': ('dipole',), 'face': ('surface_units',), 'hole': ('box',),
     'sheet': ('box',), 'opening_not_drawn': ('box',),
     'positions_from': ('string_array', 'surface_array'),
-    'grid': ('surface_array',), 'unit_word': ('surface_array',),
+    'grid': ('surface_array',), 'unit_word': ('surface_array', 'string_array'),
     'positions_partial': ('string_array', 'surface_array'), 'length_is': ('vessel',),
 }
 _ROUND_SHAPES = ('tube', 'disk', 'vessel', 'cone', 'toroid')
@@ -641,7 +642,7 @@ class _Reader:
                     self.error('model-shape', tokens, f'planes stacked along {stack} take `pitch` or '
                                f'`{full}`, not both')
         elif shape == 'string_array':
-            need('strings', 'spacing')
+            need('strings')  # `spacing` too, for more than one (see `geometry`)
             depths = [k for k in ('depth_top', 'depth_bottom') if k in dims]
             floor = [k for k in ('floor_depth', 'height_first', 'height_last') if k in dims]
             if depths and floor:
@@ -658,7 +659,7 @@ class _Reader:
             else:
                 need('depth_top', 'depth_bottom')
         elif shape == 'surface_array':
-            need('units', 'spacing')
+            need('units')
         elif shape == 'surface_units':
             need('on', 'count')
 
@@ -827,14 +828,20 @@ class _Reader:
                 top, bottom = v['depth_top'], v['depth_bottom']
                 if not order(top, bottom, 'top and bottom depth'):
                     return None
-            geom = {'kind': 'strings', 'count': v['strings'], 'spacing': v['spacing'],
+            if v['strings'] > 1 and 'spacing' not in v:
+                self.error('model-shape', tokens, 'more than one string needs `spacing`')
+                return None
+            spacing = v.get('spacing', 0.0)
+            geom = {'kind': 'strings', 'count': v['strings'], 'spacing': spacing,
                     'y0': -bottom, 'y1': -top,
                     'units_per_string': v.get('units_per_string', 0),
-                    'unit_d': v['spacing'] * STRING_UNIT_FILL}
+                    'unit_d': (spacing or bottom - top) * STRING_UNIT_FILL}
             strings, each = v['strings'], v.get('units_per_string', 0)
             if not self.plausible(strings * each, (*tokens, 'dims', 'units_per_string')):
                 return None
-            notes.append(NOTE_POSITIONS if 'positions_from' in layer else NOTE_ARRAY)
+            if 'unit_word' in layer:
+                geom['unit_word'] = layer['unit_word']
+            notes.append(NOTE_POSITIONS if 'positions_from' in layer else NOTE_LONE if strings == 1 else NOTE_ARRAY)
             if each:  # a sourced `unit_d` is shown as a fact; the drawn balls are far larger
                 notes.append(NOTE_SENSORS)
             drawn = min(strings, MAX_ARRAY)
@@ -845,27 +852,32 @@ class _Reader:
                                                 things='sensors on each string'))
         elif shape == 'surface_array':
             size = v.get('unit_d', GROUND_UNIT_M)
-            geom = {'kind': 'ground_units', 'count': v['units'], 'spacing': v['spacing'], 'unit_d': size,
+            if v['units'] > 1 and 'spacing' not in v:
+                self.error('model-shape', tokens, 'more than one unit needs `spacing`')
+                return None
+            geom = {'kind': 'ground_units', 'count': v['units'], 'spacing': v.get('spacing', 0.0), 'unit_d': size,
                     'unit_height': v.get('unit_height', size / 3)}
             grid = layer.get('grid')
             if 'positions_from' in layer:
                 notes.append(NOTE_POSITIONS)
             else:
-                notes.append(NOTE_GRID.format(grid=grid) if grid else NOTE_ARRAY)
+                notes.append(NOTE_LONE if v['units'] == 1 else NOTE_GRID.format(grid=grid) if grid else NOTE_ARRAY)
             if grid:
                 if 'positions_from' in layer:
                     self.error('model-shape', tokens, 'published positions have their own pattern: no `grid`')
                     return None
                 geom['grid'] = grid
-            if 'stations' in v or 'unit_word' in layer:
-                if 'stations' not in v or 'unit_word' not in layer or 'positions_from' not in layer:
-                    self.error('model-shape', tokens, '`stations`, `unit_word` and `positions_from` go '
-                               'together: a grid would not stand the units in their stations')
+            if 'unit_word' in layer:
+                geom['unit_word'] = layer['unit_word']
+            if 'stations' in v:
+                if 'unit_word' not in layer or 'positions_from' not in layer:
+                    self.error('model-shape', tokens, '`stations` needs `unit_word` and `positions_from`: '
+                               'a grid would not stand the units in their stations')
                     return None
                 if v['stations'] > v['units']:
                     self.error('model-order', tokens, 'more stations than units')
                     return None
-                geom.update(stations=v['stations'], unit_word=layer['unit_word'])
+                geom['stations'] = v['stations']
             if v['units'] > MAX_ARRAY:
                 notes.append(NOTE_CAPPED.format(n=MAX_ARRAY, count=v['units'], things='stations'))
             if 'unit_d' not in v:
@@ -935,11 +947,16 @@ class _Reader:
             ok = False
         for key, values in (('axis', schema.MODEL_AXES), ('gap_axis', schema.MODEL_GAP_AXES),
                             ('face', schema.MODEL_SURFACE_FACES), ('rests_on', schema.MODEL_RESTS_ON),
-                            ('grid', schema.MODEL_GRIDS), ('unit_word', schema.MODEL_UNIT_WORDS),
+                            ('grid', schema.MODEL_GRIDS),
                             ('length_is', schema.MODEL_VESSEL_LENGTHS)):
             if key in layer and layer[key] not in values:
                 self.error('model-shape', (*tokens, key), f'`{key}` is one of {", ".join(values)}')
                 ok = False
+        word = layer.get('unit_word', 'units')
+        if not isinstance(word, str) or not schema.MODEL_UNIT_WORD_RE.fullmatch(word):
+            self.error('model-shape', (*tokens, 'unit_word'), '`unit_word` names many of them in small letters, '
+                       'such as "telescopes" or "optical detectors"')
+            ok = False
         for key in ('sheet', 'opening_not_drawn'):
             if key in layer and layer[key] is not True:
                 self.error('model-shape', (*tokens, key), f'`{key}` is true or absent')
@@ -1435,6 +1452,10 @@ class _Reader:
         # Last: the sizes said above are worked out from the labels as entered.
         for layer in layers:
             _bare_outer(layer['facts'])
+            if layer['geom']['kind'] == 'strings' and 'unit_word' in layer['geom']:
+                for fact in layer['facts']:
+                    if fact['label'] == _LABELS['units_per_string']:
+                        fact['label'] = f'{layer["geom"]["unit_word"].capitalize()} per string'
             if layer['geom'].get('closed') and not _walled(layer):
                 for fact in layer['facts']:
                     fact['label'] = _BARE_LABELS.get(fact['label'], fact['label'])
@@ -1641,12 +1662,39 @@ def _string_depths(layer: dict, g: dict) -> tuple[str, str]:
     return top, _about(layer, 'depth_bottom', 'floor_depth', 'height_first') + _metres(-g['y0'])
 
 
+def _noun(word: str, count: int) -> str:
+    """A plural unit word as said of `count`: "1 telescope", "1 battery", "1 box"."""
+    if count != 1:
+        return word
+    if word.endswith('ies'):
+        return word[:-3] + 'y'
+    return word[:-2] if word.endswith(('xes', 'ches', 'shes', 'sses')) else word[:-1]
+
+
 def _stations(layer: dict, g: dict) -> str:
-    """"162 tanks in 81 stations", or "81 stations"."""
-    number = f'{_about(layer, "units")}{g["count"]:,}'
+    """"162 tanks in 81 stations", "4 telescopes", or "81 stations"."""
+    number = f'{_about(layer, "units")}{g["count"]:,} {_noun(g.get("unit_word", "stations"), g["count"])}'
     if 'stations' not in g:
-        return f'{number} stations'
-    return f'{number} {g["unit_word"]} in {_about(layer, "stations")}{g["stations"]:,} stations'
+        return number
+    return f'{number} in {_about(layer, "stations")}{g["stations"]:,} {_noun("stations", g["stations"])}'
+
+
+_RANGE_RE = re.compile(r'(about )?[\d.,]+ to [\d.,]+ (mm|cm|m|km)')
+
+
+def _apart(layer: dict, g: dict) -> str:
+    """"125 m apart", or nothing: for one unit, or for named units at their published places
+    whose spacing is only an average (their source's own range is said, if it prints one)."""
+    if g['count'] == 1:
+        return ''
+    if 'unit_word' in g and 'positions' in g and 'stations' not in g:
+        printed = next((str(f['quantity'].get('display', '')) for f in layer['facts']
+                        if f['label'] == _LABELS['spacing']), '')
+        if _RANGE_RE.fullmatch(printed):
+            return f'{printed} apart'
+        if _about(layer, 'spacing'):
+            return ''
+    return f'{_about(layer, "spacing")}{_metres(g["spacing"])} apart'
 
 
 def size_text(bundle: dict, total_strings: dict | None = None) -> str:
@@ -1672,7 +1720,10 @@ def size_text(bundle: dict, total_strings: dict | None = None) -> str:
             if not whole and _number(total.get('value')) and total['value'] >= main['count']:
                 number = f'{"about " if total.get("approx") else ""}{int(total["value"]):,}'
             return f'{number} strings, {top} to {bottom} deep'
-        return f'{_stations(part, main)}, {_about(part, "spacing")}{_metres(main["spacing"])} apart'
+        said = [_stations(part, main), _apart(part, main)]
+        if main['count'] == 1 and _given(part, 'unit_d'):
+            said.append(f'{_about(part, "unit_d")}{_metres(main["unit_d"])} across')
+        return ', '.join(filter(None, said))
     if len(parts) == 1 and parts[0]['geom']['kind'] in ('tube', 'sphere'):
         return _solid_size(parts[0])
     by_id = {p['geom'].get('on'): None for p in parts}
@@ -1709,8 +1760,9 @@ def partly_sourced(layer: dict) -> bool:
 
 
 def _layer_words(layer: dict, geoms: dict, template: str = '') -> str:
-    if layer['geom']['kind'] == 'ground_units' and layer['geom']['count'] == 1:
-        return 'one on the ground'
+    g = layer['geom']
+    if g['kind'] == 'ground_units' and g['count'] == 1:
+        return f'{_stations(layer, g) if "unit_word" in g else "one"} on the ground'
     g = _measured(layer)
     kind = g['kind']
     part = {**layer, 'geom': g}
@@ -1754,13 +1806,18 @@ def _layer_words(layer: dict, geoms: dict, template: str = '') -> str:
                 f'across and {_about(layer, *_length_keys(layer))}{_metres(g["z1"] - g["z0"])} long')
     if kind == 'strings':
         top, bottom = _string_depths(layer, g)
-        return f'{_about(layer, "strings")}{g["count"]:,} strings from {top} to {bottom} below the surface'
+        said = (f'{_about(layer, "strings")}{g["count"]:,} {_noun("strings", g["count"])} from {top} to '
+                f'{bottom} below the surface')
+        each = g['units_per_string']
+        if 'unit_word' in g and each:
+            said += f', {_about(layer, "units_per_string")}{each:,} {_noun(g["unit_word"], each)} on each'
+        return said
     if kind == 'ground_units':
-        apart = f'{_about(layer, "spacing")}{_metres(g["spacing"])} apart'
+        apart = _apart(layer, g)
         if 'stations' in g:
             return f'{_stations(layer, g)} on the ground, the stations {apart}'
         lattice = f' on a {g["grid"]} grid' if 'grid' in g else ''
-        return f'{_stations(layer, g)} on the ground, {apart}{lattice}'
+        return f'{_stations(layer, g)} on the ground{", " + apart if apart else ""}{lattice}'
     if kind == 'surface_units':
         return f'{_about(layer, "count")}{g["count"]:,} of them on the {_mid_sentence(geoms[g["on"]]["name"])}'
     extents = (g['x1'] - g['x0'], g['y1'] - g['y0'], g['z1'] - g['z0']) if kind == 'planes' else _extents(g)

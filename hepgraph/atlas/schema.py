@@ -423,7 +423,7 @@ MODEL_HOLE_KEYS: tuple[str, ...] = ('width', 'height')             # a box's sou
 MODEL_RESTS_ON: tuple[str, ...] = ('floor',)
 MODEL_GRIDS: tuple[str, ...] = ('triangular', 'square')             # surface_array; default triangular
 # What the units of a surface array with `stations` are called.
-MODEL_UNIT_WORDS: tuple[str, ...] = ('tanks', 'counters', 'antennas')
+MODEL_UNIT_WORD_RE = re.compile(r'[a-z][a-z -]{1,28}s')  # `unit_word`: plural, lower case
 MODEL_FIELD_KINDS: tuple[str, ...] = ('solenoid', 'dipole', 'toroid', 'other')
 MODEL_WHAT_MAX_WORDS = 35
 MODEL_CONFIGURATION_MAX_WORDS = 40

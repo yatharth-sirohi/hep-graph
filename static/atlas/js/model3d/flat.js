@@ -6,7 +6,7 @@
 // right, y up. Shapes are drawn as sections through the middle; nothing is cut away.
 
 import { PERSON_HEIGHT_M } from '../views/scale-detectors.js';
-import { WORDS, formatNumber, ghostWords, layerRole, legendRoles } from './describe.js';
+import { WORDS, enlargedNote, formatNumber, ghostWords, layerRole, legendRoles } from './describe.js';
 import { roleColour, stageColours } from './palette.js';
 import { DRAWING, azimuthSpans, boundsOf, geomBounds, outlineOnlyIds, planeCentres, solidsOf, spanAngles, stringLayout } from './shapes.js';
 
@@ -339,6 +339,7 @@ export function flatSvg(bundle, {
   const words = new Set(bundle.layers.filter((l) => l.geom.kind === 'ground_units' && !hidden.includes(l.id))
     .map((l) => l.geom.unit_word ?? 'stations'));
   const [unit] = words.size === 1 ? words : ['stations'];
+  const lone = marks.length === 1;
   let footer = footerFor(notes.length + (marks.length ? 1 : 0));
   const k = pxPerM ?? Math.min(
     (width - 2 * margin) / (right - left),
@@ -429,7 +430,7 @@ export function flatSvg(bundle, {
       out.push(text(margin, `${thinned[0].toLocaleString('en-US')} of ${thinned[1].toLocaleString('en-US')} drawn, near the middle.`));
     }
     else if (note === 'enlarged') {
-      out.push(text(margin, WORDS.enlargedNote.replace('Stations', unit[0].toUpperCase() + unit.slice(1))));
+      out.push(text(margin, enlargedNote(unit, lone)));
     }
     else {
       out.push(`<circle cx="${margin + 4}" cy="${n2(line - font / 3)}" r="4" fill="${colours.person}"/>`);

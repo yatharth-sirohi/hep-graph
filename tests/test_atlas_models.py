@@ -116,9 +116,9 @@ def test_a_lone_unit_is_not_said_to_stand_apart_from_others(atlas):
     built = models.resolve(record, atlas.get('detector:h-e-s-s'), atlas.get)
     text = built['text']
     # The headline must not read as if the array had four telescopes.
-    assert built['size_text'] == '4 stations, 120 m apart, and one more'
-    assert 'The 28 m telescope (light sensors): one on the ground.' in text
-    assert '1 stations' not in text
+    assert built['size_text'] == '4 telescopes, 120 m apart, and one more'
+    assert 'The 28 m telescope (light sensors): 1 telescope on the ground.' in text
+    assert '1 stations' not in text and '1 telescopes' not in text
 
 
 def test_the_made_up_record_is_clean(atlas, context):
@@ -190,7 +190,7 @@ RULES = {
     ],
     "model-dimension": [
         put("layers", 0, "dims", "r_in", "value", -1), put("layers", 0, "dims", "r_in", "value", 0),
-        put("layers", 0, "dims", "r_in", "unit", "ft"), put("layers", 0, "dims", "r_in", "dimension", "area"),
+        put("layers", 0, "dims", "r_in", "unit", "yd"), put("layers", 0, "dims", "r_in", "dimension", "area"),
         put("layers", 0, "dims", "r_in", {"min": 1, "max": 2, "unit": "m", "dimension": "length"}),
         put("layers", 0, "dims", "r_in", "from_spec", "diameter"),
     ],
@@ -346,7 +346,7 @@ def test_a_waypoint_file_is_told_apart_by_its_type(atlas, context):
 
 def test_one_fault_is_reported_once(atlas, context):
     rec = record()
-    rec["layers"][0]["dims"]["r_in"]["unit"] = "ft"  # the ghost leans on this layer
+    rec["layers"][0]["dims"]["r_in"]["unit"] = "yd"  # the ghost leans on this layer
     assert [rule for rule, _, _ in findings(atlas, context, rec)] == ["model-dimension"]
 
 
@@ -1206,7 +1206,7 @@ def test_icetop_is_162_tanks_in_81_stations_where_they_are(atlas):
 @pytest.mark.parametrize("rule, changes", [
     ("model-shape", {}),                                     # stations without positions
     ("model-shape", {"unit_word": None}),
-    ("model-shape", {"unit_word": "buckets"}),
+    ("model-shape", {"unit_word": "One Tank", "positions": True}),
     ("model-order", {"stations": count(163), "positions": True}),
 ])
 def test_station_rules(atlas, context, rule, changes):
@@ -1403,3 +1403,57 @@ def test_feet_are_kept_as_printed_and_drawn_in_metres(atlas, context):
     assert out["size_text"] == "7.62 m long, 5.49 m across"
     assert [f["quantity"]["display"] for f in out["layers"][0]["facts"]] == ["18 ft", "25 ft"]
     assert [f["quantity"]["unit"] for f in out["layers"][0]["facts"]] == ["ft", "ft"]
+
+
+# ------------------------------------------------ unit words
+
+def test_unit_words_are_free_and_singular_when_one(atlas, context):
+    def said(**dims):
+        rec = surface_record(**dims)
+        assert not [f for f in findings(atlas, context, rec) if f[2] == "error"]
+        out = built(atlas, rec)
+        return out["size_text"], out["text"]
+
+    size, text = said(units=count(4), unit_word="optical detectors")
+    assert size == "4 optical detectors, 750 m apart"
+    assert "4 optical detectors on the ground, 750 m apart." in text
+    for word, one in (("telescopes", "1 telescope"), ("eyes", "1 eye"),
+                      ("optical detectors", "1 optical detector"), ("batteries", "1 battery")):
+        rec = surface_record(units=count(1), unit_word=word)
+        del rec["layers"][0]["dims"]["spacing"]
+        assert not [f for f in findings(atlas, context, rec) if f[2] == "error"]
+        out = built(atlas, rec)
+        assert out["size_text"] == one and f"{one} on the ground." in out["text"]
+        assert out["layers"][0]["drawn_note"].startswith(models.NOTE_LONE)
+    for word in ("Telescopes", "telescope", "2 eyes"):
+        rec = surface_record(unit_word=word)
+        assert [f[0] for f in findings(atlas, context, rec) if f[2] == "error"] == ["model-shape"], word
+
+
+def test_named_units_at_published_places_say_a_printed_range_or_no_average(atlas):
+    def made(slug, **spacing):
+        rec = copy.deepcopy(atlas.models[slug])
+        rec["layers"][0]["dims"]["spacing"] = {**q(102), **spacing} if spacing else rec["layers"][0]["dims"]["spacing"]
+        return models.resolve(rec, atlas.get(f"detector:{slug}"), atlas.get)["size_text"]
+
+    assert made("veritas") == "4 telescopes, 81 to 127 m apart"
+    assert made("veritas", approx=True, display="102 m") == "4 telescopes"
+    assert made("magic") == "2 telescopes, 85 m apart"
+
+
+def test_sensors_on_strings_take_a_unit_word(atlas, context):
+    rec = atlas.models["ara"]
+    worded = copy.deepcopy(rec)
+    worded["layers"][0]["unit_word"] = "antennas"
+    plain, out = (models.resolve(r, atlas.get("detector:ara"), atlas.get) for r in (rec, worded))
+    assert "antennas on each" not in plain["text"] and "4 antennas on each." in out["text"]
+    assert "Antennas per string" in [f["label"] for f in out["layers"][0]["facts"]]
+
+
+@needs_node
+def test_the_flat_drawing_uses_the_unit_word(atlas):
+    bundle = models.resolve(atlas.models["tunka-133"], atlas.get("detector:tunka-133"), atlas.get)
+    got = described("console.log(JSON.stringify([F.flatSvg(input, {}).svg, D.enlargedNote('telescopes', true)]));",
+                    bundle)
+    assert "Optical detectors are marked larger than they are." in got[0]
+    assert got[1] == "The telescope is marked larger than it is."
