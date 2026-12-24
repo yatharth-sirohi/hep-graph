@@ -93,6 +93,10 @@ const shaftDepth = (value) => (/^\d{1,5}$/.test(String(value ?? '')) ? Number(va
 const onRoom = (entity) => entity?.type === 'view' && /^room(\/|$)/.test(String(entity.slug));
 // ---- room -- end --------------------------------------------------------------
 
+// ---- what the detector sees (views/sees.js): `cs`, the made-up event "kind.way.number" ----
+const onSees = (entity) => entity?.type === 'view' && /^sees(\/|$)/.test(String(entity.slug));
+const seesCase = (value) => (/^[a-z]{1,10}\.[a-z]{1,10}\.\d{1,4}$/.test(String(value ?? '')) ? String(value) : null);
+
 const subscribers = new Set();
 let current = null;
 
@@ -131,6 +135,7 @@ function parseSearch(search) {
     modelView: parseModelView(params),
     fire: parseFire(params),
     shaftDepth: shaftDepth(params.get('sd')),
+    seesCase: seesCase(params.get('cs')),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -287,6 +292,7 @@ function buildURL(state) {
   if (onModel(state.entity) || onRoom(state.entity)) writeModelView(params, state.modelView);
   if (onFire(state.entity)) writeFire(params, state.fire);
   if (onShaft(state.entity) && shaftDepth(state.shaftDepth) != null) params.set('sd', String(state.shaftDepth));
+  if (onSees(state.entity) && seesCase(state.seesCase)) params.set('cs', state.seesCase);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -340,6 +346,7 @@ export function navigate(patch, { replace = false } = {}) {
   if ('entity' in patch && !('modelView' in patch) && previousEntity?.slug !== current.entity?.slug) current.modelView = null;
   if ('entity' in patch && !('fire' in patch) && previousEntity?.slug !== current.entity?.slug) current.fire = null;
   if ('entity' in patch && !('shaftDepth' in patch) && previousEntity?.slug !== current.entity?.slug) current.shaftDepth = null;
+  if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   const url = buildURL(current);
   if (replace) {
     window.history.replaceState(current, '', url);

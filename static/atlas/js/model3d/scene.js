@@ -551,6 +551,37 @@ export function createStage(container, {
     return Math.min(...sides) < size * 0.004;
   };
 
+  // ---- sees: light single units (views/sees.js) -- begin ------------------
+  // unitStyles: layer id -> (index in the drawn order, place) => null (not drawn) | {colour, scale}.
+  const unitStyles = new Map();
+  const unitsOf = (entry) => entry.group.children.find((o) => o.isInstancedMesh);
+  function paintUnits() {
+    for (const entry of layers) {
+      const style = unitStyles.get(entry.id);
+      const mesh = style && unitsOf(entry);
+      if (!mesh) continue;
+      const geom = entry.layer.geom;
+      const { offsets } = solidsOf(geom, { cut, hostGeom: entry.hostGeom }).instances;
+      const matrix = new Matrix4();
+      const colour = new Color();
+      let lit = 0;
+      offsets.forEach(([x, y, z], i) => {
+        const made = style(i, [x, y, z]);
+        const scale = made?.scale ?? 0;
+        matrix.makeScale(scale, scale, scale).setPosition(x, y, z);
+        mesh.setMatrixAt(i, matrix);
+        mesh.setColorAt(i, colour.set(made?.colour ?? 0x000000));
+        if (made?.lit) lit += 1;
+      });
+      mesh.instanceMatrix.needsUpdate = true;
+      mesh.instanceColor.needsUpdate = true;
+      mesh.computeBoundingSphere();
+      mesh.material.color.set(0xffffff); // the units' own colours, not the role's
+      entry.lit = lit;
+    }
+  }
+  // ---- sees -- end --------------------------------------------------------
+
   /** Materials, then the outlines of all layers as two line sets (few draw calls). */
   function restyle() {
     disposeTree(lineGroup);
@@ -598,7 +629,7 @@ export function createStage(container, {
         const bright = (isThin(entry) || clear) && !entry.outline;
         paint(solid, entry.edges, bright ? colour : colours.edge, faded ? 0.35 : clear ? 0.8 : 1);
       }
-      paint(solid, entry.lines, colour, faded ? 0.35 : 0.9);
+      paint(solid, entry.lines, colour, unitStyles.has(entry.id) ? 0.16 : faded ? 0.35 : 0.9); // sees: faint strings
       if (chosen && entry.edges.length) {
         const ratio = renderer.getPixelRatio();
         const { x, y } = renderer.getSize(new Vector2()).multiplyScalar(ratio);
@@ -621,6 +652,7 @@ export function createStage(container, {
     add(dashed, new LineDashedMaterial({
       vertexColors: true, transparent: true, depthWrite: false, dashSize: size / 90, gapSize: size / 130,
     }));
+    paintUnits(); // sees
     requestRender();
   }
 
@@ -1158,6 +1190,7 @@ export function createStage(container, {
         id: e.id, role: e.layer.role, ghost: Boolean(e.layer.ghost), seeThrough: e.seeThrough, outline: e.outline,
         enlarged: e.enlarged, visible: e.visible, opacity: e.opacity, colour: e.colour,
         units: e.units, strings: e.lines.length / 6,
+        lit: e.lit ?? null, // sees
         box: e.drawn && { min: [...e.drawn.min], max: [...e.drawn.max] },
       })),
       figures: figureGroup.children.map((figure) => {
@@ -1271,6 +1304,13 @@ export function createStage(container, {
       requestRender();
     },
     requestRender,
+    // ---- sees: see paintUnits above
+    styleUnits(id, style) {
+      const first = !unitStyles.has(id);
+      unitStyles.set(id, style);
+      if (first) restyle(); else paintUnits();
+      requestRender();
+    },
     /** A PNG data URL of the present view at the given size (no tags, no words). */
     snapshot({ width = 1600, height = Math.round(width / camera.aspect) } = {}) {
       const ratio = renderer.getPixelRatio();
