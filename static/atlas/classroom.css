@@ -94,6 +94,12 @@
 :root[data-theme='projector'] .view-page {
   max-width: 1600px;
 }
+/* The whole-Earth column grows with its text (340 px of drawing, enlarged), or its words are cut. */
+@media (min-width: 1200px) {
+  :root[data-theme='projector'] .bs-fig-grid {
+    grid-template-columns: minmax(0, 1fr) 580px;
+  }
+}
 
 /* The timeline's slider and every checkbox take the theme's accent, not the browser's blue. */
 :root[data-theme='projector'] input[type='range'],

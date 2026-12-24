@@ -2170,7 +2170,13 @@ export function createGlobe(container, {
     // and keeps doing so through resizes and the library's own start-up digest, which
     // clear a view window set on the camera directly. A bottom sheet moves the picture
     // up by half of what it covers, so its subject sits mid-way in what is left.
-    const shiftX = Math.round(framing.x);
+    // A panel laid over one side of the stage (Results, Tours): the globe moves to the middle of what it
+    // leaves free, as it does beside the Start-here card (which a standing showView already accounts for).
+    const aside = viewRequest?.clearOf?.getClientRects().length ? 0 : coverElements.reduce((x, el) => {
+      if (x || !el || window.getComputedStyle(el).position === 'fixed') return x;
+      return clearanceShift(el).x;
+    }, 0);
+    const shiftX = Math.round(framing.x + aside);
     const shiftY = Math.round(framing.y - inset / 2);
     const key = `${width}x${height}:${shiftX},${shiftY}`;
     if (key === insetKey) return;
@@ -2452,6 +2458,10 @@ export function createGlobe(container, {
       if (readLabelPx() !== builtLabelPx && markerEls.size) rebuildVisibleLayer();
       if (resized && viewRequest) reframe(false); // a stage of another size: the same view, re-aimed
       scheduleDeclutter(DECLUTTER_DELAY_MS);
+    },
+    /** The pixels the picture is moved by (right, down), for the browser checks. */
+    viewShift() {
+      return globe.globeOffset();
     },
     /** True when no marker rebuild and no caption declutter is waiting to run, so what is
      * on screen is the final layout for the camera where it is (export.js waits for this

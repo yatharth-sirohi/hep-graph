@@ -163,5 +163,5 @@ def test_a_lift_is_claimed_only_for_a_mine_with_a_shaft(result):
 def test_the_server_lists_the_same_laboratories_and_no_other(result, atlas):
     listed = pages.shaft_pages(atlas["sites"])
     assert set(listed) == {f"view/shaft/{slug}" for slug in result["sites"]} | {"view/shaft"}
-    assert listed["view/shaft/wipp-surface-campus"][0] == "Shaft ride: WIPP, Carlsbad, New Mexico"
+    assert listed["view/shaft/wipp-surface-campus"][0] == "Shaft ride: WIPP underground, Carlsbad, New Mexico"
     assert listed["view/shaft"] == listed["view/shaft/snolab-underground-lab"]
