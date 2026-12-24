@@ -1,0 +1,32 @@
+/* design.css — /atlas/view/design, loaded only when the view opens. */
+.dd-root { min-width: 0; }
+.dd-simplified { margin-top: 0; }
+.dd-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-4); align-items: start; }
+.dd-console, .dd-view { min-width: 0; }
+.dd-build > h3:first-child { margin-top: 0; }
+.dd-layers { list-style: none; margin: 0; padding: 0; }
+.dd-layers li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2); padding: var(--space-2) var(--space-3); background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.dd-layer-words { flex: 1 1 200px; min-width: 0; }
+.dd-swatch { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; }
+.dd-does { display: block; color: var(--muted); font-size: var(--text-sm); }
+.dd-layer-buttons, .dd-add, .dd-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.dd-root .text-btn { min-height: 44px; min-width: 44px; }
+.dd-presets .text-btn[aria-pressed="true"] { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+.dd-set { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; border: 0; }
+.dd-set legend { padding: 0 0 2px; color: var(--muted); font-size: var(--text-sm); }
+.dd-choice { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius); cursor: pointer; }
+.dd-choice:has(input:checked) { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+.dd-goal { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-2); }
+.dd-goal select { min-height: 44px; max-width: 100%; }
+.dd-verdict { margin: var(--space-2) 0; padding: var(--space-2) var(--space-3); border: 1px dashed var(--line-strong); border-radius: var(--radius); }
+.dd-verdict[data-met="true"] { border-style: solid; border-color: var(--teal); }
+.dd-picture { max-width: min(100%, 62vh); margin: var(--space-2) auto 0; }
+.dd-picture svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.dd-results { list-style: none; margin: 0; padding: 0; }
+.dd-results li { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: var(--space-2); padding: var(--space-2) 0; border-top: 1px solid var(--line); }
+.dd-status { font-weight: 600; }
+.dd-leaves ul { padding-left: 1.2em; max-width: 90ch; }
+@media (max-width: 900px) {
+  .dd-grid { grid-template-columns: minmax(0, 1fr); }
+  .dd-results li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
