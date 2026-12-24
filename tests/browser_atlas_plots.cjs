@@ -9,6 +9,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 const { chromium, webkit, firefox } = require("playwright");
+const { clickMenu } = require("./browser_support/atlas_shell.cjs");
 
 const base = process.env.HEP_URL || "http://127.0.0.1:8790";
 const ROOT = path.join(__dirname, "..");
@@ -518,7 +519,7 @@ const results = [];
     const copied = (await page.locator(".pp-citation").count()) ? await page.locator(".pp-citation").inputValue() : await page.evaluate(() => navigator.clipboard.readText());
     assert.match(copied, /^HEP Atlas, “The search for neutrinoless/);
     assert.match(copied, /data version test/);
-    await page.locator("#export-btn").click();
+    await clickMenu(page, "#export-btn");
     await page.waitForFunction(() => window.__hepAtlasExport?.last && !document.querySelector(".export-download")?.disabled);
     const [picture] = await Promise.all([page.waitForEvent("download"), page.locator(".export-download").click()]);
     const png = fs.readFileSync(await picture.path());
