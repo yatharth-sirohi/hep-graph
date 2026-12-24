@@ -67,6 +67,8 @@ VIEW_PAGES = {
     'view/sees/icecube': ('What IceCube sees: strings lighting up',
                           'A made-up muon track or cascade lights the sensors on IceCube\'s strings in time order.'),
     'view/detector-scale': ('Detector line-up', 'Particle detectors drawn side by side at the same scale, next to a person.'),
+    'view/discovery/higgs': ('Watch a discovery grow: the Higgs boson',
+                             'Made-up events fill a mass histogram until the bump stands out. See why five sigma takes data.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
     'view/design': ('Design a detector', 'Choose a tracker, a magnet coil, calorimeters and muon chambers, order them, '

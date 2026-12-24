@@ -960,6 +960,15 @@ being built", address key `mt=YYYY-MM`) only for a model with at least four date
 layers; at a month it shows exactly the parts dated on or before it, and a part
 without a date appears with the last dated one, its row saying "Date not found".
 
+**A36. Stretch data: the figures of "Watch a discovery grow" (2026-12-24).**
+`data/atlas/models/discovery-higgs.json` has `type: "discovery_facts"`: the
+sourced `facts` the made-up events are drawn from (expected signal and
+background counts in the four-lepton window, window, mass resolutions, data
+collected, Higgs mass) and the `stages`, the significances the experiments
+reported, each with `sigma`, a source, a quote and a locator (`expected` and
+`global_sigma` where printed). `models.py` checks it with the layer models'
+rules for sourced values. It is not a detector model either.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human

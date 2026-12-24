@@ -2152,6 +2152,54 @@ def _ride_facts(record: dict) -> _Reader:
 
 
 # ---------------------------------------------------------------------------
+# Watch a discovery grow (views/discovery.js): the toy's inputs and the reported significances
+# ---------------------------------------------------------------------------
+
+DISCOVERY_SLUG = 'discovery-higgs'
+DISCOVERY_FACTS = {
+    **{f'{name}_{channel}': ('count', ('',)) for name in ('signal', 'zz', 'zjets', 'observed')
+       for channel in ('4mu', '2e2mu', '4e')},
+    **{f'resolution_{channel}': ('energy', ('GeV',)) for channel in ('4mu', '2e2mu', '2mu2e', '4e')},
+    'window_centre': ('energy', ('GeV',)), 'window_half': ('energy', ('GeV',)), 'higgs_mass': ('energy', ('GeV',)),
+    'lumi_7tev': ('integrated_luminosity', ('fb^-1',)), 'lumi_8tev': ('integrated_luminosity', ('fb^-1',)),
+}
+
+
+def _is_discovery(record: dict) -> bool:
+    return record.get('type') == 'discovery_facts'
+
+
+def _discovery(record: dict) -> _Reader:
+    """The findings about `discovery-higgs.json`, in a reader that reads no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    facts, stages = record.get('facts'), record.get('stages')
+    if record.get('schema') != SCHEMA or record.get('slug') != DISCOVERY_SLUG \
+            or not isinstance(facts, dict) or set(facts) != set(DISCOVERY_FACTS) or not isinstance(stages, list) or not stages:
+        reader.error('model-type', (), 'the discovery file needs `schema`, `slug` "discovery-higgs", `stages` and `facts` '
+                     + ', '.join(DISCOVERY_FACTS))
+        return reader
+    for key, (dimension, units) in DISCOVERY_FACTS.items():
+        reader.value(facts[key], ('facts', key), dimension, units)
+    for n, stage in enumerate(stages):
+        if not reader.cited(stage, ('stages', n)):
+            continue
+        for key in ('sigma', 'expected'):
+            if (key == 'sigma' or key in stage) and not (_number(stage.get(key)) and stage[key] > 0):
+                reader.error('model-dimension', ('stages', n, key), 'a significance is a positive number')
+        if 'expected' in stage and not _text(stage.get('expected_quote')) and str(stage['expected']) not in stage['quote']:
+            reader.error('model-quote', ('stages', n), 'an `expected` significance needs `expected_quote`')
+        if 'global_sigma' in stage:
+            if not (_number(stage['global_sigma']) and stage['global_sigma'] > 0):
+                reader.error('model-dimension', ('stages', n, 'global_sigma'), 'a significance is a positive number')
+            elif f"{stage['global_sigma']:g}" not in _text(stage.get('global_quote')):
+                reader.error('model-quote', ('stages', n), 'a `global_sigma` needs a `global_quote` that holds it')
+        if not all(_text(stage.get(key)) for key in ('id', 'experiment', 'what', 'when')):
+            reader.error('model-type', ('stages', n), 'a stage needs `id`, `experiment`, `what` and `when`')
+    return reader
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -2174,6 +2222,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _waypoints(record)
     if _is_ride_facts(record):
         return _ride_facts(record)
+    if _is_discovery(record):
+        return _discovery(record)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -2210,7 +2260,7 @@ def build_bundles(atlas) -> dict[str, dict]:
     index: dict[str, dict] = {}
     for slug in sorted(atlas.models):
         record = atlas.models[slug]
-        if _is_waypoints(record) or _is_ride_facts(record):
+        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record):
             reader = _read(atlas, slug)
             if reader.failed:
                 rule, tokens, message, _ = reader.problems[0]
