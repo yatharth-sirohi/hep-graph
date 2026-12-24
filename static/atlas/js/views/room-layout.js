@@ -4,6 +4,7 @@
 
 import { defaultFigures } from '../model3d/figure-sizes.js';
 import { floorY } from '../model3d/flat.js';
+import { detectorName } from './model-rows.js';
 
 export const DEFAULT_PAIR = Object.freeze(['cms', 'super-kamiokande']);
 export const CHOOSE_WORDS = 'Choose two different detectors.';
@@ -146,10 +147,10 @@ export function drawnPart(bundle) {
 export function shortName(bundle) {
   // Several detectors of one kind. ("Grande array with the KASCADE detectors" is an array.)
   if (/ detectors$/.test(bundle.name) && !/ with /.test(bundle.name)) return `one of the ${bundle.name}`;
-  const name = bundle.name.replace(/( central)?(?<! far| near) detector$/i, '');
+  const name = detectorName(bundle.name);
   // "KATRIN spectrometer", "IceCube in-ice array", "MAGIC telescopes": a thing with an article,
   // whatever follows the name in brackets ("SWGO water-Cherenkov array (planned)").
-  const thing = /(spectrometer|array|apparatus|chamber|counter|complex)( with .+)?$/i.test(unbracketed(name));
+  const thing = /(spectrometer|array|apparatus|chamber|counter|complex|detector|telescope|calorimeter|outriggers|module|prototype|TPC)( with .+)?$/i.test(unbracketed(name));
   return thing || plural(bundle) ? `the ${name}` : name;
 }
 
@@ -159,7 +160,9 @@ export function subjectName(bundle) {
   const part = drawnPart(bundle);
   if (!part) return name;
   // "one water tank of 300" and "the two eyes" are said as they are; any other part is the detector's.
-  const words = COUNTED.test(part) ? part : `${plural(bundle) ? 'their' : 'its'} ${part}`;
+  // (and "the radio antennas of one station", which says itself what it is of)
+  const words = COUNTED.test(part) ? part
+    : `${/ of /.test(part) ? 'the' : plural(bundle) ? 'their' : 'its'} ${part}`;
   // A name that ends in brackets takes the part into them, not a second pair after them.
   return name !== unbracketed(name) ? `${name.slice(0, -1)}; ${words})` : `${name} (${words})`;
 }

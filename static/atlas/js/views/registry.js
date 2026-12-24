@@ -204,7 +204,7 @@ export const VIEWS = {
     load: () => import('./room.js'),
     readsYear: false,
     pageTitle: (arg, atlas) => {
-      const names = String(arg).split(',').map((slug) => atlas.detectors?.[`detector:${slug}`]?.name?.replace(/( central)?(?<! far| near) detector$/i, ''));
+      const names = String(arg).split(',').map((slug) => atlas.detectors?.[`detector:${slug}`]?.name).map((name) => name && models.detectorName(name));
       return names.length === 2 && names[0] && names[1] && names[0] !== names[1]
         ? `${names[0]} and ${names[1]} in one room` : 'Two detectors in one room';
     },
