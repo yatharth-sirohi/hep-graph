@@ -30,6 +30,7 @@
 //   roving: true                                  one Tab stop: Left/Right by x, Up/Down by series, Home/End
 //   showLabels: false                             no text beside marks (bands keep their label)
 //   point.small                                   a smaller mark (one channel of a measurement)
+//   point.replaced                                drawn faint (a star is hollow already)
 //   curves[].replaced                             drawn faint, as `bounds[].replaced`
 //   omitCrowdedLabels                             also leaves out a band's name that would cover a mark
 //
@@ -173,7 +174,9 @@ function rectCircleOverlap(rect, circle) {
  * `{ x0, y0, x1, y1 }`, the area labels may use (an item may ask for its label on the left: `side: 'left'`),
  * `options.segments`: lines `{ x1, y1, x2, y2 }` a label should stay off, `options.omit`: drop a label that cannot be placed
  * clear of the others instead of crowding it, `options.leaderMinPriority`: drop a label that would need
- * a leader line unless its priority is at least this. Returns `Map(id -> { x, y, w, h, leader })`, where
+ * a leader line unless its priority is at least this, `options.marks`: every mark `{ id, x, y }`; a label
+ * set nearer to one of them than to its own, where it would seem to name that one, is moved or (with
+ * `omit`) dropped. Returns `Map(id -> { x, y, w, h, leader })`, where
  * (x, y) is the label's top-left corner and `leader` says it sits away from its marker and wants a
  * line back to it.
  *
@@ -191,20 +194,23 @@ export function placeLabels(items, bounds, options = {}) {
   const leaderTo = (it, rect) => ({
     x1: it.x, y1: it.y, x2: Math.max(rect.x, Math.min(it.x, rect.x + rect.w)), y2: Math.max(rect.y, Math.min(it.y, rect.y + rect.h)),
   });
-  const through = (line) => taken.filter((r) => {
+  // One that starts inside a band counts by how much of it runs there.
+  const through = (line) => taken.reduce((sum, r) => {
+    let hits = 0;
+    let starts = false;
     for (let i = 0; i <= 24; i += 1) {
       const px = line.x1 + ((line.x2 - line.x1) * i) / 24;
       const py = line.y1 + ((line.y2 - line.y1) * i) / 24;
-      if (px >= r.x && px <= r.x + r.w && py >= r.y && py <= r.y + r.h) return true;
+      if (px >= r.x && px <= r.x + r.w && py >= r.y && py <= r.y + r.h) { hits += 1; starts = starts || i === 0; }
     }
-    return false;
-  }).length;
+    return sum + (r.band && starts ? hits / 25 : Math.min(1, hits));
+  }, 0);
   // Nor may it run over another mark, where it would seem to name that one.
-  const over = (line, self) => items.filter((o) => {
+  const over = (line, self) => (options.marks?.length ? options.marks.map((m) => ({ ...m, r: self.r })) : items).filter((o) => {
     const dx = line.x2 - line.x1;
     const dy = line.y2 - line.y1;
     const at = Math.max(0, Math.min(1, ((o.x - line.x1) * dx + (o.y - line.y1) * dy) / (dx * dx + dy * dy || 1)));
-    return o !== self && Math.hypot(o.x - line.x1 - at * dx, o.y - line.y1 - at * dy) < o.r;
+    return o !== self && o.id !== self.id && Math.hypot(o.x - line.x1 - at * dx, o.y - line.y1 - at * dy) < o.r;
   }).length;
   // A leader that runs up or down its own mark's error bar (`bar`: its top and bottom in
   // pixels) cannot be seen. A name centred over or under the bar still reads as that mark's; one
@@ -213,6 +219,13 @@ export function placeLabels(items, bounds, options = {}) {
     if (!it.bar || Math.abs(rect.x + rect.w / 2 - it.x) <= rect.w / 4) return false;
     const line = leaderTo(it, rect);
     return Math.abs(line.x2 - line.x1) < 8 && (line.y2 < line.y1 ? it.bar[0] < it.y : it.bar[1] > it.y);
+  };
+  // Set down beside another mark a name reads as that mark's, whatever its leader says.
+  const misread = (rect, it, leader) => {
+    const own = near(it, rect);
+    return (options.marks || []).some((mark) => mark.id !== it.id
+      && Math.hypot(mark.x - it.x, mark.y - it.y) > it.r * 1.1        // a stack is told apart by its order
+      && near(mark, rect) < (leader ? it.r + 7 : own - 0.5));
   };
   const inside = (rect) => rect.x >= bounds.x0 && rect.y >= bounds.y0 && rect.x + rect.w <= bounds.x1 && rect.y + rect.h <= bounds.y1;
 
@@ -295,6 +308,7 @@ export function placeLabels(items, bounds, options = {}) {
         let c = cost(rect, it) + (candidate.leader ? 30 + near(it, rect) : 0);
         if (options.clearLeaders && candidate.leader) c += 300 * through(leaderTo(it, rect)) + 900 * over(leaderTo(it, rect), it);
         if (candidate.leader && hiddenLeader(rect, it)) c += 600;
+        if (misread(rect, it, candidate.leader)) c += 1000;
         if (!best || c < best.c) best = { c, rect, leader: candidate.leader };
         if (c === 0) break;
       }
@@ -417,7 +431,7 @@ function barPath(a, b, across, [lo, hi], vertical) {
 const wideSwatch = (item) => !!(item.line || item.band || item.shaded);
 
 function legendSwatch(item) {
-  const { shape, tone, hollow, ring, line, dash, arrow, band, shaded, small } = item;
+  const { shape, tone, hollow, ring, line, dash, arrow, band, shaded, small, faint } = item;
   const wide = wideSwatch(item);
   const svg = s('svg', { class: 'ch-swatch', width: wide ? 34 : 22, height: 22, viewBox: wide ? '-17 -11 34 22' : '-11 -11 22 22', 'aria-hidden': 'true', focusable: 'false' });
   const toned = `ch-tone-${tone || 'plain'}`;
@@ -427,7 +441,7 @@ function legendSwatch(item) {
     if (shaded) svg.appendChild(s('line', { class: `ch-curve-line ${toned}`, x1: -15, x2: 15, y1: -7, y2: -7 }));
     return svg;
   }
-  if (line) svg.appendChild(s('line', { class: `ch-track ${toned}`, x1: -15, x2: 15, y1: 0, y2: 0, 'stroke-dasharray': dash }));
+  if (line) svg.appendChild(s('line', { class: `ch-track ${toned}${faint ? ' is-replaced' : ''}`, x1: -15, x2: 15, y1: 0, y2: 0, 'stroke-dasharray': dash }));
   if (ring) svg.appendChild(s('circle', { class: `ch-ring ${toned}`, r: 9 }));
   if (arrow) {
     const dir = arrow === 'up' ? -1 : 1;
@@ -810,7 +824,7 @@ export function createChart(container, spec) {
         if (gone) shapes.push(s('path', { class: 'ch-errbar', d: gone }));
         const part = finish(band, bandLayer, 'ch-band', shapes, { x: right.at - 10, y: (top.at + bottom.at) / 2 }, { shape: 'band', past: !!gone });
         bandBoxes.push({ x: left.at, y: high, w, h: low - high });
-        if (band.label) bandNames.push({ part, top: top.at, bottom: bottom.at, right: right.at });
+        if (band.label) bandNames.push({ part, top: top.at, bottom: bottom.at, left: left.at, right: right.at });
       }
 
       for (const curve of spec.curves || []) {
@@ -926,7 +940,7 @@ export function createChart(container, spec) {
       const link = s('a', { ...linkAttrs(point, '', 'link'), 'data-highlight': highlights.get(point.id) });
       const g = s('g', { transform: `translate(${f1(cx)} ${f1(cy)})` });
       const mark = point.shape === 'none' ? null : markerShape(point.shape || 'circle', point.small ? markR * 0.68 : markR);
-      if (mark) mark.setAttribute('class', `ch-mark ch-tone-${point.tone || 'plain'}${point.hollow ? ' is-hollow' : ''}`);
+      if (mark) mark.setAttribute('class', `ch-mark ch-tone-${point.tone || 'plain'}${point.hollow ? ' is-hollow' : ''}${point.replaced ? ' is-replaced' : ''}`);
       g.append(...[
         s('circle', { class: 'ch-hit', r: compact ? 12 : 11 }),
         highlights.has(point.id) ? s('rect', { class: 'ch-highlight', x: -markR-4, y: -markR-4, width: 2*(markR+4), height: 2*(markR+4), rx: 2 }) : null,
@@ -972,27 +986,38 @@ export function createChart(container, spec) {
       if (title.getBBox().width > 2 * Math.min(middle, H - middle)) title.textContent = spec.y.short;
     }
     // Band labels first: at the right end, above the band, else under it, else inside, clear of one another.
+    // On a roving chart the left end is tried too, and a name keeps its distance from a mark, whose
+    // name it would seem to be.
+    const uprights = spec.roving ? spec.points.filter((p) => p.yErr || p.arrow).map((p) => {
+      const { cx, cy } = next.get(p.id);
+      const ends = p.arrow ? [cy, cy + (p.arrow === 'up' ? -22 : 22)] : p.yErr.map((v) => pixel(ys, v));
+      return { x: cx - 1, y: Math.min(...ends), w: 2, h: Math.abs(ends[1] - ends[0]) };
+    }) : [];
+    const clear = markR + (spec.roving ? 10 : 2);
     const taken = [];
-    for (const { part, top, bottom, right } of bandNames) {
+    for (const { part, top, bottom, left, right } of bandNames) {
       const band = part.point;
       const t = s('text', { class: 'ch-label ch-band-label', 'data-for': band.id, 'text-anchor': 'end', x: f1(right - 4) }, band.label);
       labels.appendChild(t);
       let box = null;
       try { box = t.getBBox(); } catch (error) { box = null; }
       const w = box && box.width > 0 ? box.width + 2 : estimateWidth(band.label, labelSize);
-      const tries = [top - 5, bottom + labelSize + 2, top + labelSize + 1, bottom - 5]
-        .map((y) => ({ y, rect: { x: right - 4 - w, y: y - labelSize, w, h: labelSize * 1.25 } }));
+      const at = [top - 5, bottom + labelSize + 2, top + labelSize + 1, bottom - 5];
+      const tries = (spec.roving && right - left > 2 * w + 8 ? [right - 4 - w, left + 4] : [right - 4 - w])
+        .flatMap((x) => at.map((y) => ({ y, rect: { x, y: y - labelSize, w, h: labelSize * 1.25 } })));
       // The first of those inside the plot that covers no mark and no other band's label; else the one that covers least.
       const covers = ({ rect }) => (rect.y < plot.y0 - 12 || rect.y + rect.h > plot.y1 + 2 ? 1e6 : 0)
         + taken.reduce((sum, other) => sum + overlapArea(rect, other), 0)
-        + [...next.values()].filter((e) => e.tap).reduce((sum, e) => sum + rectCircleOverlap(rect, { x: e.cx, y: e.cy, r: markR + 2 }), 0);
-      const spot = tries.reduce((best, candidate) => (covers(candidate) < covers(best) ? candidate : best));
+        + [...next.values()].filter((e) => e.tap).reduce((sum, e) => sum + rectCircleOverlap(rect, { x: e.cx, y: e.cy, r: clear }), 0);
+      const crossed = ({ rect }) => uprights.reduce((sum, bar) => sum + overlapArea(rect, bar), 0);
+      const spot = tries.reduce((best, candidate) => ((covers(candidate) - covers(best) || crossed(candidate) - crossed(best)) < 0 ? candidate : best));
       // With no clear place the name is left to the tip and the table.
       if (spec.omitCrowdedLabels && covers(spot) > 0) { t.remove(); continue; }
       taken.push(spot.rect);
+      t.setAttribute('x', f1(spot.rect.x + w));
       t.setAttribute('y', f1(spot.y));
       t.addEventListener('click', (event) => activate(band, event));
-      t.addEventListener('pointerenter', () => showTip(band, right - 4 - w / 2, spot.y - labelSize));
+      t.addEventListener('pointerenter', () => showTip(band, spot.rect.x + w / 2, spot.y - labelSize));
       t.addEventListener('pointerleave', hideTip);
       part.label = t;
     }
@@ -1030,16 +1055,24 @@ export function createChart(container, spec) {
       const { cx, cy } = next.get(point.id);
       if (!textFor.has(point.id) && point.shape !== 'none') taken.push({ x: cx - markR, y: cy - markR, w: 2 * markR, h: 2 * markR });
     }
+    const allMarks = [...next.entries()].filter(([, e]) => e.tap).map(([id, e]) => ({ id, x: e.cx, y: e.cy }));
     // And it stays off the bars and limit arrows.
     for (const point of spec.roving ? spec.points : []) {
       const { cx, cy } = next.get(point.id);
-      if (point.arrow) segments.push({ x1: cx, y1: cy, x2: cx, y2: cy + (point.arrow === 'up' ? -22 : 22) });
+      if (point.arrow) {
+        const arrow = { x1: cx, y1: cy, x2: cx, y2: cy + (point.arrow === 'up' ? -22 : 22) };
+        segments.push(arrow, arrow, arrow);
+      }
       else if (point.yErr) {
         const bar = { x1: cx, y1: pixel(ys, point.yErr[0]), x2: cx, y2: pixel(ys, point.yErr[1]) };
         segments.push(bar, bar, bar); // a bar through a name is worse than a name set a little further off
       }
+      if (point.xErr) {
+        const bar = { x1: pixel(xs, point.xErr[0]), y1: cy, x2: pixel(xs, point.xErr[1]), y2: cy };
+        segments.push(bar, bar);
+      }
     }
-    const placement = placeLabels(items, { x0: plot.x0 + 2, y0: plot.y0 - 2, x1: plot.x1 + margin.right - 4, y1: plot.y1 - 2 }, { segments, obstacles: spec.roving ? [...taken, ...bandBoxes] : taken, omit: !!spec.omitCrowdedLabels, clearLeaders: !!spec.roving, leaderMinPriority: compact ? (spec.compactLeaderMinPriority || 0) : 0 });
+    const placement = placeLabels(items, { x0: plot.x0 + 2, y0: plot.y0 - 2, x1: plot.x1 + margin.right - 4, y1: plot.y1 - 2 }, { segments, marks: spec.roving ? allMarks : [], obstacles: spec.roving ? [...taken, ...bandBoxes.map((box) => ({ ...box, band: true }))] : taken, omit: !!spec.omitCrowdedLabels, clearLeaders: !!spec.roving, leaderMinPriority: compact ? (spec.compactLeaderMinPriority || 0) : 0 });
     for (const point of labelNodes) {
       const t = textFor.get(point.id);
       const spot = placement.get(point.id);

@@ -7,7 +7,7 @@
 
 import { h, dataTable } from './chart.js';
 import { drawPlot, ensureStyles } from './plot-draw.js';
-import { bibtexText, buildModel, citationText, conversionText, csvText, fadedByTime, methodLines, modelNote, paperId, printedNumber, recentFrom } from './plot-model.js';
+import { bibtexText, buildModel, citationText, conversionText, csvText, fadedByTime, methodLines, modelNote, paperId, printedNumber, quantityName, recentFrom } from './plot-model.js';
 import { PLOTS, VIEW_NAME, plotFor, plotHref } from './plot-rows.js';
 import { isPlainClick, routeHref, routePath } from '../address.js';
 import { renderEvidenceItem } from '../provenance.js';
@@ -172,11 +172,6 @@ export async function mount(ctx) {
   // ---- the chosen result
   const byTime = () => model.items.slice().sort((a, b) => (a.point.year || 0) - (b.point.year || 0));
 
-  /** What the value is of: the axis's own name without its unit, except where that would read
-   * twice (a limit) or name another number (an axis with an offset). */
-  const quantity = (entry) => (model.history && !panel.y.offset && !/at (least|most)/.test(panel.y.label)
-    ? panel.y.label.replace(/\s*\([^()]*\)$/, '') : panel.short);
-
   function detailOf(entry) {
     const { point, paper } = entry;
     const experiment = paper.experiment_id;
@@ -194,6 +189,7 @@ export async function mount(ctx) {
     ].filter(([, value]) => value);
     const ordered = byTime();
     const at = ordered.indexOf(entry);
+    const named = quantityName(panel);
     const step = (to, text) => {
       const button = h('button', { type: 'button', class: 'text-btn pp-step', disabled: to ? null : true }, text);
       if (to) button.addEventListener('click', () => choose(to.id));
@@ -203,7 +199,7 @@ export async function mount(ctx) {
     close.addEventListener('click', () => { dismiss(); figure.focus(entry.id); });
     return [
       h('h3', {}, entry.fullName),
-      h('p', { class: 'pp-value' }, `${quantity(entry)}: ${entry.valueText} (${entry.kindText})`),
+      h('p', { class: 'pp-value' }, `${named ? `${named}: ` : ''}${entry.valueText} (${entry.kindText})`),
       modelNote(point) ? h('p', { class: 'pp-modelled' }, modelNote(point)) : null,
       h('p', { class: 'pp-says' }, 'What the paper says:'),
       h('ul', { class: 'pp-evidence' }, renderEvidenceItem({
@@ -212,7 +208,7 @@ export async function mount(ctx) {
       }, sources)),
       h('dl', { class: 'pp-facts' }, facts.map(([name, value]) => h('div', {}, [h('dt', {}, name), h('dd', {}, value)]))),
       h('div', { class: 'pp-steps' }, [step(ordered[at - 1], 'Previous result'), step(ordered[at + 1], 'Next result'), close]),
-    ];
+    ].filter(Boolean);
   }
 
   function choose(id) {

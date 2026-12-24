@@ -16,7 +16,11 @@
 .pp-figure .ch-bound-line.is-replaced,
 .topic-figure .ch-bound-line.is-replaced,
 .pp-figure .ch-curve-line.is-replaced,
-.topic-figure .ch-curve-line.is-replaced { opacity: 0.4; }
+.topic-figure .ch-curve-line.is-replaced,
+.pp-figure .ch-mark.is-replaced,
+.topic-figure .ch-mark.is-replaced,
+.pp-figure .ch-track.is-replaced,
+.topic-figure .ch-track.is-replaced { opacity: 0.4; }
 .pp-figure .ch-curve-fill.is-replaced,
 .topic-figure .ch-curve-fill.is-replaced { fill-opacity: 0.04; }
 .pp-figure .ch-errbar-bare,

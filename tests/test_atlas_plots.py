@@ -140,6 +140,20 @@ def test_the_ten_plots_are_published(atlas):
             assert len(drawn) >= least, (slug, panel_id, len(drawn))
 
 
+def test_the_words_of_a_panel_are_true_of_that_panel(atlas):
+    """"Listed below the plot" only where something is, no neutron called a proton, no shape that is not there."""
+    for slug in MINIMUM:
+        rows = [p for r in atlas.measurements.values() if r["plot"] == slug for p in r["points"]]
+        for panel in atlas.plots[slug]["panels"]:
+            unseen = [p for p in rows if p["panel"] == panel["id"] and p.get("draw") is False]
+            if any("listed below the plot" in line for line in panel["left_out"]):
+                assert unseen, (slug, panel["id"])
+    invisible = next(p for p in atlas.plots["proton-decay"]["panels"] if p["id"] == "invisible")
+    assert "neutron" in invisible["lede"] and "proton" not in invisible["lede"] + invisible["read"]
+    muon = next(p for p in atlas.plots["sterile-neutrinos"]["panels"] if p["id"] == "muon")
+    assert "diamond" not in muon["read"].lower() and "star" not in muon["read"].lower()
+
+
 def test_the_worked_files_cover_a_value_a_limit_and_a_curve(atlas):
     assert [point(atlas, slug)["kind"] for slug in (DAYA, KAMLAND, PROSPECT)] == ["value", "limit", "curve"]
     curve = point(atlas, PROSPECT)

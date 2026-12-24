@@ -137,7 +137,7 @@ def kamland_spec():
             "points": [{"key": "xe136", "panel": "main", "series": "xe136", "kind": "limit", "side": "lower",
                         "as_written": r"3.8 \times 10^{26}", "quote": KAMLAND_QUOTE,
                         "level": {"value": 0.9, "display": "90% CL", "method": None},
-                        "locator": "arXiv:2406.11438, abstract (version 2)"}]}
+                        "locator": "arXiv:2406.11438, abstract (version 2)", "priority": 2}]}
 
 
 def run_import(tmp_path, data, spec, *extra):

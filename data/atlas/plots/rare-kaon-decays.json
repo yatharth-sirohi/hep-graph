@@ -41,7 +41,7 @@
         "label": "Year the result was first public"
       },
       "y": {
-        "compact": "Charged kaon (10⁻¹¹)",
+        "compact": "Decay fraction (10⁻¹¹)",
         "domain": null,
         "kind": "linear",
         "label": "Branching ratio of K⁺ → π⁺νν̄ (10⁻¹¹)",
@@ -54,9 +54,9 @@
       "lede": "The neutral version is rarer still and has never been seen. Each mark is a ceiling on how often it happens.",
       "left_out": [
         "This decay has never been observed.",
-        "Papers that give only a figure and no number are listed below the plot, not drawn."
+        "Results that could not be drawn are listed below the plot, each with the reason."
       ],
-      "read": "Lower is better, and each step is ten times rarer. The arrows point down. The hatched band at the bottom is where theory expects the decay to be.",
+      "read": "Lower is better, and each step is ten times rarer. The arrows point down. The hatched bands at the bottom are where theory expects the decay to be.",
       "series": [
         {
           "id": "ktev",
@@ -86,7 +86,7 @@
         "label": "Year the result was first public"
       },
       "y": {
-        "compact": "Fraction at most",
+        "compact": "Decay fraction at most",
         "domain": null,
         "kind": "log",
         "label": "Long-lived neutral kaon to π⁰νν̄: fraction at most",

@@ -42,8 +42,9 @@ const join = (...parts) => parts.filter(Boolean).join(' ');
 export function formatValue(value, digits) {
   if (value === 0) return '0';
   // A long whole number (aμ × 10¹¹) reads as papers print it, not as a power of ten.
-  if (Number.isInteger(value) && Math.abs(value) >= 1e7 && Math.abs(value) < 1e10) {
-    return String(value).replace(/\B(?=(\d{3})+$)/g, ' ');
+  if (Math.abs(value) >= 1e7 && Math.abs(value) < 1e10 && String(value).length <= 13) {
+    const [whole, part] = String(value).split('.');
+    return [whole.replace(/\B(?=(\d{3})+$)/g, ' '), part].filter(Boolean).join('.');
   }
   if (digits) {
     const [mantissa, exponent] = value.toExponential(digits - 1).split('e').map((part, i) => (i ? Number(part) : part));
@@ -150,10 +151,22 @@ function rangeText(value, written, point, unit, axis) {
   return `${lo} to ${hi}`;
 }
 
+/** The name of the y quantity, without its unit. */
+const axisName = (panel) => String(panel.y.label || '').replace(/\s*\([^()]*\)$/, '');
+
+/** What a chosen value is of, or '' where the value's own words say it (a mixing plane): the
+ * axis's name without its unit, except where that would read twice ("at most: less than") or
+ * name another number (an axis with an offset). */
+export function quantityName(panel) {
+  if (String((panel.x || {}).label || '').startsWith('sin')) return '';
+  if ((panel.x || {}).kind === 'year' && !panel.y.offset && !/at (least|most)/.test(panel.y.label)) return axisName(panel);
+  return panel.y.compact ? panel.y.compact.replace(/\s*\([^()]*\)$/, '').replace(/ at (least|most)$/, '') : panel.short;
+}
+
 /** A plane limit on a mixing: "sin²θ < 0.016 at 0.5 eV²", "Δm² < 0.4 eV² at sin²2θ = 1". */
 function mixingLimit(point, panel, unit, xUnit) {
   const xName = panel.x.label;
-  const yName = String(panel.y.label || '').replace(/\s*\([^()]*\)$/, '');
+  const yName = axisName(panel);
   const x = rangeText(point.x, point.as_written_x, point, xUnit, 'x');
   const at = (value, written, axis, name) => {
     if (!Array.isArray(value)) return join(printedValue(point, written, value, name, axis), name);
@@ -198,6 +211,8 @@ export function valueText(point, panel) {
         const bar = uncertaintyText({ ...axis, as_written: '' }, true);
         return join(printedValue(point, axis.as_written, axis.value, u, name), bar, u);
       };
+      const xName = String((panel.x || {}).label || '');
+      if (xName.startsWith('sin')) return `${axisName(panel)} = ${part(point.y, unit, 'y')}, ${xName} = ${part(point.x, xUnit, 'x')}`;
       return `${part(point.y, unit, 'y')} at ${part(point.x, xUnit, 'x')}`;
     }
     case 'line':
@@ -487,6 +502,7 @@ function mark(entry, offset, { shift = 0, labelled = true } = {}) {
     return ['curves', {
       ...base,
       replaced: entry.superseded,
+      priority: (point.priority || 0) * 10,
       segments: isLine ? lineSegments(point) : point.segments,
       excluded: isLine || point.allowed ? null : point.excluded,
       dash: isLine ? LINE_DASH : point.allowed ? ALLOWED_DASH : DASHES[entry.style ?? 0],
@@ -494,7 +510,7 @@ function mark(entry, offset, { shift = 0, labelled = true } = {}) {
   }
   if (entry.kind === 'bound') {
     return ['bounds', {
-      ...base, x: point.x, y: point.y, excluded: point.excluded, shape: entry.shape, hollow: entry.superseded,
+      ...base, priority: (point.priority || 0) * 10, x: point.x, y: point.y, excluded: point.excluded, shape: entry.shape, hollow: entry.superseded,
       replaced: entry.superseded,
     }];
   }
@@ -507,7 +523,7 @@ function mark(entry, offset, { shift = 0, labelled = true } = {}) {
   if (point.kind === 'best_fit') {
     const range = (axis) => (axis.minus === undefined && axis.plus === undefined ? undefined
       : [axis.value - (axis.minus || 0), axis.value + (axis.plus || 0)]);
-    return ['points', { ...out, x: point.x.value, y: point.y.value, xErr: range(point.x), yErr: range(point.y), shape: entry.star }];
+    return ['points', { ...out, x: point.x.value, y: point.y.value, xErr: range(point.x), yErr: range(point.y), shape: entry.star, ...(entry.superseded ? { replaced: true } : {}) }];
   }
   out.x = point.year + shift;
   out.y = point.value === undefined ? null : less(point.value);
@@ -544,9 +560,14 @@ export function legendFor(model) {
   }
   const has = (test) => items.some(test);
   const keys = [];
-  // A range has no mark to leave hollow: its line is faint instead.
-  const faint = has((i) => i.superseded && i.kind === 'bound' && (Array.isArray(i.point.x) || Array.isArray(i.point.y)));
-  if (has((i) => i.superseded)) keys.push({ shape: 'circle', tone: 'plain', hollow: true, text: `${faint ? 'Hollow or faint' : 'Hollow'}: replaced by a later result of the same experiment` });
+  // A range or a curve has no mark to leave hollow, and a star is hollow already: those are faint instead.
+  const isFaint = (i) => i.kind === 'curve' || i.point.kind === 'best_fit'
+    || (i.kind === 'bound' && (Array.isArray(i.point.x) || Array.isArray(i.point.y)));
+  const faint = has((i) => i.superseded && isFaint(i));
+  const open = has((i) => i.superseded && !isFaint(i));
+  const how = [open ? 'Hollow' : null, faint ? 'faint' : null].filter(Boolean).join(' or ');
+  // Not "of the same experiment": the later paper may be another's that adds these data.
+  if (how) keys.push({ ...(open ? { shape: 'circle', hollow: true } : { line: true, faint: true }), tone: 'plain', text: `${how[0].toUpperCase()}${how.slice(1)}: a later result takes its place` });
   if (has((i) => i.point.channel && i.kind === 'point')) keys.push({ shape: 'circle', tone: 'plain', small: true, text: 'Small mark: one channel only, not the experiment’s combined value' });
   const limits = items.filter((i) => i.point.kind === 'limit');
   if (limits.length) keys.push({ arrow: limits[0].point.side === 'lower' ? 'up' : 'down', tone: 'plain', text: 'Arrow: a limit; the true value lies that way' });
@@ -596,7 +617,7 @@ export function standingEntries(model) {
     if (entry.superseded) continue;
     // A range with no best value has no mark for the eye to find: it keeps its name.
     if ((entry.point.priority || 0) >= 2 || (entry.point.kind === 'interval' && entry.point.value === undefined)) chosen.add(entry);
-    if (entry.kind === 'band') { chosen.add(entry); continue; }
+    if (entry.kind === 'band' || entry.point.kind === 'line') { chosen.add(entry); continue; }  // each model by name
     const key = model.history ? entry.series.id
       : `${entry.paper.experiment_text || entry.name} ${entry.series.id} ${entry.point.tag || ''}`;
     const held = latest.get(key);
@@ -773,7 +794,7 @@ export function methodLines(model) {
     const table = entry.point.table;
     lines.push(`${entry.name}: the curve is the table “${table.name}”, retrieved ${table.retrieved}, ${table.rows} rows${entry.point.thinned ? ', thinned' : ''}, SHA-256 ${table.sha256}.`);
   }
-  if (model.items.some((i) => i.superseded)) lines.push('Hollow marks are results that the same experiment later replaced.');
+  if (model.items.some((i) => i.superseded)) lines.push('A hollow or faint result has a later one that takes its place: the same experiment’s, or another’s whose paper says it adds these data.');
   if (dodges(model).size) lines.push('Marks that would hide one another are set a little apart sideways, by under one part in a hundred of the time axis; the table gives each date.');
   if (domains(model).clipped) lines.push('A bar far longer than the others runs off the plot and ends in an open chevron; the table gives its ends.');
   if (model.panel.y.kind === 'linear' && domains(model).y[0] > 0) lines.push('The vertical axis does not start at zero; the break mark at its foot says so.');

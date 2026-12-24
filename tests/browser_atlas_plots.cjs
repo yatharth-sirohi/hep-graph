@@ -428,6 +428,20 @@ const results = [];
     await context.close();
   });
 
+  await check("the chosen result says nothing that is not words: no null, no undefined", async () => {
+    const { context, page, errors } = await open("/atlas/view/plot/muon-g-2/value");
+    await drawn(page);
+    await page.locator('.pp-chart [data-id="muon-g-2-2025-g-2#amu"]').first().focus();
+    await page.keyboard.press("Enter");
+    const detail = page.locator(".pp-detail");
+    await detail.waitFor();
+    const text = await detail.innerText();
+    assert.match(text, /Value: 116 592 070\.5 ± 14\.8 × 10⁻¹¹/);
+    assert.doesNotMatch(text, /null|undefined|NaN/);
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
   await check("a limit at one mixing has its ticks, a replaced curve is faint, and no name covers a mark", async () => {
     const { context, page } = await open("/atlas/view/plot/sterile-neutrinos/muon");
     await drawn(page);

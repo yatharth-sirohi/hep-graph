@@ -193,7 +193,7 @@ def test_superseded_is_hollow(made):
     points = marks(made["made/history"], "points")
     assert points["old"]["hollow"] is True and points["value"]["hollow"] is False
     keys = {item.get("text") for group in made["made/history"]["legend"] for item in group["items"]}
-    assert "Hollow: replaced by a later result of the same experiment" in keys
+    assert "Hollow: a later result takes its place" in keys
 
 
 def test_domains(made, real):
@@ -471,7 +471,17 @@ def test_one_paper_is_named_once_and_a_replaced_range_is_faint():
     assert labels["moscow#k"] == "moscow"
     assert out["history"]["y"] == "sin²θ₂₃"
     assert out["plane"]["replaced"] == ["old#k"]
-    assert "Hollow or faint: replaced by a later result of the same experiment" in out["plane"]["legend"]
+    assert "Faint: a later result takes its place" in out["plane"]["legend"]      # nothing hollow there
+    mark = {**ranged, "id": "older#k", "from": "older", "x": 1e-5, "y": 3e-4, "as_written_x": "1e-5"}
+    bundle["papers"]["older"] = paper("older")
+    bundle["panels"][1]["points"] = [ranged, mark]
+    both = run(SPEC, [str(VIEWS)], json.dumps(bundle))["plane"]["legend"]
+    assert "Hollow or faint: a later result takes its place" in both
+    star = point("star", "best_fit", 2010.5, x={"value": 1e-5, "as_written": "1e-5"},
+                 y={"value": 3e-4, "as_written": "3e-4"}, superseded_by="sno")
+    bundle["papers"]["star"] = paper("star")
+    bundle["panels"][1]["points"] = [star]                     # hollow whether replaced or not
+    assert "Faint: a later result takes its place" in run(SPEC, [str(VIEWS)], json.dumps(bundle))["plane"]["legend"]
 
 
 LEADER = r"""
@@ -491,6 +501,21 @@ def test_a_name_set_aside_does_not_hide_its_leader_in_its_own_bar():
     assert free["dx"] < 8 and free["off"] > 90 / 4          # the case: straight up or down, off to a side
     barred = run(LEADER, [str(VIEWS)], json.dumps({"bar": [100, 300]}))
     assert barred["dx"] >= 8 or barred["off"] <= 90 / 4
+
+
+def test_a_name_does_not_stand_beside_another_mark():
+    """Beside a neighbour it would name the neighbour: it is moved, or dropped where all is taken."""
+    script = LEADER.replace("const spot = placeLabels(items, { x0: 0, y0: 0, x1: 400, y1: 400 }, { obstacles, clearLeaders: true })",
+                            "const spot = placeLabels(items, { x0: 0, y0: 0, x1: 400, y1: 400 }, { marks: items[0].marks, omit: true })")
+    assert script != LEADER
+    script = script[:script.index("const end")] + "console.log(JSON.stringify(spot || {}));"
+    right = run(script, [str(VIEWS)], json.dumps({}))
+    assert right["x"] > 200                                    # alone: to the right of its mark
+    beside = run(script, [str(VIEWS)], json.dumps({"marks": [{"id": "b", "x": 300, "y": 212}]}))
+    assert beside["x"] + 90 < 200                              # a mark by its end sends it to the left
+    ring = [{"id": f"n{x}{y}", "x": x, "y": y} for x in range(20, 400, 24) for y in range(20, 400, 24)
+            if abs(x - 200) + abs(y - 200) > 20]
+    assert run(script, [str(VIEWS)], json.dumps({"marks": ring})) == {}
 
 
 def test_a_crowded_plot_names_what_stands_for_a_series_and_marks_a_channel():
@@ -543,3 +568,24 @@ console.log(JSON.stringify(Object.fromEntries(model.buildModel(made, 'plane').it
 """, [str(VIEWS)], json.dumps(bundle))
     assert out["limit#k"] == "sin²θ₂₄ < 0.016 at 0.5 eV²"
     assert out["full#k"] == "Δm²₄₁ < 0.4 eV² at sin²θ₂₄ = 1"
+
+
+def test_what_a_reader_sees_beside_a_value():
+    """A best fit names both numbers, a long number stays as printed, no name reads twice."""
+    out = run(r"""
+const model = await import(`${process.argv[1]}/plot-model.js`);
+const plane = { x: { label: 'sin²2θ₁₄', unit: '', kind: 'log' }, y: { label: 'Δm²₄₁ (eV²)', unit: 'eV^2' }, short: 'Electron' };
+const star = { kind: 'best_fit', unit: 'eV^2', x: { value: 0.5, as_written: '0.50' }, y: { value: 2.24, as_written: '2.24' } };
+const year = { kind: 'year', label: 'Year' };
+const named = (y, short) => model.quantityName({ x: year, y, short });
+console.log(JSON.stringify({
+  star: model.valueText(star, plane),
+  long: [model.formatValue(116592070.5), model.formatValue(116592055)],
+  names: [model.quantityName(plane), named({ label: 'sin²θ₂₃' }, 'θ₂₃'), named({ label: 'Mass (GeV)' }, 'x'),
+    named({ label: 'K to πνν̄: fraction at most', compact: 'Decay fraction at most' }, 'Neutral kaon'),
+    named({ label: 'aμ − 116 590 000 (10⁻¹¹)', offset: 116590000 }, 'Value')],
+}));
+""", [str(VIEWS)])
+    assert out["star"] == "Δm²₄₁ = 2.24 eV², sin²2θ₁₄ = 0.50"
+    assert out["long"] == ["116 592 070.5", "116 592 055"]
+    assert out["names"] == ["", "sin²θ₂₃", "Mass", "Decay fraction", "Value"]
