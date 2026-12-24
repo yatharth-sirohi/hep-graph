@@ -1,0 +1,82 @@
+{
+  "configuration": {
+    "sources": [
+      "src:argus-lbl-major-detectors-1985"
+    ],
+    "text": "One part, not the whole detector: the TOPAZ time projection chamber, as listed in 1985."
+  },
+  "detector_id": "detector:topaz",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the time projection chamber"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "260 cm",
+          "locator": "LBL-91 Supplement (1985), page headed TOPAZ, Tracking",
+          "note": "Time projection chamber, not the whole detector.",
+          "quote": "Radius 30 to 130 cm, L = 260 cm (130 cm max. drift)",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "cm",
+          "value": 260,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "30 cm",
+          "locator": "LBL-91 Supplement (1985), page headed TOPAZ, Tracking",
+          "note": "Time projection chamber, not the whole detector.",
+          "quote": "Radius 30 to 130 cm, L = 260 cm (130 cm max. drift)",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "cm",
+          "value": 30,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "130 cm",
+          "locator": "LBL-91 Supplement (1985), page headed TOPAZ, Tracking",
+          "note": "Time projection chamber, not the whole detector.",
+          "quote": "Radius 30 to 130 cm, L = 260 cm (130 cm max. drift)",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "cm",
+          "value": 130,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "tpc",
+      "name": "Time projection chamber",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "A gas-filled cylinder that records the path of each charged particle in three dimensions."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Solenoid, calorimeters, magnet yoke and muon detector",
+      "reason": "No printed size for the whole detector was found, so only this part is drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "topaz",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}
