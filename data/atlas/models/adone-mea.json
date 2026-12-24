@@ -1,0 +1,67 @@
+{
+  "configuration": {
+    "sources": [
+      "src:adone-mea-wide-gap-chambers-1973"
+    ],
+    "text": "One part, not the whole detector: the solenoid magnet of MEA, as described in a 1973 Frascati report."
+  },
+  "detector_id": "detector:adone-mea",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the solenoid"
+  },
+  "layers": [
+    {
+      "axis": "x",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 m",
+          "locator": "LNF-73-26 (1973), abstract on OSTI ETDEWEB",
+          "note": "Solenoid magnet, not the whole detector. The source does not say whether the diameter is inside or outside.",
+          "quote": "The magnet is a 2-meter long solenoid with a diameter of 2 meters and axis perpendicular to the electron positron beams.",
+          "sources": [
+            "src:adone-mea-wide-gap-chambers-1973"
+          ],
+          "unit": "m",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 m",
+          "locator": "LNF-73-26 (1973), abstract on OSTI ETDEWEB",
+          "note": "Solenoid magnet, not the whole detector. The source does not say whether its axis was level or upright; it is drawn level.",
+          "quote": "The magnet is a 2-meter long solenoid with a diameter of 2 meters and axis perpendicular to the electron positron beams.",
+          "sources": [
+            "src:adone-mea-wide-gap-chambers-1973"
+          ],
+          "unit": "m",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "solenoid",
+      "name": "Solenoid magnet",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A large coil whose magnetic field bends charged particles. Its axis crossed the beams at right angles; the source does not say whether it lay level, as drawn here."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Spark chambers and iron flux return",
+      "reason": "No printed size for the whole detector was found, so only this part is drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "adone-mea",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}
