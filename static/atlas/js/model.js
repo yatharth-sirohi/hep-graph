@@ -207,14 +207,26 @@ export function specLabel(key) {
   return SPEC_LABELS[key] || titleCase(key);
 }
 
+// Names of data fields that maintainers' notes use as words. Only these are replaced, and only
+// where they stand alone (not inside a web address, a file name or a `key=value` tag).
+const FIELD_WORDS = {
+  date_proposed: 'proposal date', date_approved: 'approval date', date_started: 'start date', date_completed: 'end date',
+  key_value: 'key value', state_segments: 'timeline', facility_roles: 'roles', accuracy_m: 'stated accuracy',
+  precision_m: 'stated precision', depth_m: 'depth', beam_energy: 'beam energy',
+};
+const FIELD_PATTERN = new RegExp(`(?<![\\w/.:="'-])(${Object.keys(FIELD_WORDS).join('|')})(?![\\w=/-]|\\.\\w)`, 'g');
+
 /** A record's note as a reader sees it: the maintainers' own words (a data key, "see the
  * record notes") are replaced or dropped. Quotes from sources are never passed through this. */
 export function readerNote(text) {
   return String(text || '')
+    .replace(FIELD_PATTERN, (key) => FIELD_WORDS[key])
     .replace(/The cryostat_\* values are its inside size\./g, 'The cryostat length, width and height are its inside size.')
     .replace(/tank_diameter x tank_height/g, 'given by the tank diameter and tank height')
     .replace(/\s*[(—–;,-]*\s*\bsee (?:the )?(?:record notes|conflicts|notes|record-level note|note on the [a-z ]+ value)\b\)?/gi, '')
     .replace(/\s+([.,;])/g, '$1')
+    // A whole sentence dropped above leaves its full stop behind; an ellipsis is left alone.
+    .replace(/(?<!\.)\.\.(?!\.)/g, '.')
     .trim();
 }
 

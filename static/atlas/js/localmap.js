@@ -19,8 +19,7 @@
 // globe's cold load must not pay for a map engine nobody has opened yet.
 
 import {
-  titleCase, kindLabel, quantityText, statusForTimeline, timelineAbsenceReason, monthToYear,
-} from './model.js';
+  titleCase, kindLabel, quantityText, statusForTimeline, timelineAbsenceReason, monthToYear, readerNote } from './model.js';
 import * as mapstyle from './mapstyle.js';
 import { EARTH_R, greatCircleM, initialBearing } from './geo.js';
 import { plainReason, researchNotes } from './unlocated.js';
@@ -2175,7 +2174,7 @@ function factsFor(feature) {
     prov.verified_at ? `Verified ${prov.verified_at}` : null,
     prov.locator ? `Locator: ${prov.locator}` : null,
     prov.quote ? `“${prov.quote}”` : null,
-    prov.note || null,
+    prov.note ? readerNote(prov.note) : null,
   ].filter(Boolean);
   if (provMeta.length) nodes.push(h('p', { class: 'source-meta' }, provMeta.join(' · ')));
 

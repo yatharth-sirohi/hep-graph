@@ -285,6 +285,13 @@ const rootOf = (type) => (type === "map" ? "#map-layers" : type === "person" ? "
     });
     for (const text of words) assert.doesNotMatch(text, /see (the )?(record|notes|conflicts)|_|\(\s*\)/i, text);
     assert.equal(words[0], "Water shield tank. It quotes 7.6 m.");
+    assert.equal(words[2], "Outer size of the cryostat (wide). The cryostat length, width and height are its inside size.");
+    assert.equal(words[1], "The 2008 paper says 44 m.");
+    // Names of data fields are written as words; web addresses and quoted tags are left alone.
+    assert.deepEqual(await lz.evaluate(async () => {
+      const { readerNote } = await import("/atlas/js/model.js");
+      return ["the top-level beam_energy; accuracy_m 8.", "https://x.org/beam_energy.pdf, tagged source=date_started"].map(readerNote);
+    }), ["the top-level beam energy; stated accuracy 8.", "https://x.org/beam_energy.pdf, tagged source=date_started"]);
   });
 
   await record("card: a result's place stays high on the screen", async () => {

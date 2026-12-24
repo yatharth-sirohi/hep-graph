@@ -5,7 +5,7 @@
 
 import * as loader from './loader.js';
 import {
-  quantityText, fmtDate, fmtInterval, titleCase, specLabel, kindLabel, regionName, statusEra, statusForTimeline, timelineAbsenceReason,
+  quantityText, fmtDate, fmtInterval, titleCase, specLabel, kindLabel, regionName, readerNote, statusEra, statusForTimeline, timelineAbsenceReason,
 } from './model.js';
 import * as provenance from './provenance.js';
 import { greatCircleM, initialBearing } from './geo.js';
@@ -1135,7 +1135,7 @@ function rosterList(membership) {
     const country = row.country ? regionName(row.country) : 'Country not recorded';
     byCountry.set(country, [...(byCountry.get(country) || []), row]);
   }
-  const notes = (membership.roster_snapshots || []).map((snapshot) => snapshot.note).filter(Boolean);
+  const notes = (membership.roster_snapshots || []).map((snapshot) => readerNote(snapshot.note)).filter(Boolean);
   return [
     ...[...byCountry].sort(([a], [b]) => a.localeCompare(b)).flatMap(([country, rows]) => [
       h('h4', {}, `${country} (${rows.length})`),
@@ -1302,7 +1302,7 @@ async function renderInstitution(id) {
 
   sections.add(`Membership in ${collab ? collab.name : collabId}`, [
     row ? h('p', { class: 'evidence-label' }, row.evidence_label) : null,
-    row && row.note ? h('p', { class: 'membership-note' }, row.note) : null,
+    row && row.note ? h('p', { class: 'membership-note' }, readerNote(row.note)) : null,
   ]);
   if (collaborationIds.length > 1) sections.add('Collaborations', collaborationsOf(institution), { lists: 'collaborations' });
 
