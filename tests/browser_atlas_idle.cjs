@@ -1,0 +1,349 @@
+/* Nothing draws when nothing changes: the globe rests under a full-page view, in a hidden tab and
+   when it is left alone, and is live again the moment it is shown or touched.
+     HEP_URL=http://127.0.0.1:8790 node tests/browser_atlas_idle.cjs
+   Frames are counted in the page, before any of its scripts run: every requestAnimationFrame
+   callback, and every frame in which the globe's own canvas was drawn to (a WebGL draw call on
+   the canvas inside #globe-container). Software WebGL: nothing here asserts a frame rate; a
+   count of 0 over WINDOW_MS is a count, and "it draws again" waits for the count to rise.
+   Uses the generated data tree. */
+const assert = require("node:assert/strict");
+const { chromium, webkit, firefox } = require("playwright");
+
+const base = process.env.HEP_URL || "http://127.0.0.1:8790";
+const LAPTOP = { width: 1440, height: 900 };
+const WINDOW_MS = 3000;
+// The stated numbers. Over a view, in a hidden tab and at rest the globe draws no frame at all.
+// The page itself may still ask for a frame now and then (a focus ring, a late layout): at most
+// this many requestAnimationFrame callbacks in WINDOW_MS, where an idle loop would make 30 to 180.
+const REST_GLOBE_FRAMES = 0;
+const REST_PAGE_FRAMES = 6;
+const PLOT = "/atlas/view/plot/higgs-mass";
+// One of each kind of page that takes the whole stage, with what shows that it is drawn.
+const COVERS = [
+  [PLOT, "#view-body svg"],
+  ["/atlas/view/plot", "#view-body a[href]"],
+  ["/atlas/view/detector-scale", "#view-body svg"],
+  ["/atlas/view/activities", "#view-body a[href]"],
+  ["/atlas/map/cern", ".is-map-route .leaflet-container"],
+];
+
+function counters() {
+  const count = { raf: 0, globe: 0 };
+  window.__frames = count;
+  let globeDrew = false;
+  const raf = window.requestAnimationFrame.bind(window);
+  window.requestAnimationFrame = (fn) => raf((time) => {
+    count.raf += 1;
+    globeDrew = false;
+    try { fn(time); } finally { if (globeDrew) count.globe += 1; }
+  });
+  const ofGlobe = new WeakMap();
+  for (const ctor of [window.WebGL2RenderingContext, window.WebGLRenderingContext]) {
+    if (!ctor) continue;
+    for (const name of ["drawElements", "drawArrays", "drawElementsInstanced", "drawArraysInstanced", "drawRangeElements"]) {
+      const original = ctor.prototype[name];
+      if (!original) continue;
+      ctor.prototype[name] = function counted(...args) {
+        let globe = ofGlobe.get(this);
+        if (globe === undefined) {
+          globe = !!(this.canvas && this.canvas.closest && this.canvas.closest("#globe-container"));
+          if (this.canvas && this.canvas.isConnected) ofGlobe.set(this, globe);
+        }
+        if (globe) globeDrew = true;
+        return original.apply(this, args);
+      };
+    }
+  }
+}
+
+(async () => {
+  const browser = await { chromium, webkit, firefox }[process.env.HEP_BROWSER || "chromium"].launch();
+  const results = [];
+  const errors = [];
+  async function record(name, fn) {
+    try {
+      await fn();
+      console.log(`PASS ${name}`);
+      results.push(true);
+    } catch (error) {
+      console.log(`FAIL ${name}\n  ${String((error && error.stack) || error).slice(0, 2000)}`);
+      results.push(false);
+    }
+    await Promise.all(browser.contexts().map((context) => context.close()));
+  }
+  const readyOf = (route) => (COVERS.find(([path]) => route.startsWith(path) && path !== "/atlas/view/plot") || [])[1]
+    || (route.includes("/view/") ? "#view-body a[href], #view-body svg" : ".atlas-marker");
+  /** A page on `route`. Reduced motion, as every other suite asks for, unless `motion` is true. */
+  async function open(route = "/atlas", { motion = false, viewport = LAPTOP } = {}) {
+    const context = await browser.newContext({ viewport, reducedMotion: motion ? "no-preference" : "reduce" });
+    await context.addInitScript(counters);
+    await context.addInitScript(() => {
+      try { window.localStorage.setItem("hep-atlas.start-here", "dismissed"); } catch (error) { /* no storage */ }
+    });
+    const page = await context.newPage();
+    page.setDefaultTimeout(60000);
+    page.on("pageerror", (error) => errors.push(error.message));
+    page.on("console", (message) => {
+      if (message.type() === "error" && !`${message.text()} ${message.location().url}`.includes("/_vercel/")) errors.push(message.text());
+    });
+    await page.goto(base + route);
+    await page.locator(readyOf(route)).first().waitFor({ state: "attached", timeout: 120000 });
+    await page.waitForLoadState("networkidle");
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    return page;
+  }
+  const frames = (page) => page.evaluate(() => ({ ...window.__frames }));
+  /** What was drawn in the next `ms`. */
+  async function during(page, ms = WINDOW_MS) {
+    const before = await frames(page);
+    await page.waitForTimeout(ms);
+    const after = await frames(page);
+    return { raf: after.raf - before.raf, globe: after.globe - before.globe };
+  }
+  /** Waits until the globe has drawn `more` frames from now: it is live. */
+  async function draws(page, more = 2) {
+    const from = (await frames(page)).globe;
+    await page.waitForFunction(([start, n]) => window.__frames.globe >= start + n, [from, more], { timeout: 60000 });
+  }
+  /** Waits until the globe has stopped drawing by itself: no frame of it in a whole second. */
+  async function rests(page, what = "the globe") {
+    for (let turn = 0; turn < 45; turn += 1) {
+      if ((await during(page, 1000)).globe === 0) return;
+    }
+    assert.fail(`${what} never came to rest: it drew in every one of 45 seconds`);
+  }
+  /** Opens an Atlas address without loading the page again, as a link in the page does. */
+  async function follow(page, route) {
+    await page.evaluate((href) => {
+      const link = document.createElement("a");
+      link.href = href;
+      link.textContent = "open";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }, route);
+    await page.locator(readyOf(route)).first().waitFor({ state: "attached", timeout: 120000 });
+  }
+  const onGlobe = (page) => page.waitForFunction(() => !document.body.classList.contains("is-view-route")
+    && !document.body.classList.contains("is-map-route") && document.getElementById("globe-container").clientWidth > 0, null, { timeout: 60000 });
+  /** The stage and the picture in it: the canvas fills the stage, in CSS pixels. */
+  const fit = (page) => page.evaluate(() => {
+    const stage = document.getElementById("globe-container");
+    const canvas = stage.querySelector("canvas");
+    return { stage: [stage.clientWidth, stage.clientHeight], canvas: [canvas.clientWidth, canvas.clientHeight] };
+  });
+  /** Where the markers now on the near side are, by id. */
+  const places = (page) => page.evaluate(() => {
+    const out = {};
+    for (const el of document.querySelectorAll("#globe-container .atlas-marker[data-id]")) {
+      const box = el.getBoundingClientRect();
+      if (box.width && el.checkVisibility()) out[el.dataset.id] = Math.round(box.left + box.width / 2);
+    }
+    return out;
+  });
+  /** Drags the globe `dx` px from the middle of the stage and waits for it to come to rest; returns
+   * how far the markers that stayed in sight moved (the median, px). */
+  async function drag(page, dx) {
+    const box = await page.locator("#globe-container canvas").boundingBox();
+    const [x, y] = [box.x + box.width / 2, box.y + box.height * 0.3];
+    const before = await places(page);
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + dx / 2, y, { steps: 4 });
+    await page.mouse.move(x + dx, y, { steps: 4 });
+    await page.mouse.up();
+    await rests(page, "the globe after a drag");
+    const after = await places(page);
+    const moved = Object.keys(before).filter((id) => id in after).map((id) => after[id] - before[id]).sort((a, b) => a - b);
+    assert.ok(moved.length >= 3, `markers to judge the drag by: ${moved.length}`);
+    return moved[Math.floor(moved.length / 2)];
+  }
+  async function hideTab(page, hidden) {
+    // A headless page is never really hidden: it is told that it is, as a tab in the background is.
+    await page.evaluate((value) => {
+      Object.defineProperty(document, "hidden", { configurable: true, get: () => value });
+      Object.defineProperty(document, "visibilityState", { configurable: true, get: () => (value ? "hidden" : "visible") });
+      document.dispatchEvent(new Event("visibilitychange"));
+    }, hidden);
+  }
+
+  await record("idle: over every kind of full-page view and a local map the globe draws no frame", async () => {
+    const page = await open("/atlas", { motion: true });
+    await draws(page); // the opening auto-rotation: it is drawing as the view takes over
+    for (const [route] of COVERS) {
+      await follow(page, route);
+      await page.waitForTimeout(300); // the frame already asked for when the view took over
+      const seen = await during(page);
+      assert.equal(seen.globe, REST_GLOBE_FRAMES, `${route}: frames of the globe in ${WINDOW_MS} ms`);
+      console.log(`  ${route}: globe ${seen.globe}, page ${seen.raf} frames in ${WINDOW_MS} ms`);
+    }
+    // A plot is a still picture: the page asks for next to nothing either.
+    await follow(page, PLOT);
+    await page.waitForTimeout(1500);
+    const still = await during(page);
+    assert.ok(still.raf <= REST_PAGE_FRAMES, `a plot at rest: ${still.raf} animation frames in ${WINDOW_MS} ms (at most ${REST_PAGE_FRAMES})`);
+  });
+
+  await record("idle: Back, Escape and the browser's Back bring the globe back live, at the stage's size, and it follows a drag", async () => {
+    const page = await open("/atlas");
+    await rests(page);
+    const size = await fit(page);
+    assert.deepEqual(size.canvas, size.stage, "the picture fills the stage to begin with");
+    const leave = [
+      ["Back", () => page.locator("#view-back").click()],
+      ["Escape", () => page.keyboard.press("Escape")],
+      ["the browser's Back", () => page.goBack()],
+    ];
+    for (const [name, back] of leave) {
+      await follow(page, PLOT);
+      assert.equal((await during(page, 1000)).globe, 0, `under the plot, before ${name}`);
+      const from = (await frames(page)).globe;
+      await back();
+      await onGlobe(page);
+      await page.waitForFunction((start) => window.__frames.globe >= start + 2, from, { timeout: 60000 });
+      assert.deepEqual(await fit(page), size, `after ${name}: the picture fills the stage as before`);
+      assert.ok(Object.keys(await places(page)).length >= 3, `after ${name}: the markers are placed`);
+    }
+    // Live: the same drag moves it as far now, and again once it has come to rest (the first frame of
+    // a drag that wakes the globe is not lost).
+    const awake = await drag(page, 160);
+    assert.ok(Math.abs(awake) > 40, `a drag of 160 px moved the markers ${awake} px`);
+    await rests(page);
+    assert.equal((await during(page)).globe, REST_GLOBE_FRAMES, "at rest again after the drag");
+    const woken = await drag(page, -160);
+    assert.ok(Math.abs(woken + awake) <= Math.max(6, Math.abs(awake) * 0.15), `a drag at rest moved it ${woken} px, the same drag while it drew ${awake} px`);
+  });
+
+  await record("idle: a hidden tab draws nothing, and the globe is live when the tab is shown again", async () => {
+    const page = await open("/atlas", { motion: true });
+    await draws(page); // auto-rotation: it would draw for ever
+    await hideTab(page, true);
+    await page.waitForTimeout(300);
+    const seen = await during(page);
+    assert.equal(seen.globe, REST_GLOBE_FRAMES, `frames of the globe in ${WINDOW_MS} ms of a hidden tab`);
+    await hideTab(page, false);
+    await draws(page);
+    // And a tab that is hidden while a view covers the globe wakes nothing when it returns.
+    await follow(page, PLOT);
+    await hideTab(page, true);
+    await hideTab(page, false);
+    await page.waitForTimeout(300);
+    assert.equal((await during(page, 1500)).globe, 0, "shown again under a view: still covered");
+  });
+
+  await record("idle: left alone, the first screen draws nothing; a wheel, a key, the timeline and a resize wake it", async () => {
+    const page = await open("/atlas");
+    await rests(page, "the first screen");
+    const seen = await during(page);
+    assert.equal(seen.globe, REST_GLOBE_FRAMES, `frames of the globe in ${WINDOW_MS} ms of a first screen left alone`);
+    assert.ok(seen.raf <= REST_PAGE_FRAMES, `animation frames of the whole page in ${WINDOW_MS} ms: ${seen.raf} (at most ${REST_PAGE_FRAMES})`);
+    console.log(`  first screen at rest: globe ${seen.globe}, page ${seen.raf} frames in ${WINDOW_MS} ms`);
+
+    const box = await page.locator("#globe-container canvas").boundingBox();
+    const wakes = [
+      ["a wheel turn", async () => { await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.mouse.wheel(0, -240); }],
+      ["the pointer moving over the stage", async () => { await page.mouse.move(box.x + box.width / 2 + 40, box.y + box.height / 2 + 30, { steps: 3 }); }],
+      ["a year on the timeline", async () => { await page.locator('#timeline-bar input[type="range"]').first().focus(); await page.keyboard.press("ArrowLeft"); }],
+      ["a narrower window", async () => { await page.setViewportSize({ width: 1200, height: 800 }); }],
+    ];
+    for (const [name, act] of wakes) {
+      await rests(page, `the globe before ${name}`);
+      const from = (await frames(page)).globe;
+      await act();
+      await page.waitForFunction((start) => window.__frames.globe > start, from, { timeout: 30000 }).catch(() => assert.fail(`${name} did not make the globe draw`));
+    }
+    await rests(page);
+    const size = await fit(page);
+    assert.deepEqual(size.canvas, size.stage, "the picture fills the narrower stage");
+    // A record panel beside the globe: the flight there is drawn, and then it rests again.
+    const from = (await frames(page)).globe;
+    await follow(page, "/atlas/facility/cern");
+    await page.locator("#detail-panel h2").waitFor();
+    await page.waitForFunction((start) => window.__frames.globe > start, from, { timeout: 30000 });
+    await rests(page, "the globe beside a record");
+    assert.equal((await during(page)).globe, REST_GLOBE_FRAMES, "beside a record, left alone");
+  });
+
+  await record("idle: with motion allowed the globe turns until it is touched, then rests unless a flowing beam is in view", async () => {
+    const page = await open("/atlas", { motion: true });
+    await draws(page, 4);
+    await page.waitForTimeout(2500); // longer than the rest time: it is still turning
+    await draws(page, 2);
+    // The first touch ends the turning for good. The opening view (Europe and Africa) has no running beam in it.
+    const box = await page.locator("#globe-container canvas").boundingBox();
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height * 0.75);
+    await rests(page, "the globe after the first touch");
+    assert.equal((await during(page)).globe, REST_GLOBE_FRAMES, "touched once, nothing flowing in view");
+    // A running beam in view flows, so the globe goes on drawing for as long as it is there.
+    await follow(page, "/atlas/beamline/numi");
+    await page.locator("#detail-panel h2").waitFor();
+    await page.waitForTimeout(5000); // the flight (1 s) and more than two rest times
+    await draws(page, 3);
+    // Away from it (CERN: nothing flows there) it rests again.
+    await follow(page, "/atlas/facility/cern");
+    await rests(page, "the globe away from the beam");
+  });
+
+  await record("idle: a link opened straight onto a view never draws the globe; going to the globe then shows it live", async () => {
+    const page = await open(PLOT);
+    await page.waitForTimeout(1000);
+    const first = await frames(page);
+    assert.equal(first.globe, 0, "frames of the globe since the page was opened on a plot");
+    assert.equal((await during(page, 1500)).globe, 0);
+    await page.locator("#view-back").click();
+    await onGlobe(page);
+    await page.locator(".atlas-marker").first().waitFor({ state: "attached", timeout: 60000 });
+    await draws(page);
+    await rests(page);
+    const size = await fit(page);
+    assert.deepEqual(size.canvas, size.stage, "the picture fills the stage it was never drawn on before");
+    const shown = await places(page);
+    assert.ok(Object.keys(shown).length >= 3, `markers placed on the stage: ${Object.keys(shown).length}`);
+    assert.ok(Object.values(shown).every((x) => x >= 0 && x <= LAPTOP.width), "and inside the window");
+    assert.ok(Math.abs(await drag(page, 160)) > 40, "and it follows a drag");
+  });
+
+  await record("idle: in and out of a view ten times fast, and a resize under a view: the globe comes back live at the new size", async () => {
+    const page = await open("/atlas");
+    await rests(page);
+    for (let turn = 0; turn < 10; turn += 1) {
+      await page.evaluate((href) => {
+        const link = document.createElement("a");
+        link.href = href;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      }, PLOT);
+      await page.goBack();
+    }
+    await onGlobe(page);
+    await draws(page);
+    await rests(page);
+    let size = await fit(page);
+    assert.deepEqual(size.canvas, size.stage, "after ten quick visits the picture fills the stage");
+    await follow(page, PLOT);
+    await page.setViewportSize({ width: 1100, height: 760 });
+    await page.waitForTimeout(500);
+    assert.equal((await during(page, 1500)).globe, 0, "a resize under a view draws nothing");
+    await page.locator("#view-back").click();
+    await onGlobe(page);
+    await draws(page);
+    await rests(page);
+    size = await fit(page);
+    assert.deepEqual(size.canvas, size.stage, "the picture fills the stage of the resized window");
+    assert.ok(size.stage[0] < 1100 + 1 && size.stage[0] > 300, `the stage is the new window's: ${size.stage}`);
+    // Play on the timeline: every year it steps to is drawn.
+    const from = (await frames(page)).globe;
+    await page.locator("#timeline-play").click();
+    await page.waitForFunction((start) => window.__frames.globe > start + 3, from, { timeout: 60000 });
+    await page.locator("#timeline-play").click();
+    await rests(page, "the globe after Play is stopped");
+    assert.ok(Math.abs(await drag(page, 160)) > 40, "and it follows a drag");
+  });
+
+  await record("no console errors", async () => assert.deepEqual(errors, []));
+  await browser.close();
+  const failed = results.filter((ok) => !ok).length;
+  console.log(`${results.length - failed} passed, ${failed} failed`);
+  process.exit(failed ? 1 : 0);
+})();

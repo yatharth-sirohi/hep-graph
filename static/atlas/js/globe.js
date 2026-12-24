@@ -416,6 +416,97 @@ function coordsOf(record) {
   return { lat, lon, approximate: !!(c && c.approximate) };
 }
 
+// ---- drawing only when something changes ---------------------------------------
+// globe.gl draws the whole scene on every animation frame for as long as its loop
+// runs, whether or not anything moved: most of a core on a machine without a
+// graphics card, heat and battery on a laptop or a phone. The schedule below keeps
+// the loop for the times there is something to draw.
+/** How long the globe goes on drawing after the last change: longer than the library's
+ * own transitions (a marker gliding to a new place takes 1 s, the opening spin 1.2 s). */
+export const REST_AFTER_MS = 2000;
+// A raised arc shows a little beyond the horizon, and its line and glow have a width.
+const FLOW_LIMB_MARGIN_DEG = 15;
+const FLOW_EDGE_MARGIN_PX = 40;
+
+/**
+ * When the globe's drawing loop runs:
+ *   - never while the stage is covered (`cover(true)`: a full-page view or a local map
+ *     holds it) or the tab is hidden (`hide(true)`);
+ *   - otherwise for `restAfterMs` after the last `wake()`, which is called for every
+ *     change: data, camera, size, input on the stage;
+ *   - and for as long as `movesByItself()` is true (the opening auto-rotation, a
+ *     flowing beam in view): it is asked again every `restAfterMs`.
+ * `pause` and `resume` stop and start the loop, which is running when this is made.
+ * `clock` is `{ now(), later(fn, ms), cancel(id) }`; a test passes its own.
+ */
+export function createDrawSchedule({
+  pause, resume, movesByItself, restAfterMs = REST_AFTER_MS, clock,
+}) {
+  let covered = false;
+  let hidden = false;
+  let drawing = true;
+  let restAt = clock.now() + restAfterMs;
+  let timer = null;
+  function stop() {
+    if (timer !== null) clock.cancel(timer);
+    timer = null;
+    if (!drawing) return;
+    drawing = false;
+    pause();
+  }
+  function rest() {
+    timer = null;
+    const left = restAt - clock.now();
+    if (left > 0) timer = clock.later(rest, left);
+    else if (movesByItself()) timer = clock.later(rest, restAfterMs);
+    else stop();
+  }
+  function wake() {
+    restAt = clock.now() + restAfterMs;
+    if (covered || hidden) return;
+    if (!drawing) {
+      drawing = true;
+      resume();
+    }
+    if (timer === null) timer = clock.later(rest, restAfterMs);
+  }
+  timer = clock.later(rest, restAfterMs);
+  return {
+    wake,
+    cover(on) {
+      covered = !!on;
+      if (covered) stop(); else wake();
+    },
+    hide(on) {
+      hidden = !!on;
+      if (hidden) stop(); else wake();
+    },
+    drawing: () => drawing,
+  };
+}
+
+/**
+ * True when a flowing beam arc (`arcs`: what the globe draws) can be seen: an end of it is
+ * on the side of the globe that faces the camera (`pov`: lat, lng, altitude in globe
+ * radii), and the box round its ends and its top meets the stage (`size`: width and
+ * height in px). `project(lat, lng, altitude)` gives a point's place on the stage.
+ */
+export function beamFlowInView(arcs, pov, size, project) {
+  const horizonDeg = (Math.acos(1 / (1 + pov.altitude)) * 180) / Math.PI + FLOW_LIMB_MARGIN_DEG;
+  return arcs.some((arc) => {
+    if (!arc.beamline || !arc.flow) return false;
+    const ends = [[arc.startLat, arc.startLng, 0], [arc.endLat, arc.endLng, 0]];
+    if (!ends.some(([lat, lng]) => greatCircleDeg(pov.lat, pov.lng, lat, lng) < horizonDeg)) return false;
+    if (arc.mid) ends.push([arc.mid.lat, arc.mid.lng, arc.apex || 0]);
+    const at = ends.map((point) => project(...point)).filter((p) => p && Number.isFinite(p.x) && Number.isFinite(p.y));
+    if (at.length < ends.length) return true; // no place on the stage to judge by: draw
+    const xs = at.map((p) => p.x);
+    const ys = at.map((p) => p.y);
+    return Math.max(...xs) >= -FLOW_EDGE_MARGIN_PX && Math.min(...xs) <= size.width + FLOW_EDGE_MARGIN_PX
+      && Math.max(...ys) >= -FLOW_EDGE_MARGIN_PX && Math.min(...ys) <= size.height + FLOW_EDGE_MARGIN_PX;
+  });
+}
+
 /**
  * Creates the globe inside `container`.
  * `atlas` is the parsed atlas.json. `index` maps any id -> its record.
@@ -502,6 +593,43 @@ export function createGlobe(container, {
   controls.autoRotateSpeed = 0.28;
   controls.enableDamping = true;
 
+  // The drawing loop runs only while there is something to draw (createDrawSchedule).
+  // A wake-up loses nothing: OrbitControls takes pointer, wheel and touch events itself,
+  // loop or no loop, and applies them on the next frame, which the wake-up asks for in
+  // the same task as the event. The pointer is traced for hover and click on a drawn
+  // frame, so its moving over the stage is a change too.
+  const drawSchedule = createDrawSchedule({
+    pause: () => globe.pauseAnimation(),
+    resume: () => globe.resumeAnimation(),
+    movesByItself: () => controls.autoRotate || (!reducedMotion() && beamFlowInView(
+      globe.arcsData(), globe.pointOfView(), { width: container.clientWidth, height: container.clientHeight },
+      (lat, lng, altitude) => globe.getScreenCoords(lat, lng, altitude),
+    )),
+    clock: {
+      now: () => performance.now(),
+      later: (fn, ms) => window.setTimeout(fn, ms),
+      cancel: (id) => window.clearTimeout(id),
+    },
+  });
+  // Every call that hands the globe something (data, a camera position, a size, an
+  // offset) is a change to draw; a call with nothing in it, or one that only converts
+  // coordinates, is a question.
+  for (const name of Object.keys(globe)) {
+    const method = globe[name];
+    if (typeof method !== 'function' || /^(_|get[A-Z]|to[A-Z])/.test(name)) continue;
+    globe[name] = (...args) => {
+      if (args.length) drawSchedule.wake();
+      return method.apply(globe, args);
+    };
+  }
+  controls.addEventListener('change', drawSchedule.wake); // a drag's coast, a flight
+  for (const type of ['pointerdown', 'pointermove', 'wheel', 'touchstart', 'keydown', 'focusin']) {
+    container.addEventListener(type, drawSchedule.wake, { capture: true, passive: true });
+  }
+  const onVisibility = () => drawSchedule.hide(document.hidden);
+  document.addEventListener('visibilitychange', onVisibility);
+  onVisibility();
+
   // Auto-rotation is an idle attract mode, and it ends for good the first time
   // the person does anything: drag, wheel/pinch zoom, select something, or move
   // keyboard focus onto a marker. It never resumes — a globe that starts turning
@@ -510,6 +638,7 @@ export function createGlobe(container, {
   function stopAutoRotate() {
     if (!controls.autoRotate) return;
     controls.autoRotate = false;
+    drawSchedule.wake();
     // With damping on, OrbitControls keeps the last rotation steps as momentum
     // and keeps applying them for a second or so after auto-rotation is off —
     // enough to nudge the camera off a facility it has just flown to (more so
@@ -1529,6 +1658,7 @@ export function createGlobe(container, {
     armDeclutter(delay);
   }
   function armDeclutter(delay) {
+    drawSchedule.wake(); // the pass measures markers where a drawn frame has put them
     if (declutterTimer) {
       declutterAgain = true;
       return;
@@ -2487,9 +2617,14 @@ export function createGlobe(container, {
       rebuildVisibleLayer();
       if (next && fly) flyToSelection();
     },
-    /** Stop drawing while the globe is off screen (a 3D view holds the stage), and start again. */
+    /** Stop drawing while the globe is off screen (a full-page view or a local map holds
+     * the stage), and start again when it is back. */
     setPaused(paused) {
-      if (paused) globe.pauseAnimation(); else globe.resumeAnimation();
+      drawSchedule.cover(paused);
+    },
+    /** True while the drawing loop runs (a test hook: tests/browser_atlas_idle.cjs). */
+    isDrawing() {
+      return drawSchedule.drawing();
     },
     resize() {
       const width = container.clientWidth;
@@ -2539,6 +2674,8 @@ export function createGlobe(container, {
       }
     },
     destroy() {
+      document.removeEventListener('visibilitychange', onVisibility);
+      drawSchedule.cover(true);
       if (resizeObserver) resizeObserver.disconnect();
       if (typeof globe._destructor === 'function') globe._destructor();
     },

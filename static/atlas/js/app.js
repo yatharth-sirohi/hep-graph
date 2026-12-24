@@ -166,6 +166,11 @@ function renderLegend() {
 let localmap = null;
 let mapTicket = 0; // each route change: a map still on its way for an older one is dropped
 
+/** True for a route that takes the whole stage, so that the globe is not on screen. */
+function coversGlobe(entity) {
+  return !!entity && (entity.type === 'view' || entity.type === 'map');
+}
+
 /** Where the map would have been, when its module could not be fetched. */
 function showMapLoadError(retry, leave) {
   const box = document.createElement('section');
@@ -421,6 +426,9 @@ async function main() {
         coverElements: [els.detailPanel, els.modePanel],
         sideElements: [els.modePanel, document.getElementById('start-card')],
       });
+      // A link opened straight onto a full-page view or a local map: the globe is not
+      // drawn until it is first shown.
+      globeApi.setPaused(coversGlobe(state.get().entity));
       globeApi.ready();
       window.addEventListener('resize', () => globeApi.resize());
     } catch (error) {
@@ -742,8 +750,9 @@ async function main() {
     // (views/host.js) holds the whole stage. A view loads its module only now.
     const viewRoute = current.entity && current.entity.type === 'view' ? current.entity : null;
     const mainEl = document.getElementById('atlas-main');
-    // Hidden, the globe would still draw every frame, beside a model that draws only on demand.
-    globeApi?.setPaused(/^(model\/|room(\/|$))/.test(viewRoute?.slug ?? ''));
+    // Hidden, the globe would still draw every frame: it rests under every full-page view
+    // and local map, and draws again when the stage is back.
+    globeApi?.setPaused(coversGlobe(current.entity));
     mainEl.classList.toggle('is-view-route', !!viewRoute);
     document.body.classList.toggle('is-view-route', !!viewRoute);
     if (viewRoute) {
