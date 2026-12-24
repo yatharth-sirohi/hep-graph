@@ -5,7 +5,7 @@
 
 import * as loader from './loader.js';
 import {
-  quantityText, fmtDate, fmtInterval, titleCase, specLabel, kindLabel, regionName, readerNote, statusEra, statusForTimeline, timelineAbsenceReason,
+  quantityText, fmtDate, fmtInterval, titleCase, specLabel, kindLabel, regionName, readerNote, statusEra, statusForTimeline, activeIn, byStart, stageLine, timelineAbsenceReason,
 } from './model.js';
 import * as provenance from './provenance.js';
 import { greatCircleM, initialBearing } from './geo.js';
@@ -174,6 +174,37 @@ function recordLinks(records) {
     : null;
 }
 
+const EXTERNAL_NAMES = { inspire_experiment: 'INSPIRE experiment', greybook: 'CERN Greybook' };
+
+/** The experiments of a facility or topic that the card's "active in 2026" counted: they come
+ * first in each of the lists and are marked, so the lists add up to the card's number. */
+function eraLinks(records, timelineState) {
+  if (!records.length) return null;
+  const { running, when } = activeOf(records, timelineState);
+  const ordered = [...running, ...records.filter((r) => !running.has(r))];
+  return h('ul', { class: 'entity-list' }, ordered.map((r) => h('li', {}, [linkTo(idRoute(r.id), r.name),
+    running.has(r) ? h('span', { class: 'entity-meta current-mark' }, ` · active in ${when}`) : null])));
+}
+
+function activeOf(records, timelineState) {
+  const t = timelineState && (timelineState.range || timelineState.year) ? timelineState : { year: new Date().getFullYear() };
+  return { running: new Set(records.filter((r) => activeIn(r.state_segments, t))), when: t.range ? `${t.range[0]}–${t.range[1]}` : String(t.year) };
+}
+
+/** The "current" list. The word takes in more than the card's "active in 2026", so the list
+ * says so; it also says how many the card counted that are listed as historical (`ended`). */
+function currentLinks(records, ended, timelineState) {
+  if (!records.length) return null;
+  const { running, when } = activeOf(records, timelineState);
+  const since = activeOf(ended, timelineState).running.size;
+  return [
+    h('p', { class: 'panel-hint current-note' }, ['Running, being built, upgraded or paused.',
+      running.size ? `Those active in ${when} come first, marked.` : '',
+      since ? `${since} more active in ${when} ${since === 1 ? 'has' : 'have'} ended since: see the historical list.` : ''].filter(Boolean).join(' ')),
+    eraLinks(records, timelineState),
+  ];
+}
+
 function resultLinks(results) {
   return results.length
     ? h('ul', { class: 'entity-list' }, results.map((r) => h('li', {}, linkTo(idRoute(r.id), readableName(r)))))
@@ -221,7 +252,8 @@ function panelSections(frag) {
       omitted.push(...missing.filter(Boolean));
       // A section that is one list says how long it is, so a reader can tell what is
       // inside a closed one without opening it.
-      const list = nodes.length === 1 && nodes[0].matches && nodes[0].matches('ul.entity-list, ol.entity-list') ? nodes[0] : null;
+      const rest = nodes.filter((node) => !(node.matches && node.matches('.current-note')));
+      const list = rest.length === 1 && rest[0].matches && rest[0].matches('ul.entity-list, ol.entity-list') ? rest[0] : null;
       const el = section(titleText, nodes, { count: list ? list.children.length : null, ...options });
       frag.appendChild(el);
       return el;
@@ -235,7 +267,7 @@ function panelSections(frag) {
       for (const [heading, node, label] of entries) {
         if (node == null && !optional.includes(heading)) omitted.push(label || heading);
       }
-      const nodes = filled.flatMap(([heading, node]) => [h('h4', {}, heading), node]);
+      const nodes = filled.flatMap(([heading, node]) => [h('h4', {}, heading), ...[].concat(node)]);
       const el = section(titleText, nodes, options);
       frag.appendChild(el);
       return el;
@@ -307,11 +339,6 @@ async function documentsFor(id, record) {
   return list.filter((d) => (d.owner_ids || []).includes(id) || (record.document_ids || []).includes(d.id));
 }
 
-function intervalLine(iv) {
-  const label = iv.label ? `${titleCase(iv.label)}: ` : '';
-  const status = titleCase(iv.status);
-  return `${label}${status} (${fmtInterval(iv.start, iv.end) || '?–present'})`;
-}
 
 // Sources are ~2.2 MB combined (provenance.json + sources.json) and the
 // disclosure they render into is collapsed by default — P1-2 in
@@ -645,11 +672,12 @@ function experimentBadge(record, timelineState) {
     return group;
   }
   const reason = timelineAbsenceReason(segments, timelineState || {});
+  // No history at all: the card says so in words, once, and there is no status to badge.
+  if (reason === 'no_history') return document.createDocumentFragment();
   const text = {
     not_yet: `Not yet proposed in ${when}`,
     ended: `No longer active in ${when}`,
     gap: `No recorded status in ${when}`,
-    no_history: 'No timeline data recorded',
   }[reason] || 'No timeline data recorded';
   return h('div', { class: 'status-badge is-outside-timeline' }, text);
 }
@@ -700,8 +728,8 @@ async function renderFacility(id, timelineState) {
   const specRows = Object.entries(facility.specs || {}).map(([k, v]) => [specLabel(k), quantityText(v)]);
   sections.add('Technical information', keyValueList(specRows));
 
-  sections.add('Current experiments', recordLinks(current), { lists: 'experiments' });
-  sections.add('Historical experiments', recordLinks(historical), { lists: 'experiments' });
+  sections.add('Current experiments', currentLinks(current, historical, timelineState), { lists: 'experiments' });
+  sections.add('Historical experiments', eraLinks(historical, timelineState), { lists: 'experiments' });
   sections.add('Future / planned experiments', recordLinks(future), { lists: 'experiments' });
   sections.add('Results', resultLinks(results), { lists: 'results' });
   sections.add('Documents', documentLinks(documents));
@@ -1037,7 +1065,7 @@ async function renderExperiment(id, timelineState) {
     t.summary_technical ? h('p', { 'data-hide-when': 'technical' }, t.summary_technical) : null,
     keyValueList([
       ['Energy regime', exp.energy_regime],
-      ['External IDs', exp.external ? Object.entries(exp.external).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join(' · ') : ''],
+      ['External IDs', Object.entries(exp.external || {}).filter(([, v]) => v).map(([k, v]) => `${EXTERNAL_NAMES[k] || titleCase(k)} ${v}`).join(' · ')],
     ]),
   ], { missing: [!t.summary_technical && 'Technical summary'] });
 
@@ -1128,6 +1156,10 @@ const ROSTER_ROW_WORDS = {
     + `${asOf.replace(' as of ', ' of ')}. Others may have been members before or after it`,
 };
 
+// Why a collaboration's own count is lower than the rows, where its list says why (atlaspo's
+// institutions page: 175 institutions, 21 of them clusters, 246 institutes).
+const ROSTER_COUNT_REASONS = { 'collaboration:atlas': ', because some are clusters of several institutes' };
+
 /** A roster's institutions as links, by country, with what could not be placed named below. */
 function rosterList(membership) {
   const byCountry = new Map();
@@ -1162,7 +1194,9 @@ function collaborationsOf(institution) {
 // confirmed and undated members. One whose rows carry none (`counts` all zero)
 // is not "0 confirmed institutions": it has a list, and the sentence says what
 // kind of list it is and that nothing on it is dated.
-function rosterCountLabel(membership) {
+// `own` is the collaboration's own count of institutions. Where the rows are another number,
+// the sentence gives both: the rows are what the Atlas could match, not what the list counts.
+function rosterCountLabel(membership, own) {
   const counts = membership.counts || {};
   const confirmed = counts.confirmed || 0;
   const undated = counts.undated || 0;
@@ -1176,11 +1210,19 @@ function rosterCountLabel(membership) {
       const key = row.evidence_class || row.evidence_label || 'unspecified';
       byClass.set(key, [...(byClass.get(key) || []), row]);
     }
-    return [...byClass].map(([key, group]) => {
+    const theirs = own && own !== rows.length ? ` The collaboration itself counts ${own} institutions` : '';
+    if (theirs && byClass.size === 1 && byClass.has('official_institution_list')) {
+      return `${rows.length} entries of the official list matched in the Atlas${asOf}, not individually dated.${theirs}`
+        + `${(own < rows.length && ROSTER_COUNT_REASONS[membership.collaboration_id]) || ''}.`;
+    }
+    const sentence = [...byClass].map(([key, group]) => {
       const words = ROSTER_ROW_WORDS[key];
       return words ? words(group.length, asOf)
         : `${group.length} institutions on the roster${asOf} (${group[0].evidence_label || key}), not individually dated`;
     }).join('; ');
+    // "The full membership is larger" is not to be said of rows that outnumber the own count.
+    if (!theirs) return sentence;
+    return `${own < rows.length ? sentence.replace('. The full membership is larger', '') : sentence}.${theirs}.`;
   }
   return (history === 'partial' || history === 'unknown')
     ? `Partial roster: ${confirmed} confirmed institutions (+${undated} undated)${asOf}; the full membership is larger`
@@ -1240,7 +1282,7 @@ async function renderCollaboration(id, timelineState) {
     frag.appendChild(emptyNote('Institution roster not yet curated for this collaboration.'));
   } else {
     sections.add('Membership', [
-      h('p', { class: 'membership-count' }, rosterCountLabel(membership)),
+      h('p', { class: 'membership-count' }, rosterCountLabel(membership, collab.membership && collab.membership.institution_count)),
       keyValueList([
         ['Institutions (collaboration’s own count)', ownCount(collab.membership, 'institution_count')],
         ['Countries (collaboration’s own count)', ownCount(collab.membership, 'country_count')],
@@ -1376,7 +1418,7 @@ async function renderInstitution(id) {
 }
 
 // -------------------------------------------------------------------- topic
-async function renderTopic(id) {
+async function renderTopic(id, timelineState = {}) {
   const topic = ATLAS.topics[id];
   if (!topic) return emptyNote('Unknown topic.');
   const text = await loader.getText();
@@ -1413,8 +1455,8 @@ async function renderTopic(id) {
   }
   const counted = (title, list) => `${title} (${list.length})`;
   sections.groups('Experiments', [
-    [counted('Current', current), recordLinks(current), 'Current experiments'],
-    [counted('Historical', historical), recordLinks(historical), 'Historical experiments'],
+    [counted('Current', current), currentLinks(current, historical, timelineState), 'Current experiments'],
+    [counted('Historical', historical), eraLinks(historical, timelineState), 'Historical experiments'],
     [counted('Future / planned', future), recordLinks(future), 'Future / planned experiments'],
   ], { lists: 'experiments' });
 
@@ -1806,6 +1848,37 @@ async function renderSite(id, timelineState) {
 }
 
 // ------------------------------------------------------------------ detector
+const DETECTOR_PHRASES = {
+  general_purpose_collider: 'General-purpose collider detector', spectrometer: 'Spectrometer',
+  magnetic_spectrometer: 'Magnetic spectrometer', forward_spectrometer: 'Forward spectrometer',
+  noble_liquid_tpc: 'Noble-liquid detector', lar_tpc: 'Liquid-argon detector', argon_tpc: 'Liquid-argon detector',
+  xenon_tpc: 'Liquid-xenon detector', scintillating_crystal: 'Scintillating-crystal detector',
+  tracking_calorimeter: 'Tracking calorimeter', liquid_scintillator: 'Liquid-scintillator detector',
+  germanium: 'Germanium detector', cryogenic_bolometer: 'Cryogenic bolometer',
+  cryogenic_phonon_detector: 'Cryogenic phonon detector', air_shower_array: 'Air-shower array',
+  gaseous_tpc: 'Gas time projection chamber', water_cherenkov: 'Water Cherenkov detector',
+  ice_cherenkov: 'Ice Cherenkov detector', sea_cherenkov: 'Sea-water Cherenkov telescope',
+  imaging_atmospheric_cherenkov: 'Imaging air Cherenkov telescope', radio: 'Radio detector',
+  emulsion: 'Nuclear emulsion detector', skipper_ccd: 'Skipper-CCD detector',
+  lumped_element_resonator: 'Resonant-circuit axion detector', haloscope: 'Axion haloscope',
+  helioscope: 'Axion helioscope', spherical_proportional_counter: 'Spherical proportional counter',
+  light_shining_through_wall: 'Light-shining-through-wall experiment',
+};
+
+/** One readable phrase for what a detector is, or ''. */
+function detectorPhrase(detector) {
+  const wording = detector.technology || '';
+  const classes = detector.technology_classes || [];
+  const main = detector.technology_class || classes.find((c) => c !== 'other');
+  if (main === 'xenon_tpc') {
+    if (/two[- ]phase|dual[- ]phase/i.test(wording)) return 'Two-phase liquid-xenon detector';
+    if (/\bgas/i.test(wording)) return 'Xenon gas detector';
+  }
+  if (DETECTOR_PHRASES[main]) return DETECTOR_PHRASES[main];
+  // "Other" names nothing: a short description of its own does, else nothing is printed.
+  return wording.length <= 60 ? wording : '';
+}
+
 async function renderDetector(id, timelineState) {
   const detector = ATLAS.detectors[id];
   if (!detector) return emptyNote('Unknown detector.');
@@ -1815,12 +1888,10 @@ async function renderDetector(id, timelineState) {
   const frag = document.createDocumentFragment();
   const sections = panelSections(frag);
   frag.appendChild(h('h2', {}, detector.name));
-  // The line under the name says what kind of thing it is. A technology description longer than
-  // a phrase would push the card off a phone's screen: it is read in the first section instead.
-  const longTechnology = (detector.technology || '').length > 60 && (detector.technology_classes || []).length;
-  const techLabel = [longTechnology ? null : detector.technology, (detector.technology_classes || []).map(kindLabel).join(', ')]
-    .filter(Boolean).join(' · ');
-  if (techLabel) frag.appendChild(h('p', { class: 'panel-subtitle' }, techLabel));
+  // The line under the name says, in one phrase, what kind of thing it is. The fuller wording
+  // of its technology is read in the first section.
+  const phrase = detectorPhrase(detector);
+  if (phrase) frag.appendChild(h('p', { class: 'panel-subtitle' }, phrase));
   frag.appendChild(experimentBadge(detector, timelineState));
   // ---- local map view hook (§4): the compact subtitle-area affordance
   const mapChip = await localMapChip(detector);
@@ -1835,10 +1906,10 @@ async function renderDetector(id, timelineState) {
   const detectorSummary = summaryParagraph(detector, t);
   sections.add('Overview', [
     detectorSummary,
-    keyValueList([['Technology', longTechnology ? detector.technology : null], ['Aliases', (detector.aliases || []).join(', ')]]),
+    keyValueList([['Technology', detector.technology && detector.technology !== phrase ? detector.technology : null], ['Aliases', (detector.aliases || []).join(', ')]]),
   ], { missing: [!detectorSummary && 'Plain-language summary'] });
 
-  const specRows = Object.entries(detector.specs || {}).map(([k, v]) => [specLabel(k), quantityText(v)]);
+  const specRows = Object.entries(detector.specs || {}).map(([k, v]) => [(v && v.label) ? v.label[0].toUpperCase() + v.label.slice(1) : specLabel(k), quantityText(v)]);
   sections.add('Specifications', keyValueList(specRows));
 
   const placements = detector.placements || [];
@@ -1939,7 +2010,7 @@ async function renderAccelerator(id, timelineState) {
   // human-readable timeline, not their status.
   const intervals = accelerator.intervals || [];
   sections.add('Timeline', intervals.length
-    ? h('ul', { class: 'entity-list' }, intervals.map((iv) => h('li', {}, intervalLine(iv))))
+    ? h('ul', { class: 'entity-list' }, byStart(intervals).map((iv) => h('li', {}, stageLine(iv))))
     : null, { lists: 'timeline' });
 
   const documents = await documentsFor(id, accelerator);
@@ -2020,7 +2091,7 @@ async function renderBeamline(id, timelineState) {
 
   const intervals = beamline.intervals || [];
   sections.add('Timeline', intervals.length
-    ? h('ul', { class: 'entity-list' }, intervals.map((iv) => h('li', {}, intervalLine(iv))))
+    ? h('ul', { class: 'entity-list' }, byStart(intervals).map((iv) => h('li', {}, stageLine(iv))))
     : null);
 
   const documents = await documentsFor(id, beamline);
@@ -2152,7 +2223,7 @@ async function prepareCard(type, id, timelineState) {
     } else if (type === 'institution') {
       life = { rows: (record.collaboration_ids || []).map(find).filter(Boolean), noun: 'Collaborations' };
     }
-    if (life && life.rows) status = activeLine(life.rows, timelineState);
+    if (life && life.rows) status = activeLine(life.rows, timelineState, life.noun);
     return (panel) => {
       try {
         const sectionsOf = (name) => [...panel.querySelectorAll(`details.panel-section[data-lists~="${name}"]`)];

@@ -226,7 +226,7 @@ const rootOf = (type) => (type === "map" ? "#map-layers" : type === "person" ? "
     await show(page, "experiment", "dune", "data=generated&y=1990");
     assert.match(await page.locator("#detail-panel .status-badge").innerText(), /Not yet proposed in 1990/);
     await show(page, "topic", "dark-matter", "data=generated&y=1950");
-    assert.equal(await page.locator("#detail-panel .card-status").innerText(), "None active in 1950");
+    assert.equal(await page.locator("#detail-panel .card-status").innerText(), "No experiments active in 1950");
   });
 
   await record("card: the first sentence, then the rest", async () => {
@@ -313,6 +313,95 @@ const rootOf = (type) => (type === "map" ? "#map-layers" : type === "person" ? "
     const rows = await page.locator(".record-card .rc-life-list li").allInnerTexts();
     assert.equal(rows.length, atlas.accelerators["accelerator:lhc"].intervals.length);
     assert.match(await page.locator(".record-card .rc-bar .visually-hidden").textContent(), /Active 20\d\d/);
+  });
+
+  await record("card: the bar explains itself and its year stands under its tick", async () => {
+    for (const [, viewport] of SIZES) {
+      const page = await open("document", "lz-tdr", viewport);
+      const card = page.locator("#detail-panel .record-card");
+      const centre = async (selector) => { const box = await card.locator(selector).boundingBox(); return box.x + box.width / 2; };
+      assert.ok(Math.abs(await centre(".rc-bar-mark") - await centre(".rc-bar-now")) < 14, "the year is under its tick");
+      assert.equal(await card.locator(".rc-bar-more").innerText(), "Show the dates");
+      await card.locator(".rc-life > summary").click();
+      const rows = await card.locator(".rc-life-list li").count();
+      assert.ok(rows >= 3);
+      assert.equal(await card.locator(".rc-life-list .rc-swatch").count(), rows, "a colour for every stage");
+      assert.match(await card.locator(".rc-key").innerText(), /Tick: the document’s date\./);
+      await page.context().close();
+    }
+    // A record with no dated stages of its own (a site) lists the runs its bar draws.
+    const site = await open("site", "snolab-underground-lab");
+    assert.equal(await site.locator("#detail-panel .status-badge").innerText(), "Active");
+    await site.locator(".record-card .rc-life > summary").click();
+    assert.match((await site.locator(".record-card .rc-life-list li").allInnerTexts()).join("; "), /Active \d{4}/);
+  });
+
+  await record("card: no ring on the name, 44 px to press on a phone", async () => {
+    const page = await open("result", "atlas-higgs-observation-2012", SIZES[1][1]);
+    const heading = page.locator("#detail-panel h2");
+    assert.equal(await heading.evaluate((el) => el === document.activeElement), true, "the name still takes focus");
+    assert.equal(await heading.evaluate((el) => getComputedStyle(el).outlineStyle), "none");
+    for (const selector of [".summary-toggle-btn", ".result-where > a", ".result-where-map > a", ".rc-life > summary"]) {
+      for (const target of await page.locator(`#detail-panel ${selector}`).all()) {
+        const box = await target.boundingBox();
+        assert.ok(box.height >= 43.5 && box.width >= 43.5, `${selector}: ${box.width}x${box.height}`);
+      }
+    }
+  });
+
+  await record("card: an institution and a document turn the globe to their place", async () => {
+    for (const [type, slug, name] of [["institution", "aalto-university", "Aalto University"], ["document", "lz-tdr", "Sanford"]]) {
+      const page = await open(type, slug);
+      await page.locator(".atlas-marker.is-selected", { hasText: name }).first().waitFor({ timeout: 60000 });
+      await page.context().close();
+    }
+  });
+
+  await record("card: the map credit can be read and no label hides under the proton button", async () => {
+    for (const [, viewport] of SIZES) {
+      const page = await open("map", "cern", viewport);
+      await page.locator("#proton-control").waitFor({ timeout: 60000 });
+      const credit = page.locator(".leaflet-control-attribution");
+      const colours = await credit.evaluate((el) => [getComputedStyle(el).color, el.querySelector("a") && getComputedStyle(el.querySelector("a")).color, getComputedStyle(el).backgroundColor]);
+      const light = (rgb) => {
+        const [r, g, b] = rgb.match(/[\d.]+/g).slice(0, 3).map((v) => { const c = Number(v) / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      for (const ink of colours.slice(0, 2)) {
+        const [a, b] = [light(ink), light(colours[2])];
+        assert.ok((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) >= 4.5, `${ink} on ${colours[2]}`);
+      }
+      await page.waitForFunction(() => {
+        const control = document.querySelector("#proton-control").getBoundingClientRect();
+        const labels = [...document.querySelectorAll(".map-label:not(.is-hidden)")];
+        return labels.length > 0 && !document.querySelector(".map-labels-busy") && labels.every((label) => {
+          const box = label.getBoundingClientRect();
+          return box.right <= control.left || box.left >= control.right || box.bottom <= control.top || box.top >= control.bottom;
+        });
+      }, null, { timeout: 30000 });
+      await page.context().close();
+    }
+  });
+
+  await record("card: the lists mark as many experiments as the card counts active", async () => {
+    // CERN in 2026 counts ATRAP, which has ended since and is listed as historical.
+    for (const [type, slug, query] of [["facility", "cern", ""], ["facility", "cern", "data=generated&y=1995"], ["topic", "dark-matter", ""]]) {
+      const page = query ? await open("facility", "fermilab") : await open(type, slug);
+      if (query) await show(page, type, slug, query);
+      const count = await page.locator('#detail-panel .rc-facts [data-key="running"] .rc-figure').textContent();
+      assert.equal(await page.locator("#detail-panel .current-mark").count(), Number(count), `${type} ${slug} ${query}`);
+      assert.match(await page.locator("#detail-panel .current-note").textContent(), /ended since: see the historical list/);
+      await page.context().close();
+    }
+  });
+
+  await record("card: a roster says both counts where they differ", async () => {
+    const page = await open("collaboration", "atlas");
+    await page.locator("#detail-panel details.panel-section > summary", { hasText: /^Membership/ }).click();
+    const rows = bundle("memberships/atlas").members.length;
+    const own = atlas.collaborations["collaboration:atlas"].membership.institution_count;
+    assert.equal(await page.locator("#detail-panel .membership-count").innerText(),
+      `${rows} entries of the official list matched in the Atlas as of 2026-09, not individually dated. The collaboration itself counts ${own} institutions, because some are clusters of several institutes.`);
   });
 
   await record("card: keyboard, touch and axe", async () => {

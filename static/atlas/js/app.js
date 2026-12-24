@@ -589,7 +589,31 @@ async function main() {
       const facilityId = ((result && result.facility_ids) || []).find((fid) => atlas.facilities[fid]);
       if (facilityId) return facilityId;
     }
+    // A document has no place either: the globe goes to the first thing it describes.
+    if (entity.type === 'document' && documentsBundle.byId) {
+      const record = documentsBundle.byId.get(`document:${entity.slug}`);
+      const owner = ((record && record.owner_ids) || []).find((oid) => index.has(oid) && !oid.startsWith('topic:'));
+      if (owner) return owner;
+    }
     return `${entity.type}:${entity.slug}`;
+  }
+
+  // An institution's position is in its own bundle: turn to it when that has arrived. With no
+  // position recorded, go to the host of a collaboration it belongs to.
+  async function selectInstitution(entity, options) {
+    const id = `institution:${entity.slug}`;
+    let record = null;
+    try { record = (await loader.getInstitutions())[id]; } catch (error) { /* the panel reports it */ }
+    const current = state.get().entity;
+    if (!current || current.type !== 'institution' || current.slug !== entity.slug) return;
+    const c = record && record.coordinates;
+    if (c && c.lat != null && c.lon != null) {
+      globeApi.select(id, { ...options, point: { lat: c.lat, lon: c.lon, name: record.name } });
+      return;
+    }
+    const host = ((record && record.collaboration_ids) || []).map((cid) => atlas.collaborations[cid])
+      .map((collab) => collab && (collab.host_facility_id || collab.host_site_id)).find(Boolean);
+    globeApi.select(host || id, options);
   }
 
   // ---- state <-> UI -----------------------------------------------------
@@ -665,7 +689,9 @@ async function main() {
       const entity = selectionFor(current.entity);
       const cameraOwnedByCollaboration = current.mode === 'collab'
         && !!current.entity && current.entity.type === 'collaboration';
-      globeApi.select(entity, { fly: !cameraOwnedByCollaboration && !tourPlayer.ownsCamera() });
+      const options = { fly: !cameraOwnedByCollaboration && !tourPlayer.ownsCamera() };
+      if (current.entity && current.entity.type === 'institution') selectInstitution(current.entity, options);
+      else globeApi.select(entity, options);
     }
 
     timeline.syncFromState(current);

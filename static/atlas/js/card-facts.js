@@ -22,7 +22,7 @@
 // `note` is a short remainder of the source's wording, shown in brackets after the label;
 // `worded` marks a figure that is the whole wording and is set in smaller type.
 import {
-  statusForTimeline, monthToYear, titleCase, regionName,
+  activeIn, monthToYear, startsBy, titleCase, regionName,
 } from './model.js';
 
 export const MAX_FACTS = 5;
@@ -198,11 +198,14 @@ function firstPlan(record) {
   });
   return best;
 }
+const BY_WORDS = { 'operating from': 'operating by', 'working since': 'working by', 'construction began': 'under construction by', 'commissioning began': 'commissioning by', 'recorded from': 'recorded by', proposed: 'proposed by', approved: 'approved by', 'planned start': 'planned by' };
 const STARTED = { construction: 'construction began', proposed: 'proposed', approved: 'approved', commissioning: 'commissioning began', completed: 'recorded from', shutdown: 'shut down', cancelled: 'cancelled', planned: 'planned start' };
 /** A dated fact of an interval, "≈" where the record calls its start approximate. */
 function intervalDate(record, key, found, label) {
   const i = Number(found.pointer.split('/')[2]);
   const { start } = record.intervals[i];
+  // "by 2008" is a bound, said as one: not "about 2008".
+  if (startsBy(start)) return date(key, found.year, BY_WORDS[label] || label, { pointer: found.pointer });
   return date(key, found.year, label, { pointer: found.pointer, ...(start && start.approx ? { figure: `≈${found.year}` } : {}) });
 }
 function startFact(record, word) {
@@ -217,12 +220,23 @@ function startFact(record, word) {
   const seg = (record.state_segments || [])[0];
   return seg ? derived('start', String(monthToYear(seg[0])), 'first recorded', 'The first year of the status the Atlas records') : null;
 }
-/** Months the state segments cover with a status in `set`, as whole years. */
+/** Months the state segments cover as active, as whole years. A date that names only a
+ * year leaves months that are merely possible: they count, and the figure reads "about".
+ * No tile where they are most of it, or where the first run is only known to be "by" a date. */
 function yearsRunning(record) {
-  const months = (record.state_segments || []).filter(([, , s, c]) => TOOK_DATA.has(s) && c === 'certain')
-    .reduce((n, [a, b]) => n + (b - a + 1), 0);
-  const years = Math.round(months / 12);
-  return years >= 1 ? derived('years', String(years), plural(years, 'year active', 'years active'), 'Months the Atlas records it as active, added up') : null;
+  const run = firstRun(record);
+  if (run && startsBy(record.intervals[Number(run.pointer.split('/')[2])].start)) return null;
+  const months = { certain: 0, possible: 0 };
+  for (const [a, b, status, certainty] of record.state_segments || []) {
+    if (TOOK_DATA.has(status)) months[certainty === 'certain' ? 'certain' : 'possible'] += b - a + 1;
+  }
+  if (months.possible > months.certain) return null;
+  const years = Math.round((months.certain + months.possible) / 12);
+  if (years < 1) return null;
+  // A month or so in doubt (a start given to the month) does not make the figure "about".
+  const about = months.possible >= 6;
+  const detail = `Months the Atlas records it as active, added up${about ? '; about, because some of its dates are not exact' : ''}`;
+  return derived('years', `${about ? '≈' : ''}${years}`, plural(years, 'year active', 'years active'), detail);
 }
 /** Where it is. Every place has coordinates, so they say little: see cardFacts(). */
 function placeFact(coordinates, of) {
@@ -235,14 +249,13 @@ function placeFact(coordinates, of) {
     split: [['latitude', one(c.lat, '°N', '°S')], ['longitude', one(c.lon, '°E', '°W')]] };
 }
 const planFact = (record) => { const p = firstPlan(record); return p ? intervalDate(record, 'plan', p, 'planned next step') : null; };
-const runningAt = (rows, t) => rows.filter((r) => {
-  const s = statusForTimeline(r.state_segments, t); return s && s.status === 'active';
-}).length;
+const runningAt = (rows, t) => rows.filter((r) => activeIn(r.state_segments, t)).length;
 const when = (t) => (t && t.range ? `${t.range[0]}–${t.range[1]}` : String((t && t.year) || ''));
 
 const specFacts = (record, keys) => keys.map(([key, label, one]) => {
   const q = record.specs && record.specs[key];
-  const fact = q && typeof q === 'object' ? sourced(key, label, q, `/specs/${key}`) : null;
+  // A quantity may say itself what it is of ("liquid xenon in all", not "total mass").
+  const fact = q && typeof q === 'object' ? sourced(key, q.label || label, q, `/specs/${key}`) : null;
   if (fact && one && fact.figure === '1') fact.label = one;
   return fact;
 });

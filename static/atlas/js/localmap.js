@@ -2577,6 +2577,8 @@ function ensurePlayer() {
     player = created;
     await created.attach();
     if (player !== created || mapInstance !== instance) return;
+    // Its button came after the labels were placed: place them again, clear of it.
+    scheduleLabelLayout();
     renderSidebar();
     created.sync(view.proton);
   }).catch((error) => {

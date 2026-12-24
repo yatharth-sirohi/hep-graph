@@ -174,8 +174,8 @@ def test_counts_of_ten_records_match_a_second_count(built, cards):
         return {r["id"] for r in results.values() if set(r.get(field) or []) & set(ids)}
 
     def running(experiments) -> int:
-        month = (2026 - 1950) * 12 + 6  # July 2026
-        return sum(any(a <= month <= b and s == "active" for a, b, s, _ in e["state_segments"])
+        first, last = (2026 - 1950) * 12, (2026 - 1950) * 12 + 11  # any month of 2026
+        return sum(any(a <= last and b >= first and s == "active" for a, b, s, _ in e["state_segments"])
                    for e in experiments)
 
     def expected(rid: str) -> dict:
@@ -434,3 +434,13 @@ def test_a_gps_height_is_not_called_height_above_sea_level(cards):
     fact = next(f for f in card if f["figure"] == "370")
     assert fact["label"] == "above the WGS-84 ellipsoid" and not fact["note"], fact
     assert any(f["label"] == "above sea level" for facts in cards["types"]["site"].values() for f in facts)
+
+
+def test_a_site_with_an_experiment_running_is_not_shut_down(built):
+    # SNOLAB holds DEAP-3600, NEWS-G, PICO-40L and SuperCDMS; one paused experiment
+    # (SNO+) must not close the laboratory.
+    site = built["atlas.json"]["sites"]["site:snolab-underground-lab"]
+    december_2026 = (2026 - 1950) * 12 + 11
+    statuses = [status for m0, m1, status, _ in site["state_segments"] if m0 <= december_2026 <= m1]
+    assert statuses == ["active"], site["state_segments"]
+    assert "upgrade" not in {status for m0, m1, status, _ in site["state_segments"] if m0 >= (2014 - 1950) * 12}

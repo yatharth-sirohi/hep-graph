@@ -6,7 +6,7 @@
 // The card holds no .status-badge, .panel-subtitle, [data-summary], .kv-list or
 // .panel-section: the panel's own are the first of each in the record.
 import { cardFacts } from './card-facts.js';
-import { monthIndex, monthToYear, statusForTimeline, fmtInterval, titleCase } from './model.js';
+import { monthIndex, monthToYear, activeIn, byStart, stageLine, startsBy, titleCase } from './model.js';
 import { readableText } from './tex.js';
 import * as loader from './loader.js';
 import * as provenance from './provenance.js';
@@ -93,41 +93,98 @@ const plannedRows = (record, last) => (record.intervals || [])
   .filter((iv) => (iv.start && iv.start.planned) || iv.status === 'planned')
   .map((iv) => [monthOf(iv.start), monthOf(iv.end), iv]).filter(([a]) => a != null && a >= last - 1);
 
-/** `{ from, to, bands, words }` in months from a record's status segments, or null. */
+/** The month before which a record's first stage is not shown, where that stage is only
+ * known "by" a date: the bar starts at the stated date and says "by". */
+function byMonth(record) {
+  const first = byStart(record.intervals)[0];
+  return first && startsBy(first.start) ? monthOf(first.start) : null;
+}
+
+/** `{ from, to, by, bands, runs, words }` in months from a record's status segments, or null. */
 export function lifecycleOf(record) {
-  const segments = (record.state_segments || []).filter(([, , status]) => status !== 'unrecorded');
+  let segments = (record.state_segments || []).filter(([, , status]) => status !== 'unrecorded');
   if (!segments.length) return null;
+  const by = byMonth(record);
+  if (by != null && segments.some(([, b]) => b >= by)) {
+    segments = segments.filter(([, b]) => b >= by).map(([a, b, ...rest]) => [Math.max(a, by), b, ...rest]);
+  }
   const from = segments[0][0];
   const last = segments[segments.length - 1][1];
   const plans = plannedRows(record, last);
   const bands = segments.map(([a, b, status, certainty]) => ({ a, b: b + 1, tone: BAND[status] || 'completed', soft: certainty !== 'certain' }));
   for (const [a, b] of plans) bands.push({ a: Math.max(a, last), b: b != null ? b : a + 24, tone: 'planned', planned: true });
-  return { from, to: Math.max(last + 1, ...bands.map((x) => x.b)), bands, words: words(segments, plans) };
-}
-function words(segments, plans) {
+  // A status runs from its first possible month to its last, so the words agree with the years
+  // at the ends of the bar.
   const runs = [];
-  for (const [a, b, status, certainty] of segments) {
+  for (const [a, b, status] of segments) {
     const prev = runs[runs.length - 1];
     if (prev && prev.status === status) prev.b = b;
-    else if (certainty === 'certain' || b - a > 11) runs.push({ a, b, status });
+    else runs.push({ a, b, status });
   }
-  return [...runs.map((r) => `${titleCase(r.status)} ${monthToYear(r.a)}${monthToYear(r.b) !== monthToYear(r.a) ? `–${monthToYear(r.b)}` : ''}`),
-    ...plans.map(([a, , iv]) => `Planned ${monthToYear(a)}: ${readable(iv.label || 'next step')}`)].join('; ');
+  for (const run of runs) statedYears(run, record.intervals || []);
+  const isBy = by != null && from === by;
+  return { from, to: Math.max(last + 1, ...bands.map((x) => x.b)), by: isBy, bands, runs,
+    words: [...runs.map((run, i) => runText(run, isBy && !i)),
+      ...plans.map(([a, , iv]) => `Planned ${monthToYear(a)}: ${readable(iv.label || 'next step')}`)].join('; ') };
+}
+/** A stage given as "2008 to 2010" loses its last year to the stage after it, which has the
+ * same year for its start (and its first year to the one before): say the years as stated. */
+function statedYears(run, intervals) {
+  run.from = monthToYear(run.a);
+  run.to = monthToYear(run.b);
+  const year = (value) => { const m = value && !value.planned ? monthOf(value) : null; return m == null ? null : monthToYear(m); };
+  for (const iv of intervals) {
+    if (iv.status !== run.status) continue;
+    if (year(iv.start) === run.from - 1) run.from -= 1;
+    if (year(iv.end) === run.to + 1) run.to += 1;
+  }
+}
+function runText({ from, to, status }, by) {
+  return `${titleCase(status)} ${by ? 'by ' : ''}${from}${to !== from ? `–${to}` : ''}`;
 }
 
-function drawBar(life, { mark = null, markText = '', caption }) {
+// A year label is about this share of the bar: a mark closer to an end than this would
+// print over that end's year, which then gives way.
+const MARK_ROOM = 17;
+
+function markAt(at, text) {
+  const el = h('span', { class: 'rc-bar-mark is-at' }, text);
+  el.style.setProperty('--at', `${at.toFixed(1)}%`);
+  return el;
+}
+
+function drawBar(life, { mark = null, markText = '', caption, opens = false }) {
   const span = Math.max(12, life.to - life.from);
   const x = (m) => ((m - life.from) / span) * 100;
   const svg = s('svg', { class: 'rc-bar-svg', viewBox: '0 0 100 10', preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false' });
   svg.append(s('rect', { class: 'rc-bar-track', x: 0, y: 0, width: 100, height: 10 }));
   for (const b of life.bands) svg.append(s('rect', { class: `rc-band is-${b.tone}${b.soft ? ' is-soft' : ''}${b.planned ? ' is-plan' : ''}`, x: x(b.a), y: 0, width: Math.max(0.6, x(b.b) - x(b.a)), height: 10 }));
-  if (mark != null && mark >= life.from && mark <= life.to) svg.append(s('rect', { class: 'rc-bar-now', x: Math.min(99.2, x(mark)), y: 0, width: 0.8, height: 10 }));
+  const marked = mark != null && mark >= life.from && mark <= life.to;
+  if (marked) svg.append(s('rect', { class: 'rc-bar-now', x: Math.min(99.2, x(mark)), y: 0, width: 0.8, height: 10 }));
   const running = life.to - 1 >= monthIndex(thisYear(), 1) && !life.bands.some((b) => b.planned);
-  return h('span', { class: 'rc-bar' }, [svg, h('span', { class: 'rc-bar-ends' }, [
-    h('span', {}, String(monthToYear(life.from))),
-    markText ? h('span', { class: 'rc-bar-mark' }, markText) : null,
-    h('span', {}, running ? 'today' : String(monthToYear(life.to - 1)))]),
+  const start = `${life.by ? 'by ' : ''}${monthToYear(life.from)}`;
+  const end = running ? 'today' : String(monthToYear(life.to - 1));
+  // The year under the middle stands under its own tick.
+  const at = marked && markText ? Math.min(99.6, x(mark) + 0.4) : null;
+  const edge = (text, hidden) => h('span', hidden ? { class: 'is-covered' } : {}, text);
+  // "Show the dates" stands in the middle of the year row, or below it where a year is there.
+  const more = opens ? h('span', { class: 'rc-bar-more' }, 'Show the dates') : null;
+  return h('span', { class: `rc-bar${more && at != null ? ' has-more-below' : ''}` }, [svg, h('span', { class: 'rc-bar-ends' }, [
+    edge(start, at != null && (at < MARK_ROOM || markText === String(monthToYear(life.from)))),
+    at != null ? markAt(at, markText) : more,
+    edge(end, at != null && (at > 100 - MARK_ROOM || markText === end))]),
+  at != null ? more : null,
   h('span', { class: 'visually-hidden' }, caption)]);
+}
+
+/** The opened bar: each dated stage with its colour, then what faded and the tick mean. */
+function stageList(life, stages, tick) {
+  const swatch = (status, soft) => h('span', { class: `rc-swatch is-${BAND[status] || 'completed'}${soft ? ' is-soft' : ''}`, 'aria-hidden': 'true' });
+  const items = stages.length
+    ? byStart(stages).map((iv) => h('li', {}, [swatch(iv.status), readable(stageLine(iv))]))
+    : life.runs.map((run, i) => h('li', {}, [swatch(run.status), readable(runText(run, life.by && !i))]));
+  const key = [life.bands.some((b) => b.soft || b.planned) ? 'Faded: dates not exact.' : '', tick ? `Tick: ${tick}.` : ''].filter(Boolean).join(' ');
+  return [h('ul', { class: 'entity-list rc-life-list' }, items), key ? h('p', { class: 'rc-key' }, key) : null];
 }
 
 /** For what has no lifecycle of its own (a topic, an institution, a person): how many of
@@ -138,7 +195,7 @@ export function activityOf(rows, toYear = thisYear()) {
   if (!Number.isFinite(first) || first > toYear) return null;
   const years = [];
   for (let y = first; y <= toYear; y += 1) {
-    years.push([y, rows.filter((r) => { const st = statusForTimeline(r.state_segments, { year: y }); return st && st.status === 'active'; }).length]);
+    years.push([y, rows.filter((r) => activeIn(r.state_segments, { year: y })).length]);
   }
   return years.some(([, n]) => n) ? years : null;
 }
@@ -155,12 +212,16 @@ function drawActivity(years, noun) {
 }
 
 // ---- the card ---------------------------------------------------------------
-/** "11 active in 2026": the status of a record that has no lifecycle of its own. */
-export function activeLine(rows, timelineState = {}) {
+/** "11 experiments active in 2026": the status of a record that has no lifecycle of its own.
+ * `noun` is the plural of what is counted. Null when there is nothing to count: "none
+ * active" beside an institute the Atlas holds no membership for would read as closed. */
+export function activeLine(rows, timelineState = {}, noun = 'Experiments') {
+  if (!rows.length) return null;
   const when = timelineState.range ? `${timelineState.range[0]}–${timelineState.range[1]}` : String(timelineState.year || thisYear());
   const state = timelineState.range || timelineState.year ? timelineState : { year: thisYear() };
-  const n = rows.filter((r) => { const st = statusForTimeline(r.state_segments, state); return st && st.status === 'active'; }).length;
-  return `${n || 'None'} active in ${when}`;
+  const n = rows.filter((r) => activeIn(r.state_segments, state)).length;
+  const what = n === 1 ? noun.toLowerCase().replace(/s$/, '') : noun.toLowerCase();
+  return `${n || 'No'} ${what} active in ${when}`;
 }
 
 /**
@@ -175,7 +236,8 @@ export function recordCard(type, id, record, ctx) {
   const facts = cardFacts(type, record, { atlas, results, documents, timelineState, institutions, membership });
   const card = h('section', { class: 'record-card', 'aria-label': 'At a glance', 'data-type': type });
   let bar = null;
-  let rows = [];
+  let stages = null; // the opened bar: what it lists
+  let tick = null; // what the white tick stands for
   if (life && life.rows) {
     const years = activityOf(life.rows);
     bar = years && drawActivity(years, life.noun);
@@ -189,13 +251,16 @@ export function recordCard(type, id, record, ctx) {
         mark: at,
         markText: life && life.date ? String(life.date).slice(0, 4) : '',
         caption: `${life ? `${owner.name}: ` : ''}${span.words}`,
+        opens: true,
       });
-      rows = owner.intervals || [];
+      const marked = at != null && at >= span.from && at <= span.to;
+      if (marked) tick = life && life.date ? (type === 'result' ? 'the paper’s date' : 'the document’s date') : 'the year on the timeline';
+      stages = stageList(span, owner.intervals || [], tick);
     }
   }
-  if (bar && rows.length) {
-    card.append(h('details', { class: 'rc-life' }, [h('summary', {}, bar),
-      h('ul', { class: 'entity-list rc-life-list' }, rows.map((iv) => h('li', {}, readable(`${iv.label ? `${titleCase(iv.label)}: ` : ''}${titleCase(iv.status || '')} (${fmtInterval(iv.start, iv.end) || '?–present'})`))))]));
+  if (bar && stages) {
+    card.append(h('details', { class: 'rc-life' }, [
+      h('summary', {}, bar), ...stages]));
   } else if (bar) card.append(h('div', { class: 'rc-life is-plain' }, bar));
   else {
     // A record can have dates and no active year (every experiment of a topic still only
@@ -203,7 +268,8 @@ export function recordCard(type, id, record, ctx) {
     const dated = life && life.rows && life.rows.some((r) => (r.state_segments || []).length);
     card.append(h('p', { class: 'rc-life-none' }, dated
       ? `None of the ${life.noun.toLowerCase()} here has a recorded active year.`
-      : 'No dates recorded in the Atlas.'));
+      // A topic's results are dated even where no experiment is filed under it.
+      : type === 'topic' ? 'No experiment is recorded under this topic.' : 'No dates recorded in the Atlas.'));
   }
   if (facts.length) {
     evidenceBoxes += 1;

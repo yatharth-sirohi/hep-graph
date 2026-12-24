@@ -502,10 +502,11 @@ class _Context:
             for source in sources:
                 for m0, m1, status, certainty in schema.state_segments(source, build_day):
                     for month in range(m0, m1 + 1):
-                        # An operating state beats a speculative one when two
-                        # experiments share a hall.
+                        # What runs in a hall wins over what has finished or is paused
+                        # there (SITE_STATE_PRECEDENCE); of two that say the same, the
+                        # certain one.
                         previous = merged.get(month)
-                        if previous is None or _state_rank(status) > _state_rank(previous[0]):
+                        if previous is None or _site_rank(status, certainty) > _site_rank(*previous):
                             merged[month] = (status, certainty)
             if merged:
                 self.segments[site_id] = _run_length(merged)
@@ -877,9 +878,9 @@ def _status_from_segments(segments: list[list], build_day: _dt.date) -> str | No
     return segments[-1][2] if segments else None
 
 
-def _state_rank(status: str) -> int:
+def _site_rank(status: str, certainty: str) -> tuple[int, bool]:
     """How strongly a status claims a site; unknown statuses rank lowest."""
-    return schema.STATE_RANK.get(status, -1)
+    return schema.SITE_STATE_RANK.get(status, -1), certainty == 'certain'
 
 
 def _run_length(months: dict[int, tuple[str, str]]) -> list[list]:
