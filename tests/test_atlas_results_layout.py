@@ -55,3 +55,13 @@ def test_owed_labels_survive_a_crowd_and_dimmed_ones_give_way() -> None:
         for other_row, c, d, other in spans:
             if row == other_row and name != other:
                 assert b <= c + 1.01 or d <= a + 1.01, f'{name} and {other} overlap'
+
+
+def test_an_owed_label_over_the_band_says_so() -> None:
+    out = run("""
+    const xOf = (t) => (t - 2000) * 10;
+    const items = [{ t: 2025, label: 'a long landmark label', must: true }, { t: 2001, label: 'NOMAD', must: true }];
+    const { placed } = layoutLane(items.reverse(), { xOf, trackW: 262, band: { left: 180, right: 190 }, measure: (s) => s.length * 7 });
+    console.log(JSON.stringify(placed.map((p) => [p.item.label, p.overBand])));
+    """)
+    assert dict(out) == {'a long landmark label': True, 'NOMAD': False}

@@ -3997,7 +3997,7 @@ async function openResultsControls(page) {
     // The site's own panel carries the flux the chart plots.
     await p.goto(viewURL("#/site/lngs-hall-c"));
     await p.locator("#detail-panel summary", { hasText: "Depth and altitude" }).click();
-    assert.match(await p.locator("#detail-panel").innerText(), /Cosmic-ray muon flux[\s\S]*3\.432 × 10⁻⁴ m⁻² s⁻¹/);
+    assert.match(await p.locator("#detail-panel").innerText(), /Cosmic-ray muon flux[\s\S]*\(3\.432 ± 0\.003\) × 10⁻⁴ m⁻² s⁻¹/);
     await ctx.close();
   });
 
@@ -4300,7 +4300,9 @@ async function openResultsControls(page) {
               labels += 1;
               const box = label.getBoundingClientRect();
               if (shapes.some((shape) => overlap(box, shape))) found.push(`${label.textContent}: over a mark`);
-              if (edges.some((x) => x > box.left + 1 && x < box.right - 1)) found.push(`${label.textContent}: across the band`);
+              // A label owed to a landmark or to the selected year may lie over the band, on a solid ground of its own.
+              const owed = label.matches(".is-selected-year, .is-over-band") && !/rgba\(.*, 0\)|transparent/.test(getComputedStyle(label).backgroundColor);
+              if (!owed && edges.some((x) => x > box.left + 1 && x < box.right - 1)) found.push(`${label.textContent}: across the band`);
             }
           }
           return { labels, found };

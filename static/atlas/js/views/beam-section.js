@@ -355,10 +355,10 @@ function drawEarth(model, width) {
 function drawOffAxis(width) {
   const id = `bs${++uid}`;
   const W = Math.min(width, 340);
-  const H = 132;
   const O = { x: 22, y: 50 };
   const L = W - 70;
   const theta = rad(20); // drawn size; the real angle is in the text, and this says so
+  const H = Math.ceil(O.y + L * Math.sin(theta)) + 28; // the detector and its words lie below the line's end
   const svg = s('svg', {
     class: 'bs-svg', viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-labelledby': `${id}-t ${id}-d`, focusable: 'false',
   });

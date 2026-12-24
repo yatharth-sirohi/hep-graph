@@ -329,7 +329,7 @@ export async function mount(ctx) {
         if (selectedYear) button.dataset.selectedYear = '';
         if (p.labelLeft !== null) {
           track.append(h('span', {
-            class: `rs-mark-label${dim ? ' is-later' : ''}${selectedYear ? ' is-selected-year' : ''}${it.label.startsWith('★') ? ' is-landmark' : ''}`, 'aria-hidden': 'true',
+            class: `rs-mark-label${dim ? ' is-later' : ''}${selectedYear ? ' is-selected-year' : ''}${p.overBand ? ' is-over-band' : ''}${it.label.startsWith('★') ? ' is-landmark' : ''}`, 'aria-hidden': 'true',
             style: `left:${p.labelLeft.toFixed(1)}px;top:${6 + p.row * ROW + 3}px`,
           }, it.label));
         }

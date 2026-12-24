@@ -104,7 +104,9 @@ export function layoutLane(items, { xOf, trackW, padL = 8, padR = 22, band = nul
     if (row < 0) { row = rows.length; rows.push([]); [labelLeft] = sides; }
     rows[row].push(mark);
     if (labelLeft !== null) rows[row].push([labelLeft, labelLeft + width]);
-    return { item, x, row, labelLeft };
+    // An owed label that lies over a dashed edge of the band needs a solid ground of its own.
+    const overBand = !!band && labelLeft !== null && [band.left, band.right].some((edge) => edge > labelLeft && edge < labelLeft + width);
+    return { item, x, row, labelLeft, overBand };
   });
   const rest = placed.filter((p) => p.item.label && !p.item.must).sort((a, b) => Number(a.item.dim) - Number(b.item.dim));
   for (const p of rest) {

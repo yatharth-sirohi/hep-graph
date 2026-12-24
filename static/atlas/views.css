@@ -1824,6 +1824,7 @@ a.rs-lane-link {
   color: var(--white);
 }
 /* A label owed to the selected year may lie over its band: solid, so the dashed edge is not read through it. */
+.rs-mark-label.is-over-band,
 .rs-mark-label.is-selected-year {
   background: var(--panel);
   color: var(--white);
