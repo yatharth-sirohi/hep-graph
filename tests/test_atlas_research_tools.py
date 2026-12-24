@@ -430,8 +430,8 @@ def test_baseline_is_not_applicable_to_experiments_that_have_none_by_kind(out: d
 def test_dune_hyper_k_and_juno_side_by_side(out: dict) -> None:
     c = out["compare"]
     assert c["heads"] == ["DUNE", "Hyper-Kamiokande", "JUNO"]
-    assert c["rowKeys"] == ["status", "dates", "host", "depth", "baseline", "mass", "size", "energy", "technology", "results", "collaboration"]
-    assert c["rowLabels"][0] == "Status in 2026" and c["rowLabels"][-1] == "Collaboration size"
+    assert c["rowKeys"] == ["status", "size", "mass", "depth", "baseline", "energy", "technology", "host", "collaboration", "results", "dates"]
+    assert c["rowLabels"][0] == "Status in 2026" and c["rowLabels"][-1] == "Dates"
     assert c["status"] == [["Construction"], ["Construction"], ["Active"]]
     assert c["year2010"] == [["Not yet proposed in 2010"]] * 3  # the absence is worded, with no marker
     assert c["rangeLabel"] == "Status in 2015–2020"

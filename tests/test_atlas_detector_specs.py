@@ -109,7 +109,7 @@ def sized() -> dict:
 
 
 def test_compare_shows_detector_size(real: dict) -> None:
-    assert real["order"][real["order"].index("mass") + 1] == "size"
+    assert real["order"][1:4] == ["size", "mass", "depth"], "what a reader compares first"
     for cell, slug, keys in zip(real["size"]["cells"], ("cms", "super-kamiokande"),
                                 (("length", "diameter"), ("tank_diameter", "tank_height"))):
         specs = _read(DATA / "detectors" / f"{slug}.json")["specs"]

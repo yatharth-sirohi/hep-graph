@@ -4500,7 +4500,7 @@ async function openResultsControls(page) {
     assert.equal(heads.length, 4, "a Quantity column and one column per experiment");
     assert.ok((await p.locator("table.cmp-table tbody tr").count()) >= 10, "the ten rows of the brief");
     const labels = await p.locator("table.cmp-table tbody th").allInnerTexts();
-    for (const label of ["Status in", "Dates", "Host facility and site", "Depth or overburden", "Baseline", "Target or fiducial mass", "Energy", "Technology", "Key results", "Collaboration size"]) {
+    for (const label of ["Status in", "Dates", "Host facility and site", "Depth or overburden", "Baseline", "Mass", "Energy", "Technology", "Key results", "Collaboration size"]) {
       assert.ok(labels.some((l) => l.startsWith(label)), `a row for ${label}`);
     }
     assert.equal(await p.locator("table.cmp-table caption").count(), 1);
@@ -4524,9 +4524,9 @@ async function openResultsControls(page) {
       // A row that mixes units is read in one: the original is in the tooltip.
       await p.goto(viewURL("#/view/compare/atlas,juno,nova"));
       await p.locator("table.cmp-table").waitFor();
-      const converted = p.locator('tr[data-row="mass"] abbr.cmp-converted').first();
+      const converted = p.locator('tr[data-row="mass"] .cmp-converted').first();
       assert.equal(await converted.innerText(), "7 kt");
-      assert.equal(await converted.getAttribute("title"), "Recorded as: 7000 t");
+      assert.match(await p.locator('tr[data-row="mass"] .cmp-recorded').first().innerText(), /\(recorded as 7000 t\)/);
     }
     await ctx.close();
   });

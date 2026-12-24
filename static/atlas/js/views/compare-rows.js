@@ -380,20 +380,21 @@ export function buildComparison(ctx, experiments) {
   });
   const when = whenText(ctx.timelineState);
   plain('status', when ? `Status in ${when}` : 'Status', statusLines);
-  plain('dates', 'Dates', dateLines);
-  plain('host', 'Host facility and site', hostLines);
+  // What a reader compares first: how big, how heavy, how deep. The long lists of dates come last.
+  plain('size', 'Detector size', sizeLines);
+  quantity('mass', 'Mass', massCandidates);
   // A depth is read in metres (not 0.65 km), the way the sources give it.
   quantity('depth', 'Depth or overburden', depthCandidates, { length: 'm' });
   quantity('baseline', 'Baseline', baselineCandidates);
   rows[rows.length - 1].cells.forEach((cell, index) => {
     if (!cell.lines.length && !BASELINE_KINDS.has(experiments[index].kind)) cell.notApplicable = true;
   });
-  quantity('mass', 'Target or fiducial mass', massCandidates);
-  plain('size', 'Detector size', sizeLines);
   quantity('energy', 'Energy', energyCandidates);
   plain('technology', 'Technology', technologyLines);
-  plain('results', 'Key results, with dates', resultLines);
+  plain('host', 'Host facility and site', hostLines);
   plain('collaboration', 'Collaboration size', collaborationLines);
+  plain('results', 'Key results, with dates', resultLines);
+  plain('dates', 'Dates', dateLines);
   return {
     experiments: experiments.map((record) => ({
       id: record.id,

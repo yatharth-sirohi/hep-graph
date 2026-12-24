@@ -70,7 +70,7 @@ function niceStep(minMetres) {
 
 // -------------------------------------------------------------------- the shapes
 /** The outline of one detector as an SVG path, its box (x, y) top-left, w × h pixels. */
-function outlinePath(shape, x, y, w, hgt) {
+export function outlinePath(shape, x, y, w, hgt) {
   if (shape === 'sphere') {
     const r = hgt / 2;
     return `M ${x + w / 2 - r} ${y + r} a ${r} ${r} 0 1 0 ${2 * r} 0 a ${r} ${r} 0 1 0 ${-2 * r} 0 Z`;
@@ -89,7 +89,7 @@ function outlinePath(shape, x, y, w, hgt) {
 }
 
 /** The ring that shows a cylinder is round (the visible rim of its top, or its near end). */
-function rimPath(shape, x, y, w, hgt) {
+export function rimPath(shape, x, y, w, hgt) {
   if (shape === 'cylinder-v') {
     const ry = Math.min(w * 0.12, hgt * 0.25);
     return `M ${x} ${y + ry} A ${w / 2} ${ry} 0 0 0 ${x + w} ${y + ry}`;
@@ -103,7 +103,7 @@ function rimPath(shape, x, y, w, hgt) {
 
 /** A person, `hgt` pixels tall, standing with feet at (x, base). A line figure: its
  * proportions follow the 1.8 m height, its strokes stay legible at a few pixels. */
-function person(x, base, hgt) {
+export function person(x, base, hgt) {
   const u = hgt / PERSON_HEIGHT_M; // pixels per metre
   const head = Math.max(0.11 * u, 1.3);
   const top = base - hgt;
