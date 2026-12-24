@@ -177,7 +177,7 @@ const noWebGL = () => {
     }
     // NuMI still runs, but MINOS, the far detector of its first row, has finished.
     const minos = await open('/atlas/view/ride/numi?rs=4');
-    assert.match(await minos.locator('.ride-lead').innerText(), /MINOS has stopped taking data/);
+    assert.match(await minos.locator('.ride-lead').innerText(), /MINOS has stopped taking data\. This ride shows a neutrino from the years when it ran\./);
     assert.match(await card(minos), /left a mark in the detector/);
     await minos.context().close();
     const dune = await open('/atlas/view/ride/lbnf');

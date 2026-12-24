@@ -46,6 +46,7 @@ const simplified = (shift) => [
 
 export async function mount(ctx) {
   const { host, loader } = ctx;
+  host.body.replaceChildren(h('p', { class: 'loading-note', role: 'status' }, 'Loading…'));
   let data;
   let model;
   try {
@@ -134,7 +135,7 @@ export async function mount(ctx) {
       h('div', { class: 'pw-side' }, [card, notes]),
     ]),
   ]);
-  host.body.append(root);
+  host.body.replaceChildren(root);
   host.method.append(h('p', {}, 'All five objects are placed in one frame of metres with its origin at the CMS collision point and drawn with one number of pixels for each metre. The slider is the power of ten of the metres across the shorter side of the picture. The sizes are quoted beside the picture, except the person’s, which is nominal.'));
 
   // ------------------------------------------------------------------ the captions

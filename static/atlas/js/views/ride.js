@@ -69,6 +69,7 @@ function allRides(atlas) {
 
 export async function mount(ctx) {
   const { atlas, loader, host, arg } = ctx;
+  host.body.replaceChildren(h('p', { class: 'loading-note', role: 'status' }, 'Loading…'));
   await ensureStyles();
   const isProton = arg === 'lhc';
   const resolved = isProton ? null : resolveRow(atlas, arg);
@@ -554,8 +555,8 @@ function neutrinoStops(ride, row, atlas, modelled, prov, fromRecord, fromFact, c
   const retired = !ended && detectors.length > 0
     && detectors.every((d) => d.status === 'completed' || d.status === 'decommissioned');
   let standing = '';
-  if (retired) standing = ` ${row.to.short} has stopped taking data: the trip is one neutrinos made while it ran.`;
-  else if (ended) standing = ' This beam has stopped: the trip is one neutrinos made while it ran.';
+  if (retired) standing = ` ${row.to.short} has stopped taking data. This ride shows a neutrino from the years when it ran.`;
+  else if (ended) standing = ' This beam has stopped. This ride shows a neutrino from the years when it ran.';
   else if (farEndOnly) standing = ` ${row.to.short} is ${status.phrase}: it has recorded none of these neutrinos yet.`;
   else if (unbuilt) standing = ` This beam is ${status.phrase}: no neutrino has made this trip yet.`;
   else if (!status.flowing) standing = ` This beam is ${status.phrase} at present.`;

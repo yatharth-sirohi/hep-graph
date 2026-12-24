@@ -843,6 +843,21 @@ const noWebGL = () => {
     assert.ok(late <= early + 250, `the tab grew from ${Math.round(early)} to ${Math.round(late)} MB`);
   });
 
+  await record('Powers of ten and Ride the beam say Loading while their numbers arrive', async (open) => {
+    for (const [route, file, ready] of [['powers', 'powers-of-ten.json', '.pw-stops'], ['ride/lhc', 'ride-facts.json', '.ride-controls']]) {
+      let release;
+      const held = new Promise((done) => { release = done; });
+      const page = await open(`/atlas/view/${route}`, PHONE, { ready: false,
+        before: (p) => p.route(`**/${file}*`, async (request) => { await held; await request.continue(); }) });
+      await page.locator('.view-body .loading-note').waitFor();
+      assert.equal(await page.locator('.view-body .loading-note').innerText(), 'Loading…', route);
+      release();
+      await page.locator(ready).first().waitFor();
+      assert.equal(await page.locator('.view-body .loading-note').count(), 0, route);
+      await page.context().close();
+    }
+  });
+
   await record('the gallery, the search box and an unknown model', async (open) => {
     const page = await open('/atlas/view/models');
     await page.locator('.m3-card').first().waitFor();
