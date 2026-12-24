@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import re
 import shutil
 import subprocess
@@ -272,3 +273,73 @@ def test_beside_a_very_small_model_the_person_stands_close_and_is_framed_from_th
     framed, away = out
     assert framed == [0.2, 1.2, None, None]
     assert away[0] < 0.55 < away[1] < away[2]
+
+
+# ---- what a destroyed stage leaves behind (M6c item 6), without a browser
+#
+# tests/model_stage_leak_check.mjs runs scene.js and three.js under Node against a page and a
+# graphics context that only count (tests/model_stage_stub.mjs). The browser's own memory is
+# measured in tests/browser_atlas_models.cjs ("thirty models one after another in one tab").
+
+LEAK_CHECK = Path(__file__).resolve().parent / "model_stage_leak_check.mjs"
+FIXTURE_BUNDLES = Path(__file__).resolve().parent / "fixtures" / "atlas_model_bundle.json"
+
+
+def stage_rounds(rounds: int, *files: Path, model3d: Path = MODEL3D) -> dict:
+    result = subprocess.run(
+        [NODE, "--expose-gc", "--no-warnings", str(LEAK_CHECK), str(model3d), str(rounds), *map(str, files)],
+        capture_output=True, text=True, timeout=900,
+    )
+    assert result.returncode == 0, result.stderr[-3000:]
+    return json.loads(result.stdout)
+
+
+def nothing_is_left(got: dict) -> None:
+    """Every round of the check: the stage drew, and destroy() gave everything back."""
+    # three.js makes a few blank textures and framebuffers with any renderer and never deletes them
+    assert got["bare"] and set(got["bare"]) <= {"Texture", "Framebuffer"}, got["bare"]
+    for r in got["rounds"]:
+        what = (r["kind"], r["slugs"])
+        assert r["drew"]["frames"] > 0 and r["drew"]["calls"] > 0 and r["drew"]["draws"] > 0, what
+        assert r["watched"] == 3, (what, "the stage, its canvas and its scene are watched")
+        assert r["took"].get("Buffer", 0) >= 10 and r["took"].get("Program", 0) >= 3, (what, r["took"])
+        assert r["took"].get("VertexArray", 0) >= 5, (what, r["took"])
+        left = r["left"]
+        # every buffer, vertex array, program and shader made for the model is deleted ...
+        assert left["gl"] == got["bare"], (what, left["gl"])
+        # ... and what three.js keeps for itself goes with the context, which is lost on purpose
+        assert (left["contexts"], left["lost"]) == (1, 1), (what, left)
+        assert left["listeners"] == 0, (what, "listeners still attached", left["listeners"])
+        assert left["observers"] == 0, (what, "a resize observer still watches")
+        assert left["elements"] == 0, (what, "the canvas or the tags are still in the page")
+        assert left["queued"] == 0 and left["late"] == 0, (what, "a frame was still waiting, or drawn afterwards")
+        assert left["hook"] is False, (what, "window.__hepAtlasModel is still there")
+    # no cache at module level, no listener and no timer refers to an old scene
+    assert got["kept"] == 0, f"{got['kept']} of {len(got['rounds'])} destroyed stages cannot be collected"
+    totals = got["open"]
+    assert totals["listeners"] == 0 and totals["observers"] == 0
+    assert totals["lost"] == totals["contexts"] == len(got["rounds"]) + 1  # (+ the bare renderer)
+
+
+def test_a_destroyed_stage_gives_everything_back():
+    """The model page, Fire a particle's fixed view with a track over it, and two models in
+    one room; a model of each kind of shape; used as a reader would (cut, choose, hide, walk,
+    theme, figures, reset), twice over. After destroy(): no buffer, vertex array, program or
+    shader of the context is left, the context is lost, no listener, observer, queued frame,
+    element or debug hook remains, and every stage can be garbage-collected."""
+    got = stage_rounds(2, FIXTURE_BUNDLES)
+    assert [r["kind"] for r in got["rounds"]] == ["model", "fire", "room"] * 4
+    nothing_is_left(got)
+
+
+@pytest.mark.skipif(not os.environ.get("HEP_ALL"), reason="every built model: set HEP_ALL=1 (about 550 stages)")
+def test_every_built_model_gives_everything_back():
+    """The same for every built model, each as a model page, in Fire a particle's view and in
+    a room with the next one. (24 December: 543 stages of 181 models, nothing left, none kept.)"""
+    built = MODEL3D.parents[1] / "generated" / "models"
+    files = [path for path in sorted(built.glob("*.json"))
+             if "template" in json.loads(path.read_text(encoding="utf-8"))]
+    assert len(files) >= 100
+    got = stage_rounds(1, *files)
+    assert len(got["rounds"]) == 3 * len(files)
+    nothing_is_left(got)
