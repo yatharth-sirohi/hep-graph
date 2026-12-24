@@ -376,7 +376,7 @@ def test_a_point_on_a_model_line_names_the_model():
                              conversion={"x": scaled(1e-06), "y": on_line("dfsz", 4.1e-06)})])["plane"]
     item = out["items"]["admx"]
     assert item["value"] == "the DFSZ model’s line at 3.9 × 10⁻⁶ to 4.1 × 10⁻⁶ eV"
-    assert "reached the DFSZ model’s line" in item["note"] and "no coupling value" in item["note"]
+    assert "reaching the DFSZ model’s line" in item["note"] and "no coupling value" in item["note"]
     assert item["value"] in item["tip"]
     assert "Coupling: the value of the model line" in item["conversion"] and "undefined" not in " ".join(out["method"])
     assert "no value printed, this is the DFSZ model line" in out["csv"]
@@ -491,3 +491,55 @@ def test_a_name_set_aside_does_not_hide_its_leader_in_its_own_bar():
     assert free["dx"] < 8 and free["off"] > 90 / 4          # the case: straight up or down, off to a side
     barred = run(LEADER, [str(VIEWS)], json.dumps({"bar": [100, 300]}))
     assert barred["dx"] >= 8 or barred["off"] <= 90 / 4
+
+
+def test_a_crowded_plot_names_what_stands_for_a_series_and_marks_a_channel():
+    bundle = made_bundle()
+    many = [point(f"m{i}", "value", (1980 if i < 6 else 2008) + i, value=2.0, as_written="2.0", uncertainties=[])
+            for i in range(12)]
+    channel = point("single", "value", 2020.5, value=2.1, as_written="2.1", uncertainties=[], channel="diphoton")
+    bundle["panels"][0]["points"] = [*many, channel]
+    bundle["panels"][0]["not_drawn"] = []
+    for one in [*many, channel]:
+        bundle["papers"][one["from"]] = paper(one["from"])
+    bundle["papers"]["single"]["short_label"] = "CMS 2020"
+    out = run(r"""
+import fs from 'node:fs';
+const model = await import(`${process.argv[1]}/plot-model.js`);
+const made = JSON.parse(fs.readFileSync(0, 'utf8'));
+const one = model.buildModel(made, 'history');
+const spec = model.chartSpec(one);
+console.log(JSON.stringify({
+  labels: spec.points.filter((p) => p.label).map((p) => p.id),
+  small: spec.points.filter((p) => p.small).map((p) => p.id),
+  name: one.items.find((i) => i.id === 'single#k').name,
+  kind: one.items.find((i) => i.id === 'single#k').kindText,
+  legend: spec.legend.flatMap((g) => g.items).map((i) => i.text),
+  from: model.recentFrom(one),
+}));
+""", [str(VIEWS)], json.dumps(bundle))
+    assert out["labels"] == ["m11#k"]                       # one name for the series, not the later channel
+    assert out["small"] == ["single#k"] and out["name"] == "CMS γγ 2020"
+    assert out["kind"].endswith("one channel only") and any("one channel only" in t for t in out["legend"])
+    assert out["from"] == 2012                              # eight years back from the latest
+
+
+def test_a_limit_on_a_mixing_reads_as_one():
+    bundle = made_bundle()
+    one = point("limit", "bound", 2016.5, x=0.016, y=0.5, as_written_x="0.016", as_written_y="0.5",
+                excluded="right", level=LEVEL)
+    full = point("full", "bound", 2003.5, x=1, y=0.4, as_written_y="0.4", excluded="above", level=LEVEL)
+    bundle["panels"][1].update(points=[one, full])
+    bundle["panels"][1]["x"].update(label="sin²θ₂₄", unit="")
+    bundle["panels"][1]["y"].update(label="Δm²₄₁ (eV²)", unit="eV^2")
+    for row in (one, full):
+        row["unit"] = "eV^2"
+        bundle["papers"][row["from"]] = paper(row["from"])
+    out = run(r"""
+import fs from 'node:fs';
+const model = await import(`${process.argv[1]}/plot-model.js`);
+const made = JSON.parse(fs.readFileSync(0, 'utf8'));
+console.log(JSON.stringify(Object.fromEntries(model.buildModel(made, 'plane').items.map((i) => [i.id, i.valueText]))));
+""", [str(VIEWS)], json.dumps(bundle))
+    assert out["limit#k"] == "sin²θ₂₄ < 0.016 at 0.5 eV²"
+    assert out["full#k"] == "Δm²₄₁ < 0.4 eV² at sin²θ₂₄ = 1"

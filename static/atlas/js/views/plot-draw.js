@@ -5,6 +5,7 @@
 //   figure.model          plot-model.js buildModel
 //   figure.select(id)     the chosen mark (null: none)
 //   figure.setTime(t)     { year } or { range } of the timeline: later marks fade
+//   figure.setSince(year) draw only the results from that year on (null: all)
 //   figure.exportFigures(), figure.focus(id), figure.destroy()
 //
 // One chart at a time lives in `container`; it is drawn again when the width crosses the
@@ -39,6 +40,7 @@ export async function drawPlot(container, bundle, panelId, options = {}) {
   let compact = null;
   let selected = null;
   let time = options.time || {};
+  let since = null;
   let destroyed = false;
 
   const paintTime = () => {
@@ -47,14 +49,17 @@ export async function drawPlot(container, bundle, panelId, options = {}) {
     chart.setXMarker(faded.marker, faded.markerText);
   };
 
-  function make() {
+  function make(again = false) {
     const width = container.clientWidth;
     const narrow = width > 0 && width < NARROW;
-    if (narrow === compact) return;
+    if (narrow === compact && !again) return;
+    if (!narrow) since = null;               // the control is a narrow screen's
     compact = narrow;
     const focused = container.contains(document.activeElement) ? document.activeElement.getAttribute('data-id') : null;
     if (chart) { chart.destroy(); chart.element.remove(); }
-    const spec = chartSpec(model, { compact });
+    const shown = since === null ? model
+      : { ...model, items: model.items.filter((i) => i.kind === 'band' || i.point.year >= since) };
+    const spec = chartSpec(shown, { compact });
     chart = createChart(container, {
       ...spec,
       omitCrowdedLabels: true,
@@ -80,6 +85,7 @@ export async function drawPlot(container, bundle, panelId, options = {}) {
     model,
     select(id) { selected = id; chart.setSelected(id); },
     setTime(next) { time = next || {}; paintTime(); },
+    setSince(year) { since = year; make(true); },
     focus,
     exportFigures: () => chart.exportFigures(),
     destroy() {

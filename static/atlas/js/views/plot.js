@@ -7,7 +7,7 @@
 
 import { h, dataTable } from './chart.js';
 import { drawPlot, ensureStyles } from './plot-draw.js';
-import { bibtexText, buildModel, citationText, conversionText, csvText, fadedByTime, methodLines, modelNote, paperId, printedNumber } from './plot-model.js';
+import { bibtexText, buildModel, citationText, conversionText, csvText, fadedByTime, methodLines, modelNote, paperId, printedNumber, recentFrom } from './plot-model.js';
 import { PLOTS, VIEW_NAME, plotFor, plotHref } from './plot-rows.js';
 import { isPlainClick, routeHref, routePath } from '../address.js';
 import { renderEvidenceItem } from '../provenance.js';
@@ -156,6 +156,18 @@ export async function mount(ctx) {
     if (destroyed) figure.destroy();
   }
   const model = figure ? figure.model : buildModel(bundle, panel.id);
+
+  // On a narrow screen many results of a few years sit on one another: a year window.
+  const from = figure ? recentFrom(model) : null;
+  if (from !== null) {
+    const recent = h('button', { type: 'button', class: 'text-btn pp-recent', 'aria-pressed': 'false' }, `Recent years only (from ${from})`);
+    recent.addEventListener('click', () => {
+      const on = recent.getAttribute('aria-pressed') !== 'true';
+      recent.setAttribute('aria-pressed', String(on));
+      figure.setSince(on ? from : null);
+    });
+    figureBox.prepend(recent);
+  }
 
   // ---- the chosen result
   const byTime = () => model.items.slice().sort((a, b) => (a.point.year || 0) - (b.point.year || 0));

@@ -29,6 +29,9 @@
 //           "to the edge of the plot"; two numbers draw a diamond, else a line with ticks on the excluded side
 //   roving: true                                  one Tab stop: Left/Right by x, Up/Down by series, Home/End
 //   showLabels: false                             no text beside marks (bands keep their label)
+//   point.small                                   a smaller mark (one channel of a measurement)
+//   curves[].replaced                             drawn faint, as `bounds[].replaced`
+//   omitCrowdedLabels                             also leaves out a band's name that would cover a mark
 //
 // A series is `series` on a mark, else its `group`, else its shape and tone, in the order of first appearance.
 // A bar, band or line that runs past an axis stops there with an open chevron.
@@ -414,7 +417,7 @@ function barPath(a, b, across, [lo, hi], vertical) {
 const wideSwatch = (item) => !!(item.line || item.band || item.shaded);
 
 function legendSwatch(item) {
-  const { shape, tone, hollow, ring, line, dash, arrow, band, shaded } = item;
+  const { shape, tone, hollow, ring, line, dash, arrow, band, shaded, small } = item;
   const wide = wideSwatch(item);
   const svg = s('svg', { class: 'ch-swatch', width: wide ? 34 : 22, height: 22, viewBox: wide ? '-17 -11 34 22' : '-11 -11 22 22', 'aria-hidden': 'true', focusable: 'false' });
   const toned = `ch-tone-${tone || 'plain'}`;
@@ -435,7 +438,7 @@ function legendSwatch(item) {
     return svg;
   }
   if (!line || shape) {
-    const mark = markerShape(shape || 'circle', 5.5);
+    const mark = markerShape(shape || 'circle', small ? 3.6 : 5.5);
     mark.setAttribute('class', `ch-mark ch-tone-${tone || 'plain'}${hollow ? ' is-hollow' : ''}`);
     svg.appendChild(mark);
   }
@@ -788,8 +791,12 @@ export function createChart(container, spec) {
         const tone = `ch-tone-${band.tone || 'plain'}`;
         const plain = band.hatched === false;
         const w = right.at - left.at;
-        const shapes = [s('rect', { class: `ch-band-area${plain ? ' is-plain' : ''} ${tone}`, x: f1(left.at), y: f1(top.at), width: f1(w), height: f1(Math.max(1, bottom.at - top.at)) })];
-        if (!plain) shapes.push(s('path', { class: `ch-hatch ${tone}`, d: hatchPath(left.at, top.at, right.at, bottom.at) }));
+        // A prediction stays a visible hatched strip where its uncertainty is thinner than one.
+        const least = plain ? 1 : 7;
+        const thin = Math.max(0, least - (bottom.at - top.at)) / 2;
+        const [high, low] = [top.at - thin, bottom.at + thin];
+        const shapes = [s('rect', { class: `ch-band-area${plain ? ' is-plain' : ''} ${tone}`, x: f1(left.at), y: f1(high), width: f1(w), height: f1(Math.max(1, low - high)) })];
+        if (!plain) shapes.push(s('path', { class: `ch-hatch ${tone}`, d: hatchPath(left.at, high, right.at, low) }));
         if (band.line != null) {
           const y = pixel(ys, band.line);
           if (!clip(y, ...inY).out) shapes.push(s('line', { class: `ch-band-line ${tone}`, x1: f1(left.at), x2: f1(right.at), y1: f1(y), y2: f1(y) }));
@@ -821,7 +828,9 @@ export function createChart(container, spec) {
           if (close) shapes.push(s('path', { class: `ch-curve-fill ${tone}`, d: path(points) + close }));
         }
         const d = segments.map(path).join('');
-        shapes.push(s('path', { class: 'ch-curve-hit', d }), s('path', { class: `ch-curve-line ${tone}`, d, 'stroke-dasharray': curve.dash }));
+        const old = curve.replaced ? ' is-replaced' : '';
+        shapes.forEach((fill) => old && fill.classList.add('is-replaced'));
+        shapes.push(s('path', { class: 'ch-curve-hit', d }), s('path', { class: `ch-curve-line ${tone}${old}`, d, 'stroke-dasharray': curve.dash }));
         // The anchor (focus, label, keyboard order): the point in view nearest the middle of the curve.
         const all = segments.flat();
         const seen = all.map((p, i) => ({ p, i })).filter(({ p }) => !clip(p[0], ...inX).out && !clip(p[1], ...inY).out)
@@ -841,7 +850,14 @@ export function createChart(container, spec) {
           const at = { x: pixel(xs, bound.x), y: pixel(ys, bound.y) };
           const mark = markerShape(bound.shape || 'diamond', markR);
           mark.setAttribute('class', `ch-mark ${tone}${bound.hollow ? ' is-hollow' : ''}`);
-          part = finish(bound, lineLayer, 'ch-bound', [s('g', { transform: `translate(${f1(at.x)} ${f1(at.y)})` }, [s('circle', { class: 'ch-hit', r: 12 }), mark])], at, { shape: bound.shape || 'diamond', tap: true });
+          const side = { right: [1, 0], left: [-1, 0], above: [0, -1], below: [0, 1] }[bound.excluded];
+          let limit = null;
+          if (side) {
+            const [dx, dy] = side;
+            const ticks = [-9, 0, 9].map((t) => (dx ? `M0 ${t}h${7 * dx}` : `M${t} 0v${7 * dy}`)).join('');
+            limit = s('path', { class: `ch-bound-line ch-bound-limit ${tone}${bound.replaced ? ' is-replaced' : ''}`, d: `${dx ? 'M0 -10V10' : 'M-10 0H10'}${ticks}` });
+          }
+          part = finish(bound, lineLayer, 'ch-bound', [s('g', { transform: `translate(${f1(at.x)} ${f1(at.y)})` }, [s('circle', { class: 'ch-hit', r: 12 }), limit, mark].filter(Boolean))], at, { shape: bound.shape || 'diamond', tap: true });
         } else {
           const [left, right] = flatX ? [{ at: pixel(xs, bound.x), out: 0 }, { at: pixel(xs, bound.x), out: 0 }] : range(bound.x, xs, inX);
           const [top, bottom] = flatY ? [{ at: pixel(ys, bound.y), out: 0 }, { at: pixel(ys, bound.y), out: 0 }] : range(bound.y, ys, inY);
@@ -907,7 +923,7 @@ export function createChart(container, spec) {
       }
       const link = s('a', { ...linkAttrs(point, '', 'link'), 'data-highlight': highlights.get(point.id) });
       const g = s('g', { transform: `translate(${f1(cx)} ${f1(cy)})` });
-      const mark = point.shape === 'none' ? null : markerShape(point.shape || 'circle', markR);
+      const mark = point.shape === 'none' ? null : markerShape(point.shape || 'circle', point.small ? markR * 0.68 : markR);
       if (mark) mark.setAttribute('class', `ch-mark ch-tone-${point.tone || 'plain'}${point.hollow ? ' is-hollow' : ''}`);
       g.append(...[
         s('circle', { class: 'ch-hit', r: compact ? 12 : 11 }),
@@ -969,6 +985,8 @@ export function createChart(container, spec) {
         + taken.reduce((sum, other) => sum + overlapArea(rect, other), 0)
         + [...next.values()].filter((e) => e.tap).reduce((sum, e) => sum + rectCircleOverlap(rect, { x: e.cx, y: e.cy, r: markR + 2 }), 0);
       const spot = tries.reduce((best, candidate) => (covers(candidate) < covers(best) ? candidate : best));
+      // With no clear place the name is left to the tip and the table.
+      if (spec.omitCrowdedLabels && covers(spot) > 0) { t.remove(); continue; }
       taken.push(spot.rect);
       t.setAttribute('y', f1(spot.y));
       t.addEventListener('click', (event) => activate(band, event));

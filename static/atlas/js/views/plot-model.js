@@ -97,8 +97,10 @@ export const modelOf = (point) => (point.conversion?.y?.rule === 'model-line' ? 
 
 export function modelNote(point) {
   const model = modelOf(point);
-  return model ? `The paper says it reached the ${model} model’s line and prints no coupling value. The mark stands on that line.` : null;
+  return model ? `The paper reports reaching the ${model} model’s line and prints no coupling value, so the bar is drawn on that line.` : null;
 }
+
+const CHANNELS = { 'four-lepton': '4ℓ', diphoton: 'γγ', hydrogen: 'H' };
 
 const flat = (text) => text.replace(/²/g, '2').replace(/\^/g, '');
 
@@ -148,6 +150,25 @@ function rangeText(value, written, point, unit, axis) {
   return `${lo} to ${hi}`;
 }
 
+/** A plane limit on a mixing: "sin²θ < 0.016 at 0.5 eV²", "Δm² < 0.4 eV² at sin²2θ = 1". */
+function mixingLimit(point, panel, unit, xUnit) {
+  const xName = panel.x.label;
+  const yName = String(panel.y.label || '').replace(/\s*\([^()]*\)$/, '');
+  const x = rangeText(point.x, point.as_written_x, point, xUnit, 'x');
+  const at = (value, written, axis, name) => {
+    if (!Array.isArray(value)) return join(printedValue(point, written, value, name, axis), name);
+    const [lo, hi] = [0, 1].map((i) => (value[i] === null ? null : printedValue(point, (written || [])[i], value[i], name, axis)));
+    if (lo === null) return join('up to', hi, name);
+    return hi === null ? join(lo, name, 'and above') : join(lo, 'to', hi, name);
+  };
+  if (point.excluded === 'above' || point.excluded === 'below') {
+    const sign = point.excluded === 'above' ? '<' : '>';
+    return `${join(yName, sign, printedValue(point, point.as_written_y, point.y, unit, 'y'), unit)} at ${xName} = ${x}`;
+  }
+  const sign = point.excluded === 'left' ? '>' : '<';
+  return `${join(xName, sign, x, xUnit)} at ${at(point.y, point.as_written_y, 'y', unit)}`;
+}
+
 export function valueText(point, panel) {
   const unit = UNIT_TEXT[point.unit]?.[0] ?? point.unit;
   const xUnit = UNIT_TEXT[(panel.x || {}).unit || '']?.[0] || '';
@@ -166,6 +187,8 @@ export function valueText(point, panel) {
     case 'curve':
       return `${point.allowed ? 'Region' : 'Limit curve'} of ${point.segments.reduce((n, s) => n + s.length, 0)} points`;
     case 'bound': {
+      const xName = String((panel.x || {}).label || '');
+      if (xName.startsWith('sin')) return mixingLimit(point, panel, unit, xUnit);
       const model = modelOf(point);
       const y = model ? `the ${model} model’s line` : join(rangeText(point.y, point.as_written_y, point, unit, 'y'), unit);
       return `${y} at ${join(rangeText(point.x, point.as_written_x, point, xUnit, 'x'), xUnit)}`;
@@ -196,7 +219,8 @@ export function kindText(point, role) {
     best_fit: 'best fit',
     line: 'prediction',
   }[point.kind];
-  return level ? `${name}, ${level}` : name;
+  const whole = level ? `${name}, ${level}` : name;
+  return point.channel ? `${whole}, one channel only` : whole;
 }
 
 function barNote(point) {
@@ -314,7 +338,11 @@ export function buildModel(bundle, panelId) {
     const model = point.kind === 'line' && /^(ksvz|dfsz)$/.test(point.key) ? point.key.toUpperCase() : null;
     // `tag` tells two marks of one paper apart ("SNO 2011, all solar").
     const tagged = (text) => (point.tag ? `${text}, ${point.tag}` : text);
-    const name = model || tagged(paper.short_label || paper.label || point.from);
+    const channel = CHANNELS[point.channel];
+    const short = paper.short_label || paper.label || point.from;
+    // One channel's result says which in its name.
+    const named = channel && !short.includes(channel) && !point.tag ? short.replace(/( \d{4})?$/, ` ${channel}$1`) : short;
+    const name = model || tagged(named);
     const text = point.draw === false ? '' : valueText(point, panel);
     return {
       id: point.id, kind, point, paper, plane: !history, series: row, style, year, name,
@@ -458,6 +486,7 @@ function mark(entry, offset, { shift = 0, labelled = true } = {}) {
     const isLine = point.kind === 'line';
     return ['curves', {
       ...base,
+      replaced: entry.superseded,
       segments: isLine ? lineSegments(point) : point.segments,
       excluded: isLine || point.allowed ? null : point.excluded,
       dash: isLine ? LINE_DASH : point.allowed ? ALLOWED_DASH : DASHES[entry.style ?? 0],
@@ -473,6 +502,7 @@ function mark(entry, offset, { shift = 0, labelled = true } = {}) {
     ...base, hollow: entry.hollow, shape: entry.shape, role: 'button',
     // Current results are labelled first; a replaced one only where there is room.
     priority: (point.priority || 0) * 10 + (entry.superseded ? 0 : 5),
+    ...(point.channel ? { small: true } : {}),
   };
   if (point.kind === 'best_fit') {
     const range = (axis) => (axis.minus === undefined && axis.plus === undefined ? undefined
@@ -517,6 +547,7 @@ export function legendFor(model) {
   // A range has no mark to leave hollow: its line is faint instead.
   const faint = has((i) => i.superseded && i.kind === 'bound' && (Array.isArray(i.point.x) || Array.isArray(i.point.y)));
   if (has((i) => i.superseded)) keys.push({ shape: 'circle', tone: 'plain', hollow: true, text: `${faint ? 'Hollow or faint' : 'Hollow'}: replaced by a later result of the same experiment` });
+  if (has((i) => i.point.channel && i.kind === 'point')) keys.push({ shape: 'circle', tone: 'plain', small: true, text: 'Small mark: one channel only, not the experiment’s combined value' });
   const limits = items.filter((i) => i.point.kind === 'limit');
   if (limits.length) keys.push({ arrow: limits[0].point.side === 'lower' ? 'up' : 'down', tone: 'plain', text: 'Arrow: a limit; the true value lies that way' });
   if (has((i) => i.point.kind === 'interval' && i.point.value === undefined && i.kind === 'point')) {
@@ -555,6 +586,38 @@ export function describe(model) {
   return parts.join(' ');
 }
 
+/** The entries named on a crowded panel: of a history plot the latest standing result of
+ * each series, of a plane the latest of each experiment; and any a file marks as a
+ * landmark (`priority` 2 or more). A later result of one channel does not stand for a series. */
+export function standingEntries(model) {
+  const latest = new Map();
+  const chosen = new Set();
+  for (const entry of model.items) {
+    if (entry.superseded) continue;
+    // A range with no best value has no mark for the eye to find: it keeps its name.
+    if ((entry.point.priority || 0) >= 2 || (entry.point.kind === 'interval' && entry.point.value === undefined)) chosen.add(entry);
+    if (entry.kind === 'band') continue;
+    const key = model.history ? entry.series.id : `${entry.paper.experiment_text || entry.name} ${entry.series.id}`;
+    const held = latest.get(key);
+    const better = !held || (!!held.point.channel && !entry.point.channel)
+      || (!!held.point.channel === !!entry.point.channel && ((entry.point.year || 0) - (held.point.year || 0)
+        || (entry.point.priority || 0) - (held.point.priority || 0)) > 0);
+    if (better) latest.set(key, entry);
+  }
+  for (const entry of latest.values()) chosen.add(entry);
+  return chosen;
+}
+
+/** Where "Recent years only" starts: the last eight years of a history plot, or null where
+ * that would set nothing aside, or leave too little to be worth a picture. */
+export function recentFrom(model) {
+  if (!model.history) return null;
+  const years = model.items.map((i) => i.point.year).filter(Boolean);
+  const from = Math.floor(Math.max(...years)) - 8;
+  const kept = years.filter((year) => year >= from).length;
+  return kept >= 5 && years.length - kept >= 3 ? from : null;
+}
+
 /** The chart.js spec of a panel. `compact` is a chart narrower than 560 px. */
 export function chartSpec(model, { compact = false } = {}) {
   const { panel, history } = model;
@@ -565,17 +628,19 @@ export function chartSpec(model, { compact = false } = {}) {
   // On a crowded plot only results still standing are named beside their marks.
   const crowded = model.items.length > CROWDED;
   // One paper's several results (two analyses, two mass ranges) carry its name once: on the
-  // first of those with the highest priority.
+  // first of those with the highest priority, a star before the region around it.
+  const rank = (entry) => (entry.point.priority || 0) * 2 + (entry.point.kind === 'best_fit' ? 1 : 0);
   const named = new Map();
   for (const entry of model.items) {
     const key = `${entry.point.from} ${entry.name}`;
     const held = named.get(key);
-    if (!held || (entry.point.priority || 0) > (held.point.priority || 0)) named.set(key, entry);
+    if (!held || rank(entry) > rank(held)) named.set(key, entry);
   }
+  const standing = crowded ? standingEntries(model) : null;
   for (const entry of model.items) {
     const [name, made] = mark(entry, offset, {
       shift: moved.get(entry.id) || 0,
-      labelled: named.get(`${entry.point.from} ${entry.name}`) === entry && !(crowded && entry.superseded),
+      labelled: named.get(`${entry.point.from} ${entry.name}`) === entry && (!standing || standing.has(entry)),
     });
     made.aria = made.aria || entry.name;
     lists[name].push(made);

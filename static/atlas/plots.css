@@ -14,7 +14,11 @@
 .pp-figure .ch-leader,
 .topic-figure .ch-leader { stroke-dasharray: 2 3; }
 .pp-figure .ch-bound-line.is-replaced,
-.topic-figure .ch-bound-line.is-replaced { opacity: 0.45; }
+.topic-figure .ch-bound-line.is-replaced,
+.pp-figure .ch-curve-line.is-replaced,
+.topic-figure .ch-curve-line.is-replaced { opacity: 0.4; }
+.pp-figure .ch-curve-fill.is-replaced,
+.topic-figure .ch-curve-fill.is-replaced { fill-opacity: 0.04; }
 .pp-figure .ch-errbar-bare,
 .topic-figure .ch-errbar-bare { stroke: var(--tone); stroke-width: 2.5; }
 
@@ -161,3 +165,8 @@
   .pp-table caption { display: block; }
   .pp-table th, .pp-table td { width: auto !important; }
 }
+
+/* "Recent years only" is for narrow screens, where results of a few years sit together. */
+.pp-figure .pp-recent { display: none; min-height: 44px; margin-bottom: var(--space-2); }
+.pp-figure .pp-recent[aria-pressed="true"] { border-color: var(--white); }
+@media (max-width: 599px) { .pp-figure .pp-recent { display: inline-flex; align-items: center; } }
