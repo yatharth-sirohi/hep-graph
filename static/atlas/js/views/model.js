@@ -12,6 +12,7 @@ import {
 import { defaultFigures, figureWords, nextFigures } from '../model3d/figure-sizes.js';
 import { createLayerList, createLayerPanel, evidenceDetails, h, layerClaims } from '../model3d/layer-list.js';
 import { roleColour, stageColours } from '../model3d/palette.js';
+import { createTimelapse, hasTimelapse, monthWords, visibleAt } from './model-timelapse.js';
 
 const CSS_HREF = '/atlas/model3d.css';
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -88,6 +89,8 @@ export async function mount(ctx) {
 
   let selected = null;
   let hidden = new Set();
+  let unbuilt = new Set(); // parts not there yet in the month the time-lapse is at
+  const away = () => new Set([...hidden, ...unbuilt]); // what the picture leaves out
   // Arrays start closed: see scene.cutByDefault (the same rule, needed before three.js loads).
   const cutDefault = !['string-array', 'surface-array'].includes(bundle.template);
   let cut = cutDefault;
@@ -115,7 +118,19 @@ export async function mount(ctx) {
   const walkButton = button('m3-walk', WORDS.walk, () => toggleWalk());
   const figureButton = button('m3-building', figureWords(figures, size), () => toggleFigures());
   const homeButton = button('m3-home', WORDS.reset, () => reset());
-  const controls = h('div', { class: 'm3-controls' }, [cutButton, walkButton, figureButton, homeButton]);
+  const timelapse = hasTimelapse(bundle) ? createTimelapse({
+    bundle, loadSources: () => loader.getSources(), reducedMotion,
+    announce: (words) => host.announce(words),
+    onChange: (month, byUser) => {
+      root.classList.toggle('is-building', Boolean(month));
+      unbuilt = month ? new Set([...ids].filter((id) => !visibleAt(bundle, month).has(id))) : new Set();
+      showParts();
+      paint();
+      if (byUser) writeSoon();
+    },
+  }) : null;
+  const controls = h('div', { class: 'm3-controls' },
+    [cutButton, walkButton, figureButton, homeButton, timelapse?.button ?? null]);
   const goButton = button('m3-go', WORDS.goTo, () => {
     stage?.frame(selected);
     goButton.hidden = true;
@@ -173,7 +188,8 @@ export async function mount(ctx) {
     narrow.matches ? null : sizeNote,
     h('div', { class: 'm3-grid' }, [
       h('div', { class: 'm3-main' }, [
-        stageWords, stageBox, whereLine, controls, slider, walkingNote,
+        stageWords, stageBox, timelapse?.transport ?? null, whereLine, controls, slider, walkingNote,
+        timelapse?.element ?? null,
         narrow.matches ? sizeNote : null,
         // under the drawing, so that a phone's first screen still shows the model
         version?.text ? h('p', { class: 'm3-note m3-version' }, `Which version: ${version.text}`) : null,
@@ -197,7 +213,10 @@ export async function mount(ctx) {
     window.clearTimeout(urlTimer);
     urlTimer = 0;
     if (destroyed) return;
-    const view = { layer: selected, hidden: [...hidden], cut: cut === cutDefault ? null : cut, walk };
+    const view = {
+      layer: selected, hidden: [...hidden], cut: cut === cutDefault ? null : cut, walk,
+      month: timelapse?.month ?? null,
+    };
     written = JSON.stringify(view);
     const current = state.get();
     if (current.entity?.type === 'view' && current.entity.slug === `model/${slug}`) state.patchQuietly({ modelView: view });
@@ -212,6 +231,7 @@ export async function mount(ctx) {
 
   function paint() {
     list.update({ selected, hidden });
+    timelapse?.decorate(list.element, hidden);
     panel.show(selected, { extraNote: extraNote(selected) });
     const debugCut = stage ? stage.debug().cut : cut;
     cutButton.setAttribute('aria-pressed', String(debugCut));
@@ -222,7 +242,7 @@ export async function mount(ctx) {
     slider.hidden = walk === null || !stage;
     whereLine.hidden = slider.hidden;
     walkingNote.hidden = slider.hidden || !bundle.layers.some((l) => l.geom.closed || l.role === 'target_volume');
-    goButton.hidden = !(selected && !hidden.has(selected) && stage?.isOutOfScale(selected));
+    goButton.hidden = !(selected && !away().has(selected) && stage?.isOutOfScale(selected));
     drawFlat();
   }
 
@@ -244,7 +264,7 @@ export async function mount(ctx) {
   }
 
   function stepPart(by) {
-    const shown = bundle.layers.filter((l) => !hidden.has(l.id)).map((l) => l.id);
+    const shown = bundle.layers.filter((l) => !away().has(l.id)).map((l) => l.id);
     if (!shown.length) return;
     const at = shown.indexOf(selected);
     const next = at < 0 ? (by > 0 ? 0 : shown.length - 1) : (at + by + shown.length) % shown.length;
@@ -253,9 +273,14 @@ export async function mount(ctx) {
 
   function toggleLayer(id) {
     if (hidden.has(id)) hidden.delete(id); else hidden.add(id);
-    stage?.setVisible(id, !hidden.has(id));
+    showParts();
     paint();
     writeURL();
+  }
+
+  function showParts() {
+    const out = away();
+    for (const id of ids) stage?.setVisible(id, !out.has(id));
   }
 
   function toggleCut() {
@@ -279,6 +304,7 @@ export async function mount(ctx) {
   }
 
   function reset() {
+    timelapse?.set(null);
     selected = null;
     hidden = new Set();
     cut = cutDefault;
@@ -296,11 +322,13 @@ export async function mount(ctx) {
     selected = ids.has(next.layer) ? next.layer : null;
     hidden = new Set((next.hidden ?? []).filter((id) => ids.has(id)));
     cut = next.cut ?? cutDefault;
+    timelapse?.stop();
+    timelapse?.set(next.month ?? null);
     const target = next.walk ?? null;
     if (stage) {
       stage.leaveWalk();
       stage.setCut(cut);
-      for (const id of ids) stage.setVisible(id, !hidden.has(id));
+      showParts();
       stage.select(selected);
       walk = target;
       if (target !== null) stage.enterWalk(target / 100);
@@ -387,7 +415,7 @@ export async function mount(ctx) {
     const width = Math.max(280, Math.floor(flat.box.clientWidth || 640));
     const drawn = flatModule.flatSvg(bundle, {
       theme: themeNow(), width, height: Math.max(320, Math.floor(window.innerHeight * 0.55)),
-      hidden: [...hidden], selected,
+      hidden: [...away()], selected,
       // ('bus': the flat drawing does not yet draw one without the other)
       figures: figures.building ? true : figures.bus && 'bus',
     });
@@ -453,8 +481,9 @@ export async function mount(ctx) {
 
   // ------------------------------------------------------------------ Save image
   async function exportNotes() {
-    const shown = bundle.layers.filter((l) => !hidden.has(l.id));
+    const shown = bundle.layers.filter((l) => !away().has(l.id));
     const notes = [];
+    if (timelapse?.month) notes.push(`As being built, ${monthWords(timelapse.month)}: only parts dated by then are shown.`);
     if (version?.text) notes.push(version.text);
     if (shown.some((l) => l.ghost)) notes.push(WORDS.faintNote);
     if (bundle.size_note) notes.push(bundle.size_note);
@@ -482,7 +511,7 @@ export async function mount(ctx) {
     const width = 800;
     const height = Math.round((width * stageBox.clientHeight) / stageBox.clientWidth);
     const url = stage.snapshot({ width: width * 2, height: height * 2 });
-    const roles = legendRoles(bundle.layers.filter((l) => !hidden.has(l.id)));
+    const roles = legendRoles(bundle.layers.filter((l) => !away().has(l.id)));
     const line = theme === 'projector' ? 24 : 20;
     const font = theme === 'projector' ? 17 : 14;
     const columns = 3;
@@ -511,7 +540,7 @@ export async function mount(ctx) {
       if (top) text(Math.min(Math.max(top[0] - 40, 4), width - 130), Math.max(top[1] - 6, font), WORDS.person);
     }
     let row = height + line;
-    text(12, row, `${bundle.name}: ${bundle.size_text}`);
+    text(12, row, `${bundle.name}: ${bundle.size_text}${timelapse?.month ? ` As of ${monthWords(timelapse.month)}.` : ''}`);
     row += line;
     if (walk === null) {
       const away = Math.hypot(...seen.camera.position.map((v, i) => v - seen.camera.target[i]));
@@ -549,11 +578,12 @@ export async function mount(ctx) {
 
   return {
     update(next) {
-      const view = next.modelView ?? { layer: null, hidden: [], cut: null, walk: null };
+      const view = next.modelView ?? { layer: null, hidden: [], cut: null, walk: null, month: null };
       if (JSON.stringify(view) !== written) apply(view);
     },
     destroy() {
       destroyed = true;
+      timelapse?.destroy();
       window.clearTimeout(urlTimer);
       document.removeEventListener('atlas:themechange', onTheme);
       resized.disconnect();
