@@ -329,6 +329,9 @@ export function dipoleYoke({ x0, x1, y0, y1, z0, z1, gap, gap_axis: gapAxis = 'y
   return [yoke, coil(cy + gap / 2 - s, cy + gap / 2), coil(cy - gap / 2, cy - gap / 2 + s)];
 }
 
+/** Two units stand one each side of the middle, along z, so that the side view shows both. */
+const pair = (spacing) => [[0, -spacing / 2], [0, spacing / 2]];
+
 /**
  * The first n points of a triangular (centred hexagonal) grid with the given spacing,
  * nearest the middle first, then by angle from +x towards +z. Returns [[x, z], ...].
@@ -336,6 +339,7 @@ export function dipoleYoke({ x0, x1, y0, y1, z0, z1, gap, gap_axis: gapAxis = 'y
  */
 export function hexGrid(count, spacing) {
   const n = Math.min(count, DRAWING.maxArray);
+  if (n === 2) return pair(spacing);
   const reach = Math.ceil(Math.sqrt(n)) + 2;
   const points = [];
   for (let i = -2 * reach; i <= 2 * reach; i++) {
@@ -355,6 +359,7 @@ export function hexGrid(count, spacing) {
  */
 export function squareGrid(count, spacing) {
   const n = Math.min(count, DRAWING.maxArray);
+  if (n === 2) return pair(spacing);
   const reach = Math.ceil(Math.sqrt(n)) + 2;
   const points = [];
   for (let i = -reach; i <= reach; i++) {

@@ -1457,3 +1457,39 @@ def test_the_flat_drawing_uses_the_unit_word(atlas):
                     bundle)
     assert "Optical detectors are marked larger than they are." in got[0]
     assert got[1] == "The telescope is marked larger than it is."
+
+
+# ------------------------------------------------ one unit, two units
+
+def test_one_unit_needs_no_spacing_and_two_stand_about_the_middle(atlas, context):
+    rec = surface_record(units=count(1), unit_d=q(10))
+    del rec["layers"][0]["dims"]["spacing"]
+    assert not [f for f in findings(atlas, context, rec) if f[2] == "error"]
+    out = built(atlas, rec)
+    assert out["size_text"] == "1 station, 10 m across"
+    assert models.geom_bounds(out["layers"][0]["geom"])[0][::2] == [-5, -5]
+    rec["layers"][0]["dims"]["units"] = count(2)
+    assert [f[0] for f in findings(atlas, context, rec) if f[2] == "error"] == ["model-shape"]
+    for grid in (models.hex_grid, models.square_grid):
+        assert grid(2, 100) == [(0, -50), (0, 50)]
+    for grid in ({}, {"grid": "square"}):
+        low, high = models.geom_bounds(built(atlas, surface_record(units=count(2), **grid))["layers"][0]["geom"])
+        assert [low[i] + high[i] for i in (0, 2)] == [0, 0]
+
+
+@needs_node
+def test_the_flat_drawing_shows_both_of_two_units(atlas):
+    grid = built(atlas, surface_record(units=count(2), unit_d=q(100)))
+    across = copy.deepcopy(grid)  # two published places that differ mostly across x
+    across["layers"][0]["geom"]["positions"] = [[-375, 1], [375, -1]]
+    across["bounds"] = {"min": [-425, 0, -51], "max": [425, 34, 51]}
+    got = described("""console.log(JSON.stringify(input.map((b) => new Set(
+  F.flatSvg(b).svg.match(/<g data-layer="array">.*?<\\/g>/)[0].match(/M[\\d.]+ /g)).size)));""",
+                    [grid, across])
+    assert got == [2, 2]
+
+
+@needs_node
+def test_two_units_are_drawn_the_same_in_both_languages():
+    got = node("console.log(JSON.stringify([S.hexGrid(2, 100), S.squareGrid(2, 100)]));", None)
+    assert got == [[[0, -50], [0, 50]]] * 2

@@ -250,6 +250,15 @@ const MARK = [2, 4];
 const esc = (text) => String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const n2 = (v) => Math.round(v * 100) / 100;
 
+/** Is the model two units on the ground that stand mostly across x (MAGIC's telescopes at
+ * their published places)? Seen along x one would hide the other, so it is drawn along z. */
+function pairAcross(bundle) {
+  const arrays = bundle.layers.filter((l) => l.geom.kind === 'ground_units');
+  if (arrays.length !== 1 || arrays[0].geom.count !== 2 || !arrays[0].geom.positions) return false;
+  const [[x0, z0], [x1, z1]] = arrays[0].geom.positions;
+  return Math.abs(x1 - x0) > Math.abs(z1 - z0);
+}
+
 /** The height of the ground the person stands on: the surface for arrays. */
 export function floorY(bundle) {
   if (bundle.template === 'string-array' || bundle.template === 'surface-array') return 0;
@@ -282,6 +291,7 @@ export function flatSvg(bundle, {
   hidden = [], selected = null, paths = [], person = true, legend = true, figures = false,
 } = {}) {
   const colours = stageColours(theme);
+  if (view === 'side' && pairAcross(bundle)) view = 'end';
   const layers = flatOutlines(bundle, { view, hidden });
   const h = view === 'end' ? 0 : 2;
   const floor = floorY(bundle);

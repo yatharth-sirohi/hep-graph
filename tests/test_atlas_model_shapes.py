@@ -184,7 +184,8 @@ console.log(JSON.stringify({
             if n > 1:
                 nearest = min(math.dist(p, q) for j, q in enumerate(points) if j != i)
                 assert nearest == pytest.approx(125), (n, i)
-        assert points[0] == [0, 0]
+        # the first is the middle one; two stand one each side of it, along z
+        assert points[0] == ([0, -62.5] if n == 2 else [0, 0])
     # filled from the middle: the seven-point grid is the centre and its six neighbours
     assert [math.hypot(*p) for p in got["hex"][2]] == pytest.approx([0] + [125] * 6)
     # the order M1 reproduces: by distance, then by angle from +x towards +z

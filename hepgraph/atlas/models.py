@@ -225,9 +225,16 @@ def project(directions: list, centre: tuple) -> list[list[float]]:
 # Geometry: the same points shapes.js draws, for the bounds
 # ---------------------------------------------------------------------------
 
+def _pair(spacing: float) -> list[tuple[float, float]]:
+    """Two units, one each side of the middle, along z so that the side view shows both."""
+    return [(0.0, -spacing / 2), (0.0, spacing / 2)]
+
+
 def hex_grid(count: int, spacing: float) -> list[tuple[float, float]]:
     """shapes.js `hexGrid`: nearest the middle first, then by angle from +x towards +z."""
     count = min(count, MAX_ARRAY)
+    if count == 2:
+        return _pair(spacing)
     reach = math.ceil(math.sqrt(count)) + 2
     points = []
     for i in range(-2 * reach, 2 * reach + 1):
@@ -241,6 +248,8 @@ def hex_grid(count: int, spacing: float) -> list[tuple[float, float]]:
 def square_grid(count: int, spacing: float) -> list[tuple[float, float]]:
     """shapes.js `squareGrid`: in `hex_grid`'s order, on a square lattice."""
     count = min(count, MAX_ARRAY)
+    if count == 2:
+        return _pair(spacing)
     reach = math.ceil(math.sqrt(count)) + 2
     points = [(i * i + j * j, math.atan2(j, i) % math.tau, i, j)
               for i in range(-reach, reach + 1) for j in range(-reach, reach + 1)]
