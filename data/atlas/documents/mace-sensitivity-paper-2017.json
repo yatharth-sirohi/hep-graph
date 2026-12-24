@@ -1,0 +1,39 @@
+{
+  "aliases": [
+    "MACE sensitivity paper",
+    "arXiv:1701.01120"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "B"
+  },
+  "date": "2017-01",
+  "doc_type": "detector_paper",
+  "id": "document:mace-sensitivity-paper-2017",
+  "links": {
+    "website": null
+  },
+  "name": "Sensitivity estimate of the MACE gamma ray telescope",
+  "notes": [
+    "The date is the arXiv version of 4 January 2017, whose first page says 'Preprint submitted to NIM A'. The journal volume and publisher DOI were not read from a fetched page and are not recorded."
+  ],
+  "owner_ids": [
+    "experiment:mace",
+    "detector:mace"
+  ],
+  "reference": {
+    "arxiv": "1701.01120",
+    "url": "https://arxiv.org/abs/1701.01120"
+  },
+  "schema": "hep-atlas/0.2",
+  "source_id": "src:c2-gr-mace-sensitivity-arxiv-2017",
+  "sources": [
+    "src:c2-gr-mace-sensitivity-arxiv-2017"
+  ],
+  "summary": {
+    "plain": "A paper by the telescope's builders at the Bhabha Atomic Research Centre, written while MACE was being installed at Hanle in Ladakh: it describes the 21 m gamma-ray telescope and works out from simulations how faint a source it should be able to see.",
+    "technical": "M. Sharma et al. (arXiv:1701.01120): Monte Carlo sensitivity estimate for MACE, a 21 m diameter imaging atmospheric Cherenkov telescope then being installed at Hanle, Ladakh, at 4270 m above sea level. With Random Forest gamma-hadron separation the paper estimates an analysis energy threshold of 38 GeV for image intensities above 50 photoelectrons, and an integral sensitivity above 38 GeV of about 2.7% of the Crab Nebula flux at 5 sigma in 50 hours. The Atlas model of MACE takes the dish diameter from it."
+  },
+  "type": "document",
+  "volumes": []
+}
