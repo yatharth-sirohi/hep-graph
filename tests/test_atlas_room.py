@@ -216,11 +216,14 @@ def test_every_detector_says_its_size_as_a_sentence_and_an_array_has_its_units()
     """Every built model, so every kind of pair: the two sentences of a room are said one by
     one. An array's words start with a count of its units, whatever the unit word."""
     every = _detector_models()
-    sizes, said = _out("[models.map((m) => m.size_text), models.map((m) => L.sizeSentence(m))]", *every)
+    sizes, said, names = _out("[models.map((m) => m.size_text), models.map((m) => L.sizeSentence(m)),"
+                              " models.map((m) => m.name)]", *every)
     counted = 0
-    for slug, size, sentence in zip(every, sizes, said):
+    for slug, size, sentence, name in zip(every, sizes, said, names):
         count = re.match(r"(about )?[\d,]+ (?!(?:mm|cm|m|km|ft)\b)[^\W\d]", size)
-        verb = " has " if count else " is "
+        # (a name that is a plural, "MAGIC telescopes", has a plural verb)
+        many = re.search(r"(stations|telescopes|instruments)$", re.sub(r" \([^)]*\)$", "", name))
+        verb = (" have " if many else " has ") if count else (" are " if many else " is ")
         counted += bool(count)
         assert verb + size.split(",")[0] in sentence, (slug, sentence)
         assert " and and " not in sentence and "and one more and" not in sentence, (slug, sentence)
@@ -230,3 +233,43 @@ def test_every_detector_says_its_size_as_a_sentence_and_an_array_has_its_units()
     words = dict(zip(every, said))
     assert " has 4 telescopes, " in words["h-e-s-s"]
     assert " has 162 tanks in 81 stations, " in words["icetop"]
+
+
+@needs_node
+def test_the_name_of_what_is_drawn_reads_as_english_for_every_model():
+    """A part that is "the two eyes" or "one module" takes no "its"; a name in brackets takes
+    the part into them; a name that is a plural has "the", "their" and a plural verb; a name
+    that ends in "detectors" is one of several only when it is not an array with them."""
+    every = _detector_models()
+    said = dict(zip(every, _out("models.map((m) => [L.subjectName(m), L.sizeSentence(m), m.layers[0].name])", *every)))
+    for slug, (subject, sentence, _) in said.items():
+        assert not re.search(r"\b(its|their) (the|an?|one) ", subject), (slug, subject)
+        assert ") (" not in subject and "; )" not in subject and subject.count("(") == subject.count(")"), (slug, subject)
+        assert not re.search(r"\((The|An?|One) ", subject), (slug, subject)
+        assert sentence.startswith(subject[0].upper() + subject[1:] + " "), (slug, sentence)
+        many = re.search(r"(stations|telescopes|instruments)( \(|$)", subject.split(";")[0].split(" (its")[0].split(" (their")[0])
+        assert bool(re.search(r"\) (have|are) | (have|are) (about )?\d", sentence)) == bool(many), (slug, sentence)
+    assert said["flys-eye"][1] == "Fly's Eye air-fluorescence (the two eyes) has 2 eyes, 3.3 km apart."
+    assert said["kascade-grande"][1].startswith("The Grande array with the KASCADE detectors (its Grande stations) has 37 stations, ")
+    assert said["reno"][0].startswith("one of the RENO detectors (its ")
+    assert said["ingrid"][0] == "INGRID (T2K on-axis near detector; one INGRID module of 16)"
+    assert said["hires"][1].startswith("HiRes air-fluorescence detector (HiRes-I and HiRes-II; its fluorescence stations) has 2 detector stations, ")
+    assert said["swgo"][0] == "the SWGO water-Cherenkov array (planned; one planned water tank)"
+    assert said["kims"][0] == "the KIMS CsI(Tl) array (one CsI(Tl) crystal)"  # (a bracket inside a name is not one after it)
+    assert said["magic"][1] == "The MAGIC telescopes (their two 17 m Cherenkov telescopes) have 2 telescopes, 85 m apart."
+    # the same agreement where two are compared, and where an array hangs under the ice
+    got = _out("[L.ratioSentence(models[0], models[1]), L.ratioSentence(models[2], models[1]), L.ratioSentence(models[3], models[1]),"
+               " L.depthNote(models[3]), L.roomTitle(models[0], models[1])]", "magic", "edelweiss", "veritas", "ara")
+    assert re.fullmatch(r"The MAGIC telescopes \(their two 17 m Cherenkov telescopes\) are [\d,.]+ times as wide as "
+                        r"EDELWEISS germanium bolometer array \(one germanium crystal\)\.", got[0].replace("the EDELWEISS", "EDELWEISS")), got[0]
+    assert " is " in got[1] and " are " not in got[1], got[1]
+    assert re.fullmatch(r"The ARA stations \(their radio antennas of one station\) reach [\d,.]+ times as far down as .+ is tall\.", got[2]), got[2]
+    # ARA's model does not say what its strings hang in: the page does not say water
+    assert got[3] == "The ARA stations lie below the surface. Their top is 170 m down."
+    under = dict(zip(("icecube", "baikal-gvd", "p-one", "trident-detector"),
+                     _out("models.map((m) => L.depthNote(m))", "icecube", "baikal-gvd", "p-one", "trident-detector")))
+    assert under["icecube"] == "The IceCube in-ice array lies under the ice. Its top is 1,450 m down."
+    assert under["baikal-gvd"] == "Baikal-GVD lies under water. Its top is 750 m down."
+    assert under["p-one"].startswith("The P-ONE pathfinder instruments (STRAW / STRAW-b / P-ONE-1) lie under water. Their top is ")
+    assert " lies under water. " in under["trident-detector"]
+    assert got[4].startswith("The MAGIC telescopes and ")
