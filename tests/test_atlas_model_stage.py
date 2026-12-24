@@ -472,6 +472,23 @@ def test_a_picture_saved_on_the_walk_says_where_it_was_taken_from(walk_rows):
     assert notes[("lhcb", 75)] == "Seen from beside the beam line, looking at a point 21 m from the collision point."
 
 
+def test_every_model_walked_down_a_beam_names_its_own_zero_point():
+    """The slider of a spectrometer reads "Looking at a point X from <the model's zero>": the
+    words come from the model file's frame, so every such file must give words that fit there."""
+    records = [json.loads(path.read_text(encoding="utf-8")) for path in sorted((DATA / "models").glob("*.json"))]
+    beams = [r for r in records if str(r.get("template", "")).endswith("-spectrometer")]
+    assert {"katrin", "lhcb"} <= {r["slug"] for r in beams}
+    got = _node("const D = await import(" + json.dumps((MODEL3D / "describe.js").as_uri()) + ");\n"
+                "console.log(JSON.stringify(input.map((m) => [D.beamZero(m), D.walkLabel(m), D.walkText(3, null, 'facing', D.beamZero(m))])));",
+                [{"template": r["template"], "frame": r.get("frame")} for r in beams])
+    for record, (zero, label, text) in zip(beams, got):
+        assert re.fullmatch(r"the [a-z0-9][^.;]*[^.; ]", zero), (record["slug"], zero)
+        assert zero != "the zero of the model", f"{record['slug']} has no frame origin to measure from"
+        assert (label, text) == (BEAM, f"Looking at a point 3 m from {zero}"), record["slug"]
+    zeros = {record["slug"]: zero for record, (zero, _, _) in zip(beams, got)}
+    assert zeros["lhcb"] == "the collision point" and zeros["katrin"] == "the centre of the main spectrometer"
+
+
 def test_the_judge_of_the_walk_words_refuses_each_fault_the_reviews_found():
     fine = [
         ("You are inside the hadron calorimeter, barrel.", "2.3 m, in the hadron calorimeter, barrel", CENTRE),
