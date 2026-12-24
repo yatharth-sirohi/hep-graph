@@ -87,6 +87,24 @@ function writeFire(params, fire) {
 // ---- shaft ride (views/shaft.js): `sd`, the depth in whole m.w.e. -------------
 const onShaft = (entity) => entity?.type === 'view' && /^shaft(\/|$)/.test(String(entity.slug));
 const shaftDepth = (value) => (/^\d{1,5}$/.test(String(value ?? '')) ? Number(value) : null);
+// ---- watch a discovery grow (views/discovery.js): `ds` the seed, `dl` the data in fb^-1, `dh=0` no Higgs.
+const onDiscovery = (entity) => entity?.type === 'view' && String(entity.slug) === 'discovery/higgs';
+function parseDiscovery(params) {
+  if (!params.has('ds') && !params.has('dl') && !params.has('dh')) return null;
+  const seed = Number(params.get('ds'));
+  const lumi = parseFloat(params.get('dl'));
+  return {
+    seed: Number.isInteger(seed) && seed >= 1 && seed <= 999999 ? seed : null,
+    lumi: Number.isFinite(lumi) ? Math.round(Math.min(100, Math.max(0, lumi)) * 10) / 10 : null,
+    higgs: params.get('dh') !== '0',
+  };
+}
+function writeDiscovery(params, view) {
+  if (!view) return;
+  if (view.seed) params.set('ds', String(view.seed));
+  if (view.lumi != null) params.set('dl', String(view.lumi));
+  if (view.higgs === false) params.set('dh', '0');
+}
 // ---- two detectors in one room (views/room.js): `ml` (<detector>/<part>) and `mc` ----
 const onRoom = (entity) => entity?.type === 'view' && /^room(\/|$)/.test(String(entity.slug));
 // ---- room -- end --------------------------------------------------------------
@@ -137,6 +155,7 @@ function parseSearch(search) {
     shaftDepth: shaftDepth(params.get('sd')),
     powersPt: powersPt(parseFloat(params.get('pt'))),
     rideStop: parseRideStop(params),
+    discovery: parseDiscovery(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -295,6 +314,7 @@ function buildURL(state) {
   if (onShaft(state.entity) && shaftDepth(state.shaftDepth) != null) params.set('sd', String(state.shaftDepth));
   if (onPowers(state.entity) && powersPt(state.powersPt) != null) params.set('pt', String(powersPt(state.powersPt)));
   if (onRide(state.entity) && state.rideStop) params.set('rs', String(state.rideStop));
+  if (onDiscovery(state.entity)) writeDiscovery(params, state.discovery);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -349,6 +369,7 @@ export function navigate(patch, { replace = false } = {}) {
   if ('entity' in patch && !('fire' in patch) && previousEntity?.slug !== current.entity?.slug) current.fire = null;
   if ('entity' in patch && !('shaftDepth' in patch) && previousEntity?.slug !== current.entity?.slug) current.shaftDepth = null;
   if (!onPowers(current.entity)) current.powersPt = null;
+  if (!onDiscovery(current.entity)) current.discovery = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   const url = buildURL(current);
   if (replace) {
@@ -422,7 +443,7 @@ export function patchFromLink(href) {
   const entity = canonicalEntity(routeOf(url));
   if (entity) patch.entity = entity;
   const named = [['y', 'year'], ['t', 'topic'], ['s', 'status'], ['er', 'era'], ['fk', 'facilityKind'],
-    ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe'], ['fp', 'fire'], ['pt', 'powersPt']];
+    ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe'], ['fp', 'fire'], ['pt', 'powersPt'], ['ds', 'discovery']];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }

@@ -207,6 +207,17 @@ export const VIEWS = {
       subtitle: 'One zoom from a person to the detector, the ring and the Earth',
     }],
   },
+  // ---- watch a discovery grow: /atlas/view/discovery/higgs (views/discovery.js)
+  discovery: {
+    title: 'Watch a discovery grow',
+    load: () => import('./discovery.js'),
+    pageTitle: (arg) => (arg === 'higgs' ? 'Watch a discovery grow: the Higgs boson' : null),
+    searchEntries: () => [{
+      type: 'view', id: 'view:discovery/higgs', name: 'Watch a discovery grow',
+      aliases: ['five sigma', 'why five sigma takes data', 'Higgs discovery histogram'],
+      subtitle: 'Made-up events fill a histogram until the bump appears',
+    }],
+  },
   // ---- ride the beam (ride.js): a proton through CERN's chain (`ride/lhc`), or a neutrino
   // through the Earth (`ride/<beamline>[~<row>]`).
   ride: {

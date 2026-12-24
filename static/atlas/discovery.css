@@ -1,0 +1,60 @@
+/* "Watch a discovery grow" (js/views/discovery.js). Tokens from atlas.css. */
+.dc-madeup { display: inline-block; padding: 2px var(--space-2); border: 1px solid var(--amber); border-radius: var(--radius-sm); color: var(--amber); font-weight: 600; }
+.dc-page { display: flex; flex-direction: column; gap: var(--space-3); max-width: 1100px; }
+.dc-page > p, .dc-why p, .dc-real p { margin: 0; max-width: 75ch; }
+.dc-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.dc-btn { min-height: 44px; min-width: 44px; }
+#dc-play { min-width: 7em; }
+.dc-slider { display: flex; flex: 1 1 260px; flex-wrap: wrap; align-items: center; gap: 0 var(--space-2); }
+.dc-slider input { flex: 1 1 160px; min-height: 44px; }
+.dc-seed, .dc-check { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; }
+.dc-seed input { width: 8em; min-height: 44px; padding: 0 var(--space-2); background: var(--panel); color: var(--ink-on-panel, inherit); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font: inherit; }
+.dc-check input { width: 22px; height: 22px; }
+.dc-num { font-variant-numeric: tabular-nums; }
+.dc-stage { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(240px, 1fr); gap: var(--space-4); align-items: start; }
+@media (max-width: 900px) { .dc-stage { grid-template-columns: minmax(0, 1fr); } }
+.dc-figure { margin: 0; }
+.dc-svg { display: block; width: 100%; height: auto; }
+.dc-svg text { fill: currentColor; font-family: var(--font-ui); }
+.dc-svg .dc-tick, .dc-svg .dc-small { font-size: 13px; }
+.dc-svg .dc-stamp { font-size: 14px; font-weight: 700; fill: var(--amber); }
+.dc-axis { stroke: currentColor; stroke-width: 1; }
+.dc-grid { stroke: var(--line); stroke-width: 1; }
+.dc-window { fill: var(--teal); opacity: 0.14; }
+.dc-bar { fill: var(--teal); }
+.dc-expected { stroke: var(--amber); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.dc-dot { fill: var(--amber); animation: dc-fall 0.5s ease-in both; }
+@keyframes dc-fall { from { transform: translateY(var(--from)); } 80% { opacity: 1; } to { transform: translateY(0); opacity: 0; } }
+.dc-readout dl { margin: 0; }
+.dc-readout dl div { display: flex; justify-content: space-between; gap: var(--space-3); padding: 2px 0; border-bottom: 1px solid var(--line); }
+.dc-readout dt { color: var(--muted); }
+.dc-readout dd { margin: 0; font-weight: 700; }
+.dc-readout p { margin: var(--space-2) 0 0; }
+.dc-z strong { font-size: 2rem; font-variant-numeric: tabular-nums; margin-right: var(--space-2); }
+.dc-gauge { position: relative; height: 14px; margin-top: var(--space-2); border: 1px solid var(--line-strong); border-radius: var(--radius-pill); overflow: hidden; }
+.dc-fill { position: absolute; inset: 0 auto 0 0; background: var(--teal); }
+.dc-passed .dc-fill { background: var(--amber); }
+.dc-five { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: currentColor; }
+.dc-readout .dc-scale { position: relative; height: 1.5em; margin: 0; font-size: var(--text-sm); color: var(--muted); }
+.dc-scale span { position: absolute; top: 0; white-space: nowrap; }
+.dc-scale span + span { transform: translateX(-50%); }
+.dc-formula, .dc-note { font-size: var(--text-sm); color: var(--muted); }
+.dc-scroll { overflow-x: auto; }
+.dc-table { border-collapse: collapse; min-width: 100%; font-size: var(--text-sm); }
+.dc-table caption { text-align: left; font-weight: 600; padding-bottom: var(--space-1); }
+.dc-table th, .dc-table td { text-align: left; padding: 6px var(--space-2); border-bottom: 1px solid var(--line); vertical-align: top; }
+.dc-real { border: 1px solid var(--line-strong); border-radius: var(--radius); padding: var(--space-3); }
+.dc-real h3, .dc-why h3, .dc-left h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+.dc-left ul { margin: 0; padding-left: 1.2em; max-width: 80ch; }
+@media (prefers-reduced-motion: reduce) { .dc-dot { display: none; } }
+@media (max-width: 600px) {
+  .dc-controls .dc-btn { flex: 1 1 40%; }
+  #dc-stages th, #dc-stages td { padding: 6px 3px; font-size: var(--text-xs); }
+  #dc-stages thead th { overflow-wrap: anywhere; }
+  #dc-stages td:last-child { white-space: nowrap; }
+  #dc-reported, #dc-reported tbody, #dc-reported tr, #dc-reported th, #dc-reported td { display: block; }
+  #dc-reported thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #dc-reported tr { padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+  #dc-reported th, #dc-reported td { border: 0; padding: 1px 0; }
+  #dc-reported td::before { content: attr(data-label) ": "; color: var(--muted); }
+}
