@@ -22,7 +22,7 @@ import { viewSearchEntries } from './views/registry.js';
 import { syncPageTitle } from './page-title.js';
 import * as exportLazy from './export-lazy.js';
 import {
-  buildIndex, topicMarkerIds, statusColor,
+  buildIndex, topicMarkerIds,
 } from './model.js';
 import {
   facilityKeyEntries, buildGlyph, cssToken, beamKeyGlyph,
@@ -124,7 +124,7 @@ function renderLegend() {
   // the same glyph builder, the beam arcs are copies of the arcs' own colours and
   // dashes — so the Key cannot drift from what it explains.
   els.legend.innerHTML = `
-    <div class="legend-group" id="legend-facility-kinds"><strong>Shape: what kind of place</strong></div>
+    <div class="legend-group" id="legend-facility-kinds"><strong>Shape and colour: what kind of place</strong></div>
     <div class="legend-group"><strong>Dots: member institutions (with a collaboration)</strong>
       <span class="legend-item"><i class="dot solid"></i>Confirmed / counted</span>
       <span class="legend-item"><i class="dot hollow"></i>Uncounted / historical</span>
@@ -148,17 +148,11 @@ function renderLegend() {
   const count = document.createElement('b');
   count.textContent = '3';
   badge.append(buildGlyph({
-    shape: 'cluster', color: cssToken('--amber', '#f2b441'), size: 26,
+    shape: 'cluster', color: cssToken('--globe-amber', '#f2b441'), size: 26,
   }), count);
-  // A site: the 12 px dot, in the colour of its status (three of them, so it is
-  // plain that the colour is the status's and not the dot's).
-  const dots = ['active', 'construction', 'completed'].map((status) => buildGlyph({
-    shape: 'circle', color: statusColor(status), size: 12, hollow: false, hatched: false, approximate: false,
-  }));
   els.keyGlobe.replaceChildren(
-    legendGroup('Rings and small dots', [
+    legendGroup('Rings', [
       legendItem(keyArt(badge), 'Cluster of places close together; the number is how many'),
-      legendItem(keyArt(...dots), 'Experiment site: a small dot, coloured by status'),
     ]),
     legendGroup('Lines: particle beams', [
       legendItem(keyArt(beamKeyGlyph({ running: true })), 'Beam running: a bright line, flowing'),

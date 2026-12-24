@@ -591,6 +591,17 @@ body.is-map-route .atlas-header > .mode-buttons {
 .key-status .timeline-legend .dot {
   flex: none;
   margin-top: 4px;
+  margin-top: calc(0.5lh - 5px); /* the middle of the first line of its words */
+}
+.key-status .timeline-legend .key-site-row {
+  align-items: center;
+}
+.key-status .key-site-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+.key-status .key-site-dots .dot {
+  margin-top: 0;
 }
 
 /* ---- the Filters drawer: opens over the left of the stage, 240 px wide, and

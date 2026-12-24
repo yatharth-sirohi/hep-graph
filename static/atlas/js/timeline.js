@@ -168,13 +168,17 @@ export function createTimeline(container, { minYear, maxYear, defaultYear, onCha
       ['dot unrecorded', 'No status recorded'],
       ['dot possible', 'Uncertain (possible)'],
     ];
-    return shared.map(([cls, label]) => `<span class="legend-item"><i class="${cls}"></i>${label}</span>`).join('');
+    // The colours are those of the small dots; a facility's symbol is coloured by its kind.
+    const site = '<span class="legend-item key-site-row"><span class="key-site-dots" aria-hidden="true">'
+      + '<i class="dot active"></i><i class="dot construction"></i><i class="dot completed"></i></span>'
+      + 'Experiment site: a small dot</span>';
+    return site + shared.map(([cls, label]) => `<span class="legend-item"><i class="${cls}"></i>${label}</span>`).join('');
   }
 
   function updateLegend() {
     legend.innerHTML = mode === 'year'
-      ? `<strong>Colour: status in ${yearInput.value}</strong>${legendHTML()}`
-      : `<strong>Colour: status across ${loInput.value}–${hiInput.value}</strong>${legendHTML()}`;
+      ? `<strong>Small dots, when you zoom in: status in ${yearInput.value}</strong>${legendHTML()}`
+      : `<strong>Small dots, when you zoom in: status across ${loInput.value}–${hiInput.value}</strong>${legendHTML()}`;
   }
 
   function emit() {
