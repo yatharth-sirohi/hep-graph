@@ -154,7 +154,8 @@ earlier than a non-planned date in the same value error; membership
 warn: hull gap ≥ 12 months, `active` before `construction`, experiment at a
 facility (in any role, from the role's own `start` where it has one) before the
 facility's first dated interval (a laboratory that stood there earlier is an
-interval of the facility whose `label` begins `Predecessor:`), experiment active while no listed accelerator/beamline
+interval of the facility whose `label` begins `Predecessor:`; one founded elsewhere
+begins `Moved here:`, and its card says "on this site from"), experiment active while no listed accelerator/beamline
 is active, membership `end: null` for a completed collaboration (clamped at
 build), build date − `verified_at` > 18 months, `approx` on a day-precision
 date, `planned` date passed without a non-planned interval, membership row

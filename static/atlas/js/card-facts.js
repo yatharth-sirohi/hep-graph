@@ -207,7 +207,9 @@ function intervalDate(record, key, found, label) {
 }
 function startFact(record, word) {
   const run = firstRun(record);
-  if (run) return intervalDate(record, 'start', run, word);
+  // MIT is older than its campus here (and than the years the Atlas can date): not "operating from 1916".
+  const moved = run && /^Moved here:/.test(record.intervals[run.pointer.split('/')[2]].label || '');
+  if (run) return intervalDate(record, 'start', run, moved ? 'on this site from' : word);
   const start = firstStart(record);
   if (start) return intervalDate(record, 'start', start, STARTED[start.status] || 'first recorded');
   const plan = firstPlan(record);

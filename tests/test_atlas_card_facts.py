@@ -400,6 +400,11 @@ def test_an_earlier_laboratory_does_not_date_the_card(built, cards):
         assert [(f["figure"], f["label"]) for f in start] == [(year, "operating from")], facility
 
 
+def test_the_year_mit_moved_to_its_campus_is_not_the_year_it_began(cards):
+    start = [f for f in cards["types"]["facility"]["facility:mit"] if f["key"] == "start"]
+    assert [(f["figure"], f["label"]) for f in start] == [("1916", "on this site from")]
+
+
 def test_a_shields_size_is_named_as_the_shields_on_the_card(cards):
     """Backlog 1.14: the card printed "300 cm long" for the frame of a shield."""
     for record, labels, word in (("detector:cosine-100", {"long"}, "shield frame"),
@@ -415,7 +420,10 @@ def test_a_hedged_count_is_not_printed_as_exact(cards):
     for record, key, figure in (("collaboration:atlas", "members", "over 5,500"),
                                 ("collaboration:lhcb", "members", "about 1,565"),
                                 ("collaboration:alice", "members", "almost 2,000"),
-                                ("collaboration:super-kamiokande", "institutions", "about 60")):
+                                ("collaboration:super-kamiokande", "institutions", "about 60"),
+                                ("collaboration:delphi", "members", "about 550"),
+                                ("collaboration:next", "institutions", "over 20"),
+                                ("collaboration:belle", "institutions", "over 60")):
         facts = {f["key"]: f["figure"] for f in cards["types"]["collaboration"][record]}
         assert facts[key] == figure, (record, facts)
 
