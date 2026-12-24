@@ -101,7 +101,7 @@ const PAPER = 10.6; // fb^-1 behind the paper's four-lepton table
   });
 
   await record('No Higgs: background only, and five never appears', async (open) => {
-    const page = await open('?dl=100');
+    const page = await open('?df=100');
     const withSignal = await counts(page);
     await page.locator('#dc-nohiggs').check();
     await waitQuery(page, 'dh', '0');
@@ -117,13 +117,13 @@ const PAPER = 10.6; // fb^-1 behind the paper's four-lepton table
   });
 
   await record('a run can be shared: the seed is in the address', async (open) => {
-    const page = await open('?dl=40');
+    const page = await open('?df=40');
     const first = await counts(page);
     await page.click('#dc-another');
     await waitQuery(page, 'ds', '2');
     const second = await counts(page);
     assert.notDeepEqual(second, first, 'chance looks different');
-    await waitQuery(page, 'dl', '40');
+    await waitQuery(page, 'df', '40');
     const shared = await open(new URL(page.url()).search);
     assert.deepEqual(await counts(shared), second);
     await shared.locator('#dc-seed').fill('1');
@@ -133,7 +133,7 @@ const PAPER = 10.6; // fb^-1 behind the paper's four-lepton table
   });
 
   await record('what the experiments reported stays apart from the toy, each with its source', async (open) => {
-    const page = await open('?dl=25');
+    const page = await open('?df=25');
     assert.match(await text(page, '#dc-real-head'), /Reported by the experiments \(real results, not this toy\)/);
     const rows = await page.locator('#dc-reported tbody tr').allInnerTexts();
     assert.equal(rows.length, 6);
@@ -185,7 +185,7 @@ const PAPER = 10.6; // fb^-1 behind the paper's four-lepton table
   });
 
   await record('phone: the histogram is readable and the controls are large enough', async (open) => {
-    const page = await open('?dl=40', PHONE);
+    const page = await open('?df=40', PHONE);
     assert.equal(await page.locator('.dc-svg').getAttribute('viewBox'), '0 0 360 320');
     const small = await page.locator('.dc-controls button, .dc-controls input[type="range"], .dc-controls input[type="number"], .dc-check')
       .evaluateAll((els) => els.filter((el) => el.getBoundingClientRect().height < 43.5).map((el) => el.id || el.className));
@@ -203,7 +203,7 @@ const PAPER = 10.6; // fb^-1 behind the paper's four-lepton table
 
   await record('accessibility: axe in both themes and on the phone', async (open) => {
     assert.ok(axePath, 'axe-core is on NODE_PATH');
-    for (const [q, options] of [['?theme=standard&dl=60', DESKTOP], ['?theme=projector&dl=60', DESKTOP], ['?dl=5', PHONE]]) {
+    for (const [q, options] of [['?theme=standard&df=60', DESKTOP], ['?theme=projector&df=60', DESKTOP], ['?df=5', PHONE]]) {
       const page = await open(q, { ...options, reducedMotion: 'reduce' });
       await page.evaluate(fs.readFileSync(axePath, 'utf8'));
       const found = await page.evaluate(async () => (await window.axe.run(document.querySelector('#view-host'), {
@@ -215,7 +215,7 @@ const PAPER = 10.6; // fb^-1 behind the paper's four-lepton table
   });
 
   await record('save image makes a picture of the histogram', async (open) => {
-    const page = await open('?dl=60', { ...DESKTOP, acceptDownloads: true });
+    const page = await open('?df=60', { ...DESKTOP, acceptDownloads: true });
     await page.getByRole('button', { name: 'Menu' }).click();
     await page.getByRole('button', { name: 'Save image' }).or(page.getByRole('menuitem', { name: 'Save image' })).first().click();
     const [download] = await Promise.all([

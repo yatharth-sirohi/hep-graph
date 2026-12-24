@@ -92,12 +92,13 @@ function writeFire(params, fire) {
 // ---- shaft ride (views/shaft.js): `sd`, the depth in whole m.w.e. -------------
 const onShaft = (entity) => entity?.type === 'view' && /^shaft(\/|$)/.test(String(entity.slug));
 const shaftDepth = (value) => (/^\d{1,5}$/.test(String(value ?? '')) ? Number(value) : null);
-// ---- watch a discovery grow (views/discovery.js): `ds` the seed, `dl` the data in fb^-1, `dh=0` no Higgs.
+// ---- watch a discovery grow (views/discovery.js): `ds` the seed, `df` the data in fb^-1, `dh=0` no Higgs.
+// (`dl` is a key of "design a detector" below: no key belongs to two pages.)
 const onDiscovery = (entity) => entity?.type === 'view' && String(entity.slug) === 'discovery/higgs';
 function parseDiscovery(params) {
-  if (!params.has('ds') && !params.has('dl') && !params.has('dh')) return null;
+  if (!params.has('ds') && !params.has('df') && !params.has('dh')) return null;
   const seed = Number(params.get('ds'));
-  const lumi = parseFloat(params.get('dl'));
+  const lumi = parseFloat(params.get('df'));
   return {
     seed: Number.isInteger(seed) && seed >= 1 && seed <= 999999 ? seed : null,
     lumi: Number.isFinite(lumi) ? Math.round(Math.min(100, Math.max(0, lumi)) * 10) / 10 : null,
@@ -107,7 +108,7 @@ function parseDiscovery(params) {
 function writeDiscovery(params, view) {
   if (!view) return;
   if (view.seed) params.set('ds', String(view.seed));
-  if (view.lumi != null) params.set('dl', String(view.lumi));
+  if (view.lumi != null) params.set('df', String(view.lumi));
   if (view.higgs === false) params.set('dh', '0');
 }
 // ---- two detectors in one room (views/room.js): `ml` (<detector>/<part>) and `mc` ----
