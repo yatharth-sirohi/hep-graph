@@ -21,12 +21,21 @@ export const FIGURES = Object.freeze([
 /** A detector standing this share of the building's height or more would hide it from view. */
 const HIDES = 0.6;
 
+/** A footprint this many times longer than it is wide is a long, thin detector (a beam
+ * line): seen at a slant, a building behind it has its far end drawn across its foot. */
+const LONG_THIN = 2.5;
+
+/** Half silhouettes to screen left at which the building behind a long, thin detector
+ * stands: more than 1, because perspective draws what is further off nearer the middle. */
+const ASIDE = 1.3;
+
 /**
  * Where each figure's base centre goes, on the floor, outside the footprint `anchor`
  * ({min, max}) of what it stands beside: the person and the bus in a row towards screen
  * right of the first view; the building behind, a little to the right, so that the
  * detector stays the subject of the picture and the frame is not widened by 15 m of wall.
- * A detector tall enough to hide the building gets it clear of its silhouette instead.
+ * A detector tall enough to hide the building gets it clear of its silhouette instead; a
+ * long, thin one gets it clear to screen left, where the floor behind it is empty.
  * `right` is screen right on the ground, [x, z] of length 1.
  * Returns {person: [x, y, z], bus, building}.
  */
@@ -56,7 +65,11 @@ export function placeFigures(anchor, floor, right = [Math.SQRT1_2, -Math.SQRT1_2
   }
   const [{ size: [w, , d] }] = FIGURES.slice(2);
   const hides = anchor.max[1] - floor > HIDES * FIGURES[2].size[1];
-  const across = hides ? silhouette + gap + reach(right, w, d) : 0.6 * silhouette;
+  const long = Math.max(...half) > LONG_THIN * Math.min(...half);
+  const clear = gap + reach(right, w, d);
+  let across = 0.6 * silhouette;
+  if (hides) across = silhouette + clear;
+  else if (long) across = -(ASIDE * silhouette + clear);
   places.building = at(across, deepest + gap + reach(back, w, d));
   return places;
 }

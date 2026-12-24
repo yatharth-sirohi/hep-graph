@@ -176,9 +176,11 @@ const ORDINARY = new Set(('Active Argon Barrel Beam Brass Buffer Calorimeter Cen
   + 'Sensor Stainless Straw Tile Trigger Tritium').split(' '));
 const lowerFirst = (name) => (ORDINARY.has(name.split(/[ ,]/)[0]) ? name[0].toLowerCase() + name.slice(1) : name);
 
-/** The slider's value in words while walking. */
-export function walkText(distance, layer) {
-  return `${formatMetres(distance)}, ${layer ? `in the ${lowerFirst(layer.name)}` : 'between parts'}`;
+/** The slider's value in words while walking. `where` is walkState's: down a beam line, or
+ * outside every part, the part named is the one 'facing' the eye, not one it is in. */
+export function walkText(distance, layer, where = 'inside') {
+  const word = where === 'facing' ? 'facing' : 'in';
+  return `${formatMetres(distance)}, ${layer ? `${word} the ${lowerFirst(layer.name)}` : 'between parts'}`;
 }
 
 /** The note added to a saved picture taken from inside. */

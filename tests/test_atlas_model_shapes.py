@@ -522,6 +522,9 @@ console.log(JSON.stringify([
   D.walkText(0.7, { name: 'Silicon strip tracker' }), D.walkText(12.34, null),
   D.walkText(2, { name: 'LXe target' }), D.walkText(3, { name: 'Super-Kamiokande inner tank' }),
   D.walkText(4, { name: 'Borexino inner vessel' }), D.walkText(5, { name: 'Daya Bay target' }),
+  // down a beam line the eye faces the part, it is not in it
+  D.walkText(0, { name: 'Main spectrometer vessel' }, 'facing'), D.walkText(1, null, 'facing'),
+  D.walkText(2, { name: 'LXe target' }, 'inside'),
   D.listHeading('long-spectrometer'), D.listHeading('string-array'), D.listHeading('collider-barrel'),
   D.modelSubtitle({ ...b, size_text: 'about 12 m long, about 12 m across' }),
 ]));
@@ -537,6 +540,9 @@ console.log(JSON.stringify([
         "3 m, in the Super-Kamiokande inner tank",
         "4 m, in the Borexino inner vessel",
         "5 m, in the Daya Bay target",
+        "0 m, facing the main spectrometer vessel",
+        "1 m, between parts",
+        "2 m, in the LXe target",
         "Parts, along the beam",
         "Parts",
         "Parts, from the inside out",

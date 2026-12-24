@@ -333,7 +333,7 @@ export async function mount(ctx) {
       const entering = walk === null;
       const { fraction, distance: metres, layer, where } = event.walk;
       walk = Math.round(fraction * 100);
-      const words = where === 'outside' ? `${formatMetres(metres)}, outside the detector` : walkText(metres, layer);
+      const words = where === 'outside' ? `${formatMetres(metres)}, outside the detector` : walkText(metres, layer, where);
       const said = whereWords(where, layer);
       distance.value = String(walk);
       distance.setAttribute('aria-valuetext', words);

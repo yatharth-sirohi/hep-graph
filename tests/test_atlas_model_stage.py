@@ -8,6 +8,7 @@ The stage itself is tested in the browser: tests/browser_atlas_stage.cjs.
 """
 from __future__ import annotations
 
+import itertools
 import json
 import math
 import re
@@ -69,7 +70,79 @@ def test_figures_stand_outside_the_detector_with_the_building_behind(low, high, 
     deep = max(away([x, 0, z]) for x in (low[0], high[0]) for z in (low[1], high[1]))
     nearest = min(away([x, 0, z]) for x in boxes["building"][:2] for z in boxes["building"][2:])
     assert nearest > deep, "behind the detector"
-    assert across([(low[0] + high[0]) / 2, 0, (low[1] + high[1]) / 2]) < across(building) < across(bus)
+    centre = across([(low[0] + high[0]) / 2, 0, (low[1] + high[1]) / 2])
+    sides = sorted([high[0] - low[0], high[1] - low[1]])
+    if sides[1] > 2.5 * sides[0]:  # long and thin: clear of its outline, to screen left
+        outline = min(across([x, 0, z]) for x in (low[0], high[0]) for z in (low[1], high[1]))
+        assert max(across([x, 0, z]) for x in boxes["building"][:2] for z in boxes["building"][2:]) < outline
+    else:
+        assert centre < across(building) < across(bus)
+
+
+def _view(boxes, towards, aspect):
+    """scene.js's fit(): the first view holding `boxes`, seen from `towards`, as a projection."""
+    dot = lambda a, b: sum(x * y for x, y in zip(a, b))
+    unit = lambda a: [v / math.hypot(*a) for v in a]
+    back = unit(towards)
+    right = unit([back[2], 0, -back[0]])
+    up = [back[1] * right[2] - back[2] * right[1], back[2] * right[0] - back[0] * right[2],
+          back[0] * right[1] - back[1] * right[0]]
+    points = [p for low, high in boxes for p in itertools.product(*zip(low, high))]
+    target = [(min(p[i] for p in points) + max(p[i] for p in points)) / 2 for i in range(3)]
+    tv = math.tan(math.radians(45) / 2) * 0.9
+    th = tv * aspect
+    offset = lambda p: [a - b for a, b in zip(p, target)]
+    for turn in range(3):
+        distance = max(dot(q, back) + max(abs(dot(q, right)) / th, abs(dot(q, up)) / tv)
+                       for q in map(offset, points))
+        if turn < 2:
+            seen = [(dot(q, right), dot(q, up), distance - dot(q, back)) for q in map(offset, points)]
+            for axis, i in ((right, 0), (up, 1)):
+                mid = (min(v[i] / v[2] for v in seen) + max(v[i] / v[2] for v in seen)) / 2
+                target = [t + a * mid * distance for t, a in zip(target, axis)]
+
+    def project(p):
+        q = offset(p)
+        depth = distance - dot(q, back)
+        return dot(q, right) / depth, dot(q, up) / depth
+
+    return lambda box: [project(p) for p in itertools.product(*zip(*box))]
+
+
+def _meet(a, b):
+    """Whether the convex outlines of two sets of points on the screen overlap."""
+    for p, q in itertools.combinations(a + b, 2):  # every hull edge is among these
+        normal = (q[1] - p[1], p[0] - q[0])
+        one, two = ([x * normal[0] + y * normal[1] for x, y in pts] for pts in (a, b))
+        if normal != (0, 0) and (max(one) < min(two) - 1e-12 or max(two) < min(one) - 1e-12):
+            return False
+    return True
+
+
+# The stage's width and height in pixels, in windows of 1440 x 900, 360 x 780 and 1920 x 1080.
+STAGES = [(742, 556), (326, 318), (742, 668)]
+
+
+@pytest.mark.parametrize("width, height", STAGES)
+def test_the_building_covers_no_part_of_katrin_in_the_first_view(width, height):
+    """The source tube, 39 m up the beam line, was drawn across the foot of the building."""
+    # KATRIN's box and its source tube, metres, as the model's sizes give them
+    model = ([-6.32, -6.32, -43.87], [6.32, 6.32, 14.13])
+    tube = ([-0.045, -0.045, -43.87], [0.045, 0.045, -33.87])
+    towards = [0.9, 0.55, 0.9]  # scene.js DIRECTION
+    across = math.hypot(towards[0], towards[2])
+    out = _node("console.log(JSON.stringify({places: F.placeFigures(input.anchor, -6.32, input.right),"
+                " sizes: F.FIGURES.map((f) => [f.id, f.size])}));",
+                {"anchor": {"min": model[0], "max": model[1]},
+                 "right": [towards[2] / across, -towards[0] / across]})
+    figures = {}
+    for name, size in out["sizes"]:
+        x, y, z = out["places"][name]
+        w, h, d = size
+        figures[name] = ([x - w / 2, y, z - d / 2], [x + w / 2, y + h, z + d / 2])
+    seen = _view([model, *figures.values()], towards, width / height)
+    assert not _meet(seen(figures["building"]), seen(tube))
+    assert not _meet(seen(figures["building"]), seen(model))
 
 
 @pytest.mark.parametrize("right", [[0.7071, -0.7071], [0.3459, -0.9383]])
