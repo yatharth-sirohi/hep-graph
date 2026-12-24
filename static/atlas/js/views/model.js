@@ -458,7 +458,10 @@ export async function mount(ctx) {
     if (version?.text) notes.push(version.text);
     if (shown.some((l) => l.ghost)) notes.push(WORDS.faintNote);
     if (bundle.size_note) notes.push(bundle.size_note);
-    if (walk !== null && stage) notes.push(walkNote(stage.walkState().distance));
+    if (walk !== null && stage) {
+      const { distance: metres, where } = stage.walkState();
+      notes.push(walkNote(metres, where, bundle.template));
+    }
     const used = new Set(shown.flatMap((l) => layerClaims(bundle, l).flatMap((c) => c.sourceIds ?? [])));
     try {
       const sources = await loader.getSources();

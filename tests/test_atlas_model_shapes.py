@@ -525,6 +525,8 @@ console.log(JSON.stringify([
   // down a beam line the eye faces the part, it is not in it
   D.walkText(0, { name: 'Main spectrometer vessel' }, 'facing'), D.walkText(1, null, 'facing'),
   D.walkText(2, { name: 'LXe target' }, 'inside'),
+  D.walkNote(0, 'facing', 'long-spectrometer'), D.walkNote(3, 'inside', 'collider-barrel'),
+  D.walkNote(900, 'outside', 'surface-array'),
   D.listHeading('long-spectrometer'), D.listHeading('string-array'), D.listHeading('collider-barrel'),
   D.modelSubtitle({ ...b, size_text: 'about 12 m long, about 12 m across' }),
 ]));
@@ -543,6 +545,9 @@ console.log(JSON.stringify([
         "0 m, facing the main spectrometer vessel",
         "1 m, between parts",
         "2 m, in the LXe target",
+        "Seen from beside the beam line, looking at a point 0 m from the centre.",
+        "Seen from inside, 3 m from the centre.",
+        "Seen from outside the detector, 900 m from the centre.",
         "Parts, along the beam",
         "Parts",
         "Parts, from the inside out",

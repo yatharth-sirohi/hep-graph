@@ -183,8 +183,13 @@ export function walkText(distance, layer, where = 'inside') {
   return `${formatMetres(distance)}, ${layer ? `${word} the ${lowerFirst(layer.name)}` : 'between parts'}`;
 }
 
-/** The note added to a saved picture taken from inside. */
-export const walkNote = (distance) => `Seen from inside, ${formatMetres(distance)} from the centre.`;
+/** The note added to a saved picture taken while walking. Down a beam line the distance is that
+ * of the point looked at, and the eye is beside the line, not inside the detector. */
+export function walkNote(distance, where, template) {
+  const from = `${formatMetres(distance)} from the centre`;
+  if (/-spectrometer$/.test(template ?? '')) return `Seen from beside the beam line, looking at a point ${from}.`;
+  return `Seen from ${where === 'outside' ? 'outside the detector' : 'inside'}, ${from}.`;
+}
 
 /** The roles present in a set of layers, in legend order: [{role, label}]. */
 export function legendRoles(layers) {

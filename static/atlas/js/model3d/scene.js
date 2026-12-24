@@ -33,6 +33,7 @@ const SIDE_ON = new Vector3(0.95, 0.45, 0.35).normalize();
 const FOV = 45;
 const MOVE_MS = 400;
 const MARK_PX = 3; // a station smaller than this on screen is marked with a dot
+const SPECK_PX = 5; // a figure lower than this on screen is said to be too small to see
 const TINY_PART_PX = 12; // a chosen part smaller than this is offered "Go to this part"
 const LOST_SPANS = 20; // and so is one this many times larger than the view is deep
 const ARRAYS = new Set(['string-array', 'surface-array']);
@@ -714,7 +715,7 @@ export function createStage(container, {
       const z = (b.min[2] + b.max[2]) / 2;
       const top = project([x, b.max[1], z]);
       const base = project([x, b.min[1], z]);
-      return figureShown(id, figuresShown, Boolean(walk)) && top && base && Math.abs(base[1] - top[1]) < 6;
+      return figureShown(id, figuresShown, Boolean(walk)) && top && base && Math.abs(base[1] - top[1]) < SPECK_PX;
     }).map(({ id }) => id);
     for (const { id, label, element } of tags) {
       const b = figureBoxes[id];
@@ -732,7 +733,7 @@ export function createStage(container, {
       const shared = specks.length > 1 && specks.includes(id);
       element.style.display = shown && !(shared && id !== specks[0]) ? 'block' : 'none';
       if (element.style.display === 'none') continue;
-      const small = Math.abs(base[1] - top[1]) < 6;
+      const small = Math.abs(base[1] - top[1]) < SPECK_PX;
       const names = shared ? `${specks.slice(0, -1).join(', ')} and ${specks.at(-1)}` : '';
       const text = shared ? `${names[0].toUpperCase()}${names.slice(1)}${WORDS.tooSmall}`
         : small ? `${label}${WORDS.tooSmall}` : label;

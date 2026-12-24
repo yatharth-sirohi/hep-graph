@@ -72,9 +72,9 @@ def test_figures_stand_outside_the_detector_with_the_building_behind(low, high, 
     assert nearest > deep, "behind the detector"
     centre = across([(low[0] + high[0]) / 2, 0, (low[1] + high[1]) / 2])
     sides = sorted([high[0] - low[0], high[1] - low[1]])
-    if sides[1] > 2.5 * sides[0]:  # long and thin: clear of its outline, to screen left
-        outline = min(across([x, 0, z]) for x in (low[0], high[0]) for z in (low[1], high[1]))
-        assert max(across([x, 0, z]) for x in boxes["building"][:2] for z in boxes["building"][2:]) < outline
+    if sides[1] > 2.5 * sides[0]:  # long and thin: clear of its outline, to screen right
+        outline = max(across([x, 0, z]) for x in (low[0], high[0]) for z in (low[1], high[1]))
+        assert min(across([x, 0, z]) for x in boxes["building"][:2] for z in boxes["building"][2:]) > outline
     else:
         assert centre < across(building) < across(bus)
 

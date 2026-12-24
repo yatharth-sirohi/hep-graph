@@ -25,9 +25,9 @@ const HIDES = 0.6;
  * line): seen at a slant, a building behind it has its far end drawn across its foot. */
 const LONG_THIN = 2.5;
 
-/** Half silhouettes to screen left at which the building behind a long, thin detector
+/** Half silhouettes to screen right at which the building behind a long, thin detector
  * stands: more than 1, because perspective draws what is further off nearer the middle. */
-const ASIDE = 1.3;
+const ASIDE = 1.2;
 
 /**
  * Where each figure's base centre goes, on the floor, outside the footprint `anchor`
@@ -35,7 +35,8 @@ const ASIDE = 1.3;
  * right of the first view; the building behind, a little to the right, so that the
  * detector stays the subject of the picture and the frame is not widened by 15 m of wall.
  * A detector tall enough to hide the building gets it clear of its silhouette instead; a
- * long, thin one gets it clear to screen left, where the floor behind it is empty.
+ * long, thin one a little further still. Not to screen left: with the bus at the right that
+ * widens the frame and makes the detector smaller.
  * `right` is screen right on the ground, [x, z] of length 1.
  * Returns {person: [x, y, z], bus, building}.
  */
@@ -69,7 +70,7 @@ export function placeFigures(anchor, floor, right = [Math.SQRT1_2, -Math.SQRT1_2
   const clear = gap + reach(right, w, d);
   let across = 0.6 * silhouette;
   if (hides) across = silhouette + clear;
-  else if (long) across = -(ASIDE * silhouette + clear);
+  else if (long) across = ASIDE * silhouette + clear;
   places.building = at(across, deepest + gap + reach(back, w, d));
   return places;
 }
