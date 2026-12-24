@@ -396,7 +396,8 @@ export function createMatcher(entries, related = new Map()) {
   /** Entries answering `query`, best first, as `{ entry, via }` (`via` names
    * the topic an entry was reached through, else null). */
   return function search(query, limit = 40) {
-    const allWords = tokenize(query);
+    // "g minus 2" is "g-2" read aloud.
+    const allWords = tokenize(fold(query).replace(/\bg[\s-]*minus[\s-]*(?:2|two)\b/, 'g 2'));
     if (!allWords.length) return [];
     const phrase = allWords.join(' ');
     const meaningful = allWords.filter((word) => !STOPWORDS.has(word));

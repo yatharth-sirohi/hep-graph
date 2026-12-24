@@ -77,12 +77,13 @@ const search = createMatcher([
   entry('facility', 'indio', 'Indio Mine', 'Laboratory \u00b7 US'),
   entry('institution', 'jad', 'Jaduguda', 'Institute \u00b7 IN'),
   entry('view', 'model', '3D model of the ice cube'),
+  entry('experiment', 'g2', 'Muon g-2'),
   entry('detector', 'array', 'IceCube in-ice array', 'Ice cherenkov', ['IceCube']),
   entry('site', 'hall', 'CMS experiment cavern'),
   entry('experiment', 'spread', 'DarkQuest', 'Particle search at an accelerator'),
 ]);
 const top = (q) => search(q, 5).map((r) => r.entry.id);
-const queries = ['ice cube', 'belle 2', 'CMS experiment', 'italy', 'tevetron', 'grand sasso', 'particle accelerator', 'graphs', 'india'];
+const queries = ['ice cube', 'belle 2', 'CMS experiment', 'italy', 'tevetron', 'grand sasso', 'particle accelerator', 'graphs', 'gminus2', 'india'];
 console.log(JSON.stringify({
   top: Object.fromEntries(queries.map((q) => [q, top(q)])),
   slips: [['abc', 'abc'], ['abc', 'abd'], ['abc', 'acb'], ['abc', 'abcd'], ['abc', 'ade'], ['abc', 'abcde']].map(([a, b]) => oneSlip(a, b)),
@@ -106,6 +107,7 @@ def rules() -> dict:
     ("grand sasso", "lab"),  # one slip in words that are each real, inside a longer name
     ("particle accelerator", "ring"),  # every accelerator is a particle accelerator
     ("graphs", "plots"),  # graphs are plots, not GRAPES
+    ("gminus2", "g2"),  # g-2 read aloud
 ])
 def test_each_forgiving_rule(rules: dict, query: str, first: str) -> None:
     assert rules["top"][query][:1] == [first], rules["top"][query]
