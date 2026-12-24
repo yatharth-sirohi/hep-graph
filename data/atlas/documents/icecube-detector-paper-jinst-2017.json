@@ -20,7 +20,8 @@
   "owner_ids": [
     "experiment:icecube",
     "detector:icecube",
-    "collaboration:icecube"
+    "collaboration:icecube",
+    "detector:icecube-deepcore"
   ],
   "reference": {
     "arxiv": "1612.05093",
@@ -33,7 +34,7 @@
   ],
   "summary": {
     "plain": "The reference paper describing how IceCube is built and run: the sensors, the cables, the drilling, and the computers that decide which flashes of light to keep.",
-    "technical": "IceCube instrumentation and online systems paper: DOM design, production and calibration, cable systems, computing, drilling and deployment methodology, triggering and filtering. Reports 98.4% of deep-ice DOMs operating and ~99% detector uptime. Published as JINST 12 (2017) P03012."
+    "technical": "IceCube instrumentation and online systems paper: DOM design, production and calibration, cable systems, computing, drilling and deployment methodology, triggering and filtering. Reports 98.4% of deep-ice DOMs operating and ~99% detector uptime. Published as JINST 12 (2017) P03012. It also describes the DeepCore strings."
   },
   "type": "document",
   "volumes": []
