@@ -1098,10 +1098,18 @@ export function createStage(container, {
         raycaster.near = 0;
       }
     }
+    // As project(), in cells of the grid, with the camera's matrices as they stand: an outline
+    // is marked at fifty points a segment, and bringing the camera up to date for each of them
+    // took most of a step of the walk (KATRIN's thin vessels: over a second).
+    const seen = new Vector3();
     const mark = (id, point) => {
-      const at = project(point.toArray(), { width: cols, height: rows });
-      if (!at || at[0] < 0 || at[1] < 0 || at[0] >= cols || at[1] >= rows) return;
-      const k = Math.floor(at[1]) * cols + Math.floor(at[0]);
+      seen.copy(point).applyMatrix4(camera.matrixWorldInverse);
+      if (seen.z > -camera.near) return;
+      seen.applyMatrix4(camera.projectionMatrix);
+      const x = ((seen.x + 1) / 2) * cols;
+      const y = ((1 - seen.y) / 2) * rows;
+      if (x < 0 || y < 0 || x >= cols || y >= rows) return;
+      const k = Math.floor(y) * cols + Math.floor(x);
       // Units and strings are specks: they hide a surface behind them, not one another.
       if (camera.position.distanceTo(point) >= depth[k] - slack) return;
       if (!specks.has(id)) specks.set(id, new Set());
@@ -1110,6 +1118,7 @@ export function createStage(container, {
     const specks = new Map();
     const matrix = new Matrix4();
     const point = new Vector3();
+    const [a, b] = [new Vector3(), new Vector3()];
     for (const entry of shown) {
       const offset = new Vector3(...entry.offset);
       for (const object of entry.group.children) {
@@ -1122,8 +1131,8 @@ export function createStage(container, {
       // Strings, and the outlines that are all that shows of a thin part or an outline one.
       for (const lines of [entry.lines, entry.outline || isThin(entry) ? entry.edges : []]) {
         for (let i = 0; i + 5 < lines.length; i += 6) {
-          const a = new Vector3(lines[i], lines[i + 1], lines[i + 2]).add(offset);
-          const b = new Vector3(lines[i + 3], lines[i + 4], lines[i + 5]).add(offset);
+          a.set(lines[i], lines[i + 1], lines[i + 2]).add(offset);
+          b.set(lines[i + 3], lines[i + 4], lines[i + 5]).add(offset);
           for (let t = 0; t <= 1; t += 0.02) mark(entry.id, point.lerpVectors(a, b, t));
         }
       }

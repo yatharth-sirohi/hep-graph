@@ -534,3 +534,53 @@ console.log(JSON.stringify(out));
     assert all(row["pictures"] >= 40 and row["tags"] >= 1 for row in got.values()), got
     assert {slug: row["layouts"] for slug, row in got.items()} == {
         "lhaaso": 0, "pierre-auger-observatory": 0, "veritas": 1, "h-e-s-s": 2, "cms": 0}
+
+
+def test_a_step_of_the_walk_does_not_bring_the_camera_up_to_date_for_every_point():
+    """Saying where the walker is ("You are facing ...") looks at what fills the view when
+    nothing is at its very middle, and marks every outline at fifty points a segment. Each
+    point went through the stage's project(), which brings the camera up to date first:
+    207,654 times in one step down KATRIN's beam, most of a second or two of script a step.
+    The camera does not move during a step; a handful of updates is enough."""
+    tests = Path(__file__).resolve().parent
+    built = tests.parent / "static" / "atlas" / "generated" / "models"
+    slugs = ["katrin", "pierre-auger-observatory", "cms"]
+    script = f"""
+import fs from 'node:fs';
+const {{ installPage }} = await import({json.dumps((tests / 'model_stage_stub.mjs').as_uri())});
+const page = installPage();
+const {{ createStage }} = await import({json.dumps((MODEL3D / 'scene.js').as_uri())});
+const three = await import({json.dumps((MODEL3D.parents[1] / 'vendor' / 'three' / 'three.module.min.js').as_uri())});
+const out = {{}};
+for (const slug of JSON.parse(fs.readFileSync(0, 'utf8'))) {{
+  const bundle = JSON.parse(fs.readFileSync({json.dumps(str(built))} + '/' + slug + '.json', 'utf8'));
+  const stage = createStage(page.box(742, 558), {{ models: [{{ bundle }}], reducedMotion: true }});
+  page.frames();
+  const probe = new three.Group(); // (laid over the model: its parent's parent is the scene)
+  stage.addOverlay(probe);
+  const camera = probe.parent.parent.children.find((o) => o.isCamera);
+  let calls = 0;
+  const update = camera.updateMatrixWorld;
+  camera.updateMatrixWorld = function counted(...args) {{ calls += 1; return update.apply(this, args); }};
+  stage.enterWalk(0);
+  page.frames();
+  out[slug] = [0, 0.25, 0.5, 0.75, 1].map((fraction) => {{
+    calls = 0;
+    const said = stage.walkTo(fraction);
+    const step = calls; // (the picture drawn next places its tags with a few dozen more)
+    page.frames();
+    return {{ calls: step, where: said.where, named: Boolean(said.layer) }};
+  }});
+  stage.destroy();
+}}
+console.log(JSON.stringify(out));
+"""
+    result = subprocess.run([NODE, "--no-warnings", "--input-type=module", "-e", script],
+                            input=json.dumps(slugs), capture_output=True, text=True, timeout=600)
+    assert result.returncode == 0, result.stderr[-3000:]
+    got = json.loads(result.stdout)
+    for slug, steps in got.items():
+        assert max(step["calls"] for step in steps) <= 20, (slug, [step["calls"] for step in steps])
+    # (and these are steps that did look at the whole view: a part is named in each)
+    assert all(step["named"] and step["where"] == "facing" for step in got["katrin"])
+    assert sum(step["named"] for step in got["pierre-auger-observatory"]) >= 3
