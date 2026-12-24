@@ -372,3 +372,47 @@ def test_the_browser_check_of_memory_would_see_a_tab_that_grows():
     # the suite uses this rule, on the whole series
     suite = (Path(__file__).resolve().parent / "browser_atlas_models.cjs").read_text(encoding="utf-8")
     assert "require('./browser_support/memory_plateau.cjs')" in suite and "plateau(after)" in suite
+
+
+# ---- the opening view of every built model (M6c item 4), without a browser
+
+OPENING_CHECK = Path(__file__).resolve().parent / "model_stage_opening_check.mjs"
+
+
+def opening_views(model3d: Path = MODEL3D) -> list[dict]:
+    built = Path(__file__).resolve().parent.parent / "static" / "atlas" / "generated" / "models"
+    files = [path for path in sorted(built.glob("*.json"))
+             if "template" in json.loads(path.read_text(encoding="utf-8"))]
+    assert len(files) >= 100
+    result = subprocess.run([NODE, "--no-warnings", str(OPENING_CHECK), str(model3d), *map(str, files)],
+                            capture_output=True, text=True, timeout=900)
+    assert result.returncode == 0, result.stderr[-3000:]
+    rows = json.loads(result.stdout)
+    assert len(rows) == 3 * len(files)
+    return rows
+
+
+def the_subject_is_shown(rows: list[dict]) -> None:
+    for row in rows:
+        what = (row["size"], row["slug"])
+        # DECISIONS 43: the person always, the bus from 5 m, the building from 15 m
+        assert row["figures"] == [True, row["largest"] >= 5, row["largest"] >= 15], what
+        # every shown figure, the model, and each unit of an array of a few are in the frame, no unit behind a figure
+        assert row["problems"] == [], (what, row["problems"])
+        # the smallest models are seen, on a phone too: not a speck beside a whole person
+        if row["largest"] < 0.5:
+            assert row["px"] >= 24, (what, row["px"])
+    for size in ("laptop", "phone", "projector"):
+        seen = [row for row in rows if row["size"] == size]
+        assert sum(row["largest"] < 0.5 for row in seen) >= 4 and sum(bool(row["units"]) for row in seen) >= 8, size
+    said = {(row["size"], row["slug"]): row for row in rows}
+    assert said[("phone", "veritas")]["units"] == 4 and said[("phone", "h-e-s-s")]["units"] == 5
+
+
+def test_the_opening_view_shows_the_subject_of_every_built_model():
+    """The stage frames each built model in a box of the size it has on a laptop, a phone and
+    in Projector (worked out under Node): the figures of DECISIONS 43 are shown and in the
+    frame; a model under half a metre is at least 24 px across with the person's feet beside
+    it; every unit of an array of thirty or fewer is in the frame and no figure stands
+    between the eye and it (VERITAS showed three of four; EDELWEISS's person filled a phone)."""
+    the_subject_is_shown(opening_views())
