@@ -1434,9 +1434,12 @@ class _Reader:
         bundle['text'] = describe(bundle)
         # Last: the sizes said above are worked out from the labels as entered.
         for layer in layers:
+            _bare_outer(layer['facts'])
             if layer['geom'].get('closed') and not _walled(layer):
                 for fact in layer['facts']:
                     fact['label'] = _BARE_LABELS.get(fact['label'], fact['label'])
+        if envelope:
+            _bare_outer(envelope['facts'])
         return bundle
 
 
@@ -1549,6 +1552,16 @@ def _walled(layer: dict) -> bool:
 
 # Without a wall the words and the facts do not say which side of it a size is measured.
 _BARE_LABELS = {_LABELS['d_in']: 'Diameter', _LABELS['r_in']: 'Radius'}
+# With no inner size beside it, a size entered as `d_out`/`r_out` is just "the diameter": the
+# paper need not have said "outer".
+_LONE_LABELS = {_LABELS['d_out']: 'Diameter', _LABELS['r_out']: 'Radius'}
+
+
+def _bare_outer(facts: list) -> None:
+    if any(f['label'] in (_LABELS['r_in'], _LABELS['d_in'], _LABELS['thickness']) for f in facts):
+        return
+    for fact in facts:
+        fact['label'] = _LONE_LABELS.get(fact['label'], fact['label'])
 
 # Part names that start with one of these take a small letter in mid-sentence; any other first
 # word may be a proper name. The same idea as lowerFirst in model3d/describe.js.
@@ -1849,7 +1862,8 @@ def fire_eligibility(bundle: dict) -> dict:
         # The muon chambers may be a ghost in length, as long as both radii are sourced
         # (the particle is followed across them, not along them).
         def sourced(layer):
-            radii = [f for f in layer['facts'] if 'radius' in f['label'] or 'diameter' in f['label']
+            radii = [f for f in layer['facts']
+                     if 'radius' in f['label'].lower() or 'diameter' in f['label'].lower()
                      or f['label'] == 'Thickness']
             return not layer['ghost'] or (role == 'muon_system' and len(radii) == 2)
 

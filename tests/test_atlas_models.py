@@ -1344,3 +1344,21 @@ def test_the_viewer_says_what_is_drawn(atlas):
     assert got["row"].startswith("Whole detector's outline · ")
     assert "Support structure" not in got["svg"] and ">Whole detector&apos;s outline<" not in got["svg"]
     assert "Whole detector's outline</text>" in got["svg"]
+
+
+# ------------------------------------------------ "Diameter" unless inner or outer is known
+
+def test_a_lone_diameter_is_not_called_outer(atlas):
+    def labels(dims, shape="tube", **extra):
+        rec = outline_record()
+        rec["layers"] = [layer("outline", shape, dims, "magnet", **extra)]
+        return [f["label"] for f in built(atlas, rec)["layers"][0]["facts"]]
+
+    assert labels({"d_out": q(90, "mm"), "length": q(10)}) == ["Diameter", "Length"]
+    assert labels({"r_out": q(1), "length": q(10)}) == ["Radius", "Length"]
+    for inner in ({"d_in": q(1)}, {"r_in": q(0.5)}):
+        assert "Outer diameter" in labels({"d_out": q(2), "length": q(10), **inner})
+    sphere = labels({"d_out": q(12)}, "sphere")
+    assert sphere == ["Diameter"]
+    envelope = built(atlas, record())["envelope"]["facts"]
+    assert [f["label"] for f in envelope] == ["Diameter", "Length"]
