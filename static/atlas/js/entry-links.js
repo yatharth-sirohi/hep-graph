@@ -13,7 +13,10 @@ function modelLinks(atlas, models, detectorIds, named) {
   return detectorIds.filter((id) => models[slugOf(id)] && atlas.detectors[id]).map((id) => ({
     slug: `model/${slugOf(id)}`,
     title: modelWords(models[slugOf(id)]),
-    hint: named ? atlas.detectors[id].name : models[slugOf(id)].size_text,
+    // No size here: a model is drawn from its paper's envelope, which can differ from the round
+    // figure on the card just above (ATLAS: 44 m in the paper, 46 m on the card).
+    hint: named ? atlas.detectors[id].name
+      : models[slugOf(id)].level === 'layered' ? 'Layer by layer, in 3D' : 'Its outline at true size, in 3D',
   }));
 }
 

@@ -42,7 +42,7 @@ jobs:
 
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -65,3 +65,14 @@ jobs:
           python -m hepgraph.server --port 8790 &
           timeout 30 sh -c 'until curl -sf http://127.0.0.1:8790/robots.txt > /dev/null; do sleep 1; done'
           node tests/browser_atlas_pages.cjs
+      # The calm first screen (its download and its words) and the 25 newcomer questions.
+      - name: First load, first screen and twenty-five newcomer questions
+        env:
+          HEPGRAPH_ASSET_RATE_LIMIT: "1000000"
+          HEP_URL: http://127.0.0.1:8791
+        run: |
+          python -m hepgraph.server --port 8791 &
+          timeout 30 sh -c 'until curl -sf http://127.0.0.1:8791/robots.txt > /dev/null; do sleep 1; done'
+          node tests/browser_atlas_first_load.cjs
+          node tests/browser_atlas_first_screen.cjs
+          node tests/browser_atlas_newcomer.cjs
