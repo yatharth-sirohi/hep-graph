@@ -388,6 +388,20 @@ def test_long_tables_are_thinned_and_hepdata_json_is_read():
     assert am.table_segments(body, "mass", "limit") == ([[[9.0, 1e-45], [10.0, 2e-45]]], 2, False)
 
 
+def test_a_hepdata_table_is_taken_from_cached_bytes_under_its_own_name(cache):
+    url = "https://www.hepdata.net/download/table/ins0000000/90%25%20CL/json"   # made up: nothing is fetched
+    body = json.dumps({"headers": [{"name": "sin2"}, {"name": "dm2"}],
+                       "values": [{"x": [{"value": "0.1"}], "y": [{"value": "1.5"}]},
+                                  {"x": [{"value": "0.2"}], "y": [{"value": "2.5"}]}]})
+    cache_page(cache, url, body, "application/json")
+    point = {"table": {"kind": "hepdata", "url": url, "licence": "not stated",
+                       "columns": {"x": "sin2", "y": "dm2"}}}
+    am.fill_curve(point, "p")
+    assert point["segments"] == [[[0.1, 1.5], [0.2, 2.5]]] and point["table"]["rows"] == 2
+    assert point["table"]["name"] == "90% CL"
+    assert point["table"]["sha256"] == hashlib.sha256(body.encode()).hexdigest()
+
+
 # ------------------------------------------------------------------- the sheet
 
 def test_the_sheet_has_one_checked_line_per_point(cache, data, tmp_path, capsys):

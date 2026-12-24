@@ -312,7 +312,7 @@
     "website": null
   },
   "map_id": "map:oak-ridge-national-laboratory",
-  "method": "OpenStreetMap way 907808191, named 'ORNL Spallation Neutron Source' (amenity=research_institute), fetched on 2026-09-18 through the Nominatim /lookup endpoint with polygon_geojson=1. Nodes kept verbatim, no simplification. The outline is the outer boundary of the whole SNS linac, ring and target complex (about 0.7 x 1.4 km). It does not locate any structure inside the complex, including the basement hallway 'Neutrino Alley'; `accuracy_m` is honestly widened to say so.",
+  "method": "OpenStreetMap way 907808191, named 'ORNL Spallation Neutron Source' (mapped as a research institute), read on 2026-09-18 through the Nominatim /lookup endpoint. Nodes kept verbatim, no simplification. The outline is the outer boundary of the whole SNS linac, ring and target complex (about 0.7 x 1.4 km). It does not locate any structure inside the complex, including the basement hallway 'Neutrino Alley'; The stated accuracy is widened to allow for that.",
   "name": "SNS accelerator and target complex outline",
   "notes": [
     "The outline stands for the whole SNS complex. Neutrino Alley, the hallway where COHERENT's detectors stand, is officially described as 164 feet (50 m) long with its closest point 'about 20 meters from the SNS target' (src:geo-ornl-neutrino-alley-qa), but no coordinate, OpenStreetMap element or published plan locates it inside the complex, so it is listed as not drawn."

@@ -1162,7 +1162,7 @@
     "website": null
   },
   "map_id": "map:fermilab",
-  "method": "Same plan-view path as geometry:fermilab-main-injector-ring (see its method for the derivation and the placement from the TDR site coordinates). The Recycler is 'a fixed energy machine of 8 GeV located on the top of the MI with the same circumference of 3.3 km' (src:fermilab-numi-beam-paper-2016) and the Main Injector and Recycler rings are 'installed in a common tunnel' (src:fermilab-geo-nagaitsev-pbar-recycler-mi-2014, Fig. 5), so one plan-view line stands for both machines. Not sourced and therefore not drawn: the Recycler's height within the enclosure and any local sideways offset of its beamline from the MI beamline. accuracy_m 8 is the MI placement accuracy.",
+  "method": "Same plan-view path as geometry:fermilab-main-injector-ring (see its method for the derivation and the placement from the TDR site coordinates). The Recycler is 'a fixed energy machine of 8 GeV located on the top of the MI with the same circumference of 3.3 km' (src:fermilab-numi-beam-paper-2016) and the Main Injector and Recycler rings are 'installed in a common tunnel' (src:fermilab-geo-nagaitsev-pbar-recycler-mi-2014, Fig. 5), so one plan-view line stands for both machines. Not sourced and therefore not drawn: the Recycler's height within the enclosure and any local sideways offset of its beamline from the MI beamline. A stated accuracy of 8 m is the MI placement accuracy.",
   "name": "Fermilab Recycler ring (same tunnel and plan-view path as the Main Injector)",
   "notes": [
     "Identical coordinates to geometry:fermilab-main-injector-ring are intentional: the two machines share one enclosure, exactly as geometry:lep-tunnel / geometry:lhc-tunnel-ring on map:cern.",

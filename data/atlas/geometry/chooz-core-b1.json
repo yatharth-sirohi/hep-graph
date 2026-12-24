@@ -61,7 +61,7 @@
   "geometry": {
     "confidence": "approximate",
     "locator": "OSM way 331249625 as of 2026-06-01T08:52:28Z",
-    "note": "Reactor containment building, named directly in OSM (building=yes, power=generator, generator:source=nuclear, generator:output:electricity=1500 MW).",
+    "note": "Reactor containment building, named directly in OSM (building, power: generator, generator source: nuclear, generator output electricity: 1500 MW).",
     "sources": [
       "src:geo-reactors-osm-chooz-reactors"
     ],
@@ -225,7 +225,7 @@
     "website": null
   },
   "map_id": "map:chooz",
-  "method": "OpenStreetMap way 331249625 (building=yes, name 'Chooz B1', power=generator, generator:source=nuclear), nodes kept verbatim from an Overpass extract.",
+  "method": "OpenStreetMap way 331249625 (building, name 'Chooz B1', power: generator, generator source: nuclear), nodes kept verbatim from an Overpass extract.",
   "name": "Chooz B1 reactor building",
   "notes": [
     "Centroid separation of B1 and B2 is 163.3 m against 160 m (arXiv:1905.10258) and 165 m (arXiv:2009.05515). The 2006 TDR map caption says 140 m, which the OSM unit footprints do not support (16 % off), so it is not used as a check. The footprints are whole nuclear-island buildings (~228 m span), not reactor-building domes, so the centroid is a proxy for the core axis good to a few tens of metres."

@@ -66,7 +66,7 @@
         "note": "Year precision only: bounded above by the 2023 PRL's statement that SND@LHC recorded pp collision data in 2022; no source consulted gives an exact installation/commissioning-complete date."
       },
       "label": "approved / construction / commissioning",
-      "locator": "INSPIRE experiment record 2032474, field date_approved",
+      "locator": "INSPIRE experiment record 2032474, approval date field",
       "note": "No separate proposal, construction-start or commissioning date was found; only the approval date is sourced. The operating interval below is sourced to arXiv:2305.09383 / PRL 131, 031802.",
       "sources": [
         "src:colliders-lhc-snd-lhc-inspire-experiment-record"
@@ -142,7 +142,7 @@
   "name": "SND@LHC",
   "notes": [
     "The official SND@LHC site is snd-lhc.web.cern.ch (checked 2026-10-25); home.cern/science/experiments/snd-lhc returns 404 and sndlhc.web.cern.ch does not resolve (checked 2026-10-25).",
-    "key_specs pseudo-rapidity coverage value is left as a bare label with a null quantity because pseudo-rapidity_coverage is a sourced-string (S) Appendix-A key, not a quantity; the value '7.2 < eta < 8.6' is instead carried on physics_goals/unique_capabilities above with its quote.",
+    "Key figures pseudo-rapidity coverage value is left as a bare label with a null quantity because pseudo-rapidity_coverage is a sourced-string (S) Appendix-A key, not a quantity; the value '7.2 < eta < 8.6' is instead carried on physics_goals/unique_capabilities above with its quote.",
     "The 2023 muon-neutrino-observation PRL is used only as timeline evidence for the 'active' interval; no results or technical documents are recorded for SND@LHC yet.",
     "SND@LHC has taken Run 3 data since 2022: the collaboration's 2023 PRL (arXiv:2305.09383, 'Observation of Collider Muon Neutrinos with the SND@LHC Experiment', PRL 131, 031802) states data were collected 'in 2022'. SND@LHC cannot record anything while the LHC is off for LS3, so its status is shutdown."
   ],

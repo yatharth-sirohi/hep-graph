@@ -14,7 +14,7 @@
       "end": "2001-03",
       "label": "operating",
       "locator": "detector/run description",
-      "note": "Start year only precision for the KARMEN 1 phase is stated in the fetched source.",
+      "note": "Start year only precision for the KARMEN 1 phase is stated in the source consulted.",
       "quote": "since 1990",
       "sources": [
         "src:karmen-prd-2002-numubar-nuebar-limits"
@@ -28,7 +28,7 @@
       "end": null,
       "label": "end of data taking",
       "locator": "detector/run description",
-      "note": "Terminal event; no fetched source gives a day-precision decommissioning date beyond 'March 2001'.",
+      "note": "Terminal event; no source consulted gives a day-precision decommissioning date beyond 'March 2001'.",
       "quote": "from February 1997 until March 2001",
       "sources": [
         "src:karmen-prd-2002-numubar-nuebar-limits"
@@ -70,7 +70,7 @@
   "status": "completed",
   "subsystems": [],
   "summary": {
-    "plain": "A rectangular tank holding 65 cubic metres of liquid scintillator, split into 512 separate cells and laced with gadolinium to catch neutrons, sitting 18 metres from the ISIS accelerator's beam stop.",
+    "plain": "A rectangular tank of liquid that flashes when particles hit, split into 512 cells and placed 18 metres from where the ISIS accelerator's beam stops.",
     "technical": "Rectangular high-resolution liquid-scintillation calorimeter, 56 t total mass, 65 m³ active liquid-scintillator volume (75% vol. paraffin oil, 25% vol. pseudocumene, 2 g/l PMP wavelength shifter) optically segmented into 512 independent central modules with gadolinium loading between module walls for thermal-neutron capture; located 17.7 m from the ISIS beam-stop target at 100 degrees to the proton beam."
   },
   "technology": {

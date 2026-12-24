@@ -12,7 +12,7 @@
   "geometry": {
     "confidence": "approximate",
     "locator": "OSM way 4372309 (version 40, last edited 2026-10-06T16:24:54Z), read from the OSM API 0.6 at 2026-10-25T10:37:03Z",
-    "note": "OpenStreetMap alone yields at most 'approximate'; no official boundary or acreage figure could be fetched to check the perimeter or area against (anl.gov returns HTTP 403 to every fetch).",
+    "note": "OpenStreetMap alone yields at most 'approximate'; no official boundary or acreage figure could be read to check the perimeter or area against (anl.gov returns HTTP 403 to every attempt to read it).",
     "sources": [
       "src:geo-argonne-osm-campus-boundary"
     ],
@@ -560,7 +560,7 @@
     "website": null
   },
   "map_id": "map:argonne-national-laboratory",
-  "method": "OpenStreetMap way 4372309, name 'Argonne National Laboratory' (barrier=fence, fence_type=chain_link, landuse=institutional, source=survey), used verbatim as the campus outline; nodes kept as fetched, no simplification.",
+  "method": "OpenStreetMap way 4372309, name 'Argonne National Laboratory' (mapped as a surveyed chain-link fence around institutional land), used verbatim as the campus outline; nodes kept as downloaded, no simplification.",
   "name": "Argonne National Laboratory campus boundary",
   "notes": [
     "The outline is a mapped fence/landuse polygon, not a cadastral survey boundary; it is a context shape and carries no claim about where the laboratory's legal property line runs."

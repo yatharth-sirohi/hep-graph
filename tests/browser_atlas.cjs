@@ -8,7 +8,7 @@ const playwright = require("playwright");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { openMenu, clickMenu, clickMode, openStart, openStartMore } = require("./browser_support/atlas_shell.cjs");
+const { openMenu, clickMenu, clickMode, openStart, openStartMore, openSection, openSections, openMapSections } = require("./browser_support/atlas_shell.cjs");
 
 const BROWSER_NAME = (process.env.HEP_BROWSER || "chromium").toLowerCase();
 const ENGINES = { chromium: playwright.chromium, firefox: playwright.firefox, webkit: playwright.webkit };
@@ -231,6 +231,8 @@ async function openResultsControls(page) {
     await page.locator(".search-result", { hasText: "DUNE" }).first().waitFor();
     await page.locator(".search-result", { hasText: duneLabel }).first().click();
     await page.locator("#detail-panel h2", { hasText: duneHeading }).waitFor();
+    assert.match(await page.locator("#detail-panel .record-card").innerText(), /1,?285 ?km\s+baseline/);
+    await openSection(page, "Key specifications");
     const panelText = await page.locator("#detail-panel").innerText();
     assert.match(panelText, /Baseline/);
     assert.match(panelText, /1285 ?km|1,285 ?km/);
@@ -613,12 +615,23 @@ async function openResultsControls(page) {
     assert.equal(topic.questionAfterHeading, true);
     assert.match(topic.questionText, /^Why do neutrinos change from one type into another/);
     assert.equal(topic.sections[0].title, "Experiments", JSON.stringify(topic.sections));
-    assert.equal(topic.sections[0].open, true);
+    assert.equal(topic.sections[0].open, false);
     const overview = topic.sections.find((section) => section.title === "Technical overview");
     assert.ok(overview && overview.open === false, "the technical overview is there, closed");
     assert.equal(topic.stray, 0, "the overview paragraph is no longer loose in the panel");
     assert.ok(topic.experimentLinks >= 20, `the list of experiments is the answer: ${topic.experimentLinks}`);
-    assert.ok(topic.experimentsTop < 400, `the experiments start on the first screen, got y=${topic.experimentsTop}`);
+    // The number of experiments is on the first screen, and pressing it opens the list.
+    const counted = p.locator('#detail-panel .record-card [data-key="experiments"] .rc-fact-btn');
+    const countedTop = (await counted.boundingBox()).y;
+    assert.ok(countedTop < 400, `the number of experiments is on the first screen, got y=${countedTop}`);
+    await counted.click();
+    const opened = await p.evaluate(() => ({
+      title: document.activeElement.textContent, open: document.activeElement.parentElement.open,
+      links: [...document.activeElement.parentElement.querySelectorAll("a")].filter((a) => a.getBoundingClientRect().height > 0).length,
+    }));
+    assert.match(opened.title, /^Experiments/);
+    assert.equal(opened.open, true);
+    assert.ok(opened.links >= 20, `opened, the list of experiments is shown: ${opened.links}`);
     // The camera shows the world, not the densest region of it: lit places in North
     // America, Europe and Asia are all on screen.
     await p.waitForTimeout(2500);
@@ -633,7 +646,9 @@ async function openResultsControls(page) {
     // How far does a neutrino beam travel? T2K, and the beam on the globe, 295 km.
     await p.goto(`${base}/atlas#/experiment/t2k`);
     await p.locator("#detail-panel h2").waitFor();
-    assert.match(await p.locator("#detail-panel .plain-summary").first().innerText(), /295 km/);
+    const lede = p.locator("#detail-panel .plain-summary").first();
+    if (!/295 km/.test(await lede.innerText())) await p.locator("#detail-panel .lede-more").click();
+    assert.match(await lede.innerText(), /295 km/);
     await ctx.close();
   });
 
@@ -670,6 +685,7 @@ async function openResultsControls(page) {
   await record("Collaboration mode shows institution dots on the globe", async () => {
     await page.locator(".collab-line .collab-link").first().click();
     await page.locator("#detail-panel h2", { hasText: "DUNE Collaboration" }).waitFor();
+    await openSection(page, "Membership");
     const panelText = await page.locator("#detail-panel").innerText();
     // Ontology amendment A19/A5 wording, sourced from the membership bundle's
     // own `counts.confirmed`/`counts.undated` — not the literal "0 confirmed
@@ -1106,6 +1122,7 @@ async function openResultsControls(page) {
     await page.goto(`${base}/atlas${dataTree}#/experiment/dune`);
     await page.locator("#detail-panel h2").waitFor();
     await page.waitForFunction(() => document.querySelectorAll("#detail-panel .kv-list dd").length > 0);
+    await openSections(page);
     const overflowing = await page.evaluate(() => {
       const panelRight = document.getElementById("detail-panel").getBoundingClientRect().right;
       return [...document.querySelectorAll("#detail-panel .kv-list dd")]
@@ -1847,6 +1864,7 @@ async function openResultsControls(page) {
         await p.goto(mapURL(extra), { waitUntil: "domcontentloaded" });
         await p.locator(".leaflet-container").waitFor({ timeout: 20000 });
         await p.locator("[data-feature-row], .map-section").first().waitFor({ timeout: 20000 });
+        await openMapSections(p);
         return { mapContext, p };
       };
 
@@ -2136,6 +2154,7 @@ async function openResultsControls(page) {
           p.setDefaultTimeout(30000);
           await p.goto(`${base}/atlas${dataTree}#/map/${slug}`, { waitUntil: "domcontentloaded" });
           await p.locator(".leaflet-container").waitFor({ timeout: 20000 });
+          await openMapSections(p, ["View"]);
           await p.waitForTimeout(1200);
           const info = await p.evaluate(() => {
             const m = window.__hepAtlasLocalMap;
@@ -2505,6 +2524,7 @@ async function openResultsControls(page) {
         // On a phone the layer list is a bottom sheet behind a header button
         // (js/phone.js); the feature rows are only reachable once it is open.
         await phone.locator("#phone-layers-btn").tap();
+        await openMapSections(phone, ["Features on this map"]);
         await phone.locator("[data-feature-row]").first().tap();
         await phone.locator("#map-drawer-title").waitFor({ timeout: 15000 });
         const sheet = await phone.locator(".map-drawer").boundingBox();
@@ -3205,6 +3225,7 @@ async function openResultsControls(page) {
       await p.goto(`${base}/atlas#/map/${slug}`, { waitUntil: "domcontentloaded" });
       await p.locator(".leaflet-container").waitFor({ timeout: 20000 });
       await p.locator(".map-section").first().waitFor({ timeout: 20000 });
+      await openMapSections(p);
       await p.waitForTimeout(1500);
       return { mapContext, p };
     };
@@ -3304,6 +3325,9 @@ async function openResultsControls(page) {
           const heading = document.querySelector("#detail-panel h2");
           return !!heading && !!document.querySelector("#detail-panel .result-lede") && window.location.pathname === `/atlas/result/${want}`;
         }, slug);
+        await page.locator('#detail-panel:not([aria-busy="true"])').waitFor();
+        await page.evaluate(() => document.querySelectorAll('#detail-panel details[data-title="Experiment"], #detail-panel details[data-title="Tested by"]')
+          .forEach((section) => { section.open = true; }));
         const seen = await page.evaluate(() => ({
           text: document.getElementById("detail-panel").innerText,
           lede: document.querySelector("#detail-panel .result-lede").textContent,
@@ -3337,14 +3361,17 @@ async function openResultsControls(page) {
         await page.goto(`${base}/atlas#/${route}`);
         await page.locator("#detail-panel h2").waitFor();
         await page.waitForFunction(() => /Placements|Detectors placed here/.test(document.getElementById("detail-panel").innerText));
+        await openSections(page);
         const text = await page.locator("#detail-panel").innerText();
         assert.doesNotMatch(text, /\[object Object\]/, `${route} prints an unformatted date object`);
       }
       await page.goto(`${base}/atlas#/detector/nd280`);
-      await page.locator("#detail-panel h2").waitFor();
+      await page.locator("#detail-panel h2", { hasText: "ND280" }).waitFor();
+      await openSection(page, "Placements");
       assert.match(await page.locator("#detail-panel").innerText(), /— Near \(c\. 2009–present\)/, "an approximate start reads as c. 2009");
       await page.goto(`${base}/atlas#/detector/ship`);
-      await page.locator("#detail-panel h2").waitFor();
+      await page.locator("#detail-panel h2", { hasText: "SHiP" }).waitFor();
+      await openSection(page, "Placements");
       assert.match(await page.locator("#detail-panel").innerText(), /— Main \(planned from 2033\)/, "a planned start is not 'present'");
     });
 
@@ -3517,6 +3544,7 @@ async function openResultsControls(page) {
 
     await record("A roster read from a paper says so and lists its institutions by country; an institution lists every collaboration it is known in", async () => {
       await page.goto(`${base}/atlas/collaboration/daya-bay`);
+      await page.locator("#detail-panel details.panel-section > summary", { hasText: /^Membership/ }).click();
       await page.locator("#detail-panel .membership-count").waitFor();
       assert.match(await page.locator("#detail-panel .membership-count").innerText(), /^\d+ institutions listed on a collaboration paper of \d{4}-\d{2}\. Others may have been members before or after it$/);
       assert.equal(await page.locator("#view-on-globe").isEnabled(), true, "the roster can be put on the globe");
@@ -3529,6 +3557,7 @@ async function openResultsControls(page) {
       await page.waitForFunction(() => /^\/atlas\/institution\/brookhaven/.test(window.location.pathname));
       const known = page.locator("#detail-panel details.panel-section", { has: page.locator("summary", { hasText: /^Collaborations/ }) });
       await known.waitFor();
+      await known.locator(":scope > summary").click();
       assert.match(await page.locator("#detail-panel").innerText(), /Membership in Daya Bay Collaboration/, "the one it was reached from is described");
       const rows = await known.locator("li").allInnerTexts();
       assert.ok(rows.length > 10 && rows.some((row) => /^Daya Bay Collaboration on a paper, \d{4}-\d{2}$/.test(row)), rows.slice(0, 5).join(" | "));
@@ -4069,6 +4098,10 @@ async function openResultsControls(page) {
 
     // 1. A researcher the Atlas names: its own rows show, and HEP Graph's failure is said, not hidden.
     await p.goto(viewURL(`#/view/person/${known.id}`));
+    // Under the researcher's record card the two sections start closed: open them.
+    for (const title of ["Where the Atlas places them", "In HEP Graph"]) {
+      await p.locator("details.pv-section > summary", { hasText: title }).click();
+    }
     await p.locator(".pv-table tbody tr").first().waitFor();
     assert.equal(await p.locator("#view-title").innerText(), known.name);
     assert.ok(await p.locator(".pv-table tbody tr").count() >= 1, "the Atlas's membership rows are listed");
@@ -5286,6 +5319,8 @@ async function openResultsControls(page) {
       // A topic lists the tours with a step about it; each opens at the first such step.
       await p.goto(`${base}/atlas#/topic/higgs-physics`);
       const link = p.locator(".topic-tours a", { hasText: higgs.name });
+      // The topic's sections start closed; its tours arrive after the panel is drawn.
+      await p.locator(".topic-tours details > summary").click();
       await link.waitFor();
       assert.match(await p.locator(".topic-tours").innerText(), /of 8 steps/);
       await link.click();

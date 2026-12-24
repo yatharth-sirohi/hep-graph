@@ -62,8 +62,8 @@
       "confidence": "verified",
       "end": "2004-05-12",
       "label": "proposed",
-      "locator": "INSPIRE experiment record 1126263, field date_proposed",
-      "note": "End = date_approved, only 8 days later.",
+      "locator": "INSPIRE experiment record 1126263, proposal date field",
+      "note": "End = approval date, only 8 days later.",
       "sources": [
         "src:colliders-lhc-lhcf-inspire-experiment-record"
       ],
@@ -75,8 +75,8 @@
       "confidence": "approximate",
       "end": "2009-11-23",
       "label": "approved / construction",
-      "locator": "INSPIRE experiment record 1126263, fields date_approved and date_started",
-      "note": "No distinct construction-start date was found; the interval runs from approval to the INSPIRE record's date_started (first collisions).",
+      "locator": "INSPIRE experiment record 1126263, approval date and start date fields",
+      "note": "No distinct construction-start date was found; the interval runs from approval to the INSPIRE record's start date (first collisions).",
       "sources": [
         "src:colliders-lhc-lhcf-inspire-experiment-record"
       ],
@@ -92,8 +92,8 @@
         "note": "Ends at the LHC-wide start of Long Shutdown 3 (June 2026); LHCf only records LHC beam particles, so it cannot be active while the LHC is off."
       },
       "label": "operating",
-      "locator": "INSPIRE experiment record 1126263, field date_started",
-      "note": "INSPIRE's date_completed field for this record is '9999', INSPIRE's own placeholder for 'not completed/ongoing' and not a real date, so it is not used. No source consulted gives LHCf's run-by-run schedule, so a single operating interval, ending at the start of Long Shutdown 3, is recorded instead of a richer run-by-run history.",
+      "locator": "INSPIRE experiment record 1126263, start date field",
+      "note": "INSPIRE's end date field for this experiment is '9999', INSPIRE's own placeholder for 'not completed/ongoing' and not a real date, so it is not used. No source consulted gives LHCf's run-by-run schedule, so a single operating interval, ending at the start of Long Shutdown 3, is recorded instead of a richer run-by-run history.",
       "sources": [
         "src:colliders-lhc-lhcf-inspire-experiment-record"
       ],
@@ -186,7 +186,7 @@
   ],
   "status": "shutdown",
   "summary": {
-    "plain": "LHCf uses two small detectors, 140 metres either side of CERN's ATLAS collision point, to study particles thrown almost exactly forward by LHC collisions -- data used to help interpret how cosmic rays create showers when they hit Earth's atmosphere.",
+    "plain": "LHCf measures particles flying almost straight ahead from LHC collisions, to help explain how cosmic rays create showers in Earth's atmosphere. It uses two small detectors, 140 metres either side of CERN's ATLAS collision point.",
     "technical": "Forward-physics/cosmic-ray-calibration experiment: two compact imaging sampling calorimeters (tungsten plates, plastic scintillator, position-sensitive sensors) at zero-degree collision angle, ±140 m from LHC interaction point 1, covering pseudo-rapidity > 8.4. Proposed and approved May 2004; operated (mainly during early low-luminosity periods of each LHC run) from first collisions (23 Nov 2009) through June 2026; off since CERN's Long Shutdown 3 began."
   },
   "topic_ids": [

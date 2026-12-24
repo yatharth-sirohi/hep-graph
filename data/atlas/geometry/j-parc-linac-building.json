@@ -11,7 +11,7 @@
   "feature_type": "building",
   "geometry": {
     "confidence": "approximate",
-    "locator": "OSM way 553984823, timestamp_osm_base 2026-09-18T22:24:35Z",
+    "locator": "OSM way 553984823, map data as of 2026-09-18T22:24:35Z",
     "note": "OpenStreetMap building footprint alone; source-rank 11 caps confidence at approximate.",
     "sources": [
       "src:geo-jparc-osm-linac-building"
@@ -184,7 +184,7 @@
     "website": null
   },
   "map_id": "map:j-parc",
-  "method": "OpenStreetMap building footprint way 553984823, name 'J-PARC リニアック棟' / 'J-PARC LINAC Buildin[g]' (building=industrial, amenity=laboratory), used verbatim.",
+  "method": "OpenStreetMap building footprint way 553984823, name 'J-PARC リニアック棟' / 'J-PARC LINAC Buildin[g]' (building: industrial, amenity: laboratory), used verbatim.",
   "name": "J-PARC LINAC building",
   "notes": [
     "The footprint's own measured span is about 333 m, close to the accelerator record's sourced length ('about 300 m'), but a building footprint (which includes support and access space beyond the beam line) is a different measurement from the beam's own length, so no length check is asserted."

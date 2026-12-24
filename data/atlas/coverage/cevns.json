@@ -7,7 +7,7 @@
     "missing_fields": [
       "exact CsI[Na]/CENNS-10/germanium/NaI installation dates (only bounded/approximate dates sourced, not exact)",
       "collaboration leadership (spokesperson etc.; not sourced)",
-      "collaboration member_count headcount (only institution_count=21, country_count=4 sourced)"
+      "collaboration the number of members (only the numbers of institutions, 21, and of countries, 4, are sourced)"
     ],
     "name": "COHERENT",
     "notes": "Full-depth records: experiment, 4 detectors (CsI[Na] 14.6 kg, CENNS-10 LAr 22 kg, Ge-Mini 17.6 kg / 8x2.2kg, NaI[Tl] 185 kg), collaboration (21 institutions/4 countries, formed 2013), 4 major results with verbatim titles (2017 observation, 2021 argon, 2022 CsI full dataset, 2024 germanium evidence), 1 technical document (2015 proposal arXiv:1509.08702), INSPIRE experiment recid 1486780 sourced. The host facility, site and accelerator are facility:oak-ridge-national-laboratory, site:ornl-sns-neutrino-alley and accelerator:sns.",
@@ -22,8 +22,8 @@
     "experiment_id": "experiment:conus",
     "facility": "Brokdorf NPP (2018-2023) / Leibstadt NPP (from 2023)",
     "missing_fields": [
-      "collaboration formation date (not stated in any fetched source)",
-      "collaboration membership counts (no official collaboration page found/fetched)",
+      "collaboration formation date (not stated in any source consulted)",
+      "collaboration membership counts (no official collaboration page found/read)",
       "official CONUS/CONUS+ website (not located; plausible MPIK URLs 404'd)",
       "INSPIRE experiment record (searched inspirehep.net/api/experiments; zero results)",
       "exact Brokdorf data-taking start date (no primary source gives a day; the CONUS 2026 paper gives the period as 2018 to 2022; left null)"
@@ -41,9 +41,9 @@
     "experiment_id": "experiment:nucleus",
     "facility": "Chooz nuclear power plant (very-near site)",
     "missing_fields": [
-      "distance from the Chooz reactor core (collaboration says only 'very near'; no fetched source gives a number)",
+      "distance from the Chooz reactor core (collaboration says only 'very near'; no source consulted gives a number)",
       "precise site coordinate (a campus-level Chooz plant point is used instead)",
-      "collaboration formation date and membership counts (no official page found/fetched)",
+      "collaboration formation date and membership counts (no official page found/read)",
       "official website and INSPIRE experiment record (not recorded)"
     ],
     "name": "NUCLEUS",
@@ -60,12 +60,12 @@
     "facility": "ILL Grenoble",
     "missing_fields": [
       "precise final-array mass (only qualitative 'kg-scale' sourced for the full CryoCube; 126 g sourced for the mini-CryoCube commissioning module actually characterized)",
-      "collaboration formation date and membership counts (no official page found/fetched)",
+      "collaboration formation date and membership counts (no official page found/read)",
       "official website and INSPIRE experiment record (not found)",
       "precise detector-hall coordinate (a campus-level ILL point is used instead)"
     ],
     "name": "Ricochet",
-    "notes": "Status independently verified against a fetched 2025 primary source (arXiv:2507.22751, mini-CryoCube commissioning). facility:ill-grenoble and site:ill-grenoble-reactor-hall created here with a campus-level, approximate coordinate (the OpenStreetMap reactor-hall centroid, 45.206099, 5.692848) and a 1967 founding interval (ILL's own historical overview: 19 January 1967). Detector 8.8 m from the 58 MW reactor core (arXiv:2208.01760).",
+    "notes": "Status independently verified against a 2025 primary source (arXiv:2507.22751, mini-CryoCube commissioning). facility:ill-grenoble and site:ill-grenoble-reactor-hall created here with a campus-level, approximate coordinate (the OpenStreetMap reactor-hall centroid, 45.206099, 5.692848) and a 1967 founding interval (ILL's own historical overview: 19 January 1967). Detector 8.8 m from the 58 MW reactor core (arXiv:2208.01760).",
     "owner": "cevns",
     "priority": 4,
     "researched": "partial",

@@ -33,7 +33,7 @@ import * as loader from './loader.js';
 import { activeViewExportState, refreshExportButton as refreshHeaderButton } from './export-lazy.js';
 import { cssToken } from './globeicons.js';
 import {
-  kindLabel, regionName, statusForTimeline, timelineAbsenceReason, titleCase, quantityText,
+  kindLabel, regionName, statusForTimeline, timelineAbsenceReason, titleCase, specLabel, quantityText,
 } from './model.js';
 import {
   makeTransform, canvasX, canvasY, intersects, isShown, effectiveOpacity, paintBox,
@@ -1240,12 +1240,13 @@ const NOT_BUILT = { proposed: 'proposed', planned: 'planned', approved: 'approve
 const STATUS_NOTE = { construction: 'under construction', commissioning: 'commissioning' };
 
 function specRows(facility) {
-  const own = Object.entries(facility.specs || {}).map(([key, value]) => [titleCase(key), quantityText(value)]);
+  const own = Object.entries(facility.specs || {}).map(([key, value]) => [specLabel(key), quantityText(value)]);
   if (own.length) return { rows: own, proposed: [], note: '' };
   // An accelerator laboratory records its numbers on its accelerators.
   const accelerators = (facility.accelerator_ids || []).map((id) => env.atlas.accelerators[id]).filter(Boolean)
     .filter((a) => !['decommissioned', 'completed', 'cancelled'].includes(a.status));
-  const label = (key) => SPEC_WORDS[key] || titleCase(key).toLowerCase();
+  // Lower-cased inside a sentence-like list; abbreviations such as TPC keep their capitals.
+  const label = (key) => SPEC_WORDS[key] || specLabel(key).replace(/\b[A-Z][a-z]+/g, (word) => word.toLowerCase());
   const specText = (a) => Object.entries(a.specs || {}).slice(0, 3).map(([key, value]) => `${label(key)} ${quantityText(value)}`).join('; ');
   const rows = accelerators.filter((a) => !NOT_BUILT[a.status])
     .map((a) => [STATUS_NOTE[a.status] ? `${a.name} (${STATUS_NOTE[a.status]})` : a.name, specText(a)])

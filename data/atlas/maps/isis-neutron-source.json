@@ -70,7 +70,7 @@
     {
       "backlog": "Needs the surveyed positions of the ISIS target and proton beam axis in site coordinates (an ISIS/RAL civil drawing or a KARMEN technical paper with a site plan), then the sourced 17.7 m / 100 degree offset places the detector. Until then the KARMEN bunker cannot be located.",
       "entity_id": "detector:karmen",
-      "reason": "KARMEN sat 17.7 m from the ISIS target at 100 degrees to the proton beam (KARMEN detector description). The ISIS target and beam direction have no sourced coordinates, the site point is campus-grade (1500 m), and the KARMEN bunker was a 1990-2001 installation that no fetched source or OSM element places; a position derived from the campus point would be invented geometry.",
+      "reason": "KARMEN sat 17.7 m from the ISIS target at 100 degrees to the proton beam (KARMEN detector description). The ISIS target and beam direction have no sourced coordinates, the site point is campus-grade (1500 m), and the KARMEN bunker was a 1990-2001 installation that no source consulted or OSM element places; a position derived from the campus point would be invented geometry.",
       "sources": [
         "src:karmen-prd-2002-numubar-nuebar-limits"
       ],

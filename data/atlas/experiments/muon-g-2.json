@@ -37,7 +37,7 @@
       "end": "2010-01",
       "label": "experiment proposed",
       "locator": "INSPIRE experiment record 1108252, metadata.date_proposed",
-      "note": "Start is the 'date_proposed' field of the INSPIRE experiment record. The interval ends in January 2010, where the next interval (approval, from the record's 'date_approved' field) begins.",
+      "note": "Start is the proposal date field of the INSPIRE experiment record. The interval ends in January 2010, where the next interval (approval, from the record's approval date field) begins.",
       "sources": [
         "src:muons-inspire-experiment-muon-g2"
       ],
@@ -50,7 +50,7 @@
       "end": "2013",
       "label": "experiment approved",
       "locator": "INSPIRE experiment record 1108252, metadata.date_approved",
-      "note": "'date_approved' field of the INSPIRE experiment record. End date capped at the start of the ring-relocation/construction interval below so it does not bleed into the later, separately-documented 2014-08..2017-04 gap (during which the ring was known to be under physical reassembly, not merely 'approved').",
+      "note": "Approval date field of the INSPIRE experiment record. End date capped at the start of the ring-relocation/construction interval below so it does not bleed into the later, separately-documented 2014-08..2017-04 gap (during which the ring was known to be under physical reassembly, not merely 'approved').",
       "sources": [
         "src:muons-inspire-experiment-muon-g2"
       ],
@@ -77,7 +77,7 @@
       "confidence": "verified",
       "end": "2018-04",
       "label": "experiment startup / commissioning",
-      "note": "Independent verification (2026-09-17) found that INSPIRE experiment record 1108252's own metadata.date_started field states 2017-01-31, five months before this press-release-sourced 'started up' date of 2017-05-31. Both are recorded here rather than silently reconciled: the two fields plausibly describe different milestones (e.g. a formal/administrative project start vs. the narrower first-beam 'started up' event the press release describes), and no source fetched resolves which. The more specific, narratively-dated press-release quote is kept as this interval's start.",
+      "note": "Independent verification (2026-09-17) found that INSPIRE experiment record 1108252's own metadata.date_started field states 2017-01-31, five months before this press-release-sourced 'started up' date of 2017-05-31. Both are recorded here rather than silently reconciled: the two fields plausibly describe different milestones (e.g. a formal/administrative project start vs. the narrower first-beam 'started up' event the press release describes), and no source consulted resolves which. The more specific, narratively-dated press-release quote is kept as this interval's start.",
       "quote": "After years of significant upgrades and improvements, the Fermilab Muon g-2 experiment started up on May 31, 2017.",
       "sources": [
         "src:muons-news-fnal-2025-final-result"
@@ -148,7 +148,7 @@
   "links": {
     "website": {
       "confidence": "verified",
-      "note": "muon-g-2.fnal.gov itself returned HTTP 403 to every fetch attempt on 2026-09-17; the URL is confirmed as the experiment's own domain by Fermilab's own press coverage and the INSPIRE experiment record, both of which were read.",
+      "note": "muon-g-2.fnal.gov itself returned HTTP 403 to every attempt to read it on 2026-09-17; the URL is confirmed as the experiment's own domain by Fermilab's own press coverage and the INSPIRE experiment record, both of which were read.",
       "sources": [
         "src:muons-news-fnal-2025-final-result"
       ],
@@ -160,7 +160,7 @@
   "notes": [
     "Lineage: Muon g-2 (Fermilab E989) is the direct scientific and instrumental successor to the Brookhaven National Laboratory E821 experiment -- it reuses E821's actual storage ring magnet, moved from BNL to Fermilab in 2013 (src:muons-news-fnal-2025-final-result; src:muons-arxiv-1501-06858, TDR abstract: 'a factor-of-four more precisely than was done in E821 at the Brookhaven National Laboratory AGS ... using the muon storage ring built at BNL and now relocated to Fermilab'). The Atlas has no record for E821 yet, so this lineage is stated here in prose rather than as a link to a record.",
     "Collaboration membership counts (nearly 176 scientists, 34 institutions, seven countries) are recorded on collaboration:muon-g-2 from the same 2025 Fermilab press release used for the final-result quotes; they are dated to that release (2025-06), not a live figure.",
-    "external.inspire_experiment (1108252) is sourced from the INSPIRE experiments API record (legacy_name FNAL-E-0989), fetched directly at https://inspirehep.net/api/experiments?q=muon%20g-2%20fermilab and confirmed at https://inspirehep.net/api/experiments/1108252."
+    "external.inspire_experiment (1108252) is sourced from the INSPIRE experiments API record (legacy_name FNAL-E-0989), read directly at https://inspirehep.net/api/experiments?q=muon%20g-2%20fermilab and confirmed at https://inspirehep.net/api/experiments/1108252."
   ],
   "physics_goals": [
     {
@@ -188,7 +188,7 @@
   ],
   "status": "completed",
   "summary": {
-    "plain": "An experiment at Fermilab that stored muons in a 14-metre magnetic ring and watched them wobble, to measure one of their properties (called g-2) more precisely than ever and test whether unknown particles are secretly tugging on it.",
+    "plain": "This Fermilab experiment watched particles called muons wobble in a 14-metre magnetic ring, to test whether unknown particles are secretly tugging on them. The wobble measures a property called g-2, more precisely than ever before.",
     "technical": "Fermilab E989: reuses the BNL E821 superconducting muon storage ring (7.112 m orbit radius, 1.45 T superferric field), relocated from Brookhaven in 2013, to remeasure the muon anomalous magnetic moment aμ with higher statistics and reduced systematics than E821. Data-taking ran Runs 1-6, April 2018 to May 2023; the final combined result reached 127 ppb precision."
   },
   "topic_ids": [

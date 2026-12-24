@@ -56,7 +56,7 @@
       "end": null,
       "label": "operations",
       "locator": "DPF 2026 slides, slide 8 (20-24 July 2026)",
-      "note": "'Operations later that year' (official page, 2023); the PICO home page (capture of 31 December 2025) says the collaboration is 'operating the PICO-40L instrument' and the DPF 2026 talk (July 2026) says 'running since 2023'. Month not published.",
+      "note": "'Operations later that year' (official page, 2023); the DPF 2026 talk (July 2026) says 'running since 2023'. Month not published.",
       "quote": "Located at SNOLAB, running since 2023",
       "sources": [
         "src:pico-dpf2026-talk",
@@ -146,32 +146,32 @@
       "confidence": "verified",
       "dimension": "mass",
       "display": "approximately 70 kg",
-      "locator": "PICO home page (Internet Archive capture of 31 December 2025)",
-      "note": "",
-      "quote": "Presently, the collaboration is operating the PICO-40L instrument, a bubble chamber filled with approximately 70 kg of C3F8.",
+      "locator": "PICO home page, detector card \"PICO-40L\"",
+      "note": "A design figure: the page says what the chamber is designed for.",
+      "quote": "A bubble chamber designed for a target of approximately 70 kg of C₃F₈.",
       "sources": [
         "src:pico-official-site-home"
       ],
       "unit": "kg",
       "value": 70,
-      "verified_at": "2026-10-26"
+      "verified_at": "2026-12-22"
     },
     "target_medium": {
       "confidence": "verified",
-      "locator": "PICO home page (Internet Archive capture of 31 December 2025)",
+      "locator": "PICO home page, detector card \"PICO-40L\"",
       "note": "",
-      "quote": "a bubble chamber filled with approximately 70 kg of C3F8",
+      "quote": "A bubble chamber designed for a target of approximately 70 kg of C₃F₈.",
       "sources": [
         "src:pico-official-site-home"
       ],
       "value": "C3F8 (superheated)",
-      "verified_at": "2026-10-26"
+      "verified_at": "2026-12-22"
     }
   },
   "status": "active",
   "subsystems": [],
   "summary": {
-    "plain": "A bubble chamber with two nested quartz jars, upright above its bellows so that no water touches the dark-matter target; cameras and microphones record each bubble.",
+    "plain": "A dark matter detector with two nested quartz jars of superheated liquid, whose cameras and microphones record each bubble a particle might make.",
     "technical": "Right-side-up design: two concentric nested quartz jars, bellows, mineral-oil hydraulic fluid, ~70 kg C3F8, a thermal system with a temperature gradient across the bellows, 4 cameras, 12 piezoelectric transducers, 2 Dytran pressure transducers; in the water tank of the former PICO-60 location at SNOLAB."
   },
   "technology": {

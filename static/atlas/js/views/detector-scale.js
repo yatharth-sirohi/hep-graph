@@ -623,7 +623,7 @@ function fillMethod(el, { lineup, skipped, total, link, loader, table, getDestro
       .map((label) => h('th', { scope: 'col' }, label)))),
     h('tbody', {}, rows.map((row) => h('tr', { 'data-detector': row.detectorId, 'data-spec': row.spec.key }, [
       h('th', { scope: 'row' }, link(row.entry)),
-      h('td', { 'data-label': 'Dimension' }, [row.what, h('div', { class: 'ds-spec-key' }, `specs.${row.spec.key}`)]),
+      h('td', { 'data-label': 'Dimension' }, row.what),
       h('td', { class: 'bs-num', 'data-label': 'Value' }, mText(row.spec)),
       h('td', { class: 'ds-cite', 'data-cite': `${row.detectorId}|${row.spec.key}`, 'data-label': 'Source and locator' }, 'Loading the source…'),
       h('td', { class: 'ds-quote', 'data-quote': `${row.detectorId}|${row.spec.key}`, 'data-label': 'Quoted from the source' }, ''),
@@ -631,7 +631,7 @@ function fillMethod(el, { lineup, skipped, total, link, loader, table, getDestro
   ]));
   put(el,
     h('p', { class: 'ds-method-intro' }, [
-      'Every size on this page is a number in a detector record’s sourced `specs`; the code only chooses a shape and which numbers are its width and height. ',
+      'Every size on this page is a sourced number from a detector’s record; the page only chooses a shape and which numbers are its width and height. ',
       'The table gives each number beside the sentence its source uses, so it can be checked against the source.',
     ]),
     h('h3', {}, 'How it is drawn'),

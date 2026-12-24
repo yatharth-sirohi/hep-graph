@@ -36,7 +36,7 @@
   "feature_type": "beamline",
   "geometry": {
     "confidence": "verified",
-    "locator": "OSM way 1019815058, timestamp_osm_base 2026-09-18T22:24:35Z; T2K NIM paper (arXiv:1106.1238) Section 3.1/3.2 and Figure 6",
+    "locator": "OSM way 1019815058, map data as of 2026-09-18T22:24:35Z; T2K NIM paper (arXiv:1106.1238) Section 3.1/3.2 and Figure 6",
     "note": "Confidence 'verified' rests on the passing length check against the T2K instrumentation paper's own sectional lengths (rank 5).",
     "sources": [
       "src:geo-jparc-osm-neutrino-beamline",
@@ -108,10 +108,10 @@
     "website": null
   },
   "map_id": "map:j-parc",
-  "method": "OpenStreetMap way 1019815058, name 'Neutrino Beamline' (access=private, highway=corridor, indoor=yes, level=-1, tunnel=yes), an indoor-mapped access corridor running from the Main Ring extraction point, through the primary beamline (preparation section, arc, final focusing) to the target station and into the start of the decay volume; nodes kept verbatim, no simplification.",
+  "method": "OpenStreetMap way 1019815058, name 'Neutrino Beamline' (access: private, highway: corridor, indoor, level: -1, tunnel), an indoor-mapped access corridor running from the Main Ring extraction point, through the primary beamline (preparation section, arc, final focusing) to the target station and into the start of the decay volume; nodes kept verbatim, no simplification.",
   "name": "J-PARC neutrino primary+secondary beamline, tunnel",
   "notes": [
-    "Expected value (334 m) is this record's own sum of the paper's sub-section lengths, not a single quoted total; tolerance widened to 4% for the same indoor-corridor-tracing reason as the Main Ring tunnel.",
+    "Expected value (334 m) is the Atlas's own sum of the paper's sub-section lengths, not a single quoted total; tolerance widened to 4% for the same indoor-corridor-tracing reason as the Main Ring tunnel.",
     "This tunnel traces the beam's actual 'on-axis' path. It is NOT the great-circle line to Super-Kamiokande: T2K deliberately points the beam 2.5 degrees off that line (see geometry:j-parc-neutrino-direction-line, drawn separately and labelled 'inferred direction')."
   ],
   "osm": {

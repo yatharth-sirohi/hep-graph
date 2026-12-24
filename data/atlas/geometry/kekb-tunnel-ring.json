@@ -36,7 +36,7 @@
   "feature_type": "ring",
   "geometry": {
     "confidence": "verified",
-    "locator": "OSM way 138322704, timestamp_osm_base 2026-09-18T22:22:35Z; Akai, Furukawa & Koiso, 'SuperKEKB Collider', NIM A (2018), Table 1",
+    "locator": "OSM way 138322704, map data as of 2026-09-18T22:22:35Z; Akai, Furukawa & Koiso, 'SuperKEKB Collider', NIM A (2018), Table 1",
     "note": "Confidence 'verified' rests on the passing circumference check against the official machine-parameter table (rank 10).",
     "sources": [
       "src:geo-kek-osm-kekb-ring",
@@ -272,7 +272,7 @@
     "website": null
   },
   "map_id": "map:kek",
-  "method": "OpenStreetMap way 138322704, name 'KEKB加速器' / 'KEKB (accelerator)' (man_made=particle_accelerator, tunnel=yes, layer=-1, area=no, highway=footway); a closed way (area=no, so read as a ring LineString, not a polygon); nodes kept verbatim, no simplification.",
+  "method": "OpenStreetMap way 138322704, name 'KEKB加速器' / 'KEKB (accelerator)' (mapped as a particle accelerator in an underground tunnel); a closed line, read as a ring and not as a filled area; nodes kept verbatim, no simplification.",
   "name": "KEKB storage ring, tunnel",
   "notes": [
     "The feature follows the KEKB accelerator's own timeline (1998 to 2010-06-30). The ring tunnel physically predates 1998 (KEKB was built by rebuilding the earlier TRISTAN tunnel), but no source consulted (checked 2026-09-18) gives a construction-start date for that reuse, so no earlier start is asserted.",

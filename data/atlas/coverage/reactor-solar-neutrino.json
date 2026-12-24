@@ -5,7 +5,7 @@
     "experiment_id": "experiment:daya-bay",
     "facility": "Daya Bay Reactor Neutrino Laboratory",
     "missing_fields": [
-      "hall-specific coordinates (near/near/far) -- official site dayabay.ihep.ac.cn timed out on every fetch; one shared campus/approximate point used for all three halls",
+      "hall-specific coordinates (near/near/far) -- official site dayabay.ihep.ac.cn timed out on every attempt; one shared campus/approximate point used for all three halls",
       "overburden/depth per hall",
       "official membership counts (no official count found; the institution count is taken from the author-list affiliations of the final oscillation paper and labelled as such)",
       "leadership"
@@ -99,7 +99,7 @@
     "missing_fields": [
       "official membership counts and leadership beyond the two named founders",
       "exact overburden reconciliation (site average ~1400 m rock vs this experiment's own 3800 m.w.e. figure)",
-      "significance sigma for the CNO result (abstract states 'high statistical significance' without a number in what was fetched)"
+      "significance sigma for the CNO result (abstract states 'high statistical significance' without a number in what was read)"
     ],
     "name": "Borexino",
     "notes": "Mandatory bar plus 2 non-flagship bonus results written: experiment/detector/collaboration/2 results (2014 pp measurement, 2020 CNO evidence, both verbatim quotes) validated clean. Referenced existing facility:lngs/site:lngs-hall-c; did not create facility/site files.",

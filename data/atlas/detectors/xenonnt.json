@@ -31,7 +31,7 @@
       "confidence": "approximate",
       "end": "2021-07-06",
       "label": "start of operation / commissioning",
-      "note": "The official site says operation started in 2020; INSPIRE's experiment record gives date_started 2021-07-06, used here as the end of commissioning and the start of the science-operations interval below.",
+      "note": "The official site says operation started in 2020; INSPIRE's experiment record gives start date 2021-07-06, used here as the end of commissioning and the start of the science-operations interval below.",
       "quote": "XENONnT started its operation with about 8.6 tonnes of xenon in 2020.",
       "sources": [
         "src:dm-noble-liquid-xenon-official-history",
@@ -49,8 +49,8 @@
         "display": "before the summer-2025 upgrade"
       },
       "label": "science operations",
-      "locator": "start: INSPIRE experiment record, field date_started; end: ATHEXIS 2026 and LIDINE 2026 talk abstracts",
-      "note": "Start = the date_started field of INSPIRE's experiment record (6 July 2021). The Nikhef slides of May 2026 list science runs SR0, SR1 and SR2 before the upgrade. The date of the last science-run data is not given by any source consulted, and the end is year precision: it is set to the 2025 detector upgrade, which the collaboration says was 'carried out in summer 2025' (LIDINE 2026 abstract), after which 'the experiment began its new commissioning phase in 2026' (ATHEXIS 2026 abstract). The last science data may predate the upgrade.",
+      "locator": "start: INSPIRE experiment record, start date field; end: ATHEXIS 2026 and LIDINE 2026 talk abstracts",
+      "note": "Start = the start date field of INSPIRE's experiment record (6 July 2021). The Nikhef slides of May 2026 list science runs SR0, SR1 and SR2 before the upgrade. The date of the last science-run data is not given by any source consulted, and the end is year precision: it is set to the 2025 detector upgrade, which the collaboration says was 'carried out in summer 2025' (LIDINE 2026 abstract), after which 'the experiment began its new commissioning phase in 2026' (ATHEXIS 2026 abstract). The last science data may predate the upgrade.",
       "sources": [
         "src:dm-noble-liquid-xenonnt-inspire-experiment",
         "src:currency-xenonnt-athexis-2026-abstract",
@@ -238,7 +238,7 @@
   "status": "commissioning",
   "subsystems": [],
   "summary": {
-    "plain": "A tank of nearly six tonnes of liquid xenon, watched by light sensors, that records the tiny flash made if a dark matter particle -- or a neutrino -- bumps into a xenon atom. It is the enlarged, cleaner successor to the XENON1T detector, in the same underground hall in Italy.",
+    "plain": "A tank of nearly six tonnes of liquid xenon in Italy, watched by light sensors for the tiny flash made if a dark matter particle or a neutrino hits a xenon atom.",
     "technical": "Dual-phase (two-phase) xenon TPC, 8.5 t total / 5.9 t active liquid xenon, in LNGS Hall B. Upgrade of the XENON1T detector, reusing its water shield; adds a cryogenic radon-distillation column and a dedicated neutron veto."
   },
   "technology": {

@@ -286,12 +286,17 @@
       },
       "claims": [
         {
-          "covers": "PandaX-4T was located 2400 m underground at the Jinping site in Sichuan",
+          "covers": "PandaX-4T sat in a hall of the China Jinping Underground Laboratory",
           "field": "facility_roles.facility:cjpl",
           "ref": "experiment:pandax-4t"
         },
         {
-          "covers": "It was commissioned in 2021 and started data taking then",
+          "covers": "under about 2400 m of rock",
+          "field": "depth",
+          "ref": "site:cjpl-ii"
+        },
+        {
+          "covers": "Its commissioning run began in November 2020",
           "field": "intervals.commissioning run",
           "ref": "experiment:pandax-4t"
         },
@@ -303,7 +308,7 @@
       ],
       "id": "jinping",
       "select": "experiment:pandax-4t",
-      "text": "PandaX-4T was located 2400 m underground at the Jinping site in Sichuan. It was commissioned in 2021 and started data taking then, with a design of 6 tonnes of xenon in total and a 4 tonne sensitive target.",
+      "text": "PandaX-4T sat in a hall of the China Jinping Underground Laboratory, under about 2400 m of rock. Its commissioning run began in November 2020, with a design of 6 tonnes of xenon in total and a 4 tonne sensitive target.",
       "title": "Jinping: 2400 m of rock",
       "year": 2022
     },
@@ -347,16 +352,16 @@
       ],
       "id": "five-labs",
       "question": {
-        "prompt": "Look for the trend between overburden and muon flux on the chart. Predict: would more rock above a detector usually mean more or fewer cosmic-ray muons?",
         "answer": "Fewer cosmic-ray muons: SNOLAB is a deep underground laboratory which uses the 2 km of rock overburden to filter out cosmic-ray muons.",
         "claims": [
           {
             "covers": "SNOLAB is a deep underground laboratory which uses the 2 km of rock overburden to filter out cosmic-ray muons",
             "field": "facility_roles.facility:snolab",
-            "ref": "experiment:deap-3600",
-            "in": "answer"
+            "in": "answer",
+            "ref": "experiment:deap-3600"
           }
         ],
+        "prompt": "Look for the trend between overburden and muon flux on the chart. Predict: would more rock above a detector usually mean more or fewer cosmic-ray muons?",
         "worked_example": {
           "answer": "Soudan: 2070 ÷ 705 ≈ 2.9. SURF: 4300 ÷ 1478 ≈ 2.9. SNOLAB: 6000 ÷ 2039 ≈ 2.9. At all three sites each metre of depth counts for about 2.9 m.w.e.",
           "calculation": [
@@ -456,11 +461,11 @@
       "select": "topic:direct-dark-matter-detection",
       "text": "Soudan lies 705 m underground, Gran Sasso has a 1400 metre-rock thickness above it, SURF is 1478 m down, SNOLAB has 2 km of rock overburden and Jinping 2400 m.",
       "title": "Five laboratories, five depths",
-      "year": 2022,
       "view": {
-        "name": "underground",
-        "arg": ""
-      }
+        "arg": "",
+        "name": "underground"
+      },
+      "year": 2022
     }
   ],
   "summary": "Visit five underground laboratories, from Soudan in Minnesota to Jinping in Sichuan, to see why dark matter searches go deep and what they found.",

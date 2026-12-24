@@ -68,7 +68,7 @@
       "end": null,
       "label": "RHIC 25th and final run ends",
       "locator": "BNL Newsroom, \"A Smashing Success: Relativistic Heavy Ion Collider Wraps up Final Collisions\", 2026-02",
-      "note": "Marks the end of RHIC operations in the 25th and final run. BNL states the RHIC science mission continues 'until we analyze all the data and publish all the papers.' BNL, 13 April 2026: STAR, \"which captured the first collisions at the Relativistic Heavy Ion Collider (RHIC) in 2000 and ran through every RHIC run until Feb. 6, 2026, will be taken apart to make way for the new ePIC detector being designed and constructed for the Electron-Ion Collider\"; the STAR interaction region becomes the site of ePIC. Disassembly is part of a six-year removal programme begun 13 April 2026; no source fetched reports that STAR's disassembly has started, so the status stays completed (operations ended), not decommissioned.",
+      "note": "Marks the end of RHIC operations in the 25th and final run. BNL states the RHIC science mission continues 'until we analyze all the data and publish all the papers.' BNL, 13 April 2026: STAR, \"which captured the first collisions at the Relativistic Heavy Ion Collider (RHIC) in 2000 and ran through every RHIC run until Feb. 6, 2026, will be taken apart to make way for the new ePIC detector being designed and constructed for the Electron-Ion Collider\"; the STAR interaction region becomes the site of ePIC. Disassembly is part of a six-year removal programme begun 13 April 2026; no source consulted reports that STAR's disassembly has started, so the status stays completed (operations ended), not decommissioned.",
       "quote": "crashed into one another at nearly the speed of light inside the collider's two house-sized particle detectors, STAR and sPHENIX.",
       "sources": [
         "src:heavy-ions-rhic-final-collisions-2026",
@@ -139,8 +139,8 @@
   },
   "name": "STAR",
   "notes": [
-    "The STAR detector overview paper cited at NIM A499 (2003) 624-632 (src:heavy-ions-star-detector-overview-inspire) could not be read in full (no arXiv eprint listed, journal page not fetchable), so the numeric key specifications are quoted from the companion STAR TPC subsystem paper in the same NIM A499 (2003) volume, which was read. The overview paper is retained as an identity/detector-paper citation only (locator, no quote).",
-    "STAR magnet field strength (commonly reported elsewhere as approx. 0.5 T) is not recorded: no source consulted gave it verbatim (the STAR magnet subsystem paper, NIM A499:633-639, returned 403 or empty on every fetch attempt), so it is left out rather than sourced from a search-engine paraphrase.",
+    "The STAR detector overview paper cited at NIM A499 (2003) 624-632 (src:heavy-ions-star-detector-overview-inspire) could not be read in full (no arXiv eprint listed, journal page not readable), so the numeric key specifications are quoted from the companion STAR TPC subsystem paper in the same NIM A499 (2003) volume, which was read. The overview paper is retained as an identity/detector-paper citation only (locator, no quote).",
+    "STAR magnet field strength (commonly reported elsewhere as approx. 0.5 T) is not recorded: no source consulted gave it verbatim (the STAR magnet subsystem paper, NIM A499:633-639, returned 403 or empty on every attempt), so it is left out rather than sourced from a search-engine paraphrase.",
     "Collaboration formation date is not recorded on this experiment record (see collaboration:star)."
   ],
   "physics_goals": [
@@ -166,7 +166,7 @@
   ],
   "status": "completed",
   "summary": {
-    "plain": "STAR was a house-sized, 1,200-tonne particle detector at Brookhaven National Laboratory that watched gold and other heavy atomic nuclei smash together from 2000 until RHIC's final run ended in February 2026, looking for a hot, liquid-like state of matter called the quark-gluon plasma.",
+    "plain": "STAR watched heavy atomic nuclei smash together at Brookhaven, looking for a hot, liquid-like state of matter called the quark-gluon plasma. This house-sized, 1,200-tonne detector ran from 2000 until RHIC's final run ended in February 2026.",
     "technical": "Solenoidal Tracker at RHIC: a large-acceptance heavy-ion collider experiment centred on a 4 m diameter x 4.2 m long Time Projection Chamber providing full-azimuth charged-particle tracking within |η| < 1.8, studying quark-gluon plasma formation in Au+Au and other collision systems at RHIC from 2000 through RHIC's 25th and final run, which concluded 2026-02-06."
   },
   "superseded_by": null,

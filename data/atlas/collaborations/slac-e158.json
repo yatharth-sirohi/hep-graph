@@ -7,8 +7,8 @@
   "distinct_from": [],
   "formation": {
     "confidence": "uncertain",
-    "locator": "no formation date on the fetched pages",
-    "note": "No fetched source states a collaboration formation date.",
+    "locator": "no formation date on the pages consulted",
+    "note": "No source consulted states a collaboration formation date.",
     "sources": [
       "src:hadron2-e158-members-page"
     ],
@@ -24,7 +24,7 @@
       "end": "2002",
       "label": "collaboration: 2001 runs (spectrometer commissioning)",
       "locator": "E158 site, '2001 Runs' page ('February Stuff')",
-      "note": "The official 2001 runs page lists February, April, May and June 2001 shift schedules and a spectrometer commissioning plan for the first three days under 'February Stuff'; no fetched source calls the 2001 runs 'commissioning' in words, and the first production data were taken in 2002. The end ('2002') is the start of the data runs.",
+      "note": "The official 2001 runs page lists February, April, May and June 2001 shift schedules and a spectrometer commissioning plan for the first three days under 'February Stuff'; no source consulted calls the 2001 runs 'commissioning' in words, and the first production data were taken in 2002. The end ('2002') is the start of the data runs.",
       "quote": "Spectrometer Commissioning Plan -- first three days",
       "sources": [
         "src:hadron2-e158-2001-runs-page"
@@ -42,7 +42,7 @@
       "end": "2003",
       "label": "collaboration: data taking (three production runs, 2002 and 2003)",
       "locator": "arXiv:hep-ex/0504049, experimental apparatus and data sample",
-      "note": "The official site names a spring 2002 run, a fall 2002 run and a 2003 run; the proceedings of SLAC Summer Institute 2003 say the experiment performed three physics runs in 2002 and 2003. Month-level dates are not published in the fetched sources.",
+      "note": "The official site names a spring 2002 run, a fall 2002 run and a 2003 run; the proceedings of SLAC Summer Institute 2003 say the experiment performed three physics runs in 2002 and 2003. Month-level dates are not published in the sources consulted.",
       "quote": "collected over three data runs in 2002 and 2003.",
       "sources": [
         "src:hadron2-e158-weak-mixing-angle-arxiv-2005"
@@ -104,7 +104,7 @@
   ],
   "status": "completed",
   "summary": {
-    "plain": "The collaboration of physicists from SLAC, Caltech, Saclay, Syracuse and other institutions that ran the E158 experiment.",
+    "plain": "The physicists behind E158 at SLAC, who tested the Standard Model by measuring how spinning electrons bounce off other electrons.",
     "technical": "SLAC E158 Collaboration; a roster page (last modified 22 October 1999) lists eleven institutions; membership counts not recorded."
   },
   "superseded_by": null,

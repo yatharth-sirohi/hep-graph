@@ -8,7 +8,7 @@
 // approximate-location note goes through `renderApproximateLocationNote` so
 // it gets the same shape (a labelled claim, never a bespoke one-off row).
 
-import { titleCase, fmtDate, quantityText } from './model.js';
+import { titleCase, specLabel, readerNote, fmtDate, quantityText } from './model.js';
 import { quoteView } from './tex.js';
 
 // A flat id -> record index (facilities/sites/accelerators/beamlines/
@@ -115,7 +115,7 @@ export function claimLabel(pointer, record) {
     if (segs.length === 4 && segs[2] === 'specs') {
       const key = segs[3];
       const value = interval.specs && interval.specs[key];
-      return { label: `Timeline (${base}): ${titleCase(key)}${value != null ? ` ${quantityText(value)}` : ''}`, field };
+      return { label: `Timeline (${base}): ${specLabel(key)}${value != null ? ` ${quantityText(value)}` : ''}`, field };
     }
     return { label: `Timeline: ${base}`, field };
   }
@@ -124,7 +124,7 @@ export function claimLabel(pointer, record) {
   if (segs[0] === 'specs' && segs.length === 2) {
     const key = segs[1];
     const value = val(['specs', key]);
-    return { label: `${titleCase(key)}: ${quantityText(value)}`, field };
+    return { label: `${specLabel(key)}: ${quantityText(value)}`, field };
   }
 
   // /key_specs/N or /key_specs/N/quantity — the experiment panel's own
@@ -446,6 +446,6 @@ export function renderApproximateLocationNote(site, note) {
   const { field } = claimLabel('/coordinates', site);
   return h('li', { class: 'claim-group approximate-location-note' }, [
     h('div', { class: 'claim-label', 'data-field': field }, `Approximate location — ${site.name}`),
-    h('div', { class: 'claim-evidence' }, note),
+    h('div', { class: 'claim-evidence' }, readerNote(note)),
   ]);
 }

@@ -264,6 +264,16 @@ export const VIEWS = {
         type: 'view', id: `view:ride/${arg}`, name: `Ride the beam: ${what}`, aliases, subtitle: 'A ride along the beam',
       })),
   },
+  // ---- design a detector: /atlas/view/design (views/design.js; does not read the year)
+  design: {
+    title: 'Design a detector',
+    load: () => import('./design.js'),
+    readsYear: false,
+    searchEntries: () => [{
+      type: 'view', id: 'view:design', name: 'Design a detector',
+      aliases: ['build a detector', 'detector layers'], subtitle: 'Choose layers and see what gets through',
+    }],
+  },
   // ---- the physics plots (A33): /atlas/view/plot[/<plot>[/<panel>]] (views/plot*.js)
   [plots.VIEW_NAME]: {
     title: plots.WORKING_TITLE,

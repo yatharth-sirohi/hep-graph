@@ -7,7 +7,7 @@
   "formation": {
     "confidence": "approximate",
     "locator": "INSPIRE experiment record 1109361 (experiment proposal date, used as a lower bound; no separately stated collaboration-formation date was found)",
-    "note": "INSPIRE gives day precision (1981-08-01) for date_proposed but the day is very likely a database default (see experiments/cdf.json notes); recorded here at month precision. This is the experiment's proposal date, used as a lower bound for collaboration formation -- no source states a separate \"collaboration formed\" date.",
+    "note": "INSPIRE gives day precision (1981-08-01) for proposal date but the day is very likely a database default (see experiments/cdf.json notes); recorded here at month precision. This is the experiment's proposal date, used as a lower bound for collaboration formation -- no source states a separate \"collaboration formed\" date.",
     "quote": "date_proposed: 1981-08-01",
     "sources": [
       "src:colliders-historical-cdf-inspire-experiment-record"
@@ -113,7 +113,7 @@
   ],
   "status": "completed",
   "summary": {
-    "plain": "About 600 physicists and engineers from roughly 60 institutions in 15 countries who built and ran the CDF particle detector at Fermilab from the 1980s until the Tevatron collider shut down in 2011, and who still analyze the data it recorded.",
+    "plain": "The team behind CDF, a giant Fermilab detector that helped find the top quark, the heaviest known building block of matter. About 600 physicists and engineers from 15 countries ran it until 2011 and still analyse its data.",
     "technical": "International collaboration operating the CDF general-purpose detector at the Fermilab Tevatron; per fnal.gov (2014), about 600 members from about 60 institutions in 15 countries, split roughly evenly between U.S. and non-U.S. participants."
   },
   "type": "collaboration"

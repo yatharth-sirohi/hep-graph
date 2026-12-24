@@ -6,9 +6,9 @@
     "facility": "CERN / LHC",
     "missing_fields": [
       "verified detector-kind coordinate for site:cern-point-2-alice (geocoder campus fallback used; no CERN survey/geodetic source found)",
-      "Technical Proposal exact date (CERN/LHCC/95-71 report not directly fetched; year-precision only)",
+      "Technical Proposal exact date (CERN/LHCC/95-71 report not directly read; year-precision only)",
       "ALICE TPC upgrade TDR full text (cds.cern.ch blocked by bot protection; corroborated via a related arXiv paper only, confidence uncertain)",
-      "collaboration leadership (spokesperson) - not named on any page fetched",
+      "collaboration leadership (spokesperson) - not named on any page consulted",
       "collaboration membership history (one dated institution list is recorded)",
       "updated overall detector mass/dimensions after the ALICE 2 (ITS2/TPC) upgrade"
     ],
@@ -47,7 +47,7 @@
     "experiment_id": "experiment:faser",
     "facility": "CERN / LHC",
     "missing_fields": [
-      "membership counts (not stated on home.cern page fetched)",
+      "membership counts (not stated on home.cern page consulted)",
       "verified TI12 coordinate (a campus-grade placeholder point is used)",
       "CERN Greybook code",
       "collaboration leadership",
@@ -86,7 +86,7 @@
     "experiment_id": "experiment:moedal",
     "facility": "CERN / LHC",
     "missing_fields": [
-      "collaboration membership counts (not stated on home.cern page fetched)",
+      "collaboration membership counts (not stated on home.cern page consulted)",
       "CERN Greybook code",
       "collaboration leadership",
       "no results/documents written (non-flagship)"
@@ -132,7 +132,7 @@
       "no results/documents written (non-flagship)"
     ],
     "name": "TOTEM",
-    "notes": "Mandatory bar: experiment, detector, collaboration; reuses existing site:cern-point-5-cms per registry (no new site). INSPIRE recid 1110567. Run/shutdown history after first data reuses the LHC-wide machine schedule (already sourced for accelerator:lhc) since no TOTEM-specific run-by-run source was fetched.",
+    "notes": "Mandatory bar: experiment, detector, collaboration; reuses existing site:cern-point-5-cms per registry (no new site). INSPIRE recid 1110567. Run/shutdown history after first data reuses the LHC-wide machine schedule (already sourced for accelerator:lhc) since no TOTEM-specific run-by-run source consulted.",
     "owner": "colliders-lhc",
     "priority": 3,
     "researched": "partial",

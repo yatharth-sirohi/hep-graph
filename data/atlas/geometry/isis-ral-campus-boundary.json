@@ -12,7 +12,7 @@
   "geometry": {
     "confidence": "approximate",
     "locator": "OSM way 69870055 (version 26, last edited 2025-11-26T21:37:38Z), read from the OSM API 0.6 at 2026-10-25T10:46:39Z",
-    "note": "OpenStreetMap alone yields at most 'approximate'; no official boundary or area figure was fetched to check the perimeter or area against.",
+    "note": "OpenStreetMap alone yields at most 'approximate'; no official boundary or area figure was read to check the perimeter or area against.",
     "sources": [
       "src:geo-isis-osm-ral-boundary"
     ],
@@ -592,7 +592,7 @@
     "website": null
   },
   "map_id": "map:isis-neutron-source",
-  "method": "OpenStreetMap way 69870055, name 'Rutherford Appleton Laboratory' (amenity=research_institute, landuse=industrial, operator STFC), used verbatim as the campus outline; nodes kept as fetched, no simplification.",
+  "method": "OpenStreetMap way 69870055, name 'Rutherford Appleton Laboratory' (amenity: research institute, landuse: industrial, operator STFC), used verbatim as the campus outline; nodes kept as downloaded, no simplification.",
   "name": "Rutherford Appleton Laboratory campus boundary",
   "notes": [
     "This shape is context: it shows where the Rutherford Appleton Laboratory campus is, not an experiment or detector, so it is drawn in every year. It is tied to its site by place only; the site's own record follows the experiments hosted there and ends when they end, which would have hidden the campus from the years after its last experiment completed.",

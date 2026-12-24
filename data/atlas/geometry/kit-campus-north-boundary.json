@@ -12,7 +12,7 @@
   "geometry": {
     "confidence": "approximate",
     "locator": "OSM way 155843597 (version 39, last edited 2026-02-08T12:30:53Z), read from the OSM API 0.6 at 2026-10-25T10:55:35Z",
-    "note": "OpenStreetMap alone yields at most 'approximate'; the way is tagged source=estimate by its mapper and no official boundary figure was fetched, so accuracy_m is set to 30 m.",
+    "note": "OpenStreetMap alone yields at most 'approximate'; the way is labelled source: estimate by its mapper and no official boundary figure was read, so the stated accuracy is set to 30 m.",
     "sources": [
       "src:geo-kit-osm-campus-north"
     ],
@@ -356,7 +356,7 @@
     "website": null
   },
   "map_id": "map:kit-karlsruhe",
-  "method": "OpenStreetMap way 155843597, name 'Campus Nord' / 'KIT Campus Nord' (amenity=research_institute, university=campus, source=estimate), used verbatim; nodes kept as fetched, no simplification.",
+  "method": "OpenStreetMap way 155843597, name 'Campus Nord' / 'KIT Campus Nord' (amenity: research institute, university: campus, source: estimate), used verbatim; nodes kept as downloaded, no simplification.",
   "name": "KIT Campus North boundary",
   "notes": [
     "This shape is context: it shows where KIT Campus North is, not an experiment or detector, so it is drawn in every year. It is tied to its site by place only; the site's own record follows the experiments hosted there, which would have drawn the campus only from the date of the first hosted experiment.",

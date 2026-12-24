@@ -36,7 +36,7 @@
   "feature_type": "ring",
   "geometry": {
     "confidence": "verified",
-    "locator": "OSM relation 9512017, timestamp_osm_base 2026-09-18T20:18:05Z; CERN 'The Large Electron-Positron Collider' page",
+    "locator": "OSM relation 9512017, map data as of 2026-09-18T20:18:05Z; CERN 'The Large Electron-Positron Collider' page",
     "note": "Confidence 'verified' rests on the passing circumference check against CERN's published LEP figure.",
     "sources": [
       "src:geo-cern-osm-lhc-relation",
@@ -1164,7 +1164,7 @@
     "website": null
   },
   "map_id": "map:cern",
-  "method": "Same OSM relation 9512017 as geometry:lhc-tunnel-ring: LEP and the LHC occupy the physically identical tunnel (OSM tags old_name='Large Electron-Positon Collider', old_short_name='LEP' on the same relation). Reused verbatim; only the entity link and time validity differ.",
+  "method": "Same OSM relation 9512017 as geometry:lhc-tunnel-ring: LEP and the LHC occupy the physically identical tunnel (the map also gives it the old names 'Large Electron-Positon Collider' and 'LEP'). Reused verbatim; only the entity link and time validity differ.",
   "name": "LEP tunnel, full ring (same tunnel as the LHC)",
   "notes": [],
   "osm": {

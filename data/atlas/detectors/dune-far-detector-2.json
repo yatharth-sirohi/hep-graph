@@ -112,7 +112,7 @@
       "dimension": "length",
       "display": "18.9 m",
       "locator": "arXiv:2312.03130, chapter 1 (executive summary), in the order long, wide, high",
-      "note": "Outer size of the cryostat of one module (design). The cryostat_* values are its inside size. The 2020 horizontal-drift report prints 18.9 m wide and 17.8 m high for its cryostat.",
+      "note": "Outer size of the cryostat of one module (design). The cryostat sizes listed separately are the inside of the cryostat. The 2020 horizontal-drift report prints 18.9 m wide and 17.8 m high for its cryostat.",
       "quote": "The cryostats, 65.8 m long by 17.8 m wide by 18.9 m high, have interior dimensions 62.0 m by 15.1 m by 14.0 m.",
       "sources": [
         "src:dune-fd-vd-tdr-2023"
@@ -127,7 +127,7 @@
       "dimension": "length",
       "display": "65.8 m",
       "locator": "arXiv:2312.03130, chapter 1 (executive summary), in the order long, wide, high",
-      "note": "Outer size of the cryostat of one module (design). The cryostat_* values are its inside size.",
+      "note": "Outer size of the cryostat of one module (design). The cryostat sizes listed separately are the inside of the cryostat.",
       "quote": "The cryostats, 65.8 m long by 17.8 m wide by 18.9 m high, have interior dimensions 62.0 m by 15.1 m by 14.0 m.",
       "sources": [
         "src:dune-fd-vd-tdr-2023"
@@ -176,7 +176,7 @@
       "dimension": "length",
       "display": "17.8 m",
       "locator": "arXiv:2312.03130, chapter 1 (executive summary), in the order long, wide, high",
-      "note": "Outer size of the cryostat of one module (design). The cryostat_* values are its inside size. The 2020 horizontal-drift report prints 18.9 m wide and 17.8 m high for its cryostat.",
+      "note": "Outer size of the cryostat of one module (design). The cryostat sizes listed separately are the inside of the cryostat. The 2020 horizontal-drift report prints 18.9 m wide and 17.8 m high for its cryostat.",
       "quote": "The cryostats, 65.8 m long by 17.8 m wide by 18.9 m high, have interior dimensions 62.0 m by 15.1 m by 14.0 m.",
       "sources": [
         "src:dune-fd-vd-tdr-2023"
@@ -189,7 +189,7 @@
   "status": "construction",
   "subsystems": [],
   "summary": {
-    "plain": "The second DUNE far detector. It uses the same liquid argon idea as the first one, but the electrons drift up and down instead of sideways, which makes the detector simpler to build.",
+    "plain": "The second far detector planned for the DUNE neutrino experiment, a liquid argon design in which electrons drift up and down instead of sideways, making it simpler to build.",
     "technical": "Vertical-drift LArTPC module: a horizontal cathode bisects the volume, creating two stacked drift regions with charge readout planes at top and bottom. Technical Design Report published December 2023. Masses and drift length not sourced."
   },
   "technology": {

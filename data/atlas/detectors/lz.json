@@ -70,7 +70,7 @@
   },
   "name": "LZ detector",
   "notes": [
-    "Energy threshold: not recorded. No official page or fetched paper states a single nuclear-recoil analysis threshold; the SR1 paper reports detection efficiency reaching 50% near 5.5 keV_nr, which is an efficiency point rather than a threshold. Left null.",
+    "Energy threshold: not recorded. No official page or read paper states a single nuclear-recoil analysis threshold; the SR1 paper reports detection efficiency reaching 50% near 5.5 keV_nr, which is an efficiency point rather than a threshold. Left null.",
     "The detector paper mentions \"Twenty-two tonnes of GdLS contained in 150 55-gallon drums\", which is the quantity procured/shipped rather than the outer detector mass, so no GdLS mass quantity is recorded."
   ],
   "placements": [
@@ -193,7 +193,7 @@
       "dimension": "length",
       "display": "8 m",
       "locator": "lz.lbl.gov Laboratory page",
-      "note": "Water shield tank. SURF's science director quotes 7.6 m diameter x 6.4 m high (arXiv:2403.13671) — see conflicts. The 2017 technical design report (arXiv:1703.09144, table 1.2.1) gives 7.62 m.",
+      "note": "Water shield tank. SURF's science director quotes 7.6 m diameter x 6.4 m high (arXiv:2403.13671); the two disagree. The 2017 technical design report (arXiv:1703.09144, table 1.2.1) gives 7.62 m.",
       "quote": "8 meter diameter by 6 meter high water shield containing 70,000 gallons of purified water",
       "sources": [
         "src:lz-official-site-laboratory"
@@ -338,7 +338,7 @@
     }
   ],
   "summary": {
-    "plain": "A tank of seven tonnes of cold liquid xenon, watched by hundreds of light sensors, that records the tiny flash and spark made if a dark matter particle bumps into a xenon atom. Layers of xenon, scintillator and water around it screen out ordinary radiation.",
+    "plain": "A tank of seven tonnes of cold liquid xenon, watched by hundreds of light sensors, waiting for the tiny flash and spark of a dark matter particle hitting a xenon atom.",
     "technical": "Dual-phase xenon TPC, ~1.5 m diameter and height, 145.6 cm drift, 7 active tonnes of a 10 t inventory, 5.5 t SR1 fiducial, 494 R11410 PMTs (253 top / 241 bottom), surrounded by a ~2 t instrumented Xe skin (131 PMTs), a gadolinium-loaded liquid scintillator outer detector (120 R5912 PMTs) and an 8 m × 6 m water shield in the Davis Cavern."
   },
   "technology": {

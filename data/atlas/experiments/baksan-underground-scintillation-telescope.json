@@ -54,21 +54,39 @@
   ],
   "key_specs": [
     {
-      "label": "Dimensions (17 x 17 x 11 m^3)",
+      "label": "Side of the square base",
       "quantity": {
         "approx": false,
         "confidence": "verified",
         "dimension": "length",
-        "display": "17 × 17 × 11 m³",
+        "display": "17 m",
         "locator": "§2 The facility",
-        "note": "Plan 17 m x 17 m, height 11 m.",
+        "note": "The base is 17 m by 17 m.",
         "quote": "The facility has dimensions 17 × 17 × 11 m3",
         "sources": [
           "src:baksan-bust-1907-03019"
         ],
         "unit": "m",
         "value": 17,
-        "verified_at": "2026-10-26"
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "label": "Height",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "11 m",
+        "locator": "§2 The facility",
+        "note": "",
+        "quote": "The facility has dimensions 17 × 17 × 11 m3",
+        "sources": [
+          "src:baksan-bust-1907-03019"
+        ],
+        "unit": "m",
+        "value": 11,
+        "verified_at": "2026-12-22"
       }
     },
     {

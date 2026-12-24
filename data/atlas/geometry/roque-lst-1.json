@@ -28,7 +28,7 @@
   "feature_type": "other",
   "geometry": {
     "confidence": "approximate",
-    "locator": "OSM way/685521693 v5 (2026-10-08T06:00:37Z); extract: OSM API map call, bbox -17.915,28.745,-17.875,28.775, fetched 2026-10-25T10:38:47Z",
+    "locator": "OSM way/685521693 v5 (2026-10-08T06:00:37Z); extract: OSM API map call, bbox -17.915,28.745,-17.875,28.775, read 2026-10-25",
     "note": "OpenStreetMap trace (rank 11), so confidence is capped at approximate even where the distance check passes. The 10 % tolerance reflects that '~100 m' is an approximate figure in the source.",
     "sources": [
       "src:geo-arrays2-roque-osm-lst-1",
@@ -134,7 +134,7 @@
     "website": null
   },
   "map_id": "map:roque-de-los-muchachos-observatory",
-  "method": "OpenStreetMap way 685521693 (building=yes, name='Large-Sized-Teleskop LST-1', telescope:diameter=23, height=45), a closed 20-node polygon used verbatim, no simplification. The distance check measures its centroid to MAGIC-II's, the nearer MAGIC telescope, against the published '~100 m from the MAGIC telescopes'; MAGIC-I is farther (about 148 m), so the published phrase is read as the nearest telescope.",
+  "method": "OpenStreetMap way 685521693 (building, name: 'Large-Sized-Teleskop LST-1', telescope diameter: 23, height: 45), a closed 20-node polygon used verbatim, no simplification. The distance check measures its centroid to MAGIC-II's, the nearer MAGIC telescope, against the published '~100 m from the MAGIC telescopes'; MAGIC-I is farther (about 148 m), so the published phrase is read as the nearest telescope.",
   "name": "LST-1 (23 m Large-Sized Telescope prototype)",
   "notes": [
     "Drawn with its entity's status (CTAO is under construction). Per the CTAO-North page, LST-1 'was completed on site in October 2018 and is foreseen to become the CTAO’s first telescope once it has completed its commissioning and is accepted by the CTAO'."

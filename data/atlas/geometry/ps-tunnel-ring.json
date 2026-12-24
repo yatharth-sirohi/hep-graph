@@ -36,7 +36,7 @@
   "feature_type": "ring",
   "geometry": {
     "confidence": "verified",
-    "locator": "OSM way 174646428, timestamp_osm_base 2026-09-18T20:22:14Z; CERN 'The Proton Synchrotron' page",
+    "locator": "OSM way 174646428, map data as of 2026-09-18T20:22:14Z; CERN 'The Proton Synchrotron' page",
     "note": "Confidence 'verified' rests on the passing circumference check against CERN's published figure.",
     "sources": [
       "src:geo-cern-osm-ps-way",
@@ -348,7 +348,7 @@
     "website": null
   },
   "map_id": "map:cern",
-  "method": "OpenStreetMap way 174646428 (highway=corridor, tunnel=yes, layer=-2), used verbatim; no fitted-circle disclaimer tag on this way (contrast the SPS way).",
+  "method": "OpenStreetMap way 174646428 (highway: corridor, tunnel, layer: -2), used verbatim; no fitted-circle disclaimer tag on this way (contrast the SPS way).",
   "name": "PS tunnel, full ring",
   "notes": [],
   "osm": {

@@ -37,7 +37,7 @@
       "end": null,
       "label": "experiment proposed (FNAL-E-0973)",
       "locator": "M. J. Syphers, arXiv:0910.3657 (DPF-2009 proceedings), reference [3]",
-      "note": "Month precision. Re-sourced 2026-10-29 from the INSPIRE experiment record's date_proposed (2008-10-18): the day could not be confirmed. This reference gives 10 October 2008 for the submission of Proposal P-973 (the Mu2e document MU2E-doc-388), the INSPIRE record gives 18 October 2008, and the proposals page on mu2e.fnal.gov returns HTTP 403 and could not be read. Only the month, on which both agree, is recorded.",
+      "note": "Month precision. Re-sourced 2026-10-29 from the INSPIRE experiment record's proposal date (2008-10-18): the day could not be confirmed. This reference gives 10 October 2008 for the submission of Proposal P-973 (the Mu2e document MU2E-doc-388), the INSPIRE record gives 18 October 2008, and the proposals page on mu2e.fnal.gov returns HTTP 403 and could not be read. Only the month, on which both agree, is recorded.",
       "quote": "Proposal P-973 submitted to Fermilab, 10 Oct. 2008; available as, MU2E-doc-388 (2008)",
       "sources": [
         "src:fu3-arxiv-0910-3657-syphers-muon-accelerator"
@@ -51,7 +51,7 @@
       "end": null,
       "label": "experiment approved",
       "locator": "INSPIRE experiment record 1108209, metadata.date_approved",
-      "note": "'date_approved' field of the INSPIRE experiment record.",
+      "note": "Approval date field of the INSPIRE experiment record.",
       "sources": [
         "src:muons-inspire-experiment-mu2e"
       ],
@@ -118,7 +118,7 @@
   "links": {
     "website": {
       "confidence": "verified",
-      "note": "mu2e.fnal.gov itself returned HTTP 403 to every fetch attempt on 2026-09-17; the URL is confirmed as the experiment's own domain by the INSPIRE experiment record ('More information is available at the Mu2e website') and by the collaboration's own status papers, both of which were read.",
+      "note": "mu2e.fnal.gov itself returned HTTP 403 to every attempt to read it on 2026-09-17; the URL is confirmed as the experiment's own domain by the INSPIRE experiment record ('More information is available at the Mu2e website') and by the collaboration's own status papers, both of which were read.",
       "sources": [
         "src:muons-inspire-experiment-mu2e"
       ],
@@ -128,12 +128,12 @@
   },
   "name": "Mu2e",
   "notes": [
-    "No physics results exist yet: every fetched status source describes Mu2e as still under construction/installation, with data collection not yet begun (most recently planned for 2027). This is stated explicitly rather than left to silence, per the correctness rule that an incomplete/no-results state must never be implied by omission.",
+    "No physics results exist yet: every status source consulted describes Mu2e as still under construction/installation, with data collection not yet begun (most recently planned for 2027). This is stated explicitly rather than left to silence, per the correctness rule that an incomplete/no-results state must never be implied by omission.",
     "Sensitivity figures: the Mu2e Technical Design Report gives 2.87×10⁻¹⁷ (the key spec since 2026-10-29); the 2022 status paper (PoS EPS-HEP2021 557) gives 3×10⁻¹⁷ for a staged Run-1+Run-2 plan; the INSPIRE experiment record's description says about 2.5×10⁻¹⁷ (the key spec before 2026-10-29, replaced because only that INSPIRE record stated it). Each is recorded rather than silently picking one.",
     "A documented lineage exists to the cancelled Brookhaven proposal MECO (Muon-to-Electron COnversion); no source describing this lineage was consulted, so it is not recorded here rather than asserted from memory.",
     "external.inspire_experiment (1108209) is sourced from https://inspirehep.net/api/experiments?q=mu2e, confirmed at https://inspirehep.net/experiments/1108209.",
-    "2026-09-18 verification: the \"25 m long superconducting solenoidal system\" key spec was removed — the quoted sentence does not appear in the cited status paper (PoS WIFAI2025 020, INSPIRE 3189846) or its abstract, and no fetched source states the length; the 2027 quote was made verbatim (lower-case). 2026-10-29: the Fermilab news feature of 19 May 2023 does state a length, \"An “S”-shaped, 82-foot-long system of superconducting solenoids\", so the unique-capabilities text uses it; the quoted sentence of the earlier text is still not in the status paper and was replaced.",
-    "2026-10-29 INSPIRE re-sourcing: the \"experiment approved\" interval (2010-08) still rests only on the INSPIRE experiment record's date_approved field. No source that could be read states it; arXiv:0910.3657 (October 2009) already says Mu2e \"has been given relatively high priority by HEPAP and Stage-I Approval from the Fermilab PAC\", so 2010-08 cannot be the first approval. The date is kept until a readable source is found (the Mu2e status and proposals pages on mu2e.fnal.gov return HTTP 403). The website link and the INSPIRE experiment id are identifiers and keep their INSPIRE basis."
+    "2026-09-18 verification: the \"25 m long superconducting solenoidal system\" key spec was removed — the quoted sentence does not appear in the cited status paper (PoS WIFAI2025 020, INSPIRE 3189846) or its abstract, and no source consulted states the length; the 2027 quote was made verbatim (lower-case). 2026-10-29: the Fermilab news feature of 19 May 2023 does state a length, \"An “S”-shaped, 82-foot-long system of superconducting solenoids\", so the unique-capabilities text uses it; the quoted sentence of the earlier text is still not in the status paper and was replaced.",
+    "2026-10-29 INSPIRE re-sourcing: the \"experiment approved\" interval (2010-08) still rests only on the INSPIRE experiment record's approval date field. No source that could be read states it; arXiv:0910.3657 (October 2009) already says Mu2e \"has been given relatively high priority by HEPAP and Stage-I Approval from the Fermilab PAC\", so 2010-08 cannot be the first approval. The date is kept until a readable source is found (the Mu2e status and proposals pages on mu2e.fnal.gov return HTTP 403). The website link and the INSPIRE experiment id are identifiers and keep their INSPIRE basis."
   ],
   "physics_goals": [
     {
@@ -161,7 +161,7 @@
   ],
   "status": "construction",
   "summary": {
-    "plain": "An experiment being built at Fermilab that will look for a muon turning directly into an electron without any neutrinos -- something the standard laws of particle physics say should never happen. Construction is under way; no data has been taken yet.",
+    "plain": "Mu2e, being built at Fermilab, will look for a muon turning directly into an electron, which the Standard Model says should never happen. Construction is under way; no data has been taken yet.",
     "technical": "Fermilab E973 (Mu2e): searches for coherent, neutrino-less μ⁻ N → e⁻ N conversion in the field of an aluminum nucleus using a pulsed muon beam and an 82-foot (about 25 m) system of superconducting solenoids (production, transport, detector) feeding a straw tracker, a crystal calorimeter and a cosmic-ray veto. Proposed 2008, approved 2010, DOE CD-3 construction approval July 2016; as of the July 2026 status paper the experiment is being assembled at the Fermilab Muon Campus, with initial data collection planned for 2027. No physics results have been produced yet."
   },
   "topic_ids": [

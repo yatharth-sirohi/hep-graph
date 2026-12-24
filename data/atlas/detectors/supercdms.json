@@ -31,7 +31,7 @@
       "end": null,
       "label": "SNOLAB early science",
       "locator": "SLAC news, 2026-08-26",
-      "note": "As of 2026-10-25 no source newer than the 2026-08-26 SLAC article was found. The July 2026 talk anticipated SR1a \"to continue until Sept 2026\", then a full warm-up with maintenance and repairs before SR1b in early 2027; SLAC says early science \"will continue through fall 2026\". The experiment may therefore already be warming up, which no fetched source reports, so it is not recorded as an event.",
+      "note": "As of 2026-10-25 no source newer than the 2026-08-26 SLAC article was found. The July 2026 talk anticipated SR1a \"to continue until Sept 2026\", then a full warm-up with maintenance and repairs before SR1b in early 2027; SLAC says early science \"will continue through fall 2026\". The experiment may therefore already be warming up, which no source consulted reports, so it is not recorded as an event.",
       "quote": "has begun collecting its very first scientific data",
       "sources": [
         "src:supercdms-slac-news-2026-08-26-early-science",
@@ -68,7 +68,7 @@
   "name": "SuperCDMS detector",
   "notes": [
     "Detector total, active and fiducial mass in kg are not given on any page consulted; only the crystal count (24) is sourced.",
-    "Split on 2026-09-18: this record now covers only the SNOLAB payload. The earlier Soudan-era iZIP payload is now detector:supercdms-soudan (see experiment:supercdms.lineage)."
+    "Split on 2026-09-18: this page now covers only the SNOLAB payload. The earlier Soudan-era iZIP payload is now detector:supercdms-soudan (see experiment:supercdms.lineage)."
   ],
   "parent_detector_id": null,
   "placements": [
@@ -148,7 +148,7 @@
     }
   ],
   "summary": {
-    "plain": "Twenty-four silicon and germanium crystals, each the size of a hockey puck, cooled to a fraction of a degree above absolute zero more than a mile underground in Canada, watching for the faint vibration of a dark matter particle striking an atom.",
+    "plain": "Twenty-four crystals the size of hockey pucks, cooled almost to absolute zero more than a mile underground in Canada, watching for the faint vibration from dark matter.",
     "technical": "24-crystal Si/Ge cryogenic ionization-and-phonon payload operated at 15-30 mK at SNOLAB, succeeding an earlier-generation iZIP payload (detector:supercdms-soudan) that ran at the Soudan Underground Laboratory 2009-2015; multiple shielding layers (Cu, polyethylene, ultrapure Pb, radon barrier) suppress backgrounds."
   },
   "technology": {

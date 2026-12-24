@@ -37,7 +37,7 @@
   "geometry": {
     "confidence": "approximate",
     "locator": "OSM way 1174744711 as of 2026-10-25T10:40:01Z; baseline in arXiv:2104.02565 Table 1",
-    "note": "OpenStreetMap alone yields at most 'approximate'. The baseline check (to the hall point of this map) is against an official GPS-surveyed figure but cannot make an OSM tracing 'verified' by itself; tolerance 0.3 % (~155 m at 52 km) is the combined error of the published coordinate and the tracing, see the hall record's notes.",
+    "note": "OpenStreetMap alone yields at most 'approximate'. The baseline check (to the hall point of this map) is against an official GPS-surveyed figure but cannot make an OSM tracing 'verified' by itself; tolerance 0.3 % (~155 m at 52 km) is the combined error of the published coordinate and the tracing, see the notes on the hall's page.",
     "sources": [
       "src:geo-juno-osm-yangjiang-reactors",
       "src:juno-physics-detector-arxiv-2021"
@@ -178,7 +178,7 @@
     "website": null
   },
   "map_id": "map:juno-reactor-baselines",
-  "method": "OpenStreetMap way 1174744711 (building=reactor, 29-vertex footprint, ~1216 m2) kept verbatim. Core label YJ-1 is assigned by matching the order of the six buildings' distances from the published hall coordinate to the order of the published baselines (the OSM ways carry no unit number); this is an assumption, stated here, not a sourced unit number.",
+  "method": "OpenStreetMap way 1174744711 (building: reactor, 29-vertex footprint, ~1216 m2) kept verbatim. Core label YJ-1 is assigned by matching the order of the six buildings' distances from the published hall coordinate to the order of the published baselines (the OSM ways carry no unit number); this is an assumption, stated here, not a sourced unit number.",
   "name": "Yangjiang nuclear power station reactor building, core YJ-1 (OpenStreetMap)",
   "notes": [
     "Measured centroid-to-hall distance 52837 m against 52740 m published (+97 m)."

@@ -7,8 +7,8 @@
   "distinct_from": [],
   "formation": {
     "confidence": "uncertain",
-    "locator": "no formation date on the fetched pages",
-    "note": "No fetched source states a collaboration formation date.",
+    "locator": "no formation date on the pages consulted",
+    "note": "No source consulted states a collaboration formation date.",
     "sources": [
       "src:hadron2-moller-home-page",
       "src:hadron2-moller-aps-2025-slides"
@@ -25,7 +25,7 @@
       "end": "2024-04",
       "label": "collaboration: proposal",
       "locator": "arXiv:1411.4088 abstract",
-      "note": "Start = arXiv submission of the physics case and experimental overview (15 Nov 2014; the paper says the 12 GeV upgraded Jefferson Lab hosts it). End = earliest documented construction (April 2024); the DOE approval and construction-start milestones were not found in any fetched source.",
+      "note": "Start = arXiv submission of the physics case and experimental overview (15 Nov 2014; the paper says the 12 GeV upgraded Jefferson Lab hosts it). End = earliest documented construction (April 2024); the DOE approval and construction-start milestones were not found in any source consulted.",
       "quote": "The proposed MOLLER experiment will improve on this result by a factor of five",
       "sources": [
         "src:hadron2-moller-proposal-arxiv-2014"
@@ -141,7 +141,7 @@
   ],
   "status": "construction",
   "summary": {
-    "plain": "The international collaboration building the MOLLER experiment in Hall A at Jefferson Lab, about 180 authors from 37 institutions in 6 countries.",
+    "plain": "The team installing MOLLER at Jefferson Lab to measure the electron's weak charge, a precise test of the Standard Model.",
     "technical": "MOLLER Collaboration: about 180 authors, 37 institutions, 6 countries (APS March 2025 talk); spokesperson Krishna Kumar (UMass Amherst), project manager Ruben Fair (Jefferson Lab) per the same slide."
   },
   "superseded_by": null,

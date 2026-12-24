@@ -11,7 +11,7 @@
   "feature_type": "boundary",
   "geometry": {
     "confidence": "approximate",
-    "locator": "OSM way/52218708 v1 (2010-03-13T00:30:32Z); extract: OSM API map call, bbox -110.970,31.662,-110.935,31.690, fetched 2026-10-25T10:39:02Z",
+    "locator": "OSM way/52218708 v1 (2010-03-13T00:30:32Z); extract: OSM API map call, bbox -110.970,31.662,-110.935,31.690, read 2026-10-25",
     "note": "Land-use outline from 2010 (version 1), no official figure to check against.",
     "sources": [
       "src:geo-arrays2-veritas-osm-flwo-landuse"
@@ -72,7 +72,7 @@
     "website": null
   },
   "map_id": "map:fred-lawrence-whipple-observatory",
-  "method": "OpenStreetMap way 52218708 (landuse=observatory, name='Fred Lawrence Whipple Observatory'), a closed 9-node polygon used verbatim. It encloses the four VERITAS telescopes, the administrative buildings and car parks of the basecamp; it is a land-use outline traced from imagery in 2010, not a surveyed property line, and says nothing about the observatory's summit facilities on Mount Hopkins.",
+  "method": "OpenStreetMap way 52218708 (landuse: observatory, name: 'Fred Lawrence Whipple Observatory'), a closed 9-node polygon used verbatim. It encloses the four VERITAS telescopes, the administrative buildings and car parks of the basecamp; it is a land-use outline traced from imagery in 2010, not a surveyed property line, and says nothing about the observatory's summit facilities on Mount Hopkins.",
   "name": "FLWO basecamp landuse polygon (OpenStreetMap)",
   "notes": [],
   "osm": {

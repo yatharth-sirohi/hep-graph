@@ -36,7 +36,7 @@
   "feature_type": "ring",
   "geometry": {
     "confidence": "verified",
-    "locator": "OSM relation 9512017, timestamp_osm_base 2026-09-18T20:18:05Z; CERN 'The Large Hadron Collider' page, 'Key figures' table",
+    "locator": "OSM relation 9512017, map data as of 2026-09-18T20:18:05Z; CERN 'The Large Hadron Collider' page, 'Key figures' table",
     "note": "Confidence 'verified' rests on the passing circumference check against CERN's published figure and the relation's own technical-data alignment claim.",
     "sources": [
       "src:geo-cern-osm-lhc-relation",
@@ -1164,7 +1164,7 @@
     "website": null
   },
   "map_id": "map:cern",
-  "method": "OpenStreetMap relation 9512017 (16 member ways: 8 arcs + 8 straight 'insertion N' segments, tunnel=yes, layer=-5) merged in ring order (each way's last node equals the next way's first node; ring closes back to its start); nodes kept verbatim, no simplification. OSM's own 'source' tag states this relation is 'Geometry from technical data, aligned on IP2, IP5 and IP8', i.e. aligned to real survey/technical data at three interaction points, not a freehand trace.",
+  "method": "OpenStreetMap relation 9512017 (16 member ways: 8 arcs + 8 straight 'insertion N' segments, tunnel, layer: -5) merged in ring order (each way's last node equals the next way's first node; ring closes back to its start); nodes kept verbatim, no simplification. OSM's own 'source' tag states this relation is 'Geometry from technical data, aligned on IP2, IP5 and IP8', i.e. aligned to real survey/technical data at three interaction points, not a freehand trace.",
   "name": "LHC tunnel (former LEP tunnel), full ring",
   "notes": [],
   "osm": {

@@ -66,7 +66,7 @@
   },
   "name": "DarkQuest",
   "notes": [
-    "Derived lists (detector_ids, site_ids, result_ids, document_ids) are not stored in this record; they are derived from the other records.",
+    "Derived lists (detector_ids, site_ids, result_ids, document_ids) are not stored in this page; they are derived from the other records.",
     "collaboration_ids is empty: no source consulted (checked 2026-10-25) names a distinct 'DarkQuest Collaboration' separate from the SeaQuest/SpinQuest proponents, so no DarkQuest collaboration record exists.",
     "The cited source's own title ('DarkQuest: A dark sector upgrade to SpinQuest at the 120 GeV Fermilab Main Injector', arXiv:2203.08322) and abstract say DarkQuest upgrades SpinQuest (Fermilab E-1039, the spin-physics successor to SeaQuest that reuses the same spectrometer); the abstract does not mention SeaQuest at all. The lineage therefore carries no `upgrade_of experiment:seaquest` row, because the source does not say that. No SpinQuest experiment record exists, so the SpinQuest relationship is recorded only in prose (this note, `unique_capabilities` and `summary`), not as a lineage row.",
     "No separate detector record exists: DarkQuest is described as reusing the SeaQuest/SpinQuest apparatus at site:fermilab-nm4-hall (see experiment:seaquest and detector:seaquest), and no source consulted (checked 2026-10-25) describes DarkQuest-specific hardware changes in enough detail to justify one.",

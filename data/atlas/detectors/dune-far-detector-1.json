@@ -146,7 +146,7 @@
       "dimension": "count",
       "display": "1 cryostat, 15.1 m (w) x 14.0 m (h) x 62.0 m (l) internal",
       "locator": "Vol. I, §1.3.1 (p. 1-9)",
-      "note": "Count of 1: this record describes a single far-detector module (FD1); the source says each LArTPC module fits inside one cryostat of the quoted internal dimensions. The count comes from the singular \"a cryostat\" in the quote, not from a written numeral.",
+      "note": "Count of 1: this page describes a single far-detector module (FD1); the source says each LArTPC module fits inside one cryostat of the quoted internal dimensions. The count comes from the singular \"a cryostat\" in the quote, not from a written numeral.",
       "quote": "Each LArTPC fits inside a cryostat of internal dimensions 15.1 m (w) × 14.0 m (h) × 62.0 m (l)",
       "sources": [
         "src:dune-fd-tdr-vol-1"
@@ -236,7 +236,7 @@
       "dimension": "length",
       "display": "17.8 m",
       "locator": "arXiv:2002.03010, caption of figure 1.3",
-      "note": "Outer size of the cryostat of one module (high). The cryostat_* values are its inside size.",
+      "note": "Outer size of the cryostat of one module (high). The cryostat sizes listed separately are the inside of the cryostat.",
       "quote": "A 65.8 m (L) by 18.9 m (W) by 17.8 m (H) outer-dimension cryostat",
       "sources": [
         "src:dune-fd-tdr-vol-4"
@@ -251,7 +251,7 @@
       "dimension": "length",
       "display": "65.8 m",
       "locator": "arXiv:2002.03010, caption of figure 1.3",
-      "note": "Outer size of the cryostat of one module (long). The cryostat_* values are its inside size.",
+      "note": "Outer size of the cryostat of one module (long). The cryostat sizes listed separately are the inside of the cryostat.",
       "quote": "A 65.8 m (L) by 18.9 m (W) by 17.8 m (H) outer-dimension cryostat",
       "sources": [
         "src:dune-fd-tdr-vol-4"
@@ -314,7 +314,7 @@
       "dimension": "length",
       "display": "18.9 m",
       "locator": "arXiv:2002.03010, caption of figure 1.3",
-      "note": "Outer size of the cryostat of one module (wide). The cryostat_* values are its inside size.",
+      "note": "Outer size of the cryostat of one module (wide). The cryostat sizes listed separately are the inside of the cryostat.",
       "quote": "A 65.8 m (L) by 18.9 m (W) by 17.8 m (H) outer-dimension cryostat",
       "sources": [
         "src:dune-fd-tdr-vol-4"
@@ -370,7 +370,7 @@
     }
   ],
   "summary": {
-    "plain": "The first of four giant tanks of liquid argon nearly a mile underground in South Dakota. Charged particles from neutrino collisions leave trails of electrons that drift sideways onto walls of wires, producing a photograph-like picture of each event.",
+    "plain": "The first of four giant tanks of liquid argon planned nearly a mile underground in South Dakota, where particles from neutrino collisions will leave trails that wires turn into pictures.",
     "technical": "Single-phase horizontal-drift LArTPC: 17.5 kt of liquid argon in a 15.1 × 14.0 × 62.0 m membrane cryostat, at least 10 kt fiducial, four drift volumes at 500 V/cm with a 3.5 m maximum drift and 150 APAs of wire readout, plus a photon detection system."
   },
   "technology": {

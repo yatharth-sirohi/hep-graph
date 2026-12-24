@@ -50,7 +50,7 @@
       "confidence": "derived",
       "end": "1996-01",
       "label": "Letter of Intent",
-      "note": "Start: the CMS Letter of Intent was submitted to the LHCC on 1 October 1992 (also the date_proposed field of the INSPIRE experiment record). The end is derived from the approval date.",
+      "note": "Start: the CMS Letter of Intent was submitted to the LHCC on 1 October 1992 (also the proposal date field of the INSPIRE experiment record). The end is derived from the approval date.",
       "quote": "This 103 pages long document was submitted to the LHC Committee on the 1st of October 1992. This is considered the 'birth day' of CMS.",
       "sources": [
         "src:cms-inspire-experiment-record",
@@ -64,7 +64,7 @@
       "confidence": "derived",
       "end": "1998",
       "label": "Approved",
-      "locator": "INSPIRE experiments record 1108642, field date_approved = \"1996-01-31\"",
+      "locator": "INSPIRE experiments record 1108642, approval date field \"1996-01-31\"",
       "note": "Approval date from the INSPIRE experiment record. CMS's own history timeline instead labels 1993 'CMS project approved'; the INSPIRE date is used here and the two are not reconciled. The end is derived from the start of construction at Point 5.",
       "sources": [
         "src:cms-inspire-experiment-record"
@@ -104,7 +104,7 @@
       "confidence": "derived",
       "end": "2010-03-29",
       "label": "First collisions",
-      "note": "The LHC first collided 450 GeV beams (900 GeV centre of mass) on 23 November 2009, the date_started field of the INSPIRE experiment record; the first sustained collision period began on 6 December 2009. The end date is derived as the day before the first 7 TeV physics collisions.",
+      "note": "The LHC first collided 450 GeV beams (900 GeV centre of mass) on 23 November 2009, the start date field of the INSPIRE experiment record; the first sustained collision period began on 6 December 2009. The end date is derived as the day before the first 7 TeV physics collisions.",
       "quote": "On 23rd November the LHC collided 450 GeV beams of protons for the first time...The first real period of collisions started on 6th December.",
       "sources": [
         "src:cms-inspire-experiment-record",
@@ -246,7 +246,7 @@
         "confidence": "verified",
         "dimension": "mass",
         "display": "12500 t",
-        "note": "CMS outreach pages also quote 14 000 t; this record uses the 12 500 t of the 2008 detector paper and CERN's Point 5 page, and the two figures are not reconciled (see detector:cms).",
+        "note": "CMS outreach pages also quote 14 000 t; this page uses the 12 500 t of the 2008 detector paper and CERN's Point 5 page, and the two figures are not reconciled (see detector:cms).",
         "quote": "The overall dimensions of the CMS detector are a length of 21.6 m, a diameter of 14.6 m and a total weight of 12500 t.",
         "sources": [
           "src:cms-cern-voisins-point-5",
@@ -354,7 +354,7 @@
   ],
   "status": "upgrade",
   "summary": {
-    "plain": "One of the two big general-purpose experiments at CERN's Large Hadron Collider. Thousands of scientists use it to photograph the debris of proton collisions 40 million times a second. In 2012 it was one of the two experiments that found the Higgs boson.",
+    "plain": "CMS is one of the two big all-round experiments at CERN's Large Hadron Collider, and one of the two that found the Higgs boson in 2012. Thousands of scientists use it to photograph the debris of proton collisions 40 million times a second.",
     "technical": "General-purpose pp and heavy-ion collider experiment at LHC Point 5 (Cessy, France). CMS uses a 12 500 t, 21.6 m × 14.6 m detector built around a 3.8 T solenoid to study electroweak symmetry breaking, Higgs boson properties, top-quark and QCD physics, flavour physics, heavy-ion collisions and direct searches for physics beyond the standard model."
   },
   "topic_ids": [

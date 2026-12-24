@@ -33,7 +33,7 @@
     "website": {
       "confidence": "verified",
       "locator": "DOE page \"National Laboratories\", Argonne National Laboratory entry; the entry's \"Learn More\" button links to https://www.anl.gov/",
-      "note": "anl.gov answers scripted requests with a bot challenge (HTTP 403, checked 2026-10-28), so the URL is confirmed from the DOE page that links to it, not by fetching it.",
+      "note": "anl.gov answers scripted requests with a bot challenge (HTTP 403, checked 2026-10-28), so the URL is confirmed from the DOE page that links to it, not by reading it.",
       "quote": "Argonne National Laboratory (ANL) is a federally funded research and development center located in Lemont, Illinois, and is the largest national laboratory in the Midwestern United States.",
       "sources": [
         "src:dw-doe-national-laboratories-page"
@@ -44,8 +44,8 @@
   },
   "name": "Argonne National Laboratory",
   "notes": [
-    "anl.gov answers scripted requests with a bot challenge (HTTP 403, checked 2026-10-28); the claims on this record are sourced to the U.S. Department of Energy, the DOE History Program and the University of Chicago news office instead.",
-    "No Atlas topic is assigned: none of the existing topics clearly fits Argonne's broad multiprogram profile. The historical ZGS synchrotron is not recorded as an accelerator because no source for it has been fetched."
+    "anl.gov answers scripted requests with a bot challenge (HTTP 403, checked 2026-10-28); the claims on this page are sourced to the U.S. Department of Energy, the DOE History Program and the University of Chicago news office instead.",
+    "No Atlas topic is assigned: none of the existing topics clearly fits Argonne's broad multiprogram profile. The historical ZGS synchrotron is not recorded as an accelerator because no source for it has been read."
   ],
   "operator_ids": [],
   "operator_text": {

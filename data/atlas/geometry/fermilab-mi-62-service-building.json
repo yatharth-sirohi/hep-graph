@@ -11,7 +11,7 @@
   "feature_type": "building",
   "geometry": {
     "confidence": "approximate",
-    "locator": "OSM way/272687522 version 2 (2025-04-08T20:20:39Z), fetched 2026-10-25T10:57:42Z; TDR ch. 2 s2.1 ('the locations of these service buildings are used as the basis for numbering locations in the FMI ring')",
+    "locator": "OSM way/272687522 version 2 (2025-04-08T20:20:39Z), read 2026-10-25; TDR ch. 2 s2.1 ('the locations of these service buildings are used as the basis for numbering locations in the FMI ring')",
     "note": "OpenStreetMap alone yields at most 'approximate'. Context feature: no atlas entity depicts a service building.",
     "sources": [
       "src:fermilab-geo-osm-mi-62-building",
@@ -57,7 +57,7 @@
     "website": null
   },
   "map_id": "map:fermilab",
-  "method": "OpenStreetMap way 272687522 (building=yes, name='MI-62') used verbatim. The TDR numbers its service buildings by their place on the ring ('the locations of these service buildings are used as the basis for numbering locations in the FMI ring'), so the building named MI-62 stands at the MI-62 straight section. With the ring placed from the TDR's own site coordinates (placement revised 2026-10-25), the building lies 14.7 m from the tunnel and 53.6 m from the centre of the MI-62 straight section; it stood 7.4 m from the earlier, road-fitted ring, which was displaced 54 m. A service building need not stand over the middle of a 52 m straight, so this is not a contradiction, and the building was not used to place the ring.",
+  "method": "OpenStreetMap way 272687522 (building, name: 'MI-62') used verbatim. The TDR numbers its service buildings by their place on the ring ('the locations of these service buildings are used as the basis for numbering locations in the FMI ring'), so the building named MI-62 stands at the MI-62 straight section. With the ring placed from the TDR's own site coordinates (placement revised 2026-10-25), the building lies 14.7 m from the tunnel and 53.6 m from the centre of the MI-62 straight section; it stood 7.4 m from the earlier, road-fitted ring, which was displaced 54 m. A service building need not stand over the middle of a 52 m straight, so this is not a contradiction, and the building was not used to place the ring.",
   "name": "Main Injector service building MI-62 (OpenStreetMap)",
   "notes": [
     "No source consulted (checked 2026-10-25) gives the completion date of this building. The Main Injector Technical Design Handbook (August 1994) lists the MI-52 and MI-62 service buildings among the project's eleven service buildings and describes MI-62 in the future tense, and the 1999 commissioning paper says the ring's civil construction was complete in 1997 (groundbreaking was on 22 March 1993). The building is therefore drawn from 1997; it may have stood earlier."

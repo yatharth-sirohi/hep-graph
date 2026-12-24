@@ -17,7 +17,8 @@ const out=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/atl
   async function visibleInRecord(selector){
    await page.waitForFunction(selector=>{const node=document.querySelector(selector),panel=document.querySelector('#detail-panel');if(!node||!panel)return false;
     const bounds=panel.getBoundingClientRect(),bar=panel.querySelector(':scope > .sheet-bar')?.getBoundingClientRect(),box=node.getBoundingClientRect();
-    return box.top>=Math.max(bounds.top,bar?.bottom||bounds.top)&&box.bottom<=bounds.bottom;
+    // One pixel of slack: scrolling lands on whole pixels, the box it brings in need not.
+    return box.top>=Math.max(bounds.top,bar?.bottom||bounds.top)-1&&box.bottom<=bounds.bottom+1;
    },selector,{timeout:5000});
   }
   async function readableFlavorNames(){
