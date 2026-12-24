@@ -3,8 +3,11 @@
   * figures.js: typical sizes on the floor, never inside the detector; the person and the bus
     in a row, the building behind. figure-sizes.js: which are shown by size (DECISIONS 43).
   * scene.js: which containers are drawn see-through (DECISIONS 23).
+  * The stage itself, run against a page and a graphics context that only count
+    (tests/model_stage_stub.mjs): what destroy() gives back, the opening view of every
+    built model, the units a cut leaves in a room.
 
-The stage itself is tested in the browser: tests/browser_atlas_stage.cjs.
+What the stage draws is tested in the browser: tests/browser_atlas_stage.cjs.
 """
 from __future__ import annotations
 
