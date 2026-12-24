@@ -7,7 +7,7 @@
 import * as state from '../state.js';
 import { renderEvidenceItem } from '../provenance.js';
 import {
-  WORDS, announceLayer, formatMetres, legendRoles, modelSubtitle, modelTitle, stageLabel, walkNote, walkText,
+  WORDS, announceLayer, formatMetres, legendRoles, modelSubtitle, modelTitle, namedPart, stageLabel, walkNote, walkText,
 } from '../model3d/describe.js';
 import { defaultFigures, figureWords, nextFigures } from '../model3d/figure-sizes.js';
 import { createLayerList, createLayerPanel, evidenceDetails, h, layerClaims } from '../model3d/layer-list.js';
@@ -33,13 +33,7 @@ export function ensureStyles() {
 function whereWords(where, layer) {
   if (where === 'outside') return 'You are outside the detector.';
   if (!layer) return 'You are between parts.';
-  // A name in capitals all through ("Time Projection Chamber") keeps its first one, and a name
-  // that counts ("One CsI(Tl) crystal", "The two eyes") takes no second "the".
-  const named = /^(The|A|An|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten) /.test(layer.name)
-    ? `${layer.name[0].toLowerCase()}${layer.name.slice(1)}`
-    : /^[A-Z][a-z]+ [A-Z][a-z]/.test(layer.name)
-      ? `the ${layer.name}` : walkText(0, layer).replace(/^.*?, in /, '');
-  return `You are ${where} ${named}.`;
+  return `You are ${where} ${namedPart(layer.name)}.`;
 }
 
 const themeNow = () => (document.documentElement.getAttribute('data-theme') === 'projector' ? 'projector' : 'standard');
@@ -333,7 +327,7 @@ export async function mount(ctx) {
       const entering = walk === null;
       const { fraction, distance: metres, layer, where } = event.walk;
       walk = Math.round(fraction * 100);
-      const words = where === 'outside' ? `${formatMetres(metres)}, outside the detector` : walkText(metres, layer);
+      const words = where === 'outside' ? `${formatMetres(metres)}, outside the detector` : walkText(metres, layer, where);
       const said = whereWords(where, layer);
       distance.value = String(walk);
       distance.setAttribute('aria-valuetext', words);

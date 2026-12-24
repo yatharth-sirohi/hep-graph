@@ -170,6 +170,16 @@ def test_open_frames_peak_fields_and_grouped_rows():
                    "notes": ["Drawn see-through: open."]}
 
 
+def test_the_slider_says_in_only_for_a_part_that_holds_the_eye():
+    body = ("const D = await import(" + json.dumps((MODEL3D / "describe.js").as_uri()) + ");\n"
+            "console.log(JSON.stringify(input.map(([name, where]) => D.walkText(27, name && {name}, where))));")
+    got = _node(body, [["Liquid scintillator", "facing"], ["Liquid scintillator", "inside"], [None, "inside"],
+                       ["Time Projection Chamber (TPC)", "inside"], ["One CsI(Tl) crystal", "inside"],
+                       ["The two eyes", "facing"]])
+    assert got == ["27 m, facing the liquid scintillator", "27 m, in the liquid scintillator", "27 m, between parts",
+                   "27 m, in the Time Projection Chamber (TPC)", "27 m, in one CsI(Tl) crystal", "27 m, facing the two eyes"]
+
+
 def test_a_part_that_sticks_out_by_a_hair_is_still_inside():
     """DUNE's planes are 14.102 m across in 14 m of argon; a vessel round a liquid is not in it."""
     cases = {
