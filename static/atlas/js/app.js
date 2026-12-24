@@ -249,11 +249,9 @@ async function main() {
   }
 
   // Only what the first view needs. institutions.json is half a megabyte and
-  // is not read until a collaboration or an institution is opened; results and
-  // documents are fetched when their modes are.
-  const [manifest, atlas, searchEntries] = await Promise.all([
-    loader.getManifest(), loader.getAtlas(), loader.getSearchEntries(),
-  ]);
+  // is not read until a collaboration or an institution is opened; search.json
+  // waits for the first use of the search box (search.init below).
+  const [manifest, atlas] = await Promise.all([loader.getManifest(), loader.getAtlas()]);
   const [resultsBundle, documentsBundle] = await Promise.all([
     loader.getResults(), loader.getDocuments(),
   ]);
@@ -301,7 +299,7 @@ async function main() {
   // Guided tours (js/tours.js) are only offered when the data build carries tours.json
   // (the fixture tree does not): the header's Tours button, the Start card's row.
   const hasTours = await loader.isBundleListed('tours.json');
-  const tourRows = searchEntries.filter((entry) => entry.type === 'tour').length;
+  const tourRows = counts.tours || 0;
 
   // ---- filters (docs/HEP_ATLAS_ARCHITECTURE.md "Clustering and filters")
   const topicIndex = filtersModule.buildTopicIndex(atlas.topics);
@@ -403,17 +401,20 @@ async function main() {
     setTimelineYear: (year) => timeline.setYear(year),
   });
 
+  // The rows are fetched on the first focus of the box, not with the first screen.
   // Views (js/views/registry.js) add their own rows, so "beam through the Earth" and
   // "DUNE beam" reach the beam section without the build knowing about views.
   search.init({
     inputEl: els.searchInput,
     listEl: els.searchResults,
-    entries: [...searchEntries, ...viewSearchEntries(atlas)],
+    load: async () => ({
+      entries: [...await loader.getSearchEntries(), ...viewSearchEntries(atlas)],
+      // Experiments, facilities and results are also found through the research
+      // topic they are filed under (search "Higgs", reach ATLAS, CMS and CERN).
+      atlas,
+      results: resultsBundle.list,
+    }),
     navigate: state.navigate,
-    // Experiments, facilities and results are also found through the research
-    // topic they are filed under (search "Higgs", reach ATLAS, CMS and CERN).
-    atlas,
-    results: resultsBundle.list,
   });
 
   if (hasGL2) {

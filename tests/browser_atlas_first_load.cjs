@@ -25,6 +25,8 @@ const LATER = [
   /three/i, /\/model3d\//, /\/generated\/models\//, /\/generated\/plots\//, /localmap/, /mapstyle/,
   /unlocated/, /\/export\.js/, /exportpaint/, /provenance\.json/, /\/plots\.css/, /\/model3d\.css/,
   /\/(plot|plot-draw|plot-model)\.js/,
+  // The search data waits for the first use of the search box.
+  /\/search\.json/,
 ];
 const PICTURES = ["detector", "beam", "underground", "results"];
 const FAILED = "This part could not be loaded. Check the connection and try again.";
@@ -73,8 +75,8 @@ const FAILED = "This part could not be loaded. Check the connection and try agai
   const total = rows.reduce((sum, row) => sum + row.bytes, 0);
 
   await record("first load: no more bytes than before", async () => {
-    console.log(`  ${total} bytes in ${rows.length} requests (ceiling ${CEILING}); the ten largest:`);
-    for (const row of [...rows].sort((a, b) => b.bytes - a.bytes).slice(0, 10)) console.log(`    ${row.bytes}  ${row.address}`);
+    console.log(`  ${total} bytes in ${rows.length} requests (ceiling ${CEILING}); the ten largest (all with HEP_FIRST_LOAD_ALL=1):`);
+    for (const row of [...rows].sort((a, b) => b.bytes - a.bytes).slice(0, process.env.HEP_FIRST_LOAD_ALL ? rows.length : 10)) console.log(`    ${row.bytes}  ${row.address}`);
     assert.ok(rows.length > 40, `the page was measured (${rows.length} requests)`);
     const packed = await rows.find((row) => row.address.endsWith("/atlas.json")).request.response();
     assert.equal((await packed.allHeaders())["content-encoding"], "gzip", "bytes are counted as served with gzip");
@@ -210,6 +212,60 @@ const FAILED = "This part could not be loaded. Check the connection and try agai
     assert.equal(await page.locator("#print-sheet .ps-map img").count(), 1, "the sheet has its map");
     assert.deepEqual(errors, []);
     await context.close();
+  });
+
+  await record("deferred parts still open: the search, asked for on the first use of the box", async () => {
+    // Held back: what is typed (and Enter) before the data arrives is answered when it does.
+    const { context, page, errors } = await fresh(null);
+    let release;
+    const held = new Promise((resolve) => { release = resolve; });
+    let asked = 0;
+    await page.route(/\/search\.json/, async (route) => { asked += 1; await held; await route.continue(); });
+    await page.goto(`${base}/atlas`);
+    await page.locator("#start-card").waitFor();
+    assert.equal(asked, 0, "not fetched before the box is used");
+    const box = page.locator("#atlas-search");
+    await box.focus();
+    await page.waitForFunction(() => document.activeElement.id === "atlas-search");
+    await box.pressSequentially("Fermilab");
+    const note = page.locator(".search-note");
+    await note.waitFor();
+    assert.equal(await note.innerText(), "Loading the search\u2026");
+    assert.equal(await page.locator("#search-status").innerText(), "Loading the search\u2026");
+    assert.equal(await page.locator("#search-results li").count(), 0, "no list, and no 'No match', while it is loading");
+    assert.equal(asked, 1, "fetched once, on the first focus");
+    await box.press("Enter");
+    assert.equal(new URL(page.url()).pathname, "/atlas", "nothing opens before the data is there");
+    release();
+    // Enter opened the best match once the data arrived (the address changes at once; the record
+    // itself is drawn by the panel, which other suites prove).
+    await page.waitForURL((url) => url.pathname === "/atlas/facility/fermilab");
+    assert.equal(await note.isHidden(), true);
+    assert.equal(await box.inputValue(), "");
+    assert.equal(asked, 1);
+    assert.deepEqual(errors, []);
+    await context.close();
+
+    // Blocked: the note says so; the next keystroke asks again and the list appears.
+    const second = await fresh(null);
+    const net = await gate(second.page, /\/search\.json/);
+    await second.page.goto(`${base}/atlas`);
+    await second.page.locator("#start-card").waitFor();
+    const again = second.page.locator("#atlas-search");
+    await again.fill("Fermila");
+    const failedNote = second.page.locator(".search-note", { hasText: "The search could not be loaded. Check the connection and try again." });
+    await failedNote.waitFor();
+    assert.match(await second.page.locator("#search-status").innerText(), /could not be loaded/);
+    assert.equal(await second.page.locator("#search-results li").count(), 0);
+    net.blocked = false;
+    await again.pressSequentially("b");
+    await second.page.locator(".search-result").first().waitFor();
+    assert.match(await second.page.locator(".search-result").first().innerText(), /^Fermi\b.* \u2014 Facility$/);
+    assert.equal(await second.page.locator(".search-note").isHidden(), true);
+    await again.press("Escape");
+    assert.equal(await second.page.locator("#search-results").isHidden(), true);
+    assert.deepEqual(second.errors, []);
+    await second.context.close();
   });
 
   await browser.close();
