@@ -1,66 +1,77 @@
 {
   "configuration": {
     "sources": [
-      "src:cbm-fair-fundamental-physics-arxiv-2019",
       "src:cbm-physics-program-arxiv-2026"
     ],
-    "text": "Planned design: ten metres long, drawn with the width and height the paper gives for its time-of-flight wall. The experiment is under construction."
+    "text": "One part, not the whole detector: the planned Forward Spectator Detector, a flat wall of scintillator pads 12 m downstream of the target. The rest of CBM is not shown."
   },
   "detector_id": "detector:cbm",
-  "draws": "whole",
+  "draws": "part",
   "field": [],
   "frame": {
-    "origin": "The middle of the experiment"
+    "origin": "The middle of the pad wall"
   },
   "layers": [
     {
       "dims": {
         "height": {
-          "approx": true,
+          "approx": false,
           "confidence": "verified",
           "dimension": "length",
-          "display": "about 10 m",
-          "locator": "arXiv:2606.16395, time-of-flight system",
-          "note": "Time-of-flight wall, used to give the outline a width and height; the paper does not name the two axes, so they are read as width by height. It is not the outer size of the whole experiment.",
-          "quote": "a TOF wall with an overall size of approximately 12 × 10 m2",
+          "display": "110 cm",
+          "locator": "arXiv:2606.16395, section 2.5",
+          "note": "Planned Forward Spectator Detector: its active area and the thickness of its scintillator pads. The paper does not name the two sides; they are read as width by height.",
+          "quote": "It covers an active area of 132 × 110 cm2 and consists of 356 plastic-scintillator pads",
           "sources": [
             "src:cbm-physics-program-arxiv-2026"
           ],
-          "unit": "m",
-          "value": 10,
+          "unit": "cm",
+          "value": 110,
           "verified_at": "2026-12-22"
         },
         "length": {
-          "from_spec": "length"
-        },
-        "width": {
-          "approx": true,
+          "approx": false,
           "confidence": "verified",
           "dimension": "length",
-          "display": "about 12 m",
-          "locator": "arXiv:2606.16395, time-of-flight system",
-          "note": "Time-of-flight wall, used to give the outline a width and height; the paper does not name the two axes, so they are read as width by height. It is not the outer size of the whole experiment.",
-          "quote": "a TOF wall with an overall size of approximately 12 × 10 m2",
+          "display": "2 cm",
+          "locator": "arXiv:2606.16395, section 2.5",
+          "note": "Planned Forward Spectator Detector: its active area and the thickness of its scintillator pads.",
+          "quote": "2 cm thick and read out by a photomultiplier tube",
           "sources": [
             "src:cbm-physics-program-arxiv-2026"
           ],
-          "unit": "m",
-          "value": 12,
+          "unit": "cm",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "132 cm",
+          "locator": "arXiv:2606.16395, section 2.5",
+          "note": "Planned Forward Spectator Detector: its active area and the thickness of its scintillator pads. The paper does not name the two sides; they are read as width by height.",
+          "quote": "It covers an active area of 132 × 110 cm2 and consists of 356 plastic-scintillator pads",
+          "sources": [
+            "src:cbm-physics-program-arxiv-2026"
+          ],
+          "unit": "cm",
+          "value": 132,
           "verified_at": "2026-12-22"
         }
       },
-      "id": "detector",
-      "name": "Whole detector (outline)",
-      "role": "support",
+      "id": "forward-spectator",
+      "name": "Forward Spectator Detector",
+      "role": "detector_units",
       "shape": "box",
-      "what": "A magnet and a line of tracking and particle-identification detectors that follow the particles thrown forward when a heavy-ion beam hits a fixed target."
+      "what": "A wall of scintillator pads that records fragments of the colliding nuclei that fly on close to the beam."
     }
   ],
   "level": "shell",
   "not_drawn": [
     {
-      "name": "Magnet, trackers, TOF wall and calorimeter",
-      "reason": "This outline shows only the overall length and one cross-section."
+      "name": "Magnet, trackers, particle identification and muon chambers",
+      "reason": "The papers read give no set of sizes that belongs to the whole experiment."
     }
   ],
   "schema": "hep-atlas/0.2",
