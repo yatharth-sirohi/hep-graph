@@ -146,8 +146,9 @@ export function createTimelapse({ bundle, loadSources, reducedMotion, onChange, 
   // Under the picture, so that what moves and what moves it are seen together.
   const transport = h('div', { class: 'm3-transport', id: 'm3-transport', hidden: true }, [
     now,
-    ...tallies.map((t) => t.element),
+    // (above the counts: on a phone two tallies would push the slider off the first screen)
     h('div', { class: 'm3-slider' }, [h('label', { for: 'm3-month' }, 'Month'), slider]),
+    ...tallies.map((t) => t.element),
     h('div', { class: 'm3-controls' }, [play, earlier, later]),
   ]);
   const element = h('section', {

@@ -212,6 +212,13 @@ function noWebGL() {
     }
     const [stage, slider] = [await page.locator('#m3-stage').boundingBox(), await page.locator('#m3-month').boundingBox()];
     assert.ok(stage.y >= 0 && slider.y + slider.height <= 780, `stage from ${stage.y}, slider to ${slider.y + slider.height}`);
+    // two tallies of strings stand under IceCube's slider, not between it and the picture
+    const ice = await open('/atlas/view/model/icecube?mt=2008-02', PHONE);
+    await ice.locator('#m3-transport').waitFor();
+    await ice.locator('.m3-main').evaluate((el) => el.scrollIntoView({ block: 'start' }));
+    const month = await ice.locator('#m3-month').boundingBox();
+    const tally = await ice.locator('.m3-tally').first().boundingBox();
+    assert.ok(month.y + month.height <= 780 && month.y < tally.y, `IceCube slider at ${month.y}, counts at ${tally.y}`);
     assert.ok(!page.requested.some((p) => p.includes('models/juno')), 'only this model is fetched');
   });
 
