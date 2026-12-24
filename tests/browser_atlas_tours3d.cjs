@@ -223,6 +223,13 @@ const PHONE = { viewport: { width: 360, height: 780 }, hasTouch: true, isMobile:
     await axe(page, '#export-popover');
   });
 
+  await record('poster: two detectors side by side, with sizes, legend and sources', async (open) => {
+    const { words } = await poster(await open('/atlas/view/room/cms,lz'));
+    for (const wanted of ['CMS', 'LZ', 'Tracker', 'Muon system', 'Sources', 'HEP Atlas']) {
+      assert.ok(words.includes(wanted), `"${wanted}" is printed`);
+    }
+  });
+
   await record('poster: any view with Save image (a chart, the globe, a map), with its sources', async (open) => {
     for (const [route, title, sources] of [
       ['/atlas/view/limits/wimp-si', 'WIMP', 'arxiv.org'],
