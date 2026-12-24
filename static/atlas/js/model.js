@@ -221,6 +221,7 @@ const FIELD_PATTERN = new RegExp(`(?<![\\w/.:="'-])(${Object.keys(FIELD_WORDS).j
 export function readerNote(text) {
   return String(text || '')
     .replace(FIELD_PATTERN, (key) => FIELD_WORDS[key])
+    .replace(/\batlas (accelerator )?entity\b/gi, (match, kind) => `Atlas ${kind || ''}record`)
     .replace(/The cryostat_\* values are its inside size\./g, 'The cryostat length, width and height are its inside size.')
     .replace(/tank_diameter x tank_height/g, 'given by the tank diameter and tank height')
     .replace(/\s*[(—–;,-]*\s*\bsee (?:the )?(?:record notes|conflicts|notes|record-level note|note on the [a-z ]+ value)\b\)?/gi, '')

@@ -265,6 +265,9 @@ const rootOf = (type) => (type === "map" ? "#map-layers" : type === "person" ? "
     const page = await open("site", "argonne-campus");
     assert.equal(await page.locator(".record-card .rc-life-none").innerText(), "No dates recorded in the Atlas.");
     assert.equal(await page.locator(".record-card .rc-bar-svg").count(), 0);
+    // Its experiments are dated but only proposed: it must not say there are no dates.
+    const topic = await open("topic", "heavy-neutral-leptons");
+    assert.equal(await topic.locator(".record-card .rc-life-none").innerText(), "None of the experiments here has a recorded active year.");
   });
 
   await record("card: labels and notes are words, not data keys", async () => {
@@ -287,6 +290,8 @@ const rootOf = (type) => (type === "map" ? "#map-layers" : type === "person" ? "
     assert.equal(words[0], "Water shield tank. It quotes 7.6 m.");
     assert.equal(words[2], "Outer size of the cryostat (wide). The cryostat length, width and height are its inside size.");
     assert.equal(words[1], "The 2008 paper says 44 m.");
+    assert.equal(await lz.evaluate(async () => (await import("/atlas/js/model.js")).readerNote("Context only: no atlas entity depicts it.")),
+      "Context only: no Atlas record depicts it.");
     // Names of data fields are written as words; web addresses and quoted tags are left alone.
     assert.deepEqual(await lz.evaluate(async () => {
       const { readerNote } = await import("/atlas/js/model.js");

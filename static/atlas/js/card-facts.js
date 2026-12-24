@@ -136,7 +136,7 @@ const derived = (key, figure, label, detail, unit = '') => ({ key, figure, unit,
 const sameNumber = (a, b) => Boolean(a && b) && a.unit === b.unit && a.figure.replace('≈', '') === b.figure.replace('≈', '');
 const unlessShown = (fact, shown) => (shown.some((other) => sameNumber(other, fact)) ? null : fact);
 // Countries that take "the" after "in".
-const THE = new Set(['AE', 'GB', 'NL', 'PH', 'PS', 'US']);
+const THE = new Set(['AE', 'GB', 'NL', 'PH', 'US']);
 const inCountry = (code) => `${THE.has(code) ? 'the ' : ''}${regionName(code)}`;
 
 // ---- joins, built once per atlas --------------------------------------------

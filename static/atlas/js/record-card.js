@@ -197,7 +197,14 @@ export function recordCard(type, id, record, ctx) {
     card.append(h('details', { class: 'rc-life' }, [h('summary', {}, bar),
       h('ul', { class: 'entity-list rc-life-list' }, rows.map((iv) => h('li', {}, readable(`${iv.label ? `${titleCase(iv.label)}: ` : ''}${titleCase(iv.status || '')} (${fmtInterval(iv.start, iv.end) || '?–present'})`))))]));
   } else if (bar) card.append(h('div', { class: 'rc-life is-plain' }, bar));
-  else card.append(h('p', { class: 'rc-life-none' }, 'No dates recorded in the Atlas.'));
+  else {
+    // A record can have dates and no active year (every experiment of a topic still only
+    // proposed): "no dates" would then be untrue.
+    const dated = life && life.rows && life.rows.some((r) => (r.state_segments || []).length);
+    card.append(h('p', { class: 'rc-life-none' }, dated
+      ? `None of the ${life.noun.toLowerCase()} here has a recorded active year.`
+      : 'No dates recorded in the Atlas.'));
+  }
   if (facts.length) {
     evidenceBoxes += 1;
     const evidence = h('div', { class: 'rc-evidence', id: `rc-evidence-${evidenceBoxes}`, 'aria-live': 'polite', hidden: '' });
