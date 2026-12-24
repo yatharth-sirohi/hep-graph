@@ -182,6 +182,22 @@ function firstStart(record) {
   });
   return best;
 }
+/** An experiment's short name: "CMS", else "its experiment". */
+export function experimentName(experiment) {
+  const names = [experiment.name, ...(experiment.aliases || [])].filter((name) => name && name.length <= 16);
+  return names[0] || (/\(([^)]{2,16})\)\s*$/.exec(experiment.name || '') || [])[1] || 'its experiment';
+}
+/** What a result's headline number is, in words. A mass is said where the result's own name says
+ * the quoted energy is one; many values are limits, so only one with an error is called measured. */
+function measuredWhat(r) {
+  const kv = r.key_value || {};
+  const measured = /±|\+-/.test(kv.display || '');
+  if (measured && /eV/.test(kv.unit || '')) {
+    if (/\bnew (boson|particle)\b/i.test(r.name || '')) return 'mass of the new boson';
+    if (/\b(mass of|a mass|boson mass|quark mass)\b/i.test(r.name || '')) return 'measured mass';
+  }
+  return measured ? 'measured value' : 'key value';
+}
 /** The first year this record says is planned (a detector not built yet). */
 function firstPlan(record) {
   let best = null;
@@ -398,20 +414,20 @@ const BY_TYPE = {
   result(r, { j, atlas }) {
     const year = yearOf(r.date);
     const others = new Set((r.experiment_ids || []).flatMap((id) => (j.resultsByExperiment.get(id) || []).map((x) => x.id)).filter((id) => id !== r.id));
-    const start = (r.experiment_ids || []).map((id) => atlas.experiments[id]).filter(Boolean).map((e) => firstRun(e)).filter(Boolean).sort((a, b) => a.year - b.year)[0];
+    const start = (r.experiment_ids || []).map((id) => atlas.experiments[id]).filter(Boolean).map((e) => { const run = firstRun(e); return run && { ...run, experiment: e }; }).filter(Boolean).sort((a, b) => a.year - b.year)[0];
     const topic = atlas.topics[(r.topic_ids || [])[0]];
     const onTopic = topic ? (j.resultsByTopic.get(topic.id) || []).length : 0;
     const topicName = topic && (topic.name.length <= 30 ? lower(topic.name) : 'this topic');
     const significance = /^\W*\d[\d.]*\s*σ/.test(r.significance || '') ? sourced('significance', 'significance', r.significance, '/significance') : null;
     // Many key values are limits: only one quoted with an error is called measured.
     const kv = r.key_value;
-    const value = sourced('key_value', /±|\+-/.test((kv && kv.display) || '') ? 'measured value' : 'key value', kv, '/key_value', {}, { keepUnit: true });
+    const value = sourced('key_value', measuredWhat(r), kv, '/key_value', {}, { keepUnit: true });
     const repeats = value && significance && `${value.figure}${value.unit}` === `${significance.figure}${significance.unit}`;
     return [
       repeats ? null : value,
       significance,
       date('year', year, { announcement: 'announced', preprint: 'preprint', publication: 'published' }[r.date_kind] || 'dated', { pointer: '/date' }),
-      start && year - start.year >= 1 ? derived('after', String(year - start.year), plural(year - start.year, 'year after the start', 'years after the start'), `${year} minus ${start.year}, the year its experiment began operating`) : null,
+      start && year - start.year >= 1 ? derived('after', String(year - start.year), `${plural(year - start.year, 'year', 'years')} after ${experimentName(start.experiment)} began taking data`, `${year} minus ${start.year}, the year its experiment began operating`) : null,
       count('others', others.size, 'other result from this experiment', 'other results from this experiment'),
       topic ? count('topic', onTopic, `result on ${topicName}`, `results on ${topicName}`) : null,
       count('experiments', (r.experiment_ids || []).length, 'experiment'),

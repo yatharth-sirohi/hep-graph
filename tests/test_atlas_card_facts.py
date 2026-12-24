@@ -388,3 +388,15 @@ def test_labels_read_as_english(cards):
     assert not [t for t in labels if re.search(r" in (United |Netherlands|Philippines)", t)]
     # Names keep every capital; a detector not yet built has not "stood" anywhere.
     assert not [t for t in labels if re.match(r"(low Background|nuclear Track|technical Run)|places? it has stood", t)]
+
+
+def test_a_result_card_says_what_was_measured_and_whose_years_it_counts():
+    experiment = {"id": "experiment:cms", "name": "Compact Muon Solenoid", "aliases": ["CMS"],
+                  "intervals": [{"status": "active", "start": "2010-03-30"}]}
+    call = ["cardFacts", "result", {"id": "result:x", "date": "2012-07-04", "experiment_ids": ["experiment:cms"],
+                                    "name": "Observation of a new boson at a mass of 125 GeV",
+                                    "key_value": quantity("125.3 ± 0.4 GeV", "energy", unit="GeV")},
+            {"atlas": {"topics": {}, "experiments": {"experiment:cms": experiment}}}]
+    facts = {f["key"]: f["label"] for f in node(stdin=json.dumps([call]))["results"][0]}
+    assert facts["key_value"] == "mass of the new boson"
+    assert facts["after"] == "years after CMS began taking data"

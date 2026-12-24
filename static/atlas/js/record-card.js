@@ -5,7 +5,7 @@
 //
 // The card holds no .status-badge, .panel-subtitle, [data-summary], .kv-list or
 // .panel-section: the panel's own are the first of each in the record.
-import { cardFacts } from './card-facts.js';
+import { cardFacts, experimentName } from './card-facts.js';
 import { monthIndex, monthToYear, statusForTimeline, fmtInterval, titleCase } from './model.js';
 import { readableText } from './tex.js';
 import * as loader from './loader.js';
@@ -115,7 +115,7 @@ function words(segments, plans) {
     ...plans.map(([a, , iv]) => `Planned ${monthToYear(a)}: ${readable(iv.label || 'next step')}`)].join('; ');
 }
 
-function drawBar(life, { mark = null, markText = '', caption }) {
+function drawBar(life, { mark = null, markText = '', caption, title = '' }) {
   const span = Math.max(12, life.to - life.from);
   const x = (m) => ((m - life.from) / span) * 100;
   const svg = s('svg', { class: 'rc-bar-svg', viewBox: '0 0 100 10', preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false' });
@@ -123,7 +123,7 @@ function drawBar(life, { mark = null, markText = '', caption }) {
   for (const b of life.bands) svg.append(s('rect', { class: `rc-band is-${b.tone}${b.soft ? ' is-soft' : ''}${b.planned ? ' is-plan' : ''}`, x: x(b.a), y: 0, width: Math.max(0.6, x(b.b) - x(b.a)), height: 10 }));
   if (mark != null && mark >= life.from && mark <= life.to) svg.append(s('rect', { class: 'rc-bar-now', x: Math.min(99.2, x(mark)), y: 0, width: 0.8, height: 10 }));
   const running = life.to - 1 >= monthIndex(thisYear(), 1) && !life.bands.some((b) => b.planned);
-  return h('span', { class: 'rc-bar' }, [svg, h('span', { class: 'rc-bar-ends' }, [
+  return h('span', { class: 'rc-bar' }, [title ? h('span', { class: 'rc-bar-title' }, title) : null, svg, h('span', { class: 'rc-bar-ends' }, [
     h('span', {}, String(monthToYear(life.from))),
     markText ? h('span', { class: 'rc-bar-mark' }, markText) : null,
     h('span', {}, running ? 'today' : String(monthToYear(life.to - 1)))]),
@@ -188,6 +188,8 @@ export function recordCard(type, id, record, ctx) {
       bar = drawBar(span, {
         mark: at,
         markText: life && life.date ? String(life.date).slice(0, 4) : '',
+        // A bar borrowed from another record says whose it is.
+        title: life ? `Life of the ${experimentName(owner)} experiment` : '',
         caption: `${life ? `${owner.name}: ` : ''}${span.words}`,
       });
       rows = owner.intervals || [];
