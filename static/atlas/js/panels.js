@@ -5,7 +5,7 @@
 
 import * as loader from './loader.js';
 import {
-  quantityText, fmtDate, fmtInterval, titleCase, specLabel, kindLabel, regionName, readerNote, statusEra, statusForTimeline, timelineAbsenceReason,
+  quantityText, fmtDate, fmtInterval, titleCase, specLabel, kindLabel, regionName, readerNote, statusEra, statusForTimeline, activeIn, timelineAbsenceReason,
 } from './model.js';
 import * as provenance from './provenance.js';
 import { greatCircleM, initialBearing } from './geo.js';
@@ -174,6 +174,21 @@ function recordLinks(records) {
     : null;
 }
 
+/** The "current" experiments of a facility or topic. The word takes in more than the card's
+ * "active in 2026", so the list says so and puts the ones that number counted first, marked. */
+function currentLinks(records, timelineState) {
+  if (!records.length) return null;
+  const t = timelineState.range || timelineState.year ? timelineState : { year: new Date().getFullYear() };
+  const when = t.range ? `${t.range[0]}–${t.range[1]}` : String(t.year);
+  const running = new Set(records.filter((r) => activeIn(r.state_segments, t)));
+  const ordered = [...running, ...records.filter((r) => !running.has(r))];
+  return [
+    h('p', { class: 'panel-hint current-note' }, `Running, being built, upgraded or paused.${running.size ? ` Those active in ${when} come first, marked.` : ''}`),
+    h('ul', { class: 'entity-list' }, ordered.map((r) => h('li', {}, [linkTo(idRoute(r.id), r.name),
+      running.has(r) ? h('span', { class: 'entity-meta current-mark' }, ` · active in ${when}`) : null]))),
+  ];
+}
+
 function resultLinks(results) {
   return results.length
     ? h('ul', { class: 'entity-list' }, results.map((r) => h('li', {}, linkTo(idRoute(r.id), readableName(r)))))
@@ -221,7 +236,8 @@ function panelSections(frag) {
       omitted.push(...missing.filter(Boolean));
       // A section that is one list says how long it is, so a reader can tell what is
       // inside a closed one without opening it.
-      const list = nodes.length === 1 && nodes[0].matches && nodes[0].matches('ul.entity-list, ol.entity-list') ? nodes[0] : null;
+      const rest = nodes.filter((node) => !(node.matches && node.matches('.current-note')));
+      const list = rest.length === 1 && rest[0].matches && rest[0].matches('ul.entity-list, ol.entity-list') ? rest[0] : null;
       const el = section(titleText, nodes, { count: list ? list.children.length : null, ...options });
       frag.appendChild(el);
       return el;
@@ -235,7 +251,7 @@ function panelSections(frag) {
       for (const [heading, node, label] of entries) {
         if (node == null && !optional.includes(heading)) omitted.push(label || heading);
       }
-      const nodes = filled.flatMap(([heading, node]) => [h('h4', {}, heading), node]);
+      const nodes = filled.flatMap(([heading, node]) => [h('h4', {}, heading), ...[].concat(node)]);
       const el = section(titleText, nodes, options);
       frag.appendChild(el);
       return el;
@@ -700,7 +716,7 @@ async function renderFacility(id, timelineState) {
   const specRows = Object.entries(facility.specs || {}).map(([k, v]) => [specLabel(k), quantityText(v)]);
   sections.add('Technical information', keyValueList(specRows));
 
-  sections.add('Current experiments', recordLinks(current), { lists: 'experiments' });
+  sections.add('Current experiments', currentLinks(current, timelineState), { lists: 'experiments' });
   sections.add('Historical experiments', recordLinks(historical), { lists: 'experiments' });
   sections.add('Future / planned experiments', recordLinks(future), { lists: 'experiments' });
   sections.add('Results', resultLinks(results), { lists: 'results' });
@@ -1370,7 +1386,7 @@ async function renderInstitution(id) {
 }
 
 // -------------------------------------------------------------------- topic
-async function renderTopic(id) {
+async function renderTopic(id, timelineState = {}) {
   const topic = ATLAS.topics[id];
   if (!topic) return emptyNote('Unknown topic.');
   const text = await loader.getText();
@@ -1407,7 +1423,7 @@ async function renderTopic(id) {
   }
   const counted = (title, list) => `${title} (${list.length})`;
   sections.groups('Experiments', [
-    [counted('Current', current), recordLinks(current), 'Current experiments'],
+    [counted('Current', current), currentLinks(current, timelineState), 'Current experiments'],
     [counted('Historical', historical), recordLinks(historical), 'Historical experiments'],
     [counted('Future / planned', future), recordLinks(future), 'Future / planned experiments'],
   ], { lists: 'experiments' });
@@ -2146,7 +2162,7 @@ async function prepareCard(type, id, timelineState) {
     } else if (type === 'institution') {
       life = { rows: (record.collaboration_ids || []).map(find).filter(Boolean), noun: 'Collaborations' };
     }
-    if (life && life.rows) status = activeLine(life.rows, timelineState);
+    if (life && life.rows) status = activeLine(life.rows, timelineState, life.noun);
     return (panel) => {
       try {
         const sectionsOf = (name) => [...panel.querySelectorAll(`details.panel-section[data-lists~="${name}"]`)];

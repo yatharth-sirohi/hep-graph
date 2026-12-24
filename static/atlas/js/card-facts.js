@@ -22,7 +22,7 @@
 // `note` is a short remainder of the source's wording, shown in brackets after the label;
 // `worded` marks a figure that is the whole wording and is set in smaller type.
 import {
-  statusForTimeline, monthToYear, titleCase, regionName,
+  activeIn, monthToYear, titleCase, regionName,
 } from './model.js';
 
 export const MAX_FACTS = 5;
@@ -227,9 +227,7 @@ function placeFact(coordinates, of) {
     split: [['latitude', one(c.lat, '°N', '°S')], ['longitude', one(c.lon, '°E', '°W')]] };
 }
 const planFact = (record) => { const p = firstPlan(record); return p ? intervalDate(record, 'plan', p, 'planned next step') : null; };
-const runningAt = (rows, t) => rows.filter((r) => {
-  const s = statusForTimeline(r.state_segments, t); return s && s.status === 'active';
-}).length;
+const runningAt = (rows, t) => rows.filter((r) => activeIn(r.state_segments, t)).length;
 const when = (t) => (t && t.range ? `${t.range[0]}–${t.range[1]}` : String((t && t.year) || ''));
 
 const specFacts = (record, keys) => keys.map(([key, label, one]) => {

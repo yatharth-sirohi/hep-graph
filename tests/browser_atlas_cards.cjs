@@ -226,7 +226,7 @@ const rootOf = (type) => (type === "map" ? "#map-layers" : type === "person" ? "
     await show(page, "experiment", "dune", "data=generated&y=1990");
     assert.match(await page.locator("#detail-panel .status-badge").innerText(), /Not yet proposed in 1990/);
     await show(page, "topic", "dark-matter", "data=generated&y=1950");
-    assert.equal(await page.locator("#detail-panel .card-status").innerText(), "None active in 1950");
+    assert.equal(await page.locator("#detail-panel .card-status").innerText(), "No experiments active in 1950");
   });
 
   await record("card: the first sentence, then the rest", async () => {

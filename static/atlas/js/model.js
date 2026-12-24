@@ -72,6 +72,16 @@ export function statusForTimeline(segments, timelineState) {
   return null;
 }
 
+/** Whether a record was active at any time in the selected year or range: what every
+ * "active in 2026" counts. The badge and the globe show one month (July); a count for a
+ * year does not leave out what ran until June. */
+export function activeIn(segments, timelineState) {
+  if (!segments || !timelineState) return false;
+  const [lo, hi] = timelineState.range || [timelineState.year, timelineState.year];
+  if (lo == null) return false;
+  return segments.some(([m0, m1, status]) => status === 'active' && m1 >= monthIndex(lo, 1) && m0 <= monthIndex(hi, 12));
+}
+
 /** When statusForTimeline() returns null, explains *why* in one of:
  * "no_history" (no state_segments at all), "not_yet" (selection is entirely
  * before the entity's first recorded segment), "ended" (entirely after its

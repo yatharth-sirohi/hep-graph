@@ -6,7 +6,7 @@
 // The card holds no .status-badge, .panel-subtitle, [data-summary], .kv-list or
 // .panel-section: the panel's own are the first of each in the record.
 import { cardFacts } from './card-facts.js';
-import { monthIndex, monthToYear, statusForTimeline, fmtInterval, titleCase } from './model.js';
+import { monthIndex, monthToYear, activeIn, fmtInterval, titleCase } from './model.js';
 import { readableText } from './tex.js';
 import * as loader from './loader.js';
 import * as provenance from './provenance.js';
@@ -138,7 +138,7 @@ export function activityOf(rows, toYear = thisYear()) {
   if (!Number.isFinite(first) || first > toYear) return null;
   const years = [];
   for (let y = first; y <= toYear; y += 1) {
-    years.push([y, rows.filter((r) => { const st = statusForTimeline(r.state_segments, { year: y }); return st && st.status === 'active'; }).length]);
+    years.push([y, rows.filter((r) => activeIn(r.state_segments, { year: y })).length]);
   }
   return years.some(([, n]) => n) ? years : null;
 }
@@ -155,12 +155,16 @@ function drawActivity(years, noun) {
 }
 
 // ---- the card ---------------------------------------------------------------
-/** "11 active in 2026": the status of a record that has no lifecycle of its own. */
-export function activeLine(rows, timelineState = {}) {
+/** "11 experiments active in 2026": the status of a record that has no lifecycle of its own.
+ * `noun` is the plural of what is counted. Null when there is nothing to count: "none
+ * active" beside an institute the Atlas holds no membership for would read as closed. */
+export function activeLine(rows, timelineState = {}, noun = 'Experiments') {
+  if (!rows.length) return null;
   const when = timelineState.range ? `${timelineState.range[0]}–${timelineState.range[1]}` : String(timelineState.year || thisYear());
   const state = timelineState.range || timelineState.year ? timelineState : { year: thisYear() };
-  const n = rows.filter((r) => { const st = statusForTimeline(r.state_segments, state); return st && st.status === 'active'; }).length;
-  return `${n || 'None'} active in ${when}`;
+  const n = rows.filter((r) => activeIn(r.state_segments, state)).length;
+  const what = n === 1 ? noun.toLowerCase().replace(/s$/, '') : noun.toLowerCase();
+  return `${n || 'No'} ${what} active in ${when}`;
 }
 
 /**

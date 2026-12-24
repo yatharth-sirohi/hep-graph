@@ -359,7 +359,7 @@ export async function mount(ctx) {
       .map((r) => [r.collaboration.id, r.collaboration])).values()];
     if (rows.length) {
       try {
-        page.appendChild(h('p', { class: 'card-status' }, activeLine(collaborations)));
+        page.appendChild(h('p', { class: 'card-status' }, activeLine(collaborations, {}, 'Collaborations')));
         page.appendChild(recordCard('person', `person:inspire-${authorId}`, rows,
           { atlas, life: { rows: collaborations, noun: 'Collaborations' } }));
       } catch (error) {

@@ -2694,7 +2694,8 @@ body.about-page {
   height: 256.6px !important;
 }
 /* ---- end review F15 ---- */
-.map-canvas .leaflet-control-attribution {
+/* Leaflet's own sheet loads later with a two-class rule, so this one names three. */
+.map-canvas.leaflet-container .leaflet-control-attribution {
   background: #0b1620d9;
   color: var(--white);
   font-size: var(--text-xs);
