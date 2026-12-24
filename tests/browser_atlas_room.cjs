@@ -181,6 +181,23 @@ const noWebGL = () => {
     }
   });
 
+  // KM3NeT/ARCA's model is one block for its whole volume, 1 km across: a detector to its left
+  // stands at its front (room-layout.js outOfSight), where the eye can find it.
+  await record('beside a block 1 km across the other detector is in sight, and the sentence compares heights', async (open) => {
+    for (const [size, options] of [['desktop', DESKTOP], ['phone', PHONE]]) {
+      const page = await open('/atlas/view/room/cms,km3net-arca', options);
+      await assertFramed(page, `cms,km3net-arca at ${size}`);
+      const s = await state(page);
+      const boxes = modelBoxes(s);
+      // (500 m behind the front it stood out of sight; a metre allows for a part drawn past the stated size)
+      assert.ok(Math.abs(boxes.cms.max[2] - boxes['km3net-arca'].max[2]) < 1, `${size}: their fronts are in one line`);
+      assert.match(await page.locator('#rm-sentence').innerText(), / is 41\.5 times as tall as CMS\./);
+      const seen = await page.evaluate(() => window.__hepAtlasModel.inView().map((l) => l.id));
+      assert.ok(seen.some((id) => id.startsWith('km3net-arca/')), `${size}: the block is in the picture (${seen.join(', ')})`);
+      await page.context().close();
+    }
+  });
+
   // The longest tags there are, where the picture is narrowest and the type largest.
   await record('a tag too long for a phone takes a second line instead of leaving the picture', async (open) => {
     for (const route of ['cms,icecube', 'dune-far-detector-1,lz']) {
