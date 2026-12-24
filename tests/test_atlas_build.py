@@ -907,3 +907,14 @@ def test_a_sourced_experiment_row_reaches_the_bundle_as_a_plain_id(tmp_path) -> 
     assert bundled["experiment_ids"] == ["experiment:demo"]
     provenance = _json(result, "provenance.json")["result:test-sourced-experiment-row"]
     assert provenance["/experiment_ids/0"]["sources"] == ["src:demo-result-paper"]
+
+
+def test_a_detectors_experiments_are_ids_in_the_atlas_bundle():
+    """Backlog 1.13: the KamLAND detector page dropped KamLAND-Zen, entered with a note."""
+    data = Path(__file__).resolve().parent.parent / "data" / "atlas"
+    files = build(data, data.parent.parent / "static" / "atlas" / "generated", check=True).files
+    atlas, provenance = json.loads(files["atlas.json"]), json.loads(files["provenance.json"])
+    assert atlas["detectors"]["detector:kamland"]["experiment_ids"] == [
+        "experiment:kamland", "experiment:kamland-zen"]
+    assert all(isinstance(x, str) for d in atlas["detectors"].values() for x in d.get("experiment_ids") or [])
+    assert "no separate detector record" in provenance["detector:kamland"]["/experiment_ids/1"]["note"]

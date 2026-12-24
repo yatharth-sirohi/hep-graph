@@ -213,6 +213,8 @@ A record, using `experiment:demo` (abridged, real fixture output):
   `"certain"` or `"possible"` (hatched).
 * `status` is the derived state at the build date, which A10 requires to equal
   the authored `status`.
+* `detector.experiment_ids` holds ids only. An authored `{id, note, sources}` entry is
+  reduced to its id; the note and sources are in `provenance.json`.
 * Derived inverse lists, added per A1:
   `facility`: `site_ids`, `accelerator_ids`, `beamline_ids`, `institution_id`,
   `experiment_ids`, `document_ids`;

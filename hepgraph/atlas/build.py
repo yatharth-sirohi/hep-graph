@@ -610,6 +610,11 @@ def _atlas_record(ctx: _Context, entity_type: str, entity_id: str,
         else:
             record[name] = ctx.links.ids(entity_id, name)
 
+    if entity_type == 'detector' and record.get('experiment_ids'):
+        # An entry may be written `{id, note, sources}`; the browser reads ids, and the
+        # note and sources stay in provenance.json under /experiment_ids/<n>.
+        record['experiment_ids'] = schema.ref_ids(record['experiment_ids'])
+
     if entity_type == 'experiment':
         lineage = list(record.get('lineage') or [])
         lineage.extend(ctx.lineage.get(entity_id, ()))
