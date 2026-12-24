@@ -3,9 +3,10 @@
     "sources": [
       "src:colliders-historical-babar-detector-nim-2002"
     ],
-    "text": "BaBar's drift chamber only. The calorimeter, magnet and flux return around it are not shown."
+    "text": "One part of BaBar, not the whole detector: its drift chamber. The calorimeter, magnet and flux return around it are not shown."
   },
   "detector_id": "detector:babar",
+  "draws": "part",
   "field": [],
   "frame": {
     "origin": "The interaction point"

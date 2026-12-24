@@ -3,9 +3,10 @@
     "sources": [
       "src:colliders2-franzini-moulson-physics-of-dafne-arxiv"
     ],
-    "text": "This model shows one part of FINUDA: the superconducting solenoid. The magnet yoke around it is not drawn."
+    "text": "One part of FINUDA, not the whole detector: its superconducting solenoid. The magnet yoke around it is not drawn."
   },
   "detector_id": "detector:finuda",
+  "draws": "part",
   "field": [],
   "frame": {
     "origin": "The middle of the solenoid"

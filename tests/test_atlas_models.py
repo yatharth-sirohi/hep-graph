@@ -1573,3 +1573,32 @@ def test_junos_top_tracker_stands_45_m_above_the_pool_floor(atlas):
     assert models.geom_bounds(by_id["top-tracker"]["geom"])[0][1] - inside == pytest.approx(45)
     assert "its lowest point 45 m above the bottom of the water pool." in out["text"]
     assert not [n for n in out["not_drawn"] if n["name"] == "Top Tracker"]
+
+
+FLAGSHIP_MODELS = ("atlas", "cms", "alice", "lhcb", "super-kamiokande", "juno", "dune-far-detector-1", "lz",
+                   "nova-far-detector", "icecube", "katrin", "pierre-auger-observatory")
+
+
+def _shells(atlas) -> dict:
+    return {slug: record for slug, record in atlas.models.items()
+            if record["type"] == "detector_model" and slug not in FLAGSHIP_MODELS}
+
+
+def test_flagships_and_shell_count(atlas):
+    """The twelve flagships are layered; every other model says what it draws, and at least
+    100 draw the whole detector, its outermost structure or its main sensitive volume. A
+    shell of one inner part is not counted (DECISIONS 27)."""
+    assert [atlas.models[slug]["level"] for slug in FLAGSHIP_MODELS] == ["layered"] * 12
+    shells = _shells(atlas)
+    assert sorted(slug for slug, record in shells.items() if record.get("draws") not in schema.MODEL_DRAWS) == []
+    counted = [slug for slug, record in shells.items() if record["draws"] != "part"]
+    assert len(counted) >= 100, f"{len(counted)} shells count, {len(shells) - len(counted)} draw one part only"
+
+
+def test_a_shell_of_one_part_says_it_is_not_the_whole_detector(atlas):
+    """The words a reader meets first under "Which version" name the part and say so."""
+    said = {slug: record["configuration"]["text"] for slug, record in _shells(atlas).items()
+            if record["draws"] == "part"}
+    assert said
+    assert sorted(slug for slug, text in said.items()
+                  if not re.match(r"One [^.:]*, not the whole (detector|apparatus):", text)) == []

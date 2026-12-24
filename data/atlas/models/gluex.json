@@ -3,9 +3,10 @@
     "sources": [
       "src:hadron2-gluex-detector-nim-arxiv-2020"
     ],
-    "text": "GlueX's solenoid magnet only. The forward chambers, calorimeter and time-of-flight wall downstream are not shown."
+    "text": "One part of GlueX, not the whole detector: its solenoid magnet. The forward chambers, calorimeter and time-of-flight wall downstream are not shown."
   },
   "detector_id": "detector:gluex",
+  "draws": "part",
   "field": [],
   "frame": {
     "origin": "The middle of the magnet"
