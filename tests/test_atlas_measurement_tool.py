@@ -96,6 +96,9 @@ def pristine(tmp_path_factory):
         if path.stem != PROSPECT:
             path.unlink()
     (data / "sources" / "plots-daya-bay-2016.json").unlink()
+    # With so few files no panel can be full, so the plots are drafts here.
+    for path in (data / "plots").glob("*.json"):
+        path.write_text(am.dump_json({**json.loads(path.read_text()), "status": "draft"}), encoding="utf-8")
     return data
 
 

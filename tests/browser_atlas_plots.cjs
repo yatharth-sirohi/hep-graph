@@ -408,6 +408,53 @@ const results = [];
     await context.close();
   });
 
+  await check("on a phone, recent years only sets earlier marks aside and the table keeps them", async () => {
+    const panel = panelOf("neutrino-mixing", "dm2-32");
+    const { context, page, errors } = await open("/atlas/view/plot/neutrino-mixing/dm2-32", { size: "phone" });
+    await drawn(page);
+    const marks = () => page.locator(".pp-chart .ch-points .ch-point").count();
+    const rows = () => page.locator(".pp-table:not(.pp-notdrawn) tbody tr").count();
+    const all = [await marks(), await rows()];
+    const button = page.getByRole("button", { name: /^Recent years only/ });
+    const from = Number((await button.textContent()).match(/\d{4}/)[0]);
+    await button.click();
+    assert.equal(await button.getAttribute("aria-pressed"), "true");
+    const kept = panel.points.filter((p) => Math.floor(p.year) >= from && p.kind !== "curve");
+    assert.ok((await marks()) < all[0] && (await marks()) <= kept.length, "only the recent marks are drawn");
+    assert.equal(await rows(), all[1]);
+    await button.click();
+    assert.equal(await marks(), all[0]);
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  await check("a limit at one mixing has its ticks, a replaced curve is faint, and no name covers a mark", async () => {
+    const { context, page } = await open("/atlas/view/plot/sterile-neutrinos/muon");
+    await drawn(page);
+    assert.ok(await page.locator(".pp-chart .ch-bound-limit").count() >= 5);
+    await page.goto(`${base}/atlas/view/plot/sterile-neutrinos/electron`);
+    await drawn(page);
+    const faint = await page.locator(".pp-chart .ch-curve-line.is-replaced").first()
+      .evaluate((line) => Number(getComputedStyle(line).opacity));
+    assert.ok(faint < 0.6, `a replaced curve is drawn at ${faint}`);
+    for (const route of ["w-mass", "muon-g-2/value", "rare-kaon-decays/charged", "higgs-mass"]) {
+      await page.goto(`${base}/atlas/view/plot/${route}`);
+      await drawn(page);
+      const covered = await page.evaluate(() => {
+        const svg = document.querySelector(".pp-chart .ch-svg");
+        const names = [...svg.querySelectorAll(".ch-labels .ch-label")].filter((t) => getComputedStyle(t).display !== "none");
+        const marks = [...svg.querySelectorAll(".ch-points .ch-mark")].map((m) => m.getBoundingClientRect());
+        return names.filter((t) => {
+          const b = t.getBoundingClientRect();
+          return marks.some((m) => Math.min(b.right, m.right) - Math.max(b.left, m.left) > 2
+            && Math.min(b.bottom, m.bottom) - Math.max(b.top, m.top) > 2);
+        }).map((t) => t.textContent);
+      });
+      assert.deepEqual(covered, [], route);
+    }
+    await context.close();
+  });
+
   await check("on a projector the whole y title is on the chart", async () => {
     const { context, page } = await open(null);
     await page.setViewportSize({ width: 1920, height: 1080 });

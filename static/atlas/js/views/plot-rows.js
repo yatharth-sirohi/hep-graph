@@ -16,6 +16,136 @@ export const VIEW_NAME = 'plot';
 export const WORKING_TITLE = 'Physics plots';
 
 export const PLOTS = {
+  'neutrino-mixing': {
+    slug: 'neutrino-mixing',
+    title: 'Neutrino mixing over time',
+    panels: [
+      { id: 'dm2-32', title: 'Mass splitting |Δm²₃₂|' },
+      { id: 'theta23', title: 'Mixing angle θ₂₃' },
+      { id: 'theta13', title: 'Mixing angle θ₁₃' },
+      { id: 'dm2-21', title: 'Mass splitting Δm²₂₁' },
+      { id: 'theta12', title: 'Mixing angle θ₁₂' },
+    ],
+    topics: [
+      { topic_id: 'topic:neutrino-physics', panel: 'theta13' },
+      { topic_id: 'topic:neutrino-oscillations', panel: 'dm2-32' },
+      { topic_id: 'topic:reactor-neutrinos', panel: 'theta13' },
+      { topic_id: 'topic:solar-neutrinos', panel: 'theta12' },
+      { topic_id: 'topic:atmospheric-neutrinos', panel: 'theta23' },
+    ],
+    aliases: ['theta13', 'neutrino mixing angles', 'delta m squared', 'neutrino oscillation parameters'],
+  },
+  'double-beta-decay': {
+    slug: 'double-beta-decay',
+    title: 'The search for neutrinoless double-beta decay',
+    panels: [
+      { id: 'main', title: 'Half-life limit' },
+    ],
+    topics: [
+      { topic_id: 'topic:neutrinoless-double-beta-decay', panel: 'main' },
+    ],
+    aliases: ['neutrinoless double beta decay', '0vbb', 'majorana neutrino', 'half-life limit'],
+  },
+  'proton-decay': {
+    slug: 'proton-decay',
+    title: 'How long does a proton live?',
+    panels: [
+      { id: 'e-pi0', title: 'Proton to positron and neutral pion' },
+      { id: 'nu-kaon', title: 'Proton to antineutrino and kaon' },
+      { id: 'invisible', title: 'Neutron to nothing visible' },
+    ],
+    topics: [
+      { topic_id: 'topic:nucleon-decay', panel: 'e-pi0' },
+    ],
+    aliases: ['proton lifetime', 'nucleon decay', 'grand unification'],
+  },
+  'axion-coupling': {
+    slug: 'axion-coupling',
+    title: 'Where the axion could still hide',
+    panels: [
+      { id: 'main', title: 'Axion coupling to light against mass' },
+    ],
+    topics: [
+      { topic_id: 'topic:axions-alps', panel: 'main' },
+    ],
+    aliases: ['axion', 'axion photon coupling', 'haloscope', 'axion-like particles'],
+  },
+  'neutrino-mass': {
+    slug: 'neutrino-mass',
+    title: 'How heavy is a neutrino?',
+    panels: [
+      { id: 'direct', title: 'Direct laboratory limits' },
+      { id: 'cosmology', title: 'Limits from cosmology' },
+    ],
+    topics: [
+      { topic_id: 'topic:neutrino-mass-direct', panel: 'direct' },
+      { topic_id: 'topic:cosmology', panel: 'cosmology' },
+      { topic_id: 'topic:cmb', panel: 'cosmology' },
+    ],
+    aliases: ['neutrino mass', 'KATRIN', 'tritium endpoint', 'sum of neutrino masses'],
+  },
+  'muon-g-2': {
+    slug: 'muon-g-2',
+    title: 'The muon’s magnetism',
+    panels: [
+      { id: 'value', title: 'The size of the extra magnetism' },
+      { id: 'precision', title: 'How finely it has been measured' },
+    ],
+    topics: [
+      { topic_id: 'topic:muon-precision-physics', panel: 'value' },
+      { topic_id: 'topic:precision-and-rare-processes', panel: 'precision' },
+    ],
+    aliases: ['muon g-2', 'anomalous magnetic moment', 'muon magnetic moment'],
+  },
+  'higgs-mass': {
+    slug: 'higgs-mass',
+    title: 'The mass of the Higgs boson',
+    panels: [
+      { id: 'main', title: 'Higgs boson mass' },
+    ],
+    topics: [
+      { topic_id: 'topic:higgs-physics', panel: 'main' },
+      { topic_id: 'topic:collider-physics', panel: 'main' },
+    ],
+    aliases: ['higgs boson mass', 'higgs'],
+  },
+  'w-mass': {
+    slug: 'w-mass',
+    title: 'The mass of the W boson',
+    panels: [
+      { id: 'main', title: 'W boson mass' },
+    ],
+    topics: [
+      { topic_id: 'topic:electroweak-physics', panel: 'main' },
+    ],
+    aliases: ['w boson mass', 'w mass', 'electroweak fit'],
+  },
+  'rare-kaon-decays': {
+    slug: 'rare-kaon-decays',
+    title: 'Two very rare kaon decays',
+    panels: [
+      { id: 'charged', title: 'Charged kaon decay' },
+      { id: 'neutral', title: 'Neutral kaon decay' },
+    ],
+    topics: [
+      { topic_id: 'topic:rare-kaon-physics', panel: 'charged' },
+      { topic_id: 'topic:flavor-physics', panel: 'neutral' },
+    ],
+    aliases: ['rare kaon decays', 'K to pi nu nu', 'NA62', 'KOTO'],
+  },
+  'sterile-neutrinos': {
+    slug: 'sterile-neutrinos',
+    title: 'The hunt for a fourth neutrino',
+    panels: [
+      { id: 'electron', title: 'Electron neutrinos disappearing' },
+      { id: 'appearance', title: 'Electron neutrinos appearing' },
+      { id: 'muon', title: 'Muon neutrinos disappearing' },
+    ],
+    topics: [
+      { topic_id: 'topic:sterile-neutrinos', panel: 'electron' },
+    ],
+    aliases: ['sterile neutrino', 'fourth neutrino', '3+1', 'reactor anomaly'],
+  },
   'wimp-si': {
     slug: 'wimp-si',
     title: 'How far have dark matter searches ruled out WIMPs?',

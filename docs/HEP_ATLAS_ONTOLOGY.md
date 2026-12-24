@@ -697,7 +697,17 @@ combinations are marks in a series of their own, with `definition` "combination"
 `journal`, `title`; at least an arXiv number or a DOI), `date`, `date_kind`
 (`preprint`, the first arXiv version; else `publication`; else a sourced
 `announcement`), `date_quote`, `date_locator`, `sources`, `superseded_by` (a
-later file of the same experiment on the same plot, or `null`) and `points`.
+later file on the same plot, or `null`) and `points`.
+
+*Supersession* is worked out per point. A point may carry its own
+`superseded_by`; `"<slug>"` means its own series and `"<slug>#<series>"` the
+named one, and the point is shown as replaced only if that file draws a result
+there. A file of another experiment may replace it only where one of its points
+says so: `includes_data_of: ["<slug>", …]` with the paper's words in
+`includes_quote` and `includes_locator`. `run` names a run of one experiment;
+another run does not replace it without `includes_data_of`. `tag` tells two
+marks of one name apart. `maximal_mixing: true` puts a limit stated "for maximal
+mixing" at sin²2θ = 1, which is the definition, with a `note` saying so.
 
 *Point.* `key`, `panel`, `series`, `kind`, `unit` (the panel's, one of
 `schema.PLOT_UNITS`), `quote`, `locator`, `confidence`, `verified_at`;
