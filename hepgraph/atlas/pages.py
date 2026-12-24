@@ -60,6 +60,12 @@ VIEW_PAGES = {
                                                    'limits from LZ, XENONnT and PandaX-4T on one plot.'),
     'view/activities': ('Things to do', 'Short things to try in the Atlas, such as firing a particle into a '
                                           'detector to see which layer stops it.'),
+    'view/sees': ('What the detector sees', 'A made-up particle lights the sensors of a real detector: a ring '
+                                              'of light in Super-Kamiokande, or strings in IceCube.'),
+    'view/sees/super-kamiokande': ('What Super-Kamiokande sees: a ring of light',
+                                   'The ring a made-up muon or electron lights on the wall of Super-Kamiokande.'),
+    'view/sees/icecube': ('What IceCube sees: strings lighting up',
+                          'A made-up muon track or cascade lights the sensors on IceCube\'s strings in time order.'),
     'view/detector-scale': ('Detector line-up', 'Particle detectors drawn side by side at the same scale, next to a person.'),
 }
 #: Views whose argument is free (a set of experiments, a researcher): any argument opens

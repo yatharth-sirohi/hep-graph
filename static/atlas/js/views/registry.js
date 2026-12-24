@@ -197,6 +197,28 @@ export const VIEWS = {
       subtitle: 'Down to an underground laboratory, counting muons',
     }],
   },
+  // ---- what the detector sees: /atlas/view/sees/<super-kamiokande|icecube> (views/sees.js)
+  sees: {
+    title: 'What the detector sees',
+    load: () => import('./sees.js'),
+    readsYear: false,
+    parent(arg, atlas) {
+      const detector = (atlas.detectors || {})[`detector:${arg}`];
+      return detector ? { route: { type: 'detector', slug: arg }, label: `Back to ${detector.name}` } : null;
+    },
+    pageTitle: (arg) => ({
+      '': 'What the detector sees',
+      'super-kamiokande': 'What Super-Kamiokande sees: a ring of light',
+      icecube: 'What IceCube sees: strings lighting up',
+    })[arg] ?? null,
+    searchEntries: () => [{
+      type: 'view', id: 'view:sees/super-kamiokande', name: 'What the detector sees',
+      aliases: ['cherenkov ring', 'event display'], subtitle: 'Super-Kamiokande: a ring of light on the wall',
+    }, {
+      type: 'view', id: 'view:sees/icecube', name: 'What IceCube sees',
+      aliases: ['strings light up', 'muon track', 'cascade'], subtitle: 'Strings lighting up in the ice',
+    }],
+  },
   // ---- two detectors in one room: /atlas/view/room[/<a>,<b>] (views/room.js)
   room: {
     title: 'Two detectors in one room',
