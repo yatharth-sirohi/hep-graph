@@ -109,6 +109,26 @@
   padding: var(--space-2) var(--space-3);
   font-size: var(--text-xs);
 }
+.see-and-do {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: var(--space-2);
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-1);
+}
+.see-and-do-title {
+  margin: 0;
+  padding: var(--space-1) var(--space-3) 0;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+.phone-section .see-and-do .menu-row {
+  min-height: 44px;
+}
+.start-do {
+  margin: 0 0 var(--space-3);
+}
 .tool-btn.has-mode {
   border-color: var(--teal);
   box-shadow: inset 0 -2px 0 var(--teal);

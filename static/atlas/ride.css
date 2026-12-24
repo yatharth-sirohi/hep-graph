@@ -85,3 +85,7 @@
   .ride > .ride-globe { order: -1; flex: none; align-self: center; }
   .ride-canvas-box { height: clamp(180px, 29vh, 320px); }
 }
+
+/* The way on to the rest: the gallery from a model, Things to do from the rides. */
+.ride-more { margin: 0 0 var(--space-2); }
+.ride-more a { display: inline-flex; align-items: center; min-height: 44px; }

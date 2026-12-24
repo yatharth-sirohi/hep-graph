@@ -141,6 +141,7 @@ export async function mount(ctx) {
 
   const root = h('div', { class: 'm3-root' }, [
     h('p', { class: 'm3-lead' }, WORDS.lead),
+    h('p', { class: 'm3-more' }, h('a', { href: '/atlas/view/models' }, 'All walk-in detectors')),
     bundle.size_note ? h('p', { class: 'm3-note m3-size-note' }, bundle.size_note) : null,
     h('div', { class: 'm3-grid' }, [
       h('div', { class: 'm3-main' }, [

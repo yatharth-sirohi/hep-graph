@@ -310,7 +310,8 @@ export async function mount(ctx) {
   const list = (items) => h('ul', {}, items.map((text) => h('li', {}, text)));
   const root = h('div', { class: 'sh-root' }, [
     h('p', { class: 'sh-lead' }, 'Cosmic-ray muons rain through you all day. Go down and watch the rain stop.'),
-    h('p', { class: 'sh-pick' }, [h('label', { for: 'sh-site' }, 'Laboratory '), select]),
+    h('p', { class: 'sh-pick' }, [h('label', { for: 'sh-site' }, 'Laboratory '), select, ' ',
+      h('a', { class: 'sh-more', href: '/atlas/view/activities' }, 'More things to do')]),
     h('div', { class: 'sh-grid' }, [
       h('div', { class: 'sh-number' }, [
         reading,

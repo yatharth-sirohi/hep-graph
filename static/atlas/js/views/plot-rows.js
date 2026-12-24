@@ -187,13 +187,17 @@ export function figureForTopic(topicId) {
 }
 
 export function plotSearchEntries() {
-  return Object.values(PLOTS).filter((row) => !row.page).map((row) => ({
+  const list = {
+    type: 'view', id: `view:${VIEW_NAME}`, name: WORKING_TITLE, aliases: ['plots', 'graphs', 'charts of results'],
+    subtitle: 'The list of the Atlas’s plots',
+  };
+  return [list, ...Object.values(PLOTS).filter((row) => !row.page).map((row) => ({
     type: 'view',
     id: `view:${VIEW_NAME}/${row.slug}`,
     name: row.title,
     aliases: row.aliases,
     subtitle: 'Physics plot · every point cited',
-  }));
+  }))];
 }
 
 /** Where "Back" goes from a pasted link: the topic of the panel, else the first of the plot. */

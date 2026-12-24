@@ -188,3 +188,7 @@
 @media (max-width: 900px) {
   .rm-flats { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* The way on to the rest: the gallery from a model, Things to do from the rides. */
+.m3-more { margin: 0 0 var(--space-2); }
+.m3-more a, .sh-more { display: inline-flex; align-items: center; min-height: 44px; }
