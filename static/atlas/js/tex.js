@@ -281,6 +281,26 @@ export function readableNodes(text) {
   });
 }
 
+// Text copied out of a PDF loses its raised figures: "10^34 cm^-2" arrives as "1034 cm−2",
+// which reads as another number. Only shapes that cannot be anything else are raised here.
+const FLATTENED = [
+  [/(centre|center)-of √ mass( energy of )(𝑠|s)(?![\w])/g, '$1-of-mass$2√$3'],
+  // "× 10−10", "x10-5": a power of ten with its minus sign.
+  [/([×x·]\s?)10([−–-])(\d{1,2})(?![\d.,]\d)(?!\d)/g, '$110^{−$3}'],
+  // "2.4 × 1032": one leading figure, then ten to a power.
+  [/(?<![\d.,])([1-9](?:\.\d+)?(?:\s?[×]\s?|\s[xX]\s))10([1-9]\d?)(?![\d^{]|[.,]\d)/g, '$110^{$2}'],
+  // "1034 cm−2": a luminosity or a fluence, without its "1 ×".
+  [/(?<![\d.,^{])10([1-4]\d)(?=\s?cm[−–-]\d)/g, '10^{$1}'],
+  [/\b(cm|m|sr|GeV|keV|eV)[−–]([1-4])(?!\d)/g, '$1^{−$2}'],
+  [/\b(cm)-([1-4])(?!\d)/g, '$1^{−$2}'],
+  [/(m\^\{−2\}[ ·]?)s(?:ec)?[−–-]1(?!\d)/g, '$1s^{−1}'],
+];
+
+/** `text` with powers flattened by copying raised again, as bare TeX groups. */
+export function raisePowers(text) {
+  return FLATTENED.reduce((out, [find, put]) => out.replace(find, put), String(text || ''));
+}
+
 /**
  * A verbatim quote as it should be shown to a reader: in quotation marks, and
  * when it carries TeX, as its readable form with a button that swaps to the
@@ -294,12 +314,13 @@ export function quoteView(quote) {
   const text = document.createElement('span');
   text.className = 'quote-text';
   wrap.appendChild(text);
-  if (!hasTex(quote)) {
+  const source = raisePowers(quote);
+  if (!hasTex(source)) {
     text.textContent = `“${quote}”`;
     return wrap;
   }
   wrap.dataset.verbatim = quote;
-  const readable = readableNodes(quote);
+  const readable = readableNodes(source);
   const show = (verbatim) => {
     text.replaceChildren(document.createTextNode('“'),
       ...(verbatim ? [document.createTextNode(quote)] : readable.map((node) => node.cloneNode(true))),

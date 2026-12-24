@@ -1173,7 +1173,9 @@ function collaborationsOf(institution) {
 // confirmed and undated members. One whose rows carry none (`counts` all zero)
 // is not "0 confirmed institutions": it has a list, and the sentence says what
 // kind of list it is and that nothing on it is dated.
-function rosterCountLabel(membership) {
+// `own` is the collaboration's own count of institutions. Where the rows are another number,
+// the sentence gives both: the rows are what the Atlas could match, not what the list counts.
+function rosterCountLabel(membership, own) {
   const counts = membership.counts || {};
   const confirmed = counts.confirmed || 0;
   const undated = counts.undated || 0;
@@ -1187,11 +1189,21 @@ function rosterCountLabel(membership) {
       const key = row.evidence_class || row.evidence_label || 'unspecified';
       byClass.set(key, [...(byClass.get(key) || []), row]);
     }
-    return [...byClass].map(([key, group]) => {
+    const theirs = own && own !== rows.length ? ` The collaboration itself counts ${own} institutions` : '';
+    if (theirs && byClass.size === 1 && byClass.has('official_institution_list')) {
+      // ATLAS counts a cluster of institutes as one institution; its snapshot note says so.
+      const clusters = own < rows.length && (membership.roster_snapshots || []).some((snapshot) => /cluster/i.test(snapshot.note || ''));
+      return `${rows.length} entries of the official list matched in the Atlas${asOf}, not individually dated.${theirs}`
+        + `${clusters ? ', because some are clusters of several institutes' : ''}.`;
+    }
+    const sentence = [...byClass].map(([key, group]) => {
       const words = ROSTER_ROW_WORDS[key];
       return words ? words(group.length, asOf)
         : `${group.length} institutions on the roster${asOf} (${group[0].evidence_label || key}), not individually dated`;
     }).join('; ');
+    // "The full membership is larger" is not to be said of rows that outnumber the own count.
+    if (!theirs) return sentence;
+    return `${own < rows.length ? sentence.replace('. The full membership is larger', '') : sentence}.${theirs}.`;
   }
   return (history === 'partial' || history === 'unknown')
     ? `Partial roster: ${confirmed} confirmed institutions (+${undated} undated)${asOf}; the full membership is larger`
@@ -1245,7 +1257,7 @@ async function renderCollaboration(id, timelineState) {
     frag.appendChild(emptyNote('Institution roster not yet curated for this collaboration.'));
   } else {
     sections.add('Membership', [
-      h('p', { class: 'membership-count' }, rosterCountLabel(membership)),
+      h('p', { class: 'membership-count' }, rosterCountLabel(membership, collab.membership && collab.membership.institution_count)),
       keyValueList([
         ['Institutions (collaboration’s own count)', collab.membership && collab.membership.institution_count],
         ['Countries (collaboration’s own count)', collab.membership && collab.membership.country_count],

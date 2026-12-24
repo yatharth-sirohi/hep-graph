@@ -701,7 +701,8 @@ async function openResultsControls(page) {
     // It says what the list is instead; a roster with dated rows keeps the
     // confirmed/undated wording.
     if (process.env.HEP_ATLAS_DATA === "generated") {
-      assert.match(panelText, /\d+ institutions on the official list as of \d{4}-\d{2}, not individually dated/);
+      // DUNE's own count is another number than the rows, so the sentence gives both.
+      assert.match(panelText, /\d+ entries of the official list matched in the Atlas as of \d{4}-\d{2}, not individually dated\. The collaboration itself counts \d+ institutions/);
     } else {
       assert.match(panelText, /Partial roster: \d+ confirmed institutions \(\+\d+ undated\)[^.]*the full membership is larger/);
     }
