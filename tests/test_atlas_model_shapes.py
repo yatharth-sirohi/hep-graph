@@ -551,3 +551,15 @@ def test_the_pure_modules_import_no_three_and_touch_no_page() -> None:
         assert not [spec for spec in imports if "three" in spec.lower() or "vendor" in spec], module
         code = re.sub(r"//.*", "", source)
         assert not re.search(r"\b(document\.|window\.|fetch\()", code), module
+
+
+def test_flat_draws_the_bus_alone_below_15_m() -> None:
+    got = _node(r"""
+const b = input.collider;
+const draw = (figures) => F.flatSvg(b, { width: 700, height: 500, figures });
+console.log(JSON.stringify([draw('bus'), draw(true)].map(({ svg, pxPerM }) => ({ svg, pxPerM }))));
+""", _bundles())
+    bus, both = got
+    assert 'data-figure="bus"' in bus["svg"] and "Bus, 12 m long" in bus["svg"]
+    assert 'data-figure="building"' not in bus["svg"] and "Building" not in bus["svg"]
+    assert bus["pxPerM"] >= both["pxPerM"]

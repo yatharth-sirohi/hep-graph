@@ -389,7 +389,6 @@ export async function mount(ctx) {
     const drawn = flatModule.flatSvg(bundle, {
       theme: themeNow(), width, height: Math.max(320, Math.floor(window.innerHeight * 0.55)),
       hidden: [...hidden], selected,
-      // ('bus': the flat drawing does not yet draw one without the other)
       figures: figures.building ? true : figures.bus && 'bus',
     });
     flat.width = width;

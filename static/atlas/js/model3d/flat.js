@@ -282,7 +282,8 @@ function roundLength(metres) {
  *   view, hidden   as flatOutlines;   selected  a layer id
  *   paths          [{points: [[u, v]] in metres, dashed, colour}], drawn over the model
  *   person, legend false to leave them out
- *   figures        true to draw the bus and the building too, right of the model
+ *   figures        true to draw the bus and the building too, right of the model; 'bus' for the
+ *                  bus alone (DECISIONS 43: the building from 15 m)
  * Returns {svg, width, height, pxPerM, thinned}: thinned is null, or [drawn, total] sensors
  * when some were left out (the drawing says so).
  */
@@ -320,10 +321,11 @@ export function flatSvg(bundle, {
     bottom = Math.min(bottom, floor);
     top = Math.max(top, floor + PERSON_HEIGHT_M);
   }
+  const tower = Boolean(figures) && figures !== 'bus';
   if (figures) {
-    right = buildingU + 7.5;
+    right = tower ? buildingU + 7.5 : busU + 6;
     bottom = Math.min(bottom, floor);
-    top = Math.max(top, floor + 30);
+    top = Math.max(top, floor + (tower ? 30 : 3));
   }
 
   // Room for the words under the drawing, in pixels.
@@ -335,7 +337,7 @@ export function flatSvg(bundle, {
   const notes = [
     ...(person ? ['person'] : []),
     // (the scale is not known yet: the two names get a line each, in case both are too small)
-    ...(figures ? ['bus', 'building'] : []),
+    ...(figures ? ['bus'] : []), ...(tower ? ['building'] : []),
     ...(layers.some((l) => l.ghost) ? ['faint'] : []),
   ];
   const thinnedLayers = layers.map((l) => l.shapes.thinned).filter(Boolean);
@@ -419,8 +421,10 @@ export function flatSvg(bundle, {
     const floors = Array.from({ length: 9 }, (_, i) => `M${X(buildingU - 7.5)} ${Y(floor + 3 * (i + 1))}H${X(buildingU + 7.5)}`).join('');
     out.push(`<g data-figure="bus" fill="${colours.floor}"><path d="${box2(busU - 6, busU + 6, floor + 0.6, floor + 3)}"/>`
       + [-4, 4].map((u) => `<circle cx="${X(busU + u)}" cy="${Y(floor + 0.45)}" r="${n2(0.45 * k)}"/>`).join('') + '</g>');
-    out.push(`<g data-figure="building"><path d="${box2(buildingU - 7.5, buildingU + 7.5, floor, floor + 30)}" fill="${colours.floor}" fill-opacity="0.4" stroke="${colours.floor}"/>`
-      + `<path d="${floors}" stroke="${colours.floor}" fill="none"/></g>`);
+    if (tower) {
+      out.push(`<g data-figure="building"><path d="${box2(buildingU - 7.5, buildingU + 7.5, floor, floor + 30)}" fill="${colours.floor}" fill-opacity="0.4" stroke="${colours.floor}"/>`
+        + `<path d="${floors}" stroke="${colours.floor}" fill="none"/></g>`);
+    }
   }
 
   let line = margin + drawH + margin + font;

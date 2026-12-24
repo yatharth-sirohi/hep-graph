@@ -579,6 +579,9 @@ const noWebGL = () => {
     assert.match(await page.locator('.m3-flat svg').textContent(), /Sensors are thinned.*drawn, near the middle/s);
     assert.ok((await page.locator('.m3-flat').innerHTML()).length < 200000);
     for (const figure of ['person', 'bus', 'building']) assert.equal(await page.locator(`.m3-flat g[data-figure=${figure}]`).count(), 1);
+    // from 5 m the bus alone: the building only from 15 m (DECISIONS 43)
+    const small = await open('/atlas/view/model/lz', DESKTOP, { gl: false });
+    for (const [figure, n] of [['person', 1], ['bus', 1], ['building', 0]]) assert.equal(await small.locator(`.m3-flat g[data-figure=${figure}]`).count(), n, `lz ${figure}`);
     await page.locator('#m3-building').click();
     assert.equal(await page.locator('.m3-flat g[data-figure=building]').count(), 0);
     await page.locator('.m3-pick').first().click();
