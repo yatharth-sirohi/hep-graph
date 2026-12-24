@@ -174,8 +174,8 @@ def test_counts_of_ten_records_match_a_second_count(built, cards):
         return {r["id"] for r in results.values() if set(r.get(field) or []) & set(ids)}
 
     def running(experiments) -> int:
-        month = (2026 - 1950) * 12 + 6  # July 2026
-        return sum(any(a <= month <= b and s == "active" for a, b, s, _ in e["state_segments"])
+        first, last = (2026 - 1950) * 12, (2026 - 1950) * 12 + 11  # any month of 2026
+        return sum(any(a <= last and b >= first and s == "active" for a, b, s, _ in e["state_segments"])
                    for e in experiments)
 
     def expected(rid: str) -> dict:

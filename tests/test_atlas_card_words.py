@@ -65,3 +65,56 @@ def test_the_story_link_says_when_it_counts_the_topics_below():
                         ["views/results-rows.js", "storyLinkForTopic", atlas, "topic:a", [own]])
     assert both["hint"].startswith("2 results, with those of the topics under this one, on a timeline")
     assert alone["hint"].startswith("1 result on a timeline")
+
+
+def record(*intervals: tuple) -> dict:
+    """A record and the month segments the build would give it."""
+    return {"intervals": [iv for iv, _ in intervals],
+            "state_segments": [segment for _, segments in intervals for segment in segments]}
+
+
+def test_years_known_only_as_years_are_counted_and_called_about():
+    # "Runs 2008-2010": 2008 is possible, 2009 certain; dropping 2008 read as one year.
+    pen = record(({"status": "active", "start": "2008", "end": "2010"},
+                  [[month(2008), month(2008, 12), "active", "possible"],
+                   [month(2009), month(2009, 12), "active", "certain"]]),
+                 ({"status": "completed", "start": "2010"},
+                  [[month(2010), month(2010), "completed", "possible"]]))
+    facts, life = calls(["card-facts.js", "cardFacts", "beamline", pen],
+                        ["record-card.js", "lifecycleOf", pen])
+    years = next(f for f in facts if f["key"] == "years")
+    assert (years["figure"], years["label"]) == ("≈2", "years active")
+    assert life["words"] == "Active 2008–2009; Completed 2010"
+
+
+def test_a_start_known_only_by_a_year_is_said_as_by():
+    beam = record(({"status": "active",
+                    "start": {"approx": True, "date": "2008", "earliest": "1999", "latest": "2008",
+                              "display": "in routine operation by 2008"}},
+                   [[month(1999), month(2007, 12), "active", "possible"],
+                    [month(2008), month(2026, 12), "active", "certain"]]))
+    facts, life = calls(["card-facts.js", "cardFacts", "beamline", beam],
+                        ["record-card.js", "lifecycleOf", beam])
+    by = next(f for f in facts if f["key"] == "start")
+    assert (by["figure"], by["label"]) == ("2008", "operating by")
+    assert not [f for f in facts if f["key"] == "years"]
+    assert life["from"] == month(2008) and life["by"] is True
+    assert life["words"] == "Active by 2008–2026"
+
+
+def test_a_stage_is_said_once_and_in_order():
+    stages = [
+        {"label": "Run 1 at 8 TeV (2012)", "status": "active", "start": "2012", "end": "2013"},
+        {"label": "commissioning", "status": "commissioning", "start": "2008", "end": "2009"},
+        {"label": "first module operational", "status": "planned",
+         "start": {"planned": True, "date": "2028", "display": "before the end of 2028"}},
+        {"label": "DUNE formed from LBNE", "status": "proposed", "start": "2015", "end": "2016"},
+    ]
+    ordered = calls(["model.js", "byStart", stages])[0]
+    said = calls(*[["model.js", "stageLine", iv] for iv in ordered])
+    assert said == [
+        "Commissioning (2008–2009)",
+        "Run 1 at 8 TeV (2012): Active (2012–2013)",
+        "DUNE formed from LBNE: Proposed (2015–2016)",
+        "First module operational (planned before the end of 2028)",
+    ]

@@ -5,7 +5,7 @@
 
 import * as loader from './loader.js';
 import {
-  quantityText, fmtDate, fmtInterval, titleCase, specLabel, kindLabel, regionName, readerNote, statusEra, statusForTimeline, activeIn, timelineAbsenceReason,
+  quantityText, fmtDate, fmtInterval, titleCase, specLabel, kindLabel, regionName, readerNote, statusEra, statusForTimeline, activeIn, byStart, stageLine, timelineAbsenceReason,
 } from './model.js';
 import * as provenance from './provenance.js';
 import { greatCircleM, initialBearing } from './geo.js';
@@ -323,11 +323,6 @@ async function documentsFor(id, record) {
   return list.filter((d) => (d.owner_ids || []).includes(id) || (record.document_ids || []).includes(d.id));
 }
 
-function intervalLine(iv) {
-  const label = iv.label ? `${titleCase(iv.label)}: ` : '';
-  const status = titleCase(iv.status);
-  return `${label}${status} (${fmtInterval(iv.start, iv.end) || '?–present'})`;
-}
 
 // Sources are ~2.2 MB combined (provenance.json + sources.json) and the
 // disclosure they render into is collapsed by default — P1-2 in
@@ -1949,7 +1944,7 @@ async function renderAccelerator(id, timelineState) {
   // human-readable timeline, not their status.
   const intervals = accelerator.intervals || [];
   sections.add('Timeline', intervals.length
-    ? h('ul', { class: 'entity-list' }, intervals.map((iv) => h('li', {}, intervalLine(iv))))
+    ? h('ul', { class: 'entity-list' }, byStart(intervals).map((iv) => h('li', {}, stageLine(iv))))
     : null, { lists: 'timeline' });
 
   const documents = await documentsFor(id, accelerator);
@@ -2030,7 +2025,7 @@ async function renderBeamline(id, timelineState) {
 
   const intervals = beamline.intervals || [];
   sections.add('Timeline', intervals.length
-    ? h('ul', { class: 'entity-list' }, intervals.map((iv) => h('li', {}, intervalLine(iv))))
+    ? h('ul', { class: 'entity-list' }, byStart(intervals).map((iv) => h('li', {}, stageLine(iv))))
     : null);
 
   const documents = await documentsFor(id, beamline);

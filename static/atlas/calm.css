@@ -331,7 +331,24 @@ body.is-map-route .header-export {
 .rc-band.is-plan { opacity: .45; stroke: var(--white); stroke-dasharray: 2 2; vector-effect: non-scaling-stroke; }
 .rc-bar-now { fill: var(--white); }
 .rc-bar-ends { display: flex; justify-content: space-between; gap: var(--space-2); margin-top: 2px; font-size: var(--text-xs); color: var(--muted); font-variant-numeric: tabular-nums; }
+.rc-bar-ends { position: relative; }
+.rc-bar-ends > :last-child { margin-left: auto; }
+.rc-bar-ends > .is-covered { visibility: hidden; }
+/* Under its own tick, kept inside the bar. */
+.rc-bar-mark.is-at { position: absolute; top: 0; left: clamp(2.5ch, var(--at), 100% - 2.5ch); transform: translateX(-50%); color: var(--white); }
+.rc-life > summary > .rc-bar { margin-bottom: 0; }
+.rc-bar-more { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2); font-size: var(--text-xs); color: var(--muted); }
+.rc-bar-more::after { content: ''; width: 6px; height: 6px; margin-bottom: 1px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); }
+.rc-life[open] .rc-bar-more::after { transform: rotate(45deg); margin-bottom: 3px; }
 .rc-life-list { margin: 0 0 var(--space-3); font-size: var(--text-sm); }
+.rc-swatch { display: inline-block; width: 10px; height: 10px; margin-right: var(--space-2); border-radius: 2px; }
+.rc-swatch.is-active { background: var(--status-active); }
+.rc-swatch.is-upgrade { background: var(--status-upgrade); }
+.rc-swatch.is-construction { background: var(--status-construction); }
+.rc-swatch.is-planned { background: var(--status-planned); }
+.rc-swatch.is-completed { background: var(--status-completed); }
+.rc-swatch.is-retired { background: var(--status-retired); }
+.rc-key { margin: 0 0 var(--space-3); font-size: var(--text-xs); color: var(--muted); }
 .rc-life-none { margin: 0 0 var(--space-3); font-size: var(--text-sm); color: var(--muted); }
 .rc-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 0; padding: 0; list-style: none; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .rc-facts[data-count='1'] { grid-template-columns: minmax(0, 1fr); }

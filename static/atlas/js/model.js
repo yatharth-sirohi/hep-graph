@@ -418,11 +418,41 @@ export function fmtInterval(start, end) {
   if (!from && !to) return '';
   const phrased = (d) => !!d && typeof d === 'object' && !!d.display;
   if (from && !to) {
-    if (start && typeof start === 'object' && start.planned) return `planned from ${from}`;
+    if (start && typeof start === 'object' && start.planned) {
+      // A wording of its own ("before the end of 2028") is not put after "from".
+      if (!phrased(start)) return `planned from ${from}`;
+      return /^planned\b/i.test(from) ? from : `planned ${from}`;
+    }
     return phrased(start) ? `since ${from}` : `${from}\u2013present`;
   }
   if (!from) return phrased(end) ? `until ${to}` : `?\u2013${to}`;
   return phrased(start) || phrased(end) ? `from ${from} to ${to}` : `${from}\u2013${to}`;
+}
+
+// "in routine operation by 2008", "by the end of 1953": the date is when the record first
+// knows of it, not when it began.
+const BY_YEAR = /\bby (?:the end of |late |early |mid-|[A-Z][a-z]+ )?\d{4}\b/;
+export function startsBy(start) {
+  return Boolean(start && typeof start === 'object' && BY_YEAR.test(start.display || ''));
+}
+
+const raised = (text) => (text ? text[0].toUpperCase() + text.slice(1) : '');
+const startText = (iv) => String((iv.start && iv.start.date) || (typeof iv.start === 'string' ? iv.start : '') || '9999');
+
+/** A record's dated stages, earliest first (authored order where two start together). */
+export function byStart(intervals) {
+  return [...(intervals || [])].sort((a, b) => startText(a).localeCompare(startText(b)));
+}
+
+/** One stage in words: its label as written, the status only where the label does not say
+ * it, then its dates. */
+export function stageLine(iv) {
+  const when = fmtInterval(iv.start, iv.end) || '?\u2013present';
+  const label = raised(iv.label || '');
+  const status = String(iv.status || '').replace(/_/g, ' ');
+  const saidByDates = status === 'planned' && /^planned\b/.test(when);
+  if (!label) return saidByDates ? raised(when) : `${raised(status)} (${when})`;
+  return label.toLowerCase().includes(status) || saidByDates ? `${label} (${when})` : `${label}: ${raised(status)} (${when})`;
 }
 
 export function quantityText(q) {
