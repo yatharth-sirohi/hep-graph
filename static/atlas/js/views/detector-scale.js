@@ -117,6 +117,7 @@ export function person(x, base, hgt) {
 }
 
 // ------------------------------------------------------------------------ the line-up
+const EXPORT_WIDTH_PX = 1400;
 const GUTTER_PX = 48; // the ruler's column
 const PERSON_SLOT_PX = 34;
 const LABEL_LINE_PX = 15;
@@ -547,10 +548,16 @@ export async function mount(ctx) {
   drawAll();
   window.requestAnimationFrame(drawAll);
   // "Export image": the line-up, and IceCube's panel beside it once it has been drawn.
-  host.setExporter(() => ({
-    figures: [figureWrap.querySelector('svg'), iceWrap.querySelector('svg')].filter(Boolean),
-    layout: 'row',
-  }));
+  // The picture is laid out at one wide width, whatever the screen: a phone's column would make a
+  // strip eight times as tall as it is wide. IceCube stands under the rows.
+  host.setExporter(() => {
+    const holder = h('div', { class: 'export-holder', 'aria-hidden': 'true' });
+    const figures = [drawLineup(lineup, EXPORT_WIDTH_PX, manual == null ? autoScale(EXPORT_WIDTH_PX) : manual, timelineState, navigate).svg];
+    if (ice && ice.record) figures.push(drawIceCube(ice, lineup, EXPORT_WIDTH_PX, timelineState));
+    holder.append(...figures);
+    document.body.append(holder);
+    return { figures, layout: 'column', release: () => holder.remove() };
+  });
 
   // ---- IceCube's panel needs the South Pole map's geometry: fetched now, after the first paint
   let destroyed = false;

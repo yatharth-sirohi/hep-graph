@@ -1008,12 +1008,14 @@ function createDialog() {
   const sizes = h('fieldset', { class: 'export-sizes' }, [h('legend', {}, 'Size')]);
   const radios = {};
   const dims = {};
+  const names = {}; // the choice's word: a figure too tall for a slide is not called one
   for (const [value, label] of [['slide', 'Slide'], ['double', 'Twice the figure size']]) {
     const input = h('input', { type: 'radio', name: 'export-size', value });
     const dim = h('span', { class: 'export-dim' });
     radios[value] = input;
     dims[value] = dim;
-    sizes.appendChild(h('label', { class: 'export-size' }, [input, h('span', {}, [`${label} `, dim])]));
+    names[value] = h('span', {}, `${label} `);
+    sizes.appendChild(h('label', { class: 'export-size' }, [input, h('span', {}, [names[value], dim])]));
   }
   radios.slide.checked = true;
   const preview = h('div', { class: 'export-preview' });
@@ -1104,6 +1106,7 @@ function createDialog() {
       result.canvas.setAttribute('aria-label', `Preview of the image: ${result.title}, ${result.timeline}. Notes and sources included in the image are available below.`);
       preview.replaceChildren(result.canvas);
       dims[presetValue()].textContent = `${result.width} × ${result.height} px`;
+      if (presetValue() === 'slide') names.slide.textContent = result.height > SLIDE.height ? 'Full figure ' : 'Slide ';
       showNotes(result);
       download.disabled = false;
       say(`Ready: ${result.width} by ${result.height} pixels.`);
