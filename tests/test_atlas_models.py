@@ -1526,3 +1526,15 @@ def test_no_gallery_heading_claims_a_material_that_its_group_does_not_hold(atlas
     drawn = {slug for slug, rec in atlas.models.items() if rec.get("template") == "xenon-cylinder"}
     assert {"haystac", "edelweiss", "cuoricino-detector"} <= drawn
     assert "xenon" not in words["xenon-cylinder"].lower()
+
+
+def test_the_icetop_outline_takes_the_icecube_layer_and_counter_arrays_are_not_light_sensors(atlas):
+    def row(slug, ident):
+        return next(l for l in atlas.models[slug]["layers"] if l["id"] == ident)
+
+    shell, inside = row("icetop", "stations"), row("icecube", "icetop")
+    assert {k: v for k, v in shell.items() if k != "id"} == {k: v for k, v in inside.items() if k != "id"}
+    out = models.resolve(atlas.models["icetop"], atlas.get("detector:icetop"), atlas.get)
+    assert out["size_text"] == "162 tanks in 81 stations, about 125 m apart"
+    assert row("lhaaso", "stations")["role"] == "detector_units"
+    assert "outline is drawn" not in json.dumps(atlas.models["alice"])
