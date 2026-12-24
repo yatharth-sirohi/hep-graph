@@ -388,3 +388,13 @@ def test_labels_read_as_english(cards):
     assert not [t for t in labels if re.search(r" in (United |Netherlands|Philippines)", t)]
     # Names keep every capital; a detector not yet built has not "stood" anywhere.
     assert not [t for t in labels if re.match(r"(low Background|nuclear Track|technical Run)|places? it has stood", t)]
+
+
+def test_an_earlier_laboratory_does_not_date_the_card(built, cards):
+    """SNOLAB and SURF carry the laboratory that stood there before them (for the year slider);
+    their own cards still say when they themselves began."""
+    for facility, year in (("facility:snolab", "2011"), ("facility:surf", "2007")):
+        labels = [i.get("label", "") for i in built["atlas.json"]["facilities"][facility]["intervals"]]
+        assert any(label.startswith("Predecessor:") for label in labels), facility
+        start = [f for f in cards["types"]["facility"][facility] if f["key"] == "start"]
+        assert [(f["figure"], f["label"]) for f in start] == [(year, "operating from")], facility

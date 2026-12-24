@@ -151,8 +151,10 @@ listed experiment's earliest commissioning/active start error; result dated
 after build date error; future date without `planned` error; `verified_at`
 earlier than a non-planned date in the same value error; membership
 `start`/`end` > `as_of` error; `known_since ≤ known_until ≤ as_of` error;
-warn: hull gap ≥ 12 months, `active` before `construction`, experiment before
-its facility's founding, experiment active while no listed accelerator/beamline
+warn: hull gap ≥ 12 months, `active` before `construction`, experiment at a
+facility (in any role, from the role's own `start` where it has one) before the
+facility's first dated interval (a laboratory that stood there earlier is an
+interval of the facility whose `label` begins `Predecessor:`), experiment active while no listed accelerator/beamline
 is active, membership `end: null` for a completed collaboration (clamped at
 build), build date − `verified_at` > 18 months, `approx` on a day-precision
 date, `planned` date passed without a non-planned interval, membership row

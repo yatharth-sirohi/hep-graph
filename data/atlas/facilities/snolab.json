@@ -12,6 +12,36 @@
   "id": "facility:snolab",
   "intervals": [
     {
+      "confidence": "verified",
+      "end": "1999-05",
+      "label": "Predecessor: the SNO cavern is excavated and fitted out",
+      "locator": "SNO milestones list",
+      "note": "SNOLAB's own page: 'SNOLAB is an expansion of the facilities constructed for the Nobel Prize-winning Sudbury Neutrino Observatory (SNO) solar neutrino experiment'. The end is the start of commissioning in the same milestones list (May 1999).",
+      "quote": "Mar 1990 -- Start of cavity excavation",
+      "sources": [
+        "src:sno-milestones",
+        "src:snolab-about-snolab"
+      ],
+      "start": "1990-03",
+      "status": "construction",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": "2011-03",
+      "label": "Predecessor: the SNO underground laboratory",
+      "locator": "page 'About SNOLAB'",
+      "note": "Start: May 1999, when the SNO milestones list records the first neutrinos. End: March 2011, when the expanded SNOLAB laboratory was fully open (next interval).",
+      "quote": "SNOLAB is an expansion of the facilities constructed for the Nobel Prize-winning Sudbury Neutrino Observatory (SNO) solar neutrino experiment",
+      "sources": [
+        "src:snolab-about-snolab",
+        "src:sno-milestones"
+      ],
+      "start": "1999-05",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
       "confidence": "approximate",
       "end": null,
       "label": "SNOLAB operating (expansion of SNO)",
@@ -40,8 +70,8 @@
   },
   "name": "SNOLAB",
   "notes": [
-    "No official page consulted gives a numeric m.w.e. (metres water equivalent) shielding figure or a founding year distinct from the SNO legacy; both are left unrecorded rather than guessed. The commonly quoted '6010 m.w.e.' figure could not be re-confirmed on an official page and is therefore NOT recorded.",
-    "The operating-start date (March 2011) is the date SNOLAB's own April 2011 update page gives for the last area of the laboratory being opened, so that the entire lab operates as a clean lab (archived copy); it marks the full expanded laboratory, not the earlier SNO cavern, and is marked approximate."
+    "No official page consulted gives a numeric m.w.e. (metres water equivalent) shielding figure, so none is recorded. The commonly quoted '6010 m.w.e.' figure could not be re-confirmed on an official page and is therefore NOT recorded.",
+    "The operating-start date of SNOLAB itself (March 2011) is the date SNOLAB's own April 2011 update page gives for the last area of the laboratory being opened; it marks the full expanded laboratory and is approximate. The two earlier intervals, labelled 'Predecessor', are the Sudbury Neutrino Observatory's underground laboratory that SNOLAB expanded; they are on this record so that the experiments it hosted are never shown before their laboratory exists."
   ],
   "operator_ids": [],
   "operator_text": {
@@ -61,7 +91,8 @@
     "src:snolab-about-snolab",
     "src:snolab-about-us",
     "src:snolab-facility-page",
-    "src:dw-snolab-updates-2011-04"
+    "src:dw-snolab-updates-2011-04",
+    "src:sno-milestones"
   ],
   "specs": {},
   "status": "active",

@@ -163,11 +163,14 @@ export function joinsOf(atlas, results = NONE, documents = NONE) {
 
 // ---- lifecycle --------------------------------------------------------------
 const TOOK_DATA = new Set(['active']);
+/** An interval of the laboratory that stood here before this one (the SNO cavern before
+ * SNOLAB). It dates the place on the year slider, not this laboratory on its card. */
+const earlier = (iv) => /^Predecessor:/.test(iv.label || '');
 /** The first lifecycle interval that says the thing ran, with its pointer. */
 function firstRun(record) {
   let best = null;
   (record.intervals || []).forEach((iv, i) => {
-    if (!TOOK_DATA.has(iv.status) || (iv.start && iv.start.planned)) return;
+    if (!TOOK_DATA.has(iv.status) || (iv.start && iv.start.planned) || earlier(iv)) return;
     const y = yearOf(iv.start);
     if (y && (!best || y < best.year)) best = { year: y, pointer: `/intervals/${i}` };
   });
@@ -176,7 +179,7 @@ function firstRun(record) {
 function firstStart(record) {
   let best = null;
   (record.intervals || []).forEach((iv, i) => {
-    if (iv.start && iv.start.planned) return;
+    if ((iv.start && iv.start.planned) || earlier(iv)) return;
     const y = yearOf(iv.start);
     if (y && (!best || y < best.year)) best = { year: y, pointer: `/intervals/${i}`, status: iv.status };
   });

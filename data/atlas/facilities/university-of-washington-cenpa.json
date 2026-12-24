@@ -14,6 +14,20 @@
   "institution_id": null,
   "intervals": [
     {
+      "confidence": "verified",
+      "end": null,
+      "label": "the Nuclear Physics Laboratory becomes CENPA",
+      "locator": "page 'CENPA History'",
+      "note": "",
+      "quote": "in 1998 the Nuclear Physics Laboratory formally became the Center for Experimental Nuclear Physics and Astrophysics (CENPA).",
+      "sources": [
+        "src:cenpa-history-page"
+      ],
+      "start": "1998",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
       "confidence": "approximate",
       "end": null,
       "label": "operating",
@@ -42,8 +56,8 @@
   },
   "name": "Center for Experimental Nuclear Physics and Astrophysics (CENPA)",
   "notes": [
-    "No founding or establishment date for CENPA itself is sourced; only its current hosting of ADMX is sourced (checked 2026-09-17).",
-    "The commonly cited history that ADMX was built at Lawrence Livermore National Laboratory in 1995 and moved to CENPA in 2010 has no checkable primary citation; it is NOT recorded as a dated interval here. A primary source for these dates is still needed."
+    "The commonly cited history that ADMX was built at Lawrence Livermore National Laboratory in 1995 and moved to CENPA in 2010 has no checkable primary citation; it is NOT recorded as a dated interval here. A primary source for these dates is still needed.",
+    "The 2017 interval records when ADMX's results from this laboratory begin; the laboratory's own history page dates CENPA to 1998, when the Nuclear Physics Laboratory became it."
   ],
   "operator_ids": [],
   "operator_text": {
@@ -61,7 +75,8 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:axions-admx-cenpa-page",
-    "src:axions-admx-cenpa-contact"
+    "src:axions-admx-cenpa-contact",
+    "src:cenpa-history-page"
   ],
   "specs": {},
   "status": "active",

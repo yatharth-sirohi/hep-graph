@@ -13,10 +13,24 @@
   "institution_id": null,
   "intervals": [
     {
+      "confidence": "verified",
+      "end": null,
+      "label": "MIT on its Cambridge campus",
+      "locator": "page 'Mission', 'Origins'",
+      "note": "The same page gives 1861 for the founding in Boston, which is before the years the Atlas covers.",
+      "quote": "1916: Moved to Cambridge",
+      "sources": [
+        "src:mit-facts-origins"
+      ],
+      "start": "1916",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
       "confidence": "approximate",
       "end": null,
       "label": "operating",
-      "note": "No founding date is sourced (checked 2026-09-17) for MIT as a physics-experiment host facility (MIT the university predates this scope). Start is approximated to 2018, the earliest sourced ABRACADABRA run at MIT (see experiment:abracadabra intervals), used as a conservative lower bound for this open-ended 'active' interval, not a claimed founding date.",
+      "note": "The earliest sourced ABRACADABRA run at MIT (see experiment:abracadabra intervals). It is not MIT's founding date: MIT was founded in 1861 (before the years the Atlas covers) and moved to Cambridge in 1916, the interval above.",
       "quote": "we present the first results from a 1 month search for axions with ABRACADABRA-10 cm",
       "sources": [
         "src:axions-abracadabra-prl-2019-first-results"
@@ -56,7 +70,8 @@
   "related_facility_ids": [],
   "schema": "hep-atlas/0.2",
   "sources": [
-    "src:axions-abracadabra-mit-winslow-page"
+    "src:axions-abracadabra-mit-winslow-page",
+    "src:mit-facts-origins"
   ],
   "specs": {},
   "status": "active",

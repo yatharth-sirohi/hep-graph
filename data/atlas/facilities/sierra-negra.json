@@ -16,6 +16,20 @@
   "id": "facility:sierra-negra",
   "intervals": [
     {
+      "confidence": "verified",
+      "end": "2015-03",
+      "label": "HAWC takes data with part of the array",
+      "locator": "arXiv:1701.01778, the data period analysed",
+      "note": "HAWC took data while it was still being built; the full array began operations in March 2015.",
+      "quote": "from 2014 November to 2016 June",
+      "sources": [
+        "src:cosmic-gamma-hawc-crab-nebula-arxiv-2017"
+      ],
+      "start": "2014-11",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
       "confidence": "approximate",
       "end": "2015-03",
       "label": "construction",
@@ -59,7 +73,8 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:cosmic-gamma-hawc-design-paper-arxiv-2013",
-    "src:cosmic-gamma-hawc-10-years-arxiv-2025"
+    "src:cosmic-gamma-hawc-10-years-arxiv-2025",
+    "src:cosmic-gamma-hawc-crab-nebula-arxiv-2017"
   ],
   "specs": {
     "altitude": {

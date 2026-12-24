@@ -19,6 +19,35 @@
   "intervals": [
     {
       "confidence": "verified",
+      "end": "1967",
+      "label": "Predecessor: Davis's solar neutrino detector is built in the Homestake Mine",
+      "locator": "Nobel lecture, caption of Figure 3",
+      "note": "The underground laboratory on this site before the Sanford Underground Research Facility. The end is the year Davis gives for the experiment becoming operational.",
+      "quote": "The large room where the tank will be installed in the Homestake Mine is shown about half-excavated, in the summer of 1965.",
+      "sources": [
+        "src:rf06-davis-nobel-lecture-2002"
+      ],
+      "start": "1965",
+      "status": "construction",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": "2001",
+      "label": "Predecessor: Davis's laboratory in the Homestake Mine",
+      "locator": "Nobel lecture",
+      "note": "End: the year the Homestake Mine closed, from the 'Homestake gold mine' interval of this record.",
+      "quote": "The Homestake experiment became operational in 1967",
+      "sources": [
+        "src:rf06-davis-nobel-lecture-2002",
+        "src:surf-our-story"
+      ],
+      "start": "1967",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
       "end": "2001",
       "label": "Homestake gold mine",
       "locator": "page 'Our story'",
@@ -110,7 +139,8 @@
     "src:surf-official-site",
     "src:surf-our-story",
     "src:surf-heise-snowmass-2022",
-    "src:surf-sdsta-ror-record"
+    "src:surf-sdsta-ror-record",
+    "src:rf06-davis-nobel-lecture-2002"
   ],
   "specs": {
     "depth": {
