@@ -7,33 +7,39 @@ const fs = require('node:fs');
 const path = require('node:path');
 const engine = process.env.HEP_BROWSER || 'chromium';
 const base = process.env.HEP_URL || 'http://127.0.0.1:8876';
+const EVERY = 20; // models opened in one browser context
 const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/atlas_model_bundle.json'), 'utf8'));
 
 (async () => {
   const browser = await ({ chromium, webkit }[engine]).launch();
-  const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
-  page.setDefaultTimeout(60000);
   const errors = [];
-  // (three.js logs the refused context itself; only uncaught errors count.)
-  page.on('pageerror', (e) => errors.push(e.message));
-  await page.route('**/atlas/stage-test', (route) => route.fulfill({ contentType: 'text/html',
-    body: '<!DOCTYPE html><meta charset=utf-8><body style="margin:0"><div id=host style="width:900px;height:560px"></div></body>' }));
-  await page.goto(`${base}/atlas/stage-test`);
-  await page.evaluate(async (bundles) => {
-    window.bundles = bundles;
-    window.S = await import('/atlas/js/model3d/scene.js');
-    window.G = await import('/atlas/js/model3d/shapes.js');
-    window.picked = [];
-    window.open3d = (bundle, options = {}) => {
-      window.stage?.destroy();
-      window.bundle = bundle;
-      window.stage = window.S.createStage(document.getElementById('host'), {
-        models: [{ bundle }], reducedMotion: true, onPick: (id) => window.picked.push(id), ...options,
-      });
-    };
-    window.settled = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-    window.state = async () => { await window.settled(); return window.__hepAtlasModel.state; };
-  }, fixture);
+  /** A blank page in its own context with the stage loaded and `open3d`. */
+  const stagePage = async () => {
+    const page = await (await browser.newContext({ viewport: { width: 1200, height: 800 } })).newPage();
+    page.setDefaultTimeout(60000);
+    // (three.js logs the refused context itself; only uncaught errors count.)
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.route('**/atlas/stage-test', (route) => route.fulfill({ contentType: 'text/html',
+      body: '<!DOCTYPE html><meta charset=utf-8><body style="margin:0"><div id=host style="width:900px;height:560px"></div></body>' }));
+    await page.goto(`${base}/atlas/stage-test`);
+    await page.evaluate(async (bundles) => {
+      window.bundles = bundles;
+      window.S = await import('/atlas/js/model3d/scene.js');
+      window.G = await import('/atlas/js/model3d/shapes.js');
+      window.picked = [];
+      window.open3d = (bundle, options = {}) => {
+        window.stage?.destroy();
+        window.bundle = bundle;
+        window.stage = window.S.createStage(document.getElementById('host'), {
+          models: [{ bundle }], reducedMotion: true, onPick: (id) => window.picked.push(id), ...options,
+        });
+      };
+      window.settled = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      window.state = async () => { await window.settled(); return window.__hepAtlasModel.state; };
+    }, fixture);
+    return page;
+  };
+  let page = await stagePage();
   const open = (name, options) => page.evaluate(async ({ name, options }) => {
     window.open3d(window.bundles[name], options);
     return window.state();
@@ -375,7 +381,12 @@ const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/atlas_
     return response.ok ? Object.keys((await response.json()).models) : [];
   });
   assert.ok(index.length > 0, 'there are built models');
-  for (const slug of index) {
+  for (const [n, slug] of index.entries()) {
+    // a fresh context every 20 models: the browser's memory must not be the suite's to lose
+    if (n % EVERY === 0) {
+      await page.context().close();
+      page = await stagePage();
+    }
     const bundle = await page.evaluate(async (slug) => (await fetch(`/atlas/generated/models/${slug}.json`)).json(), slug);
     for (const cut of [true, false]) {
       state = await page.evaluate(async ({ bundle, cut }) => {

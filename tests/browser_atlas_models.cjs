@@ -159,6 +159,13 @@ const noWebGL = () => {
       for (const context of contexts) await context.close();
     }
   }
+  /** Every 20 models a new browser context: with all of them (HEP_ALL) one tab's memory
+   * must not be able to exhaust the machine. */
+  const fresh = async (open, page, n, size) => {
+    if (!n || n % 20) return page;
+    await page.context().close();
+    return open('/atlas/view/models', size);
+  };
   const state = (page) => page.evaluate(() => new Promise((done) => {
     requestAnimationFrame(() => requestAnimationFrame(() => done(window.__hepAtlasModel.state)));
   }));
@@ -747,8 +754,9 @@ const noWebGL = () => {
   // 16 / the orchestrator's framing note: every shown figure inside the frame
   for (const [label, size, theme] of [['1440x900', DESKTOP, ''], ['360x780', PHONE, ''], ['1920x1080 Projector', PROJECTOR, '?theme=projector']]) {
     await record(`person, bus and building are in the sampled models and wholly in the frame at ${label}`, async (open) => {
-      const page = await open('/atlas/view/models', size);
-      for (const slug of SAMPLE) {
+      let page = await open('/atlas/view/models', size);
+      for (const [n, slug] of SAMPLE.entries()) {
+        page = await fresh(open, page, n, size);
         await page.goto(`${base}/atlas/view/model/${slug}${theme}`);
         await until(page, () => window.__hepAtlasModel?.state.ready);
         const s = await state(page);
@@ -791,14 +799,46 @@ const noWebGL = () => {
   // 13
   console.log(`  ${SAMPLE.length} of ${SLUGS.length} models in the sample`);
   await record('the sampled models open and stay inside its drawing budget', async (open) => {
-    const page = await open('/atlas/view/models');
-    for (const slug of SAMPLE) {
+    let page = await open('/atlas/view/models');
+    for (const [n, slug] of SAMPLE.entries()) {
+      page = await fresh(open, page, n);
       await page.goto(`${base}/atlas/view/model/${slug}`);
       await until(page, () => window.__hepAtlasModel?.state.ready);
       const s = await state(page);
       assert.ok(s.drawCalls <= 40 && s.triangles <= 500000, `${slug}: ${s.drawCalls} calls, ${s.triangles} triangles`);
       assert.equal(await page.locator('.m3-pick').count(), index[slug].layer_count, slug);
     }
+  });
+
+  // M6c: one tab does not grow with the models opened in it (measured: flat from the start)
+  await record('thirty models one after another in one tab: the memory reaches a plateau', async (open) => {
+    if (engine !== 'chromium') return;
+    const page = await open('/atlas/view/models');
+    const cdp = await browser.newBrowserCDPSession();
+    const resident = async () => { // MB of this browser's graphics process and renderers
+      const { processInfo } = await cdp.send('SystemInfo.getProcessInfo');
+      let total = 0;
+      for (const { type, id } of processInfo.filter((p) => /gpu|renderer/i.test(p.type))) {
+        try {
+          total += Number(/VmRSS:\s+(\d+)/.exec(fs.readFileSync(`/proc/${id}/status`, 'utf8'))[1]) / 1024;
+        } catch { assert.ok(!fs.existsSync('/proc/self/status'), `no memory of the ${type} process`); }
+      }
+      return total;
+    };
+    const thirty = [...new Set([...FLAGSHIPS, ...SLUGS])].slice(0, 30);
+    const after = [];
+    for (const slug of thirty) { // the app's own navigation: no reload
+      await page.evaluate((slug) => import('/atlas/js/state.js').then((m) => m.navigate({ entity: { type: 'view', slug: `model/${slug}` } })), slug);
+      await until(page, (slug) => window.__hepAtlasModel?.state.slugs[0] === slug && window.__hepAtlasModel.state.ready, slug);
+      after.push(await resident());
+    }
+    await cdp.detach();
+    assert.equal((await state(page)).disposed, 29, 'every stage but the last was destroyed');
+    assert.equal(await page.locator('.m3-canvas').count(), 1);
+    const early = Math.max(...after.slice(0, 12));
+    const late = Math.max(...after.slice(-6));
+    console.log(`  resident: ${Math.round(early)} MB in the first twelve, ${Math.round(late)} MB in the last six`);
+    assert.ok(late <= early + 250, `the tab grew from ${Math.round(early)} to ${Math.round(late)} MB`);
   });
 
   await record('the gallery, the search box and an unknown model', async (open) => {
