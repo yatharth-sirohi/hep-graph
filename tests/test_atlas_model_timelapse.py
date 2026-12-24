@@ -1,4 +1,4 @@
-"""The build time-lapse: when a part was put in (amendment A34, hepgraph/atlas/models.py) and,
+"""The build time-lapse: when a part was put in (amendment A35, hepgraph/atlas/models.py) and,
 under Node, which parts static/atlas/js/views/model-timelapse.js shows at a month.
 
 The controls themselves are tested in the browser: tests/browser_atlas_timelapse.cjs.

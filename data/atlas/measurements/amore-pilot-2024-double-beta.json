@@ -1,0 +1,47 @@
+{
+  "date": "2024-01-15",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2401.07476, submission history",
+  "date_quote": "Submitted on 15 Jan 2024 (v1)",
+  "experiment_id": "experiment:amore-pilot",
+  "experiment_name": null,
+  "label": "AMoRE-Pilot, full data (2024)",
+  "paper": {
+    "arxiv": "2401.07476",
+    "doi": null,
+    "journal": null,
+    "title": "Background study of the AMoRE-pilot experiment"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "3.0\\times 10^{23}",
+      "confidence": "verified",
+      "key": "mo100",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2401.07476, abstract (version 2)",
+      "panel": "main",
+      "quote": "A limit on the half-life of $0\\nu\\beta\\beta$ decay of $^{100}$Mo was found at $T_{1/2}^{0\\nu} \\ge 3.0\\times 10^{23}$ years at 90\\% confidence level",
+      "series": "mo100",
+      "side": "lower",
+      "unit": "yr",
+      "value": 3e+23,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:amore-pilot-improved-limit-2024",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "AMoRE-Pilot 2024",
+  "slug": "amore-pilot-2024-double-beta",
+  "sources": [
+    "src:amore-pilot-background-study-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

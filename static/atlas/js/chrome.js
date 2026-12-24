@@ -1,6 +1,6 @@
-// chrome.js — the header's two quiet controls at laptop width: the Key popover
-// and the Filters drawer. (The view switcher is plain buttons that app.js already
-// wires; on a phone phone.js owns all of this through its own sheets, and these
+// chrome.js — two of the header's controls at laptop width: the Key popover and
+// the Filters drawer (a row of the Menu). (The view switcher is plain buttons that
+// app.js wires, in the Browse popover, js/header-menus.js; on a phone phone.js owns all of this through its own sheets, and these
 // controls are display:none there.)
 //
 //   Key      a button that opens a popover with the marker shapes, the dots and
@@ -28,7 +28,11 @@ export function createChrome() {
   const panel = $('filters-panel');
   const closeBtn = $('filters-close');
   const search = $('atlas-search');
-  if (!keyBtn || !keyPopover || !filtersBtn || !panel) return { setFilterCount() {}, adoptStatusLegend() {}, closeAll() {} };
+  if (!keyBtn || !keyPopover || !filtersBtn || !panel) return { setFilterCount() {}, adoptStatusLegend() {}, closeKey() {}, closeAll() {} };
+  // Filters is a row of the header's Menu, hidden once chosen: focus comes back to Menu.
+  const menuBtn = $('menu-btn');
+  const menuBadge = $('menu-badge');
+  const filtersOpener = () => (menuBtn && filtersBtn.closest('.menu-popover') ? menuBtn : filtersBtn);
 
   function setKeyOpen(open, { restoreFocus = true } = {}) {
     if (open === !keyPopover.hidden) return;
@@ -54,7 +58,7 @@ export function createChrome() {
       panel.setAttribute('tabindex', '-1');
       panel.focus({ preventScroll: true });
     } else if (restoreFocus && hadFocus) {
-      filtersBtn.focus({ preventScroll: true });
+      filtersOpener().focus({ preventScroll: true });
     }
   }
 
@@ -108,7 +112,7 @@ export function createChrome() {
       setKeyOpen(false);
       return;
     }
-    const inDrawer = panel.contains(document.activeElement) || document.activeElement === filtersBtn;
+    const inDrawer = panel.contains(document.activeElement) || document.activeElement === filtersOpener();
     if (panel.classList.contains('is-open') && inDrawer) {
       event.stopPropagation();
       setDrawerOpen(false);
@@ -127,10 +131,20 @@ export function createChrome() {
       filtersBadge.hidden = count === 0;
       filtersBadge.textContent = String(count);
       filtersBtn.setAttribute('aria-label', count ? `Filters, ${count} active` : 'Filters');
+      // Mirrored on Menu, which is where Filters now is.
+      if (menuBadge) {
+        menuBadge.hidden = count === 0;
+        menuBadge.textContent = String(count);
+        if (count) menuBtn.setAttribute('aria-label', `Menu, ${count} filter${count === 1 ? '' : 's'} active`);
+        else menuBtn.removeAttribute('aria-label');
+      }
     },
     /** The status legend is built by the timeline; it is part of the Key. */
     adoptStatusLegend(node) {
       if (node && keyStatus && node.parentNode !== keyStatus) keyStatus.appendChild(node);
+    },
+    closeKey() {
+      setKeyOpen(false, { restoreFocus: false });
     },
     closeAll() {
       setKeyOpen(false, { restoreFocus: false });

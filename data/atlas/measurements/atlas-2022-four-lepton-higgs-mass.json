@@ -1,0 +1,57 @@
+{
+  "date": "2022-07-01",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2207.00320, submission history",
+  "date_quote": "Submitted on 1 Jul 2022 (v1)",
+  "experiment_id": "experiment:atlas",
+  "experiment_name": null,
+  "label": "ATLAS, four leptons, Run 1 and Run 2 (2022)",
+  "paper": {
+    "arxiv": "2207.00320",
+    "doi": "10.1016/j.physletb.2023.137880",
+    "journal": null,
+    "title": "Measurement of the Higgs boson mass in the $H \\rightarrow ZZ^* \\rightarrow 4\\ell$ decay channel using 139 fb$^{-1}$ of $\\sqrt{s}=13$ TeV $pp$ collisions recorded by the ATLAS detector at the LHC"
+  },
+  "plot": "higgs-mass",
+  "points": [
+    {
+      "as_written": "124.94",
+      "channel": "four-lepton",
+      "confidence": "verified",
+      "definition": "H → ZZ* → 4ℓ only, with the 7 and 8 TeV data",
+      "key": "mh",
+      "kind": "value",
+      "locator": "arXiv:2207.00320, abstract",
+      "panel": "main",
+      "quote": "resulting in a Higgs boson mass measurement of $124.94\\pm0.17\\text{(stat.)}\\pm0.03\\text{(syst.)}$ GeV",
+      "series": "atlas",
+      "uncertainties": [
+        {
+          "as_written": "0.17",
+          "minus": 0.17,
+          "plus": 0.17,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.03",
+          "minus": 0.03,
+          "plus": 0.03,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 124.94,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ATLAS 4ℓ 2022",
+  "slug": "atlas-2022-four-lepton-higgs-mass",
+  "sources": [
+    "src:plots-atlas-2022"
+  ],
+  "superseded_by": "atlas-2023-higgs-mass",
+  "type": "measurement"
+}

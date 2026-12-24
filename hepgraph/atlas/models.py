@@ -14,7 +14,7 @@ import math
 import re
 from typing import Any
 
-from . import schema
+from . import schema, scale_stops
 
 SCHEMA = 'hep-atlas/0.2'
 WAYPOINTS_SLUG = 'shaft-ride'
@@ -1366,7 +1366,7 @@ class _Reader:
             **({'installed': out['installed']} if out.get('installed') else {}),
         }
 
-    # -- when a part was put in (amendment A34) -----------------------------
+    # -- when a part was put in (amendment A35) -----------------------------
 
     def when(self, node: Any, tokens: tuple, extra: tuple) -> dict | None:
         """One sourced date: {date, sources, quote, locator, confidence, verified_at}, as built."""
@@ -2125,6 +2125,33 @@ def _waypoints(record: dict) -> _Reader:
 
 
 # ---------------------------------------------------------------------------
+# The numbers "Ride the beam" computes with (views/ride.js)
+# ---------------------------------------------------------------------------
+
+RIDE_FACTS_SLUG = 'ride-facts'
+RIDE_FACTS = {'earth_radius': 'length', 'continental_crust': 'length', 'proton_rest_energy': 'energy'}
+
+
+def _is_ride_facts(record: dict) -> bool:
+    return record.get('type') == 'ride_facts'
+
+
+def _ride_facts(record: dict) -> _Reader:
+    """The findings about `ride-facts.json`, in a reader that reads no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    facts = record.get('facts')
+    if record.get('schema') != SCHEMA or record.get('slug') != RIDE_FACTS_SLUG \
+            or not isinstance(facts, dict) or set(facts) != set(RIDE_FACTS):
+        reader.error('model-type', (), 'the ride file needs `schema`, `slug` "ride-facts" and `facts` '
+                     + ', '.join(RIDE_FACTS))
+        return reader
+    for key, dimension in RIDE_FACTS.items():
+        reader.value(facts[key], ('facts', key), dimension, schema.UNITS[dimension])
+    return reader
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -2132,10 +2159,21 @@ def _is_waypoints(record: dict) -> bool:
     return record.get('type') == 'flux_waypoints'
 
 
+def _stops(record: dict, lookup) -> tuple[_Reader, dict]:
+    """A34: `powers-of-ten.json`, read by scale_stops.py with a reader of no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    return reader, scale_stops.read(reader, record, lookup, SCHEMA, EARTH_RADIUS_M)
+
+
 def _read(atlas, slug: str) -> _Reader:
     record = atlas.models[slug]
+    if scale_stops.is_stops(record):                                 # A34
+        return _stops(record, atlas.get)[0]
     if _is_waypoints(record):
         return _waypoints(record)
+    if _is_ride_facts(record):
+        return _ride_facts(record)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -2172,12 +2210,19 @@ def build_bundles(atlas) -> dict[str, dict]:
     index: dict[str, dict] = {}
     for slug in sorted(atlas.models):
         record = atlas.models[slug]
-        if _is_waypoints(record):
-            reader = _waypoints(record)
+        if _is_waypoints(record) or _is_ride_facts(record):
+            reader = _read(atlas, slug)
             if reader.failed:
                 rule, tokens, message, _ = reader.problems[0]
                 raise ModelError(rule, f'{slug}#/{"/".join(map(str, tokens))}', message)
             files[f'models/{slug}.json'] = {**record, 'version': ''}
+            continue
+        if scale_stops.is_stops(record):                             # A34
+            reader, values = _stops(record, atlas.get)
+            if reader.failed:
+                rule, tokens, message, _ = reader.problems[0]
+                raise ModelError(rule, f'{slug}#/{"/".join(map(str, tokens))}', message)
+            files[scale_stops.BUNDLE] = scale_stops.build(record, values)
             continue
         built = resolve(record, atlas.get(f'detector:{slug}'), atlas.get)
         files[f'models/{slug}.json'] = built

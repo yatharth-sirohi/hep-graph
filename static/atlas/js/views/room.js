@@ -6,7 +6,7 @@
 
 import { figureWords, nextFigures } from '../model3d/figure-sizes.js';
 import * as state from '../state.js';
-import { WORDS, announceLayer } from '../model3d/describe.js';
+import { WORDS, enlargedWords, announceLayer } from '../model3d/describe.js';
 import { createLayerList, createLayerPanel, h, layerClaims } from '../model3d/layer-list.js';
 import { stageColours } from '../model3d/palette.js';
 import { ensureStyles } from './model.js';
@@ -152,7 +152,7 @@ export async function mount(ctx) {
   });
   const stageWords = h('div', { class: 'm3-stage-words' });
   const figuresNote = h('p', { class: 'm3-note' }, WORDS.figuresNote);
-  const enlargedNote = h('p', { class: 'm3-note', id: 'm3-enlarged', hidden: true }, WORDS.enlargedNote);
+  const enlargedNote = h('p', { class: 'm3-note', id: 'm3-enlarged', hidden: true });
 
   const words = h('div', { class: 'rm-words' }, [
     h('p', { class: 'rm-sentence', id: 'rm-sentence' }, [sizeSentence(a), sizeSentence(b), ratioSentence(a, b)].join(' ')),
@@ -433,6 +433,7 @@ export async function mount(ctx) {
       stage = null;
       startFlat(WORDS.stopped);
     } else if (event.type === 'marks') {
+      enlargedNote.textContent = enlargedWords(event.marked);
       enlargedNote.hidden = !event.enlarged;
     } else if (event.type === 'small') {
       smaller = event.slug;

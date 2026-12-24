@@ -1,0 +1,82 @@
+{
+  "date": "1999-02-10",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevD.59.052004, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1999,2,10]]",
+  "experiment_id": "experiment:imb",
+  "experiment_name": null,
+  "label": "IMB (1999)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevD.59.052004",
+    "journal": "Physical Review D 59 052004 (1999)",
+    "title": "Search for nucleon decay using the IMB-3 detector"
+  },
+  "plot": "proton-decay",
+  "points": [
+    {
+      "as_written": "540",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+30
+        },
+        "rule": "scale"
+      },
+      "definition": "p → e⁺π⁰; IMB-3 final analysis",
+      "key": "e-pi0",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2026 proton listing, MCGREW 99; the paper is doi:10.1103/PhysRevD.59.052004",
+      "note": "Quoted from the Particle Data Group listing (limit in units of 10³⁰ years); the paper itself was not read.",
+      "panel": "e-pi0",
+      "quote": "τ N → e+ π LIMIT (1030 years) ... > 540 p 90 0 0.2 MCGREW 99",
+      "series": "imb",
+      "side": "lower",
+      "unit": "yr",
+      "value": 5.4e+32,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "151",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+30
+        },
+        "rule": "scale"
+      },
+      "definition": "p → ν̄K⁺; IMB-3 final analysis",
+      "key": "nu-kaon",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2026 proton listing, MCGREW 99; the paper is doi:10.1103/PhysRevD.59.052004",
+      "note": "Quoted from the Particle Data Group listing (limit in units of 10³⁰ years); the paper itself was not read.",
+      "panel": "nu-kaon",
+      "quote": "τ N → νK LIMIT (1030 years) ... > 151 p 90 15 21.4 MCGREW 99",
+      "series": "imb",
+      "side": "lower",
+      "unit": "yr",
+      "value": 1.51e+32,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:imb-3-nucleon-decay-limits-1999",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "IMB 1999",
+  "slug": "imb-1999-proton-decay",
+  "sources": [
+    "src:plots-pdg-2026-proton-listing"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

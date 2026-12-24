@@ -1,0 +1,55 @@
+{
+  "date": "1985-09-15",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1143/JPSJ.54.3213, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1985,9,15]]",
+  "experiment_id": "experiment:kamiokande",
+  "experiment_name": null,
+  "label": "Kamiokande (1985)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1143/JPSJ.54.3213",
+    "journal": "Journal of the Physical Society of Japan 54 3213-3216 (1985)",
+    "title": "Search for Nucleon Decay into Charged Lepton+Mesons"
+  },
+  "plot": "proton-decay",
+  "points": [
+    {
+      "as_written": "64",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+30
+        },
+        "rule": "scale"
+      },
+      "definition": "p → e⁺π⁰; PDG's p entry under N → e⁺π",
+      "key": "e-pi0",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2026 proton listing, ARISAKA 85; the paper is doi:10.1143/JPSJ.54.3213",
+      "note": "Quoted from the Particle Data Group listing (limit in units of 10³⁰ years); the paper itself was not read.",
+      "panel": "e-pi0",
+      "quote": "τ N → e+ π LIMIT (1030 years) ... > 64 p 90 0 <0.4 ARISAKA 85",
+      "series": "kamiokande",
+      "side": "lower",
+      "unit": "yr",
+      "value": 6.4e+31,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Kamiokande 1985",
+  "slug": "kamiokande-1985-proton-epi0",
+  "sources": [
+    "src:plots-pdg-2026-proton-listing"
+  ],
+  "superseded_by": "kamiokande-1989-proton-decay",
+  "type": "measurement"
+}

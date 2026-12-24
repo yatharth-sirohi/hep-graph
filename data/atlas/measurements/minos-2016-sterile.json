@@ -1,0 +1,50 @@
+{
+  "date": "2016-07-05",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1607.01176, submission history",
+  "date_quote": "Submitted on 5 Jul 2016 (v1)",
+  "experiment_id": "experiment:minos",
+  "experiment_name": null,
+  "label": "MINOS, muon neutrino disappearance (2016)",
+  "paper": {
+    "arxiv": "1607.01176",
+    "doi": "10.1103/PhysRevLett.117.151803",
+    "journal": null,
+    "title": "Search for Sterile Neutrinos Mixing with Muon Neutrinos in MINOS"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "as_written_x": "0.016",
+      "as_written_y": "0.5",
+      "confidence": "verified",
+      "definition": "sin²θ₂₄ at Δm²₄₁ = 0.5 eV²",
+      "excluded": "right",
+      "key": "muon",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1607.01176, results, limits on θ24 and θ34",
+      "panel": "muon",
+      "quote": "For ∆m241 = 0.5 eV2 , the data constrain sin2 θ24 < [0.016 (90% CL), 0.022 (95% CL)]",
+      "series": "accelerator",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": 0.016,
+      "y": 0.5
+    }
+  ],
+  "result_id": "result:minos-sterile-neutrino-limit-2016",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MINOS 2016",
+  "slug": "minos-2016-sterile",
+  "sources": [
+    "src:minos-prl-2016-sterile-search"
+  ],
+  "superseded_by": "minos-plus-2017-sterile",
+  "type": "measurement"
+}

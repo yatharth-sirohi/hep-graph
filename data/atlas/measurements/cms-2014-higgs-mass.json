@@ -1,0 +1,56 @@
+{
+  "date": "2014-12-30",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1412.8662, submission history",
+  "date_quote": "Submitted on 30 Dec 2014 (v1)",
+  "experiment_id": "experiment:cms",
+  "experiment_name": null,
+  "label": "CMS, Run 1 combination (2014)",
+  "paper": {
+    "arxiv": "1412.8662",
+    "doi": "10.1140/epjc/s10052-015-3351-7",
+    "journal": null,
+    "title": "Precise determination of the mass of the Higgs boson and tests of compatibility of its couplings with the standard model predictions using proton collisions at 7 and 8 TeV"
+  },
+  "plot": "higgs-mass",
+  "points": [
+    {
+      "as_written": "125.02",
+      "confidence": "verified",
+      "definition": "γγ and four-lepton decays combined, 7 and 8 TeV",
+      "key": "mh",
+      "kind": "value",
+      "locator": "arXiv:1412.8662, abstract",
+      "panel": "main",
+      "quote": "From the high-resolution gamma gamma and ZZ channels, the mass of the Higgs boson is determined to be 125.02 +0.26 -0.27 (stat) +0.14 -0.15 (syst) GeV.",
+      "series": "cms",
+      "uncertainties": [
+        {
+          "as_written": "+0.26 -0.27",
+          "minus": 0.27,
+          "plus": 0.26,
+          "type": "stat"
+        },
+        {
+          "as_written": "+0.14 -0.15",
+          "minus": 0.15,
+          "plus": 0.14,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 125.02,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CMS 2014",
+  "slug": "cms-2014-higgs-mass",
+  "sources": [
+    "src:plots-cms-2014"
+  ],
+  "superseded_by": "cms-2020-higgs-mass",
+  "type": "measurement"
+}

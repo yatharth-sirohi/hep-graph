@@ -1,0 +1,78 @@
+{
+  "date": "2003-09-06",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:nucl-ex/0309004, submission history",
+  "date_quote": "Submitted on 6 Sep 2003",
+  "experiment_id": "experiment:sno",
+  "experiment_name": null,
+  "label": "SNO, salt phase flux (2003)",
+  "paper": {
+    "arxiv": "nucl-ex/0309004",
+    "doi": "10.1103/PhysRevLett.92.181301",
+    "journal": "Phys.Rev.Lett.92:181301,2004",
+    "title": "Measurement of the Total Active 8B Solar Neutrino Flux at the Sudbury Neutrino Observatory with Enhanced Neutral Current Sensitivity"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "7.1",
+      "confidence": "verified",
+      "definition": "global fit to solar and reactor results, SNO salt phase included",
+      "key": "dm2-21",
+      "kind": "value",
+      "locator": "arXiv:nucl-ex/0309004, abstract",
+      "panel": "dm2-21",
+      "quote": "A global analysis of these and other solar and reactor neutrino results yields Delta m^{2} = 7.1^{+1.2}_{-0.6}x10^{-5} ev^2 and theta = 32.5^{+2.4}_{-2.3} degrees.",
+      "series": "sno",
+      "uncertainties": [
+        {
+          "as_written": "^{+1.2}_{-0.6}",
+          "minus": 0.6,
+          "plus": 1.2,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-5 eV^2",
+      "value": 7.1,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "32.5",
+      "confidence": "derived",
+      "conversion": {
+        "inputs": {},
+        "note": "The paper gives θ₁₂ in degrees.",
+        "rule": "sin2-from-degrees"
+      },
+      "definition": "global fit to solar and reactor results, SNO salt phase included",
+      "key": "theta12",
+      "kind": "value",
+      "locator": "arXiv:nucl-ex/0309004, abstract",
+      "note": "Converted from degrees to sin²θ₁₂.",
+      "panel": "theta12",
+      "quote": "A global analysis of these and other solar and reactor neutrino results yields Delta m^{2} = 7.1^{+1.2}_{-0.6}x10^{-5} ev^2 and theta = 32.5^{+2.4}_{-2.3} degrees.",
+      "series": "sno",
+      "uncertainties": [
+        {
+          "as_written": "^{+2.4}_{-2.3}",
+          "minus": 0.0356618024218,
+          "plus": 0.0386600313711,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.28869086913,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "SNO 2003",
+  "slug": "sno-2003-solar-mixing",
+  "sources": [
+    "src:plots-sno-2003"
+  ],
+  "superseded_by": "sno-2005-solar-mixing",
+  "type": "measurement"
+}

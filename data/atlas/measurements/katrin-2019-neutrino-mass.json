@@ -1,0 +1,48 @@
+{
+  "date": "2019-09-13",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1909.06048, submission history",
+  "date_quote": "Submitted on 13 Sep 2019",
+  "experiment_id": "experiment:katrin",
+  "experiment_name": null,
+  "label": "KATRIN, first campaign (2019)",
+  "paper": {
+    "arxiv": "1909.06048",
+    "doi": "10.1103/PhysRevLett.123.221802",
+    "journal": "Phys. Rev. Lett. 123, 221802 (2019)",
+    "title": "An improved upper limit on the neutrino mass from a direct kinematic method by KATRIN"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "1.1",
+      "confidence": "verified",
+      "definition": "First four-week run",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1909.06048, abstract",
+      "panel": "direct",
+      "quote": "From this we derive an upper limit of 1.1 eV (90$\\%$ confidence level) on the absolute mass scale of neutrinos.",
+      "series": "spectrometer",
+      "side": "upper",
+      "unit": "eV",
+      "value": 1.1,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "KATRIN 2019",
+  "slug": "katrin-2019-neutrino-mass",
+  "sources": [
+    "src:plots-katrin-2019"
+  ],
+  "superseded_by": "katrin-2021-neutrino-mass",
+  "type": "measurement"
+}

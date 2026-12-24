@@ -1,0 +1,66 @@
+{
+  "date": "2012-01-06",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1201.1386, submission history",
+  "date_quote": "Submitted on 6 Jan 2012",
+  "experiment_id": "experiment:t2k",
+  "experiment_name": null,
+  "label": "T2K, first muon-neutrino disappearance (2012)",
+  "paper": {
+    "arxiv": "1201.1386",
+    "doi": "10.1103/PhysRevD.85.031103",
+    "journal": "Physical Review D 85, 031103(R) (2012)",
+    "title": "First Muon-Neutrino Disappearance Study with an Off-Axis Beam"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": [
+        "2.2",
+        "3.1"
+      ],
+      "confidence": "verified",
+      "definition": "two-flavour; ends of the 90% region at full mixing, not a one-dimensional interval",
+      "hi": 3.1,
+      "key": "dm2",
+      "kind": "interval",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "lo": 2.2,
+      "locator": "arXiv:1201.1386, abstract",
+      "panel": "dm2-32",
+      "quote": "best-fit point for\ntwo-flavor νµ → ντ oscillations is sin2 (2θ23 ) = 0.98 and |∆m232 | = 2.65 × 10−3 eV2 ... The boundary\nof the 90% confidence region includes the points (sin2 (2θ23 ), |∆m232 |) = (1.0, 3.1×10−3 eV2 ), (0.84,\n2.65×10−3 eV2 ) and (1.0, 2.2×10−3 eV2 )",
+      "series": "t2k",
+      "unit": "10^-3 eV^2",
+      "value": 2.65,
+      "value_as_written": "2.65",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:1201.1386, abstract",
+      "panel": "theta23",
+      "quote": "best-fit point for\ntwo-flavor νµ → ντ oscillations is sin2 (2θ23 ) = 0.98",
+      "series": "t2k",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "The paper gives sin²2θ only, which does not say on which side of 45° the angle lies, so sin²θ₂₃ is not fixed."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "T2K 2012",
+  "slug": "t2k-2012-mixing",
+  "sources": [
+    "src:plots-t2k-2012"
+  ],
+  "superseded_by": "t2k-2013-mixing",
+  "type": "measurement"
+}

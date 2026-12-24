@@ -1,0 +1,56 @@
+{
+  "date": "1962-04",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0031-9163(62)90263-9, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1962,4]]",
+  "experiment_id": null,
+  "experiment_name": "CERN g-2 at the synchro-cyclotron",
+  "label": "CERN, long magnet (1962)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0031-9163(62)90263-9",
+    "journal": "Physics Letters 1 16-20 (1962)",
+    "title": "A new measurement of the anomalous magnetic moment of the muon"
+  },
+  "plot": "muon-g-2",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "amu",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0602035, Section I",
+      "panel": "value",
+      "quote": "determined aµ with an uncertainty of 4300 ppm",
+      "series": "cern",
+      "unit": "10^-11",
+      "verified_at": "2026-12-22",
+      "why_not": "Shown on the precision panel only: the value panel starts with the Brookhaven years."
+    },
+    {
+      "as_written": "4300",
+      "confidence": "verified",
+      "key": "ppm",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0602035, Section I (first CERN measurement, ref. 2)",
+      "note": "The precision as the E821 final report states it.",
+      "panel": "precision",
+      "quote": "determined aµ with an uncertainty of 4300 ppm",
+      "series": "cern",
+      "uncertainties": [],
+      "unit": "ppm",
+      "value": 4300,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CERN 1962",
+  "slug": "cern-1962-g-2",
+  "sources": [
+    "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,72 @@
+{
+  "date": "2013-03-19",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1303.4667, submission history",
+  "date_quote": "Submitted on 19 Mar 2013 (v1)",
+  "experiment_id": "experiment:kamland",
+  "experiment_name": null,
+  "label": "KamLAND, reactor on and off (2013)",
+  "paper": {
+    "arxiv": "1303.4667",
+    "doi": null,
+    "journal": null,
+    "title": "Reactor On-Off Antineutrino Measurement with KamLAND"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "7.54",
+      "confidence": "verified",
+      "definition": "KamLAND data alone; errors +0.19, −0.18 not drawn",
+      "key": "dm2-21",
+      "kind": "value",
+      "locator": "arXiv:1303.4667, KamLAND-only analysis",
+      "note": "The paper gives +0.19 and −0.18. Its text layout separates the two, so the importer cannot quote them together and no bar is drawn.",
+      "panel": "dm2-21",
+      "quote": "For the three-flavor KamLAND-only analysis (χ2osci = 0), the fit oscillation parameter values are −5 ∆m221 = 7.54+0.19 eV2 , tan2 θ12 = 0.481+0.092 −0.18 × 10 −0.080",
+      "series": "kamland",
+      "uncertainties": [],
+      "unit": "10^-5 eV^2",
+      "value": 7.54,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.481",
+      "confidence": "derived",
+      "conversion": {
+        "inputs": {},
+        "note": "The paper gives tan²θ₁₂.",
+        "rule": "sin2-from-tan2"
+      },
+      "definition": "KamLAND data alone, three-flavour",
+      "key": "theta12",
+      "kind": "value",
+      "locator": "arXiv:1303.4667, table of three-flavour fit values, KamLAND row",
+      "note": "Converted from tan²θ₁₂ to sin²θ₁₂.",
+      "panel": "theta12",
+      "quote": "+0.19 KamLAND 7.54−0.18 0.481+0.092 −0.080",
+      "series": "kamland",
+      "uncertainties": [
+        {
+          "as_written": "+0.092 −0.080",
+          "minus": 0.0385564280554,
+          "plus": 0.0394915378649,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.32478055368,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "KamLAND 2013",
+  "slug": "kamland-2013-mixing",
+  "sources": [
+    "src:plots-kamland-2013"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

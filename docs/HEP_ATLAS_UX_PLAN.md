@@ -189,3 +189,17 @@ removed.
 - **Topics.** Each field of physics is a heading with its question underneath
   ("Dark matter: What is the invisible matter that dominates the mass of
   galaxies…").
+
+## The ten physics plots (published)
+
+Ten plots at `/atlas/view/plot`, each panel with a lede, a "how to read it", the
+chart, the table with every paper's words, what is not drawn and why, and what
+the picture leaves out. Choices a later change should keep:
+
+- Filled marks stand; hollow or faint ones were replaced. A small mark is one
+  decay channel. Stars are hints (four-pointed for the gallium results).
+- On a crowded panel only the latest standing result of each series (on a plane,
+  of each experiment) is named; the tip and the table carry the rest. A name
+  never stands nearer to another mark than to its own: it moves or is left out.
+- A limit at one value of a mixing has a bar with ticks on the ruled-out side.
+- Narrow history panels offer "Recent years only".

@@ -1,0 +1,176 @@
+/* plots.css — the physics plots (A33): js/views/plot*.js. Loaded with them, not at start.
+   Only atlas.css tokens; the series tones are the exclusion plot's (views.css --limit-*). */
+
+.ch-tone-s0 { --tone: var(--limit-0); }
+.ch-tone-s1 { --tone: var(--limit-1); }
+.ch-tone-s2 { --tone: var(--limit-2); }
+.ch-tone-s3 { --tone: var(--limit-3); }
+.ch-tone-s4 { --tone: var(--limit-4); }
+.ch-tone-s5 { --tone: var(--limit-5); }
+.ch-tone-s6 { --tone: var(--limit-6); }
+
+/* A name's leader is dashed: a solid one running up or down from a mark reads as a longer
+   error bar. */
+.pp-figure .ch-leader,
+.topic-figure .ch-leader { stroke-dasharray: 2 3; }
+.pp-figure .ch-bound-line.is-replaced,
+.topic-figure .ch-bound-line.is-replaced,
+.pp-figure .ch-curve-line.is-replaced,
+.topic-figure .ch-curve-line.is-replaced,
+.pp-figure .ch-mark.is-replaced,
+.topic-figure .ch-mark.is-replaced,
+.pp-figure .ch-track.is-replaced,
+.topic-figure .ch-track.is-replaced { opacity: 0.4; }
+.pp-figure .ch-curve-fill.is-replaced,
+.topic-figure .ch-curve-fill.is-replaced { fill-opacity: 0.04; }
+.pp-figure .ch-errbar-bare,
+.topic-figure .ch-errbar-bare { stroke: var(--tone); stroke-width: 2.5; }
+
+.pp { min-width: 0; }
+.pp-lede {
+  max-width: 74ch;
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-lg);
+  line-height: var(--leading-body);
+}
+.pp-panels ul,
+.pp-panel-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+.pp-panels a,
+.pp-panel-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--white);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+.view-host .pp-panels a { text-decoration: none; }
+.pp-panels a[aria-current="page"] {
+  background: var(--panel-2);
+  border-color: var(--teal);
+  box-shadow: inset 0 -3px 0 var(--teal);
+  font-weight: 650;
+}
+
+.pp-figure { margin: 0 0 var(--space-4); min-width: 0; position: relative; }
+.pp-chart { min-width: 0; }
+.pp-hint {
+  margin: var(--space-2) 0 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+/* For a screen reader always; shown when the keyboard is on the chart. */
+.pp-keys {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.pp-figure:has(.ch-point:focus-visible) .pp-keys {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: var(--space-2) 0 0;
+  clip-path: none;
+  white-space: normal;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.pp-detail {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--panel);
+  border: 1px solid var(--teal);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+.pp-detail[hidden] { display: none; }
+.pp-detail h3 { margin: 0 0 var(--space-1); font-size: var(--text-lg); }
+.pp-value { margin: 0 0 var(--space-3); font-size: var(--text-md); font-variant-numeric: tabular-nums; }
+.pp-modelled { margin: 0 0 var(--space-3); font-size: var(--text-sm); }
+.pp-says { margin: 0 0 var(--space-1); color: var(--muted); font-size: var(--text-sm); }
+.pp-evidence { margin: 0 0 var(--space-3); padding: 0; list-style: none; }
+.pp-facts { margin: 0 0 var(--space-3); font-size: var(--text-sm); }
+.pp-facts > div { display: flex; gap: var(--space-3); padding: 2px 0; }
+.pp-facts dt { flex: 0 0 9em; color: var(--muted); }
+.pp-facts dd { margin: 0; min-width: 0; }
+.pp-steps,
+.pp-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.pp-steps .text-btn,
+.pp-actions .text-btn { min-height: 44px; }
+.pp-steps .text-btn[disabled] { opacity: 0.45; cursor: default; }
+.pp-actions { margin: 0 0 var(--space-3); }
+.pp-copy { margin: 0 0 var(--space-4); }
+.pp-citation {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--panel-2);
+  color: var(--white);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: var(--space-2);
+}
+.pp-note, .pp-empty, .pp-own { font-size: var(--text-sm); }
+.pp-empty { color: var(--muted); }
+
+.pp-block { margin: 0 0 var(--space-5); }
+.pp-block h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+.pp-block p,
+.pp-block > ul { max-width: 80ch; font-size: var(--text-md); line-height: var(--leading-body); }
+.pp-table { overflow-wrap: anywhere; }
+.pp-table th:first-child { width: 18%; }
+.pp-table td:nth-child(2) { width: 22%; }
+.pp-table td:nth-child(4) { width: 34%; }
+.pp-notdrawn td:nth-child(2) { width: 36%; }
+.pp-notdrawn td:nth-child(3) { width: 28%; }
+.pp-notdrawn td:nth-child(4) { width: 18%; }
+.pp-name, .pp-sub, .pp-locator { display: block; }
+.pp-sub, .pp-locator { color: var(--muted); font-size: var(--text-xs); font-weight: 400; margin-top: 2px; }
+.pp-number { display: block; font-variant-numeric: tabular-nums; }
+.pp-curve ol { max-height: 14em; overflow: auto; font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+.pp-method li { margin-bottom: var(--space-2); overflow-wrap: anywhere; }
+
+.pp-plots { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-3); }
+.pp-plot {
+  padding: var(--space-3) var(--space-4);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.pp-plot h3 { margin: 0 0 var(--space-1); font-size: var(--text-lg); }
+.pp-plot p { margin: 0 0 var(--space-2); color: var(--muted); font-size: var(--text-sm); }
+.pp-plot .pp-panel-links { margin: 0; }
+.pp-choices { font-size: var(--text-md); }
+
+@media (max-width: 560px) {
+  .pp-lede { font-size: var(--text-md); }
+  /* The tabs wrap: in one sideways row a long one was cut off at the edge. */
+  .pp-panels a { white-space: normal; padding-top: var(--space-1); padding-bottom: var(--space-1); }
+  .pp-facts > div { display: block; }
+}
+/* Below this the rows are cards (views.css .ch-table): the caption keeps the full width. */
+@media (max-width: 760px) {
+  .pp-table caption { display: block; }
+  .pp-table th, .pp-table td { width: auto !important; }
+}
+
+/* "Recent years only" is for narrow screens, where results of a few years sit together. */
+.pp-figure .pp-recent { display: none; min-height: 44px; margin-bottom: var(--space-2); }
+.pp-figure .pp-recent[aria-pressed="true"] { border-color: var(--white); }
+@media (max-width: 599px) { .pp-figure .pp-recent { display: inline-flex; align-items: center; } }

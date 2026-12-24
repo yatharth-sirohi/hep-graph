@@ -1,4 +1,4 @@
-// model-timelapse.js — "Watch it being built" on a layer model (models 5.3, amendment A34).
+// model-timelapse.js — "Watch it being built" on a layer model (models 5.3, amendment A35).
 // A model with at least four dated parts gets a button, a slider over months, Play (or, with
 // reduced motion, steps only), and the dated steps as text with their sources. At a month,
 // exactly the parts dated on or before it are shown; a part with no date appears with the last

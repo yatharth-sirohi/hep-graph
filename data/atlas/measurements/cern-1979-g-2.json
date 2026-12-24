@@ -1,0 +1,57 @@
+{
+  "date": "1979",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0550-3213(79)90292-X, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1979]]",
+  "experiment_id": null,
+  "experiment_name": "CERN muon storage ring",
+  "label": "CERN, final report (1979)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0550-3213(79)90292-X",
+    "journal": "Nuclear Physics B 150 1-75 (1979)",
+    "title": "Final report on the CERN muon storage ring including the anomalous magnetic moment and the electric dipole moment of the muon, and a direct test of relativistic time dilation"
+  },
+  "plot": "muon-g-2",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "amu",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0602035, Section I",
+      "panel": "value",
+      "quote": "The CERN-III experiment achieved a precision of 10 ppm for each muon polarity. CPT symmetry was assumed, and the results were combined to give a 7.3 ppm measurement",
+      "series": "cern",
+      "unit": "10^-11",
+      "verified_at": "2026-12-22",
+      "why_not": "Shown on the precision panel only: the value panel starts with the Brookhaven years."
+    },
+    {
+      "as_written": "7.3",
+      "confidence": "verified",
+      "definition": "Positive and negative muons combined",
+      "key": "ppm",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0602035, Section I (CERN III, ref. 5)",
+      "note": "The precision as the E821 final report states it.",
+      "panel": "precision",
+      "quote": "The CERN-III experiment achieved a precision of 10 ppm for each muon polarity. CPT symmetry was assumed, and the results were combined to give a 7.3 ppm measurement",
+      "series": "cern",
+      "uncertainties": [],
+      "unit": "ppm",
+      "value": 7.3,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CERN 1979",
+  "slug": "cern-1979-g-2",
+  "sources": [
+    "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

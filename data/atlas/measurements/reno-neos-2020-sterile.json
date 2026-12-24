@@ -1,0 +1,57 @@
+{
+  "date": "2020-11-02",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2011.00896, submission history",
+  "date_quote": "Submitted on 2 Nov 2020 (v1)",
+  "experiment_id": "experiment:neos",
+  "experiment_name": null,
+  "label": "RENO and NEOS together (2020)",
+  "paper": {
+    "arxiv": "2011.00896",
+    "doi": "10.1103/PhysRevD.105.L111101",
+    "journal": "Phys. Rev. D 105, L111101 (2022)",
+    "title": "Search for sterile neutrino oscillation using RENO and NEOS data"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "confidence": "verified",
+      "definition": "Best fit of the joint spectra; not claimed as a discovery (p-value 8.2%)",
+      "key": "electron",
+      "kind": "best_fit",
+      "level": {
+        "display": "68% CL",
+        "method": null,
+        "value": 0.68
+      },
+      "locator": "arXiv:2011.00896, abstract",
+      "panel": "electron",
+      "quote": "We also obtain a 68\\% C.L. allowed region with the best fit of $|Δm_{41}^2|=2.41\\,\\pm\\,0.03\\,$\\,eV$^2$ and $\\sin^2 2θ_{14}$=0.08$\\,\\pm\\,$0.03 with a p-value of 8.2\\%",
+      "series": "hints",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": {
+        "as_written": "0.08",
+        "minus": 0.03,
+        "plus": 0.03,
+        "value": 0.08
+      },
+      "y": {
+        "as_written": "2.41",
+        "minus": 0.03,
+        "plus": 0.03,
+        "value": 2.41
+      }
+    }
+  ],
+  "result_id": "result:neos-reno-joint-sterile-search-2022",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "RENO+NEOS 2020",
+  "slug": "reno-neos-2020-sterile",
+  "sources": [
+    "src:neos-prd-2022-neos-ii"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

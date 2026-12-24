@@ -547,6 +547,9 @@ console.log(JSON.stringify([
   D.walkText(2, { name: 'LXe target' }, 'inside'),
   D.walkNote(0, 'facing', 'the centre'), D.walkNote(3, 'inside'),
   D.walkNote(900, 'outside'),
+  D.walkText(6, { name: 'Time Projection Chamber (TPC)' }), D.walkText(7, { name: 'One germanium crystal' }),
+  D.walkText(8, { name: 'Muon system' }, 'facing'), D.walkText(9, { name: 'Muon system' }, 'outside'),
+  D.walkText(10, null, 'facing'), D.walkText(11, null, 'outside'),
   D.listHeading('long-spectrometer'), D.listHeading('string-array'), D.listHeading('collider-barrel'),
   D.modelSubtitle({ ...b, size_text: 'about 12 m long, about 12 m across' }),
 ]));
@@ -568,6 +571,12 @@ console.log(JSON.stringify([
         "Seen from beside the beam line, looking at a point 0 m from the centre.",
         "Seen from inside, 3 m from the centre.",
         "Seen from outside the detector, 900 m from the centre.",
+        "6 m, in the Time Projection Chamber (TPC)",
+        "7 m, in one germanium crystal",
+        "8 m, facing the muon system",  # the eye is not in it: the slider says so, as the line under the stage does
+        "9 m, outside the detector",
+        "10 m, between parts",
+        "11 m, outside the detector",
         "Parts, along the beam",
         "Parts",
         "Parts, from the inside out",
@@ -656,3 +665,15 @@ def test_the_pure_modules_import_no_three_and_touch_no_page() -> None:
         assert not [spec for spec in imports if "three" in spec.lower() or "vendor" in spec], module
         code = re.sub(r"//.*", "", source)
         assert not re.search(r"\b(document\.|window\.|fetch\()", code), module
+
+
+def test_flat_draws_the_bus_alone_below_15_m() -> None:
+    got = _node(r"""
+const b = input.collider;
+const draw = (figures) => F.flatSvg(b, { width: 700, height: 500, figures });
+console.log(JSON.stringify([draw('bus'), draw(true)].map(({ svg, pxPerM }) => ({ svg, pxPerM }))));
+""", _bundles())
+    bus, both = got
+    assert 'data-figure="bus"' in bus["svg"] and "Bus, 12 m long" in bus["svg"]
+    assert 'data-figure="building"' not in bus["svg"] and "Building" not in bus["svg"]
+    assert bus["pxPerM"] >= both["pxPerM"]

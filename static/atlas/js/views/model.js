@@ -7,7 +7,7 @@
 import * as state from '../state.js';
 import { renderEvidenceItem } from '../provenance.js';
 import {
-  WORDS, announceLayer, beamZero, legendRoles, modelSubtitle, modelTitle, stageLabel, walkLabel, walkNote, walkText, whereWords,
+  WORDS, enlargedWords, announceLayer, beamZero, legendRoles, modelSubtitle, modelTitle, stageLabel, walkLabel, walkNote, walkText, whereWords,
 } from '../model3d/describe.js';
 import { defaultFigures, figureWords, nextFigures } from '../model3d/figure-sizes.js';
 import { createLayerList, createLayerPanel, evidenceDetails, h, layerClaims } from '../model3d/layer-list.js';
@@ -143,7 +143,7 @@ export async function mount(ctx) {
   const walkingNote = h('p', { class: 'm3-note', id: 'm3-walking-note', hidden: true },
     'While you walk, liquids and closed vessels are drawn see-through.');
   const figuresNote = h('p', { class: 'm3-note' }, WORDS.figuresNote);
-  const enlargedNote = h('p', { class: 'm3-note', id: 'm3-enlarged', hidden: true }, WORDS.enlargedNote);
+  const enlargedNote = h('p', { class: 'm3-note', id: 'm3-enlarged', hidden: true });
 
   const keyboard = h('details', { class: 'm3-keyboard' }, [
     h('summary', {}, 'Keyboard'),
@@ -334,6 +334,7 @@ export async function mount(ctx) {
       walk = null;
       startFlat(WORDS.stopped);
     } else if (event.type === 'marks') {
+      enlargedNote.textContent = enlargedWords(event.marked);
       enlargedNote.hidden = !event.enlarged;
     } else if (event.type === 'walk') {
       if (!event.walk) {
@@ -404,7 +405,6 @@ export async function mount(ctx) {
       theme: themeNow(), width, // (on a phone the time-lapse's slider must share the screen with the drawing)
       height: timelapse?.month && narrow.matches ? 320 : Math.max(320, Math.floor(window.innerHeight * 0.55)),
       hidden: [...away()], selected,
-      // ('bus': the flat drawing does not yet draw one without the other)
       figures: figures.building ? true : figures.bus && 'bus',
     });
     flat.width = width;

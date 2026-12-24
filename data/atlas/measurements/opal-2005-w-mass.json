@@ -1,0 +1,68 @@
+{
+  "date": "2005-08-31",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0508060, submission history",
+  "date_quote": "Submitted on 31 Aug 2005",
+  "experiment_id": "experiment:opal",
+  "experiment_name": null,
+  "label": "OPAL, full LEP2 data (2005)",
+  "paper": {
+    "arxiv": "hep-ex/0508060",
+    "doi": "10.1140/epjc/s2005-02440-5",
+    "journal": null,
+    "title": "Measurement of the mass and width of the W boson"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "as_written": "80.415",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1000
+        },
+        "rule": "scale"
+      },
+      "key": "mw",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0508060, abstract",
+      "note": "Other part: the LEP beam energy.",
+      "panel": "main",
+      "quote": "mw = 80.415 +- 0.042 +- 0.030 +- 0.009 GeV gw = 1.996 +- 0.096 +- 0.102 +- 0.003 GeV where the first error is statistical, the second systematic and the third due to uncertainties in the value of the LEP beam energy.",
+      "series": "lep",
+      "uncertainties": [
+        {
+          "as_written": "0.042",
+          "minus": 42.0,
+          "plus": 42.0,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.030",
+          "minus": 30.0,
+          "plus": 30.0,
+          "type": "syst"
+        },
+        {
+          "as_written": "0.009",
+          "minus": 9.0,
+          "plus": 9.0,
+          "type": "other"
+        }
+      ],
+      "unit": "MeV",
+      "value": 80415.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "OPAL 2005",
+  "slug": "opal-2005-w-mass",
+  "sources": [
+    "src:plots-opal-2005"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,46 @@
+{
+  "date": "2012-08-01",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1208.0322, submission history",
+  "date_quote": "Submitted on 1 Aug 2012 (v1)",
+  "experiment_id": null,
+  "experiment_name": "MiniBooNE and SciBooNE",
+  "label": "MiniBooNE and SciBooNE, antineutrinos (2012)",
+  "paper": {
+    "arxiv": "1208.0322",
+    "doi": "10.1103/PhysRevD.86.052009",
+    "journal": null,
+    "title": "Dual baseline search for muon antineutrino disappearance at 0.1 eV^2 < {\\Delta}m^2 < 100 eV^2"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "muon",
+      "kind": "curve",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1208.0322, abstract",
+      "panel": "muon",
+      "quote": "A likelihood ratio method was used to set a 90% confidence level upper limit",
+      "series": "accelerator",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "why_not": "The limit is on sin²2θμμ and is shown in figures; no value on this axis is printed."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MiniBooNE+SciBooNE",
+  "slug": "miniboone-2012-sterile",
+  "sources": [
+    "src:plots-miniboone-2012"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

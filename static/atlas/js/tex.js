@@ -28,6 +28,8 @@ const SYMBOLS = {
   // functions that TeX sets upright
   sin: 'sin', cos: 'cos', tan: 'tan', log: 'log', ln: 'ln', exp: 'exp', min: 'min', max: 'max',
   // escaped characters and spacing
+  // an author's own macros that papers leave in their abstracts
+  Deltam: 'Δm', DeltaMSq: 'Δm² ', ssqthonethree: 'sin²θ₁₃ ',
   '%': '%', '&': '&', '#': '#', '_': '_', '$': '$', '{': '{', '}': '}',
   ',': ' ', ';': ' ', ':': ' ', ' ': ' ', '!': '', '\\': ' ', '|': '‖',
 };
@@ -40,7 +42,7 @@ const SWITCHES = new Set(['rm', 'it', 'bf', 'sf', 'tt', 'em', 'displaystyle', 't
   'big', 'Big', 'bigg', 'Bigg', 'bigl', 'bigr', 'limits', 'nolimits', 'quad', 'qquad']);
 // Commands that take one argument and show it unchanged.
 const WRAPPERS = new Set(['mathrm', 'mathit', 'mathbf', 'mathsf', 'mathtt', 'mathcal', 'mathbb', 'text',
-  'textrm', 'textit', 'textbf', 'textsf', 'boldsymbol', 'bm', 'operatorname', 'rm', 'it', 'bf']);
+  'textrm', 'textit', 'textbf', 'textsf', 'boldsymbol', 'bm', 'operatorname', 'rm', 'it', 'bf', 'mbox']);
 const ACCENTS = { bar: '̄', overline: '̄', hat: '̂', widehat: '̂', tilde: '̃',
   widetilde: '̃', dot: '̇', ddot: '̈', vec: '⃗', underline: '̲' };
 
@@ -142,6 +144,20 @@ function parse(source, startInMath = false) {
         } else if (name === 'sqrt') {
           const arg = flat(readArgument());
           push(`√${arg.length > 1 && /[+\-−\s]/.test(arg) ? `(${arg})` : arg}`, pos);
+        } else if (name === 'substack') {
+          // An upper and a lower uncertainty set one over the other.
+          const [a, b] = readArgument().split('\\\\');
+          for (const [part, at] of [[a, 'sup'], [b, 'sub']]) {
+            for (const run of parse(String(part || '').trim(), true)) push(run.text, at);
+          }
+        } else if (name === 'unit' && source[i] === '[') {
+          // \unit[value]{unit}
+          const end = source.indexOf(']{', i);
+          const value = source.slice(i + 1, end < 0 ? source.length : end);
+          i = end < 0 ? source.length : end + 1;
+          for (const run of parse(value, true)) push(run.text, run.pos || pos);
+          push(' ', pos);
+          push(flat(readArgument()), pos);
         } else if (name === 'frac') {
           const a = flat(readArgument());
           const b = flat(readArgument());
@@ -167,6 +183,10 @@ function parse(source, startInMath = false) {
         const arg = readArgument();
         const target = ch === '^' ? 'sup' : 'sub';
         for (const run of parse(arg, true)) push(run.text, target);
+      } else if (source.startsWith('&=&', i)) {
+        // the column marks of a displayed equation
+        push('=', pos);
+        i += 3;
       } else if (ch === '{') {
         i += 1;
         const group = readUntilClose();

@@ -4,6 +4,8 @@
    state, never on a number of milliseconds, and nothing is asserted about frame rate.
    HEP_ONLY="words" runs only the checks whose name holds them. */
 const assert = require('node:assert/strict');
+const { clickMenu } = require('./browser_support/atlas_shell.cjs');
+const { plateau } = require('./browser_support/memory_plateau.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 const zlib = require('node:zlib');
@@ -160,6 +162,13 @@ const noWebGL = () => {
       for (const context of contexts) await context.close();
     }
   }
+  /** Every 20 models a new browser context: with all of them (HEP_ALL) one tab's memory
+   * must not be able to exhaust the machine. */
+  const fresh = async (open, page, n, size) => {
+    if (!n || n % 20) return page;
+    await page.context().close();
+    return open('/atlas/view/models', size);
+  };
   const state = (page) => page.evaluate(() => new Promise((done) => {
     requestAnimationFrame(() => requestAnimationFrame(() => done(window.__hepAtlasModel.state)));
   }));
@@ -211,7 +220,7 @@ const noWebGL = () => {
 
   // correction 41: from the authored files, converted here, not by the resolver
   await record('to scale: the drawn boxes hold the numbers of the authored files', async (open) => {
-    const METRES = { mm: 0.001, cm: 0.01, m: 1, km: 1000, inch: 0.0254 };
+    const METRES = { mm: 0.001, cm: 0.01, m: 1, km: 1000, inch: 0.0254, ft: 0.3048 };
     let checked = 0;
     for (const slug of FLAGSHIPS) {
       const record41 = read(`data/atlas/models/${slug}.json`);
@@ -492,6 +501,16 @@ const noWebGL = () => {
     }
   });
 
+  await record('the note on marked units names the kind of unit', async (open) => {
+    for (const [slug, words] of [['tunka-133', 'Optical detectors are marked larger than they are.'],
+      ['grand', 'Antennas are marked larger than they are.']]) {
+      const page = await open(`/atlas/view/model/${slug}`);
+      await page.locator('#m3-enlarged').waitFor();
+      assert.equal(await page.locator('#m3-enlarged').innerText(), words, slug);
+      await page.context().close();
+    }
+  });
+
   // 6
   await record('the address holds the part, what is hidden, the cut and the walk', async (open) => {
     const page = await open('/atlas/view/model/cms?ml=solenoid&mc=0&mh=ecal-barrel');
@@ -584,6 +603,9 @@ const noWebGL = () => {
     assert.match(await page.locator('.m3-flat svg').textContent(), /Sensors are thinned.*drawn, near the middle/s);
     assert.ok((await page.locator('.m3-flat').innerHTML()).length < 200000);
     for (const figure of ['person', 'bus', 'building']) assert.equal(await page.locator(`.m3-flat g[data-figure=${figure}]`).count(), 1);
+    // from 5 m the bus alone: the building only from 15 m (DECISIONS 43)
+    const small = await open('/atlas/view/model/lz', DESKTOP, { gl: false });
+    for (const [figure, n] of [['person', 1], ['bus', 1], ['building', 0]]) assert.equal(await small.locator(`.m3-flat g[data-figure=${figure}]`).count(), n, `lz ${figure}`);
     await page.locator('#m3-building').click();
     assert.equal(await page.locator('.m3-flat g[data-figure=building]').count(), 0);
     await page.locator('.m3-pick').first().click();
@@ -670,12 +692,14 @@ const noWebGL = () => {
       await page.locator(ready).first().waitFor();
     };
     for (const [route, ready] of [['model/cms', '.m3-canvas'], ['models', '.m3-card'], ['fire/cms', '.fp-stage canvas'],
-      ['room/cms,lz', '.m3-canvas']]) {
+      ['room/cms,lz', '.m3-canvas'], ['shaft', '.sh-stage svg, .view-body svg'], ['powers', '.pw-stops'], ['ride/lhc', '.ride-controls'],
+      ['activities', '.view-body a']]) {
       await go(route, ready);
       assert.equal(await page.locator('#timeline-bar').isVisible(), false, route);
     }
     await go('detector-scale', '.view-body svg');
     assert.equal(await page.locator('#timeline-bar').isVisible(), true, 'back where the year is read');
+    await page.context().close(); // its hidden globe would go on drawing beside the pages below
     // and on arrival, without scrolling: every figure's name is in sight, in the room too
     for (const slug of ['model/cms', 'model/lz', 'room/cms,super-kamiokande']) {
       const model = await open(`/atlas/view/${slug}`, PHONE);
@@ -693,21 +717,95 @@ const noWebGL = () => {
     }
   });
 
+  // M6c: the opening view shows the subject
+  for (const [label, size] of [['1440x900', DESKTOP], ['360x780', PHONE]]) {
+    await record(`the opening view shows the smallest models and every unit of a small array at ${label}`, async (open) => {
+      const page = await open('/atlas/view/models', size);
+      // sizes under half a metre: the model is at least 24 px across and wholly in the frame
+      for (const slug of ['cuoricino-detector', 'edelweiss', 'supercdms', 'anais-112']) {
+        await page.goto(`${base}/atlas/view/model/${slug}`);
+        await until(page, () => window.__hepAtlasModel?.state.ready);
+        const s = await state(page);
+        const see = camera(s);
+        const box = index[slug].bounds;
+        const floor = s.figures[0].box.min;
+        const drawn = s.layers[0].box;
+        assertInFrame(s, drawn, `${slug}: the model`);
+        const seen = corners(drawn).map(see);
+        const px = Math.max(...[[0, s.width], [1, s.height]].map(([i, side]) => (Math.max(...seen.map((p) => p[i])) - Math.min(...seen.map((p) => p[i]))) * side / 2));
+        assert.ok(px >= 24, `${slug}: ${px} px of ${box.max[0] - box.min[0]} m`);
+        // the person is still there: a foot is in the picture
+        const person = s.figures[0].box;
+        const foot = see([(person.min[0] + person.max[0]) / 2, floor[1], (person.min[2] + person.max[2]) / 2]);
+        assert.ok(foot && Math.abs(foot[0]) <= 1 && Math.abs(foot[1]) <= 1, `${slug}: the person's feet`);
+      }
+      for (const route of ['model/veritas', 'model/h-e-s-s', 'model/hegra', 'model/hagar', 'room/h-e-s-s,icetop']) {
+        const slug = route.split('/')[1].split(',')[0];
+        await page.goto(`${base}/atlas/view/${route}`);
+        await until(page, () => window.__hepAtlasModel?.state.ready);
+        const s = await state(page);
+        const units = await page.evaluate(async (bundle) => {
+          const { solidsOf } = await import('/atlas/js/model3d/shapes.js');
+          return bundle.layers.filter((l) => l.geom.kind === 'ground_units')
+            .flatMap((l) => solidsOf(l.geom).instances?.offsets ?? []);
+        }, read(`static/atlas/generated/models/${slug}.json`));
+        assert.ok(units.length >= 1, slug);
+        // every one is drawn: the drawn boxes together reach the outermost units
+        const drawn = s.layers.filter((l) => l.box && (!route.startsWith('room/') || l.id.startsWith(`${slug}/`))).map((l) => l.box);
+        for (const i of [0, 2]) {
+          const span = (lists) => Math.max(...lists.map((l) => l[1])) - Math.min(...lists.map((l) => l[0]));
+          assert.ok(span(drawn.map((b) => [b.min[i], b.max[i]])) >= span(units.map((u) => [u[i], u[i]])) - 1e-6, `${route}: a unit is not drawn (${'xyz'[i]})`);
+        }
+        const see = camera(s);
+        const eye = s.camera.position;
+        // (in one room the array is moved: by as much as its first layer's box)
+        const bundle = read(`static/atlas/generated/models/${slug}.json`);
+        const moved = route.startsWith('room/') ? await page.evaluate(async ([a, b]) => {
+          const { roomLayout } = await import('/atlas/js/views/room-layout.js');
+          return roomLayout(a, b).offsets[0];
+        }, [bundle, read('static/atlas/generated/models/icetop.json')]) : [0, 0, 0];
+        const tags = await page.locator('.m3-tag:visible').evaluateAll((els) => {
+          const frame = document.querySelector('.m3-canvas').getBoundingClientRect();
+          return els.map((e) => { const r = e.getBoundingClientRect(); return [r.left - frame.left, r.top - frame.top, r.right - frame.left, r.bottom - frame.top, e.textContent]; });
+        });
+        for (const at of units.map((u) => u.map((v, i) => v + moved[i]))) {
+          const p = see(at);
+          assert.ok(p && Math.abs(p[0]) <= 1 && Math.abs(p[1]) <= 1, `${slug}: the unit at ${at} is out of the frame (${p})`);
+          const [x, y] = [(p[0] + 1) * s.width / 2, (1 - p[1]) * s.height / 2];
+          for (const [l, t, r, b, words] of tags) assert.ok(x < l || x > r || y < t || y > b, `${route}: "${words}" covers the unit at ${at}`);
+          // and no figure stands between the eye and it
+          for (const figure of s.figures.filter((f) => f.visible)) {
+            let [lo, hi] = [0, 0.999];
+            for (let i = 0; i < 3; i++) {
+              const d = at[i] - eye[i] || 1e-9;
+              const [a, b] = [(figure.box.min[i] - eye[i]) / d, (figure.box.max[i] - eye[i]) / d];
+              lo = Math.max(lo, Math.min(a, b));
+              hi = Math.min(hi, Math.max(a, b));
+            }
+            assert.ok(lo > hi, `${slug}: the ${figure.id} hides the unit at ${at}`);
+          }
+        }
+      }
+    });
+  }
+
   // 16 / the orchestrator's framing note: every shown figure inside the frame
   for (const [label, size, theme] of [['1440x900', DESKTOP, ''], ['360x780', PHONE, ''], ['1920x1080 Projector', PROJECTOR, '?theme=projector']]) {
     await record(`person, bus and building are in the sampled models and wholly in the frame at ${label}`, async (open) => {
-      const page = await open('/atlas/view/models', size);
-      for (const slug of SAMPLE) {
+      let page = await open('/atlas/view/models', size);
+      for (const [n, slug] of SAMPLE.entries()) {
+        page = await fresh(open, page, n, size);
         await page.goto(`${base}/atlas/view/model/${slug}${theme}`);
         await until(page, () => window.__hepAtlasModel?.state.ready);
         const s = await state(page);
         assert.deepEqual(s.figures.map((f) => f.id), ['person', 'bus', 'building'], slug);
         const bounds = index[slug].bounds;
-        const size = Math.max(...sub(bounds.max, bounds.min));
-        assert.deepEqual(s.figures.map((f) => f.visible), [true, size >= 5, size >= 15], `${slug}: bus from 5 m, building from 15 m`);
-        assert.equal(await page.locator('#m3-building').innerText(), size >= 15 ? 'Hide bus and building'
-          : size >= 5 ? 'Show building' : 'Show bus and building');
-        for (const figure of s.figures.filter((f) => f.visible)) assertInFrame(s, figure.box, `${slug} ${figure.id}`);
+        const largest = Math.max(...sub(bounds.max, bounds.min));
+        assert.deepEqual(s.figures.map((f) => f.visible), [true, largest >= 5, largest >= 15], `${slug}: bus from 5 m, building from 15 m`);
+        assert.equal(await page.locator('#m3-building').innerText(), largest >= 15 ? 'Hide bus and building'
+          : largest >= 5 ? 'Show building' : 'Show bus and building');
+        // (beside a model under half a metre the person is framed from the feet up, checked above)
+        for (const figure of s.figures.filter((f) => f.visible && (largest >= 0.5 || f.id !== 'person'))) assertInFrame(s, figure.box, `${slug} ${figure.id}`);
       }
     });
   }
@@ -716,7 +814,7 @@ const noWebGL = () => {
   await record('Save image: a picture with the model, its words and its sources', async (open) => {
     for (const gl of [true, false]) {
       const page = await open('/atlas/view/model/cms?ml=solenoid', DESKTOP, { gl });
-      await page.locator('#export-btn').click();
+      await clickMenu(page, '#export-btn'); // Save image is in the header's Menu
       await until(page, () => document.querySelector('.export-download')?.disabled === false
         && window.__hepAtlasExport?.last?.title === 'CMS detector, inside and out');
       const promised = page.waitForEvent('download');
@@ -739,13 +837,63 @@ const noWebGL = () => {
   // 13
   console.log(`  ${SAMPLE.length} of ${SLUGS.length} models in the sample`);
   await record('the sampled models open and stay inside its drawing budget', async (open) => {
-    const page = await open('/atlas/view/models');
-    for (const slug of SAMPLE) {
+    let page = await open('/atlas/view/models');
+    for (const [n, slug] of SAMPLE.entries()) {
+      page = await fresh(open, page, n);
       await page.goto(`${base}/atlas/view/model/${slug}`);
       await until(page, () => window.__hepAtlasModel?.state.ready);
       const s = await state(page);
       assert.ok(s.drawCalls <= 40 && s.triangles <= 500000, `${slug}: ${s.drawCalls} calls, ${s.triangles} triangles`);
       assert.equal(await page.locator('.m3-pick').count(), index[slug].layer_count, slug);
+    }
+  });
+
+  // M6c: one tab does not grow with the models opened in it (measured on 24 December: 556 to
+  // 576 MB of graphics process and renderers after each of thirty, level from the first).
+  // What destroy() gives back is counted without a browser: tests/model_stage_leak_check.mjs.
+  await record('thirty models one after another in one tab: the memory reaches a plateau', async (open) => {
+    if (engine !== 'chromium') return;
+    const page = await open('/atlas/view/models');
+    const cdp = await browser.newBrowserCDPSession();
+    const resident = async () => { // MB of this browser's graphics process and renderers
+      const { processInfo } = await cdp.send('SystemInfo.getProcessInfo');
+      let total = 0;
+      for (const { type, id } of processInfo.filter((p) => /gpu|renderer/i.test(p.type))) {
+        try {
+          total += Number(/VmRSS:\s+(\d+)/.exec(fs.readFileSync(`/proc/${id}/status`, 'utf8'))[1]) / 1024;
+        } catch { assert.ok(!fs.existsSync('/proc/self/status'), `no memory of the ${type} process`); }
+      }
+      return total;
+    };
+    const thirty = [...new Set([...FLAGSHIPS, ...SLUGS])].slice(0, 30);
+    const after = [];
+    for (const slug of thirty) { // the app's own navigation: no reload
+      await page.evaluate((slug) => import('/atlas/js/state.js').then((m) => m.navigate({ entity: { type: 'view', slug: `model/${slug}` } })), slug);
+      await until(page, (slug) => window.__hepAtlasModel?.state.slugs[0] === slug && window.__hepAtlasModel.state.ready, slug);
+      after.push(await resident());
+    }
+    await cdp.detach();
+    assert.equal((await state(page)).disposed, 29, 'every stage but the last was destroyed');
+    assert.equal(await page.locator('.m3-canvas').count(), 1);
+    // (measured against the first three models: see browser_support/memory_plateau.cjs)
+    const { first, last, level } = plateau(after);
+    console.log(`  resident MB after each model: ${after.map(Math.round).join(' ')}`);
+    console.log(`  resident: ${Math.round(first)} MB in the first three, ${Math.round(last)} MB in the last six`);
+    assert.ok(level, `the tab grew from ${Math.round(first)} to ${Math.round(last)} MB`);
+  });
+
+  await record('Powers of ten and Ride the beam say Loading while their numbers arrive', async (open) => {
+    for (const [route, file, ready] of [['powers', 'powers-of-ten.json', '.pw-stops'], ['ride/lhc', 'ride-facts.json', '.ride-controls']]) {
+      let release;
+      const held = new Promise((done) => { release = done; });
+      const page = await open(`/atlas/view/${route}`, PHONE, { ready: false,
+        before: (p) => p.route(`**/${file}*`, async (request) => { await held; await request.continue(); }) });
+      await page.locator('.view-body .loading-note').waitFor();
+      assert.equal(await page.locator('.view-body .loading-note').innerText(), 'Loading…', route);
+      release();
+      await page.locator(ready).first().waitFor();
+      assert.equal(await page.locator('.view-body .loading-note').count(), 0, route);
+      await page.context().close();
     }
   });
 

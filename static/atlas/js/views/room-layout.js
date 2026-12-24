@@ -20,8 +20,11 @@ const ARRAYS = new Set(['string-array', 'surface-array']);
 const SPREAD_FROM_M = 50;
 
 const extent = (box, i) => box.max[i] - box.min[i];
+/** How far a model reaches over the ground: the larger of its two extents there. */
+const across = (bundle) => Math.max(extent(bundle.bounds, 0), extent(bundle.bounds, 2));
 // An array that is really drawn spread out, not the one unit of it that an outline draws.
-const spread = (bundle) => ARRAYS.has(bundle.template) && extent(bundle.bounds, 0) > SPREAD_FROM_M;
+// (Two stations in a line make a box with no width: how far apart counts, not which way.)
+const spread = (bundle) => ARRAYS.has(bundle.template) && across(bundle) > SPREAD_FROM_M;
 const moved = (box, offset) => ({ min: box.min.map((v, i) => v + offset[i]), max: box.max.map((v, i) => v + offset[i]) });
 
 /** The two slugs an address names (none: the default pair), or null when it names no pair. */
@@ -42,7 +45,10 @@ export function gridSquare(width) {
  */
 export function roomLayout(a, b) {
   const pair = [a, b];
-  const gap = Math.max(2, 0.05 * Math.max(extent(a.bounds, 0), extent(b.bounds, 0)));
+  // (an array in a line from front to back is as wide, for this, as it is long: two such
+  // lines a couple of metres apart would be one line)
+  const wide = (bundle) => (spread(bundle) ? across(bundle) : extent(bundle.bounds, 0));
+  const gap = Math.max(2, 0.05 * Math.max(wide(a), wide(b)));
   const offsets = pair.map((bundle, i) => [
     i === 0 ? -gap / 2 - bundle.bounds.max[0] : gap / 2 - bundle.bounds.min[0],
     -floorY(bundle) + 0, // (+ 0: never a negative zero)
@@ -60,6 +66,9 @@ export function roomLayout(a, b) {
     boxes[i] = moved(pair[i].bounds, offsets[i]);
   });
   const width = boxes[1].max[0] - boxes[0].min[0];
+  // The floor's squares are sized for the width, or for an array that reaches farther front to
+  // back than the pair is wide (two eyes 12.6 km apart in a line, beside anything).
+  const reach = Math.max(width, ...pair.filter(spread).map((bundle) => extent(bundle.bounds, 2)));
   // The bus and the building come with the larger of the two (DECISIONS 43).
   const figuresDefault = defaultFigures(Math.max(...pair.flatMap((bundle) => [0, 1, 2].map((i) => extent(bundle.bounds, i)))));
 
@@ -97,7 +106,7 @@ export function roomLayout(a, b) {
     bus: [0, 0, busZ],
     building: [buildingX, 0, back - 4 - BUILDING.z / 2],
   };
-  return { offsets, boxes, gap, width, square: gridSquare(width), places, figuresDefault };
+  return { offsets, boxes, gap, width, square: gridSquare(reach), places, figuresDefault };
 }
 
 export const squareWords = (square) => `Each square is ${square.toLocaleString('en-US')} m.`;
@@ -105,12 +114,20 @@ export const squareWords = (square) => `Each square is ${square.toLocaleString('
 // ------------------------------------------------------------------ words
 
 // Ordinary first words only are lowered in the middle of a sentence; a name keeps its capital.
-const PROPER = new Set(['Cherenkov', 'Range']);
+const PROPER = new Set(['Cherenkov', 'Grande', 'Range']);
+// A part named with an article or as one of several: "The two eyes", "One INGRID module".
+const COUNTED = /^(the|an?|one) /i;
 function inSentence(name) {
   const [first, second = ''] = name.split(/[ ,]+/);
-  const ordinary = /^[A-Z][a-z]+(-[a-z]+)*$/.test(first) && !PROPER.has(first) && !/^[A-Z]/.test(second);
+  // (after "One" a name may follow: the count is lowered all the same)
+  const ordinary = /^[A-Z][a-z]+(-[a-z]+)*$/.test(first) && !PROPER.has(first)
+    && (COUNTED.test(name) || !/^[A-Z]/.test(second));
   return ordinary ? name[0].toLowerCase() + name.slice(1) : name;
 }
+
+const unbracketed = (name) => name.replace(/ \([^)]*\)$/, '');
+/** A name that is a plural ("MAGIC telescopes", "RNO-G stations") takes "the", "have" and "their". */
+const plural = (bundle) => /(stations|telescopes|instruments)$/.test(unbracketed(bundle.name));
 
 /**
  * The one part a simple outline draws, or null when it draws the whole (a shell whose layer
@@ -127,17 +144,24 @@ export function drawnPart(bundle) {
 
 /** The detector's name as it is said here: "CMS", "one of the RENO detectors". */
 export function shortName(bundle) {
-  if (/ detectors$/.test(bundle.name)) return `one of the ${bundle.name}`;
+  // Several detectors of one kind. ("Grande array with the KASCADE detectors" is an array.)
+  if (/ detectors$/.test(bundle.name) && !/ with /.test(bundle.name)) return `one of the ${bundle.name}`;
   const name = bundle.name.replace(/( central)?(?<! far| near) detector$/i, '');
-  // "KATRIN spectrometer", "IceCube in-ice array": a thing with an article.
-  return /(spectrometer|array|apparatus|chamber|counter|complex)$/i.test(name) ? `the ${name}` : name;
+  // "KATRIN spectrometer", "IceCube in-ice array", "MAGIC telescopes": a thing with an article,
+  // whatever follows the name in brackets ("SWGO water-Cherenkov array (planned)").
+  const thing = /(spectrometer|array|apparatus|chamber|counter|complex)( with .+)?$/i.test(unbracketed(name));
+  return thing || plural(bundle) ? `the ${name}` : name;
 }
 
 /** The name, and after it the part that is drawn when that is not the whole detector. */
 export function subjectName(bundle) {
+  const name = shortName(bundle);
   const part = drawnPart(bundle);
-  if (!part) return shortName(bundle);
-  return `${shortName(bundle)} (${/^one /i.test(part) ? part : `its ${part}`})`;
+  if (!part) return name;
+  // "one water tank of 300" and "the two eyes" are said as they are; any other part is the detector's.
+  const words = COUNTED.test(part) ? part : `${plural(bundle) ? 'their' : 'its'} ${part}`;
+  // A name that ends in brackets takes the part into them, not a second pair after them.
+  return name !== unbracketed(name) ? `${name.slice(0, -1)}; ${words})` : `${name} (${words})`;
 }
 
 export const sentenceStart = (words) => words.charAt(0).toUpperCase() + words.slice(1);
@@ -147,9 +171,12 @@ export const roomTitle = (a, b) => `${sentenceStart(shortName(a))} and ${shortNa
 /** "CMS is 21.6 m long and 14.6 m across." from the sourced words of the model. */
 export function sizeSentence(bundle) {
   const parts = bundle.size_text.split(', ');
-  const count = /^(about )?[\d,]+ (strings|stations)$/.test(parts[0]);
+  // An array's words start with a count ("4 telescopes", "162 tanks in 81 stations"), in any
+  // unit word; a size starts with a length.
+  const count = /^(about )?[\d,]+ (?!(?:mm|cm|m|km|ft|inch|inches)\b)[a-z][a-z -]*( in (about )?[\d,]+ [a-z]+)?$/i.test(parts[0]);
   const words = !count && parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : bundle.size_text;
-  return `${sentenceStart(subjectName(bundle))} ${count ? 'has' : 'is'} ${words}.`;
+  const verb = plural(bundle) ? ['have', 'are'] : ['has', 'is'];
+  return `${sentenceStart(subjectName(bundle))} ${verb[count ? 0 : 1]} ${words}.`;
 }
 
 const times = (r) => r.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -161,18 +188,21 @@ const times = (r) => r.toLocaleString('en-US', { minimumFractionDigits: 1, maxim
  */
 export function ratioSentence(a, b) {
   const surface = [a, b].some((m) => m.template === 'surface-array' && spread(m));
-  const axis = surface ? 0 : 1;
-  const [big, small] = extent(a.bounds, axis) >= extent(b.bounds, axis) ? [a, b] : [b, a];
-  const ratio = extent(big.bounds, axis) / extent(small.bounds, axis);
+  // (an array is as wide as it reaches, whichever way its stations lie)
+  const size = (m) => (!surface ? extent(m.bounds, 1) : spread(m) ? across(m) : extent(m.bounds, 0));
+  const [big, small] = size(a) >= size(b) ? [a, b] : [b, a];
+  const ratio = size(big) / size(small);
   const [B, S] = [sentenceStart(subjectName(big)), subjectName(small)];
   const word = surface ? 'wide' : 'tall';
   if (times(ratio) === '1.0') return `${B} and ${S} are about as ${word} as each other.`;
   const deep = (m) => !surface && m.template === 'string-array';
+  const is = (m) => (plural(m) ? 'are' : 'is');
   if (deep(big)) {
-    return deep(small) ? `${B} reaches ${times(ratio)} times as far down as ${S}.`
-      : `${B} reaches ${times(ratio)} times as far down as ${S} is tall.`;
+    const reaches = plural(big) ? 'reach' : 'reaches';
+    return deep(small) ? `${B} ${reaches} ${times(ratio)} times as far down as ${S}.`
+      : `${B} ${reaches} ${times(ratio)} times as far down as ${S} ${is(small)} tall.`;
   }
-  return `${B} is ${times(ratio)} times as ${word} as ${S}.`;
+  return `${B} ${is(big)} ${times(ratio)} times as ${word} as ${S}.`;
 }
 
 /** What a reader must be told about an array that hangs below the floor, or null. */
@@ -180,9 +210,13 @@ export function depthNote(bundle) {
   if (bundle.template !== 'string-array') return null;
   const tops = bundle.layers.filter((l) => l.geom.kind === 'strings').map((l) => -l.geom.y1);
   if (!tops.length) return null;
-  const under = /\bice\b/i.test(bundle.frame?.origin ?? '') ? 'the ice' : 'water';
+  // Ice or water as the model's own frame says; where it says neither (ARA), neither is claimed.
+  const origin = bundle.frame?.origin ?? '';
+  const under = /\bice\b/i.test(origin) ? 'under the ice'
+    : /\b(sea|lake|ocean|water)\b/i.test(origin) ? 'under water' : 'below the surface';
   const top = Math.round(Math.min(...tops)).toLocaleString('en-US');
-  return `${sentenceStart(shortName(bundle))} lies under ${under}. Its top is ${top} m down.`;
+  const [lies, its] = plural(bundle) ? ['lie', 'Their'] : ['lies', 'Its'];
+  return `${sentenceStart(shortName(bundle))} ${lies} ${under}. ${its} top is ${top} m down.`;
 }
 
 const metres = (v) => `${Number(v.toPrecision(3)).toLocaleString('en-US')} m`;

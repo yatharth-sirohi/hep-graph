@@ -81,6 +81,7 @@
   --limit-3: #b5380a;
   --limit-4: #6b4fc8;
   --limit-5: #087060;
+  --limit-6: #546300;
   --rs-limit: #1f5fbf;
 
   /* ---- shadows are lighter on a light page */
@@ -117,6 +118,7 @@
 :root[data-theme='projector'] .panel-section,
 :root[data-theme='projector'] .start-card,
 :root[data-theme='projector'] .key-popover,
+:root[data-theme='projector'] .menu-popover,
 :root[data-theme='projector'] .mode-panel {
   border-color: var(--line-strong);
 }
@@ -226,14 +228,17 @@
   }
 }
 
-/* A local map hides the header's Key and Filters (atlas.css); the theme button stays,
-   so a lecturer can switch modes without leaving the map. (Phone: the sheet has it.) */
+/* A local map or a view has no Key or Filters (they are the globe's); Start, Browse and the
+   Menu stay, so a lecturer can switch modes without leaving. (Phone: the sheet has them.) */
 @media (min-width: 901px) {
-  body.is-map-route .header-tools {
+  body.is-map-route .header-tools,
+  body.is-view-route .header-tools {
     display: flex;
   }
   body.is-map-route #key-btn,
-  body.is-map-route #filters-btn {
+  body.is-view-route #key-btn,
+  body.is-map-route #filters-btn,
+  body.is-view-route #filters-btn {
     display: none;
   }
 }
@@ -308,6 +313,9 @@ html.is-embed .search-wrap,
 html.is-embed #mode-buttons,
 html.is-embed #filters-btn,
 html.is-embed #help-btn,
+html.is-embed #start-here-link,
+html.is-embed #browse-btn,
+html.is-embed #menu-btn,
 html.is-embed #theme-btn,
 html.is-embed #phone-filters-btn,
 html.is-embed #phone-export-btn,

@@ -1,0 +1,64 @@
+{
+  "date": "2018-03-09",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1803.03690, submission history",
+  "date_quote": "Submitted on 9 Mar 2018",
+  "experiment_id": "experiment:haystac",
+  "experiment_name": null,
+  "label": "HAYSTAC phase 1 (2018)",
+  "paper": {
+    "arxiv": "1803.03690",
+    "doi": "10.1103/PhysRevD.97.092001",
+    "journal": "Phys. Rev. D 97, 092001 (2018)",
+    "title": "Results from phase 1 of the HAYSTAC microwave cavity axion experiment"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "23.15",
+        "24.0"
+      ],
+      "as_written_y": "2 × 10−14",
+      "confidence": "verified",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        }
+      },
+      "definition": "All of dark matter is axions",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1803.03690, abstract and Fig. 4 caption",
+      "panel": "main",
+      "quote": "We exclude axion models with two photon coupling gaγγ & 2 × 10−14 GeV−1 , a factor of 2.7 above the benchmark KSVZ model over the mass range 23.15 < ma < 24.0 µeV ... Our exclusion limit at 90% confidence",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        2.315e-05,
+        2.4e-05
+      ],
+      "y": 2e-14
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "HAYSTAC 2018",
+  "slug": "haystac-2018-axion",
+  "sources": [
+    "src:plots-haystac-2018"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -657,7 +657,7 @@ def test_model_pages_wait_for_the_viewer(atlas, monkeypatch):
     index = bundles["models/index.json"]["models"]
     fire = {f"view/fire/{slug}" for slug, row in index.items() if row["fire"]["ok"]}   # "Fire a particle"
     assert set(models.pages(bundles)) == ({"view/models", "view/fire"} | fire
-                                          | {f"view/model/{slug}" for slug in atlas.models if slug != models.WAYPOINTS_SLUG})
+                                          | {f"view/model/{slug}" for slug in atlas.models if atlas.models[slug].get("type") == "detector_model"})
     assert models.pages(bundles)["view/model/hyper-kamiokande"] == (
         "Hyper-Kamiokande detector, inside and out",
         "68 m across, 71 m tall. The whole detector's outline. Turn it, cut it open and see what each part does.")
@@ -1378,7 +1378,7 @@ def test_no_built_model_says_inside_without_a_sourced_wall(atlas):
     as "inside" ("6.3 m inside" in the list of parts)."""
     said = 0
     for slug, rec in sorted(atlas.models.items()):
-        if rec.get("type") == "flux_waypoints":
+        if rec.get("type") != "detector_model":  # the shaft ride, the zoom and the ride: lengths only
             continue
         out = models.resolve(rec, atlas.get(f"detector:{slug}"), atlas.get)
         by_id = {row["id"]: row for row in out["layers"]}
@@ -1645,3 +1645,19 @@ def test_a_shell_of_one_part_says_it_is_not_the_whole_detector(atlas):
     assert said
     assert sorted(slug for slug, text in said.items()
                   if not re.match(r"One [^.:]*, not the whole (detector|apparatus):", text)) == []
+
+
+@needs_node
+def test_the_note_under_a_3d_drawing_names_the_marked_units():
+    got = described("""console.log(JSON.stringify([
+      D.enlargedWords([{unit: 'telescopes', count: 4}, {unit: 'telescopes', count: 1}]),
+      D.enlargedWords([{unit: 'eyes', count: 2}]),
+      D.enlargedWords([{unit: 'telescopes', count: 1}]),
+      D.enlargedWords([{unit: 'tanks', count: 162}, {unit: 'stations', count: 9}]),
+      D.enlargedWords([])]));""", None)
+    assert got == ["Telescopes are marked larger than they are.", "Eyes are marked larger than they are.",
+                   "The telescope is marked larger than it is.",
+                   "Tanks are marked larger than they are. Stations are marked larger than they are.", ""]
+    for view in ("model.js", "room.js"):
+        source = (ROOT / "static" / "atlas" / "js" / "views" / view).read_text(encoding="utf-8")
+        assert "enlargedWords(event.marked)" in source and "WORDS.enlargedNote" not in source, view

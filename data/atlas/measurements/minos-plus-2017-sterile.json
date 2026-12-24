@@ -1,0 +1,55 @@
+{
+  "date": "2017-10-17",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1710.06488, submission history",
+  "date_quote": "Submitted on 17 Oct 2017 (v1)",
+  "experiment_id": "experiment:minos-plus",
+  "experiment_name": null,
+  "label": "MINOS and MINOS+, two-detector fit (2017)",
+  "paper": {
+    "arxiv": "1710.06488",
+    "doi": "10.1103/PhysRevLett.122.091803",
+    "journal": "Phys. Rev. Lett. 122, 091803 (2019)",
+    "title": "Search for sterile neutrinos in MINOS and MINOS+ using a two-detector fit"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "as_written_x": "0.006",
+      "as_written_y": "0.5",
+      "confidence": "verified",
+      "definition": "sin²θ₂₄ at Δm²₄₁ = 0.5 eV²",
+      "excluded": "right",
+      "includes_data_of": [
+        "minos-2016-sterile"
+      ],
+      "includes_locator": "arXiv:1710.06488, abstract",
+      "includes_quote": "using a combined MINOS and MINOS+ exposure of $16.36\\times10^{20}$ protons-on-target",
+      "key": "muon",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1710.06488, results",
+      "panel": "muon",
+      "quote": "At ∆m241 = 0.5 eV2 , we find sin2 θ24 < [0.006 (90% C.L.), 0.008 (95% C.L.)]",
+      "series": "accelerator",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": 0.006,
+      "y": 0.5
+    }
+  ],
+  "result_id": "result:minos-plus-sterile-neutrino-limit-2017",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MINOS+ 2017",
+  "slug": "minos-plus-2017-sterile",
+  "sources": [
+    "src:minos-plus-sterile-neutrino-limit-2017"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

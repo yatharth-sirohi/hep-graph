@@ -10,7 +10,7 @@ import {
 } from '../../vendor/three/three.module.min.js';
 import { OrbitControls } from '../../vendor/three/OrbitControls.js';
 import { WORDS } from './describe.js';
-import { defaultFigures } from './figure-sizes.js';
+import { defaultFigures, personFramedTo } from './figure-sizes.js';
 import { buildFigure, FIGURES, placeFigures } from './figures.js';
 import { floorY } from './flat.js';
 import { roleColour, stageColours } from './palette.js';
@@ -39,6 +39,7 @@ const LOST_SPANS = 20; // and so is one this many times larger than the view is 
 const ARRAYS = new Set(['string-array', 'surface-array']);
 // "In one room": a model smaller than this on screen, in both directions, is worth going to.
 const SMALL_PX = 40;
+const FEW_UNITS = 30; // an array of this many units or fewer shows every one of them at first
 // Its tags take a second line rather than run past the picture (a narrow phone, large type).
 const WRAPPING_TAG = { whiteSpace: 'normal', width: 'max-content', maxWidth: 'calc(100% - 4px)', boxSizing: 'border-box' };
 const LIGHT_UNITS = 10000; // above this many units a model draws 8-triangle units, not 20
@@ -105,6 +106,17 @@ const OUT = {
 const OUT_UPRIGHT = [0.66, 0.36, 0.66];
 // How far along (in equal shares further out) a ground walk is at 0, 25, 50, 75 and 100 per cent.
 const GROUND_PACE = [0, 0.1, 0.7, 0.87, 1];
+/** Does `box` stand between the eye and a unit of half-width `half` at `at`? */
+function blocks(box, eye, at, half) {
+  let [lo, hi] = [0, 0.999];
+  for (let i = 0; i < 3; i++) {
+    const d = at[i] - eye[i] || 1e-9;
+    const [a, b] = [(box.min[i] - half - eye[i]) / d, (box.max[i] + half - eye[i]) / d];
+    lo = Math.max(lo, Math.min(a, b));
+    hi = Math.min(hi, Math.max(a, b));
+  }
+  return lo <= hi;
+}
 const unitVector = (v) => v.map((x) => x / Math.hypot(...v));
 
 /** How far from the axis (or centre) each drawn part reaches, smallest first. */
@@ -266,7 +278,7 @@ function shiftedMaterial(colour, shift) {
  * createStage(container, {theme, models: [{bundle, offset}], reducedMotion, onPick,
  * onChange, view}) — see models.md 3.2. Throws when there is no WebGL2.
  *   onPick(layerId | null)  a press on the stage that did not turn it
- *   onChange(event)         {type: 'walk', walk} | {type: 'marks', enlarged} | {type: 'lost'}
+ *   onChange(event)         {type: 'walk', walk} | {type: 'marks', enlarged, marked: [{unit, count}]} | {type: 'lost'}
  * With several models a layer id is "<slug>/<layer>". The stage sets window.__hepAtlasModel.
  * `room` is for two models side by side (views/room.js); it changes nothing when absent:
  * {places, figuresDefault, square, viewFrom, fov, names: {slug: words}}. The figures stand
@@ -411,7 +423,7 @@ export function createStage(container, {
   let move = null;
   let destroyed = false;
   let userMoved = false;
-  let marksOn = false;
+  let marksSaid = '[]';
 
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = !reducedMotion;
@@ -509,7 +521,9 @@ export function createStage(container, {
     entry.lines = [];
     const { layer, offset, hostGeom } = entry;
     const geom = layer.geom;
-    const solids = solidsOf(geom, { cut, hostGeom });
+    // In one room, a handful of units is never cut away: there is nothing to see inside.
+    const whole = room && geom.kind === 'ground_units' && geom.count <= FEW_UNITS;
+    const solids = solidsOf(geom, { cut: cut && !whole, hostGeom });
     let meshes = solids.meshes;
     let instances = solids.instances;
     if (instances && geom.kind === 'planes' && (entry.outline || instances.offsets.length <= MESH_PLANES)) {
@@ -729,7 +743,7 @@ export function createStage(container, {
     / (2 * camera.position.distanceTo(point) * Math.tan((camera.fov * Math.PI) / 360));
 
   function markStations() {
-    let any = false;
+    const marked = [];
     for (const entry of layers) {
       const points = entry.group.children.find((o) => o.isPoints);
       if (!points) continue;
@@ -737,11 +751,13 @@ export function createStage(container, {
       // Walking, the stations around are far off whatever the nearest one looks like.
       entry.enlarged = walk !== null || points.userData.unit * pixelsPerMetre(middle) < MARK_PX;
       points.visible = entry.enlarged;
-      any ||= entry.enlarged && entry.visible;
+      const { unit_word: unit = 'stations', count } = entry.layer.geom;
+      if (entry.enlarged && entry.visible) marked.push({ unit, count });
     }
-    if (any !== marksOn) {
-      marksOn = any;
-      queueMicrotask(() => { if (!destroyed) onChange({ type: 'marks', enlarged: any }); });
+    const said = JSON.stringify(marked);
+    if (said !== marksSaid) {
+      marksSaid = said;
+      queueMicrotask(() => { if (!destroyed) onChange({ type: 'marks', enlarged: marked.length > 0, marked }); });
     }
   }
 
@@ -754,10 +770,39 @@ export function createStage(container, {
     return [((p.x + 1) / 2) * width, ((1 - p.y) / 2) * height];
   }
 
+  /**
+   * The units of every array here that has only a few of them: {at, half}, in the scene.
+   * Asked for with every picture, so an array is laid out for it once at most, and one with
+   * more units than a few is not laid out at all (LHAASO's 4,911 took most of each frame).
+   */
+  const unitPlaces = new Map(); // a layer's entry to the places of its units
+  let unitLayouts = 0;
+  function fewUnits() {
+    return models.flatMap(({ bundle }) => {
+      const arrays = layers.filter((e) => e.bundle === bundle && e.visible && e.layer.geom.kind === 'ground_units');
+      if (arrays.reduce((n, e) => n + e.layer.geom.count, 0) > FEW_UNITS) return [];
+      const units = arrays.flatMap((e) => {
+        if (!unitPlaces.has(e)) {
+          unitLayouts += 1;
+          unitPlaces.set(e, (solidsOf(e.layer.geom, { hostGeom: e.hostGeom }).instances?.offsets ?? [])
+            .map((p) => ({ at: p.map((v, i) => v + e.offset[i]), half: e.layer.geom.unit_d / 2 })));
+        }
+        return unitPlaces.get(e);
+      });
+      return units.length <= FEW_UNITS ? units : [];
+    });
+  }
+
   function placeTags() {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
-    const taken = [];
+    // No tag is laid over a unit of a small array: each is a place already taken.
+    const taken = (walk ? [] : fewUnits()).flatMap(({ at, half }) => {
+      const p = project(at);
+      if (!p) return [];
+      const r = Math.max(half * pixelsPerMetre(new Vector3(...at)), MARK_PX) + 1;
+      return [{ left: p[0] - r, right: p[0] + r, top: p[1] - r, bottom: p[1] + r }];
+    });
     let spot = null; // under lifted tags: [x, y of the tag, y of the figure]
     // The highest point of an array's ground on screen.
     const ground = isArray ? Math.min(...corners(modelBox).map((c) => project(c.toArray())?.[1] ?? Infinity)) : Infinity;
@@ -902,7 +947,14 @@ export function createStage(container, {
   };
   // Every figure that is shown is inside the frame.
   function homePose() {
-    const shown = FIGURES.filter(({ id }) => figureShown(id, figuresShown, false)).map(({ id }) => figureBoxes[id]);
+    // Beside a very small model only the person's feet and legs are framed, so that the model is seen.
+    const upTo = room ? null : personFramedTo(size);
+    const shown = FIGURES.filter(({ id }) => figureShown(id, figuresShown, false)).map(({ id }) => {
+      const box = figureBoxes[id];
+      if (id !== 'person' || upTo === null) return box;
+      const [x, z] = [(box.min[0] + box.max[0]) / 2, (box.min[2] + box.max[2]) / 2]; // one leg is enough
+      return { min: [x - 0.1, box.min[1], z - 0.1], max: [x + 0.1, box.min[1] + upTo, z + 0.1] };
+    });
     // In one room each model's own box is held, so the empty air between them is not framed.
     if (room) {
       const held = models.map(({ bundle }) => union(layers.filter((e) => e.bundle === bundle).map((e) => e.box)));
@@ -913,6 +965,31 @@ export function createStage(container, {
 
   function showFigures() {
     for (const figure of figureGroup.children) figure.visible = figureShown(figure.name, figuresShown, Boolean(walk));
+  }
+
+  /** In an array of a few units the figures stand by the middle, where they can be between
+   * the eye and a unit: move the one that is, sideways, until every unit is seen. */
+  function keepUnitsInSight() {
+    const units = !room && isArray ? fewUnits() : [];
+    if (!units.length) return;
+    const aside = [direction.z / across, -direction.x / across];
+    for (let pass = 0; pass < 2; pass++) {
+      const eye = homePose().position.toArray();
+      for (const { id, size: [w] } of FIGURES) {
+        const box = figureBoxes[id];
+        const start = places[id];
+        for (let k = 0; k <= 40; k++) {
+          const step = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (w + 4);
+          const shift = [aside[0] * step, 0, aside[1] * step];
+          const moved = { min: box.min.map((v, i) => v + shift[i]), max: box.max.map((v, i) => v + shift[i]) };
+          if (units.some(({ at, half }) => blocks(moved, eye, at, half))) continue;
+          places[id] = start.map((v, i) => v + shift[i]);
+          figureBoxes[id] = moved;
+          break;
+        }
+      }
+    }
+    buildFigures();
   }
 
   // ---------------------------------------------------------------- walking
@@ -1061,10 +1138,18 @@ export function createStage(container, {
         raycaster.near = 0;
       }
     }
+    // As project(), in cells of the grid, with the camera's matrices as they stand: an outline
+    // is marked at fifty points a segment, and bringing the camera up to date for each of them
+    // took most of a step of the walk (KATRIN's thin vessels: over a second).
+    const seen = new Vector3();
     const mark = (id, point) => {
-      const at = project(point.toArray(), { width: cols, height: rows });
-      if (!at || at[0] < 0 || at[1] < 0 || at[0] >= cols || at[1] >= rows) return;
-      const k = Math.floor(at[1]) * cols + Math.floor(at[0]);
+      seen.copy(point).applyMatrix4(camera.matrixWorldInverse);
+      if (seen.z > -camera.near) return;
+      seen.applyMatrix4(camera.projectionMatrix);
+      const x = ((seen.x + 1) / 2) * cols;
+      const y = ((1 - seen.y) / 2) * rows;
+      if (x < 0 || y < 0 || x >= cols || y >= rows) return;
+      const k = Math.floor(y) * cols + Math.floor(x);
       // Units and strings are specks: they hide a surface behind them, not one another.
       if (camera.position.distanceTo(point) >= depth[k] - slack) return;
       if (!specks.has(id)) specks.set(id, new Set());
@@ -1073,6 +1158,7 @@ export function createStage(container, {
     const specks = new Map();
     const matrix = new Matrix4();
     const point = new Vector3();
+    const [a, b] = [new Vector3(), new Vector3()];
     for (const entry of shown) {
       const offset = new Vector3(...entry.offset);
       for (const object of entry.group.children) {
@@ -1085,8 +1171,8 @@ export function createStage(container, {
       // Strings, and the outlines that are all that shows of a thin part or an outline one.
       for (const lines of [entry.lines, entry.outline || isThin(entry) ? entry.edges : []]) {
         for (let i = 0; i + 5 < lines.length; i += 6) {
-          const a = new Vector3(lines[i], lines[i + 1], lines[i + 2]).add(offset);
-          const b = new Vector3(lines[i + 3], lines[i + 4], lines[i + 5]).add(offset);
+          a.set(lines[i], lines[i + 1], lines[i + 2]).add(offset);
+          b.set(lines[i + 3], lines[i + 4], lines[i + 5]).add(offset);
           for (let t = 0; t <= 1; t += 0.02) mark(entry.id, point.lerpVectors(a, b, t));
         }
       }
@@ -1211,6 +1297,7 @@ export function createStage(container, {
       square: room?.square ?? null,
       small,
       overlay: overlayReport(),
+      unitLayouts, // how often an array's units were laid out to keep tags and figures off them
       disposed: disposedStages,
     };
   }
@@ -1220,6 +1307,7 @@ export function createStage(container, {
   paintTheme();
   resize();
   rebuild();
+  keepUnitsInSight();
   goTo(homePose(), false);
   observer.observe(container);
   window.__hepAtlasModel = hook;

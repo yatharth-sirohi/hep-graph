@@ -1,4 +1,5 @@
 /* Results → existing Higgs mass question: real data, native links and tour player. */
+const {clickMenu}=require('./browser_support/atlas_shell.cjs');
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -71,7 +72,7 @@ fs.mkdirSync(out,{recursive:true});
     for(const [route,selector] of [['result/atlas-higgs-observation-2012','.evidence-next-question a'],['topic/higgs-physics','.tour-links a']]) {
      await visit(`${base}/atlas?data=generated&theme=projector#/${route}`);
      const lesson=page.locator(selector).first();await lesson.waitFor();
-     await page.locator('#theme-btn').click();
+     await clickMenu(page,'#theme-btn');
      await page.waitForURL(url=>url.searchParams.get('theme')==='standard');
      const changed=new URL(await lesson.getAttribute('href'),page.url());
      assert.equal(changed.searchParams.get('theme'),'standard','rendered links follow a later theme change');

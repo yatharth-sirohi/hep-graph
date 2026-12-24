@@ -209,3 +209,118 @@ def test_nothing_of_the_room_is_fetched_before_it_is_opened():
         if path.name not in ("room.js", "room-layout.js"):
             assert not any(name.endswith(("/room.js", "/room-layout.js")) for name in static), path
     assert "load: () => import('./room.js')" in (JS / "views" / "registry.js").read_text(encoding="utf-8")
+
+
+@needs_node
+def test_every_detector_says_its_size_as_a_sentence_and_an_array_has_its_units():
+    """Every built model, so every kind of pair: the two sentences of a room are said one by
+    one. An array's words start with a count of its units, whatever the unit word."""
+    every = _detector_models()
+    sizes, said, names = _out("[models.map((m) => m.size_text), models.map((m) => L.sizeSentence(m)),"
+                              " models.map((m) => m.name)]", *every)
+    counted = 0
+    for slug, size, sentence, name in zip(every, sizes, said, names):
+        count = re.match(r"(about )?[\d,]+ (?!(?:mm|cm|m|km|ft)\b)[^\W\d]", size)
+        # (a name that is a plural, "MAGIC telescopes", has a plural verb)
+        many = re.search(r"(stations|telescopes|instruments)$", re.sub(r" \([^)]*\)$", "", name))
+        verb = (" have " if many else " has ") if count else (" are " if many else " is ")
+        counted += bool(count)
+        assert verb + size.split(",")[0] in sentence, (slug, sentence)
+        assert " and and " not in sentence and "and one more and" not in sentence, (slug, sentence)
+        if count:
+            assert sentence.endswith(size + "."), (slug, sentence)
+    assert counted > 10
+    words = dict(zip(every, said))
+    assert " has 4 telescopes, " in words["h-e-s-s"]
+    assert " has 162 tanks in 81 stations, " in words["icetop"]
+
+
+@needs_node
+def test_the_name_of_what_is_drawn_reads_as_english_for_every_model():
+    """A part that is "the two eyes" or "one module" takes no "its"; a name in brackets takes
+    the part into them; a name that is a plural has "the", "their" and a plural verb; a name
+    that ends in "detectors" is one of several only when it is not an array with them."""
+    every = _detector_models()
+    said = dict(zip(every, _out("models.map((m) => [L.subjectName(m), L.sizeSentence(m), m.layers[0].name])", *every)))
+    for slug, (subject, sentence, _) in said.items():
+        assert not re.search(r"\b(its|their) (the|an?|one) ", subject), (slug, subject)
+        assert ") (" not in subject and "; )" not in subject and subject.count("(") == subject.count(")"), (slug, subject)
+        assert not re.search(r"\((The|An?|One) ", subject), (slug, subject)
+        assert sentence.startswith(subject[0].upper() + subject[1:] + " "), (slug, sentence)
+        many = re.search(r"(stations|telescopes|instruments)( \(|$)", subject.split(";")[0].split(" (its")[0].split(" (their")[0])
+        assert bool(re.search(r"\) (have|are) | (have|are) (about )?\d", sentence)) == bool(many), (slug, sentence)
+    assert said["flys-eye"][1] == "Fly's Eye air-fluorescence (the two eyes) has 2 eyes, 3.3 km apart."
+    assert said["kascade-grande"][1].startswith("The Grande array with the KASCADE detectors (its Grande stations) has 37 stations, ")
+    assert said["reno"][0].startswith("one of the RENO detectors (its ")
+    assert said["ingrid"][0] == "INGRID (T2K on-axis near detector; one INGRID module of 16)"
+    assert said["hires"][1].startswith("HiRes air-fluorescence detector (HiRes-I and HiRes-II; its fluorescence stations) has 2 detector stations, ")
+    assert said["swgo"][0] == "the SWGO water-Cherenkov array (planned; one planned water tank)"
+    assert said["kims"][0] == "the KIMS CsI(Tl) array (one CsI(Tl) crystal)"  # (a bracket inside a name is not one after it)
+    assert said["magic"][1] == "The MAGIC telescopes (their two 17 m Cherenkov telescopes) have 2 telescopes, 85 m apart."
+    # the same agreement where two are compared, and where an array hangs under the ice
+    got = _out("[L.ratioSentence(models[0], models[1]), L.ratioSentence(models[2], models[1]), L.ratioSentence(models[3], models[1]),"
+               " L.depthNote(models[3]), L.roomTitle(models[0], models[1])]", "magic", "edelweiss", "veritas", "ara")
+    assert re.fullmatch(r"The MAGIC telescopes \(their two 17 m Cherenkov telescopes\) are [\d,.]+ times as wide as "
+                        r"EDELWEISS germanium bolometer array \(one germanium crystal\)\.", got[0].replace("the EDELWEISS", "EDELWEISS")), got[0]
+    assert " is " in got[1] and " are " not in got[1], got[1]
+    assert re.fullmatch(r"The ARA stations \(their radio antennas of one station\) reach [\d,.]+ times as far down as .+ is tall\.", got[2]), got[2]
+    # ARA's model does not say what its strings hang in: the page does not say water
+    assert got[3] == "The ARA stations lie below the surface. Their top is 170 m down."
+    under = dict(zip(("icecube", "baikal-gvd", "p-one", "trident-detector"),
+                     _out("models.map((m) => L.depthNote(m))", "icecube", "baikal-gvd", "p-one", "trident-detector")))
+    assert under["icecube"] == "The IceCube in-ice array lies under the ice. Its top is 1,450 m down."
+    assert under["baikal-gvd"] == "Baikal-GVD lies under water. Its top is 750 m down."
+    assert under["p-one"].startswith("The P-ONE pathfinder instruments (STRAW / STRAW-b / P-ONE-1) lie under water. Their top is ")
+    assert " lies under water. " in under["trident-detector"]
+    assert got[4].startswith("The MAGIC telescopes and ")
+
+
+@needs_node
+def test_an_array_in_a_line_is_as_wide_as_it_is_far_apart():
+    """Fly's Eye and HiRes are two stations in a line from front to back: a box 1 m wide and
+    kilometres deep. The room took them for one small thing standing on the floor: "MAGIC is
+    64.8 times as wide as Fly's Eye", "CMS is 44.3 times as tall as Fly's Eye", the figures
+    1.7 km from CMS at one of the eyes, and 1 m squares over 12.6 km of floor."""
+    said = _out("[[0, 1], [2, 1], [3, 1], [2, 3]].map(([i, k]) => L.ratioSentence(models[i], models[k]))",
+                "magic", "flys-eye", "cms", "hires")
+    assert said[0] == ("Fly's Eye air-fluorescence (the two eyes) is 37.1 times as wide as "
+                       "the MAGIC telescopes (their two 17 m Cherenkov telescopes).")
+    assert said[1] == "Fly's Eye air-fluorescence (the two eyes) is 223.6 times as wide as CMS."
+    assert said[2].endswith(" is 3.8 times as wide as Fly's Eye air-fluorescence (the two eyes).")
+    assert said[3].startswith("HiRes air-fluorescence detector (") and said[3].endswith(" times as wide as CMS.")
+    beside_cms, two_lines = _out("[L.roomLayout(models[0], models[1]), L.roomLayout(models[2], models[1])]",
+                                 "cms", "flys-eye", "hires")
+    # the figures stand by CMS, which stands on the floor; the squares suit the 3.3 km
+    assert 0 < beside_cms["places"]["bus"][2] < 40 and 0 < beside_cms["places"]["person"][2] < 40
+    assert beside_cms["square"] == 100 and two_lines["square"] == 1000
+    # two lines side by side are a twentieth of the longer one apart, not 2 m
+    assert two_lines["gap"] == pytest.approx(0.05 * 12601, rel=1e-3)
+    assert two_lines["boxes"][1]["min"][0] - two_lines["boxes"][0]["max"][0] == pytest.approx(two_lines["gap"])
+
+
+@needs_node
+def test_every_pair_has_a_floor_that_can_be_drawn_and_the_wider_array_is_called_wider():
+    """Every pair of built models: the floor's squares are few enough to rule (the line arrays
+    asked for 12,648 lines), and where a ground array is compared by width, the one called
+    wider is the one that reaches farther over the ground."""
+    every = _detector_models()
+    got = _node("""
+const reach = (m) => Math.max(m.bounds.max[0] - m.bounds.min[0], m.bounds.max[2] - m.bounds.min[2]);
+let most = 0;
+const wrong = [];
+for (const a of models) for (const b of models) {
+  if (a === b) continue;
+  const layout = L.roomLayout(a, b);
+  const depth = Math.max(...layout.boxes.map((x) => x.max[2])) - Math.min(...layout.boxes.map((x) => x.min[2]));
+  most = Math.max(most, (layout.width + depth) / layout.square);
+  if (![a, b].every((m) => m.template === 'surface-array' && reach(m) > 50)) continue;
+  const said = L.ratioSentence(a, b);
+  const [big, small] = reach(a) >= reach(b) ? [a, b] : [b, a];
+  const first = L.subjectName(big);
+  if (!/ as wide as /.test(said) || !(said.startsWith(first[0].toUpperCase() + first.slice(1) + ' ') || / are about as wide as each other/.test(said))) wrong.push(said);
+}
+console.log(JSON.stringify({ most, wrong: wrong.slice(0, 5), pairs: models.length * (models.length - 1) }));
+""", *every)
+    assert got["pairs"] > 30000
+    assert got["wrong"] == []
+    assert got["most"] <= 400, got["most"]

@@ -27,8 +27,8 @@ Rules that hold for every bundle:
   500 000 bytes gzipped (raised from 1.5 MB raw for the A26 coverage wave) and
   prints a per-type size table; the pilot budget is 400 KB for
   `atlas.json` + `manifest.json` together.  A `geometry/<slug>.json` bundle
-  fails the build above 2 000 000 bytes (A25), a `plots/<plot>.json` above
-  120 000 bytes and `plots/index.json` above 40 000 (A33).
+  fails the build above 2 000 000 bytes (A25), a `plots/` file (A33) above
+  120 000 bytes and `plots/index.json` above 40 000.
 
 ## Caching (closes P2-2 / part of P1-2 in `REVIEW_performance.md`)
 
@@ -629,6 +629,15 @@ or `surface_units`. The index is
 `data/atlas/models/shaft-ride.json`, `type: "flux_waypoints"`) is built by the
 same module.
 
+`models/powers-of-ten.json` (A34, `scale_stops.py`) is the lazy bundle of
+`/atlas/view/powers`: `person: {m}`, `detector_slug`, `cavern` (`name` and
+`length`/`width`/`height`), `ring` (`name`, `site`, `circumference`, `outline` as
+`[east, north]` metres from the site: the geometry record's outline, moved as a
+whole so that it passes through the site; `shift_m` says how far; `outline_m`,
+`outline_sources`, `outline_locator`) and `earth` (`name`, `mean_radius`,
+`centre: {lat, lon}`). Each length is `{m, display, quote, locator, sources,
+confidence, note?}`.
+
 ## `plots/<plot>.json` and `plots/index.json` (A33)
 
 Lazy, one per **published** plot, built by `hepgraph/atlas/plots.py` from
@@ -636,7 +645,15 @@ Lazy, one per **published** plot, built by `hepgraph/atlas/plots.py` from
 `data/atlas/limits/`; with no plot records there is no `plots/` file.
 `build --with-drafts` also writes draft plots, for local work only: it cannot be
 combined with `--check`, and its output is never committed. The build fails when
-a plot bundle exceeds 120 000 bytes or the index 40 000 bytes.
+a plot file exceeds 120 000 bytes or the index 40 000 bytes.
+
+A plot with **one panel** is the one file below. A plot with **several panels**
+is split, so that a page loads only the panel it draws (the caps apply per file):
+`plots/<plot>.json` holds the definition, the captions and the panel list, each
+panel with `"bundle": "plots/<plot>--<panel>.json"` and `"counts": {"points",
+"not_drawn"}` in place of its points, and `"papers": {}`; each
+`plots/<plot>--<panel>.json` is `{"schema", "plot", "panel": {…one panel as
+below…}, "papers": {…only that panel's…}, "version"}`.
 
 ```json
 {
@@ -662,7 +679,7 @@ quadrature, each side apart; `bar_from` is `total`, `quadrature`, `interval` or
 
 ```json
 {"version": "…",
- "plots": [{"slug": "…", "title": "…", "panels": [{"id": "…", "title": "…"}]}],
+ "plots": [{"slug": "…", "title": "…", "description": "…", "panels": [{"id": "…", "title": "…"}]}],
  "experiments": {"experiment:daya-bay": ["neutrino-mixing/theta13"]},
  "results": {"result:…": ["neutrino-mixing/theta13"]}}
 ```

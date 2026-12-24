@@ -1,0 +1,56 @@
+{
+  "date": "2024-07-01",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2407.01314, submission history",
+  "date_quote": "Submitted on 1 Jul 2024 (v1)",
+  "experiment_id": "experiment:icecube",
+  "experiment_name": null,
+  "label": "IceCube DeepCore, 7.5 years (2024)",
+  "paper": {
+    "arxiv": "2407.01314",
+    "doi": "10.1103/PhysRevD.110.072007",
+    "journal": null,
+    "title": "Search for a light sterile neutrino with 7.5 years of IceCube DeepCore data"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "as_written_x": "0.0534",
+      "as_written_y": [
+        "1",
+        null
+      ],
+      "confidence": "verified",
+      "definition": "|Uμ4|² for Δm²₄₁ of 1 eV² and above",
+      "excluded": "right",
+      "key": "muon",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2407.01314, abstract in the paper",
+      "panel": "muon",
+      "quote": "we place constraints on the mixing matrix elements |Uµ4 |2 < 0.0534 and |Uτ 4 |2 < 0.0574 at 90% CL under the assumption that ∆m241 ≥ 1 eV2",
+      "series": "atmospheric",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": 0.0534,
+      "y": [
+        1,
+        null
+      ]
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "DeepCore 2024",
+  "slug": "icecube-deepcore-2024-sterile",
+  "sources": [
+    "src:plots-icecube-deepcore-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

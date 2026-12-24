@@ -45,7 +45,9 @@ export function placeFigures(anchor, floor, right = [Math.SQRT1_2, -Math.SQRT1_2
   const back = [rz, -rx]; // away from the eye of the first view
   const centre = [(anchor.min[0] + anchor.max[0]) / 2, (anchor.min[2] + anchor.max[2]) / 2];
   const half = [(anchor.max[0] - anchor.min[0]) / 2, (anchor.max[2] - anchor.min[2]) / 2];
-  const gap = Math.min(Math.max(0.6, 0.04 * (half[0] + half[1])), 4);
+  // Beside something a few centimetres wide, the person stands close: the frame is the thing's.
+  const widest = 2 * Math.max(...half);
+  const gap = Math.min(Math.max(Math.min(0.6, 2 * widest), 0.04 * (half[0] + half[1])), 4);
   // Half the extent of a footprint along a direction on the ground.
   const reach = ([u, v], w, d) => (Math.abs(u) * w + Math.abs(v) * d) / 2;
   const silhouette = reach(right, 2 * half[0], 2 * half[1]);

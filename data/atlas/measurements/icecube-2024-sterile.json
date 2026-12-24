@@ -1,0 +1,42 @@
+{
+  "date": "2024-05-13",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2405.08070, submission history",
+  "date_quote": "Submitted on 13 May 2024 (v1)",
+  "experiment_id": "experiment:icecube",
+  "experiment_name": null,
+  "label": "IceCube, 10.7 years (2024)",
+  "paper": {
+    "arxiv": "2405.08070",
+    "doi": "10.1103/PhysRevLett.133.201804",
+    "journal": "Phys. Rev. Lett. 133, 201804 (2024)",
+    "title": "A search for an eV-scale sterile neutrino using improved high-energy $\\nu_\\mu$ event reconstruction in IceCube"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "confidence": "verified",
+      "definition": "Best fit printed as sin²2θ₂₄ = 0.16, Δm²₄₁ = 3.5 eV²; p-value 3.1% for no sterile",
+      "draw": false,
+      "key": "muon",
+      "kind": "best_fit",
+      "locator": "arXiv:2405.08070, abstract",
+      "panel": "muon",
+      "quote": "The best-fit point for a 3+1 model is found to be at $\\sin^2(2\\theta_{24}) = 0.16$ and $\\Delta m^{2}_{41} = 3.5$ eV$^2$",
+      "series": "atmospheric",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "why_not": "Printed as sin²2θ₂₄, not sin²θ₂₄ or |Uμ4|²; the Atlas does not convert published values, so it is not on this axis."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "IceCube 2024",
+  "slug": "icecube-2024-sterile",
+  "sources": [
+    "src:plots-icecube-2024-2"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

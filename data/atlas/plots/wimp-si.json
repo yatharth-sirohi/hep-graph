@@ -1,0 +1,71 @@
+{
+  "adapter": "limits:wimp-si",
+  "aliases": [
+    "wimp",
+    "dark matter exclusion plot",
+    "direct detection"
+  ],
+  "default_panel": "main",
+  "description": "Published limits on spin-independent WIMP–nucleon scattering from LZ, XENONnT and PandaX-4T on one plot.",
+  "full_page": "limits/wimp-si",
+  "order": 11,
+  "panels": [
+    {
+      "id": "main",
+      "lede": "Dark matter might be a heavy particle that rarely bumps into ordinary matter. No search has seen it, and each mark says how rare the bumps must be.",
+      "left_out": [
+        "Only LZ, XENONnT and PandaX-4T are drawn.",
+        "The limits assume a standard model of how dark matter moves near the Earth.",
+        "A mark on its own shows one point of a limit; the rest of that curve is not drawn."
+      ],
+      "read": "Lower is stronger. The region above a curve or mark has been searched and is ruled out. Both axes go up in factors of ten. A mark on its own is one value a paper states at one mass, shown where the Atlas has no full curve.",
+      "series": [
+        {
+          "id": "lz",
+          "label": "LZ",
+          "style": 0
+        },
+        {
+          "id": "xenonnt",
+          "label": "XENONnT",
+          "style": 1
+        },
+        {
+          "id": "pandax-4t",
+          "label": "PandaX-4T",
+          "style": 2
+        }
+      ],
+      "short": "Cross section",
+      "title": "Spin-independent cross section",
+      "x": {
+        "domain": null,
+        "kind": "log",
+        "label": "WIMP mass (GeV/c²)",
+        "unit": "GeV/c^2"
+      },
+      "y": {
+        "domain": null,
+        "kind": "log",
+        "label": "Spin-independent WIMP–nucleon cross section (cm²)",
+        "offset": 0,
+        "unit": "cm^2"
+      }
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "wimp-si",
+  "status": "published",
+  "title": "How far have dark matter searches ruled out WIMPs?",
+  "topics": [
+    {
+      "panel": "main",
+      "topic_id": "topic:dark-matter"
+    },
+    {
+      "panel": "main",
+      "topic_id": "topic:direct-dark-matter-detection"
+    }
+  ],
+  "type": "plot"
+}

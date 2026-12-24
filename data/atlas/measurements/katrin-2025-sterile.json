@@ -1,0 +1,41 @@
+{
+  "date": "2025-03-24",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2503.18667, submission history",
+  "date_quote": "Submitted on 24 Mar 2025",
+  "experiment_id": "experiment:katrin",
+  "experiment_name": null,
+  "label": "KATRIN, 259 days (2025)",
+  "paper": {
+    "arxiv": "2503.18667",
+    "doi": null,
+    "journal": null,
+    "title": "Sterile-neutrino search based on 259 days of KATRIN data"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "electron",
+      "kind": "curve",
+      "locator": "arXiv:2503.18667, abstract",
+      "panel": "electron",
+      "quote": "excluding light sterile neutrinos with mixing angles above a few percent",
+      "series": "tritium",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "why_not": "Gives no mixing limit at a stated mass as a number; the exclusion contour is a figure."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "KATRIN 2025",
+  "slug": "katrin-2025-sterile",
+  "sources": [
+    "src:plots-katrin-2025"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

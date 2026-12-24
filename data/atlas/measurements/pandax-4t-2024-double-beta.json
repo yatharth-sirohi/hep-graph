@@ -1,0 +1,48 @@
+{
+  "date": "2024-12-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2412.13979, submission history",
+  "date_quote": "Submitted on 18 Dec 2024",
+  "experiment_id": "experiment:pandax-4t",
+  "experiment_name": null,
+  "label": "PandaX-4T (2024)",
+  "paper": {
+    "arxiv": "2412.13979",
+    "doi": "10.1016/j.scib.2025.03.009",
+    "journal": null,
+    "title": "Searching for Neutrinoless Double-Beta Decay of $^{136}$Xe with PandaX-4T"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "2.1 \\times 10^{24}",
+      "confidence": "verified",
+      "definition": "Natural-xenon detector, 44.6 kg yr of xenon-136",
+      "key": "xe136",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2412.13979, abstract",
+      "panel": "main",
+      "quote": "A lower limit on the half-life of $^{136}$Xe neutrinoless double-beta decay is established to be $2.1 \\times 10^{24}$~yr at the 90\\% confidence level",
+      "series": "xe136",
+      "side": "lower",
+      "unit": "yr",
+      "value": 2.1e+24,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "PandaX-4T 2024",
+  "slug": "pandax-4t-2024-double-beta",
+  "sources": [
+    "src:plots-pandax-4t-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

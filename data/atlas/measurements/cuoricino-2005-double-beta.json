@@ -1,0 +1,47 @@
+{
+  "date": "2005-01-13",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0501034, submission history",
+  "date_quote": "Submitted on 13 Jan 2005",
+  "experiment_id": "experiment:cuoricino",
+  "experiment_name": null,
+  "label": "CUORICINO (2005)",
+  "paper": {
+    "arxiv": "hep-ex/0501034",
+    "doi": "10.1103/PhysRevLett.95.142501",
+    "journal": "Phys.Rev.Lett.95:142501,2005",
+    "title": "A New Limit on the Neutrinoless DBD of 130Te"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "1.8E24",
+      "confidence": "verified",
+      "key": "te130",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/0501034, abstract",
+      "panel": "main",
+      "quote": "a 90% C.L. lower limit of 1.8E24 years is set for the lifetime of this process",
+      "series": "te130",
+      "side": "lower",
+      "unit": "yr",
+      "value": 1.8e+24,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CUORICINO 2005",
+  "slug": "cuoricino-2005-double-beta",
+  "sources": [
+    "src:cuoricino-hep-ex0501034"
+  ],
+  "superseded_by": "cuoricino-2008-double-beta",
+  "type": "measurement"
+}

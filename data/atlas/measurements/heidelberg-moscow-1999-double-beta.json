@@ -1,0 +1,56 @@
+{
+  "date": "1999-02-10",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/9902014, submission history",
+  "date_quote": "Submitted on 10 Feb 1999",
+  "experiment_id": "experiment:heidelberg-moscow",
+  "experiment_name": null,
+  "label": "Heidelberg-Moscow, 24 kg yr (1999)",
+  "paper": {
+    "arxiv": "hep-ex/9902014",
+    "doi": "10.1103/PhysRevLett.83.41",
+    "journal": "Phys.Rev.Lett.83:41-44,1999",
+    "title": "Limits on the Majorana neutrino mass in the 0.1 eV range"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "5.7",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+25
+        },
+        "note": "The power of ten, 10^25, is printed after the number in a form the reader of numbers does not take.",
+        "rule": "scale"
+      },
+      "definition": "Pulse shape analysis, 24 kg yr",
+      "key": "ge76",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/9902014, abstract",
+      "note": "The collaboration's 2001 analysis (arXiv:hep-ph/0103062), with more data, gives a weaker limit.",
+      "panel": "main",
+      "quote": "After 24 kg yr of data with pulse shape measurements, we set a lower limit on the half-life of the neutrinoless double beta decay in 76Ge of T_1/2 > 5.7 * 10^{25} yr at 90% C.L.",
+      "series": "ge76",
+      "side": "lower",
+      "unit": "yr",
+      "value": 5.7e+25,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:heidelberg-moscow-majorana-mass-limit-1999",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Heidelberg-Moscow 1999",
+  "slug": "heidelberg-moscow-1999-double-beta",
+  "sources": [
+    "src:heidelberg-moscow-hep-ex9902014"
+  ],
+  "superseded_by": "heidelberg-moscow-2001-double-beta",
+  "type": "measurement"
+}

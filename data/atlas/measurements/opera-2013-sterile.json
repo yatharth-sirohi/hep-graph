@@ -1,0 +1,55 @@
+{
+  "date": "2013-03-16",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1303.3953, submission history",
+  "date_quote": "Submitted on 16 Mar 2013 (v1)",
+  "experiment_id": "experiment:opera",
+  "experiment_name": null,
+  "label": "OPERA, 2008 and 2009 data (2013)",
+  "paper": {
+    "arxiv": "1303.3953",
+    "doi": null,
+    "journal": "JHEP07(2013)004",
+    "title": "Search for $\\nu_\\mu \\rightarrow \\nu_e$ oscillations with the OPERA experiment in the CNGS beam"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "as_written_x": "7.2 × 10−3",
+      "as_written_y": [
+        "0.1",
+        null
+      ],
+      "confidence": "verified",
+      "excluded": "right",
+      "key": "appearance-large-dm2",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": "bayesian",
+        "value": 0.9
+      },
+      "locator": "arXiv:1303.3953, abstract",
+      "panel": "appearance",
+      "quote": "For large ∆m2new values (>0.1 eV2 ), the OPERA 90% C.L. upper limit on sin2 (2θnew ) based on a Bayesian statistical method reaches the value 7.2 × 10−3",
+      "series": "exclusions",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": 0.0072,
+      "y": [
+        0.1,
+        null
+      ]
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "OPERA 2013",
+  "slug": "opera-2013-sterile",
+  "sources": [
+    "src:plots-opera-2013"
+  ],
+  "superseded_by": "opera-2018-sterile",
+  "type": "measurement"
+}

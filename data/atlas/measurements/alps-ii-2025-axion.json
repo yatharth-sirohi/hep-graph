@@ -1,0 +1,64 @@
+{
+  "date": "2025-12-16",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2512.14110, submission history",
+  "date_quote": "Submitted on 16 Dec 2025 (v1)",
+  "experiment_id": "experiment:alps-ii",
+  "experiment_name": null,
+  "label": "ALPS II first science campaign (2025)",
+  "paper": {
+    "arxiv": "2512.14110",
+    "doi": null,
+    "journal": null,
+    "title": "Any Light Particle Searches with ALPS II: first science results"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        null,
+        "0.1"
+      ],
+      "as_written_y": "1.5 · 10−9",
+      "confidence": "verified",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 0.001
+          },
+          "rule": "scale"
+        }
+      },
+      "definition": "Laboratory only; pseudoscalar",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2512.14110, abstract",
+      "panel": "main",
+      "quote": "masses below about 0.1 meV, we achieved a limit of |gϕγγ | < 1.5 · 10−9 GeV−1 at a 95% confidence level",
+      "series": "lsw",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        null,
+        0.0001
+      ],
+      "y": 1.5e-09
+    }
+  ],
+  "result_id": "result:alps-ii-first-science-campaign-2025",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ALPS II 2025",
+  "slug": "alps-ii-2025-axion",
+  "sources": [
+    "src:currency-alps-ii-first-science-arxiv-2512-14110"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

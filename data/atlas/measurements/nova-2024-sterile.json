@@ -1,0 +1,46 @@
+{
+  "date": "2024-09-06",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2409.04553, submission history",
+  "date_quote": "Submitted on 6 Sep 2024 (v1)",
+  "experiment_id": "experiment:nova",
+  "experiment_name": null,
+  "label": "NOvA, dual-baseline neutrino search (2024)",
+  "paper": {
+    "arxiv": "2409.04553",
+    "doi": "10.1103/PhysRevLett.134.081804",
+    "journal": "Phys. Rev. Lett. 134, 081804 (2025)",
+    "title": "Dual-Baseline Search for Active-to-Sterile Neutrino Oscillations in NOvA"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "muon",
+      "kind": "curve",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2409.04553, abstract",
+      "panel": "muon",
+      "quote": "NOvA finds no evidence for active-to-sterile neutrino oscillations under the 3+1 model at 90% confidence level.",
+      "series": "accelerator",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "why_not": "The limits are curves in figures; no value of sin²θ₂₄ at a stated mass splitting is printed."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NOvA 2024",
+  "slug": "nova-2024-sterile",
+  "sources": [
+    "src:plots-nova-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

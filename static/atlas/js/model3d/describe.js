@@ -71,6 +71,16 @@ export function enlargedNote(unit, lone = false) {
   return `The ${one} is marked larger than it is.`;
 }
 
+/**
+ * The note under a drawing whose units are marked: from [{unit, count}] of the marked parts,
+ * one sentence for each kind of unit ("Telescopes are marked larger than they are.").
+ */
+export function enlargedWords(marked) {
+  const counts = new Map();
+  for (const { unit, count } of marked) counts.set(unit, (counts.get(unit) ?? 0) + count);
+  return [...counts].map(([unit, count]) => enlargedNote(unit, count === 1)).join(' ');
+}
+
 /** A part's role as said: an outline of a whole detector is not called support structure. */
 export const layerRole = (layer) => layer.role_words ?? roleLabel(layer.role);
 

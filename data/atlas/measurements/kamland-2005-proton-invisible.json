@@ -1,0 +1,48 @@
+{
+  "date": "2005-12-22",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0512059, submission history",
+  "date_quote": "Submitted on 22 Dec 2005 (v1)",
+  "experiment_id": "experiment:kamland",
+  "experiment_name": null,
+  "label": "KamLAND (2005)",
+  "paper": {
+    "arxiv": "hep-ex/0512059",
+    "doi": "10.1103/PhysRevLett.96.101802",
+    "journal": "Phys.Rev.Lett.96:101802,2006",
+    "title": "Search for the Invisible Decay of Neutrons with KamLAND"
+  },
+  "plot": "proton-decay",
+  "points": [
+    {
+      "as_written": "5.8\\times 10^{29}",
+      "confidence": "verified",
+      "definition": "Neutron to invisible; carbon-12 s-shell neutron disappearance",
+      "key": "invisible",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/0512059, abstract",
+      "panel": "invisible",
+      "quote": "$\\tau(n\\to inv)> 5.8\\times 10^{29}$ years and $\\tau (nn \\to inv)> 1.4 \\times 10^{30}$ years at 90% CL.",
+      "series": "kamland",
+      "side": "lower",
+      "unit": "yr",
+      "value": 5.8e+29,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "KamLAND 2005",
+  "slug": "kamland-2005-proton-invisible",
+  "sources": [
+    "src:plots-kamland-2005"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

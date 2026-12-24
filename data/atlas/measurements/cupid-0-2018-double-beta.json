@@ -1,0 +1,54 @@
+{
+  "date": "2018-02-21",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1802.07791, submission history",
+  "date_quote": "Submitted on 21 Feb 2018 (v1)",
+  "experiment_id": null,
+  "experiment_name": "CUPID-0",
+  "label": "CUPID-0, first result (2018)",
+  "paper": {
+    "arxiv": "1802.07791",
+    "doi": "10.1103/PhysRevLett.120.232502",
+    "journal": "Phys. Rev. Lett. 120, 232502 (2018)",
+    "title": "First Result on the Neutrinoless Double Beta Decay of $^{82}$Se with CUPID-0"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "2.4",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+24
+        },
+        "note": "The paper prints the power of ten in a form kept here as a factor.",
+        "rule": "scale"
+      },
+      "key": "se82",
+      "kind": "limit",
+      "level": {
+        "display": "90% CI",
+        "method": "bayesian",
+        "value": 0.9
+      },
+      "locator": "arXiv:1802.07791, abstract (version 3)",
+      "panel": "main",
+      "quote": "half-life T$^{0\\nu}_{1/2}>$ 2.4$\\times \\mathrm{10}^{24}$ yr (90\\% credible interval)",
+      "series": "se82",
+      "side": "lower",
+      "unit": "yr",
+      "value": 2.4e+24,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CUPID-0 2018",
+  "slug": "cupid-0-2018-double-beta",
+  "sources": [
+    "src:plots-cupid-0-2018"
+  ],
+  "superseded_by": "cupid-0-2019-double-beta",
+  "type": "measurement"
+}

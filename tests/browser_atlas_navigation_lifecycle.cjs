@@ -1,5 +1,6 @@
 /* Do not wait for startup readiness in the stress section: a learner may leave
    a cold page immediately. Then check a normal load and real history recovery. */
+const {openStartMore}=require('./browser_support/atlas_shell.cjs');
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
 const engine=process.env.HEP_BROWSER||'webkit';
@@ -47,7 +48,7 @@ const base=process.env.HEP_URL||'http://127.0.0.1:8876';
     window.addEventListener('popstate',()=>window.__historyProbe.pop++);
     state.subscribe(s=>window.__historyProbe.updates.push({energy:s.energy,mode:s.mode,entity:s.entity,keepRatio:s.keepRatio}));
   });
-  await restored.locator('#start-here-link').click();
+  await openStartMore(restored);
   await restored.locator('[data-start-action=results]').click();
   await restored.waitForURL(/m=results/);await restored.locator('#mode-panel').waitFor();
   for(const direction of ['back','forward','back']) {
@@ -89,7 +90,7 @@ const base=process.env.HEP_URL||'http://127.0.0.1:8876';
    await delayed.goto(`${base}/atlas`,{waitUntil:'domcontentloaded'});
    await delayed.locator('#globe-container canvas').waitFor();
    await delayed.waitForFunction(()=>document.getElementById('tours-mode-btn')?.hidden===false);
-   if(!await delayed.locator('#start-card').isVisible()) await delayed.locator('#start-here-link').click();
+   await openStartMore(delayed);
    await delayed.getByRole('link',{name:'Why do neutrino beams go through the Earth?',exact:false}).click();
    await delayed.locator('#osc-energy').waitFor();
    assert.equal(waiting,2,'optional scenery requests start without blocking the question or lab');

@@ -1,0 +1,61 @@
+{
+  "date": "2008-08-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0808.2459, submission history",
+  "date_quote": "Submitted on 18 Aug 2008 (v1)",
+  "experiment_id": "experiment:e949",
+  "experiment_name": null,
+  "label": "BNL E787 and E949 combined (2008)",
+  "paper": {
+    "arxiv": "0808.2459",
+    "doi": "10.1103/PhysRevLett.101.191802",
+    "journal": null,
+    "title": "New measurement of the K+ => pi+,nu,nubar branching ratio"
+  },
+  "plot": "rare-kaon-decays",
+  "points": [
+    {
+      "as_written": "1.73",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 10
+        },
+        "rule": "scale"
+      },
+      "definition": "Combined with E787",
+      "includes_data_of": [
+        "e787-2001-kaon"
+      ],
+      "includes_locator": "arXiv:0808.2459, introduction",
+      "includes_quote": "B(K + → π + ν ν̄) from E949 data combined with E787 data",
+      "key": "bkpi",
+      "kind": "value",
+      "locator": "arXiv:0808.2459, abstract",
+      "panel": "charged",
+      "quote": "B(K+ => pi+,nu,nubar) = (1.73+1.15-1.05)e-10",
+      "series": "bnl",
+      "uncertainties": [
+        {
+          "as_written": "+1.15-1.05",
+          "minus": 10.5,
+          "plus": 11.5,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-11",
+      "value": 17.3,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:e949-kaon-pinunu-branching-ratio-2008",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "E949 2008",
+  "slug": "e949-2008-kaon",
+  "sources": [
+    "src:e949-kaon-pinunu-branching-ratio-2008"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

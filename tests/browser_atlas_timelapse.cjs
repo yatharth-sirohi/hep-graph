@@ -1,4 +1,4 @@
-/* The build time-lapse on the model pages (models 5.3, amendment A34).
+/* The build time-lapse on the model pages (models 5.3, amendment A35).
      HEP_URL=http://127.0.0.1:8790 node tests/browser_atlas_timelapse.cjs
    Uses the generated data tree. Every check waits on state, never on a number of milliseconds.
    HEP_ONLY="words" runs only the checks whose name holds them. */

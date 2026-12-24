@@ -1,0 +1,47 @@
+{
+  "date": "2008-02-23",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0802.3439, submission history",
+  "date_quote": "Submitted on 23 Feb 2008 (v1)",
+  "experiment_id": "experiment:cuoricino",
+  "experiment_name": null,
+  "label": "CUORICINO, 11.83 kg·yr (2008)",
+  "paper": {
+    "arxiv": "0802.3439",
+    "doi": "10.1103/PhysRevC.78.035502",
+    "journal": "Phys.Rev.C78:035502,2008",
+    "title": "Results from a search for the $0\\nu\\beta\\beta$-decay of $^{130}Te$"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "3.0\\times10^{24}",
+      "confidence": "verified",
+      "key": "te130",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": "bayesian",
+        "value": 0.9
+      },
+      "locator": "arXiv:0802.3439, abstract (version 2)",
+      "panel": "main",
+      "quote": "a limit of $T^{0\\nu}_{1/2}(^{130}Te)\\geq3.0\\times10^{24}$ y (90% C.L.) is set",
+      "series": "te130",
+      "side": "lower",
+      "unit": "yr",
+      "value": 3e+24,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CUORICINO 2008",
+  "slug": "cuoricino-2008-double-beta",
+  "sources": [
+    "src:cuoricino-0802-3439"
+  ],
+  "superseded_by": "cuoricino-2010-double-beta",
+  "type": "measurement"
+}

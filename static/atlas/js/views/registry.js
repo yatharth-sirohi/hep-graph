@@ -59,7 +59,7 @@
 //   * Respect prefers-reduced-motion (no animation) and give the SVG a <title>/<desc>
 //     and its numbers in a table.
 
-import { VIEW_NAME, WORKING_TITLE, beamSearchEntries, parseArg } from './beam-rows.js';
+import { VIEW_NAME, WORKING_TITLE, beamRows, beamSearchEntries, parseArg } from './beam-rows.js';
 import * as underground from './underground-rows.js';
 import * as frontier from './frontier-rows.js';
 import { PERSON_VIEW, PERSON_VIEW_TITLE } from '../hepgraph.js';
@@ -76,6 +76,7 @@ import {
   VIEW_NAME as SCALE_VIEW_NAME, WORKING_TITLE as SCALE_WORKING_TITLE, scaleSearchEntries,
 } from './scale-detectors.js';
 import * as models from './model-rows.js';
+import * as plots from './plot-rows.js';
 
 export const VIEWS = {
   [VIEW_NAME]: {
@@ -233,6 +234,43 @@ export const VIEWS = {
       type: 'view', id: 'view:room', name: 'Two detectors in one room',
       aliases: ['detectors side by side'], subtitle: '3D, at the same scale',
     }],
+  },
+  // ---- powers of ten: one zoom from a person to the Earth (views/powers.js) ----
+  powers: {
+    title: 'Powers of ten',
+    load: () => import('./powers.js'),
+    readsYear: false,
+    searchEntries: () => [{
+      type: 'view', id: 'view:powers', name: 'Powers of ten',
+      aliases: ['how big is CMS', 'zoom from a person to the Earth', 'scale of the LHC'],
+      subtitle: 'One zoom from a person to the detector, the ring and the Earth',
+    }],
+  },
+  // ---- ride the beam (ride.js): a proton through CERN's chain (`ride/lhc`), or a neutrino
+  // through the Earth (`ride/<beamline>[~<row>]`).
+  ride: {
+    title: 'Ride the beam',
+    load: () => import('./ride.js'),
+    readsYear: false,
+    pageTitle(arg, atlas) {
+      if (arg === 'lhc') return 'Ride the beam: a proton to a collision';
+      const parsed = parseArg(arg);
+      const beamline = parsed && (atlas.beamlines || {})[`beamline:${parsed.slug}`];
+      return beamline ? `Ride the beam: ${beamline.name}` : null;
+    },
+    searchEntries: (atlas) => [['lhc', 'a proton to a collision', ['ride a beam', 'proton journey', 'LHC ride']],
+      ...beamRows(atlas).filter((r) => r.sourcedKm).map((r) => [r.arg, `a neutrino, ${r.label}`, [`${r.to.short} ride`, `${r.beamline.name} ride`]])]
+      .map(([arg, what, aliases]) => ({
+        type: 'view', id: `view:ride/${arg}`, name: `Ride the beam: ${what}`, aliases, subtitle: 'A ride along the beam',
+      })),
+  },
+  // ---- the physics plots (A33): /atlas/view/plot[/<plot>[/<panel>]] (views/plot*.js)
+  [plots.VIEW_NAME]: {
+    title: plots.WORKING_TITLE,
+    load: () => import('./plot.js'),
+    readsYear: true,
+    parent: plots.plotParent,
+    searchEntries: plots.plotSearchEntries,
   },
 };
 
