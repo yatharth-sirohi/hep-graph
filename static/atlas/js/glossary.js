@@ -1,6 +1,6 @@
 // glossary.js — the built-in glossary.
 //
-// `glossary.json` (data/atlas/glossary/, docs/HEP_ATLAS_BUNDLES.md) holds about thirty
+// `glossary.json` (data/atlas/glossary/, docs/HEP_ATLAS_BUNDLES.md) holds about seventy
 // terms the panels use (m.w.e., off-axis angle, CL, σ, baseline, luminosity, ...), each a
 // plain definition resting on a verbatim quote from a named source. The first use of a
 // term in a record's text becomes a button (dotted underline) that opens a small popover:

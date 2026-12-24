@@ -9,6 +9,7 @@ the real summaries, so a pattern that would mark the wrong sense of a word fails
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -202,6 +203,8 @@ PROBES = [
     ("w-boson", "the W boson mass", "W boson"),
     ("quark", "a strange quark", "quark"),
     ("quark", "quark-gluon plasma", None),
+    ("particle-shower", "the light an air shower makes", "shower"),
+    ("decay", "cold tritium gas in this narrow tube decays", "decays"),
 ]
 
 
@@ -224,7 +227,11 @@ def _walk_in_words(atlas) -> list[str]:
             texts.extend([panel.get("lede") or "", panel.get("read") or "", *panel.get("left_out", [])])
     for model in atlas.models.values():
         texts.extend(layer.get("what") or "" for layer in model.get("layers", []))
-    texts.append((ROOT / "static" / "atlas" / "js" / "views" / "shaft.js").read_text())
+    # Only the words the ride marks, not its code or comments.
+    shaft = (ROOT / "static" / "atlas" / "js" / "views" / "shaft.js").read_text()
+    marked = re.findall(r"'data-gloss': '' \}, '([^']+)'", shaft)
+    assert marked, "the shaft ride marks no words"
+    texts.extend(marked)
     return texts
 
 

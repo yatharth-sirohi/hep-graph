@@ -17,7 +17,7 @@
   },
   {
     "confidence": "verified",
-    "definition": "Almost every particle has a mirror-image partner, its antiparticle. Together they are called antimatter. The antimatter partner of the electron is the positron.",
+    "definition": "Almost every kind of particle has a twin with the same mass but opposite charge, called its antiparticle. Antimatter is the name for these twins. The electron’s twin is the positron.",
     "id": "antimatter",
     "locator": "Image caption and first paragraph; Antimatter Facts",
     "match": [
@@ -281,7 +281,7 @@
   },
   {
     "confidence": "verified",
-    "definition": "Many particles are unstable: after a short time one turns into other, lighter particles. This is called decay.",
+    "definition": "Many particles, and the nuclei of some atoms, are unstable: sooner or later they turn into other, lighter particles. This is called decay.",
     "id": "decay",
     "locator": "Glossary entry",
     "match": [
@@ -289,7 +289,8 @@
     ],
     "quote": "Particles with shorter lifetimes decay more quickly into lighter particles, and are often referred to as unstable.",
     "sources": [
-      "src:glossary-atlas-particle-lifetime-and-width"
+      "src:glossary-atlas-particle-lifetime-and-width",
+      "src:glossary-doe-radioactivity"
     ],
     "term": "decay",
     "title": "Particle decay",
@@ -315,7 +316,7 @@
     "confidence": "verified",
     "definition": "The unit of energy used for particles. MeV is a million electronvolts, GeV a billion and TeV a million million. Particle masses are often given in it too.",
     "id": "electronvolt",
-    "locator": "Glossary entry",
+    "locator": "Note [2]",
     "match": [
       {
         "case": true,
@@ -323,8 +324,9 @@
       },
       "electron[- ]?volts?"
     ],
-    "quote": "MeV (106 eV), GeV (109 eV), and TeV (1012 eV), originally units of energy",
+    "quote": "The electron volt (eV) is a unit of energy. A GeV is 1,000,000,000 eV.",
     "sources": [
+      "src:cms-official-higgs-observation-page",
       "src:glossary-atlas-natural-units"
     ],
     "term": "electronvolt (eV)",
@@ -581,13 +583,13 @@
     "confidence": "verified",
     "definition": "How different the masses of two kinds of neutrino are, given as the difference between the squares of the two masses.",
     "id": "mass-splitting",
-    "locator": "§14, the sentence after the mass-ordering figure",
+    "locator": "Paragraph on the MINOS measurements",
     "match": [
       "mass(?:[- ]squared)? (?:splittings?|differences?)"
     ],
-    "quote": "∆m2ij ≡ m2i − m2j",
+    "quote": "MINOS measured the mass difference parameter, which is the difference of the square of the masses of two different types of neutrinos.",
     "sources": [
-      "src:topic-pdg-2026-neutrino-mixing"
+      "src:minos-fermilab-news-2016-farewell"
     ],
     "term": "mass splitting",
     "title": "Mass splitting",
@@ -680,7 +682,7 @@
   },
   {
     "confidence": "verified",
-    "definition": "A tiny particle with no electric charge, so light that its mass has not been measured. It almost never interacts with anything, so catching it takes a very large detector.",
+    "definition": "A tiny particle with no electric charge, so light that its mass has not been measured. It almost never interacts with anything, so catching even a few usually takes a very large detector.",
     "id": "neutrino",
     "locator": "First paragraphs",
     "match": [
@@ -793,7 +795,7 @@
   },
   {
     "confidence": "verified",
-    "definition": "When a fast particle hits dense material it makes a burst of new particles, which make more in turn. This cascade is called a shower.",
+    "definition": "When a fast particle hits matter, such as a block of metal or the Earth’s air, it makes a burst of new particles, which make more in turn. This cascade is called a shower.",
     "id": "particle-shower",
     "locator": "Liquid Argon Calorimeter",
     "match": [
@@ -801,7 +803,8 @@
     ],
     "quote": "absorb incoming particles, converting them into a “shower” of new, lower energy particles.",
     "sources": [
-      "src:atlas-calorimeter-page"
+      "src:atlas-calorimeter-page",
+      "src:glossary-cern-cosmic-rays"
     ],
     "term": "particle shower",
     "title": "Particle shower",
@@ -1134,13 +1137,13 @@
     "confidence": "verified",
     "definition": "A heavy iron frame around a detector magnet. It gives the magnetic field an easy path back round.",
     "id": "yoke",
-    "locator": "§35.11.3 Toroidal magnets",
+    "locator": "Chapter 2, Superconducting magnet, section 2.1 Overview",
     "match": [
       "(?:(?:flux[- ])?return )?yokes?"
     ],
-    "quote": "Toroidal coils uniquely provide a closed magnetic field without the necessity of an iron fluxreturn yoke.",
+    "quote": "The flux is returned through a 10 000-t yoke comprising 5 wheels and 2 endcaps, composed of three disks each",
     "sources": [
-      "src:topic-pdg-2026-particle-detectors-accelerators"
+      "src:cms-jinst-2008-detector-paper"
     ],
     "term": "return yoke",
     "title": "Return yoke",
