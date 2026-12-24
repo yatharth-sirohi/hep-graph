@@ -2694,7 +2694,9 @@ body.about-page {
   height: 256.6px !important;
 }
 /* ---- end review F15 ---- */
-.map-canvas .leaflet-control-attribution {
+/* Leaflet's own `.leaflet-container .leaflet-control-attribution` paints an 80% white strip and its
+   stylesheet loads after this one: the second class outranks it, so the credit stays readable. */
+.map-canvas.leaflet-container .leaflet-control-attribution {
   background: #0b1620d9;
   color: var(--white);
   font-size: var(--text-xs);

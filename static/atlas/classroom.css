@@ -168,7 +168,7 @@
 
 /* The local map: dark chips become light ones, and the legend's line samples sit on the
    dark chip the map draws them on (they are the map's own colours, made for tiles). */
-:root[data-theme='projector'] .map-canvas .leaflet-control-attribution,
+:root[data-theme='projector'] .map-canvas.leaflet-container .leaflet-control-attribution,
 :root[data-theme='projector'] .map-canvas .leaflet-control-scale-line,
 :root[data-theme='projector'] .map-north {
   background: #ffffffe6;

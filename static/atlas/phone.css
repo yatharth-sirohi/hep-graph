@@ -673,6 +673,14 @@
   .map-tile-notice {
     left: 64px;
   }
+  /* A stated significance carries its own qualification: it wraps, never cut at the edge. */
+  .result-tag.result-significance {
+    display: inline-block;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    border-radius: 6px;
+  }
   .map-gap-notice.on-stage {
     left: 10px;
     max-width: calc(100% - 20px);
