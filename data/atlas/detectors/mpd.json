@@ -54,6 +54,34 @@
     "src:hadron2-jinr-pac-pp-64-news-2026"
   ],
   "specs": {
+    "diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "6583 mm",
+      "locator": "arXiv:2202.08970, Fig. 11",
+      "note": "Label on the drawing: the flux-return yoke, the outermost structure; control dewar and support feet not included. Height across the yoke.",
+      "sources": [
+        "src:hadron2-mpd-status-arxiv-2022"
+      ],
+      "unit": "mm",
+      "value": 6583,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "8970 mm",
+      "locator": "arXiv:2202.08970, Fig. 11",
+      "note": "Label on the drawing: the flux-return yoke, the outermost structure; control dewar and support feet not included. End to end.",
+      "sources": [
+        "src:hadron2-mpd-status-arxiv-2022"
+      ],
+      "unit": "mm",
+      "value": 8970,
+      "verified_at": "2026-12-22"
+    },
     "solenoid_field": {
       "approx": false,
       "confidence": "verified",
