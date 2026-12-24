@@ -138,6 +138,20 @@ function termButton(term, shown) {
   return button;
 }
 
+/**
+ * The same terms for a page that is not a record panel (a plot, the shaft ride, a model's
+ * part panel): the first use of each term in the `[data-gloss]` elements of `root` (and
+ * `root` itself), once per page. Call it again after more such text is added.
+ */
+export async function annotatePage(root) {
+  const terms = await loadTerms();
+  if (!terms.length || !root.isConnected) return;
+  const seen = new Set([...root.querySelectorAll('.gloss-term')].map((button) => button.dataset.gloss));
+  const parts = [...root.querySelectorAll('[data-gloss]')];
+  if (root.hasAttribute('data-gloss')) parts.unshift(root);
+  for (const part of parts) annotate(part, seen, terms);
+}
+
 // ------------------------------------------------------------------ popover
 let pop = null;
 let activeButton = null;
@@ -236,6 +250,7 @@ function openPopover(button, term) {
     document.addEventListener('pointerdown', onPointerDown, true);
     window.addEventListener('scroll', place, true);
     window.addEventListener('resize', place);
+    window.addEventListener('popstate', onPageLeft);
   }
 }
 
@@ -258,7 +273,13 @@ export function closePopover({ restoreFocus = true } = {}) {
     document.removeEventListener('pointerdown', onPointerDown, true);
     window.removeEventListener('scroll', place, true);
     window.removeEventListener('resize', place);
+    window.removeEventListener('popstate', onPageLeft);
   }
+}
+
+// Back or forward leaves the page the term stands on.
+function onPageLeft() {
+  closePopover({ restoreFocus: false });
 }
 
 // Escape closes this before it closes anything behind it (the record panel's own Escape
