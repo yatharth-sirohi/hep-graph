@@ -1,6 +1,6 @@
 import { normaliseLimitProbe } from './views/limit-probe-model.js';
 import { normaliseCollisionEnergy } from './views/collision-model.js';
-import { normaliseEnergy, normaliseMixing } from './views/oscillation-model.js';
+import { normaliseEnergy, normaliseMixing, readEnergy } from './views/oscillation-model.js';
 import { normaliseFluxPair } from './views/underground-compare.js';
 import { ROUTE_TYPES, isPlainClick, routeOf, routeOfHash, routePath } from './address.js';
 // state.js — the single source of truth for "what is on screen": the route in the
@@ -124,7 +124,7 @@ function parseSearch(search) {
     proton: null,
     // ---- guided tours: the 1-based step, and presenter mode ----
     step: null, present: false,
-    energy: params.has('e') ? normaliseEnergy(params.get('e')) : null,
+    energy: readEnergy(params.get('e')),
     mixingDeg: params.has('th') ? normaliseMixing(params.get('th')) : null,
     keepRatio: params.get('le') === '1',
     undergroundPair: normaliseFluxPair(params.get('uf')),

@@ -166,7 +166,8 @@ const questions = [
    await page.waitForFunction(()=>document.querySelector('#osc-energy')?.value==='2.59');
    await noOverflow();
    await page.goto(`${base}/atlas?e=NaN#/view/beam-section/lbnf`);
-   await page.waitForFunction(()=>document.querySelector('#osc-energy')?.value==='0.6');
+   // No usable energy: the lab opens at this baseline's first maximum.
+   await page.waitForFunction(()=>document.querySelector('#osc-energy')?.value==='2.59');
    assert.equal(await page.locator('#osc-readout').innerText().then(t=>t.includes('NaN')),false);
    await page.goto(`${base}/atlas?e=0.2051#/view/beam-section/lbnf`);
    await page.waitForFunction(()=>document.querySelector('#osc-energy')?.value==='0.21');
