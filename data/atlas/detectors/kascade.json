@@ -66,7 +66,8 @@
   "sources": [
     "src:c2-cr-kascade-grande-official-page",
     "src:c2-cr-kg-knee",
-    "src:kascade-grande-spectrum-2012"
+    "src:kascade-grande-spectrum-2012",
+    "src:kascade-shower-universality-2008"
   ],
   "specs": {
     "altitude": {
@@ -86,14 +87,14 @@
     },
     "area": {
       "approx": false,
-      "confidence": "derived",
+      "confidence": "verified",
       "dimension": "area",
-      "display": "0.04 km² (200 m × 200 m)",
-      "locator": "arXiv:1107.5885, p. 2, introduction (paragraph describing the KASCADE-Grande layout, beside Fig. 1)",
-      "note": "Computed here: 200 m × 200 m = 0.04 km². The sources found give the two sides of the array, not the product.",
-      "quote": "the original KASCADE array covering 200 × 200 m2 with unshielded and shielded detectors",
+      "display": "0.04 km² (40 000 m²)",
+      "locator": "arXiv:0804.4274, the description of the field array",
+      "note": "The paper writes 40.000 m2, with a point between the thousands: 40 000 m², which is 0.04 km². Another paper gives the sides as 200 × 200 m (arXiv:1107.5885).",
+      "quote": "only the field array is of relevance, which extends over an area of 40.000 m2 and consists of 252 detector stations",
       "sources": [
-        "src:c2-cr-kg-knee"
+        "src:kascade-shower-universality-2008"
       ],
       "unit": "km^2",
       "value": 0.04,
