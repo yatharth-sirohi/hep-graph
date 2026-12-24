@@ -286,7 +286,7 @@ so `--check` can find the block again.
 
 ## 8. Final validation counts (addendum §41)
 
-Generated at 2026-12-23 by `scripts/atlas_validation_counts.py`. Every figure below is computed directly from the repository at the moment this ran; nothing here is typed by hand. Run with `--check` to confirm this block still matches the current data.
+Generated at 2026-12-24 by `scripts/atlas_validation_counts.py`. Every figure below is computed directly from the repository at the moment this ran; nothing here is typed by hand. Run with `--check` to confirm this block still matches the current data.
 
 ### 8.1 Entities
 
@@ -304,7 +304,7 @@ Generated at 2026-12-23 by `scripts/atlas_validation_counts.py`. Every figure be
 | Results | 670 |
 | Documents | 184 |
 | Topics | 49 |
-| Sources | 4839 |
+| Sources | 4843 |
 | Local maps | 50 |
 | Geometry features | 368 |
 | Membership rosters | 347 |
@@ -312,11 +312,11 @@ Generated at 2026-12-23 by `scripts/atlas_validation_counts.py`. Every figure be
 
 50 local map(s) drawing 368 feature(s): 219 georeferenced, 101 derived, 42 surveyed, 6 inferred direction. 153 cross-check(s) are re-measured by the validator on every run, 45 entit(y/ies) are admitted as unlocated, and 53 facilit(y/ies) have no local map at all.
 
-Of 4839 sources, 1716 (35%) carry a recorded link-check status (`link_check.last_checked` or `link_check.http_status` is not null); the rest have never been through `python -m hepgraph.atlas.linkcheck`.
+Of 4843 sources, 1719 (35%) carry a recorded link-check status (`link_check.last_checked` or `link_check.http_status` is not null); the rest have never been through `python -m hepgraph.atlas.linkcheck`.
 
 Results by the type their publication used: 207 limit, 164 measurement, 95 technology milestone, 84 observation, 51 precision measurement, 35 evidence, 17 anomaly, 11 first detection, 6 discovery.
 
-Link-check outcomes by HTTP status: 1490 × 200, 15 × no response, 13 × 403, 10 × 503, 6 × 406, 4 × 404.
+Link-check outcomes by HTTP status: 1493 × 200, 15 × no response, 13 × 403, 10 × 503, 6 × 406, 4 × 404.
 
 ### 8.2 Coverage registry, by tier and researched state
 
@@ -336,7 +336,7 @@ Link-check outcomes by HTTP status: 1490 × 200, 15 × no response, 13 × 403, 1
 | Level | Count |
 | --- | ---: |
 | error | 0 |
-| warning | 1907 |
+| warning | 1908 |
 | info | 17 |
 
 ### 8.4 Integration issues (`docs/atlas-worklog/INTEGRATION_ISSUES.md`)

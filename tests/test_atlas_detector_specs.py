@@ -176,7 +176,8 @@ def test_lineup_gained_the_flagships(real: dict) -> None:
 
 
 def _models() -> list[dict]:
-    return [_read(path) for path in sorted((DATA / "models").glob("*.json"))]
+    records = [_read(path) for path in sorted((DATA / "models").glob("*.json"))]
+    return [r for r in records if r["type"] == "detector_model"]  # not the shaft ride's waypoints
 
 
 def _walk_sources(value):
