@@ -52,6 +52,18 @@ export function fluxRange(quantity) {
   return [min * scale, max * scale];
 }
 
+/** A depth as this view writes every one of them, "N m.w.e.", from the stored value; what the
+ * record's own wording adds to the number (about, below, at least, an average, a ±) is kept. */
+export function depthText(quantity) {
+  const value = depthMwe(quantity);
+  if (value == null) return String((quantity && quantity.display) || '');
+  const shown = String(quantity.display || '');
+  const before = /^\s*</.test(shown) ? '< ' : (/minim|at least/i.test(shown) ? 'at least '
+    : (quantity.approx || /^\s*(~|about)/i.test(shown) ? 'about ' : ''));
+  const error = /±\s*(\d+(?:\.\d+)?)/.exec(shown);
+  return `${before}${value}${error ? ` ± ${error[1]}` : ''} m.w.e.${/average/i.test(shown) ? ' (average)' : ''}`;
+}
+
 /** A number as a physicist writes it, to three significant figures: 3.43 × 10⁻⁸ (a plain number between 0.01 and 1000). */
 export function sciText(value, digits = 3) {
   const exponent = Math.floor(Math.log10(value));

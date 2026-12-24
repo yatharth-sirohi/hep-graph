@@ -27,6 +27,12 @@ const output=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/
   assert.match(await page.locator('#ug-compare-math').innerText(),/dimensionless/);
   assert.match(await page.locator('#ug-compare-values').innerText(),/3\.43.*10⁻⁸/s);
   assert.match(await page.locator('.ug-unit-conversion').innerText(),/10,000/);
+  assert.doesNotMatch(await page.locator('.ug-unit-conversion').innerText(),/86,400/,'no day conversion for a flux given per second');
+  // Every depth is written one way, and an uncertainty stays with its power of ten.
+  const depths=await page.locator('.ug-table tbody tr td:nth-child(3)').allInnerTexts();
+  assert(depths.length>10&&depths.every(text=>/^(< |about |at least )?[\d.]+( ± \d+)? m\.w\.e\.( \(average\))?$/.test(text.trim())),depths.join('|'));
+  assert.match(await page.locator('.ug-table').innerText(),/\(3\.432 ± 0\.003\) × 10⁻⁴ m⁻² s⁻¹/);
+  assert.match(await page.locator('.ug-figure .ch-caption').innerText(),/outlines marked A and B/);
   assert.match(await page.locator('#ug-compare-limit').innerText(),/reference surfaces|angular cuts/);
   assert.match(await page.locator('#ug-compare-limit').innerText(),/central values/);
   assert.equal(sources.length,0,'selected sources stay lazy');

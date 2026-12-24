@@ -10,7 +10,7 @@
 
 import { createChart, dataTable, h } from './chart.js';
 import {
-  MUON_FLUX_SCALE, WORKING_TITLE, depthOnlyRows, fluxRange, fluxText, isApproximate, sciText, undergroundData,
+  MUON_FLUX_SCALE, WORKING_TITLE, depthOnlyRows, depthText, fluxRange, fluxText, isApproximate, sciText, undergroundData,
 } from './underground-rows.js';
 import { claimItem, lazyInputs } from './chart-inputs.js';
 import { createFluxComparison } from './underground-compare-ui.js';
@@ -104,8 +104,8 @@ export function mount(ctx) {
       tone: 'measured',
       hollow,
       href: routeHref({ type: 'site', slug: row.slug }),
-      aria: `${row.label}: ${row.depthQuantity.display}; muon flux ${row.fluxQuantity.display}, which is ${fluxText(row.flux)}${hollow ? '; approximate or simulated' : ''}. Opens the site record.`,
-      tip: [row.site.name, `Depth: ${row.depthQuantity.display}`, `Flux: ${row.fluxQuantity.display}`, `= ${fluxText(row.flux)}`, hollow ? 'Approximate or simulated (hollow marker)' : null].filter(Boolean),
+      aria: `${row.label}: ${depthText(row.depthQuantity)}; muon flux ${row.fluxQuantity.display}, which is ${fluxText(row.flux)}${hollow ? '; approximate or simulated' : ''}. Opens the site record.`,
+      tip: [row.site.name, `Depth: ${depthText(row.depthQuantity)}`, `Flux: ${row.fluxQuantity.display}`, `= ${fluxText(row.flux)}`, hollow ? 'Approximate or simulated (hollow marker)' : null].filter(Boolean),
     }));
     const legendItems = [{ shape: 'circle', tone: 'measured', text: 'Measured, as the source publishes it' }];
     if (hasHollow) legendItems.push({ shape: 'circle', tone: 'measured', hollow: true, text: 'Approximate, or a simulation rather than a measurement' });
@@ -126,7 +126,7 @@ export function mount(ctx) {
       chartHost,
       h('p', { class: 'ch-caption' }, [
         h('strong', {}, 'Flux is on a logarithmic axis. '),
-        'Each marker opens its site. ',
+        'Each marker opens its site. The outlines marked A and B are the two sites compared below. ',
         hasHollow ? 'A hollow marker is approximate or simulated. ' : '',
         'No error bars are drawn: the records write their uncertainty as text, not numbers (see Inputs and method). ',
         stacks.length ? `${stacks.map((s) => s.labels.join(', ')).join('; ')} share one depth and nearly one flux, so their markers overlap and their labels are stacked in the order of the markers. ` : '',
@@ -143,7 +143,7 @@ export function mount(ctx) {
         : h('p', { class: 'empty-note' }, 'Every site with a recorded depth in m.w.e. also records a flux.'),
       depthOnly.length ? h('ul', { class: 'entity-list ug-depth-list' }, depthOnly.map((row) => h('li', { class: 'entity-link-with-meta' }, [
         link({ type: 'site', slug: row.slug }, row.site.name),
-        ` — ${row.depthQuantity.display}`,
+        ` — ${depthText(row.depthQuantity)}`,
         row.facility ? [' · ', link({ type: 'facility', slug: row.facility.id.split(':')[1] }, row.facility.name)] : null,
       ].flat()))) : null,
       skipped.length ? h('p', { class: 'ch-note' }, `Not plotted although they record a muon flux: ${skipped.map((entry) => `${entry.site.name} (${entry.reason})`).join('; ')}.`) : null,
@@ -158,7 +158,7 @@ export function mount(ctx) {
       columns: [
         { label: 'Site', header: true, cell: (entry) => link({ type: 'site', slug: entry.row.slug }, entry.row.site.name) },
         { label: 'Laboratory', cell: (entry) => (entry.row.facility ? link({ type: 'facility', slug: entry.row.facility.id.split(':')[1] }, entry.row.facility.name) : '') },
-        { label: 'Depth (m.w.e.)', numeric: true, cell: (entry) => entry.row.depthQuantity.display },
+        { label: 'Depth (m.w.e.)', numeric: true, cell: (entry) => depthText(entry.row.depthQuantity) },
         { label: 'Flux as recorded', cell: (entry) => entry.row.fluxQuantity.display },
         { label: 'Flux (cm⁻² s⁻¹)', numeric: true, cell: (entry) => fluxText(entry.row.flux) },
         { label: 'Marker', cell: (entry) => (entry.hollow ? 'Approximate or simulated (hollow)' : 'Measured (filled)') },
@@ -269,7 +269,7 @@ function inputBlock(entry, prov, sources, link) {
   const depth = claimItem(prov, sources, row.site, '/depth_mwe');
   const flux = claimItem(prov, sources, row.site, '/muon_flux');
   return h('details', { class: 'ch-input' }, [
-    h('summary', {}, `${row.site.name} — ${row.depthQuantity.display}; ${row.fluxQuantity.display}`),
+    h('summary', {}, `${row.site.name} — ${depthText(row.depthQuantity)}; ${row.fluxQuantity.display}`),
     h('p', { class: 'ch-input-line' }, [
       'Plotted at ', h('strong', {}, `${row.depthMwe} m.w.e.`), ' and ', h('strong', {}, fluxText(row.flux)),
       row.fluxQuantity.unit === 'cm^-2 s^-1' ? ' (already in that unit)' : ` (recorded as ${sciText(row.fluxQuantity.value)} ${row.fluxQuantity.unit.replace('^-2', '⁻²').replace('^-1', '⁻¹')})`,

@@ -73,7 +73,7 @@ export function createFluxComparison({entries,prov,loader,link,navigate,onHighli
       const entry=entries.find(item=>item.row.id===row.id);
       const conversion=row.fluxQuantity.unit==='m^-2 s^-1'?' ÷ 10,000':row.fluxQuantity.unit==='m^-2 d^-1'?' ÷ 10,000 ÷ 86,400':null;
       return h('article',{},[h('h4',{},`${['A','B'][i]} · ${row.label}`),h('p',{},`Recorded: ${row.fluxQuantity.display}`),
-        conversion?h('p',{class:'ug-unit-conversion'},`Unit conversion: ${sciText(row.fluxQuantity.value,6)}${conversion} = ${fluxText(row.flux)}. 1 m² = 10,000 cm²; 1 day = 86,400 s.`):null,
+        conversion?h('p',{class:'ug-unit-conversion'},`Unit conversion: ${sciText(row.fluxQuantity.value,6)}${conversion} = ${fluxText(row.flux)}. 1 m² = 10,000 cm²${row.fluxQuantity.unit.includes('d^-1')?'; 1 day = 86,400 s':''}.`):null,
         h('p',{},`Plotted: ${fluxText(row.flux)}. ${entry.hollow?'Approximate or simulated (hollow marker).':'Measured (filled marker).'}`),
         link({type:'site',slug:row.slug},`Open ${row.label}`)]);
     }));
