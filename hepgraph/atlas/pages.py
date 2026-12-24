@@ -67,6 +67,7 @@ VIEW_PAGES = {
 FREE_VIEWS = {
     'compare': ('Compare experiments', 'Two to four experiments side by side: dates, size, energy, place and people, each with its source.'),
     'person': ('Researcher on the Atlas', 'Where the Atlas places one HEP Graph researcher.'),
+    'room': ('Two detectors in one room', 'Two particle detectors side by side at the same scale, with a person, a bus and a building.'),
 }
 RESULTS_STORY, BEAM_SECTION = 'results-story', 'beam-section'
 DEFAULT_SHAFT_SITE = 'snolab-underground-lab'  # views/shaft-model.js DEFAULT_SITE

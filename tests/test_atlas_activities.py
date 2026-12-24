@@ -236,10 +236,12 @@ def test_pages(bundles):
 
 
 def test_activity_rows_are_one_per_line_and_lead_somewhere(bundles):
+    sites = load.load_atlas(DATA).by_type("site")
     text = (JS / "views" / "activity-rows.js").read_text(encoding="utf-8")
     rows = re.findall(r"^  \{ slug: '([a-z-]+)', title: '[^']+', lead: '[^']+', href: '/atlas/([a-z/-]+)' \},$",
                       text, re.M)
     assert rows and len(rows) == text.count("slug:") and ("fire", "view/fire") in rows
-    served = set(models.pages(bundles)) | set(pages.VIEW_PAGES)
+    served = (set(models.pages(bundles)) | set(pages.VIEW_PAGES) | set(pages.shaft_pages(sites))
+              | {f"view/{name}" for name in pages.FREE_VIEWS})
     for _slug, href in rows:
         assert href in served

@@ -1,0 +1,207 @@
+"""Two detectors in one room (models 4.3): the arithmetic and words (room-layout.js, run under
+Node on the built models), its row in the list of things to do, and its page on the server."""
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from hepgraph.atlas import pages
+
+ROOT = Path(__file__).resolve().parent.parent
+JS = ROOT / "static" / "atlas" / "js"
+BUILT = ROOT / "static" / "atlas" / "generated" / "models"
+NODE = shutil.which("node")
+needs_node = pytest.mark.skipif(NODE is None, reason="node is not installed")
+
+
+def _node(body: str, *slugs: str, data=None):
+    """Run `body` with room-layout.js as L and the built bundles of `slugs` as `models`."""
+    script = (
+        "import fs from 'node:fs';\n"
+        f"const L = await import({json.dumps((JS / 'views' / 'room-layout.js').as_uri())});\n"
+        "const input = JSON.parse(fs.readFileSync(0, 'utf8'));\n"
+        "const models = input.models;\n" + body
+    )
+    payload = {"models": [json.loads((BUILT / f"{s}.json").read_text(encoding="utf-8")) for s in slugs], "data": data}
+    result = subprocess.run([NODE, "--no-warnings", "--input-type=module", "-e", script],
+                            input=json.dumps(payload), capture_output=True, text=True, timeout=60)
+    assert result.returncode == 0, result.stderr
+    return json.loads(result.stdout)
+
+
+def _out(expression: str, *slugs: str, data=None):
+    return _node(f"console.log(JSON.stringify({expression}));", *slugs, data=data)
+
+
+@needs_node
+def test_an_address_names_two_different_known_detectors_or_opens_the_picker():
+    known = ["cms", "super-kamiokande", "lz"]
+    cases = ["", "lz,cms", "cms,cms", "cms,nothing", "cms", "cms,lz,cms", ","]
+    got = _out("input.data.cases.map((arg) => L.parsePair(arg, input.data.known))",
+               data={"cases": cases, "known": known})
+    assert got == [["cms", "super-kamiokande"], ["lz", "cms"], None, None, None, None, None]
+
+
+@needs_node
+@pytest.mark.parametrize("width, square", [(3, 1), (59, 1), (60, 10), (599, 10), (600, 100), (1200, 100), (60000, 1000)])
+def test_the_floor_square_is_the_largest_that_gives_six_across(width, square):
+    assert _out("L.gridSquare(input.data)", data=width) == square
+
+
+@needs_node
+@pytest.mark.parametrize("pair", [("cms", "super-kamiokande"), ("atlas", "lz"), ("icecube", "juno"),
+                                  ("katrin", "cms"), ("xenon10", "exo-200")])
+def test_the_two_stand_on_one_floor_side_by_side_with_the_figures_clear_of_both(pair):
+    got = _out("L.roomLayout(models[0], models[1])", *pair)
+    bundles = [json.loads((BUILT / f"{s}.json").read_text(encoding="utf-8")) for s in pair]
+    widths = [b["bounds"]["max"][0] - b["bounds"]["min"][0] for b in bundles]
+    left, right = got["boxes"]
+    assert right["min"][0] - left["max"][0] == pytest.approx(max(2, 0.05 * max(widths)))
+    for bundle, box, offset in zip(bundles, got["boxes"], got["offsets"]):
+        for i in range(3):  # nothing is scaled: the box is the bundle's own, moved
+            assert box["max"][i] - box["min"][i] == pytest.approx(bundle["bounds"]["max"][i] - bundle["bounds"]["min"][i])
+        if bundle["template"] in ("string-array", "surface-array"):
+            assert offset[1] == 0  # the surface stays the floor: an array keeps its depth
+        else:
+            assert box["min"][1] == pytest.approx(0, abs=1e-9)
+    standing = [box for box, b in zip(got["boxes"], bundles) if not b["template"].endswith("-array")]
+    front = max(box["max"][2] for box in standing)
+    bus, person, building = (got["places"][k] for k in ("bus", "person", "building"))
+    assert person[2] - 0.15 > front and person[1] == 0
+    assert bus[2] - 1.25 > front
+    if got["figuresDefault"]:
+        assert person[0] + 0.25 < bus[0] - 6  # beside the bus, not inside it
+    assert all(building[2] + 7.5 < box["min"][2] for box in standing if box["min"][0] - 7.5 < building[0] < box["max"][0] + 7.5)
+
+
+@needs_node
+def test_the_sizes_are_said_from_the_bundles_and_the_ratio_from_the_drawn_heights():
+    got = _out("[L.sizeSentence(models[0]), L.sizeSentence(models[1]), L.ratioSentence(models[0], models[1]),"
+               " L.roomTitle(models[0], models[1])]", "cms", "super-kamiokande")
+    bundles = [json.loads((BUILT / f"{s}.json").read_text(encoding="utf-8")) for s in ("cms", "super-kamiokande")]
+    cms, sk = (b["bounds"]["max"][1] - b["bounds"]["min"][1] for b in bundles)
+    assert got == ["CMS is 21.6 m long and 14.6 m across.",
+                   "Super-Kamiokande is 39.3 m across and 41.4 m tall.",
+                   f"Super-Kamiokande is {sk / cms:.1f} times as tall as CMS.",
+                   "CMS and Super-Kamiokande in one room"]
+
+
+@needs_node
+def test_an_outline_of_one_part_names_the_part_and_a_whole_one_does_not():
+    slugs = ("xenonnt", "babar", "hawc", "aleph", "minos-far-detector", "cms")
+    got = _out("models.map((m) => L.subjectName(m))", *slugs)
+    assert got == ["XENONnT (its water tank)", "BaBar (its drift chamber)",
+                   "the HAWC water-Cherenkov array (one water tank of 300)", "ALEPH", "MINOS far detector", "CMS"]
+    # every single-part outline says what it draws, unless it draws the whole
+    every = [p.stem for p in BUILT.glob("*.json") if p.stem != "index"]
+    for slug, (part, name, level) in zip(every, _out(
+            "models.map((m) => [L.drawnPart(m), m.layers[0].name, m.level])", *every)):
+        if part is not None:
+            assert level == "shell", slug
+        elif level == "shell":
+            assert re.search(r"whole|outline|planes|strings", name, re.I), (slug, name)
+
+
+@needs_node
+def test_an_array_under_the_ice_says_how_deep_and_compares_depth():
+    got = _out("[L.depthNote(models[0]), L.depthNote(models[1]), L.ratioSentence(models[0], models[1])]",
+               "icecube", "lz")
+    assert got[0] == "The IceCube in-ice array lies under the ice. Its top is 1,450 m down."
+    assert got[1] is None
+    assert got[2].startswith("The IceCube in-ice array reaches ") and got[2].endswith(" times as far down as LZ is tall.")
+    wide = _out("L.ratioSentence(models[0], models[1])", "pierre-auger-observatory", "cms")
+    assert " times as wide as CMS." in wide  # a ground array's height is one station's
+
+
+@needs_node
+@pytest.mark.parametrize("pair", [("hawc", "exo-200"), ("xenon10", "swgo")])
+def test_an_outline_of_one_tank_stands_on_the_floor_like_any_other(pair):
+    """It is an array's template, but one tank is drawn: the figures keep clear of it, and
+    heights are compared, not widths."""
+    got = _out("[L.roomLayout(models[0], models[1]), L.ratioSentence(models[0], models[1])]", *pair)
+    layout, ratio = got
+    bus = layout["places"]["bus"]
+    assert bus[2] - 1.25 > max(box["max"][2] for box in layout["boxes"])
+    assert " times as tall as " in ratio
+
+
+@needs_node
+def test_no_model_is_hidden_behind_a_figure_or_behind_the_other_one():
+    """Every pair of built models that brings the bus and the building: seen along the direction
+    of the home view (views/room.js VIEW_FROM), no model's front is mostly behind a figure or
+    behind the other model. (Spread arrays are far larger than anything that could hide them.)"""
+    view = re.search(r"VIEW_FROM = \[([^\]]+)\]", (JS / "views" / "room.js").read_text(encoding="utf-8"))[1]
+    every = sorted(p.stem for p in BUILT.glob("*.json") if p.stem != "index")
+    hidden = _node("""
+const D = input.data.view, sizes = {person: [0.5, 1.8, 0.3], bus: [12, 3, 2.5], building: [15, 30, 15]};
+const behind = (p, box) => { let lo = 0, hi = Infinity; for (let i = 0; i < 3; i++) {
+  const a = (box.min[i] - p[i]) / D[i], b = (box.max[i] - p[i]) / D[i];
+  lo = Math.max(lo, Math.min(a, b)); hi = Math.min(hi, Math.max(a, b)); } return lo <= hi; };
+const out = [];
+for (const a of models) for (const b of models) {
+  if (a === b) continue;
+  const l = L.roomLayout(a, b);
+  if (!l.figuresDefault) continue;
+  [a, b].forEach((m, k) => {
+    const box = l.boxes[k];
+    if (box.max[0] - box.min[0] > 50) return;
+    const figures = Object.entries(sizes).map(([id, [w, h, d]]) => { const [x, y, z] = l.places[id];
+      return {min: [x - w / 2, y, z - d / 2], max: [x + w / 2, y + h, z + d / 2]}; });
+    const points = [0.1, 0.5, 0.9].flatMap((u) => [0.1, 0.5, 0.9].map((v) => [
+      box.min[0] + u * (box.max[0] - box.min[0]), box.min[1] + v * (box.max[1] - box.min[1]), box.max[2]]));
+    const n = points.filter((p) => [...figures, l.boxes[1 - k]].some((c) => behind(p, c))).length;
+    if (n > points.length * 0.4) out.push([a.slug, b.slug, m.slug, n]);
+  });
+}
+console.log(JSON.stringify(out.slice(0, 10)));""", *every, data={"view": [float(v) for v in view.split(",")]})
+    assert hidden == []
+
+
+@needs_node
+def test_the_table_and_the_notes_say_where_the_drawing_is_larger_or_differs():
+    rows = _out("L.sizeRows(models[0], models[1])", "atlas", "cms")
+    bounds = json.loads((BUILT / "cms.json").read_text(encoding="utf-8"))["bounds"]
+    drawn = bounds["max"][2] - bounds["min"][2]
+    assert rows[0] == ["Size, from the sources", "44 m long, 25 m across", "21.6 m long, 14.6 m across"]
+    assert rows[3][2] == f"{float(f'{drawn:.3g}'):g} m"
+    notes = _out("[L.roomNotes(models[0]), L.roomNotes(models[1])]", "atlas", "cms")
+    assert any(n.startswith("ATLAS: The 2008 detector paper gives 44 m") for n in notes[0])  # DECISIONS 2
+    assert any("beyond the stated size" in n for n in notes[1])
+    assert any("faint parts" in n for n in notes[1])
+
+
+@needs_node
+def test_a_drawing_that_adds_a_wall_to_the_size_given_says_so():
+    notes = _out("[L.roomNotes(models[0]), L.roomNotes(models[1])]", "reno", "xenonnt")
+    assert any("drawing adds the wall" in n for n in notes[0])
+    assert not any("drawing adds the wall" in n for n in notes[1])
+
+
+@needs_node
+def test_the_list_of_things_to_do_has_the_row_of_the_room():
+    script = (f"const M = await import({json.dumps((JS / 'views' / 'activity-rows.js').as_uri())});"
+              "console.log(JSON.stringify(M.ACTIVITY_ROWS));")
+    out = subprocess.run([NODE, "--input-type=module", "-e", script], capture_output=True, text=True, check=True)
+    row = next(r for r in json.loads(out.stdout) if r["slug"] == "room")
+    assert row["href"] == "/atlas/view/room" and row["title"] == "Two detectors in one room" and row["lead"]
+
+
+@pytest.mark.parametrize("key", ["view/room", "view/room/cms,lz", "view/room/cms,cms"])
+def test_the_room_opens_on_the_server_and_is_not_offered_to_search_engines(tmp_path, key):
+    page = pages.PageIndex(tmp_path / "none.json").find(key, {})
+    assert (page.status, page.index, page.title) == (200, False, "Two detectors in one room")
+
+
+def test_nothing_of_the_room_is_fetched_before_it_is_opened():
+    """registry.js may import it only on demand; no start-up module imports its files."""
+    for path in JS.rglob("*.js"):
+        text = path.read_text(encoding="utf-8")
+        static = re.findall(r"^(?:import|export)\b[^;]*?from\s+'([^']+)'", text, re.M | re.S)
+        if path.name not in ("room.js", "room-layout.js"):
+            assert not any(name.endswith(("/room.js", "/room-layout.js")) for name in static), path
+    assert "load: () => import('./room.js')" in (JS / "views" / "registry.js").read_text(encoding="utf-8")
