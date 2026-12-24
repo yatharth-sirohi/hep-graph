@@ -596,6 +596,11 @@ record. Everything is in metres and already added up: the viewer converts nothin
 }
 ```
 
+`draws` (only when the model says it) is `whole`, `outer_structure`,
+`main_volume` or `part`, in the bundle and in the model's index row; a lone
+`support` layer that is a whole outline then carries `role_words`, said instead of
+its role's label. A `strings` or `ground_units` geom may carry `unit_word`.
+
 `envelope` is `{geom, facts}` or null, and `size_note` is what the notes of the
 envelope's written-out numbers say (a disagreement with the Atlas record), or
 null. `muon_loss` is `{gev, quantity}` or null. A `field` entry is `{id, region,
