@@ -189,6 +189,14 @@ STATE_PRECEDENCE: tuple[str, ...] = (
     'commissioning', 'construction', 'approved', 'proposed', 'planned',
 )
 STATE_RANK: dict[str, int] = {status: len(STATE_PRECEDENCE) - i for i, status in enumerate(STATE_PRECEDENCE)}
+# A site's history is the union of what stands in it, which is not a tie inside one record:
+# a hall with one experiment running is in use, whatever the others have done. Highest first.
+SITE_STATE_PRECEDENCE: tuple[str, ...] = (
+    'active', 'commissioning', 'upgrade', 'construction', 'shutdown', 'completed',
+    'decommissioned', 'cancelled', 'approved', 'proposed', 'planned',
+)
+SITE_STATE_RANK: dict[str, int] = {
+    status: len(SITE_STATE_PRECEDENCE) - i for i, status in enumerate(SITE_STATE_PRECEDENCE)}
 # A3: the hull covers the selection but no interval does.
 UNRECORDED = 'unrecorded'
 

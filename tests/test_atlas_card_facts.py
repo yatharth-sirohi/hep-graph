@@ -388,3 +388,13 @@ def test_labels_read_as_english(cards):
     assert not [t for t in labels if re.search(r" in (United |Netherlands|Philippines)", t)]
     # Names keep every capital; a detector not yet built has not "stood" anywhere.
     assert not [t for t in labels if re.match(r"(low Background|nuclear Track|technical Run)|places? it has stood", t)]
+
+
+def test_a_site_with_an_experiment_running_is_not_shut_down(built):
+    # SNOLAB holds DEAP-3600, NEWS-G, PICO-40L and SuperCDMS; one paused experiment
+    # (SNO+) must not close the laboratory.
+    site = built["atlas.json"]["sites"]["site:snolab-underground-lab"]
+    december_2026 = (2026 - 1950) * 12 + 11
+    statuses = [status for m0, m1, status, _ in site["state_segments"] if m0 <= december_2026 <= m1]
+    assert statuses == ["active"], site["state_segments"]
+    assert "upgrade" not in {status for m0, m1, status, _ in site["state_segments"] if m0 >= (2014 - 1950) * 12}
