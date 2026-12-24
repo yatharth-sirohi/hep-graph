@@ -77,6 +77,7 @@ const search = createMatcher([
   entry('facility', 'indio', 'Indio Mine', 'Laboratory \u00b7 US'),
   entry('institution', 'jad', 'Jaduguda', 'Institute \u00b7 IN'),
   entry('view', 'model', '3D model of the ice cube'),
+  entry('detector', 'array', 'IceCube in-ice array', 'Ice cherenkov', ['IceCube']),
   entry('site', 'hall', 'CMS experiment cavern'),
   entry('experiment', 'spread', 'DarkQuest', 'Particle search at an accelerator'),
 ]);

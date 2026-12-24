@@ -283,7 +283,8 @@ export function createMatcher(entries, related = new Map()) {
     if (!matched.length && squeezed === undefined) return null;
     const complete = matched.length === wordVariants.length || squeezed !== undefined;
     const level = matched.length ? Math.max(...matched.map((l) => l.level)) : 0;
-    const quality = matched.reduce((sum, l) => sum + l.quality, 0);
+    // The whole name, typed apart or run together, is as good as a word typed whole.
+    const quality = squeezed === undefined ? matched.reduce((sum, l) => sum + l.quality, 0) : 0;
     let tier;
     if (complete && phrase) {
       if (row.ownKeys.includes(phrase)) tier = 0;
