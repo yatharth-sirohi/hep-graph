@@ -354,12 +354,14 @@ export async function mount(ctx) {
     h('p', { class: 'dc-note' }, 'fb\u207b\u00b9 (inverse femtobarn) measures how much data has been collected: twice as many means about twice as many collisions.'),
   ]);
 
+  const observation = data.stages.find((row) => row.id === 'atlas-all');
+
   const omitted = h('section', { class: 'dc-left', 'aria-labelledby': 'dc-left-head' }, [
     h('h3', { id: 'dc-left-head' }, 'What this leaves out'),
     h('ul', {}, [
       'One channel only (two Z bosons decaying to four electrons or muons). The discovery combined several channels, which is how ATLAS and CMS reached five.',
       'Counting in one window. The real analyses fit the whole shape of the mass distribution, and weigh events by how well they were measured, so they do better than counting.',
-      'The look-elsewhere effect. A bump could turn up at any mass, so a chance bump somewhere is more likely than one at a mass chosen beforehand. ATLAS quotes 5.9 \u03c3 at its mass and about 5.1 \u03c3 allowing for that.',
+      `The look-elsewhere effect. A bump could turn up at any mass, so a chance bump somewhere is more likely than one at a mass chosen beforehand. ATLAS reports ${observation.sigma.toFixed(1)} \u03c3 at its mass and about ${observation.global_sigma.toFixed(1)} \u03c3 allowing for that, over masses from 110 to 600 GeV.`,
       'The window and the mass here are chosen knowing where the answer is.',
       'Systematic uncertainties: the expected background is treated as exactly known. It is not.',
       'Looking after every new event, as this page does, gives chance more tries at a high number. A real analysis fixes its plan before looking.',
@@ -398,6 +400,8 @@ export async function mount(ctx) {
       row('Data, 2011', 'lumi_7tev'), row('Data, 2012', 'lumi_8tev'), row('Window half-width', 'window_half'),
       row('Higgs mass', 'higgs_mass'), row('Mass resolution, four muons', 'resolution_4mu'),
       row('two electrons then two muons', 'resolution_2e2mu'), row('two muons then two electrons', 'resolution_2mu2e'), row('four electrons', 'resolution_4e'),
+      h('li', {}, [`Significance allowing for the look-elsewhere effect: ${observation.global_sigma} \u03c3. `, h('q', {}, observation.global_quote),
+        ' (arXiv:1207.7214, section 9) ', link(observation.sources[0], 'paper')]),
     ]),
     h('p', {}, `Added up: ${p.signalInWindow.toFixed(2)} signal and ${p.backgroundInWindow.toFixed(2)} background events expected in the window for ${lumiText(p.lumi)} fb\u207b\u00b9. `
       + `Our assumptions: both grow in step with the data; the background is flat from ${MASS_LO} to ${MASS_HI} GeV; the signal is a Gaussian of width ${p.sigma.toFixed(1)} GeV `

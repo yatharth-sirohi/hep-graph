@@ -1734,6 +1734,11 @@ def _discovery(record: dict) -> _Reader:
                 reader.error('model-dimension', ('stages', n, key), 'a significance is a positive number')
         if 'expected' in stage and not _text(stage.get('expected_quote')) and str(stage['expected']) not in stage['quote']:
             reader.error('model-quote', ('stages', n), 'an `expected` significance needs `expected_quote`')
+        if 'global_sigma' in stage:
+            if not (_number(stage['global_sigma']) and stage['global_sigma'] > 0):
+                reader.error('model-dimension', ('stages', n, 'global_sigma'), 'a significance is a positive number')
+            elif f"{stage['global_sigma']:g}" not in _text(stage.get('global_quote')):
+                reader.error('model-quote', ('stages', n), 'a `global_sigma` needs a `global_quote` that holds it')
         if not all(_text(stage.get(key)) for key in ('id', 'experiment', 'what', 'when')):
             reader.error('model-type', ('stages', n), 'a stage needs `id`, `experiment`, `what` and `when`')
     return reader

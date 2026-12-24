@@ -157,6 +157,7 @@ def test_every_number_is_quoted_and_cited() -> None:
         assert f"{row['sigma']:g}" in row["quote"] or f"{row['sigma']:.1f}" in row["quote"], key
         if "expected" in row:
             assert f"{row['expected']}" in row.get("expected_quote", "") + row["quote"], key
+    assert f"{stages['atlas-all']['global_sigma']}" in stages["atlas-all"]["global_quote"]
     for key, result in (("atlas-all", "atlas-higgs-observation-2012"), ("cms-all", "cms-higgs-boson-observation-2012")):
         record = _record("results", result)
         assert record["significance"]["value"].startswith(f"{stages[key]['sigma']}σ")
@@ -184,5 +185,7 @@ def test_the_validator_asks_for_the_quotes() -> None:
     broken["stages"][0]["sigma"] = -1
     rules = [rule for rule, *_ in models._discovery(broken).problems]
     assert "model-quote" in rules and "model-dimension" in rules
+    broken["stages"][4]["global_quote"] = "no number here"
+    assert "model-quote" in [rule for rule, *_ in models._discovery(broken).problems]
     del broken["facts"]["zz_4e"]
     assert [rule for rule, *_ in models._discovery(broken).problems] == ["model-type"]
