@@ -1378,7 +1378,7 @@ def test_no_built_model_says_inside_without_a_sourced_wall(atlas):
     as "inside" ("6.3 m inside" in the list of parts)."""
     said = 0
     for slug, rec in sorted(atlas.models.items()):
-        if rec.get("type") == "flux_waypoints":
+        if rec.get("type") != "detector_model":  # the shaft ride, the zoom and the ride: lengths only
             continue
         out = models.resolve(rec, atlas.get(f"detector:{slug}"), atlas.get)
         by_id = {row["id"]: row for row in out["layers"]}

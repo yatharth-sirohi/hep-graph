@@ -4,6 +4,7 @@
    state, never on a number of milliseconds, and nothing is asserted about frame rate.
    HEP_ONLY="words" runs only the checks whose name holds them. */
 const assert = require('node:assert/strict');
+const { clickMenu } = require('./browser_support/atlas_shell.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium, webkit, firefox } = require('playwright');
@@ -255,7 +256,7 @@ const noWebGL = () => {
   await record('Save image: a picture of each ride with its words and sources', async (open) => {
     for (const [route, name] of [['/atlas/view/ride/lhc?rs=5', 'lhc'], ['/atlas/view/ride/numi~1?rs=3', 'nova']]) {
       const page = await open(route);
-      await page.locator('#export-btn').click();
+      await clickMenu(page, '#export-btn'); // Save image is in the header's Menu
       await page.waitForFunction(() => document.querySelector('.export-download')?.disabled === false
         && window.__hepAtlasExport?.last?.title === 'Ride the beam');
       const promised = page.waitForEvent('download');
