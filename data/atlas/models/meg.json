@@ -1,0 +1,399 @@
+{
+  "configuration": {
+    "sources": [
+      "src:meg-detector-paper-2013"
+    ],
+    "text": "One part, not the whole detector: the coils of the COBRA magnet of the positron spectrometer."
+  },
+  "detector_id": "detector:meg",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The centre of the COBRA magnet"
+  },
+  "layers": [
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "0.8 mm",
+          "locator": "arXiv:1303.2348, Table 2, parameters of the COBRA magnet",
+          "note": "z coordinate of the coil centre.",
+          "quote": "Super 699.1 711.6 240.3 0.8",
+          "sources": [
+            "src:meg-detector-paper-2013"
+          ],
+          "unit": "mm",
+          "value": 0.8,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "699.1 mm",
+          "locator": "arXiv:1303.2348, Table 2, parameters of the COBRA magnet",
+          "note": "",
+          "quote": "Super 699.1 711.6 240.3 0.8",
+          "sources": [
+            "src:meg-detector-paper-2013"
+          ],
+          "unit": "mm",
+          "value": 699.1,
+          "verified_at": "2026-12-22"
+        },
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "711.6 mm",
+          "locator": "arXiv:1303.2348, Table 2, parameters of the COBRA magnet",
+          "note": "",
+          "quote": "Super 699.1 711.6 240.3 0.8",
+          "sources": [
+            "src:meg-detector-paper-2013"
+          ],
+          "unit": "mm",
+          "value": 711.6,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "240.3 mm",
+          "locator": "arXiv:1303.2348, Table 2, parameters of the COBRA magnet",
+          "note": "",
+          "quote": "Super 699.1 711.6 240.3 0.8",
+          "sources": [
+            "src:meg-detector-paper-2013"
+          ],
+          "unit": "mm",
+          "value": 240.3,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "central-coil",
+      "name": "Central coil",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "The innermost coil, where the magnetic field is strongest."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "235 mm",
+          "locator": "arXiv:1303.2348, Table 2, parameters of the COBRA magnet",
+          "note": "z coordinate of the coil centre.",
+          "quote": "Super 809.1 820.6 110.4 ±235",
+          "sources": [
+            "src:meg-detector-paper-2013"
+          ],
+          "unit": "mm",
+          "value": 235,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "809.1 mm",
+          "locator": "arXiv:1303.2348, Table 2, parameters of the COBRA magnet",
+          "note": "",
+          "quote": "Super 809.1 820.6 110.4 ±235",
+          "sources": [
+            "src:meg-detector-paper-2013"
+          ],
+          "unit": "mm",
+          "value": 809.1,
+          "verified_at": "2026-12-22"
+        },
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "820.6 mm",
+          "locator": "arXiv:1303.2348, Table 2, parameters of the COBRA magnet",
+          "note": "",
+          "quote": "Super 809.1 820.6 110.4 ±235",
+          "sources": [
+            "src:meg-detector-paper-2013"
+          ],
+          "unit": "mm",
+          "value": 820.6,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "110.4 mm",
+          "locator": "arXiv:1303.2348, Table 2, parameters of the COBRA magnet",
+          "note": "",
+          "quote": "Super 809.1 820.6 110.4 ±235",
+          "sources": [
+            "src:meg-detector-paper-2013"
+          ],
+          "unit": "mm",
+          "value": 110.4,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "gradient-coils",
+      "name": "Gradient coils",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A wider pair of coils that shape the field so that it weakens away from the middle."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "405.4 mm",
+          "locator": "arXiv:1303.2348, Table 2, parameters of the COBRA magnet",
+          "note": "z coordinate of the coil centre.",
+          "quote": "Super 919.1 929.5 189.9 ±405.4",
+          "sources": [
+            "src:meg-detector-paper-2013"
+          ],
+          "unit": "mm",
+          "value": 405.4,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "919.1 mm",
+          "locator": "arXiv:1303.2348, Table 2, parameters of the COBRA magnet",
+          "note": "",
+          "quote": "Super 919.1 929.5 189.9 ±405.4",
+          "sources": [
+            "src:meg-detector-paper-2013"
+          ],
+          "unit": "mm",
+          "value": 919.1,
+          "verified_at": "2026-12-22"
+        },
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "929.5 mm",
+          "locator": "arXiv:1303.2348, Table 2, parameters of the COBRA magnet",
+          "note": "",
+          "quote": "Super 919.1 929.5 189.9 ±405.4",
+          "sources": [
+            "src:meg-detector-paper-2013"
+          ],
+          "unit": "mm",
+          "value": 929.5,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "189.9 mm",
+          "locator": "arXiv:1303.2348, Table 2, parameters of the COBRA magnet",
+          "note": "",
+          "quote": "Super 919.1 929.5 189.9 ±405.4",
+          "sources": [
+            "src:meg-detector-paper-2013"
+          ],
+          "unit": "mm",
+          "value": 189.9,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "inner-end-coils",
+      "name": "End coils, inner section",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "magnet",
+      "shape": "tube",
+      "what": "The inner section of the widest superconducting coils."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "874.95 mm",
+          "locator": "arXiv:1303.2348, Table 2, parameters of the COBRA magnet",
+          "note": "z coordinate of the coil centre.",
+          "quote": "Super 919.1 929.5 749.2 ±874.95",
+          "sources": [
+            "src:meg-detector-paper-2013"
+          ],
+          "unit": "mm",
+          "value": 874.95,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "919.1 mm",
+          "locator": "arXiv:1303.2348, Table 2, parameters of the COBRA magnet",
+          "note": "",
+          "quote": "Super 919.1 929.5 749.2 ±874.95",
+          "sources": [
+            "src:meg-detector-paper-2013"
+          ],
+          "unit": "mm",
+          "value": 919.1,
+          "verified_at": "2026-12-22"
+        },
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "929.5 mm",
+          "locator": "arXiv:1303.2348, Table 2, parameters of the COBRA magnet",
+          "note": "",
+          "quote": "Super 919.1 929.5 749.2 ±874.95",
+          "sources": [
+            "src:meg-detector-paper-2013"
+          ],
+          "unit": "mm",
+          "value": 929.5,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "749.2 mm",
+          "locator": "arXiv:1303.2348, Table 2, parameters of the COBRA magnet",
+          "note": "",
+          "quote": "Super 919.1 929.5 749.2 ±874.95",
+          "sources": [
+            "src:meg-detector-paper-2013"
+          ],
+          "unit": "mm",
+          "value": 749.2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "outer-end-coils",
+      "name": "End coils, outer section",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "magnet",
+      "shape": "tube",
+      "what": "The outer section of the widest superconducting coils."
+    },
+    {
+      "at": {
+        "z": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1190 mm",
+          "locator": "arXiv:1303.2348, Table 2, parameters of the COBRA magnet",
+          "note": "z coordinate of the coil centre.",
+          "quote": "Resistive 2210 2590 265 ±1190",
+          "sources": [
+            "src:meg-detector-paper-2013"
+          ],
+          "unit": "mm",
+          "value": 1190,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "axis": "z",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2210 mm",
+          "locator": "arXiv:1303.2348, Table 2, parameters of the COBRA magnet",
+          "note": "",
+          "quote": "Resistive 2210 2590 265 ±1190",
+          "sources": [
+            "src:meg-detector-paper-2013"
+          ],
+          "unit": "mm",
+          "value": 2210,
+          "verified_at": "2026-12-22"
+        },
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2590 mm",
+          "locator": "arXiv:1303.2348, Table 2, parameters of the COBRA magnet",
+          "note": "",
+          "quote": "Resistive 2210 2590 265 ±1190",
+          "sources": [
+            "src:meg-detector-paper-2013"
+          ],
+          "unit": "mm",
+          "value": 2590,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "265 mm",
+          "locator": "arXiv:1303.2348, Table 2, parameters of the COBRA magnet, compensation coils: length (mm) and z coordinate (mm)",
+          "note": "",
+          "quote": "265 ±1190",
+          "sources": [
+            "src:meg-detector-paper-2013"
+          ],
+          "unit": "mm",
+          "value": 265,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "compensation-coils",
+      "name": "Compensation coils",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "magnet",
+      "shape": "tube",
+      "what": "Large ordinary coils that cancel stray field where the light sensors of the gamma-ray detector sit."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Liquid-xenon detector, drift chambers and timing counters",
+      "reason": "The outline shows one part, the magnet coils."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "meg",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

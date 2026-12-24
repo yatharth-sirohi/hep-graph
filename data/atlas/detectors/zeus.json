@@ -62,9 +62,56 @@
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
-    "src:colliders-historical-zeus-inspire-experiment-record"
+    "src:colliders-historical-zeus-inspire-experiment-record",
+    "src:zeus-data-preservation-2016"
   ],
-  "specs": {},
+  "specs": {
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "11 m",
+      "locator": "arXiv:1607.01898, description of the ZEUS detector",
+      "note": "Whole detector. The paper prints 12 m × 11 m × 20 m without saying which is width, height and length; this is taken as the height, in the order printed.",
+      "quote": "It had a size of 12 m × 11 m × 20 m and a weight of 3600 tons.",
+      "sources": [
+        "src:zeus-data-preservation-2016"
+      ],
+      "unit": "m",
+      "value": 11,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "20 m",
+      "locator": "arXiv:1607.01898, description of the ZEUS detector",
+      "note": "Whole detector. The paper prints 12 m × 11 m × 20 m without saying which is width, height and length; this is taken as the length, in the order printed.",
+      "quote": "It had a size of 12 m × 11 m × 20 m and a weight of 3600 tons.",
+      "sources": [
+        "src:zeus-data-preservation-2016"
+      ],
+      "unit": "m",
+      "value": 20,
+      "verified_at": "2026-12-22"
+    },
+    "width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "12 m",
+      "locator": "arXiv:1607.01898, description of the ZEUS detector",
+      "note": "Whole detector. The paper prints 12 m × 11 m × 20 m without saying which is width, height and length; this is taken as the width, in the order printed.",
+      "quote": "It had a size of 12 m × 11 m × 20 m and a weight of 3600 tons.",
+      "sources": [
+        "src:zeus-data-preservation-2016"
+      ],
+      "unit": "m",
+      "value": 12,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "completed",
   "subsystems": [],
   "summary": {

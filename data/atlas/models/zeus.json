@@ -1,0 +1,45 @@
+{
+  "configuration": {
+    "sources": [
+      "src:zeus-data-preservation-2016"
+    ],
+    "text": "ZEUS at HERA: the overall size of the detector. The source does not say which of its three figures is the length."
+  },
+  "detector_id": "detector:zeus",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the whole detector"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "detector",
+      "name": "Whole detector",
+      "role": "support",
+      "shape": "box",
+      "what": "The box that the whole detector fits in."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Calorimeter, tracking chambers, coil and iron yoke",
+      "reason": "Only the overall size is drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "zeus",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

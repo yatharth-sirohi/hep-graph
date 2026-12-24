@@ -1,0 +1,82 @@
+{
+  "configuration": {
+    "sources": [
+      "src:mark-ii-slc-detector-paper-1989"
+    ],
+    "text": "One part, not the whole detector: the magnet coil of Mark II as upgraded for the SLC."
+  },
+  "detector_id": "detector:mark-ii",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the coil"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "405 cm",
+          "locator": "Nucl. Instrum. Meth. A281 (1989) 55, section 4",
+          "note": "",
+          "quote": "The solenoid is 405 cm long, with inner and outer radii of 156 cm and 171 cm, respectively.",
+          "sources": [
+            "src:mark-ii-slc-detector-paper-1989"
+          ],
+          "unit": "cm",
+          "value": 405,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "156 cm",
+          "locator": "Nucl. Instrum. Meth. A281 (1989) 55, section 4",
+          "note": "",
+          "quote": "The solenoid is 405 cm long, with inner and outer radii of 156 cm and 171 cm, respectively.",
+          "sources": [
+            "src:mark-ii-slc-detector-paper-1989"
+          ],
+          "unit": "cm",
+          "value": 156,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "171 cm",
+          "locator": "Nucl. Instrum. Meth. A281 (1989) 55, section 4",
+          "note": "",
+          "quote": "The solenoid is 405 cm long, with inner and outer radii of 156 cm and 171 cm, respectively.",
+          "sources": [
+            "src:mark-ii-slc-detector-paper-1989"
+          ],
+          "unit": "cm",
+          "value": 171,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "solenoid",
+      "name": "Magnet coil",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A coil of aluminium conductor that makes the magnetic field which bends the paths of charged particles."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Drift chamber, calorimeters and muon system",
+      "reason": "The outline shows one part, whose whole size is printed."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "mark-ii",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

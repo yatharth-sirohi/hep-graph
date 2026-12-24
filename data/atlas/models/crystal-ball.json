@@ -1,0 +1,70 @@
+{
+  "configuration": {
+    "sources": [
+      "src:hadron2-a2-crystal-ball-page"
+    ],
+    "text": "The sphere of sodium iodide crystals, as described for its later use at Mainz."
+  },
+  "detector_id": "detector:crystal-ball",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The centre of the ball"
+  },
+  "layers": [
+    {
+      "dims": {
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "25.3 cm",
+          "locator": "A2 Collaboration, Crystal Ball detector page",
+          "note": "",
+          "quote": "The counters are arranged in a spherical shell with an inner radius of 25.3 cm and an outer radius of 66.0 cm.",
+          "sources": [
+            "src:hadron2-a2-crystal-ball-page"
+          ],
+          "unit": "cm",
+          "value": 25.3,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "66.0 cm",
+          "locator": "A2 Collaboration, Crystal Ball detector page",
+          "note": "",
+          "quote": "The counters are arranged in a spherical shell with an inner radius of 25.3 cm and an outer radius of 66.0 cm.",
+          "sources": [
+            "src:hadron2-a2-crystal-ball-page"
+          ],
+          "unit": "cm",
+          "value": 66.0,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "crystals",
+      "name": "Sodium iodide crystal shell",
+      "role": "em_calorimeter",
+      "shape": "sphere",
+      "what": "Crystals that give off light when a particle deposits energy in them, to measure that energy."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Beam openings",
+      "reason": "The openings for the beam are not drawn."
+    },
+    {
+      "name": "Tracking chambers and endcaps",
+      "reason": "Only the crystal ball is drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "crystal-ball",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}
