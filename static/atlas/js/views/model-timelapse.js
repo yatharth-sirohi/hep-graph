@@ -160,9 +160,11 @@ export function createTimelapse({ bundle, loadSources, reducedMotion, onChange, 
       `${NO_DATE}, so shown with the last dated step: ${undated.map((l) => l.name).join('; ')}.`) : null,
   ]);
 
-  function summary() {
+  /** `spoken` carries the counts too: on screen they stand beside their marks. */
+  function summary(spoken = false) {
     const shown = visibleAt(bundle, month).size;
-    const counted = tallies.map((t) => ` ${countAt(t.count, month)} of ${t.count.total} ${t.count.word}.`);
+    const counted = spoken
+      ? tallies.map((t) => ` ${countAt(t.count, month)} of ${t.count.total} ${t.count.word}.`) : [];
     const empty = shown ? '' : ' The picture stays empty until a part is all in.';
     return `${monthWords(month)}: ${shown} of ${bundle.layers.length} parts shown.${counted.join('')}${empty}`;
   }
@@ -199,8 +201,9 @@ export function createTimelapse({ bundle, loadSources, reducedMotion, onChange, 
     paint();
     onChange(month, byUser);
     // Said when the parts or a count change, not at every month the slider passes.
-    const key = month ? now.textContent.replace(/^[^:]*:/, '') : '';
-    if (byUser && key !== said) announce(month ? now.textContent : 'The whole detector is shown.');
+    const words = month ? summary(true) : 'The whole detector is shown.';
+    const key = month ? words.replace(/^[^:]*:/, '') : '';
+    if (byUser && key !== said) announce(words);
     said = key;
   }
 
