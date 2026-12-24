@@ -53,7 +53,7 @@ All ten are open: nobody is on them. Work that is already on a side branch is no
 largest of it (items 1.1 to 1.5, 2.1 to 2.3) should be merged and checked before anything new is built,
 because those faults are in front of readers today.
 
-1. **1.18 Check every quote again, across the whole Atlas.** The owner's first rule is a verbatim quote
+1. **1.19 Check every quote again, across the whole Atlas.** The owner's first rule is a verbatim quote
    for every number, and the last whole-Atlas check on record covered 3,832 of today's 20,449 quotes.
 2. **1.13 Ten experiments begin before the laboratory that hosts them exists.** The year slider is the
    Atlas's main control, and in the 1990s SNO and Super-Kamiokande are dated years ahead of their hosts.
@@ -201,41 +201,51 @@ Evidence: `static/atlas/js/phone.js` line 95 (`dialogLabel`); the header action 
 card's title is "Where to first?". A screen reader says the old name. `reports/build-C34-1.json`.
 Size S. Helps: newcomer. State: open.
 
+**1.18 Cut open, some tanks are a solid block and others a hollow shell.**
+Evidence: `data/atlas/models/borexino.json` draws its water tank as a solid `tube`, because the paper
+prints one size and does not say inside or outside; `xenonnt.json` draws a hollow `vessel`
+(`reports/integrate-wave-2a-(models-stream)-1.json`, point 3; `reports/build-S4c-1.json` gives the reason
+and names DarkSide-50, LEGEND-200 and PICO-40L as entered the same way). A container with no sourced wall
+is already drawn see-through when it holds other parts (decision 23); a lone tank is not.
+Size M. Helps: newcomer, teacher. State: open; confirm on the pictures in the final run.
+
 ### Checks to run (each turns into errors a reader can see, or into nothing)
 
-**1.18 Check every quote again, across the whole Atlas.** **[first ten]**
+**1.19 Check every quote again, across the whole Atlas.** **[first ten]**
 Evidence: the last whole-Atlas check on record is `docs/atlas-worklog/RELEASE_QUOTE_CHECK.md` (25 October:
 3,832 quotes). The data now holds 20,449; 8,867 of them are roster lines, of which 8,650 were checked on
 22 December (`SHARE_LANDMARKS_ROSTERS_2026-12-22.md`). In the walk-in work only the model files, the
 detector records they read and the plot points were checked; that run could not fetch 60 of 1,563 quotes
 again (worklog section 7). The clean-up builder saw missing quotes
 on result records (PandaX-I, PandaX-II, PICO, KASCADE) and on PICO-2L and left them
-(`reports/build-D1-1.json`). Run `python scripts/atlas_quote_check.py` per record type, politely, and
-triage "missing" and "near".
+(`reports/build-D1-1.json`). Other suspects named in reports: the CLAS detector's placement quote, which
+no longer matches the PDF its source now points at (`build-S2a-1.json`), and three HAYSTAC detector quotes
+(`build-S9a-1.json`). Run `python scripts/atlas_quote_check.py` per record type, politely, and triage
+"missing" and "near".
 Size M. Helps: physicist. State: open.
 
-**1.19 138 quotes rest only on INSPIRE records, which we never contact, so nobody can re-check them.**
+**1.20 138 quotes rest only on INSPIRE records, which we never contact, so nobody can re-check them.**
 Evidence: the quote checker skips them (88 in experiments, 26 in detectors, 20 in collaborations, 4 in
 results); 165 files in `data/atlas/sources/` have an inspirehep.net address
 (`grep -rl inspirehep.net data/atlas/sources | wc -l`). Each needs the published paper or the
 laboratory's page as its source instead.
 Size L. Helps: physicist. State: open.
 
-**1.20 Six research streams, 270 experiments, were never checked by a second agent.**
+**1.21 Six research streams, 270 experiments, were never checked by a second agent.**
 Evidence: `docs/HEP_ATLAS_COVERAGE.md`, "Independent verification by workstream": colliders-2 (46),
 cosmic-2 (36), dark-matter-2 (71), hadron-2 (45), neutrino-2 (41), precision-2 (31); also discoveries (10).
 Earlier verifiers found paraphrased quotes in every stream they opened
 (`docs/HEP_ATLAS_VALIDATION.md` section 6).
 Size L. Helps: physicist. State: open.
 
-**1.21 About 3,350 of 5,070 sources have never been link-checked.**
+**1.22 About 3,350 of 5,070 sources have never been link-checked.**
 Evidence: `link_check` in `data/atlas/sources/*.json` is filled in for 1,721 sources
 (`docs/HEP_ATLAS_VALIDATION.md` section 8.1 counts them): 1,673 answered 200, 15 gave no answer, 13 gave
 403, 10 gave 503, 6 gave 406 and 4 gave 404 (item 1.14). Run `python -m hepgraph.atlas.linkcheck` on the
 rest.
 Size M. Helps: physicist, maintainer. State: open.
 
-**1.22 Things the flagship reviewers could not check.**
+**1.23 Things the flagship reviewers could not check.**
 Evidence: the "could not check" notes of `reports/review-F5*.json`, `review-F6*.json` and
 `review-F7*.json`. The web pages behind several headline sizes were not reopened (Super-Kamiokande's
 39.3 m by 41.4 m and 11,129 sensors, LZ's 494 sensors, ATLAS's 25 m, IceCube's depths, LHCb's 21 by 13 by
@@ -245,12 +255,29 @@ row by row. DUNE's inside sizes were not read in the design report itself. NOvA 
 drawing. Labels read off drawings (seven on CMS figure 7.47, two on LHCb) have no quote to machine-check.
 Size M. Helps: physicist. State: open.
 
-**1.23 Nobody has judged the 3D pictures since the fixes of rounds two and three.**
+**1.24 Nobody has judged the 3D pictures since the fixes of rounds two and three.**
 Evidence: by the owner's rule of 24 December the 3D browser suites and 3D screenshots wait for the final
 run; round three checked numbers only (`reports/review-F7*-1.json`). The models, stage, room, activities,
 sees, tours, time-lapse and ride suites must each run once on a quiet machine, and reviewers then look at
 the pictures.
 Size M. Helps: newcomer, teacher, physicist. State: waits for the final run.
+
+**1.25 Several outlines rest on a choice between two published sizes.**
+Evidence: the research reports each ask for a second look: CLAS12, 13 m used against "about 20 m" in a
+later paper (`reports/build-S2b-1.json`); KamLAND's steel sphere, 18 m used against "diameter 9m"
+(`build-S3b-1.json`); ZEPLIN-III, 40 cm used against "~190 mm diameter" (`build-S4a-1.json`; the note is in
+`data/atlas/detectors/zeplin-iii.json`); SPD, two figures that disagree (`build-S1b-1.json`); the MINOS near
+detector's width, 6.2 m used against a figure label of 4.8 m (`build-S5a-1.json`); RENO, a design-report
+size against the as-built 5.4 by 5.8 m (`build-S3c-1.json`). Confirm each against the papers, and show
+the other value on the model page as ATLAS and LZ do.
+Size M. Helps: physicist. State: open.
+
+**1.26 Which older neutrino-mass results a later one replaced is not settled.**
+Evidence: `reports/build-R8-1.json`, point 5: no replacement is set for the Zurich, Tokyo, Los Alamos and
+Moscow tritium results because no later text was read, and the Mainz, Troitsk, WMAP and Planck links rest
+on footnotes of the Particle Data Group listing or on successive releases; worklog section 8. See
+`/atlas/view/plot/neutrino-mass`.
+Size S to M. Helps: physicist. State: open.
 
 ---
 
