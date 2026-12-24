@@ -128,6 +128,16 @@
         }
       },
       "id": "beam-pipe",
+      "installed": {
+        "confidence": "verified",
+        "date": "2007-06",
+        "locator": "JINST 3 S08003, section 9.6.4",
+        "quote": "In May and June 2007, the two inner detector end-caps and the pixel detector together with the central VI section of the beam-pipe (see section 9.8) were lowered into the pit and installed",
+        "sources": [
+          "src:atlas-jinst-2008-integration-chapter"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Beam pipe (central section)",
       "role": "beam_pipe",
       "shape": "tube",
@@ -183,6 +193,16 @@
         }
       },
       "id": "pixel-barrel",
+      "installed": {
+        "confidence": "verified",
+        "date": "2007-06",
+        "locator": "JINST 3 S08003, section 9.6.4",
+        "quote": "In May and June 2007, the two inner detector end-caps and the pixel detector together with the central VI section of the beam-pipe (see section 9.8) were lowered into the pit and installed",
+        "sources": [
+          "src:atlas-jinst-2008-integration-chapter"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Pixel detector, barrel",
       "role": "tracker",
       "shape": "tube",
@@ -253,6 +273,16 @@
         }
       },
       "id": "pixel-endcaps",
+      "installed": {
+        "confidence": "verified",
+        "date": "2007-06",
+        "locator": "JINST 3 S08003, section 9.6.4",
+        "quote": "In May and June 2007, the two inner detector end-caps and the pixel detector together with the central VI section of the beam-pipe (see section 9.8) were lowered into the pit and installed",
+        "sources": [
+          "src:atlas-jinst-2008-integration-chapter"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Pixel detector, end-cap disks",
       "repeat": {
         "mirror": true
@@ -311,6 +341,16 @@
         }
       },
       "id": "sct-barrel",
+      "installed": {
+        "confidence": "verified",
+        "date": "2006-08",
+        "locator": "JINST 3 S08003, section 9.6.4",
+        "quote": "the barrel section of the inner detector was lowered and installed inside the bore of the barrel cryostat in August 2006.",
+        "sources": [
+          "src:atlas-jinst-2008-integration-chapter"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Silicon strip tracker (SCT), barrel",
       "role": "tracker",
       "shape": "tube",
@@ -381,6 +421,16 @@
         }
       },
       "id": "sct-endcaps",
+      "installed": {
+        "confidence": "verified",
+        "date": "2007-06",
+        "locator": "JINST 3 S08003, section 9.6.4",
+        "quote": "In May and June 2007, the two inner detector end-caps and the pixel detector together with the central VI section of the beam-pipe (see section 9.8) were lowered into the pit and installed",
+        "sources": [
+          "src:atlas-jinst-2008-integration-chapter"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Silicon strip tracker (SCT), end-caps",
       "repeat": {
         "mirror": true
@@ -439,6 +489,16 @@
         }
       },
       "id": "trt-barrel",
+      "installed": {
+        "confidence": "verified",
+        "date": "2006-08",
+        "locator": "JINST 3 S08003, section 9.6.4",
+        "quote": "the barrel section of the inner detector was lowered and installed inside the bore of the barrel cryostat in August 2006.",
+        "sources": [
+          "src:atlas-jinst-2008-integration-chapter"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Straw tracker (TRT), barrel",
       "role": "tracker",
       "shape": "tube",
@@ -509,6 +569,16 @@
         }
       },
       "id": "trt-endcaps",
+      "installed": {
+        "confidence": "verified",
+        "date": "2007-06",
+        "locator": "JINST 3 S08003, section 9.6.4",
+        "quote": "In May and June 2007, the two inner detector end-caps and the pixel detector together with the central VI section of the beam-pipe (see section 9.8) were lowered into the pit and installed",
+        "sources": [
+          "src:atlas-jinst-2008-integration-chapter"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Straw tracker (TRT), end-caps",
       "repeat": {
         "mirror": true
@@ -567,6 +637,17 @@
         }
       },
       "id": "solenoid",
+      "installed": {
+        "confidence": "verified",
+        "date": "2005-10",
+        "locator": "JINST 3 S08003, sections 9.3 and 9.6.2",
+        "note": "The solenoid shares the barrel calorimeter's vacuum vessel (section 9.3 of the same paper) and moved in with it.",
+        "quote": "the barrel calorimeter, which was moved inside the barrel toroid in October 2005.",
+        "sources": [
+          "src:atlas-jinst-2008-integration-chapter"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Central solenoid",
       "role": "magnet",
       "shape": "tube",
@@ -622,6 +703,17 @@
         }
       },
       "id": "lar-barrel",
+      "installed": {
+        "confidence": "verified",
+        "date": "2005-10",
+        "locator": "JINST 3 S08003, section 9.6.2",
+        "note": "arXiv 0810.3184 dates the picture of this move November 2005.",
+        "quote": "the barrel calorimeter, which was moved inside the barrel toroid in October 2005.",
+        "sources": [
+          "src:atlas-jinst-2008-integration-chapter"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Liquid-argon EM calorimeter, barrel",
       "role": "em_calorimeter",
       "shape": "tube",
@@ -677,6 +769,17 @@
         }
       },
       "id": "endcap-calorimeters",
+      "installed": {
+        "confidence": "verified",
+        "date": "2006-05",
+        "locator": "JINST 3 S08003, section 9.6.3",
+        "note": "The month both end-caps were built; they were moved to their final places afterwards.",
+        "quote": "The second end-cap calorimeter was mechanically completed in May 2006.",
+        "sources": [
+          "src:atlas-jinst-2008-integration-chapter"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "End-cap and forward calorimeters",
       "repeat": {
         "mirror": true
@@ -735,6 +838,17 @@
         }
       },
       "id": "tile-barrel",
+      "installed": {
+        "confidence": "verified",
+        "date": "2005-10",
+        "locator": "JINST 3 S08003, section 9.6.2",
+        "note": "arXiv 0810.3184 dates the picture of this move November 2005.",
+        "quote": "the barrel calorimeter, which was moved inside the barrel toroid in October 2005.",
+        "sources": [
+          "src:atlas-jinst-2008-integration-chapter"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Tile calorimeter, central barrel",
       "role": "hadron_calorimeter",
       "shape": "tube",
@@ -805,6 +919,16 @@
         }
       },
       "id": "barrel-toroid",
+      "installed": {
+        "confidence": "verified",
+        "date": "2005-09",
+        "locator": "JINST 3 S08003, section 9.6.2",
+        "quote": "The last aluminium girder was put in place in September 2005, completing the mechanical assembly of the barrel toroid structure.",
+        "sources": [
+          "src:atlas-jinst-2008-integration-chapter"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Barrel toroid magnet",
       "role": "magnet",
       "shape": "toroid",
@@ -1016,6 +1140,16 @@
         }
       },
       "id": "muon-wheel-inner",
+      "installed": {
+        "confidence": "verified",
+        "date": "2008-02",
+        "locator": "JINST 3 S08003, section 9.6.5",
+        "quote": "The muon end-cap small wheels were assembled to the shielding disks on the surface and installed in February 2008",
+        "sources": [
+          "src:atlas-jinst-2008-integration-chapter"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Muon end-cap wheel, inner",
       "repeat": {
         "mirror": true

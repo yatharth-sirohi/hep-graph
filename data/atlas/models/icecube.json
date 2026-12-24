@@ -107,6 +107,63 @@
         }
       },
       "id": "deepcore",
+      "installed": {
+        "confidence": "derived",
+        "count": {
+          "steps": [
+            {
+              "confidence": "verified",
+              "count": 1,
+              "date": "2009-01",
+              "locator": "arXiv 1109.6096, section 2",
+              "quote": "The first specialized DeepCore string was successfully deployed in January 2009",
+              "sources": [
+                "src:icecube-deepcore-design-2012"
+              ],
+              "verified_at": "2026-12-22"
+            },
+            {
+              "confidence": "derived",
+              "count": 6,
+              "date": "2010-02",
+              "display": "2009/10 season",
+              "locator": "arXiv 1109.6096, section 2",
+              "note": "Said after the 2009/2010 austral summer; shown from the February that ends that season.",
+              "quote": "At that point, DeepCore was comprised of six strings with closely spaced HQE-PMT DOMs",
+              "sources": [
+                "src:icecube-deepcore-design-2012"
+              ],
+              "verified_at": "2026-12-22"
+            },
+            {
+              "confidence": "derived",
+              "count": 8,
+              "date": "2010-12-18",
+              "display": "18 December 2010",
+              "locator": "arXiv 1109.6096, section 2",
+              "note": "All 86 strings were in the ice by 18 December 2010 (collaboration's detector page).",
+              "quote": "The two DeepCore strings on 42 m horizontal spacing were deployed in the 2010/2011 austral summer.",
+              "sources": [
+                "src:icecube-deepcore-design-2012",
+                "src:icecube-official-detector-page"
+              ],
+              "verified_at": "2026-12-22"
+            }
+          ],
+          "total": 8,
+          "word": "DeepCore strings in the ice"
+        },
+        "date": "2010-12-18",
+        "display": "18 December 2010",
+        "locator": "arXiv 1109.6096, section 2",
+        "note": "All 86 strings were in the ice by 18 December 2010 (collaboration's detector page).",
+        "quote": "The two DeepCore strings on 42 m horizontal spacing were deployed in the 2010/2011 austral summer.",
+        "sources": [
+          "src:icecube-deepcore-design-2012",
+          "src:icecube-official-detector-page"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "DeepCore, dense lower strings",
       "positions_from": [
         "geometry:icecube-deepcore-strings-79-86"
@@ -209,6 +266,63 @@
         }
       },
       "id": "deepcore-veto-cap",
+      "installed": {
+        "confidence": "derived",
+        "count": {
+          "steps": [
+            {
+              "confidence": "verified",
+              "count": 1,
+              "date": "2009-01",
+              "locator": "arXiv 1109.6096, section 2",
+              "quote": "The first specialized DeepCore string was successfully deployed in January 2009",
+              "sources": [
+                "src:icecube-deepcore-design-2012"
+              ],
+              "verified_at": "2026-12-22"
+            },
+            {
+              "confidence": "derived",
+              "count": 6,
+              "date": "2010-02",
+              "display": "2009/10 season",
+              "locator": "arXiv 1109.6096, section 2",
+              "note": "Said after the 2009/2010 austral summer; shown from the February that ends that season.",
+              "quote": "At that point, DeepCore was comprised of six strings with closely spaced HQE-PMT DOMs",
+              "sources": [
+                "src:icecube-deepcore-design-2012"
+              ],
+              "verified_at": "2026-12-22"
+            },
+            {
+              "confidence": "derived",
+              "count": 8,
+              "date": "2010-12-18",
+              "display": "18 December 2010",
+              "locator": "arXiv 1109.6096, section 2",
+              "note": "All 86 strings were in the ice by 18 December 2010 (collaboration's detector page).",
+              "quote": "The two DeepCore strings on 42 m horizontal spacing were deployed in the 2010/2011 austral summer.",
+              "sources": [
+                "src:icecube-deepcore-design-2012",
+                "src:icecube-official-detector-page"
+              ],
+              "verified_at": "2026-12-22"
+            }
+          ],
+          "total": 8,
+          "word": "DeepCore strings, which carry these sensors, in the ice"
+        },
+        "date": "2010-12-18",
+        "display": "18 December 2010",
+        "locator": "arXiv 1109.6096, section 2",
+        "note": "These sensors hang on the eight DeepCore strings and went in with them. All 86 strings were in the ice by 18 December 2010.",
+        "quote": "The two DeepCore strings on 42 m horizontal spacing were deployed in the 2010/2011 austral summer.",
+        "sources": [
+          "src:icecube-deepcore-design-2012",
+          "src:icecube-official-detector-page"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "DeepCore veto cap",
       "positions_from": [
         "geometry:icecube-deepcore-strings-79-86"
@@ -275,6 +389,117 @@
         }
       },
       "id": "in-ice-array",
+      "installed": {
+        "confidence": "verified",
+        "count": {
+          "steps": [
+            {
+              "confidence": "derived",
+              "count": 1,
+              "date": "2005-02",
+              "display": "2004/05 season",
+              "locator": "arXiv 1012.0415, Table 1, strings deployed by season",
+              "note": "Season 2004/05. The season runs from November to February (collaboration's detector page), so the count is shown from the February that ends it.",
+              "quote": "1 9 Deploy. Season 04-05 05-06 22 06-07 40 07-08 59 08-09 79 09-10 86 10-11",
+              "sources": [
+                "src:icecube-performance-status-arxiv-2010",
+                "src:icecube-official-detector-page"
+              ],
+              "verified_at": "2026-12-22"
+            },
+            {
+              "confidence": "derived",
+              "count": 9,
+              "date": "2006-02",
+              "display": "2005/06 season",
+              "locator": "arXiv 1012.0415, Table 1, strings deployed by season",
+              "note": "Season 2005/06. The season runs from November to February (collaboration's detector page), so the count is shown from the February that ends it.",
+              "quote": "1 9 Deploy. Season 04-05 05-06 22 06-07 40 07-08 59 08-09 79 09-10 86 10-11",
+              "sources": [
+                "src:icecube-performance-status-arxiv-2010",
+                "src:icecube-official-detector-page"
+              ],
+              "verified_at": "2026-12-22"
+            },
+            {
+              "confidence": "derived",
+              "count": 22,
+              "date": "2007-02",
+              "display": "2006/07 season",
+              "locator": "arXiv 1012.0415, Table 1, strings deployed by season",
+              "note": "Season 2006/07. The season runs from November to February (collaboration's detector page), so the count is shown from the February that ends it.",
+              "quote": "1 9 Deploy. Season 04-05 05-06 22 06-07 40 07-08 59 08-09 79 09-10 86 10-11",
+              "sources": [
+                "src:icecube-performance-status-arxiv-2010",
+                "src:icecube-official-detector-page"
+              ],
+              "verified_at": "2026-12-22"
+            },
+            {
+              "confidence": "derived",
+              "count": 40,
+              "date": "2008-02",
+              "display": "2007/08 season",
+              "locator": "arXiv 1012.0415, Table 1, strings deployed by season",
+              "note": "Season 2007/08. The season runs from November to February (collaboration's detector page), so the count is shown from the February that ends it.",
+              "quote": "1 9 Deploy. Season 04-05 05-06 22 06-07 40 07-08 59 08-09 79 09-10 86 10-11",
+              "sources": [
+                "src:icecube-performance-status-arxiv-2010",
+                "src:icecube-official-detector-page"
+              ],
+              "verified_at": "2026-12-22"
+            },
+            {
+              "confidence": "derived",
+              "count": 59,
+              "date": "2009-02",
+              "display": "2008/09 season",
+              "locator": "arXiv 1012.0415, Table 1, strings deployed by season",
+              "note": "Season 2008/09. The season runs from November to February (collaboration's detector page), so the count is shown from the February that ends it.",
+              "quote": "1 9 Deploy. Season 04-05 05-06 22 06-07 40 07-08 59 08-09 79 09-10 86 10-11",
+              "sources": [
+                "src:icecube-performance-status-arxiv-2010",
+                "src:icecube-official-detector-page"
+              ],
+              "verified_at": "2026-12-22"
+            },
+            {
+              "confidence": "derived",
+              "count": 79,
+              "date": "2010-02",
+              "display": "2009/10 season",
+              "locator": "arXiv 1012.0415, Table 1, strings deployed by season",
+              "note": "Season 2009/10. The season runs from November to February (collaboration's detector page), so the count is shown from the February that ends it.",
+              "quote": "1 9 Deploy. Season 04-05 05-06 22 06-07 40 07-08 59 08-09 79 09-10 86 10-11",
+              "sources": [
+                "src:icecube-performance-status-arxiv-2010",
+                "src:icecube-official-detector-page"
+              ],
+              "verified_at": "2026-12-22"
+            },
+            {
+              "confidence": "verified",
+              "count": 86,
+              "date": "2010-12-18",
+              "locator": "IceCube detector page, Construction",
+              "quote": "On December 18, 2010, just after 6 pm New Zealand time, the last of IceCube’s 86 strings was lowered into the Antarctic ice.",
+              "sources": [
+                "src:icecube-official-detector-page"
+              ],
+              "verified_at": "2026-12-22"
+            }
+          ],
+          "total": 86,
+          "word": "strings of the whole array in the ice, DeepCore's 8 among them"
+        },
+        "date": "2010-12-18",
+        "locator": "IceCube detector page, Construction",
+        "quote": "On December 18, 2010, just after 6 pm New Zealand time, the last of IceCube’s 86 strings was lowered into the Antarctic ice.",
+        "sources": [
+          "src:icecube-official-detector-page"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "In-ice array, 78 primary strings",
       "positions_from": [
         "geometry:icecube-strings-1-78"
@@ -362,6 +587,17 @@
         }
       },
       "id": "icetop",
+      "installed": {
+        "confidence": "verified",
+        "date": "2010-12",
+        "locator": "arXiv 1207.6326, caption of figure 1",
+        "note": "The date is that of the finished array; the source gives no date for single stations.",
+        "quote": "The IceCube detector with its components DeepCore and IceTop in the final configuration (December 2010).",
+        "sources": [
+          "src:geo-polar-icetop-detector-paper-2013"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "IceTop surface stations",
       "positions_from": [
         "geometry:icetop-tanks-stations-01-27",

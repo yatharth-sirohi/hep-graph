@@ -95,6 +95,17 @@
         }
       },
       "id": "pixel-barrel",
+      "installed": {
+        "confidence": "verified",
+        "date": "2008-08",
+        "locator": "arXiv 0911.4845, section 3.2",
+        "note": "A CMS tracker paper (arXiv 0911.5434) says the pixel tracker was installed in July 2008; the later month is shown.",
+        "quote": "The silicon pixel tracking system and the endcaps of the ECAL were the last components to be installed, in August 2008.",
+        "sources": [
+          "src:cms-commissioning-craft-arxiv-2009"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Pixel tracker, barrel",
       "role": "tracker",
       "shape": "tube",
@@ -165,6 +176,17 @@
         }
       },
       "id": "pixel-endcaps",
+      "installed": {
+        "confidence": "verified",
+        "date": "2008-08",
+        "locator": "arXiv 0911.4845, section 3.2",
+        "note": "A CMS tracker paper (arXiv 0911.5434) says the pixel tracker was installed in July 2008; the later month is shown.",
+        "quote": "The silicon pixel tracking system and the endcaps of the ECAL were the last components to be installed, in August 2008.",
+        "sources": [
+          "src:cms-commissioning-craft-arxiv-2009"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Pixel tracker, forward disks",
       "repeat": {
         "mirror": true
@@ -223,6 +245,17 @@
         }
       },
       "id": "strip-tracker",
+      "installed": {
+        "confidence": "derived",
+        "date": "2007-12-15",
+        "locator": "CERN Courier, 15 February 2008",
+        "note": "Taken from CERN Courier, not from a detector paper.",
+        "quote": "On 15 December 2007, teams working in the cavern at Point 5 on the LHC installed the microstrip tracking system into the experiment.",
+        "sources": [
+          "src:cms-courier-silicon-tracker-2008"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Silicon strip tracker, barrel",
       "role": "tracker",
       "shape": "tube",
@@ -293,6 +326,17 @@
         }
       },
       "id": "strip-tracker-endcaps",
+      "installed": {
+        "confidence": "derived",
+        "date": "2007-12-15",
+        "locator": "CERN Courier, 15 February 2008",
+        "note": "Taken from CERN Courier, not from a detector paper.",
+        "quote": "On 15 December 2007, teams working in the cavern at Point 5 on the LHC installed the microstrip tracking system into the experiment.",
+        "sources": [
+          "src:cms-courier-silicon-tracker-2008"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Silicon strip tracker, endcaps",
       "repeat": {
         "mirror": true
@@ -406,6 +450,16 @@
         }
       },
       "id": "ecal-barrel",
+      "installed": {
+        "confidence": "verified",
+        "date": "2007-07",
+        "locator": "arXiv 0910.3423, section 2",
+        "quote": "Installation of the ECAL barrel into CMS was performed during 2007. The last module was installed in July of that year",
+        "sources": [
+          "src:cms-ecal-craft-arxiv-2009"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Electromagnetic calorimeter, barrel",
       "role": "em_calorimeter",
       "shape": "tube",
@@ -449,6 +503,16 @@
       },
       "ghost_reason": "No published outer radius. Drawn as wide as the barrel these crystals close.",
       "id": "ecal-endcaps",
+      "installed": {
+        "confidence": "verified",
+        "date": "2008-08",
+        "locator": "arXiv 0911.4845, section 3.2",
+        "quote": "The silicon pixel tracking system and the endcaps of the ECAL were the last components to be installed, in August 2008.",
+        "sources": [
+          "src:cms-commissioning-craft-arxiv-2009"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Electromagnetic calorimeter, endcaps",
       "repeat": {
         "mirror": true
@@ -607,6 +671,18 @@
         }
       },
       "id": "solenoid",
+      "installed": {
+        "confidence": "verified",
+        "date": "2007-02-28",
+        "locator": "CERN Courier, 27 March 2007",
+        "note": "The article is dated 27 March 2007; arXiv 0911.4845 section 3.2 says the central wheel with the cryostat was lowered in February 2007.",
+        "quote": "At 6.00 a.m. on 28 February the heaviest section of the Compact Muon Solenoid (CMS) detector began its momentous journey into the experiment’s cavern",
+        "sources": [
+          "src:cms-courier-solenoid-descent-2007",
+          "src:cms-commissioning-craft-arxiv-2009"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Superconducting solenoid",
       "role": "magnet",
       "shape": "tube",
@@ -965,6 +1041,17 @@
         }
       },
       "id": "yoke-endcaps",
+      "installed": {
+        "confidence": "derived",
+        "date": "2008-01-22",
+        "locator": "CERN Courier, 15 February 2008",
+        "note": "Taken from CERN Courier, not from a detector paper.",
+        "quote": "the final segment – the last disc of the endcaps – lowered on 22 January 2008",
+        "sources": [
+          "src:cms-courier-starts-underground-2008"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Iron yoke and muon chambers, endcaps",
       "repeat": {
         "mirror": true
@@ -1039,6 +1126,16 @@
         }
       },
       "id": "forward-calorimeter",
+      "installed": {
+        "confidence": "verified",
+        "date": "2006-11",
+        "locator": "arXiv 0911.4845, section 3.2",
+        "quote": "The heavy elements of CMS began to be lowered into the experimental cavern in November 2006, starting with the forward calorimeters",
+        "sources": [
+          "src:cms-commissioning-craft-arxiv-2009"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Forward calorimeter",
       "repeat": {
         "mirror": true
