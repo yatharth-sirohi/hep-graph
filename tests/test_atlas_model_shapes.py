@@ -559,6 +559,16 @@ console.log(JSON.stringify(['inside', 'facing', 'outside'].flatMap((w) => [D.wal
     assert "walkText(metres, layer, where)" in view
 
 
+def test_a_picture_saved_from_outside_does_not_say_inside() -> None:
+    got = _node("console.log(JSON.stringify(['inside', 'facing', 'outside'].map((w) => D.walkNote(9.5, w))));")
+    assert got == [
+        "Seen from inside, 9.5 m from the centre.", "Seen from inside, 9.5 m from the centre.",
+        "Seen from outside the detector, 9.5 m from the centre.",
+    ]
+    view = (ATLAS / "js" / "views" / "model.js").read_text(encoding="utf-8")
+    assert "walkNote(metres, where)" in view
+
+
 def test_a_cylinder_is_left_by_radius_not_by_the_corner_of_its_box() -> None:
     bounds = {"min": [-4, -3, -4], "max": [4, 3, 4]}
     tank = {"kind": "tube", "axis": "y", "r0": 0, "r1": 4, "z0": -3, "z1": 3}

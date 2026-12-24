@@ -184,8 +184,9 @@ export function walkText(distance, layer, where = 'inside') {
   return `${formatMetres(distance)}, ${where === 'outside' ? 'outside the detector' : part}`;
 }
 
-/** The note added to a saved picture taken from inside. */
-export const walkNote = (distance) => `Seen from inside, ${formatMetres(distance)} from the centre.`;
+/** The note added to a picture saved while walking (`where` as in walkText). */
+export const walkNote = (distance, where = 'inside') => (
+  `Seen from ${where === 'outside' ? 'outside the detector' : 'inside'}, ${formatMetres(distance)} from the centre.`);
 
 /** The roles present in a set of layers, in legend order: [{role, label}]. */
 export function legendRoles(layers) {
