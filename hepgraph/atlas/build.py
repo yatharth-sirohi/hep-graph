@@ -1748,10 +1748,13 @@ def build_limits_bundles(ctx: _Context) -> dict[str, dict]:
 
 def build_manifest(ctx: _Context, files: dict[str, str], sizes: dict[str, int]) -> dict:
     """`manifest.json`: version, counts, timeline bounds and bundle sizes."""
+    # Which bundles exist, and how big each is. No per-file hash: the manifest is part of the
+    # first screen, nothing read the hashes, and 64 hex characters a file do not compress (they
+    # were 27 kB of its 33 kB at 641 files). `version` below is the hash of all the content, and
+    # the server sends each file's own hash as its ETag.
     bundles: dict[str, dict] = {}
     for path in sorted(files):
-        raw = files[path].encode('utf-8')
-        bundles[path] = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+        bundles[path] = {'bytes': len(files[path].encode('utf-8'))}
     months = [month for segments in ctx.segments.values() for segment in segments
               for month in (segment[0], segment[1])]
     timeline = {

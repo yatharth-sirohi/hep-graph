@@ -138,11 +138,17 @@ Loaded first, on every page view.
   },
   "timeline": {"min_month": 210, "max_month": 920, "min_year": 1967, "max_year": 2026},
   "bundles": {
-    "atlas.json": {"bytes": 23456, "sha256": "…"},
-    "memberships/demo.json": {"bytes": 1234, "sha256": "…"}
+    "atlas.json": {"bytes": 23456},
+    "memberships/demo.json": {"bytes": 1234}
   }
 }
 ```
+
+`bundles` lists every other generated file with its size; the page asks it whether a
+bundle exists before fetching one (`loader.isBundleListed`). It carries no per-file hash:
+the manifest is part of the first screen's download, and a hash for each of several hundred
+files was most of its size while nothing read them. `version` covers all the content, and the
+server sends each file's own hash as its ETag.
 
 `version` is the first 16 hex characters of the SHA-256 of every generated
 file's content except `manifest.json` itself, so it changes exactly when the
