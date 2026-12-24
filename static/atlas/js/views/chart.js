@@ -95,7 +95,7 @@ const f1 = (value) => (Math.round(value * 10) / 10).toString();
  * stage that many times narrower and then enlarged, so its text is about 20 px and its labels are
  * placed for that size. 1 everywhere else. */
 export function figureScale() {
-  return document.documentElement.getAttribute('data-theme') === 'projector' && window.innerWidth >= 1200 ? 1.7 : 1;
+  return document.documentElement?.getAttribute('data-theme') === 'projector' && window.innerWidth >= 1200 ? 1.7 : 1;
 }
 
 /** Enlarge a drawn SVG (which has a viewBox) by `by`. */
@@ -1192,7 +1192,7 @@ export function createChart(container, spec) {
   measure();
   frame = window.requestAnimationFrame(measure);
   const onTheme = () => { width = 0; window.requestAnimationFrame(measure); };
-  document.addEventListener('atlas:themechange', onTheme);
+  document.addEventListener?.('atlas:themechange', onTheme);
   // Labels are measured in the face the page uses: when the fonts arrive after the first drawing, draw again.
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
@@ -1247,7 +1247,7 @@ export function createChart(container, spec) {
     destroy() {
       destroyed = true;
       window.cancelAnimationFrame(frame);
-      document.removeEventListener('atlas:themechange', onTheme);
+      document.removeEventListener?.('atlas:themechange', onTheme);
       if (observer) observer.disconnect();
     },
   };
