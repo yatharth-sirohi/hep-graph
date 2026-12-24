@@ -10,7 +10,7 @@ Prints a Markdown report and exits 1 when something needs attention:
 * every plan whose date has passed: a `planned` start or end the calendar has overtaken,
   so the record should say what happened, or what the new date is.
 
-It also names, without failing, each exclusion plot whose newest limit is over a year old,
+It also names, without failing, each physics plot whose newest point is over a year old,
 and the running collaborations whose roster is read from a paper over three years old.
 `.github/workflows/atlas-data.yml` runs it every morning and keeps one GitHub issue open
 with the report. Standard library only.
@@ -48,6 +48,9 @@ def overdue_plans(atlas: load.Atlas, day: dt.date) -> list[tuple[str, str]]:
 
 
 def stale_plots(atlas: load.Atlas, day: dt.date) -> list[str]:
+    """Plots whose newest measured point is over a year old: the exclusion plot from its limit
+    files, and every published plot of measurement files (A33; averages and predictions do not
+    count as something new from an experiment)."""
     newest: dict[str, tuple[str, str]] = {}
     for slug, row in atlas.limits.items():
         result = atlas.get(row.get('result_id') or '') or {}
@@ -55,7 +58,11 @@ def stale_plots(atlas: load.Atlas, day: dt.date) -> list[str]:
         date = date.get('value') if isinstance(date, dict) else date
         if date:
             newest[row['plot']] = max(newest.get(row['plot'], ('', '')), (str(date), row['label']))
-    return [f'`{plot}`: its newest limit is {label}, {date}' for plot, (date, label) in sorted(newest.items())
+    for record in atlas.measurements.values():
+        plot, date = record.get('plot'), record.get('date')
+        if record.get('role') == 'data' and date and (atlas.plots.get(plot) or {}).get('status') == 'published':
+            newest[plot] = max(newest.get(plot, ('', '')), (str(date), record.get('label') or ''))
+    return [f'`{plot}`: its newest point is {label}, {date}' for plot, (date, label) in sorted(newest.items())
             if (day - schema.try_parse_date(date).hi()).days > STALE_PLOT_DAYS]
 
 
@@ -79,7 +86,7 @@ def report(atlas: load.Atlas, day: dt.date) -> tuple[str, int]:
     if plots or rosters:
         lines += ['## Worth a look', '']
     if plots:
-        lines += ['No limit added for over a year. Is there a newer one?', '', *[f'- {row}' for row in plots], '']
+        lines += ['No point added to these plots for over a year. Is there a newer one?', '', *[f'- {row}' for row in plots], '']
     if rosters:
         lines += [f'{len(rosters)} running collaboration(s) with a roster from a paper over three years old. Is there a newer paper? '
                   '(`python scripts/atlas_import.py openalex DOI`)', '', f'{", ".join(rosters)}', '']

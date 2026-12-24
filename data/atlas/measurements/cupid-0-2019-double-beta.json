@@ -1,0 +1,47 @@
+{
+  "date": "2019-06-12",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1906.05001, submission history",
+  "date_quote": "Submitted on 12 Jun 2019",
+  "experiment_id": null,
+  "experiment_name": "CUPID-0",
+  "label": "CUPID-0, phase I (2019)",
+  "paper": {
+    "arxiv": "1906.05001",
+    "doi": "10.1103/PhysRevLett.123.032501",
+    "journal": "Phys. Rev. Lett. 123, 032501 (2019)",
+    "title": "Final result of CUPID-0 phase-I in the search for the $^{82}$Se Neutrinoless Double Beta Decay"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "3.5\\times10^{24}",
+      "confidence": "verified",
+      "key": "se82",
+      "kind": "limit",
+      "level": {
+        "display": "90% CI",
+        "method": "bayesian",
+        "value": 0.9
+      },
+      "locator": "arXiv:1906.05001, abstract",
+      "panel": "main",
+      "quote": "set the most stringent limit on the half-life of $^{82}$Se 0$\\nu$DBD : $\\rm{T}^{0\\nu}_{1/2}>3.5\\times10^{24} \\rm{yr}$ (90% credible interval)",
+      "series": "se82",
+      "side": "lower",
+      "unit": "yr",
+      "value": 3.5e+24,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CUPID-0 2019",
+  "slug": "cupid-0-2019-double-beta",
+  "sources": [
+    "src:plots-cupid-0-2019"
+  ],
+  "superseded_by": "cupid-0-2022-double-beta",
+  "type": "measurement"
+}

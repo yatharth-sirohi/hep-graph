@@ -1,0 +1,50 @@
+{
+  "date": "2012-03-30",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1204.0042, submission history",
+  "date_quote": "Submitted on 30 Mar 2012 (v1)",
+  "experiment_id": null,
+  "experiment_name": "CDF and D0",
+  "label": "CDF and D0 combined (2012)",
+  "paper": {
+    "arxiv": "1204.0042",
+    "doi": null,
+    "journal": null,
+    "title": "2012 Update of the Combination of CDF and D0 Results for the Mass of the W Boson"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "as_written": "80387",
+      "confidence": "verified",
+      "definition": "combination",
+      "key": "mw",
+      "kind": "value",
+      "locator": "arXiv:1204.0042, abstract",
+      "panel": "main",
+      "quote": "The resulting Tevatron average for the mass of the W boson is Mw = 80387 +- 16 MeV",
+      "series": "combination",
+      "uncertainties": [
+        {
+          "as_written": "16",
+          "minus": 16,
+          "plus": 16,
+          "type": "total"
+        }
+      ],
+      "unit": "MeV",
+      "value": 80387,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CDF+D0 2012",
+  "slug": "tevatron-2012-w-mass",
+  "sources": [
+    "src:plots-tevatron-2012"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

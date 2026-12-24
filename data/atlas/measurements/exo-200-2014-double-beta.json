@@ -1,0 +1,49 @@
+{
+  "date": "2014-02-27",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1402.6956, submission history",
+  "date_quote": "Submitted on 27 Feb 2014 (v1)",
+  "experiment_id": "experiment:exo-200",
+  "experiment_name": null,
+  "label": "EXO-200, first two years (2014)",
+  "paper": {
+    "arxiv": "1402.6956",
+    "doi": "10.1038/nature13432",
+    "journal": "Nature 510, 229-234 (12 June 2014)",
+    "title": "Search for Majorana neutrinos with the first two years of EXO-200 data"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "1.1\\cdot10^{25}",
+      "confidence": "verified",
+      "definition": "First two years, 100 kg yr",
+      "key": "xe136",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1402.6956, abstract",
+      "note": "The paper's sensitivity, 1.9×10²⁵ yr, is not plotted.",
+      "panel": "main",
+      "quote": "We find no statistically significant evidence for $0\\nu \\beta \\beta$ decay and set a half-life limit of $1.1\\cdot10^{25}$ yr at 90% CL.",
+      "series": "xe136",
+      "side": "lower",
+      "unit": "yr",
+      "value": 1.1e+25,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "EXO-200 2014",
+  "slug": "exo-200-2014-double-beta",
+  "sources": [
+    "src:plots-exo-200-2014"
+  ],
+  "superseded_by": "exo-200-2017-double-beta",
+  "type": "measurement"
+}

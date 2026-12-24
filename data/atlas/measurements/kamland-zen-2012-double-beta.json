@@ -1,0 +1,48 @@
+{
+  "date": "2012-01-23",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1201.4664, submission history",
+  "date_quote": "Submitted on 23 Jan 2012 (v1)",
+  "experiment_id": "experiment:kamland-zen",
+  "experiment_name": null,
+  "label": "KamLAND-Zen, 77.6 days (2012)",
+  "paper": {
+    "arxiv": "1201.4664",
+    "doi": "10.1103/PhysRevC.85.045504",
+    "journal": "Phys.Rev.C85:045504,2012",
+    "title": "Measurement of the double-\\beta decay half-life of ^{136}Xe with the KamLAND-Zen experiment"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "5.7 \\times 10^{24}",
+      "confidence": "verified",
+      "definition": "First 77.6 days, 129 kg of xenon-136",
+      "key": "xe136",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1201.4664, abstract",
+      "panel": "main",
+      "quote": "We also obtain a lower limit for the neutrinoless double-beta decay half-life, $T_{1/2}^{0\\nu} > 5.7 \\times 10^{24}$ yr at 90% confidence level (C.L.)",
+      "series": "xe136",
+      "side": "lower",
+      "unit": "yr",
+      "value": 5.7e+24,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "KamLAND-Zen 2012",
+  "slug": "kamland-zen-2012-double-beta",
+  "sources": [
+    "src:plots-kamland-zen-2012"
+  ],
+  "superseded_by": "kamland-zen-2013-double-beta",
+  "type": "measurement"
+}

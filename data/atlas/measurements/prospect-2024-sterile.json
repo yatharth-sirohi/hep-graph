@@ -1,0 +1,336 @@
+{
+  "date": "2024-06-14",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2406.10408, submission history",
+  "date_quote": "Submitted on 14 Jun 2024 (v1)",
+  "experiment_id": "experiment:prospect",
+  "experiment_name": null,
+  "label": "PROSPECT-I, final search (2024)",
+  "paper": {
+    "arxiv": "2406.10408",
+    "doi": "10.1103/PhysRevLett.134.151802",
+    "journal": null,
+    "title": "Final Search for Short-Baseline Neutrino Oscillations with the PROSPECT-I Detector at HFIR"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "confidence": "verified",
+      "definition": "95% CLs exclusion contour of the complete PROSPECT-I data set",
+      "excluded": "right",
+      "key": "electron",
+      "kind": "curve",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2406.10408, abstract; the curve is the ancillary file data/Exclusion_95_CLs.txt of version 2",
+      "panel": "electron",
+      "quote": "The data excludes at 95% confidence level the existence of sterile neutrinos in regions above 3~eV$^2$ previously unexplored by terrestrial experiments",
+      "segments": [
+        [
+          [
+            1.00166,
+            0.126115
+          ],
+          [
+            0.795644,
+            0.141505
+          ],
+          [
+            0.709119,
+            0.158772
+          ],
+          [
+            0.563273,
+            0.178146
+          ],
+          [
+            0.502018,
+            0.194196
+          ],
+          [
+            0.447424,
+            0.20569
+          ],
+          [
+            0.447424,
+            0.224278
+          ],
+          [
+            0.398767,
+            0.251647
+          ],
+          [
+            0.367918,
+            0.282355
+          ],
+          [
+            0.367918,
+            0.31681
+          ],
+          [
+            0.398767,
+            0.355471
+          ],
+          [
+            0.398767,
+            0.398849
+          ],
+          [
+            0.367918,
+            0.447521
+          ],
+          [
+            0.316752,
+            0.502131
+          ],
+          [
+            0.282305,
+            0.563406
+          ],
+          [
+            0.251605,
+            0.632159
+          ],
+          [
+            0.224243,
+            0.709301
+          ],
+          [
+            0.199857,
+            0.795857
+          ],
+          [
+            0.126101,
+            0.892976
+          ],
+          [
+            0.0892728,
+            1.00194
+          ],
+          [
+            0.0709119,
+            1.12421
+          ],
+          [
+            0.0632003,
+            1.2614
+          ],
+          [
+            0.0709119,
+            1.41533
+          ],
+          [
+            0.0892728,
+            1.58804
+          ],
+          [
+            0.112388,
+            1.78182
+          ],
+          [
+            0.100166,
+            1.99926
+          ],
+          [
+            0.0709119,
+            2.24323
+          ],
+          [
+            0.0632003,
+            2.51697
+          ],
+          [
+            0.0447424,
+            2.82412
+          ],
+          [
+            0.0502018,
+            3.16874
+          ],
+          [
+            0.100166,
+            3.55543
+          ],
+          [
+            0.100166,
+            3.9893
+          ],
+          [
+            0.0563273,
+            4.47611
+          ],
+          [
+            0.0632003,
+            5.02233
+          ],
+          [
+            0.126101,
+            5.40557
+          ],
+          [
+            0.112388,
+            5.72963
+          ],
+          [
+            0.0892728,
+            6.32287
+          ],
+          [
+            0.0892728,
+            6.84323
+          ],
+          [
+            0.126101,
+            7.095
+          ],
+          [
+            0.158752,
+            7.245
+          ],
+          [
+            0.178123,
+            7.40121
+          ],
+          [
+            0.178123,
+            7.60121
+          ],
+          [
+            0.141488,
+            7.8
+          ],
+          [
+            0.112388,
+            8.05
+          ],
+          [
+            0.112388,
+            8.30897
+          ],
+          [
+            0.141488,
+            8.45896
+          ],
+          [
+            0.158752,
+            8.65
+          ],
+          [
+            0.178123,
+            8.95
+          ],
+          [
+            0.199857,
+            9.27258
+          ],
+          [
+            0.199857,
+            9.62259
+          ],
+          [
+            0.178123,
+            10.0
+          ],
+          [
+            0.158752,
+            10.3989
+          ],
+          [
+            0.251605,
+            10.7989
+          ],
+          [
+            0.347483,
+            11.15
+          ],
+          [
+            0.282305,
+            11.4
+          ],
+          [
+            0.224243,
+            11.85
+          ],
+          [
+            0.282305,
+            12.35
+          ],
+          [
+            0.367918,
+            12.65
+          ],
+          [
+            0.447424,
+            13.071
+          ],
+          [
+            0.398767,
+            13.571
+          ],
+          [
+            0.316752,
+            14.1
+          ],
+          [
+            0.367918,
+            14.6851
+          ],
+          [
+            0.709119,
+            15.0851
+          ],
+          [
+            0.709119,
+            15.4961
+          ],
+          [
+            0.502018,
+            16.3758
+          ],
+          [
+            0.795644,
+            17.5859
+          ],
+          [
+            0.709119,
+            18.8855
+          ],
+          [
+            1.00166,
+            21.78
+          ]
+        ]
+      ],
+      "series": "reactor",
+      "table": {
+        "columns": {
+          "x": "sin22theta",
+          "y": "deltam2"
+        },
+        "kind": "arxiv_ancillary",
+        "licence": "arXiv non-exclusive distribution licence",
+        "name": "Exclusion_95_CLs.txt",
+        "retrieved": "2026-12-22",
+        "rows": 68,
+        "sha256": "ea282c34f2369e553a59ab919f64a350a47ee17e1646f52002d484dc1be1eaef",
+        "url": "https://arxiv.org/src/2406.10408v2/anc/data/Exclusion_95_CLs.txt"
+      },
+      "thinned": false,
+      "unit": "eV^2",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:prospect-final-sterile-search-2025",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "PROSPECT 2024",
+  "slug": "prospect-2024-sterile",
+  "sources": [
+    "src:prospect-prl-2025-final-sterile-search"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

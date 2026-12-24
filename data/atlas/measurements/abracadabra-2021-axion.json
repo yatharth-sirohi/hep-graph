@@ -1,0 +1,58 @@
+{
+  "date": "2021-02-12",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2102.06722, submission history",
+  "date_quote": "Submitted on 12 Feb 2021",
+  "experiment_id": "experiment:abracadabra",
+  "experiment_name": null,
+  "label": "ABRACADABRA-10 cm (2021)",
+  "paper": {
+    "arxiv": "2102.06722",
+    "doi": "10.1103/PhysRevLett.127.081801",
+    "journal": "Phys. Rev. Lett. 127, 081801 (2021)",
+    "title": "The search for low-mass axion dark matter with ABRACADABRA-10cm"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": "2.99",
+      "as_written_y": "3.2 × 10−11",
+      "confidence": "verified",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-09
+          },
+          "rule": "scale"
+        }
+      },
+      "definition": "Strongest limit, at one mass; the search covered 0.41 to 8.27 neV",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2102.06722, Fig. 4 caption and the conclusion",
+      "panel": "main",
+      "quote": "the strongest limit obtained is gaγγ . 3.2 × 10−11 GeV−1 at ma ∼ 2.99 neV ... gaγγ . 3.2 × 10−11 GeV−1 at 95% confidence",
+      "series": "broadband",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": 2.99e-09,
+      "y": 3.2e-11
+    }
+  ],
+  "result_id": "result:abracadabra-axion-photon-limit-2021",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ABRACADABRA 2021",
+  "slug": "abracadabra-2021-axion",
+  "sources": [
+    "src:axions-abracadabra-prl-2021-broadband"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

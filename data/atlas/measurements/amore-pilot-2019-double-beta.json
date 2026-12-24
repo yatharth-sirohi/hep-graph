@@ -1,0 +1,48 @@
+{
+  "date": "2019-03-22",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1903.09483, submission history",
+  "date_quote": "Submitted on 22 Mar 2019 (v1)",
+  "experiment_id": "experiment:amore-pilot",
+  "experiment_name": null,
+  "label": "AMoRE-Pilot, first results (2019)",
+  "paper": {
+    "arxiv": "1903.09483",
+    "doi": "10.1140/epjc/s10052-019-7279-1",
+    "journal": null,
+    "title": "First Results from the AMoRE-Pilot neutrinoless double beta decay experiment"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "9.5\\times10^{22}",
+      "confidence": "verified",
+      "key": "mo100",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1903.09483, abstract (version 2)",
+      "note": "The abstract calls it an upper limit; the inequality it prints is a lower limit on the half-life.",
+      "panel": "main",
+      "quote": "upper limit is set for the half-life of 0$\\nu\\beta\\beta$ of $^{100}$Mo of $T^{0\\nu}_{1/2} > 9.5\\times10^{22}$ y at 90% C.L.",
+      "series": "mo100",
+      "side": "lower",
+      "unit": "yr",
+      "value": 9.5e+22,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:amore-pilot-first-results-2019",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "AMoRE-Pilot 2019",
+  "slug": "amore-pilot-2019-double-beta",
+  "sources": [
+    "src:amore-pilot-first-results-2019"
+  ],
+  "superseded_by": "amore-pilot-2024-double-beta",
+  "type": "measurement"
+}

@@ -1,0 +1,72 @@
+{
+  "date": "2016-06-24",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1606.07538, submission history",
+  "date_quote": "Submitted on 24 Jun 2016",
+  "experiment_id": "experiment:super-kamiokande",
+  "experiment_name": null,
+  "label": "Super-Kamiokande, fourth-phase solar data (2016)",
+  "paper": {
+    "arxiv": "1606.07538",
+    "doi": "10.1103/PhysRevD.94.052010",
+    "journal": null,
+    "title": "Solar Neutrino Measurements in Super-Kamiokande-IV"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "4.8",
+      "confidence": "verified",
+      "definition": "Super-Kamiokande solar data alone, phases I to IV",
+      "key": "dm2-21",
+      "kind": "value",
+      "locator": "arXiv:1606.07538, abstract",
+      "panel": "dm2-21",
+      "quote": "all SK solar data (SK-I, SK-II, SK III and SKIV) measures this angle to be sin2 theta_12 = 0.334+0.027-0.023, the determined mass-squared splitting is Delta m2_21 = 4.8+1.5-0.8 x10-5 eV2.",
+      "series": "sk",
+      "uncertainties": [
+        {
+          "as_written": "+1.5-0.8",
+          "minus": 0.8,
+          "plus": 1.5,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-5 eV^2",
+      "value": 4.8,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.334",
+      "confidence": "verified",
+      "definition": "Super-Kamiokande solar data alone, phases I to IV",
+      "key": "theta12",
+      "kind": "value",
+      "locator": "arXiv:1606.07538, abstract",
+      "panel": "theta12",
+      "quote": "all SK solar data (SK-I, SK-II, SK III and SKIV) measures this angle to be sin2 theta_12 = 0.334+0.027-0.023, the determined mass-squared splitting is Delta m2_21 = 4.8+1.5-0.8 x10-5 eV2.",
+      "series": "sk",
+      "uncertainties": [
+        {
+          "as_written": "+0.027-0.023",
+          "minus": 0.023,
+          "plus": 0.027,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.334,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Super-K solar 2016",
+  "slug": "super-kamiokande-2016-solar-mixing",
+  "sources": [
+    "src:plots-super-kamiokande-2016"
+  ],
+  "superseded_by": "super-kamiokande-2023-solar-mixing",
+  "type": "measurement"
+}

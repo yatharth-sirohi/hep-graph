@@ -1,0 +1,63 @@
+{
+  "date": "2013-04-23",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1304.6335, submission history",
+  "date_quote": "Submitted on 23 Apr 2013 (v1)",
+  "experiment_id": "experiment:minos",
+  "experiment_name": null,
+  "label": "MINOS, beam and atmospheric, full MINOS data (2013)",
+  "paper": {
+    "arxiv": "1304.6335",
+    "doi": "10.1103/PhysRevLett.110.251801",
+    "journal": null,
+    "title": "Measurement of Neutrino and Antineutrino Oscillations Using Beam and Atmospheric Data in MINOS"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "2.41",
+      "confidence": "verified",
+      "definition": "two-flavour fit, ν and ν̄ parameters equal, beam and atmospheric",
+      "key": "dm2",
+      "kind": "value",
+      "locator": "arXiv:1304.6335, abstract",
+      "panel": "dm2-32",
+      "quote": "Assuming identical $ν$ and $\\barν$ oscillation parameters, we measure \\mbox{$|Δm^2}| = \\unit[2.41^{+0.09}_{-0.10}) \\times 10^{-3}]{eV^{2}}$}",
+      "series": "minos",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.09}_{-0.10}",
+          "minus": 0.1,
+          "plus": 0.09,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.41,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:1304.6335, abstract",
+      "panel": "theta23",
+      "quote": "$\\sin^{2}/!/left(2θ\\right) = 0.950^{+0.035}_{-0.036}$",
+      "series": "minos",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "The paper gives sin²2θ only, which does not say on which side of 45° the angle lies, so sin²θ₂₃ is not fixed."
+    }
+  ],
+  "result_id": "result:minos-oscillation-measurement-2013",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MINOS 2013",
+  "slug": "minos-2013-mixing",
+  "sources": [
+    "src:minos-prl-2013-oscillations"
+  ],
+  "superseded_by": "minos-2014-mixing",
+  "type": "measurement"
+}

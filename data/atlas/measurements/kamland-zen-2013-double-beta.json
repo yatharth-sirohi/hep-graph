@@ -1,0 +1,49 @@
+{
+  "date": "2012-11-16",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1211.3863, submission history",
+  "date_quote": "Submitted on 16 Nov 2012 (v1)",
+  "experiment_id": "experiment:kamland-zen",
+  "experiment_name": null,
+  "label": "KamLAND-Zen, first phase (2012)",
+  "paper": {
+    "arxiv": "1211.3863",
+    "doi": "10.1103/PhysRevLett.110.062502",
+    "journal": "Phys.Rev.Lett.110:062502,2013",
+    "title": "Limit on Neutrinoless {\\beta}{\\beta} Decay of Xe-136 from the First Phase of KamLAND-Zen and Comparison with the Positive Claim in Ge-76"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "1.9 x 10^{25}",
+      "confidence": "verified",
+      "definition": "KamLAND-Zen first phase alone, 89.5 kg yr",
+      "key": "xe136",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1211.3863, abstract",
+      "note": "The abstract also gives a combination with EXO-200, which is not plotted.",
+      "panel": "main",
+      "quote": "We obtain a lower limit for the neutrinoless double-beta decay half-life of T_{1/2}^{0{\\nu}} > 1.9 x 10^{25} yr at 90% C.L.",
+      "series": "xe136",
+      "side": "lower",
+      "unit": "yr",
+      "value": 1.9e+25,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "KamLAND-Zen phase 1",
+  "slug": "kamland-zen-2013-double-beta",
+  "sources": [
+    "src:kamland-zen-arxiv-1211-first-phase"
+  ],
+  "superseded_by": "kamland-zen-2016-double-beta",
+  "type": "measurement"
+}

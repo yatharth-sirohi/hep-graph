@@ -1,0 +1,48 @@
+{
+  "date": "1999-08",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/S0370-2693(99)00780-7, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1999,8]]",
+  "experiment_id": "experiment:mainz-neutrino-mass",
+  "experiment_name": null,
+  "label": "Mainz (1999)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/S0370-2693(99)00780-7",
+    "journal": "Physics Letters B 460 219-226 (1999)",
+    "title": "High precision measurement of the tritium β spectrum near its endpoint and upper limit on the neutrino mass"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "2.8",
+      "confidence": "verified",
+      "definition": "Effective electron-neutrino mass from tritium beta decay",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "PDG 2026, Neutrino Properties listing, ν MASS (electron based) table, row WEINHEIMER 99 (fourth value of the column); paper: Phys. Lett. B460, 219",
+      "panel": "direct",
+      "quote": "< 21.7 < 5.7 < 2.5 < 2.8 < 4.35 < 12.4 < 92 ... 10 LOBASHEV 99 11 WEINHEIMER 99 12 BELESEV 95",
+      "series": "spectrometer",
+      "side": "upper",
+      "unit": "eV",
+      "value": 2.8,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Mainz 1999",
+  "slug": "mainz-1999-neutrino-mass",
+  "sources": [
+    "src:plots-pdg-2026-electron-neutrino-mass"
+  ],
+  "superseded_by": "mainz-2004-neutrino-mass",
+  "type": "measurement"
+}

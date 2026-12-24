@@ -1,0 +1,79 @@
+{
+  "date": "2018-12-20",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1812.08650, submission history",
+  "date_quote": "Submitted on 20 Dec 2018 (v1)",
+  "experiment_id": "experiment:antares",
+  "experiment_name": null,
+  "label": "ANTARES, ten years of data (2018)",
+  "paper": {
+    "arxiv": "1812.08650",
+    "doi": null,
+    "journal": null,
+    "title": "Measuring the atmospheric neutrino oscillation parameters and constraining the 3+1 neutrino model with ten years of ANTARES data"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "2.0",
+      "confidence": "verified",
+      "definition": "Δm²₃₂; the result holds for both mass orderings",
+      "key": "dm2-32",
+      "kind": "value",
+      "locator": "arXiv:1812.08650, Table 2",
+      "note": "Table 2 gives the column heading Δm²₃₂ in units of 10⁻³ eV².",
+      "panel": "dm2-32",
+      "quote": "Fit result 2.0+0.4 −0.3 45+12 −11",
+      "series": "telescopes",
+      "uncertainties": [
+        {
+          "as_written": "+0.4 −0.3",
+          "minus": 0.3,
+          "plus": 0.4,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.0,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "45",
+      "confidence": "derived",
+      "conversion": {
+        "inputs": {},
+        "note": "The paper's Table 2 gives θ₂₃ = 45 +12 −11 degrees.",
+        "rule": "sin2-from-degrees"
+      },
+      "definition": "θ₂₃ fitted in degrees, converted to sin²θ₂₃",
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:1812.08650, Table 2",
+      "note": "Converted from degrees to sin²θ₂₃.",
+      "panel": "theta23",
+      "quote": "Fit result 2.0+0.4 −0.3 45+12 −11",
+      "series": "telescopes",
+      "uncertainties": [
+        {
+          "as_written": "+12 −11",
+          "minus": 0.187303296708,
+          "plus": 0.203368321538,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.5,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ANTARES 2018",
+  "slug": "antares-2018-mixing",
+  "sources": [
+    "src:plots-antares-2018"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

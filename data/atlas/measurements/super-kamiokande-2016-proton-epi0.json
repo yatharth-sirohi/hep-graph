@@ -1,0 +1,48 @@
+{
+  "date": "2016-10-12",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1610.03597, submission history",
+  "date_quote": "Submitted on 12 Oct 2016 (v1)",
+  "experiment_id": "experiment:super-kamiokande",
+  "experiment_name": null,
+  "label": "Super-Kamiokande (2016)",
+  "paper": {
+    "arxiv": "1610.03597",
+    "doi": "10.1103/PhysRevD.95.012004",
+    "journal": "Phys. Rev. D 95, 012004 (2017)",
+    "title": "Search for Proton Decay via $p \\to e^+\\pi^0$ and $p \\to \\mu^+\\pi^0$ in 0.31 megaton$\\cdot$years exposure of the Super-Kamiokande Water Cherenkov Detector"
+  },
+  "plot": "proton-decay",
+  "points": [
+    {
+      "as_written": "1.6 \\times 10^{34}",
+      "confidence": "verified",
+      "definition": "p → e⁺π⁰; 0.306 megaton-year exposure, April 1996 to March 2015",
+      "key": "e-pi0",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1610.03597, abstract",
+      "panel": "e-pi0",
+      "quote": "Lower limits on the proton lifetime are set at $τ/B(p \\rightarrow e^{+} π^{0}) > 1.6 \\times 10^{34}$ years and $τ/B(p \\rightarrow μ^{+} π^{0}) > 7.7 \\times 10^{33}$ years at 90% confidence level.",
+      "series": "sk",
+      "side": "lower",
+      "unit": "yr",
+      "value": 1.6e+34,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Super-K 2016",
+  "slug": "super-kamiokande-2016-proton-epi0",
+  "sources": [
+    "src:plots-super-kamiokande-2016-2"
+  ],
+  "superseded_by": "super-kamiokande-2020-proton-epi0",
+  "type": "measurement"
+}

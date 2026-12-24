@@ -1,0 +1,56 @@
+{
+  "date": "2023-08-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2308.09417, submission history",
+  "date_quote": "Submitted on 18 Aug 2023",
+  "experiment_id": null,
+  "experiment_name": "Particle Data Group",
+  "label": "World average of the Particle Data Group",
+  "paper": {
+    "arxiv": "2308.09417",
+    "doi": "10.1140/epjc/s10052-024-12532-z",
+    "journal": "Eur.Phys.J.C 84 (2024) 5, 451",
+    "title": "Compatibility and combination of world W-boson mass measurements"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "as_written": "80.3692",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1000
+        },
+        "rule": "scale"
+      },
+      "definition": "Particle Data Group evaluation: the combination without CDF",
+      "key": "mw-average",
+      "kind": "value",
+      "locator": "Particle Data Group W mass listing, OUR EVALUATION (AMOROSO 24, arXiv:2308.09417)",
+      "panel": "main",
+      "quote": "80.3692± 0.0133 OUR EVALUATION (AMOROSO 24)",
+      "series": "average",
+      "uncertainties": [
+        {
+          "as_written": "0.0133",
+          "minus": 13.3,
+          "plus": 13.3,
+          "type": "total"
+        }
+      ],
+      "unit": "MeV",
+      "value": 80369.2,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "average",
+  "schema": "hep-atlas/0.2",
+  "short_label": "World average",
+  "slug": "pdg-2023-average-w-mass",
+  "sources": [
+    "src:plots-pdg-2025-w-listing"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

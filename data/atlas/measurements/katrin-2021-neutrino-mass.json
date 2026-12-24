@@ -1,0 +1,48 @@
+{
+  "date": "2021-05-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2105.08533, submission history",
+  "date_quote": "Submitted on 18 May 2021",
+  "experiment_id": "experiment:katrin",
+  "experiment_name": null,
+  "label": "KATRIN, first two campaigns (2021)",
+  "paper": {
+    "arxiv": "2105.08533",
+    "doi": null,
+    "journal": null,
+    "title": "First direct neutrino-mass measurement with sub-eV sensitivity"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "0.8",
+      "confidence": "verified",
+      "definition": "First and second campaigns combined",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2105.08533, abstract",
+      "panel": "direct",
+      "quote": "By combining this result with the first neutrino mass campaign, we find an upper limit of $m_{\\nu}<0.8\\,\\mathrm{eV/c^2}$ ($90\\,\\%$ CL).",
+      "series": "spectrometer",
+      "side": "upper",
+      "unit": "eV",
+      "value": 0.8,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "KATRIN 2021",
+  "slug": "katrin-2021-neutrino-mass",
+  "sources": [
+    "src:plots-katrin-2021"
+  ],
+  "superseded_by": "katrin-2024-neutrino-mass",
+  "type": "measurement"
+}

@@ -1,0 +1,56 @@
+{
+  "date": "2013-07-17",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1307.4699, submission history",
+  "date_quote": "Submitted on 17 Jul 2013 (v1)",
+  "experiment_id": "experiment:icarus",
+  "experiment_name": null,
+  "label": "ICARUS at Gran Sasso, CNGS beam (2013)",
+  "paper": {
+    "arxiv": "1307.4699",
+    "doi": "10.1140/epjc/s10052-013-2599-z",
+    "journal": null,
+    "title": "Search for anomalies in the {\\nu}e appearance from a {\\nu}{\\mu} beam"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "as_written_x": "6.8×10-3",
+      "as_written_y": [
+        "0.1",
+        null
+      ],
+      "confidence": "verified",
+      "definition": "Limit for mass splittings above about 0.1 eV²",
+      "excluded": "right",
+      "key": "appearance-large-dm2",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1307.4699, discussion of Figure 3 and of the limits",
+      "panel": "appearance",
+      "quote": "In the interval Δm2new ≈ 0.1 to >10 eV2 the exclusion area is independent of Δm2new ... There is tension between the limit sin2(2θnew) < 6.8×10-3 at 90% CL",
+      "series": "exclusions",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": 0.0068,
+      "y": [
+        0.1,
+        null
+      ]
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ICARUS 2013",
+  "slug": "icarus-2013-sterile",
+  "sources": [
+    "src:plots-icarus-2013"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

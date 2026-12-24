@@ -1,0 +1,72 @@
+{
+  "date": "2025-11-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2511.14593, submission history",
+  "date_quote": "Submitted on 18 Nov 2025",
+  "experiment_id": "experiment:juno",
+  "experiment_name": null,
+  "label": "JUNO, first 59.1 days (2025)",
+  "paper": {
+    "arxiv": "2511.14593",
+    "doi": null,
+    "journal": null,
+    "title": "First measurement of reactor neutrino oscillations at JUNO"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "7.50",
+      "confidence": "verified",
+      "definition": "normal ordering, JUNO reactor data",
+      "key": "dm2-21",
+      "kind": "value",
+      "locator": "arXiv:2511.14593, abstract",
+      "panel": "dm2-21",
+      "quote": "$\\sin^2 θ_{12} = 0.3092\\,\\pm\\,0.0087$ and $Δm^2_{21} = (7.50\\,\\pm\\,0.12)\\times10^{-5}\\;{\\rm eV}^2$ for the normal mass ordering scenario",
+      "series": "juno",
+      "uncertainties": [
+        {
+          "as_written": "0.12",
+          "minus": 0.12,
+          "plus": 0.12,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-5 eV^2",
+      "value": 7.5,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.3092",
+      "confidence": "verified",
+      "definition": "normal ordering, JUNO reactor data",
+      "key": "theta12",
+      "kind": "value",
+      "locator": "arXiv:2511.14593, abstract",
+      "panel": "theta12",
+      "quote": "$\\sin^2 θ_{12} = 0.3092\\,\\pm\\,0.0087$ and $Δm^2_{21} = (7.50\\,\\pm\\,0.12)\\times10^{-5}\\;{\\rm eV}^2$ for the normal mass ordering scenario",
+      "series": "juno",
+      "uncertainties": [
+        {
+          "as_written": "0.0087",
+          "minus": 0.0087,
+          "plus": 0.0087,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.3092,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "JUNO 2025",
+  "slug": "juno-2025-mixing",
+  "sources": [
+    "src:rf11-juno-arxiv-first-oscillation-2025"
+  ],
+  "superseded_by": "juno-2026-mixing",
+  "type": "measurement"
+}

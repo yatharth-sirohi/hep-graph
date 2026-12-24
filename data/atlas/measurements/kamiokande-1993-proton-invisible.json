@@ -1,0 +1,55 @@
+{
+  "date": "1993-07",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0370-2693(93)90582-3, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1993,7]]",
+  "experiment_id": "experiment:kamiokande",
+  "experiment_name": null,
+  "label": "Kamiokande (1993)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0370-2693(93)90582-3",
+    "journal": "Physics Letters B 311 357-361 (1993)",
+    "title": "Study of invisible nucleon decay, n→νν, and a forbidden nuclear transition in the Kamiokande detector"
+  },
+  "plot": "proton-decay",
+  "points": [
+    {
+      "as_written": "0.00049",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+30
+        },
+        "rule": "scale"
+      },
+      "definition": "Neutron to three neutrinos of any flavour (listed by PDG as n → 3ν)",
+      "key": "invisible",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2026 proton listing, SUZUKI 93B; the paper is doi:10.1016/0370-2693(93)90582-3",
+      "note": "Quoted from the Particle Data Group listing (limit in units of 10³⁰ years); the paper itself was not read.",
+      "panel": "invisible",
+      "quote": "be to three (or five) neutrinos, and the limits are stronger ... LIMIT (1030 years) ... >0.00049 n 90 2 2 ... The SUZUKI 93B limit applies to any of",
+      "series": "kamiokande",
+      "side": "lower",
+      "unit": "yr",
+      "value": 4.9e+26,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Kamiokande 1993",
+  "slug": "kamiokande-1993-proton-invisible",
+  "sources": [
+    "src:plots-pdg-2026-proton-listing"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

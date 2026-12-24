@@ -1,0 +1,48 @@
+{
+  "date": "2011-08-25",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1108.5034, submission history",
+  "date_quote": "Submitted on 25 Aug 2011 (v1)",
+  "experiment_id": "experiment:troitsk-nu-mass",
+  "experiment_name": null,
+  "label": "Troitsk, full reanalysis (2011)",
+  "paper": {
+    "arxiv": "1108.5034",
+    "doi": "10.1103/PhysRevD.84.112003",
+    "journal": "Phys. Rev. D 84 (2011) 112003",
+    "title": "An upper limit on electron antineutrino mass from Troitsk experiment"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "2.05",
+      "confidence": "verified",
+      "definition": "Feldman and Cousins limit; the Bayesian limit of the paper is 2.12 eV",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": "frequentist",
+        "value": 0.95
+      },
+      "locator": "arXiv:1108.5034, abstract",
+      "panel": "direct",
+      "quote": "upper limit estimates m_{nu}<2.12 eV, 95% C.L. for Bayesian statistics and m_{nu}<2.05 eV, 95% C.L. for the Feldman and Cousins approach",
+      "series": "spectrometer",
+      "side": "upper",
+      "unit": "eV",
+      "value": 2.05,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:troitsk-neutrino-mass-limit-2011",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Troitsk 2011",
+  "slug": "troitsk-2011-neutrino-mass",
+  "sources": [
+    "src:troitsk-nu-mass-1108-5034"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

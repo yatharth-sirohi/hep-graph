@@ -1,0 +1,77 @@
+{
+  "date": "2022-01-19",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2201.07364, submission history",
+  "date_quote": "Submitted on 19 Jan 2022 (v1)",
+  "experiment_id": null,
+  "experiment_name": "BEST",
+  "label": "BEST gallium source experiment (2022)",
+  "paper": {
+    "arxiv": "2201.07364",
+    "doi": "10.1103/PhysRevC.105.065502",
+    "journal": null,
+    "title": "A Search for Electron Neutrino Transitions to Sterile States in the BEST Experiment"
+  },
+  "plot": "sterile-neutrinos",
+  "points": [
+    {
+      "confidence": "verified",
+      "definition": "Best fit to the two BEST rates alone",
+      "key": "best-only",
+      "kind": "best_fit",
+      "locator": "arXiv:2201.07364, abstract",
+      "note": "No bar on the mass splitting: the paper prints −2.3 eV² downward and infinity upward. Same best fit first given in the September 2021 letter, arXiv:2109.11482.",
+      "panel": "electron",
+      "priority": 2,
+      "quote": "the deficits give best fit oscillation parameters of $\\Delta m^2=3.3^{+\\infty}_{-2.3}$ eV$^2$ and sin$^2 2\\theta=0.42^{+0.15}_{-0.17}$",
+      "series": "gallium",
+      "tag": "BEST only",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": {
+        "as_written": "0.42",
+        "minus": 0.17,
+        "plus": 0.15,
+        "value": 0.42
+      },
+      "y": {
+        "as_written": "3.3",
+        "value": 3.3
+      }
+    },
+    {
+      "confidence": "verified",
+      "definition": "Best fit to the two GALLEX, two SAGE and two BEST source results together",
+      "key": "all-gallium",
+      "kind": "best_fit",
+      "locator": "arXiv:2201.07364, caption of Fig. 11",
+      "note": "No bar on the mass splitting: the paper prints −0.25 eV² downward and infinity upward. Same best fit first given in the September 2021 letter, arXiv:2109.11482.",
+      "panel": "electron",
+      "quote": "The best-fit point is sin2 2θ = 0.34+0.14 −0.09 , ... ∆m2 = 1.25+∞ −0.25 eV",
+      "series": "gallium",
+      "tag": "all gallium",
+      "unit": "eV^2",
+      "verified_at": "2026-12-22",
+      "x": {
+        "as_written": "0.34",
+        "minus": 0.09,
+        "plus": 0.14,
+        "value": 0.34
+      },
+      "y": {
+        "as_written": "1.25",
+        "value": 1.25
+      }
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "BEST 2022",
+  "slug": "best-2022-sterile",
+  "sources": [
+    "src:plots-best-2022"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

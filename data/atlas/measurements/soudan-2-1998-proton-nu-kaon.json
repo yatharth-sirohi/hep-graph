@@ -1,0 +1,54 @@
+{
+  "date": "1998-03-30",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/9803030, submission history",
+  "date_quote": "Submitted on 30 Mar 1998",
+  "experiment_id": "experiment:soudan-2",
+  "experiment_name": null,
+  "label": "Soudan 2 (1998)",
+  "paper": {
+    "arxiv": "hep-ex/9803030",
+    "doi": "10.1016/S0370-2693(98)00380-3",
+    "journal": "Physics Letters B 427 217-224 (1998)",
+    "title": "Search for the Proton Decay Mode proton to neutrino K+ in Soudan 2"
+  },
+  "plot": "proton-decay",
+  "points": [
+    {
+      "as_written": "4.3",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+31
+        },
+        "rule": "scale"
+      },
+      "definition": "p → ν̄K⁺; 3.56 kiloton-year fiducial exposure, no background subtraction",
+      "key": "nu-kaon",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/9803030, abstract",
+      "panel": "nu-kaon",
+      "quote": "yielding a limit, tau/B > 4.3 10^{31} years at 90% CL with no background subtraction.",
+      "series": "soudan-frejus",
+      "side": "lower",
+      "unit": "yr",
+      "value": 4.3e+31,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Soudan 2 1998",
+  "slug": "soudan-2-1998-proton-nu-kaon",
+  "sources": [
+    "src:plots-soudan-2-1998"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

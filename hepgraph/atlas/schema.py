@@ -437,7 +437,7 @@ PLOT_TABLE_KINDS: tuple[str, ...] = ('hepdata', 'arxiv_ancillary', 'paper_table'
 PLOT_UNCERTAINTY_TYPES: tuple[str, ...] = ('total', 'stat', 'syst', 'theory', 'other')
 PLOT_CONVERSIONS: tuple[str, ...] = (
     'scale', 'sin2-from-tan2', 'sin2-from-sin2-2theta-low', 'sin2-from-degrees', 'ksvz-multiple',
-    'mass-from-frequency',
+    'mass-from-frequency', 'model-line',
 )
 # A new unit is one entry here and one in the plot view's UNIT_TEXT.
 PLOT_UNITS: tuple[str, ...] = (
@@ -447,7 +447,7 @@ PLOT_UNITS: tuple[str, ...] = (
 PLOT_LEDE_MAX_WORDS = 35
 PLOT_READ_MAX_WORDS = 60
 PLOT_MIN_POINTS = 5            # drawn points on a published panel
-PLOT_MAX_STYLES = 6            # series styles 0..5
+PLOT_MAX_STYLES = 7            # series styles 0..6
 PLOT_MAX_CURVE_POINTS = LIMIT_MAX_POINTS
 # Raw size caps of `plots/<plot>.json` and `plots/index.json`; the build fails over them.
 PLOT_BUNDLE_MAX_BYTES = 120_000

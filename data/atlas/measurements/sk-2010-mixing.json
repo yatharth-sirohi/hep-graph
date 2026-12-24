@@ -1,0 +1,78 @@
+{
+  "date": "2010-02-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1002.3471, submission history",
+  "date_quote": "Submitted on 18 Feb 2010 (v1)",
+  "experiment_id": "experiment:super-kamiokande",
+  "experiment_name": null,
+  "label": "Super-Kamiokande I-III, three-flavour analysis (2010)",
+  "paper": {
+    "arxiv": "1002.3471",
+    "doi": "10.1103/PhysRevD.81.092004",
+    "journal": "Phys.Rev.D81:092004,2010",
+    "title": "Atmospheric neutrino oscillation analysis with sub-leading effects in Super-Kamiokande I, II, and III"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": [
+        "1.9",
+        "2.6"
+      ],
+      "confidence": "verified",
+      "definition": "three-flavour fit with one Δm², normal hierarchy, 90% range",
+      "hi": 2.6,
+      "key": "dm2",
+      "kind": "interval",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "lo": 1.9,
+      "locator": "arXiv:1002.3471, abstract",
+      "panel": "dm2-32",
+      "quote": "best fit at ∆m2 = 2.1 × 10−3 eV2 ... In the normal (inverted) hierarchy θ13 and ∆m2 are constrained at the one-dimensional\n90% C.L. to sin2 θ13 < 0.04(0.09) and 1.9(1.7)×10−3 < ∆m2 < 2.6(2.7)×10−3 eV2",
+      "series": "sk-k2k",
+      "unit": "10^-3 eV^2",
+      "value": 2.1,
+      "value_as_written": "2.1",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": [
+        "0.407",
+        "0.583"
+      ],
+      "confidence": "verified",
+      "definition": "90% range; marker at the best fit",
+      "hi": 0.583,
+      "key": "theta23",
+      "kind": "interval",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "lo": 0.407,
+      "locator": "arXiv:1002.3471, abstract",
+      "panel": "theta23",
+      "quote": "sin2 θ23 = 0.5. ... The atmospheric\nmixing angle is within 0.407 ≤ sin2 θ23 ≤ 0.583 at 90% C.L.",
+      "series": "sk-k2k",
+      "unit": "",
+      "value": 0.5,
+      "value_as_written": "0.5",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Super-K I-III 2010",
+  "slug": "sk-2010-mixing",
+  "sources": [
+    "src:plots-sk-2010"
+  ],
+  "superseded_by": "sk-2017-mixing",
+  "type": "measurement"
+}

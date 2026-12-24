@@ -74,6 +74,7 @@ import {
   VIEW_NAME as SCALE_VIEW_NAME, WORKING_TITLE as SCALE_WORKING_TITLE, scaleSearchEntries,
 } from './scale-detectors.js';
 import * as models from './model-rows.js';
+import * as plots from './plot-rows.js';
 
 export const VIEWS = {
   [VIEW_NAME]: {
@@ -222,6 +223,13 @@ export const VIEWS = {
       .map(([arg, what, aliases]) => ({
         type: 'view', id: `view:ride/${arg}`, name: `Ride the beam: ${what}`, aliases, subtitle: 'A ride along the beam',
       })),
+  },
+  // ---- the physics plots (A33): /atlas/view/plot[/<plot>[/<panel>]] (views/plot*.js)
+  [plots.VIEW_NAME]: {
+    title: plots.WORKING_TITLE,
+    load: () => import('./plot.js'),
+    parent: plots.plotParent,
+    searchEntries: plots.plotSearchEntries,
   },
 };
 

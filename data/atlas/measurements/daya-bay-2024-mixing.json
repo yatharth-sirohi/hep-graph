@@ -1,0 +1,74 @@
+{
+  "date": "2024-06-03",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2406.01007, submission history",
+  "date_quote": "Submitted on 3 Jun 2024 (v1)",
+  "experiment_id": "experiment:daya-bay",
+  "experiment_name": null,
+  "label": "Daya Bay, hydrogen and combined results (2024)",
+  "paper": {
+    "arxiv": "2406.01007",
+    "doi": "10.1103/PhysRevLett.133.151801",
+    "journal": "Physical Review Letters 133, 151801 (2024)",
+    "title": "Measurement of Electron Antineutrino Oscillation Amplitude and Frequency via Neutron Capture on Hydrogen at Daya Bay"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "0.0759",
+      "channel": "hydrogen",
+      "confidence": "verified",
+      "definition": "Neutron capture on hydrogen only, 1958 days",
+      "key": "theta13-h",
+      "kind": "value",
+      "locator": "arXiv:2406.01007, abstract",
+      "panel": "theta13",
+      "quote": "the relative $\\overline{\\nu}_{e}$ rates and energy spectra variation among the near and far detectors gives $\\mathrm{sin}^22\\theta_{13} = 0.0759_{-0.0049}^{+0.0050}$",
+      "series": "daya-bay",
+      "tag": "hydrogen only",
+      "uncertainties": [
+        {
+          "as_written": "_{-0.0049}^{+0.0050}",
+          "minus": 0.0049,
+          "plus": 0.005,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.0759,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.0833",
+      "confidence": "verified",
+      "definition": "Hydrogen and gadolinium samples combined",
+      "key": "theta13",
+      "kind": "value",
+      "locator": "arXiv:2406.01007, abstract",
+      "panel": "theta13",
+      "quote": "The combination of these two results yields $\\mathrm{sin}^22θ_{13}= 0.0833\\pm0.0022$",
+      "series": "daya-bay",
+      "uncertainties": [
+        {
+          "as_written": "0.0022",
+          "minus": 0.0022,
+          "plus": 0.0022,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.0833,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Daya Bay 2024",
+  "slug": "daya-bay-2024-mixing",
+  "sources": [
+    "src:plots-daya-bay-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

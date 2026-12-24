@@ -1,0 +1,77 @@
+{
+  "date": "2025-06-03",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2506.03069, submission history",
+  "date_quote": "Submitted on 3 Jun 2025",
+  "experiment_id": "experiment:muon-g-2",
+  "experiment_name": null,
+  "label": "Fermilab, Runs 1-6 (2025)",
+  "paper": {
+    "arxiv": "2506.03069",
+    "doi": null,
+    "journal": null,
+    "title": "Measurement of the Positive Muon Anomalous Magnetic Moment to 127 ppb"
+  },
+  "plot": "muon-g-2",
+  "points": [
+    {
+      "as_written": "116\\,592\\,0705",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 0.1
+        },
+        "rule": "scale"
+      },
+      "definition": "Fermilab combination of all its data",
+      "key": "amu",
+      "kind": "value",
+      "locator": "arXiv:2506.03069, abstract",
+      "panel": "value",
+      "quote": "a_μ = 116\\,592\\,0705(148) \\times 10^{-12}$ (127 ppb) when combined with our previous results",
+      "series": "fnal",
+      "uncertainties": [
+        {
+          "as_written": "148",
+          "minus": 14.8,
+          "plus": 14.8,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-11",
+      "value": 116592070.5,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "127",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 0.001
+        },
+        "rule": "scale"
+      },
+      "definition": "Fermilab combination of all its data",
+      "key": "ppm",
+      "kind": "value",
+      "locator": "arXiv:2506.03069, abstract",
+      "panel": "precision",
+      "quote": "a_μ = 116\\,592\\,0705(148) \\times 10^{-12}$ (127 ppb) when combined with our previous results",
+      "series": "fnal",
+      "uncertainties": [],
+      "unit": "ppm",
+      "value": 0.127,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:muon-g-2-measurement-2025",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Fermilab 2025",
+  "slug": "muon-g-2-2025-g-2",
+  "sources": [
+    "src:muons-arxiv-2506-03069"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

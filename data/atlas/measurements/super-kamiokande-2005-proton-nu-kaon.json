@@ -1,0 +1,48 @@
+{
+  "date": "2005-02-15",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0502026, submission history",
+  "date_quote": "Submitted on 15 Feb 2005",
+  "experiment_id": "experiment:super-kamiokande",
+  "experiment_name": null,
+  "label": "Super-Kamiokande (2005)",
+  "paper": {
+    "arxiv": "hep-ex/0502026",
+    "doi": "10.1103/PhysRevD.72.052007",
+    "journal": "Phys.Rev.D72:052007,2005",
+    "title": "Search for nucleon decay via modes favored by supersymmetric grand unification models in Super-Kamiokande-I"
+  },
+  "plot": "proton-decay",
+  "points": [
+    {
+      "as_written": "2.3$\\times10^{33}",
+      "confidence": "verified",
+      "definition": "p → ν̄K⁺; SK-I, 1489 days; first of four limits, in the order of the modes",
+      "key": "nu-kaon",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/0502026, abstract",
+      "panel": "nu-kaon",
+      "quote": "We set lower limits of partial nucleon lifetime 2.3$\\times10^{33}$, 1.3$\\times10^{32}$, 1.3$\\times10^{33}$ and 1.0$\\times10^{33}$ years at 90% confidence level for $p \\to \\bar{\\nu} K^+$, $n \\to \\bar{\\nu} K^0$",
+      "series": "sk",
+      "side": "lower",
+      "unit": "yr",
+      "value": 2.3e+33,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Super-K 2005",
+  "slug": "super-kamiokande-2005-proton-nu-kaon",
+  "sources": [
+    "src:plots-super-kamiokande-2005-2"
+  ],
+  "superseded_by": "super-kamiokande-2014-proton-nu-kaon",
+  "type": "measurement"
+}

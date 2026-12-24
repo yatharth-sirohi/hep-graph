@@ -1,0 +1,58 @@
+{
+  "date": "2002-04-10",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0204014, submission history",
+  "date_quote": "Submitted on 10 Apr 2002",
+  "experiment_id": "experiment:d0",
+  "experiment_name": null,
+  "label": "D0 Run I (2002)",
+  "paper": {
+    "arxiv": "hep-ex/0204014",
+    "doi": "10.1103/PhysRevD.66.012001",
+    "journal": "Phys.Rev.D66:012001,2002",
+    "title": "Improved W boson mass measurement with the D0 detector"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "as_written": "80.483",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1000
+        },
+        "rule": "scale"
+      },
+      "definition": "D0 Run I, all measurements combined",
+      "key": "mw",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0204014, abstract",
+      "note": "A Run I result. It is not marked as replaced, because the 2012 Tevatron combination (arXiv:1204.0042) still uses Run I beside Run II.",
+      "panel": "main",
+      "quote": "When the current measurement is combined with previous D0 W boson mass measurements, we obtain M_W = 80.483 +/- 0.084 GeV.",
+      "run": "Run I",
+      "series": "tevatron",
+      "uncertainties": [
+        {
+          "as_written": "0.084",
+          "minus": 84.0,
+          "plus": 84.0,
+          "type": "total"
+        }
+      ],
+      "unit": "MeV",
+      "value": 80483.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "D0 2002",
+  "slug": "d0-2002-w-mass",
+  "sources": [
+    "src:plots-d0-2002"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

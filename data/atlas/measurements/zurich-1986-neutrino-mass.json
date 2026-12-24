@@ -1,0 +1,49 @@
+{
+  "date": "1986-06",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0370-2693(86)90420-x, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1986,6]]",
+  "experiment_id": null,
+  "experiment_name": "Zurich",
+  "label": "Zurich tritium experiment (1986)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0370-2693(86)90420-x",
+    "journal": "Physics Letters B 173 485-489 (1986)",
+    "title": "An upper limit for the mass of [the electron antineutrino] from tritium β-decay"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "18",
+      "confidence": "verified",
+      "definition": "Effective electron-neutrino mass from tritium beta decay",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "PDG 1988, Particle Listings, ν_e MASS table (scanned page), row FRITSCHI 86; paper: Phys. Lett. B173, 485",
+      "note": "The listing it is read from does not say whether a later result of the group replaces it, so it is not marked as replaced.",
+      "panel": "direct",
+      "quote": "< 18 95 FRITSCHI 8b",
+      "series": "spectrometer",
+      "side": "upper",
+      "unit": "eV",
+      "value": 18,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Zurich 1986",
+  "slug": "zurich-1986-neutrino-mass",
+  "sources": [
+    "src:plots-pdg-1988-electron-neutrino-mass"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

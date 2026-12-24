@@ -1,0 +1,48 @@
+{
+  "date": "2022-07-15",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2207.07638, submission history",
+  "date_quote": "Submitted on 15 Jul 2022 (v1)",
+  "experiment_id": "experiment:majorana-demonstrator",
+  "experiment_name": null,
+  "label": "Majorana Demonstrator, final (2022)",
+  "paper": {
+    "arxiv": "2207.07638",
+    "doi": "10.1103/PhysRevLett.130.062501",
+    "journal": "Phys. Rev. Lett. 130, 062501 (2022)",
+    "title": "Final Result of the MAJORANA DEMONSTRATOR's Search for Neutrinoless Double-$\\beta$ Decay in $^{76}$Ge"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "8.3\\times10^{25}",
+      "confidence": "verified",
+      "definition": "Final result, 64.5 kg yr of enriched active exposure",
+      "key": "ge76",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2207.07638, abstract",
+      "panel": "main",
+      "quote": "we set a half-life limit of $0\\nu\\beta\\beta$ in $^{76}$Ge at $T_{1/2}>8.3\\times10^{25}$ yr (90\\% C.L.)",
+      "series": "ge76",
+      "side": "lower",
+      "unit": "yr",
+      "value": 8.3e+25,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:majorana-demonstrator-final-0vbb-2022",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Majorana 2022",
+  "slug": "majorana-demonstrator-2022-double-beta",
+  "sources": [
+    "src:majorana-demonstrator-final-results-arxiv-2207"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

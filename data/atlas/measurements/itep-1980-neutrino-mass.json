@@ -1,0 +1,56 @@
+{
+  "date": "1980-07",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0370-2693(80)90873-4, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1980,7]]",
+  "experiment_id": null,
+  "experiment_name": "Moscow (ITEP)",
+  "label": "ITEP Moscow, the claim of a mass (1980)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0370-2693(80)90873-4",
+    "journal": "Physics Letters B 94 266-268 (1980)",
+    "title": "An estimate of the νe mass from the β-spectrum of tritium in the valine molecule"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": [
+        "14",
+        "4 6"
+      ],
+      "confidence": "verified",
+      "definition": "Claimed range for the mass, not a limit",
+      "hi": 46,
+      "key": "mnu",
+      "kind": "interval",
+      "level": {
+        "display": "99% CL",
+        "method": null,
+        "value": 0.99
+      },
+      "lo": 14,
+      "locator": "PDG 1988, Particle Listings, ν_e MASS table (scanned page), row LUBIMOV 80 (the scan reads 46 as '4 6'); paper: Phys. Lett. B94, 266",
+      "note": "A claim by the Moscow group of a non-zero mass, between 14 and 46 eV. The Particle Data Group notes that the 1991 Los Alamos result strongly disagrees with the group's claims.",
+      "panel": "direct",
+      "quote": "14 to 4 6 99 5 LUBIMOV 80",
+      "series": "spectrometer",
+      "sources": [
+        "src:plots-pdg-1988-electron-neutrino-mass",
+        "src:plots-pdg-2026-electron-neutrino-mass"
+      ],
+      "unit": "eV",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Moscow 1980",
+  "slug": "itep-1980-neutrino-mass",
+  "sources": [
+    "src:plots-pdg-1988-electron-neutrino-mass"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

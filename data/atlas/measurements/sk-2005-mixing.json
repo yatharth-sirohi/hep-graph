@@ -1,0 +1,66 @@
+{
+  "date": "2005-01-25",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0501064, submission history",
+  "date_quote": "Submitted on 25 Jan 2005 (v1)",
+  "experiment_id": "experiment:super-kamiokande",
+  "experiment_name": null,
+  "label": "Super-Kamiokande-I, 1489 days, atmospheric neutrinos (2005)",
+  "paper": {
+    "arxiv": "hep-ex/0501064",
+    "doi": "10.1103/PhysRevD.71.112005",
+    "journal": "Phys.Rev.D71:112005,2005",
+    "title": "A Measurement of Atmospheric Neutrino Oscillation Parameters by Super-Kamiokande I"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": [
+        "1.5",
+        "3.4"
+      ],
+      "confidence": "verified",
+      "definition": "two-flavour νμ↔ντ Δm², not Δm²₃₂; SK-I zenith-angle analysis, 90% range",
+      "hi": 3.4,
+      "key": "dm2",
+      "kind": "interval",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "lo": 1.5,
+      "locator": "arXiv:hep-ex/0501064, abstract (90% range); text (best fit)",
+      "panel": "dm2-32",
+      "quote": "oscillations\nof νµ ↔ ντ with sin2 2θ > 0.92 and 1.5 × 10−3 < ∆m2 < 3.4 × 10−3 eV2 at 90% confidence level ... is located\nat (sin2 2θ = 1.00, ∆m2 = 2.1 × 10−3 eV2",
+      "series": "sk-k2k",
+      "unit": "10^-3 eV^2",
+      "value": 2.1,
+      "value_as_written": "2.1",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "theta23",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0501064, abstract",
+      "panel": "theta23",
+      "quote": "oscillations\nof νµ ↔ ντ with sin2 2θ > 0.92 and 1.5 × 10−3 < ∆m2 < 3.4 × 10−3 eV2 at 90% confidence level",
+      "series": "sk-k2k",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "The paper gives sin²2θ only, which does not say on which side of 45° the angle lies, so sin²θ₂₃ is not fixed."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Super-K I 2005",
+  "slug": "sk-2005-mixing",
+  "sources": [
+    "src:plots-sk-2005"
+  ],
+  "superseded_by": "sk-2010-mixing",
+  "type": "measurement"
+}

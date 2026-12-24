@@ -1,0 +1,84 @@
+{
+  "aliases": [
+    "axion",
+    "axion photon coupling",
+    "haloscope",
+    "axion-like particles"
+  ],
+  "default_panel": "main",
+  "description": "Which combinations of axion mass and coupling to light have been ruled out, search by search, each one cited.",
+  "order": 4,
+  "panels": [
+    {
+      "id": "main",
+      "lede": "The axion is a hypothetical particle that might be the dark matter. This map shows which combinations of mass and strength have been ruled out.",
+      "left_out": [
+        "Bars show the limit each paper states for a range of masses. The full curves have more structure.",
+        "Some papers give a limit only as a model they rule out, or a multiple of it. Their bars use that model's value at the heaviest mass of the range.",
+        "Some bars show a paper's best or average value for its range. Parts of that range are weaker.",
+        "Haloscope limits assume that axions are all of the dark matter near the Earth.",
+        "Results that could not be drawn are listed below the plot, each with the reason."
+      ],
+      "read": "Lighter axions are to the left, weaker ones further down. The region above each bar has been searched and is ruled out. The dashed diagonals are where the best-known theories say a real axion should lie. Most of that band has not been searched yet.",
+      "series": [
+        {
+          "id": "solar",
+          "label": "Solar searches",
+          "style": 0
+        },
+        {
+          "id": "haloscope",
+          "label": "Haloscopes",
+          "style": 1
+        },
+        {
+          "id": "broadband",
+          "label": "Broadband dark matter searches",
+          "style": 2
+        },
+        {
+          "id": "lsw",
+          "label": "Light through a wall",
+          "style": 3
+        },
+        {
+          "id": "stars",
+          "label": "Stars",
+          "style": 4
+        },
+        {
+          "id": "prediction",
+          "label": "Prediction",
+          "style": null
+        }
+      ],
+      "short": "Coupling",
+      "title": "Axion coupling to light against mass",
+      "x": {
+        "domain": null,
+        "kind": "log",
+        "label": "Axion mass (eV)",
+        "unit": "eV"
+      },
+      "y": {
+        "compact": "Coupling (GeV⁻¹)",
+        "domain": null,
+        "kind": "log",
+        "label": "Coupling of axions to light (GeV⁻¹)",
+        "offset": 0,
+        "unit": "GeV^-1"
+      }
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "axion-coupling",
+  "status": "published",
+  "title": "Where the axion could still hide",
+  "topics": [
+    {
+      "panel": "main",
+      "topic_id": "topic:axions-alps"
+    }
+  ],
+  "type": "plot"
+}
