@@ -19,8 +19,9 @@ rank, with the commit id and the check that was run. An item is not closed by a 
 
 - **Size.** S: under an hour for one agent. M: one package (a builder and a checker). L: several packages.
 - **Helps.** Newcomer, teacher, physicist, maintainer.
-- **State.** Open (nobody is on it); on branch X (written there, not yet on the main line; it still needs
-  the merge and the check); needs the owner's decision (see the questions at the end).
+- **State.** Open (nobody is on it; a note says if it waits for something); on branch X (written there,
+  not yet on the main line; it still needs the merge and the check); needs the owner's decision (see the
+  questions at the end).
 - **[first ten]** marks the ten open items to build first. The reasons are in "The ten to build first".
 
 **Where things were checked.** The staging branch at commit `420945da` (the main line plus the record
@@ -260,7 +261,7 @@ Evidence: by the owner's rule of 24 December the 3D browser suites and 3D screen
 run; round three checked numbers only (`reports/review-F7*-1.json`). The models, stage, room, activities,
 sees, tours, time-lapse and ride suites must each run once on a quiet machine, and reviewers then look at
 the pictures.
-Size M. Helps: newcomer, teacher, physicist. State: waits for the final run.
+Size M. Helps: newcomer, teacher, physicist. State: open; it waits for the final run.
 
 **1.25 Several outlines rest on a choice between two published sizes.**
 Evidence: the research reports each ask for a second look: CLAS12, 13 m used against "about 20 m" in a
@@ -435,7 +436,7 @@ Size M. Helps: newcomer (on phones and laptops on battery). State: open.
 Evidence: the vendored globe library carries its own copy of three.js, so the console warns "Multiple
 instances of Three.js being imported" on model and fire pages (`reports/check-M6a-1.json`).
 Size L (replace or rebuild the vendored globe file so that it shares ours). Helps: newcomer (phones).
-State: accepted for now by the orchestrator; open.
+State: open; accepted for now by the orchestrator.
 
 **3.6 Graphics memory grew without limit when many models were opened in one tab.**
 Evidence: a test browser's graphics process reached 10.6 GB and was killed (orchestrator's log, 24
@@ -484,7 +485,7 @@ Size S to verify. Helps: maintainer. State: on branch `wp/M6c`.
 **3.13 The whole main browser suite has not passed in one run on the merged tree, and no 3D suite has run
 on it.**
 Evidence: worklog section 1; the owner's rule keeps 3D suites for the final run on a quiet machine.
-Size M. Helps: maintainer. State: waits for the final run.
+Size M. Helps: maintainer. State: open; it waits for the final run.
 
 **3.14 The automatic checks on a push run one browser suite only.**
 Evidence: `.github/workflows/checks.yml` line 67 runs `tests/browser_atlas_pages.cjs` and no other; the
@@ -526,7 +527,8 @@ Size L. Helps: newcomer, physicist. State: partly on branches; the rest open.
 Evidence: ten research batches, one per plot, wait for a slot (`design/Q_BRIEF.md`). Known gaps (worklog
 section 5): the IMB 1983 proton-decay limit, ADMX 1998 and the 1989 Rochester-Brookhaven-Fermilab axion
 search, the 1977 CERN muon result, NOvA's 2024 sterile limits, MicroBooNE's contours, CDHS and CCFR.
-Size L. Helps: physicist, teacher. State: waiting; some need question 3.
+Size L. Helps: physicist, teacher. State: open; the batches wait for a slot, and some points need
+question 3.
 
 ### Open
 
