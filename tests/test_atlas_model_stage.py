@@ -497,3 +497,40 @@ def test_in_one_room_no_tag_is_laid_over_a_unit_of_a_small_array():
             assert len(got["tags"]) >= 3, (what, got["tags"])  # the two names and at least one figure's
             assert got["covered"] == [], (what, got["covered"])
             assert got["outside"] == [], (what, got["outside"])
+
+
+def test_an_array_is_not_laid_out_again_for_every_picture():
+    """To keep tags and figures off the units of a small array the stage needs their places.
+    It asked for them with every picture and for every array, large ones too: 4,911 stations
+    laid out, counted and thrown away took most of each frame of LHAASO. A large array is not
+    laid out for this at all, a small one once per layer, however many pictures are drawn."""
+    tests = Path(__file__).resolve().parent
+    built = tests.parent / "static" / "atlas" / "generated" / "models"
+    slugs = ["lhaaso", "pierre-auger-observatory", "veritas", "h-e-s-s", "cms"]
+    script = f"""
+import fs from 'node:fs';
+const {{ installPage }} = await import({json.dumps((tests / 'model_stage_stub.mjs').as_uri())});
+const page = installPage();
+const {{ createStage }} = await import({json.dumps((MODEL3D / 'scene.js').as_uri())});
+const out = {{}};
+for (const slug of JSON.parse(fs.readFileSync(0, 'utf8'))) {{
+  const bundle = JSON.parse(fs.readFileSync({json.dumps(str(built))} + '/' + slug + '.json', 'utf8'));
+  const box = page.box(742, 558);
+  const stage = createStage(box, {{ models: [{{ bundle }}], reducedMotion: true }});
+  page.frames();
+  const before = globalThis.__hepAtlasModel.state;
+  for (let i = 0; i < 40; i++) {{ stage.nudge({{ turn: 3 }}); page.frames(); }}
+  const after = globalThis.__hepAtlasModel.state;
+  out[slug] = {{ pictures: after.renders - before.renders, layouts: after.unitLayouts,
+    tags: box.children[1].children.filter((e) => e.className === 'm3-tag' && e.style.display !== 'none').length }};
+  stage.destroy();
+}}
+console.log(JSON.stringify(out));
+"""
+    result = subprocess.run([NODE, "--no-warnings", "--input-type=module", "-e", script],
+                            input=json.dumps(slugs), capture_output=True, text=True, timeout=300)
+    assert result.returncode == 0, result.stderr[-3000:]
+    got = json.loads(result.stdout)
+    assert all(row["pictures"] >= 40 and row["tags"] >= 1 for row in got.values()), got
+    assert {slug: row["layouts"] for slug, row in got.items()} == {
+        "lhaaso": 0, "pierre-auger-observatory": 0, "veritas": 1, "h-e-s-s": 2, "cms": 0}

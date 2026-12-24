@@ -716,12 +716,25 @@ export function createStage(container, {
     return [((p.x + 1) / 2) * width, ((1 - p.y) / 2) * height];
   }
 
-  /** The units of every array here that has only a few of them: {at, half}, in the scene. */
+  /**
+   * The units of every array here that has only a few of them: {at, half}, in the scene.
+   * Asked for with every picture, so an array is laid out for it once at most, and one with
+   * more units than a few is not laid out at all (LHAASO's 4,911 took most of each frame).
+   */
+  const unitPlaces = new Map(); // a layer's entry to the places of its units
+  let unitLayouts = 0;
   function fewUnits() {
     return models.flatMap(({ bundle }) => {
-      const units = layers.filter((e) => e.bundle === bundle && e.visible && e.layer.geom.kind === 'ground_units')
-        .flatMap((e) => (solidsOf(e.layer.geom, { hostGeom: e.hostGeom }).instances?.offsets ?? [])
-          .map((p) => ({ at: p.map((v, i) => v + e.offset[i]), half: e.layer.geom.unit_d / 2 })));
+      const arrays = layers.filter((e) => e.bundle === bundle && e.visible && e.layer.geom.kind === 'ground_units');
+      if (arrays.reduce((n, e) => n + e.layer.geom.count, 0) > FEW_UNITS) return [];
+      const units = arrays.flatMap((e) => {
+        if (!unitPlaces.has(e)) {
+          unitLayouts += 1;
+          unitPlaces.set(e, (solidsOf(e.layer.geom, { hostGeom: e.hostGeom }).instances?.offsets ?? [])
+            .map((p) => ({ at: p.map((v, i) => v + e.offset[i]), half: e.layer.geom.unit_d / 2 })));
+        }
+        return unitPlaces.get(e);
+      });
       return units.length <= FEW_UNITS ? units : [];
     });
   }
@@ -1234,6 +1247,7 @@ export function createStage(container, {
       square: room?.square ?? null,
       small,
       overlay: overlayReport(),
+      unitLayouts, // how often an array's units were laid out to keep tags and figures off them
       disposed: disposedStages,
     };
   }
