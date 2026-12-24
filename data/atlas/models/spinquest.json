@@ -2,12 +2,12 @@
   "configuration": {
     "sources": [
       "src:seaquest-spectrometer-arxiv-2017",
-      "src:darkquest-proposal-arxiv-2022"
+      "src:hadron2-spinquest-sivers-arxiv-2019"
     ],
-    "text": "The SeaQuest spectrometer that SpinQuest reuses: its 25 m from SeaQuest's targets, drawn as wide and tall as the 3.66 m tubes of its last tracking station."
+    "text": "One part, not the whole detector: the spectrometer taken over from SeaQuest, at SeaQuest's 25 m and as wide and tall as its last station's 3.66 m tubes. SpinQuest's own target is not drawn."
   },
   "detector_id": "detector:spinquest",
-  "draws": "whole",
+  "draws": "part",
   "field": [],
   "frame": {
     "origin": "The middle of the spectrometer"
@@ -31,7 +31,18 @@
           "verified_at": "2026-12-22"
         },
         "length": {
-          "from_spec": "length"
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "25 m",
+          "locator": "arXiv:1706.09990, Figure 1 (schematic of the spectrometer)",
+          "note": "label on the drawing: SeaQuest's length, from SeaQuest's own targets to the far end. No length is printed for SpinQuest, whose target was to stand 1.5 m farther upstream (arXiv:1901.09994, section 5).",
+          "sources": [
+            "src:seaquest-spectrometer-arxiv-2017"
+          ],
+          "unit": "m",
+          "value": 25,
+          "verified_at": "2026-12-22"
         },
         "width": {
           "approx": false,
@@ -50,8 +61,8 @@
         }
       },
       "id": "detector",
-      "name": "Whole spectrometer (outline)",
-      "role": "support",
+      "name": "Spectrometer taken over from SeaQuest",
+      "role": "muon_system",
       "shape": "box",
       "what": "Picks out pairs of muons made when a proton beam hits a polarised target: an iron magnet stops the rest, and a second magnet measures the muons."
     }
@@ -59,8 +70,12 @@
   "level": "shell",
   "not_drawn": [
     {
-      "name": "Targets, magnets, hodoscopes, chambers and iron wall",
-      "reason": "This outline shows only the overall length and one cross-section."
+      "name": "Polarised target",
+      "reason": "It was planned 1.5 m upstream of SeaQuest's targets; its size is not entered here."
+    },
+    {
+      "name": "Magnets, hodoscopes, chambers and iron wall",
+      "reason": "This outline shows only one length and one cross-section."
     }
   ],
   "schema": "hep-atlas/0.2",

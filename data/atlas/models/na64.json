@@ -4,7 +4,7 @@
       "src:na64-invisible-search-arxiv-2017",
       "src:na64-dark-sector-review-arxiv-2020"
     ],
-    "text": "One part, not the whole detector: the calorimeters of the 2020 review, drawn as wide and tall as a hadron module. Beam detectors, magnets and vacuum vessel are not drawn."
+    "text": "One part, not the whole detector: the calorimeters, 6.5 m front to back in the 2020 review, including the 80 cm gap between the two kinds, drawn as wide and tall as a hadron module."
   },
   "detector_id": "detector:na64",
   "draws": "part",
@@ -35,9 +35,9 @@
           "confidence": "verified",
           "dimension": "length",
           "display": "6.5 m",
-          "locator": "arXiv:2003.07257, estimate of the decay length (section on visible decays of chi2)",
-          "note": "Length from the front of the electromagnetic calorimeter to the end of the last hadron calorimeter module, in the set-up with three hadron calorimeter modules. The 2017 search paper describes four modules.",
-          "quote": "end of NA64 experiment) is lexp = 6.5 m.",
+          "locator": "arXiv:2003.07257, section on visible decays of chi2, before equation (123) (pages 40 and 41)",
+          "note": "From the front of the electromagnetic calorimeter to the end of the last of three hadron calorimeter modules, with an 80 cm gap between the two kinds. The 2017 search paper describes four modules.",
+          "quote": "the distance between the begining of ECAL and the end of the last HCAL section(the ... end of NA64 experiment) is lexp = 6.5 m.",
           "sources": [
             "src:na64-dark-sector-review-arxiv-2020"
           ],
@@ -76,7 +76,7 @@
     },
     {
       "name": "Veto counters",
-      "reason": "Too small for this outline."
+      "reason": "Only the calorimeters are drawn."
     }
   ],
   "schema": "hep-atlas/0.2",
