@@ -135,11 +135,43 @@ def test_an_outline_of_one_tank_stands_on_the_floor_like_any_other(pair):
 
 
 @needs_node
+def test_an_array_drawn_as_one_solid_block_stands_in_the_room_as_a_detector_does():
+    """KM3NeT/ARCA is an array by its template, but its model is one block for its whole volume,
+    1 km across and 612 m tall, standing on the ground line. It is not a spread array: a
+    detector to its left stands in line with its front (farther back the block would hide it),
+    the figures stand at that front, and the sentence compares heights, not a depth."""
+    block = json.loads((BUILT / "km3net-arca.json").read_text(encoding="utf-8"))
+    assert block["template"] == "string-array" and [layer["geom"]["kind"] for layer in block["layers"]] == ["tube"]
+    got = _out("[['cms', 'km3net-arca'], ['km3net-arca', 'cms'], ['alice', 'km3net-arca'], ['km3net-arca', 'icecube'],"
+               " ['antares', 'km3net-arca']].map((pair) => { const [a, b] = pair.map((slug) => "
+               "models.find((m) => m.slug === slug)); const l = L.roomLayout(a, b);"
+               " return { boxes: l.boxes, places: l.places, ratio: L.ratioSentence(a, b) }; })",
+               "cms", "km3net-arca", "alice", "icecube", "antares")
+    left, right, tall, with_ice, with_sea = got
+    front = left["boxes"][1]["max"][2]
+    assert front == 500
+    # to the left of the block (the eye is at the front right) the detector comes to the front line
+    assert left["boxes"][0]["max"][2] == front and tall["boxes"][0]["max"][2] == front
+    # to its right nothing hides it: it stands beside the middle, as beside any other
+    assert right["boxes"][1]["min"][2] == -right["boxes"][1]["max"][2]
+    for layout in got:   # the bus and the person stand in front of the block, not inside it
+        assert layout["places"]["bus"][2] > front and layout["places"]["person"][2] > front
+    assert left["ratio"].endswith(" times as tall as CMS.") and "far down" not in left["ratio"]
+    assert right["ratio"] == left["ratio"]
+    assert with_ice["ratio"].startswith("The IceCube in-ice array reaches 4.0 times as far down as KM3NeT/ARCA")
+    assert with_ice["ratio"].endswith(" is tall.")
+    assert " times as tall as ANTARES" in with_sea["ratio"]
+    # strings hanging under the sea are a spread array still: nothing is moved for them
+    assert with_sea["boxes"][0]["max"][1] < 0 and with_sea["boxes"][0]["max"][2] < 200
+
+
+@needs_node
 def test_no_model_is_hidden_behind_a_figure_or_behind_the_other_one():
     """Every pair of built models that brings the bus and the building: seen along the direction
-    of the home view (views/room.js VIEW_FROM), no model's front is mostly behind a figure or
+    of the home view (views/room-layout.js VIEW_FROM), no model's front is mostly behind a figure or
     behind the other model. (Spread arrays are far larger than anything that could hide them.)"""
-    view = re.search(r"VIEW_FROM = \[([^\]]+)\]", (JS / "views" / "room.js").read_text(encoding="utf-8"))[1]
+    view = re.search(r"VIEW_FROM = \[([^\]]+)\]", (JS / "views" / "room-layout.js").read_text(encoding="utf-8"))[1]
+    assert "viewFrom: VIEW_FROM" in (JS / "views" / "room.js").read_text(encoding="utf-8"), "the view looks from there"
     every = _detector_models()
     hidden = _node("""
 const D = input.data.view, sizes = {person: [0.5, 1.8, 0.3], bus: [12, 3, 2.5], building: [15, 30, 15]};

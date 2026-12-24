@@ -19,13 +19,42 @@ const ARRAYS = new Set(['string-array', 'surface-array']);
 /** An array outline that draws one tank alone is this narrow or narrower, in metres. */
 const SPREAD_FROM_M = 50;
 
+/** The shapes that draw an array unit by unit. */
+const UNIT_KINDS = new Set(['strings', 'ground_units', 'surface_units']);
+/** The direction the home view looks back along (views/room.js): from the front, only a
+ * little to the right (more, and the right one stands in front of the left) and well from
+ * above (so that lengths show and the cuts open towards the reader). */
+export const VIEW_FROM = [0.157, 0.423, 0.892];
+
 const extent = (box, i) => box.max[i] - box.min[i];
 /** How far a model reaches over the ground: the larger of its two extents there. */
 const across = (bundle) => Math.max(extent(bundle.bounds, 0), extent(bundle.bounds, 2));
-// An array that is really drawn spread out, not the one unit of it that an outline draws.
+const drawsUnits = (bundle, kinds = UNIT_KINDS) => bundle.layers.some((layer) => kinds.has(layer.geom.kind));
+// An array that is really drawn spread out: not the one unit of it that an outline draws, and
+// not one solid block for the whole of its volume (KM3NeT/ARCA's, 1 km across), which stands
+// in the room as any other detector does.
 // (Two stations in a line make a box with no width: how far apart counts, not which way.)
-const spread = (bundle) => ARRAYS.has(bundle.template) && across(bundle) > SPREAD_FROM_M;
+const spread = (bundle) => ARRAYS.has(bundle.template) && across(bundle) > SPREAD_FROM_M && drawsUnits(bundle);
 const moved = (box, offset) => ({ min: box.min.map((v, i) => v + offset[i]), max: box.max.map((v, i) => v + offset[i]) });
+
+/** Whether most of a box's front would be out of sight behind another box in the home view:
+ * nine points of the front, each followed towards the eye. */
+function outOfSight(box, other) {
+  const steps = [0.1, 0.5, 0.9];
+  const points = steps.flatMap((u) => steps.map((v) => [
+    box.min[0] + u * extent(box, 0), box.min[1] + v * extent(box, 1), box.max[2]]));
+  const behind = (point) => {
+    let from = 0;
+    let to = Infinity;
+    VIEW_FROM.forEach((d, i) => {
+      const ends = [(other.min[i] - point[i]) / d, (other.max[i] - point[i]) / d];
+      from = Math.max(from, Math.min(...ends));
+      to = Math.min(to, Math.max(...ends));
+    });
+    return from <= to;
+  };
+  return points.filter(behind).length > 0.4 * points.length;
+}
 
 /** The two slugs an address names (none: the default pair), or null when it names no pair. */
 export function parsePair(arg, known) {
@@ -58,10 +87,14 @@ export function roomLayout(a, b) {
   // A low one does not stand back beside a deeper one, which (seen from the front right) would
   // be in front of it: their fronts are then in one line. A spread array hides only what hangs
   // below the floor, as it does itself (a few short strings on the sea bed beside IceCube).
+  // A taller one stands back all the same, unless the other would then hide most of its front
+  // (anything beside a block 1 km across).
   const sunk = (box) => box.max[1] < 0;
   boxes.forEach((box, i) => {
     const other = boxes[1 - i];
-    if (spread(pair[i]) || (spread(pair[1 - i]) && !sunk(box)) || box.max[1] >= LOW_M || other.max[2] <= box.max[2]) return;
+    if (spread(pair[i]) || other.max[2] <= box.max[2]) return;
+    const low = box.max[1] < LOW_M && !(spread(pair[1 - i]) && !sunk(box));
+    if (!low && !outOfSight(box, other)) return;
     offsets[i][2] += other.max[2] - box.max[2];
     boxes[i] = moved(pair[i].bounds, offsets[i]);
   });
@@ -195,7 +228,8 @@ export function ratioSentence(a, b) {
   const [B, S] = [sentenceStart(subjectName(big)), subjectName(small)];
   const word = surface ? 'wide' : 'tall';
   if (times(ratio) === '1.0') return `${B} and ${S} are about as ${word} as each other.`;
-  const deep = (m) => !surface && m.template === 'string-array';
+  // (strings hang down from the surface; an array drawn as one block of its volume stands)
+  const deep = (m) => !surface && m.template === 'string-array' && drawsUnits(m, new Set(['strings']));
   const is = (m) => (plural(m) ? 'are' : 'is');
   if (deep(big)) {
     const reaches = plural(big) ? 'reach' : 'reaches';

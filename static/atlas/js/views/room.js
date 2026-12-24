@@ -12,17 +12,15 @@ import { stageColours } from '../model3d/palette.js';
 import { ensureStyles } from './model.js';
 import { TEMPLATE_WORDS } from './models-list.js';
 import {
-  CHOOSE_WORDS, parsePair, ratioSentence, roomLayout, roomNotes, roomTitle, sentenceStart, shortName,
+  CHOOSE_WORDS, VIEW_FROM, parsePair, ratioSentence, roomLayout, roomNotes, roomTitle, sentenceStart, shortName,
   sizeRows, sizeSentence, squareWords, subjectName,
 } from './room-layout.js';
 
 const LEAD = 'Both are drawn at the same scale. Swap one to compare.';
 const NO_WEBGL = 'This browser cannot show the 3D view. Here are two flat drawings at one scale.';
 const SIDES = ['Left', 'Right'];
-// Seen from the front, only a little to the right (more, and the right one stands in front of
-// the left) and well from above (so that lengths show and the cuts open towards the reader),
-// through a long lens so that the nearer one hardly looks larger than the farther.
-const VIEW_FROM = [0.157, 0.423, 0.892];
+// Seen along VIEW_FROM (room-layout.js, which places the pair for that view), through a long
+// lens so that the nearer one hardly looks larger than the farther.
 const LENS = 6;
 
 const themeNow = () => (document.documentElement.getAttribute('data-theme') === 'projector' ? 'projector' : 'standard');
