@@ -54,7 +54,38 @@
     "src:precision-2-koto2-osaka-page",
     "src:precision-2-koto2-proposal-arxiv-2501-14827"
   ],
-  "specs": {},
+  "specs": {
+    "diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "3 m",
+      "locator": "arXiv:2501.14827, section on the KOTO II beam line",
+      "note": "Modelled cylindrical detector of the proposal, the reference for the beam-line study.",
+      "quote": "A modeled cylindrical detector with 20 m in length and 3 m in diameter is described in the experimental area as a reference.",
+      "sources": [
+        "src:precision-2-koto2-proposal-arxiv-2501-14827"
+      ],
+      "unit": "m",
+      "value": 3,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "20 m",
+      "locator": "arXiv:2501.14827, section on the KOTO II beam line",
+      "note": "Modelled cylindrical detector of the proposal, the reference for the beam-line study.",
+      "quote": "A modeled cylindrical detector with 20 m in length and 3 m in diameter is described in the experimental area as a reference.",
+      "sources": [
+        "src:precision-2-koto2-proposal-arxiv-2501-14827"
+      ],
+      "unit": "m",
+      "value": 20,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "proposed",
   "subsystems": [],
   "summary": {
