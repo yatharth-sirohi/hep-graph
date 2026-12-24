@@ -273,6 +273,11 @@ const noWebGL = () => {
     await page.locator('#fp-zoom').click();
     // Closer, and still centred on the beam: the hadron calorimeter fills the picture.
     await page.waitForFunction((z) => window.__hepAtlasModel.state.camera.position[2] < z * 0.6, far);
+    // The move there is animated: read where it ends, not a picture on the way.
+    await page.waitForFunction(() => new Promise((done) => {
+      const was = window.__hepAtlasModel.state.renders;
+      setTimeout(() => done(window.__hepAtlasModel.state.renders === was), 1000);
+    }));
     const { target } = (await state(page)).camera;
     assert.ok(Math.hypot(target[0], target[1]) < 0.01, `zoomed in on ${target}`);
     await page.locator('#fp-zoom').click();

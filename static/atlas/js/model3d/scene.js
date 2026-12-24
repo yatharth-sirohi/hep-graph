@@ -339,6 +339,14 @@ export function createStage(container, {
     if (room) findSmall();
   }
 
+  /** What is laid over the model, for debug(): a track that says what it is, is listed. */
+  function overlayReport() {
+    const { children } = overlayGroup;
+    if (!children.length) return null;
+    const tracks = children.map((o) => o.userData.track).filter(Boolean);
+    return tracks.length ? { objects: children.length, tracks } : { objects: children.length };
+  }
+
   // ---------------------------------------------------------------- one room
   const boxOf = (slug) => union(layers.filter((e) => e.bundle.slug === slug).map((e) => e.drawn ?? e.box));
 
@@ -936,10 +944,7 @@ export function createStage(container, {
       }),
       square: room?.square ?? null,
       small,
-      overlay: overlayGroup.children.length ? {
-        objects: overlayGroup.children.length,
-        tracks: overlayGroup.children.map((o) => o.userData.track).filter(Boolean),
-      } : null,
+      overlay: overlayReport(),
       disposed: disposedStages,
     };
   }
