@@ -1,0 +1,81 @@
+{
+  "configuration": {
+    "sources": [
+      "src:hadron2-sps-first-signals-review-arxiv-2026"
+    ],
+    "text": "One part, not the whole detector: the closely packed part of the silicon telescope. The Omega spectrometer and its magnet are not drawn."
+  },
+  "detector_id": "detector:wa97",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the telescope"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5 cm",
+          "locator": "arXiv:2603.10835, section on the WA97 experiment",
+          "note": "Compact part of the silicon pixel telescope. The telescope pointed at the target on a slope; it is drawn level.",
+          "quote": "silicon detector planes of 5 × 5 cm2 cross section",
+          "sources": [
+            "src:hadron2-sps-first-signals-review-arxiv-2026"
+          ],
+          "unit": "cm",
+          "value": 5,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 30 cm",
+          "locator": "arXiv:2603.10835, section on the WA97 experiment",
+          "note": "Compact part of the silicon pixel telescope. The telescope pointed at the target on a slope; it is drawn level.",
+          "quote": "The detectors were closely packed in a length of about 30 cm.",
+          "sources": [
+            "src:hadron2-sps-first-signals-review-arxiv-2026"
+          ],
+          "unit": "cm",
+          "value": 30,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5 cm",
+          "locator": "arXiv:2603.10835, section on the WA97 experiment",
+          "note": "Compact part of the silicon pixel telescope. The telescope pointed at the target on a slope; it is drawn level.",
+          "quote": "silicon detector planes of 5 × 5 cm2 cross section",
+          "sources": [
+            "src:hadron2-sps-first-signals-review-arxiv-2026"
+          ],
+          "unit": "cm",
+          "value": 5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "telescope",
+      "name": "Silicon telescope, compact part",
+      "role": "tracker",
+      "shape": "box",
+      "what": "A stack of small silicon planes that recorded the tracks leaving a lead collision, used to find short-lived strange particles."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Omega spectrometer",
+      "reason": "Its size is not given."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "wa97",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

@@ -1,0 +1,45 @@
+{
+  "configuration": {
+    "sources": [
+      "src:colliders-lhc-lhcf-home-cern-page"
+    ],
+    "text": "One of the two LHCf detectors, which sit 140 metres either side of the ATLAS collision point. CERN gives the size of each."
+  },
+  "detector_id": "detector:lhcf",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the detector"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "detector",
+      "name": "One LHCf detector",
+      "role": "support",
+      "shape": "box",
+      "what": "A small instrument on the beam line that catches particles thrown almost straight forward by the collisions."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Second detector",
+      "reason": "An identical size is given for it; it stands on the other side of the collision point."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "lhcf",
+  "template": "forward-spectrometer",
+  "type": "detector_model"
+}
