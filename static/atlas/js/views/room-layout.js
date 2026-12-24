@@ -147,7 +147,9 @@ export const roomTitle = (a, b) => `${sentenceStart(shortName(a))} and ${shortNa
 /** "CMS is 21.6 m long and 14.6 m across." from the sourced words of the model. */
 export function sizeSentence(bundle) {
   const parts = bundle.size_text.split(', ');
-  const count = /^(about )?[\d,]+ (strings|stations)$/.test(parts[0]);
+  // An array's words start with a count ("4 telescopes", "162 tanks in 81 stations"), in any
+  // unit word; a size starts with a length.
+  const count = /^(about )?[\d,]+ (?!(?:mm|cm|m|km|ft|inch|inches)\b)[a-z][a-z -]*( in (about )?[\d,]+ [a-z]+)?$/i.test(parts[0]);
   const words = !count && parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : bundle.size_text;
   return `${sentenceStart(subjectName(bundle))} ${count ? 'has' : 'is'} ${words}.`;
 }

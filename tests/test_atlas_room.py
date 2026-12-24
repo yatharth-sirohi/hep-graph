@@ -209,3 +209,24 @@ def test_nothing_of_the_room_is_fetched_before_it_is_opened():
         if path.name not in ("room.js", "room-layout.js"):
             assert not any(name.endswith(("/room.js", "/room-layout.js")) for name in static), path
     assert "load: () => import('./room.js')" in (JS / "views" / "registry.js").read_text(encoding="utf-8")
+
+
+@needs_node
+def test_every_detector_says_its_size_as_a_sentence_and_an_array_has_its_units():
+    """Every built model, so every kind of pair: the two sentences of a room are said one by
+    one. An array's words start with a count of its units, whatever the unit word."""
+    every = _detector_models()
+    sizes, said = _out("[models.map((m) => m.size_text), models.map((m) => L.sizeSentence(m))]", *every)
+    counted = 0
+    for slug, size, sentence in zip(every, sizes, said):
+        count = re.match(r"(about )?[\d,]+ (?!(?:mm|cm|m|km|ft)\b)[^\W\d]", size)
+        verb = " has " if count else " is "
+        counted += bool(count)
+        assert verb + size.split(",")[0] in sentence, (slug, sentence)
+        assert " and and " not in sentence and "and one more and" not in sentence, (slug, sentence)
+        if count:
+            assert sentence.endswith(size + "."), (slug, sentence)
+    assert counted > 10
+    words = dict(zip(every, said))
+    assert " has 4 telescopes, " in words["h-e-s-s"]
+    assert " has 162 tanks in 81 stations, " in words["icetop"]
