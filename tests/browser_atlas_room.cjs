@@ -221,7 +221,7 @@ const noWebGL = () => {
   await record('outlines of one part are named; the array keeps its depth and the small one can be visited', async (open) => {
     const shells = await open('/atlas/view/room/xenonnt,babar');
     assert.match(await shells.locator('#rm-sentence').innerText(), /^XENONnT \(its water tank\) is .*BaBar \(its drift chamber\) is /);
-    assert.match(await shells.locator('.rm-words').innerText(), /BaBar's drift chamber only/);
+    assert.match(await shells.locator('.rm-words').innerText(), /One part of BaBar, not the whole detector: its drift chamber\./);
 
     const page = await open('/atlas/view/room/icecube,lz');
     assert.match(await page.locator('.rm-words').innerText(), /The IceCube in-ice array lies under the ice\. Its top is 1,450 m down\./);
