@@ -71,18 +71,18 @@
       "label": "KASCADE array area",
       "quantity": {
         "approx": false,
-        "confidence": "verified",
+        "confidence": "derived",
         "dimension": "area",
         "display": "0.04 km² (200 m × 200 m)",
         "locator": "arXiv:1107.5885, p. 2, introduction (paragraph describing the KASCADE-Grande layout, beside Fig. 1)",
-        "note": "200 m × 200 m converted to km2.",
+        "note": "Computed here: 200 m × 200 m = 0.04 km². The sources found give the two sides of the array, not the product.",
         "quote": "the original KASCADE array covering 200 × 200 m2 with unshielded and shielded detectors",
         "sources": [
           "src:c2-cr-kg-knee"
         ],
         "unit": "km^2",
         "value": 0.04,
-        "verified_at": "2026-10-26"
+        "verified_at": "2026-12-22"
       }
     },
     {
