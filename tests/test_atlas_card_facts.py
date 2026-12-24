@@ -418,3 +418,11 @@ def test_a_hedged_count_is_not_printed_as_exact(cards):
                                 ("collaboration:super-kamiokande", "institutions", "about 60")):
         facts = {f["key"]: f["figure"] for f in cards["types"]["collaboration"][record]}
         assert facts[key] == figure, (record, facts)
+
+
+def test_a_gps_height_is_not_called_height_above_sea_level(cards):
+    """Backlog 1.12: Super-Kamiokande's 370 m is above the WGS-84 ellipsoid."""
+    card = cards["types"]["site"]["site:kamioka-mozumi-mine-super-kamiokande"]
+    fact = next(f for f in card if f["figure"] == "370")
+    assert fact["label"] == "above the WGS-84 ellipsoid" and not fact["note"], fact
+    assert any(f["label"] == "above sea level" for facts in cards["types"]["site"].values() for f in facts)

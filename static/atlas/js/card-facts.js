@@ -122,6 +122,8 @@ export function figureOf(q, { keepUnit = false } = {}) {
 const sourced = (key, label, q, pointer, extra = {}, options = {}) => {
   const f = figureOf(q, options);
   if (!f) return null;
+  // A height measured from the WGS-84 ellipsoid (a GPS figure) is not one above the sea.
+  if (label === 'above sea level' && /ellipsoid/i.test(q.display || '')) label = 'above the WGS-84 ellipsoid';
   // Not "aperture (aperture)".
   if (f.note && label.toLowerCase().includes(f.note.toLowerCase())) f.note = '';
   return { key, label, kind: 'sourced', pointer, ...f, ...extra };
