@@ -343,3 +343,32 @@ def test_every_built_model_gives_everything_back():
     got = stage_rounds(1, *files)
     assert len(got["rounds"]) == 3 * len(files)
     nothing_is_left(got)
+
+
+def test_the_browser_check_of_memory_would_see_a_tab_that_grows():
+    """The rule the browser suite applies to the resident memory after each of thirty models
+    (tests/browser_support/memory_plateau.cjs), on what was measured on 24 December and on what
+    a leak would look like. A page that lost no WebGL context grows only until the browser
+    drops the oldest of sixteen: compared with the first twelve models that would pass."""
+    measured = [560, 567, 566, 567, 566, 566, 574, 573, 575, 576, 572, 572, 572, 570, 569, 569, 568, 563, 564,
+                564, 566, 560, 560, 559, 557, 559, 560, 556, 558, 558]  # MB, graphics process and renderers
+    assert len(measured) == 30
+    cases = {
+        "measured": measured,
+        "a leak of 15 MB a model": [v + 15 * n for n, v in enumerate(measured)],
+        "no context is lost (40 MB each, sixteen at most)": [v + 40 * min(n + 1, 16) for n, v in enumerate(measured)],
+        "a jump half way": [v + (400 if n >= 15 else 0) for n, v in enumerate(measured)],
+    }
+    helper = Path(__file__).resolve().parent / "browser_support" / "memory_plateau.cjs"
+    result = subprocess.run(
+        [NODE, "-e", f"const {{ plateau }} = require({json.dumps(str(helper))});"
+                     "const cases = JSON.parse(require('node:fs').readFileSync(0, 'utf8'));"
+                     "console.log(JSON.stringify(Object.fromEntries(Object.entries(cases).map(([k, v]) => [k, plateau(v)]))));"],
+        input=json.dumps(cases), capture_output=True, text=True, timeout=60)
+    assert result.returncode == 0, result.stderr
+    got = json.loads(result.stdout)
+    assert got["measured"] == {"first": 567, "last": 560, "level": True}
+    assert [name for name, verdict in got.items() if verdict["level"]] == ["measured"]
+    # the suite uses this rule, on the whole series
+    suite = (Path(__file__).resolve().parent / "browser_atlas_models.cjs").read_text(encoding="utf-8")
+    assert "require('./browser_support/memory_plateau.cjs')" in suite and "plateau(after)" in suite

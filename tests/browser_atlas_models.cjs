@@ -5,6 +5,7 @@
    HEP_ONLY="words" runs only the checks whose name holds them. */
 const assert = require('node:assert/strict');
 const { clickMenu } = require('./browser_support/atlas_shell.cjs');
+const { plateau } = require('./browser_support/memory_plateau.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 const zlib = require('node:zlib');
@@ -832,7 +833,9 @@ const noWebGL = () => {
     }
   });
 
-  // M6c: one tab does not grow with the models opened in it (measured: flat from the start)
+  // M6c: one tab does not grow with the models opened in it (measured on 24 December: 556 to
+  // 576 MB of graphics process and renderers after each of thirty, level from the first).
+  // What destroy() gives back is counted without a browser: tests/model_stage_leak_check.mjs.
   await record('thirty models one after another in one tab: the memory reaches a plateau', async (open) => {
     if (engine !== 'chromium') return;
     const page = await open('/atlas/view/models');
@@ -857,10 +860,11 @@ const noWebGL = () => {
     await cdp.detach();
     assert.equal((await state(page)).disposed, 29, 'every stage but the last was destroyed');
     assert.equal(await page.locator('.m3-canvas').count(), 1);
-    const early = Math.max(...after.slice(0, 12));
-    const late = Math.max(...after.slice(-6));
-    console.log(`  resident: ${Math.round(early)} MB in the first twelve, ${Math.round(late)} MB in the last six`);
-    assert.ok(late <= early + 250, `the tab grew from ${Math.round(early)} to ${Math.round(late)} MB`);
+    // (measured against the first three models: see browser_support/memory_plateau.cjs)
+    const { first, last, level } = plateau(after);
+    console.log(`  resident MB after each model: ${after.map(Math.round).join(' ')}`);
+    console.log(`  resident: ${Math.round(first)} MB in the first three, ${Math.round(last)} MB in the last six`);
+    assert.ok(level, `the tab grew from ${Math.round(first)} to ${Math.round(last)} MB`);
   });
 
   await record('Powers of ten and Ride the beam say Loading while their numbers arrive', async (open) => {
