@@ -1,6 +1,6 @@
 # HEP Atlas coverage
 
-Generated 2026-12-23 by `scripts/atlas_coverage_report.py`. Every number here is
+Generated 2026-12-24 by `scripts/atlas_coverage_report.py`. Every number here is
 computed from `data/atlas/`; none of it is asserted by hand. The atlas does not
 claim to contain every experiment in experimental high-energy physics, and the
 interface says only "coverage updated" with this date.
@@ -22,7 +22,7 @@ interface says only "coverage updated" with this date.
 | person | 12 |
 | result | 670 |
 | site | 177 |
-| source | 4839 |
+| source | 4843 |
 | topic | 49 |
 | tour | 6 |
 | membership rows | 8867 |

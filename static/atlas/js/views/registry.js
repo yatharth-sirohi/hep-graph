@@ -142,6 +142,60 @@ export const VIEWS = {
     parent: models.modelParent,
     pageTitle: models.modelPageTitle,
   },
+  // ---- things to do: the list, and "Fire a particle" (/atlas/view/fire[/<detector-slug>])
+  activities: {
+    title: 'Things to do',
+    load: () => import('./activities.js'),
+    searchEntries: () => [{
+      type: 'view', id: 'view:activities', name: 'Things to do', aliases: ['activities'],
+      subtitle: 'Short things to try in the Atlas',
+    }],
+  },
+  fire: {
+    title: 'Fire a particle',
+    load: () => import('./fire.js'),
+    parent(arg, atlas) {
+      const detector = (atlas.detectors || {})[`detector:${arg}`];
+      return detector ? { route: { type: 'detector', slug: arg }, label: `Back to ${detector.name}` } : null;
+    },
+    async pageTitle(arg, atlas, loader) {
+      if (!arg) return 'Fire a particle';
+      const name = (atlas.detectors || {})[`detector:${arg}`]?.name;
+      if (!name || (loader?.getModelIndex && !(await loader.getModelIndex()).models[arg]?.fire?.ok)) return null;
+      return `Fire a particle in ${name.endsWith('detector') ? 'the ' : ''}${name}`;
+    },
+    searchEntries: () => [{
+      type: 'view', id: 'view:fire', name: 'Fire a particle', aliases: ['particle gun', 'what stops a particle'],
+      subtitle: 'See which layer of a detector stops it',
+    }],
+  },
+  // ---- shaft ride: /atlas/view/shaft/<site-slug> (no slug: SNOLAB)
+  shaft: {
+    title: 'Shaft ride',
+    load: () => import('./shaft.js'),
+    pageTitle(arg, atlas) {
+      const site = (atlas.sites || {})[`site:${arg || 'snolab-underground-lab'}`];
+      return site?.muon_flux && site.depth_mwe && site.depth ? `Shaft ride: ${site.name.replace(/\s*\([^)]*\)| surface campus/g, '')}` : null;
+    },
+    searchEntries: () => [{
+      type: 'view', id: 'view:shaft', name: 'Shaft ride', aliases: ['ride down', 'go underground'],
+      subtitle: 'Down to an underground laboratory, counting muons',
+    }],
+  },
+  // ---- two detectors in one room: /atlas/view/room[/<a>,<b>] (views/room.js)
+  room: {
+    title: 'Two detectors in one room',
+    load: () => import('./room.js'),
+    pageTitle: (arg, atlas) => {
+      const names = String(arg).split(',').map((slug) => atlas.detectors?.[`detector:${slug}`]?.name?.replace(/( central)?(?<! far| near) detector$/i, ''));
+      return names.length === 2 && names[0] && names[1] && names[0] !== names[1]
+        ? `${names[0]} and ${names[1]} in one room` : 'Two detectors in one room';
+    },
+    searchEntries: () => [{
+      type: 'view', id: 'view:room', name: 'Two detectors in one room',
+      aliases: ['detectors side by side'], subtitle: '3D, at the same scale',
+    }],
+  },
 };
 
 /** `{ name, arg }` from the route's slug (`beam-section/lbnf~1`). */

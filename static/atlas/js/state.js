@@ -44,7 +44,7 @@ function parseResultsView(params) {
 const MODEL_ID = /^[a-z0-9][a-z0-9-]*$/;
 
 function parseModelView(params) {
-  const layer = MODEL_ID.test(params.get('ml') || '') ? params.get('ml') : null;
+  const layer = /^([a-z0-9][a-z0-9-]*\/)?[a-z0-9][a-z0-9-]*$/.test(params.get('ml') || '') ? params.get('ml') : null;
   const hidden = (params.get('mh') || '').split(',').filter((id) => MODEL_ID.test(id));
   const walk = /^(100|\d{1,2})$/.test(params.get('mi') || '') ? Number(params.get('mi')) : null;
   // null: the model's own default (cut open, except for an array).
@@ -62,6 +62,36 @@ function writeModelView(params, view) {
   if (view.walk != null) params.set('mi', String(view.walk));
 }
 // ---- walk-in model view -- end -----------------------------------------------
+
+// ---- Fire a particle (views/fire.js) -- begin --------------------------------
+// `fp` particle, `fm` energy in GeV, `fq` charge: the last track fired.
+const FIRE_KINDS = ['electron', 'photon', 'muon', 'pion', 'neutron', 'neutrino'];
+const onFire = (entity) => entity?.type === 'view' && String(entity.slug).split('/')[0] === 'fire';
+
+function parseFire(params) {
+  const kind = params.get('fp');
+  if (!FIRE_KINDS.includes(kind)) return null;
+  const gev = Number(params.get('fm') ?? 20);
+  return {
+    kind,
+    energy: Number.isFinite(gev) ? Number(Math.min(Math.max(gev, 0.5), 100).toPrecision(3)) : 20,
+    charge: params.get('fq') === '1' ? 1 : -1,
+  };
+}
+
+function writeFire(params, fire) {
+  if (!fire) return;
+  params.set('fp', fire.kind);
+  params.set('fm', String(fire.energy));
+  if (['electron', 'muon', 'pion'].includes(fire.kind)) params.set('fq', String(fire.charge));
+}
+// ---- Fire a particle -- end --------------------------------------------------
+// ---- shaft ride (views/shaft.js): `sd`, the depth in whole m.w.e. -------------
+const onShaft = (entity) => entity?.type === 'view' && /^shaft(\/|$)/.test(String(entity.slug));
+const shaftDepth = (value) => (/^\d{1,5}$/.test(String(value ?? '')) ? Number(value) : null);
+// ---- two detectors in one room (views/room.js): `ml` (<detector>/<part>) and `mc` ----
+const onRoom = (entity) => entity?.type === 'view' && /^room(\/|$)/.test(String(entity.slug));
+// ---- room -- end --------------------------------------------------------------
 
 const subscribers = new Set();
 let current = null;
@@ -99,6 +129,8 @@ function parseSearch(search) {
     results: parseResultsView(params),
     // ---- walk-in model: `ml` part, `mh` hidden parts, `mc=0` cut closed, `mi` walk (%) ----
     modelView: parseModelView(params),
+    fire: parseFire(params),
+    shaftDepth: shaftDepth(params.get('sd')),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -252,7 +284,9 @@ function buildURL(state) {
       if (state.results[key] && state.results[key] !== defaults[key]) params.set(param, state.results[key]);
     }
   }
-  if (onModel(state.entity)) writeModelView(params, state.modelView);
+  if (onModel(state.entity) || onRoom(state.entity)) writeModelView(params, state.modelView);
+  if (onFire(state.entity)) writeFire(params, state.fire);
+  if (onShaft(state.entity) && shaftDepth(state.shaftDepth) != null) params.set('sd', String(state.shaftDepth));
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -304,6 +338,8 @@ export function navigate(patch, { replace = false } = {}) {
   }
   // A model's chosen part belongs to that model: another route starts clean.
   if ('entity' in patch && !('modelView' in patch) && previousEntity?.slug !== current.entity?.slug) current.modelView = null;
+  if ('entity' in patch && !('fire' in patch) && previousEntity?.slug !== current.entity?.slug) current.fire = null;
+  if ('entity' in patch && !('shaftDepth' in patch) && previousEntity?.slug !== current.entity?.slug) current.shaftDepth = null;
   const url = buildURL(current);
   if (replace) {
     window.history.replaceState(current, '', url);
@@ -376,7 +412,7 @@ export function patchFromLink(href) {
   const entity = canonicalEntity(routeOf(url));
   if (entity) patch.entity = entity;
   const named = [['y', 'year'], ['t', 'topic'], ['s', 'status'], ['er', 'era'], ['fk', 'facilityKind'],
-    ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe']];
+    ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe'], ['fp', 'fire']];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }

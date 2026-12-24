@@ -361,3 +361,9 @@ export async function getModel(slug) {
   }
   return fetchJSON(bundlePath);
 }
+
+/** The shaft ride's sourced sea-level and Daya Bay points, `models/shaft-ride.json`. */
+export async function getShaftRide() {
+  if (!(await isBundleListed('models/shaft-ride.json'))) throw new Error('this Atlas data has no shaft ride points');
+  return fetchJSON('models/shaft-ride.json');
+}
