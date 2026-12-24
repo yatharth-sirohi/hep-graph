@@ -1,0 +1,82 @@
+{
+  "configuration": {
+    "sources": [
+      "src:argus-lbl-major-detectors-1985"
+    ],
+    "text": "One part, not the whole detector: the TASSO central drift chamber, as listed in 1985."
+  },
+  "detector_id": "detector:tasso",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the drift chamber"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "323 cm",
+          "locator": "LBL-91 Supplement (1985), page headed TASSO, Tracking",
+          "note": "Cylindrical (central) drift chamber, not the whole detector.",
+          "quote": "R j = 30 cm, Ro = 130 cm, L =323 cm",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "cm",
+          "value": 323,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "30 cm",
+          "locator": "LBL-91 Supplement (1985), page headed TASSO, Tracking",
+          "note": "Cylindrical (central) drift chamber, not the whole detector.",
+          "quote": "R j = 30 cm, Ro = 130 cm, L =323 cm",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "cm",
+          "value": 30,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "130 cm",
+          "locator": "LBL-91 Supplement (1985), page headed TASSO, Tracking",
+          "note": "Cylindrical (central) drift chamber, not the whole detector.",
+          "quote": "R j = 30 cm, Ro = 130 cm, L =323 cm",
+          "sources": [
+            "src:argus-lbl-major-detectors-1985"
+          ],
+          "unit": "cm",
+          "value": 130,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "drift-chamber",
+      "name": "Central drift chamber",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "A cylinder of gas and wires that records the tracks of charged particles."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Solenoid, hadron arms, calorimeters and muon chambers",
+      "reason": "No printed size for the whole detector was found, so only this part is drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "tasso",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}
