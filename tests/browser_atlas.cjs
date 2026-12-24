@@ -3920,7 +3920,7 @@ async function openResultsControls(page) {
     assert.equal(await p.locator('#ef-chart .ch-point[data-id="accelerator:lhc#4"]').count(), 0, "the design energy is not a point");
     // LEP climbs year by year to 209 GeV, which it reached only in 2000.
     assert.match(await aria("accelerator:lep#7"), /209 GeV.*from 2000/);
-    assert.match(await p.locator(".ef-footnotes").innerText(), /LHC: the record also states 14 TeV \(design\)/);
+    assert.match(await p.locator(".ef-footnotes").innerText(), /LHC: designed for 14 TeV, which it has not run at, so that is not drawn/);
     // LEP starts at the Z pole and LEP2 at 136 GeV in 1995, not at 209 GeV; the Tevatron
     // starts at its first 1.6 TeV collisions, a dated era, not an energy "as recorded today".
     assert.match(await aria("accelerator:lep#0"), /91 GeV.*1989/);

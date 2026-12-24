@@ -32,6 +32,9 @@ function energyTick(gev) {
 
 const quantityName = (machine) => (machine.collider ? '√s, the centre-of-mass energy' : 'beam energy');
 const fieldName = (machine) => (machine.collider ? 'cms_energy' : 'beam_energy');
+/** The machines a phone names: the ones a newcomer has most likely heard of. */
+const PHONE_LABELS = new Set(['lhc', 'fermilab-tevatron', 'lep', 'hera', 'rhic', 'sps', 'cosmotron'].map((slug) => `accelerator:${slug}`));
+
 const yearText = (point) => `${point.approx ? 'c. ' : ''}${point.year}`;
 
 export function mount(ctx) {
@@ -107,7 +110,7 @@ export function mount(ctx) {
       ring: today,
       priority: machine.collider ? 3 : 1, // colliders are labelled first, and a phone labels no other machine that needs a leader line
       href: routeHref({ type: 'accelerator', slug: machine.slug }),
-      aria: `${machine.name}: ${shown}, ${quantityName(machine)}, ${today ? `from its first operation, ${yearText(point)}. ${AS_RECORDED_TODAY}` : `${point.label}, from ${yearText(point)}`}. `
+      aria: `${machine.name}: ${shown}, ${quantityName(machine)}, ${today ? `from its first operation, ${yearText(point)}. ${AS_RECORDED_TODAY.replace(/\.$/, '')}` : `${point.label}, from ${yearText(point)}`}. `
         + `${startsHere && machine.other ? `The record also gives ${quantityText(machine.other.quantity)}. ` : ''}Opens the accelerator record.`,
       tip: [
         machine.name,
@@ -143,7 +146,11 @@ export function mount(ctx) {
     points: chartPoints,
     lines: chartLines,
     omitCrowdedLabels: true,
-    compactLeaderMinPriority: 3, // on a phone only a collider earns a label that needs a leader line
+    compactLabel: (point) => PHONE_LABELS.has(point.group),
+    compactLeaderMinPriority: 4, // on a phone every label touches its own marker
+    oneTabStop: true,
+    tapCard: true,
+    xMarkerAbove: true,
     legend: [
       {
         title: 'Particle type (colour and shape)',
@@ -152,10 +159,14 @@ export function mount(ctx) {
       { title: 'Energy drawn', items: legendEnergy },
     ],
     onOpen: (point) => ctx.navigate({ entity: { type: 'accelerator', slug: point.id.split('#')[0].split(':')[1] } }),
-    onDraw: ({ labelled, total }) => {
-      labelNote.textContent = labelled < total
-        ? `At this width ${total - labelled} of the ${total} machines carry no label; hover or focus a marker, or read the table, to name it. `
-        : '';
+    onDraw: ({ width, labelled, total }) => {
+      const named = `At this width ${labelled} of the ${rows.length} machines are named; `;
+      if (width < 560) labelNote.textContent = `${named}tap a marker for its name and energy, or read the table. `;
+      else {
+        labelNote.textContent = labelled < total
+          ? `At this width ${total - labelled} of the ${total} machines carry no label; hover or focus a marker, or read the table, to name it. `
+          : '';
+      }
     },
   });
 
@@ -179,11 +190,13 @@ export function mount(ctx) {
       h('strong', {}, 'A collider’s √s and a beam’s energy are not the same quantity. '),
       questionEntry?'The proton comparison above uses illustrative kinematics. The historical chart keeps each recorded quantity, which is why the markers differ. ':'Explore the proton example in “Compare collision energies” below. The historical chart keeps each recorded quantity, which is why the markers differ. ',
       todayCount ? `${todayCount} of the ${allPoints.length} points are dashed: for those machines the Atlas records one energy, as it is today, and dates no energy to the start, so the energy a machine began with is not drawn. ` : '',
-      'Each marker opens its accelerator. ',
+      'Each marker opens its accelerator. The arrow keys move from marker to marker. ',
       labelNote,
     ]),
     notes.length ? h('ul', { class: 'ch-footnotes ef-footnotes' }, notes.map((row) => h('li', {}, [
-      `† ${row.label}: the record also states ${quantityText(row.other.quantity)}, which no era dates, so it is not drawn.`,
+      /design/i.test(quantityText(row.other.quantity)) && row.other.gev > Math.max(...row.points.map((point) => point.gev))
+        ? `† ${row.label}: designed for ${quantityText(row.other.quantity).replace(/\s*\(design\)/i, '')}, which it has not run at, so that is not drawn.`
+        : `† ${row.label}: the record also gives ${quantityText(row.other.quantity)}, with no date, so it is not drawn.`,
     ]))) : null,
   ]);
 

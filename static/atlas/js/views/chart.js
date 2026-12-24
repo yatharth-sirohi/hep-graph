@@ -28,6 +28,11 @@
 //             x, y: a number, or [lo, hi] with null for
 //           "to the edge of the plot"; two numbers draw a diamond, else a line with ticks on the excluded side
 //   roving: true                                  one Tab stop: Left/Right by x, Up/Down by series, Home/End
+//   oneTabStop: true                              the same keys, without the physics plots' label rules
+//   compactLabel(point) -> bool                   narrow (a phone): only these points are named
+//   tapCard: true                                 narrow: a first tap names the mark under the chart, with a
+//                                                 link to open it (the keyboard's Enter opens at once)
+//   xMarkerAbove: true                            the year marker's text stands above the plot, not in it
 //   showLabels: false                             no text beside marks (bands keep their label)
 //   point.small                                   a smaller mark (one channel of a measurement)
 //   point.replaced                                drawn faint (a star is hollow already)
@@ -516,7 +521,8 @@ export function createChart(container, spec) {
   const tip = h('div', { class: 'ch-tip', role: 'presentation' });
   tip.hidden = true;
   stage.appendChild(tip);
-  figure.append(stage, buildLegend(spec.legend || []));
+  const picked = spec.tapCard ? h('div', { class: 'ch-picked', role: 'status' }) : null;
+  figure.append(...[stage, picked, buildLegend(spec.legend || [])].filter(Boolean));
   container.appendChild(figure);
 
   let width = 0;
@@ -533,6 +539,8 @@ export function createChart(container, spec) {
   let frame = 0;
   let current = null; // roving: the mark that holds the one Tab stop
   let selected = null;
+
+  const oneStop = !!(spec.roving || spec.oneTabStop);
 
   function hideTip() {
     tip.hidden = true;
@@ -560,7 +568,22 @@ export function createChart(container, spec) {
   function activate(point, event) {
     if (event && (event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
     if (event) event.preventDefault();
+    const pointer = !event || (event.type === 'click' && event.detail > 0);
+    if (picked && pointer && width < 560) { pick(point); return; }
     if (spec.onOpen) spec.onOpen(point);
+  }
+
+  /** Narrow: the tapped mark's name and energy (the tip's first two lines), and the way on. */
+  function pick(point) {
+    hideTip();
+    const lines = [].concat(point.tip || []);
+    const open = h('a', { class: 'ch-picked-open', href: point.href || '#' }, 'Open record');
+    open.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (spec.onOpen) spec.onOpen(point);
+    });
+    picked.replaceChildren(h('p', {}, [h('strong', {}, lines[0] || point.label || ''), ...lines.slice(1, 4).map((line) => h('span', {}, line))]), open);
   }
 
   function paintFade() {
@@ -593,7 +616,7 @@ export function createChart(container, spec) {
     link.addEventListener('click', (event) => activate(item, event));
     link.addEventListener('keydown', (event) => {
       if (event.key === 'Enter') activate(item, event);
-      else if (event.key === ' ' && (spec.roving || link.getAttribute('role') === 'button')) { event.preventDefault(); activate(item); }
+      else if (event.key === ' ' && (oneStop || link.getAttribute('role') === 'button')) { event.preventDefault(); activate(item); }
     });
     link.addEventListener('pointerenter', (event) => {
       if (!extra) { showTip(item, cx, cy); return; }
@@ -602,14 +625,15 @@ export function createChart(container, spec) {
     });
     link.addEventListener('pointerleave', hideTip);
     link.addEventListener('focus', () => {
-      if (spec.roving) setCurrent(item.id);
-      showTip(item, cx, cy);
+      if (oneStop) setCurrent(item.id);
+      // A tap focuses the mark too: its words go in the card below, not over the chart.
+      if (!(picked && width < 560 && !link.matches(':focus-visible'))) showTip(item, cx, cy);
     });
     link.addEventListener('blur', hideTip);
   }
 
   const linkAttrs = (item, kind, role) => ({
-    class: kind ? `ch-point ${kind}` : 'ch-point', href: item.href || null, tabindex: spec.roving ? -1 : 0,
+    class: kind ? `ch-point ${kind}` : 'ch-point', href: item.href || null, tabindex: oneStop ? -1 : 0,
     role: item.role || role, 'aria-label': item.aria || item.label, 'data-id': item.id,
   });
 
@@ -677,7 +701,7 @@ export function createChart(container, spec) {
     const flip = Number(x) > plot.x1 - 56;
     markerLayer.append(
       s('line', { class: 'ch-xmarker', x1: x, x2: x, y1: plot.y0, y2: plot.y1 }),
-      s('text', { class: 'ch-xmarker-label', x: Number(x) + (flip ? -5 : 5), y: plot.y0 + 14, 'text-anchor': flip ? 'end' : 'start' }, xMarker.text),
+      s('text', { class: 'ch-xmarker-label', x: Number(x) + (flip ? -5 : 5), y: spec.xMarkerAbove ? plot.y0 - 8 : plot.y0 + 14, 'text-anchor': flip ? 'end' : 'start' }, xMarker.text),
     );
   }
 
@@ -698,7 +722,7 @@ export function createChart(container, spec) {
     };
     const yLabelWidth = Math.max(...yTicks.map((v) => estimateWidth(yText(v), tickSize)));
     const margin = {
-      top: 14,
+      top: spec.xMarkerAbove ? 28 : 14,
       right: compact ? 14 : 26,
       bottom: compact ? 54 : 60,
       left: Math.ceil(yLabelWidth) + (compact ? 34 : 42),
@@ -958,7 +982,7 @@ export function createChart(container, spec) {
       wire(link, point, cx, cy);
       marks.appendChild(link);
       next.set(point.id, { link, label: null, leader: null, point, cx, cy, bar, past, tap: true, series: seriesOf(point, point.shape || 'circle') });
-      if (point.label && spec.showLabels !== false) labelNodes.push(point);
+      if (point.label && spec.showLabels !== false && (!compact || !spec.compactLabel || spec.compactLabel(point))) labelNodes.push(point);
     }
 
     // ---- the lines that join a machine's points, drawn under the markers
@@ -1114,7 +1138,7 @@ export function createChart(container, spec) {
 
     parts = next;
     svg = node;
-    if (spec.roving) rove(node, [...new Set([...spec.points, ...extras].map((item) => next.get(item.id).series))]);
+    if (oneStop) rove(node, [...new Set([...spec.points, ...extras].map((item) => next.get(item.id).series))]);
     paintSelected();
     paintFade();
     paintMarker();

@@ -1260,6 +1260,29 @@ body.is-presenting.is-view-route .bs-stat-value {
   border-collapse: collapse;
   font-size: var(--text-sm);
 }
+.ch-picked:not(:empty) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+.ch-picked p {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+.ch-picked p > * {
+  display: block;
+}
+.view-host a.ch-picked-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 .ch-table caption {
   text-align: left;
   color: var(--muted);
@@ -1347,6 +1370,7 @@ body.is-presenting.is-view-route .bs-stat-value {
     clip: rect(0 0 0 0);
   }
   .ch-table:not(.ch-method-table),
+  .ch-table:not(.ch-method-table) caption,
   .ch-table:not(.ch-method-table) tbody,
   .ch-table:not(.ch-method-table) tr,
   .ch-table:not(.ch-method-table) th,

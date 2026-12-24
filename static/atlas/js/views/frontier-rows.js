@@ -109,17 +109,19 @@ export function shortName(record) {
 const FIELD_OF = (accelerator) => (accelerator.is_collider ? 'cms_energy' : 'beam_energy');
 
 const STATUS_WORD = {
-  construction: 'construction', commissioning: 'commissioning', approved: 'approved', proposed: 'proposed',
-  planned: 'planned', shutdown: 'shutdown', upgrade: 'upgrade', completed: 'completed', decommissioned: 'decommissioned',
+  construction: 'under construction', commissioning: 'being commissioned', approved: 'approved', proposed: 'proposed',
+  planned: 'planned', shutdown: 'shut down', upgrade: 'being upgraded', completed: 'completed', decommissioned: 'decommissioned',
 };
 
-function statusSummary(intervals) {
+/** Why a machine with no active interval has no point, in words: "Not built yet (approved; under construction)". */
+function notYet(intervals) {
   const seen = [];
   for (const interval of intervals) {
     const word = STATUS_WORD[interval.status] || interval.status;
     if (word && !seen.includes(word)) seen.push(word);
   }
-  return seen.join(', ');
+  const built = intervals.some((interval) => ['commissioning', 'completed', 'decommissioned'].includes(interval.status));
+  return `${built ? 'Not running yet' : 'Not built yet'}${seen.length ? ` (${seen.join('; ')})` : ''}.`;
 }
 
 /** The footnote on a point whose energy no era dates: the Atlas holds the machine's energy today, not the one it started with. */
@@ -143,7 +145,7 @@ export function frontierEntry(accelerator) {
     const hasActive = intervals.some((interval) => interval.status === 'active');
     reasons.push(hasActive
       ? 'No dated start of operation: its operating interval has no start date, or only a planned one.'
-      : `Not yet operating: its recorded intervals are ${statusSummary(intervals) || 'absent'}, none of them active, so it has no start of operation.`);
+      : notYet(intervals));
   }
 
   // ---- the eras that carry an energy of their own, in order
