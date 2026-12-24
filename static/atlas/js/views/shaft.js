@@ -3,6 +3,7 @@
 // (models 4.2). SVG and HTML only. The arithmetic and the words are shaft-model.js's.
 
 import * as state from '../state.js';
+import { annotatePage } from '../glossary.js';
 import { fluxText } from './underground-rows.js';
 import {
   DEFAULT_SITE, HAND_AREA_CM2, RIDE_MS, SLIDER_STEPS, accessText, cageMetres, clampDepth, fluxAt, fluxPerDay,
@@ -140,7 +141,11 @@ export async function mount(ctx) {
   const status = h('p', { class: 'sh-status', id: 'sh-status' });
   const sourceLine = h('p', { class: 'sh-source', id: 'sh-source' });
   const fluxLine = h('p', { class: 'sh-flux', id: 'sh-flux' });
-  const depthLine = h('p', { class: 'sh-depthline' });
+  // Three spans: the words that explain m.w.e. never change, so their glossary button stays.
+  const depthNow = h('span');
+  const depthWhy = h('span', { 'data-gloss': '' }, '(metres of water equivalent: the depth of water that would stop as much)');
+  const depthRock = h('span');
+  const depthLine = h('p', { class: 'sh-depthline' }, [depthNow, depthWhy, depthRock]);
 
   // ------------------------------------------------------------------ the picture
   const overheadText = s('text', { class: 'sh-label sh-strong', x: 208, y: 20, 'text-anchor': 'middle' });
@@ -233,7 +238,8 @@ export async function mount(ctx) {
     const rough = !point || Boolean(point.quantity.approx);
     fluxLine.textContent = `${rough ? 'About ' : ''}${fluxPerDay(flux, rough ? 2 : 3)} muons per square metre per day`
       + (point?.site ? `. The record: ${point.quantity.display}.` : '.');
-    depthLine.textContent = `${metresText(depth)} m.w.e. (metres of water equivalent: the depth of water that would stop as much) \u00b7 `
+    depthNow.textContent = `${metresText(depth)} m.w.e. `;
+    depthRock.textContent = ' \u00b7 '
       + (depth === 0 ? overheadWords : `${overheadWords}${depth === max ? '' : ', as if the rock were the same all the way'}`);
 
     slider.value = String(sliderIndex(depth, max));
@@ -309,7 +315,7 @@ export async function mount(ctx) {
 
   const list = (items) => h('ul', {}, items.map((text) => h('li', {}, text)));
   const root = h('div', { class: 'sh-root' }, [
-    h('p', { class: 'sh-lead' }, 'Cosmic-ray muons rain through you all day. Go down and watch the rain stop.'),
+    h('p', { class: 'sh-lead', 'data-gloss': '' }, 'Cosmic-ray muons rain through you all day. Go down and watch the rain stop.'),
     h('p', { class: 'sh-pick' }, [h('label', { for: 'sh-site' }, 'Laboratory '), select]),
     h('div', { class: 'sh-grid' }, [
       h('div', { class: 'sh-number' }, [
@@ -374,6 +380,7 @@ export async function mount(ctx) {
   rideLabel();
   drawDots();
   show();
+  annotatePage(root);
 
   return {
     update(next) {

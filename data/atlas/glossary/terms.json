@@ -1,6 +1,39 @@
 [
   {
     "confidence": "verified",
+    "definition": "A machine that speeds up charged particles, such as protons or electrons, and then smashes them into each other or into a target so that physicists can study what comes out.",
+    "id": "accelerator",
+    "locator": "First paragraph",
+    "match": [
+      "(?:particle )?accelerators?"
+    ],
+    "quote": "Particle accelerators are devices that speed up the particles that make up all matter in the universe and collide them together or into a target.",
+    "sources": [
+      "src:glossary-doe-particle-accelerators"
+    ],
+    "term": "particle accelerator",
+    "title": "Particle accelerator",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
+    "definition": "Almost every kind of particle has a twin with the same mass but opposite charge, called its antiparticle. Antimatter is the name for these twins. The electron’s twin is the positron.",
+    "id": "antimatter",
+    "locator": "Image caption and first paragraph; Antimatter Facts",
+    "match": [
+      "anti-?matter",
+      "positrons?"
+    ],
+    "quote": "Antimatter is the twin of almost all the subatomic particles that make up our universe.",
+    "sources": [
+      "src:glossary-doe-antimatter"
+    ],
+    "term": "antimatter",
+    "title": "Antimatter",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
     "definition": "A hypothetical particle. The QCD axion provides a compelling scheme to preserve CP symmetry in QCD, and the universe's cold dark matter may well consist of axions, which dedicated experiments search for.",
     "id": "axion",
     "locator": "§89.1 Introduction",
@@ -17,6 +50,23 @@
   },
   {
     "confidence": "verified",
+    "definition": "Everything a detector sees that looks like the thing being searched for but is ordinary, expected stuff. A discovery needs more events than the background would give.",
+    "id": "background",
+    "locator": "Glossary entry",
+    "match": [
+      "backgrounds?(?= (?:events?|rates?|noise|rejection|from))",
+      "(?:radioactive|low)[- ]backgrounds?"
+    ],
+    "quote": "The background is the set of results scientists expect to see. If an experiment sees more instances of a certain type of event (see “Excess”) than they expect to see as part of the background, it might be evidence of new physics.",
+    "sources": [
+      "src:glossary-atlas-background"
+    ],
+    "term": "background",
+    "title": "Background",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
     "definition": "The distance a neutrino beam travels from its source to the detector. K2K, the first long-baseline experiment, aimed a neutrino beam at Super-Kamiokande over a 250 km baseline.",
     "id": "baseline",
     "locator": "§14.6.3.3 Long-baseline experiments",
@@ -30,6 +80,38 @@
     "term": "baseline",
     "title": "Baseline (long-baseline experiments)",
     "verified_at": "2026-10-26"
+  },
+  {
+    "confidence": "verified",
+    "definition": "A tight group of particles travelling together, for example inside an accelerator. A beam can hold billions of particles.",
+    "id": "beam",
+    "locator": "Glossary entry",
+    "match": [
+      "beams?"
+    ],
+    "quote": "The particles in an accelerator are grouped together in a beam. Beams can contain billions of particles",
+    "sources": [
+      "src:glossary-atlas-beam"
+    ],
+    "term": "beam",
+    "title": "Beam",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
+    "definition": "When a particle can decay in several ways, the branching ratio is the share of its decays that go one particular way.",
+    "id": "branching-ratio",
+    "locator": "Glossary entry",
+    "match": [
+      "branching (?:ratios?|fractions?)"
+    ],
+    "quote": "The branching ratio or branching fraction is the fraction of a specific particle’s total decays that result in a particular final state or decay mode.",
+    "sources": [
+      "src:glossary-atlas-branching-fractionratio"
+    ],
+    "term": "branching ratio",
+    "title": "Branching ratio",
+    "verified_at": "2026-12-22"
   },
   {
     "confidence": "verified",
@@ -119,6 +201,22 @@
   },
   {
     "confidence": "verified",
+    "definition": "Fast particles that arrive from space and hit the Earth all the time. When one strikes the air it makes a shower of new particles.",
+    "id": "cosmic-ray",
+    "locator": "Opening lines",
+    "match": [
+      "cosmic[- ]rays?"
+    ],
+    "quote": "Earth is subject to a constant bombardment of subatomic particles that can reach energies far higher than the largest machines",
+    "sources": [
+      "src:glossary-cern-cosmic-rays"
+    ],
+    "term": "cosmic ray",
+    "title": "Cosmic rays",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
     "definition": "The laws of nature are not exactly the same for matter and for antimatter. If CP were an exact symmetry they would be the same, so CP violation is the difference.",
     "id": "cp-violation",
     "locator": "§13 CP Violation in the Quark Sector, opening paragraphs",
@@ -151,6 +249,108 @@
   },
   {
     "confidence": "verified",
+    "definition": "A container that keeps part of a detector very cold, a bit like a giant thermos flask.",
+    "id": "cryostat",
+    "locator": "Liquid Argon Calorimeter, end-cap photograph caption",
+    "match": [
+      "cryostats?"
+    ],
+    "quote": "It is kept cool inside a cryostat to allow the detector to work at maximum efficiency.",
+    "sources": [
+      "src:atlas-calorimeter-page"
+    ],
+    "term": "cryostat",
+    "title": "Cryostat",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
+    "definition": "Matter that nobody has seen, which gives off no light but pulls on things with its gravity. It makes up about 85 percent of the matter in the universe.",
+    "id": "dark-matter",
+    "locator": "Dark Matter Facts",
+    "match": [
+      "dark[- ]matter"
+    ],
+    "quote": "Dark matter makes up about 85 percent of the total matter in the universe, accounting for more than five times as much as all ordinary matter.",
+    "sources": [
+      "src:glossary-doe-dark-matter"
+    ],
+    "term": "dark matter",
+    "title": "Dark matter",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
+    "definition": "Many particles, and the nuclei of some atoms, are unstable: sooner or later they turn into other, lighter particles. This is called decay.",
+    "id": "decay",
+    "locator": "Glossary entry",
+    "match": [
+      "decays?(?! channels? of)"
+    ],
+    "quote": "Particles with shorter lifetimes decay more quickly into lighter particles, and are often referred to as unstable.",
+    "sources": [
+      "src:glossary-atlas-particle-lifetime-and-width",
+      "src:glossary-doe-radioactivity"
+    ],
+    "term": "decay",
+    "title": "Particle decay",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
+    "definition": "A gas-filled detector with many wires. A passing particle frees electrons in the gas, and the time they take to drift to a wire tells how far away the particle passed.",
+    "id": "drift-chamber",
+    "locator": "§35.6.2.2 Drift chambers",
+    "match": [
+      "drift chambers?"
+    ],
+    "quote": "Drift chambers, developed in the early ’70s, can be used to estimate the space coordinate perpendicular to the wires by exploiting the arrival time of electrons at the anodes if the time of interaction is known",
+    "sources": [
+      "src:topic-pdg-2026-particle-detectors-accelerators"
+    ],
+    "term": "drift chamber",
+    "title": "Drift chamber",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
+    "definition": "The unit of energy used for particles. MeV is a million electronvolts, GeV a billion and TeV a million million. Particle masses are often given in it too.",
+    "id": "electronvolt",
+    "locator": "Note [2]",
+    "match": [
+      {
+        "case": true,
+        "pattern": "[kMGT]?eV(?:/c²?)?"
+      },
+      "electron[- ]?volts?"
+    ],
+    "quote": "The electron volt (eV) is a unit of energy. A GeV is 1,000,000,000 eV.",
+    "sources": [
+      "src:cms-official-higgs-observation-page",
+      "src:glossary-atlas-natural-units"
+    ],
+    "term": "electronvolt (eV)",
+    "title": "Electronvolt: eV, MeV, GeV, TeV",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
+    "definition": "Many detectors are shaped like a barrel. An end-cap is the part closing each end, so that particles cannot slip out that way unseen.",
+    "id": "end-cap",
+    "locator": "Glossary entry",
+    "match": [
+      "end[- ]?caps?"
+    ],
+    "quote": "Detector placed at each end of a barrel-shaped detector to provide the most complete coverage in detecting particles.",
+    "sources": [
+      "src:glossary-atlas-end-cap"
+    ],
+    "term": "end-cap",
+    "title": "End-cap",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
     "definition": "The lowest energy a detector can register. PDG notes that most dark-matter searches lose sensitivity to light particles because their energy thresholds sit around a few hundred eV to a few keV.",
     "id": "energy-threshold",
     "locator": "§27.6.2 Direct detection formalism",
@@ -164,6 +364,23 @@
     "term": "energy threshold",
     "title": "Energy threshold",
     "verified_at": "2026-10-26"
+  },
+  {
+    "confidence": "verified",
+    "definition": "When data show that a particle with certain properties, such as a given mass, very probably does not exist, physicists say it is excluded, or ruled out.",
+    "id": "exclusion",
+    "locator": "Glossary entry",
+    "match": [
+      "exclusions?",
+      "excluded (?:region|at)"
+    ],
+    "quote": "If a search for a particle reveals that it is statistically unlikely to exist with certain characteristics (e.g. a particular mass), a particle with those characteristics can be excluded.",
+    "sources": [
+      "src:glossary-atlas-exclusion"
+    ],
+    "term": "exclusion",
+    "title": "Exclusion (ruled out)",
+    "verified_at": "2026-12-22"
   },
   {
     "confidence": "verified",
@@ -199,6 +416,122 @@
   },
   {
     "confidence": "verified",
+    "definition": "A particle made of smaller pieces called quarks, held together by gluons. Protons and neutrons are hadrons.",
+    "id": "hadron",
+    "locator": "DOE Office of Science: Contributions to Quarks and Gluons",
+    "match": [
+      "hadrons?(?! Collider)"
+    ],
+    "quote": "DOE supports research on the interaction of quarks and gluons, the ways they combine into composite particles called hadrons",
+    "sources": [
+      "src:glossary-doe-quarks-and-gluons"
+    ],
+    "term": "hadron",
+    "title": "Hadron",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
+    "definition": "The time it takes for half of a group of unstable atoms to decay. For a decay that has never been seen, experiments can only say the half-life must be longer than some number.",
+    "id": "half-life",
+    "locator": "Text on carbon-14",
+    "match": [
+      "half[- ]li(?:fe|ves)"
+    ],
+    "quote": "Carbon-14 is unstable and undergoes radioactive decay with a half-life of about 5,730 years (meaning that after 5,730 years half of the material will have decayed to the stable isotope nitrogen-14).",
+    "sources": [
+      "src:glossary-doe-isotopes"
+    ],
+    "term": "half-life",
+    "title": "Half-life",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
+    "definition": "A particle that goes with the Higgs field, an invisible field filling space that gives other particles, such as electrons and quarks, their mass.",
+    "id": "higgs-boson",
+    "locator": "First paragraph",
+    "match": [
+      "Higgs(?: bosons?)?"
+    ],
+    "quote": "The Higgs boson is the fundamental particle associated with the Higgs field, a field that gives mass to other fundamental particles such as electrons and quarks.",
+    "sources": [
+      "src:glossary-doe-the-higgs-boson"
+    ],
+    "term": "Higgs boson",
+    "title": "Higgs boson",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
+    "definition": "Atoms of the same element that have different numbers of neutrons. Some isotopes are stable and others decay.",
+    "id": "isotope",
+    "locator": "First paragraph",
+    "match": [
+      "isotopes?"
+    ],
+    "quote": "Isotopes are members of a family of an element that all have the same number of protons but different numbers of neutrons.",
+    "sources": [
+      "src:glossary-doe-isotopes"
+    ],
+    "term": "isotope",
+    "title": "Isotope",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
+    "definition": "A short-lived particle made of a strange quark (or antiquark) paired with an up or down one.",
+    "id": "kaon",
+    "locator": "Glossary entry",
+    "match": [
+      "kaons?",
+      "K mesons?"
+    ],
+    "quote": "The K meson (or kaon) is a composite particle composed of a strange quark and an up or down quark.",
+    "sources": [
+      "src:glossary-atlas-k-meson-kaon"
+    ],
+    "term": "kaon",
+    "title": "Kaon (K meson)",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
+    "definition": "The average time a particle of one kind exists before it decays into other particles.",
+    "id": "lifetime",
+    "locator": "Glossary entry",
+    "match": [
+      "(?:mean )?lifetimes?(?= of (?:the |a )?(?:proton|muon|particle|neutron|kaon))",
+      "(?:proton|muon|particle|neutron|kaon) lifetimes?",
+      "mean lifetimes?"
+    ],
+    "quote": "The lifetime (τ) of a particle refers to the average amount of time it exists before decaying.",
+    "sources": [
+      "src:glossary-atlas-particle-lifetime-and-width"
+    ],
+    "term": "lifetime",
+    "title": "Particle lifetime",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
+    "definition": "A straight accelerator: particles speed up as they travel down a line, instead of going round and round a ring.",
+    "id": "linear-accelerator",
+    "locator": "In a linear accelerator or LINAC",
+    "match": [
+      "linear accelerators?",
+      "linacs?(?:\\d)?"
+    ],
+    "quote": "In a linear accelerator or LINAC (pronounced line-ack or lin-ack), the particles shoot straight toward a fixed target.",
+    "sources": [
+      "src:glossary-doe-particle-accelerators"
+    ],
+    "term": "linear accelerator",
+    "title": "Linear accelerator (linac)",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
     "definition": "Instantaneous luminosity measures the number of potential collisions per unit area over a given time, an essential indicator of a collider's performance. Integrated luminosity measures the collected data size, in inverse femtobarns (fb⁻¹).",
     "id": "luminosity",
     "locator": "FAQ answer to 'What is luminosity?'",
@@ -215,6 +548,55 @@
   },
   {
     "confidence": "verified",
+    "definition": "How strongly a particle acts like a tiny magnet. For the muon a simple theory gives the number g = 2; the small extra, called g−2, is measured very precisely to test physics.",
+    "id": "magnetic-moment",
+    "locator": "§56.1 Introduction and summary",
+    "match": [
+      "magnetic (?:dipole )?moments?",
+      "g[−-]2"
+    ],
+    "quote": "Quantum loop effects lead to a small calculable deviation from gµ = 2, parameterized by the anomalous magnetic moment of the muon",
+    "sources": [
+      "src:topic-pdg-2026-muon-g-2"
+    ],
+    "term": "magnetic moment",
+    "title": "Magnetic moment (and g-2)",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
+    "definition": "A particle that is its own antiparticle. Physicists do not yet know whether neutrinos are Majorana particles.",
+    "id": "majorana-particle",
+    "locator": "§14, the Majorana condition",
+    "match": [
+      "Majorana (?:particles?|neutrinos?|fermions?|mass)"
+    ],
+    "quote": "The Majorana condition implies that only one field describes both neutrino and antineutrino states",
+    "sources": [
+      "src:topic-pdg-2026-neutrino-mixing"
+    ],
+    "term": "Majorana particle",
+    "title": "Majorana particle",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
+    "definition": "How different the masses of two kinds of neutrino are, given as the difference between the squares of the two masses.",
+    "id": "mass-splitting",
+    "locator": "Paragraph on the MINOS measurements",
+    "match": [
+      "mass(?:[- ]squared)? (?:splittings?|differences?)"
+    ],
+    "quote": "MINOS measured the mass difference parameter, which is the difference of the square of the masses of two different types of neutrinos.",
+    "sources": [
+      "src:minos-fermilab-news-2016-farewell"
+    ],
+    "term": "mass splitting",
+    "title": "Mass splitting",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
     "definition": "Shielding expressed as the thickness of water that would give the same shielding. For example, Baksan's Low Background Lab 3 is described as providing shielding equivalent to 4900 m of water.",
     "id": "metres-water-equivalent",
     "locator": "Section 'Current experiments' (Low Background Lab 3 at Baksan)",
@@ -223,7 +605,7 @@
         "case": true,
         "pattern": "m\\.w\\.e\\."
       },
-      "met(?:re|er)s? water equivalent"
+      "met(?:re|er)s?(?: of)? water equivalent"
     ],
     "quote": "a new experimental hall – Low Background Lab 3 on the figure above – located 3.67 km from the tunnel entrance (providing shielding equivalent of 4900 m of water)",
     "sources": [
@@ -251,6 +633,39 @@
   },
   {
     "confidence": "verified",
+    "definition": "A measure of how hard a moving particle is to push off course. In a magnetic field, the more momentum a charged particle has, the less its path bends.",
+    "id": "momentum",
+    "locator": "01 Superconducting magnet: Measuring momentum",
+    "match": [
+      "momentum",
+      "momenta"
+    ],
+    "quote": "The less these particles bend, the higher their momentum",
+    "sources": [
+      "src:cms-official-detector-page"
+    ],
+    "term": "momentum",
+    "title": "Momentum",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
+    "definition": "A particle like the electron but about 200 times heavier. It can pass through thick layers of metal, so muon detectors sit on the outside.",
+    "id": "muon",
+    "locator": "Muon Spectrometer, first paragraph",
+    "match": [
+      "muons?"
+    ],
+    "quote": "muons – particles similar to electrons but 200 times heavier, which allows them to cross the thick layers of the ATLAS Calorimeters.",
+    "sources": [
+      "src:atlas-muon-spectrometer-page"
+    ],
+    "term": "muon",
+    "title": "Muon",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
     "definition": "An active veto that rejects events occurring close in time to a crossing cosmic-ray muon, which removes the effect of the short-lived radioisotopes the muon produces.",
     "id": "muon-veto",
     "locator": "§36.6.5 Mitigation of backgrounds and active background discrimination",
@@ -264,6 +679,22 @@
     "term": "muon veto",
     "title": "Muon veto",
     "verified_at": "2026-10-26"
+  },
+  {
+    "confidence": "verified",
+    "definition": "A tiny particle with no electric charge, so light that its mass has not been measured. It almost never interacts with anything, so catching even a few usually takes a very large detector.",
+    "id": "neutrino",
+    "locator": "First paragraphs",
+    "match": [
+      "(?:anti)?neutrinos?"
+    ],
+    "quote": "it is tiny, neutral, and weighs so little that no one has been able to measure its mass.",
+    "sources": [
+      "src:glossary-doe-neutrinos"
+    ],
+    "term": "neutrino",
+    "title": "Neutrino",
+    "verified_at": "2026-12-22"
   },
   {
     "confidence": "verified",
@@ -364,6 +795,23 @@
   },
   {
     "confidence": "verified",
+    "definition": "When a fast particle hits matter, such as a block of metal or the Earth’s air, it makes a burst of new particles, which make more in turn. This cascade is called a shower.",
+    "id": "particle-shower",
+    "locator": "Liquid Argon Calorimeter",
+    "match": [
+      "(?:particle |electromagnetic |hadronic )?showers?"
+    ],
+    "quote": "absorb incoming particles, converting them into a “shower” of new, lower energy particles.",
+    "sources": [
+      "src:atlas-calorimeter-page",
+      "src:glossary-cern-cosmic-rays"
+    ],
+    "term": "particle shower",
+    "title": "Particle shower",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
     "definition": "A light sensor that multiplies an initial electron in repeated stages, typically about ten in series, until enough electrons reach the anode to deliver a signal to the external circuit.",
     "id": "photomultiplier-tube",
     "locator": "§35.2.1.1 Photomultiplier tubes",
@@ -382,6 +830,54 @@
     "term": "photomultiplier tube (PMT)",
     "title": "Photomultiplier tube (PMT)",
     "verified_at": "2026-10-26"
+  },
+  {
+    "confidence": "verified",
+    "definition": "The particle of light. It also carries the electric and magnetic force between charged particles.",
+    "id": "photon",
+    "locator": "Glossary entry",
+    "match": [
+      "photons?"
+    ],
+    "quote": "The force carrier particle of electromagnetic interactions.",
+    "sources": [
+      "src:glossary-atlas-photon"
+    ],
+    "term": "photon",
+    "title": "Photon",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
+    "definition": "One of the smallest known building blocks of matter. Protons and neutrons are each made of quarks, held together by gluons.",
+    "id": "quark",
+    "locator": "First paragraph",
+    "match": [
+      "(?:anti)?quarks?(?![- ]gluon)"
+    ],
+    "quote": "Quarks and gluons are the building blocks of protons and neutrons, which in turn are the building blocks of atomic nuclei.",
+    "sources": [
+      "src:glossary-doe-quarks-and-gluons"
+    ],
+    "term": "quark",
+    "title": "Quark",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
+    "definition": "Some atoms are unstable: their nuclei break down and give off energy and particles. That is radioactivity.",
+    "id": "radioactivity",
+    "locator": "First paragraph",
+    "match": [
+      "radioactiv(?:e|ity)"
+    ],
+    "quote": "Radioactivity is the release of energy from the decay of the nuclei of certain kinds of atoms and isotopes.",
+    "sources": [
+      "src:glossary-doe-radioactivity"
+    ],
+    "term": "radioactivity",
+    "title": "Radioactivity",
+    "verified_at": "2026-12-22"
   },
   {
     "confidence": "verified",
@@ -418,6 +914,55 @@
   },
   {
     "confidence": "verified",
+    "definition": "A magnet made of a coil of wire wound into a tube. In a collider detector it wraps round the inner parts, and its field bends charged particles.",
+    "id": "solenoid",
+    "locator": "Central Solenoid Magnet",
+    "match": [
+      "solenoids?",
+      "solenoidal"
+    ],
+    "quote": "The ATLAS solenoid surrounds the inner detector at the core of the experiment. This powerful magnet is 5.8 m long, 2.56 m in diameter",
+    "sources": [
+      "src:atlas-magnet-system-page"
+    ],
+    "term": "solenoid",
+    "title": "Solenoid",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
+    "definition": "An instrument that measures the momentum or energy of particles. The ATLAS muon spectrometer, for example, picks out muons and measures their momentum.",
+    "id": "spectrometer",
+    "locator": "Muon Spectrometer, page heading",
+    "match": [
+      "spectrometers?"
+    ],
+    "quote": "Muon Spectrometer Identifies and measures the momenta of muons",
+    "sources": [
+      "src:atlas-muon-spectrometer-page"
+    ],
+    "term": "spectrometer",
+    "title": "Spectrometer",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
+    "definition": "The theory that best describes the smallest building blocks of the universe and the forces between them. It works very well but leaves some things out, such as gravity.",
+    "id": "standard-model",
+    "locator": "First paragraph",
+    "match": [
+      "Standard Model"
+    ],
+    "quote": "The Standard Model of Particle Physics is scientists’ current best theory to describe the most basic building blocks of the universe.",
+    "sources": [
+      "src:glossary-doe-the-standard-model-particle-physics"
+    ],
+    "term": "Standard Model",
+    "title": "Standard Model",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
     "definition": "A neutrino defined as having no Standard Model gauge interactions, so the Standard Model, which describes all known particle interactions, contains none.",
     "id": "sterile-neutrino",
     "locator": "§14.1 Neutrinos in the Standard Model: Massless Neutrinos",
@@ -434,6 +979,22 @@
   },
   {
     "confidence": "verified",
+    "definition": "Some materials, when made very cold, carry electricity with no resistance at all. Magnets made from them can give much stronger fields without heating up.",
+    "id": "superconductivity",
+    "locator": "Paragraph on superconducting materials",
+    "match": [
+      "superconduct(?:ing|ors?|ivity)"
+    ],
+    "quote": "The use of superconducting materials – those that conduct electricity with no resistance – has proven to be the best way of avoiding overheating in the coils",
+    "sources": [
+      "src:glossary-cern-cryogenics"
+    ],
+    "term": "superconductivity",
+    "title": "Superconducting",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
     "definition": "A circular accelerator in which particles are sped up each time they pass through accelerating cavities, while a growing magnetic field keeps them on an orbit of constant radius.",
     "id": "synchrotron",
     "locator": "Section 'The synchrotron' (CERN Courier, September 1960)",
@@ -447,6 +1008,22 @@
     "term": "synchrotron",
     "title": "Synchrotron",
     "verified_at": "2026-10-26"
+  },
+  {
+    "confidence": "verified",
+    "definition": "The unit of magnetic field strength. A few tesla is very strong: tens of thousands of times stronger than the Earth’s magnetic field.",
+    "id": "tesla",
+    "locator": "Dipole magnets",
+    "match": [
+      "teslas?"
+    ],
+    "quote": "The main dipoles generate powerful 8.3 tesla magnetic fields – more than 100,000 times more powerful than the Earth’s magnetic field.",
+    "sources": [
+      "src:glossary-cern-superconducting-electromagnets"
+    ],
+    "term": "tesla",
+    "title": "Tesla",
+    "verified_at": "2026-12-22"
   },
   {
     "confidence": "verified",
@@ -470,6 +1047,75 @@
   },
   {
     "confidence": "verified",
+    "definition": "A doughnut-shaped magnet: coils arranged in a ring, with the magnetic field going round the ring. ATLAS uses toroids to bend muons.",
+    "id": "toroid",
+    "locator": "Toroid Magnet",
+    "match": [
+      "toroids?",
+      "toroidal"
+    ],
+    "quote": "The ATLAS toroids use a series of eight coils to provide a magnetic field of up to 3.5 Tesla, used to measure the momentum of muons.",
+    "sources": [
+      "src:atlas-magnet-system-page"
+    ],
+    "term": "toroid",
+    "title": "Toroid",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
+    "definition": "The part of a detector that records where a charged particle went, point by point, so that its path can be drawn like joining dots.",
+    "id": "tracker",
+    "locator": "02 Tracker system: Identifying tracks",
+    "match": [
+      "trackers?",
+      "tracking detectors?"
+    ],
+    "quote": "The tracker calculates the momenta and polarity of charged particles by measuring their positions at a number of points on their paths and joining the dots.",
+    "sources": [
+      "src:cms-official-detector-page"
+    ],
+    "term": "tracker",
+    "title": "Tracker",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
+    "definition": "Far too many collisions happen to save them all. The trigger is the fast electronic system that picks the interesting ones to record.",
+    "id": "trigger",
+    "locator": "Glossary entry",
+    "match": [
+      "triggers?"
+    ],
+    "quote": "An electronic system for spotting potentially interesting collisions in a particle detector and triggering the detector’s read-out system to record the data resulting from the collision.",
+    "sources": [
+      "src:glossary-atlas-trigger"
+    ],
+    "term": "trigger",
+    "title": "Trigger",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
+    "definition": "A heavy particle that carries the weak force, one of nature’s four basic forces. The weak force lets one kind of particle change into another, as happens in the Sun.",
+    "id": "w-boson",
+    "locator": "Opening paragraphs",
+    "match": [
+      {
+        "case": true,
+        "pattern": "W bosons?"
+      }
+    ],
+    "quote": "The W boson is a fundamental particle. Together with the Z boson, it is responsible for the weak force",
+    "sources": [
+      "src:glossary-cern-w-boson"
+    ],
+    "term": "W boson",
+    "title": "W boson",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "confidence": "verified",
     "definition": "Weakly interacting massive particles: one well-considered form of dark matter that matches astronomical measurements, and that would exist in our galaxy with defined numbers and velocities.",
     "id": "wimp",
     "locator": "Section 'Direct detection with liquid argon', second paragraph",
@@ -486,5 +1132,21 @@
     "term": "WIMP",
     "title": "WIMP (weakly interacting massive particle)",
     "verified_at": "2026-10-26"
+  },
+  {
+    "confidence": "verified",
+    "definition": "A heavy iron frame around a detector magnet. It gives the magnetic field an easy path back round.",
+    "id": "yoke",
+    "locator": "Chapter 2, Superconducting magnet, section 2.1 Overview",
+    "match": [
+      "(?:(?:flux[- ])?return )?yokes?"
+    ],
+    "quote": "The flux is returned through a 10 000-t yoke comprising 5 wheels and 2 endcaps, composed of three disks each",
+    "sources": [
+      "src:cms-jinst-2008-detector-paper"
+    ],
+    "term": "return yoke",
+    "title": "Return yoke",
+    "verified_at": "2026-12-22"
   }
 ]

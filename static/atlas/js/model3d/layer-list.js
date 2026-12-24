@@ -5,6 +5,7 @@
 // The panel prints facts as the bundle gives them (each quantity's own `display`, quote,
 // locator and sources); nothing is converted or computed here.
 
+import { annotatePage, closePopover } from '../glossary.js';
 import { renderEvidenceItem } from '../provenance.js';
 import {
   WORDS, fieldText, ghostWords, layerRole, listHeading, listRows, panelNotes, rowDetail, visibilityLabel,
@@ -176,6 +177,7 @@ export function createLayerPanel({ bundle, loadSources, onStep }) {
         if (field.region === layer.id) facts.push([fieldLabel(field), fieldText(field)]);
       }
       const hadFocus = element.contains(document.activeElement) ? document.activeElement.dataset.step : null;
+      closePopover({ restoreFocus: false }); // its term may be about to go
       element.replaceChildren(
         ...[
           heading,
@@ -184,7 +186,7 @@ export function createLayerPanel({ bundle, loadSources, onStep }) {
             h('strong', {}, ghostWords(layer)),
             ` ${[layer.ghost_reason, WORDS.ghostDrawing].filter(Boolean).join(' ')}`,
           ]) : null,
-          h('p', {}, layer.what),
+          h('p', { 'data-gloss': '' }, layer.what),
           facts.length ? h('dl', { class: 'm3-facts' }, facts.map(([label, value]) => h('div', {}, [
             h('dt', {}, `${label}:`), ' ', h('dd', {}, value),
           ]))) : null,
@@ -197,6 +199,7 @@ export function createLayerPanel({ bundle, loadSources, onStep }) {
       );
       // "Next part" pressed from the keyboard keeps its place while the panel is rebuilt.
       if (hadFocus) element.querySelector(`[data-step="${hadFocus}"]`)?.focus({ preventScroll: true });
+      annotatePage(element);
       shown = key;
     }
     if (focus) element.querySelector('#m3-panel-name').focus({ preventScroll: true });

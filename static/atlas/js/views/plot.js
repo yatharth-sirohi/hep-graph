@@ -7,6 +7,7 @@
 
 import { h, dataTable } from './chart.js';
 import { drawPlot, ensureStyles } from './plot-draw.js';
+import { annotatePage } from '../glossary.js';
 import { bibtexText, buildModel, citationText, conversionText, csvText, fadedByTime, methodLines, modelNote, paperId, printedNumber, quantityName, recentFrom } from './plot-model.js';
 import { PLOTS, VIEW_NAME, plotFor, plotHref } from './plot-rows.js';
 import { isPlainClick, routeHref, routePath } from '../address.js';
@@ -65,12 +66,13 @@ async function mountList(ctx) {
     h('p', { class: 'pp-lede' }, 'Each plot is drawn from published papers. Every mark opens the words it comes from.'),
     h('ul', { class: 'pp-plots' }, rows.map((plot) => h('li', { class: 'pp-plot', 'data-plot': plot.slug }, [
       h('h3', {}, plotLink(ctx, plot.slug, null, plot.title)),
-      plot.description ? h('p', {}, plot.description) : null,
+      plot.description ? h('p', { 'data-gloss': '' }, plot.description) : null,
       plot.panels.length > 1 ? h('ul', { class: 'pp-panel-links' },
         plot.panels.map((panel) => h('li', {}, plotLink(ctx, plot.slug, panel.id, panel.title)))) : null,
     ]))),
   ]);
   host.body.append(root);
+  annotatePage(root);
   return { destroy() {} };
 }
 
@@ -111,7 +113,7 @@ export async function mount(ctx) {
   host.setSubtitle(panel.id === 'main' ? '' : panel.title);
 
   const root = h('div', { class: 'pp' });
-  root.append(h('p', { class: 'pp-lede' }, panel.lede));
+  root.append(h('p', { class: 'pp-lede', 'data-gloss': '' }, panel.lede));
   if (bundle.panels.length > 1) {
     root.append(h('nav', { class: 'pp-panels', 'aria-label': 'Quantities on this plot' },
       h('ul', {}, bundle.panels.map((p) => h('li', {}, plotLink(ctx, slug, p.id, p.title,
@@ -125,11 +127,11 @@ export async function mount(ctx) {
   host.body.append(root);
 
   const tail = () => {
-    root.append(section('How to read it', h('p', {}, panel.read), 'pp-read'));
+    root.append(section('How to read it', h('p', { 'data-gloss': '' }, panel.read), 'pp-read'));
   };
   const leftOut = () => {
     if (panel.left_out.length) {
-      root.append(section('What this picture leaves out', h('ul', {}, panel.left_out.map((line) => h('li', {}, line))), 'pp-left'));
+      root.append(section('What this picture leaves out', h('ul', {}, panel.left_out.map((line) => h('li', { 'data-gloss': '' }, line))), 'pp-left'));
     }
   };
 
@@ -138,6 +140,7 @@ export async function mount(ctx) {
     host.setExportReason('This panel has no figure yet.');
     tail();
     leftOut();
+    annotatePage(root);
     return { destroy() {} };
   }
 
@@ -343,6 +346,7 @@ export async function mount(ctx) {
     })));
   }
   leftOut();
+  annotatePage(root);
 
   host.method.append(h('ul', { class: 'pp-method' }, methodLines(model).map((line) => h('li', {}, line))));
 

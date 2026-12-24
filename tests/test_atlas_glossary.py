@@ -9,6 +9,7 @@ the real summaries, so a pattern that would mark the wrong sense of a word fails
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -31,7 +32,7 @@ def atlas():
 
 def test_the_glossary_loads_without_problems(atlas) -> None:
     assert atlas.problems == []
-    assert 20 <= len(atlas.glossary) <= 35, "the brief asks for about 20-30 terms"
+    assert 60 <= len(atlas.glossary) <= 80, "about 30 from the panels and about 40 for the walk-in pages"
     ids = [term["id"] for term in atlas.glossary]
     assert ids == sorted(ids) and len(set(ids)) == len(ids)
 
@@ -43,7 +44,7 @@ def test_every_term_is_a_sourced_definition(atlas) -> None:
         assert 0 < len(term["quote"]) <= schema.GLOSSARY_QUOTE_MAX_CHARS, where
         assert term["locator"].strip(), where
         assert term["confidence"] in schema.CONFIDENCES, where
-        assert term["verified_at"] == "2026-10-26", where
+        assert term["verified_at"] in ("2026-10-26", "2026-12-22"), where
         assert term["sources"], where
         for source_id in term["sources"]:
             source = atlas.get(source_id)
@@ -187,6 +188,23 @@ PROBES = [
     ("luminosity", "an integrated luminosity of 140 fb-1", "integrated luminosity"),
     ("off-axis-angle", "the off-axis angle is 2.5°", "off-axis angle"),
     ("nuclear-recoil", "nuclear recoils from neutrons", "nuclear recoils"),
+    ("metres-water-equivalent", "(metres of water equivalent: the depth", "metres of water equivalent"),
+    ("hadron", "the Large Hadron Collider", None),
+    ("hadron", "the energy of hadrons here", "hadrons"),
+    ("background", "the cosmic microwave background", None),
+    ("background", "few background events", "background"),
+    ("electronvolt", "protons of 6.8 TeV", "TeV"),
+    ("electronvolt", "a mass in eV2", None),
+    ("lifetime", "over the lifetime of the detector", None),
+    ("lifetime", "the proton lifetime", "proton lifetime"),
+    ("muon", "a muon detector", "muon"),
+    ("end-cap", "the endcaps and the end-cap", "endcaps"),
+    ("half-life", "half-lives above", "half-lives"),
+    ("w-boson", "the W boson mass", "W boson"),
+    ("quark", "a strange quark", "quark"),
+    ("quark", "quark-gluon plasma", None),
+    ("particle-shower", "the light an air shower makes", "shower"),
+    ("decay", "cold tritium gas in this narrow tube decays", "decays"),
 ]
 
 
@@ -196,6 +214,24 @@ def _corpus(atlas) -> list[str]:
         summary = record.get("summary")
         if isinstance(summary, dict):
             texts.extend(value for value in (summary.get("plain"), summary.get("technical")) if isinstance(value, str))
+    return texts + _walk_in_words(atlas)
+
+
+def _walk_in_words(atlas) -> list[str]:
+    """The words of the pages outside the record panel where terms are marked: plot
+    captions, the models' "what it does" sentences and the shaft ride's source."""
+    texts: list[str] = []
+    for plot in atlas.plots.values():
+        texts.append(plot.get("description") or "")
+        for panel in plot.get("panels", []):
+            texts.extend([panel.get("lede") or "", panel.get("read") or "", *panel.get("left_out", [])])
+    for model in atlas.models.values():
+        texts.extend(layer.get("what") or "" for layer in model.get("layers", []))
+    # Only the words the ride marks, not its code or comments.
+    shaft = (ROOT / "static" / "atlas" / "js" / "views" / "shaft.js").read_text()
+    marked = re.findall(r"'data-gloss': '' \}, '([^']+)'", shaft)
+    assert marked, "the shaft ride marks no words"
+    texts.extend(marked)
     return texts
 
 
@@ -216,3 +252,75 @@ def test_the_matcher_marks_each_term_in_real_text_and_not_its_other_senses(atlas
     assert dead == [], f"terms no summary in the Atlas uses (a dead glossary entry): {dead}"
     for (term_id, text, expected), actual in zip(PROBES, result["probes"]):
         assert actual == expected, f"{term_id!r} in {text!r}: marked {actual!r}, expected {expected!r}"
+
+
+# annotatePage() is the hook of the pages outside the record panel. Run in node over a
+# stand-in DOM that has just what glossary.js asks of one.
+PAGE = """
+import { annotatePage } from %(module)r;
+class Node {
+  constructor() { this.childNodes = []; this.parentNode = null; }
+  get parentElement() { return this.parentNode; }
+  insertBefore(node, ref) { node.parentNode = this; this.childNodes.splice(this.childNodes.indexOf(ref), 0, node); }
+  removeChild(node) { this.childNodes.splice(this.childNodes.indexOf(node), 1); }
+  append(...nodes) { for (const n of nodes) { n.parentNode = this; this.childNodes.push(n); } return this; }
+}
+class Text extends Node { constructor(v) { super(); this.nodeValue = v; } get textContent() { return this.nodeValue; } }
+class Element extends Node {
+  constructor(tag, attrs = {}) { super(); this.tag = tag; this.attrs = attrs; this.dataset = {}; this.isConnected = true; }
+  set textContent(v) { this.childNodes = []; this.append(new Text(v)); }
+  get textContent() { return this.childNodes.map((n) => n.textContent).join(''); }
+  setAttribute(k, v) { this.attrs[k] = v; }
+  hasAttribute(k) { return k in this.attrs; }
+  addEventListener() {}
+  closest() { return this.tag === 'button' || this.tag === 'a' ? this : null; }
+  all() { return this.childNodes.flatMap((n) => (n instanceof Element ? [n, ...n.all()] : [])); }
+  querySelectorAll(sel) {
+    return this.all().filter((e) => (sel === '.gloss-term' ? e.className === 'gloss-term' : e.hasAttribute('data-gloss')));
+  }
+}
+const texts = (root) => root.childNodes.flatMap((n) => (n instanceof Text ? [n] : texts(n)));
+globalThis.NodeFilter = { SHOW_TEXT: 4, FILTER_REJECT: 2, FILTER_ACCEPT: 1 };
+globalThis.window = { console };
+globalThis.document = {
+  baseURI: 'http://x/',
+  createElement: (tag) => new Element(tag),
+  createTextNode: (v) => new Text(v),
+  createTreeWalker: (root, what, filter) => {
+    const list = texts(root).filter((t) => filter.acceptNode(t) === 1);
+    let i = -1;
+    return { nextNode() { i += 1; this.currentNode = list[i]; return list[i] || null; } };
+  },
+};
+globalThis.fetch = async (url) => {
+  const body = String(url).includes('manifest') ? { bundles: { 'glossary.json': {} } }
+    : { terms: [{ id: 'muon', match: ['muons?'] }, { id: 'tracker', match: ['trackers?'] }] };
+  return { ok: true, status: 200, json: async () => body };
+};
+const p = (words, attrs = { 'data-gloss': '' }) => new Element('p', attrs).append(new Text(words));
+const root = new Element('div').append(p('A muon crosses the tracker.'), p('Another muon.'), p('A muon, unmarked.', {}));
+await annotatePage(root);
+const marked = () => root.querySelectorAll('.gloss-term').map((b) => b.textContent);
+const first = marked();
+root.append(p('A later tracker and muon.'));
+await annotatePage(root);
+console.log(JSON.stringify({ first, again: marked(), words: root.textContent }));
+"""
+
+
+@pytest.mark.skipif(NODE is None, reason="node is not installed")
+def test_a_page_outside_the_record_panel_gets_each_term_once(tmp_path: Path) -> None:
+    script = tmp_path / "page.mjs"
+    script.write_text(PAGE % {"module": GLOSSARY_JS.as_uri()})
+    run = subprocess.run([NODE, str(script)], capture_output=True, text=True, timeout=60)
+    assert run.returncode == 0, run.stderr
+    result = json.loads(run.stdout)
+    assert result["first"] == ["muon", "tracker"], "marked in reading order, only where asked"
+    assert result["again"] == ["muon", "tracker"], "a second pass marks no term twice"
+    assert "A muon crosses the tracker.Another muon." in result["words"], "no word is lost or moved"
+
+
+@pytest.mark.parametrize("path", ["views/plot.js", "views/shaft.js", "model3d/layer-list.js"])
+def test_the_new_pages_ask_for_their_terms(path: str) -> None:
+    source = (ROOT / "static" / "atlas" / "js" / path).read_text()
+    assert "annotatePage(" in source and "data-gloss" in source
