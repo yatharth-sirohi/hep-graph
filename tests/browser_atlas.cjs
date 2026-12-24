@@ -5343,7 +5343,7 @@ async function openResultsControls(page) {
       await w.locator("#start-card").waitFor({ timeout: 30000 });
       await openStartMore(w);
       assert.equal(await w.locator("#start-tours").isVisible(), true);
-      assert.match(await w.locator("#start-tours-hint").innerText(), /6 short, sourced walks/);
+      assert.match(await w.locator("#start-tours-hint").innerText(), /8 short, sourced walks/);
       // How to read the globe, then the tour (the first of the card's options), then the questions.
       assert.deepEqual(await w.locator("#start-card h3").allTextContents(),
         ["How to use the Atlas", "Take a tour", "Or start from a question"], "the tour is the first of the card's options");
