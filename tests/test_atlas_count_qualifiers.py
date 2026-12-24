@@ -16,6 +16,7 @@ FIXTURE = Path(__file__).parent / "fixtures" / "atlas_minimal"
 @pytest.mark.parametrize("value, quote, word", [
     (5500, "over 5500 members and 3000 scientific authors", "over"),
     (1500, "1500+ collaborators", "over"),
+    (20, "+20 institutions", "over"),
     (2000, "The collaboration includes almost 2000 scientists", "almost"),
     (1565, "about 1565 scientists,", "about"),
     (400, "MORE THAN400 members", "over"),

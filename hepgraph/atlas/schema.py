@@ -2227,11 +2227,11 @@ def months_between(earlier: Any, later: Any) -> int | None:
 
 
 #: Ontology §3.7: how a source hedges one of a collaboration's counts, and the words
-#: (or a "+" after the number) by which its quote says so. A card prints the key.
+#: (or a "+" beside the number) by which its quote says so. A card prints the key.
 COUNT_QUALIFIERS: dict[str, tuple[str, ...]] = {
     'over': ('over', 'more than', 'upwards of', 'in excess of'),
     'about': ('about', 'around', 'approximately', 'approx.', 'roughly', 'circa', '~', '≈', 'some'),
-    'almost': ('almost', 'nearly', 'close to', 'up to'),
+    'almost': ('almost', 'nearly', 'close to'),
 }
 COUNT_KEYS = ('member_count', 'institution_count', 'country_count')
 
@@ -2245,6 +2245,7 @@ def quoted_qualifier(value: int, quote: str) -> str | None:
         # One word may stand between: "over some 500".
         if re.search(rf'(?:(?<![a-z])(?:{lead}))\s*(?:[a-z]+\s)?(?<![\d,.]){number}(?![\d]|[,.]\d)', quote, re.I):
             hits.add(qualifier)
-    if re.search(rf'(?<![\d,.]){number}\s*\+', quote):
+    # "1500+", or as NEXT's home page writes it, "+20 institutions".
+    if re.search(rf'(?<![\d,.]){number}\s*\+|(?<![\w+])\+\s*{number}(?![\d]|[,.]\d)', quote):
         hits.add('over')
     return next((q for q in COUNT_QUALIFIERS if q in hits), None)
