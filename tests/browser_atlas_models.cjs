@@ -675,12 +675,14 @@ const noWebGL = () => {
       await page.locator(ready).first().waitFor();
     };
     for (const [route, ready] of [['model/cms', '.m3-canvas'], ['models', '.m3-card'], ['fire/cms', '.fp-stage canvas'],
-      ['room/cms,lz', '.m3-canvas']]) {
+      ['room/cms,lz', '.m3-canvas'], ['shaft', '.sh-stage svg, .view-body svg'], ['powers', '.pw-stops'], ['ride/lhc', '.ride-controls'],
+      ['activities', '.view-body a']]) {
       await go(route, ready);
       assert.equal(await page.locator('#timeline-bar').isVisible(), false, route);
     }
     await go('detector-scale', '.view-body svg');
     assert.equal(await page.locator('#timeline-bar').isVisible(), true, 'back where the year is read');
+    await page.context().close(); // its hidden globe would go on drawing beside the pages below
     // and on arrival, without scrolling: every figure's name is in sight, in the room too
     for (const slug of ['model/cms', 'model/lz', 'room/cms,super-kamiokande']) {
       const model = await open(`/atlas/view/${slug}`, PHONE);

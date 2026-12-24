@@ -217,6 +217,7 @@ export const VIEWS = {
   powers: {
     title: 'Powers of ten',
     load: () => import('./powers.js'),
+    readsYear: false,
     searchEntries: () => [{
       type: 'view', id: 'view:powers', name: 'Powers of ten',
       aliases: ['how big is CMS', 'zoom from a person to the Earth', 'scale of the LHC'],
@@ -228,6 +229,7 @@ export const VIEWS = {
   ride: {
     title: 'Ride the beam',
     load: () => import('./ride.js'),
+    readsYear: false,
     pageTitle(arg, atlas) {
       if (arg === 'lhc') return 'Ride the beam: a proton to a collision';
       const parsed = parseArg(arg);
@@ -244,6 +246,7 @@ export const VIEWS = {
   [plots.VIEW_NAME]: {
     title: plots.WORKING_TITLE,
     load: () => import('./plot.js'),
+    readsYear: true,
     parent: plots.plotParent,
     searchEntries: plots.plotSearchEntries,
   },

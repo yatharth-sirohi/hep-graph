@@ -124,6 +124,7 @@ def test_the_arithmetic(atlas, bundle):
         ringCentre: m.centreFor(rows[3].pt, person, middle), middle,
         bars: [400, 0.02, 1e-4].map((k) => m.barFor(k, 200)),
         words: [1.8, 53, 26659, 6371000].map(m.lengthWords),
+        said: [m.detectorSize(model).diameterFact?.display, m.detectorSize(model).lengthFact?.display],
         north: m.orthographic([6, 90], { lat: 0, lon: 6 }, 10),
         far: m.orthographic([180, 0], { lat: 0, lon: 0.5 }, 10),
         between: [m.between(rows[1].pt, rows), m.between(3.2, rows)].map((b) => [b.at?.id ?? null, b.near.id]),
@@ -150,6 +151,7 @@ def test_the_arithmetic(atlas, bundle):
     assert not out["far"]["near"] and math.hypot(*out["far"]["at"]) == pytest.approx(10)
     assert out["between"] == [["detector", "detector"], [None, "ring"]]
     assert out["clamp"] == [0.4, 7.4, 0.4]
+    assert out["said"] == ["14.6 m", "21.6 m"]  # the page words the detector with these two facts
 
 
 @needs_node

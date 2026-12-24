@@ -21,7 +21,7 @@ export function detectorSize(model) {
   const { geom, facts } = model.envelope;
   return {
     length: geom.z1 - geom.z0, diameter: 2 * geom.r1,
-    lengthFact: fact(facts, 'Length'), diameterFact: fact(facts, 'Outer diameter'),
+    lengthFact: fact(facts, 'Length'), diameterFact: fact(facts, 'Diameter') ?? fact(facts, 'Outer diameter'),
   };
 }
 

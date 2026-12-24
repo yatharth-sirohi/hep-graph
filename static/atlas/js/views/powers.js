@@ -151,7 +151,7 @@ export async function mount(ctx) {
         'Its outline and parts come from the walk-in model, built from the CMS detector paper. The faint dashed parts have no published size.',
         model.layers.find((l) => l.beyond_envelope) ? `The ${model.layers.find((l) => l.beyond_envelope).name.toLowerCase()} reaches past the published length.` : '',
       ].join(' '),
-      claims: [claim('Length', detector.lengthFact), claim('Outer diameter', detector.diameterFact)],
+      claims: [claim('Length', detector.lengthFact), claim('Diameter', detector.diameterFact)],
       link: { href: `/atlas/view/model/${data.detector_slug}`, words: 'Walk into this detector' },
     },
     cavern: {
