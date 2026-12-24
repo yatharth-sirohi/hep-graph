@@ -343,6 +343,46 @@ const noWebGL = () => {
     assert.equal((await query(page)).mc, '1');
   });
 
+  // M6a: a part under 2 per cent of the frame is offered "Go to this part", on a phone too
+  await record('every part too small to see can be gone to, and specks of figures share one tag', async (open) => {
+    const page = await open('/atlas/view/model/pierre-auger-observatory', { ...PHONE, reducedMotion: 'reduce' });
+    let found = 0;
+    for (const slug of ['cms', 'atlas', 'alice', 'katrin', 'pierre-auger-observatory', 'icecube']) {
+      await page.goto(`${base}/atlas/view/model/${slug}`);
+      await until(page, () => window.__hepAtlasModel?.state.ready);
+      const tags = await page.locator('.m3-tag:visible').allInnerTexts();
+      if (slug === 'pierre-auger-observatory' || slug === 'icecube') {
+        assert.deepEqual(tags, ['Person, bus and building: too small to see from here'], slug);
+      }
+      // (each part's size on screen, from the camera alone: its largest side at its distance)
+      const spans = () => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => {
+        const s = window.__hepAtlasModel.state;
+        done(s.layers.filter((l) => l.box).map((l) => {
+          const middle = l.box.min.map((v, i) => (v + l.box.max[i]) / 2);
+          const away = Math.hypot(...s.camera.position.map((v, i) => v - middle[i]));
+          const size = Math.max(...l.box.max.map((v, i) => v - l.box.min[i]));
+          return { id: l.id, px: (size * s.height) / (2 * away * Math.tan((s.fov * Math.PI) / 360)), width: s.width };
+        }));
+      }))));
+      for (const { id, px, width } of await spans()) {
+        if (px >= 0.02 * width) continue;
+        found += 1;
+        await page.locator('#m3-home').evaluate((e) => e.click());
+        await page.locator(`.m3-pick[data-layer="${id}"]`).first().evaluate((e) => e.click());
+        assert.equal(await page.locator('#m3-go').isVisible(), true, `${slug}/${id} at ${px.toFixed(1)} px`);
+        await page.locator('#m3-go').evaluate((e) => e.click());
+        await until(page, ([part, least]) => {
+          const s = window.__hepAtlasModel.state;
+          const { box } = s.layers.find((l) => l.id === part);
+          const size = Math.max(...box.max.map((v, i) => v - box.min[i]));
+          const away = Math.hypot(...s.camera.position.map((v, i) => v - s.camera.target[i]));
+          return (size * s.height) / (2 * away * Math.tan((s.fov * Math.PI) / 360)) > least;
+        }, [id, 0.1 * width]);
+      }
+    }
+    assert.ok(found >= 10, `only ${found} parts were small`);
+  });
+
   // 5
   await record('keyboard: choose, cut, walk and step out', async (open) => {
     const page = await open('/atlas/view/model/cms');

@@ -250,9 +250,10 @@ const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/atlas_
     const corners = [min[0], max[0]].flatMap((x) => [min[2], max[2]].map((z) => window.stage.project([x, max[1], z])[1]));
     const bottoms = [...document.querySelectorAll('.m3-tag')].filter((t) => t.offsetParent)
       .map((t) => t.getBoundingClientRect().bottom - document.getElementById('host').getBoundingClientRect().top);
-    return { ground: Math.min(...corners), bottoms, leader: document.querySelector('.m3-leader').style.display };
+    const words = [...document.querySelectorAll('.m3-tag')].filter((t) => t.offsetParent).map((t) => t.textContent);
+    return { words, ground: Math.min(...corners), bottoms, leader: document.querySelector('.m3-leader').style.display };
   });
-  assert.equal(tagged.bottoms.length, 3);
+  assert.deepEqual(tagged.words, ['Person, bus and building: too small to see from here'], 'specks share one tag');
   for (const bottom of tagged.bottoms) assert.ok(bottom <= tagged.ground, `a tag covers the array: ${JSON.stringify(tagged)}`);
   assert.equal(tagged.leader, 'block');
   // Push the bus's middle out of the picture, leaving its near end in it.

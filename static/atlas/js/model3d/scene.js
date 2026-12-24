@@ -343,7 +343,7 @@ export function createStage(container, {
       // The page's smallest type size, which the Projector theme makes larger.
       font: 'var(--text-xs, 12px)/1.4 system-ui, sans-serif', whiteSpace: 'nowrap', border: '1px solid',
     });
-    if (room) Object.assign(element.style, WRAPPING_TAG);
+    Object.assign(element.style, WRAPPING_TAG); // (the shared tag of three specks is long)
     tagBox.append(element);
     return { id, label, element };
   });
@@ -699,6 +699,15 @@ export function createStage(container, {
     let spot = null; // under lifted tags: [x, y of the tag, y of the figure]
     // The highest point of an array's ground on screen.
     const ground = isArray ? Math.min(...corners(modelBox).map((c) => project(c.toArray())?.[1] ?? Infinity)) : Infinity;
+    // Figures that are all specks share one tag: a phone has no room to say it three times.
+    const specks = tags.filter(({ id }) => {
+      const b = figureBoxes[id];
+      const x = (b.min[0] + b.max[0]) / 2;
+      const z = (b.min[2] + b.max[2]) / 2;
+      const top = project([x, b.max[1], z]);
+      const base = project([x, b.min[1], z]);
+      return figureShown(id, figuresShown, Boolean(walk)) && top && base && Math.abs(base[1] - top[1]) < 6;
+    }).map(({ id }) => id);
     for (const { id, label, element } of tags) {
       const b = figureBoxes[id];
       const x = (b.min[0] + b.max[0]) / 2;
@@ -712,14 +721,17 @@ export function createStage(container, {
       // (all of a speck, or at least 32 px of a larger figure)
       const shown = figureShown(id, figuresShown, Boolean(walk)) && !walk && top && base
         && inView > 0 && inView >= Math.min(32, span[1] - span[0]) && base[1] > 0 && top[1] < height;
-      element.style.display = shown ? 'block' : 'none';
-      if (!shown) continue;
+      const shared = specks.length > 1 && specks.includes(id);
+      element.style.display = shown && !(shared && id !== specks[0]) ? 'block' : 'none';
+      if (element.style.display === 'none') continue;
       const small = Math.abs(base[1] - top[1]) < 6;
-      const text = small ? `${label}${WORDS.tooSmall}` : label;
+      const names = shared ? `${specks.slice(0, -1).join(', ')} and ${specks.at(-1)}` : '';
+      const text = shared ? `${names[0].toUpperCase()}${names.slice(1)}${WORDS.tooSmall}`
+        : small ? `${label}${WORDS.tooSmall}` : label;
       if (element.textContent !== text) element.textContent = text;
       const w = Math.min(element.offsetWidth, width);
       const h = element.offsetHeight;
-      const left = Math.min(Math.max(top[0] - w / 2, 2), width - w - 2);
+      const left = Math.max(Math.min(top[0] - w / 2, width - w - 2), 2);
       // In an array a tag for a speck goes above the whole ground, so that it hides no station.
       const lifted = small && isArray && ground < top[1];
       // The person's and the bus's names go under their feet, where the floor is empty, so that
@@ -1194,7 +1206,8 @@ export function createStage(container, {
       camera.updateMatrixWorld();
       const middle = new Vector3(...entry.drawn.min).add(new Vector3(...entry.drawn.max)).multiplyScalar(0.5);
       const span = Math.max(...extents(entry.drawn));
-      return span * pixelsPerMetre(middle) < TINY_PART_PX
+      // under 12 px, or under 2 per cent of the frame where that is more
+      return span * pixelsPerMetre(middle) < Math.max(TINY_PART_PX, 0.02 * canvas.clientWidth)
         || span > LOST_SPANS * camera.position.distanceTo(controls.target);
     },
     /** Move close to one whole model of several, keeping the direction of view. */
