@@ -691,6 +691,59 @@ const noWebGL = () => {
     }
   });
 
+  // M6c: the opening view shows the subject
+  for (const [label, size] of [['1440x900', DESKTOP], ['360x780', PHONE]]) {
+    await record(`the opening view shows the smallest models and every unit of a small array at ${label}`, async (open) => {
+      const page = await open('/atlas/view/models', size);
+      // sizes under half a metre: the model is at least 24 px across and wholly in the frame
+      for (const slug of ['cuoricino-detector', 'edelweiss', 'supercdms', 'anais-112']) {
+        await page.goto(`${base}/atlas/view/model/${slug}`);
+        await until(page, () => window.__hepAtlasModel?.state.ready);
+        const s = await state(page);
+        const see = camera(s);
+        const box = index[slug].bounds;
+        const floor = s.figures[0].box.min;
+        const drawn = s.layers[0].box;
+        assertInFrame(s, drawn, `${slug}: the model`);
+        const seen = corners(drawn).map(see);
+        const px = Math.max(...[[0, s.width], [1, s.height]].map(([i, side]) => (Math.max(...seen.map((p) => p[i])) - Math.min(...seen.map((p) => p[i]))) * side / 2));
+        assert.ok(px >= 24, `${slug}: ${px} px of ${box.max[0] - box.min[0]} m`);
+        // the person is still there: a foot is in the picture
+        const person = s.figures[0].box;
+        const foot = see([(person.min[0] + person.max[0]) / 2, floor[1], (person.min[2] + person.max[2]) / 2]);
+        assert.ok(foot && Math.abs(foot[0]) <= 1 && Math.abs(foot[1]) <= 1, `${slug}: the person's feet`);
+      }
+      for (const slug of ['veritas', 'h-e-s-s', 'hegra', 'hagar']) {
+        await page.goto(`${base}/atlas/view/model/${slug}`);
+        await until(page, () => window.__hepAtlasModel?.state.ready);
+        const s = await state(page);
+        const units = await page.evaluate(async (bundle) => {
+          const { solidsOf } = await import('/atlas/js/model3d/shapes.js');
+          return bundle.layers.filter((l) => l.geom.kind === 'ground_units')
+            .flatMap((l) => solidsOf(l.geom).instances?.offsets ?? []);
+        }, read(`static/atlas/generated/models/${slug}.json`));
+        assert.ok(units.length >= 1, slug);
+        const see = camera(s);
+        const eye = s.camera.position;
+        for (const at of units) {
+          const p = see(at);
+          assert.ok(p && Math.abs(p[0]) <= 1 && Math.abs(p[1]) <= 1, `${slug}: the unit at ${at} is out of the frame (${p})`);
+          // and no figure stands between the eye and it
+          for (const figure of s.figures.filter((f) => f.visible)) {
+            let [lo, hi] = [0, 0.999];
+            for (let i = 0; i < 3; i++) {
+              const d = at[i] - eye[i] || 1e-9;
+              const [a, b] = [(figure.box.min[i] - eye[i]) / d, (figure.box.max[i] - eye[i]) / d];
+              lo = Math.max(lo, Math.min(a, b));
+              hi = Math.min(hi, Math.max(a, b));
+            }
+            assert.ok(lo > hi, `${slug}: the ${figure.id} hides the unit at ${at}`);
+          }
+        }
+      }
+    });
+  }
+
   // 16 / the orchestrator's framing note: every shown figure inside the frame
   for (const [label, size, theme] of [['1440x900', DESKTOP, ''], ['360x780', PHONE, ''], ['1920x1080 Projector', PROJECTOR, '?theme=projector']]) {
     await record(`person, bus and building are in the sampled models and wholly in the frame at ${label}`, async (open) => {
@@ -705,7 +758,8 @@ const noWebGL = () => {
         assert.deepEqual(s.figures.map((f) => f.visible), [true, size >= 5, size >= 15], `${slug}: bus from 5 m, building from 15 m`);
         assert.equal(await page.locator('#m3-building').innerText(), size >= 15 ? 'Hide bus and building'
           : size >= 5 ? 'Show building' : 'Show bus and building');
-        for (const figure of s.figures.filter((f) => f.visible)) assertInFrame(s, figure.box, `${slug} ${figure.id}`);
+        // (beside a model under half a metre the person is framed from the feet up, checked above)
+        for (const figure of s.figures.filter((f) => f.visible && (size >= 0.5 || f.id !== 'person'))) assertInFrame(s, figure.box, `${slug} ${figure.id}`);
       }
     });
   }

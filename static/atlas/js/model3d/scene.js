@@ -10,7 +10,7 @@ import {
 } from '../../vendor/three/three.module.min.js';
 import { OrbitControls } from '../../vendor/three/OrbitControls.js';
 import { WORDS } from './describe.js';
-import { defaultFigures } from './figure-sizes.js';
+import { defaultFigures, personFramedTo } from './figure-sizes.js';
 import { buildFigure, FIGURES, placeFigures } from './figures.js';
 import { floorY } from './flat.js';
 import { roleColour, stageColours } from './palette.js';
@@ -38,6 +38,7 @@ const LOST_SPANS = 20; // and so is one this many times larger than the view is 
 const ARRAYS = new Set(['string-array', 'surface-array']);
 // "In one room": a model smaller than this on screen, in both directions, is worth going to.
 const SMALL_PX = 40;
+const FEW_UNITS = 30; // an array of this many units or fewer shows every one of them at first
 // Its tags take a second line rather than run past the picture (a narrow phone, large type).
 const WRAPPING_TAG = { whiteSpace: 'normal', width: 'max-content', maxWidth: 'calc(100% - 4px)', boxSizing: 'border-box' };
 const LIGHT_UNITS = 10000; // above this many units a model draws 8-triangle units, not 20
@@ -104,6 +105,17 @@ const OUT = {
 const OUT_UPRIGHT = [0.66, 0.36, 0.66];
 // How far along (in equal shares further out) a ground walk is at 0, 25, 50, 75 and 100 per cent.
 const GROUND_PACE = [0, 0.1, 0.7, 0.87, 1];
+/** Does `box` stand between the eye and a unit of half-width `half` at `at`? */
+function blocks(box, eye, at, half) {
+  let [lo, hi] = [0, 0.999];
+  for (let i = 0; i < 3; i++) {
+    const d = at[i] - eye[i] || 1e-9;
+    const [a, b] = [(box.min[i] - half - eye[i]) / d, (box.max[i] + half - eye[i]) / d];
+    lo = Math.max(lo, Math.min(a, b));
+    hi = Math.min(hi, Math.max(a, b));
+  }
+  return lo <= hi;
+}
 const unitVector = (v) => v.map((x) => x / Math.hypot(...v));
 
 /** How far from the axis (or centre) each drawn part reaches, smallest first. */
@@ -850,7 +862,14 @@ export function createStage(container, {
   };
   // Every figure that is shown is inside the frame.
   function homePose() {
-    const shown = FIGURES.filter(({ id }) => figureShown(id, figuresShown, false)).map(({ id }) => figureBoxes[id]);
+    // Beside a very small model only the person's feet and legs are framed, so that the model is seen.
+    const upTo = room ? null : personFramedTo(size);
+    const shown = FIGURES.filter(({ id }) => figureShown(id, figuresShown, false)).map(({ id }) => {
+      const box = figureBoxes[id];
+      if (id !== 'person' || upTo === null) return box;
+      const [x, z] = [(box.min[0] + box.max[0]) / 2, (box.min[2] + box.max[2]) / 2]; // one leg is enough
+      return { min: [x - 0.1, box.min[1], z - 0.1], max: [x + 0.1, box.min[1] + upTo, z + 0.1] };
+    });
     // In one room each model's own box is held, so the empty air between them is not framed.
     if (room) {
       const held = models.map(({ bundle }) => union(layers.filter((e) => e.bundle === bundle).map((e) => e.box)));
@@ -861,6 +880,33 @@ export function createStage(container, {
 
   function showFigures() {
     for (const figure of figureGroup.children) figure.visible = figureShown(figure.name, figuresShown, Boolean(walk));
+  }
+
+  /** In an array of a few units the figures stand by the middle, where they can be between
+   * the eye and a unit: move the one that is, sideways, until every unit is seen. */
+  function keepUnitsInSight() {
+    const units = !room && isArray ? layers.filter((e) => e.layer.geom.kind === 'ground_units').flatMap((e) => (
+      (solidsOf(e.layer.geom, { hostGeom: e.hostGeom }).instances?.offsets ?? [])
+        .map((p) => ({ at: p.map((v, i) => v + e.offset[i]), half: e.layer.geom.unit_d / 2 })))) : [];
+    if (!units.length || units.length > FEW_UNITS) return;
+    const aside = [direction.z / across, -direction.x / across];
+    for (let pass = 0; pass < 2; pass++) {
+      const eye = homePose().position.toArray();
+      for (const { id, size: [w] } of FIGURES) {
+        const box = figureBoxes[id];
+        const start = places[id];
+        for (let k = 0; k <= 40; k++) {
+          const step = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (w + 4);
+          const shift = [aside[0] * step, 0, aside[1] * step];
+          const moved = { min: box.min.map((v, i) => v + shift[i]), max: box.max.map((v, i) => v + shift[i]) };
+          if (units.some(({ at, half }) => blocks(moved, eye, at, half))) continue;
+          places[id] = start.map((v, i) => v + shift[i]);
+          figureBoxes[id] = moved;
+          break;
+        }
+      }
+    }
+    buildFigures();
   }
 
   // ---------------------------------------------------------------- walking
@@ -1181,6 +1227,7 @@ export function createStage(container, {
   paintTheme();
   resize();
   rebuild();
+  keepUnitsInSight();
   goTo(homePose(), false);
   observer.observe(container);
   window.__hepAtlasModel = hook;

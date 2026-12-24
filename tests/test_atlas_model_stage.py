@@ -262,3 +262,13 @@ def test_every_view_declares_whether_it_reads_the_year():
         assert isinstance(flag, bool), name
         module = re.search(r"'\./([\w-]+\.js)'", load)[1]
         assert flag == bool(reads.search((views / module).read_text(encoding="utf-8"))), name
+
+
+def test_beside_a_very_small_model_the_person_stands_close_and_is_framed_from_the_feet():
+    out = _node("""console.log(JSON.stringify([
+      [0.05, 0.3, 0.5, 2].map((s) => Z.personFramedTo(s)),
+      [0.07, 0.3, 5].map((s) => F.placeFigures({min: [-s / 2, 0, -s / 2], max: [s / 2, s, s / 2]}, 0).person)
+        .map(([x, , z]) => Math.hypot(x, z))]));""")
+    framed, away = out
+    assert framed == [0.2, 1.2, None, None]
+    assert away[0] < 0.55 < away[1] < away[2]

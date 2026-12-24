@@ -9,6 +9,13 @@ export const BUILDING_FROM_M = 15;
 /** Shown from the start beside a model whose largest dimension is `size` metres. */
 export const defaultFigures = (size) => ({ bus: size >= BUS_FROM_M, building: size >= BUILDING_FROM_M });
 
+/** A model this small is a speck in a picture that holds all of a person. */
+export const TINY_MODEL_M = 0.5;
+
+/** How high up the person the opening view reaches beside a model of `size` metres, or null
+ * for all of the person. The person is still there, at full height, from the feet up. */
+export const personFramedTo = (size) => (size < TINY_MODEL_M ? Math.min(4 * size, 1.8) : null);
+
 const all = (shown) => shown.bus && shown.building;
 
 /** What one press of the figures button shows: everything, or back to what stood at first
