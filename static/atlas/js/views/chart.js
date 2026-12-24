@@ -276,7 +276,7 @@ export function placeLabels(items, bounds, options = {}) {
       for (let i = 0; i <= steps; i += 1) {
         const px = seg.x1 + ((seg.x2 - seg.x1) * i) / steps;
         const py = seg.y1 + ((seg.y2 - seg.y1) * i) / steps;
-        if (px >= rect.x && px <= rect.x + rect.w && py >= rect.y && py <= rect.y + rect.h) total += 6;
+        if (px >= rect.x && px <= rect.x + rect.w && py >= rect.y && py <= rect.y + rect.h) total += 6 * (seg.weight || 1);
       }
     }
     circles.forEach((circle, i) => { if (items[i] !== self) total += rectCircleOverlap(rect, circle) * 6; });
@@ -1103,6 +1103,11 @@ export function createChart(container, spec) {
       if (spec.roving) for (const part_ of [0.75, 0.5, 0.25]) xsAt.push(Math.max(plot.x0 + 4, Math.min(plot.x1 - w - 4, left + (right - left - w) * part_)));
       const tries = xsAt.flatMap((x) => at.map((y) => ({ y, rect: { x, y: y - labelSize, w, h: rowH } })));
       const marksHere = [...next.values()].filter((e) => e.tap);
+      // A name set away from its band points back to it, from over or under the band itself, which may be short.
+      const leaderAt = (rect) => Math.max(left + 1, Math.min(right - 1, rect.x + w / 2));
+      const away = (rect) => Math.max(top - (rect.y + rect.h), rect.y - bottom) > 8;
+      const strikes = (rect) => marksHere.filter((e) => Math.abs(e.cx - leaderAt(rect)) < markR + 2
+        && (rect.y > centre ? e.cy > centre && e.cy < rect.y : e.cy < centre && e.cy > rect.y)).length;
       // What makes a place bad, worst first; compared in this order.
       const score = ({ y, rect }) => {
         const middle = rect.y + rect.h / 2;
@@ -1113,7 +1118,7 @@ export function createChart(container, spec) {
         const misread = beside.filter((o) => Math.abs(middle - o.centre) + 0.5 < Math.abs(middle - centre)).length;
         const crossed = uprights.reduce((sum, bar) => sum + overlapArea(rect, bar), 0);
         const gap = Math.max(0, top - (rect.y + rect.h), rect.y - bottom);
-        return [out, covered, spec.roving ? swapped : 0, spec.roving ? misread : 0, spec.roving ? Math.round(gap / rowH) : 0, crossed];
+        return [out, covered, spec.roving && away(rect) ? strikes(rect) : 0, spec.roving ? swapped : 0, spec.roving ? misread : 0, spec.roving ? Math.round(gap / rowH) : 0, crossed];
       };
       const worse = (p, q) => p.reduce((found, v, i) => found || v - q[i], 0);
       let spot = null;
@@ -1132,8 +1137,8 @@ export function createChart(container, spec) {
       if (spec.roving) {
         labels.insertBefore(s('rect', { class: 'ch-label-bg', x: f1(spot.rect.x - 2), y: f1(spot.y - labelSize * 0.9), width: f1(w + 3), height: f1(labelSize * 1.15) }), t);
         // A name set away from its band points back to the band's line.
-        if (Math.max(top - (spot.rect.y + spot.rect.h), spot.rect.y - bottom) > 8) {
-          const x = spot.rect.x + w / 2;
+        if (away(spot.rect)) {
+          const x = leaderAt(spot.rect);
           const line = s('line', { class: `ch-leader ch-tone-${band.tone || 'plain'}`, x1: f1(x), y1: f1(spot.rect.y > centre ? spot.rect.y : spot.rect.y + spot.rect.h), x2: f1(x), y2: f1(centre) });
           leaders.appendChild(line);
           part.leader = line;
@@ -1196,8 +1201,8 @@ export function createChart(container, spec) {
         segments.push(arrow, arrow, arrow);
       }
       else if (point.yErr) {
-        const bar = { x1: cx, y1: pixel(ys, point.yErr[0]), x2: cx, y2: pixel(ys, point.yErr[1]) };
-        segments.push(bar, bar, bar, bar, bar, bar); // a bar through a name is worse than a name set a little further off
+        const bar = { x1: cx, y1: pixel(ys, point.yErr[0]), x2: cx, y2: pixel(ys, point.yErr[1]), weight: 30 };
+        segments.push(bar); // a name with a bar all the way through it is moved, or left to the tip and the table
       }
       if (point.xErr) {
         const bar = { x1: pixel(xs, point.xErr[0]), y1: cy, x2: pixel(xs, point.xErr[1]), y2: cy };

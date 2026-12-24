@@ -254,14 +254,14 @@ export async function mount(ctx) {
       const again = [...detail.querySelectorAll('button')].find((b) => b.textContent === focusedStep && !b.disabled);
       (again || detail.querySelector('button:not([disabled])'))?.focus({ preventScroll: true });
     }
-    reveal(id, !!focusedStep);
+    reveal(!!focusedStep);
     host.announce(`${entry.name}: ${entry.valueText}. Source shown below the plot.`);
   }
 
-  /** Scroll just far enough to show the record's name and value, keeping the chosen mark in view
-   * where both fit; after a step through the results, bring the record's top into view. At once,
+  /** Scroll just far enough to show the record's name and value, so that the chosen mark stays in
+   * view where both fit; after a step through the results, bring the record's top into view. At once,
    * with no animation. */
-  function reveal(id, stepped) {
+  function reveal(stepped) {
     const scroller = detail.closest('.view-host');
     const value = detail.querySelector('.pp-value');
     if (!scroller || !value) return;
@@ -271,11 +271,7 @@ export async function mount(ctx) {
     const need = value.getBoundingClientRect().bottom + 12 - bottom;
     let by = 0;
     if (stepped && (top < view.top || need > 0)) by = top - view.top - 8;
-    else if (need > 0) {
-      const mark = holder.querySelector(`.ch-point[data-id="${CSS.escape(id)}"] .ch-focus`);
-      const room = mark ? mark.getBoundingClientRect().top - view.top - 8 : need;
-      by = room > 0 ? Math.min(need, room) : need;
-    }
+    else if (need > 0) by = need; // the least that shows it; on a phone the mark may have to go
     if (by) scroller.scrollBy({ top: by, behavior: 'instant' });
   }
 

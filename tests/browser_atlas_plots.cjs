@@ -443,7 +443,7 @@ const results = [];
     await context.close();
   });
 
-  await check("a chosen result is in view on a laptop, the projector's figure is wide and the list has pictures", async () => {
+  await check("a chosen result is in view on a laptop and a phone, the projector's figure is wide and the list has pictures", async () => {
     const { context, page, errors } = await open("/atlas/view/plot/neutrino-mixing/dm2-32");
     await page.setViewportSize({ width: 1440, height: 900 });
     await drawn(page);
@@ -453,6 +453,13 @@ const results = [];
     const seen = await page.evaluate(() => ({ value: document.querySelector(".pp-detail .pp-value").getBoundingClientRect().bottom,
       view: document.querySelector(".view-host").getBoundingClientRect().bottom }));
     assert.ok(seen.value <= seen.view, `the record's value is in view: ${JSON.stringify(seen)}`);
+    // On a phone too, where the chart and its legend fill the screen.
+    await page.setViewportSize({ width: 360, height: 780 });
+    await page.goto(`${base}/atlas/view/plot/neutrino-mixing/dm2-32`);
+    await drawn(page);
+    await page.locator(".pp-chart .ch-point[data-id='nova-2025-mixing#dm2-32']").dispatchEvent("click");
+    await page.waitForFunction(() => document.querySelector(".pp-detail .pp-value")?.getBoundingClientRect().bottom
+      <= document.querySelector(".view-host").getBoundingClientRect().bottom, null, { timeout: 15000 });
     await page.setViewportSize({ width: 1920, height: 1080 });
     await page.goto(`${base}/atlas/view/plot/neutrino-mixing/dm2-32?theme=projector`);
     await drawn(page);
