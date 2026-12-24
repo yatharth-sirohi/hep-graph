@@ -664,6 +664,7 @@ const noWebGL = () => {
     // and on arrival, without scrolling: every figure's name is in sight, in the room too
     for (const slug of ['model/cms', 'model/lz', 'room/cms,super-kamiokande']) {
       const model = await open(`/atlas/view/${slug}`, PHONE);
+      await until(model, () => window.__hepAtlasModel?.state.ready); // (open() waits on model pages only)
       await state(model);
       const seen = await model.evaluate(() => ({
         bottom: document.querySelector('.view-host').getBoundingClientRect().bottom,
