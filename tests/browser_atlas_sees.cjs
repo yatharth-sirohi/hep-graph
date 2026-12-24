@@ -172,7 +172,8 @@ const noWebGL = () => {
     await page.locator('.export-download').click();
     assert.ok(fs.statSync(await (await promised).path()).size > 20000);
     const lines = (await page.evaluate(() => window.__hepAtlasExport.last.footerLines)).join('\n');
-    assert.match(lines, /made-up event, not data/i);
+    assert.ok(lines.replace(/\s+/g, ' ').includes('A made-up event, not data. A simplified drawing, not a simulation.'), lines);
+    assert.match(lines.replace(/\s+/g, ' '), /drawn, not simulated/);
     assert.match(lines, /Source: A Measurement of Atmospheric/);
     assert.equal(await page.locator('.export-holder').count(), 0);
     await page.context().close();
