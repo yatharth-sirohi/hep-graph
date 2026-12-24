@@ -8,6 +8,7 @@ const playwright = require("playwright");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const { openMenu, clickMenu, clickMode, openStart, openStartMore } = require("./browser_support/atlas_shell.cjs");
 
 const BROWSER_NAME = (process.env.HEP_BROWSER || "chromium").toLowerCase();
 const ENGINES = { chromium: playwright.chromium, firefox: playwright.firefox, webkit: playwright.webkit };
@@ -138,8 +139,7 @@ function dismissWelcomeByDefault(browserInstance) {
 // The filter groups live in the Filters drawer, which is shut until the header's
 // Filters button opens it (a calm first view). Phone-width pages use a sheet instead.
 async function openFilters(page) {
-  const button = page.locator("#filters-btn");
-  if ((await button.getAttribute("aria-expanded")) !== "true") await button.click();
+  if ((await page.locator("#filters-btn").getAttribute("aria-expanded")) !== "true") await clickMenu(page, "#filters-btn");
   await page.locator("#filters-panel.is-open").waitFor();
   // It slides in: wait until it has stopped, so a click does not land on a moving drawer.
   await page.waitForFunction(() => getComputedStyle(document.getElementById("filters-panel")).transform === "none");
@@ -173,7 +173,10 @@ async function openResultsControls(page) {
     await page.locator("canvas").first().waitFor({ timeout: 15000 });
     await page.waitForFunction(() => document.querySelectorAll(".atlas-marker").length > 0, { timeout: 15000 });
     assert.ok(await page.locator("canvas").count() > 0, "expected a <canvas> element");
-    assert.equal(await page.locator("#data-version-label").innerText().then((t) => t.length > 0), true);
+    await openMenu(page);
+    assert.equal(await page.locator("#data-version-label").isVisible(), true, "the data version is in the Menu");
+    assert.match(await page.locator("#data-version-label").innerText(), /data version/);
+    await page.keyboard.press("Escape");
   });
 
   await record("Clicking a facility marker opens its detail panel (never a different one)", async () => {
@@ -316,98 +319,73 @@ async function openResultsControls(page) {
     await ctx.close();
   });
 
-  // ---- Start here (static/atlas/js/start.js) ---------------------------------------
-  await record("Start here: a first visit shows a labelled card with a tour row and four real deep links, Escape dismisses it for good, the footer reopens it", async () => {
-    if (process.env.HEP_ATLAS_DATA !== "generated") {
-      // The curated questions name records of the real bundle. Against the fixture
-      // tree only the rule "an address with a query never opens the card" applies.
-      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, welcome: true });
-      const p = await ctx.newPage();
-      await p.goto(`${base}/atlas${dataTree}`);
-      await p.waitForFunction(() => document.querySelectorAll(".atlas-marker").length > 0, { timeout: 30000 });
-      assert.equal(await p.locator("#start-card").isHidden(), true, "a query string (here ?data=) means the visitor did not arrive cold");
-      await ctx.close();
-      return;
-    }
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, welcome: true });
+  // ---- the front door (static/atlas/js/start.js, #start-card) -----------------------
+  const doorClosed = (p) => p.waitForFunction(() => document.getElementById("start-card").hidden);
+  const doorStored = (p) => p.evaluate(() => window.localStorage.getItem("hep-atlas.start-here"));
+  const newcomer = async (options = {}) => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, welcome: true, ...options });
     const p = await ctx.newPage();
     await p.goto(`${base}/atlas`);
     await p.locator("#start-card").waitFor({ timeout: 30000 });
+    return { ctx, p };
+  };
+  const TILES = [
+    { door: "detector", name: "Walk into a detector", path: "/atlas/view/model/atlas",
+      lands: async (p) => { await p.locator("#view-title").filter({ hasText: /ATLAS/ }).waitFor(); await p.locator(".m3-stage").waitFor(); } },
+    { door: "beam", name: "Ride a beam", path: "/atlas/map/cern",
+      lands: async (p) => {
+        await p.locator("#pr-card:not(.hidden)").waitFor();
+        assert.deepEqual(await p.locator(".pr-rung .entity-link").allInnerTexts(), ["Linac4", "PSB", "PS", "SPS", "LHC"]);
+        assert.equal(new URL(p.url()).searchParams.get("y"), "2024");
+      } },
+    { door: "underground", name: "Go underground", path: "/atlas/view/underground",
+      lands: async (p) => { await p.locator("#ug-chart svg.ch-svg").first().waitFor(); } },
+    { door: "results", name: "See the big results", path: "/atlas",
+      lands: async (p) => {
+        await p.locator("#results-mode-list li").first().waitFor();
+        assert.match(p.url(), /[?&]m=results/);
+        assert.match(await p.locator("#results-mode-list .result-title").first().innerText(), /Higgs|125 GeV/);
+      } },
+  ];
 
+  await record("front door: four picture tiles, each a real link that lands", async () => {
+    if (process.env.HEP_ATLAS_DATA !== "generated") return; // the tiles name records of the real bundle
+    const { ctx, p } = await newcomer();
     // What the card is: a labelled, described dialog that holds focus's starting point.
     const card = await p.evaluate(() => {
       const el = document.getElementById("start-card");
-      const label = document.getElementById(el.getAttribute("aria-labelledby"));
-      const desc = document.getElementById(el.getAttribute("aria-describedby"));
+      const text = (attribute) => document.getElementById(el.getAttribute(attribute)).textContent.trim();
       return {
         role: el.getAttribute("role"), modal: el.getAttribute("aria-modal"),
-        label: label && label.textContent.trim(), desc: desc && desc.textContent.replace(/\s+/g, " ").trim(),
-        focusInside: el.contains(document.activeElement),
-        links: [...el.querySelectorAll("a[data-start-link]")].map((a) => ({ text: a.querySelector(".start-question-text").textContent.trim(), href: a.getAttribute("href") })),
-        buttons: [...el.querySelectorAll("button")].map((b) => b.getAttribute("aria-label") || b.textContent.trim()),
+        label: text("aria-labelledby"), desc: text("aria-describedby"), focusInside: el.contains(document.activeElement),
+        tiles: [...el.querySelectorAll("a.door-tile")].map((a) => ({ door: a.dataset.door, name: a.textContent.trim(), alt: a.querySelector("img").getAttribute("alt") })),
+        more: el.querySelector("#start-more").open,
       };
     });
     assert.equal(card.role, "dialog");
     assert.notEqual(card.modal, "true", "the card is not modal: the globe behind it stays reachable");
-    assert.equal(card.label, "Start here");
-    // Coverage is partial, so the card does not claim "every major facility" (M1 round 2).
-    assert.equal(card.desc, "Laboratories, detectors and discoveries of particle physics on one globe, with every fact traced to its source.");
+    assert.equal(card.label, "Where to first?");
+    assert.equal(card.desc, "Particle physics, mapped and sourced.");
     assert.equal(card.focusInside, true, "opening the card moves focus into it, so a keyboard user starts there");
-    // "Take a tour" leads (the guided tours, js/tours.js), then the four questions.
-    // Native links also carry the visit settings; the authored destinations stay exact.
-    assert.deepEqual(card.links.map((l) => {
-      const url = new URL(l.href, `${base}/atlas`);
-      for (const key of ["data", "embed", "theme"]) url.searchParams.delete(key);
-      return `${url.pathname}${url.search}`;
-    }), [
-      "/atlas?m=tours", "/atlas/tour/neutrino-beams-through-the-earth?step=5&e=2.5", "/atlas/tour/higgs-hunt?step=6", "/atlas/tour/going-underground-dark-matter?step=6",
-      "/atlas/view/energy-frontier/collision?ce=450",
-    ]);
-    assert.deepEqual(card.links.map((l) => l.text), [
-      "Follow a guided tour", "Why do neutrino beams go through the Earth?", "How did ATLAS and CMS establish the Higgs discovery?",
-      "Why are some detectors underground?", "Why do colliders reach higher collision energies?",
-    ]);
-    assert.deepEqual(card.buttons, ["Close Start here", "Browse results", "Search", "Explore the globe"]);
-
-    // Every question lands on something real, and dismisses the card on the way.
-    const expectations = [
-      { text: "Why do neutrino beams go through the Earth?", href: "/atlas/tour/neutrino-beams-through-the-earth?step=5&e=2.5", view: /Beam through the Earth/, url: /^\/atlas\/tour\/neutrino-beams-through-the-earth$/ },
-      { text: "How did ATLAS and CMS establish the Higgs discovery?", href: "/atlas/tour/higgs-hunt?step=6", view: /Results as a story/, url: /^\/atlas\/tour\/higgs-hunt$/ },
-      { text: "Why are some detectors underground?", href: "/atlas/tour/going-underground-dark-matter?step=6", view: /Going underground/, url: /^\/atlas\/tour\/going-underground-dark-matter$/ },
-      { text: "Why do colliders reach higher collision energies?", href: "/atlas/view/energy-frontier/collision?ce=450", view: /Collision energies/, url: /^\/atlas\/view\/energy-frontier\/collision$/ },
-    ];
-    for (const expected of expectations) {
-      await p.getByRole("link", { name: expected.text, exact: false }).click();
-      await p.waitForFunction(() => document.getElementById("start-card").hidden);
-      if (expected.view) {
-        await p.locator("#view-body svg").first().waitFor();
-        assert.match(await p.locator("#view-title").innerText(), expected.view, `${expected.href} opens its view`);
-      } else {
-        await p.locator("#detail-panel h2").waitFor();
-        assert.match(await p.locator("#detail-panel h2").innerText(), expected.panel, `${expected.href} opens its record`);
-      }
-      assert.match(new URL(p.url()).pathname, expected.url);
-      assert.equal(await p.evaluate(() => window.localStorage.getItem("hep-atlas.start-here")), "dismissed");
-      // Reopen from the footer for the next one: it reopens, and aria-expanded follows.
-      await p.locator("#start-here-link").click();
-      await p.locator("#start-card").waitFor();
-      assert.equal(await p.locator("#start-here-link").getAttribute("aria-expanded"), "true");
+    assert.equal(card.more, false, "the questions wait one click down");
+    assert.deepEqual(card.tiles, TILES.map(({ door, name }) => ({ door, name, alt: "" })), "four tiles in order; each picture is decoration beside its link's name");
+    await p.waitForFunction(() => [...document.querySelectorAll(".door-tile img")].every((img) => img.complete && img.naturalWidth > 0));
+    for (const tile of TILES) {
+      const link = p.getByRole("link", { name: tile.name, exact: true });
+      assert.equal(new URL(await link.getAttribute("href"), base).pathname, tile.path);
+      await link.click();
+      await doorClosed(p);
+      await tile.lands(p);
+      assert.equal(new URL(p.url()).pathname, tile.path, `${tile.name} lands on its page`);
+      assert.equal(await doorStored(p), "dismissed");
+      // The keyboard is not left on the page: focus is in what the tile opened.
+      await p.waitForFunction(() => document.activeElement && document.activeElement !== document.body, null, { timeout: 15000 });
+      await openStart(p);
     }
-    // Escape closes it, and it stays closed on the next cold visit. (The loop above left it
-    // reopened from the footer after the last question.)
-    await p.locator("#start-card").waitFor();
-    await p.keyboard.press("Escape");
-    await p.waitForFunction(() => document.getElementById("start-card").hidden);
-    assert.equal(await p.evaluate(() => document.activeElement && document.activeElement.id), "start-here-link",
-      "Escape returns focus to the footer button that reopened the card, not to the body");
-    await p.goto(`${base}/atlas`);
-    await p.waitForFunction(() => document.querySelectorAll(".atlas-marker").length > 0, { timeout: 30000 });
-    await p.waitForTimeout(500);
-    assert.equal(await p.locator("#start-card").isHidden(), true, "a dismissed card does not return unasked");
     await ctx.close();
   });
 
-  await record("Start here: only a bare address opens it; a link, ?welcome=0 or blocked storage behave", async () => {
+  await record("front door: opens on a first visit only, and Start brings it back", async () => {
     // A shared link (hash) and a state link (query) are not first visits.
     for (const suffix of ["#/experiment/dune", "?welcome=0", "?y=2020"]) {
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, welcome: true });
@@ -416,6 +394,42 @@ async function openResultsControls(page) {
       await p.waitForFunction(() => document.querySelectorAll(".atlas-marker").length > 0, { timeout: 30000 });
       await p.waitForTimeout(400);
       assert.equal(await p.locator("#start-card").isHidden(), true, `${suffix} must not open the card`);
+      await ctx.close();
+    }
+    if (process.env.HEP_ATLAS_DATA !== "generated") return;
+    const { ctx, p } = await newcomer();
+    assert.equal(await p.locator("#start-here-link").getAttribute("aria-expanded"), "true");
+    assert.equal(await doorStored(p), null, "opening it remembers nothing");
+    await p.locator("#start-card .start-close").click();
+    await doorClosed(p);
+    assert.equal(await doorStored(p), "dismissed");
+    assert.equal(await p.locator("#start-here-link").getAttribute("aria-expanded"), "false");
+    const address = p.url();
+    await p.locator("#start-here-link").click();
+    await p.locator("#start-card").waitFor();
+    assert.equal(await p.locator("#start-here-link").getAttribute("aria-expanded"), "true");
+    assert.equal(p.url(), address, "reopening changes no address");
+    await p.keyboard.press("Escape");
+    await doorClosed(p);
+    assert.equal(await p.evaluate(() => document.activeElement && document.activeElement.id), "start-here-link",
+      "Escape returns focus to the Start button that reopened the card, not to the body");
+    await p.goto(`${base}/atlas`);
+    await p.waitForFunction(() => document.querySelectorAll(".atlas-marker").length > 0, { timeout: 30000 });
+    await p.waitForTimeout(500);
+    assert.equal(await p.locator("#start-card").isHidden(), true, "a dismissed card does not return unasked");
+    await ctx.close();
+  });
+
+  await record("front door: Escape and Explore the globe dismiss it for good, and blocked storage raises no error", async () => {
+    if (process.env.HEP_ATLAS_DATA !== "generated") return;
+    for (const dismiss of [(p) => p.keyboard.press("Escape"), (p) => p.locator('#start-card [data-start-action="globe"]').click()]) {
+      const { ctx, p } = await newcomer();
+      await dismiss(p);
+      await doorClosed(p);
+      await p.reload();
+      await p.waitForFunction(() => document.querySelectorAll(".atlas-marker").length > 0, { timeout: 30000 });
+      await p.waitForTimeout(500);
+      assert.equal(await p.locator("#start-card").isHidden(), true, "a reload shows none");
       await ctx.close();
     }
     // Storage that throws (a private window, blocked site data): the card still opens
@@ -428,61 +442,110 @@ async function openResultsControls(page) {
     const pageErrors = [];
     p.on("pageerror", (e) => pageErrors.push(e.message));
     p.on("console", (m) => { if (m.type() === "error") pageErrors.push(m.text()); });
-    if (process.env.HEP_ATLAS_DATA === "generated") {
-      await p.goto(`${base}/atlas`);
-      await p.locator("#start-card").waitFor({ timeout: 30000 });
-      await p.locator('#start-card [data-start-action="globe"]').click();
-      await p.waitForFunction(() => document.getElementById("start-card").hidden);
-    }
+    await p.goto(`${base}/atlas`);
+    await p.locator("#start-card").waitFor({ timeout: 30000 });
+    await p.locator('#start-card [data-start-action="globe"]').click();
+    await doorClosed(p);
     assert.deepEqual(pageErrors, [], "blocked storage must not raise errors");
     await blocked.close();
   });
 
-  await record("Start here: Browse results and Search do what they say", async () => {
+  await record("front door: questions, tours and help are one click down", async () => {
     if (process.env.HEP_ATLAS_DATA !== "generated") return;
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, welcome: true });
-    const p = await ctx.newPage();
-    await p.goto(`${base}/atlas`);
-    await p.locator("#start-card").waitFor({ timeout: 30000 });
+    const { ctx, p } = await newcomer();
+    const summary = p.locator("#start-more > summary");
+    assert.equal(await summary.innerText(), "Questions and help");
+    assert.equal(await p.locator("#start-card .start-question").first().isVisible(), false);
+    await summary.click();
+    const help = await p.evaluate(() => {
+      const el = document.getElementById("start-more");
+      return {
+        links: [...el.querySelectorAll("a[data-start-link]")].map((a) => ({ text: a.querySelector(".start-question-text").textContent.trim(), href: a.getAttribute("href") })),
+        headings: [...el.querySelectorAll("h3")].map((h) => h.textContent),
+        buttons: [...el.querySelectorAll("button")].map((b) => b.textContent.trim()),
+        text: el.textContent.replace(/\s+/g, " "),
+      };
+    });
+    // Native links also carry the visit settings; the authored destinations stay exact.
+    assert.deepEqual(help.links.map((l) => {
+      const url = new URL(l.href, `${base}/atlas`);
+      for (const key of ["data", "embed", "theme"]) url.searchParams.delete(key);
+      return `${url.pathname}${url.search}`;
+    }), [
+      "/atlas?m=tours", "/atlas/tour/neutrino-beams-through-the-earth?step=5&e=2.5", "/atlas/tour/higgs-hunt?step=6", "/atlas/tour/going-underground-dark-matter?step=6",
+      "/atlas/view/energy-frontier/collision?ce=450",
+    ]);
+    assert.deepEqual(help.links.map((l) => l.text), [
+      "Follow a guided tour", "Why do neutrino beams go through the Earth?", "How did ATLAS and CMS establish the Higgs discovery?",
+      "Why are some detectors underground?", "Why do colliders reach higher collision energies?",
+    ]);
+    assert.deepEqual(help.headings, ["How to use the Atlas", "Take a tour", "Or start from a question"]);
+    assert.deepEqual(help.buttons, ["Browse results", "Search"]);
+    assert.match(help.text, /The four pictures are drawn by the Atlas\. They are symbols, not scale drawings/);
+    // Every question lands on something real, and dismisses the card on the way.
+    for (const expected of [
+      { text: "Why do neutrino beams go through the Earth?", view: /Beam through the Earth/, url: /^\/atlas\/tour\/neutrino-beams-through-the-earth$/ },
+      { text: "How did ATLAS and CMS establish the Higgs discovery?", view: /Results as a story/, url: /^\/atlas\/tour\/higgs-hunt$/ },
+      { text: "Why are some detectors underground?", view: /Going underground/, url: /^\/atlas\/tour\/going-underground-dark-matter$/ },
+      { text: "Why do colliders reach higher collision energies?", view: /Collision energies/, url: /^\/atlas\/view\/energy-frontier\/collision$/ },
+    ]) {
+      await openStartMore(p);
+      await p.getByRole("link", { name: expected.text, exact: false }).click();
+      await doorClosed(p);
+      await p.locator("#view-body svg").first().waitFor();
+      assert.match(await p.locator("#view-title").innerText(), expected.view);
+      assert.match(new URL(p.url()).pathname, expected.url);
+      assert.equal(await doorStored(p), "dismissed");
+    }
+    // "Start" opens with it closed; the Menu's help row opens with it open and focus on its summary.
+    await openStart(p);
+    assert.equal(await p.locator("#start-more").getAttribute("open"), null, "what was open last time does not carry over");
+    await p.keyboard.press("Escape");
+    await doorClosed(p);
+    await clickMenu(p, "#help-btn");
+    await p.locator("#start-card").waitFor();
+    assert.equal(await p.locator("#start-more").getAttribute("open"), "");
+    assert.equal(await p.evaluate(() => document.activeElement === document.querySelector("#start-more > summary")), true);
     await p.locator('#start-card [data-start-action="results"]').click();
     await p.locator("#results-mode-list").waitFor();
     assert.match(p.url(), /[?&]m=results/);
     assert.equal(await p.locator("#start-card").isHidden(), true);
-    await p.locator("#start-here-link").click();
+    await openStartMore(p);
     await p.locator('#start-card [data-start-action="search"]').click();
     assert.equal(await p.evaluate(() => document.activeElement && document.activeElement.id), "atlas-search", "Search puts the cursor in the search box");
     await ctx.close();
   });
 
-  await record("Start here on a phone is a bottom sheet: full width, a 44 px close, every entry on screen without scrolling", async () => {
+  await record("front door: fits a phone", async () => {
     if (process.env.HEP_ATLAS_DATA !== "generated") return;
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, ...MOBILE, welcome: true });
-    const p = await ctx.newPage();
-    await p.goto(`${base}/atlas`);
-    await p.locator("#start-card").waitFor({ timeout: 30000 });
-    const box = await p.evaluate(() => {
-      const rect = (el) => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, b: r.bottom }; };
-      const card = document.getElementById("start-card");
-      return {
-        card: rect(card), viewport: { w: window.innerWidth, h: window.innerHeight },
-        close: rect(card.querySelector(".start-close")),
-        actions: [...card.querySelectorAll(".start-action")].map(rect),
-        questions: [...card.querySelectorAll(".start-question")].map(rect),
-        overflowX: document.documentElement.scrollWidth > window.innerWidth,
-        timeline: rect(document.getElementById("timeline-bar")),
-        scrolls: card.scrollHeight > card.clientHeight + 1,
-      };
-    });
-    assert.ok(Math.abs(box.card.w - box.viewport.w) <= 1, "the sheet is the full width of the phone");
-    assert.ok(box.card.b <= box.timeline.y + 2, "the sheet rests on the timeline bar, which stays reachable");
-    assert.ok(box.close.w >= 44 && box.close.h >= 44, "the close button is a 44 px target");
-    for (const a of box.actions) assert.ok(a.h >= 44 && a.b <= box.card.b && a.y >= box.card.y, "each action is a 44 px target inside the sheet");
-    for (const q of box.questions) assert.ok(q.h >= 44, "each question is a 44 px target");
-    assert.equal(box.scrolls, false, "all four questions and the three entries fit without scrolling a 390x844 phone");
-    assert.equal(box.overflowX, false, "no sideways scroll");
-    await p.locator(".start-close").tap();
-    await p.waitForFunction(() => document.getElementById("start-card").hidden);
-    await ctx.close();
+    for (const viewport of [{ width: 360, height: 780 }, { width: 390, height: 844 }, { width: 360, height: 640 }]) {
+      const { ctx, p } = await newcomer({ viewport, ...MOBILE });
+      const box = await p.evaluate(() => {
+        const rect = (el) => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, b: r.bottom }; };
+        const card = document.getElementById("start-card");
+        return {
+          card: rect(card), viewport: window.innerWidth,
+          close: rect(card.querySelector(".start-close")),
+          targets: [...card.querySelectorAll(".door-tile, #start-more > summary, [data-start-action='globe']")].map(rect),
+          overflowX: document.documentElement.scrollWidth > window.innerWidth,
+          timeline: rect(document.getElementById("timeline-bar")),
+          scrolls: card.scrollHeight > card.clientHeight + 1,
+        };
+      });
+      assert.ok(Math.abs(box.card.w - box.viewport) <= 1, "the sheet is the full width of the phone");
+      assert.ok(box.card.b <= box.timeline.y + 2, "the sheet rests on the timeline bar, which stays reachable");
+      assert.ok(box.close.w >= 44 && box.close.h >= 44, "the close button is a 44 px target");
+      assert.equal(box.targets.length, 6);
+      for (const t of box.targets) assert.ok(t.h >= 44 && t.b <= box.card.b && t.y >= box.card.y, `a 44 px target inside the sheet: ${JSON.stringify(t)}`);
+      assert.equal(box.scrolls, false, `the tiles and the button fit without scrolling at ${viewport.width}x${viewport.height}`);
+      assert.equal(box.overflowX, false, "no sideways scroll");
+      // The questions, when asked for, scroll inside the card and are 44 px targets.
+      await p.locator("#start-more > summary").tap();
+      for (const h of await p.locator("#start-card .start-question").evaluateAll((all) => all.map((el) => el.getBoundingClientRect().height))) assert.ok(h >= 44);
+      await p.locator(".start-close").tap();
+      await doorClosed(p);
+      await ctx.close();
+    }
   });
 
   // ---- what the Start-here questions land on (M1 round 2) -------------------------------
@@ -708,7 +771,7 @@ async function openResultsControls(page) {
       const { ctx, p } = await freshReader();
       await p.goto(`${base}/atlas${dataTree}`);
       await p.waitForFunction(() => document.querySelectorAll(".atlas-marker").length > 0, { timeout: 15000 });
-      await p.locator('#mode-buttons [data-mode="topic"]').click();
+      await clickMode(p, "topic");
       await p.locator(".topic-link", { hasText: "Neutrino oscillations" }).click();
       await p.locator("#detail-panel h2", { hasText: "Neutrino oscillations" }).waitFor();
       // The highlight used to be set by the click and wiped by the route change
@@ -731,7 +794,7 @@ async function openResultsControls(page) {
       const { ctx, p } = await freshReader();
       await p.goto(`${base}/atlas${dataTree}`);
       await p.waitForFunction(() => document.querySelectorAll(".atlas-marker").length > 0, { timeout: 15000 });
-      await p.locator('#mode-buttons [data-mode="results"]').click();
+      await clickMode(p, "results");
       await p.locator("#results-mode-list li").first().waitFor();
       await openResultsControls(p);
       await p.selectOption("#results-filter-topic", "topic:higgs-physics");
@@ -893,7 +956,7 @@ async function openResultsControls(page) {
       });
       await p.goto(`${base}/atlas${dataTree}`);
       await p.waitForFunction(() => document.querySelectorAll(".atlas-marker").length > 0, { timeout: 15000 });
-      await p.locator("#share-link").click();
+      await clickMenu(p, "#share-link");
       const field = p.locator("#share-status input.share-url");
       await field.waitFor();
       assert.equal(await field.getAttribute("readonly"), "");
@@ -1228,6 +1291,104 @@ async function openResultsControls(page) {
     }
   });
 
+  // ---- globe labels only on hover or zoom (globe.js LABEL_ALTITUDE = 1.3) ----------------
+  const captions = (p) => p.evaluate(() => [...document.querySelectorAll(".atlas-marker:not(.is-cluster) .atlas-marker-label, .atlas-beam-label .bl-pill")]
+    .filter((el) => el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && el.getBoundingClientRect().width > 1)
+    .map((el) => ({ text: el.textContent.trim(), box: el.getBoundingClientRect().toJSON() })));
+  // Point the camera: drive the zoom with the wheel until the globe's own altitude is there.
+  const lookAt = async (p, lat, lng, altitude) => {
+    await p.evaluate(([la, ln, alt]) => document.getElementById("globe-container").atlasGlobe.showView({ lat: la, lng: ln, altitude: alt }, { animate: false }), [lat, lng, altitude]);
+    await p.waitForFunction(() => document.getElementById("globe-container").atlasGlobe.isSettled());
+    await p.waitForTimeout(600);
+  };
+  const globePage = async (options = {}) => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce", ...options });
+    const p = await ctx.newPage();
+    await p.goto(`${base}/atlas${dataTree ? `${dataTree}&welcome=0` : "?welcome=0"}`);
+    await p.waitForFunction(() => (document.getElementById("globe-container") || {}).atlasGlobe && document.querySelectorAll(".atlas-marker").length > 0, null, { timeout: 30000 });
+    return { ctx, p };
+  };
+
+  await record("globe labels: none at rest above 1.3", async () => {
+    const { ctx, p } = await globePage();
+    for (const altitude of [2.4, 1.8, 1.35]) {
+      await lookAt(p, 46, 8, altitude);
+      assert.deepEqual((await captions(p)).map((c) => c.text), [], `no names at altitude ${altitude}`);
+    }
+    // (the fixture tree has too few laboratories to make a cluster)
+    if (process.env.HEP_ATLAS_DATA === "generated") assert.ok(await p.locator(".atlas-marker.is-cluster .atlas-marker-label:visible").count() > 0, "cluster numbers stay");
+    await ctx.close();
+  });
+
+  await record("globe labels: hover, focus and selection each name one marker", async () => {
+    const { ctx, p } = await globePage();
+    await lookAt(p, 46, 8, 1.8);
+    const marker = p.locator(".atlas-marker.tier-facility:not(.is-cluster):visible").first();
+    const id = await marker.getAttribute("data-id");
+    const one = p.locator(`.atlas-marker[data-id="${id}"]`);
+    const name = (await one.locator(".atlas-marker-label").textContent()).trim();
+    await one.hover();
+    assert.deepEqual((await captions(p)).map((c) => c.text), [name], "hover names it");
+    await p.mouse.move(2, 400);
+    assert.deepEqual((await captions(p)).map((c) => c.text), [], "and the name goes with the pointer");
+    await one.focus();
+    await p.keyboard.press("Shift+Tab");
+    await p.keyboard.press("Tab");
+    assert.deepEqual((await captions(p)).map((c) => c.text), [name], "keyboard focus names it");
+    await p.evaluate(() => document.activeElement.blur());
+    assert.deepEqual((await captions(p)).map((c) => c.text), [], "and the name goes with focus");
+    await one.press("Enter");
+    await p.locator("#detail-panel h2").waitFor();
+    await p.mouse.move(2, 400);
+    await p.evaluate(() => document.activeElement.blur());
+    await lookAt(p, 46, 8, 1.8);
+    assert.deepEqual((await captions(p)).map((c) => c.text), [name], "the selected marker stays named");
+    await ctx.close();
+  });
+
+  await record("globe labels: a beam is named on keyboard focus, not at rest", async () => {
+    if (process.env.HEP_ATLAS_DATA !== "generated") return;
+    const { ctx, p } = await globePage();
+    await lookAt(p, 44, -95, 1.8);
+    assert.deepEqual((await captions(p)).map((c) => c.text), []);
+    const pill = p.locator(".atlas-beam-label .bl-pill:visible").first();
+    await pill.focus();
+    await p.waitForFunction(() => getComputedStyle(document.activeElement).opacity === "1");
+    assert.equal((await captions(p)).length, 1, "the focused beam says which it is");
+    await lookAt(p, 44, -95, 1.0);
+    await p.evaluate(() => document.activeElement.blur());
+    assert.ok((await captions(p)).some((c) => /km/.test(c.text)), "below 1.3 the beams are labelled");
+    await ctx.close();
+  });
+
+  await record("globe labels: zooming in below 1.3 names the laboratories", async () => {
+    const { ctx, p } = await globePage();
+    await lookAt(p, 48, 9, 1.2);
+    const shown = await captions(p);
+    if (process.env.HEP_ATLAS_DATA === "generated") assert.ok(shown.length >= 3, `names over Europe: ${shown.map((c) => c.text)}`);
+    else assert.ok(shown.length >= 1, "the fixture tree's laboratories are named");
+    for (let i = 0; i < shown.length; i += 1) {
+      for (let j = i + 1; j < shown.length; j += 1) {
+        const a = shown[i].box; const b = shown[j].box;
+        assert.ok(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top, `${shown[i].text} overlaps ${shown[j].text}`);
+      }
+    }
+    await ctx.close();
+  });
+
+  await record("globe labels: a tap on a phone names what it opens", async () => {
+    const { ctx, p } = await globePage({ viewport: { width: 390, height: 844 }, ...MOBILE });
+    await lookAt(p, 46, 8, 1.8);
+    const marker = p.locator(".atlas-marker.tier-facility:not(.is-cluster):visible").first();
+    const name = (await marker.locator(".atlas-marker-label").textContent()).trim();
+    await marker.dispatchEvent("click");
+    await p.locator("#detail-panel h2").waitFor();
+    await p.waitForFunction((words) => [...document.querySelectorAll(".atlas-marker.is-selected .atlas-marker-label")]
+      .some((el) => el.textContent.trim() === words && el.checkVisibility({ visibilityProperty: true })), name, { timeout: 15000 });
+    assert.ok((await p.locator("#detail-panel h2").innerText()).includes(name.split(" (")[0]), "the caption and the panel heading agree");
+    await ctx.close();
+  });
+
   await record("Selected captions and beam labels never overlap after a cold deep link, whatever the load (the declutter pass is never dropped)", async () => {
     // A fresh context WITHOUT reduced motion: the camera flies to the selection, and
     // it is during that flight that the declutter pass used to be dropped, leaving two
@@ -1322,7 +1483,7 @@ async function openResultsControls(page) {
     // Opens the Export popover, picks a size, waits for the preview, downloads, and
     // returns what the PNG holds.
     const exportAs = async (p, preset) => {
-      if (await p.locator("#export-popover").isHidden()) await p.locator("#export-btn").click();
+      if (await p.locator("#export-popover").isHidden()) await clickMenu(p, "#export-btn");
       await p.locator("#export-popover").waitFor({ state: "visible" });
       await p.locator(`input[name="export-size"][value="${preset}"]`).check();
       await p.waitForFunction(() => {
@@ -1397,8 +1558,8 @@ async function openResultsControls(page) {
       }
       await p.keyboard.press("Escape");
       assert.equal(await p.locator("#export-popover").isHidden(), true, "Escape closes the dialog");
-      assert.equal(await p.evaluate(() => document.activeElement && document.activeElement.id), "export-btn",
-        "focus returns to the Export button");
+      assert.equal(await p.evaluate(() => document.activeElement && document.activeElement.id), "menu-btn",
+        "focus returns to Menu, which holds the Save image row");
       await exportCtx.close();
 
       if (!exportMaps.length) { console.log("SKIP: export of a local map — this tree publishes no maps."); return; }
@@ -3402,7 +3563,7 @@ async function openResultsControls(page) {
     await noGlContext.close();
   });
 
-  await record("Footer links: Methodology and the coverage-report link resolve to about.html, Report an error is an e-mail link", async () => {
+  await record("Footer links: Partial coverage stays in the footer, Methodology and Report an error are in the Menu, and every one resolves", async () => {
     // The shared top-level `context`/`page` were deliberately closed above
     // (see the comment before "Without WebGL2..."), so this and every
     // remaining check opens its own context.
@@ -3410,6 +3571,14 @@ async function openResultsControls(page) {
     const footerPage = await footerContext.newPage();
     await footerPage.goto(`${base}/atlas${dataTree}`);
     await footerPage.waitForFunction(() => document.querySelectorAll(".atlas-marker").length > 0, { timeout: 15000 });
+    const partial = footerPage.locator(".atlas-footer a.footer-coverage");
+    assert.equal(await partial.isVisible(), true, "the partial-coverage link is always on screen");
+    assert.equal((await partial.innerText()).trim(), "Partial coverage");
+    assert.equal(await partial.getAttribute("href"), "/atlas/about.html#coverage");
+    await openMenu(footerPage);
+    for (const name of ["Methodology", "Report an error"]) {
+      assert.equal(await footerPage.getByRole("link", { name }).isVisible(), true, `${name} is in the Menu`);
+    }
     const methodologyHref = await footerPage.locator("a.footer-link", { hasText: "Methodology" }).getAttribute("href");
     assert.equal(methodologyHref, "/atlas/about.html");
     const reportHref = await footerPage.locator("a.footer-link", { hasText: "Report an error" }).getAttribute("href");
@@ -4815,6 +4984,8 @@ async function openResultsControls(page) {
       const { ctx, p } = await viewContext();
       await p.goto(viewURL(""));
       await p.waitForFunction(() => document.querySelectorAll(".atlas-marker").length > 0, { timeout: 30000 });
+      await p.locator("#browse-btn").click();
+      assert.equal(await p.locator('#mode-buttons [data-mode="docs"]').isVisible(), true, "Browse is open");
       assert.equal(await p.locator("#tours-mode-btn").isHidden(), true);
       await ctx.close();
     });
@@ -5093,6 +5264,7 @@ async function openResultsControls(page) {
       await p.waitForTimeout(600);
       assert.deepEqual(requested.filter((url) => /tours\.json/.test(url)), [], "the cold load does not fetch the tours");
       // The header's Tours button lists every tour with its length and a way in.
+      await p.locator("#browse-btn").click();
       assert.equal(await p.locator("#tours-mode-btn").isVisible(), true);
       await p.locator("#tours-mode-btn").click();
       await p.locator(".tour-list .tour-row").first().waitFor();
@@ -5106,7 +5278,7 @@ async function openResultsControls(page) {
       // Presenting from the list opens the tour in presenter mode.
       await p.locator(".tour-close").click();
       await p.locator("#tour-card").waitFor({ state: "hidden" });
-      await p.locator("#tours-mode-btn").click();
+      await clickMode(p, "tours");
       await p.locator(".tour-row", { hasText: higgs.name }).locator("a.tour-start-present").click();
       await p.waitForFunction(() => document.body.classList.contains("is-presenting"));
       await p.locator(".tour-close").click();
@@ -5134,6 +5306,7 @@ async function openResultsControls(page) {
       const w = await welcome.newPage();
       await w.goto(`${base}/atlas`);
       await w.locator("#start-card").waitFor({ timeout: 30000 });
+      await openStartMore(w);
       assert.equal(await w.locator("#start-tours").isVisible(), true);
       assert.match(await w.locator("#start-tours-hint").innerText(), /6 short, sourced walks/);
       // How to read the globe, then the tour (the first of the card's options), then the questions.

@@ -193,6 +193,16 @@
 .atlas-beam-label.is-label-hidden:not(:hover):not(:focus-within) .bl-pill {
   pointer-events: none;
 }
+/* Above the naming height (globe.js LABEL_ALTITUDE) a beam's pill is unseen but still in the
+   keyboard order; focusing it shows it. */
+.atlas-beam-label.is-label-hidden.is-resting .bl-pill {
+  visibility: visible;
+  opacity: 0;
+}
+.atlas-beam-label.is-label-hidden.is-resting:hover .bl-pill,
+.atlas-beam-label.is-label-hidden.is-resting:focus-within .bl-pill {
+  opacity: 1;
+}
 .atlas-beam-label.is-label-hidden .bl-leader {
   display: none !important;
 }

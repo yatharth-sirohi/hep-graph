@@ -37,21 +37,6 @@
     gap: 4px 8px;
     align-items: center;
   }
-  /* "← HEP Graph" shrinks to its arrow (the link keeps its aria-label). */
-  .brand {
-    font-size: 0;
-    width: var(--phone-touch);
-    height: var(--phone-touch);
-    margin-left: -12px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .brand::before {
-    content: '\2190';
-    font-size: 22px;
-    line-height: 1;
-  }
   .atlas-title {
     font-size: 17px;
   }
@@ -88,6 +73,25 @@
     white-space: nowrap;
   }
   .phone-action[hidden] {
+    display: none;
+  }
+  /* A map and a view have their own header buttons: Menu keeps its icon (and its name), and on
+     a map "Start" gives up its place too (the Menu's help row opens the same card). */
+  body.phone-map #phone-filters-btn .phone-action-text,
+  body.is-view-route #phone-filters-btn .phone-action-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  body.phone-map #phone-filters-btn,
+  body.is-view-route #phone-filters-btn {
+    min-width: var(--phone-touch);
+    justify-content: center;
+  }
+  body.phone-map #start-here-link {
     display: none;
   }
   .phone-action[aria-expanded='true'] {
@@ -372,11 +376,9 @@
     padding: 12px 0;
     font-size: var(--text-lg);
   }
-  /* The laptop's header controls: a phone has the one "Views & filters" button,
-     and the view switcher and the Key live in its sheet (phone.js moves them
-     there; until it has, the header copy stays out of the way). */
+  /* The laptop's header actions: a phone has "Start" and the one "Menu" button,
+     and everything else lives in its sheet (phone.js moves it there). */
   .header-tools,
-  .atlas-header > .mode-buttons,
   .drawer-head {
     display: none;
   }
@@ -734,7 +736,7 @@
     flex: none;
     gap: 4px;
   }
-  .timeline-modes .mode-btn {
+  .timeline-bar .mode-btn {
     position: relative;
     min-width: var(--phone-touch);
     min-height: var(--phone-touch);
@@ -756,8 +758,13 @@
   .tl-glyph {
     font-size: var(--text-md);
   }
-  /* With the speed button the row holds five controls; the slider gives way
-     first so the year stays on the same row down to 360 px. */
+  /* One row: play, the slider, the year and the options button. The options
+     (Date, Range, speed) open as a row of their own below. */
+  .timeline-modes {
+    order: 6;
+    flex-basis: 100%;
+    justify-content: flex-end;
+  }
   .timeline-sliders {
     flex: 1 1 56px;
     min-width: 56px;
@@ -850,47 +857,30 @@
     min-height: var(--phone-touch);
     font-size: var(--text-sm);
   }
-  .atlas-footer .data-version-label {
-    display: none;
-  }
-  /* The data-version sentence lives in the filters sheet here, so the honesty
-     statement it carries keeps a short form in the footer: a row of its own
-     above the links (the footer wraps instead of squeezing four targets, the
-     long one included, into 390 px). */
-  .atlas-footer {
-    flex-wrap: wrap;
-  }
-  .atlas-footer .footer-link,
-  .atlas-footer .text-btn {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--phone-touch);
-    padding: 0 8px;
-    border: 0;
-    border-radius: 0;
-    background: none;
-    color: var(--teal);
-    font-size: var(--text-sm);
-    text-decoration: underline;
-  }
+  /* The footer is one line; the rest of what it held is in the Menu sheet. */
   .atlas-footer .footer-link.footer-coverage {
     display: flex;
+    align-items: center;
     justify-content: center;
     flex: 1 1 100%;
-    min-height: 32px;
+    min-height: var(--phone-touch);
     padding: 0 8px;
     font-size: var(--text-xs);
     white-space: normal;
     text-align: center;
   }
-  .share-status:empty {
-    display: none;
+  /* The Menu sheet's rows. */
+  .phone-section .menu-row {
+    min-height: var(--phone-touch);
+    font-size: var(--text-md);
   }
-  /* ---- rv-panels: share-link fallback -- begin ---- */
-  .share-status.is-fallback {
-    left: 12px;
-    right: 12px;
-    width: auto;
+  .phone-section .share-status {
+    display: block;
+    font-size: var(--text-sm);
+    overflow-wrap: anywhere;
+  }
+  .phone-section .share-status:empty {
+    display: none;
   }
   .share-url {
     min-height: var(--phone-touch);
@@ -903,21 +893,18 @@
     margin: 6px 0 0;
     min-height: var(--phone-touch);
   }
-  /* ---- rv-panels -- end ---- */
-  .share-status {
-    position: fixed;
-    left: 12px;
-    right: 12px;
-    bottom: 56px;
+  /* On a map or a view the sheet holds no key and no filters (they are the globe's), and it
+     sits over the map's or the view's own controls. */
+  body.phone-map #phone-key-section,
+  body.is-view-route #phone-key-section,
+  body.phone-map .filters-disclosure,
+  body.is-view-route .filters-disclosure {
+    display: none;
+  }
+  #atlas-main.is-map-route > #filters-panel.is-open,
+  #atlas-main.is-view-route > #filters-panel.is-open {
+    display: block !important;
     z-index: 2000;
-    padding: 10px 12px;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius);
-    background: var(--panel);
-    color: var(--white);
-    font-size: var(--text-sm);
-    overflow-wrap: anywhere;
-    box-shadow: var(--shadow);
   }
 }
 
@@ -928,11 +915,6 @@
     padding: 0 10px;
     gap: 5px;
     font-size: var(--text-sm);
-  }
-  .atlas-footer .footer-link,
-  .atlas-footer .text-btn {
-    padding: 0 4px;
-    font-size: var(--text-xs);
   }
 }
 

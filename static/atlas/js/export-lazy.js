@@ -120,7 +120,9 @@ function showFailure(opener) {
 export async function toggleDialog(opener) {
   const button = document.getElementById('export-btn');
   if (!button) return;
-  const from = opener?.isConnected ? opener : button;
+  let from = opener?.isConnected ? opener : button;
+  // A row of the header's Menu is hidden again by the time the dialog closes.
+  if (from.closest('.menu-popover')) from = document.getElementById('menu-btn') || from;
   if (closeFailure) { closeFailure(true); return; }
   if (loaded) { loaded.toggleDialog(from); return; }
   if (loading || refreshExportButton()) return;
@@ -140,6 +142,15 @@ export async function toggleDialog(opener) {
   if (window.location.pathname !== address) return;
   if (module) module.toggleDialog(from);
   else showFailure(from);
+}
+
+/** Close the dialog if it is open (a header popover is opening). Says whether it was. */
+export function closeDialog() {
+  const button = document.getElementById('export-btn');
+  if (button?.getAttribute('aria-expanded') !== 'true') return false;
+  if (closeFailure) closeFailure(false);
+  else loaded?.toggleDialog(button);
+  return true;
 }
 
 /** The "Print facility sheet" action for a facility panel (panels.js): a button and the

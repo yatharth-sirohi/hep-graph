@@ -1,4 +1,5 @@
 /* The existing underground chart gains a comparison, not another tour/player. */
+const {clickMenu}=require('./browser_support/atlas_shell.cjs');
 const {chromium,webkit}=require('playwright');const assert=require('node:assert/strict');
 const fs=require('node:fs');const path=require('node:path');const {openPrimary}=require('./browser_support/primary.cjs');
 const engine=process.env.HEP_BROWSER||'chromium';const base=process.env.HEP_URL||'http://127.0.0.1:8876';
@@ -88,7 +89,7 @@ const output=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await page.screenshot({path:path.join(output,`${engine}-${mobile?'360':'desktop'}-underground-compare.png`)});
   if(!mobile&&engine==='chromium'){
-   await page.locator('#export-btn').click();const download=page.getByRole('button',{name:'Download PNG',exact:true});
+   await clickMenu(page,'#export-btn');const download=page.getByRole('button',{name:'Download PNG',exact:true});
    await page.waitForFunction(()=>document.querySelector('.export-download')?.disabled===false);
    await page.locator('.export-image-notes > summary').click();
    assert.match(await page.locator('.export-image-notes').innerText(),/Central-value comparison.*2\.02/s);
