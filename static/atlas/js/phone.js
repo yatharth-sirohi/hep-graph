@@ -285,6 +285,13 @@ function buildHeaderButtons() {
   });
   undo.push(() => wrap.remove());
   headerButtons = { wrap, filters, back, layers, save };
+  // "Save image" is also a row of the Menu sheet (a map has no room for it in the header): the
+  // sheet closes, so the dialog is not under it.
+  if (sourceExport) {
+    const onSave = () => { if (sourceExport.closest('.phone-section')) closeToggled(SHEETS.filters, false); };
+    sourceExport.addEventListener('click', onSave);
+    undo.push(() => sourceExport.removeEventListener('click', onSave));
+  }
   // "Start" is the header's own button, moved beside Menu.
   const start = document.getElementById('start-here-link');
   if (start) {
@@ -479,7 +486,7 @@ function moveLongTexts() {
     moveInto(key, ensureSheetSection('phone-key-section', 'Key', { open: false, before: filtersSection }));
   }
   // The rest of the laptop's Menu, after the filters; the data version closes the sheet.
-  const more = ['#share-link', '#share-status', '#help-btn', '#menu-popover a.menu-row']
+  const more = ['#export-btn', '#share-link', '#share-status', '#help-btn', '#menu-popover a.menu-row']
     .flatMap((selector) => [...document.querySelectorAll(selector)])
     .filter((node) => !node.closest('.phone-section'));
   if (more.length) {

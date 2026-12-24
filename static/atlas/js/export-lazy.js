@@ -123,6 +123,7 @@ export async function toggleDialog(opener) {
   let from = opener?.isConnected ? opener : button;
   // A row of the header's Menu is hidden again by the time the dialog closes.
   if (from.closest('.menu-popover')) from = document.getElementById('menu-btn') || from;
+  if (from.closest('.phone-section')) from = document.getElementById('phone-filters-btn') || from;
   if (closeFailure) { closeFailure(true); return; }
   if (loaded) { loaded.toggleDialog(from); return; }
   if (loading || refreshExportButton()) return;

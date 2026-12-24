@@ -206,7 +206,9 @@ function ensureDom() {
     class: 'map-depth hidden', id: 'map-depth', role: 'region',
     'aria-label': 'Depth and level diagram (vertical section)',
   });
-  stage.append(canvas, north, tileNotice, depth);
+  // A phone's one-line title over the map (the panel with the heading is behind "Map layers").
+  const stageTitle = h('p', { class: 'map-stage-title' });
+  stage.append(canvas, north, tileNotice, depth, stageTitle);
 
   const drawer = h('aside', {
     class: 'map-drawer', id: 'map-drawer', 'aria-label': 'Selected feature',
@@ -1414,7 +1416,7 @@ function obstacleBoxes() {
   const origin = container.getBoundingClientRect();
   const nodes = [...container.querySelectorAll('.leaflet-control')];
   nodes.push(...dom.stage.querySelectorAll(
-    '.map-north, .map-tile-notice:not(.hidden), .map-empty-notice, .map-gap-notice.on-stage, .map-depth:not(.hidden)',
+    '.map-stage-title, .map-north, .map-tile-notice:not(.hidden), .map-empty-notice, .map-gap-notice.on-stage, .map-depth:not(.hidden)',
   ));
   const boxes = [];
   for (const node of nodes) {
@@ -1978,6 +1980,8 @@ function renderSidebar() {
   layers.appendChild(back);
 
   layers.appendChild(h('h2', { class: 'map-title', id: 'map-title', tabindex: '-1' }, mapMeta.name));
+  dom.stage.querySelector('.map-stage-title').textContent = mapMeta.to_scale_count
+    ? `${mapMeta.name}, drawn to scale` : mapMeta.name;
   const facility = (ATLAS.facilities || {})[mapMeta.facility_id];
   const countLine = h('p', { class: 'map-subtitle' }, [
     `${mapMeta.to_scale_count} feature${mapMeta.to_scale_count === 1 ? '' : 's'} drawn to scale`,

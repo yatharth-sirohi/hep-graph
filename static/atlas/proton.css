@@ -491,6 +491,11 @@
   transform: translateX(-100%);
 }
 
+/* While the player is open it has its own close button: the map's control steps aside. */
+.proton-open .pr-control {
+  display: none;
+}
+
 /* ---- phones: the card is a strip at the foot of the stage, above the scale bar */
 @media (max-width: 900px) {
   /* On a tour's map step the stage is what the tour card (a sheet of up to 60 % of the screen) leaves:
@@ -502,10 +507,20 @@
   body.is-touring .pr-section {
     display: none;
   }
+  /* The icon alone, so the button covers none of the map; its words stay its name. */
   .pr-control-btn {
+    justify-content: center;
+    width: var(--phone-touch, 44px);
     min-height: var(--phone-touch, 44px);
-    font-size: var(--text-md);
-    padding-right: var(--space-4);
+    padding: 0;
+  }
+  .pr-control-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
   .pr-card {
     top: auto;
