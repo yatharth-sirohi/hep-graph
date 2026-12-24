@@ -1,0 +1,93 @@
+{
+  "configuration": {
+    "sources": [
+      "src:ua5-minimax-thesis-1998"
+    ],
+    "text": "One part, not the whole detector: one of the two UA5 streamer chambers, which stood on opposite sides of the beam pipe."
+  },
+  "detector_id": "detector:ua5",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the chamber"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "50 cm",
+          "locator": "arXiv:hep-ex/9801020, section comparing MiniMax with UA5",
+          "note": "One of the two chambers. The source prints 600 x 125 x 50 cm and does not say which of the last two is up.",
+          "quote": "two streamer chambers, 600 × 125 × 50 cm3 , on opposite sides of the beampipe",
+          "sources": [
+            "src:ua5-minimax-thesis-1998"
+          ],
+          "unit": "cm",
+          "value": 50,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "600 cm",
+          "locator": "arXiv:hep-ex/9801020, section comparing MiniMax with UA5",
+          "note": "One of the two chambers. The source prints 600 x 125 x 50 cm and does not say which of the last two is up.",
+          "quote": "two streamer chambers, 600 × 125 × 50 cm3 , on opposite sides of the beampipe",
+          "sources": [
+            "src:ua5-minimax-thesis-1998"
+          ],
+          "unit": "cm",
+          "value": 600,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "125 cm",
+          "locator": "arXiv:hep-ex/9801020, section comparing MiniMax with UA5",
+          "note": "One of the two chambers. The source prints 600 x 125 x 50 cm and does not say which of the last two is up.",
+          "quote": "two streamer chambers, 600 × 125 × 50 cm3 , on opposite sides of the beampipe",
+          "sources": [
+            "src:ua5-minimax-thesis-1998"
+          ],
+          "unit": "cm",
+          "value": 125,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "streamer-chamber",
+      "name": "One streamer chamber",
+      "role": "tracker",
+      "shape": "box",
+      "what": "A large gas chamber in which the tracks of charged particles glowed and were photographed."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The second streamer chamber",
+      "reason": "Its distance from the beam pipe is not given, so the pair is not placed."
+    },
+    {
+      "name": "Trigger counters and cameras",
+      "reason": "Their sizes are not given in the source read."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "size_note": {
+    "locator": "arXiv:hep-ex/9801020, section comparing MiniMax with UA5",
+    "quote": "two streamer chambers, 600 × 125 × 50 cm3 , on opposite sides of the beampipe",
+    "sources": [
+      "src:ua5-minimax-thesis-1998"
+    ],
+    "text": "Which of 125 cm and 50 cm is the height is not stated; 50 cm is drawn as the height."
+  },
+  "slug": "ua5",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}
