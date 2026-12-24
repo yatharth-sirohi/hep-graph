@@ -519,6 +519,13 @@ function declutter() {
     taken.push({ left: rect.left - 2, right: rect.right + 2, top: rect.top - 2, bottom: rect.bottom + 2, owner: marker });
     const label = marker.querySelector('.atlas-marker-label');
     if (!label || marker.classList.contains('no-label')) continue;
+    // A narrow screen names a place shortly (globe.js phoneName).
+    if (marker.dataset.short && label.textContent !== marker.dataset.short) {
+      label.dataset.full = label.textContent;
+      label.textContent = marker.dataset.short;
+    }
+    // One the globe has already put away takes no room from the others.
+    if (marker.classList.contains('is-label-hidden') || marker.classList.contains('is-crowded')) continue;
     if (marker.classList.contains('tier-site') || marker.classList.contains('tier-institution')) continue;
     const tx = rect.left + rect.width / 2;
     const ty = rect.top + rect.height / 2;
@@ -526,10 +533,11 @@ function declutter() {
       marker,
       label,
       priority: marker.classList.contains('is-cluster') ? 0 : 1,
+      weight: Number(marker.dataset.weight) || 0,
       distance: Math.hypot(tx - cx, ty - cy),
     });
   }
-  candidates.sort((a, b) => a.priority - b.priority || a.distance - b.distance);
+  candidates.sort((a, b) => a.priority - b.priority || b.weight - a.weight || a.distance - b.distance);
   // Clear first so every caption is measured at its natural size.
   for (const c of candidates) c.marker.classList.remove('phone-label-off');
   const kept = [];
@@ -552,6 +560,10 @@ function startDeclutter() {
     window.clearInterval(declutterTimer);
     declutterTimer = null;
     for (const marker of document.querySelectorAll('.phone-label-off')) marker.classList.remove('phone-label-off');
+    for (const label of document.querySelectorAll('.atlas-marker-label[data-full]')) {
+      label.textContent = label.dataset.full;
+      delete label.dataset.full;
+    }
   });
 }
 
@@ -610,7 +622,7 @@ function activate() {
   // Phone placeholder: the long one is cut off at this width.
   if (els.search) {
     const original = els.search.getAttribute('placeholder');
-    els.search.setAttribute('placeholder', 'Search the atlas');
+    els.search.setAttribute('placeholder', 'Search the Atlas');
     undo.push(() => els.search.setAttribute('placeholder', original));
   }
 

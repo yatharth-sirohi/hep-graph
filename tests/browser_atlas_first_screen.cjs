@@ -20,7 +20,7 @@ const AUTHORED = {
     door: `Where to first? Particle physics, mapped and sourced. ${TILES}`,
     timeline: "2026", footer: "Partial coverage",
   },
-  phone: { header: "HEP Atlas Search the atlas Start Menu", door: `Where to first? ${TILES}`, timeline: "2026", footer: "Partial coverage" },
+  phone: { header: "HEP Atlas Search the Atlas Start Menu", door: `Where to first? ${TILES}`, timeline: "2026", footer: "Partial coverage" },
 };
 const sorted = (words) => [...words].sort().join(" ");
 

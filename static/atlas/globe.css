@@ -60,6 +60,12 @@
    clear of every other selected caption, with a leader line back to its marker
    when it is not in the usual place below. --label-x / --label-y are the offset
    of the caption's centre from the marker's centre. */
+.atlas-marker.is-label-moved:not(.is-cluster) .atlas-marker-label {
+  top: 50%;
+  left: 50%;
+  margin-top: 0;
+  transform: translate(calc(-50% + var(--label-x, 0px)), calc(-50% + var(--label-y, 0px)));
+}
 .atlas-marker.is-selected .atlas-marker-label {
   top: 50%;
   left: 50%;
@@ -241,7 +247,9 @@
    pile up on each other, so the strip shows the plain Earth (start.js sets the class). */
 @media (max-width: 900px) {
   body.door-open #globe-stage .atlas-marker,
-  body.door-open #globe-stage .atlas-beam-label {
+  body.door-open #globe-stage .atlas-marker *,
+  body.door-open #globe-stage .atlas-beam-label,
+  body.door-open #globe-stage .atlas-beam-label * {
     visibility: hidden !important;
   }
 }
@@ -273,4 +281,19 @@
 .filter-empty button {
   min-height: 44px;
   padding: 0 var(--space-3, 12px);
+}
+
+/* A ring's count is its whole meaning: rings are drawn over the symbols round them. Where
+   the globe turns away and symbols pile up, the lesser one waits until it is turned to
+   (globe.js declutterLabels). */
+.atlas-marker.is-cluster {
+  z-index: 9000 !important;
+}
+.atlas-marker.is-cluster:hover,
+.atlas-marker.is-cluster:focus-visible {
+  z-index: 10000 !important;
+}
+.atlas-marker.is-crowded:not(:focus-visible),
+.atlas-marker.is-crowded:not(:focus-visible) * {
+  visibility: hidden;
 }
