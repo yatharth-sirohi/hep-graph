@@ -486,7 +486,7 @@ const noWebGL = () => {
   });
 
   await record('the note on marked units names the kind of unit', async (open) => {
-    for (const [slug, words] of [['telescope-array', 'Counters are marked larger than they are.'],
+    for (const [slug, words] of [['tunka-133', 'Optical detectors are marked larger than they are.'],
       ['grand', 'Antennas are marked larger than they are.']]) {
       const page = await open(`/atlas/view/model/${slug}`);
       await page.locator('#m3-enlarged').waitFor();
@@ -784,12 +784,12 @@ const noWebGL = () => {
         const s = await state(page);
         assert.deepEqual(s.figures.map((f) => f.id), ['person', 'bus', 'building'], slug);
         const bounds = index[slug].bounds;
-        const size = Math.max(...sub(bounds.max, bounds.min));
-        assert.deepEqual(s.figures.map((f) => f.visible), [true, size >= 5, size >= 15], `${slug}: bus from 5 m, building from 15 m`);
-        assert.equal(await page.locator('#m3-building').innerText(), size >= 15 ? 'Hide bus and building'
-          : size >= 5 ? 'Show building' : 'Show bus and building');
+        const largest = Math.max(...sub(bounds.max, bounds.min));
+        assert.deepEqual(s.figures.map((f) => f.visible), [true, largest >= 5, largest >= 15], `${slug}: bus from 5 m, building from 15 m`);
+        assert.equal(await page.locator('#m3-building').innerText(), largest >= 15 ? 'Hide bus and building'
+          : largest >= 5 ? 'Show building' : 'Show bus and building');
         // (beside a model under half a metre the person is framed from the feet up, checked above)
-        for (const figure of s.figures.filter((f) => f.visible && (size >= 0.5 || f.id !== 'person'))) assertInFrame(s, figure.box, `${slug} ${figure.id}`);
+        for (const figure of s.figures.filter((f) => f.visible && (largest >= 0.5 || f.id !== 'person'))) assertInFrame(s, figure.box, `${slug} ${figure.id}`);
       }
     });
   }
