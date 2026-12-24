@@ -323,7 +323,7 @@ export async function mount(ctx) {
     number.textContent = `Made-up event number ${choice.seed}`;
     event = water ? waterEvent(places, choice) : iceEvent(units, choice);
     if (water) {
-      sentence.textContent = waterWords(choice, event);
+      sentence.textContent = waterWords(choice, event, places.length);
       ring.textContent = ringWords(event);
       if (stage) stageStyle();
       drawFlat();

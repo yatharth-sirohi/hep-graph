@@ -23,6 +23,12 @@ export const CLAIMS = {
     claim('Muons give sharper rings than electrons',
       'Cherenkov rings from electromagnetic cascades exhibit a more diffuse light distribution than those from muons.',
       'arXiv:hep-ex/0501064, particle identification', 'src:super-kamiokande-atmospheric-2005'),
+    claim('A muon’s ring has a sharp edge',
+      'In this event the boundary of the Cherenkov light is sharp as the muon travels relatively straight as it comes to a stop.',
+      'arXiv:hep-ex/0501064, caption of figure 21', 'src:super-kamiokande-atmospheric-2005'),
+    claim('An electron’s ring is smeared by its shower',
+      'In this event the boundary of the Cherenkov light is smeared over many PMTs as the light comes from numerous positrons and electrons in the electromagnetic shower.',
+      'arXiv:hep-ex/0501064, caption of figure 20', 'src:super-kamiokande-atmospheric-2005'),
     claim('The angle depends on the particle’s speed',
       'The opening angle of the Cherenkov cone, which depends on β(≡ v/c), was also used to separate electrons and muons at low momenta.',
       'arXiv:hep-ex/0501064, particle identification', 'src:super-kamiokande-atmospheric-2005'),
@@ -284,11 +290,11 @@ export function ringWords(event) {
   return `The light leaves at ${degrees(event.angle)} to the particle’s path. Straight ahead, the ${where} is ${event.distance.toFixed(1)} m from where the particle started, so on a flat surface facing it the ring’s radius would be ${event.distance.toFixed(1)} m × tan ${degrees(event.angle)} = ${event.ring.toFixed(1)} m. ${shape}`;
 }
 
-export function waterWords(choice, event) {
+export function waterWords(choice, event, total) {
   const what = choice.kind === 'muon'
-    ? 'The made-up muon gives a ring with a sharp edge.'
-    : 'The made-up electron gives a fuzzy ring, because it starts a shower of electrons and photons that head in slightly different directions.';
-  return `${what} ${event.hits.length.toLocaleString('en-US')} sensors light up.`;
+    ? 'The made-up muon gives a ring with a sharp edge, because it travels nearly straight.'
+    : 'The made-up electron gives a fuzzy ring, because it starts a shower: many electrons and positrons give light, each heading a slightly different way.';
+  return `${what} ${event.hits.length.toLocaleString('en-US')} of ${total.toLocaleString('en-US')} sensors light up.`;
 }
 
 export function iceWords(choice, event, total) {
@@ -302,14 +308,15 @@ export function leftOut(slug, kind) {
   if (slug === 'super-kamiokande') {
     return [
       'This is one made-up event, not data. The number at the end of the address chooses it.',
-      'There is no noise: no sensor lights by chance, from radioactivity or for any other reason.',
+      'There is no noise: no sensor lights from anything but this particle.',
+      'Which sensors light inside the ring is drawn at random, not worked out from how much light reaches them.',
       `The particle is treated as giving off all its light at one point. A real muon gives light all along its path, which fills in the ring from inside; if it reaches the wall, it makes a filled patch.`,
       `The particle is taken to move at practically the speed of light. A slow one gives light at a smaller angle.`,
       `The sharp edge and the blur are drawn, not simulated: the muon ring is ${2 * MUON_HALF_DEG}° wide and the electron’s is spread by about ${ELECTRON_SIGMA_DEG}°. These widths are our choice.`,
       'No light is scattered, absorbed or reflected in the water.',
       'A sensor is either lit or dark. The real ones record how much light arrives, and when.',
       `The angle uses the refractive index of water for one colour of yellow light (${WATER_INDEX}).`,
-      'The number of sensors is sourced; their positions here are drawn evenly spread, and drawn larger than they are.',
+      'The number of sensors is sourced; their positions here are drawn evenly spread. Lit sensors are drawn larger than they are, and dark ones smaller.',
       'The roof and the quarter of the wall facing you are taken away in the 3D view, except where they light up.',
     ];
   }
@@ -320,7 +327,7 @@ export function leftOut(slug, kind) {
       'The burst is a single point that shines equally in all directions. A real cascade has a length and is only roughly round.'];
   return [
     'This is one made-up event, not data. The number at the end of the address chooses it.',
-    'There is no noise: no sensor lights by chance.',
+    'There is no noise: no sensor lights from anything but this event.',
     ...own,
     'Light is not scattered or absorbed in the ice. In the real ice both happen, and scattering makes some of the light arrive later than shown.',
     `The light-up is slowed ${SLOWDOWN.toLocaleString('en-US')} times.`,

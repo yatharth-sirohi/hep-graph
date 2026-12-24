@@ -116,6 +116,59 @@ def test_ice_events_light_in_time_order_near_the_track_or_the_burst():
 
 
 @needs_node
+def test_the_light_of_a_track_leaves_on_the_cone_and_travels_at_the_pulse_speed():
+    """Each time worked out again: find the place on the path from which the sensor is seen at
+    the Cherenkov angle, by halving, then add the muon's time to it and the light's from it."""
+    made = run("""
+      const u = ice(); const out = ['a', 'b', 'c'].map((way) => { const e = M.iceEvent(u, { kind: 'track', way, seed: 2 });
+        return { line: e.line, hits: e.hits.map((h) => [h.t, h.unit.at]) }; });
+      console.log(JSON.stringify(out));
+    """)
+    um, c = 0.4, 0.299792458
+    phase = 1.55749 - 1.57988 * um + 3.99993 * um**2 - 4.68271 * um**3 + 2.09354 * um**4
+    group = phase * (1 + 0.227106 - 0.954648 * um + 1.42568 * um**2 - 0.711832 * um**3)
+    for e in made:
+        start, end = e["line"]
+        length = math.dist(start, end)
+        way = [(b - a) / length for a, b in zip(start, end)]
+        times = []
+        for _, at in e["hits"]:
+            low, high = -1000.0, length + 1000
+            for _ in range(60):  # the angle grows as the muon comes nearer
+                s = (low + high) / 2
+                to = [p - a - s * w for p, a, w in zip(at, start, way)]
+                far = math.hypot(*to)
+                if sum(x * w for x, w in zip(to, way)) / far > 1 / phase:
+                    low = s
+                else:
+                    high = s
+            times.append(s / c + far * group / c)
+        for (t, _), worked in zip(e["hits"], times):
+            assert t == pytest.approx(worked - times[0], abs=1e-3)
+
+
+@needs_node
+def test_red_is_early_and_blue_is_late():
+    assert run("console.log(JSON.stringify([0, 0.5, 1].map(M.timeColour)))") == ["#ff0000", "#00ff00", "#0000ff"]
+
+
+@needs_node
+def test_the_opened_out_tank_joins_up_and_the_dark_front_is_the_side_facing_the_reader():
+    made = run("""
+      const tank = { radius: 10, half: 12 }; const f = (p) => M.unroll(p, tank); const q = 10 / Math.SQRT2;
+      const seen = (p) => M.inFront(p, tank);
+      console.log(JSON.stringify({ high: f([-q, 11, -q]), low: f([-q, -11, -q]), foot: f([-q, -11.999, -q]),
+        floor: f([-q, -12, -q]), top: f([-q, 11.999, -q]), roof: f([-q, 12, -q]), right: f([0, 0, -10]), floorRight: f([0, -12, -10]),
+        front: [seen([q, 0, q]), seen([0, 12, 0])], back: [seen([-q, 0, -q]), seen([q, -12, q])] }));
+    """)
+    assert made["high"][1] < 0 < made["low"][1]  # up is up
+    for wall, cap in (("foot", "floor"), ("top", "roof")):  # the hinge: one place, drawn once
+        assert made[wall] == pytest.approx(made[cap], abs=0.01)
+    assert made["right"][0] > 0 and made["floorRight"][0] > 0  # seen from inside, on the same side
+    assert made["front"] == [True, True] and made["back"] == [False, False]
+
+
+@needs_node
 def test_a_number_in_the_address_gives_the_same_event_again():
     made = run("""
       const p = sk(); const u = ice();
@@ -143,6 +196,19 @@ def test_the_page_says_it_is_made_up_and_what_it_leaves_out():
 
 
 @needs_node
+def test_the_ring_words_give_the_sum_the_event_was_drawn_with():
+    made = run("""
+      const p = sk(); console.log(JSON.stringify(['side', 'floor'].map((way) => {
+        const c = { kind: 'electron', way, seed: 1 }; const e = M.waterEvent(p, c);
+        return { d: e.distance, n: e.hits.length, ring: M.ringWords(e), words: M.waterWords(c, e, p.length) }; })));
+    """)
+    for e in made:
+        radius = e["d"] * math.tan(math.acos(1 / 1.333))
+        assert f"{e['d']:.1f} m × tan 41.4° = {radius:.1f} m" in e["ring"]
+        assert f"{e['n']} of 11,129 sensors light up" in e["words"] and "shower" in e["words"]
+
+
+@needs_node
 def test_every_number_used_is_in_a_quote_of_a_source_record():
     claims = run("console.log(JSON.stringify(M.CLAIMS))")
     records = load.load_atlas(ROOT / "data" / "atlas")
@@ -155,6 +221,8 @@ def test_every_number_used_is_in_a_quote_of_a_source_record():
                 assert "wikipedia" not in url and "inspirehep" not in url
     assert "1.333" in text["super-kamiokande"] and "cos θc = (1/nβ)" in text["super-kamiokande"]
     assert "more diffuse light distribution than those from muons" in text["super-kamiokande"]
+    assert "light is sharp as the muon travels" in text["super-kamiokande"]
+    assert "smeared over many PMTs as the light comes from numerous positrons and electrons" in text["super-kamiokande"]
     for number in ("299 792 458", "41◦", "1.55749", "1.57988", "3.99993", "4.68271", "2.09354",
                    "0.227106", "0.954648", "1.42568", "0.711832", "red indicates early and blue late"):
         assert number in text["icecube"]
