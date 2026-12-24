@@ -107,7 +107,7 @@ export const PLOTS = {
       { topic_id: 'topic:higgs-physics', panel: 'main' },
       { topic_id: 'topic:collider-physics', panel: 'main' },
     ],
-    aliases: ['higgs boson mass', 'higgs'],
+    aliases: ['mass of the Higgs', '125 GeV'],
   },
   'w-mass': {
     slug: 'w-mass',
