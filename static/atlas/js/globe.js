@@ -1384,6 +1384,24 @@ export function createGlobe(container, {
       }
     }
 
+    // ---- an institution open outside collaboration mode: one marker of its own ----
+    if (selection.point && !htmlLayer.some((d) => isSelectedMarker(d.id))) {
+      const id = `focus:${selection.id}`;
+      const el = makeMarkerElement({
+        id,
+        name: selection.point.name,
+        route: { type: 'institution', slug: selection.id.split(':')[1] },
+        size: 9,
+        shape: 'circle',
+        color: cssToken('--institution', '#a3b0ff'),
+        hollow: false,
+        tier: 'institution',
+      });
+      markerEls.set(id, el);
+      markerMeta.set(id, { segments: null, tier: 'institution', weight: 0 });
+      htmlLayer.push({ id, lat: selection.point.lat, lng: selection.point.lon, altitude: 0.015, el });
+    }
+
     // ---- captions carry over a rebuild ------------------------------------
     // A rebuild replaces every marker element. Starting the new ones with the
     // caption decisions of the last declutter pass (and unknown facilities
@@ -1943,8 +1961,9 @@ export function createGlobe(container, {
    * and nowhere to fly. A facility's marker sits on its primary site, so a
    * site that hosts a facility highlights that facility's marker too: it is
    * the glyph a person can actually see there. */
-  function resolveSelection(id) {
+  function resolveSelection(id, point = null) {
     const out = {
+      point,
       id, markerIds: new Set(), beamlineIds: new Set(), institutionId: null, anchor: null, altitude: FOCUS_ALTITUDE,
     };
     if (!id) return out;
@@ -2016,7 +2035,9 @@ export function createGlobe(container, {
       case 'institution': {
         out.institutionId = id;
         const member = institutionEntities.find((m) => m.record.institution_id === id);
-        out.anchor = member ? { lat: member.lat, lon: member.lon } : null;
+        out.anchor = member ? { lat: member.lat, lon: member.lon } : point && { lat: point.lat, lon: point.lon };
+        // Its own marker, drawn where no collaboration's roster already draws one.
+        if (point) out.markerIds.add(`focus:${id}`);
         break;
       }
       default:
@@ -2382,10 +2403,10 @@ export function createGlobe(container, {
      * collaboration mode where setCollaboration() owns the camera — flies there.
      * Selecting what is already selected does nothing, so re-rendering the panel
      * (a filter or a timeline move) never yanks the camera back. */
-    select(id, { fly = true } = {}) {
+    select(id, { fly = true, point = null } = {}) {
       const next = id || null;
       if (next === selection.id) return;
-      selection = resolveSelection(next);
+      selection = resolveSelection(next, point);
       if (next) stopAutoRotate();
       rebuildVisibleLayer();
       if (next && fly) flyToSelection();
