@@ -122,6 +122,19 @@ export function walkYaw(userYaw, pathKind, back) {
   return userYaw + turn * (1 - back) + Math.PI * back;
 }
 
+/**
+ * How a template is walked (walkYaw names the turns): each as its flagship review found it
+ * readable. 'up' a string, 'ground' and 'upright' away from the cut, 'tank' across towards the
+ * cut faces, 'along' a barrel, 'forward' down the beam, 'aside' the rest.
+ */
+export function walkPathKind(template) {
+  const kinds = {
+    'forward-spectrometer': 'forward', 'string-array': 'up', 'surface-array': 'ground',
+    'xenon-cylinder': 'upright', 'collider-barrel': 'along',
+  };
+  return kinds[template] ?? (UPRIGHT.has(template) ? 'tank' : 'aside');
+}
+
 export function forwardWalkPoint(fraction, end, h) {
   // A forward spectrometer is walked along its beam, downstream from the collision point, on
   // the side that is cut open; the parts are named from a point just beside the beam.
@@ -719,10 +732,7 @@ export function createStage(container, {
   const forward = first.bundle.template === 'forward-spectrometer';
   const beamEnd = first.bundle.bounds.max[2];
   const template = first.bundle.template;
-  // Each template is walked as its flagship review found it readable: see walkYaw.
-  const pathKind = forward ? 'forward' : template === 'string-array' ? 'up'
-    : template === 'surface-array' ? 'ground' : template === 'xenon-cylinder' ? 'upright'
-      : UPRIGHT.has(template) ? 'tank' : template === 'collider-barrel' ? 'along' : 'aside';
+  const pathKind = walkPathKind(template);
 
   // A string array is walked from the middle of its sensors (of the layer with most
   // strings) up to the surface, not from half way down to them.

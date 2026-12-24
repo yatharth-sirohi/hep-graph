@@ -15,6 +15,8 @@ from pathlib import Path
 
 import pytest
 
+from hepgraph.atlas import schema
+
 MODEL3D = Path(__file__).resolve().parent.parent / "static" / "atlas" / "js" / "model3d"
 NODE = shutil.which("node")
 
@@ -189,3 +191,15 @@ def test_arrays_start_closed_and_the_walk_leaves_away_from_the_cut():
     forward = (-math.sin(got["walk"]["yaw"]), -math.cos(got["walk"]["yaw"]))
     assert forward == pytest.approx((x / 10, z / 10))
     assert "wall" not in got["notes"][0] and "wall thickness is not sourced" in got["notes"][1]
+
+
+def test_each_template_keeps_the_walk_its_review_settled():
+    got = _node("console.log(JSON.stringify(Object.fromEntries(input.map((t) => [t, S.walkPathKind(t)]))));",
+                list(schema.MODEL_TEMPLATES))
+    assert got == {
+        "collider-barrel": "along", "forward-spectrometer": "forward", "water-tank": "tank",
+        "scintillator-sphere": "tank", "xenon-cylinder": "upright", "string-array": "up",
+        "surface-array": "ground", "lar-box": "aside", "plane-stack": "aside",
+        "long-spectrometer": "aside",
+    }
+
