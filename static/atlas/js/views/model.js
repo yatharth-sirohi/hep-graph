@@ -12,6 +12,7 @@ import {
 import { defaultFigures, figureWords, nextFigures } from '../model3d/figure-sizes.js';
 import { createLayerList, createLayerPanel, evidenceDetails, h, layerClaims } from '../model3d/layer-list.js';
 import { roleColour, stageColours } from '../model3d/palette.js';
+import { createTilt } from './model-tilt.js';
 import { createTourCamera } from './model-tour.js';
 
 const CSS_HREF = '/atlas/model3d.css';
@@ -116,7 +117,9 @@ export async function mount(ctx) {
   const walkButton = button('m3-walk', WORDS.walk, () => toggleWalk());
   const figureButton = button('m3-building', figureWords(figures, size), () => toggleFigures());
   const homeButton = button('m3-home', WORDS.reset, () => reset());
-  const controls = h('div', { class: 'm3-controls' }, [cutButton, walkButton, figureButton, homeButton]);
+  const tiltButton = button('m3-tilt', 'Tilt to look around', () => {});
+  const tilt = createTilt({ button: tiltButton, turn: (by) => stage?.nudge(by) });
+  const controls = h('div', { class: 'm3-controls' }, [cutButton, walkButton, tiltButton, figureButton, homeButton]);
   const goButton = button('m3-go', WORDS.goTo, () => {
     stage?.frame(selected);
     goButton.hidden = true;
@@ -222,6 +225,7 @@ export async function mount(ctx) {
     figureButton.textContent = figureWords(figures, size);
     walkButton.textContent = walk === null || !stage ? WORDS.walk : WORDS.stepOutside;
     slider.hidden = walk === null || !stage;
+    tilt.sync(!slider.hidden);
     whereLine.hidden = slider.hidden;
     walkingNote.hidden = slider.hidden || !bundle.layers.some((l) => l.geom.closed || l.role === 'target_volume');
     goButton.hidden = !(selected && !hidden.has(selected) && stage?.isOutOfScale(selected));
@@ -617,6 +621,7 @@ export async function mount(ctx) {
     },
     destroy() {
       destroyed = true;
+      tilt.stop();
       window.clearTimeout(urlTimer);
       document.removeEventListener('atlas:themechange', onTheme);
       resized.disconnect();

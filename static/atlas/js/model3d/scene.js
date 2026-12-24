@@ -1154,6 +1154,7 @@ export function createStage(container, {
       selected, fov: camera.fov, width: canvas.clientWidth, height: canvas.clientHeight,
       background: `#${renderer.getClearColor(new Color()).getHexString()}`,
       camera: { position: camera.position.toArray(), target: controls.target.toArray() },
+      gaze: camera.getWorldDirection(new Vector3()).toArray(), // where the eye faces
       layers: layers.map((e) => ({
         id: e.id, role: e.layer.role, ghost: Boolean(e.layer.ghost), seeThrough: e.seeThrough, outline: e.outline,
         enlarged: e.enlarged, visible: e.visible, opacity: e.opacity, colour: e.colour,
