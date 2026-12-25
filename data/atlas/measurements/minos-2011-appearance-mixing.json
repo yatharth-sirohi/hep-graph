@@ -1,0 +1,41 @@
+{
+  "date": "2011-07-29",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1108.0015, submission history",
+  "date_quote": "Submitted on 29 Jul 2011",
+  "experiment_id": "experiment:minos-plus",
+  "experiment_name": null,
+  "label": "MINOS electron-neutrino appearance (2011)",
+  "paper": {
+    "arxiv": "1108.0015",
+    "doi": "10.1103/PhysRevLett.107.181802",
+    "journal": null,
+    "title": "Improved search for muon-neutrino to electron-neutrino oscillations in MINOS"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "theta13",
+      "kind": "limit",
+      "locator": "arXiv:1108.0015, abstract",
+      "panel": "theta13",
+      "quote": "$2\\sin^2(θ_{23})\\sin^2(2θ_{13})<0.12\\ (0.20)$ at 90% confidence level for $δ\\mathord{=}0$ and the normal (inverted) neutrino mass hierarchy",
+      "series": "other",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "The paper gives a limit on 2 sin²θ₂₃ sin²2θ₁₃, not on sin²2θ₁₃; it is not converted."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MINOS 2011 appearance",
+  "slug": "minos-2011-appearance-mixing",
+  "sources": [
+    "src:plots-minos-2011-2"
+  ],
+  "superseded_by": "minos-2013-appearance-mixing",
+  "type": "measurement"
+}

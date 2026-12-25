@@ -1,0 +1,50 @@
+{
+  "date": "2013-04-03",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1304.0841, submission history",
+  "date_quote": "Submitted on 3 Apr 2013 (v1)",
+  "experiment_id": "experiment:t2k",
+  "experiment_name": null,
+  "label": "T2K, evidence of electron neutrino appearance (2013)",
+  "paper": {
+    "arxiv": "1304.0841",
+    "doi": "10.1103/PhysRevD.88.032002",
+    "journal": null,
+    "title": "Evidence of Electron Neutrino Appearance in a Muon Neutrino Beam"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "0.088",
+      "confidence": "verified",
+      "definition": "δCP = 0, maximal θ₂₃, |Δm²₃₂| = 2.4×10⁻³ eV²",
+      "key": "theta13",
+      "kind": "value",
+      "locator": "arXiv:1304.0841, abstract",
+      "panel": "theta13",
+      "quote": "yields sin^2(2θ_{13})=0.088^{+0.049}_{-0.039}(stat.+syst.)",
+      "series": "t2k",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.049}_{-0.039}",
+          "minus": 0.039,
+          "plus": 0.049,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.088,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "T2K April 2013",
+  "slug": "t2k-2013-evidence-mixing",
+  "sources": [
+    "src:plots-t2k-2013-2"
+  ],
+  "superseded_by": "t2k-2013-appearance-mixing",
+  "type": "measurement"
+}
