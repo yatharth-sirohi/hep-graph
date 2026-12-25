@@ -2210,6 +2210,104 @@ def _discovery(record: dict) -> _Reader:
 
 
 # ---------------------------------------------------------------------------
+# Set the proton-lifetime limit yourself (A40, views/set-limit.js): the counting inputs of the
+# Super-Kamiokande searches and the statistics review's tabulated limits
+# ---------------------------------------------------------------------------
+
+LIMIT_SLUG = 'set-limit'
+#: `dimension` -> the units it may be written in.
+LIMIT_UNITS = {'exposure': ('kt yr',), 'efficiency': ('%',), 'background': ('events',), 'candidates': ('events',),
+               'upper_limit': ('events',), 'proton_fraction': ('mol/g',), 'avogadro': ('mol^-1',), 'mass': ('kt',)}
+_LIMIT_WORDS = {'no': 0, 'single': 1, 'two': 2}  # how a paper may write a small count
+
+
+def _is_limit(record: dict) -> bool:
+    return record.get('type') == 'limit_facts'
+
+
+def _written(words: str) -> float | None:
+    """The number a paper's words say: `6.022 140 76×1023`, `0.30`, `two`."""
+    if words in _LIMIT_WORDS:
+        return _LIMIT_WORDS[words]
+    plain, _, power = words.replace(' ', '').partition('×10')
+    try:
+        return float(plain) * 10.0 ** int(power or 0)
+    except ValueError:
+        return None
+
+
+def _limit_value(reader: _Reader, node: Any, tokens: tuple, dimension: str) -> None:
+    zero = dimension == 'candidates'
+    if reader.value(node, tokens, dimension, LIMIT_UNITS[dimension], zero=zero) is None:
+        return
+    words = _text(node.get('as_written'))
+    said = _written(words)
+    if not words or words not in _text(node.get('quote')):
+        reader.error('model-quote', tokens, 'needs `as_written`, the number as the quote prints it')
+    elif said is None or not math.isclose(said, node['value'], rel_tol=1e-9, abs_tol=1e-12):
+        reader.error('model-quote', tokens, f'`as_written` {words!r} is not the value {node["value"]!r}')
+
+
+def _limit_published(measurements: dict, measurement: Any, channel: Any) -> dict | None:
+    """The lower limit a measurement record (by slug) publishes for `channel`."""
+    record = measurements.get(measurement) if isinstance(measurement, str) else None
+    for point in (record or {}).get('points') or []:
+        if point.get('key') == channel and point.get('kind') == 'limit' and point.get('side') == 'lower' \
+                and point.get('unit') == 'yr':
+            return {**{k: point[k] for k in ('value', 'unit', 'quote', 'locator')}, 'sources': record['sources'],
+                    'paper': record['paper'], 'date': record['date'], 'date_kind': record['date_kind'],
+                    'level': point['level']['value']}
+    return None
+
+
+def _limit(record: dict, measurements: dict) -> _Reader:
+    """The findings about `set-limit.json`, in a reader that reads no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    cases, constants = record.get('cases'), record.get('constants')
+    channels = [c.get('id') for c in record.get('channels') or []]
+    if record.get('schema') != SCHEMA or record.get('slug') != LIMIT_SLUG or record.get('confidence_level') != 0.9 \
+            or not channels or not isinstance(cases, list) or not isinstance(constants, dict) \
+            or set(constants) != {'proton_fraction', 'avogadro', 'fiducial_mass'} \
+            or record.get('start') not in [c.get('id') for c in cases]:
+        reader.error('model-type', (), 'the limit file needs `schema`, `slug` "set-limit", `confidence_level` 0.9, '
+                     '`channels`, `cases`, `start` (one of the cases) and the three `constants`')
+        return reader
+    for key, dimension in (('proton_fraction', 'proton_fraction'), ('avogadro', 'avogadro'), ('fiducial_mass', 'mass')):
+        _limit_value(reader, constants[key], ('constants', key), dimension)
+    for n, row in enumerate(record.get('reference_limits') or []):
+        _limit_value(reader, row, ('reference_limits', n), 'upper_limit')
+    _limit_value(reader, record.get('unified_zero'), ('unified_zero',), 'upper_limit')
+    for key, node in (record.get('method') or {}).items():
+        reader.cited(node, ('method', key))
+    for n, case in enumerate(cases):
+        tokens = ('cases', n)
+        if case.get('channel') not in channels or not all(_text(case.get(k)) for k in ('id', 'label', 'measurement')) \
+                or not case.get('periods'):
+            reader.error('model-type', tokens, 'a case needs `id`, `label`, `channel`, `measurement` and `periods`')
+            continue
+        if _limit_published(measurements, case['measurement'], case['channel']) is None:
+            reader.error('model-dimension', (*tokens, 'measurement'),
+                         f'{case["measurement"]!r} publishes no lower limit in years for {case["channel"]!r}')
+        for key, dimension in (('background', 'background'), ('observed', 'candidates')):
+            _limit_value(reader, case.get(key), (*tokens, key), dimension)
+        for i, period in enumerate(case['periods']):
+            for key, dimension in (('exposure', 'exposure'), ('efficiency', 'efficiency')):
+                if not period.get(key):
+                    reader.error('model-type', (*tokens, 'periods', i), f'a period needs `{key}`')
+                for j, node in enumerate(period.get(key) or []):
+                    _limit_value(reader, node, (*tokens, 'periods', i, key, j), dimension)
+    return reader
+
+
+def _limit_bundle(record: dict, measurements: dict) -> dict:
+    """The record, with each case's published limit copied from its measurement."""
+    return {**record, 'version': '', 'cases': [
+        {**case, 'published': _limit_published(measurements, case['measurement'], case['channel'])}
+        for case in record['cases']]}
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -2234,6 +2332,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _ride_facts(record)
     if _is_discovery(record):
         return _discovery(record)
+    if _is_limit(record):
+        return _limit(record, atlas.measurements)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -2276,6 +2376,13 @@ def build_bundles(atlas) -> dict[str, dict]:
                 rule, tokens, message, _ = reader.problems[0]
                 raise ModelError(rule, f'{slug}#/{"/".join(map(str, tokens))}', message)
             files[f'models/{slug}.json'] = {**record, 'version': ''}
+            continue
+        if _is_limit(record):                                        # A40
+            reader = _read(atlas, slug)
+            if reader.failed:
+                rule, tokens, message, _ = reader.problems[0]
+                raise ModelError(rule, f'{slug}#/{"/".join(map(str, tokens))}', message)
+            files[f'models/{slug}.json'] = _limit_bundle(record, atlas.measurements)
             continue
         if scale_stops.is_stops(record):                             # A34
             reader, values = _stops(record, atlas.get)
