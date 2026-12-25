@@ -1,0 +1,71 @@
+{
+  "configuration": {
+    "sources": [
+      "src:colliders2-franzini-moulson-physics-of-dafne-arxiv"
+    ],
+    "text": "One part, not the whole detector: the cryogenic hydrogen target cell, as described for the 2002 running. An earlier report gives an 11 cm diameter."
+  },
+  "detector_id": "detector:dear",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the target cell"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "12.5 cm",
+          "locator": "arXiv:hep-ex/0606033, section 6.2.1",
+          "note": "Diameter of the target cell. hep-ex/0311006 gives 11 cm.",
+          "quote": "The target cell is 12.5 cm in diameter and 14 cm high",
+          "sources": [
+            "src:colliders2-franzini-moulson-physics-of-dafne-arxiv"
+          ],
+          "unit": "cm",
+          "value": 12.5,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "14 cm",
+          "locator": "arXiv:hep-ex/0606033, section 6.2.1",
+          "note": "Height of the target cell.",
+          "quote": "The target cell is 12.5 cm in diameter and 14 cm high",
+          "sources": [
+            "src:colliders2-franzini-moulson-physics-of-dafne-arxiv"
+          ],
+          "unit": "cm",
+          "value": 14,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "target-cell",
+      "name": "Gas target cell",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "Cold hydrogen gas in which slowed kaons are captured and form atoms that give off X-rays."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "CCD X-ray detectors",
+      "reason": "Their placing is not given as a size."
+    },
+    {
+      "name": "Beam pipe and kaon entrance window",
+      "reason": "This outline shows the cell only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "dear",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}
