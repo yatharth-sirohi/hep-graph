@@ -120,6 +120,9 @@ console.log(JSON.stringify({
   clamp: m.inputs(data, parts, { parent: 'nothing', daughters: ['zz'], p: 1e99, d: 1e-99 }),
   csv: m.csvText(data, parts, now, sources, where), cite: m.citationText(data, parts, now, sources, where),
   bib: m.bibtexText(data, parts, now, sources),
+  lines: Object.fromEntries([['h', 'gamma gamma'], ['ks', 'pi+ pi-'], ['mu+', 'e+ nu-e anti-nu-mu'], ['n', 'p e- anti-nu-e']].map(([parent, products]) => [
+    parent, m.listedText(m.findListed(data.decays, parts, parent, products.split(' ')), parent)])),
+  largest: m.usedValues(data, parts, { parent: 'n', daughters: ['p', 'e-', 'anti-nu-e'] }).map((u) => u.what),
 }));
 """
 
@@ -189,6 +192,17 @@ def test_the_printed_ctau(out: dict) -> None:
         assert out["ctau"][particle] == pytest.approx(printed, rel=1.5e-3), particle
     assert out["widths"]["z"] == pytest.approx(197.3269804e-15 / 2495.5)
     assert out["widths"]["jpsi"] == pytest.approx(197.3269804e-15 / 0.0926)
+
+
+def test_the_listed_line_says_what_the_table_prints(out: dict) -> None:
+    lines = out["lines"]
+    # H is printed as a plain fraction, not in per cent
+    assert "a fraction ( 2.50\u00b1 0.20) \u00d7 10\u22123 of all decays" in lines["h"] and "%" not in lines["h"]
+    assert "(69.20\u00b1 0.05% of the time)" in lines["ks"] and "206 MeV/c for each product" in lines["ks"]
+    # three bodies: the table's p is the largest momentum of any product
+    assert "as its charge conjugate" in lines["mu+"] and "at most 53 MeV/c" in lines["mu+"]
+    assert "at most 1 MeV/c" in lines["n"]
+    assert "published largest momentum of any product (fraction of decays in the quote)" in out["largest"]
 
 
 def test_the_ends(out: dict) -> None:

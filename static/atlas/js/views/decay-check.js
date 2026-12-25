@@ -8,7 +8,7 @@ import { routePath } from '../address.js';
 import { accessDate, downloadFile, fileName } from '../research/files.js';
 import {
   LOG_D_MAX, LOG_D_MIN, MAX_DAUGHTERS, P_MAX, P_MIN, bibtexText, check, citationText, csvText, decayText,
-  energyText, findListed, flight, fractionText, inputs, lengthText, massText, particles, publishedCase, sig,
+  energyText, findListed, flight, fractionText, inputs, lengthText, listedText, massText, particles, publishedCase, sig,
   surviving, twoBodyMomentum, usedSources, usedValues, verdict, powers,
 } from './decay-check-model.js';
 
@@ -307,7 +307,7 @@ export async function mount(ctx) {
     }
     notes.replaceChildren(...lines);
     if (listed) {
-      listedLine.replaceChildren(`The Particle Data Group lists this decay (${listed.fraction.replace(/[()]/g, '').replace(/%$/, '').trim()}% of the time${listed.parent === now.parent ? '' : ', as its charge conjugate'}), with a momentum of ${listed.momentum.value} MeV/c for the products.`);
+      listedLine.replaceChildren(listedText(listed, now.parent));
     } else if (searched) {
       listedLine.replaceChildren(`Experiments have looked and not seen it: the fraction of decays is ${powers(searched.limit.display)}.`);
     } else {

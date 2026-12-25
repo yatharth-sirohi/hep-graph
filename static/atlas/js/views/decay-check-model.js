@@ -134,6 +134,21 @@ export function findListed(rows, parts, parentId, daughterIds) {
   return rows.find((row) => key(row.parent, row.daughters) === wanted || key(row.parent, row.daughters) === flipped) || null;
 }
 
+/**
+ * The Particle Data Group's line for a listed decay. Its branching fraction is printed in per cent, or
+ * (H) as a plain fraction, and is repeated in the form printed. Its momentum is that of each product
+ * for two bodies; for three or more it is the largest that any one product can have.
+ */
+export function listedText(listed, parentId) {
+  const printed = listed.fraction.trim().replace(/\s+/g, ' ');
+  const share = printed.includes('%')
+    ? `${printed.replace(/[()]/g, '').replace(/%/, '').trim()}% of the time`
+    : `a fraction ${printed} of all decays`;
+  const p = `${listed.momentum.value} MeV/c`;
+  const momentum = listed.daughters.length === 2 ? `with a momentum of ${p} for each product` : `with at most ${p} of momentum for any one product`;
+  return `The Particle Data Group lists this decay (${share}${listed.parent === parentId ? '' : ', as its charge conjugate'}), ${momentum}.`;
+}
+
 /** Mean flight in the parent's own frame, c times its mean life, in metres; Infinity if it is not known to decay. */
 export function cTau(particle, data) {
   if (particle.tau != null) return data.constants.c.value * particle.tau;
@@ -208,7 +223,7 @@ export function usedValues(data, parts, now) {
   add('speed of light c', data.constants.c);
   if (parent.width != null) add('\u0127c', data.constants.hbar_c);
   const listed = findListed(data.decays, parts, now.parent, now.daughters);
-  if (listed) add('published momentum of the products (fraction of decays in the quote)', listed.momentum);
+  if (listed) add(`published ${listed.daughters.length === 2 ? 'momentum of each product' : 'largest momentum of any product'} (fraction of decays in the quote)`, listed.momentum);
   const searched = findListed(data.searches, parts, now.parent, now.daughters);
   if (searched) add('published upper limit on the branching fraction', searched.limit);
   const published = publishedCase(data);
