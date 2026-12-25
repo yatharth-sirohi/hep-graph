@@ -391,7 +391,7 @@ def plot_texts(bundles: dict[str, dict]) -> dict[str, str]:
         ledes = Counter(panel.get('lede') for panel in bundle['panels'])
         for panel in bundle['panels']:
             full = bundles.get(panel.get('bundle') or '', {}).get('panel', panel)
-            by_panel[panel.get('id')] = {p['from'] for p in full.get('points') or []}
+            by_panel[panel.get('id')] = {p['id'].partition('#')[0] for p in full.get('points') or []}
             everywhere |= by_panel[panel.get('id')]
             if len(bundle['panels']) > 1 and panel.get('lede') and ledes[panel['lede']] == 1:
                 own[f'view/plot/{slug}/{panel.get("id")}'] = panel['lede']
