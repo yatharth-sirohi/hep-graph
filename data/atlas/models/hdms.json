@@ -3,10 +3,10 @@
     "sources": [
       "src:hdms-first-results-final-setup-2003"
     ],
-    "text": "The final HDMS set-up described in 2002: the outer, well-type germanium crystal, which surrounds the small inner target crystal."
+    "text": "One part, not the whole detector: the outer, well-type germanium crystal of the final set-up described in 2002. It surrounds the small inner crystal, which is the dark matter target."
   },
   "detector_id": "detector:hdms",
-  "draws": "main_volume",
+  "draws": "part",
   "field": [],
   "frame": {
     "origin": "The middle of the outer crystal"
@@ -61,11 +61,11 @@
     },
     {
       "name": "Cryostat and copper holder",
-      "reason": "Their outer sizes are not given."
+      "reason": "Their outer sizes are not given in this paper."
     },
     {
       "name": "Copper, lead and polyethylene shields",
-      "reason": "Only their thicknesses are given."
+      "reason": "This outline shows the outer crystal only."
     }
   ],
   "schema": "hep-atlas/0.2",

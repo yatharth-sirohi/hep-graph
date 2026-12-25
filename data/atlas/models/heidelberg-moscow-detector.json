@@ -3,65 +3,80 @@
     "sources": [
       "src:genius-tf-gerda-hdm-thesis-2008"
     ],
-    "text": "One part, not the whole detector: ANG3, one of the five enriched germanium detectors, with its size as printed in a 2008 thesis."
+    "text": "The shield that four of the five germanium detectors shared, as drawn in a 2008 thesis. The fifth, ANG4, had a separate shield."
   },
   "detector_id": "detector:heidelberg-moscow-detector",
-  "draws": "part",
+  "draws": "outer_structure",
   "field": [],
   "frame": {
-    "origin": "The middle of the crystal"
+    "origin": "The middle of the shield"
   },
   "layers": [
     {
-      "axis": "y",
       "dims": {
-        "d_out": {
+        "height": {
           "approx": false,
           "confidence": "verified",
           "dimension": "length",
-          "display": "7.85 cm",
-          "locator": "arXiv:0812.1206, chapter 4, source measurements with the ANG3 detector",
-          "note": "External diameter of the ANG3 detector.",
-          "quote": "It has an external diameter of 7.85 cm and a length of 9.35 cm.",
+          "display": "1100 mm",
+          "locator": "arXiv:0812.1206, figure 3.1, left panel, label 1100",
+          "note": "Label on the drawing: outer height, from the side, of the common shield. The figure prints no unit; millimetres fit the shield thicknesses in section 3.2 (10 cm and 20 cm of lead, then 10 cm of polyethylene, on each side).",
           "sources": [
             "src:genius-tf-gerda-hdm-thesis-2008"
           ],
-          "unit": "cm",
-          "value": 7.85,
+          "unit": "mm",
+          "value": 1100,
           "verified_at": "2026-12-22"
         },
         "length": {
           "approx": false,
           "confidence": "verified",
           "dimension": "length",
-          "display": "9.35 cm",
-          "locator": "arXiv:0812.1206, chapter 4, source measurements with the ANG3 detector",
-          "note": "Length of the ANG3 detector.",
-          "quote": "It has an external diameter of 7.85 cm and a length of 9.35 cm.",
+          "display": "1100 mm",
+          "locator": "arXiv:0812.1206, figure 3.1, left panel, label 1100",
+          "note": "Label on the drawing: outer depth, from above, of the common shield. The figure prints no unit; millimetres fit the shield thicknesses in section 3.2 (10 cm and 20 cm of lead, then 10 cm of polyethylene, on each side).",
           "sources": [
             "src:genius-tf-gerda-hdm-thesis-2008"
           ],
-          "unit": "cm",
-          "value": 9.35,
+          "unit": "mm",
+          "value": 1100,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1100 mm",
+          "locator": "arXiv:0812.1206, figure 3.1, left panel, label 1100",
+          "note": "Label on the drawing: outer width, from above, of the common shield. The figure prints no unit; millimetres fit the shield thicknesses in section 3.2 (10 cm and 20 cm of lead, then 10 cm of polyethylene, on each side).",
+          "sources": [
+            "src:genius-tf-gerda-hdm-thesis-2008"
+          ],
+          "unit": "mm",
+          "value": 1100,
           "verified_at": "2026-12-22"
         }
       },
-      "id": "ang3",
-      "name": "Germanium detector ANG3",
-      "role": "target_volume",
-      "shape": "tube",
-      "what": "A germanium crystal enriched in germanium-76: both the source of the decay sought and the detector that records it."
+      "id": "shield",
+      "name": "Common shield of four detectors",
+      "role": "shielding",
+      "shape": "box",
+      "what": "Lead inside boron-loaded polyethylene, keeping outside radiation away from the germanium crystals within."
     }
   ],
   "level": "shell",
   "not_drawn": [
     {
-      "name": "The other four germanium detectors",
-      "reason": "Their sizes are not given here."
+      "name": "The five germanium detectors",
+      "reason": "Four sit inside this shield; one crystal, ANG3, is 7.85 cm across and 9.35 cm long."
     },
     {
-      "name": "Lead, copper and polyethylene shields",
-      "reason": "Only their thicknesses are given."
+      "name": "ANG4's separate copper and lead shield",
+      "reason": "Its place beside this shield is not given."
+    },
+    {
+      "name": "Muon veto and nitrogen dewars",
+      "reason": "Drawn in the thesis without sizes."
     }
   ],
   "schema": "hep-atlas/0.2",
