@@ -1,0 +1,85 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cosme-dark-matter-axion-searches-2002"
+    ],
+    "text": "The lead shield in the deeper Canfranc location, shared with the IGEX experiment's set-up, as described in the 2002 paper."
+  },
+  "detector_id": "detector:cosme",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the lead cube"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1 m",
+          "locator": "arXiv:hep-ex/0101037, section on the experimental setup",
+          "note": "Side of the lead cube.",
+          "quote": "bricks of low-activity-lead (∼ 10 tons) forming all together a cube of 1 m on a side",
+          "sources": [
+            "src:cosme-dark-matter-axion-searches-2002"
+          ],
+          "unit": "m",
+          "value": 1,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1 m",
+          "locator": "arXiv:hep-ex/0101037, section on the experimental setup",
+          "note": "Side of the lead cube.",
+          "quote": "bricks of low-activity-lead (∼ 10 tons) forming all together a cube of 1 m on a side",
+          "sources": [
+            "src:cosme-dark-matter-axion-searches-2002"
+          ],
+          "unit": "m",
+          "value": 1,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1 m",
+          "locator": "arXiv:hep-ex/0101037, section on the experimental setup",
+          "note": "Side of the lead cube.",
+          "quote": "bricks of low-activity-lead (∼ 10 tons) forming all together a cube of 1 m on a side",
+          "sources": [
+            "src:cosme-dark-matter-axion-searches-2002"
+          ],
+          "unit": "m",
+          "value": 1,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "lead-shield",
+      "name": "Lead shield",
+      "role": "shielding",
+      "shape": "box",
+      "what": "Lead bricks around the germanium crystal that keep outside radiation away from it."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Polyethylene neutron moderator",
+      "reason": "It lies outside the lead; only its thickness is used here, not an overall size."
+    },
+    {
+      "name": "Germanium crystal and copper cryostat",
+      "reason": "Inside the lead; this outline shows the lead shield as one solid."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "cosme",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}
