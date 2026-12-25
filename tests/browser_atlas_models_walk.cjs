@@ -74,7 +74,7 @@ const STEPS = [0, 25, 50, 75, 100];
   try {
     assert.deepEqual(wrong, []);
     assert.equal(rows, SIZES.length * FLAGSHIPS.length * STEPS.length, 'every row was read');
-    assert.ok(only || FLAGSHIPS.length === 12, `${FLAGSHIPS.length} layered models`);
+    assert.ok(only || FLAGSHIPS.length === 14, `${FLAGSHIPS.length} layered models`);
     console.log(`PASS ${name} (${rows} rows)`);
     process.exit(0);
   } catch (error) {

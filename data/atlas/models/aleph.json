@@ -1,39 +1,558 @@
 {
   "configuration": {
     "sources": [
-      "src:aleph-gmsb-thesis-2002"
+      "src:aleph-gmsb-thesis-2002",
+      "src:aleph-altoon-thesis-1988"
     ],
-    "text": "ALEPH as it ran at LEP, using the overall size printed in an ALEPH doctoral thesis."
+    "text": "ALEPH after its 1995 vertex detector upgrade, as it ran until 2000 at LEP. The coil's size with its cryostat comes from a 1988 thesis, written while it was being built."
   },
   "detector_id": "detector:aleph",
-  "draws": "whole",
-  "field": [],
+  "envelope": {
+    "axis": "z",
+    "dims": {
+      "d_out": {
+        "from_spec": "diameter"
+      },
+      "length": {
+        "from_spec": "length"
+      }
+    },
+    "shape": "tube"
+  },
+  "field": [
+    {
+      "id": "central",
+      "kind": "solenoid",
+      "peak": false,
+      "region": "coil",
+      "value": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "magnetic_field",
+        "display": "1.5 T",
+        "locator": "home.cern ALEPH page",
+        "note": "",
+        "quote": "a superconducting coil, 6.3 metres long and 5.3 metres in diameter, to provide the 1.5 tesla magnetic field",
+        "sources": [
+          "src:aleph-cern-experiment-page"
+        ],
+        "unit": "T",
+        "value": 1.5,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "frame": {
-    "origin": "The middle of the whole detector"
+    "origin": "The collision point, in the middle of the detector"
   },
   "layers": [
     {
       "axis": "z",
       "dims": {
-        "d_out": {
-          "from_spec": "diameter"
-        },
         "length": {
-          "from_spec": "length"
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "40 cm",
+          "locator": "arXiv:hep-ex/0212024, section 2.3.1",
+          "note": "",
+          "quote": "each face measuring 40 cm in length along the z-axis",
+          "sources": [
+            "src:aleph-gmsb-thesis-2002"
+          ],
+          "unit": "cm",
+          "value": 40,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.3 cm",
+          "locator": "arXiv:hep-ex/0212024, section 2.3.1",
+          "note": "Radius of the inner of the two silicon layers.",
+          "quote": "The inner layer, resting on the beam-pipe at 6.3 cm from the beam",
+          "sources": [
+            "src:aleph-gmsb-thesis-2002"
+          ],
+          "unit": "cm",
+          "value": 6.3,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "11.0 cm",
+          "locator": "arXiv:hep-ex/0212024, section 2.3.1",
+          "note": "Radius of the outer silicon layer.",
+          "quote": "The outer layer, at 11.0 cm from the beam, had 15 faces",
+          "sources": [
+            "src:aleph-gmsb-thesis-2002"
+          ],
+          "unit": "cm",
+          "value": 11.0,
+          "verified_at": "2026-12-22"
         }
       },
-      "id": "detector",
-      "name": "Whole detector",
-      "role": "support",
+      "id": "vertex",
+      "material": {
+        "locator": "arXiv:hep-ex/0212024, section 2.3.1",
+        "quote": "six double-sided silicon microstrip detectors",
+        "sources": [
+          "src:aleph-gmsb-thesis-2002"
+        ],
+        "value": "double-sided silicon strips"
+      },
+      "name": "Silicon vertex detector",
+      "role": "tracker",
       "shape": "tube",
-      "what": "Concentric layers of tracking, calorimeters and muon chambers around the LEP collision point."
+      "what": "Two layers of silicon strips round the beam pipe find the spot where a short-lived particle decayed."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 m",
+          "locator": "arXiv:hep-ex/0212024, section 2.3.2",
+          "note": "",
+          "quote": "was a 2 m long cylindrical multiwire drift chamber",
+          "sources": [
+            "src:aleph-gmsb-thesis-2002"
+          ],
+          "unit": "m",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "16 cm",
+          "locator": "arXiv:hep-ex/0212024, section 2.3.2",
+          "note": "",
+          "quote": "Its inner radius was r = 16 cm",
+          "sources": [
+            "src:aleph-gmsb-thesis-2002"
+          ],
+          "unit": "cm",
+          "value": 16,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "26 cm",
+          "locator": "arXiv:hep-ex/0212024, section 2.3.2",
+          "note": "",
+          "quote": "its outer radius extended to r = 26 cm",
+          "sources": [
+            "src:aleph-gmsb-thesis-2002"
+          ],
+          "unit": "cm",
+          "value": 26,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "itc",
+      "name": "Inner tracking chamber",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "A small wire chamber. It recorded up to eight points on each track, fast enough to help decide whether to keep a collision."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.4 m",
+          "locator": "arXiv:hep-ex/0212024, section 2.3.3",
+          "note": "",
+          "quote": "It was a 4.4 m long cylindrical drift chamber",
+          "sources": [
+            "src:aleph-gmsb-thesis-2002"
+          ],
+          "unit": "m",
+          "value": 4.4,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "31 cm",
+          "locator": "arXiv:hep-ex/0212024, section 2.3.3",
+          "note": "",
+          "quote": "an inner radius of 31 cm and an outer radius of 180 cm",
+          "sources": [
+            "src:aleph-gmsb-thesis-2002"
+          ],
+          "unit": "cm",
+          "value": 31,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "180 cm",
+          "locator": "arXiv:hep-ex/0212024, section 2.3.3",
+          "note": "",
+          "quote": "an inner radius of 31 cm and an outer radius of 180 cm",
+          "sources": [
+            "src:aleph-gmsb-thesis-2002"
+          ],
+          "unit": "cm",
+          "value": 180,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "tpc",
+      "name": "Time projection chamber",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "The main tracker, a gas-filled drum. Electrons freed along each track drift to the two ends, giving the track in three dimensions."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "depth": {
+          "approx": false,
+          "confidence": "approximate",
+          "dimension": "length",
+          "display": "111.4 mm",
+          "locator": "arXiv:1511.05815, table 20, length",
+          "note": "Taken from a 2015 study that tabulates the ALEPH calorimeters; ALEPH's own 1990 detector paper is not open to read.",
+          "quote": "111.4 mm",
+          "sources": [
+            "src:aleph-asahel-study-2015"
+          ],
+          "unit": "mm",
+          "value": 111.4,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "approximate",
+          "dimension": "length",
+          "display": "67.5 mm",
+          "locator": "arXiv:1511.05815, table 20, inner radius",
+          "note": "Taken from a 2015 study that tabulates the ALEPH calorimeters; ALEPH's own 1990 detector paper is not open to read.",
+          "quote": "67.5 mm",
+          "sources": [
+            "src:aleph-asahel-study-2015"
+          ],
+          "unit": "mm",
+          "value": 67.5,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "approximate",
+          "dimension": "length",
+          "display": "156.5 mm",
+          "locator": "arXiv:1511.05815, table 20, outer radius",
+          "note": "Taken from a 2015 study that tabulates the ALEPH calorimeters; ALEPH's own 1990 detector paper is not open to read.",
+          "quote": "156.5 mm",
+          "sources": [
+            "src:aleph-asahel-study-2015"
+          ],
+          "unit": "mm",
+          "value": 156.5,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "approximate",
+          "dimension": "length",
+          "display": "2503.6 mm",
+          "locator": "arXiv:1511.05815, table 20, z position of front face",
+          "note": "Taken from a 2015 study that tabulates the ALEPH calorimeters; ALEPH's own 1990 detector paper is not open to read.",
+          "quote": "2503.6 mm",
+          "sources": [
+            "src:aleph-asahel-study-2015"
+          ],
+          "unit": "mm",
+          "value": 2503.6,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "sical",
+      "material": {
+        "locator": "arXiv:1511.05815, table 20",
+        "quote": "Tunsten-silicon sampling calorimeter",
+        "sources": [
+          "src:aleph-asahel-study-2015"
+        ],
+        "value": "tungsten and silicon"
+      },
+      "name": "Luminosity calorimeters",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "em_calorimeter",
+      "shape": "tube",
+      "what": "A small ring of tungsten and silicon at each end counted electrons scattered at tiny angles, which measures how many collisions LEP delivered."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.7 m",
+          "locator": "arXiv:hep-ex/0212024, section 2.4.1",
+          "note": "",
+          "quote": "The ECAL was composed of a 4.7 m long barrel and two end-caps",
+          "sources": [
+            "src:aleph-gmsb-thesis-2002"
+          ],
+          "unit": "m",
+          "value": 4.7,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "approximate",
+          "dimension": "length",
+          "display": "184.7 cm",
+          "locator": "arXiv:1511.05815, table 16, inner radius, barrel",
+          "note": "Taken from a 2015 study that tabulates the ALEPH calorimeters; ALEPH's own 1990 detector paper is not open to read. An ALEPH paper (arXiv:hep-ex/9710009) puts it at 185 cm.",
+          "quote": "184.7",
+          "sources": [
+            "src:aleph-asahel-study-2015"
+          ],
+          "unit": "cm",
+          "value": 184.7,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "approximate",
+          "dimension": "length",
+          "display": "225.4 cm",
+          "locator": "arXiv:1511.05815, table 16, outer radius, barrel",
+          "note": "Taken from a 2015 study that tabulates the ALEPH calorimeters; ALEPH's own 1990 detector paper is not open to read.",
+          "quote": "225.4",
+          "sources": [
+            "src:aleph-asahel-study-2015"
+          ],
+          "unit": "cm",
+          "value": 225.4,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "ecal-barrel",
+      "material": {
+        "locator": "arXiv:hep-ex/0212024, section 2.4.1",
+        "quote": "The calorimeter consisted of 45 layers of lead with a proportional wire chamber in",
+        "sources": [
+          "src:aleph-gmsb-thesis-2002"
+        ],
+        "value": "lead and wire chambers"
+      },
+      "name": "Electromagnetic calorimeter, barrel",
+      "role": "em_calorimeter",
+      "shape": "tube",
+      "what": "Forty-five layers of lead with wire chambers between them. Electrons and photons stop here and their energy is measured."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "depth": {
+          "approx": false,
+          "confidence": "approximate",
+          "dimension": "length",
+          "display": "56.25 cm",
+          "locator": "arXiv:1511.05815, table 16, thickness, end-caps",
+          "note": "Taken from a 2015 study that tabulates the ALEPH calorimeters; ALEPH's own 1990 detector paper is not open to read.",
+          "quote": "56.25",
+          "sources": [
+            "src:aleph-asahel-study-2015"
+          ],
+          "unit": "cm",
+          "value": 56.25,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "approximate",
+          "dimension": "length",
+          "display": "54 cm",
+          "locator": "arXiv:1511.05815, table 16, inner radius, end-caps",
+          "note": "Taken from a 2015 study that tabulates the ALEPH calorimeters; ALEPH's own 1990 detector paper is not open to read.",
+          "quote": "54",
+          "sources": [
+            "src:aleph-asahel-study-2015"
+          ],
+          "unit": "cm",
+          "value": 54,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "approximate",
+          "dimension": "length",
+          "display": "234.8 cm",
+          "locator": "arXiv:1511.05815, table 16, outer radius, end-caps",
+          "note": "Taken from a 2015 study that tabulates the ALEPH calorimeters; ALEPH's own 1990 detector paper is not open to read.",
+          "quote": "234.8",
+          "sources": [
+            "src:aleph-asahel-study-2015"
+          ],
+          "unit": "cm",
+          "value": 234.8,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "bound": "ecal-barrel.z1"
+        }
+      },
+      "ghost_reason": "Their sizes are published but not their place; drawn against the barrel's ends.",
+      "id": "ecal-endcaps",
+      "name": "Electromagnetic calorimeter, end-caps",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "em_calorimeter",
+      "shape": "tube",
+      "what": "The same lead layers close the two ends of the barrel."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "approximate",
+          "dimension": "length",
+          "display": "7 m",
+          "locator": "section on the solenoid magnet",
+          "note": "With the cryostat. The coil itself is 6.4 m long (arXiv:hep-ex/0212024); CERN's page says 6.3 m.",
+          "quote": "The solenoid is 7 m long",
+          "sources": [
+            "src:aleph-altoon-thesis-1988"
+          ],
+          "unit": "m",
+          "value": 7,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "approximate",
+          "dimension": "length",
+          "display": "2.48 m",
+          "locator": "section on the solenoid magnet",
+          "note": "With the cryostat that keeps the coil cold. The coil itself is 5.3 m across (ALEPH thesis, 2002).",
+          "quote": "outer radius 2.92 m and inner radius 2.48 m",
+          "sources": [
+            "src:aleph-altoon-thesis-1988"
+          ],
+          "unit": "m",
+          "value": 2.48,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "approximate",
+          "dimension": "length",
+          "display": "2.92 m",
+          "locator": "section on the solenoid magnet",
+          "note": "With the cryostat.",
+          "quote": "outer radius 2.92 m and inner radius 2.48 m",
+          "sources": [
+            "src:aleph-altoon-thesis-1988"
+          ],
+          "unit": "m",
+          "value": 2.92,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "coil",
+      "material": {
+        "locator": "section on the solenoid magnet",
+        "quote": "a superconducting winding has been chosen",
+        "sources": [
+          "src:aleph-altoon-thesis-1988"
+        ],
+        "value": "superconducting wire"
+      },
+      "name": "Superconducting coil and cryostat",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A superconducting coil makes a 1.5 tesla field, which bends charged particles so that their momentum can be measured."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "r_in": {
+          "bound": "coil.r1"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.2 m",
+          "locator": "arXiv:hep-ex/0212024, section 2.4.2",
+          "note": "The iron alone. The gaps for the tubes make the real barrel thicker.",
+          "quote": "particles at normal incidence encountered 1.2 m of iron",
+          "sources": [
+            "src:aleph-gmsb-thesis-2002"
+          ],
+          "unit": "m",
+          "value": 1.2,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "bound": "coil.z0"
+        },
+        "z_to": {
+          "bound": "coil.z1"
+        }
+      },
+      "ghost_reason": "Only its depth of iron is published; drawn from the coil outward, as long as the coil.",
+      "id": "hcal",
+      "material": {
+        "locator": "arXiv:hep-ex/0212024, section 2.4.2",
+        "quote": "The HCAL was made of 23 iron layers separated by plastic streamer tubes.",
+        "sources": [
+          "src:aleph-gmsb-thesis-2002"
+        ],
+        "value": "iron and streamer tubes"
+      },
+      "name": "Hadron calorimeter and iron yoke",
+      "role": "hadron_calorimeter",
+      "shape": "tube",
+      "what": "Twenty-three layers of iron with gas tubes between them stop protons and pions. The iron also carries the magnet's returning field."
     }
   ],
-  "level": "shell",
+  "level": "layered",
   "not_drawn": [
     {
-      "name": "The parts inside",
-      "reason": "This outline shows only the outer size of the whole detector."
+      "name": "Beam pipe",
+      "reason": "Made of beryllium; the sources read give no length or wall thickness."
+    },
+    {
+      "name": "Muon chambers",
+      "reason": "Two double layers of tubes outside the iron. No radius or length is published in the sources read."
+    },
+    {
+      "name": "Hadron calorimeter end-caps",
+      "reason": "About 9 m across, but their place and the hole for the beam are not published in the sources read."
+    },
+    {
+      "name": "Second luminosity calorimeter (LCAL)",
+      "reason": "No radii are printed in the sources read."
+    },
+    {
+      "name": "Cables, supports and electronics",
+      "reason": "No sizes and positions are published."
     }
   ],
   "schema": "hep-atlas/0.2",

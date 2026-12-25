@@ -981,7 +981,7 @@ def test_layered_set_in_js_matches_data(atlas):
     listed = re.findall(r"'([a-z0-9-]+)'", re.search(r"export const LAYERED = \[(.*?)\];", text, re.S).group(1))
     layered = sorted(slug for slug, record in atlas.models.items() if record.get("level") == "layered")
     assert sorted(listed) == layered
-    assert len(listed) == len(set(listed)) == 12
+    assert len(listed) == len(set(listed)) == 14
 
 
 def test_without_models_every_answer_is_empty():
@@ -1651,8 +1651,9 @@ FLAGSHIP_MODELS = ("atlas", "cms", "alice", "lhcb", "super-kamiokande", "juno", 
 
 
 def _shells(atlas) -> dict:
+    """Every model that is not layered (the flagships and the walk-ins built to their standard are)."""
     return {slug: record for slug, record in atlas.models.items()
-            if record["type"] == "detector_model" and slug not in FLAGSHIP_MODELS}
+            if record["type"] == "detector_model" and record["level"] != "layered"}
 
 
 def _quotes(node, detector):

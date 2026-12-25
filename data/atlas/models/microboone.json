@@ -3,10 +3,9 @@
     "sources": [
       "src:microboone-detector-paper-2017"
     ],
-    "text": "The MicroBooNE time projection chamber as described in the 2016 design and construction paper."
+    "text": "MicroBooNE as built, from its design and construction paper. Parts are drawn centred on one another; the paper does not give where the chamber sits inside the cryostat."
   },
   "detector_id": "detector:microboone",
-  "draws": "main_volume",
   "field": [],
   "frame": {
     "origin": "The middle of the liquid-argon active volume"
@@ -25,17 +24,259 @@
         }
       },
       "id": "active-volume",
+      "material": {
+        "locator": "arXiv:1612.05824, abstract",
+        "quote": "MicroBooNE liquid argon time projection chamber",
+        "sources": [
+          "src:microboone-detector-paper-2017"
+        ],
+        "value": "liquid argon"
+      },
       "name": "Liquid-argon active volume",
       "role": "target_volume",
       "shape": "box",
-      "what": "The liquid argon in which the tracks of charged particles are recorded."
+      "what": "Liquid argon. A neutrino that hits a nucleus here makes charged particles, and they free electrons along their paths."
+    },
+    {
+      "axis": "x",
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "2 planes",
+          "locator": "arXiv:1612.05824, section 4.2",
+          "note": "One cathode plane and one anode side, which is itself three planes of wires 3 mm apart, drawn as one.",
+          "quote": "The volume defined by the interior of the field cage, bounded by the anode and cathode planes, is referred to as the “active” volume.",
+          "sources": [
+            "src:microboone-detector-paper-2017"
+          ],
+          "unit": "",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        },
+        "height": {
+          "from_spec": "active_height"
+        },
+        "length": {
+          "from_spec": "active_length"
+        },
+        "pitch": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.56 m",
+          "locator": "arXiv:1612.05824, table 2",
+          "note": "The width of the active volume, which the two planes bound.",
+          "quote": "2.560 m horizontally",
+          "sources": [
+            "src:microboone-detector-paper-2017"
+          ],
+          "unit": "m",
+          "value": 2.56,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5.08 cm",
+          "locator": "arXiv:1612.05824, section 4.1",
+          "note": "The depth of the cathode's frame tubes; both planes are drawn this deep.",
+          "quote": "edge of the cathode frame consists of round stainless steel tubes of 5.08 cm outer diameter",
+          "sources": [
+            "src:microboone-detector-paper-2017"
+          ],
+          "unit": "cm",
+          "value": 5.08,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "electrode-planes",
+      "material": {
+        "locator": "arXiv:1612.05824, section 4.3.1",
+        "quote": "The anode frame is comprised of a stainless steel C-channel",
+        "sources": [
+          "src:microboone-detector-paper-2017"
+        ],
+        "value": "stainless steel"
+      },
+      "name": "Cathode and anode planes",
+      "role": "tracker",
+      "shape": "plane_stack",
+      "what": "Electrons drift sideways from the cathode on one side to three planes of fine wires on the other, which record the tracks. Drawn as two flat sheets."
+    },
+    {
+      "dims": {
+        "height": {
+          "from_spec": "active_height"
+        },
+        "length": {
+          "from_spec": "active_length"
+        },
+        "wall": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.54 cm",
+          "locator": "arXiv:1612.05824, section 4.2",
+          "note": "The outer diameter of one tube.",
+          "quote": "The field cage structure consists of 64 individual sets of thin-walled stainless steel tubes (2.54 cm OD, 0.51 mm wall thickness)",
+          "sources": [
+            "src:microboone-detector-paper-2017"
+          ],
+          "unit": "cm",
+          "value": 2.54,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "from_spec": "active_width"
+        }
+      },
+      "id": "field-cage",
+      "material": {
+        "locator": "arXiv:1612.05824, section 4.2",
+        "quote": "thin-walled stainless steel tubes",
+        "sources": [
+          "src:microboone-detector-paper-2017"
+        ],
+        "value": "stainless steel tubes"
+      },
+      "name": "Field cage",
+      "role": "support",
+      "shape": "box",
+      "what": "Sixty-four rectangular loops of steel tube frame the argon and keep the electric field even, so electrons drift straight. Drawn as one closed wall."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.81 m",
+          "locator": "arXiv:1612.05824, section 3.1",
+          "note": "",
+          "quote": "length, with an inner diameter of 3.81 m, and a wall thickness of 11.1 mm.",
+          "sources": [
+            "src:microboone-detector-paper-2017"
+          ],
+          "unit": "m",
+          "value": 3.81,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "12.2 m",
+          "locator": "arXiv:1612.05824, section 3.1",
+          "note": "Overall length, domed ends included; the ends are drawn flat.",
+          "quote": "The cryostat is 12.2 m in overall",
+          "sources": [
+            "src:microboone-detector-paper-2017"
+          ],
+          "unit": "m",
+          "value": 12.2,
+          "verified_at": "2026-12-22"
+        },
+        "wall": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "11.1 mm",
+          "locator": "arXiv:1612.05824, section 3.1",
+          "note": "",
+          "quote": "with an inner diameter of 3.81 m, and a wall thickness of 11.1 mm.",
+          "sources": [
+            "src:microboone-detector-paper-2017"
+          ],
+          "unit": "mm",
+          "value": 11.1,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "cylinder",
+      "id": "cryostat",
+      "length_is": "outside",
+      "material": {
+        "locator": "arXiv:1612.05824, section 3.1",
+        "quote": "a type 304 stainless steel",
+        "sources": [
+          "src:microboone-detector-paper-2017"
+        ],
+        "value": "type 304 stainless steel"
+      },
+      "name": "Cryostat",
+      "role": "cryostat",
+      "shape": "vessel",
+      "what": "A single steel tank with domed ends, holding the chamber, the light sensors and all the liquid argon."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "r_in": {
+          "bound": "cryostat.r1"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "41 cm",
+          "locator": "arXiv:1612.05824, section 3.1",
+          "note": "",
+          "quote": "41 cm of spray-on, closed cell, polyurethane insulation was applied to the exterior of the cryostat",
+          "sources": [
+            "src:microboone-detector-paper-2017"
+          ],
+          "unit": "cm",
+          "value": 41,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "bound": "cryostat.z0"
+        },
+        "z_to": {
+          "bound": "cryostat.z1"
+        }
+      },
+      "ghost_reason": "The paper gives the foam's thickness, not its shape over the domed ends.",
+      "id": "insulation",
+      "material": {
+        "locator": "arXiv:1612.05824, section 3.1",
+        "quote": "spray-on, closed cell, polyurethane insulation",
+        "sources": [
+          "src:microboone-detector-paper-2017"
+        ],
+        "value": "polyurethane foam"
+      },
+      "name": "Foam insulation",
+      "role": "cryostat",
+      "shape": "tube",
+      "what": "Foam sprayed round the outside of the tank keeps the argon cold, at 87 kelvin."
     }
   ],
-  "level": "shell",
+  "level": "layered",
   "not_drawn": [
     {
-      "name": "Cryostat, light detectors and cosmic-ray taggers",
-      "reason": "This outline shows the liquid-argon active volume only."
+      "name": "Light sensors (32) and light guide paddles (4)",
+      "reason": "They stand behind the wire planes, on one side only; the paper gives no distance to place them."
+    },
+    {
+      "name": "Cosmic ray tagger",
+      "reason": "Scintillator planes above, below and at the sides. The overall width and length of each plane are not printed."
+    },
+    {
+      "name": "Cryostat supports, pipes and nozzles",
+      "reason": "No sizes and positions to place them."
+    },
+    {
+      "name": "Purification, cooling and electronics",
+      "reason": "They stand outside the tank; no positions are published."
+    },
+    {
+      "name": "The building",
+      "reason": "The detector stands below ground level in a building whose sizes are not in these papers."
     }
   ],
   "schema": "hep-atlas/0.2",
