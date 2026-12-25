@@ -1,0 +1,48 @@
+{
+  "configuration": {
+    "sources": [
+      "src:pico-500-supernova-poster-2018",
+      "src:pico-500-tevpa-2024-harris"
+    ],
+    "text": "PICO-500 as planned: the water tank around the pressure vessel, with the sizes of a 2018 poster, repeated in feet in a 2024 talk."
+  },
+  "detector_id": "detector:pico-500",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the water tank"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        }
+      },
+      "id": "tank",
+      "name": "Water tank",
+      "role": "shielding",
+      "shape": "tube",
+      "what": "A tank of water that shields the pressure vessel, with light sensors planned to flag passing muons."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Pressure vessel and bubble chamber",
+      "reason": "This outline shows the water tank only."
+    },
+    {
+      "name": "Light sensors, cameras and support structures",
+      "reason": "This outline shows the water tank only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "pico-500",
+  "template": "water-tank",
+  "type": "detector_model"
+}
