@@ -15,11 +15,11 @@
   "plot": "bs-to-mumu",
   "points": [
     {
-      "as_written": "1.5",
-      "confidence": "approximate",
+      "as_written": "1.5 × 10−7",
+      "confidence": "verified",
       "conversion": {
         "inputs": {
-          "factor": 100
+          "factor": 1000000000.0
         },
         "note": "Printed as a plain fraction; stored in units of 10^-9.",
         "rule": "scale"
@@ -31,10 +31,9 @@
         "method": null,
         "value": 0.9
       },
-      "locator": "arXiv:hep-ex/0508036, abstract",
-      "note": "The abstract writes 1.5E10-7, meaning 1.5 × 10^-7.",
+      "locator": "arXiv:hep-ex/0508036, abstract as printed in the paper",
       "panel": "main",
-      "quote": "B(Bs -> mu+mu-) < 1.5E10-7 and B(Bd -> mu+mu-) < 3.9E-8 at 90% confidence level",
+      "quote": "The resulting upper limits on the branching fractions are B(Bs0 → µ+ µ− ) < 1.5 × 10−7 and B(Bd0 → µ+ µ− ) < 3.9 × 10−8 at 90% confidence level",
       "series": "tevatron",
       "side": "upper",
       "unit": "10^-9",

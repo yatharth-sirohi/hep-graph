@@ -20,15 +20,22 @@
       "key": "bsmumu",
       "kind": "value",
       "locator": "arXiv:1910.12127, abstract",
+      "note": "The first uncertainty combines the statistical and systematic parts; the second, given here as systematic, is from the ratio of Bs to B+ production.",
       "panel": "main",
-      "quote": "[2.9 $\\pm$ 0.7 (exp) $\\pm$ 0.2 (frag)] $\\times$ 10$^{-9}$",
+      "quote": "$\\mathcal{B}$(B$^0_\\mathrm{s}\\to\\mu^+\\mu^-$) = [2.9 $\\pm$ 0.7 (exp) $\\pm$ 0.2 (frag)] $\\times$ 10$^{-9}$, where the first uncertainty combines the experimental statistical and systematic contributions",
       "series": "cms",
       "uncertainties": [
         {
           "as_written": "0.7",
           "minus": 0.7,
           "plus": 0.7,
-          "type": "total"
+          "type": "other"
+        },
+        {
+          "as_written": "0.2",
+          "minus": 0.2,
+          "plus": 0.2,
+          "type": "syst"
         }
       ],
       "unit": "10^-9",
