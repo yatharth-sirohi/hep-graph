@@ -286,13 +286,16 @@ def test_the_pages_are_served_and_listed():
 
 def test_nothing_of_it_is_fetched_before_it_is_opened():
     for path in JS.rglob("*.js"):
-        if path.name in ("sees.js", "sees-model.js"):
-            continue
+        if path.name in ("sees.js", "sees-model.js", "sees-more.js", "sees-more-model.js"):
+            continue  # the view's own modules, all behind the import below
         text = path.read_text(encoding="utf-8")
-        assert not any(f"from './{n}.js'" in text for n in ("sees", "sees-model")), path
+        assert not any(f"from './{n}.js'" in text for n in ("sees", "sees-model", "sees-more", "sees-more-model")), path
     assert "load: () => import('./sees.js')" in (JS / "views" / "registry.js").read_text(encoding="utf-8")
     view = (JS / "views" / "sees.js").read_text(encoding="utf-8")
     assert "from '../model3d/scene.js'" not in view and "import('../model3d/scene.js')" in view
+    assert "from './sees-more" not in view and "import('./sees-more.js')" in view
+    more = (JS / "views" / "sees-more.js").read_text(encoding="utf-8")
+    assert "from '../model3d/scene.js'" not in more and "import('../model3d/scene.js')" in more
 
 
 @needs_node

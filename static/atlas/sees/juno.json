@@ -1,0 +1,89 @@
+{
+ "name": "JUNO",
+ "lead": "A sphere of liquid scintillator glows where a particle leaves energy, and thousands of light sensors catch the glow.",
+ "kindLegend": "Flash",
+ "levelLegend": "Energy left in the liquid",
+ "levels": [
+  {
+   "id": "a",
+   "value": 2,
+   "label": "2 MeV"
+  },
+  {
+   "id": "b",
+   "value": 4,
+   "label": "4 MeV"
+  },
+  {
+   "id": "c",
+   "value": 8,
+   "label": "8 MeV"
+  }
+ ],
+ "kinds": [
+  {
+   "id": "positron",
+   "label": "The positron from an antineutrino"
+  },
+  {
+   "id": "neutron",
+   "label": "The neutron caught, a moment later",
+   "level": "a",
+   "fixed": 2.223
+  }
+ ],
+ "numbers": {
+  "pePerMeV": 1785,
+  "largePmts": 17596,
+  "smallPmts": 25587,
+  "captureUs": 212.9,
+  "captureMeV": 2.223,
+  "sphereM": 17.7
+ },
+ "claims": {
+  "yield": {
+   "label": "About 1785 photoelectrons for each MeV, at the centre",
+   "quote": "about 1785 photoelectrons per MeV of energy deposit at the detector centre, measured using the 2.223 MeV γ from neutron captures on hydrogen",
+   "locator": "abstract",
+   "sourceIds": [
+    "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+   ]
+  },
+  "pmts": {
+   "label": "17596 large photomultipliers",
+   "quote": "The main system consists of 17596 20-inch PMTs",
+   "locator": "section on the central detector sensors",
+   "sourceIds": [
+    "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+   ]
+  },
+  "ibd": {
+   "label": "An antineutrino gives a prompt flash, then a delayed one",
+   "quote": "The neutron is mainly captured on protons. After approximately 200 µs of scattering in the detector, the capture releases a 2.2-MeV photon, providing a delayed signal.",
+   "locator": "inverse beta decay",
+   "sourceIds": [
+    "src:juno-physics-detector-arxiv-2021"
+   ]
+  },
+  "capture": {
+   "label": "Neutron capture time (212.9 ± 1.9) µs",
+   "quote": "neutron capture time, τ = (212.9 ± 1.9) µs",
+   "locator": "figure 12 and text",
+   "sourceIds": [
+    "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+   ]
+  }
+ },
+ "signals": [
+  {
+   "layer": "liquid-scintillator",
+   "says": "glows in proportion to the energy left in it",
+   "claim": "yield"
+  },
+  {
+   "layer": "large-sensors",
+   "says": "each records the light that reaches it",
+   "claim": "pmts"
+  }
+ ]
+}

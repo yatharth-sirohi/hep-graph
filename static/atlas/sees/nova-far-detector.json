@@ -1,0 +1,88 @@
+{
+ "name": "NOvA far detector",
+ "lead": "Hundreds of planes of liquid-scintillator cells, crossed at right angles. A particle lights the cells it passes.",
+ "kindLegend": "Particle",
+ "levelLegend": "Energy",
+ "levels": [
+  {
+   "id": "a",
+   "value": 0.5,
+   "label": "0.5 GeV"
+  },
+  {
+   "id": "b",
+   "value": 1,
+   "label": "1 GeV"
+  },
+  {
+   "id": "c",
+   "value": 2,
+   "label": "2 GeV"
+  },
+  {
+   "id": "d",
+   "value": 4,
+   "label": "4 GeV"
+  }
+ ],
+ "kinds": [
+  {
+   "id": "muon",
+   "label": "Muon"
+  },
+  {
+   "id": "electron",
+   "label": "Electron"
+  }
+ ],
+ "numbers": {
+  "planes": 896,
+  "cellsPerPlane": 384,
+  "cellWidthM": 0.039,
+  "planeDepthM": 0.066,
+  "widthM": 15.5,
+  "lengthM": 59.8,
+  "mipMeVPerCm": 2
+ },
+ "claims": {
+  "planes": {
+   "label": "896 planes of 384 cells, 15.5 m × 15.5 m × 59.8 m",
+   "quote": "of dimensions 15.5 m × 15.5 m × 59.8 m, with 896 planes of 384 PVC cells",
+   "locator": "section II, far detector",
+   "sourceIds": [
+    "src:nova-arxiv-2025-monopole-search"
+   ]
+  },
+  "cell": {
+   "label": "A cell is 3.9 cm wide and 6.6 cm deep, in two views",
+   "quote": "The cells have dimensions 1, 550 cm × 3.9 cm × 6.6 cm and are oriented in alternating vertical and horizontal views",
+   "locator": "section II, far detector",
+   "sourceIds": [
+    "src:nova-arxiv-2025-monopole-search"
+   ]
+  },
+  "light": {
+   "label": "A charged particle in a cell makes light, read by a photodiode",
+   "quote": "When a charged particle passes through a scintillatorfilled cell, it produces light that is captured",
+   "locator": "section II, far detector",
+   "sourceIds": [
+    "src:nova-arxiv-2025-monopole-search"
+   ]
+  },
+  "mip": {
+   "label": "A minimum-ionising particle loses 2 MeV per cm",
+   "quote": "as compared to that of a MIP, 2 × 10−3 GeV/cm",
+   "locator": "section on energy loss",
+   "sourceIds": [
+    "src:nova-arxiv-2025-monopole-search"
+   ]
+  }
+ },
+ "signals": [
+  {
+   "layer": "planes",
+   "says": "each cell the particle crosses records light; planes alternate between the side view and the top view",
+   "claim": "cell"
+  }
+ ]
+}
