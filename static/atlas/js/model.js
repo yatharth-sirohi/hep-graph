@@ -562,6 +562,16 @@ export function stageLine(iv) {
   return label.toLowerCase().includes(status) || saidByDates ? `${label} (${when})` : `${label}: ${raised(status)} (${when})`;
 }
 
+/** What a result's headline number is, where the record says it: its own `label`, or the side of
+ * a limit. Null for anything else. */
+export function keyValueName(result) {
+  const kv = result.key_value || {};
+  if (kv.label) return kv.label;
+  if (result.result_type !== 'limit') return null;
+  if (/[<≤]/.test(kv.display || '')) return 'upper limit';
+  return /[>≥]/.test(kv.display || '') ? 'lower limit' : null;
+}
+
 export function quantityText(q) {
   if (q == null) return '';
   if (typeof q === 'object') {

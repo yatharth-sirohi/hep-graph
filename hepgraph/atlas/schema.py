@@ -822,7 +822,8 @@ def display_magnitude(quantity: dict) -> float | None:
     scale = unit_scale(dimension, quantity.get('unit'))
     if scale is None:
         return None
-    normalised = _normalise_exponents(display)
+    # "(90% CL)" after a limit is its confidence level, never the unit of the figure.
+    normalised = _normalise_exponents(re.sub(r'\(\s*\d+(?:\.\d+)?\s*%\s*C\.?L\.?[^)]*\)', '', display))
     # With no unit the value may be recorded in units of the power of ten itself (a branching ratio).
     if quantity.get('unit'):
         normalised = _BRACKETED_MANTISSA_RE.sub(r'\g<mantissa>', normalised)

@@ -30,14 +30,16 @@
       "confidence": "verified",
       "end": "1990-12-21",
       "label": "operation",
-      "locator": "INSPIRE experiment record 1109640",
-      "note": "Mirrors the experiment's SppS data-taking interval.",
+      "locator": "CERN experiment page",
+      "note": "CERN gives the years; the days or months are from the INSPIRE record.",
+      "quote": "It ran from 1981 until 1990",
       "sources": [
-        "src:ua2-inspire-experiment-record"
+        "src:ua2-inspire-experiment-record",
+        "src:ua2-cern-experiment-page"
       ],
       "start": "1981-11",
       "status": "active",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     },
     {
       "confidence": "verified",
@@ -55,11 +57,11 @@
       "verified_at": "2026-09-17"
     },
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": null,
       "label": "completed",
       "locator": "INSPIRE experiment record 1109640, end date field",
-      "note": "",
+      "note": "From the INSPIRE registry only; not checked against a paper of the experiment.",
       "quote": "\"date_completed\":\"1990-12-21\"",
       "sources": [
         "src:ua2-inspire-experiment-record"

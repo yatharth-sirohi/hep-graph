@@ -979,6 +979,54 @@ def check_count_qualifiers(ctx: _Context) -> Iterator[Finding]:
                               f'is {node.get("qualifier")!r} (§3.7)')
 
 
+_BOUND_SHOWN = re.compile(r'[<>≤≥]|\b(?:limit|excluded|exclusion|below|above|up to|at most|at least)\b', re.I)
+
+
+def check_limit_display(ctx: _Context) -> Iterator[Finding]:
+    """A limit is never printed as a bare number: the key value of a `limit` result shows its
+    side ("<", ">" or words), unless a `label` says the number is something else."""
+    for entity_type, entity_id, record in ctx.atlas.iter_entities():
+        if entity_type != 'result' or record.get('result_type') != 'limit':
+            continue
+        value = record.get('key_value')
+        if not isinstance(value, dict) or value.get('label'):
+            continue
+        display = value.get('display')
+        if not isinstance(display, str) or not _BOUND_SHOWN.search(display):
+            yield Finding(ERROR, 'limit-shown-bare', ctx.path_of(entity_id), entity_id,
+                          _pointer('key_value', 'display'),
+                          f'the key value of a limit is shown as {display!r}: write its side '
+                          '("<" or ">") and, where a source states one, its confidence level')
+
+
+_HEDGE = r'(?:(?<![a-z])(?:about|around|approximately|approx\.|roughly|circa|ca\.)|(?<![=$}])~|[∼≈≃]|\\sim|\\approx)'
+_SHOWN_FIRST = re.compile(r'\d+(?:\.\d+)?')
+
+
+def check_quantity_hedges(ctx: _Context) -> Iterator[Finding]:
+    """§2.4: a figure whose quote says "about" (or "~") right before it is approximate, so no
+    card prints it as exact. Collaboration counts have their own rule (`count-qualifier`)."""
+    for entity_type, entity_id, record in ctx.atlas.iter_entities():
+        if entity_type == 'collaboration':
+            continue
+        for tokens, quantity in _iter_quantities(record):
+            quote, display = quantity.get('quote'), quantity.get('display')
+            if quantity.get('approx') or not quote or not isinstance(display, str):
+                continue
+            number = _SHOWN_FIRST.search(re.sub(r'(?<=\d)[, \u00a0\u202f](?=\d{3})', '', display))
+            if not number:
+                continue
+            text = re.sub(r'(?<=\d)[,\u00a0\u202f](?=\d{3})', '', quote)
+            figure = rf'(?<![\d.]){re.escape(number.group(0))}(?![\d]|\.\d)'
+            hedged = len(re.findall(rf'{_HEDGE}[\s$~{{}}]*{figure}', text, re.I))
+            # "a factor of ~300 ... the 300 MWE overburden": one plain mention says it exactly.
+            if hedged and hedged == len(re.findall(figure, text)):
+                yield Finding(ERROR, 'quantity-hedge', ctx.path_of(entity_id), entity_id,
+                              _pointer(*tokens, 'approx'),
+                              f'the quote hedges {number.group(0)} with "about": set `approx` '
+                              f'and write it in `display` ({display!r})')
+
+
 def check_sourced_values(ctx: _Context) -> Iterator[Finding]:
     """§2.1 / A17: every sourced value cites at least one source, explains a
     `confidence` other than `verified`, and backs a `verified` value with a
@@ -3110,6 +3158,8 @@ CHECKS = (
     check_verified_at_order,
     check_result_dates,
     check_count_qualifiers,
+    check_limit_display,
+    check_quantity_hedges,
     check_membership_dates,
     check_timeline_warnings,
     check_status_matches_state,

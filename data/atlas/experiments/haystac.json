@@ -31,11 +31,11 @@
   "id": "experiment:haystac",
   "intervals": [
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": null,
       "label": "proposed",
       "locator": "INSPIRE experiment record 1600738, proposal date field",
-      "note": "From the INSPIRE experiment record's proposal date field.",
+      "note": "From the INSPIRE experiment record's proposal date field. From the INSPIRE registry only; not checked against a paper of the experiment.",
       "sources": [
         "src:axions-haystac-inspire-experiment"
       ],
@@ -44,11 +44,11 @@
       "verified_at": "2026-09-17"
     },
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": null,
       "label": "approved",
       "locator": "INSPIRE experiment record 1600738, approval date field",
-      "note": "From the INSPIRE experiment record's approval date field; end date is the INSPIRE placeholder '9999' meaning no completion date is recorded (still active).",
+      "note": "From the INSPIRE experiment record's approval date field; end date is the INSPIRE placeholder '9999' meaning no completion date is recorded (still active). From the INSPIRE registry only; not checked against a paper of the experiment.",
       "sources": [
         "src:axions-haystac-inspire-experiment"
       ],

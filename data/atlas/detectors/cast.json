@@ -11,29 +11,33 @@
   "intervals": [
     {
       "confidence": "verified",
-      "end": "2022-12-31",
+      "end": "2021",
       "label": "data taking",
-      "locator": "INSPIRE experiment record 1110249, start date / end date fields",
-      "note": "Precise day-level dates from the INSPIRE experiment record's date_started/date_completed fields; the CERN Greybook mirrors this data. Operating interval; the terminal event is its end.",
+      "locator": "arXiv:2406.16840, introduction",
+      "note": "The collaboration's paper says CAST ran until 2021; the INSPIRE record gives 31 December 2022.",
+      "quote": "CAST was in operation at CERN from 2003 until 2021.",
       "sources": [
-        "src:axions-cast-inspire-experiment"
+        "src:axions-cast-inspire-experiment",
+        "src:cast-solar-axion-photon-limit-2024"
       ],
       "start": "2003-06-18",
       "status": "active",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     },
     {
       "confidence": "verified",
       "end": null,
       "label": "completed",
-      "locator": "INSPIRE experiment record 1110249, start date / end date fields",
-      "note": "Precise day-level dates from the INSPIRE experiment record's date_started/date_completed fields; the CERN Greybook mirrors this data. Terminal event: the end of the operating interval above.",
+      "locator": "arXiv:2406.16840, introduction",
+      "note": "The collaboration's paper says CAST ran until 2021; the INSPIRE record gives 31 December 2022.",
+      "quote": "CAST was in operation at CERN from 2003 until 2021.",
       "sources": [
-        "src:axions-cast-inspire-experiment"
+        "src:axions-cast-inspire-experiment",
+        "src:cast-solar-axion-photon-limit-2024"
       ],
-      "start": "2022-12-31",
+      "start": "2021",
       "status": "completed",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     }
   ],
   "links": {
@@ -47,16 +51,18 @@
   "placements": [
     {
       "confidence": "verified",
-      "end": "2022-12-31",
-      "locator": "INSPIRE experiment record 1110249, start date / end date fields",
-      "note": "Start/end from the INSPIRE experiment record's date_started/date_completed fields.",
+      "end": "2021",
+      "locator": "arXiv:2406.16840, introduction; INSPIRE experiment record 1110249",
+      "note": "Start from the INSPIRE record; end from the collaboration's paper (the record gives 31 December 2022).",
+      "quote": "CAST was in operation at CERN from 2003 until 2021.",
       "role": "main",
       "site_id": "site:cern-cast-sr8",
       "sources": [
-        "src:axions-cast-inspire-experiment"
+        "src:axions-cast-inspire-experiment",
+        "src:cast-solar-axion-photon-limit-2024"
       ],
       "start": "2003-06-18",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     }
   ],
   "schema": "hep-atlas/0.2",
@@ -64,7 +70,8 @@
     "src:axions-cern-home-cast",
     "src:axions-cast-inspire-experiment",
     "src:plots-cast-2007",
-    "src:cast-magnet-proposal-1999"
+    "src:cast-magnet-proposal-1999",
+    "src:cast-solar-axion-photon-limit-2024"
   ],
   "specs": {
     "length": {
@@ -102,7 +109,7 @@
   "subsystems": [],
   "summary": {
     "plain": "A retired collider magnet pointed at the Sun to look for faint X-rays that hypothetical particles called axions would make by turning into light inside it.",
-    "technical": "Straight, twin-bore prototype LHC dipole magnet (formerly LEP DELPHI cryogenics) tracking the Sun, coupled to X-ray optics and detectors for the axion helioscope technique; data-taking 2003-06-18 to 2022-12-31."
+    "technical": "Straight, twin-bore prototype LHC dipole magnet (formerly LEP DELPHI cryogenics) tracking the Sun, coupled to X-ray optics and detectors for the axion helioscope technique; data-taking 2003 to 2021."
   },
   "technology": {
     "confidence": "verified",

@@ -41,9 +41,9 @@
     "approx": false,
     "confidence": "verified",
     "dimension": "cross_section",
-    "display": "3.5 x 10^-42 cm^2",
+    "display": "< 3.5 x 10^-42 cm^2 (90% CL, later corrected)",
     "locator": "arXiv:1104.3088, abstract",
-    "note": "Spin-independent limit as stated, at a dark matter mass of 8 GeV.",
+    "note": "Spin-independent limit as first published, at a dark matter mass of 8 GeV; 90% CL as given in the paper. The collaboration's erratum of May 2013 (in arXiv:1104.3088v4) says the published limits \"were incorrect, due to a software bug\" and that the sensitivity falls by about 2, 4 and 5 times at 5, 10 and 20 GeV. It gives no corrected number at 8 GeV.",
     "quote": "\\sigma_n>3.5x10^{-42} cm^2, for a dark matter particle mass m_{\\chi}=8 GeV",
     "sources": [
       "src:xenon10-light-dark-matter-2011"
@@ -99,8 +99,8 @@
     "src:xenon10-light-dark-matter-2011"
   ],
   "summary": {
-    "plain": "Re-analysing old XENON10 data with a single-electron threshold, the team probed very light dark matter and found it in tension with claimed signals from other experiments.",
-    "technical": "Trigger sensitive to a single electron; analysis threshold of 5 electrons, corresponding to 1.4 keV nuclear recoil energy; excludes sigma_n > 3.5e-42 cm^2 at m_chi = 8 GeV. The abstract states that the data strongly constrain recent elastic dark matter interpretations of excess events observed by CoGeNT and CRESST-II, as well as the DAMA annual modulation signal."
+    "plain": "Re-analysing old XENON10 data with a single-electron threshold, the team probed very light dark matter and found it in tension with claimed signals from other experiments. In 2013 the team corrected a software bug: the true limit is about two to five times weaker than first published, depending on the mass.",
+    "technical": "Trigger sensitive to a single electron; analysis threshold of 5 electrons, corresponding to 1.4 keV nuclear recoil energy; as first published, excludes sigma_n > 3.5e-42 cm^2 at m_chi = 8 GeV (90% CL). The 2013 erratum weakens the limits by about x2, x4 and x5 at 5, 10 and 20 GeV. The abstract states that the data strongly constrain recent elastic dark matter interpretations of excess events observed by CoGeNT and CRESST-II, as well as the DAMA annual modulation signal."
   },
   "title": "A search for light dark matter in XENON10 data",
   "topic_ids": [

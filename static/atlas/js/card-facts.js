@@ -22,7 +22,7 @@
 // `note` is a short remainder of the source's wording, shown in brackets after the label;
 // `worded` marks a figure that is the whole wording and is set in smaller type.
 import {
-  activeIn, statusForTimeline, monthToYear, startsBy, titleCase, regionName,
+  activeIn, statusForTimeline, monthToYear, startsBy, titleCase, regionName, keyValueName,
 } from './model.js';
 
 export const MAX_FACTS = 5;
@@ -203,6 +203,8 @@ export function experimentName(experiment) {
  * the quoted energy is one; many values are limits, so only one with an error is called measured. */
 function measuredWhat(r) {
   const kv = r.key_value || {};
+  const named = keyValueName(r);
+  if (named) return named;
   const measured = /±|\+-/.test(kv.display || '');
   if (measured && /eV/.test(kv.unit || '')) {
     if (/\bnew (boson|particle)\b/i.test(r.name || '')) return 'mass of the new boson';

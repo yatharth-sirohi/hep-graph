@@ -5,7 +5,7 @@
 
 import * as loader from './loader.js';
 import {
-  quantityText, fmtDate, fmtInterval, titleCase, specLabel, kindLabel, regionName, readerNote, statusEra, statusForTimeline, activeIn, byStart, stageLine, timelineAbsenceReason, topicFamily,
+  quantityText, fmtDate, fmtInterval, titleCase, specLabel, kindLabel, regionName, readerNote, statusEra, statusForTimeline, activeIn, byStart, stageLine, timelineAbsenceReason, topicFamily, keyValueName,
 } from './model.js';
 import * as provenance from './provenance.js';
 import { greatCircleM, initialBearing } from './geo.js';
@@ -1685,7 +1685,8 @@ async function renderResult(id) {
     // the panel shows the readable form, as it does for the quote.
     ['Significance', result.significance ? readableText(String(result.significance)) : result.significance],
     // A sentence when the paper gives one; otherwise the sourced number itself.
-    ['Key value', result.key_value_text ? readableText(result.key_value_text) : quantityReadable(result.key_value)],
+    result.key_value_text ? ['Key value', readableText(result.key_value_text)]
+      : [(keyValueName(result) || 'key value').replace(/^./, (c) => c.toUpperCase()), quantityReadable(result.key_value)],
     [titleCase(result.date_kind) || 'Date', fmtDate(result.date)],
   ]);
   if (facts) frag.appendChild(h('div', { class: 'result-found' }, [h('p', { class: 'result-found-title' }, 'What was found'), facts]));
