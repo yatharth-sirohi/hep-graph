@@ -36,6 +36,7 @@ def test_a_source_row_offers_the_archived_copy_and_warns_only_for_a_dead_page():
     assert [row['warned'] for row in rows] == [True, True, True, False, False, False]
     assert [row['href'] for row in rows] == [ARCHIVE, None, ARCHIVE, ARCHIVE, None, None]
     assert [row['nodes'] for row in rows] == [2, 1, 2, 1, 0, 0]
+    assert [row['compared'] for row in rows] == [2, 1, 2, 1, 0, 0]
 
 
 def test_the_link_checker_never_contacts_inspire(tmp_path):

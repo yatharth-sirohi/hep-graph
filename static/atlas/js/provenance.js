@@ -389,13 +389,13 @@ export function sourceHealth(src) {
 }
 
 // The nodes that follow a source's title: the archived copy, and a plain warning beside a
-// page that did not answer. Nothing for a source with neither.
+// page that could not be opened (no answer, an expired certificate, a 404). Nothing for a source with neither.
 export function sourceHealthNodes(src) {
   const { down, archive, checked } = sourceHealth(src);
   const title = src && src.title ? (hasTex(src.title) ? readableText(src.title) : src.title) : src && src.id;
   return [
     archive ? h('a', { class: 'source-archive', href: archive, target: '_blank', rel: 'noopener', 'aria-label': `Archived copy of ${title}` }, 'Archived copy') : null,
-    down ? h('span', { class: 'source-down' }, `This page did not answer when last checked${checked ? ` (${fmtDate(checked)})` : ''}`) : null,
+    down ? h('span', { class: 'source-down' }, `This page could not be opened when last checked${checked ? ` (${fmtDate(checked)})` : ''}`) : null,
   ].filter(Boolean);
 }
 
