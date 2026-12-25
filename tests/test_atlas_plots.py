@@ -121,7 +121,7 @@ def test_the_two_most_precise_weak_angles_disagree(atlas):
     best = sorted(rows, key=lambda p: p["uncertainties"][0]["plus"]
                   if p["uncertainties"][0]["type"] == "total" else 1)[:2]
     low, high = sorted(best, key=lambda p: p["value"])
-    assert (low["series"], high["series"], high.get("tag")) == ("sld", "lep", "bottom quark asymmetry")
+    assert (low["series"], high["series"], high.get("tag")) == ("sld", "lep", "b quarks")
     errors = [p["uncertainties"][0]["plus"] for p in best]
     assert (high["value"] - low["value"]) / (errors[0] ** 2 + errors[1] ** 2) ** 0.5 > 3
     predicted = atlas.measurements["gfitter-2018-weak-angle"]["points"][0]["value"]

@@ -127,7 +127,7 @@ export const PLOTS = {
     title: 'The weak mixing angle',
     panels: [{ id: 'main', title: 'Weak mixing angle' }],
     topics: [],   // topic:electroweak-physics already shows the W mass, and a topic has one figure
-    aliases: ['weak mixing angle', 'Weinberg angle', 'sin2 theta W', 'electroweak mixing angle'],
+    aliases: ['weak mixing angle', 'weinberg angle', 'sin2 theta w', 'effective leptonic weak mixing angle', 'electroweak mixing angle'],
   },
   'rare-kaon-decays': {
     slug: 'rare-kaon-decays',

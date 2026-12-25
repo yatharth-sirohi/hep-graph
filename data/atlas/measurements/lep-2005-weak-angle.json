@@ -22,27 +22,51 @@
   "plot": "weak-mixing-angle",
   "points": [
     {
-      "as_written": "0.23221",
+      "as_written": "0.23220",
       "confidence": "verified",
       "definition": "effective leptonic angle at the Z",
-      "key": "afb-b",
+      "key": "afb-c",
       "kind": "value",
       "locator": "arXiv:hep-ex/0509008, Figure 7.6",
-      "note": "The figure lists the five quantities and then their values in the same order. The paper says this value and the one from the lepton asymmetry of SLD differ by 3.2 standard deviations (section 7.3.4).",
+      "note": "The figure lists the five quantities and then their values in the same order.",
       "panel": "main",
-      "quote": "Al(SLD) 0.23098 ± 0.00026 0,b Afb 0,c Afb had Qfb 0.23221 ± 0.00029",
+      "quote": "0.23220 ± 0.00081 0.2324 ± 0.0012",
       "series": "lep",
-      "tag": "bottom quark asymmetry",
+      "tag": "c quarks",
       "uncertainties": [
         {
-          "as_written": "0.00029",
-          "minus": 0.00029,
-          "plus": 0.00029,
+          "as_written": "0.00081",
+          "minus": 0.00081,
+          "plus": 0.00081,
           "type": "total"
         }
       ],
       "unit": "",
-      "value": 0.23221,
+      "value": 0.2322,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.2324",
+      "confidence": "verified",
+      "definition": "effective leptonic angle at the Z",
+      "key": "qfb",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0509008, Figure 7.6",
+      "note": "The figure lists the five quantities and then their values in the same order.",
+      "panel": "main",
+      "quote": "0.23220 ± 0.00081 0.2324 ± 0.0012",
+      "series": "lep",
+      "tag": "quark charge asymmetry",
+      "uncertainties": [
+        {
+          "as_written": "0.0012",
+          "minus": 0.0012,
+          "plus": 0.0012,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.2324,
       "verified_at": "2026-12-22"
     },
     {
@@ -92,51 +116,28 @@
       "verified_at": "2026-12-22"
     },
     {
-      "as_written": "0.23220",
+      "as_written": "0.23221",
       "confidence": "verified",
       "definition": "effective leptonic angle at the Z",
-      "key": "afb-c",
+      "key": "afb-b",
       "kind": "value",
       "locator": "arXiv:hep-ex/0509008, Figure 7.6",
-      "note": "The figure lists the five quantities and then their values in the same order.",
+      "note": "The figure lists the five quantities and then their values in the same order. The paper says this value and the one from the lepton asymmetry of SLD differ by 3.2 standard deviations (section 7.3.4).",
       "panel": "main",
-      "quote": "0.23220 ± 0.00081 0.2324 ± 0.0012",
+      "priority": 3,
+      "quote": "Al(SLD) 0.23098 ± 0.00026 0,b Afb 0,c Afb had Qfb 0.23221 ± 0.00029",
       "series": "lep",
-      "tag": "charm quark asymmetry",
+      "tag": "b quarks",
       "uncertainties": [
         {
-          "as_written": "0.00081",
-          "minus": 0.00081,
-          "plus": 0.00081,
+          "as_written": "0.00029",
+          "minus": 0.00029,
+          "plus": 0.00029,
           "type": "total"
         }
       ],
       "unit": "",
-      "value": 0.2322,
-      "verified_at": "2026-12-22"
-    },
-    {
-      "as_written": "0.2324",
-      "confidence": "verified",
-      "definition": "effective leptonic angle at the Z",
-      "key": "qfb",
-      "kind": "value",
-      "locator": "arXiv:hep-ex/0509008, Figure 7.6",
-      "note": "The figure lists the five quantities and then their values in the same order.",
-      "panel": "main",
-      "quote": "0.23220 ± 0.00081 0.2324 ± 0.0012",
-      "series": "lep",
-      "tag": "quark charge asymmetry",
-      "uncertainties": [
-        {
-          "as_written": "0.0012",
-          "minus": 0.0012,
-          "plus": 0.0012,
-          "type": "total"
-        }
-      ],
-      "unit": "",
-      "value": 0.2324,
+      "value": 0.23221,
       "verified_at": "2026-12-22"
     },
     {
