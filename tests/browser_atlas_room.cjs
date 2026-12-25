@@ -120,6 +120,15 @@ const noWebGL = () => {
     }
   }
 
+  await record('only the content area scrolls: the page is never taller than the window', async (open) => {
+    const page = await open('/atlas/view/room/cms,super-kamiokande');
+    await page.locator('#rm-table').waitFor();
+    for (const [width, height] of [[1440, 900], [360, 780], [1920, 1080]]) {
+      await page.setViewportSize({ width, height });
+      assert.equal(await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight), 0, `${width}x${height}`);
+    }
+  });
+
   await record('the default pair: sizes, one floor, no overlap, figures and the ratio are those of the bundles', async (open) => {
     const page = await open('/atlas/view/room?mc=0');
     assert.equal(await page.locator('#view-title').innerText(), 'CMS and Super-Kamiokande in one room');

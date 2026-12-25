@@ -46,6 +46,8 @@ body.is-view-route .atlas-header > .mode-buttons {
   overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--paper);
+  /* text kept for screen readers only is placed absolutely: it must not stretch the page */
+  position: relative;
 }
 .view-host.hidden {
   display: none;
