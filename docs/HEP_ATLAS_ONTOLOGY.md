@@ -991,7 +991,8 @@ layer stops at the two inner end-cap wheels. The named layer must be mirrored
 Atlas plots one, its `limit`; `oscillation` (`NO`, `IO`: `s12`, `s13`, `dm21`,
 `dm3l` with `low`, `value`, `high`); the papers' own numbers (`comparisons`) and
 `other_probes`. `limit` and `other_probes` entries name a `measurement` and
-`key` and must equal that point. `models.py` checks it with the layer models'
+`key` and must equal that point; the numbers of a `comparisons` entry must stand
+in its `quote` (or `result_quote`). `models.py` checks it with the layer models'
 rules for sourced values. It is not a detector model either.
 
 ## 0. Ground rules

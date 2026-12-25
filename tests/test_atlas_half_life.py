@@ -64,6 +64,12 @@ def test_the_file_passes_and_every_published_node_is_checked_for_provenance():
     (("oscillation", "NO", "s12", "high"), 0.355, "model-quote"),
     (("electron_mass", "unit"), "keV", "model-dimension"),
     (("comparisons", "gerda", "locator"), "", "model-quote"),
+    (("comparisons", "kamland_zen", "low"), 29, "model-quote"),
+    (("comparisons", "kamland_zen", "half_life"), 3.7e26, "model-copy"),
+    (("comparisons", "kamland_zen_rows", "rows", 0, "masses", 0), 59.5, "model-quote"),
+    (("comparisons", "legend_200_plan", "high"), 77, "model-quote"),
+    (("comparisons", "legend_200_plan", "matrix_low"), 2.67, "model-quote"),
+    (("comparisons", "inverted_floor", "uncertainty"), 1.4, "model-quote"),
 ])
 def test_a_wrong_number_is_refused(path, value, rule):
     record = copy.deepcopy(FILE)

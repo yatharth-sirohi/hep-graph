@@ -2236,6 +2236,21 @@ def _copied(reader: _Reader, node: dict, tokens: tuple, measurements: dict) -> N
                      f'{node.get("measurement")!r}')
 
 
+def _printed(reader: _Reader, node: dict, tokens: tuple, limits: dict) -> None:
+    """A paper's own result: its numbers stand in its quotes, and its half-life is the plotted limit."""
+    printed = {float(t) for t in re.findall(r'\d+(?:\.\d+)?', f'{_text(node.get("quote"))} '
+                                            f'{_text(node.get("result_quote"))}')}
+    numbers = [node[k] for k in ('low', 'high', 'value', 'uncertainty') if k in node]
+    numbers += [mass for row in node.get('rows', ()) for mass in row['masses']]
+    planned = 'result_quote' in node                 # a sensitivity aimed for: no limit to compare with
+    if planned:
+        numbers += [node.get('matrix_low'), node.get('matrix_high')]
+    if not numbers or any(n not in printed for n in numbers):
+        reader.error('model-quote', tokens, 'a number is not printed in the `quote`')
+    if 'half_life' in node and not planned and node['half_life'] != limits.get(node.get('isotope')):
+        reader.error('model-copy', tokens, f'`half_life` is not the limit of {node.get("isotope")!r}')
+
+
 def _half_life(record: dict, measurements: dict) -> _Reader:
     """The findings about `half-life-to-mass.json`, in a reader that reads no detector."""
     reader = _Reader.__new__(_Reader)
@@ -2303,8 +2318,11 @@ def _half_life(record: dict, measurements: dict) -> _Reader:
             elif not all(f'{abs(v):g}' in _text(node.get('quote')) or f'{abs(v):.3f}' in _text(node.get('quote'))
                          or f'{abs(v):.5f}' in _text(node.get('quote')) for v in (low, best, high)):
                 reader.error('model-quote', at, 'the `quote` does not hold the value and its range')
+    limits = {i.get('id'): (i.get('limit') or {}).get('value') for i in isotopes}
     for key in _COMPARISONS:
-        reader.cited(comparisons[key], ('comparisons', key))
+        node, at = comparisons[key], ('comparisons', key)
+        if reader.cited(node, at):
+            _printed(reader, node, at, limits)
     for key in _PROBES:
         at = ('other_probes', key)
         if reader.value(probes[key], at, 'energy', ('eV',)) is not None:

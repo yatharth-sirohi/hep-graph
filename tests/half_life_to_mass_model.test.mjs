@@ -115,6 +115,48 @@ test('comparing limits: xenon is strongest under the whole span, sorted by the w
   close(shell[0].high, m.effectiveMass(d, 'xe136', 3.8e26, 1.63), 1e-9);
 });
 
+test('one calculation at a time: xenon is the stronger limit in each, by very different amounts', () => {
+  const rows = Object.fromEntries(m.compareByCalculation(d).map((r) => [r.id, r]));
+  assert.equal(Object.keys(rows).length, 13);
+  // By hand: xe/ge = (M_ge / M_xe) sqrt(2.363 x 1.8 / (14.54 x 3.8)) = 0.27746 M_ge / M_xe
+  const ratio = (id) => rows[id].masses.xe136.low / rows[id].masses.ge76.low;
+  close(ratio('mustonen-engel-2013'), 0.27746 * 5.09 / 1.55, 1e-4);      // 0.911, nearly equal
+  close(ratio('vaquero-2013'), 0.27746 * 5.55 / 4.77, 1e-4);             // 0.323, xenon far stronger
+  for (const r of Object.values(rows)) {
+    for (const x of Object.values(r.masses)) assert.ok(x.low <= x.high, r.id);
+    if (r.masses.ge76) assert.ok(r.masses.xe136.high < r.masses.ge76.low, `${r.id}: xenon is stronger`);
+  }
+  assert.ok(rows['fang-2018'].masses.xe136.low < rows['fang-2018'].masses.xe136.high);
+  assert.equal(rows['terasaki-2020'].masses.ge76, undefined);            // not computed for germanium
+});
+
+test('a weak limit is not cut off: the allowed lightest mass follows the effective mass', () => {
+  // nearly equal masses at best fit: edge / m = 0.97785 x (1 - 2 x 0.308) - 0.02215 = 0.35334
+  const mbb = m.effectiveMass(d, 'ge76', 1e24, 0.5, 0.6);                // 58 eV, the weakest inputs
+  close(m.lightestAllowed(d, 'NO', mbb) / (mbb / 0.35334), 1, 1e-3);
+  assert.ok(m.lightestAllowed(d, 'NO', mbb, '3sigma') > m.lightestAllowed(d, 'NO', mbb));
+});
+
+test('every output follows the inputs, away from the defaults', () => {
+  // 5.1099895e8 / (0.81 x 3 x sqrt(2.363e-15 x 1.8e26) = 6.5218e5) = 322.44 meV
+  const inputs = { isotope: 'ge76', halfLife: 1.8e26, nme: 3, gA: 0.9, lightest: 25 };
+  const out = m.compute(d, inputs);
+  close(out.mass, 322.44, 0.02);
+  close(out.halfLifeForFloor / (1.8e26 * (322.44 / 18.199) ** 2), 1, 1e-3);
+  close(out.table.find((r) => r.id === 'coraggio-2020').mass, 322.44 * 3 / 2.66, 0.02);
+  close(out.span.low, 322.44 * 3 / 6.34, 0.02);
+  // best fit: nearly equal masses, 322.44 / 0.35334 = 912.5; 3 sigma is looser
+  close(out.lightestAllowed.NO.best, 912.5, 2);
+  assert.ok(out.lightestAllowed.NO.wide > 1100);
+  const value = (name) => m.downloadRows(d, inputs).find((r) => r.name === name).value;
+  close(value('KamLAND-Zen, complete dataset (2024): smallest effective mass limit'), 28.257 * (1.27 / 0.9) ** 2, 0.01);
+  close(value('limit of xe136 under López Vaquero et al. 2013'), 28.257 * (1.27 / 0.9) ** 2, 0.01);
+  // an isotope the default calculation does not cover starts from its largest matrix element
+  const less = structuredClone(d);
+  less.isotopes[0].matrix_elements = less.isotopes[0].matrix_elements.filter((c) => c.id !== 'vaquero-2013');
+  assert.equal(m.parseInputs(less, { hm1: 'ge76' }).nme, 'deppisch-2020');
+});
+
 test('address: round trip, defaults, clamping', () => {
   const start = m.defaults(d);
   assert.deepEqual(m.parseInputs(d, {}), start);
@@ -135,6 +177,7 @@ test('download rows: inputs, outputs and every published value with source and q
   assert.equal(of('input').length, 6);
   assert.equal(of('output').find((r) => r.name === 'effective mass, upper limit').value, m.compute(d, m.defaults(d)).mass);
   assert.equal(of('output').filter((r) => r.name.startsWith('effective mass, ') && r.name.includes('(M = ')).length, 16);
+  close(of('output').find((r) => r.name === 'limit of ge76 under Song et al. 2017').value, 80.43, 0.01);
   for (const r of of('published')) assert.ok(r.source_id && r.quote && r.locator && r.value !== undefined, r.name);
   // every quote in the data file that the page uses is among the rows
   const quotes = new Set(of('published').map((r) => r.quote));

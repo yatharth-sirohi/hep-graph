@@ -23,27 +23,36 @@
 //     (band(): best fit dark, 3 sigma light), the visitor's limit as a horizontal line with the
 //     whole span of published calculations as a shaded strip (nmeSpan), a mark at hm4.
 //   * beside it, on the same mass axis, every limit the double-beta plot holds that this file
-//     quotes (compareLimits), per theory method: which is stronger under which calculation.
+//     quotes (compareLimits), and the same limits one calculation at a time (compareByCalculation):
+//     which is stronger under which calculation. Overlapping spans alone do not answer that, since
+//     one calculation tends to be high, or low, for every isotope.
 //   * readouts: mbb for the chosen M; for every calculation (also the table, the text
 //     alternative); at hm4 the band edges, the sum of masses and the beta-decay mass beside the
 //     KATRIN, Planck and DESI limits; the half-life that would reach the floor of the inverted
 //     ordering (halfLifeToReach of invertedFloor).
 // Illustrative, and the page must say so on screen:
 //   * changing gA by hand multiplies the rate by gA^4 with M fixed: a rough stand-in for
-//     "quenching", not a nuclear calculation (every M was computed with the bare 1.27).
+//     "quenching", not a nuclear calculation (every M was computed with the bare gA: caption of
+//     Table I, arXiv:2202.01787).
 //   * the Majorana phases are unknown: the region is every value they can give.
 //   * the 3 sigma region varies each oscillation parameter over its own range, ignoring how they
 //     are correlated, so it is a little wide.
 // Left out (list on the page): anything but light-neutrino exchange; the short-range (contact)
-// term; the matrix elements' own uncertainty beyond the spread between calculations; the
+// term (absent from every M here: same caption); the matrix elements' own uncertainty beyond the spread between calculations; the
 // uncertainty of G; the statistics of the half-life limits (90% C.L. or credible interval, which
 // differ between experiments) -- so two limits are compared only roughly.
 // How far from the papers: with the quoted 3.8e26 yr the formula gives 28.3 meV for M = 4.77
-// where KamLAND-Zen Table II prints 28.4, and every row is 0.2..0.8 meV (about 0.5%) below the
-// printed one, consistent with the paper using the half-life before rounding it to 3.8e26.
-// The lightest mass a limit allows: at best fit 80..~345 meV against the paper's 84..353 (it used
-// NuFIT 5.0 and the oscillation uncertainties); with every parameter at 3 sigma up to 438 meV.
-// GERDA's 79-180 meV names its matrix elements only by reference: 2.66..6.04 gives 80-183.
+// where KamLAND-Zen Table II prints 28.4, and every row is 0.1..0.8 meV (0.5 to 0.7%) below the
+// printed one. One common factor, so an input differs: a half-life near 3.76e26 before rounding, or
+// a gA near 1.266, would each do it; the paper does not say which.
+// The lightest mass a limit allows: from 28 and 122 meV, 81..346 meV at best fit against the paper's
+// 84..353, and 102..438 with every parameter at the worst end of its 3 sigma range. The paper used
+// NuFIT 5.0 with its uncertainties and does not say how it combined them, so its numbers fall between.
+// LEGEND-200's plan: 34.1 and 77.5 meV against the printed 34 and 78.
+// GERDA's 79-180 meV names its matrix elements only by reference: 2.66..6.04 (LEGEND's range for
+// germanium) gives 80-183.
+// Ends of the controls: the formula holds at all of them, but 1e24 yr with a small M or gA gives an
+// effective mass of eV to tens of eV: a limit weaker than KATRIN's 0.45 eV on the beta-decay mass.
 
 export const METHODS = Object.freeze({ shell: 'Shell model', qrpa: 'QRPA', edf: 'Energy-density functional', ibm: 'Interacting boson model' });
 export const RANGES = Object.freeze({ halfLife: [1e24, 1e29], nme: [0.5, 8], gA: [0.6, 1.27], lightest: [0.1, 1000] });
@@ -92,8 +101,23 @@ export function nmeSpan(data, isotopeId, halfLife, gA = data.axial_coupling.valu
 export function compareLimits(data, gA = data.axial_coupling.value, method = null) {
   return data.isotopes.filter((i) => i.limit).map((i) => {
     const span = nmeSpan(data, i.id, i.limit.value, gA, method);
-    return span && { isotope: i.id, label: i.limit.label, halfLife: i.limit.value, ...span };
+    return span && { isotope: i.id, label: i.limit.label, level: i.limit.level, halfLife: i.limit.value, ...span };
   }).filter(Boolean).sort((a, b) => a.high - b.high);
+}
+
+/** The published limits under one calculation at a time: `{id, method, label, masses}`, `masses`
+ * `{isotope: {low, high}}` in meV (low = high unless the calculation prints a pair). An isotope the
+ * calculation does not cover is absent. */
+export function compareByCalculation(data, gA = data.axial_coupling.value) {
+  const rows = new Map();
+  for (const i of data.isotopes.filter((x) => x.limit)) {
+    for (const c of i.matrix_elements) {
+      const mass = c.values.map((v) => effectiveMass(data, i.id, i.limit.value, v, gA));
+      if (!rows.has(c.id)) rows.set(c.id, { id: c.id, method: c.method, label: c.label, masses: {} });
+      rows.get(c.id).masses[i.id] = { low: Math.min(...mass), high: Math.max(...mass) };
+    }
+  }
+  return [...rows.values()];
 }
 
 // ---------------------------------------------------------------------------
@@ -140,15 +164,16 @@ export function band(data, ordering, lightest, spread = 'best') {
   return { min: cancels ? 0 : min, max };
 }
 
-/** The floor of the inverted ordering: the smallest mbb it allows, at zero lightest mass. */
+/** The floor of the inverted ordering, taken at zero lightest mass as is usual. (The edge dips
+ * another 0.03 meV near a lightest mass of 3 meV, far below the uncertainty of the parameters.) */
 export const invertedFloor = (data, spread = 'best') => band(data, 'IO', 0, spread).min;
 
 /** The largest lightest mass (meV) a limit `mbb` still allows in this ordering, or null if the
- * ordering is excluded altogether. Searched up to 10 eV. 'best' is comparable with KamLAND-Zen's
+ * ordering is excluded altogether. Searched up to 10 mbb, where the low edge is well above mbb. 'best' is comparable with KamLAND-Zen's
  * (84-353) meV; '3sigma' takes every oscillation parameter at its worst and is looser. */
 export function lightestAllowed(data, ordering, mbb, spread = 'best') {
   const low = (m) => band(data, ordering, m, spread).min <= mbb;
-  let above = 1e4;
+  let above = Math.max(1e3, 10 * mbb);
   if (low(above)) return above;
   let found = null;
   for (let m = above / 1.02; m > 1e-3; m /= 1.02) {
@@ -265,6 +290,12 @@ export function downloadRows(data, inputs) {
   for (const l of limits) {
     output(`${l.label}: smallest effective mass limit`, l.low, 'meV');
     output(`${l.label}: largest effective mass limit`, l.high, 'meV');
+  }
+
+  for (const c of compareByCalculation(data, inputs.gA)) {
+    for (const [id, x] of Object.entries(c.masses)) {
+      output(`limit of ${id} under ${c.label}`, x.low === x.high ? x.low : `${x.low} to ${x.high}`, 'meV');
+    }
   }
 
   published('electron mass', data.electron_mass);
