@@ -1,0 +1,146 @@
+{
+  "accelerator_ids": [],
+  "aliases": [
+    "Kamioka Gravitational Wave Detector"
+  ],
+  "beamline_ids": [],
+  "collaboration_ids": [
+    "collaboration:kagra"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "distinct_from": [],
+  "energy_regime": null,
+  "external": {
+    "greybook": null,
+    "inspire_experiment": null,
+    "wikidata": null
+  },
+  "facility_roles": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "facility_id": "facility:kamioka-observatory",
+      "note": "",
+      "quote": "located in Kamioka, Gifu, Japan. KAGRA was constructed under the ground",
+      "role": "host",
+      "sources": [
+        "src:gw-kagra-overview"
+      ],
+      "start": "2012-05",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "id": "experiment:kagra",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "2012-05",
+      "label": "project approved",
+      "note": "",
+      "quote": "The KAGRA project was approved in 2010",
+      "sources": [
+        "src:gw-kagra-overview"
+      ],
+      "start": "2010",
+      "status": "approved",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": "2014-03",
+      "label": "tunnel excavation",
+      "note": "",
+      "quote": "tunnel excavation started in May 2012 and finished in March 2014",
+      "sources": [
+        "src:gw-kagra-overview"
+      ],
+      "start": "2012-05",
+      "status": "construction",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": "2020-02",
+      "label": "installation and commissioning",
+      "note": "",
+      "quote": "The installation of the clean rooms and vacuum chambers started in March 2014",
+      "sources": [
+        "src:gw-kagra-overview"
+      ],
+      "start": "2014-03",
+      "status": "commissioning",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "label": "observing",
+      "note": "",
+      "quote": "in February 2020, KAGRA finally started its first observing run",
+      "sources": [
+        "src:gw-kagra-overview"
+      ],
+      "start": "2020-02",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "key_specs": [
+    {
+      "label": "Arm length",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "3 km",
+        "note": "",
+        "quote": "a laser interferometer comprising arms with a length of 3 km",
+        "sources": [
+          "src:gw-kagra-overview"
+        ],
+        "unit": "km",
+        "value": 3,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
+  "kind": "gravitational_wave",
+  "lineage": [],
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:gw-kagra-organization"
+      ],
+      "value": "https://gwcenter.icrr.u-tokyo.ac.jp/en/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "KAGRA",
+  "notes": [
+    "Included as a multimessenger partner (topic:multimessenger-astrophysics): its internal instrumentation is not researched to Atlas depth (HEP_ATLAS_RESEARCH_METHOD.md section 3.2)."
+  ],
+  "physics_goals": [],
+  "schema": "hep-atlas/0.2",
+  "secondary_kinds": [],
+  "sources": [
+    "src:gw-kagra-overview",
+    "src:gw-kagra-organization",
+    "src:gw-kagra-geo-o3gk"
+  ],
+  "status": "active",
+  "summary": {
+    "plain": "KAGRA is a gravitational-wave detector built inside a mountain in Japan, with mirrors cooled to very low temperatures to keep them still.",
+    "technical": "Underground, cryogenic laser interferometer with 3 km arms at Kamioka; first observing run February to April 2020."
+  },
+  "superseded_by": null,
+  "topic_ids": [
+    "topic:multimessenger-astrophysics"
+  ],
+  "type": "experiment",
+  "unique_capabilities": []
+}

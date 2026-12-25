@@ -256,6 +256,7 @@ export const KIND_LABELS = {
   dark_energy_survey: 'Dark-Energy Survey',
   hadron_structure: 'Hadron Structure & Spectroscopy',
   neutron_precision: 'Neutron Precision',
+  gravitational_wave: 'Gravitational Waves',
   // technology classes
   lar_tpc: 'Liquid-Argon TPC',
   xenon_tpc: 'Liquid-Xenon TPC',

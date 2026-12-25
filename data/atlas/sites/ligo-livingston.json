@@ -1,0 +1,53 @@
+{
+  "aliases": [],
+  "altitude": null,
+  "coordinates": {
+    "confidence": "approximate",
+    "kind": "campus",
+    "lat": 30.5402688,
+    "lon": -90.7658945,
+    "note": "Geocoded point of the observatory grounds, not a surveyed position of the interferometer.",
+    "precision_m": 2000,
+    "quote": "lat 30.5402688, lon -90.7658945",
+    "sources": [
+      "src:gw-nominatim-ligo-livingston"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "US"
+  ],
+  "country": "US",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "depth": null,
+  "depth_mwe": null,
+  "depth_rock": null,
+  "distinct_from": [],
+  "facility_id": "facility:ligo-livingston-observatory",
+  "id": "site:ligo-livingston",
+  "links": {
+    "website": null
+  },
+  "name": "LIGO Livingston site",
+  "notes": [],
+  "place": {
+    "city": null,
+    "country": "US",
+    "region": "Louisiana"
+  },
+  "schema": "hep-atlas/0.2",
+  "setting": "surface",
+  "sources": [
+    "src:gw-nominatim-ligo-livingston",
+    "src:gw-advanced-ligo"
+  ],
+  "summary": {
+    "plain": "Where the Louisiana half of LIGO stands.",
+    "technical": "LIGO Livingston Observatory, Livingston Parish, Louisiana (geocoded, approximate)."
+  },
+  "superseded_by": null,
+  "type": "site"
+}

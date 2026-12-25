@@ -1,0 +1,53 @@
+{
+  "aliases": [],
+  "altitude": null,
+  "coordinates": {
+    "confidence": "approximate",
+    "kind": "campus",
+    "lat": 46.4629954,
+    "lon": -119.4159225,
+    "note": "Geocoded point of the observatory grounds, not a surveyed position of the interferometer.",
+    "precision_m": 2000,
+    "quote": "lat 46.4629954, lon -119.4159225",
+    "sources": [
+      "src:gw-nominatim-ligo-hanford"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "US"
+  ],
+  "country": "US",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "depth": null,
+  "depth_mwe": null,
+  "depth_rock": null,
+  "distinct_from": [],
+  "facility_id": "facility:ligo-hanford-observatory",
+  "id": "site:ligo-hanford",
+  "links": {
+    "website": null
+  },
+  "name": "LIGO Hanford site",
+  "notes": [],
+  "place": {
+    "city": null,
+    "country": "US",
+    "region": "Washington"
+  },
+  "schema": "hep-atlas/0.2",
+  "setting": "surface",
+  "sources": [
+    "src:gw-nominatim-ligo-hanford",
+    "src:gw-advanced-ligo"
+  ],
+  "summary": {
+    "plain": "Where the Washington half of LIGO stands.",
+    "technical": "LIGO Hanford Observatory, near Richland, Washington (geocoded, approximate)."
+  },
+  "superseded_by": null,
+  "type": "site"
+}

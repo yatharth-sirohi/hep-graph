@@ -1,0 +1,80 @@
+{
+  "aliases": [
+    "EGO",
+    "EGO Cascina"
+  ],
+  "countries": [
+    "IT"
+  ],
+  "country": [
+    "IT"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "distinct_from": [],
+  "id": "facility:european-gravitational-observatory",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "label": "hosting Virgo",
+      "note": "Dated from the first observing with LIGO; the observatory is older.",
+      "quote": "In May 2007 the Virgo detector began joint observations",
+      "sources": [
+        "src:gw-ligo-2007"
+      ],
+      "start": "2007-05",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "kind": "astroparticle_observatory",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:gw-virgo-detector"
+      ],
+      "value": "https://www.virgo-gw.eu/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "European Gravitational Observatory",
+  "notes": [
+    "Included as a multimessenger partner (topic:multimessenger-astrophysics): its internal instrumentation is not researched to Atlas depth (HEP_ATLAS_RESEARCH_METHOD.md section 3.2)."
+  ],
+  "operator": {
+    "confidence": "verified",
+    "note": "",
+    "quote": "hosted by the European Gravitational Observatory (EGO) at Cascina",
+    "sources": [
+      "src:gw-virgo-collaboration"
+    ],
+    "value": "European Gravitational Observatory (EGO)",
+    "verified_at": "2026-12-22"
+  },
+  "operator_ids": [],
+  "operator_text": null,
+  "primary_site_id": "site:virgo-cascina",
+  "related_facility_ids": [],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:gw-virgo-detector",
+    "src:gw-virgo-collaboration",
+    "src:gw-ligo-2007"
+  ],
+  "specs": {},
+  "status": "active",
+  "summary": {
+    "plain": "The observatory near Pisa, in Italy, that hosts the Virgo gravitational-wave detector.",
+    "technical": "Host laboratory of the Virgo interferometer at Cascina, near Pisa, Italy."
+  },
+  "superseded_by": null,
+  "topic_ids": [
+    "topic:multimessenger-astrophysics"
+  ],
+  "type": "facility"
+}

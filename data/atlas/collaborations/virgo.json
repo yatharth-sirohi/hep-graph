@@ -1,0 +1,62 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "distinct_from": [],
+  "host_facility_id": "facility:european-gravitational-observatory",
+  "host_site_id": "site:virgo-cascina",
+  "id": "collaboration:virgo",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "label": "collaboration observing",
+      "note": "Dated from the first observing with LIGO; the collaboration is older.",
+      "quote": "In May 2007 the Virgo detector began joint observations",
+      "sources": [
+        "src:gw-ligo-2007"
+      ],
+      "start": "2007-05",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "leadership": [],
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:gw-virgo-collaboration"
+      ],
+      "value": "https://www.virgo-gw.eu/about/scientific-collaboration/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "membership": {
+    "as_of": null,
+    "country_count": null,
+    "evidence_class": "derived",
+    "institution_count": null,
+    "member_count": null,
+    "roster_source_ids": []
+  },
+  "name": "Virgo Collaboration",
+  "notes": [
+    "No member list or leadership is recorded in the Atlas for this collaboration; partner observatories are not researched to Atlas depth."
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:gw-virgo-collaboration",
+    "src:gw-ligo-2007"
+  ],
+  "status": "active",
+  "summary": {
+    "plain": "The scientists who build and run the Virgo detector.",
+    "technical": "Collaboration building and operating Virgo at the European Gravitational Observatory."
+  },
+  "superseded_by": null,
+  "type": "collaboration"
+}

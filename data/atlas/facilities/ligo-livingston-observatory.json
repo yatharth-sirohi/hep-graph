@@ -1,0 +1,80 @@
+{
+  "aliases": [
+    "LIGO Livingston",
+    "LLO"
+  ],
+  "countries": [
+    "US"
+  ],
+  "country": [
+    "US"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "distinct_from": [],
+  "id": "facility:ligo-livingston-observatory",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "label": "observatory",
+      "note": "Dated from the start of site construction.",
+      "quote": "Site construction begins at Hanford and Livingston locations",
+      "sources": [
+        "src:gw-ligo-timeline"
+      ],
+      "start": "1994",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "kind": "astroparticle_observatory",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:gw-ligo-facts"
+      ],
+      "value": "https://www.ligo.caltech.edu/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "LIGO Livingston Observatory",
+  "notes": [
+    "Included as a multimessenger partner (topic:multimessenger-astrophysics): its internal instrumentation is not researched to Atlas depth (HEP_ATLAS_RESEARCH_METHOD.md section 3.2)."
+  ],
+  "operator": {
+    "confidence": "verified",
+    "note": "",
+    "quote": "operated jointly by Caltech and MIT",
+    "sources": [
+      "src:gw-ligo-timeline"
+    ],
+    "value": "LIGO Laboratory (Caltech and MIT)",
+    "verified_at": "2026-12-22"
+  },
+  "operator_ids": [],
+  "operator_text": null,
+  "primary_site_id": "site:ligo-livingston",
+  "related_facility_ids": [],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:gw-ligo-facts",
+    "src:gw-ligo-timeline",
+    "src:gw-advanced-ligo"
+  ],
+  "specs": {},
+  "status": "active",
+  "summary": {
+    "plain": "One of the two LIGO gravitational-wave observatories, in Louisiana.",
+    "technical": "LIGO observatory in Livingston Parish, Louisiana, with a 4 km-arm laser interferometer."
+  },
+  "superseded_by": null,
+  "topic_ids": [
+    "topic:multimessenger-astrophysics"
+  ],
+  "type": "facility"
+}

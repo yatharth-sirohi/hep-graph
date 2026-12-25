@@ -1,0 +1,92 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1602.03837, abstract",
+    "quote": "This is the first direct detection of gravitational waves and the first observation of a binary black hole merger.",
+    "sources": [
+      "src:gw-gw150914"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:ligo-scientific",
+    "collaboration:virgo"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1602.03837, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 11 Feb 2016",
+    "sources": [
+      "src:gw-gw150914"
+    ],
+    "value": "2016-02-11",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:ligo-hanford",
+    "detector:ligo-livingston"
+  ],
+  "distinct_from": [],
+  "experiment_ids": [
+    "experiment:ligo"
+  ],
+  "facility_ids": [
+    "facility:ligo-hanford-observatory",
+    "facility:ligo-livingston-observatory"
+  ],
+  "hepdata": null,
+  "id": "result:ligo-gw150914-black-hole-merger-2016",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:gw-gw150914"
+      ],
+      "value": "https://arxiv.org/abs/1602.03837",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Observation of Gravitational Waves from a Binary Black Hole Merger",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:gw-gw150914"
+    ],
+    "value": "https://arxiv.org/abs/1602.03837",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1602.03837",
+    "url": "https://arxiv.org/abs/1602.03837"
+  },
+  "publication_source_id": "src:gw-gw150914",
+  "published": null,
+  "result_type": "first_detection",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:gw-gw150914"
+  ],
+  "summary": {
+    "plain": "On 14 September 2015 both LIGO detectors felt the same ripple in space, made by two black holes merging. It was the first time a gravitational wave was detected directly.",
+    "technical": "GW150914: black holes of about 36 and 29 solar masses merging at about 410 Mpc; false alarm rate below 1 event per 203 000 years, above 5.1 sigma."
+  },
+  "superseded_by": null,
+  "title": "Observation of Gravitational Waves from a Binary Black Hole Merger",
+  "topic_ids": [
+    "topic:multimessenger-astrophysics"
+  ],
+  "type": "result",
+  "why_it_matters": "It opened gravitational-wave astronomy."
+}

@@ -1,0 +1,192 @@
+{
+  "accelerator_ids": [],
+  "aliases": [
+    "Laser Interferometer Gravitational-Wave Observatory",
+    "Advanced LIGO"
+  ],
+  "beamline_ids": [],
+  "collaboration_ids": [
+    "collaboration:ligo-scientific"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "distinct_from": [],
+  "energy_regime": null,
+  "external": {
+    "greybook": null,
+    "inspire_experiment": null,
+    "wikidata": null
+  },
+  "facility_roles": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "facility_id": "facility:ligo-hanford-observatory",
+      "note": "",
+      "quote": "an observatory on the Hanford site in Washington houses two interferometers",
+      "role": "host",
+      "sources": [
+        "src:gw-ligo-2007"
+      ],
+      "start": "1994",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "facility_id": "facility:ligo-livingston-observatory",
+      "note": "",
+      "quote": "an observatory in Livingston Parish, Louisiana, houses the 4 km-long L1 detector",
+      "role": "host",
+      "sources": [
+        "src:gw-ligo-2007"
+      ],
+      "start": "1994",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "id": "experiment:ligo",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "1994",
+      "label": "construction proposal approved",
+      "note": "",
+      "quote": "National Science Board (NSB) approves LIGO construction proposal",
+      "sources": [
+        "src:gw-ligo-timeline"
+      ],
+      "start": "1990",
+      "status": "approved",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": "2002",
+      "label": "Hanford and Livingston sites built",
+      "note": "The timeline dates this 1994-95.",
+      "quote": "Site construction begins at Hanford and Livingston locations",
+      "sources": [
+        "src:gw-ligo-timeline"
+      ],
+      "start": "1994",
+      "status": "construction",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": "2010",
+      "label": "initial LIGO observing",
+      "note": "The quoted sentence covers several interferometers together.",
+      "quote": "Combinations of these detectors made joint observations from 2002 through 2011",
+      "sources": [
+        "src:gw-gw150914"
+      ],
+      "start": "2002",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": "2015-09",
+      "label": "Advanced LIGO installation",
+      "note": "",
+      "quote": "Initial LIGO operations conclude; Advanced LIGO installation begins at the observatories.",
+      "sources": [
+        "src:gw-ligo-timeline"
+      ],
+      "start": "2010",
+      "status": "upgrade",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "label": "Advanced LIGO (between and during observing runs)",
+      "note": "Fourth observing run began 24 May 2023.",
+      "quote": "Advanced LIGO detects gravitational waves from collision of two black holes",
+      "sources": [
+        "src:gw-ligo-timeline"
+      ],
+      "start": "2015-09",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "key_specs": [
+    {
+      "label": "Arm length",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "4 km",
+        "note": "",
+        "quote": "Two L-shaped detectors with 4 km long vacuum chambers",
+        "sources": [
+          "src:gw-ligo-facts"
+        ],
+        "unit": "km",
+        "value": 4,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "label": "Distance between the two observatories",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "3002 km",
+        "note": "",
+        "quote": "situated 3002 kilometers apart operating in unison",
+        "sources": [
+          "src:gw-ligo-facts"
+        ],
+        "unit": "km",
+        "value": 3002,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
+  "kind": "gravitational_wave",
+  "lineage": [],
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:gw-ligo-facts"
+      ],
+      "value": "https://www.ligo.caltech.edu/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "LIGO",
+  "notes": [
+    "Included as a multimessenger partner (topic:multimessenger-astrophysics): its internal instrumentation is not researched to Atlas depth (HEP_ATLAS_RESEARCH_METHOD.md section 3.2)."
+  ],
+  "physics_goals": [],
+  "schema": "hep-atlas/0.2",
+  "secondary_kinds": [],
+  "sources": [
+    "src:gw-ligo-facts",
+    "src:gw-ligo-timeline",
+    "src:gw-ligo-2007",
+    "src:gw-advanced-ligo",
+    "src:gw-gw150914"
+  ],
+  "status": "active",
+  "summary": {
+    "plain": "LIGO is two giant laser rulers, in Washington and Louisiana, that feel gravitational waves: ripples in space from colliding black holes and neutron stars. It tells particle and light detectors where and when to look.",
+    "technical": "Two 4 km-arm laser interferometers (Hanford and Livingston) detecting gravitational waves; a multimessenger partner of neutrino and gamma-ray observatories."
+  },
+  "superseded_by": null,
+  "topic_ids": [
+    "topic:multimessenger-astrophysics"
+  ],
+  "type": "experiment",
+  "unique_capabilities": []
+}

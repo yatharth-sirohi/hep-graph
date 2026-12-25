@@ -983,6 +983,15 @@ copy, so that one unmirrored part can end at both: ATLAS's inner barrel muon
 layer stops at the two inner end-cap wheels. The named layer must be mirrored
 (`model-bound` otherwise), and only z faces take the sign.
 
+**A38. Gravitational-wave multimessenger partners (2026-12-25).** A26's
+"gravitational-wave observatories stay out of scope" is narrowed: LIGO, Virgo
+and KAGRA have records as multimessenger partners, as section 3.2 of
+`HEP_ATLAS_RESEARCH_METHOD.md` always said. Their internal instrumentation is
+not researched to Atlas depth (arm length, place and history only), and each
+record says so in `notes`. Adds `experiment.kind` `gravitational_wave` and
+technology class `laser_interferometer`; facilities are
+`astroparticle_observatory`.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human

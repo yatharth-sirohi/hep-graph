@@ -1,0 +1,95 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1710.05833, abstract",
+    "quote": "was observed through gravitational waves by the Advanced LIGO and Advanced Virgo detectors.",
+    "sources": [
+      "src:gw-gw170817-multimessenger"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:ligo-scientific",
+    "collaboration:virgo"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1710.05833, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 16 Oct 2017",
+    "sources": [
+      "src:gw-gw170817-multimessenger"
+    ],
+    "value": "2017-10-16",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:ligo-hanford",
+    "detector:ligo-livingston",
+    "detector:virgo"
+  ],
+  "distinct_from": [],
+  "experiment_ids": [
+    "experiment:ligo",
+    "experiment:virgo"
+  ],
+  "facility_ids": [
+    "facility:ligo-hanford-observatory",
+    "facility:ligo-livingston-observatory",
+    "facility:european-gravitational-observatory"
+  ],
+  "hepdata": null,
+  "id": "result:gw170817-multi-messenger-observation-2017",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:gw-gw170817-multimessenger"
+      ],
+      "value": "https://arxiv.org/abs/1710.05833",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Multi-messenger Observations of a Binary Neutron Star Merger",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:gw-gw170817-multimessenger"
+    ],
+    "value": "https://arxiv.org/abs/1710.05833",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1710.05833",
+    "url": "https://arxiv.org/abs/1710.05833"
+  },
+  "publication_source_id": "src:gw-gw170817-multimessenger",
+  "published": null,
+  "result_type": "observation",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:gw-gw170817-multimessenger"
+  ],
+  "summary": {
+    "plain": "On 17 August 2017 LIGO and Virgo caught two neutron stars colliding. A gamma-ray burst arrived about 1.7 seconds later, and telescopes then found the glow of the collision.",
+    "technical": "GW170817 with GRB 170817A and the optical transient AT 2017gfo in NGC 4993 at about 40 Mpc; no neutrino candidates consistent with the source in follow-up searches."
+  },
+  "superseded_by": null,
+  "title": "Multi-messenger Observations of a Binary Neutron Star Merger",
+  "topic_ids": [
+    "topic:multimessenger-astrophysics"
+  ],
+  "type": "result",
+  "why_it_matters": "One cosmic event seen in gravitational waves and in light across the spectrum."
+}

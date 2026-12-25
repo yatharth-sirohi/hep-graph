@@ -1,0 +1,74 @@
+{
+  "aliases": [
+    "LSC"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "distinct_from": [],
+  "formation": {
+    "confidence": "verified",
+    "note": "",
+    "quote": "Founded in 1997, the LSC is currently made up of more than 1000 scientists",
+    "sources": [
+      "src:gw-lsc-about"
+    ],
+    "value": "1997",
+    "verified_at": "2026-12-22"
+  },
+  "host_facility_id": "facility:ligo-hanford-observatory",
+  "host_site_id": "site:ligo-hanford",
+  "id": "collaboration:ligo-scientific",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "label": "collaboration active",
+      "note": "",
+      "quote": "Founded in 1997, the LSC is currently made up of more than 1000 scientists",
+      "sources": [
+        "src:gw-lsc-about"
+      ],
+      "start": "1997",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "leadership": [],
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:gw-lsc-about"
+      ],
+      "value": "https://www.ligo.org/about.php",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "membership": {
+    "as_of": null,
+    "country_count": null,
+    "evidence_class": "derived",
+    "institution_count": null,
+    "member_count": null,
+    "roster_source_ids": []
+  },
+  "name": "LIGO Scientific Collaboration",
+  "notes": [
+    "No member list or leadership is recorded in the Atlas for this collaboration; partner observatories are not researched to Atlas depth."
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:gw-lsc-about",
+    "src:gw-ligo-timeline"
+  ],
+  "status": "active",
+  "summary": {
+    "plain": "The scientists who run and study LIGO, more than a thousand of them.",
+    "technical": "Founded in 1997; more than 1000 scientists from over 100 institutions and 18 countries, according to its own page."
+  },
+  "superseded_by": null,
+  "type": "collaboration"
+}
