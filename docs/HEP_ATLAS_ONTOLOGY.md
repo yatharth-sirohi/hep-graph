@@ -978,7 +978,8 @@ rules for sourced values. It is not a detector model either.
 `data/atlas/models/discovery-top.json` (the top quark) is a second file of this
 type. Its `stages` are printed checkpoints in time order (`date`, `lumi` with
 `lumi_unit`, `result`), each holding only what its paper prints: `events`,
-`counts` (observed beside background), `probability`, `sigma`, `mass_gev` and
+`counts` (observed beside background, with `background_error`, or
+`background_plus` and `background_minus` where they differ), `probability`, `sigma`, `mass_gev` and
 `cross_section_pb` (`value`, `plus`, `minus`, `syst_plus`, `syst_minus`), each
 number held by its quote. `figure` and `caveats` are the words for the page.
 

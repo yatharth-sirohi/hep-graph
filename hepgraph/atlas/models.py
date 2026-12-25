@@ -2185,6 +2185,26 @@ DISCOVERY_TOP_FACTS = {
 }
 
 
+_COUNT_WORDS = ('zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve')
+
+
+def _prints(number, text: str) -> bool:
+    """Whether `text` prints this whole number: 6.8 is not in "16.8" nor in "6.81"; 8 is in "8.0" and "eight"."""
+    whole, _, part = f'{number:.10f}'.rstrip('0').partition('.')
+    tail = rf'\.{part}0*' if part else r'(?:\.0+)?'
+    if re.search(rf'(?<![\d.]){whole}{tail}(?!\.?\d)', text):
+        return True
+    return number in range(1, len(_COUNT_WORDS)) and bool(re.search(rf'\b{_COUNT_WORDS[int(number)]}\b', text.lower()))
+
+
+def _prints_probability(number, text: str) -> bool:
+    """A probability as printed: a percentage, or a power of ten ("2 × 10−6")."""
+    if any(abs(float(p) / 100 - number) < 1e-9 * number for p in re.findall(r'(\d+(?:\.\d+)?)%', text)):
+        return True
+    return any(abs(float(f'{a}e-{b}') - number) < 1e-9 * number
+               for a, b in re.findall(r'(\d+(?:\.\d+)?) × 10−(\d+)', text))
+
+
 def _discovery_top_stage(reader, stage: dict, n: int) -> None:
     def bad(rule: str, key: str, message: str) -> None:
         reader.error(rule, ('stages', n, key), message)
@@ -2193,7 +2213,7 @@ def _discovery_top_stage(reader, stage: dict, n: int) -> None:
         return _number(value) and value > 0
 
     def quoted(number, key: str) -> None:
-        if f'{number:g}' not in _text(stage.get(key)):
+        if not _prints(number, _text(stage.get(key))):
             bad('model-quote', key, f'`{key}` must hold {number:g}')
 
     if not re.fullmatch(r'\d{4}-\d{2}', _text(stage.get('date'))):
@@ -2202,6 +2222,8 @@ def _discovery_top_stage(reader, stage: dict, n: int) -> None:
         bad('model-dimension', 'lumi', 'a checkpoint needs a positive `lumi` and its `lumi_unit`')
     else:
         quoted(stage['lumi'], 'lumi_quote')
+        if stage['lumi_unit'].replace('^-', '−') not in _text(stage.get('lumi_quote')):
+            bad('model-quote', 'lumi_quote', '`lumi_quote` must hold the unit')
     for key in ('result', 'result_quote'):
         if not _text(stage.get(key)):
             bad('model-quote', key, f'a checkpoint needs `{key}`')
@@ -2211,8 +2233,8 @@ def _discovery_top_stage(reader, stage: dict, n: int) -> None:
         else:
             quoted(stage['sigma'], 'sigma_quote')
     if 'probability' in stage and not (positive(stage['probability']) and stage['probability'] < 1
-                                       and _text(stage.get('probability_quote'))):
-        bad('model-dimension', 'probability', 'a probability is between 0 and 1 and has `probability_quote`')
+                                       and _prints_probability(stage['probability'], _text(stage.get('probability_quote')))):
+        bad('model-dimension', 'probability', 'a probability is between 0 and 1 and `probability_quote` holds it')
     if 'events' in stage:
         if not positive(stage['events']):
             bad('model-dimension', 'events', '`events` is a positive number')
@@ -2222,16 +2244,16 @@ def _discovery_top_stage(reader, stage: dict, n: int) -> None:
         if not (positive(row.get('observed')) and positive(row.get('background')) and _text(row.get('label'))):
             bad('model-dimension', 'counts', 'a count has `label`, `observed` and `background`')
         else:
-            quoted(row['observed'] if row['observed'] > 12 else row['background'], 'counts_quote')
-            quoted(row['background'], 'counts_quote')
+            for key in ('observed', 'background', 'background_error', 'background_plus', 'background_minus'):
+                if row.get(key) is not None:
+                    quoted(row[key], 'counts_quote')
     for key in ('mass_gev', 'cross_section_pb'):
         if key not in stage:
             continue
         got = stage[key]
         if not (isinstance(got, dict) and all(positive(got.get(k)) for k in ('value', 'plus', 'minus'))):
             bad('model-dimension', key, f'`{key}` needs a positive `value`, `plus` and `minus`')
-        elif not all(f'{got[k]:g}' in _text(got.get('quote')) or f'{got[k]:.2f}' in _text(got.get('quote'))
-                     for k in ('value', 'plus', 'minus', 'syst_plus', 'syst_minus') if k in got):
+        elif not all(_prints(got[k], _text(got.get('quote'))) for k in ('value', 'plus', 'minus', 'syst_plus', 'syst_minus') if k in got):
             bad('model-quote', key, f'the `quote` of `{key}` must hold its numbers')
 
 

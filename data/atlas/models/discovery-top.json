@@ -186,6 +186,8 @@
         {
           "background": 0.56,
           "background_error": null,
+          "background_minus": 0.13,
+          "background_plus": 0.25,
           "label": "dilepton events",
           "observed": 2
         },
@@ -285,6 +287,7 @@
       "locator": "arXiv:hep-ex/9503002, text, combined probability",
       "lumi": 67,
       "lumi_approx": false,
+      "lumi_locator": "arXiv:hep-ex/9503002, abstract",
       "lumi_quote": "We establish the existence of the top quark using a 67 pb−1 data sample",
       "lumi_unit": "pb^-1",
       "lumi_up_to": false,
@@ -473,13 +476,15 @@
       "locator": "arXiv:hep-ex/0101036, abstract",
       "lumi": 105.1,
       "lumi_approx": false,
+      "lumi_locator": "arXiv:hep-ex/0101036, section III",
       "lumi_quote": "integrated luminosity of 105.1 ±4.0 pb−1",
       "lumi_unit": "pb^-1",
       "lumi_up_to": false,
       "note": "",
       "quote": "we combine these results with those from other tt̄ decay channels and obtain σtt̄ = 6.5 +1.7 −1.4 pb.",
       "result": "cross section 6.5 +1.7 −1.4 pb (for a mass of 175 GeV)",
-      "result_quote": "we combine these results with those from other tt̄ decay channels and obtain σtt̄ = 6.5 +1.7 −1.4 pb.",
+      "result_locator": "arXiv:hep-ex/0101036, section XVI",
+      "result_quote": "In all channels the acceptances are calculated with Mtop = 175 GeV/c2. The resulting combined tt̄ production cross section is σtt̄ = 6.5 +1.7 −1.4 pb",
       "sources": [
         "src:cdf-top-cross-section-arxiv-2001"
       ],
@@ -534,7 +539,7 @@
         "quote": "the resulting preliminary Tevatron average mass of the top quark is Mt = 174.34 ± 0.64 GeV/c2",
         "value": 174.34
       },
-      "note": "",
+      "note": "The paper names Run I and Run II, not their energies: 1.8 TeV is printed in the 1994 to 2001 papers here and 1.96 TeV in the 2013 one.",
       "quote": "the resulting preliminary Tevatron average mass of the top quark is Mt = 174.34 ± 0.64 GeV/c2",
       "result": "mass 174.34 ± 0.64 GeV (preliminary)",
       "result_quote": "the resulting preliminary Tevatron average mass of the top quark is Mt = 174.34 ± 0.64 GeV/c2",

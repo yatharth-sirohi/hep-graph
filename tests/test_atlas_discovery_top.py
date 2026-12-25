@@ -48,6 +48,14 @@ def test_the_file_validates() -> None:
     lambda d: d["stages"][1].update(probability=2),
     lambda d: d["stages"][1]["mass_gev"].update(value=175),
     lambda d: d["stages"][2]["counts"][0].update(background=3.9),
+    lambda d: d["stages"][0]["counts"][0].update(observed=9),   # printed as a word
+    lambda d: d["stages"][0]["counts"][0].update(background_plus=0.35),
+    lambda d: d["stages"][1]["counts"][2].update(observed=7),   # small counts are checked too
+    lambda d: d["stages"][1]["counts"][0].update(background_error=2.0001),
+    lambda d: d["stages"][1].update(sigma=8),                   # a digit of 4.8 is not the number
+    lambda d: d["stages"][1].update(probability=2e-6),
+    lambda d: d["stages"][0].update(probability=0.0027),
+    lambda d: d["stages"][6].update(lumi_unit="pb^-1"),
     lambda d: d["stages"][2].pop("date"),
     lambda d: d["stages"][3].pop("result"),
 ])
@@ -77,6 +85,12 @@ def test_the_1995_numbers_match_the_atlas_records() -> None:
     for slug, stage in (("cdf-top-quark-observation-1995", "cdf-1995"), ("d0-top-quark-observation-1995", "d0-1995")):
         record = json.loads((DATA / "results" / f"{slug}.json").read_text(encoding="utf-8"))
         assert f"{STAGES[stage]['sigma']:g}" in record["significance"]["value"]
+
+
+def test_the_model_page_does_not_take_it_for_a_detector() -> None:
+    loader = (ROOT / "static" / "atlas" / "js" / "loader.js").read_text(encoding="utf-8")
+    refused = loader.split("export async function getModel(slug)")[1].split(".includes(slug)")[0]
+    assert "'discovery-top'" in refused
 
 
 NODE_SCRIPT = r"""
