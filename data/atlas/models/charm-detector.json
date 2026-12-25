@@ -1,0 +1,85 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cdhs-hep-ex9707015"
+    ],
+    "text": "One part, not the whole detector: a single marble plate of the 78 in the CHARM calorimeter."
+  },
+  "detector_id": "detector:charm-detector",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the plate"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3 m",
+          "locator": "arXiv:hep-ex/9707015, section on the CHARM experiment",
+          "note": "One marble plate of the 78, not the whole calorimeter.",
+          "quote": "The calorimeter consisted of 78 marble plates (CaCO3 ) of dimension 3 m×3 m× 8 cm.",
+          "sources": [
+            "src:cdhs-hep-ex9707015"
+          ],
+          "unit": "m",
+          "value": 3,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "8 cm",
+          "locator": "arXiv:hep-ex/9707015, section on the CHARM experiment",
+          "note": "One marble plate of the 78, not the whole calorimeter.",
+          "quote": "The calorimeter consisted of 78 marble plates (CaCO3 ) of dimension 3 m×3 m× 8 cm.",
+          "sources": [
+            "src:cdhs-hep-ex9707015"
+          ],
+          "unit": "cm",
+          "value": 8,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3 m",
+          "locator": "arXiv:hep-ex/9707015, section on the CHARM experiment",
+          "note": "One marble plate of the 78, not the whole calorimeter.",
+          "quote": "The calorimeter consisted of 78 marble plates (CaCO3 ) of dimension 3 m×3 m× 8 cm.",
+          "sources": [
+            "src:cdhs-hep-ex9707015"
+          ],
+          "unit": "m",
+          "value": 3,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "plate",
+      "name": "One marble plate",
+      "role": "target_volume",
+      "shape": "box",
+      "what": "A slab of marble. Neutrinos strike nuclei in it, and counters and tubes between the slabs record the particles that come out."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The other 77 plates, counters and tubes",
+      "reason": "The length of the whole calorimeter is not given here."
+    },
+    {
+      "name": "Magnetised iron frames and muon spectrometer",
+      "reason": "This model shows one plate only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "charm-detector",
+  "template": "plane-stack",
+  "type": "detector_model"
+}
