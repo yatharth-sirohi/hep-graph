@@ -516,8 +516,10 @@ export function createMatcher(entries, related = new Map(), hints = {}) {
       return spread(ordered, words).slice(0, limit).map((s) => ({ entry: s.row.entry, via: s.via }));
     }
     const any = rows.filter((row) => row.entry.kind !== 'Page').map((row) => score(row, relaxed, null)).filter(Boolean);
+    // A record named by one of the words ("how deep is SNOLAB") is what the question is about.
+    const named = (s) => Number(s.row.ownKeys.some((key) => words.includes(key)));
     const some = any
-      .sort((a, b) => b.count - a.count || byRank(a, b))
+      .sort((a, b) => named(b) - named(a) || b.count - a.count || byRank(a, b))
       .slice(0, limit)
       .map((s) => ({ entry: s.row.entry, via: s.via }));
     // Said to the reader: none of these holds every word (search.js).

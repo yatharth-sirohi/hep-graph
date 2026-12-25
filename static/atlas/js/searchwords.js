@@ -77,7 +77,7 @@ const SETTING_WORDS = [
   [/\b(?:in|down) (?:a )?mines?\b/, ['mine']],
   [/\bunder (?:the )?(?:sea|ocean|water)\b|\bunderwater\b/, ['sea', 'lake']],
   [/\bin (?:outer )?space\b|\bspace station\b/, ['space']],
-  [/\bunder (?:the )?ice\b/, ['ice']],
+  [/\bunder (?:the )?ice\b/, ['under ice']],
 ];
 // The word that says what kind of thing is wanted, and the records that are that.
 const KINDS = [
@@ -131,14 +131,25 @@ export function createHints(atlas, results, entries) {
   // A mine is a site whose own name, or whose underground laboratory's, says so.
   const inMine = (s) => s.setting === 'underground'
     && /\bmine\b/i.test([s.name, facilities[s.facility_id]?.name, ...(s.aliases || []), facilities[s.facility_id]?.summary?.text ?? facilities[s.facility_id]?.summary].join(' '));
-  const siteAt = (id, siteId) => { const s = sites[siteId]; if (s) at(id, [s.country], [s.setting, inMine(s) ? 'mine' : null]); };
+  // Under the ice is a site on ice with a depth: the telescopes that stand on the polar plateau are not.
+  const underIce = (s) => s.setting === 'ice' && s.depth;
+  const siteAt = (id, siteId, onTop = false) => {
+    const s = sites[siteId];
+    if (s) at(id, [s.country], [s.setting, inMine(s) ? 'mine' : null, underIce(s) && !onTop ? 'under ice' : null]);
+  };
   for (const site of Object.values(sites)) siteAt(site.id, site.id);
   for (const facility of Object.values(facilities)) {
     at(facility.id, [facility.countries || [], facility.country || []]);
-    for (const id of facility.site_ids || []) siteAt(facility.id, id);
+    // Its setting is that of its main site: a far detector in a mine does not put its laboratory there.
+    for (const id of facility.site_ids || []) {
+      if (!facility.primary_site_id || id === facility.primary_site_id) siteAt(facility.id, id);
+      else at(facility.id, [sites[id]?.country]);
+    }
   }
   for (const detector of Object.values(detectors)) {
-    for (const placement of detector.placements || []) siteAt(detector.id, placement.site_id);
+    // An air-shower array (IceTop) lies on the surface above the array that shares its site.
+    const onTop = (detector.technology_classes || []).includes('air_shower_array');
+    for (const placement of detector.placements || []) siteAt(detector.id, placement.site_id, onTop);
   }
   for (const accelerator of Object.values(table('accelerators'))) {
     siteAt(accelerator.id, accelerator.site_id);
@@ -223,8 +234,9 @@ export function createHints(atlas, results, entries) {
   function subjectQuestion(words) {
     if (words.length < 2 || !/^(?:detectors?|experiments?)$/.test(words[words.length - 1])) return null;
     const subject = words.slice(0, -1).join(' ');
+    const plain = (name) => name.toLowerCase().replace(/ physics$/, '').replace(/s$/, ''); // "higgs" is "Higgs physics"
     const topic = Object.values(table('topics')).find((t) => [t.name, ...(t.aliases || [])]
-      .some((n) => n.toLowerCase().replace(/s$/, '') === subject.replace(/s$/, '')));
+      .some((n) => plain(n) === plain(subject)));
     if (!topic) return null;
     const under = new Set([topic.id]);
     for (let grew = true; grew;) {

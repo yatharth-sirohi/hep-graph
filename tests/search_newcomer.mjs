@@ -144,6 +144,12 @@ export const QUERIES = [
   ['discoveries in the 1970s', [r('gargamelle*'), r('mark*'), r('aubert*'), r('herb*')]],
   // a broad word
   ['Sun', [t('solar-neutrinos')]], ['universe', [t('cosmology')]], ['synchrotron', ['term:synchrotron']], ['muons', [v('plot/muon-g-2')]],
+  // the checker's own, in the same patterns
+  ['how deep is SNOLAB', SNOLAB], ['can I visit CERN', CERN], ['is the LHC dangerous', LHC], ['where is Fermilab', FNAL], ['what is the Tevatron', [a('fermilab-tevatron')]],
+  ['who discovered the top quark', [r('cdf-top*'), r('d0-top*')]], ['what is a calorimeter', ['term:calorimeter']], ['cross section', ['term:cross-section']], ['5 sigma', ['term:significance-sigma']],
+  ['neutrino detector', [t('neutrino-physics'), ...SK, ...ICECUBE]], ['neutrino experiments', [t('neutrino-physics'), ...SK, ...ICECUBE]], ['higgs experiments', [t('higgs-physics'), ...ATLAS, ...CMS]],
+  ['detectors in Canada', [d('sno'), d('sno-plus'), d('deap-3600')]], ['labs in Germany', [f('desy'), f('gsi-fair')]], ['experiments in Antarctica', ICECUBE], ['detectors under the ice', ICECUBE],
+  ['1995', [r('cdf-top*'), r('d0-top*')]], ['1956', [r('cowan-reines*')]], ['discoveries in the 1990s', [r('cdf-top*'), r('sk-atmos*')]], ['centre of mass', [v('energy-frontier'), 'term:centre-of-mass-energy']],
 ];
 
 const matches = (id, target) => (target.endsWith('*') || target.includes('*')

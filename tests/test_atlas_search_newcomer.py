@@ -143,6 +143,7 @@ const search = await load(process.argv[2]);
 const ids = (q) => search(q, 40).map((r) => r.entry.id);
 console.log(JSON.stringify({
   partial: Object.fromEntries(['newest experiments', 'LHC', 'detectors in Japan'].map((q) => [q, !!search(q, 5).partial])),
+  ice: ids('detectors under the ice'), mine: ids('labs in a mine'), named: ids('how deep is SNOLAB')[0],
   space: ids('in space'), italy: ids('labs in Italy'), y2015: ids('2015').slice(0, 5),
 }));
 """
@@ -163,6 +164,19 @@ def answers(tmp_path_factory: pytest.TempPathFactory) -> dict:
 
 def test_a_list_of_some_of_the_words_is_marked_as_such(answers: dict) -> None:
     assert answers["partial"] == {"newest experiments": True, "LHC": False, "detectors in Japan": False}
+
+
+def test_a_partial_list_leads_with_the_record_a_word_names(answers: dict) -> None:
+    assert answers["named"] == "facility:snolab"
+
+
+def test_under_the_ice_and_in_a_mine_leave_out_what_stands_elsewhere(answers: dict) -> None:
+    assert "detector:icecube" in answers["ice"]
+    # IceTop and the microwave telescopes stand on the ice.
+    assert not {"detector:icetop", "detector:spt", "detector:bicep3"} & set(answers["ice"])
+    # Only the far detector of ESSnuSB is planned in a mine, not the laboratory in Lund.
+    assert "facility:boulby-underground-laboratory" in answers["mine"]
+    assert "facility:european-spallation-source" not in answers["mine"]
 
 
 def test_nothing_in_space_is_said_as_nothing(answers: dict) -> None:
