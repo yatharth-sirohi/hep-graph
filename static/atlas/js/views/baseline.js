@@ -206,7 +206,7 @@ export async function mount(ctx) {
       for (const place of point.places) group.append(shape(point, place, place === point.main, chosen));
       group.addEventListener('click', (event) => { event.stopPropagation(); choose(point.slug); });
       marks.append(group);
-      const side = (narrow.matches && point.slug === 'nomad' && !chosen) ? null : LABELLED[point.slug] || (chosen ? (x(point.energy.typical) > W * 0.6 ? 'l' : 'r') : null);
+      const side = (narrow.matches && point.slug === 'nomad' && !chosen) ? null : LABELLED[point.slug] || (chosen ? (W - x(point.energy.typical) < 75 ? 'l' : 'r') : null);
       if (side && !(hidden(point) && !chosen)) {
         words.append(s('text', {
           class: `bl-name${chosen ? ' bl-chosen' : ''}`, x: x(point.energy.typical) + (side === 'r' ? 9 : -9),
