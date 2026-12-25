@@ -98,7 +98,10 @@
         "unit": ""
       },
       "y": {
-        "domain": null,
+        "domain": [
+          0.001,
+          10000
+        ],
         "kind": "log",
         "label": "Δm²₄₁ (eV²)",
         "offset": 0,
