@@ -39,16 +39,16 @@
     "approx": true,
     "confidence": "uncertain",
     "dimension": "depth_mwe",
-    "display": "2000 m water equivalent",
-    "locator": "arXiv:astro-ph/0509080, Sec. 'YangYang Underground Laboratory'",
-    "note": "KIMS 2006 (A6 muon flux 2.7e-7 /cm2/s, 'consistent with 2000 m'); the KIMS 2016 axion paper says 2400 m.w.e. and the COSINE-100 2025 paper says approximately 1,800 m.w.e. (A5 flux 3.8e-7 /cm2/s). Three values are in the literature; none is adjudicated here.",
-    "quote": "which is consistent with the water equivalent depth of 2000 m",
+    "display": "about 1,800 m.w.e.",
+    "locator": "arXiv:2409.13226, description of the COSINE-100 setup",
+    "note": "The COSINE-100 collaboration's figure for its own room in the A5 tunnel, where the muon flux on this record was measured. The KIMS 2006 paper gives 2000 m for the A6 tunnel, from the lower flux measured there (2.7e-7 /cm2/s), and the KIMS 2016 axion paper says 2400 m.w.e. The papers do not agree.",
+    "quote": "located underground at a water-equivalent depth of approximately 1,800 meters",
     "sources": [
-      "src:kims-first-limit-2006"
+      "src:cosine-100-full-dataset-annual-modulation-2025"
     ],
     "unit": "m.w.e.",
-    "value": 2000,
-    "verified_at": "2026-10-26"
+    "value": 1800,
+    "verified_at": "2026-12-22"
   },
   "facility_id": "facility:yangyang-underground-laboratory",
   "id": "site:y2l-yangyang",
@@ -60,7 +60,7 @@
     "confidence": "verified",
     "dimension": "muon_flux",
     "display": "(3.795 ± 0.003 stat. ± 0.110 syst.) × 10⁻⁷ cm⁻² s⁻¹",
-    "locator": "arXiv:2005.13672, muon flux measurement",
+    "locator": "arXiv:2005.13672, section 2 (Muon flux at Y2L)",
     "note": "Measured with the COSINE-100 muon counters over 952 days, September 2016 to July 2019. The paper writes 37.95 × 10⁻⁴ muons per second per square metre, which is 3.795 × 10⁻⁷ cm⁻² s⁻¹. Measured at the COSINE-100 room; the KIMS 2006 paper gives 2.7 × 10⁻⁷ cm⁻² s⁻¹ in another tunnel (A6).",
     "quote": "we measured the average muon flux (Iµ0 ) at Y2L as 37.95 ± 0.03stat. ± 1.10syst. × 10−4 muons/(s· m2 )",
     "sources": [
@@ -83,6 +83,7 @@
   "schema": "hep-atlas/0.2",
   "setting": "underground",
   "sources": [
+    "src:cosine-100-full-dataset-annual-modulation-2025",
     "src:cosine-100-initial-performance-2018",
     "src:cup-ibs-underground-labs",
     "src:kims-first-limit-2006",

@@ -111,6 +111,8 @@ def test_every_laboratory_with_a_flux_and_both_depths_is_offered(result, atlas):
     # Sanford's metres are its depth of rock; its record has no `depth`
     assert result["sites"]["surf-davis-campus-lz"]["depthM"] == atlas["sites"]["site:surf-davis-campus-lz"]["depth_rock"]["value"]
     assert "Super-Kamiokande" in result["picker"] and "Sanford Lab" in result["picker"]
+    # Yangyang's flux and depth are both the COSINE-100 room's (A5), not the A6 tunnel's 2000 m
+    assert result["sites"]["y2l-yangyang"]["depthMwe"] == 1800
     assert not any(s.startswith("double-chooz") for s in want), "no metres of rock are recorded"
     assert result["picker"].count("Gran Sasso") == 1 and not any("Hall" in n for n in result["picker"])
     assert all(site["depthMwe"] > 860 for site in result["sites"].values())
@@ -159,14 +161,15 @@ def test_the_notes_appear_where_they_apply(result):
 
 
 def test_a_lift_is_claimed_only_for_a_mine_with_a_shaft(result):
-    lifts = sorted(s for s, site in result["sites"].items() if "mine lift" in site["access"])
+    lifts = sorted(s for s, site in result["sites"].items() if "go down by a mine lift" in site["access"])
     assert lifts == ["boulby-mine", "snolab-underground-lab", "soudan-minos-far-detector", "surf-davis-campus-lz",
-                     "wipp-surface-campus", "yemilab-handuk"]
+                     "wipp-surface-campus"]
     assert all("not a real lift" in site["access"] for s, site in result["sites"].items() if s not in lifts)
     access = {s: site["access"] for s, site in result["sites"].items()}
     assert access["snolab-underground-lab"].endswith("2039 m (detector vessel centre)."), "the detector's depth, not the lift's"
     assert access["surf-davis-campus-lz"].endswith("The depth on record: ~1480 m.")
     assert "tunnel" not in access["juno-jiangmen-underground-lab"], "its records describe shafts"
+    assert "part of the way" in access["yemilab-handuk"], "its shaft is 627 m deep; a tunnel leads on"
     assert result["clamp"] == [0, 6000, 0, 860]
 
 

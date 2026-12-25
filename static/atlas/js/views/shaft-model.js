@@ -40,7 +40,7 @@ const SAME_LAB = { 'lngs-hall-b': 'lngs-hall-a', 'lngs-hall-c': 'lngs-hall-a' };
 // The laboratories whose own record says a mine that is entered by shaft, and no mountain above.
 // Every other one is described as reached by road or tunnel: no lift is claimed for it.
 const LIFT_SITES = new Set(['boulby-mine', 'snolab-underground-lab', 'soudan-minos-far-detector', 'surf-davis-campus-lz',
-  'wipp-surface-campus', 'yemilab-handuk']);
+  'wipp-surface-campus']);
 
 /** The site's full name; WIPP's record is named for its surface campus, which is not where the ride goes. */
 export const placeName = (record) => record.name.replace(' surface campus', '');
@@ -170,13 +170,18 @@ export function siteNotes(site) {
   return notes;
 }
 
-// JUNO's own records describe a sloping and a vertical shaft, so neither sentence fits it.
-const OTHER_ACCESS = new Set(['juno-jiangmen-underground-lab']);
+// Neither sentence fits these: JUNO's own records describe a sloping and a vertical shaft, and Yemilab's
+// a lift that stops hundreds of metres above the laboratory, so no shaft is drawn down to either.
+const NOT_A_LIFT = 'The ride shows the rock above this laboratory, not a real lift.';
+const OTHER_ACCESS = {
+  'juno-jiangmen-underground-lab': NOT_A_LIFT,
+  'yemilab-handuk': `A mine lift goes part of the way down; a sloping tunnel leads on to the laboratory. ${NOT_A_LIFT}`,
+};
 
 /** How people get down, claimed only where the record says so. The recorded depth can be that of
  * the detector and not of the lift's last stop (SNOLAB), so the lift itself is given no depth. */
 export function accessText(site) {
-  if (OTHER_ACCESS.has(site.slug)) return 'The ride shows the rock above this laboratory, not a real lift.';
+  if (OTHER_ACCESS[site.slug]) return OTHER_ACCESS[site.slug];
   if (!LIFT_SITES.has(site.slug)) {
     return 'People reach this laboratory by road or tunnel. The ride shows the rock above it, not a real lift.';
   }
