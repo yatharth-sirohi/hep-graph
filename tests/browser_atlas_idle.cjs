@@ -151,9 +151,8 @@ function counters() {
     assert.ok(moved.length >= 3, `markers to judge the movement by: ${moved.length}`);
     return moved[Math.floor(moved.length / 2)];
   }
-  /** Drags the globe `dx` px sideways, from a point of the stage with no marker on it, and waits for
-   * it to come to rest; returns where the markers then are. */
-  async function drag(page, dx) {
+  /** A point near the middle of the stage with nothing but the globe's canvas under it. */
+  async function bareSpot(page) {
     const at = await page.evaluate(() => {
       const canvas = document.querySelector("#globe-container canvas");
       const box = canvas.getBoundingClientRect();
@@ -165,8 +164,13 @@ function counters() {
       }
       return null;
     });
-    assert.ok(at, "a point of the globe with no marker on it, to drag from");
-    const [x, y] = at;
+    assert.ok(at, "a point of the globe with no marker on it");
+    return at;
+  }
+  /** Drags the globe `dx` px sideways, from a point of the stage with no marker on it, and waits for
+   * it to come to rest; returns where the markers then are. */
+  async function drag(page, dx) {
+    const [x, y] = await bareSpot(page);
     await page.mouse.move(x, y);
     await page.mouse.down();
     await page.mouse.move(x + dx / 2, y, { steps: 4 });
@@ -258,10 +262,12 @@ function counters() {
     assert.ok(seen.raf <= REST_PAGE_FRAMES, `animation frames of the whole page in ${WINDOW_MS} ms: ${seen.raf} (at most ${REST_PAGE_FRAMES})`);
     console.log(`  first screen at rest: globe ${seen.globe}, page ${seen.raf} frames in ${WINDOW_MS} ms`);
 
-    const box = await page.locator("#globe-container canvas").boundingBox();
+    // The pointer goes to bare globe in one step, so no marker's hover is what wakes it; the wheel
+    // then turns with the pointer where it is.
+    const [x, y] = await bareSpot(page);
     const wakes = [
-      ["a wheel turn", async () => { await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.mouse.wheel(0, -240); }],
-      ["the pointer moving over the stage", async () => { await page.mouse.move(box.x + box.width / 2 + 40, box.y + box.height / 2 + 30, { steps: 3 }); }],
+      ["the pointer moving onto the globe", async () => { await page.mouse.move(x, y); }],
+      ["a wheel turn", async () => { await page.mouse.wheel(0, -240); }],
       ["a year on the timeline", async () => { await page.locator('#timeline-bar input[type="range"]').first().focus(); await page.keyboard.press("ArrowLeft"); }],
       ["a narrower window", async () => { await page.setViewportSize({ width: 1200, height: 800 }); }],
     ];
