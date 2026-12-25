@@ -1,0 +1,91 @@
+{
+  "configuration": {
+    "sources": [
+      "src:hadron2-na38-jpsi-o-u-plb-1989-lip",
+      "src:hadron2-na38-jpsi-o-u-zpc-1988-lip"
+    ],
+    "text": "One part, not the whole detector: the electromagnetic calorimeter of the oxygen-uranium runs, as described in 1988 and 1989."
+  },
+  "detector_id": "detector:na38",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the calorimeter"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "12 cm",
+          "locator": "Z. Phys. C 38 (1988) 117, section 2.2",
+          "note": "",
+          "quote": "The 12 cm long compact calorimeter has an outer",
+          "sources": [
+            "src:hadron2-na38-jpsi-o-u-zpc-1988-lip"
+          ],
+          "unit": "cm",
+          "value": 12,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.2 cm",
+          "locator": "Phys. Lett. B 220 (1989) 471, description of the electromagnetic calorimeter",
+          "note": "The 1988 paper gives a central hole of 2.5 cm in diameter.",
+          "quote": "lengths) converter has an outer radius of 12 cm and an inner radius of 1.2 cm.",
+          "sources": [
+            "src:hadron2-na38-jpsi-o-u-plb-1989-lip"
+          ],
+          "unit": "cm",
+          "value": 1.2,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "12 cm",
+          "locator": "Phys. Lett. B 220 (1989) 471, description of the electromagnetic calorimeter",
+          "note": "",
+          "quote": "lengths) converter has an outer radius of 12 cm and an inner radius of 1.2 cm.",
+          "sources": [
+            "src:hadron2-na38-jpsi-o-u-plb-1989-lip"
+          ],
+          "unit": "cm",
+          "value": 12,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "em-calorimeter",
+      "name": "Electromagnetic calorimeter",
+      "role": "em_calorimeter",
+      "shape": "tube",
+      "what": "Scintillating fibres in lead measure the energy of photons and electrons made in the collisions."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Toroid magnet and wire chambers",
+      "reason": "The papers read give no overall size."
+    },
+    {
+      "name": "Hadron absorber",
+      "reason": "Its length is given, but no width."
+    },
+    {
+      "name": "Uranium target and beam counters",
+      "reason": "Small parts, not drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "na38",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

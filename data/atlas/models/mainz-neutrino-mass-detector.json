@@ -1,0 +1,56 @@
+{
+  "configuration": {
+    "sources": [
+      "src:mainz-neutrino-mass-hep-ex0210050",
+      "src:mainz-neutrino-mass-hep-ex0412056"
+    ],
+    "text": "The Mainz spectrometer vessel. The frozen tritium source and the electron detector at either side of it are not drawn."
+  },
+  "detector_id": "detector:mainz-neutrino-mass-detector",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the spectrometer vessel"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "from_spec": "diameter"
+        },
+        "length": {
+          "from_spec": "main_spectrometer_length"
+        }
+      },
+      "id": "spectrometer",
+      "name": "Spectrometer vessel",
+      "role": "support",
+      "shape": "tube",
+      "what": "An electric filter in vacuum: only the most energetic electrons from decaying tritium get through to the detector."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Tritium source",
+      "reason": "No size of its solenoid is given."
+    },
+    {
+      "name": "Electron detector",
+      "reason": "No size of its solenoid is given."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "size_note": {
+    "locator": "section 3, Fig. 3 caption",
+    "quote": "The distance between source and detector is about 6 m",
+    "sources": [
+      "src:mainz-neutrino-mass-hep-ex0412056"
+    ],
+    "text": "The whole set-up, from the tritium source to the detector, is longer: about 6 m."
+  },
+  "slug": "mainz-neutrino-mass-detector",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}
