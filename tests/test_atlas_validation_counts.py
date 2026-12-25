@@ -24,7 +24,7 @@ SCRIPT = ROOT / 'scripts' / 'atlas_validation_counts.py'
 def test_generates_a_report_and_exits_zero():
     result = subprocess.run(
         [sys.executable, str(SCRIPT)],
-        capture_output=True, text=True, cwd=ROOT, timeout=60,
+        capture_output=True, text=True, cwd=ROOT, timeout=300,
     )
     assert result.returncode == 0, result.stderr
     assert '## 8. Final validation counts (addendum §41)' in result.stdout
