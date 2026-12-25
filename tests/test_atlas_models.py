@@ -1660,7 +1660,8 @@ def test_the_spheres_of_sno_and_kamland_nest(atlas, slug, order):
 
 
 FLAGSHIP_MODELS = ("atlas", "cms", "alice", "lhcb", "super-kamiokande", "juno", "dune-far-detector-1", "lz",
-                   "nova-far-detector", "icecube", "katrin", "pierre-auger-observatory", "sno", "kamland")
+                   "nova-far-detector", "icecube", "katrin", "pierre-auger-observatory", "sno", "kamland", "borexino",
+                   "daya-bay-antineutrino-detectors")
 
 
 def _shells(atlas) -> dict:
@@ -1682,7 +1683,7 @@ def _quotes(node, detector):
 
 
 def test_flagships_and_shell_count(atlas):
-    """The twelve flagships and the two later ones (SNO, KamLAND) are layered; every other
+    """The twelve flagships and the later walk-ins are layered; every other
     model says what it draws, and at least 100 draw the whole detector, its outermost structure or its main sensitive volume. A
     shell of one part is not counted (DECISIONS 27)."""
     assert [atlas.models[slug]["level"] for slug in FLAGSHIP_MODELS] == ["layered"] * len(FLAGSHIP_MODELS)
