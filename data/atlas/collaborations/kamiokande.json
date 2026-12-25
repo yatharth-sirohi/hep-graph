@@ -1,6 +1,7 @@
 {
   "aliases": [
-    "Kamiokande-II Collaboration"
+    "Kamiokande-II Collaboration",
+    "Kamiokande-III Collaboration"
   ],
   "coverage": {
     "researched": "partial",
@@ -23,10 +24,10 @@
   "intervals": [
     {
       "confidence": "approximate",
-      "end": "1986-12",
+      "end": "1995-02",
       "label": "collaboration active",
       "locator": "Super-Kamiokande history page, entry “Jul. 1983”",
-      "note": "Dates are the experiment's operating period, a bound on the collaboration's life, not a formation date (none was found).",
+      "note": "The start is the start of the experiment and the end the last solar-neutrino data taken (Fukuda et al. 1996): a bound on the collaboration's life, not a formation date.",
       "quote": "The Kamiokande experiment was launched to test the Grand Unified Theory of particle physics by searching for proton decay.",
       "sources": [
         "src:sk-history-page"
@@ -38,14 +39,14 @@
     {
       "confidence": "approximate",
       "end": null,
-      "label": "Kamiokande-II phase",
-      "locator": "Super-Kamiokande history page, entry “Dec. 1986”",
-      "note": "Follows the experiment's interval of the same dates; a bound on the collaboration's life.",
-      "quote": "Dec. 1986 Kamiokande modified its detector to observe solar neutrinos.",
+      "label": "data taking ended",
+      "locator": "neutrino mixing listings, footnote on FUKUDA 96",
+      "note": "Start is the last data taking used in the final solar-neutrino paper.",
+      "quote": "Kamiokande II and III from January 1987 through February 1995",
       "sources": [
-        "src:sk-history-page"
+        "src:collab-kamiokande-pdg-mixing-2016"
       ],
-      "start": "1986-12",
+      "start": "1995-02",
       "status": "completed",
       "verified_at": "2026-12-22"
     }
