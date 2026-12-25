@@ -74,6 +74,12 @@ export function buildRows(set, bundles, data) {
       }
     }
   }
+  // Where one paper gives several values, each says which it is.
+  for (const row of rows) {
+    const others = rows.filter((o) => o !== row && o.name === row.name);
+    const same = others.some((o) => o.point.definition === row.point.definition);
+    row.which = others.length ? (same && row.point.channel) || row.point.definition || '' : '';
+  }
   return rows.sort((a, b) => (a.year - b.year) || a.id.localeCompare(b.id));
 }
 
@@ -135,7 +141,7 @@ export function curve(row, s = 1, steps = 60) {
   });
 }
 
-export const CSV_HEADER = ['row', 'id', 'name', 'first_public', 'unit', 'value',
+export const CSV_HEADER = ['row', 'id', 'name', 'which_value', 'first_public', 'unit', 'value',
   ...[...PARTS, 'total'].flatMap((t) => [`${t}_minus`, `${t}_plus`]), 'total_from', 'split_from',
   'data_factor', 'systematic_factor', 'quote', 'locator', 'split_quote', 'split_locator', 'split_note',
   'said_of_the_total', 'said_of_the_total_quote', 'said_of_the_total_locator',
@@ -156,7 +162,7 @@ export function csvRows(rows, chosen, k, s) {
     ...bars(at, at.total), total_from: 'quadrature', data_factor: k, systematic_factor: s,
   })] : [];
   return [inputs, ...output, ...rows.map((r) => csvRow({
-    row: 'published', id: r.id, name: r.name, first_public: r.date, unit: r.unit, value: r.value,
+    row: 'published', id: r.id, name: r.name, which_value: r.which, first_public: r.date, unit: r.unit, value: r.value,
     ...bars(r.parts, r.total), total_from: r.totalFrom, split_from: r.splitFrom || 'none given by the paper read',
     quote: r.point.quote, locator: r.point.locator, split_quote: r.splitFrom === 'budget' ? r.split.quote : '',
     split_locator: r.splitFrom === 'budget' ? r.split.locator : '', split_note: r.splitFrom === 'budget' ? r.split.note : '',
@@ -172,10 +178,12 @@ export const citable = (title, version, rows) => ({
   panelName: title, version, items: rows.map((r) => ({ name: r.short, paper: r.paper, point: r.point })),
 });
 
-/** A published number as the paper prints it, each part named. */
+/** A published number as the paper prints it, each part named.  Its own digits are kept only
+ * where they are in the set's unit: a value printed in GeV is written in MeV like its parts. */
 export function publishedText(row) {
-  const value = row.splitFrom === 'record' && row.point.uncertainties && !row.point.conversion && row.point.as_written
-    ? row.point.as_written : String(tidy(Number(row.value.toPrecision(9))));
+  const printed = row.point.as_written;
+  const value = printed && Number(String(printed).replace(/[\s,]/g, '')) === row.value
+    ? printed : String(tidy(Number(row.value.toPrecision(9))));
   const parts = PARTS.filter((t) => row.parts[t]).map((t) => `${barText(row.parts[t])} (${{ stat: 'stat.', syst: 'syst.', theory: 'theory', other: 'other' }[t]})`);
   const unit = UNIT_TEXT[row.unit];
   if (!parts.length) return [value, row.total ? barText(row.total) : '', unit].filter(Boolean).join(' ');

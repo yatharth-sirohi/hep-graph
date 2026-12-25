@@ -47,7 +47,7 @@ for (const [slug, set] of Object.entries(data.sets)) {
   out.sets[slug] = {
     rows: rows.map((r) => ({
       id: r.id, value: r.value, parts: r.parts, total: r.total, totalFrom: r.totalFrom, splitFrom: r.splitFrom,
-      text: m.publishedText(r), published: m.project(r, 1, 1), four: m.project(r, 4, 1), none: m.project(r, 4, 0),
+      text: m.publishedText(r), label: `${r.name} ${r.which}`, short: `${r.short} ${r.which}`, published: m.project(r, 1, 1), four: m.project(r, 4, 1), none: m.project(r, 4, 0),
       cross: m.crossover(r, 1), share: m.canProject(r) ? m.statShare(r.parts) : null,
       larger: m.canProject(r) ? m.larger(r.parts) : null,
     })),
@@ -134,6 +134,8 @@ def test_an_asymmetric_bar_stays_asymmetric(out) -> None:
 
 def test_a_total_is_never_a_part_and_a_missing_split_stays_whole(out) -> None:
     for slug in FILE["sets"]:
+        for name in ("label", "short"):         # no two results look the same in the list or the table
+            assert len({r[name] for r in out["sets"][slug]["rows"]}) == len(out["sets"][slug]["rows"])
         for row in out["sets"][slug]["rows"]:
             assert "total" not in row["parts"]
             if not row["parts"]:
@@ -146,6 +148,10 @@ def test_a_total_is_never_a_part_and_a_missing_split_stays_whole(out) -> None:
     both = rows(out, "higgs-mass")["atlas-2018-higgs-mass#mh"]
     assert both["total"] == {"minus": 0.24, "plus": 0.24} and both["published"]["total"]["plus"] == pytest.approx(math.hypot(0.19, 0.13))
     assert w["d0-2012-w-mass#mw"]["parts"]["syst"]["plus"] == 20  # printed in GeV, shown in MeV
+    # The words are in one unit: a value the listing prints as 81.8 GeV is not set beside +6000 MeV.
+    assert w["ua1-1989-w-mass#mw-mu"]["text"] == "81800 +6000 −5300 (stat.) ± 2600 (syst.) MeV"
+    for row in out["sets"]["w-mass"]["rows"]:
+        assert float(row["text"].split(" ±")[0].split(" +")[0].replace(" ", "").replace(",", "")) == row["value"], row["text"]
     assert w["ua1-1989-w-mass#mw-e"]["value"] == 82700 and w["ua1-1989-w-mass#mw-e"]["parts"]["syst"]["plus"] == 2700
 
 

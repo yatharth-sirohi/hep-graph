@@ -245,7 +245,7 @@ export async function mount(ctx) {
   const select = h('select', { id: 'eb-result' }, [
     ['Parts given', rows.filter(canProject)], ['Only a total given', rows.filter((r) => !canProject(r))],
   ].filter(([, list]) => list.length).map(([label, list]) => h('optgroup', { label },
-    list.map((r) => h('option', { value: r.key }, `${r.short}${r.point.definition && rows.filter((o) => o.short === r.short).length > 1 ? `: ${r.point.definition}` : ''}`)))));
+    list.map((r) => h('option', { value: r.key }, `${r.short}${r.which ? `: ${r.which}` : ''}`)))));
   const dataInput = h('input', { type: 'range', id: 'eb-data', min: '-1', max: '2', step: '0.05', 'aria-describedby': 'eb-assumes' });
   const dataOut = h('output', { for: 'eb-data', id: 'eb-data-value' });
   const systInput = h('input', { type: 'range', id: 'eb-syst', min: '0', max: '150', step: '5' });
@@ -255,7 +255,7 @@ export async function mount(ctx) {
   const controls = h('div', { class: 'eb-controls' }, [
     h('p', {}, [h('label', { for: 'eb-result' }, 'Result'), select]),
     h('p', {}, [h('label', { for: 'eb-data' }, 'Amount of data'), dataInput, dataOut,
-      h('span', { class: 'eb-sub', id: 'eb-assumes' }, 'Assumes only the statistical part changes, as 1/√data; every other part stays fixed. Real systematic parts often shrink too.')]),
+      h('span', { class: 'eb-sub', id: 'eb-assumes' }, 'Assumes only the statistical part changes, as 1/\u2060√data; every other part stays fixed. Real systematic parts often shrink too.')]),
     h('p', {}, [h('label', { for: 'eb-syst' }, 'Systematic part'), systInput, systOut]),
     h('p', { class: 'eb-check' }, [h('label', {}, [apartInput, ' Error bars apart']), reset]),
   ]);
@@ -317,7 +317,7 @@ export async function mount(ctx) {
     className: 'eb-table',
     caption: `${set.title}: what each published uncertainty is made of${set.unit ? `, in ${set.unit}` : ''}`,
     columns: [
-      { label: 'Result', header: true, cell: (r) => [h('span', {}, r.name), h('span', { class: 'eb-sub' }, [r.date, r.superseded ? ' · replaced later' : ''].join(''))] },
+      { label: 'Result', header: true, cell: (r) => [h('span', {}, r.name), r.which ? h('span', { class: 'eb-sub' }, r.which) : null, h('span', { class: 'eb-sub' }, [r.date, r.superseded ? ' · replaced later' : ''].join(''))] },
       { label: 'Statistical', cell: (r) => cell(r.parts.stat) || '—' },
       { label: 'Systematic', cell: (r) => cell(r.parts.syst) || '—' },
       ...(rows.some((r) => r.parts.theory) ? [{ label: 'Theory or modelling', cell: (r) => cell(r.parts.theory) || '—' }] : []),
@@ -336,7 +336,7 @@ export async function mount(ctx) {
     controls, badge, chosenBox,
     curveSection,
     h('section', { class: 'eb-block' }, [h('h3', {}, 'Year by year: which part was larger?'), historyBox, legend,
-      h('p', { class: 'eb-sub' }, 'Click a mark to choose that result (or use the list above).')]),
+      h('p', { class: 'eb-sub' }, 'Click a mark to choose that result (or use the list above). Marks that would cover each other are moved sideways, so a mark can stand off its date; the table has the dates.')]),
     actions, copyBox,
     h('section', { class: 'eb-block eb-numbers' }, [h('h3', {}, 'The numbers'), table]),
     h('section', { class: 'eb-block' }, [h('h3', {}, 'What this leaves out'), h('ul', {}, [
@@ -381,7 +381,7 @@ export async function mount(ctx) {
     }
     const quote = (label, text, locator) => h('details', { class: 'eb-quote' }, [h('summary', {}, label), quoteView(text), h('p', { class: 'eb-sub' }, locator)]);
     return [
-      h('h3', {}, row.name),
+      h('h3', {}, row.which ? `${row.name}: ${row.which}` : row.name),
       ...sources,
       h('p', { id: 'eb-reading' }, reading),
       quote('What the paper says', row.point.quote, row.point.locator),
