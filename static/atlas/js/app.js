@@ -437,8 +437,9 @@ async function main() {
         coverElements: [els.detailPanel, els.modePanel],
         sideElements: [els.modePanel, document.getElementById('start-card')],
       });
-      // A link opened straight onto a full-page view or a local map: the globe is not
-      // drawn until it is first shown.
+      // A link opened straight onto a full-page view or a local map: the globe rests from
+      // the start, whatever start-up still waits for before the route is applied, and is
+      // not drawn until it is first shown.
       globeApi.setPaused(coversGlobe(state.get().entity));
       globeApi.ready();
       window.addEventListener('resize', () => globeApi.resize());
