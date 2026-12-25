@@ -14,7 +14,7 @@ import math
 import re
 from typing import Any
 
-from . import schema, scale_stops
+from . import frontier, schema, scale_stops
 
 SCHEMA = 'hep-atlas/0.2'
 WAYPOINTS_SLUG = 'shaft-ride'
@@ -2224,8 +2224,18 @@ def _stops(record: dict, lookup) -> tuple[_Reader, dict]:
     return reader, scale_stops.read(reader, record, lookup, SCHEMA, EARTH_RADIUS_M)
 
 
+def _frontier(record: dict, atlas) -> _Reader:
+    """A46: `frontier.json`, read by frontier.py with a reader of no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    frontier.read(reader, record, atlas, SCHEMA)
+    return reader
+
+
 def _read(atlas, slug: str) -> _Reader:
     record = atlas.models[slug]
+    if frontier.is_frontier(record):                                 # A46
+        return _frontier(record, atlas)
     if scale_stops.is_stops(record):                                 # A34
         return _stops(record, atlas.get)[0]
     if _is_waypoints(record):
@@ -2270,12 +2280,13 @@ def build_bundles(atlas) -> dict[str, dict]:
     index: dict[str, dict] = {}
     for slug in sorted(atlas.models):
         record = atlas.models[slug]
-        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record):
+        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record) or frontier.is_frontier(record):
             reader = _read(atlas, slug)
             if reader.failed:
                 rule, tokens, message, _ = reader.problems[0]
                 raise ModelError(rule, f'{slug}#/{"/".join(map(str, tokens))}', message)
-            files[f'models/{slug}.json'] = {**record, 'version': ''}
+            files[f'models/{slug}.json'] = (frontier.build(record, atlas) if frontier.is_frontier(record)     # A46
+                                            else {**record, 'version': ''})
             continue
         if scale_stops.is_stops(record):                             # A34
             reader, values = _stops(record, atlas.get)
