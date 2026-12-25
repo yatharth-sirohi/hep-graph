@@ -1,0 +1,66 @@
+{
+  "date": "1993-04-26",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.70.2521, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1993,4,26]]",
+  "experiment_id": null,
+  "experiment_name": "E787",
+  "label": "BNL E787, search above the two-pion peak (1993)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.70.2521",
+    "journal": "Physical Review Letters 70 2521-2524 (1993)",
+    "title": "Search for the Decay K⁺ → π⁺νν̄"
+  },
+  "plot": "rare-kaon-decays",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "bkpi",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2025 listing of K+, pi+ nu nubar (Atiya et al. 1993), units of 10^-10",
+      "panel": "charged",
+      "quote": "< 75 90 ATIYA 93 B787 +",
+      "series": "bnl",
+      "side": "upper",
+      "unit": "10^-11",
+      "verified_at": "2026-12-22",
+      "why_not": "A ceiling far above the measured rate, not a measurement: drawing it would squeeze the axis flat."
+    },
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "bkpi-both",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2025 listing of K+, pi+ nu nubar (Atiya et al. 1993, footnote 9), units of 10^-10",
+      "panel": "charged",
+      "quote": "9 ATIYA < 52 90 93 B787 +",
+      "series": "bnl",
+      "side": "upper",
+      "unit": "10^-11",
+      "verified_at": "2026-12-22",
+      "why_not": "The two 1993 searches combined. A ceiling far above the measured rate: drawing it would squeeze the axis flat."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "E787 1993",
+  "slug": "e787-1993-kaon",
+  "sources": [
+    "src:plots-pdg-2025-kaon-listing"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

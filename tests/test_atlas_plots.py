@@ -124,7 +124,7 @@ MINIMUM = {
     "muon-g-2": {"value": 9, "precision": 12},
     "higgs-mass": {"main": 14},
     "w-mass": {"main": 15},
-    "rare-kaon-decays": {"charged": 10, "neutral": 7},
+    "rare-kaon-decays": {"charged": 10, "neutral": 13},
     "sterile-neutrinos": {"electron": 12, "appearance": 19, "muon": 11},
 }
 
