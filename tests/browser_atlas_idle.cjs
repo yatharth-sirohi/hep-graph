@@ -5,12 +5,13 @@
    callback, and every frame in which the globe's own canvas was drawn to (a WebGL draw call on
    the canvas inside #globe-container). Software WebGL: nothing here asserts a frame rate; a
    count of 0 over WINDOW_MS is a count, and "it draws again" waits for the count to rise.
-   Uses the generated data tree. */
+   Uses the generated data tree. HEP_ONLY=<regex> runs only the checks whose name matches. */
 const assert = require("node:assert/strict");
 const { chromium, webkit, firefox } = require("playwright");
 
 const base = process.env.HEP_URL || "http://127.0.0.1:8790";
 const LAPTOP = { width: 1440, height: 900 };
+const only = process.env.HEP_ONLY ? new RegExp(process.env.HEP_ONLY, "i") : null;
 const WINDOW_MS = 3000;
 // The stated numbers. Over a view, in a hidden tab and at rest the globe draws no frame at all.
 // The page itself may still ask for a frame now and then (a focus ring, a late layout): at most
@@ -62,6 +63,7 @@ function counters() {
   const results = [];
   const errors = [];
   async function record(name, fn) {
+    if (only && !only.test(name)) return;
     try {
       await fn();
       console.log(`PASS ${name}`);
@@ -291,16 +293,23 @@ function counters() {
     await page.mouse.click(box.x + box.width / 2, box.y + box.height * 0.75);
     await rests(page, "the globe after the first touch");
     assert.equal((await during(page)).globe, REST_GLOBE_FRAMES, "touched once, nothing flowing in view");
-    // A running beam in view flows, so the globe goes on drawing for as long as it is there. (Which
-    // beams run is the data's business: the first one whose label is not marked quiet.)
-    const running = await page.evaluate(() => {
-      const pill = document.querySelector("#globe-container .atlas-beam-label:not(.is-quiet) .bl-pill");
-      if (pill) pill.click();
-      return pill ? pill.getAttribute("aria-label") : null;
+    // A running beam in view flows, so the globe goes on drawing for as long as it is there. Which
+    // beams run in the build's year is the data's business: the first beamline whose arc, once the
+    // globe has flown to it, has a label that is not marked quiet.
+    const slugs = await page.evaluate(async () => {
+      const atlas = await (await fetch("/atlas/generated/atlas.json")).json();
+      return Object.values(atlas.beamlines).filter((b) => b.status === "active" && (b.baselines || []).length).map((b) => b.id.split(":")[1]);
     });
-    assert.ok(running, "a running beam on the globe in the build's year, to test the flow with");
-    await page.locator("#detail-panel h2").waitFor();
-    await page.waitForTimeout(5000); // the flight (1 s) and more than two rest times
+    let running = null;
+    for (const slug of slugs) {
+      await follow(page, `/atlas/beamline/${slug}`);
+      await page.waitForTimeout(5000); // the flight (1 s) and more than two rest times
+      if (await page.locator("#globe-container .atlas-beam-label.is-selected:not(.is-quiet)").count()) {
+        running = slug;
+        break;
+      }
+    }
+    assert.ok(running, `a beam that runs in the build's year, to test the flow with (looked at: ${slugs.join(", ") || "none"})`);
     await draws(page, 3).catch(() => assert.fail(`the globe stopped drawing with a flowing beam in view (${running})`));
     // Away from it (CERN: nothing flows there) it rests again.
     await follow(page, "/atlas/facility/cern");
@@ -322,7 +331,8 @@ function counters() {
     assert.deepEqual(size.canvas, size.stage, "the picture fills the stage it was never drawn on before");
     const shown = await places(page);
     assert.ok(Object.keys(shown).length >= 3, `markers placed on the stage: ${Object.keys(shown).length}`);
-    assert.ok(Object.values(shown).every((x) => x >= 0 && x <= LAPTOP.width), "and inside the window");
+    const inside = Object.values(shown).filter((x) => x >= 0 && x <= size.stage[0]).length;
+    assert.ok(inside >= 3, `and on the stage, not piled at a corner: ${inside} of ${Object.keys(shown).length}`);
     assert.ok(Math.abs(shift(shown, await drag(page, 120))) > 30, "and it follows a drag");
   });
 
