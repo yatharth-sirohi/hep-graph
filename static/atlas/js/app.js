@@ -67,12 +67,23 @@ if (els.retryBtn) {
   els.retryBtn.addEventListener('click', () => window.location.reload());
 }
 
-function loadVendorScript(src) {
+/** Loads a vendored script. `dropFrames`: an animation frame the script asks for while it
+ * is itself being read is not granted. globe.gl makes throw-away copies of its layers as
+ * its file is read (to list their settings) and each starts a frame ticker that nothing
+ * ever stops: four callbacks on every animation frame for as long as the page lives, with
+ * nothing to do. The globe that is drawn is made later and is not touched by this. */
+function loadVendorScript(src, { dropFrames = false } = {}) {
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.src = src;
-    script.onload = resolve;
-    script.onerror = () => reject(new Error(`Failed to load ${src}`));
+    let restore = () => {};
+    if (dropFrames) {
+      const request = window.requestAnimationFrame;
+      window.requestAnimationFrame = (callback) => (document.currentScript === script ? 0 : request.call(window, callback));
+      restore = () => { window.requestAnimationFrame = request; };
+    }
+    script.onload = () => { restore(); resolve(); };
+    script.onerror = () => { restore(); reject(new Error(`Failed to load ${src}`)); };
     document.head.appendChild(script);
   });
 }
@@ -165,6 +176,11 @@ function renderLegend() {
 // the first screen.
 let localmap = null;
 let mapTicket = 0; // each route change: a map still on its way for an older one is dropped
+
+/** True for a route that takes the whole stage, so that the globe is not on screen. */
+function coversGlobe(entity) {
+  return !!entity && (entity.type === 'view' || entity.type === 'map');
+}
 
 /** Where the map would have been, when its module could not be fetched. */
 function showMapLoadError(retry, leave) {
@@ -413,7 +429,7 @@ async function main() {
 
   if (hasGL2) {
     try {
-      if (!window.Globe) await loadVendorScript('/atlas/vendor/globe.gl.min.js');
+      if (!window.Globe) await loadVendorScript('/atlas/vendor/globe.gl.min.js', { dropFrames: true });
       globeApi = globeModule.createGlobe(els.globeContainer, {
         atlas,
         index,
@@ -421,6 +437,10 @@ async function main() {
         coverElements: [els.detailPanel, els.modePanel],
         sideElements: [els.modePanel, document.getElementById('start-card')],
       });
+      // A link opened straight onto a full-page view or a local map: the globe rests from
+      // the start, whatever start-up still waits for before the route is applied, and is
+      // not drawn until it is first shown.
+      globeApi.setPaused(coversGlobe(state.get().entity));
       globeApi.ready();
       window.addEventListener('resize', () => globeApi.resize());
     } catch (error) {
@@ -772,8 +792,9 @@ async function main() {
     // (views/host.js) holds the whole stage. A view loads its module only now.
     const viewRoute = current.entity && current.entity.type === 'view' ? current.entity : null;
     const mainEl = document.getElementById('atlas-main');
-    // Hidden, the globe would still draw every frame, beside a model that draws only on demand.
-    globeApi?.setPaused(/^(model\/|room(\/|$))/.test(viewRoute?.slug ?? ''));
+    // Hidden, the globe would still draw every frame: it rests under every full-page view
+    // and local map, and draws again when the stage is back.
+    globeApi?.setPaused(coversGlobe(current.entity));
     mainEl.classList.toggle('is-view-route', !!viewRoute);
     document.body.classList.toggle('is-view-route', !!viewRoute);
     // A view that does not follow the year (registry.js, readsYear) has the room the year bar took.
