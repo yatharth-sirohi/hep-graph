@@ -2234,6 +2234,10 @@ def _cp_facts() -> dict:
             out[f'{x}_observed_{mode}'] = count
     out.update({'t2k_sin2_theta23': number, 't2k_sin2_theta13': ('fraction', ('10^-2',)),
                 't2k_dm2_32_no': split, 't2k_dm2_31_io_abs': split, 'nova_sin2_theta13': number})
+    # The point at which T2K's 2021 table of right-sign and wrong-sign events was computed.
+    out.update({'t2k_2021_delta': ('phase', ('rad',)), 't2k_2021_dm2_32': split,
+                't2k_2021_dm2_21': ('mass_squared', ('10^-5 eV^2',)),
+                **{f't2k_2021_sin2_theta{angle}': number for angle in (12, 13, 23)}})
     for mode in _CP_MODES:
         out[f't2k_pot_2021_{mode}'] = pot
         for part in ('numu_cc', 'nue_cc', 'nc', 'mu_to_e', 'mubar_to_ebar'):
@@ -2269,9 +2273,9 @@ def _cp_counts(record: dict) -> _Reader:
         return reader
     values = {}
     for key, (dimension, units) in CP_COUNTS_FACTS.items():
-        # A mass splitting is negative in the inverted ordering.
+        # A mass splitting is negative in the inverted ordering; so may a phase be.
         values[key] = reader.value(facts[key], ('facts', key), dimension, units,
-                                   position=dimension == 'mass_squared')
+                                   position=dimension in ('mass_squared', 'phase'))
         for source in (facts[key].get('sources') or () if isinstance(facts[key], dict) else ()):
             if not _text(refs.get(source)):
                 reader.error('model-type', ('references',), f'`references` needs the paper behind {source}')

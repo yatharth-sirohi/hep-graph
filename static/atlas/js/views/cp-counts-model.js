@@ -19,9 +19,12 @@
 // one ellipse per mass ordering (ellipse(), delta running through 360 degrees), the visitor's
 // point on its ordering, marks at delta = -90, 0, 90, 180, the observed counts with bars of
 // +- sqrt(N), and the published prediction. A table is the text alternative (referencePhases()).
+// The observed counts belong to the published exposure: at any other exposure the page must hide
+// them or say so, never set them against the scaled prediction. publishedComparison() gives the
+// list "model against T2K's Table 9".
 // It says in words the exposure needed to tell the point from CP conservation and from the other
 // ordering (separation()); null means "no exposure up to 1000 times the published one".
-// PRESETS gives the "published case" buttons.
+// presets() gives the "published case" buttons.
 //
 // Illustrative, and the page must show a badge saying so: "One energy per experiment (T2K 0.6,
 // NOvA 1.8 GeV), scaled to the experiment's own prediction. Not a simulation of its spectrum."
@@ -32,11 +35,14 @@
 // that mode (P_r) and for the other (P_w), P0 at the reference point.
 //   T2K: reference delta = 0, normal ordering. S_r + S_w = (2023 paper, Table 9, at phase 0) - B;
 //   B and the right/wrong split come from the 2021 paper's Table V, B scaled by protons on target.
+//   That table was computed at delta = -1.601 rad (its Table III), so its right-sign and
+//   wrong-sign events are first carried to phase 0 with the ratio of probabilities.
 //   NOvA: reference its normal-ordering, upper-octant best fit; B, S_r, S_w from its Table II.
 //
 // How far the published case is from the papers' own numbers.
 //   T2K Table 9 at delta = -90, 90, 180 (0 is the input): the model is within 1.0 event in
-//   neutrino mode and 0.7 in antineutrino mode (at -90: 97.55 against 96.55, 17.23 against 16.56).
+//   neutrino mode and 0.6 in antineutrino mode (at -90: 97.39 against 96.55, 16.61 against 16.56;
+//   the largest antineutrino gap is at 180: 19.01 against 18.49).
 //   The default point, delta -90 and sin^2 theta23 0.561, is that -90 case.
 //   NOvA at its best fit is 85.8 and 33.2 by construction; that is an input, not a test. Its other
 //   three best fits (Table III) are predictions: see the Node tests.
@@ -44,9 +50,15 @@
 //   first order in the matter effect; T2K's background composition taken from the 2021 analysis
 //   (its 2023 paper prints totals only); background held fixed.
 //
+// Where the simple model stops. Against an exact three-flavour calculation in constant density,
+// the formula below is within 2 % (T2K) and 3 % (NOvA) at the papers' densities, and within 3 %
+// and 4 % at 5 g/cm^3, over the whole range of the other controls. The counts are less certain
+// than that away from the published points, because one energy stands for the spectrum.
+// NOvA prints a different dm2_32 for each octant, so its counts step slightly at sin^2 theta23 = 0.5.
+//
 // What the simple model leaves out (the page lists these): the energy spectrum and its shape
 // (which carries cos delta information); detection efficiency; systematic uncertainties (T2K
-// quotes about 5 %, more for antineutrinos); the small oscillation of the beam's own nu_e and of
+// quotes 4.7 % and 5.9 % for these two samples, 2023 paper, Table 10); the small oscillation of the beam's own nu_e and of
 // other backgrounds; T2K's 1-ring-plus-decay-electron sample; NOvA's bins in purity and energy;
 // fitting theta23 and dm2 together with delta (separation() holds them fixed, so it is
 // optimistic); the disappearance data that constrain theta23.
@@ -163,6 +175,18 @@ export function presets(data) {
   ];
 }
 
+// The probabilities at the point where T2K's 2021 Table V was computed (its Table III).
+function table2021Probabilities(data) {
+  const at = (name) => value(data, `t2k_2021_${name}`);
+  const dm21 = at('dm2_21') * 1e-5;
+  const p = {
+    baselineKm: value(data, 't2k_baseline'), energyGeV: value(data, 't2k_energy'), density: value(data, 't2k_density'),
+    sin2Theta23: at('sin2_theta23'), sin2Theta13: at('sin2_theta13'), sin2Theta12: at('sin2_theta12'),
+    dm21, dm31: at('dm2_32') * 1e-3 + dm21, deltaDeg: at('delta') * 180 / Math.PI,
+  };
+  return { nu: appearance(data, p), antinu: appearance(data, { ...p, anti: true }) };
+}
+
 /** {background, right, wrong} events of one mode at the reference point and published exposure. */
 export function components(data, x, mode) {
   if (x === 'nova') {
@@ -173,7 +197,12 @@ export function components(data, x, mode) {
   const scale = value(data, `t2k_pot_${mode}`) / value(data, `t2k_pot_2021_${mode}`);
   const background = (part('numu_cc') + part('nue_cc') + part('nc')) * scale;
   const signal = value(data, `t2k_predicted_${mode}_0`) - background;
-  const [r, w] = mode === 'nu' ? [part('mu_to_e'), part('mubar_to_ebar')] : [part('mubar_to_ebar'), part('mu_to_e')];
+  // The 2021 table's appearance events, carried from its own oscillation point to phase 0.
+  const now = probabilities(data, x, referenceInputs(data, x));
+  const then = table2021Probabilities(data);
+  const nu = part('mu_to_e') * now.nu / then.nu;
+  const antinu = part('mubar_to_ebar') * now.antinu / then.antinu;
+  const [r, w] = mode === 'nu' ? [nu, antinu] : [antinu, nu];
   return { background, right: signal * r / (r + w), wrong: signal * w / (r + w) };
 }
 
@@ -221,6 +250,16 @@ export function referencePhases(data, x, inputs) {
     const at = { ...inputs, delta };
     return { delta, probability: probabilities(data, x, at), counts: counts(data, x, at) };
   });
+}
+
+const PHASE_KEYS = Object.freeze({ '-90': 'm90', 0: '0', 90: 'p90', 180: '180' });
+
+/** T2K's Table 9 against the model: [{delta, mode, model, published, difference}]; phase 0 sets the scale. */
+export function publishedComparison(data) {
+  return referencePhases(data, 't2k', referenceInputs(data, 't2k')).flatMap((at) => MODES.map((mode) => {
+    const published = value(data, `t2k_predicted_${mode}_${PHASE_KEYS[at.delta]}`);
+    return { delta: at.delta, mode, model: at.counts[mode], published, difference: at.counts[mode] - published };
+  }));
 }
 
 // Counting-only chi-squared of expecting `a` when `b` is the hypothesis, at the published exposure.
@@ -300,6 +339,9 @@ export function downloadRows(data, rawInputs) {
         rows.push(row('output', `${n} expected events at phase ${at.delta}, ${mode}`, at.counts[mode], 'events'));
       }
     }
+  }
+  for (const at of publishedComparison(data)) {
+    rows.push(row('output', `Published case, T2K Table 9 at phase ${at.delta}, ${at.mode}: model minus paper`, at.difference, 'events'));
   }
   const s = separation(data, inputs);
   for (const [what, label] of [['cp', 'CP conservation'], ['ordering', 'the other ordering']]) {

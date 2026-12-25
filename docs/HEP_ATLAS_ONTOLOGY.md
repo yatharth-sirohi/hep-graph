@@ -987,7 +987,8 @@ layer stops at the two inner end-cap wheels. The named layer must be mirrored
 `data/atlas/models/cp-counts.json` has `type: "cp_counts_facts"`: the sourced
 `facts` of `views/cp-counts-model.js` (baselines, beam peak energies, rock
 densities, exposures, oscillation parameters of each paper, predicted, observed
-and background counts, and four constants) and `references`, the citation of
+and background counts, the point at which T2K's 2021 event table was computed,
+and four constants) and `references`, the citation of
 each source id used. `models.py` requires exactly its keys and checks them with
 the layer models' rules for sourced values; NOvA's signal and background must
 add to its best-fit count. It is not a detector model either.

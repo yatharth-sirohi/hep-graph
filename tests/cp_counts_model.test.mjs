@@ -57,16 +57,23 @@ test('no matter and phase zero: neutrino and antineutrino probabilities are equa
 });
 
 // The published case. The scale is set on T2K's Table 9 at phase 0; the other three phases are
-// predictions. Tolerances from the package's specification: 3 events in neutrino mode (under a
-// third of the 9.7 counting error of 94) and 1 in antineutrino mode (a quarter of that of 16).
-const TOL = { nu: 3, antinu: 1 };
+// predictions. The package's specification allows 3 events in neutrino mode and 1 in antineutrino
+// mode; the design note promises 1.0 and 0.6, so that is what is held here.
+const TOL = { nu: 1, antinu: 0.6 };
 test('T2K Table 9 is reproduced at phase -90, 90 and 180', () => {
-  for (const at of M.referencePhases(data, 't2k', START)) {
-    const key = { '-90': 'm90', 0: '0', 90: 'p90', 180: '180' }[at.delta];
-    for (const mode of M.MODES) {
-      near(at.counts[mode], f(`t2k_predicted_${mode}_${key}`), at.delta === 0 ? 1e-9 : TOL[mode], `${mode} ${at.delta}`);
-    }
+  const table = { '-90': [96.55, 16.56], 0: [81.59, 18.81], 90: [66.89, 20.75], 180: [81.85, 18.49] };
+  const rows = M.publishedComparison(data);
+  assert.equal(rows.length, 8);
+  for (const r of rows) {
+    const printed = table[r.delta][M.MODES.indexOf(r.mode)];
+    assert.equal(r.published, printed);
+    near(r.model, printed, r.delta === 0 ? 1e-9 : TOL[r.mode], `${r.mode} ${r.delta}`);
+    near(r.difference, r.model - printed, 1e-12, 'difference');
   }
+  // The start of the page is the paper's phase -90 case.
+  const start = M.counts(data, 't2k', START);
+  near(start.nu, rows[0].model, 1e-9, 'start, nu');
+  near(start.antinu, rows[1].model, 1e-9, 'start, antinu');
 });
 
 // A second table the scale never saw (2021 paper, Table XI, less data): the change from phase 0,
@@ -167,10 +174,13 @@ test('the download holds the inputs, the outputs and every published value with 
 });
 
 test('the fixed and oscillating events of each sample, by hand', () => {
-  // T2K neutrino: (0.27 + 8.79 + 4.21) x 19.7 / 14.94 = 17.498 fixed; 81.59 - 17.498 oscillate,
-  // split 58.53 : 0.38. Antineutrino: 6.23 x 16.3 / 16.35 = 6.211; 12.599 split 7.37 : 2.65.
+  // T2K neutrino: (0.27 + 8.79 + 4.21) x 19.7 / 14.94 = 17.498 fixed, 81.59 - 17.498 oscillate.
+  // Antineutrino: 6.23 x 16.3 / 16.35 = 6.211 fixed, 12.599 oscillate. The 2021 table is at phase
+  // -1.601 rad; from there to phase 0 the neutrino probability falls by 0.8563 (0.0618 to 0.0529)
+  // and the antineutrino one grows by 1.5182 (0.0288 to 0.0437), so the splits are
+  // 58.53 x 0.8563 : 0.38 x 1.5182 and 7.37 x 1.5182 : 2.65 x 0.8563.
   const hand = {
-    t2k: { nu: [17.498, 63.679, 0.4134], antinu: [6.211, 9.267, 3.332] },
+    t2k: { nu: [17.498, 63.363, 0.7293], antinu: [6.211, 10.475, 2.1244] },
     nova: { nu: [25.8, 59, 1], antinu: [11.7, 19.2, 2.3] },
   };
   for (const x of M.EXPERIMENTS) {
@@ -184,4 +194,33 @@ test('the fixed and oscillating events of each sample, by hand', () => {
   const p = M.probabilities(data, 'nova', at);
   const p0 = M.probabilities(data, 'nova', M.referenceInputs(data, 'nova'));
   near(M.counts(data, 'nova', at).antinu, 11.7 + 19.2 * p.antinu / p0.antinu + 2.3 * p.nu / p0.nu, 1e-9, 'antinu');
+});
+
+test('each ordering and octant takes its paper\'s own mass splitting', () => {
+  // dm2_31 in 10^-3 eV^2, by hand from the printed values: dm2_32 + 0.0753, T2K inverted -|dm2_31|.
+  const hand = [['t2k', 'no', 0.561, 2.5693], ['t2k', 'io', 0.561, -2.463],
+    ['nova', 'no', 0.57, 2.4853], ['nova', 'no', 0.46, 2.4653], ['nova', 'io', 0.56, -2.3747], ['nova', 'io', 0.46, -2.3647]];
+  for (const [x, ordering, sin2Theta23, dm31] of hand) {
+    const own = x === 't2k' ? { baselineKm: 295, energyGeV: 0.6, sin2Theta13: 0.0218 } : { baselineKm: 810, energyGeV: 1.8, sin2Theta13: 0.021 };
+    const p = M.appearance(data, { ...own, sin2Theta23, sin2Theta12: 0.307, dm21: 7.53e-5, dm31: dm31 * 1e-3, deltaDeg: 40, density: 1 });
+    near(M.probabilities(data, x, { delta: 40, ordering, sin2Theta23, density: 1 }).nu, p, 1e-12, `${x} ${ordering} ${sin2Theta23}`);
+  }
+});
+
+test('observed counts carry sqrt(N); both experiments together share one phase', () => {
+  const t2k = M.observation(data, 't2k');
+  assert.deepEqual([t2k.nu.n, t2k.antinu.n], [94, 16]);
+  near(t2k.nu.error, 9.695, 1e-3, 'sqrt 94');
+  near(t2k.antinu.error, 4, 1e-12, 'sqrt 16');
+  let low = Infinity;
+  for (let delta = -180; delta <= 180; delta += 1) {
+    let sum = 0;
+    for (const x of M.EXPERIMENTS) {
+      const point = M.counts(data, x, START);
+      const h = M.counts(data, x, { ...START, ordering: 'io', delta });
+      for (const mode of M.MODES) sum += (point[mode] - h[mode]) ** 2 / h[mode];
+    }
+    low = Math.min(low, sum);
+  }
+  near(M.separation(data, START).ordering.both, 9 / low, 1e-3, 'joint');
 });
