@@ -49,19 +49,35 @@
       "verified_at": "2026-09-17"
     },
     {
-      "confidence": "uncertain",
-      "end": null,
+      "confidence": "approximate",
+      "end": "1995-02",
       "kind": "lifecycle",
-      "label": "Kamiokande-II (solar and supernova neutrino phase)",
+      "label": "Kamiokande-II and III (solar and supernova neutrino phase)",
       "locator": "Super-Kamiokande history page, entry “Dec. 1986”",
-      "note": "Status recorded as 'completed' because Kamiokande no longer operates (Super-Kamiokande, a newer/larger detector in the same mine, began operation in April 1996), but no source consulted states an explicit end/decommissioning date for Kamiokande itself; the end is left empty rather than assigning an unsourced date.",
+      "note": "The end is the last data used in the final solar-neutrino paper: “Kamiokande II and III from January 1987 through February 1995” (Particle Data Group 2016, neutrino mixing listings, footnote on FUKUDA 96). No source consulted gives a decommissioning date.",
       "quote": "Dec. 1986 Kamiokande modified its detector to observe solar neutrinos.",
       "sources": [
-        "src:sk-history-page"
+        "src:sk-history-page",
+        "src:collab-kamiokande-pdg-mixing-2016"
       ],
       "start": "1986-12",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "approximate",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "data taking ended",
+      "locator": "neutrino mixing listings, footnote on FUKUDA 96",
+      "note": "Start is the last data taking used in the final solar-neutrino paper; no decommissioning date was found.",
+      "quote": "Kamiokande II and III from January 1987 through February 1995",
+      "sources": [
+        "src:collab-kamiokande-pdg-mixing-2016"
+      ],
+      "start": "1995-02",
       "status": "completed",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     }
   ],
   "key_specs": [
@@ -180,7 +196,8 @@
     "src:sk-outline-page",
     "src:sk-5min-page",
     "src:kamiokande-inspire-experiment",
-    "src:soudan-2-hep-ex9910026"
+    "src:soudan-2-hep-ex9910026",
+    "src:collab-kamiokande-pdg-mixing-2016"
   ],
   "status": "completed",
   "summary": {

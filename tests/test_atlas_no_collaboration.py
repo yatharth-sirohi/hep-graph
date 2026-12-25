@@ -32,7 +32,13 @@ def test_the_collaborations_found_by_the_check_are_linked():
                          ('cuoricino', 'cuoricino-130te-final-limit-2010'),
                          ('flys-eye', 'flys-eye-highest-energy-cosmic-ray-1995'),
                          ('hagar', 'hagar-crab-detection-2019'),
-                         ('kamiokande', 'kamiokande-sn1987a-1987')]:
+                         ('kamiokande', 'kamiokande-sn1987a-1987'),
+                         ('yakutsk-eas-array', 'yakutsk-giant-showers-muon-excess-2025')]:
         wanted = [f'collaboration:{slug}']
         assert EXPERIMENTS[f'experiment:{slug}']['collaboration_ids'] == wanted
         assert ATLAS.by_type('result')[f'result:{result}']['collaboration_ids'] == wanted
+
+
+def test_kamiokande_was_still_running_when_it_caught_the_1987_supernova():
+    running = [i for i in EXPERIMENTS['experiment:kamiokande']['intervals'] if i['status'] == 'active']
+    assert any(i['start'] <= '1987-02' <= i['end'] for i in running)

@@ -1,0 +1,65 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "distinct_from": [],
+  "formation": {
+    "confidence": "uncertain",
+    "locator": "title page",
+    "note": "No source consulted states a formation date.",
+    "quote": null,
+    "sources": [
+      "src:collab-yakutsk-mass-composition-2013"
+    ],
+    "value": null,
+    "verified_at": "2026-12-22"
+  },
+  "host_facility_id": "facility:yakutsk-eas-array",
+  "id": "collaboration:yakutsk-eas-array",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "label": "collaboration active",
+      "locator": "Section 1",
+      "note": "The start is the start of the array's operation, a bound on the collaboration's life, not a formation date (none was found).",
+      "quote": "it has been continuously operating since 1973",
+      "sources": [
+        "src:c2-cr-yakutsk-status"
+      ],
+      "start": "1973",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "leadership": [],
+  "links": {
+    "website": null
+  },
+  "membership": {
+    "as_of": null,
+    "country_count": null,
+    "evidence_class": "derived",
+    "institution_count": null,
+    "member_count": null,
+    "roster_source_ids": []
+  },
+  "name": "Yakutsk Collaboration",
+  "notes": [
+    "The name is the one its members sign with in a joint report: \"for the HiRes, Pierre Auger, Telescope Array and Yakutsk Collaborations\" (arXiv:1306.4430). The array's own papers list authors of the Yu. G. Shafer Institute.",
+    "Membership counts and leadership are not recorded."
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:collab-yakutsk-mass-composition-2013"
+  ],
+  "status": "active",
+  "summary": {
+    "plain": "The physicists who run the Yakutsk array, a field of detectors in a Siberian river valley that has watched for cosmic-ray air showers since the 1970s.",
+    "technical": "Collaboration operating the Yakutsk extensive air shower array, based at the Yu. G. Shafer Institute of Cosmophysical Research and Aeronomy in Yakutsk."
+  },
+  "superseded_by": null,
+  "type": "collaboration"
+}
