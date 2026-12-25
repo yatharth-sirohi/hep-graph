@@ -50,9 +50,42 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:precision-2-muedm-proposal-arxiv-2201-06561",
-    "src:precision-2-muedm-status-arxiv-2409-20050"
+    "src:precision-2-muedm-status-arxiv-2409-20050",
+    "src:muedm-trigger-prototype-2501-01546",
+    "src:muedm-beam-injection-2503-01607"
   ],
-  "specs": {},
+  "specs": {
+    "diameter": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 1000 mm",
+      "locator": "arXiv:2501.01546, caption of figure 1",
+      "note": "Outer diameter of the storage solenoid for the first phase, which reuses an existing magnet (arXiv:2409.20050, section 4).",
+      "quote": "The warm bore of the solenoid has an inner diameter of 200 mm and an outer diameter of approximately 1000 mm.",
+      "sources": [
+        "src:muedm-trigger-prototype-2501-01546"
+      ],
+      "unit": "mm",
+      "value": 1000,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "1000 mm",
+      "locator": "arXiv:2503.01607, caption of figure 4",
+      "note": "Length of the storage solenoid for the first phase, as used in the simulation.",
+      "quote": "guiding and storing the muon beam within the 1000 mm-long solenoid.",
+      "sources": [
+        "src:muedm-beam-injection-2503-01607"
+      ],
+      "unit": "mm",
+      "value": 1000,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "proposed",
   "subsystems": [],
   "summary": {

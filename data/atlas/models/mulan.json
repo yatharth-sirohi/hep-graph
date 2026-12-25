@@ -1,0 +1,68 @@
+{
+  "configuration": {
+    "sources": [
+      "src:precision-2-mulan-detailed-report-arxiv-1211-0960"
+    ],
+    "text": "The MuLan positron detector as described in the detailed report of the muon lifetime measurement."
+  },
+  "detector_id": "detector:mulan",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the stopping target"
+  },
+  "layers": [
+    {
+      "dims": {
+        "r_in": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 40.5 cm",
+          "locator": "arXiv:1211.0960, section on the positron detector",
+          "note": "",
+          "quote": "The scintillator array had an inner radius of approximately 40.5 cm",
+          "sources": [
+            "src:precision-2-mulan-detailed-report-arxiv-1211-0960"
+          ],
+          "unit": "cm",
+          "value": 40.5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "sphere",
+      "id": "scintillator-ball",
+      "name": "Ball of scintillator tiles",
+      "role": "detector_units",
+      "shape": "vessel",
+      "what": "170 pairs of triangular plastic tiles, arranged like a soccer ball, that record when each decay positron passes."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Flat tiles and beam holes",
+      "reason": "Drawn as a smooth sphere; the real array is faceted, with two holes for the beam."
+    },
+    {
+      "name": "Light guides and light sensors",
+      "reason": "The paper does not print how far out they reach."
+    },
+    {
+      "name": "Stopping target, magnet and beam line",
+      "reason": "This outline shows the positron detector only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "size_note": {
+    "locator": "arXiv:1211.0960, section on the positron detector",
+    "quote": "The scintillator array had an inner radius of approximately 40.5 cm",
+    "sources": [
+      "src:precision-2-mulan-detailed-report-arxiv-1211-0960"
+    ],
+    "text": "This is the size to the inner face of the tiles, about 40.5 cm from the middle; how far out the array reaches is not drawn."
+  },
+  "slug": "mulan",
+  "template": "scintillator-sphere",
+  "type": "detector_model"
+}
