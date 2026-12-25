@@ -64,6 +64,14 @@ def _record(slug: str) -> dict:
     return json.loads((RESULTS / f"{slug}.json").read_text(encoding="utf-8"))
 
 
+def _spelled_out(quote: str) -> str:
+    """A quote with "0.879(5)(stat.)(4)(syst.)" also spelled out: the uncertainties 0.005 and 0.004."""
+    extra = []
+    for number, decimals, tail in re.findall(r"(\d+\.(\d+))((?:\((?:\d+|[a-z.]+)\))+)", quote):
+        extra += [f"{int(n) / 10 ** len(decimals):.{len(decimals)}f}" for n in re.findall(r"\((\d+)\)", tail)]
+    return " ".join([quote, *extra])
+
+
 def _figures(text: str) -> set[str]:
     """The figures in a sentence, with powers of ten kept whole and unit powers (cm^2) left out."""
     text = re.sub("[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+", lambda m: "^" + m[0].translate(str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-")), text)
@@ -80,7 +88,9 @@ def test_filled_key_numbers_state_only_figures_their_quote_states() -> None:
     for slug in FILLED:
         text = _record(slug)["key_value_text"]
         assert text["sources"] and text["quote"] and text["locator"], slug
-        extra = _figures(text["value"]) - _figures(text["quote"])
+        # arXiv's page turns "kg.days" into a link that copies as "this http URL": not the paper's words.
+        assert "this http" not in text["quote"], slug
+        extra = _figures(text["value"]) - _figures(_spelled_out(text["quote"]))
         if extra:
             bad[slug] = sorted(extra)
     assert not bad
