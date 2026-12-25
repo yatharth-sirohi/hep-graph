@@ -308,7 +308,7 @@ Generated at 2026-12-25 by `scripts/atlas_validation_counts.py`. Every figure be
 | Local maps | 50 |
 | Geometry features | 368 |
 | Membership rosters | 347 |
-| Coverage registry rows | 434 |
+| Coverage registry rows | 443 |
 
 50 local map(s) drawing 368 feature(s): 219 georeferenced, 101 derived, 42 surveyed, 6 inferred direction. 153 cross-check(s) are re-measured by the validator on every run, 45 entit(y/ies) are admitted as unlocated, and 61 facilit(y/ies) have no local map at all.
 
@@ -329,7 +329,7 @@ Link-check outcomes by HTTP status: 1621 × 200, 13 × 403, 4 × no response, 1 
 | C | full | 2 |
 | C | partial | 140 |
 | D | full | 4 |
-| D | partial | 99 |
+| D | partial | 108 |
 
 ### 8.3 Validator findings (`python -m hepgraph.atlas.validate`)
 
