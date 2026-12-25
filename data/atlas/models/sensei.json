@@ -1,9 +1,10 @@
 {
   "configuration": {
     "sources": [
-      "src:sensei-new-skipper-ccd-2020-arxiv"
+      "src:sensei-new-skipper-ccd-2020-arxiv",
+      "src:sensei-shallow-underground-2019-arxiv"
     ],
-    "text": "The single science-grade Skipper-CCD used for the results published in 2020; later SENSEI runs use other numbers of CCDs."
+    "text": "The single science-grade Skipper-CCD whose data, taken in early 2020, gave the results published that year. The earlier protoSENSEI chip was a different, smaller device."
   },
   "detector_id": "detector:sensei",
   "draws": "main_volume",
