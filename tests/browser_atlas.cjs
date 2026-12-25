@@ -1229,12 +1229,19 @@ async function openResultsControls(page) {
       await new Promise((resolve) => setTimeout(resolve, 400));
       await route.continue();
     });
+    // The app itself is held back until the message has been seen: on a slow line the reader is
+    // told while the scripts are still on their way, not only once they all have arrived.
+    let letTheAppArrive;
+    const held = new Promise((resolve) => { letTheAppArrive = resolve; });
+    await freshPage.route("**/atlas/js/app.js", async (route) => { await held; await route.continue(); });
     const navigation = freshPage.goto(`${base}/atlas${dataTree}`);
     await freshPage.locator("#data-notice:not(.hidden)").waitFor({ timeout: 10000 });
     assert.equal(await freshPage.locator("#data-notice").getAttribute("role"), "status");
     const loadingText = await freshPage.locator("#data-notice").innerText();
     assert.match(loadingText, /loading/i, `expected visible loading text, got "${loadingText}"`);
+    letTheAppArrive();
     await navigation;
+    await freshPage.locator("#data-notice.hidden").waitFor({ state: "attached", timeout: 30000 });
     await freshContext.close();
   });
 
@@ -1758,8 +1765,12 @@ async function openResultsControls(page) {
         assert.match(await p.locator("#export-btn").getAttribute("title"), /error/i);
         await p.evaluate(() => { window.location.hash = "#/view/beam-section/lbnf"; });
         await p.waitForFunction(() => !document.getElementById("export-btn").disabled, null, { timeout: 15000 });
-        // Back on the globe it is the globe's again.
-        await p.evaluate(() => { window.location.hash = ""; });
+        // Back on the globe it is the globe's again. A view has a path address of its own, so
+        // emptying the hash goes nowhere: the reader's way back is the view's own Back button.
+        await p.evaluate(() => { window.location.hash = "#/view/underground"; });
+        await p.locator("#ug-chart svg.ch-svg").first().waitFor({ timeout: 30000 });
+        assert.equal(await p.locator("#view-back").innerText(), "← Back to the globe");
+        await p.locator("#view-back").click();
         await p.waitForFunction(() => document.querySelectorAll(".atlas-marker").length > 0);
         assert.equal(await p.locator("#export-btn").isDisabled(), false);
         await exportCtx.close();
@@ -2245,7 +2256,10 @@ async function openResultsControls(page) {
         assert.equal(await p.locator("#map-drawer-title").innerText(),
           ring.entity_name || ring.name, "the drawer names the entity the feature depicts");
         const facts = await p.locator("#map-drawer-facts").innerText();
-        for (const fragment of [ring.representation.replace(/_/g, " "), "Cross-checks", "Sources", "Licence"]) {
+        // The drawer names the evidence class in plain words (mapstyle.js).
+        const representationWords = { surveyed: "Surveyed", georeferenced: "Placed from map data", derived: "Derived", inferred_direction: "Inferred direction" }[ring.representation];
+        assert.ok(representationWords, `no plain words for representation "${ring.representation}"`);
+        for (const fragment of [representationWords, "Cross-checks", "Sources", "Licence"]) {
           assert.ok(facts.toLowerCase().includes(fragment.toLowerCase()),
             `expected the shape facts to mention "${fragment}"`);
         }
