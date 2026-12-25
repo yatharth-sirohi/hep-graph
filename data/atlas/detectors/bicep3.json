@@ -79,9 +79,40 @@
     "src:c2-cmb-bicep3-perf",
     "src:c2-cmb-lambda-bk",
     "src:c2-cmb-bk-latest-2022",
-    "src:c2-cmb-bk18"
+    "src:c2-cmb-bk18",
+    "src:bicep3-receiver-paper-2021"
   ],
   "specs": {
+    "cryostat_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "2.4 m",
+      "locator": "arXiv:2110.00482, section 4.1 (cryostat receiver, overview)",
+      "note": "Outermost vacuum jacket, along the optical axis, without the pulse tube cooler extension.",
+      "quote": "The outermost aluminum vacuum jacket is 2.4 m tall along the optical axis and 73 cm in diameter, excluding the pulse tube cryocooler extension.",
+      "sources": [
+        "src:bicep3-receiver-paper-2021"
+      ],
+      "unit": "m",
+      "value": 2.4,
+      "verified_at": "2026-12-22"
+    },
+    "cryostat_width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "73 cm",
+      "locator": "arXiv:2110.00482, section 4.1 (cryostat receiver, overview)",
+      "note": "Diameter of the outermost vacuum jacket of the receiver, without the pulse tube cooler extension.",
+      "quote": "The outermost aluminum vacuum jacket is 2.4 m tall along the optical axis and 73 cm in diameter, excluding the pulse tube cryocooler extension.",
+      "sources": [
+        "src:bicep3-receiver-paper-2021"
+      ],
+      "unit": "cm",
+      "value": 73,
+      "verified_at": "2026-12-22"
+    },
     "diameter": {
       "approx": false,
       "confidence": "verified",

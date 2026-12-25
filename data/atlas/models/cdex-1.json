@@ -1,0 +1,67 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cdex-1-phase2-paper-2016"
+    ],
+    "text": "The single germanium crystal of CDEX-1, about 1 kg."
+  },
+  "detector_id": "detector:cdex-1",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the crystal"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "62 mm",
+          "locator": "arXiv:1601.04581, section on the detector hardware",
+          "note": "Diameter of the crystal.",
+          "quote": "The p-type germanium crystal is a cylinder with about 62 mm of both height and diameter",
+          "sources": [
+            "src:cdex-1-phase2-paper-2016"
+          ],
+          "unit": "mm",
+          "value": 62,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "62 mm",
+          "locator": "arXiv:1601.04581, section on the detector hardware",
+          "note": "Height of the crystal.",
+          "quote": "The p-type germanium crystal is a cylinder with about 62 mm of both height and diameter",
+          "sources": [
+            "src:cdex-1-phase2-paper-2016"
+          ],
+          "unit": "mm",
+          "value": 62,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "crystal",
+      "name": "Germanium crystal",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "The crystal in which a particle frees a little electric charge that the electrode collects."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Cryostat, anti-Compton crystals and passive shield",
+      "reason": "This outline shows the germanium crystal only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "cdex-1",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

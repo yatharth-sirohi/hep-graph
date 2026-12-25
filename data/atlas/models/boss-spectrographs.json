@@ -1,0 +1,85 @@
+{
+  "configuration": {
+    "sources": [
+      "src:boss-spectrographs-paper-2013"
+    ],
+    "text": "One part, not the whole detector: one of the two identical BOSS spectrographs on the Sloan telescope."
+  },
+  "detector_id": "detector:boss-spectrographs",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the spectrograph"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "570 mm",
+          "locator": "arXiv:1208.2233, section 2.4.1 (mechanical design, overview)",
+          "note": "Overall size of one of the two identical spectrographs.",
+          "quote": "The overall length, width, and height are 2210 mm × 1000 mm × 570 mm, respectively.",
+          "sources": [
+            "src:boss-spectrographs-paper-2013"
+          ],
+          "unit": "mm",
+          "value": 570,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2210 mm",
+          "locator": "arXiv:1208.2233, section 2.4.1 (mechanical design, overview)",
+          "note": "Overall size of one of the two identical spectrographs.",
+          "quote": "The overall length, width, and height are 2210 mm × 1000 mm × 570 mm, respectively.",
+          "sources": [
+            "src:boss-spectrographs-paper-2013"
+          ],
+          "unit": "mm",
+          "value": 2210,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1000 mm",
+          "locator": "arXiv:1208.2233, section 2.4.1 (mechanical design, overview)",
+          "note": "Overall size of one of the two identical spectrographs.",
+          "quote": "The overall length, width, and height are 2210 mm × 1000 mm × 570 mm, respectively.",
+          "sources": [
+            "src:boss-spectrographs-paper-2013"
+          ],
+          "unit": "mm",
+          "value": 1000,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "spectrograph",
+      "name": "One of the two spectrographs",
+      "role": "support",
+      "shape": "box",
+      "what": "The case that holds the mirror, gratings, lenses and cameras that split the light from 500 fibres into its colours."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The second spectrograph",
+      "reason": "It is identical; where the two hang is not sourced here."
+    },
+    {
+      "name": "Fibres, plug plates and the telescope",
+      "reason": "This outline shows one spectrograph case only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "boss-spectrographs",
+  "template": "forward-spectrometer",
+  "type": "detector_model"
+}
