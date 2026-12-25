@@ -685,6 +685,14 @@ function experimentBadge(record, timelineState) {
 }
 
 // ------------------------------------------------------------------ facility
+/** The record's own addresses (links.website and any other), each as a link; null when none. */
+function officialLinks(record) {
+  const links = Object.entries(record.links || {}).filter(([, v]) => v);
+  return links.length
+    ? h('ul', { class: 'entity-list official-links' }, links.map(([k, v]) => h('li', {}, h('a', { href: v, target: '_blank', rel: 'noopener' }, `${titleCase(k)}: ${v}`))))
+    : null;
+}
+
 async function renderFacility(id, timelineState) {
   const facility = ATLAS.facilities[id];
   if (!facility) return emptyNote('Unknown facility.');
@@ -736,10 +744,7 @@ async function renderFacility(id, timelineState) {
   sections.add('Results', resultLinks(results), { lists: 'results' });
   sections.add('Documents', documentLinks(documents));
 
-  const links = Object.entries(facility.links || {}).filter(([, v]) => v);
-  sections.add('Official links', links.length
-    ? h('ul', { class: 'entity-list' }, links.map(([k, v]) => h('li', {}, h('a', { href: v, target: '_blank', rel: 'noopener' }, `${titleCase(k)}: ${v}`))))
-    : null);
+  sections.add('Official links', officialLinks(facility));
 
   const related = (facility.related_facility_ids || []).map((rid) => ATLAS.facilities[rid]).filter(Boolean);
   sections.add('Related facilities', recordLinks(related));
@@ -1143,6 +1148,7 @@ async function renderExperiment(id, timelineState) {
   const mapSection = await localMapLinks(exp);
   if (mapSection) frag.appendChild(mapSection);
 
+  sections.add('Official links', officialLinks(exp));
   sections.note();
   frag.appendChild(sourcesDisclosure(id, exp, { approximateSites }));
   CALLBACKS.focusGlobe(id);
@@ -1306,6 +1312,7 @@ async function renderCollaboration(id, timelineState) {
 
   sections.add('In HEP Graph', await peopleInHepGraph([id]));
 
+  sections.add('Official links', officialLinks(collab));
   sections.note();
   frag.appendChild(sourcesDisclosure(id, collab, { membershipMembers }));
   return frag;
@@ -1955,6 +1962,7 @@ async function renderDetector(id, timelineState) {
   const mapSection = await localMapLinks(detector);
   if (mapSection) frag.appendChild(mapSection);
 
+  sections.add('Official links', officialLinks(detector));
   sections.note();
   frag.appendChild(sourcesDisclosure(id, detector));
   const focusSite = placements.map((p) => p.site_id).find(Boolean);
@@ -2031,6 +2039,7 @@ async function renderAccelerator(id, timelineState) {
   const mapSection = await localMapLinks(accelerator);
   if (mapSection) frag.appendChild(mapSection);
 
+  sections.add('Official links', officialLinks(accelerator));
   sections.note();
   frag.appendChild(sourcesDisclosure(id, accelerator));
   if (accelerator.site_id) CALLBACKS.focusGlobe(accelerator.site_id);
