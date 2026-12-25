@@ -1,0 +1,58 @@
+{
+  "date": "2019-03-15",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1903.06547, submission history",
+  "date_quote": "Submitted on 15 Mar 2019",
+  "experiment_id": null,
+  "experiment_name": "QUAX",
+  "label": "QUAX-aγ with a superconducting cavity (2019)",
+  "paper": {
+    "arxiv": "1903.06547",
+    "doi": "10.1103/PhysRevD.99.101101",
+    "journal": "Phys. Rev. D 99, 101101 (2019)",
+    "title": "Galactic axions search with a superconducting resonant cavity"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": "37.5",
+      "as_written_y": "1.03 × 10−12",
+      "confidence": "verified",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        }
+      },
+      "definition": "All of dark matter is axions",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:1903.06547, section III",
+      "panel": "main",
+      "quote": "gaγγ < 1.03 × 10−12 GeV−1 in a frequency band of 45 kHz at νc corresponding to a mass range of ∼ 0.2 neV around ma ≃ 37.5 µeV",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": 3.75e-05,
+      "y": 1.03e-12
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "QUAX 2019",
+  "slug": "quax-2019-axion",
+  "sources": [
+    "src:plots-quax-2019"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

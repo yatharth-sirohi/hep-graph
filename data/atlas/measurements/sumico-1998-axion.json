@@ -1,0 +1,56 @@
+{
+  "date": "1998-05-22",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/9805026, submission history",
+  "date_quote": "Submitted on 22 May 1998",
+  "experiment_id": null,
+  "experiment_name": "Tokyo axion helioscope",
+  "label": "Tokyo axion helioscope, first run (1998)",
+  "paper": {
+    "arxiv": "hep-ex/9805026",
+    "doi": "10.1016/S0370-2693(98)00766-7",
+    "journal": null,
+    "title": "Direct search for solar axions by using strong magnetic field and X-ray detectors"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        null,
+        "0.03"
+      ],
+      "as_written_y": "6.0\\times 10^{-10}",
+      "confidence": "verified",
+      "definition": "Axions from the Sun",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:hep-ex/9805026, abstract",
+      "panel": "main",
+      "quote": "we set a 95% confidence level limit on the axion coupling to two photons $g_{a\\gamma\\gamma}\\equiv 1/M < 6.0\\times 10^{-10}$ GeV$^{-1}$, provided the axion mass $m_a<0.03$ eV",
+      "series": "solar",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        null,
+        0.03
+      ],
+      "y": 6e-10
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Tokyo 1998",
+  "slug": "sumico-1998-axion",
+  "sources": [
+    "src:plots-sumico-1998"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

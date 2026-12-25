@@ -1,0 +1,42 @@
+{
+  "date": "2019-01-03",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1901.00920, submission history",
+  "date_quote": "Submitted on 3 Jan 2019",
+  "experiment_id": "experiment:admx",
+  "experiment_name": null,
+  "label": "ADMX Sidecar pathfinder (2018)",
+  "paper": {
+    "arxiv": "1901.00920",
+    "doi": "10.1103/PhysRevLett.121.261302",
+    "journal": "Phys. Rev. Lett. 121 (2018) 261302",
+    "title": "Piezoelectrically Tuned Multimode Cavity Search for Axion Dark Matter"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "channel": "sidecar",
+      "confidence": "verified",
+      "draw": false,
+      "key": "g",
+      "kind": "bound",
+      "locator": "arXiv:1901.00920, abstract",
+      "panel": "main",
+      "quote": "The Sidecar experiment excludes masses in three widely spaced frequency ranges (4202-4249 MHz, 5086-5799 MHz and 7173-7203 MHz)",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "why_not": "Searches three separate ranges; the coupling limits are only in figures."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ADMX Sidecar 2018",
+  "slug": "admx-sidecar-2018-axion",
+  "sources": [
+    "src:plots-admx-sidecar-2018"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

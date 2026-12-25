@@ -1,0 +1,41 @@
+{
+  "date": "2015-01-07",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1501.01639, submission history",
+  "date_quote": "Submitted on 7 Jan 2015 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Solar models and solar data",
+  "label": "Sound waves and neutrinos of the Sun (2015)",
+  "paper": {
+    "arxiv": "1501.01639",
+    "doi": "10.1088/1475-7516/2015/10/015",
+    "journal": null,
+    "title": "New axion and hidden photon constraints from a solar data global fit"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "g",
+      "kind": "bound",
+      "locator": "arXiv:1501.01639, abstract",
+      "panel": "main",
+      "quote": "For axions we obtain an upper limit at $3\\sigma$ for the axion-photon coupling constant of $g_{a\\gamma}\\,<\\,4.1 \\cdot 10^{-10} \\rm{GeV^{-1}}$",
+      "series": "stars",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "why_not": "The abstract states the limit, at 3 standard deviations, without a range of masses."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Solar fit 2015",
+  "slug": "solar-global-fit-2015-axion",
+  "sources": [
+    "src:plots-solar-global-fit-2015"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

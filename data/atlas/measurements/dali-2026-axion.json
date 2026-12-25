@@ -1,0 +1,65 @@
+{
+  "date": "2026-03-23",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2603.21951, submission history",
+  "date_quote": "Submitted on 23 Mar 2026 (v1)",
+  "experiment_id": null,
+  "experiment_name": "DALI",
+  "label": "DALI prototype (2026)",
+  "paper": {
+    "arxiv": "2603.21951",
+    "doi": "10.1103/q5yq-jj9m",
+    "journal": null,
+    "title": "First limits on axion dark matter from a DALI prototype"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "28.4820",
+        "28.6102"
+      ],
+      "as_written_y": "9.718× 10−12",
+      "confidence": "approximate",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        }
+      },
+      "definition": "Best value in the range; all of dark matter is axions",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2603.21951, results",
+      "note": "The smallest value, at 28.5448 µeV. Parts of the range are weaker or masked.",
+      "panel": "main",
+      "quote": "(28.4820–28.6102 µeV), with a sensitivity peak of 9.718× 10−12 GeV−1 at 6.902112 (28.5448 µeV) sustained over a full Kg -bin resolution element. We excluded axions at 90% CL in the unmasked region",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        2.8482e-05,
+        2.86102e-05
+      ],
+      "y": 9.718e-12
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "DALI 2026",
+  "slug": "dali-2026-axion",
+  "sources": [
+    "src:plots-dali-2026"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

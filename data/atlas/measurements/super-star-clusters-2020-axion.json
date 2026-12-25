@@ -1,0 +1,56 @@
+{
+  "date": "2020-08-07",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2008.03305, submission history",
+  "date_quote": "Submitted on 7 Aug 2020 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Super star clusters",
+  "label": "X-rays from super star clusters (2020)",
+  "paper": {
+    "arxiv": "2008.03305",
+    "doi": "10.1103/PhysRevLett.125.261102",
+    "journal": "Phys. Rev. Lett. 125, 261102 (2020)",
+    "title": "X-ray Searches for Axions from Super Star Clusters"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        null,
+        "5 \\times 10^{-11}"
+      ],
+      "as_written_y": "3.6 \\times 10^{-12}",
+      "confidence": "verified",
+      "definition": "Depends on the magnetic field of the Galaxy",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2008.03305, abstract",
+      "panel": "main",
+      "quote": "constrain the axion-photon coupling $g_{a\\gamma\\gamma} \\lesssim 3.6 \\times 10^{-12}$ GeV$^{-1}$ for masses $m_a \\lesssim 5 \\times 10^{-11}$ eV at 95\\% confidence",
+      "series": "stars",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        null,
+        5e-11
+      ],
+      "y": 3.6e-12
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Star clusters 2020",
+  "slug": "super-star-clusters-2020-axion",
+  "sources": [
+    "src:plots-super-star-clusters-2020"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

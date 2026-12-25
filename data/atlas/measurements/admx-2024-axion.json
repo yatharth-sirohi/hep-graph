@@ -1,0 +1,73 @@
+{
+  "date": "2024-08-27",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2408.15227, submission history",
+  "date_quote": "Submitted on 27 Aug 2024 (v1)",
+  "experiment_id": "experiment:admx",
+  "experiment_name": null,
+  "label": "ADMX around 3.3 µeV (2024)",
+  "paper": {
+    "arxiv": "2408.15227",
+    "doi": "10.1103/PhysRevLett.134.111002",
+    "journal": "Phys. Rev. Lett. 134, 111002 (2025)",
+    "title": "Axion Dark Matter eXperiment around 3.3 {\\mu}eV with Dine-Fischler-Srednicki-Zhitnitsky Discovery Ability"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "3.27",
+        "3.34"
+      ],
+      "as_written_y": "DFSZ",
+      "confidence": "derived",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        },
+        "y": {
+          "inputs": {
+            "line": "qcd-axion-2015-coupling#dfsz",
+            "mass": 3.34e-06
+          },
+          "rule": "model-line"
+        }
+      },
+      "definition": "All of dark matter is axions",
+      "excluded": "above",
+      "key": "dfsz",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2408.15227, abstract",
+      "note": "The paper excludes the DFSZ model. Drawn at that model line for 3.34 µeV, the heaviest mass of the range, so the bar claims no more than the paper.",
+      "panel": "main",
+      "quote": "This work excludes (with a 90% confidence level) DFSZ axions with masses between 3.27 to 3.34 $\\mu$eV",
+      "run": "later run",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        3.27e-06,
+        3.34e-06
+      ],
+      "y": 5.05453333332e-16
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ADMX 2024",
+  "slug": "admx-2024-axion",
+  "sources": [
+    "src:plots-admx-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

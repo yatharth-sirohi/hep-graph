@@ -1,0 +1,41 @@
+{
+  "date": "2007-10-22",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0710.3783, submission history",
+  "date_quote": "Submitted on 22 Oct 2007 (v1)",
+  "experiment_id": null,
+  "experiment_name": "GammeV",
+  "label": "GammeV light through a wall (2007)",
+  "paper": {
+    "arxiv": "0710.3783",
+    "doi": "10.1103/PhysRevLett.100.080402",
+    "journal": null,
+    "title": "Search for axion-like particles using a variable baseline photon regeneration technique"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "g",
+      "kind": "bound",
+      "locator": "arXiv:0710.3783, abstract",
+      "panel": "main",
+      "quote": "constrain the two-photon couplings of possible new scalar (pseudoscalar) particles to be less than 3.1x10^{-7} GeV^{-1} (3.5x10^{-7} GeV^{-1}) in the limit of massless particles",
+      "series": "lsw",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "why_not": "Gives its limit only for massless particles, with no range of masses."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "GammeV 2007",
+  "slug": "gammev-2007-axion",
+  "sources": [
+    "src:plots-gammev-2007"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

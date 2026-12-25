@@ -58,6 +58,11 @@
           "style": 4
         },
         {
+          "id": "astro",
+          "label": "Light from distant galaxies",
+          "style": 5
+        },
+        {
           "id": "prediction",
           "label": "Prediction",
           "style": null
@@ -66,7 +71,10 @@
       "short": "Coupling",
       "title": "Axion coupling to light against mass",
       "x": {
-        "domain": null,
+        "domain": [
+          1e-14,
+          100
+        ],
         "kind": "log",
         "label": "Axion mass (eV)",
         "unit": "eV"

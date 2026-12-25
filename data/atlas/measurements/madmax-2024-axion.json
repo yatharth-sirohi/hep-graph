@@ -1,0 +1,100 @@
+{
+  "date": "2024-09-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2409.11777, submission history",
+  "date_quote": "Submitted on 18 Sep 2024 (v1)",
+  "experiment_id": null,
+  "experiment_name": "MADMAX",
+  "label": "MADMAX prototype (2024)",
+  "paper": {
+    "arxiv": "2409.11777",
+    "doi": "10.1103/c749-419q",
+    "journal": "Phys.Rev.Lett. 135 (2025) 4, 041001",
+    "title": "First search for axion dark matter with a Madmax prototype"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "76.56",
+        "76.82"
+      ],
+      "as_written_y": "2 \\times 10^{-11}",
+      "confidence": "verified",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        }
+      },
+      "definition": "Best value in the range; all of dark matter is axions",
+      "excluded": "above",
+      "key": "low",
+      "kind": "bound",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2409.11777, abstract",
+      "panel": "main",
+      "quote": "with mass in the ranges 76.56 to 76.82 $μ$eV and 79.31 to 79.53 $μ$eV using a prototype setup ... A 95% CL upper limit on the axion-photon coupling strength down to $|g_{a\\gamma}| \\sim 2 \\times 10^{-11} \\mathrm{GeV}^{-1}$ is set in the targeted mass ranges",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        7.656e-05,
+        7.682e-05
+      ],
+      "y": 2e-11
+    },
+    {
+      "as_written_x": [
+        "79.31",
+        "79.53"
+      ],
+      "as_written_y": "2 \\times 10^{-11}",
+      "confidence": "verified",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        }
+      },
+      "definition": "Best value in the range; all of dark matter is axions",
+      "excluded": "above",
+      "key": "high",
+      "kind": "bound",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2409.11777, abstract",
+      "panel": "main",
+      "quote": "with mass in the ranges 76.56 to 76.82 $μ$eV and 79.31 to 79.53 $μ$eV using a prototype setup ... A 95% CL upper limit on the axion-photon coupling strength down to $|g_{a\\gamma}| \\sim 2 \\times 10^{-11} \\mathrm{GeV}^{-1}$ is set in the targeted mass ranges",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        7.931e-05,
+        7.953e-05
+      ],
+      "y": 2e-11
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MADMAX 2024",
+  "slug": "madmax-2024-axion",
+  "sources": [
+    "src:plots-madmax-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
