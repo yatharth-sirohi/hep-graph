@@ -239,6 +239,7 @@ const PAPER = 10.6; // fb^-1 behind the paper's four-lepton table
     assert.match(await page.locator('.dc-svg').first().locator('.dc-stamp').textContent(), /Z switched off/);
     assert.equal(await page.locator('#dc-reported tbody tr').count(), 2);
     assert.equal(await page.locator('.dc-real-dot').count(), 13);
+    assert.doesNotMatch(await text(page, '#dc-typical'), /counting alone/);
     assert.doesNotMatch(await text(page, '#dc-reported'), /\u03c3/);
     const enough = (await page.locator('#dc-enough tbody tr').allInnerTexts()).map((row) => row.replace(/\s+/g, ' '));
     assert.equal(enough.length, 3);
@@ -251,6 +252,8 @@ const PAPER = 10.6; // fb^-1 behind the paper's four-lepton table
     assert.equal(await page.evaluate(() => window.location.pathname), '/atlas/view/discovery/w');
     assert.equal(await page.locator('.dc-real-dot').count(), 10);
     assert.equal(await page.locator('.dc-cases a[aria-current="page"]').innerText(), 'W boson (1983)');
+    // Four W events do not reach five by counting, and the page says so under its heading.
+    assert.match(await text(page, '#dc-typical'), /UA2 counted 4, which by this counting alone is 3\.\d standard deviations/);
     await drag(page, 100);
     assert.equal(await text(page, '#dc-lumi-text'), '100.0 nb\u207b\u00b9');
     assert.ok(await z(page) > 5);

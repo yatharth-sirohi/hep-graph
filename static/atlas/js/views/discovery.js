@@ -401,7 +401,12 @@ export async function mount(ctx) {
     ? `In this toy a typical run reaches five at about ${Math.round(typicalLumi(p))} ${c.unit}, about ${(typicalLumi(p) / p.lumi).toFixed(0)} times `
       + `the ${lumiText(p.lumi)} ${c.unit} behind the four-lepton table of the 2012 ATLAS paper it copies. Some runs get there much sooner, some much later.`
     : `With the background this paper expects, ${need} events in the window are enough to count five standard deviations. In this toy a run holds `
-      + `that many, on average, after about ${Math.round(lumiHolding(p, need))} ${c.unit}; the paper had ${lumiText(p.lumi)}. Some runs get there much sooner, some much later.`;
+      + `that many, on average, after about ${Math.round(lumiHolding(p, need))} ${c.unit}; the paper had ${lumiText(p.lumi)}. Some runs get there much sooner, some much later.`
+      + (p.observed < need
+        // Said where the reader meets the heading: this counting alone does not reach five for the W.
+        ? ` ${c.paperRow} counted ${p.observed}, which by this counting alone is ${zText(significance(p.observed, p.backgroundInWindow))} standard deviations: `
+          + 'its case also rested on what each event looked like.'
+        : '');
   const why = h('section', { class: 'dc-why', 'aria-labelledby': 'dc-why-head' }, [
     h('h3', { id: 'dc-why-head' }, whyHead),
     h('p', {}, key === 'higgs'
