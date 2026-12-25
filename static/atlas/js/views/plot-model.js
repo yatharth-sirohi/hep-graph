@@ -78,8 +78,8 @@ export function printedNumber(text) {
     // ("11 659 208") are how papers print long numbers, and stay.
     .replace(/(?<=\d) (?!\d{3}(?!\d))(?=\d)/g, '')
     .trim()
-    // Five digits are written as one number ("80 360.2" is 80360.2), as the rest of a plot is.
-    .replace(/^(\d{2}) (\d{3})(?=(\.\d+)?($| ×| ±| [a-zA-Z(]))/, '$1$2');
+    // Five digits are written as one number ("80 360.2" and "80, 420" are 80360.2 and 80420), as the rest of a plot is.
+    .replace(/^(\d{2}),? (\d{3})(?=(\.\d+)?($| ×| ±| [a-zA-Z(]))/, '$1$2');
 }
 
 /** How many significant digits a printed number has: at least two, so that a round "3"
