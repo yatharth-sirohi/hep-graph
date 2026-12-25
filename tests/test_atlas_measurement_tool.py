@@ -8,10 +8,15 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
+import io
 import json
+import lzma
 import os
 import shutil
+import struct
 import sys
+import zipfile
+import zlib
 from pathlib import Path
 
 import pytest
@@ -347,6 +352,54 @@ def test_numbers_are_worked_out_from_the_printed_strings():
 
 TABLE = "A curve\nmass\tcoupling\tother\n" + "".join(f"{i}\t{i * 2}\t0\n" for i in range(1, 8))
 TABLE_URL = "https://arxiv.org/src/0000.00000v1/anc/curve.txt"
+
+
+def _root_file(graphs: dict, pack=None) -> bytes:
+    """A made-up ROOT file: one directory `d` holding the graphs, stored as ROOT streams them."""
+    def key(cls, name, parent, data, at):
+        text = b"".join(bytes([len(s)]) + s.encode() for s in (cls, name, ""))
+        length = 18 + 8 + len(text)
+        stored = pack(data) if pack and cls == "TGraph" else data
+        head = struct.pack(">ihiIhhii", length + len(stored), 4, len(data), 0, length, 1, at, parent)
+        return head + text + stored
+
+    body = key("TDirectoryFile", "d", 4, b"\0" * 4, 64)     # 4: the file itself, no key
+    for name, (x, y) in graphs.items():
+        obj = struct.pack(">IH", 0, 4) + struct.pack(">I", 0x40000000 | 2) * 1 + b"\0\0"
+        obj += (struct.pack(">I", 0x40000000 | 2) + b"\0\0") * 3 + struct.pack(">i", len(x))
+        obj += b"".join(b"\1" + struct.pack(f">{len(x)}d", *v) for v in (x, y))
+        body += key("TGraph", name, 64, obj, 64 + len(body))
+    return b"root" + struct.pack(">iii", 1, 64, 64 + len(body)) + b"\0" * 48 + body
+
+
+def _zipped(packed: bytes, data: bytes, method=b"ZL") -> bytes:
+    return method + b"\x08" + len(packed).to_bytes(3, "little") + len(data).to_bytes(3, "little") + packed
+
+
+def test_release_files_are_read_as_named_columns():
+    release = json.dumps({"KATRIN": {"mixing": [0.1, 0.2], "mass": [3.0, 4.0], "other": [1]}}).encode()
+    assert am.table_segments(release, "KATRIN/mixing", "KATRIN/mass") == ([[[0.1, 3.0], [0.2, 4.0]]], 2, False)
+    with pytest.raises(am.Rejected, match="no column"):
+        am.table_segments(release, "KATRIN/mixing", "KATRIN/nope")
+    with pytest.raises(am.Rejected, match="equally long"):
+        am.table_segments(release, "KATRIN/mixing", "KATRIN/other")
+
+    x, y = [0.5, 0.25, 0.125] * 40, [1.0, 2.0, 4.0] * 40          # long and repetitive: it compresses
+    want = ([[list(pair) for pair in zip(x, y)]], 120, False)
+    for pack in (None, lambda d: _zipped(zlib.compress(d), d), lambda d: _zipped(lzma.compress(d), d, b"XZ")):
+        body = _root_file({"gr": (x, y)}, pack)
+        assert am.table_segments(body, "d/gr:x", "d/gr:y") == want
+    # LZ4: twenty literal bytes (a long count), then 219 copied from five back, behind a checksum
+    squeezed = b"\0" * 8 + bytes([0xFF, 5]) + b"abcde" * 4 + bytes([5, 0, 200])
+    assert am.tf.unpacked(_zipped(squeezed, b"x" * 239, b"L4"), 239) == (b"abcde" * 48)[:239]
+    held = io.BytesIO()
+    with zipfile.ZipFile(held, "w") as archive:
+        archive.writestr("release/limits.root", _root_file({"gr": (x, y)}))
+        archive.writestr("release/readme.txt", "x")
+    assert am.table_segments(held.getvalue(), "d/gr:x", "d/gr:y") == want
+    with pytest.raises(am.Rejected, match="cannot be read"):
+        am.table_segments(_root_file({"gr": (x, y)}, lambda d: _zipped(b"?", d, b"??")), "d/gr:x", "d/gr:y")
+    assert am.table_name("https://zenodo.org/api/records/1/files/a%20b.json/content") == "a b.json"
 
 
 def test_a_named_model_is_stored_as_its_line():
