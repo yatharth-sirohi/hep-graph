@@ -366,6 +366,15 @@ const PHONE = { viewport: { width: 360, height: 780 }, hasTouch: true, isMobile:
     });
     await refusing.locator('#m3-walk').click();
     assert.deepEqual(await refusing.evaluate(() => window.asked), [], 'not before the tap');
+    // Read the page only when stepping in has been drawn and spoken: the figures' tags go with the
+    // next picture and the status line repeats "You are inside ..." a moment later, both late on a
+    // busy machine.
+    await refusing.waitForFunction(() => {
+      const where = document.querySelector('#m3-where');
+      return where && !where.hidden && where.textContent
+        && document.querySelector('#view-host').innerText.split(where.textContent).length > 2
+        && ![...document.querySelectorAll('.m3-tag[data-figure]')].some((e) => e.checkVisibility({ visibilityProperty: true }));
+    });
     const said = await refusing.locator('#view-host').innerText();
     await refusing.locator('#m3-tilt').click();
     await refusing.locator('#m3-tilt').waitFor({ state: 'hidden' });

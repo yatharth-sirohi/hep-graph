@@ -653,7 +653,9 @@ const noWebGL = () => {
       const page = await open(`/atlas/view/model/${slug}?ml=${slug === 'cms' ? 'solenoid' : 'solenoid'}`, PHONE);
       const sizes = await page.evaluate(() => {
         const host = document.querySelector('.view-host');
-        const small = [...document.querySelectorAll('.m3-root button, .m3-root summary, .m3-root input')]
+        // A glossary term is a word in a sentence (its tap target is enlarged without taking room,
+        // classroom.css), not a control; the same rule as the shaft ride's check.
+        const small = [...document.querySelectorAll('.m3-root button:not(.gloss-term), .m3-root summary, .m3-root input')]
           .filter((e) => e.offsetParent && (e.getBoundingClientRect().height < 43.5 || e.getBoundingClientRect().width < 43.5))
           .map((e) => e.outerHTML.slice(0, 80));
         return {

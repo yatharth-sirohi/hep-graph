@@ -352,8 +352,10 @@ async function waitForPanel(page, heading) {
     await record("Glossary popover: a term opens with the keyboard, shifts nothing, shows its source, and Escape closes it", async () => {
       const context = await newContext({ viewport: { width: 1440, height: 900 } });
       const page = await context.newPage();
-      await page.goto(url("#/experiment/k2k"));
-      await waitForPanel(page, "K2K");
+      // The plain sentences say it without jargon; T2K's technical one says "long-baseline".
+      await page.addInitScript(() => localStorage.setItem("hep-atlas.summary", "technical"));
+      await page.goto(url("#/experiment/t2k"));
+      await waitForPanel(page, "T2K");
       const term = page.locator('#detail-panel .gloss-term[data-gloss="baseline"]');
       await term.waitFor({ timeout: 15000 });
       assert.equal(await page.locator('#detail-panel .gloss-term[data-gloss="baseline"]').count(), 1, "only the first use of a term is marked");
@@ -393,7 +395,7 @@ async function waitForPanel(page, heading) {
       await popover.waitFor({ state: "hidden" });
       assert.equal(await term.getAttribute("aria-expanded"), "false");
       assert.equal(await page.evaluate(() => document.activeElement && document.activeElement.dataset.gloss), "baseline", "focus is back on the term");
-      assert.match(new URL(page.url()).pathname, /^\/atlas\/experiment\/k2k/, "the record is still open");
+      assert.match(new URL(page.url()).pathname, /^\/atlas\/experiment\/t2k/, "the record is still open");
       assert.equal(await page.locator("#detail-panel h2").isVisible(), true);
 
       // Space opens it again; Tab walks its controls and leaves it, back on the term's reading order.
@@ -421,8 +423,10 @@ async function waitForPanel(page, heading) {
     await record("Glossary popover on a phone: opens by tap inside the screen with no horizontal scroll", async () => {
       const context = await newContext({ viewport: { width: 390, height: 844 }, ...MOBILE });
       const page = await context.newPage();
-      await page.goto(url("#/experiment/k2k"));
-      await waitForPanel(page, "K2K");
+      // The plain sentences say it without jargon; T2K's technical one says "long-baseline".
+      await page.addInitScript(() => localStorage.setItem("hep-atlas.summary", "technical"));
+      await page.goto(url("#/experiment/t2k"));
+      await waitForPanel(page, "T2K");
       const term = page.locator('#detail-panel .gloss-term[data-gloss="baseline"]');
       await term.waitFor({ timeout: 15000 });
       await term.tap();
