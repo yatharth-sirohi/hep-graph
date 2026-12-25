@@ -597,6 +597,17 @@ body.is-map-route .atlas-header > .mode-buttons {
 .key-status .timeline-legend .dot {
   flex: none;
   margin-top: 4px;
+  margin-top: calc(0.5lh - 5px); /* the middle of the first line of its words */
+}
+.key-status .timeline-legend .key-site-row {
+  align-items: center;
+}
+.key-status .key-site-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+.key-status .key-site-dots .dot {
+  margin-top: 0;
 }
 
 /* ---- the Filters drawer: opens over the left of the stage, 240 px wide, and
@@ -1147,6 +1158,24 @@ body.is-map-route .atlas-header > .mode-buttons {
 .mode-panel.hidden {
   display: none;
 }
+/* The list panels close like the record panel: an x at the top right, over the empty
+   band above the heading. A phone's sheet has a close button of its own. */
+.mode-panel {
+  position: relative;
+}
+.mode-panel > .mode-close {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  min-width: 32px;
+  min-height: 32px;
+  z-index: 2;
+}
+@media (max-width: 900px) {
+  .mode-panel > .mode-close {
+    display: none;
+  }
+}
 /* The column between the panel and .mode-scroll: without it .mode-body grew
    to its content (8,460 px of results) and the panel's overflow:hidden clipped
    the list, so it could not scroll at all. */
@@ -1265,7 +1294,9 @@ body.is-map-route .atlas-header > .mode-buttons {
 }
 .result-date {
   color: var(--muted);
-  min-width: 70px;
+  flex: none;
+  width: 6.5em; /* one width, so every title starts on one line */
+  font-variant-numeric: tabular-nums;
   padding-top: 1px;
 }
 .result-main {
@@ -1914,6 +1945,29 @@ body.is-map-route .atlas-header > .mode-buttons {
   gap: 2px;
   width: 100%;
 }
+.timeline-range-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.timeline-range-end input[type="range"] {
+  flex: 1;
+  min-width: 0;
+}
+.timeline-range-word {
+  flex: none;
+  min-width: 5.5em;
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+.timeline-count {
+  flex: none;
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+.timeline-count[hidden] {
+  display: none;
+}
 .timeline-range-wrap.hidden,
 #timeline-year.hidden {
   display: none;
@@ -2230,12 +2284,25 @@ body.about-page {
   border-radius: var(--radius);
   padding: 14px;
 }
-.about-toc h2 {
+.about-intro {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.about-toc summary {
   font-size: var(--text-xs);
+  font-weight: 650;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--muted);
-  margin: 0 0 8px;
+  cursor: pointer;
+}
+.about-toc ol {
+  margin-top: 8px;
+}
+.about-developers summary {
+  cursor: pointer;
+  min-height: 44px;
+  line-height: 44px;
 }
 .about-toc ol {
   margin: 0;
@@ -2350,6 +2417,19 @@ body.about-page {
   }
   .about-toc {
     position: static;
+    padding: 0 14px;
+  }
+  /* A finger's height for the fold, each entry and the way back. */
+  .about-toc summary,
+  .about-toc a,
+  .about-header .brand,
+  .about-footer .footer-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .about-toc li {
+    margin-bottom: 0;
   }
 }
 /* ---- review F9 (rv-maps): no sideways scroll at phone width ----
@@ -3541,3 +3621,20 @@ a.local-map-chip {
 .limit-probe-controls fieldset { min-width: 0; margin: 0; border: 1px solid var(--line-strong); }
 .limit-probe-controls fieldset label { display: flex; align-items: center; min-height: 44px; font-weight: 400; }
 .limit-probe-mass-steps { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+
+/* A search row's kind: small grey words after the name. */
+.search-sep {
+  font-size: 0;
+}
+.search-type {
+  margin-left: 0.6em;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+/* On the highlighted row the kind takes the row's own colour, which is legible on the fill. */
+.search-result.is-active .search-type,
+.search-result:hover .search-type {
+  color: inherit;
+  font-weight: 400;
+}

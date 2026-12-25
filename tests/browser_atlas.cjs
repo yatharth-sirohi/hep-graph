@@ -1006,7 +1006,8 @@ async function openResultsControls(page) {
   // navigate() silently rewrote the URL and dropped the route on cold load.
   for (const [type, meta] of Object.entries(DETAIL_ENTITIES)) {
     const typeLabel = type[0].toUpperCase() + type.slice(1);
-    const resultLabel = `${meta.name} — ${typeLabel}`;
+    // A name that already ends with its kind ("ATLAS detector") does not say it twice.
+    const resultLabel = meta.name.toLowerCase().endsWith(type) ? meta.name : `${meta.name} — ${typeLabel}`;
     const address = `/atlas/${type}/${meta.slug}`;
 
     await record(`${typeLabel} panel: search finds "${meta.name}", opens its panel, and Escape returns focus to search`, async () => {
@@ -1304,7 +1305,7 @@ async function openResultsControls(page) {
     );
     const clusterCount = await page.evaluate(() => document.querySelectorAll(".atlas-marker.is-cluster").length);
     if (clusterCount > 0) {
-      const cluster = page.locator(".atlas-marker.is-cluster").first();
+      const cluster = page.locator(".atlas-marker.is-cluster:visible").first();
       // Keyboard-accessible: a cluster is a focusable, Enter-activatable
       // control, not just a mouse target (§70's clusters must be as
       // operable as the fallback list's plain links).
@@ -1416,7 +1417,17 @@ async function openResultsControls(page) {
     await p.locator("#detail-panel h2").waitFor();
     await p.waitForFunction((words) => [...document.querySelectorAll(".atlas-marker.is-selected .atlas-marker-label")]
       .some((el) => el.textContent.trim() === words && el.checkVisibility({ visibilityProperty: true })), name, { timeout: 15000 });
-    assert.ok((await p.locator("#detail-panel h2").innerText()).includes(name.split(" (")[0]), "the caption and the panel heading agree");
+    // A phone shortens a long name to one the record itself declares ("LNF"), so the caption
+    // is in the heading, or is an alias of the very record whose panel opened.
+    const heading = await p.locator("#detail-panel h2").innerText();
+    const opened = await p.evaluate(async (tree) => {
+      const atlas = await (await fetch(`/atlas/${tree}/atlas.json`)).json();
+      const id = document.querySelector(".atlas-marker.is-selected").dataset.id;
+      return atlas.facilities[id];
+    }, process.env.HEP_ATLAS_DATA === "generated" ? "generated" : "fixtures");
+    assert.ok(heading.includes(opened.name.split(" (")[0]), `the panel is the tapped marker's record: ${heading}`);
+    assert.ok([opened.name, ...(opened.aliases || [])].some((n) => n === name || n.split(" (")[0] === name.split(" (")[0]),
+      `the caption and the panel heading agree: ${name} / ${heading}`);
     await ctx.close();
   });
 
@@ -4823,7 +4834,7 @@ async function openResultsControls(page) {
     const doc = JSON.parse(file.text);
     assert.equal(doc.meta.list, "Documents");
     assert.equal(doc.meta.data_version, version);
-    assert.match(doc.meta.filter, /title or owner contains “dune”/);
+    assert.match(doc.meta.filter, /title or experiment contains “dune”/);
     assert.equal(doc.rows.length, shown);
     assert.deepEqual(doc.rows.map((r) => r.name), names, "in the order on screen");
     assert.ok(doc.rows.every((r) => r.id.startsWith("document:") && Array.isArray(r.owners) && "doi" in r && "arxiv" in r && Array.isArray(r.source_urls)));

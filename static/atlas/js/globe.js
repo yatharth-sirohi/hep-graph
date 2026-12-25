@@ -14,7 +14,7 @@
 // DOM nodes than are actually going to be visible.
 
 import {
-  facilityShape, statusAtMonth, statusInRange, statusColor, timelineAbsenceReason, DIMMED_STATUSES,
+  facilityShape, statusAtMonth, statusInRange, statusColor, timelineAbsenceReason, DIMMED_STATUSES, frameFor, CAMERA_FOV_DEG,
 } from './model.js';
 import * as filtersModule from './filters.js';
 import { buildGlyph, cssToken, withAlpha } from './globeicons.js';
@@ -91,6 +91,7 @@ const DECLUTTER_DELAY_MS = 120;
 // atmosphere glow, its name would only add noise. Beyond the horizon itself the
 // marker is not drawn at all.
 const LIMB_LABEL_FRACTION = 0.9;
+const EDGE_CLEAR_PX = 24;
 // Optional scenery loaded during initialization (see loadBorders, loadEarthTexture).
 const BORDERS_URL = '/atlas/vendor/countries-borders-110m.json';
 const BORDER_COLOR = 'rgba(176, 216, 204, 0.34)';
@@ -280,24 +281,24 @@ export function shortDetectorName(record) {
   return candidates[0] || stripParen(record.name);
 }
 
+/** The name a narrow screen uses: a long one gives way to the record's shortest alias
+ * ("Deutsches Elektronen-Synchrotron" -> "DESY") rather than being cut off. */
+export function phoneName(record) {
+  const name = stripParen((record && record.name) || '');
+  if (name.length <= 14) return name;
+  const short = ((record && record.aliases) || []).map(stripParen)
+    .filter((alias) => alias.length >= 3 && alias.length <= 14)
+    .sort((a, b) => a.length - b.length)[0];
+  return short || name;
+}
+
 function escapeHtml(text) {
   return String(text).replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
   }[c]));
 }
 
-// ---- fitting the camera to a set of places ---------------------------------
-// Opening a topic mutes every marker but the ones it is about; the camera should
-// go where they are. `fitView` answers where: the centre of the set and an
-// altitude that shows all of it. A set that spans most of the globe cannot be
-// shown whole at any altitude the overview uses, and flying in on part of it
-// would hide the rest, so the view then only turns to its densest region (the
-// most points within FIT_DENSE_RADIUS_DEG) and stays at overview height.
-const FIT_MAX_ALTITUDE = 2.4; // the opening overview
-const FIT_MIN_ALTITUDE = FOCUS_ALTITUDE;
-const FIT_OVERVIEW_ALTITUDE = 2;
-const FIT_DENSE_RADIUS_DEG = 25;
-
+// The centre of a set of `{lat, lon}` places (a beam's ends).
 function unitVector(lat, lon) {
   const rad = Math.PI / 180;
   return [Math.cos(lat * rad) * Math.cos(lon * rad), Math.cos(lat * rad) * Math.sin(lon * rad), Math.sin(lat * rad)];
@@ -315,31 +316,6 @@ function centreOf(points) {
   if (norm < 1e-9) return { lat: points[0].lat, lon: points[0].lon };
   const deg = 180 / Math.PI;
   return { lat: Math.asin(sum[2] / norm) * deg, lon: Math.atan2(sum[1], sum[0]) * deg };
-}
-
-// The camera altitude whose visible cap (half-angle acos(1 / (1 + altitude)))
-// covers `spreadDeg` around the centre with a margin.
-function altitudeForSpread(spreadDeg) {
-  const half = clamp(spreadDeg * 1.3 + 6, 10, 85) * (Math.PI / 180);
-  return clamp(1 / Math.cos(half) - 1, FIT_MIN_ALTITUDE, FIT_MAX_ALTITUDE);
-}
-
-/** `{ lat, lon, altitude, whole }` for a set of `{lat, lon}` places: the view
- * that shows all of them, or, when they span most of the globe (`whole` false),
- * the overview turned to their densest region. null for an empty set. */
-export function fitView(points) {
-  if (!points || !points.length) return null;
-  const centre = centreOf(points);
-  const spread = Math.max(...points.map((p) => greatCircleDeg(centre.lat, centre.lon, p.lat, p.lon)));
-  const half = clamp(spread * 1.3 + 6, 10, 85);
-  const needed = 1 / Math.cos(half * (Math.PI / 180)) - 1;
-  if (needed <= FIT_MAX_ALTITUDE) return { ...centre, altitude: altitudeForSpread(spread), whole: true };
-  let best = null;
-  for (const anchor of points) {
-    const near = points.filter((p) => greatCircleDeg(anchor.lat, anchor.lon, p.lat, p.lon) <= FIT_DENSE_RADIUS_DEG);
-    if (!best || near.length > best.length) best = near;
-  }
-  return { ...centreOf(best), altitude: FIT_OVERVIEW_ALTITUDE, whole: false };
 }
 
 function angularDistDeg(aLat, aLon, bLat, bLon) {
@@ -449,7 +425,7 @@ function coordsOf(record) {
  * visible, so a selected marker is not parked underneath one.
  */
 export function createGlobe(container, {
-  atlas, index, onSelect, coverElements = [],
+  atlas, index, onSelect, coverElements = [], sideElements = [],
 }) {
   const Globe = window.Globe;
   // `animateIn` scales and spins the globe into place over ~1 s at start-up
@@ -1154,6 +1130,11 @@ export function createGlobe(container, {
       return;
     }
     const result = segmentsPresence(segments);
+    if (!result && filtersModule.asksForEnded(segments, filterState, filterTimelineState())) {
+      el.classList.remove('is-absent', 'is-possible');
+      el.classList.add('is-dimmed');
+      return;
+    }
     if (!result) {
       el.classList.add('is-absent');
       el.classList.remove('is-dimmed', 'is-possible');
@@ -1197,7 +1178,8 @@ export function createGlobe(container, {
     // stay as (hidden) single markers, which is what they are on their own.
     const absentInSelection = (f) => !!timelineMode
       && !!(f.record.state_segments && f.record.state_segments.length)
-      && !segmentsPresence(f.record.state_segments);
+      && !segmentsPresence(f.record.state_segments)
+      && !filtersModule.asksForEnded(f.record.state_segments, filterState, filterTimelineState());
     const presentFacilities = clusterableFacilities.filter((f) => !absentInSelection(f));
     const absentFacilities = clusterableFacilities.filter(absentInSelection);
     const facilityClustered = (currentAltitude >= FACILITY_CLUSTER_ALTITUDE && currentAltitude > MIN_CLUSTER_ALTITUDE)
@@ -1265,6 +1247,9 @@ export function createGlobe(container, {
           tier: 'facility',
         });
         markerEls.set(record.id, el);
+        // phone.js ranks captions by the same weight, and names a place shortly.
+        el.dataset.weight = String((record.experiment_ids || []).length);
+        el.dataset.short = phoneName(record);
         // `weight` ranks captions in declutterLabels: a facility that hosts more
         // experiments keeps its name when two would collide.
         markerMeta.set(record.id, {
@@ -1459,6 +1444,8 @@ export function createGlobe(container, {
     for (const arc of beamArcs) {
       const status = beamStatus(arc);
       if (status == null) continue; // the beamline did not exist in the selected year
+      if (!selection.beamlineIds.has(arc.beamline.id)
+        && !filtersModule.beamlineMatches(arc.beamline, filterState, tls, atlas, topicIndex)) continue;
       placeBeamArc(arc);
       styleBeamArc(arc, status);
       if (!arc.quiet) arcs.push(arc.glow); // under the beam itself
@@ -1549,6 +1536,8 @@ export function createGlobe(container, {
   let declutterFollowUps = 0;
   let lastPassView = '';
   const DECLUTTER_MAX_FOLLOW_UPS = 30;
+  const CROWD_LIMB_FRACTION = 0.7; // of the angle to the horizon
+  const GREAT_LAB_EXPERIMENTS = 10; // a facility hosting this many is always worth a name
   function viewKey() {
     const pov = globe.pointOfView();
     return `${pov.lat.toFixed(3)},${pov.lng.toFixed(3)},${pov.altitude.toFixed(4)}|${insetKey}|${container.clientWidth}x${container.clientHeight}|${readLabelPx()}`;
@@ -1643,12 +1632,12 @@ export function createGlobe(container, {
    * placed and every selection ring; a first pass also keeps clear of the other
    * facilities' glyphs, a second gives that up before giving up the caption. */
   function placeCaption({
-    cx, cy, radius, w, h, preferAbove, stage, placed, rings, glyphs,
+    cx, cy, radius, w, h, preferAbove, stage, placed, rings, glyphs, strict = false,
   }) {
     const inStage = (r) => r.left >= stage.left + 2 && r.right <= stage.right - 2
       && r.top >= stage.top + 2 && r.bottom <= stage.bottom - 2;
     const offsets = captionOffsets(radius, w, h, preferAbove);
-    for (const clearOfGlyphs of [true, false]) {
+    for (const clearOfGlyphs of strict ? [true] : [true, false]) {
       for (let i = 0; i < offsets.length; i += 1) {
         let [dx, dy] = offsets[i];
         let box = boxAt(cx + dx, cy + dy, w, h);
@@ -1716,6 +1705,7 @@ export function createGlobe(container, {
       items.push({
         type: 'marker',
         nearLimb,
+        limb: meta.pos ? greatCircleDeg(pov.lat, pov.lng, meta.pos.lat, meta.pos.lng) / horizonDeg : 0,
         el, selected, hovered, cluster, meta, glyph: padded(glyph),
         cx: glyph.left + glyph.width / 2,
         cy: glyph.top + glyph.height / 2,
@@ -1775,18 +1765,28 @@ export function createGlobe(container, {
       || (b.meta.weight || 0) - (a.meta.weight || 0)
       || (a.name < b.name ? -1 : 1)
     ));
-    // A caption also keeps clear of the glyph of any facility or cluster that
-    // outranks its own marker (a lesser facility's pin may sit under it; the
-    // caption never covers a more important one).
+    // Toward the limb the globe turns away and symbols that are apart on the ground are
+    // drawn on top of one another. There the lesser of two is put away until the globe is
+    // turned (is-crowded): rings before symbols, then the place that hosts more.
     const markerItems = items.filter((it) => it.type === 'marker');
-    const obstacles = markerItems.filter((it) => it.cluster || it.meta.tier === 'facility' || it.selected);
+    const standing = (it) => (it.selected || it.hovered ? 0 : it.cluster ? 1 : it.meta.tier === 'facility' ? 2 : 3);
+    const kept = [];
+    const crowded = new Set();
+    for (const it of markerItems.slice().sort((a, b) => standing(a) - standing(b)
+      || (b.meta.weight || 0) - (a.meta.weight || 0) || (a.name < b.name ? -1 : 1))) {
+      const covered = standing(it) > 0 && kept.some((other) => Math.max(it.limb, other.limb) > CROWD_LIMB_FRACTION
+        && Math.hypot(it.cx - other.cx, it.cy - other.cy) < 0.8 * (it.half + other.half));
+      if (covered) crowded.add(it); else kept.push(it);
+    }
+    // A caption keeps clear of every facility symbol and ring on screen but its own.
+    const obstacles = kept.filter((it) => it.cluster || it.meta.tier === 'facility' || it.selected);
     const glyphBoxes = obstacles.map((o) => o.glyph);
     const rings = markerItems.filter((it) => it.selected).map((it) => ({
       cx: it.cx, cy: it.cy, r: it.half + RING_REACH,
     }));
-    const orderIndex = new Map(order.map((it, i) => [it, i]));
     const placed = [];
     const moves = new Map(); // element -> placement of a selected caption
+    const shifted = new Map(); // element -> placement of another caption away from its usual place
     // LABEL_BUDGET (spec §70) caps how many captions are on screen at once;
     // clusters, the selection and the hovered marker are always inside it.
     let budgetLeft = LABEL_BUDGET;
@@ -1837,7 +1837,7 @@ export function createGlobe(container, {
         }
         continue;
       }
-      if (!it.label) continue;
+      if (!it.label || crowded.has(it)) continue;
       if (it.selected) {
         // Selected captions (an experiment selects every site and facility it
         // uses) never overlap: each takes the first free place around its ring,
@@ -1869,20 +1869,46 @@ export function createGlobe(container, {
         continue;
       }
       if (budgetLeft <= 0 || it.nearLimb) { hide.set(it.el, true); continue; }
-      // A caption running past the stage edge would be cut off mid-word.
-      const clipped = it.label.left < stage.left || it.label.right > stage.right
-        || it.label.top < stage.top || it.label.bottom > stage.bottom;
-      const blocked = clipped
-        || placed.some((r) => overlaps(it.label, r))
-        || obstacles.some((o) => orderIndex.get(o) < orderIndex.get(it) && overlaps(it.label, o.glyph));
-      hide.set(it.el, blocked);
-      if (!blocked) { placed.push(it.label); budgetLeft -= 1; }
+      // Below the symbol, else above or beside it, wherever it is clear; else not at all.
+      const spot = placeCaption({
+        cx: it.cx,
+        cy: it.cy,
+        radius: it.half,
+        w: it.labelSize.w,
+        h: it.labelSize.h,
+        preferAbove: false,
+        stage,
+        placed,
+        rings,
+        glyphs: glyphBoxes.filter((g) => g !== it.glyph),
+        strict: true,
+      });
+      // (index 0 is the usual place; 1 to 7 are above, the sides and the corners. Further
+      // out, joined by a line, only for a great laboratory: CERN is not left unnamed.)
+      if (!spot || (spot.index > 7 && (it.meta.weight || 0) < GREAT_LAB_EXPERIMENTS)) { hide.set(it.el, true); continue; }
+      hide.set(it.el, false);
+      if (spot.moved) shifted.set(it.el, spot);
+      placed.push(spot.box);
+      budgetLeft -= 1;
     }
 
     // ---- writes ------------------------------------------------------------
     for (const [el, hidden] of hide) {
       labelHidden.set(el.dataset.id, hidden);
       if (el.classList.contains('is-label-hidden') !== hidden) el.classList.toggle('is-label-hidden', hidden);
+    }
+    for (const it of markerItems) {
+      it.el.classList.toggle('is-crowded', crowded.has(it));
+      if (it.selected) { it.el.classList.remove('is-label-moved'); continue; }
+      const spot = shifted.get(it.el);
+      it.el.classList.toggle('is-label-moved', !!spot);
+      if (spot) {
+        it.el.style.setProperty('--label-x', `${spot.dx.toFixed(1)}px`);
+        it.el.style.setProperty('--label-y', `${spot.dy.toFixed(1)}px`);
+      }
+      const leader = it.el.querySelector('.atlas-marker-leader');
+      if (spot && spot.index > 7) applyLeader(it.el, leader, spot, it.half, it.cx, it.cy);
+      else it.el.classList.remove('has-label-offset');
     }
     for (const [el, { it, spot }] of moves) {
       el.style.setProperty('--label-x', `${spot.dx.toFixed(1)}px`);
@@ -2089,25 +2115,48 @@ export function createGlobe(container, {
     );
   }
 
-  /** Flies the camera to the places the current highlight (a topic's
-   * facilities and sites) is about: all of them in view, or the densest region
-   * when they span most of the globe (see fitView). Instant under
-   * prefers-reduced-motion. */
-  function fitHighlight() {
-    if (!highlightSet || !highlightSet.size) return;
+  /** The part of the stage a fitted view may use, as fitView wants it: clear of a
+   * phone's sheet, with room round the edges for a glyph and its caption. */
+  function freeBox() {
+    const width = container.clientWidth - coveredLeft();
+    const height = container.clientHeight;
+    const free = height - coveredBottom();
+    return {
+      height,
+      halfW: width / 2 - Math.min(40, width * 0.12),
+      halfH: free / 2 - Math.min(40, free * 0.2),
+    };
+  }
+
+  function highlightPoints() {
     const points = [];
-    for (const id of highlightSet) {
+    for (const id of highlightSet || []) {
       const at = atlas.sites && atlas.sites[id] ? siteCoords(id) : facilityAnchor(id);
       if (at) points.push({ lat: at.lat, lon: at.lon });
     }
-    const view = fitView(points);
-    if (!view) return;
+    return points;
+  }
+
+  /** Flies the camera to the places the current highlight (a topic's
+   * facilities and sites) is about: all of them on the free stage, or a whole-Earth
+   * view when they span too much of the globe (see frameFor). Framed again when the
+   * stage changes size (the record's panel opening). Instant under
+   * prefers-reduced-motion. */
+  function fitHighlight() {
+    const points = highlightPoints();
+    if (!points.length) return;
+    const view = frameFor(points, freeBox());
     stopAutoRotate();
     endViewRequest(true);
+    viewRequest = {
+      view, offset: { x: 0, y: 0 }, clearOf: null, held: true, altitude: view.altitude, points,
+    };
+    if (reducedMotion()) currentAltitude = view.altitude;
     globe.pointOfView(
-      { lat: view.lat, lng: view.lon, altitude: view.altitude },
+      { lat: view.lat, lng: view.lng, altitude: view.altitude },
       reducedMotion() ? 0 : FOCUS_FLIGHT_MS,
     );
+    if (reducedMotion()) rebuildVisibleLayer();
   }
 
   // ---- a panel laid over the bottom of the stage ---------------------------
@@ -2135,6 +2184,22 @@ export function createGlobe(container, {
     // left on screen.
     return Math.min(covered, stage.height * 0.7);
   }
+  /** How many px of the stage's left side a panel lies over (the lists, the Start card on a
+   * laptop or projector), so that the globe can stand clear of it. A view asked to clear
+   * that very element (showView's `clearOf`) accounts for it itself. */
+  function coveredLeft() {
+    const stage = container.getBoundingClientRect();
+    let covered = 0;
+    for (const el of sideElements) {
+      if (!el || el.getClientRects().length === 0) continue;
+      if (viewRequest && viewRequest.clearOf === el) continue;
+      const box = el.getBoundingClientRect();
+      const beside = box.width < stage.width * 0.7 && box.left <= stage.left + 80
+        && Math.min(box.bottom, stage.bottom) - Math.max(box.top, stage.top) > stage.height * 0.4;
+      if (beside) covered = Math.max(covered, box.right - stage.left);
+    }
+    return Math.max(0, Math.min(covered, stage.width * 0.5));
+  }
   // While a phone's sheet leaves the globe a strip this short, the markers are
   // reduced to their glyphs: a world of captions and cluster counts in a 150 px strip
   // is a pile of overprinted numbers (the sheet itself names what is selected).
@@ -2145,11 +2210,12 @@ export function createGlobe(container, {
   }
   function applyViewInset(width, height) {
     const inset = Math.round(coveredBottom());
+    const side = Math.round(coveredLeft());
     // globe.gl's own `globeOffset` moves the picture by this many pixels (right, down)
     // and keeps doing so through resizes and the library's own start-up digest, which
     // clear a view window set on the camera directly. A bottom sheet moves the picture
     // up by half of what it covers, so its subject sits mid-way in what is left.
-    const shiftX = Math.round(framing.x);
+    const shiftX = Math.round(framing.x + side / 2);
     const shiftY = Math.round(framing.y - inset / 2);
     const key = `${width}x${height}:${shiftX},${shiftY}`;
     if (key === insetKey) return;
@@ -2236,6 +2302,20 @@ export function createGlobe(container, {
   }
   function reframe(animate) {
     if (!viewRequest) return;
+    if (viewRequest.points) {
+      if (!viewRequest.held) return;
+      const next = frameFor(viewRequest.points, freeBox());
+      const was = viewRequest.view;
+      if (Math.abs(next.altitude - was.altitude) < 0.01 && Math.abs(next.lat - was.lat) < 0.5
+        && Math.abs(next.lng - was.lng) < 0.5) return;
+      viewRequest.view = next;
+      globe.pointOfView({ lat: next.lat, lng: next.lng, altitude: next.altitude }, reducedMotion() ? 0 : FOCUS_FLIGHT_MS);
+      if (reducedMotion()) {
+        currentAltitude = next.altitude;
+        rebuildVisibleLayer();
+      }
+      return;
+    }
     const { view, offset, clearOf } = viewRequest;
     const shift = clearanceShift(clearOf);
     moveFraming({ x: shift.x + offset.x, y: shift.y + offset.y }, animate ? 450 : 0);
@@ -2256,6 +2336,17 @@ export function createGlobe(container, {
   }
   controls.addEventListener('start', () => { if (viewRequest) viewRequest.held = false; });
 
+  /** The overview height; on a narrow screen far enough out that the globe's edge, and
+   * the middle of any symbol on it, is EDGE_CLEAR_PX inside the stage. */
+  function openingAltitude() {
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+    if (!width || !height || width >= 600) return 2.4;
+    const focal = height / 2 / Math.tan((CAMERA_FOV_DEG / 2) * (Math.PI / 180));
+    const radius = width / 2 - EDGE_CLEAR_PX;
+    return clamp(Math.sqrt(1 + (focal / radius) ** 2) - 1, 2.4, 4.2);
+  }
+
   // --- public API -------------------------------------------------------
   const api = {
     ready() {
@@ -2263,7 +2354,7 @@ export function createGlobe(container, {
       // of motion prefers-reduced-motion asks us to skip, and it also left
       // marker screen positions a moving target for a second or two after
       // load. Frame a stable default view instantly instead.
-      currentAltitude = 2.4;
+      currentAltitude = openingAltitude();
       globe.pointOfView({ lat: 20, lng: 10, altitude: currentAltitude }, 0);
       facilityEntities = buildFacilityEntities();
       siteEntities = buildSiteEntities();
@@ -2305,7 +2396,8 @@ export function createGlobe(container, {
       const dx = Number(offset && offset.x);
       const dy = Number(offset && offset.y);
       const extra = { x: Number.isFinite(dx) ? dx : 0, y: Number.isFinite(dy) ? dy : 0 };
-      if (viewRequest && viewRequest.clearOf && viewRequest.clearOf !== clearOf && resizeObserver) {
+      if (viewRequest && viewRequest.clearOf && viewRequest.clearOf !== clearOf && resizeObserver
+        && !sideElements.includes(viewRequest.clearOf)) {
         resizeObserver.unobserve(viewRequest.clearOf);
       }
       viewRequest = {
@@ -2359,6 +2451,7 @@ export function createGlobe(container, {
     },
     setHighlight(idSet) {
       highlightSet = idSet;
+      if (viewRequest && viewRequest.points) viewRequest = null; // a fit belongs to its highlight
       for (const [id, el] of markerEls) {
         const lit = isHighlighted(id);
         el.classList.toggle('is-highlighted', lit);
@@ -2366,6 +2459,10 @@ export function createGlobe(container, {
       }
     },
     fitHighlight,
+    /** True while the last showView still stands: nothing else has moved the camera since. */
+    viewHeld() {
+      return !!(viewRequest && viewRequest.held);
+    },
     async setCollaboration(collaborationId, membership) {
       institutionCollaborationId = collaborationId;
       const collaboration = index.get(collaborationId);
@@ -2489,7 +2586,7 @@ export function createGlobe(container, {
     resizeObserver.observe(container);
     // A bottom sheet appearing or changing height does not resize the stage,
     // but it does change what is visible of it.
-    for (const el of coverElements) if (el) resizeObserver.observe(el);
+    for (const el of [...coverElements, ...sideElements]) if (el) resizeObserver.observe(el);
   }
   // A test hook (tests/browser_atlas.cjs, the label checks): the camera can be put at an
   // exact altitude. Nothing in the app reads it.

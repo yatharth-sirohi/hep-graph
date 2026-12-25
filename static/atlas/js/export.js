@@ -440,9 +440,16 @@ async function paintMarker(ctx, marker, container, xf, stageRect) {
   }
 }
 
-function paintBeamLabel(ctx, outer, container, xf, stageRect) {
+/** Whether a beam's distance pill is seen on screen. A resting one (globe.css, is-resting)
+ * stays in the keyboard order at opacity 0, and must not turn up in the picture. */
+export function beamLabelSeen(outer, container) {
   const pill = outer.querySelector('.bl-pill');
-  if (!pill || !isShown(pill)) return;
+  return !!pill && isShown(pill) && effectiveOpacity(pill, container) > 0.01;
+}
+
+function paintBeamLabel(ctx, outer, container, xf, stageRect) {
+  if (!beamLabelSeen(outer, container)) return;
+  const pill = outer.querySelector('.bl-pill');
   const alpha = effectiveOpacity(outer, container);
   const rect = pill.getBoundingClientRect();
   if (!intersects(rect, stageRect)) return;
@@ -496,7 +503,8 @@ async function composeGlobe(info, options) {
   ctx.clip();
   await paintGlobeOverlays(ctx, container, xf, stageRect);
   ctx.restore();
-  paintViewFrame(ctx, layout, stageRect);
+  // No hairline frame round the globe: its sky and the slide's ground are one dark field, and a
+  // line down each side reads as a fault in the picture.
   if (layout.headerH) {
     paintHeader(ctx, layout, info);
     paintFooter(ctx, layout, footerLines);

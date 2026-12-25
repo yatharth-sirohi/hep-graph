@@ -102,6 +102,7 @@ export function createStartHere({
     before = document.activeElement && document.activeElement !== document.body && !card.contains(document.activeElement)
       ? document.activeElement : null;
     card.hidden = false;
+    document.body.classList.add('door-open');
     // Set on every opening, so what was open last time never carries over.
     const help = !!helpButton && trigger === helpButton;
     if (more) more.open = help;
@@ -118,6 +119,7 @@ export function createStartHere({
     // to what opened the card, else to what had it before, else to the search box. Never to the body.
     const hadFocus = card.contains(document.activeElement) || document.activeElement === document.body;
     card.hidden = true;
+    document.body.classList.remove('door-open');
     for (const button of openers) button.setAttribute('aria-expanded', 'false');
     if (remember) writeDismissed();
     if (restoreFocus && hadFocus) {

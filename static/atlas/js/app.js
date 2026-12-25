@@ -22,7 +22,7 @@ import { getView, parseViewSlug, viewSearchEntries } from './views/registry.js';
 import { syncPageTitle } from './page-title.js';
 import * as exportLazy from './export-lazy.js';
 import {
-  buildIndex, topicMarkerIds, markerPoints, worldView, statusColor,
+  buildIndex, topicMarkerIds, statusForTimeline,
 } from './model.js';
 import {
   facilityKeyEntries, buildGlyph, cssToken, beamKeyGlyph,
@@ -124,7 +124,7 @@ function renderLegend() {
   // the same glyph builder, the beam arcs are copies of the arcs' own colours and
   // dashes — so the Key cannot drift from what it explains.
   els.legend.innerHTML = `
-    <div class="legend-group" id="legend-facility-kinds"><strong>Shape: what kind of place</strong></div>
+    <div class="legend-group" id="legend-facility-kinds"><strong>Shape and colour: what kind of place</strong></div>
     <div class="legend-group"><strong>Dots: member institutions (with a collaboration)</strong>
       <span class="legend-item"><i class="dot solid"></i>Confirmed / counted</span>
       <span class="legend-item"><i class="dot hollow"></i>Uncounted / historical</span>
@@ -148,17 +148,11 @@ function renderLegend() {
   const count = document.createElement('b');
   count.textContent = '3';
   badge.append(buildGlyph({
-    shape: 'cluster', color: cssToken('--amber', '#f2b441'), size: 26,
+    shape: 'cluster', color: cssToken('--globe-amber', '#f2b441'), size: 26,
   }), count);
-  // A site: the 12 px dot, in the colour of its status (three of them, so it is
-  // plain that the colour is the status's and not the dot's).
-  const dots = ['active', 'construction', 'completed'].map((status) => buildGlyph({
-    shape: 'circle', color: statusColor(status), size: 12, hollow: false, hatched: false, approximate: false,
-  }));
   els.keyGlobe.replaceChildren(
-    legendGroup('Rings and small dots', [
+    legendGroup('Rings', [
       legendItem(keyArt(badge), 'Cluster of places close together; the number is how many'),
-      legendItem(keyArt(...dots), 'Experiment site: a small dot, coloured by status'),
     ]),
     legendGroup('Lines: particle beams', [
       legendItem(keyArt(beamKeyGlyph({ running: true })), 'Beam running: a bright line, flowing'),
@@ -290,6 +284,7 @@ async function main() {
   versionText.textContent = ` \u00b7 data version ${manifest.data_version || manifest.version || ''}, updated ${manifest.coverage_updated || manifest.build_date || ''}`;
   versionText.title = 'The version of the Atlas data on screen: cite it with anything you take from here';
   els.versionLabel.appendChild(versionText);
+  classroom.carryTheme(); // the coverage link above was made after classroom.init()
   if (manifest.fixture && manifest.banner) {
     els.bannerLabel.textContent = manifest.banner;
     els.bannerLabel.classList.remove('hidden');
@@ -424,6 +419,7 @@ async function main() {
         index,
         onSelect: (route) => state.navigate({ entity: route }),
         coverElements: [els.detailPanel, els.modePanel],
+        sideElements: [els.modePanel, document.getElementById('start-card')],
       });
       globeApi.ready();
       window.addEventListener('resize', () => globeApi.resize());
@@ -457,11 +453,49 @@ async function main() {
       else globeApi.setYear(timelineState.year);
     }
     filterPanel.updateForTimeline(timelineState);
+    sayIfNoPlaces(filterPanel.getFilters(), timelineState);
+  }
+  // A filter that leaves nothing on the globe says so there, with the way out.
+  function sayIfNoPlaces(filters, timelineState) {
+    const box = document.getElementById('filter-empty');
+    if (!box) return;
+    const shown = filtersModule.isEmptyFilterState(filters) ? null
+      : filtersModule.shownPlaceCounts(atlas, filters, timelineState, siteExperimentIndex, topicIndex);
+    box.hidden = !shown || shown.facilities > 0;
+    if (box.hidden) return;
+    document.getElementById('filter-empty-text').textContent = shown.sites
+      ? `No laboratories match. Zoom in to see the matching site${shown.sites === 1 ? '' : 's'} (${shown.sites}).`
+      : 'No places match.';
+  }
+  document.getElementById('filter-empty-clear')?.addEventListener('click', () => {
+    state.navigate(filtersModule.filtersToPatch(filtersModule.emptyFilterState()), { replace: true });
+  });
+  // Playing from the early years: the first places are in North America, so the resting
+  // globe turns there, and east across the Atlantic as Europe's laboratories open. Once only
+  // under reduced motion; never after the reader has taken the camera, or with a record open.
+  let following = false;
+  function followPlay(year, starting) {
+    if (!globeApi) return;
+    if (starting) {
+      following = year <= 1945 && !state.get().entity;
+      if (following) globeApi.showView({ lat: 38, lng: -98, altitude: 2.4 });
+      return;
+    }
+    if (!following || state.get().entity || !globeApi.viewHeld()) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (year === 1950) globeApi.showView({ lat: 42, lng: -48, altitude: 2.4 });
+    if (year === 1954) globeApi.showView({ lat: 40, lng: -15, altitude: 2.4 });
   }
   const timeline = createTimeline(els.timelineBar, {
     minYear: (manifest.timeline && manifest.timeline.min_year) || 1950,
     maxYear: (manifest.timeline && manifest.timeline.max_year) || new Date().getFullYear() + 10,
     defaultYear,
+    describeYear: (year) => {
+      const there = Object.values(atlas.facilities || {})
+        .filter((f) => statusForTimeline(f.state_segments, { year })).length;
+      return `${there} ${there === 1 ? 'laboratory' : 'laboratories'}`;
+    },
+    onPlayYear: followPlay,
     onChange: (t) => {
       const timelineState = t.mode === 'year' ? { year: t.year } : { range: t.range };
       applyTimelineToGlobe(timelineState);
@@ -561,24 +595,6 @@ async function main() {
     shareTimer = window.setTimeout(clearShareStatus, 4000);
   });
 
-  // The camera for a topic: all of what is lit in one view. Places within a continent
-  // or two are framed by the globe's own fit (fitHighlight); a topic whose places are
-  // on opposite sides of the Earth (neutrino oscillations: Japan, Europe, North
-  // America, the South Pole) cannot be fitted that way, and the globe's fit would fall
-  // back on the densest region and hide the rest. For those, the camera goes out to a
-  // whole-Earth view from the spot that shows the most of them (showView).
-  function frameTopic(markers) {
-    const points = markerPoints(atlas, markers);
-    if (!points.length) return;
-    const fit = globeModule.fitView(points);
-    if (fit && fit.whole) {
-      globeApi.fitHighlight();
-      return;
-    }
-    const world = worldView(points);
-    if (world) globeApi.showView(world);
-  }
-
   // What the globe selects for an open record. A result has no place of its own, but
   // it says where it was done, so the globe goes to that facility and marks it
   // (the panel's "Where:" line names the same place). Anything else is selected as itself.
@@ -662,6 +678,7 @@ async function main() {
     filterPanel.setFilters(filters);
     chrome.setFilterCount(Object.values(filters).reduce((sum, list) => sum + list.length, 0));
     if (globeApi) globeApi.setFilters(filters);
+    sayIfNoPlaces(filters, current.range ? { range: current.range } : { year: current.year });
     renderFallbackIfActive(current);
 
     // An open topic highlights the facilities and sites of its experiments and
@@ -678,7 +695,7 @@ async function main() {
         globeApi.setHighlight(markers && markers.size ? markers : null);
         // The camera goes to what is lit: the places the topic is about (a tour step names
         // its own camera).
-        if (markers && markers.size && !tourPlayer.ownsCamera()) frameTopic(markers);
+        if (markers && markers.size && !tourPlayer.ownsCamera()) globeApi.fitHighlight();
       }
     }
 

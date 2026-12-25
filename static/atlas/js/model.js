@@ -276,6 +276,18 @@ export function kindLabel(value) {
   return KIND_LABELS[value] || titleCase(value);
 }
 
+/** A topic and every topic under it: what "a result on neutrino physics" covers, oscillations
+ * and double-beta decay included. The record, its counts, the lit places and the topic filter
+ * all read a parent topic this way. */
+export function topicFamily(atlas, topicId) {
+  const family = new Set([topicId]);
+  const topics = Object.values((atlas && atlas.topics) || {});
+  for (const id of family) {
+    for (const topic of topics) if (topic.parent_id === id) family.add(topic.id);
+  }
+  return family;
+}
+
 /** The globe markers that stand for a research topic: the facilities and sites
  * of the experiments that carry it in `topic_ids` — exactly the experiments the
  * topic panel lists. (A topic record carries no experiment list of its own; the
@@ -283,11 +295,12 @@ export function kindLabel(value) {
  * in the Atlas is tagged with, which callers must treat as "nothing to
  * highlight" rather than "mute the whole globe". */
 export function topicMarkerIds(atlas, topicId) {
+  const family = topicFamily(atlas, topicId);
   const ids = new Set();
   const facilities = atlas.facilities || {};
   const sites = atlas.sites || {};
   for (const experiment of Object.values(atlas.experiments || {})) {
-    if (!(experiment.topic_ids || []).includes(topicId)) continue;
+    if (!(experiment.topic_ids || []).some((id) => family.has(id))) continue;
     for (const facilityId of experiment.facility_ids || []) {
       if (facilities[facilityId]) ids.add(facilityId);
     }
@@ -369,6 +382,100 @@ export function worldView(points) {
   const reach = Math.min(best.farthest + 4, 80) * (Math.PI / 180);
   const altitude = Math.min(WORLD_MAX_ALTITUDE, Math.max(WORLD_MIN_ALTITUDE, 1 / Math.cos(reach) - 1));
   return { lat: best.lat, lng: best.lng, altitude };
+}
+
+// ---- fitting the camera to a set of places ---------------------------------
+// Opening a topic mutes every marker but the ones it is about; the camera should go
+// where they are, and every one of them must be on the part of the stage a person can
+// see: the camera's field of view, the stage's shape and whatever a sheet covers all
+// count, not only the globe's horizon. A set that cannot be shown whole at the
+// overview's height is left to worldView.
+const FIT_MAX_ALTITUDE = 2.4; // the opening overview
+const FIT_MIN_ALTITUDE = 0.5; // globe.js FOCUS_ALTITUDE
+const FIT_DENSE_RADIUS_DEG = 25;
+export const CAMERA_FOV_DEG = 50; // vertical; three-globe's camera
+
+function centreOf(points) {
+  const rad = Math.PI / 180;
+  const sum = [0, 0, 0];
+  for (const p of points) {
+    sum[0] += Math.cos(p.lat * rad) * Math.cos(p.lon * rad);
+    sum[1] += Math.cos(p.lat * rad) * Math.sin(p.lon * rad);
+    sum[2] += Math.sin(p.lat * rad);
+  }
+  const norm = Math.hypot(...sum);
+  if (norm < 1e-9) return { lat: points[0].lat, lon: points[0].lon };
+  return { lat: Math.asin(sum[2] / norm) / rad, lon: Math.atan2(sum[1], sum[0]) / rad };
+}
+
+/** Where `point` is drawn when a north-up camera at `altitude` globe radii looks at
+ * `centre` on a canvas `height` px tall: `{ x, y }` px from the view's centre (y down),
+ * or null when it is over the horizon. */
+export function projectPoint(centre, point, altitude, height) {
+  const rad = Math.PI / 180;
+  const lat0 = centre.lat * rad;
+  const lat = point.lat * rad;
+  const dLon = (point.lon - (centre.lon ?? centre.lng)) * rad;
+  const east = Math.cos(lat) * Math.sin(dLon);
+  const north = Math.cos(lat0) * Math.sin(lat) - Math.sin(lat0) * Math.cos(lat) * Math.cos(dLon);
+  const towards = Math.sin(lat0) * Math.sin(lat) + Math.cos(lat0) * Math.cos(lat) * Math.cos(dLon);
+  const distance = 1 + altitude;
+  if (towards <= 1 / distance) return null;
+  const focal = height / 2 / Math.tan((CAMERA_FOV_DEG / 2) * rad);
+  return { x: (focal * east) / (distance - towards), y: (-focal * north) / (distance - towards) };
+}
+
+/** True when `point` is drawn inside `box`: `{ height, halfW, halfH }`, the canvas's
+ * height and the half sizes of the free rectangle about the view's centre. */
+export function insideBox(centre, point, altitude, box) {
+  const at = projectPoint(centre, point, altitude, box.height);
+  return !!at && Math.abs(at.x) <= box.halfW && Math.abs(at.y) <= box.halfH;
+}
+
+/** The lowest altitude at which every point is inside `box`, or Infinity. */
+function altitudeToFrame(points, centre, box) {
+  const fits = (altitude) => points.every((p) => insideBox(centre, p, altitude, box));
+  let lo = 0.01;
+  let hi = 20;
+  if (!fits(hi)) return Infinity;
+  for (let i = 0; i < 30; i += 1) {
+    const mid = (lo + hi) / 2;
+    if (fits(mid)) hi = mid; else lo = mid;
+  }
+  return hi;
+}
+
+/** `{ lat, lon, altitude, whole }` for a set of `{lat, lon}` places: the view that shows
+ * all of them on the free stage (`box`, see insideBox), or, when no overview height can
+ * (`whole` false), the densest region of them. null for an empty set. */
+export function fitView(points, box = null) {
+  if (!points || !points.length) return null;
+  const centre = centreOf(points);
+  const spread = Math.max(...points.map((p) => angleDeg(centre, p)));
+  const half = Math.min(85, Math.max(10, spread * 1.3 + 6));
+  let needed = 1 / Math.cos(half * (Math.PI / 180)) - 1;
+  if (box) needed = Math.max(needed, altitudeToFrame(points, centre, box));
+  if (needed <= FIT_MAX_ALTITUDE) return { ...centre, altitude: Math.max(FIT_MIN_ALTITUDE, needed), whole: true };
+  let best = null;
+  for (const anchor of points) {
+    const near = points.filter((p) => angleDeg(anchor, p) <= FIT_DENSE_RADIUS_DEG);
+    if (!best || near.length > best.length) best = near;
+  }
+  return { ...centreOf(best), altitude: 2, whole: false };
+}
+
+/** The camera for a set of places on the free stage: `{ lat, lng, altitude, whole }`.
+ * All of them when they fit; else the whole-Earth view from the spot that shows the
+ * most (worldView), or, on a stage too small for any of them to be on it from there,
+ * one that turns to their densest region. */
+export function frameFor(points, box) {
+  const fit = fitView(points, box);
+  if (!fit) return null;
+  if (fit.whole) return { lat: fit.lat, lng: fit.lon, altitude: fit.altitude, whole: true };
+  const world = worldView(points);
+  const seen = points.some((p) => insideBox({ lat: world.lat, lon: world.lng }, p, world.altitude, box));
+  return seen ? { ...world, whole: false }
+    : { lat: fit.lat, lng: fit.lon, altitude: world.altitude, whole: false };
 }
 
 /** A flat entity index over atlas.json, so any id can be resolved to its

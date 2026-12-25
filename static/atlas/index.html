@@ -33,7 +33,7 @@
     <header class="atlas-header">
       <h1 class="atlas-title">HEP <b>Atlas</b></h1>
       <div class="search-wrap">
-        <label for="atlas-search" class="visually-hidden">Search the atlas</label>
+        <label for="atlas-search" class="visually-hidden">Search the Atlas</label>
         <input
           id="atlas-search"
           type="text"
@@ -106,7 +106,7 @@
         </div>
         <!-- After Menu, so that Shift+Tab or Tab out of the Key reaches another control or the page,
              and the Key closes behind it. -->
-        <div id="key-popover" class="key-popover" role="dialog" aria-label="Key to the map and the colours" tabindex="-1" hidden>
+        <div id="key-popover" class="key-popover" role="dialog" aria-label="Key to the map and the colours" tabindex="0" hidden>
           <p class="key-intro">What you see on the globe. Click any symbol to read about that place.</p>
           <div id="key-body" class="key-body">
             <div id="marker-legend" class="marker-legend"></div>
@@ -145,7 +145,7 @@
           <h2 class="drawer-title">Filters</h2>
           <button type="button" id="filters-close" class="drawer-close" aria-label="Close filters">&times;</button>
         </div>
-        <p class="drawer-intro">Show only some of the places on the globe. The number beside each choice is how many match it.</p>
+        <p class="drawer-intro">Show only some of the places on the globe. A number beside a choice counts the places (laboratories) that match it, unless it says experiments.</p>
         <details class="drawer-options">
           <summary>Display options</summary>
           <label class="option-row">
@@ -164,6 +164,10 @@
 
       <section id="globe-stage" class="globe-stage" aria-label="Globe">
         <div id="globe-container" class="globe-container"></div>
+        <div id="filter-empty" class="filter-empty" role="status" hidden>
+          <span id="filter-empty-text"></span>
+          <button type="button" id="filter-empty-clear">Clear filters</button>
+        </div>
         <div id="fallback-container" class="fallback-container hidden"></div>
       </section>
 
@@ -217,7 +221,7 @@
           <li><span class="start-howto-icon" aria-hidden="true">&#8596;</span>
             <span><b>The slider at the bottom</b> picks the year the globe shows. Press <b>Play</b> to watch laboratories open and close.</span></li>
           <li><span class="start-howto-icon" aria-hidden="true">&#9906;</span>
-            <span><b>Search</b> finds anything by name; <b>Filters</b> show only some places.</span></li>
+            <span><b>Search</b> finds anything by name; <b>Filters</b>, in Menu, show only some places.</span></li>
         </ul>
         </div>
         <p class="start-do"><a data-start-link href="/atlas/view/activities"><span class="start-question-text">Try one of the things to do</span></a></p>

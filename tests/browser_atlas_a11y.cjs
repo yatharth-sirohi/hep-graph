@@ -379,7 +379,7 @@ async function openFilters(page) {
       assert.equal(await page.locator("#key-btn").getAttribute("aria-expanded"), "true");
       // The Key carries the status colours the timeline used to: words next to every dot.
       const keyText = await page.locator("#key-popover").innerText();
-      for (const term of ["Shape: what kind of place", "Accelerator laboratory", "Active", "Upgrade", "Construction / commissioning",
+      for (const term of ["Shape and colour: what kind of place", "Small dots, when you zoom in: status in", "Accelerator laboratory", "Active", "Upgrade", "Construction / commissioning",
         "Proposed / approved / planned", "Completed", "Uncertain (possible)", "Member institutions", "Location precision",
         "Cluster of places", "Experiment site", "Beam running", "Beam under construction or ended"]) {
         assert.ok(keyText.toLowerCase().includes(term.toLowerCase()), `the Key must say "${term}" in words`);
@@ -387,7 +387,7 @@ async function openFilters(page) {
       // What the new entries draw is the globe's own glyphs and arcs, not a description.
       const art = await page.evaluate(() => ({
         badge: !!document.querySelector("#key-globe .key-badge svg circle") && document.querySelector("#key-globe .key-badge b").textContent,
-        siteDots: document.querySelectorAll("#key-globe .key-art svg[width=\"12\"]").length,
+        siteDots: document.querySelectorAll("#key-status .key-site-row .dot").length,
         beams: document.querySelectorAll("#key-globe path[stroke-dasharray]").length,
         flowing: document.querySelectorAll("#key-globe .key-beam-flow").length,
       }));

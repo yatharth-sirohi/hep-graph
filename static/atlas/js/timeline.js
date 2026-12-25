@@ -28,7 +28,9 @@ function setPlayCaption(button, playing) {
   button.replaceChildren(glyph, span('tl-play-text visually-hidden', playing ? ' Pause' : ' Play'));
 }
 
-export function createTimeline(container, { minYear, maxYear, defaultYear, onChange }) {
+export function createTimeline(container, {
+  minYear, maxYear, defaultYear, onChange, describeYear = null, onPlayYear = null,
+}) {
   container.innerHTML = '';
   // A landmark, not just a group: #timeline-bar sits outside <main> as its
   // own top-level section (between the globe/panels and the footer), so
@@ -125,9 +127,19 @@ export function createTimeline(container, { minYear, maxYear, defaultYear, onCha
   hiInput.value = String(defaultYear);
   hiInput.setAttribute('aria-label', 'Range end year');
 
+  // Each of the two sliders of a range says on screen which end it is.
   const rangeWrap = document.createElement('div');
   rangeWrap.className = 'timeline-range-wrap hidden';
-  rangeWrap.append(loInput, hiInput);
+  const rangeEnds = [['From', loInput], ['To', hiInput]].map(([word, input]) => {
+    const row = document.createElement('label');
+    row.className = 'timeline-range-end';
+    const text = span('timeline-range-word', '');
+    row.append(text, input);
+    rangeWrap.append(row);
+    return () => { text.textContent = `${word} ${input.value}`; };
+  });
+  const sayRangeEnds = () => rangeEnds.forEach((say) => say());
+  sayRangeEnds();
 
   sliderRow.append(yearInput, rangeWrap);
 
@@ -147,7 +159,13 @@ export function createTimeline(container, { minYear, maxYear, defaultYear, onCha
   caption.id = 'timeline-caption';
   sliderRow.setAttribute('role', 'group');
   sliderRow.setAttribute('aria-labelledby', caption.id);
-  container.append(caption, playBtn, sliderRow, readout, optionsBtn, modeRow, legend);
+  // While it plays, how much there is to see in the year shown ("4 laboratories"), so an
+  // early year with little on the globe is not taken for a fault.
+  const count = document.createElement('div');
+  count.className = 'timeline-count';
+  count.id = 'timeline-count';
+  count.hidden = true;
+  container.append(caption, playBtn, sliderRow, readout, count, optionsBtn, modeRow, legend);
 
   let mode = 'year';
   let playing = false;
@@ -168,13 +186,17 @@ export function createTimeline(container, { minYear, maxYear, defaultYear, onCha
       ['dot unrecorded', 'No status recorded'],
       ['dot possible', 'Uncertain (possible)'],
     ];
-    return shared.map(([cls, label]) => `<span class="legend-item"><i class="${cls}"></i>${label}</span>`).join('');
+    // The colours are those of the small dots; a facility's symbol is coloured by its kind.
+    const site = '<span class="legend-item key-site-row"><span class="key-site-dots" aria-hidden="true">'
+      + '<i class="dot active"></i><i class="dot construction"></i><i class="dot completed"></i></span>'
+      + 'Experiment site: a small dot</span>';
+    return site + shared.map(([cls, label]) => `<span class="legend-item"><i class="${cls}"></i>${label}</span>`).join('');
   }
 
   function updateLegend() {
     legend.innerHTML = mode === 'year'
-      ? `<strong>Colour: status in ${yearInput.value}</strong>${legendHTML()}`
-      : `<strong>Colour: status across ${loInput.value}–${hiInput.value}</strong>${legendHTML()}`;
+      ? `<strong>Small dots, when you zoom in: status in ${yearInput.value}</strong>${legendHTML()}`
+      : `<strong>Small dots, when you zoom in: status across ${loInput.value}–${hiInput.value}</strong>${legendHTML()}`;
   }
 
   function emit() {
@@ -184,8 +206,10 @@ export function createTimeline(container, { minYear, maxYear, defaultYear, onCha
     } else {
       if (Number(loInput.value) > Number(hiInput.value)) hiInput.value = loInput.value;
       readout.textContent = `${loInput.value} – ${hiInput.value}`;
+      sayRangeEnds();
       onChange({ mode: 'range', range: [Number(loInput.value), Number(hiInput.value)] });
     }
+    sayCount();
     updateLegend();
   }
 
@@ -212,8 +236,14 @@ export function createTimeline(container, { minYear, maxYear, defaultYear, onCha
     speedBtn.setAttribute('aria-label', `Playback speed ${speed}\u00d7. Press to change.`);
   }
   setSpeedCaption();
+  function sayCount() {
+    const text = playing && mode === 'year' && describeYear ? describeYear(Number(yearInput.value)) : '';
+    count.textContent = text;
+    count.hidden = !text;
+  }
   function stopPlay() {
     playing = false;
+    sayCount();
     setPlayCaption(playBtn, false);
     playBtn.setAttribute('aria-pressed', 'false');
     if (timer) clearInterval(timer);
@@ -238,6 +268,8 @@ export function createTimeline(container, { minYear, maxYear, defaultYear, onCha
     playing = true;
     setPlayCaption(playBtn, true);
     playBtn.setAttribute('aria-pressed', 'true');
+    sayCount();
+    if (mode === 'year' && onPlayYear) onPlayYear(Number(yearInput.value), true);
     scheduleTicks();
   }
   function tick() {
@@ -245,6 +277,9 @@ export function createTimeline(container, { minYear, maxYear, defaultYear, onCha
       const next = Number(yearInput.value) + 1;
       if (next > maxYear) { stopPlay(); return; }
       yearInput.value = String(next);
+      emit();
+      if (onPlayYear) onPlayYear(next, false);
+      return;
     } else {
       const span = Number(hiInput.value) - Number(loInput.value);
       const nextHi = Number(hiInput.value) + 1;
@@ -312,6 +347,7 @@ export function createTimeline(container, { minYear, maxYear, defaultYear, onCha
       yearInput.classList.toggle('hidden', mode !== 'year');
       rangeWrap.classList.toggle('hidden', mode !== 'range');
       readout.textContent = mode === 'year' ? yearInput.value : `${loInput.value} – ${hiInput.value}`;
+      sayRangeEnds();
       updateLegend();
     },
     getState() {

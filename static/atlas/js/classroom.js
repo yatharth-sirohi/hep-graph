@@ -45,6 +45,19 @@ export function applyTheme(theme) {
   document.dispatchEvent(new CustomEvent('atlas:themechange', { detail: { theme: projector ? 'projector' : 'standard' } }));
 }
 
+/** When the address carries ?theme=, the links between the Atlas and its about page carry
+ * it too, so that a lecturer's projector link stays a projector link. */
+export function carryTheme(search = window.location.search) {
+  const theme = new URLSearchParams(search).get('theme');
+  for (const link of document.querySelectorAll('a[href]')) {
+    const href = link.getAttribute('href');
+    if (!/^\/atlas\/(about\.html)?([?#]|$)/.test(href)) continue;
+    const url = new URL(href, window.location.origin);
+    if (theme) url.searchParams.set('theme', theme); else url.searchParams.delete('theme');
+    link.setAttribute('href', url.pathname + url.search + url.hash);
+  }
+}
+
 /** The address of this view at full size: the same route and filters, no `embed`. */
 export function fullSizeHref(href = window.location.href) {
   const url = new URL(href);
@@ -55,6 +68,7 @@ export function fullSizeHref(href = window.location.href) {
 export function init() {
   const button = document.getElementById('theme-btn');
   applyTheme(currentTheme());
+  carryTheme();
   if (button) {
     button.addEventListener('click', () => {
       const next = currentTheme() === 'projector' ? 'standard' : 'projector';
@@ -63,6 +77,7 @@ export function init() {
       // Quietly: the theme changes nothing the panels or the globe draw, so it must
       // not re-render an open record.
       state.patchQuietly({ theme: next });
+      carryTheme();
     });
   }
 

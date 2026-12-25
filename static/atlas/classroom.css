@@ -122,6 +122,32 @@
 :root[data-theme='projector'] .mode-panel {
   border-color: var(--line-strong);
 }
+/* The Key: whatever stands for something on the globe (which stays dark) is drawn in the
+   globe's own colours on a dark chip, as the facility symbols are. #key-body moves to the
+   phone's sheet with these rules. */
+:root[data-theme='projector'] #key-body :is(.key-art, .dot) {
+  --amber: var(--globe-amber);
+  --teal: #54c6ba;
+  --institution: #a3b0ff;
+  --status-active: #34d3a0;
+  --status-upgrade: #b4e6ff;
+  --status-construction: #f0a81a;
+  --status-planned: #c47fd0;
+  --status-completed: #b3bec5;
+  --status-retired: #8a97a2;
+  --status-unrecorded: #6e7b86;
+}
+:root[data-theme='projector'] #key-body .key-art {
+  justify-content: center;
+  padding: 3px 0;
+  border-radius: 6px;
+  background: #0b1620;
+}
+:root[data-theme='projector'] #key-body .legend-item > .dot {
+  margin-right: 3px;
+  margin-left: 3px;
+  box-shadow: 0 0 0 3px #0b1620;
+}
 /* A facility glyph's pale keyline (globeicons.js draws it as the first, pointer-less
    group): 4.2 on a 24-unit glyph instead of 2.7-4. */
 :root[data-theme='projector'] .atlas-marker svg > g[pointer-events='none'] > * {

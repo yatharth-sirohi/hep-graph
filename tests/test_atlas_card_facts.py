@@ -173,6 +173,15 @@ def test_counts_of_ten_records_match_a_second_count(built, cards):
     def results_where(field: str, ids) -> set:
         return {r["id"] for r in results.values() if set(r.get(field) or []) & set(ids)}
 
+    def family(tid: str) -> set:
+        """A topic counts what is filed under its sub-topics too."""
+        found = {tid}
+        while True:
+            more = {t["id"] for t in atlas["topics"].values() if t.get("parent_id") in found} - found
+            if not more:
+                return found
+            found |= more
+
     def running(experiments) -> int:
         first, last = (2026 - 1950) * 12, (2026 - 1950) * 12 + 11  # any month of 2026
         return sum(any(a <= last and b >= first and s == "active" for a, b, s, _ in e["state_segments"])
@@ -187,9 +196,9 @@ def test_counts_of_ten_records_match_a_second_count(built, cards):
                     "results": len(results_where("facility_ids", [rid])),
                     "accelerators": len(r["accelerator_ids"]), "sites": len(r["site_ids"])}
         if kind == "topic":
-            experiments = [e for e in atlas["experiments"].values() if rid in e["topic_ids"]]
+            experiments = [e for e in atlas["experiments"].values() if family(rid) & set(e["topic_ids"])]
             return {"experiments": len(experiments), "running": running(experiments),
-                    "results": len(results_where("topic_ids", [rid])),
+                    "results": len(results_where("topic_ids", family(rid))),
                     "facilities": len({f for e in experiments for f in e["facility_ids"]})}
         if kind == "site":
             here = [d for d in atlas["detectors"].values()
@@ -228,7 +237,7 @@ def test_counts_of_ten_records_match_a_second_count(built, cards):
             r = results[rid]
             topic = r["topic_ids"][0]
             return {"others": len(results_where("experiment_ids", r["experiment_ids"]) - {rid}),
-                    "topic": len(results_where("topic_ids", [topic])),
+                    "topic": len(results_where("topic_ids", family(topic))),
                     "experiments": len(r["experiment_ids"])}
         if kind == "collaboration":
             r = atlas["collaborations"][rid]

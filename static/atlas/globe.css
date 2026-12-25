@@ -60,6 +60,12 @@
    clear of every other selected caption, with a leader line back to its marker
    when it is not in the usual place below. --label-x / --label-y are the offset
    of the caption's centre from the marker's centre. */
+.atlas-marker.is-label-moved:not(.is-cluster) .atlas-marker-label {
+  top: 50%;
+  left: 50%;
+  margin-top: 0;
+  transform: translate(calc(-50% + var(--label-x, 0px)), calc(-50% + var(--label-y, 0px)));
+}
 .atlas-marker.is-selected .atlas-marker-label {
   top: 50%;
   left: 50%;
@@ -227,11 +233,67 @@
 
 /* ------------------------------------------- a strip too short for captions */
 /* While a phone's sheet leaves the globe a strip under ~220 px tall (globe.js sets
-   the class), markers are glyphs only: no captions, no cluster counts, no beam
-   labels. Hovering or focusing a marker still brings its name up. */
-.is-short-strip .atlas-marker:not(:hover):not(:focus-visible) .atlas-marker-label,
+   the class), markers are glyphs only: no captions and no beam labels. A cluster keeps
+   its count (a ring without one says nothing). Hovering or focusing a marker still
+   brings its name up. */
+.is-short-strip .atlas-marker:not(.is-cluster):not(:hover):not(:focus-visible) .atlas-marker-label,
 .is-short-strip .atlas-marker:not(:hover):not(:focus-visible) .atlas-marker-leader,
 .is-short-strip .atlas-beam-label:not(:hover):not(:focus-within) .bl-pill,
 .is-short-strip .atlas-beam-label:not(:hover):not(:focus-within) .bl-leader {
   visibility: hidden !important;
+}
+/* ------------------------------------------------ behind the phone's door */
+/* On a phone the front door leaves a strip of globe a finger high: symbols there only
+   pile up on each other, so the strip shows the plain Earth (start.js sets the class). */
+@media (max-width: 900px) {
+  body.door-open #globe-stage .atlas-marker,
+  body.door-open #globe-stage .atlas-marker *,
+  body.door-open #globe-stage .atlas-beam-label,
+  body.door-open #globe-stage .atlas-beam-label * {
+    visibility: hidden !important;
+  }
+}
+
+/* A filter that leaves nothing on the globe says so on it (app.js). */
+.filter-empty {
+  position: absolute;
+  left: 50%;
+  top: var(--space-4, 16px);
+  transform: translateX(-50%);
+  z-index: 1200;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2, 8px);
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  background: var(--panel, #142433);
+  color: var(--white, #f4f7f8);
+  border: 1px solid var(--line-strong, #54687a);
+  border-radius: 10px;
+  text-align: center;
+}
+.filter-empty[hidden] {
+  display: none;
+}
+.filter-empty button {
+  min-height: 44px;
+  padding: 0 var(--space-3, 12px);
+}
+
+/* A ring's count is its whole meaning: rings are drawn over the symbols round them. Where
+   the globe turns away and symbols pile up, the lesser one waits until it is turned to
+   (globe.js declutterLabels). */
+.atlas-marker.is-cluster {
+  z-index: 9000 !important;
+}
+.atlas-marker.is-cluster:hover,
+.atlas-marker.is-cluster:focus-visible {
+  z-index: 10000 !important;
+}
+.atlas-marker.is-crowded:not(:focus-visible),
+.atlas-marker.is-crowded:not(:focus-visible) * {
+  visibility: hidden;
 }

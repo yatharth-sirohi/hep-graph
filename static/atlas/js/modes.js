@@ -240,20 +240,20 @@ function renderResultsMode() {
   // acronym behind it — "Deep Underground Neutrino Experiment" sorts under D
   // although its id says "dune". A list with no names (the years) keeps its order.
   const byLabel = new Intl.Collator(undefined, { sensitivity: 'base', numeric: true });
-  function select(id, label, options, nameMap) {
+  function select(id, label, plural, options, nameMap) {
     const sel = h('select', { id, 'aria-label': label });
-    sel.appendChild(h('option', { value: '' }, `All ${label.toLowerCase()}`));
+    sel.appendChild(h('option', { value: '' }, `All ${plural}`));
     const shown = options.map((opt) => ({ opt, text: nameMap ? (nameMap.get(opt) || opt) : String(opt) }));
     if (nameMap) shown.sort((a, b) => byLabel.compare(a.text, b.text));
     for (const { opt, text } of shown) sel.appendChild(h('option', { value: opt }, text));
     return sel;
   }
 
-  const yearSel = select('results-filter-year', 'Year', years);
-  const expSel = select('results-filter-experiment', 'Experiment', experiments, experimentNames);
-  const facSel = select('results-filter-facility', 'Facility', facilities, facilityNames);
-  const topicSel = select('results-filter-topic', 'Topic', topics, topicNames);
-  const typeSel = select('results-filter-type', 'Result type', types, new Map(types.map((t) => [t, titleCase(t)])));
+  const yearSel = select('results-filter-year', 'Year', 'years', years);
+  const expSel = select('results-filter-experiment', 'Experiment', 'experiments', experiments, experimentNames);
+  const facSel = select('results-filter-facility', 'Facility', 'facilities', facilities, facilityNames);
+  const topicSel = select('results-filter-topic', 'Topic', 'topics', topics, topicNames);
+  const typeSel = select('results-filter-type', 'Result type', 'result types', types, new Map(types.map((t) => [t, titleCase(t)])));
 
   const sortSel = h('select', { id: 'results-sort', 'aria-label': 'Sort by' }, [
     h('option', { value: 'highlights' }, 'Landmarks first'),
@@ -310,7 +310,7 @@ function renderResultsMode() {
     if (result.month != null) {
       const jump = h('button', {
         type: 'button', class: 'text-btn jump-year-btn', title: `Set the globe to ${yearOf(result)}, to see what was running then`,
-      }, `Show ${yearOf(result)} on globe`);
+      }, `Set the year to ${yearOf(result)}`);
       jump.addEventListener('click', () => ctx.setTimelineYear(yearOf(result)));
       li.appendChild(jump);
     }
@@ -485,14 +485,18 @@ function renderResultsMode() {
 }
 
 // --------------------------------------------------------- document library
+const DOC_TYPE_ORDER = [
+  'technical_design_report', 'detector_paper', 'conceptual_design_report', 'performance_paper', 'physics_paper',
+  'technical_proposal', 'letter_of_intent', 'review_article', 'beam_design',
+];
 function renderDocsMode() {
   const documents = ctx.documents.list;
   const countEl = h('p', { class: 'mode-count', role: 'status', id: 'docs-count' }, '');
   const filterInput = h('input', {
     type: 'search',
     id: 'docs-text-filter',
-    'aria-label': 'Filter documents by title or owner',
-    placeholder: 'Filter by title or owner…',
+    'aria-label': 'Filter documents by title or experiment',
+    placeholder: 'Filter by title or experiment…',
   });
   const list = h('ul', { class: 'entity-list document-library', id: 'docs-mode-list' });
   // The rows on screen, in the order on screen (see the Results list).
@@ -519,7 +523,7 @@ function renderDocsMode() {
       h('div', { class: 'document-meta' }, metaBits.join(' · ')),
     ]);
     if (owners.length) {
-      li.appendChild(h('div', { class: 'document-owners' }, `Owners: ${owners.join(', ')}`));
+      li.appendChild(h('div', { class: 'document-owners' }, `About: ${owners.join(', ')}`));
     }
     return li;
   }
@@ -543,7 +547,9 @@ function renderDocsMode() {
       if (!buckets.has(key)) buckets.set(key, []);
       buckets.get(key).push(doc);
     }
-    const keys = [...buckets.keys()].sort((a, b) => titleCase(a).localeCompare(titleCase(b)));
+    // The design reports and detector papers first; any kind not listed goes last.
+    const place = (key) => (DOC_TYPE_ORDER.indexOf(key) + 1 || DOC_TYPE_ORDER.length + 1);
+    const keys = [...buckets.keys()].sort((a, b) => place(a) - place(b) || titleCase(a).localeCompare(titleCase(b)));
     for (const key of keys) {
       const group = buckets.get(key).slice().sort((a, b) => timeKey(b) - timeKey(a));
       list.appendChild(groupHeaderRow(titleCase(key), group.length));
@@ -559,8 +565,11 @@ function renderDocsMode() {
 
   return h('div', { class: 'mode-body' }, [
     h('h2', {}, 'Document library'),
+    h('p', { class: 'mode-hint' }, 'Design reports and detector papers, grouped by kind. A title opens the paper.'),
     countEl,
     h('div', { class: 'results-filters' }, [filterInput]),
+    h('div', { class: 'mode-scroll' }, [list]),
+    // The downloads are for after the reading, so they sit under the list.
     exportBar({
       kind: 'documents',
       atlas: ctx.atlas,
@@ -569,11 +578,10 @@ function renderDocsMode() {
         return {
           records: visible,
           total: documents.length,
-          filter: `${needle ? `title or owner contains “${needle}”` : 'none (all documents)'}; grouped by document type, newest first`,
+          filter: `${needle ? `title or experiment contains “${needle}”` : 'none (all documents)'}; grouped by document type, newest first`,
         };
       },
     }),
-    h('div', { class: 'mode-scroll' }, [list]),
   ]);
 }
 
@@ -671,7 +679,7 @@ export function show(mode, current = null) {
   // timeline or the filters). Rebuilding it anyway threw away the person's
   // scroll position, the selects and the text they had typed, and dropped
   // keyboard focus onto <body>.
-  if (mode === lastMode && container.firstElementChild && !container.classList.contains('hidden')) {
+  if (mode === lastMode && container.querySelector('.mode-body') && !container.classList.contains('hidden')) {
     if (mode === 'results' && resultsSync && current) resultsSync(current.results);
     return;
   }
@@ -681,5 +689,8 @@ export function show(mode, current = null) {
   }
   container.classList.remove('hidden');
   container.innerHTML = '';
+  const close = h('button', { type: 'button', class: 'close-btn mode-close', 'aria-label': 'Close this list' }, '×');
+  close.addEventListener('click', () => ctx.navigate({ mode: null }));
+  container.appendChild(close);
   container.appendChild(MODE_RENDERERS[mode]());
 }
