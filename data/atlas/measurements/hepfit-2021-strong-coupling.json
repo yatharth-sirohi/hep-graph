@@ -1,0 +1,50 @@
+{
+  "date": "2021-12-14",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2112.07274, submission history",
+  "date_quote": "Submitted on 14 Dec 2021",
+  "experiment_id": null,
+  "experiment_name": "HEPfit",
+  "label": "HEPfit electroweak fit (2021)",
+  "paper": {
+    "arxiv": "2112.07274",
+    "doi": "10.1103/PhysRevD.106.033003",
+    "journal": null,
+    "title": "Global analysis of electroweak data in the Standard Model"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1198",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:2112.07274, table I, row of the strong coupling, column Prediction",
+      "note": "The column Prediction is found without using the direct value of the strong coupling.",
+      "panel": "main",
+      "quote": "0.11792 ± 0.00094 0.1198 ± 0.0028",
+      "series": "electroweak",
+      "uncertainties": [
+        {
+          "as_written": "0.0028",
+          "minus": 0.0028,
+          "plus": 0.0028,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.1198,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "HEPfit 2021",
+  "slug": "hepfit-2021-strong-coupling",
+  "sources": [
+    "src:plots-hepfit-2021"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,54 @@
+{
+  "date": "2013-12-05",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1312.1501, submission history",
+  "date_quote": "Submitted on 5 Dec 2013 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Davier et al.",
+  "label": "Updated ALEPH tau data, Davier et al. (2013)",
+  "paper": {
+    "arxiv": "1312.1501",
+    "doi": "10.1140/epjc/s10052-014-2803-9",
+    "journal": null,
+    "title": "Update of the ALEPH non-strange spectral functions from hadronic $\\tau$ decays"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1199",
+      "confidence": "verified",
+      "includes_data_of": [
+        "aleph-2005-strong-coupling"
+      ],
+      "includes_locator": "arXiv:1312.1501, abstract",
+      "includes_quote": "Compared to the 2005 ALEPH publication, the main improvement is related to the use of a new method to unfold the measured mass spectra from detector effects.",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:1312.1501, equation 8",
+      "panel": "main",
+      "quote": "αs (MZ2 ) = 0.1199 ± 0.0006exp ± 0.0012theo ± 0.0005evol = 0.1199 ± 0.0015tot",
+      "series": "tau",
+      "uncertainties": [
+        {
+          "as_written": "0.0015",
+          "minus": 0.0015,
+          "plus": 0.0015,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.1199,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ALEPH update 2013",
+  "slug": "davier-2013-strong-coupling",
+  "sources": [
+    "src:plots-davier-2013"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

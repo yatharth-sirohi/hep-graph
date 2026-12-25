@@ -1,0 +1,49 @@
+{
+  "date": "2017-11-15",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1711.05755, submission history",
+  "date_quote": "Submitted on 15 Nov 2017 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Mateu and Ortega",
+  "label": "Mateu and Ortega, bound states (2017)",
+  "paper": {
+    "arxiv": "1711.05755",
+    "doi": "10.1007/JHEP01(2018)122",
+    "journal": null,
+    "title": "Bottom and Charm Mass determinations from global fits to $Q\\bar{Q}$ bound states at N$^3$LO"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1178",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:1711.05755, abstract",
+      "panel": "main",
+      "quote": "$\\alpha_s^{(n_f=5)}(m_Z)=0.1178\\pm 0.0051$.",
+      "series": "quarkonia",
+      "uncertainties": [
+        {
+          "as_written": "0.0051",
+          "minus": 0.0051,
+          "plus": 0.0051,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.1178,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Mateu, Ortega 2017",
+  "slug": "mateu-2017-strong-coupling",
+  "sources": [
+    "src:plots-mateu-2017"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

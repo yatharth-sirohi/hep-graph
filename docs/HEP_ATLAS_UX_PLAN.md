@@ -195,9 +195,9 @@ removed.
   ("Dark matter: What is the invisible matter that dominates the mass of
   galaxies…").
 
-## The ten physics plots (published)
+## The physics plots (published)
 
-Ten plots at `/atlas/view/plot`, each panel with a lede, a "how to read it", the
+Eleven plots at `/atlas/view/plot`, each panel with a lede, a "how to read it", the
 chart, the table with every paper's words, what is not drawn and why, and what
 the picture leaves out. Choices a later change should keep:
 

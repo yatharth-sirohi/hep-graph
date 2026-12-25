@@ -1,0 +1,50 @@
+{
+  "date": "2013-07-07",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1307.1907, submission history",
+  "date_quote": "Submitted on 7 Jul 2013 (v1)",
+  "experiment_id": "experiment:cms",
+  "experiment_name": null,
+  "label": "CMS top-quark pair production (2013)",
+  "paper": {
+    "arxiv": "1307.1907",
+    "doi": "10.1016/j.physletb.2013.12.009,",
+    "journal": null,
+    "title": "Determination of the top-quark pole mass and strong coupling constant from the t t-bar production cross section in pp collisions at sqrt(s) = 7 TeV"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1151",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:1307.1907, abstract",
+      "panel": "main",
+      "quote": "a value of alphaS(mZ) = 0.1151 +0.0028 -0.0027 is extracted.",
+      "run": "top pairs, 7 TeV",
+      "series": "hadron",
+      "uncertainties": [
+        {
+          "as_written": "+0.0028 -0.0027",
+          "minus": 0.0027,
+          "plus": 0.0028,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.1151,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CMS top pairs 2013",
+  "slug": "cms-2013-strong-coupling",
+  "sources": [
+    "src:plots-cms-2013-2"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

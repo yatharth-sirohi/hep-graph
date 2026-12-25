@@ -86,7 +86,8 @@ def test_shipped_plots_validate(atlas):
     assert findings(atlas) == []
     assert sorted(atlas.plots) == sorted([
         "neutrino-mixing", "double-beta-decay", "proton-decay", "axion-coupling", "neutrino-mass",
-        "muon-g-2", "higgs-mass", "w-mass", "rare-kaon-decays", "sterile-neutrinos", "wimp-si"])
+        "muon-g-2", "higgs-mass", "w-mass", "rare-kaon-decays", "sterile-neutrinos", "wimp-si",
+        "strong-coupling"])
     assert {DAYA, KAMLAND, PROSPECT} <= set(atlas.measurements)
 
 
@@ -126,10 +127,11 @@ MINIMUM = {
     "w-mass": {"main": 20, "first": 8},
     "rare-kaon-decays": {"charged": 10, "neutral": 13},
     "sterile-neutrinos": {"electron": 12, "appearance": 19, "muon": 11},
+    "strong-coupling": {"main": 45},
 }
 
 
-def test_the_ten_plots_are_published(atlas):
+def test_the_plots_with_measurement_files_are_published(atlas):
     for slug, panels in MINIMUM.items():
         plot = atlas.plots[slug]
         assert plot["status"] == "published", slug
@@ -814,3 +816,15 @@ def test_a_doi_with_a_space_is_refused_and_none_is_shipped():
         assert not doi or " " not in doi.strip(), path.name
     source = (ROOT / "hepgraph" / "atlas" / "validate.py").read_text(encoding="utf-8")
     assert "'source-doi-space'" in source
+
+
+def test_the_strong_coupling_plot_has_every_method_and_one_world_average(atlas):
+    """The plot is read by method: a method that lost its points would leave a legend entry with no mark."""
+    series = [s["id"] for s in atlas.plots["strong-coupling"]["panels"][0]["series"]]
+    files = [r for r in atlas.measurements.values() if r["plot"] == "strong-coupling"]
+    points = [(r, p) for r in files for p in r["points"]]
+    for name in series:
+        drawn = [p for _, p in points if p["series"] == name]
+        assert len(drawn) >= (1 if name == "average" else 3), name
+    assert [r["role"] for r, p in points if p["series"] == "average"] == ["average"]
+    assert all(0.11 < p["value"] < 0.13 for _, p in points)         # a coupling, not one at another energy

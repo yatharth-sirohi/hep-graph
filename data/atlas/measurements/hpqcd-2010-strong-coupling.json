@@ -1,0 +1,49 @@
+{
+  "date": "2010-04-24",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1004.4285, submission history",
+  "date_quote": "Submitted on 24 Apr 2010",
+  "experiment_id": null,
+  "experiment_name": "HPQCD",
+  "label": "HPQCD, heavy-quark correlators (2010)",
+  "paper": {
+    "arxiv": "1004.4285",
+    "doi": "10.1103/PhysRevD.82.034512",
+    "journal": "Phys.Rev.D82:034512,2010",
+    "title": "High-Precision c and b Masses, and QCD Coupling from Current-Current Correlators in Lattice and Continuum QCD"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1183",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:1004.4285, abstract",
+      "panel": "main",
+      "quote": "alpha_msb(M_Z,n_f=5)=0.1183(7)",
+      "series": "lattice",
+      "uncertainties": [
+        {
+          "as_written": "(7)",
+          "minus": 0.0007,
+          "plus": 0.0007,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.1183,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "HPQCD 2010",
+  "slug": "hpqcd-2010-strong-coupling",
+  "sources": [
+    "src:plots-hpqcd-2010"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

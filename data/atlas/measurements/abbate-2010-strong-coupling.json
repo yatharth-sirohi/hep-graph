@@ -1,0 +1,61 @@
+{
+  "date": "2010-06-15",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1006.3080, submission history",
+  "date_quote": "Submitted on 15 Jun 2010 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Abbate et al.",
+  "label": "Thrust fit, Abbate et al. (2010)",
+  "paper": {
+    "arxiv": "1006.3080",
+    "doi": "10.1103/PhysRevD.83.074021",
+    "journal": null,
+    "title": "Thrust at N^3LL with Power Corrections and a Precision Global Fit for alphas(mZ)"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1135",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:1006.3080, abstract",
+      "panel": "main",
+      "quote": "alphas(mZ)=0.1135 \\pm (0.0002)_{expt} \\pm (0.0005)_{hadr} \\pm (0.0009)_{pert}",
+      "series": "ee",
+      "uncertainties": [
+        {
+          "as_written": "0.0002",
+          "minus": 0.0002,
+          "plus": 0.0002,
+          "type": "syst"
+        },
+        {
+          "as_written": "0.0005",
+          "minus": 0.0005,
+          "plus": 0.0005,
+          "type": "other"
+        },
+        {
+          "as_written": "0.0009",
+          "minus": 0.0009,
+          "plus": 0.0009,
+          "type": "theory"
+        }
+      ],
+      "unit": "",
+      "value": 0.1135,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Thrust fit 2010",
+  "slug": "abbate-2010-strong-coupling",
+  "sources": [
+    "src:plots-abbate-2010"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

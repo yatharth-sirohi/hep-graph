@@ -1,0 +1,67 @@
+{
+  "date": "2011-01-07",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1101.1470, submission history",
+  "date_quote": "Submitted on 7 Jan 2011 (v1)",
+  "experiment_id": "experiment:opal",
+  "experiment_name": null,
+  "label": "OPAL event shapes (2011)",
+  "paper": {
+    "arxiv": "1101.1470",
+    "doi": "10.1140/epjc/s10052-011-1733-z",
+    "journal": null,
+    "title": "Determination of {\\alpha}S using OPAL hadronic event shapes at sqrt(s) = 91 - 209 GeV and resummed NNLO calculations"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1189",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:1101.1470, abstract",
+      "panel": "main",
+      "quote": "αS (mZ0 ) = 0.1189 ± 0.0008(stat.) ± 0.0016(exp.) ± 0.0010(had.) ± 0.0036(theo.)",
+      "series": "ee",
+      "uncertainties": [
+        {
+          "as_written": "0.0008",
+          "minus": 0.0008,
+          "plus": 0.0008,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.0016",
+          "minus": 0.0016,
+          "plus": 0.0016,
+          "type": "syst"
+        },
+        {
+          "as_written": "0.0010",
+          "minus": 0.001,
+          "plus": 0.001,
+          "type": "other"
+        },
+        {
+          "as_written": "0.0036",
+          "minus": 0.0036,
+          "plus": 0.0036,
+          "type": "theory"
+        }
+      ],
+      "unit": "",
+      "value": 0.1189,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "OPAL shapes 2011",
+  "slug": "opal-2011-strong-coupling",
+  "sources": [
+    "src:plots-opal-2011"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

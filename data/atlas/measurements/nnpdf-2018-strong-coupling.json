@@ -1,0 +1,56 @@
+{
+  "date": "2018-02-09",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1802.03398, submission history",
+  "date_quote": "Submitted on 9 Feb 2018 (v1)",
+  "experiment_id": null,
+  "experiment_name": "NNPDF",
+  "label": "NNPDF3.1 parton fit (2018)",
+  "paper": {
+    "arxiv": "1802.03398",
+    "doi": "10.1140/epjc/s10052-018-5897-7",
+    "journal": null,
+    "title": "Precision determination of the strong coupling constant within a global PDF analysis"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1185",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:1802.03398, abstract",
+      "note": "The bar leaves out the missing higher orders, which the paper estimates separately.",
+      "panel": "main",
+      "quote": "At NNLO we find $\\alpha_s(m_Z) = 0.1185 \\pm 0.0005^\\text{(exp)}\\pm 0.0001^\\text{(meth)}$",
+      "series": "pdf",
+      "uncertainties": [
+        {
+          "as_written": "0.0005",
+          "minus": 0.0005,
+          "plus": 0.0005,
+          "type": "syst"
+        },
+        {
+          "as_written": "0.0001",
+          "minus": 0.0001,
+          "plus": 0.0001,
+          "type": "other"
+        }
+      ],
+      "unit": "",
+      "value": 0.1185,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NNPDF 2018",
+  "slug": "nnpdf-2018-strong-coupling",
+  "sources": [
+    "src:plots-nnpdf-2018"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

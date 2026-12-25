@@ -1,0 +1,49 @@
+{
+  "date": "2014-08-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1408.4169, submission history",
+  "date_quote": "Submitted on 18 Aug 2014 (v1)",
+  "experiment_id": null,
+  "experiment_name": "HPQCD",
+  "label": "HPQCD, four quark flavours (2014)",
+  "paper": {
+    "arxiv": "1408.4169",
+    "doi": "10.1103/PhysRevD.91.054508",
+    "journal": "Phys. Rev. D 91, 054508 (2015)",
+    "title": "High-precision quark masses and QCD coupling from $n_f=4$ lattice QCD"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.11822",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:1408.4169, abstract",
+      "panel": "main",
+      "quote": "$α_{\\overline{\\mathrm{MS}}}(M_Z,n_f=5) = 0.11822(74)$",
+      "series": "lattice",
+      "uncertainties": [
+        {
+          "as_written": "(74)",
+          "minus": 0.00074,
+          "plus": 0.00074,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.11822,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "HPQCD 2014",
+  "slug": "hpqcd-2014-strong-coupling",
+  "sources": [
+    "src:plots-hpqcd-2014"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

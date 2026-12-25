@@ -1,0 +1,49 @@
+{
+  "date": "2019-07-26",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1907.11747, submission history",
+  "date_quote": "Submitted on 26 Jul 2019",
+  "experiment_id": null,
+  "experiment_name": "TUMQCD",
+  "label": "Lattice static energy, Bazavov et al. (2019)",
+  "paper": {
+    "arxiv": "1907.11747",
+    "doi": "10.1103/PhysRevD.100.114511",
+    "journal": null,
+    "title": "Determination of the QCD coupling from the static energy and the free energy"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.11660",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:1907.11747, abstract",
+      "panel": "main",
+      "quote": "the uncertainty of the final result, $\\alpha_s(M_Z)=0.11660^{+0.00110}_{-0.00056}$.",
+      "series": "lattice",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.00110}_{-0.00056}",
+          "minus": 0.00056,
+          "plus": 0.0011,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.1166,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Static energy 2019",
+  "slug": "tumqcd-2019-strong-coupling",
+  "sources": [
+    "src:plots-tumqcd-2019"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
