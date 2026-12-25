@@ -161,6 +161,9 @@ export function walkPose(bundle, fraction) {
     const reaches = partReaches(bundle);
     // close enough that the innermost parts fill the picture, far enough to see two of them
     near = Math.min(Math.max(1.2 * (reaches[1] ?? reaches[0] ?? 0), 0.06 * far), 0.3 * far);
+    // a solid target at the centre is what the detector is for: the walk starts inside it
+    const core = bundle.layers.find((l) => !l.ghost && l.geom.r1 !== undefined && l.geom.r1 === reaches[0]);
+    if (core?.role === 'target_volume' && isSolid(core.geom)) near = Math.min(near, 0.8 * core.geom.r1);
   }
   // Each step is the same share further out. Over the ground the stations stand kilometres
   // apart: the walk stays by the one at first, then soon leaves the empty ground between them.

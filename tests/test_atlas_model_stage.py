@@ -311,6 +311,22 @@ def test_the_walk_backs_out_of_the_cut_quarter_looking_at_the_centre():
         assert math.hypot(*pose["eye"]) == pytest.approx(pose["distance"])
 
 
+def test_the_walk_starts_inside_a_solid_target_at_the_centre():
+    def start(role, r0=0):
+        core = _layer("core", {"kind": "tube", "axis": "y", "r0": r0, "r1": 0.7, "z0": -0.7, "z1": 0.7})
+        core["role"] = role
+        layers = [core, _round(0.75), _round(3.8)]
+        return _poses("xenon-cylinder", [-3.8, -3, -3.8], [3.8, 3, 3.8], layers)[0]
+
+    pose = start("target_volume")
+    assert math.hypot(pose["eye"][0], pose["eye"][2]) < 0.7 and abs(pose["eye"][1]) < 0.7
+    assert start("cryostat")["distance"] == pytest.approx(0.9), "other parts keep the old start"
+    assert start("target_volume", r0=0.1)["distance"] == pytest.approx(0.9)
+    # boxes have no reach: nothing to start inside
+    box = dict(_layer("box", _box(1)), role="target_volume")
+    assert _poses("lar-box", [-1, -1, -1], [1, 1, 1], [box])[0]["distance"] == pytest.approx(0.06 * 1.3)
+
+
 def test_a_spectrometer_is_walked_down_its_beam_from_the_cut_side():
     poses = _poses("forward-spectrometer", [-6, -5, -1], [6, 5, 20], [])
     assert [p["at"][2] for p in poses] == pytest.approx([7.2, 12.2, 17.2, 22.2, 27.2])
