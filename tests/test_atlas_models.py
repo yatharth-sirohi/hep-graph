@@ -1645,3 +1645,11 @@ def test_a_shell_of_one_part_says_it_is_not_the_whole_detector(atlas):
     assert said
     assert sorted(slug for slug, text in said.items()
                   if not re.match(r"One [^.:]*, not the whole (detector|apparatus):", text)) == []
+
+
+def test_a_sensor_thinner_than_a_millimetre_keeps_its_printed_thickness():
+    folder = Path(__file__).resolve().parent.parent / 'data' / 'atlas'
+    record, detector = (json.loads((folder / kind / 'sensei.json').read_text(encoding='utf-8'))
+                        for kind in ('models', 'detectors'))
+    built = models.resolve(record, detector)
+    assert built['size_text'] == '0.675 mm long, 9.22 cm wide, 1.33 cm tall'
