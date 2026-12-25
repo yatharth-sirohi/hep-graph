@@ -1,0 +1,57 @@
+{
+  "date": "2024-07-15",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2407.10913, submission history",
+  "date_quote": "Submitted on 15 Jul 2024 (v1)",
+  "experiment_id": null,
+  "experiment_name": "BMW and co-authors, lattice calculation",
+  "label": "Lattice and data hybrid calculation, BMW and co-authors (2024)",
+  "paper": {
+    "arxiv": "2407.10913",
+    "doi": "10.1038/s41586-026-10449-z",
+    "journal": null,
+    "title": "Hybrid calculation of hadronic vacuum polarization in muon g-2 to 0.48\\%"
+  },
+  "plot": "muon-g-2",
+  "points": [
+    {
+      "as_written": "11659205.2",
+      "confidence": "derived",
+      "conversion": {
+        "inputs": {
+          "factor": 10
+        },
+        "note": "The paper prints units of 10⁻¹⁰.",
+        "rule": "scale"
+      },
+      "definition": "Full prediction: lattice QCD, with data for the long-distance part (version 2)",
+      "draw": false,
+      "key": "amu",
+      "kind": "value",
+      "locator": "arXiv:2407.10913v2, introduction",
+      "note": "The value is version 2 of the paper (April 2026); version 1 (July 2024) printed 11659201.9(3.8) in the same units.",
+      "panel": "value",
+      "quote": "yields aµ = 11659205.2(3.6) × 10−10",
+      "series": "prediction",
+      "uncertainties": [
+        {
+          "as_written": "3.6",
+          "type": "total"
+        }
+      ],
+      "unit": "10^-11",
+      "verified_at": "2026-12-22",
+      "why_not": "A full prediction, but a history panel draws at most two prediction bands, here the two Theory Initiative values."
+    }
+  ],
+  "result_id": null,
+  "role": "prediction",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Lattice hybrid 2024",
+  "slug": "theory-bmw-2024-g-2",
+  "sources": [
+    "src:plots-theory-bmw-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
