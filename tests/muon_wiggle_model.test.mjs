@@ -51,7 +51,24 @@ test('the statistical precision, by hand and by its scaling laws', () => {
   near(m.precision(data, at({ field: 2.9 })).ppb, s.ppb / 2, 1e-12);
   near(s.positronsFor(s.ppb / 10), 8.18e9 * 100, 1e-9);
   near(s.asymmetry, 0.38, 1e-12);
-  near(m.precision(data, at({ ring: 'none' })).asymmetry, 0.2, 1e-12);
+  near(m.precision(data, at({ ring: 'none' })).asymmetry, 0.42 * 0.5, 1e-12);
+});
+
+test('fewer than one wiggle per lifetime: the precision formula is flagged', () => {
+  assert.equal(m.precision(data, run1).enoughWiggles, true);
+  assert.equal(m.precision(data, jparc).enoughWiggles, true);
+  const weak = at({ field: 0.5, anomaly: 0.5 });
+  assert.equal(m.precision(data, { ...weak, momentum: 0.1 }).enoughWiggles, false);
+  assert.equal(m.precision(data, { ...weak, momentum: 1 }).enoughWiggles, false);   // 0.71 wiggles
+  assert.equal(m.precision(data, { ...weak, momentum: 5 }).enoughWiggles, true);
+});
+
+test('the histogram adds up to N even when the wiggle is slower than the decay', () => {
+  for (const changes of [{ field: 0.5, momentum: 0.1, anomaly: 0.5 }, { field: 3, momentum: 0.1, anomaly: 0.5 }]) {
+    const inputs = at({ ...changes, positrons: 1e9 });
+    const bins = m.histogram(data, inputs, { spanUs: 80, binUs: 0.01 });
+    near(bins.reduce((s, b) => s + b.expected, 0), 1e9, 0.001);
+  }
 });
 
 test('the electric field drops out at the magic momentum, leaving the spread term', () => {
@@ -91,8 +108,11 @@ test('the histogram: seeded, adds up to N, decays and wiggles as the formula say
   near(all[1].tUs - all[0].tUs, 0.1492, 1e-9);
   const decay = (b) => 1e9 * (Math.exp(-(b.tUs - 30 - b.widthUs / 2) / r.lifetimeUs)
     - Math.exp(-(b.tUs - 30 + b.widthUs / 2) / r.lifetimeUs));
+  const x = 2 * Math.PI * r.lifetimeUs / r.periodUs;   // the wiggle's share of all decays after 30 us
+  const start = 2 * Math.PI * 30 / r.periodUs;
+  const share = 1 + 0.38 * (Math.cos(start) - x * Math.sin(start)) / (1 + x * x);
   for (const b of [all[0], all[57], all[400]]) {
-    near(b.expected, decay(b) * (1 + 0.38 * Math.cos(2 * Math.PI * b.tUs / r.periodUs)), 1e-9);
+    near(b.expected, decay(b) / share * (1 + 0.38 * Math.cos(2 * Math.PI * b.tUs / r.periodUs)), 1e-9);
     assert.ok(Math.abs(b.counts - b.expected) < 6 * Math.sqrt(b.expected));
   }
   assert.deepEqual(m.histogram(data, inputs), m.histogram(data, inputs));

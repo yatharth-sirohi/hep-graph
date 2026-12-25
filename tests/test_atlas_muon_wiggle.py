@@ -44,6 +44,8 @@ def test_the_file_passes_and_every_published_node_is_checked_for_provenance():
     (("facts", "momentum_magic", "unit"), "MeV/c", "model-dimension"),
     (("facts", "asymmetry", "locator"), "", "model-quote"),
     (("jparc", "radius", "value"), 330, "model-quote"),
+    (("jparc", "asymmetry", "value"), 0.4, "model-quote"),
+    (("facts", "frequency_run1", "value"), 229.0736, "model-quote"),
     (("design", "statistical", "value"), 2e-7, "model-quote"),
     (("subsets", 2, "offset", "value"), 6.4, "model-quote"),
     (("runs", 3, "counts", 0, "value"), 87e9, "model-quote"),
@@ -81,6 +83,11 @@ def test_the_values_are_the_ones_the_plot_of_the_atlas_holds():
     assert FILE["facts"]["anomaly"]["value"] * 1e11 == pytest.approx(points["amu"]["value"], abs=1e-3)
     total = next(row for row in FILE["runs"] if row["id"] == "run1")["total"]["value"]
     assert total * 1e6 == pytest.approx(points["ppm"]["value"])
+
+
+def test_no_run_has_a_statistical_uncertainty_above_its_total():
+    for row in FILE["runs"]:
+        assert row["statistical"]["value"] < row["total"]["value"], row["id"]
 
 
 def test_the_model_against_hand_worked_and_published_values():

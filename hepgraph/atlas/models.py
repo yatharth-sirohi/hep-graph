@@ -2222,13 +2222,14 @@ _WIGGLE_GROUPS = {
         'speed_of_light': (None, 'm/s'), 'muon_mass': ('mass_energy', 'MeV/c^2'), 'muon_lifetime': (_T, 's'),
         'anomaly': (_F, ''), 'field_fermilab': ('magnetic_field', 'T'), 'field_e821': ('magnetic_field', 'T'),
         'momentum_magic': (None, 'GeV/c'), 'radius_fermilab': ('length', 'm'), 'cyclotron_fermilab': (_T, 'ns'),
-        'lifetime_dilated_fermilab': (_T, 's'), 'frequency_e821': ('frequency', 'kHz'), 'asymmetry': (_F, ''),
+        'lifetime_dilated_fermilab': (_T, 's'), 'frequency_run1': ('frequency', 'kHz'),
+        'frequency_e821': ('frequency', 'kHz'), 'asymmetry': (_F, ''),
         'polarisation_fermilab': (_F, ''), 'fit_start': (_T, 's'), 'electric_correction_run1': (_F, ''),
     },
     'jparc': {
         'field': ('magnetic_field', 'T'), 'momentum': (None, 'GeV/c'), 'radius': ('length', 'mm'),
         'lifetime_dilated': (_T, 's'), 'cyclotron': (_T, 'ns'), 'wiggle_period': (_T, 's'),
-        'polarisation': (_F, ''), 'positrons': (_N, ''), 'statistical': (_F, ''),
+        'polarisation': (_F, ''), 'asymmetry': (_F, ''), 'positrons': (_N, ''), 'statistical': (_F, ''),
     },
     'design': {'positrons': (_N, ''), 'statistical': (_F, '')},
 }

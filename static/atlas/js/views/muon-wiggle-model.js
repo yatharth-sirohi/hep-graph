@@ -10,7 +10,7 @@
  *   mw4 anomaly    the anomaly a in units of 1e-3, 0.5 to 2, default 1.16592040
  *   mw5 ring       'electric' (Fermilab: electrostatic quadrupoles, field index of Run-1,
  *                  muons 95% polarised) or 'none' (J-PARC design: no electric focusing,
- *                  50% polarised)
+ *                  50% polarised, that design's own asymmetry 0.42)
  * The two published cases are caseInputs(data, 'run1') and caseInputs(data, 'jparc').
  *
  * To draw: the ring to scale at radius r = p/(cB) (beside the published 7.112 m and 333 mm
@@ -22,11 +22,18 @@
  *
  * Illustrative, and the page must say so with the made-up-data badge: the histogram's counts
  * are random draws (seeded) around the five-parameter formula; its starting phase is set to
- * zero; the asymmetry is one number for every run.  The Run-1 beam's radial offsets and
+ * zero; the asymmetry is one number for each ring, whatever the momentum.  The Run-1 beam's radial offsets and
  * widths are reused for any momentum and field the visitor picks: a real ring built for
  * another momentum would have another beam.  Where ring().electric.small is false the
  * electric term is no longer a small correction and the page must say the formula has
- * stopped holding (and show no shift as if it were a measurement).
+ * stopped holding (and show no shift as if it were a measurement).  Where
+ * precision().enoughWiggles is false (fewer than one wiggle in a stretched lifetime: low
+ * field, low momentum, small a) the page must say the same of the precision: the formula
+ * assumes many wiggles.  Against a full five-parameter fit it is good to about 7% at one
+ * wiggle per lifetime, but too optimistic by up to 30% at 0.4 and by 3 to 7 times at 0.1.
+ * The asymmetry belongs to positrons thrown forward by a fast muon.  J-PARC's 0.42 shows it
+ * still holds at 0.3 GeV/c; below that (beta 0.69 at 0.1 GeV/c) the boost mixes the energies
+ * and the real asymmetry is smaller, so the precision shown there is too good.
  *
  * Left out: pileup, beam oscillations (coherent betatron motion), lost muons, the pitch
  * correction, detector gain drifts, the positron energy threshold and acceptance, muons that
@@ -34,16 +41,18 @@
  * as exact), and every systematic uncertainty.  Precision is statistical only.
  *
  * How far the published cases are from the papers, and why:
- *   - frequency at 1.45 T: 228.87 kHz against E821's 229.074 kHz (0.09% low): E821 ran at
- *     1.4513 T, which gives 229.078 kHz.  "1.45 T" is a rounded field.
+ *   - frequency at 1.45 T: 228.87 kHz against Run-1's 229.081 kHz (0.09% low): "1.45 T" is a
+ *     rounded field.  The same ring at Brookhaven is quoted at 1.4513 T, which gives 229.078
+ *     kHz, against 229.074 measured there.
  *   - radius 7.118 m against 7.112 m (0.08%): the same rounding of the field.
  *   - statistical precision 444 ppb against Run-1's 434 (2%): the paper weighted each
  *     positron by its asymmetry and used those above 1 GeV; we use the simple count above
  *     1.7 GeV (8.18e9) and A = 0.4, printed to one figure, so 2% is partly luck.
- *   - J-PARC 477 ppb against its 450 (6%): its positron window differs; A is Fermilab's.
- *   - electric correction of the Run-1 beam 475 ppb against 489 (3%): the paper weights the
- *     offsets by positron energy and adds calibrations.  At the default 3.094 GeV/c, a
- *     rounded magic momentum, the total reads about 450 ppb.
+ *   - J-PARC 453 ppb against its 450 (0.7%), with its own A = 0.42 and P = 0.5: rounding.
+ *   - electric correction of the Run-1 beam 478 ppb against 489 (2%, the paper's uncertainty
+ *     is 53): the paper repeats the beam analysis in bins of positron energy and weights them
+ *     by their statistical power.  At the default 3.094 GeV/c, a rounded magic momentum,
+ *     the total reads about 455 ppb.
  */
 
 export const CONTROLS = Object.freeze([
@@ -57,6 +66,8 @@ export const CONTROLS = Object.freeze([
 export const DEFAULT_SEED = 1;
 /* Above this fraction of the frequency the electric term is not a small correction. */
 export const SMALL_SHIFT = 0.01;
+/* Below this many wiggles per stretched lifetime the precision formula stops holding. */
+export const MIN_WIGGLES = 1;
 
 const sum = (xs) => xs.reduce((a, b) => a + b, 0);
 const countOf = (nodes) => sum(nodes.map((n) => n.value));
@@ -152,15 +163,21 @@ export function polarisation(data, inputs) {
   return inputs.ring === 'electric' ? data.facts.polarisation_fermilab.value : data.jparc.polarisation.value;
 }
 
+/* The average decay asymmetry of the counted positrons, for a fully polarised beam. */
+export function decayAsymmetry(data, inputs) {
+  return inputs.ring === 'electric' ? data.facts.asymmetry.value : data.jparc.asymmetry.value;
+}
+
 /* The statistical uncertainty of the frequency (and so of a, the field taken as exact):
  *   d omega / omega = sqrt(2 / N) / (omega gamma tau A P)
  * (arXiv:1501.06858, chapter 16). */
 export function precision(data, inputs) {
   const k = kinematics(data, inputs);
-  const asymmetry = data.facts.asymmetry.value * polarisation(data, inputs);
+  const asymmetry = decayAsymmetry(data, inputs) * polarisation(data, inputs);
   const lever = k.omega * k.lifetimeS * asymmetry;
   const ppb = (Math.sqrt(2 / inputs.positrons) / lever) * 1e9;
-  return { ppb, asymmetry, positronsFor: (target) => 2 / (target * 1e-9 * lever) ** 2 };
+  const enoughWiggles = (k.omega * k.lifetimeS) / (2 * Math.PI) >= MIN_WIGGLES;
+  return { ppb, asymmetry, enoughWiggles, positronsFor: (target) => 2 / (target * 1e-9 * lever) ** 2 };
 }
 
 function mulberry32(seed) {
@@ -191,8 +208,10 @@ function poisson(mean, random) {
 }
 
 /* The five-parameter decay histogram, from the fit's start: expected counts
- * N e^-(t-t0)/(gamma tau) [1 + A P cos(2 pi f t)] per bin, and made-up counts around them.
- * The N positrons are those after the start, so the bins over all time add up to N. */
+ * N0 e^-(t-t0)/(gamma tau) [1 + A P cos(2 pi f t)] per bin, and made-up counts around them.
+ * The N positrons are those after the start; N0 allows for the wiggle's own share of the
+ * total (large when there is less than one wiggle per lifetime), so the bins over all time
+ * add up to N. */
 export function histogram(data, inputs, { spanUs, binUs, seed = DEFAULT_SEED } = {}) {
   const r = ring(data, inputs);
   const amplitude = precision(data, inputs).asymmetry;
@@ -200,11 +219,15 @@ export function histogram(data, inputs, { spanUs, binUs, seed = DEFAULT_SEED } =
   const width = binUs ?? data.facts.cyclotron_fermilab.value / 1000;
   const span = spanUs ?? Math.min(100, 6 * r.lifetimeUs);
   const random = mulberry32(seed);
+  const turn = (2 * Math.PI * r.lifetimeUs) / r.periodUs;
+  const phase = (2 * Math.PI * startUs) / r.periodUs;
+  const share = 1 + (amplitude * (Math.cos(phase) - turn * Math.sin(phase))) / (1 + turn * turn);
+  const scale = inputs.positrons / share;
   const bins = [];
   for (let i = 0; i < Math.ceil(span / width - 1e-9); i += 1) {
     const from = i * width;
     const mid = startUs + from + width / 2;
-    const decays = inputs.positrons * (Math.exp(-from / r.lifetimeUs) - Math.exp(-(from + width) / r.lifetimeUs));
+    const decays = scale * (Math.exp(-from / r.lifetimeUs) - Math.exp(-(from + width) / r.lifetimeUs));
     const expected = decays * (1 + amplitude * Math.cos((2 * Math.PI * mid) / r.periodUs));
     bins.push({ tUs: mid, widthUs: width, expected, counts: poisson(expected, random) });
   }
@@ -215,7 +238,8 @@ export function histogram(data, inputs, { spanUs, binUs, seed = DEFAULT_SEED } =
  * `scaledPpb` is Run-1's published statistical uncertainty scaled as 1/sqrt(N), for the runs
  * analysed alike (positrons above 1 GeV, asymmetry weighted); A = 0.4 does not belong to
  * those counts.  `formulaPpb` is the formula with A = 0.4 and Fermilab's polarisation, for
- * the other rows (Brookhaven: an estimate, its polarisation is not sourced here). */
+ * the other rows (Brookhaven: an estimate; the J-PARC paper's Table 1 rounds the
+ * polarisation of both rings to 100%). */
 export function runsTable(data) {
   const base = data.runs.find((row) => row.id === 'run1');
   return data.runs.map((row) => {
@@ -250,7 +274,7 @@ export function publishedChecks(data) {
     ['cyclotron', a.cyclotronNs, f.cyclotron_fermilab.value, 'ns', 0.0015],
     ['lifetime', a.lifetimeUs, f.lifetime_dilated_fermilab.value * 1e6, 'µs', 0.001],
     ['magic-momentum', a.magicGeVc, f.momentum_magic.value, 'GeV/c', 0.0003],
-    ['frequency', a.anomalousKHz, f.frequency_e821.value, 'kHz', 0.001],
+    ['frequency', a.anomalousKHz, f.frequency_run1.value, 'kHz', 0.001],
     ['frequency-e821-field', e821.anomalousKHz, f.frequency_e821.value, 'kHz', 0.00005],
     ['statistical-run1', precision(data, one).ppb, runs.run1.publishedStatPpb, 'ppb', 0.05],
     ['electric-correction', -atPaper.total * 1e9, f.electric_correction_run1.value * 1e9, 'ppb', 0.05],
@@ -258,7 +282,7 @@ export function publishedChecks(data) {
     ['jparc-lifetime', b.lifetimeUs, j.lifetime_dilated.value * 1e6, 'µs', 0.005],
     ['jparc-cyclotron', b.cyclotronNs, j.cyclotron.value, 'ns', 0.005],
     ['jparc-wiggle-period', b.periodUs, j.wiggle_period.value * 1e6, 'µs', 0.005],
-    ['jparc-statistical', precision(data, two).ppb, j.statistical.value * 1e9, 'ppb', 0.07],
+    ['jparc-statistical', precision(data, two).ppb, j.statistical.value * 1e9, 'ppb', 0.01],
     ['design-statistical', precision(data, { ...one, positrons: data.design.positrons.value }).ppb,
       data.design.statistical.value * 1e9, 'ppb', 0.01],
     ['run23-scaling', runs.run23.scaledPpb, runs.run23.publishedStatPpb, 'ppb', 0.01],

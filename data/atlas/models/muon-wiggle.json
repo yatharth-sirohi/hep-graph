@@ -136,6 +136,20 @@
       "value": 229.07359,
       "verified_at": "2026-12-22"
     },
+    "frequency_run1": {
+      "confidence": "verified",
+      "dimension": "frequency",
+      "display": "229 081.23(16) Hz",
+      "locator": "arXiv:2104.03281, Table I, ωa/2π [Hz], run group 1d",
+      "note": "Run-1d, the largest of the four run groups; all corrections included.",
+      "quote": "229081.23(16)",
+      "sources": [
+        "src:muons-arxiv-2104-03281"
+      ],
+      "unit": "kHz",
+      "value": 229.08123,
+      "verified_at": "2026-12-22"
+    },
     "lifetime_dilated_fermilab": {
       "confidence": "verified",
       "dimension": "time",
@@ -228,6 +242,19 @@
     }
   },
   "jparc": {
+    "asymmetry": {
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "0.42",
+      "locator": "arXiv:1901.03047, Table 5, effective analyzing power (reconstructed e+ of 200 to 275 MeV)",
+      "quote": "0.42",
+      "sources": [
+        "src:precision-2-e34-new-approach-arxiv-1901-03047"
+      ],
+      "unit": "",
+      "value": 0.42,
+      "verified_at": "2026-12-22"
+    },
     "cyclotron": {
       "confidence": "verified",
       "dimension": "time",
@@ -486,14 +513,14 @@
       "total": {
         "confidence": "verified",
         "dimension": "fraction",
-        "display": "200 ppb",
-        "locator": "arXiv:2308.06230, title",
-        "quote": "to 0.20 ppm",
+        "display": "210 ppb",
+        "locator": "arXiv:2308.06230, abstract, the Run-2/3 data alone",
+        "quote": "aµ = 116 592 057(25) × 10−11 (0.21 ppm)",
         "sources": [
           "src:muons-arxiv-2308-06230"
         ],
         "unit": "",
-        "value": 2.0000000000000002e-07,
+        "value": 2.1e-07,
         "verified_at": "2026-12-22"
       }
     },
