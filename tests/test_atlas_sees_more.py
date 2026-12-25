@@ -69,6 +69,29 @@ def test_lhcb_each_particle_lights_its_own_layers_and_slow_muons_stop():
 
 
 @needs_node
+def test_lhcb_the_words_match_the_layers_at_every_angle():
+    made = run("""
+      const d = data('lhcb'); const layers = read('lhcb').layers; const out = [];
+      const hole = layers.find((l) => l.id === 'ecal').geom.hole[0] / 2;
+      for (const kind of ['muon', 'electron', 'photon', 'pion']) for (const level of ['a', 'b', 'c']) for (let seed = 1; seed <= 200; seed += 1) {
+        const choice = { kind, level, seed };
+        const e = M.lhcbEvent(d, layers, choice);
+        const [, [z1, x1], [z2, x2]] = e.path;
+        out.push({ kind, level, ecal: 'ecal' in e.signals, hcal: 'hcal' in e.signals, words: M.words('lhcb', d, choice, e),
+          hole: Math.abs(x1 + ((x2 - x1) * (12.7 - z1)) / (z2 - z1)) < hole });
+      }
+      console.log(JSON.stringify(out));
+    """)
+    for e in made:
+        assert not e["hole"]  # a path through the beam hole could not light the calorimeter
+        reached = e["ecal"] if e["kind"] in ("electron", "photon") else e["hcal"]
+        assert ("bent out of the side" in e["words"]) == (not reached)
+        assert reached or not re.search("stops in|too slow", e["words"])
+        assert reached or e["level"] == "a"  # only the slowest are bent out
+    assert {e["hcal"] for e in made if e["kind"] == "pion" and e["level"] == "a"} == {True, False}
+
+
+@needs_node
 def test_nova_a_muon_is_as_long_as_its_energy_and_an_electron_is_short_and_wide():
     made = run("""
       const d = data('nova-far-detector'); const out = [];
@@ -127,21 +150,22 @@ def test_juno_the_light_grows_with_the_energy_and_leans_to_the_near_side():
         const e = M.junoEvent(d, p, { kind, level, seed });
         const r = Math.hypot(...e.vertex);
         const along = p.map((q) => (q[0] * e.vertex[0] + q[1] * e.vertex[1] + q[2] * e.vertex[2]) / (Math.hypot(...q) * r));
-        out.push({ kind, level, seed, total: e.total, MeV: e.MeV, share: e.share, r, n: p.length, lit: e.lit,
+        out.push({ kind, level, seed, total: e.total, MeV: e.MeV, r, n: p.length, lit: e.lit,
           near: sum(e.pe.filter((_, i) => along[i] > 0.5)), far: sum(e.pe.filter((_, i) => along[i] < -0.5)) });
       }
       console.log(JSON.stringify(out));
     """)
     for e in made:
         assert e["n"] == 17596
-        mean = e["MeV"] * 1785 * e["share"]
+        mean = e["MeV"] * 1785  # the yield of the large sensors alone
         assert e["total"] == pytest.approx(mean, abs=5 * math.sqrt(mean))
         assert e["r"] <= 17.7 * 0.85 + 1e-9
         if e["r"] > 6:
             assert e["near"] > 1.2 * e["far"]
     assert any(e["r"] > 6 for e in made)
+    wanted = sum(e["MeV"] for e in made) * 1785  # nothing is taken off for the small sensors
+    assert sum(e["total"] for e in made) == pytest.approx(wanted, abs=4 * math.sqrt(wanted))
     assert {e["MeV"] for e in made if e["kind"] == "neutron"} == {2.223}
-    assert 0.9 < made[0]["share"] < 1
 
 
 @needs_node
@@ -217,7 +241,7 @@ def test_every_sourced_number_is_in_a_short_quote_of_a_source_its_model_cites():
         "lhcb": ["4 Tm", "6 GeV/c", "1– 60 GeV/c"],
         "nova-far-detector": ["896 planes", "384", "15.5 m", "59.8 m", "3.9 cm", "6.6 cm", "2 × 10−3 GeV/cm"],
         "lz": ["494", "5.3 phe/keV", "800 µs", "∼820"],
-        "juno": ["1785", "17596", "25587", "35.4 m", "212.9", "2.2-MeV"],
+        "juno": ["1785", "17596", "25587", "35.4 m", "212.9", "2.2-MeV", "from all large PMTs"],
         "pierre-auger-observatory": ["1660", "1500 m", "1.90", "1.025", "3 × 1018"],
     }
     for slug in SLUGS:
@@ -240,7 +264,7 @@ def test_every_sourced_number_is_in_a_short_quote_of_a_source_its_model_cites():
     assert numbers("lz") == {"pmts": 494, "phePerKeV": 5.3, "maxDriftUs": 800, "photonsPerElectron": 820}
     assert numbers("nova-far-detector") == {"planes": 896, "cellsPerPlane": 384, "cellWidthM": 0.039,
                                             "planeDepthM": 0.066, "widthM": 15.5, "lengthM": 59.8, "mipMeVPerCm": 2}
-    assert numbers("juno") == {"pePerMeV": 1785, "largePmts": 17596, "smallPmts": 25587, "captureUs": 212.9,
+    assert numbers("juno") == {"pePerMeV": 1785, "largePmts": 17596, "captureUs": 212.9,
                                "captureMeV": 2.223, "sphereM": 17.7}
     assert numbers("pierre-auger-observatory") == {"spacingM": 1500, "aEV": 1.9e17, "b": 1.025, "fullEV": 3e18,
                                                    "stations": 1660}

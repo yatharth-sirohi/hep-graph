@@ -215,6 +215,13 @@ const noWebGL = () => {
     }
   });
 
+  await record('more detectors: every lit cell of a long NOvA muon is in the picture', async (open) => {
+    const page = await open('/atlas/view/sees/nova-far-detector?cs=muon.d.4');
+    const said = (await page.locator('#se-sentence').innerText()).match(/([\d,]+) cells light/)[1].replace(',', '');
+    assert.equal(await page.locator('#se-flat').getAttribute('data-lit'), said);
+    await page.context().close();
+  });
+
   await record('more detectors: the flat drawing on a phone, and axe', async (open) => {
     assert.ok(axePath, 'axe-core is on NODE_PATH');
     const source = fs.readFileSync(axePath, 'utf8');

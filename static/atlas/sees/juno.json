@@ -35,7 +35,6 @@
  "numbers": {
   "pePerMeV": 1785,
   "largePmts": 17596,
-  "smallPmts": 25587,
   "captureUs": 212.9,
   "captureMeV": 2.223,
   "sphereM": 17.7
@@ -85,6 +84,14 @@
    "label": "The liquid sits in a sphere 35.4 m across",
    "quote": "The CD is a 20 kton LS target contained in a spherical acrylic vessel with an inner diameter of 35.4 m.",
    "locator": "arXiv:2511.14590, section 2.1",
+   "sourceIds": [
+    "src:reactor-solar-verify-juno-cpc-2026-arxiv"
+   ]
+  },
+  "large-only": {
+   "label": "The photoelectrons counted are those of the large sensors",
+   "quote": "The NPE is obtained as the sum of the reconstructed photoelectrons from all large PMTs",
+   "locator": "arXiv:2511.14590, section 6.1, figure 11",
    "sourceIds": [
     "src:reactor-solar-verify-juno-cpc-2026-arxiv"
    ]

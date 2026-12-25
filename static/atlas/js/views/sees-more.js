@@ -107,8 +107,8 @@ export async function mount(ctx) {
   const canvas = h('canvas', { class: 'se-flat', id: 'se-flat', role: 'img', 'aria-describedby': 'se-sentence' });
   const CAPTIONS = {
     lhcb: 'From above: the beam goes to the right from the collision point. Lit layers are bright, those with only a faint trace are duller; the line is the particle’s path, dashed for a particle without charge.',
-    'nova-far-detector': 'Two views of the same event: from the side (top picture) and from above (bottom picture). Each mark is a lit cell, drawn larger than it is.',
-    lz: 'The top and bottom arrays of sensors, seen from above; a bigger dot caught more light. Below them, the time of the two flashes.',
+    'nova-far-detector': 'Two views of the same event: from the side (top picture) and from above (bottom picture). Each mark is a lit cell. Up and down is stretched compared with left to right.',
+    lz: 'The top and bottom arrays of sensors, seen from above; a bigger dot caught more light. The top shows S1 and S2 together; the bottom shows S1 only, with dots drawn larger for the same light. Below them, the time of the two flashes.',
     juno: 'All the large sensors on the sphere, unrolled like a map of the world. A bright dot caught light.',
     'pierre-auger-observatory': 'The array from above, north up. Red tanks were reached first, blue last; a bigger dot had a stronger signal.',
   };
@@ -208,24 +208,31 @@ export async function mount(ctx) {
     } else if (slug === 'nova-far-detector') {
       const z0 = event.start[2] - 1;
       const span = Math.max(event.length + 2, 7);
-      const across = 3; // metres shown up and down in each picture
+      // Metres shown up and down in each picture: 3, or more when the track wanders farther.
+      const middles = {};
+      let across = 3;
+      for (const view of ['x', 'y']) {
+        const us = event.hits.filter((x) => x.view === view).map((x) => x.u);
+        const [low, high] = us.length ? [Math.min(...us), Math.max(...us)] : [0, 0];
+        middles[view] = (low + high) / 2;
+        across = Math.max(across, high - low + 0.6);
+      }
       const panel = Math.round(Math.max(w * 0.3, 130));
       const g = setUp(w, panel * 2 + 36, colours);
       const sx = (z) => 6 + (z - z0) * ((w - 12) / span);
-      for (const [view, top, middle, label] of [['y', 0, event.start[1], 'From the side'], ['x', panel + 8, event.start[0], 'From above']]) {
+      for (const [view, top, label] of [['y', 0, 'From the side'], ['x', panel + 8, 'From above']]) {
         g.strokeStyle = colours.floor;
         g.strokeRect(1, top + 1, w - 2, panel - 2);
         g.fillStyle = colours.muted;
         g.fillText(label, 6, top + 15);
         for (const hit of event.hits.filter((x) => x.view === view)) {
-          const y = top + panel / 2 - (hit.u - middle) * (panel / across);
-          if (y < top || y > top + panel) continue;
+          const y = top + panel / 2 - (hit.u - middles[view]) * (panel / across);
           g.fillStyle = ink.lit;
           g.fillRect(sx(hit.z) - 1.5, y - 1.5, 3, 3);
           marks += 1;
         }
       }
-      bar(g, 8, panel * 2 + 30, (w - 12) / span, '1 m', colours);
+      bar(g, 8, panel * 2 + 30, (w - 12) / span, `1 m along; each picture is ${across.toFixed(1)} m high`, colours);
     } else if (slug === 'lz') {
       const half = Math.floor(w / 2);
       const height = half + 110;

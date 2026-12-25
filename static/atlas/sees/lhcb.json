@@ -57,7 +57,7 @@
   "muon": {
    "label": "Muons need about 6 GeV/c to cross every muon station",
    "quote": "The minimum momentum of a muon to cross the five stations is approximately 6 GeV/c since the total absorber thickness, including the calorimeters, is approximately 20 interaction lengths.",
-   "locator": "muon system",
+   "locator": "section 6.3, muon system",
    "sourceIds": [
     "src:colliders-lhc-lhcb-detector-jinst-2008"
    ]
@@ -93,13 +93,37 @@
    "sourceIds": [
     "src:colliders-lhc-lhcb-detector-jinst-2008"
    ]
+  },
+  "velo": {
+   "label": "The VELO measures tracks round the collision point",
+   "quote": "The VErtex LOcator (VELO) provides precise measurements of track coordinates close to the interaction region",
+   "locator": "section 5.1",
+   "sourceIds": [
+    "src:colliders-lhc-lhcb-detector-jinst-2008"
+   ]
+  },
+  "tracking": {
+   "label": "Tracking stations stand before and after the magnet",
+   "quote": "the Tracker Turicensis (TT) upstream of the dipole magnet and T1-T3 downstream of the magnet",
+   "locator": "chapter 5, tracking",
+   "sourceIds": [
+    "src:colliders-lhc-lhcb-detector-jinst-2008"
+   ]
+  },
+  "upstream": {
+   "label": "Slow tracks can be bent out of the detector",
+   "quote": "These are in general lower momentum tracks that are bent out of the detector acceptance by the magnetic field.",
+   "locator": "section 10.1, upstream tracks",
+   "sourceIds": [
+    "src:colliders-lhc-lhcb-detector-jinst-2008"
+   ]
   }
  },
  "signals": [
   {
    "layer": "velo-vessel",
    "says": "a track of every charged particle",
-   "claim": "spd"
+   "claim": "velo"
   },
   {
    "layer": "rich1",
@@ -109,12 +133,12 @@
   {
    "layer": "tt",
    "says": "a hit from a charged particle",
-   "claim": "field"
+   "claim": "tracking"
   },
   {
    "layer": "t-stations",
    "says": "a hit from a charged particle, after the magnet has bent it",
-   "claim": "field"
+   "claim": "tracking"
   },
   {
    "layer": "m1",

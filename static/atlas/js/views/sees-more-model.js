@@ -49,7 +49,8 @@ export function lhcbEvent(data, layers, choice) {
   const p = energyOf(data, choice);
   const { fieldTm, muonMinGeV, richMinGeV, richMaxGeV } = data.numbers;
   const sign = next() < 0.5 ? -1 : 1;
-  const slope = sign * (0.03 + next() * 0.05); // our choice of starting angle
+  // Our choice of starting angle: wide enough that no path slips through the ECAL's beam hole.
+  const slope = sign * (0.1 + next() * 0.06);
   const q = CHARGE[choice.kind] === 0 ? 0 : next() < 0.5 ? -1 : 1;
   const bend = (q * 0.3 * fieldTm) / p; // radians
   const xAt = (z) => slope * z + (z > KICK_Z ? bend * (z - KICK_Z) : 0);
@@ -80,7 +81,9 @@ export function lhcbEvent(data, layers, choice) {
     if (what) signals[id] = what;
   }
   const path = [0, Math.min(KICK_Z, stop), stop].map((z) => [z, xAt(z)]);
-  return { p, q, bend, stop, signals, path, spans };
+  // A slow charged particle can be bent out sideways before the calorimeter that would stop it.
+  const out = !signals[choice.kind === 'electron' || choice.kind === 'photon' ? 'ecal' : 'hcal'];
+  return { p, q, bend, stop, signals, path, spans, out };
 }
 
 // ------------------------------------------------------------------ NOvA
@@ -166,13 +169,12 @@ export function lzEvent(data, places, choice) {
 export function junoEvent(data, places, choice) {
   const next = seeded(choice);
   const MeV = energyOf(data, choice);
-  const { pePerMeV, largePmts, smallPmts, sphereM } = data.numbers;
+  const { pePerMeV, sphereM } = data.numbers;
   const r = sphereM * 0.85 * Math.cbrt(next());
   const cos = 2 * next() - 1;
   const a = next() * 2 * Math.PI;
   const vertex = [r * Math.sqrt(1 - cos * cos) * Math.cos(a), r * cos, r * Math.sqrt(1 - cos * cos) * Math.sin(a)];
-  // The light is shared between the 20-inch and 3-inch sensors by the area of their faces.
-  const share = (largePmts * 20 ** 2) / (largePmts * 20 ** 2 + smallPmts * 3 ** 2);
+  // The published yield sums the 20-inch sensors alone, so all of it is shared among them.
   const weights = places.map((p) => {
     const way = p.map((v, i) => vertex[i] - v);
     const d = Math.hypot(...way);
@@ -180,8 +182,8 @@ export function junoEvent(data, places, choice) {
     return Math.max(-facing, facing, 0) / d ** 2;
   });
   const sum = weights.reduce((s, w) => s + w, 0);
-  const pe = weights.map((w) => poisson((MeV * pePerMeV * share * w) / sum, next));
-  return { MeV, vertex, share, pe, total: pe.reduce((s, v) => s + v, 0), lit: pe.filter((n) => n > 0).length };
+  const pe = weights.map((w) => poisson((MeV * pePerMeV * w) / sum, next));
+  return { MeV, vertex, pe, total: pe.reduce((s, v) => s + v, 0), lit: pe.filter((n) => n > 0).length };
 }
 
 // ------------------------------------------------------------------ Pierre Auger
@@ -223,7 +225,8 @@ const n = (v) => v.toLocaleString('en-US');
 export function words(slug, data, choice, event, nameOf = (id) => id) {
   if (slug === 'lhcb') {
     const names = Object.keys(event.signals);
-    const tail = choice.kind === 'muon'
+    const tail = event.out ? 'It is bent out of the side of the detector before it reaches the calorimeter that would stop it.'
+      : choice.kind === 'muon'
       ? (event.p < data.numbers.muonMinGeV ? 'This muon is too slow to cross the iron to the last muon stations.' : 'Only a muon reaches the last muon stations.')
       : choice.kind === 'pion' ? 'The pion stops in the hadron calorimeter.' : `The ${choice.kind} stops in the electromagnetic calorimeter.`;
     const bend = event.q ? ` The magnet turns its path by about ${((Math.abs(event.bend) * 180) / Math.PI).toFixed(1)}°.` : ' It has no charge, so the magnet does not bend it and the trackers see nothing.';
@@ -238,12 +241,12 @@ export function words(slug, data, choice, event, nameOf = (id) => id) {
     return `At ${event.keV} keV the made-up hit gives ${n(event.s1Total)} photoelectrons at once (S1) and ${n(event.s2Total)} later (S2). The hit is ${event.depth.toFixed(2)} m under the top sensors, so S2 comes ${event.delayUs.toFixed(0)} millionths of a second after S1. S2 is ${(event.s2Total / Math.max(event.s1Total, 1)).toFixed(0)} times S1.`;
   }
   if (slug === 'juno') {
-    const what = choice.kind === 'neutron' ? `About ${data.numbers.captureUs.toFixed(0)} millionths of a second after the positron, a hydrogen nucleus catches the neutron and gives ${data.numbers.captureMeV} MeV of light.`
+    const what = choice.kind === 'neutron' ? `On average ${data.numbers.captureUs.toFixed(0)} millionths of a second after the positron, a hydrogen nucleus catches the neutron and gives ${data.numbers.captureMeV} MeV of light.`
       : 'The made-up antineutrino turns a proton into a neutron and a positron; this is the positron’s flash.';
     return `${what} ${n(event.total)} photoelectrons, in ${n(event.lit)} of ${n(event.pe.length)} large sensors.`;
   }
   if (!event.hits.length) return 'No tank gets a signal above the drawn threshold.';
-  return `The made-up shower of ${(event.eV / 1e18).toFixed(0)} × 10¹⁸ eV gives a signal in ${n(event.hits.length)} tanks, the strongest ${Math.max(...event.hits.map((h) => h.signal)).toFixed(0)} VEM. ${event.zenith ? `Their times spread over ${(event.duration * 1e6).toFixed(1)} millionths of a second, which gives away the slant.` : 'They all arrive at once, which says the shower came straight down.'}`;
+  return `The made-up shower of ${(event.eV / 1e18).toFixed(0)} × 10¹⁸ eV gives a signal in ${n(event.hits.length)} tanks, the strongest ${n(Math.round(Math.max(...event.hits.map((h) => h.signal))))} VEM. ${event.zenith ? `Their times spread over ${(event.duration * 1e6).toFixed(1)} millionths of a second, which gives away the slant.` : 'They all arrive at once, which says the shower came straight down.'}`;
 }
 
 export function leftOut(slug) {
@@ -255,21 +258,23 @@ export function leftOut(slug) {
     lhcb: ['Each layer either records or does not: what it records is not simulated.',
       'The magnet is drawn as one sharp bend in the middle, by 0.3 × 4 Tm ÷ momentum in radians. Scattering and energy loss are left out.',
       'A muon under about 6 GeV/c is drawn stopping in the hadron calorimeter; an electron or photon never gets past the electromagnetic one, and a pion never past the hadron one. Real showers can leak.',
-      'The particle starts at the collision point alone, at an angle we choose. A real collision sends out many.',
+      'The particle starts at the collision point alone, 6° to 9° from the beam, our choice. A real collision sends out many.',
+      'This is LHCb as its 2008 paper describes it, before its later upgrade.',
       'Only the layers of the model are drawn; RICH2 and some trackers are not in it.'],
     'nova-far-detector': [`A muon is drawn straight, losing 2 MeV in each centimetre until it stops.`,
       `An electron’s shower is drawn by chance: one cell hit for each 13 MeV, with a depth scale of ${SHOWER_M * 100} cm, our choice. It is not a simulation of a shower.`,
       'A cell is lit or dark; the real ones record how much light, and when.',
-      'The drawings show a window of the detector round the event. Planes alternate between the two views.',
+      'The drawings show a window of the detector round the event, stretched up and down so that thin tracks can be seen. Planes alternate between the two views.',
       'The 3D view shows the whole detector; the lit cells are in the flat drawings.'],
     lz: [`The light per keV is a design estimate from before the detector ran. A nucleus recoil is given ${NR_LIGHT} of an electron’s light, and ${ELECTRONS_PER_KEV.nr} freed electrons per keV against ${ELECTRONS_PER_KEV.er}: our choices.`,
-      `The share of the gas’s photons that are counted (${S2_CAUGHT * 100}%) and how sharply S2 falls on the top sensors are our choices.`,
+      `The share of the gas’s photons that are counted (${S2_CAUGHT * 100}%) and how sharply S2 falls on the top sensors are our choices. The bottom sensors are given about a twentieth of S2, evenly; that too is our choice.`,
+      'S1 light goes straight to the sensors: reflection from the walls and the liquid’s surface is left out. In reality it sends more of S1 to the bottom sensors.',
       'The delay is the depth times 800 µs for the full height: a steady drift. No electrons are lost on the way.',
       'Recoils of the two kinds overlap in real data; one made-up event is not enough to tell them apart.',
       'The number of sensors is sourced; their positions are drawn evenly spread.'],
     juno: ['All the light leaves from one point, equally in all directions. No light is absorbed, scattered or bent by the sphere.',
       'The yield is the one measured at the centre; it changes a little with the place and the energy, which is left out.',
-      'The share of light on the 3-inch sensors is taken from the areas of their faces, and those sensors are not drawn.',
+      'The published yield counts the light in the large sensors only. The 25,587 3-inch sensors are neither drawn nor counted.',
       'The sensors are drawn evenly spread and larger than they are.'],
     'pierre-auger-observatory': [`The signal falls with distance as (distance ÷ 1000 m) to the power −${LDF_SLOPE}, and a tank reports ${TRIGGER_VEM} VEM or more: both our choices. Closer than 100 m counts as 100 m.`,
       'The signal at 1000 m comes from the published energy formula, which is for showers at 38°; no change with slant is made.',
