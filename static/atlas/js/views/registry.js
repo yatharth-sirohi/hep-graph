@@ -244,7 +244,7 @@ export const VIEWS = {
   },
   // ---- set a proton-lifetime limit: /atlas/view/set-limit (views/set-limit.js)
   'set-limit': {
-    title: 'Set the proton-lifetime limit',
+    title: 'Set the proton-lifetime limit yourself',
     load: () => import('./set-limit.js'),
     readsYear: false,
   },
