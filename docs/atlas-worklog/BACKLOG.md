@@ -514,7 +514,7 @@ Size S. Helps: newcomer. State: open.
 **3.1 The first screen downloads more than our own target.**
 Evidence before: 2,175,472 bytes in 81 requests. Merged from `wp/W5` (`b53fbcd9d`): search, results and
 documents wait for their first reader, the manifest carries no hashes, the interface's symbols have a small
-font file. Measured on the integrated tree on 25 December: 1,773,117 bytes in 79 requests. Our own target was
+font file. Measured on the integrated tree on 25 December: 1,773,328 bytes in 79 requests. Our own target was
 2,140,000; the ceiling stays 2,213,982 (`tests/browser_atlas_first_load.cjs`). What is left is item 3.2.
 Size M. Helps: newcomer (on slow lines and phones). State: target met.
 
@@ -525,7 +525,7 @@ bytes (limit 3,000,000) and 456,070 compressed (limit 500,000; `hepgraph/atlas/b
 1890). Passing either limit is a build error. Detector sizes for new shells and any new card field add to
 it. The plan's remedy (`design/BUILD_PLAN.md`, risks): keep only outer sizes in detector records at
 start-up and move text specs to a file loaded later.
-Update, 25 December: with 83 more shells merged, `atlas.json` is 2,554,217 bytes and 449,697 compressed. As
+Update, 25 December: with 83 more shells merged, `atlas.json` is 2,554,181 bytes and 449,685 compressed. As
 the server sends it, it is 27 per cent of the whole first screen. The first-load package measured two ways to
 cut it and left both for a decision: a first-screen slice would save about 330 kB, moving only the prose and
 the text specs about 184 kB (`docs/HEP_ATLAS_ARCHITECTURE.md`, "What the first screen downloads"). Either
