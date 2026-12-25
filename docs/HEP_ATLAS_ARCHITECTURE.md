@@ -137,6 +137,65 @@ text, provenance, results, documents, institutions, memberships and people
 arrive only when something asks for them. A collaboration's people are fetched
 per institution, so ATLAS-scale rosters never load at once.
 
+### What the first screen downloads
+
+A cold first visit to `/atlas` (the Start card over the globe, 1440x900, response
+bodies as served with gzip) is measured by `tests/browser_atlas_first_load.cjs`,
+which holds a ceiling of 2,213,982 bytes and prints every file with
+`HEP_FIRST_LOAD_ALL=1`. On 25 December 2026 it was 1,749,035 bytes in 77 requests
+(2,175,472 in 81 before the work described here):
+
+| part | files | bytes |
+| --- | --- | --- |
+| the globe library, the Earth picture, the country lines and the land outline | 4 | 883,969 |
+| `atlas.json` (466,484) and `manifest.json` (6,339) | 2 | 472,823 |
+| the modules that `app.js` and `phone.js` import statically | 55 | 265,952 |
+| the page and its nine stylesheets | 10 | 70,834 |
+| Inter's Latin file and the interface's thirteen symbols | 2 | 49,572 |
+| the door's four pictures | 4 | 5,885 |
+
+What waits, and for what:
+
+- `search.json` (140,711 bytes) for the first focus of the search box, together with
+  `results.json`, which ranks a record by its topics (`js/search.js` takes a `load()`).
+- `results.json` (178,863) and `documents.json` (24,359) for the first reader: a record
+  panel, the Results or Documents list (`js/modes.js` draws the list's heading over
+  "Loading the results…", then the list, or a message with Retry), a view, the search, or
+  a result's place on the globe. An address that opens on one of the lists gets its data
+  before the first draw.
+- The notation face `stix-two-math-subset.woff2` (56,244) for the first Greek letter,
+  superscript or operator on the page. The symbols the interface draws (× ▶ ⋯ ← → and
+  eight more) are `stix-two-math-interface.woff2`, 1,316 bytes
+  (`static/atlas/vendor/README.md` says how to add one).
+- `js/fallback.js` for a page without WebGL, which is the only page that runs it.
+- As before: the local map, the views' drawing code and stylesheets, three.js, the
+  export code, `provenance.json`, `sources.json`, `text.json` and the institutions.
+
+`manifest.json` lists each generated file with its size only. It gave a SHA-256 for each
+of several hundred files, which does not compress and which nothing read (26,860 bytes).
+
+To keep it so: a module that only a later page runs is loaded with `import()` from that
+page; a bundle is asked for by its first reader, not in `app.js`'s `main()`; a symbol
+shown on the first screen is one of the thirteen, or is added to them.
+`tests/test_atlas_first_load.py` checks the import graph, the page's stylesheets, the
+two font ranges and the known files against the ceiling without a browser.
+
+Not done, with what each would save (estimates, as served):
+
+- `atlas.json` is 27% of the first screen and was deliberately left whole. The modules
+  of the first screen read about 30 of its 89 field names. A first-screen slice with only
+  those fields would be about 126 kB instead of 455 kB (some 330 kB less); moving only the
+  prose and specification fields (`summary`, `key_specs`, `specs`, `technology`,
+  `subsystems`) to the bundle a record panel loads would save about 185 kB. Either
+  changes the loader, every reader of a record and the bundle contract.
+- `js/panels.js` and the eight modules only it imports (about 51 kB) are not run until a record is
+  opened, but `app.js` calls into them in many places.
+- `land-110m.json` (27,372) is the flat land drawn until the Earth picture arrives and
+  kept if it never does. Fetching it only on that failure would change how the globe
+  looks while it loads.
+- The globe library (481,568) and the Earth picture (333,232) are the first screen.
+- The door's pictures are minified SVG already (5,885 for the four).
+
 ### 6a. Addresses
 
 Every record, map, view and tour is a page with an address of its own:

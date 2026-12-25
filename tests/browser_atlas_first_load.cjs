@@ -35,6 +35,10 @@ const LATER = [
   /stix-two-math-subset\.woff2/,
 ];
 const PICTURES = ["detector", "beam", "underground", "results"];
+// The globe asks for its picture and its lines only once it is built. On a busy machine that can
+// be seconds after everything else has arrived, and a count closed before then is 400 kB short
+// and passes. The measurement waits for these, and fails if one never comes.
+const GLOBE_FILES = ["globe.gl.min.js", "earth-dark-4096.webp", "countries-borders-110m.json", "land-110m.json"];
 const FAILED = "This part could not be loaded. Check the connection and try again.";
 
 (async () => {
@@ -72,6 +76,8 @@ const FAILED = "This part could not be loaded. Check the connection and try agai
   // ---- the first screen ---------------------------------------------------
   const cold = await fresh();
   await cold.page.locator("#start-card").waitFor();
+  const awaited = () => GLOBE_FILES.filter((name) => !cold.finished.some((request) => request.url().endsWith(`/${name}`)));
+  for (const until = Date.now() + 120000; awaited().length && Date.now() < until;) await cold.page.waitForTimeout(250);
   await cold.settle();
   const rows = [];
   for (const request of cold.finished) {
@@ -84,6 +90,7 @@ const FAILED = "This part could not be loaded. Check the connection and try agai
     console.log(`  ${total} bytes in ${rows.length} requests (ceiling ${CEILING}); the ten largest (all with HEP_FIRST_LOAD_ALL=1):`);
     for (const row of [...rows].sort((a, b) => b.bytes - a.bytes).slice(0, process.env.HEP_FIRST_LOAD_ALL ? rows.length : 10)) console.log(`    ${row.bytes}  ${row.address}`);
     assert.ok(rows.length > 40, `the page was measured (${rows.length} requests)`);
+    assert.deepEqual(awaited(), [], "the globe's own files are part of the count");
     const packed = await rows.find((row) => row.address.endsWith("/atlas.json")).request.response();
     assert.equal((await packed.allHeaders())["content-encoding"], "gzip", "bytes are counted as served with gzip");
     assert.ok(total <= CEILING, `${total} bytes is over the ceiling of ${CEILING}`);
