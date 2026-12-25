@@ -75,7 +75,8 @@
   "sources": [
     "src:zeplin-ii-first-limits-2007",
     "src:zeplin-ii-daq-2007",
-    "src:zeplin-iii-second-run-performance-2012"
+    "src:zeplin-iii-second-run-performance-2012",
+    "src:zeplin-ii-single-electrons-2007"
   ],
   "specs": {
     "exposure": {
@@ -129,6 +130,36 @@
       "unit": "kg",
       "value": 31,
       "verified_at": "2026-10-26"
+    },
+    "tpc_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "324 mm at the top, 290 mm at the bottom",
+      "locator": "arXiv:0708.0768, section on the ZEPLIN-II detector",
+      "note": "Upper diameter of the truncated cone of PTFE that holds the liquid-xenon target; the lower diameter is 290 mm.",
+      "quote": "held in a truncated cone of reflective PTFE, 140 mm deep with upper and lower diameters of 324 mm and 290 mm",
+      "sources": [
+        "src:zeplin-ii-single-electrons-2007"
+      ],
+      "unit": "mm",
+      "value": 324,
+      "verified_at": "2026-12-22"
+    },
+    "tpc_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "140 mm",
+      "locator": "arXiv:0708.0768, section on the ZEPLIN-II detector",
+      "note": "Depth of the truncated cone of PTFE that holds the liquid-xenon target.",
+      "quote": "held in a truncated cone of reflective PTFE, 140 mm deep with upper and lower diameters of 324 mm and 290 mm",
+      "sources": [
+        "src:zeplin-ii-single-electrons-2007"
+      ],
+      "unit": "mm",
+      "value": 140,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",
