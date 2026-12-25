@@ -36,7 +36,7 @@ const VIEW = "#view-body";
 
 const QUESTIONS = [
   { n: 1, kind: "detector", q: "How big is the ATLAS detector?", steps: search("ATLAS detector", "ATLAS detector"),
-    region: PANEL, answer: /46 m long.{0,20}25 m across/ },
+    region: PANEL, answer: /44 m long.{0,20}25 m across/ },
   { n: 2, kind: "detector", q: "How much water is in Super-Kamiokande?", steps: search("Super-Kamiokande detector", "Super-Kamiokande detector"),
     region: PANEL, answer: /50,000 tonnes of ultra-clean water/ },
   { n: 3, kind: "accelerator", q: "How long is the ring of the Large Hadron Collider?", steps: search("Large Hadron Collider", "Large Hadron Collider — Accelerator"),

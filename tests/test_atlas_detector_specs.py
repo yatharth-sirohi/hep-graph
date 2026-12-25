@@ -232,3 +232,14 @@ def test_a_shields_size_is_named_as_the_shields_in_the_line_up(real: dict) -> No
     assert parts["detector:pandax-i"] == "passive shield"
     # A bracket that says something else does not become the name of a part.
     assert parts.get("detector:alice") != "height/width"
+
+
+def test_atlas_length_follows_the_detector_paper_on_the_card_and_in_the_model() -> None:
+    """The card said 46 m (web pages) beside a model drawn to the detector paper's 44 m."""
+    record = _read(DATA / "detectors" / "atlas.json")
+    length = record["specs"]["length"]
+    model = _read(DATA / "models" / "atlas.json")
+    drawn = model["envelope"]["dims"]["length"]
+    assert (length["value"], length["quote"], length["sources"]) == (drawn["value"], drawn["quote"], drawn["sources"])
+    assert length["display"] == "44 m" and "44 metres" in record["summary"]["plain"]
+    assert "46 m" in length["note"]  # the second published value stays noted
