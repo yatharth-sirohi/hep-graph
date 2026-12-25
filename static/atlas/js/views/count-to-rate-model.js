@@ -13,6 +13,8 @@
 //   cr4  SES             branching ratio per signal event, 1e-12..1e-8 (a logarithmic control)
 //   cr5  "method,cl"     classical | fc | likelihood, and the confidence level 0.68..0.99
 //                        NA62 likelihood, 0.6827 ("68% CL"); KOTO classical, 0.90
+//                        ("classical" is only the key: the page must print METHOD_NAMES, because with
+//                        a background it is the CLs, flat-prior limit, not the classical Poisson one)
 // `inputsFrom` reads the keys, `addressOf` writes them (a key at its default is left out).
 //
 // The page draws: the headline (a limit, or a value with two errors); the interval on a line of
@@ -32,9 +34,15 @@
 //    10.9 +4.1 -3.6 (x 1e-11) against 10.6 +4.0 -3.4: 3% high, errors within 3% and 5% (10.9 +4.0 -3.5
 //    with the background taken as exact). The significance is
 //    3.6 sigma here (3.9 with the background taken as exact) against 3.4 in the paper, whose test
-//    statistic and background treatment the one total does not reproduce.
+//    statistic and background treatment the one total does not reproduce. The paper's +4.0 -3.4 is
+//    statistical only, with +-0.9 systematic beside it (`published.syst`); the like-for-like errors
+//    here are the exact-background ones, and the page must show the 0.9 next to the 4.0 and 3.4.
 //  * KOTO: zero events give 2.303 x SES = 2.15e-9 against the published 2.2e-9. The paper also takes
-//    the uncertainty of the sensitivity into account, which this page does not.
+//    the uncertainty of the sensitivity into account, which this page does not: averaged over a
+//    9% Gaussian it would be 2.17e-9, which rounds to the published value.
+//  * With zero events the CLs limit does not depend on the background, but the Feldman-Cousins one
+//    falls as the expected background grows (2.4 events at b = 0, 0.9 at b = 30, 90% CL): a low limit
+//    from a downward fluctuation, not a better experiment. The page must say so beside it.
 //  * The sensitivity is taken as exact; its uncertainty (6% NA62, 9% KOTO) is shown apart.
 //  * One Gaussian background uncertainty, cut at zero, stands for the papers' separate ones.
 //  * The likelihood interval is a large-sample rule: for a few events it does not cover exactly, and
@@ -42,15 +50,17 @@
 //
 // The methods. s = expected signal events, BR = s x SES, b0 = expected background, P(n | s) the
 // Poisson probability of n with mean s + b, averaged over b when sigma_b > 0 (PDG eq. 40.52).
-//  * classical: upper limit only, P(N <= n | s) / P(N <= n | 0) = 1 - CL (PDG eq. 40.72).
+//  * classical: upper limit only, P(N <= n | s) / P(N <= n | 0) = 1 - CL: the CLs limit, equal to
+//    the Bayesian one with a flat prior (PDG eqs. 40.72, 40.82); with b = 0 the classical limit.
 //  * fc: Feldman and Cousins' likelihood-ratio ordering (arXiv:physics/9711021), with their
-//    rule that the upper end never rises as b grows. With sigma_b = 0 it gives their tables.
+//    rule that the upper end never rises as b grows, kept to 0.06 events. With sigma_b = 0 it gives
+//    all 420 entries of their Tables II and IV within 0.025.
 //  * likelihood: -2 ln [L(s)/L(best)] <= z^2, b re-fitted for every s (PDG eqs. 40.41, 40.78).
 
 import { zFromP } from './discovery-model.js';
 
 export const METHODS = ['classical', 'fc', 'likelihood'];
-export const METHOD_NAMES = { classical: 'Classical upper limit', fc: 'Feldman and Cousins', likelihood: 'Likelihood' };
+export const METHOD_NAMES = { classical: 'Upper limit (CLs, flat prior)', fc: 'Feldman and Cousins', likelihood: 'Likelihood' };
 
 export const caseOf = (data, id) => data.cases.find((c) => c.id === id) || data.cases[0];
 
@@ -112,7 +122,7 @@ export function addressOf(data, inputs) {
 
 // ------------------------------------------------------------------ the counting model
 const NODES = 40; // Simpson intervals over the background's Gaussian (even)
-const SMOOTH = 0.5; // events of background uncertainty above which fc needs no search over b
+const AHEAD = 1; // events of background above b that fc searches for a higher upper end
 
 /** The background as a few weighted values: one when sigma = 0, else a Gaussian cut at zero. */
 export function backgroundNodes(b0, sigma) {
@@ -162,7 +172,7 @@ function edge(test, lo, hi, tolerance = 1e-4) {
   return (a + z) / 2;
 }
 
-// ------------------------------------------------------------------ classical
+// ------------------------------------------------------------------ classical (CLs, flat prior)
 export function classicalInterval(n, b0, sigma, cl) {
   const nodes = backgroundNodes(b0, sigma);
   const atMost = (s) => probabilities(nodes, s, n).reduce((a, x) => a + x, 0);
@@ -180,13 +190,24 @@ function fcTest(n0, b0, sigma, cl) {
   // The largest P(n | s) over s >= 0: the denominator of the ranking ratio.
   const bestOf = (n) => {
     if (best[n] !== undefined) return best[n];
-    const at = (s) => probabilities(nodes, s, n);
+    let lnFactorial = 0;
+    for (let k = 2; k <= n; k += 1) lnFactorial += Math.log(k);
+    /** Sum over the background of P(n) x f(mean): P(n | s) itself, or its slope in s. */
+    const sum = (s, f) => {
+      let total = 0;
+      for (let j = 0; j < nodes.b.length; j += 1) {
+        const mean = s + nodes.b[j];
+        const p = mean > 0 ? Math.exp(n * Math.log(mean) - mean - lnFactorial) : Number(n === 0);
+        total += nodes.w[j] * p * f(mean);
+      }
+      return total;
+    };
     let s = Math.max(0, n - nodes.b[0]);
     if (nodes.b.length > 1) {
-      const rising = (x) => { const p = at(x); return n > 0 && p[n - 1] > p[n]; }; // dP(n)/ds > 0
+      const rising = (x) => n > 0 && sum(x, (mean) => (mean > 0 ? n / mean - 1 : 0)) > 0;
       s = rising(0) ? edge(rising, 0, n + 1, 0.01) : 0;
     }
-    best[n] = at(s)[n];
+    best[n] = sum(s, () => 1);
     return best[n];
   };
   /** Is n0 inside the acceptance region of s? */
@@ -221,10 +242,10 @@ export function fcInterval(n, b, sigma, cl) {
   while (top > 0 && !accepts(top)) top = Math.max(0, top - 0.05);
   let hi = edge(accepts, top, top + 0.05);
   // The paper's rule: the upper end does not increase with b, so it is the highest over b' >= b.
-  // The saw-tooth from the whole numbers repeats about once per unit of b; an uncertainty on b of
-  // half an event or more averages it away, so the search is not needed there.
-  const step = sigma > 0 ? 0.05 : 0.02;
-  for (let k = 1; sigma < SMOOTH && k <= Math.round(1 / step); k += 1) {
+  // The saw-tooth from the whole numbers is still there when b is uncertain (up to 0.3 events), so
+  // the search is made for every sigma_b.
+  const step = sigma > 0 ? 0.05 : 0.0025;
+  for (let k = 1; k <= Math.round(AHEAD / step); k += 1) {
     const further = fcTest(n, b + k * step, sigma, cl);
     for (const d of [0.25, 0.2, 0.15, 0.1, 0.05, 0.002]) {
       if (further(hi + d)) {

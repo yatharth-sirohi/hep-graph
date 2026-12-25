@@ -2225,8 +2225,8 @@ def _is_counts(record: dict) -> bool:
 
 
 def _printed(node: dict) -> bool:
-    """`as_written` is in the quote and is the value, up to a power of ten (a percentage for the
-    confidence level; "no events" is zero)."""
+    """`as_written` is in the quote and is the value, as it stands or times a power of ten that the
+    quote prints ("10−11", or a percentage); "no events" is zero."""
     written, value = str(node.get('as_written')), node['value']
     if written not in _text(node.get('quote')):
         return False
@@ -2240,8 +2240,10 @@ def _printed(node: dict) -> bool:
         return value == shown
     if shown == 68:                                    # "68% CL" is one standard deviation
         return abs(value - 0.6827) < 1e-4
-    power = math.log10(value / shown)
-    return abs(power - round(power)) < 1e-9
+    powers = [0, *(-int(p) for p in re.findall(r'10\s*\^?\s*\{?\s*[−-]\s*(\d+)', node['quote']))]
+    if '%' in node['quote']:
+        powers.append(-2)
+    return any(math.isclose(value, shown * 10.0 ** power, rel_tol=1e-9) for power in powers)
 
 
 def _counts(record: dict, atlas) -> _Reader:

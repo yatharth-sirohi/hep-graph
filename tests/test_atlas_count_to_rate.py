@@ -54,6 +54,16 @@ console.log(JSON.stringify({
   zeroEvents: cls.map((cl) => [0, 5, 30].map((b) => m.classicalInterval(0, b, 0.5, cl).hi)),
   profile: [m.deviance(20, 5, 7.03, 0.935), m.deviance(2, 0.5, 6, 2), m.deviance(0, 1.5, 3, 1)],
   fcSmooth: [m.fcInterval(3, 1, 0, 0.9), m.fcInterval(3, 1, 0.001, 0.9), m.fcInterval(20, 7.03, 0.45, 0.9), m.fcInterval(20, 7.03, 0.55, 0.9)],
+  fcRise: [[0, 0.68, 1], [0, 0.9, 1], [3, 0.9, 0.5], [3, 0.99, 10], [0, 0.6827, 0]].map(([n, cl, sigma]) => {
+    let low = Infinity;
+    let rise = 0;
+    for (let b = 0; b <= 10; b += 0.5) {
+      const { hi } = m.fcInterval(n, b, sigma, cl);
+      rise = Math.max(rise, hi - low);
+      low = Math.min(low, hi);
+    }
+    return rise;
+  }),
   sesEnds: [1e-12, 1e-8].map((ses) => m.compute(data, { ...na, ses })),
   widths: [15, 60].map((n) => m.likelihoodInterval(n, 0, 0, 0.6827)),
   levels: cls.map((cl) => ['classical', 'fc', 'likelihood'].map((k) => m.INTERVALS[k](12, 4, 0, cl))),
@@ -115,7 +125,12 @@ def test_koto_with_no_event_reproduces_the_published_limit(out):
     assert (koto["observed"], koto["method"], koto["cl"]) == (0, "classical", 0.9)
     assert limit["kind"] == "limit" and limit["lo"] == 0
     assert limit["hi"] == rel(-math.log(0.1) * 9.33e-10, 1e-4)
-    # 2.148e-9 against 2.2e-9: 2.4% low. The paper also folds in the sensitivity's uncertainty.
+    # 2.148e-9 against 2.2e-9: 2.4% low. The paper also folds in the sensitivity's uncertainty:
+    # averaging exp(-BR/SES) over its 9% Gaussian gives 2.17e-9, the published value to its precision.
+    def none_seen(br):
+        g = [(1 + .09 * x / 100, math.exp(-0.5 * (x / 100) ** 2)) for x in range(-500, 501)]
+        return sum(w * math.exp(-br / 9.33e-10 * k) for k, w in g) / sum(w for _, w in g)
+    assert round(_bisect(lambda br: none_seen(br) > .1, 0, 1e-8) * 1e9, 1) == 2.2
     assert limit["hi"] == rel(CASES["koto"]["published"]["upper"]["value"], 0.03)
     assert out["kotoOut"]["point"] == {"plot": "rare-kaon-decays", "panel": "neutral", "kind": "limit",
                                        "value": rel(limit["hi"]), "lo": None, "hi": None}
@@ -172,8 +187,14 @@ def test_fc_is_continuous_in_the_background_uncertainty(out):
     zero, tiny, below, above = out["fcSmooth"]
     assert tiny["lo"] == pytest.approx(zero["lo"], abs=0.02)
     assert tiny["hi"] == pytest.approx(zero["hi"], abs=0.02)
-    # across the point where the search over b stops
+    # nothing jumps with a wider uncertainty
     assert above["hi"] == pytest.approx(below["hi"], abs=0.15)
+
+
+def test_fc_upper_end_never_rises_with_the_background(out):
+    # the paper's rule, for a known and for an uncertain background; without the search over b the
+    # upper end climbs by up to 0.3 events
+    assert max(out["fcRise"]) < 0.08
 
 
 def test_classical_limit(out):
@@ -274,7 +295,7 @@ def test_download_rows(out):
     by_kind = lambda kind: [r for r in rows if r["what"] == kind]
     assert [r["name"] for r in by_kind("input")][:3] == ["case", "observed events", "expected background"]
     outputs = {r["name"]: r["value"] for r in by_kind("output")}
-    for method in ("Classical upper limit", "Feldman and Cousins", "Likelihood"):
+    for method in ("Upper limit (CLs, flat prior)", "Feldman and Cousins", "Likelihood"):
         assert f"{method}: upper end" in outputs and f"{method}: lower end" in outputs
     assert len(by_kind("likelihood curve")) == 101
     published = [r for r in rows if r["what"] in ("published input", "published result", "prediction", "method")]
@@ -297,6 +318,7 @@ def _findings(atlas, record) -> list:
 
 @pytest.mark.parametrize("break_it", [
     lambda r: r["cases"][0]["facts"]["background"].update(value=7.3),             # not what the quote prints
+    lambda r: r["cases"][0]["facts"]["ses"].update(value=8.39e-11),               # not the quote's power of ten
     lambda r: r["cases"][0]["facts"]["observed"].update(quote=""),
     lambda r: r["cases"][0]["published"]["value"].update(value=10.6e-10),         # not the Atlas's point
     lambda r: r["cases"][0]["published"]["plus"].update(value=3.4e-11, as_written="3.4"),
