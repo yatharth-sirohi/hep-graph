@@ -180,6 +180,14 @@ def test_model_marks_each_kind(made):
     assert words["bar"] == "3e-4 eV at up to 20 eV"
 
 
+def test_an_uncertainty_in_the_last_digits_is_written_as_a_plain_number(real):
+    """"0.1183(8)" reads "± 0.0008": neither a power of ten nor a bare 8."""
+    words = {i["id"].split("#")[0]: i["valueText"] for i in real["strong-coupling/main"]["items"]}
+    assert words["flag-2024-strong-coupling"] == "0.1183 ± 0.0007"
+    assert words["alpha-2025-strong-coupling"] == "0.11873 ± 0.00056"
+    assert words["h1-2017-strong-coupling"] == "0.1166 ± 0.0019 (syst) ± 0.0024 (theory)"
+
+
 def test_a_unit_is_said_once(real):
     """A bound whose `as_written` carries the paper's unit does not get the unit twice."""
     rows = [i["valueText"] for i in real["wimp-si/main"]["items"] if i["kind"] == "bound"]

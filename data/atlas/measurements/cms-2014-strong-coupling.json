@@ -21,7 +21,7 @@
       "kind": "value",
       "locator": "arXiv:1410.6765, abstract",
       "panel": "main",
-      "quote": "αS ( MZ ) = 0.1185 ± 0.0019 (exp) + −0.0037 (theo)",
+      "quote": "0.1185 +/- 0.0019 (exp) +0.0060 -0.0037 (theo), which is in agreement with the world average",
       "run": "jets, 7 TeV",
       "series": "hadron",
       "uncertainties": [
@@ -32,9 +32,9 @@
           "type": "syst"
         },
         {
-          "as_written": "0.0037",
+          "as_written": "+0.0060 -0.0037",
           "minus": 0.0037,
-          "plus": 0.0037,
+          "plus": 0.006,
           "type": "theory"
         }
       ],
