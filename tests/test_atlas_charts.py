@@ -81,7 +81,7 @@ def test_every_flux_is_converted_to_cm2_per_s_with_the_a27_scale(result: dict) -
         sid: s["muon_flux"]["value"] * UNIT_SCALE["muon_flux"][s["muon_flux"]["unit"]]
         for sid, s in sites.items() if s.get("muon_flux") and s.get("depth_mwe")
     }
-    assert sorted(result["flux"]) == sorted(expected) and len(expected) == 15
+    assert sorted(result["flux"]) == sorted(expected) and len(expected) == 21
     for sid, value in expected.items():
         assert result["flux"][sid] == pytest.approx(value, rel=1e-12), sid
     # Three units are in use: LSM's 5.4 per m^2 per day is 6.25e-9 per cm^2 per s, LNGS Hall C's 3.432e-4 per m^2 per s is 3.432e-8.

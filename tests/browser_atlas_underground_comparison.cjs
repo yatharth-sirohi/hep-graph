@@ -120,7 +120,7 @@ const output=process.env.HEP_ATLAS_OUTPUT||path.join(__dirname,'../test-results/
   assert.equal(await page.locator('#tour-blank').evaluate(n=>n.hidden),true,'native B selection must not blank the presenter');
   assert.equal(await a.evaluate(n=>n===document.activeElement),true,'URL update retains selector focus');
   assert.equal(new URL(page.url()).searchParams.get('uf').split(',')[0],await a.inputValue());
-  assert.equal(await page.locator('#ug-chart .ch-point').count(),15);
+  assert.equal(await page.locator('#ug-chart .ch-point').count(),21);
   assert.equal(new URL(saved).searchParams.get('theme'),'projector');
   if(!mobile){
    await page.goto(`${base}/atlas?data=generated&y=1990#/view/energy-frontier`,{waitUntil:'networkidle'});

@@ -484,10 +484,11 @@ def ride_pages(beamlines: dict) -> dict[str, tuple[str, str]]:
 
 def shaft_pages(sites: dict) -> dict[str, tuple[str, str]]:
     """The shaft ride's addresses: one for each site with a muon flux and a depth both in
-    metres and in m.w.e. (views/shaft-model.js `rideSites`), and `view/shaft` for the default."""
+    metres (`depth` or `depth_rock`) and in m.w.e. (views/shaft-model.js `rideSites`), and `view/shaft` for the default."""
     out = {}
     for site_id, record in sorted(sites.items()):
-        if not (record.get('muon_flux') and record.get('depth_mwe') and record.get('depth')):
+        if not (record.get('muon_flux') and record.get('depth_mwe')
+                and (record.get('depth') or record.get('depth_rock'))):
             continue
         name = re.sub(r'\s*\([^)]*\)| surface campus', '', record['name'])  # the ride goes below WIPP's
         text = 'Ride from the surface down to {}: the rock overhead grows and the cosmic-ray muons through your hand count down.'

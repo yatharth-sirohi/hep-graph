@@ -224,7 +224,7 @@ export async function mount(ctx) {
   function show() {
     const { flux, point } = fluxAt(points, depth);
     const rock = cageMetres(site, depth);
-    const overheadWords = depth === 0 ? 'No rock overhead yet' : `${depth === max && !site.site.depth.approx ? '' : 'about '}${metresText(rock)} m of rock overhead`;
+    const overheadWords = depth === 0 ? 'No rock overhead yet' : `${depth === max && !site.rock.approx ? '' : 'about '}${metresText(rock)} m of rock overhead`;
     const cageY = yOf(depth);
 
     reading.textContent = rateSentence(flux);
@@ -358,7 +358,7 @@ export async function mount(ctx) {
     h('p', {}, `Muons through your hand = flux \u00d7 ${HAND_AREA_CM2} cm\u00b2, in the shortest of a minute, an hour, a day, `
       + 'a year or ten years that holds at least one.'),
     h('p', {}, 'Between two sourced points: log\u2081\u2080(flux) changes evenly with depth in m.w.e.'),
-    h('p', {}, `Rock overhead in metres = the laboratory\u2019s depth (${site.depthQuantity.display}; ${site.site.depth.display}) `
+    h('p', {}, `Rock overhead in metres = the laboratory\u2019s depth (${site.depthQuantity.display}; ${site.rock.display}) `
       + '\u00d7 the fraction of its m.w.e. reached.'),
     h('p', {}, 'Only laboratories with a sourced muon flux and a depth both in metres and in m.w.e. are offered.'),
   );
