@@ -1,0 +1,55 @@
+{
+  "date": "2002-08-16",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0208025, submission history",
+  "date_quote": "Submitted on 16 Aug 2002 (v1)",
+  "experiment_id": "experiment:belle",
+  "experiment_name": null,
+  "label": "Belle, 85 million B pairs (2002)",
+  "paper": {
+    "arxiv": "hep-ex/0208025",
+    "doi": "10.1103/PhysRevD.66.071102",
+    "journal": null,
+    "title": "Improved Measurement of Mixing-induced CP Violation in the Neutral B Meson System"
+  },
+  "plot": "cp-angle-beta",
+  "points": [
+    {
+      "as_written": "0.719",
+      "confidence": "verified",
+      "key": "sin2beta",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0208025, abstract",
+      "panel": "main",
+      "quote": "we obtain sin2phi_1 = 0.719 +/- 0.074(stat) +/- 0.035(syst)",
+      "series": "belle",
+      "uncertainties": [
+        {
+          "as_written": "0.074",
+          "minus": 0.074,
+          "plus": 0.074,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.035",
+          "minus": 0.035,
+          "plus": 0.035,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.719,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Belle 2002",
+  "slug": "belle-2002-beta",
+  "sources": [
+    "src:plots-belle-2002"
+  ],
+  "superseded_by": "belle-2012-beta",
+  "type": "measurement"
+}

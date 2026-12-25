@@ -1,0 +1,49 @@
+{
+  "date": "2026-03",
+  "date_kind": "publication",
+  "date_locator": "Review of Particle Physics 2026, CKM Quark-Mixing Matrix, first page",
+  "date_quote": "Revised March 2026",
+  "experiment_id": null,
+  "experiment_name": "Particle Data Group",
+  "label": "World average of the Particle Data Group",
+  "paper": {
+    "arxiv": "2411.18639",
+    "doi": "10.1103/x87q-tld5",
+    "journal": "Physical Review D 113, 012008 (2026)",
+    "title": "Averages of $b$-hadron, $c$-hadron, and $\\tau$-lepton properties as of 2023"
+  },
+  "plot": "cp-angle-beta",
+  "points": [
+    {
+      "as_written": "0.710",
+      "confidence": "verified",
+      "key": "sin2beta",
+      "kind": "value",
+      "locator": "Review of Particle Physics 2026, CKM Quark-Mixing Matrix, equation (12.20)",
+      "panel": "main",
+      "quote": "sin 2β = 0.710 ± 0.011",
+      "series": "average",
+      "uncertainties": [
+        {
+          "as_written": "0.011",
+          "minus": 0.011,
+          "plus": 0.011,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.71,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "average",
+  "schema": "hep-atlas/0.2",
+  "short_label": "World average",
+  "slug": "pdg-2026-average-beta",
+  "sources": [
+    "src:topic-pdg-2026-ckm-matrix"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

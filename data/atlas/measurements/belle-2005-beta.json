@@ -1,0 +1,55 @@
+{
+  "date": "2005-07-08",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0507037, submission history",
+  "date_quote": "Submitted on 8 Jul 2005",
+  "experiment_id": "experiment:belle",
+  "experiment_name": null,
+  "label": "Belle, 386 million B pairs (2005)",
+  "paper": {
+    "arxiv": "hep-ex/0507037",
+    "doi": null,
+    "journal": null,
+    "title": "Time-Dependent CP Asymmetries in b --> s qbar q Transitions and sin2phi1 in B0 --> J/psi K0 Decays with 386 Million BBbar Pairs"
+  },
+  "plot": "cp-angle-beta",
+  "points": [
+    {
+      "as_written": "0.652",
+      "confidence": "verified",
+      "key": "sin2beta",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0507037, abstract",
+      "panel": "main",
+      "quote": "yields sin2phi1 = +0.652 +/- 0.039(stat) +/- 0.020(syst)",
+      "series": "belle",
+      "uncertainties": [
+        {
+          "as_written": "0.039",
+          "minus": 0.039,
+          "plus": 0.039,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.020",
+          "minus": 0.02,
+          "plus": 0.02,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.652,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Belle 2005",
+  "slug": "belle-2005-beta",
+  "sources": [
+    "src:plots-belle-2005"
+  ],
+  "superseded_by": "belle-2012-beta",
+  "type": "measurement"
+}

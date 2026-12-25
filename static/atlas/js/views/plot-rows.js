@@ -160,6 +160,19 @@ export const PLOTS = {
     ],
     aliases: ['wimp', 'dark matter exclusion plot', 'direct detection'],
   },
+  'cp-angle-beta': {
+    slug: 'cp-angle-beta',
+    title: 'Matter against antimatter: the angle β',
+    panels: [
+      { id: 'main', title: 'The angle β since its discovery' },
+      { id: 'first', title: 'First attempts' },
+    ],
+    topics: [
+      { topic_id: 'topic:cp-violation', panel: 'main' },
+      { topic_id: 'topic:b-physics', panel: 'main' },
+    ],
+    aliases: ['sin2beta', 'sin 2 beta', 'angle beta', 'phi1', 'CP violation in B mesons', 'unitarity triangle'],
+  },
 };
 
 export function plotHref(slug, panel = null) {

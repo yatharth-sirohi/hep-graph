@@ -1,0 +1,56 @@
+{
+  "date": "2004-08-25",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0408127, submission history",
+  "date_quote": "Submitted on 25 Aug 2004",
+  "experiment_id": "experiment:babar",
+  "experiment_name": null,
+  "label": "BaBar, 227 million B pairs (2004)",
+  "paper": {
+    "arxiv": "hep-ex/0408127",
+    "doi": "10.1103/PhysRevLett.94.161803",
+    "journal": null,
+    "title": "Improved Measurement of CP Asymmetries in B0 -> (ccbar)K0(*) Decays"
+  },
+  "plot": "cp-angle-beta",
+  "points": [
+    {
+      "as_written": "0.722",
+      "confidence": "verified",
+      "key": "sin2beta",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0408127, the paper, introduction",
+      "note": "The arXiv listing's abstract prints the systematic uncertainty as 0.23; the paper itself prints 0.023.",
+      "panel": "main",
+      "quote": "We measure sin2β = 0.722 ± 0.040(stat) ± 0.023(syst)",
+      "series": "babar",
+      "uncertainties": [
+        {
+          "as_written": "0.040",
+          "minus": 0.04,
+          "plus": 0.04,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.023",
+          "minus": 0.023,
+          "plus": 0.023,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.722,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "BaBar 2004",
+  "slug": "babar-2004-beta",
+  "sources": [
+    "src:plots-babar-2004"
+  ],
+  "superseded_by": "babar-2007-beta",
+  "type": "measurement"
+}

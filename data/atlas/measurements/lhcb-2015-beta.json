@@ -1,0 +1,55 @@
+{
+  "date": "2015-03-24",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1503.07089, submission history",
+  "date_quote": "Submitted on 24 Mar 2015 (v1)",
+  "experiment_id": "experiment:lhcb",
+  "experiment_name": null,
+  "label": "LHCb, Run 1 (2015)",
+  "paper": {
+    "arxiv": "1503.07089",
+    "doi": "10.1103/PhysRevLett.115.031601",
+    "journal": null,
+    "title": "Measurement of $CP$ violation in $B^0 \\rightarrow J/\\psi K^0_S$ decays"
+  },
+  "plot": "cp-angle-beta",
+  "points": [
+    {
+      "as_written": "0.731",
+      "confidence": "verified",
+      "key": "sin2beta",
+      "kind": "value",
+      "locator": "arXiv:1503.07089, abstract",
+      "panel": "main",
+      "quote": "yields $S = 0.731 \\pm 0.035 \\, \\text{(stat)} \\pm 0.020 \\,\\text{(syst)}$",
+      "series": "lhcb",
+      "uncertainties": [
+        {
+          "as_written": "0.035",
+          "minus": 0.035,
+          "plus": 0.035,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.020",
+          "minus": 0.02,
+          "plus": 0.02,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.731,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LHCb 2015",
+  "slug": "lhcb-2015-beta",
+  "sources": [
+    "src:plots-lhcb-2015"
+  ],
+  "superseded_by": "lhcb-2017-beta",
+  "type": "measurement"
+}

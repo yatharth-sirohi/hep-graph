@@ -1,0 +1,55 @@
+{
+  "date": "2002-07-17",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0207042, submission history",
+  "date_quote": "Submitted on 17 Jul 2002 (v1)",
+  "experiment_id": "experiment:babar",
+  "experiment_name": null,
+  "label": "BaBar, 88 million B pairs (2002)",
+  "paper": {
+    "arxiv": "hep-ex/0207042",
+    "doi": "10.1103/PhysRevLett.89.201802",
+    "journal": null,
+    "title": "Measurement of the CP-Violating Asymmetry Amplitude sin2beta"
+  },
+  "plot": "cp-angle-beta",
+  "points": [
+    {
+      "as_written": "0.741",
+      "confidence": "verified",
+      "key": "sin2beta",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0207042, abstract",
+      "panel": "main",
+      "quote": "We measure sin2beta = 0.741 +/- 0.067 (stat) +/- 0.034 (syst)",
+      "series": "babar",
+      "uncertainties": [
+        {
+          "as_written": "0.067",
+          "minus": 0.067,
+          "plus": 0.067,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.034",
+          "minus": 0.034,
+          "plus": 0.034,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.741,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "BaBar 2002",
+  "slug": "babar-2002-beta",
+  "sources": [
+    "src:plots-babar-2002"
+  ],
+  "superseded_by": "babar-2004-beta",
+  "type": "measurement"
+}

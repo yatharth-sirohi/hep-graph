@@ -1,0 +1,55 @@
+{
+  "date": "2001-02-12",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0102030, submission history",
+  "date_quote": "Submitted on 12 Feb 2001 (v1)",
+  "experiment_id": "experiment:babar",
+  "experiment_name": null,
+  "label": "BaBar, 23 million B pairs (2001)",
+  "paper": {
+    "arxiv": "hep-ex/0102030",
+    "doi": "10.1103/PhysRevLett.86.2515",
+    "journal": null,
+    "title": "Measurement of CP-violating asymmetries in B0 decays to CP eigenstates"
+  },
+  "plot": "cp-angle-beta",
+  "points": [
+    {
+      "as_written": "0.34",
+      "confidence": "verified",
+      "key": "sin2beta",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0102030, abstract",
+      "panel": "first",
+      "quote": "The result is sin2beta=0.34 +/- 0.20 (stat) +/- 0.05 (syst)",
+      "series": "babar",
+      "uncertainties": [
+        {
+          "as_written": "0.20",
+          "minus": 0.2,
+          "plus": 0.2,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.05",
+          "minus": 0.05,
+          "plus": 0.05,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.34,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "BaBar early 2001",
+  "slug": "babar-2001-first-beta",
+  "sources": [
+    "src:plots-babar-2001"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

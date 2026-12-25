@@ -1,0 +1,55 @@
+{
+  "date": "2001-07-06",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0107013, submission history",
+  "date_quote": "Submitted on 6 Jul 2001",
+  "experiment_id": "experiment:babar",
+  "experiment_name": null,
+  "label": "BaBar, observation (2001)",
+  "paper": {
+    "arxiv": "hep-ex/0107013",
+    "doi": "10.1103/PhysRevLett.87.091801",
+    "journal": null,
+    "title": "Observation of CP violation in the B^0 meson system"
+  },
+  "plot": "cp-angle-beta",
+  "points": [
+    {
+      "as_written": "0.59",
+      "confidence": "verified",
+      "key": "sin2beta",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0107013, abstract",
+      "panel": "main",
+      "quote": "The result sin2beta = 0.59 +/- 0.14 (stat) +/- 0.05 (syst) establishes CP violation in the B^0 meson system",
+      "series": "babar",
+      "uncertainties": [
+        {
+          "as_written": "0.14",
+          "minus": 0.14,
+          "plus": 0.14,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.05",
+          "minus": 0.05,
+          "plus": 0.05,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.59,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:babar-b0-cp-violation-2001",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "BaBar 2001",
+  "slug": "babar-2001-beta",
+  "sources": [
+    "src:babar-b0-cp-violation-2001"
+  ],
+  "superseded_by": "babar-2002-beta",
+  "type": "measurement"
+}

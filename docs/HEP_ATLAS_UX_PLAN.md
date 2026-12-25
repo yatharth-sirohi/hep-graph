@@ -197,6 +197,9 @@ removed.
 
 ## The ten physics plots (published)
 
+A later plot, the CP-violation angle β (`cp-angle-beta`, from the B factories and
+the LHC), heads the CP-violation and B-physics topic pages.
+
 Ten plots at `/atlas/view/plot`, each panel with a lede, a "how to read it", the
 chart, the table with every paper's words, what is not drawn and why, and what
 the picture leaves out. Choices a later change should keep:

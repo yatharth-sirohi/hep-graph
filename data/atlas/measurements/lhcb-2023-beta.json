@@ -1,0 +1,55 @@
+{
+  "date": "2023-09-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2309.09728, submission history",
+  "date_quote": "Submitted on 18 Sep 2023 (v1)",
+  "experiment_id": "experiment:lhcb",
+  "experiment_name": null,
+  "label": "LHCb, Run 2 (2023)",
+  "paper": {
+    "arxiv": "2309.09728",
+    "doi": "10.1103/PhysRevLett.132.021801",
+    "journal": null,
+    "title": "Measurement of CP violation in $B^0\\to\\psi(\\to\\ell^+\\ell^-)K^0_S(\\to\\pi^+\\pi^-)$ decays"
+  },
+  "plot": "cp-angle-beta",
+  "points": [
+    {
+      "as_written": "0.717",
+      "confidence": "verified",
+      "key": "sin2beta",
+      "kind": "value",
+      "locator": "arXiv:2309.09728, abstract",
+      "panel": "main",
+      "quote": "S_{ψK^0_S} &= 0.717 \\pm 0.013 (\\text{stat}) \\pm 0.008 (\\text{syst})",
+      "series": "lhcb",
+      "uncertainties": [
+        {
+          "as_written": "0.013",
+          "minus": 0.013,
+          "plus": 0.013,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.008",
+          "minus": 0.008,
+          "plus": 0.008,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.717,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LHCb 2023",
+  "slug": "lhcb-2023-beta",
+  "sources": [
+    "src:plots-lhcb-2023"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
