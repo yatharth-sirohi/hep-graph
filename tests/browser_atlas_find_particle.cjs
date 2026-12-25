@@ -72,6 +72,7 @@ const ROUTE = '/atlas/view/find-particle';
     assert.equal(await page.locator('.fd-mark').count(), 8);
     assert.equal(await page.locator('path.fd-fit').count(), 0, 'no fit drawn on the logarithmic overview');
     assert.match(await text(page, '#fd-badge'), /Real data.*not enough for a measurement/s);
+    assert.match(await text(page, '#fd-blur'), /92\.6 keV.*detector\u2019s resolution, not a property of the particle/s);
     assert.match(await page.title(), /^Find a particle in real collision data/);
   });
 
@@ -130,7 +131,7 @@ const ROUTE = '/atlas/view/find-particle';
     const rows = rowsOf(numbers.text);
     assert.equal(rows.filter((r) => r.startsWith('bin,')).length, 60);
     assert.equal(rows.filter((r) => r.startsWith('published,')).length, 21);
-    assert.ok(rows.includes('input,"mass window, low edge",2.8,GeV,,,,,'));
+    assert.ok(rows.includes('input,"mass window, low edge",2.8,GeV,,,,chosen on this page,'));
     const events = await save(page, '#fd-events');
     const inside = await number(page, '#fd-inside');
     assert.equal(rowsOf(events.text).length, inside + 1);

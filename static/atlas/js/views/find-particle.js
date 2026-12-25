@@ -10,7 +10,7 @@ import { accessDate, downloadFile, fileName } from '../research/files.js';
 import {
   BINS_MAX, BINS_MIN, DEFAULTS, ETA_MAX, ETA_MIN, FIT_BINS, LOG_FROM, M_HI, M_LO, NAMES, PT_MAX, SHORT, WINDOWS,
   bibtexText, citationText, decode, derive, eventsCsv, fitWindow, histogram, inGeV, massText,
-  normalise, numbersCsv, offset, passing, peakRows, signed, typedEdge, windowOf,
+  normalise, numbersCsv, offset, passing, peakRows, publishedText, signed, typedEdge, windowOf,
 } from './find-particle-model.js';
 
 const CSS_HREF = '/atlas/find-particle.css';
@@ -227,7 +227,8 @@ export async function mount(ctx) {
   const peakBody = h('tbody', { role: 'rowgroup' });
   const peaksTable = h('section', { class: 'fd-peaks', 'aria-labelledby': 'fd-peaks-head' }, [
     h('h3', { id: 'fd-peaks-head' }, 'What stands out, beside what is published'),
-    h('p', { class: 'fd-note' }, 'Published masses and widths: Particle Data Group, 2025. The fit, its uncertainty (statistical only) and the peak\u2019s width are this page\u2019s own, made again whenever a muon cut moves; it does not change with the window or the bins you draw. The width is the Gaussian sigma of the detector\u2019s blur, except for the Z, where it is the full width at half maximum of a Breit\u2013Wigner curve.'),
+    h('p', { class: 'fd-note' }, 'Published masses and widths: Particle Data Group, 2025. The fit, its uncertainty (statistical only) and the peak\u2019s width are this page\u2019s own, made again whenever a muon cut moves; it does not change with the window or the bins you draw. The width is the Gaussian sigma of the peak, except for the Z, where it is the full width at half maximum of a Breit\u2013Wigner curve.'),
+    h('p', { class: 'fd-note', id: 'fd-blur' }, `Why are the narrow peaks so wide? The J/\u03c8\u2019s natural width is only ${facts.width_jpsi.display}. Its peak is hundreds of times wider because the detector measures each muon\u2019s momentum with a small error, which spreads the pair\u2019s mass. So for the J/\u03c8, \u03c8(2S) and \u03a5 the width you see is the detector\u2019s resolution, not a property of the particle. Lower the largest |\u03b7| to 1 and the J/\u03c8 peak narrows. The Z is different: its natural width, ${facts.width_z.display}, is most of what you see. Natural widths are full widths at half maximum; multiply a sigma by 2.35 to compare.`),
     h('div', { class: 'fd-scroll', tabindex: '0', role: 'region', 'aria-labelledby': 'fd-peaks-head' }, h('table', { class: 'fd-table', id: 'fd-peaks', role: 'table' }, [
       h('thead', { role: 'rowgroup' }, h('tr', { role: 'row' }, PEAK_COLUMNS.map((words) => h('th', { scope: 'col', role: 'columnheader' }, words)))),
       peakBody,
@@ -240,11 +241,11 @@ export async function mount(ctx) {
       const w = WINDOWS.find((one) => one.id === row.window);
       zoom.addEventListener('click', () => { set({ lo: w.lo, hi: w.hi, bins: w.bins }, { speak: true }); svg.scrollIntoView({ block: 'nearest' }); });
       const cells = [
-        h('span', {}, sourceLink(row.published.sources[0], inGeV(row.published).toFixed(row.id === 'z' ? 4 : 5))),
+        h('span', {}, sourceLink(row.published.sources[0], publishedText(row.published, 'GeV'))),
         row.fit ? `${massText(row.fit.mass, row.fit.massError)} \u00b1 ${massText(row.fit.massError, row.fit.massError)}` : 'no clear peak',
         row.fit ? `${signed(offset(row))}%` : '\u2013',
         row.fit ? mev(row.fit.width) : '\u2013',
-        mev(inGeV(row.width)),
+        publishedText(row.width, 'MeV'),
         row.fit ? count(Math.round(row.fit.events)) : '\u2013',
       ];
       return h('tr', { role: 'row', 'data-peak': row.id }, [
@@ -259,11 +260,11 @@ export async function mount(ctx) {
     const mine = rows.filter((row) => row.window === found?.id);
     if (mine.length) {
       return mine.map((row) => (row.fit
-        ? `${NAMES[row.id]}: fitted ${massText(row.fit.mass, row.fit.massError)} GeV, published ${inGeV(row.published).toFixed(4)} GeV (${signed(offset(row))}%).`
+        ? `${NAMES[row.id]}: fitted ${massText(row.fit.mass, row.fit.massError)} GeV, published ${publishedText(row.published, 'GeV')} GeV (${signed(offset(row))}%).`
         : `${NAMES[row.id]}: no clear peak with these cuts.`)).join(' ');
     }
     const clear = rows.filter((row) => row.fit).length;
-    return `${clear} of the ${rows.length} particles below have a clear peak with these cuts. Choose one to look closer.`;
+    return `${clear} of the ${rows.length} particles below ${clear === 1 ? 'has' : 'have'} a clear peak with these cuts. Choose one to look closer.`;
   }
 
   // ------------------------------------------------------------------ the histogram as a table
@@ -322,7 +323,7 @@ export async function mount(ctx) {
       sourceLink(data.record.purpose.sources[0], 'CERN Open Data record 545'), ' (Thomas McCauley, CMS), released under CC0. The record says: ',
       h('q', {}, data.record.purpose.quote), ' And of the selection: ', h('q', {}, data.record.selection.quote)]),
     h('p', {}, ['See the detector that recorded them: ', appLink({ type: 'view', slug: 'model/cms' }, 'walk into CMS'),
-      '. Two of these particles were first seen this way: ',
+      '. The \u03a5 was discovered in muon pairs; the Z in four electron pairs and one muon pair: ',
       appLink({ type: 'result', slug: 'herb-e288-upsilon-observation-1977' }, 'the \u03a5 at Fermilab, 1977'), ' and ',
       appLink({ type: 'result', slug: 'ua1-z-boson-observation-1983' }, 'the Z at CERN, 1983'), '.']),
   ]);
@@ -340,7 +341,7 @@ export async function mount(ctx) {
   ]);
 
   const root = h('div', { class: 'fd-page' }, [
-    h('p', { class: 'fd-intro' }, 'Add up the energy and momentum of two muons and you get the mass of whatever they came from. Where many pairs share a mass, there is a particle.'),
+    h('p', { class: 'fd-intro' }, 'Add up the energy and momentum of two muons. If one particle made them both, you get its mass. Where many pairs share a mass, a narrow peak stands above the rest.'),
     h('div', { class: 'fd-controls fd-windows', role: 'group', 'aria-label': 'Look at' }, chips),
     h('div', { class: 'fd-stage' }, [h('figure', { class: 'fd-figure' }, svg), readout]),
     h('div', { class: 'fd-controls fd-cuts' }, [

@@ -116,6 +116,7 @@ console.log(JSON.stringify({
   typed: [m.typedEdge(m.normalise({ lo: 2.8, hi: 3.4 }), 'lo', '70'), m.typedEdge(m.normalise({ lo: 70, hi: 110 }), 'hi', '4'),
     m.typedEdge(m.normalise({ lo: 2.8, hi: 3.4 }), 'hi', '3.2')].map((v) => [v.lo, v.hi]),
   normal: [m.normalise({ lo: 'x', hi: 1e9, pt: -3, eta: 9, bins: 3 }), m.normalise({ lo: 5, hi: 4 }), m.windowOf(jpsi)?.id],
+  printed: Object.fromEntries(rows.map((r) => [r.id, [m.publishedText(r.published, 'GeV'), m.publishedText(r.width, 'MeV')]])),
   csv, list, bib: m.bibtexText(full, sources), cite: m.citationText(full, sources, { link: 'L', accessed: 'A' }),
   flat: m.fitPeaks(flat, 2.8, 3.4, [3.097]), known: known && known.peaks[0],
 }));
@@ -235,9 +236,26 @@ def test_every_published_number_is_quoted_from_its_source() -> None:
         printed = [float(n) for n in re.findall(r"[m\u0393] = (\d+(?:\.\d+)?)", fact["quote"])]
         assert printed == [fact["value"]], key
         assert re.search(rf"\b{fact['unit']}\b", fact["quote"]), key
-    assert FILE["record"]["licence"]["quote"] == '"attribution": "CC0-1.0"'
+    assert "Creative Commons Zero v1.0 Universal license" in FILE["record"]["licence"]["quote"]
     assert "|eta| < %s" % FILE["selection"]["eta_max"] in FILE["record"]["selection"]["quote"]
     assert "> 0.3 GeV and < 300 GeV" in FILE["record"]["selection"]["quote"]
+
+
+def test_every_quote_is_in_the_fetched_source() -> None:
+    import atlas_import
+    for key, node in {**FILE["facts"], **FILE["record"]}.items():
+        source = json.loads((DATA / "sources" / f"{node['sources'][0][4:]}.json").read_text(encoding="utf-8"))
+        text = atlas_import.fetcher()._paths(source["url"])[2]
+        if not text.is_file():
+            pytest.skip("the sources are not in the fetch cache")
+        assert " ".join(node["quote"].split()) in " ".join(text.read_text(encoding="utf-8").split()), key
+
+
+def test_published_values_are_shown_with_the_figures_their_source_prints(out: dict) -> None:
+    assert out["printed"] == {
+        "omega": ["0.78266", "8.68"], "phi": ["1.019460", "4.249"], "jpsi": ["3.096900", "0.0926"],
+        "psi2s": ["3.686097", "0.293"], "upsilon1s": ["9.46040", "0.05402"], "upsilon2s": ["10.0234", "0.03198"],
+        "upsilon3s": ["10.3551", "0.02032"], "z": ["91.1880", "2495.5"]}
 
 
 def test_the_downloads_hold_what_is_on_screen(out: dict) -> None:
@@ -253,6 +271,10 @@ def test_the_downloads_hold_what_is_on_screen(out: dict) -> None:
     assert len(published) == len(FILE["facts"]) + len(FILE["record"])
     assert all(r["quote"] and r["source_id"].startswith("src:") and r["reference"] and r["locator"] for r in published)
     assert float(by["fit", "jpsi: fitted mass (this page's own simple fit)"]["value"]) == pytest.approx(3.093, abs=0.003)
+    for row in rows:                                  # no row without a word on where it comes from
+        assert row["locator"], row
+        if row["row"] in ("output", "fit", "bin"):
+            assert row["source_id"] == "src:find-particle-cern-opendata-545" and row["reference"], row
     listed = list(csv.DictReader([l for l in out["list"].lstrip("\ufeff").splitlines() if not l.startswith("#")]))
     assert len(listed) == out["jpsi"]["inside"]
     assert listed[0]["Run"] == "165617" and {listed[0]["Q1"], listed[0]["Q2"]} == {"1", "-1"}

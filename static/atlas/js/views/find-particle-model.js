@@ -96,6 +96,13 @@ export const SHORT = { omega: '\u03c1/\u03c9', phi: '\u03c6', jpsi: 'J/\u03c8', 
 const TO_GEV = { keV: 1e-6, MeV: 1e-3, GeV: 1 };
 export const inGeV = (quantity) => quantity.value * TO_GEV[quantity.unit];
 
+/** A published number in GeV or MeV with exactly the figures its source prints: none added, none dropped. */
+export function publishedText(quantity, unit) {
+  const printed = / = (\d+(?:\.(\d+))?)/.exec(quantity.quote);
+  const shift = Math.round(Math.log10(TO_GEV[unit] / TO_GEV[quantity.unit]));
+  return (Number(printed[1]) / 10 ** shift).toFixed(Math.max(0, (printed[2] || '').length + shift));
+}
+
 const clamp = (value, lo, hi) => Math.min(hi, Math.max(lo, value));
 const finite = (value, fallback) => (value === null || value === undefined || value === '' || !Number.isFinite(Number(value))
   ? fallback : Number(value));
@@ -315,10 +322,16 @@ function published(name, node, sources) {
 }
 
 /** Everything on screen as CSV: the choices, what they give, the fits, the bins and every
- * published value used with its source and quote. */
+ * published value used with its source and quote. A computed row names the events' record. */
 export function numbersCsv({ view, data, hist, rows, sources, link, accessed }) {
   const out = [];
-  const add = (row, name, value, unit = '', uncertainty = '') => out.push({ row, name, value, unit, uncertainty });
+  const eventsId = data.record.selection.sources[0];
+  const computed = {
+    source_id: eventsId, reference: referenceOf(sources.byId[eventsId]), locator: `computed by this page from ${data.events.file}`,
+  };
+  const add = (row, name, value, unit = '', uncertainty = '') => out.push({
+    row, name, value, unit, uncertainty, ...(row === 'input' ? { locator: 'chosen on this page' } : computed),
+  });
   add('input', 'mass window, low edge', view.lo, 'GeV');
   add('input', 'mass window, high edge', view.hi, 'GeV');
   add('input', 'smallest muon pT kept', view.pt, 'GeV');
