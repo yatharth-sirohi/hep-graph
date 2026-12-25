@@ -12,6 +12,7 @@ export const ACTIVITY_ROWS = [
   { slug: 'bend', title: 'Bend a track', lead: 'See how a magnet measures momentum in CMS, ATLAS and ALICE.', href: '/atlas/view/bend' },
   { slug: 'decay', title: 'Can this decay happen?', lead: 'Pick a particle and its products. Check the conservation laws, then see how far it flies.', href: '/atlas/view/decay-check' },
   { slug: 'design', title: 'Design a detector', lead: 'Choose layers to catch a particle and see what gets through.', href: '/atlas/view/design' },
+  { slug: 'supernova', title: 'The 1987 supernova', lead: 'Play back the neutrinos from an exploding star, then give them a mass.', href: '/atlas/view/supernova-1987a' },
   { slug: 'sees', title: 'What the detector sees', lead: 'Watch a made-up particle light up the sensors of a real detector.', href: '/atlas/view/sees/super-kamiokande' },
 ];
 
@@ -25,4 +26,5 @@ export const ACTIVITY_WORDS = {
   powers: ['how big is CMS', 'zoom from a person to the Earth', 'scale of the LHC'],
   ride: ['ride a beam', 'proton journey'],
   bend: ['how a magnet measures momentum', 'sagitta', 'momentum resolution'],
+  supernova: ['SN 1987A', 'supernova neutrinos'],
 };

@@ -2396,6 +2396,83 @@ def _decay(record: dict) -> _Reader:
 
 
 # ---------------------------------------------------------------------------
+# The supernova of 1987 (views/supernova-1987a.js): the events, neutrino by neutrino
+# ---------------------------------------------------------------------------
+
+SUPERNOVA_SLUG = 'supernova-1987a'
+# fact -> (dimension, units, whether zero or a negative number is allowed)
+SUPERNOVA_FACTS = {
+    'dt_coefficient': ('time', ('s',), False), 'reference_distance': ('length', ('kpc',), False),
+    'neutron_proton': ('energy', ('MeV',), False), 'mass_limit': ('mass_energy', ('eV/c^2',), False),
+    'mass_limit_simple': ('mass_energy', ('eV/c^2',), False),
+    'katrin_limit': ('mass_energy', ('eV/c^2',), False), 'kamioka_start': ('time', ('s',), False),
+    'kamioka_clock': ('time', ('min',), False), 'first_light': ('count', ('',), False),
+    'esa_distance': ('length', ('ly',), False), 'source_ra': ('angle', ('deg',), False),
+    'source_dec': ('angle', ('deg',), True), 'gmst_start': ('count', ('',), False),
+    'gmst_per_day': ('count', ('',), False), 'gmst_per_hour': ('count', ('',), False),
+    'earth_radius': ('length', ('km',), False),
+}
+
+
+def _is_supernova(record: dict) -> bool:
+    return record.get('type') == 'supernova_burst'
+
+
+def _supernova(record: dict, lookup) -> _Reader:
+    """The findings about `supernova-1987a.json`: every event row must be at its own place in the
+    quoted columns of times and energies."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    facts, detectors = record.get('facts'), record.get('detectors')
+    if record.get('schema') != SCHEMA or record.get('slug') != SUPERNOVA_SLUG \
+            or not isinstance(facts, dict) or set(facts) != set(SUPERNOVA_FACTS) \
+            or not isinstance(detectors, list) or not detectors or not all(isinstance(d, dict) for d in detectors):
+        reader.error('model-type', (), 'the supernova file needs `schema`, `slug` "supernova-1987a", `detectors` and '
+                     '`facts` ' + ', '.join(SUPERNOVA_FACTS))
+        return reader
+    for key, (dimension, units, signed) in SUPERNOVA_FACTS.items():
+        reader.value(facts[key], ('facts', key), dimension, units, position=signed)
+    for n, detector in enumerate(detectors):
+        tokens = ('detectors', n)
+        if not all(_text(detector.get(key)) for key in ('id', 'name', 'short', 'site_id')):
+            reader.error('model-type', tokens, 'a detector needs `id`, `name`, `short` and `site_id`')
+            continue
+        site = lookup(detector['site_id']) if lookup else None
+        if not isinstance((site or {}).get('coordinates'), dict):
+            reader.error('model-type', (*tokens, 'site_id'), f'no site with coordinates called {detector["site_id"]!r}')
+        for key in ('background_note', 'clock_note'):
+            if key in detector:
+                reader.cited(detector[key], (*tokens, key))
+        columns = {}
+        for key in ('times', 'energies'):
+            node = detector.get(key)
+            columns[key] = _text(node.get('quote')).split() if reader.cited(node, (*tokens, key)) else []
+        events = detector.get('events')
+        if not isinstance(events, list) or not events or len(events) != len(columns['times']) \
+                or len(events) != len(columns['energies']):
+            reader.error('model-quote', (*tokens, 'events'), 'one event for each entry of the quoted columns')
+            continue
+        last = -1
+        for i, event in enumerate(events):
+            where = (*tokens, 'events', i)
+            t, e, de = (event.get(k) if isinstance(event, dict) else None for k in ('t_ms', 'e_mev', 'de_mev'))
+            if not (_number(t) and _number(e) and _number(de) and e > 0 and de > 0 and t > last
+                    and event.get('n') == i + 1 and isinstance(event.get('background'), bool)):
+                reader.error('model-dimension', where, 'an event is `n`, rising `t_ms`, `e_mev`, `de_mev`, `background`')
+                continue
+            last = t
+            try:
+                quoted_e, quoted_de = (float(x) for x in columns['energies'][i].split('\u00b1'))
+                quoted_t = float(columns['times'][i])
+            except ValueError:
+                reader.error('model-quote', where, 'the quoted column does not read as numbers')
+                continue
+            if (t, e, de) != (quoted_t, quoted_e, quoted_de):
+                reader.error('model-quote', where, f'event {i + 1} is not the quoted column\'s entry')
+    return reader
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -2424,6 +2501,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _bend(record, atlas.models)[0]
     if _is_decay(record):
         return _decay(record)
+    if _is_supernova(record):
+        return _supernova(record, atlas.get)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -2490,6 +2569,18 @@ def build_bundles(atlas) -> dict[str, dict]:
                 rule, tokens, message, _ = reader.problems[0]
                 raise ModelError(rule, f'{slug}#/{"/".join(map(str, tokens))}', message)
             files[f'models/{slug}.json'] = {**built, 'version': ''}
+            continue
+        if _is_supernova(record):
+            reader = _read(atlas, slug)
+            if reader.failed:
+                rule, tokens, message, _ = reader.problems[0]
+                raise ModelError(rule, f'{slug}#/{"/".join(map(str, tokens))}', message)
+            # Each detector's place is its site record's, with that record's sources.
+            detectors = []
+            for detector in record['detectors']:
+                point = atlas.get(detector['site_id'])['coordinates']
+                detectors.append({**detector, 'place': {k: point[k] for k in ('lat', 'lon', 'quote', 'locator', 'sources')}})
+            files[f'models/{slug}.json'] = {**record, 'detectors': detectors, 'version': ''}
             continue
         if scale_stops.is_stops(record):                             # A34
             reader, values = _stops(record, atlas.get)

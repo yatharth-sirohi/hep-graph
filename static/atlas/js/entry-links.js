@@ -6,6 +6,10 @@ import { beamRows } from './views/beam-rows.js';
 
 const slugOf = (id) => id.split(':')[1];
 
+// The records that open the 1987 supernova page: its two results and the topic.
+const SUPERNOVA_RECORDS = ['result:kamiokande-sn1987a-1987', 'result:imb-sn1987a-neutrino-burst-observation-1987',
+  'topic:supernova-neutrinos'];
+
 /** "Look inside" for a layered model, "See it in 3D" for an outline. */
 export const modelWords = (row) => (row.level === 'layered' ? 'Look inside' : 'See it in 3D');
 
@@ -27,6 +31,9 @@ export async function entryLinks(atlas, loader, type, id) {
     if (!ids.length || !(await loader.isBundleListed('models/index.json'))) return [];
     const { models } = await loader.getModelIndex();
     return modelLinks(atlas, models, ids, type === 'experiment');
+  }
+  if (SUPERNOVA_RECORDS.includes(id)) {
+    return [{ slug: 'supernova-1987a', title: 'Play the burst back', hint: 'The 1987 supernova, neutrino by neutrino' }];
   }
   if (type === 'site') {
     const { rideSites } = await import('./views/shaft-model.js');

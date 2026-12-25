@@ -133,6 +133,12 @@ function writeDecay(params, view) {
   if (view.p != null) params.set('dk3', String(view.p));
   if (view.d != null) params.set('dk4', String(view.d));
 }
+// ---- the 1987 supernova (views/supernova-1987a.js): `sn1` mass in eV, `sn2` distance in kpc, `sn3` the
+// events counted, `sn4` the shift of Kamiokande's clock in s. The view clamps them.
+const onSupernova = (entity) => entity?.type === 'view' && /^supernova-1987a\/?$/.test(String(entity.slug));
+const SUPERNOVA_PARAMS = [['sn1', 'mass'], ['sn2', 'distance'], ['sn3', 'set'], ['sn4', 'shift']];
+const parseSupernova = (params) => (SUPERNOVA_PARAMS.some(([k]) => params.has(k))
+  ? Object.fromEntries(SUPERNOVA_PARAMS.filter(([k]) => params.has(k)).map(([k, name]) => [name, params.get(k).slice(0, 12)])) : null);
 // ---- two detectors in one room (views/room.js): `ml` (<detector>/<part>) and `mc` ----
 const onRoom = (entity) => entity?.type === 'view' && /^room(\/|$)/.test(String(entity.slug));
 // ---- room -- end --------------------------------------------------------------
@@ -215,6 +221,7 @@ function parseSearch(search) {
     discovery: parseDiscovery(params),
     bend: parseBend(params),
     decay: parseDecay(params),
+    supernova: parseSupernova(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -378,6 +385,7 @@ function buildURL(state) {
   if (onDiscovery(state.entity)) writeDiscovery(params, state.discovery);
   if (onBend(state.entity)) writeBend(params, state.bend);
   if (onDecay(state.entity)) writeDecay(params, state.decay);
+  if (onSupernova(state.entity)) for (const [k, name] of SUPERNOVA_PARAMS) if (state.supernova?.[name] != null) params.set(k, String(state.supernova[name]));
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -436,6 +444,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onDiscovery(current.entity)) current.discovery = null;
   if (!onBend(current.entity)) current.bend = null;
   if (!onDecay(current.entity)) current.decay = null;
+  if (!onSupernova(current.entity)) current.supernova = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   const url = buildURL(current);
@@ -513,7 +522,8 @@ export function patchFromLink(href) {
     ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe'], ['fp', 'fire'], ['pt', 'powersPt'], ['rs', 'rideStop'], ['cs', 'seesCase'], ['dl', 'designView'], ['dp', 'designView'], ['dg', 'designView'],
     ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery'],
     ['bt1', 'bend'], ['bt2', 'bend'], ['bt3', 'bend'], ['bt4', 'bend'], ['bt5', 'bend'],
-    ['dk1', 'decay'], ['dk2', 'decay'], ['dk3', 'decay'], ['dk4', 'decay']];
+    ['dk1', 'decay'], ['dk2', 'decay'], ['dk3', 'decay'], ['dk4', 'decay'],
+    ['sn1', 'supernova'], ['sn2', 'supernova'], ['sn3', 'supernova'], ['sn4', 'supernova']];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }
