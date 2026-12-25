@@ -1,0 +1,71 @@
+{
+  "configuration": {
+    "sources": [
+      "src:c2-de-noirlab-simonyi-survey-telescope"
+    ],
+    "text": "One part, not the whole detector: the 8.4 m primary mirror of the Simonyi Survey Telescope."
+  },
+  "detector_id": "detector:simonyi-survey-telescope-lsst-camera",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the dish, on the ground"
+  },
+  "layers": [
+    {
+      "dims": {
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "8.4 m",
+          "locator": "NOIRLab Simonyi Survey Telescope page, diameter",
+          "note": "Diameter of the primary mirror.",
+          "quote": "Primary M1 8.4 meters",
+          "sources": [
+            "src:c2-de-noirlab-simonyi-survey-telescope"
+          ],
+          "unit": "m",
+          "value": 8.4,
+          "verified_at": "2026-12-22"
+        },
+        "units": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "1 telescope",
+          "locator": "NOIRLab Simonyi Survey Telescope page, three-mirror design",
+          "note": "",
+          "quote": "are combined on one monolithic glass substrate",
+          "sources": [
+            "src:c2-de-noirlab-simonyi-survey-telescope"
+          ],
+          "unit": "",
+          "value": 1,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "dish",
+      "name": "8.4 m primary mirror",
+      "role": "detector_units",
+      "shape": "surface_array",
+      "unit_word": "telescopes",
+      "what": "The telescope's main mirror, which gathers radiation from the sky and sends it towards the camera."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "LSST Camera",
+      "reason": "No size of the camera was found in the pages read."
+    },
+    {
+      "name": "Mount, other mirrors and dome",
+      "reason": "The telescope is drawn only as a drum as wide as its primary mirror."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "simonyi-survey-telescope-lsst-camera",
+  "template": "surface-array",
+  "type": "detector_model"
+}
