@@ -974,13 +974,19 @@ collected, Higgs mass) and the `stages`, the significances the experiments
 reported, each with `sigma`, a source, a quote and a locator (`expected` and
 `global_sigma` where printed). `models.py` checks it with the layer models'
 rules for sourced values. It is not a detector model either.
-`data/atlas/models/discovery-neutrino.json` is a second file of the same type,
-for atmospheric neutrino oscillation: Super-Kamiokande's counts of up-going and
+`data/atlas/models/discovery-oscillation.json` is a second file of the same type,
+for neutrino oscillation. Its `facts` are Super-Kamiokande's counts of up-going and
 down-going muon-like and e-like events (data, and the simulation without
 oscillation, `_mc`) at 25.5 kt·yr, the up-down asymmetry and its statistical
-uncertainty, the zenith-angle cuts and flight paths, and as `stages` the reported
-significances of five experiments. `more_than: true` marks a significance printed
-as a lower bound ("more than 6"); its quote must say so.
+uncertainty, the zenith-angle cuts and flight paths. Its `stages` are published
+checkpoints in time order (`date`, YYYY-MM), each on a `strand` (`atmospheric`,
+`solar` or `laboratory`). What grows is not a peak, so `sigma` is optional here: a
+checkpoint has `sigma`, or `measured`, a list of `{name, label, value, unit, plus,
+minus, quote}` (`syst_plus`, `syst_minus`, `theory` and its own `locator` where
+printed), and `exposure` (kt yr, growing) and `livedays`, each with `value`, `quote`
+and `locator`, where the paper prints them. Every number is held by its quote.
+`more_than: true` marks a significance printed as a lower bound ("more than 6");
+its quote must say so.
 
 **A37. A bound on the other copy of a mirrored neighbour (2026-12-24).** A
 mirrored layer of a model (A32) is drawn on both sides of z = 0, and `z0`/`z1`

@@ -650,7 +650,8 @@ same module.
 
 `models/discovery-higgs.json` (A36) is `data/atlas/models/discovery-higgs.json` as
 authored: the sourced `facts` and reported `stages` of "Watch a discovery grow"
-(`views/discovery.js`). Like the other files that are not detector models it is not
+(`views/discovery.js`). `models/discovery-oscillation.json` is the same for neutrino
+oscillation; no page reads it yet. Like the other files that are not detector models they are not
 in `models/index.json`.
 
 `models/powers-of-ten.json` (A34, `scale_stops.py`) is the lazy bundle of
