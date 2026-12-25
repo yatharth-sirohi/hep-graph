@@ -227,6 +227,53 @@ const PAPER = 10.6; // fb^-1 behind the paper's four-lepton table
     if (process.env.HEP_SAVE) await download.saveAs(process.env.HEP_SAVE);
   });
 
+  await record('the Z and the W: a few events, the published ones apart, and the chooser', async (open) => {
+    const page = await open('', DESKTOP, { route: '/atlas/view/discovery/z' });
+    assert.match(await page.title(), /^Watch a discovery grow: the Z boson/);
+    await page.click('#dc-paper');
+    assert.equal(await text(page, '#dc-lumi-text'), '131.0 nb\u207b\u00b9');
+    assert.ok(await z(page) > 5);
+    await waitQuery(page, 'df', '131');
+    await page.locator('#dc-nohiggs').check();
+    assert.ok(await z(page) < 5);
+    assert.match(await page.locator('.dc-svg').first().locator('.dc-stamp').textContent(), /Z switched off/);
+    assert.equal(await page.locator('#dc-reported tbody tr').count(), 2);
+    assert.equal(await page.locator('.dc-real-dot').count(), 13);
+    assert.doesNotMatch(await text(page, '#dc-reported'), /\u03c3/);
+    const enough = (await page.locator('#dc-enough tbody tr').allInnerTexts()).map((row) => row.replace(/\s+/g, ' '));
+    assert.equal(enough.length, 3);
+    assert.match(enough[1], /Z boson.*0\.03 4 8 /);
+    assert.match(enough[2], /W boson.*0\.2 6 4 3\./);
+    // The chooser goes on to the W, which starts clean; keyboard reaches it.
+    await page.locator('.dc-cases a', { hasText: 'W boson' }).focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => /W boson/.test(document.title) && document.querySelector('#dc-lumi-text')?.textContent.startsWith('0.0'));
+    assert.equal(await page.evaluate(() => window.location.pathname), '/atlas/view/discovery/w');
+    assert.equal(await page.locator('.dc-real-dot').count(), 10);
+    assert.equal(await page.locator('.dc-cases a[aria-current="page"]').innerText(), 'W boson (1983)');
+    await drag(page, 100);
+    assert.equal(await text(page, '#dc-lumi-text'), '100.0 nb\u207b\u00b9');
+    assert.ok(await z(page) > 5);
+  });
+
+  await record('the Z and the W on a phone, and axe', async (open) => {
+    assert.ok(axePath, 'axe-core is on NODE_PATH');
+    for (const [route, options] of [['/atlas/view/discovery/z', PHONE], ['/atlas/view/discovery/w', PHONE], ['/atlas/view/discovery/w', DESKTOP]]) {
+      const page = await open('?df=20', { ...options, reducedMotion: 'reduce' }, { route });
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+      assert.ok(await page.evaluate(() => {
+        const host = document.querySelector('#view-host');
+        return host.scrollWidth <= host.clientWidth;
+      }));
+      await page.evaluate(fs.readFileSync(axePath, 'utf8'));
+      const found = await page.evaluate(async () => (await window.axe.run(document.querySelector('#view-host'), {
+        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
+      })).violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`));
+      assert.deepEqual(found, []);
+      await page.context().close();
+    }
+  });
+
   await record('the list of things to do leads here', async (open) => {
     const page = await open('', DESKTOP, { route: '/atlas/view/activities', ready: false });
     await page.locator('a[data-activity="discovery"]').click();

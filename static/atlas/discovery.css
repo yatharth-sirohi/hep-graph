@@ -71,7 +71,8 @@
 .dc-enough h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
 .dc-enough p { margin: 0 0 var(--space-2); max-width: 75ch; }
 .dc-real h4 { margin: var(--space-3) 0 var(--space-1); }
-.dc-events { max-width: 560px; }
+.dc-events { display: block; width: 100%; height: auto; max-width: 420px; }
+.dc-events text { fill: currentColor; font-family: var(--font-ui); font-size: 13px; }
 .dc-real-dot { fill: var(--amber); }
 @media (max-width: 600px) {
   .dc-page > .dc-cases { order: -1; flex-wrap: nowrap; }

@@ -973,7 +973,13 @@ background counts in the four-lepton window, window, mass resolutions, data
 collected, Higgs mass) and the `stages`, the significances the experiments
 reported, each with `sigma`, a source, a quote and a locator (`expected` and
 `global_sigma` where printed). `models.py` checks it with the layer models'
-rules for sourced values. It is not a detector model either.
+rules for sourced values. It is not a detector model either. The same type holds `discovery-z` and
+`discovery-w` (/atlas/view/discovery/z and /w). Their 1983 papers print no
+significance, so a stage holds `events`, `values` (one published measurement for
+each event, with `values_label`, `values_quote`, `values_locator`), `lumi` in
+nb^-1 (a unit of `integrated_luminosity` since this amendment's extension) with
+`lumi_quote`, `background` and `result` as printed, each with its `_quote`, and
+no `sigma`.
 
 **A37. A bound on the other copy of a mirrored neighbour (2026-12-24).** A
 mirrored layer of a model (A32) is drawn on both sides of z = 0, and `z0`/`z1`

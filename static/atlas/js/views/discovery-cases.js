@@ -32,12 +32,12 @@ export function words(key, data, p) {
   if (key === 'w') {
     return {
       link: 'W boson (1983)', name: 'W', title: 'the W boson', unit: 'nb\u207b\u00b9', unitWords: 'inverse nanobarns',
-      made: 'electron', axis: 'Electron energy across the beam (GeV); shaded: the window', xStep: 10,
+      made: 'electron', axis: 'Electron ET (GeV); shaded: the window', xStep: 10,
       steps: [0, 2, 5, 10, 15, 20, 30, 45, 60, 80, 100], tableAt: [2, 5, 10, 20, 50, 100],
       paperName: 'the 1983 UA2 paper', paperRow: 'UA2', sourceWords: '1983 paper',
       off: 'No W (background only)',
       intro: (go) => `${go}, or drag \u201cData collected\u201d. The neutrino from a W escapes unseen, so there is no mass peak to draw. `
-        + 'Instead the plot shows the electron\u2019s energy across the beam, which piles up below half the W\u2019s mass. Then switch the W off, or try another run.',
+        + 'Instead the plot shows the electron\u2019s transverse energy (ET, its energy across the beam), which piles up below half the W\u2019s mass. Then switch the W off, or try another run.',
       left: [
         'One decay only: the W to an electron and a neutrino. The missing energy of the neutrino, which both experiments used, is not drawn.',
         `The signal is the paper\u2019s own expectation, about four events in ${p.lumi} nb\u207b\u00b9, all counted as falling in the window.`,

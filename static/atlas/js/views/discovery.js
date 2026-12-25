@@ -349,24 +349,29 @@ export async function mount(ctx) {
   // The published events of 1983, one dot each at its measured value: real, unlike the toy.
   function realEvents() {
     const across = (value) => 60 + ((value - p.lo) / (p.hi - p.lo)) * 290;
-    const rowHeight = 34;
-    const height = data.stages.length * rowHeight + 36;
-    const figure = s('svg', { class: 'dc-svg dc-events', viewBox: `0 0 360 ${height}`, role: 'img', 'aria-label': `The published events, one dot each, on the same scale as the histogram above. ${data.stages
-      .map((row) => `${row.experiment}, ${row.values_label}: ${row.values.join(', ')}.`).join(' ')}` });
-    data.stages.forEach((row, n) => {
-      const base = n * rowHeight + 22;
-      figure.append(s('text', { class: 'dc-small', x: 0, y: base + 4 }, row.experiment),
-        s('line', { class: 'dc-grid', x1: 60, x2: 350, y1: base, y2: base }));
-      const placed = [];
+    // Each dot is stacked on the ones it would touch; a row is as tall as its tallest stack.
+    const rows = data.stages.map((row) => {
+      const dots = [];
       for (const value of row.values) {
         const at = across(value);
-        const over = placed.filter((other) => Math.abs(other - at) < 7).length;
-        placed.push(at);
-        figure.append(s('circle', { class: 'dc-real-dot', cx: at, cy: base - 8 * over, r: 4 }));
+        let level = 0;
+        while (dots.some((dot) => dot.level === level && Math.abs(dot.at - at) < 9)) level += 1;
+        dots.push({ at, level });
       }
+      return { row, dots, height: 26 + 9 * Math.max(...dots.map((dot) => dot.level)) };
     });
+    const height = rows.reduce((total, one) => total + one.height, 0) + 24;
+    const figure = s('svg', { class: 'dc-events', viewBox: `0 0 360 ${height}`, role: 'img', 'aria-label': `The published events, one dot each, on the same scale as the histogram above. ${data.stages
+      .map((row) => `${row.experiment}, ${row.values_label}: ${row.values.join(', ')}.`).join(' ')}` });
+    let base = 0;
+    for (const one of rows) {
+      base += one.height;
+      figure.append(s('text', { x: 0, y: base + 4 }, one.row.experiment),
+        s('line', { class: 'dc-grid', x1: 60, x2: 350, y1: base, y2: base }),
+        ...one.dots.map((dot) => s('circle', { class: 'dc-real-dot', cx: dot.at, cy: base - 9 * dot.level, r: 4 })));
+    }
     for (let value = p.lo; value <= p.hi; value += c.xStep) {
-      figure.append(s('text', { class: 'dc-tick', x: across(value), y: height - 6, 'text-anchor': 'middle' }, String(value)));
+      figure.append(s('text', { x: across(value), y: height - 6, 'text-anchor': 'middle' }, String(value)));
     }
     return h('div', { id: 'dc-events' }, [
       h('h4', {}, 'The events themselves, as published (real data)'),
