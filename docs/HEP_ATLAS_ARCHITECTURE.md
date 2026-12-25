@@ -184,7 +184,8 @@ Not done, with what each would save (estimates, as served):
 
 - `atlas.json` is 27% of the first screen and was deliberately left whole. The modules
   of the first screen read about 30 of its 89 field names. A first-screen slice with only
-  those fields would be about 126 kB instead of 455 kB (some 330 kB less); moving only the
+  those fields would be about 126 kB, some 330 kB less than the whole file written the same
+  compact way (455 kB; the file as built is 466 kB); moving only the
   prose and specification fields (`summary`, `key_specs`, `specs`, `technology`,
   `subsystems`) to the bundle a record panel loads would save about 185 kB. Either
   changes the loader, every reader of a record and the bundle contract.
