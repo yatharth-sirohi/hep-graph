@@ -46,7 +46,15 @@
   "is_collider": true,
   "kind": "collider",
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "A history page, from the site of the SLD experiment at SLAC; the collider is closed.",
+      "sources": [
+        "src:dw-slc-alr-sld-page"
+      ],
+      "value": "https://www-sldnt.slac.stanford.edu/alr/slc.htm",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "Stanford Linear Collider",
   "notes": [

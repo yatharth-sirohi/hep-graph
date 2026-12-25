@@ -31,7 +31,15 @@
   "is_collider": false,
   "kind": "linac",
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-mesa"
+      ],
+      "value": "https://www.mesa.uni-mainz.de/eng/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "MESA (Mainz Energy-recovering Superconducting Accelerator)",
   "notes": [
@@ -45,7 +53,8 @@
   "sources": [
     "src:hadron2-mainz-mesa-page",
     "src:hadron2-mainz-prisma-mesa-source-news-2024",
-    "src:hadron2-p2-experiment-arxiv-2018"
+    "src:hadron2-p2-experiment-arxiv-2018",
+    "src:site-mesa"
   ],
   "specs": {
     "beam_energy": {
