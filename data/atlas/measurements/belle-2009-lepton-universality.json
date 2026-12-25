@@ -45,35 +45,19 @@
       "verified_at": "2026-12-22"
     },
     {
-      "as_written": "0.83",
       "confidence": "verified",
       "definition": "B → K*, all lepton-pair energies (q²)",
-      "key": "rkstar",
+      "draw": false,
+      "key": "rkstar-all",
       "kind": "value",
-      "locator": "arXiv:0904.0770, abstract of the paper (PDF)",
-      "note": "The arXiv listing abstract prints a systematic uncertainty of 0.05; the paper itself prints 0.08. Replaced by the 2019 analysis, which says it uses the full data sample, compared to this one.",
+      "locator": "arXiv:0904.0770, abstract of the paper (PDF), and the text on the full q² interval",
+      "note": "The arXiv listing abstract prints a systematic uncertainty of 0.05; the paper itself prints 0.08.",
       "panel": "rkstar",
-      "quote": "the muon to electron ratios RK ∗ = 0.83±0.17 ± 0.08 and RK = 1.03±0.19 ± 0.06, respectively.",
+      "quote": "the muon to electron ratios RK ∗ = 0.83±0.17 ± 0.08 ... The ratio for the full q 2 interval is RK ∗ = 0.75 ... where the deviation from unity is due to the photon pole",
       "series": "belle",
-      "superseded_by": "belle-2019-kstar-universality",
-      "tag": "all energies",
-      "uncertainties": [
-        {
-          "as_written": "0.17",
-          "minus": 0.17,
-          "plus": 0.17,
-          "type": "stat"
-        },
-        {
-          "as_written": "0.08",
-          "minus": 0.08,
-          "plus": 0.08,
-          "type": "syst"
-        }
-      ],
       "unit": "",
-      "value": 0.83,
-      "verified_at": "2026-12-22"
+      "verified_at": "2026-12-22",
+      "why_not": "Taken over all lepton-pair energies. There theory expects 0.75 for the K*, not one, says the paper, so the mark could not be compared with the band."
     }
   ],
   "result_id": null,

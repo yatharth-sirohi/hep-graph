@@ -125,7 +125,7 @@ MINIMUM = {
     "muon-g-2": {"value": 12, "precision": 12},
     "higgs-mass": {"main": 14},
     "w-mass": {"main": 20, "first": 8},
-    "lepton-universality": {"rk": 10, "rkstar": 7},
+    "lepton-universality": {"rk": 10, "rkstar": 6},
     "rare-kaon-decays": {"charged": 10, "neutral": 13},
     "sterile-neutrinos": {"electron": 12, "appearance": 19, "muon": 11},
 }
@@ -153,13 +153,11 @@ def test_the_electron_muon_ratios_keep_what_was_replaced_and_one_range(atlas):
     assert [later(s) for s in names] == names[1:] + [None]
     assert later("lhcb-2017-lepton-universality") == names[-1]
     assert later("belle-2009-lepton-universality") == "belle-2019-k-universality"
-    assert plots.successor(atlas.measurements["belle-2009-lepton-universality"],
-                           atlas.measurements["belle-2009-lepton-universality"]["points"][1],
-                           atlas.measurements) == "belle-2019-kstar-universality"
     assert later("lhcb-2021-isospin-universality") is None
     ratios = [(r["slug"], p) for r in atlas.measurements.values() if r["plot"] == "lepton-universality"
               for p in r["points"]]
-    assert {p["key"] for _, p in ratios if p.get("draw") is False} == {"rk-low", "rkstar-low", "rk-high"}
+    assert {p["key"] for _, p in ratios if p.get("draw") is False} == {
+        "rk-low", "rkstar-low", "rk-high", "rkstar-all"}     # over all energies theory expects 0.75 for R(K*), not one
     assert all(p["why_not"] for _, p in ratios if p.get("draw") is False)
     assert all(p["definition"] for _, p in ratios)          # each mark says which pair energies it used
 
