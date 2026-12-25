@@ -61,10 +61,14 @@ test('THE PUBLISHED CASE: sin^2 2theta13 = 0.092 +- 0.016 (stat) +- 0.005 (syst)
   near(fit.min, data.facts.published_chi2.value, 1, 'chi2 (4 degrees of freedom)');
   const got = model.evaluate();
   near(got.significance, data.facts.published_significance.value, 0.3, 'sigma');
-  // R = 0.940 +- 0.011 +- 0.004; within the statistical error
-  near(got.ratio.measured, data.facts.published_ratio.value, 0.006, 'R');
+  // R = 0.940 +- 0.011 +- 0.004.  By hand: the halls have 0.9836, 0.9865 and 0.9274 of the expected
+  // events; with 0.248 of EH1 and 0.752 of EH2, 0.9274 / 0.9858 = 0.9408.
+  near(got.ratio.measured, data.facts.published_ratio.value, 0.0015, 'R');
+  near(got.ratio.nearWeights.EH1, 0.248, 0.001);
+  // so weighted, 4% of one core's uncertainty is left; the paper finds 5%
+  near(got.ratio.reactorResidual, data.facts.residual_reactor.value / 100, 0.015, 'reactor residual');
   near(got.ratio.predicted, got.ratio.measured, 0.004, 'R predicted at 0.092');
-  near(got.ratio.error, 0.011, 0.002, 'R error');
+  near(got.ratio.error, Math.hypot(data.facts.published_ratio.stat, data.facts.published_ratio.syst), 0.001, 'R error');
   near(got.curve.find(p => Math.abs(p.s2 - 0.092) < 1e-9).delta, got.deltaAtS2, 1e-9);
   near(got.deltaAtS2, ((0.092 - fit.best) / fit.error) ** 2, 0.001);
 });
@@ -86,6 +90,8 @@ test('near detectors: the flux uncertainty cancels with them and swallows the si
   assert.equal(model.evaluate({ near: false }).centralIndependent, false);
   assert.equal(model.evaluate({ near: false, days: 100 }).centralIndependent, true);
   assert.equal(model.evaluate({ near: false }).detectors.filter(d => d.used).length, 3);
+  // flux known and 3000 days, the far hall alone still has its six cores: 0.8% x 0.413 = 0.33%
+  assert.ok(model.ratio({ near: false, flux: 0, days: 3000 }).error > 0.0033 * 0.92);
   near(model.ratio({ near: false }).error / model.ratio({ near: false }).measured, Math.hypot(0.03, 0.0103), 0.002);
 });
 
@@ -111,6 +117,10 @@ test('projections scale: statistics as 1/sqrt(days), systematics stay', () => {
   const far = days => model.evaluate({ days }).detectors[3];
   near(far(200).predicted / far(100).predicted, 2, 1e-9);
   near(far(110).background / far(55).background, 2, 1e-9);
+  near(far(110).expected, 2 * 3566.5, 1e-6); // Table II's own exposure is the 55 days
+  // the far hall alone at 55 days: root of its 10416 candidates (signal and background both
+  // fluctuate) over 10675.4 expected times <sin^2> 0.769
+  near(model.fit({ near: false, flux: 0 }).stat, Math.sqrt(10416) / (10675.4 * 0.769), 1e-4);
 });
 
 test('the mass splitting moves the answer as the oscillation phase says', () => {

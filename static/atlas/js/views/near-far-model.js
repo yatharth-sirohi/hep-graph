@@ -45,13 +45,22 @@
 // is 0.037 against 0.005, and at 1000 days the totals are 6 times apart. Say it that way.
 // Systematic and statistical parts with near detectors are equal at about 600 days.
 //
+// Projections keep the background rates, their uncertainties and the 0.2% and 0.8% as they were in
+// 2012, and six detectors. A longer run in fact measures its backgrounds better and Daya Bay added
+// two detectors and the energy spectrum, so the floor at long exposure is that of the 2012 analysis,
+// not what the experiment reached. The page must say so beside the long projections.
+//
 // Left out: the energy spectrum and its shape information, background correlations between halls,
 // the uncertainty of dm2 and theta12, the detector response, the reactors' time history.
 //
 // How far the published case is from the paper, and why: best s2 = 0.093 against 0.092, statistical
-// error 0.0167 against 0.016, chi^2 = 3.9 against 4.26 for 4 degrees of freedom, far/near 0.942
-// against 0.940, no oscillation excluded by 5.2 sigma (paper 5.2). The differences come from the
-// constant, equal reactor power, the one distance per reactor pair and the fission fractions.
+// error 0.0164 against 0.016, systematic 0.0053 against 0.005, chi^2 = 3.9 against 4.26 for 4 degrees
+// of freedom, far/near 0.941 against 0.940, no oscillation excluded by 5.3 sigma (paper 5.2). The main
+// known cause is the constant, equal reactor power: Ling Ao cores were off for part of the run (the
+// paper's Fig. 3), and lowering one pair's power by a fifth here moves s2 by 0.001 to 0.002 and chi^2 by
+// 0.1 to 0.2. The fission fractions matter less (under 0.0005). The far/near ratio needs no distance
+// but the weights of the two near halls: chosen, as in the paper, so that the reactors cancel. What is
+// left of one core's uncertainty is then 4% (the paper finds 5%).
 // The paper's fit leaves the normalization free; a 3% flux uncertainty here changes s2 by less
 // than 0.0003, which is the point of the near detectors.
 
@@ -89,7 +98,7 @@ export function normalize(data, inputs = {}) {
 }
 
 // The interaction spectrum: emitted flux (all four fissioning isotopes) times the inverse beta
-// decay cross section, sigma proportional to E_e p_e with E_e = E - (M_n - M_p).  Weights sum to 1.
+// decay cross section (facts.ibd_cross_section), sigma proportional to E_e p_e with E_e = E - (M_n - M_p).  Weights sum to 1.
 export function spectrumWeights(data, bins = BINS) {
   const f = data.facts;
   const me = f.electron_mass.value, mp = f.proton_mass.value, mn = f.neutron_mass.value;
@@ -273,20 +282,34 @@ export function createModel(data) {
     return { ...total, stat, syst: Math.sqrt(Math.max(0, total.error ** 2 - stat ** 2)), mode: s.mode };
   }
 
-  // The far/near ratio: far signal over expected, divided by the same for the near hall.  With the
-  // near detectors off it is only the first, and carries the flux uncertainty.
+  // The weight of EH1 (EH2 has the rest) with which the two near halls together see the six cores
+  // most nearly as the far hall does, and the length of what is left of the cores' shares.
+  const cores = HALLS.map(hall => omega[list.findIndex(d => d.hall === hall)]);
+  const apart = cores[0].map((v, c) => v - cores[1][c]);
+  const weight = dot(cores[2].map((v, c) => v - cores[1][c]), apart) / dot(apart, apart);
+  const residual = Math.hypot(...cores[2].map((v, c) => v - weight * cores[0][c] - (1 - weight) * cores[1][c]));
+
+  // The far/near ratio: far signal over expected, divided by the weighted mean of the same for the
+  // near halls.  With the near detectors off it is only the first, and carries the flux uncertainty
+  // and the cores' own.
   function ratio(s) {
     const rows = setup({ ...s, near: true });
-    const far = rows.filter(row => !list[row.i].near), near = rows.filter(row => list[row.i].near);
+    const [eh1, eh2, far] = HALLS.map(hall => rows.filter(row => row.hall === hall));
     const sum = (set, of) => set.reduce((a, row) => a + of(row), 0);
     const over = (set, of) => sum(set, of) / sum(set, row => row.expected);
     const predicted = row => row.expected * survival(row.hall, s.truth, s.dm2);
     const variance = set => (sum(set, row => row.signal + row.background)
       + sum(set, row => row.backgroundError ** 2 + (row.signal * s.det) ** 2)) / sum(set, row => row.signal) ** 2;
-    const measured = over(far, row => row.signal) / (s.near ? over(near, row => row.signal) : 1);
+    const mean = of => weight * over(eh1, of) + (1 - weight) * over(eh2, of);
+    const signal = row => row.signal;
+    const measured = over(far, signal) / (s.near ? mean(signal) : 1);
+    const part = (set, w) => (w * over(set, signal) / mean(signal)) ** 2 * variance(set);
+    const reactor = s.near ? residual : Math.hypot(...cores[2]);
     return {
-      measured, predicted: over(far, predicted) / (s.near ? over(near, predicted) : 1),
-      error: measured * Math.sqrt(variance(far) + (s.near ? variance(near) : s.flux ** 2)),
+      measured, predicted: over(far, predicted) / (s.near ? mean(predicted) : 1),
+      error: measured * Math.sqrt(variance(far) + (reactor * s.reactor) ** 2
+        + (s.near ? part(eh1, weight) + part(eh2, 1 - weight) : s.flux ** 2)),
+      nearWeights: s.near ? { EH1: weight, EH2: 1 - weight } : null, reactorResidual: reactor,
     };
   }
 
@@ -358,7 +381,8 @@ export function downloadRows(data, inputs = {}, model = createModel(data)) {
     row('output', 'error_statistical', got.fit.stat, '', note), row('output', 'error_systematic', got.fit.syst, '', note),
     row('output', 'chi2_min', got.fit.min, '', note),
     row('output', i.near ? 'far_near_ratio_measured' : 'far_expected_ratio_measured', got.ratio.measured, '',
-      { note: got.mode === 'data' ? label : 'made from the prediction: ' + label }),
+      { note: got.mode !== 'data' ? 'made from the prediction: ' + label
+        : i.near ? label : label + '; Table II\'s expected counts were already normalized with all six detectors' }),
     row('output', i.near ? 'far_near_ratio_predicted' : 'far_expected_ratio_predicted', got.ratio.predicted),
     row('output', 'ratio_error', got.ratio.error),
   );

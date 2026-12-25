@@ -184,7 +184,7 @@
       "confidence": "verified",
       "locator": "arXiv:1508.04233, Table II, flux-weighted average fission fractions of the near halls (235U, 238U, 239Pu, 241Pu)",
       "note": "From the later 217-day data set; the 2012 paper does not print its fission fractions.",
-      "quote": "Pu : 241Pu 0.586 : 0.076 : 0.288 : 0.050",
+      "quote": "0.586 : 0.076 : 0.288 : 0.050",
       "sources": [
         "src:daya-bay-flux-2015"
       ],
@@ -209,6 +209,20 @@
       ],
       "unit": "%",
       "value": 3,
+      "verified_at": "2026-12-22"
+    },
+    "ibd_cross_section": {
+      "confidence": "verified",
+      "dimension": "coefficient",
+      "display": "0.0952 × (E_e p_e / 1 MeV²) × 10⁻⁴² cm²",
+      "locator": "arXiv:hep-ph/9903554, introduction, the zeroth-order total cross section (typeset fraction written on one line)",
+      "note": "Only the shape, E_e times p_e, enters the model: the coefficient cancels when the spectrum is normalized.",
+      "quote": "σtot = 0.0952 (Ee pe / 1 MeV2) × 10−42 cm2",
+      "sources": [
+        "src:vogel-beacom-ibd-1999"
+      ],
+      "unit": "",
+      "value": 0.0952,
       "verified_at": "2026-12-22"
     },
     "ibd_offset": {
@@ -353,6 +367,20 @@
       ],
       "unit": "%",
       "value": 0.8,
+      "verified_at": "2026-12-22"
+    },
+    "residual_reactor": {
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "5%",
+      "locator": "arXiv:1203.1669, after the far-to-expected ratio R",
+      "note": "A share of the uncorrelated uncertainty of one core. Comparison value: the fit does not use it.",
+      "quote": "the residual reactor-related uncertainties were\nfound to be 5% of the uncorrelated uncertainty of a single\ncore",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "%",
+      "value": 5,
       "verified_at": "2026-12-22"
     },
     "sin2_2th12": {

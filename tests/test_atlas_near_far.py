@@ -34,7 +34,7 @@ def rules(record):
 def test_the_file_is_clean_and_every_value_is_sourced(atlas, record):
     reader = models._read(atlas, "near-far")
     assert reader.problems == []
-    # 29 facts, the fission fractions, 10 rows of Table II, 3 of distances, 24 coefficients
+    # 22 facts, the fission fractions, 10 rows of Table II, 3 of distances, 24 coefficients
     assert len(reader.sourced) == len(models.NEAR_FAR_FACTS) + 1 + 10 + 3 + 24
     for tokens, node in reader.sourced:
         assert node["quote"] and node["locator"], tokens

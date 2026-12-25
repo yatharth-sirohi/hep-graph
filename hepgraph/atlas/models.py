@@ -2216,11 +2216,13 @@ def _discovery(record: dict) -> _Reader:
 NEAR_FAR_SLUG = 'near-far'
 NEAR_FAR_FACTS = {  # name: (dimension, units)
     **{name: ('coefficient', ('',)) for name in ('phase_constant', 'sin2_2th12', 'published_ratio',
-                                                 'published_sin2', 'published_significance', 'published_chi2')},
+                                                 'published_sin2', 'published_significance', 'published_chi2',
+                                                 'ibd_cross_section')},
     **{name: ('mass_squared', ('eV^2',)) for name in ('dm2_31', 'dm2_21')},
     **{name: ('mass_energy', ('MeV/c^2',)) for name in ('electron_mass', 'proton_mass', 'neutron_mass')},
     **{name: ('energy', ('MeV',)) for name in ('ibd_offset', 'spectrum_end')},
-    **{name: ('fraction', ('%',)) for name in ('reactor_uncorrelated', 'detector_uncorrelated', 'flux_correlated')},
+    **{name: ('fraction', ('%',)) for name in ('reactor_uncorrelated', 'detector_uncorrelated', 'flux_correlated',
+                                             'residual_reactor')},
     **{f'baseline_eh{n}': ('length', ('m',)) for n in (1, 2, 3)},
     'published_days': ('time', ('d',)),
 }
