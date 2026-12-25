@@ -1,0 +1,81 @@
+{
+  "configuration": {
+    "sources": [
+      "src:sensei-new-skipper-ccd-2020-arxiv"
+    ],
+    "text": "The single science-grade Skipper-CCD used for the results published in 2020; later SENSEI runs use other numbers of CCDs."
+  },
+  "detector_id": "detector:sensei",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the CCD"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.329 cm",
+          "locator": "arXiv:2004.11378, section on the new Skipper-CCD detectors",
+          "note": "Short side of the active area.",
+          "quote": "an active area of 9.216 cm × 1.329 cm, a thickness of 675 µm",
+          "sources": [
+            "src:sensei-new-skipper-ccd-2020-arxiv"
+          ],
+          "unit": "cm",
+          "value": 1.329,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "675 µm",
+          "locator": "arXiv:2004.11378, section on the new Skipper-CCD detectors",
+          "note": "Thickness of the silicon, printed as 675 µm.",
+          "quote": "an active area of 9.216 cm × 1.329 cm, a thickness of 675 µm",
+          "sources": [
+            "src:sensei-new-skipper-ccd-2020-arxiv"
+          ],
+          "unit": "mm",
+          "value": 0.675,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "9.216 cm",
+          "locator": "arXiv:2004.11378, section on the new Skipper-CCD detectors",
+          "note": "Long side of the active area.",
+          "quote": "an active area of 9.216 cm × 1.329 cm, a thickness of 675 µm",
+          "sources": [
+            "src:sensei-new-skipper-ccd-2020-arxiv"
+          ],
+          "unit": "cm",
+          "value": 9.216,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "ccd",
+      "name": "Skipper-CCD (active silicon)",
+      "role": "target_volume",
+      "shape": "box",
+      "what": "A thin slab of silicon whose pixels count the single electrons that a dark matter particle could knock loose."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Readout electronics, vacuum vessel, cooling and lead shield",
+      "reason": "This outline shows the silicon sensor only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "sensei",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

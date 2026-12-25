@@ -1,0 +1,67 @@
+{
+  "configuration": {
+    "sources": [
+      "src:colliders2-siddharta-kaonic-hydrogen-arxiv"
+    ],
+    "text": "One part, not the whole detector: the gas target cell of the 2011 kaonic hydrogen measurement."
+  },
+  "detector_id": "detector:siddharta",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the target cell"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "13.7 cm",
+          "locator": "arXiv:1105.3090, description of the setup",
+          "note": "Diameter of the target cell.",
+          "quote": "The cylindrical target cell, 13.7 cm in diameter and 15.5 cm high, was located just above the degrader inside the vacuum chamber.",
+          "sources": [
+            "src:colliders2-siddharta-kaonic-hydrogen-arxiv"
+          ],
+          "unit": "cm",
+          "value": 13.7,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "15.5 cm",
+          "locator": "arXiv:1105.3090, description of the setup",
+          "note": "Height of the target cell.",
+          "quote": "The cylindrical target cell, 13.7 cm in diameter and 15.5 cm high, was located just above the degrader inside the vacuum chamber.",
+          "sources": [
+            "src:colliders2-siddharta-kaonic-hydrogen-arxiv"
+          ],
+          "unit": "cm",
+          "value": 15.5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "target-cell",
+      "name": "Gas target cell",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "Holds the cold gas in which stopped kaons form atoms that give off X-rays."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Silicon drift detectors, kaon counters, degrader and vacuum chamber",
+      "reason": "This outline shows the target cell only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "siddharta",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

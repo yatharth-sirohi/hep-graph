@@ -1,0 +1,67 @@
+{
+  "configuration": {
+    "sources": [
+      "src:c2-de-sdss-instruments-page"
+    ],
+    "text": "One part, not the whole detector: the 2.5 m telescope aperture, drawn as a drum as wide as the mirror."
+  },
+  "detector_id": "detector:sdss-2-5m-telescope",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the mirror, on the ground"
+  },
+  "layers": [
+    {
+      "dims": {
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.5 m",
+          "locator": "sdss.org 'Instruments' page",
+          "note": "Primary mirror aperture.",
+          "quote": "The SDSS uses a dedicated 2.5-m f/5 modified Ritchey-Chrétien altitude-azimuth telescope",
+          "sources": [
+            "src:c2-de-sdss-instruments-page"
+          ],
+          "unit": "m",
+          "value": 2.5,
+          "verified_at": "2026-12-22"
+        },
+        "units": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "1",
+          "locator": "sdss.org 'Instruments' page",
+          "note": "One telescope: the page speaks of one dedicated telescope.",
+          "quote": "The SDSS uses a dedicated 2.5-m f/5 modified Ritchey-Chrétien altitude-azimuth telescope",
+          "sources": [
+            "src:c2-de-sdss-instruments-page"
+          ],
+          "unit": "",
+          "value": 1,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "mirror",
+      "name": "2.5 m telescope mirror",
+      "role": "detector_units",
+      "shape": "surface_array",
+      "unit_word": "telescopes",
+      "what": "Gathers light from the sky for the survey's camera and spectrographs."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Mount, secondary mirror, camera, spectrographs, wind baffle and enclosure",
+      "reason": "No overall size of the telescope is used here; only the mirror's width is drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "sdss-2-5m-telescope",
+  "template": "surface-array",
+  "type": "detector_model"
+}
