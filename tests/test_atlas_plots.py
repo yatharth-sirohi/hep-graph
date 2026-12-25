@@ -555,7 +555,7 @@ def test_a_later_file_replaces_only_the_series_it_reports(records):
     assert "measurement-superseded" in rules(records)
     old.update(superseded_by="test-mo")
     old["points"][1]["superseded_by"] = "test-se"
-    bundle = plots.build_bundles(context(records), drafts=True)["plots/higgs-mass.json"]
+    bundle = plots.unpack(plots.build_bundles(context(records), drafts=True)["plots/higgs-mass.json"])
     drawn = {p["id"]: p["superseded_by"] for p in bundle["panels"][0]["points"] if p["from"] == "test-old"}
     assert drawn == {"test-old#k0": "test-mo", "test-old#k1": "test-se"}
 
@@ -635,16 +635,17 @@ def drafts(atlas):
 
 
 def plot_bundles(bundles):
-    """Each plot put together again: a plot with several panels is written as one file for
+    """Each plot put together again, with the fields the page fills in: a plot with several panels is written as one file for
     the definition and one for each panel."""
     found = {}
     for path, b in bundles.items():
         if path == "plots/index.json" or "panels" not in b:
             continue
+        b = plots.unpack(b)
         panels, papers = [], dict(b["papers"])
         for one in b["panels"]:
             if "bundle" in one:
-                part = bundles[one["bundle"]]
+                part = plots.unpack(bundles[one["bundle"]])
                 papers.update(part["papers"])
                 one = part["panel"]
             panels.append(one)
@@ -702,9 +703,11 @@ def test_a_plot_with_several_panels_is_one_file_a_panel(atlas, drafts):
         assert row["bundle"] == f"plots/neutrino-mixing--{row['id']}.json"
         one = part["panel"]
         assert one["id"] == row["id"]
-        assert {p["panel"] for p in one["points"] + one["not_drawn"]} <= {row["id"]}
+        authored = {f"{slug}#{p['key']}": p["panel"] for slug, record in atlas.measurements.items()
+                    for p in record["points"] if record["plot"] == "neutrino-mixing"}
+        assert {authored[p["id"]] for p in one["points"] + one["not_drawn"]} <= {row["id"]}
         assert row["counts"] == {"points": len(one["points"]), "not_drawn": len(one["not_drawn"])}
-        assert set(part["papers"]) == {p["from"] for p in one["points"] + one["not_drawn"]}
+        assert set(part["papers"]) == {p["id"].split("#")[0] for p in one["points"] + one["not_drawn"]}
     single = drafts["plots/double-beta-decay.json"]["panels"][0]
     assert single["points"] and "bundle" not in single
 
@@ -744,7 +747,7 @@ def test_a_row_not_drawn_is_listed_apart(records):
 
 def test_wimp_bundle_equals_the_limits_files(atlas, drafts):
     limits = build.build_limits_bundles(context(atlas))["limits/wimp-si.json"]["curves"]
-    bundle = drafts["plots/wimp-si.json"]
+    bundle = plots.unpack(drafts["plots/wimp-si.json"])
     assert bundle["full_page"] == "limits/wimp-si"
     points = {p["from"]: p for p in bundle["panels"][0]["points"]}
     assert sorted(points) == sorted(row["slug"] for row in limits) and len(points) == 9
@@ -842,3 +845,59 @@ def test_a_doi_with_a_space_is_refused_and_none_is_shipped():
         assert not doi or " " not in doi.strip(), path.name
     source = (ROOT / "hepgraph" / "atlas" / "validate.py").read_text(encoding="utf-8")
     assert "'source-doi-space'" in source
+
+
+def test_a_written_bundle_holds_all_but_what_the_page_never_reads(atlas, drafts):
+    """`unpack` gives back every field of every point and paper, but the empty ones and those
+    named as never read; so a field an author adds reaches the page unless it is named there."""
+    def kept(row, unread):
+        return {k: v for k, v in row.items() if v is not None and k not in unread}
+
+    compared = 0
+    for slug, plot in atlas.plots.items():
+        for path, whole in plots._files(plots._bundle(atlas, slug, plot)).items():
+            back = plots.unpack(drafts[path])
+            papers = {name: {**kept(row, plots.UNREAD_PAPER_KEYS),
+                             "sources": [kept(s, ("publisher",)) for s in row["sources"]]}
+                      for name, row in whole["papers"].items()}
+            assert {n: {**p, "sources": [kept(s, ()) for s in p["sources"]]}
+                    for n, p in back["papers"].items()} == papers, path
+            pairs = [(whole["panel"], back["panel"])] if "panel" in whole else zip(whole["panels"], back["panels"])
+            for one, other in pairs:
+                for name in ("points", "not_drawn"):
+                    unread = plots.UNREAD_POINT_KEYS + (plots.UNREAD_NOT_DRAWN_KEYS if name == "not_drawn" else ())
+                    assert len(one.get(name, [])) == len(other.get(name, []))
+                    for full, got in zip(one.get(name, []), other.get(name, [])):
+                        want = kept(full, unread)
+                        if name == "not_drawn":
+                            want["bar_from"] = "none"
+                        if "level" in want:
+                            want["level"] = kept(want["level"], ("method",))
+                        if "conversion" in want:
+                            want["conversion"] = plots._shown_conversion(want["conversion"])
+                        assert got == want, full["id"]
+                        compared += 1
+    assert compared > 300
+
+
+def test_a_written_bundle_repeats_nothing_the_page_can_fill_in(records):
+    """What follows from the rest of the file is not written; what differs is."""
+    record = records.measurements[DAYA]
+    first = record["points"][0]
+    record["points"] += [{**first, "key": "other", "confidence": "approximate"},
+                         {**first, "key": "not", "draw": False, "why_not": "A test.", "note": "n"}]
+    built = lambda: plots.build_bundles(context(records), drafts=True)["plots/neutrino-mixing--theta13.json"]  # noqa: E731
+    part = built()
+    other, plain = part["panel"]["points"]                         # one date: in the order of their ids
+    assert not {"from", "key", "unit", "confidence", "sources", "superseded_by", *plots.UNREAD_POINT_KEYS} & set(plain)
+    assert other["confidence"] == "approximate"
+    assert set(part["panel"]["not_drawn"][0]) == {
+        "id", "series", "year", "as_written", "quote", "locator", "draw", "why_not"}
+    paper = part["papers"][DAYA]
+    assert not {"role", *plots.UNREAD_PAPER_KEYS} & set(paper)
+    assert paper["sources"] == ["src:plots-daya-bay-2016"]         # an id alone: the paper itself
+    record["points"][1]["sources"] = ["src:prospect-prl-2018-first-search"]     # now the paper has two
+    part = built()
+    assert [p["sources"] for p in part["panel"]["points"]] == [
+        ["src:prospect-prl-2018-first-search"], ["src:plots-daya-bay-2016"]]
+    assert part["papers"][DAYA]["sources"][1]["title"] and part["papers"][DAYA]["sources"][1]["url"]

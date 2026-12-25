@@ -1040,6 +1040,94 @@ def _files(bundle: dict) -> dict[str, dict]:
     return {f'plots/{slug}.json': {**bundle, 'panels': panels, 'papers': {}}, **found}
 
 
+# What the page never reads stays in `data/atlas/`; `pack` leaves it out of the files.
+UNREAD_POINT_KEYS = ('panel', 'verified_at', 'includes_data_of', 'includes_quote', 'includes_locator')
+# Of a row that is not drawn the page shows the printed number, the quote and why (`why_not`).
+UNREAD_NOT_DRAWN_KEYS = ('kind', 'level', 'excluded', 'side', 'definition', 'note', 'value', 'lo', 'hi', 'x', 'y',
+                         'uncertainties')
+UNREAD_PAPER_KEYS = ('date_quote', 'date_locator', 'result_text')
+CONVERSION_INPUTS_SHOWN = ('factor', 'mass')
+
+
+def _shown_conversion(conversion: dict) -> dict:
+    """The rule of a conversion and the inputs its words name (plot-model.js `conversionText`)."""
+    if 'rule' not in conversion:                        # a plane point: one conversion an axis
+        return {axis: _shown_conversion(one) for axis, one in conversion.items() if isinstance(one, dict)}
+    inputs = {k: v for k, v in (conversion.get('inputs') or {}).items() if k in CONVERSION_INPUTS_SHOWN}
+    return {'rule': conversion['rule'], **({'inputs': inputs} if inputs else {})}
+
+
+def _own_source(paper: dict) -> dict:
+    """The title and link of a source that is the paper itself."""
+    ids = paper.get('paper') or {}
+    return {'title': ids.get('title'), 'url': f'https://arxiv.org/abs/{ids.get("arxiv")}'}
+
+
+def _point_defaults(point_id: str, panel: dict, paper: dict) -> dict:
+    slug, _, key = point_id.partition('#')
+    return {'from': slug, 'key': key, 'unit': (panel.get('y') or {}).get('unit'), 'confidence': 'verified',
+            'bar_from': 'none', 'sources': [s['id'] for s in paper.get('sources') or []]}
+
+
+def _pack_point(point: dict, panel: dict, paper: dict) -> dict:
+    unread = UNREAD_POINT_KEYS if _drawn(point) else UNREAD_POINT_KEYS + UNREAD_NOT_DRAWN_KEYS
+    row = {k: v for k, v in point.items() if v is not None and k not in unread}
+    if 'conversion' in row:
+        row['conversion'] = _shown_conversion(row['conversion'])
+    if isinstance(row.get('level'), dict):
+        row['level'] = {k: v for k, v in row['level'].items() if k != 'method'}
+    defaults = _point_defaults(point['id'], panel, paper)
+    return {k: v for k, v in row.items() if k not in defaults or v != defaults[k]}
+
+
+def _pack_paper(paper: dict) -> dict:
+    own = _own_source(paper)
+    sources = []
+    for source in paper['sources']:
+        row = {k: v for k, v in source.items() if k != 'publisher' and (k not in own or v != own[k])}
+        sources.append(row if len(row) > 1 else row['id'])
+    row = {k: v for k, v in paper.items() if v is not None and k not in UNREAD_PAPER_KEYS}
+    if row.get('role') == 'data':
+        del row['role']
+    return {**row, 'sources': sources}
+
+
+def _each_panel(bundle: dict, change) -> dict:
+    """The file with `change(panel)` in place of each panel that holds points."""
+    if 'panel' in bundle:
+        return {**bundle, 'panel': change(bundle['panel'])}
+    return {**bundle, 'panels': [change(p) if 'points' in p else p for p in bundle['panels']]}
+
+
+def pack(bundle: dict) -> dict:
+    """One plot file as it is written: without the fields the page never reads, and without
+    those it can fill in itself (docs/HEP_ATLAS_BUNDLES.md lists both).  `unpack` here and
+    `filledBundle` in plot-model.js fill them in again; the three change together."""
+    papers = bundle['papers']
+
+    def packed(panel):
+        return {**panel, **{name: [_pack_point(p, panel, papers[p['from']]) for p in panel[name]]
+                            for name in ('points', 'not_drawn')}}
+
+    return {**_each_panel(bundle, packed), 'papers': {slug: _pack_paper(row) for slug, row in papers.items()}}
+
+
+def unpack(bundle: dict) -> dict:
+    """A written plot file with the filled-in fields back: `pack` undone, but for what the
+    page never reads and the empty (null) fields."""
+    papers = {}
+    for slug, row in bundle['papers'].items():
+        own = _own_source(row)
+        papers[slug] = {'role': 'data', **row, 'sources': [
+            {**own, **(source if isinstance(source, dict) else {'id': source})} for source in row['sources']]}
+
+    def filled(panel):
+        return {**panel, **{name: [{**_point_defaults(p['id'], panel, papers[p['id'].partition('#')[0]]), **p}
+                                   for p in panel[name]] for name in ('points', 'not_drawn')}}
+
+    return {**_each_panel(bundle, filled), 'papers': papers}
+
+
 def build_bundles(ctx, *, drafts: bool = False) -> dict[str, dict]:
     """Bundle path (`plots/<plot>.json`, `plots/<plot>--<panel>.json` for a plot with several
     panels, `plots/index.json`) -> bundle.  Draft plots are written only when `drafts` is true;
@@ -1055,7 +1143,7 @@ def build_bundles(ctx, *, drafts: bool = False) -> dict[str, dict]:
     links: dict[str, dict[str, list[str]]] = {'experiments': {}, 'results': {}}
     for slug, plot in plots:
         bundle = _bundle(atlas, slug, plot)
-        bundles.update(_files(bundle))
+        bundles.update({path: pack(file) for path, file in _files(bundle).items()})
         if plot.get('adapter'):
             continue                            # limits-rows.js already links the WIMP plot
         rows.append({'slug': slug, 'title': plot.get('title'), 'description': plot.get('description'),

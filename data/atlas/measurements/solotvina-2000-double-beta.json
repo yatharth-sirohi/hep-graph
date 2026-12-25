@@ -1,0 +1,56 @@
+{
+  "date": "2000-03-01",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:nucl-ex/0003001, submission history",
+  "date_quote": "Submitted on 1 Mar 2000 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Solotvina",
+  "label": "Solotvina, cadmium-116 (2000)",
+  "paper": {
+    "arxiv": "nucl-ex/0003001",
+    "doi": "10.1103/PhysRevC.62.045501",
+    "journal": "Phys.Rev.C62:045501,2000",
+    "title": "New results of 116Cd double beta decay study with 116CdWO4 scintillators"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "0.7",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+23
+        },
+        "note": "The paper prints 0.7(2.5)*10**23 y: the 90% value, then the 68% value.",
+        "rule": "scale"
+      },
+      "definition": "Cadmium-116",
+      "key": "cd116",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:nucl-ex/0003001, abstract",
+      "panel": "main",
+      "quote": "The T{1/2} limits for neutrinoless 2-beta decay of 116Cd are set as T{1/2} >= 0.7(2.5)*10**23 y at 90%(68%) C.L. for transition to ground state of 116Sn",
+      "run": "116Cd",
+      "series": "other",
+      "side": "lower",
+      "unit": "yr",
+      "value": 7e+22,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Solotvina ¹¹⁶Cd 2000",
+  "slug": "solotvina-2000-double-beta",
+  "sources": [
+    "src:plots-solotvina-2000"
+  ],
+  "superseded_by": "solotvina-2003-double-beta",
+  "type": "measurement"
+}

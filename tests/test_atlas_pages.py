@@ -268,7 +268,7 @@ def test_a_plot_page_says_how_many_papers_its_values_come_from():
         papers = set()
         for panel in plot['panels']:
             full = json.loads((GENERATED / panel['bundle']).read_text())['panel'] if 'bundle' in panel else panel
-            papers |= {point['from'] for point in full['points']}
+            papers |= {point['id'].split('#')[0] for point in full['points']}
         assert papers and listed[f'view/plot/{row["slug"]}'][1].endswith(
             f' Results from {len(papers)} paper{"" if len(papers) == 1 else "s"}, each cited.')
 

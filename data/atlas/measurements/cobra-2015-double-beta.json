@@ -1,0 +1,49 @@
+{
+  "date": "2015-09-14",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1509.04113, submission history",
+  "date_quote": "Submitted on 14 Sep 2015 (v1)",
+  "experiment_id": null,
+  "experiment_name": "COBRA",
+  "label": "COBRA demonstrator (2015)",
+  "paper": {
+    "arxiv": "1509.04113",
+    "doi": "10.1103/PhysRevC.94.024603",
+    "journal": "Phys. Rev. C 94, 024603 (2016)",
+    "title": "Results of a search for neutrinoless double-beta decay using the COBRA demonstrator"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "1.6\\cdot10^{21}",
+      "confidence": "verified",
+      "definition": "Cadmium-114",
+      "key": "cd114",
+      "kind": "limit",
+      "level": {
+        "display": "90% CI",
+        "method": "bayesian",
+        "value": 0.9
+      },
+      "locator": "arXiv:1509.04113, abstract",
+      "panel": "main",
+      "quote": "Therefore, the following half-life limits at 90% credibility are set: $T_{1/2}^{0ν}>1.6\\cdot10^{21}\\,$yr ($^{114}$Cd), $T_{1/2}^{0ν}>1.9\\cdot10^{21}\\,$yr",
+      "run": "114Cd",
+      "series": "other",
+      "side": "lower",
+      "unit": "yr",
+      "value": 1.6e+21,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "COBRA ¹¹⁴Cd 2015",
+  "slug": "cobra-2015-double-beta",
+  "sources": [
+    "src:plots-cobra-2015"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
