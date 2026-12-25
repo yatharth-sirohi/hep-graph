@@ -1,0 +1,79 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "distinct_from": [],
+  "formation": {
+    "confidence": "uncertain",
+    "locator": "reference list: D. J. Bird et al., Ap. J. 424, 491 (1994)",
+    "note": "No source consulted states a formation date.",
+    "quote": null,
+    "sources": [
+      "src:collab-fe-epnt06-2007"
+    ],
+    "value": null,
+    "verified_at": "2026-12-22"
+  },
+  "host_facility_id": "facility:dugway-hires-site",
+  "id": "collaboration:flys-eye",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": "1992",
+      "label": "collaboration active",
+      "locator": "Introduction",
+      "note": "Dates are the experiment's operating period, a bound on the collaboration's life, not a formation date (none was found).",
+      "quote": "which ran from 1981 to 1992",
+      "sources": [
+        "src:c2-cr-fe-anisotropy"
+      ],
+      "start": "1981",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "approximate",
+      "end": null,
+      "label": "data taking ended",
+      "locator": "Introduction",
+      "note": "Follows the experiment's interval of the same dates; a bound on the collaboration's life.",
+      "quote": "which ran from 1981 to 1992",
+      "sources": [
+        "src:c2-cr-fe-anisotropy"
+      ],
+      "start": "1992",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "leadership": [],
+  "links": {
+    "website": null
+  },
+  "membership": {
+    "as_of": null,
+    "country_count": null,
+    "evidence_class": "derived",
+    "institution_count": null,
+    "member_count": null,
+    "roster_source_ids": []
+  },
+  "name": "Fly's Eye Collaboration",
+  "notes": [
+    "Later literature cites the group's papers as the Fly's Eye collaboration; the High Resolution Fly's Eye (HiRes) collaboration is a separate, later record.",
+    "Membership counts and leadership are not recorded."
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:collab-fe-epnt06-2007"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "The physicists who ran the Fly's Eye, mirrors in the Utah desert that watched cosmic-ray air showers light up the night sky.",
+    "technical": "Authors of the Fly's Eye air-fluorescence measurements in Utah, mainly from the University of Utah and the University of Illinois."
+  },
+  "superseded_by": null,
+  "type": "collaboration"
+}
