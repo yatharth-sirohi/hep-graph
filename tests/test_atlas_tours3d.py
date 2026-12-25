@@ -296,3 +296,22 @@ def test_the_poster_sheet_holds_the_picture_and_every_word() -> None:
         year = next(w for w in sheet['written'] if w['words'] == '1975')
         assert all(w['right'] < year['x'] for w in sheet['written'] if w is not year and w['y'] == year['y']), 'beside the title'
     assert 'more, listed at atlas.invalid/view/x' in ' '.join(sheets[2]['texts']), 'a list too long says so'
+
+
+@needs_node
+def test_a_poster_whose_notes_name_no_source_lists_the_links_on_screen() -> None:
+    script = r"""
+import fs from 'node:fs';
+const { posterWords } = await import(`${process.argv[1]}/export-poster.js`);
+const cases = JSON.parse(fs.readFileSync(0, 'utf8'));
+console.log(JSON.stringify(cases.map((c) => posterWords('figure', c.notes, [], 'atlas.invalid/view/x', c.links))));
+"""
+    link, own = 'Source: A paper on screen. https://example.org/1', 'Source: A paper in the notes. https://example.org/2'
+    linked, noted, neither = _node(script, [
+        {'notes': ['A note.'], 'links': [link]},
+        {'notes': ['A note.', own], 'links': [link]},
+        {'notes': ['A note.'], 'links': []},
+    ])
+    assert linked == {'about': ['A note.'], 'sources': [link]}
+    assert noted == {'about': ['A note.'], 'sources': [own]}
+    assert len(neither['sources']) == 1 and 'atlas.invalid/view/x' in neither['sources'][0]
