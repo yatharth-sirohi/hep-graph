@@ -65,9 +65,11 @@ def test_results_are_written_back_into_the_source_files(data_dir: Path) -> None:
                                      content_hash="0123456789abcdef")
 
     report = linkcheck.run(data_dir, fetch=fetch, sleep=lambda _seconds: None, today=TODAY)
-    # Counted from the fixture rather than typed: every source record is
-    # checked and rewritten, and the fixture gains sources as the atlas does.
-    source_count = len(list((data_dir / "sources").glob("*.json")))
+    # Counted from the fixture rather than typed: every source record but the
+    # INSPIRE one (never contacted) is checked and rewritten, and the fixture
+    # gains sources as the atlas does.
+    source_count = len(list((data_dir / "sources").glob("*.json"))) - 1
+    assert [source_id for source_id, _ in report.skipped] == ["src:demo-inspire-experiment"]
     assert len(report.checked) == source_count
     assert report.failures == []
     assert len(report.written) == source_count
@@ -92,7 +94,7 @@ def test_redirects_and_errors_are_recorded_but_never_fatal(data_dir: Path) -> No
             return linkcheck.CheckResult(url=url, http_status=503, error="HTTP 503 Service Unavailable")
         if "demo-tdr" in url:
             return linkcheck.CheckResult(url=url, http_status=404, error="HTTP 404 Not Found")
-        if "inspirehep" in url:
+        if url.endswith("/demo-experiment"):
             return linkcheck.CheckResult(url=url, error="URLError: timed out")
         return linkcheck.CheckResult(url=url, http_status=200)
 
@@ -100,17 +102,17 @@ def test_redirects_and_errors_are_recorded_but_never_fatal(data_dir: Path) -> No
     statuses = {source_id: result.http_status for source_id, result in report.checked}
     assert statuses["src:demo-institution-list"] == 301
     assert statuses["src:demo-result-paper"] == 503
-    assert statuses["src:demo-inspire-experiment"] is None
+    assert statuses["src:demo-experiment-site"] is None
 
     # A22: only 404/410 land on the "review required" list; a 5xx does not.
     review = {source_id for source_id, _ in report.review_required}
     assert review == {"src:demo-tdr"}
     assert {source_id for source_id, _ in report.failures} == {
-        "src:demo-result-paper", "src:demo-tdr", "src:demo-inspire-experiment"}
+        "src:demo-result-paper", "src:demo-tdr", "src:demo-experiment-site"}
 
     redirected = _source(data_dir, "demo-institution-list")
     assert redirected["link_check"]["redirect"].endswith("/current")
-    timed_out = _source(data_dir, "demo-inspire-experiment")
+    timed_out = _source(data_dir, "demo-experiment-site")
     assert timed_out["link_check"]["error"] == "URLError: timed out"
     assert "content_hash" not in timed_out
 
@@ -132,7 +134,7 @@ def test_a18_a_failed_retrieval_is_skipped_not_checked(data_dir: Path) -> None:
         return linkcheck.CheckResult(url=url, http_status=200)
 
     report = linkcheck.run(data_dir, fetch=fetch, sleep=lambda _s: None, today=TODAY)
-    assert [source_id for source_id, _ in report.skipped] == ["src:demo-tdr"]
+    assert [source_id for source_id, _ in report.skipped] == ["src:demo-inspire-experiment", "src:demo-tdr"]
     assert not any("demo-tdr" in url for url in calls)
 
 
@@ -151,7 +153,7 @@ def test_dry_run_writes_nothing_and_the_delay_is_never_below_one_second(data_dir
 def test_cli_returns_zero_even_when_every_url_fails(data_dir: Path, monkeypatch, capsys) -> None:
     monkeypatch.setattr(linkcheck, "check_url",
                         lambda url, **kwargs: linkcheck.CheckResult(url=url, http_status=500))
-    assert linkcheck.main(["--data", str(data_dir), "--limit", "2"]) == 0
+    assert linkcheck.main(["--data", str(data_dir), "--limit", "3"]) == 0
     assert "2 source(s)" in capsys.readouterr().out
     assert linkcheck.main(["--data", str(data_dir / "missing")]) == 1
 

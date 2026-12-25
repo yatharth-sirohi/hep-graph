@@ -377,6 +377,28 @@ export function sourcePdfUrl(src) {
   return arxivId ? `https://arxiv.org/pdf/${arxivId}` : null;
 }
 
+// What the last link check says about a source's page. Only a server fault, a page that is
+// gone or no answer at all counts as `down`: a 403 or a 406 is a refusal to a script, and a
+// reader's browser usually opens the page.
+export function sourceHealth(src) {
+  const check = (src && src.link_check) || {};
+  const status = check.http_status;
+  const down = status >= 500 || status === 404 || status === 410 || (!status && !!check.error);
+  const archive = src && /^https?:\/\//.test(src.archive_url || '') && src.archive_url !== src.url ? src.archive_url : null;
+  return { down, archive, checked: check.last_checked || null };
+}
+
+// The nodes that follow a source's title: the archived copy, and a plain warning beside a
+// page that could not be opened (no answer, an expired certificate, a 404). Nothing for a source with neither.
+export function sourceHealthNodes(src) {
+  const { down, archive, checked } = sourceHealth(src);
+  const title = src && src.title ? (hasTex(src.title) ? readableText(src.title) : src.title) : src && src.id;
+  return [
+    archive ? h('a', { class: 'source-archive', href: archive, target: '_blank', rel: 'noopener', 'aria-label': `Archived copy of ${title}` }, 'Archived copy') : null,
+    down ? h('span', { class: 'source-down' }, `This page could not be opened when last checked${checked ? ` (${fmtDate(checked)})` : ''}`) : null,
+  ].filter(Boolean);
+}
+
 function sourceRow(src) {
   const pdf = sourcePdfUrl(src);
   const href = src.url || '#';
@@ -385,6 +407,7 @@ function sourceRow(src) {
     h('a', { href, target: '_blank', rel: 'noopener' }, src.title ? readableView(src.title) : src.id),
     titleIsPdf ? h('span', { class: 'source-type' }, 'PDF') : null,
     pdf && !titleIsPdf ? h('a', { class: 'source-pdf', href: pdf, target: '_blank', rel: 'noopener', 'aria-label': `PDF of ${src.title ? (hasTex(src.title) ? readableText(src.title) : src.title) : src.id}` }, 'PDF') : null,
+    ...sourceHealthNodes(src),
     h('span', { class: 'source-type' }, sourceTypeWord(src.source_type)),
     src.accessed ? h('span', { class: 'source-access' }, `Accessed ${src.accessed}`) : null,
   ]);

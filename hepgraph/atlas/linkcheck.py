@@ -7,7 +7,9 @@ network: it makes outbound HTTP requests, so a human runs it deliberately.
 
 What it does, per source file:
 
-* fetches `url` with a HEAD (falling back to GET when HEAD is refused),
+* fetches `url` with a HEAD (falling back to GET when HEAD is refused: 405,
+  406 or 501),
+* never contacts inspirehep.net: those sources are listed as skipped,
 * writes `link_check.last_checked`, `link_check.http_status` and
   `link_check.redirect` back into the file,
 * writes a top-level `content_hash` (A18) — the SHA-256 of the fetched body,
@@ -32,6 +34,7 @@ import json
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -130,6 +133,11 @@ def select_sources(atlas: Any, *, only_stale: int | None = None, limit: int | No
 # Fetching
 # ---------------------------------------------------------------------------
 
+def _never_contacted(url: str) -> bool:
+    host = (urllib.parse.urlsplit(url).hostname or '').lower()
+    return host == 'inspirehep.net' or host.endswith('.inspirehep.net')
+
+
 def check_url(url: str, *, timeout: float = DEFAULT_TIMEOUT_SECONDS) -> CheckResult:
     """Fetch one URL and describe what came back.  Never raises."""
     for method in ('HEAD', 'GET'):
@@ -145,8 +153,8 @@ def check_url(url: str, *, timeout: float = DEFAULT_TIMEOUT_SECONDS) -> CheckRes
                     content_hash=_content_hash(body) if body else None,
                 )
         except urllib.error.HTTPError as exc:
-            # 405/501 mean "HEAD is not allowed here"; retry once with GET.
-            if method == 'HEAD' and exc.code in {405, 501}:
+            # 405/406/501 mean "not with HEAD here" (arXiv answers 406); retry once with GET.
+            if method == 'HEAD' and exc.code in {405, 406, 501}:
                 continue
             return CheckResult(url=url, http_status=exc.code, error=f'HTTP {exc.code} {exc.reason}')
         except (urllib.error.URLError, OSError, ValueError) as exc:
@@ -201,7 +209,10 @@ def run(data_dir: Path | str = DATA_DIR, *, only_stale: int | None = None,
         if record.get('retrieval') in schema.UNCITABLE_RETRIEVALS:
             report.skipped.append((source_id, 'retrieval is "failed"; nothing may cite it'))
             continue
-        if index:
+        if _never_contacted(record['url']):
+            report.skipped.append((source_id, 'INSPIRE is never contacted'))
+            continue
+        if report.checked:
             sleep(delay)
         result = fetch(record['url'])
         report.checked.append((source_id, result))
