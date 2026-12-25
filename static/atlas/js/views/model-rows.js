@@ -13,6 +13,7 @@ export const LAYERED = [
   'atlas', 'cms', 'alice', 'lhcb', 'super-kamiokande', 'juno', 'dune-far-detector-1', 'lz',
   'nova-far-detector', 'icecube', 'katrin', 'pierre-auger-observatory', 'sno', 'kamland', 'borexino',
   'daya-bay-antineutrino-detectors',
+  'hyper-kamiokande', 'xenonnt',
 ];
 
 /** A detector's name without its last word: "CMS", "Super-Kamiokande". The word stays where the

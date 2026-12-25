@@ -27,7 +27,8 @@ NODE = shutil.which("node")
 pytestmark = pytest.mark.skipif(NODE is None, reason="node is not installed")
 
 FLAGSHIPS = ("atlas", "cms", "alice", "lhcb", "super-kamiokande", "juno", "dune-far-detector-1", "lz",
-             "nova-far-detector", "icecube", "katrin", "pierre-auger-observatory")
+             "nova-far-detector", "icecube", "katrin", "pierre-auger-observatory",
+             "hyper-kamiokande", "xenonnt")
 # Strings in ice and an array on the ground have none of the line-up's shapes.
 NO_SHAPE = {"icecube", "pierre-auger-observatory"}
 MODEL_SPEC_KEYS = {

@@ -245,8 +245,8 @@ const noWebGL = () => {
   });
 
   await record('outlines of one part are named; the array keeps its depth and the small one can be visited', async (open) => {
-    const shells = await open('/atlas/view/room/xenonnt,babar');
-    assert.match(await shells.locator('#rm-sentence').innerText(), /^XENONnT \(its water tank\) is .*BaBar \(its drift chamber\) is /);
+    const shells = await open('/atlas/view/room/xenon1t,babar');
+    assert.match(await shells.locator('#rm-sentence').innerText(), /^XENON1T \(its water tank\) is .*BaBar \(its drift chamber\) is /);
     assert.match(await shells.locator('.rm-words').innerText(), /One part of BaBar, not the whole detector: its drift chamber\./);
 
     const page = await open('/atlas/view/room/icecube,lz');

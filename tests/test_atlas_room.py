@@ -97,9 +97,9 @@ def test_the_sizes_are_said_from_the_bundles_and_the_ratio_from_the_drawn_height
 
 @needs_node
 def test_an_outline_of_one_part_names_the_part_and_a_whole_one_does_not():
-    slugs = ("xenonnt", "babar", "hawc", "aleph", "minos-far-detector", "cms")
+    slugs = ("xenon1t", "babar", "hawc", "aleph", "minos-far-detector", "cms")
     got = _out("models.map((m) => L.subjectName(m))", *slugs)
-    assert got == ["XENONnT (its water tank)", "BaBar (its drift chamber)",
+    assert got == ["XENON1T (its water tank)", "BaBar (its drift chamber)",
                    "the HAWC water-Cherenkov array (one water tank of 300)", "ALEPH", "the MINOS far detector", "CMS"]
     # every single-part outline says what it draws, unless it draws the whole
     every = _detector_models()

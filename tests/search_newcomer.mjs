@@ -57,7 +57,7 @@ export const QUERIES = [
   ['alice', [e('alice'), d('alice')]], ['lhcb', [e('lhcb'), d('lhcb')]], ['LHC b', [e('lhcb'), d('lhcb')]],
   ['dune', DUNE], ['deep underground neutrino experiment', DUNE], ['juno', [e('juno'), d('juno')]],
   ['nova', [e('nova'), d('nova-far-detector')]], ['katrin', KATRIN], ['pierre auger', AUGER], ['auger', AUGER],
-  ['lz', LZ], ['lux zeplin', LZ], ['luxzeplin', LZ], ['xenon nt', [e('xenonnt'), d('xenonnt')]], ['xenon', [e('xenonnt'), e('xenon1t'), e('xenon100'), e('xenon10')]],
+  ['lz', LZ], ['lux zeplin', LZ], ['luxzeplin', LZ], ['xenon nt', [e('xenonnt'), d('xenonnt')]], ['xenon', [e('xenonnt'), v('model/xenonnt'), e('xenon1t'), e('xenon100'), e('xenon10')]],
   ['sno', SNO], ['SNO+', [e('sno-plus'), d('sno-plus')]], ['sno plus', [e('sno-plus'), d('sno-plus')]], ['snolab', SNOLAB], ['sudbury', [...SNO, ...SNOLAB]],
   ['kamland', [e('kamland'), d('kamland')]], ['kam land zen', [e('kamland-zen')]], ['borexino', [e('borexino'), d('borexino')]],
   ['t2k', [e('t2k')]], ['minos', [e('minos'), d('minos-far-detector')]], ['opera', [e('opera'), d('opera')]], ['icarus', [e('icarus'), d('icarus-t600')]],
