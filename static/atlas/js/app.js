@@ -9,7 +9,6 @@ import { createTimeline } from './timeline.js';
 import * as panels from './panels.js';
 import * as modes from './modes.js';
 import * as search from './search.js';
-import * as fallback from './fallback.js';
 import * as filtersModule from './filters.js';
 import { createChrome } from './chrome.js';
 import { createHeaderMenus } from './header-menus.js';
@@ -259,14 +258,19 @@ async function main() {
   }
 
   // Only what the first view needs. institutions.json is half a megabyte and
-  // is not read until a collaboration or an institution is opened; results and
-  // documents are fetched when their modes are.
-  const [manifest, atlas, searchEntries] = await Promise.all([
-    loader.getManifest(), loader.getAtlas(), loader.getSearchEntries(),
-  ]);
-  const [resultsBundle, documentsBundle] = await Promise.all([
-    loader.getResults(), loader.getDocuments(),
-  ]);
+  // is not read until a collaboration or an institution is opened; search.json
+  // waits for the first use of the search box (search.init below).
+  const [manifest, atlas] = await Promise.all([loader.getManifest(), loader.getAtlas()]);
+  // results.json and documents.json are not part of the first screen either. Each arrives
+  // with the first thing that reads it: a record panel, the Results or Documents list
+  // (modes.js), the search box, a view, the globe's selection for a result (applyEffective)
+  // or the page without WebGL (useFallback). An address that opens on one of the two lists
+  // is given its data before the first draw, as it always was.
+  const opening = state.get();
+  const lists = {
+    results: opening.mode === 'results' ? await loader.getResults() : null,
+    documents: opening.mode === 'docs' ? await loader.getDocuments() : null,
+  };
 
   // Replace the loading text with the fixture-fallback notice, if any, or
   // clear it now that the cold load has actually finished.
@@ -312,7 +316,7 @@ async function main() {
   // Guided tours (js/tours.js) are only offered when the data build carries tours.json
   // (the fixture tree does not): the header's Tours button, the Start card's row.
   const hasTours = await loader.isBundleListed('tours.json');
-  const tourRows = searchEntries.filter((entry) => entry.type === 'tour').length;
+  const tourRows = counts.tours || 0;
 
   // ---- filters (docs/HEP_ATLAS_ARCHITECTURE.md "Clustering and filters")
   const topicIndex = filtersModule.buildTopicIndex(atlas.topics);
@@ -348,13 +352,24 @@ async function main() {
     atlas, index, manifest, getGlobe: () => globeApi, getLocalmap: () => localmap,
   });
 
+  // Without WebGL the page is tables, and one of them lists the results. The code that
+  // draws them (fallback.js) is fetched only then: a page with a globe never reads it.
+  let fallback = null;
+  let fallbackResults = null;
   function renderFallbackIfActive(current) {
     if (!fallbackActive) return;
     const filters = filtersModule.filtersFromState(current);
     const timelineState = current.range ? { range: current.range } : { year: current.year };
     fallback.render(els.fallbackContainer, {
-      atlas, results: resultsBundle, navigate: state.navigate, filters, timelineState, topicIndex, siteExperimentIndex,
+      atlas, results: fallbackResults, navigate: state.navigate, filters, timelineState, topicIndex, siteExperimentIndex,
     });
+  }
+  async function useFallback() {
+    els.globeContainer.classList.add('hidden');
+    els.fallbackContainer.classList.remove('hidden');
+    [fallback, fallbackResults] = await Promise.all([import('./fallback.js'), loader.getResults()]);
+    fallbackActive = true;
+    renderFallbackIfActive(state.get());
   }
 
   // The camera follows the *selection* (applyState -> globeApi.select), which
@@ -407,24 +422,32 @@ async function main() {
   modes.init({
     container: els.modePanel,
     atlas,
-    results: resultsBundle,
-    documents: documentsBundle,
+    results: lists.results,
+    documents: lists.documents,
+    loadResults: loader.getResults,
+    loadDocuments: loader.getDocuments,
     navigate: state.navigate,
     getState: state.get,
     setTimelineYear: (year) => timeline.setYear(year),
   });
 
+  // The rows are fetched on the first focus of the box, not with the first screen.
   // Views (js/views/registry.js) add their own rows, so "beam through the Earth" and
   // "DUNE beam" reach the beam section without the build knowing about views.
   search.init({
     inputEl: els.searchInput,
     listEl: els.searchResults,
-    entries: [...searchEntries, ...viewSearchEntries(atlas)],
+    load: async () => {
+      const [rows, results] = await Promise.all([loader.getSearchEntries(), loader.getResults()]);
+      return {
+        entries: [...rows, ...viewSearchEntries(atlas)],
+        // Experiments, facilities and results are also found through the research
+        // topic they are filed under (search "Higgs", reach ATLAS, CMS and CERN).
+        atlas,
+        results: results.list,
+      };
+    },
     navigate: state.navigate,
-    // Experiments, facilities and results are also found through the research
-    // topic they are filed under (search "Higgs", reach ATLAS, CMS and CERN).
-    atlas,
-    results: resultsBundle.list,
   });
 
   if (hasGL2) {
@@ -445,16 +468,10 @@ async function main() {
       window.addEventListener('resize', () => globeApi.resize());
     } catch (error) {
       window.console.error(error);
-      els.globeContainer.classList.add('hidden');
-      els.fallbackContainer.classList.remove('hidden');
-      fallbackActive = true;
-      renderFallbackIfActive(state.get());
+      await useFallback();
     }
   } else {
-    els.globeContainer.classList.add('hidden');
-    els.fallbackContainer.classList.remove('hidden');
-    fallbackActive = true;
-    renderFallbackIfActive(state.get());
+    await useFallback();
   }
 
   // ---- timeline -------------------------------------------------------
@@ -618,16 +635,18 @@ async function main() {
   // What the globe selects for an open record. A result has no place of its own, but
   // it says where it was done, so the globe goes to that facility and marks it
   // (the panel's "Where:" line names the same place). Anything else is selected as itself.
+  let resultsById = lists.results && lists.results.byId;
+  let documentsById = lists.documents && lists.documents.byId;
   function selectionFor(entity) {
     if (!entity || entity.type === 'map' || entity.type === 'view') return null;
-    if (entity.type === 'result' && resultsBundle.byId) {
-      const result = resultsBundle.byId.get(`result:${entity.slug}`);
+    if (entity.type === 'result' && resultsById) {
+      const result = resultsById.get(`result:${entity.slug}`);
       const facilityId = ((result && result.facility_ids) || []).find((fid) => atlas.facilities[fid]);
       if (facilityId) return facilityId;
     }
     // A document has no place either: the globe goes to the first thing it describes.
-    if (entity.type === 'document' && documentsBundle.byId) {
-      const record = documentsBundle.byId.get(`document:${entity.slug}`);
+    if (entity.type === 'document' && documentsById) {
+      const record = documentsById.get(`document:${entity.slug}`);
       const owner = ((record && record.owner_ids) || []).find((oid) => index.has(oid) && !oid.startsWith('topic:'));
       if (owner) return owner;
     }
@@ -723,13 +742,28 @@ async function main() {
     // (a no-op while it is unchanged). In collaboration mode setCollaboration()
     // below owns the camera, so only the highlight is applied.
     if (globeApi) {
+      const opened = current.entity && current.entity.type;
+      if ((opened === 'result' && !resultsById) || (opened === 'document' && !documentsById)) {
+        // The place of a result is named in results.json and that of a document in
+        // documents.json, which the record's panel reads too. A failure is the panel's to
+        // report; the globe then has no place to mark.
+        try {
+          if (opened === 'result') resultsById = (await loader.getResults()).byId;
+          else documentsById = (await loader.getDocuments()).byId;
+        } catch (error) {
+          window.console.error(error);
+        }
+        // Another route was opened while it travelled: that call draws everything.
+        if (ticket !== mapTicket) return;
+      }
       const entity = selectionFor(current.entity);
       const cameraOwnedByCollaboration = current.mode === 'collab'
         && !!current.entity && current.entity.type === 'collaboration';
       const options = {
         fly: !cameraOwnedByCollaboration && !tourPlayer.ownsCamera(),
         // A result's beams are those of its experiments (the globe holds no results).
-        experimentIds: (resultsBundle.byId.get(entity) || {}).experiment_ids,
+        experimentIds: opened === 'result' && resultsById
+          ? (resultsById.get(`result:${current.entity.slug}`) || {}).experiment_ids : [],
       };
       if (current.entity && current.entity.type === 'institution') selectInstitution(current.entity, options);
       else globeApi.select(entity, options);

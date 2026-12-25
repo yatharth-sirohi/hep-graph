@@ -6,7 +6,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const zlib = require("node:zlib");
-const { openMenu, clickMenu } = require("./browser_support/atlas_shell.cjs");
+const { openMenu, clickMenu, clickMode } = require("./browser_support/atlas_shell.cjs");
 const { chromium, webkit, firefox } = require("playwright");
 
 const base = process.env.HEP_URL || "http://127.0.0.1:8790";
@@ -25,8 +25,20 @@ const LATER = [
   /three/i, /\/model3d\//, /\/generated\/models\//, /\/generated\/plots\//, /localmap/, /mapstyle/,
   /unlocated/, /\/export\.js/, /exportpaint/, /provenance\.json/, /\/plots\.css/, /\/model3d\.css/,
   /\/(plot|plot-draw|plot-model)\.js/,
+  // The search data waits for the first use of the search box; the results and the documents
+  // for a record, their list, the search or a view.
+  /\/search\.json/, /\/results\.json/, /\/documents\.json/,
+  // The tables that stand in for the globe are drawn only on a page without WebGL.
+  /\/js\/fallback\.js/,
+  // The notation face (Greek, superscripts, operators: 56 kB) waits for the first notation on
+  // the page. The symbols of the interface itself are stix-two-math-interface.woff2 (1.3 kB).
+  /stix-two-math-subset\.woff2/,
 ];
 const PICTURES = ["detector", "beam", "underground", "results"];
+// The globe asks for its picture and its lines only once it is built. On a busy machine that can
+// be seconds after everything else has arrived, and a count closed before then is 400 kB short
+// and passes. The measurement waits for these, and fails if one never comes.
+const GLOBE_FILES = ["globe.gl.min.js", "earth-dark-4096.webp", "countries-borders-110m.json", "land-110m.json"];
 const FAILED = "This part could not be loaded. Check the connection and try again.";
 
 (async () => {
@@ -64,6 +76,8 @@ const FAILED = "This part could not be loaded. Check the connection and try agai
   // ---- the first screen ---------------------------------------------------
   const cold = await fresh();
   await cold.page.locator("#start-card").waitFor();
+  const awaited = () => GLOBE_FILES.filter((name) => !cold.finished.some((request) => request.url().endsWith(`/${name}`)));
+  for (const until = Date.now() + 120000; awaited().length && Date.now() < until;) await cold.page.waitForTimeout(250);
   await cold.settle();
   const rows = [];
   for (const request of cold.finished) {
@@ -73,9 +87,10 @@ const FAILED = "This part could not be loaded. Check the connection and try agai
   const total = rows.reduce((sum, row) => sum + row.bytes, 0);
 
   await record("first load: no more bytes than before", async () => {
-    console.log(`  ${total} bytes in ${rows.length} requests (ceiling ${CEILING}); the ten largest:`);
-    for (const row of [...rows].sort((a, b) => b.bytes - a.bytes).slice(0, 10)) console.log(`    ${row.bytes}  ${row.address}`);
+    console.log(`  ${total} bytes in ${rows.length} requests (ceiling ${CEILING}); the ten largest (all with HEP_FIRST_LOAD_ALL=1):`);
+    for (const row of [...rows].sort((a, b) => b.bytes - a.bytes).slice(0, process.env.HEP_FIRST_LOAD_ALL ? rows.length : 10)) console.log(`    ${row.bytes}  ${row.address}`);
     assert.ok(rows.length > 40, `the page was measured (${rows.length} requests)`);
+    assert.deepEqual(awaited(), [], "the globe's own files are part of the count");
     const packed = await rows.find((row) => row.address.endsWith("/atlas.json")).request.response();
     assert.equal((await packed.allHeaders())["content-encoding"], "gzip", "bytes are counted as served with gzip");
     assert.ok(total <= CEILING, `${total} bytes is over the ceiling of ${CEILING}`);
@@ -209,6 +224,190 @@ const FAILED = "This part could not be loaded. Check the connection and try agai
     await page.waitForFunction(() => window.__printCalls > 0);
     assert.equal(await page.locator("#print-sheet .ps-map img").count(), 1, "the sheet has its map");
     assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  await record("deferred parts still open: the search, asked for on the first use of the box", async () => {
+    // Held back: what is typed (and Enter) before the data arrives is answered when it does.
+    const { context, page, errors } = await fresh(null);
+    let release;
+    const held = new Promise((resolve) => { release = resolve; });
+    let asked = 0;
+    await page.route(/\/search\.json/, async (route) => { asked += 1; await held; await route.continue(); });
+    await page.goto(`${base}/atlas`);
+    await page.locator("#start-card").waitFor();
+    assert.equal(asked, 0, "not fetched before the box is used");
+    const box = page.locator("#atlas-search");
+    await box.focus();
+    await page.waitForFunction(() => document.activeElement.id === "atlas-search");
+    await box.pressSequentially("Fermilab");
+    const note = page.locator(".search-note");
+    await note.waitFor();
+    assert.equal(await note.innerText(), "Loading the search\u2026");
+    assert.equal(await page.locator("#search-status").innerText(), "Loading the search\u2026");
+    assert.equal(await page.locator("#search-results li").count(), 0, "no list, and no 'No match', while it is loading");
+    assert.equal(asked, 1, "fetched once, on the first focus");
+    await box.press("Enter");
+    assert.equal(new URL(page.url()).pathname, "/atlas", "nothing opens before the data is there");
+    release();
+    // Enter opened the best match once the data arrived (the address changes at once; the record
+    // itself is drawn by the panel, which other suites prove).
+    await page.waitForURL((url) => url.pathname === "/atlas/facility/fermilab");
+    assert.equal(await note.isHidden(), true);
+    assert.equal(await box.inputValue(), "");
+    assert.equal(asked, 1);
+    assert.deepEqual(errors, []);
+    await context.close();
+
+    // Blocked: the note says so; the next keystroke asks again and the list appears.
+    const second = await fresh(null);
+    const net = await gate(second.page, /\/search\.json/);
+    await second.page.goto(`${base}/atlas`);
+    await second.page.locator("#start-card").waitFor();
+    const again = second.page.locator("#atlas-search");
+    await again.fill("Fermila");
+    const failedNote = second.page.locator(".search-note", { hasText: "The search could not be loaded. Check the connection and try again." });
+    await failedNote.waitFor();
+    assert.match(await second.page.locator("#search-status").innerText(), /could not be loaded/);
+    assert.equal(await second.page.locator("#search-results li").count(), 0);
+    net.blocked = false;
+    await again.pressSequentially("b");
+    await second.page.locator(".search-result").first().waitFor();
+    assert.match(await second.page.locator(".search-result").first().innerText(), /^Fermi\b.* \u2014 Facility$/);
+    assert.equal(await second.page.locator(".search-note").isHidden(), true);
+    await again.press("Escape");
+    assert.equal(await second.page.locator("#search-results").isHidden(), true);
+    assert.deepEqual(second.errors, []);
+    await second.context.close();
+  });
+
+  await record("deferred parts still open: the Results and Documents lists, and a result's place on the globe", async () => {
+    // Results, blocked: the list's heading over the message; Retry draws the list.
+    const { context, page, errors } = await fresh(null);
+    const asked = [];
+    page.on("request", (request) => { if (/\/(results|documents)\.json/.test(request.url())) asked.push(request.url().split("/").pop()); });
+    const net = await gate(page, /\/results\.json/);
+    await page.goto(`${base}/atlas`);
+    await page.locator("#start-card").waitFor();
+    assert.deepEqual(asked, [], "neither is fetched for the first screen");
+    await page.locator('#start-card [data-start-action="globe"]').click();
+    await clickMode(page, "results");
+    const alert = page.locator("#mode-panel [role=alert]");
+    await alert.waitFor();
+    assert.equal(await alert.innerText(), "The results could not be loaded. Check the connection and try again.");
+    assert.equal(await page.locator("#mode-panel h2").innerText(), "Results");
+    assert.equal(await page.locator('#mode-buttons [data-mode="results"]').getAttribute("aria-pressed"), "true");
+    net.blocked = false;
+    await page.locator("#mode-panel").getByRole("button", { name: "Retry" }).click();
+    await page.locator("#results-mode-list li").first().waitFor();
+    assert.match(await page.locator("#results-count").innerText(), /^Showing \d+ of \d+ results$/);
+    assert.equal(await page.locator("#mode-panel h2").count(), 1, "one list, not two");
+    // Documents, held back: the note, then the list in its place.
+    let release;
+    const held = new Promise((resolve) => { release = resolve; });
+    await page.route(/\/documents\.json/, async (route) => { await held; await route.continue(); });
+    await clickMode(page, "docs");
+    const note = page.locator("#mode-panel .loading-note");
+    await note.waitFor();
+    assert.equal(await note.innerText(), "Loading the documents\u2026");
+    assert.equal(await page.locator("#mode-panel h2").innerText(), "Document library");
+    release();
+    await page.locator("#docs-count").waitFor();
+    assert.match(await page.locator("#docs-count").innerText(), /^Showing \d+ of \d+ documents$/);
+    assert.equal(await note.count(), 0);
+    assert.equal(await page.locator("#mode-panel .mode-close").count(), 1, "the list that replaced the note keeps its own close button");
+    assert.deepEqual(errors, []);
+    await context.close();
+
+    // An address that opens on the list is drawn with it, and a result still marks its laboratory.
+    const direct = await fresh("/atlas?m=results");
+    await direct.page.locator("#results-mode-list li").first().waitFor();
+    assert.equal(await direct.page.locator("#mode-panel .loading-note").count(), 0);
+    await direct.context.close();
+    const result = await fresh("/atlas/result/atlas-higgs-observation-2012");
+    await result.page.waitForFunction(() => [...document.querySelectorAll(".atlas-marker.is-selected")]
+      .some((el) => /CERN/.test(el.getAttribute("aria-label") || "")));
+    assert.deepEqual(result.errors, []);
+    await result.context.close();
+    // So does a document: the globe goes to the first thing it describes (SuperKEKB: KEK).
+    const doc = await fresh("/atlas/document/superkekb-collider-nima-2018");
+    await doc.page.waitForFunction(() => [...document.querySelectorAll(".atlas-marker.is-selected")]
+      .some((el) => /KEK/.test(el.getAttribute("aria-label") || "")));
+    assert.deepEqual(doc.errors, []);
+    await doc.context.close();
+  });
+
+  await record("deferred parts still open: the notation face, and the interface's symbols look the same from either file", async () => {
+    const { context, page, errors, finished } = await fresh("/atlas");
+    await page.locator("#start-card").waitFor();
+    const fetched = (name) => finished.some((request) => request.url().endsWith(`/vendor/fonts/${name}`));
+    const ready = (text) => page.evaluate((sample) => document.fonts.check("16px 'STIX Two Math'", sample), text);
+    // The first screen draws its three symbols (close, play, more) from the small file.
+    await page.waitForFunction(() => document.fonts.check("16px 'STIX Two Math'", "\u00d7\u25b6\u22ef"));
+    assert.equal(await page.locator("#start-card .start-close").innerText(), "\u00d7");
+    assert.ok(fetched("stix-two-math-interface.woff2"), "the interface's symbols were fetched");
+    assert.ok(!fetched("stix-two-math-subset.woff2"), "the notation face was not");
+    assert.equal(await ready("\u03b8\u2081\u2083 \u00b1"), false, "and is not there yet");
+    // A record whose text has notation (theta one-three) brings it.
+    await page.goto(`${base}/atlas/result/daya-bay-observation-2012`);
+    await page.locator("#detail-panel h2").first().waitFor();
+    await page.waitForFunction(() => document.fonts.check("16px 'STIX Two Math'", "\u03b8\u2081\u2083 \u00b1"));
+    assert.ok(fetched("stix-two-math-subset.woff2"), "the notation face came with the first notation");
+    assert.match(await page.locator("#detail-panel").innerText(), /\u03b8/);
+    // Each of the thirteen symbols is the same drawing, pixel for pixel and to the same width,
+    // whichever of the two files it is taken from.
+    const different = await page.evaluate(async () => {
+      const small = new FontFace("symbols small", "url(/atlas/vendor/fonts/stix-two-math-interface.woff2)");
+      const large = new FontFace("symbols large", "url(/atlas/vendor/fonts/stix-two-math-subset.woff2)");
+      await Promise.all([small.load(), large.load()]);
+      document.fonts.add(small);
+      document.fonts.add(large);
+      const draw = (family, symbol) => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 120;
+        canvas.height = 120;
+        const pen = canvas.getContext("2d");
+        pen.font = `72px ${family}`;
+        pen.fillText(symbol, 10, 90);
+        return `${pen.measureText(symbol).width} ${canvas.toDataURL()}`;
+      };
+      const out = [];
+      for (const symbol of "\u00d7\u2190\u2192\u2194\u22ef\u2318\u23f8\u25b4\u25b6\u25b8\u25be\u25c9\u25ce") {
+        const one = draw('"symbols small"', symbol);
+        // A symbol missing from the small file would be drawn by the browser's own face in both.
+        if (one !== draw('"symbols large"', symbol) || one === draw("serif", symbol)) out.push(symbol);
+      }
+      return out;
+    });
+    assert.deepEqual(different, []);
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  await record("deferred parts still open: the tables of a page without WebGL", async () => {
+    // The page reports no WebGL2, as tests/browser_atlas.cjs arranges it.
+    const { context, page, errors, finished } = await fresh(null);
+    await context.addInitScript(() => {
+      const original = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function patched(type, ...rest) {
+        return type === "webgl2" ? null : original.call(this, type, ...rest);
+      };
+    });
+    const net = await gate(page, /\/js\/fallback\.js/);
+    await page.goto(`${base}/atlas`);
+    // Without the code for the tables there is nothing to show: the page says so.
+    const alert = page.locator("#atlas-error-message");
+    await alert.waitFor();
+    assert.match(await alert.innerText(), /^HEP Atlas could not load: .*Check your connection and retry\.$/);
+    net.blocked = false;
+    await page.reload();
+    await page.locator(".fallback-notice").waitFor();
+    assert.ok(await page.locator(".fallback-table").first().locator("tbody tr").count() > 50, "the facilities are listed");
+    assert.ok(await page.locator(".fallback-table a[href^='/atlas/result/']").count() > 100, "and the results");
+    const names = finished.map((request) => request.url().split("/").pop());
+    assert.ok(names.includes("fallback.js") && names.includes("results.json"), "both were asked for here");
+    assert.ok(!names.includes("globe.gl.min.js"), "and the globe was not");
+    assert.deepEqual(errors, [], "the start that failed was reported on the page, not thrown");
     await context.close();
   });
 

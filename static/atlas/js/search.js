@@ -8,18 +8,35 @@
 // Escape closes the list (a second Escape clears the box).
 //
 // What matches, and in what order, is searchrank.js's job.
+//
+// The search data (search.json, about 140 kB compressed) is not part of the first screen:
+// `load()` is called the first time the box takes focus, and the matcher is made when it
+// answers. A query typed before that is answered when the data arrives; Enter pressed on
+// it opens the best match then. Until then a note under the box says the search is loading,
+// or that it could not be loaded (the next keystroke asks again).
 
 import { readableName } from './tex.js';
 import { createMatcher, buildRelatedTopics, typeWord } from './searchrank.js';
 
 // Said when a query matches nothing: the same partial-coverage honesty as every other empty state.
 export const NO_MATCH = 'No match in the Atlas. Coverage is partial, so this is not evidence the experiment doesn\u2019t exist.';
+// Said under the box while the search data travels, and when it did not arrive.
+export const LOADING = 'Loading the search\u2026';
+export const LOAD_FAILED = 'The search could not be loaded. Check the connection and try again.';
 
-export function init({ inputEl, listEl, entries, navigate, atlas = null, results = [] }) {
+/**
+ * `load()` resolves to `{ entries, atlas, results }`: the rows to search, and what
+ * searchrank.js needs to reach a record through its research topics. It is called once,
+ * on the first focus of the box (again after a failure).
+ */
+export function init({ inputEl, listEl, load, navigate }) {
   let active = -1;
   let shown = [];
   let reached = []; // per shown entry: the topic it was found through, or null
-  const matcher = createMatcher(entries, atlas ? buildRelatedTopics(atlas, results) : new Map());
+  let matcher = null; // made when the search data arrives
+  let loading = null; // the request in flight, if any
+  let waiting = false; // a query was typed before the matcher existed
+  let enterWaiting = false; // and Enter was pressed on it
   // A polite live region that says how many options the list holds, so a
   // screen-reader user hears that typing produced results (or none).
   const statusEl = document.getElementById('search-status');
@@ -33,11 +50,23 @@ export function init({ inputEl, listEl, entries, navigate, atlas = null, results
     if (statusEl) statusEl.textContent = text;
   }
 
-  function isOpen() {
-    return !listEl.classList.contains('hidden');
+  // The note that stands where the list will be. It is not part of the listbox (it holds
+  // no option), so it is a box of its own with the list's look; the live region says it.
+  const noteEl = Object.assign(document.createElement('div'), { className: 'search-results search-note hidden' });
+  noteEl.appendChild(Object.assign(document.createElement('div'), { className: 'search-empty' }));
+  listEl.after(noteEl);
+
+  function showNote(text) {
+    noteEl.firstChild.textContent = text;
+    noteEl.classList.remove('hidden');
+    announce(text);
   }
 
-  function close() {
+  function isOpen() {
+    return !listEl.classList.contains('hidden') || !noteEl.classList.contains('hidden');
+  }
+
+  function clearList() {
     listEl.innerHTML = '';
     listEl.classList.add('hidden');
     inputEl.setAttribute('aria-expanded', 'false');
@@ -45,7 +74,31 @@ export function init({ inputEl, listEl, entries, navigate, atlas = null, results
     shown = [];
     reached = [];
     active = -1;
+  }
+
+  function close() {
+    clearList();
+    noteEl.classList.add('hidden');
+    waiting = false;
+    enterWaiting = false;
     announce('');
+  }
+
+  // Fetch the search data, once. What was typed meanwhile is answered when it is here.
+  function ensure() {
+    if (matcher || loading) return;
+    loading = Promise.resolve().then(load).then(({ entries, atlas = null, results = [] }) => {
+      matcher = createMatcher(entries, atlas ? buildRelatedTopics(atlas, results) : new Map());
+      loading = null;
+      if (!waiting) return;
+      const open = enterWaiting;
+      render(inputEl.value);
+      if (open && shown.length) select(shown[0]);
+    }, () => {
+      loading = null;
+      enterWaiting = false;
+      if (waiting) showNote(LOAD_FAILED);
+    });
   }
 
   function select(entry) {
@@ -71,6 +124,17 @@ export function init({ inputEl, listEl, entries, navigate, atlas = null, results
 
   function render(query) {
     if (!query.trim()) { close(); return; }
+    if (!matcher) {
+      clearList();
+      waiting = true;
+      enterWaiting = false; // Enter was for the query as it stood
+      showNote(LOADING);
+      ensure();
+      return;
+    }
+    noteEl.classList.add('hidden');
+    waiting = false;
+    enterWaiting = false;
     const found = matcher(query);
     shown = found.map((row) => row.entry);
     reached = found.map((row) => row.via);
@@ -146,6 +210,14 @@ export function init({ inputEl, listEl, entries, navigate, atlas = null, results
       const step = key === 'ArrowDown' ? 1 : -1;
       setActive((active + step + shown.length) % shown.length);
     } else if (key === 'Enter') {
+      if (!matcher) {
+        // Asked before the search data is here: the best match opens when it arrives.
+        if (!inputEl.value.trim()) return;
+        event.preventDefault();
+        render(inputEl.value);
+        enterWaiting = true;
+        return;
+      }
       if (!isOpen()) {
         // The list was dismissed (Escape) but the box still holds a query:
         // Enter asks for it again rather than doing nothing.
@@ -175,8 +247,10 @@ export function init({ inputEl, listEl, entries, navigate, atlas = null, results
   // would shut the list the reader is typing into.
   let blurTimer = 0;
   inputEl.addEventListener('blur', () => { blurTimer = setTimeout(close, 120); });
-  inputEl.addEventListener('focus', () => clearTimeout(blurTimer));
+  inputEl.addEventListener('focus', () => { clearTimeout(blurTimer); ensure(); });
+  // The box can hold the focus before this runs (a reader who clicked it while the page loaded).
+  if (document.activeElement === inputEl) ensure();
   document.addEventListener('click', (event) => {
-    if (!listEl.contains(event.target) && event.target !== inputEl) close();
+    if (!listEl.contains(event.target) && !noteEl.contains(event.target) && event.target !== inputEl) close();
   });
 }

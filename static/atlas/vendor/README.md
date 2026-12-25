@@ -161,7 +161,7 @@ revision `globe.gl.min.js` bundles unless there is a reason not to.
 
 Self-hosted typefaces for the interface (`atlas.css`, `@font-face` at the top).
 The CSP is `default-src 'self'`, so a CDN or Google Fonts link would be blocked;
-these are real files. 119,036 bytes in all (budget 300 KB), each loaded only when
+these are real files. 120,352 bytes in all (budget 300 KB), each loaded only when
 a character in its `unicode-range` is on screen, `font-display: swap`.
 
 | file | bytes | sha256 | what it is |
@@ -169,6 +169,7 @@ a character in its `unicode-range` is on screen, `font-display: swap`.
 | `inter-latin-wght-normal.woff2` | 48256 | `3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62` | Inter variable (weight 100-900), the Latin slice, **unmodified** from `@fontsource-variable/inter` 5.3.0 (`files/inter-latin-wght-normal.woff2`) |
 | `inter-latin-ext-a-wght-normal.woff2` | 14536 | `204c779645a081d82fa0a3e08baef799a6f9a5b11f2004a7b13f7a27c64e2b7d` | The Latin Extended-A block (U+0100-017F: ā ō š č ł ğ …, which occur in institution names) cut from that package's `inter-latin-ext-wght-normal.woff2` with `pyftsubset` (fonttools 4.67, `--layout-features='*'`) |
 | `stix-two-math-subset.woff2` | 56244 | `987402fd948d3d6c5286d7c8215a118f4b2999dc6de7e9d5223e45058ec39878` | STIX Two Math Regular, cut from `@fontsource/stix-two-math` 5.3.0 (`files/stix-two-math-latin-400-normal.woff2`, 403 KB) to Greek and combining marks, letterlike symbols, super/subscripts, arrows, mathematical operators and miscellaneous technical symbols, geometric shapes, ± × ÷ ² ³ ¹ and the primes. The OpenType `MATH` table (layout constants for equation engines, not used by a browser's text layout) is dropped; kerning, marks, `ssty`/`sups`/`subs`/`frac` and GDEF/GPOS/GSUB are kept |
+| `stix-two-math-interface.woff2` | 1316 | `dc487945b5fb025f74586ddd098d2ed5238c093f410310471480296d5197684a` | The thirteen symbols the interface itself draws (U+00D7 ×, U+2190 ←, U+2192 →, U+2194 ↔, U+22EF ⋯, U+2318 ⌘, U+23F8 ⏸, U+25B4 ▴, U+25B6 ▶, U+25B8 ▸, U+25BE ▾, U+25C9 ◉, U+25CE ◎), cut from `stix-two-math-subset.woff2` (the row above) with `pyftsubset stix-two-math-subset.woff2 --unicodes="U+00D7,U+2190,U+2192,U+2194,U+22EF,U+2318,U+23F8,U+25B4,U+25B6,U+25B8,U+25BE,U+25C9,U+25CE" --flavor=woff2 --layout-features='*'` (fonttools 4.67): the same outlines and advances, so a symbol looks the same from either file |
 | `OFL-Inter.txt` | 4477 | | SIL Open Font License 1.1, Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) |
 | `OFL-STIX-Two-Math.txt` | 4391 | | SIL Open Font License 1.1, Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts) |
 
@@ -182,6 +183,19 @@ comes from two faces. Inter's Latin slice is therefore declared in `atlas.css`
 (U+2212), all of which STIX Two Math draws, and without the combining macron
 U+0304 so that "ν̄" (an antineutrino, 124 occurrences in the data) is one cluster
 set entirely in STIX Two Math.
+
+Why STIX Two Math is two files: the first screen shows three symbols (the Start
+card's ×, the timeline's ▶ and ⋯) and no notation, and with one file those three
+fetched all 56 KB of it. `atlas.css` declares the family twice with disjoint
+ranges: the interface file for the thirteen symbols above, the large file for the
+rest of the range it always had. A page that shows only buttons, arrows and menus
+fetches 1.3 KB; the first Greek letter, superscript or operator fetches the rest.
+To put another symbol on the first screen without the large file, add its code
+point to the `--unicodes` list, cut the interface file again, move the code point
+from the large file's `unicode-range` to the small one's in `atlas.css`, and
+update the row above (`tests/test_atlas_first_load.py` checks the two ranges and
+the file's size; `tests/browser_atlas_first_load.cjs` fails when the first screen
+fetches the large file).
 
 Re-vendoring: `npm pack @fontsource-variable/inter @fontsource/stix-two-math`, unpack,
 re-run the `pyftsubset` commands above, check the sizes (budget: 300 KB for all

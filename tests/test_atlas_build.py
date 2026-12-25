@@ -72,15 +72,17 @@ def test_every_bundle_is_canonical_json(built: BuildResult) -> None:
         assert text == dump_json(payload, indent=None), f"{path} is not canonical JSON (A11)"
 
 
-def test_manifest_lists_every_bundle_with_a_hash(built: BuildResult) -> None:
+def test_manifest_lists_every_bundle_with_its_size(built: BuildResult) -> None:
     manifest = _json(built, "manifest.json")
     assert manifest["version"] == built.version
     assert manifest["build_date"] == BUILD_DATE.isoformat()
+    assert set(manifest["bundles"]) == set(built.files) - {"manifest.json"}
     for path, text in built.files.items():
         if path == "manifest.json":
             continue
-        entry = manifest["bundles"][path]
-        assert entry["bytes"] == len(text.encode("utf-8"))
+        # The size and nothing else: the manifest travels with the first screen, and a
+        # per-file hash was most of its bytes (`version` is the hash of all the content).
+        assert manifest["bundles"][path] == {"bytes": len(text.encode("utf-8"))}
     assert manifest["counts"]["experiments"] == 1
     assert manifest["counts"]["people"] == 2
 
