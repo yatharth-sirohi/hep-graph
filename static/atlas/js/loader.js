@@ -385,7 +385,7 @@ export async function getModelIndex() {
  * a reader can act on, never an empty model. */
 export async function getModel(slug) {
   const bundlePath = `models/${slug}.json`;
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || ['index', 'shaft-ride', 'powers-of-ten', 'ride-facts', 'discovery-higgs'].includes(slug)
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || ['index', 'shaft-ride', 'powers-of-ten', 'ride-facts', 'discovery-higgs', 'one-second'].includes(slug)
       || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
   }
@@ -402,6 +402,12 @@ export async function getShaftRide() {
 export async function getDiscovery() {
   if (!(await isBundleListed('models/discovery-higgs.json'))) throw new Error('this Atlas data has no discovery figures');
   return fetchJSON('models/discovery-higgs.json');
+}
+
+// ---- one second at the LHC (views/one-second.js): the machine's and the triggers' numbers
+export async function getOneSecond() {
+  if (!(await isBundleListed('models/one-second.json'))) throw new Error('this Atlas data has no figures for the LHC\u2019s second');
+  return fetchJSON('models/one-second.json');
 }
 
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------

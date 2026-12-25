@@ -230,6 +230,18 @@ export const VIEWS = {
     load: () => import('./powers.js'),
     readsYear: false,
   },
+  // ---- one second at the LHC: /atlas/view/one-second (views/one-second.js)
+  'one-second': {
+    title: 'One second at the LHC',
+    load: () => import('./one-second.js'),
+    pageTitle: (arg) => (arg ? null : 'One second at the LHC'),
+    readsYear: false,
+    searchEntries: () => [{
+      type: 'view', id: 'view:one-second', name: 'One second at the LHC',
+      aliases: ['bunch crossings', 'trigger rate', 'pile-up', 'collisions per second'],
+      subtitle: 'Turns, crossings, collisions and what is kept',
+    }],
+  },
   // ---- watch a discovery grow: /atlas/view/discovery/higgs (views/discovery.js)
   discovery: {
     title: 'Watch a discovery grow',

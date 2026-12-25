@@ -130,6 +130,16 @@ const parseDesign = (params) => (DESIGN_PARAMS.some(([k]) => params.has(k))
 const onSees = (entity) => entity?.type === 'view' && /^sees(\/|$)/.test(String(entity.slug));
 const seesCase = (value) => (/^[a-z]{1,10}\.[a-z]{1,10}\.\d{1,4}$/.test(String(value ?? '')) ? String(value) : null);
 
+// ---- one second at the LHC (views/one-second.js): `os1` experiment, `os2` the window (a stop, or
+// log10 of its seconds), `os3` bunches per beam, `os4` collisions per crossing.
+const onOneSecond = (entity) => entity?.type === 'view' && /^one-second\/?$/.test(entity.slug);
+const ONE_SECOND_PARAMS = [['os1', 'exp', /^(atlas|cms)$/], ['os2', 'window', /^(lap|crossing|kept|-?\d(\.\d{1,3})?)$/],
+  ['os3', 'bunches', /^\d{1,4}$/], ['os4', 'pileup', /^\d{1,3}$/]];
+function parseOneSecond(params) {
+  const found = ONE_SECOND_PARAMS.filter(([k, , ok]) => ok.test(params.get(k) || '')).map(([k, name]) => [name, params.get(k)]);
+  return found.length ? Object.fromEntries(found) : null;
+}
+
 const subscribers = new Set();
 let current = null;
 
@@ -173,6 +183,7 @@ function parseSearch(search) {
     designView: parseDesign(params),
     seesCase: seesCase(params.get('cs')),
     discovery: parseDiscovery(params),
+    oneSecond: parseOneSecond(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -334,6 +345,7 @@ function buildURL(state) {
   if (onDesign(state.entity)) for (const [k, name] of DESIGN_PARAMS) if (state.designView?.[name] != null) params.set(k, state.designView[name]);
   if (onSees(state.entity) && seesCase(state.seesCase)) params.set('cs', state.seesCase);
   if (onDiscovery(state.entity)) writeDiscovery(params, state.discovery);
+  if (onOneSecond(state.entity)) for (const [k, name] of ONE_SECOND_PARAMS) if (state.oneSecond?.[name] != null) params.set(k, state.oneSecond[name]);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -390,6 +402,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onPowers(current.entity)) current.powersPt = null;
   if ('entity' in patch && !('designView' in patch) && previousEntity?.slug !== current.entity?.slug) current.designView = null;
   if (!onDiscovery(current.entity)) current.discovery = null;
+  if (!onOneSecond(current.entity)) current.oneSecond = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   const url = buildURL(current);
@@ -465,7 +478,8 @@ export function patchFromLink(href) {
   if (entity) patch.entity = entity;
   const named = [['y', 'year'], ['t', 'topic'], ['s', 'status'], ['er', 'era'], ['fk', 'facilityKind'],
     ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe'], ['fp', 'fire'], ['pt', 'powersPt'], ['rs', 'rideStop'], ['cs', 'seesCase'], ['dl', 'designView'], ['dp', 'designView'], ['dg', 'designView'],
-    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery']];
+    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery'],
+    ['os1', 'oneSecond'], ['os2', 'oneSecond'], ['os3', 'oneSecond'], ['os4', 'oneSecond']];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }
