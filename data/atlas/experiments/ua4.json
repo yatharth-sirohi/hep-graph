@@ -82,7 +82,26 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Collision energy",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "540 GeV",
+        "locator": "title",
+        "note": "",
+        "quote": "at a centre-of-mass energy of 540 GeV",
+        "sources": [
+          "src:colliders2-ua4-elastic-total-cross-section-plb-1982"
+        ],
+        "unit": "GeV",
+        "value": 540,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "collider",
   "lineage": [],
   "links": {

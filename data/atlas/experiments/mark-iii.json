@@ -94,7 +94,44 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Magnet field",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "magnetic_field",
+        "display": "0.4 T",
+        "locator": "section 'MARK III'",
+        "note": "The source gives 4.0 kG.",
+        "quote": "4.0 kG conventional aluminum coil",
+        "sources": [
+          "src:argus-lbl-major-detectors-1985"
+        ],
+        "unit": "T",
+        "value": 0.4,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "label": "Drift chamber length",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "234 cm",
+        "locator": "section 'MARK III'",
+        "note": "",
+        "quote": "Drift chamber, O.D. 229 cm, length 234 cm",
+        "sources": [
+          "src:argus-lbl-major-detectors-1985"
+        ],
+        "unit": "m",
+        "value": 2.34,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "collider",
   "lineage": [],
   "links": {
@@ -121,7 +158,8 @@
   "secondary_kinds": [],
   "sources": [
     "src:colliders2-slac-ahro-mark-page",
-    "src:colliders2-aip-icos-mark-iii"
+    "src:colliders2-aip-icos-mark-iii",
+    "src:argus-lbl-major-detectors-1985"
   ],
   "status": "completed",
   "summary": {

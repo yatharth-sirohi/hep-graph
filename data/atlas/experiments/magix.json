@@ -67,7 +67,26 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Planned electron beam energy",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "105 MeV",
+        "locator": "section 'The MESA accelerator'",
+        "note": "A plan: the beam of the energy recovery mode, in which MAGIX will run.",
+        "quote": "In ERM, the accelerator will provide a beam current of up to 1 mA at 105 MeV for the MAGIX internal target experiment",
+        "sources": [
+          "src:magix-mesa-light-dark-matter-arxiv-2018"
+        ],
+        "unit": "MeV",
+        "value": 105,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "hadron_structure",
   "lineage": [],
   "links": {
@@ -108,7 +127,8 @@
   ],
   "sources": [
     "src:hadron2-magix-website",
-    "src:hadron2-mainz-mesa-page"
+    "src:hadron2-mainz-mesa-page",
+    "src:magix-mesa-light-dark-matter-arxiv-2018"
   ],
   "status": "construction",
   "summary": {

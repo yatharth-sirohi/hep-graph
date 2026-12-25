@@ -69,7 +69,44 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Each spectrometer weighs",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "mass",
+        "display": "over 200 t",
+        "locator": "A1 collaboration website",
+        "note": "",
+        "quote": "The spectrometers of the A1 collaboration are about 15 meters in size and each weighs more than 200 tons.",
+        "sources": [
+          "src:hadron2-a1-collaboration-website"
+        ],
+        "unit": "t",
+        "value": 200,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "label": "Spectrometer size",
+      "quantity": {
+        "approx": true,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "≈15 m",
+        "locator": "A1 collaboration website",
+        "note": "",
+        "quote": "The spectrometers of the A1 collaboration are about 15 meters in size and each weighs more than 200 tons.",
+        "sources": [
+          "src:hadron2-a1-collaboration-website"
+        ],
+        "unit": "m",
+        "value": 15,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "hadron_structure",
   "lineage": [],
   "links": {

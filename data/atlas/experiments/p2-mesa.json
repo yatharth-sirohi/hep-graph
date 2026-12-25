@@ -68,7 +68,26 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Weak mixing angle precision, goal",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "0.14%",
+        "locator": "abstract",
+        "note": "A design goal, not a measurement.",
+        "quote": "aims for a high precision determination of the weak mixing angle to a precision of 0.14%",
+        "sources": [
+          "src:hadron2-p2-experiment-arxiv-2018"
+        ],
+        "unit": "%",
+        "value": 0.14,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "electroweak_precision",
   "lineage": [],
   "links": {

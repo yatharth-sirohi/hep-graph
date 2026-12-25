@@ -95,7 +95,44 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Collision energy",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "29 GeV",
+        "locator": "opening",
+        "note": "",
+        "quote": "which studied 29 GeV e+e– collisions at the PEP storage ring at SLAC",
+        "sources": [
+          "src:colliders2-cerncourier-tpc-turns-25"
+        ],
+        "unit": "GeV",
+        "value": 29,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "label": "Time projection chamber length",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "2 m",
+        "locator": "TPC description",
+        "note": "",
+        "quote": "This 2 m long cylindrical TPC had an inner diameter of 40 cm and an outer diameter of 2 m",
+        "sources": [
+          "src:colliders2-cerncourier-tpc-turns-25"
+        ],
+        "unit": "m",
+        "value": 2,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "collider",
   "lineage": [],
   "links": {

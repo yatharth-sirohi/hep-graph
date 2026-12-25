@@ -65,7 +65,44 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Solenoid field",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "magnetic_field",
+        "display": "3 T",
+        "locator": "title",
+        "note": "",
+        "quote": "A 3 tesla superconducting solenoid for the AMY particle detector at TRISTAN",
+        "sources": [
+          "src:colliders2-amy-solenoid-ieee-1987"
+        ],
+        "unit": "T",
+        "value": 3,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "label": "Magnet cryostat length",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "2.10 m",
+        "locator": "section 'AMY'",
+        "note": "From a 1985 survey, printed before the detector took data.",
+        "quote": "Cryostat inner diameter = 2.22 m, length = 2.10 m",
+        "sources": [
+          "src:argus-lbl-major-detectors-1985"
+        ],
+        "unit": "m",
+        "value": 2.1,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "collider",
   "lineage": [],
   "links": {
@@ -93,7 +130,8 @@
   "sources": [
     "src:colliders2-kondo-tristan-and-kekb-colliders",
     "src:kek-history-page",
-    "src:colliders2-amy-solenoid-ieee-1987"
+    "src:colliders2-amy-solenoid-ieee-1987",
+    "src:argus-lbl-major-detectors-1985"
   ],
   "status": "completed",
   "summary": {
