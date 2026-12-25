@@ -687,13 +687,13 @@ def test_the_outer_size_note_is_shown_with_the_model(atlas):
 def test_bundle_and_index(tmp_path):
     first = build.build(DATA, tmp_path / "out", build_date=DAY)
     assert not first.errors
-    paths = {"models/index.json", "models/hyper-kamiokande.json"}
+    paths = {"models/index.json", "models/miniboone.json"}
     assert paths <= set(first.manifest["bundles"])
     for path in paths:
         assert json.loads((tmp_path / "out" / path).read_text(encoding="utf-8"))["version"] == first.version
-    index = json.loads(first.files["models/index.json"])["models"]["hyper-kamiokande"]
+    index = json.loads(first.files["models/index.json"])["models"]["miniboone"]
     assert index["level"] == "shell" and index["layer_count"] == index["sourced_count"] == 1
-    assert index["size_text"] == "68 m across, 71 m tall" and index["fire"]["ok"] is False
+    assert index["size_text"] == "12.2 m across" and index["fire"]["ok"] is False
     assert "models" not in json.loads(first.files["atlas.json"])
     assert build.build(DATA, tmp_path / "out", build_date=DAY, check=True).ok
 
@@ -708,12 +708,12 @@ def test_model_pages_wait_for_the_viewer(atlas, monkeypatch):
     fire = {f"view/fire/{slug}" for slug, row in index.items() if row["fire"]["ok"]}   # "Fire a particle"
     assert set(models.pages(bundles)) == ({"view/models", "view/fire"} | fire
                                           | {f"view/model/{slug}" for slug in atlas.models if atlas.models[slug].get("type") == "detector_model"})
-    assert models.pages(bundles)["view/model/hyper-kamiokande"] == (
-        "Hyper-Kamiokande detector, inside and out",
-        "68 m across, 71 m tall. The whole detector's outline. Turn it, cut it open and see what each part does.")
+    assert models.pages(bundles)["view/model/miniboone"] == (
+        "MiniBooNE detector, inside and out",
+        "12.2 m across. The whole detector's outline. Turn it, cut it open and see what each part does.")
     # an approximate size opens the sentence with a capital
-    bundles["models/index.json"]["models"]["hyper-kamiokande"]["size_text"] = "about 68 m across"
-    assert models.pages(bundles)["view/model/hyper-kamiokande"][1].startswith("About 68 m across. The whole detector's outline.")
+    bundles["models/index.json"]["models"]["miniboone"]["size_text"] = "about 12.2 m across"
+    assert models.pages(bundles)["view/model/miniboone"][1].startswith("About 12.2 m across. The whole detector's outline.")
 
 
 # ------------------------------------------------------- published positions
@@ -981,7 +981,7 @@ def test_layered_set_in_js_matches_data(atlas):
     listed = re.findall(r"'([a-z0-9-]+)'", re.search(r"export const LAYERED = \[(.*?)\];", text, re.S).group(1))
     layered = sorted(slug for slug, record in atlas.models.items() if record.get("level") == "layered")
     assert sorted(listed) == layered
-    assert len(listed) == len(set(listed)) == 12
+    assert len(listed) == len(set(listed)) == 14
 
 
 def test_without_models_every_answer_is_empty():
@@ -1647,7 +1647,28 @@ def test_junos_top_tracker_stands_45_m_above_the_pool_floor(atlas):
 
 
 FLAGSHIP_MODELS = ("atlas", "cms", "alice", "lhcb", "super-kamiokande", "juno", "dune-far-detector-1", "lz",
-                   "nova-far-detector", "icecube", "katrin", "pierre-auger-observatory")
+                   "nova-far-detector", "icecube", "katrin", "pierre-auger-observatory",
+                   "hyper-kamiokande", "xenonnt")
+
+
+def test_hyper_k_and_xenonnt_are_nested_as_their_papers_say(atlas):
+    """Both walk-in detectors are fully layered; each part stands inside the next, and
+    Hyper-Kamiokande's outer water is the 1 m at the sides and 2 m above and below that
+    arXiv:2101.05269 prints (the sizes come from three separate documents)."""
+    for slug in ("hyper-kamiokande", "xenonnt"):
+        record = atlas.models[slug]
+        assert record["level"] == "layered"
+        assert all("ghost_reason" not in layer for layer in record["layers"])
+    hk = geoms(atlas, atlas.models["hyper-kamiokande"])
+    inner, frame, tank = hk["inner-detector"], hk["support-structure"], hk["tank"]
+    assert frame["r0"] == pytest.approx(inner["r1"]) and frame["z1"] - 0.6 == pytest.approx(inner["z1"])
+    assert tank["r0"] - frame["r1"] == pytest.approx(1.0)
+    assert 71 / 2 - frame["z1"] == pytest.approx(2.0)
+    xe = geoms(atlas, atlas.models["xenonnt"])
+    order = ["tpc", "tpc-wall", "inner-cryostat", "outer-cryostat", "neutron-veto", "tank"]
+    for inside, outside in zip(order, order[1:]):
+        assert xe[inside]["r1"] <= xe[outside]["r0"] + 1e-9, (inside, outside)
+        assert xe[inside]["z1"] <= xe[outside]["z1"], (inside, outside)
 
 
 def _shells(atlas) -> dict:
@@ -1669,10 +1690,10 @@ def _quotes(node, detector):
 
 
 def test_flagships_and_shell_count(atlas):
-    """The twelve flagships are layered; every other model says what it draws, and at least
+    """The fourteen flagships are layered; every other model says what it draws, and at least
     100 draw the whole detector, its outermost structure or its main sensitive volume. A
     shell of one part is not counted (DECISIONS 27)."""
-    assert [atlas.models[slug]["level"] for slug in FLAGSHIP_MODELS] == ["layered"] * 12
+    assert [atlas.models[slug]["level"] for slug in FLAGSHIP_MODELS] == ["layered"] * 14
     shells = _shells(atlas)
     assert sorted(slug for slug, record in shells.items() if record.get("draws") not in schema.MODEL_DRAWS) == []
     # only a shell whose quotes the quote checker found counts (BUILD_PLAN correction 44)
