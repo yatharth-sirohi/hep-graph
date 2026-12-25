@@ -856,7 +856,7 @@ limits, dates, sentences and hedges (`wp/RD1`, `wp/RD2`); link and quote checker
   many addresses refuse our tools. Evidence: `check-CGc`. S. Newcomer.
 - **A.13 The note that a website is a history page is dropped by the build,** so the reader sees only the address
   (`hepgraph/atlas/build.py`). Evidence: `check-CGc`. S. Newcomer.
-- **A.14 Detectors without a 3D model:** 117 of 446 (147 of 410 before); HERA-B, HADES, A1, UA2 and others were handed back
+- **A.14 Detectors without a 3D model:** 126 of 455 (147 of 410 before); HERA-B, HADES, A1, UA2 and others were handed back
   because no source prints an overall size. Evidence: coverage-gaps 9, the outline batches' reports. L. Physicist.
 - **A.15 A third of detector records held no sourced number** (129 of 410; ALPHA, AEgIS, A1). Evidence: coverage-gaps 10. L.
   Physicist.

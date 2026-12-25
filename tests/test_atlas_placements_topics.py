@@ -23,12 +23,14 @@ def atlas():
 
 
 def test_every_detector_is_placed_at_a_site_with_coordinates(atlas):
+    """Only a detector in orbit (A38) has no place on the ground."""
     missing = []
     for detector_id, detector in atlas.by_type('detector').items():
         sites = [atlas.get(p.get('site_id')) for p in detector.get('placements') or []]
         if not any(s and (s.get('coordinates') or {}).get('lat') is not None for s in sites):
             missing.append(detector_id)
-    assert missing == []
+    in_orbit = [key for key, record in atlas.by_type('detector').items() if record.get('in_orbit')]
+    assert missing == in_orbit
 
 
 def test_each_lep_detector_stands_at_its_own_interaction_point(atlas):
