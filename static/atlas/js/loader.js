@@ -385,7 +385,7 @@ export async function getModelIndex() {
  * a reader can act on, never an empty model. */
 export async function getModel(slug) {
   const bundlePath = `models/${slug}.json`;
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || ['index', 'shaft-ride', 'powers-of-ten', 'ride-facts', 'discovery-higgs', 'bend', 'decay-check', 'supernova-1987a', 'one-second', 'error-budget', 'find-particle'].includes(slug)
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || ['index', 'shaft-ride', 'powers-of-ten', 'ride-facts', 'discovery-higgs', 'bend', 'decay-check', 'supernova-1987a', 'one-second', 'error-budget', 'find-particle', 'set-limit'].includes(slug)
       || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
   }
@@ -438,6 +438,12 @@ export async function getErrorBudget() {
 export async function getFindParticle() {
   if (!(await isBundleListed('models/find-particle.json'))) throw new Error('this Atlas data has no dimuon events');
   return fetchJSON('models/find-particle.json');
+}
+
+// ---- set a proton-lifetime limit (A40, views/set-limit.js): the searches' inputs and published limits
+export async function getSetLimit() {
+  if (!(await isBundleListed('models/set-limit.json'))) throw new Error('this Atlas data has no proton-decay search figures');
+  return fetchJSON('models/set-limit.json');
 }
 
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------

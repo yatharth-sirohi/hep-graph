@@ -143,6 +143,11 @@ export async function mount(ctx) {
       appLink(ctx, { type: 'view', slug: `error-budget/${budget}` }, 'Error bars apart: statistical and systematic parts, and what more data would do.'),
     ]));
   }
+  if (slug === 'proton-decay' && ['e-pi0', 'mu-pi0'].includes(panel.id)) {
+    root.append(h('p', { class: 'pp-own' }, [
+      appLink(ctx, { type: 'view', slug: 'set-limit' }, 'Set a limit like these yourself: exposure, efficiency, background and events seen.'),
+    ]));
+  }
   host.body.append(root);
 
   const tail = () => {

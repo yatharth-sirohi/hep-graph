@@ -92,6 +92,9 @@ VIEW_PAGES = {
                           'systematic parts, and see what more data would change.'),
     'view/find-particle': ('Find a particle in real collision data',
                            'Real CMS muon pairs from CERN Open Data: cut them and watch the J/psi, the upsilon and the Z stand out.'),
+    'view/set-limit': ('Set the proton-lifetime limit yourself',
+                       'Set the exposure, efficiency, background and events seen, and see the 90% limit on proton decay '
+                       'beside the published Super-Kamiokande limits.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
     'view/design': ('Design a detector', 'Choose a tracker, a magnet coil, calorimeters and muon chambers, order them, '

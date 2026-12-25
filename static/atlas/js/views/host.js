@@ -135,6 +135,7 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
       decay: state.decay,
       supernova: state.supernova,
       oneSecond: state.oneSecond,
+      setLimit: state.setLimit,
       atlas,
       index,
       loader,

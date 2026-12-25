@@ -156,6 +156,13 @@ function writeFind(params, view) {
     params.set(k, value === true ? '1' : String(value));
   }
 }
+// ---- set a proton-lifetime limit (views/set-limit.js): `lm1` the published search, `lm2` exposure in
+// kt yr, `lm3` efficiency in %, `lm4` background per Mt yr, `lm5` candidates seen.
+const onSetLimit = (entity) => entity?.type === 'view' && /^set-limit\/?$/.test(String(entity.slug));
+const SET_LIMIT_PARAMS = [['lm1', 'case'], ['lm2', 'exposure'], ['lm3', 'efficiency'], ['lm4', 'rate'], ['lm5', 'observed']];
+const limitValue = (name, value) => ((name === 'case' ? /^[a-z0-9-]{1,30}$/ : /^\d{1,6}(\.\d{1,6})?$/).test(value ?? '') ? value : null);
+const parseSetLimit = (params) => (SET_LIMIT_PARAMS.some(([k]) => params.has(k))
+  ? Object.fromEntries(SET_LIMIT_PARAMS.map(([k, name]) => [name, limitValue(name, params.get(k))])) : null);
 // ---- two detectors in one room (views/room.js): `ml` (<detector>/<part>) and `mc` ----
 const onRoom = (entity) => entity?.type === 'view' && /^room(\/|$)/.test(String(entity.slug));
 // ---- room -- end --------------------------------------------------------------
@@ -262,6 +269,7 @@ function parseSearch(search) {
     supernova: parseSupernova(params),
     oneSecond: parseOneSecond(params),
     findView: parseFind(params),
+    setLimit: parseSetLimit(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -429,6 +437,7 @@ function buildURL(state) {
   if (onSupernova(state.entity)) for (const [k, name] of SUPERNOVA_PARAMS) if (state.supernova?.[name] != null) params.set(k, String(state.supernova[name]));
   if (onOneSecond(state.entity)) for (const [k, name] of ONE_SECOND_PARAMS) if (state.oneSecond?.[name] != null) params.set(k, state.oneSecond[name]);
   if (onFind(state.entity)) writeFind(params, state.findView);
+  if (onSetLimit(state.entity)) for (const [k, name] of SET_LIMIT_PARAMS) if (state.setLimit?.[name] != null) params.set(k, state.setLimit[name]);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -491,6 +500,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onOneSecond(current.entity)) current.oneSecond = null;
   if ('entity' in patch && !('errorBudget' in patch) && previousEntity?.slug !== current.entity?.slug) current.errorBudget = null;
   if (!onFind(current.entity)) current.findView = null;
+  if (!onSetLimit(current.entity)) current.setLimit = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   const url = buildURL(current);
@@ -572,7 +582,8 @@ export function patchFromLink(href) {
     ['sn1', 'supernova'], ['sn2', 'supernova'], ['sn3', 'supernova'], ['sn4', 'supernova'],
     ['os1', 'oneSecond'], ['os2', 'oneSecond'], ['os3', 'oneSecond'], ['os4', 'oneSecond'],
     ['eb1', 'errorBudget'], ['eb2', 'errorBudget'], ['eb3', 'errorBudget'], ['eb4', 'errorBudget'],
-    ['od1', 'findView'], ['od2', 'findView'], ['od3', 'findView'], ['od4', 'findView'], ['od5', 'findView'], ['od6', 'findView']];
+    ['od1', 'findView'], ['od2', 'findView'], ['od3', 'findView'], ['od4', 'findView'], ['od5', 'findView'], ['od6', 'findView'],
+    ...SET_LIMIT_PARAMS.map(([param]) => [param, 'setLimit'])];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }
