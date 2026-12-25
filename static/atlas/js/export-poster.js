@@ -152,14 +152,17 @@ export async function composePoster(info, {
   let y = MARGIN + 100;
   let px = 120;
   // The timeline's year stands at the right, as on a slide: what is drawn depends on it.
-  const { label: whenLabel, value: when } = info.timeline;
-  ctx.font = `700 ${px}px ${family}`;
-  const whenWidth = ctx.measureText(when).width;
-  ctx.font = `500 36px ${family}`;
-  const labelWidth = ctx.measureText(whenLabel).width;
-  write(when, W - MARGIN - whenWidth, y, 700, px, ink);
-  write(whenLabel, W - MARGIN - labelWidth, y + 60, 500, 36, muted);
-  const beside = inner - Math.max(whenWidth, labelWidth) - 80; // the room left of it
+  let beside = inner; // the room left of it
+  if (info.timeline) { // (null for a view that does not follow the year)
+    const { label: whenLabel, value: when } = info.timeline;
+    ctx.font = `700 ${px}px ${family}`;
+    const whenWidth = ctx.measureText(when).width;
+    ctx.font = `500 36px ${family}`;
+    const labelWidth = ctx.measureText(whenLabel).width;
+    write(when, W - MARGIN - whenWidth, y, 700, px, ink);
+    write(whenLabel, W - MARGIN - labelWidth, y + 60, 500, 36, muted);
+    beside = inner - Math.max(whenWidth, labelWidth) - 80;
+  }
   ctx.font = `700 ${px}px ${family}`;
   while (px > 64 && ctx.measureText(info.title).width > beside) { px -= 4; ctx.font = `700 ${px}px ${family}`; }
   for (const line of wrap(ctx, info.title, beside)) { write(line, MARGIN, y, 700, px, ink); y += px * 1.15; }
