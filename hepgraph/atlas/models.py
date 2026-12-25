@@ -2210,6 +2210,81 @@ def _discovery(record: dict) -> _Reader:
 
 
 # ---------------------------------------------------------------------------
+# A60: three muon searches, one new physics (views/flavour-reach-model.js)
+# ---------------------------------------------------------------------------
+
+FLAVOUR_SLUG = 'flavour-reach'
+_PURE = ('fraction', ('',))
+FLAVOUR_FACTS = {
+    'fermi_constant': ('fermi_constant', ('GeV^-2',)), 'alpha': _PURE,
+    'electron_mass': ('mass_energy', ('MeV/c^2',)), 'muon_mass': ('mass_energy', ('MeV/c^2',)),
+    'reduced_planck': ('reduced_planck', ('MeV s',)),
+    **dict.fromkeys(('eg_coefficient', 'eee_c24_coefficient', 'eee_c34_coefficient', 'eee_photon_coefficient',
+                     'eee_log_offset', 'eee_c7_coefficient', 'eee_c9_coefficient', 'conv_coefficient',
+                     'quarks_u_in_proton', 'quarks_d_in_proton'), _PURE),
+}
+FLAVOUR_CHANNELS = ('eg', 'eee', 'conv')
+FLAVOUR_KINDS = ('limit90', 'design90', 'ses')
+FLAVOUR_STATEMENTS = ('lagrangians', 'scale', 'kappa_not_same', 'subset', 'method1')
+
+
+def _is_flavour(record: dict) -> bool:
+    return record.get('type') == 'flavour_facts'
+
+
+def _flavour(record: dict) -> _Reader:
+    """The findings about `flavour-reach.json`, in a reader that reads no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    facts, statements = record.get('facts'), record.get('statements')
+    lists = {key: record.get(key) for key in ('nuclei', 'limits', 'aims', 'published')}
+    if record.get('schema') != SCHEMA or record.get('slug') != FLAVOUR_SLUG \
+            or not isinstance(facts, dict) or set(facts) != set(FLAVOUR_FACTS) \
+            or not isinstance(statements, dict) or set(statements) != set(FLAVOUR_STATEMENTS) \
+            or not all(isinstance(rows, list) and rows and all(isinstance(r, dict) for r in rows)
+                       for rows in lists.values()):
+        reader.error('model-type', (), 'the flavour file needs `schema`, `slug` "flavour-reach", `nuclei`, `limits`, '
+                     '`aims`, `published`, `statements` ' + ', '.join(FLAVOUR_STATEMENTS)
+                     + ' and `facts` ' + ', '.join(FLAVOUR_FACTS))
+        return reader
+    for key, (dimension, units) in FLAVOUR_FACTS.items():
+        reader.value(facts[key], ('facts', key), dimension, units)
+    for key, node in statements.items():
+        reader.cited(node, ('statements', key))
+    nuclei = set()
+    for n, row in enumerate(lists['nuclei']):
+        nuclei.add(row.get('id'))
+        if not _text(row.get('id')) or not _text(row.get('name')):
+            reader.error('model-type', ('nuclei', n), 'a nucleus needs `id` and `name`')
+        for key in ('d', 'vp', 'vn'):
+            reader.value(row.get(key), ('nuclei', n, key), *_PURE)
+        reader.value(row.get('capture'), ('nuclei', n, 'capture'), 'rate', ('MHz',))
+    for group in ('limits', 'aims', 'published'):
+        for n, row in enumerate(lists[group]):
+            tokens = (group, n)
+            channel = row.get('channel')
+            if not _text(row.get('id')) or channel not in FLAVOUR_CHANNELS:
+                reader.error('model-type', tokens, 'a rate needs `id` and a `channel` of '
+                             + ', '.join(FLAVOUR_CHANNELS))
+            if channel == 'conv' and row.get('nucleus') not in nuclei:
+                reader.error('model-type', tokens, 'a conversion rate names one of the `nuclei`')
+            if group == 'published':
+                if row.get('kappa_end') not in ('small', 'large') \
+                        or not (_number(row.get('br')) and 0 < row['br'] < 1):
+                    reader.error('model-type', tokens, 'a published case needs `kappa_end` and a rate `br`')
+                reader.value(row.get('scale'), (*tokens, 'scale'), 'energy', ('TeV',))
+                continue
+            if row.get('kind') not in FLAVOUR_KINDS or not _text(row.get('experiment')) \
+                    or (group == 'limits') != (row.get('kind') == 'limit90'):
+                reader.error('model-type', tokens, 'a rate needs `experiment` and a `kind`: `limit90` in `limits`, '
+                             '`design90` or `ses` in `aims`')
+            br = reader.value(row.get('br'), (*tokens, 'br'), *_PURE)
+            if br is not None and br >= 1:
+                reader.error('model-dimension', (*tokens, 'br'), 'a branching ratio is below one')
+    return reader
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -2234,6 +2309,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _ride_facts(record)
     if _is_discovery(record):
         return _discovery(record)
+    if _is_flavour(record):                                          # A60
+        return _flavour(record)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -2270,7 +2347,7 @@ def build_bundles(atlas) -> dict[str, dict]:
     index: dict[str, dict] = {}
     for slug in sorted(atlas.models):
         record = atlas.models[slug]
-        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record):
+        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record) or _is_flavour(record):
             reader = _read(atlas, slug)
             if reader.failed:
                 rule, tokens, message, _ = reader.problems[0]

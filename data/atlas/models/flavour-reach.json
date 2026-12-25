@@ -1,0 +1,736 @@
+{
+  "aims": [
+    {
+      "br": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "6×10⁻¹⁴ (design)",
+        "locator": "arXiv:1801.04688, Section 1",
+        "note": "",
+        "quote": "down to 6 × 10−14 for B(µ+ → e+ γ)",
+        "sources": [
+          "src:rf07-meg-ii-design-arxiv-1801-04688"
+        ],
+        "unit": "",
+        "value": 6e-14,
+        "verified_at": "2026-12-22"
+      },
+      "channel": "eg",
+      "experiment": "MEG II",
+      "id": "meg-ii-design",
+      "kind": "design90"
+    },
+    {
+      "br": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "2×10⁻¹⁵ (single event)",
+        "locator": "arXiv:2009.11690, abstract",
+        "note": "",
+        "quote": "designed to reach a single event sensitivity of 2 · 10−15",
+        "sources": [
+          "src:mu3e-roster-2020-09"
+        ],
+        "unit": "",
+        "value": 2e-15,
+        "verified_at": "2026-12-22"
+      },
+      "channel": "eee",
+      "experiment": "Mu3e phase I",
+      "id": "mu3e-phase-1",
+      "kind": "ses"
+    },
+    {
+      "br": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "10⁻¹⁶ (90% C.L. goal)",
+        "locator": "arXiv:2009.11690, Section 1.1",
+        "note": "",
+        "quote": "or otherwise to exclude a branching fraction of > 10−16 at the 90 % confidence level",
+        "sources": [
+          "src:mu3e-roster-2020-09"
+        ],
+        "unit": "",
+        "value": 1e-16,
+        "verified_at": "2026-12-22"
+      },
+      "channel": "eee",
+      "experiment": "Mu3e",
+      "id": "mu3e-final",
+      "kind": "design90"
+    },
+    {
+      "br": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "7×10⁻¹⁵ (90% C.L. goal)",
+        "locator": "arXiv:1812.09018, abstract",
+        "note": "",
+        "quote": "90 % upper limit of branching ratio of 7 × 10−15",
+        "sources": [
+          "src:muons-arxiv-1812-09018"
+        ],
+        "unit": "",
+        "value": 7e-15,
+        "verified_at": "2026-12-22"
+      },
+      "channel": "conv",
+      "experiment": "COMET phase I",
+      "id": "comet-phase-1",
+      "kind": "design90",
+      "nucleus": "al"
+    },
+    {
+      "br": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "2.6×10⁻¹⁷ (single event)",
+        "locator": "arXiv:1812.09018, Section 3",
+        "note": "",
+        "quote": "The goal of the full experiment is a SES of 2.6 × 10−17",
+        "sources": [
+          "src:muons-arxiv-1812-09018"
+        ],
+        "unit": "",
+        "value": 2.6e-17,
+        "verified_at": "2026-12-22"
+      },
+      "channel": "conv",
+      "experiment": "COMET phase II",
+      "id": "comet-phase-2",
+      "kind": "ses",
+      "nucleus": "al"
+    },
+    {
+      "br": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "2.87×10⁻¹⁷ (single event)",
+        "locator": "arXiv:1501.05241, Section 2",
+        "note": "",
+        "quote": "measuring Rµe with a single-event sensitivity of 2.87 × 10–17",
+        "sources": [
+          "src:muons-arxiv-1501-05241"
+        ],
+        "unit": "",
+        "value": 2.87e-17,
+        "verified_at": "2026-12-22"
+      },
+      "channel": "conv",
+      "experiment": "Mu2e",
+      "id": "mu2e",
+      "kind": "ses",
+      "nucleus": "al"
+    }
+  ],
+  "facts": {
+    "alpha": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "1/137.035999177",
+      "locator": "PDG 2026 physical constants table, fine-structure constant",
+      "note": "",
+      "quote": "7.297 352 5643(11)×10−3 =1/137.035 999 177(21)",
+      "sources": [
+        "src:icecube-pdg-constants-2026"
+      ],
+      "unit": "",
+      "value": 0.0072973525643,
+      "verified_at": "2026-12-22"
+    },
+    "conv_coefficient": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "2",
+      "locator": "arXiv:hep-ph/0203110, Eq. (14)",
+      "note": "",
+      "quote": "ωconv = 2G2F A∗R D + g̃LS S (p) + g̃LS S (n) + g̃LV V (p) + g̃LV V (n)",
+      "sources": [
+        "src:flavour-kitano-koike-okada-arxiv-hep-ph-0203110"
+      ],
+      "unit": "",
+      "value": 2,
+      "verified_at": "2026-12-22"
+    },
+    "eee_c24_coefficient": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "2",
+      "locator": "arXiv:hep-ph/9909265, Eq. (117)",
+      "note": "",
+      "quote": "2(C1 + C2 ) + (C3 + C4 ) + 32{ln( 2 ) − }(C5 + C6 )",
+      "sources": [
+        "src:flavour-kuno-okada-arxiv-hep-ph-9909265"
+      ],
+      "unit": "",
+      "value": 2,
+      "verified_at": "2026-12-22"
+    },
+    "eee_c34_coefficient": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "1",
+      "locator": "arXiv:hep-ph/9909265, Eq. (117)",
+      "note": "",
+      "quote": "2(C1 + C2 ) + (C3 + C4 ) + 32{ln( 2 ) − }(C5 + C6 )",
+      "sources": [
+        "src:flavour-kuno-okada-arxiv-hep-ph-9909265"
+      ],
+      "unit": "",
+      "value": 1,
+      "verified_at": "2026-12-22"
+    },
+    "eee_c7_coefficient": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "16",
+      "locator": "arXiv:hep-ph/9909265, Eq. (117)",
+      "note": "",
+      "quote": "+16(C7 + C8 ) + 8(C9 + C10 ),",
+      "sources": [
+        "src:flavour-kuno-okada-arxiv-hep-ph-9909265"
+      ],
+      "unit": "",
+      "value": 16,
+      "verified_at": "2026-12-22"
+    },
+    "eee_c9_coefficient": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "8",
+      "locator": "arXiv:hep-ph/9909265, Eq. (117)",
+      "note": "",
+      "quote": "+16(C7 + C8 ) + 8(C9 + C10 ),",
+      "sources": [
+        "src:flavour-kuno-okada-arxiv-hep-ph-9909265"
+      ],
+      "unit": "",
+      "value": 8,
+      "verified_at": "2026-12-22"
+    },
+    "eee_log_offset": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "11/4",
+      "locator": "arXiv:hep-ph/9909265, Eq. (117)",
+      "note": "The fraction 11/4 is printed stacked: the 11 and the 4 fall on their own lines in the text of the file.",
+      "quote": "32{ln( 2 ) − }(C5 + C6 ) me 4",
+      "sources": [
+        "src:flavour-kuno-okada-arxiv-hep-ph-9909265"
+      ],
+      "unit": "",
+      "value": 2.75,
+      "verified_at": "2026-12-22"
+    },
+    "eee_photon_coefficient": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "32",
+      "locator": "arXiv:hep-ph/9909265, Eq. (117)",
+      "note": "",
+      "quote": "2(C1 + C2 ) + (C3 + C4 ) + 32{ln( 2 ) − }(C5 + C6 )",
+      "sources": [
+        "src:flavour-kuno-okada-arxiv-hep-ph-9909265"
+      ],
+      "unit": "",
+      "value": 32,
+      "verified_at": "2026-12-22"
+    },
+    "eg_coefficient": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "384",
+      "locator": "arXiv:hep-ph/9909265, Eq. (105)",
+      "note": "",
+      "quote": "B(µ+ → e+ γ) = Γ(µ+ → e+ γ) = 384π 2 (|AR |2 + |AL |2 ).",
+      "sources": [
+        "src:flavour-kuno-okada-arxiv-hep-ph-9909265"
+      ],
+      "unit": "",
+      "value": 384,
+      "verified_at": "2026-12-22"
+    },
+    "electron_mass": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "mass_energy",
+      "display": "0.51099895 MeV/c²",
+      "locator": "PDG 2026 physical constants table, electron mass",
+      "note": "",
+      "quote": "0.510 998 950 69(16) MeV/c2",
+      "sources": [
+        "src:icecube-pdg-constants-2026"
+      ],
+      "unit": "MeV/c^2",
+      "value": 0.51099895069,
+      "verified_at": "2026-12-22"
+    },
+    "fermi_constant": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fermi_constant",
+      "display": "1.1663785×10⁻⁵ GeV⁻²",
+      "locator": "PDG 2026 physical constants table, Fermi coupling constant",
+      "note": "",
+      "quote": "1.166 378 5(6) ×10−5 GeV−2",
+      "sources": [
+        "src:icecube-pdg-constants-2026"
+      ],
+      "unit": "GeV^-2",
+      "value": 1.1663785e-05,
+      "verified_at": "2026-12-22"
+    },
+    "muon_mass": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "mass_energy",
+      "display": "105.6583755 MeV/c²",
+      "locator": "PDG 2026 muon listing, µ MASS (MeV)",
+      "note": "",
+      "quote": "105.6583755± 0.0000023",
+      "sources": [
+        "src:flavour-pdg-muon-listing-2026"
+      ],
+      "unit": "MeV/c^2",
+      "value": 105.6583755,
+      "verified_at": "2026-12-22"
+    },
+    "quarks_d_in_proton": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "1",
+      "locator": "arXiv:hep-ph/0203110, Eq. (17)",
+      "note": "",
+      "quote": "g̃LV,RV = 2gLV,RV (u) + gLV,RV (d)",
+      "sources": [
+        "src:flavour-kitano-koike-okada-arxiv-hep-ph-0203110"
+      ],
+      "unit": "",
+      "value": 1,
+      "verified_at": "2026-12-22"
+    },
+    "quarks_u_in_proton": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "2",
+      "locator": "arXiv:hep-ph/0203110, Eq. (17)",
+      "note": "",
+      "quote": "g̃LV,RV = 2gLV,RV (u) + gLV,RV (d)",
+      "sources": [
+        "src:flavour-kitano-koike-okada-arxiv-hep-ph-0203110"
+      ],
+      "unit": "",
+      "value": 2,
+      "verified_at": "2026-12-22"
+    },
+    "reduced_planck": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "reduced_planck",
+      "display": "6.582119569×10⁻²² MeV s",
+      "locator": "PDG 2026 physical constants table, Planck constant, reduced",
+      "note": "",
+      "quote": "6.582 119 569. . . × 10 −22 MeV s",
+      "sources": [
+        "src:icecube-pdg-constants-2026"
+      ],
+      "unit": "MeV s",
+      "value": 6.582119569e-22,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "limits": [
+    {
+      "br": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "1.5×10⁻¹³ (90% C.L.)",
+        "locator": "arXiv:2504.15711, abstract",
+        "note": "",
+        "quote": "yielding an upper limit on the branching ratio of B(µ+ → e+ γ) < 1.5 × 10−13 (90 % C.L.)",
+        "sources": [
+          "src:flavour-meg-ii-limit-arxiv-2504-15711"
+        ],
+        "unit": "",
+        "value": 1.5e-13,
+        "verified_at": "2026-12-22"
+      },
+      "channel": "eg",
+      "experiment": "MEG II",
+      "id": "meg-ii-2025",
+      "kind": "limit90"
+    },
+    {
+      "br": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "1.0×10⁻¹² (90% C.L.)",
+        "locator": "arXiv:1501.05241, Section 3.1 (current experimental limits)",
+        "note": "",
+        "quote": "BR(µ+→ e+e+e−) < 1.0×10−12 [4]",
+        "sources": [
+          "src:muons-arxiv-1501-05241"
+        ],
+        "unit": "",
+        "value": 1e-12,
+        "verified_at": "2026-12-22"
+      },
+      "channel": "eee",
+      "experiment": "SINDRUM",
+      "id": "sindrum-1988",
+      "kind": "limit90"
+    },
+    {
+      "br": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "7×10⁻¹³ (90% C.L.) on gold",
+        "locator": "arXiv:1501.05241, Section 3.3 (SINDRUM II)",
+        "note": "",
+        "quote": "A final limit on muon to electron conversion in gold was set at 7 × 10−13 (90% CL).",
+        "sources": [
+          "src:muons-arxiv-1501-05241"
+        ],
+        "unit": "",
+        "value": 7e-13,
+        "verified_at": "2026-12-22"
+      },
+      "channel": "conv",
+      "experiment": "SINDRUM II",
+      "id": "sindrum-ii-2006",
+      "kind": "limit90",
+      "nucleus": "au"
+    }
+  ],
+  "nuclei": [
+    {
+      "capture": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "rate",
+        "display": "0.7054×10⁶ s⁻¹",
+        "locator": "arXiv:hep-ph/0203110, Table 8, row aluminium-27",
+        "note": "The table is headed ωcapt (106 s−1 ); 10⁶ s⁻¹ is written as MHz.",
+        "quote": "13 Al 0.7054",
+        "sources": [
+          "src:flavour-kitano-koike-okada-arxiv-hep-ph-0203110"
+        ],
+        "unit": "MHz",
+        "value": 0.7054,
+        "verified_at": "2026-12-22"
+      },
+      "d": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "0.0362",
+        "locator": "arXiv:hep-ph/0203110, Table 1 (method 1), row aluminium-27, column D",
+        "note": "In units of the muon mass to the power 5/2. Method 1: neutrons distributed as protons. Columns: D, S(p), V(p), S(n), V(n).",
+        "quote": "13 Al 0.0362 0.0155 0.0161 0.0167 0.0173",
+        "sources": [
+          "src:flavour-kitano-koike-okada-arxiv-hep-ph-0203110"
+        ],
+        "unit": "",
+        "value": 0.0362,
+        "verified_at": "2026-12-22"
+      },
+      "id": "al",
+      "name": "aluminium-27",
+      "vn": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "0.0173",
+        "locator": "arXiv:hep-ph/0203110, Table 1 (method 1), row aluminium-27, column V(n)",
+        "note": "In units of the muon mass to the power 5/2. Method 1: neutrons distributed as protons. Columns: D, S(p), V(p), S(n), V(n).",
+        "quote": "13 Al 0.0362 0.0155 0.0161 0.0167 0.0173",
+        "sources": [
+          "src:flavour-kitano-koike-okada-arxiv-hep-ph-0203110"
+        ],
+        "unit": "",
+        "value": 0.0173,
+        "verified_at": "2026-12-22"
+      },
+      "vp": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "0.0161",
+        "locator": "arXiv:hep-ph/0203110, Table 1 (method 1), row aluminium-27, column V(p)",
+        "note": "In units of the muon mass to the power 5/2. Method 1: neutrons distributed as protons. Columns: D, S(p), V(p), S(n), V(n).",
+        "quote": "13 Al 0.0362 0.0155 0.0161 0.0167 0.0173",
+        "sources": [
+          "src:flavour-kitano-koike-okada-arxiv-hep-ph-0203110"
+        ],
+        "unit": "",
+        "value": 0.0161,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "capture": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "rate",
+        "display": "2.59×10⁶ s⁻¹",
+        "locator": "arXiv:hep-ph/0203110, Table 8, row titanium-48",
+        "note": "The table is headed ωcapt (106 s−1 ); 10⁶ s⁻¹ is written as MHz.",
+        "quote": "22 Ti 2.59",
+        "sources": [
+          "src:flavour-kitano-koike-okada-arxiv-hep-ph-0203110"
+        ],
+        "unit": "MHz",
+        "value": 2.59,
+        "verified_at": "2026-12-22"
+      },
+      "d": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "0.0864",
+        "locator": "arXiv:hep-ph/0203110, Table 1 (method 1), row titanium-48, column D",
+        "note": "In units of the muon mass to the power 5/2. Method 1: neutrons distributed as protons. Columns: D, S(p), V(p), S(n), V(n).",
+        "quote": "22 Ti 0.0864 0.0368 0.0396 0.0435 0.0468",
+        "sources": [
+          "src:flavour-kitano-koike-okada-arxiv-hep-ph-0203110"
+        ],
+        "unit": "",
+        "value": 0.0864,
+        "verified_at": "2026-12-22"
+      },
+      "id": "ti",
+      "name": "titanium-48",
+      "vn": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "0.0468",
+        "locator": "arXiv:hep-ph/0203110, Table 1 (method 1), row titanium-48, column V(n)",
+        "note": "In units of the muon mass to the power 5/2. Method 1: neutrons distributed as protons. Columns: D, S(p), V(p), S(n), V(n).",
+        "quote": "22 Ti 0.0864 0.0368 0.0396 0.0435 0.0468",
+        "sources": [
+          "src:flavour-kitano-koike-okada-arxiv-hep-ph-0203110"
+        ],
+        "unit": "",
+        "value": 0.0468,
+        "verified_at": "2026-12-22"
+      },
+      "vp": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "0.0396",
+        "locator": "arXiv:hep-ph/0203110, Table 1 (method 1), row titanium-48, column V(p)",
+        "note": "In units of the muon mass to the power 5/2. Method 1: neutrons distributed as protons. Columns: D, S(p), V(p), S(n), V(n).",
+        "quote": "22 Ti 0.0864 0.0368 0.0396 0.0435 0.0468",
+        "sources": [
+          "src:flavour-kitano-koike-okada-arxiv-hep-ph-0203110"
+        ],
+        "unit": "",
+        "value": 0.0396,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "capture": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "rate",
+        "display": "13.07×10⁶ s⁻¹",
+        "locator": "arXiv:hep-ph/0203110, Table 8, row gold-197",
+        "note": "The table is headed ωcapt (106 s−1 ); 10⁶ s⁻¹ is written as MHz.",
+        "quote": "79 Au 13.07",
+        "sources": [
+          "src:flavour-kitano-koike-okada-arxiv-hep-ph-0203110"
+        ],
+        "unit": "MHz",
+        "value": 13.07,
+        "verified_at": "2026-12-22"
+      },
+      "d": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "0.189",
+        "locator": "arXiv:hep-ph/0203110, Table 1 (method 1), row gold-197, column D",
+        "note": "In units of the muon mass to the power 5/2. Method 1: neutrons distributed as protons. Columns: D, S(p), V(p), S(n), V(n).",
+        "quote": "79 Au 0.189 0.0614 0.0974 0.0918 0.146",
+        "sources": [
+          "src:flavour-kitano-koike-okada-arxiv-hep-ph-0203110"
+        ],
+        "unit": "",
+        "value": 0.189,
+        "verified_at": "2026-12-22"
+      },
+      "id": "au",
+      "name": "gold-197",
+      "vn": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "0.146",
+        "locator": "arXiv:hep-ph/0203110, Table 1 (method 1), row gold-197, column V(n)",
+        "note": "In units of the muon mass to the power 5/2. Method 1: neutrons distributed as protons. Columns: D, S(p), V(p), S(n), V(n).",
+        "quote": "79 Au 0.189 0.0614 0.0974 0.0918 0.146",
+        "sources": [
+          "src:flavour-kitano-koike-okada-arxiv-hep-ph-0203110"
+        ],
+        "unit": "",
+        "value": 0.146,
+        "verified_at": "2026-12-22"
+      },
+      "vp": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "0.0974",
+        "locator": "arXiv:hep-ph/0203110, Table 1 (method 1), row gold-197, column V(p)",
+        "note": "In units of the muon mass to the power 5/2. Method 1: neutrons distributed as protons. Columns: D, S(p), V(p), S(n), V(n).",
+        "quote": "79 Au 0.189 0.0614 0.0974 0.0918 0.146",
+        "sources": [
+          "src:flavour-kitano-koike-okada-arxiv-hep-ph-0203110"
+        ],
+        "unit": "",
+        "value": 0.0974,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
+  "published": [
+    {
+      "br": 1e-13,
+      "channel": "eg",
+      "id": "eg-small-kappa",
+      "kappa_end": "small",
+      "scale": {
+        "approx": true,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "2500 TeV",
+        "locator": "arXiv:1303.4097, Section 2.3",
+        "note": "The signs ≪ and ≫ are lost in the text of the file; they were read from the rendered page.",
+        "quote": "For κ ≪ 1, an experiment sensitive to Br(µ → eγ) > 10−13 will probe Λ values less than 2500 TeV",
+        "sources": [
+          "src:flavour-degouvea-vogel-arxiv-1303-4097"
+        ],
+        "unit": "TeV",
+        "value": 2500,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "br": 1e-16,
+      "channel": "conv",
+      "id": "conv-large-kappa",
+      "kappa_end": "large",
+      "nucleus": "al",
+      "scale": {
+        "approx": true,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "7000 TeV",
+        "locator": "arXiv:1303.4097, Section 2.3",
+        "note": "The signs ≪ and ≫ are lost in the text of the file; they were read from the rendered page.",
+        "quote": "while for κ ≫ 1 an experiment sensitive to Br(µ → e conv in 27 Al) > 10−16 will probe Λ values less than 7000 TeV",
+        "sources": [
+          "src:flavour-degouvea-vogel-arxiv-1303-4097"
+        ],
+        "unit": "TeV",
+        "value": 7000,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "br": 1e-15,
+      "channel": "eee",
+      "id": "eee-large-kappa",
+      "kappa_end": "large",
+      "scale": {
+        "approx": true,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "1800 TeV",
+        "locator": "arXiv:1303.4097, Section 2.3",
+        "note": "The signs ≪ and ≫ are lost in the text of the file; they were read from the rendered page.",
+        "quote": "for κ ≫ 1, an experiment sensitive to Br(µ → eee) > 10−15 will probe Λ values less than 1800 TeV",
+        "sources": [
+          "src:flavour-degouvea-vogel-arxiv-1303-4097"
+        ],
+        "unit": "TeV",
+        "value": 1800,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "flavour-reach",
+  "statements": {
+    "kappa_not_same": {
+      "confidence": "verified",
+      "locator": "arXiv:1303.4097, after Figure 2",
+      "quote": "keeping in mind that κ and Λ in Eqs. (2,3) are not the same, it is impossible to unambiguously compare the two CLFV probes",
+      "sources": [
+        "src:flavour-degouvea-vogel-arxiv-1303-4097"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "lagrangians": {
+      "confidence": "verified",
+      "locator": "arXiv:1303.4097, Eqs. (2) and (3)",
+      "quote": "the dimensionless parameter κ, which governs the relative size of the two different types of operators",
+      "sources": [
+        "src:flavour-degouvea-vogel-arxiv-1303-4097"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "method1": {
+      "confidence": "verified",
+      "locator": "arXiv:hep-ph/0203110, caption of Table 1",
+      "quote": "neutron distribution are assumed to be same as that of protons",
+      "sources": [
+        "src:flavour-kitano-koike-okada-arxiv-hep-ph-0203110"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "scale": {
+      "confidence": "verified",
+      "locator": "arXiv:1303.4097, below Eq. (2)",
+      "quote": "the dimensionful Λ parameter (with dimensions of mass), which is meant to represent the effective mass scale of the new degrees of freedom",
+      "sources": [
+        "src:flavour-degouvea-vogel-arxiv-1303-4097"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "subset": {
+      "confidence": "verified",
+      "locator": "arXiv:1303.4097, footnote 6",
+      "quote": "Modulo extreme constructive/destructive interference effects among different effective operators, the points made here remain valid.",
+      "sources": [
+        "src:flavour-degouvea-vogel-arxiv-1303-4097"
+      ],
+      "verified_at": "2026-12-22"
+    }
+  },
+  "type": "flavour_facts"
+}
