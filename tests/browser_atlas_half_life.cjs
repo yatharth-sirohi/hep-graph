@@ -112,7 +112,7 @@ const READY = '#hm-table tbody tr';
     await page.locator('#hm-nme-box').fill('2');
     await page.locator('#hm-nme-box').blur();
     await waitQuery(page, 'hm2=2');
-    assert.equal(await text(page, '#hm-mass'), '67.5 meV'); // 28.3 x 4.77 / 2
+    assert.equal(await text(page, '#hm-mass'), '67.4 meV'); // 28.26 x 4.77 / 2
     assert.equal(await value(page, '#hm-nme'), 'typed');
   });
 
