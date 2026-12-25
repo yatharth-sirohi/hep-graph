@@ -127,7 +127,7 @@ MINIMUM = {
     "w-mass": {"main": 20, "first": 8},
     "rare-kaon-decays": {"charged": 10, "neutral": 13},
     "sterile-neutrinos": {"electron": 12, "appearance": 19, "muon": 11},
-    "missing-solar-neutrinos": {"boron": 21, "counting": 10},
+    "missing-solar-neutrinos": {"boron": 24, "counting": 10},
 }
 
 
@@ -140,6 +140,14 @@ def test_the_plots_with_measurements_are_published(atlas):
             drawn = [p for r in atlas.measurements.values() if r["plot"] == slug for p in r["points"]
                      if p["panel"] == panel_id and p.get("draw", True) is not False]
             assert len(drawn) >= least, (slug, panel_id, len(drawn))
+
+
+def test_the_value_axis_names_its_unit(atlas):
+    """A number on an axis without its unit cannot be read."""
+    for slug, plot in atlas.plots.items():
+        for panel in plot["panels"]:
+            if panel["y"]["unit"]:
+                assert panel["y"]["label"].endswith(")"), (slug, panel["id"], panel["y"]["label"])
 
 
 def test_the_words_of_a_panel_are_true_of_that_panel(atlas):

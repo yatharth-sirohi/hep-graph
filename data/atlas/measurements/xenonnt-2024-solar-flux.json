@@ -1,0 +1,48 @@
+{
+  "date": "2024-08-06",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2408.02877, submission history",
+  "date_quote": "Submitted on 6 Aug 2024 (v1)",
+  "experiment_id": "experiment:xenonnt",
+  "experiment_name": null,
+  "label": "XENONnT, first indication (2024)",
+  "paper": {
+    "arxiv": "2408.02877",
+    "doi": "10.1103/PhysRevLett.133.191002",
+    "journal": "Phys. Rev. Lett. 133, 191002 (2024)",
+    "title": "First Indication of Solar $^8$B Neutrinos via Coherent Elastic Neutrino-Nucleus Scattering with XENONnT"
+  },
+  "plot": "missing-solar-neutrinos",
+  "points": [
+    {
+      "as_written": "4.7",
+      "confidence": "verified",
+      "draw": false,
+      "key": "cevns",
+      "kind": "value",
+      "locator": "arXiv:2408.02877, abstract",
+      "panel": "boron",
+      "quote": "The measured $^8$B solar neutrino flux of $(4.7_{-2.3}^{+3.6})\\times 10^6 \\mathrm{cm}^{-2}\\mathrm{s}^{-1}$ is consistent with results from the Sudbury Neutrino Observatory",
+      "series": "all",
+      "uncertainties": [
+        {
+          "as_written": "_{-2.3}^{+3.6}",
+          "type": "total"
+        }
+      ],
+      "unit": "10^6 cm^-2 s^-1",
+      "verified_at": "2026-12-22",
+      "why_not": "Counts all three kinds, but its uncertainty would run off the top of this scale."
+    }
+  ],
+  "result_id": "result:xenonnt-b8-cevns-indication-2024",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "XENONnT 2024",
+  "slug": "xenonnt-2024-solar-flux",
+  "sources": [
+    "src:dm-noble-liquid-xenonnt-b8-cevns-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
