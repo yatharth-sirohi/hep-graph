@@ -204,16 +204,16 @@ export async function mount(ctx) {
     }
     // Published points: a filled square with an arrow up (a lower limit) and its year. The years
     // go to the right and below, so that they stay off the curve that runs above them.
-    // One that would run into the year before it stands to the right of its square instead.
+    // The last stands to the right of its square, clear of the year before it on a phone.
     const marked = search.map((p, i) => {
       const cx = x(p.inputs.exposure);
       const cy = y(p.paper);
-      const beside = i > 0 && cx - x(search[i - 1].inputs.exposure) < 36;
+      const beside = i === search.length - 1;
       return s('g', { class: 'sl-pub', 'data-case': p.c.id, 'data-value': String(p.paper) }, [
         s('line', { x1: cx, x2: cx, y1: cy, y2: cy - 16 }),
         s('path', { d: `M${cx - 4},${cy - 11}L${cx},${cy - 17}L${cx + 4},${cy - 11}` }),
         s('rect', { x: cx - 4.5, y: cy - 4.5, width: 9, height: 9 }),
-        s('text', { class: 'sl-small', x: cx + (beside ? 13 : 2), y: cy + (beside ? (narrow.matches ? 5 : 12) : 19), 'text-anchor': beside ? 'start' : 'middle' }, String(p.c.year)),
+        s('text', { class: 'sl-small', x: cx + (beside ? 13 : 2), y: cy + (beside ? 12 : 19), 'text-anchor': beside ? 'start' : 'middle' }, String(p.c.year)),
       ]);
     });
     const mine = changedKeys().length > 0;
