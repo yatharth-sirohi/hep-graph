@@ -224,7 +224,8 @@ function rectCircleOverlap(rect, circle) {
  * Where each point's label goes. `items`: `{ id, x, y, r, w, h, priority }` (the marker's centre and
  * radius, the label's size; higher priority is placed first and kept when room runs out), `bounds`:
  * `{ x0, y0, x1, y1 }`, the area labels may use (an item may ask for its label on the left: `side: 'left'`),
- * `options.segments`: lines `{ x1, y1, x2, y2 }` a label should stay off, `options.omit`: drop a label that cannot be placed
+ * `options.segments`: lines `{ x1, y1, x2, y2 }` a label should stay off, `options.flat`: level lines `{ id, x1, x2, y }`
+ * that are results too, past whose ends another's name should not stand, `options.omit`: drop a label that cannot be placed
  * clear of the others instead of crowding it, `options.leaderMinPriority`: drop a label that would need
  * a leader line unless its priority is at least this, `options.marks`: every mark `{ id, x, y }`; a label
  * set nearer to one of them than to its own, where it would seem to name that one, is moved or (with
@@ -300,6 +301,11 @@ export function placeLabels(items, bounds, options = {}) {
       }
     }
     circles.forEach((circle, i) => { if (items[i] !== self) total += rectCircleOverlap(rect, circle) * 6; });
+    // Just past the end of another result's flat line (`flat`), on its row, a name reads as that line's.
+    for (const line of options.flat || []) {
+      const past = Math.max(rect.x - line.x2, line.x1 - rect.x - rect.w);
+      if (line.id !== self.id && line.x2 - line.x1 > rect.w / 2 && Math.abs(rect.y + rect.h / 2 - line.y) < rect.h && past >= 0 && past < 3 * rect.h) total += 400;
+    }
     // The label's own marker too: a label never covers the mark it names.
     total += rectCircleOverlap(rect, { x: self.x, y: self.y, r: self.r + 1 }) * 6;
     return total;
@@ -1257,7 +1263,13 @@ export function createChart(container, spec) {
         segments.push(bar, bar);
       }
     }
-    const placement = placeLabels(items, { x0: plot.x0 + 2, y0: plot.y0 - 2, x1: plot.x1 + margin.right - 4, y1: plot.y1 - 2 }, { segments, marks: spec.roving ? allMarks : [], obstacles: spec.roving ? [...taken, ...bandBoxes.map((box) => ({ ...box, band: true }))] : taken, omit: !!spec.omitCrowdedLabels, clearLeaders: !!spec.roving, leaderMinPriority: compact ? (spec.compactLeaderMinPriority || 0) : 0 });
+    const flat = [];
+    for (const bound of spec.roving ? spec.bounds || [] : []) {
+      const line = (next.get(bound.id).segments || []).flat();
+      const level = line.map((at) => at[1]);
+      if (line.length && Math.max(...level) - Math.min(...level) < 2) flat.push({ id: bound.id, x1: Math.min(...line.map((at) => at[0])), x2: Math.max(...line.map((at) => at[0])), y: level[0] });
+    }
+    const placement = placeLabels(items, { x0: plot.x0 + 2, y0: plot.y0 - 2, x1: plot.x1 + margin.right - 4, y1: plot.y1 - 2 }, { segments, flat, marks: spec.roving ? allMarks : [], obstacles: spec.roving ? [...taken, ...bandBoxes.map((box) => ({ ...box, band: true }))] : taken, omit: !!spec.omitCrowdedLabels, clearLeaders: !!spec.roving, leaderMinPriority: compact ? (spec.compactLeaderMinPriority || 0) : 0 });
     for (const point of labelNodes) {
       const t = textFor.get(point.id);
       const spot = placement.get(point.id);
