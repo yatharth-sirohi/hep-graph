@@ -79,6 +79,19 @@ console.log(JSON.stringify({
   ],
   rows: m.downloadRows(data, na),
   curve: m.likelihoodCurve(exact),
+  words: ['na62', 'koto'].map((id) => {
+    const i = m.defaults(data, id);
+    return [m.resultText(m.result(i.method, i), i.ses), m.publishedText(data, id)];
+  }),
+  warnings: [
+    m.warnings(na), m.warnings({ ...na, method: 'fc', observed: 7 }), m.warnings({ ...na, observed: 4 }),
+    m.warnings({ ...na, background: 1, sigma: 0.8 }),
+  ],
+  plot: m.plotRows({ points: [
+    { from: 'a', kind: 'value', value: 9.6, unit: '10^-11', series: 'na62', sources: ['src:x'], locator: 'l', quote: 'q' },
+    { from: 'b', draw: false, series: 'na62', sources: ['src:y'] },
+    { from: 'c', series: 'prediction', sources: ['src:z'] },
+  ] }, { a: { label: 'NA62', paper: { arxiv: '2607.16413' } } }),
 }));
 """
 
@@ -303,6 +316,21 @@ def test_download_rows(out):
     for row in published:
         assert row["source"].startswith("src:") and row["paper"] and row["quote"] and row["where"], row
         assert (DATA / "sources" / f'{row["source"][4:]}.json').is_file()
+
+
+def test_words_for_the_results(out):
+    # NA62: 20 - 7.03 = 12.97 events, x 0.839e-11 = 10.9e-11; KOTO: ln 10 x 9.33e-10 = 2.15e-9.
+    assert out["words"] == [
+        ["(10.9 +4.1 \u22123.6) \u00d7 10\u207b\u00b9\u00b9",
+         "(10.6 +4.0 \u22123.4 (stat) \u00b1 0.9 (syst)) \u00d7 10\u207b\u00b9\u00b9"],
+        ["< 2.15 \u00d7 10\u207b\u2079", "< 2.2 \u00d7 10\u207b\u2079"],
+    ]
+
+
+def test_warnings_and_plot_rows(out):
+    assert out["warnings"] == [[], ["fc-background"], ["likelihood-few"], ["sigma-wide"]]
+    assert [(r["value"], r["unit"], r["source"], r["paper"]) for r in out["plot"]] == [
+        (9.6, "10^-11 branching ratio", "src:x", "arXiv:2607.16413")]
 
 
 # -- the validator and the build ----------------------------------------------

@@ -130,6 +130,23 @@ const parseDesign = (params) => (DESIGN_PARAMS.some(([k]) => params.has(k))
 const onSees = (entity) => entity?.type === 'view' && /^sees(\/|$)/.test(String(entity.slug));
 const seesCase = (value) => (/^[a-z]{1,10}\.[a-z]{1,10}\.\d{1,4}$/.test(String(value ?? '')) ? String(value) : null);
 
+// ---- from events to a branching ratio (views/count-to-rate.js): `cr1` the published case, `cr2`
+// events seen, `cr3` "background,uncertainty", `cr4` single event sensitivity, `cr5` "method,cl".
+// Kept as text; count-to-rate-model.js reads it and holds it in range.
+const onCountRate = (entity) => entity?.type === 'view' && /^count-to-rate\/?$/.test(entity.slug);
+const COUNT_PARAMS = ['cr1', 'cr2', 'cr3', 'cr4', 'cr5'];
+function parseCountRate(params) {
+  const out = {};
+  for (const key of COUNT_PARAMS) {
+    const text = params.get(key);
+    if (text !== null && /^[a-z0-9.,+-]{1,30}$/i.test(text)) out[key] = text;
+  }
+  return Object.keys(out).length ? out : null;
+}
+function writeCountRate(params, view) {
+  for (const key of COUNT_PARAMS) if (view?.[key] != null) params.set(key, view[key]);
+}
+
 const subscribers = new Set();
 let current = null;
 
@@ -173,6 +190,7 @@ function parseSearch(search) {
     designView: parseDesign(params),
     seesCase: seesCase(params.get('cs')),
     discovery: parseDiscovery(params),
+    countRate: parseCountRate(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -334,6 +352,7 @@ function buildURL(state) {
   if (onDesign(state.entity)) for (const [k, name] of DESIGN_PARAMS) if (state.designView?.[name] != null) params.set(k, state.designView[name]);
   if (onSees(state.entity) && seesCase(state.seesCase)) params.set('cs', state.seesCase);
   if (onDiscovery(state.entity)) writeDiscovery(params, state.discovery);
+  if (onCountRate(state.entity)) writeCountRate(params, state.countRate);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -390,6 +409,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onPowers(current.entity)) current.powersPt = null;
   if ('entity' in patch && !('designView' in patch) && previousEntity?.slug !== current.entity?.slug) current.designView = null;
   if (!onDiscovery(current.entity)) current.discovery = null;
+  if (!onCountRate(current.entity)) current.countRate = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   const url = buildURL(current);
@@ -465,7 +485,8 @@ export function patchFromLink(href) {
   if (entity) patch.entity = entity;
   const named = [['y', 'year'], ['t', 'topic'], ['s', 'status'], ['er', 'era'], ['fk', 'facilityKind'],
     ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe'], ['fp', 'fire'], ['pt', 'powersPt'], ['rs', 'rideStop'], ['cs', 'seesCase'], ['dl', 'designView'], ['dp', 'designView'], ['dg', 'designView'],
-    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery']];
+    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery'],
+    ['cr1', 'countRate'], ['cr2', 'countRate'], ['cr3', 'countRate'], ['cr4', 'countRate'], ['cr5', 'countRate']];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }

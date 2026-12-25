@@ -381,6 +381,61 @@ export function likelihoodCurve(inputs, points = 101) {
   });
 }
 
+// ------------------------------------------------------------------ words for numbers
+/** The power of ten a result is printed in: that of the single event sensitivity, rounded
+ * (NA62 1e-11, KOTO 1e-9, as the papers print them). */
+export const exponentFor = (ses) => Math.round(Math.log10(ses));
+
+const SUPER = { '-': '\u207b', 0: '\u2070', 1: '\u00b9', 2: '\u00b2', 3: '\u00b3', 4: '\u2074', 5: '\u2075', 6: '\u2076', 7: '\u2077', 8: '\u2078', 9: '\u2079' };
+export const tenTo = (e) => `10${[...String(e)].map((c) => SUPER[c]).join('')}`;
+
+/** Decimals that give `x` three figures. */
+const decimals = (x) => (x > 0 ? Math.min(6, Math.max(0, 2 - Math.floor(Math.log10(x) + 1e-9))) : 0);
+
+/** A result in branching ratio as the papers write it: "(10.9 +4.1 \u22123.6) \u00d7 10\u207b\u00b9\u00b9"
+ * or "< 2.15 \u00d7 10\u207b\u2079". The errors have the value's decimals. */
+export function resultText(r, ses) {
+  const e = exponentFor(ses);
+  const in10 = (x) => x / 10 ** e;
+  if (r.kind === 'limit') return `< ${in10(r.hi).toFixed(decimals(in10(r.hi)))} \u00d7 ${tenTo(e)}`;
+  const d = decimals(in10(r.value));
+  return `(${in10(r.value).toFixed(d)} +${in10(r.plus).toFixed(d)} \u2212${in10(r.minus).toFixed(d)}) \u00d7 ${tenTo(e)}`;
+}
+
+/** The published result of a case, in the same form (the power of ten is the case's own). */
+export function publishedText(data, id) {
+  const row = caseOf(data, id);
+  const e = exponentFor(row.facts.ses.value);
+  const main = (row.published.upper || row.published.value).value / 10 ** e;
+  // three figures for the central number; its errors get the same decimals, as the paper prints them
+  const places = Math.max(0, 2 - Math.floor(Math.log10(main) + 1e-9));
+  const v = (key) => (row.published[key].value / 10 ** e).toFixed(places);
+  if (row.published.upper) return `< ${Number(v('upper'))} \u00d7 ${tenTo(e)}`;
+  return `(${v('value')} +${v('plus')} \u2212${v('minus')} (stat) \u00b1 ${v('syst')} (syst)) \u00d7 ${tenTo(e)}`;
+}
+
+/** Which of the page's warnings apply: where the simple sum stops being a good guide. */
+export function warnings({ observed, background, sigma, method }) {
+  const out = [];
+  if (method === 'fc' && observed <= background) out.push('fc-background');
+  if (method === 'likelihood' && observed < 5) out.push('likelihood-few');
+  if (sigma > 0 && sigma > background / 2) out.push('sigma-wide');
+  return out;
+}
+
+/** CSV rows for the published marks of the plot's panel, as the plot's bundle gives them. */
+export function plotRows(panel, papers) {
+  return panel.points.filter((p) => p.draw !== false && p.series !== 'prediction').map((p) => {
+    const paper = papers?.[p.from]?.paper || {};
+    return {
+      what: 'published mark on the plot', name: `${papers?.[p.from]?.label || p.from} (${p.kind === 'limit' ? 'upper limit' : 'value'})`,
+      value: p.value, unit: p.unit === '10^-11' ? '10^-11 branching ratio' : 'branching ratio', source: p.sources[0],
+      paper: [paper.title, paper.journal, paper.arxiv && `arXiv:${paper.arxiv}`].filter(Boolean).join(', ') || p.sources[0],
+      where: p.locator, quote: p.quote,
+    };
+  });
+}
+
 // ------------------------------------------------------------------ "Download the numbers"
 /** Rows of the CSV: inputs, outputs, the likelihood curve and every published value used, each
  * published value and method with its source id, paper, place and quote. */

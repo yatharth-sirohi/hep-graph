@@ -230,6 +230,13 @@ export const VIEWS = {
     load: () => import('./powers.js'),
     readsYear: false,
   },
+  // ---- from a handful of events to a branching ratio: /atlas/view/count-to-rate (does not read the year)
+  'count-to-rate': {
+    title: 'From events to a branching ratio',
+    load: () => import('./count-to-rate.js'),
+    readsYear: false,
+    pageTitle: (arg) => (arg ? null : 'From a handful of events to a branching ratio'),
+  },
   // ---- watch a discovery grow: /atlas/view/discovery/higgs (views/discovery.js)
   discovery: {
     title: 'Watch a discovery grow',

@@ -404,6 +404,12 @@ export async function getDiscovery() {
   return fetchJSON('models/discovery-higgs.json');
 }
 
+// ---- from events to a branching ratio (views/count-to-rate.js, A59): counts, sensitivities, papers
+export async function getCountToRate() {
+  if (!(await isBundleListed('models/count-to-rate.json'))) throw new Error('this Atlas data has no event counts to work from');
+  return fetchJSON('models/count-to-rate.json');
+}
+
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------
 export async function getScaleStops() {
   if (!(await isBundleListed('models/powers-of-ten.json'))) throw new Error('this Atlas data has no lengths to zoom through');
