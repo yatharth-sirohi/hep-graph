@@ -147,14 +147,28 @@ async function main() {
     await visitor.waitForFunction(() => location.hash === "#about");
     await onlyShows("about");
     // An address opened afresh shows its tab, from the top.
-    for (const tab of ["lineage", "lineage-map", "about"]) {
+    // #connections is what the name in the header gives when opened in a new tab.
+    for (const tab of ["lineage", "lineage-map", "about", "connections"]) {
       await visitor.goto("about:blank");
       await visitor.goto(`${base}/#${tab}`, { waitUntil: "load" });
       await onlyShows(tab);
-      assert.equal(address().hash, `#${tab}`);
+      assert.equal(address().hash, tab === "connections" ? "" : `#${tab}`);
       await visitor.waitForTimeout(100);
       assert.equal(await visitor.evaluate(() => window.scrollY), 0, `${tab} opens at the top`);
     }
+
+    // So does an address typed into the open page.
+    await visitor.evaluate(() => { location.hash = "#about"; });
+    await onlyShows("about");
+    await visitor.waitForTimeout(100);
+    assert.equal(await visitor.evaluate(() => window.scrollY), 0, "a typed address opens at the top");
+
+    // The Atlas link leaves the page; it is not a tab. (Held here to look at the address.)
+    const before = visitor.url();
+    await visitor.evaluate(() => document.addEventListener("click", (e) => e.preventDefault(), { once: true }));
+    await visitor.locator('.site-header a[href="/atlas"]').click();
+    await onlyShows("about");
+    assert.equal(visitor.url(), before);
 
     // A copy with no research data says so at once, shows no date and claims no coverage.
     const bare = await browser.newPage();

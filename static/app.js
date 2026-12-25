@@ -5312,10 +5312,10 @@
     fitGraphOnResize();
     registerModelContext();
     const opened = tabInAddress();
-    if (opened && opened !== "connections") {
+    if (opened && location.hash) {
       showTab(opened, { record: false });
-      // The sections share their ids with the fragments: stay at the top.
-      window.addEventListener("load", () => setTimeout(() => window.scrollTo(0, 0)), { once: true });
+      // The name in the header, opened in a new tab, arrives as #connections.
+      history.replaceState(null, "", tabAddress(opened));
     }
     loadDataset();
   }
