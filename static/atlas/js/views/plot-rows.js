@@ -160,6 +160,17 @@ export const PLOTS = {
     ],
     aliases: ['wimp', 'dark matter exclusion plot', 'direct detection'],
   },
+  'proton-radius': {
+    slug: 'proton-radius',
+    title: 'How big is a proton?',
+    panels: [
+      { id: 'main', title: 'Proton charge radius' },
+    ],
+    topics: [
+      { topic_id: 'topic:hadron-structure', panel: 'main' },
+    ],
+    aliases: ['proton radius puzzle', 'proton radius', 'proton charge radius', 'size of the proton'],
+  },
 };
 
 export function plotHref(slug, panel = null) {

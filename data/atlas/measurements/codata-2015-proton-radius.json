@@ -1,0 +1,50 @@
+{
+  "date": "2015-07-21",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1507.07956, submission history",
+  "date_quote": "Submitted on 21 Jul 2015",
+  "experiment_id": null,
+  "experiment_name": "CODATA",
+  "label": "CODATA 2014 recommended value",
+  "paper": {
+    "arxiv": "1507.07956",
+    "doi": "10.1103/RevModPhys.88.035009",
+    "journal": null,
+    "title": "CODATA Recommended Values of the Fundamental Physical Constants: 2014"
+  },
+  "plot": "proton-radius",
+  "points": [
+    {
+      "as_written": "0.8751",
+      "confidence": "verified",
+      "definition": "combination",
+      "key": "radius",
+      "kind": "value",
+      "locator": "PDG 2025 proton listing, charge radius, entry note above the table (MOHR 16); arXiv:1507.07956",
+      "panel": "main",
+      "quote": "The MOHR 16 value (2014 CODATA), obtained from the electronic results available at the time, was 0.8751(61) fm",
+      "series": "codata",
+      "uncertainties": [
+        {
+          "as_written": "(61)",
+          "minus": 0.0061,
+          "plus": 0.0061,
+          "type": "total"
+        }
+      ],
+      "unit": "fm",
+      "value": 0.8751,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CODATA 2014",
+  "slug": "codata-2015-proton-radius",
+  "sources": [
+    "src:plots-pdg-proton-radius"
+  ],
+  "superseded_by": "codata-2021-proton-radius",
+  "type": "measurement"
+}

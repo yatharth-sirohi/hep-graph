@@ -1,0 +1,73 @@
+{
+  "aliases": [
+    "proton radius puzzle",
+    "proton radius",
+    "proton charge radius",
+    "size of the proton"
+  ],
+  "default_panel": "main",
+  "description": "How big is a proton? Every published radius on the plot is cited, including the ones that disagreed.",
+  "order": 12,
+  "panels": [
+    {
+      "id": "main",
+      "lede": "The proton seemed to shrink when a new way of measuring it gave a smaller size than the accepted one.",
+      "left_out": [
+        "This is a choice of results, not every analysis of the scattering data ever published.",
+        "The recommended values reuse the measurements beside them, so the marks are not independent. The one that first took the smaller size stands at the year its journal paper appeared."
+      ],
+      "read": "Muonic hydrogen, where a heavy cousin of the electron circles the proton, gave a small radius. Electron scattering and ordinary hydrogen mostly gave a larger one, and then several newer measurements came down to the small value. Not every result agrees even now.",
+      "series": [
+        {
+          "id": "muonic",
+          "label": "Muonic hydrogen",
+          "style": 0
+        },
+        {
+          "id": "hydrogen",
+          "label": "Ordinary hydrogen",
+          "style": 1
+        },
+        {
+          "id": "scattering",
+          "label": "Electron scattering",
+          "style": 2
+        },
+        {
+          "id": "reanalysis",
+          "label": "Reanalyses of scattering data",
+          "style": 3
+        },
+        {
+          "id": "codata",
+          "label": "Recommended values (CODATA)",
+          "style": 4
+        }
+      ],
+      "short": "Radius",
+      "title": "Proton charge radius",
+      "x": {
+        "kind": "year",
+        "label": "Year the result was first public"
+      },
+      "y": {
+        "domain": null,
+        "kind": "linear",
+        "label": "Radius (fm)",
+        "offset": 0,
+        "unit": "fm"
+      }
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "proton-radius",
+  "status": "published",
+  "title": "How big is a proton?",
+  "topics": [
+    {
+      "panel": "main",
+      "topic_id": "topic:hadron-structure"
+    }
+  ],
+  "type": "plot"
+}

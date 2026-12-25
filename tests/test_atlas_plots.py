@@ -86,7 +86,8 @@ def test_shipped_plots_validate(atlas):
     assert findings(atlas) == []
     assert sorted(atlas.plots) == sorted([
         "neutrino-mixing", "double-beta-decay", "proton-decay", "axion-coupling", "neutrino-mass",
-        "muon-g-2", "higgs-mass", "w-mass", "rare-kaon-decays", "sterile-neutrinos", "wimp-si"])
+        "muon-g-2", "higgs-mass", "w-mass", "rare-kaon-decays", "sterile-neutrinos", "wimp-si",
+        "proton-radius"])
     assert {DAYA, KAMLAND, PROSPECT} <= set(atlas.measurements)
 
 
@@ -126,7 +127,26 @@ MINIMUM = {
     "w-mass": {"main": 20, "first": 8},
     "rare-kaon-decays": {"charged": 10, "neutral": 13},
     "sterile-neutrinos": {"electron": 12, "appearance": 19, "muon": 11},
+    "proton-radius": {"main": 23},
 }
+
+
+def test_the_proton_radius_plot_shows_both_sides_of_the_puzzle(atlas):
+    """PL8: the small muonic radius, the larger older ones, and the newer ones that disagree
+    with each other are all drawn, each recommended value replaced by the next."""
+    rows = {s: r for s, r in atlas.measurements.items() if r["plot"] == "proton-radius"}
+
+    def radii(series, until=9999):
+        return [p["value"] for r in rows.values() for p in r["points"]
+                if p["series"] == series and int(r["date"][:4]) <= until]
+
+    assert max(radii("muonic")) < 0.843 < 0.87 < min(radii("scattering", until=2011))
+    assert min(radii("hydrogen")) < 0.84 and max(radii("hydrogen")) > 0.875    # not all agree
+    chain = sorted(s for s in rows if s.startswith("codata-"))
+    assert [plots.successor(rows[s], rows[s]["points"][0], atlas.measurements) for s in chain] \
+        == chain[1:] + [None]
+    assert plots.successor(rows["psi-2010-proton-radius"], rows["psi-2010-proton-radius"]["points"][0],
+                           atlas.measurements) == "psi-2013-proton-radius"
 
 
 def test_the_ten_plots_are_published(atlas):

@@ -1,0 +1,57 @@
+{
+  "date": "2019-05-27",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1905.11182, submission history",
+  "date_quote": "Submitted on 27 May 2019",
+  "experiment_id": "experiment:a1-mami",
+  "experiment_name": null,
+  "label": "Mainz initial-state radiation (2019)",
+  "paper": {
+    "arxiv": "1905.11182",
+    "doi": null,
+    "journal": null,
+    "title": "The proton charge radius extracted from the Initial State Radiation experiment at MAMI"
+  },
+  "plot": "proton-radius",
+  "points": [
+    {
+      "as_written": "0.870",
+      "confidence": "verified",
+      "key": "radius",
+      "kind": "value",
+      "locator": "arXiv:1905.11182, abstract",
+      "note": "The paper also gives a model uncertainty of 0.003 fm, not drawn in the bar.",
+      "panel": "main",
+      "quote": "a new value for the charge radius, which is $(0.870 \\pm 0.014_\\mathrm{stat.}\\pm 0.024_\\mathrm{sys.} \\pm 0.003_\\mathrm{mod.})\\,\\mathrm{fm}$",
+      "run": "initial-state radiation",
+      "series": "scattering",
+      "uncertainties": [
+        {
+          "as_written": "0.014",
+          "minus": 0.014,
+          "plus": 0.014,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.024",
+          "minus": 0.024,
+          "plus": 0.024,
+          "type": "syst"
+        }
+      ],
+      "unit": "fm",
+      "value": 0.87,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Mainz ISR 2019",
+  "slug": "a1-mami-2019-proton-radius",
+  "sources": [
+    "src:plots-a1-mami-2019"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

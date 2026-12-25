@@ -454,7 +454,7 @@ PLOT_CONVERSIONS: tuple[str, ...] = (
 # A new unit is one entry here and one in the plot view's UNIT_TEXT.
 PLOT_UNITS: tuple[str, ...] = (
     '', '10^-3 eV^2', '10^-5 eV^2', 'yr', 'eV', 'MeV', 'GeV', 'GeV^-1', 'eV^2', 'cm^2', 'GeV/c^2',
-    '10^-11', 'ppm', '10^-10', '10^-9',
+    '10^-11', 'ppm', '10^-10', '10^-9', 'fm',
 )
 PLOT_LEDE_MAX_WORDS = 35
 PLOT_READ_MAX_WORDS = 60

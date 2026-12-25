@@ -1,0 +1,49 @@
+{
+  "date": "2026-02-16",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2602.14980, submission history",
+  "date_quote": "Submitted on 16 Feb 2026",
+  "experiment_id": null,
+  "experiment_name": "Hydrogen 2S-6P at MPQ Garching",
+  "label": "Hydrogen 2S-6P, Garching (2026)",
+  "paper": {
+    "arxiv": "2602.14980",
+    "doi": "10.1038/s41586-026-10124-3",
+    "journal": "Nature (2026)",
+    "title": "Sub-part-per-trillion test of the Standard Model with atomic hydrogen"
+  },
+  "plot": "proton-radius",
+  "points": [
+    {
+      "as_written": "0.8406",
+      "confidence": "verified",
+      "key": "radius",
+      "kind": "value",
+      "locator": "arXiv:2602.14980, abstract",
+      "panel": "main",
+      "quote": "gives a value of rp = 0.8406(15) fm",
+      "series": "hydrogen",
+      "uncertainties": [
+        {
+          "as_written": "(15)",
+          "minus": 0.0015,
+          "plus": 0.0015,
+          "type": "total"
+        }
+      ],
+      "unit": "fm",
+      "value": 0.8406,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Garching 2S-6P",
+  "slug": "mpq-2026-proton-radius",
+  "sources": [
+    "src:plots-mpq-2026"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
