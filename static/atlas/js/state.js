@@ -111,6 +111,13 @@ function writeDiscovery(params, view) {
   if (view.lumi != null) params.set('df', String(view.lumi));
   if (view.higgs === false) params.set('dh', '0');
 }
+// ---- set a proton-lifetime limit (views/set-limit.js): `lm1` the published search, `lm2` exposure in
+// kt yr, `lm3` efficiency in %, `lm4` background per Mt yr, `lm5` candidates seen.
+const onSetLimit = (entity) => entity?.type === 'view' && /^set-limit\/?$/.test(String(entity.slug));
+const SET_LIMIT_PARAMS = [['lm1', 'case'], ['lm2', 'exposure'], ['lm3', 'efficiency'], ['lm4', 'rate'], ['lm5', 'observed']];
+const limitValue = (name, value) => ((name === 'case' ? /^[a-z0-9-]{1,30}$/ : /^\d{1,6}(\.\d{1,6})?$/).test(value ?? '') ? value : null);
+const parseSetLimit = (params) => (SET_LIMIT_PARAMS.some(([k]) => params.has(k))
+  ? Object.fromEntries(SET_LIMIT_PARAMS.map(([k, name]) => [name, limitValue(name, params.get(k))])) : null);
 // ---- two detectors in one room (views/room.js): `ml` (<detector>/<part>) and `mc` ----
 const onRoom = (entity) => entity?.type === 'view' && /^room(\/|$)/.test(String(entity.slug));
 // ---- room -- end --------------------------------------------------------------
@@ -173,6 +180,7 @@ function parseSearch(search) {
     designView: parseDesign(params),
     seesCase: seesCase(params.get('cs')),
     discovery: parseDiscovery(params),
+    setLimit: parseSetLimit(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -334,6 +342,7 @@ function buildURL(state) {
   if (onDesign(state.entity)) for (const [k, name] of DESIGN_PARAMS) if (state.designView?.[name] != null) params.set(k, state.designView[name]);
   if (onSees(state.entity) && seesCase(state.seesCase)) params.set('cs', state.seesCase);
   if (onDiscovery(state.entity)) writeDiscovery(params, state.discovery);
+  if (onSetLimit(state.entity)) for (const [k, name] of SET_LIMIT_PARAMS) if (state.setLimit?.[name] != null) params.set(k, state.setLimit[name]);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -390,6 +399,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onPowers(current.entity)) current.powersPt = null;
   if ('entity' in patch && !('designView' in patch) && previousEntity?.slug !== current.entity?.slug) current.designView = null;
   if (!onDiscovery(current.entity)) current.discovery = null;
+  if (!onSetLimit(current.entity)) current.setLimit = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   const url = buildURL(current);
@@ -465,7 +475,8 @@ export function patchFromLink(href) {
   if (entity) patch.entity = entity;
   const named = [['y', 'year'], ['t', 'topic'], ['s', 'status'], ['er', 'era'], ['fk', 'facilityKind'],
     ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe'], ['fp', 'fire'], ['pt', 'powersPt'], ['rs', 'rideStop'], ['cs', 'seesCase'], ['dl', 'designView'], ['dp', 'designView'], ['dg', 'designView'],
-    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery']];
+    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery'],
+    ...SET_LIMIT_PARAMS.map(([param]) => [param, 'setLimit'])];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }

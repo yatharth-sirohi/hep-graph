@@ -242,6 +242,12 @@ export const VIEWS = {
       subtitle: 'Made-up events fill a histogram until the bump appears',
     }],
   },
+  // ---- set a proton-lifetime limit: /atlas/view/set-limit (views/set-limit.js)
+  'set-limit': {
+    title: 'Set the proton-lifetime limit',
+    load: () => import('./set-limit.js'),
+    readsYear: false,
+  },
   // ---- ride the beam (ride.js): a proton through CERN's chain (`ride/lhc`), or a neutrino
   // through the Earth (`ride/<beamline>[~<row>]`).
   ride: {

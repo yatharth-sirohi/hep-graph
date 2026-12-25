@@ -10,6 +10,7 @@ export const ACTIVITY_ROWS = [
   { slug: 'discovery', title: 'Watch a discovery grow', lead: 'Fill a histogram with made-up events until the Higgs bump stands out.', href: '/atlas/view/discovery/higgs' },
   { slug: 'ride', title: 'Ride the beam', lead: 'Follow a proton to a collision, or a neutrino through the Earth.', href: '/atlas/view/ride/lhc' },
   { slug: 'design', title: 'Design a detector', lead: 'Choose layers to catch a particle and see what gets through.', href: '/atlas/view/design' },
+  { slug: 'set-limit', title: 'Set a proton-lifetime limit', lead: 'Choose how long to watch for proton decay and see the limit that follows.', href: '/atlas/view/set-limit' },
   { slug: 'sees', title: 'What the detector sees', lead: 'Watch a made-up particle light up the sensors of a real detector.', href: '/atlas/view/sees/super-kamiokande' },
 ];
 
@@ -21,4 +22,5 @@ export const ACTIVITY_WORDS = {
   room: ['two detectors', 'detectors side by side', 'compare detector sizes in 3D'],
   powers: ['how big is CMS', 'zoom from a person to the Earth', 'scale of the LHC'],
   ride: ['ride a beam', 'proton journey'],
+  'set-limit': ['proton decay limit', 'no events seen', '90% confidence level', 'set your own limit'],
 };

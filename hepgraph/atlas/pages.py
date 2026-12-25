@@ -72,6 +72,9 @@ VIEW_PAGES = {
     'view/detector-scale': ('Detector line-up', 'Particle detectors drawn side by side at the same scale, next to a person.'),
     'view/discovery/higgs': ('Watch a discovery grow: the Higgs boson',
                              'Made-up events fill a mass histogram until the bump stands out. See why five sigma takes data.'),
+    'view/set-limit': ('Set the proton-lifetime limit yourself',
+                       'Set the exposure, efficiency, background and events seen, and see the 90% limit on proton decay '
+                       'beside the published Super-Kamiokande limits.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
     'view/design': ('Design a detector', 'Choose a tracker, a magnet coil, calorimeters and muon chambers, order them, '

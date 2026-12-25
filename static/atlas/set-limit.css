@@ -1,0 +1,59 @@
+/* "Set the proton-lifetime limit yourself" (js/views/set-limit.js). Tokens from atlas.css. */
+.sl-badge { display: inline-block; padding: 2px var(--space-2); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font-weight: 600; }
+.sl-badge.sl-made { border-color: var(--amber); color: var(--amber); }
+.sl-page { display: flex; flex-direction: column; gap: var(--space-3); max-width: 1100px; }
+.sl-page p, .sl-page figure { margin: 0; }
+.sl-intro { max-width: 75ch; }
+.sl-controls { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-2) var(--space-3); }
+.sl-btn { min-height: 44px; }
+.sl-btn:disabled { opacity: 0.55; }
+.sl-case { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sl-case select, .sl-pair input[type="number"] { min-height: 44px; max-width: 100%; padding: 0 var(--space-2); background: var(--panel); color: var(--ink-on-panel, inherit); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font: inherit; }
+.sl-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+.sl-fields { display: flex; flex-direction: column; gap: var(--space-2); }
+.sl-field label { font-weight: 600; }
+.sl-pair { display: flex; align-items: center; gap: var(--space-2); }
+.sl-pair input[type="range"] { flex: 1 1 0; min-width: 0; min-height: 44px; }
+.sl-pair input[type="number"] { width: 7.5em; flex: 0 0 auto; }
+.sl-note { display: block; font-size: var(--text-sm); color: var(--muted); }
+.sl-answer { display: flex; flex-direction: column; gap: var(--space-2); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: var(--space-3); }
+.sl-big strong { font-size: 2rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sl-steps { font-size: var(--text-sm); color: var(--muted); }
+.sl-warning { color: var(--amber); font-weight: 600; }
+.sl-figures { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+.sl-figures figcaption, .sl-figures figcaption p { font-size: var(--text-sm); color: var(--muted); margin-top: var(--space-1); }
+.sl-svg { display: block; width: 100%; height: auto; }
+.sl-svg text { fill: currentColor; font-family: var(--font-ui); font-size: 13px; }
+.sl-axis { stroke: currentColor; stroke-width: 1; }
+.sl-grid { stroke: var(--line); stroke-width: 1; }
+.sl-curve { fill: none; stroke: var(--teal); stroke-width: 2.5; }
+.sl-free { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-dasharray: 2 5; }
+.sl-pub line, .sl-pub path { stroke: currentColor; stroke-width: 2; fill: none; }
+.sl-pub rect { fill: currentColor; }
+.sl-you circle { fill: none; stroke: var(--amber); stroke-width: 3; stroke-dasharray: 5 3; }
+.sl-you line { stroke: var(--amber); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.sl-svg .sl-you text { fill: var(--amber); font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; }
+#sl-ten-words { margin-top: var(--space-2); max-width: 80ch; }
+.sl-you.sl-same circle { stroke-dasharray: none; }
+.sl-area { fill: var(--teal); opacity: 0.25; }
+.sl-mark { stroke: var(--amber); stroke-width: 2; }
+.sl-scroll { overflow-x: auto; }
+.sl-table { border-collapse: collapse; min-width: 100%; font-size: var(--text-sm); }
+.sl-table caption { text-align: left; font-weight: 600; padding-bottom: var(--space-1); }
+.sl-table th, .sl-table td { text-align: left; padding: 6px var(--space-2); border-bottom: 1px solid var(--line); vertical-align: top; }
+.sl-mine { font-weight: 700; }
+.sl-citation { width: 100%; font: inherit; font-size: var(--text-sm); }
+.sl-left h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+.sl-left ul { margin: 0; padding-left: 1.2em; max-width: 80ch; }
+@media (max-width: 900px) { .sl-top, .sl-figures { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {
+  /* The answer comes before the controls, so that a change is seen; each table row becomes a list. */
+  .sl-answer { order: -1; }
+  .sl-big strong { font-size: 1.6rem; }
+  .sl-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sl-table, .sl-table caption, .sl-table tbody, .sl-table tr, .sl-table th, .sl-table td { display: block; }
+  .sl-table tr { border-bottom: 1px solid var(--line-strong); padding-bottom: var(--space-1); }
+  .sl-table th, .sl-table td { border: 0; padding: 1px 0; }
+  .sl-table td { display: flex; justify-content: space-between; gap: var(--space-3); }
+  .sl-table td::before { content: attr(data-label); color: var(--muted); }
+}
