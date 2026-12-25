@@ -1,0 +1,132 @@
+{
+  "aliases": [
+    "sin2beta",
+    "sin 2 beta",
+    "angle beta",
+    "phi1",
+    "CP violation in B mesons",
+    "unitarity triangle"
+  ],
+  "default_panel": "main",
+  "description": "How differently matter and antimatter B mesons decay, as measured over the years at the B factories and the LHC, each value cited.",
+  "order": 12,
+  "panels": [
+    {
+      "id": "main",
+      "lede": "A neutral B meson and its antimatter partner do not decay quite alike. The size of the difference gives the sine of twice β, an angle describing how quarks change into one another.",
+      "left_out": [
+        "Measurements of β through other kinds of decay are less precise, and some of them can be shifted by other effects, so they are not drawn.",
+        "Many later results of an experiment include the data of its earlier ones, so the marks are not independent.",
+        "A few preliminary and early results that came between these papers are not drawn."
+      ],
+      "read": "The hatched band is what the other measurements of quark mixing predict, without using this one. The plain band is the Particle Data Group’s world average, made before the two newest marks. Both span all years only for comparison: they are newer than most marks. Some papers write S for the sine, and Belle writes φ for the angle.",
+      "series": [
+        {
+          "id": "babar",
+          "label": "BaBar (B factory, SLAC)",
+          "style": 0
+        },
+        {
+          "id": "belle",
+          "label": "Belle (B factory, KEK)",
+          "style": 1
+        },
+        {
+          "id": "belle-ii",
+          "label": "Belle II (KEK)",
+          "style": 2
+        },
+        {
+          "id": "lhcb",
+          "label": "LHCb (LHC, CERN)",
+          "style": 3
+        },
+        {
+          "id": "cms",
+          "label": "CMS (LHC, CERN)",
+          "style": 6
+        },
+        {
+          "id": "prediction",
+          "label": "Prediction",
+          "style": null
+        },
+        {
+          "id": "average",
+          "label": "World average",
+          "style": null
+        }
+      ],
+      "short": "Measured",
+      "title": "The angle β since 2001",
+      "x": {
+        "kind": "year",
+        "label": "Year the result was first public"
+      },
+      "y": {
+        "domain": null,
+        "kind": "linear",
+        "label": "sin 2β (no unit)",
+        "offset": 0,
+        "unit": ""
+      }
+    },
+    {
+      "id": "first",
+      "lede": "Before the two B factories had collected enough decays, experiments at CERN and Fermilab, and then the factories themselves, made first attempts with small samples.",
+      "left_out": [],
+      "read": "A sine cannot be larger than one. Two early marks lie above one because they come from very small samples, so their uncertainties are very large. The hatched band is what other measurements led physicists to expect at the time.",
+      "series": [
+        {
+          "id": "lep",
+          "label": "OPAL and ALEPH (LEP)",
+          "style": 4
+        },
+        {
+          "id": "cdf",
+          "label": "CDF (Tevatron)",
+          "style": 5
+        },
+        {
+          "id": "babar",
+          "label": "BaBar",
+          "style": 0
+        },
+        {
+          "id": "belle",
+          "label": "Belle",
+          "style": 1
+        },
+        {
+          "id": "prediction",
+          "label": "Prediction",
+          "style": null
+        }
+      ],
+      "short": "First",
+      "title": "First attempts",
+      "x": {
+        "kind": "year",
+        "label": "Year the result was first public"
+      },
+      "y": {
+        "domain": null,
+        "kind": "linear",
+        "label": "sin 2β (no unit)",
+        "offset": 0,
+        "unit": ""
+      }
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "cp-angle-beta",
+  "status": "published",
+  "title": "Matter against antimatter: the angle β",
+  "topics": [
+    {
+      "panel": "main",
+      "topic_id": "topic:cp-violation"
+    }
+  ],
+  "type": "plot"
+}

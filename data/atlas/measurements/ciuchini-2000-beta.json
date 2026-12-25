@@ -1,0 +1,50 @@
+{
+  "date": "2000-12-22",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ph/0012308, submission history",
+  "date_quote": "Submitted on 22 Dec 2000 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Ciuchini et al.",
+  "label": "Prediction of 2000 (Ciuchini et al.)",
+  "paper": {
+    "arxiv": "hep-ph/0012308",
+    "doi": "10.1088/1126-6708/2001/07/013",
+    "journal": null,
+    "title": "2000 CKM-Triangle Analysis A Critical Review with Updated Experimental Inputs and Theoretical Parameters"
+  },
+  "plot": "cp-angle-beta",
+  "points": [
+    {
+      "as_written": "0.698",
+      "confidence": "verified",
+      "definition": "expected from the other measurements of the triangle, September 2000 inputs",
+      "key": "sin2beta",
+      "kind": "value",
+      "locator": "arXiv:hep-ph/0012308, the paper, equation (56)",
+      "panel": "first",
+      "quote": "sin(2 β) = 0.698 ± 0.066",
+      "series": "prediction",
+      "uncertainties": [
+        {
+          "as_written": "0.066",
+          "minus": 0.066,
+          "plus": 0.066,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.698,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "prediction",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Prediction 2000",
+  "slug": "ciuchini-2000-beta",
+  "sources": [
+    "src:plots-ciuchini-2000"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

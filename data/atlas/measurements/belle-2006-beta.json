@@ -1,0 +1,55 @@
+{
+  "date": "2006-08-15",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0608039, submission history",
+  "date_quote": "Submitted on 15 Aug 2006 (v1)",
+  "experiment_id": "experiment:belle",
+  "experiment_name": null,
+  "label": "Belle, 535 million B pairs (2006)",
+  "paper": {
+    "arxiv": "hep-ex/0608039",
+    "doi": "10.1103/PhysRevLett.98.031802",
+    "journal": null,
+    "title": "Observation of Time-Dependent CP Violation in B0 -> eta' K0 Decays and Improved Measurements of CP Asymmetries in B0 -> phiK0, KsKsKs and B0 -> J/psi K0 Decays"
+  },
+  "plot": "cp-angle-beta",
+  "points": [
+    {
+      "as_written": "0.642",
+      "confidence": "verified",
+      "key": "sin2beta",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0608039, abstract",
+      "panel": "main",
+      "quote": "obtain sin2phi_1=+0.642+- 0.031(stat)+-0.017(syst)",
+      "series": "belle",
+      "uncertainties": [
+        {
+          "as_written": "0.031",
+          "minus": 0.031,
+          "plus": 0.031,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.017",
+          "minus": 0.017,
+          "plus": 0.017,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.642,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Belle 2006",
+  "slug": "belle-2006-beta",
+  "sources": [
+    "src:plots-belle-2006"
+  ],
+  "superseded_by": "belle-2012-beta",
+  "type": "measurement"
+}

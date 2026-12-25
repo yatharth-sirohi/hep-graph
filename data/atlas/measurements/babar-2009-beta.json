@@ -1,0 +1,55 @@
+{
+  "date": "2009-02-10",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0902.1708, submission history",
+  "date_quote": "Submitted on 10 Feb 2009 (v1)",
+  "experiment_id": "experiment:babar",
+  "experiment_name": null,
+  "label": "BaBar, final data set (2009)",
+  "paper": {
+    "arxiv": "0902.1708",
+    "doi": "10.1103/PhysRevD.79.072009",
+    "journal": null,
+    "title": "Measurement of Time-Dependent CP Asymmetry in B0->ccbar K(*)0 Decays"
+  },
+  "plot": "cp-angle-beta",
+  "points": [
+    {
+      "as_written": "0.687",
+      "confidence": "verified",
+      "key": "sin2beta",
+      "kind": "value",
+      "locator": "arXiv:0902.1708, abstract",
+      "panel": "main",
+      "quote": "-η_f S_f = 0.687+/-0.028(stat)+/-0.012(syst)",
+      "series": "babar",
+      "uncertainties": [
+        {
+          "as_written": "0.028",
+          "minus": 0.028,
+          "plus": 0.028,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.012",
+          "minus": 0.012,
+          "plus": 0.012,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.687,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "BaBar 2009",
+  "slug": "babar-2009-beta",
+  "sources": [
+    "src:plots-babar-2009"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,50 @@
+{
+  "date": "2022-12-07",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2212.03894, submission history",
+  "date_quote": "Submitted on 7 Dec 2022",
+  "experiment_id": null,
+  "experiment_name": "UTfit",
+  "label": "UTfit prediction (2022)",
+  "paper": {
+    "arxiv": "2212.03894",
+    "doi": null,
+    "journal": null,
+    "title": "New UTfit Analysis of the Unitarity Triangle in the Cabibbo-Kobayashi-Maskawa scheme"
+  },
+  "plot": "cp-angle-beta",
+  "points": [
+    {
+      "as_written": "0.736",
+      "confidence": "verified",
+      "definition": "predicted by the rest of the unitarity-triangle fit",
+      "key": "sin2beta",
+      "kind": "value",
+      "locator": "arXiv:2212.03894, table I, column UTfit Prediction",
+      "panel": "main",
+      "quote": "sin 2β [22], UTfit 0.688(20) 0.736(28) −1.4",
+      "series": "prediction",
+      "uncertainties": [
+        {
+          "as_written": "(28)",
+          "minus": 0.028,
+          "plus": 0.028,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.736,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "prediction",
+  "schema": "hep-atlas/0.2",
+  "short_label": "UTfit prediction",
+  "slug": "utfit-2022-beta",
+  "sources": [
+    "src:plots-utfit-2022"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

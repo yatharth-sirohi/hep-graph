@@ -197,7 +197,7 @@ removed.
 
 ## The physics plots (published)
 
-Eleven plots at `/atlas/view/plot`, each panel with a lede, a "how to read it", the
+Sixteen plots at `/atlas/view/plot`, each panel with a lede, a "how to read it", the
 chart, the table with every paper's words, what is not drawn and why, and what
 the picture leaves out. Choices a later change should keep:
 

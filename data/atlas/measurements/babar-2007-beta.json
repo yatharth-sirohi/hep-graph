@@ -1,0 +1,55 @@
+{
+  "date": "2007-03-12",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0703021, submission history",
+  "date_quote": "Submitted on 12 Mar 2007 (v1)",
+  "experiment_id": "experiment:babar",
+  "experiment_name": null,
+  "label": "BaBar, 383 million B pairs (2007)",
+  "paper": {
+    "arxiv": "hep-ex/0703021",
+    "doi": "10.1103/PhysRevLett.99.171803",
+    "journal": null,
+    "title": "Improved Measurement of CP Violation in Neutral B Decays to c cbar s"
+  },
+  "plot": "cp-angle-beta",
+  "points": [
+    {
+      "as_written": "0.714",
+      "confidence": "verified",
+      "key": "sin2beta",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0703021, abstract",
+      "panel": "main",
+      "quote": "We determine sin2beta = 0.714 +/- 0.032 (stat) +/- 0.018 (syst)",
+      "series": "babar",
+      "uncertainties": [
+        {
+          "as_written": "0.032",
+          "minus": 0.032,
+          "plus": 0.032,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.018",
+          "minus": 0.018,
+          "plus": 0.018,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.714,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "BaBar 2007",
+  "slug": "babar-2007-beta",
+  "sources": [
+    "src:plots-babar-2007"
+  ],
+  "superseded_by": "babar-2009-beta",
+  "type": "measurement"
+}

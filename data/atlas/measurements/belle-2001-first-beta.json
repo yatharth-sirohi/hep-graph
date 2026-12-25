@@ -1,0 +1,56 @@
+{
+  "date": "2001-02-09",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0102018, submission history",
+  "date_quote": "Submitted on 9 Feb 2001 (v1)",
+  "experiment_id": "experiment:belle",
+  "experiment_name": null,
+  "label": "Belle, first paper (2001)",
+  "paper": {
+    "arxiv": "hep-ex/0102018",
+    "doi": "10.1103/PhysRevLett.86.2509",
+    "journal": null,
+    "title": "Measurement of the CP Violation Parameter sin(2phi_1) in B^0_d Meson Decays"
+  },
+  "plot": "cp-angle-beta",
+  "points": [
+    {
+      "as_written": "0.58",
+      "confidence": "verified",
+      "key": "sin2beta",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0102018, abstract",
+      "note": "Belle calls the angle φ1; φ1 and β are the same angle.",
+      "panel": "first",
+      "quote": "we determine sin(2phi_1) = 0.58 +0.32-0.34 (stat) +0.09-0.10 (syst)",
+      "series": "belle",
+      "uncertainties": [
+        {
+          "as_written": "+0.32-0.34",
+          "minus": 0.34,
+          "plus": 0.32,
+          "type": "stat"
+        },
+        {
+          "as_written": "+0.09-0.10",
+          "minus": 0.1,
+          "plus": 0.09,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.58,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Belle early 2001",
+  "slug": "belle-2001-first-beta",
+  "sources": [
+    "src:plots-belle-2001"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -206,6 +206,18 @@ export const PLOTS = {
     ],
     aliases: ['neutron lifetime', 'neutron lifetime puzzle', 'beam and bottle', 'how long does a neutron live'],
   },
+  'cp-angle-beta': {
+    slug: 'cp-angle-beta',
+    title: 'Matter against antimatter: the angle β',
+    panels: [
+      { id: 'main', title: 'The angle β since 2001' },
+      { id: 'first', title: 'First attempts' },
+    ],
+    topics: [
+      { topic_id: 'topic:cp-violation', panel: 'main' },
+    ],
+    aliases: ['sin2beta', 'sin 2 beta', 'angle beta', 'phi1', 'CP violation in B mesons', 'unitarity triangle'],
+  },
 };
 
 export function plotHref(slug, panel = null) {

@@ -1,0 +1,55 @@
+{
+  "date": "2024-02-27",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2402.17260, submission history",
+  "date_quote": "Submitted on 27 Feb 2024 (v1)",
+  "experiment_id": "experiment:belle-ii",
+  "experiment_name": null,
+  "label": "Belle II, new flavour tagger (2024)",
+  "paper": {
+    "arxiv": "2402.17260",
+    "doi": "10.1103/PhysRevD.110.012001",
+    "journal": null,
+    "title": "New graph-neural-network flavor tagger for Belle II and measurement of $\\sin2\\phi_1$ in $B^0 \\to J/\\psi K^0_\\text{S}$ decays"
+  },
+  "plot": "cp-angle-beta",
+  "points": [
+    {
+      "as_written": "0.724",
+      "confidence": "verified",
+      "key": "sin2beta",
+      "kind": "value",
+      "locator": "arXiv:2402.17260, abstract",
+      "panel": "main",
+      "quote": "$S = (0.724 \\pm 0.035 \\pm 0.009)$",
+      "series": "belle-ii",
+      "uncertainties": [
+        {
+          "as_written": "0.035",
+          "minus": 0.035,
+          "plus": 0.035,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.009",
+          "minus": 0.009,
+          "plus": 0.009,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.724,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Belle II 2024",
+  "slug": "belle-ii-2024-beta",
+  "sources": [
+    "src:plots-belle-ii-2024"
+  ],
+  "superseded_by": "belle-ii-2026-beta",
+  "type": "measurement"
+}

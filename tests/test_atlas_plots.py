@@ -87,7 +87,8 @@ def test_shipped_plots_validate(atlas):
     assert sorted(atlas.plots) == sorted([
         "neutrino-mixing", "double-beta-decay", "proton-decay", "axion-coupling", "neutrino-mass",
         "muon-g-2", "higgs-mass", "w-mass", "rare-kaon-decays", "sterile-neutrinos", "wimp-si",
-        "neutron-lifetime", "top-mass", "bs-to-mumu", "muon-to-e-gamma"])
+        "neutron-lifetime", "top-mass", "bs-to-mumu", "muon-to-e-gamma",
+        "cp-angle-beta"])
     assert {DAYA, KAMLAND, PROSPECT} <= set(atlas.measurements)
 
 
@@ -131,6 +132,7 @@ MINIMUM = {
     "sterile-neutrinos": {"electron": 12, "appearance": 19, "muon": 11},
     "neutron-lifetime": {"main": 18},
     "bs-to-mumu": {"main": 29},
+    "cp-angle-beta": {"main": 20, "first": 8},
 }
 
 

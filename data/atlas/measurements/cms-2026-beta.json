@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-09",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2612.15107, submission history",
+  "date_quote": "Submitted on 9 Dec 2026",
+  "experiment_id": "experiment:cms",
+  "experiment_name": null,
+  "label": "CMS, 2022 to 2026 data (2026)",
+  "paper": {
+    "arxiv": "2612.15107",
+    "doi": null,
+    "journal": null,
+    "title": "Measurement of time-dependent $C\\!P$ violation parameters in B$^0_\\mathrm{(S)}$ $\\to$ J/$\\psi$K$^0_\\mathrm{S}$ decays in proton-proton collisions at $\\sqrt{s}$ = 13.6 TeV"
+  },
+  "plot": "cp-angle-beta",
+  "points": [
+    {
+      "as_written": "0.711",
+      "confidence": "verified",
+      "key": "sin2beta",
+      "kind": "value",
+      "locator": "arXiv:2612.15107, abstract",
+      "panel": "main",
+      "quote": "$S_{\\mathrm{B}^0\\to \\mathrm{J}/ψ\\mathrm{K}^0_\\mathrm{S}}$ = 0.711 $\\pm$ 0.013 (stat) $\\pm$ 0.009 (syst)",
+      "series": "cms",
+      "uncertainties": [
+        {
+          "as_written": "0.013",
+          "minus": 0.013,
+          "plus": 0.013,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.009",
+          "minus": 0.009,
+          "plus": 0.009,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.711,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CMS 2026",
+  "slug": "cms-2026-beta",
+  "sources": [
+    "src:plots-cms-2026-3"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

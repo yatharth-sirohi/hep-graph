@@ -606,7 +606,8 @@ const results = [];
     "muon-precision-physics": ["muon-g-2", "value"], "precision-and-rare-processes": ["muon-g-2", "precision"],
     "higgs-physics": ["higgs-mass", "main"], "collider-physics": ["higgs-mass", "main"], "electroweak-physics": ["w-mass", "main"],
     "neutron-physics": ["neutron-lifetime", "main"], "top-physics": ["top-mass", "main"],
-    "b-physics": ["bs-to-mumu", "main"], "rare-kaon-physics": ["rare-kaon-decays", "charged"], "flavor-physics": ["rare-kaon-decays", "neutral"],
+    "b-physics": ["bs-to-mumu", "main"], "cp-violation": ["cp-angle-beta", "main"],
+    "rare-kaon-physics": ["rare-kaon-decays", "charged"], "flavor-physics": ["rare-kaon-decays", "neutral"],
     "sterile-neutrinos": ["sterile-neutrinos", "electron"], "axions-alps": ["axion-coupling", "main"],
     "lepton-flavor-violation": ["muon-to-e-gamma", "main"],
     "dark-matter": ["wimp-si", "main"], "direct-dark-matter-detection": ["wimp-si", "main"],
@@ -649,7 +650,7 @@ const results = [];
   await check("topic figure: every plotted topic opens with its plot under the card, the others are unchanged", async () => {
     const topics = Object.keys(published("atlas.json").topics).map((id) => id.split(":")[1]);
     assert.equal(topics.length, 49);
-    assert.equal(Object.keys(TOPICS).length, 22);
+    assert.equal(Object.keys(TOPICS).length, 26);
     assert.deepEqual(Object.keys(TOPICS).filter((slug) => !topics.includes(slug)), []);
     const { context, page, errors, fetched } = await openAtlas("/atlas/topic/qcd");
     await page.locator("#detail-panel .record-card").waitFor();
