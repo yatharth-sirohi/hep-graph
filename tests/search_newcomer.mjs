@@ -147,7 +147,9 @@ export async function run(dir) {
     if (at === 0) first += 1;
     if (at < 0) failures.push({ query, top });
   }
-  return { total: QUERIES.length, passed: QUERIES.length - failures.length, first, failures };
+  // A question about the discovery opens on the papers that announced it, not on an activity.
+  const discovery = search('Higgs discovery', 2).map((x) => x.entry.id);
+  return { total: QUERIES.length, passed: QUERIES.length - failures.length, first, failures, discovery };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {

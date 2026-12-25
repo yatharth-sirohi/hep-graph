@@ -54,6 +54,44 @@ const sorted = (words) => [...words].sort().join(" ");
     await context.close();
   });
 
+  // The card opens once the data is in. Someone on a slow phone may be typing by then.
+  await record("a search begun before the page is ready is not shut by the front door", async () => {
+    const context = await browser.newContext({ viewport: { width: 360, height: 780 }, hasTouch: true });
+    const page = await context.newPage();
+    let release;
+    const held = new Promise((resolve) => { release = resolve; });
+    await page.route(/generated\/(?:[^/]+\/)?atlas[^/]*\.json/, async (route) => { await held; await route.continue(); });
+    await page.goto(`${base}/atlas`, { waitUntil: "commit" });
+    await page.locator("#atlas-search").click();
+    await page.locator("#atlas-search").fill("DUNE");
+    release();
+    await page.waitForFunction(() => document.querySelectorAll(".atlas-marker").length > 0, null, { timeout: 45000 });
+    assert.equal(await page.locator("#start-card").isVisible(), false, "the card stays shut");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "atlas-search", "the keyboard stays in the search box");
+    await page.locator("#search-results li[role=option]").first().waitFor({ timeout: 45000 });
+    await context.close();
+  });
+
+  await record("a record picked while the globe is still loading is not covered by the front door", async () => {
+    const context = await browser.newContext({ viewport: { width: 360, height: 780 }, hasTouch: true });
+    const page = await context.newPage();
+    let release;
+    const held = new Promise((resolve) => { release = resolve; });
+    await page.route(/globe\.gl|three/, async (route) => { await held; await route.continue(); });
+    await page.goto(`${base}/atlas`, { waitUntil: "commit" });
+    await page.locator("#atlas-search").fill("DUNE");
+    const early = await page.locator("#search-results li[role=option]").first()
+      .waitFor({ timeout: 20000 }).then(() => true, () => false);
+    if (early) await page.locator("#search-results li[role=option]").first().click();
+    release();
+    if (!early) await page.locator("#search-results li[role=option]").first().click();
+    await page.waitForFunction(() => document.querySelectorAll(".atlas-marker").length > 0, null, { timeout: 60000 });
+    await page.locator("#detail-panel .record-card").waitFor({ timeout: 45000 });
+    await page.waitForTimeout(1500);
+    assert.equal(await page.locator("#start-card").isVisible(), false, "the record stays in view");
+    await context.close();
+  });
+
   // A first visit opens the front door on a bare /atlas; a return visit remembers it was dismissed.
   // Projector is the remembered theme, so that the address stays bare.
   async function arrive(size, theme, visit) {

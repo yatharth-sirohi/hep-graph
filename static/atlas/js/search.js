@@ -248,8 +248,8 @@ export function init({ inputEl, listEl, load, navigate }) {
   let blurTimer = 0;
   inputEl.addEventListener('blur', () => { blurTimer = setTimeout(close, 120); });
   inputEl.addEventListener('focus', () => { clearTimeout(blurTimer); ensure(); });
-  // The box can hold the focus before this runs (a reader who clicked it while the page loaded).
-  if (document.activeElement === inputEl) ensure();
+  // The box can hold the focus, and words typed in it, before this runs: they are answered now.
+  if (document.activeElement === inputEl) { if (inputEl.value) render(inputEl.value); else ensure(); }
   document.addEventListener('click', (event) => {
     if (!listEl.contains(event.target) && !noteEl.contains(event.target) && event.target !== inputEl) close();
   });

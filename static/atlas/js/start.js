@@ -72,6 +72,7 @@ export function createStartHere({
     }
   }
   const more = card.querySelector('#start-more');
+  const arrivedAt = window.location?.pathname;
   let opener = null;
   let before = null; // what had focus when the card opened, for a card that was opened by no control
   let lastRoute = null;
@@ -206,6 +207,10 @@ export function createStartHere({
     /** The one place the card opens unasked: a first visit. */
     openFirstVisit() {
       if (!firstVisit) return;
+      // Nor does it open over a record or a page picked while the rest was still loading.
+      if (window.location?.pathname !== arrivedAt) return;
+      // Someone who is already typing a search has found a way in: the card would take the keyboard and shut the list.
+      if (searchInput && (searchInput.value.trim() || document.activeElement === searchInput)) return;
       open({ frame: true });
     },
   };

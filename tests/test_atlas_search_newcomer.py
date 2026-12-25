@@ -135,3 +135,8 @@ def test_a_country_name_is_not_corrected_to_another_word(rules: dict) -> None:
 
 def test_one_slip_is_one_letter_or_one_swap(rules: dict) -> None:
     assert rules["slips"] == [True, True, True, True, False, False]
+
+
+def test_a_search_for_the_discovery_leads_with_the_two_papers(score: dict) -> None:
+    # An activity whose search words held the phrase used to stand above them.
+    assert score["discovery"] == ["result:atlas-higgs-observation-2012", "result:cms-higgs-boson-observation-2012"]

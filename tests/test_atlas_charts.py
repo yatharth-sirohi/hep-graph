@@ -305,6 +305,21 @@ def test_a_short_bands_leader_ends_on_the_band_and_no_bar_runs_through_a_name() 
     assert spot is None or all(not spot["x"] < x < spot["x"] + spot["w"] for x in (20, 100, 180)), drawn
 
 
+def test_a_name_does_not_stand_just_past_the_end_of_another_results_line() -> None:
+    """On the axion plot "ALPS II 2025" stood at the end of a fainter limit's bar and read as its name."""
+    script = (
+        f"const {{ placeLabels }} = await import('{VIEWS}/chart.js');\n"
+        "const put = (flat) => placeLabels([{ id: 'a', x: 200, y: 120, r: 6, w: 80, h: 18 }], { x0: 0, y0: 0, x1: 400, y1: 300 },\n"
+        "  { segments: [{ x1: 0, y1: 120, x2: 400, y2: 120 }], flat }).get('a');\n"
+        "const line = { id: 'b', x1: 20, x2: 150, y: 101 };\n"
+        "process.stdout.write(JSON.stringify([put([]), put([line]), put([{ ...line, id: 'a' }])]));"
+    )
+    before, after, own = json.loads(_node("-e", script))
+    beside = lambda spot: abs(spot["y"] + 9 - 101) < 18 and 0 <= spot["x"] - 150 < 54  # noqa: E731
+    assert beside(before) and beside(own), (before, own)
+    assert not beside(after), after
+
+
 def test_in_projector_mode_a_physics_plot_is_drawn_at_size_and_other_charts_are_enlarged() -> None:
     """Two review rounds each made charts readable from the back of a room: the physics plots (one Tab
     stop, `roving`) by a wider page and larger type, every other chart by a narrower layout enlarged.
