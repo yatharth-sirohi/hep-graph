@@ -24,6 +24,11 @@
         "note": "The listing’s column is in 10⁻²⁵ e cm.",
         "rule": "scale"
       },
+      "includes_data_of": [
+        "sussex-ral-ill-1990-edm"
+      ],
+      "includes_locator": "PDG listing (2025 update), neutron electric dipole moment, footnote on HARRIS 99",
+      "includes_quote": "This HARRIS 99 result includes the result of SMITH 90.",
       "key": "limit",
       "kind": "limit",
       "level": {
@@ -32,9 +37,10 @@
         "value": 0.9
       },
       "locator": "PDG listing (2025 update), electric dipole moment, the row of this paper (doi:10.1103/PhysRevLett.82.904)",
-      "note": "Read from the Particle Data Group listing, whose column is in units of 10⁻²⁵ e cm. This result includes the data of the 1990 one.",
+      "note": "Read from the Particle Data Group listing, whose column is in units of 10⁻²⁵ e cm. The listing says this result includes that of 1990.",
       "panel": "neutron",
       "quote": "VALUE (10−25 e cm) ... < 0.63 90 HARRIS 99",
+      "run": "data published by 1999",
       "series": "ill",
       "side": "upper",
       "unit": "e cm",
