@@ -263,6 +263,24 @@ def _experiment(record: dict) -> tuple:
     return record.get('experiment_id'), record.get('experiment_name')
 
 
+def _check_experiment_pages(ctx, bad, record: dict):
+    """`experiment_page_ids`: the experiment pages that tell the story of a name that has no
+    record of its own (a predecessor, one part of an experiment, or a combination of several)."""
+    pages = record.get('experiment_page_ids')
+    if pages is None:
+        return
+    at = ('experiment_page_ids',)
+    if record.get('experiment_id'):
+        yield bad('measurement-reference', at, 'only a file with `experiment_name` has `experiment_page_ids`')
+    if not isinstance(pages, list) or not pages or len(set(map(str, pages))) != len(pages):
+        yield bad('measurement-reference', at, 'a list of experiment ids, each once')
+        return
+    for experiment_id in pages:
+        found = ctx.atlas.get(experiment_id) if isinstance(experiment_id, str) else None
+        if found is None or schema.id_type(found.get('id', '')) != 'experiment':
+            yield bad('measurement-reference', at, f'{experiment_id!r} is not an experiment')
+
+
 def _check_superseded(ctx, bad, slug: str, record: dict):
     """Every `superseded_by` of a file and of its points."""
     measurements = ctx.atlas.measurements
@@ -482,6 +500,7 @@ def _check_measurement(ctx, slug: str, record: dict, seen: dict, current: dict):
         found = ctx.atlas.get(experiment_id)
         if found is None or schema.id_type(found.get('id', '')) != 'experiment':
             yield bad('measurement-reference', ('experiment_id',), f'{experiment_id!r} is not an experiment')
+    yield from _check_experiment_pages(ctx, bad, record)
     result_id = record.get('result_id')
     if result_id is not None:
         result = ctx.atlas.get(result_id)
@@ -914,6 +933,9 @@ def _paper_row(atlas, record: dict, sources: list[str]) -> dict:
             'date_quote', 'date_locator')}
     row['experiment_text'] = experiment.get('name') if experiment else record.get('experiment_name')
     row['result_text'] = (result.get('title') or result.get('name')) if result else None
+    if record.get('experiment_page_ids'):
+        row['experiment_pages'] = [{'id': page, 'name': (atlas.get(page) or {}).get('name') or page}
+                                   for page in record['experiment_page_ids']]
     row['sources'] = [_source_row(atlas, source_id) for source_id in sources]
     return row
 
@@ -1042,8 +1064,11 @@ def build_bundles(ctx, *, drafts: bool = False) -> dict[str, dict]:
             for point in panel['points']:
                 paper = bundle['papers'][point['from']]
                 for table, key in (('experiments', 'experiment_id'), ('results', 'result_id')):
-                    if paper.get(key):
-                        here = links[table].setdefault(paper[key], [])
+                    found = [paper[key]] if paper.get(key) else []
+                    if table == 'experiments':
+                        found += [page['id'] for page in paper.get('experiment_pages') or []]
+                    for entity_id in found:
+                        here = links[table].setdefault(entity_id, [])
                         if f'{slug}/{panel["id"]}' not in here:
                             here.append(f'{slug}/{panel["id"]}')
     bundles['plots/index.json'] = {

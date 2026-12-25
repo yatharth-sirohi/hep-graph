@@ -201,12 +201,17 @@ export async function mount(ctx) {
   function detailOf(entry) {
     const { point, paper } = entry;
     const experiment = paper.experiment_id;
+    const pageLink = (id, text) => appLink(ctx, { type: 'experiment', slug: id.split(':')[1] }, text);
+    // a name with no record of its own is told on the pages of the experiments it belongs to
+    const told = (paper.experiment_pages || []).flatMap((page, i) => [i ? ', ' : '', pageLink(page.id, `${page.name} in the Atlas`)]);
+    const who = experiment ? pageLink(experiment, `${paper.experiment_text} in the Atlas`)
+      : told.length ? [`${paper.experiment_text}. See `, ...told] : paper.experiment_text;
     const sources = { byId: Object.fromEntries((paper.sources || []).map((s) => [s.id, s])) };
     const later = point.superseded_by ? (bundle.papers[point.superseded_by]?.label || 'a later result') : null;
     const conversion = point.conversion ? `Converted by HEP Atlas: ${conversionText(point, panel)}.` : null;
     const facts = [
       ['Paper', [readableView(paper.paper?.title || ''), journalText(paper.paper?.journal) ? `, ${journalText(paper.paper.journal)}` : '', '. ', ...paperLinks(paper)]],
-      ['Experiment', experiment ? appLink(ctx, { type: 'experiment', slug: experiment.split(':')[1] }, `${paper.experiment_text} in the Atlas`) : paper.experiment_text],
+      ['Experiment', who],
       ['Result', paper.result_id ? appLink(ctx, { type: 'result', slug: paper.result_id.split(':')[1] }, 'This result in the Atlas') : null],
       ['Which quantity', point.definition],
       ['Note', point.note],
