@@ -2072,11 +2072,12 @@ def _group_words(group: str, members: list, geoms: dict, origin: str, template: 
 
 
 def fire_eligibility(bundle: dict) -> dict:
-    """{ok, reason, kind}: whether "Fire a particle" can use the model (section 4.1), and how:
+    """{ok, reason}: whether "Fire a particle" can use the model (section 4.1); when it can, `kind`
+    says how:
     a `barrel` seen along the beam, a `tracking` barrel with no calorimeter (ALICE), or a
     `forward` spectrometer seen from above (LHCb)."""
     def no(reason):
-        return {'ok': False, 'reason': reason, 'kind': None}
+        return {'ok': False, 'reason': reason}
 
     layered = bundle['level'] == _LAYERED_LEVEL
     if layered and bundle['template'] == 'forward-spectrometer':

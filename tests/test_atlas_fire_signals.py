@@ -65,7 +65,7 @@ console.log(JSON.stringify(out));
 
 def test_six_more_detectors_are_offered_and_their_files_are_served(bundles):
     rows = bundles["models/index.json"]["models"]
-    assert {s for s, r in rows.items() if r["fire"]["kind"] == "signals"} == set(DETECTORS)
+    assert {s for s, r in rows.items() if r["fire"].get("kind") == "signals"} == set(DETECTORS)
     for slug in DETECTORS:
         assert bundles[f"models/{slug}.json"]["fire"] == {"ok": True, "reason": None, "kind": "signals"}
         assert f"fire-{slug}" not in rows
