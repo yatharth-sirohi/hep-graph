@@ -1,0 +1,429 @@
+{
+  "audience": "First-year physics students; no particle physics needed.",
+  "estimated_minutes": 8,
+  "id": "tour:is-matter-stable",
+  "name": "Is matter stable?",
+  "notes": [
+    "Every value is a result, a card fact or a plot point the Atlas holds, with that record’s quote."
+  ],
+  "order": 10,
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:disc-aps-bionta-imb-sn1987a-1987",
+    "src:disc-aps-mcgrew-imb3-nucleon-decay-1999",
+    "src:hk-frontiers-2024-status",
+    "src:hk-outline-page",
+    "src:kgf-hep-ex0008074",
+    "src:plots-super-kamiokande-1998",
+    "src:sk-5min-page",
+    "src:sk-detector-page",
+    "src:sk-history-page",
+    "src:sno-plus-invisible-nucleon-decay-2022",
+    "src:topic-nucleon-decay-superk-2020-p-to-epi0-mupi0"
+  ],
+  "steps": [
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "The Kamiokande experiment was launched to test the Grand Unified Theory of particle physics by searching for proton decay",
+          "locator": "Super-Kamiokande history page, entry “Jul. 1983”",
+          "quote": "The Kamiokande experiment was launched to test the Grand Unified Theory of particle physics by searching for proton decay.",
+          "sources": [
+            "src:sk-history-page"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "it waited for protons to fall apart",
+          "locator": "Super-Kamiokande history page, entry “Jul. 1983”",
+          "quote": "The Kamiokande experiment was launched to test the Grand Unified Theory of particle physics by searching for proton decay.",
+          "sources": [
+            "src:sk-history-page"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "the-question",
+      "select": "experiment:kamiokande",
+      "text": "The Kamiokande experiment was launched to test the Grand Unified Theory of particle physics by searching for proton decay. In other words, it waited for protons to fall apart.",
+      "title": "Does a proton last for ever?"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "a lower limit on how long a proton lasts before decaying in one particular way",
+          "locator": "arXiv:hep-ex/9806014, abstract",
+          "quote": "we set a lower limit on the partial lifetime of the proton to be 1.6E33 years at a 90% confidence level.",
+          "sources": [
+            "src:plots-super-kamiokande-1998"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "The arrows point up: the true value can only be longer",
+          "locator": "arXiv:hep-ex/9806014, abstract",
+          "quote": "we set a lower limit on the partial lifetime of the proton to be 1.6E33 years at a 90% confidence level.",
+          "sources": [
+            "src:plots-super-kamiokande-1998"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "reading-the-plot",
+      "text": "Each mark on this plot is a lower limit on how long a proton lasts before decaying in one particular way. The arrows point up: the true value can only be longer.",
+      "title": "How to read a limit",
+      "view": {
+        "arg": "proton-decay/e-pi0",
+        "name": "plot"
+      }
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "the Kolar Gold Fields reported a proton lifetime of about 1 × 10³¹ years",
+          "locator": "abstract",
+          "quote": "Deep underground in Kolar Gold Fields, in southern India, an experiment to detect proton decay had been carried out since the end of 1980. Analysis of data yielded the following results; (l) the life time of proton is about 1 x 1031 years,",
+          "sources": [
+            "src:kgf-hep-ex0008074"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "proton decay has not yet been observed",
+          "locator": "Super-Kamiokande 5-minute overview page",
+          "quote": "Kamiokande originally started to search for proton decay, but it has not yet been observed.",
+          "sources": [
+            "src:sk-5min-page"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "a-claim",
+      "select": "result:kgf-proton-decay-claim-2000",
+      "text": "A group working in the Kolar Gold Fields reported a proton lifetime of about 1 × 10³¹ years. Yet proton decay has not yet been observed.",
+      "title": "A claim from a gold mine"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "IMB looked for the same decay",
+          "locator": "Bionta et al., PRL 58, 1494, text",
+          "quote": "compared to the nominal fiducial volume of 3300 metric tons used in the proton-decay search",
+          "sources": [
+            "src:disc-aps-bionta-imb-sn1987a-1987"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "covers": "2048 photomultiplier tubes",
+          "field": "key_specs.Photomultiplier tubes",
+          "ref": "experiment:imb"
+        },
+        {
+          "covers": "fiducial volume for that search, the part of the water that counted, was 3300 metric tons",
+          "field": "key_specs.Fiducial mass for the proton-decay search",
+          "ref": "experiment:imb"
+        }
+      ],
+      "id": "imb",
+      "question": {
+        "answer": "The first: a limit says the lifetime, if finite, is at least that long; it is not a sighting of a decay.",
+        "choices": [
+          {
+            "id": "longer",
+            "label": "If the decay happens, the lifetime is longer than this"
+          },
+          {
+            "id": "seen",
+            "label": "The decay was seen after this many years"
+          },
+          {
+            "id": "exact",
+            "label": "Protons live exactly this long"
+          }
+        ],
+        "claims": [
+          {
+            "confidence": "verified",
+            "covers": "IMB’s final analysis reports lower limits on the nucleon lifetime",
+            "in": "prompt",
+            "locator": "Abstract, Phys. Rev. D 59, 052004",
+            "quote": "Lower limits on the nucleon lifetime are set for a wide variety of proposed decay modes.",
+            "sources": [
+              "src:disc-aps-mcgrew-imb3-nucleon-decay-1999"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "the lifetime, if finite, is at least that long",
+            "in": "answer",
+            "locator": "arXiv:hep-ex/9806014, abstract",
+            "quote": "we set a lower limit on the partial lifetime of the proton to be 1.6E33 years at a 90% confidence level.",
+            "sources": [
+              "src:plots-super-kamiokande-1998"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "it is not a sighting of a decay",
+            "in": "answer",
+            "locator": "arXiv:hep-ex/9806014, abstract",
+            "quote": "we set a lower limit on the partial lifetime of the proton to be 1.6E33 years at a 90% confidence level.",
+            "sources": [
+              "src:plots-super-kamiokande-1998"
+            ],
+            "verified_at": "2026-12-22"
+          }
+        ],
+        "correct_choice": "longer",
+        "prompt": "IMB’s final analysis reports lower limits on the nucleon lifetime. What does a lower limit of this kind tell you?"
+      },
+      "select": "experiment:imb",
+      "text": "IMB looked for the same decay with 2048 photomultiplier tubes. Its fiducial volume for that search, the part of the water that counted, was 3300 metric tons.",
+      "title": "A tank in a salt mine"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "a total mass of 50,000 tons, of which 22,500 are the fiducial mass",
+          "locator": "Hyper-Kamiokande overview page, Kamiokande / Super-Kamiokande / Hyper-Kamiokande comparison table",
+          "quote": "50000 ton (22500 ton)",
+          "sources": [
+            "src:hk-outline-page"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "39.3 m in diameter and 41.4 m high",
+          "locator": "Super-Kamiokande detector page",
+          "quote": "39.3 m in diameter and 41.4 m in height",
+          "sources": [
+            "src:sk-detector-page"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "super-k",
+      "select": "experiment:super-kamiokande",
+      "text": "Super-Kamiokande has a total mass of 50,000 tons, of which 22,500 are the fiducial mass. Its tank is 39.3 m in diameter and 41.4 m high.",
+      "title": "A much bigger tank"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "2020 mark",
+          "locator": "arXiv:2010.16098, submission history",
+          "quote": "Submitted on 30 Oct 2020 (v1)",
+          "sources": [
+            "src:topic-nucleon-decay-superk-2020-p-to-epi0-mupi0"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "the proton lifetime for decay to a positron and a neutral pion, divided by the fraction decaying that way, exceeds 2.4 × 10³⁴ years",
+          "locator": "arXiv:2010.16098, abstract",
+          "quote": "$τ/B(p\\to e^+π^0) > 2.4 \\times 10^{34}$ years and $τ/B(p\\to μ^+π^0) > 1.6 \\times 10^{34}$ years at 90% confidence level.",
+          "sources": [
+            "src:topic-nucleon-decay-superk-2020-p-to-epi0-mupi0"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "longer-and-longer",
+      "question": {
+        "answer": "Since 10³⁴ is ten times 10³³, the ratio is 2.4 × 10 ÷ 1.6, which is 15.",
+        "calculation": [
+          {
+            "confidence": "verified",
+            "locator": "arXiv:hep-ex/9806014, abstract",
+            "name": "old",
+            "quote": "we set a lower limit on the partial lifetime of the proton to be 1.6E33 years at a 90% confidence level.",
+            "sources": [
+              "src:plots-super-kamiokande-1998"
+            ],
+            "unit": "",
+            "value": 1.6,
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "locator": "arXiv:2010.16098, abstract",
+            "name": "new",
+            "quote": "$τ/B(p\\to e^+π^0) > 2.4 \\times 10^{34}$ years and $τ/B(p\\to μ^+π^0) > 1.6 \\times 10^{34}$ years at 90% confidence level.",
+            "sources": [
+              "src:topic-nucleon-decay-superk-2020-p-to-epi0-mupi0"
+            ],
+            "unit": "",
+            "value": 2.4,
+            "verified_at": "2026-12-22"
+          },
+          {
+            "digits": 2,
+            "expression": "new * 10 / old",
+            "name": "times",
+            "unit": "",
+            "value": 15
+          }
+        ],
+        "claims": [
+          {
+            "confidence": "verified",
+            "covers": "limit was 1.6",
+            "in": "prompt",
+            "locator": "arXiv:hep-ex/9806014, abstract",
+            "quote": "we set a lower limit on the partial lifetime of the proton to be 1.6E33 years at a 90% confidence level.",
+            "sources": [
+              "src:plots-super-kamiokande-1998"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "in 1998",
+            "in": "prompt",
+            "locator": "arXiv:hep-ex/9806014, submission history",
+            "quote": "Submitted on 16 Jun 1998",
+            "sources": [
+              "src:plots-super-kamiokande-1998"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "in 2020",
+            "in": "prompt",
+            "locator": "arXiv:2010.16098, submission history",
+            "quote": "Submitted on 30 Oct 2020 (v1)",
+            "sources": [
+              "src:topic-nucleon-decay-superk-2020-p-to-epi0-mupi0"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "2.4 × 10³⁴ years",
+            "in": "prompt",
+            "locator": "arXiv:2010.16098, abstract",
+            "quote": "$τ/B(p\\to e^+π^0) > 2.4 \\times 10^{34}$ years and $τ/B(p\\to μ^+π^0) > 1.6 \\times 10^{34}$ years at 90% confidence level.",
+            "sources": [
+              "src:topic-nucleon-decay-superk-2020-p-to-epi0-mupi0"
+            ],
+            "verified_at": "2026-12-22"
+          }
+        ],
+        "prompt": "Super-Kamiokande’s limit was 1.6 × 10³³ years in 1998 and 2.4 × 10³⁴ years in 2020. About how many times longer is the second?"
+      },
+      "text": "Super-Kamiokande’s 2020 mark says the proton lifetime for decay to a positron and a neutral pion, divided by the fraction decaying that way, exceeds 2.4 × 10³⁴ years.",
+      "title": "The limit climbs",
+      "view": {
+        "arg": "proton-decay/e-pi0",
+        "name": "plot"
+      }
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "A neutron might decay into something no detector can see",
+          "locator": "title of the paper",
+          "quote": "Improved search for invisible modes of nucleon decay in water with the SNO+ detector",
+          "sources": [
+            "src:sno-plus-invisible-nucleon-decay-2022"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "SNO+ searched for that in water and put the lifetime, over the fraction decaying invisibly, above 9.0 × 10²⁹ years",
+          "locator": "arXiv:2205.06400, abstract",
+          "quote": "$τ(n\\rightarrow inv) > 9.0\\times10^{29}$ years, ... at 90\\% Bayesian credibility level (with a prior uniform in rate).",
+          "sources": [
+            "src:sno-plus-invisible-nucleon-decay-2022"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "nothing-left",
+      "text": "A neutron might decay into something no detector can see. SNO+ searched for that in water and put the lifetime, over the fraction decaying invisibly, above 9.0 × 10²⁹ years.",
+      "title": "A neutron that vanishes",
+      "view": {
+        "arg": "proton-decay/invisible",
+        "name": "plot"
+      }
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "Hyper-Kamiokande, under construction",
+          "locator": "Frontiers in Physics 12:1378254 (2024)",
+          "quote": "In October 2022 it was started the excavation of one of the world's largest underground caverns to suite the HK detector.",
+          "sources": [
+            "src:hk-frontiers-2024-status"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "covers": "designed to hold 260 kt",
+          "field": "key_specs.Total / fiducial mass",
+          "ref": "experiment:hyper-kamiokande"
+        },
+        {
+          "covers": "DUNE, too, seeks to observe nucleon decay as a signature of a grand unified theory",
+          "field": "physics_goals.3",
+          "ref": "experiment:dune"
+        }
+      ],
+      "id": "next",
+      "select": "experiment:hyper-kamiokande",
+      "text": "Hyper-Kamiokande, under construction, is designed to hold 260 kt. DUNE, too, seeks to observe nucleon decay as a signature of a grand unified theory.",
+      "title": "The search goes on"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "find its paper, such as Super-Kamiokande’s 2.4 × 10³⁴ years",
+          "locator": "arXiv:2010.16098, abstract",
+          "quote": "$τ/B(p\\to e^+π^0) > 2.4 \\times 10^{34}$ years and $τ/B(p\\to μ^+π^0) > 1.6 \\times 10^{34}$ years at 90% confidence level.",
+          "sources": [
+            "src:topic-nucleon-decay-superk-2020-p-to-epi0-mupi0"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "Proton decay has not yet been observed",
+          "locator": "Super-Kamiokande 5-minute overview page",
+          "quote": "Kamiokande originally started to search for proton decay, but it has not yet been observed.",
+          "sources": [
+            "src:sk-5min-page"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "explore",
+      "text": "Proton decay has not yet been observed. Open any mark to find its paper, such as Super-Kamiokande’s 2.4 × 10³⁴ years.",
+      "title": "Explore the other channels",
+      "view": {
+        "arg": "proton-decay",
+        "name": "plot"
+      }
+    }
+  ],
+  "summary": "Experiments that waited for a proton to fall apart, and how far their limits have climbed.",
+  "type": "tour"
+}

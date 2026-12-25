@@ -22,7 +22,8 @@ LAUNCH = {
     'going-underground-dark-matter', 'neutrino-beams-through-the-earth',
     'how-a-collider-complex-works', 'cms-from-the-inside-out',
 }
-WALK_IN = {'higgs-mass', 'what-stops-a-particle'}  # they visit a plot and an activity
+WALK_IN = {'higgs-mass', 'what-stops-a-particle',  # they visit a plot and an activity
+           'is-matter-stable', 'neutrino-twin'}
 BUILD_DATE = '2026-10-26'
 
 
@@ -164,7 +165,7 @@ def test_the_bundle_resolves_every_reference_and_links_every_step(atlas) -> None
     assert [tid.split(':', 1)[1] for tid in bundle['order']] == [
         'neutrino-oscillation-story', 'w-and-z-at-cern', 'higgs-hunt',
         'going-underground-dark-matter', 'neutrino-beams-through-the-earth', 'how-a-collider-complex-works',
-        'higgs-mass', 'what-stops-a-particle', 'cms-from-the-inside-out']
+        'higgs-mass', 'what-stops-a-particle', 'cms-from-the-inside-out', 'is-matter-stable', 'neutrino-twin']
     for tour in bundle['tours'].values():
         assert tour['sources'] and tour['estimated_minutes']
         for step in tour['steps']:
@@ -187,6 +188,10 @@ def test_number_matching_reads_a_rounded_figure() -> None:
     assert not T.number_matches('1480', [1478.0])   # one: exact only
     assert not T.number_matches('295', [395.0])
     assert [t for t, _s, _e in T.number_tokens('T2K at DEAP-3600 in Run 3: 2.5 km')] == ['2.5']
+    # An abstract's TeX writes the power of ten with no space before the 10.
+    for quote in (r'$9.0\times10^{29}$ years', r'$5.2\cdot10^{-4}$', '1.7x10^-9'):
+        assert T.number_matches('10', T._numbers_in(quote)), quote
+    assert not T.number_matches('10', T._numbers_in(r'at 90\% CL'))
 
 
 # -- the walk-in pages a step may open ------------------------------------------
