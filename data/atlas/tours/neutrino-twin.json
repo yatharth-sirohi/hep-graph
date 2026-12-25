@@ -17,7 +17,7 @@
     "src:heidelberg-moscow-hep-ph0201231",
     "src:kamland-zen-arxiv-2406-complete-dataset",
     "src:legend-200-first-0vbb-search-2025",
-    "src:legend-200-first-results-arxiv-2509",
+    "src:legend-official-site",
     "src:topic-pdg-2026-neutrino-mixing"
   ],
   "steps": [
@@ -46,8 +46,8 @@
         {
           "confidence": "verified",
           "covers": "whether it is its own antiparticle",
-          "locator": "§14, the Majorana condition",
-          "quote": "The Majorana condition implies that only one field describes both neutrino and antineutrino states",
+          "locator": "§14.9.2 Dirac vs. Majorana: Neutrinoless Double-beta Decay",
+          "quote": "The most sensitive probe to whether neutrinos are Dirac or Majorana states is the neutrinoless double beta decay (0νββ): (A, Z) → (A, Z + 2) + e− + e− .",
           "sources": [
             "src:topic-pdg-2026-neutrino-mixing"
           ],
@@ -91,7 +91,7 @@
       "claims": [
         {
           "confidence": "verified",
-          "covers": "a half-life limit, and the arrows point up: if the decay exists, its half-life is longer",
+          "covers": "a half-life limit, and its arrow points up: if the decay exists, its half-life is longer",
           "locator": "arXiv:2009.06079, abstract",
           "quote": "A limit on the half-life of $0\\nu\\beta\\beta$ decay in $^{76}$Ge is set at $T_{1/2}>1.8\\times10^{26}$ yr at 90% C.L.",
           "sources": [
@@ -101,11 +101,11 @@
         },
         {
           "confidence": "verified",
-          "covers": "Compare marks of one nucleus, since different isotopes decay differently",
-          "locator": "First paragraph",
-          "quote": "Isotopes are members of a family of an element that all have the same number of protons but different numbers of neutrons.",
+          "covers": "The mark with a bar is a claimed signal",
+          "locator": "arXiv:hep-ph/0201231, abstract",
+          "quote": "The half-life of the process is found with the Bayesian method to be T_{1/2}^{0\\nu} = (0.8 - 18.3) x 10^{25} y (95% c.l.) with a best value of 1.5 x 10^{25} y.",
           "sources": [
-            "src:glossary-doe-isotopes"
+            "src:heidelberg-moscow-hep-ph0201231"
           ],
           "verified_at": "2026-12-22"
         }
@@ -154,7 +154,7 @@
         "correct_choice": "slower",
         "prompt": "A mark says the half-life is above some number of years. What does that mean?"
       },
-      "text": "Each mark here is a half-life limit, and the arrows point up: if the decay exists, its half-life is longer. Compare marks of one nucleus, since different isotopes decay differently.",
+      "text": "Almost every mark here is a half-life limit, and its arrow points up: if the decay exists, its half-life is longer. The mark with a bar is a claimed signal; compare only marks of one nucleus.",
       "title": "Waiting longer and longer",
       "view": {
         "arg": "double-beta-decay",
@@ -175,7 +175,7 @@
         },
         {
           "confidence": "verified",
-          "covers": "the decay in germanium-76, with a best half-life of 1.5 × 10²⁵ years",
+          "covers": "the decay in germanium-76, with a best value of 1.5 × 10²⁵ years for its half-life",
           "locator": "arXiv:hep-ph/0201231, abstract",
           "quote": "The half-life of the process is found with the Bayesian method to be T_{1/2}^{0\\nu} = (0.8 - 18.3) x 10^{25} y (95% c.l.) with a best value of 1.5 x 10^{25} y.",
           "sources": [
@@ -186,7 +186,7 @@
       ],
       "id": "claimed",
       "select": "result:heidelberg-moscow-evidence-claim-2001",
-      "text": "Part of the Heidelberg-Moscow team published a claim to have observed the decay in germanium-76, with a best half-life of 1.5 × 10²⁵ years.",
+      "text": "Part of the Heidelberg-Moscow team published a claim to have observed the decay in germanium-76, with a best value of 1.5 × 10²⁵ years for its half-life.",
       "title": "Someone said they saw it"
     },
     {
@@ -297,7 +297,7 @@
     {
       "claims": [
         {
-          "covers": "uses 745 kg of enriched xenon",
+          "covers": "used 745 kg of enriched xenon",
           "field": "key_specs.Enriched xenon mass (KamLAND-Zen 800)",
           "ref": "experiment:kamland-zen"
         },
@@ -314,7 +314,7 @@
       ],
       "id": "kamland-zen",
       "select": "experiment:kamland-zen",
-      "text": "KamLAND-Zen uses 745 kg of enriched xenon. Its complete dataset sets a half-life limit for xenon-136 of more than 3.8 × 10²⁶ years.",
+      "text": "KamLAND-Zen used 745 kg of enriched xenon. Its complete dataset sets a half-life limit for xenon-136 of more than 3.8 × 10²⁶ years.",
       "title": "Xenon under a mountain"
     },
     {
@@ -343,10 +343,10 @@
         {
           "confidence": "verified",
           "covers": "with germanium, deep under Gran Sasso",
-          "locator": "LEGEND-200 first-results paper (arXiv:2509.21166), abstract",
-          "quote": "LEGEND-200 started taking data in 2023 at Laboratori Nazionali del Gran Sasso (LNGS)",
+          "locator": "LEGEND official site",
+          "quote": "LEGEND-200, operating up to 200 kg of enriched germanium detectors immersed in liquid argon at the INFN Gran Sasso National Laboratory (LNGS), represents the first stage of the LEGEND scientific program.",
           "sources": [
-            "src:legend-200-first-results-arxiv-2509"
+            "src:legend-official-site"
           ],
           "verified_at": "2026-12-22"
         },
@@ -362,7 +362,7 @@
         }
       ],
       "id": "next",
-      "text": "LEGEND-200 started taking data in 2023 with germanium, deep under Gran Sasso. Open any mark on this plot to find its paper, and see who is next.",
+      "text": "LEGEND-200 started taking data in 2023 with germanium, deep under Gran Sasso. Open any mark on this plot to find its paper.",
       "title": "The search goes on",
       "view": {
         "arg": "double-beta-decay",
