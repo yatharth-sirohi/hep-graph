@@ -51,6 +51,9 @@ test is being written, item 2.5). The HEP Graph side has not been mapped.
 
 ## The ten to build first
 
+*Update, 25 December: number 3 (item 1.9) is closed; numbers 9 and 10 (items 3.2 and 3.3)
+are partly done, as their entries say.*
+
 All ten are open: nobody is on them. Work that is already on a side branch is not in this ten; the
 largest of it (items 1.1 to 1.7, 2.1 to 2.3) should be merged and checked before anything new is built,
 because those faults are in front of readers today.
@@ -158,15 +161,6 @@ Evidence: `static/atlas/js/model3d/describe.js` line 13 has one label for every 
 slider is labelled "Place along the beam"; `reports/verify-F6d-1.json`. See `/atlas/view/model/lhcb`.
 Size S. Helps: newcomer, teacher. State: on branch `wp/MI` (`4ea7c7d4`): spectrometers say "Walk along the
 beam".
-
-**1.9 ATLAS's inner barrel muon layer is drawn through the small end-cap wheel.** **[first ten]**
-Evidence: `data/atlas/models/atlas.json` (the same on `wp/MJ`): the three barrel layers have `z_from` and
-`z_to` bound to the barrel toroid's ends, 12.65 m from the centre. The inner layer (4.55 to 4.95 m from the
-beam) therefore runs through the inner wheel (0.88 to 6.19 m from the beam, 6.98 to 7.68 m from the centre). The
-other two layers miss the wheels, but their ends are the magnet's, not their own. The text says the real
-layers stop before the wheels; the picture does not. `reports/fix-F5a-1.json`, `build-M6a-1.json`.
-Size M (the format needs a bound that can name a mirrored neighbour's inner face). Helps: physicist,
-teacher. State: open.
 
 **1.10 LZ's cryostat is drawn in the middle of its water tank, not at its printed height.**
 Evidence: `data/atlas/models/lz.json`: `inner-cryostat` and `outer-cryostat` have no position (the same on
@@ -318,6 +312,17 @@ on footnotes of the Particle Data Group listing or on successive releases; workl
 `/atlas/view/plot/neutrino-mass`.
 Size S to M. Helps: physicist. State: open.
 
+### Closed
+
+**1.9 ATLAS's inner barrel muon layer was drawn through the small end-cap wheel.** Closed on the integrated
+branch by `c7e2eaa5e` (the inner layer stops at the wheel) and `1a378c3d6` (the middle and outer layers end
+at the printed 9.66 m and 12.85 m, from Table 6.9 of the detector paper; amendment A37). Check: the new test
+in the models' Python tests, which fails on the old data. The picture itself is looked at in the final 3D run.
+
+**1.28 On a phone, Menu closed at once while a list or a record was open.** Older than the walk-in work; found
+by the check of the first-load package. Closed by `35f74f1fd`. Check: `tests/browser_atlas_header.cjs`, "phone:
+Menu opens over a list and over a record, and makes way when another opens".
+
 ---
 
 ## Rank 2: gaps newcomers hit
@@ -442,6 +447,11 @@ Evidence: `reports/build-W1-1.json`: 145 results were flagged and 76 rewritten; 
 card-sentence branches merge (item 2.4).
 Size M. Helps: newcomer. State: open.
 
+**2.20 Glossary marks are missing on the fire, powers of ten and ride pages.**
+Evidence: the newcomer package marked terms on record panels, plots and the shaft ride; these three kinds of
+page still use words such as "calorimeter" without a mark that explains them.
+Size S. Helps: newcomer. State: open.
+
 ---
 
 ## Rank 3: speed
@@ -449,12 +459,11 @@ Size M. Helps: newcomer. State: open.
 ### The site
 
 **3.1 The first screen downloads more than our own target.**
-Evidence: worklog section 2: 2,170,767 bytes in 81 requests at the last measured run on the merged tree,
-against the ceiling of 2,213,982 (the size before the work, enforced by
-`tests/browser_atlas_first_load.cjs`) and our own target of 2,140,000. The record card was merged after
-that measurement.
-Size M. Helps: newcomer (on slow lines and phones). State: on branch `wp/W5` (measurement and safe savings;
-not committed).
+Evidence before: 2,175,472 bytes in 81 requests. Merged from `wp/W5` (`b53fbcd9d`): search, results and
+documents wait for their first reader, the manifest carries no hashes, the interface's symbols have a small
+font file. Measured on the integrated tree on 25 December: 1,773,117 bytes in 79 requests. Our own target was
+2,140,000; the ceiling stays 2,213,982 (`tests/browser_atlas_first_load.cjs`). What is left is item 3.2.
+Size M. Helps: newcomer (on slow lines and phones). State: target met.
 
 **3.2 The start-up data file is at 91% of its limit.** **[first ten]**
 Evidence: a build of this tree into a scratch folder
@@ -463,7 +472,12 @@ bytes (limit 3,000,000) and 456,070 compressed (limit 500,000; `hepgraph/atlas/b
 1890). Passing either limit is a build error. Detector sizes for new shells and any new card field add to
 it. The plan's remedy (`design/BUILD_PLAN.md`, risks): keep only outer sizes in detector records at
 start-up and move text specs to a file loaded later.
-Size M. Helps: maintainer, newcomer. State: open.
+Update, 25 December: with 83 more shells merged, `atlas.json` is 2,554,217 bytes and 449,697 compressed. As
+the server sends it, it is 27 per cent of the whole first screen. The first-load package measured two ways to
+cut it and left both for a decision: a first-screen slice would save about 330 kB, moving only the prose and
+the text specs about 184 kB (`docs/HEP_ATLAS_ARCHITECTURE.md`, "What the first screen downloads"). Either
+changes the loader, every reader of a record and the bundle contract.
+Size M. Helps: maintainer, newcomer. State: open; measured, not started.
 
 **3.3 Opening the first "Sources" section downloads 2 MB.** **[first ten]**
 Evidence: the same build: `provenance.json` is 10,153,084 bytes (1,420,121 compressed) and `sources.json`
@@ -471,13 +485,9 @@ Evidence: the same build: `provenance.json` is 10,153,084 bytes (1,420,121 compr
 whole. At the performance review they were 1.44 MB and 0.79 MB uncompressed
 (`docs/atlas-worklog/REVIEW_performance.md`). Splitting by record type, or by record, would cut the
 download to what the open record needs.
-Size M. Helps: newcomer (phones), physicist. State: open.
-
-**3.4 The hidden globe keeps drawing under the activity and plot pages.**
-Evidence: `static/atlas/js/app.js` line 729 pauses the globe only for a model page and the room. Fire,
-the shaft ride, powers of ten, the rides and the plots leave it drawing every frame behind them. Pausing
-it elsewhere broke a main-suite check that looks for globe markers (`reports/build-M4-1.json`).
-Size M. Helps: newcomer (on phones and laptops on battery). State: open.
+Update, 25 December: the first-load package made `search.json`, `results.json` and `documents.json` wait for
+their first reader (a cold visit no longer pays for them). It did not split `provenance.json` or `sources.json`.
+Size M. Helps: newcomer (phones), physicist. State: open (the split).
 
 **3.5 The 3D engine is loaded twice once a model is open.**
 Evidence: the vendored globe library carries its own copy of three.js, so the console warns "Multiple
@@ -498,6 +508,14 @@ measured (`docs/atlas-worklog/REVIEW_performance.md`, "Closure of P1-3"). `INTEG
 still says "open". The main suite's check at `tests/browser_atlas.cjs` line 3041 asks for 30 frames a
 second on a real card: run it once on one.
 Size S. Helps: teacher, newcomer. State: open; it needs a machine with a graphics card (question 4).
+
+**3.15 The turning globe keeps one processor core busy on the first screen.**
+Evidence: with motion allowed and nothing selected, the globe turns until the first touch, and the page's main
+thread is 96 to 105 per cent busy (`reports/build-O3-1.json`, software graphics). So is the topics
+list's. Views, maps and record panels now rest.
+Options: leave it; stop after one turn or some seconds (a visible change); draw the turning at 20 to 30 frames
+a second (each step is under a pixel, so it should look the same).
+Size S. Helps: newcomer (on phones and laptops on battery). State: needs the owner's decision.
 
 ### The build and its checks
 
@@ -542,6 +560,13 @@ Size M. Helps: maintainer. State: open; it waits for the final run.
 Evidence: `.github/workflows/checks.yml` line 67 runs `tests/browser_atlas_pages.cjs` and no other; the
 plan adds the first-load and first-screen suites (being edited in the `wp/EC` worktree, not committed).
 Size S. Helps: maintainer. State: on branch `wp/EC` (not committed).
+
+### Closed
+
+**3.4 The hidden globe kept drawing under the activity and plot pages.** Closed on the integrated branch by the
+merge of `wp/O3` (`c03ff574e`; the drawing schedule is `createDrawSchedule` in `static/atlas/js/globe.js`): under
+every view and map, in a hidden tab, and on a record panel or a still first screen, the globe draws no frame.
+Check: `tests/browser_atlas_idle.cjs` and `tests/test_atlas_idle.py`.
 
 ---
 
@@ -646,6 +671,30 @@ Size L. Helps: physicist. State: open.
 Evidence: the physics papers cited by the models of CCM, NEOS, JSNS2, ANNIE and Neutrino-4, and the
 papers behind HAGAR and CUORICINO (`reports/build-S3c-1.json`, `build-S9a-1.json`). The shell review added
 the twelve that were known (`wp/S6`, in `wp/MJ`).
+Size S. Helps: physicist. State: open.
+
+**4.22 A lone flat plate cannot be drawn.**
+Evidence: a flat `sheet` needs a sourced position along the beam, so a detector whose paper prints only a
+chip's or a tile's size has no shape for it: ECHo's 10 by 5 mm chip, HOLMES's sensor chip, HAPPEX's 10 by
+150 cm stack (`reports/check-N6-1.json`, `build-N7-1.json`). The sizes are sourced and ready.
+Size S to M. Helps: physicist, teacher. State: open.
+
+**4.23 KM3NeT's strings are not drawn.**
+Evidence: `data/atlas/models/km3net-arca.json` draws one building block as a plain volume; its own list of what
+is not drawn says the paper read gives the lowest sensor's height and not the highest. ORCA has no model.
+Size S to M (one more sourced height). Helps: newcomer, physicist. State: open.
+
+**4.24 A limit whose source states no confidence level cannot be entered.**
+Evidence: the measurement format asks for a level on every limit. The 1977 tellurium-ore proton-decay limit
+(1.6 x 10^25 years) was taken out for that reason (`reports/check-Q3-1.json`). It could come back marked
+"confidence level not stated"; the change is in `hepgraph/atlas/plots.py`.
+Size S. Helps: physicist. State: open.
+
+**4.25 The model's size line mislabels upright tanks and drops an "about".**
+Evidence: `hepgraph/atlas/models.py`: with two or more layers it takes z as the length, so an upright tube's
+height and diameter can be swapped in words; MuLan reads "81 cm across" though its paper says approximately;
+a hollow vessel's headline gives its inside size (PEN: 52 cm, drawn 96 cm). `reports/build-N7-1.json`,
+`check-N7-1.json`, `build-S1f-1.json`.
 Size S. Helps: physicist. State: open.
 
 ### Upkeep
