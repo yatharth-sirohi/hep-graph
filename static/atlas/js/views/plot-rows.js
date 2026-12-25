@@ -148,6 +148,18 @@ export const PLOTS = {
     ],
     aliases: ['sterile neutrino', 'fourth neutrino', '3+1', 'reactor anomaly'],
   },
+  'electric-dipole-moment': {
+    slug: 'electric-dipole-moment',
+    title: 'The search for an electric dipole moment',
+    panels: [
+      { id: 'neutron', title: 'The neutron' },
+      { id: 'electron', title: 'The electron' },
+    ],
+    topics: [
+      { topic_id: 'topic:neutron-physics', panel: 'neutron' },
+    ],
+    aliases: ['electric dipole moment', 'EDM', 'neutron EDM', 'electron EDM'],
+  },
   'wimp-si': {
     slug: 'wimp-si',
     title: 'How far have dark matter searches ruled out WIMPs?',

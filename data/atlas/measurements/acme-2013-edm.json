@@ -1,0 +1,47 @@
+{
+  "date": "2013-10-28",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1310.7534, submission history",
+  "date_quote": "Submitted on 28 Oct 2013 (v1)",
+  "experiment_id": null,
+  "experiment_name": "ACME",
+  "label": "ACME, thorium monoxide (2013)",
+  "paper": {
+    "arxiv": "1310.7534",
+    "doi": "10.1126/science.1248213",
+    "journal": "Science Vol. 343 no. 6168 pp. 269-272 (2014)",
+    "title": "Order of Magnitude Smaller Limit on the Electric Dipole Moment of the Electron"
+  },
+  "plot": "electric-dipole-moment",
+  "points": [
+    {
+      "as_written": "8.7\\times 10^{-29}",
+      "confidence": "verified",
+      "key": "limit",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1310.7534, abstract",
+      "panel": "electron",
+      "quote": "an upper limit of $|d_e| < 8.7\\times 10^{-29}$ $e$ cm with 90 percent confidence",
+      "series": "tho",
+      "side": "upper",
+      "unit": "e cm",
+      "value": 8.7e-29,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ACME 2013",
+  "slug": "acme-2013-edm",
+  "sources": [
+    "src:plots-acme-2013"
+  ],
+  "superseded_by": "acme-2018-edm",
+  "type": "measurement"
+}

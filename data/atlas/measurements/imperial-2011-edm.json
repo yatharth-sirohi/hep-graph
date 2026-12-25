@@ -1,0 +1,55 @@
+{
+  "date": "2011-05",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1038/nature10104, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[2011,5]]",
+  "experiment_id": null,
+  "experiment_name": "Imperial College YbF EDM",
+  "label": "Imperial College YbF beam (2011)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1038/nature10104",
+    "journal": "Nature 473 493-496 (2011)",
+    "title": "Improved measurement of the shape of the electron"
+  },
+  "plot": "electric-dipole-moment",
+  "points": [
+    {
+      "as_written": "< 10.5",
+      "confidence": "derived",
+      "conversion": {
+        "inputs": {
+          "factor": 1e-28
+        },
+        "note": "The listing’s column is in 10⁻²⁸ e cm.",
+        "rule": "scale"
+      },
+      "key": "limit",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG listing (2025 update), electric dipole moment, the row of this paper (doi:10.1038/nature10104)",
+      "note": "Read from the Particle Data Group listing, whose column is in units of 10⁻²⁸ e cm.",
+      "panel": "electron",
+      "quote": "VALUE (10−28 e cm) ... < 10.5 90 11 NMR YbF",
+      "series": "ybf",
+      "side": "upper",
+      "unit": "e cm",
+      "value": 1.0499999999999999e-27,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "YbF 2011",
+  "slug": "imperial-2011-edm",
+  "sources": [
+    "src:plots-pdg-2025-electron-edm-listing"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

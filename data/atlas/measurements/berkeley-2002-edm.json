@@ -1,0 +1,41 @@
+{
+  "date": "2002-02-01",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.88.071805, published",
+  "date_quote": "\"published\":{\"date-parts\":[[2002,2,1]]",
+  "experiment_id": null,
+  "experiment_name": "Thallium beam EDM",
+  "label": "Thallium atomic beam, Berkeley (2002)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.88.071805",
+    "journal": "Physical Review Letters 88 071805 (2002)",
+    "title": "New Limit on the Electron Electric Dipole Moment"
+  },
+  "plot": "electric-dipole-moment",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "limit",
+      "kind": "limit",
+      "locator": "PDG listing (2025 update), electric dipole moment, the row of this paper (doi:10.1103/PhysRevLett.88.071805)",
+      "panel": "electron",
+      "quote": "VALUE (10−28 e cm) ... 6.9 ± 7.4 REGAN 02",
+      "series": "tl",
+      "unit": "e cm",
+      "verified_at": "2026-12-22",
+      "why_not": "The listing gives the measured value and its uncertainty, and no upper limit."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Berkeley 2002",
+  "slug": "berkeley-2002-edm",
+  "sources": [
+    "src:plots-pdg-2025-electron-edm-listing"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

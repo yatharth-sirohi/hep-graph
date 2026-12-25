@@ -1,0 +1,55 @@
+{
+  "date": "2018-10",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1038/s41586-018-0599-8, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[2018,10]]",
+  "experiment_id": null,
+  "experiment_name": "ACME",
+  "label": "ACME, thorium monoxide (2018)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1038/s41586-018-0599-8",
+    "journal": "Nature 562 355-360 (2018)",
+    "title": "Improved limit on the electric dipole moment of the electron"
+  },
+  "plot": "electric-dipole-moment",
+  "points": [
+    {
+      "as_written": "< 0.11",
+      "confidence": "derived",
+      "conversion": {
+        "inputs": {
+          "factor": 1e-28
+        },
+        "note": "The listing’s column is in 10⁻²⁸ e cm.",
+        "rule": "scale"
+      },
+      "key": "limit",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG listing (2025 update), electric dipole moment, the row of this paper (doi:10.1038/s41586-018-0599-8)",
+      "note": "Read from the Particle Data Group listing, whose column is in units of 10⁻²⁸ e cm.",
+      "panel": "electron",
+      "quote": "VALUE (10−28 e cm) ... < 0.11 90 18 CNTR ThO",
+      "series": "tho",
+      "side": "upper",
+      "unit": "e cm",
+      "value": 1.1e-29,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ACME 2018",
+  "slug": "acme-2018-edm",
+  "sources": [
+    "src:plots-pdg-2025-electron-edm-listing"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

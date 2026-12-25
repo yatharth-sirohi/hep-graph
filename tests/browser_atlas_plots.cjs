@@ -607,6 +607,7 @@ const results = [];
     "higgs-physics": ["higgs-mass", "main"], "collider-physics": ["higgs-mass", "main"], "electroweak-physics": ["w-mass", "main"],
     "rare-kaon-physics": ["rare-kaon-decays", "charged"], "flavor-physics": ["rare-kaon-decays", "neutral"],
     "sterile-neutrinos": ["sterile-neutrinos", "electron"], "axions-alps": ["axion-coupling", "main"],
+    "neutron-physics": ["electric-dipole-moment", "neutron"],
     "dark-matter": ["wimp-si", "main"], "direct-dark-matter-detection": ["wimp-si", "main"],
   };
   const fullPage = ([plot, panel]) => (plot === "wimp-si" ? "/atlas/view/limits/wimp-si"
@@ -647,7 +648,7 @@ const results = [];
   await check("topic figure: every plotted topic opens with its plot under the card, the others are unchanged", async () => {
     const topics = Object.keys(published("atlas.json").topics).map((id) => id.split(":")[1]);
     assert.equal(topics.length, 49);
-    assert.equal(Object.keys(TOPICS).length, 21);
+    assert.equal(Object.keys(TOPICS).length, 22);
     assert.deepEqual(Object.keys(TOPICS).filter((slug) => !topics.includes(slug)), []);
     const { context, page, errors, fetched } = await openAtlas("/atlas/topic/top-physics");
     await page.locator("#detail-panel .record-card").waitFor();

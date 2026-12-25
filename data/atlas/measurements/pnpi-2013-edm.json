@@ -1,0 +1,47 @@
+{
+  "date": "2013-10-21",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1310.5588, submission history",
+  "date_quote": "Submitted on 21 Oct 2013 (v1)",
+  "experiment_id": null,
+  "experiment_name": "PNPI neutron EDM",
+  "label": "PNPI neutron EDM at ILL (2013)",
+  "paper": {
+    "arxiv": "1310.5588",
+    "doi": "10.1134/S0021364014010111",
+    "journal": null,
+    "title": "New measurements of neutron electric dipole moment"
+  },
+  "plot": "electric-dipole-moment",
+  "points": [
+    {
+      "as_written": "5.5 \\times 10^{-26}",
+      "confidence": "verified",
+      "key": "limit",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1310.5588, abstract",
+      "panel": "neutron",
+      "quote": "a limit on the neutron EDM of $|d_{\\rm n}| < 5.5 \\times 10^{-26} \\rm{e} \\cdot \\rm{cm}$ (90% confidence level)",
+      "series": "pnpi",
+      "side": "upper",
+      "unit": "e cm",
+      "value": 5.5e-26,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "PNPI 2013",
+  "slug": "pnpi-2013-edm",
+  "sources": [
+    "src:plots-pnpi-2013"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
