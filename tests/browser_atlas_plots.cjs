@@ -443,6 +443,34 @@ const results = [];
     await context.close();
   });
 
+  await check("a chosen result is in view on a laptop and a phone, the projector's figure is wide and the list has pictures", async () => {
+    const { context, page, errors } = await open("/atlas/view/plot/neutrino-mixing/dm2-32");
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await drawn(page);
+    // Sent to the mark itself, so that nothing scrolls before the page does (T2K + NOvA overlaps it).
+    await page.locator(".pp-chart .ch-point[data-id='nova-2025-mixing#dm2-32']").dispatchEvent("click");
+    await page.locator(".pp-detail .pp-value").waitFor();
+    const seen = await page.evaluate(() => ({ value: document.querySelector(".pp-detail .pp-value").getBoundingClientRect().bottom,
+      view: document.querySelector(".view-host").getBoundingClientRect().bottom }));
+    assert.ok(seen.value <= seen.view, `the record's value is in view: ${JSON.stringify(seen)}`);
+    // On a phone too, where the chart and its legend fill the screen.
+    await page.setViewportSize({ width: 360, height: 780 });
+    await page.goto(`${base}/atlas/view/plot/neutrino-mixing/dm2-32`);
+    await drawn(page);
+    await page.locator(".pp-chart .ch-point[data-id='nova-2025-mixing#dm2-32']").dispatchEvent("click");
+    await page.waitForFunction(() => document.querySelector(".pp-detail .pp-value")?.getBoundingClientRect().bottom
+      <= document.querySelector(".view-host").getBoundingClientRect().bottom, null, { timeout: 15000 });
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    await page.goto(`${base}/atlas/view/plot/neutrino-mixing/dm2-32?theme=projector`);
+    await drawn(page);
+    await page.waitForFunction(() => document.querySelector(".pp-chart svg")?.getBoundingClientRect().width > 1400);
+    assert.ok(await page.locator(".pp-chart .ch-tick-label").first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize)) >= 18);
+    await page.goto(`${base}/atlas/view/plot`);
+    await page.waitForFunction(() => document.querySelectorAll(".pp-plot .pp-thumb").length >= 10);
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
   await check("a limit at one mixing has its ticks, a replaced curve is faint, and no name covers a mark", async () => {
     const { context, page } = await open("/atlas/view/plot/sterile-neutrinos/muon");
     await drawn(page);
@@ -473,15 +501,16 @@ const results = [];
   await check("on a projector the whole y title is on the chart", async () => {
     const { context, page } = await open(null);
     await page.setViewportSize({ width: 1920, height: 1080 });
-    for (const slug of ["wimp-si", "double-beta-decay"]) {
-      await page.goto(`${base}/atlas/view/plot/${slug}?theme=projector`);
-      await drawn(page);
-      await page.waitForFunction(() => {
-        const svg = document.querySelector(".pp-chart .ch-svg");
-        const title = svg.querySelector(".ch-axis-title[transform]").getBoundingClientRect();
+    for (const [route, chart, title] of [["limits/wimp-si", ".lm-svg", ".lm-axis-title[transform]"],
+      ["plot/double-beta-decay", ".pp-chart .ch-svg", ".ch-axis-title[transform]"]]) {
+      await page.goto(`${base}/atlas/view/${route}?theme=projector`);
+      await page.locator(chart).waitFor();
+      await page.waitForFunction(([chart, title]) => {
+        const svg = document.querySelector(chart);
+        const words = svg.querySelector(title).getBoundingClientRect();
         const box = svg.getBoundingClientRect();
-        return title.top >= box.top - 1 && title.bottom <= box.bottom + 1;
-      }, null, { timeout: 15000 });
+        return words.top >= box.top - 1 && words.bottom <= box.bottom + 1;
+      }, [chart, title], { timeout: 15000 });
     }
     await context.close();
   });
@@ -492,7 +521,7 @@ const results = [];
     await drawn(page);
     const later = panel.points.filter((p) => Math.floor(p.year) > 2013).map((p) => p.id).sort();
     assert.deepEqual((await page.locator(".pp-chart .ch-point.is-faded").evaluateAll((l) => l.map((a) => a.dataset.id))).sort(), later);
-    assert.equal(await page.locator(".pp-chart .ch-xmarker-label").textContent(), "2013");
+    assert.equal(await page.locator(".pp-chart .ch-xmarker-label").textContent(), "end of 2013");
     assert.equal(await page.locator(".pp-table tr.is-faded").count(), later.length);
     await page.goto(`${base}/atlas/view/plot/double-beta-decay`);
     await drawn(page);

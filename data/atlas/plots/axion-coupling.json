@@ -10,6 +10,17 @@
   "order": 4,
   "panels": [
     {
+      "closer": {
+        "label": "Closer look: 1 to 200 µeV",
+        "x": [
+          1e-06,
+          0.0002
+        ],
+        "y": [
+          1e-16,
+          1e-11
+        ]
+      },
       "id": "main",
       "lede": "The axion is a hypothetical particle that might be the dark matter. This map shows which combinations of mass and strength have been ruled out.",
       "left_out": [
@@ -19,7 +30,7 @@
         "Haloscope limits assume that axions are all of the dark matter near the Earth.",
         "Results that could not be drawn are listed below the plot, each with the reason."
       ],
-      "read": "Lighter axions are to the left, weaker ones further down. The region above each bar has been searched and is ruled out. The dashed diagonals are where the best-known theories say a real axion should lie. Most of that band has not been searched yet.",
+      "read": "Lighter axions are to the left, weaker ones further down. The region above each bar has been searched and is ruled out. The dashed diagonals are where the best-known theories say a real axion should lie. Most of that band has not been searched yet. A mark with an arrow holds at one mass only.",
       "series": [
         {
           "id": "solar",

@@ -135,6 +135,22 @@ def test_a_quote_copied_from_a_pdf_shows_its_powers_raised():
     ]
 
 
+def test_a_lost_power_is_raised_in_the_text_or_named_in_a_note_not_both():
+    """Two review rounds met in one function: the panels raise a flattened power in the text,
+    the plots name it in a note. A quote gets the note only where the text cannot raise it."""
+    in_text = "a lower limit on the half-life of 1.9 × 1029 years at 90% confidence"
+    pdg = "τ N → e+ π LIMIT (1030 years) ... > 540 p 90 0 0.2 MCGREW 99"
+    below_one = "a lower limit on the halflife of 0νββ decay of 0.5×1026 yr at 90% confidence level"
+    said = calls(["tex.js", "raisePowers", in_text], ["tex.js", "lostPowerNote", in_text],
+                 ["tex.js", "raisePowers", pdg], ["tex.js", "lostPowerNote", pdg],
+                 ["tex.js", "lostPowerNote", below_one], ["tex.js", "lostPowerNote", "about 1034 cm long"])
+    assert said == [
+        "a lower limit on the half-life of 1.9 × 10²⁹ years at 90% confidence", "",
+        pdg, " The paper prints 10³⁰; the raised figure is lost in the copied text.",
+        " The paper prints 10²⁶; the raised figure is lost in the copied text.", "",
+    ]
+
+
 def test_a_quantity_that_says_what_it_is_of_is_labelled_so():
     detector = {"specs": {"total_mass": {"label": "liquid xenon in all", "value": 10, "unit": "t",
                                          "dimension": "mass", "display": "10 t"}}}

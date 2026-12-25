@@ -259,3 +259,47 @@ def test_the_views_are_registered_and_loaded_only_when_asked() -> None:
     for path in (ROOT / "static/atlas/js").rglob("*.js"):
         text = path.read_text(encoding="utf-8")
         assert not re.search(r"^import .* from '[^']*(chart|underground|energy-frontier)\.js'", text, re.M) or path.parent == VIEWS, path.name
+
+
+def test_band_names_stand_in_the_order_of_their_values() -> None:
+    """The higher band is named above and the lower one below, whichever is listed first; a single-value
+    limit is one arrow, not a bracket."""
+    script = (
+        f"const chart = await import('{VIEWS}/chart.js');\n"
+        f"const {{ installDom }} = await import('{ROOT}/tests/chart_dom_stub.mjs');\n"
+        "const dom = installDom(); const box = dom.container(1000);\n"
+        "const made = chart.createChart(box, { title: 'T', description: 'D', roving: true,\n"
+        "  x: { kind: 'linear', domain: [2000, 2020], label: 'x' }, y: { kind: 'linear', domain: [0, 10], label: 'y' },\n"
+        "  points: [], bounds: [{ id: 'one', x: 2005, y: 2, excluded: 'above', label: 'one' }],\n"
+        "  bands: [{ id: 'low', series: 'p', y: [4.8, 5.4], line: 5.1, label: 'Lower' },\n"
+        "          { id: 'high', series: 'p', y: [5.0, 5.8], line: 5.5, label: 'Higher', back: true }] });\n"
+        "const y = (id) => Number(made.svg().all((n) => n.attrs['data-for'] === id)[0].attrs.y);\n"
+        "const limit = made.svg().byClass('ch-bound-limit')[0].attrs.d;\n"
+        "process.stdout.write(JSON.stringify({ low: y('low'), high: y('high'), limit }));"
+    )
+    drawn = json.loads(_node("-e", script))
+    assert drawn["high"] < drawn["low"]
+    assert drawn["limit"].startswith("M0 0V-18") and "H" not in drawn["limit"]
+
+
+def test_a_short_bands_leader_ends_on_the_band_and_no_bar_runs_through_a_name() -> None:
+    """A name wider than its band still points at the band, not at the marks beside it; a mark's name is
+    never left lying across an error bar."""
+    script = (
+        f"const chart = await import('{VIEWS}/chart.js');\n"
+        f"const {{ installDom }} = await import('{ROOT}/tests/chart_dom_stub.mjs');\n"
+        "const dom = installDom(); const box = dom.container(1000);\n"
+        "const made = chart.createChart(box, { title: 'T', description: 'D', roving: true, omitCrowdedLabels: true,\n"
+        "  x: { kind: 'linear', domain: [2000, 2020], label: 'x' }, y: { kind: 'linear', domain: [0, 10], label: 'y' },\n"
+        "  points: [{ id: 'm', x: 2019.4, y: 5.4 }, { id: 'n', x: 2019.4, y: 4.6 }],\n"
+        "  bands: [{ id: 'short', series: 'p', x: [2019.6, 2020], y: [4.9, 5.1], line: 5, label: 'A long theory name' }] });\n"
+        "const lead = made.svg().byClass('ch-leader').map((n) => +n.attrs.x2);\n"
+        "const area = made.svg().byClass('ch-band-area')[0].attrs;\n"
+        "const struck = chart.placeLabels([{ id: 'a', x: 100, y: 100, r: 7, w: 70, h: 18 }], { x0: 0, y0: 0, x1: 200, y1: 300 },\n"
+        "  { segments: [0, 1, 2].map((i) => ({ x1: 20 + 80 * i, x2: 20 + 80 * i, y1: 0, y2: 300, weight: 30 })), omit: true, clearLeaders: true }).get('a') || null;\n"
+        "process.stdout.write(JSON.stringify({ lead, left: +area.x, right: +area.x + +area.width, struck }));"
+    )
+    drawn = json.loads(_node("-e", script))
+    assert drawn["lead"] and all(drawn["left"] <= x <= drawn["right"] for x in drawn["lead"]), drawn
+    spot = drawn["struck"]
+    assert spot is None or all(not spot["x"] < x < spot["x"] + spot["w"] for x in (20, 100, 180)), drawn

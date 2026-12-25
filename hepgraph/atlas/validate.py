@@ -1663,6 +1663,10 @@ def check_sources(ctx: _Context) -> Iterator[Finding]:
 
     for entity_id, record in sorted(ctx.atlas.by_type('source').items()):
         path = ctx.path_of(entity_id)
+        doi = (record.get('reference') or {}).get('doi')
+        if isinstance(doi, str) and re.search(r'\s', doi):
+            yield Finding(ERROR, 'source-doi-space', path, entity_id, _pointer('reference', 'doi'),
+                          'one DOI, with no space: two in one field make a link that leads nowhere')
         if not _text(record.get('accessed')):
             yield Finding(ERROR, 'source-missing-accessed', path, entity_id, _pointer('accessed'),
                           'A18: `accessed` (the day an agent read the source) is required')

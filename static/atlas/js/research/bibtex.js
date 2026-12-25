@@ -145,6 +145,12 @@ export function bibtexKey(id) {
   return String(id).replace(/^[a-z]+:/, '').replace(/[^A-Za-z0-9:_.+-]+/g, '-');
 }
 
+/** The year a journal reference prints: "…, 122, 021802 (2019)" or "Phys.Rev.Lett.90:041801,2003". */
+const journalYear = (text) => {
+  const found = [...String(text || '').matchAll(/\(((?:19|20)\d\d)\)|,\s?((?:19|20)\d\d)(?!\d)/g)].pop();
+  return found ? found[1] || found[2] : null;
+};
+
 const yearOf = (value) => {
   const text = value && typeof value === 'object' ? value.date : value;
   const match = /^(\d{4})/.exec(typeof text === 'string' ? text : '');
@@ -217,7 +223,8 @@ export function citationFor(record, { collaborations = {} } = {}) {
     year = arxivYear(arxiv) || (record.date_kind === 'publication' ? null : yearOf(record.date));
   } else {
     const published = record.type === 'result' ? yearOf(record.published) : null;
-    year = published || yearOf(record.date);
+    // A journal reference says when the article came out; the record's own date may be the preprint's.
+    year = published || journalYear(journalField) || yearOf(record.date);
   }
   const published = record.type === 'result' && !preprintOnly ? yearOf(record.published) : null;
   if (!year) missing.push('year');

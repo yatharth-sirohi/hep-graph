@@ -92,6 +92,7 @@
       "locator": "arXiv:2410.05380, Table 1, IC24 with SK atmospheric data, normal ordering",
       "note": "1σ ranges; the variant that includes the Super-Kamiokande and IceCube atmospheric tables.",
       "panel": "dm2-32",
+      "quantity": "Δm²₃₁",
       "quote": "Normal Ordering (best fit) ... +2.513+0.021 −0.019",
       "series": "average",
       "uncertainties": [
@@ -117,7 +118,7 @@
       "series": "average",
       "unit": "",
       "verified_at": "2026-12-22",
-      "why_not": "The paper gives sin²θ₁₃, not sin²2θ₁₃, the quantity on this axis; the Atlas does not convert it."
+      "why_not": "The paper gives sin²θ₁₃, not the sin²2θ₁₃ of this axis, so it is listed here and not drawn."
     }
   ],
   "result_id": null,

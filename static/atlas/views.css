@@ -1117,7 +1117,7 @@ body.is-presenting.is-view-route .bs-stat-value {
   text-decoration: underline;
 }
 .ch-leader {
-  stroke: var(--muted);
+  stroke: var(--tone, var(--muted));
   stroke-width: 1;
 }
 .ch-errbar {
@@ -1435,6 +1435,10 @@ body.is-presenting.is-view-route .bs-stat-value {
 }
 .ch-arrow { stroke-width: 2; }
 .ch-errbar-inner { stroke-width: 3; }
+.ch-errbar.is-faded { opacity: 0.3; }
+.ch-core { fill: var(--paper); stroke: var(--white); stroke-width: 1; pointer-events: none; }
+.ch-nobar { fill: none; stroke: var(--white); stroke-width: 1.5; stroke-dasharray: 1.5 3; }
+.ch-label-bg { fill: var(--panel); fill-opacity: 0.9; pointer-events: none; }
 .ch-axis-break { stroke: var(--line-strong); stroke-width: 1.25; fill: none; }
 .ch-band-area {
   fill: var(--tone, var(--white));
@@ -1982,7 +1986,7 @@ a.rs-lane-link {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin: 0 0 var(--space-3);
+  margin: var(--space-3) 0;
 }
 .lm-chip {
   appearance: none;
@@ -2752,3 +2756,8 @@ a.rs-lane-link {
 
 /* The line-up table: the way into a detector that has a model. */
 .ds-3d { display: inline-block; min-width: 44px; min-height: 24px; text-align: center; }
+.quote-note { display: block; color: var(--muted); font-size: var(--text-xs); }
+
+/* Projector mode: the exclusion plot takes the room's width, with type to match (limits.js). */
+:root[data-theme='projector'] .view-page:has(.lm-figure) { max-width: 1680px; }
+:root[data-theme='projector'] .lm-svg.is-projected :is(.lm-tick, .lm-axis-title, .lm-label, .lm-region-note) { font-size: 18px; }

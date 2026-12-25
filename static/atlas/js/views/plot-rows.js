@@ -149,6 +149,7 @@ export const PLOTS = {
   'wimp-si': {
     slug: 'wimp-si',
     title: 'How far have dark matter searches ruled out WIMPs?',
+    description: 'What three xenon experiments have ruled out, mass by mass, with an exercise to try.',
     page: 'limits/wimp-si',
     panels: [{ id: 'main', title: 'Spin-independent cross section' }],
     topics: [

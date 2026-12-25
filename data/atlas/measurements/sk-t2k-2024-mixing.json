@@ -39,15 +39,26 @@
     {
       "as_written": "0.468",
       "confidence": "verified",
-      "definition": "sin²θ₂₃, SK and T2K joint fit; 68.3% errors +0.106, −0.025 are not drawn",
+      "definition": "sin²θ₂₃, Super-Kamiokande and T2K joint fit",
       "key": "theta23",
       "kind": "value",
+      "level": {
+        "display": "68.3% CL",
+        "method": "frequentist",
+        "value": 0.683
+      },
       "locator": "arXiv:2405.12488, frequentist results",
-      "note": "The paper gives +0.106 and −0.025 (68.3%). Its text layout separates the two, so the importer cannot quote them together and no bar is drawn.",
       "panel": "theta23",
-      "quote": "sin2 θ23 = 0.468+0.106",
+      "quote": "sin2 θ23 = 0.468+0.106 , where MO was treated as a nui−0.025",
       "series": "other",
-      "uncertainties": [],
+      "uncertainties": [
+        {
+          "as_written": "+0.106 , where MO was treated as a nui−0.025",
+          "minus": 0.025,
+          "plus": 0.106,
+          "type": "total"
+        }
+      ],
       "unit": "",
       "value": 0.468,
       "verified_at": "2026-12-22"
