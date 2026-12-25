@@ -1,0 +1,67 @@
+{
+  "configuration": {
+    "sources": [
+      "src:precision-2-psi-nedm-prl-2020-arxiv"
+    ],
+    "text": "The single precession chamber used in the measurement published in 2020."
+  },
+  "detector_id": "detector:psi-nedm",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the precession chamber"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "12 cm",
+          "locator": "arXiv:2001.11966, description of the apparatus",
+          "note": "Height of the precession chamber.",
+          "quote": "The precession chamber (radius R = 23.5 cm, height H = 12 cm) was made of",
+          "sources": [
+            "src:precision-2-psi-nedm-prl-2020-arxiv"
+          ],
+          "unit": "cm",
+          "value": 12,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "23.5 cm",
+          "locator": "arXiv:2001.11966, description of the apparatus",
+          "note": "Radius of the precession chamber.",
+          "quote": "The precession chamber (radius R = 23.5 cm, height H = 12 cm) was made of",
+          "sources": [
+            "src:precision-2-psi-nedm-prl-2020-arxiv"
+          ],
+          "unit": "cm",
+          "value": 23.5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "precession-chamber",
+      "name": "Neutron precession chamber",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "Stores ultracold neutrons in electric and magnetic fields while their spins precess."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Magnetic shield, coils, magnetometers, neutron guides and detectors",
+      "reason": "This outline shows the precession chamber only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "psi-nedm",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

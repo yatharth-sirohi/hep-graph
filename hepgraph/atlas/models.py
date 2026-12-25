@@ -151,7 +151,9 @@ def _words(value: Any) -> int:
 
 
 def _round(value: float) -> float:
-    return round(float(value), 6) or 0.0
+    """To a micrometre, in metres; under a centimetre one digit finer, so that half of a thin sensor's
+    675 µm does not come back as 676 µm."""
+    return round(float(value), 6 if abs(value) >= 0.01 else 7) or 0.0
 
 
 def _strings(node: Any, tokens: tuple = ()):

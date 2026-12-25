@@ -1711,3 +1711,11 @@ def test_the_note_under_a_3d_drawing_names_the_marked_units():
     for view in ("model.js", "room.js"):
         source = (ROOT / "static" / "atlas" / "js" / "views" / view).read_text(encoding="utf-8")
         assert "enlargedWords(event.marked)" in source and "WORDS.enlargedNote" not in source, view
+
+
+def test_a_sensor_thinner_than_a_millimetre_keeps_its_printed_thickness():
+    folder = Path(__file__).resolve().parent.parent / 'data' / 'atlas'
+    record, detector = (json.loads((folder / kind / 'sensei.json').read_text(encoding='utf-8'))
+                        for kind in ('models', 'detectors'))
+    built = models.resolve(record, detector)
+    assert built['size_text'] == '0.675 mm long, 9.22 cm wide, 1.33 cm tall'
