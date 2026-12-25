@@ -503,7 +503,7 @@ function moveLongTexts() {
     moveInto(key, ensureSheetSection('phone-key-section', 'Key', { open: false, before: filtersSection }));
   }
   // The rest of the laptop's Menu, after the filters; the data version closes the sheet.
-  const more = ['#export-btn', '#share-link', '#share-status', '#help-btn', '#menu-popover a.menu-row']
+  const more = ['#export-btn', '#kit-add-btn', '#kit-status', '#share-link', '#share-status', '#help-btn', '#menu-popover a.menu-row']
     .flatMap((selector) => [...document.querySelectorAll(selector)])
     .filter((node) => !node.closest('.phone-section'));
   if (more.length) {

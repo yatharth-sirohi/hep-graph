@@ -1,0 +1,30 @@
+/* The seminar kit (views/kit.js). Its own file, added when the page is opened. */
+.kit { display: flex; flex-direction: column; gap: var(--space-4); max-width: 62rem; }
+.kit p { margin: 0; }
+.kit h3 { margin: 0 0 var(--space-2); }
+.kit label { display: block; font-weight: 600; }
+.kit input[type="text"] { width: 100%; max-width: 34rem; min-height: 44px; padding: 6px 10px; font: inherit;
+  color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+.kit-note { border-left: 3px solid var(--line); padding-left: var(--space-3); }
+.kit-actions { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: center; }
+.kit-actions button { min-height: 44px; }
+.kit-status { min-height: 1.4em; }
+.kit-status.is-error { font-weight: 600; }
+.kit-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+.kit-item { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--space-3); padding: var(--space-3);
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+.kit-thumb { align-self: start; font-size: 0.85em; }
+.kit-thumb img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.kit-item h4 { margin: 0; overflow-wrap: anywhere; }
+.kit-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.kit-kind { font-size: 0.85em; }
+.kit-caption { overflow-wrap: anywhere; }
+.kit-warning { font-weight: 700; }
+.kit-moves { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.kit-moves button { min-height: 44px; min-width: 44px; }
+.kit-ready ul, .kit-left ul { margin: 0; padding-left: 1.2rem; }
+.kit-offscreen { position: fixed; left: -10000px; top: 0; width: 900px; visibility: visible; }
+.cite-actions .kit-add, .kit-add-status { white-space: normal; }
+@media (max-width: 600px) {
+  .kit-item { grid-template-columns: minmax(0, 1fr); }
+}

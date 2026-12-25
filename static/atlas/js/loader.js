@@ -404,6 +404,12 @@ export async function getDiscovery() {
   return fetchJSON('models/discovery-higgs.json');
 }
 
+// ---- the seminar kit (views/kit.js): the ready-made kits, lists of addresses
+export async function getKits() {
+  if (!(await isBundleListed('models/seminar-kits.json'))) return { kits: [] };
+  return fetchJSON('models/seminar-kits.json');
+}
+
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------
 export async function getScaleStops() {
   if (!(await isBundleListed('models/powers-of-ten.json'))) throw new Error('this Atlas data has no lengths to zoom through');

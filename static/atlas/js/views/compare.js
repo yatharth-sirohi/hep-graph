@@ -20,6 +20,7 @@ import {
 import { compareFigure } from './compare-figure.js';
 import * as tray from '../research/compare-tray.js';
 import { accessDate, downloadFile, fileName } from '../research/files.js';
+import { talkAction } from '../research/kit-add.js';
 import { sourceTypeWord } from '../provenance.js';
 import { routeHref } from '../address.js';
 
@@ -123,6 +124,7 @@ export async function mount(ctx) {
       h('label', { class: 'visually-hidden', for: 'cmp-add' }, 'Add an experiment to the comparison'),
       select,
       csvButton,
+      ...(experiments.length >= MIN_EXPERIMENTS ? talkAction() : []),
     ]),
     csvStatus,
   ]);

@@ -74,6 +74,8 @@ VIEW_PAGES = {
                              'Made-up events fill a mass histogram until the bump stands out. See why five sigma takes data.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
+    'view/kit': ('Seminar kit', 'Collect plots, detector pictures, comparisons and results for one talk, then download '
+                              'the pictures, captions, numbers and BibTeX.'),
     'view/design': ('Design a detector', 'Choose a tracker, a magnet coil, calorimeters and muon chambers, order them, '
                                          'and see which particles the detector can name. A rule-of-thumb drawing.'),
 }
@@ -460,6 +462,8 @@ def build_pages(atlas_bundle: dict, lazy: dict[str, dict], tours: dict,
         add(path, title, text)
     for path, (title, text) in ride_pages(atlas_bundle.get('beamlines') or {}).items():
         add(path, title, text)
+    for path, (title, text) in kit_pages(model_bundles or {}).items():
+        add(path, title, text)
     for path, (title, text) in {**models.pages(model_bundles or {}),            # A32
                                 **plots.pages(plot_bundles or {})}.items():     # A33
         add(path, title, text)
@@ -468,6 +472,12 @@ def build_pages(atlas_bundle: dict, lazy: dict[str, dict], tours: dict,
         if path in pages:
             pages[path][1] = fit_text(text)
     return {'pages': dict(sorted(pages.items())), 'share': dict(sorted(share_titles(pages).items()))}
+
+
+def kit_pages(bundles: dict) -> dict[str, tuple[str, str]]:
+    """One `view/kit/<topic>` for each ready-made seminar kit."""
+    kits = (bundles.get('models/seminar-kits.json') or {}).get('kits') or []
+    return {f'view/kit/{kit["id"]}': (f'Seminar kit: {kit["title"]}', kit['lede']) for kit in kits}
 
 
 def ride_pages(beamlines: dict) -> dict[str, tuple[str, str]]:

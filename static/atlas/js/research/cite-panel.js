@@ -27,6 +27,23 @@ function selectContents(node) {
   selection.addRange(range);
 }
 
+/** "Add to my talk" for this record; the kit's code is fetched when it is first pressed. */
+function talkButton(record) {
+  const button = h('button', { type: 'button', class: 'text-btn kit-add' }, 'Add to my talk');
+  button.addEventListener('click', async () => {
+    const status = button.parentNode.querySelector('.cite-status');
+    status.classList.remove('is-error');
+    try {
+      const [type, slug] = record.id.split(':');
+      await (await import('./kit-add.js')).addAndSay(status, `${type}/${slug}`);
+    } catch (error) {
+      status.classList.add('is-error');
+      status.textContent = 'This part could not be loaded. Check the connection and try again.';
+    }
+  });
+  return button;
+}
+
 /** The body of the "Cite" section for `record` (a result or a document); `atlas` supplies the collaborations. */
 export function citeBody({ record, atlas }) {
   const citation = citationFor(record, { collaborations: (atlas && atlas.collaborations) || {} });
@@ -69,7 +86,7 @@ export function citeBody({ record, atlas }) {
 
   return h('div', { class: 'cite' }, [
     entry,
-    h('div', { class: 'cite-actions' }, [copy, download, status]),
+    h('div', { class: 'cite-actions' }, [copy, download, talkButton(record), status]),
     citation.missing.length
       ? h('p', { class: 'source-meta cite-missing' }, `Not carried by the record, so left out: ${citation.missing.join(', ')}.`)
       : null,

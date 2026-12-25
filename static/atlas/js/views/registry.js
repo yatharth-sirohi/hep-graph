@@ -270,6 +270,12 @@ export const VIEWS = {
       aliases: ['build a detector', 'detector layers'], subtitle: 'Choose layers and see what gets through',
     }],
   },
+  // ---- the seminar kit: /atlas/view/kit[/<topic>] (views/kit.js)
+  kit: {
+    title: 'Seminar kit',
+    load: () => import('./kit.js'),
+    readsYear: false,
+  },
   // ---- the physics plots (A33): /atlas/view/plot[/<plot>[/<panel>]] (views/plot*.js)
   [plots.VIEW_NAME]: {
     title: plots.WORKING_TITLE,
