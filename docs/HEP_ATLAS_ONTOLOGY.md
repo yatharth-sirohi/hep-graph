@@ -325,8 +325,9 @@ bundle shapes: `docs/HEP_ATLAS_GEOMETRY.md`.
 **A26. Coverage of the whole field (2026-10-26).** The Atlas aims to cover
 ground-based, underground and underwater experimental high-energy physics:
 the energy, neutrino, rare-process and cosmic frontiers, with high-energy
-nuclear physics where it shares facilities and methods. Space missions (no
-fixed site) and gravitational-wave observatories stay out of scope. Added
+nuclear physics where it shares facilities and methods. (As amended by A38,
+particle detectors in space and gravitational-wave observatories are in
+scope.) Added
 `facility.kind` `astronomical_observatory` (CMB and dark-energy telescopes)
 and `experiment.kind` values `cmb`, `dark_energy_survey`, `nucleon_decay`,
 `hadron_structure`, `electroweak_precision` (parity violation and weak-charge
@@ -986,6 +987,18 @@ name the faces of the copy on the side its sizes give. `{"bound":
 copy, so that one unmirrored part can end at both: ATLAS's inner barrel muon
 layer stops at the two inner end-cap wheels. The named layer must be mirrored
 (`model-bound` otherwise), and only z faces take the sign.
+
+**A38. Particle detectors in space, and `in_orbit` (2026-12-25).** This amends
+A26: particle detectors in space and gravitational-wave observatories are in
+scope. Something in orbit has no facility, no site and no ground coordinates.
+`experiment` and `detector` gain an optional sourced value `in_orbit`
+(`{"value": "On the International Space Station", "quote", "sources", ...}`):
+a short phrase saying where it is, shown as "In orbit: ..." with the words
+that it is not on the globe. An experiment with `in_orbit` needs no
+`facility_roles` entry or site (section 9). The validator fails
+(`in-orbit-with-ground-place`) if a record in orbit, or a detector of an
+experiment in orbit, names a facility role, a site, a placement or coordinates. A balloon
+(ANITA) is not in orbit: it stays at its launch site with its caveat.
 
 ## 0. Ground rules
 

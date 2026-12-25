@@ -1,0 +1,87 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "B"
+  },
+  "experiment_ids": [
+    "experiment:ams-02"
+  ],
+  "id": "detector:ams-02",
+  "in_orbit": {
+    "confidence": "verified",
+    "note": "",
+    "quote": "AMS was launched by the Space Shuttle Endeavour (STS-134) to the ISS on 16-May-2011, and installed on the upper Payload Attach Point (S3) on 19-May-2011.",
+    "sources": [
+      "src:space-ams-nutshell"
+    ],
+    "value": "On the International Space Station",
+    "verified_at": "2026-12-22"
+  },
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "label": "in orbit",
+      "note": "The start is the date it was installed on the Space Station, in the quote. The Atlas records no end: no source consulted states one.",
+      "quote": "AMS was launched by the Space Shuttle Endeavour (STS-134) to the ISS on 16-May-2011, and installed on the upper Payload Attach Point (S3) on 19-May-2011.",
+      "sources": [
+        "src:space-ams-nutshell"
+      ],
+      "start": "2011-05-19",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {
+    "website": null
+  },
+  "name": "AMS-02 detector",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:space-ams-nutshell",
+    "src:space-ams-detector",
+    "src:space-ams-magnet",
+    "src:space-ams-positrons"
+  ],
+  "specs": {
+    "magnetic_field": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "magnetic_field",
+      "display": "1,400 G",
+      "note": "",
+      "quote": "This configuration produces a field of 1.4 kG in the",
+      "sources": [
+        "src:space-ams-magnet"
+      ],
+      "unit": "G",
+      "value": 1400,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "status": "active",
+  "subsystems": [],
+  "summary": {
+    "plain": "A particle detector with a permanent magnet, bolted to the outside of the International Space Station. It sorts the cosmic rays that fly through it, matter from antimatter, before the atmosphere can destroy them.",
+    "technical": "Multipurpose magnetic spectrometer (permanent magnet, silicon tracker, transition radiation detector, time-of-flight, ring-imaging Cherenkov counter, electromagnetic calorimeter) on the International Space Station, measuring cosmic-ray charge, energy and momentum."
+  },
+  "technology": {
+    "confidence": "verified",
+    "note": "",
+    "quote": "the AMS detector consists of a permanent magnet surrounded by an array of particle detectors to measure the momentum and charge of the passing particles and nuclei.",
+    "sources": [
+      "src:space-ams-detector"
+    ],
+    "value": "Magnetic spectrometer with a permanent magnet, silicon tracker and particle-identification detectors",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "magnetic_spectrometer",
+  "technology_classes": [
+    "magnetic_spectrometer"
+  ],
+  "type": "detector"
+}

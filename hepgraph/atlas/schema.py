@@ -1817,6 +1817,7 @@ ENTITY_FIELDS: dict[str, dict[str, FieldSpec]] = {
         'collaboration_ids': _f('ids', True, ref_type='collaboration'),
         'team': _f('sourced'),                                  # who did the work, where no collaboration is named
         'facility_roles': _f('facility_roles', True),          # A2 canonical
+        'in_orbit': _f('sourced'),                             # A38
         'site_ids': _f('ids', ref_type='site', derived=True),
         'detector_ids': _f('ids', ref_type='detector', derived=True),
         'beamline_ids': _f('ids', ref_type='beamline'),
@@ -1837,6 +1838,7 @@ ENTITY_FIELDS: dict[str, dict[str, FieldSpec]] = {
         **COMMON_FIELDS,
         'experiment_ids': _f('ids', True, ref_type='experiment'),
         'placements': _f('placements', True),                  # A2 canonical
+        'in_orbit': _f('sourced'),                             # A38
         'parent_detector_id': _f('id', ref_type='detector'),   # A2
         'technology': _f('sourced'),
         'technology_class': _f('enum', enum=TECHNOLOGY_CLASSES),

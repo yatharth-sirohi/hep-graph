@@ -1032,6 +1032,13 @@ async function peopleInHepGraph(collaborationIds) {
 }
 
 // ---------------------------------------------------------------- experiment
+// A38: something in orbit has no place on the ground, so the globe cannot show it; say so.
+function orbitLine(record) {
+  return record.in_orbit
+    ? h('p', { class: 'orbit-line' }, [h('strong', {}, 'In orbit: '), `${record.in_orbit}. It is not on the globe, which shows places on the ground.`])
+    : null;
+}
+
 async function renderExperiment(id, timelineState) {
   const exp = ATLAS.experiments[id];
   if (!exp) return emptyNote('Unknown experiment.');
@@ -1041,8 +1048,10 @@ async function renderExperiment(id, timelineState) {
   const frag = document.createDocumentFragment();
   const sections = panelSections(frag);
   frag.appendChild(h('h2', {}, exp.name));
-  frag.appendChild(h('p', { class: 'panel-subtitle' }, kindLabel(exp.kind)));
+  // "In orbit" stands under the name, where the card keeps it in view; the sentence follows below.
+  frag.appendChild(h('p', { class: 'panel-subtitle' }, exp.in_orbit ? `${kindLabel(exp.kind)} · In orbit` : kindLabel(exp.kind)));
   frag.appendChild(experimentBadge(exp, timelineState));
+  if (exp.in_orbit) frag.appendChild(orbitLine(exp));
 
   const collabs = (exp.collaboration_ids || []).map((cid) => ATLAS.collaborations[cid]).filter(Boolean);
   if (collabs.length) {
@@ -1099,7 +1108,7 @@ async function renderExperiment(id, timelineState) {
   // position — so the location line names the coordinate's kind instead of
   // silently reusing the same "(setting)" phrasing a real detector point gets.
   const approximateSites = sites.filter((s) => s.coordinates && s.coordinates.approximate);
-  sections.add('Beam and sites', [
+  if (!exp.in_orbit) sections.add('Beam and sites', [
     beamlines.length ? h('ul', { class: 'entity-list' }, beamlines.map((b) => {
       const distances = (b.baselines || []).map((base) => (base.distance ? base.distance.display : '')).filter(Boolean);
       return h('li', {}, distances.length ? `${b.name}: ${distances.join(', ')}` : b.name);
@@ -1918,8 +1927,10 @@ async function renderDetector(id, timelineState) {
   // The line under the name says, in one phrase, what kind of thing it is. The fuller wording
   // of its technology is read in the first section.
   const phrase = detectorPhrase(detector);
-  if (phrase) frag.appendChild(h('p', { class: 'panel-subtitle' }, phrase));
+  const under = [phrase, detector.in_orbit ? 'In orbit' : ''].filter(Boolean).join(' · ');
+  if (under) frag.appendChild(h('p', { class: 'panel-subtitle' }, under));
   frag.appendChild(experimentBadge(detector, timelineState));
+  if (detector.in_orbit) frag.appendChild(orbitLine(detector));
   // ---- local map view hook (§4): the compact subtitle-area affordance
   const mapChip = await localMapChip(detector);
   if (mapChip) frag.appendChild(mapChip);
@@ -1940,7 +1951,8 @@ async function renderDetector(id, timelineState) {
   sections.add('Specifications', keyValueList(specRows));
 
   const placements = detector.placements || [];
-  sections.add('Placements', placements.length
+  // Something in orbit has no site to be placed at: no section, and nothing "missing".
+  if (!detector.in_orbit) sections.add('Placements', placements.length
     ? h('ul', { class: 'entity-list' }, placements.map((p) => {
       const site = ATLAS.sites[p.site_id];
       return h('li', { class: 'entity-link-with-meta' }, [

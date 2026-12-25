@@ -1,0 +1,114 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "B"
+  },
+  "experiment_ids": [
+    "experiment:fermi-lat"
+  ],
+  "id": "detector:fermi-lat",
+  "in_orbit": {
+    "confidence": "verified",
+    "note": "",
+    "quote": "for Fermi’s orbit at ∼565 km and 25.5◦ inclination",
+    "sources": [
+      "src:space-fermi-lat-paper"
+    ],
+    "value": "Orbiting the Earth at about 565 km, on the Fermi satellite",
+    "verified_at": "2026-12-22"
+  },
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "label": "in orbit",
+      "note": "The start is the launch date in the quote; data taking began later. The Atlas records no end: no source consulted states one.",
+      "quote": "Fermi was launched June 11, 2008",
+      "sources": [
+        "src:space-fermi-overview"
+      ],
+      "start": "2008-06-11",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {
+    "website": null
+  },
+  "name": "Fermi Large Area Telescope",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:space-fermi-lat-paper",
+    "src:space-fermi-overview",
+    "src:space-fermi-dwarfs"
+  ],
+  "specs": {
+    "energy_max": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "energy",
+      "display": "more than 300 GeV",
+      "note": "Upper end of the design range as printed: \"more than\".",
+      "quote": "covering the energy range from below 20 MeV to more than 300 GeV",
+      "sources": [
+        "src:space-fermi-lat-paper"
+      ],
+      "unit": "GeV",
+      "value": 300,
+      "verified_at": "2026-12-22"
+    },
+    "module_count": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "16",
+      "note": "",
+      "quote": "each consisting of a 4x4 array of 16 modules",
+      "sources": [
+        "src:space-fermi-lat-paper"
+      ],
+      "unit": "",
+      "value": 16,
+      "verified_at": "2026-12-22"
+    },
+    "total_mass": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "mass",
+      "display": "2,789 kg",
+      "note": "",
+      "quote": "The power required and the mass are 650 W and 2,789 kg, respectively.",
+      "sources": [
+        "src:space-fermi-lat-paper"
+      ],
+      "unit": "kg",
+      "value": 2789,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "status": "active",
+  "subsystems": [],
+  "summary": {
+    "plain": "A gamma-ray telescope on a NASA satellite. It has no lens: each gamma ray turns into an electron and a positron inside it, and their tracks show where on the sky it came from.",
+    "technical": "Pair-conversion telescope with a silicon-strip tracker with tungsten converter foils, a CsI(Tl) calorimeter and a segmented anticoincidence detector, surveying the gamma-ray sky from orbit."
+  },
+  "technology": {
+    "confidence": "verified",
+    "note": "",
+    "quote": "The LAT is a pair-conversion telescope with a precision tracker and calorimeter",
+    "sources": [
+      "src:space-fermi-lat-paper"
+    ],
+    "value": "Pair-conversion telescope: silicon-strip tracker, CsI(Tl) calorimeter and anticoincidence detector",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "tracking_calorimeter",
+  "technology_classes": [
+    "tracking_calorimeter"
+  ],
+  "type": "detector"
+}
