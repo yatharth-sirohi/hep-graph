@@ -22,6 +22,7 @@ STYLESHEETS = [
     ROOT / "static" / "atlas" / "phone.css",
     ROOT / "static" / "atlas" / "export.css",
     ROOT / "static" / "atlas" / "classroom.css",
+    ROOT / "static" / "atlas" / "recoils.css",
 ]
 
 

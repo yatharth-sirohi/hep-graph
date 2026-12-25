@@ -61,6 +61,8 @@ def _findings(atlas, change):
     (lambda r: r["choices"]["efficiency_plateau"].update(why=""), "model-type"),
     (lambda r: r["method"].pop("quote"), "model-quote"),
     (lambda r: r.update(published_curve="nothing"), "model-reference"),
+    (lambda r: r["power_constraint"].pop("quote"), "model-quote"),
+    (lambda r: r["power_constraint"].update(to=12), "model-type"),
     (lambda r: r["controls"][2].update(default=331), "model-type"),
 ])
 def test_the_validator_refuses_a_broken_file(atlas, change, rule):
@@ -296,6 +298,7 @@ def test_the_download_has_inputs_outputs_and_every_published_value_with_its_quot
     assert len(by_kind("input")) == 6 and len(by_kind("our choice")) == len(record["choices"])
     names = {row["name"] for row in by_kind("published")}
     assert set(record["facts"]) <= names and "atomic mass of germanium" in names
+    assert "LZ 2022 power constraint applied between" in names
     for row in by_kind("published"):
         assert row["source"].startswith("src:") and row["locator"], row
         assert row["quote"] or row["name"].startswith("LZ 2022 90% limit at"), row
@@ -308,3 +311,22 @@ def test_the_download_has_inputs_outputs_and_every_published_value_with_its_quot
     s = run["germanium"]
     assert outputs == [s["events"], s["chanceOfNone"], s["counting"], s["scaled"], s["published"], s["scale"]["ratio"]]
     assert by_kind("method")[0]["quote"] == record["method"]["quote"]
+
+
+def test_the_power_constraint_is_sourced_and_checked(record):
+    held = record["power_constraint"]
+    assert (held["from"], held["to"]) == (13, 36)
+    assert "between 13 GeV/c2 and 36 GeV/c2" in held["quote"] and held["sources"] and held["locator"]
+    page = (ROOT / "static/atlas/js/views/recoils.js").read_text(encoding="utf-8")
+    assert "power_constraint.from" in page and "Between 13" not in page
+
+
+def test_the_page_is_hooked_in():
+    """One hook each: the page's title, its row in the list of activities, its address keys."""
+    from hepgraph.atlas import pages
+    assert "view/recoils" in pages.VIEW_PAGES
+    js = ROOT / "static/atlas/js"
+    assert "href: '/atlas/view/recoils'" in (js / "views/activity-rows.js").read_text(encoding="utf-8")
+    text = (js / "state.js").read_text(encoding="utf-8")
+    assert all(f"'wr{n}'" in text for n in range(1, 7))
+    assert "recoils: state.recoils" in (js / "views/host.js").read_text(encoding="utf-8")

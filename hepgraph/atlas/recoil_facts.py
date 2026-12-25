@@ -77,6 +77,10 @@ def read(reader, record: dict, curves: dict, schema_name: str) -> None:
     method = record.get('method')
     if reader.cited(method, ('method',)) and not method.get('text'):
         reader.error('model-type', ('method',), 'the method needs its formula in `text`')
+    held = record.get('power_constraint')                       # the masses the paper says were held
+    if reader.cited(held, ('power_constraint',)) and not (
+            _number(held.get('from')) and _number(held.get('to')) and 0 < held['from'] < held['to']):
+        reader.error('model-type', ('power_constraint',), 'needs the masses `from` and `to`')
     for key in CHOICES:
         choice = choices[key]
         if not isinstance(choice, dict) or not _number(choice.get('value')) or choice['value'] <= 0 \

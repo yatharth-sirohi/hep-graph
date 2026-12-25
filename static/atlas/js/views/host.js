@@ -130,6 +130,7 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
       designView: state.designView,
       seesCase: state.seesCase,
       discovery: state.discovery,
+      recoils: state.recoils,
       atlas,
       index,
       loader,

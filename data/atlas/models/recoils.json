@@ -491,6 +491,19 @@
     "text": "dR/dE = rho sigma_n A^2 F(E)^2 eta(v_min) / (2 m_chi mu_n^2): the density of dark matter, times the chance of hitting one nucleon grown by the square of the mass number, times how much of the nucleus still acts together (the form factor), times the particles fast enough to give that recoil, each weighted by one over its speed (eta).",
     "verified_at": "2026-12-22"
   },
+  "power_constraint": {
+    "confidence": "verified",
+    "from": 13,
+    "locator": "arXiv:2207.03764, results section",
+    "note": "the collaboration then held the limit at one sigma below the median expected one",
+    "quote": "For WIMP masses between 13 GeV/c2 and 36 GeV/c2 , background fluctuations produce a limit that is substantially smaller than the median expected limit",
+    "sources": [
+      "src:lz-prl-first-results-2023"
+    ],
+    "to": 36,
+    "unit": "GeV/c^2",
+    "verified_at": "2026-12-22"
+  },
   "published_curve": "lz-2022-si-wimp-nucleon",
   "schema": "hep-atlas/0.2",
   "slug": "recoils",

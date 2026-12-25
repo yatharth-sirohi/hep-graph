@@ -337,6 +337,9 @@ export function downloadRows(data, inputs) {
       source: data.curve.sources.join(' '), locator: data.curve.locator, note: data.curve.note,
       quote: mass === data.curve.quoted.mass ? data.curve.quoted.quote : '' }));
   }
+  const held = data.power_constraint;
+  rows.push(row('published', 'LZ 2022 power constraint applied between', `${held.from} to ${held.to}`, 'GeV/c²', {
+    source: held.sources.join(' '), quote: held.quote, locator: held.locator, note: held.note }));
   const m = data.method;
   rows.push(row('method', m.text, null, '', { source: m.sources.join(' '), quote: m.quote, locator: m.locator }));
   for (const [key, c] of Object.entries(data.choices)) {

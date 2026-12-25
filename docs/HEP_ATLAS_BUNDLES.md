@@ -653,6 +653,10 @@ authored: the sourced `facts` and reported `stages` of "Watch a discovery grow"
 (`views/discovery.js`). Like the other files that are not detector models it is not
 in `models/index.json`.
 
+`models/recoils.json` (A56, `recoil_facts.py`) is `data/atlas/models/recoils.json` plus
+`curve` (the points of the published limit it names, with sources and locator), the lazy
+bundle of `/atlas/view/recoils` (`views/recoils.js`). It is not in `models/index.json`.
+
 `models/powers-of-ten.json` (A34, `scale_stops.py`) is the lazy bundle of
 `/atlas/view/powers`: `person: {m}`, `detector_slug`, `cavern` (`name` and
 `length`/`width`/`height`), `ring` (`name`, `site`, `circumference`, `outline` as
