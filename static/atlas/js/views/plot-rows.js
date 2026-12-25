@@ -148,6 +148,20 @@ export const PLOTS = {
     ],
     aliases: ['sterile neutrino', 'fourth neutrino', '3+1', 'reactor anomaly'],
   },
+  'charm-cp-violation': {
+    slug: 'charm-cp-violation',
+    title: 'CP violation in charm: the long road to a discovery',
+    panels: [
+      { id: 'difference', title: 'The difference that gave the discovery' },
+      { id: 'kk', title: 'Decay into two kaons' },
+      { id: 'pipi', title: 'Decay into two pions' },
+    ],
+    topics: [
+      { topic_id: 'topic:charm-physics', panel: 'difference' },
+      { topic_id: 'topic:cp-violation', panel: 'kk' },
+    ],
+    aliases: ['charm cp violation', 'delta a cp', 'D0 decays'],
+  },
   'wimp-si': {
     slug: 'wimp-si',
     title: 'How far have dark matter searches ruled out WIMPs?',

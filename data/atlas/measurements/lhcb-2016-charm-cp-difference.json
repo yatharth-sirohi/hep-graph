@@ -1,0 +1,57 @@
+{
+  "date": "2016-02-09",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1602.03160, submission history",
+  "date_quote": "Submitted on 9 Feb 2016 (v1)",
+  "experiment_id": "experiment:lhcb",
+  "experiment_name": null,
+  "label": "LHCb, pion-tagged difference (2016)",
+  "paper": {
+    "arxiv": "1602.03160",
+    "doi": "10.1103/PhysRevLett.116.191601",
+    "journal": null,
+    "title": "Measurement of the difference of time-integrated CP asymmetries in $D^0 \\rightarrow K^{-} K^{+} $ and $D^0 \\rightarrow \\pi^{-} \\pi^{+} $ decays"
+  },
+  "plot": "charm-cp-violation",
+  "points": [
+    {
+      "as_written": "-0.10",
+      "confidence": "verified",
+      "key": "diff",
+      "kind": "value",
+      "locator": "arXiv:1602.03160, abstract",
+      "panel": "difference",
+      "quote": "is measured to be $\\left( -0.10 \\pm 0.08(stat) \\pm 0.03(syst) \\right) \\%$",
+      "series": "lhcb",
+      "superseded_by": "lhcb-2019-charm-cp",
+      "tag": "pion-tagged",
+      "uncertainties": [
+        {
+          "as_written": "0.08",
+          "minus": 0.08,
+          "plus": 0.08,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.03",
+          "minus": 0.03,
+          "plus": 0.03,
+          "type": "syst"
+        }
+      ],
+      "unit": "%",
+      "value": -0.1,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LHCb 2016",
+  "slug": "lhcb-2016-charm-cp-difference",
+  "sources": [
+    "src:plots-lhcb-2016"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

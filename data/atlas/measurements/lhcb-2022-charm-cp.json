@@ -1,0 +1,76 @@
+{
+  "date": "2022-09-07",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2209.03179, submission history",
+  "date_quote": "Submitted on 7 Sep 2022 (v1)",
+  "experiment_id": "experiment:lhcb",
+  "experiment_name": null,
+  "label": "LHCb, Run 2 (2022)",
+  "paper": {
+    "arxiv": "2209.03179",
+    "doi": "10.1103/PhysRevLett.131.091802",
+    "journal": null,
+    "title": "Measurement of the time-integrated $C\\!P$ asymmetry in $D^0\\to K^- K^+$ decays"
+  },
+  "plot": "charm-cp-violation",
+  "points": [
+    {
+      "as_written": "6.8",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 0.01
+        },
+        "note": "Printed in other units; scaled to per cent.",
+        "rule": "scale"
+      },
+      "key": "kk",
+      "kind": "value",
+      "locator": "arXiv:2209.03179, abstract",
+      "panel": "kk",
+      "quote": "\\mathcal{A}_{C\\!P}(K^-K^+) = \\left[6.8 \\pm 5.4 \\text{ (stat)} \\pm 1.6 \\text{ (syst)} \\right]\\times 10^{-4}",
+      "run": "Run 2",
+      "series": "lhcb",
+      "uncertainties": [
+        {
+          "as_written": "5.4",
+          "minus": 0.054,
+          "plus": 0.054,
+          "type": "stat"
+        },
+        {
+          "as_written": "1.6",
+          "minus": 0.016,
+          "plus": 0.016,
+          "type": "syst"
+        }
+      ],
+      "unit": "%",
+      "value": 0.068,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "pipi",
+      "kind": "value",
+      "locator": "arXiv:2209.03179, abstract",
+      "panel": "pipi",
+      "quote": "The compatibility of these results with $C\\!P$ symmetry is 1.4 and 3.8 standard deviations for $D^0\\to K^- K^+$ and $D^0\\toπ^-π^+$ decays, respectively. This is the first evidence for direct $C\\!P$ violation in a specific $D^0$ decay.",
+      "series": "lhcb",
+      "unit": "%",
+      "verified_at": "2026-12-22",
+      "why_not": "For the pion pair it gives only the direct asymmetry, derived by combining measurements, which is not the quantity on this axis."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LHCb 2022",
+  "slug": "lhcb-2022-charm-cp",
+  "sources": [
+    "src:plots-lhcb-2022"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

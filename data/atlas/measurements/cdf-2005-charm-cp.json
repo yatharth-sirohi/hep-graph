@@ -1,0 +1,84 @@
+{
+  "date": "2005-04-04",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0504006, submission history",
+  "date_quote": "Submitted on 4 Apr 2005",
+  "experiment_id": "experiment:cdf",
+  "experiment_name": null,
+  "label": "CDF (2005)",
+  "paper": {
+    "arxiv": "hep-ex/0504006",
+    "doi": "10.1103/PhysRevLett.94.122001",
+    "journal": "Phys.Rev.Lett.94:122001,2005",
+    "title": "Measurement of Partial Widths and Search for Direct CP Violation in $D^0$ Meson Decays to $K^-K^+$ and $\\pi^-\\pi^+$"
+  },
+  "plot": "charm-cp-violation",
+  "points": [
+    {
+      "as_written": "2.0",
+      "confidence": "verified",
+      "key": "kk",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0504006, abstract",
+      "panel": "kk",
+      "quote": "$A_{CP}(K^-K^+) = (2.0 \\pm 1.2 \\pm 0.6) %$, and $A_{CP}(π^-π^+) = (1.0 \\pm 1.3 \\pm 0.6) %$",
+      "series": "cdf",
+      "superseded_by": "cdf-2011-charm-cp",
+      "uncertainties": [
+        {
+          "as_written": "1.2",
+          "minus": 1.2,
+          "plus": 1.2,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.6",
+          "minus": 0.6,
+          "plus": 0.6,
+          "type": "syst"
+        }
+      ],
+      "unit": "%",
+      "value": 2.0,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "1.0",
+      "confidence": "verified",
+      "key": "pipi",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0504006, abstract",
+      "panel": "pipi",
+      "quote": "$A_{CP}(K^-K^+) = (2.0 \\pm 1.2 \\pm 0.6) %$, and $A_{CP}(π^-π^+) = (1.0 \\pm 1.3 \\pm 0.6) %$",
+      "series": "cdf",
+      "superseded_by": "cdf-2011-charm-cp",
+      "uncertainties": [
+        {
+          "as_written": "1.3",
+          "minus": 1.3,
+          "plus": 1.3,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.6",
+          "minus": 0.6,
+          "plus": 0.6,
+          "type": "syst"
+        }
+      ],
+      "unit": "%",
+      "value": 1.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CDF 2005",
+  "slug": "cdf-2005-charm-cp",
+  "sources": [
+    "src:plots-cdf-2005"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,57 @@
+{
+  "date": "2013-03-11",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1303.2614, submission history",
+  "date_quote": "Submitted on 11 Mar 2013 (v1)",
+  "experiment_id": "experiment:lhcb",
+  "experiment_name": null,
+  "label": "LHCb, muon-tagged (2013)",
+  "paper": {
+    "arxiv": "1303.2614",
+    "doi": "10.1016/j.physletb.2013.04.061",
+    "journal": null,
+    "title": "Search for direct CP violation in D0 -> h- h+ modes using semileptonic B decays"
+  },
+  "plot": "charm-cp-violation",
+  "points": [
+    {
+      "as_written": "0.49",
+      "confidence": "verified",
+      "key": "diff",
+      "kind": "value",
+      "locator": "arXiv:1303.2614, abstract",
+      "panel": "difference",
+      "quote": "Delta A_CP = A_CP(K-K+) - A_CP(pi-pi+) = (0.49 +- 0.30 (stat) +- 0.14 (syst)) %",
+      "series": "lhcb",
+      "superseded_by": "lhcb-2014-charm-cp",
+      "tag": "muon-tagged",
+      "uncertainties": [
+        {
+          "as_written": "0.30",
+          "minus": 0.3,
+          "plus": 0.3,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.14",
+          "minus": 0.14,
+          "plus": 0.14,
+          "type": "syst"
+        }
+      ],
+      "unit": "%",
+      "value": 0.49,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LHCb 2013",
+  "slug": "lhcb-2013-charm-cp",
+  "sources": [
+    "src:plots-lhcb-2013"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
