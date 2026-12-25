@@ -2,19 +2,23 @@
 // leaves the collision point of a collider barrel, seen along the beam; model3d/particle-model.js
 // says what it does, model3d/scene.js draws the slice (model3d/flat.js where there is no WebGL2),
 // and the page says it in words. three.js is fetched here and only when a stage is made.
+// ALICE has no calorimeter all round, so its particles only leave the slice; LHCb is a forward
+// spectrometer and has its own flat page (fire-forward.js).
 // The address holds the last track: `fp` particle, `fm` GeV, `fq` charge.
 
 import * as state from '../state.js';
 import { createLayerList, createLayerPanel, evidenceDetails, h, layerClaims } from '../model3d/layer-list.js';
 import { stageColours } from '../model3d/palette.js';
 import {
-  ENERGIES, MAX_TRACKS, PARTICLES, STOP_CLAIMS, clampEnergy, dashes, detectorFrom, particle,
-  radiusWords, ribbon, simplifications, sliceBundle, trace, trackKindName,
+  MAX_TRACKS, STOP_CLAIMS, TRACKING_CLAIMS, clampEnergy, dashes, detectorFrom,
+  radiusWords, ribbon, simplifications, sliceBundle, trace,
 } from '../model3d/particle-model.js';
+import { SIMPLE_NAME as trackName, createControls } from './fire-controls.js';
 import { ensureStyles } from './model.js';
 
 const LEAD = 'Pick a particle and send it out from the collision point. See how far it gets.';
 const SIMPLIFIED = 'A simplified drawing, not a simulation. The sizes, the field and the muon’s energy loss are sourced; the paths follow simple rules.';
+const SIMPLIFIED_TRACKING = 'A simplified drawing, not a simulation. The sizes and the field are sourced; the paths follow simple rules.';
 // Where each of the six tracks leaves, degrees from the x axis, and what to call it.
 const WAYS = [[30, 'upper right'], [90, 'up'], [150, 'upper left'], [210, 'lower left'], [270, 'down'], [330, 'lower right']];
 const DRAW_MS = 1500;
@@ -32,12 +36,6 @@ function hasWebGL2() {
     return false;
   }
 }
-
-const trackName = (t) => {
-  const what = particle(t.kind);
-  const charge = what.charged ? `, ${t.charge > 0 ? 'positive' : 'negative'} charge` : '';
-  return `${trackKindName(t.kind, t.charge)}, ${t.energy} GeV${charge}`;
-};
 
 export async function mount(ctx) {
   const { host, loader } = ctx;
@@ -68,7 +66,18 @@ export async function mount(ctx) {
     return null;
   }
 
+  if (index.models[slug].fire.kind === 'signals') {
+    const { mountSignals } = await import('./fire-signals.js');
+    return mountSignals(ctx, { slug, eligible, bundle });
+  }
+
+  if (index.models[slug].fire.kind === 'forward') {
+    const { mountForward } = await import('./fire-forward.js');
+    return mountForward(ctx, { slug, eligible, bundle });
+  }
+
   const det = detectorFrom(bundle);
+  const simplified = det.tracking ? SIMPLIFIED_TRACKING : SIMPLIFIED;
   const slice = sliceBundle(bundle);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const narrow = window.matchMedia('(max-width: 900px)');
@@ -91,59 +100,16 @@ export async function mount(ctx) {
   host.setSubtitle(`${bundle.name}, seen along the beam`);
 
   // ------------------------------------------------------------------ controls
-  const radios = (name, rows, checked) => rows.map(([value, label]) => h('label', { class: 'fp-choice' }, [
-    h('input', { type: 'radio', name, value, checked: value === checked }), h('span', {}, label),
-  ]));
-  const kindSet = h('fieldset', { class: 'fp-set', id: 'fp-kind' }, [
-    h('legend', {}, 'Particle'), ...radios('fp-kind', PARTICLES.map((p) => [p.id, p.name]), 'muon'),
-  ]);
-  const chargeSet = h('fieldset', { class: 'fp-set', id: 'fp-charge' }, [
-    h('legend', {}, 'Charge'), ...radios('fp-charge', [['-1', 'Negative'], ['1', 'Positive']], '-1'),
-  ]);
-  const energyLabel = h('label', { for: 'fp-momentum' });
-  const slider = h('input', { type: 'range', id: 'fp-momentum', min: '0', max: String(ENERGIES.length - 1), step: '1' });
-  let energy = 20;
-  const showEnergy = () => {
-    energyLabel.textContent = `Energy: ${energy} GeV`;
-    slider.setAttribute('aria-valuetext', `${energy} GeV`);
-  };
-  const setEnergy = (value) => {
-    energy = value;
-    slider.value = String(ENERGIES.reduce((best, e, i) => (
-      Math.abs(Math.log(e / value)) < Math.abs(Math.log(ENERGIES[best] / value)) ? i : best), 0));
-    showEnergy();
-  };
-  slider.addEventListener('input', () => { energy = ENERGIES[Number(slider.value)]; showEnergy(); });
-  const chosenKind = () => kindSet.querySelector('input:checked').value;
-  const chosenCharge = () => Number(chargeSet.querySelector('input:checked').value);
-  const showCharge = () => { chargeSet.hidden = !particle(chosenKind()).charged; };
-  kindSet.addEventListener('change', showCharge);
-
-  const fireButton = h('button', { type: 'submit', class: 'text-btn m3-btn fp-fire', id: 'fp-fire' }, 'Fire');
-  const clearButton = h('button', { type: 'button', class: 'text-btn m3-btn', id: 'fp-clear' }, 'Clear tracks');
-  clearButton.addEventListener('click', () => { setTracks([]); host.announce('Tracks cleared.'); });
-  const picker = h('select', { id: 'fp-detector' }, eligible.map(([s, row]) => h('option', { value: s, selected: s === slug }, row.name)));
-  picker.addEventListener('change', () => {
-    const last = tracks.at(-1);
-    ctx.navigate({
-      entity: { type: 'view', slug: `fire/${picker.value}` },
-      fire: last ? { kind: last.kind, energy: last.energy, charge: last.charge } : null,
-    });
+  const controls = createControls({
+    ctx, slug, eligible,
+    onFire: (spec) => fire(spec, true),
+    onClear: () => { setTracks([]); host.announce('Tracks cleared.'); },
+    lastTrack: () => tracks.at(-1),
   });
+  const { form, clearButton } = controls;
   const others = eligible.length < 2 ? Object.entries(index.models)
     .filter(([, row]) => row.level === 'layered' && !row.fire.ok && /collider|forward/.test(row.template))
     .map(([, row]) => h('p', { class: 'm3-note' }, `${row.name} is not offered here. ${row.fire.reason}`)) : [];
-
-  const form = h('form', { class: 'fp-controls' }, [
-    kindSet,
-    h('div', { class: 'fp-row' }, [
-      h('div', { class: 'fp-energy' }, [energyLabel, slider]),
-      chargeSet,
-      h('div', { class: 'fp-detector' }, [h('label', { for: 'fp-detector' }, 'Detector'), picker]),
-    ]),
-    h('div', { class: 'fp-buttons' }, [fireButton, clearButton]),
-  ]);
-  form.addEventListener('submit', (event) => { event.preventDefault(); fire(undefined, true); });
 
   // ------------------------------------------------------------------ words
   const latest = h('div', { class: 'fp-latest' });
@@ -165,18 +131,19 @@ export async function mount(ctx) {
 
   const facts = (layer) => layer.facts.filter((f) => f.label !== 'Length')
     .map((f) => `${f.label.toLowerCase()} ${f.quantity.display}`).join(', ');
+  const calorimetric = det.tracking ? [] : [det.em, det.had];
   const numbers = [
-    ['Magnetic field inside the coil', `${det.field.quantity.display}. ${det.field.quantity.note ?? ''}`],
-    [det.coil.name, facts(det.coil)],
-    [det.em.name, facts(det.em)],
-    [det.had.name, facts(det.had)],
-    ['Energy a muon loses on the way to the muon system', det.muonLossQuantity.display],
+    [det.tracking ? 'Magnetic field inside the magnet' : 'Magnetic field inside the coil', `${det.field.quantity.display}. ${det.field.quantity.note ?? ''}`],
+    ...[det.coil, ...calorimetric].map((l) => [l.name, facts(l)]),
+    ...(det.tracking ? [...det.tracker, ...det.idLayers].map((l) => [l.name, facts(l)])
+      : [['Energy a muon loses on the way to the muon system', det.muonLossQuantity.display]]),
   ];
-  const claims = [det.coil, det.em, det.had, ...det.muon].flatMap((l) => layerClaims(bundle, l))
-    .concat({
+  const claims = (det.tracking ? [det.coil, ...det.tracker, ...det.idLayers] : [det.coil, ...calorimetric, ...det.muon])
+    .flatMap((l) => layerClaims(bundle, l))
+    .concat(det.tracking ? TRACKING_CLAIMS : [{
       label: `Muon energy loss: ${det.muonLossQuantity.display}`, quote: det.muonLossQuantity.quote,
       locator: det.muonLossQuantity.locator, sourceIds: det.muonLossQuantity.sources,
-    }, STOP_CLAIMS.map((c) => ({ ...c, label: `What stops where: ${c.label.toLowerCase()}` })));
+    }, ...STOP_CLAIMS.map((c) => ({ ...c, label: `What stops where: ${c.label.toLowerCase()}` }))]);
   const sourced = h('section', { class: 'fp-numbers', 'aria-labelledby': 'fp-numbers-h' }, [
     h('h3', { class: 'm3-heading', id: 'fp-numbers-h' }, 'The numbers used'),
     h('dl', { class: 'm3-facts' }, numbers.map(([label, value]) => h('div', {}, [h('dt', {}, `${label}:`), ' ', h('dd', {}, value)]))),
@@ -193,7 +160,7 @@ export async function mount(ctx) {
   const zoomButton = h('button', { type: 'button', class: 'text-btn m3-btn', id: 'fp-zoom', hidden: true }, 'Zoom in on the middle');
   zoomButton.addEventListener('click', () => {
     zoomed = !zoomed;
-    if (zoomed) stage.frame(det.had.id); else stage.setFigures(false);
+    if (zoomed) stage.frame((det.tracking ? det.tracker.at(-1) : det.had).id); else stage.setFigures(false);
     zoomButton.textContent = zoomed ? 'Show the whole detector' : 'Zoom in on the middle';
   });
 
@@ -229,7 +196,7 @@ export async function mount(ctx) {
     h('div', { class: 'fp-top' }, [
       h('div', { class: 'fp-console' }, [form, ...others, latest]),
       h('div', { class: 'fp-view' }, [
-        h('p', { class: 'm3-note fp-simplified' }, SIMPLIFIED),
+        h('p', { class: 'm3-note fp-simplified' }, simplified),
         stageWords, stageBox,
         h('div', { class: 'm3-controls' }, [zoomButton]),
       ]),
@@ -257,7 +224,9 @@ export async function mount(ctx) {
   host.body.append(root);
   host.method.append(
     h('p', {}, 'A charged particle in a magnetic field goes round a circle of radius r = p / (0.3 × B) metres, with p in GeV/c and B in tesla, for one unit of charge; 0.3 is the speed of light in these units. Inside the coil the path is that arc; outside it is a straight line. Particles with no charge go straight.'),
-    h('p', {}, 'A charged particle whose circle does not reach as far as the coil, or the part it would end in, turns back inside the tracker. Electrons and photons end in the electromagnetic calorimeter, hadrons in the hadron calorimeter, a quarter of the way into it.'),
+    h('p', {}, det.tracking
+      ? 'ALICE has no calorimeter all round the beam, so this slice stops nothing: a particle leaves it, and only a charged one is marked in the tracking and identification layers on the way.'
+      : 'A charged particle whose circle does not reach as far as the coil, or the part it would end in, turns back inside the tracker. Electrons and photons end in the electromagnetic calorimeter, hadrons in the hadron calorimeter, a quarter of the way into it.'),
   );
 
   // ------------------------------------------------------------------ drawing the tracks
@@ -422,7 +391,7 @@ export async function mount(ctx) {
     writeURL();
   }
 
-  function fire(spec = { kind: chosenKind(), energy, charge: chosenCharge() }, byReader = false) {
+  function fire(spec, byReader = false) {
     if (tracks.length >= MAX_TRACKS) tracks = tracks.slice(1); // the oldest makes room
     const track = newTrack(spec);
     setTracks([...tracks, track]);
@@ -437,18 +406,13 @@ export async function mount(ctx) {
   function apply(view) {
     tracks = [];
     count = 0;
-    if (view) {
-      for (const input of kindSet.querySelectorAll('input')) input.checked = input.value === view.kind;
-      for (const input of chargeSet.querySelectorAll('input')) input.checked = input.value === String(view.charge);
-      setEnergy(clampEnergy(view.energy));
-    }
-    showCharge();
+    if (view?.signal) view = null; // an address made for a detector without a field to bend in
+    controls.set(view);
     if (view) fire({ kind: view.kind, energy: clampEnergy(view.energy), charge: view.charge }, false);
     else setTracks([]);
   }
 
   // ------------------------------------------------------------------ start
-  setEnergy(energy);
   legend.setTheme(themeNow());
   legend.update({ selected, hidden });
 
@@ -507,7 +471,7 @@ export async function mount(ctx) {
     const holder = h('div', { class: 'export-holder', 'aria-hidden': 'true' });
     holder.innerHTML = module.flatSvg(slice, flatOptions({ width: 800, height: 760 })).svg;
     document.body.append(holder);
-    const notes = [SIMPLIFIED, ...tracks.map((t) => `${t.n}. ${trackName(t)} (${WAYS[t.slot][1]}). ${t.sentence} ${radiusWords(t, det)}`)];
+    const notes = [simplified, ...tracks.map((t) => `${t.n}. ${trackName(t)} (${WAYS[t.slot][1]}). ${t.sentence} ${radiusWords(t, det)}`)];
     try {
       const sources = await loader.getSources();
       for (const id of new Set(claims.flatMap((c) => c.sourceIds ?? []))) {

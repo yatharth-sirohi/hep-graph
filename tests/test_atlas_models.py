@@ -655,7 +655,7 @@ def test_facts_text_and_fire(atlas):
     assert "Tracker (tracker): 20 cm to 1.1 m from the beam line." in out["text"]
     assert "Endcaps (muon system) is drawn faintly because its size is not sourced." in out["text"]
     assert "A 1.8 m person would reach about one eighth of the way up." in out["text"]
-    assert out["fire"] == {"ok": True, "reason": None} and out["muon_loss"]["gev"] == 3
+    assert out["fire"] == {"ok": True, "reason": None, "kind": "barrel"} and out["muon_loss"]["gev"] == 3
     rec = record()
     del rec["muon_loss"]
     assert built(atlas, rec)["fire"]["ok"] is False

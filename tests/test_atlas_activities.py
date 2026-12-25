@@ -74,10 +74,89 @@ def _at_radius(points, radius):
     raise AssertionError(f"the path never reaches {radius}")
 
 
-def test_only_the_two_sourced_barrels_are_offered(bundles):
-    offered = {slug for slug, row in bundles["models/index.json"]["models"].items() if row["fire"]["ok"]}
-    assert offered == set(DETECTORS)
-    assert "electromagnetic calorimeter" in bundles["models/alice.json"]["fire"]["reason"]
+def test_the_four_lhc_experiments_keep_their_own_pages(bundles):
+    rows = bundles["models/index.json"]["models"]
+    offered = {slug: row["fire"]["kind"] for slug, row in rows.items() if row["fire"]["ok"]}
+    assert {s: k for s, k in offered.items() if k != "signals"} == {
+        "cms": "barrel", "atlas": "barrel", "alice": "tracking", "lhcb": "forward"}
+    # The other detectors work without a collider now, so a refusal must not say one is needed.
+    assert "no sourced account" in rows["katrin"]["fire"]["reason"]
+    assert "layer by layer" in rows["zeus"]["fire"]["reason"]
+    assert not any("collider" in (row["fire"]["reason"] or "") for row in rows.values())
+
+
+@needs_node
+def test_alice_stops_nothing_and_marks_only_charged_tracks(bundles):
+    """No calorimeter goes round ALICE: everything leaves the slice; 0.5 GeV in 0.5 T curves
+    with a radius of 3.33 m, gentle enough to leave."""
+    (tracks,) = _trace(bundles, [{"kind": k, "energy": 0.5, "charge": -1, "phi": 0} for k in KINDS], ["alice"]).values()
+    for track in tracks:
+        charged = track["kind"] in ("electron", "muon", "pion")
+        assert track["outcome"] == ("through" if charged else "left"), track["kind"]
+        assert track["layer"] is None and not track["shower"]
+        assert bool(track["marks"]) == charged
+        assert math.hypot(*track["points"][-1]) > 7.9, track["kind"]
+        assert "calorimeter" not in track["sentence"]
+    assert tracks[0]["radius"] == pytest.approx(0.5 / (0.3 * 0.5))
+    radii = sorted(math.hypot(*m) for m in tracks[0]["marks"])
+    assert len(radii) == 9 and radii[-1] == pytest.approx((3.7 + 3.99) / 2)
+
+
+def _forward(bundles, asks):
+    return _node(f"""
+const F = await import({json.dumps((JS / 'model3d' / 'forward-model.js').as_uri())});
+const det = F.forwardFrom(input.lhcb);
+console.log(JSON.stringify({{ bending: det.bending, parts: det.parts.map((p) => [p.id, p.z0, p.z1, p.half]),
+  tracks: input.asks.map((a) => F.traceForward(det, a)) }}));
+""", {"lhcb": bundles["models/lhcb.json"], "asks": asks})
+
+
+@needs_node
+def test_lhcb_magnet_kick_is_the_sourced_bending_power(bundles):
+    """4 T m: the sine of the angle to the beam changes by 0.3 x 4 / p, opposite ways for
+    opposite charges, and a particle with no charge goes straight."""
+    got = _forward(bundles, [{"kind": "muon", "energy": 20, "charge": q, "slope": 0.12} for q in (-1, 1)]
+                   + [{"kind": "photon", "energy": 20, "slope": 0.12}])
+    assert got["bending"] == 4
+    parts = {p[0]: p[1:] for p in got["parts"]}
+    assert parts["t-stations"][0] == pytest.approx(8.4975) and parts["ecal"][:2] == pytest.approx([12.5, 12.92])
+    out = []
+    for track in got["tracks"]:
+        (z0, x0), (z1, x1) = track["points"][-2:]
+        out.append(math.sin(math.atan2(x1 - x0, z1 - z0)) - math.sin(0.12))
+    assert out == pytest.approx([0.06, -0.06, 0], abs=1e-9)
+    assert got["tracks"][0]["bend"] == pytest.approx(math.degrees(math.asin(math.sin(0.12) + 0.06) - 0.12))
+
+
+@needs_node
+def test_lhcb_momentum_limits_and_where_things_stop(bundles):
+    ask = lambda kind, energy, charge=-1: {"kind": kind, "energy": energy, "charge": charge, "slope": 0.12}
+    asks = [ask("pion", 1.4), ask("muon", 5.9), ask("muon", 3, 1), ask("muon", 2.9, 1), ask("muon", 6), ask("electron", 20), ask("photon", 20),
+            ask("pion", 20), ask("neutron", 20), ask("neutrino", 20), ask("muon", 2), ask("pion", 6, 1),
+            ask("electron", 5, 1), ask("pion", 5, 1)]
+    tracks = _forward(bundles, asks)["tracks"]
+    got = [(t["outcome"], t["layer"]) for t in tracks]
+    # Between 3 and 6 GeV a muon marks M2 and M3 and stops in the iron behind them.
+    assert "M2 and M3" in tracks[1]["sentence"] and len(tracks[4]["marks"]) - len(tracks[1]["marks"]) == 2
+    assert got == [("swept", "magnet"), ("stopped", "m3"), ("stopped", "m3"), ("stopped", "hcal"), ("through", None), ("stopped", "ecal"),
+                   ("stopped", "ecal"), ("stopped", "hcal"), ("stopped", "hcal"), ("left", None),
+                   ("missed", None), ("hole", None),
+                   # through the ECAL's hole on a slant: an electron is lost, a pion still meets the HCAL
+                   ("hole", None), ("stopped", "hcal")]
+
+
+def test_lhcb_and_alice_numbers_have_their_source():
+    atlas = load.load_atlas(DATA)
+    for name, ident, arxiv in (("forward-model.js", "src:lhcb-performance-arxiv-2015", "1412.6352"),
+                               ("particle-model.js", "src:alice-performance-arxiv-2014", "1402.4476")):
+        assert ident in (JS / "model3d" / name).read_text(encoding="utf-8")
+        assert atlas.get(ident)["reference"]["arxiv"] == arxiv
+    text = (JS / "model3d" / "forward-model.js").read_text(encoding="utf-8")
+    for constant, words in (("REACH_GEV", "minimum momentum of {} GeV/c to reach"),
+                            ("MUON_GEV", "approximately {} GeV/c"),
+                            ("MUON_REACH_GEV", "minimum momentum of {} GeV/c is necessary for a muon")):
+        value = re.search(rf"{constant} = ([0-9.]+);", text).group(1)
+        assert words.format(value) in text
 
 
 @needs_node
@@ -135,7 +214,7 @@ def test_a_positive_electron_is_called_a_positron(bundles):
                            {"kind": "electron", "energy": 20, "charge": -1, "phi": 0}])
     for tracks in out.values():
         assert [t["sentence"].split(" left ")[0] for t in tracks] == ["The positron", "The electron"]
-    view = (JS / "views" / "fire.js").read_text(encoding="utf-8")
+    view = (JS / "views" / "fire-controls.js").read_text(encoding="utf-8")   # shared by both fire pages
     assert "${trackKindName(t.kind, t.charge)}" in view  # the track's title, too
 
 
@@ -240,7 +319,9 @@ def test_what_stops_where_has_its_source():
 
 def test_pages(bundles):
     made = models.pages(bundles)
-    assert {p for p in made if p.startswith("view/fire")} == {"view/fire", "view/fire/atlas", "view/fire/cms"}
+    offered = ["alice", "atlas", "cms", "lhcb", "dune-far-detector-1", "icecube", "juno", "lz",
+               "nova-far-detector", "super-kamiokande"]
+    assert {p for p in made if p.startswith("view/fire")} == {"view/fire", *(f"view/fire/{s}" for s in offered)}
     assert made["view/fire/cms"][0] == "Fire a particle in the CMS detector"
     assert "view/activities" in pages.VIEW_PAGES
 

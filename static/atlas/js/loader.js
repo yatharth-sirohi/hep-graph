@@ -386,9 +386,16 @@ export async function getModelIndex() {
 export async function getModel(slug) {
   const bundlePath = `models/${slug}.json`;
   if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || ['index', 'shaft-ride', 'powers-of-ten', 'ride-facts', 'discovery-higgs', 'bend', 'decay-check', 'supernova-1987a', 'one-second', 'error-budget', 'find-particle', 'set-limit', 'agree', 'frontier'].includes(slug)
-      || !(await isBundleListed(bundlePath))) {
+      || slug.startsWith('fire-') || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
   }
+  return fetchJSON(bundlePath);
+}
+
+/** What one detector records of a fired particle, `models/fire-<slug>.json`. */
+export async function getFireResponse(slug) {
+  const bundlePath = `models/fire-${slug}.json`;
+  if (!(await isBundleListed(bundlePath))) throw new Error(`the Atlas has no particles to fire at \u201c${slug}\u201d`);
   return fetchJSON(bundlePath);
 }
 

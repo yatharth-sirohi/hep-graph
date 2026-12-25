@@ -103,6 +103,10 @@
 .fp-latest p { margin: 2px 0; }
 .fp-sentence { font-size: var(--text-lg); font-weight: 600; }
 .fp-simplified { margin-top: 0; }
+.fp-forward { min-width: 0; overflow: hidden; }
+.fp-forward svg { display: block; max-width: 100%; height: auto; border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.fp-draw { stroke-dasharray: 1; animation: fp-draw 1.2s linear; }
+@keyframes fp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .m3-stage.fp-stage { height: 54vh; min-height: 360px; }
 .m3-stage.fp-stage[hidden] { display: none; }
 .fp-badges { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }

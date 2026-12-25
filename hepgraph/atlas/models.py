@@ -2075,15 +2075,26 @@ def _group_words(group: str, members: list, geoms: dict, origin: str, template: 
 
 
 def fire_eligibility(bundle: dict) -> dict:
-    """{ok, reason}: whether "Fire a particle" can use the model (section 4.1)."""
+    """{ok, reason}: whether "Fire a particle" can use the model (section 4.1); when it can, `kind`
+    says how:
+    a `barrel` seen along the beam, a `tracking` barrel with no calorimeter (ALICE), or a
+    `forward` spectrometer seen from above (LHCb)."""
     def no(reason):
         return {'ok': False, 'reason': reason}
 
-    if bundle['template'] != 'collider-barrel' or bundle['level'] != _LAYERED_LEVEL:
-        return no('This works only in a collider detector built in rings around the beam and modelled layer by layer.')
+    layered = bundle['level'] == _LAYERED_LEVEL
+    if layered and bundle['template'] == 'forward-spectrometer':
+        return _forward_eligibility(bundle, no)
+    if not layered:
+        return no('This works only in a detector modelled layer by layer.')
+    if bundle['template'] != 'collider-barrel':
+        return no('There is no sourced account here yet of what a fired particle does in it.')
     if not any(f['kind'] == 'solenoid' and f.get('value') and f.get('peak') is False for f in bundle['field']):
         return no('No sourced solenoid field.')
-    for role in ('tracker', 'em_calorimeter', 'hadron_calorimeter', 'muon_system'):
+    calorimeters = any(l['role'] in ('em_calorimeter', 'hadron_calorimeter') for l in bundle['layers'])
+    roles = (('tracker', 'em_calorimeter', 'hadron_calorimeter', 'muon_system') if calorimeters
+             else ('tracker', 'particle_id'))
+    for role in roles:
         # The muon chambers may be a ghost in length, as long as both radii are sourced
         # (the particle is followed across them, not along them).
         def sourced(layer):
@@ -2097,9 +2108,19 @@ def fire_eligibility(bundle: dict) -> dict:
                    and (l['geom']['z0'] <= 0 <= l['geom']['z1'] or (l['geom']['mirror'] and l['geom']['z0'] == 0))
                    for l in bundle['layers']):
             return no(f'Its model has no full ring around the beam, with sourced sizes, for the {ROLE_LABELS[role].lower()}.')
-    if not bundle.get('muon_loss'):
+    if calorimeters and not bundle.get('muon_loss'):
         return no('No sourced energy loss of a muon in the calorimeters.')
-    return {'ok': True, 'reason': None}
+    return {'ok': True, 'reason': None, 'kind': 'barrel' if calorimeters else 'tracking'}
+
+
+def _forward_eligibility(bundle: dict, no) -> dict:
+    ids = {l['id'] for l in bundle['layers']}
+    if not any(f['kind'] == 'dipole' and f.get('integral') and f.get('region') in ids for f in bundle['field']):
+        return no('No sourced bending power of its magnet.')
+    for role in ('em_calorimeter', 'hadron_calorimeter', 'muon_system'):
+        if not any(l['role'] == role and l['geom']['kind'] == 'box' and not l['ghost'] for l in bundle['layers']):
+            return no(f'Its model has no sourced plane for the {ROLE_LABELS[role].lower()}.')
+    return {'ok': True, 'reason': None, 'kind': 'forward'}
 
 
 # ---------------------------------------------------------------------------
@@ -2784,6 +2805,93 @@ def _agree(record: dict, measurements: dict) -> _Reader:
 
 
 # ---------------------------------------------------------------------------
+# "Fire a particle" outside a collider (views/fire-signals.js): what one detector records
+# ---------------------------------------------------------------------------
+
+# (energy unit a light yield is printed per, unit of the energies offered)
+FIRE_LIGHT_ENERGIES = (('MeV', 'MeV'), ('GeV', 'GeV'), ('GeV', 'TeV'))
+FIRE_PICTURES = ('ring', 'sphere', 'drift', 'two-phase', 'planes', 'ice')
+# rule type -> the units its number may be printed in
+FIRE_RULES = {'range': ('MeV/cm',), 'light': ('photoelectrons/MeV', 'photons/GeV'), 'threshold': ('MeV/c',),
+              'gap': ('cm',), 'drift': ('\u00b5s',)}
+FIRE_DRAWINGS = ('sharp-ring', 'fuzzy-ring', 'two-fuzzy-rings', 'unseen', 'two-flashes', 'flash', 'crossing',
+                 'track', 'shower', 'gap-shower', 'two-gap-showers', 's1s2-nuclear', 's1s2-electron',
+                 's1s2-neutron', 'ice-track', 'cascade', 'down-track')
+
+
+def _is_fire_response(record: dict) -> bool:
+    return record.get('type') == 'fire_response'
+
+
+def _fire_response(record: dict, models: dict) -> _Reader:
+    """The findings about a `fire-<slug>.json`: every number and claim is sourced, every number's
+    printed form is in its quote, and every layer it names is in that detector's model."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+
+    def error(tokens, message, rule='model-type'):
+        reader.error(rule, tokens, message)
+
+    detector = record.get('detector')
+    model = models.get(detector) if isinstance(detector, str) else None
+    numbers, particles = record.get('numbers'), record.get('particles')
+    energy = record.get('energy')
+    if record.get('schema') != SCHEMA or record.get('slug') != f'fire-{detector}' or model is None \
+            or record.get('picture') not in FIRE_PICTURES or not _text(record.get('lead')) \
+            or not isinstance(numbers, dict) or not isinstance(particles, list) or not particles \
+            or not isinstance(record.get('leaves_out'), list) or not record['leaves_out']:
+        error((), 'a fire file needs `schema`, `slug` "fire-<detector>", a `detector` with a model, a `picture` of '
+              + ', '.join(FIRE_PICTURES) + ', `lead`, `numbers`, `particles` and `leaves_out`')
+        return reader
+    if not (isinstance(energy, dict) and _text(energy.get('label')) and _text(energy.get('unit'))
+            and isinstance(energy.get('values'), list) and energy['values']
+            and all(_number(v) and v > 0 for v in energy['values'])
+            and energy['values'] == sorted(set(energy['values'])) and energy.get('start') in energy['values']):
+        error(('energy',), '`energy` needs `label`, `unit`, rising positive `values` and a `start` among them')
+        return reader
+    for key, number in numbers.items():
+        tokens = ('numbers', key)
+        if not reader.cited(number, tokens):
+            continue
+        if not (_number(number.get('value')) and number['value'] > 0 and _text(number.get('unit'))
+                and _text(number.get('label')) and _text(number.get('display'))):
+            error(tokens, 'a number needs a positive `value`, `unit`, `label` and `display`', 'model-dimension')
+        printed = number.get('printed')
+        if not _text(printed) or printed not in _text(number.get('quote')):
+            error(tokens, '`printed` (the number as the source writes it) must be in the `quote`', 'model-quote')
+        elif re.sub(r'\D', '', f"{number.get('value'):g}")[:1] not in printed:
+            error(tokens, '`value` does not match what is `printed`', 'model-quote')
+    layers = {row.get('id') for row in model.get('layers', []) if isinstance(row, dict)}
+    seen = set()
+    for n, particle in enumerate(particles):
+        tokens = ('particles', n)
+        if not (isinstance(particle, dict) and all(_text(particle.get(k)) for k in ('id', 'name', 'sentence', 'records'))
+                and particle.get('drawing') in FIRE_DRAWINGS and isinstance(particle.get('claims'), list)
+                and particle['claims'] and isinstance(particle.get('layers'), list) and particle['layers']):
+            error(tokens, 'a particle needs `id`, `name`, `sentence`, `records`, a known `drawing`, `layers` and `claims`')
+            continue
+        if particle['id'] in seen or not re.fullmatch(r'[a-z0-9-]{1,24}', particle['id']):
+            error((*tokens, 'id'), 'a particle `id` is a short word, used once')
+        seen.add(particle['id'])
+        for i, row in enumerate(particle['layers']):
+            if not (isinstance(row, dict) and row.get('id') in layers and _text(row.get('does'))):
+                error((*tokens, 'layers', i), f'needs a layer `id` of the {detector} model and what it `does`')
+        for i, claim in enumerate(particle['claims']):
+            if reader.cited(claim, (*tokens, 'claims', i)) and not _text(claim.get('label')):
+                error((*tokens, 'claims', i), 'a claim needs a `label`')
+        rule = particle.get('rule')
+        if rule is None:
+            continue
+        number = numbers.get(rule.get('number')) if isinstance(rule, dict) else None
+        if not isinstance(number, dict) or number.get('unit') not in FIRE_RULES.get(rule.get('type'), ()):
+            error((*tokens, 'rule'), 'a `rule` has a `type` of ' + ', '.join(FIRE_RULES)
+                  + ' and a `number` of this file printed in a unit that type takes')
+        elif rule['type'] == 'light' and (number['unit'].split('/')[1], energy['unit']) not in FIRE_LIGHT_ENERGIES:
+            error((*tokens, 'rule'), f"the light yield is per {number['unit'].split('/')[1]}, the energy is in {energy['unit']}")
+    return reader
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -2890,6 +2998,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _limit(record, atlas.measurements)
     if _is_agree(record):
         return _agree(record, atlas.measurements)
+    if _is_fire_response(record):
+        return _fire_response(record, atlas.models)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -2944,7 +3054,7 @@ def build_bundles(atlas) -> dict[str, dict]:
     for slug in sorted(atlas.models):
         record = atlas.models[slug]
         if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record) or _is_decay(record) \
-                or _is_one_second(record) or _is_budget(record) or _is_find(record) or _is_agree(record) or frontier.is_frontier(record) or _is_kits(record):
+                or _is_one_second(record) or _is_budget(record) or _is_find(record) or _is_agree(record) or frontier.is_frontier(record) or _is_kits(record) or _is_fire_response(record):
             reader = _read(atlas, slug)
             if reader.failed:
                 rule, tokens, message, _ = reader.problems[0]
@@ -2993,6 +3103,12 @@ def build_bundles(atlas) -> dict[str, dict]:
             'sourced_count': sum(not layer['ghost'] for layer in built['layers']), 'fire': built['fire'],
             **{k: built[k] for k in ('whole_note', 'draws', 'solid_outline') if k in built},
         }
+    # A detector with a fire file is offered too, with the page that file drives.
+    for record in atlas.models.values():
+        if _is_fire_response(record):
+            fire = {'ok': True, 'reason': None, 'kind': 'signals'}
+            index[record['detector']]['fire'] = fire
+            files[f"models/{record['detector']}.json"]['fire'] = fire
     if index:
         files['models/index.json'] = {'schema': SCHEMA, 'version': '', 'models': index}
     return files
@@ -3022,10 +3138,11 @@ def pages(bundles: dict[str, dict]) -> dict[str, tuple[str, str]]:
 
 def _fire_pages(models: dict) -> dict[str, tuple[str, str]]:
     """`view/fire` and one `view/fire/<slug>` for each detector "Fire a particle" can use."""
-    text = 'Send an electron, photon, muon, pion, neutron or neutrino into {} and see which layer stops it.'
+    text = 'Send an electron, photon, muon, pion, neutron or neutrino into {} and see how far it gets.'
+    other = 'Send a particle into {} and see what the detector records.'
     named = lambda name: f'the {name}' if name.endswith('detector') else name
-    out = {f'view/fire/{slug}': (f'Fire a particle in {named(row["name"])}', text.format(named(row['name'])))
+    out = {f'view/fire/{slug}': (f'Fire a particle in {named(row["name"])}', (other if row['fire']['kind'] == 'signals' else text).format(named(row['name'])))
            for slug, row in sorted(models.items()) if (row.get('fire') or {}).get('ok')}
     if out:
-        out['view/fire'] = ('Fire a particle', text.format('a particle detector'))
+        out['view/fire'] = ('Fire a particle', other.format('a particle detector'))
     return out
