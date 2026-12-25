@@ -34,15 +34,15 @@
       "approx": false,
       "confidence": "verified",
       "dimension": "energy",
-      "display": "18 573.7 eV",
-      "locator": "arXiv:2406.13516, supplement, Figure 20, axis label (effective endpoint, mean of campaigns and patches)",
+      "display": "18 573.66 eV",
+      "locator": "arXiv:2406.13516, supplement, section 6 (Q-value determination): effective endpoint of campaign KNM4-NOM, mean over the detector patches",
       "note": "",
-      "quote": "E0 - 18573.70 (eV)",
+      "quote": "E0,obs,KNM4−NOM = (18 573.66 ± 0.01) eV, is obtained as the mean of the best-fit effective endpoint values of all patches",
       "sources": [
         "src:katrin-arxiv-2406-13516"
       ],
       "unit": "eV",
-      "value": 18573.7,
+      "value": 18573.66,
       "verified_at": "2026-12-22"
     },
     "error_down": {
@@ -50,9 +50,9 @@
       "confidence": "verified",
       "dimension": "mass_squared",
       "display": "−0.15 eV²",
-      "locator": "arXiv:2406.13516, abstract, the lower error",
+      "locator": "arXiv:2406.13516, abstract (arXiv listing page, as typeset source), the lower error",
       "note": "",
-      "quote": "we derive a best-fit value of m2ν = −0.14+0.13 −0.15 eV",
+      "quote": "we derive a best-fit value of $m_\\nu^{2} = {-0.14^{+0.13}_{-0.15}}~\\mathrm{eV^2}$",
       "sources": [
         "src:katrin-arxiv-2406-13516"
       ],
@@ -65,9 +65,9 @@
       "confidence": "verified",
       "dimension": "mass_squared",
       "display": "+0.13 eV²",
-      "locator": "arXiv:2406.13516, abstract, the upper error",
+      "locator": "arXiv:2406.13516, abstract (arXiv listing page, as typeset source), the upper error",
       "note": "",
-      "quote": "we derive a best-fit value of m2ν = −0.14+0.13 −0.15 eV",
+      "quote": "we derive a best-fit value of $m_\\nu^{2} = {-0.14^{+0.13}_{-0.15}}~\\mathrm{eV^2}$",
       "sources": [
         "src:katrin-arxiv-2406-13516"
       ],
@@ -80,7 +80,7 @@
       "confidence": "verified",
       "dimension": "energy",
       "display": "2.7 eV",
-      "locator": "arXiv:2406.13516, supplement, figure of the response function, caption",
+      "locator": "arXiv:2406.13516, supplement, Figure 8 (response function), caption",
       "note": "",
       "quote": "The 2.7 eV width of the transmission edge is characteristic for the magnetic field of about 0.6 mT in the analyzing plane",
       "sources": [
@@ -216,7 +216,7 @@
       "dimension": "mass_energy",
       "display": "2.4 eV (95 % CL)",
       "locator": "arXiv:1403.5429, section 9, the Mainz example",
-      "note": "",
+      "note": "The square-root sign over 1.96 × 3.04 eV² is lost in the text copy of the paper: √5.96 = 2.44.",
       "quote": "mν < 2.4 eV = 1.96 ⋅ 3.04 eV 2",
       "sources": [
         "src:lokhov-tkachov-arxiv-1403-5429"
@@ -245,9 +245,9 @@
       "confidence": "verified",
       "dimension": "mass_squared",
       "display": "−0.14 eV²",
-      "locator": "arXiv:2406.13516, abstract",
+      "locator": "arXiv:2406.13516, abstract (arXiv listing page, as typeset source)",
       "note": "",
-      "quote": "we derive a best-fit value of m2ν = −0.14+0.13 −0.15 eV",
+      "quote": "we derive a best-fit value of $m_\\nu^{2} = {-0.14^{+0.13}_{-0.15}}~\\mathrm{eV^2}$",
       "sources": [
         "src:katrin-arxiv-2406-13516"
       ],
@@ -298,6 +298,21 @@
       ],
       "unit": "eV^2",
       "value": 0.108,
+      "verified_at": "2026-12-22"
+    },
+    "syst_error": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "mass_squared",
+      "display": "0.072 eV²",
+      "locator": "arXiv:2406.13516, supplement, opening summary of the result",
+      "note": "",
+      "quote": "The total systematic uncertainty amounts to σsyst. = 0.072 eV2",
+      "sources": [
+        "src:katrin-arxiv-2406-13516"
+      ],
+      "unit": "eV^2",
+      "value": 0.072,
       "verified_at": "2026-12-22"
     },
     "total_counts": {

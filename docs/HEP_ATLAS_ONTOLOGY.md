@@ -986,9 +986,9 @@ layer stops at the two inner end-cap wheels. The named layer must be mirrored
 **A58. Stretch data: the figures of "weigh the neutrino at the tritium endpoint"
 (2026-12-25).** `data/atlas/models/tritium-endpoint.json` has `type:
 "tritium_facts"`: the sourced `facts` of the KATRIN 2024 case (best-fit mass
-squared and its errors, both published limits, endpoint, filter width, the KNM5
-background, live time and counts, the molecular final-state variance, a worked
-example of the Lokhov-Tkachov method) and `fc_table`, rows of Feldman and
+squared and its errors, with their statistical and systematic parts, both published
+limits, endpoint, filter width, the KNM5 background, live time and counts, the
+molecular final-state variance, a worked example of the Lokhov-Tkachov method) and `fc_table`, rows of Feldman and
 Cousins's Table X (`x`, the measured value in units of sigma, and the sourced
 `upper`). A new dimension, `mass_squared` (unit `eV^2`), holds squared masses;
 only the best fit may be negative. It is not a detector model.

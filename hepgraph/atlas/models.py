@@ -2221,6 +2221,7 @@ _DAYS = ('time', ('d',))
 _COUNT = ('count', ('',))
 TRITIUM_FACTS = {
     'mass_squared_best': _M2, 'error_up': _M2, 'error_down': _M2, 'stat_error': _M2,
+    'syst_error': _M2,
     'limit_lt': _MASS, 'limit_fc': _MASS, 'confidence_level': ('fraction', ('%',)),
     'endpoint': _EV, 'filter_width': _EV, 'analysis_window': _EV,
     'measurement_days': _DAYS, 'total_counts': _COUNT,

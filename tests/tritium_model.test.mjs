@@ -76,6 +76,11 @@ test('the counting error scales as 1/sqrt(time), grows with background, is near 
   near(m.statError(data, { days: 10 }) / m.statError(data, { days: 1000 }), 10, 1e-6);
   assert.ok(m.statError(data, { background: 500 }) > m.statError(data, {}));
   assert.ok(m.statError(data, {}) > m.statError(data, { background: 0 }));
+  // beyond these ends the systematic error, which the model leaves out, would rule (design note)
+  assert.ok(m.statError(data, { background: 0 }) < fact('syst_error'));
+  assert.ok(m.statError(data, { days: 1000 }) < fact('syst_error') && fact('syst_error') < m.statError(data, {}));
+  // brute-force sum over a 0.01 eV grid, done apart from this code
+  near(m.statError(data, {}), 0.1143, 5e-4);
   // the model's even time share and scaled rate are illustrative: within a quarter of Table 2
   near(m.statError(data, {}) / fact('stat_error'), 1, 0.25);
 });
@@ -87,6 +92,11 @@ test('the published case gives the two published limits', () => {
   near(got.lt, Math.sqrt(1.6448536 * 0.13), 1e-5);
   near(got.lt, fact('limit_lt'), 0.015);
   near(got.fc, fact('limit_fc'), 0.01);
+  // independent construction of the belt (likelihood ordering by bisection): 0.76626 sigma
+  near(got.fc, Math.sqrt(0.7662644 * 0.13), 2e-5);
+  const lower = m.limits(data, { error: fact('error_down') });
+  near(lower.lt, 0.4967, 1e-3);
+  near(lower.fc, 0.3585, 1e-3);
 });
 
 test('Lokhov-Tkachov does not move below zero; Feldman-Cousins shrinks', () => {
@@ -125,5 +135,28 @@ test('the download rows hold the inputs, the outputs, the curve and every publis
   near(of('output').find((r) => r.id === 'lt').value, Math.sqrt(1.6448536 * 0.13), 1e-5);
   assert.equal(of('curve').length, 2 * 46);
   assert.equal(of('published').length, Object.keys(data.facts).length + data.fc_table.length);
-  for (const r of of('published')) assert.ok(r.sources.length && r.quote && r.locator, r.id);
+  for (const r of of('published')) assert.ok(r.sources.length && r.quote && r.locator && r.label, r.id);
+  assert.deepEqual(Object.keys(m.FACT_LABELS).sort(), Object.keys(data.facts).sort());
+  assert.match(rows.find((r) => r.id === 'rate@-5').label, /5 eV above/);
+  assert.match(rows.find((r) => r.id === 'rate@5').label, /5 eV below/);
+});
+
+test('the numbers on screen and in the download are the ones worked out', () => {
+  const inputs = { massSquared: 4, bestFit: -0.3 };
+  const r = m.compute(data, inputs);
+  const { points } = m.spectrum(data, inputs);
+  const last = points.filter((q) => q.x >= 0 && q.x <= 5);
+  assert.equal(last.length, 6);
+  near(r.countsNearEnd, last.reduce((sum, q) => sum + q.counts, 0), 1e-6);
+  near(r.countsTotal, points.reduce((sum, q) => sum + q.counts, 0), 1e-3);
+  assert.ok(r.countsNearEnd < r.masslessNearEnd, 'a mass takes counts away near the endpoint');
+  for (const q of last.slice(2)) near(q.difference, q.rate - q.massless, 1e-15);
+  assert.ok(last.at(-1).difference < 0);
+  near(r.fromZero * r.statError, 4, 1e-9);
+  const out = Object.fromEntries(m.downloadRows(data, inputs).filter((q) => q.kind === 'output').map((q) => [q.id, q.value]));
+  assert.deepEqual(out, {
+    mass: 2, countsTotal: r.countsTotal, countsNearEnd: r.countsNearEnd, masslessNearEnd: r.masslessNearEnd,
+    statError: r.statError, fromZero: r.fromZero, ltMassSquared: r.limits.ltMassSquared, lt: r.limits.lt,
+    fcMassSquared: r.limits.fcMassSquared, fc: r.limits.fc,
+  });
 });

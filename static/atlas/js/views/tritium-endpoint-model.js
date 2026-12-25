@@ -6,7 +6,7 @@
  * Controls (CONTROLS below holds key, range, step; defaults come from the data file):
  *   Panel 1, "the end of the spectrum"
  *     te1  neutrino mass squared, eV^2, -1..4, default -0.14 (KATRIN's best fit)
- *     te2  endpoint shift, eV, -1..1, default 0 (from the effective endpoint 18 573.7 eV)
+ *     te2  endpoint shift, eV, -1..1, default 0 (from the effective endpoint 18 573.66 eV)
  *     te3  energy resolution (width of the filter's edge), eV, 0.5..5, default 2.7
  *     te4  background, counts per 1000 s, 0..500, default 140 (KNM5's 0.14 per second)
  *     te5  measuring time, measurement days, 10..1000, default 259
@@ -30,8 +30,10 @@
  *   - the live fraction of a measurement day is KNM5's (1226 h in 72 days);
  *   - the filter edge is a straight ramp; the molecules add one Gaussian of variance
  *     0.194 eV^2 (ground state, J = 0);
- *   - for a negative mass squared the spectrum is eps*sqrt(eps^2 - m^2), eps > 0: a smooth
- *     continuation so a fit may fluctuate below zero, not physics. KATRIN's own differs.
+ *   - for a negative mass squared the spectrum is eps*sqrt(eps^2 - m^2), eps > 0: a
+ *     continuation so a fit may fluctuate below zero, not physics. KATRIN continues its
+ *     spectrum the same way (supplement, section 4: "with mν = 0 in the Heaviside function's
+ *     argument" of its equation 4).
  *
  * Left out: energy loss by scattering in the source, the electronically excited molecular
  * states, the Fermi function and radiative corrections (nearly constant over the last 40 eV),
@@ -39,18 +41,28 @@
  * wall, the 14 detector patches and seven campaigns, all systematic uncertainties.
  *
  * How far from the paper:
- *   - limits: from -0.14 and +0.13, Lokhov-Tkachov gives 0.46 eV (paper 0.45), Feldman-Cousins
- *     0.31 eV (paper 0.31). The paper's limit comes from its full likelihood; a symmetric
- *     Gaussian of the upper error stands in for it. With the lower error 0.15 instead, the two
- *     would be 0.50 and 0.36.
+ *   - limits: from -0.14 and +0.13, Lokhov-Tkachov gives 0.462 eV (paper 0.45), Feldman-Cousins
+ *     0.316 eV (paper 0.31). To two digits the page shows 0.46 and 0.32, so say why they differ:
+ *     the paper builds its bands from simulated fits with its full likelihood; here one Gaussian
+ *     with the rounded upper error stands in for them. The paper's 0.45 is what a Gaussian of
+ *     width 0.12 eV^2 would give. With the lower error 0.15 the two would be 0.50 and 0.36.
  *   - counting error on the mass squared (statError: amplitude, endpoint and background also
  *     free): 0.114 eV^2 at the published settings against the paper's statistical 0.108. The
- *     closeness is partly luck, given the two illustrative choices above; present it as this
- *     model's figure, not KATRIN's. It has no systematic part, so time and background move it
- *     more than they move KATRIN's total error.
- *   - counts: 206 million over all set points in 259 days against the paper's 36 million,
- *     because the even time share spends far more time well below the endpoint. Do not put
- *     the two side by side as if they should agree.
+ *     closeness is partly luck, given the illustrative choices above; present it as this
+ *     model's figure, not KATRIN's.
+ *   - counts: 206 million over all set points in 259 days against the paper's 36 million, for
+ *     two reasons: the time is shared evenly, so far more of it is spent well below the endpoint,
+ *     where the rate is high; and the rate is set at the paper's upper bound, so it is a ceiling.
+ *     Do not put the two side by side as if they should agree.
+ *
+ * Where the simple model stops (say it on the page at these settings):
+ *   - statError has no systematic part. With no background it falls to 0.050 eV^2 and after 1000
+ *     days to 0.058, both below KATRIN's systematic 0.072 (`syst_error`): there a real experiment
+ *     is no longer limited by counting. Draw that line beside it.
+ *   - with zero background the set points above the endpoint count nothing, and the model takes
+ *     the background as almost perfectly known.
+ *   - te6 far below zero in units of te7 (limits().poorFit, below -2.33): the Feldman-Cousins
+ *     limit keeps shrinking (0.04 of te7 at -20) though the fit itself has failed.
  */
 
 export const SLUG = 'tritium-endpoint';
@@ -300,6 +312,25 @@ export function compute(data, inputs) {
   };
 }
 
+/* What each published value is, for the download. */
+export const FACT_LABELS = {
+  mass_squared_best: 'KATRIN best-fit mass squared', error_up: 'Its upper error', error_down: 'Its lower error',
+  stat_error: 'Statistical part of the error', syst_error: 'Systematic part of the error',
+  limit_lt: 'KATRIN upper limit on the mass, Lokhov-Tkachov', limit_fc: 'KATRIN upper limit on the mass, Feldman-Cousins',
+  confidence_level: 'Confidence level of the limits', endpoint: 'Effective endpoint, campaign KNM4-NOM',
+  filter_width: 'Width of the filter\'s edge', analysis_window: 'Depth of the analysis window below the endpoint',
+  measurement_days: 'Measurement days, five campaigns', total_counts: 'Electrons counted, five campaigns',
+  knm5_days: 'Measurement days, campaign KNM5', knm5_live_time: 'Live time, campaign KNM5',
+  knm5_counts: 'Electrons counted, campaign KNM5', knm5_background: 'Background rate, campaign KNM5',
+  signal_rate_bound: 'Upper bound on the signal rate 10 eV below the endpoint',
+  fsd_variance: 'Variance of the molecular final states (T2, J = 0, ground state)',
+  lt_example_sigma: 'Mainz example: error on the mass squared', lt_example_limit: 'Mainz example: limit on the mass, 95 % CL',
+  lt_example_factor: 'Mainz example: limit over error, 95 % CL',
+};
+
+/* "3 eV below the endpoint", "3 eV above the endpoint" */
+const place = (x) => (x < 0 ? `${-x} eV above the endpoint` : `${x} eV below the endpoint`);
+
 const OUTPUTS = [
   ['mass', 'Neutrino mass for this mass squared', 'eV', (r) => r.mass],
   ['countsTotal', 'Counts expected over all set points', 'counts', (r) => r.countsTotal],
@@ -325,11 +356,11 @@ export function downloadRows(data, inputs) {
     ...CONTROLS.map((c) => row('input', c.key, c.label, result.inputs[c.name], c.unit)),
     ...OUTPUTS.map(([id, label, unit, get]) => row('output', id, label, get(result), unit)),
     ...spectrum(data, result.inputs).points.flatMap((q) => [
-      row('curve', `rate@${q.x}`, `Modelled rate, ${q.x} eV below the endpoint`, q.rate, 'counts per s'),
-      row('curve', `massless@${q.x}`, `Modelled rate for zero mass, ${q.x} eV below the endpoint`,
+      row('curve', `rate@${q.x}`, `Modelled rate, ${place(q.x)}`, q.rate, 'counts per s'),
+      row('curve', `massless@${q.x}`, `Modelled rate for zero mass, ${place(q.x)}`,
         q.massless, 'counts per s'),
     ]),
-    ...Object.entries(data.facts).map(([id, node]) => published(id, node.display, node)),
+    ...Object.entries(data.facts).map(([id, node]) => published(id, FACT_LABELS[id], node)),
     ...data.fc_table.map((r) => published(`fc_table@${r.x}`,
       `Feldman-Cousins 90 % upper limit for a measured value of ${r.x} sigma`, r.upper)),
   ];
