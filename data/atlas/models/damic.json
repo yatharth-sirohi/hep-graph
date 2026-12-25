@@ -1,0 +1,75 @@
+{
+  "configuration": {
+    "sources": [
+      "src:damic-background-spectrum-2021-arxiv"
+    ],
+    "text": "One part, not the whole detector: the copper cryostat that holds the CCD box. As described in the 2021 background study; the lead and polyethylene around it are not drawn."
+  },
+  "detector_id": "detector:damic",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the cryostat"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "20 cm",
+          "locator": "arXiv:2110.13133, section on the DAMIC experiment",
+          "note": "Diameter of the cylindrical cryostat.",
+          "quote": "The copper box is suspended below an 18 cm high lead shield inside a 20 cm diameter, 79 cm long cylindrical copper cryostat.",
+          "sources": [
+            "src:damic-background-spectrum-2021-arxiv"
+          ],
+          "unit": "cm",
+          "value": 20,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "79 cm",
+          "locator": "arXiv:2110.13133, section on the DAMIC experiment",
+          "note": "Length of the cylindrical cryostat.",
+          "quote": "The copper box is suspended below an 18 cm high lead shield inside a 20 cm diameter, 79 cm long cylindrical copper cryostat.",
+          "sources": [
+            "src:damic-background-spectrum-2021-arxiv"
+          ],
+          "unit": "cm",
+          "value": 79,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "cryostat",
+      "name": "Copper cryostat",
+      "role": "cryostat",
+      "shape": "tube",
+      "what": "Evacuated copper can holding the box of silicon chips and a lead block above it."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Lead castle",
+      "reason": "Its outer size is not given."
+    },
+    {
+      "name": "Polyethylene shield",
+      "reason": "Only its thickness is given, not its outer size."
+    },
+    {
+      "name": "CCD box and chips",
+      "reason": "This outline shows the cryostat only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "damic",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}
