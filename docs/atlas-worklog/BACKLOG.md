@@ -831,3 +831,9 @@ sentence below the first screen on most records; a detector's panel does not sho
 published size, which stays on the model page; on maps, "Follow the proton" and the legend start open;
 the sterile-neutrino electron panel's minimum was lowered from 14 points to 11; Daya Bay, the ESSnuSB far
 detector and Jinping count as whole detectors in the outline count (128 with them, 125 without).
+
+## Landing review, 25 December
+
+- LHCb model, "Walk along the beam" (`walkPlace` in static/atlas/js/model3d/scene.js, `whereWords`/`walkText` in describe.js): "You are facing the tracking stations T1 to T3" (halfway: "facing the muon station M3") names the part at the point looked at while other parts stand in front of it; say "looking towards" for beam walks, leaving decision 49's slider wording otherwise. Evidence: shots/FR4/lhcb-1440-3walk.png, -3walk50.png. Size: small.
+- LHCb parts list, M1 to M5: rows say "half-width 480 cm" beside calorimeters given by full width, so M2 (9.6 m wide) reads narrower than the HCAL (8.4 m); show the full width in the row, keep the printed half-width in the panel. Evidence: shots/FR4/lhcb-1440-1first.png; JINST 3 S08005 table 6.5 gives one quadrant. Size: small.
+- Pierre Auger model, not_drawn "Buried muon detectors (AMIGA)" (data/atlas/models/pierre-auger-observatory.json): the reason could also give what the paper prints (modules 2 x 10 m2 + 2 x 5 m2, 5 m of sideways clearance from the tank), leaving only their arrangement to the drawing. Evidence: arXiv:1502.01323, caption of figure 53 (PDF page 75). Size: small.
