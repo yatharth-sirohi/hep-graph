@@ -1,0 +1,71 @@
+{
+  "configuration": {
+    "sources": [
+      "src:asacusa-hodoscope-upgrade-2022"
+    ],
+    "text": "One part, not the whole detector: the outer bar layer of the antihydrogen detector hodoscope (upgrade paper, 2022). The real layer has eight flat sides; it is drawn as a round tube."
+  },
+  "detector_id": "detector:asacusa",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the hodoscope"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "350 mm",
+          "locator": "arXiv:2204.11572, caption of Figure 1",
+          "note": "Distance between two opposite bars of the outer layer.",
+          "quote": "The distance between two opposite outer bars is 350 mm.",
+          "sources": [
+            "src:asacusa-hodoscope-upgrade-2022"
+          ],
+          "unit": "mm",
+          "value": 350,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "450 mm",
+          "locator": "arXiv:2204.11572, section 2 (The Hodoscope Detector)",
+          "note": "Length of the bars of the outer layer, without their light guides.",
+          "quote": "The outer bars have a dimension of 450×35×5 mm3",
+          "sources": [
+            "src:asacusa-hodoscope-upgrade-2022"
+          ],
+          "unit": "mm",
+          "value": 450,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "hodoscope",
+      "name": "Hodoscope, outer bar layer (octagonal)",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "Scintillator bars that catch the charged particles flying out when an antihydrogen atom annihilates."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Cusp magnet, spectroscopy beamline and helium target",
+      "reason": "Only the antihydrogen detector is drawn."
+    },
+    {
+      "name": "Inner bar layer, scintillator tiles and light guides",
+      "reason": "This outline shows only the outer bar layer."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "asacusa",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}
