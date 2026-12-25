@@ -653,6 +653,11 @@ authored: the sourced `facts` and reported `stages` of "Watch a discovery grow"
 (`views/discovery.js`). Like the other files that are not detector models it is not
 in `models/index.json`.
 
+`models/find-particle.json` (A42) is `data/atlas/models/find-particle.json` as
+authored. Its events are not a bundle: `events.path` names
+`static/atlas/events/*.bin.gz` (layout in `scripts/atlas_dimuon.py`), which only
+`/atlas/view/find-particle` fetches and unpacks.
+
 `models/powers-of-ten.json` (A34, `scale_stops.py`) is the lazy bundle of
 `/atlas/view/powers`: `person: {m}`, `detector_slug`, `cavern` (`name` and
 `length`/`width`/`height`), `ring` (`name`, `site`, `circumference`, `outline` as

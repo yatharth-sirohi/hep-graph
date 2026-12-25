@@ -113,6 +113,8 @@ console.log(JSON.stringify({
   passed: hist.passed, inside: hist.inside, total: hist.counts.reduce((a, b) => a + b, 0), log: hist.log,
   perGeV: hist.heights.reduce((a, h, i) => a + h * (hist.edges[i + 1] - hist.edges[i]), 0),
   jpsi: { inside: jh.inside, log: jh.log },
+  typed: [m.typedEdge(m.normalise({ lo: 2.8, hi: 3.4 }), 'lo', '70'), m.typedEdge(m.normalise({ lo: 70, hi: 110 }), 'hi', '4'),
+    m.typedEdge(m.normalise({ lo: 2.8, hi: 3.4 }), 'hi', '3.2')].map((v) => [v.lo, v.hi]),
   normal: [m.normalise({ lo: 'x', hi: 1e9, pt: -3, eta: 9, bins: 3 }), m.normalise({ lo: 5, hi: 4 }), m.windowOf(jpsi)?.id],
   csv, list, bib: m.bibtexText(full, sources), cite: m.citationText(full, sources, { link: 'L', accessed: 'A' }),
   flat: m.fitPeaks(flat, 2.8, 3.4, [3.097]), known: known && known.peaks[0],
@@ -217,6 +219,10 @@ def test_choices_from_an_address_are_held_inside_the_controls(out: dict) -> None
     assert first == {"lo": 0.3, "hi": 300, "pt": 0, "eta": 2.4, "bins": 20, "global": False}
     assert (swapped["lo"], swapped["hi"]) == (0.3, 300)
     assert window == "jpsi"
+
+
+def test_an_edge_typed_past_the_other_one_is_kept(out: dict) -> None:
+    assert out["typed"] == [[70, 300], [0.3, 4], [2.8, 3.2]]
 
 
 def test_every_published_number_is_quoted_from_its_source() -> None:

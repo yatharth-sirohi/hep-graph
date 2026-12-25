@@ -117,6 +117,15 @@ export function normalise(view = {}) {
   };
 }
 
+/** The window after one edge is typed. An edge typed past the other one stands, and the other moves
+ * out to the end of the range: typing 70 into the lower box of a 2.8 to 3.4 window must not be lost. */
+export function typedEdge(view, edge, value) {
+  const typed = normalise({ [edge]: value })[edge];
+  const next = { ...view, [edge]: typed };
+  if (next.hi - next.lo < 0.02) Object.assign(next, edge === 'lo' ? { hi: M_HI } : { lo: M_LO });
+  return normalise(next);
+}
+
 export const windowOf = (view) => WINDOWS.find((w) => Math.abs(w.lo - view.lo) < 1e-9 && Math.abs(w.hi - view.hi) < 1e-9) || null;
 
 /** 1 for each event passing the muon cuts (the mass window is not a cut). */

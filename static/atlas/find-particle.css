@@ -5,8 +5,9 @@
 .fd-page > p, .fd-about p, .fd-peaks > p, .fd-get > p { margin: 0 0 var(--space-2); max-width: 80ch; }
 .fd-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
 .fd-windows { gap: var(--space-2); }
-.fd-btn { min-height: 44px; min-width: 44px; }
-.fd-windows .fd-btn[aria-pressed="true"] { border-color: var(--teal); background: var(--teal); color: var(--bg); font-weight: 700; }
+/* No fade: a pressed button changes its text colour at once, so its background does too. */
+.fd-btn { min-height: 44px; min-width: 44px; transition: none; }
+.fd-windows .fd-btn[aria-pressed="true"] { border-color: var(--teal); background: var(--teal); color: var(--on-accent); font-weight: 700; }
 .fd-slider { display: grid; grid-template-columns: minmax(0, 1fr) 4.5em; flex: 1 1 250px; align-items: center; gap: 0 var(--space-2); }
 .fd-slider span { grid-column: 1 / -1; }
 .fd-slider input { width: 100%; min-height: 44px; }
@@ -51,6 +52,7 @@
   .fd-page > .fd-stage { order: 1; }
   .fd-page > .fd-intro { order: 2; }
   .fd-windows .fd-btn { flex: 1 1 22%; padding-inline: var(--space-1); }
+  .fd-windows #fd-w-all { flex-basis: 40%; }
   /* Each particle as a small card: its name, then every column with its heading. */
   #fd-peaks thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   #fd-peaks, #fd-peaks tbody, #fd-peaks tr, #fd-peaks th, #fd-peaks td { display: block; }

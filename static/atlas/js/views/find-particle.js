@@ -10,7 +10,7 @@ import { accessDate, downloadFile, fileName } from '../research/files.js';
 import {
   BINS_MAX, BINS_MIN, DEFAULTS, ETA_MAX, ETA_MIN, FIT_BINS, LOG_FROM, M_HI, M_LO, NAMES, PT_MAX, SHORT, WINDOWS,
   bibtexText, citationText, decode, derive, eventsCsv, fitWindow, histogram, inGeV, massText,
-  normalise, numbersCsv, offset, passing, peakRows, signed, windowOf,
+  normalise, numbersCsv, offset, passing, peakRows, signed, typedEdge, windowOf,
 } from './find-particle-model.js';
 
 const CSS_HREF = '/atlas/find-particle.css';
@@ -97,8 +97,8 @@ export async function mount(ctx) {
   const number = (id) => h('input', { type: 'number', id, min: String(M_LO), max: String(M_HI), step: 'any', inputmode: 'decimal' });
   const lo = number('fd-lo');
   const hi = number('fd-hi');
-  lo.addEventListener('change', () => set({ lo: lo.value }, { speak: true }));
-  hi.addEventListener('change', () => set({ hi: hi.value }, { speak: true }));
+  lo.addEventListener('change', () => set(typedEdge(view, 'lo', lo.value), { speak: true }));
+  hi.addEventListener('change', () => set(typedEdge(view, 'hi', hi.value), { speak: true }));
   const range = (id, min, max, step, key) => {
     const input = h('input', { type: 'range', id, min: String(min), max: String(max), step: String(step) });
     input.addEventListener('input', () => set({ [key]: Number(input.value) }));
@@ -282,7 +282,13 @@ export async function mount(ctx) {
   binTable.addEventListener('toggle', drawBinTable);
 
   // ------------------------------------------------------------------ downloads
-  const where = () => ({ link: `${window.location.origin}${state.buildURL({ entity: { type: 'view', slug: 'find-particle' }, findView: view })}`, accessed: accessDate() });
+  // The link in a file is the address of what is on screen, so write it first if it is still waiting.
+  const where = () => {
+    window.clearTimeout(urlTimer);
+    address = JSON.stringify(view);
+    state.patchQuietly({ findView: view });
+    return { link: window.location.href, accessed: accessDate() };
+  };
   const name = (parts, extension) => fileName(['cms-dimuon', ...parts], extension);
   const copyBox = h('div', { class: 'fd-copy' });
   const downloads = h('section', { class: 'fd-get', 'aria-labelledby': 'fd-get-head' }, [
