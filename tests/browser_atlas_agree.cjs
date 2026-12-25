@@ -107,6 +107,8 @@ const CDF = 'cdf-2022-w-mass#mw';
     assert.equal(await box(page, 'tevatron-2012-w-mass#mw').isChecked(), false);
     assert.match(await text(page, '.ag-problem[role="alert"]'), /Not added:.*overlap.*D0/);
     assert.equal(await text(page, '#ag-mean'), before);
+    assert.equal(await text(page, 'tr[data-id="tevatron-2012-w-mass#mw"] .ag-pull'), '—');
+    assert.match(await text(page, `tr[data-id="${CDF}"] .ag-pull`), /^\+/);
     const link = await open('?ag1=cdf-2012-w-mass.mw,cdf-2022-w-mass.mw');
     assert.match(await text(link, '.ag-problem[role="alert"]'), /left out/);
     const none = await open('?ag1=none', DESKTOP, { ready: '.ag-verdict' });

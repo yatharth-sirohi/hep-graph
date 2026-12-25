@@ -137,14 +137,15 @@ export async function mount(ctx) {
       appLink(ctx, { type: 'view', slug: bundle.full_page }, 'This plot has a page of its own, with an exercise.'),
     ]));
   }
-  if (combinable(slug, panel.id)) {
-    root.append(h('p', { class: 'pp-own pp-combine' }, [
-      appLink(ctx, { type: 'view', slug: `agree/${slug}${panel.id === 'main' ? '' : `/${panel.id}`}` }, 'Do these measurements agree? Combine them.'),
-    ]));
-  }
   host.body.append(root);
 
   const tail = () => {
+    // Below the figure, so that one Tab still goes from the panel links into the chart.
+    if (combinable(slug, panel.id)) {
+      root.append(h('p', { class: 'pp-own pp-combine' }, [
+        appLink(ctx, { type: 'view', slug: `agree/${slug}${panel.id === 'main' ? '' : `/${panel.id}`}` }, 'Do these measurements agree? Combine them.'),
+      ]));
+    }
     root.append(section('How to read it', h('p', { 'data-gloss': '' }, panel.read), 'pp-read'));
   };
   const leftOut = () => {

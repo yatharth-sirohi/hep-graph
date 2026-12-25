@@ -395,11 +395,12 @@ export async function mount(ctx) {
       cell.row.classList.toggle('is-on', on);
       cell.box.checked = on;
       const measured = measurementOf(item);
-      const value = pull(measured, now.got, on);
+      const held = on ? null : clash(item, now.list.map((e) => e.item), rules);
+      // A result that shares data with a ticked one is not independent of the average: no pull.
+      const value = held ? null : pull(measured, now.got, on);
       cell.pullCell.textContent = value === null ? '—' : `${value >= 0 ? '+' : '−'}${Math.abs(value).toFixed(2)}`;
       const entry = now.list.find((e) => e.item.id === item.id);
       cell.weightCell.textContent = entry ? `${(entry.weight * 100).toFixed(entry.weight < 0.1 ? 1 : 0)} %` : '—';
-      const held = on ? null : clash(item, now.list.map((e) => e.item), rules);
       cell.note.textContent = held ? `Overlaps ${held.with.fullName}: ${held.why}`
         : measured.uneven ? 'Unequal errors up and down: their mean is used.' : '';
     }
@@ -486,7 +487,7 @@ export async function mount(ctx) {
         h('p', { class: 'ag-sub' }, [rule.locator, '. ', ...rule.sources.map((id) => (ruleSources[id] ? external(ruleSources[id].url, ruleSources[id].title) : id))]),
       ]),
     ]))),
-    h('p', {}, 'Pull of a ticked result: (x − x̄) / √(σ² − δx̄²), because it is part of the average it is compared with. Of an unticked one: (x − x̄) / √(σ² + δx̄²).'),
+    h('p', {}, 'Pull of a ticked result: (x − x̄) / √(σ² − δx̄²), because it is part of the average it is compared with. Of an unticked one: (x − x̄) / √(σ² + δx̄²); none is given where it shares data with a ticked one.'),
   );
 
   // A shared error is one more assumption of this page; the sentence goes with the picture.
