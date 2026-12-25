@@ -1243,6 +1243,12 @@ async function openResultsControls(page) {
     await navigation;
     await freshPage.locator("#data-notice.hidden").waitFor({ state: "attached", timeout: 30000 });
     await freshContext.close();
+    // Without scripts nothing is loading, so the page does not say it is.
+    const plainContext = await browser.newContext({ javaScriptEnabled: false });
+    const plainPage = await plainContext.newPage();
+    await plainPage.goto(`${base}/atlas`);
+    assert.equal(await plainPage.locator("#data-notice").isVisible(), false, "no loading message without scripts");
+    await plainContext.close();
   });
 
   // A23 (docs/HEP_ATLAS_ONTOLOGY.md): a site's stripped coordinates carry
