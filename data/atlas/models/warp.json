@@ -16,19 +16,7 @@
       "axis": "y",
       "dims": {
         "d_out": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "2.9 m",
-          "locator": "arXiv:1207.2292, section on WARP (the 100-litre detector)",
-          "note": "Diameter of the double-walled stainless-steel cryostat; inside or outside is not said.",
-          "quote": "The cryogen is contained within a double-walled stainless steel cryostat, 2.9 m in diameter and 4.45 m in height",
-          "sources": [
-            "src:liquid-noble-gas-detectors-review-2013"
-          ],
-          "unit": "m",
-          "value": 2.9,
-          "verified_at": "2026-12-22"
+          "from_spec": "cryostat_width"
         },
         "length": {
           "from_spec": "cryostat_height"

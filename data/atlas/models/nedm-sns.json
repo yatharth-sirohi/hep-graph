@@ -15,49 +15,13 @@
     {
       "dims": {
         "height": {
-          "approx": true,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "6.1 m",
-          "locator": "arXiv:1908.09937, section on the magnetically shielded enclosure",
-          "note": "Internal size. Which side is upright is taken from Figure 23, which shows the enclosure taller than wide.",
-          "quote": "The internal dimensions will be of order ∼ 4.1 × 4.1 × 6.1 m3 .",
-          "sources": [
-            "src:nedm-sns-cryogenic-apparatus-arxiv-1908-09937"
-          ],
-          "unit": "m",
-          "value": 6.1,
-          "verified_at": "2026-12-22"
+          "from_spec": "height"
         },
         "length": {
-          "approx": true,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "4.1 m",
-          "locator": "arXiv:1908.09937, section on the magnetically shielded enclosure",
-          "note": "Internal size.",
-          "quote": "The internal dimensions will be of order ∼ 4.1 × 4.1 × 6.1 m3 .",
-          "sources": [
-            "src:nedm-sns-cryogenic-apparatus-arxiv-1908-09937"
-          ],
-          "unit": "m",
-          "value": 4.1,
-          "verified_at": "2026-12-22"
+          "from_spec": "length"
         },
         "width": {
-          "approx": true,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "4.1 m",
-          "locator": "arXiv:1908.09937, section on the magnetically shielded enclosure",
-          "note": "Internal size.",
-          "quote": "The internal dimensions will be of order ∼ 4.1 × 4.1 × 6.1 m3 .",
-          "sources": [
-            "src:nedm-sns-cryogenic-apparatus-arxiv-1908-09937"
-          ],
-          "unit": "m",
-          "value": 4.1,
-          "verified_at": "2026-12-22"
+          "from_spec": "width"
         }
       },
       "id": "shielded-enclosure",

@@ -12,7 +12,7 @@ interface says only "coverage updated" with this date.
 | accelerator | 66 |
 | beamline | 7 |
 | collaboration | 373 |
-| detector | 446 |
+| detector | 455 |
 | document | 274 |
 | experiment | 441 |
 | facility | 109 |
@@ -22,7 +22,7 @@ interface says only "coverage updated" with this date.
 | person | 12 |
 | result | 693 |
 | site | 188 |
-| source | 5408 |
+| source | 5411 |
 | topic | 49 |
 | tour | 17 |
 | membership rows | 8868 |

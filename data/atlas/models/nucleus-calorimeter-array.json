@@ -17,34 +17,10 @@
       "axis": "y",
       "dims": {
         "d_out": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "10 cm",
-          "locator": "arXiv:1704.04320, caption of Fig. 7",
-          "note": "Diameter of the outer veto.",
-          "quote": "installed inside the CaWO4 outer veto with diameter of 10 cm",
-          "sources": [
-            "src:cevns-nucleus-founding-2017"
-          ],
-          "unit": "cm",
-          "value": 10,
-          "verified_at": "2026-12-22"
+          "from_spec": "diameter"
         },
         "length": {
-          "approx": true,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "about 10 cm",
-          "locator": "arXiv:1704.04320, section 2.6",
-          "note": "The paper writes O(10 cm); the caption of Fig. 7 gives two parts with a height of 5 cm each.",
-          "quote": "cylindrical crystals with a diameter and height of O(10 cm)",
-          "sources": [
-            "src:cevns-nucleus-founding-2017"
-          ],
-          "unit": "cm",
-          "value": 10,
-          "verified_at": "2026-12-22"
+          "from_spec": "height"
         }
       },
       "id": "outer-veto",
