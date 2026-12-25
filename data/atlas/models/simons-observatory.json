@@ -3,13 +3,13 @@
     "sources": [
       "src:c2-cmb-so-about"
     ],
-    "text": "One part, not the whole detector: the 6 m dish of the Large Aperture Telescope of the Simons Observatory."
+    "text": "One part, not the whole detector: the 6 m Large Aperture Telescope of the Simons Observatory."
   },
   "detector_id": "detector:simons-observatory",
   "draws": "part",
   "field": [],
   "frame": {
-    "origin": "The middle of the dish, on the ground"
+    "origin": "The middle of the telescope, on the ground"
   },
   "layers": [
     {
@@ -46,11 +46,11 @@
         }
       },
       "id": "dish",
-      "name": "Dish of the Large Aperture Telescope",
+      "name": "Large Aperture Telescope",
       "role": "detector_units",
       "shape": "surface_array",
       "unit_word": "telescopes",
-      "what": "The telescope's main mirror, which gathers radiation from the sky and sends it towards the camera."
+      "what": "The largest telescope of the observatory. It gathers microwaves from the sky and sends them to its camera."
     }
   ],
   "level": "shell",
@@ -60,8 +60,8 @@
       "reason": "Their places on the site are not sourced."
     },
     {
-      "name": "Mounts, cameras and ground screens",
-      "reason": "The telescope is drawn only as a drum as wide as its dish."
+      "name": "Mirrors, mount, camera and ground screens",
+      "reason": "The telescope is drawn only as a drum six metres wide."
     }
   ],
   "schema": "hep-atlas/0.2",
