@@ -339,7 +339,7 @@ export function filledBundle(bundle) {
   const papers = Object.fromEntries(Object.entries(bundle.papers).map(([slug, row]) => {
     const own = { title: row.paper?.title, url: `https://arxiv.org/abs/${row.paper?.arxiv}` };
     const sources = (row.sources || []).map((s) => ({ ...own, ...(typeof s === 'string' ? { id: s } : s) }));
-    return [slug, { role: 'data', ...row, sources }];
+    return [slug, { role: 'data', date_kind: 'preprint', ...row, sources }];
   }));
   const filled = (panel) => (point) => {
     const [from, key] = point.id.split('#');

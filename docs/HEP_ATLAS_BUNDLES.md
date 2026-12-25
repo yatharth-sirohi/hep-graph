@@ -714,6 +714,7 @@ list is empty:
 | point `bar_from` | `none` |
 | point `sources` | all of its paper's |
 | paper `role` | `data` |
+| paper `date_kind` | `preprint` |
 | source `title`, `url` | the paper's own title and arXiv page; a source that needs neither is its id alone |
 
 What the page never reads stays in the records under `data/atlas/`: of a point

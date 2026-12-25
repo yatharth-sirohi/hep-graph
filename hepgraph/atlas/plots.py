@@ -1045,6 +1045,8 @@ UNREAD_POINT_KEYS = ('panel', 'verified_at', 'includes_data_of', 'includes_quote
 # Of a row that is not drawn the page shows the printed number, the quote and why (`why_not`).
 UNREAD_NOT_DRAWN_KEYS = ('kind', 'level', 'excluded', 'side', 'definition', 'note', 'value', 'lo', 'hi', 'x', 'y',
                          'uncertainties')
+# What most papers say, filled in again by the page. (Every paper has a `date_kind`.)
+PAPER_DEFAULTS = {'role': 'data', 'date_kind': 'preprint'}
 UNREAD_PAPER_KEYS = ('date_quote', 'date_locator', 'result_text')
 CONVERSION_INPUTS_SHOWN = ('factor', 'mass')
 
@@ -1087,9 +1089,7 @@ def _pack_paper(paper: dict) -> dict:
         row = {k: v for k, v in source.items() if k != 'publisher' and (k not in own or v != own[k])}
         sources.append(row if len(row) > 1 else row['id'])
     row = {k: v for k, v in paper.items() if v is not None and k not in UNREAD_PAPER_KEYS}
-    if row.get('role') == 'data':
-        del row['role']
-    return {**row, 'sources': sources}
+    return {**{k: v for k, v in row.items() if PAPER_DEFAULTS.get(k) != v}, 'sources': sources}
 
 
 def _each_panel(bundle: dict, change) -> dict:
@@ -1118,7 +1118,7 @@ def unpack(bundle: dict) -> dict:
     papers = {}
     for slug, row in bundle['papers'].items():
         own = _own_source(row)
-        papers[slug] = {'role': 'data', **row, 'sources': [
+        papers[slug] = {**PAPER_DEFAULTS, **row, 'sources': [
             {**own, **(source if isinstance(source, dict) else {'id': source})} for source in row['sources']]}
 
     def filled(panel):

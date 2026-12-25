@@ -657,7 +657,7 @@ def test_a_name_without_a_record_leads_to_the_pages_it_names(atlas, drafts):
     """The point keeps its paper's name; the bundle names the pages and the pages name the plot."""
     index = drafts["plots/index.json"]
     paper = next(b for b in plot_bundles(drafts).values() if "e787-1997-kaon" in b["papers"])["papers"]["e787-1997-kaon"]
-    assert paper["experiment_id"] is None and paper["experiment_text"] == "E787"
+    assert paper.get("experiment_id") is None and paper["experiment_text"] == "E787"
     assert paper["experiment_pages"] == [{"id": "experiment:e949", "name": atlas.get("experiment:e949")["name"]}]
     # this experiment has no point of its own: only the pages named by the files can list the plot
     assert not any(m.get("experiment_id") == "experiment:cern-muon-g-2" for m in atlas.measurements.values())
