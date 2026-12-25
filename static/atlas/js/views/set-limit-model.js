@@ -137,7 +137,7 @@ export function held(key, value) {
   const n = typeof value === 'number' ? value : (/^\d{1,6}(\.\d{1,6})?$/.test(String(value)) ? Number(value) : NaN);
   if (!Number.isFinite(n)) return null;
   const [low, high] = RANGES[key];
-  const inside = Math.min(high, Math.max(low, n));
+  const inside = Number(Math.min(high, Math.max(low, n)).toFixed(6));   // what an address can hold
   return key === 'observed' ? Math.round(inside) : inside;
 }
 
@@ -147,6 +147,16 @@ export function scientific(value, digits = 2) {
   const [mantissa, power] = value.toExponential(digits - 1).split('e');
   const sup = String(Number(power)).replace(/./g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c] || '⁻');
   return `${mantissa} × 10${sup}`;
+}
+
+/** Why the one-bin sum and the paper differ. With nothing seen the chance of the data is
+ * exp(-rate x sum of exposure x efficiency) however the data are divided, so keeping the periods
+ * and momentum regions apart changes nothing and the background drops out: only the uncertainty on
+ * the efficiency and exposure, and the rounding, are left. */
+export function differenceReason(observed) {
+  return observed === 0
+    ? 'the paper also folds in the uncertainties (with no events seen, those on the efficiency and exposure), and prints its limit to two figures.'
+    : 'the paper also folds in the uncertainties, and keeps its data periods and momentum regions apart.';
 }
 
 /** How far the one-bin sum lands from the paper, in words. */

@@ -8,7 +8,7 @@ import * as state from '../state.js';
 import { accessDate, buildCsv, downloadFile } from '../research/files.js';
 import { bibtexEscape, bibtexVerbatim, citationFor } from '../research/bibtex.js';
 import {
-  INPUT_KEYS, RANGES, caseInputs, compute, differenceText, expectedBackground, expectedLifetime,
+  INPUT_KEYS, RANGES, caseInputs, compute, differenceReason, differenceText, expectedBackground, expectedLifetime,
   held, posterior, protonsPerKiloton, published, scientific,
 } from './set-limit-model.js';
 
@@ -74,6 +74,8 @@ export async function mount(ctx) {
   const channelOf = (row) => data.channels.find((c) => c.id === row.channel);
   const nameOf = (row) => `${row.label}, ${channelOf(row).label}`;
   const narrow = window.matchMedia('(max-width: 600px)');
+
+  const bestEfficiency = Math.max(...data.cases.map((c) => caseInputs(c).efficiency));
 
   let row;          // the published search the inputs started from
   let inputs;       // the four quantities now
@@ -186,7 +188,7 @@ export async function mount(ctx) {
     const withRate = curve(inputs.rate);
     const free = curve(0);
     const all = [...search.map((p) => p.paper), out.lifetime, ...free.map((p) => p[1]), ...withRate.map((p) => p[1])];
-    const yLow = Math.floor(Math.log10(Math.min(...all)));
+    const yLow = Math.floor(Math.log10(Math.min(...all)) - 0.15);   // room for the ring above the axis
     const yHigh = Math.ceil(Math.log10(Math.max(...all)) + 0.05);
     const y = (v) => H - B - ((H - B - T) * (Math.log10(v) - yLow)) / (yHigh - yLow);
     const path = (list) => list.map(([e, v], i) => `${i ? 'L' : 'M'}${x(e).toFixed(1)},${y(v).toFixed(1)}`).join('');
@@ -202,14 +204,16 @@ export async function mount(ctx) {
     }
     // Published points: a filled square with an arrow up (a lower limit) and its year. The years
     // go to the right and below, so that they stay off the curve that runs above them.
-    const marked = search.map((p) => {
+    // One that would run into the year before it stands to the right of its square instead.
+    const marked = search.map((p, i) => {
       const cx = x(p.inputs.exposure);
       const cy = y(p.paper);
+      const beside = i > 0 && cx - x(search[i - 1].inputs.exposure) < 36;
       return s('g', { class: 'sl-pub', 'data-case': p.c.id, 'data-value': String(p.paper) }, [
         s('line', { x1: cx, x2: cx, y1: cy, y2: cy - 16 }),
         s('path', { d: `M${cx - 4},${cy - 11}L${cx},${cy - 17}L${cx + 4},${cy - 11}` }),
         s('rect', { x: cx - 4.5, y: cy - 4.5, width: 9, height: 9 }),
-        s('text', { class: 'sl-small', x: cx + 2, y: cy + 19, 'text-anchor': 'middle' }, String(p.c.year)),
+        s('text', { class: 'sl-small', x: cx + (beside ? 13 : 2), y: cy + (beside ? (narrow.matches ? 5 : 12) : 19), 'text-anchor': beside ? 'start' : 'middle' }, String(p.c.year)),
       ]);
     });
     const mine = changedKeys().length > 0;
@@ -333,23 +337,23 @@ export async function mount(ctx) {
       f.range.setAttribute('aria-valuetext', `${plain(inputs[key])} ${QUANTITIES[key].unit}`);
     }
     const years = inputs.exposure / data.constants.fiducial_mass.value;
-    fields.exposure.note.textContent = `Like Super-Kamiokande\u2019s ${data.constants.fiducial_mass.value} kt inner volume watched for ${plain(years, 3)} years.`;
-    fields.efficiency.note.textContent = inputs.efficiency > 60
-      ? 'Above 60% is better than any of these searches: 8 of water\u2019s 10 protons sit in oxygen, where the pion is often lost.' : '';
+    fields.exposure.note.textContent = `Like Super-Kamiokande\u2019s ${data.constants.fiducial_mass.value} kt conventional fiducial volume watched for ${plain(years, 3)} years.`;
+    fields.efficiency.note.textContent = inputs.efficiency > bestEfficiency
+      ? `Higher than any of these searches reached (at most ${plain(bestEfficiency, 3)}%, averaged over its periods): 8 of water\u2019s 10 protons sit in oxygen, where the pion often interacts before it escapes.` : '';
     fields.rate.note.textContent = `${plain(out.background, 3)} background events expected in this exposure.`;
     fields.observed.note.textContent = '';
 
     badge.textContent = mine ? 'Your made-up experiment: not a real search' : `Published inputs of ${nameOf(row)}, added into one bin`;
     badge.classList.toggle('sl-made', mine);
     back.disabled = !mine;
-    ten.disabled = inputs.exposure >= RANGES.exposure[1];
+    ten.disabled = inputs.exposure * 10 > RANGES.exposure[1];   // a held value would not be ten times
     big.replaceChildren('τ/B > ', h('strong', {}, scientific(out.lifetime, 3)), ' years');
     big.dataset.value = String(out.lifetime);
     meaning.textContent = `At 90% confidence: if every proton decayed as ${channelOf(row).label}, the average proton would live at least this long.`;
     verdict.textContent = mine
       ? `For comparison, ${row.label} published ${scientific(row.published.value)} years.`
       : `${row.label} published ${scientific(row.published.value)} years. This one-bin sum is ${differenceText(own.lifetime, own.paper)}: `
-        + 'the paper also folds in the uncertainties, and keeps its data periods and momentum regions apart.';
+        + differenceReason(row.observed.value);
     warning.textContent = out.excess < 0.0013
       ? `${events(inputs.observed)} where ${plain(out.background, 3)} are expected is far more than chance gives (less than 1 time in 750). A real search would report an excess, not only a limit.`
       : (inputs.observed + 3 * Math.sqrt(out.background) < out.background
@@ -402,8 +406,16 @@ export async function mount(ctx) {
     const { link: at, accessed } = where();
     const made = changedKeys();
     const rows = [];
+    const from = (fact, how) => [fact.sources[0], paperOf(row.published.paper), how];
+    const inputSource = {
+      exposure: from(row.periods[0].exposure[0], 'sum of the published exposures of its data periods'),
+      efficiency: from(row.periods[0].efficiency[0], 'published efficiencies, momentum regions added, averaged by exposure'),
+      rate: from(row.background, 'published background divided by the exposure'),
+      observed: from(row.observed, row.observed.locator),
+    };
     for (const key of INPUT_KEYS) {
-      rows.push([made.includes(key) ? 'your input (made up)' : `input from ${row.label}`, QUANTITIES[key].label, inputs[key], QUANTITIES[key].unit]);
+      const start = [`input from ${row.label}`, QUANTITIES[key].label, inputs[key], QUANTITIES[key].unit, ...inputSource[key]];
+      rows.push(made.includes(key) ? ['your input (made up)', ...start.slice(1, 4), '', 'your own choice'] : start);
     }
     rows.push(['computed', 'background events expected', out.background, 'events'],
       ['computed', 'proton-years', out.protonYears, 'proton yr'],
@@ -413,11 +425,14 @@ export async function mount(ctx) {
       rows.push(['computed', `expected limit now, ${g.rate === 0 ? 'no background' : 'with your background'}`, g.now, 'yr'],
         ['computed', `expected limit at ten times the exposure, ${g.rate === 0 ? 'no background' : 'with your background'}`, g.then, 'yr']);
     }
+    for (const c of channelCases()) rows.push(['computed', `${c.label}: one-bin sum of its published inputs`, published(c, ppk).lifetime, 'yr']);
+    for (const made of rows) if (made[0] === 'computed') made.push('', 'computed on this page by HEP Atlas', 'from the inputs and published values in this file');
     const used = (name, fact, paper) => rows.push(['published', name, fact.value, fact.unit, fact.sources[0],
       paper || sources.byId?.[fact.sources[0]]?.title || '', fact.locator, fact.quote]);
     used('protons per gram of water, <Z/A>', data.constants.proton_fraction);
     used('Avogadro constant', data.constants.avogadro);
-    used('Super-Kamiokande inner fiducial mass', data.constants.fiducial_mass);
+    used('Super-Kamiokande conventional fiducial mass', data.constants.fiducial_mass);
+    used('unified (Feldman-Cousins) 90% limit for no events seen and no background', data.unified_zero);
     for (const c of channelCases()) {
       const paper = paperOf(c.published.paper);
       used(`${c.label}: published limit, ${channelOf(c).label}`, c.published, paper);
@@ -428,8 +443,11 @@ export async function mount(ctx) {
       used(`${c.label}: background expected`, c.background, paper);
       used(`${c.label}: candidates seen`, c.observed, paper);
     }
-    const method = data.method.formula;
-    rows.push(['method', 'counting limit', '', '', method.sources[0], sources.byId?.[method.sources[0]]?.title || '', method.locator, method.quote]);
+    const methods = { formula: 'counting limit', prior: 'flat prior', paper: 'method of the 2020 paper', oxygen: 'protons in oxygen', pion: 'pions in oxygen' };
+    for (const [key, name] of Object.entries(methods)) {
+      const fact = data.method[key];
+      rows.push(['method', name, '', '', fact.sources[0], sources.byId?.[fact.sources[0]]?.title || '', fact.locator, fact.quote]);
+    }
     return buildCsv({
       preamble: [
         'HEP Atlas: set the proton-lifetime limit yourself', `Link: ${at}`, `Data version: ${data.version}`, `Accessed: ${accessed}`,
@@ -445,7 +463,7 @@ export async function mount(ctx) {
   function sourceIds() {
     const ids = new Set(Object.values(data.constants).flatMap((f) => f.sources));
     for (const c of channelCases()) for (const id of [...c.published.sources, ...c.background.sources]) ids.add(id);
-    for (const id of data.method.formula.sources) ids.add(id);
+    for (const fact of [...Object.values(data.method), data.unified_zero]) for (const id of fact.sources) ids.add(id);
     return [...ids];
   }
   function citationList() {
@@ -502,7 +520,8 @@ export async function mount(ctx) {
     h('h3', { id: 'sl-left-head' }, 'What this leaves out'),
     h('ul', {}, [
       'Systematic uncertainties. The efficiency, background and exposure are treated as exactly known. The papers average the limit over their uncertainties, which mostly weakens it.',
-      'Separate bins. The papers keep each data period, and since 2016 two momentum regions, apart. Here all are added into one count, with the efficiency averaged by exposure.',
+      'Separate bins. The papers keep each data period, and since 2016 two momentum regions, apart. Here all are added into one count, with the efficiency averaged by exposure. With no events seen this changes nothing; with events seen it does.',
+      'The uncertainty of a large background. With many background events, how well their number is known limits a real search, and more exposure can gain less than shown here.',
       `The choice of method. This is the flat-prior (Bayesian) limit the Super-Kamiokande papers use. The frequentist \u201cunified\u201d interval of Feldman and Cousins gives ${data.unified_zero.value} rather than 2.30 decays for no events seen and no background.`,
       'Efficiency and background do not stay the same when a detector changes, or when the cuts do: here the four controls move independently.',
       'A limit is for one way of decaying. τ/B is the lifetime divided by the fraction of decays that go this way.',
@@ -532,6 +551,8 @@ export async function mount(ctx) {
       cite('The counting problem', data.method.formula), cite('The prior', data.method.prior), cite('What the 2020 paper did', data.method.paper),
       cite('Protons per gram of water', data.constants.proton_fraction), cite('Avogadro constant', data.constants.avogadro),
       cite('Fiducial mass', data.constants.fiducial_mass),
+      cite('Protons in oxygen', data.method.oxygen), cite('Pions in oxygen', data.method.pion),
+      cite('The unified interval for no events seen', data.unified_zero),
     ]),
     h('p', {}, 'The inputs of each search, as printed:'),
     h('ul', {}, data.cases.map((c) => h('li', {}, [`${nameOf(c)}: published limit `, h('q', {}, c.published.quote), '; background ', h('q', {}, c.background.quote),

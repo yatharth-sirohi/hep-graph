@@ -85,7 +85,8 @@ console.log(JSON.stringify({
   typed: m.compute({ exposure: 100, efficiency: 50, rate: 0, observed: 0 }, ppk),
   area: (() => { let sum = 0; for (let i = 0; i < 40000; i += 1) sum += m.posterior((i + 0.5) / 1000, 1, 0.94) / 1000; return sum; })(),
   held: [m.held('exposure', '1e9'), m.held('exposure', 0.2), m.held('efficiency', '37.5'), m.held('observed', 2.6),
-    m.held('rate', 'x'), m.held('rate', '999')],
+    m.held('rate', 'x'), m.held('rate', '999'), m.held('exposure', 1.005 * 10)],
+  reasons: [0, 1].map((n) => m.differenceReason(n)),
   words: [m.scientific(2.459e34), m.differenceText(2.459e34, 2.4e34), m.differenceText(1.577, 1.6)],
 }));
 """
@@ -136,6 +137,28 @@ def test_each_published_search_is_reproduced(out: dict) -> None:
         assert abs(off) < (0.03 if "2020" in key else 0.12), key
 
 
+def _by_hand(bins: list[tuple[float, float, int]]) -> float:
+    """The 90% limit on the total signal, by summing the flat-prior posterior of separate bins
+    (share of the signal, background, events seen)."""
+    step = 0.001
+    density = [math.prod((s * f + b) ** n * math.exp(-s * f) for f, b, n in bins) for s in (step * (i + 0.5) for i in range(40000))]
+    total, running = math.fsum(density), 0.0
+    for i, value in enumerate(density):
+        running += value
+        if running >= 0.9 * total:
+            return step * (i + 1)
+    raise AssertionError("no limit")
+
+
+def test_the_page_says_truly_why_the_paper_differs(out: dict) -> None:
+    # Nothing seen: dividing the data into bins changes nothing, so the page must not blame it.
+    assert _by_hand([(0.45, 0.02, 0), (0.55, 0.57, 0)]) == pytest.approx(math.log(10), abs=0.002)
+    # One seen in the cleaner bin: it does.
+    assert abs(_by_hand([(0.45, 0.02, 1), (0.55, 0.92, 0)]) - _limit(1, 0.94)) > 0.1
+    nothing, some = out["reasons"]
+    assert "apart" not in nothing and "uncertainties" in nothing and "apart" in some
+
+
 def test_ten_times_the_exposure(out: dict) -> None:
     free, sk, noisy = out["gain"]
     assert free == pytest.approx(10, rel=1e-9)
@@ -143,7 +166,7 @@ def test_ten_times_the_exposure(out: dict) -> None:
     assert out["expected"][:2] == pytest.approx([_expected(0.59), _expected(5.9)], rel=1e-6)
     assert out["expected"][2] == pytest.approx(_expected(101), rel=0.005)  # the bell-curve shortcut
     assert out["typed"]["lifetime"] == pytest.approx(100 * PPK * 0.5 / math.log(10), rel=1e-9)
-    assert out["held"] == [None, 1, 37.5, 3, None, 20]
+    assert out["held"] == [None, 1, 37.5, 3, None, 20, 10.05]
     assert out["words"] == ["2.5 × 10³⁴", "2% higher", "1% lower"]
 
 

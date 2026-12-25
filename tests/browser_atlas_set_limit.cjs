@@ -68,7 +68,7 @@ const ROUTE = '/atlas/view/set-limit';
     assert.equal(await value(page, '#sl-observed'), '0');
     near(await limit(page), 2.459e34, 0.002, 'the 2020 sum');
     near(await limit(page), 2.4e34, 0.03, 'the paper');
-    assert.match(await text(page, '#sl-verdict'), /published 2\.4 × 10³⁴ years\. This one-bin sum is 2% higher/);
+    assert.match(await text(page, '#sl-verdict'), /published 2\.4 × 10³⁴ years\. This one-bin sum is 2% higher: .*with no events seen, those on the efficiency/);
     assert.match(await text(page, '#sl-badge'), /^Published inputs/);
     assert.equal(await page.locator('#sl-chart .sl-pub').count(), 4);
     assert.equal(await page.locator('#sl-published tbody tr').count(), 5);
@@ -115,6 +115,7 @@ const ROUTE = '/atlas/view/set-limit';
     assert.equal(await value(page, '#sl-exposure'), '4507');
     near(await limit(page), 10 * start, 1e-6, 'nothing seen: ten times');
     assert.match(await text(page, '#sl-ten-words'), /Here it is 3\.\d/);
+    assert.ok(await page.locator('#sl-ten').isDisabled(), 'ten times more would leave the range');
   });
 
   await record('the address restores the state', async (open) => {
@@ -147,12 +148,14 @@ const ROUTE = '/atlas/view/set-limit';
     assert.ok(lines.includes('what,name,value,unit,source id,paper,where in the source,quote'));
     assert.equal(lines.filter((l) => l.startsWith('your input (made up),')).length, 1);
     assert.equal(lines.filter((l) => l.startsWith('input from Super-Kamiokande 2020,')).length, 3);
-    assert.equal(lines.filter((l) => l.startsWith('computed,')).length, 8);
-    // 3 constants; for p -> e+ pi0: per search 1 limit, 1 background, 1 count, and its periods.
+    assert.equal(lines.filter((l) => l.startsWith('computed,')).length, 8 + 4);   // and the one-bin sum of each search
+    // 3 constants and the unified limit; for p -> e+ pi0: per search 1 limit, 1 background, 1 count, and its periods.
     const periodValues = (1 + 1) + (2 + 2) + 4 * (1 + 2) + 4 * (2 + 2);
-    assert.equal(lines.filter((l) => l.startsWith('published,')).length, 3 + 4 * 3 + periodValues);
+    assert.equal(lines.filter((l) => l.startsWith('published,')).length, 4 + 4 * 3 + periodValues);
+    for (const line of lines.filter((l) => l.startsWith('input from '))) assert.match(line, /,src:[a-z0-9-]+,/, line);
+    assert.equal(lines.filter((l) => l.startsWith('method,')).length, 5);
     for (const line of lines.filter((l) => l.startsWith('published,'))) assert.match(line, /,src:[a-z0-9-]+,/, line);
-    assert.match(csv.body, /90% lower limit on lifetime\/branching fraction, p → e⁺π⁰",?|90% lower limit/);
+    assert.match(csv.body, /90% lower limit on lifetime\/branching fraction, p → e⁺π⁰/);
     assert.match(csv.body, /2\.4 \\times 10\^\{34\}/);
     const bib = await get('#sl-bib');
     for (const id of ['hep-ex/9806014', '0903.0676', '1610.03597', '2010.16098', 'rpp2026-rev-statistics']) assert.ok(bib.body.includes(id), id);
