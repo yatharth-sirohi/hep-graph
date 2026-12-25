@@ -100,7 +100,8 @@ const RULES = [
   { shape: 'cylinder-v', width: 'diameter', height: 'height' },
   { shape: 'cylinder-v', width: 'tank_diameter', height: 'tank_height', part: 'tank' },
   { shape: 'box', width: 'cryostat_length', height: 'cryostat_height', part: 'cryostat' },
-  { shape: 'box', width: 'cryostat_width', height: 'cryostat_height', part: 'cryostat' },
+  // a cryostat recorded without a length is a round one: its width is its diameter
+  { shape: 'cylinder-v', width: 'cryostat_width', height: 'cryostat_height', part: 'cryostat' },
   // a scintillator vessel recorded as its diameter and its height (a detector with a water
   // tank round a central detector records the tank's diameter too, and matched above)
   { shape: 'cylinder-v', width: 'central_detector_diameter', height: 'tank_height', part: 'vessel' },
@@ -117,8 +118,8 @@ export const PARTS = {
   'detector:c-4': 'water shield',
   'detector:cdms-i': 'layered shield',
   'detector:cmd-3': 'iron yoke, 2001 design',
-  'detector:cuore': 'cryostat’s outer vessel',
-  'detector:cupid': 'CUORE’s cryostat',
+  'detector:cuore': 'copper outer vessel of the cryostat',
+  'detector:cupid': 'copper outer vessel of CUORE’s cryostat',
   'detector:darkside-lowmass': 'inside of the argon cryostat',
   'detector:dmradio': 'vacuum chamber (50L)',
   'detector:heidelberg-moscow-detector': 'common shield',
@@ -127,8 +128,8 @@ export const PARTS = {
   'detector:l3': 'magnet',
   'detector:miniclean': 'water shield tank',
   'detector:neutrino-4-detector': 'shielding cabin',
-  'detector:next-100': 'pressure vessel',
-  'detector:next-white': 'pressure vessel',
+  'detector:next-100': 'pressure vessel without its ends',
+  'detector:next-white': 'pressure vessel without its ends',
   'detector:prospect-antineutrino-detector': 'inside of its tank',
   'detector:sphenix': 'outer hadron calorimeter',
   'detector:stcf': 'barrel muon detector',

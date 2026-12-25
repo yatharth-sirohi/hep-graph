@@ -278,6 +278,8 @@ def test_lineup_says_what_an_outer_structure_size_is_of(real: dict) -> None:
     assert drawn["belle"]["part"] == "barrel iron yoke"
     assert drawn["juno-tao-detector"]["part"] == "central detector"
     assert drawn["cuore"]["shape"] == "cylinder-v"
+    for slug in ("bicep3", "darkside-lowmass"):  # round cryostats, recorded by their diameter
+        assert (drawn[slug]["shape"], drawn[slug]["width"]) == ("cylinder-v", "cryostat_width")
 
 
 def test_a_derived_size_says_so_and_matches_the_models_radius() -> None:
