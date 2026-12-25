@@ -53,7 +53,7 @@ console.log(JSON.stringify({
   atHighest: m.warnings(p, at({ pileup: 61 })), overHighest: m.warnings(p, at({ pileup: 62 })),
   slider: [0, 500, 1000].map((v) => m.sliderToLog(p, v)), back: m.logToSlider(p, m.sliderToLog(p, 500)),
   csv, bib: m.bibtexText(facts, sources), cite: m.citationText(facts, sources, { link: 'L', accessed: 'A' }),
-  counted: [m.count(1, 'bunch', 'bunches'), m.count(2500, 'bunch', 'bunches')],
+  counted: [m.counted(1, 'bunch', 'bunches'), m.counted(2500, 'bunch', 'bunches')],
   words: [m.fmtTime(25e-9), m.fmtTime(8.8925e-5), m.fmtTime(1), m.fmt(28113625), m.fmt(9371.2), m.fmt(0.2667)],
 }));
 """
@@ -128,6 +128,8 @@ def test_the_controls_stay_inside_their_ends(out: dict) -> None:
     # one bunch: fewer crossings than either trigger level takes, so nothing is kept twice
     assert out["few"]["l1"] == pytest.approx(TURNS) and out["few"]["hlt"] == pytest.approx(3000)
     assert any("few bunches" in w for w in out["fewWarn"])
+    # ... and the page does not then also say that the rates stay the published ones
+    assert not any("stay the published" in w for w in out["fewWarn"])
     assert len(out["highWarn"]) == 3 and out["plainWarn"] == []
     # the pile-up warning starts above the sourced figure of the data file, not before
     assert _v("pileup_highest") == 61

@@ -10,7 +10,7 @@ import { accessDate, downloadFile, fileName } from '../research/files.js';
 import { pathLength, pointAt, ringPath, toMetres } from './ride-model.js';
 import {
   EXPERIMENTS, PILEUP_MAX, PILEUP_MIN, SCREEN_SECONDS, SLIDER_STEPS, STOPS,
-  bibtexText, citationText, count, csvText, defaults, factName, fmt, fmtTime, inWindow, logToSlider, machine, oneIn,
+  bibtexText, citationText, counted, csvText, defaults, factName, fmt, fmtTime, inWindow, logToSlider, machine, oneIn,
   published, rates, settings, sliderToLog, sourceIds, warnings,
 } from './one-second-model.js';
 
@@ -234,7 +234,7 @@ export async function mount(ctx) {
         }
         near = { a: bunch(0), b: bunch(1), marks, mid };
         panel.append(marks,
-          s('text', { class: 'os-small', x: mid[0], y: Y + 230, 'text-anchor': 'middle' }, `${count(now.pileup, 'collision', 'collisions')} in this crossing (the crosses)`),
+          s('text', { class: 'os-small', x: mid[0], y: Y + 230, 'text-anchor': 'middle' }, `${counted(now.pileup, 'collision', 'collisions')} in this crossing (the crosses)`),
           s('text', { class: 'os-small', x: mid[0], y: Y + 250, 'text-anchor': 'middle' }, `${fmt(p.protons)} protons in each bunch`),
           s('text', { class: 'os-small', x: mid[0], y: Y + 270, 'text-anchor': 'middle' }, 'sizes and places are made up'));
       } else {
@@ -322,7 +322,7 @@ export async function mount(ctx) {
         + `In one second it does this ${fmt(m.turns)} times. In this one turn, bunches cross ${fmt(w.crossings)} times at ${exp}.`;
     }
     if (now.window === 'crossing') {
-      return `${fmtTime(w.seconds)}: the time from one bunch to the next. A proton moves ${fmt(w.metres)} m. One crossing holds on average ${count(now.pileup, 'proton\u2013proton collision', 'proton\u2013proton collisions')}. `
+      return `${fmtTime(w.seconds)}: the time from one bunch to the next. A proton moves ${fmt(w.metres)} m. One crossing holds on average ${counted(now.pileup, 'proton\u2013proton collision', 'proton\u2013proton collisions')}. `
         + `Because of the gaps in the beam, only ${fmt(r.crossing * w.seconds)} crossings happen in an average ${fmtTime(w.seconds)}. ${exp} keeps one crossing in ${fmt(n.kept)}.`;
     }
     if (now.window === 'kept') {
@@ -415,7 +415,7 @@ export async function mount(ctx) {
       `CMS also stores ${data.facts.cms_scouting.display} of \u201cscouting\u201d events, not counted here as kept: only what the trigger itself reconstructed is saved, not the raw data.`,
       `The pile-up starts at the ${fmt(p.pileup)} that ATLAS expected, for CMS too.`,
       'A kept event is the whole record of one crossing, with all its collisions, not one collision.',
-      'The drawing: dots are not single bunches, the two beams are drawn on one line, the close-up is not to scale, and which squares are marked is made up.',
+      'The drawing: the large dot follows one proton, the small dots are not single bunches, the two beams are drawn on one line, the close-up is not to scale, and which squares are marked is made up.',
       'These are the machine\u2019s figures for Run 3, which ended in 2026.',
     ].map((text) => h('li', {}, text))),
   ]);
@@ -474,13 +474,13 @@ export async function mount(ctx) {
     for (const [i, key] of Object.keys(STOPS).entries()) stopButtons[i].setAttribute('aria-pressed', String(now.window === key));
     windowRow.input.value = String(logToSlider(p, Math.log10(w.seconds)));
     windowRow.value.textContent = fmtTime(w.seconds);
-    windowRow.input.setAttribute('aria-valuetext', `${fmtTime(w.seconds)}: ${count(w.turns, 'turn', 'turns')}, ${fmt(w.crossings)} crossings`);
+    windowRow.input.setAttribute('aria-valuetext', `${fmtTime(w.seconds)}: ${counted(w.turns, 'turn', 'turns')}, ${fmt(w.crossings)} crossings`);
     bunchRow.input.value = String(now.bunches);
-    bunchRow.value.textContent = count(now.bunches, 'bunch', 'bunches');
-    bunchRow.input.setAttribute('aria-valuetext', `${count(now.bunches, 'bunch', 'bunches')} in each beam`);
+    bunchRow.value.textContent = counted(now.bunches, 'bunch', 'bunches');
+    bunchRow.input.setAttribute('aria-valuetext', `${counted(now.bunches, 'bunch', 'bunches')} in each beam`);
     pileRow.input.value = String(now.pileup);
-    pileRow.value.textContent = count(now.pileup, 'collision', 'collisions');
-    pileRow.input.setAttribute('aria-valuetext', `${count(now.pileup, 'collision', 'collisions')} per crossing`);
+    pileRow.value.textContent = counted(now.pileup, 'collision', 'collisions');
+    pileRow.input.setAttribute('aria-valuetext', `${counted(now.pileup, 'collision', 'collisions')} per crossing`);
     experiment.value = now.exp;
     host.exportChanged();
   }

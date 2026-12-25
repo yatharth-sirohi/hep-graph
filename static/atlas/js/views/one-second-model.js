@@ -151,12 +151,12 @@ export function warnings(p, s) {
     out.push('With so few bunches there are fewer crossings than the first trigger level can accept, so it is shown taking all of them. A real trigger menu would be changed to suit.');
   }
   if (s.bunches > p.bunches * 1.1) {
-    out.push(`More than about ${fmt(p.bunches)} bunches is beyond what the page's source gives for the LHC. ${fmt(m.slots)} is every ${fmt(p.spacing * 1e9)} ns place in the ring with no gaps; the real filling needs gaps.`);
+    out.push(`More than about ${fmt(p.bunches)} bunches is beyond what the page’s source gives for the LHC. ${fmt(m.slots)} is every ${fmt(p.spacing * 1e9)} ns place in the ring with no gaps; the real filling needs gaps.`);
   }
   if (s.pileup > p.pileupHighest) {
     out.push(`A pile-up above ${fmt(p.pileupHighest)} is higher than the page’s sources report for Run 3. The trigger rates shown do not change with it, as a real trigger’s thresholds would.`);
   }
-  if (s.bunches !== p.bunches || s.pileup !== p.pileup) {
+  if (r.crossing >= r.l1Published && (s.bunches !== p.bunches || s.pileup !== p.pileup)) {
     out.push('The trigger rates stay the published ones when you change the bunches or the pile-up: they are set by what the electronics and computers can take, not worked out from the collisions.');
   }
   return out;
@@ -174,7 +174,7 @@ export function fmt(n) {
 const trim = (n) => Number(n.toPrecision(3)).toLocaleString('en-US');
 
 /** `1 bunch`, `2,500 bunches`. */
-export const count = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
+export const counted = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
 
 /** Seconds in the unit that suits them. */
 export function fmtTime(t) {
