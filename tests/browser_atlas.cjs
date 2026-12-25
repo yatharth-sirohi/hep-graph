@@ -3478,7 +3478,7 @@ async function openResultsControls(page) {
       await page.locator("#detail-panel h2").waitFor();
       const value = await page.evaluate(() => [...document.querySelectorAll("#detail-panel .kv-row")]
         .find((r) => r.querySelector("dt").textContent.trim() === "Upper limit")?.querySelector("dd").textContent.replace(/\s+/g, " ").trim());
-      assert.equal(value, "< 0.81 × 10⁻³⁹ cm² (90% CL)");
+      assert.equal(value, "< 0.81 × 10⁻³⁹ cm² (90% CL, at 5 GeV/c²)");
     });
   }
 

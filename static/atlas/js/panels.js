@@ -156,6 +156,13 @@ function quantityReadable(quantity) {
   return readableText(display);
 }
 
+/** The row name over a result's number: a limit is never just a "Key value". */
+function foundLabel(result) {
+  const named = result.key_value_text ? null : keyValueName(result);
+  if (named) return named[0].toUpperCase() + named.slice(1);
+  return result.result_type === 'limit' && result.key_value_text ? 'Limit' : 'Key value';
+}
+
 function keyValueList(pairs) {
   const rows = pairs.filter(([, value]) => value != null && value !== '');
   if (!rows.length) return null;
@@ -1685,8 +1692,7 @@ async function renderResult(id) {
     // the panel shows the readable form, as it does for the quote.
     ['Significance', result.significance ? readableText(String(result.significance)) : result.significance],
     // A sentence when the paper gives one; otherwise the sourced number itself.
-    result.key_value_text ? ['Key value', readableText(result.key_value_text)]
-      : [(keyValueName(result) || 'key value').replace(/^./, (c) => c.toUpperCase()), quantityReadable(result.key_value)],
+    [foundLabel(result), result.key_value_text ? readableText(result.key_value_text) : quantityReadable(result.key_value)],
     [titleCase(result.date_kind) || 'Date', fmtDate(result.date)],
   ]);
   if (facts) frag.appendChild(h('div', { class: 'result-found' }, [h('p', { class: 'result-found-title' }, 'What was found'), facts]));

@@ -199,8 +199,8 @@ export function experimentName(experiment) {
   const names = [experiment.name, ...(experiment.aliases || [])].filter((name) => name && name.length <= 16);
   return names[0] || (/\(([^)]{2,16})\)\s*$/.exec(experiment.name || '') || [])[1] || 'its experiment';
 }
-/** What a result's headline number is, in words. A mass is said where the result's own name says
- * the quoted energy is one; many values are limits, so only one with an error is called measured. */
+/** What a result's headline number is, in words. A limit is called one. A mass is said where the result's own name says
+ * the quoted energy is one; only a value with an error is called measured. */
 function measuredWhat(r) {
   const kv = r.key_value || {};
   const named = keyValueName(r);
@@ -451,7 +451,7 @@ const BY_TYPE = {
     const onTopic = topic ? (j.resultsByTopic.get(topic.id) || []).length : 0;
     const topicName = topic && (topic.name.length <= 30 ? lower(topic.name) : 'this topic');
     const significance = /^\W*\d[\d.]*\s*σ/.test(r.significance || '') ? sourced('significance', 'significance', r.significance, '/significance') : null;
-    // Many key values are limits: only one quoted with an error is called measured.
+    // Many key values are limits: the label says which side they bound (measuredWhat).
     const kv = r.key_value;
     const value = sourced('key_value', measuredWhat(r), kv, '/key_value', {}, { keepUnit: true });
     const repeats = value && significance && `${value.figure}${value.unit}` === `${significance.figure}${significance.unit}`;

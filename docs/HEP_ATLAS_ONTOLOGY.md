@@ -1329,6 +1329,16 @@ the collaboration's formation year and ≤ `as_of`, and labels this as
 `publication` (External reference), `official_url` (**S**), `hepdata`
 (url|null), `sources`.
 
+A `key_value` that is a limit says so in its own `display`: it begins with
+`<` or `>` (or words it, "excluded below"), followed where the source states
+them by the confidence level and the mass it holds at ("< 3.4 x 10^-44 cm^2
+(90% CL, at 55 GeV/c²)"). Cards and panels read the side from that wording
+(`model.js` `boundOf`) and label the number "upper limit" or "lower limit".
+A number of a limit paper that is not itself a limit (a detector's threshold)
+carries a `label` that names it, and cards and panels use that label instead.
+The validator (`limit-shown-bare`) and `tests/test_atlas_card_facts.py` reject
+a limit result with a bare number.
+
 The validator rejects a `discovery` whose `significance` note does not
 exist; the scientific reviewer rejects a `discovery` whose source says
 "evidence".

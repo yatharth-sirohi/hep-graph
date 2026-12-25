@@ -90,8 +90,9 @@ def test_limits_carry_the_level_and_the_corrections_of_their_papers() -> None:
         "newage-0-3a-first-underground-2010", "newsdm-first-directional-emulsion-limit-2023", "pico-60-c3f8-2017",
         "pico-60-c3f8-complete-exposure-2019", "xenon10-light-dark-matter-2011", "simple-phase-ii-final-2012")}
     assert list(shown.values()) == [
-        "< 5400 pb (90% CL)", "< 1.3 x 10^-28 cm^2 (95% CL)", "< 3.4 x 10^-41 cm^2 (90% CL)",
-        "< 2.5 x 10^-41 cm^2 (90% CL)", "< 3.5 x 10^-42 cm^2 (90% CL, later corrected)", "< 5.7 x 10^-3 pb"]
+        "< 5400 pb (90% CL, at 150 GeV/c²)", "< 1.3 x 10^-28 cm^2 (95% CL, at 10 GeV/c²)",
+        "< 3.4 x 10^-41 cm^2 (90% CL, at 30 GeV/c²)", "< 2.5 x 10^-41 cm^2 (90% CL, at 25 GeV)",
+        "< 3.5 x 10^-42 cm^2 (90% CL, at 8 GeV, later corrected)", "< 5.7 x 10^-3 pb (at 35 GeV/c²)"]
     assert "weaker" in record("results", "xenon10-light-dark-matter-2011")["summary"]["plain"]
 
 
