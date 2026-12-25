@@ -831,3 +831,9 @@ sentence below the first screen on most records; a detector's panel does not sho
 published size, which stays on the model page; on maps, "Follow the proton" and the legend start open;
 the sterile-neutrino electron panel's minimum was lowered from 14 points to 11; Daya Bay, the ESSnuSB far
 detector and Jinping count as whole detectors in the outline count (128 with them, 125 without).
+
+## Landing review, 25 December
+
+- ATLAS model at 360x780, "Cut open" off: about six long black lines on the closed outer muon barrel, apparently barrel toroid coil edges showing through (cause not traced; try tighter camera near and far planes or less depth bias on edge lines); evidence: seen at 360 wide, not at 1440 or 1920; size: small.
+- IceCube model, DeepCore layer: the text reads as if DeepCore were its eight strings only; add that it also uses the seven standard strings around them, drawn with the main array; evidence: arXiv:1612.05093, section 1.1.2; size: one sentence.
+- Walk-in view of string arrays (IceCube): says "You are facing the In-ice array, 78 primary strings" while the viewer is inside the array, at 0, 30 and 60 on the slider, with a capital mid-sentence; say "You are inside the in-ice array" within its outline and depth range and lower-case the first letter; evidence: walk-in screenshots at 1440; size: small code change.
