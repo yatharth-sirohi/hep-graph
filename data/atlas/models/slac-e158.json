@@ -1,0 +1,86 @@
+{
+  "configuration": {
+    "sources": [
+      "src:hadron2-e158-parity-moller-arxiv-2003"
+    ],
+    "text": "One part, not the whole detector: E158's primary calorimeter. The target, spectrometer magnets and other detectors are not drawn."
+  },
+  "detector_id": "detector:slac-e158",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the calorimeter"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "25 cm",
+          "locator": "arXiv:hep-ex/0312035, description of the calorimeter",
+          "note": "Length of the primary calorimeter.",
+          "quote": "a 25 cm long cylindrical structure with a 15(35) cm inner(outer) radius",
+          "sources": [
+            "src:hadron2-e158-parity-moller-arxiv-2003"
+          ],
+          "unit": "cm",
+          "value": 25,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "15 cm",
+          "locator": "arXiv:hep-ex/0312035, description of the calorimeter",
+          "note": "Inner radius of the primary calorimeter.",
+          "quote": "a 25 cm long cylindrical structure with a 15(35) cm inner(outer) radius",
+          "sources": [
+            "src:hadron2-e158-parity-moller-arxiv-2003"
+          ],
+          "unit": "cm",
+          "value": 15,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "35 cm",
+          "locator": "arXiv:hep-ex/0312035, description of the calorimeter",
+          "note": "Outer radius of the primary calorimeter.",
+          "quote": "a 25 cm long cylindrical structure with a 15(35) cm inner(outer) radius",
+          "sources": [
+            "src:hadron2-e158-parity-moller-arxiv-2003"
+          ],
+          "unit": "cm",
+          "value": 35,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "outline",
+      "name": "Main calorimeter ring",
+      "role": "em_calorimeter",
+      "shape": "tube",
+      "what": "A ring of copper plates with layers of fused-silica fibres between them, which catches the scattered electrons and gives off Cherenkov light."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Liquid-hydrogen target and spectrometer magnets",
+      "reason": "They stand far upstream; no overall size of the set-up is printed."
+    },
+    {
+      "name": "Other detectors behind and beside it",
+      "reason": "This outline shows the main calorimeter only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "slac-e158",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

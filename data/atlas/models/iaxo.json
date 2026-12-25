@@ -1,0 +1,51 @@
+{
+  "configuration": {
+    "sources": [
+      "src:iaxo-conceptual-design-2014"
+    ],
+    "text": "The magnet system of the full IAXO as proposed in the 2014 conceptual design. The smaller BabyIAXO is not drawn."
+  },
+  "detector_id": "detector:iaxo",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the magnet"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "from_spec": "main_spectrometer_diameter"
+        },
+        "length": {
+          "from_spec": "main_spectrometer_length"
+        }
+      },
+      "id": "outline",
+      "name": "Toroid magnet system",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A large superconducting magnet with eight bores: axions from the Sun may turn into X-rays in its field."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "X-ray optics and detectors",
+      "reason": "They sit at the ends of the magnet; this outline shows the magnet only."
+    },
+    {
+      "name": "Support and tracking platform",
+      "reason": "No sizes are drawn for it here."
+    },
+    {
+      "name": "BabyIAXO",
+      "reason": "A separate, smaller magnet and telescope."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "iaxo",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

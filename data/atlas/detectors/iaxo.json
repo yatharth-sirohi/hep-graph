@@ -37,14 +37,46 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:axions-iaxo-official-site",
-    "src:axions-iaxo-strategy-2025"
+    "src:axions-iaxo-strategy-2025",
+    "src:iaxo-conceptual-design-2014"
   ],
-  "specs": {},
+  "specs": {
+    "main_spectrometer_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "5.2 m",
+      "locator": "arXiv:1401.3233, section on the magnet",
+      "note": "Magnet system of the full IAXO as designed in 2014, not of BabyIAXO.",
+      "quote": "The innovative magnet system is sized 5.2 m in diameter and 25 m in length.",
+      "sources": [
+        "src:iaxo-conceptual-design-2014"
+      ],
+      "unit": "m",
+      "value": 5.2,
+      "verified_at": "2026-12-22"
+    },
+    "main_spectrometer_length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "25 m",
+      "locator": "arXiv:1401.3233, section on the magnet",
+      "note": "Magnet system of the full IAXO as designed in 2014, not of BabyIAXO.",
+      "quote": "The innovative magnet system is sized 5.2 m in diameter and 25 m in length.",
+      "sources": [
+        "src:iaxo-conceptual-design-2014"
+      ],
+      "unit": "m",
+      "value": 25,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "construction",
   "subsystems": [],
   "summary": {
     "plain": "A design that aims a large magnet at the Sun to catch faint signals from hypothetical particles called axions; a smaller version is being built.",
-    "technical": "Purpose-built axion helioscope hardware (double-bore toroidal magnet for full IAXO; a smaller toroidal magnet for the BabyIAXO prototype) with X-ray optics and detectors, currently under construction (BabyIAXO stage) at DESY."
+    "technical": "Purpose-built axion helioscope hardware (toroidal magnet with eight bores for full IAXO; a smaller magnet with two bores for the BabyIAXO prototype) with X-ray optics and detectors, currently under construction (BabyIAXO stage) at DESY."
   },
   "technology": {
     "confidence": "verified",
@@ -53,7 +85,7 @@
       "src:axions-iaxo-official-site",
       "src:axions-iaxo-strategy-2025"
     ],
-    "value": "Axion helioscope: a purpose-built double-bore (IAXO) / toroidal (BabyIAXO) superconducting magnet tracking the Sun, coupled to X-ray focusing optics and low-background X-ray detectors, scaling up the CAST technique.",
+    "value": "Axion helioscope: a purpose-built superconducting magnet tracking the Sun (a toroid with eight bores for IAXO, two bores for BabyIAXO), coupled to X-ray focusing optics and low-background X-ray detectors, scaling up the CAST technique.",
     "verified_at": "2026-09-17"
   },
   "technology_class": "helioscope",

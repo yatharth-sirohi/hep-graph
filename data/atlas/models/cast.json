@@ -1,0 +1,72 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cast-results-2007-arxiv",
+      "src:cast-magnet-proposal-1999"
+    ],
+    "text": "One part, not the whole detector: one of the two parallel pipes through CAST's decommissioned LHC prototype magnet."
+  },
+  "detector_id": "detector:cast",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the pipe"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "42.5 mm",
+          "locator": "arXiv:astro-ph/9801176, section on the magnet",
+          "note": "Aperture of one cold bore of the LHC prototype magnet.",
+          "quote": "They have straight cold bores of 42.5 mm aperture.",
+          "sources": [
+            "src:cast-magnet-proposal-1999"
+          ],
+          "unit": "mm",
+          "value": 42.5,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "9.26 m",
+          "locator": "arXiv:hep-ex/0702006, section 3",
+          "note": "Length of the magnetised pipes.",
+          "quote": "in the interior of two parallel pipes of length L = 9.26 m",
+          "sources": [
+            "src:cast-results-2007-arxiv"
+          ],
+          "unit": "m",
+          "value": 9.26,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "outline",
+      "name": "One of the two magnet pipes",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "Inside this pipe the magnetic field may turn axions from the Sun into X-rays."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The second pipe",
+      "reason": "The two are alike; the distance between them is not sourced here."
+    },
+    {
+      "name": "Magnet cryostat, platform and X-ray detectors",
+      "reason": "No outer width is printed in the papers read."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "cast",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

@@ -1,0 +1,73 @@
+{
+  "configuration": {
+    "sources": [
+      "src:precision-2-e34-new-approach-arxiv-1901-03047"
+    ],
+    "text": "One part, not the whole detector: the muon storage magnet as designed. It is drawn round, though its real outline has flat sides. The muon source and accelerator are not drawn."
+  },
+  "detector_id": "detector:jparc-muon-g-2-edm",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the magnet"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.56 m",
+          "locator": "arXiv:1901.03047, Figure 8 (muon storage magnet)",
+          "note": "Label on the drawing: the width of the magnet; drawn round.",
+          "sources": [
+            "src:precision-2-e34-new-approach-arxiv-1901-03047"
+          ],
+          "unit": "m",
+          "value": 3.56,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.73 m",
+          "locator": "arXiv:1901.03047, Figure 8 (muon storage magnet)",
+          "note": "Label on the drawing: the height of the magnet.",
+          "sources": [
+            "src:precision-2-e34-new-approach-arxiv-1901-03047"
+          ],
+          "unit": "m",
+          "value": 3.73,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "outline",
+      "name": "Muon storage magnet",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A solenoid magnet in which the muons circle while a tracker inside follows the positrons from their decays."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Muon source and linear accelerator",
+      "reason": "This outline shows the storage magnet only."
+    },
+    {
+      "name": "Positron tracker",
+      "reason": "It sits inside the magnet."
+    },
+    {
+      "name": "Cold box and connection pipe",
+      "reason": "They stand beside the magnet."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "jparc-muon-g-2-edm",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}
