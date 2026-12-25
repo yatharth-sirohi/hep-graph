@@ -230,6 +230,13 @@ export const VIEWS = {
     load: () => import('./powers.js'),
     readsYear: false,
   },
+  // ---- half-life to neutrino mass: /atlas/view/half-life-to-mass (views/half-life-to-mass.js)
+  'half-life-to-mass': {
+    title: 'From a half-life limit to a neutrino mass',
+    load: () => import('./half-life-to-mass.js'),
+    readsYear: false,
+    pageTitle: (arg) => (arg ? null : 'From a half-life limit to a neutrino mass'),
+  },
   // ---- watch a discovery grow: /atlas/view/discovery/higgs (views/discovery.js)
   discovery: {
     title: 'Watch a discovery grow',

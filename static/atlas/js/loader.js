@@ -404,6 +404,12 @@ export async function getDiscovery() {
   return fetchJSON('models/discovery-higgs.json');
 }
 
+// ---- half-life to neutrino mass (views/half-life-to-mass.js, A52): matrix elements and published cases
+export async function getHalfLife() {
+  if (!(await isBundleListed('models/half-life-to-mass.json'))) throw new Error('this Atlas data has no half-life figures');
+  return fetchJSON('models/half-life-to-mass.json');
+}
+
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------
 export async function getScaleStops() {
   if (!(await isBundleListed('models/powers-of-ten.json'))) throw new Error('this Atlas data has no lengths to zoom through');

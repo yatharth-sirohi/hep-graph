@@ -188,3 +188,34 @@ test('download rows: inputs, outputs and every published value with source and q
   };
   walk(d);
 });
+
+test('the page: which published result the inputs are, and its span', () => {
+  const start = m.defaults(d);
+  assert.equal(m.publishedCase(d, start), 'kamland_zen');
+  assert.equal(m.publishedCase(d, { ...start, nme: 3, lightest: 50 }), 'kamland_zen'); // the span does not depend on them
+  assert.equal(m.publishedCase(d, { ...start, gA: 1 }), null);
+  assert.equal(m.publishedCase(d, { ...start, halfLife: 3.9e26 }), null);
+  assert.equal(m.publishedCase(d, m.parseInputs(d, { hm1: 'ge76' })), 'gerda');
+  assert.equal(m.publishedCase(d, m.parseInputs(d, { hm1: 'ge76_1e27' })), 'legend_200_plan');
+  close(m.publishedSpan(d, 'kamland_zen').low, c.kamland_zen.low, 1);
+  close(m.publishedSpan(d, 'legend_200_plan').low, c.legend_200_plan.low, 1);
+  close(m.publishedSpan(d, 'legend_200_plan').high, c.legend_200_plan.high, 1);
+  close(m.publishedSpan(d, 'gerda').high, c.gerda.high, 3);
+});
+
+test('the page: the address holds only what was changed, and a typed plus survives', () => {
+  assert.deepEqual(m.addressValues(d, m.defaults(d)), {});
+  assert.deepEqual(m.addressValues(d, { ...m.defaults(d), gA: 1 }), { hm3: '1' });
+  assert.equal(m.parseInputs(d, { hm1: 'xe136_2e 26' }).halfLife, 2e26); // "+" decoded as a space
+});
+
+test('the page: CSV rows name the paper of every published value', () => {
+  const sources = { byId: Object.fromEntries(m.sourceIds(d).map((id) => [id, { title: `T ${id}`, reference: { arxiv: '1' } }])) };
+  const rows = m.csvRows(d, m.defaults(d), sources);
+  assert.equal(rows.length, m.downloadRows(d, m.defaults(d)).length);
+  for (const r of rows) {
+    assert.equal(r.length, m.CSV_HEADER.length);
+    if (r[0] === 'published') assert.ok(r[5].startsWith('T src:') && r[5].includes('arXiv:1') && r[6], r[1]);
+  }
+  assert.ok(m.sourceIds(d).includes('src:dbd-nist-electron-mass'));
+});

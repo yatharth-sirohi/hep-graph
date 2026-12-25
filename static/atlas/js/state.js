@@ -111,6 +111,17 @@ function writeDiscovery(params, view) {
   if (view.lumi != null) params.set('df', String(view.lumi));
   if (view.higgs === false) params.set('dh', '0');
 }
+// ---- half-life to neutrino mass (views/half-life-to-mass.js): `hm1` isotope and half-life, `hm2`
+// matrix element, `hm3` gA, `hm4` lightest mass in meV. Only what was changed; the model reads them.
+const onHalfLife = (entity) => entity?.type === 'view' && /^half-life-to-mass\/?$/.test(entity.slug);
+const HALF_LIFE_KEYS = ['hm1', 'hm2', 'hm3', 'hm4'];
+function parseHalfLife(params) {
+  const out = Object.fromEntries(HALF_LIFE_KEYS.filter((k) => /^[a-z0-9.+_ -]{1,40}$/.test(params.get(k) || '')).map((k) => [k, params.get(k)]));
+  return Object.keys(out).length ? out : null;
+}
+function writeHalfLife(params, view) {
+  for (const k of HALF_LIFE_KEYS) if (view?.[k] != null) params.set(k, view[k]);
+}
 // ---- two detectors in one room (views/room.js): `ml` (<detector>/<part>) and `mc` ----
 const onRoom = (entity) => entity?.type === 'view' && /^room(\/|$)/.test(String(entity.slug));
 // ---- room -- end --------------------------------------------------------------
@@ -173,6 +184,7 @@ function parseSearch(search) {
     designView: parseDesign(params),
     seesCase: seesCase(params.get('cs')),
     discovery: parseDiscovery(params),
+    halfLifeMass: parseHalfLife(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -334,6 +346,7 @@ function buildURL(state) {
   if (onDesign(state.entity)) for (const [k, name] of DESIGN_PARAMS) if (state.designView?.[name] != null) params.set(k, state.designView[name]);
   if (onSees(state.entity) && seesCase(state.seesCase)) params.set('cs', state.seesCase);
   if (onDiscovery(state.entity)) writeDiscovery(params, state.discovery);
+  if (onHalfLife(state.entity)) writeHalfLife(params, state.halfLifeMass);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -390,6 +403,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onPowers(current.entity)) current.powersPt = null;
   if ('entity' in patch && !('designView' in patch) && previousEntity?.slug !== current.entity?.slug) current.designView = null;
   if (!onDiscovery(current.entity)) current.discovery = null;
+  if (!onHalfLife(current.entity)) current.halfLifeMass = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   const url = buildURL(current);
@@ -465,7 +479,8 @@ export function patchFromLink(href) {
   if (entity) patch.entity = entity;
   const named = [['y', 'year'], ['t', 'topic'], ['s', 'status'], ['er', 'era'], ['fk', 'facilityKind'],
     ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe'], ['fp', 'fire'], ['pt', 'powersPt'], ['rs', 'rideStop'], ['cs', 'seesCase'], ['dl', 'designView'], ['dp', 'designView'], ['dg', 'designView'],
-    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery']];
+    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery'],
+    ['hm1', 'halfLifeMass'], ['hm2', 'halfLifeMass'], ['hm3', 'halfLifeMass'], ['hm4', 'halfLifeMass']];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }

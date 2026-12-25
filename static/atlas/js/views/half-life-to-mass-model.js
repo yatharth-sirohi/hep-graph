@@ -209,7 +209,8 @@ export function defaults(data) {
  * outside its range is brought to the nearest end. */
 export function parseInputs(data, query = {}) {
   const out = defaults(data);
-  const [id, life] = String(query.hm1 ?? '').split('_');
+  // A "+" typed by hand into an address (3.8e+26) arrives as a space.
+  const [id, life] = String(query.hm1 ?? '').replace(/ /g, '+').split('_');
   const isotope = isotopeOf(data, id);
   if (isotope) {
     out.isotope = id;
@@ -327,4 +328,62 @@ export function downloadRows(data, inputs) {
   published('Planck 2018 limit on the sum of masses', probes.cosmology_planck);
   published('DESI 2025 limit on the sum of masses', probes.cosmology_desi);
   return rows;
+}
+
+// ---------------------------------------------------------------------------
+// The page (views/half-life-to-mass.js): the published case, the address, the file
+// ---------------------------------------------------------------------------
+
+/** Which published result the inputs reproduce: `'kamland_zen'`, `'gerda'`, `'legend_200_plan'`
+ * or null. A range over every calculation does not depend on the chosen one; it does on gA. */
+export function publishedCase(data, inputs) {
+  if (inputs.gA !== data.axial_coupling.value) return null;
+  return ['kamland_zen', 'gerda', 'legend_200_plan'].find((key) => {
+    const c = data.comparisons[key];
+    return c.isotope === inputs.isotope && c.half_life === inputs.halfLife;
+  }) ?? null;
+}
+
+/** The smallest and largest mbb of a published case, with the matrix elements its paper used
+ * (GERDA and LEGEND-200 print their own range of them). */
+export function publishedSpan(data, key) {
+  const c = data.comparisons[key];
+  if (c.matrix_low === undefined) return nmeSpan(data, c.isotope, c.half_life);
+  return { low: effectiveMass(data, c.isotope, c.half_life, c.matrix_high),
+    high: effectiveMass(data, c.isotope, c.half_life, c.matrix_low), nmeLow: c.matrix_low, nmeHigh: c.matrix_high };
+}
+
+/** The address keys that differ from the published case; an empty object for the case itself. */
+export function addressValues(data, inputs) {
+  const start = formatInputs(defaults(data));
+  return Object.fromEntries(Object.entries(formatInputs(inputs)).filter(([key, value]) => value !== start[key]));
+}
+
+/** The ids of every source the file stands on, each once. */
+export function sourceIds(data) {
+  const ids = new Set();
+  const walk = (node) => {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node.sources)) node.sources.forEach((id) => ids.add(id));
+    Object.values(node).forEach(walk);
+  };
+  walk(data);
+  return [...ids];
+}
+
+export function referenceText(source) {
+  if (!source) return '';
+  const r = source.reference || {};
+  return [source.title, source.publisher, r.arxiv && `arXiv:${r.arxiv}`, r.doi && `doi:${r.doi}`, source.url]
+    .filter(Boolean).join('. ');
+}
+
+export const CSV_HEADER = Object.freeze(['kind', 'name', 'value', 'unit', 'source_id', 'reference', 'quote', 'locator']);
+
+/** downloadRows() as CSV rows, each published one with its paper's reference. */
+export function csvRows(data, inputs, sources = {}) {
+  const num = (x) => (typeof x === 'number' && !Number.isInteger(x) ? Number(x.toPrecision(6)) : x);
+  return downloadRows(data, inputs).map((r) => [r.kind, r.name, num(r.value), r.unit, r.source_id,
+    r.source_id.split(' ').filter(Boolean).map((id) => referenceText(sources.byId?.[id]) || id).join(' | '),
+    r.quote, r.locator]);
 }
