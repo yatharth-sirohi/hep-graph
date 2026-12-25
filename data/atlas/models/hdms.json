@@ -1,0 +1,75 @@
+{
+  "configuration": {
+    "sources": [
+      "src:hdms-first-results-final-setup-2003"
+    ],
+    "text": "The final HDMS set-up described in 2002: the outer, well-type germanium crystal, which surrounds the small inner target crystal."
+  },
+  "detector_id": "detector:hdms",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the outer crystal"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "84.4 mm",
+          "locator": "arXiv:hep-ph/0206151, Table 1, outer detector",
+          "note": "Crystal diameter of the outer detector.",
+          "quote": "Crystal diameter [mm] Crystal length [mm] ... 35.2 84.4 40.3 86.2",
+          "sources": [
+            "src:hdms-first-results-final-setup-2003"
+          ],
+          "unit": "mm",
+          "value": 84.4,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "86.2 mm",
+          "locator": "arXiv:hep-ph/0206151, Table 1, outer detector",
+          "note": "Crystal length of the outer detector.",
+          "quote": "Crystal diameter [mm] Crystal length [mm] ... 35.2 84.4 40.3 86.2",
+          "sources": [
+            "src:hdms-first-results-final-setup-2003"
+          ],
+          "unit": "mm",
+          "value": 86.2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "outer-crystal",
+      "name": "Outer germanium crystal",
+      "role": "veto",
+      "shape": "tube",
+      "what": "A well-shaped germanium detector around the small inner target; a signal in both marks an event as background."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Inner germanium target crystal",
+      "reason": "It sits inside the outer crystal; the well is not drawn."
+    },
+    {
+      "name": "Cryostat and copper holder",
+      "reason": "Their outer sizes are not given."
+    },
+    {
+      "name": "Copper, lead and polyethylene shields",
+      "reason": "Only their thicknesses are given."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "hdms",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}
