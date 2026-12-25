@@ -1,0 +1,200 @@
+""""Fire a particle" outside a collider: water, scintillator, argon, xenon, planes and ice.
+
+What each particle does is data (data/atlas/models/fire-<slug>.json). The rules and the
+drawing (static/atlas/js/model3d/fire-signals-*.js) are run in Node on the built files.
+"""
+
+from __future__ import annotations
+
+import copy
+import datetime as dt
+import json
+import math
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from hepgraph.atlas import load, models, validate
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data" / "atlas"
+JS = ROOT / "static" / "atlas" / "js"
+NODE = shutil.which("node")
+needs_node = pytest.mark.skipif(NODE is None, reason="node is not installed")
+DAY = "2026-12-22"
+DETECTORS = ["super-kamiokande", "juno", "dune-far-detector-1", "lz", "nova-far-detector", "icecube"]
+
+
+@pytest.fixture(scope="module")
+def atlas():
+    return load.load_atlas(DATA)
+
+
+@pytest.fixture(scope="module")
+def bundles(atlas):
+    return models.build_bundles(atlas)
+
+
+def _node(body: str, data=None):
+    script = "import fs from 'node:fs';\nconst input = JSON.parse(fs.readFileSync(0, 'utf8'));\n" + body
+    result = subprocess.run([NODE, "--no-warnings", "--input-type=module", "-e", script], cwd=ROOT,
+                            input=json.dumps(data), capture_output=True, text=True, timeout=60)
+    assert result.returncode == 0, result.stderr
+    return json.loads(result.stdout)
+
+
+@pytest.fixture(scope="module")
+def fired(bundles):
+    """{(detector, particle, energy): {...respond, svg}} for every particle at every energy."""
+    records = {slug: bundles[f"models/fire-{slug}.json"] for slug in DETECTORS}
+    rows = _node(f"""
+const M = await import({json.dumps((JS / 'model3d' / 'fire-signals-model.js').as_uri())});
+const D = await import({json.dumps((JS / 'model3d' / 'fire-signals-draw.js').as_uri())});
+const out = [];
+for (const [slug, record] of Object.entries(input)) for (const p of record.particles) for (const energy of record.energy.values) {{
+  const ev = M.respond(record, {{ id: p.id, energy }});
+  out.push([slug, p.id, energy, {{ ...ev, svg: D.signalsSvg(record, ev, {{ theme: 'dark' }}).svg }}]);
+}}
+console.log(JSON.stringify(out));
+""", records)
+    return {(slug, pid, energy): ev for slug, pid, energy, ev in rows}
+
+
+def test_six_more_detectors_are_offered_and_their_files_are_served(bundles):
+    rows = bundles["models/index.json"]["models"]
+    assert {s for s, r in rows.items() if r["fire"]["kind"] == "signals"} == set(DETECTORS)
+    for slug in DETECTORS:
+        assert bundles[f"models/{slug}.json"]["fire"] == {"ok": True, "reason": None, "kind": "signals"}
+        assert f"fire-{slug}" not in rows
+        assert bundles[f"models/fire-{slug}.json"]["detector"] == slug
+    made = models.pages(bundles)
+    assert made["view/fire/lz"] == ("Fire a particle in the LZ detector",
+                                    "Send a particle into the LZ detector and see what the detector records.")
+
+
+@needs_node
+def test_every_particle_draws_and_names_its_rule(fired):
+    for key, ev in fired.items():
+        assert ev["sentence"] and ev["records"] and ev["rule"], key
+        assert f'data-drawing="{ev["drawing"]}"' in ev["svg"], key
+        assert "NaN" not in ev["svg"] and "undefined" not in ev["svg"], key
+
+
+@needs_node
+def test_water_rings_sharp_fuzzy_two_and_the_muon_threshold(fired):
+    def spread(svg):
+        dots = re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="1.8"', svg)
+        radii = [math.hypot(float(x) - 470, float(y) - 195) for x, y in dots]
+        return max(radii) - min(radii)
+
+    muon = fired["super-kamiokande", "muon", 1000]
+    electron = fired["super-kamiokande", "electron", 1000]
+    assert (muon["drawing"], electron["drawing"]) == ("sharp-ring", "fuzzy-ring")
+    assert spread(muon["svg"]) < 4 < 20 < spread(electron["svg"])
+    assert fired["super-kamiokande", "pi0", 1000]["drawing"] == "two-fuzzy-rings"
+    slow = fired["super-kamiokande", "muon", 100]
+    assert slow["drawing"] == "unseen" and 'r="1.8"' not in slow["svg"] and "too slow" in slow["sentence"]
+    assert fired["super-kamiokande", "muon", 300]["drawing"] == "sharp-ring"
+
+
+@needs_node
+def test_track_lengths_are_energy_over_the_sourced_energy_loss(fired):
+    assert fired["dune-far-detector-1", "muon", 1]["length"] == pytest.approx(1000 / 2.12 / 100)
+    assert fired["nova-far-detector", "muon", 2]["length"] == pytest.approx(10)
+    assert 'data-length="10"' in fired["nova-far-detector", "muon", 2]["svg"]
+    assert "fs-track" not in fired["nova-far-detector", "electron", 2]["svg"]
+
+
+@needs_node
+def test_a_photon_has_a_gap_an_electron_none(fired):
+    photon = fired["dune-far-detector-1", "photon", 2]
+    assert photon["gap"] == pytest.approx(0.18) and "fs-gap" in photon["svg"]
+    assert "fs-gap" not in fired["dune-far-detector-1", "electron", 2]["svg"]
+    assert fired["dune-far-detector-1", "pi0", 2]["svg"].count('class="fs-gap"') == 2
+
+
+@needs_node
+def test_light_counts_follow_the_energy(fired):
+    assert fired["juno", "gamma", 4]["light"] == pytest.approx(4 * 1785)
+    assert fired["icecube", "nue", 10]["light"] == pytest.approx(10 * 1000 * 100000)
+    lit = [fired["icecube", "nue", e]["svg"].count('class="fs-hit"') for e in (0.1, 1, 10, 100)]
+    assert lit == sorted(lit) and lit[0] < lit[-1]
+
+
+@needs_node
+def test_two_flashes_two_pulses_tracks_and_cascades(fired):
+    assert fired["juno", "antineutrino", 4]["svg"].count('class="fs-flash"') == 2
+    assert fired["juno", "gamma", 4]["svg"].count('class="fs-flash"') == 1
+    assert "neutron caught" not in fired["juno", "gamma", 4]["svg"]
+
+    def s2_over_s1(particle):
+        ev = fired["lz", particle, 15]
+        assert ev["delay"] == 400  # half of the sourced 800 µs
+        tops = dict((name, 290 - float(y)) for y, name in
+                    re.findall(r'y2="([\d.]+)"[^>]*data-pulse="(s[12])"', ev["svg"]))
+        return tops["s2"] / tops["s1"]
+
+    assert s2_over_s1("wimp") == pytest.approx(s2_over_s1("neutron"))
+    assert s2_over_s1("wimp") < s2_over_s1("gamma")
+    assert "vetoed" in fired["lz", "neutron", 15]["svg"] and "vetoed" not in fired["lz", "wimp", 15]["svg"]
+    assert "fs-track" in fired["icecube", "numu", 10]["svg"]
+    assert "fs-track" not in fired["icecube", "nue", 10]["svg"]
+
+
+def test_every_number_and_claim_is_sourced(atlas):
+    for slug in DETECTORS:
+        record = atlas.models[f"fire-{slug}"]
+        for item in [*record["numbers"].values(), *(c for p in record["particles"] for c in p["claims"])]:
+            assert item["quote"] and item["locator"] and all(atlas.get(s) for s in item["sources"])
+
+
+@pytest.mark.parametrize("break_it, rule", [
+    (lambda r: r["numbers"]["mip"].pop("quote"), "model-quote"),
+    (lambda r: r["numbers"]["mip"].update(value=3.0), "model-quote"),
+    (lambda r: r["numbers"]["mip"].update(printed="9.9 MeV/cm"), "model-quote"),
+    (lambda r: r["particles"][0]["claims"][0].pop("locator"), "model-quote"),
+    (lambda r: r["particles"][0]["layers"][0].update(id="no-such-layer"), "model-type"),
+    (lambda r: r["particles"][0].update(drawing="sparkles"), "model-type"),
+    (lambda r: r["particles"][0]["rule"].update(type="drift"), "model-type"),
+])
+def test_the_validator_rejects_a_broken_file(atlas, break_it, rule):
+    day = dt.date.fromisoformat(DAY)
+    context = validate._Context(atlas=atlas, build_date=day, raw=validate._read_raw(Path(atlas.root)),
+                                selection=DAY[:7])
+    record = copy.deepcopy(atlas.models["fire-dune-far-detector-1"])
+    saved = atlas.models
+    atlas.models = {"dune-far-detector-1": saved["dune-far-detector-1"], "fire-dune-far-detector-1": record}
+    try:
+        def errors():
+            return {f.rule for f in models.check(context)
+                    if f.level == "error" and "fire-" in f"{f.pointer}{getattr(f, 'path', '')}{f.message}"}
+
+        before = {(f.rule, f.pointer, f.message) for f in models.check(context)}
+        break_it(record)
+        new = {f.rule for f in models.check(context)
+               if f.level == "error" and (f.rule, f.pointer, f.message) not in before}
+    finally:
+        atlas.models = saved
+    assert rule in new
+
+
+@needs_node
+def test_the_address_holds_the_particle_and_leaves_the_barrel_address_alone():
+    out = _node("""
+globalThis.window = { location: new URL('http://atlas.test/atlas/view/fire/lz?fs=gamma&fe=40'), addEventListener() {},
+  history: { pushState(s, _, u) { window.location = new URL(u, window.location); }, replaceState(s, _, u) { window.location = new URL(u, window.location); } } };
+const state = await import('./static/atlas/js/state.js');
+const first = state.init().fire;
+state.patchQuietly({ fire: { signal: 'wimp', energy: 5 } });
+const edited = window.location.search;
+const barrel = state.patchFromLink('/atlas/view/fire/cms?fp=muon&fm=20&fq=1').fire;
+const bad = state.patchFromLink('/atlas/view/fire/lz?fs=<b>').fire;
+console.log(JSON.stringify({ first, edited, barrel, bad: bad ?? null }));
+""")
+    assert out["first"] == {"signal": "gamma", "energy": 40}
+    assert "fs=wimp" in out["edited"] and "fe=5" in out["edited"] and "fp=" not in out["edited"]
+    assert out["barrel"] == {"kind": "muon", "energy": 20, "charge": 1}
+    assert out["bad"] is None

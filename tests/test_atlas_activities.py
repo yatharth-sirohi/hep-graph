@@ -74,11 +74,12 @@ def _at_radius(points, radius):
     raise AssertionError(f"the path never reaches {radius}")
 
 
-def test_only_the_four_lhc_experiments_are_offered(bundles):
+def test_the_four_lhc_experiments_keep_their_own_pages(bundles):
     rows = bundles["models/index.json"]["models"]
     offered = {slug: row["fire"]["kind"] for slug, row in rows.items() if row["fire"]["ok"]}
-    assert offered == {"cms": "barrel", "atlas": "barrel", "alice": "tracking", "lhcb": "forward"}
-    assert "collider detector" in rows["lz"]["fire"]["reason"]
+    assert {s: k for s, k in offered.items() if k != "signals"} == {
+        "cms": "barrel", "atlas": "barrel", "alice": "tracking", "lhcb": "forward"}
+    assert "collider detector" in rows["katrin"]["fire"]["reason"]
 
 
 @needs_node
@@ -298,8 +299,9 @@ def test_what_stops_where_has_its_source():
 
 def test_pages(bundles):
     made = models.pages(bundles)
-    assert {p for p in made if p.startswith("view/fire")} == {"view/fire", "view/fire/alice", "view/fire/atlas", "view/fire/cms",
-                                                             "view/fire/lhcb"}
+    offered = ["alice", "atlas", "cms", "lhcb", "dune-far-detector-1", "icecube", "juno", "lz",
+               "nova-far-detector", "super-kamiokande"]
+    assert {p for p in made if p.startswith("view/fire")} == {"view/fire", *(f"view/fire/{s}" for s in offered)}
     assert made["view/fire/cms"][0] == "Fire a particle in the CMS detector"
     assert "view/activities" in pages.VIEW_PAGES
 
