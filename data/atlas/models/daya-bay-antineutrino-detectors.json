@@ -3,15 +3,161 @@
     "sources": [
       "src:geo-reactors-daya-bay-nim-2016"
     ],
-    "text": "One of the eight identical antineutrino detector modules, as described in the Daya Bay detector system paper."
+    "text": "One of eight identical antineutrino detectors, in a near-hall water pool. The octagonal pool is drawn as a box, with the detector in its middle."
   },
   "detector_id": "detector:daya-bay-antineutrino-detectors",
-  "draws": "outer_structure",
+  "envelope": {
+    "dims": {
+      "height": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "10 m",
+        "locator": "arXiv:1508.03943, section 2.2 (Underground Halls)",
+        "note": "These are the sizes of the water pool around the detector, not of one detector.",
+        "quote": "Ten-meter-deep water pools house the ADs in each hall",
+        "sources": [
+          "src:geo-reactors-daya-bay-nim-2016"
+        ],
+        "unit": "m",
+        "value": 10,
+        "verified_at": "2026-12-22"
+      },
+      "length": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "16 m",
+        "locator": "arXiv:1508.03943, section 2.2 (Underground Halls)",
+        "note": "These are the sizes of the water pool around the detector, not of one detector.",
+        "quote": "The water pools, 10 m wide by 16 m long for near halls and 16 m by 16 m for the far hall, were constructed in an octagonal shape",
+        "sources": [
+          "src:geo-reactors-daya-bay-nim-2016"
+        ],
+        "unit": "m",
+        "value": 16,
+        "verified_at": "2026-12-22"
+      },
+      "width": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "10 m",
+        "locator": "arXiv:1508.03943, section 2.2 (Underground Halls)",
+        "note": "These are the sizes of the water pool around the detector, not of one detector.",
+        "quote": "The water pools, 10 m wide by 16 m long for near halls and 16 m by 16 m for the far hall, were constructed in an octagonal shape",
+        "sources": [
+          "src:geo-reactors-daya-bay-nim-2016"
+        ],
+        "unit": "m",
+        "value": 10,
+        "verified_at": "2026-12-22"
+      }
+    },
+    "shape": "box"
+  },
   "field": [],
   "frame": {
-    "origin": "The middle of the main vessel"
+    "origin": "The middle of the antineutrino detector, drawn in the middle of the pool"
   },
   "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3 m",
+          "locator": "arXiv:1508.03943, section 4 (Antineutrino Detectors)",
+          "note": "",
+          "quote": "is contained by an inner acrylic vessel (IAV) approximately 3 m high and 3 m in diameter.",
+          "sources": [
+            "src:geo-reactors-daya-bay-nim-2016"
+          ],
+          "unit": "m",
+          "value": 3,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3 m",
+          "locator": "arXiv:1508.03943, section 4 (Antineutrino Detectors)",
+          "note": "",
+          "quote": "is contained by an inner acrylic vessel (IAV) approximately 3 m high and 3 m in diameter.",
+          "sources": [
+            "src:geo-reactors-daya-bay-nim-2016"
+          ],
+          "unit": "m",
+          "value": 3,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "gd-scintillator",
+      "name": "Scintillator with gadolinium",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "An antineutrino hits a proton here. Gadolinium then catches the neutron and flashes again. A thin acrylic vessel holds the liquid."
+    },
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4 m",
+          "locator": "arXiv:1508.03943, section 4 (Antineutrino Detectors)",
+          "note": "",
+          "quote": "Surrounding the IAV is an outer acrylic vessel (OAV) approximately 4 m high and 4 m in diameter filled with un-doped liquid scintillator (LS).",
+          "sources": [
+            "src:geo-reactors-daya-bay-nim-2016"
+          ],
+          "unit": "m",
+          "value": 4,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4 m",
+          "locator": "arXiv:1508.03943, section 4 (Antineutrino Detectors)",
+          "note": "",
+          "quote": "Surrounding the IAV is an outer acrylic vessel (OAV) approximately 4 m high and 4 m in diameter filled with un-doped liquid scintillator (LS).",
+          "sources": [
+            "src:geo-reactors-daya-bay-nim-2016"
+          ],
+          "unit": "m",
+          "value": 4,
+          "verified_at": "2026-12-22"
+        },
+        "wall": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "18 mm",
+          "locator": "arXiv:1508.03943, section 4.2.2 (Outer Acrylic Vessels)",
+          "note": "",
+          "quote": "The cylindrical walls were formed from eight 18-mm-thick Polycast UVT acrylic sheets bonded",
+          "sources": [
+            "src:geo-reactors-daya-bay-nim-2016"
+          ],
+          "unit": "mm",
+          "value": 18,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "cylinder",
+      "id": "plain-scintillator",
+      "length_is": "unstated",
+      "name": "Plain scintillator",
+      "role": "target_volume",
+      "shape": "vessel",
+      "what": "The liquid between the two acrylic vessels. It catches gamma rays that escape the central one."
+    },
     {
       "axis": "y",
       "dims": {
@@ -20,27 +166,190 @@
         },
         "length": {
           "from_spec": "tank_height"
+        },
+        "wall": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "12 mm",
+          "locator": "arXiv:1508.03943, section 4.1 (Stainless Steel Vessel)",
+          "note": "",
+          "quote": "The stainless steel vessels (SSV) are 5000 mm high, 5000 mm diameter cylinders with 12 mm thick low radioactivity stainless steel walls.",
+          "sources": [
+            "src:geo-reactors-daya-bay-nim-2016"
+          ],
+          "unit": "mm",
+          "value": 12,
+          "verified_at": "2026-12-22"
         }
       },
-      "id": "vessel",
-      "name": "Steel vessel of one detector module",
-      "role": "target_volume",
-      "shape": "tube",
-      "what": "The steel tank of one module, holding two nested acrylic vessels of scintillator inside mineral oil, watched by light sensors."
-    }
-  ],
-  "level": "shell",
-  "not_drawn": [
-    {
-      "name": "Acrylic vessels, light sensors and reflectors",
-      "reason": "This outline shows the steel vessel only."
+      "form": "cylinder",
+      "id": "steel-vessel",
+      "length_is": "unstated",
+      "material": {
+        "locator": "arXiv:1508.03943, section 4.1",
+        "quote": "The stainless steel vessels (SSV) are 5000 mm high, 5000 mm diameter cylinders with 12 mm thick low radioactivity stainless steel walls.",
+        "sources": [
+          "src:geo-reactors-daya-bay-nim-2016"
+        ],
+        "value": "stainless steel"
+      },
+      "name": "Stainless steel vessel",
+      "role": "support",
+      "shape": "vessel",
+      "what": "The tank of one detector. Mineral oil fills it around the acrylic vessels and keeps the pool water out."
     },
     {
-      "name": "The other seven modules and the water pools",
-      "reason": "One module is drawn."
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "192",
+          "locator": "arXiv:1508.03943, section 4.5 (PMT system)",
+          "note": "",
+          "quote": "Light from the liquid scintillators is measured by 192 PMTs mounted on ladders positioned around the SSV",
+          "sources": [
+            "src:geo-reactors-daya-bay-nim-2016"
+          ],
+          "unit": "",
+          "value": 192,
+          "verified_at": "2026-12-22"
+        },
+        "on": "steel-vessel",
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "20 cm",
+          "locator": "arXiv:1508.03943, section 4.5",
+          "note": "",
+          "quote": "We chose the Hamamatsu [37] R5912 ten-stage 20-cm",
+          "sources": [
+            "src:geo-reactors-daya-bay-nim-2016"
+          ],
+          "unit": "cm",
+          "value": 20,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "face": "inner",
+      "id": "sensors",
+      "name": "Light sensors",
+      "role": "photodetectors",
+      "shape": "surface_units",
+      "what": "Sensors on eight ladders look inward. Reflecting discs above and below send light back to them."
+    },
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "10 m",
+          "locator": "arXiv:1508.03943, section 2.2 (Underground Halls)",
+          "note": "",
+          "quote": "Ten-meter-deep water pools house the ADs in each hall",
+          "sources": [
+            "src:geo-reactors-daya-bay-nim-2016"
+          ],
+          "unit": "m",
+          "value": 10,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "16 m",
+          "locator": "arXiv:1508.03943, section 2.2 (Underground Halls)",
+          "note": "",
+          "quote": "The water pools, 10 m wide by 16 m long for near halls and 16 m by 16 m for the far hall, were constructed in an octagonal shape",
+          "sources": [
+            "src:geo-reactors-daya-bay-nim-2016"
+          ],
+          "unit": "m",
+          "value": 16,
+          "verified_at": "2026-12-22"
+        },
+        "wall": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1 m",
+          "locator": "arXiv:1508.03943, figure 2 caption",
+          "note": "",
+          "quote": "an outer water shield 1m thick along the perimeter and over the floor and inner water shield containing the antineutrino detectors",
+          "sources": [
+            "src:geo-reactors-daya-bay-nim-2016"
+          ],
+          "unit": "m",
+          "value": 1,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "10 m",
+          "locator": "arXiv:1508.03943, section 2.2 (Underground Halls)",
+          "note": "",
+          "quote": "The water pools, 10 m wide by 16 m long for near halls and 16 m by 16 m for the far hall, were constructed in an octagonal shape",
+          "sources": [
+            "src:geo-reactors-daya-bay-nim-2016"
+          ],
+          "unit": "m",
+          "value": 10,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "water-pool",
+      "material": {
+        "locator": "arXiv:1508.03943, section 6.1",
+        "quote": "The near (far) experimental halls contain nearly 1250 tons (2000 tons) of highly purified water",
+        "sources": [
+          "src:geo-reactors-daya-bay-nim-2016"
+        ],
+        "value": "purified water"
+      },
+      "name": "Water pool",
+      "role": "veto",
+      "shape": "box",
+      "what": "Water shields the detector and flashes when a muon passes. An outer zone 1 m thick on sides and floor is read out separately."
+    }
+  ],
+  "level": "layered",
+  "not_drawn": [
+    {
+      "name": "Mineral oil as a layer",
+      "reason": "It fills the space between the outer acrylic vessel and the steel vessel; drawn as that open space."
+    },
+    {
+      "name": "Pool light sensors",
+      "reason": "121 inner and 167 outer in a near hall; their places in the pool are not printed."
+    },
+    {
+      "name": "Muon chambers over the pool",
+      "reason": "The number of modules over a near pool and their places are not printed."
+    },
+    {
+      "name": "Reflecting discs, support ribs and stands",
+      "reason": "Their places are not printed."
+    },
+    {
+      "name": "The second detector in the pool, and the other halls",
+      "reason": "One detector is drawn."
     }
   ],
   "schema": "hep-atlas/0.2",
+  "size_note": {
+    "locator": "arXiv:1508.03943, section 2.1",
+    "quote": "Daya Bay deploys two ADs in each near hall and four ADs in the far hall.",
+    "sources": [
+      "src:geo-reactors-daya-bay-nim-2016"
+    ],
+    "text": "A near hall pool holds two detectors; one is drawn, so the pool looks emptier than it is."
+  },
   "slug": "daya-bay-antineutrino-detectors",
   "template": "scintillator-sphere",
   "type": "detector_model"
