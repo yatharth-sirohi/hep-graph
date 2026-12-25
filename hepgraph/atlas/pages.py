@@ -72,7 +72,7 @@ VIEW_PAGES = {
     'view/detector-scale': ('Detector line-up', 'Particle detectors drawn side by side at the same scale, next to a person.'),
     'view/discovery/higgs': ('Watch a discovery grow: the Higgs boson',
                              'Made-up events fill a mass histogram until the bump stands out. See why five sigma takes data.'),
-    'view/frontier': ('Today’s best against what the next experiments aim for',
+    'view/frontier': ('Today’s best, and what comes next',
                       'For double-beta decay, muon-to-electron conversion, dark matter and neutrino oscillation: the best '
                       'result today, the goals stated for the next experiments and the factor between them.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
