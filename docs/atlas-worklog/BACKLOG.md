@@ -809,6 +809,9 @@ Size S. Helps: maintainer. State: open; move the date at the release.
 
 ### Closed
 
+**A slow view shut a Menu the reader had just opened** (landing review, 25 December). Closed by the merge of
+`wp/MNU` (`741596b24`). Check: `tests/browser_atlas_header.cjs`.
+
 **4.7 Fire a particle worked in CMS and ATLAS only.** Closed by the merge of `wp/FP2` (`2bad16a59`): ten detectors
 now, each at `/atlas/view/fire/<detector>`. Check: `tests/test_atlas_activities.py` and
 `tests/browser_atlas_fire_signals.cjs`, `browser_atlas_fire_forward.cjs`.
@@ -931,7 +934,6 @@ reviewer's scratch folder, named here as evidence).
 - `views/model.js` startFlat (no WebGL): the lead still says "Drag to turn it". Evidence: flat-model_aleph-laptop.png. Size: small.
 - `model3d/describe.js`, `model3d/layer-list.js` (one-part models): "1 part, 1 with sourced sizes", "Parts, from the inside out" and previous/next buttons for one row. Evidence: aleph-laptop-first.png. Size: small.
 - `views/room-layout.js` subjectName (room/h-e-s-s,icetop): "IceTop (its IceTop surface stations)" repeats the name. Evidence: room-h-e-s-s_icetop-phone-p1.png. Size: small.
-- `views/host.js` show() (every view): when a slow view finishes opening, focus moves to its title even if the reader has meanwhile opened the header's Menu, which shuts it; move focus only when the reader has not moved it since the view was asked for. Evidence: the tours3d check "poster: any view with Save image" failed twice on a loaded machine, with and without this round's changes. Size: small.
 
 ## Round 2 merge, 25 December
 

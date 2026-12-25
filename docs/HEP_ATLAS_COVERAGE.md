@@ -13,7 +13,7 @@ interface says only "coverage updated" with this date.
 | beamline | 7 |
 | collaboration | 348 |
 | detector | 410 |
-| document | 233 |
+| document | 238 |
 | experiment | 413 |
 | facility | 101 |
 | geometry | 368 |
@@ -106,7 +106,7 @@ exists with sourced content. Gaps are computed per record, not declared.
 | Muon precision and rare processes | 16 | 16 | 11 | 0 | 2 | 0 | 3 |
 | Neutrinoless double beta decay | 18 | 18 | 7 | 1 | 4 | 0 | 9 |
 | Reactor and low-energy neutrinos | 17 | 17 | 8 | 2 | 1 | 0 | 8 |
-| Solar and radiochemical neutrinos | 7 | 7 | 2 | 0 | 1 | 0 | 4 |
+| Solar and radiochemical neutrinos | 7 | 7 | 3 | 0 | 1 | 0 | 3 |
 | antimatter | 9 | 9 | 1 | 0 | 0 | 0 | 8 |
 | cmb | 12 | 12 | 2 | 1 | 1 | 1 | 10 |
 | dark_energy_survey | 6 | 6 | 5 | 0 | 0 | 0 | 1 |
@@ -115,7 +115,7 @@ exists with sourced content. Gaps are computed per record, not declared.
 | neutron_precision | 11 | 11 | 0 | 1 | 0 | 1 | 11 |
 | nucleon_decay | 5 | 5 | 0 | 0 | 0 | 0 | 5 |
 | rare_kaon | 2 | 2 | 0 | 1 | 1 | 1 | 1 |
-| **All** | **413** | **413** | **146** | **23** | **40** | **12** | **233** |
+| **All** | **413** | **413** | **147** | **23** | **40** | **12** | **232** |
 
 ## Per-experiment detail
 
@@ -535,7 +535,7 @@ exists with sourced content. Gaps are computed per record, not declared.
 | Homestake | researched | technical documents |
 | Jinping Neutrino Experiment | researched | historical intervals |
 | SAGE | researched | technical documents |
-| SNO | researched | technical documents |
+| SNO | researched | — |
 | SNO+ | researched | — |
 
 ### antimatter

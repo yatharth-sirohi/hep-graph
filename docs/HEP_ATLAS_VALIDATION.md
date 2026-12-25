@@ -302,7 +302,7 @@ Generated at 2026-12-25 by `scripts/atlas_validation_counts.py`. Every figure be
 | Institutions | 1512 |
 | People | 12 |
 | Results | 670 |
-| Documents | 233 |
+| Documents | 238 |
 | Topics | 49 |
 | Sources | 5468 |
 | Local maps | 50 |

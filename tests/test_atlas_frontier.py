@@ -76,16 +76,27 @@ def test_the_validator_refuses_a_broken_goal(atlas, field, value, rule) -> None:
 
 
 def test_a_goal_is_never_a_data_mark() -> None:
-    """Goals live in this file only: no measurement or limit curve (what a plot draws) comes from
-    a paper that a goal is taken from, and the measurement format has no kind for one."""
+    """No plot draws a goal. A measurement record may hold a planned reach only to list it under
+    the plot as not drawn, with the reason (the plans on `muon-to-e-gamma`); no limit curve may."""
     stated = {goal["arxiv"] for goal in _goals()}
+    planned = set()
     for folder in ("measurements", "limits"):
         for record in _records(folder):
-            assert (record.get("paper") or {}).get("arxiv") not in stated, record["slug"]
-    drawn = "".join(p.read_text(encoding="utf-8")
-                    for p in sorted((ROOT / "static" / "atlas" / "generated" / "plots").glob("*.json")))
-    assert "2406.11438" in drawn  # the plot bundles do name their papers,
-    assert not [a for a in stated if a in drawn]  # and none that a goal comes from
+            if (record.get("paper") or {}).get("arxiv") not in stated:
+                continue
+            assert folder == "measurements", record["slug"]
+            for point in record["points"]:
+                assert point.get("draw") is False and "planned" in point["why_not"].lower(), record["slug"]
+            planned.add(record["slug"])
+    drawn = ""
+    for path in sorted((ROOT / "static" / "atlas" / "generated" / "plots").glob("*.json")):
+        built = json.loads(path.read_text(encoding="utf-8"))
+        panels = built.get("panels", []) if isinstance(built.get("panels"), list) else []
+        for panel in [*panels, built.get("panel") or {}]:
+            drawn += json.dumps({k: v for k, v in panel.items() if k != "not_drawn"})
+    assert "mu3e-2020-muon-plan" not in drawn and "comet-2018-muon-plan" not in drawn
+    assert '"sindrum-1988' in drawn  # the drawn marks do name their records,
+    assert not [slug for slug in planned if slug in drawn]  # and none that a goal comes from
 
 
 def test_a_goal_is_never_todays_best(atlas, bundle) -> None:
