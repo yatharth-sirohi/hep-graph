@@ -670,12 +670,6 @@ are missing, because their curves exist only as figures or on HEPData, which ref
 (`reports/build-R11-1.json`).
 Size M. Helps: physicist. State: needs the owner's decision (question 2).
 
-**4.7 Fire a particle works in CMS and ATLAS only.**
-Evidence: the built page list has two `view/fire/` pages among 180 models. ALICE has a sourced solenoid
-field (0.5 T) and LHCb a sourced bending power (4 T m; decision 17 says how to use it), but neither meets
-the present rule of a full ring of tracker, both calorimeters and a muon system.
-Size M to L. Helps: newcomer, teacher. State: open.
-
 **4.8 Parts the flagship models leave out for want of a printed position.**
 Evidence: worklog section 3: 98 "not drawn" entries across the twelve, among them ATLAS's extended tile
 barrels, end-cap toroids and end-cap calorimeters, CMS's barrel muon stations 1 to 3 and preshower,
@@ -683,8 +677,9 @@ LHCb's RICH2 and magnet coils, JUNO's coils. The technical design reports that m
 CERN's document server, which refuses automated reading (`reports/review-F6d-1.json`).
 Size L. Helps: physicist, teacher. State: needs the owner's decision (question 3).
 
-**4.9 Plots for the 28 topics that have none.**
-Evidence: decision 4: the ten plots answer the question of 21 of 49 topics.
+**4.9 Plots for the 22 topics that have none.**
+Evidence: sixteen plots and the dark-matter limits page answer the question of 27 of 49 topics
+(`static/atlas/js/views/plot-rows.js`; the six plots of `wp/PL1` to `wp/PL6` added six topics).
 Size L. Helps: newcomer, teacher. State: open.
 
 **4.10 Names of the parts on the walk-in view.**
@@ -751,6 +746,27 @@ a hollow vessel's headline gives its inside size (PEN: 52 cm, drawn 96 cm). `rep
 `check-N7-1.json`, `build-S1f-1.json`.
 Size S. Helps: physicist. State: open.
 
+**4.27 One second at the LHC: luminosity and energy controls, and production rates.**
+Evidence: `/atlas/view/one-second` varies the trigger, the bunches and the pile-up, but not the luminosity or
+the collision energy, and it has no production rates of the W, the Z, the top quark and the Higgs from sourced
+cross-sections; the owner's brief asked for both.
+Size M. Helps: newcomer, teacher. State: open.
+
+**4.28 The top quark discovery has its data and no page.**
+Evidence: `data/atlas/models/discovery-top.json` (`wp/DS2`) holds eight published checkpoints. The page
+`views/discovery.js` draws a made-up mass histogram with one counting window, one luminosity unit and one
+paper; the top needs checkpoints only: three CDF channels (tagged jets, not events) and D0's count, each beside
+its background with its uncertainty, a stated significance or probability, then the mass and the rate with
+theirs. The file's own caveat says a plain count does not give the paper's significance.
+Size M. Helps: newcomer, teacher. State: open.
+
+**4.29 The neutrino oscillation discovery has its data and no page.**
+Evidence: `data/atlas/models/discovery-oscillation.json` (`wp/DS3`) holds ten checkpoints. The quantity is an
+up-down asymmetry with its uncertainty against exposure in kt yr, not a peak: the page needs up-going and
+down-going counts with the no-oscillation simulation beside them, a value with uncertainties, checkpoints with
+no significance, "more than" before a lower bound, and three strands (atmospheric, solar, laboratory).
+Size M. Helps: newcomer, teacher. State: open.
+
 ### Upkeep
 
 **4.17 The measurement import tool has four known limits.**
@@ -790,6 +806,12 @@ Size S. Helps: maintainer. State: open.
 Evidence: `HEP_ATLAS_TODAY` and `--build-date 2026-12-22`; pages read on 24 December are recorded as 22 December, because the validator
 refuses a later date. `reports/check-KD-1.json`, `reports/verify-VB-1.json`.
 Size S. Helps: maintainer. State: open; move the date at the release.
+
+### Closed
+
+**4.7 Fire a particle worked in CMS and ATLAS only.** Closed by the merge of `wp/FP2` (`2bad16a59`): ten detectors
+now, each at `/atlas/view/fire/<detector>`. Check: `tests/test_atlas_activities.py` and
+`tests/browser_atlas_fire_signals.cjs`, `browser_atlas_fire_forward.cjs`.
 
 ---
 
@@ -910,3 +932,44 @@ reviewer's scratch folder, named here as evidence).
 - `model3d/describe.js`, `model3d/layer-list.js` (one-part models): "1 part, 1 with sourced sizes", "Parts, from the inside out" and previous/next buttons for one row. Evidence: aleph-laptop-first.png. Size: small.
 - `views/room-layout.js` subjectName (room/h-e-s-s,icetop): "IceTop (its IceTop surface stations)" repeats the name. Evidence: room-h-e-s-s_icetop-phone-p1.png. Size: small.
 - `views/host.js` show() (every view): when a slow view finishes opening, focus moves to its title even if the reader has meanwhile opened the header's Menu, which shuts it; move focus only when the reader has not moved it since the view was asked for. Evidence: the tours3d check "poster: any view with Save image" failed twice on a loaded machine, with and without this round's changes. Size: small.
+
+## Round 2 merge, 25 December
+
+What the checkers of the merged branches left open (`wp/BND` to `wp/HG2`). One line each: where, what, evidence, size.
+
+### Things to do
+
+- `view/agree`, `view/agree/muon-g-2`, `view/agree/neutrino-mixing`: these short addresses answer 404 (the site's links use the full ones); send them to the plot's first panel. Evidence: check of `wp/AGR`. S.
+- `view/find-particle`: check that the deployed host serves `static/atlas/events/*.gz` as raw gzip, with no `Content-Encoding`. Evidence: check of `wp/OPD`. S.
+- `view/supernova-1987a`: the Kamiokande paper's abstract (Phys. Rev. Lett. 58, 1490) answered 403, so its time and ±1 minute rest on the existing source record. Evidence: check of `wp/SNV`. S.
+- `view/decay-check`: the particle board and the set questions of the ideas list are not built. Evidence: check of `wp/DEC`. M.
+- `view/frontier`: SNO+, DARWIN and DarkSide-20k stay "not stated". Evidence: check of `wp/NXT`. S.
+- `view/kit`: many BibTeX entries have no authors, because the Atlas holds none; the page says so. Evidence: check of `wp/KIT`. M.
+- `view/fire`: KATRIN and Pierre Auger do not offer "Fire a particle"; each needs its own particles and picture. Evidence: check of `wp/FP2`. M.
+- Time-lapse: LZ, Super-Kamiokande, Pierre Auger and DUNE have none (too few dated parts found for the first three; DUNE not researched). Evidence: check of `wp/TL2`. M.
+- `tests/browser_atlas.cjs`, "Export image on a view": its last step sets an empty hash on an address that has none, so it never returns to the globe. Evidence: check of `wp/KIT`. S.
+
+### Layered detectors
+
+- Gallery cards of Daya Bay and CDF: they show the size of the drawn part (the water pool; 6.4 m by 8.14 m) with no note that it is not the whole detector (CDF: about 16 m by 12 m). Evidence: checks of `wp/LD2`, `wp/LD5`. S.
+- Daya Bay's gamma catcher is called "target volume": the model format has no closer role. Evidence: check of `wp/LD2`. S.
+- KamLAND's parts list reads "1879" with no comma, from the detector record. Evidence: check of `wp/LD1`. S.
+- Belle II's "about 7.04 m" length is a sum made here (4.4 m barrel yoke and two 1.321 m end yokes, taken to touch); a reviewer should confirm it. Evidence: check of `wp/LD4`. S.
+
+### Discoveries and plots
+
+- Neutrino oscillation checkpoints: IMB has no printed ratio in a readable source, and Kamiokande's 0.60 is quoted from a 1996 review. Evidence: check of `wp/DS3`. S, with journal access.
+- `plot/top-mass`: CDF 2012 is lepton and jets only but has a full-size mark; the 2022 to 2025 marks have no printed names at 1440 px. Evidence: check of `wp/PL2`. S.
+- `plot/bs-to-mumu`: the 2020 combination of ATLAS, CMS and LHCb is a conference note, which the format cannot cite, so it is listed as not drawn. Evidence: check of `wp/PL3`. S.
+- `plot/muon-to-e-gamma`: ten of the 14 marks of the second panel, and the 1980 and 1983 limits, rest on the Particle Data Group's listing; the name "MEG II 2025" touches an arrow tip at 1440 px. Evidence: check of `wp/PL4`. S to M.
+- `plot/neutron-lifetime` at 360 px: the 2024 UCNτ and J-PARC marks partly overlap; the table lists both. Evidence: check of `wp/PL1`. S.
+- `plot/strong-coupling`: NNPDF 2018 and ABM11 stay filled, because no text was found that says a later paper replaces them. Evidence: check of `wp/PL6`. S.
+- `topic/b-physics` opens with the Bs plot; the angle β, which also asked for it, heads CP violation only, since a topic shows one plot. Evidence: the merge of `wp/PL5`. S.
+
+### HEP Graph
+
+- The example search: after deployment, press it once on the live site; if a person is missing or there is no route, change the pair in `static/index.html` and `tests/browser_database.cjs`. Evidence: check of `wp/HG2`. S.
+- The person chosen in Lineage is not in the address. Evidence: check of `wp/HG2`. S.
+- The "Atlas" link in the header sits too high and is underlined (`static/styles.css`). Evidence: check of `wp/HG1`. S.
+- README line 34 says the deployed graph has no certified doctoral overlay, while About and Family map describe adviser records: the owner should confirm which is true. Evidence: check of `wp/HG1`. S.
+- `tests/browser_database.cjs` is not run by CI. Evidence: checks of `wp/HG1`, `wp/HG2`. S.

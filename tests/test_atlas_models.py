@@ -984,6 +984,16 @@ def test_layered_set_in_js_matches_data(atlas):
     assert len(listed) == len(set(listed)) == len(FLAGSHIP_MODELS) == 24
 
 
+def test_the_loader_offers_no_model_page_for_a_file_that_is_not_a_detector(atlas):
+    """data/atlas/models/ also holds the figures of the things to do: `getModel` refuses each by name."""
+    text = (ROOT / "static" / "atlas" / "js" / "loader.js").read_text(encoding="utf-8")
+    guard = text.split("export async function getModel(slug)")[1].split(".includes(slug)")[0]
+    refused = set(re.findall(r"'([a-z0-9-]+)'", guard)) - {"index"}
+    others = {slug for slug, record in atlas.models.items()
+              if record.get("type") != "detector_model" and not slug.startswith("fire-")}
+    assert refused == others and "slug.startsWith('fire-')" in text
+
+
 def test_without_models_every_answer_is_empty():
     class Empty:
         models: dict = {}

@@ -214,6 +214,8 @@ def test_a_positive_electron_is_called_a_positron(bundles):
                            {"kind": "electron", "energy": 20, "charge": -1, "phi": 0}])
     for tracks in out.values():
         assert [t["sentence"].split(" left ")[0] for t in tracks] == ["The positron", "The electron"]
+    forward = _forward(bundles, [{"kind": "electron", "energy": 20, "charge": q, "slope": 0.12} for q in (1, -1)])
+    assert [" ".join(t["sentence"].split()[:2]) for t in forward["tracks"]] == ["The positron", "The electron"]
     view = (JS / "views" / "fire-controls.js").read_text(encoding="utf-8")   # shared by both fire pages
     assert "${trackKindName(t.kind, t.charge)}" in view  # the track's title, too
 
