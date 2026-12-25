@@ -164,7 +164,7 @@ export const PLOTS = {
     slug: 'cp-angle-beta',
     title: 'Matter against antimatter: the angle β',
     panels: [
-      { id: 'main', title: 'The angle β since its discovery' },
+      { id: 'main', title: 'The angle β since 2001' },
       { id: 'first', title: 'First attempts' },
     ],
     topics: [

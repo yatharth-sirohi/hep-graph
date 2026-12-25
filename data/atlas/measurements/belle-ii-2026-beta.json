@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-02",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2612.04684, submission history",
+  "date_quote": "Submitted on 2 Dec 2026",
+  "experiment_id": "experiment:belle-ii",
+  "experiment_name": null,
+  "label": "Belle II, 2020 to 2024 data (2026)",
+  "paper": {
+    "arxiv": "2612.04684",
+    "doi": null,
+    "journal": null,
+    "title": "Measurement of $\\sin 2\\phi_1$ in $B^0 \\to \\psi K^0$ decays at Belle II"
+  },
+  "plot": "cp-angle-beta",
+  "points": [
+    {
+      "as_written": "0.735",
+      "confidence": "verified",
+      "key": "sin2beta",
+      "kind": "value",
+      "locator": "arXiv:2612.04684, abstract",
+      "note": "The paper says this measurement supersedes the earlier Belle II one.",
+      "panel": "main",
+      "quote": "$\\sin 2ϕ_1 = 0.735 \\pm 0.023\\text{ (stat)} \\pm 0.011\\text{ (syst)}$",
+      "series": "belle-ii",
+      "uncertainties": [
+        {
+          "as_written": "0.023",
+          "minus": 0.023,
+          "plus": 0.023,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.011",
+          "minus": 0.011,
+          "plus": 0.011,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.735,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Belle II 2026",
+  "slug": "belle-ii-2026-beta",
+  "sources": [
+    "src:plots-belle-ii-2026"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
