@@ -55,7 +55,8 @@ function renderEntities(manifest) {
 
 function renderTiers(coverage) {
   const buckets = {};
-  for (const row of coverage.rows) {
+  // The registry also holds a few rows for laboratories and machines: this table counts experiments.
+  for (const row of coverage.rows.filter((r) => String(r.entity_id).startsWith('experiment:'))) {
     const tier = row.tier || '?';
     const state = row.researched || 'none';
     if (!buckets[tier]) buckets[tier] = { full: 0, partial: 0, none: 0 };

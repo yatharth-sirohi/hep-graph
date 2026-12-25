@@ -51,3 +51,14 @@ def test_running_years_are_the_sourced_ones(slug, start, end):
     """Each was first entered with wrong or partial years: NA31's 1988 claim rests on its 1986 data."""
     run = load('experiments')[f'experiment:{slug}']['intervals'][0]
     assert (run['start'], run['end']) == (start, end)
+
+
+def test_every_experiment_has_a_row_in_the_coverage_registry() -> None:
+    """The coverage table counts registry rows: an experiment without one is left out of it."""
+    data = Path(__file__).resolve().parent.parent / "data" / "atlas"
+    rows = {row["entity_id"] for path in (data / "coverage").glob("*.json")
+            for row in json.loads(path.read_text(encoding="utf-8")) if row.get("entity_id")}
+    rows |= {row["experiment_id"] for path in (data / "coverage").glob("*.json")
+             for row in json.loads(path.read_text(encoding="utf-8")) if row.get("experiment_id")}
+    known = {json.loads(path.read_text(encoding="utf-8"))["id"] for path in (data / "experiments").glob("*.json")}
+    assert sorted(known - rows) == []

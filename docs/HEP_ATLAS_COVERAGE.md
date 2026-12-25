@@ -42,7 +42,7 @@ lists what each record still lacks regardless of that claim.
 | A | 23 | 21 | 2 | 0 |
 | B | 166 | 11 | 155 | 0 |
 | C | 142 | 2 | 140 | 0 |
-| D | 103 | 4 | 99 | 0 |
+| D | 112 | 4 | 108 | 0 |
 
 ## Independent verification by workstream
 
@@ -82,6 +82,7 @@ Rows without one were verified only by their researcher and the validator.
 | muons | 6 | yes — VERIFY_muons.md |
 | neutrino-2 | 41 | no |
 | neutrino-mass-0vbb | 11 | yes — VERIFY_neutrino-mass-0vbb.md |
+| plots | 9 | no |
 | precision-2 | 31 | no |
 | reactor-solar-neutrino | 11 | yes — VERIFY_reactor-solar-neutrino.md |
 | space-detectors | 4 | no |
@@ -96,18 +97,18 @@ exists with sourced content. Gaps are computed per record, not declared.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Accelerator neutrinos | 29 | 29 | 15 | 1 | 1 | 1 | 13 |
 | Atmospheric neutrinos | 3 | 3 | 3 | 0 | 0 | 0 | 0 |
-| Axions and ALPs | 7 | 7 | 5 | 0 | 1 | 0 | 1 |
+| Axions and ALPs | 11 | 11 | 5 | 4 | 4 | 4 | 5 |
 | Coherent elastic neutrino-nucleus scattering | 5 | 5 | 3 | 0 | 0 | 0 | 2 |
 | Colliders | 64 | 64 | 20 | 1 | 2 | 0 | 42 |
 | Cosmic rays, gamma rays and astroparticle | 16 | 16 | 1 | 5 | 6 | 0 | 14 |
 | Dark matter direct detection | 85 | 85 | 46 | 3 | 8 | 5 | 32 |
-| Direct neutrino mass | 6 | 6 | 2 | 1 | 0 | 0 | 4 |
+| Direct neutrino mass | 7 | 7 | 2 | 2 | 0 | 1 | 5 |
 | Fixed target, rare kaons and long-lived particles | 18 | 18 | 5 | 4 | 1 | 0 | 13 |
 | Gamma rays | 16 | 16 | 6 | 3 | 3 | 0 | 7 |
 | Heavy ions | 21 | 21 | 5 | 0 | 4 | 1 | 14 |
 | High-energy and astrophysical neutrinos | 14 | 14 | 10 | 2 | 1 | 0 | 3 |
-| Muon precision and rare processes | 18 | 18 | 13 | 2 | 2 | 0 | 3 |
-| Neutrinoless double beta decay | 18 | 18 | 8 | 1 | 4 | 0 | 8 |
+| Muon precision and rare processes | 19 | 19 | 13 | 3 | 2 | 1 | 4 |
+| Neutrinoless double beta decay | 20 | 20 | 8 | 3 | 4 | 2 | 10 |
 | Other | 5 | 5 | 0 | 5 | 2 | 2 | 5 |
 | Reactor and low-energy neutrinos | 17 | 17 | 9 | 2 | 1 | 0 | 7 |
 | Solar and radiochemical neutrinos | 7 | 7 | 2 | 0 | 1 | 0 | 4 |
@@ -119,8 +120,8 @@ exists with sourced content. Gaps are computed per record, not declared.
 | hadron_structure | 27 | 27 | 10 | 4 | 6 | 1 | 14 |
 | neutron_precision | 11 | 11 | 4 | 1 | 0 | 1 | 7 |
 | nucleon_decay | 5 | 5 | 1 | 0 | 0 | 0 | 4 |
-| rare_kaon | 4 | 4 | 0 | 3 | 1 | 1 | 3 |
-| **All** | **434** | **434** | **184** | **44** | **46** | **14** | **220** |
+| rare_kaon | 5 | 5 | 0 | 4 | 1 | 2 | 4 |
+| **All** | **443** | **443** | **184** | **53** | **49** | **23** | **229** |
 
 ## Per-experiment detail
 
@@ -174,10 +175,14 @@ exists with sourced content. Gaps are computed per record, not declared.
 | ABRACADABRA | researched | technical documents |
 | ADMX | researched | — |
 | ALPS II | researched | — |
+| CAPP haloscopes | researched | collaboration, historical intervals, major results, technical documents |
 | CAST | researched | — |
 | DMRadio | researched | historical intervals |
 | HAYSTAC | researched | — |
 | IAXO | researched | — |
+| ORGAN | researched | collaboration, historical intervals, major results, technical documents |
+| QUAX | researched | collaboration, historical intervals, major results, technical documents |
+| Tokyo axion helioscope | researched | collaboration, major results, technical documents |
 
 ### Coherent elastic neutrino-nucleus scattering
 
@@ -376,6 +381,7 @@ exists with sourced content. Gaps are computed per record, not declared.
 | ECHo | researched | — |
 | HOLMES | researched | technical documents |
 | KATRIN | researched | — |
+| MIBETA | researched | collaboration, major results, technical documents |
 | Mainz neutrino-mass experiment | researched | collaboration, technical documents |
 | Project 8 | researched | technical documents |
 | Troitsk nu-mass experiment | researched | technical documents |
@@ -473,6 +479,7 @@ exists with sourced content. Gaps are computed per record, not declared.
 
 | Experiment | State | Still missing |
 | --- | --- | --- |
+| CERN muon g-2 experiments | researched | collaboration, major results, technical documents |
 | COMET | researched | historical intervals |
 | DeeMe | researched | technical documents |
 | E821 | researched | — |
@@ -503,6 +510,8 @@ exists with sourced content. Gaps are computed per record, not declared.
 | CUORE | researched | — |
 | CUORICINO | researched | institution membership, technical documents |
 | CUPID | researched | historical intervals, technical documents |
+| CUPID-0 | researched | collaboration, major results, technical documents |
+| CUPID-Mo | researched | collaboration, major results, technical documents |
 | EXO-200 | researched | — |
 | GERDA | researched | — |
 | Heidelberg-Moscow | researched | technical documents |
@@ -685,6 +694,7 @@ exists with sourced content. Gaps are computed per record, not declared.
 | Experiment | State | Still missing |
 | --- | --- | --- |
 | AGS neutral-kaon CP-violation experiment | researched | collaboration, technical documents |
+| E391a | researched | collaboration, major results, technical documents |
 | Fermilab E731 | researched | institution membership, technical documents |
 | KOTO II | researched | historical intervals, major results |
 | NA31 | researched | institution membership, technical documents |

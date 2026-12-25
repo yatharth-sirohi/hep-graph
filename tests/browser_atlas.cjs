@@ -3897,7 +3897,7 @@ async function openResultsControls(page) {
     const atlas = await loadAtlas(p);
     const eligible = Object.values(atlas.sites).filter((s) => s.depth_mwe && typeof s.depth_mwe.value === "number" && s.muon_flux && typeof s.muon_flux.value === "number");
     const depthOnly = Object.values(atlas.sites).filter((s) => s.depth_mwe && typeof s.depth_mwe.value === "number" && !s.muon_flux);
-    assert.equal(eligible.length, 15);
+    assert.equal(eligible.length, 21);
     assert.equal(await p.locator("#ug-chart .ch-point").count(), eligible.length, "one point per site with both a depth and a flux");
     assert.equal(await p.locator("table.ug-table tbody tr").count(), eligible.length, "the table has the same rows");
     assert.equal(await p.locator(".ug-depth-list li").count(), depthOnly.length, "sites with a depth and no flux are listed under the chart");
@@ -3913,9 +3913,10 @@ async function openResultsControls(page) {
       return { title: !!svg.querySelector("title").textContent, desc: svg.querySelector("desc").textContent.length > 50, labelled: !!svg.getAttribute("aria-labelledby") };
     });
     assert.deepEqual(named, { title: true, desc: true, labelled: true });
-    // Hollow: the record marked approximate or simulated (JUNO), and the legend says so. LNGS Hall B's value is
+    // Hollow: the records marked approximate or simulated, each named, and the legend says so. LNGS Hall B's value is
     // MACRO's measurement quoted by a later paper: it is drawn as measured.
-    assert.equal(await p.locator("#ug-chart .ch-point .ch-mark.is-hollow").count(), 1);
+    assert.deepEqual((await p.locator("#ug-chart .ch-point:has(.ch-mark.is-hollow)").evaluateAll((els) => els.map((el) => el.dataset.id))).sort(),
+      ["site:juno-jiangmen-underground-lab", "site:kamioka-mozumi-mine-super-kamiokande", "site:yemilab-handuk"]);
     assert.match(await p.locator("#ug-chart .ch-legend").innerText(), /Approximate, or a simulation/);
     assert.deepEqual(await labelProblems(p), [], "labels neither overlap nor leave the chart");
     // A point opens its site.
@@ -5152,6 +5153,38 @@ async function openResultsControls(page) {
       await ctx.close();
     });
 
+    await record("Tours: a view that opens slowly leaves the keyboard on Next, and leaves a Menu opened meanwhile open", async () => {
+      const { ctx, p } = await viewContext({ viewport: { width: 1440, height: 900 } });
+      let release;
+      const held = new Promise((resolve) => { release = resolve; });
+      await p.route("**/js/views/plot.js*", async (route) => { await held; await route.continue(); });
+      // Steps 4 and 5 are the same view: Next is pressed while it is still opening.
+      await p.goto(tourURL("weighing-the-w", "?step=4"));
+      await p.locator("#tour-card:not([hidden]) .tour-step-title").waitFor({ timeout: 45000 });
+      await p.locator("#view-body .loading-note").waitFor({ timeout: 45000 });
+      await p.locator(".tour-next").focus();
+      await p.keyboard.press("Enter");
+      await p.waitForFunction(() => /^Step 5 /.test((document.querySelector(".tour-count") || {}).textContent || ""));
+      release();
+      await p.locator("#view-body svg").first().waitFor({ timeout: 45000 });
+      await p.waitForTimeout(500); // the focus, if it is taken, is taken when the view has mounted
+      assert.equal(await p.evaluate(() => document.activeElement.classList.contains("tour-next")), true, "Next keeps the keyboard");
+      await ctx.close();
+      const other = await viewContext({ viewport: { width: 1440, height: 900 } });
+      let go;
+      const wait = new Promise((resolve) => { go = resolve; });
+      await other.p.route("**/js/views/plot.js*", async (route) => { await wait; await route.continue(); });
+      await other.p.goto(viewURL("#/view/plot/w-mass"));
+      await other.p.locator("#view-body .loading-note").waitFor({ timeout: 45000 });
+      await other.p.locator("#menu-btn").click();
+      assert.equal(await other.p.locator("#menu-btn").getAttribute("aria-expanded"), "true");
+      go();
+      await other.p.locator("#view-body svg").first().waitFor({ timeout: 45000 });
+      await other.p.waitForTimeout(500);
+      assert.equal(await other.p.locator("#menu-btn").getAttribute("aria-expanded"), "true", "the Menu stays open");
+      await other.ctx.close();
+    });
+
     await record("Tours: ?step= round-trips (reload, Back and Forward), is clamped, and #/tour/<slug>?step=N and #/view/tour/<slug> are the same route", async () => {
       const higgs = tourList.find((t) => slugOf(t) === "higgs-hunt");
       const { ctx, p } = await viewContext({ viewport: { width: 1440, height: 900 } });
@@ -5396,7 +5429,7 @@ async function openResultsControls(page) {
       await w.locator("#start-card").waitFor({ timeout: 30000 });
       await openStartMore(w);
       assert.equal(await w.locator("#start-tours").isVisible(), true);
-      assert.match(await w.locator("#start-tours-hint").innerText(), /9 short, sourced walks/);
+      assert.match(await w.locator("#start-tours-hint").innerText(), new RegExp(`^${tourList.length} short, sourced walks`));
       // How to read the globe, then the tour (the first of the card's options), then the questions.
       assert.deepEqual(await w.locator("#start-card h3").allTextContents(),
         ["How to use the Atlas", "Take a tour", "Or start from a question"], "the tour is the first of the card's options");
