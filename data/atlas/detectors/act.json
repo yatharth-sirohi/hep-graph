@@ -116,8 +116,7 @@
     "src:c2-cmb-act-receiver",
     "src:c2-cmb-actpol-instrument",
     "src:c2-cmb-act-dr6-maps",
-    "src:c2-cmb-lambda-act",
-    "src:act-optical-design-2007"
+    "src:c2-cmb-lambda-act"
   ],
   "specs": {
     "diameter": {
@@ -134,21 +133,6 @@
       "unit": "m",
       "value": 6,
       "verified_at": "2026-10-26"
-    },
-    "height": {
-      "approx": false,
-      "confidence": "verified",
-      "dimension": "length",
-      "display": "12 m",
-      "locator": "arXiv:1007.0290, caption of figure 1",
-      "note": "Full height of the whole telescope.",
-      "quote": "The telescope has a low profile; the full height is 12 m.",
-      "sources": [
-        "src:c2-cmb-act-receiver"
-      ],
-      "unit": "m",
-      "value": 12,
-      "verified_at": "2026-12-22"
     }
   },
   "status": "decommissioned",
