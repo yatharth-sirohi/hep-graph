@@ -541,7 +541,10 @@ the server sends it, it is 26 per cent of the whole first screen. The first-load
 cut it and left both for a decision: a first-screen slice would save about 330 kB, moving only the prose and
 the text specs about 184 kB (`docs/HEP_ATLAS_ARCHITECTURE.md`, "What the first screen downloads"). Either
 changes the loader, every reader of a record and the bundle contract.
-Size M. Helps: maintainer, newcomer. State: open; measured, not started.
+Update, 25 December, after the last wave: 2,726,806 bytes (91%) and 477,857 compressed as the build measures it
+(96% of the limit; 489,070 at the level the server uses). One more wave of records of this size crosses the
+limit: do the move before it. Experiments are 37% of the compressed file, detectors 28%, collaborations 12%.
+Size M. Helps: maintainer, newcomer. State: open; measured, not started. **Next in line.**
 
 **3.3 Opening the first "Sources" section downloads 2 MB.** **[first ten]**
 Evidence: the same build: `provenance.json` is 10,153,084 bytes (1,420,121 compressed) and `sources.json`
@@ -853,7 +856,7 @@ limits, dates, sentences and hedges (`wp/RD1`, `wp/RD2`); link and quote checker
   many addresses refuse our tools. Evidence: `check-CGc`. S. Newcomer.
 - **A.13 The note that a website is a history page is dropped by the build,** so the reader sees only the address
   (`hepgraph/atlas/build.py`). Evidence: `check-CGc`. S. Newcomer.
-- **A.14 Detectors without a 3D model:** @NOMODEL@; HERA-B, HADES, A1, UA2 and others were handed back
+- **A.14 Detectors without a 3D model:** 117 of 446 (147 of 410 before); HERA-B, HADES, A1, UA2 and others were handed back
   because no source prints an overall size. Evidence: coverage-gaps 9, the outline batches' reports. L. Physicist.
 - **A.15 A third of detector records held no sourced number** (129 of 410; ALPHA, AEgIS, A1). Evidence: coverage-gaps 10. L.
   Physicist.

@@ -23,7 +23,7 @@ export const PAGE_ROWS = [
     'A button on a 3D model with dated parts', { patch: { entity: { type: 'view', slug: 'model/cms' } } }),
   page('poster', 'Poster: save a picture of this view', ['poster', 'print a poster', 'save image', 'download a picture'],
     'Menu, then save image', { press: 'export-btn' }),
-  page('projector', 'Projector mode for classrooms', ['classroom', 'classroom mode', 'for teachers', 'teachers', 'teaching'],
+  page('projector', 'Projector mode', ['classroom', 'classroom mode', 'for teachers', 'teachers', 'teaching'],
     'Larger type and a light theme', { press: 'theme-btn' }),
   page('about', 'About the Atlas', ['about', 'methodology', 'how the atlas is made'], 'Sources and coverage', { href: '/atlas/about.html' }),
   page('help', 'Help and questions to start from', ['help', 'how to use the atlas'], 'Guided start', { press: 'help-btn' }),
