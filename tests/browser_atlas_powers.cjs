@@ -104,6 +104,11 @@ const IDS = Object.keys(TRUE);
     assert.equal(Number(text[1].replace(/,/g, '')) * (text[2] === 'km' ? 1000 : 1), seen.barM, `${what}: the bar's words`);
     const k = seen.barPx / seen.barM; // pixels for each metre
     assert.ok(Math.abs(k / (seen.side / 10 ** seen.pt) - 1) < 0.02, `${what}: the scale is not the zoom's`);
+    // "... across" in the corner is the picture's width, whichever side of it is the shorter.
+    const span = /^([\d.,]+) (m|km) across$/.exec(seen.span);
+    assert.ok(span, `${what}: the corner says ${seen.span}`);
+    const said = Number(span[1].replace(/,/g, '')) * (span[2] === 'km' ? 1000 : 1);
+    assert.ok(Math.abs(said / (seen.width / k) - 1) < 0.02, `${what}: ${seen.span}, but the picture is ${seen.width / k} m wide`);
     for (const [id, drawn] of Object.entries(seen.objects)) {
       TRUE[id].forEach((metres, i) => {
         const got = drawn[i] / k;
