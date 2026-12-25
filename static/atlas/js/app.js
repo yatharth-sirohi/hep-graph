@@ -438,9 +438,16 @@ async function main() {
     inputEl: els.searchInput,
     listEl: els.searchResults,
     load: async () => {
+      // The words the search knows beyond those rows, and the glossary it defines from.
+      const beyond = Promise.all([import('./searchwords.js'), loader.getGlossary().catch(() => ({ terms: [] }))]);
       const [rows, results] = await Promise.all([loader.getSearchEntries(), loader.getResults()]);
+      const [words, glossary] = await beyond;
+      const { entries, hints } = words.searchData({
+        entries: [...rows, ...viewSearchEntries(atlas)], atlas, results: results.list, terms: glossary.terms,
+      });
       return {
-        entries: [...rows, ...viewSearchEntries(atlas)],
+        entries,
+        hints,
         // Experiments, facilities and results are also found through the research
         // topic they are filed under (search "Higgs", reach ATLAS, CMS and CERN).
         atlas,

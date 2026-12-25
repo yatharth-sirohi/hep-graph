@@ -55,7 +55,7 @@
 //: section) has a name of its own and few rivals for it, so when it matches as well as a record does,
 //: "energy frontier" and "going underground" lead to the chart and not to a topic of the same words.
 export const TYPE_ORDER = ['view', 'experiment', 'facility', 'collaboration', 'site', 'detector',
-  'accelerator', 'beamline', 'topic', 'tour', 'result', 'document', 'institution'];
+  'accelerator', 'beamline', 'topic', 'term', 'tour', 'result', 'document', 'institution'];
 
 // Question words and fillers: "where was the Higgs discovered" is about the
 // Higgs and a discovery. Dropped only while some other word remains.
@@ -63,6 +63,18 @@ const STOPWORDS = new Set([
   'a', 'an', 'the', 'of', 'in', 'on', 'at', 'to', 'for', 'and', 'or', 'is', 'was', 'were', 'are', 'be',
   'by', 'with', 'from', 'what', 'where', 'when', 'who', 'which', 'how', 'why', 'did', 'do', 'does',
   'it', 'its', 'about', 'this', 'that', 'as', 'into',
+]);
+
+// More filler, but only in a question ("how long is the LHC"): "long baseline" keeps its "long".
+const QUESTION_START = new Set(['what', 'where', 'when', 'who', 'which', 'how', 'why', 'is', 'are', 'can', 'do', 'does', 'did']);
+const QUESTION_WORDS = new Set(['there', 'long', 'old', 'made', 'make', 'work', 'works', 'happen', 'happens', 'can',
+  'i', 'we', 'you', 'much', 'many']);
+
+// British spellings and a few common misspellings, read as one word on both sides.
+const SPELLINGS = new Map([
+  ['centre', 'center'], ['centres', 'centers'], ['flavour', 'flavor'], ['flavours', 'flavors'], ['colour', 'color'],
+  ['metre', 'meter'], ['metres', 'meters'], ['neutrinoes', 'neutrinos'], ['antartica', 'antarctica'],
+  ['acclerator', 'accelerator'], ['acelerator', 'accelerator'], ['detecter', 'detector'], ['detecters', 'detectors'],
 ]);
 
 // Query words that also mean something the Atlas files under another word,
@@ -88,7 +100,7 @@ export function fold(text) {
 
 /** Words of a text: runs of letters and digits. */
 export function tokenize(text) {
-  return fold(text).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  return fold(text).split(/[^\p{L}\p{N}]+/u).filter(Boolean).map((word) => SPELLINGS.get(word) || word);
 }
 
 /** A word with a plural or verb ending taken off ("oscillations" ->
@@ -222,7 +234,8 @@ function phraseTier(keyWords, phraseWords) {
 
 /** Builds the matcher over the search entries. `related` maps an entry id to
  * the research topics it is filed under: `{ id -> [{ name, aliases }] }`. */
-export function createMatcher(entries, related = new Map()) {
+export function createMatcher(entries, related = new Map(), hints = {}) {
+  const weights = hints.weight || new Map();
   const rows = entries.map((entry) => {
     const own = [piece(entry.name), ...(entry.aliases || []).map(piece)];
     const topics = (related.get(entry.id) || []).map((topic) => ({
@@ -239,6 +252,7 @@ export function createMatcher(entries, related = new Map()) {
       squeezed: [piece(entry.name), ...(entry.aliases || []).map(piece)].map((p) => p.squeezed),
       topics,
       rank: typeRank(entry.type),
+      weight: weights.get(entry.id) ?? 2,
     };
   });
 
@@ -249,6 +263,8 @@ export function createMatcher(entries, related = new Map()) {
       for (const word of words) vocabulary.set(word, (vocabulary.get(word) || 0) + 1);
     }
   }
+
+  const byId = new Map(entries.map((entry) => [entry.id, entry]));
 
   /** For one row and one word (with its spellings): where it is found. */
   function locate(row, variants) {
@@ -273,25 +289,26 @@ export function createMatcher(entries, related = new Map()) {
     return best;
   }
 
-  function score(row, wordVariants, phrase, joined = '') {
-    const plain = scoreWords(row, wordVariants, phrase, joined);
+  function score(row, wordVariants, phrases, joined = '') {
+    const plain = scoreWords(row, wordVariants, phrases, joined);
     // "CMS experiment" against an experiment is "CMS", unless its own name says it better ("JUNO central detector").
     if (wordVariants.length > 1 && KIND_WORDS.get(wordVariants[wordVariants.length - 1][0]) === row.entry.type) {
       const rest = wordVariants.slice(0, -1);
       const words = rest.map((variants) => variants[0]);
-      const named = score(row, rest, words.join(' '), words.join(''));
+      const named = score(row, rest, [words.join(' ')], words.join(''));
       if (named && named.complete && named.tier < 3 && !(plain && plain.complete && plain.tier <= named.tier)) return named;
     }
     return plain;
   }
 
-  function scoreWords(row, wordVariants, phrase, joined) {
+  function scoreWords(row, wordVariants, phrases, joined) {
+    const phrase = phrases ? phrases[0] : null;
     // The name typed apart ("ice cube") or run together ("superk"); "2" also reads as "II".
     let squeezed;
     if (joined.length >= 4) {
       const spellings = [joined, joined.replace(/2$/, 'ii')];
       if (row.squeezed.some((key) => spellings.includes(key))) squeezed = 0;
-      else if (phrase.includes(' ') && row.squeezed.some((key) => spellings.some((s) => key.startsWith(s)))) squeezed = 1;
+      else if (phrase?.includes(' ') && row.squeezed.some((key) => spellings.some((s) => key.startsWith(s)))) squeezed = 1;
     }
     const located = wordVariants.map((variants) => locate(row, variants));
     const matched = located.filter((l) => l.level < Infinity);
@@ -301,21 +318,25 @@ export function createMatcher(entries, related = new Map()) {
     // The whole name, typed apart or run together, is as good as a word typed whole.
     const quality = squeezed === undefined ? matched.reduce((sum, l) => sum + l.quality, 0) : 0;
     let tier;
-    if (complete && phrase) {
-      if (row.ownKeys.includes(phrase)) tier = 0;
-      else if (row.ownKeys.some((key) => key.startsWith(phrase))) tier = 1;
-      else if (row.ownKeys.some((key) => key.includes(phrase))) tier = 2;
+    // The phrase as typed, and without its question words: "what is the LHC" is the name "LHC".
+    for (const text of complete && phrase ? phrases : []) {
+      let found;
+      if (row.ownKeys.includes(text)) found = 0;
+      else if (row.ownKeys.some((key) => key.startsWith(text))) found = 1;
+      else if (row.ownKeys.some((key) => key.includes(text))) found = 2;
       // The same phrase with simple plurals folded ("neutrino oscillation" is the topic "Neutrino
       // oscillations"), word for word: it can only make the match better.
-      const folded = row.ownWords.map((words) => phraseTier(words, phrase.split(' '))).filter((t) => t !== undefined);
-      if (folded.length) tier = Math.min(tier === undefined ? Infinity : tier, ...folded);
+      const folded = row.ownWords.map((words) => phraseTier(words, text.split(' '))).filter((t) => t !== undefined);
+      if (folded.length) found = Math.min(found ?? Infinity, ...folded);
+      if (found !== undefined) tier = Math.min(tier ?? Infinity, found);
     }
     // A country's name asks for what is there, ahead of names that merely contain it or start with it.
     if (row.country && phrase === row.country && row.entry.type === 'facility') tier = Math.min(tier ?? 0.5, 0.5);
     if (squeezed !== undefined) tier = Math.min(tier ?? squeezed, squeezed);
     if (tier === undefined) tier = 3 + level;
     const via = matched.find((l) => l.via);
-    const topicLead = !!phrase && row.entry.type === 'topic' && tokenize(row.entry.name).join(' ').startsWith(phrase);
+    const topicLead = !!phrases && row.entry.type === 'topic'
+      && phrases.some((text) => tokenize(row.entry.name).join(' ').startsWith(text));
     return {
       row, complete, count: matched.length, tier, quality, topicLead, via: level === 2 && via ? via.via : null,
     };
@@ -328,6 +349,8 @@ export function createMatcher(entries, related = new Map()) {
     || a.tier - b.tier
     || a.quality - b.quality
     || a.row.rank - b.row.rank
+    // Of two equal matches, the better-known record (coverage tier, landmark results).
+    || a.row.weight - b.row.weight
     // A view's "every question" page before its single topics (entry.lead).
     || Number(!!b.row.entry.lead) - Number(!!a.row.entry.lead)
     || a.row.entry.name.length - b.row.entry.name.length;
@@ -367,7 +390,7 @@ export function createMatcher(entries, related = new Map()) {
       for (const row of rows) {
         // Only a name that holds the start of the first word can score under 3: skip the rest, this runs per keystroke.
         if (!row.country && !row.squeezed.some((key) => key.includes(head))) continue;
-        const s = score(row, list.map((word) => [word]), list.join(' '), list.join(''));
+        const s = score(row, list.map((word) => [word]), [list.join(' ')], list.join(''));
         if (s && s.complete && s.tier < 3) keep(row, 2.5 + s.tier / 10, s.quality);
       }
     }
@@ -437,16 +460,23 @@ export function createMatcher(entries, related = new Map()) {
    * the topic an entry was reached through, else null). */
   return function search(query, limit = 40) {
     // "g minus 2" is "g-2" read aloud; "USA" and "UK" are the countries' everyday names.
-    const typed = tokenize(fold(query).replace(/\bg[\s-]*minus[\s-]*(?:2|two)\b/, 'g 2'));
+    const spoken = tokenize(fold(query).replace(/\bg[\s-]*minus[\s-]*(?:2|two)\b/, 'g 2'));
+    const typed = hints.rewrite && spoken.length ? hints.rewrite(spoken) : spoken;
     const allWords = EVERYDAY_COUNTRIES.get(typed.join(' ')) || typed;
     if (!allWords.length) return [];
     const phrase = allWords.join(' ');
-    const meaningful = allWords.filter((word) => !STOPWORDS.has(word));
+    const question = QUESTION_START.has(allWords[0]);
+    const meaningful = allWords.filter((word) => !STOPWORDS.has(word) && !(question && QUESTION_WORDS.has(word)));
     let words = meaningful.length ? meaningful : allWords;
     // "particle accelerator" is an accelerator: every accelerator here is a particle accelerator (and so a collider).
     if (words.length === 2 && words[0] === 'particle' && (KIND_WORDS.get(words[1]) === 'accelerator'
       || oneSlip(singular(words[1]), 'collider'))) words = [words[1]];
 
+    // A question that asks for a list (a place, a technology, a year) is answered from the records.
+    const listed = hints.ask?.(allWords);
+    if (listed) return listed.map((id) => byId.get(id)).filter(Boolean).slice(0, limit).map((entry) => ({ entry, via: null }));
+
+    const phrases = [...new Set([phrase, words.join(' ')])];
     const asTyped = words.map((word) => [word]);
     const relaxed = words.map((word) => {
       const root = stem(word);
@@ -458,9 +488,9 @@ export function createMatcher(entries, related = new Map()) {
     // still reaches the "Observation of ..." papers, but "discovery" papers
     // that say exactly that stay on top).
     const joined = words.join('');
-    const exact = rows.map((row) => score(row, asTyped, phrase, joined)).filter((s) => s && s.complete);
+    const exact = rows.map((row) => score(row, asTyped, phrases, joined)).filter((s) => s && s.complete);
     const seen = new Set(exact.map((s) => s.row));
-    const looser = rows.filter((row) => !seen.has(row)).map((row) => score(row, relaxed, phrase, joined))
+    const looser = rows.filter((row) => !seen.has(row)).map((row) => score(row, relaxed, phrases, joined))
       .filter((s) => s && s.complete)
       .map((s) => ({ ...s, tier: s.tier + 10 }));
     const complete = [...exact, ...looser];
@@ -478,13 +508,21 @@ export function createMatcher(entries, related = new Map()) {
       const ordered = words.some((word) => stem(word) === 'discover')
         ? orderForDiscovery(complete, words.filter((word) => stem(word) !== 'discover'))
         : complete.sort(byRank);
+      // One broad word means the thing, not a university or a society whose name holds it.
+      if (words.length === 1 && ordered.some((s) => s.row.entry.type !== 'institution' && s.tier % 10 < 3)) {
+        const behind = (s) => Number(s.row.entry.type === 'institution' && s.tier > 0);
+        ordered.sort((a, b) => behind(a) - behind(b));
+      }
       return spread(ordered, words).slice(0, limit).map((s) => ({ entry: s.row.entry, via: s.via }));
     }
-    const any = rows.map((row) => score(row, relaxed, null)).filter(Boolean);
-    return any
+    const any = rows.filter((row) => row.entry.kind !== 'Page').map((row) => score(row, relaxed, null)).filter(Boolean);
+    const some = any
       .sort((a, b) => b.count - a.count || byRank(a, b))
       .slice(0, limit)
       .map((s) => ({ entry: s.row.entry, via: s.via }));
+    // Said to the reader: none of these holds every word (search.js).
+    some.partial = some.length > 0;
+    return some;
   };
 }
 
@@ -498,6 +536,7 @@ const VIEW_WORDS = {
  * ends with it ("ATLAS detector"). A view's row may bring its own word (`kind`: the registry
  * gives every activity's rows "Activity"). */
 export function typeWord(entry) {
+  if (entry.type === 'term') return 'Definition';
   const word = entry.type === 'view'
     ? entry.kind || VIEW_WORDS[String(entry.id).replace(/^view:/, '').split('/')[0]] || 'Picture'
     : String(entry.type).replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());

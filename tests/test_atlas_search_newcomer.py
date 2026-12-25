@@ -36,7 +36,7 @@ def score(tmp_path_factory: pytest.TempPathFactory) -> dict:
 
     built = build(ROOT / "data" / "atlas", ROOT / "static" / "atlas" / "generated", check=True)
     folder = tmp_path_factory.mktemp("bundles")
-    for name in ("atlas.json", "results.json", "search.json"):
+    for name in ("atlas.json", "results.json", "search.json", "glossary.json"):
         (folder / name).write_bytes(built.files[name].encode() if isinstance(built.files[name], str) else built.files[name])
     run = subprocess.run([NODE, str(ROOT / "tests" / "search_newcomer.mjs"), str(folder), "--json"],
                          capture_output=True, text=True, check=True, timeout=600)
@@ -135,6 +135,48 @@ def test_a_country_name_is_not_corrected_to_another_word(rules: dict) -> None:
 
 def test_one_slip_is_one_letter_or_one_swap(rules: dict) -> None:
     assert rules["slips"] == [True, True, True, True, False, False]
+
+
+ANSWERS_SCRIPT = r"""
+const { load } = await import(`${process.argv[1]}/search_newcomer.mjs`);
+const search = await load(process.argv[2]);
+const ids = (q) => search(q, 40).map((r) => r.entry.id);
+console.log(JSON.stringify({
+  partial: Object.fromEntries(['newest experiments', 'LHC', 'detectors in Japan'].map((q) => [q, !!search(q, 5).partial])),
+  space: ids('in space'), italy: ids('labs in Italy'), y2015: ids('2015').slice(0, 5),
+}));
+"""
+
+
+@pytest.fixture(scope="module")
+def answers(tmp_path_factory: pytest.TempPathFactory) -> dict:
+    from hepgraph.atlas.build import build
+
+    built = build(ROOT / "data" / "atlas", ROOT / "static" / "atlas" / "generated", check=True)
+    folder = tmp_path_factory.mktemp("answers")
+    for name in ("atlas.json", "results.json", "search.json", "glossary.json"):
+        (folder / name).write_bytes(built.files[name].encode() if isinstance(built.files[name], str) else built.files[name])
+    run = subprocess.run([NODE, "--input-type=module", "-e", ANSWERS_SCRIPT, str(ROOT / "tests"), str(folder)],
+                         capture_output=True, text=True, check=True, timeout=300)
+    return json.loads(run.stdout)
+
+
+def test_a_list_of_some_of_the_words_is_marked_as_such(answers: dict) -> None:
+    assert answers["partial"] == {"newest experiments": True, "LHC": False, "detectors in Japan": False}
+
+
+def test_nothing_in_space_is_said_as_nothing(answers: dict) -> None:
+    assert answers["space"] == []
+
+
+def test_labs_in_a_country_are_that_country_s_facilities(answers: dict) -> None:
+    assert {"facility:lngs", "facility:infn-lnf-frascati"} <= set(answers["italy"])
+    assert all(i.startswith("facility:") for i in answers["italy"]), answers["italy"]
+
+
+def test_a_year_lists_its_results_discoveries_first(answers: dict) -> None:
+    assert all(i.startswith("result:") and i.endswith("2015") for i in answers["y2015"]), answers["y2015"]
+    assert "result:opera-tau-neutrino-appearance-discovery-2015" == answers["y2015"][0]
 
 
 def test_a_search_for_the_discovery_leads_with_the_two_papers(score: dict) -> None:

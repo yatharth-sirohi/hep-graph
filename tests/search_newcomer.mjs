@@ -116,6 +116,34 @@ export const QUERIES = [
   ['ride a beam', [v('ride/lhc'), 'view:ride/*', v('beam-section/*')]], ['fire a particle', [v('fire')]], ['go underground', UNDERGROUND],
   ['compare', [v('compare/')]], ['powers of ten', [v('powers')]], ['things to do', [v('activities')]], ['games', [v('activities'), v('fire')]],
   ['tour', ['tour:*']], ['guided tour', ['tour:*']],
+  // ---- a newcomer's own way of asking (audit "search-quality", round 1) ----
+  // a question or "the" in front of a name
+  ['what is the LHC', LHC], ['the LHC', LHC], ['what is a muon', [t('muon*'), v('plot/muon-g-2'), v('shaft')]], ['what did LEP do', [a('lep')]],
+  ['how long is the LHC', LHC], ['how does a particle detector work', [v('design')]], ['is there a detector in Antarctica', POLE],
+  ['what is the universe made of', DM], ['how old is the universe', [t('cosmology')]], ['can I see a neutrino', [v('sees/*')]],
+  ['what happens when protons collide', [v('energy-frontier/collision')]],
+  // the glossary
+  ['luminosity', ['term:luminosity']], ['what is luminosity', ['term:luminosity']], ['scintillator', ['term:scintillator']],
+  ['photomultiplier', ['term:photomultiplier-tube']], ['PMT', ['term:photomultiplier-tube']], ['calorimeter', ['term:calorimeter']],
+  ['time projection chamber', ['term:time-projection-chamber']], ['overburden', ['term:overburden']], ['cherenkov radiation', ['term:cherenkov-light']],
+  // a kind of thing in a place
+  ['detectors in Japan', [...SK, ...HK, d('belle'), d('belle-ii')]], ['experiments in China', [e('juno'), d('juno'), e('lhaaso')]], ['labs in Italy', [f('lngs'), f('infn-lnf-frascati')]],
+  ['England', [f('boulby*')]], ['British labs', [f('boulby*')]], ['telescope Argentina', AUGER], ['Korea', ['country:KR']],
+  ['under the sea', [e('km3net'), e('antares'), f('km3net'), f('baikal*')]], ['Africa', [e('h*e*s*s'), f('hess*')]], ['in a mine', ['facility:*']],
+  // the parts of the interface
+  ['time lapse', [v('page/timelapse')]], ['timelapse', [v('page/timelapse')]], ['poster', [v('page/poster')]], ['classroom', [v('page/projector')]],
+  ['for teachers', [v('page/projector')]], ['timeline', [v('page/timeline')]], ['help', [v('page/help')]], ['globe', [v('page/globe')]], ['about', [v('page/about')]],
+  // technologies and subjects
+  ['liquid argon', [...DUNE, e('icarus'), e('microboone'), d('protodune*'), d('dune*')]], ['liquid xenon', [...LZ, e('xenonnt'), d('xenonnt')]],
+  ['water detector', [...SK, ...HK]], ['dark matter detector', [t('dark-matter'), e('xenonnt'), ...LZ]], ['atom smasher', [v('energy-frontier*'), t('collider-physics')]],
+  // spelling and slips
+  ['center of mass energy', [v('energy-frontier'), 'term:centre-of-mass-energy']], ['neutrino flavour', [r('sno-nc*'), t('neutrino-oscillations'), r('minos*')]],
+  ['particle acclerator', ['accelerator:*', v('energy-frontier*'), t('accelerator*')]], ['antartica neutrino', POLE],
+  // years
+  ['2012', HIGGS], ['1998', [r('sk-atmospheric-oscillation-evidence-1998')]], ['1983', [r('ua1-w*'), r('ua2-w*'), 'tour:w-and-z-at-cern']],
+  ['discoveries in the 1970s', [r('gargamelle*'), r('mark*'), r('aubert*'), r('herb*')]],
+  // a broad word
+  ['Sun', [t('solar-neutrinos')]], ['universe', [t('cosmology')]], ['synchrotron', ['term:synchrotron']], ['muons', [v('plot/muon-g-2')]],
 ];
 
 const matches = (id, target) => (target.endsWith('*') || target.includes('*')
@@ -131,7 +159,11 @@ export async function load(dir) {
   const list = (Array.isArray(results) ? results : Object.values(results.results || results)).filter((x) => x && x.id);
   const entries = read('search.json').entries
     .map(([type, id, name, aliases, subtitle]) => ({ type, id, name, aliases: aliases || [], subtitle: subtitle || '' }));
-  return rank.createMatcher([...entries, ...viewSearchEntries(atlas)], rank.buildRelatedTopics(atlas, list));
+  const words = await import(path.join(JS, 'searchwords.js'));
+  const data = words.searchData({
+    entries: [...entries, ...viewSearchEntries(atlas)], atlas, results: list, terms: read('glossary.json').terms,
+  });
+  return rank.createMatcher(data.entries, rank.buildRelatedTopics(atlas, list), data.hints);
 }
 
 export async function run(dir) {
