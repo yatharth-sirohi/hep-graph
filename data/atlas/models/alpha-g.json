@@ -1,67 +1,86 @@
 {
   "configuration": {
     "sources": [
-      "src:precision-2-alpha-g-gravity-nature-2023"
+      "src:alpha-g-rtpc-design-2016"
     ],
-    "text": "One part, not the whole detector: the atom trapping volume used in the 2023 gravity measurement, nominal size."
+    "text": "One part, not the whole detector: the radial time projection chamber round the trap, at the approximate size given in its 2016 design paper."
   },
   "detector_id": "detector:alpha-g",
   "draws": "part",
   "field": [],
   "frame": {
-    "origin": "The middle of the trapping volume"
+    "origin": "The middle of the chamber"
   },
   "layers": [
     {
       "axis": "y",
       "dims": {
-        "d_out": {
-          "approx": false,
+        "d_in": {
+          "approx": true,
           "confidence": "verified",
           "dimension": "length",
-          "display": "4.4 cm",
-          "locator": "doi:10.1038/s41586-023-06527-1, description of the apparatus",
-          "note": "Nominal atom trapping volume.",
-          "quote": "The atom trapping volume is nominally a vertical cylinder of 4.4 cm diameter and 25.6 cm height.",
+          "display": "about 20 cm",
+          "locator": "arXiv:1609.06656, section I (Introduction)",
+          "note": "Inner diameter of the chamber, approximate in the paper.",
+          "quote": "The rTPC consists of a large cylinder (∼ 2.3 m long, ∼ 40 cm outer diameter and ∼ 20 cm inner diameter) filled with a mixture of Ar and CO2 gases",
           "sources": [
-            "src:precision-2-alpha-g-gravity-nature-2023"
+            "src:alpha-g-rtpc-design-2016"
           ],
           "unit": "cm",
-          "value": 4.4,
+          "value": 20,
+          "verified_at": "2026-12-22"
+        },
+        "d_out": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 40 cm",
+          "locator": "arXiv:1609.06656, section I (Introduction)",
+          "note": "Outer diameter of the chamber, approximate in the paper.",
+          "quote": "The rTPC consists of a large cylinder (∼ 2.3 m long, ∼ 40 cm outer diameter and ∼ 20 cm inner diameter) filled with a mixture of Ar and CO2 gases",
+          "sources": [
+            "src:alpha-g-rtpc-design-2016"
+          ],
+          "unit": "cm",
+          "value": 40,
           "verified_at": "2026-12-22"
         },
         "length": {
-          "approx": false,
+          "approx": true,
           "confidence": "verified",
           "dimension": "length",
-          "display": "25.6 cm",
-          "locator": "doi:10.1038/s41586-023-06527-1, description of the apparatus",
-          "note": "Nominal atom trapping volume.",
-          "quote": "The atom trapping volume is nominally a vertical cylinder of 4.4 cm diameter and 25.6 cm height.",
+          "display": "about 2.3 m",
+          "locator": "arXiv:1609.06656, section I (Introduction)",
+          "note": "Length of the chamber, which stands upright; approximate in the paper.",
+          "quote": "The rTPC consists of a large cylinder (∼ 2.3 m long, ∼ 40 cm outer diameter and ∼ 20 cm inner diameter) filled with a mixture of Ar and CO2 gases",
           "sources": [
-            "src:precision-2-alpha-g-gravity-nature-2023"
+            "src:alpha-g-rtpc-design-2016"
           ],
-          "unit": "cm",
-          "value": 25.6,
+          "unit": "m",
+          "value": 2.3,
           "verified_at": "2026-12-22"
         }
       },
-      "id": "trapping-volume",
-      "name": "Atom trapping volume",
-      "role": "target_volume",
+      "id": "radial-tpc",
+      "name": "Radial time projection chamber",
+      "role": "tracker",
       "shape": "tube",
-      "what": "Holds antihydrogen atoms in a magnetic bottle, from which they are released to see whether they fall or rise."
+      "what": "Gas-filled chamber that tracks the particles flying out when an antihydrogen atom annihilates, to find where it happened."
     }
   ],
   "level": "shell",
   "not_drawn": [
     {
-      "name": "The rest of the ALPHA-g apparatus",
-      "reason": "The full device has three trapping regions; no overall size read."
+      "name": "Antihydrogen trap inside the chamber",
+      "reason": "Its height within the chamber was not read, so it is not placed."
     },
     {
-      "name": "Radial time-projection chamber and scintillator bars",
-      "reason": "Only the trapping volume is drawn."
+      "name": "Barrel scintillator round the chamber",
+      "reason": "Its bars are 2.6 m long, but no diameter was read."
+    },
+    {
+      "name": "Magnets and cryostat",
+      "reason": "No overall size read for this drawing."
     }
   ],
   "schema": "hep-atlas/0.2",
