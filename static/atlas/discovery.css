@@ -39,7 +39,7 @@
 .dc-scale span { position: absolute; top: 0; white-space: nowrap; }
 .dc-scale span + span { transform: translateX(-50%); }
 .dc-formula, .dc-note { font-size: var(--text-sm); color: var(--muted); }
-.dc-scroll { overflow-x: auto; }
+.dc-scroll { position: relative; overflow-x: auto; } /* holds the phone's hidden table head: loose, it made the page itself scroll */
 .dc-table { border-collapse: collapse; min-width: 100%; font-size: var(--text-sm); }
 .dc-table caption { text-align: left; font-weight: 600; padding-bottom: var(--space-1); }
 .dc-table th, .dc-table td { text-align: left; padding: 6px var(--space-2); border-bottom: 1px solid var(--line); vertical-align: top; }

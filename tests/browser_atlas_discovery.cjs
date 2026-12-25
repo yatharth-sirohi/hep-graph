@@ -265,6 +265,8 @@ const PAPER = 10.6; // fb^-1 behind the paper's four-lepton table
     assert.ok(axePath, 'axe-core is on NODE_PATH');
     for (const [route, options] of [['/atlas/view/discovery/z', PHONE], ['/atlas/view/discovery/w', PHONE], ['/atlas/view/discovery/w', DESKTOP]]) {
       const page = await open('?df=20', { ...options, reducedMotion: 'reduce' }, { route });
+      // Only the page's own area scrolls: the document must not, or a blank strip shows under the footer.
+      assert.ok(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight));
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
       assert.ok(await page.evaluate(() => {
         const host = document.querySelector('#view-host');
