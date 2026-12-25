@@ -981,7 +981,7 @@ def test_layered_set_in_js_matches_data(atlas):
     listed = re.findall(r"'([a-z0-9-]+)'", re.search(r"export const LAYERED = \[(.*?)\];", text, re.S).group(1))
     layered = sorted(slug for slug, record in atlas.models.items() if record.get("level") == "layered")
     assert sorted(listed) == layered
-    assert len(listed) == len(set(listed)) == 12
+    assert len(listed) == len(set(listed)) == len(FLAGSHIP_MODELS) + len(LATER_LAYERED)
 
 
 def test_without_models_every_answer_is_empty():
@@ -1648,11 +1648,12 @@ def test_junos_top_tracker_stands_45_m_above_the_pool_floor(atlas):
 
 FLAGSHIP_MODELS = ("atlas", "cms", "alice", "lhcb", "super-kamiokande", "juno", "dune-far-detector-1", "lz",
                    "nova-far-detector", "icecube", "katrin", "pierre-auger-observatory")
+LATER_LAYERED = ("cdf", "d0")  # fully layered models added after the flagships
 
 
 def _shells(atlas) -> dict:
     return {slug: record for slug, record in atlas.models.items()
-            if record["type"] == "detector_model" and slug not in FLAGSHIP_MODELS}
+            if record["type"] == "detector_model" and slug not in FLAGSHIP_MODELS + LATER_LAYERED}
 
 
 def _quotes(node, detector):
@@ -1673,6 +1674,7 @@ def test_flagships_and_shell_count(atlas):
     100 draw the whole detector, its outermost structure or its main sensitive volume. A
     shell of one part is not counted (DECISIONS 27)."""
     assert [atlas.models[slug]["level"] for slug in FLAGSHIP_MODELS] == ["layered"] * 12
+    assert [atlas.models[slug]["level"] for slug in LATER_LAYERED] == ["layered"] * len(LATER_LAYERED)
     shells = _shells(atlas)
     assert sorted(slug for slug, record in shells.items() if record.get("draws") not in schema.MODEL_DRAWS) == []
     # only a shell whose quotes the quote checker found counts (BUILD_PLAN correction 44)

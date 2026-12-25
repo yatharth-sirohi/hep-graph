@@ -1,17 +1,259 @@
 {
   "configuration": {
     "sources": [
-      "src:cdf-top-cross-section-arxiv-2001"
+      "src:cdf-wz-cross-sections-arxiv-2005",
+      "src:cdf-sforza-thesis-arxiv-2013"
     ],
-    "text": "One part of CDF, not the whole detector: its solenoid magnet. The detector as used at 1.8 TeV; the calorimeters and muon chambers around the magnet are not shown."
+    "text": "CDF II, the detector of the Tevatron's Run II (from 2001 to 2011). Its central parts only: the end calorimeters and forward muon chambers are not drawn."
   },
   "detector_id": "detector:cdf",
-  "draws": "part",
-  "field": [],
+  "field": [
+    {
+      "id": "solenoid-field",
+      "kind": "solenoid",
+      "peak": false,
+      "region": "solenoid",
+      "value": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "magnetic_field",
+        "display": "1.4 T",
+        "locator": "arXiv:hep-ex/0101036, section on the CDF detector",
+        "note": "",
+        "quote": "A superconducting solenoid of length 4.8 m and radius 1.5 m generates a 1.4-T magnetic field.",
+        "sources": [
+          "src:cdf-top-cross-section-arxiv-2001"
+        ],
+        "unit": "T",
+        "value": 1.4,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "frame": {
-    "origin": "The middle of the solenoid"
+    "origin": "The centre of the detector, where the beams collide"
   },
   "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "96 cm",
+          "locator": "arXiv:hep-ex/0211028, section on the silicon detectors",
+          "note": "",
+          "quote": "The SVX II is nearly twice as long as the original SVX and SVX’ (96 cm instead of 51 cm",
+          "sources": [
+            "src:cdf-run-ii-status-arxiv-2002"
+          ],
+          "unit": "cm",
+          "value": 96,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.5 cm",
+          "locator": "arXiv:0708.3642, section III.A.1",
+          "note": "",
+          "quote": "Five additional layers of sensors at radii ranging from 2.5 cm to 10.6 cm comprise SVX II.",
+          "sources": [
+            "src:cdf-w-mass-arxiv-2007"
+          ],
+          "unit": "cm",
+          "value": 2.5,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "10.6 cm",
+          "locator": "arXiv:0708.3642, section III.A.1",
+          "note": "",
+          "quote": "Five additional layers of sensors at radii ranging from 2.5 cm to 10.6 cm comprise SVX II.",
+          "sources": [
+            "src:cdf-w-mass-arxiv-2007"
+          ],
+          "unit": "cm",
+          "value": 10.6,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "svx",
+      "name": "Silicon vertex detector (SVX II)",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "Five layers of silicon strips close to the beam pipe record where charged particles pass, to find where they were made."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.9 m",
+          "locator": "arXiv:0806.3858, section on the CDF detector",
+          "note": "",
+          "quote": "a length of 1.9 m",
+          "sources": [
+            "src:cdf-hot-topics-arxiv-2008"
+          ],
+          "unit": "m",
+          "value": 1.9,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "20.2 cm",
+          "locator": "arXiv:0708.3642, section III.A.1",
+          "note": "",
+          "quote": "The intermediate silicon layers (ISL) are located at radii of 20.2 cm and 29.1 cm.",
+          "sources": [
+            "src:cdf-w-mass-arxiv-2007"
+          ],
+          "unit": "cm",
+          "value": 20.2,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "29.1 cm",
+          "locator": "arXiv:0708.3642, section III.A.1",
+          "note": "",
+          "quote": "The intermediate silicon layers (ISL) are located at radii of 20.2 cm and 29.1 cm.",
+          "sources": [
+            "src:cdf-w-mass-arxiv-2007"
+          ],
+          "unit": "cm",
+          "value": 29.1,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "isl",
+      "name": "Intermediate silicon layers",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "Further silicon layers between the vertex detector and the drift chamber, which help to follow tracks at smaller angles to the beam."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "310 cm",
+          "locator": "arXiv:0806.3858, section on the CDF detector",
+          "note": "",
+          "quote": "The active volume of the COT spans 310 cm in the beam direction, 43.4 cm and 132.3 cm in radius",
+          "sources": [
+            "src:cdf-hot-topics-arxiv-2008"
+          ],
+          "unit": "cm",
+          "value": 310,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "43.4 cm",
+          "locator": "arXiv:0806.3858, section on the CDF detector",
+          "note": "",
+          "quote": "The active volume of the COT spans 310 cm in the beam direction, 43.4 cm and 132.3 cm in radius",
+          "sources": [
+            "src:cdf-hot-topics-arxiv-2008"
+          ],
+          "unit": "cm",
+          "value": 43.4,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "132.3 cm",
+          "locator": "arXiv:0806.3858, section on the CDF detector",
+          "note": "",
+          "quote": "The active volume of the COT spans 310 cm in the beam direction, 43.4 cm and 132.3 cm in radius",
+          "sources": [
+            "src:cdf-hot-topics-arxiv-2008"
+          ],
+          "unit": "cm",
+          "value": 132.3,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "cot",
+      "name": "Central outer tracker (drift chamber)",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "A gas-filled chamber strung with wires. Charged particles leave ionisation along their paths, and the wires time its arrival."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "279 cm",
+          "locator": "arXiv:hep-ex/0209027, section 2",
+          "note": "Length of each scintillator bar.",
+          "quote": "216 bars (279 cm long",
+          "sources": [
+            "src:cdf-time-of-flight-arxiv-2002"
+          ],
+          "unit": "cm",
+          "value": 279,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "roughly 138 cm",
+          "locator": "arXiv:0806.3858, section on the CDF detector",
+          "note": "",
+          "quote": "extends 4.7 cm radially at a radius of roughly 138 cm",
+          "sources": [
+            "src:cdf-hot-topics-arxiv-2008"
+          ],
+          "unit": "cm",
+          "value": 138,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.7 cm",
+          "locator": "arXiv:0806.3858, section on the CDF detector",
+          "note": "",
+          "quote": "extends 4.7 cm radially at a radius of roughly 138 cm",
+          "sources": [
+            "src:cdf-hot-topics-arxiv-2008"
+          ],
+          "unit": "cm",
+          "value": 4.7,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "tof",
+      "name": "Time-of-flight counters",
+      "role": "particle_id",
+      "shape": "tube",
+      "what": "Scintillator bars that time each particle. Its speed, with its momentum, tells what kind of particle it is."
+    },
     {
       "axis": "z",
       "dims": {
@@ -30,37 +272,210 @@
           "value": 4.8,
           "verified_at": "2026-12-22"
         },
-        "r_out": {
+        "r_in": {
           "approx": false,
           "confidence": "verified",
           "dimension": "length",
           "display": "1.5 m",
-          "locator": "arXiv:hep-ex/0101036, section on the CDF detector",
-          "note": "Radius of the solenoid. The paper does not say inner or outer.",
-          "quote": "A superconducting solenoid of length 4.8 m and radius 1.5 m generates a 1.4-T magnetic field.",
+          "locator": "arXiv:hep-ex/0508029, section II.A",
+          "note": "Another CDF paper gives the radius of the solenoid as 1.5 m without saying inner or outer.",
+          "quote": "located at the outer radius of the tracking region (1.5 m)",
           "sources": [
-            "src:cdf-top-cross-section-arxiv-2001"
+            "src:cdf-wz-cross-sections-arxiv-2005"
           ],
           "unit": "m",
           "value": 1.5,
           "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "bound": "em-calorimeter.r0"
         }
       },
+      "ghost_reason": "Its thickness is not printed; drawn out to the inner face of the calorimeter.",
       "id": "solenoid",
       "name": "Superconducting solenoid magnet",
       "role": "magnet",
       "shape": "tube",
       "what": "A superconducting coil that fills the tracking volume with a magnetic field, so that charged particles curve."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "half_length": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "239 cm",
+          "locator": "arXiv:0708.3642, section III.A.2",
+          "note": "This is how far the shower-maximum strip chambers inside the calorimeter reach; the calorimeter's own length is not printed.",
+          "quote": "The strip chambers extend from 6-239 cm in |z|",
+          "sources": [
+            "src:cdf-w-mass-arxiv-2007"
+          ],
+          "unit": "cm",
+          "value": 239,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "approximate",
+          "dimension": "length",
+          "display": "173 cm",
+          "locator": "arXiv:1302.0389, section 2.2.4",
+          "note": "From a Ph.D. thesis of the collaboration.",
+          "quote": "The CEM is a hollow cylinder located at 173 < r < 208 cm",
+          "sources": [
+            "src:cdf-sforza-thesis-arxiv-2013"
+          ],
+          "unit": "cm",
+          "value": 173,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "approximate",
+          "dimension": "length",
+          "display": "208 cm",
+          "locator": "arXiv:1302.0389, section 2.2.4",
+          "note": "From a Ph.D. thesis of the collaboration.",
+          "quote": "The CEM is a hollow cylinder located at 173 < r < 208 cm",
+          "sources": [
+            "src:cdf-sforza-thesis-arxiv-2013"
+          ],
+          "unit": "cm",
+          "value": 208,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "em-calorimeter",
+      "name": "Central electromagnetic calorimeter",
+      "role": "em_calorimeter",
+      "shape": "tube",
+      "what": "Sheets of lead and scintillator. Electrons and photons shower here and leave their energy as flashes of light."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "r_in": {
+          "bound": "em-calorimeter.r1"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "347 cm",
+          "locator": "arXiv:0708.3642, section III.A.3",
+          "note": "The central muon chambers stand at its outer edge.",
+          "quote": "of the CHA, 347 cm from the z axis.",
+          "sources": [
+            "src:cdf-w-mass-arxiv-2007"
+          ],
+          "unit": "cm",
+          "value": 347,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "bound": "em-calorimeter.z0"
+        },
+        "z_to": {
+          "bound": "em-calorimeter.z1"
+        }
+      },
+      "ghost_reason": "Its length is not printed; drawn as long as the electromagnetic calorimeter inside it.",
+      "id": "hadron-calorimeter",
+      "name": "Central hadronic calorimeter",
+      "role": "hadron_calorimeter",
+      "shape": "tube",
+      "what": "Sheets of steel and scintillator that stop the hadrons, such as pions and protons, and measure their energy."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "640 cm",
+          "locator": "arXiv:hep-ex/0412071, section II",
+          "note": "Length of the outer chambers, which are arranged as a box; drawn round.",
+          "quote": "The chambers are 640 cm long",
+          "sources": [
+            "src:cdf-jpsi-cross-section-arxiv-2004"
+          ],
+          "unit": "cm",
+          "value": 640,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "347 cm",
+          "locator": "arXiv:0708.3642, section III.A.3",
+          "note": "Radius of the first muon chambers; the steel stands just outside them.",
+          "quote": "of the CHA, 347 cm from the z axis.",
+          "sources": [
+            "src:cdf-w-mass-arxiv-2007"
+          ],
+          "unit": "cm",
+          "value": 347,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "60 cm",
+          "locator": "arXiv:hep-ex/0412071, section II",
+          "note": "Thickness of the steel between the two sets of chambers.",
+          "quote": "second set of muon drift chambers is located behind an additional 60 cm of steel",
+          "sources": [
+            "src:cdf-jpsi-cross-section-arxiv-2004"
+          ],
+          "unit": "cm",
+          "value": 60,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "muon-chambers",
+      "name": "Central muon chambers and steel",
+      "role": "muon_system",
+      "shape": "tube",
+      "what": "Drift chambers, 60 cm of steel, then more chambers. Muons pass through; almost everything else has been stopped."
     }
   ],
-  "level": "shell",
+  "level": "layered",
   "not_drawn": [
     {
-      "name": "Calorimeters and muon chambers",
-      "reason": "They surround the magnet; no overall size of the detector is sourced here."
+      "name": "Beam pipe and Layer 00",
+      "reason": "A thin silicon layer sits on the beam pipe, 1.3 cm out. The pipe has no printed size here."
+    },
+    {
+      "name": "Plug calorimeters",
+      "reason": "They close both ends. Their outer diameter is printed, but not where they stand along the beam."
+    },
+    {
+      "name": "Wall hadron calorimeter",
+      "reason": "Covers the ends of the central calorimeter; its sizes are not printed."
+    },
+    {
+      "name": "Muon extension and forward muon chambers",
+      "reason": "Cone-shaped and toroid chambers with no printed sizes."
+    },
+    {
+      "name": "Luminosity counters",
+      "reason": "Cones of Cherenkov counters inside the plug calorimeters; their place is not printed."
     }
   ],
   "schema": "hep-atlas/0.2",
+  "size_note": {
+    "locator": "arXiv:1302.0389, section 2.2.1",
+    "quote": "a length of ∼ 16 m and a diameter of ∼ 12 m",
+    "sources": [
+      "src:cdf-sforza-thesis-arxiv-2013"
+    ],
+    "text": "The whole detector is about 16 m long and 12 m across; the parts drawn here are smaller."
+  },
   "slug": "cdf",
   "template": "collider-barrel",
   "type": "detector_model"

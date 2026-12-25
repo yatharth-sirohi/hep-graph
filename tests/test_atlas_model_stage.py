@@ -395,7 +395,7 @@ def walk_rows(flagships):
 
 
 def test_the_slider_and_the_line_agree_at_every_step_of_every_flagship(flagships, walk_rows):
-    assert len(flagships) == 12 and len(walk_rows) == 12 * 21
+    assert len(flagships) == 14 and len(walk_rows) == 14 * 21  # the twelve flagships, CDF and D0
     for row in walk_rows:
         at = (row["slug"], row["percent"])
         beam = flagships[row["slug"]]["template"].endswith("-spectrometer")

@@ -12,6 +12,7 @@ export const GALLERY_TITLE = 'Walk-in detectors';
 export const LAYERED = [
   'atlas', 'cms', 'alice', 'lhcb', 'super-kamiokande', 'juno', 'dune-far-detector-1', 'lz',
   'nova-far-detector', 'icecube', 'katrin', 'pierre-auger-observatory',
+  'cdf', 'd0',
 ];
 
 /** A detector's name without its last word: "CMS", "Super-Kamiokande". The word stays where the
