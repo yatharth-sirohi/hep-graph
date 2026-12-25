@@ -1874,6 +1874,7 @@ const DETECTOR_PHRASES = {
   lumped_element_resonator: 'Resonant-circuit axion detector', haloscope: 'Axion haloscope',
   helioscope: 'Axion helioscope', spherical_proportional_counter: 'Spherical proportional counter',
   light_shining_through_wall: 'Light-shining-through-wall experiment',
+  laser_interferometer: 'Laser interferometer',
 };
 
 /** One readable phrase for what a detector is, or ''. */
