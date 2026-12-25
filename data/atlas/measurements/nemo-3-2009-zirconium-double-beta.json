@@ -1,0 +1,56 @@
+{
+  "date": "2009-06-15",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0906.2694, submission history",
+  "date_quote": "Submitted on 15 Jun 2009 (v1)",
+  "experiment_id": "experiment:nemo-3",
+  "experiment_name": null,
+  "label": "NEMO-3, zirconium-96 (2009)",
+  "paper": {
+    "arxiv": "0906.2694",
+    "doi": "10.1016/j.nuclphysa.2010.07.009",
+    "journal": "Nucl.Phys.A847:168-179,2010",
+    "title": "Measurement of the two neutrino double beta decay half-life of Zr-96 with the NEMO-3 detector"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "9.2",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+21
+        },
+        "note": "The table prints 9.2 × 10^21; the text of the PDF sets the exponent 21 before the number.",
+        "rule": "scale"
+      },
+      "definition": "Zirconium-96",
+      "key": "zr96",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:0906.2694, table 3, 0+ ground state, ⟨mββ⟩ row, NEMO-3 column",
+      "panel": "main",
+      "quote": "Summary of half-life limits T 1/2 (yr.) evaluated at the 90% CL for 0νββ mechanisms ... is the standard 0νββ decay to the ground state ... NEMO-3 Limit Previous Limit 21 9.2 × 10",
+      "run": "96Zr",
+      "series": "other",
+      "side": "lower",
+      "unit": "yr",
+      "value": 9.2e+21,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NEMO-3 ⁹⁶Zr 2009",
+  "slug": "nemo-3-2009-zirconium-double-beta",
+  "sources": [
+    "src:plots-nemo-3-2009"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
