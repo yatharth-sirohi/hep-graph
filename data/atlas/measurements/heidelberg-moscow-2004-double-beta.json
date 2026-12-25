@@ -1,0 +1,62 @@
+{
+  "date": "2004-04-08",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ph/0404088, submission history",
+  "date_quote": "Submitted on 8 Apr 2004",
+  "experiment_id": null,
+  "experiment_name": "Part of Heidelberg-Moscow",
+  "label": "Claimed signal, part of Heidelberg-Moscow (2004)",
+  "paper": {
+    "arxiv": "hep-ph/0404088",
+    "doi": "10.1016/j.physletb.2004.02.025",
+    "journal": "Phys.Lett.B586:198-212,2004",
+    "title": "Search for neutrinoless double beta decay with enriched 76Ge in Gran Sasso 1990-2003"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": [
+        "0.69",
+        "4.18"
+      ],
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+25
+        },
+        "note": "The table prints the range and best value times 10^25 years.",
+        "rule": "scale"
+      },
+      "definition": "A claimed observation, not a limit: half-life range with best value",
+      "hi": 4.18e+25,
+      "key": "ge76-claim",
+      "kind": "interval",
+      "level": {
+        "display": "3σ",
+        "method": null,
+        "value": 0.9973
+      },
+      "lo": 6.9e+24,
+      "locator": "arXiv:hep-ph/0404088, table of half-life ranges, period 1990-2003, all five detectors",
+      "note": "A claim by part of the collaboration. Later experiments with the same isotope did not see it.",
+      "panel": "main",
+      "priority": 2,
+      "quote": "1,2,3,4,5 (0.69 − 4.18) × 1025 (0.24 - 0.58) 1.19 × 1025∗",
+      "series": "ge76",
+      "unit": "yr",
+      "value": 1.19e+25,
+      "value_as_written": "1.19",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Claim (part of HM) 2004",
+  "slug": "heidelberg-moscow-2004-double-beta",
+  "sources": [
+    "src:heidelberg-moscow-hep-ph0404088"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

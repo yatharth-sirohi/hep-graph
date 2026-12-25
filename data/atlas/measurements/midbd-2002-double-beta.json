@@ -1,0 +1,76 @@
+{
+  "date": "2002-11-28",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0211071, submission history",
+  "date_quote": "Submitted on 28 Nov 2002 (v1)",
+  "experiment_id": null,
+  "experiment_name": "MiDBD",
+  "label": "Milano bolometers, final (2002)",
+  "paper": {
+    "arxiv": "hep-ex/0211071",
+    "doi": "10.1016/S0370-2693(03)00212-0",
+    "journal": "Phys.Lett.B557:167-175,2003",
+    "title": "A Calorimetric Search on Double Beta Decay of 130Te"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "2.1E23",
+      "confidence": "verified",
+      "key": "te130",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/0211071, abstract",
+      "panel": "main",
+      "quote": "By recording the pulses of each detector in anticoincidence with the others a lower limit of 2.1E23 years has been obtained at the 90 % C.L. on the lifetime for neutrinoless double beta decay of 130Te.",
+      "series": "te130",
+      "side": "lower",
+      "unit": "yr",
+      "value": 2.1e+23,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "1.1",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+23
+        },
+        "note": "The table prints > 1.1 × 10^23 years; the PDF text runs the exponent into the number.",
+        "rule": "scale"
+      },
+      "definition": "Tellurium-128",
+      "key": "te128",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/0211071, table of limits",
+      "panel": "main",
+      "quote": "128 Te 0ν : 0+ → 0+ All spectra a.c. 867.2 97.9 > 1.1 × 1023",
+      "run": "128Te",
+      "series": "other",
+      "side": "lower",
+      "tag": "¹²⁸Te",
+      "unit": "yr",
+      "value": 1.1e+23,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Milano bolometers 2002",
+  "slug": "midbd-2002-double-beta",
+  "sources": [
+    "src:plots-midbd-2002"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

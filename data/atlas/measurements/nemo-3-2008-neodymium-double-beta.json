@@ -1,0 +1,49 @@
+{
+  "date": "2008-10-01",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0810.0248, submission history",
+  "date_quote": "Submitted on 1 Oct 2008 (v1)",
+  "experiment_id": "experiment:nemo-3",
+  "experiment_name": null,
+  "label": "NEMO-3, neodymium-150 (2008)",
+  "paper": {
+    "arxiv": "0810.0248",
+    "doi": "10.1103/PhysRevC.80.032501",
+    "journal": "Phys.Rev.C80:032501,2009",
+    "title": "Measurement of the Double Beta Decay Half-life of 150-Nd and Search for Neutrinoless Decay Modes with the NEMO-3 Detector"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "1.8 x 10^22",
+      "confidence": "verified",
+      "definition": "Neodymium-150",
+      "key": "nd150",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:0810.0248, abstract",
+      "panel": "main",
+      "quote": "The observed limit on the half-life for neutrinoless double beta decay is found to be T_1/2^{0nu} > 1.8 x 10^22 years at 90 % Confidence Level.",
+      "run": "150Nd",
+      "series": "other",
+      "side": "lower",
+      "unit": "yr",
+      "value": 1.8e+22,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NEMO-3 ¹⁵⁰Nd 2008",
+  "slug": "nemo-3-2008-neodymium-double-beta",
+  "sources": [
+    "src:plots-nemo-3-2008"
+  ],
+  "superseded_by": "nemo-3-2016-neodymium-double-beta",
+  "type": "measurement"
+}
