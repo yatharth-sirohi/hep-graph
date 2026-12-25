@@ -297,6 +297,18 @@ export const VIEWS = {
       subtitle: 'Split published uncertainties and see what more data would change',
     }],
   },
+  // ---- find a particle in real collision data (views/find-particle.js)
+  'find-particle': {
+    title: 'Find a particle in real collision data',
+    load: () => import('./find-particle.js'),
+    pageTitle: (arg) => (arg ? null : 'Find a particle in real collision data'),
+    readsYear: false,
+    searchEntries: () => [{
+      type: 'view', id: 'view:find-particle', name: 'Find a particle in real collision data',
+      aliases: ['dimuon mass', 'invariant mass', 'J/psi peak', 'Z peak', 'CMS open data'],
+      subtitle: 'Real CMS muon pairs: watch the J/psi, the upsilons and the Z stand out',
+    }],
+  },
   // ---- ride the beam (ride.js): a proton through CERN's chain (`ride/lhc`), or a neutrino
   // through the Earth (`ride/<beamline>[~<row>]`).
   ride: {

@@ -385,7 +385,7 @@ export async function getModelIndex() {
  * a reader can act on, never an empty model. */
 export async function getModel(slug) {
   const bundlePath = `models/${slug}.json`;
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || ['index', 'shaft-ride', 'powers-of-ten', 'ride-facts', 'discovery-higgs', 'bend', 'decay-check', 'supernova-1987a', 'one-second', 'error-budget'].includes(slug)
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || ['index', 'shaft-ride', 'powers-of-ten', 'ride-facts', 'discovery-higgs', 'bend', 'decay-check', 'supernova-1987a', 'one-second', 'error-budget', 'find-particle'].includes(slug)
       || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
   }
@@ -432,6 +432,12 @@ export async function getOneSecond() {
 export async function getErrorBudget() {
   if (!(await isBundleListed('models/error-budget.json'))) throw new Error('this Atlas data has no error budgets');
   return fetchJSON('models/error-budget.json');
+}
+
+// ---- find a particle (views/find-particle.js): published masses and what the events file is
+export async function getFindParticle() {
+  if (!(await isBundleListed('models/find-particle.json'))) throw new Error('this Atlas data has no dimuon events');
+  return fetchJSON('models/find-particle.json');
 }
 
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------

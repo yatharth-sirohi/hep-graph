@@ -1036,6 +1036,17 @@ measured value; that a part is a number of its quote; that no record holding its
 own parts is split again (`model-budget`); and that the parts make the record's
 total in quadrature within 5 %.
 
+**A42. Stretch data: real collision events of "Find a particle" (2026-12-25).**
+`data/atlas/models/find-particle.json` has `type: "dimuon_facts"`: the sourced
+`facts` (the muon mass and the PDG masses and widths of the eight particles
+marked), a `record` of cited statements from the CERN Open Data record (purpose,
+selection, licence, file) and an `events` block (the CSV's address, size and
+Adler-32, and the packed file's path, size, SHA-256 and event count).
+`models.py` checks it like the other sourced files; the checksum must be the one
+the record quotes. `scripts/atlas_dimuon.py` packs the CSV into
+`static/atlas/events/`, a committed file outside `generated/`. It is not a
+detector model either.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human

@@ -33,6 +33,7 @@ ATLAS_CONTENT_TYPES = {
     '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
     '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp',
     '.woff2': 'font/woff2', '.glb': 'model/gltf-binary',
+    '.gz': 'application/gzip',    # packed events, unpacked by the page itself
 }
 # The public address, written into canonical links, link previews and the sitemap. It is a
 # setting and never the request's Host header: the CDN keeps one copy of a page for everyone,

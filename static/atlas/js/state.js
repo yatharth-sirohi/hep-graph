@@ -139,6 +139,23 @@ const onSupernova = (entity) => entity?.type === 'view' && /^supernova-1987a\/?$
 const SUPERNOVA_PARAMS = [['sn1', 'mass'], ['sn2', 'distance'], ['sn3', 'set'], ['sn4', 'shift']];
 const parseSupernova = (params) => (SUPERNOVA_PARAMS.some(([k]) => params.has(k))
   ? Object.fromEntries(SUPERNOVA_PARAMS.filter(([k]) => params.has(k)).map(([k, name]) => [name, params.get(k).slice(0, 12)])) : null);
+// ---- find a particle (views/find-particle.js): `od1`, `od2` the mass window in GeV, `od3` the
+// smallest muon pT, `od4` the largest muon |eta|, `od5` the bins drawn, `od6=1` both muons global.
+const onFind = (entity) => entity?.type === 'view' && /^find-particle\/?$/.test(entity.slug);
+const FIND_PARAMS = [['od1', 'lo'], ['od2', 'hi'], ['od3', 'pt'], ['od4', 'eta'], ['od5', 'bins'], ['od6', 'global']];
+function parseFind(params) {
+  if (!FIND_PARAMS.some(([k]) => params.has(k))) return null;
+  return Object.fromEntries(FIND_PARAMS.map(([k, name]) => [name, name === 'global' ? params.get(k) === '1' : params.get(k)]));
+}
+function writeFind(params, view) {
+  if (!view) return;
+  const usual = { lo: 0.3, hi: 300, pt: 0, eta: 2.4, bins: 150, global: false }; // find-particle-model.js DEFAULTS
+  for (const [k, name] of FIND_PARAMS) {
+    const value = view[name];
+    if (value === null || value === undefined || value === '' || value === false || Number(value) === usual[name]) continue;
+    params.set(k, value === true ? '1' : String(value));
+  }
+}
 // ---- two detectors in one room (views/room.js): `ml` (<detector>/<part>) and `mc` ----
 const onRoom = (entity) => entity?.type === 'view' && /^room(\/|$)/.test(String(entity.slug));
 // ---- room -- end --------------------------------------------------------------
@@ -244,6 +261,7 @@ function parseSearch(search) {
     decay: parseDecay(params),
     supernova: parseSupernova(params),
     oneSecond: parseOneSecond(params),
+    findView: parseFind(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -410,6 +428,7 @@ function buildURL(state) {
   if (onDecay(state.entity)) writeDecay(params, state.decay);
   if (onSupernova(state.entity)) for (const [k, name] of SUPERNOVA_PARAMS) if (state.supernova?.[name] != null) params.set(k, String(state.supernova[name]));
   if (onOneSecond(state.entity)) for (const [k, name] of ONE_SECOND_PARAMS) if (state.oneSecond?.[name] != null) params.set(k, state.oneSecond[name]);
+  if (onFind(state.entity)) writeFind(params, state.findView);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -471,6 +490,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onSupernova(current.entity)) current.supernova = null;
   if (!onOneSecond(current.entity)) current.oneSecond = null;
   if ('entity' in patch && !('errorBudget' in patch) && previousEntity?.slug !== current.entity?.slug) current.errorBudget = null;
+  if (!onFind(current.entity)) current.findView = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   const url = buildURL(current);
@@ -551,7 +571,8 @@ export function patchFromLink(href) {
     ['dk1', 'decay'], ['dk2', 'decay'], ['dk3', 'decay'], ['dk4', 'decay'],
     ['sn1', 'supernova'], ['sn2', 'supernova'], ['sn3', 'supernova'], ['sn4', 'supernova'],
     ['os1', 'oneSecond'], ['os2', 'oneSecond'], ['os3', 'oneSecond'], ['os4', 'oneSecond'],
-    ['eb1', 'errorBudget'], ['eb2', 'errorBudget'], ['eb3', 'errorBudget'], ['eb4', 'errorBudget']];
+    ['eb1', 'errorBudget'], ['eb2', 'errorBudget'], ['eb3', 'errorBudget'], ['eb4', 'errorBudget'],
+    ['od1', 'findView'], ['od2', 'findView'], ['od3', 'findView'], ['od4', 'findView'], ['od5', 'findView'], ['od6', 'findView']];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }
