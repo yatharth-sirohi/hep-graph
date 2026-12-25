@@ -22,7 +22,7 @@
 // `note` is a short remainder of the source's wording, shown in brackets after the label;
 // `worded` marks a figure that is the whole wording and is set in smaller type.
 import {
-  activeIn, monthToYear, startsBy, titleCase, regionName,
+  activeIn, statusForTimeline, monthToYear, startsBy, titleCase, regionName,
 } from './model.js';
 
 export const MAX_FACTS = 5;
@@ -193,6 +193,22 @@ function firstStart(record) {
     if (y && (!best || y < best.year)) best = { year: y, pointer: `/intervals/${i}`, status: iv.status };
   });
   return best;
+}
+/** An experiment's short name: "CMS", else "its experiment". */
+export function experimentName(experiment) {
+  const names = [experiment.name, ...(experiment.aliases || [])].filter((name) => name && name.length <= 16);
+  return names[0] || (/\(([^)]{2,16})\)\s*$/.exec(experiment.name || '') || [])[1] || 'its experiment';
+}
+/** What a result's headline number is, in words. A mass is said where the result's own name says
+ * the quoted energy is one; many values are limits, so only one with an error is called measured. */
+function measuredWhat(r) {
+  const kv = r.key_value || {};
+  const measured = /±|\+-/.test(kv.display || '');
+  if (measured && /eV/.test(kv.unit || '')) {
+    if (/\bnew (boson|particle)\b/i.test(r.name || '')) return 'mass of the new boson';
+    if (/\b(mass of|a mass|boson mass|quark mass)\b/i.test(r.name || '')) return 'measured mass';
+  }
+  return measured ? 'measured value' : 'key value';
 }
 /** The first year this record says is planned (a detector not built yet). */
 function firstPlan(record) {
@@ -428,20 +444,20 @@ const BY_TYPE = {
   result(r, { j, atlas }) {
     const year = yearOf(r.date);
     const others = new Set((r.experiment_ids || []).flatMap((id) => (j.resultsByExperiment.get(id) || []).map((x) => x.id)).filter((id) => id !== r.id));
-    const start = (r.experiment_ids || []).map((id) => atlas.experiments[id]).filter(Boolean).map((e) => firstRun(e)).filter(Boolean).sort((a, b) => a.year - b.year)[0];
+    const start = (r.experiment_ids || []).map((id) => atlas.experiments[id]).filter(Boolean).map((e) => { const run = firstRun(e); return run && { ...run, experiment: e }; }).filter(Boolean).sort((a, b) => a.year - b.year)[0];
     const topic = atlas.topics[(r.topic_ids || [])[0]];
     const onTopic = topic ? (j.resultsByTopic.get(topic.id) || []).length : 0;
     const topicName = topic && (topic.name.length <= 30 ? lower(topic.name) : 'this topic');
     const significance = /^\W*\d[\d.]*\s*σ/.test(r.significance || '') ? sourced('significance', 'significance', r.significance, '/significance') : null;
     // Many key values are limits: only one quoted with an error is called measured.
     const kv = r.key_value;
-    const value = sourced('key_value', /±|\+-/.test((kv && kv.display) || '') ? 'measured value' : 'key value', kv, '/key_value', {}, { keepUnit: true });
+    const value = sourced('key_value', measuredWhat(r), kv, '/key_value', {}, { keepUnit: true });
     const repeats = value && significance && `${value.figure}${value.unit}` === `${significance.figure}${significance.unit}`;
     return [
       repeats ? null : value,
       significance,
       date('year', year, { announcement: 'announced', preprint: 'preprint', publication: 'published' }[r.date_kind] || 'dated', { pointer: '/date' }),
-      start && year - start.year >= 1 ? derived('after', String(year - start.year), plural(year - start.year, 'year after the start', 'years after the start'), `${year} minus ${start.year}, the year its experiment began operating`) : null,
+      start && year - start.year >= 1 ? derived('after', String(year - start.year), `${plural(year - start.year, 'year', 'years')} after ${experimentName(start.experiment)} began taking data`, `${year} minus ${start.year}, the year its experiment began operating`) : null,
       count('others', others.size, 'other result from this experiment', 'other results from this experiment'),
       topic ? count('topic', onTopic, `result on ${topicName}`, `results on ${topicName}`) : null,
       count('experiments', (r.experiment_ids || []).length, 'experiment'),
@@ -474,14 +490,19 @@ const BY_TYPE = {
       count('observables', (r.observables || []).length, 'thing measured', 'things measured', { opens: 'observables' }),
     ];
   },
-  map(r) {
+  map(r, { atlas, t }) {
+    // The first number of a ring's laboratory is the ring: the largest one there, running that year.
+    const ring = Object.values((atlas && atlas.accelerators) || {})
+      .filter((a) => a.facility_id === r.facility_id && a.specs && a.specs.circumference && a.specs.circumference.value >= 1000
+        && ['active', 'upgrade', 'shutdown', 'commissioning'].includes((statusForTimeline(a.state_segments, t && (t.year != null || t.range) ? t : { year: new Date().getFullYear() }) || {}).status))
+      .sort((a, b) => b.specs.circumference.value - a.specs.circumference.value)[0];
     const km = r.extent_m / 1000;
     const below = (r.levels || []).filter((l) => l.depth_m).length;
     return [
+      ring ? sourced('ring', `around the ${(ring.aliases || []).filter((n) => n.length >= 3).sort((a, b) => a.length - b.length)[0] || ring.name}`, ring.specs.circumference, '/specs/circumference', { of: ring.id }) : null,
       derived('extent', km >= 1 ? km.toLocaleString('en-US', { maximumFractionDigits: 1 }) : String(r.extent_m), 'across', 'Width of the area the map draws', km >= 1 ? 'km' : 'm'),
       count('drawn', r.to_scale_count, 'thing drawn to scale', 'things drawn to scale'),
       count('unlocated', r.unlocated_count, 'thing not drawn: position not verified', 'things not drawn: positions not verified'),
-      count('levels', (r.levels || []).length, 'level', undefined),
       count('below', below, 'level underground', 'levels underground'),
       count('sites', (r.site_ids || []).length, 'site'),
     ];

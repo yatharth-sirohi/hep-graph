@@ -69,7 +69,7 @@
       "confidence": "verified",
       "dimension": "length",
       "display": "2475 m",
-      "note": "2475 m is the seabed depth at which the detector lines are anchored, i.e. the greatest depth of the detector, so it is recorded as depth_max (it was mislabelled depth_min). The source gives no top-of-array depth, so depth_min is left unset.",
+      "note": "2475 m is the seabed depth at which the detector lines are anchored, i.e. the greatest depth of the detector, so it is recorded as the greatest depth (it was mislabelled as the least). The source gives no top-of-array depth, so the least depth is left unset.",
       "quote": "in a site located 40 km offshore from Toulon (France) and anchored at 2475 m depth",
       "sources": [
         "src:astro-neutrino-antares-two-decades-detector-paper"

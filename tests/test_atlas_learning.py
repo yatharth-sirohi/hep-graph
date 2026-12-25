@@ -379,3 +379,17 @@ def test_mixing_url_is_normalized_and_scoped_to_the_existing_beam_lesson():
     assert 'th=15' in out['beam'] and 'th=15' in out['tour']
     assert out['link'] == 0
     assert 'th=' not in out['result'] and out['cleared'] is None
+
+
+def test_the_lab_opens_near_the_first_maximum_and_its_curve_reaches_the_swings() -> None:
+    script = """
+    import {curveEnergies, oscillationProbability as p, startEnergy} from './static/atlas/js/views/oscillation-model.js';
+    const low = curveEnergies().filter((e) => e < 0.4).map((e) => p(1285, e));
+    console.log(JSON.stringify([startEnergy(1285), startEnergy(295), Math.max(...low), Math.min(...low), curveEnergies()[0], curveEnergies().at(-1)]));
+    """
+    out = subprocess.run(['node', '--input-type=module', '-e', script], cwd=Path(__file__).resolve().parent.parent,
+                         capture_output=True, text=True, check=True)
+    dune, t2k, top, bottom, first, last = json.loads(out.stdout)
+    assert (dune, t2k) == (2.59, 0.59)
+    assert top > 0.999 and bottom < 0.001
+    assert first == pytest.approx(0.2) and last == pytest.approx(8)

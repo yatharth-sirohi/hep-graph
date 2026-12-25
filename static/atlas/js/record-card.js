@@ -5,7 +5,7 @@
 //
 // The card holds no .status-badge, .panel-subtitle, [data-summary], .kv-list or
 // .panel-section: the panel's own are the first of each in the record.
-import { cardFacts } from './card-facts.js';
+import { cardFacts, experimentName } from './card-facts.js';
 import { monthIndex, monthToYear, activeIn, byStart, stageLine, startsBy, titleCase } from './model.js';
 import { readableText } from './tex.js';
 import * as loader from './loader.js';
@@ -153,7 +153,7 @@ function markAt(at, text) {
   return el;
 }
 
-function drawBar(life, { mark = null, markText = '', caption, opens = false }) {
+function drawBar(life, { mark = null, markText = '', caption, opens = false, title = '' }) {
   const span = Math.max(12, life.to - life.from);
   const x = (m) => ((m - life.from) / span) * 100;
   const svg = s('svg', { class: 'rc-bar-svg', viewBox: '0 0 100 10', preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false' });
@@ -169,7 +169,7 @@ function drawBar(life, { mark = null, markText = '', caption, opens = false }) {
   const edge = (text, hidden) => h('span', hidden ? { class: 'is-covered' } : {}, text);
   // "Show the dates" stands in the middle of the year row, or below it where a year is there.
   const more = opens ? h('span', { class: 'rc-bar-more' }, 'Show the dates') : null;
-  return h('span', { class: `rc-bar${more && at != null ? ' has-more-below' : ''}` }, [svg, h('span', { class: 'rc-bar-ends' }, [
+  return h('span', { class: `rc-bar${more && at != null ? ' has-more-below' : ''}` }, [title ? h('span', { class: 'rc-bar-title' }, title) : null, svg, h('span', { class: 'rc-bar-ends' }, [
     edge(start, at != null && (at < MARK_ROOM || markText === String(monthToYear(life.from)))),
     at != null ? markAt(at, markText) : more,
     edge(end, at != null && (at > 100 - MARK_ROOM || markText === end))]),
@@ -250,6 +250,8 @@ export function recordCard(type, id, record, ctx) {
       bar = drawBar(span, {
         mark: at,
         markText: life && life.date ? String(life.date).slice(0, 4) : '',
+        // A bar borrowed from another record says whose it is.
+        title: life ? `Life of the ${experimentName(owner)} experiment` : '',
         caption: `${life ? `${owner.name}: ` : ''}${span.words}`,
         opens: true,
       });

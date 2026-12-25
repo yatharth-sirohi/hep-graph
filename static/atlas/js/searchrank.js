@@ -328,6 +328,8 @@ export function createMatcher(entries, related = new Map()) {
     || a.tier - b.tier
     || a.quality - b.quality
     || a.row.rank - b.row.rank
+    // A view's "every question" page before its single topics (entry.lead).
+    || Number(!!b.row.entry.lead) - Number(!!a.row.entry.lead)
     || a.row.entry.name.length - b.row.entry.name.length;
 
   /** Rows whose name holds the query with one slip corrected, ranked just behind a name that holds it

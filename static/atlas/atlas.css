@@ -2780,7 +2780,11 @@ body.about-page {
   height: 256.6px !important;
 }
 /* ---- end review F15 ---- */
-/* Leaflet's own sheet loads later with a two-class rule, so this one names three. */
+.map-stage-title {
+  display: none;
+}
+/* Leaflet's own `.leaflet-container .leaflet-control-attribution` paints an 80% white strip and its
+   sheet loads later with that two-class rule, so this one names three: the credit stays readable. */
 .map-canvas.leaflet-container .leaflet-control-attribution {
   background: #0b1620d9;
   color: var(--white);

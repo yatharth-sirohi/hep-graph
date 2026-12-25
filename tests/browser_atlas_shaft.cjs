@@ -90,7 +90,7 @@ const PHONE = { viewport: { width: 360, height: 780 }, hasTouch: true, isMobile:
       assert.ok(height > last, `the rock overhead grew at ${label}`);
       last = height;
     }
-    assert.match(await text(page, '#sh-flux'), /3\.31 × 10⁻¹⁰ cm⁻² s⁻¹/);
+    assert.match(await text(page, '#sh-flux'), /\(3\.31 ± 0\.01 stat\., ± 0\.09 syst\.\) × 10⁻¹⁰ cm⁻² s⁻¹/);
     assert.match(await page.locator('.sh-svg').textContent(), /2,039 m of rock overhead/);
     assert.equal(await page.locator('.sh-table tbody tr').count(), 4);
     assert.equal(await page.locator('.sh-table tbody tr').last().locator('a').count() > 0, true, 'the laboratory row is sourced');

@@ -118,10 +118,13 @@ body.is-map-route .header-export {
 .export-preview.is-busy {
   opacity: 0.55;
 }
+/* A tall picture is shown whole but small, so that "Download PNG" is in sight under it. */
 .export-canvas {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
+  max-height: 40vh;
 }
 .export-error {
   margin: 0;
@@ -153,11 +156,17 @@ body.is-map-route .header-export {
   font-size: var(--text-xs);
   color: var(--muted);
 }
+/* The buttons stay at the foot of the dialog however much is above them. */
 .export-actions {
+  position: sticky;
+  bottom: calc(-1 * var(--space-4));
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  margin-top: var(--space-2);
+  margin: var(--space-2) calc(-1 * var(--space-4)) calc(-1 * var(--space-4));
+  padding: var(--space-3) var(--space-4);
+  background: var(--panel);
+  border-top: 1px solid var(--line);
 }
 /* Phone views use their header action and the same dialog, moved by phone.js. */
 @media (max-width: 900px) {

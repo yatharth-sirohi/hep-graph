@@ -90,6 +90,17 @@
   --elev-3: 0 16px 48px #00000040, 0 2px 8px #00000033;
 }
 
+/* A view's figures use the width of the room's screen (their text is enlarged in the scripts). */
+:root[data-theme='projector'] .view-page {
+  max-width: 1600px;
+}
+/* The whole-Earth column grows with its text (340 px of drawing, enlarged), or its words are cut. */
+@media (min-width: 1200px) {
+  :root[data-theme='projector'] .bs-fig-grid {
+    grid-template-columns: minmax(0, 1fr) 580px;
+  }
+}
+
 /* The timeline's slider and every checkbox take the theme's accent, not the browser's blue. */
 :root[data-theme='projector'] input[type='range'],
 :root[data-theme='projector'] input[type='checkbox'] {
@@ -194,7 +205,7 @@
 
 /* The local map: dark chips become light ones, and the legend's line samples sit on the
    dark chip the map draws them on (they are the map's own colours, made for tiles). */
-:root[data-theme='projector'] .map-canvas .leaflet-control-attribution,
+:root[data-theme='projector'] .map-canvas.leaflet-container .leaflet-control-attribution,
 :root[data-theme='projector'] .map-canvas .leaflet-control-scale-line,
 :root[data-theme='projector'] .map-north {
   background: #ffffffe6;

@@ -17,6 +17,7 @@ import { WORKING_TITLE, EXAMPLES, MAX_EXPERIMENTS, MIN_EXPERIMENTS, compareRoute
 import {
   NOT_APPLICABLE, NOT_RECORDED, attachSources, buildComparison, comparisonCsv, shortExperimentName,
 } from './compare-rows.js';
+import { compareFigure } from './compare-figure.js';
 import * as tray from '../research/compare-tray.js';
 import { accessDate, downloadFile, fileName } from '../research/files.js';
 import { sourceTypeWord } from '../provenance.js';
@@ -45,7 +46,7 @@ const plainClick = (event) => event.button === 0 && !event.metaKey && !event.ctr
 export async function mount(ctx) {
   const { atlas, loader, host, navigate } = ctx;
   const body = host.body;
-  host.setExportReason('The comparison is a table, so there is no figure to make an image from. “Download CSV” on the page exports the table itself.');
+  host.setExportReason('The comparison is a table and a sketch of sizes, so there is no figure to make an image from. “Download CSV” on the page exports the table itself.');
 
   // The page opened with nothing named (the search box, a bare link): the tray's list is
   // what the reader was collecting, so open that.
@@ -109,7 +110,7 @@ export async function mount(ctx) {
     if (select.value) go([...slugs, select.value]);
   });
 
-  const csvButton = h('button', { type: 'button', class: 'primary-btn cmp-csv', id: 'cmp-csv' }, 'Download CSV');
+  const csvButton = h('button', { type: 'button', class: 'text-btn cmp-csv', id: 'cmp-csv' }, 'Download CSV');
   csvButton.disabled = experiments.length < MIN_EXPERIMENTS;
   csvButton.addEventListener('click', () => { downloadCsv(); });
 
@@ -181,11 +182,10 @@ export async function mount(ctx) {
         navigate({ entity: line.route });
       });
     } else if (line.original) {
-      // The converted value; the record's own wording is a hover or a focus away.
-      text = h('abbr', {
-        class: 'cmp-text cmp-converted', tabindex: '0', title: `Recorded as: ${line.original}`,
-        'data-original': `Recorded as: ${line.original}`,
-      }, line.text);
+      // The converted value, with the record's own wording beside it (as the CSV has it).
+      text = h('span', { class: 'cmp-text cmp-converted' }, line.text);
+      parts.push(text);
+      text = h('span', { class: 'cmp-recorded' }, ` (recorded as ${line.original})`);
     } else if (STATUS_KINDS.has(line.kind)) {
       text = h('span', { class: `status-badge status-${line.kind} cmp-status-badge`, title: line.note }, line.text);
     } else {
@@ -225,7 +225,7 @@ export async function mount(ctx) {
       return h('th', { scope: 'col' }, [link, h('span', { class: 'cmp-kind' }, exp.kind)]);
     });
     const table = h('table', { class: 'cmp-table', style: `--cols:${model.experiments.length}` }, [
-      h('caption', {}, 'The experiments side by side. Values that share a dimension are in one unit; hover or focus a converted value to see how the record words it.'),
+      h('caption', {}, 'The experiments side by side. Values that share a dimension are in one unit, with the record’s own wording beside a converted one.'),
       h('thead', {}, h('tr', {}, [h('th', { scope: 'col' }, 'Quantity'), ...heads])),
       h('tbody', {}, model.rows.map((row) => h('tr', { 'data-row': row.key }, [
         h('th', { scope: 'row' }, row.label),
@@ -314,7 +314,7 @@ export async function mount(ctx) {
       h('li', {}, [h('strong', {}, 'Host facility and site. '), 'The experiment’s facility roles and sites, each with the sources of that role or of the site’s location.']),
       h('li', {}, [h('strong', {}, 'Depth or overburden. '), 'Key specifications labelled as a depth or an overburden, and the depth and water-equivalent depth of the experiment’s sites. Metres of rock and metres water equivalent are different quantities and are never converted into each other.']),
       h('li', {}, [h('strong', {}, 'Baseline. '), 'Key specifications labelled as a baseline or a distance from the source; for a beam experiment with none, the sourced baseline of its beamline. A baseline is a quantity of accelerator-neutrino and reactor-neutrino experiments only: for any other kind (a dark-matter detector, a collider) with none recorded the cell reads “not applicable”, not “not recorded”.']),
-      h('li', {}, [h('strong', {}, 'Target or fiducial mass. '), 'Every mass among the key specifications except magnets and equipment. The label stays beside each value, because a “detector mass” is not a target mass.']),
+      h('li', {}, [h('strong', {}, 'Mass. '), 'Every mass among the key specifications except magnets and equipment: a target, a fiducial volume or the weight of a whole detector. The label stays beside each value, because a total weight is not a target mass.']),
       h('li', {}, [h('strong', {}, 'Detector size. '), 'The outer sizes each of the experiment’s detector records carries (length, width, height, diameter, tank, cryostat, central detector or spectrometer vessel, area or instrumented volume), shown as recorded with the record’s note on what was measured. The size of an inner volume, such as a time projection chamber, is left out.']),
       h('li', {}, [h('strong', {}, 'Energy. '), 'The recorded energy regime, and beam or collision energies; resolutions, thresholds and Q-values are not energies of the experiment and are left out.']),
       h('li', {}, [h('strong', {}, 'Technology. '), 'The technology class of the experiment’s detectors.']),
@@ -322,7 +322,7 @@ export async function mount(ctx) {
       h('li', {}, [h('strong', {}, 'Collaboration size. '), 'The membership recorded for the collaboration, with the date it was counted, and any collaboration-size specification.']),
     ]),
     h('h3', {}, 'Units'),
-    h('p', {}, 'Rows that share a dimension (lengths, masses, energies) are shown in one unit, chosen so no value reads below 1. Only exact powers of ten between metric units are used, and only for a value the record words as one figure and one unit (“17.5 kt”, “~295 km”). A value with more in it (“260 kt total, 188 kt fiducial”) is shown exactly as recorded and is not converted. The record’s own wording is the tooltip of every converted value, and the CSV carries it beside the converted figure as “(recorded: …)”.'),
+    h('p', {}, 'Rows that share a dimension (lengths, masses, energies) are shown in one unit, chosen so no value reads below 1. Only exact powers of ten between metric units are used, and only for a value the record words as one figure and one unit (“17.5 kt”, “~295 km”). A value with more in it (“260 kt total, 188 kt fiducial”) is shown exactly as recorded and is not converted. The record’s own wording is printed beside every converted value, and the CSV carries it beside the converted figure as “(recorded: …)”.'),
     h('h3', {}, 'Sources and the CSV'),
     h('p', {}, 'A marker is the number of a source in the list under the table and links to it. “No source recorded” means the record carries the value but provenance.json lists no source for it. The CSV has one column per experiment and a last column of the source URLs for each row; its first lines, starting with “#”, give the Atlas data version, the access date and the link to this comparison.'),
   );
@@ -330,10 +330,20 @@ export async function mount(ctx) {
   // ---- assemble, draw, then fetch the sources
   rebuild();
   host.setSubtitle(experiments.length ? experiments.map((e) => shortExperimentName(e)).join(' · ') : '');
-  const page = h('div', { class: 'cmp-page' }, [lede, editor, ...notices]);
+  // The picture comes first. On a phone the picker and the CSV button stand after the table, so
+  // that the first screen shows the comparison and not the controls.
+  const figureHolder = h('div', { class: 'cmp-figure-holder' });
+  const enough = experiments.length >= MIN_EXPERIMENTS;
+  const narrow = window.matchMedia('(max-width: 900px)').matches;
+  const page = h('div', { class: 'cmp-page' }, !enough ? [lede, editor, ...notices]
+    : (narrow ? [...notices, figureHolder, tableHolder, editor, lede] : [lede, editor, ...notices, figureHolder, tableHolder]));
   if (examples) page.append(examples);
-  if (experiments.length >= MIN_EXPERIMENTS) page.append(tableHolder, sourcesHolder);
+  if (enough) page.append(sourcesHolder);
   body.append(page);
+  if (enough) {
+    const figure = compareFigure(atlas, experiments, figureHolder.clientWidth || body.clientWidth || 360);
+    if (figure) figureHolder.append(figure);
+  }
   if (experiments.length >= MIN_EXPERIMENTS) {
     draw();
     window.setTimeout(() => { loadSources().catch((error) => window.console.warn(error)); }, 0);

@@ -763,6 +763,8 @@ _NUMBER_RE = re.compile(
 _SCI_NOTATION_RE = re.compile(
     r'(?P<mantissa>[-+]?\d(?:\d|[' + _GROUP_CHARS + r'](?=\d))*(?:\.\d+)?)'
     r'\s*[x×]\s*10\^(?P<exponent>-?\d+)')
+# A21: "(mantissa ± uncertainty) x 10^exponent": the number compared is the mantissa with its power of ten.
+_BRACKETED_MANTISSA_RE = re.compile(r'\(\s*(?P<mantissa>[-+]?\d+(?:\.\d+)?)[^()]*\)(?=\s*[x×]\s*10\^)')
 # A21: superscript digits/sign a source uses for "10³⁴" or a unit exponent
 # ("cm⁻²"); only the ones following "10" are turned into an ASCII exponent
 # (`_normalise_exponents`) — the rest are left alone, since unit detection
@@ -821,6 +823,9 @@ def display_magnitude(quantity: dict) -> float | None:
     if scale is None:
         return None
     normalised = _normalise_exponents(display)
+    # With no unit the value may be recorded in units of the power of ten itself (a branching ratio).
+    if quantity.get('unit'):
+        normalised = _BRACKETED_MANTISSA_RE.sub(r'\g<mantissa>', normalised)
     sci = _SCI_NOTATION_RE.search(normalised)
     try:
         if sci is not None:

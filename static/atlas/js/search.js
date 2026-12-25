@@ -51,7 +51,7 @@ export function init({ inputEl, listEl, entries, navigate, atlas = null, results
   function select(entry) {
     inputEl.value = '';
     close();
-    navigate({ entity: { type: entry.type, slug: entry.id.split(/:(.+)/)[1] } });
+    navigate(entry.patch || { entity: { type: entry.type, slug: entry.id.split(/:(.+)/)[1] } });
   }
 
   function setActive(index) {

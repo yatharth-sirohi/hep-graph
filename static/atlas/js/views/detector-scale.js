@@ -17,10 +17,11 @@
 // Mounted by host.js through registry.js.
 
 import {
-  ICECUBE, LEFT_OUT, PERSON_HEIGHT_M, WORKING_TITLE, buildLineup, lengthSpec, packRows,
+  ICECUBE, LEFT_OUT, PERSON_HEIGHT_M, WORKING_TITLE, buildLineup, lengthSpec, packRows, statusWord,
 } from './scale-detectors.js';
+import { enlarge, figureScale } from './chart.js';
 import { EARTH_RADIUS_M, boundsCentre, vertices } from './scale-geometry.js';
-import { readerNote, statusForTimeline, timelineAbsenceReason } from '../model.js';
+import { readerNote } from '../model.js';
 import { routeHref } from '../address.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -66,24 +67,6 @@ const POSTER_WIDTH = 1200; // CSS pixels of the line-up as a poster draws it
 const POSTER_ICE_WIDTH = 460;
 const dimsText = (entry) => `${entry.width.approx ? '~' : ''}${num(entry.width.metres)} × ${entry.height.approx ? '~' : ''}${num(entry.height.metres)} m`;
 
-const STATUS_WORDS = {
-  active: '', upgrade: '', construction: 'under construction', commissioning: 'commissioning',
-  proposed: 'proposed', approved: 'approved', planned: 'planned', completed: 'completed',
-  decommissioned: 'decommissioned', shutdown: 'shut down',
-};
-function statusWord(record, timelineState) {
-  const segments = record.state_segments || [];
-  const resolved = statusForTimeline(segments, timelineState || {});
-  const status = resolved ? resolved.status : null;
-  if (!status) {
-    const reason = timelineAbsenceReason(segments, timelineState || { year: 2026 });
-    if (reason === 'ended') return 'no longer operating';
-    if (reason === 'not_yet') return 'not yet built';
-    return 'no state recorded';
-  }
-  return Object.prototype.hasOwnProperty.call(STATUS_WORDS, status) ? STATUS_WORDS[status] : status;
-}
-
 const NICE_STEPS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
 function niceStep(minMetres) {
   return NICE_STEPS.find((step) => step >= minMetres) || NICE_STEPS[NICE_STEPS.length - 1];
@@ -91,7 +74,7 @@ function niceStep(minMetres) {
 
 // -------------------------------------------------------------------- the shapes
 /** The outline of one detector as an SVG path, its box (x, y) top-left, w × h pixels. */
-function outlinePath(shape, x, y, w, hgt) {
+export function outlinePath(shape, x, y, w, hgt) {
   if (shape === 'sphere') {
     const r = hgt / 2;
     return `M ${x + w / 2 - r} ${y + r} a ${r} ${r} 0 1 0 ${2 * r} 0 a ${r} ${r} 0 1 0 ${-2 * r} 0 Z`;
@@ -110,7 +93,7 @@ function outlinePath(shape, x, y, w, hgt) {
 }
 
 /** The ring that shows a cylinder is round (the visible rim of its top, or its near end). */
-function rimPath(shape, x, y, w, hgt) {
+export function rimPath(shape, x, y, w, hgt) {
   if (shape === 'cylinder-v') {
     const ry = Math.min(w * 0.12, hgt * 0.25);
     return `M ${x} ${y + ry} A ${w / 2} ${ry} 0 0 0 ${x + w} ${y + ry}`;
@@ -124,7 +107,7 @@ function rimPath(shape, x, y, w, hgt) {
 
 /** A person, `hgt` pixels tall, standing with feet at (x, base). A line figure: its
  * proportions follow the 1.8 m height, its strokes stay legible at a few pixels. */
-function person(x, base, hgt) {
+export function person(x, base, hgt) {
   const u = hgt / PERSON_HEIGHT_M; // pixels per metre
   const head = Math.max(0.11 * u, 1.3);
   const top = base - hgt;
@@ -138,6 +121,7 @@ function person(x, base, hgt) {
 }
 
 // ------------------------------------------------------------------------ the line-up
+const EXPORT_WIDTH_PX = 1400;
 const GUTTER_PX = 48; // the ruler's column
 const PERSON_SLOT_PX = 34;
 const LABEL_LINE_PX = 15;
@@ -157,7 +141,7 @@ function wrap(text, most = 24) {
 }
 
 function labelLines(entry, timelineState) {
-  const status = statusWord(entry.record, timelineState);
+  const status = statusWord(entry.record.state_segments, timelineState);
   return [
     ...wrap(entry.label).map((text) => ({ text, cls: 'ds-t-name' })),
     entry.part ? { text: entry.part, cls: 'ds-t-part' } : null,
@@ -362,16 +346,20 @@ function drawIceCube(ice, lineup, width, timelineState) {
   const textX = xBlock + blockW + 14;
   const dTop = yAt(depthMin.metres);
   const dBot = yAt(depthMax.metres);
+  // Where the panel is narrow the name and sizes stand above the box; beside it they would run
+  // off the panel and under the scale bar.
+  const nameX = compact ? xBlock : textX;
+  const nameY = compact ? dTop - 44 : (dTop + dBot) / 2 - 14;
   svg.append(
     s('line', { class: 'ds-dim', x1: xBlock - 10, x2: xBlock - 10, y1: dTop, y2: dBot }),
-    s('text', { class: 'ds-t-name', x: textX, y: (dTop + dBot) / 2 - 14, text: 'IceCube' }),
-    s('text', { class: 'ds-t-dims', x: textX, y: (dTop + dBot) / 2 + 3, text: `${depthMin.metres.toLocaleString('en-US')}–${depthMax.metres.toLocaleString('en-US')} m deep` }),
-    s('text', { class: 'ds-t-part', x: textX, y: (dTop + dBot) / 2 + 19, text: footprint
+    s('text', { class: 'ds-t-name', x: nameX, y: nameY, text: 'IceCube' }),
+    s('text', { class: 'ds-t-dims', x: nameX, y: nameY + 17, text: `${depthMin.metres.toLocaleString('en-US')}–${depthMax.metres.toLocaleString('en-US')} m deep` }),
+    s('text', { class: 'ds-t-part', x: nameX, y: nameY + 33, text: footprint
       ? `${num(footprint.widthM)} m across, ${num(footprint.heightM)} m north–south` : 'footprint not drawn' }),
   );
   // a scale bar of 1 km, vertical, in this panel's own scale
   const barX = width - 22;
-  const barTop = yAt(axisDepth) - 1000 * kpm;
+  const barTop = yAt(axisDepth) - 1000 * kpm; // below 2,000 m, clear of the words above the box
   svg.append(
     s('line', { class: 'ds-bar', x1: barX, x2: barX, y1: barTop, y2: yAt(axisDepth) }),
     s('line', { class: 'ds-bar', x1: barX - 5, x2: barX + 5, y1: barTop, y2: barTop }),
@@ -548,20 +536,21 @@ export async function mount(ctx) {
     const width = Math.floor(figureWrap.clientWidth || body.clientWidth || 360);
     if (width < 240) return;
     lastWidth = width;
-    scale = manual == null ? autoScale(width) : manual;
-    const { svg, step } = drawLineup(lineup, width, scale, timelineState, navigate);
-    figureWrap.replaceChildren(svg);
+    const by = figureScale(); // Projector mode: laid out narrower, then enlarged
+    scale = manual == null ? autoScale(width / by) : manual;
+    const { svg, step } = drawLineup(lineup, Math.floor(width / by), scale, timelineState, navigate);
+    figureWrap.replaceChildren(enlarge(svg, by));
     scaleNote.replaceChildren(
-      h('strong', {}, `Scale: ${scale >= 10 ? scale.toFixed(0) : scale.toFixed(1)} pixels to the metre, the same horizontally and vertically. `),
+      h('strong', {}, `Scale: ${scale * by >= 10 ? (scale * by).toFixed(0) : (scale * by).toFixed(1)} pixels to the metre, the same horizontally and vertically. `),
       `The grey ruler marks every ${step} m. No log scale, no broken axis: one linear scale for every shape here. `,
       'IceCube’s kilometre does not fit on it, so it has its own panel below, with its own scale bar. ',
-      `The status under a name (“under construction”, “no longer operating”) is the record’s, for ${timelineState && timelineState.range ? `${timelineState.range[0]}–${timelineState.range[1]}` : (timelineState && timelineState.year != null ? timelineState.year : 'the selected year')} on the timeline.`,
+      `The status under a name (“under construction”, “temporarily shut down”, “no longer operating”) is the record’s, at the end of (or today, for this year) ${timelineState && timelineState.range ? `${timelineState.range[0]}–${timelineState.range[1]}` : (timelineState && timelineState.year != null ? timelineState.year : 'the selected year')} on the timeline.`,
     );
     zoomOut.disabled = scale <= 1.01;
     zoomIn.disabled = scale >= 40;
     if (ice && ice.record) {
       const w = Math.floor(iceWrap.clientWidth || width);
-      iceWrap.replaceChildren(drawIceCube(ice, lineup, Math.max(w, 280), timelineState));
+      iceWrap.replaceChildren(enlarge(drawIceCube(ice, lineup, Math.max(Math.floor(w / by), 280), timelineState), by));
     }
   }
   zoomIn.addEventListener('click', () => { manual = Math.min(40, scale * 1.5); drawAll(); host.announce(`Scale ${manual.toFixed(1)} pixels to the metre.`); });
@@ -584,20 +573,20 @@ export async function mount(ctx) {
   drawAll();
   window.requestAnimationFrame(drawAll);
   // "Export image": the line-up, and IceCube's panel beside it once it has been drawn.
-  // A narrow screen stacks the line-up into one long column, which on a poster's sheet is a
-  // thread: there the poster's copy is laid out as on a wide screen, off the page.
-  function wideCopy() {
-    const { svg } = drawLineup(lineup, POSTER_WIDTH, autoScale(POSTER_WIDTH), timelineState, navigate);
-    const figures = [svg, ice && ice.record ? drawIceCube(ice, lineup, POSTER_ICE_WIDTH, timelineState) : null].filter(Boolean);
+  // The picture is laid out at one wide width, whatever the screen: a phone's column would make a
+  // strip eight times as tall as it is wide. IceCube stands under the rows; on a poster's sheet,
+  // which is wider than it is tall, it stands beside them.
+  host.setExporter((_choice, options) => {
+    const poster = !!options?.poster;
+    const width = poster ? POSTER_WIDTH : EXPORT_WIDTH_PX;
     const holder = h('div', { class: 'export-holder', 'aria-hidden': 'true' });
+    // A poster is fitted to its sheet; the other sizes keep the scale the reader chose.
+    const figures = [drawLineup(lineup, width, poster || manual == null ? autoScale(width) : manual, timelineState, navigate).svg];
+    if (ice && ice.record) figures.push(drawIceCube(ice, lineup, poster ? POSTER_ICE_WIDTH : EXPORT_WIDTH_PX, timelineState));
     holder.append(...figures);
     figureWrap.after(holder);
-    return { figures, layout: 'row', release: () => holder.remove() };
-  }
-  host.setExporter((_choice, options) => (options?.poster && lastWidth < POSTER_WIDTH - 200 ? wideCopy() : {
-    figures: [figureWrap.querySelector('svg'), iceWrap.querySelector('svg')].filter(Boolean),
-    layout: 'row',
-  }));
+    return { figures, layout: poster ? 'row' : 'column', release: () => holder.remove() };
+  });
 
   // ---- IceCube's panel needs the South Pole map's geometry: fetched now, after the first paint
   let destroyed = false;
@@ -609,17 +598,18 @@ export async function mount(ctx) {
       return;
     }
     const f = result.footprint;
+    drawAll();
     iceCaption.replaceChildren(
       h('strong', {}, 'A different scale. '),
-      `The bar at the right is 1 km. The instrumented ice lies ${result.depthMin.metres.toLocaleString('en-US')}–${result.depthMax.metres.toLocaleString('en-US')} m below the surface`,
+      `The vertical bar in this panel is 1 km. The instrumented ice lies ${result.depthMin.metres.toLocaleString('en-US')}–${result.depthMax.metres.toLocaleString('en-US')} m below the surface`,
       result.volume ? `, holding ${result.volume.display}` : '',
       result.spacing ? `, on strings ${mText(result.spacing)} apart` : '',
       '. ',
       f ? `The footprint (${num(f.widthM)} × ${num(f.heightM)} m${f.areaM2 ? `, ${(f.areaM2 / 1e6).toFixed(2)} km² for the 78 standard strings` : ''}) and every string are drawn from the Atlas’s own South Pole geometry records. ` : '',
-      'The detectors of the line-up above stand on the surface line at this same scale, to show how small they are beside it (they are not at IceCube’s depth).',
+      iceWrap.querySelector('.ds-strip')
+        ? 'The detectors of the line-up above stand on the surface line at this same scale, to show how small they are beside it (they are not at IceCube’s depth).' : '',
       result.note ? ` ${result.note}` : '',
     );
-    drawAll();
     fillIceMethod(host.method, result);
   }).catch((error) => {
     if (destroyed) return;

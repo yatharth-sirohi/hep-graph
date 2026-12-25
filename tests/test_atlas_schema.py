@@ -435,6 +435,14 @@ def test_quantity_and_display_magnitudes() -> None:
 
 # ------------------------------------------------- display_magnitude (A21) -
 
+def test_a21_display_magnitude_reads_a_bracketed_uncertainty_with_its_power_of_ten() -> None:
+    quantity = {"value": 3.03e-9, "unit": "cm^-2 s^-1", "dimension": "muon_flux", "display": "(3.03 ± 0.10) × 10⁻⁹ cm⁻² s⁻¹"}
+    assert schema._BRACKETED_MANTISSA_RE.sub(r"\g<mantissa>", schema._normalise_exponents(quantity["display"])) \
+        == "3.03 × 10^-9 cm⁻² s⁻¹"
+    plain = dict(quantity, display="3.03 × 10⁻⁹ cm⁻² s⁻¹")
+    assert schema.display_magnitude(quantity) == schema.display_magnitude(plain) is not None
+
+
 def test_a21_display_magnitude_handles_space_grouped_thousands() -> None:
     """"26 659 m": a plain space is a thousands separator here, not a gap
     before the next word — the review found this parsed as 26, not 26659."""

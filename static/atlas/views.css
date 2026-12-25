@@ -897,6 +897,51 @@ body.is-presenting.is-view-route .bs-stat-value {
   .view-body > .bs-stats {
     order: 2;
   }
+  /* The same for the other figures: the picture, then the words about it (text, so the order a screen
+     reader hears, words first, still reads as one page). */
+  .view-body > .ch-lede:first-child:has(+ .ef-figure),
+  .view-body > .ch-lede:first-child:has(+ .ug-figure),
+  .view-body > .bs-lede,
+  .view-body > .rs-lede,
+  .view-body > .rs-now-note {
+    order: 2;
+  }
+  .view-body > .ch-lede:first-child + .ef-figure,
+  .view-body > .ch-lede:first-child + .ug-figure,
+  .view-body > .rs-stage {
+    order: 1;
+  }
+  .view-body > .rs-scope,
+  .view-body > .rs-key-wrap,
+  .view-body > .rs-jump {
+    order: 0;
+  }
+  /* The results key in one compact row or two: each form's name; its meaning is for screen readers. */
+  .view-body .rs-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px var(--space-3);
+    font-size: var(--text-xs);
+  }
+  .view-body .rs-key-item {
+    align-items: center;
+    gap: var(--space-1);
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .view-body .rs-key-item .rs-shape {
+    margin-top: 0;
+  }
+  .view-body .rs-key-meaning,
+  .view-body .ds-controls-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   /* Two numbers across, not four tall cards. */
   .bs-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1260,6 +1305,40 @@ body.is-presenting.is-view-route .bs-stat-value {
   border-collapse: collapse;
   font-size: var(--text-sm);
 }
+.collision-answer-first {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+/* A phone's question entry: the answer stays first and the bars stay on the first screen. */
+@media (max-width: 760px) {
+  .is-question-entry .collision-answer-first {
+    margin: 0 0 var(--space-1);
+    font-size: var(--text-sm);
+  }
+}
+.ch-picked:not(:empty) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+.ch-picked p {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+.ch-picked p > * {
+  display: block;
+}
+.view-host a.ch-picked-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 .ch-table caption {
   text-align: left;
   color: var(--muted);
@@ -1347,6 +1426,7 @@ body.is-presenting.is-view-route .bs-stat-value {
     clip: rect(0 0 0 0);
   }
   .ch-table:not(.ch-method-table),
+  .ch-table:not(.ch-method-table) caption,
   .ch-table:not(.ch-method-table) tbody,
   .ch-table:not(.ch-method-table) tr,
   .ch-table:not(.ch-method-table) th,
@@ -1605,7 +1685,7 @@ body.is-presenting.is-view-route .bs-stat-value {
 }
 .rs-group {
   position: relative;
-  height: 30px;
+  min-height: 30px;
   margin-top: var(--space-2);
   border-top: 1px solid var(--line-strong);
 }
@@ -1614,6 +1694,8 @@ body.is-presenting.is-view-route .bs-stat-value {
   left: 0;
   z-index: 2;
   display: inline-block;
+  box-sizing: border-box;
+  max-width: calc(var(--rs-head-w, 210px) - 8px); /* the first year's number stays clear */
   padding: 6px var(--space-3) 0;
   background: var(--panel);
   color: var(--teal);
@@ -1621,6 +1703,21 @@ body.is-presenting.is-view-route .bs-stat-value {
   font-weight: 650;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+.rs-group.is-bare {
+  border-top: 0;
+  margin-top: 0;
+}
+/* Stacked (a phone): the numbers have a line of their own under the group's name. */
+.rs-canvas.is-stacked .rs-group:not(.is-bare) {
+  padding-bottom: 20px;
+}
+.rs-canvas.is-stacked .rs-group-name {
+  max-width: var(--rs-view-w);
+}
+.rs-canvas.is-stacked .rs-group:not(.is-bare) .rs-axis-tick {
+  top: auto;
+  bottom: 2px;
 }
 .rs-axis {
   position: absolute;
@@ -1726,6 +1823,21 @@ a.rs-lane-link {
   fill: none;
   stroke: currentColor;
   stroke-width: 2.3;
+}
+.rs-mark-label.is-landmark {
+  color: var(--white);
+}
+/* A label owed to the selected year may lie over its band: solid, so the dashed edge is not read through it. */
+.rs-mark-label.is-over-band,
+.rs-mark-label.is-selected-year {
+  background: var(--panel);
+  color: var(--white);
+}
+.rs-key-star {
+  flex: none;
+  width: 20px;
+  text-align: center;
+  color: var(--white);
 }
 .rs-mark-label {
   position: absolute;
@@ -2634,8 +2746,9 @@ a.rs-lane-link {
   .ds-lede {
     font-size: var(--text-md);
   }
+  /* The line-up first; the sentence about it follows. */
   .view-body > .ds-lede {
-    order: 0;
+    order: 2;
   }
   .view-body > .ds-figure {
     order: 1;

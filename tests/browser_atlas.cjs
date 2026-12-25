@@ -1724,9 +1724,11 @@ async function openResultsControls(page) {
             const out = await exportAs(p, preset);
             assert.match(out.name, new RegExp(`^hep-atlas_${name}_\\d{4}\\.png$`), `${name}: the file name says what it is`);
             assert.ok(out.promised.includes(`${out.sample.W} × ${out.sample.H}`), `${name}: the dialog promised "${out.promised}", the PNG is ${out.sample.W} x ${out.sample.H}`);
-            if (preset === "slide" && name !== "results-story") assert.deepEqual([out.sample.W, out.sample.H], [1920, 1080], `${name}: the slide preset is 1920 x 1080`);
-            if (name === "results-story" && preset === "slide") {
-              assert.equal(out.sample.W, 1920, "the timeline is 1920 px wide, and as tall as it needs to be");
+            // The timeline and the line-up are too tall for a slide: 1920 px wide, and called a full figure.
+            const tall = name === "results-story" || name === "detector-scale";
+            if (preset === "slide" && !tall) assert.deepEqual([out.sample.W, out.sample.H], [1920, 1080], `${name}: the slide preset is 1920 x 1080`);
+            if (tall && preset === "slide") {
+              assert.equal(out.sample.W, 1920, `${name}: 1920 px wide, and as tall as it needs to be`);
               assert.ok(out.sample.H > 1080, "taller than a slide: on one it would be too small to read");
               assert.ok(out.last.footerLines.some((line) => /taller than a slide/.test(line)), "and the footer says so");
             }
@@ -2462,9 +2464,9 @@ async function openResultsControls(page) {
           document.querySelectorAll("[data-feature-row]"),
         ).map((el) => el.innerText));
         for (const row of rows) {
-          assert.match(row, /(±\s?\d+\s?m|inferred bearing|accuracy not recorded)/,
+          assert.match(row, /(within \d+ m|inferred bearing|accuracy not recorded)/,
             `a list row must state its positional accuracy: ${JSON.stringify(row)}`);
-          assert.match(row, /(surveyed|georeferenced|derived|inferred direction)/i,
+          assert.match(row, /(surveyed|placed from map data|computed from sourced figures|inferred direction)/i,
             `a list row must state its representation class: ${JSON.stringify(row)}`);
         }
         // The unlocated list is present and sourced: silence about an entity
@@ -3888,8 +3890,9 @@ async function openResultsControls(page) {
       return { title: !!svg.querySelector("title").textContent, desc: svg.querySelector("desc").textContent.length > 50, labelled: !!svg.getAttribute("aria-labelledby") };
     });
     assert.deepEqual(named, { title: true, desc: true, labelled: true });
-    // Hollow: the records marked approximate or simulated (JUNO; LNGS Hall B), and the legend says so.
-    assert.equal(await p.locator("#ug-chart .ch-point .ch-mark.is-hollow").count(), 2);
+    // Hollow: the record marked approximate or simulated (JUNO), and the legend says so. LNGS Hall B's value is
+    // MACRO's measurement quoted by a later paper: it is drawn as measured.
+    assert.equal(await p.locator("#ug-chart .ch-point .ch-mark.is-hollow").count(), 1);
     assert.match(await p.locator("#ug-chart .ch-legend").innerText(), /Approximate, or a simulation/);
     assert.deepEqual(await labelProblems(p), [], "labels neither overlap nor leave the chart");
     // A point opens its site.
@@ -3945,7 +3948,7 @@ async function openResultsControls(page) {
     assert.equal(await p.locator('#ef-chart .ch-point[data-id="accelerator:lhc#4"]').count(), 0, "the design energy is not a point");
     // LEP climbs year by year to 209 GeV, which it reached only in 2000.
     assert.match(await aria("accelerator:lep#7"), /209 GeV.*from 2000/);
-    assert.match(await p.locator(".ef-footnotes").innerText(), /LHC: the record also states 14 TeV \(design\)/);
+    assert.match(await p.locator(".ef-footnotes").innerText(), /LHC: designed for 14 TeV, which it has not run at, so that is not drawn/);
     // LEP starts at the Z pole and LEP2 at 136 GeV in 1995, not at 209 GeV; the Tevatron
     // starts at its first 1.6 TeV collisions, a dated era, not an energy "as recorded today".
     assert.match(await aria("accelerator:lep#0"), /91 GeV.*1989/);
@@ -4019,7 +4022,7 @@ async function openResultsControls(page) {
     // The site's own panel carries the flux the chart plots.
     await p.goto(viewURL("#/site/lngs-hall-c"));
     await p.locator("#detail-panel summary", { hasText: "Depth and altitude" }).click();
-    assert.match(await p.locator("#detail-panel").innerText(), /Cosmic-ray muon flux[\s\S]*3\.432 × 10⁻⁴ m⁻² s⁻¹/);
+    assert.match(await p.locator("#detail-panel").innerText(), /Cosmic-ray muon flux[\s\S]*\(3\.432 ± 0\.003\) × 10⁻⁴ m⁻² s⁻¹/);
     await ctx.close();
   });
 
@@ -4322,7 +4325,9 @@ async function openResultsControls(page) {
               labels += 1;
               const box = label.getBoundingClientRect();
               if (shapes.some((shape) => overlap(box, shape))) found.push(`${label.textContent}: over a mark`);
-              if (edges.some((x) => x > box.left + 1 && x < box.right - 1)) found.push(`${label.textContent}: across the band`);
+              // A label owed to a landmark or to the selected year may lie over the band, on a solid ground of its own.
+              const owed = label.matches(".is-selected-year, .is-over-band") && !/rgba\(.*, 0\)|transparent/.test(getComputedStyle(label).backgroundColor);
+              if (!owed && edges.some((x) => x > box.left + 1 && x < box.right - 1)) found.push(`${label.textContent}: across the band`);
             }
           }
           return { labels, found };
@@ -4525,7 +4530,7 @@ async function openResultsControls(page) {
     assert.equal(heads.length, 4, "a Quantity column and one column per experiment");
     assert.ok((await p.locator("table.cmp-table tbody tr").count()) >= 10, "the ten rows of the brief");
     const labels = await p.locator("table.cmp-table tbody th").allInnerTexts();
-    for (const label of ["Status in", "Dates", "Host facility and site", "Depth or overburden", "Baseline", "Target or fiducial mass", "Energy", "Technology", "Key results", "Collaboration size"]) {
+    for (const label of ["Status in", "Dates", "Host facility and site", "Depth or overburden", "Baseline", "Mass", "Energy", "Technology", "Key results", "Collaboration size"]) {
       assert.ok(labels.some((l) => l.startsWith(label)), `a row for ${label}`);
     }
     assert.equal(await p.locator("table.cmp-table caption").count(), 1);
@@ -4549,9 +4554,9 @@ async function openResultsControls(page) {
       // A row that mixes units is read in one: the original is in the tooltip.
       await p.goto(viewURL("#/view/compare/atlas,juno,nova"));
       await p.locator("table.cmp-table").waitFor();
-      const converted = p.locator('tr[data-row="mass"] abbr.cmp-converted').first();
+      const converted = p.locator('tr[data-row="mass"] .cmp-converted').first();
       assert.equal(await converted.innerText(), "7 kt");
-      assert.equal(await converted.getAttribute("title"), "Recorded as: 7000 t");
+      assert.match(await p.locator('tr[data-row="mass"] .cmp-recorded').first().innerText(), /\(recorded as 7000 t\)/);
     }
     await ctx.close();
   });
@@ -4992,7 +4997,7 @@ async function openResultsControls(page) {
       assert.match(note, /No log scale, no broken axis/);
       // IceCube, at its own scale, with its own 1 km bar.
       assert.match(await p.locator(".ds-ice-svg").textContent(), /1,450–2,450 m deep/);
-      assert.match(await p.locator("#ds-ice-caption").innerText(), /The bar at the right is 1 km/);
+      assert.match(await p.locator("#ds-ice-caption").innerText(), /The vertical bar in this panel is 1 km/);
       // Method: every dimension with its source and a verbatim quote.
       await p.locator("#view-method > summary").click();
       await p.locator('[data-quote="detector:katrin|main_spectrometer_length"] q').waitFor();

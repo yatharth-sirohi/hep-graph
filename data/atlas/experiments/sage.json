@@ -68,7 +68,7 @@
       "confidence": "uncertain",
       "end": null,
       "label": "continued operations",
-      "note": "The SAGE Collaboration's 2009 paper (arXiv:0901.2200) says measurements have continued since December 1989. The only later evidence read is a CERN Courier report of 19 May 2017 ('ultra-pure gallium is still used in the SAGE experiment'); no source consulted confirms operation after that. Left open (`end: null`, ongoing at `verified_at` per §2.3) rather than asserting either a firm shutdown or firm continuation.",
+      "note": "The SAGE Collaboration's 2009 paper (arXiv:0901.2200) says measurements have continued since December 1989. The only later evidence read is a CERN Courier report of 19 May 2017 ('ultra-pure gallium is still used in the SAGE experiment'); no source consulted confirms operation after that. Left open (`end: null`, ongoing when last checked, per §2.3) rather than asserting either a firm shutdown or firm continuation.",
       "quote": "Measurements have continued with only a few brief interruptions since that time.",
       "sources": [
         "src:rf09-sage-iii-arxiv",
@@ -111,7 +111,7 @@
     {
       "confidence": "approximate",
       "locator": "SAGE Collaboration 2009 paper (arXiv:0901.2200), abstract; CERN Courier, \"Baksan scales new neutrino heights\" (19 May 2017)",
-      "note": "The paper's abstract states that SAGE measures the solar neutrino capture rate with a gallium metal target. That the gallium reaction reaches the low-energy (pp) neutrinos is stated in the same paper (233 keV threshold, sensitive to all components of the solar neutrino flux; see unique_capabilities) and by the CERN Courier article ('to detect the low-energy solar neutrinos').",
+      "note": "The paper's abstract states that SAGE measures the solar neutrino capture rate with a gallium metal target. That the gallium reaction reaches the low-energy (pp) neutrinos is stated in the same paper (233 keV threshold, sensitive to all components of the solar neutrino flux; see the experiment's capabilities) and by the CERN Courier article ('to detect the low-energy solar neutrinos').",
       "quote": "The Russian-American experiment SAGE began to measure the solar neutrino capture rate with a target of gallium metal in December 1989.",
       "sources": [
         "src:rf09-sage-iii-arxiv",

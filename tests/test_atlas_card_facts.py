@@ -453,3 +453,15 @@ def test_a_site_with_an_experiment_running_is_not_shut_down(built):
     statuses = [status for m0, m1, status, _ in site["state_segments"] if m0 <= december_2026 <= m1]
     assert statuses == ["active"], site["state_segments"]
     assert "upgrade" not in {status for m0, m1, status, _ in site["state_segments"] if m0 >= (2014 - 1950) * 12}
+
+
+def test_a_result_card_says_what_was_measured_and_whose_years_it_counts():
+    experiment = {"id": "experiment:cms", "name": "Compact Muon Solenoid", "aliases": ["CMS"],
+                  "intervals": [{"status": "active", "start": "2010-03-30"}]}
+    call = ["cardFacts", "result", {"id": "result:x", "date": "2012-07-04", "experiment_ids": ["experiment:cms"],
+                                    "name": "Observation of a new boson at a mass of 125 GeV",
+                                    "key_value": quantity("125.3 ± 0.4 GeV", "energy", unit="GeV")},
+            {"atlas": {"topics": {}, "experiments": {"experiment:cms": experiment}}}]
+    facts = {f["key"]: f["label"] for f in node(stdin=json.dumps([call]))["results"][0]}
+    assert facts["key_value"] == "mass of the new boson"
+    assert facts["after"] == "years after CMS began taking data"

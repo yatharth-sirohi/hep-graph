@@ -44,11 +44,32 @@ export function firstMaximumEnergy(baselineKm, options) {
   return 2 * MODEL.phaseFactor * deltaM2 * baselineKm / Math.PI;
 }
 
+const unusable = (value) => value == null || String(value).trim() === '' || !Number.isFinite(Number(value));
+
+/** An address's energy, or null where it names none (the lab then opens at the baseline's own). */
+export function readEnergy(value) {
+  return unusable(value) ? null : normaliseEnergy(value);
+}
+
 export function normaliseEnergy(value) {
-  if (value == null || String(value).trim() === '' || !Number.isFinite(Number(value))) return ENERGY.initial;
+  if (unusable(value)) return ENERGY.initial;
   // Both native controls support 0.01 GeV steps; normalize pasted and typed
   // values once so the curve, controls, and share URL describe the same point.
   return Math.round(Math.min(ENERGY.max, Math.max(ENERGY.min, Number(value))) * 100) / 100;
+}
+
+/** Where a baseline's lab opens when the address names no energy: at its first maximum (about
+ * 0.6 GeV for T2K, 2.6 GeV for DUNE), where the text asks the reader to compare. */
+export function startEnergy(baselineKm) {
+  return normaliseEnergy(firstMaximumEnergy(baselineKm) ?? ENERGY.initial);
+}
+
+/** The energies the curve is drawn at: evenly spaced in 1/E, as the phase is, so the fast swings at
+ * low energy reach 0 and the full amplitude. */
+export function curveEnergies(steps = 1200) {
+  const lo = 1 / ENERGY.max;
+  const hi = 1 / ENERGY.min;
+  return Array.from({ length: steps + 1 }, (_, i) => 1 / (hi - ((hi - lo) * i) / steps));
 }
 
 // These controls cover the distinct vacuum amplitudes with positive fixed Δm².

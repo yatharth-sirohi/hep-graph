@@ -213,6 +213,19 @@ const IDS = ["mode-buttons", "tours-mode-btn", "filters-btn", "theme-btn", "expo
     }
   });
 
+  await record("a panel over the globe's side moves the globe into the space it leaves free", async () => {
+    const page = await open("/atlas?m=results");
+    const shift = () => page.evaluate(() => document.getElementById("globe-container").atlasGlobe.viewShift()[0]);
+    const free = () => page.evaluate(() => {
+      const panel = document.getElementById("mode-panel").getBoundingClientRect();
+      return (panel.right - document.getElementById("globe-container").getBoundingClientRect().left) / 2;
+    });
+    await page.waitForFunction(() => document.getElementById("globe-container")?.atlasGlobe?.viewShift()[0] > 100);
+    assert.ok(Math.abs((await shift()) - (await free())) <= 2, `shift ${await shift()} for a panel ending at ${2 * (await free())}`);
+    await clickMode(page, "");
+    await page.waitForFunction(() => document.getElementById("globe-container").atlasGlobe.viewShift()[0] === 0);
+  });
+
   await record("Menu shows how many filters are on", async () => {
     const page = await open("/atlas?rg=Europe,Asia");
     assert.equal(await visible(page, "#menu-badge"), true);
@@ -254,6 +267,20 @@ const IDS = ["mode-buttons", "tours-mode-btn", "filters-btn", "theme-btn", "expo
       assert.equal(await page.locator("#filters-panel.is-open").count(), 0, route);
       await page.keyboard.press("Escape");
       assert.equal(await focused(page), "phone-filters-btn", `${route}: focus is back on Menu`);
+    }
+  });
+
+  await record("phone: a figure view opens on its picture, not on its words", async () => {
+    for (const [route, picture, lede] of [
+      ["energy-frontier", "#ef-chart svg", ".ch-lede"], ["underground", "#ug-chart svg", ".ch-lede"],
+      ["detector-scale", ".ds-svg", ".ds-lede"], ["beam-section/lbnf", ".bs-figure", ".bs-lede"],
+      ["results-story", ".rs-scroll", ".rs-lede"],
+    ]) {
+      const page = await open(`/atlas/view/${route}`, PHONE);
+      const top = async (selector) => (await page.locator(selector).first().boundingBox()).y;
+      assert.ok(await top(picture) < 520, `${route}: the picture starts at ${await top(picture)} px`);
+      assert.ok(await top(lede) > await top(picture), `${route}: the introduction follows the picture`);
+      await page.context().close();
     }
   });
 
