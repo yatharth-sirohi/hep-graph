@@ -215,7 +215,7 @@
       },
       "select": "result:cast-solar-axion-photon-limit-2024",
       "text": "After an extended run, CAST reported a limit in 2024: below 5.8 × 10⁻¹¹ per GeV for axion-photon coupling, for axion masses below about 0.02 eV.",
-      "title": "No axions from the Sun",
+      "title": "No sign of solar axions",
       "year": 2024
     },
     {
@@ -250,7 +250,7 @@
           "ref": "result:admx-dfsz-axion-search-2018"
         },
         {
-          "covers": "ADMX searched masses from 2.66 to 2.81 µeV",
+          "covers": "ADMX searched for dark matter axions with masses from 2.66 to 2.81 µeV",
           "field": "key_value_text",
           "ref": "result:admx-dfsz-axion-search-2018"
         },
@@ -386,7 +386,7 @@
         "prompt": "A later ADMX run covered 4.54 to 5.41 µeV. How wide is that window, and how many times wider than 2.66 to 2.81 µeV?"
       },
       "select": "result:admx-dfsz-axion-search-2018",
-      "text": "In 2018 ADMX searched masses from 2.66 to 2.81 µeV. It excluded the axion-photon couplings predicted by plausible models of the invisible axion there.",
+      "text": "In 2018 ADMX searched for dark matter axions with masses from 2.66 to 2.81 µeV. It excluded the axion-photon couplings predicted by plausible models of the invisible axion there.",
       "title": "Into the predicted range",
       "year": 2018
     },
@@ -464,7 +464,7 @@
         },
         {
           "confidence": "derived",
-          "covers": "exclude KSVZ axions from 4.54 to 5.41 µeV",
+          "covers": "exclude KSVZ axions as the dark matter from 4.54 to 5.41 µeV",
           "locator": "arXiv:2504.07279, introduction, analysis and summary",
           "note": "The paper prints no coupling: it excludes KSVZ axions. Drawn at the model line for 5.41 µeV, the heaviest mass of the range, so the bar claims no more than the paper.",
           "quote": "frequency range from 1.10-1.31 GHz (4.54-5.41 µeV) ... exclusion limit for gaγγ at 90% confidence level ... These limits exclude KSVZ axions even at fractional dark matter densities",
@@ -475,7 +475,7 @@
         }
       ],
       "id": "models",
-      "text": "The dashed lines on the map are predictions for reference axion models, KSVZ-like and DFSZ-like. ADMX’s 2025 results exclude KSVZ axions from 4.54 to 5.41 µeV.",
+      "text": "The dashed lines on the map are predictions for reference axion models, KSVZ-like and DFSZ-like. ADMX’s 2025 results exclude KSVZ axions as the dark matter from 4.54 to 5.41 µeV.",
       "title": "Where should the axion lie?",
       "view": {
         "arg": "axion-coupling",
