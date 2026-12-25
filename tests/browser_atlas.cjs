@@ -3477,8 +3477,8 @@ async function openResultsControls(page) {
       await page.goto(`${base}/atlas${dataTree}#/result/texono-ulege-220ev-wimp-limits-2008`);
       await page.locator("#detail-panel h2").waitFor();
       const value = await page.evaluate(() => [...document.querySelectorAll("#detail-panel .kv-row")]
-        .find((r) => r.querySelector("dt").textContent.trim() === "Key value")?.querySelector("dd").textContent.replace(/\s+/g, " ").trim());
-      assert.equal(value, "0.81 × 10⁻³⁹ cm²");
+        .find((r) => r.querySelector("dt").textContent.trim() === "Upper limit")?.querySelector("dd").textContent.replace(/\s+/g, " ").trim());
+      assert.equal(value, "< 0.81 × 10⁻³⁹ cm² (90% CL)");
     });
   }
 
