@@ -826,6 +826,9 @@ def test_the_muon_decay_search_reads_as_the_papers_do(atlas):
     assert min(p["value"] for _, p in points) == files["meg-ii-2025-muon-egamma"]["points"][0]["value"] == 1.5e-13
     # the listing prints its column in units of 1e-11: the stored number is the fraction itself
     assert files["crystal-box-1988-muon-egamma"]["points"][0]["value"] == pytest.approx(4.9e-11)
+    # the remark about the listing's separate columns belongs only to the marks quoted from it
+    assert all(("listing prints" in p.get("note", "")) == (r["sources"] == ["src:plots-pdg-muon-2024"])
+               for r, p in points)
     replaced = {(slug, p["series"]) for slug, r in files.items() for p in r["points"]
                 if plots.successor(r, p, atlas.measurements)}
     assert replaced == {("meg-2009-muon-egamma", "meg"), ("meg-2011-muon-egamma", "meg"),
