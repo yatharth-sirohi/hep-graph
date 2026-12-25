@@ -303,3 +303,29 @@ def test_a_short_bands_leader_ends_on_the_band_and_no_bar_runs_through_a_name() 
     assert drawn["lead"] and all(drawn["left"] <= x <= drawn["right"] for x in drawn["lead"]), drawn
     spot = drawn["struck"]
     assert spot is None or all(not spot["x"] < x < spot["x"] + spot["w"] for x in (20, 100, 180)), drawn
+
+
+def test_in_projector_mode_a_physics_plot_is_drawn_at_size_and_other_charts_are_enlarged() -> None:
+    """Two review rounds each made charts readable from the back of a room: the physics plots (one Tab
+    stop, `roving`) by a wider page and larger type, every other chart by a narrower layout enlarged.
+    A chart gets one of the two, never both."""
+    script = (
+        f"const chart = await import('{VIEWS}/chart.js');\n"
+        f"const {{ installDom }} = await import('{ROOT}/tests/chart_dom_stub.mjs');\n"
+        "const dom = installDom();\n"
+        "const draw = (theme, roving) => {\n"
+        "  document.documentElement = { getAttribute: (name) => (name === 'data-theme' ? theme : null) };\n"
+        "  window.innerWidth = 1920; window.innerHeight = 1080;\n"
+        "  const made = chart.createChart(dom.container(1700), { title: 'T', description: 'D', roving,\n"
+        "    x: { kind: 'linear', domain: [2000, 2020], label: 'x' }, y: { kind: 'linear', domain: [0, 10], label: 'y' },\n"
+        "    points: [{ id: 'm', x: 2010, y: 5, label: 'A' }] });\n"
+        "  const svg = made.svg();\n"
+        "  return { view: Number(svg.attrs.viewBox.split(' ')[2]), width: Number(svg.attrs.width), wide: svg.classList.contains('is-wide') };\n"
+        "};\n"
+        "process.stdout.write(JSON.stringify({ plot: draw('projector', true), other: draw('projector', false),\n"
+        "  plain: draw('standard', false), scale: chart.figureScale() }));"
+    )
+    drawn = json.loads(_node("-e", script))
+    assert drawn["plot"] == {"view": 1700, "width": 1700, "wide": True}, drawn
+    assert drawn["other"] == {"view": 1000, "width": 1700, "wide": True}, drawn
+    assert drawn["plain"] == {"view": 1700, "width": 1700, "wide": True}, drawn
