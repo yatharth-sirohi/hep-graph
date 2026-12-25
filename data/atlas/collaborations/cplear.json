@@ -1,0 +1,76 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "formation": {
+    "confidence": "uncertain",
+    "locator": "none: searched the sources cited for the experiment",
+    "note": "No source consulted states when the collaboration formed.",
+    "sources": [
+      "src:lm-courier-ratchet-of-time"
+    ],
+    "value": null,
+    "verified_at": "2026-12-22"
+  },
+  "host_facility_id": "facility:cern",
+  "host_site_id": null,
+  "id": "collaboration:cplear",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": "1996",
+      "label": "collaboration",
+      "locator": "CERN Courier, \"The ratchet of time\"",
+      "note": "The source is not a primary record of the run.",
+      "quote": "from 1990 until LEAR was closed in 1996",
+      "sources": [
+        "src:lm-courier-ratchet-of-time"
+      ],
+      "start": "1990",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "CERN Courier, \"The ratchet of time\"",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "from 1990 until LEAR was closed in 1996",
+      "sources": [
+        "src:lm-courier-ratchet-of-time"
+      ],
+      "start": "1996",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "leadership": [],
+  "links": {
+    "website": null
+  },
+  "membership": {
+    "as_of": null,
+    "country_count": null,
+    "evidence_class": null,
+    "institution_count": null,
+    "member_count": null,
+    "roster_source_ids": []
+  },
+  "name": "CPLEAR Collaboration",
+  "notes": [
+    "Member institutions and leadership are not recorded in the Atlas for this collaboration."
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:lm-courier-ratchet-of-time"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "The physicists who ran the CPLEAR experiment.",
+    "technical": "Collaboration of the CPLEAR experiment; no roster has been researched."
+  },
+  "type": "collaboration"
+}

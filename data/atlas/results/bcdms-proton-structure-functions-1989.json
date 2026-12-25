@@ -1,0 +1,92 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "title",
+    "quote": "A high statistics measurement of the proton structure functions F2(x, Q2) and R from deep inelastic muon scattering at high Q2",
+    "sources": [
+      "src:lm-bcdms-f2-proton-1989"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:bcdms"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "title",
+    "note": "",
+    "quote": "A high statistics measurement of the proton structure functions F2(x, Q2) and R from deep inelastic muon scattering at high Q2",
+    "sources": [
+      "src:lm-bcdms-f2-proton-1989"
+    ],
+    "value": "1989-06",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:bcdms"
+  ],
+  "experiment_ids": [
+    "experiment:bcdms"
+  ],
+  "facility_ids": [
+    "facility:cern"
+  ],
+  "hepdata": null,
+  "id": "result:bcdms-proton-structure-functions-1989",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": null
+  },
+  "name": "Proton structure functions F2 and R at high momentum transfer",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:lm-bcdms-f2-proton-1989"
+    ],
+    "value": "https://doi.org/10.1016/0370-2693(89)91637-7",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": null,
+    "doi": "10.1016/0370-2693(89)91637-7",
+    "url": "https://doi.org/10.1016/0370-2693(89)91637-7"
+  },
+  "publication_source_id": "src:lm-bcdms-f2-proton-1989",
+  "published": {
+    "confidence": "verified",
+    "locator": "title",
+    "note": "",
+    "quote": "A high statistics measurement of the proton structure functions F2(x, Q2) and R from deep inelastic muon scattering at high Q2",
+    "sources": [
+      "src:lm-bcdms-f2-proton-1989"
+    ],
+    "value": "1989-06",
+    "verified_at": "2026-12-22"
+  },
+  "result_type": "precision_measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:lm-bcdms-f2-proton-1989",
+    "src:lm-nnpdf40-2021"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "BCDMS measured in fine detail how the inside of the proton looks as muons probe it harder and harder.",
+    "technical": "High-statistics measurement of F2 and R = sigmaL/sigmaT for the proton from deep inelastic muon scattering at high Q2 on the CERN SPS."
+  },
+  "title": "Proton structure functions F2 and R at high momentum transfer",
+  "topic_ids": [
+    "topic:qcd"
+  ],
+  "type": "result",
+  "why_it_matters": "These data are still used to fit the quark and gluon content of the proton."
+}

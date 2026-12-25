@@ -1,0 +1,123 @@
+{
+  "accelerator_ids": [
+    "accelerator:lear"
+  ],
+  "aliases": [
+    "PS195"
+  ],
+  "beamline_ids": [],
+  "collaboration_ids": [
+    "collaboration:cplear"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "energy_regime": null,
+  "external": {
+    "greybook": null,
+    "inspire_experiment": null,
+    "wikidata": null
+  },
+  "facility_roles": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "facility_id": "facility:cern",
+      "locator": "detector description",
+      "note": "",
+      "quote": "Low Energy Antiproton Ring",
+      "role": "host",
+      "sources": [
+        "src:lm-cplear-t-violation-1998"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "facility_id": "facility:cern",
+      "locator": "detector description",
+      "note": "",
+      "quote": "antiprotons from the Low Energy Antiproton Ring",
+      "role": "beam_source",
+      "sources": [
+        "src:lm-cplear-t-violation-1998"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "id": "experiment:cplear",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": "1996",
+      "label": "data taking",
+      "locator": "CERN Courier, \"The ratchet of time\"",
+      "note": "The source is not a primary record of the run.",
+      "quote": "from 1990 until LEAR was closed in 1996",
+      "sources": [
+        "src:lm-courier-ratchet-of-time"
+      ],
+      "start": "1990",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "CERN Courier, \"The ratchet of time\"",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "from 1990 until LEAR was closed in 1996",
+      "sources": [
+        "src:lm-courier-ratchet-of-time"
+      ],
+      "start": "1996",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "key_specs": [],
+  "kind": "antimatter",
+  "lineage": [],
+  "links": {
+    "website": null
+  },
+  "name": "CPLEAR",
+  "notes": [],
+  "physics_goals": [
+    {
+      "confidence": "verified",
+      "locator": "abstract",
+      "note": "",
+      "quote": "We report on the first observation of time-reversal symmetry violation through a comparison of the probabilities",
+      "sources": [
+        "src:lm-cplear-t-violation-1998"
+      ],
+      "value": "Test CP, T and CPT symmetry with neutral kaons whose strangeness is tagged both when they are made and when they decay",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "secondary_kinds": [
+    "fixed_target"
+  ],
+  "sources": [
+    "src:lm-cplear-t-violation-1998",
+    "src:lm-courier-ratchet-of-time"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "CPLEAR was an experiment at CERN that made neutral particles called kaons from antiprotons and watched how they turned into their antiparticles and back. In 1998 it showed directly that this does not run the same way forwards and backwards in time.",
+    "technical": "Neutral-kaon experiment at CERN's Low Energy Antiproton Ring (LEAR), 1990-1996. Stopped antiprotons annihilating in hydrogen gave kaons with tagged strangeness; reported the first direct observation of T non-invariance in 1998."
+  },
+  "topic_ids": [
+    "topic:cp-violation",
+    "topic:rare-kaon-physics"
+  ],
+  "type": "experiment",
+  "unique_capabilities": []
+}

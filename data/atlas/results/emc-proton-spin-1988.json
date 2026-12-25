@@ -1,0 +1,94 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "title",
+    "quote": "A measurement of the spin asymmetry and determination of the structure function g1 in deep inelastic muon-proton scattering",
+    "sources": [
+      "src:lm-emc-spin-asymmetry-1988"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:emc"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "title",
+    "note": "",
+    "quote": "A measurement of the spin asymmetry and determination of the structure function g1 in deep inelastic muon-proton scattering",
+    "sources": [
+      "src:lm-emc-spin-asymmetry-1988"
+    ],
+    "value": "1988-05",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:emc-nmc-spectrometer"
+  ],
+  "experiment_ids": [
+    "experiment:emc"
+  ],
+  "facility_ids": [
+    "facility:cern"
+  ],
+  "hepdata": null,
+  "id": "result:emc-proton-spin-1988",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": null
+  },
+  "name": "Spin asymmetry and the structure function g1 of the proton",
+  "notes": [
+    "A history of the collaboration by one of its members puts it this way: \"only a small fraction of the spin of the proton was carried by the valence quarks\" (CERN-2019-005)."
+  ],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:lm-emc-spin-asymmetry-1988"
+    ],
+    "value": "https://doi.org/10.1016/0370-2693(88)91523-7",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": null,
+    "doi": "10.1016/0370-2693(88)91523-7",
+    "url": "https://doi.org/10.1016/0370-2693(88)91523-7"
+  },
+  "publication_source_id": "src:lm-emc-spin-asymmetry-1988",
+  "published": {
+    "confidence": "verified",
+    "locator": "title",
+    "note": "",
+    "quote": "A measurement of the spin asymmetry and determination of the structure function g1 in deep inelastic muon-proton scattering",
+    "sources": [
+      "src:lm-emc-spin-asymmetry-1988"
+    ],
+    "value": "1988-05",
+    "verified_at": "2026-12-22"
+  },
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:lm-emc-spin-asymmetry-1988",
+    "src:lm-emc-history-2019"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "Using polarised muons and a polarised target, EMC found that the spins of the quarks add up to only a small part of the spin of the proton.",
+    "technical": "Spin asymmetry in polarised deep inelastic muon-proton scattering and the structure function g1; the result is known as the proton spin crisis."
+  },
+  "title": "Spin asymmetry and the structure function g1 of the proton",
+  "topic_ids": [
+    "topic:qcd"
+  ],
+  "type": "result",
+  "why_it_matters": "It started decades of experiments on where the spin of the proton comes from."
+}

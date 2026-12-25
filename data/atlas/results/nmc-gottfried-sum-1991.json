@@ -1,0 +1,95 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "title",
+    "quote": "Gottfried sum from the ratio F2n/F2p",
+    "sources": [
+      "src:lm-nmc-gottfried-sum-1991"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:nmc"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "title",
+    "note": "",
+    "quote": "Gottfried sum from the ratio F2n/F2p",
+    "sources": [
+      "src:lm-nmc-gottfried-sum-1991"
+    ],
+    "value": "1991-05",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:emc-nmc-spectrometer"
+  ],
+  "experiment_ids": [
+    "experiment:nmc"
+  ],
+  "facility_ids": [
+    "facility:cern"
+  ],
+  "hepdata": null,
+  "id": "result:nmc-gottfried-sum-1991",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": null
+  },
+  "name": "Gottfried sum from the ratio F2n/F2p",
+  "notes": [
+    "CERN's account says of the collaboration: \"they revealed an unequal distribution of anti-d and anti-u quarks in the nucleon\"."
+  ],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:lm-nmc-gottfried-sum-1991"
+    ],
+    "value": "https://doi.org/10.1103/PhysRevLett.66.2712",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.66.2712",
+    "url": "https://doi.org/10.1103/PhysRevLett.66.2712"
+  },
+  "publication_source_id": "src:lm-nmc-gottfried-sum-1991",
+  "published": {
+    "confidence": "verified",
+    "locator": "title",
+    "note": "",
+    "quote": "Gottfried sum from the ratio F2n/F2p",
+    "sources": [
+      "src:lm-nmc-gottfried-sum-1991"
+    ],
+    "value": "1991-05",
+    "verified_at": "2026-12-22"
+  },
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:lm-nmc-gottfried-sum-1991",
+    "src:lm-cern-be-ea-giants-north-area",
+    "src:lm-dis-unpolarised-review-1997"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "Comparing muon scattering off protons and neutrons, NMC found that the proton holds more anti-down than anti-up quarks.",
+    "technical": "The Gottfried sum evaluated from the F2n/F2p ratio falls below the quark-model value of 1/3, indicating a flavour asymmetry of the light sea quarks."
+  },
+  "title": "Gottfried sum from the ratio F2n/F2p",
+  "topic_ids": [
+    "topic:qcd"
+  ],
+  "type": "result",
+  "why_it_matters": "It showed that the sea of quark-antiquark pairs in the proton is not symmetric between up and down."
+}

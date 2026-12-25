@@ -1,0 +1,108 @@
+{
+  "accelerator_ids": [
+    "accelerator:psi-hipa"
+  ],
+  "aliases": [],
+  "beamline_ids": [],
+  "collaboration_ids": [
+    "collaboration:sindrum-ii"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "energy_regime": null,
+  "external": {
+    "greybook": null,
+    "inspire_experiment": null,
+    "wikidata": null
+  },
+  "facility_roles": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "facility_id": "facility:psi",
+      "locator": "arXiv:2611.02579, section 5.1",
+      "note": "",
+      "quote": "obtained by the SINDRUM II experiment at the Paul Scherrer Institute",
+      "role": "host",
+      "sources": [
+        "src:lm-mu-e-conversion-review-2026"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "id": "experiment:sindrum-ii",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "2000",
+      "label": "data taking",
+      "locator": "PSI report, abstract; end year from arXiv:2611.02579, section 5.1",
+      "note": "Runs on titanium, lead and gold targets in this span, not continuous. The gold data, the last published, \"were collected in 2000\" (arXiv:2611.02579).",
+      "quote": "the results of the first data-taking period in 89 are presented",
+      "sources": [
+        "src:lm-sindrum-ii-first-run-1989",
+        "src:lm-mu-e-conversion-review-2026"
+      ],
+      "start": "1989",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "arXiv:2611.02579, section 5.1",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "The data were collected in 2000",
+      "sources": [
+        "src:lm-mu-e-conversion-review-2026"
+      ],
+      "start": "2000",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "key_specs": [],
+  "kind": "muon_precision",
+  "lineage": [],
+  "links": {
+    "website": null
+  },
+  "name": "SINDRUM II",
+  "notes": [],
+  "physics_goals": [
+    {
+      "confidence": "verified",
+      "locator": "arXiv:2611.02579, section 5.1",
+      "note": "",
+      "quote": "the most stringent upper limit on µ− → e− conversion was obtained by the SINDRUM II experiment",
+      "sources": [
+        "src:lm-mu-e-conversion-review-2026"
+      ],
+      "value": "Search for a muon turning into an electron in the field of a nucleus, with no neutrinos",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "secondary_kinds": [
+    "fixed_target"
+  ],
+  "sources": [
+    "src:lm-mu-e-conversion-review-2026",
+    "src:lm-sindrum-ii-first-run-1989"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "SINDRUM II, at the Paul Scherrer Institute, stopped muons in metal targets and looked for one turning straight into an electron. It saw none, and its limit guides the COMET and Mu2e experiments.",
+    "technical": "Search for coherent μ− → e− conversion at PSI on several targets; final gold-target data taken in 2000, giving BR < 7 x 10^-13."
+  },
+  "topic_ids": [
+    "topic:lepton-flavor-violation",
+    "topic:muon-precision-physics"
+  ],
+  "type": "experiment",
+  "unique_capabilities": []
+}

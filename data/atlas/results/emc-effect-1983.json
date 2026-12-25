@@ -1,0 +1,95 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "title",
+    "quote": "The ratio of the nucleon structure functions F2N for iron and deuterium",
+    "sources": [
+      "src:lm-emc-iron-deuterium-1983"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:emc"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "title",
+    "note": "",
+    "quote": "The ratio of the nucleon structure functions F2N for iron and deuterium",
+    "sources": [
+      "src:lm-emc-iron-deuterium-1983"
+    ],
+    "value": "1983-03",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:emc-nmc-spectrometer"
+  ],
+  "experiment_ids": [
+    "experiment:emc"
+  ],
+  "facility_ids": [
+    "facility:cern"
+  ],
+  "hepdata": null,
+  "id": "result:emc-effect-1983",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": null
+  },
+  "name": "The ratio of the nucleon structure functions F2N for iron and deuterium (the EMC effect)",
+  "notes": [
+    "A history of the collaboration by one of its members puts it this way: \"the quark structure of the bound nucleon is different from that of the free nucleon\" (CERN-2019-005)."
+  ],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:lm-emc-iron-deuterium-1983"
+    ],
+    "value": "https://doi.org/10.1016/0370-2693(83)90437-9",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": null,
+    "doi": "10.1016/0370-2693(83)90437-9",
+    "url": "https://doi.org/10.1016/0370-2693(83)90437-9"
+  },
+  "publication_source_id": "src:lm-emc-iron-deuterium-1983",
+  "published": {
+    "confidence": "verified",
+    "locator": "title",
+    "note": "",
+    "quote": "The ratio of the nucleon structure functions F2N for iron and deuterium",
+    "sources": [
+      "src:lm-emc-iron-deuterium-1983"
+    ],
+    "value": "1983-03",
+    "verified_at": "2026-12-22"
+  },
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:lm-emc-iron-deuterium-1983",
+    "src:lm-emc-history-2019",
+    "src:lm-cern-be-ea-giants-north-area"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "Protons and neutrons inside an iron nucleus do not look the same as in deuterium: the quarks in them carry momentum differently. This is now called the EMC effect.",
+    "technical": "Ratio of the nucleon structure function F2 measured with muons on iron and deuterium, showing a dependence on x that the nuclear environment was not expected to cause."
+  },
+  "title": "The ratio of the nucleon structure functions F2N for iron and deuterium (the EMC effect)",
+  "topic_ids": [
+    "topic:qcd"
+  ],
+  "type": "result",
+  "why_it_matters": "Its origin is still debated more than forty years later."
+}

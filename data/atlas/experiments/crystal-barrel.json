@@ -1,0 +1,122 @@
+{
+  "accelerator_ids": [
+    "accelerator:lear"
+  ],
+  "aliases": [
+    "PS197",
+    "Crystal Barrel at LEAR"
+  ],
+  "beamline_ids": [],
+  "collaboration_ids": [
+    "collaboration:crystal-barrel"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "energy_regime": null,
+  "external": {
+    "greybook": null,
+    "inspire_experiment": null,
+    "wikidata": null
+  },
+  "facility_roles": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "facility_id": "facility:cern",
+      "locator": "arXiv:hep-ex/9708025, abstract",
+      "note": "",
+      "quote": "Crystal Barrel experiment at the Low Energy Antiproton Ring (LEAR) at CERN",
+      "role": "host",
+      "sources": [
+        "src:lm-crystal-barrel-review-1997"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "facility_id": "facility:cern",
+      "locator": "arXiv:hep-ex/9708025, introduction",
+      "note": "",
+      "quote": "intense and pure accelerator beams of low",
+      "role": "beam_source",
+      "sources": [
+        "src:lm-crystal-barrel-review-1997"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "id": "experiment:crystal-barrel",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "1996",
+      "label": "data taking",
+      "locator": "arXiv:hep-ex/9708025, section 2",
+      "note": "",
+      "quote": "The experiment started data taking in late 1989 and was completed in autumn 1996",
+      "sources": [
+        "src:lm-crystal-barrel-review-1997"
+      ],
+      "start": "1989",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "arXiv:hep-ex/9708025, section 2",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "The experiment started data taking in late 1989 and was completed in autumn 1996",
+      "sources": [
+        "src:lm-crystal-barrel-review-1997"
+      ],
+      "start": "1996",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "key_specs": [],
+  "kind": "hadron_structure",
+  "lineage": [],
+  "links": {
+    "website": null
+  },
+  "name": "Crystal Barrel",
+  "notes": [],
+  "physics_goals": [
+    {
+      "confidence": "verified",
+      "locator": "arXiv:hep-ex/9708025, introduction",
+      "note": "",
+      "quote": "designed to study low energy",
+      "sources": [
+        "src:lm-crystal-barrel-review-1997"
+      ],
+      "value": "Study proton-antiproton annihilation to find and classify mesons, including candidates made of gluons",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "secondary_kinds": [
+    "fixed_target"
+  ],
+  "sources": [
+    "src:lm-crystal-barrel-review-1997"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "Crystal Barrel was a CERN experiment that stopped antiprotons in hydrogen and caught the light from the debris in a barrel of crystals. It established a particle that may be a ball of pure gluons.",
+    "technical": "Hadron spectroscopy at CERN's LEAR, late 1989 to autumn 1996. Established the scalar mesons a0(1450), f0(1370) and f0(1500), the last a glueball candidate."
+  },
+  "topic_ids": [
+    "topic:qcd"
+  ],
+  "type": "experiment",
+  "unique_capabilities": []
+}

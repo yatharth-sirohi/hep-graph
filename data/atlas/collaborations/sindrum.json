@@ -1,0 +1,76 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "formation": {
+    "confidence": "uncertain",
+    "locator": "none: searched the sources cited for the experiment",
+    "note": "No source consulted states when the collaboration formed.",
+    "sources": [
+      "src:lm-mu3e-research-proposal-2013"
+    ],
+    "value": null,
+    "verified_at": "2026-12-22"
+  },
+  "host_facility_id": "facility:psi",
+  "host_site_id": null,
+  "id": "collaboration:sindrum",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "1986",
+      "label": "collaboration",
+      "locator": "arXiv:1301.6113, section 3.1",
+      "note": "",
+      "quote": "PSI from 1983-86 to search for the process",
+      "sources": [
+        "src:lm-mu3e-research-proposal-2013"
+      ],
+      "start": "1983",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "arXiv:1301.6113, section 3.1",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "PSI from 1983-86 to search for the process",
+      "sources": [
+        "src:lm-mu3e-research-proposal-2013"
+      ],
+      "start": "1986",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "leadership": [],
+  "links": {
+    "website": null
+  },
+  "membership": {
+    "as_of": null,
+    "country_count": null,
+    "evidence_class": null,
+    "institution_count": null,
+    "member_count": null,
+    "roster_source_ids": []
+  },
+  "name": "SINDRUM Collaboration",
+  "notes": [
+    "Member institutions and leadership are not recorded in the Atlas for this collaboration."
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:lm-mu3e-research-proposal-2013"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "The physicists who ran the SINDRUM experiment.",
+    "technical": "Collaboration of the SINDRUM experiment; no roster has been researched."
+  },
+  "type": "collaboration"
+}

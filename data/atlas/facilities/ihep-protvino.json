@@ -1,0 +1,79 @@
+{
+  "aliases": [
+    "IHEP Protvino",
+    "ИФВЭ",
+    "A.A. Logunov Institute for High Energy Physics"
+  ],
+  "country": [
+    "RU"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "id": "facility:ihep-protvino",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "label": "U-70 operating",
+      "locator": "article",
+      "note": "Taken from a secondary or review source, so recorded as approximate.",
+      "quote": "In 1967, the Institute of High Energy Physics (IHEP) commissioned in the town of Protvino",
+      "sources": [
+        "src:lm-u70-scientific-russia"
+      ],
+      "start": "1967",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "kind": "accelerator_laboratory",
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "locator": "home page",
+      "note": "",
+      "quote": "ИФВЭ",
+      "sources": [
+        "src:lm-ihep-protvino-home"
+      ],
+      "value": "http://www.ihep.ru/",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Institute for High Energy Physics, Protvino",
+  "notes": [
+    "Not to be confused with IHEP in Beijing."
+  ],
+  "operator_ids": [],
+  "operator_text": {
+    "confidence": "verified",
+    "locator": "page header",
+    "note": "",
+    "quote": "«Курчатовский институт»",
+    "sources": [
+      "src:lm-ihep-protvino-home"
+    ],
+    "value": "NRC \"Kurchatov Institute\"",
+    "verified_at": "2026-12-22"
+  },
+  "primary_site_id": "site:ihep-protvino-campus",
+  "related_facility_ids": [],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:lm-u70-scientific-russia",
+    "src:lm-ihep-protvino-home"
+  ],
+  "specs": {},
+  "status": "active",
+  "summary": {
+    "plain": "A particle physics laboratory in the town of Protvino, south of Moscow, home of the U-70 proton accelerator.",
+    "technical": "NRC \"Kurchatov Institute\" - IHEP (A.A. Logunov Institute for High Energy Physics), Protvino, Moscow region; operates the U-70 proton synchrotron complex."
+  },
+  "topic_ids": [
+    "topic:qcd",
+    "topic:neutrino-physics"
+  ],
+  "type": "facility"
+}

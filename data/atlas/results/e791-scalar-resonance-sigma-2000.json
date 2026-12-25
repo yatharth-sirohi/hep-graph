@@ -1,0 +1,82 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "title",
+    "quote": "Experimental evidence for a light and broad scalar resonance in",
+    "sources": [
+      "src:lm-e791-sigma-2000"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:e791"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "title",
+    "note": "",
+    "quote": "Experimental evidence for a light and broad scalar resonance in",
+    "sources": [
+      "src:lm-e791-sigma-2000"
+    ],
+    "value": "2000-07",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:e791"
+  ],
+  "experiment_ids": [
+    "experiment:e791"
+  ],
+  "facility_ids": [
+    "facility:fermilab"
+  ],
+  "hepdata": null,
+  "id": "result:e791-scalar-resonance-sigma-2000",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": null
+  },
+  "name": "Evidence for a light and broad scalar resonance in D+ → π−π+π+ decay",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:lm-e791-sigma-2000"
+    ],
+    "value": "https://arxiv.org/pdf/hep-ex/0007028",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "hep-ex/0007028",
+    "doi": null,
+    "url": "https://arxiv.org/pdf/hep-ex/0007028"
+  },
+  "publication_source_id": "src:lm-e791-sigma-2000",
+  "published": null,
+  "result_type": "evidence",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:lm-e791-sigma-2000"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "In the decay of a charm particle into three pions, E791 found evidence for a light, very short-lived particle, often called the sigma.",
+    "technical": "Dalitz-plot analysis of D+ → π−π+π+ giving evidence for a light, broad scalar resonance (σ) in the π+π− system."
+  },
+  "title": "Evidence for a light and broad scalar resonance in D+ → π−π+π+ decay",
+  "topic_ids": [
+    "topic:charm-physics",
+    "topic:qcd"
+  ],
+  "type": "result",
+  "why_it_matters": "Earlier experiments had given controversial evidence for such a light particle, with unclear results for its properties."
+}

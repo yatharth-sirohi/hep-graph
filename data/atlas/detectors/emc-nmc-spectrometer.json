@@ -1,0 +1,111 @@
+{
+  "aliases": [
+    "EMC spectrometer",
+    "NMC spectrometer"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "experiment_ids": [
+    "experiment:emc",
+    "experiment:nmc"
+  ],
+  "id": "detector:emc-nmc-spectrometer",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "1985",
+      "label": "EMC data taking",
+      "locator": "CERN-2019-005, introduction",
+      "note": "",
+      "quote": "The experimental data were taken between the years 1978 and 1985",
+      "sources": [
+        "src:lm-emc-history-2019"
+      ],
+      "start": "1978",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": "1989",
+      "label": "NMC data taking",
+      "locator": "arXiv:hep-ex/9611022, section on the experiment",
+      "note": "",
+      "quote": "The data were taken in 1986 and 1987 at nominal incident energies of 90 and 280 GeV, and in 1989",
+      "sources": [
+        "src:lm-nmc-f2d-f2p-1996"
+      ],
+      "start": "1986",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "arXiv:hep-ex/9611022, section on the experiment",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "data were taken in 1986 and 1987",
+      "sources": [
+        "src:lm-nmc-f2d-f2p-1996"
+      ],
+      "start": "1989",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {
+    "website": null
+  },
+  "name": "EMC/NMC muon spectrometer",
+  "notes": [
+    "The New Muon Collaboration went on using the EMC Forward Spectrometer, upgraded; it is recorded as one detector."
+  ],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "note": "Placed in the CERN North Area; the hall is not geolocated separately.",
+      "role": "main",
+      "site_id": "site:cern-prevessin-north-area",
+      "sources": [
+        "src:lm-dis-unpolarised-review-1997"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:lm-cern-be-ea-giants-north-area",
+    "src:lm-dis-unpolarised-review-1997",
+    "src:lm-emc-history-2019",
+    "src:lm-nmc-f2d-f2p-1996"
+  ],
+  "specs": {},
+  "status": "completed",
+  "subsystems": [],
+  "summary": {
+    "plain": "A long set of targets in the muon beam, a large magnet to bend the outgoing particles, and a thick wall that let only muons through. The New Muon Collaboration reused it.",
+    "technical": "Open forward spectrometer on the M2 muon beam of the CERN SPS; upgraded versions served NMC and the Spin Muon Collaboration."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "arXiv:hep-ex/9703014, section on muon experiments",
+    "note": "",
+    "quote": "a large-aperture spectrometer magnet and a muon-identification stage downstream of a hadron absorber",
+    "sources": [
+      "src:lm-dis-unpolarised-review-1997"
+    ],
+    "value": "Long targets, a large-aperture spectrometer magnet and a muon identifier behind a hadron absorber",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "forward_spectrometer",
+  "technology_classes": [
+    "forward_spectrometer"
+  ],
+  "type": "detector"
+}

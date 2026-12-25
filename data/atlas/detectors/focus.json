@@ -1,0 +1,88 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "experiment_ids": [
+    "experiment:focus"
+  ],
+  "id": "detector:focus",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "1997",
+      "label": "operating",
+      "locator": "arXiv:hep-ex/0004034, section 1",
+      "note": "",
+      "quote": "during the Fermilab 1996–1997 fixed-target run",
+      "sources": [
+        "src:lm-focus-ycp-2000"
+      ],
+      "start": "1996",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "arXiv:hep-ex/0004034, section 1",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "during the Fermilab 1996–1997 fixed-target run",
+      "sources": [
+        "src:lm-focus-ycp-2000"
+      ],
+      "start": "1997",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {
+    "website": null
+  },
+  "name": "FOCUS spectrometer",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "note": "Placed at the Fermilab campus; the experimental hall is not geolocated separately.",
+      "role": "main",
+      "site_id": "site:fermilab-main-campus",
+      "sources": [
+        "src:lm-focus-ycp-2000"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:lm-focus-ycp-2000"
+  ],
+  "specs": {},
+  "status": "completed",
+  "subsystems": [],
+  "summary": {
+    "plain": "Silicon strips that pinpointed where particles decayed, followed by magnets, trackers and detectors that told the particles apart.",
+    "technical": "Large-aperture forward spectrometer with silicon microstrip vertexing and Cherenkov particle identification."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "arXiv:hep-ex/0004034, section 1",
+    "note": "",
+    "quote": "a large aperture, fixed-target spectrometer with excellent vertexing and particle identification",
+    "sources": [
+      "src:lm-focus-ycp-2000"
+    ],
+    "value": "Large-aperture forward spectrometer with silicon vertex detectors and particle identification",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "forward_spectrometer",
+  "technology_classes": [
+    "forward_spectrometer"
+  ],
+  "type": "detector"
+}

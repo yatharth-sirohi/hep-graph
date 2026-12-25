@@ -1,0 +1,88 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "formation": {
+    "confidence": "uncertain",
+    "locator": "none: searched the sources cited for the experiment",
+    "note": "No source consulted states when the collaboration formed.",
+    "sources": [
+      "src:lm-dis-unpolarised-review-1997"
+    ],
+    "value": null,
+    "verified_at": "2026-12-22"
+  },
+  "host_facility_id": "facility:cern",
+  "host_site_id": null,
+  "id": "collaboration:bcdms",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": {
+        "approx": true,
+        "date": "1989",
+        "note": "The source says only \"in the 1980s\"."
+      },
+      "label": "collaboration",
+      "locator": "arXiv:hep-ex/9703014, section on muon experiments",
+      "note": "The source is not a primary record of the run.",
+      "quote": "In the 1980’s the high-intensity 280 GeV CERN muon beam served simultaneously the experiment of the BCDMS",
+      "sources": [
+        "src:lm-dis-unpolarised-review-1997"
+      ],
+      "start": {
+        "approx": true,
+        "date": "1980",
+        "note": "The source says only \"in the 1980s\"."
+      },
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "arXiv:hep-ex/9703014, section on muon experiments",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "In the 1980’s the high-intensity 280 GeV CERN muon beam served simultaneously the experiment of the BCDMS",
+      "sources": [
+        "src:lm-dis-unpolarised-review-1997"
+      ],
+      "start": {
+        "approx": true,
+        "date": "1989",
+        "note": "The source says only \"in the 1980s\"."
+      },
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "leadership": [],
+  "links": {
+    "website": null
+  },
+  "membership": {
+    "as_of": null,
+    "country_count": null,
+    "evidence_class": null,
+    "institution_count": null,
+    "member_count": null,
+    "roster_source_ids": []
+  },
+  "name": "BCDMS Collaboration",
+  "notes": [
+    "Member institutions and leadership are not recorded in the Atlas for this collaboration."
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:lm-dis-unpolarised-review-1997"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "The physicists who ran the BCDMS experiment.",
+    "technical": "Collaboration of the BCDMS experiment; no roster has been researched."
+  },
+  "type": "collaboration"
+}

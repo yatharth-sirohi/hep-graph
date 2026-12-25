@@ -1,0 +1,110 @@
+{
+  "accelerator_ids": [
+    "accelerator:psi-hipa"
+  ],
+  "aliases": [
+    "SINDRUM I"
+  ],
+  "beamline_ids": [],
+  "collaboration_ids": [
+    "collaboration:sindrum"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "energy_regime": null,
+  "external": {
+    "greybook": null,
+    "inspire_experiment": null,
+    "wikidata": null
+  },
+  "facility_roles": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "facility_id": "facility:psi",
+      "locator": "arXiv:1301.6113, section 3.1",
+      "note": "",
+      "quote": "The SINDRUM experiment was in operation at",
+      "role": "host",
+      "sources": [
+        "src:lm-mu3e-research-proposal-2013"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "id": "experiment:sindrum",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "1986",
+      "label": "data taking",
+      "locator": "arXiv:1301.6113, section 3.1",
+      "note": "",
+      "quote": "PSI from 1983-86 to search for the process",
+      "sources": [
+        "src:lm-mu3e-research-proposal-2013"
+      ],
+      "start": "1983",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "arXiv:1301.6113, section 3.1",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "PSI from 1983-86 to search for the process",
+      "sources": [
+        "src:lm-mu3e-research-proposal-2013"
+      ],
+      "start": "1986",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "key_specs": [],
+  "kind": "muon_precision",
+  "lineage": [],
+  "links": {
+    "website": null
+  },
+  "name": "SINDRUM",
+  "notes": [
+    "In 1983-86 the laboratory was the Swiss Institute for Nuclear Research (SIN), which merged into PSI in 1988."
+  ],
+  "physics_goals": [
+    {
+      "confidence": "verified",
+      "locator": "arXiv:1301.6113, section 3.1",
+      "note": "",
+      "quote": "to search for the process µ → eee",
+      "sources": [
+        "src:lm-mu3e-research-proposal-2013"
+      ],
+      "value": "Search for the forbidden decay of a muon into three electrons (μ+ → e+e+e−)",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "secondary_kinds": [
+    "fixed_target"
+  ],
+  "sources": [
+    "src:lm-mu3e-research-proposal-2013"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "SINDRUM was an experiment at the Paul Scherrer Institute in Switzerland that watched millions of millions of muons decay, looking for one turning into three electrons. None did.",
+    "technical": "Search for μ+ → e+e+e− at PSI, 1983-86, with a solenoidal spectrometer of multiwire proportional chambers; its limit of 1.0 x 10^-12 is the target the Mu3e experiment aims to improve on."
+  },
+  "topic_ids": [
+    "topic:lepton-flavor-violation",
+    "topic:muon-precision-physics"
+  ],
+  "type": "experiment",
+  "unique_capabilities": []
+}

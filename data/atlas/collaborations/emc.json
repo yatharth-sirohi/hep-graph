@@ -1,0 +1,81 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "formation": {
+    "confidence": "approximate",
+    "locator": "CERN-2019-005, abstract",
+    "note": "The history gives the years 1972-1974; the later year is recorded.",
+    "quote": "formed in the years 1972–1974",
+    "sources": [
+      "src:lm-emc-history-2019"
+    ],
+    "value": "1974",
+    "verified_at": "2026-12-22"
+  },
+  "host_facility_id": "facility:cern",
+  "host_site_id": null,
+  "id": "collaboration:emc",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "1989",
+      "label": "collaboration",
+      "locator": "CERN-2019-005, introduction",
+      "note": "Data were taken from 1978 to 1985.",
+      "quote": "from the beginning in 1972 to the end of its activities in 1989",
+      "sources": [
+        "src:lm-emc-history-2019"
+      ],
+      "start": {
+        "approx": true,
+        "date": "1972",
+        "note": "The collaboration formed in the years 1972-1974."
+      },
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "label": "completed",
+      "locator": "CERN-2019-005, introduction",
+      "note": "",
+      "quote": "the end of its activities in 1989",
+      "sources": [
+        "src:lm-emc-history-2019"
+      ],
+      "start": "1989",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "leadership": [],
+  "links": {
+    "website": null
+  },
+  "membership": {
+    "as_of": null,
+    "country_count": null,
+    "evidence_class": null,
+    "institution_count": null,
+    "member_count": null,
+    "roster_source_ids": []
+  },
+  "name": "European Muon Collaboration",
+  "notes": [
+    "Member institutions and leadership are not recorded in the Atlas for this collaboration."
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:lm-emc-history-2019"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "The physicists who ran the EMC experiment.",
+    "technical": "Collaboration of the EMC experiment; no roster has been researched."
+  },
+  "type": "collaboration"
+}
