@@ -230,6 +230,13 @@ export const VIEWS = {
     load: () => import('./powers.js'),
     readsYear: false,
   },
+  // ---- the tritium endpoint: /atlas/view/tritium-endpoint (does not read the year)
+  'tritium-endpoint': {
+    title: 'Weigh the neutrino at the tritium endpoint',
+    load: () => import('./tritium-endpoint.js'),
+    readsYear: false,
+    pageTitle: (arg) => (arg ? null : 'Weigh the neutrino at the tritium endpoint'),
+  },
   // ---- watch a discovery grow: /atlas/view/discovery/higgs (views/discovery.js)
   discovery: {
     title: 'Watch a discovery grow',

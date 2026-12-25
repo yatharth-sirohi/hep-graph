@@ -385,7 +385,7 @@ export async function getModelIndex() {
  * a reader can act on, never an empty model. */
 export async function getModel(slug) {
   const bundlePath = `models/${slug}.json`;
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || ['index', 'shaft-ride', 'powers-of-ten', 'ride-facts', 'discovery-higgs'].includes(slug)
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || ['index', 'shaft-ride', 'powers-of-ten', 'ride-facts', 'discovery-higgs', 'tritium-endpoint'].includes(slug)
       || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
   }
@@ -396,6 +396,12 @@ export async function getModel(slug) {
 export async function getShaftRide() {
   if (!(await isBundleListed('models/shaft-ride.json'))) throw new Error('this Atlas data has no shaft ride points');
   return fetchJSON('models/shaft-ride.json');
+}
+
+// ---- the tritium endpoint (views/tritium-endpoint.js, A58): KATRIN's published figures
+export async function getTritium() {
+  if (!(await isBundleListed('models/tritium-endpoint.json'))) throw new Error('this Atlas data has no tritium endpoint figures');
+  return fetchJSON('models/tritium-endpoint.json');
 }
 
 // ---- watch a discovery grow (views/discovery.js): the toy's inputs and the reported significances

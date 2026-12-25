@@ -72,6 +72,9 @@ VIEW_PAGES = {
     'view/detector-scale': ('Detector line-up', 'Particle detectors drawn side by side at the same scale, next to a person.'),
     'view/discovery/higgs': ('Watch a discovery grow: the Higgs boson',
                              'Made-up events fill a mass histogram until the bump stands out. See why five sigma takes data.'),
+    'view/tritium-endpoint': ('Weigh the neutrino at the tritium endpoint',
+                              'Change the neutrino mass and see the end of the tritium spectrum answer, then turn a fit '
+                              'into the upper limit KATRIN publishes.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
     'view/design': ('Design a detector', 'Choose a tracker, a magnet coil, calorimeters and muon chambers, order them, '

@@ -1,0 +1,58 @@
+/* "Weigh the neutrino at the tritium endpoint" (js/views/tritium-endpoint.js). Tokens from atlas.css. */
+.te-badge { display: inline-block; padding: 2px var(--space-2); border: 1px solid var(--amber); border-radius: var(--radius-sm); color: var(--amber); font-weight: 600; }
+.te-page { display: flex; flex-direction: column; gap: var(--space-3); max-width: 1200px; }
+.te-page p { margin: 0; max-width: 80ch; }
+.te-page h3 { margin: 0; font-size: var(--text-lg); }
+.te-panel { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.te-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-1) var(--space-3); margin: 0; min-width: 0; border: 1px solid var(--line-strong); border-radius: var(--radius); padding: var(--space-1) var(--space-3) var(--space-2); }
+.te-control { display: flex; flex-direction: column; flex: 1 1 190px; min-width: 0; }
+.te-label { font-size: var(--text-sm); color: var(--muted); }
+.te-control input { min-height: 44px; min-width: 0; width: 100%; margin: 0; }
+.te-btn { min-height: 44px; min-width: 44px; }
+.te-row { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
+.te-num { font-variant-numeric: tabular-nums; }
+.te-values { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-2); margin: 0; }
+.te-values div { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: var(--space-1) var(--space-2); }
+.te-values dt { color: var(--muted); font-size: var(--text-sm); }
+.te-values dd { margin: 0; font-size: var(--text-lg); font-weight: 700; }
+.te-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: var(--space-3); }
+.te-figure { margin: 0; min-width: 0; }
+.te-figure figcaption { font-size: var(--text-sm); color: var(--muted); }
+.te-svg { display: block; width: 100%; height: auto; }
+.te-svg text { fill: currentColor; font-family: var(--font-ui); }
+.te-svg .te-tick { font-size: 12px; }
+.te-svg .te-axis { font-size: 13px; font-weight: 600; }
+.te-grid { stroke: currentColor; stroke-width: 1; opacity: 0.15; }
+.te-mark { stroke: currentColor; stroke-width: 1; opacity: 0.6; }
+.te-end { stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 3; opacity: 0.7; }
+.te-curve { fill: none; stroke: var(--teal); stroke-width: 2.5; }
+.te-massless { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-dasharray: 6 4; }
+.te-fc { fill: none; stroke: var(--amber); stroke-width: 2.5; stroke-dasharray: 9 3; }
+.te-point { fill: var(--teal); }
+.te-fc-point { fill: var(--amber); }
+.te-printed { fill: none; stroke: currentColor; stroke-width: 2; }
+.te-bar { stroke: var(--teal); stroke-width: 2; }
+.te-band { fill: currentColor; opacity: 0.1; }
+.te-fill { fill: var(--teal); }
+.te-other { fill: currentColor; opacity: 0.45; }
+.te-limit-line { stroke: var(--amber); stroke-width: 2; stroke-dasharray: 4 3; }
+.te-key { font-weight: 600; white-space: nowrap; }
+.te-key::before { content: ""; display: inline-block; width: 22px; margin-right: 6px; vertical-align: middle; border-top: 3px solid var(--teal); }
+.te-key-massless::before { border-top: 2px dashed currentColor; }
+.te-key-fc::before { border-top: 3px dashed var(--amber); }
+.te-verdict { border-left: 3px solid var(--teal); padding-left: var(--space-2); }
+.te-warn { font-size: var(--text-sm); color: var(--amber); }
+.te-note { font-size: var(--text-sm); }
+.te-scroll { overflow-x: auto; }
+.te-table { border-collapse: collapse; min-width: 100%; font-size: var(--text-sm); }
+.te-table caption { text-align: left; font-weight: 600; padding-bottom: var(--space-1); }
+.te-table th, .te-table td { text-align: right; padding: 4px var(--space-2); border-bottom: 1px solid var(--line); }
+.te-left ul { margin: var(--space-1) 0; padding-left: 1.2em; max-width: 80ch; }
+@media (max-width: 600px) {
+  .te-control { flex-basis: 100%; }
+  .te-values { grid-template-columns: minmax(0, 1fr); }
+  .te-actions .te-btn { flex: 1 1 100%; }
+  .te-table th, .te-table td { padding: 3px var(--space-1); }
+}
+.te-page input[type="range"] { accent-color: var(--teal); }
+.te-figure { max-width: 760px; }
