@@ -81,6 +81,19 @@
         }
       },
       "id": "velo-vessel",
+      "installed": {
+        "confidence": "derived",
+        "date": "2006-11",
+        "display": "by November 2006",
+        "locator": "slide 44, Concluding Remarks",
+        "note": "The talk of 15 November 2006 lists the vacuum tank as installed; it gives no date of installation. This dates the vessel: the report of 11 October 2007, section 2.3, still plans the sensor halves.",
+        "quote": "Installation completed for -VELO vacuum tank, RICH-2 mechanics, Calo detector",
+        "sources": [
+          "src:lhcb-lhcc-status-2006-11",
+          "src:lhcb-rrb-status-2007-10"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "VELO vacuum vessel",
       "role": "tracker",
       "shape": "tube",
@@ -150,6 +163,19 @@
         }
       },
       "id": "rich1",
+      "installed": {
+        "confidence": "derived",
+        "date": "2008-06",
+        "display": "by June 2008",
+        "locator": "slide 18, RICH",
+        "note": "This is when RICH1 was finished. Its shielding box and gas enclosure were in place by 15 November 2006 (talk of that day, slide 15). The year is that of the talk, given in July 2008.",
+        "quote": "RICH-1 was completed by the beginning of June.",
+        "sources": [
+          "src:lhcb-lhcc-status-2008-07",
+          "src:lhcb-lhcc-status-2006-11"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "RICH1 Cherenkov detector",
       "role": "particle_id",
       "shape": "box",
@@ -236,6 +262,19 @@
         }
       },
       "id": "tt",
+      "installed": {
+        "confidence": "derived",
+        "date": "2008-07",
+        "display": "by July 2008",
+        "locator": "slide 14, Silicon Tracker, Trigger Tracker",
+        "note": "The talk of July 2008 reports the detector as installed; it gives no date. On 16 April 2008 one side was still 80% installed (talk of that day, slide 13).",
+        "quote": "All modules + service boxes installed",
+        "sources": [
+          "src:lhcb-lhcc-status-2008-07",
+          "src:lhcb-rrb-slides-2008-04"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Trigger Tracker (TT)",
       "role": "tracker",
       "shape": "plane_stack",
@@ -374,6 +413,19 @@
         }
       },
       "id": "t-stations",
+      "installed": {
+        "confidence": "derived",
+        "date": "2008-04",
+        "display": "by April 2008",
+        "locator": "slide 14, section 6, Silicon Tracker",
+        "note": "The talk of 16 April 2008 reports the silicon Inner Tracker (IT) boxes as installed; it gives no date. The straw-tube Outer Tracker of the same stations was in by October 2007 (report of 11 October 2007, section 2.4).",
+        "quote": "All IT sensor boxes (12) installed",
+        "sources": [
+          "src:lhcb-rrb-slides-2008-04",
+          "src:lhcb-rrb-status-2007-10"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Tracking stations T1 to T3",
       "role": "tracker",
       "shape": "box",
@@ -431,6 +483,18 @@
         }
       },
       "id": "m1",
+      "installed": {
+        "confidence": "derived",
+        "date": "2009-07-07",
+        "display": "by 7 July 2009",
+        "locator": "section 2.6, Muon Detector",
+        "note": "The year is that of the report, dated 1 October 2009.",
+        "quote": "The installation of the M1 station has been completed in time by July 7",
+        "sources": [
+          "src:lhcb-rrb-status-2009-10"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Muon station M1",
       "role": "muon_system",
       "shape": "box",
@@ -478,6 +542,18 @@
       },
       "ghost_reason": "No position is printed. The paper gives it only 180 mm, less than drawn here, because M1 is drawn as a thin sheet.",
       "id": "spd-ps",
+      "installed": {
+        "confidence": "derived",
+        "date": "2006-11",
+        "display": "by November 2006",
+        "locator": "slide 27, section 8, Calorimeter System",
+        "note": "The talk of 15 November 2006 says these went in recently; it gives no date. The year is that of the talk.",
+        "quote": "Scintillator Pad Detector/Preshower (recently), E-cal and H-cal all installed",
+        "sources": [
+          "src:lhcb-lhcc-status-2006-11"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Scintillator pad and preshower (SPD/PS)",
       "role": "em_calorimeter",
       "shape": "box",
@@ -579,6 +655,18 @@
         }
       },
       "id": "ecal",
+      "installed": {
+        "confidence": "derived",
+        "date": "2005-11",
+        "display": "by November 2005",
+        "locator": "slide 31, section 8, Calorimeter System",
+        "note": "The talk of 16 November 2005 reports them as installed; it gives no date of installation. The year is that of the talk.",
+        "quote": "ECAL and HCAL detectors have been installed in Pit-8",
+        "sources": [
+          "src:lhcb-lhcc-status-2005-11"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Electromagnetic calorimeter (ECAL)",
       "role": "em_calorimeter",
       "shape": "box",
@@ -648,6 +736,18 @@
         }
       },
       "id": "hcal",
+      "installed": {
+        "confidence": "derived",
+        "date": "2005-11",
+        "display": "by November 2005",
+        "locator": "slide 31, section 8, Calorimeter System",
+        "note": "The talk of 16 November 2005 reports them as installed; it gives no date of installation. The year is that of the talk.",
+        "quote": "ECAL and HCAL detectors have been installed in Pit-8",
+        "sources": [
+          "src:lhcb-lhcc-status-2005-11"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Hadron calorimeter (HCAL)",
       "role": "hadron_calorimeter",
       "shape": "box",
@@ -704,6 +804,18 @@
         }
       },
       "id": "m2",
+      "installed": {
+        "confidence": "derived",
+        "date": "2007-10",
+        "display": "by October 2007",
+        "locator": "section 2.8, Muon",
+        "note": "The report of 11 October 2007 reports the chambers as installed, all but 20 defective ones; it gives no date of completion.",
+        "quote": "All of the Multi-Wire Proportional Chambers (MWPCs) for M2 to M5 have been installed, except for 20 which were found to be defective",
+        "sources": [
+          "src:lhcb-rrb-status-2007-10"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Muon station M2",
       "role": "muon_system",
       "shape": "box",
@@ -761,6 +873,18 @@
         }
       },
       "id": "m3",
+      "installed": {
+        "confidence": "derived",
+        "date": "2007-10",
+        "display": "by October 2007",
+        "locator": "section 2.8, Muon",
+        "note": "The report of 11 October 2007 reports the chambers as installed, all but 20 defective ones; it gives no date of completion.",
+        "quote": "All of the Multi-Wire Proportional Chambers (MWPCs) for M2 to M5 have been installed, except for 20 which were found to be defective",
+        "sources": [
+          "src:lhcb-rrb-status-2007-10"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Muon station M3",
       "role": "muon_system",
       "shape": "box",
@@ -818,6 +942,18 @@
         }
       },
       "id": "m4",
+      "installed": {
+        "confidence": "derived",
+        "date": "2007-10",
+        "display": "by October 2007",
+        "locator": "section 2.8, Muon",
+        "note": "The report of 11 October 2007 reports the chambers as installed, all but 20 defective ones; it gives no date of completion.",
+        "quote": "All of the Multi-Wire Proportional Chambers (MWPCs) for M2 to M5 have been installed, except for 20 which were found to be defective",
+        "sources": [
+          "src:lhcb-rrb-status-2007-10"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Muon station M4",
       "role": "muon_system",
       "shape": "box",
@@ -875,6 +1011,18 @@
         }
       },
       "id": "m5",
+      "installed": {
+        "confidence": "derived",
+        "date": "2007-10",
+        "display": "by October 2007",
+        "locator": "section 2.8, Muon",
+        "note": "The report of 11 October 2007 reports the chambers as installed, all but 20 defective ones; it gives no date of completion.",
+        "quote": "All of the Multi-Wire Proportional Chambers (MWPCs) for M2 to M5 have been installed, except for 20 which were found to be defective",
+        "sources": [
+          "src:lhcb-rrb-status-2007-10"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Muon station M5",
       "role": "muon_system",
       "shape": "box",

@@ -88,9 +88,9 @@ function noWebGL() {
     () => document.documentElement.scrollWidth <= window.innerWidth + 1,
   ), 'no sideways scrolling');
 
-  await record('five flagships have the time-lapse; a model with fewer than four dated parts has none', async (open) => {
-    assert.deepEqual(TIMELAPSE, ['alice', 'atlas', 'cms', 'icecube', 'juno']);
-    for (const slug of ['lhcb', 'pierre-auger-observatory', 'super-kamiokande']) {
+  await record('seven detectors have the time-lapse; a model with fewer than four dated parts has none', async (open) => {
+    assert.deepEqual(TIMELAPSE, ['alice', 'atlas', 'cms', 'icecube', 'juno', 'katrin', 'lhcb']);
+    for (const slug of ['lz', 'pierre-auger-observatory', 'super-kamiokande']) {
       const page = await open(`/atlas/view/model/${slug}?mt=2007-06`);
       assert.equal(await page.locator('#m3-build').count(), 0, `${slug} has no button`);
       assert.equal(await page.locator('#m3-timelapse').count(), 0);
@@ -187,6 +187,15 @@ function noWebGL() {
     assert.ok((await page.locator('.m3-tally-words').allTextContents()).some((w) => w.startsWith('6 of 8 DeepCore')));
     await slideTo(page, '2010-12');
     assert.equal((await shown(page)).length, 4);
+  });
+
+  await record('a part its source only says was in by then reads "by", and the limits line explains it', async (open) => {
+    const page = await open('/atlas/view/model/lhcb?mt=2005-11');
+    await page.locator('#m3-transport').waitFor();
+    assert.equal(await page.locator('button.m3-pick[data-layer="ecal"] .m3-row-date').textContent(), 'Date: by November 2005');
+    assert.match(await page.locator('#m3-timelapse-limits').innerText(), /in by then: it may have gone in earlier/);
+    const cms = await open('/atlas/view/model/cms?mt=2007-02');
+    assert.doesNotMatch(await cms.locator('#m3-timelapse-limits').innerText(), /in by then/);
   });
 
   await record('without WebGL the flat drawing holds the same parts', async (open) => {

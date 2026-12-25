@@ -18,8 +18,8 @@ from hepgraph.atlas import load, models
 ROOT = Path(__file__).resolve().parent.parent
 MODULE = ROOT / "static" / "atlas" / "js" / "views" / "model-timelapse.js"
 NODE = shutil.which("node")
-DATED = ("alice", "atlas", "cms", "icecube", "juno")
-TOO_FEW = ("icetop", "lhcb", "pierre-auger-observatory")
+DATED = ("alice", "atlas", "cms", "icecube", "juno", "katrin", "lhcb")
+TOO_FEW = ("icetop", "pierre-auger-observatory")
 
 
 @pytest.fixture(scope="module")
@@ -90,6 +90,46 @@ def test_icecube_counts_strings_season_by_season(bundles):
     assert [s["count"] for s in count["steps"]] == [1, 9, 22, 40, 59, 79, 86]
     assert [s["month"] for s in count["steps"]] == [
         "2005-02", "2006-02", "2007-02", "2008-02", "2009-02", "2010-02", "2010-12"]
+
+
+def test_a_part_only_reported_as_in_is_dated_by_that_report(bundles):
+    lhcb = {l["id"]: l["installed"] for l in dated(bundles["lhcb"])}
+    assert {i: d["month"] for i, d in lhcb.items()} == {
+        "magnet": "2004-11", "ecal": "2005-11", "hcal": "2005-11", "velo-vessel": "2006-11",
+        "spd-ps": "2006-11", "m2": "2007-10", "m3": "2007-10", "m4": "2007-10", "m5": "2007-10",
+        "t-stations": "2008-04", "rich1": "2008-06", "tt": "2008-07", "m1": "2009-07"}
+    for ident in set(lhcb) - {"magnet"}:       # no source gives the day these went in
+        assert lhcb[ident]["text"].startswith("by ") and lhcb[ident]["note"], ident
+        assert _layer(record("lhcb"), ident)["installed"]["confidence"] == "derived", ident
+
+
+def test_katrin_starts_with_the_vessel_put_in_its_hall_in_2006(bundles):
+    katrin = {l["id"]: l["installed"] for l in dated(bundles["katrin"])}
+    assert len(katrin) == len(bundles["katrin"]["layers"]), "every part is dated"
+    coils = {i: d for i, d in katrin.items() if i.startswith("air-coil-")}
+    assert len(coils) == 15 and {(d["month"], d["text"]) for d in coils.values()} == {("2010-12", "2009 to 2010")}
+    assert {i: d["month"] for i, d in katrin.items() if i not in coils} == {
+        "main-spectrometer": "2006-11", "detector-magnet": "2011-08",
+        "pinch-magnet": "2015-12", "source-tube": "2016-10"}
+    assert katrin["main-spectrometer"]["text"] == "29 November 2006"
+    assert "replacement" in katrin["pinch-magnet"]["note"]
+
+
+@pytest.mark.skipif(NODE is None, reason="node is not installed")
+def test_by_is_explained_only_where_a_date_reads_by(bundles):
+    out = _node("console.log(JSON.stringify(input.map((b) => T.saysBy(b))));", [bundles[s] for s in DATED])
+    assert dict(zip(DATED, out)) == {s: s in ("katrin", "lhcb") for s in DATED}
+    assert "saysBy(bundle)\n    ? ' A date that starts with" in MODULE.read_text(encoding="utf-8")
+
+
+@pytest.mark.skipif(NODE is None, reason="node is not installed")
+def test_a_group_put_in_together_is_one_step_with_one_name(bundles):
+    ask = "console.log(JSON.stringify(T.steps(input).map((s) => s.what)));"
+    whats = _node(ask, bundles["katrin"])
+    assert ["14 air coils"] in whats and len(whats) == 5
+    apart = copy.deepcopy(bundles["katrin"])
+    _layer(apart, "air-coil-1")["installed"]["text"] = "2009"
+    assert ["Air coil 1 of 14"] in _node(ask, apart)
 
 
 def _layer(rec, ident):

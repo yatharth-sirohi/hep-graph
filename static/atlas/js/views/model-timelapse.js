@@ -77,18 +77,24 @@ export function steps(bundle) {
   const add = (date, what) => {
     const key = JSON.stringify([date.month, date.text, date.quote, date.note]);
     if (!rows.has(key)) rows.set(key, { ...date, what: [] });
-    rows.get(key).what.push(what);
+    if (!rows.get(key).what.includes(what)) rows.get(key).what.push(what);
   };
+  // A named group whose parts all share one date reads as the group, not as a list of its parts.
+  const together = (layer) => layer.group && bundle.layers.every((l) => l.group !== layer.group
+    || (l.installed && l.installed.text === layer.installed.text && l.installed.quote === layer.installed.quote));
   const grouped = new Set(countGroups(bundle).map((g) => g.layer.id));
   for (const layer of datedLayers(bundle)) {
     const { count } = layer.installed;
     if (grouped.has(layer.id)) {
       for (const step of count.steps) add(step, `${step.count} of ${count.total} ${count.word}`);
     }
-    add(layer.installed, `${layer.name}${count ? ', all in place' : ''}`);
+    add(layer.installed, `${together(layer) ? layer.group : layer.name}${count ? ', all in place' : ''}`);
   }
   return [...rows.values()].sort((a, b) => monthNumber(a.month) - monthNumber(b.month));
 }
+
+/** Whether a date reads "by" a month: its source only says the part was in by then. */
+export const saysBy = (bundle) => datedLayers(bundle).some((l) => l.installed.text.startsWith('by '));
 
 /** The months at which something changes. */
 export const stepMonths = (bundle) => [...new Set(steps(bundle).map((s) => monthNumber(s.month)))];
@@ -157,6 +163,8 @@ export function createTimelapse({ bundle, loadSources, reducedMotion, onChange, 
     return { step, element };
   }); };
   const undated = bundle.layers.filter((l) => !l.installed);
+  const by = saysBy(bundle)
+    ? ' A date that starts with “by” comes from a source that only says the part was in by then: it may have gone in earlier.' : '';
   // Under the picture, so that what moves and what moves it are seen together.
   const transport = h('div', { class: 'm3-transport', id: 'm3-transport', hidden: true }, [
     now,
@@ -172,7 +180,7 @@ export function createTimelapse({ bundle, loadSources, reducedMotion, onChange, 
     h('p', { class: 'm3-note', id: 'm3-timelapse-limits' },
       'A simplified picture: each part appears, finished and in its final place, in the month its source '
       + 'gives for putting it in or finishing it; how it was carried and assembled is not drawn. Parts under "not drawn" are '
-      + `left out.${tallies.length ? ' The picture adds a group once all of it is in. Which units went in '
+      + `left out.${by}${tallies.length ? ' The picture adds a group once all of it is in. Which units went in '
         + 'first is not drawn from data: the marks count them and are not positions.' : ''}`),
     list,
     undated.length ? h('p', { class: 'm3-note', id: 'm3-undated' },
