@@ -1,0 +1,63 @@
+{
+  "configuration": {
+    "sources": [
+      "src:liquid-noble-gas-detectors-review-2013"
+    ],
+    "text": "The 100-litre detector as built at Gran Sasso: the cryostat around the inner chamber and its liquid-argon veto. It never completed a physics run."
+  },
+  "detector_id": "detector:warp",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the cryostat"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.9 m",
+          "locator": "arXiv:1207.2292, section on WARP (the 100-litre detector)",
+          "note": "Diameter of the double-walled stainless-steel cryostat; inside or outside is not said.",
+          "quote": "The cryogen is contained within a double-walled stainless steel cryostat, 2.9 m in diameter and 4.45 m in height",
+          "sources": [
+            "src:liquid-noble-gas-detectors-review-2013"
+          ],
+          "unit": "m",
+          "value": 2.9,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "from_spec": "cryostat_height"
+        }
+      },
+      "id": "cryostat",
+      "name": "Cryostat",
+      "role": "cryostat",
+      "shape": "tube",
+      "what": "Holds the liquid argon: the inner two-phase chamber and the much larger argon bath around it that works as a veto."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Inner two-phase chamber",
+      "reason": "Only its 60 cm drift length is printed, not its width."
+    },
+    {
+      "name": "Photomultiplier tubes",
+      "reason": "No positions in space are given."
+    },
+    {
+      "name": "Outer lead and hydrocarbon shield",
+      "reason": "Its size is not printed."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "warp",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}
