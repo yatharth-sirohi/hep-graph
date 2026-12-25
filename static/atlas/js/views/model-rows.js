@@ -15,6 +15,7 @@ export const LAYERED = [
   'daya-bay-antineutrino-detectors',
   'hyper-kamiokande', 'xenonnt',
   'belle-ii', 'star',
+  'cdf', 'd0',
 ];
 
 /** A detector's name without its last word: "CMS", "Super-Kamiokande". The word stays where the

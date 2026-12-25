@@ -1,17 +1,459 @@
 {
   "configuration": {
     "sources": [
-      "src:colliders-historical-d0-upgraded-detector-nim-2006"
+      "src:colliders-historical-d0-upgraded-detector-nim-2006",
+      "src:colliders-historical-d0-design-report"
     ],
-    "text": "One part of D0, not the whole detector: the two end toroids of its muon system. D0 is shown as upgraded for Run II."
+    "text": "D0 as upgraded for Run II, from 2001. The calorimeter, kept from Run I, and the length of the central toroid use the 1984 design sizes."
   },
   "detector_id": "detector:d0",
-  "draws": "part",
-  "field": [],
+  "field": [
+    {
+      "id": "solenoid-field",
+      "kind": "solenoid",
+      "peak": false,
+      "region": "solenoid",
+      "value": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "magnetic_field",
+        "display": "2 T",
+        "locator": "arXiv:physics/0507191, section 3",
+        "note": "",
+        "quote": "We selected a central field of 2 T",
+        "sources": [
+          "src:colliders-historical-d0-upgraded-detector-nim-2006"
+        ],
+        "unit": "T",
+        "value": 2,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "frame": {
     "origin": "The interaction point"
   },
   "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "38.1 mm",
+          "locator": "arXiv:physics/0507191, section 2",
+          "note": "The wall is 0.508 mm of beryllium; it is drawn solid.",
+          "quote": "wall thickness of 0.508 mm and an outer diameter of 38.1 mm, and is 2.37 m long",
+          "sources": [
+            "src:colliders-historical-d0-upgraded-detector-nim-2006"
+          ],
+          "unit": "mm",
+          "value": 38.1,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.37 m",
+          "locator": "arXiv:physics/0507191, section 2",
+          "note": "",
+          "quote": "wall thickness of 0.508 mm and an outer diameter of 38.1 mm, and is 2.37 m long",
+          "sources": [
+            "src:colliders-historical-d0-upgraded-detector-nim-2006"
+          ],
+          "unit": "m",
+          "value": 2.37,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "beam-pipe",
+      "name": "Beryllium beam pipe",
+      "role": "beam_pipe",
+      "shape": "tube",
+      "what": "The thin tube in which the protons and antiprotons circulate and collide."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": true,
+          "confidence": "approximate",
+          "dimension": "length",
+          "display": "about 70 cm",
+          "locator": "arXiv:1005.2460, section on the D0 detector",
+          "note": "Length of the barrel section; its disks reach farther along the beam.",
+          "quote": "total length of about 70 cm",
+          "sources": [
+            "src:d0-cdf-top-properties-review-arxiv-2010"
+          ],
+          "unit": "cm",
+          "value": 70,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "bound": "beam-pipe.r1"
+        },
+        "r_out": {
+          "bound": "fibre-tracker.r0"
+        }
+      },
+      "ghost_reason": "Its radii are not printed; drawn from the beam pipe to the fibre tracker.",
+      "id": "silicon-tracker",
+      "name": "Silicon microstrip tracker",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "Barrels and disks of silicon strips around the collision point find where particles were made, including the short-lived ones that fly a little way first."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.52 m",
+          "locator": "arXiv:physics/0507191, section 2.2",
+          "note": "The two innermost cylinders are 1.66 m long.",
+          "quote": "the outer six cylinders are 2.52 m long",
+          "sources": [
+            "src:colliders-historical-d0-upgraded-detector-nim-2006"
+          ],
+          "unit": "m",
+          "value": 2.52,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "20 cm",
+          "locator": "arXiv:physics/0507191, section 2.2",
+          "note": "",
+          "quote": "occupies the radial space from 20 to 52 cm from the center of the beampipe",
+          "sources": [
+            "src:colliders-historical-d0-upgraded-detector-nim-2006"
+          ],
+          "unit": "cm",
+          "value": 20,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "52 cm",
+          "locator": "arXiv:physics/0507191, section 2.2",
+          "note": "",
+          "quote": "occupies the radial space from 20 to 52 cm from the center of the beampipe",
+          "sources": [
+            "src:colliders-historical-d0-upgraded-detector-nim-2006"
+          ],
+          "unit": "cm",
+          "value": 52,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "fibre-tracker",
+      "name": "Central fibre tracker",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "Eight cylinders of thin scintillating fibres. A charged particle makes each fibre it crosses glow, which traces its path."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.42 m",
+          "locator": "arXiv:physics/0507191, section 3",
+          "note": "",
+          "quote": "2.73 m in length and 1.42 m in diameter",
+          "sources": [
+            "src:colliders-historical-d0-upgraded-detector-nim-2006"
+          ],
+          "unit": "m",
+          "value": 1.42,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.73 m",
+          "locator": "arXiv:physics/0507191, section 3",
+          "note": "",
+          "quote": "2.73 m in length and 1.42 m in diameter",
+          "sources": [
+            "src:colliders-historical-d0-upgraded-detector-nim-2006"
+          ],
+          "unit": "m",
+          "value": 2.73,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 54 cm",
+          "locator": "arXiv:physics/0507191, section 3",
+          "note": "Inner radius of the magnet cryostat.",
+          "quote": "near the internal radius of the solenoid cryostat (r ≈ 54 cm)",
+          "sources": [
+            "src:colliders-historical-d0-upgraded-detector-nim-2006"
+          ],
+          "unit": "cm",
+          "value": 54,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "solenoid",
+      "name": "Superconducting solenoid magnet",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A superconducting coil, added for Run II, which curves the tracks of charged particles so their momentum can be measured."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "96 inches",
+          "locator": "arXiv:physics/0507191, section 4.2",
+          "note": "Length of the lead radiator; the strips' own length is not printed.",
+          "quote": "thick (approximately 1 radiation length (X0 )) and 96",
+          "sources": [
+            "src:colliders-historical-d0-upgraded-detector-nim-2006"
+          ],
+          "unit": "inch",
+          "value": 96,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "28.25 inches",
+          "locator": "arXiv:physics/0507191, section 4",
+          "note": "",
+          "quote": "with an inner radius of 28.25” and an outer radius of 29.21",
+          "sources": [
+            "src:colliders-historical-d0-upgraded-detector-nim-2006"
+          ],
+          "unit": "inch",
+          "value": 28.25,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "29.21 inches",
+          "locator": "arXiv:physics/0507191, section 4",
+          "note": "",
+          "quote": "with an inner radius of 28.25” and an outer radius of 29.21",
+          "sources": [
+            "src:colliders-historical-d0-upgraded-detector-nim-2006"
+          ],
+          "unit": "inch",
+          "value": 29.21,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "preshower",
+      "name": "Central preshower detector",
+      "role": "em_calorimeter",
+      "shape": "tube",
+      "what": "A lead sheet and scintillator strips just outside the coil. It catches the start of the showers of electrons and photons."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "approximate",
+          "dimension": "length",
+          "display": "226 cm",
+          "locator": "FERMILAB-DESIGN-1984-02, chapter 3",
+          "note": "Length of the active volume as designed in 1984; the vessel around it is not drawn.",
+          "quote": "and for 226 cm along the beam direction.",
+          "sources": [
+            "src:colliders-historical-d0-design-report"
+          ],
+          "unit": "cm",
+          "value": 226,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "approximate",
+          "dimension": "length",
+          "display": "75 cm",
+          "locator": "FERMILAB-DESIGN-1984-02, chapter 3",
+          "note": "As designed in 1984; the calorimeter was kept from Run I.",
+          "quote": "Its active region extends from 75 < r < 222 cm",
+          "sources": [
+            "src:colliders-historical-d0-design-report"
+          ],
+          "unit": "cm",
+          "value": 75,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "approximate",
+          "dimension": "length",
+          "display": "222 cm",
+          "locator": "FERMILAB-DESIGN-1984-02, chapter 3",
+          "note": "As designed in 1984; a many-sided shape, drawn round.",
+          "quote": "Its active region extends from 75 < r < 222 cm",
+          "sources": [
+            "src:colliders-historical-d0-design-report"
+          ],
+          "unit": "cm",
+          "value": 222,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "central-calorimeter",
+      "name": "Central calorimeter (uranium, argon)",
+      "role": "hadron_calorimeter",
+      "shape": "tube",
+      "what": "Plates of uranium, and of copper farther out, in liquid argon. Particles shower in the metal and the argon collects the charge; it measures electrons, photons and hadrons."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.92 cm",
+          "locator": "arXiv:physics/0507191, section 5.1",
+          "note": "Inner radius of the inner hadronic modules.",
+          "quote": "cylindrical, with inner and outer radii of 3.92 and 86.4 cm",
+          "sources": [
+            "src:colliders-historical-d0-upgraded-detector-nim-2006"
+          ],
+          "unit": "cm",
+          "value": 3.92,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "approximate",
+          "dimension": "length",
+          "display": "207 cm",
+          "locator": "FERMILAB-DESIGN-1984-02, chapter 3, table of parameters",
+          "note": "As designed in 1984; the table is read as r ≤ 207 cm.",
+          "quote": "142 .;; Iz I .; 340 cm r .;; 207 cm",
+          "sources": [
+            "src:colliders-historical-d0-design-report"
+          ],
+          "unit": "cm",
+          "value": 207,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "approximate",
+          "dimension": "length",
+          "display": "142 cm",
+          "locator": "FERMILAB-DESIGN-1984-02, chapter 3, table of parameters",
+          "note": "As designed in 1984; the table is read as 142 ≤ |z| ≤ 340 cm.",
+          "quote": "142 .;; Iz I .; 340 cm r .;; 207 cm",
+          "sources": [
+            "src:colliders-historical-d0-design-report"
+          ],
+          "unit": "cm",
+          "value": 142,
+          "verified_at": "2026-12-22"
+        },
+        "z_to": {
+          "approx": false,
+          "confidence": "approximate",
+          "dimension": "length",
+          "display": "340 cm",
+          "locator": "FERMILAB-DESIGN-1984-02, chapter 3, table of parameters",
+          "note": "As designed in 1984.",
+          "quote": "142 .;; Iz I .; 340 cm r .;; 207 cm",
+          "sources": [
+            "src:colliders-historical-d0-design-report"
+          ],
+          "unit": "cm",
+          "value": 340,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "end-calorimeters",
+      "name": "End calorimeters (uranium, argon)",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "hadron_calorimeter",
+      "shape": "disk",
+      "what": "The same kind of calorimeter closes each end, catching particles that leave at smaller angles to the beam."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "approximate",
+          "dimension": "length",
+          "display": "850 cm",
+          "locator": "FERMILAB-DESIGN-1984-02, chapter 3",
+          "note": "As designed in 1984. The same report puts the inner surface 308 cm from the beam, against about 318 cm as built.",
+          "quote": "direction and is 850 cm long and about 100 cm thick.",
+          "sources": [
+            "src:colliders-historical-d0-design-report"
+          ],
+          "unit": "cm",
+          "value": 850,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 318 cm",
+          "locator": "arXiv:physics/0507191, section 6.1",
+          "note": "",
+          "quote": "The central toroid is a square annulus 109 cm thick whose inner surface is about 318 cm from the Tevatron beamline",
+          "sources": [
+            "src:colliders-historical-d0-upgraded-detector-nim-2006"
+          ],
+          "unit": "cm",
+          "value": 318,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "109 cm",
+          "locator": "arXiv:physics/0507191, section 6.1",
+          "note": "",
+          "quote": "The central toroid is a square annulus 109 cm thick whose inner surface is about 318 cm from the Tevatron beamline",
+          "sources": [
+            "src:colliders-historical-d0-upgraded-detector-nim-2006"
+          ],
+          "unit": "cm",
+          "value": 109,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "central-toroid",
+      "name": "Central muon toroid",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A thick frame of magnetised iron round the calorimeter. It bends the muons that get through. In reality it is square; it is drawn round."
+    },
     {
       "dims": {
         "half_height": {
@@ -117,15 +559,27 @@
       "what": "Two thick square slabs of magnetised iron, one at each end, which bend muons so their momentum can be measured."
     }
   ],
-  "level": "shell",
+  "level": "layered",
   "not_drawn": [
     {
-      "name": "Central toroid",
-      "reason": "Its inner distance and thickness are printed, but not its length along the beam."
+      "name": "Silicon disks",
+      "reason": "Their positions along the beam are printed, but not their radii."
     },
     {
-      "name": "Muon chambers, calorimeter and tracker",
-      "reason": "This outline shows only the end toroids."
+      "name": "Forward preshower and intercryostat detectors",
+      "reason": "Thin counters on the faces of the calorimeter cryostats; no full set of sizes is printed."
+    },
+    {
+      "name": "Calorimeter cryostats",
+      "reason": "The vessels that hold the liquid argon; no full set of their sizes was found in print."
+    },
+    {
+      "name": "Muon chambers and counters",
+      "reason": "Three layers inside and outside the iron; their positions are not printed."
+    },
+    {
+      "name": "Shielding, luminosity monitor and forward proton detector",
+      "reason": "Near the beam pipe or far down the tunnel; their places along the beam are not all printed."
     }
   ],
   "schema": "hep-atlas/0.2",

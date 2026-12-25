@@ -1663,7 +1663,8 @@ FLAGSHIP_MODELS = ("atlas", "cms", "alice", "lhcb", "super-kamiokande", "juno", 
                    "nova-far-detector", "icecube", "katrin", "pierre-auger-observatory", "sno", "kamland", "borexino",
                    "daya-bay-antineutrino-detectors",
                    "hyper-kamiokande", "xenonnt",
-                   "belle-ii", "star")
+                   "belle-ii", "star",
+                   "cdf", "d0")
 
 
 def test_hyper_k_and_xenonnt_are_nested_as_their_papers_say(atlas):
