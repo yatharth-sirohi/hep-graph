@@ -1,0 +1,49 @@
+{
+  "configuration": {
+    "sources": [
+      "src:colliders2-jade-history-bethke-wagner"
+    ],
+    "text": "The JADE detector as first built for the PETRA ring in 1979."
+  },
+  "detector_id": "detector:jade",
+  "draws": "whole",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the whole detector"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "detector",
+      "name": "Whole detector",
+      "role": "support",
+      "shape": "box",
+      "what": "The overall size of JADE: tracking chambers, magnet coil, lead-glass calorimeter and muon filter together."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Coil, chambers, lead glass and muon filter",
+      "reason": "This outline shows only the overall size the history paper gives."
+    },
+    {
+      "name": "Beam pipe opening",
+      "reason": "The outline is drawn solid."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "jade",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

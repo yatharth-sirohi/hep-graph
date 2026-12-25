@@ -1,0 +1,71 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cmd-3-cmd2m-upgrade-2001"
+    ],
+    "text": "The iron yoke as designed in 2001 for CMD-2M, the planned upgrade of CMD-2 for VEPP-2000, where CMD-3 runs. The paper does not use the name CMD-3, and built sizes were not found."
+  },
+  "detector_id": "detector:cmd-3",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the yoke"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1800 mm",
+          "locator": "arXiv:hep-ex/0106009, section 2 (general description of the CMD-2M detector)",
+          "note": "The printed height of the octagonal yoke, drawn as the diameter of a cylinder.",
+          "quote": "The iron flux return yoke (8) is octagonal in shape with a length of 1660 mm and a height of 1800 mm.",
+          "sources": [
+            "src:cmd-3-cmd2m-upgrade-2001"
+          ],
+          "unit": "mm",
+          "value": 1800,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1660 mm",
+          "locator": "arXiv:hep-ex/0106009, section 2 (general description of the CMD-2M detector)",
+          "note": "Length of the yoke.",
+          "quote": "The iron flux return yoke (8) is octagonal in shape with a length of 1660 mm and a height of 1800 mm.",
+          "sources": [
+            "src:cmd-3-cmd2m-upgrade-2001"
+          ],
+          "unit": "mm",
+          "value": 1660,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "yoke",
+      "name": "Iron flux-return yoke",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "The iron around the detector that carries the magnetic field back; scintillator muon counters sit outside it."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Muon counters outside the yoke",
+      "reason": "Their outer size is not given."
+    },
+    {
+      "name": "Octagonal shape",
+      "reason": "The yoke is drawn as a cylinder."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "cmd-3",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

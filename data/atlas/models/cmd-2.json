@@ -1,0 +1,67 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cmd-2-kskl-coupled-decays-1997"
+    ],
+    "text": "One part, not the whole detector: the drift chamber of CMD-2, which ran at the VEPP-2M collider."
+  },
+  "detector_id": "detector:cmd-2",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the drift chamber"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "44 cm",
+          "locator": "arXiv:hep-ex/9702006, detector description",
+          "note": "Length of the drift chamber.",
+          "quote": "The drift chamber(DC) with a 30 cm outer radius and a 44 cm length",
+          "sources": [
+            "src:cmd-2-kskl-coupled-decays-1997"
+          ],
+          "unit": "cm",
+          "value": 44,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "30 cm",
+          "locator": "arXiv:hep-ex/9702006, detector description",
+          "note": "Outer radius of the drift chamber, not of the detector.",
+          "quote": "The drift chamber(DC) with a 30 cm outer radius and a 44 cm length",
+          "sources": [
+            "src:cmd-2-kskl-coupled-decays-1997"
+          ],
+          "unit": "cm",
+          "value": 30,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "drift-chamber",
+      "name": "Drift chamber",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "A volume of gas with wires that records the tracks of charged particles."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Solenoid, calorimeters, muon system and yoke",
+      "reason": "Their outer sizes are not given in the papers read."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "cmd-2",
+  "template": "collider-barrel",
+  "type": "detector_model"
+}

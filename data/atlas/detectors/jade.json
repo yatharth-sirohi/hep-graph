@@ -67,7 +67,53 @@
   "sources": [
     "src:colliders2-jade-history-bethke-wagner"
   ],
-  "specs": {},
+  "specs": {
+    "height": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 6.5 m",
+      "locator": "arXiv:2208.11076, section 3.2 (Set-Up)",
+      "note": "The whole JADE detector as first built (1979).",
+      "quote": "compact detector system - about 8 m long, 6.5 m high and 7 m wide",
+      "sources": [
+        "src:colliders2-jade-history-bethke-wagner"
+      ],
+      "unit": "m",
+      "value": 6.5,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 8 m",
+      "locator": "arXiv:2208.11076, section 3.2 (Set-Up)",
+      "note": "The whole JADE detector as first built (1979).",
+      "quote": "compact detector system - about 8 m long, 6.5 m high and 7 m wide",
+      "sources": [
+        "src:colliders2-jade-history-bethke-wagner"
+      ],
+      "unit": "m",
+      "value": 8,
+      "verified_at": "2026-12-22"
+    },
+    "width": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 7 m",
+      "locator": "arXiv:2208.11076, section 3.2 (Set-Up)",
+      "note": "The whole JADE detector as first built (1979).",
+      "quote": "compact detector system - about 8 m long, 6.5 m high and 7 m wide",
+      "sources": [
+        "src:colliders2-jade-history-bethke-wagner"
+      ],
+      "unit": "m",
+      "value": 7,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "completed",
   "subsystems": [],
   "summary": {
