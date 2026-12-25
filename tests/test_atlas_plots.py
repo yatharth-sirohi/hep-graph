@@ -118,11 +118,13 @@ def test_the_two_most_precise_weak_angles_disagree(atlas):
     deviations apart, on either side of the prediction its caption names."""
     rows = [p for r in atlas.measurements.values() if r["plot"] == "weak-mixing-angle"
             and r["role"] == "data" for p in r["points"] if p["series"] != "combination"]
-    best = sorted(rows, key=lambda p: p["uncertainties"][0]["plus"]
-                  if p["uncertainties"][0]["type"] == "total" else 1)[:2]
+    def size(p):   # the parts a paper prints are added in quadrature
+        return sum(u["plus"] ** 2 for u in p["uncertainties"]) ** 0.5
+
+    best = sorted(rows, key=size)[:2]
     low, high = sorted(best, key=lambda p: p["value"])
     assert (low["series"], high["series"], high.get("tag")) == ("sld", "lep", "b quarks")
-    errors = [p["uncertainties"][0]["plus"] for p in best]
+    errors = [size(p) for p in best]
     assert (high["value"] - low["value"]) / (errors[0] ** 2 + errors[1] ** 2) ** 0.5 > 3
     predicted = atlas.measurements["gfitter-2018-weak-angle"]["points"][0]["value"]
     assert low["value"] < predicted < high["value"]
