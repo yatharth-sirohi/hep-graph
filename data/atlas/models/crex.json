@@ -3,7 +3,7 @@
     "sources": [
       "src:hadron2-crex-ca48-weak-form-factor-arxiv-2022"
     ],
-    "text": "One part, not the whole apparatus: the fused-silica tile of one of the two Cherenkov detectors, one at the end of each spectrometer."
+    "text": "One part, not the whole detector: the fused-silica tile of one of the two Cherenkov detectors, one in each spectrometer arm."
   },
   "detector_id": "detector:crex",
   "draws": "part",
@@ -62,7 +62,7 @@
       },
       "id": "cherenkov-tile",
       "name": "One Cherenkov detector tile",
-      "role": "particle_id",
+      "role": "detector_units",
       "shape": "box",
       "what": "Gives off light when a scattered electron passes; a photomultiplier tube records it."
     }
