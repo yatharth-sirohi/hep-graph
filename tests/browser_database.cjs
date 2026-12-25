@@ -72,8 +72,36 @@ async function main() {
     const onAtlas = page.locator("#person-content a", { hasText: "See on the HEP Atlas" });
     await onAtlas.waitFor();
     assert.equal(await onAtlas.getAttribute("href"), "/atlas/view/person/1");
+    // The name in the header goes home from every other tab.
+    await page.locator("#close-profile").click();
+    for (const tab of ["lineage", "lineage-map", "about"]) {
+      await page.locator(`.tab[data-tab="${tab}"]`).click();
+      assert.equal(await page.locator("#connections").isVisible(), false, tab);
+      await page.locator(".brand").click();
+      assert.equal(await page.locator("#connections").isVisible(), true, tab);
+      assert.equal(await page.locator(`#${tab}`).isVisible(), false, tab);
+      await page.waitForFunction(() => window.scrollY === 0);
+    }
     assert.deepEqual(errors, []);
-    console.log("PASS v0.3 browser path, update date, and search-job polling");
+
+    // A copy with no research data says so at once, shows no date and claims no coverage.
+    const bare = await browser.newPage();
+    bare.on("pageerror", (error) => errors.push(error.message));
+    const nothing = "This deployment has no published research data, so routes cannot be traced.";
+    await bare.route("**/api/dataset*", (route) => route.fulfill({ json: {
+      version: null, source_mode: "database", created_at: null,
+      coverage: { label: "Research data unavailable", description: nothing, complete: false },
+      capabilities: { genealogy: false, deep_search: false, global_centrality: false },
+    } }));
+    await bare.goto(base, { waitUntil: "domcontentloaded" });
+    await bare.locator("#version-warning").getByText(nothing, { exact: true }).waitFor();
+    assert.equal(await bare.locator("#last-updated").isVisible(), false);
+    assert.doesNotMatch(await bare.locator("body").textContent(), /Last updated|09\/16\/2026|only part of the INSPIRE/);
+    await bare.locator('.tab[data-tab="about"]').click();
+    assert.equal(await bare.locator("#about-coverage p").innerText(), nothing);
+    assert.equal(await bare.locator("#version-warning").isVisible(), true);
+    assert.deepEqual(errors, []);
+    console.log("PASS v0.3 browser path, update date, search-job polling, home link and no-data page");
   } finally {
     await browser.close();
   }
