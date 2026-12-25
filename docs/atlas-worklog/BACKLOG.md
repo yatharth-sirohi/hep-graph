@@ -831,3 +831,23 @@ sentence below the first screen on most records; a detector's panel does not sho
 published size, which stays on the model page; on maps, "Follow the proton" and the legend start open;
 the sterile-neutrino electron panel's minimum was lowered from 14 points to 11; Daya Bay, the ESSnuSB far
 detector and Jinping count as whole detectors in the outline count (128 with them, 125 without).
+
+## Landing review, 25 December
+
+One line each: where; what; evidence; size (S under an hour, M a few hours). From the screen review of the landed tree (screenshots were on the build machine).
+
+- `view/sees/*` at 360x780; no part of the picture is in the first screen, and a chosen event plays below the fold: put the stage after the notice and scroll to it on Play; picture starts 850-920 px down (`sees.js`, `sees.css`); M.
+- `view/sees/*` at 1440x900; about 490 px of heading and controls above the picture cut off the later track and the foot of the array and tank: controls beside the stage from 1000 px; `sees.css`; M.
+- `view/design` at 360x780; the drawing is about two screens down, so adding or moving a layer shows no change: drawing under the notice, shorter intro; starts near 1400 of 4068 px; M.
+- `view/model/*` time-lapse; parts not yet installed are struck through like hidden or cancelled ones: muted text without the strike; `model3d.css` `.m3-row.is-hidden`; S.
+- `view/discovery/higgs` projector theme at 1920x1080; page capped at 1100 px, plot lettering about 14 px, explanation taller than the plot: wider cap, fold the explanation; `discovery.css`; S.
+- `view/discovery` with no name; 404 reading 'no discovery called ""' with no link to the Higgs one: open `higgs` by default; `discovery.js`, `pages.py`; S.
+- `view/discovery/higgs` with No Higgs; "Chance of 43 or more from background alone: about an even chance or more." does not parse: "Background alone gives 43 or more at least half the time."; `discovery.js`; S.
+- `tour/cms-from-the-inside-out?present=1` at 1920x1080; the 3D picture gets about 37% of the width beside a second card and the parts list: hide them when presenting; `tours.css`, `model3d.css`; M.
+- `tour/what-stops-a-particle` steps 1-6; the same map while the text explains CMS layers: give each step a view of the CMS model with that layer; tour record; M.
+- `tour/what-stops-a-particle` step 7; caption says compare with an electron but the page opens on Muon, and the Detector select is unstyled: preset Electron, style the select; tour record, fire page CSS; S.
+- CMS record card; "12500 t" has no digit grouping; `tour-wha-j-6` panel; S.
+- Poster of `view/model/cms` and `view/sees/super-kamiokande`; only the person is labelled (over the bus), no bus or building label, no scale for the tank: draw the on-screen labels and a scale bar; `export-poster.js`, `model3d/scene.js`, `sees.js`; M.
+- Poster of a model; could state "As of the 2008 detector paper" where the year used to be (the note under the picture already says so); `export-poster.js`; S.
+- Poster of `view/sees/*`; prints the internal code (`muon.side.1`, `track.a.1`) where the page says "Made-up event number 1": use the names in CHOICES; `sees.js`; S.
+- Poster of `view/design`; the source prints as a note and "Sources" shows the fallback line: accept "Source for ...:" in SOURCE_LINE or change the note; `export-poster.js`, `design.js`; S.
