@@ -2273,6 +2273,10 @@ def _flavour(record: dict) -> _Reader:
                         or not (_number(row.get('br')) and 0 < row['br'] < 1):
                     reader.error('model-type', tokens, 'a published case needs `kappa_end` and a rate `br`')
                 reader.value(row.get('scale'), (*tokens, 'scale'), 'energy', ('TeV',))
+                gap = row.get('unexplained')     # a case the model does not reproduce says so, with both numbers
+                if gap is not None and not (isinstance(gap, dict) and _number(gap.get('model_tev'))
+                                            and str(gap['model_tev']) in _text(gap.get('text'))):
+                    reader.error('model-type', (*tokens, 'unexplained'), 'needs `model_tev` and a `text` that gives it')
                 continue
             if row.get('kind') not in FLAVOUR_KINDS or not _text(row.get('experiment')) \
                     or (group == 'limits') != (row.get('kind') == 'limit90'):

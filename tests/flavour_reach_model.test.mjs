@@ -41,22 +41,25 @@ test('the published cases: mu -> e gamma 2500 TeV and conversion 7000 TeV within
 });
 
 // The third published number does NOT follow from the paper's Lagrangian and the standard rate
-// formula. The difference is pinned here so that nobody reads it as agreement.
-test('the published mu -> 3e case: 1289 TeV here, 1800 in the paper, which needs 4 x the contact square', () => {
-  const eee = m.publishedCases(data)[2];
+// formula, and the reason is not known: both numbers are kept, and the file says so in words.
+test('the published mu -> 3e case is recorded as unexplained: 1289 TeV here, 1800 in the paper', () => {
+  const cases = m.publishedCases(data);
+  const eee = cases[2];
   assert.equal(eee.paper, 1800);
   near(eee.ours, 1289, 2e-3);
-  near(m.scaleTeV(data, 'eee', 1000, 1e-15, undefined, { contactSquare: 4 }), 1800, 0.02);
+  near(eee.ours, data.published[2].unexplained.model_tev, 2e-3);
+  assert.match(eee.unexplained, /1289 TeV.*1800 TeV.*reason is not known/);
+  // Every other case is reproduced; one that is not has to say so.
+  for (const c of cases) assert.equal(Math.abs(c.difference) > 0.05, c.unexplained !== null, c.id);
+  assert.ok(m.downloadRows(data, {}).some((r) => r.section === 'note' && r.value === eee.unexplained));
 });
 
-// Curves of the paper read by eye (rendered pages 7 and 8), so 5 %.
-test('the curves of the paper: Figure 2 (aluminium 1e-16) and, with 4 x the contact square, Figure 3 (1e-14)', () => {
-  for (const [kappa, tev] of [[0.01, 3250], [1, 5600], [100, 7200]]) {
-    near(m.scaleTeV(data, 'conv', kappa, 1e-16, 'al'), tev, 0.05, `conv ${kappa}`);
-  }
-  for (const [kappa, tev] of [[0.01, 1200], [1, 1000], [2.5, 975], [10, 1000], [100, 1020]]) {
-    near(m.scaleTeV(data, 'eee', kappa, 1e-14, undefined, { contactSquare: 4 }), tev, 0.03, `eee ${kappa}`);
-  }
+// Curves of the paper, measured from the vector drawing. Figure 3 is compared at small kappa only,
+// where the dipole (whose rate has no unexplained factor) decides.
+test('the curves of the paper: Figure 2 (aluminium, 1e-16) and the dipole end of Figure 3 (1e-14)', () => {
+  near(m.scaleTeV(data, 'conv', 0.01, 1e-16, 'al'), 3253, 0.03);
+  near(m.scaleTeV(data, 'conv', 100, 1e-16, 'al'), 7174, 0.03);
+  near(m.scaleTeV(data, 'eee', 0.01, 1e-14), 1201, 0.005);
 });
 
 test('a rate 10,000 times smaller reaches exactly 10 times higher, at both ends of kappa', () => {
@@ -92,9 +95,18 @@ test('crossings: where mu -> e gamma stops reaching further', () => {
   near(conv.points[0].kappa, 0.169, 0.01);
   near(conv.points[0].scale, m.scaleTeV(data, 'eg', conv.points[0].kappa, 1e-14), 1e-9);
   assert.equal(eee.points.length, 1);
-  const order = (kappa) => m.ranking(data, m.inputsOf({ kappa, reach: { eg: 14 } })).map((r) => r.channel);
-  assert.equal(order(0.01)[0], 'eg');
-  assert.equal(order(10)[0], 'conv');
+  const order = (kappa) => m.ranking(data, m.inputsOf({ kappa, reach: { eg: 14 } }))
+    .map((r) => [r.lagrangian, ...r.order.map((x) => x.channel)]);
+  assert.deepEqual(order(0.01), [['quarks', 'eg', 'conv'], ['electrons', 'eg', 'eee']]);
+  assert.deepEqual(order(10), [['quarks', 'conv', 'eg'], ['electrons', 'eee', 'eg']]);
+});
+
+// The paper: kappa and Lambda of its two Lagrangians are not the same quantities.
+test('mu -> 3e and conversion are never set against each other', () => {
+  const together = (channels) => channels.includes('eee') && channels.includes('conv');
+  assert.ok(m.LAGRANGIANS.every((l) => !together(l.channels)));
+  assert.ok(m.crossings(data, m.inputsOf()).every((c) => !together(c.pair)));
+  assert.ok(m.ranking(data, m.inputsOf()).every((r) => !together(r.order.map((x) => x.channel))));
 });
 
 test('inputs are held inside the controls', () => {

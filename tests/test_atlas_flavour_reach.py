@@ -54,6 +54,8 @@ def test_the_data_file_passes_and_every_source_exists() -> None:
     lambda r: r["aims"][0]["br"].update(value=2.0),
     lambda r: r["published"][0].update(kappa_end="middle"),
     lambda r: r["published"][0]["scale"].pop("quote"),
+    lambda r: r["published"][2]["unexplained"].pop("model_tev"),
+    lambda r: r["published"][2]["unexplained"].update(text="They differ."),
     lambda r: r["statements"].pop("kappa_not_same"),
 ])
 def test_the_validator_refuses(broken) -> None:
