@@ -1664,7 +1664,8 @@ FLAGSHIP_MODELS = ("atlas", "cms", "alice", "lhcb", "super-kamiokande", "juno", 
                    "daya-bay-antineutrino-detectors",
                    "hyper-kamiokande", "xenonnt",
                    "belle-ii", "star",
-                   "cdf", "d0")
+                   "cdf", "d0",
+                   "microboone", "aleph")
 
 
 def test_hyper_k_and_xenonnt_are_nested_as_their_papers_say(atlas):
@@ -1688,6 +1689,7 @@ def test_hyper_k_and_xenonnt_are_nested_as_their_papers_say(atlas):
 
 
 def _shells(atlas) -> dict:
+    """Every model that is not layered (the flagships and the walk-ins built to their standard are)."""
     return {slug: record for slug, record in atlas.models.items()
             if record["type"] == "detector_model" and record["level"] != "layered"}
 
@@ -1706,7 +1708,7 @@ def _quotes(node, detector):
 
 
 def test_flagships_and_shell_count(atlas):
-    """The twelve flagships, Belle II and STAR and the later walk-ins are layered; every other
+    """The twelve flagships and the twelve later walk-ins are layered; every other
     model says what it draws, and at least 100 draw the whole detector, its outermost structure or its main sensitive volume. A
     shell of one part is not counted (DECISIONS 27)."""
     assert [atlas.models[slug]["level"] for slug in FLAGSHIP_MODELS] == ["layered"] * len(FLAGSHIP_MODELS)

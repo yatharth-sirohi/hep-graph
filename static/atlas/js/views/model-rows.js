@@ -7,15 +7,13 @@ export const WORKING_TITLE = 'Walk-in detector';
 export const GALLERY_NAME = 'models';
 export const GALLERY_TITLE = 'Walk-in detectors';
 
-/** The detectors whose model is `layered`: the twelve in the owner's order, then two more. A test compares this with
- * data/atlas/models/ (test_layered_set_in_js_matches_data). */
+/** The detectors whose model is `layered`: the twelve in the owner's order, then twelve more. A test compares
+ * this with data/atlas/models/ (test_layered_set_in_js_matches_data). */
 export const LAYERED = [
   'atlas', 'cms', 'alice', 'lhcb', 'super-kamiokande', 'juno', 'dune-far-detector-1', 'lz',
-  'nova-far-detector', 'icecube', 'katrin', 'pierre-auger-observatory', 'sno', 'kamland', 'borexino',
-  'daya-bay-antineutrino-detectors',
-  'hyper-kamiokande', 'xenonnt',
-  'belle-ii', 'star',
-  'cdf', 'd0',
+  'nova-far-detector', 'icecube', 'katrin', 'pierre-auger-observatory',
+  'sno', 'kamland', 'borexino', 'daya-bay-antineutrino-detectors', 'hyper-kamiokande', 'xenonnt',
+  'belle-ii', 'star', 'cdf', 'd0', 'microboone', 'aleph',
 ];
 
 /** A detector's name without its last word: "CMS", "Super-Kamiokande". The word stays where the
