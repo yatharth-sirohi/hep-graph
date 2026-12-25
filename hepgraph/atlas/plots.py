@@ -70,9 +70,11 @@ def parse_number(as_written) -> float | None:
     return None
 
 
-def parse_uncertainty(as_written, centre=None) -> tuple[float, float] | None:
+def parse_uncertainty(as_written, centre=None, kind=None) -> tuple[float, float] | None:
     """(minus, plus) as printed: one number for both sides, a `+a` and a `-b`, or `(61)`,
-    which counts in the last printed digits of `centre`: `7.73(61)` is 7.73 +- 0.61."""
+    which counts in the last printed digits of `centre`: `7.73(61)` is 7.73 +- 0.61.
+    A stacked pair, `^{+a+b}_{-c-d}`, is read by `kind`: the first of each side is `stat`, the
+    second `syst` (the order papers print them in; the point's quote should say so)."""
     if not isinstance(as_written, str):
         return None
     if bracket := re.fullmatch(r'\((\d+)\)', _plain(as_written)):
@@ -91,6 +93,9 @@ def parse_uncertainty(as_written, centre=None) -> tuple[float, float] | None:
     minus = re.findall(r'-(\d*\.?\d+)', text)
     if len(plus) == 1 and len(minus) == 1:
         return float(minus[0]), float(plus[0])
+    if len(plus) == len(minus) == 2 and kind in ('stat', 'syst'):
+        side = ('stat', 'syst').index(kind)
+        return float(minus[side]), float(plus[side])
     return None
 
 
@@ -808,7 +813,7 @@ def _check_uncertainties(ctx, bad, at, point: dict, quote: str, conversion, unit
             yield bad('measurement-quote', (*here, 'as_written'),
                       f'{text!r} is not a whole number of the quote')
             continue
-        printed = parse_uncertainty(text, point.get('as_written'))
+        printed = parse_uncertainty(text, point.get('as_written'), row.get('type'))
         if conversion is None:
             if printed is None or not (_close(printed[0], row['minus']) and _close(printed[1], row['plus'])):
                 yield bad('measurement-written', here,

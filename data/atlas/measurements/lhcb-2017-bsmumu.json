@@ -1,0 +1,55 @@
+{
+  "date": "2017-03-16",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1703.05747, submission history",
+  "date_quote": "Submitted on 16 Mar 2017 (v1)",
+  "experiment_id": "experiment:lhcb",
+  "experiment_name": null,
+  "label": "LHCb, first single-experiment observation (2017)",
+  "paper": {
+    "arxiv": "1703.05747",
+    "doi": "10.1103/PhysRevLett.118.191801",
+    "journal": null,
+    "title": "Measurement of the $B^0_s\\to\\mu^+\\mu^-$ branching fraction and effective lifetime and search for $B^0\\to\\mu^+\\mu^-$ decays"
+  },
+  "plot": "bs-to-mumu",
+  "points": [
+    {
+      "as_written": "3.0",
+      "confidence": "verified",
+      "key": "bsmumu",
+      "kind": "value",
+      "locator": "arXiv:1703.05747, abstract",
+      "panel": "main",
+      "quote": "\\left(3.0\\pm 0.6^{+0.3}_{-0.2}\\right)\\times 10^{-9}$, where the first uncertainty is statistical and the second systematic",
+      "series": "lhcb",
+      "uncertainties": [
+        {
+          "as_written": "0.6",
+          "minus": 0.6,
+          "plus": 0.6,
+          "type": "stat"
+        },
+        {
+          "as_written": "^{+0.3}_{-0.2}",
+          "minus": 0.2,
+          "plus": 0.3,
+          "type": "syst"
+        }
+      ],
+      "unit": "10^-9",
+      "value": 3.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LHCb 2017",
+  "slug": "lhcb-2017-bsmumu",
+  "sources": [
+    "src:plots-lhcb-2017"
+  ],
+  "superseded_by": "lhcb-2021-bsmumu",
+  "type": "measurement"
+}

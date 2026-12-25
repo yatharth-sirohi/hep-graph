@@ -1,0 +1,56 @@
+{
+  "date": "2021-08-20",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2108.09284, submission history",
+  "date_quote": "Submitted on 20 Aug 2021 (v1)",
+  "experiment_id": "experiment:lhcb",
+  "experiment_name": null,
+  "label": "LHCb, full Run 1 and Run 2 (2021)",
+  "paper": {
+    "arxiv": "2108.09284",
+    "doi": "10.1103/PhysRevLett.128.041801",
+    "journal": null,
+    "title": "Analysis of neutral $B$-meson decays into two muons"
+  },
+  "plot": "bs-to-mumu",
+  "points": [
+    {
+      "as_written": "3.09",
+      "confidence": "verified",
+      "key": "bsmumu",
+      "kind": "value",
+      "locator": "arXiv:2108.09284, abstract (HTML version)",
+      "note": "The paper says the first uncertainty is statistical and the second systematic.",
+      "panel": "main",
+      "quote": "\\left(3.09^{\\,+\\,0.46\\,+\\,0.15}_{\\,-\\,0.43\\,-\\,0.11}\\right)\\times 10^{-9}",
+      "series": "lhcb",
+      "uncertainties": [
+        {
+          "as_written": "^{\\,+\\,0.46\\,+\\,0.15}_{\\,-\\,0.43\\,-\\,0.11}",
+          "minus": 0.43,
+          "plus": 0.46,
+          "type": "stat"
+        },
+        {
+          "as_written": "^{\\,+\\,0.46\\,+\\,0.15}_{\\,-\\,0.43\\,-\\,0.11}",
+          "minus": 0.11,
+          "plus": 0.15,
+          "type": "syst"
+        }
+      ],
+      "unit": "10^-9",
+      "value": 3.09,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LHCb 2021",
+  "slug": "lhcb-2021-bsmumu",
+  "sources": [
+    "src:plots-lhcb-2021-2"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

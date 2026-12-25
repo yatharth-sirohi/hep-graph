@@ -86,7 +86,7 @@ def test_shipped_plots_validate(atlas):
     assert findings(atlas) == []
     assert sorted(atlas.plots) == sorted([
         "neutrino-mixing", "double-beta-decay", "proton-decay", "axion-coupling", "neutrino-mass",
-        "muon-g-2", "higgs-mass", "w-mass", "rare-kaon-decays", "sterile-neutrinos", "wimp-si"])
+        "muon-g-2", "higgs-mass", "w-mass", "rare-kaon-decays", "sterile-neutrinos", "wimp-si", "bs-to-mumu"])
     assert {DAYA, KAMLAND, PROSPECT} <= set(atlas.measurements)
 
 
@@ -126,10 +126,11 @@ MINIMUM = {
     "w-mass": {"main": 20, "first": 8},
     "rare-kaon-decays": {"charged": 10, "neutral": 13},
     "sterile-neutrinos": {"electron": 12, "appearance": 19, "muon": 11},
+    "bs-to-mumu": {"main": 29},
 }
 
 
-def test_the_ten_plots_are_published(atlas):
+def test_the_plots_are_published(atlas):
     for slug, panels in MINIMUM.items():
         plot = atlas.plots[slug]
         assert plot["status"] == "published", slug
@@ -381,6 +382,14 @@ def test_quoted_whole(quote, as_written, unit, whole):
 ])
 def test_uncertainty_as_written(as_written, both):
     assert plots.parse_uncertainty(as_written) == both
+
+
+def test_a_stacked_pair_of_uncertainties_is_read_by_its_type():
+    """`^{+a+b}_{-c-d}` as a paper prints statistical over systematic: first stat, then syst."""
+    text = r"^{\,+\,0.46\,+\,0.15}_{\,-\,0.43\,-\,0.11}"
+    assert plots.parse_uncertainty(text, kind="stat") == (0.43, 0.46)
+    assert plots.parse_uncertainty(text, kind="syst") == (0.11, 0.15)
+    assert plots.parse_uncertainty(text) is None and plots.parse_uncertainty(text, kind="total") is None
 
 
 @pytest.mark.parametrize("text, centre, side", [

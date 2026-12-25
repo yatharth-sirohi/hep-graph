@@ -135,6 +135,17 @@ export const PLOTS = {
     ],
     aliases: ['rare kaon decays', 'K to pi nu nu', 'NA62', 'KOTO'],
   },
+  'bs-to-mumu': {
+    slug: 'bs-to-mumu',
+    title: 'The hunt for a Bs meson turning into two muons',
+    panels: [
+      { id: 'main', title: 'How often a Bs meson decays to two muons' },
+    ],
+    topics: [
+      { topic_id: 'topic:b-physics', panel: 'main' },
+    ],
+    aliases: ['Bs to mu mu', 'B_s dimuon decay', 'rare B decays', 'bs2mumu'],
+  },
   'sterile-neutrinos': {
     slug: 'sterile-neutrinos',
     title: 'The hunt for a fourth neutrino',

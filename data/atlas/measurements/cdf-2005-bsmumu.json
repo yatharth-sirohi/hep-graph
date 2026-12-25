@@ -1,0 +1,55 @@
+{
+  "date": "2005-08-15",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0508036, submission history",
+  "date_quote": "Submitted on 15 Aug 2005 (v1)",
+  "experiment_id": "experiment:cdf",
+  "experiment_name": null,
+  "label": "CDF II, 364 pb⁻¹ (2005)",
+  "paper": {
+    "arxiv": "hep-ex/0508036",
+    "doi": "10.1103/PhysRevLett.95.221805",
+    "journal": null,
+    "title": "Search for Bs -> mu+mu- and Bd -> mu+mu- Decays in ppbar Collisions with CDF II"
+  },
+  "plot": "bs-to-mumu",
+  "points": [
+    {
+      "as_written": "1.5",
+      "confidence": "approximate",
+      "conversion": {
+        "inputs": {
+          "factor": 100
+        },
+        "note": "Printed as a plain fraction; stored in units of 10^-9.",
+        "rule": "scale"
+      },
+      "key": "bsmumu",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/0508036, abstract",
+      "note": "The abstract writes 1.5E10-7, meaning 1.5 × 10^-7.",
+      "panel": "main",
+      "quote": "B(Bs -> mu+mu-) < 1.5E10-7 and B(Bd -> mu+mu-) < 3.9E-8 at 90% confidence level",
+      "series": "tevatron",
+      "side": "upper",
+      "unit": "10^-9",
+      "value": 150.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CDF 2005",
+  "slug": "cdf-2005-bsmumu",
+  "sources": [
+    "src:plots-cdf-2005"
+  ],
+  "superseded_by": "cdf-2007-bsmumu",
+  "type": "measurement"
+}
