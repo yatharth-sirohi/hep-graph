@@ -13,16 +13,16 @@ interface says only "coverage updated" with this date.
 | beamline | 7 |
 | collaboration | 348 |
 | detector | 410 |
-| document | 203 |
+| document | 233 |
 | experiment | 413 |
 | facility | 101 |
 | geometry | 368 |
 | institution | 1512 |
 | map | 50 |
 | person | 12 |
-| result | 670 |
-| site | 177 |
-| source | 5142 |
+| result | 672 |
+| site | 178 |
+| source | 5258 |
 | topic | 49 |
 | tour | 9 |
 | membership rows | 8868 |
@@ -91,31 +91,31 @@ exists with sourced content. Gaps are computed per record, not declared.
 
 | Category | Identified | Researched | Fully complete | Missing membership | Missing history | Missing results | Missing documents |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Accelerator neutrinos | 29 | 29 | 14 | 1 | 1 | 1 | 14 |
+| Accelerator neutrinos | 29 | 29 | 15 | 1 | 1 | 1 | 13 |
 | Atmospheric neutrinos | 3 | 3 | 2 | 0 | 0 | 0 | 0 |
-| Axions and ALPs | 7 | 7 | 2 | 0 | 1 | 0 | 5 |
+| Axions and ALPs | 7 | 7 | 4 | 0 | 1 | 0 | 2 |
 | Coherent elastic neutrino-nucleus scattering | 5 | 5 | 1 | 0 | 0 | 0 | 4 |
-| Colliders | 64 | 64 | 13 | 1 | 2 | 0 | 45 |
+| Colliders | 64 | 64 | 19 | 1 | 2 | 0 | 43 |
 | Cosmic rays, gamma rays and astroparticle | 13 | 13 | 1 | 2 | 3 | 0 | 11 |
-| Dark matter direct detection | 85 | 85 | 27 | 3 | 8 | 5 | 54 |
-| Direct neutrino mass | 6 | 6 | 1 | 1 | 0 | 0 | 5 |
-| Fixed target, rare kaons and long-lived particles | 18 | 18 | 4 | 4 | 1 | 0 | 14 |
+| Dark matter direct detection | 85 | 85 | 37 | 3 | 8 | 5 | 42 |
+| Direct neutrino mass | 6 | 6 | 2 | 1 | 0 | 0 | 4 |
+| Fixed target, rare kaons and long-lived particles | 18 | 18 | 5 | 4 | 1 | 0 | 13 |
 | Gamma rays | 15 | 15 | 6 | 2 | 2 | 0 | 6 |
 | Heavy ions | 21 | 21 | 5 | 0 | 4 | 1 | 14 |
 | High-energy and astrophysical neutrinos | 14 | 14 | 9 | 2 | 1 | 0 | 3 |
-| Muon precision and rare processes | 16 | 16 | 9 | 0 | 2 | 0 | 6 |
+| Muon precision and rare processes | 16 | 16 | 11 | 0 | 2 | 0 | 3 |
 | Neutrinoless double beta decay | 18 | 18 | 7 | 1 | 4 | 0 | 9 |
 | Reactor and low-energy neutrinos | 17 | 17 | 8 | 2 | 1 | 0 | 8 |
 | Solar and radiochemical neutrinos | 7 | 7 | 2 | 0 | 1 | 0 | 4 |
 | antimatter | 9 | 9 | 1 | 0 | 0 | 0 | 8 |
-| cmb | 12 | 12 | 0 | 1 | 1 | 1 | 12 |
-| dark_energy_survey | 6 | 6 | 0 | 0 | 0 | 0 | 6 |
-| electroweak_precision | 7 | 7 | 1 | 1 | 1 | 1 | 6 |
+| cmb | 12 | 12 | 2 | 1 | 1 | 1 | 10 |
+| dark_energy_survey | 6 | 6 | 5 | 0 | 0 | 0 | 1 |
+| electroweak_precision | 7 | 7 | 2 | 1 | 1 | 1 | 5 |
 | hadron_structure | 23 | 23 | 7 | 0 | 6 | 1 | 13 |
 | neutron_precision | 11 | 11 | 0 | 1 | 0 | 1 | 11 |
 | nucleon_decay | 5 | 5 | 0 | 0 | 0 | 0 | 5 |
 | rare_kaon | 2 | 2 | 0 | 1 | 1 | 1 | 1 |
-| **All** | **413** | **413** | **120** | **23** | **40** | **12** | **264** |
+| **All** | **413** | **413** | **151** | **23** | **40** | **12** | **233** |
 
 ## Per-experiment detail
 
@@ -136,7 +136,7 @@ exists with sourced content. Gaps are computed per record, not declared.
 | DONUT | researched | technical documents |
 | DUNE | researched | — |
 | ESSnuSB | researched | historical intervals, major results |
-| Gargamelle | researched | placeable geography, technical documents |
+| Gargamelle | researched | technical documents |
 | ICARUS | researched | — |
 | JSNS2 | researched | technical documents |
 | K2K | researched | technical documents |
@@ -147,7 +147,7 @@ exists with sourced content. Gaps are computed per record, not declared.
 | MINOS+ | researched | — |
 | MicroBooNE | researched | — |
 | MiniBooNE | researched | — |
-| NOMAD | researched | technical documents |
+| NOMAD | researched | — |
 | NOvA | researched | — |
 | NuTeV | researched | technical documents |
 | OPERA | researched | technical documents |
@@ -169,10 +169,10 @@ exists with sourced content. Gaps are computed per record, not declared.
 | ABRACADABRA | researched | technical documents |
 | ADMX | researched | — |
 | ALPS II | researched | technical documents |
-| CAST | researched | technical documents |
-| DMRadio | researched | historical intervals, technical documents |
+| CAST | researched | — |
+| DMRadio | researched | historical intervals |
 | HAYSTAC | researched | — |
-| IAXO | researched | placeable geography, technical documents |
+| IAXO | researched | — |
 
 ### Coherent elastic neutrino-nucleus scattering
 
@@ -188,7 +188,7 @@ exists with sourced content. Gaps are computed per record, not declared.
 
 | Experiment | State | Still missing |
 | --- | --- | --- |
-| ALEPH | researched | placeable geography |
+| ALEPH | researched | — |
 | ALICE | researched | — |
 | AMY | researched | technical documents |
 | ARGUS | researched | technical documents |
@@ -207,12 +207,12 @@ exists with sourced content. Gaps are computed per record, not declared.
 | CLEO | researched | technical documents |
 | CMD-1 | researched | technical documents |
 | CMD-2 | researched | technical documents |
-| CMD-3 | researched | technical documents |
+| CMD-3 | researched | — |
 | CMS | researched | — |
 | CUSB | researched | technical documents |
 | Crystal Ball | researched | technical documents |
 | D0 | researched | — |
-| DELPHI | researched | placeable geography |
+| DELPHI | researched | — |
 | FASER | researched | — |
 | FENICE | researched | technical documents |
 | Gamma-Gamma (ADONE) | researched | technical documents |
@@ -223,7 +223,7 @@ exists with sourced content. Gaps are computed per record, not declared.
 | KEDR | researched | technical documents |
 | KLOE | researched | technical documents |
 | KLOE-2 | researched | — |
-| L3 | researched | placeable geography |
+| L3 | researched | — |
 | LHCb | researched | — |
 | LHCf | researched | technical documents |
 | MAC | researched | technical documents |
@@ -231,23 +231,23 @@ exists with sourced content. Gaps are computed per record, not declared.
 | MEA | researched | technical documents |
 | Mark I | researched | — |
 | Mark II | researched | — |
-| Mark III | researched | technical documents |
+| Mark III | researched | — |
 | MoEDAL | researched | technical documents |
 | Mu-Pion (ADONE) | researched | technical documents |
 | ND | researched | technical documents |
-| OPAL | researched | placeable geography |
+| OPAL | researched | — |
 | PEP-4 TPC | researched | technical documents |
 | PLUTO | researched | technical documents |
 | SCTF | researched | collaboration, historical intervals |
 | SLD | researched | technical documents |
 | SND | researched | technical documents |
 | SND@LHC | researched | technical documents |
-| STCF | researched | historical intervals, placeable geography |
+| STCF | researched | historical intervals |
 | TASSO | researched | technical documents |
 | TOPAZ | researched | technical documents |
 | TOTEM | researched | technical documents |
-| UA1 | researched | placeable geography, technical documents |
-| UA2 | researched | placeable geography, technical documents |
+| UA1 | researched | technical documents |
+| UA2 | researched | technical documents |
 | UA4 | researched | technical documents |
 | UA5 | researched | technical documents |
 | VENUS | researched | technical documents |
@@ -279,10 +279,10 @@ exists with sourced content. Gaps are computed per record, not declared.
 | ARGO | researched | historical intervals, major results, technical documents |
 | ArDM | researched | — |
 | BULLKID-DM | researched | technical documents |
-| C-4 | researched | historical intervals, major results, technical documents |
+| C-4 | researched | historical intervals, major results |
 | CDEX-1 | researched | technical documents |
 | CDEX-10 | researched | technical documents |
-| CDEX-50 | researched | historical intervals, major results, technical documents |
+| CDEX-50 | researched | historical intervals, major results |
 | CDMS I | researched | technical documents |
 | CDMS II | researched | — |
 | COSINE-100 | researched | — |
@@ -296,13 +296,13 @@ exists with sourced content. Gaps are computed per record, not declared.
 | CoGeNT | researched | technical documents |
 | DAMA/LIBRA | researched | technical documents |
 | DAMA/NaI | researched | technical documents |
-| DAMIC | researched | technical documents |
-| DAMIC-M | researched | technical documents |
+| DAMIC | researched | — |
+| DAMIC-M | researched | — |
 | DEAP-3600 | researched | — |
 | DELight | researched | technical documents |
-| DM-Ice17 | researched | technical documents |
+| DM-Ice17 | researched | — |
 | DM32 | researched | collaboration, technical documents |
-| DMTPC | researched | technical documents |
+| DMTPC | researched | — |
 | DRIFT | researched | technical documents |
 | DarkSPHERE | researched | historical intervals, major results |
 | DarkSide-20k | researched | historical intervals |
@@ -310,17 +310,17 @@ exists with sourced content. Gaps are computed per record, not declared.
 | DarkSide-LowMass | researched | historical intervals, major results |
 | EDELWEISS | researched | — |
 | ELEGANT V (NaI dark matter detector) | researched | collaboration, technical documents |
-| GENIUS-TF | researched | technical documents |
-| HDMS (Heidelberg Dark Matter Search) | researched | technical documents |
-| HeRALD | researched | technical documents |
-| IGEX-DM | researched | technical documents |
+| GENIUS-TF | researched | — |
+| HDMS (Heidelberg Dark Matter Search) | researched | — |
+| HeRALD | researched | — |
+| IGEX-DM | researched | — |
 | InDEx | researched | technical documents |
 | KIMS | researched | — |
-| KIMS-NaI | researched | technical documents |
+| KIMS-NaI | researched | — |
 | LUX (Large Underground Xenon) | researched | — |
 | LZ (LUX-ZEPLIN) | researched | — |
 | MIMAC | researched | — |
-| MOSCAB | researched | technical documents |
+| MOSCAB | researched | — |
 | MiniCLEAN | researched | — |
 | NEWAGE | researched | technical documents |
 | NEWS-G | researched | — |
@@ -365,7 +365,7 @@ exists with sourced content. Gaps are computed per record, not declared.
 
 | Experiment | State | Still missing |
 | --- | --- | --- |
-| ECHo | researched | technical documents |
+| ECHo | researched | — |
 | HOLMES | researched | technical documents |
 | KATRIN | researched | — |
 | Mainz neutrino-mass experiment | researched | collaboration, technical documents |
@@ -391,7 +391,7 @@ exists with sourced content. Gaps are computed per record, not declared.
 | NA48 | researched | technical documents |
 | NA62 | researched | — |
 | NA64 | researched | technical documents |
-| PADME | researched | technical documents |
+| PADME | researched | — |
 | SHiP | researched | technical documents |
 | SeaQuest | researched | — |
 
@@ -473,13 +473,13 @@ exists with sourced content. Gaps are computed per record, not declared.
 | MUSE | researched | — |
 | Mu2e | researched | — |
 | Mu3e | researched | — |
-| MuLan | researched | technical documents |
+| MuLan | researched | — |
 | Muon g-2 | researched | — |
-| PEN | researched | technical documents |
+| PEN | researched | — |
 | PIONEER | researched | — |
 | PiENu | researched | — |
 | TWIST | researched | technical documents |
-| muEDM | researched | historical intervals, technical documents |
+| muEDM | researched | historical intervals |
 
 ### Neutrinoless double beta decay
 
@@ -560,8 +560,8 @@ exists with sourced content. Gaps are computed per record, not declared.
 | BICEP Array | researched | historical intervals, technical documents |
 | BICEP1 | researched | technical documents |
 | BICEP2 | researched | technical documents |
-| BICEP3 | researched | technical documents |
-| CLASS | researched | technical documents |
+| BICEP3 | researched | — |
+| CLASS | researched | — |
 | CMB-S4 | researched | major results, technical documents |
 | DASI | researched | collaboration, technical documents |
 | Keck Array | researched | technical documents |
@@ -573,18 +573,18 @@ exists with sourced content. Gaps are computed per record, not declared.
 
 | Experiment | State | Still missing |
 | --- | --- | --- |
-| BOSS | researched | technical documents |
-| DES | researched | technical documents |
-| DESI | researched | technical documents |
+| BOSS | researched | — |
+| DES | researched | — |
+| DESI | researched | — |
 | Rubin Observatory LSST | researched | technical documents |
-| Sloan Digital Sky Survey | researched | technical documents |
-| eBOSS | researched | technical documents |
+| Sloan Digital Sky Survey | researched | — |
+| eBOSS | researched | — |
 
 ### electroweak_precision
 
 | Experiment | State | Still missing |
 | --- | --- | --- |
-| CREX | researched | technical documents |
+| CREX | researched | — |
 | MOLLER | researched | — |
 | Nevis parity-violation experiment in pion and muon decay | researched | collaboration, detector, technical documents |
 | P2 (MESA) | researched | historical intervals, major results, technical documents |

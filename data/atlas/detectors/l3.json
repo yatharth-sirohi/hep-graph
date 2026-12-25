@@ -61,12 +61,29 @@
   "name": "L3 detector",
   "notes": [],
   "parent_detector_id": null,
-  "placements": [],
+  "placements": [
+    {
+      "confidence": "verified",
+      "end": "2000-11",
+      "locator": "arXiv:hep-ex/0410026, footnote on the interaction points",
+      "note": "Dates are the data-taking period.",
+      "quote": "The four experimental interaction points were IP2 (L3), IP4 (ALEPH), IP6 (OPAL) and IP8 (DELPHI).",
+      "role": "main",
+      "site_id": "site:cern-lep-point-2-l3",
+      "sources": [
+        "src:lep-energy-working-group-2004",
+        "src:l3-cern-experiment-page"
+      ],
+      "start": "1989-08",
+      "verified_at": "2026-12-22"
+    }
+  ],
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:l3-cern-experiment-page",
     "src:lep-cern-courier-l3-magnet-alice",
-    "src:colliders-lhc-alice-detector-jinst-2008"
+    "src:colliders-lhc-alice-detector-jinst-2008",
+    "src:lep-energy-working-group-2004"
   ],
   "specs": {
     "calorimeters": {

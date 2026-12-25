@@ -45,13 +45,28 @@
   "links": {},
   "name": "Gargamelle bubble chamber",
   "notes": [
-    "No placement is recorded: no source consulted locates the hall of the PS neutrino area, and the chamber later moved to the SPS (home.cern: before moving to the SPS until 1979). Placing it on the CERN campus point would make that site take its timeline from this detector alone (the globe derives a site's presence from the detectors placed there) and hide the campus outside 1970-1979, so the experiment sits on facility:cern and the collaboration names the campus site as its host, as for UA1."
+    "Placed on the CERN campus point as an approximation: the chamber ran in the PS neutrino beam and then at the SPS until 1979, and no source consulted locates either hall."
   ],
   "parent_detector_id": null,
-  "placements": [],
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": "1979",
+      "note": "The CERN campus, not the hall: no source consulted locates the PS neutrino area, or the hall at the SPS where the chamber ran from 1976.",
+      "role": "main",
+      "site_id": "site:cern-meyrin",
+      "sources": [
+        "src:tours-gargamelle-cern-page",
+        "src:cern-meyrin-site-point-1"
+      ],
+      "start": "1970-12",
+      "verified_at": "2026-12-22"
+    }
+  ],
   "schema": "hep-atlas/0.2",
   "sources": [
-    "src:tours-gargamelle-cern-page"
+    "src:tours-gargamelle-cern-page",
+    "src:cern-meyrin-site-point-1"
   ],
   "specs": {
     "diameter": {
