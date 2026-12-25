@@ -189,13 +189,13 @@ function noWebGL() {
     assert.equal((await shown(page)).length, 4);
   });
 
-  await record('a part a report only found already in says "by", and the limits line explains it', async (open) => {
+  await record('a part its source only says was in by then reads "by", and the limits line explains it', async (open) => {
     const page = await open('/atlas/view/model/lhcb?mt=2005-11');
     await page.locator('#m3-transport').waitFor();
     assert.equal(await page.locator('button.m3-pick[data-layer="ecal"] .m3-row-date').textContent(), 'Date: by November 2005');
-    assert.match(await page.locator('#m3-timelapse-limits').innerText(), /already in: it may have gone in earlier/);
+    assert.match(await page.locator('#m3-timelapse-limits').innerText(), /in by then: it may have gone in earlier/);
     const cms = await open('/atlas/view/model/cms?mt=2007-02');
-    assert.doesNotMatch(await cms.locator('#m3-timelapse-limits').innerText(), /already in/);
+    assert.doesNotMatch(await cms.locator('#m3-timelapse-limits').innerText(), /in by then/);
   });
 
   await record('without WebGL the flat drawing holds the same parts', async (open) => {

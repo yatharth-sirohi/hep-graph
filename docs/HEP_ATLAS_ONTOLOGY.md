@@ -950,11 +950,13 @@ was installed, lowered into place, completed or first operated at its site.
 data of the experiment, delivery to the laboratory, or the whole detector's
 completion used for one part are not installation dates: the source must name the
 part. A part with no source is left undated; a date is never worked out. A season
-is entered as the last month of the season, with the season in `display` and `confidence: derived`; a `note` is required when the quote does not
-print the year. Where a source only reports a part as already in and gives no date for
-it, the month of the report is entered with `display` "by <month year>",
-`confidence: derived` and a `note`; the part may have gone in earlier. Where two sources disagree, the later month is entered and the
-`note` gives the other.
+is entered as the last month of the season, with the season in `display` and `confidence: derived`, and a span of years
+("2009 to 2010") as its last year in the same way; a `note` is required when the quote does not
+print the year. Where a source only says a part was in by some time (a report that
+finds it installed, or the finish of a chain it belongs to), that time is entered
+with `display` "by <month year>", `confidence: derived` and a `note`; the part may
+have gone in earlier. Where two sources disagree, the later month is entered and
+the `note` gives the other.
 
 A group that went in over several seasons (strings in ice) may also carry
 `installed.count`: `{total, word, steps}`, each step a sourced date of the same
