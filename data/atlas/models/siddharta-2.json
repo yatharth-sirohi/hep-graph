@@ -1,0 +1,67 @@
+{
+  "configuration": {
+    "sources": [
+      "src:siddharta-2-apparatus-paper"
+    ],
+    "text": "One part, not the whole detector: the cylindrical cryogenic gas target cell of the SIDDHARTA-2 apparatus at DAFNE."
+  },
+  "detector_id": "detector:siddharta-2",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the target cell"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "144 mm",
+          "locator": "arXiv:2311.16144, section 3.3",
+          "note": "",
+          "quote": "The cryogenic target cell is a cylindrical volume with a diameter of 144 mm and a height of 125 mm.",
+          "sources": [
+            "src:siddharta-2-apparatus-paper"
+          ],
+          "unit": "mm",
+          "value": 144,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "125 mm",
+          "locator": "arXiv:2311.16144, section 3.3",
+          "note": "",
+          "quote": "The cryogenic target cell is a cylindrical volume with a diameter of 144 mm and a height of 125 mm.",
+          "sources": [
+            "src:siddharta-2-apparatus-paper"
+          ],
+          "unit": "mm",
+          "value": 125,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "target-cell",
+      "name": "Cryogenic gas target cell",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "Holds the cold gas in which low-energy kaons stop and form kaonic atoms; silicon detectors around it record the X-rays."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Silicon drift X-ray detectors, vacuum chamber, kaon trigger and vetoes",
+      "reason": "No overall size of the apparatus was found."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "siddharta-2",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

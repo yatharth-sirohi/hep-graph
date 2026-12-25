@@ -1,0 +1,67 @@
+{
+  "configuration": {
+    "sources": [
+      "src:precision-2-sussex-ral-ill-nedm-revised-limit-arxiv-1509-04411"
+    ],
+    "text": "The main data-taking storage bottle for ultracold neutrons in the Sussex-RAL-ILL apparatus at ILL."
+  },
+  "detector_id": "detector:sussex-ral-ill-nedm",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the storage bottle"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "12 cm",
+          "locator": "arXiv:1509.04411, passage on quadrupole fields",
+          "note": "Height of the measurement bottle.",
+          "quote": "few nT in magnitude throughout the 12 cm height of the measurement bottle",
+          "sources": [
+            "src:precision-2-sussex-ral-ill-nedm-revised-limit-arxiv-1509-04411"
+          ],
+          "unit": "cm",
+          "value": 12,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "23.5 cm",
+          "locator": "arXiv:1509.04411, auxiliary trap passage",
+          "note": "Radius of the main data-taking bottle, given where an auxiliary trap is compared with it.",
+          "quote": "The trap had a smaller radius than the main datataking bottle, 18.5 cm rather than 23.5 cm",
+          "sources": [
+            "src:precision-2-sussex-ral-ill-nedm-revised-limit-arxiv-1509-04411"
+          ],
+          "unit": "cm",
+          "value": 23.5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "storage-bottle",
+      "name": "Neutron storage bottle",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "Holds ultracold neutrons in magnetic and electric fields while their spin precession is measured."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Magnetic shields, field coil, electrodes and neutron guides",
+      "reason": "This outline shows only the storage bottle."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "sussex-ral-ill-nedm",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

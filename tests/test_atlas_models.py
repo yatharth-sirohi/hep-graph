@@ -1719,3 +1719,9 @@ def test_a_sensor_thinner_than_a_millimetre_keeps_its_printed_thickness():
                         for kind in ('models', 'detectors'))
     built = models.resolve(record, detector)
     assert built['size_text'] == '0.675 mm long, 9.22 cm wide, 1.33 cm tall'
+
+
+def test_a_bottle_a_fifth_taller_than_wide_gets_all_three_sizes(atlas):
+    """SIMPLE's bottle is 10 cm by 10 cm and 12 cm tall: its height is not "12 cm across"."""
+    out = models.resolve(atlas.models["simple"], atlas.get("detector:simple"), atlas.get)
+    assert out["size_text"] == "10 cm long, 10 cm wide, 12 cm tall"
