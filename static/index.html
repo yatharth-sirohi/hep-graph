@@ -59,7 +59,7 @@
               connects. Routes follow documented coauthorship ties, with source
               evidence attached to results.
             </p>
-            <p id="last-updated" class="data-date">Last updated 09/16/2026</p>
+            <p id="last-updated" class="data-date hidden"></p>
           </div>
         </div>
         <form id="search-form" class="query-card" novalidate>
@@ -415,7 +415,7 @@
           </div>
           <div class="query-actions">
             <span class="subtle"
-              >Adviser records are shown exactly as INSPIRE documents them.</span
+              >Each adviser record says where it comes from: INSPIRE, Wikidata or a published page.</span
             >
             <button id="lineage-run" class="primary-button" type="submit">
               Show lineage <span aria-hidden="true">→</span>
@@ -653,7 +653,8 @@
             published works: the works must survive the filters, and the count
             of shared works must reach the threshold in use. An
             adviser-to-student record, when the adviser filter is on, is a
-            separate kind of tie read from INSPIRE's own supervision records.
+            separate kind of tie, read from adviser records that come from the four
+            sources listed under Connection rules below.
           </p>
           <ol class="method-stages">
             <li>
@@ -863,7 +864,7 @@
         <div id="person-content"></div>
       </aside>
       <p id="project-disclaimer-short" class="notice disclaimer disclaimer-short">
-        HEP-Atlas is independent research software; information may be
+        HEP Graph is independent research software; information may be
         incomplete or out of date.
         <button id="show-disclaimer" class="link-button" type="button"
           aria-controls="project-disclaimer" aria-expanded="false">
@@ -872,14 +873,14 @@
       </p>
       <section id="project-disclaimer" class="notice disclaimer">
         <p>
-          HEP-Atlas is an independently developed research software project
+          HEP Graph is an independently developed research software project
           maintained by Yatharth Sirohi. The project is intended to support
           the exploration, organization, and presentation of information
           relevant to the high-energy physics community.
         </p>
         <p>
           While care is taken to ensure the accuracy and reliability of the
-          information presented, HEP-Atlas may occasionally contain
+          information presented, HEP Graph may occasionally contain
           incomplete, outdated, or incorrect information, particularly in
           uncommon or edge-case scenarios. Users are encouraged to verify
           critical information against authoritative or primary sources when
