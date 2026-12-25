@@ -202,6 +202,45 @@ const noWebGL = () => {
     }
   });
 
+  const MORE = ['lhcb', 'nova-far-detector', 'lz', 'juno', 'pierre-auger-observatory'];
+  await record('more detectors: each draws, answers the energy, keeps it in the address and says it is made up', async (open) => {
+    for (const slug of MORE) {
+      const page = await open(`/atlas/view/sees/${slug}`);
+      assert.ok(await page.locator('#se-badge').isVisible());
+      assert.ok(Number(await page.locator('#se-flat').getAttribute('data-lit')) > 0, slug);
+      const before = await page.locator('#se-sentence').innerText();
+      await page.locator('#se-level input').last().check();
+      assert.notEqual(await page.locator('#se-sentence').innerText(), before, slug);
+      assert.equal(new URL(page.url()).searchParams.get('cs'), await page.locator('.se-root').getAttribute('data-event'));
+      await page.context().close();
+    }
+  });
+
+  await record('more detectors: every lit cell of a long NOvA muon is in the picture', async (open) => {
+    const page = await open('/atlas/view/sees/nova-far-detector?cs=muon.d.4');
+    const said = (await page.locator('#se-sentence').innerText()).match(/([\d,]+) cells light/)[1].replace(',', '');
+    assert.equal(await page.locator('#se-flat').getAttribute('data-lit'), said);
+    await page.context().close();
+  });
+
+  await record('more detectors: the flat drawing on a phone, and axe', async (open) => {
+    assert.ok(axePath, 'axe-core is on NODE_PATH');
+    const source = fs.readFileSync(axePath, 'utf8');
+    for (const slug of MORE) {
+      const page = await open(`/atlas/view/sees/${slug}`, { ...PHONE, reducedMotion: 'reduce' }, { gl: false });
+      await page.getByText(/cannot show the 3D view/).waitFor();
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 360, slug);
+      await page.locator('.se-root .m3-evidence summary').click();
+      await page.locator('.se-root .claim-list').waitFor();
+      await page.evaluate(source);
+      const found = await page.evaluate(async () => (await window.axe.run('#view-host', {
+        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
+      })).violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`));
+      assert.deepEqual(found, [], slug);
+      await page.context().close();
+    }
+  });
+
   await browser.close();
   console.log(`${results.filter(Boolean).length}/${results.length} passed`);
   process.exit(results.every(Boolean) ? 0 : 1);

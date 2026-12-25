@@ -30,6 +30,10 @@ const PAGES = {
   },
 };
 
+/** The detectors sees-more.js draws (sees-more-model.js holds their rules). */
+const MORE_LINKS = [['lhcb', 'LHCb'], ['nova-far-detector', 'NOvA'], ['lz', 'LZ'], ['juno', 'JUNO'],
+  ['pierre-auger-observatory', 'Pierre Auger']];
+const MORE = MORE_LINKS.map(([s]) => s);
 const themeNow = () => (document.documentElement.getAttribute('data-theme') === 'projector' ? 'projector' : 'standard');
 const INK = {
   standard: { lit: '#ffe08a', dim: '#3b5265', mark: '#ff7d6b' },
@@ -62,6 +66,8 @@ function hasWebGL2() {
 export async function mount(ctx) {
   const { host, loader } = ctx;
   const slug = ctx.arg || 'super-kamiokande';
+  // The detectors after the first two have their own module, fetched only when one is opened.
+  if (MORE.includes(slug)) return (await import('./sees-more.js')).mount(ctx);
   if (!PAGES[slug]) {
     host.body.append(h('div', { class: 'se-none' }, [
       h('p', {}, 'There is no light-up picture at this address.'),
@@ -155,6 +161,9 @@ export async function mount(ctx) {
     h('p', { class: 'm3-lead' }, page.lead),
     h('p', { class: 'se-badge', id: 'se-badge' }, BADGE),
     h('p', {}, h('a', { href: `/atlas/view/sees/${page.other[0]}` }, page.other[1])),
+    h('p', { class: 'se-others' }, ['More detectors: ', ...MORE_LINKS.flatMap(([s, name], i) => [
+      i ? ' · ' : '', h('a', { href: `/atlas/view/sees/${s}` }, name),
+    ])]),
     controls,
     sentence,
     stageWords, stageBox, turns,

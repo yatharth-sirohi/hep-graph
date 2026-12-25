@@ -204,6 +204,11 @@ export const VIEWS = {
       '': 'What the detector sees',
       'super-kamiokande': 'What Super-Kamiokande sees: a ring of light',
       icecube: 'What IceCube sees: strings lighting up',
+      lhcb: 'What LHCb sees: layer after layer',
+      'nova-far-detector': 'What NOvA sees: tracks in crossed cells',
+      lz: 'What LZ sees: two flashes in liquid xenon',
+      juno: 'What JUNO sees: a glowing sphere',
+      'pierre-auger-observatory': 'What Pierre Auger sees: an air shower',
     })[arg] ?? null,
     searchEntries: () => [{
       type: 'view', id: 'view:sees/super-kamiokande', name: 'What the detector sees',
@@ -211,7 +216,11 @@ export const VIEWS = {
     }, {
       type: 'view', id: 'view:sees/icecube', name: 'What IceCube sees',
       aliases: ['strings light up', 'muon track', 'cascade'], subtitle: 'Strings lighting up in the ice',
-    }],
+    }, ...[['lhcb', 'LHCb', 'Layer after layer'], ['nova-far-detector', 'NOvA', 'Tracks in crossed cells'],
+      ['lz', 'LZ', 'Two flashes in liquid xenon'], ['juno', 'JUNO', 'A glowing sphere'],
+      ['pierre-auger-observatory', 'Pierre Auger', 'An air shower on the plain']].map(([slug, name, subtitle]) => ({
+      type: 'view', id: `view:sees/${slug}`, name: `What ${name} sees`, aliases: [`${name} event`], subtitle,
+    }))],
   },
   // ---- two detectors in one room: /atlas/view/room[/<a>,<b>] (views/room.js)
   room: {

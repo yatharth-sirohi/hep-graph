@@ -1,0 +1,89 @@
+{
+ "name": "Pierre Auger Observatory",
+ "lead": "A cosmic ray breaks up in the air. The shower of particles falls on water tanks spread over the plain.",
+ "kindLegend": "Direction the shower comes from",
+ "levelLegend": "Energy of the cosmic ray",
+ "levels": [
+  {
+   "id": "a",
+   "value": 3e+18,
+   "label": "3 × 10¹⁸ eV"
+  },
+  {
+   "id": "b",
+   "value": 1e+19,
+   "label": "10 × 10¹⁸ eV"
+  },
+  {
+   "id": "c",
+   "value": 5e+19,
+   "label": "50 × 10¹⁸ eV"
+  }
+ ],
+ "kinds": [
+  {
+   "id": "vertical",
+   "label": "Straight down"
+  },
+  {
+   "id": "slanted",
+   "label": "At a slant"
+  }
+ ],
+ "numbers": {
+  "spacingM": 1500,
+  "aEV": 1.9e+17,
+  "b": 1.025,
+  "fullEV": 3e+18,
+  "stations": 1660
+ },
+ "claims": {
+  "array": {
+   "label": "1660 water tanks, 1500 m apart",
+   "quote": "1660 water Cherenkov stations placed in a triangular grid with nearest neighbors separated by 1500 m",
+   "locator": "section 1",
+   "sourceIds": [
+    "src:geo-arrays-auger-nim-2015"
+   ]
+  },
+  "vem": {
+   "label": "A signal is counted in units of one upright muon (VEM)",
+   "quote": "in units of the signal produced by a muon traversing the tank on a vertical trajectory",
+   "locator": "section 3.4, calibration of the surface detector",
+   "sourceIds": [
+    "src:geo-arrays-auger-nim-2015"
+   ]
+  },
+  "energy": {
+   "label": "Energy from the signal at 1000 m",
+   "quote": "A = (1.90 ± 0.05) × 1017 eV and B = 1.025 ± 0.007",
+   "locator": "section 11.5, equation 12",
+   "sourceIds": [
+    "src:geo-arrays-auger-nim-2015"
+   ]
+  },
+  "full": {
+   "label": "Full efficiency above 3 × 10^18 eV, with at least three tanks",
+   "quote": "above 3 × 1018 eV, when the full efficiency of detection of the array is reached (at least three triggered tanks)",
+   "locator": "section on exposure",
+   "sourceIds": [
+    "src:geo-arrays-auger-nim-2015"
+   ]
+  },
+  "timing": {
+   "label": "The arrival times give the direction",
+   "quote": "A rough approximation for the arrival direction of the shower is obtained by fitting the start times of the signals, ti , in individual SD stations to a plane front.",
+   "locator": "section 11.2",
+   "sourceIds": [
+    "src:geo-arrays-auger-nim-2015"
+   ]
+  }
+ },
+ "signals": [
+  {
+   "layer": "main-array",
+   "says": "each tank reached records a signal, weaker the farther from the middle of the shower, and the time it arrived",
+   "claim": "timing"
+  }
+ ]
+}

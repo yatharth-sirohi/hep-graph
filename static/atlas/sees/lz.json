@@ -1,0 +1,101 @@
+{
+ "name": "LZ",
+ "lead": "A hit in liquid xenon makes two flashes: one at once, and one later when the freed electrons reach the gas on top.",
+ "kindLegend": "What hits the xenon",
+ "levelLegend": "Energy",
+ "levels": [
+  {
+   "id": "a",
+   "value": 5,
+   "label": "5 keV"
+  },
+  {
+   "id": "b",
+   "value": 15,
+   "label": "15 keV"
+  },
+  {
+   "id": "c",
+   "value": 40,
+   "label": "40 keV"
+  }
+ ],
+ "kinds": [
+  {
+   "id": "er",
+   "label": "An electron (background)"
+  },
+  {
+   "id": "nr",
+   "label": "A nucleus recoil (what dark matter would do)"
+  }
+ ],
+ "numbers": {
+  "pmts": 494,
+  "phePerKeV": 5.3,
+  "maxDriftUs": 800,
+  "photonsPerElectron": 820
+ },
+ "claims": {
+  "two": {
+   "label": "Liquid xenon: a prompt flash, then a delayed one from the gas",
+   "quote": "The liquid phase produces prompt S1 pulses. This is topped by a thin layer of vapor (8 mm thick) where delayed S2 electroluminescence light is produced",
+   "locator": "section 1",
+   "sourceIds": [
+    "src:lz-detector-paper-nima"
+   ]
+  },
+  "drift": {
+   "label": "Electrons take up to 800 µs to drift to the top",
+   "quote": "Due to the maximum drift time of 800 µs in the TPC",
+   "locator": "calibration section",
+   "sourceIds": [
+    "src:lz-detector-paper-nima"
+   ]
+  },
+  "gas": {
+   "label": "Each electron reaching the gas makes about 820 photons",
+   "quote": "At nominal fields, each electron emitted into the gas generates ∼820 electroluminescence photons.",
+   "locator": "section 2, high voltage and grids",
+   "sourceIds": [
+    "src:lz-detector-paper-nima"
+   ]
+  },
+  "pmts": {
+   "label": "494 photomultipliers watch the chamber",
+   "quote": "494 TPC PMTs",
+   "locator": "electronics section",
+   "sourceIds": [
+    "src:lz-detector-paper-nima"
+   ]
+  },
+  "light": {
+   "label": "Light collected: 5.3 photoelectrons per keV (design estimate, no field)",
+   "quote": "The baseline PDE of 8.5 % translates to an S1 response of 5.3 phe/keV at zero field for 57 Co γ-rays",
+   "locator": "Technical Design Report, light collection",
+   "sourceIds": [
+    "src:lz-tdr-arxiv"
+   ]
+  },
+  "ratio": {
+   "label": "A nucleus recoil has less charge for its light than an electron recoil",
+   "quote": "electron and nuclear recoils each form a distinct band, with NRs having a lower average charge/light ratio.",
+   "locator": "Technical Design Report, section 1.3",
+   "sourceIds": [
+    "src:lz-tdr-arxiv"
+   ]
+  }
+ },
+ "signals": [
+  {
+   "layer": "tpc",
+   "says": "light in the liquid at once (S1), then electrons drift upward",
+   "claim": "two"
+  },
+  {
+   "layer": "tpc-sensors",
+   "says": "both arrays see S1; the top array sees the S2 flash sharply above the hit",
+   "claim": "two"
+  }
+ ]
+}

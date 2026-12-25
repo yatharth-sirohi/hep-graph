@@ -1,0 +1,184 @@
+{
+ "name": "LHCb",
+ "lead": "Particles fly forward through layer after layer. Which layers give a signal tells what flew through.",
+ "kindLegend": "Particle",
+ "levelLegend": "Momentum",
+ "levels": [
+  {
+   "id": "a",
+   "value": 2,
+   "label": "2 GeV/c"
+  },
+  {
+   "id": "b",
+   "value": 10,
+   "label": "10 GeV/c"
+  },
+  {
+   "id": "c",
+   "value": 50,
+   "label": "50 GeV/c"
+  }
+ ],
+ "kinds": [
+  {
+   "id": "muon",
+   "label": "Muon",
+   "level": "b"
+  },
+  {
+   "id": "electron",
+   "label": "Electron"
+  },
+  {
+   "id": "photon",
+   "label": "Photon"
+  },
+  {
+   "id": "pion",
+   "label": "Charged pion"
+  }
+ ],
+ "numbers": {
+  "fieldTm": 4,
+  "muonMinGeV": 6,
+  "richMinGeV": 1,
+  "richMaxGeV": 60
+ },
+ "claims": {
+  "field": {
+   "label": "The magnet: 4 Tm",
+   "quote": "the spectrometer magnet, a warm dipole magnet providing an integrated field of 4 Tm",
+   "locator": "section 3 (layout)",
+   "sourceIds": [
+    "src:colliders-lhc-lhcb-detector-jinst-2008"
+   ]
+  },
+  "muon": {
+   "label": "Muons need about 6 GeV/c to cross every muon station",
+   "quote": "The minimum momentum of a muon to cross the five stations is approximately 6 GeV/c since the total absorber thickness, including the calorimeters, is approximately 20 interaction lengths.",
+   "locator": "section 6.3, muon system",
+   "sourceIds": [
+    "src:colliders-lhc-lhcb-detector-jinst-2008"
+   ]
+  },
+  "rich": {
+   "label": "RICH 1 identifies particles from 1 to 60 GeV/c",
+   "quote": "covers the low momentum charged particle range ∼1– 60 GeV/c using aerogel and C4 F10 radiators",
+   "locator": "section 6.1, RICH",
+   "sourceIds": [
+    "src:colliders-lhc-lhcb-detector-jinst-2008"
+   ]
+  },
+  "spd": {
+   "label": "The SPD selects charged particles",
+   "quote": "a scintillator pad detector (SPD) plane used to select charged particles. A thin lead converter is placed between SPD and PS detectors.",
+   "locator": "calorimeters, SPD/PS",
+   "sourceIds": [
+    "src:colliders-lhc-lhcb-detector-jinst-2008"
+   ]
+  },
+  "ecal": {
+   "label": "ECAL: 25 radiation lengths contain photon showers",
+   "quote": "the thickness of ECAL was chosen to be 25 radiation lengths",
+   "locator": "calorimeters, ECAL",
+   "sourceIds": [
+    "src:colliders-lhc-lhcb-detector-jinst-2008"
+   ]
+  },
+  "hcal": {
+   "label": "HCAL: 5.6 interaction lengths",
+   "quote": "Its thickness is therefore set to 5.6 interaction lengths",
+   "locator": "calorimeters, HCAL",
+   "sourceIds": [
+    "src:colliders-lhc-lhcb-detector-jinst-2008"
+   ]
+  },
+  "velo": {
+   "label": "The VELO measures tracks round the collision point",
+   "quote": "The VErtex LOcator (VELO) provides precise measurements of track coordinates close to the interaction region",
+   "locator": "section 5.1",
+   "sourceIds": [
+    "src:colliders-lhc-lhcb-detector-jinst-2008"
+   ]
+  },
+  "tracking": {
+   "label": "Tracking stations stand before and after the magnet",
+   "quote": "the Tracker Turicensis (TT) upstream of the dipole magnet and T1-T3 downstream of the magnet",
+   "locator": "chapter 5, tracking",
+   "sourceIds": [
+    "src:colliders-lhc-lhcb-detector-jinst-2008"
+   ]
+  },
+  "upstream": {
+   "label": "Slow tracks can be bent out of the detector",
+   "quote": "These are in general lower momentum tracks that are bent out of the detector acceptance by the magnetic field.",
+   "locator": "section 10.1, upstream tracks",
+   "sourceIds": [
+    "src:colliders-lhc-lhcb-detector-jinst-2008"
+   ]
+  }
+ },
+ "signals": [
+  {
+   "layer": "velo-vessel",
+   "says": "a track of every charged particle",
+   "claim": "velo"
+  },
+  {
+   "layer": "rich1",
+   "says": "Cherenkov light from a charged particle of 1 to 60 GeV/c",
+   "claim": "rich"
+  },
+  {
+   "layer": "tt",
+   "says": "a hit from a charged particle",
+   "claim": "tracking"
+  },
+  {
+   "layer": "t-stations",
+   "says": "a hit from a charged particle, after the magnet has bent it",
+   "claim": "tracking"
+  },
+  {
+   "layer": "m1",
+   "says": "a hit from a charged particle, before the calorimeters",
+   "claim": "muon"
+  },
+  {
+   "layer": "spd-ps",
+   "says": "the pad detector sees charged particles only; electrons and photons start a shower after the lead",
+   "claim": "spd"
+  },
+  {
+   "layer": "ecal",
+   "says": "electrons and photons leave all their energy here",
+   "claim": "ecal"
+  },
+  {
+   "layer": "hcal",
+   "says": "a pion showers here",
+   "claim": "hcal"
+  },
+  {
+   "layer": "m2",
+   "says": "only muons get this far",
+   "claim": "muon"
+  },
+  {
+   "layer": "m3",
+   "says": "only muons",
+   "claim": "muon"
+  },
+  {
+   "layer": "m4",
+   "says": "only muons",
+   "claim": "muon"
+  },
+  {
+   "layer": "m5",
+   "says": "only muons",
+   "claim": "muon"
+  }
+ ]
+}
