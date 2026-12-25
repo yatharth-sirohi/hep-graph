@@ -1,0 +1,421 @@
+{
+  "audience": "Curious newcomers; no particle physics needed.",
+  "estimated_minutes": 7,
+  "id": "tour:muon-wobble",
+  "name": "Why does the muon wobble?",
+  "notes": [
+    "Every value is a point of the plot muon-g-2 or a field of a record, with its quote."
+  ],
+  "order": 12,
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:jparc-muon-g-2-edm-muon-rf-acceleration-2024",
+    "src:muons-arxiv-2104-03281",
+    "src:muons-arxiv-2308-06230",
+    "src:muons-arxiv-2506-03069",
+    "src:muons-news-fnal-2025-final-result",
+    "src:precision-2-e34-overview-page",
+    "src:precision-2-e821-final-report-arxiv-hep-ex-0602035",
+    "src:rv-fnal-news-muon-g-2-2023-latest-measurement",
+    "src:topic-review-muon-g-2-theory-initiative-2025"
+  ],
+  "steps": [
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "Muons have a tiny built-in magnet, so in a magnetic field they wobble like a spinning top",
+          "locator": "Fermilab news, 10 August 2023",
+          "quote": "Like electrons, muons have a tiny internal magnet that, in the presence of a magnetic field, precesses or wobbles like the axis of a spinning top.",
+          "sources": [
+            "src:rv-fnal-news-muon-g-2-2023-latest-measurement"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "Fermilab’s Muon g-2 experiment watched that wobble",
+          "locator": "arXiv:2104.03281, abstract",
+          "quote": "Intensity variation of high-energy positrons from muon decays directly encodes the difference frequency $ω_a$ between the spin-precession and cyclotron frequencies for polarized muons in a magnetic storage ring.",
+          "sources": [
+            "src:muons-arxiv-2104-03281"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "covers": "in a storage ring 14.2 m across",
+          "field": "key_specs.Storage ring diameter",
+          "ref": "experiment:muon-g-2"
+        }
+      ],
+      "id": "ring",
+      "select": "experiment:muon-g-2",
+      "text": "Muons have a tiny built-in magnet, so in a magnetic field they wobble like a spinning top. Fermilab’s Muon g-2 experiment watched that wobble in a storage ring 14.2 m across.",
+      "title": "A ring for wobbling muons"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "built for an earlier Brookhaven experiment and moved to Fermilab in 2013",
+          "locator": "Fermilab news, 3 June 2025",
+          "quote": "In 2013, Brookhaven's magnetic storage ring was transported from Long Island, New York, to Fermilab in Batavia, Illinois.",
+          "sources": [
+            "src:muons-news-fnal-2025-final-result"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "At Brookhaven it had measured the muon’s extra magnetism, the part beyond the simplest theory, to 0.54 ppm",
+          "locator": "arXiv:hep-ex/0602035, abstract",
+          "quote": "a_mu(Expt) = 11 659 208.0(5.4)(3.3) x 10^-10, where the statistical and systematic uncertainties are given, respectively. The combined uncertainty of 0.54 ppm",
+          "sources": [
+            "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "the part beyond the simplest theory",
+          "locator": "Fermilab news, 10 August 2023",
+          "quote": "at the simplest level, theory predicts that g should equal 2. The difference of g from 2 — or g minus 2 — can be attributed to the muon’s interactions with particles in a quantum foam that surrounds it.",
+          "sources": [
+            "src:rv-fnal-news-muon-g-2-2023-latest-measurement"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "brookhaven",
+      "select": "experiment:e821",
+      "text": "The ring was built for an earlier Brookhaven experiment and moved to Fermilab in 2013. At Brookhaven it had measured the muon’s extra magnetism, the part beyond the simplest theory, to 0.54 ppm (parts per million).",
+      "title": "The ring came from Brookhaven"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "On this plot, lower means finer",
+          "locator": "arXiv:hep-ex/0602035, Section I (first CERN measurement, ref. 2)",
+          "quote": "determined aµ with an uncertainty of 4300 ppm",
+          "sources": [
+            "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "An early CERN result was uncertain by 4300 ppm",
+          "locator": "arXiv:hep-ex/0602035, Section I (first CERN measurement, ref. 2)",
+          "quote": "determined aµ with an uncertainty of 4300 ppm",
+          "sources": [
+            "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "CERN’s third experiment reached 7.3 ppm",
+          "locator": "arXiv:hep-ex/0602035, Section I (CERN III, ref. 5)",
+          "quote": "The CERN-III experiment achieved a precision of 10 ppm for each muon polarity. CPT symmetry was assumed, and the results were combined to give a 7.3 ppm measurement",
+          "sources": [
+            "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "finer",
+      "question": {
+        "answer": "7.3 divided by 0.54 is about 14.",
+        "calculation": [
+          {
+            "confidence": "verified",
+            "locator": "arXiv:hep-ex/0602035, Section I (CERN III, ref. 5)",
+            "name": "old",
+            "quote": "The CERN-III experiment achieved a precision of 10 ppm for each muon polarity. CPT symmetry was assumed, and the results were combined to give a 7.3 ppm measurement",
+            "sources": [
+              "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+            ],
+            "unit": "ppm",
+            "value": 7.3,
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "locator": "arXiv:hep-ex/0602035, abstract",
+            "name": "new",
+            "quote": "a_mu(Expt) = 11 659 208.0(5.4)(3.3) x 10^-10, where the statistical and systematic uncertainties are given, respectively. The combined uncertainty of 0.54 ppm",
+            "sources": [
+              "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+            ],
+            "unit": "ppm",
+            "value": 0.54,
+            "verified_at": "2026-12-22"
+          },
+          {
+            "digits": 2,
+            "expression": "old / new",
+            "name": "times",
+            "unit": "",
+            "value": 14
+          }
+        ],
+        "claims": [
+          {
+            "confidence": "verified",
+            "covers": "CERN’s third experiment reached 7.3 ppm",
+            "in": "prompt",
+            "locator": "arXiv:hep-ex/0602035, Section I (CERN III, ref. 5)",
+            "quote": "The CERN-III experiment achieved a precision of 10 ppm for each muon polarity. CPT symmetry was assumed, and the results were combined to give a 7.3 ppm measurement",
+            "sources": [
+              "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "Brookhaven 0.54 ppm",
+            "in": "prompt",
+            "locator": "arXiv:hep-ex/0602035, abstract",
+            "quote": "a_mu(Expt) = 11 659 208.0(5.4)(3.3) x 10^-10, where the statistical and systematic uncertainties are given, respectively. The combined uncertainty of 0.54 ppm",
+            "sources": [
+              "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+            ],
+            "verified_at": "2026-12-22"
+          }
+        ],
+        "prompt": "CERN’s third experiment reached 7.3 ppm and Brookhaven 0.54 ppm. About how many times finer is that?"
+      },
+      "text": "On this plot, lower means finer. An early CERN result was uncertain by 4300 ppm; CERN’s third experiment reached 7.3 ppm.",
+      "title": "Finer and finer",
+      "view": {
+        "arg": "muon-g-2/precision",
+        "name": "plot"
+      }
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "Fermilab’s first result reached 0.46 ppm",
+          "locator": "arXiv:2104.03281, abstract",
+          "quote": "a_μ({\\rm FNAL}) = 116\\,592\\,040(54)\\times 10^{-11}$ (0.46\\,ppm)",
+          "sources": [
+            "src:muons-arxiv-2104-03281"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "It lay 3.3 standard deviations above the Standard Model prediction of the time",
+          "locator": "arXiv:2104.03281, abstract",
+          "quote": "The result is 3.3 standard deviations greater than the standard model prediction",
+          "sources": [
+            "src:muons-arxiv-2104-03281"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "first",
+      "select": "result:muon-g-2-measurement-2021",
+      "text": "Fermilab’s first result reached 0.46 ppm. It lay 3.3 standard deviations above the Standard Model prediction of the time.",
+      "title": "Fermilab’s first answer"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "A second Fermilab result reached 0.20 ppm",
+          "locator": "arXiv:2308.06230, abstract",
+          "quote": "a_μ\\text{(FNAL)} = 116\\,592\\,055(24) \\times 10^{-11}$ (0.20 ppm)",
+          "sources": [
+            "src:muons-arxiv-2308-06230"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "The final one, combined with the earlier ones, reached 127 ppb",
+          "locator": "arXiv:2506.03069, abstract",
+          "quote": "a_μ = 116\\,592\\,0705(148) \\times 10^{-12}$ (127 ppb) when combined with our previous results",
+          "sources": [
+            "src:muons-arxiv-2506-03069"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "final",
+      "question": {
+        "answer": "0.46 divided by 0.20 is about 2.3.",
+        "calculation": [
+          {
+            "confidence": "verified",
+            "locator": "arXiv:2104.03281, abstract",
+            "name": "first",
+            "quote": "a_μ({\\rm FNAL}) = 116\\,592\\,040(54)\\times 10^{-11}$ (0.46\\,ppm)",
+            "sources": [
+              "src:muons-arxiv-2104-03281"
+            ],
+            "unit": "ppm",
+            "value": 0.46,
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "locator": "arXiv:2308.06230, abstract",
+            "name": "second",
+            "quote": "a_μ\\text{(FNAL)} = 116\\,592\\,055(24) \\times 10^{-11}$ (0.20 ppm)",
+            "sources": [
+              "src:muons-arxiv-2308-06230"
+            ],
+            "unit": "ppm",
+            "value": 0.2,
+            "verified_at": "2026-12-22"
+          },
+          {
+            "digits": 2,
+            "expression": "first / second",
+            "name": "times",
+            "unit": "",
+            "value": 2.3
+          }
+        ],
+        "claims": [
+          {
+            "confidence": "verified",
+            "covers": "Fermilab’s first result reached 0.46 ppm",
+            "in": "prompt",
+            "locator": "arXiv:2104.03281, abstract",
+            "quote": "a_μ({\\rm FNAL}) = 116\\,592\\,040(54)\\times 10^{-11}$ (0.46\\,ppm)",
+            "sources": [
+              "src:muons-arxiv-2104-03281"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "its second 0.20 ppm",
+            "in": "prompt",
+            "locator": "arXiv:2308.06230, abstract",
+            "quote": "a_μ\\text{(FNAL)} = 116\\,592\\,055(24) \\times 10^{-11}$ (0.20 ppm)",
+            "sources": [
+              "src:muons-arxiv-2308-06230"
+            ],
+            "verified_at": "2026-12-22"
+          }
+        ],
+        "prompt": "Fermilab’s first result reached 0.46 ppm and its second 0.20 ppm. About how many times finer is the second?"
+      },
+      "select": "result:muon-g-2-measurement-2025",
+      "text": "A second Fermilab result reached 0.20 ppm. The final one, combined with the earlier ones, reached 127 ppb (parts per billion).",
+      "title": "Sharper, then sharpest"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "The largest strong-force part of the theory was estimated a new way",
+          "locator": "arXiv:2505.21476, abstract",
+          "quote": "The most important development since WP20 is the change in the estimate of the leading-order hadronic-vacuum-polarization (LO HVP) contribution.",
+          "sources": [
+            "src:topic-review-muon-g-2-theory-initiative-2025"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "the Standard Model prediction moved up",
+          "locator": "arXiv:2505.21476, abstract",
+          "quote": "Adopting the latter in this update has resulted in a major upward shift of the total SM prediction",
+          "sources": [
+            "src:topic-review-muon-g-2-theory-initiative-2025"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "Its authors now find no tension with the measurements at today’s precision",
+          "locator": "arXiv:2505.21476, abstract",
+          "quote": "which implies that there is no tension between the SM and experiment at the current level of precision.",
+          "sources": [
+            "src:topic-review-muon-g-2-theory-initiative-2025"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "older ways of estimating that part still disagree",
+          "locator": "arXiv:2505.21476, abstract",
+          "quote": "has increased the tensions among data-driven dispersive evaluations of the LO HVP contribution to a level that makes it impossible to combine the results in a meaningful way.",
+          "sources": [
+            "src:topic-review-muon-g-2-theory-initiative-2025"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "theory",
+      "text": "The largest strong-force part of the theory was estimated a new way, and the Standard Model prediction moved up. Its authors now find no tension with the measurements at today’s precision, though older ways of estimating that part still disagree.",
+      "title": "The prediction moved too",
+      "view": {
+        "arg": "muon-g-2/value",
+        "name": "plot"
+      }
+    },
+    {
+      "claims": [
+        {
+          "covers": "an experiment being built",
+          "field": "intervals.approved (stage-2) and under construction",
+          "ref": "experiment:jparc-muon-g-2-edm"
+        },
+        {
+          "confidence": "verified",
+          "covers": "will measure the muon’s wobble by a completely different method",
+          "locator": "overview page, 'Overview' section",
+          "quote": "We aim to perform ultra-precision measurements of g-2 and electric dipole moment (EDM) at J-PARC by using a new method completely different from the existing ones.",
+          "sources": [
+            "src:precision-2-e34-overview-page"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "Its team has reported accelerating muons with radio-frequency fields",
+          "locator": "arXiv:2410.11367, abstract",
+          "quote": "Acceleration of positive muons from thermal energy to $100~$keV has been demonstrated.",
+          "sources": [
+            "src:jparc-muon-g-2-edm-muon-rf-acceleration-2024"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "next",
+      "select": "experiment:jparc-muon-g-2-edm",
+      "text": "At J-PARC in Japan, an experiment being built will measure the muon’s wobble by a completely different method. Its team has reported accelerating muons with radio-frequency fields.",
+      "title": "A different method in Japan"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "Open any mark on the plot to find its paper, starting with Fermilab’s final combined value at 127 ppb",
+          "locator": "arXiv:2506.03069, abstract",
+          "quote": "a_μ = 116\\,592\\,0705(148) \\times 10^{-12}$ (127 ppb) when combined with our previous results",
+          "sources": [
+            "src:muons-arxiv-2506-03069"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "explore",
+      "text": "Open any mark on the plot to find its paper, starting with Fermilab’s final combined value at 127 ppb.",
+      "title": "Follow the marks",
+      "view": {
+        "arg": "muon-g-2/value",
+        "name": "plot"
+      }
+    }
+  ],
+  "summary": "Muons circling in a magnet, ever finer measurements of their magnetism, and the prediction they are checked against.",
+  "type": "tour"
+}
