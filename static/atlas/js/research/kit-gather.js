@@ -245,7 +245,7 @@ async function page(item, ctx, out) {
   const [type, ...rest] = item.parts;
   const slug = rest.join('/');
   let title = null;
-  if (type === 'tour') title = (await ctx.loader.getTours())?.byId.get(`tour:${slug}`)?.title;
+  if (type === 'tour') title = (await ctx.loader.getTours())?.byId.get(`tour:${slug}`)?.name;
   else title = (await (await import('../page-title.js')).pageTitle({ entity: { type, slug } }, ctx))?.replace(/ · HEP Atlas$/, '');
   if (!title || title === 'Page not found') throw new Error('the Atlas has no page at this address');
   if (!out.kept) Object.assign(out, { title, caption: `${title}.` });

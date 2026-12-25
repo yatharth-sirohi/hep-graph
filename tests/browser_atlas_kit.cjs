@@ -205,7 +205,7 @@ const download = async (page, selector) => {
     const titles = await page.locator('.kit-item h3').allTextContents();
     assert.equal(titles[0], 'Powers of ten');
     assert.match(titles[1], /^Map of CERN/);
-    assert.match(titles[2], /oscillat/i);
+    assert.equal(titles[2], 'The neutrino oscillation story');
     assert.match(titles[3], /^Deep Underground Neutrino Experiment/);
     assert.equal(await page.locator('.kit-item [role="alert"]').count(), 1, 'only the dead address');
     assert.match(await page.locator('.kit-item').nth(1).innerText(), /© OpenStreetMap contributors/);
