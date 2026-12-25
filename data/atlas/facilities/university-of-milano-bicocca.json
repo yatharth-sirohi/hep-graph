@@ -14,6 +14,20 @@
   "intervals": [
     {
       "confidence": "uncertain",
+      "end": "2003",
+      "label": "hosting the MIBETA programme",
+      "locator": "arXiv:1511.00968, section 6.5",
+      "note": "The years of the measurement. The review is signed from this university; no source consulted names the room where the array ran.",
+      "quote": "The MIBETA experiment ran between 2002 and 2003",
+      "sources": [
+        "src:plots-manu-2001"
+      ],
+      "start": "2002",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
       "end": null,
       "label": "hosting the HOLMES experiment",
       "locator": "section 3",
@@ -52,7 +66,8 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:holmes-1412-5060",
-    "src:geo-holmes-nominatim-milano-bicocca"
+    "src:geo-holmes-nominatim-milano-bicocca",
+    "src:plots-manu-2001"
   ],
   "specs": {},
   "status": "active",

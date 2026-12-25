@@ -1,0 +1,104 @@
+{
+  "accelerator_ids": [],
+  "aliases": [
+    "CERN I",
+    "CERN II",
+    "CERN III",
+    "CERN muon storage ring"
+  ],
+  "beamline_ids": [],
+  "collaboration_ids": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "D"
+  },
+  "external": {
+    "greybook": null,
+    "inspire_experiment": null,
+    "wikidata": null
+  },
+  "facility_roles": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "facility_id": "facility:cern",
+      "locator": "arXiv:hep-ex/0602035, introduction",
+      "note": "",
+      "quote": "The muon anomalous magnetic moment was measured in a series of three experiments at CERN",
+      "role": "host",
+      "sources": [
+        "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "id": "experiment:cern-muon-g-2",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": "1976",
+      "label": "three experiments, 1961 to 1976",
+      "locator": "arXiv:hep-ex/0602035, table of measurements",
+      "note": "From the year of the first result to the last data years the same table gives for CERN III (1975-1976).",
+      "quote": "CERN I 1961 µ+ 11 450 000(220 000)",
+      "sources": [
+        "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+      ],
+      "start": "1961",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "approximate",
+      "end": null,
+      "label": "finished",
+      "locator": "arXiv:hep-ex/0602035, table of measurements",
+      "note": "The table gives 1975-1976 as the last data years.",
+      "quote": "CERN III 1975-1976 µ− 11 659 360(120)",
+      "sources": [
+        "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+      ],
+      "start": "1976",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "key_specs": [],
+  "kind": "muon_precision",
+  "lineage": [],
+  "links": {
+    "website": null
+  },
+  "name": "CERN muon g-2 experiments",
+  "notes": [
+    "No collaboration record: the sources consulted name an author list, not a collaboration with a roster of its own.",
+    "One record for the three experiments. The plot calls them \"CERN g-2 at the synchro-cyclotron\" (1961 and 1962), \"CERN first muon storage ring\" (1968) and \"CERN muon storage ring\" (1979)."
+  ],
+  "physics_goals": [
+    {
+      "confidence": "verified",
+      "locator": "arXiv:hep-ex/0602035, introduction",
+      "note": "",
+      "quote": "The muon anomalous magnetic moment was measured in a series of three experiments at CERN",
+      "sources": [
+        "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+      ],
+      "value": "Measure the anomalous magnetic moment of the muon",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "Three experiments at CERN, from 1961 to 1976, measured how strongly the muon acts as a tiny magnet, each more precisely than the one before. Two of them kept muons circling in a ring.",
+    "technical": "CERN I (a 6 m straight magnet), CERN II (the first muon storage ring) and CERN III (the second ring, with electrostatic focusing), one record for the series."
+  },
+  "topic_ids": [
+    "topic:muon-precision-physics"
+  ],
+  "type": "experiment"
+}

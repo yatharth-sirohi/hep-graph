@@ -342,6 +342,28 @@ const results = [];
     await context.close();
   });
 
+  await check("a mark leads to an experiment page: its own, or the one that tells its name's story", async () => {
+    for (const [route, file, words, slug] of [
+      ["rare-kaon-decays", "e787-1997-kaon", /E787\. See E949 in the Atlas/, "e949"],
+      ["double-beta-decay", "cupid-0-2018-double-beta", /CUPID-0 in the Atlas/, "cupid-0"],
+    ]) {
+      const { context, page, errors } = await open(`/atlas/view/plot/${route}`);
+      await drawn(page);
+      await page.locator(`.pp-chart .ch-point[data-id^="${file}#"]`).first().focus();
+      await page.keyboard.press("Enter");
+      const detail = page.locator(".pp-detail");
+      await detail.waitFor();
+      assert.match(await detail.innerText(), words);
+      // Followed by keyboard: after a keyboard choice the key hint folds away on a mouse press, moving the link.
+      await detail.locator(`a[href*="/atlas/experiment/${slug}"]`).focus();
+      await page.keyboard.press("Enter");
+      await page.locator(`#detail-panel[data-record="experiment:${slug}"]:not([aria-busy])`).waitFor();
+      await page.locator(`#detail-panel a[href*="/atlas/view/plot/${route}"]`).first().waitFor();
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+  });
+
   await check("the table holds what the chart does", async () => {
     const { context, page } = await open(null);
     for (const { plot, panel } of FILLED) {

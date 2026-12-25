@@ -1,0 +1,50 @@
+{
+  "aliases": [],
+  "altitude": null,
+  "coordinates": {
+    "confidence": "approximate",
+    "kind": "campus",
+    "lat": -31.98102,
+    "locator": "Nominatim result for \"35 Stirling Highway Crawley\": 35, Stirling Highway, Crawley, Perth, Western Australia, 6009, Australia",
+    "lon": 115.81808,
+    "note": "The university's street address. The geocoder's own centre for the university is about 4 km away, because its outline takes in outlying grounds; no source consulted gives the building.",
+    "precision_m": 800,
+    "sources": [
+      "src:geo-university-of-western-australia-nominatim"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "AU"
+  ],
+  "country": "AU",
+  "coverage": {
+    "researched": "partial",
+    "tier": "D"
+  },
+  "depth": null,
+  "depth_mwe": null,
+  "facility_id": "facility:university-of-western-australia",
+  "id": "site:uwa-crawley-campus",
+  "links": {
+    "website": null
+  },
+  "name": "University of Western Australia, Crawley campus",
+  "notes": [],
+  "place": {
+    "city": "Perth",
+    "country": "AU",
+    "region": "Western Australia"
+  },
+  "schema": "hep-atlas/0.2",
+  "setting": "surface",
+  "sources": [
+    "src:plots-organ-2022",
+    "src:geo-university-of-western-australia-nominatim"
+  ],
+  "summary": {
+    "plain": "The campus in Perth, Australia, where the ORGAN axion search runs.",
+    "technical": "Surface campus site (Crawley); campus-grade point."
+  },
+  "type": "site"
+}

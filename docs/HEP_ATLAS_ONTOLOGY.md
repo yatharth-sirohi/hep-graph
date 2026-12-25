@@ -831,7 +831,11 @@ combinations are marks in a series of their own, with `definition` "combination"
 
 *Measurement file.* `schema`, `type` (`measurement`), `slug`, `plot`, `label`,
 `short_label` (at most 24 characters), exactly one of `experiment_id` and
-`experiment_name`, `result_id` (the Atlas result from the same paper, or
+`experiment_name`, `experiment_page_ids` (optional, only with
+`experiment_name`: the experiment records that tell the story of that name,
+when it is a predecessor, one part of an experiment or a combination; the
+point keeps its own name, links to those pages and those pages list the plot),
+`result_id` (the Atlas result from the same paper, or
 `null`), `role` (`data`, `average`, `prediction`), `paper` (`arxiv`, `doi`,
 `journal`, `title`; at least an arXiv number or a DOI), `date`, `date_kind`
 (`preprint`, the first arXiv version; else `publication`; else a sourced

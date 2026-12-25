@@ -1,0 +1,93 @@
+{
+  "accelerator_ids": [],
+  "aliases": [
+    "CAPP-PACE",
+    "CAPP-8TB",
+    "CAPP-MC",
+    "CAPP-MAX",
+    "CAPP-12TB",
+    "CAPP-18T"
+  ],
+  "beamline_ids": [],
+  "collaboration_ids": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "D"
+  },
+  "external": {
+    "greybook": null,
+    "inspire_experiment": null,
+    "wikidata": null
+  },
+  "facility_roles": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "facility_id": "facility:ibs-capp",
+      "locator": "arXiv:2012.10764, abstract",
+      "note": "",
+      "quote": "The Center for Axion and Precision Physics Research at the Institute for Basic Science is searching for axion dark matter using ultralow temperature microwave resonators.",
+      "role": "host",
+      "sources": [
+        "src:plots-capp-2020"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "id": "experiment:capp",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "label": "haloscope runs from 2018; results from 2020 to 2026",
+      "locator": "arXiv:2012.10764, table I",
+      "note": "First run in the table of the CAPP-PACE experiment, whose period column is headed 2018. No source consulted gives an end.",
+      "quote": "Jan 19−Feb 13",
+      "sources": [
+        "src:plots-capp-2020"
+      ],
+      "start": "2018-01",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "key_specs": [],
+  "kind": "axion",
+  "lineage": [],
+  "links": {
+    "website": null
+  },
+  "name": "CAPP haloscopes",
+  "notes": [
+    "No collaboration record: the sources consulted name an author list, not a collaboration with a roster of its own.",
+    "One record for the several CAPP haloscopes; each point on the plot keeps its own label."
+  ],
+  "physics_goals": [
+    {
+      "confidence": "verified",
+      "locator": "arXiv:2012.10764, abstract",
+      "note": "",
+      "quote": "The Center for Axion and Precision Physics Research at the Institute for Basic Science is searching for axion dark matter using ultralow temperature microwave resonators.",
+      "sources": [
+        "src:plots-capp-2020"
+      ],
+      "value": "Search for dark-matter axions with ultralow-temperature microwave resonators",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:plots-capp-2020"
+  ],
+  "status": "active",
+  "summary": {
+    "plain": "A family of axion searches at a research centre in Daejeon, South Korea. Each uses a very cold microwave cavity inside a powerful magnet, tuned step by step over possible axion masses.",
+    "technical": "The haloscopes of the IBS Center for Axion and Precision Physics Research (PACE, 8TB, multiple-cell, MAX, 12TB, 18T), one record for the programme."
+  },
+  "topic_ids": [
+    "topic:axions-alps",
+    "topic:direct-dark-matter-detection"
+  ],
+  "type": "experiment"
+}

@@ -1,0 +1,119 @@
+{
+  "accelerator_ids": [],
+  "aliases": [
+    "Milano neutrino mass experiment"
+  ],
+  "beamline_ids": [],
+  "collaboration_ids": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "D"
+  },
+  "external": {
+    "greybook": null,
+    "inspire_experiment": null,
+    "wikidata": null
+  },
+  "facility_roles": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "facility_id": "facility:university-of-milano-bicocca",
+      "locator": "arXiv:1511.00968, section 6.5",
+      "note": "The Milan group's programme; no source consulted names the room where the array ran.",
+      "quote": "The Milano program for a neutrino mass measurement with 187 Re started in 1992",
+      "role": "host",
+      "sources": [
+        "src:plots-manu-2001"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "id": "experiment:mibeta",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "2003",
+      "label": "high statistics measurement",
+      "locator": "arXiv:1511.00968, section 6.5",
+      "note": "",
+      "quote": "The MIBETA experiment ran between 2002 and 2003 an array of 10 AgReO4 microcalorimeters for a high statistics measurement",
+      "sources": [
+        "src:plots-manu-2001"
+      ],
+      "start": "2002",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "approximate",
+      "end": null,
+      "label": "followed by the MARE project",
+      "locator": "arXiv:1511.00968, introduction to section 6",
+      "note": "No source consulted gives the last day of data.",
+      "quote": "In 2005, the MANU and MIBETA experiments merged in the international project MARE.",
+      "sources": [
+        "src:plots-manu-2001"
+      ],
+      "start": "2003",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "key_specs": [
+    {
+      "label": "Microcalorimeters",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "count",
+        "display": "10",
+        "locator": "arXiv:1511.00968, section 6.5",
+        "note": "AgReO4 crystals.",
+        "quote": "The MIBETA experiment ran between 2002 and 2003 an array of 10 AgReO4 microcalorimeters",
+        "sources": [
+          "src:plots-manu-2001"
+        ],
+        "unit": "",
+        "value": 10,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
+  "kind": "neutrino_mass",
+  "lineage": [],
+  "links": {
+    "website": null
+  },
+  "name": "MIBETA",
+  "notes": [
+    "No collaboration record: the sources consulted name an author list, not a collaboration with a roster of its own."
+  ],
+  "physics_goals": [
+    {
+      "confidence": "verified",
+      "locator": "arXiv:1511.00968, introduction to section 6",
+      "note": "",
+      "quote": "to develop high energy resolution LTDs for a calorimetric measurement of 187 Re beta decay. This project was named MIBETA",
+      "sources": [
+        "src:plots-manu-2001"
+      ],
+      "value": "Set a limit on the neutrino mass from the beta spectrum of rhenium-187",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:plots-manu-2001"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "MIBETA, run by physicists in Milan, measured the energy of rhenium decays with tiny ultra-cold detectors to limit how heavy the neutrino can be.",
+    "technical": "Array of AgReO4 microcalorimeters measuring the 187Re beta spectrum; merged with MANU into MARE."
+  },
+  "topic_ids": [
+    "topic:neutrino-mass-direct"
+  ],
+  "type": "experiment"
+}

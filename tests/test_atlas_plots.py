@@ -235,6 +235,11 @@ def test_every_rule_of_the_module_has_a_case():
     (lambda a: a.measurements[DAYA].update(sources=["src:nowhere"]), "measurement-reference"),
     (lambda a: a.measurements[DAYA].update(plot="wimp-si"), "measurement-reference"),
     (lambda a: point(a, DAYA).update(series="nobody"), "measurement-reference"),
+    (lambda a: a.measurements[DAYA].update(experiment_page_ids=["experiment:daya-bay"]), "measurement-reference"),
+    (lambda a: a.measurements[DAYA].update(experiment_id=None, experiment_name="Daya Bay halls",
+                                           experiment_page_ids=["experiment:no-such"]), "measurement-reference"),
+    (lambda a: a.measurements[DAYA].update(experiment_id=None, experiment_name="Daya Bay halls",
+                                           experiment_page_ids=[]), "measurement-reference"),
     (lambda a: point(a, DAYA)["uncertainties"][1].update(plus=0.0091), "measurement-written"),
     (lambda a: point(a, KAMLAND).update(value=3.8e25), "measurement-written"),
     (lambda a: point(a, KAMLAND).update(uncertainties=[{"type": "stat"}]), "measurement-kind"),
@@ -645,6 +650,29 @@ def plot_bundles(bundles):
             panels.append(one)
         found[path] = {**b, "panels": panels, "papers": papers}
     return found
+
+
+def test_a_name_without_a_record_leads_to_the_pages_it_names(atlas, drafts):
+    """The point keeps its paper's name; the bundle names the pages and the pages name the plot."""
+    index = drafts["plots/index.json"]
+    paper = next(b for b in plot_bundles(drafts).values() if "e787-1997-kaon" in b["papers"])["papers"]["e787-1997-kaon"]
+    assert paper["experiment_id"] is None and paper["experiment_text"] == "E787"
+    assert paper["experiment_pages"] == [{"id": "experiment:e949", "name": atlas.get("experiment:e949")["name"]}]
+    # this experiment has no point of its own: only the pages named by the files can list the plot
+    assert not any(m.get("experiment_id") == "experiment:cern-muon-g-2" for m in atlas.measurements.values())
+    assert any(at.startswith("muon-g-2/") for at in index["experiments"]["experiment:cern-muon-g-2"])
+
+
+def test_every_page_a_file_points_to_speaks_of_that_name(atlas):
+    """A reader who follows the link from a name finds that name on the page. A combination led to
+    several pages names its members itself; one page must say every name in `experiment_name`."""
+    for slug, record in atlas.measurements.items():
+        pages = record.get("experiment_page_ids") or []
+        if len(pages) != 1:
+            continue
+        text = json.dumps(atlas.get(pages[0]), ensure_ascii=False).lower()
+        for name in record["experiment_name"].removeprefix("Part of ").split(" and "):
+            assert name.lower() in text, (slug, name, pages[0])
 
 
 def test_only_published_plots_are_built(atlas, drafts):
