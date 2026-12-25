@@ -114,6 +114,8 @@ const PHONE = { viewport: { width: 360, height: 780 }, hasTouch: true, isMobile:
     const page = await open();
     await page.locator('#sh-site').focus();
     await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement.textContent), 'More things to do');
+    await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'sh-ride');
     await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'sh-depth');
