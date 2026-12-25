@@ -1,9 +1,10 @@
 {
   "configuration": {
     "sources": [
-      "src:precision-2-pioneer-proposal-arxiv-2203-01981"
+      "src:precision-2-pioneer-proposal-arxiv-2203-01981",
+      "src:precision-2-pioneer-esppu-arxiv-2504-06375"
     ],
-    "text": "Planned: the liquid-xenon calorimeter option of the 2022 proposal. A crystal calorimeter is the other option."
+    "text": "Planned: the liquid-xenon calorimeter of the 2022 proposal, drawn as a full sphere though it covers three quarters of one. A 2025 paper plans a thinner calorimeter; crystals are the other option."
   },
   "detector_id": "detector:pioneer",
   "draws": "main_volume",
@@ -41,7 +42,7 @@
   "not_drawn": [
     {
       "name": "The beam openings",
-      "reason": "The design covers only part of the full sphere."
+      "reason": "The design covers 3 pi steradians, three quarters of the full sphere drawn."
     },
     {
       "name": "The stopping target, the light sensors and the outer vessel",

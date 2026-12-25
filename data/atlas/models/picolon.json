@@ -3,10 +3,10 @@
     "sources": [
       "src:picolon-background-stability-annual-modulation-2025"
     ],
-    "text": "The one sodium iodide crystal (Ingot #94) analysed in the 2025 measurement at Kamioka."
+    "text": "One part, not the whole detector: one of the two sodium iodide crystals in the shield at Kamioka, the one (Ingot #94) analysed in the 2025 paper."
   },
   "detector_id": "detector:picolon",
-  "draws": "main_volume",
+  "draws": "part",
   "field": [],
   "frame": {
     "origin": "The centre of the crystal"
@@ -57,7 +57,7 @@
   "not_drawn": [
     {
       "name": "The second crystal, the light sensors and their housing",
-      "reason": "The second crystal was used only for coincidence tests."
+      "reason": "The second crystal has the same size but was left out of the paper's analysis."
     },
     {
       "name": "The copper and lead shield",
