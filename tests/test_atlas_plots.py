@@ -658,21 +658,21 @@ def test_a_name_without_a_record_leads_to_the_pages_it_names(atlas, drafts):
     paper = next(b for b in plot_bundles(drafts).values() if "e787-1997-kaon" in b["papers"])["papers"]["e787-1997-kaon"]
     assert paper["experiment_id"] is None and paper["experiment_text"] == "E787"
     assert paper["experiment_pages"] == [{"id": "experiment:e949", "name": atlas.get("experiment:e949")["name"]}]
-    assert any(at.startswith("rare-kaon-decays/") for at in index["experiments"]["experiment:e949"])
+    # this experiment has no point of its own: only the pages named by the files can list the plot
+    assert not any(m.get("experiment_id") == "experiment:cern-muon-g-2" for m in atlas.measurements.values())
+    assert any(at.startswith("muon-g-2/") for at in index["experiments"]["experiment:cern-muon-g-2"])
 
 
 def test_every_page_a_file_points_to_speaks_of_that_name(atlas):
-    """A reader who follows the link from one experiment's name finds it on that page. A combination
-    names its members itself; the others must be named by the page or by the paper's title."""
+    """A reader who follows the link from a name finds that name on the page. A combination led to
+    several pages names its members itself; one page must say every name in `experiment_name`."""
     for slug, record in atlas.measurements.items():
         pages = record.get("experiment_page_ids") or []
         if len(pages) != 1:
             continue
-        name = record["experiment_name"]
-        words = {name, name.split()[0], name.removeprefix("Part of ").split()[0], name.split("-")[0]}
-        target = atlas.get(pages[0])
-        text = json.dumps(target, ensure_ascii=False) + record["paper"].get("title", "")
-        assert any(w.lower() in text.lower() for w in words), (slug, name, pages[0])
+        text = json.dumps(atlas.get(pages[0]), ensure_ascii=False).lower()
+        for name in record["experiment_name"].removeprefix("Part of ").split(" and "):
+            assert name.lower() in text, (slug, name, pages[0])
 
 
 def test_only_published_plots_are_built(atlas, drafts):

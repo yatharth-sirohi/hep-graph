@@ -19,6 +19,20 @@
     {
       "confidence": "verified",
       "end": null,
+      "facility_id": "facility:infn-lnl-legnaro",
+      "locator": "arXiv:1903.06547, section II B",
+      "note": "",
+      "quote": "mounted in the experimental site at Laboratori Nazionali di Legnaro (LNL), which hosts an apparatus capable to search for galactic axions",
+      "role": "host",
+      "sources": [
+        "src:plots-quax-2019"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
       "facility_id": "facility:infn-lnf-frascati",
       "locator": "arXiv:2402.19063, abstract",
       "note": "",
@@ -37,9 +51,9 @@
       "confidence": "uncertain",
       "end": null,
       "label": "haloscope runs reported from 2019 to 2024",
-      "locator": "arXiv:1903.06547, abstract",
+      "locator": "arXiv:1903.06547, introduction",
       "note": "The start is the date of the first haloscope paper on the Atlas plot; no source consulted gives an end.",
-      "quote": "gaγγ < 1.03 × 10−12 GeV−1 in a frequency band of 45 kHz",
+      "quote": "This activity has been done within the QUAX experiment, which searches DM axions using a ferromagnetic haloscope",
       "sources": [
         "src:plots-quax-2019"
       ],
@@ -56,19 +70,18 @@
   },
   "name": "QUAX",
   "notes": [
-    "No collaboration record: the sources consulted name an author list, not a collaboration with a roster of its own.",
-    "The papers also name INFN Laboratori Nazionali di Legnaro, where part of the programme works; it has no facility record in the Atlas."
+    "No collaboration record: the sources consulted name an author list, not a collaboration with a roster of its own."
   ],
   "physics_goals": [
     {
       "confidence": "verified",
-      "locator": "arXiv:1903.06547, abstract",
+      "locator": "arXiv:1903.06547, introduction",
       "note": "",
-      "quote": "gaγγ < 1.03 × 10−12 GeV−1 in a frequency band of 45 kHz",
+      "quote": "This activity has been done within the QUAX experiment, which searches DM axions using a ferromagnetic haloscope",
       "sources": [
         "src:plots-quax-2019"
       ],
-      "value": "Detect galactic dark-matter axions through their conversion into microwave photons",
+      "value": "Detect dark-matter axions, with haloscopes that read out microwaves",
       "verified_at": "2026-12-22"
     }
   ],
@@ -79,8 +92,8 @@
   ],
   "status": "active",
   "summary": {
-    "plain": "QUAX looks for dark-matter axions with metal cavities inside a strong magnet, cooled close to absolute zero. An axion would turn into a faint microwave signal. It works in Italy.",
-    "technical": "QUaerere AXions: resonant-cavity haloscopes read by quantum-limited amplifiers, run by INFN groups at Frascati and Legnaro."
+    "plain": "QUAX looks for dark-matter axions with microwave cavities inside a strong magnet, cooled close to absolute zero. An axion would turn into a faint microwave signal. It works at two laboratories in Italy.",
+    "technical": "Resonant-cavity haloscopes at the INFN laboratories of Legnaro (first results 2019) and Frascati (first result 2024)."
   },
   "topic_ids": [
     "topic:axions-alps",

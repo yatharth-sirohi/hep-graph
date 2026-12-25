@@ -31,30 +31,44 @@
   "id": "experiment:cupid-0",
   "intervals": [
     {
-      "confidence": "uncertain",
-      "end": "2022",
-      "label": "data from June 2017; final result 2022",
-      "locator": "arXiv:1802.07791, detector section",
-      "note": "June 2017 is the start of the first data set. The end is the year of the final result; no source consulted gives the last day of data.",
-      "quote": "The data we present here were collected between June and December 2017",
+      "confidence": "verified",
+      "end": "2018-12",
+      "label": "first phase",
+      "locator": "arXiv:2206.05130, abstract",
+      "note": "",
+      "quote": "The first project phase (March 2017 – December 2018)",
       "sources": [
-        "src:plots-cupid-0-2018"
+        "src:plots-cupid-0-2022"
       ],
-      "start": "2017-06",
+      "start": "2017-03",
       "status": "active",
       "verified_at": "2026-12-22"
     },
     {
-      "confidence": "approximate",
-      "end": null,
-      "label": "final result published",
-      "locator": "arXiv:2206.05130, title",
-      "note": "The year of the final result; no source consulted gives the last day of data.",
-      "quote": "Final Result on the Neutrinoless Double Beta Decay",
+      "confidence": "verified",
+      "end": "2020-02",
+      "label": "second and last phase",
+      "locator": "arXiv:2206.05130, abstract",
+      "note": "",
+      "quote": "After a six months long detector upgrade, CUPID-0 began its second and last phase (June 2019 – February 2020).",
       "sources": [
         "src:plots-cupid-0-2022"
       ],
-      "start": "2022",
+      "start": "2019-06",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "label": "data taking over",
+      "locator": "arXiv:2206.05130, abstract",
+      "note": "",
+      "quote": "CUPID-0 began its second and last phase (June 2019 – February 2020)",
+      "sources": [
+        "src:plots-cupid-0-2022"
+      ],
+      "start": "2020-02",
       "status": "completed",
       "verified_at": "2026-12-22"
     }
@@ -90,7 +104,7 @@
   "status": "completed",
   "summary": {
     "plain": "CUPID-0 was a first large test of glowing crystals, cooled near absolute zero under an Italian mountain, to look for a very rare nuclear decay in selenium.",
-    "technical": "Array of scintillating Zn82Se cryogenic calorimeters at LNGS, the first demonstrator for CUPID."
+    "technical": "Array of scintillating Zn82Se cryogenic calorimeters at LNGS, the first medium-scale demonstrator of the scintillating-bolometer technique."
   },
   "topic_ids": [
     "topic:neutrinoless-double-beta-decay",

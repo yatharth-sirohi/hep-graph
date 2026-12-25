@@ -38,16 +38,16 @@
   "id": "experiment:capp",
   "intervals": [
     {
-      "confidence": "uncertain",
+      "confidence": "approximate",
       "end": null,
-      "label": "haloscope results from 2020 to 2026",
-      "locator": "arXiv:2001.05102, abstract",
-      "note": "The start is the date of the first CAPP result on the Atlas plot; no source consulted gives an end.",
-      "quote": "An axion dark matter search with the CAPP-8TB haloscope is reported.",
+      "label": "haloscope runs from 2018; results from 2020 to 2026",
+      "locator": "arXiv:2012.10764, table I",
+      "note": "First run in the table of the CAPP-PACE experiment, whose period column is headed 2018. No source consulted gives an end.",
+      "quote": "Jan 19−Feb 13",
       "sources": [
-        "src:plots-capp-8tb-2020"
+        "src:plots-capp-2020"
       ],
-      "start": "2020-01",
+      "start": "2018-01",
       "status": "active",
       "verified_at": "2026-12-22"
     }
@@ -61,7 +61,7 @@
   "name": "CAPP haloscopes",
   "notes": [
     "No collaboration record: the sources consulted name an author list, not a collaboration with a roster of its own.",
-    "One record for the several CAPP haloscopes; each point on the plot keeps its own apparatus name."
+    "One record for the several CAPP haloscopes; each point on the plot keeps its own label."
   ],
   "physics_goals": [
     {
@@ -78,8 +78,7 @@
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
-    "src:plots-capp-2020",
-    "src:plots-capp-8tb-2020"
+    "src:plots-capp-2020"
   ],
   "status": "active",
   "summary": {

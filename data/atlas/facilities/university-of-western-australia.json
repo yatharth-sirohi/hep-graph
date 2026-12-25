@@ -16,11 +16,11 @@
       "confidence": "uncertain",
       "end": null,
       "label": "hosting the search recorded here",
-      "locator": "arXiv:2203.12152, introduction",
+      "locator": "arXiv:1706.00209, abstract",
       "note": "No source consulted gives a founding date; the start is the first paper of the search here, a lower bound for hosting.",
-      "quote": "The Oscillating Resonant Group AxioN Experiment (ORGAN) is a microwave cavity haloscope hosted at the University of Western Australia (UWA)",
+      "quote": "a microwave cavity axion haloscope situated in Perth, Western Australia",
       "sources": [
-        "src:plots-organ-2022"
+        "src:plots-organ-2017"
       ],
       "start": "2017",
       "status": "active",
@@ -52,7 +52,8 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:plots-organ-2022",
-    "src:geo-university-of-western-australia-nominatim"
+    "src:geo-university-of-western-australia-nominatim",
+    "src:plots-organ-2017"
   ],
   "specs": {},
   "status": "active",

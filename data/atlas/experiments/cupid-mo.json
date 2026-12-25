@@ -31,13 +31,14 @@
   "id": "experiment:cupid-mo",
   "intervals": [
     {
-      "confidence": "verified",
-      "end": "2020-04",
-      "label": "data of the published analysis",
-      "locator": "arXiv:2011.13243, data taking",
-      "note": "",
-      "quote": "between March 2019 and April 2020",
+      "confidence": "approximate",
+      "end": "2020",
+      "label": "data of the final analysis",
+      "locator": "arXiv:2202.08716, section 3",
+      "note": "The month of the start is from the first result, arXiv:2011.13243: \"between March 2019 and April 2020\".",
+      "quote": "acquired from early 2019 through mid-2020 (481 days in total)",
       "sources": [
+        "src:plots-cupid-mo-2022",
         "src:plots-cupid-mo-2020"
       ],
       "start": "2019-03",
@@ -45,14 +46,14 @@
       "verified_at": "2026-12-22"
     },
     {
-      "confidence": "uncertain",
+      "confidence": "approximate",
       "end": null,
-      "label": "no later data reported here",
-      "locator": "arXiv:2011.13243, data taking",
-      "note": "No source consulted states when the detector stopped.",
-      "quote": "between March 2019 and April 2020",
+      "label": "data taking over",
+      "locator": "arXiv:2202.08716, section 3",
+      "note": "The end of the data of the final results; no source consulted gives the last day.",
+      "quote": "acquired from early 2019 through mid-2020 (481 days in total)",
       "sources": [
-        "src:plots-cupid-mo-2020"
+        "src:plots-cupid-mo-2022"
       ],
       "start": "2020",
       "status": "completed",
@@ -84,7 +85,8 @@
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
-    "src:plots-cupid-mo-2020"
+    "src:plots-cupid-mo-2020",
+    "src:plots-cupid-mo-2022"
   ],
   "status": "completed",
   "summary": {
