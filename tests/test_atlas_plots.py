@@ -125,7 +125,7 @@ MINIMUM = {
     "higgs-mass": {"main": 14},
     "w-mass": {"main": 15},
     "rare-kaon-decays": {"charged": 10, "neutral": 7},
-    "sterile-neutrinos": {"electron": 11, "appearance": 9, "muon": 7},
+    "sterile-neutrinos": {"electron": 12, "appearance": 19, "muon": 11},
 }
 
 

@@ -19,7 +19,8 @@
     python scripts/atlas_measurements.py table --kind hepdata|arxiv_ancillary|paper_table|collaboration_file URL
             [--x COLUMN --y COLUMN] [--layout edges] [--out FILE]
         Download a published table; print its columns, row count and SHA-256.  With --x and
-        --y, write the segments (to FILE, or print them).
+        --y, write the segments (to FILE, or print them).  Columns of a release's JSON file
+        are "group/key"; of a ROOT file's graphs, "directory/graph:x" and ":y".
 
     --offline reads only the cache.  Nothing is ever fetched from inspirehep.net.
 
@@ -59,10 +60,12 @@ import json
 import math
 import re
 import shutil
+import struct
 import sys
 import tempfile
 import unicodedata
 import urllib.parse
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -71,6 +74,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import atlas_import as ai  # noqa: E402
 import atlas_quote_check as qc  # noqa: E402
+import atlas_table_files as tf  # noqa: E402
 from hepgraph.atlas import load, plots, schema, validate  # noqa: E402
 from hepgraph.atlas.load import dump_json  # noqa: E402
 
@@ -418,9 +422,24 @@ def fill_numbers(point: dict, measurements: dict, what: str) -> None:
 
 # ------------------------------------------------------------------- tables
 
-def parse_table(body: bytes) -> tuple[list[str], list[list[list[str]]]]:
+def parse_table(body: bytes, pick=()) -> tuple[list[str], list[list[list[str]]]]:
     """(column names, segments of rows) of a HEPData JSON table or a text table, whose
-    blank lines between rows start a new segment."""
+    blank lines between rows start a new segment.  A file of named lists (a release's
+    JSON file, the graphs of a ROOT file: see atlas_table_files) gives rows only for the
+    columns named in `pick`, which must be equally long."""
+    try:
+        named = tf.named_columns(body)
+    except (ValueError, KeyError, IndexError, struct.error, zipfile.BadZipFile) as error:
+        raise Rejected(f"the table file cannot be read: {error}") from None
+    if named is not None:
+        if not pick:
+            return list(named), [[[str(len(v)) for v in named.values()]]]
+        for wanted in pick:
+            if wanted not in named:
+                raise Rejected(f"no column {wanted!r}; the file has {list(named)}")
+        if len({len(named[w]) for w in pick}) != 1:
+            raise Rejected(f"the columns {list(pick)} are not equally long")
+        return list(pick), [[[str(v) for v in row] for row in zip(*(named[w] for w in pick))]]
     text = body.decode("utf-8-sig", "replace")
     if text.lstrip().startswith("{"):
         data = json.loads(text)
@@ -510,7 +529,7 @@ def contour_edges(rows: list, at: tuple[int, int]) -> list:
 
 def table_segments(body: bytes, x, y, factors=(1.0, 1.0), layout=None) -> tuple[list, int, bool]:
     """(segments of [x, y], rows in the table, whether thinned to the limit of points)."""
-    names, segments = parse_table(body)
+    names, segments = parse_table(body, (x, y))
     at = column(names, x, "x"), column(names, y, "y")
     if layout not in (None, "edges"):
         raise Rejected(f"`table.layout` is \"edges\" or absent, not {layout!r}")
@@ -544,6 +563,8 @@ def table_name(url: str) -> str:
     """The file's name, or of a HEPData `.../download/table/<record>/<table>/json` address the table's."""
     parts = urllib.parse.urlsplit(url)
     path = parts.path.rstrip("/").split("/")
+    if parts.hostname == "zenodo.org" and path[-1] == "content":
+        path = path[:-1]
     if parts.hostname in ("hepdata.net", "www.hepdata.net") and path[1:3] == ["download", "table"] and path[-1] == "json":
         path = path[:-1]
     return urllib.parse.unquote(path[-1])
@@ -1180,7 +1201,7 @@ def cmd_table(args) -> int:
     if not args.url.startswith("https://"):
         raise Rejected("a table is cited by an https address")
     body = fetch_bytes(args.url)
-    names, segments = parse_table(body)
+    names, segments = parse_table(body, (args.x, args.y) if args.x and args.y else ())
     info = {"kind": args.kind, "url": args.url, "sha256": hashlib.sha256(body).hexdigest(),
             "rows": sum(map(len, segments))}
     print(f"columns: {names}\nrows: {info['rows']} in {len(segments)} segment(s)\nsha256: {info['sha256']}\n"
