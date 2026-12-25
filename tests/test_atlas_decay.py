@@ -197,7 +197,7 @@ def test_the_printed_ctau(out: dict) -> None:
 def test_the_listed_line_says_what_the_table_prints(out: dict) -> None:
     lines = out["lines"]
     # H is printed as a plain fraction, not in per cent
-    assert "a fraction ( 2.50\u00b1 0.20) \u00d7 10\u22123 of all decays" in lines["h"] and "%" not in lines["h"]
+    assert "a fraction (2.50\u00b1 0.20) \u00d7 10\u207b\u00b3 of all decays" in lines["h"] and "%" not in lines["h"]
     assert "(69.20\u00b1 0.05% of the time)" in lines["ks"] and "206 MeV/c for each product" in lines["ks"]
     # three bodies: the table's p is the largest momentum of any product
     assert "as its charge conjugate" in lines["mu+"] and "at most 53 MeV/c" in lines["mu+"]

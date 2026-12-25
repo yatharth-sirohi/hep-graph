@@ -136,14 +136,14 @@ export function findListed(rows, parts, parentId, daughterIds) {
 
 /**
  * The Particle Data Group's line for a listed decay. Its branching fraction is printed in per cent, or
- * (H) as a plain fraction, and is repeated in the form printed. Its momentum is that of each product
+ * (H) as a plain fraction, and is repeated in the form printed (the exponent raised again). Its momentum is that of each product
  * for two bodies; for three or more it is the largest that any one product can have.
  */
 export function listedText(listed, parentId) {
   const printed = listed.fraction.trim().replace(/\s+/g, ' ');
   const share = printed.includes('%')
     ? `${printed.replace(/[()]/g, '').replace(/%/, '').trim()}% of the time`
-    : `a fraction ${printed} of all decays`;
+    : `a fraction ${printed.replace(/\( /g, '(').replace(/10\u2212(\d+)/, (_m, exp) => powers(`10^-${exp}`))} of all decays`;
   const p = `${listed.momentum.value} MeV/c`;
   const momentum = listed.daughters.length === 2 ? `with a momentum of ${p} for each product` : `with at most ${p} of momentum for any one product`;
   return `The Particle Data Group lists this decay (${share}${listed.parent === parentId ? '' : ', as its charge conjugate'}), ${momentum}.`;
