@@ -1,0 +1,55 @@
+{
+  "date": "2013-09-10",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1309.2623, submission history",
+  "date_quote": "Submitted on 10 Sep 2013 (v1)",
+  "experiment_id": "experiment:nist-bl1",
+  "experiment_name": null,
+  "label": "NIST beam BL1, recalibrated (2013)",
+  "paper": {
+    "arxiv": "1309.2623",
+    "doi": "10.1103/PhysRevLett.111.222501",
+    "journal": "Phys. Rev. Lett. 111, 222501 (2013)",
+    "title": "Improved Determination of the Neutron Lifetime"
+  },
+  "plot": "neutron-lifetime",
+  "points": [
+    {
+      "as_written": "887.7",
+      "confidence": "verified",
+      "key": "tau",
+      "kind": "value",
+      "locator": "arXiv:1309.2623, abstract",
+      "panel": "main",
+      "quote": "The updated lifetime is $\\tau_n = (887.7 \\pm 1.2 [\\textrm{stat}] \\pm 1.9 [\\textrm{syst}])$ s.",
+      "series": "beam-protons",
+      "uncertainties": [
+        {
+          "as_written": "1.2",
+          "minus": 1.2,
+          "plus": 1.2,
+          "type": "stat"
+        },
+        {
+          "as_written": "1.9",
+          "minus": 1.9,
+          "plus": 1.9,
+          "type": "syst"
+        }
+      ],
+      "unit": "s",
+      "value": 887.7,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:nist-bl1-neutron-lifetime-2013",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NIST beam 2013",
+  "slug": "nist-bl1-2013-neutron-lifetime",
+  "sources": [
+    "src:precision-2-nist-bl1-lifetime-arxiv-1309-2623"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

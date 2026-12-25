@@ -1,0 +1,56 @@
+{
+  "date": "2005-05-25",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevC.71.055502, published",
+  "date_quote": "\"published\":{\"date-parts\":[[2005,5,25]]",
+  "experiment_id": "experiment:nist-bl1",
+  "experiment_name": null,
+  "label": "NIST beam BL1 (2005)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevC.71.055502",
+    "journal": "Physical Review C 71 055502 (2005)",
+    "title": "Measurement of the neutron lifetime by counting trapped protons in a cold neutron beam"
+  },
+  "plot": "neutron-lifetime",
+  "points": [
+    {
+      "as_written": "886.3",
+      "confidence": "verified",
+      "key": "tau",
+      "kind": "value",
+      "locator": "PDG 2025 listing, n mean life, row NICO 05; the paper is doi:10.1103/PhysRevC.71.055502",
+      "note": "The preprint nucl-ex/0411041 prints 886.6; the published value is used.",
+      "panel": "main",
+      "quote": "886.3 ± 1.2 ± 3.2",
+      "series": "beam-protons",
+      "uncertainties": [
+        {
+          "as_written": "1.2",
+          "minus": 1.2,
+          "plus": 1.2,
+          "type": "stat"
+        },
+        {
+          "as_written": "3.2",
+          "minus": 3.2,
+          "plus": 3.2,
+          "type": "syst"
+        }
+      ],
+      "unit": "s",
+      "value": 886.3,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NIST beam 2005",
+  "slug": "nist-bl1-2005-neutron-lifetime",
+  "sources": [
+    "src:plots-pdg-2025-n-listing"
+  ],
+  "superseded_by": "nist-bl1-2013-neutron-lifetime",
+  "type": "measurement"
+}

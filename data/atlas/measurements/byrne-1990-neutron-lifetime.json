@@ -1,0 +1,55 @@
+{
+  "date": "1990-07-16",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.65.289, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1990,7,16]]",
+  "experiment_id": null,
+  "experiment_name": "Penning-trap beam, Byrne and others",
+  "label": "Penning-trap beam, Byrne and others (1990)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.65.289",
+    "journal": "Physical Review Letters 65 289-292 (1990)",
+    "title": "Measurement of the neutron lifetime by counting trapped protons"
+  },
+  "plot": "neutron-lifetime",
+  "points": [
+    {
+      "as_written": "893.6",
+      "confidence": "verified",
+      "key": "tau",
+      "kind": "value",
+      "locator": "PDG 2025 listing, n mean life, row BYRNE 90 (names and values are set in separate columns); the paper is doi:10.1103/PhysRevLett.65.289",
+      "panel": "main",
+      "quote": "893.6 ± 3.8 ± 3.7",
+      "series": "beam-protons",
+      "uncertainties": [
+        {
+          "as_written": "3.8",
+          "minus": 3.8,
+          "plus": 3.8,
+          "type": "stat"
+        },
+        {
+          "as_written": "3.7",
+          "minus": 3.7,
+          "plus": 3.7,
+          "type": "syst"
+        }
+      ],
+      "unit": "s",
+      "value": 893.6,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Byrne 1990",
+  "slug": "byrne-1990-neutron-lifetime",
+  "sources": [
+    "src:plots-pdg-2025-n-listing"
+  ],
+  "superseded_by": "byrne-1996-neutron-lifetime",
+  "type": "measurement"
+}

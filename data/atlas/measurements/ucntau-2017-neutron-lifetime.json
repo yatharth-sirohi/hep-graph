@@ -1,0 +1,55 @@
+{
+  "date": "2017-07-06",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1707.01817, submission history",
+  "date_quote": "Submitted on 6 Jul 2017 (v1)",
+  "experiment_id": "experiment:ucntau",
+  "experiment_name": null,
+  "label": "UCNτ, first result (2017)",
+  "paper": {
+    "arxiv": "1707.01817",
+    "doi": "10.1126/science.aan8895",
+    "journal": null,
+    "title": "Measurement of the neutron lifetime using an asymmetric magneto- gravitational trap and in situ detection"
+  },
+  "plot": "neutron-lifetime",
+  "points": [
+    {
+      "as_written": "877.7",
+      "confidence": "verified",
+      "key": "tau",
+      "kind": "value",
+      "locator": "arXiv:1707.01817, abstract",
+      "panel": "main",
+      "quote": "the lifetime reported here (877.7 $\\pm$ 0.7 (stat) +0.4/-0.2 (sys) s)",
+      "series": "bottle-magnetic",
+      "uncertainties": [
+        {
+          "as_written": "0.7",
+          "minus": 0.7,
+          "plus": 0.7,
+          "type": "stat"
+        },
+        {
+          "as_written": "+0.4/-0.2",
+          "minus": 0.2,
+          "plus": 0.4,
+          "type": "syst"
+        }
+      ],
+      "unit": "s",
+      "value": 877.7,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:ucntau-lifetime-2018",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "UCNτ 2017",
+  "slug": "ucntau-2017-neutron-lifetime",
+  "sources": [
+    "src:precision-2-ucntau-science-arxiv-1707-01817"
+  ],
+  "superseded_by": "ucntau-2024-neutron-lifetime",
+  "type": "measurement"
+}

@@ -605,6 +605,7 @@ const results = [];
     cosmology: ["neutrino-mass", "cosmology"], cmb: ["neutrino-mass", "cosmology"], "nucleon-decay": ["proton-decay", "e-pi0"],
     "muon-precision-physics": ["muon-g-2", "value"], "precision-and-rare-processes": ["muon-g-2", "precision"],
     "higgs-physics": ["higgs-mass", "main"], "collider-physics": ["higgs-mass", "main"], "electroweak-physics": ["w-mass", "main"],
+    "neutron-physics": ["neutron-lifetime", "main"],
     "rare-kaon-physics": ["rare-kaon-decays", "charged"], "flavor-physics": ["rare-kaon-decays", "neutral"],
     "sterile-neutrinos": ["sterile-neutrinos", "electron"], "axions-alps": ["axion-coupling", "main"],
     "dark-matter": ["wimp-si", "main"], "direct-dark-matter-detection": ["wimp-si", "main"],

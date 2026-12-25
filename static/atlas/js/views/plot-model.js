@@ -33,6 +33,7 @@ export const UNIT_TEXT = {
   ppm: ['ppm', 'ppm'],
   '10^-10': ['× 10⁻¹⁰', '10⁻¹⁰'],
   '10^-9': ['× 10⁻⁹', '10⁻⁹'],
+  s: ['s', 's'],
 };
 
 const join = (...parts) => parts.filter(Boolean).join(' ');

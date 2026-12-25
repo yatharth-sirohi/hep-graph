@@ -1,0 +1,49 @@
+{
+  "date": "1989-08-07",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.63.593, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1989,8,7]]",
+  "experiment_id": null,
+  "experiment_name": "Material bottle, Mampe and others",
+  "label": "Material bottle, Mampe and others (1989)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.63.593",
+    "journal": "Physical Review Letters 63 593-596 (1989)",
+    "title": "Neutron lifetime measured with stored ultracold neutrons"
+  },
+  "plot": "neutron-lifetime",
+  "points": [
+    {
+      "as_written": "887.6",
+      "confidence": "verified",
+      "key": "tau",
+      "kind": "value",
+      "locator": "PDG 2025 listing, n mean life, row MAMPE 89; the paper is doi:10.1103/PhysRevLett.63.593",
+      "panel": "main",
+      "quote": "887.6 ± 3.0",
+      "series": "bottle-walls",
+      "uncertainties": [
+        {
+          "as_written": "3.0",
+          "minus": 3.0,
+          "plus": 3.0,
+          "type": "total"
+        }
+      ],
+      "unit": "s",
+      "value": 887.6,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Mampe 1989",
+  "slug": "mampe-1989-neutron-lifetime",
+  "sources": [
+    "src:plots-pdg-2025-n-listing"
+  ],
+  "superseded_by": "steyerl-2012-neutron-lifetime",
+  "type": "measurement"
+}

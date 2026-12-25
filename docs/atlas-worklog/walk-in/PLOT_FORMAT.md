@@ -34,6 +34,7 @@ if a series or panel is missing, report it.
 | `w-mass` | `main` | `MeV` | linear | `lep`, `tevatron`, `atlas`, `cms`, `lhcb`, `combination`, `prediction` (no style: bands/lines), `average` (no style: bands/lines) |
 | `rare-kaon-decays` | `charged` | `10^-11` | linear | `bnl`, `na62`, `prediction` (no style: bands/lines) |
 | `rare-kaon-decays` | `neutral` | `` | log | `ktev`, `e391a`, `koto`, `prediction` (no style: bands/lines) |
+| `neutron-lifetime` | `main` | `s` | linear | `beam-protons`, `beam-electrons`, `bottle-walls`, `bottle-magnetic`, `prediction` (no style: bands/lines), `average` (no style: bands/lines) |
 | `sterile-neutrinos` | `electron` | `eV^2` | log | `reactor`, `gallium`, `tritium`, `hints` |
 | `sterile-neutrinos` | `appearance` | `eV^2` | log | `exclusions`, `hints` |
 | `sterile-neutrinos` | `muon` | `eV^2` | log | `accelerator`, `atmospheric` |

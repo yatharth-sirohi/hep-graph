@@ -1,0 +1,55 @@
+{
+  "date": "2020-07-22",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2007.11293, submission history",
+  "date_quote": "Submitted on 22 Jul 2020 (v1)",
+  "experiment_id": null,
+  "experiment_name": "J-PARC neutron lifetime experiment",
+  "label": "J-PARC pulsed beam (2020)",
+  "paper": {
+    "arxiv": "2007.11293",
+    "doi": "10.1093/ptep/ptaa169",
+    "journal": null,
+    "title": "Neutron lifetime measurement with pulsed cold neutrons"
+  },
+  "plot": "neutron-lifetime",
+  "points": [
+    {
+      "as_written": "898",
+      "confidence": "verified",
+      "key": "tau",
+      "kind": "value",
+      "locator": "arXiv:2007.11293, abstract",
+      "panel": "main",
+      "quote": "The measured neutron lifetime was $898\\,\\pm\\,10\\,_{\\rm stat}\\,^{+15}_{-18}\\,_{\\rm sys}\\,$s.",
+      "series": "beam-electrons",
+      "uncertainties": [
+        {
+          "as_written": "10",
+          "minus": 10,
+          "plus": 10,
+          "type": "stat"
+        },
+        {
+          "as_written": "^{+15}_{-18}",
+          "minus": 18.0,
+          "plus": 15.0,
+          "type": "syst"
+        }
+      ],
+      "unit": "s",
+      "value": 898,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "J-PARC 2020",
+  "slug": "jparc-2020-neutron-lifetime",
+  "sources": [
+    "src:plots-jparc-2020"
+  ],
+  "superseded_by": "jparc-2024-neutron-lifetime",
+  "type": "measurement"
+}

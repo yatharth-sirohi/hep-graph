@@ -160,6 +160,17 @@ export const PLOTS = {
     ],
     aliases: ['wimp', 'dark matter exclusion plot', 'direct detection'],
   },
+  'neutron-lifetime': {
+    slug: 'neutron-lifetime',
+    title: 'How long a neutron lives',
+    panels: [
+      { id: 'main', title: 'Neutron lifetime: beam against bottle' },
+    ],
+    topics: [
+      { topic_id: 'topic:neutron-physics', panel: 'main' },
+    ],
+    aliases: ['neutron lifetime', 'neutron lifetime puzzle', 'beam and bottle', 'how long does a neutron live'],
+  },
 };
 
 export function plotHref(slug, panel = null) {
