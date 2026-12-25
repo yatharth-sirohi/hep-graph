@@ -81,6 +81,18 @@
         }
       },
       "id": "velo-vessel",
+      "installed": {
+        "confidence": "derived",
+        "date": "2007-04",
+        "display": "by April 2007",
+        "locator": "section 2.3, Vertex Locator",
+        "note": "The report of 11 April 2007 reports the vessel as commissioned; it gives no date. This dates the vessel; the sensor halves went in later.",
+        "quote": "The vacuum vessel and the evacuation and venting procedures have been commissioned.",
+        "sources": [
+          "src:lhcb-rrb-status-2007-04"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "VELO vacuum vessel",
       "role": "tracker",
       "shape": "tube",
@@ -478,6 +490,18 @@
       },
       "ghost_reason": "No position is printed. The paper gives it only 180 mm, less than drawn here, because M1 is drawn as a thin sheet.",
       "id": "spd-ps",
+      "installed": {
+        "confidence": "derived",
+        "date": "2007-10",
+        "display": "by October 2007",
+        "locator": "section 2.7, Calorimeter",
+        "note": "The report of 11 October 2007 reports the calorimeter system, which includes the scintillator pad and preshower detectors, as installed; it gives no date of completion.",
+        "quote": "The Calorimeter detector installation is complete and commissioning is progressing well.",
+        "sources": [
+          "src:lhcb-rrb-status-2007-10"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Scintillator pad and preshower (SPD/PS)",
       "role": "em_calorimeter",
       "shape": "box",
@@ -579,6 +603,18 @@
         }
       },
       "id": "ecal",
+      "installed": {
+        "confidence": "derived",
+        "date": "2005-11",
+        "display": "by November 2005",
+        "locator": "slide 30, section 8, Calorimeter System",
+        "note": "The talk of 16 November 2005 reports them as installed; it gives no date of installation. The year is that of the talk.",
+        "quote": "ECAL and HCAL detectors have been installed in Pit-8",
+        "sources": [
+          "src:lhcb-lhcc-status-2005-11"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Electromagnetic calorimeter (ECAL)",
       "role": "em_calorimeter",
       "shape": "box",
@@ -648,6 +684,18 @@
         }
       },
       "id": "hcal",
+      "installed": {
+        "confidence": "derived",
+        "date": "2005-11",
+        "display": "by November 2005",
+        "locator": "slide 30, section 8, Calorimeter System",
+        "note": "The talk of 16 November 2005 reports them as installed; it gives no date of installation. The year is that of the talk.",
+        "quote": "ECAL and HCAL detectors have been installed in Pit-8",
+        "sources": [
+          "src:lhcb-lhcc-status-2005-11"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Hadron calorimeter (HCAL)",
       "role": "hadron_calorimeter",
       "shape": "box",
@@ -704,6 +752,18 @@
         }
       },
       "id": "m2",
+      "installed": {
+        "confidence": "derived",
+        "date": "2007-10",
+        "display": "by October 2007",
+        "locator": "section 2.8, Muon",
+        "note": "The report of 11 October 2007 reports the chambers as installed, all but 20 defective ones; it gives no date of completion.",
+        "quote": "All of the Multi-Wire Proportional Chambers (MWPCs) for M2 to M5 have been installed, except for 20 which were found to be defective",
+        "sources": [
+          "src:lhcb-rrb-status-2007-10"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Muon station M2",
       "role": "muon_system",
       "shape": "box",
@@ -761,6 +821,18 @@
         }
       },
       "id": "m3",
+      "installed": {
+        "confidence": "derived",
+        "date": "2007-10",
+        "display": "by October 2007",
+        "locator": "section 2.8, Muon",
+        "note": "The report of 11 October 2007 reports the chambers as installed, all but 20 defective ones; it gives no date of completion.",
+        "quote": "All of the Multi-Wire Proportional Chambers (MWPCs) for M2 to M5 have been installed, except for 20 which were found to be defective",
+        "sources": [
+          "src:lhcb-rrb-status-2007-10"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Muon station M3",
       "role": "muon_system",
       "shape": "box",
@@ -818,6 +890,18 @@
         }
       },
       "id": "m4",
+      "installed": {
+        "confidence": "derived",
+        "date": "2007-10",
+        "display": "by October 2007",
+        "locator": "section 2.8, Muon",
+        "note": "The report of 11 October 2007 reports the chambers as installed, all but 20 defective ones; it gives no date of completion.",
+        "quote": "All of the Multi-Wire Proportional Chambers (MWPCs) for M2 to M5 have been installed, except for 20 which were found to be defective",
+        "sources": [
+          "src:lhcb-rrb-status-2007-10"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Muon station M4",
       "role": "muon_system",
       "shape": "box",
@@ -875,6 +959,18 @@
         }
       },
       "id": "m5",
+      "installed": {
+        "confidence": "derived",
+        "date": "2007-10",
+        "display": "by October 2007",
+        "locator": "section 2.8, Muon",
+        "note": "The report of 11 October 2007 reports the chambers as installed, all but 20 defective ones; it gives no date of completion.",
+        "quote": "All of the Multi-Wire Proportional Chambers (MWPCs) for M2 to M5 have been installed, except for 20 which were found to be defective",
+        "sources": [
+          "src:lhcb-rrb-status-2007-10"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Muon station M5",
       "role": "muon_system",
       "shape": "box",

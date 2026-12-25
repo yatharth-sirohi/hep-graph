@@ -18,8 +18,8 @@ from hepgraph.atlas import load, models
 ROOT = Path(__file__).resolve().parent.parent
 MODULE = ROOT / "static" / "atlas" / "js" / "views" / "model-timelapse.js"
 NODE = shutil.which("node")
-DATED = ("alice", "atlas", "cms", "icecube", "juno")
-TOO_FEW = ("icetop", "lhcb", "pierre-auger-observatory")
+DATED = ("alice", "atlas", "cms", "icecube", "juno", "katrin", "lhcb")
+TOO_FEW = ("icetop", "pierre-auger-observatory")
 
 
 @pytest.fixture(scope="module")
@@ -90,6 +90,29 @@ def test_icecube_counts_strings_season_by_season(bundles):
     assert [s["count"] for s in count["steps"]] == [1, 9, 22, 40, 59, 79, 86]
     assert [s["month"] for s in count["steps"]] == [
         "2005-02", "2006-02", "2007-02", "2008-02", "2009-02", "2010-02", "2010-12"]
+
+
+def test_a_part_only_reported_as_in_is_dated_by_that_report(bundles):
+    lhcb = {l["id"]: l["installed"] for l in dated(bundles["lhcb"])}
+    assert {i: d["month"] for i, d in lhcb.items()} == {
+        "magnet": "2004-11", "ecal": "2005-11", "hcal": "2005-11", "velo-vessel": "2007-04",
+        "spd-ps": "2007-10", "m2": "2007-10", "m3": "2007-10", "m4": "2007-10", "m5": "2007-10"}
+    for ident in set(lhcb) - {"magnet"}:       # no source gives the day these went in
+        assert lhcb[ident]["text"].startswith("by ") and lhcb[ident]["note"], ident
+        assert _layer(record("lhcb"), ident)["installed"]["confidence"] == "derived", ident
+
+
+def test_katrin_dates_four_parts_and_leaves_the_air_coils_undated(bundles):
+    katrin = {l["id"]: l["installed"] for l in dated(bundles["katrin"])}
+    assert {i: d["month"] for i, d in katrin.items()} == {
+        "detector-magnet": "2011-08", "main-spectrometer": "2012-08",
+        "pinch-magnet": "2015-12", "source-tube": "2016-10"}
+    assert "replacement" in katrin["pinch-magnet"]["note"]
+
+
+def test_the_limits_line_explains_by_only_where_a_date_reads_by():
+    code = MODULE.read_text(encoding="utf-8")
+    assert "l.installed.text.startsWith('by ')" in code and "it may have gone in earlier" in code
 
 
 def _layer(rec, ident):

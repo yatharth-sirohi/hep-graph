@@ -143,6 +143,8 @@ export function createTimelapse({ bundle, loadSources, reducedMotion, onChange, 
     return { step, element };
   }); };
   const undated = bundle.layers.filter((l) => !l.installed);
+  const reported = datedLayers(bundle).some((l) => l.installed.text.startsWith('by '))
+    ? ' A date that reads “by” a month comes from a report saying the part was already in: it may have gone in earlier.' : '';
   // Under the picture, so that what moves and what moves it are seen together.
   const transport = h('div', { class: 'm3-transport', id: 'm3-transport', hidden: true }, [
     now,
@@ -158,7 +160,7 @@ export function createTimelapse({ bundle, loadSources, reducedMotion, onChange, 
     h('p', { class: 'm3-note', id: 'm3-timelapse-limits' },
       'A simplified picture: each part appears, finished and in its final place, in the month its source '
       + 'gives for putting it in or finishing it; how it was carried and assembled is not drawn. Parts under "not drawn" are '
-      + `left out.${tallies.length ? ' The picture adds a group once all of it is in. Which units went in '
+      + `left out.${reported}${tallies.length ? ' The picture adds a group once all of it is in. Which units went in '
         + 'first is not drawn from data: the marks count them and are not positions.' : ''}`),
     list,
     undated.length ? h('p', { class: 'm3-note', id: 'm3-undated' },

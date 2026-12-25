@@ -110,6 +110,17 @@
         }
       },
       "id": "source-tube",
+      "installed": {
+        "confidence": "verified",
+        "date": "2016-10",
+        "locator": "section 1",
+        "note": "The date is that of the whole chain of magnets and beam tube sections, which the source tube is part of.",
+        "quote": "The installation of the complete chain of the magnets, with all beam tube sections, was finished in October, 2016.",
+        "sources": [
+          "src:katrin-superconducting-magnets-2018"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Tritium source tube",
       "role": "target_volume",
       "shape": "tube",
@@ -142,6 +153,18 @@
       },
       "form": "cylinder",
       "id": "main-spectrometer",
+      "installed": {
+        "confidence": "derived",
+        "date": "2012-08",
+        "display": "summer 2012",
+        "locator": "section 5.1",
+        "note": "A season is entered as its last month. The date is when the vessel was first operated: its inner fittings went in during the four years before.",
+        "quote": "Commissioning of the Main Spectrometer vacuum system started in summer 2012",
+        "sources": [
+          "src:katrin-main-spectrometer-vacuum-2016"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "length_is": "unstated",
       "name": "Main spectrometer vessel",
       "role": "cryostat",
@@ -1310,6 +1333,17 @@
         }
       },
       "id": "pinch-magnet",
+      "installed": {
+        "confidence": "verified",
+        "date": "2015",
+        "locator": "section 3.8.1",
+        "note": "This is the replacement magnet now in the beam line; the first one came with the detector system in 2011.",
+        "quote": "The new Pinch magnet was successfully commissioned in 2015 and operates according to specification.",
+        "sources": [
+          "src:katrin-superconducting-magnets-2018"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Pinch magnet coil",
       "role": "magnet",
       "shape": "tube",
@@ -1382,6 +1416,18 @@
         }
       },
       "id": "detector-magnet",
+      "installed": {
+        "confidence": "derived",
+        "date": "2011-08",
+        "display": "summer 2011",
+        "locator": "section 1",
+        "note": "A season is entered as its last month. The sentence is about the focal-plane detector system, one of whose two superconducting magnets this is.",
+        "quote": "This system was constructed and commissioned at the University of Washington in Seattle, USA, prior to installation in Karlsruhe in summer 2011.",
+        "sources": [
+          "src:katrin-focal-plane-detector-paper-2015"
+        ],
+        "verified_at": "2026-12-22"
+      },
       "name": "Detector magnet coil",
       "role": "magnet",
       "shape": "tube",
