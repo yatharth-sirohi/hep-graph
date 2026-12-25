@@ -2224,14 +2224,15 @@ def _is_budget(record: dict) -> bool:
 def _budget(record: dict, atlas) -> _Reader:
     """A45: `error-budget.json`.  It points at measured values of the plots: the sets the page
     offers, the statistical and systematic parts a paper prints for a value whose record holds
-    only the total, and the largest systematic source a paper names."""
+    only the total, the largest systematic source a paper names, and what a paper that prints
+    no parts says of its total in words."""
     reader = _Reader.__new__(_Reader)
     reader.problems, reader.sourced = [], []
-    sets, splits, named = record.get('sets'), record.get('splits'), record.get('named')
+    sets, splits, named, remarks = (record.get(k) for k in ('sets', 'splits', 'named', 'remarks'))
     if record.get('schema') != SCHEMA or record.get('slug') != BUDGET_SLUG or not isinstance(sets, dict) \
-            or not sets or not isinstance(splits, list) or not isinstance(named, list):
+            or not sets or not all(isinstance(rows, list) for rows in (splits, named, remarks)):
         reader.error('model-type', (), 'the error budget file needs `schema`, `slug` "error-budget", `sets`, '
-                     '`splits` and `named`')
+                     '`splits`, `named` and `remarks`')
         return reader
     points = {f'{name}#{p.get("key")}': (row, p) for name, row in atlas.measurements.items()
               for p in row.get('points') or []}
@@ -2282,12 +2283,17 @@ def _budget(record: dict, atlas) -> _Reader:
                 if abs(whole - own['total'][side]) > BUDGET_TOLERANCE * own['total'][side]:
                     reader.error('model-budget', tokens, f'the parts make {whole:g} in quadrature, the record\u2019s '
                                  f'total is {own["total"][side]:g}')
-    for index, row in enumerate(named):
-        tokens = ('named', index)
-        if reader.cited(row, tokens):
-            measured(row.get('point'), tokens)
+    for field, rows in (('named', named), ('remarks', remarks)):
+        for index, row in enumerate(rows):
+            tokens = (field, index)
+            if not reader.cited(row, tokens):
+                continue
+            _, point = measured(row.get('point'), tokens)
             if not _text(row.get('name')):
-                reader.error('model-type', tokens, 'a source of uncertainty needs a `name`')
+                reader.error('model-type', tokens, 'needs a `name`: what the quote says, in a few words')
+            if field == 'remarks' and point is not None and (row['point'] in seen or any(
+                    u.get('type') != 'total' for u in point.get('uncertainties') or [])):
+                reader.error('model-budget', tokens, 'a remark is for a value with no parts printed; this one has them')
     return reader
 
 

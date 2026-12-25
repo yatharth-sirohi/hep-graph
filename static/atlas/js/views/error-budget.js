@@ -34,7 +34,7 @@ const paperLinks = (paper) => [
 ].filter(Boolean).flatMap((link, i) => (i ? [' · ', link] : [link]));
 
 const SHARE = (share) => `${Math.round(share * 100)}%`;
-const factorText = (k) => (k >= 10 ? String(Math.round(k)) : number(Number(k.toPrecision(2))));
+const factorText = (k) => number(k);
 
 /** One mark of a part: a shape of its own, so that colour is not the only cue. */
 function mark(type, x, y, r = 5) {
@@ -246,7 +246,7 @@ export async function mount(ctx) {
     ['Parts given', rows.filter(canProject)], ['Only a total given', rows.filter((r) => !canProject(r))],
   ].filter(([, list]) => list.length).map(([label, list]) => h('optgroup', { label },
     list.map((r) => h('option', { value: r.key }, `${r.short}${r.point.definition && rows.filter((o) => o.short === r.short).length > 1 ? `: ${r.point.definition}` : ''}`)))));
-  const dataInput = h('input', { type: 'range', id: 'eb-data', min: '-1', max: '2', step: '0.05' });
+  const dataInput = h('input', { type: 'range', id: 'eb-data', min: '-1', max: '2', step: '0.05', 'aria-describedby': 'eb-assumes' });
   const dataOut = h('output', { for: 'eb-data', id: 'eb-data-value' });
   const systInput = h('input', { type: 'range', id: 'eb-syst', min: '0', max: '150', step: '5' });
   const systOut = h('output', { for: 'eb-syst', id: 'eb-syst-value' });
@@ -254,8 +254,9 @@ export async function mount(ctx) {
   const reset = h('button', { type: 'button', class: 'text-btn', id: 'eb-reset' }, 'Published case');
   const controls = h('div', { class: 'eb-controls' }, [
     h('p', {}, [h('label', { for: 'eb-result' }, 'Result'), select]),
-    h('p', {}, [h('label', { for: 'eb-data' }, 'Amount of data'), dataInput, dataOut]),
-    h('p', {}, [h('label', { for: 'eb-syst' }, 'Experimental systematic part'), systInput, systOut]),
+    h('p', {}, [h('label', { for: 'eb-data' }, 'Amount of data'), dataInput, dataOut,
+      h('span', { class: 'eb-sub', id: 'eb-assumes' }, 'Assumes only the statistical part changes, as 1/√data; every other part stays fixed. Real systematic parts often shrink too.')]),
+    h('p', {}, [h('label', { for: 'eb-syst' }, 'Systematic part'), systInput, systOut]),
     h('p', { class: 'eb-check' }, [h('label', {}, [apartInput, ' Error bars apart']), reset]),
   ]);
 
@@ -322,7 +323,7 @@ export async function mount(ctx) {
       ...(rows.some((r) => r.parts.theory) ? [{ label: 'Theory or modelling', cell: (r) => cell(r.parts.theory) || '—' }] : []),
       ...(rows.some((r) => r.parts.other) ? [{ label: 'Other', cell: (r) => cell(r.parts.other) || '—' }] : []),
       { label: 'Total', cell: (r) => (r.total ? [cell(r.total), r.totalFrom === 'quadrature' ? h('span', { class: 'eb-sub' }, 'added in quadrature') : null] : 'none given') },
-      { label: 'Larger part', cell: (r) => (canProject(r) ? { stat: 'statistical', rest: 'the rest', equal: 'equal' }[larger(r.parts)] : 'the paper read gives no split') },
+      { label: 'Larger part', cell: (r) => (canProject(r) ? { stat: 'statistical', rest: 'the rest', equal: 'equal' }[larger(r.parts)] : r.remark ? `in words only: ${r.remark.name}` : 'no statistical and systematic split in the paper read') },
       { label: 'Paper', cell: (r) => paperLinks(r.paper) },
     ],
     rows,
@@ -350,7 +351,7 @@ export async function mount(ctx) {
 
   host.method.append(
     h('p', {}, 'total = √( stat² / k + (s · syst)² + theory² + other² )'),
-    h('p', {}, 'In words: independent parts add as the squares of their sizes. k is the data as a multiple of the published sample, and only the statistical part falls as 1/√k (it comes from counting events). s scales the experimental systematic part. Each side of an asymmetric bar is worked out on its own.'),
+    h('p', {}, 'In words: independent parts add as the squares of their sizes. k is the data as a multiple of the published sample, and only the statistical part falls as 1/√k (it comes from counting events). s scales the part the paper calls systematic, which for many results includes modelling. Each side of an asymmetric bar is worked out on its own.'),
     h('p', {}, ['The rule for combining uncertainties is set out in the Particle Data Group’s review of statistics, ', external('https://pdg.lbl.gov/2024/reviews/rpp2024-rev-statistics.pdf', 'PDG, Statistics (2024)'), '.']),
   );
 
@@ -372,7 +373,7 @@ export async function mount(ctx) {
     sources.push(h('p', { class: 'eb-number', id: 'eb-published' }, publishedText(row)));
     let reading;
     if (!canProject(row)) {
-      reading = row.total ? `The whole ${barText(row.total)} ${unit} is one bar: the paper read gives no split, so nothing here can say what more data would do.`
+      reading = row.total ? `The whole ${barText(row.total)} ${unit} is one bar: ${row.remark ? 'the paper prints no parts that could be scaled, but says something in words (below).' : 'the paper read gives no split into statistical and systematic parts, so nothing here can say what more data would do.'}`
         : 'The paper read gives no uncertainty for this number.';
     } else {
       const which = larger(row.parts);
@@ -385,6 +386,11 @@ export async function mount(ctx) {
       h('p', { id: 'eb-reading' }, reading),
       quote('What the paper says', row.point.quote, row.point.locator),
       row.splitFrom === 'budget' ? quote('Where the paper prints the parts', row.split.quote, row.split.locator) : null,
+      row.splitFrom === 'budget' && row.split.note ? h('p', { class: 'eb-sub', id: 'eb-note' }, row.split.note) : null,
+      row.remark ? h('div', { id: 'eb-remark' }, [
+        h('p', {}, [h('strong', {}, 'What the paper says of its total: '), row.remark.name]),
+        quote('In the paper’s words', row.remark.quote, row.remark.locator),
+      ]) : null,
       row.named ? h('div', { id: 'eb-named' }, [
         h('p', {}, [h('strong', {}, 'Largest systematic source the paper names: '), row.named.name]),
         quote('In the paper’s words', row.named.quote, row.named.locator),
@@ -423,7 +429,7 @@ export async function mount(ctx) {
         ['Total, added in quadrature', `${barText(at.total)} ${unit}`, 'eb-out-total'],
         ['Statistical share of the variance', SHARE(statShare(at)), 'eb-out-share'],
         ['Data at which the statistical part equals the rest', Number.isFinite(cross.factor) ? `${factorText(cross.factor)} × published` : 'never: nothing else is left', 'eb-out-cross'],
-        ['Floor that more data cannot pass', `${barText(cross.floor)} ${unit}`, 'eb-out-limit'],
+        ['Floor, if only the statistical part shrinks', `${barText(cross.floor)} ${unit}`, 'eb-out-limit'],
       ];
       outputs.append(...entries.map(([name, value, id]) => h('div', {}, [h('dt', {}, name), h('dd', { id }, value)])));
     }
@@ -432,7 +438,7 @@ export async function mount(ctx) {
     historyBox.replaceChildren(historyFigure(width, rows, row, apart, choose));
     const used = new Set(rows.flatMap((r) => Object.keys(r.parts)));
     legend.replaceChildren(...(apart ? PARTS.filter((t) => used.has(t)).map((t) => swatch(t, PART_NAMES[t])) : []),
-      swatch('total', apart ? 'Only a total: the paper read gives no split' : 'Total'));
+      swatch('total', apart ? 'Only a total: no parts printed' : 'Total'));
     for (const tr of table.querySelectorAll('tr[data-id]')) tr.classList.toggle('is-chosen', tr.dataset.id === key);
   }
 

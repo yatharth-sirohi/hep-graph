@@ -39,6 +39,7 @@ export const resultKey = (id) => String(id).replace('#', '.');
 export function buildRows(set, bundles, data) {
   const splits = new Map(data.splits.map((row) => [row.point, row]));
   const named = new Map(data.named.map((row) => [row.point, row]));
+  const remarks = new Map(data.remarks.map((row) => [row.point, row]));
   const rows = [];
   for (const bundle of bundles) {
     for (const panel of bundle.panels.filter((p) => set.panels.includes(p.id) && p.points)) {
@@ -67,7 +68,7 @@ export function buildRows(set, bundles, data) {
           id: point.id, key: resultKey(point.id), name: paper.label || paper.short_label, short: paper.short_label || paper.label,
           experiment: paper.experiment_text, date: paper.date, year: point.year, unit: set.unit,
           value: tidy(point.value * factor), parts, splitFrom, total, totalFrom,
-          point, paper, panel, split, named: named.get(point.id) || null,
+          point, paper, panel, split, named: named.get(point.id) || null, remark: remarks.get(point.id) || null,
           superseded: !!point.superseded_by,
         });
       }
@@ -136,7 +137,8 @@ export function curve(row, s = 1, steps = 60) {
 
 export const CSV_HEADER = ['row', 'id', 'name', 'first_public', 'unit', 'value',
   ...[...PARTS, 'total'].flatMap((t) => [`${t}_minus`, `${t}_plus`]), 'total_from', 'split_from',
-  'data_factor', 'systematic_factor', 'quote', 'locator', 'split_quote', 'split_locator',
+  'data_factor', 'systematic_factor', 'quote', 'locator', 'split_quote', 'split_locator', 'split_note',
+  'said_of_the_total', 'said_of_the_total_quote', 'said_of_the_total_locator',
   'largest_systematic', 'largest_systematic_quote', 'largest_systematic_locator', 'source_ids', 'arxiv', 'doi', 'paper'];
 
 function csvRow(cells) { return CSV_HEADER.map((key) => cells[key] ?? ''); }
@@ -157,9 +159,10 @@ export function csvRows(rows, chosen, k, s) {
     row: 'published', id: r.id, name: r.name, first_public: r.date, unit: r.unit, value: r.value,
     ...bars(r.parts, r.total), total_from: r.totalFrom, split_from: r.splitFrom || 'none given by the paper read',
     quote: r.point.quote, locator: r.point.locator, split_quote: r.splitFrom === 'budget' ? r.split.quote : '',
-    split_locator: r.splitFrom === 'budget' ? r.split.locator : '', largest_systematic: r.named?.name,
+    split_locator: r.splitFrom === 'budget' ? r.split.locator : '', split_note: r.splitFrom === 'budget' ? r.split.note : '',
+    said_of_the_total: r.remark?.name, said_of_the_total_quote: r.remark?.quote, said_of_the_total_locator: r.remark?.locator, largest_systematic: r.named?.name,
     largest_systematic_quote: r.named?.quote, largest_systematic_locator: r.named?.locator,
-    source_ids: [...new Set([...(r.point.sources || []), ...(r.split?.sources || []), ...(r.named?.sources || [])])].join(' '),
+    source_ids: [...new Set([...(r.point.sources || []), ...(r.split?.sources || []), ...(r.named?.sources || []), ...(r.remark?.sources || [])])].join(' '),
     arxiv: r.paper.paper?.arxiv, doi: r.paper.paper?.doi, paper: r.paper.paper?.title,
   }))];
 }

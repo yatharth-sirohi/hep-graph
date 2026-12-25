@@ -117,6 +117,8 @@ def test_only_the_statistical_part_falls_with_more_data(out) -> None:
     # A theory part does not fall either: ATLAS 2017 W, stat 7, syst 11, modelling 14.
     w = rows(out, "w-mass")["atlas-2017-w-mass#mw"]
     assert w["four"]["total"]["plus"] == pytest.approx(math.sqrt(3.5 ** 2 + 11 ** 2 + 14 ** 2))
+    # and the systematic slider leaves it alone: 11 goes, 14 stays.
+    assert w["none"]["theory"]["plus"] == 14 and w["none"]["total"]["plus"] == pytest.approx(math.hypot(3.5, 14))
 
 
 def test_an_asymmetric_bar_stays_asymmetric(out) -> None:
@@ -137,9 +139,12 @@ def test_a_total_is_never_a_part_and_a_missing_split_stays_whole(out) -> None:
             if not row["parts"]:
                 assert row["published"] is None
     assert out["twice"]["stat"] == {"minus": 0.09, "plus": 0.09}
-    whole = rows(out, "higgs-mass")["atlas-2018-higgs-mass#mh"]  # the combination prints no systematic part
-    assert whole["splitFrom"] is None and whole["total"] == {"minus": 0.24, "plus": 0.24} and whole["four"] is None
     w = rows(out, "w-mass")
+    whole = w["lhc-tevatron-2023-w-mass#mw"]
+    assert whole["splitFrom"] is None and whole["total"] == {"minus": 11.5, "plus": 11.5} and whole["four"] is None
+    # The likelihood fit's total stays the printed 0.24; the parts are the paper's second method.
+    both = rows(out, "higgs-mass")["atlas-2018-higgs-mass#mh"]
+    assert both["total"] == {"minus": 0.24, "plus": 0.24} and both["published"]["total"]["plus"] == pytest.approx(math.hypot(0.19, 0.13))
     assert w["d0-2012-w-mass#mw"]["parts"]["syst"]["plus"] == 20  # printed in GeV, shown in MeV
     assert w["ua1-1989-w-mass#mw-e"]["value"] == 82700 and w["ua1-1989-w-mass#mw-e"]["parts"]["syst"]["plus"] == 2700
 
@@ -163,6 +168,22 @@ def test_the_csv_holds_the_inputs_the_outputs_and_every_published_value(out) -> 
     assert cms["total_from"] == "printed" and cms["total_plus"] == "0.14"
     assert found["bibtex"].count("@") == len({r["id"].split("#")[0] for r in found["rows"]})
     assert "arXiv:2308.04775" in found["citation"]
+
+
+def test_what_a_paper_says_in_words_is_kept_with_its_quote(out, atlas) -> None:
+    found = out["sets"]["theta13"]
+    table = {r["id"]: r for r in csv.DictReader(io.StringIO("\n".join(
+        line for line in found["csv"].lstrip("\ufeff").splitlines() if not line.startswith("#")))) if r["row"] == "published"}
+    for remark in FILE["remarks"]:
+        row = table[remark["point"]]
+        assert row["said_of_the_total"] == remark["name"] and row["said_of_the_total_quote"] == remark["quote"]
+        assert row["stat_plus"] == "" and row["total_from"] == "printed"
+    split = copy.deepcopy(FILE)                 # a value with parts needs no remark
+    split["remarks"].append({**copy.deepcopy(FILE["remarks"][0]), "point": "cms-2020-higgs-mass#mh"})
+    assert any("this one has them" in m for _, m in findings(atlas, split))
+    own = copy.deepcopy(FILE)
+    own["remarks"].append({**copy.deepcopy(FILE["remarks"][0]), "point": "atlas-2023-higgs-mass#mh"})
+    assert any("this one has them" in m for _, m in findings(atlas, own))
 
 
 def context(atlas):

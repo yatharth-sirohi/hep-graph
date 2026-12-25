@@ -46,12 +46,12 @@
     },
     {
       "confidence": "verified",
-      "locator": "arXiv:2308.04775, Run 2 H → ZZ* → 4ℓ result",
+      "locator": "arXiv:2308.04775, the later combination paper, H → ZZ* → 4ℓ input",
       "name": "In its Run 2 input: muon momentum scale, resolution and sagitta bias correction (28 MeV)",
       "point": "atlas-2022-four-lepton-higgs-mass#mh",
       "quote": "The dominant sources of systematic uncertainty on the measurement are the uncertainties in the muon momentum scale, resolution and sagitta bias correction (28 MeV)",
       "sources": [
-        "src:plots-atlas-2022"
+        "src:plots-atlas-2023"
       ],
       "verified_at": "2026-12-22"
     },
@@ -111,6 +111,85 @@
       "verified_at": "2026-12-22"
     }
   ],
+  "remarks": [
+    {
+      "confidence": "verified",
+      "locator": "arXiv:1310.6732, results",
+      "name": "Mostly statistical",
+      "point": "daya-bay-2013-mixing#theta13",
+      "quote": "The total uncertainty on both oscillation parameters is dominated by statistics.",
+      "sources": [
+        "src:plots-daya-bay-2013"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "locator": "arXiv:1406.6468, summary",
+      "name": "Mostly statistical",
+      "point": "daya-bay-2014-hydrogen-mixing#theta13-h",
+      "quote": "Currently both the nH and nGd [6] uncertainties are statistics-dominated.",
+      "sources": [
+        "src:plots-daya-bay-2014"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "locator": "arXiv:1505.03456, results",
+      "name": "Mostly statistical",
+      "point": "daya-bay-2015-mixing#theta13",
+      "quote": "are dominated by statistics.",
+      "sources": [
+        "src:plots-daya-bay-2015"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "locator": "arXiv:1603.03549, text introducing Table IV",
+      "name": "Statistical part the largest single one",
+      "point": "daya-bay-2016-hydrogen-mixing#theta13-h",
+      "quote": "The statistical uncertainty is the largest individual component.",
+      "sources": [
+        "src:plots-daya-bay-2016-2"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "locator": "arXiv:1809.02261, oscillation results",
+      "name": "Statistics contribute 60% of the total",
+      "point": "daya-bay-2018-mixing#theta13",
+      "quote": "Statistics contribute 60% (50%) to the total uncertainty in the sin2 2θ13 (∆m2ee ) measurement.",
+      "sources": [
+        "src:plots-daya-bay-2018"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "locator": "arXiv:2406.01007, results",
+      "name": "Statistical part about 47% of the total",
+      "point": "daya-bay-2024-mixing#theta13-h",
+      "quote": "The statistical uncertainty of sin2 2θ13 and ∆m2ee accounts for about 47% and 64% of their total uncertainties, respectively.",
+      "sources": [
+        "src:plots-daya-bay-2024"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "locator": "arXiv:1901.09445, result of the fit",
+      "name": "Mostly systematic: the statistical precision is 0.005",
+      "point": "double-chooz-2019-mixing#theta13",
+      "quote": "The statistical precision is 0.005, so systematics largely dominate.",
+      "sources": [
+        "src:plots-double-chooz-2019"
+      ],
+      "verified_at": "2026-12-22"
+    }
+  ],
   "schema": "hep-atlas/0.2",
   "sets": {
     "higgs-mass": {
@@ -153,7 +232,7 @@
     {
       "confidence": "verified",
       "locator": "arXiv:1307.1427, section on mass and production strength",
-      "note": "The text layer of the PDF gives the raised +0.5 of the systematic part before the value.",
+      "note": "The PDF’s text puts the raised and lowered numbers out of order; they are put in order here.",
       "parts": [
         {
           "as_written": "+0.6 −0.5",
@@ -172,6 +251,31 @@
       "quote": "124.3+0.6 −0.5 (stat) +0.5 −0.3 (sys) GeV",
       "sources": [
         "src:plots-atlas-2013"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "locator": "arXiv:1806.00242, combination of the Run 1 and Run 2 results, the alternative method (BLUE)",
+      "note": "These parts are from the paper’s second method (a weighted average), whose total is ± 0.23 GeV. Its main result, a likelihood fit, gives ± 0.24 GeV.",
+      "parts": [
+        {
+          "as_written": "0.19",
+          "minus": 0.19,
+          "plus": 0.19,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.13",
+          "minus": 0.13,
+          "plus": 0.13,
+          "type": "syst"
+        }
+      ],
+      "point": "atlas-2018-higgs-mass#mh",
+      "quote": "mH = 124.97 ± 0.23 GeV = 124.97 ± 0.19 (stat) ± 0.13 (syst) GeV",
+      "sources": [
+        "src:plots-atlas-2018"
       ],
       "verified_at": "2026-12-22"
     },
@@ -321,7 +425,7 @@
     },
     {
       "confidence": "verified",
-      "locator": "arXiv:2412.13872, appendix, fit to (pT, η, q)",
+      "locator": "arXiv:2412.13872, section 5.3, Measurement of the W boson mass",
       "parts": [
         {
           "as_written": "2.4",

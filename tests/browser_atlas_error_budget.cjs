@@ -61,6 +61,7 @@ const ROUTE = '/atlas/view/error-budget/higgs-mass';
     assert.equal(await page.locator('#eb-badge').isVisible(), false);
     for (const key of ['eb1', 'eb2', 'eb3', 'eb4']) assert.equal(await param(page, key), null);
     assert.match(await text(page, '#eb-named'), /Largest systematic source/);
+    assert.match(await text(page, '#eb-assumes'), /only the statistical part changes/);
   });
 
   await record('keyboard only: more data and no systematic, and the address keeps it', async (open) => {
@@ -87,14 +88,17 @@ const ROUTE = '/atlas/view/error-budget/higgs-mass';
   });
 
   await record('a result with no split keeps its bar whole and says why', async (open) => {
-    const page = await open('?eb1=atlas-2018-higgs-mass.mh');
+    const page = await open('?eb1=lhc-tevatron-2023-w-mass.mw', DESKTOP, '/atlas/view/error-budget/w-mass');
     assert.equal(await page.locator('#eb-data').isDisabled(), true);
     assert.equal(await page.locator('.eb-bars rect.eb-bar').count(), 1);
     assert.match(await text(page, '#eb-reading'), /gives no split/);
-    await page.selectOption('#eb-result', 'cms-2020-higgs-mass.mh');
+    await page.selectOption('#eb-result', 'cms-2024-w-mass.mw');
     assert.match(await text(page, '#eb-chosen'), /Where the paper prints the parts/);
-    assert.equal(await param(page, 'eb1'), 'cms-2020-higgs-mass.mh');
+    assert.equal(await param(page, 'eb1'), 'cms-2024-w-mass.mw');
     assert.equal(await page.locator('#eb-data').isDisabled(), false);
+    const words = await open('?eb1=double-chooz-2019-mixing.theta13', DESKTOP, '/atlas/view/error-budget/theta13');
+    assert.match(await text(words, '#eb-remark'), /the statistical precision is 0\.005/);
+    assert.doesNotMatch(await text(words, '#eb-reading'), /gives no split/);
   });
 
   await record('the three sets, and the plot pages lead here', async (open) => {
