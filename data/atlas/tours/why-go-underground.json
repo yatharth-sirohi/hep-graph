@@ -12,7 +12,8 @@
     "src:lz-official-site",
     "src:lz-official-site-press",
     "src:lz-prl-ws2024-2025",
-    "src:shaft-ride-pdg-2022-cosmic-rays"
+    "src:shaft-ride-pdg-2022-cosmic-rays",
+    "src:topic-nucleon-decay-superk-2020-p-to-epi0-mupi0"
   ],
   "steps": [
     {
@@ -247,7 +248,12 @@
           "ref": "result:lz-ws2024-wimp-search-2024"
         },
         {
-          "covers": "This plot sets its limits on dark matter particles beside those of XENONnT and PandaX-4T",
+          "covers": "This plot sets its limits on dark matter particles beside those of XENONnT",
+          "field": "claim",
+          "ref": "result:xenonnt-wimp-search-sr0-sr1-2025"
+        },
+        {
+          "covers": "PandaX-4T",
           "field": "claim",
           "ref": "result:pandax-4t-wimp-search-run0-run1-2024"
         }
@@ -296,7 +302,7 @@
             "verified_at": "2026-12-22"
           }
         ],
-        "prompt": "A limit on this plot is a curve. Does a point above the LZ curve, at 40 GeV/c², survive LZ’s 2024 result?"
+        "prompt": "Look at the curve for LZ’s 2024 result. Does a point above it, at 40 GeV/c², survive that result?"
       },
       "text": "LZ reported results from 4.2 tonne-years of exposure. This plot sets its limits on dark matter particles beside those of XENONnT and PandaX-4T.",
       "title": "What the quiet buys",
@@ -308,18 +314,23 @@
     {
       "claims": [
         {
-          "covers": "Underground detectors also wait for protons to decay",
-          "field": "claim",
-          "ref": "result:soudan-2-nucleon-decay-lepton-k0-limits-1999"
+          "covers": "Super-Kamiokande also waits for protons to decay, which has not yet been seen",
+          "field": "physics_goals.2",
+          "ref": "experiment:super-kamiokande"
         },
         {
-          "covers": "reported lower limits on how long a proton lives",
-          "field": "claim",
-          "ref": "result:soudan-2-nucleon-decay-lepton-k0-limits-1999"
+          "confidence": "verified",
+          "covers": "If every proton decayed the way this plot shows, they would last at least 2.4 × 10³⁴ years on average",
+          "locator": "arXiv:2010.16098, abstract",
+          "quote": "$τ/B(p\\to e^+π^0) > 2.4 \\times 10^{34}$ years and $τ/B(p\\to μ^+π^0) > 1.6 \\times 10^{34}$ years at 90% confidence level.",
+          "sources": [
+            "src:topic-nucleon-decay-superk-2020-p-to-epi0-mupi0"
+          ],
+          "verified_at": "2026-12-22"
         }
       ],
       "id": "proton",
-      "text": "Underground detectors also wait for protons to decay. One in the Soudan mine reported lower limits on how long a proton lives.",
+      "text": "Super-Kamiokande also waits for protons to decay, which has not yet been seen. If every proton decayed the way this plot shows, they would last at least 2.4 × 10³⁴ years on average.",
       "title": "Waiting for a proton to die",
       "view": {
         "arg": "proton-decay/e-pi0",
@@ -329,14 +340,14 @@
     {
       "claims": [
         {
-          "covers": "Now ride down to Gran Sasso, where the rock overhead equals 3800 m of water",
+          "covers": "Next, see Gran Sasso, where the rock overhead equals 3800 m of water",
           "field": "depth_mwe",
           "ref": "site:lngs-hall-a"
         }
       ],
       "id": "explore",
-      "text": "Now ride down to Gran Sasso, where the rock overhead equals 3800 m of water, then pick another laboratory and compare.",
-      "title": "Ride another shaft",
+      "text": "Next, see Gran Sasso, where the rock overhead equals 3800 m of water, then pick another laboratory and compare.",
+      "title": "Compare another laboratory",
       "view": {
         "arg": "lngs-hall-a",
         "name": "shaft"
