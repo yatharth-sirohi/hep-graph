@@ -15,13 +15,49 @@
     {
       "dims": {
         "height": {
-          "from_spec": "height"
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 5 cm",
+          "locator": "arXiv:hep-ex/0207047, section on the apparatus",
+          "note": "Sensitive area of each pixel plane of the telescope.",
+          "quote": "each of them with a sensitive area of about 5 × 5 cm2",
+          "sources": [
+            "src:na57-lambda-xi-arxiv-2002"
+          ],
+          "unit": "cm",
+          "value": 5,
+          "verified_at": "2026-12-22"
         },
         "length": {
-          "from_spec": "length"
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "30 cm",
+          "locator": "arXiv:hep-ex/0207047, section on the apparatus",
+          "note": "Length of the pixel telescope.",
+          "quote": "The 30cm long telescope is placed inside a 1.4 T magnetic field",
+          "sources": [
+            "src:na57-lambda-xi-arxiv-2002"
+          ],
+          "unit": "cm",
+          "value": 30,
+          "verified_at": "2026-12-22"
         },
         "width": {
-          "from_spec": "width"
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 5 cm",
+          "locator": "arXiv:hep-ex/0207047, section on the apparatus",
+          "note": "Sensitive area of each pixel plane of the telescope.",
+          "quote": "each of them with a sensitive area of about 5 × 5 cm2",
+          "sources": [
+            "src:na57-lambda-xi-arxiv-2002"
+          ],
+          "unit": "cm",
+          "value": 5,
+          "verified_at": "2026-12-22"
         }
       },
       "id": "outline",

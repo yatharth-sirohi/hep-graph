@@ -3,7 +3,7 @@
     "sources": [
       "src:nomad-detector-drift-chambers-2001"
     ],
-    "text": "The space inside NOMAD's dipole magnet. The long side is drawn along the beam, a reading of the printed volume. The magnet itself and detectors outside it are not drawn."
+    "text": "The space inside NOMAD's dipole magnet, with its long side along the beam as in the paper's side view. The magnet itself and the detectors outside it are not drawn."
   },
   "detector_id": "detector:nomad-detector",
   "draws": "main_volume",
@@ -35,7 +35,7 @@
           "dimension": "length",
           "display": "7 m",
           "locator": "arXiv:hep-ex/0104012, section 2.2",
-          "note": "Internal volume of the dipole magnet, printed as 7 × 3.5 × 3.5 m3. The paper names no axis: the long side is taken along the beam.",
+          "note": "Internal volume of the dipole magnet, printed as 7 × 3.5 × 3.5 m3. Which side lies along the beam is not said in words; the side view (Figure 1) shows the long one there.",
           "quote": "It is placed in a dipole magnet of internal volume 7 × 3.5 × 3.5 m3 operated at 0.4 Tesla.",
           "sources": [
             "src:nomad-detector-drift-chambers-2001"
