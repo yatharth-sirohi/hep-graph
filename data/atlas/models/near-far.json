@@ -1,0 +1,957 @@
+{
+  "detectors": [
+    {
+      "hall": "EH1",
+      "id": "AD1",
+      "near": true
+    },
+    {
+      "hall": "EH1",
+      "id": "AD2",
+      "near": true
+    },
+    {
+      "hall": "EH2",
+      "id": "AD3",
+      "near": true
+    },
+    {
+      "hall": "EH3",
+      "id": "AD4",
+      "near": false
+    },
+    {
+      "hall": "EH3",
+      "id": "AD5",
+      "near": false
+    },
+    {
+      "hall": "EH3",
+      "id": "AD6",
+      "near": false
+    }
+  ],
+  "distances": {
+    "EH1": {
+      "confidence": "verified",
+      "locator": "arXiv:1203.1669, Table I, distances (m) to the reactor pairs D1,2, L1,2 and L3,4, row EH1",
+      "note": "",
+      "quote": "EH1 250 1.27 57 364 857 1307",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "m",
+      "values": [
+        364,
+        857,
+        1307
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "EH2": {
+      "confidence": "verified",
+      "locator": "arXiv:1203.1669, Table I, distances (m) to the reactor pairs D1,2, L1,2 and L3,4, row EH2",
+      "note": "",
+      "quote": "EH2 265 0.95 58 1348 480 528",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "m",
+      "values": [
+        1348,
+        480,
+        528
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "EH3": {
+      "confidence": "verified",
+      "locator": "arXiv:1203.1669, Table I, distances (m) to the reactor pairs D1,2, L1,2 and L3,4, row EH3",
+      "note": "",
+      "quote": "EH3 860 0.056 137 1912 1540 1548",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "m",
+      "values": [
+        1912,
+        1540,
+        1548
+      ],
+      "verified_at": "2026-12-22"
+    }
+  },
+  "facts": {
+    "baseline_eh1": {
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "470 m",
+      "locator": "arXiv:1203.1669, abstract",
+      "note": "",
+      "quote": "flux-weighted baseline\n470 m and 576 m",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "m",
+      "value": 470,
+      "verified_at": "2026-12-22"
+    },
+    "baseline_eh2": {
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "576 m",
+      "locator": "arXiv:1203.1669, abstract",
+      "note": "",
+      "quote": "470 m and 576 m",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "m",
+      "value": 576,
+      "verified_at": "2026-12-22"
+    },
+    "baseline_eh3": {
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "1648 m",
+      "locator": "arXiv:1203.1669, abstract",
+      "note": "",
+      "quote": "one far (1648 m)",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "m",
+      "value": 1648,
+      "verified_at": "2026-12-22"
+    },
+    "detector_uncorrelated": {
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "0.2%",
+      "locator": "arXiv:1203.1669, text after eq. (2)",
+      "note": "",
+      "quote": "σd (0.2%) is the uncorrelated detection uncertainty",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "%",
+      "value": 0.2,
+      "verified_at": "2026-12-22"
+    },
+    "dm2_21": {
+      "confidence": "verified",
+      "dimension": "mass_squared",
+      "display": "7.59 × 10⁻⁵ eV²",
+      "locator": "arXiv:1203.1669, reference [29]",
+      "note": "",
+      "quote": "∆m221 = 7.59+0.20\n−0.21 ×10\n−5\neV2",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "eV^2",
+      "value": 7.59e-05,
+      "verified_at": "2026-12-22"
+    },
+    "dm2_31": {
+      "confidence": "verified",
+      "dimension": "mass_squared",
+      "display": "2.32 × 10⁻³ eV²",
+      "locator": "arXiv:1203.1669, reference [29]",
+      "note": "",
+      "quote": "∆m231 = 2.32 × 10−3 eV2",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "eV^2",
+      "value": 0.00232,
+      "verified_at": "2026-12-22"
+    },
+    "electron_mass": {
+      "confidence": "verified",
+      "dimension": "mass_energy",
+      "display": "0.511 MeV/c²",
+      "locator": "PDG 2026, Physical constants, electron mass",
+      "note": "",
+      "quote": "0.510 998 950 69(16) MeV/c2",
+      "sources": [
+        "src:icecube-pdg-constants-2026"
+      ],
+      "unit": "MeV/c^2",
+      "value": 0.51099895069,
+      "verified_at": "2026-12-22"
+    },
+    "fission_fractions": {
+      "confidence": "verified",
+      "locator": "arXiv:1508.04233, Table II, flux-weighted average fission fractions of the near halls (235U, 238U, 239Pu, 241Pu)",
+      "note": "From the later 217-day data set; the 2012 paper does not print its fission fractions.",
+      "quote": "Pu : 241Pu 0.586 : 0.076 : 0.288 : 0.050",
+      "sources": [
+        "src:daya-bay-flux-2015"
+      ],
+      "unit": "",
+      "values": [
+        0.586,
+        0.076,
+        0.288,
+        0.05
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "flux_correlated": {
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "3%",
+      "locator": "arXiv:1203.1669, Table III, correlated reactor uncertainties, \"Combined\"",
+      "note": "The paper’s own fit does not use it: it takes the normalization from the data.",
+      "quote": "3%\nCombined",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "%",
+      "value": 3,
+      "verified_at": "2026-12-22"
+    },
+    "ibd_offset": {
+      "confidence": "verified",
+      "dimension": "energy",
+      "display": "0.78 MeV",
+      "locator": "arXiv:1508.04233, text after eq. (1): the prompt energy of the positron",
+      "note": "Recorded only as a check on the masses below: M_n - M_p - m_e.",
+      "quote": "Eprompt ≃ E + (Mp − Mn − Me ) + 2Me =\nE − 0.78 MeV",
+      "sources": [
+        "src:daya-bay-flux-2015"
+      ],
+      "unit": "MeV",
+      "value": 0.78,
+      "verified_at": "2026-12-22"
+    },
+    "neutron_mass": {
+      "confidence": "verified",
+      "dimension": "mass_energy",
+      "display": "939.565 MeV/c²",
+      "locator": "PDG 2026, Physical constants, neutron mass",
+      "note": "",
+      "quote": "939.565 421 94(48) MeV/c2",
+      "sources": [
+        "src:icecube-pdg-constants-2026"
+      ],
+      "unit": "MeV/c^2",
+      "value": 939.56542194,
+      "verified_at": "2026-12-22"
+    },
+    "phase_constant": {
+      "confidence": "verified",
+      "dimension": "coefficient",
+      "display": "1.267 (Δm² in eV², L in m, E in MeV)",
+      "locator": "arXiv:1203.1669, eq. (1)",
+      "note": "",
+      "quote": "Psur ≈ 1 − sin2 2θ13 sin2 (1.267∆m231 L/E)",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "",
+      "value": 1.267,
+      "verified_at": "2026-12-22"
+    },
+    "proton_mass": {
+      "confidence": "verified",
+      "dimension": "mass_energy",
+      "display": "938.272 MeV/c²",
+      "locator": "PDG 2026, Physical constants, proton mass",
+      "note": "",
+      "quote": "938.272 089 43(29) MeV/c2",
+      "sources": [
+        "src:icecube-pdg-constants-2026"
+      ],
+      "unit": "MeV/c^2",
+      "value": 938.27208943,
+      "verified_at": "2026-12-22"
+    },
+    "published_chi2": {
+      "confidence": "verified",
+      "dimension": "coefficient",
+      "display": "χ²/NDF = 4.26/4",
+      "locator": "arXiv:1203.1669, after eq. (2)",
+      "note": "",
+      "quote": "with a χ2 /NDF of 4.26/4",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "",
+      "value": 4.26,
+      "verified_at": "2026-12-22"
+    },
+    "published_days": {
+      "confidence": "verified",
+      "dimension": "time",
+      "display": "55 days",
+      "locator": "arXiv:1203.1669, abstract",
+      "note": "",
+      "quote": "exposure in 55 days",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "d",
+      "value": 55,
+      "verified_at": "2026-12-22"
+    },
+    "published_ratio": {
+      "confidence": "verified",
+      "dimension": "coefficient",
+      "display": "0.940 ± 0.011 (stat) ± 0.004 (syst)",
+      "locator": "arXiv:1203.1669, abstract",
+      "note": "",
+      "quote": "R = 0.940 ± 0.011(stat) ± 0.004(syst)",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "stat": 0.011,
+      "syst": 0.004,
+      "unit": "",
+      "value": 0.94,
+      "verified_at": "2026-12-22"
+    },
+    "published_significance": {
+      "confidence": "verified",
+      "dimension": "coefficient",
+      "display": "5.2 standard deviations",
+      "locator": "arXiv:1203.1669, abstract",
+      "note": "",
+      "quote": "with a significance of 5.2 standard deviations",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "",
+      "value": 5.2,
+      "verified_at": "2026-12-22"
+    },
+    "published_sin2": {
+      "confidence": "verified",
+      "dimension": "coefficient",
+      "display": "0.092 ± 0.016 (stat) ± 0.005 (syst)",
+      "locator": "arXiv:1203.1669, after eq. (2)",
+      "note": "",
+      "quote": "sin2 2θ13 = 0.092 ± 0.016(stat) ± 0.005(syst)",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "stat": 0.016,
+      "syst": 0.005,
+      "unit": "",
+      "value": 0.092,
+      "verified_at": "2026-12-22"
+    },
+    "reactor_uncorrelated": {
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "0.8%",
+      "locator": "arXiv:1203.1669, text after eq. (2)",
+      "note": "",
+      "quote": "The uncorrelated reactor uncertainty is σr (0.8%)",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "%",
+      "value": 0.8,
+      "verified_at": "2026-12-22"
+    },
+    "sin2_2th12": {
+      "confidence": "verified",
+      "dimension": "coefficient",
+      "display": "0.861",
+      "locator": "arXiv:1203.1669, reference [29]",
+      "note": "",
+      "quote": "sin2 2θ12 = 0.861+0.026",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "",
+      "value": 0.861,
+      "verified_at": "2026-12-22"
+    },
+    "spectrum_end": {
+      "confidence": "verified",
+      "dimension": "energy",
+      "display": "8 MeV",
+      "locator": "arXiv:1101.2663, caption of Figure 1",
+      "note": "",
+      "quote": "vanishes after 8 MeV",
+      "sources": [
+        "src:mueller-reactor-spectra-2011"
+      ],
+      "unit": "MeV",
+      "value": 8,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "schema": "hep-atlas/0.2",
+  "slug": "near-far",
+  "spectrum": {
+    "pu239": [
+      {
+        "confidence": "verified",
+        "dimension": "coefficient",
+        "display": "6.413",
+        "locator": "arXiv:1101.2663, Table VI, k = 239Pu, p = 1",
+        "note": "",
+        "quote": "1 6.413 4.57(-2)",
+        "sources": [
+          "src:mueller-reactor-spectra-2011"
+        ],
+        "unit": "",
+        "value": 6.413,
+        "verified_at": "2026-12-22"
+      },
+      {
+        "confidence": "verified",
+        "dimension": "coefficient",
+        "display": "-7.432",
+        "locator": "arXiv:1101.2663, Table VI, k = 239Pu, p = 2",
+        "note": "",
+        "quote": "2 -7.432 2.85(-2)",
+        "sources": [
+          "src:mueller-reactor-spectra-2011"
+        ],
+        "unit": "",
+        "value": -7.432,
+        "verified_at": "2026-12-22"
+      },
+      {
+        "confidence": "verified",
+        "dimension": "coefficient",
+        "display": "3.535",
+        "locator": "arXiv:1101.2663, Table VI, k = 239Pu, p = 3",
+        "note": "",
+        "quote": "3 3.535 6.44(-3)",
+        "sources": [
+          "src:mueller-reactor-spectra-2011"
+        ],
+        "unit": "",
+        "value": 3.535,
+        "verified_at": "2026-12-22"
+      },
+      {
+        "confidence": "verified",
+        "dimension": "coefficient",
+        "display": "-8.820 x 10^-1",
+        "locator": "arXiv:1101.2663, Table VI, k = 239Pu, p = 4",
+        "note": "",
+        "quote": "4 -8.820(-1) 9.11(-4)",
+        "sources": [
+          "src:mueller-reactor-spectra-2011"
+        ],
+        "unit": "",
+        "value": -0.882,
+        "verified_at": "2026-12-22"
+      },
+      {
+        "confidence": "verified",
+        "dimension": "coefficient",
+        "display": "1.025 x 10^-1",
+        "locator": "arXiv:1101.2663, Table VI, k = 239Pu, p = 5",
+        "note": "",
+        "quote": "5 1.025(-1) 1.38(-4)",
+        "sources": [
+          "src:mueller-reactor-spectra-2011"
+        ],
+        "unit": "",
+        "value": 0.1025,
+        "verified_at": "2026-12-22"
+      },
+      {
+        "confidence": "verified",
+        "dimension": "coefficient",
+        "display": "-4.550 x 10^-3",
+        "locator": "arXiv:1101.2663, Table VI, k = 239Pu, p = 6",
+        "note": "",
+        "quote": "6 -4.550(-3) 1.29(-5)",
+        "sources": [
+          "src:mueller-reactor-spectra-2011"
+        ],
+        "unit": "",
+        "value": -0.00455,
+        "verified_at": "2026-12-22"
+      }
+    ],
+    "pu241": [
+      {
+        "confidence": "verified",
+        "dimension": "coefficient",
+        "display": "3.251",
+        "locator": "arXiv:1101.2663, Table VI, k = 241Pu, p = 1",
+        "note": "",
+        "quote": "1 3.251 4.37(-2)",
+        "sources": [
+          "src:mueller-reactor-spectra-2011"
+        ],
+        "unit": "",
+        "value": 3.251,
+        "verified_at": "2026-12-22"
+      },
+      {
+        "confidence": "verified",
+        "dimension": "coefficient",
+        "display": "-3.204",
+        "locator": "arXiv:1101.2663, Table VI, k = 241Pu, p = 2",
+        "note": "",
+        "quote": "2 -3.204 2.60(-2)",
+        "sources": [
+          "src:mueller-reactor-spectra-2011"
+        ],
+        "unit": "",
+        "value": -3.204,
+        "verified_at": "2026-12-22"
+      },
+      {
+        "confidence": "verified",
+        "dimension": "coefficient",
+        "display": "1.428",
+        "locator": "arXiv:1101.2663, Table VI, k = 241Pu, p = 3",
+        "note": "",
+        "quote": "3 1.428 5.66(-3)",
+        "sources": [
+          "src:mueller-reactor-spectra-2011"
+        ],
+        "unit": "",
+        "value": 1.428,
+        "verified_at": "2026-12-22"
+      },
+      {
+        "confidence": "verified",
+        "dimension": "coefficient",
+        "display": "-3.675 x 10^-1",
+        "locator": "arXiv:1101.2663, Table VI, k = 241Pu, p = 4",
+        "note": "",
+        "quote": "4 -3.675(-1) 7.49(-4)",
+        "sources": [
+          "src:mueller-reactor-spectra-2011"
+        ],
+        "unit": "",
+        "value": -0.3675,
+        "verified_at": "2026-12-22"
+      },
+      {
+        "confidence": "verified",
+        "dimension": "coefficient",
+        "display": "4.254 x 10^-2",
+        "locator": "arXiv:1101.2663, Table VI, k = 241Pu, p = 5",
+        "note": "",
+        "quote": "5 4.254(-2) 1.02(-4)",
+        "sources": [
+          "src:mueller-reactor-spectra-2011"
+        ],
+        "unit": "",
+        "value": 0.04254,
+        "verified_at": "2026-12-22"
+      },
+      {
+        "confidence": "verified",
+        "dimension": "coefficient",
+        "display": "-1.896 x 10^-3",
+        "locator": "arXiv:1101.2663, Table VI, k = 241Pu, p = 6",
+        "note": "",
+        "quote": "6 -1.896(-3) 9.03(-6)",
+        "sources": [
+          "src:mueller-reactor-spectra-2011"
+        ],
+        "unit": "",
+        "value": -0.001896,
+        "verified_at": "2026-12-22"
+      }
+    ],
+    "u235": [
+      {
+        "confidence": "verified",
+        "dimension": "coefficient",
+        "display": "3.217",
+        "locator": "arXiv:1101.2663, Table VI, k = 235U, p = 1",
+        "note": "",
+        "quote": "1 3.217 4.09(-2)",
+        "sources": [
+          "src:mueller-reactor-spectra-2011"
+        ],
+        "unit": "",
+        "value": 3.217,
+        "verified_at": "2026-12-22"
+      },
+      {
+        "confidence": "verified",
+        "dimension": "coefficient",
+        "display": "-3.111",
+        "locator": "arXiv:1101.2663, Table VI, k = 235U, p = 2",
+        "note": "",
+        "quote": "2 -3.111 2.34(-2)",
+        "sources": [
+          "src:mueller-reactor-spectra-2011"
+        ],
+        "unit": "",
+        "value": -3.111,
+        "verified_at": "2026-12-22"
+      },
+      {
+        "confidence": "verified",
+        "dimension": "coefficient",
+        "display": "1.395",
+        "locator": "arXiv:1101.2663, Table VI, k = 235U, p = 3",
+        "note": "",
+        "quote": "3 1.395 4.88(-3)",
+        "sources": [
+          "src:mueller-reactor-spectra-2011"
+        ],
+        "unit": "",
+        "value": 1.395,
+        "verified_at": "2026-12-22"
+      },
+      {
+        "confidence": "verified",
+        "dimension": "coefficient",
+        "display": "-3.690 x 10^-1",
+        "locator": "arXiv:1101.2663, Table VI, k = 235U, p = 4",
+        "note": "",
+        "quote": "4 -3.690(-1) 6.08(-4)",
+        "sources": [
+          "src:mueller-reactor-spectra-2011"
+        ],
+        "unit": "",
+        "value": -0.369,
+        "verified_at": "2026-12-22"
+      },
+      {
+        "confidence": "verified",
+        "dimension": "coefficient",
+        "display": "4.445 x 10^-2",
+        "locator": "arXiv:1101.2663, Table VI, k = 235U, p = 5",
+        "note": "",
+        "quote": "5 4.445(-2) 7.77(-5)",
+        "sources": [
+          "src:mueller-reactor-spectra-2011"
+        ],
+        "unit": "",
+        "value": 0.04445,
+        "verified_at": "2026-12-22"
+      },
+      {
+        "confidence": "verified",
+        "dimension": "coefficient",
+        "display": "-2.053 x 10^-3",
+        "locator": "arXiv:1101.2663, Table VI, k = 235U, p = 6",
+        "note": "",
+        "quote": "6 -2.053(-3) 6.79(-6)",
+        "sources": [
+          "src:mueller-reactor-spectra-2011"
+        ],
+        "unit": "",
+        "value": -0.002053,
+        "verified_at": "2026-12-22"
+      }
+    ],
+    "u238": [
+      {
+        "confidence": "verified",
+        "dimension": "coefficient",
+        "display": "4.833 x 10^-1",
+        "locator": "arXiv:1101.2663, Table VI, k = 238U, p = 1",
+        "note": "",
+        "quote": "1 4.833(-1) 1.24(-1)",
+        "sources": [
+          "src:mueller-reactor-spectra-2011"
+        ],
+        "unit": "",
+        "value": 0.4833,
+        "verified_at": "2026-12-22"
+      },
+      {
+        "confidence": "verified",
+        "dimension": "coefficient",
+        "display": "1.927 x 10^-1",
+        "locator": "arXiv:1101.2663, Table VI, k = 238U, p = 2",
+        "note": "",
+        "quote": "2 1.927(-1) 5.86(-2)",
+        "sources": [
+          "src:mueller-reactor-spectra-2011"
+        ],
+        "unit": "",
+        "value": 0.1927,
+        "verified_at": "2026-12-22"
+      },
+      {
+        "confidence": "verified",
+        "dimension": "coefficient",
+        "display": "-1.283 x 10^-1",
+        "locator": "arXiv:1101.2663, Table VI, k = 238U, p = 3",
+        "note": "",
+        "quote": "3 -1.283(-1) 1.11(-2)",
+        "sources": [
+          "src:mueller-reactor-spectra-2011"
+        ],
+        "unit": "",
+        "value": -0.1283,
+        "verified_at": "2026-12-22"
+      },
+      {
+        "confidence": "verified",
+        "dimension": "coefficient",
+        "display": "-6.762 x 10^-3",
+        "locator": "arXiv:1101.2663, Table VI, k = 238U, p = 4",
+        "note": "",
+        "quote": "4 -6.762(-3) 1.92(-3)",
+        "sources": [
+          "src:mueller-reactor-spectra-2011"
+        ],
+        "unit": "",
+        "value": -0.006762,
+        "verified_at": "2026-12-22"
+      },
+      {
+        "confidence": "verified",
+        "dimension": "coefficient",
+        "display": "2.233 x 10^-3",
+        "locator": "arXiv:1101.2663, Table VI, k = 238U, p = 5",
+        "note": "",
+        "quote": "5 2.233(-3) 2.84(-4)",
+        "sources": [
+          "src:mueller-reactor-spectra-2011"
+        ],
+        "unit": "",
+        "value": 0.002233,
+        "verified_at": "2026-12-22"
+      },
+      {
+        "confidence": "verified",
+        "dimension": "coefficient",
+        "display": "-1.536 x 10^-4",
+        "locator": "arXiv:1101.2663, Table VI, k = 238U, p = 6",
+        "note": "",
+        "quote": "6 -1.536(-4) 2.86(-5)",
+        "sources": [
+          "src:mueller-reactor-spectra-2011"
+        ],
+        "unit": "",
+        "value": -0.0001536,
+        "verified_at": "2026-12-22"
+      }
+    ]
+  },
+  "table": {
+    "accidentals": {
+      "confidence": "verified",
+      "errors": [
+        0.06,
+        0.06,
+        0.05,
+        0.03,
+        0.03,
+        0.03
+      ],
+      "locator": "arXiv:1203.1669, Table II (columns AD1 to AD6), row \"Accidentals (per day)\"",
+      "note": "",
+      "quote": "Accidentals (per day) 9.82±0.06 9.88±0.06 7.67±0.05 3.29 ±0.03 3.33 ± 0.03 3.12 ±0.03",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "/d",
+      "values": [
+        9.82,
+        9.88,
+        7.67,
+        3.29,
+        3.33,
+        3.12
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "alpha_n": {
+      "confidence": "verified",
+      "errors": [
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "locator": "arXiv:1203.1669, Table II (columns AD1 to AD6), row \"13C(α, n)16O background (per day)\"",
+      "note": "",
+      "quote": "C(α, n)16 O background (per day) 0.04±0.02 0.04±0.02 0.035±0.02 0.03±0.02 0.03±0.02 0.03±0.02",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "/d",
+      "values": [
+        0.04,
+        0.04,
+        0.035,
+        0.03,
+        0.03,
+        0.03
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "am_c": {
+      "confidence": "verified",
+      "errors": [
+        0.2
+      ],
+      "locator": "arXiv:1203.1669, Table II (columns AD1 to AD6), row \"Am-C correlated (per AD per day)\" (one value for all six)",
+      "note": "",
+      "quote": "Am-C correlated (per AD per day) 0.2±0.2",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "/d",
+      "values": [
+        0.2
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "candidates": {
+      "confidence": "verified",
+      "locator": "arXiv:1203.1669, Table II (columns AD1 to AD6), row \"IBD candidates\"",
+      "note": "",
+      "quote": "IBD candidates 28935 28975 22466 3528 3436 3452",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "",
+      "values": [
+        28935,
+        28975,
+        22466,
+        3528,
+        3436,
+        3452
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "efficiency": {
+      "confidence": "verified",
+      "locator": "arXiv:1203.1669, Table II (columns AD1 to AD6), row \"εµ · εm\"",
+      "note": "Muon-veto times multiplicity efficiency. The rates of the table are corrected for it.",
+      "quote": "ǫµ · ǫm 0.8019 0.7989 0.8363 0.9547 0.9543 0.9538",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "",
+      "values": [
+        0.8019,
+        0.7989,
+        0.8363,
+        0.9547,
+        0.9543,
+        0.9538
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "fast_neutron": {
+      "confidence": "verified",
+      "errors": [
+        0.28,
+        0.28,
+        0.44,
+        0.04,
+        0.04,
+        0.04
+      ],
+      "locator": "arXiv:1203.1669, Table II (columns AD1 to AD6), row \"Fast-neutron (per day)\"",
+      "note": "",
+      "quote": "Fast-neutron (per day) 0.84±0.28 0.84±0.28 0.74±0.44 0.04±0.04 0.04±0.04 0.04±0.04",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "/d",
+      "values": [
+        0.84,
+        0.84,
+        0.74,
+        0.04,
+        0.04,
+        0.04
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "ibd_rate": {
+      "confidence": "verified",
+      "errors": [
+        4.58,
+        4.6,
+        3.82,
+        1.29,
+        1.28,
+        1.28
+      ],
+      "locator": "arXiv:1203.1669, Table II (columns AD1 to AD6), row \"IBD rate (per day)\"",
+      "note": "",
+      "quote": "IBD rate (per day) 714.17±4.58 717.86± 4.60 532.29±3.82 71.78 ± 1.29 69.80±1.28 70.39±1.28",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "/d",
+      "values": [
+        714.17,
+        717.86,
+        532.29,
+        71.78,
+        69.8,
+        70.39
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "li_he": {
+      "confidence": "verified",
+      "errors": [
+        1.6,
+        1.1,
+        0.11
+      ],
+      "locator": "arXiv:1203.1669, Table II (columns AD1 to AD6), row \"9Li/8He (per AD per day)\" (one value per hall: EH1, EH2, EH3)",
+      "note": "",
+      "quote": "9 Li/8 He (per AD per day) 3.1±1.6 1.8±1.1 0.16±0.11",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "/d",
+      "values": [
+        3.1,
+        1.8,
+        0.16
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "live_days": {
+      "confidence": "verified",
+      "locator": "arXiv:1203.1669, Table II (columns AD1 to AD6), row \"DAQ live time (days)\" (one value per hall: EH1, EH2, EH3)",
+      "note": "",
+      "quote": "DAQ live time (days) 49.5530 49.4971 48.9473",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "d",
+      "values": [
+        49.553,
+        49.4971,
+        48.9473
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "prediction": {
+      "confidence": "verified",
+      "locator": "arXiv:1203.1669, Table II (columns AD1 to AD6), row \"No-oscillation prediction for IBD\"",
+      "note": "The table says these predictions have been corrected with the best-fit normalization parameter.",
+      "quote": "No-oscillation prediction for IBD 28647 29096 22335 3566.5 3573.0 3535.9",
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "unit": "",
+      "values": [
+        28647,
+        29096,
+        22335,
+        3566.5,
+        3573.0,
+        3535.9
+      ],
+      "verified_at": "2026-12-22"
+    }
+  },
+  "type": "near_far_facts"
+}

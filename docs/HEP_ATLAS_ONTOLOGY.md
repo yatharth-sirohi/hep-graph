@@ -1490,6 +1490,13 @@ added, conflicts found (claim / source A / source B / chosen / why),
 unresolved fields, confidence. The orchestrator runs the validator on the
 result before review.
 
+**A57. Near and far detectors (2026-12-22).** `models/near-far.json` has `type: near_far_facts`:
+`detectors` (AD1 to AD6 with `hall` and `near`), `facts` (sourced quantities, with the local dimensions
+`coefficient` and `mass_squared`), `table` (the rows of Daya Bay's 2012 Table II, each `{values, errors?,
+unit}` under one source, quote and locator), `distances` (hall to reactor pairs, m) and `spectrum` (six
+coefficients per fissioning isotope). The validator requires every value to be printed in the quote that
+carries it. The bundle is the record; the physics is `static/atlas/js/views/near-far-model.js`.
+
 ## Appendix A — recommended detector spec keys by technology class
 
 | class | keys |

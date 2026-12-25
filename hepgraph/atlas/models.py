@@ -2210,6 +2210,112 @@ def _discovery(record: dict) -> _Reader:
 
 
 # ---------------------------------------------------------------------------
+# A57: measure theta-13 with a near and a far detector (views/near-far-model.js)
+# ---------------------------------------------------------------------------
+
+NEAR_FAR_SLUG = 'near-far'
+NEAR_FAR_FACTS = {  # name: (dimension, units)
+    **{name: ('coefficient', ('',)) for name in ('phase_constant', 'sin2_2th12', 'published_ratio',
+                                                 'published_sin2', 'published_significance', 'published_chi2')},
+    **{name: ('mass_squared', ('eV^2',)) for name in ('dm2_31', 'dm2_21')},
+    **{name: ('mass_energy', ('MeV/c^2',)) for name in ('electron_mass', 'proton_mass', 'neutron_mass')},
+    **{name: ('energy', ('MeV',)) for name in ('ibd_offset', 'spectrum_end')},
+    **{name: ('fraction', ('%',)) for name in ('reactor_uncorrelated', 'detector_uncorrelated', 'flux_correlated')},
+    **{f'baseline_eh{n}': ('length', ('m',)) for n in (1, 2, 3)},
+    'published_days': ('time', ('d',)),
+}
+NEAR_FAR_DETECTORS = [(f'AD{n + 1}', hall) for n, hall in enumerate(('EH1', 'EH1', 'EH2', 'EH3', 'EH3', 'EH3'))]
+# rows printed in the paper: name -> (unit, number of values, has uncertainties)
+NEAR_FAR_TABLE = {
+    'candidates': ('', 6, False), 'prediction': ('', 6, False), 'live_days': ('d', 3, False),
+    'efficiency': ('', 6, False), 'accidentals': ('/d', 6, True), 'fast_neutron': ('/d', 6, True),
+    'li_he': ('/d', 3, True), 'am_c': ('/d', 1, True), 'alpha_n': ('/d', 6, True), 'ibd_rate': ('/d', 6, True),
+}
+NEAR_FAR_DISTANCES = ('EH1', 'EH2', 'EH3')  # each to the reactor pairs D1,2, L1,2 and L3,4
+NEAR_FAR_ISOTOPES = ('u235', 'u238', 'pu239', 'pu241')
+_PRINTED = re.compile(r'(-?\d+(?:\.\d+)?)(?:\((-?\d+)\))?')
+
+
+def _is_near_far(record: dict) -> bool:
+    return record.get('type') == 'near_far_facts'
+
+
+def _quoted(quote: str) -> set[float]:
+    """Every number a quote prints; `-3.690(-1)` is -0.3690."""
+    out = set()
+    for number, power in _PRINTED.findall(_text(quote).replace('−', '-')):
+        out.add(float(f'{number}e{power}' if power else number))
+    return out
+
+
+def _near_far(record: dict) -> _Reader:
+    """The findings about `near-far.json`: every value is in the quote that carries it."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    facts, table = record.get('facts'), record.get('table')
+    distances, spectrum = record.get('distances'), record.get('spectrum')
+    detectors = record.get('detectors')
+    facts_wanted = set(NEAR_FAR_FACTS) | {'fission_fractions'}
+    if record.get('schema') != SCHEMA or record.get('slug') != NEAR_FAR_SLUG \
+            or not all(isinstance(part, dict) for part in (facts, table, distances, spectrum)) \
+            or set(facts) != facts_wanted or set(table) != set(NEAR_FAR_TABLE) \
+            or set(distances) != set(NEAR_FAR_DISTANCES) or set(spectrum) != set(NEAR_FAR_ISOTOPES) \
+            or not isinstance(detectors, list) \
+            or [(d.get('id'), d.get('hall'), d.get('near')) for d in detectors if isinstance(d, dict)] \
+            != [(name, hall, hall != 'EH3') for name, hall in NEAR_FAR_DETECTORS]:
+        reader.error('model-type', (), 'the near-far file needs `schema`, `slug` "near-far", the six '
+                     '`detectors`, `table`, `distances`, `spectrum` and `facts` ' + ', '.join(sorted(facts_wanted)))
+        return reader
+
+    def printed(node, tokens, values):
+        missing = [v for v in values if not (_number(v) and float(v) in _quoted(node.get('quote')))]
+        if missing:
+            reader.error('model-quote', tokens, f'the quote does not print {", ".join(map(repr, missing))}')
+
+    def row(node, tokens, unit, count, errors=False):
+        if not reader.cited(node, tokens):
+            return
+        for key in ('values', 'errors') if errors else ('values',):
+            values = node.get(key)
+            if not (isinstance(values, list) and len(values) == count
+                    and all(_number(v) and v > 0 for v in values)):
+                reader.error('model-dimension', (*tokens, key), f'`{key}` must be {count} positive numbers')
+            else:
+                printed(node, (*tokens, key), values)
+        if node.get('unit') != unit:
+            reader.error('model-dimension', (*tokens, 'unit'), f'unit must be {unit!r}')
+
+    for name, (dimension, units) in NEAR_FAR_FACTS.items():
+        node = facts[name]
+        if reader.value(node, ('facts', name), dimension, units) is None:
+            continue
+        # a mass of 0.00232 is printed as "2.32 × 10−3": compare the digits as written
+        digits = f'{node["value"]:.12g}'
+        if dimension == 'mass_squared':
+            digits = f'{float(f"{node["value"]:e}".split("e")[0]):.12g}'
+        elif name in ('electron_mass', 'proton_mass', 'neutron_mass'):
+            if f'{node["value"]:.11f}' .rstrip('0') not in re.sub(r'\s|\(\d+\)', '', node['quote']):
+                reader.error('model-quote', ('facts', name), f'the quote does not print {node["value"]!r}')
+            continue
+        printed(node, ('facts', name), [float(digits)] + [node[k] for k in ('stat', 'syst') if k in node])
+    row(facts['fission_fractions'], ('facts', 'fission_fractions'), '', len(NEAR_FAR_ISOTOPES))
+    for name, (unit, count, errors) in NEAR_FAR_TABLE.items():
+        row(table[name], ('table', name), unit, count, errors)
+    for hall in NEAR_FAR_DISTANCES:
+        row(distances[hall], ('distances', hall), 'm', 3)
+    for name in NEAR_FAR_ISOTOPES:
+        coefficients = spectrum[name]
+        if not (isinstance(coefficients, list) and len(coefficients) == 6):
+            reader.error('model-type', ('spectrum', name), 'a spectrum is six coefficients')
+            continue
+        for n, node in enumerate(coefficients):
+            tokens = ('spectrum', name, n)
+            if reader.value(node, tokens, 'coefficient', ('',), position=True) is not None:
+                printed(node, tokens, [node['value']])
+    return reader
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -2234,6 +2340,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _ride_facts(record)
     if _is_discovery(record):
         return _discovery(record)
+    if _is_near_far(record):                                         # A57
+        return _near_far(record)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -2270,7 +2378,7 @@ def build_bundles(atlas) -> dict[str, dict]:
     index: dict[str, dict] = {}
     for slug in sorted(atlas.models):
         record = atlas.models[slug]
-        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record):
+        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record) or _is_near_far(record):
             reader = _read(atlas, slug)
             if reader.failed:
                 rule, tokens, message, _ = reader.problems[0]
