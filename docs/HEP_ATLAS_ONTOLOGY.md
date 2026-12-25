@@ -983,6 +983,16 @@ copy, so that one unmirrored part can end at both: ATLAS's inner barrel muon
 layer stops at the two inner end-cap wheels. The named layer must be mirrored
 (`model-bound` otherwise), and only z faces take the sign.
 
+**A41. Stretch data: the rules of "Do these measurements agree?" (2026-12-25).**
+`data/atlas/models/agree.json` has `type: "agree_facts"`: the `rules` the page
+applies (weighted average, chi-square, scale factor, shared error, p-value),
+each with a formula, a source, a quote and a locator; `cases`, the published
+combinations it can set up per `<plot>/<panel>` (the measurement points that went
+in and the point that holds the published value); and `contains`, the experiments
+inside a combination whose words name none. It holds no measured number: values
+are the plots' own. `models.py` checks that every named point is drawn by some
+measurement file. It is not a detector model.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human
