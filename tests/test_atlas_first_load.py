@@ -132,7 +132,7 @@ def test_the_search_data_is_asked_for_by_the_search_box_only() -> None:
                      r'\[loader\.getSearchEntries\(\), loader\.getResults\(\)\]\);', call)
     search = (ATLAS / 'js' / 'search.js').read_text(encoding='utf-8')
     assert "inputEl.addEventListener('focus', () => { clearTimeout(blurTimer); ensure(); });" in search
-    assert static_import_specifiers(search) == ['./model.js', './tex.js', './searchrank.js']
+    assert static_import_specifiers(search) == ['./tex.js', './searchrank.js']
 
 
 def test_results_and_documents_are_not_fetched_for_the_globe() -> None:
