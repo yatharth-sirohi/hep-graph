@@ -11,7 +11,7 @@ export const GALLERY_TITLE = 'Walk-in detectors';
  * data/atlas/models/ (test_layered_set_in_js_matches_data). */
 export const LAYERED = [
   'atlas', 'cms', 'alice', 'lhcb', 'super-kamiokande', 'juno', 'dune-far-detector-1', 'lz',
-  'nova-far-detector', 'icecube', 'katrin', 'pierre-auger-observatory',
+  'nova-far-detector', 'icecube', 'katrin', 'pierre-auger-observatory', 'sno', 'kamland',
 ];
 
 /** A detector's name without its last word: "CMS", "Super-Kamiokande". The word stays where the
