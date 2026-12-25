@@ -1,0 +1,49 @@
+{
+  "date": "2014-05-07",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1405.1756, submission history",
+  "date_quote": "Submitted on 7 May 2014 (v1)",
+  "experiment_id": "experiment:d0",
+  "experiment_name": null,
+  "label": "D0 Run II, full data (2014)",
+  "paper": {
+    "arxiv": "1405.1756",
+    "doi": "10.1103/PhysRevLett.113.032002",
+    "journal": null,
+    "title": "Precision measurement of the top-quark mass in lepton+jets final states"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "174.98",
+      "confidence": "verified",
+      "key": "mt",
+      "kind": "value",
+      "locator": "arXiv:1405.1756, abstract",
+      "panel": "main",
+      "quote": "We measure $m_t=174.98\\pm0.76~{\\rm GeV}$.",
+      "series": "d0",
+      "uncertainties": [
+        {
+          "as_written": "0.76",
+          "minus": 0.76,
+          "plus": 0.76,
+          "type": "total"
+        }
+      ],
+      "unit": "GeV",
+      "value": 174.98,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "D0 2014",
+  "slug": "d0-2014-top-mass",
+  "sources": [
+    "src:plots-d0-2014"
+  ],
+  "superseded_by": "d0-2017-top-mass",
+  "type": "measurement"
+}

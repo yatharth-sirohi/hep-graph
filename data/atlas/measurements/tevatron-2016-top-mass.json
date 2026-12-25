@@ -1,0 +1,49 @@
+{
+  "date": "2016-08-05",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1608.01881, submission history",
+  "date_quote": "Submitted on 5 Aug 2016",
+  "experiment_id": null,
+  "experiment_name": "CDF and D0",
+  "label": "CDF and D0 combined (2016)",
+  "paper": {
+    "arxiv": "1608.01881",
+    "doi": null,
+    "journal": null,
+    "title": "Combination of CDF and D0 results on the mass of the top quark using up $9.7\\:{\\rm fb}^{-1}$ at the Tevatron"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "174.30",
+      "confidence": "verified",
+      "key": "mt",
+      "kind": "value",
+      "locator": "arXiv:1608.01881, abstract",
+      "panel": "main",
+      "quote": "$m_t = 174.30 \\ \\pm 0.65\\:\\mathrm{GeV}/c^{2}$",
+      "series": "combination",
+      "uncertainties": [
+        {
+          "as_written": "0.65",
+          "minus": 0.65,
+          "plus": 0.65,
+          "type": "total"
+        }
+      ],
+      "unit": "GeV",
+      "value": 174.3,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Tevatron 2016",
+  "slug": "tevatron-2016-top-mass",
+  "sources": [
+    "src:plots-tevatron-2016"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,49 @@
+{
+  "date": "1992-01-27",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.68.447, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1992,1,27]]",
+  "experiment_id": "experiment:cdf",
+  "experiment_name": null,
+  "label": "CDF search, combined (1992)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.68.447",
+    "journal": "Physical Review Letters 68 447-451 (1992)",
+    "title": "Lower limit on the top-quark mass from events with two leptons in pp¯ collisions at √ s =1.8 TeV"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "91",
+      "confidence": "verified",
+      "definition": "lower limit from a direct search, assuming the top decays to a W boson and a b quark",
+      "key": "limit",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:hep-ex/9608003 (review by Campagnari and Franklin), section VI, reporting Abe et al., Phys. Rev. Lett. 68, 447",
+      "note": "Quoted from a later review of the searches: the original paper could not be read. The review gives the limit at 95% confidence in its text or its table of limits.",
+      "panel": "early",
+      "quote": "resulted in a 95% C.L. lower limit on the top quark of 91 GeV/c2",
+      "series": "limit",
+      "side": "lower",
+      "unit": "GeV",
+      "value": 91,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CDF 1992",
+  "slug": "cdf-1992-top-mass",
+  "sources": [
+    "src:plots-top-review-1996"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

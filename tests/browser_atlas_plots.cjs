@@ -605,7 +605,7 @@ const results = [];
     cosmology: ["neutrino-mass", "cosmology"], cmb: ["neutrino-mass", "cosmology"], "nucleon-decay": ["proton-decay", "e-pi0"],
     "muon-precision-physics": ["muon-g-2", "value"], "precision-and-rare-processes": ["muon-g-2", "precision"],
     "higgs-physics": ["higgs-mass", "main"], "collider-physics": ["higgs-mass", "main"], "electroweak-physics": ["w-mass", "main"],
-    "neutron-physics": ["neutron-lifetime", "main"],
+    "neutron-physics": ["neutron-lifetime", "main"], "top-physics": ["top-mass", "main"],
     "rare-kaon-physics": ["rare-kaon-decays", "charged"], "flavor-physics": ["rare-kaon-decays", "neutral"],
     "sterile-neutrinos": ["sterile-neutrinos", "electron"], "axions-alps": ["axion-coupling", "main"],
     "dark-matter": ["wimp-si", "main"], "direct-dark-matter-detection": ["wimp-si", "main"],
@@ -650,7 +650,7 @@ const results = [];
     assert.equal(topics.length, 49);
     assert.equal(Object.keys(TOPICS).length, 22);
     assert.deepEqual(Object.keys(TOPICS).filter((slug) => !topics.includes(slug)), []);
-    const { context, page, errors, fetched } = await openAtlas("/atlas/topic/top-physics");
+    const { context, page, errors, fetched } = await openAtlas("/atlas/topic/qcd");
     await page.locator("#detail-panel .record-card").waitFor();
     for (const slug of topics.filter((t) => !TOPICS[t])) {
       await goTo(page, "topic", slug);

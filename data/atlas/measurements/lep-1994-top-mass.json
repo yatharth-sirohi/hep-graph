@@ -1,0 +1,57 @@
+{
+  "date": "1994-07-06",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/9407002, submission history",
+  "date_quote": "Submitted on 6 Jul 1994",
+  "experiment_id": null,
+  "experiment_name": "LEP experiments",
+  "label": "Fit to LEP and other data (1994)",
+  "paper": {
+    "arxiv": "hep-ex/9407002",
+    "doi": null,
+    "journal": null,
+    "title": "Top Mass from Electroweak Measurements"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "177",
+      "confidence": "verified",
+      "definition": "estimated from electroweak measurements, not from seeing the top; second error from the unknown Higgs mass",
+      "key": "mt",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/9407002, abstract",
+      "note": "The talk was given before CDF announced its evidence for the top quark, and the fit does not include CDF’s mass (reference 2 of the paper).",
+      "panel": "early",
+      "quote": "The fit yields M_t = 177 +11 -11 +18 -19 GeV/c2, where the second error reflects the uncertainty in the Higgs mass.",
+      "series": "indirect",
+      "uncertainties": [
+        {
+          "as_written": "+11 -11",
+          "minus": 11.0,
+          "plus": 11.0,
+          "type": "other"
+        },
+        {
+          "as_written": "+18 -19",
+          "minus": 19.0,
+          "plus": 18.0,
+          "type": "theory"
+        }
+      ],
+      "unit": "GeV",
+      "value": 177,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LEP fit 1994",
+  "slug": "lep-1994-top-mass",
+  "sources": [
+    "src:plots-lep-1994"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

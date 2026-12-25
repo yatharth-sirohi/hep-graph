@@ -1,0 +1,55 @@
+{
+  "date": "2015-03-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1503.05427, submission history",
+  "date_quote": "Submitted on 18 Mar 2015 (v1)",
+  "experiment_id": "experiment:atlas",
+  "experiment_name": null,
+  "label": "ATLAS, 7 TeV data (2015)",
+  "paper": {
+    "arxiv": "1503.05427",
+    "doi": "10.1140/epjc/s10052-015-3544-0",
+    "journal": null,
+    "title": "Measurement of the top quark mass in the $t\\bar t \\to {\\rm lepton+jets}$ and $t\\bar t \\to {\\rm dilepton}$ channels using $\\sqrt{s}=7$ TeV ATLAS data"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "172.99",
+      "confidence": "verified",
+      "key": "mt",
+      "kind": "value",
+      "locator": "arXiv:1503.05427, abstract",
+      "panel": "main",
+      "quote": "$m_{\\mathrm top} = 172.99 \\pm 0.48({\\rm stat}) \\pm 0.78({\\rm syst})$ GeV",
+      "series": "atlas",
+      "uncertainties": [
+        {
+          "as_written": "0.48",
+          "minus": 0.48,
+          "plus": 0.48,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.78",
+          "minus": 0.78,
+          "plus": 0.78,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 172.99,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ATLAS 2015",
+  "slug": "atlas-2015-top-mass",
+  "sources": [
+    "src:plots-atlas-2015"
+  ],
+  "superseded_by": "atlas-2016-top-mass",
+  "type": "measurement"
+}

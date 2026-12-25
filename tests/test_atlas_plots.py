@@ -87,7 +87,7 @@ def test_shipped_plots_validate(atlas):
     assert sorted(atlas.plots) == sorted([
         "neutrino-mixing", "double-beta-decay", "proton-decay", "axion-coupling", "neutrino-mass",
         "muon-g-2", "higgs-mass", "w-mass", "rare-kaon-decays", "sterile-neutrinos", "wimp-si",
-        "neutron-lifetime"])
+        "neutron-lifetime", "top-mass"])
     assert {DAYA, KAMLAND, PROSPECT} <= set(atlas.measurements)
 
 
@@ -125,6 +125,7 @@ MINIMUM = {
     "muon-g-2": {"value": 12, "precision": 12},
     "higgs-mass": {"main": 14},
     "w-mass": {"main": 20, "first": 8},
+    "top-mass": {"main": 35, "early": 9},
     "rare-kaon-decays": {"charged": 10, "neutral": 13},
     "sterile-neutrinos": {"electron": 12, "appearance": 19, "muon": 11},
     "neutron-lifetime": {"main": 18},
@@ -847,3 +848,32 @@ def test_every_unit_a_plot_may_use_has_words_in_the_plot_view():
     table = model.split("export const UNIT_TEXT = {", 1)[1].split("\n};", 1)[0]
     keys = {quoted or bare for quoted, bare in re.findall(r"^\s*(?:'([^']*)'|(\w+)):", table, re.M)}
     assert keys == set(schema.PLOT_UNITS)
+
+
+def test_the_top_mass_plot_tells_its_story(atlas):
+    """Lower limits, then estimates from other measurements, then the top itself, then precision."""
+    rows = [(r, r["points"][0]) for r in atlas.measurements.values() if r["plot"] == "top-mass"]
+    limits = sorted((r["date"], p["value"]) for r, p in rows if p["kind"] == "limit")
+    assert len(limits) == 4
+    # A limit is raised by the next one, except UA2's of mid 1990: it came out after CDF's first.
+    rising = [v for d, v in limits if d >= "1990-06"]
+    assert rising == sorted(rising)
+    measured = min(p["value"] for _, p in rows if p["series"] in ("cdf", "d0") and p["kind"] == "value")
+    assert max(v for _, v in limits) < measured
+    assert all(p["side"] == "lower" for _, p in rows if p["kind"] == "limit")
+    first_seen = min(r["date"] for r, p in rows if p["series"] in ("cdf", "d0") and p["kind"] == "value")
+    assert max(d for d, _ in limits) < first_seen < "1996"
+    # An estimate is not a measurement: only the fits are in the series `indirect`.
+    assert all(("fit to" in r["label"].lower() or "electroweak fit" in r["label"].lower())
+               == (p["series"] == "indirect") for r, p in rows)
+    average = [p for r, p in rows if r["role"] == "average"]
+    assert [p["value"] for p in average] == [172.56]
+    # The panel of precise values holds nothing from before the first full results, whose bars
+    # would squash every later one.
+    assert min(r["date"] for r, p in rows if p["panel"] == "main") >= "1998"
+    # The page calls every point with a `channel` "one channel only": an experiment's own
+    # combination of its channels must not carry one.
+    named = {r["slug"]: p.get("channel") for r, p in rows}
+    assert not [s for s, c in named.items() if c and "combin" in c]
+    assert named["atlas-2018-top-mass"] is None and named["cms-2015-top-mass"] is None
+    assert named["atlas-2025-top-mass"] and named["cms-2022-top-mass"]

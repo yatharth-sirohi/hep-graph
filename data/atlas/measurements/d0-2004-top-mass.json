@@ -1,0 +1,55 @@
+{
+  "date": "2004-06-11",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0406031, submission history",
+  "date_quote": "Submitted on 11 Jun 2004",
+  "experiment_id": "experiment:d0",
+  "experiment_name": null,
+  "label": "D0, first run reanalysed (2004)",
+  "paper": {
+    "arxiv": "hep-ex/0406031",
+    "doi": "10.1038/nature02589",
+    "journal": "Nature 429:638-642,2004",
+    "title": "A Precision Measurement of the Mass of the Top Quark"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "180.1",
+      "confidence": "verified",
+      "key": "mt",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0406031, main text, before the Methods section",
+      "panel": "main",
+      "quote": "The final result is Mt = 180.1 ± 3.6 (stat) ± 3.9 (syst) GeV/c2 .",
+      "series": "d0",
+      "uncertainties": [
+        {
+          "as_written": "3.6",
+          "minus": 3.6,
+          "plus": 3.6,
+          "type": "stat"
+        },
+        {
+          "as_written": "3.9",
+          "minus": 3.9,
+          "plus": 3.9,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 180.1,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "D0 2004",
+  "slug": "d0-2004-top-mass",
+  "sources": [
+    "src:plots-d0-2004"
+  ],
+  "superseded_by": "d0-2017-top-mass",
+  "type": "measurement"
+}

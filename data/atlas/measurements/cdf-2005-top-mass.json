@@ -1,0 +1,49 @@
+{
+  "date": "2005-10-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0510048, submission history",
+  "date_quote": "Submitted on 18 Oct 2005",
+  "experiment_id": "experiment:cdf",
+  "experiment_name": null,
+  "label": "CDF II, lepton and jets (2005)",
+  "paper": {
+    "arxiv": "hep-ex/0510048",
+    "doi": "10.1103/PhysRevD.73.032003",
+    "journal": "Phys.Rev.D73:032003,2006",
+    "title": "Top Quark Mass Measurement Using the Template Method in the Lepton + Jets Channel at CDF II"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "173.5",
+      "confidence": "verified",
+      "key": "mt",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0510048, abstract",
+      "panel": "main",
+      "quote": "gives a top quark mass of 173.5 +3.7/-3.6 (stat.+JES) +/- 1.3 (other syst.) GeV/c^2, or 173.5 +3.9/-3.8 GeV/c^2.",
+      "series": "cdf",
+      "uncertainties": [
+        {
+          "as_written": "+3.9/-3.8",
+          "minus": 3.8,
+          "plus": 3.9,
+          "type": "total"
+        }
+      ],
+      "unit": "GeV",
+      "value": 173.5,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CDF 2005",
+  "slug": "cdf-2005-top-mass",
+  "sources": [
+    "src:plots-cdf-2005"
+  ],
+  "superseded_by": "cdf-2012-top-mass",
+  "type": "measurement"
+}
