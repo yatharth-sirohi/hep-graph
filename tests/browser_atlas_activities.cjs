@@ -95,7 +95,10 @@ const noWebGL = () => {
     const page = await open('/atlas');
     await page.locator('#start-card').waitFor();
     await page.waitForLoadState('networkidle');
-    assert.deepEqual(page.requested.filter((p) => /three|\/model3d|\/generated\/models\/|views\/(fire|activit)|model3d\.css/.test(p)), []);
+    // views/activity-rows.js alone is loaded: the search box finds each activity by its title and words
+    // (registry.js), so it must stay a list of words that pulls nothing else in.
+    assert.deepEqual(page.requested.filter((p) => /three|\/model3d|\/generated\/models\/|views\/(fire|activit(?!y-rows\.js))|model3d\.css/.test(p)), []);
+    assert.doesNotMatch(fs.readFileSync(path.join(__dirname, '../static/atlas/js/views/activity-rows.js'), 'utf8'), /^\s*import\b|\bimport\(/m);
   });
 
   await record('six particles each end in the named layer, in both detectors', async (open) => {
