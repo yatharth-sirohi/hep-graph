@@ -2162,6 +2162,119 @@ def _ride_facts(record: dict) -> _Reader:
 
 
 # ---------------------------------------------------------------------------
+# "How big and how clean must a double-beta experiment be" (views/double-beta-reach-model.js):
+# constants, isotopes, published experiments as counting inputs, published half-lives (A51)
+# ---------------------------------------------------------------------------
+
+REACH_SLUG = 'double-beta-reach'
+_EXPOSURE = ('exposure', ('kg yr', 't yr'))
+_EFFICIENCY = ('fraction', ('%',))
+_ENERGY = ('energy', ('keV',))
+_HALF_LIFE = ('half_life', ('yr',))
+_INDEX = ('background_index', ('counts/(keV kg yr)', 'counts/(keV t yr)'))
+_PURE = ('dimensionless', ('',))
+REACH_CONSTANTS = {'avogadro': ('avogadro', ('mol^-1',)), 'electron_mass': ('energy', ('MeV',)), 'g_a': _PURE}
+REACH_ISOTOPE = {'molar_mass': ('molar_mass', ('g/mol',)), 'phase_space': ('phase_space', ('10^-15 /yr',)),
+                 'nme_low': _PURE, 'nme_high': _PURE}
+# What each `form` of case is computed from, besides `periods` and `background`.
+REACH_FORMS = {
+    'periods': {'exposure': _EXPOSURE},
+    'crystal': {'exposure': _EXPOSURE, 'crystal_exposure': _EXPOSURE, 'fwhm': _ENERGY},
+    'design': {'exposure': _EXPOSURE, 'fwhm': _ENERGY, 'efficiency': _EFFICIENCY},
+    'review': {'isotope_mass': ('amount', ('mol',)), 'sigma': _ENERGY, 'live_time': ('time', ('yr',)),
+               'sensitive_exposure': ('sensitive_exposure', ('mol yr/yr',)),
+               'sensitive_background': ('sensitive_background', ('events/(mol yr)',))},
+}
+
+
+def _is_reach(record: dict) -> bool:
+    return record.get('type') == 'reach_facts'
+
+
+def _rows(node: Any) -> list[dict]:
+    return node if isinstance(node, list) and node and all(isinstance(row, dict) for row in node) else []
+
+
+def _reach(record: dict, measurements: dict) -> _Reader:
+    """The findings about `double-beta-reach.json`, in a reader that reads no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    constants, isotopes, cases, comparisons = (record.get('constants'), _rows(record.get('isotopes')),
+                                               _rows(record.get('cases')), _rows(record.get('comparisons')))
+    if record.get('schema') != SCHEMA or record.get('slug') != REACH_SLUG or not isinstance(constants, dict) \
+            or set(constants) != set(REACH_CONSTANTS) or not isotopes or not cases or not comparisons \
+            or record.get('start') not in [c.get('id') for c in cases]:
+        reader.error('model-type', (), 'the reach file needs `schema`, `slug` "double-beta-reach", `constants` '
+                     f'{", ".join(REACH_CONSTANTS)}, `isotopes`, `cases`, `comparisons`, and a `start` naming a case')
+        return reader
+    for tokens, text in _strings(record):
+        if 'EXAMPLE' in text:
+            reader.error('model-example', tokens, 'the word EXAMPLE marks a placeholder')
+
+    def take(node, tokens, spec, *, zero=False):
+        return reader.value(node, tokens, *spec, zero=zero)
+
+    for key, spec in REACH_CONSTANTS.items():
+        take(constants[key], ('constants', key), spec)
+    for group, key, spec in (('window', 'half_width', ('sigma', ('sigma',))), ('method', 'discovery', ('sigma', ('sigma',))),
+                             ('method', 'limit_cl', _EFFICIENCY)):
+        take((record.get(group) or {}).get(key), (group, key), spec)
+    known = set()
+    for n, isotope in enumerate(isotopes):
+        known.add(isotope.get('id'))
+        if not _text(isotope.get('id')) or not _text(isotope.get('label')):
+            reader.error('model-type', ('isotopes', n), 'an isotope needs `id` and `label`')
+        got = {key: take(isotope.get(key), ('isotopes', n, key), spec) for key, spec in REACH_ISOTOPE.items()}
+        if got['nme_low'] and got['nme_high'] and got['nme_low'] > got['nme_high']:
+            reader.error('model-dimension', ('isotopes', n), '`nme_low` is above `nme_high`')
+
+    def measured(node, tokens, value):
+        slug = node.get('measurement')
+        if slug is not None and slug not in measurements:
+            reader.error('model-reference', (*tokens, 'measurement'), f'{slug!r} is not a measurement of the Atlas')
+        elif slug is not None and value is not None and value not in [p.get('value') for p in measurements[slug].get('points', [])]:
+            reader.error('model-reference', (*tokens, 'value'), f'{value!r} is not the value of measurement {slug!r}')
+
+    for n, case in enumerate(cases):
+        tokens = ('cases', n)
+        form = case.get('form')
+        if not _text(case.get('id')) or not _text(case.get('label')) or not _text(case.get('note')) \
+                or case.get('isotope') not in known or form not in REACH_FORMS or case.get('kind') not in ('measured', 'design', 'review'):
+            reader.error('model-type', tokens, 'a case needs `id`, `label`, `note`, an `isotope` of this file, a `kind` and a `form`')
+            continue
+        for key, spec in REACH_FORMS[form].items():
+            take(case.get(key), (*tokens, key), spec)
+        if form == 'periods':
+            for i, row in enumerate(_rows(case.get('periods')) or [{}]):
+                for key, spec in (('exposure', _EXPOSURE), ('fwhm', _ENERGY), ('efficiency', _EFFICIENCY)):
+                    take(row.get(key), (*tokens, 'periods', i, key), spec)
+        if form == 'crystal':
+            for i, row in enumerate(_rows(case.get('efficiencies')) or [None]):
+                take(row, (*tokens, 'efficiencies', i), _EFFICIENCY)
+        if form != 'review':
+            background = _rows(case.get('background')) or [{}]
+            for i, row in enumerate(background):
+                take(row.get('index'), (*tokens, 'background', i, 'index'), _INDEX, zero=True)
+                if len(background) > 1:
+                    take(row.get('exposure'), (*tokens, 'background', i, 'exposure'), _EXPOSURE)
+        if case.get('measurement') is not None:
+            measured(case, tokens, None)
+        published = _rows(case.get('published'))
+        if not published:
+            reader.error('model-type', tokens, 'a case needs a `published` half-life to be compared with')
+        for i, row in enumerate(published):
+            if row.get('criterion') not in ('limit', 'discovery') or row.get('by') not in ('counting', 'fit'):
+                reader.error('model-type', (*tokens, 'published', i), '`criterion` is "limit" or "discovery"; `by` is "counting" or "fit"')
+            take(row.get('value'), (*tokens, 'published', i, 'value'), _HALF_LIFE)
+    for n, row in enumerate(comparisons):
+        value = take(row.get('value'), ('comparisons', n, 'value'), _HALF_LIFE)
+        if row.get('isotope') not in known:
+            reader.error('model-type', ('comparisons', n), '`isotope` must be one of this file\'s')
+        measured(row, ('comparisons', n), value)
+    return reader
+
+
+# ---------------------------------------------------------------------------
 # Watch a discovery grow (views/discovery.js): the toy's inputs and the reported significances
 # ---------------------------------------------------------------------------
 
@@ -2234,6 +2347,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _ride_facts(record)
     if _is_discovery(record):
         return _discovery(record)
+    if _is_reach(record):                                            # A51
+        return _reach(record, atlas.measurements)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -2270,7 +2385,7 @@ def build_bundles(atlas) -> dict[str, dict]:
     index: dict[str, dict] = {}
     for slug in sorted(atlas.models):
         record = atlas.models[slug]
-        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record):
+        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record) or _is_reach(record):
             reader = _read(atlas, slug)
             if reader.failed:
                 rule, tokens, message, _ = reader.problems[0]
