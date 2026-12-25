@@ -40,7 +40,38 @@
     "src:colliders2-stcf-overview-liu-dis2024",
     "src:colliders2-stcf-progress-zhang-beauty2026"
   ],
-  "specs": {},
+  "specs": {
+    "diameter": {
+      "approx": false,
+      "confidence": "derived",
+      "dimension": "length",
+      "display": "582 cm (291 cm radius)",
+      "locator": "arXiv:2303.15790, Table 3.19, baseline design",
+      "note": "Derived: twice the 291 cm outer radius of the barrel muon detector in the conceptual design.",
+      "quote": "185\n291\n85\n480\n107",
+      "sources": [
+        "src:colliders2-stcf-cdr-vol1-physics-detector-arxiv"
+      ],
+      "unit": "cm",
+      "value": 582,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "480 cm",
+      "locator": "arXiv:2303.15790, Table 3.19, baseline design",
+      "note": "Length of the barrel muon detector in the conceptual design.",
+      "quote": "185\n291\n85\n480\n107",
+      "sources": [
+        "src:colliders2-stcf-cdr-vol1-physics-detector-arxiv"
+      ],
+      "unit": "cm",
+      "value": 480,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "proposed",
   "subsystems": [],
   "summary": {

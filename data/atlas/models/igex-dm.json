@@ -69,49 +69,13 @@
     {
       "dims": {
         "height": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "1 m",
-          "locator": "arXiv:hep-ex/0110061, description of the shielding",
-          "note": "",
-          "quote": "The whole lead shielding forms a 1-m cube, the detector being surrounded by not less than 40-45 cm of lead (25 cm of which is archaeological).",
-          "sources": [
-            "src:igex-dm-improved-constraints-2002"
-          ],
-          "unit": "m",
-          "value": 1,
-          "verified_at": "2026-12-22"
+          "from_spec": "height"
         },
         "length": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "1 m",
-          "locator": "arXiv:hep-ex/0110061, description of the shielding",
-          "note": "",
-          "quote": "The whole lead shielding forms a 1-m cube, the detector being surrounded by not less than 40-45 cm of lead (25 cm of which is archaeological).",
-          "sources": [
-            "src:igex-dm-improved-constraints-2002"
-          ],
-          "unit": "m",
-          "value": 1,
-          "verified_at": "2026-12-22"
+          "from_spec": "length"
         },
         "width": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "1 m",
-          "locator": "arXiv:hep-ex/0110061, description of the shielding",
-          "note": "",
-          "quote": "The whole lead shielding forms a 1-m cube, the detector being surrounded by not less than 40-45 cm of lead (25 cm of which is archaeological).",
-          "sources": [
-            "src:igex-dm-improved-constraints-2002"
-          ],
-          "unit": "m",
-          "value": 1,
-          "verified_at": "2026-12-22"
+          "from_spec": "width"
         }
       },
       "id": "lead-shield",

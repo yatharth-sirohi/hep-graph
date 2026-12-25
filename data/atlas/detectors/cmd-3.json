@@ -67,6 +67,36 @@
     "src:cmd-3-cmd2m-upgrade-2001"
   ],
   "specs": {
+    "diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "1800 mm",
+      "locator": "arXiv:hep-ex/0106009, section 2 (general description of the CMD-2M detector)",
+      "note": "Height of the octagonal iron yoke, as designed in 2001 for CMD-2M.",
+      "quote": "The iron flux return yoke (8) is octagonal in shape with a length of 1660 mm and a height of 1800 mm.",
+      "sources": [
+        "src:cmd-3-cmd2m-upgrade-2001"
+      ],
+      "unit": "mm",
+      "value": 1800,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "1660 mm",
+      "locator": "arXiv:hep-ex/0106009, section 2 (general description of the CMD-2M detector)",
+      "note": "Length of the iron yoke, as designed in 2001 for CMD-2M.",
+      "quote": "The iron flux return yoke (8) is octagonal in shape with a length of 1660 mm and a height of 1800 mm.",
+      "sources": [
+        "src:cmd-3-cmd2m-upgrade-2001"
+      ],
+      "unit": "mm",
+      "value": 1660,
+      "verified_at": "2026-12-22"
+    },
     "solenoid_field": {
       "approx": true,
       "confidence": "verified",

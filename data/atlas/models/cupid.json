@@ -17,34 +17,10 @@
       "axis": "y",
       "dims": {
         "d_out": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "1603 mm",
-          "locator": "arXiv:1904.05745, Table II (cryostat mass inventory), row 300 K shield",
-          "note": "Table II diameter column, second row (300 K shield, the outer vessel). CUPID (arXiv:2503.02894) is to be housed in the facility now hosting CUORE.",
-          "quote": "300 K plate 300 K shield 2060 1603 62 2620",
-          "sources": [
-            "src:cuore-cryostat-paper-2019"
-          ],
-          "unit": "mm",
-          "value": 1603,
-          "verified_at": "2026-12-22"
+          "from_spec": "diameter"
         },
         "length": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "2620 mm",
-          "locator": "arXiv:1904.05745, Table II (cryostat mass inventory), row 300 K shield",
-          "note": "Table II height of the copper part of the 300 K vessel; a 410 mm stainless-steel part is listed separately and is not drawn.",
-          "quote": "300 K plate 300 K shield 2060 1603 62 2620",
-          "sources": [
-            "src:cuore-cryostat-paper-2019"
-          ],
-          "unit": "mm",
-          "value": 2620,
-          "verified_at": "2026-12-22"
+          "from_spec": "height"
         }
       },
       "id": "cryostat",

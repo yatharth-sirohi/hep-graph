@@ -193,6 +193,21 @@
       "value": 2500,
       "verified_at": "2026-10-26"
     },
+    "diameter": {
+      "approx": false,
+      "confidence": "derived",
+      "dimension": "length",
+      "display": "242.4 cm (neutron shield)",
+      "locator": "arXiv:1612.06375, Sec. 2.5.2",
+      "note": "Derived: twice the 121.2 cm outer radius of the eight-sided neutron shield.",
+      "quote": "The tangential outer and inner radius of the assembled ring are 121.2 cm and 71.2 cm respectively",
+      "sources": [
+        "src:ardm-detector-paper-2017"
+      ],
+      "unit": "cm",
+      "value": 242.4,
+      "verified_at": "2026-12-22"
+    },
     "height": {
       "approx": false,
       "confidence": "verified",
