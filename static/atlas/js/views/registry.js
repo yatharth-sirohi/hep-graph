@@ -230,6 +230,13 @@ export const VIEWS = {
     load: () => import('./powers.js'),
     readsYear: false,
   },
+  // ---- three muon searches: /atlas/view/flavour-reach (views/flavour-reach.js)
+  'flavour-reach': {
+    title: 'Three muon searches, one new physics',
+    load: () => import('./flavour-reach.js'),
+    readsYear: false,
+    pageTitle: (arg) => (arg ? null : 'Three muon searches, one new physics'),
+  },
   // ---- watch a discovery grow: /atlas/view/discovery/higgs (views/discovery.js)
   discovery: {
     title: 'Watch a discovery grow',
