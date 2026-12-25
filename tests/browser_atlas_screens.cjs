@@ -72,6 +72,8 @@ const PHONE = { width: 360, height: 780 };
         seen: seen(el.querySelector(":scope > svg")) && !el.classList.contains("is-absent"),
         cluster: el.classList.contains("is-cluster"),
         lit: el.classList.contains("is-highlighted"),
+        crowded: el.classList.contains("is-crowded"),
+        r: glyph.width / 2,
         facility: el.classList.contains("tier-facility"),
         x, y, glyph: { left: glyph.left, right: glyph.right, top: glyph.top, bottom: glyph.bottom },
         text: label.textContent,
@@ -98,6 +100,21 @@ const PHONE = { width: 360, height: 780 };
     });
   }
 
+  await record("a topic's lit places are never put away for dimmed ones; no number is left behind", async () => {
+    for (const [size, slug] of [[LAPTOP, "solar-neutrinos"], [PHONE, "collider-physics"], [PHONE, "neutrino-physics"]]) {
+      const { context, page } = await open(size, `/atlas/topic/${slug}`);
+      await page.locator("#detail-panel h2").waitFor();
+      await settled(page);
+      const { rows } = await markers(page);
+      assert.deepEqual(rows.filter((m) => m.crowded && m.labelSeen), [], `${slug}: a number without its ring`);
+      const kept = rows.filter((m) => m.lit && m.seen && !m.crowded);
+      for (const m of rows.filter((row) => row.lit && row.crowded)) {
+        assert.ok(kept.some((o) => Math.hypot(o.x - m.x, o.y - m.y) < 0.8 * (o.r + m.r) + 6), `${slug}: ${m.text} gave way to a dimmed symbol`);
+      }
+      await context.close();
+    }
+  });
+
   await record("phone door: a plain globe behind it, and numbered rings once it is closed", async () => {
     const { context, page } = await open(PHONE, "/atlas", { firstVisit: true });
     await page.locator("#start-card").waitFor();
@@ -114,6 +131,8 @@ const PHONE = { width: 360, height: 780 };
     await record(`at rest every ring is on top and numbered (${size.width})`, async () => {
       const { context, page } = await open(size, "/atlas?welcome=0");
       const { rows, stage } = await markers(page);
+      const stray = rows.filter((m) => m.crowded && m.labelSeen);
+      assert.deepEqual(stray, [], "a symbol that is put away leaves no number or name behind");
       for (const ring of rows.filter((m) => m.seen && m.cluster && inside(m, stage))) {
         assert.ok(ring.labelSeen, `a ring without its number: ${JSON.stringify(ring)}`);
         const top = await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y)?.closest(".atlas-marker.is-cluster"), [ring.x, ring.y]);
@@ -157,6 +176,8 @@ const PHONE = { width: 360, height: 780 };
     await page.goto(`${base}/atlas?rg=Unknown`);
     await page.locator("#filter-empty").waitFor();
     assert.match(await page.locator("#filter-empty").innerText(), /No (places|laboratories) match/);
+    const clear = await page.locator("#filter-empty-clear").evaluate((el) => [getComputedStyle(el).backgroundColor, el.className]);
+    assert.deepEqual(clear, ["rgba(0, 0, 0, 0)", "text-btn"], "the button is drawn in the site's colours, so its words can be read");
     await page.locator("#filter-empty-clear").click();
     await page.locator("#filter-empty").waitFor({ state: "hidden" });
     await context.close();

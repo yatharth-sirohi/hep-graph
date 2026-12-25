@@ -478,13 +478,13 @@ async function main() {
     if (!globeApi) return;
     if (starting) {
       following = year <= 1945 && !state.get().entity;
-      if (following) globeApi.showView({ lat: 38, lng: -98, altitude: 2.4 });
+      if (following) globeApi.showView({ lat: 38, lng: -98, altitude: globeApi.overviewAltitude() });
       return;
     }
     if (!following || state.get().entity || !globeApi.viewHeld()) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (year === 1950) globeApi.showView({ lat: 42, lng: -48, altitude: 2.4 });
-    if (year === 1954) globeApi.showView({ lat: 40, lng: -15, altitude: 2.4 });
+    if (year === 1950) globeApi.showView({ lat: 42, lng: -48, altitude: globeApi.overviewAltitude() });
+    if (year === 1954) globeApi.showView({ lat: 40, lng: -15, altitude: globeApi.overviewAltitude() });
   }
   const timeline = createTimeline(els.timelineBar, {
     minYear: (manifest.timeline && manifest.timeline.min_year) || 1950,
