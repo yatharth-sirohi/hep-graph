@@ -1,0 +1,154 @@
+{
+  "configuration": {
+    "sources": [
+      "src:hermes-calorimeter-arxiv-1998"
+    ],
+    "text": "One part, not the whole detector: the two lead-glass walls of the electromagnetic calorimeter, one below and one above the beam."
+  },
+  "detector_id": "detector:hermes",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the lower wall"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "90 cm",
+          "locator": "Figure 1, isometric view of the calorimeter",
+          "note": "Label on the drawing.",
+          "sources": [
+            "src:hermes-calorimeter-arxiv-1998"
+          ],
+          "unit": "cm",
+          "value": 90,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "50 cm",
+          "locator": "section 2.1, Detector assembly",
+          "note": "Length of one lead-glass block, the depth of a wall.",
+          "quote": "Each block has an area 9×9 cm2 and a length of 50 cm",
+          "sources": [
+            "src:hermes-calorimeter-arxiv-1998"
+          ],
+          "unit": "cm",
+          "value": 50,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "378 cm",
+          "locator": "Figure 1, isometric view of the calorimeter",
+          "note": "Label on the drawing.",
+          "sources": [
+            "src:hermes-calorimeter-arxiv-1998"
+          ],
+          "unit": "cm",
+          "value": 378,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "calorimeter-lower",
+      "name": "Lower calorimeter wall",
+      "role": "em_calorimeter",
+      "shape": "box",
+      "what": "420 lead-glass blocks in which electrons and photons make showers of light, measuring their energy."
+    },
+    {
+      "at": {
+        "y": {
+          "from_face": "calorimeter-lower.y1",
+          "plus": {
+            "approx": false,
+            "confidence": "verified",
+            "dimension": "length",
+            "display": "48 cm",
+            "locator": "Figure 1, isometric view of the calorimeter",
+            "note": "Label on the drawing: the space between the two walls.",
+            "sources": [
+              "src:hermes-calorimeter-arxiv-1998"
+            ],
+            "unit": "cm",
+            "value": 48,
+            "verified_at": "2026-12-22"
+          }
+        }
+      },
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "90 cm",
+          "locator": "Figure 1, isometric view of the calorimeter",
+          "note": "Label on the drawing.",
+          "sources": [
+            "src:hermes-calorimeter-arxiv-1998"
+          ],
+          "unit": "cm",
+          "value": 90,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "50 cm",
+          "locator": "section 2.1, Detector assembly",
+          "note": "Length of one lead-glass block, the depth of a wall.",
+          "quote": "Each block has an area 9×9 cm2 and a length of 50 cm",
+          "sources": [
+            "src:hermes-calorimeter-arxiv-1998"
+          ],
+          "unit": "cm",
+          "value": 50,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "378 cm",
+          "locator": "Figure 1, isometric view of the calorimeter",
+          "note": "Label on the drawing.",
+          "sources": [
+            "src:hermes-calorimeter-arxiv-1998"
+          ],
+          "unit": "cm",
+          "value": 378,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "calorimeter-upper",
+      "name": "Upper calorimeter wall",
+      "role": "em_calorimeter",
+      "shape": "box",
+      "what": "The twin wall of 420 lead-glass blocks above the beam."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Magnet, tracking chambers and other particle identification",
+      "reason": "No paper read prints an overall size of the spectrometer."
+    },
+    {
+      "name": "Light sensors",
+      "reason": "The photomultipliers behind the blocks are not drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "hermes",
+  "template": "forward-spectrometer",
+  "type": "detector_model"
+}
