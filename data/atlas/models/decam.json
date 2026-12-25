@@ -1,0 +1,75 @@
+{
+  "configuration": {
+    "sources": [
+      "src:c2-de-decam-arxiv-2015"
+    ],
+    "text": "One part, not the whole camera: the steel barrel body and cone that carry the corrector lenses."
+  },
+  "detector_id": "detector:decam",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the barrel"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.078 m",
+          "locator": "arXiv:1504.02900, caption of Fig. 9",
+          "note": "Outer diameter of the cone of the barrel assembly.",
+          "quote": "The length of the assembly is 1.442 meters. The outer diameter of the cone is 1.078 meters.",
+          "sources": [
+            "src:c2-de-decam-arxiv-2015"
+          ],
+          "unit": "m",
+          "value": 1.078,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.442 m",
+          "locator": "arXiv:1504.02900, caption of Fig. 9",
+          "note": "Length of the barrel body and cone assembly.",
+          "quote": "The length of the assembly is 1.442 meters. The outer diameter of the cone is 1.078 meters.",
+          "sources": [
+            "src:c2-de-decam-arxiv-2015"
+          ],
+          "unit": "m",
+          "value": 1.442,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "barrel",
+      "name": "Lens barrel body and cone",
+      "role": "support",
+      "shape": "tube",
+      "what": "Holds the camera's large lenses in line in front of the digital detector."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Prime focus cage",
+      "reason": "The camera with its cage is about 3.6 m long; no width is given."
+    },
+    {
+      "name": "Imager vessel with the CCDs",
+      "reason": "This outline shows the barrel only."
+    },
+    {
+      "name": "Filter changer, shutter and hexapod",
+      "reason": "This outline shows the barrel only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "decam",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}
