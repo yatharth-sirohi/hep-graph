@@ -15,8 +15,9 @@ What it does, per source file:
   truncated to 16 hex characters — when a body was actually read,
 * rewrites the file in the A11 canonical form so the diff stays reviewable.
 
-What it never does: contact INSPIRE.  A source at inspirehep.net is not
-selected, and a redirect to it is recorded but not followed.
+What it never does: contact INSPIRE, or HEPData (which refuses automated
+reading).  A source on one of those hosts (`NEVER_CONTACT`) is not selected,
+and a redirect to one is recorded but not followed.
 
 What it also never does (A22): **fail**.  A 5xx, a timeout or a DNS failure is
 recorded and reported; the exit status stays 0.  Only a genuine local problem
@@ -52,7 +53,7 @@ DEFAULT_TIMEOUT_SECONDS = 20.0
 GONE_STATUSES: frozenset[int] = frozenset({404, 410})
 CONTENT_HASH_CHARS = 16
 # Hosts no tool of this project ever requests (sources there stay on record).
-NEVER_CONTACT: tuple[str, ...] = ('inspirehep.net',)
+NEVER_CONTACT: tuple[str, ...] = ('inspirehep.net', 'hepdata.net')
 # Statuses a server gives a HEAD it would not give a GET.
 HEAD_REFUSED: frozenset[int] = frozenset({405, 406, 501})
 MAX_BODY_BYTES = 2_000_000
@@ -65,7 +66,7 @@ def never_contact(url: str) -> bool:
         host = urllib.parse.urlsplit(text if '//' in text else '//' + text).hostname or ''
     except ValueError:
         return False  # not a URL: urllib will refuse it without a request
-    host = host.rstrip('.')
+    host = urllib.parse.unquote(host).lower().rstrip('.')  # urllib decodes %2E in a host too
     return any(host == name or host.endswith('.' + name) for name in NEVER_CONTACT)
 
 

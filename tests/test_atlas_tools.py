@@ -14,7 +14,9 @@ import http.server
 import json
 import re
 import shutil
+import socket
 import threading
+import urllib.request
 from pathlib import Path
 
 import pytest
@@ -450,14 +452,15 @@ def test_linkcheck_never_requests_inspire(data_dir, monkeypatch):
     assert report.never_contacted == 1 and "never contacted" in linkcheck.format_report(report)
 
     monkeypatch.setattr(linkcheck, "_OPENER", None)  # any request would fail loudly
-    for url in ("https://inspirehep.net/x", "http://labs.InspireHEP.net./x", "inspirehep.net/x"):
+    for url in ("https://inspirehep.net/x", "http://labs.InspireHEP.net./x", "inspirehep.net/x",
+                "https://inspirehep%2Enet/x", "https://www.hepdata.net/record/1", "https://hepdata.net/x"):
         assert linkcheck.check_url(url).http_status is None
     assert not linkcheck.never_contact("https://web.archive.org/web/2020/https://inspirehep.net/")
     assert not linkcheck.never_contact("https://notinspirehep.net/")
 
 
 class _Server:
-    """A local server: /to-inspire redirects there; /picky refuses HEAD with 406."""
+    """A local server: /to/<host> redirects to that host; /picky refuses HEAD with 406."""
 
     def __enter__(self):
         asked = self.asked = []
@@ -465,9 +468,9 @@ class _Server:
         class Handler(http.server.BaseHTTPRequestHandler):
             def do_HEAD(self):
                 asked.append((self.command, self.path))
-                if self.path == "/to-inspire":
+                if self.path.startswith("/to/"):
                     self.send_response(301)
-                    self.send_header("Location", "https://inspirehep.net/literature/1")
+                    self.send_header("Location", f"https://{self.path[4:]}/record/1")
                 else:
                     self.send_response(406 if self.command == "HEAD" else 200)
                 self.send_header("Content-Length", "0")
@@ -488,14 +491,46 @@ class _Server:
         self.server.server_close()
 
 
-def test_linkcheck_does_not_follow_a_redirect_to_inspire_and_retries_406_with_get(monkeypatch):
-    monkeypatch.setenv("no_proxy", "127.0.0.1")
+@pytest.fixture
+def only_local(monkeypatch):
+    """Every connection the tools open, by host; any but the local server is refused."""
+    opened: list[str] = []
+    connect = socket.create_connection
+
+    def guarded(address, *args, **kwargs):
+        opened.append(address[0])
+        if address[0] != "127.0.0.1":
+            raise OSError("no network in a test")
+        return connect(address, *args, **kwargs)
+
+    for name in ("http_proxy", "https_proxy", "all_proxy"):
+        monkeypatch.delenv(name, raising=False)
+        monkeypatch.delenv(name.upper(), raising=False)
+    monkeypatch.setattr(linkcheck, "_OPENER",
+                        urllib.request.build_opener(linkcheck.GuardedRedirect()))  # without the proxy
+    monkeypatch.setattr(socket, "create_connection", guarded)
+    return opened
+
+
+@pytest.mark.parametrize("host", ["inspirehep.net", "www.hepdata.net"])
+def test_no_tool_follows_a_redirect_to_a_host_never_contacted(host, tmp_path, only_local):
+    import scripts.atlas_import as ai
+
     with _Server() as server:
-        moved = linkcheck.check_url(server.base + "/to-inspire", timeout=5)
-        assert moved.http_status == 301 and moved.redirect == "https://inspirehep.net/literature/1"
-        picky = linkcheck.check_url(server.base + "/picky", timeout=5)
-        assert picky.http_status == 200
-    assert server.asked == [("HEAD", "/to-inspire"), ("HEAD", "/picky"), ("GET", "/picky")]
+        url = f"{server.base}/to/{host}"
+        moved = linkcheck.check_url(url, timeout=5)
+        assert moved.http_status == 301 and moved.redirect == f"https://{host}/record/1"
+        for kind in (ai.qc.Fetcher, ai.SharedFetcher):
+            fetcher = kind(tmp_path / kind.__name__)
+            assert fetcher.get_text(url)[1]["error"] == "HTTP 301"
+            assert fetcher.get_text(f"https://{host}/record/1")[1]["error"] == "never contacted"
+    assert only_local == ["127.0.0.1"] * 3
+
+
+def test_linkcheck_retries_a_head_refused_with_406_by_get(only_local):
+    with _Server() as server:
+        assert linkcheck.check_url(server.base + "/picky", timeout=5).http_status == 200
+    assert server.asked == [("HEAD", "/picky"), ("GET", "/picky")]
 
 
 def test_no_text_names_a_source_record_that_does_not_exist():
