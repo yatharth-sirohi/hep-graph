@@ -142,6 +142,34 @@ def test_each_chord_is_the_sourced_baseline(out: dict) -> None:
     assert seen["lbnf"]["sagitta"] == pytest.approx(32.5, abs=0.05)     # DUNE
 
 
+def test_a_beam_that_has_not_run_says_so_above_the_picture_and_speaks_of_the_future() -> None:
+    if NODE is None:
+        pytest.skip("Node is not installed")
+    script = (f"const M = await import({json.dumps((JS / 'views' / 'ride-model.js').as_uri())});\n"
+              "console.log(JSON.stringify([\n"
+              "  M.notYet({ unbuilt: true, farEndOnly: false, phrase: 'under construction', farName: 'SURF' }),\n"
+              "  M.notYet({ unbuilt: true, farEndOnly: true, phrase: 'under construction', farName: 'Hyper-K' }),\n"
+              "  M.notYet({ unbuilt: false, farEndOnly: false, phrase: 'running', farName: 'NOvA' })]));\n")
+    run = subprocess.run([NODE, "--input-type=module", "-e", script],
+                         capture_output=True, text=True, check=True, timeout=60)
+    planned, far, running = json.loads(run.stdout)
+    assert planned["subtitle"] == " (not running yet: the beam is under construction)"
+    assert planned["target"].startswith("Protons will hit a target.")
+    assert far["subtitle"] == " (Hyper-K is under construction)"
+    assert far["target"] == running["target"] and running["target"].startswith("Protons hit a target.")
+    assert running["subtitle"] == ""
+    view = (JS / "views" / "ride.js").read_text(encoding="utf-8")
+    assert "${coming.subtitle}" in view and "text: coming.target," in view
+
+
+def test_the_nova_beam_power_is_the_one_designed_for_nova() -> None:
+    # The first stop of both NuMI rides prints this display with no note beside it.
+    power = _record("beamlines", "numi")["specs"]["beam_power"]
+    assert (power["value"], power["unit"]) == (700, "kW")
+    assert power["display"] == "700 kW (NOvA design; originally 400 kW)"
+    assert "700 kW" in power["quote"]
+
+
 def test_the_numbers_the_ride_computes_with_are_sourced() -> None:
     facts = _record("models", "ride-facts")["facts"]
     assert set(facts) == {"earth_radius", "continental_crust", "proton_rest_energy"}
