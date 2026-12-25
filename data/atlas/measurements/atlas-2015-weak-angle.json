@@ -1,0 +1,63 @@
+{
+  "date": "2015-03-12",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1503.03709, submission history",
+  "date_quote": "Submitted on 12 Mar 2015 (v1)",
+  "experiment_id": "experiment:atlas",
+  "experiment_name": null,
+  "label": "ATLAS, proton collisions at 7 TeV (2015)",
+  "paper": {
+    "arxiv": "1503.03709",
+    "doi": "10.1007/JHEP09(2015)049",
+    "journal": null,
+    "title": "Measurement of the forward-backward asymmetry of electron and muon pair-production in $pp$ collisions at $\\sqrt{s}$ = 7 TeV with the ATLAS detector"
+  },
+  "plot": "weak-mixing-angle",
+  "points": [
+    {
+      "as_written": "0.2308",
+      "confidence": "verified",
+      "definition": "effective leptonic angle at the Z",
+      "key": "angle",
+      "kind": "value",
+      "locator": "arXiv:1503.03709, abstract",
+      "note": "The third uncertainty is from the proton's parton distributions.",
+      "panel": "main",
+      "quote": "value of the effective weak mixing angle of $0.2308 \\pm 0.0005 \\mathrm{(stat.)} \\pm 0.0006 \\mathrm{(syst.)} \\pm 0.0009\\mathrm{(PDF)}$",
+      "series": "atlas",
+      "uncertainties": [
+        {
+          "as_written": "0.0005",
+          "minus": 0.0005,
+          "plus": 0.0005,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.0006",
+          "minus": 0.0006,
+          "plus": 0.0006,
+          "type": "syst"
+        },
+        {
+          "as_written": "0.0009",
+          "minus": 0.0009,
+          "plus": 0.0009,
+          "type": "theory"
+        }
+      ],
+      "unit": "",
+      "value": 0.2308,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ATLAS 2015",
+  "slug": "atlas-2015-weak-angle",
+  "sources": [
+    "src:plots-atlas-2015"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

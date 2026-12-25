@@ -1,0 +1,63 @@
+{
+  "date": "2015-09-25",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1509.07645, submission history",
+  "date_quote": "Submitted on 25 Sep 2015 (v1)",
+  "experiment_id": "experiment:lhcb",
+  "experiment_name": null,
+  "label": "LHCb, proton collisions at 7 and 8 TeV (2015)",
+  "paper": {
+    "arxiv": "1509.07645",
+    "doi": "10.1007/JHEP11(2015)190",
+    "journal": null,
+    "title": "Measurement of the forward-backward asymmetry in $Z/\\gamma^{\\ast} \\rightarrow \\mu^{+}\\mu^{-}$ decays and determination of the effective weak mixing angle"
+  },
+  "plot": "weak-mixing-angle",
+  "points": [
+    {
+      "as_written": "0.23142",
+      "confidence": "verified",
+      "definition": "effective leptonic angle at the Z",
+      "key": "angle",
+      "kind": "value",
+      "locator": "arXiv:1509.07645, abstract",
+      "panel": "main",
+      "quote": "$$sin^{2}θ_{W}^{eff} = 0.23142 \\pm 0.00073 \\pm 0.00052 \\pm 0.00056 $$",
+      "run": "7 and 8 TeV",
+      "series": "lhcb",
+      "uncertainties": [
+        {
+          "as_written": "0.00073",
+          "minus": 0.00073,
+          "plus": 0.00073,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.00052",
+          "minus": 0.00052,
+          "plus": 0.00052,
+          "type": "syst"
+        },
+        {
+          "as_written": "0.00056",
+          "minus": 0.00056,
+          "plus": 0.00056,
+          "type": "theory"
+        }
+      ],
+      "unit": "",
+      "value": 0.23142,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LHCb 2015",
+  "slug": "lhcb-2015-weak-angle",
+  "sources": [
+    "src:plots-lhcb-2015"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

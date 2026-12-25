@@ -1,0 +1,50 @@
+{
+  "date": "2014-08-21",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1408.5016, submission history",
+  "date_quote": "Submitted on 21 Aug 2014 (v1)",
+  "experiment_id": "experiment:d0",
+  "experiment_name": null,
+  "label": "D0, electron pairs (2014)",
+  "paper": {
+    "arxiv": "1408.5016",
+    "doi": "10.1103/PhysRevLett.115.041801",
+    "journal": null,
+    "title": "Measurement of the effective weak mixing angle in $p\\bar{p}\\rightarrow Z/\\gamma^{*}\\rightarrow e^{+}e^{-}$ events"
+  },
+  "plot": "weak-mixing-angle",
+  "points": [
+    {
+      "as_written": "0.23147",
+      "confidence": "verified",
+      "definition": "effective leptonic angle at the Z",
+      "key": "angle",
+      "kind": "value",
+      "locator": "arXiv:1408.5016, abstract",
+      "panel": "main",
+      "quote": "The measured value of $\\sin^2θ_{\\text{eff}}^{\\text{$\\ell$}}=0.23147 \\pm 0.00047$",
+      "series": "tevatron",
+      "uncertainties": [
+        {
+          "as_written": "0.00047",
+          "minus": 0.00047,
+          "plus": 0.00047,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.23147,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "D0 2014",
+  "slug": "d0-2014-weak-angle",
+  "sources": [
+    "src:plots-d0-2014"
+  ],
+  "superseded_by": "d0-2017-weak-angle",
+  "type": "measurement"
+}

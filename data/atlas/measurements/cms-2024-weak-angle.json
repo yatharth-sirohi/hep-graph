@@ -1,0 +1,52 @@
+{
+  "date": "2024-08-14",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2408.07622, submission history",
+  "date_quote": "Submitted on 14 Aug 2024 (v1)",
+  "experiment_id": "experiment:cms",
+  "experiment_name": null,
+  "label": "CMS, proton collisions at 13 TeV (2024)",
+  "paper": {
+    "arxiv": "2408.07622",
+    "doi": "10.1016/j.physletb.2025.139526",
+    "journal": null,
+    "title": "Measurement of the Drell-Yan forward-backward asymmetry and of the effective leptonic weak mixing angle in proton-proton collisions at $\\sqrt{s}$ = 13 TeV"
+  },
+  "plot": "weak-mixing-angle",
+  "points": [
+    {
+      "as_written": "0.23152",
+      "confidence": "verified",
+      "definition": "effective leptonic angle at the Z",
+      "key": "angle",
+      "kind": "value",
+      "locator": "arXiv:2408.07622, abstract",
+      "note": "The abstract on arXiv prints the sine without its square; the quantity is the squared sine of the paper's title.",
+      "panel": "main",
+      "quote": "we obtain $\\sinθ^\\ell_\\text{eff}$ = 0.23152 $\\pm$ 0.00031",
+      "run": "13 TeV",
+      "series": "cms",
+      "uncertainties": [
+        {
+          "as_written": "0.00031",
+          "minus": 0.00031,
+          "plus": 0.00031,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.23152,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CMS 2024",
+  "slug": "cms-2024-weak-angle",
+  "sources": [
+    "src:plots-cms-2024-2"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

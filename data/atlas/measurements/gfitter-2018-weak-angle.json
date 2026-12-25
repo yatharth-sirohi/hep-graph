@@ -1,0 +1,51 @@
+{
+  "date": "2018-03-05",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1803.01853, submission history",
+  "date_quote": "Submitted on 5 Mar 2018",
+  "experiment_id": null,
+  "experiment_name": "Gfitter group",
+  "label": "Gfitter global electroweak fit (2018)",
+  "paper": {
+    "arxiv": "1803.01853",
+    "doi": "10.1140/epjc/s10052-018-6131-3",
+    "journal": "Eur. Phys. J. C78, 675 (2018)",
+    "title": "Update of the global electroweak fit and constraints on two-Higgs-doublet models"
+  },
+  "plot": "weak-mixing-angle",
+  "points": [
+    {
+      "as_written": "0.23153",
+      "confidence": "verified",
+      "definition": "effective leptonic angle at the Z",
+      "key": "angle",
+      "kind": "value",
+      "locator": "arXiv:1803.01853, equation 3",
+      "panel": "main",
+      "quote": "eff = 0.23153 ± 0.00006tot",
+      "series": "prediction",
+      "tag": "Standard Model prediction",
+      "uncertainties": [
+        {
+          "as_written": "0.00006",
+          "minus": 6e-05,
+          "plus": 6e-05,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.23153,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "prediction",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Gfitter 2018",
+  "slug": "gfitter-2018-weak-angle",
+  "sources": [
+    "src:plots-gfitter-2018"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
