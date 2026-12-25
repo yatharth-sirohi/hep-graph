@@ -470,7 +470,9 @@ export function mount(ctx) {
   function drawFigures() {
     const wA = Math.floor(sectionWrap.clientWidth || 0);
     const wB = Math.floor(earthWrap.clientWidth || 0);
-    const by = figureScale(); // Projector mode: laid out narrower, then enlarged
+    // Projector mode: laid out narrower, then enlarged. Beside a tour's card there is less room, and the
+    // whole figure has to stand above the timeline bar (views.css, presenter mode).
+    const by = document.body.classList.contains('is-presenting') ? Math.min(1.2, figureScale()) : figureScale();
     if (wB >= 200) earthWrap.replaceChildren(enlarge(drawEarth(model, Math.floor(wB / by)), by));
     // Beside the Earth panel (a wide stage) the section matches its height; stacked (a phone) it does not.
     // (Its own drawn height, not the stretched panel's: that would chase itself.)
