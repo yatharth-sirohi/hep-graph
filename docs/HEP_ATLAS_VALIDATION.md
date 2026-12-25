@@ -292,31 +292,31 @@ Generated at 2026-12-25 by `scripts/atlas_validation_counts.py`. Every figure be
 
 | Type | Count |
 | --- | ---: |
-| Facilities | 101 |
-| Sites | 177 |
-| Accelerators | 65 |
+| Facilities | 109 |
+| Sites | 188 |
+| Accelerators | 66 |
 | Beamlines | 7 |
-| Experiments | 413 |
-| Detectors | 410 |
-| Collaborations | 348 |
+| Experiments | 441 |
+| Detectors | 455 |
+| Collaborations | 373 |
 | Institutions | 1512 |
 | People | 12 |
-| Results | 670 |
-| Documents | 203 |
+| Results | 693 |
+| Documents | 274 |
 | Topics | 49 |
-| Sources | 5142 |
+| Sources | 5411 |
 | Local maps | 50 |
 | Geometry features | 368 |
 | Membership rosters | 347 |
-| Coverage registry rows | 413 |
+| Coverage registry rows | 434 |
 
-50 local map(s) drawing 368 feature(s): 219 georeferenced, 101 derived, 42 surveyed, 6 inferred direction. 153 cross-check(s) are re-measured by the validator on every run, 45 entit(y/ies) are admitted as unlocated, and 53 facilit(y/ies) have no local map at all.
+50 local map(s) drawing 368 feature(s): 219 georeferenced, 101 derived, 42 surveyed, 6 inferred direction. 153 cross-check(s) are re-measured by the validator on every run, 45 entit(y/ies) are admitted as unlocated, and 61 facilit(y/ies) have no local map at all.
 
-Of 5142 sources, 1767 (34%) carry a recorded link-check status (`link_check.last_checked` or `link_check.http_status` is not null); the rest have never been through `python -m hepgraph.atlas.linkcheck`.
+Of 5411 sources, 1838 (34%) carry a recorded link-check status (`link_check.last_checked` or `link_check.http_status` is not null); the rest have never been through `python -m hepgraph.atlas.linkcheck`.
 
-Results by the type their publication used: 207 limit, 164 measurement, 95 technology milestone, 84 observation, 51 precision measurement, 35 evidence, 17 anomaly, 11 first detection, 6 discovery.
+Results by the type their publication used: 213 limit, 173 measurement, 96 technology milestone, 87 observation, 52 precision measurement, 37 evidence, 17 anomaly, 12 first detection, 6 discovery.
 
-Link-check outcomes by HTTP status: 1546 × 200, 14 × no response, 13 × 403, 10 × 503, 6 × 406.
+Link-check outcomes by HTTP status: 1621 × 200, 13 × 403, 4 × no response, 1 × 474.
 
 ### 8.2 Coverage registry, by tier and researched state
 
@@ -325,9 +325,9 @@ Link-check outcomes by HTTP status: 1546 × 200, 14 × no response, 13 × 403, 1
 | A | full | 21 |
 | A | partial | 2 |
 | B | full | 11 |
-| B | partial | 151 |
+| B | partial | 155 |
 | C | full | 2 |
-| C | partial | 123 |
+| C | partial | 140 |
 | D | full | 4 |
 | D | partial | 99 |
 
@@ -336,7 +336,7 @@ Link-check outcomes by HTTP status: 1546 × 200, 14 × no response, 13 × 403, 1
 | Level | Count |
 | --- | ---: |
 | error | 0 |
-| warning | 1909 |
+| warning | 1962 |
 | info | 17 |
 
 ### 8.4 Integration issues (`docs/atlas-worklog/INTEGRATION_ISSUES.md`)
@@ -380,11 +380,7 @@ Not provided this run. Regenerate with `--pytest-log <(pytest -q)` or `--junit-x
 
 ### 8.6 Browser test results
 
-1 result file(s) found under `test-results/atlas`.
-
-| File | Status | Checks passed | Uncaught errors | Checked at |
-| --- | --- | ---: | ---: | --- |
-| test-results/atlas/report.json | passed | 1/1 | 0 | 2026-12-22T07:06:39.810Z |
+No `*.json` result files found under `/tmp/claude-0/s/215455800651/scratchpad/walkin/wt/I5/test-results/atlas`. Run `node tests/browser_atlas.cjs` (and again with `HEP_ATLAS_DATA=generated`) first.
 
 ### 8.7 Manual / human-verified fields
 
