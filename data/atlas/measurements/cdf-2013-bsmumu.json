@@ -1,0 +1,56 @@
+{
+  "date": "2013-01-29",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1301.7048, submission history",
+  "date_quote": "Submitted on 29 Jan 2013 (v1)",
+  "experiment_id": "experiment:cdf",
+  "experiment_name": null,
+  "label": "CDF II, 10 fb⁻¹ (2013)",
+  "paper": {
+    "arxiv": "1301.7048",
+    "doi": "10.1103/PhysRevD.87.072003",
+    "journal": null,
+    "title": "Search for $B_s \\rightarrow \\mu^{+}\\mu^{-}$ and $B_d \\rightarrow \\mu^{+}\\mu^{-}$ decays with the full CDF Run II data set"
+  },
+  "plot": "bs-to-mumu",
+  "points": [
+    {
+      "as_written": "1.3",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 10
+        },
+        "note": "Stored in units of 10^-9.",
+        "rule": "scale"
+      },
+      "key": "bsmumu",
+      "kind": "value",
+      "locator": "arXiv:1301.7048, abstract",
+      "panel": "main",
+      "quote": "\\brbsmm = (1.3^{+0.9}_{-0.7}) \\times 10^{-8} $ and provide an upper limit of $\\brbsmm < 3.1\\times 10^{-8}$ at 95% confidence level",
+      "series": "tevatron",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.9}_{-0.7}",
+          "minus": 7.0,
+          "plus": 9.0,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-9",
+      "value": 13.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CDF 2013",
+  "slug": "cdf-2013-bsmumu",
+  "sources": [
+    "src:plots-cdf-2013"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

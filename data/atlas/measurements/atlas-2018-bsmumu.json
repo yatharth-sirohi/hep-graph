@@ -1,0 +1,49 @@
+{
+  "date": "2018-12-07",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1812.03017, submission history",
+  "date_quote": "Submitted on 7 Dec 2018 (v1)",
+  "experiment_id": "experiment:atlas",
+  "experiment_name": null,
+  "label": "ATLAS, Run 1 with 2015–2016 data (2018)",
+  "paper": {
+    "arxiv": "1812.03017",
+    "doi": "10.1007/JHEP04(2019)098",
+    "journal": null,
+    "title": "Study of the rare decays of $B^0_s$ and $B^0$ mesons into muon pairs using data collected during 2015 and 2016 with the ATLAS detector"
+  },
+  "plot": "bs-to-mumu",
+  "points": [
+    {
+      "as_written": "2.8",
+      "confidence": "verified",
+      "key": "bsmumu",
+      "kind": "value",
+      "locator": "arXiv:1812.03017, abstract",
+      "panel": "main",
+      "quote": "yielding ${\\cal B}(B^0_s \\to \\mu^+\\mu^-) = \\left( 2.8^{+0.8}_{-0.7} \\right) \\times 10^{-9}$",
+      "series": "atlas",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.8}_{-0.7}",
+          "minus": 0.7,
+          "plus": 0.8,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-9",
+      "value": 2.8,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ATLAS 2018",
+  "slug": "atlas-2018-bsmumu",
+  "sources": [
+    "src:plots-atlas-2018-2"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,55 @@
+{
+  "date": "1998-04-01",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevD.57.R3811, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1998,4,1]]",
+  "experiment_id": "experiment:cdf",
+  "experiment_name": null,
+  "label": "CDF, Tevatron Run I (1998)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevD.57.R3811",
+    "journal": "Physical Review D 57 R3811-R3816 (1998)",
+    "title": "Search for the decays B0d → μ+μ− and B0s → μ+μ− in pp̄ collisions at √s = 1.8 TeV"
+  },
+  "plot": "bs-to-mumu",
+  "points": [
+    {
+      "as_written": "2.0 × 10−6",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1000000000.0
+        },
+        "note": "Printed as a plain fraction; stored in units of 10^-9.",
+        "rule": "scale"
+      },
+      "key": "bsmumu",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG listing s086 (2008), Γ(μ+μ−), entry ABE 98; Phys. Rev. D 57, R3811",
+      "panel": "main",
+      "quote": "92 ABE <2.0 × 10−6 90 98 CDF p p at 1.8 TeV",
+      "run": "Run I",
+      "series": "tevatron",
+      "side": "upper",
+      "unit": "10^-9",
+      "value": 2000.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CDF 1998",
+  "slug": "cdf-1998-bsmumu",
+  "sources": [
+    "src:plots-l3-1997"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

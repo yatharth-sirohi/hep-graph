@@ -1,0 +1,47 @@
+{
+  "date": "2012-03-20",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1203.4493, submission history",
+  "date_quote": "Submitted on 20 Mar 2012 (v1)",
+  "experiment_id": "experiment:lhcb",
+  "experiment_name": null,
+  "label": "LHCb, 1 fb⁻¹ (2012)",
+  "paper": {
+    "arxiv": "1203.4493",
+    "doi": "10.1103/PhysRevLett.108.231801",
+    "journal": null,
+    "title": "Strong constraints on the rare decays Bs -> mu+ mu- and B0 -> mu+ mu-"
+  },
+  "plot": "bs-to-mumu",
+  "points": [
+    {
+      "as_written": "4.5",
+      "confidence": "verified",
+      "key": "bsmumu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:1203.4493, abstract",
+      "panel": "main",
+      "quote": "BR(Bs -> mu+ mu-) < 4.5 (3.8) x 10^-9 and BR(B0 -> mu+ mu-) < 1.0 (0.81) x 10^-9 at 95% (90%) confidence level",
+      "series": "lhcb",
+      "side": "upper",
+      "unit": "10^-9",
+      "value": 4.5,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LHCb 2012 limit",
+  "slug": "lhcb-2012-bsmumu",
+  "sources": [
+    "src:plots-lhcb-2012"
+  ],
+  "superseded_by": "lhcb-2012-bsmumu-evidence",
+  "type": "measurement"
+}

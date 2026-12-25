@@ -1,0 +1,54 @@
+{
+  "date": "2011-07-28",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1107.5834, submission history",
+  "date_quote": "Submitted on 28 Jul 2011",
+  "experiment_id": "experiment:cms",
+  "experiment_name": null,
+  "label": "CMS, 1.14 fb⁻¹ (2011)",
+  "paper": {
+    "arxiv": "1107.5834",
+    "doi": "10.1103/PhysRevLett.107.191802",
+    "journal": null,
+    "title": "Search for B(s) and B to dimuon decays in pp collisions at 7 TeV"
+  },
+  "plot": "bs-to-mumu",
+  "points": [
+    {
+      "as_written": "1.9",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 10
+        },
+        "note": "Printed as a plain fraction; stored in units of 10^-9.",
+        "rule": "scale"
+      },
+      "key": "bsmumu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:1107.5834, abstract",
+      "panel": "main",
+      "quote": "B(B(s) to mu^+ mu^-) < 1.9 10^-8 and B(B0 to mu^+ mu^-) < 4.6 10^-9, at 95% confidence level",
+      "series": "cms",
+      "side": "upper",
+      "unit": "10^-9",
+      "value": 19.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CMS 2011",
+  "slug": "cms-2011-bsmumu",
+  "sources": [
+    "src:plots-cms-2011-bs"
+  ],
+  "superseded_by": "cms-2012-bsmumu",
+  "type": "measurement"
+}

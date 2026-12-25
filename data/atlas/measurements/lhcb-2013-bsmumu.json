@@ -1,0 +1,49 @@
+{
+  "date": "2013-07-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1307.5024, submission history",
+  "date_quote": "Submitted on 18 Jul 2013 (v1)",
+  "experiment_id": "experiment:lhcb",
+  "experiment_name": null,
+  "label": "LHCb, 3 fb⁻¹ (2013)",
+  "paper": {
+    "arxiv": "1307.5024",
+    "doi": "10.1103/PhysRevLett.111.101805",
+    "journal": null,
+    "title": "Measurement of the $B^0_s \\to \\mu^+ \\mu^-$ branching fraction and search for $B^0 \\to \\mu^+ \\mu^-$ decays at the LHCb experiment"
+  },
+  "plot": "bs-to-mumu",
+  "points": [
+    {
+      "as_written": "2.9",
+      "confidence": "verified",
+      "key": "bsmumu",
+      "kind": "value",
+      "locator": "arXiv:1307.5024, abstract",
+      "panel": "main",
+      "quote": "${\\cal B}(B^0_s \\to\\mu^+\\mu^-) = (2.9^{+1.1}_{-1.0})\\times 10^{-9}$ is obtained",
+      "series": "lhcb",
+      "uncertainties": [
+        {
+          "as_written": "^{+1.1}_{-1.0}",
+          "minus": 1.0,
+          "plus": 1.1,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-9",
+      "value": 2.9,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LHCb 2013",
+  "slug": "lhcb-2013-bsmumu",
+  "sources": [
+    "src:plots-lhcb-2013"
+  ],
+  "superseded_by": "lhcb-2017-bsmumu",
+  "type": "measurement"
+}

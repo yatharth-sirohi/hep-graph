@@ -480,7 +480,7 @@ const results = [];
     const faint = await page.locator(".pp-chart .ch-curve-line.is-replaced").first()
       .evaluate((line) => Number(getComputedStyle(line).opacity));
     assert.ok(faint < 0.6, `a replaced curve is drawn at ${faint}`);
-    for (const route of ["w-mass", "muon-g-2/value", "rare-kaon-decays/charged", "higgs-mass"]) {
+    for (const route of ["w-mass", "muon-g-2/value", "rare-kaon-decays/charged", "higgs-mass", "bs-to-mumu"]) {
       await page.goto(`${base}/atlas/view/plot/${route}`);
       await drawn(page);
       const covered = await page.evaluate(() => {
@@ -606,7 +606,7 @@ const results = [];
     "muon-precision-physics": ["muon-g-2", "value"], "precision-and-rare-processes": ["muon-g-2", "precision"],
     "higgs-physics": ["higgs-mass", "main"], "collider-physics": ["higgs-mass", "main"], "electroweak-physics": ["w-mass", "main"],
     "neutron-physics": ["neutron-lifetime", "main"], "top-physics": ["top-mass", "main"],
-    "rare-kaon-physics": ["rare-kaon-decays", "charged"], "flavor-physics": ["rare-kaon-decays", "neutral"],
+    "b-physics": ["bs-to-mumu", "main"], "rare-kaon-physics": ["rare-kaon-decays", "charged"], "flavor-physics": ["rare-kaon-decays", "neutral"],
     "sterile-neutrinos": ["sterile-neutrinos", "electron"], "axions-alps": ["axion-coupling", "main"],
     "dark-matter": ["wimp-si", "main"], "direct-dark-matter-detection": ["wimp-si", "main"],
   };

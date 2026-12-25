@@ -1,0 +1,54 @@
+{
+  "date": "2004-03-19",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0403032, submission history",
+  "date_quote": "Submitted on 19 Mar 2004 (v1)",
+  "experiment_id": "experiment:cdf",
+  "experiment_name": null,
+  "label": "CDF II, 171 pb⁻¹ (2004)",
+  "paper": {
+    "arxiv": "hep-ex/0403032",
+    "doi": "10.1103/PhysRevLett.93.032001",
+    "journal": null,
+    "title": "Search for Bs->mu+mu- and Bd->mu+mu- Decays in ppbar Collisions at sqrt(s)=1.96 TeV"
+  },
+  "plot": "bs-to-mumu",
+  "points": [
+    {
+      "as_written": "5.8 x 10^-7",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1000000000.0
+        },
+        "note": "Printed as a plain fraction; stored in units of 10^-9.",
+        "rule": "scale"
+      },
+      "key": "bsmumu",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/0403032, abstract",
+      "panel": "main",
+      "quote": "BR(Bs->mu+mu-) < 5.8 x 10^-7 and BR(Bd->mu+mu-) < 1.5 x 10^-7 at 90% confidence level",
+      "series": "tevatron",
+      "side": "upper",
+      "unit": "10^-9",
+      "value": 580.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CDF 2004",
+  "slug": "cdf-2004-bsmumu",
+  "sources": [
+    "src:plots-cdf-2004"
+  ],
+  "superseded_by": "cdf-2005-bsmumu",
+  "type": "measurement"
+}

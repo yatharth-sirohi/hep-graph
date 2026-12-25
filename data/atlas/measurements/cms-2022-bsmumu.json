@@ -1,0 +1,62 @@
+{
+  "date": "2022-12-20",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2212.10311, submission history",
+  "date_quote": "Submitted on 20 Dec 2022 (v1)",
+  "experiment_id": "experiment:cms",
+  "experiment_name": null,
+  "label": "CMS, 2016 to 2018 data (2022)",
+  "paper": {
+    "arxiv": "2212.10311",
+    "doi": "10.1016/j.physletb.2023.137955",
+    "journal": null,
+    "title": "Measurement of the B$^0_\\mathrm{S}$ $\\to$ $\\mu^+\\mu^-$ decay properties and search for the B$^0$ $\\to$ $\\mu^+\\mu^-$ decay in proton-proton collisions at $\\sqrt{s}$ = 13 TeV"
+  },
+  "plot": "bs-to-mumu",
+  "points": [
+    {
+      "as_written": "3.83",
+      "confidence": "verified",
+      "key": "bsmumu",
+      "kind": "value",
+      "locator": "arXiv:2212.10311, results (HTML version)",
+      "note": "The third uncertainty is from the B production ratio fs/fu.",
+      "panel": "main",
+      "quote": "\\displaystyle\\mathcal{B}(\\PBzs\\to\\MM) ... \\left[3.83^{+0.38}_{-0.36}~\\stat\\,^{+0.19}_{-0.16}\\syst\\,^{+0.14}_{-0.13}\\,\\text{($f_{\\PQs}/f_{\\PQu}$)}\\right]\\times 10^{-9}",
+      "series": "cms",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.38}_{-0.36}",
+          "minus": 0.36,
+          "plus": 0.38,
+          "type": "stat"
+        },
+        {
+          "as_written": "^{+0.19}_{-0.16}",
+          "minus": 0.16,
+          "plus": 0.19,
+          "type": "syst"
+        },
+        {
+          "as_written": "^{+0.14}_{-0.13}",
+          "minus": 0.13,
+          "plus": 0.14,
+          "type": "other"
+        }
+      ],
+      "unit": "10^-9",
+      "value": 3.83,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CMS 2022",
+  "slug": "cms-2022-bsmumu",
+  "sources": [
+    "src:plots-cms-2022-bs"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
