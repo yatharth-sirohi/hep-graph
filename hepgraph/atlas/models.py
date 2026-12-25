@@ -2210,6 +2210,148 @@ def _discovery(record: dict) -> _Reader:
 
 
 # ---------------------------------------------------------------------------
+# From a handful of events to a branching ratio (views/count-to-rate-model.js)
+# ---------------------------------------------------------------------------
+
+COUNTS_SLUG = 'count-to-rate'
+COUNTS_METHODS = ('classical', 'fc', 'likelihood')
+COUNTS_METHOD_NOTES = (*COUNTS_METHODS, 'profile', 'marginal', 'significance')
+COUNTS_FACTS = ('observed', 'background', 'ses', 'ses_uncertainty', 'cl')
+COUNTS_CONTROLS = {'observed': 'observed', 'background': 'background', 'ses': 'ses', 'cl': 'cl'}
+
+
+def _is_counts(record: dict) -> bool:
+    return record.get('type') == 'count_facts'
+
+
+def _printed(node: dict) -> bool:
+    """`as_written` is in the quote and is the value, up to a power of ten (a percentage for the
+    confidence level; "no events" is zero)."""
+    written, value = str(node.get('as_written')), node['value']
+    if written not in _text(node.get('quote')):
+        return False
+    if written == 'no events':
+        return value == 0
+    try:
+        shown = float(written)
+    except ValueError:
+        return False
+    if value == 0 or shown == 0:
+        return value == shown
+    if shown == 68:                                    # "68% CL" is one standard deviation
+        return abs(value - 0.6827) < 1e-4
+    power = math.log10(value / shown)
+    return abs(power - round(power)) < 1e-9
+
+
+def _counts(record: dict, atlas) -> _Reader:
+    """The findings about `count-to-rate.json`, in a reader that reads no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    cases, methods, table = record.get('cases'), record.get('methods'), record.get('fc_table')
+    controls, papers = record.get('controls'), record.get('papers')
+    if record.get('schema') != SCHEMA or record.get('slug') != COUNTS_SLUG or not isinstance(cases, list) \
+            or not cases or not isinstance(methods, dict) or set(methods) != set(COUNTS_METHOD_NOTES) \
+            or not isinstance(table, list) or not table or not isinstance(papers, dict) \
+            or not isinstance(controls, dict) \
+            or set(controls) != {*COUNTS_CONTROLS, 'background_sigma'} \
+            or not all(isinstance(c, dict) and _number(c.get('min')) and _number(c.get('max'))
+                       and c['min'] < c['max'] for c in controls.values()):
+        reader.error('model-type', (), 'the counting file needs `schema`, `slug` "count-to-rate", `controls`, '
+                     '`cases`, `fc_table`, `papers` and `methods` ' + ', '.join(COUNTS_METHOD_NOTES))
+        return reader
+
+    def named(node, tokens) -> None:
+        for source in node.get('sources') or []:
+            if source not in papers:
+                reader.error('model-type', tokens, f'`papers` has no reference for {source!r}')
+
+    def quantity(node, tokens) -> float | None:
+        if not reader.cited(node, tokens):
+            return None
+        named(node, tokens)
+        value = node.get('value')
+        if not (_number(value) and value >= 0):
+            reader.error('model-dimension', tokens, f'value {value!r} is not a number of zero or more')
+        elif not (_text(node.get('display')) and isinstance(node.get('unit'), str)):
+            reader.error('model-dimension', tokens, 'needs `display` and `unit`')
+        elif not _printed(node):
+            reader.error('model-quote', tokens, f'the quote does not print {value!r} as '
+                         f'{node.get("as_written")!r}')
+        else:
+            return float(value)
+        return None
+
+    def matches(name, tokens, pairs) -> None:
+        """The same numbers as the Atlas's own point of the plot, in the branching ratio itself."""
+        record_ = atlas.measurements.get(name)
+        points = (record_ or {}).get('points') or []
+        for point in points:
+            if point.get('panel') == pairs['panel']:
+                break
+        else:
+            reader.error('dangling-reference', tokens, f'no measurement {name!r} with a point on '
+                         f'the {pairs["panel"]} panel')
+            return
+        scale = 1e-11 if point.get('unit') == '10^-11' else 1.0
+        theirs = {'value': point.get('value')}
+        for part in point.get('uncertainties') or []:
+            if part.get('type') == 'stat':
+                theirs.update(plus=part.get('plus'), minus=part.get('minus'))
+            if part.get('type') == 'total':
+                theirs['uncertainty'] = part.get('plus') * (scale if point.get('unit') else 1.0) / scale
+        for key, ours in pairs['ours'].items():
+            want = theirs.get(key)
+            if ours is None or want is None or not math.isclose(ours, want * scale, rel_tol=1e-9):
+                reader.error('model-dimension', tokens, f'`{key}` {ours!r} is not what {name} holds')
+
+    panels = {}
+    for n, case in enumerate(cases):
+        at = ('cases', n)
+        facts, published = case.get('facts'), case.get('published')
+        predictions = case.get('predictions')
+        extra = ('background_up', 'background_down') if case.get('id') == 'na62' else \
+            ('background_stat', 'background_syst_up', 'background_syst_down')
+        if not all(_text(case.get(k)) for k in ('id', 'name', 'short', 'decay', 'panel', 'measurement', 'paper')) \
+                or case.get('method') not in COUNTS_METHODS or not isinstance(facts, dict) \
+                or set(facts) != {*COUNTS_FACTS, *extra} or not isinstance(published, dict) or not published \
+                or not isinstance(predictions, list) or not predictions:
+            reader.error('model-type', at, 'a case needs `id`, `name`, `short`, `decay`, `panel`, `measurement`, '
+                         '`paper`, a `method`, `published`, `predictions` and `facts` '
+                         + ', '.join((*COUNTS_FACTS, *extra)))
+            continue
+        values = {key: quantity(node, (*at, 'facts', key)) for key, node in facts.items()}
+        for key, control in COUNTS_CONTROLS.items():
+            value = values.get(key)
+            if value is not None and not controls[control]['min'] <= value <= controls[control]['max']:
+                reader.error('model-dimension', (*at, 'facts', key), f'{value!r} is outside the control\'s range')
+        ours = {key: quantity(node, (*at, 'published', key)) for key, node in published.items()}
+        if reader.cited(case.get('how'), (*at, 'how')):
+            named(case['how'], (*at, 'how'))
+        main = {'value': ours['upper']} if 'upper' in ours else {k: ours.get(k) for k in ('value', 'plus', 'minus')}
+        matches(case['measurement'], (*at, 'published'), {'panel': case['panel'], 'ours': main})
+        for i, row in enumerate(predictions):
+            here = (*at, 'predictions', i)
+            pair = {k: quantity(row.get(k), (*here, k)) for k in ('value', 'uncertainty')}
+            if row.get('measurement'):
+                matches(row['measurement'], here, {'panel': case['panel'], 'ours': pair})
+        panels[case['id']] = case['panel']
+    for key, node in methods.items():
+        if reader.cited(node, ('methods', key)):
+            named(node, ('methods', key))
+            if not _text(node.get('what')):
+                reader.error('model-type', ('methods', key), 'a method needs `what`')
+    for n, row in enumerate(table):
+        at = ('fc_table', n)
+        if reader.cited(row, at):
+            named(row, at)
+            if not all(_number(row.get(k)) for k in ('cl', 'n', 'b', 'lo', 'hi')) \
+                    or row['quote'] != f'{row["lo"]:.2f}, {row["hi"]:.2f}':
+                reader.error('model-quote', at, 'a table entry needs `cl`, `n`, `b` and the `lo, hi` of its quote')
+    return reader
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -2234,6 +2376,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _ride_facts(record)
     if _is_discovery(record):
         return _discovery(record)
+    if _is_counts(record):
+        return _counts(record, atlas)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -2270,7 +2414,7 @@ def build_bundles(atlas) -> dict[str, dict]:
     index: dict[str, dict] = {}
     for slug in sorted(atlas.models):
         record = atlas.models[slug]
-        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record):
+        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record) or _is_counts(record):
             reader = _read(atlas, slug)
             if reader.failed:
                 rule, tokens, message, _ = reader.problems[0]

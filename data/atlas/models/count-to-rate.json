@@ -1,0 +1,768 @@
+{
+  "cases": [
+    {
+      "decay": "K+ -> pi+ nu nubar",
+      "facts": {
+        "background": {
+          "approx": false,
+          "as_written": "7.03",
+          "confidence": "verified",
+          "display": "7.03",
+          "locator": "arXiv:2103.15389, conclusions",
+          "note": "",
+          "quote": "7.03+1.05−0.82 background events are expected in the same signal regions",
+          "sources": [
+            "src:na62-jhep-2021-measurement"
+          ],
+          "unit": "",
+          "value": 7.03,
+          "verified_at": "2026-12-22"
+        },
+        "background_down": {
+          "approx": false,
+          "as_written": "0.82",
+          "confidence": "verified",
+          "display": "0.82",
+          "locator": "arXiv:2103.15389, conclusions",
+          "note": "",
+          "quote": "7.03+1.05−0.82 background events are expected in the same signal regions",
+          "sources": [
+            "src:na62-jhep-2021-measurement"
+          ],
+          "unit": "",
+          "value": 0.82,
+          "verified_at": "2026-12-22"
+        },
+        "background_up": {
+          "approx": false,
+          "as_written": "1.05",
+          "confidence": "verified",
+          "display": "1.05",
+          "locator": "arXiv:2103.15389, conclusions",
+          "note": "",
+          "quote": "7.03+1.05−0.82 background events are expected in the same signal regions",
+          "sources": [
+            "src:na62-jhep-2021-measurement"
+          ],
+          "unit": "",
+          "value": 1.05,
+          "verified_at": "2026-12-22"
+        },
+        "cl": {
+          "approx": false,
+          "as_written": "68",
+          "confidence": "verified",
+          "display": "68% CL",
+          "locator": "arXiv:2103.15389, abstract",
+          "note": "",
+          "quote": "at 68% CL",
+          "sources": [
+            "src:na62-jhep-2021-measurement"
+          ],
+          "unit": "",
+          "value": 0.6827,
+          "verified_at": "2026-12-22"
+        },
+        "observed": {
+          "approx": false,
+          "as_written": "20",
+          "confidence": "verified",
+          "display": "20",
+          "locator": "arXiv:2103.15389, abstract",
+          "note": "",
+          "quote": "based on the observation of 20 signal candidates",
+          "sources": [
+            "src:na62-jhep-2021-measurement"
+          ],
+          "unit": "",
+          "value": 20,
+          "verified_at": "2026-12-22"
+        },
+        "ses": {
+          "approx": false,
+          "as_written": "0.839",
+          "confidence": "verified",
+          "display": "0.839 × 10⁻¹¹",
+          "locator": "arXiv:2103.15389, abstract",
+          "note": "",
+          "quote": "a single event sensitivity of (0.839±0.054)×10−11",
+          "sources": [
+            "src:na62-jhep-2021-measurement"
+          ],
+          "unit": "",
+          "value": 8.39e-12,
+          "verified_at": "2026-12-22"
+        },
+        "ses_uncertainty": {
+          "approx": false,
+          "as_written": "0.054",
+          "confidence": "verified",
+          "display": "0.054 × 10⁻¹¹",
+          "locator": "arXiv:2103.15389, abstract",
+          "note": "",
+          "quote": "a single event sensitivity of (0.839±0.054)×10−11",
+          "sources": [
+            "src:na62-jhep-2021-measurement"
+          ],
+          "unit": "",
+          "value": 5.4e-13,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "how": {
+        "confidence": "verified",
+        "locator": "arXiv:2103.15389, section on the statistical interpretation",
+        "quote": "The K + → π + ν ν̄ branching ratio is determined using a binned maximum log-likelihood fit to the observed numbers of events in the nine categories",
+        "sources": [
+          "src:na62-jhep-2021-measurement"
+        ],
+        "verified_at": "2026-12-22",
+        "what": "A likelihood fit in nine categories. The page uses one total count."
+      },
+      "id": "na62",
+      "measurement": "na62-2021-kaon",
+      "method": "likelihood",
+      "name": "NA62, 2016-2018 data",
+      "panel": "charged",
+      "panel_scale": 1e-11,
+      "panel_unit": "10^-11",
+      "paper": "NA62 Collaboration, JHEP 06 (2021) 093, arXiv:2103.15389",
+      "predictions": [
+        {
+          "label": "Standard Model, as used by NA62",
+          "uncertainty": {
+            "approx": false,
+            "as_written": "1.0",
+            "confidence": "verified",
+            "display": "± 1.0 × 10⁻¹¹",
+            "locator": "arXiv:2103.15389, abstract",
+            "note": "",
+            "quote": "the Standard Model branching ratio of (8.4 ± 1.0) × 10−11",
+            "sources": [
+              "src:na62-jhep-2021-measurement"
+            ],
+            "unit": "",
+            "value": 1e-11,
+            "verified_at": "2026-12-22"
+          },
+          "value": {
+            "approx": false,
+            "as_written": "8.4",
+            "confidence": "verified",
+            "display": "8.4 × 10⁻¹¹",
+            "locator": "arXiv:2103.15389, abstract",
+            "note": "",
+            "quote": "the Standard Model branching ratio of (8.4 ± 1.0) × 10−11",
+            "sources": [
+              "src:na62-jhep-2021-measurement"
+            ],
+            "unit": "",
+            "value": 8.4e-11,
+            "verified_at": "2026-12-22"
+          }
+        },
+        {
+          "label": "Standard Model, Buras and Venturini 2021",
+          "measurement": "theory-bv-2021-kaon",
+          "uncertainty": {
+            "approx": false,
+            "as_written": "0.42",
+            "confidence": "verified",
+            "display": "± 0.42 × 10⁻¹¹",
+            "locator": "arXiv:2109.11032, eq. (7) (version 6)",
+            "note": "",
+            "quote": "B(K + → π + ν ν̄)SM = (8.60 ± 0.42) × 10−11",
+            "sources": [
+              "src:plots-theory-bv-2021"
+            ],
+            "unit": "",
+            "value": 4.2e-12,
+            "verified_at": "2026-12-22"
+          },
+          "value": {
+            "approx": false,
+            "as_written": "8.60",
+            "confidence": "verified",
+            "display": "8.60 × 10⁻¹¹",
+            "locator": "arXiv:2109.11032, eq. (7) (version 6)",
+            "note": "",
+            "quote": "B(K + → π + ν ν̄)SM = (8.60 ± 0.42) × 10−11",
+            "sources": [
+              "src:plots-theory-bv-2021"
+            ],
+            "unit": "",
+            "value": 8.6e-11,
+            "verified_at": "2026-12-22"
+          }
+        }
+      ],
+      "published": {
+        "minus": {
+          "approx": false,
+          "as_written": "3.4",
+          "confidence": "verified",
+          "display": "−3.4 × 10⁻¹¹",
+          "locator": "arXiv:2103.15389, abstract",
+          "note": "",
+          "quote": "BR$(K^+ \\rightarrow \\pi^+ \\nu\\bar{\\nu}) = (10.6^{+4.0}_{-3.4} |_{\\rm stat} \\pm 0.9_{\\rm syst}) \\times 10 ^{-11}$ at 68% CL",
+          "sources": [
+            "src:na62-jhep-2021-measurement"
+          ],
+          "unit": "",
+          "value": 3.4e-11,
+          "verified_at": "2026-12-22"
+        },
+        "plus": {
+          "approx": false,
+          "as_written": "4.0",
+          "confidence": "verified",
+          "display": "+4.0 × 10⁻¹¹",
+          "locator": "arXiv:2103.15389, abstract",
+          "note": "",
+          "quote": "BR$(K^+ \\rightarrow \\pi^+ \\nu\\bar{\\nu}) = (10.6^{+4.0}_{-3.4} |_{\\rm stat} \\pm 0.9_{\\rm syst}) \\times 10 ^{-11}$ at 68% CL",
+          "sources": [
+            "src:na62-jhep-2021-measurement"
+          ],
+          "unit": "",
+          "value": 4e-11,
+          "verified_at": "2026-12-22"
+        },
+        "significance": {
+          "approx": false,
+          "as_written": "3.4",
+          "confidence": "verified",
+          "display": "3.4σ",
+          "locator": "arXiv:2103.15389, section on the statistical interpretation",
+          "note": "",
+          "quote": "A p-value of 3.4 × 10−4 is obtained, corresponding to a signal significance of 3.4 standard deviations.",
+          "sources": [
+            "src:na62-jhep-2021-measurement"
+          ],
+          "unit": "",
+          "value": 3.4,
+          "verified_at": "2026-12-22"
+        },
+        "syst": {
+          "approx": false,
+          "as_written": "0.9",
+          "confidence": "verified",
+          "display": "± 0.9 × 10⁻¹¹",
+          "locator": "arXiv:2103.15389, abstract",
+          "note": "",
+          "quote": "BR$(K^+ \\rightarrow \\pi^+ \\nu\\bar{\\nu}) = (10.6^{+4.0}_{-3.4} |_{\\rm stat} \\pm 0.9_{\\rm syst}) \\times 10 ^{-11}$ at 68% CL",
+          "sources": [
+            "src:na62-jhep-2021-measurement"
+          ],
+          "unit": "",
+          "value": 9e-12,
+          "verified_at": "2026-12-22"
+        },
+        "value": {
+          "approx": false,
+          "as_written": "10.6",
+          "confidence": "verified",
+          "display": "10.6 × 10⁻¹¹",
+          "locator": "arXiv:2103.15389, abstract",
+          "note": "",
+          "quote": "BR$(K^+ \\rightarrow \\pi^+ \\nu\\bar{\\nu}) = (10.6^{+4.0}_{-3.4} |_{\\rm stat} \\pm 0.9_{\\rm syst}) \\times 10 ^{-11}$ at 68% CL",
+          "sources": [
+            "src:na62-jhep-2021-measurement"
+          ],
+          "unit": "",
+          "value": 1.06e-10,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "short": "NA62"
+    },
+    {
+      "decay": "KL -> pi0 nu nubar",
+      "facts": {
+        "background": {
+          "approx": false,
+          "as_written": "0.252",
+          "confidence": "verified",
+          "display": "0.252",
+          "locator": "arXiv:2411.11237, background estimation",
+          "note": "",
+          "quote": "The total number of background events in the signal region was estimated to be 0.252 ± 0.055stat +0.052 −0.067 syst",
+          "sources": [
+            "src:koto-klpi0nunu-limit-2024"
+          ],
+          "unit": "",
+          "value": 0.252,
+          "verified_at": "2026-12-22"
+        },
+        "background_stat": {
+          "approx": false,
+          "as_written": "0.055",
+          "confidence": "verified",
+          "display": "0.055",
+          "locator": "arXiv:2411.11237, background estimation",
+          "note": "",
+          "quote": "The total number of background events in the signal region was estimated to be 0.252 ± 0.055stat +0.052 −0.067 syst",
+          "sources": [
+            "src:koto-klpi0nunu-limit-2024"
+          ],
+          "unit": "",
+          "value": 0.055,
+          "verified_at": "2026-12-22"
+        },
+        "background_syst_down": {
+          "approx": false,
+          "as_written": "0.067",
+          "confidence": "verified",
+          "display": "0.067",
+          "locator": "arXiv:2411.11237, background estimation",
+          "note": "",
+          "quote": "The total number of background events in the signal region was estimated to be 0.252 ± 0.055stat +0.052 −0.067 syst",
+          "sources": [
+            "src:koto-klpi0nunu-limit-2024"
+          ],
+          "unit": "",
+          "value": 0.067,
+          "verified_at": "2026-12-22"
+        },
+        "background_syst_up": {
+          "approx": false,
+          "as_written": "0.052",
+          "confidence": "verified",
+          "display": "0.052",
+          "locator": "arXiv:2411.11237, background estimation",
+          "note": "",
+          "quote": "The total number of background events in the signal region was estimated to be 0.252 ± 0.055stat +0.052 −0.067 syst",
+          "sources": [
+            "src:koto-klpi0nunu-limit-2024"
+          ],
+          "unit": "",
+          "value": 0.052,
+          "verified_at": "2026-12-22"
+        },
+        "cl": {
+          "approx": false,
+          "as_written": "90",
+          "confidence": "verified",
+          "display": "90% CL",
+          "locator": "arXiv:2411.11237, abstract",
+          "note": "",
+          "quote": "at the 90% confidence level (C.L.)",
+          "sources": [
+            "src:koto-klpi0nunu-limit-2024"
+          ],
+          "unit": "",
+          "value": 0.9,
+          "verified_at": "2026-12-22"
+        },
+        "observed": {
+          "approx": false,
+          "as_written": "no events",
+          "confidence": "verified",
+          "display": "0",
+          "locator": "arXiv:2411.11237, conclusions and prospects",
+          "note": "",
+          "quote": "we examined the signal region and found no events",
+          "sources": [
+            "src:koto-klpi0nunu-limit-2024"
+          ],
+          "unit": "",
+          "value": 0,
+          "verified_at": "2026-12-22"
+        },
+        "ses": {
+          "approx": false,
+          "as_written": "9.33",
+          "confidence": "verified",
+          "display": "9.33 × 10⁻¹⁰",
+          "locator": "arXiv:2411.11237, normalization and single event sensitivity",
+          "note": "",
+          "quote": "the SES was estimated to be (9.33 ± 0.06stat ± 0.84syst ) × 10−10",
+          "sources": [
+            "src:koto-klpi0nunu-limit-2024"
+          ],
+          "unit": "",
+          "value": 9.33e-10,
+          "verified_at": "2026-12-22"
+        },
+        "ses_uncertainty": {
+          "approx": false,
+          "as_written": "0.84",
+          "confidence": "verified",
+          "display": "0.84 × 10⁻¹⁰ (syst)",
+          "locator": "arXiv:2411.11237, normalization and single event sensitivity",
+          "note": "",
+          "quote": "the SES was estimated to be (9.33 ± 0.06stat ± 0.84syst ) × 10−10",
+          "sources": [
+            "src:koto-klpi0nunu-limit-2024"
+          ],
+          "unit": "",
+          "value": 8.4e-11,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "how": {
+        "confidence": "verified",
+        "locator": "arXiv:2411.11237, conclusions and prospects",
+        "quote": "By using the Poisson statistics and taking the uncertainty on SES into account",
+        "sources": [
+          "src:koto-klpi0nunu-limit-2024"
+        ],
+        "verified_at": "2026-12-22",
+        "what": "A Poisson limit that also folds in the uncertainty on the single event sensitivity. The page does not fold it in."
+      },
+      "id": "koto",
+      "measurement": "koto-2024-kaon",
+      "method": "classical",
+      "name": "KOTO, 2021 data",
+      "panel": "neutral",
+      "panel_scale": 1,
+      "panel_unit": "",
+      "paper": "KOTO Collaboration, Phys. Rev. Lett. 134, 081802 (2025), arXiv:2411.11237",
+      "predictions": [
+        {
+          "label": "Standard Model, Buras and Venturini 2021",
+          "measurement": "theory-bv-2021-kaon",
+          "uncertainty": {
+            "approx": false,
+            "as_written": "0.15",
+            "confidence": "verified",
+            "display": "± 0.15 × 10⁻¹¹",
+            "locator": "arXiv:2109.11032, eq. (7) (version 6)",
+            "note": "",
+            "quote": "B(KL → π 0 ν ν̄)SM = (2.94 ± 0.15) × 10−11",
+            "sources": [
+              "src:plots-theory-bv-2021"
+            ],
+            "unit": "",
+            "value": 1.5e-12,
+            "verified_at": "2026-12-22"
+          },
+          "value": {
+            "approx": false,
+            "as_written": "2.94",
+            "confidence": "verified",
+            "display": "2.94 × 10⁻¹¹",
+            "locator": "arXiv:2109.11032, eq. (7) (version 6)",
+            "note": "",
+            "quote": "B(KL → π 0 ν ν̄)SM = (2.94 ± 0.15) × 10−11",
+            "sources": [
+              "src:plots-theory-bv-2021"
+            ],
+            "unit": "",
+            "value": 2.94e-11,
+            "verified_at": "2026-12-22"
+          }
+        }
+      ],
+      "published": {
+        "upper": {
+          "approx": false,
+          "as_written": "2.2",
+          "confidence": "verified",
+          "display": "< 2.2 × 10⁻⁹",
+          "locator": "arXiv:2411.11237, conclusions and prospects",
+          "note": "",
+          "quote": "we set an upper limit on the branching fraction for the KL → π 0 νν decay to be 2.2 × 10−9 at the 90% C.L.",
+          "sources": [
+            "src:koto-klpi0nunu-limit-2024"
+          ],
+          "unit": "",
+          "value": 2.2e-09,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "short": "KOTO"
+    }
+  ],
+  "controls": {
+    "background": {
+      "max": 30,
+      "min": 0
+    },
+    "background_sigma": {
+      "max": 10,
+      "min": 0
+    },
+    "cl": {
+      "max": 0.99,
+      "min": 0.68
+    },
+    "observed": {
+      "max": 60,
+      "min": 0
+    },
+    "ses": {
+      "max": 1e-08,
+      "min": 1e-12
+    }
+  },
+  "fc_table": [
+    {
+      "b": 0.0,
+      "cl": 0.6827,
+      "confidence": "verified",
+      "hi": 1.29,
+      "lo": 0.0,
+      "locator": "arXiv:physics/9711021, TABLE II, row n0 = 0, column b = 0.0",
+      "n": 0,
+      "quote": "0.00, 1.29",
+      "sources": [
+        "src:ctr-feldman-cousins-1998"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    {
+      "b": 0.0,
+      "cl": 0.6827,
+      "confidence": "verified",
+      "hi": 2.75,
+      "lo": 0.37,
+      "locator": "arXiv:physics/9711021, TABLE II, row n0 = 1, column b = 0.0",
+      "n": 1,
+      "quote": "0.37, 2.75",
+      "sources": [
+        "src:ctr-feldman-cousins-1998"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    {
+      "b": 3.0,
+      "cl": 0.6827,
+      "confidence": "verified",
+      "hi": 3.78,
+      "lo": 0.0,
+      "locator": "arXiv:physics/9711021, TABLE II, row n0 = 4, column b = 3.0",
+      "n": 4,
+      "quote": "0.00, 3.78",
+      "sources": [
+        "src:ctr-feldman-cousins-1998"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    {
+      "b": 5.0,
+      "cl": 0.6827,
+      "confidence": "verified",
+      "hi": 8.81,
+      "lo": 1.9,
+      "locator": "arXiv:physics/9711021, TABLE II, row n0 = 10, column b = 5.0",
+      "n": 10,
+      "quote": "1.90, 8.81",
+      "sources": [
+        "src:ctr-feldman-cousins-1998"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    {
+      "b": 5.0,
+      "cl": 0.6827,
+      "confidence": "verified",
+      "hi": 20.3,
+      "lo": 10.83,
+      "locator": "arXiv:physics/9711021, TABLE II, row n0 = 20, column b = 5.0",
+      "n": 20,
+      "quote": "10.83, 20.30",
+      "sources": [
+        "src:ctr-feldman-cousins-1998"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    {
+      "b": 0.0,
+      "cl": 0.9,
+      "confidence": "verified",
+      "hi": 2.44,
+      "lo": 0.0,
+      "locator": "arXiv:physics/9711021, TABLE IV, row n0 = 0, column b = 0.0",
+      "n": 0,
+      "quote": "0.00, 2.44",
+      "sources": [
+        "src:ctr-feldman-cousins-1998"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    {
+      "b": 3.0,
+      "cl": 0.9,
+      "confidence": "verified",
+      "hi": 1.08,
+      "lo": 0.0,
+      "locator": "arXiv:physics/9711021, TABLE IV, row n0 = 0, column b = 3.0",
+      "n": 0,
+      "quote": "0.00, 1.08",
+      "sources": [
+        "src:ctr-feldman-cousins-1998"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    {
+      "b": 0.0,
+      "cl": 0.9,
+      "confidence": "verified",
+      "hi": 4.36,
+      "lo": 0.11,
+      "locator": "arXiv:physics/9711021, TABLE IV, row n0 = 1, column b = 0.0",
+      "n": 1,
+      "quote": "0.11, 4.36",
+      "sources": [
+        "src:ctr-feldman-cousins-1998"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    {
+      "b": 0.0,
+      "cl": 0.9,
+      "confidence": "verified",
+      "hi": 8.6,
+      "lo": 1.47,
+      "locator": "arXiv:physics/9711021, TABLE IV, row n0 = 4, column b = 0.0",
+      "n": 4,
+      "quote": "1.47, 8.60",
+      "sources": [
+        "src:ctr-feldman-cousins-1998"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    {
+      "b": 3.0,
+      "cl": 0.9,
+      "confidence": "verified",
+      "hi": 5.6,
+      "lo": 0.0,
+      "locator": "arXiv:physics/9711021, TABLE IV, row n0 = 4, column b = 3.0",
+      "n": 4,
+      "quote": "0.00, 5.60",
+      "sources": [
+        "src:ctr-feldman-cousins-1998"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    {
+      "b": 5.0,
+      "cl": 0.9,
+      "confidence": "verified",
+      "hi": 7.53,
+      "lo": 0.0,
+      "locator": "arXiv:physics/9711021, TABLE IV, row n0 = 7, column b = 5.0",
+      "n": 7,
+      "quote": "0.00, 7.53",
+      "sources": [
+        "src:ctr-feldman-cousins-1998"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    {
+      "b": 3.0,
+      "cl": 0.9,
+      "confidence": "verified",
+      "hi": 13.5,
+      "lo": 2.63,
+      "locator": "arXiv:physics/9711021, TABLE IV, row n0 = 10, column b = 3.0",
+      "n": 10,
+      "quote": "2.63, 13.50",
+      "sources": [
+        "src:ctr-feldman-cousins-1998"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    {
+      "b": 0.0,
+      "cl": 0.9,
+      "confidence": "verified",
+      "hi": 28.52,
+      "lo": 13.55,
+      "locator": "arXiv:physics/9711021, TABLE IV, row n0 = 20, column b = 0.0",
+      "n": 20,
+      "quote": "13.55, 28.52",
+      "sources": [
+        "src:ctr-feldman-cousins-1998"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    {
+      "b": 5.0,
+      "cl": 0.9,
+      "confidence": "verified",
+      "hi": 23.52,
+      "lo": 8.55,
+      "locator": "arXiv:physics/9711021, TABLE IV, row n0 = 20, column b = 5.0",
+      "n": 20,
+      "quote": "8.55, 23.52",
+      "sources": [
+        "src:ctr-feldman-cousins-1998"
+      ],
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "methods": {
+    "classical": {
+      "confidence": "verified",
+      "locator": "PDG 2026 review of statistics, §40.4.1, eqs. (40.70)-(40.74)",
+      "quote": "It happens that for the case of b = 0, the upper limit from Eq. (40.74) coincides numerically with",
+      "sources": [
+        "src:glossary-pdg-2026-statistics"
+      ],
+      "verified_at": "2026-12-22",
+      "what": "Upper limit only: P(N <= n | s + b) / P(N <= n | b) = 1 - CL (eq. 40.72). With b = 0 it is the classical Poisson limit of eq. (40.81b)."
+    },
+    "fc": {
+      "confidence": "verified",
+      "locator": "arXiv:physics/9711021, Sec. IV A",
+      "quote": "Values of n are added to the acceptance region for a given µ in decreasing order of R, until the sum of P (n|µ) meets or exceeds the desired",
+      "sources": [
+        "src:ctr-feldman-cousins-1998"
+      ],
+      "verified_at": "2026-12-22",
+      "what": "Feldman-Cousins: n is ranked by R = P(n|s+b) / P(n|s_best+b), s_best = max(0, n - b)."
+    },
+    "likelihood": {
+      "confidence": "verified",
+      "locator": "PDG 2026 review of statistics, §40.4.2.3, eq. (40.78) and Table 40.1",
+      "quote": "the confidence region at confidence level 1 − α is therefore given by the set of θ values satisfying",
+      "sources": [
+        "src:glossary-pdg-2026-statistics"
+      ],
+      "verified_at": "2026-12-22",
+      "what": "Every s with -2 ln[L(s)/L(best)] <= the chi-square quantile (1.00 at 68.27%, 2.71 at 90%). Large-sample rule; approximate for few events."
+    },
+    "marginal": {
+      "confidence": "verified",
+      "locator": "PDG 2026 review of statistics, §40.3.2.1, eqs. (40.52)-(40.53)",
+      "quote": "It is in effect an average of models each with a given ν, where the average is carried out with respect to the prior",
+      "sources": [
+        "src:glossary-pdg-2026-statistics"
+      ],
+      "verified_at": "2026-12-22",
+      "what": "For the limit, Feldman-Cousins and the significance, the Poisson probabilities are averaged over a Gaussian background of width sigma_b, cut at zero."
+    },
+    "profile": {
+      "confidence": "verified",
+      "locator": "PDG 2026 review of statistics, §40.2.6.1, eq. (40.41)",
+      "quote": "is equivalent to using the profile likelihood, which depends only on θ",
+      "sources": [
+        "src:glossary-pdg-2026-statistics"
+      ],
+      "verified_at": "2026-12-22",
+      "what": "The background is re-fitted for every s, held near its estimate by a Gaussian of width sigma_b."
+    },
+    "significance": {
+      "confidence": "verified",
+      "locator": "PDG 2026 review of statistics, §40.3.2, eq. (40.48)",
+      "quote": "only upward fluctuations of the estimated rate appear signal like, this is defined as",
+      "sources": [
+        "src:glossary-pdg-2026-statistics"
+      ],
+      "verified_at": "2026-12-22",
+      "what": "p = P(N >= n | background only); Z = the number of one-sided Gaussian standard deviations with that tail."
+    }
+  },
+  "papers": {
+    "src:ctr-feldman-cousins-1998": "G. J. Feldman and R. D. Cousins, Phys. Rev. D 57, 3873 (1998), arXiv:physics/9711021",
+    "src:glossary-pdg-2026-statistics": "Particle Data Group, Review of Particle Physics 2026, section 40 (Statistics)",
+    "src:koto-klpi0nunu-limit-2024": "KOTO Collaboration, Phys. Rev. Lett. 134, 081802 (2025), arXiv:2411.11237",
+    "src:na62-jhep-2021-measurement": "NA62 Collaboration, JHEP 06 (2021) 093, arXiv:2103.15389",
+    "src:plots-theory-bv-2021": "A. J. Buras and E. Venturini, arXiv:2109.11032"
+  },
+  "schema": "hep-atlas/0.2",
+  "slug": "count-to-rate",
+  "type": "count_facts"
+}
