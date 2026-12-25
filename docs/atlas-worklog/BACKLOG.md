@@ -831,3 +831,15 @@ sentence below the first screen on most records; a detector's panel does not sho
 published size, which stays on the model page; on maps, "Follow the proton" and the legend start open;
 the sterile-neutrino electron panel's minimum was lowered from 14 points to 11; Daya Bay, the ESSnuSB far
 detector and Jinping count as whole detectors in the outline count (128 with them, 125 without).
+
+## Landing review, 25 December
+
+Findings of the one review round (flagship models and 3D screens) that are not wrong facts, broken pages or
+unreadable. Open. One line each: where, what, evidence, size.
+
+- `data/atlas/models/cms.json`, not_drawn: the shielding round the forward calorimeters (40 cm steel, 40 cm concrete, 5 cm polyethylene) is neither drawn nor listed. Evidence: CMS paper section 5.4, page 146, figure 7.47. Size S.
+- `data/atlas/models/cms.json`, outer HCAL: the printed radial distance 4.07 m is the outer face of the middle ring and the inner face of rings 1 and 2, and no note says so. Evidence: CMS paper section 5.3, pages 138 and 139. Size S.
+- `data/atlas/models/cms.json`, hcal-barrel dims.r_in (1.77 m): no note that figure 7.47 labels 1.930 m for the bottom of the HB box. Evidence: CMS paper figure 7.47, page 198, and page 122. Size S.
+- Walk inside a model (CMS, LZ): a part selected before the walk leaves all others faded, a see-through haze in which the selection is hard to make out. Evidence: /atlas/view/model/cms, choose the forward calorimeter, then walk in; clear with nothing selected. Size S.
+- `data/atlas/models/lz.json`, line above the picture: begins "From the 2017 design report." without saying that it is about the water tank's size. Evidence: /atlas/view/model/lz, first screen. Size S.
+- `data/atlas/models/super-kamiokande.json`, not_drawn "Rock cavern": says the paper gives no cavern dimensions; figure 40 labels one outline 4000 cm by 4200 cm without saying whether it is tank or rock. Evidence: Nucl. Instrum. Meth. A 501, page 452. Size S.
