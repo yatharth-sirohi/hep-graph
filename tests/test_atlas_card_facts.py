@@ -465,3 +465,49 @@ def test_a_result_card_says_what_was_measured_and_whose_years_it_counts():
     facts = {f["key"]: f["label"] for f in node(stdin=json.dumps([call]))["results"][0]}
     assert facts["key_value"] == "mass of the new boson"
     assert facts["after"] == "years after CMS began taking data"
+
+
+# ---- a limit reads as a limit -----------------------------------------------
+BOUND_LABELS = {"upper limit", "lower limit", "exclusion limit"}
+
+
+def test_a_limit_result_never_shows_a_bare_number(cards, everything):
+    """Every limit result with a number says which side it bounds, in the figure and in the
+    label; the one number that is not a limit (a threshold) says what it is."""
+    bare, seen = [], 0
+    for rid, record in everything.items():
+        if record.get("result_type") != "limit" or not record.get("key_value"):
+            continue
+        seen += 1
+        display = record["key_value"]["display"]
+        fact = next((f for f in cards["types"]["result"][rid] if f["key"] == "key_value"), None)
+        if "threshold" in display:
+            assert fact is None or "threshold" in fact["note"], (rid, fact)
+            continue
+        says = re.search(r"[<>≤≥]|\bexclu|\b(upper|lower) (limit|bound)", display)
+        if not says or (fact and fact["label"] not in BOUND_LABELS):
+            bare.append((rid, display, fact and fact["label"]))
+    assert seen > 60 and not bare, bare
+
+
+def test_an_experiments_limit_figure_says_which_side_it_bounds():
+    bare = [(path.stem, spec["quantity"]["display"])
+            for path in sorted((DATA / "experiments").glob("*.json"))
+            for spec in json.loads(path.read_text(encoding="utf-8")).get("key_specs") or []
+            if "cross-section limit" in spec.get("label", "") and not re.search(r"[<>≤≥]", spec["quantity"]["display"])]
+    assert not bare
+
+
+@pytest.mark.parametrize("display,label,figure", [
+    ("< 0.81 x 10^-39 cm^2 (90% CL, at 5 GeV/c²)", "upper limit", "< 0.81 x 10^-39"),
+    ("> 3.0 x 10^23 yr (90% CL)", "lower limit", "> 3.0 x 10^23"),
+    ("mν < 0.45 eV (90% CL)", "upper limit", "mν < 0.45 eV (90% CL)"),
+    ("top quark excluded below 30.2 GeV/c²", "lower limit", "top quark excluded below 30.2 GeV/c²"),
+    ("monopole masses up to 75 GeV/c² excluded", "exclusion limit", "monopole masses up to 75 GeV/c² excluded"),
+    ("723.4 ± 45.3", "measured value", "723.4 ± 45.3"),
+])
+def test_a_result_card_labels_a_bound_by_its_side(display, label, figure):
+    call = ["cardFacts", "result", {"id": "result:x", "date": "2024", "key_value": quantity(display, "cross_section", unit="")},
+            {"atlas": {"topics": {}, "experiments": {}}}]
+    fact = node(stdin=json.dumps([call]))["results"][0][0]
+    assert (fact["label"], fact["figure"]) == (label, figure)

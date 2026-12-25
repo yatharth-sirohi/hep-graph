@@ -551,6 +551,17 @@ export function byStart(intervals) {
   return [...(intervals || [])].sort((a, b) => startText(a).localeCompare(startText(b)));
 }
 
+/** Which side of a limit a result's key value bounds, read from its authored wording ("<",
+ * ">", "excluded"): 'upper limit', 'lower limit', 'exclusion limit', or null. A value quoted
+ * with an error is a measurement, whatever range its wording names. */
+export function boundOf(q) {
+  const text = String((q && q.display) || '');
+  if (/±|\+-/.test(text)) return null;
+  if (/[<≤]|\bupper (limit|bound)\b/i.test(text)) return 'upper limit';
+  if (/[>≥]|\blower (limit|bound)\b|\bexcluded below\b/i.test(text)) return 'lower limit';
+  return /\bexclu(ded|sion)\b/i.test(text) ? 'exclusion limit' : null;
+}
+
 /** One stage in words: its label as written, the status only where the label does not say
  * it, then its dates. */
 export function stageLine(iv) {

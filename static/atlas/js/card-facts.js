@@ -22,7 +22,7 @@
 // `note` is a short remainder of the source's wording, shown in brackets after the label;
 // `worded` marks a figure that is the whole wording and is set in smaller type.
 import {
-  activeIn, statusForTimeline, monthToYear, startsBy, titleCase, regionName,
+  activeIn, statusForTimeline, monthToYear, startsBy, titleCase, regionName, boundOf,
 } from './model.js';
 
 export const MAX_FACTS = 5;
@@ -199,10 +199,12 @@ export function experimentName(experiment) {
   const names = [experiment.name, ...(experiment.aliases || [])].filter((name) => name && name.length <= 16);
   return names[0] || (/\(([^)]{2,16})\)\s*$/.exec(experiment.name || '') || [])[1] || 'its experiment';
 }
-/** What a result's headline number is, in words. A mass is said where the result's own name says
- * the quoted energy is one; many values are limits, so only one with an error is called measured. */
+/** What a result's headline number is, in words. A limit is called one. A mass is said where the result's own name says
+ * the quoted energy is one; only a value with an error is called measured. */
 function measuredWhat(r) {
   const kv = r.key_value || {};
+  const bound = boundOf(kv);
+  if (bound) return bound;
   const measured = /±|\+-/.test(kv.display || '');
   if (measured && /eV/.test(kv.unit || '')) {
     if (/\bnew (boson|particle)\b/i.test(r.name || '')) return 'mass of the new boson';
@@ -449,7 +451,7 @@ const BY_TYPE = {
     const onTopic = topic ? (j.resultsByTopic.get(topic.id) || []).length : 0;
     const topicName = topic && (topic.name.length <= 30 ? lower(topic.name) : 'this topic');
     const significance = /^\W*\d[\d.]*\s*σ/.test(r.significance || '') ? sourced('significance', 'significance', r.significance, '/significance') : null;
-    // Many key values are limits: only one quoted with an error is called measured.
+    // Many key values are limits: the label says which side they bound (measuredWhat).
     const kv = r.key_value;
     const value = sourced('key_value', measuredWhat(r), kv, '/key_value', {}, { keepUnit: true });
     const repeats = value && significance && `${value.figure}${value.unit}` === `${significance.figure}${significance.unit}`;
