@@ -76,3 +76,5 @@
   .eb-table th, .eb-table td { border: 0; padding: 1px 0; }
   .eb-table td::before { content: attr(data-label) ": "; color: var(--muted); }
 }
+/* A long DOI wraps instead of pushing the Paper column out of sight. */
+@media (min-width: 601px) { .eb-table td a { display: inline-block; max-width: 24ch; overflow-wrap: anywhere; } }
