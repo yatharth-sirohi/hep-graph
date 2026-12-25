@@ -7,16 +7,19 @@ network: it makes outbound HTTP requests, so a human runs it deliberately.
 
 What it does, per source file:
 
-* fetches `url` with a HEAD (falling back to GET when HEAD is refused: 405,
-  406 or 501),
-* never contacts inspirehep.net: those sources are listed as skipped,
+* fetches `url` with a HEAD (falling back to GET when HEAD is refused:
+  405, 406 or 501),
 * writes `link_check.last_checked`, `link_check.http_status` and
   `link_check.redirect` back into the file,
 * writes a top-level `content_hash` (A18) — the SHA-256 of the fetched body,
   truncated to 16 hex characters — when a body was actually read,
 * rewrites the file in the A11 canonical form so the diff stays reviewable.
 
-What it never does (A22): **fail**.  A 5xx, a timeout or a DNS failure is
+What it never does: contact INSPIRE, or HEPData (which refuses automated
+reading).  A source on one of those hosts (`NEVER_CONTACT`) is not selected,
+and a redirect to one is recorded but not followed.
+
+What it also never does (A22): **fail**.  A 5xx, a timeout or a DNS failure is
 recorded and reported; the exit status stays 0.  Only a genuine local problem
 (no data directory, unwritable file) is an error.  A 404/410 on the sole
 source of a `verified` value is printed under "review required" for a human
@@ -49,7 +52,35 @@ DEFAULT_TIMEOUT_SECONDS = 20.0
 # A22: these statuses put a source on the "review required" list.
 GONE_STATUSES: frozenset[int] = frozenset({404, 410})
 CONTENT_HASH_CHARS = 16
+# Hosts no tool of this project ever requests (sources there stay on record).
+NEVER_CONTACT: tuple[str, ...] = ('inspirehep.net', 'hepdata.net')
+# Statuses a server gives a HEAD it would not give a GET.
+HEAD_REFUSED: frozenset[int] = frozenset({405, 406, 501})
 MAX_BODY_BYTES = 2_000_000
+
+
+def never_contact(url: str) -> bool:
+    """True when `url` is on a host that is never requested (or a subdomain)."""
+    text = url.strip()
+    try:
+        host = urllib.parse.urlsplit(text if '//' in text else '//' + text).hostname or ''
+    except ValueError:
+        return False  # not a URL: urllib will refuse it without a request
+    host = urllib.parse.unquote(host).lower().rstrip('.')  # urllib decodes %2E in a host too
+    return any(host == name or host.endswith('.' + name) for name in NEVER_CONTACT)
+
+
+class GuardedRedirect(urllib.request.HTTPRedirectHandler):
+    """Follows redirects, except to a host that is never contacted: the 3xx
+    then comes back to the caller as an HTTPError."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if never_contact(newurl):
+            return None
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_OPENER = urllib.request.build_opener(GuardedRedirect())
 
 
 @dataclass(frozen=True)
@@ -78,6 +109,7 @@ class Report:
     checked: list[tuple[str, CheckResult]] = field(default_factory=list)
     skipped: list[tuple[str, str]] = field(default_factory=list)
     written: list[str] = field(default_factory=list)
+    never_contacted: int = 0
 
     @property
     def review_required(self) -> list[tuple[str, CheckResult]]:
@@ -121,6 +153,8 @@ def select_sources(atlas: Any, *, only_stale: int | None = None, limit: int | No
         record = atlas.by_type('source')[source_id]
         if not isinstance(record.get('url'), str) or not record['url'].strip():
             continue
+        if never_contact(record['url']):
+            continue
         if only_stale is not None and not is_stale(record, days=only_stale, today=today):
             continue
         chosen.append((source_id, record))
@@ -133,17 +167,15 @@ def select_sources(atlas: Any, *, only_stale: int | None = None, limit: int | No
 # Fetching
 # ---------------------------------------------------------------------------
 
-def _never_contacted(url: str) -> bool:
-    host = (urllib.parse.urlsplit(url).hostname or '').lower()
-    return host == 'inspirehep.net' or host.endswith('.inspirehep.net')
-
-
 def check_url(url: str, *, timeout: float = DEFAULT_TIMEOUT_SECONDS) -> CheckResult:
     """Fetch one URL and describe what came back.  Never raises."""
+    if never_contact(url):
+        return CheckResult(url=url, error='not requested: this host is never contacted')
     for method in ('HEAD', 'GET'):
-        request = urllib.request.Request(url, method=method, headers={'User-Agent': USER_AGENT})
+        request = urllib.request.Request(
+            url, method=method, headers={'User-Agent': USER_AGENT, 'Accept': '*/*'})
         try:
-            with urllib.request.urlopen(request, timeout=timeout) as response:
+            with _OPENER.open(request, timeout=timeout) as response:
                 final_url = response.geturl()
                 body = response.read(MAX_BODY_BYTES) if method == 'GET' else b''
                 return CheckResult(
@@ -153,8 +185,12 @@ def check_url(url: str, *, timeout: float = DEFAULT_TIMEOUT_SECONDS) -> CheckRes
                     content_hash=_content_hash(body) if body else None,
                 )
         except urllib.error.HTTPError as exc:
-            # 405/406/501 mean "not with HEAD here" (arXiv answers 406); retry once with GET.
-            if method == 'HEAD' and exc.code in {405, 406, 501}:
+            target = exc.headers.get('Location') if exc.headers else None
+            target = urllib.parse.urljoin(url, target) if target else None
+            if target and 300 <= exc.code < 400 and never_contact(target):
+                return CheckResult(url=url, http_status=exc.code, redirect=target)
+            # "HEAD is not acceptable here"; retry once with GET.
+            if method == 'HEAD' and exc.code in HEAD_REFUSED:
                 continue
             return CheckResult(url=url, http_status=exc.code, error=f'HTTP {exc.code} {exc.reason}')
         except (urllib.error.URLError, OSError, ValueError) as exc:
@@ -204,15 +240,14 @@ def run(data_dir: Path | str = DATA_DIR, *, only_stale: int | None = None,
     delay = max(MIN_DELAY_SECONDS, float(delay))
     atlas = load_atlas(data_dir)
     report = Report()
+    report.never_contacted = sum(
+        never_contact(str(record.get('url') or '')) for record in atlas.by_type('source').values())
     targets = select_sources(atlas, only_stale=only_stale, limit=limit, today=today)
     for index, (source_id, record) in enumerate(targets):
         if record.get('retrieval') in schema.UNCITABLE_RETRIEVALS:
             report.skipped.append((source_id, 'retrieval is "failed"; nothing may cite it'))
             continue
-        if _never_contacted(record['url']):
-            report.skipped.append((source_id, 'INSPIRE is never contacted'))
-            continue
-        if report.checked:
+        if index:
             sleep(delay)
         result = fetch(record['url'])
         report.checked.append((source_id, result))
@@ -239,6 +274,9 @@ def format_report(report: Report) -> str:
     ok = [pair for pair in report.checked if pair[1].ok]
     lines.append(f'checked {len(report.checked)} source(s): {len(ok)} ok, '
                  f'{len(report.failures)} not ok, {len(report.skipped)} skipped')
+    if report.never_contacted:
+        lines.append(f'left alone: {report.never_contacted} source(s) on a host that is never '
+                     f'contacted ({", ".join(NEVER_CONTACT)})')
     redirects = [(sid, res) for sid, res in report.checked if res.redirect]
     if redirects:
         lines.append('')
