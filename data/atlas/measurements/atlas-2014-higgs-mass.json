@@ -41,6 +41,64 @@
       "unit": "GeV",
       "value": 125.36,
       "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "125.98",
+      "channel": "diphoton",
+      "confidence": "verified",
+      "definition": "H → γγ only, 7 and 8 TeV",
+      "key": "mh-photons",
+      "kind": "value",
+      "locator": "arXiv:1406.3827, equation (1)",
+      "panel": "main",
+      "quote": "mH = 125.98 ± 0.42(stat) ± 0.28(syst) GeV",
+      "series": "atlas",
+      "uncertainties": [
+        {
+          "as_written": "0.42",
+          "minus": 0.42,
+          "plus": 0.42,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.28",
+          "minus": 0.28,
+          "plus": 0.28,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 125.98,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "124.51",
+      "channel": "four-lepton",
+      "confidence": "verified",
+      "definition": "H → ZZ* → 4ℓ only, 7 and 8 TeV",
+      "key": "mh-leptons",
+      "kind": "value",
+      "locator": "arXiv:1406.3827, equation (4)",
+      "panel": "main",
+      "quote": "mH = 124.51 ± 0.52 (stat) ± 0.06 (syst) GeV",
+      "series": "atlas",
+      "uncertainties": [
+        {
+          "as_written": "0.52",
+          "minus": 0.52,
+          "plus": 0.52,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.06",
+          "minus": 0.06,
+          "plus": 0.06,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 124.51,
+      "verified_at": "2026-12-22"
     }
   ],
   "result_id": null,

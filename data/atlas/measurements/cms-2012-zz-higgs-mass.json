@@ -1,0 +1,86 @@
+{
+  "date": "2012-12-29",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1212.6639, submission history",
+  "date_quote": "Submitted on 29 Dec 2012 (v1)",
+  "experiment_id": "experiment:cms",
+  "experiment_name": null,
+  "label": "CMS, four leptons (2012)",
+  "paper": {
+    "arxiv": "1212.6639",
+    "doi": "10.1103/PhysRevLett.110.081803",
+    "journal": null,
+    "title": "Study of the mass and spin-parity of the Higgs boson candidate via its decays to Z boson pairs"
+  },
+  "plot": "higgs-mass",
+  "points": [
+    {
+      "as_written": "126.2",
+      "channel": "four-lepton",
+      "confidence": "verified",
+      "definition": "H → ZZ → 4ℓ only, 7 and 8 TeV",
+      "key": "mh-leptons",
+      "kind": "value",
+      "locator": "arXiv:1212.6639, summary",
+      "panel": "main",
+      "quote": "126.2 ± 0.6 (stat.) ± 0.2 (syst.) GeV in the ZZ channel",
+      "series": "cms",
+      "uncertainties": [
+        {
+          "as_written": "0.6",
+          "minus": 0.6,
+          "plus": 0.6,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.2",
+          "minus": 0.2,
+          "plus": 0.2,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 126.2,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "125.8",
+      "confidence": "verified",
+      "definition": "γγ and four-lepton decays combined, 7 and 8 TeV",
+      "key": "mh",
+      "kind": "value",
+      "locator": "arXiv:1212.6639, summary",
+      "panel": "main",
+      "quote": "Combining results from the γγ and ZZ channels, we obtain a mass of 125.8 ± 0.4 (stat.) ± 0.4 (syst.) GeV",
+      "series": "cms",
+      "superseded_by": "cms-2014-higgs-mass",
+      "uncertainties": [
+        {
+          "as_written": "0.4",
+          "minus": 0.4,
+          "plus": 0.4,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.4",
+          "minus": 0.4,
+          "plus": 0.4,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 125.8,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CMS Dec 2012",
+  "slug": "cms-2012-zz-higgs-mass",
+  "sources": [
+    "src:plots-cms-2012"
+  ],
+  "superseded_by": "cms-2013-four-lepton-higgs-mass",
+  "type": "measurement"
+}

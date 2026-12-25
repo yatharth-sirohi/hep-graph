@@ -42,6 +42,76 @@
       "unit": "GeV",
       "value": 125.09,
       "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "125.07",
+      "channel": "diphoton",
+      "confidence": "verified",
+      "definition": "H → γγ only, both experiments, 7 and 8 TeV",
+      "key": "mh-photons",
+      "kind": "value",
+      "locator": "arXiv:1503.07589, equation (4)",
+      "panel": "main",
+      "quote": "γγ m H = 125.07 ± 0.29 GeV = 125.07 ± 0.25 (stat.) ± 0.14 (syst.) GeV",
+      "series": "combined",
+      "uncertainties": [
+        {
+          "as_written": "0.29",
+          "minus": 0.29,
+          "plus": 0.29,
+          "type": "total"
+        },
+        {
+          "as_written": "0.25",
+          "minus": 0.25,
+          "plus": 0.25,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.14",
+          "minus": 0.14,
+          "plus": 0.14,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 125.07,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "125.15",
+      "channel": "four-lepton",
+      "confidence": "verified",
+      "definition": "H → ZZ → 4ℓ only, both experiments, 7 and 8 TeV",
+      "key": "mh-leptons",
+      "kind": "value",
+      "locator": "arXiv:1503.07589, equation (5)",
+      "panel": "main",
+      "quote": "125.15 ± 0.40 GeV = 125.15 ± 0.37 (stat.) ± 0.15 (syst.) GeV",
+      "series": "combined",
+      "uncertainties": [
+        {
+          "as_written": "0.40",
+          "minus": 0.4,
+          "plus": 0.4,
+          "type": "total"
+        },
+        {
+          "as_written": "0.37",
+          "minus": 0.37,
+          "plus": 0.37,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.15",
+          "minus": 0.15,
+          "plus": 0.15,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 125.15,
+      "verified_at": "2026-12-22"
     }
   ],
   "result_id": null,

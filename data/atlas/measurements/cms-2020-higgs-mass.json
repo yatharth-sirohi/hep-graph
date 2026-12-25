@@ -36,6 +36,30 @@
       "unit": "GeV",
       "value": 125.38,
       "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "125.78",
+      "channel": "diphoton",
+      "confidence": "verified",
+      "definition": "H → γγ only, 13 TeV 2016 data",
+      "key": "mh-photons",
+      "kind": "value",
+      "locator": "arXiv:2002.06398, abstract",
+      "panel": "main",
+      "quote": "The Higgs boson mass is measured to be mH = 125.78 ± 0.26 GeV",
+      "series": "cms",
+      "superseded_by": "cms-2026-diphoton-higgs-mass",
+      "uncertainties": [
+        {
+          "as_written": "0.26",
+          "minus": 0.26,
+          "plus": 0.26,
+          "type": "total"
+        }
+      ],
+      "unit": "GeV",
+      "value": 125.78,
+      "verified_at": "2026-12-22"
     }
   ],
   "result_id": null,
