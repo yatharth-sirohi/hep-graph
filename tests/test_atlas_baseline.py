@@ -106,6 +106,8 @@ def test_the_download_holds_inputs_results_and_every_published_value(node):
     assert sum(line.startswith("published,") for line in rows) == node["values"]
     assert "your input,,distance,295,km,,,," in rows
     assert any(line.startswith("computed,,energy of first maximum at this distance,598,MeV") for line in rows)
+    assert sum(line.startswith("computed,") for line in rows) == 5
+    assert "computed,,L/E,491.7,km/GeV,,,," in rows
     assert any("src:hk-design-report-2018,arXiv:1805.04163" in line for line in rows)
     places = sum(len(e["places"]) for e in MAP["experiments"])
     assert sum(",distance (" in line for line in rows) == places
