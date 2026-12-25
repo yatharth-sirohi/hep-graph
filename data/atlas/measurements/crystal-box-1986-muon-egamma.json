@@ -1,0 +1,54 @@
+{
+  "date": "1986-06-09",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.56.2461, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1986,6,9]]",
+  "experiment_id": null,
+  "experiment_name": "Crystal Box",
+  "label": "Crystal Box at LAMPF (1986)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.56.2461",
+    "journal": "Physical Review Letters 56 2461-2464 (1986)",
+    "title": "Search for the Decay     μ    +     →     e    +     γ"
+  },
+  "plot": "muon-to-e-gamma",
+  "points": [
+    {
+      "as_written": "4.9",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e-11
+        },
+        "note": "The abstract prints the power of ten as 10/sup -11/.",
+        "rule": "scale"
+      },
+      "key": "br",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "abstract as printed on OSTI.GOV",
+      "panel": "main",
+      "quote": "The upper limit for the branching ratio is GAMMA(..mu -->..e..gamma..)/GAMMA(..mu -->..e..nu..nu-bar)<4.9 x 10 /sup -11/ (90% confidence limit)",
+      "series": "early",
+      "side": "upper",
+      "unit": "",
+      "value": 4.9e-11,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Crystal Box 1986",
+  "slug": "crystal-box-1986-muon-egamma",
+  "sources": [
+    "src:plots-crystal-box-1986"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

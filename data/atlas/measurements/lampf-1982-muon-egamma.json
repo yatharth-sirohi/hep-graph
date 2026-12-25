@@ -15,13 +15,13 @@
   "plot": "muon-to-e-gamma",
   "points": [
     {
-      "as_written": "17",
+      "as_written": "1.7",
       "confidence": "verified",
       "conversion": {
         "inputs": {
-          "factor": 1e-11
+          "factor": 1e-10
         },
-        "note": "The listing gives the column in units of 10⁻¹¹.",
+        "note": "The abstract prints the power of ten as 10/sup -10/.",
         "rule": "scale"
       },
       "key": "br",
@@ -31,10 +31,9 @@
         "method": null,
         "value": 0.9
       },
-      "locator": "Particle Data Group 2024 muon listing, table Γ(e−γ)/Γtotal, row KINNISON 82",
-      "note": "The listing prints the values and the names in separate columns, in the same order.",
+      "locator": "abstract as printed on OSTI.GOV",
       "panel": "main",
-      "quote": "Γ e − γ /Γtotal ... VALUE (units 10−11 )\n\nCL%\n\nDOCUMENT ID ... < 4.9\n<100\n< 17\n<100\n\n90\n90\n90\n90\n90 ... BOLTON\nAZUELOS\nKINNISON\nSCHAAF",
+      "quote": "A maximum-likelihood analysis established a 90%-confidence upper limit for the branching ratio GAMMA(..mu../sup +/..-->..e/sup +/..gamma..)/GAMMA(..mu../sup +/..-->..e..nu nu..) of 1.7 x 10/sup -10/",
       "series": "early",
       "side": "upper",
       "unit": "",
@@ -48,7 +47,7 @@
   "short_label": "LAMPF 1982",
   "slug": "lampf-1982-muon-egamma",
   "sources": [
-    "src:plots-pdg-muon-2024"
+    "src:plots-lampf-1982"
   ],
   "superseded_by": null,
   "type": "measurement"

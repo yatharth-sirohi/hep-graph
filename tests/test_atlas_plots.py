@@ -124,7 +124,7 @@ MINIMUM = {
     "muon-g-2": {"value": 12, "precision": 12},
     "higgs-mass": {"main": 14},
     "w-mass": {"main": 20, "first": 8},
-    "muon-to-e-gamma": {"main": 12},
+    "muon-to-e-gamma": {"main": 15, "others": 14},
     "rare-kaon-decays": {"charged": 10, "neutral": 13},
     "sterile-neutrinos": {"electron": 12, "appearance": 19, "muon": 11},
 }
@@ -818,19 +818,31 @@ def test_a_doi_with_a_space_is_refused_and_none_is_shipped():
 
 
 def test_the_muon_decay_search_reads_as_the_papers_do(atlas):
-    """Limits on a muon turning into an electron and a photon: all upper limits on one fraction,
-    the newest MEG II limit the tightest, and each replaced result pointing at a later one."""
+    """Limits on a muon turning into an electron: only upper limits at 90% confidence are drawn, the newest
+    MEG II limit the tightest of the photon search, planned sensitivities never drawn, and a result shown as
+    replaced only where the later paper reuses its data or gives a new limit in its place."""
     files = {slug: r for slug, r in atlas.measurements.items() if r["plot"] == "muon-to-e-gamma"}
-    points = [(r, p) for r in files.values() for p in r["points"]]
-    assert all(p["kind"] == "limit" and p["side"] == "upper" and p["level"]["value"] == 0.9 for _, p in points)
-    assert min(p["value"] for _, p in points) == files["meg-ii-2025-muon-egamma"]["points"][0]["value"] == 1.5e-13
-    # the listing prints its column in units of 1e-11: the stored number is the fraction itself
-    assert files["crystal-box-1988-muon-egamma"]["points"][0]["value"] == pytest.approx(4.9e-11)
-    # the remark about the listing's separate columns belongs only to the marks quoted from it
-    assert all(("listing prints" in p.get("note", "")) == (r["sources"] == ["src:plots-pdg-muon-2024"])
-               for r, p in points)
-    replaced = {(slug, p["series"]) for slug, r in files.items() for p in r["points"]
-                if plots.successor(r, p, atlas.measurements)}
-    assert replaced == {("meg-2009-muon-egamma", "meg"), ("meg-2011-muon-egamma", "meg"),
-                        ("meg-2013-muon-egamma", "meg"), ("meg-ii-2023-muon-egamma", "meg-ii"),
-                        ("meg-ii-2023-muon-egamma", "combination")}
+    every = [(slug, r, p) for slug, r in files.items() for p in r["points"]]
+    points = [(slug, r, p) for slug, r, p in every if p.get("draw") is not False]
+    assert all(p["kind"] == "limit" and p["side"] == "upper" and p["level"]["value"] == 0.9 for _, _, p in points)
+    values = {(slug, p["key"]): p["value"] for slug, _, p in points}
+    main = [p["value"] for _, _, p in points if p["panel"] == "main"]
+    assert min(main) == values["meg-ii-2025-muon-egamma", "br"] == 1.5e-13
+    # a column in units of 1e-11 or 1e-12, or a power of ten the abstract prints as 10/sup -11/
+    assert values["sin-1980-muon-egamma", "br"] == pytest.approx(1e-9)
+    assert values["crystal-box-1986-muon-egamma", "br"] == pytest.approx(4.9e-11)
+    assert values["sindrum-1988-muon-eee", "three-electrons"] == pytest.approx(1e-12)
+    assert values["sindrum-ii-2006-muon-conversion", "gold"] == pytest.approx(7e-13)
+    # a plan is listed, never drawn as a result
+    plans = [(slug, p) for slug, _, p in every if slug.endswith("-plan")]
+    assert len(plans) == 4
+    assert all(p.get("draw") is False and p["why_not"].startswith("A planned sensitivity, not a result")
+               for _, p in plans)
+    # one limit published twice is drawn once, at the year it was first public
+    assert not {("crystal-box-1988-muon-egamma", "br"), ("mega-2001-muon-egamma", "br")} & set(values)
+    # the remark about the listing's separate columns belongs only to the marks quoted from such a block
+    assert all(("listing prints" in p.get("note", "")) == ("AZUELOS\nKINNISON" in p["quote"])
+               for _, _, p in points)
+    replaced = {(slug, p["series"]) for slug, r, p in points if plots.successor(r, p, atlas.measurements)}
+    assert replaced == {("meg-2011-muon-egamma", "meg"), ("meg-2013-muon-egamma", "meg"),
+                        ("meg-ii-2023-muon-egamma", "meg-ii"), ("meg-ii-2023-muon-egamma", "combination")}

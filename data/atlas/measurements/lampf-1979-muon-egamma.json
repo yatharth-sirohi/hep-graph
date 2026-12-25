@@ -1,0 +1,54 @@
+{
+  "date": "1979-02-26",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.42.556, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1979,2,26]]",
+  "experiment_id": null,
+  "experiment_name": "LAMPF muon decay search",
+  "label": "Search at LAMPF (1979)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.42.556",
+    "journal": "Physical Review Letters 42 556-560 (1979)",
+    "title": "Upper Limit for the Decay     μ    +     →     e    +     γ"
+  },
+  "plot": "muon-to-e-gamma",
+  "points": [
+    {
+      "as_written": "1.9",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e-10
+        },
+        "note": "The abstract prints the power of ten as 10/sup -10/.",
+        "rule": "scale"
+      },
+      "key": "br",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "abstract as printed on OSTI.GOV",
+      "panel": "main",
+      "quote": "< 1.9 x 10/sup -10/ with 90% confidence",
+      "series": "early",
+      "side": "upper",
+      "unit": "",
+      "value": 1.9e-10,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LAMPF 1979",
+  "slug": "lampf-1979-muon-egamma",
+  "sources": [
+    "src:plots-lampf-1979"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

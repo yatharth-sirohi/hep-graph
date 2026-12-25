@@ -1,0 +1,41 @@
+{
+  "date": "2015-01-21",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1501.05241, submission history",
+  "date_quote": "Submitted on 21 Jan 2015 (v1)",
+  "experiment_id": "experiment:mu2e",
+  "experiment_name": null,
+  "label": "Mu2e, planned reach (2015)",
+  "paper": {
+    "arxiv": "1501.05241",
+    "doi": null,
+    "journal": null,
+    "title": "Mu2e Technical Design Report"
+  },
+  "plot": "muon-to-e-gamma",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "aluminium",
+      "kind": "limit",
+      "locator": "arXiv:1501.05241, PDF",
+      "panel": "others",
+      "quote": "measuring Rµe with a single event sensitivity of 2.87 × 10–17",
+      "series": "nuclei",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "A planned sensitivity, not a result: the design report gives 2.87 × 10⁻¹⁷ on aluminium."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Mu2e plan",
+  "slug": "mu2e-2015-muon-plan",
+  "sources": [
+    "src:muons-arxiv-1501-05241"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

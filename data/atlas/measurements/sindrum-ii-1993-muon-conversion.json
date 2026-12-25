@@ -1,0 +1,48 @@
+{
+  "date": "1993-11",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0370-2693(93)91383-X, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1993,11]]",
+  "experiment_id": null,
+  "experiment_name": "SINDRUM II",
+  "label": "SINDRUM II on titanium (1993)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0370-2693(93)91383-X",
+    "journal": "Physics Letters B 317 631-636 (1993)",
+    "title": "Test of lepton-flavour conservation in μ → e conversion on titanium"
+  },
+  "plot": "muon-to-e-gamma",
+  "points": [
+    {
+      "as_written": "4.3 × 10−12",
+      "confidence": "verified",
+      "definition": "per muon captured by titanium",
+      "key": "titanium",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "Particle Data Group 2024 muon listing, limits on μ−→e− conversion, titanium, row DOHMEN 93",
+      "panel": "others",
+      "quote": "σ(µ− Ti → e − Ti) / σ(µ− Ti → capture) ... 1 DOHMEN\n<4.3 × 10−12\n90\n93 SPEC SINDRUM II",
+      "series": "titanium",
+      "side": "upper",
+      "unit": "",
+      "value": 4.3e-12,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "SINDRUM II 1993",
+  "slug": "sindrum-ii-1993-muon-conversion",
+  "sources": [
+    "src:plots-pdg-muon-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

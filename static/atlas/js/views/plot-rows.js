@@ -153,11 +153,12 @@ export const PLOTS = {
     title: 'A muon into an electron and a photon?',
     panels: [
       { id: 'main', title: 'Limit on the decay' },
+      { id: 'others', title: 'Three electrons, or a nucleus' },
     ],
     topics: [
       { topic_id: 'topic:lepton-flavor-violation', panel: 'main' },
     ],
-    aliases: ['mu to e gamma', 'muon to electron photon', 'lepton flavour violation', 'MEG'],
+    aliases: ['mu to e gamma', 'muon to electron photon', 'lepton flavour violation', 'MEG', 'mu to three electrons', 'muon to electron conversion'],
   },
   'wimp-si': {
     slug: 'wimp-si',

@@ -5,7 +5,7 @@
   "date_quote": "\"published\":{\"date-parts\":[[1988,10,1]]",
   "experiment_id": null,
   "experiment_name": "Crystal Box",
-  "label": "Crystal Box at LAMPF (1988)",
+  "label": "Crystal Box at LAMPF, full paper (1988)",
   "paper": {
     "arxiv": null,
     "doi": "10.1103/PhysRevD.38.2077",
@@ -15,30 +15,42 @@
   "plot": "muon-to-e-gamma",
   "points": [
     {
-      "as_written": "4.9",
+      "confidence": "verified",
+      "draw": false,
+      "key": "br",
+      "kind": "limit",
+      "locator": "Particle Data Group 2024 muon listing, table Γ(e−γ)/Γtotal, row BOLTON 88",
+      "panel": "main",
+      "quote": "Γ e − γ /Γtotal ... VALUE (units 10−11 ) ... < 4.9\n<100\n< 17\n<100\n\n90\n90\n90\n90\n90 ... BOLTON\nAZUELOS\nKINNISON\nSCHAAF",
+      "series": "early",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "The same limit was already published in 1986, and is drawn there."
+    },
+    {
+      "as_written": "35",
       "confidence": "verified",
       "conversion": {
         "inputs": {
-          "factor": 1e-11
+          "factor": 1e-12
         },
-        "note": "The listing gives the column in units of 10⁻¹¹.",
+        "note": "The listing gives the column in units of 10⁻¹².",
         "rule": "scale"
       },
-      "key": "br",
+      "key": "three-electrons",
       "kind": "limit",
       "level": {
         "display": "90% CL",
         "method": null,
         "value": 0.9
       },
-      "locator": "Particle Data Group 2024 muon listing, table Γ(e−γ)/Γtotal, row BOLTON 88",
-      "note": "The listing prints the values and the names in separate columns, in the same order.",
-      "panel": "main",
-      "quote": "Γ e − γ /Γtotal ... VALUE (units 10−11 )\n\nCL%\n\nDOCUMENT ID ... < 4.9\n<100\n< 17\n<100\n\n90\n90\n90\n90\n90 ... BOLTON\nAZUELOS\nKINNISON\nSCHAAF",
-      "series": "early",
+      "locator": "Particle Data Group 2024 muon listing, table Γ(e−e+e−)/Γtotal, row BOLTON 88",
+      "panel": "others",
+      "quote": "Γ e − e + e − /Γtotal ... VALUE (units 10−12 ) ... < 35\n90\nBOLTON\n88 CBOX",
+      "series": "three-electrons",
       "side": "upper",
       "unit": "",
-      "value": 4.9e-11,
+      "value": 3.5e-11,
       "verified_at": "2026-12-22"
     }
   ],
