@@ -3,7 +3,7 @@
     "sources": [
       "src:totem-nt2-bossini-2024"
     ],
-    "text": "One part, not the whole detector: one arm of the nT2 telescope, scintillator tiles closed around the beam pipe. TOTEM as a whole spreads along the beamline."
+    "text": "One part of TOTEM, not the whole detector: one arm of the nT2 telescope, scintillator tiles closed around the beam pipe. TOTEM as a whole spreads along the beamline."
   },
   "detector_id": "detector:totem",
   "draws": "part",
@@ -60,16 +60,16 @@
       "reason": "One arm is drawn; the other stands on the far side of the collision point."
     },
     {
-      "name": "Roman Pots and T1",
-      "reason": "No whole size of the detector is printed."
+      "name": "Roman Pots, T1 and T2",
+      "reason": "They are separate detectors at other places along the beamline; T1 and T2 were removed before nT2 was installed."
     },
     {
       "name": "Beam pipe",
-      "reason": "Its size is not given in this paper."
+      "reason": "Its size is not given in this paper, so the opening for it is not drawn either."
     }
   ],
   "schema": "hep-atlas/0.2",
   "slug": "totem",
-  "template": "xenon-cylinder",
+  "template": "long-spectrometer",
   "type": "detector_model"
 }
