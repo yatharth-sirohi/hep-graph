@@ -77,6 +77,7 @@ const published = file.cases.map((row) => ({ id: row.id,
 const gain = (rate) => m.expectedLifetime(4507, 37.575, rate, ppk) / m.expectedLifetime(450.7, 37.575, rate, ppk);
 console.log(JSON.stringify({
   ppk, published,
+  logFactorials: [2, 10, 50, 170].map(m.logFactorial),
   table: file.reference_limits.map((r) => m.signalLimit(r.n, 0)),
   withBackground: input.cases.map(([n, b]) => m.signalLimit(n, b)),
   zeroSeen: [0, 0.59, 7, 400].map((b) => m.signalLimit(0, b)),
@@ -103,6 +104,11 @@ def out() -> dict:
     )
     assert run.returncode == 0, run.stderr
     return json.loads(run.stdout)
+
+
+def test_the_log_factorial_is_exact_to_twelve_digits(out: dict) -> None:
+    # One wrong digit in a Lanczos coefficient moved these by about 1e-7.
+    assert out["logFactorials"] == pytest.approx([math.lgamma(n + 1) for n in (2, 10, 50, 170)], rel=1e-12)
 
 
 def test_the_counting_limit_is_the_statistics_reviews(out: dict) -> None:
