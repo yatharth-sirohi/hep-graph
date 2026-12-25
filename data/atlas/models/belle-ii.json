@@ -27,18 +27,18 @@
         "verified_at": "2026-12-22"
       },
       "length": {
-        "approx": false,
-        "confidence": "verified",
+        "approx": true,
+        "confidence": "derived",
         "dimension": "length",
-        "display": "4.4 m",
-        "locator": "arXiv:1011.0352, chapter 11, Table 11.1, barrel yoke",
-        "note": "Length of the barrel yoke; the end yokes reach past it.",
-        "quote": "7.7 m\n7.7 m\n4.4 m",
+        "display": "7.04 m",
+        "locator": "arXiv:1011.0352, chapter 11, Table 11.1, barrel yoke and end yoke",
+        "note": "Added up here: the 4.4 m barrel yoke and two end yokes of 1321 mm. The end yokes are taken to close against the barrel; no paper read prints the whole length.",
+        "quote": "7.7 m\n7.7 m\n4.4 m\n6240 kN\n15\n47 mm\n44 mm\nS10C iron\n7.7 m\n7.7 m\n1321 mm",
         "sources": [
           "src:belle2-tdr-2010"
         ],
         "unit": "m",
-        "value": 4.4,
+        "value": 7.042,
         "verified_at": "2026-12-22"
       }
     },
@@ -488,7 +488,6 @@
     },
     {
       "axis": "z",
-      "beyond_envelope": "The end yokes close the barrel beyond its length.",
       "dims": {
         "depth": {
           "approx": false,
