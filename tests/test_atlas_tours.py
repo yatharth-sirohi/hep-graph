@@ -22,7 +22,8 @@ LAUNCH = {
     'going-underground-dark-matter', 'neutrino-beams-through-the-earth',
     'how-a-collider-complex-works', 'cms-from-the-inside-out',
 }
-WALK_IN = {'higgs-mass', 'what-stops-a-particle'}  # they visit a plot and an activity
+WALK_IN = {'higgs-mass', 'what-stops-a-particle',  # they visit a plot and an activity
+           'muon-wobble', 'weighing-the-w'}       # two plot walks
 BUILD_DATE = '2026-10-26'
 
 
@@ -164,7 +165,8 @@ def test_the_bundle_resolves_every_reference_and_links_every_step(atlas) -> None
     assert [tid.split(':', 1)[1] for tid in bundle['order']] == [
         'neutrino-oscillation-story', 'w-and-z-at-cern', 'higgs-hunt',
         'going-underground-dark-matter', 'neutrino-beams-through-the-earth', 'how-a-collider-complex-works',
-        'higgs-mass', 'what-stops-a-particle', 'cms-from-the-inside-out']
+        'higgs-mass', 'what-stops-a-particle', 'cms-from-the-inside-out',
+        'muon-wobble', 'weighing-the-w']
     for tour in bundle['tours'].values():
         assert tour['sources'] and tour['estimated_minutes']
         for step in tour['steps']:

@@ -1,0 +1,414 @@
+{
+  "audience": "First-year physics students; no particle physics needed.",
+  "estimated_minutes": 7,
+  "id": "tour:weighing-the-w",
+  "name": "Weighing the W",
+  "notes": [
+    "Every value is a point of the plot w-mass or a field of a record, with its quote."
+  ],
+  "order": 11,
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:cms-w-mass-arxiv-2024",
+    "src:fu2-arxiv-1302-3415",
+    "src:plots-atlas-2024",
+    "src:plots-gfitter-2018",
+    "src:plots-lhc-tevatron-2023",
+    "src:plots-lhcb-2021",
+    "src:plots-pdg-2025-w-listing",
+    "src:ua1-inspire-w-z-discovery-papers",
+    "src:ua2-cern-experiment-page"
+  ],
+  "steps": [
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "at CERN, UA1 saw electrons with missing energy, the sign of a W boson decaying",
+          "locator": "Title, Phys.Lett.B 122 (1983) 103, INSPIRE recid 188736",
+          "quote": "Experimental Observation of Isolated Large Transverse Energy Electrons with Associated Missing Energy at sqrt(s)=540 GeV",
+          "sources": [
+            "src:ua1-inspire-w-z-discovery-papers"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "covers": "It put the mass near 80 GeV",
+          "field": "key_value",
+          "ref": "result:ua1-w-boson-observation-1983"
+        },
+        {
+          "covers": "In 1983",
+          "field": "date",
+          "ref": "result:ua1-w-boson-observation-1983"
+        }
+      ],
+      "id": "ua1",
+      "select": "result:ua1-w-boson-observation-1983",
+      "text": "In 1983 at CERN, UA1 saw electrons with missing energy, the sign of a W boson decaying. It put the mass near 80 GeV.",
+      "title": "1983: a W is seen"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "A second CERN detector, UA2, soon announced four candidate W events of its own",
+          "locator": "home.cern UA2 page",
+          "quote": "At a seminar on 22 January 1983, UA2 physicist Luigi Di Lella announced...that the UA2 detector had recorded four events that were candidates for a W boson.",
+          "sources": [
+            "src:ua2-cern-experiment-page"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "ua2",
+      "select": "result:ua2-w-boson-observation-1983",
+      "text": "A second CERN detector, UA2, soon announced four candidate W events of its own.",
+      "title": "A second team agrees"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "This tab has the first measurements",
+          "locator": "Particle Data Group W mass listing (2025), page 2, row ALITTI 92B",
+          "quote": "80.84 ± 0.22 ± 0.83 2065 20 ALITTI 92B UA2",
+          "sources": [
+            "src:plots-pdg-2025-w-listing"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "Its scale is far wider than the other tab’s: UA2’s last value was 80.84 GeV, with a large uncertainty",
+          "locator": "Particle Data Group W mass listing (2025), page 2, row ALITTI 92B",
+          "quote": "80.84 ± 0.22 ± 0.83 2065 20 ALITTI 92B UA2",
+          "sources": [
+            "src:plots-pdg-2025-w-listing"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "rough",
+      "text": "This tab has the first measurements. Its scale is far wider than the other tab’s: UA2’s last value was 80.84 GeV, with a large uncertainty.",
+      "title": "The first weighings were rough",
+      "view": {
+        "arg": "w-mass/first",
+        "name": "plot"
+      }
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "Theory predicts the W’s mass from other measurements",
+          "locator": "arXiv:1803.01853, equation (2)",
+          "quote": "The fit indirectly determines the W mass to be ... = 80.354 ± 0.007tot GeV",
+          "sources": [
+            "src:plots-gfitter-2018"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "A global fit gave 80.354 GeV, so each new weighing tests it",
+          "locator": "arXiv:1803.01853, equation (2)",
+          "quote": "The fit indirectly determines the W mass to be ... = 80.354 ± 0.007tot GeV",
+          "sources": [
+            "src:plots-gfitter-2018"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "predict",
+      "text": "Theory predicts the W’s mass from other measurements. A global fit gave 80.354 GeV, so each new weighing tests it.",
+      "title": "Theory makes a prediction",
+      "view": {
+        "arg": "w-mass/main",
+        "name": "plot"
+      }
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "At CERN’s electron–positron collider LEP, four experiments combined their results: 80.376 ± 0.033 GeV",
+          "locator": "arXiv:1302.3415, section 7.7",
+          "quote": "The final results of the four LEP experiments on the mass and width of the W boson are combined taking into account correlated systematic uncertainties, with the result: mW = 80.376 ± 0.033 GeV",
+          "sources": [
+            "src:fu2-arxiv-1302-3415"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "lep",
+      "text": "At CERN’s electron–positron collider LEP, four experiments combined their results: 80.376 ± 0.033 GeV.",
+      "title": "Electrons meet positrons",
+      "view": {
+        "arg": "w-mass/main",
+        "name": "plot"
+      }
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "Fermilab’s CDF reported 80.4335 GeV",
+          "locator": "doi:10.1126/science.abk1781, Particle Data Group W mass listing, AALTONEN 22 CDF",
+          "quote": "80.4335± 0.0064 ± 0.0069",
+          "sources": [
+            "src:plots-pdg-2025-w-listing"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "That mark stands well away from the other recent ones",
+          "locator": "arXiv:2308.09417, abstract",
+          "quote": "The corresponding value of the W boson mass is 80369.2 +- 13.3 MeV, which differs by 3.6 sigma from the CDF value determined using the same PDF set.",
+          "sources": [
+            "src:plots-lhc-tevatron-2023"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "cdf",
+      "question": {
+        "answer": "80394.6 minus 80369.2 is 25.4 MeV.",
+        "calculation": [
+          {
+            "confidence": "verified",
+            "locator": "arXiv:2308.09417, abstract",
+            "name": "all",
+            "quote": "A combination of all mW measurements yields a value of mW = 80394.6 +- 11.5 MeV with the CT18 set, but has a probability of compatibility of 0.5% and is therefore disfavoured.",
+            "sources": [
+              "src:plots-lhc-tevatron-2023"
+            ],
+            "unit": "MeV",
+            "value": 80394.6,
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "locator": "arXiv:2308.09417, abstract",
+            "name": "rest",
+            "quote": "The corresponding value of the W boson mass is 80369.2 +- 13.3 MeV, which differs by 3.6 sigma from the CDF value determined using the same PDF set.",
+            "sources": [
+              "src:plots-lhc-tevatron-2023"
+            ],
+            "unit": "MeV",
+            "value": 80369.2,
+            "verified_at": "2026-12-22"
+          },
+          {
+            "digits": 3,
+            "expression": "all - rest",
+            "name": "pull",
+            "unit": "MeV",
+            "value": 25.4
+          }
+        ],
+        "claims": [
+          {
+            "confidence": "verified",
+            "covers": "A combination of all measurements gave 80394.6 MeV",
+            "in": "prompt",
+            "locator": "arXiv:2308.09417, abstract",
+            "quote": "A combination of all mW measurements yields a value of mW = 80394.6 +- 11.5 MeV with the CT18 set, but has a probability of compatibility of 0.5% and is therefore disfavoured.",
+            "sources": [
+              "src:plots-lhc-tevatron-2023"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "leaving CDF out gave 80369.2 MeV",
+            "in": "prompt",
+            "locator": "arXiv:2308.09417, abstract",
+            "quote": "The corresponding value of the W boson mass is 80369.2 +- 13.3 MeV, which differs by 3.6 sigma from the CDF value determined using the same PDF set.",
+            "sources": [
+              "src:plots-lhc-tevatron-2023"
+            ],
+            "verified_at": "2026-12-22"
+          }
+        ],
+        "prompt": "A combination of all measurements gave 80394.6 MeV; leaving CDF out gave 80369.2 MeV. How much does CDF pull the value up?"
+      },
+      "text": "Fermilab’s CDF reported 80.4335 GeV. That mark stands well away from the other recent ones.",
+      "title": "CDF stands apart",
+      "view": {
+        "arg": "w-mass/main",
+        "name": "plot"
+      }
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "At the Large Hadron Collider, ATLAS found 80366.5 MeV",
+          "locator": "arXiv:2403.15085, abstract",
+          "quote": "yields a value of $m_W = 80366.5 \\pm 9.8 (stat.) \\pm 12.5 (syst.)$ MeV = $80366.5 \\pm 15.9$ MeV",
+          "sources": [
+            "src:plots-atlas-2024"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "LHCb 80354 MeV",
+          "locator": "arXiv:2109.01113, abstract",
+          "quote": "m_{W} = 80354 \\pm 23_{\\rm stat} \\pm 10_{\\rm exp} \\pm 17_{\\rm theory} \\pm 9_{\\rm PDF}~\\mathrm{MeV}",
+          "sources": [
+            "src:plots-lhcb-2021"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "lhc",
+      "text": "At the Large Hadron Collider, ATLAS found 80366.5 MeV and LHCb 80354 MeV.",
+      "title": "The LHC weighs in",
+      "view": {
+        "arg": "w-mass/main",
+        "name": "plot"
+      }
+    },
+    {
+      "claims": [
+        {
+          "covers": "CMS found 80360.2 ± 9.9 MeV",
+          "field": "key_value",
+          "ref": "result:cms-w-boson-mass-measurement-2024"
+        },
+        {
+          "confidence": "verified",
+          "covers": "in agreement with the Standard Model prediction",
+          "locator": "abstract",
+          "quote": "we reach a precise measurement of the W mass, of 80 360.2 ± 9.9 MeV, in agreement with the standard model prediction.",
+          "sources": [
+            "src:cms-w-mass-arxiv-2024"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "cms",
+      "question": {
+        "answer": "80366.5 minus 80360.2 is 6.3 MeV, less than CMS’s uncertainty.",
+        "calculation": [
+          {
+            "confidence": "verified",
+            "locator": "arXiv:2403.15085, abstract",
+            "name": "atlas",
+            "quote": "yields a value of $m_W = 80366.5 \\pm 9.8 (stat.) \\pm 12.5 (syst.)$ MeV = $80366.5 \\pm 15.9$ MeV",
+            "sources": [
+              "src:plots-atlas-2024"
+            ],
+            "unit": "MeV",
+            "value": 80366.5,
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "locator": "arXiv:2412.13872, abstract",
+            "name": "cms",
+            "quote": "we reach a precise measurement of the W mass, of 80 360.2 $\\pm$ 9.9 MeV",
+            "sources": [
+              "src:cms-w-mass-arxiv-2024"
+            ],
+            "unit": "MeV",
+            "value": 80360.2,
+            "verified_at": "2026-12-22"
+          },
+          {
+            "digits": 2,
+            "expression": "atlas - cms",
+            "name": "gap",
+            "unit": "MeV",
+            "value": 6.3
+          }
+        ],
+        "claims": [
+          {
+            "confidence": "verified",
+            "covers": "ATLAS found 80366.5 MeV",
+            "in": "prompt",
+            "locator": "arXiv:2403.15085, abstract",
+            "quote": "yields a value of $m_W = 80366.5 \\pm 9.8 (stat.) \\pm 12.5 (syst.)$ MeV = $80366.5 \\pm 15.9$ MeV",
+            "sources": [
+              "src:plots-atlas-2024"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "CMS 80360.2 MeV",
+            "in": "prompt",
+            "locator": "arXiv:2412.13872, abstract",
+            "quote": "we reach a precise measurement of the W mass, of 80 360.2 $\\pm$ 9.9 MeV",
+            "sources": [
+              "src:cms-w-mass-arxiv-2024"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "CMS’s uncertainty of 9.9 MeV",
+            "in": "prompt",
+            "locator": "arXiv:2412.13872, abstract",
+            "quote": "we reach a precise measurement of the W mass, of 80 360.2 $\\pm$ 9.9 MeV",
+            "sources": [
+              "src:cms-w-mass-arxiv-2024"
+            ],
+            "verified_at": "2026-12-22"
+          }
+        ],
+        "prompt": "ATLAS found 80366.5 MeV and CMS 80360.2 MeV. How far apart are they, beside CMS’s uncertainty of 9.9 MeV?"
+      },
+      "select": "result:cms-w-boson-mass-measurement-2024",
+      "text": "CMS found 80360.2 ± 9.9 MeV, in agreement with the Standard Model prediction.",
+      "title": "CMS’s precise value"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "The plot’s average, 80.3692 GeV from the Particle Data Group",
+          "locator": "Particle Data Group W mass listing, OUR EVALUATION (AMOROSO 24, arXiv:2308.09417)",
+          "quote": "80.3692± 0.0133 OUR EVALUATION (AMOROSO 24)",
+          "sources": [
+            "src:plots-pdg-2025-w-listing"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "leaves out CDF",
+          "locator": "arXiv:2308.09417, abstract",
+          "quote": "The corresponding value of the W boson mass is 80369.2 +- 13.3 MeV, which differs by 3.6 sigma from the CDF value determined using the same PDF set.",
+          "sources": [
+            "src:plots-lhc-tevatron-2023"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "Open any mark to find its paper",
+          "locator": "Particle Data Group W mass listing, OUR EVALUATION (AMOROSO 24, arXiv:2308.09417)",
+          "quote": "80.3692± 0.0133 OUR EVALUATION (AMOROSO 24)",
+          "sources": [
+            "src:plots-pdg-2025-w-listing"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "explore",
+      "text": "The plot’s average, 80.3692 GeV from the Particle Data Group, leaves out CDF. Open any mark to find its paper.",
+      "title": "Look for yourself",
+      "view": {
+        "arg": "w-mass/main",
+        "name": "plot"
+      }
+    }
+  ],
+  "summary": "From the first W events of 1983 to today’s precise values, and the one result that stands apart.",
+  "type": "tour"
+}
