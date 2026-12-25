@@ -186,6 +186,16 @@ function parseOneSecond(params) {
   return found.length ? Object.fromEntries(found) : null;
 }
 
+// ---- what the plus-or-minus is made of (views/error-budget.js): `eb1` the result, `eb2`
+// the data factor, `eb3` the systematic part in per cent, `eb4=total` bars together.
+const onBudget = (entity) => entity?.type === 'view' && /^error-budget(\/|$)/.test(String(entity.slug));
+const BUDGET_PARAMS = [['eb1', 'result', /^[a-z0-9-]{1,80}\.[a-z0-9-]{1,30}$/], ['eb2', 'data', /^\d{1,3}(\.\d{1,3})?$/],
+  ['eb3', 'syst', /^\d{1,3}$/], ['eb4', 'view', /^total$/]];
+const parseBudget = (params) => {
+  const found = BUDGET_PARAMS.filter(([k, , good]) => good.test(params.get(k) || ''));
+  return found.length ? Object.fromEntries(found.map(([k, name]) => [name, params.get(k)])) : null;
+};
+
 const subscribers = new Set();
 let current = null;
 
@@ -227,6 +237,7 @@ function parseSearch(search) {
     powersPt: powersPt(parseFloat(params.get('pt'))),
     rideStop: parseRideStop(params),
     designView: parseDesign(params),
+    errorBudget: parseBudget(params),
     seesCase: seesCase(params.get('cs')),
     discovery: parseDiscovery(params),
     bend: parseBend(params),
@@ -392,6 +403,7 @@ function buildURL(state) {
   if (onPowers(state.entity) && powersPt(state.powersPt) != null) params.set('pt', String(powersPt(state.powersPt)));
   if (onRide(state.entity) && state.rideStop) params.set('rs', String(state.rideStop));
   if (onDesign(state.entity)) for (const [k, name] of DESIGN_PARAMS) if (state.designView?.[name] != null) params.set(k, state.designView[name]);
+  if (onBudget(state.entity)) for (const [k, name] of BUDGET_PARAMS) if (state.errorBudget?.[name] != null) params.set(k, state.errorBudget[name]);
   if (onSees(state.entity) && seesCase(state.seesCase)) params.set('cs', state.seesCase);
   if (onDiscovery(state.entity)) writeDiscovery(params, state.discovery);
   if (onBend(state.entity)) writeBend(params, state.bend);
@@ -458,6 +470,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onDecay(current.entity)) current.decay = null;
   if (!onSupernova(current.entity)) current.supernova = null;
   if (!onOneSecond(current.entity)) current.oneSecond = null;
+  if ('entity' in patch && !('errorBudget' in patch) && previousEntity?.slug !== current.entity?.slug) current.errorBudget = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   const url = buildURL(current);
@@ -537,7 +550,8 @@ export function patchFromLink(href) {
     ['bt1', 'bend'], ['bt2', 'bend'], ['bt3', 'bend'], ['bt4', 'bend'], ['bt5', 'bend'],
     ['dk1', 'decay'], ['dk2', 'decay'], ['dk3', 'decay'], ['dk4', 'decay'],
     ['sn1', 'supernova'], ['sn2', 'supernova'], ['sn3', 'supernova'], ['sn4', 'supernova'],
-    ['os1', 'oneSecond'], ['os2', 'oneSecond'], ['os3', 'oneSecond'], ['os4', 'oneSecond']];
+    ['os1', 'oneSecond'], ['os2', 'oneSecond'], ['os3', 'oneSecond'], ['os4', 'oneSecond'],
+    ['eb1', 'errorBudget'], ['eb2', 'errorBudget'], ['eb3', 'errorBudget'], ['eb4', 'errorBudget']];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }

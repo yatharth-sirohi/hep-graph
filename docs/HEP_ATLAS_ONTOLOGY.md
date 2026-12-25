@@ -1023,6 +1023,19 @@ and collisions per second the page reproduces). Each is a sourced value with a
 quote and a locator; `models.py` checks it with the layer models' rules. It is
 not a detector model.
 
+**A45. What a plus-or-minus is made of (2026-12-25).**
+`data/atlas/models/error-budget.json` has `type: "error_budget"`. It holds no
+new measurement, only what points at the plots' measured values: `sets` (the
+quantities the page offers: `plot`, `panels`, `unit`, `default`), `splits` (the
+statistical and systematic `parts` a paper prints for a value whose measurement
+record holds only a total or nothing, each with `quote`, `locator`, `sources`
+and, where the paper prints another unit, `factor`), `named` (the largest
+systematic source a paper names) and `remarks` (what a paper that prints no parts
+says of its total in words). A split's `note` is shown to the reader. `models.py` checks that each names a drawn,
+measured value; that a part is a number of its quote; that no record holding its
+own parts is split again (`model-budget`); and that the parts make the record's
+total in quadrature within 5 %.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human

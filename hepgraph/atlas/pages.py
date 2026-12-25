@@ -83,6 +83,13 @@ VIEW_PAGES = {
                              'mass and see when each would have left the star.'),
     'view/one-second': ('One second at the LHC', 'Stretch one second of the LHC: turns of the ring, bunch crossings, '
                                                  'collisions, and the few events ATLAS and CMS keep, from published numbers.'),
+    **{f'view/error-budget/{slug}': (f'What the plus-or-minus is made of: {name}',
+                                     f'Split each published uncertainty of the {what} into its statistical and '
+                                     'systematic parts, and see what more data would change.')
+       for slug, name, what in (('higgs-mass', 'the Higgs mass', 'Higgs boson mass'), ('w-mass', 'the W mass', 'W boson mass'),
+                                ('theta13', 'θ₁₃', 'neutrino mixing angle θ₁₃'))},
+    'view/error-budget': ('What the plus-or-minus is made of', 'Split published uncertainties into statistical and '
+                          'systematic parts, and see what more data would change.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
     'view/design': ('Design a detector', 'Choose a tracker, a magnet coil, calorimeters and muon chambers, order them, '

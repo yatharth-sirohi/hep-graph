@@ -15,7 +15,7 @@ import math
 import re
 from typing import Any
 
-from . import schema, scale_stops
+from . import plots, schema, scale_stops
 
 SCHEMA = 'hep-atlas/0.2'
 WAYPOINTS_SLUG = 'shaft-ride'
@@ -2507,6 +2507,94 @@ def _one_second(record: dict) -> _Reader:
 
 
 # ---------------------------------------------------------------------------
+# What the plus-or-minus is made of (views/error-budget.js, A45)
+# ---------------------------------------------------------------------------
+
+BUDGET_SLUG = 'error-budget'
+BUDGET_TOLERANCE = 0.05          # of the total: a paper's parts and total are each rounded
+
+
+def _is_budget(record: dict) -> bool:
+    return record.get('type') == 'error_budget'
+
+
+def _budget(record: dict, atlas) -> _Reader:
+    """A45: `error-budget.json`.  It points at measured values of the plots: the sets the page
+    offers, the statistical and systematic parts a paper prints for a value whose record holds
+    only the total, the largest systematic source a paper names, and what a paper that prints
+    no parts says of its total in words."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    sets, splits, named, remarks = (record.get(k) for k in ('sets', 'splits', 'named', 'remarks'))
+    if record.get('schema') != SCHEMA or record.get('slug') != BUDGET_SLUG or not isinstance(sets, dict) \
+            or not sets or not all(isinstance(rows, list) for rows in (splits, named, remarks)):
+        reader.error('model-type', (), 'the error budget file needs `schema`, `slug` "error-budget", `sets`, '
+                     '`splits`, `named` and `remarks`')
+        return reader
+    points = {f'{name}#{p.get("key")}': (row, p) for name, row in atlas.measurements.items()
+              for p in row.get('points') or []}
+
+    def measured(at, tokens):
+        row, point = points.get(at, (None, None))
+        if point is None or point.get('kind') != 'value' or point.get('why_not') or row.get('role') != 'data':
+            reader.error('model-reference', tokens, f'{at!r} is not a drawn, measured value of a plot')
+            return None, None
+        return row, point
+
+    for slug, one in sets.items():
+        plot = atlas.plots.get(one.get('plot')) or {}
+        panels = {p.get('id') for p in plot.get('panels') or []}
+        if not one.get('panels') or set(one['panels']) - panels or not _text(one.get('title')):
+            reader.error('model-reference', ('sets', slug), 'a set needs a `title`, a `plot` and its `panels`')
+        row, point = measured(one.get('default'), ('sets', slug, 'default'))
+        if point is not None and (row.get('plot') != one.get('plot') or point.get('panel') not in one.get('panels', [])):
+            reader.error('model-reference', ('sets', slug, 'default'), 'the default is a value of this set')
+    seen = set()
+    for index, split in enumerate(splits):
+        tokens = ('splits', index)
+        if not reader.cited(split, tokens):
+            continue
+        at = split.get('point')
+        _, point = measured(at, tokens)
+        parts = split.get('parts') or []
+        if at in seen or [p.get('type') for p in parts] != ['stat', 'syst']:
+            reader.error('model-type', tokens, 'one split for a value, with a `stat` and a `syst` part')
+            continue
+        seen.add(at)
+        if point is None:
+            continue
+        own = {u.get('type'): u for u in point.get('uncertainties') or []}
+        if set(own) - {'total'}:
+            reader.error('model-budget', tokens, 'the record holds its own parts: a part is never counted twice')
+        factor = split.get('factor', 1)
+        for n, part in enumerate(parts):
+            for side in ('minus', 'plus'):
+                value = part.get(side)
+                if not (_number(value) and value > 0 and _number(factor) and factor > 0
+                        and plots._in_quote(round(value / factor, 9), split['quote'])):
+                    reader.error('model-quote', (*tokens, 'parts', n, side), 'a part is a number of the quote '
+                                 '(times `factor`)')
+        if 'total' in own and not reader.failed:
+            for side in ('minus', 'plus'):
+                whole = math.hypot(*(p[side] for p in parts))
+                if abs(whole - own['total'][side]) > BUDGET_TOLERANCE * own['total'][side]:
+                    reader.error('model-budget', tokens, f'the parts make {whole:g} in quadrature, the record\u2019s '
+                                 f'total is {own["total"][side]:g}')
+    for field, rows in (('named', named), ('remarks', remarks)):
+        for index, row in enumerate(rows):
+            tokens = (field, index)
+            if not reader.cited(row, tokens):
+                continue
+            _, point = measured(row.get('point'), tokens)
+            if not _text(row.get('name')):
+                reader.error('model-type', tokens, 'needs a `name`: what the quote says, in a few words')
+            if field == 'remarks' and point is not None and (row['point'] in seen or any(
+                    u.get('type') != 'total' for u in point.get('uncertainties') or [])):
+                reader.error('model-budget', tokens, 'a remark is for a value with no parts printed; this one has them')
+    return reader
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -2539,6 +2627,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _supernova(record, atlas.get)
     if _is_one_second(record):
         return _one_second(record)
+    if _is_budget(record):                                           # A45
+        return _budget(record, atlas)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -2593,7 +2683,7 @@ def build_bundles(atlas) -> dict[str, dict]:
     for slug in sorted(atlas.models):
         record = atlas.models[slug]
         if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record) or _is_decay(record) \
-                or _is_one_second(record):
+                or _is_one_second(record) or _is_budget(record):
             reader = _read(atlas, slug)
             if reader.failed:
                 rule, tokens, message, _ = reader.problems[0]
