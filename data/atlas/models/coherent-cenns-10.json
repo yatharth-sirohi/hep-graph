@@ -1,0 +1,71 @@
+{
+  "configuration": {
+    "sources": [
+      "src:coherent-cenns-10-zettlemoyer-thesis-2020"
+    ],
+    "text": "CENNS-10 as described in a 2020 thesis. The outline is its stainless steel vessel; the shielding around it is left out."
+  },
+  "detector_id": "detector:coherent-cenns-10",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the vessel"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "10.5 inches",
+          "locator": "Zettlemoyer thesis, section 3.2.1 Inner detector cryostat",
+          "note": "The stainless steel vessel; the shielding around it is not included.",
+          "quote": "The full CENNS-10 detector volume is defined by a stainless steel vessel with a diameter of 10.5” and height of 40”.",
+          "sources": [
+            "src:coherent-cenns-10-zettlemoyer-thesis-2020"
+          ],
+          "unit": "inch",
+          "value": 10.5,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "40 inches",
+          "locator": "Zettlemoyer thesis, section 3.2.1 Inner detector cryostat",
+          "note": "The stainless steel vessel; the shielding around it is not included.",
+          "quote": "The full CENNS-10 detector volume is defined by a stainless steel vessel with a diameter of 10.5” and height of 40”.",
+          "sources": [
+            "src:coherent-cenns-10-zettlemoyer-thesis-2020"
+          ],
+          "unit": "inch",
+          "value": 40,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "vessel",
+      "name": "Stainless steel argon vessel",
+      "role": "cryostat",
+      "shape": "tube",
+      "what": "A steel vessel of cold liquid argon. A nucleus struck inside makes a faint flash, seen by light sensors at the top and bottom."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Light sensors and the reflector around the argon",
+      "reason": "This outline shows the vessel only."
+    },
+    {
+      "name": "Water, copper and lead shielding",
+      "reason": "This outline shows the vessel only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "coherent-cenns-10",
+  "template": "lar-box",
+  "type": "detector_model"
+}

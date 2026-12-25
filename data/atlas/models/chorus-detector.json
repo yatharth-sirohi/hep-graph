@@ -1,0 +1,85 @@
+{
+  "configuration": {
+    "sources": [
+      "src:chorus-status-1996"
+    ],
+    "text": "One part, not the whole detector: one of the four nuclear-emulsion stacks of the CHORUS target, as described in 1996."
+  },
+  "detector_id": "detector:chorus-detector",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the stack"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.44 m",
+          "locator": "arXiv:hep-ex/9606004, section 2.3 Emulsion target",
+          "note": "One of the four emulsion stacks, not the whole detector.",
+          "quote": "each consisting of 35 plates with an area of 1.44×1.44 m2",
+          "sources": [
+            "src:chorus-status-1996"
+          ],
+          "unit": "m",
+          "value": 1.44,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.8 cm",
+          "locator": "arXiv:hep-ex/9606004, section 2.3 Emulsion target",
+          "note": "One of the four emulsion stacks, not the whole detector.",
+          "quote": "so that each stack is 2.8 cm deep",
+          "sources": [
+            "src:chorus-status-1996"
+          ],
+          "unit": "cm",
+          "value": 2.8,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.44 m",
+          "locator": "arXiv:hep-ex/9606004, section 2.3 Emulsion target",
+          "note": "One of the four emulsion stacks, not the whole detector.",
+          "quote": "each consisting of 35 plates with an area of 1.44×1.44 m2",
+          "sources": [
+            "src:chorus-status-1996"
+          ],
+          "unit": "m",
+          "value": 1.44,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "stack",
+      "name": "One emulsion stack",
+      "role": "target_volume",
+      "shape": "box",
+      "what": "Sheets of photographic emulsion stacked face to face. A charged particle passing through leaves a track of tiny grains."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The other three stacks and the fibre trackers",
+      "reason": "Where each stands is not given here."
+    },
+    {
+      "name": "Hadron spectrometer, calorimeter and muon spectrometer",
+      "reason": "This model shows one stack only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "chorus-detector",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

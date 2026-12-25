@@ -1,0 +1,85 @@
+{
+  "configuration": {
+    "sources": [
+      "src:dama-libra-apparatus-2008"
+    ],
+    "text": "One part, not the whole detector: a single sodium iodide crystal of the 25 in DAMA/LIBRA."
+  },
+  "detector_id": "detector:dama-libra",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the crystal"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "10.2 cm",
+          "locator": "arXiv:0804.2738, Sec. 2",
+          "note": "One of the 25 crystals, not the whole set-up.",
+          "quote": "Each one has 9.70 kg mass and the size is: 10.2 × 10.2 × 25.4 cm3",
+          "sources": [
+            "src:dama-libra-apparatus-2008"
+          ],
+          "unit": "cm",
+          "value": 10.2,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "25.4 cm",
+          "locator": "arXiv:0804.2738, Sec. 2",
+          "note": "One of the 25 crystals, not the whole set-up.",
+          "quote": "Each one has 9.70 kg mass and the size is: 10.2 × 10.2 × 25.4 cm3",
+          "sources": [
+            "src:dama-libra-apparatus-2008"
+          ],
+          "unit": "cm",
+          "value": 25.4,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "10.2 cm",
+          "locator": "arXiv:0804.2738, Sec. 2",
+          "note": "One of the 25 crystals, not the whole set-up.",
+          "quote": "Each one has 9.70 kg mass and the size is: 10.2 × 10.2 × 25.4 cm3",
+          "sources": [
+            "src:dama-libra-apparatus-2008"
+          ],
+          "unit": "cm",
+          "value": 10.2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "crystal",
+      "name": "One NaI(Tl) crystal",
+      "role": "target_volume",
+      "shape": "box",
+      "what": "A sodium iodide crystal. A particle that hits a nucleus inside it makes a faint flash, seen by light sensors at opposite ends."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The other 24 crystals",
+      "reason": "This model shows one crystal only."
+    },
+    {
+      "name": "Light sensors, copper box and shield",
+      "reason": "This model shows one crystal only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "dama-libra",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}
