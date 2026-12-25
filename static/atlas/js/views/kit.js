@@ -204,10 +204,13 @@ export async function mount(ctx) {
       thumb(entry),
       h('div', { class: 'kit-body' }, [
         h('p', { class: 'kit-kind' }, `${i + 1}. ${entry.kindWords}`),
-        h('h4', {}, open),
+        h('h3', {}, open),
         entry.problem
           ? h('p', { class: 'kit-warning', role: 'alert' }, `This item cannot be read: ${entry.problem}.`)
-          : h('p', { class: 'kit-caption' }, captionText(entry, keys)),
+          // A plot can cite thirty papers: on screen they are counted, in captions.txt named.
+        : h('p', { class: 'kit-caption' }, keys.length > 6
+          ? `${captionText(entry, [])} References: ${keys.length}, named in the table below and in captions.txt.`
+          : captionText(entry, keys)),
         entry.warning ? h('p', { class: 'kit-warning' }, entry.warning) : null,
         editable ? h('div', { class: 'kit-moves' }, [
           action('Move up', () => move(i - 1), { disabled: i === 0 ? '' : null, 'aria-label': `Move ${entry.title} up` }),

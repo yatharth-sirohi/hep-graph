@@ -92,6 +92,7 @@ const download = async (page, selector) => {
     await page.locator('.cite .kit-add').click();
     await added(page, '.cite-status');
     await go(page, '/atlas/document/katrin-design-construction-paper-2021');
+    await page.locator('#detail-panel .cite').waitFor({ state: 'attached' });
     await clickMenu(page, '#kit-add-btn');
     await added(page, '#kit-status');
     // A detector picture: the model page as the reader left it.
@@ -109,6 +110,8 @@ const download = async (page, selector) => {
     await kitReady(page, 6);
     assert.match(page.url(), /kt1=view%2Fplot%2Fneutrino-mass%2Fdirect%3B/);
     if (shots) await page.screenshot({ path: `${shots}/kit-desktop.png` });
+    // Thirty papers are counted on screen and named in the file.
+    assert.match(await page.locator('.kit-caption').first().innerText(), /References: \d+, named in the table below/);
     const zip = await download(page, '#kit-zip');
     if (shots) fs.writeFileSync(`${shots}/kit.zip`, zip.data);
     assert.equal(zip.name, 'hep-atlas-kit-my-talk.zip');
@@ -140,6 +143,7 @@ const download = async (page, selector) => {
       const answer = await page.request.get(`${base}/atlas/${route}`);
       assert.equal(answer.status(), 200, route);
     }
+    assert.doesNotMatch(captions, /\.\./, 'no caption ends in two full stops');
     // The made-up page's warning is in its caption (and painted into its picture, seen by eye).
     assert.match(captions.split(/^6\. /m)[1], /Made-up events from a simple model, not data\./);
     const plotCsv = files[names.find((n) => n.startsWith('numbers/01'))].toString('utf8');
@@ -203,11 +207,11 @@ const download = async (page, selector) => {
     if (shots) for (const n of pictures) fs.writeFileSync(`${shots}/ready-${path.basename(n)}`, files[n]);
     await page.locator('#kit-take').click();
     await kitReady(page, 5);
-    assert.match(page.url(), /\/view\/kit\?kt1=/);
+    assert.match(page.url(), /\/view\/kit\?(y=\d+&)?kt1=/);
   });
 
   await record('a phone: the Menu row adds, the page fits, and axe finds nothing', async (open) => {
-    const page = await open('/atlas/view/plot/higgs-mass', PHONE);
+    const page = await open('/atlas/view/plot/higgs-mass', { ...PHONE, bypassCSP: true }); // for axe
     await page.locator('.pp-chart svg').first().waitFor();
     await clickMenu(page, '#kit-add-btn');
     await added(page, '#kit-status');

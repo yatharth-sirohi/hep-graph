@@ -16,6 +16,9 @@ export function itemFromAddress(pathname, search = '') {
   const path = String(pathname).replace(/^\/atlas\/?/, '').replace(/\/+$/, '') || 'globe';
   const params = new URLSearchParams(search);
   for (const key of DROP) params.delete(key);
+  // The year changes what a comparison, a map or the globe shows, not a paper's plot or record:
+  // kept there, it would make two items of one thing.
+  if (/^(view\/(plot|model|kit)|result|document)(\/|$)/.test(path)) { params.delete('y'); params.delete('r'); }
   const query = params.toString();
   return query ? `${path}?${query}` : path;
 }

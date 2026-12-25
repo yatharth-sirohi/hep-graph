@@ -13,6 +13,12 @@ const KIND_WORDS = {
   map: 'Map', globe: 'Globe', page: 'Page', record: 'Record',
 };
 
+/** The year the item was added at, where its address names one. */
+const yearOf = (item) => {
+  const year = Number(new URLSearchParams(item.query).get('y'));
+  return year ? { year } : null;
+};
+
 const words = (slug) => String(slug || '').split(',')[0].replace(/[-_]+/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
 
 const pointerValue = (record, pointer) => String(pointer).split('/').slice(1)
@@ -85,7 +91,7 @@ async function plot(item, ctx, out) {
       await drawing.ensureStyles();
       const figure = await drawing.drawPlot(holder, bundle, panelId, { time: ctx.timelineState });
       return {
-        exported: { ...figure.exportFigures(), notes: [panel.lede, `Every value is cited at ${out.link}`] },
+        exported: () => ({ ...figure.exportFigures(), notes: [panel.lede, `Every value is cited at ${out.link}`] }),
         destroy: () => figure.destroy(),
       };
     };
@@ -98,7 +104,7 @@ async function compare(item, ctx, out) {
   if (experiments.length < 2) throw new Error('a comparison needs two experiments the Atlas holds');
   const [{ byId: results }, provenance, { byId: sources }] = await Promise.all(
     [ctx.loader.getResults(), ctx.loader.getProvenance(), ctx.loader.getSources()]);
-  const model = rowsModule.buildComparison({ atlas: ctx.atlas, results, timelineState: ctx.timelineState }, experiments);
+  const model = rowsModule.buildComparison({ atlas: ctx.atlas, results, timelineState: yearOf(item) || ctx.timelineState }, experiments);
   rowsModule.attachSources(model, provenance, sources);
   const names = experiments.map((e) => rowsModule.shortExperimentName(e));
   out.title = `Comparison of ${names.join(' and ')}`;
@@ -127,8 +133,8 @@ async function published(item, ctx, out) {
   const sources = (await ctx.loader.getSources()).byId;
   out.title = record.name;
   const date = typeof record.date === 'string' ? record.date : record.date?.date;
-  out.caption = [`${record.name}.`, record.key_value_text ? `${record.key_value_text.replace(/\.$/, '')}.` : null,
-    date ? `(${date})` : null].filter(Boolean).join(' ');
+  out.caption = [`${record.name}${date ? ` (${date})` : ''}.`,
+    record.key_value_text ? `${record.key_value_text.replace(/\.$/, '')}.` : null].filter(Boolean).join(' ');
   out.rows = await recordRows(ctx, record, sources);
   // The record's headline number, when no claim of its own holds it.
   if (record.key_value_text && !out.rows.some((r) => r.quantity.startsWith('key_value'))) {
@@ -175,10 +181,10 @@ async function model(item, ctx, out) {
       theme: document.documentElement.dataset.theme === 'projector' ? 'projector' : 'standard', width: 900, height: 520,
     }).svg;
     return {
-      exported: {
+      exported: () => ({
         figures: [holder.querySelector('svg')], layout: 'column', release() {},
         notes: ['Side view, drawn from published dimensions.', ...(faint ? ['Faint parts have no published size.'] : [])],
-      },
+      }),
       destroy() {},
     };
   };
@@ -200,10 +206,10 @@ export async function gather(key, ctx) {
     title: kept?.title || words(item.parts[item.parts.length - 1]) || 'Page',
     caption: '', warning: kept?.warning || warningFor(item), rows: [], refs: [], csv: null, kept: kept?.png || null, draw: null,
   };
-  if (!out.caption) out.caption = `${[out.title, kept?.subtitle].filter(Boolean).join(': ')}.`;
+  // A page's subtitle may end in a full stop of its own.
+  out.caption = `${[out.title, kept?.subtitle].filter(Boolean).join(': ').replace(/\.+$/, '')}.`;
   try {
     if (GATHER[item.kind]) await GATHER[item.kind](item, ctx, out);
-    else out.caption = `${[out.title, kept?.subtitle].filter(Boolean).join(': ')}.`;
   } catch (error) {
     out.problem = error.message;
   }
@@ -230,9 +236,10 @@ export async function pictureOf(entry) {
   document.body.append(holder);
   let drawn = null;
   try {
-    drawn = await entry.draw(holder);
+    // The export's own code first: a chart drawn before it arrived may have been drawn again since.
     const lazy = await import('../export-lazy.js');
     const module = await lazy.exportModule();
+    drawn = await entry.draw(holder);
     const made = await module.composeFigureOf(drawn.exported, { title: entry.title, path: entry.key.split('?')[0] });
     return await blobOf(entry.warning ? stampWarning(made.canvas, entry.warning) : made.canvas);
   } catch (error) {

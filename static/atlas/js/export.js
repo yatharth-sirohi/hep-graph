@@ -977,14 +977,17 @@ export async function composeView(options = {}) {
   return { ...summary, canvas: result.canvas };
 }
 
-/** A figure that is not on screen as a view (the seminar kit's redrawn plots): `made` is what a
- * view's exporter returns, `path` the address under /atlas/ that the footer cites. */
-export async function composeFigureOf(made, { title, path }) {
+/** A figure that is not on screen as a view (the seminar kit's redrawn plots): `figure()` returns
+ * what a view's exporter returns (asked for once the fonts are in and the page has been laid out,
+ * because a chart draws itself again when its text changes size), `path` the address under /atlas/ that the footer cites. */
+export async function composeFigureOf(figure, { title, path }) {
   if (!env) throw new ExportError('Export is not ready yet.');
+  await ensureFonts();
+  for (let i = 0; i < 2; i += 1) await new Promise((resolve) => { window.requestAnimationFrame(resolve); });
   return composeFigure({
     kind: 'figure', title, subtitle: 'A view of the HEP Atlas', timeline: timelineText(state.get()),
     viewRoute: path.replace(/^view\//, ''),
-  }, { preset: 'slide' }, made);
+  }, { preset: 'slide' }, figure());
 }
 
 export function downloadCanvas(canvas, filename) {

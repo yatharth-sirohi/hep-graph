@@ -275,6 +275,11 @@ export const VIEWS = {
     title: 'Seminar kit',
     load: () => import('./kit.js'),
     readsYear: false,
+    async pageTitle(arg, atlas, loader) {
+      if (!arg) return 'Seminar kit';
+      const kit = loader?.getKits && (await loader.getKits()).kits.find((k) => k.id === arg);
+      return kit ? `Seminar kit: ${kit.title}` : null;
+    },
   },
   // ---- the physics plots (A33): /atlas/view/plot[/<plot>[/<panel>]] (views/plot*.js)
   [plots.VIEW_NAME]: {

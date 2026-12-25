@@ -72,7 +72,8 @@ process.stdout.write(JSON.stringify({
   numbers: model.numbersCsv({ title: 'My talk', version: 'v', accessed: '2026-12-25', link: 'l' }, items),
   zip: Buffer.from(zip).toString('base64'),
   crc: model.crc32(new TextEncoder().encode('123456789')),
-  address: store.itemFromAddress('/atlas/view/model/cms', '?mc=0&theme=projector&kt1=a&embed=1'),
+  address: store.itemFromAddress('/atlas/view/model/cms', '?mc=0&theme=projector&kt1=a&embed=1&y=2026'),
+  dated: store.itemFromAddress('/atlas/view/compare/a,b', '?y=2012'),
   globe: store.itemFromAddress('/atlas/', ''),
   decoded: store.decodeItems('view/plot/w-mass;javascript:alert(1);view/plot/w-mass;../x;result/a;'),
   kinds: ['view/plot/w-mass/first', 'view/compare/a,b', 'view/model/cms', 'view/sees/icecube', 'result/a', 'document/a',
@@ -131,6 +132,7 @@ def test_the_archive_opens(out: dict) -> None:
 
 def test_the_tray_and_the_address(out: dict) -> None:
     assert out['address'] == 'view/model/cms?mc=0' and out['globe'] == 'globe'
+    assert out['dated'] == 'view/compare/a,b?y=2012'
     assert out['decoded'] == ['view/plot/w-mass', 'result/a']
     assert out['kinds'] == ['plot', 'compare', 'model', 'page', 'result', 'document', 'record', 'map', 'globe']
     assert out['added'] == ['added', 'there', 'added'] and out['held'] == 40 and out['last'] == 'full'

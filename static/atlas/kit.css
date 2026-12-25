@@ -15,7 +15,7 @@
   background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
 .kit-thumb { align-self: start; font-size: 0.85em; }
 .kit-thumb img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
-.kit-item h4 { margin: 0; overflow-wrap: anywhere; }
+.kit-item h3 { margin: 0; overflow-wrap: anywhere; }
 .kit-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .kit-kind { font-size: 0.85em; }
 .kit-caption { overflow-wrap: anywhere; }
