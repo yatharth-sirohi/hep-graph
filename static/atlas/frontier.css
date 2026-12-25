@@ -1,0 +1,49 @@
+/* "Today's best, and what comes next" (js/views/frontier.js). Tokens from atlas.css. */
+.fr-stamp { display: inline-block; padding: 2px var(--space-2); border: 1px solid var(--amber); border-radius: var(--radius-sm); color: var(--amber); font-weight: 600; }
+.fr-page { display: flex; flex-direction: column; gap: var(--space-3); max-width: 1100px; }
+.fr-page p { margin: 0; max-width: 80ch; }
+.fr-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3) var(--space-4); }
+.fr-question { display: flex; flex-direction: column; gap: 4px; flex: 1 1 280px; min-width: 0; }
+.fr-question select, .fr-exposure input[type="number"] { min-height: 44px; max-width: 100%; padding: 0 var(--space-2); background: var(--panel); color: var(--ink-on-panel, inherit); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font: inherit; }
+.fr-exposure { flex: 2 1 320px; min-width: 0; }
+.fr-exposure-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.fr-exposure input[type="range"] { flex: 1 1 180px; min-height: 44px; }
+.fr-exposure input[type="number"] { width: 7em; }
+.fr-btn { min-height: 44px; }
+.fr-regimes { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); margin: 0; padding: 0; border: 0; min-width: 0; }
+.fr-regimes legend { padding: 0; }
+.fr-regimes label { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; }
+.fr-regimes input { width: 20px; height: 20px; flex: none; }
+.fr-note, .fr-what { font-size: var(--text-sm); color: var(--muted); }
+.fr-answer { font-size: var(--text-lg); font-weight: 700; }
+.fr-figure { margin: 0; max-width: 860px; }
+.fr-svg { display: block; width: 100%; height: auto; }
+.fr-svg text { fill: currentColor; font-family: var(--font-ui); }
+.fr-row text { paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+.fr-svg .fr-svg-stamp { fill: var(--amber); font-size: 14px; font-weight: 700; }
+.fr-svg .fr-name { font-size: 14px; font-weight: 700; }
+.fr-svg .fr-small { font-size: 12px; }
+.fr-svg .fr-value { font-size: 13px; font-variant-numeric: tabular-nums; }
+.fr-grid, .fr-track { stroke: var(--line); stroke-width: 1; }
+.fr-today { stroke: var(--teal); stroke-width: 2; }
+.fr-mark-best { fill: var(--teal); }
+.fr-mark-scaled { fill: none; stroke: var(--teal); stroke-width: 2.5; stroke-dasharray: 4 3; }
+.fr-mark-goal { fill: none; stroke: var(--amber); stroke-width: 2.5; }
+.fr-reached .fr-mark-goal { stroke: var(--teal); }
+.fr-off h3, .fr-left h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+.fr-off ul, .fr-left ul { margin: 0; padding-left: 1.2em; max-width: 80ch; }
+.fr-downloads { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.fr-page textarea { width: 100%; font: inherit; }
+.fr-scroll { overflow-x: auto; }
+.fr-table { border-collapse: collapse; width: 100%; font-size: var(--text-sm); }
+.fr-table caption { text-align: left; font-weight: 600; padding-bottom: var(--space-1); }
+.fr-table th, .fr-table td { text-align: left; padding: 6px var(--space-2); border-bottom: 1px solid var(--line); vertical-align: top; }
+.fr-table blockquote { margin: var(--space-1) 0; padding-left: var(--space-2); border-left: 2px solid var(--line-strong); overflow-wrap: anywhere; }
+.fr-table summary { min-height: 32px; cursor: pointer; overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  /* Each row becomes a labelled card. */
+  .fr-table, .fr-table tbody, .fr-table tr, .fr-table th, .fr-table td { display: block; }
+  .fr-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .fr-table tr { border: 1px solid var(--line-strong); border-radius: var(--radius); margin-bottom: var(--space-2); padding: var(--space-1) 0; }
+  .fr-table td::before { content: attr(data-label) ": "; color: var(--muted); }
+}

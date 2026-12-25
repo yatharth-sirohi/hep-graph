@@ -242,6 +242,17 @@ export const VIEWS = {
       subtitle: 'Made-up events fill a histogram until the bump appears',
     }],
   },
+  // ---- today's best against what the next experiments aim for: /atlas/view/frontier
+  frontier: {
+    title: 'Today\u2019s best, and what comes next',
+    load: () => import('./frontier.js'),
+    readsYear: false,
+    searchEntries: () => [{
+      type: 'view', id: 'view:frontier', name: 'Today\u2019s best, and what comes next',
+      aliases: ['open questions', 'next generation experiments', 'projected sensitivity', 'future experiments', 'neutrinoless double beta decay goals'],
+      subtitle: 'Best limits today against what the next experiments aim for',
+    }],
+  },
   // ---- ride the beam (ride.js): a proton through CERN's chain (`ride/lhc`), or a neutrino
   // through the Earth (`ride/<beamline>[~<row>]`).
   ride: {
