@@ -39,9 +39,9 @@ test('June 2025: 38(63)', () => {
 });
 
 test('every published comparison comes out of the terms', () => {
-  assert.equal(data.published.length, 5);
+  assert.equal(data.published.length, 6);
   for (const p of data.published) {
-    const hvp = data.editions.find((e) => e.id === p.edition).hvp;
+    const hvp = p.hvp ?? data.editions.find((e) => e.id === p.edition).hvp;
     const out = m.compute(data, { hvp, edition: p.edition, hlbl: null, experiment: p.experiment });
     assert.equal(out.comparison.id, p.id);
     if (p.difference) {
@@ -49,6 +49,24 @@ test('every published comparison comes out of the terms', () => {
       near(out.differenceUncertainty, p.difference.uncertainty, PRINTED);
     }
     if (p.sigma) near(out.sigma, p.sigma.value, SIGMA);
+  }
+});
+
+test('BMW 2024 with the other terms of 2025 is the prediction that paper prints; the drawn ones are named', () => {
+  const out = run({ gt1: 'bmw24', gt2: 'wp25', gt3: 'world25' });
+  // 116584718.8 + 154.4 + 7151 - 99.6 + 12.4 + 115.5 = 116592052.5, printed 11659205.2(3.6) x 10^-10
+  near(out.theory.value, 116592052.5, 1e-6);
+  near(out.theory.value, 116592052, PRINTED + 1e-6);
+  near(out.theory.uncertainty, 36, 1);
+  assert.equal(out.status, 'published');
+  assert.equal(out.theory.printed.key, 'total_bmw24');
+  assert.equal(out.comparison.id, 'bmw-2024');
+  assert.equal(run({ gt1: 'bmw24' }).status, 'yours');
+  for (const [id, where] of [['wp20', /Figure 27/], ['tau', /Figure 27/], ['kloe', /Figure 27/], ['bmw20', /2407.*Figure 3/]]) {
+    const drawn = run({ gt1: id, gt2: 'wp25' });
+    assert.equal(drawn.status, 'figure', id);
+    assert.match(drawn.drawn.locator, where);
+    assert.equal(drawn.theory.printed, null);
   }
 });
 
@@ -136,7 +154,7 @@ test('versus: every choice against every experiment', () => {
   assert.ok(table.every((line) => line.cells.length === data.experiments.length));
   assert.equal(table.find((l) => l.id === 'wp20').edition, 'wp20');
   assert.equal(table.find((l) => l.id === 'kloe').status, 'figure');
-  assert.equal(table.find((l) => l.id === 'bmw24').status, 'yours');
+  assert.equal(table.find((l) => l.id === 'bmw24').status, 'published');
 });
 
 test('download rows: inputs, outputs, and every published value with its source and quote', () => {
@@ -150,10 +168,12 @@ test('download rows: inputs, outputs, and every published value with its source 
   assert.ok(published.every((r) => r.source.startsWith('src:') && r.quote && r.locator));
   // The table uses every term of the data file, so each is listed once with value and uncertainty.
   for (const key of Object.keys(data.terms)) {
-    assert.equal(published.filter((r) => r.name === key).length, 1, key);
-    assert.equal(get('published', `${key}, uncertainty`).value, data.terms[key].uncertainty);
+    assert.equal(published.filter((r) => r.name === m.termName(data, key)).length, 1, key);
+    assert.equal(get('published', `${m.termName(data, key)}, uncertainty`).value, data.terms[key].uncertainty);
   }
   assert.equal(rows.filter((r) => r.section === 'table').length, 3 * data.choices.length * data.experiments.length);
+  // No two rows of a section share a name.
+  assert.equal(new Set(rows.map((r) => `${r.section}|${r.name}`)).size, rows.length);
   const own = m.downloadRows(data, m.parseState(data, { gt1: '7000~55' }));
   assert.ok(own.some((r) => r.value === 'your own combination, not a published prediction'));
 });

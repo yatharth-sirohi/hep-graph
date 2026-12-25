@@ -2217,7 +2217,8 @@ G2_SLUG = 'g-2-inputs'
 G2_UNITS = {'10^-11': 1, '10^-10': 10}                    # -> units of 10^-11
 G2_METHODS = 3                                            # CHKLS, DHMZ, KNTW
 G2_EDITION_TERMS = ('qed', 'ew', 'nlo', 'nnlo', 'hlbl', 'total')
-G2_STATEMENTS = ('rounding', 'data_sets', 'data_sets_uncertainty', 'data_sets_rest', 'no_data_average')
+G2_STATEMENTS = ('rounding', 'data_sets', 'data_sets_uncertainty', 'data_sets_rest', 'no_data_average',
+                 'data_sets_spread', 'correlations', 'wp20_star', 'tau_drawn', 'bmw20_drawn')
 _G2_PRINTED = re.compile(r'(−?)(\d+(?: \d{3})*(?:\.\d+)?)')
 
 
@@ -2260,8 +2261,9 @@ def g2_result(record: dict, choice_id: str, edition_id: str, experiment_id: str)
     parts = [hvp, *(of(edition[key]) for key in ('qed', 'ew', 'nlo', 'nnlo', 'hlbl'))]
     value = math.fsum(v for v, _ in parts)
     uncertainty = math.sqrt(math.fsum(u * u for _, u in parts))
-    if edition['hvp'] == choice_id:                     # the paper's own set: its total, if smaller
-        uncertainty = min(uncertainty, of(edition['total'])[1])
+    total = edition['total'] if edition['hvp'] == choice_id else choice.get('totals', {}).get(edition_id)
+    if total:                                           # a paper's own set: its total, if smaller
+        uncertainty = min(uncertainty, of(total)[1])
     measured = of(by_id['experiments'][experiment_id]['term'])
     difference = measured[0] - value
     both = math.hypot(uncertainty, measured[1])
@@ -2326,6 +2328,10 @@ def _g2(record: dict) -> _Reader:
         if not ok or not _text(row.get('label')) or row.get('group') not in ('published', 'lattice', 'data-set'):
             reader.error('model-type', ('choices', n), 'a choice needs a `label`, a `group` and a `term` of `terms`, '
                          f'or {G2_METHODS} `methods` and an `offset`')
+        elif not isinstance(row.get('totals', {}), dict) or ('totals' in row and 'term' not in row) or not named(*row.get('totals', {}).values()) \
+                or not set(row.get('totals', {})) <= {e['id'] for e in editions} \
+                or ('drawn' in row and row['drawn'] not in statements):
+            reader.error('model-type', ('choices', n), '`totals` names a term for an edition, `drawn` a statement')
         elif methods:                                    # column k of the row is method k
             for k, key in enumerate(methods):
                 cells = re.findall(r'\d+\.\d\(\d+\.\d\)', _text(terms[key].get('quote')))
@@ -2340,6 +2346,9 @@ def _g2(record: dict) -> _Reader:
     for n, row in enumerate(experiments):
         if not named(row.get('term')) or not _text(row.get('label')):
             reader.error('model-type', ('experiments', n), 'an experiment needs a `label` and a `term` of `terms`')
+    for n, row in enumerate(published):
+        if 'hvp' in row and row['hvp'] not in ids['hvp']:
+            reader.error('model-type', ('published', n), 'names an unknown choice')
     for name, rows in (('default', [default]), ('published', published)):
         for n, row in enumerate(rows):
             if any(row.get(key) not in ids[key] for key in ('edition', 'experiment')) \
@@ -2354,15 +2363,18 @@ def _g2(record: dict) -> _Reader:
 
     # The sums: every edition's terms give its printed total, every published comparison comes out.
     of = lambda key, part: terms[key][part] * G2_UNITS[terms[key]['unit']]
-    for n, row in enumerate(editions):
-        choice = next(c for c in choices if c['id'] == row['hvp'])
+    own = [(('editions', n), row, row['hvp'], row['total']) for n, row in enumerate(editions)]
+    own += [(('choices', n), next(e for e in editions if e['id'] == edition), row['id'], total)
+            for n, row in enumerate(choices) for edition, total in row.get('totals', {}).items()]
+    for tokens, row, choice_id, total in own:
+        choice = next(c for c in choices if c['id'] == choice_id)
         keys = [choice['term'], *(row[k] for k in ('qed', 'ew', 'nlo', 'nnlo', 'hlbl'))]
         value = math.fsum(of(k, 'value') for k in keys)
         unc = math.sqrt(math.fsum(of(k, 'uncertainty') ** 2 for k in keys))
-        if abs(value - of(row['total'], 'value')) > 0.5 or abs(unc - of(row['total'], 'uncertainty')) > 1:
-            reader.error('model-sum', ('editions', n), f'the terms add up to {value:.3f}({unc:.2f}), not the printed total')
+        if abs(value - of(total, 'value')) > 0.5 + 1e-6 or abs(unc - of(total, 'uncertainty')) > 1:
+            reader.error('model-sum', tokens, f'the terms add up to {value:.3f}({unc:.2f}), not the printed total')
     for n, row in enumerate(published):
-        hvp = next(e for e in editions if e['id'] == row['edition'])['hvp']
+        hvp = row.get('hvp') or next(e for e in editions if e['id'] == row['edition'])['hvp']
         got = g2_result(record, hvp, row['edition'], row['experiment'])
         d, z = row.get('difference'), row.get('sigma')
         wrong = (d and (abs(got['difference'] - d['value']) > 0.5

@@ -1,6 +1,7 @@
 {
   "choices": [
     {
+      "drawn": "wp20_star",
       "group": "published",
       "id": "wp20",
       "label": "White Paper 2020: all electron-positron data",
@@ -13,6 +14,7 @@
       "term": "lo_wp25"
     },
     {
+      "drawn": "bmw20_drawn",
       "group": "lattice",
       "id": "bmw20",
       "label": "BMW lattice calculation (2020)",
@@ -22,9 +24,13 @@
       "group": "lattice",
       "id": "bmw24",
       "label": "BMW and co-authors, lattice and data (2024, version 2)",
-      "term": "lo_bmw24"
+      "term": "lo_bmw24",
+      "totals": {
+        "wp25": "total_bmw24"
+      }
     },
     {
+      "drawn": "tau_drawn",
       "group": "data-set",
       "id": "tau",
       "label": "Tau-decay data for two pions (2025)",
@@ -32,6 +38,7 @@
     },
     {
       "covered": "93.8%",
+      "drawn": "data_sets_rest",
       "group": "data-set",
       "id": "snd06",
       "label": "Electron-positron data: SND06 for two pions",
@@ -44,6 +51,7 @@
     },
     {
       "covered": "88.6%",
+      "drawn": "data_sets_rest",
       "group": "data-set",
       "id": "cmd2",
       "label": "Electron-positron data: CMD-2 for two pions",
@@ -56,6 +64,7 @@
     },
     {
       "covered": "99.9%",
+      "drawn": "data_sets_rest",
       "group": "data-set",
       "id": "babar",
       "label": "Electron-positron data: BaBar for two pions",
@@ -68,6 +77,7 @@
     },
     {
       "covered": "97.2%",
+      "drawn": "data_sets_rest",
       "group": "data-set",
       "id": "kloe",
       "label": "Electron-positron data: KLOE for two pions",
@@ -80,6 +90,7 @@
     },
     {
       "covered": "72.8%",
+      "drawn": "data_sets_rest",
       "group": "data-set",
       "id": "besiii",
       "label": "Electron-positron data: BESIII for two pions",
@@ -92,6 +103,7 @@
     },
     {
       "covered": "80.3%",
+      "drawn": "data_sets_rest",
       "group": "data-set",
       "id": "snd20",
       "label": "Electron-positron data: SND20 for two pions",
@@ -104,6 +116,7 @@
     },
     {
       "covered": "98.9%",
+      "drawn": "data_sets_rest",
       "group": "data-set",
       "id": "cmd3",
       "label": "Electron-positron data: CMD-3 for two pions",
@@ -336,11 +349,53 @@
       "edition": "wp25",
       "experiment": "world25",
       "id": "june-2025"
+    },
+    {
+      "edition": "wp25",
+      "experiment": "world25",
+      "hvp": "bmw24",
+      "id": "bmw-2024",
+      "sigma": {
+        "approx": false,
+        "as_printed": "0.5",
+        "confidence": "verified",
+        "dimension": "count",
+        "display": "0.5 σ",
+        "locator": "arXiv:2407.10913v2, abstract",
+        "note": "",
+        "quote": "differs from the recent measurement of aµ [4] by only 0.5 standard deviations",
+        "sources": [
+          "src:plots-theory-bmw-2024"
+        ],
+        "unit": "",
+        "value": 0.5,
+        "verified_at": "2026-12-22"
+      }
     }
   ],
   "schema": "hep-atlas/0.2",
   "slug": "g-2-inputs",
   "statements": {
+    "bmw20_drawn": {
+      "confidence": "verified",
+      "locator": "arXiv:2407.10913v2, caption of Figure 3",
+      "note": "The figure draws the 2020 BMW calculation with the White Paper 2025 values of the other terms.",
+      "quote": "Note, all standard-model predictions include non-HVP contributions from “White paper ’25”, except for “White paper ’20”",
+      "sources": [
+        "src:plots-theory-bmw-2024"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "correlations": {
+      "confidence": "verified",
+      "locator": "arXiv:2006.04822, caption of Table 1",
+      "note": "",
+      "quote": "The construction of the total HVP and HLbL contributions takes into account correlations among the terms at different orders",
+      "sources": [
+        "src:plots-theory-2020"
+      ],
+      "verified_at": "2026-12-22"
+    },
     "data_sets": {
       "confidence": "verified",
       "locator": "arXiv:2505.21476, caption of Figure 27",
@@ -356,6 +411,16 @@
       "locator": "arXiv:2505.21476, caption of Figure 27",
       "note": "",
       "quote": "again with HVP remainder from WP20 and the other contributions from WP25",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "data_sets_spread": {
+      "confidence": "verified",
+      "locator": "arXiv:2505.21476, caption of Figure 27",
+      "note": "So the number of sigma for one data set is an illustration, not a significance.",
+      "quote": "these ranges are merely meant to illustrate the current spread, they cannot be interpreted as uncertainties with a proper statistical meaning",
       "sources": [
         "src:topic-review-muon-g-2-theory-initiative-2025"
       ],
@@ -384,10 +449,30 @@
     "rounding": {
       "confidence": "verified",
       "locator": "arXiv:2006.04822, caption of Table 1",
-      "note": "Why the printed total uncertainty (43) is not exactly the quadrature of the printed terms (44).",
+      "note": "With `correlations`, why the printed total uncertainty (43) is not exactly the quadrature of the printed terms (44).",
       "quote": "the final rounding includes subleading digits at intermediate stages",
       "sources": [
         "src:plots-theory-2020"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "tau_drawn": {
+      "confidence": "verified",
+      "locator": "arXiv:2505.21476, caption of Figure 27",
+      "note": "The τ point.",
+      "quote": "(the remainder of HVP is taken from WP20, the other contributions from WP25)",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "wp20_star": {
+      "confidence": "verified",
+      "locator": "arXiv:2505.21476, caption of Figure 27",
+      "note": "The point labelled WP20∗.",
+      "quote": "indicates the shift upon using WP25 input for the other contributions besides LO HVP",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
       ],
       "verified_at": "2026-12-22"
     }
@@ -620,7 +705,7 @@
       "confidence": "verified",
       "dimension": "anomaly",
       "display": "704.5(6.2) × 10⁻¹⁰",
-      "locator": "arXiv:2505.21476, Section 2, after Eq. (2.22)",
+      "locator": "arXiv:2505.21476, Eq. (2.23)",
       "note": "",
       "quote": "LO aHVP, [(ππ, τ) + WP20] = 704.5(6.2) × 10−10",
       "sources": [
@@ -722,7 +807,7 @@
       "confidence": "verified",
       "dimension": "anomaly",
       "display": "1.24(1) × 10⁻¹⁰",
-      "locator": "arXiv:2505.21476, Section 2.9, after Eq. (2.47)",
+      "locator": "arXiv:2505.21476, Eq. (2.48)",
       "note": "",
       "quote": "= 1.24(1) × 10−10",
       "sources": [
@@ -1122,6 +1207,23 @@
       "uncertainty": 0.2,
       "unit": "10^-11",
       "value": 116584718.8,
+      "verified_at": "2026-12-22"
+    },
+    "total_bmw24": {
+      "approx": false,
+      "as_printed": "11659205.2(3.6)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "11659205.2(3.6) × 10⁻¹⁰",
+      "locator": "arXiv:2407.10913v2, main text, page 6",
+      "note": "Version 2 of the paper (April 2026): its leading hadronic term added to the White Paper 2025 values of the other terms.",
+      "quote": "yields aµ = 11659205.2(3.6) × 10−10",
+      "sources": [
+        "src:plots-theory-bmw-2024"
+      ],
+      "uncertainty": 3.6,
+      "unit": "10^-10",
+      "value": 11659205.2,
       "verified_at": "2026-12-22"
     },
     "total_wp20": {

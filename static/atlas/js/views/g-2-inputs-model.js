@@ -9,7 +9,8 @@
 // prediction likewise (taken as independent), and the number of sigma is |difference| over it,
 // assuming Gaussian errors. One exception: for a White Paper's own set of terms the paper's
 // printed total uncertainty is used when it is the smaller one (2020 prints 43 where the rounded
-// terms give 44: `statements.rounding`); any change of a term returns to plain quadrature.
+// terms give 44: the paper keeps more digits and the correlations between orders,
+// `statements.rounding` and `statements.correlations`); any change of a term returns to plain quadrature.
 //
 // CONTROLS FOR THE PAGE (stage 2). Start in the published case of April 2021 (difference
 // 251(59), 4.2 sigma). Address keys, defaults left out:
@@ -22,8 +23,8 @@
 //      typed (our ranges). gt2 = "<edition>~<value>~<uncertainty>".
 //   4. Experimental value (gt3): data.experiments; default world21.
 //
-// WHAT TO DRAW  The prediction as a stack of its terms (the QED term is five orders larger than
-// the rest: draw the stack without it, or show it as a number), the prediction and the
+// WHAT TO DRAW  The prediction as a stack of its terms (the QED term is more than ten thousand
+// times the rest: draw the stack without it, or show it as a number), the prediction and the
 // measurement as two points with error bars on one axis, the difference and its sigma large,
 // and curve(): sigma against the LO HVP value, with the chosen point, the target (5) and the
 // published choices marked. needed() gives how precise theory must be; changes() how much of
@@ -31,19 +32,22 @@
 // text alternative and the table of every experiment against every LO HVP choice.
 //
 // WHAT IS ILLUSTRATIVE  Nothing is made up. The page must show a badge when compute().status is
-// 'yours' ("your own combination, not a published prediction"), and for 'figure' say that White
-// Paper 2025 Figure 27 draws this combination but prints no total for it. A hand-typed value is
-// the visitor's, not a calculation.
+// 'yours' ("your own combination, not a published prediction"), and for 'figure' say that a
+// published figure draws this combination but prints no total for it: compute().drawn is the
+// statement that names the figure. A hand-typed value is the visitor's, not a calculation. For a
+// choice of the group 'data-set' other than tau, say beside the number of sigma that White Paper
+// 2025 calls these ranges an illustration of the spread, not uncertainties with a statistical
+// meaning (`statements.data_sets_spread`), so that number is not a significance.
 //
 // WHAT IS LEFT OUT (list on the page)  Correlations between the terms and between experiments
 // and theory; non-Gaussian errors; that the data sets disagree beyond their errors, so White
 // Paper 2025 gives no data-driven average (`statements.no_data_average`); look-elsewhere and any
 // new-physics interpretation. The HLbL range and the 5 sigma target are our choices.
 //
-// HOW FAR FROM THE PAPERS  With the rounded terms the April 2021 case gives 251.47(59.4),
+// HOW FAR FROM THE PAPERS  With the rounded terms the April 2021 case gives 251.37(59.4),
 // 4.23 sigma against the printed 251(59), 4.2; June 2025 gives 38.0(63.5) against 38(63)
 // (the printed total 116592033 differs from the sum of its rounded terms, 116592033.5, so the
-// sum is used). Each data-set choice is the mean of three printed methods (two pions up to
+// sum is used); BMW 2024 gives 116592052.5(35.4), 0.50 sigma, against 116592052(36), 0.5. Each data-set choice is the mean of three printed methods (two pions up to
 // 1.8 GeV) plus the White Paper 2020 remainder, as Figure 27 does it; only the inner range
 // (mean uncertainty) is used, not the full spread of the methods.
 
@@ -128,6 +132,7 @@ export function compute(data, state) {
     }) ?? null;
   const printedHlbl = term(data, edition.hlbl);
   const hlbl = state.hlbl ?? printedHlbl;
+  const totalKey = !choice ? null : choice.id === edition.hvp ? edition.total : choice.totals?.[edition.id] ?? null;
   const ownHlbl = !same(hlbl.value, printedHlbl.value) || !same(hlbl.uncertainty, printedHlbl.uncertainty);
 
   const terms = OTHER_TERMS.map(([id, label]) => ({ id, label, ...term(data, edition[id]), keys: [edition[id]] }));
@@ -136,13 +141,13 @@ export function compute(data, state) {
 
   let status = 'yours';
   if (!ownHlbl && choice) {
-    if (choice.id === edition.hvp) status = 'published';
-    else if (choice.group === 'data-set' && edition.id === data.editions.at(-1).id) status = 'figure';
+    if (totalKey) status = 'published';
+    else if (choice.drawn && edition.id === data.editions.at(-1).id) status = 'figure';
   }
   const value = terms.reduce((a, t) => a + t.value, 0);
   const quadrature = Math.sqrt(terms.reduce((a, t) => a + t.uncertainty ** 2, 0));
-  const printed = term(data, edition.total);
-  const printedUsed = status === 'published' && printed.uncertainty < quadrature;
+  const printed = status === 'published' ? { ...term(data, totalKey), key: totalKey } : null;
+  const printedUsed = printed !== null && printed.uncertainty < quadrature;
   const uncertainty = printedUsed ? printed.uncertainty : quadrature;
   const experiment = term(data, find(data.experiments, state.experiment).term);
   const difference = experiment.value - value;
@@ -150,13 +155,13 @@ export function compute(data, state) {
   return {
     hvp: { value: hvp.value, uncertainty: hvp.uncertainty, choice: choice?.id ?? null },
     hlbl: { value: hlbl.value, uncertainty: hlbl.uncertainty, own: ownHlbl },
-    terms, edition: edition.id, status,
+    terms, edition: edition.id, status, drawn: status === 'figure' ? data.statements[choice.drawn] : null,
     theory: { value, uncertainty, quadrature, printed, printedUsed },
     experiment: { id: state.experiment, ...experiment },
     difference, differenceUncertainty,
     sigma: Math.abs(difference) / differenceUncertainty,
     comparison: status === 'published'
-      ? data.published.find((p) => p.edition === edition.id && p.experiment === state.experiment) ?? null : null,
+      ? data.published.find((p) => (p.hvp ?? edition.hvp) === choice.id && p.edition === edition.id && p.experiment === state.experiment) ?? null : null,
   };
 }
 
@@ -227,6 +232,25 @@ const row = (section, name, value, unit, node) => ({
   locator: node ? node.locator : '',
 });
 
+/** What a published value is, in words, for the download. */
+export function termName(data, key) {
+  for (const e of data.editions) {
+    const label = [...OTHER_TERMS, ['hlbl', 'hadronic light-by-light'], ['total', 'printed prediction']]
+      .find(([id]) => e[id] === key)?.[1];
+    if (label) return `${e.label}: ${label}`;
+  }
+  const experiment = data.experiments.find((e) => e.term === key);
+  if (experiment) return `Experiment: ${experiment.label}`;
+  for (const c of data.choices) {
+    if (c.term === key) return `Leading-order HVP: ${c.label}`;
+    if (Object.values(c.totals ?? {}).includes(key)) return `Printed prediction: ${c.label}`;
+    if (c.offset === key) return 'Leading-order HVP without two pions up to 1.8 GeV, from White Paper 2020';
+    const method = c.methods?.indexOf(key) ?? -1;
+    if (method >= 0) return `Two pions up to 1.8 GeV: ${c.label}, method ${['CHKLS', 'DHMZ', 'KNTW'][method]}`;
+  }
+  throw new Error(`no name for the term ${key}`);
+}
+
 /** "Download the numbers": plain rows {section, name, value, unit, source, quote, locator}. */
 export function downloadRows(data, state) {
   const out = compute(data, state);
@@ -235,11 +259,11 @@ export function downloadRows(data, state) {
   const want = needed(data, state);
   const rows = [
     row('input', 'leading-order HVP', out.hvp.value, UNIT),
-    row('input', 'its uncertainty', out.hvp.uncertainty, UNIT),
+    row('input', 'leading-order HVP, uncertainty', out.hvp.uncertainty, UNIT),
     row('input', 'leading-order HVP taken from', out.hvp.choice ? find(data.choices, out.hvp.choice).label : 'your own value', ''),
     row('input', 'other terms taken from', edition.label, ''),
     row('input', 'light-by-light', out.hlbl.value, UNIT),
-    row('input', 'its uncertainty', out.hlbl.uncertainty, UNIT),
+    row('input', 'light-by-light, uncertainty', out.hlbl.uncertainty, UNIT),
     row('input', 'light-by-light taken from', out.hlbl.own ? 'your own value' : edition.label, ''),
     row('input', 'experimental value taken from', experiment.label, ''),
   ];
@@ -252,20 +276,20 @@ export function downloadRows(data, state) {
     row('output', 'experiment', out.experiment.value, UNIT),
     row('output', 'experiment uncertainty', out.experiment.uncertainty, UNIT),
     row('output', 'experiment minus prediction', out.difference, UNIT),
-    row('output', 'its uncertainty', out.differenceUncertainty, UNIT),
+    row('output', 'experiment minus prediction, uncertainty', out.differenceUncertainty, UNIT),
     row('output', 'number of sigma', out.sigma, ''),
-    row('output', 'combination', { published: 'a published prediction', figure: 'shown in White Paper 2025, Figure 27',
-      yours: 'your own combination, not a published prediction' }[out.status], ''),
+    row('output', 'combination', { published: 'a published prediction', figure: 'drawn in a published figure, which prints no total for it',
+      yours: 'your own combination, not a published prediction' }[out.status], '', out.drawn),
     row('output', `largest theory uncertainty for ${want.target} sigma`, want.theoryUncertainty ?? 'none reaches it', want.theoryUncertainty === null ? '' : UNIT),
   );
   // Every published value used: the chosen terms, the measurement and the printed total.
-  const used = new Set([...out.terms.flatMap((t) => t.keys), experiment.term, edition.total]);
+  const used = new Set([...out.terms.flatMap((t) => t.keys), experiment.term, out.theory.printed?.key ?? edition.total]);
   const published = (name, key) => {
     const node = data.terms[key];
     rows.push(row('published', name, node.value, node.unit, node),
       row('published', `${name}, uncertainty`, node.uncertainty, node.unit, node));
   };
-  for (const key of used) published(key, key);
+  for (const key of used) published(termName(data, key), key);
   if (out.comparison?.difference) {
     const node = out.comparison.difference;
     rows.push(row('published', 'printed difference', node.value, node.unit, node),
@@ -284,8 +308,8 @@ export function downloadRows(data, state) {
         row('table', `${name}: sigma`, cell.sigma, ''));
     });
     for (const key of line.cells.flatMap((cell) => [...cell.terms.flatMap((t) => t.keys),
-      find(data.experiments, cell.experiment.id).term]).concat(find(data.editions, line.edition).total)) {
-      if (!used.has(key)) { used.add(key); published(key, key); }
+      find(data.experiments, cell.experiment.id).term]).concat(line.theory.printed?.key ?? [])) {
+      if (!used.has(key)) { used.add(key); published(termName(data, key), key); }
     }
   }
   return rows;

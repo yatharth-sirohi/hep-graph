@@ -30,7 +30,7 @@ def test_every_cited_source_exists() -> None:
     ids = {json.loads(p.read_text(encoding="utf-8"))["id"] for p in (DATA / "sources").glob("*.json")}
     reader = models._g2(FILE)
     assert not reader.problems
-    assert len(reader.sourced) == len(FILE["terms"]) + len(FILE["statements"]) + 7   # 7: published differences and sigmas
+    assert len(reader.sourced) == len(FILE["terms"]) + len(FILE["statements"]) + 8   # 8: published differences and sigmas
     for tokens, node in reader.sourced:
         assert node["sources"] and set(node["sources"]) <= ids, tokens
 
@@ -74,6 +74,10 @@ def _wrong_term(key: str, value: float, printed: str, quote: str):
     (lambda d: d["controls"].update(hvp=[7250, 6800]), "model-type", ("controls",)),
     (_wrong_term("ew_wp20", 155.6, "155.6(1.0)", "155.6(1.0)"), "model-sum", ("editions", 0)),
     (_wrong_term("qed_wp25", 116584728.8, "116 584 728.8(2)", "116 584 728.8(2)"), "model-sum", ("editions", 1)),
+    (_wrong_term("total_bmw24", 11659206.2, "11659206.2(3.6)", "11659206.2(3.6)"), "model-sum", ("choices", 3)),
+    (lambda d: d["choices"][3].update(totals={"wp99": "total_bmw24"}), "model-type", ("choices", 3)),
+    (lambda d: d["choices"][2].update(drawn="nowhere"), "model-type", ("choices", 2)),
+    (lambda d: d["published"][5].update(hvp="nowhere"), "model-type", ("published", 5)),
     (_wrong_term("exp_fnal23", 116592065, "116 592 065(24)", "116 592 065(24)"), "model-sum", ("published", 3)),
 ])
 def test_the_validator_catches(edit, rule: str, where: tuple) -> None:

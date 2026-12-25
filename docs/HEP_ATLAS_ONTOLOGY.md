@@ -988,7 +988,8 @@ layer stops at the two inner end-cap wheels. The named layer must be mirrored
 prediction and every experimental value (value, uncertainty, `as_printed`, in
 units of 10^-11 or 10^-10), the `choices` of the leading hadronic term (a term,
 or the three printed columns of one experiment's row plus the remainder), two
-White Paper `editions`, `experiments`, the `published` comparisons, cited
+White Paper `editions`, a choice's own printed `totals` by edition and the
+statement (`drawn`) that names the figure showing it, `experiments`, the `published` comparisons, cited
 `statements` and the ends of the `controls` (our own choice). `models.py` checks
 it with the layer models' rules for sourced values, that each value and
 uncertainty is what `as_printed` says and stands in the quote, and (`model-sum`)
