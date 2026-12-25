@@ -70,7 +70,7 @@ const PHONE = { viewport: { width: 360, height: 780 }, hasTouch: true, isMobile:
     await page.locator('#fr-k').focus();
     await page.keyboard.press('End');
     await waitQuery(page, 'nx3', '10000');
-    assert.match(await text(page, '#fr-answer'), /With 10,000× its exposure/);
+    assert.match(await text(page, '#fr-answer'), /^Illustrative rule of thumb: with 10,000× its exposure/);
     assert.equal(await page.locator('.fr-mark-scaled').count(), 1);
     await page.locator('#fr-reset').focus();
     await page.keyboard.press('Enter');
