@@ -3,7 +3,7 @@
     "sources": [
       "src:geo-reactors-daya-bay-nim-2016"
     ],
-    "text": "One of eight identical antineutrino detectors, in a near-hall water pool. The octagonal pool is drawn as a box, with the detector in its middle."
+    "text": "One of eight functionally identical antineutrino detectors, in a near-hall water pool. The octagonal pool is drawn as a box, with the detector in its middle."
   },
   "detector_id": "detector:daya-bay-antineutrino-detectors",
   "envelope": {
@@ -153,10 +153,10 @@
       "form": "cylinder",
       "id": "plain-scintillator",
       "length_is": "unstated",
-      "name": "Plain scintillator",
+      "name": "Gamma-catcher scintillator",
       "role": "target_volume",
       "shape": "vessel",
-      "what": "The liquid between the two acrylic vessels. It catches gamma rays that escape the central one."
+      "what": "Scintillator without gadolinium, between the two acrylic vessels. It catches gamma rays that escape the central target."
     },
     {
       "axis": "y",
@@ -197,7 +197,7 @@
       "name": "Stainless steel vessel",
       "role": "support",
       "shape": "vessel",
-      "what": "The tank of one detector. Mineral oil fills it around the acrylic vessels and keeps the pool water out."
+      "what": "The tank of one detector, filled with mineral oil around the acrylic vessels. It keeps the pool water out."
     },
     {
       "dims": {
@@ -272,21 +272,6 @@
           "value": 16,
           "verified_at": "2026-12-22"
         },
-        "wall": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "1 m",
-          "locator": "arXiv:1508.03943, figure 2 caption",
-          "note": "",
-          "quote": "an outer water shield 1m thick along the perimeter and over the floor and inner water shield containing the antineutrino detectors",
-          "sources": [
-            "src:geo-reactors-daya-bay-nim-2016"
-          ],
-          "unit": "m",
-          "value": 1,
-          "verified_at": "2026-12-22"
-        },
         "width": {
           "approx": false,
           "confidence": "verified",
@@ -315,7 +300,7 @@
       "name": "Water pool",
       "role": "veto",
       "shape": "box",
-      "what": "Water shields the detector and flashes when a muon passes. An outer zone 1 m thick on sides and floor is read out separately."
+      "what": "Water shields the detector and flashes when a muon passes. The outer 1 m, at the sides and the floor but not the top, is a separate zone with its own light sensors."
     }
   ],
   "level": "layered",
@@ -323,6 +308,10 @@
     {
       "name": "Mineral oil as a layer",
       "reason": "It fills the space between the outer acrylic vessel and the steel vessel; drawn as that open space."
+    },
+    {
+      "name": "The sheets between the two water zones",
+      "reason": "White sheets set the outer 1 m of water apart at the sides and the floor; the pool is drawn as one body of water."
     },
     {
       "name": "Pool light sensors",
@@ -334,7 +323,7 @@
     },
     {
       "name": "Reflecting discs, support ribs and stands",
-      "reason": "Their places are not printed."
+      "reason": "The discs rest just below and above the outer acrylic vessel; their heights and the sizes of ribs and stands are not printed."
     },
     {
       "name": "The second detector in the pool, and the other halls",
@@ -343,7 +332,7 @@
   ],
   "schema": "hep-atlas/0.2",
   "size_note": {
-    "locator": "arXiv:1508.03943, section 2.1",
+    "locator": "arXiv:1508.03943, section 2 (Experimental Layout)",
     "quote": "Daya Bay deploys two ADs in each near hall and four ADs in the far hall.",
     "sources": [
       "src:geo-reactors-daya-bay-nim-2016"
