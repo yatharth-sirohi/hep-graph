@@ -983,7 +983,7 @@
           "bound": "muon-wheel-inner.z0"
         }
       },
-      "ghost_reason": "No overall length printed. Drawn up to the inner end-cap wheel, 7 m from the middle; the real layer stops before it.",
+      "ghost_reason": "No overall length printed. Drawn up to the inner end-cap wheel, 7 m from the middle; in figure 6.2 the real layer stops before it.",
       "id": "muon-barrel-inner",
       "name": "Muon chambers, inner barrel layer",
       "role": "muon_system",
@@ -1030,7 +1030,7 @@
           "bound": "barrel-toroid.z1"
         }
       },
-      "ghost_reason": "No overall length printed. Drawn as long as the toroid; figure 6.2 of the paper shows it shorter.",
+      "ghost_reason": "No length printed for its drift tubes. Drawn as long as the toroid; figure 6.2 of the paper shows it shorter.",
       "id": "muon-barrel-middle",
       "name": "Muon chambers, middle barrel layer",
       "role": "muon_system",
@@ -1077,7 +1077,7 @@
           "bound": "barrel-toroid.z1"
         }
       },
-      "ghost_reason": "No overall length printed. Drawn as long as the toroid; the thickness shown is the gap between two chamber radii.",
+      "ghost_reason": "No length printed for its drift tubes. Drawn as long as the toroid; the thickness shown is the gap between two chamber radii.",
       "id": "muon-barrel-outer",
       "name": "Muon chambers, outer barrel layer",
       "role": "muon_system",
