@@ -24,6 +24,7 @@
 //         Nothing here sets a colour: the stage and card use the same tokens as everything
 //         else, so a theme (?theme=projector) restyles them.
 
+import { headerPopupOpen } from './header-menus.js';
 import * as loader from './loader.js';
 import * as provenance from './provenance.js';
 import { hasTex, readableNodes } from './tex.js';
@@ -744,8 +745,9 @@ export function createPlayer({
     announce(`Step ${stepNo} of ${tour.steps.length}: ${step.title}`);
     // Whatever the step opened (a record, a map, a view) took focus; it goes back to the
     // control that was being used, so Next, Next, Next works from the keyboard. On arrival
-    // (nothing in the card in use yet) the card itself takes it.
-    if (!card.contains(document.activeElement)) {
+    // (nothing in the card in use yet) the card itself takes it. Not while the reader has a
+    // header menu open: a slow step must not close it.
+    if (!card.contains(document.activeElement) && !headerPopupOpen()) {
       let wanted = lastFocus && card.contains(lastFocus) && !lastFocus.hidden ? lastFocus : card;
       if (wanted.disabled) wanted = dom.next;
       wanted.focus({ preventScroll: true });

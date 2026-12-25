@@ -24,6 +24,7 @@ import * as mapstyle from './mapstyle.js';
 import { EARTH_R, greatCircleM, initialBearing } from './geo.js';
 import { plainReason, researchNotes } from './unlocated.js';
 import { routeHref } from './address.js';
+import { headerPopupOpen } from './header-menus.js';
 import { recordCard } from './record-card.js';
 
 const LEAFLET_JS = '/atlas/vendor/leaflet/leaflet.js';
@@ -2777,7 +2778,7 @@ export async function show(current, ctx) {
       return;
     }
     const title = document.getElementById('map-drawer-title');
-    if (title && !dom.drawer.contains(document.activeElement)) title.focus({ preventScroll: true });
+    if (title && !dom.drawer.contains(document.activeElement) && !headerPopupOpen()) title.focus({ preventScroll: true });
   } else {
     dom.drawerPanel.innerHTML = '';
   }

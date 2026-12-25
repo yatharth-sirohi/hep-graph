@@ -4,6 +4,7 @@
 // fetched lazily, on first panel open, via loader.js (which itself caches).
 
 import * as loader from './loader.js';
+import { headerPopupOpen } from './header-menus.js';
 import {
   quantityText, fmtDate, fmtInterval, titleCase, specLabel, kindLabel, regionName, readerNote, statusEra, statusForTimeline, activeIn, byStart, stageLine, timelineAbsenceReason, topicFamily,
 } from './model.js';
@@ -2392,7 +2393,8 @@ export async function render(route, timelineState = { year: new Date().getFullYe
       heading.setAttribute('tabindex', '-1');
       // A guided tour keeps focus in its own card (`focus: false`): its Next button stays
       // where the reader's keyboard is while the record changes beside it.
-      if (focus) heading.focus({ preventScroll: true });
+      // Nor while a header menu is open: a late record must not close it.
+      if (focus && !headerPopupOpen()) heading.focus({ preventScroll: true });
     }
     if (route.type === 'collaboration') setCollaborationContext(id);
   } catch (error) {

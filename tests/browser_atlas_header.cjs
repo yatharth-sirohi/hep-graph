@@ -352,6 +352,80 @@ const IDS = ["mode-buttons", "tours-mode-btn", "filters-btn", "theme-btn", "expo
     assert.equal(await visible(page, "#mode-buttons"), true);
   });
 
+  /* Something that finishes loading late takes focus to its heading; while the reader has a header
+     menu open it must not, because focus leaving closes the menu. Each case holds one request,
+     opens a control, then lets the request go. */
+  async function openHeld(route, held, viewport = LAPTOP) {
+    const context = await browser.newContext({ viewport, reducedMotion: "reduce", ...(viewport.width <= 900 ? { hasTouch: true } : {}) });
+    await context.addInitScript(() => {
+      try { window.localStorage.setItem("hep-atlas.start-here", "dismissed"); } catch (error) { /* no storage */ }
+    });
+    const page = await context.newPage();
+    page.setDefaultTimeout(30000);
+    page.on("pageerror", (error) => errors.push(error.message));
+    let release;
+    const gate = new Promise((resolve) => { release = resolve; });
+    let asked;
+    const request = new Promise((resolve) => { asked = resolve; });
+    await page.route(held, async (r) => { asked(); await gate; await r.continue(); });
+    await page.goto(base + route, { waitUntil: "commit" });
+    await request;
+    return { page, release };
+  }
+  const settleLate = async (page) => {
+    await page.waitForLoadState("networkidle");
+    await page.evaluate(() => new Promise((done) => setTimeout(() => requestAnimationFrame(() => done()), 500)));
+  };
+  // Everything that arrives late: what to hold, how to know it has arrived, and its heading.
+  const LATE = {
+    view: { route: "/atlas/view/plot", held: "**/js/views/plot.js", arrived: "#view-body svg", heading: "view-title" },
+    "tour step": { route: "/atlas/tour/higgs-mass?step=3", held: "**/js/views/plot.js", arrived: "#view-body svg", heading: "tour-card" },
+    record: { route: "/atlas/experiment/dune", held: "**/generated/atlas.json", arrived: "[data-record] h2", heading: null },
+    "map drawer": { route: "/atlas/map/cern?sel=experiment:atlas", held: "**/generated/atlas.json", arrived: "#map-drawer-panel[data-record] h2", heading: null },
+  };
+  const headingFocused = (page, late) => page.evaluate(([id, arrived]) => (id ? document.activeElement.id === id
+    : document.activeElement === document.querySelector(arrived)), [late.heading, late.arrived]);
+
+  for (const [name, late] of Object.entries(LATE)) {
+    await record(`a ${name} that arrives late takes focus when no menu is open`, async () => {
+      const { page, release } = await openHeld(late.route, late.held);
+      release();
+      await page.locator(late.arrived).first().waitFor({ state: "attached", timeout: 60000 });
+      await settleLate(page);
+      assert.equal(await headingFocused(page, late), true, `focus is on ${await focused(page)}`);
+    });
+
+    // Until atlas.json has come only Browse and Menu are wired.
+    const openers = name === "view" ? ["#browse-btn", "#menu-btn", "#start-here-link", "#atlas-search"] : ["#browse-btn", "#menu-btn"];
+    for (const opener of openers) {
+      await record(`a ${name} that arrives late leaves ${opener} open`, async () => {
+        const { page, release } = await openHeld(late.route, late.held);
+        if (late.held.endsWith("plot.js")) await page.locator("#view-body .loading-note").waitFor();
+        if (opener === "#atlas-search") await page.locator(opener).pressSequentially("dune");
+        else await page.locator(opener).click();
+        await page.locator(`${opener}[aria-expanded="true"]`).waitFor();
+        const before = await focused(page);
+        release();
+        await page.locator(late.arrived).first().waitFor({ state: "attached", timeout: 60000 });
+        await settleLate(page);
+        assert.equal(await page.locator(opener).getAttribute("aria-expanded"), "true", "it closed by itself");
+        assert.equal(await focused(page), before, "focus moved");
+      });
+    }
+  }
+
+  await record("a view that arrives late leaves the phone's Menu sheet open", async () => {
+    const { page, release } = await openHeld(LATE.view.route, LATE.view.held, PHONE);
+    await page.locator("#view-body .loading-note").waitFor();
+    await page.locator("#phone-filters-btn").click();
+    await page.locator("#filters-panel.is-open").waitFor();
+    release();
+    await page.locator(LATE.view.arrived).first().waitFor({ state: "attached", timeout: 60000 });
+    await settleLate(page);
+    assert.equal(await page.locator("#filters-panel.is-open").count(), 1);
+    assert.equal(await page.evaluate(() => !!document.activeElement.closest("#filters-panel")), true, "focus left the sheet");
+  });
+
   await record("no console errors", async () => assert.deepEqual(errors, []));
   await browser.close();
   const failed = results.filter((ok) => !ok).length;

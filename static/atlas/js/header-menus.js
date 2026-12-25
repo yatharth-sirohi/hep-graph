@@ -12,6 +12,18 @@
 
 const STAYS = '#theme-btn, #share-link, #share-status, #kit-add-btn, #kit-status';
 
+// The header's openers that have something floating over the page while aria-expanded is true:
+// Browse, Map key, Menu (the phone's too), Start and its help row, Save image, the search list.
+// Not Filters: its drawer stays open beside the map and the records.
+const FLOATING = ['browse-btn', 'key-btn', 'menu-btn', 'phone-filters-btn', 'start-here-link', 'help-btn',
+  'export-btn', 'atlas-search'].map((id) => `#${id}[aria-expanded="true"]`).join(', ');
+
+/** True while the reader has one of those open. Something that only now finished loading (a view,
+ * a record, the map's drawer) must not take focus then: focus leaving closes the menu. */
+export function headerPopupOpen() {
+  return !!document.querySelector(FLOATING);
+}
+
 export function createHeaderMenus({ pairs, onOpen }) {
   const menus = pairs.map(([buttonId, popoverId]) => ({
     button: document.getElementById(buttonId),
