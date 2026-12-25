@@ -1,0 +1,65 @@
+{
+  "aliases": [],
+  "altitude": null,
+  "coordinates": {
+    "confidence": "verified",
+    "kind": "underground_lab",
+    "lat": 36.41,
+    "lon": 137.31,
+    "note": "Position of the beam splitter.",
+    "precision_m": 1000,
+    "quote": "The geographical coordinates of the beam splitter are 36.41◦ N and 137.31◦ E.",
+    "sources": [
+      "src:gw-kagra-overview"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "JP"
+  ],
+  "country": "JP",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "depth": {
+    "approx": true,
+    "confidence": "verified",
+    "dimension": "length",
+    "display": "200 m or more",
+    "note": "A lower bound: the paper says 200 m or more.",
+    "quote": "The distance from the ground surface to the underground KAGRA facility is 200 m or more.",
+    "sources": [
+      "src:gw-kagra-overview"
+    ],
+    "unit": "m",
+    "value": 200,
+    "verified_at": "2026-12-22"
+  },
+  "depth_mwe": null,
+  "depth_rock": null,
+  "distinct_from": [],
+  "facility_id": "facility:kamioka-observatory",
+  "id": "site:kamioka-kagra",
+  "links": {
+    "website": null
+  },
+  "name": "KAGRA tunnels, Kamioka",
+  "notes": [],
+  "place": {
+    "city": null,
+    "country": "JP",
+    "region": "Gifu"
+  },
+  "schema": "hep-atlas/0.2",
+  "setting": "underground",
+  "sources": [
+    "src:gw-kagra-overview"
+  ],
+  "summary": {
+    "plain": "Tunnels inside a mountain in Japan that hold the KAGRA gravitational-wave detector.",
+    "technical": "Underground KAGRA facility at Kamioka, Gifu; 3 km arms, 200 m or more below the surface."
+  },
+  "superseded_by": null,
+  "type": "site"
+}

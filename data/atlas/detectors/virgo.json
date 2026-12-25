@@ -1,0 +1,159 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "distinct_from": [],
+  "experiment_ids": [
+    "experiment:virgo"
+  ],
+  "id": "detector:virgo",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "1997",
+      "label": "proposal",
+      "note": "Approved by both agencies in the early 1990s.",
+      "quote": "In 1989, a proposal was submitted to the French Centre National de la Recherche Scientifique (CNRS) and the Italian Istituto Nazionale di Fisica Nucleare (INFN).",
+      "sources": [
+        "src:gw-virgo-history"
+      ],
+      "start": "1989",
+      "status": "proposed",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": "2003",
+      "label": "construction",
+      "quote": "The construction of Virgo, in the countryside near Pisa, in Italy, began in 1997",
+      "sources": [
+        "src:gw-virgo-history"
+      ],
+      "start": "1997",
+      "status": "construction",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": "2007-05",
+      "label": "inauguration and commissioning",
+      "quote": "Virgo was inaugurated in 2003 and, after years of commissioning, scientific observations began in 2007.",
+      "sources": [
+        "src:gw-virgo-history"
+      ],
+      "start": "2003",
+      "status": "commissioning",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": "2011",
+      "label": "initial Virgo observing with LIGO",
+      "note": "The end is the last year of joint observations by the first detectors, from the GW150914 paper (src:gw-gw150914).",
+      "quote": "In May 2007 the Virgo detector began joint observations",
+      "sources": [
+        "src:gw-ligo-2007"
+      ],
+      "start": "2007-05",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "approximate",
+      "end": "2017-08",
+      "label": "upgrade to Advanced Virgo",
+      "note": "The start is approximate: the year the first joint observations ended.",
+      "quote": "The upgrade of Virgo to Advanced Virgo, with the aim of largely improving detection capabilities, was approved in 2009 and completed in 2017.",
+      "sources": [
+        "src:gw-virgo-history"
+      ],
+      "start": "2011",
+      "status": "upgrade",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "label": "Advanced Virgo observing",
+      "quote": "In August 2017, Advanced Virgo completed its upgrade and joined the two LIGO detectors in the second observation period.",
+      "sources": [
+        "src:gw-virgo-history"
+      ],
+      "start": "2017-08",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {
+    "website": null
+  },
+  "name": "Virgo interferometer",
+  "notes": [
+    "Included as a multimessenger partner (topic:multimessenger-astrophysics): its internal instrumentation is not researched to Atlas depth (HEP_ATLAS_RESEARCH_METHOD.md section 3.2)."
+  ],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "note": "",
+      "quote": "The construction of Virgo, in the countryside near Pisa, in Italy, began in 1997",
+      "role": "main",
+      "site_id": "site:virgo-cascina",
+      "sources": [
+        "src:gw-virgo-history"
+      ],
+      "start": "1997",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:gw-virgo-detector",
+    "src:gw-ligo-2007",
+    "src:gw-advanced-virgo",
+    "src:gw-ligo-timeline",
+    "src:gw-virgo-history",
+    "src:gw-gw150914"
+  ],
+  "specs": {
+    "arm_length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "3 km",
+      "note": "",
+      "quote": "Virgo is a laser interferometer with two perpendicular, 3 km-long arms.",
+      "sources": [
+        "src:gw-virgo-detector"
+      ],
+      "unit": "km",
+      "value": 3,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "status": "active",
+  "subsystems": [],
+  "summary": {
+    "plain": "An L-shaped laser detector with two arms 3 km long.",
+    "technical": "3 km-arm laser interferometer."
+  },
+  "superseded_by": null,
+  "technology": {
+    "confidence": "verified",
+    "note": "",
+    "quote": "Virgo is a laser interferometer with two perpendicular, 3 km-long arms.",
+    "sources": [
+      "src:gw-virgo-detector"
+    ],
+    "value": "Laser interferometer with 3 km arms.",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "laser_interferometer",
+  "technology_classes": [
+    "laser_interferometer"
+  ],
+  "type": "detector"
+}

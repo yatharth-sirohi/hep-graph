@@ -1,0 +1,89 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2203.01270, abstract",
+    "quote": "We report the results of the first joint observation of the KAGRA detector with GEO600.",
+    "sources": [
+      "src:gw-kagra-geo-o3gk"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:kagra"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2203.01270, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 2 Mar 2022",
+    "sources": [
+      "src:gw-kagra-geo-o3gk"
+    ],
+    "value": "2022-03-02",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:kagra"
+  ],
+  "distinct_from": [],
+  "experiment_ids": [
+    "experiment:kagra"
+  ],
+  "facility_ids": [
+    "facility:kamioka-observatory"
+  ],
+  "hepdata": null,
+  "id": "result:kagra-geo-first-joint-observing-run-2022",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:gw-kagra-geo-o3gk"
+      ],
+      "value": "https://arxiv.org/abs/2203.01270",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "First joint observation by the underground gravitational-wave detector, KAGRA, with GEO600",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:gw-kagra-geo-o3gk"
+    ],
+    "value": "https://arxiv.org/abs/2203.01270",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2203.01270",
+    "url": "https://arxiv.org/abs/2203.01270"
+  },
+  "publication_source_id": "src:gw-kagra-geo-o3gk",
+  "published": null,
+  "result_type": "technology_milestone",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:gw-kagra-geo-o3gk"
+  ],
+  "summary": {
+    "plain": "In April 2020 KAGRA took data together with the GEO600 detector in Germany. No gravitational waves were found in that run.",
+    "technical": "Joint run of 7 to 20 April 2020 with GEO600; no gravitational-wave events identified."
+  },
+  "superseded_by": null,
+  "title": "First joint observation by the underground gravitational-wave detector, KAGRA, with GEO600",
+  "topic_ids": [
+    "topic:multimessenger-astrophysics"
+  ],
+  "type": "result",
+  "why_it_matters": "KAGRA's first joint observation."
+}

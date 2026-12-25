@@ -325,9 +325,11 @@ bundle shapes: `docs/HEP_ATLAS_GEOMETRY.md`.
 **A26. Coverage of the whole field (2026-10-26).** The Atlas aims to cover
 ground-based, underground and underwater experimental high-energy physics:
 the energy, neutrino, rare-process and cosmic frontiers, with high-energy
-nuclear physics where it shares facilities and methods. (As amended by A38,
-particle detectors in space and gravitational-wave observatories are in
-scope.) Added
+nuclear physics where it shares facilities and methods. (As first
+written, A26 left out space missions and gravitational-wave observatories.
+A38 brings in particle detectors in space, which have no place on the globe;
+A39 brings in the gravitational-wave observatories, as multimessenger
+partners.) Added
 `facility.kind` `astronomical_observatory` (CMB and dark-energy telescopes)
 and `experiment.kind` values `cmb`, `dark_energy_survey`, `nucleon_decay`,
 `hadron_structure`, `electroweak_precision` (parity violation and weak-charge
@@ -989,8 +991,7 @@ layer stops at the two inner end-cap wheels. The named layer must be mirrored
 (`model-bound` otherwise), and only z faces take the sign.
 
 **A38. Particle detectors in space, and `in_orbit` (2026-12-25).** This amends
-A26: particle detectors in space and gravitational-wave observatories are in
-scope. Something in orbit has no facility, no site and no ground coordinates.
+A26: particle detectors in space are in scope. Something in orbit has no facility, no site and no ground coordinates.
 `experiment` and `detector` gain an optional sourced value `in_orbit`
 (`{"value": "On the International Space Station", "quote", "sources", ...}`):
 a short phrase saying where it is, shown as "In orbit: ..." with the words
@@ -999,6 +1000,15 @@ that it is not on the globe. An experiment with `in_orbit` needs no
 (`in-orbit-with-ground-place`) if a record in orbit, or a detector of an
 experiment in orbit, names a facility role, a site, a placement or coordinates. A balloon
 (ANITA) is not in orbit: it stays at its launch site with its caveat.
+
+**A39. Gravitational-wave multimessenger partners (2026-12-25).** A26's
+"gravitational-wave observatories stay out of scope" is narrowed: LIGO, Virgo
+and KAGRA have records as multimessenger partners, as section 3.2 of
+`HEP_ATLAS_RESEARCH_METHOD.md` always said. Their internal instrumentation is
+not researched to Atlas depth (arm length, place and history only), and each
+record says so in `notes`. Adds `experiment.kind` `gravitational_wave` and
+technology class `laser_interferometer`; facilities are
+`astroparticle_observatory`.
 
 ## 0. Ground rules
 

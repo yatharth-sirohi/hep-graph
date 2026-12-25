@@ -228,6 +228,7 @@ EXPERIMENT_KINDS: tuple[str, ...] = (
     # A26: the coverage wave (all of HEP, ground-based).
     'cmb', 'dark_energy_survey', 'nucleon_decay', 'hadron_structure',
     'electroweak_precision', 'antimatter', 'neutron_precision',
+    'gravitational_wave',  # A39: multimessenger partners
 )
 # A21: kinds for which a far site is expected and the 50 km warning is muted.
 LONG_BASELINE_KINDS: frozenset[str] = frozenset({
@@ -260,7 +261,7 @@ TECHNOLOGY_CLASSES: tuple[str, ...] = (
     # CEvNS records needed and had to file under `other`.
     'helioscope', 'light_shining_through_wall', 'lumped_element_resonator',
     'cryogenic_phonon_detector', 'skipper_ccd', 'spherical_proportional_counter',
-    'radiochemical', 'magnetic_spectrometer', 'other',
+    'radiochemical', 'magnetic_spectrometer', 'laser_interferometer', 'other',
 )
 # A9: `noble_liquid_tpc` is preferred; these stay accepted aliases.
 TECHNOLOGY_CLASS_ALIASES: dict[str, str] = {
