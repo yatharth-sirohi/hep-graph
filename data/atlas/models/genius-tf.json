@@ -1,0 +1,85 @@
+{
+  "configuration": {
+    "sources": [
+      "src:genius-tf-first-10-kg-2003"
+    ],
+    "text": "One part, not the whole detector: the copper box of liquid nitrogen in the set-up with the first four germanium detectors, 2003."
+  },
+  "detector_id": "detector:genius-tf",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the box"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "50 cm",
+          "locator": "arXiv:hep-ph/0309170, section 2",
+          "note": "Side of the copper box that holds the liquid nitrogen; printed as 50x50x50 cm3.",
+          "quote": "kept in a thin-walled (1 mm) box of high-purity electrolytic copper of size 50x50x50 cm3",
+          "sources": [
+            "src:genius-tf-first-10-kg-2003"
+          ],
+          "unit": "cm",
+          "value": 50,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "50 cm",
+          "locator": "arXiv:hep-ph/0309170, section 2",
+          "note": "Side of the copper box that holds the liquid nitrogen; printed as 50x50x50 cm3.",
+          "quote": "kept in a thin-walled (1 mm) box of high-purity electrolytic copper of size 50x50x50 cm3",
+          "sources": [
+            "src:genius-tf-first-10-kg-2003"
+          ],
+          "unit": "cm",
+          "value": 50,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "50 cm",
+          "locator": "arXiv:hep-ph/0309170, section 2",
+          "note": "Side of the copper box that holds the liquid nitrogen; printed as 50x50x50 cm3.",
+          "quote": "kept in a thin-walled (1 mm) box of high-purity electrolytic copper of size 50x50x50 cm3",
+          "sources": [
+            "src:genius-tf-first-10-kg-2003"
+          ],
+          "unit": "cm",
+          "value": 50,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "copper-box",
+      "name": "Copper box of liquid nitrogen",
+      "role": "cryostat",
+      "shape": "box",
+      "what": "Holds the liquid nitrogen in which the bare germanium crystals and an inner shield of germanium bricks sit."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Styrofoam, copper and lead shields",
+      "reason": "Only their thicknesses are given."
+    },
+    {
+      "name": "Germanium detectors and germanium bricks",
+      "reason": "Inside the box; this outline shows the box only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "genius-tf",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

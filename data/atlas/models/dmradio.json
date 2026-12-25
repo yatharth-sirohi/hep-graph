@@ -1,0 +1,75 @@
+{
+  "configuration": {
+    "sources": [
+      "src:axions-dmradio-cryo-2026"
+    ],
+    "text": "DMRadio-50L as described in its 2026 cryogenics paper: the payload vacuum chamber. The width is the outside of its round lid; the eight-sided base below the lid is drawn round too. DMRadio-m3 is not drawn."
+  },
+  "detector_id": "detector:dmradio",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the vacuum chamber"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "101 cm",
+          "locator": "arXiv:2607.05771, appendix A, Table 3, vacuum chamber lid, outer diameter",
+          "note": "Outside diameter of the cylindrical vacuum chamber lid; its inner diameter is 100 cm. The quote gives the table as its text reads, column by column.",
+          "quote": "Vacuum chamber — payload cryostat Octagonal chamber Vacuum Vacuum chamber lid ... 101 38 5 Al6061 Al6061",
+          "sources": [
+            "src:axions-dmradio-cryo-2026"
+          ],
+          "unit": "cm",
+          "value": 101,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1 m",
+          "locator": "arXiv:2607.05771, section 3.1",
+          "note": "Overall height of the payload vacuum chamber.",
+          "quote": "cylindrical Al6061 vacuum chamber lid with an inner diameter of 1 m, forming an internal payload vacuum chamber with an overall height of 1 m.",
+          "sources": [
+            "src:axions-dmradio-cryo-2026"
+          ],
+          "unit": "m",
+          "value": 1,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "vacuum-chamber",
+      "name": "Payload vacuum chamber (50L)",
+      "role": "cryostat",
+      "shape": "tube",
+      "what": "Holds vacuum around the nested cold shields, the superconducting magnet and the resonant circuit that listens for axions."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Horizontal dilution refrigerator",
+      "reason": "It joins the chamber from the side; this outline shows the payload chamber only."
+    },
+    {
+      "name": "Toroidal magnet, radiation shields and resonator",
+      "reason": "Inside the chamber; this outline shows the chamber only."
+    },
+    {
+      "name": "DMRadio-m3",
+      "reason": "A separate, larger apparatus of the same programme."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "dmradio",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

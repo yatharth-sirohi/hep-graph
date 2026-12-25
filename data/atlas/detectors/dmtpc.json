@@ -118,6 +118,36 @@
       "unit": "g",
       "value": 3.3,
       "verified_at": "2026-10-26"
+    },
+    "tpc_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "27 cm",
+      "locator": "arXiv:1006.2928, detector section",
+      "note": "Diameter of the cathode and ground meshes of each of the two time projection chambers of the 10-liter detector.",
+      "quote": "The cathode and ground planes of the TPC are 27 cm diameter meshes",
+      "sources": [
+        "src:dmtpc-10l-surface-run-limit-2010"
+      ],
+      "unit": "cm",
+      "value": 27,
+      "verified_at": "2026-12-22"
+    },
+    "tpc_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "20 cm",
+      "locator": "arXiv:1012.3912, section 1.1",
+      "note": "Drift length, cathode mesh to ground grid, of each of the two time projection chambers of the 10-liter detector.",
+      "quote": "separated from a wire mesh (28 µm wire, 256 µm pitch) ground grid 20 cm away",
+      "sources": [
+        "src:dmtpc-directional-sensitivity-overview-2010"
+      ],
+      "unit": "cm",
+      "value": 20,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "active",
