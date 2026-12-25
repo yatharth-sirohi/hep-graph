@@ -11,6 +11,10 @@ LEP_POINTS = {
     'detector:opal': 'site:cern-lep-point-6-opal',
     'detector:delphi': 'site:cern-lep-point-8-delphi',
 }
+SPS_SECTIONS = {
+    'detector:ua1': ('site:cern-sps-lss5-ua1', 'LSS5'),
+    'detector:ua2': ('site:cern-sps-lss4-ua2', 'LSS4'),
+}
 
 
 @pytest.fixture(scope='module')
@@ -30,6 +34,13 @@ def test_every_detector_is_placed_at_a_site_with_coordinates(atlas):
 def test_each_lep_detector_stands_at_its_own_interaction_point(atlas):
     for detector_id, site_id in LEP_POINTS.items():
         assert [p['site_id'] for p in atlas.get(detector_id)['placements']] == [site_id]
+
+
+def test_ua1_and_ua2_stand_at_the_section_the_greybook_quote_names(atlas):
+    for detector_id, (site_id, section) in SPS_SECTIONS.items():
+        placement, = atlas.get(detector_id)['placements']
+        assert placement['site_id'] == site_id
+        assert section in placement['quote']
 
 
 def _family(topics, topic_id):

@@ -70,18 +70,19 @@
   ],
   "links": {},
   "name": "UA1 detector",
-  "notes": [
-    "Detector site placement carries the same LSS4-vs-LSS5 caveat as site:cern-sps-lss5-ua1 (see the notes on that page): the specific SPS hall was not independently verified by a source consulted."
-  ],
+  "notes": [],
   "parent_detector_id": null,
   "placements": [
     {
       "confidence": "approximate",
       "end": "1990-02",
-      "note": "Dates are the collider data-taking period. The hall is conventionally identified with this SPS straight section; its position is that of the surface access building.",
+      "locator": "Greybook record for UA1",
+      "note": "Greybook lists the beam as LSS5. The position is that of the SPS access building for that section, not of the underground hall, so it is approximate. Dates are the collider data-taking period.",
+      "quote": "\"beam\" : \"LSS5\", \"email\" : \"Grey.Book@cern.ch\"",
       "role": "main",
       "site_id": "site:cern-sps-lss5-ua1",
       "sources": [
+        "src:greybook-ua1",
         "src:ua1-inspire-experiment-record",
         "src:ua1-cern-experiment-page"
       ],
@@ -92,7 +93,8 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:ua1-cern-experiment-page",
-    "src:ua1-inspire-experiment-record"
+    "src:ua1-inspire-experiment-record",
+    "src:greybook-ua1"
   ],
   "specs": {
     "calorimeters": {
