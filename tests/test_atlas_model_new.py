@@ -20,7 +20,8 @@ from hepgraph.atlas import load, models, schema, validate
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "atlas"
 DAY = "2026-12-22"
-READY = ("star", "sno", "miniboone", "news-g", "darksphere", "gargamelle")
+# STAR was the sixth; it is now layered in full (tests/test_atlas_models.py, LAYERED_MODELS).
+READY = ("sno", "miniboone", "news-g", "darksphere", "gargamelle")
 
 _spec = importlib.util.spec_from_file_location("atlas_model_new", ROOT / "scripts" / "atlas_model_new.py")
 tool = importlib.util.module_from_spec(_spec)

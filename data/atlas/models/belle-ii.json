@@ -1,42 +1,446 @@
 {
   "configuration": {
     "sources": [
-      "src:belle2-tdr-2010"
+      "src:belle2-tdr-2010",
+      "src:belle2-svd-paper-2022",
+      "src:belle2-upgrade-whitepaper-2022"
     ],
-    "text": "The barrel iron yoke Belle II took over from Belle, as tabulated in the 2010 technical design report."
+    "text": "Belle II at SuperKEKB with its two pixel layers: sizes from its 2010 design report and later papers on the vertex detector and muon system."
   },
   "detector_id": "detector:belle-ii",
-  "draws": "outer_structure",
-  "field": [],
+  "envelope": {
+    "axis": "z",
+    "dims": {
+      "d_out": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "7.7 m",
+        "locator": "arXiv:1011.0352, chapter 11, Table 11.1, barrel yoke",
+        "note": "Width across the eight-sided barrel yoke. The record's 8 m is the height of the whole detector as rolled in.",
+        "quote": "7.7 m\n7.7 m\n4.4 m",
+        "sources": [
+          "src:belle2-tdr-2010"
+        ],
+        "unit": "m",
+        "value": 7.7,
+        "verified_at": "2026-12-22"
+      },
+      "length": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "4.4 m",
+        "locator": "arXiv:1011.0352, chapter 11, Table 11.1, barrel yoke",
+        "note": "Length of the barrel yoke; the end yokes reach past it.",
+        "quote": "7.7 m\n7.7 m\n4.4 m",
+        "sources": [
+          "src:belle2-tdr-2010"
+        ],
+        "unit": "m",
+        "value": 4.4,
+        "verified_at": "2026-12-22"
+      }
+    },
+    "shape": "tube"
+  },
+  "field": [
+    {
+      "id": "central",
+      "kind": "solenoid",
+      "peak": false,
+      "region": "solenoid",
+      "value": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "magnetic_field",
+        "display": "1.5 T",
+        "locator": "arXiv:1011.0352, section 11.2",
+        "note": "",
+        "quote": "A superconducting solenoid provides a magnetic field of 1.5 T in a cylindrical volume 3.4 m in\ndiameter and 4.4 m in length",
+        "sources": [
+          "src:belle2-tdr-2010"
+        ],
+        "unit": "T",
+        "value": 1.5,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "frame": {
-    "origin": "The middle of the barrel yoke"
+    "origin": "The collision point; a part whose place along the beam is not printed is centred on it"
   },
   "layers": [
     {
       "axis": "z",
       "dims": {
-        "d_out": {
+        "length": {
           "approx": false,
           "confidence": "verified",
           "dimension": "length",
-          "display": "7.7 m",
-          "locator": "arXiv:1011.0352, chapter 11, Table 11.1, barrel yoke",
-          "note": "Width across the octagonal barrel yoke (Height and Width are both 7.7 m); it is drawn round.",
-          "quote": "7.7 m\n7.7 m\n4.4 m",
+          "display": "123 mm",
+          "locator": "arXiv:1011.0352, chapter 4",
+          "note": "Sensitive length of the outer layer; the inner one is 90 mm.",
+          "quote": "layer consists of 12 modules with a width of 15 mm and a sensitive length of 123 mm.",
+          "sources": [
+            "src:belle2-tdr-2010"
+          ],
+          "unit": "mm",
+          "value": 123,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "14 mm",
+          "locator": "arXiv:1011.0352, chapter 4",
+          "note": "",
+          "quote": "The PXD consists of two layers of sensors, with radii at 14 mm and 22 mm.",
+          "sources": [
+            "src:belle2-tdr-2010"
+          ],
+          "unit": "mm",
+          "value": 14,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "22 mm",
+          "locator": "arXiv:1011.0352, chapter 4",
+          "note": "",
+          "quote": "The PXD consists of two layers of sensors, with radii at 14 mm and 22 mm.",
+          "sources": [
+            "src:belle2-tdr-2010"
+          ],
+          "unit": "mm",
+          "value": 22,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "pxd",
+      "name": "Pixel detector",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "Two layers of thin silicon pixels just outside the beam pipe record where B mesons and other short-lived particles decayed."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "645.3 mm",
+          "locator": "arXiv:1011.0352, chapter 5, Table 5.6",
+          "note": "Ladder length of the outermost layer, as designed; the inner ladders are shorter. The forward slant is not drawn.",
+          "quote": "Ladder length (mm)\n645.3\n515.6\n390.4\n262",
+          "sources": [
+            "src:belle2-tdr-2010"
+          ],
+          "unit": "mm",
+          "value": 645.3,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "39 mm",
+          "locator": "arXiv:2201.09824, section 2",
+          "note": "Radius of the innermost of the four layers.",
+          "quote": "layers 3, 4, 5 and 6 are located at radii 𝑅 (measured from the\n𝑧 axis) of 39 mm, 80 mm, 105 mm and 135 mm.",
+          "sources": [
+            "src:belle2-svd-paper-2022"
+          ],
+          "unit": "mm",
+          "value": 39,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "135 mm",
+          "locator": "arXiv:2201.09824, section 2",
+          "note": "Radius of the outermost of the four layers.",
+          "quote": "layers 3, 4, 5 and 6 are located at radii 𝑅 (measured from the\n𝑧 axis) of 39 mm, 80 mm, 105 mm and 135 mm.",
+          "sources": [
+            "src:belle2-svd-paper-2022"
+          ],
+          "unit": "mm",
+          "value": 135,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "svd",
+      "name": "Silicon strip vertex detector",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "Four layers of double-sided silicon strips follow each track from the pixels out towards the drift chamber."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "16 cm",
+          "locator": "arXiv:1011.0352, chapter 1, Table 1.3",
+          "note": "",
+          "quote": "r = 16 - 112 cm\n- 83 ≤ z ≤ 159 cm",
+          "sources": [
+            "src:belle2-tdr-2010"
+          ],
+          "unit": "cm",
+          "value": 16,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "112 cm",
+          "locator": "arXiv:1011.0352, chapter 1, Table 1.3",
+          "note": "",
+          "quote": "r = 16 - 112 cm\n- 83 ≤ z ≤ 159 cm",
+          "sources": [
+            "src:belle2-tdr-2010"
+          ],
+          "unit": "cm",
+          "value": 112,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "-83 cm",
+          "locator": "arXiv:1011.0352, chapter 1, Table 1.3",
+          "note": "",
+          "quote": "r = 16 - 112 cm\n- 83 ≤ z ≤ 159 cm",
+          "sources": [
+            "src:belle2-tdr-2010"
+          ],
+          "unit": "cm",
+          "value": -83,
+          "verified_at": "2026-12-22"
+        },
+        "z_to": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "159 cm",
+          "locator": "arXiv:1011.0352, chapter 1, Table 1.3",
+          "note": "",
+          "quote": "r = 16 - 112 cm\n- 83 ≤ z ≤ 159 cm",
+          "sources": [
+            "src:belle2-tdr-2010"
+          ],
+          "unit": "cm",
+          "value": 159,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "cdc",
+      "name": "Central drift chamber",
+      "role": "tracker",
+      "shape": "tube",
+      "what": "A large gas volume strung with wires measures the curved paths of charged particles, giving their momenta."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "275 cm",
+          "locator": "arXiv:1011.0352, chapter 1, Table 1.3",
+          "note": "Length of the quartz bars. Their place along the beam is not printed here, so they are drawn centred.",
+          "quote": "16 segments in φ at r ∼ 120 cm\n275 cm long, 2 cm thick quartz bars",
+          "sources": [
+            "src:belle2-tdr-2010"
+          ],
+          "unit": "cm",
+          "value": 275,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 120 cm",
+          "locator": "arXiv:1011.0352, chapter 1, Table 1.3",
+          "note": "Radius at which the bars stand.",
+          "quote": "16 segments in φ at r ∼ 120 cm\n275 cm long, 2 cm thick quartz bars",
+          "sources": [
+            "src:belle2-tdr-2010"
+          ],
+          "unit": "cm",
+          "value": 120,
+          "verified_at": "2026-12-22"
+        },
+        "thickness": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 cm",
+          "locator": "arXiv:1011.0352, chapter 1, Table 1.3",
+          "note": "Thickness of a quartz bar.",
+          "quote": "16 segments in φ at r ∼ 120 cm\n275 cm long, 2 cm thick quartz bars",
+          "sources": [
+            "src:belle2-tdr-2010"
+          ],
+          "unit": "cm",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "top",
+      "name": "Time-of-propagation counters",
+      "role": "particle_id",
+      "shape": "tube",
+      "what": "Sixteen bars of quartz carry Cherenkov light to their ends; its arrival time tells pions from kaons."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "depth": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3 m",
+          "locator": "arXiv:1011.0352, chapter 9, the Belle electromagnetic calorimeter",
+          "note": "",
+          "quote": "consists of a 3 m long barrel section with an inner\nradius of 1.25 m and annular endcaps at z = 1.96 m (forward) and z = −1.02 m (backward)",
           "sources": [
             "src:belle2-tdr-2010"
           ],
           "unit": "m",
-          "value": 7.7,
+          "value": 3,
           "verified_at": "2026-12-22"
         },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.25 m",
+          "locator": "arXiv:1011.0352, chapter 9, the Belle electromagnetic calorimeter",
+          "note": "",
+          "quote": "consists of a 3 m long barrel section with an inner\nradius of 1.25 m and annular endcaps at z = 1.96 m (forward) and z = −1.02 m (backward)",
+          "sources": [
+            "src:belle2-tdr-2010"
+          ],
+          "unit": "m",
+          "value": 1.25,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "162 cm",
+          "locator": "arXiv:1011.0352, chapter 1, Table 1.3",
+          "note": "",
+          "quote": "Barrel: r = 125 - 162 cm",
+          "sources": [
+            "src:belle2-tdr-2010"
+          ],
+          "unit": "cm",
+          "value": 162,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "-1.02 m",
+          "locator": "arXiv:1011.0352, chapter 9, the Belle electromagnetic calorimeter",
+          "note": "The paper prints the barrel's length (3 m) and the endcaps at z = 1.96 m and -1.02 m; the barrel is drawn from the backward endcap's place.",
+          "quote": "consists of a 3 m long barrel section with an inner\nradius of 1.25 m and annular endcaps at z = 1.96 m (forward) and z = −1.02 m (backward)",
+          "sources": [
+            "src:belle2-tdr-2010"
+          ],
+          "unit": "m",
+          "value": -1.02,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "ecl-barrel",
+      "name": "Crystal calorimeter, barrel",
+      "role": "em_calorimeter",
+      "shape": "tube",
+      "what": "Thousands of caesium iodide crystals stop electrons and photons and measure their energy from the light they give."
+    },
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.41 m",
+          "locator": "arXiv:1011.0352, chapter 11, Table 11.2, cryostat",
+          "note": "",
+          "quote": "2.00 m/1.70 m\n1.5 T\n23 t\n∼6t\n4.41 m",
+          "sources": [
+            "src:belle2-tdr-2010"
+          ],
+          "unit": "m",
+          "value": 4.41,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.70 m",
+          "locator": "arXiv:1011.0352, chapter 11, Table 11.2, cryostat",
+          "note": "",
+          "quote": "2.00 m/1.70 m\n1.5 T\n23 t\n∼6t\n4.41 m",
+          "sources": [
+            "src:belle2-tdr-2010"
+          ],
+          "unit": "m",
+          "value": 1.7,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.00 m",
+          "locator": "arXiv:1011.0352, chapter 11, Table 11.2, cryostat",
+          "note": "",
+          "quote": "2.00 m/1.70 m\n1.5 T\n23 t\n∼6t\n4.41 m",
+          "sources": [
+            "src:belle2-tdr-2010"
+          ],
+          "unit": "m",
+          "value": 2.0,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "solenoid",
+      "name": "Superconducting solenoid",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A coil in its cold vessel makes the 1.5 T field along the beam that bends the tracks of charged particles."
+    },
+    {
+      "axis": "z",
+      "dims": {
         "length": {
           "approx": false,
           "confidence": "verified",
           "dimension": "length",
           "display": "4.4 m",
           "locator": "arXiv:1011.0352, chapter 11, Table 11.1, barrel yoke",
-          "note": "Length of the barrel yoke. The end yokes are not included.",
+          "note": "",
           "quote": "7.7 m\n7.7 m\n4.4 m",
           "sources": [
             "src:belle2-tdr-2010"
@@ -44,24 +448,125 @@
           "unit": "m",
           "value": 4.4,
           "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "200 cm",
+          "locator": "arXiv:2203.11349, section on KLM geometry and instrumentation",
+          "note": "",
+          "quote": "The KLM subdetector occupies the volume outside the superconducting solenoid, spanning radii of 200–340 cm in the octagonal barrel and 130–340 cm in the forward and\nbackward endcaps.",
+          "sources": [
+            "src:belle2-upgrade-whitepaper-2022"
+          ],
+          "unit": "cm",
+          "value": 200,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "340 cm",
+          "locator": "arXiv:2203.11349, section on KLM geometry and instrumentation",
+          "note": "The barrel is eight-sided; it is drawn round.",
+          "quote": "The KLM subdetector occupies the volume outside the superconducting solenoid, spanning radii of 200–340 cm in the octagonal barrel and 130–340 cm in the forward and\nbackward endcaps.",
+          "sources": [
+            "src:belle2-upgrade-whitepaper-2022"
+          ],
+          "unit": "cm",
+          "value": 340,
+          "verified_at": "2026-12-22"
         }
       },
-      "id": "barrel-yoke",
-      "name": "Barrel iron yoke (octagonal)",
-      "role": "magnet",
+      "id": "klm-barrel",
+      "name": "K-long and muon detector, barrel",
+      "role": "muon_system",
       "shape": "tube",
-      "what": "The eight-sided iron shell that returns the solenoid's magnetic flux, holds muon and K-long detectors and supports the rest."
-    }
-  ],
-  "level": "shell",
-  "not_drawn": [
-    {
-      "name": "End-cap yokes",
-      "reason": "The table gives their size but not where they sit along the beam."
+      "what": "Iron plates that return the magnet's flux, interleaved with detector panels that catch muons and long-lived neutral kaons."
     },
     {
-      "name": "Detectors inside the yoke",
-      "reason": "This outline shows only the barrel yoke."
+      "axis": "z",
+      "beyond_envelope": "The end yokes close the barrel beyond its length.",
+      "dims": {
+        "depth": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1321 mm",
+          "locator": "arXiv:1011.0352, chapter 11, Table 11.1, end yoke",
+          "note": "Length of an end yoke along the beam.",
+          "quote": "7.7 m\n7.7 m\n1321 mm",
+          "sources": [
+            "src:belle2-tdr-2010"
+          ],
+          "unit": "mm",
+          "value": 1321,
+          "verified_at": "2026-12-22"
+        },
+        "r_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "130 cm",
+          "locator": "arXiv:2203.11349, section on KLM geometry and instrumentation",
+          "note": "",
+          "quote": "The KLM subdetector occupies the volume outside the superconducting solenoid, spanning radii of 200–340 cm in the octagonal barrel and 130–340 cm in the forward and\nbackward endcaps.",
+          "sources": [
+            "src:belle2-upgrade-whitepaper-2022"
+          ],
+          "unit": "cm",
+          "value": 130,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "340 cm",
+          "locator": "arXiv:2203.11349, section on KLM geometry and instrumentation",
+          "note": "",
+          "quote": "The KLM subdetector occupies the volume outside the superconducting solenoid, spanning radii of 200–340 cm in the octagonal barrel and 130–340 cm in the forward and\nbackward endcaps.",
+          "sources": [
+            "src:belle2-upgrade-whitepaper-2022"
+          ],
+          "unit": "cm",
+          "value": 340,
+          "verified_at": "2026-12-22"
+        },
+        "z_from": {
+          "bound": "klm-barrel.z1"
+        }
+      },
+      "ghost_reason": "Where each end yoke starts along the beam is not printed; it is drawn against the end of the barrel.",
+      "id": "klm-endcaps",
+      "name": "K-long and muon detector, endcaps",
+      "repeat": {
+        "mirror": true
+      },
+      "role": "muon_system",
+      "shape": "disk",
+      "what": "Iron and detector panels close both ends of the barrel and catch muons leaving at smaller angles to the beam."
+    }
+  ],
+  "level": "layered",
+  "not_drawn": [
+    {
+      "name": "Beam pipe",
+      "reason": "Its radii are printed, 10 and 12 mm, but not its length."
+    },
+    {
+      "name": "Aerogel ring-imaging counter (forward)",
+      "reason": "Its place along the beam is not printed in the papers read."
+    },
+    {
+      "name": "Crystal calorimeter endcaps",
+      "reason": "Their place along the beam is printed but not their inner and outer radii."
+    },
+    {
+      "name": "Focusing magnets and support structure",
+      "reason": "Not part of the layers this model shows."
     }
   ],
   "schema": "hep-atlas/0.2",
