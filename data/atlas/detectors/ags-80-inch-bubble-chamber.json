@@ -1,0 +1,93 @@
+{
+  "aliases": [
+    "Brookhaven 80-inch bubble chamber"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "experiment_ids": [
+    "experiment:ags-omega-minus"
+  ],
+  "id": "detector:ags-80-inch-bubble-chamber",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": "1964-02-11",
+      "kind": "lifecycle",
+      "label": "80-inch chamber initial run",
+      "locator": "BNL 'Our History: Accelerators', 80-inch Bubble Chamber section",
+      "note": "The CERN Courier says the omega-minus was sought \"in the initial run of the 80 inch bubble chamber\", so the experiment is taken to start with the chamber's first photograph. The end is the bound of the completed interval.",
+      "quote": "When its first photograph of particle interactions was taken in June 1963, the 80-inch bubble chamber was the largest such detector in the world.",
+      "sources": [
+        "src:bnl-about-history-accelerators-page"
+      ],
+      "start": "1963-06",
+      "status": "active",
+      "verified_at": "2026-10-26"
+    },
+    {
+      "confidence": "approximate",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "completed",
+      "locator": "CERN Courier, \"Nineteen sixty-four\", timeline",
+      "note": "A bound, not an end-of-run date: the discovery analysis was complete when the paper was submitted. The 80-inch chamber ran a much longer programme that is outside this page.",
+      "quote": "11 February A Brookhaven National Laboratory team submits “Observation of a hyperon with strangeness minus three” to Physical Review Letters",
+      "sources": [
+        "src:disc-cern-courier-nineteen-sixty-four"
+      ],
+      "start": "1964-02-11",
+      "status": "completed",
+      "verified_at": "2026-10-26"
+    }
+  ],
+  "links": {},
+  "name": "80-inch bubble chamber",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "locator": "Brookhaven, history of the accelerators",
+      "note": "The laboratory campus; no source read gives the position of the chamber hall.",
+      "quote": "One of the most famous early detectors used at the AGS to study sub-atomic phenomena was the 80-inch bubble chamber.",
+      "role": "main",
+      "site_id": "site:bnl-upton-campus",
+      "sources": [
+        "src:bnl-about-history-accelerators-page"
+      ],
+      "start": "1963-06",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:bnl-about-history-accelerators-page",
+    "src:disc-cern-courier-nineteen-sixty-four"
+  ],
+  "specs": {},
+  "status": "completed",
+  "subsystems": [],
+  "summary": {
+    "plain": "A large chamber of superheated liquid at Brookhaven in which charged particles left trails of bubbles; one photograph taken there showed the omega-minus particle.",
+    "technical": "The 80-inch bubble chamber at the AGS, first photograph June 1963, then the largest such detector in the world; the single omega-minus event was found on 31 January 1964."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "Brookhaven, history of the accelerators",
+    "note": "",
+    "quote": "When its first photograph of particle interactions was taken in June 1963, the 80-inch bubble chamber was the largest such detector in the world.",
+    "sources": [
+      "src:bnl-about-history-accelerators-page"
+    ],
+    "value": "Bubble chamber, 80 inches long",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "other",
+  "technology_classes": [
+    "other"
+  ],
+  "type": "detector"
+}

@@ -1,0 +1,124 @@
+{
+  "aliases": [
+    "Christenson-Cronin-Fitch-Turlay spectrometer"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "experiment_ids": [
+    "experiment:ags-k2-cp-violation"
+  ],
+  "id": "detector:ags-k2-spectrometer",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": "1964-07-10",
+      "kind": "lifecycle",
+      "label": "discovery run",
+      "locator": "BNL '1980 Nobel Prize' page",
+      "note": "Year precision. Fitch says \"In 1963 we had the opportunity to investigate the neutral K meson phenomena with resolution greater than that permitted before\". The end is the bound of the completed interval.",
+      "quote": "the opposite of what they had expected to find when they began their experiment in 1963",
+      "sources": [
+        "src:disc-bnl-nobel-1980",
+        "src:disc-nobel-lecture-fitch-1980"
+      ],
+      "start": "1963",
+      "status": "active",
+      "verified_at": "2026-10-26"
+    },
+    {
+      "confidence": "approximate",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "completed",
+      "locator": "Phys. Rev. Lett. 13, 138, header of the Letter",
+      "note": "A bound, not an end-of-run date: the Letter was received on 10 July 1964 and reports the completed measurement; the CERN Courier says the group wrestled with the result for months before publishing it that July.",
+      "quote": "(Received 10 July 1964)",
+      "sources": [
+        "src:disc-aps-christenson-k2-2pi-1964"
+      ],
+      "start": "1964-07-10",
+      "status": "completed",
+      "verified_at": "2026-10-26"
+    }
+  ],
+  "links": {},
+  "name": "Two-arm neutral-kaon spectrometer",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": "1964-07-10",
+      "locator": "Fitch, Nobel lecture (1980)",
+      "note": "The laboratory campus; no source read gives the position of the beam area.",
+      "quote": "The apparatus was placed in a beam of neutral particles at the Brookhaven A. G. S.",
+      "role": "main",
+      "site_id": "site:bnl-upton-campus",
+      "sources": [
+        "src:disc-nobel-lecture-fitch-1980"
+      ],
+      "start": "1963",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:disc-bnl-nobel-1980",
+    "src:disc-nobel-lecture-fitch-1980",
+    "src:disc-aps-christenson-k2-2pi-1964"
+  ],
+  "specs": {
+    "tracker": {
+      "confidence": "verified",
+      "locator": "Fitch, Nobel lecture (1980)",
+      "note": "",
+      "quote": "each arm with spark chambers before and after a magnet for track delineation",
+      "sources": [
+        "src:disc-nobel-lecture-fitch-1980"
+      ],
+      "value": "Spark chambers before and after a magnet in each arm",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "status": "completed",
+  "subsystems": [
+    {
+      "description": [
+        {
+          "confidence": "verified",
+          "locator": "Fitch, Nobel lecture (1980)",
+          "note": "",
+          "quote": "the decay volume was filled with helium gas to minimize the interactions",
+          "sources": [
+            "src:disc-nobel-lecture-fitch-1980"
+          ],
+          "value": "The region where the kaons decayed was filled with helium to reduce interactions.",
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "name": "Helium decay volume"
+    }
+  ],
+  "summary": {
+    "plain": "Two arms of particle trackers and magnets that looked for long-lived neutral kaons decaying into two pions, something that should not happen if matter and antimatter behaved as mirror images.",
+    "technical": "Two-armed spectrometer in a neutral beam at the AGS: spark chambers before and after a magnet in each arm, triggered by Cherenkov and scintillation counters in coincidence; decays studied in a helium-filled volume."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "Fitch, Nobel lecture (1980)",
+    "note": "",
+    "quote": "It is a two-armed spectrometer, each arm with spark chambers before and after a magnet for track delineation.",
+    "sources": [
+      "src:disc-nobel-lecture-fitch-1980"
+    ],
+    "value": "Two-armed spectrometer with spark chambers, Cherenkov and scintillation counters",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "spectrometer",
+  "technology_classes": [
+    "spectrometer"
+  ],
+  "type": "detector"
+}

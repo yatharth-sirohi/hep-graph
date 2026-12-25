@@ -1,0 +1,146 @@
+{
+  "aliases": [
+    "MATHUSLA"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "distinct_from": [
+    "experiment:mathusla"
+  ],
+  "experiment_ids": [
+    "experiment:mathusla"
+  ],
+  "id": "detector:mathusla",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "proposed",
+      "locator": "arXiv:1811.00927, abstract (submitted 2 Nov 2018)",
+      "note": "The interval start is anchored on the MATHUSLA Letter of Intent, arXiv:1811.00927 ('A Letter of Intent for MATHUSLA: a dedicated displaced vertex detector above ATLAS or CMS', submitted 2 Nov 2018), the collaboration's first public proposal document. MATHUSLA has been an actively proposed experiment since 2018.",
+      "quote": "we propose the construction of MATHUSLA",
+      "sources": [
+        "src:fixed-target-verify-mathusla-loi-arxiv-1811-00927",
+        "src:mathusla-official-site"
+      ],
+      "start": "2018-11",
+      "status": "proposed",
+      "verified_at": "2026-09-17"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "planned start (with HL-LHC)",
+      "note": "",
+      "quote": "with the aim of going online with the HL-LHC upgrade to the Large Hadron Collider in ~2029",
+      "sources": [
+        "src:mathusla-official-site"
+      ],
+      "start": {
+        "approx": true,
+        "date": "2029",
+        "planned": true
+      },
+      "status": "proposed",
+      "verified_at": "2026-09-17"
+    }
+  ],
+  "links": {},
+  "name": "MATHUSLA detector",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "locator": "MATHUSLA home page",
+      "note": "Proposed; the laboratory point, as no exact spot is fixed by the source read.",
+      "quote": "MATHUSLA (Massive Timing Hodoscope for Ultra Stable neutraL pArticles) is a proposed detector at CERN",
+      "role": "main",
+      "site_id": "site:cern-meyrin",
+      "sources": [
+        "src:mathusla-official-site"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:fixed-target-verify-mathusla-loi-arxiv-1811-00927",
+    "src:mathusla-official-site"
+  ],
+  "specs": {
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "11 m",
+      "locator": "MATHUSLA home page",
+      "note": "",
+      "quote": "MATHUSLA is a large-scale (40 m x 40 m x 11 m), relatively simple detector for the HL-LHC",
+      "sources": [
+        "src:mathusla-official-site"
+      ],
+      "unit": "m",
+      "value": 11,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "40 m",
+      "locator": "MATHUSLA home page",
+      "note": "The design on the collaboration page; a smaller geometry is being worked out.",
+      "quote": "MATHUSLA is a large-scale (40 m x 40 m x 11 m), relatively simple detector for the HL-LHC",
+      "sources": [
+        "src:mathusla-official-site"
+      ],
+      "unit": "m",
+      "value": 40,
+      "verified_at": "2026-12-22"
+    },
+    "width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "40 m",
+      "locator": "MATHUSLA home page",
+      "note": "",
+      "quote": "MATHUSLA is a large-scale (40 m x 40 m x 11 m), relatively simple detector for the HL-LHC",
+      "sources": [
+        "src:mathusla-official-site"
+      ],
+      "unit": "m",
+      "value": 40,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "status": "proposed",
+  "subsystems": [],
+  "summary": {
+    "plain": "A proposed barn-sized tracker on the surface above the LHC, to catch long-lived particles that decay only after leaving the underground experiments.",
+    "technical": "Proposed surface detector with a large empty decay volume, 40 m x 40 m x 11 m in the design on the collaboration page, to reconstruct decay vertices of neutral long-lived particles from LHC collisions. The geometry is being revised."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "MATHUSLA home page",
+    "note": "",
+    "quote": "MATHUSLA is a large-scale (40 m x 40 m x 11 m), relatively simple detector for the HL-LHC",
+    "sources": [
+      "src:mathusla-official-site"
+    ],
+    "value": "Proposed tracking detector on the surface near the LHC",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "other",
+  "technology_classes": [
+    "other"
+  ],
+  "type": "detector"
+}

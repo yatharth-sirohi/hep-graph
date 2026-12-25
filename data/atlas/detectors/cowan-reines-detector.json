@@ -1,0 +1,166 @@
+{
+  "aliases": [
+    "Cowan-Reines detector"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "experiment_ids": [
+    "experiment:cowan-reines-neutrino"
+  ],
+  "id": "detector:cowan-reines-detector",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": {
+        "approx": true,
+        "date": "1956-06",
+        "latest": "1956-06"
+      },
+      "kind": "lifecycle",
+      "label": "Savannah River run",
+      "locator": "Reines Nobel Lecture, section \"The Savannah River Experiment\"",
+      "note": "Reines says the detector was taken to Savannah River in the fall of 1955 (A4 season: middle month October, earliest September, latest November). The end is the June 1956 bound given for the completed interval; the actual last day of running is not published.",
+      "quote": "Then, in the Fall of 1955 at the suggestion and with the moral support of John A. Wheeler, the detector was taken to a new, powerful (700 MW at that time), compact heavy water moderated reactor at the Savannah River Plant in Aiken, South Carolina.",
+      "sources": [
+        "src:disc-nobel-lecture-reines-1995"
+      ],
+      "start": {
+        "approx": true,
+        "date": "1955-10",
+        "display": "Fall of 1955",
+        "earliest": "1955-09",
+        "latest": "1955-11"
+      },
+      "status": "active",
+      "verified_at": "2026-10-26"
+    },
+    {
+      "confidence": "approximate",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "completed",
+      "locator": "Reines Nobel Lecture, section \"Telegram to Pauli\"",
+      "note": "A bound, not an end-of-run date: the tests were over by the time Reines and Cowan telegrammed Pauli in June 1956 and presented the result at the APS New Haven meeting that month.",
+      "quote": "The tests were completed and we were convinced[7]. It was a glorious feeling to have participated so intimately in learning a new thing, and in June of 1956 we thought it was time to tell the man who had started it all",
+      "sources": [
+        "src:disc-nobel-lecture-reines-1995"
+      ],
+      "start": {
+        "approx": true,
+        "date": "1956-06",
+        "latest": "1956-06"
+      },
+      "status": "completed",
+      "verified_at": "2026-10-26"
+    }
+  ],
+  "links": {},
+  "name": "Savannah River neutrino detector",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": "1956-06",
+      "locator": "Reines, Nobel lecture (1995)",
+      "note": "The P Reactor building is not located by any source read; the point is the centre of the whole site.",
+      "quote": "The Savannah River reactor was well suited for neutrino studies",
+      "role": "main",
+      "site_id": "site:savannah-river-site",
+      "sources": [
+        "src:disc-nobel-lecture-reines-1995"
+      ],
+      "start": "1955-10",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:disc-nobel-lecture-reines-1995"
+  ],
+  "specs": {
+    "depth": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "some 12 m underground",
+      "locator": "Reines Nobel Lecture, section \"The Savannah River Experiment\"",
+      "note": "Metres of overburden under a massive building, as the lecture gives it.",
+      "quote": "a well shielded location 11 meters from the reactor center and some 12 meters underground in a massive building",
+      "sources": [
+        "src:disc-nobel-lecture-reines-1995"
+      ],
+      "unit": "m",
+      "value": 12,
+      "verified_at": "2026-10-26"
+    },
+    "shielding": {
+      "confidence": "verified",
+      "locator": "Reines, Nobel lecture (1995)",
+      "note": "",
+      "quote": "a well shielded location 11 meters from the reactor center and some 12 meters underground in a massive building",
+      "sources": [
+        "src:disc-nobel-lecture-reines-1995"
+      ],
+      "value": "A massive building and paraffin and lead shields",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "status": "completed",
+  "subsystems": [
+    {
+      "description": [
+        {
+          "confidence": "verified",
+          "locator": "Reines, Nobel lecture (1995)",
+          "note": "",
+          "quote": "The tanks marked I, II, and III contained 1400 liters of liquid scintillator solution, and were viewed on each end by 55 photomultiplier tubes.",
+          "sources": [
+            "src:disc-nobel-lecture-reines-1995"
+          ],
+          "value": "Three tanks, 1400 litres of liquid scintillator, each viewed at both ends by 55 photomultiplier tubes.",
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "name": "Scintillator tanks"
+    },
+    {
+      "description": [
+        {
+          "confidence": "verified",
+          "locator": "Reines, Nobel lecture (1995)",
+          "note": "",
+          "quote": "contained 200 liters of water, which provided the target protons",
+          "sources": [
+            "src:disc-nobel-lecture-reines-1995"
+          ],
+          "value": "Two thin tanks holding 200 litres of water with up to 40 kg of dissolved cadmium chloride.",
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "name": "Water targets"
+    }
+  ],
+  "summary": {
+    "plain": "Tanks of water containing dissolved cadmium, sandwiched between tanks of light-emitting liquid under a reactor: the apparatus that first caught neutrinos.",
+    "technical": "Three liquid-scintillator tanks, each viewed at both ends, with two thin polystyrene water targets loaded with cadmium chloride between them, in a shielded room 11 m from a Savannah River reactor and about 12 m underground."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "Reines, Nobel lecture (1995)",
+    "note": "",
+    "quote": "The tanks marked I, II, and III contained 1400 liters of liquid scintillator solution, and were viewed on each end by 55 photomultiplier tubes.",
+    "sources": [
+      "src:disc-nobel-lecture-reines-1995"
+    ],
+    "value": "Two water targets between three tanks of liquid scintillator",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "liquid_scintillator",
+  "technology_classes": [
+    "liquid_scintillator"
+  ],
+  "type": "detector"
+}

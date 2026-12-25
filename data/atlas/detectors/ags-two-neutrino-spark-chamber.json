@@ -1,0 +1,156 @@
+{
+  "aliases": [
+    "AGS neutrino spark chamber"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "experiment_ids": [
+    "experiment:ags-two-neutrino"
+  ],
+  "id": "detector:ags-two-neutrino-spark-chamber",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": "1962-07-01",
+      "kind": "lifecycle",
+      "label": "discovery run",
+      "locator": "BNL 'Our History: Accelerators', AGS section",
+      "note": "No source consulted gives the start of data-taking. The start is bounded below by the AGS reaching its design energy (July 1960; Schwartz calls it \"newly completed\") and above by the 1 July 1962 paper; the `date` is the lower bound and `latest` the upper one, so the timeline shows the early years as possible only.",
+      "quote": "The AGS became the world's premiere accelerator when it reached its design energy of 33 billion electron volts (GeV) in July of 1960.",
+      "sources": [
+        "src:bnl-about-history-accelerators-page"
+      ],
+      "start": {
+        "approx": true,
+        "date": "1960-07",
+        "latest": "1962-06"
+      },
+      "status": "active",
+      "verified_at": "2026-10-26"
+    },
+    {
+      "confidence": "approximate",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "completed",
+      "locator": "Journal landing page",
+      "note": "A bound, not an end-of-run date: the run was over by the date of the PRL paper. BNL dates the discovery to 1962.",
+      "quote": "Phys. Rev. Lett. 9, 36 – Published 1 July, 1962",
+      "sources": [
+        "src:disc-aps-danby-two-neutrinos-1962"
+      ],
+      "start": "1962-07-01",
+      "status": "completed",
+      "verified_at": "2026-10-26"
+    }
+  ],
+  "links": {},
+  "name": "Two-neutrino spark chamber",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": "1962-07-01",
+      "locator": "Schwartz, Nobel lecture (1988)",
+      "note": "The laboratory campus; no source read gives the position of the detector hall or the start of the run to the month.",
+      "quote": "the Brookhaven A.G.S. than the spark chamber which we did use",
+      "role": "main",
+      "site_id": "site:bnl-upton-campus",
+      "sources": [
+        "src:disc-nobel-lecture-schwartz-1988"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:bnl-about-history-accelerators-page",
+    "src:disc-aps-danby-two-neutrinos-1962",
+    "src:disc-nobel-lecture-schwartz-1988"
+  ],
+  "specs": {
+    "module_count": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "10 modules of 9 aluminium plates",
+      "locator": "Schwartz, Nobel lecture (1988)",
+      "note": "",
+      "quote": "It consisted of ten modules, each of 9 aluminum plates",
+      "sources": [
+        "src:disc-nobel-lecture-schwartz-1988"
+      ],
+      "value": 10,
+      "verified_at": "2026-12-22"
+    },
+    "shielding": {
+      "confidence": "verified",
+      "locator": "Schwartz, Nobel lecture (1988)",
+      "note": "",
+      "quote": "behind a 13.5-meter steel wall made of the deck-plates of a dismantled cruiser",
+      "sources": [
+        "src:disc-nobel-lecture-schwartz-1988"
+      ],
+      "value": "13.5 m steel wall made of the deck plates of a cruiser",
+      "verified_at": "2026-12-22"
+    },
+    "total_mass": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "mass",
+      "display": "ten tons",
+      "locator": "Schwartz Nobel Lecture, section II",
+      "note": "The lecture calls it a ten-ton design.",
+      "quote": "decided to build the experiment around a ten ton spark chamber",
+      "sources": [
+        "src:disc-nobel-lecture-schwartz-1988"
+      ],
+      "unit": "t",
+      "value": 10,
+      "verified_at": "2026-10-26"
+    }
+  },
+  "status": "completed",
+  "subsystems": [
+    {
+      "description": [
+        {
+          "confidence": "verified",
+          "locator": "Schwartz, Nobel lecture (1988)",
+          "note": "",
+          "quote": "Forty triggering counters were inserted between modules and at the end of the assembly.",
+          "sources": [
+            "src:disc-nobel-lecture-schwartz-1988"
+          ],
+          "value": "Forty scintillation trigger counters between the modules, with counters covering the front, top and back to reject cosmic rays.",
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "name": "Trigger and anticoincidence counters"
+    }
+  ],
+  "summary": {
+    "plain": "A ten-tonne stack of aluminium plates behind a thick steel wall; the tracks left in it showed that neutrinos from pion decay make muons, not electrons.",
+    "technical": "Spark chamber of ten modules, each of nine 44 in x 44 in x 1 in aluminium plates, with scintillation trigger and anticoincidence counters, behind a 13.5 m steel shield in the neutrino beam of the AGS run at 15 GeV."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "Schwartz, Nobel lecture (1988)",
+    "note": "",
+    "quote": "It consisted of ten modules, each of 9 aluminum plates",
+    "sources": [
+      "src:disc-nobel-lecture-schwartz-1988"
+    ],
+    "value": "Aluminium-plate spark chamber of ten modules",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "other",
+  "technology_classes": [
+    "other"
+  ],
+  "type": "detector"
+}

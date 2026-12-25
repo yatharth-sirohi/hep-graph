@@ -1,0 +1,145 @@
+{
+  "aliases": [
+    "IceCube-Gen2 observatory"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "B"
+  },
+  "experiment_ids": [
+    "experiment:icecube-gen2"
+  ],
+  "id": "detector:icecube-gen2",
+  "intervals": [
+    {
+      "confidence": "derived",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "proposed / design",
+      "note": "No formal proposal or approval date is published. The start is taken as the August 2020 IceCube-Gen2 science white paper; the Technical Design Report followed in July 2023 (Parts I and II) and June 2024 (Part III), and the official pages still describe Gen2 as “proposed” and “under development”.",
+      "quote": "While plans for this large-scale upgrade are under development, investigators have secured funding for mid-scale instrumentation advancements that will produce science results nearly a decade earlier than the full facility expansion.",
+      "sources": [
+        "src:icecube-gen2-white-paper-2021",
+        "src:icecube-gen2-tdr-page",
+        "src:icecube-official-beyond-icecube"
+      ],
+      "start": "2020-08",
+      "status": "proposed",
+      "verified_at": "2026-09-16"
+    },
+    {
+      "confidence": "approximate",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "planned operation",
+      "note": "Schedule from the 2020 white paper, which also states construction will take 8 years and cost about $350M.",
+      "quote": "Construction will take 8 years and cost about $350M. The goal is to have IceCube-Gen2 fully operational by 2033.",
+      "sources": [
+        "src:icecube-gen2-white-paper-2021"
+      ],
+      "start": {
+        "approx": true,
+        "date": "2033",
+        "note": "“The goal is to have IceCube-Gen2 fully operational by 2033” (2020 white paper); a schedule, not a commitment.",
+        "planned": true
+      },
+      "status": "planned",
+      "verified_at": "2026-09-16"
+    }
+  ],
+  "links": {},
+  "name": "IceCube-Gen2 detector",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "locator": "IceCube-Gen2 Technical Design Report page",
+      "note": "Proposed; not built.",
+      "quote": "transporting 10,000 sensors to the South Pole",
+      "role": "main",
+      "site_id": "site:south-pole-icecube",
+      "sources": [
+        "src:icecube-gen2-tdr-page"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:icecube-gen2-white-paper-2021",
+    "src:icecube-gen2-tdr-page",
+    "src:icecube-official-beyond-icecube"
+  ],
+  "specs": {
+    "instrumented_volume": {
+      "approx": true,
+      "confidence": "approximate",
+      "dimension": "volume",
+      "display": "~8 km³",
+      "locator": "IceCube, Beyond IceCube",
+      "note": "“about 8 cubic kilometers” on the official Beyond IceCube page.",
+      "quote": "By roughly doubling the instrumentation already deployed, the telescope will see an increase in volume to about 8 cubic kilometers, aimed at roughly an order of magnitude increase in neutrino detection rates.",
+      "sources": [
+        "src:icecube-official-beyond-icecube"
+      ],
+      "unit": "km^3",
+      "value": 8,
+      "verified_at": "2026-09-16"
+    },
+    "sensor_count": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "10,000 sensors",
+      "locator": "IceCube-Gen2 Technical Design Report page",
+      "note": "Proposed number.",
+      "quote": "The logistics of transporting 10,000 sensors to the South Pole, drilling 120 holes to a depth of 2600 meters into the most transparent ice, and deploying the surface and a 500-km² radio array are laid out.",
+      "sources": [
+        "src:icecube-gen2-tdr-page"
+      ],
+      "unit": "",
+      "value": 10000,
+      "verified_at": "2026-09-16"
+    },
+    "string_count": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "120 holes",
+      "locator": "IceCube-Gen2 Technical Design Report page",
+      "note": "Proposed: one string in each drilled hole.",
+      "quote": "The logistics of transporting 10,000 sensors to the South Pole, drilling 120 holes to a depth of 2600 meters into the most transparent ice, and deploying the surface and a 500-km² radio array are laid out.",
+      "sources": [
+        "src:icecube-gen2-tdr-page"
+      ],
+      "unit": "",
+      "value": 120,
+      "verified_at": "2026-09-16"
+    }
+  },
+  "status": "proposed",
+  "subsystems": [],
+  "summary": {
+    "plain": "A planned, much larger successor to IceCube: more strings of light sensors spread through the ice, plus radio antennas, to catch far more high-energy neutrinos.",
+    "technical": "Proposed optical array of about 8 cubic kilometres with about 10,000 sensors in 120 boreholes to 2600 m, a surface array and a 500 square kilometre in-ice radio array."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "IceCube-Gen2 Technical Design Report page",
+    "note": "",
+    "quote": "The logistics of transporting 10,000 sensors to the South Pole, drilling 120 holes to a depth of 2600 meters into the most transparent ice, and deploying the surface and a 500-km2 radio array are laid out.",
+    "sources": [
+      "src:icecube-gen2-tdr-page"
+    ],
+    "value": "Optical array in the ice with a surface array and a radio array (proposed)",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "ice_cherenkov",
+  "technology_classes": [
+    "ice_cherenkov"
+  ],
+  "type": "detector"
+}

@@ -1,0 +1,93 @@
+{
+  "aliases": [
+    "Garwin-Lederman-Weinrich apparatus"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "experiment_ids": [
+    "experiment:nevis-parity-muon-decay"
+  ],
+  "id": "detector:nevis-parity-counters",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": "1957-02-15",
+      "kind": "lifecycle",
+      "label": "discovery run",
+      "locator": "Lederman Nobel Lecture, section III",
+      "note": "The first large asymmetry came in \"a long weekend of work\" just after New Year 1957 (month precision). The paper also reports follow-up measurements; their dates are not given, so the end is the publication-date bound of the completed interval.",
+      "quote": "convert a Friday Chinese-lunch discussion, just after New Year, 1957, into a Tuesday morning major experimental observation.",
+      "sources": [
+        "src:disc-nobel-lecture-lederman-1988"
+      ],
+      "start": "1957-01",
+      "status": "active",
+      "verified_at": "2026-10-26"
+    },
+    {
+      "confidence": "approximate",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "completed",
+      "locator": "Journal landing page",
+      "note": "A bound, not an end-of-run date.",
+      "quote": "Phys. Rev. 105, 1415 – Published 15 February, 1957",
+      "sources": [
+        "src:disc-aps-garwin-parity-1957"
+      ],
+      "start": "1957-02-15",
+      "status": "completed",
+      "verified_at": "2026-10-26"
+    }
+  ],
+  "links": {},
+  "name": "Nevis muon-stopping counter arrangement",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": "1957-02-15",
+      "locator": "Lederman, Nobel lecture (1988)",
+      "note": "The laboratory street address, not the cyclotron hall.",
+      "quote": "the brand new 400-MeV synchrocyclotron under construction at the Nevis Laboratory",
+      "role": "main",
+      "site_id": "site:nevis-laboratories",
+      "sources": [
+        "src:disc-nobel-lecture-lederman-1988"
+      ],
+      "start": "1957-01",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:disc-nobel-lecture-lederman-1988",
+    "src:disc-aps-garwin-parity-1957"
+  ],
+  "specs": {},
+  "status": "completed",
+  "subsystems": [],
+  "summary": {
+    "plain": "A block of carbon with a coil wound on it and a few counters: muons stopped in it threw their decay electrons more one way than the other, showing that nature tells left from right.",
+    "technical": "Muons from pion decay in flight at the Nevis synchrocyclotron, stopped in a carbon target wound with a magnetising coil; the decay electrons were counted as the coil current turned the muon spins."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "Lederman, Nobel lecture (1988)",
+    "note": "",
+    "quote": "The magnetizing coil was close wound directly on the carbon to provide a uniform vertical field of 79 gauss per ampere.",
+    "sources": [
+      "src:disc-nobel-lecture-lederman-1988"
+    ],
+    "value": "Carbon stopping target with a magnetising coil and decay-electron counters",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "other",
+  "technology_classes": [
+    "other"
+  ],
+  "type": "detector"
+}
