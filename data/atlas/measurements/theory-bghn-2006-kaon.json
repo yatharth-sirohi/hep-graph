@@ -1,0 +1,41 @@
+{
+  "date": "2006-03-09",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ph/0603079, submission history",
+  "date_quote": "Submitted on 9 Mar 2006 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Buras, Gorbahn, Haisch and Nierste",
+  "label": "Standard Model: Buras et al. (2006)",
+  "paper": {
+    "arxiv": "hep-ph/0603079",
+    "doi": "10.1088/1126-6708/2006/11/002",
+    "journal": null,
+    "title": "Charm Quark Contribution to K+ -> pi+ nu anti-nu at Next-to-Next-to-Leading Order"
+  },
+  "plot": "rare-kaon-decays",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "bkpi",
+      "kind": "value",
+      "locator": "arXiv:hep-ph/0603079, abstract",
+      "panel": "charged",
+      "quote": "we find BR(K+ -> pi+ nu nu-bar)=(8.0+-1.1)*10^-11",
+      "series": "prediction",
+      "unit": "10^-11",
+      "verified_at": "2026-12-22",
+      "why_not": "An earlier prediction, not drawn: the plot shows the two newer ones."
+    }
+  ],
+  "result_id": null,
+  "role": "prediction",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Buras et al. 2006",
+  "slug": "theory-bghn-2006-kaon",
+  "sources": [
+    "src:plots-theory-bghn-2006"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

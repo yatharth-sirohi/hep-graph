@@ -1,0 +1,47 @@
+{
+  "date": "1981-12",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0370-2693(81)91172-2, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1981,12]]",
+  "experiment_id": null,
+  "experiment_name": "Asano et al.",
+  "label": "Asano et al., early search (1981)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0370-2693(81)91172-2",
+    "journal": "Physics Letters B 107 159-162 (1981)",
+    "title": "Search for a rare decay mode and axion"
+  },
+  "plot": "rare-kaon-decays",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "bkpi",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2025 listing of K+, pi+ nu nubar (Asano et al. 1981), units of 10^-10",
+      "panel": "charged",
+      "quote": "<1400 90 ASANO 81B CNTR",
+      "series": "bnl",
+      "side": "upper",
+      "unit": "10^-11",
+      "verified_at": "2026-12-22",
+      "why_not": "A ceiling far above the measured rate, not a measurement: drawing it would squeeze the axis flat."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Asano 1981",
+  "slug": "asano-1981-kaon",
+  "sources": [
+    "src:plots-pdg-2025-kaon-listing"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,41 @@
+{
+  "date": "2007-09-07",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0709.1000, submission history",
+  "date_quote": "Submitted on 7 Sep 2007 (v1)",
+  "experiment_id": "experiment:e949",
+  "experiment_name": null,
+  "label": "BNL E949, long account (2007)",
+  "paper": {
+    "arxiv": "0709.1000",
+    "doi": "10.1103/PhysRevD.77.052003",
+    "journal": null,
+    "title": "Measurement of the $K^+\\to\\pi^+\\nu\\bar{\\nu}$ Branching Ratio"
+  },
+  "plot": "rare-kaon-decays",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "bkpi",
+      "kind": "value",
+      "locator": "arXiv:0709.1000, abstract",
+      "panel": "charged",
+      "quote": "(K^+\\to\\pi^+\\nu\\bar{\\nu})=(1.47^{+1.30}_{-0.89})\\times 10^{-10}",
+      "series": "bnl",
+      "unit": "10^-11",
+      "verified_at": "2026-12-22",
+      "why_not": "The long account of the 2004 result, with the same number."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "E949 2007",
+  "slug": "e949-2007-kaon",
+  "sources": [
+    "src:plots-e949-2007"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
