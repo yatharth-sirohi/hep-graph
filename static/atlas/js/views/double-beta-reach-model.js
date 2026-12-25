@@ -11,9 +11,11 @@
 // gamma function, so that the curve has no steps:
 //   discovery (3 sigma in half of all experiments): C with P(n <= C | b) = 0.99730 (erf(3/sqrt 2)),
 //     then S with P(n <= C | S + b) = 0.5;                  S(0) = ln 2, large b: 2.78 sqrt(b)
+//     (below b = 0.0027 one event is a discovery, and S stays ln 2)
 //   limit (median 90 % limit with no signal): C the median of background alone, then S with
 //     P(n <= C | S + b) = 0.1 P(n <= C | b) (the counting limit of set-limit-model.js, at a
 //     whole C);                                             S(0) = ln 10, large b: 1.64 sqrt(b)
+//     (below b = ln 2 the median experiment sees nothing, and S stays ln 10)
 // so T grows with the exposure while b is small and with its square root when b is large.
 // Effective neutrino mass (light-neutrino exchange): m = m_e / (g_A^2 |M| sqrt(G T)).
 //
@@ -46,15 +48,28 @@
 // and how well the background is known; luck in the observed counts. The mass band spans
 // published matrix elements only, with no quenching of g_A and no short-range term.
 //
+// WHERE IT STOPS (say so when a control is there). At the ends of the controls the arithmetic holds
+// but the experiment does not: 100 000 kg yr at 0.1 counts/(keV kg yr) and 300 keV is 5 million
+// background counts, and the limit then rests on a signal of 0.07 % of them, so the background
+// would have to be known better than that. The smaller signal / background is (show it), the more
+// systematic uncertainties, left out here, and not counting set the reach. Above some tens of keV the
+// two-neutrino decay leaks into the window and the background is no longer flat.
+//
 // HOW FAR THE PUBLISHED CASES ARE (tests/test_atlas_double_beta_reach_model.mjs):
-//   GERDA 1.8e26 yr: about 11 % below. The group averages are of the second phase only, and the
-//     collaboration fits each event's energy and each group's resolution.
-//   LEGEND-200 2025, median 1.0e26 yr: about 20 % below. With almost no background a likelihood fit
-//     with an energy for every event excludes more than a count of zero in a window does (the
-//     counting limit needs 2.3 decays).
-//   CUORE 4.4e25, the LEGEND designs and the review's table: within 3 %.
-//   Collaboration figures for CUPID (1.8e27) and nEXO (1.35e28), set beside the review's counting
-//     inputs: 5 % and 11 % above; a fit that uses more than the energy, or a newer design, does more.
+//   GERDA 1.8e26 yr: 11 % below. 4.5 points are the part of the peak outside the window, which a fit
+//     still uses; the rest is the fit itself, each group's own efficiency and the rounding of 1.8.
+//     Using second-phase figures for the first phase is NOT the reason: the second phase alone (103.7
+//     kg yr) gives 1.31e26 against the 1.5e26 limit printed for it, also 13 % below, and the first
+//     phase's own background (11e-3) in the same window would bring the answer down to 1.2e26. The
+//     paper's fit keeps the two phases apart, which one window cannot.
+//   LEGEND-200 2025, median 1.0e26 yr: 22 % below. Again 4.5 points are the window. The printed
+//     median then stands for about 1.9 decays in the whole peak, fewer than the 2.3 that a count of
+//     zero excludes; it comes from simulated experiments with a likelihood fit, detector by
+//     detector, and the paper does not say what the difference is made of. Nor should the page.
+//   CUORE 4.4e25, the LEGEND designs and the review's table: within 3 %. The review and the LEGEND
+//     report count as we do, so these test the arithmetic, not the approximation.
+//   The 90 % limits CUPID (1.8e27) and nEXO (1.35e28) print from fits, set beside the review's
+//     counting inputs: 5 % and 11 % below. nEXO's fit also uses where in the detector an event is.
 
 import { logFactorial } from './set-limit-model.js';
 
@@ -63,6 +78,7 @@ export const CRITERIA = ['limit', 'discovery'];
 export const INPUT_KEYS = ['isotope', 'exposure', 'background', 'fwhm', 'efficiency', 'criterion'];
 const FWHM_PER_SIGMA = 2 * Math.sqrt(2 * Math.LN2);
 const UNIT = { 'kg yr': 1, 't yr': 1000, 'counts/(keV kg yr)': 1, 'counts/(keV t yr)': 1e-3 };
+const MANY = 1e6;   // counts above which S(b) is taken to grow exactly as sqrt(b): right to 0.06 %, and quick
 const inUnits = (fact) => fact.value * UNIT[fact.unit];
 
 // ---- counting --------------------------------------------------------------------------------
@@ -124,9 +140,12 @@ function erf(x) {                        // by its series; used at x <= 2.2
 
 /** S(b): the mean number of signal counts the sensitivity half-life gives. `method` is the file's. */
 export function signalNeeded(method, criterion, b) {
+  if (b > MANY) return signalNeeded(method, criterion, MANY) * Math.sqrt(b / MANY);
   if (criterion === 'discovery') {
     const count = countFor(erf(method.discovery.value / Math.SQRT2), b);
-    return solve((s) => cumulative(count, s + b), 0.5, false);
+    // Under 0.0027 counts one event is a discovery and S is ln 2 (the paper, below its Eq. B2);
+    // without this floor a little background would seem to help.
+    return Math.max(Math.LN2, solve((s) => cumulative(count, s + b), 0.5, false));
   }
   const count = countFor(0.5, b);
   const target = (1 - method.limit_cl.value / 100) * cumulative(count, b);
@@ -173,7 +192,7 @@ export function massBand(data, isotope, years) {
  * turns over. Infinite when there is no background. */
 export function crossover(data, inputs) {
   const free = signalNeeded(data.method, inputs.criterion, 0);
-  const perRoot = signalNeeded(data.method, inputs.criterion, 1e8) / 1e4;
+  const perRoot = signalNeeded(data.method, inputs.criterion, MANY) / Math.sqrt(MANY);
   const counts = (free / perRoot) ** 2;                 // background counts in the window there
   const exposure = counts / (inputs.background * windowOf(data, inputs.fwhm).width);
   return { exposure, counts };
@@ -181,12 +200,15 @@ export function crossover(data, inputs) {
 
 /** The exposure that reaches `years` with these other inputs; Infinity past 1e12 kg yr. */
 export function exposureFor(data, inputs, years) {
-  let low = -6;
-  let high = 12;
-  if (halfLife(data, { ...inputs, exposure: 10 ** high }) < years) return Infinity;
-  for (let i = 0; i < 60; i += 1) {
+  const reaches = (log) => halfLife(data, { ...inputs, exposure: 10 ** log }) >= years;
+  // Step out by decades from the exposure given, then halve: far exposures are slow to count.
+  let high = Math.log10(inputs.exposure);
+  while (!reaches(high)) { high += 1; if (high > 12) return Infinity; }
+  let low = high - 1;
+  while (low > -6 && reaches(low)) { high = low; low -= 1; }
+  for (let i = 0; i < 34; i += 1) {
     const mid = (low + high) / 2;
-    if (halfLife(data, { ...inputs, exposure: 10 ** mid }) < years) low = mid; else high = mid;
+    if (reaches(mid)) high = mid; else low = mid;
   }
   return 10 ** ((low + high) / 2);
 }
@@ -213,7 +235,7 @@ export function compute(data, inputs) {
 export function curve(data, inputs, points = 61) {
   const [low, high] = RANGES.exposure.map(Math.log10);
   const free = signalNeeded(data.method, inputs.criterion, 0);
-  const perRoot = signalNeeded(data.method, inputs.criterion, 1e8) / 1e4;
+  const perRoot = signalNeeded(data.method, inputs.criterion, MANY) / Math.sqrt(MANY);
   return Array.from({ length: points }, (_, i) => {
     const exposure = 10 ** (low + ((high - low) * i) / (points - 1));
     const here = { ...inputs, exposure };
@@ -344,7 +366,7 @@ function facts(node, path, out = []) {
   return out;
 }
 
-/** The rows of the download: the inputs, the outputs, and every published value used or drawn. */
+/** The rows of the download: the inputs, the outputs, the reach curve, and every published value used or drawn. */
 export function downloadRows(data, inputs) {
   const caseId = matchingCase(data, inputs);
   const how = caseId ? caseInputs(data, caseId).how : {};
@@ -361,6 +383,8 @@ export function downloadRows(data, inputs) {
     ['Exposure factor for ten times the background', r.tenfold, 'times'],
   ];
   out.push(...results.map(([name, value, unit]) => row('output', name, value, unit)));
+  out.push(...curve(data, inputs).map((p) => row('curve', 'Half-life sensitivity at this exposure', p.halfLife, 'yr',
+    { note: `exposure ${Number(p.exposure.toPrecision(4))} kg yr` })));
   const chosen = data.cases.find((c) => c.id === caseId);
   const used = [
     ...facts(data.constants, 'constant'),

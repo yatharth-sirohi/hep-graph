@@ -46,8 +46,38 @@ test('GERDA (the start): the hand calculation, and the published sensitivity', (
   near(inputs.fwhm, 340.58 / 103.7, 1e-3);
   // 127 200 g / 75.9214 g/mol = 1675.4 mol; x ln2 x 6.022e23 x 0.5544 x 0.9545 / 2.3026 = 1.607e26 yr
   near(m.halfLife(data, inputs), 1.607e26, 0.002);
-  // GERDA prints 1.8e26. Within 15 %: phase I is not in the averages and they fit, not count.
+  // GERDA prints 1.8e26. Within 15 %: they fit the whole peak, we count in +-2 sigma of it.
   near(m.halfLife(data, inputs), 1.8e26, 0.15);
+  // What the head of the model file says about that gap: the second phase alone is as far from its own
+  // printed limit (1.5e26), and the first phase's background, 11e-3 for 23.5 kg yr, would lower it.
+  near(m.halfLife(data, { ...inputs, exposure: 103.7 }), 1.31e26, 0.005);
+  const both = (103.7 * 5.2e-4 + 23.5 * 11e-3) / 127.2;
+  near(m.halfLife(data, { ...inputs, background: both }), 1.2e26, 0.03);
+});
+
+test('more background never helps, more exposure always does, and no corner is slow', () => {
+  for (const criterion of m.CRITERIA) {
+    let last = 0;
+    for (const b of [0, 0.001, 0.0026, 0.0028, 0.01, 0.3, 0.69, 0.7, 2, 50, 1e4, 9.9e5, 1.01e6, 1e10]) {
+      const s = m.signalNeeded(data.method, criterion, b);
+      assert.ok(s >= last * (1 - 1e-9), `${criterion} at ${b}: ${s} after ${last}`);
+      last = s;
+    }
+    for (const exposure of m.RANGES.exposure) for (const background of m.RANGES.background) for (const fwhm of m.RANGES.fwhm) {
+      const inputs = inputsOf('gerda-2020', { criterion, exposure, background, fwhm, efficiency: 10 });
+      const start = performance.now();
+      const r = m.compute(data, inputs);
+      assert.ok(performance.now() - start < 2000, 'a control must answer at once');
+      assert.ok(r.tenfold >= 1 - 1e-6 && r.tenfold <= 10.001, `tenfold ${r.tenfold}`);
+      assert.ok(m.halfLife(data, { ...inputs, exposure: exposure * 1.05 }) > r.halfLife);
+    }
+  }
+  // Ten times the background of a swamped experiment costs ten times the exposure.
+  near(m.compute(data, inputsOf('gerda-2020', { exposure: 1e5, background: 0.1, fwhm: 300 })).tenfold, 10, 0.001);
+  // The exposure is also found below the one given, and none is found for an impossible reach.
+  const g = inputsOf('gerda-2020');
+  near(m.exposureFor(data, g, m.halfLife(data, { ...g, exposure: 0.02 })), 0.02, 1e-6);
+  assert.equal(m.exposureFor(data, g, 1e40), Infinity);
 });
 
 test('LEGEND-1000: both sensitivities the design report prints by counting', () => {
@@ -104,6 +134,9 @@ test('the turn-over, and what ten times the background costs', () => {
   near(line.at(-1).exposure, 1e5, 1e-12);
   near(line[0].halfLife, line[0].free, 1e-9);
   assert.ok(line.at(-1).halfLife < 0.3 * line.at(-1).free);
+  // The square-root line: 1.607e26 yr x (1e5 / 127.2) x 2.3026 / (1.645 sqrt(290.1)) at 1e5 kg yr,
+  // where 5.2e-4 x 5.578 keV x 1e5 = 290.1 background counts are expected.
+  near(line.at(-1).root, 1.607e26 * (1e5 / 127.2) * 2.3026 / (1.645 * Math.sqrt(290.1)), 0.005);
   // The exposure found reaches the same half-life with ten times the background.
   const r = m.compute(data, inputs);
   near(m.halfLife(data, { ...inputs, background: inputs.background * 10, exposure: inputs.exposure * r.tenfold }),
@@ -134,6 +167,10 @@ test('the download: inputs, outputs, and each published value with its source an
   const out = rows.filter((r) => r.kind === 'output');
   near(out.find((r) => r.name === 'Half-life sensitivity').value, 1.607e26, 0.002);
   assert.ok(out.every((r) => Number.isFinite(r.value)));
+  const line = rows.filter((r) => r.kind === 'curve');
+  assert.equal(line.length, 61);
+  near(line[0].value, 1.607e26 / 127.2, 0.002);
+  assert.equal(line.at(-1).note, 'exposure 100000 kg yr');
   const used = rows.filter((r) => r.kind === 'published');
   assert.ok(used.every((r) => r.source.startsWith('src:') && r.quote && r.locator));
   // the constants, the isotope, the window, the case's own figures and the marks of germanium

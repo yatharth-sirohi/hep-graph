@@ -42,7 +42,7 @@
       "kind": "measured",
       "label": "GERDA, final result (2020)",
       "measurement": "gerda-2020-double-beta",
-      "note": "The detector groups of the second phase, averaged by exposure; the total exposure and the published sensitivity include the first phase, whose background was higher.",
+      "note": "The detector groups of the second phase, averaged by exposure, stand for all 127.2 kg yr. The first phase (23.5 kg yr of it) had about twenty times this background; the paper’s fit keeps its data apart, so its background is left out here.",
       "periods": [
         {
           "efficiency": {
@@ -627,7 +627,7 @@
             "dimension": "background_index",
             "display": "1.42 × 10⁻² counts/(keV kg yr)",
             "locator": "arXiv:2404.04453, results",
-            "note": "",
+            "note": "Printed as 1.42 (+0.03, −0.02) × 10⁻²; the text layer of the paper drops part of the raised figures.",
             "quote": "exposure-weighted mean of 1.42+0.03 −2 counts keV−1 kg−1 yr−1",
             "sources": [
               "src:cuore-arxiv-2404-lepton-number-violation"
@@ -773,9 +773,9 @@
         "confidence": "verified",
         "dimension": "fraction",
         "display": "69%",
-        "locator": "arXiv:2107.11462, Table IV",
-        "note": "Printed as 0.69.",
-        "quote": "Overall signal acceptancea 0.69",
+        "locator": "arXiv:2107.11462, section IV.B.1",
+        "note": "",
+        "quote": "The calculation assumes a total signal efficiency of 69%",
         "sources": [
           "src:dbr-legend-1000-pcdr-arxiv-2107-11462"
         ],
@@ -818,7 +818,7 @@
       "isotope": "ge76",
       "kind": "design",
       "label": "LEGEND-200, design goal",
-      "note": "The report prints no efficiency for LEGEND-200; its figure for LEGEND-1000 is used.",
+      "note": "The report computes this sensitivity by counting, as here. The resolution is the one it lists for LEGEND-1000.",
       "published": [
         {
           "by": "counting",
@@ -852,7 +852,7 @@
             "dimension": "background_index",
             "display": "under 10⁻⁵ counts/(keV kg yr)",
             "locator": "arXiv:2107.11462, Table IV",
-            "note": "",
+            "note": "Printed as an upper bound; the bound itself is used.",
             "quote": "Background goal < 1 × 10−5 cts/(keV kg yr)",
             "sources": [
               "src:dbr-legend-1000-pcdr-arxiv-2107-11462"
@@ -996,7 +996,7 @@
         "value": 10,
         "verified_at": "2026-12-22"
       },
-      "note": "The review’s counting figures: the sensitive volume only, ten years.",
+      "note": "The review’s counting figures: the sensitive volume only, ten years. Its window is 0 to 1.4 σ above the decay energy; here the same background counts are spread over ±2σ, so the index shown is not the experiment’s own.",
       "published": [
         {
           "by": "counting",
@@ -1102,7 +1102,7 @@
         "value": 10,
         "verified_at": "2026-12-22"
       },
-      "note": "The review’s counting figures of 2023 for nEXO, whose own newer projection is higher.",
+      "note": "The review’s counting figures, taken from the collaboration’s own 2021 sensitivity paper. That paper’s 1.35 × 10²⁸ yr is a 90% limit from a fit; the review’s figure is a 3σ discovery.",
       "published": [
         {
           "by": "counting",
@@ -1229,7 +1229,7 @@
         "value": 10,
         "verified_at": "2026-12-22"
       },
-      "note": "The review’s counting figures.",
+      "note": "The review’s counting figures, older than the collaboration’s 2025 sensitivity paper.",
       "published": [
         {
           "by": "counting",
@@ -1691,9 +1691,9 @@
       "confidence": "verified",
       "dimension": "fraction",
       "display": "90% confidence",
-      "locator": "arXiv:2107.11462, section IV.B.1 (90% CL exclusion sensitivity)",
+      "locator": "arXiv:2107.11462, section IV.B.1",
       "note": "",
-      "quote": "The exclusion sensitivity is defined as the median half-life value that will be excluded assuming there is no signal",
+      "quote": "separately for a 90% CL exclusion sensitivity and for a 99.7% CL discovery sensitivity",
       "sources": [
         "src:dbr-legend-1000-pcdr-arxiv-2107-11462"
       ],
