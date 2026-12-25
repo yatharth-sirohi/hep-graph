@@ -594,7 +594,10 @@ export async function mount(ctx) {
       const person = seen.figures.find((f) => f.id === 'person').box;
       const top = stage.project([(person.min[0] + person.max[0]) / 2, person.max[1], (person.min[2] + person.max[2]) / 2],
         { width, height });
-      if (top) text(Math.min(Math.max(top[0] - 40, 4), width - 130), Math.max(top[1] - 6, font), WORDS.person);
+      if (top) { // ringed in the ground's colour, as on the poster: it may stand over the bus
+        const label = text(Math.min(Math.max(top[0] - 40, 4), width - 130), Math.max(top[1] - 6, font), WORDS.person);
+        for (const [key, value] of [['stroke', colours.background], ['stroke-width', 4], ['paint-order', 'stroke']]) label.setAttribute(key, value);
+      }
     }
     let row = height + line;
     text(12, row, `${bundle.name}: ${bundle.size_text}${timelapse?.month ? ` As of ${monthWords(timelapse.month)}.` : ''}`);
