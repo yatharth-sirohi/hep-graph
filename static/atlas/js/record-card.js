@@ -125,7 +125,8 @@ function drawBar(life, { mark = null, markText = '', caption, title = '' }) {
   const running = life.to - 1 >= monthIndex(thisYear(), 1) && !life.bands.some((b) => b.planned);
   return h('span', { class: 'rc-bar' }, [title ? h('span', { class: 'rc-bar-title' }, title) : null, svg, h('span', { class: 'rc-bar-ends' }, [
     h('span', {}, String(monthToYear(life.from))),
-    markText ? h('span', { class: 'rc-bar-mark' }, markText) : null,
+    // Under its mark, as far as the two end years leave room.
+    markText ? h('span', mark != null ? { class: 'rc-bar-mark is-placed', style: `left:${Math.min(85, Math.max(15, x(mark))).toFixed(1)}%` } : { class: 'rc-bar-mark' }, markText) : null,
     h('span', {}, running ? 'today' : String(monthToYear(life.to - 1)))]),
   h('span', { class: 'visually-hidden' }, caption)]);
 }

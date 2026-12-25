@@ -413,3 +413,19 @@ def test_embed_mode_hides_the_chrome_and_keeps_the_open_link() -> None:
     assert "display: inline-flex" in note[: note.index("}")], "the coverage note is shown in embed mode"
     assert "html.is-embed:not(.embed-timeline) .timeline-bar" in css
     assert ".embed-open" in css and "html.is-embed .embed-open" in css
+
+
+def test_the_map_credit_outranks_leaflets_own_white_strip() -> None:
+    """Leaflet's `.leaflet-container .leaflet-control-attribution` loads later: only a rule with more
+    classes keeps the credit that OpenStreetMap asks for readable."""
+    folder = CLASSROOM_CSS.parent
+    for name in ("atlas.css", "classroom.css"):
+        css = _strip_comments((folder / name).read_text(encoding="utf-8"))
+        assert ".map-canvas.leaflet-container .leaflet-control-attribution" in css, name
+
+
+def test_a_phones_map_title_steps_aside_for_the_proton_and_tags_wrap() -> None:
+    folder = CLASSROOM_CSS.parent
+    assert re.search(r"\.proton-open \.map-stage-title,[^{]*\{\s*display: none", _strip_comments((folder / "proton.css").read_text(encoding="utf-8")))
+    phone = _strip_comments((folder / "phone.css").read_text(encoding="utf-8"))
+    assert re.search(r"\.result-tag,\s*\.result-tag\.result-significance \{[^}]*white-space: normal", phone)

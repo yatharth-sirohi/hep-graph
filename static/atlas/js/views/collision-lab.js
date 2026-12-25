@@ -36,7 +36,7 @@ export function createCollisionLab(ctx) {
   ]);
   const heading=h('h3',{id:'collision-title'},'Compare collision energies');
   const answerFirst=h('p',{class:'collision-answer-first'},'Hit a proton at rest and most of the energy goes into moving the wreckage; collide two beams head-on and all of it is available.');
-  const introduction=h('p',{},'Below, each moving proton has the same total energy E: in one case it strikes a proton at rest, in the other it meets an equal proton coming the other way.');
+  const introduction=h('p',{},'In both cases each moving proton has the same total energy E: in one it strikes a proton at rest, in the other it meets an equal proton coming the other way.');
   const budget=h('p',{class:'ch-note'},'This is an ideal calculation, not a real machine, and it changes no recorded value. The head-on case needs two accelerated beams, so it spends twice the beam energy.');
   const label=h('label',{for:'collision-energy'},'Total beam energy E (GeV)');
   const help=h('p',{id:'collision-control-help',class:'ch-note'},'Per moving proton, including rest energy. Range 1–10,000 GeV in 0.1 GeV steps. Use the number box or its arrow keys.');

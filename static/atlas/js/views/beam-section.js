@@ -219,10 +219,11 @@ function drawSection(model, status, width, minHeight = 0) {
 
   // The deepest point: a dimension line from the surface down to the chord at mid-chord.
   const dimLabelX = xm + 10;
+  const roomy = !compact && (x1 - xm) * Math.SQRT1_2 > 220; // the curve's half-width beside the words, halfway down
   svg.append(s('g', { class: 'bs-dim' }, [
     s('path', { class: 'bs-dim-line', d: `M${xm} ${f(yApex, 1)} V${f(yChord, 1)} M${xm - 5} ${f(yApex, 1)} h10 M${xm - 5} ${f(yChord, 1)} h10` }),
     s('text', { class: 'bs-t bs-t-strong bs-t-num', x: dimLabelX, y: f(yApex + sagPx / 2 - 2, 1) }, km(g.sagittaKm)),
-    s('text', { class: 'bs-t bs-t-muted', x: dimLabelX, y: f(yApex + sagPx / 2 + 15, 1) }, compact ? 'deepest point' : 'below the surface, mid-chord'),
+    s('text', { class: 'bs-t bs-t-muted', x: dimLabelX, y: f(yApex + sagPx / 2 + 15, 1) }, roomy ? 'below the surface, mid-chord' : 'deepest point'),
   ]));
 
   // The beam: the chord, drawn dashed while it is not running, with a flowing overlay
