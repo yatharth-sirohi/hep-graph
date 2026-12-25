@@ -8,6 +8,7 @@ export const ACTIVITY_ROWS = [
   { slug: 'room', title: 'Two detectors in one room', lead: 'Put two detectors side by side at the same scale.', href: '/atlas/view/room' },
   { slug: 'powers', title: 'Powers of ten', lead: 'Zoom from a person to the detector, the cavern, the LHC ring and the Earth.', href: '/atlas/view/powers' },
   { slug: 'discovery', title: 'Watch a discovery grow', lead: 'Fill a histogram with made-up events until the Higgs bump stands out.', href: '/atlas/view/discovery/higgs' },
+  { slug: 'one-second', title: 'One second at the LHC', lead: 'Stretch one second and see how much fits in it, and how little is kept.', href: '/atlas/view/one-second' },
   { slug: 'ride', title: 'Ride the beam', lead: 'Follow a proton to a collision, or a neutrino through the Earth.', href: '/atlas/view/ride/lhc' },
   { slug: 'bend', title: 'Bend a track', lead: 'See how a magnet measures momentum in CMS, ATLAS and ALICE.', href: '/atlas/view/bend' },
   { slug: 'decay', title: 'Can this decay happen?', lead: 'Pick a particle and its products. Check the conservation laws, then see how far it flies.', href: '/atlas/view/decay-check' },
@@ -27,4 +28,5 @@ export const ACTIVITY_WORDS = {
   ride: ['ride a beam', 'proton journey'],
   bend: ['how a magnet measures momentum', 'sagitta', 'momentum resolution'],
   supernova: ['SN 1987A', 'supernova neutrinos'],
+  'one-second': ['bunch crossings', 'trigger rate', 'pile-up'],
 };

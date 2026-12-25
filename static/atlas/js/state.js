@@ -176,6 +176,16 @@ function writeBend(params, view) {
   for (const [param, key] of BEND_PARAMS) if (view?.[key] != null) params.set(param, String(view[key]));
 }
 
+// ---- one second at the LHC (views/one-second.js): `os1` experiment, `os2` the window (a stop, or
+// log10 of its seconds), `os3` bunches per beam, `os4` collisions per crossing.
+const onOneSecond = (entity) => entity?.type === 'view' && /^one-second\/?$/.test(entity.slug);
+const ONE_SECOND_PARAMS = [['os1', 'exp', /^(atlas|cms)$/], ['os2', 'window', /^(lap|crossing|kept|-?\d(\.\d{1,3})?)$/],
+  ['os3', 'bunches', /^\d{1,4}$/], ['os4', 'pileup', /^\d{1,3}$/]];
+function parseOneSecond(params) {
+  const found = ONE_SECOND_PARAMS.filter(([k, , ok]) => ok.test(params.get(k) || '')).map(([k, name]) => [name, params.get(k)]);
+  return found.length ? Object.fromEntries(found) : null;
+}
+
 const subscribers = new Set();
 let current = null;
 
@@ -222,6 +232,7 @@ function parseSearch(search) {
     bend: parseBend(params),
     decay: parseDecay(params),
     supernova: parseSupernova(params),
+    oneSecond: parseOneSecond(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -386,6 +397,7 @@ function buildURL(state) {
   if (onBend(state.entity)) writeBend(params, state.bend);
   if (onDecay(state.entity)) writeDecay(params, state.decay);
   if (onSupernova(state.entity)) for (const [k, name] of SUPERNOVA_PARAMS) if (state.supernova?.[name] != null) params.set(k, String(state.supernova[name]));
+  if (onOneSecond(state.entity)) for (const [k, name] of ONE_SECOND_PARAMS) if (state.oneSecond?.[name] != null) params.set(k, state.oneSecond[name]);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -445,6 +457,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onBend(current.entity)) current.bend = null;
   if (!onDecay(current.entity)) current.decay = null;
   if (!onSupernova(current.entity)) current.supernova = null;
+  if (!onOneSecond(current.entity)) current.oneSecond = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   const url = buildURL(current);
@@ -523,7 +536,8 @@ export function patchFromLink(href) {
     ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery'],
     ['bt1', 'bend'], ['bt2', 'bend'], ['bt3', 'bend'], ['bt4', 'bend'], ['bt5', 'bend'],
     ['dk1', 'decay'], ['dk2', 'decay'], ['dk3', 'decay'], ['dk4', 'decay'],
-    ['sn1', 'supernova'], ['sn2', 'supernova'], ['sn3', 'supernova'], ['sn4', 'supernova']];
+    ['sn1', 'supernova'], ['sn2', 'supernova'], ['sn3', 'supernova'], ['sn4', 'supernova'],
+    ['os1', 'oneSecond'], ['os2', 'oneSecond'], ['os3', 'oneSecond'], ['os4', 'oneSecond']];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }

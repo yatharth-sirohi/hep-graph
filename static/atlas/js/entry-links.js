@@ -4,6 +4,8 @@
 
 import { beamRows } from './views/beam-rows.js';
 
+const ONE_SECOND = { slug: 'one-second', title: 'One second at the LHC', hint: 'What fits in it, and what is kept' };
+
 const slugOf = (id) => id.split(':')[1];
 
 // The records that open the 1987 supernova page: its two results and the topic.
@@ -30,7 +32,8 @@ export async function entryLinks(atlas, loader, type, id) {
       : Object.values(atlas.detectors || {}).filter((d) => (d.experiment_ids || []).includes(id)).map((d) => d.id);
     if (!ids.length || !(await loader.isBundleListed('models/index.json'))) return [];
     const { models } = await loader.getModelIndex();
-    return modelLinks(atlas, models, ids, type === 'experiment');
+    const second = ids.some((d) => d === 'detector:atlas' || d === 'detector:cms') ? [ONE_SECOND] : [];
+    return [...modelLinks(atlas, models, ids, type === 'experiment'), ...second];
   }
   if (SUPERNOVA_RECORDS.includes(id)) {
     return [{ slug: 'supernova-1987a', title: 'Play the burst back', hint: 'The 1987 supernova, neutrino by neutrino' }];
@@ -42,7 +45,8 @@ export async function entryLinks(atlas, loader, type, id) {
   }
   if (type === 'accelerator') {
     const { CHAIN_IDS } = await import('./views/ride-model.js');
-    return CHAIN_IDS.includes(id) ? [{ slug: 'ride/lhc', title: 'Ride this beam', hint: 'A proton to a collision' }] : [];
+    const ride = CHAIN_IDS.includes(id) ? [{ slug: 'ride/lhc', title: 'Ride this beam', hint: 'A proton to a collision' }] : [];
+    return id === 'accelerator:lhc' ? [...ride, ONE_SECOND] : ride;
   }
   if (type === 'beamline') {
     return beamRows(atlas).filter((row) => row.sourcedKm && row.beamline.id === id)

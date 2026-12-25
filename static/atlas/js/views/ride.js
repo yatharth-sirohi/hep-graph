@@ -363,6 +363,7 @@ function protonStops(ride, fromRecord, fromFact, computed, words) {
     ],
     links: [
       { href: viewHref('model/atlas'), words: 'Walk into the ATLAS detector' },
+      { href: viewHref('one-second'), words: 'See what one second of collisions holds' },
       { href: recordHref(ride.collision.site.id), words: 'The collision point on record' },
     ],
   });

@@ -1012,6 +1012,17 @@ particle), published `decays` with the momentum of the products, `searches`
 with `printed` (and `exp10`) must hold that number in its quote and equal it.
 It is not a detector model.
 
+**A49. The figures of "One second at the LHC" (2026-12-25).**
+`data/atlas/models/one-second.json` has `type: "one_second_facts"`: the sourced
+`facts` the page computes from (circumference, beam energy, speed of light,
+proton rest energy, bunches, protons per bunch, bunch spacing, pile-up (expected
+and the highest reported), the
+first- and high-level trigger rates of ATLAS and CMS, the rate of CMS's reduced
+"scouting" events, which the page does not count as kept, and the published turns
+and collisions per second the page reproduces). Each is a sourced value with a
+quote and a locator; `models.py` checks it with the layer models' rules. It is
+not a detector model.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human

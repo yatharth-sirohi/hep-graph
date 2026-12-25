@@ -2473,6 +2473,40 @@ def _supernova(record: dict, lookup) -> _Reader:
 
 
 # ---------------------------------------------------------------------------
+# One second at the LHC (views/one-second.js, amendment A49): the machine's and the triggers' numbers
+# ---------------------------------------------------------------------------
+
+ONE_SECOND_SLUG = 'one-second'
+ONE_SECOND_FACTS = {
+    'circumference': ('length', ('m',)), 'beam_energy': ('energy', ('TeV',)),
+    'speed_of_light': ('speed', ('m/s',)), 'proton_rest_energy': ('energy', ('MeV',)),
+    'turns_per_second': ('frequency', ('Hz',)), 'bunches': ('count', ('',)), 'protons_per_bunch': ('count', ('',)),
+    'bunch_spacing': ('time', ('ns',)), 'collisions_per_second': ('rate', ('MHz',)), 'pileup': ('count', ('',)),
+    'pileup_highest': ('count', ('',)), 'atlas_crossing_rate': ('rate', ('MHz',)), 'atlas_l1': ('rate', ('kHz',)), 'atlas_hlt': ('rate', ('kHz',)),
+    'cms_l1': ('rate', ('kHz',)), 'cms_hlt': ('rate', ('kHz',)), 'cms_scouting': ('rate', ('kHz',)),
+}
+
+
+def _is_one_second(record: dict) -> bool:
+    return record.get('type') == 'one_second_facts'
+
+
+def _one_second(record: dict) -> _Reader:
+    """The findings about `one-second.json`, in a reader that reads no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    facts = record.get('facts')
+    if record.get('schema') != SCHEMA or record.get('slug') != ONE_SECOND_SLUG \
+            or not isinstance(facts, dict) or set(facts) != set(ONE_SECOND_FACTS):
+        reader.error('model-type', (), 'the one-second file needs `schema`, `slug` "one-second" and `facts` '
+                     + ', '.join(ONE_SECOND_FACTS))
+        return reader
+    for key, (dimension, units) in ONE_SECOND_FACTS.items():
+        reader.value(facts[key], ('facts', key), dimension, units)
+    return reader
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -2503,6 +2537,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _decay(record)
     if _is_supernova(record):
         return _supernova(record, atlas.get)
+    if _is_one_second(record):
+        return _one_second(record)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -2556,7 +2592,8 @@ def build_bundles(atlas) -> dict[str, dict]:
     index: dict[str, dict] = {}
     for slug in sorted(atlas.models):
         record = atlas.models[slug]
-        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record) or _is_decay(record):
+        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record) or _is_decay(record) \
+                or _is_one_second(record):
             reader = _read(atlas, slug)
             if reader.failed:
                 rule, tokens, message, _ = reader.problems[0]

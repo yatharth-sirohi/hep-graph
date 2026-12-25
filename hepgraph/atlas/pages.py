@@ -81,6 +81,8 @@ VIEW_PAGES = {
     'view/supernova-1987a': ('The 1987 supernova, neutrino by neutrino',
                              'Play back the neutrinos from the 1987 supernova at true speed, then give the neutrino a '
                              'mass and see when each would have left the star.'),
+    'view/one-second': ('One second at the LHC', 'Stretch one second of the LHC: turns of the ring, bunch crossings, '
+                                                 'collisions, and the few events ATLAS and CMS keep, from published numbers.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
     'view/design': ('Design a detector', 'Choose a tracker, a magnet coil, calorimeters and muon chambers, order them, '

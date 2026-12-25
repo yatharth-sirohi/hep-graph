@@ -133,6 +133,7 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
       bend: state.bend,
       decay: state.decay,
       supernova: state.supernova,
+      oneSecond: state.oneSecond,
       atlas,
       index,
       loader,
