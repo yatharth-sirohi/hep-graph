@@ -495,10 +495,11 @@ const VIEW_WORDS = {
 };
 
 /** The word after a search row's name ("Experiment", "Plot"), or '' when the name already
- * ends with it ("ATLAS detector"). */
+ * ends with it ("ATLAS detector"). A view's row may bring its own word (`kind`: the registry
+ * gives every activity's rows "Activity"). */
 export function typeWord(entry) {
   const word = entry.type === 'view'
-    ? VIEW_WORDS[String(entry.id).replace(/^view:/, '').split('/')[0]] || 'Picture'
+    ? entry.kind || VIEW_WORDS[String(entry.id).replace(/^view:/, '').split('/')[0]] || 'Picture'
     : String(entry.type).replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
   return fold(entry.name).endsWith(fold(word)) ? '' : word;
 }

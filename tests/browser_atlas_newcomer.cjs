@@ -2,7 +2,8 @@
      HEP_URL=http://127.0.0.1:8790 node tests/browser_atlas_newcomer.cjs
    Every question starts on the first screen of a first visit, front door open, at 1440x900 and at
    360x780. A step is {type} (the search box: typing is one click however long), {pick} (a search
-   result, by its exact "Name — Type", among the first three) or {click} (one press on a control).
+   result, by its exact words, among the first three: "Name — Kind", or the name alone where it
+   ends with its kind, as "ATLAS detector" does) or {click} (one press on a control).
    Scrolling is not a click. The answer is matched against the visible innerText of the named region,
    never textContent, so folded and hidden words do not count, and the element holding it is then
    scrolled into view. Uses the generated data tree. HEP_ONLY="7,18" runs those rows only. */
@@ -16,7 +17,17 @@ const only = (process.env.HEP_ONLY || "").split(",").filter(Boolean).map(Number)
 const atlas = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "static", "atlas", "generated", "atlas.json"), "utf8"));
 // Counts of records change as data lands, so they are counted here from the same records.
 const atCern = atlas.facilities["facility:cern"].experiment_ids.length;
-const darkMatter = Object.values(atlas.experiments).filter((e) => (e.topic_ids || []).includes("topic:dark-matter")).length;
+// A topic's card counts the experiments of the topics under it too.
+const under = (root) => {
+  const ids = new Set([root]);
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const topic of Object.values(atlas.topics)) if (ids.has(topic.parent_id) && !ids.has(topic.id)) { ids.add(topic.id); grew = true; }
+  }
+  return ids;
+};
+const darkTopics = under("topic:dark-matter");
+const darkMatter = Object.values(atlas.experiments).filter((e) => (e.topic_ids || []).some((id) => darkTopics.has(id))).length;
 
 const search = (words, option) => [{ type: words }, { pick: option }];
 const tile = (name) => ({ click: { role: "link", name, exact: true } });
@@ -24,9 +35,9 @@ const PANEL = "#detail-panel";
 const VIEW = "#view-body";
 
 const QUESTIONS = [
-  { n: 1, kind: "detector", q: "How big is the ATLAS detector?", steps: search("ATLAS detector", "ATLAS detector — Detector"),
+  { n: 1, kind: "detector", q: "How big is the ATLAS detector?", steps: search("ATLAS detector", "ATLAS detector"),
     region: PANEL, answer: /46 m long.{0,20}25 m across/ },
-  { n: 2, kind: "detector", q: "How much water is in Super-Kamiokande?", steps: search("Super-Kamiokande detector", "Super-Kamiokande detector — Detector"),
+  { n: 2, kind: "detector", q: "How much water is in Super-Kamiokande?", steps: search("Super-Kamiokande detector", "Super-Kamiokande detector"),
     region: PANEL, answer: /50,000 tonnes of ultra-clean water/ },
   { n: 3, kind: "accelerator", q: "How long is the ring of the Large Hadron Collider?", steps: search("Large Hadron Collider", "Large Hadron Collider — Accelerator"),
     region: PANEL, answer: /26\s?659 m around/ },
@@ -42,20 +53,20 @@ const QUESTIONS = [
     region: PANEL, answer: /2039 m underground/ },
   { n: 9, kind: "experiment", q: "What is IceCube, and where is it?", steps: search("IceCube", "IceCube — Experiment"),
     region: PANEL, answer: /Antarctic ice at the South Pole/ },
-  { n: 10, kind: "experiment", q: "How far do DUNE's neutrinos travel?", steps: search("DUNE", "Deep Underground Neutrino Experiment — Experiment"),
+  { n: 10, kind: "experiment", q: "How far do DUNE's neutrinos travel?", steps: search("DUNE", "Deep Underground Neutrino Experiment"),
     region: PANEL, answer: /1285 km baseline/ },
   { n: 11, kind: "experiment", q: "How heavy can a neutrino be?", steps: search("KATRIN", "KATRIN — Experiment"),
     region: PANEL, answer: /mν < 0\.45 eV/ },
   { n: 12, kind: "beamline", q: "How powerful will the LBNF neutrino beam be?",
-    steps: search("LBNF", "Long-Baseline Neutrino Facility (LBNF) beamline — Beamline"), region: PANEL, answer: /1\.0-1\.2 MW beam power/ },
-  { n: 13, kind: "collaboration", q: "How many people work on ATLAS?", steps: search("ATLAS Collaboration", "ATLAS Collaboration — Collaboration"),
-    region: PANEL, answer: /≈5,500 members/ },
+    steps: search("LBNF", "Long-Baseline Neutrino Facility (LBNF) beamline"), region: PANEL, answer: /1\.0-1\.2 MW beam power/ },
+  { n: 13, kind: "collaboration", q: "How many people work on ATLAS?", steps: search("ATLAS Collaboration", "ATLAS Collaboration"),
+    region: PANEL, answer: /over 5,500 members/ },
   { n: 14, kind: "institution", q: "Which experiments does Aalto University work on?", steps: search("Aalto University", "Aalto University — Institution"),
     region: PANEL, answer: /Membership in CMB-S4/ },
   { n: 15, kind: "result", q: "Who found the Higgs boson?",
     steps: [tile("See the big results"), { click: { selector: "#results-mode-list li a >> nth=0" } }],
     region: PANEL, answer: /ATLAS reported a new particle.*presented with CMS/ },
-  { n: 16, kind: "plot", q: "How heavy is the Higgs boson?", steps: search("mass of the Higgs boson", "The mass of the Higgs boson — View"),
+  { n: 16, kind: "plot", q: "How heavy is the Higgs boson?", steps: search("mass of the Higgs boson", "The mass of the Higgs boson — Plot"),
     region: VIEW, answer: /125\.\d+ ± 0\.\d+.{0,40}GeV/ },
   { n: 17, kind: "document", q: "When was the LZ design report published?",
     steps: search("LZ design report", "LUX-ZEPLIN (LZ) Technical Design Report — Document"), region: PANEL, answer: /Technical Design Report · 2017/ },
@@ -64,12 +75,12 @@ const QUESTIONS = [
   { n: 19, kind: "detector", q: "What is inside the ATLAS detector?",
     steps: [tile("Walk into a detector"), { click: { selector: '.m3-pick[data-layer="solenoid"]' } }],
     region: ".m3-side", answer: /Central solenoid Magnet A thin superconducting coil makes a field/ },
-  { n: 20, kind: "plot", q: "Which is the biggest water tank being built?", steps: search("biggest water tank", "Detector line-up — View"),
+  { n: 20, kind: "plot", q: "Which is the biggest water tank being built?", steps: search("biggest water tank", "Detector line-up — Picture"),
     region: VIEW, answer: /Hyper-Kamiokande tank 68 × 71 m under construction/ },
   { n: 21, kind: "activity", q: "What stops a muon in CMS?",
-    steps: [...search("fire a particle", "Fire a particle — View"), { click: { role: "button", name: "Fire", exact: true } }],
+    steps: [...search("fire a particle", "Fire a particle — Activity"), { click: { role: "button", name: "Fire", exact: true } }],
     region: VIEW, answer: /CMS.*The muon went through everything and left hits in the muon system\./ },
-  { n: 22, kind: "plot", q: "What is the highest collision energy reached?", steps: search("highest collision energy", "The energy frontier — View"),
+  { n: 22, kind: "plot", q: "What is the highest collision energy reached?", steps: search("highest collision energy", "The energy frontier — Plot"),
     region: VIEW, answer: /13\.6 TeV \(2022\)/ },
   { n: 23, kind: "plot", q: "Has dark matter been seen?",
     steps: [...search("Dark matter", "Dark matter — Topic"), { click: { selector: '#detail-panel a[href="/atlas/view/limits/wimp-si"] >> nth=0' } }],

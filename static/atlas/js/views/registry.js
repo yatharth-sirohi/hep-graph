@@ -312,5 +312,9 @@ export function viewSearchEntries(atlas, activities = ACTIVITY_ROWS) {
       subtitle: own?.subtitle || activity.lead,
     });
   }
+  // What the search box calls a row (searchrank.js typeWord): every address of an activity is an
+  // "Activity", also one added to activity-rows.js tomorrow.
+  const parts = new Set(activities.map((activity) => activity.href.replace('/atlas/view/', '').split('/')[0]));
+  for (const row of rows.values()) if (parts.has(row.id.replace(/^view:/, '').split('/')[0])) row.kind = 'Activity';
   return [...rows.values()];
 }

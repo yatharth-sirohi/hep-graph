@@ -24,7 +24,7 @@ const js = process.argv[1];
 const { atlas, search, models } = JSON.parse(readFileSync(0, 'utf8'));
 const at = (name) => import(new URL(name, js).href);
 const registry = await at('views/registry.js');
-const { createMatcher } = await at('searchrank.js');
+const { createMatcher, typeWord } = await at('searchrank.js');
 const rows = await at('views/activity-rows.js');
 const plots = await at('views/plot-rows.js');
 const { entryLinks } = await at('entry-links.js');
@@ -48,6 +48,7 @@ const links = async (type, id) => entryLinks(atlas, loader, type, id);
 const out = {
   views, queries, added: createMatcher(extra)('catch a zebra', 1).map((hit) => hit.entry.id),
   rows: rows.ACTIVITY_ROWS, plots: plots.PLOTS, links: {},
+  kinds: Object.fromEntries([...views, ...extra].map((row) => [row.id, typeWord(row)])),
 };
 for (const [type, table] of [['detector', atlas.detectors], ['experiment', atlas.experiments],
   ['site', atlas.sites], ['accelerator', atlas.accelerators], ['beamline', atlas.beamlines]]) {
@@ -88,6 +89,16 @@ def test_each_activity_is_found_by_its_title_and_a_newcomers_words(out):
 
 def test_a_new_activity_row_gets_a_search_entry_with_no_other_edit(out):
     assert out["added"] == ["view:zz"]
+
+
+def test_the_search_box_calls_every_activity_an_activity(out):
+    """The words after a search row's name came from one branch and the newer activities from
+    others: "Powers of ten — Picture" stood beside "Fire a particle — Activity"."""
+    for row in out["rows"]:
+        assert out["kinds"]["view:" + row["href"].removeprefix("/atlas/view/")] == "Activity", row["title"]
+    assert out["kinds"]["view:zz"] == "Activity"  # the next activity, with no other edit
+    assert out["kinds"]["view:sees/icecube"] == "Activity"  # another address of the same activity
+    assert out["kinds"]["view:detector-scale"] == "Picture" and out["kinds"]["view:energy-frontier"] == "Plot"
 
 
 def test_the_lists_and_every_plot_are_found_by_name(out):
