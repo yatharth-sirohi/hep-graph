@@ -16,6 +16,7 @@
     "src:muons-news-fnal-2025-final-result",
     "src:precision-2-e34-overview-page",
     "src:precision-2-e821-final-report-arxiv-hep-ex-0602035",
+    "src:rv-fnal-news-muon-g-2-2023-latest-measurement",
     "src:topic-review-muon-g-2-theory-initiative-2025"
   ],
   "steps": [
@@ -23,7 +24,17 @@
       "claims": [
         {
           "confidence": "verified",
-          "covers": "watched muons wobble in a magnetic storage ring",
+          "covers": "Muons have a tiny built-in magnet, so in a magnetic field they wobble like a spinning top",
+          "locator": "Fermilab news, 10 August 2023",
+          "quote": "Like electrons, muons have a tiny internal magnet that, in the presence of a magnetic field, precesses or wobbles like the axis of a spinning top.",
+          "sources": [
+            "src:rv-fnal-news-muon-g-2-2023-latest-measurement"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "Fermilab’s Muon g-2 experiment watched that wobble",
           "locator": "arXiv:2104.03281, abstract",
           "quote": "Intensity variation of high-energy positrons from muon decays directly encodes the difference frequency $ω_a$ between the spin-precession and cyclotron frequencies for polarized muons in a magnetic storage ring.",
           "sources": [
@@ -32,14 +43,14 @@
           "verified_at": "2026-12-22"
         },
         {
-          "covers": "The ring is 14.2 m across",
+          "covers": "in a storage ring 14.2 m across",
           "field": "key_specs.Storage ring diameter",
           "ref": "experiment:muon-g-2"
         }
       ],
       "id": "ring",
       "select": "experiment:muon-g-2",
-      "text": "Fermilab’s Muon g-2 experiment watched muons wobble in a magnetic storage ring. The ring is 14.2 m across.",
+      "text": "Muons have a tiny built-in magnet, so in a magnetic field they wobble like a spinning top. Fermilab’s Muon g-2 experiment watched that wobble in a storage ring 14.2 m across.",
       "title": "A ring for wobbling muons"
     },
     {
@@ -56,18 +67,28 @@
         },
         {
           "confidence": "verified",
-          "covers": "it had measured the muon’s extra magnetism to 0.54 ppm",
+          "covers": "At Brookhaven it had measured the muon’s extra magnetism, the part beyond the simplest theory, to 0.54 ppm",
           "locator": "arXiv:hep-ex/0602035, abstract",
           "quote": "a_mu(Expt) = 11 659 208.0(5.4)(3.3) x 10^-10, where the statistical and systematic uncertainties are given, respectively. The combined uncertainty of 0.54 ppm",
           "sources": [
             "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
           ],
           "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "the part beyond the simplest theory",
+          "locator": "Fermilab news, 10 August 2023",
+          "quote": "at the simplest level, theory predicts that g should equal 2. The difference of g from 2 — or g minus 2 — can be attributed to the muon’s interactions with particles in a quantum foam that surrounds it.",
+          "sources": [
+            "src:rv-fnal-news-muon-g-2-2023-latest-measurement"
+          ],
+          "verified_at": "2026-12-22"
         }
       ],
       "id": "brookhaven",
       "select": "experiment:e821",
-      "text": "The ring was built for an earlier Brookhaven experiment and moved to Fermilab in 2013. There it had measured the muon’s extra magnetism to 0.54 ppm (parts per million).",
+      "text": "The ring was built for an earlier Brookhaven experiment and moved to Fermilab in 2013. At Brookhaven it had measured the muon’s extra magnetism, the part beyond the simplest theory, to 0.54 ppm (parts per million).",
       "title": "The ring came from Brookhaven"
     },
     {
@@ -293,7 +314,7 @@
       "claims": [
         {
           "confidence": "verified",
-          "covers": "Theory must be as careful",
+          "covers": "The largest strong-force part of the theory was estimated a new way",
           "locator": "arXiv:2505.21476, abstract",
           "quote": "The most important development since WP20 is the change in the estimate of the leading-order hadronic-vacuum-polarization (LO HVP) contribution.",
           "sources": [
@@ -303,19 +324,29 @@
         },
         {
           "confidence": "verified",
-          "covers": "The estimate of one hard strong-force part changed",
-          "locator": "arXiv:2505.21476, abstract",
-          "quote": "The most important development since WP20 is the change in the estimate of the leading-order hadronic-vacuum-polarization (LO HVP) contribution.",
-          "sources": [
-            "src:topic-review-muon-g-2-theory-initiative-2025"
-          ],
-          "verified_at": "2026-12-22"
-        },
-        {
-          "confidence": "verified",
-          "covers": "the newer Standard Model prediction shifted upward",
+          "covers": "the Standard Model prediction moved up",
           "locator": "arXiv:2505.21476, abstract",
           "quote": "Adopting the latter in this update has resulted in a major upward shift of the total SM prediction",
+          "sources": [
+            "src:topic-review-muon-g-2-theory-initiative-2025"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "Its authors now find no tension with the measurements at today’s precision",
+          "locator": "arXiv:2505.21476, abstract",
+          "quote": "which implies that there is no tension between the SM and experiment at the current level of precision.",
+          "sources": [
+            "src:topic-review-muon-g-2-theory-initiative-2025"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "older ways of estimating that part still disagree",
+          "locator": "arXiv:2505.21476, abstract",
+          "quote": "has increased the tensions among data-driven dispersive evaluations of the LO HVP contribution to a level that makes it impossible to combine the results in a meaningful way.",
           "sources": [
             "src:topic-review-muon-g-2-theory-initiative-2025"
           ],
@@ -323,7 +354,7 @@
         }
       ],
       "id": "theory",
-      "text": "Theory must be as careful. The estimate of one hard strong-force part changed, and the newer Standard Model prediction shifted upward.",
+      "text": "The largest strong-force part of the theory was estimated a new way, and the Standard Model prediction moved up. Its authors now find no tension with the measurements at today’s precision, though older ways of estimating that part still disagree.",
       "title": "The prediction moved too",
       "view": {
         "arg": "muon-g-2/value",
@@ -333,8 +364,13 @@
     {
       "claims": [
         {
+          "covers": "an experiment being built",
+          "field": "intervals.approved (stage-2) and under construction",
+          "ref": "experiment:jparc-muon-g-2-edm"
+        },
+        {
           "confidence": "verified",
-          "covers": "At J-PARC in Japan, a planned experiment will measure the muon’s wobble by a different method",
+          "covers": "will measure the muon’s wobble by a completely different method",
           "locator": "overview page, 'Overview' section",
           "quote": "We aim to perform ultra-precision measurements of g-2 and electric dipole moment (EDM) at J-PARC by using a new method completely different from the existing ones.",
           "sources": [
@@ -355,7 +391,7 @@
       ],
       "id": "next",
       "select": "experiment:jparc-muon-g-2-edm",
-      "text": "At J-PARC in Japan, a planned experiment will measure the muon’s wobble by a different method. Its team has reported accelerating muons with radio-frequency fields.",
+      "text": "At J-PARC in Japan, an experiment being built will measure the muon’s wobble by a completely different method. Its team has reported accelerating muons with radio-frequency fields.",
       "title": "A different method in Japan"
     },
     {
