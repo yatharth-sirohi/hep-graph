@@ -8,7 +8,7 @@ import { buildCsv, accessDate, downloadFile } from '../research/files.js';
 import { citationFor } from '../research/bibtex.js';
 import {
   CSV_HEADER, FIELD_MAX, OUTER_MAX, OUTER_MIN, PT_MAX, PT_MIN, csvRows, enlargement, estimates,
-  isPublishedCase, lengthText, pathPoint, percentText, publishedAt, referenceText, sourceIds, stateOf, three, trackerOf,
+  isPublishedCase, lengthText, pathPoint, percentText, publishedAt, referenceText, sourceIds, stateOf, three, tidy, trackerOf,
 } from './bend-model.js';
 
 const CSS_HREF = '/atlas/bend.css';
@@ -90,7 +90,7 @@ export async function mount(ctx) {
   const reset = button('bt-reset', 'Published case', () => { change({ pt: null, q: null, det: null, b: null, r: null }, true); });
 
   ptRange.addEventListener('input', () => change({ pt: fromStep(Number(ptRange.value)) }));
-  ptBox.addEventListener('change', () => change({ pt: Number(ptBox.value) || null }, true));
+  ptBox.addEventListener('change', () => change({ pt: ptBox.value === '' ? null : Number(ptBox.value) }, true));
   charge.addEventListener('change', () => change({ q: Number(charge.value) }, true));
   preset.addEventListener('change', () => change({ det: preset.value, b: null, r: null }, true));
   bRange.addEventListener('input', () => change({ b: Number(bRange.value) }));
@@ -173,7 +173,7 @@ export async function mount(ctx) {
 
   const publishedWords = (id) => publishedAt(recordOf(id), now.pt).map((p) => {
     const value = p.percent === undefined ? `${p.low}\u2013${p.high}%` : `${Number(p.percent.toPrecision(2))}%`;
-    const at = p.row.kind === 'design' ? `at ${three(now.pt)} GeV/c` : `at ${three(p.pt)} GeV/c`;
+    const at = p.row.kind === 'design' ? `at ${three(now.pt)} GeV/c` : `at ${p.from < p.pt ? `${three(p.from)}\u2013` : ''}${three(p.pt)} GeV/c`;
     return { ...p, text: `${value} ${at}`, words: p.row.words, source: (p.row.value || p.row.low || p.row.a).sources[0], locator: (p.row.value || p.row.low || p.row.a).locator };
   });
 
@@ -193,7 +193,7 @@ export async function mount(ctx) {
     if (e.curlsUp) bits.push(h('p', { class: 'bt-warn' }, `Its circle is ${lengthText(2 * e.rho)} across, less than the tracker\u2019s radius.`));
     if (e.id !== 'yours') {
       bits.push(h('ul', { class: 'bt-published' }, publishedWords(e.id).map((p) => h('li', { 'data-published': p.id, 'data-here': p.here ? 'yes' : 'no' }, [
-        'Published: ', h('strong', {}, p.text), '. ', link(p.source, p.words), p.here ? '' : ' (another momentum)',
+        p.row.kind === 'design' ? 'Worked out from the published formula: ' : 'Published: ', h('strong', {}, p.text), '. ', link(p.source, p.words), p.here ? '' : ' (another momentum)',
       ]))));
     }
     panel.words.replaceChildren(...bits);
@@ -203,7 +203,7 @@ export async function mount(ctx) {
   const verdict = h('p', { class: 'bt-verdict', id: 'bt-verdict' });
   const low = data.formulas.low_momentum;
   const lowNote = h('p', { class: 'bt-warn', id: 'bt-low' }, [
-    `Below about ${low.display} the real error is much larger than this estimate, because scattering in the material, left out here, takes over (`,
+    `Up to about ${low.display} the real error is much larger than this estimate, because scattering in the material, left out here, takes over (`,
     link(low.sources[0], 'CMS tracking paper'), ').']);
   const tbody = h('tbody', {});
   const HEADS = ['Tracker', 'Field', 'Outer radius', 'Points', 'Radius of curvature', 'Bow', 'Error on pT (estimate)', 'Error reaches 100% at'];
@@ -226,13 +226,15 @@ export async function mount(ctx) {
     ])));
     const cms = results.find((e) => e.id === 'cms');
     const design = publishedWords('cms').find((p) => p.id === 'design');
-    if (isPublishedCase(now, trackers) && design) {
+    const later = publishedWords('cms').find((p) => p.id === 'tracking');
+    if (isPublishedCase(now, trackers) && design && later) {
       const inside = 100 * cms.fraction >= design.low && 100 * cms.fraction <= design.high;
       verdict.replaceChildren('Published case: a 100 GeV/c track in CMS. This page estimates ', h('strong', {}, percentText(cms.fraction)),
-        `; the CMS design paper gives around ${design.low}\u2013${design.high}% (`, link(design.source, design.locator), `). ${inside ? 'The estimate lies inside it.' : 'The estimate lies outside it.'}`);
-    } else verdict.replaceChildren('You have left the published case. \u201cPublished case\u201d below the controls brings it back.');
+        `; the CMS design paper gives around ${design.low}\u2013${design.high}% (`, link(design.source, design.locator), `). ${inside ? 'The estimate lies inside it.' : 'The estimate lies outside it.'} It counts hit resolution alone, so it is a best case: the later CMS tracking paper, also from simulation, gives `,
+        h('strong', {}, `${later.percent}%`), ' (', link(later.source, '|\u03b7| < 1.4'), ').');
+    } else verdict.replaceChildren('You have left the published case. The \u201cPublished case\u201d button brings it back.');
     verdict.dataset.published = isPublishedCase(now, trackers) ? 'yes' : 'no';
-    lowNote.hidden = now.pt >= low.value;
+    lowNote.hidden = now.pt > low.value;
 
     ptRange.value = String(toStep(now.pt));
     ptRange.setAttribute('aria-valuetext', `${three(now.pt)} GeV per c`);
@@ -251,7 +253,7 @@ export async function mount(ctx) {
 
   let spoken = 0;
   function change(patch, atOnce = false) {
-    view = { ...(view || {}), ...patch };
+    view = tidy({ ...(view || {}), ...patch });
     now = stateOf(view, trackers);
     draw();
     window.clearTimeout(spoken);
@@ -297,13 +299,13 @@ export async function mount(ctx) {
   // ------------------------------------------------------------------ the method, and what is left out
   const method = h('section', { class: 'bt-method', 'aria-labelledby': 'bt-method-head' }, [
     h('h3', { id: 'bt-method-head' }, 'The method'),
-    h('p', {}, ['A field bends a charge into a circle of radius \u03c1 = pT / (0.3 B) (pT in GeV/c, B in tesla, \u03c1 in metres), so over a length \u2113 the path bows by s \u2248 0.3 B \u2113\u00b2 / (8 pT): the faster the particle, the smaller the bow. ',
+    h('p', {}, ['A field bends a charge into a circle of radius \u03c1 = pT / (0.3 B) (pT in GeV/c, B in tesla, \u03c1 in metres), so over a length \u2113 the path bows by s \u2248 0.3 B \u2113\u00b2 / (8 pT): the higher the momentum, the smaller the bow. ',
       link(data.formulas.curvature.sources[0], 'PDG review, eqs. 35.57 and 35.66'), '.']),
     h('p', {}, ['The error on the momentum is how well a circle can be fitted to the measured points: \u03b4pT / pT = \u03c1 \u00d7 \u03b4(1/\u03c1), with \u03b4(1/\u03c1) from each point\u2019s radius and resolution (PDG eq. 35.69). It grows in proportion to pT and falls as B \u2113\u00b2 grows.']),
   ]);
   const why = h('section', { class: 'bt-why', 'aria-labelledby': 'bt-why-head' }, [
     h('h3', { id: 'bt-why-head' }, 'Why ALICE can use a weak field'),
-    h('p', {}, 'ALICE has many points over a long radius, and it cares about slow particles, which a strong field would curl up before they could be measured. Try 0.2 GeV/c. Its paper says:'),
+    h('p', {}, 'ALICE has many points over a long radius, and it was built to follow particles of low momentum too, which a strong field would curl up before they could be measured. Try 0.2 GeV/c. Its paper says:'),
     ...(data.reasons || []).map((r) => h('blockquote', {}, [h('p', {}, `\u201c${r.quote}\u201d`), h('footer', {}, [link(r.sources[0], `${r.who} detector paper`), `, ${r.locator}`])])),
   ]);
   const omitted = h('section', { class: 'bt-left', 'aria-labelledby': 'bt-left-head' }, [
@@ -313,14 +315,14 @@ export async function mount(ctx) {
       'Energy loss, and the photons an electron radiates.',
       'The field is taken as uniform and along the beam. Only the track across the beam (the barrel, at right angles) is treated.',
       'Perfect alignment, every layer hit, no confusion with other tracks, and no constraint from the collision point. So the estimate is usually smaller than what the experiments report.',
-      'Points of a subsystem given only by its extent are spread evenly across it. Each silicon-strip point is given one resolution; ALICE\u2019s gas chamber values are those for a very crowded collision, taken to vary evenly with radius.',
+      'Points of a subsystem given only by its extent are spread evenly across it. Each silicon-strip point is given one resolution; ALICE\u2019s gas chamber is taken to improve evenly from its innermost to its outermost published value.',
       'Your tracker keeps the chosen layout and stretches its radii together; the hit resolutions do not change.',
       'The particle is made up, drawn crossing every layer. Its mass plays no part here.',
     ].map((words) => h('li', {}, words))),
   ]);
 
   const root = h('div', { class: 'bt-page' }, [
-    h('p', { class: 'bt-intro' }, 'A magnet measures momentum by bending: the faster the particle, the straighter its track. Change the momentum, then the field and the size of your own tracker.'),
+    h('p', { class: 'bt-intro' }, 'A magnet measures momentum by bending: the higher the momentum, the straighter the track. Change the momentum, then the field and the size of your own tracker.'),
     verdict,
     controls, lowNote,
     h('div', { class: 'bt-panels' }, panels.map((p) => p.figure)),
@@ -343,7 +345,7 @@ export async function mount(ctx) {
         ...(g.ramp ? [sourced(`${g.name}, resolution innermost`, g.ramp.inner), sourced(`${g.name}, resolution outermost`, g.ramp.outer)] : []),
         ...(g.count_source ? [sourced(`${g.name}, points`, g.count_source)] : []),
       ]),
-      ...det.published.flatMap((row) => ['low', 'high', 'value', 'a', 'b'].filter((key) => row[key]).slice(0, 1).map((key) => sourced(`Published resolution (${row.words})`, row[key]))),
+      ...det.published.flatMap((row) => ['low', 'high', 'value', 'a', 'b'].filter((key) => row[key]).map((key) => sourced(`Published resolution (${row.words})`, row[key]))),
     ])])),
   );
 

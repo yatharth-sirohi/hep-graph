@@ -993,7 +993,8 @@ points. A group places them by `radii` (one each) or by a `span` of two radii an
 a count, and gives their hit resolutions as runs `sigma: [{n, value}]`, inner to
 outer, or a `ramp: {n, inner, outer}` that varies evenly with radius; a
 `count_source` is the printed count. `published` rows are momentum resolutions:
-`range` (`momentum`, `low`, `high`), `value` (`momentum`, `value`) or `design`
+`range` (`momentum`, `low`, `high`), `value` (`momentum`, `value`, and
+`momentum_from` where one figure holds over a range up to `momentum`) or `design`
 (`a` per GeV/c and `b`, added in quadrature). A field or radius a layer model
 (A32) already holds is not typed again: `{"from_model": "<slug>", "field": "<id>"}`
 or `{"from_model": "<slug>", "layer": "<id>", "dim": "<key>"}` stands for that

@@ -2300,6 +2300,8 @@ def _bend(record: dict, models: dict) -> tuple[_Reader, dict]:
                 continue
             if row['kind'] != 'design':
                 _bend_quantity(reader, row, 'momentum', (*here, 'momentum'), 'energy', ('GeV',), models)
+                if 'momentum_from' in row:                           # the figure holds from here up to `momentum`
+                    _bend_quantity(reader, row, 'momentum_from', (*here, 'momentum_from'), 'energy', ('GeV',), models)
             for key in keys:
                 _bend_quantity(reader, row, key, (*here, key), 'fraction', ('%',), models)
     return reader, built

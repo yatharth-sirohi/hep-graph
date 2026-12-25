@@ -20,8 +20,8 @@
 .bt-panel[data-panel="yours"] { border-color: var(--teal); }
 .bt-svg { display: block; width: 100%; height: auto; }
 .bt-svg text { fill: currentColor; font-family: var(--font-ui); }
-.bt-svg .bt-head { font-size: 14px; font-weight: 700; }
-.bt-svg .bt-note { font-size: 13px; fill: var(--amber); }
+.bt-svg .bt-head { font-size: 17px; font-weight: 700; }
+.bt-svg .bt-note { font-size: 16px; fill: var(--amber); }
 .bt-edge { fill: none; stroke: currentColor; stroke-width: 1.5; opacity: 0.55; }
 .bt-inner { stroke-dasharray: 2 2; }
 .bt-beam { fill: currentColor; }
@@ -33,7 +33,7 @@
 .bt-words dl { margin: var(--space-2) 0 0; }
 .bt-words dl div { display: flex; justify-content: space-between; gap: var(--space-2); border-bottom: 1px solid var(--line); padding: 2px 0; }
 .bt-words dt { color: var(--muted); font-size: var(--text-sm); }
-.bt-words dd { margin: 0; font-weight: 700; text-align: right; }
+.bt-words dd { margin: 0; font-weight: 700; text-align: right; white-space: nowrap; }
 .bt-published { margin: var(--space-2) 0 0; padding: 0; list-style: none; font-size: var(--text-sm); }
 .bt-published li + li { margin-top: var(--space-1); }
 .bt-published li[data-here="no"] { color: var(--muted); }

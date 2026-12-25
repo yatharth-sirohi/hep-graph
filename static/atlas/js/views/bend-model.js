@@ -126,9 +126,11 @@ export function publishedAt(det, pt) {
       return { id: row.id, row, pt, here: true, percent: Math.hypot(row.a.value * pt, row.b.value) };
     }
     const at = row.momentum.value;
+    const from = row.momentum_from?.value ?? at;
+    const here = near(pt, at) || (pt >= from && pt <= at);
     return row.kind === 'range'
-      ? { id: row.id, row, pt: at, here: near(pt, at), low: row.low.value, high: row.high.value }
-      : { id: row.id, row, pt: at, here: near(pt, at), percent: row.value.value };
+      ? { id: row.id, row, pt: at, here, low: row.low.value, high: row.high.value }
+      : { id: row.id, row, pt: at, from, here, percent: row.value.value };
   });
 }
 
@@ -158,6 +160,12 @@ export function stateOf(view, trackers) {
     field: clamp(view?.b, 0, FIELD_MAX) ?? base.field,
     outer: clamp(view?.r, OUTER_MIN, OUTER_MAX) ?? Number(base.outer.toPrecision(3)),
   };
+}
+
+/** What the visitor set, made fit for the address: inside the ranges, three decimals at most. */
+export function tidy(view) {
+  const fit = (v, lo, hi) => (Number.isFinite(v) ? Number(Math.min(hi, Math.max(lo, v)).toFixed(3)) : null);
+  return { ...view, pt: fit(view.pt, PT_MIN, PT_MAX), b: fit(view.b, 0, FIELD_MAX), r: fit(view.r, OUTER_MIN, OUTER_MAX) };
 }
 
 /** Is `state` the published case: CMS as built, at the momentum its design paper quotes? */
@@ -201,7 +209,7 @@ export function sourcedValues(data) {
       add(`${group.name}: points on a track`, group.count_source, det.name);
     }
     for (const row of det.published || []) {
-      for (const key of ['momentum', 'low', 'high', 'value', 'a', 'b']) add(`published momentum resolution (${row.words}): ${key}`, row[key], det.name);
+      for (const key of ['momentum_from', 'momentum', 'low', 'high', 'value', 'a', 'b']) add(`published momentum resolution (${row.words}): ${key}`, row[key], det.name);
     }
   }
   for (const reason of data.reasons || []) add('why this field', reason, reason.who);

@@ -223,7 +223,7 @@
           "words": "Design paper, simulated single muons, |η| up to about 1.6"
         },
         {
-          "id": "measured",
+          "id": "tracking",
           "kind": "value",
           "momentum": {
             "confidence": "verified",
@@ -243,6 +243,7 @@
             "dimension": "fraction",
             "display": "2.8%",
             "locator": "abstract",
+            "note": "From simulation: section 5.2.1, \"Results from simulation of isolated particles\", and Figure 14.",
             "quote": "the resolutions are approximately 2.8% in pT",
             "sources": [
               "src:cms-tracker-performance-arxiv-2014"
@@ -251,7 +252,51 @@
             "value": 2.8,
             "verified_at": "2026-12-22"
           },
-          "words": "Tracking paper, isolated muons, |η| < 1.4"
+          "words": "Tracking paper, simulated isolated muons, |η| < 1.4"
+        },
+        {
+          "id": "slow",
+          "kind": "value",
+          "momentum": {
+            "confidence": "verified",
+            "dimension": "energy",
+            "display": "10 GeV/c",
+            "locator": "arXiv:1405.6569, summary and conclusions",
+            "quote": "In the central region, tracks with 1 < pT < 10 GeV have a resolution in pT of approximately 1.5%.",
+            "sources": [
+              "src:cms-tracker-performance-arxiv-2014"
+            ],
+            "unit": "GeV",
+            "value": 10,
+            "verified_at": "2026-12-22"
+          },
+          "momentum_from": {
+            "confidence": "verified",
+            "dimension": "energy",
+            "display": "1 GeV/c",
+            "locator": "arXiv:1405.6569, summary and conclusions",
+            "quote": "In the central region, tracks with 1 < pT < 10 GeV have a resolution in pT of approximately 1.5%.",
+            "sources": [
+              "src:cms-tracker-performance-arxiv-2014"
+            ],
+            "unit": "GeV",
+            "value": 1,
+            "verified_at": "2026-12-22"
+          },
+          "value": {
+            "confidence": "verified",
+            "dimension": "fraction",
+            "display": "1.5%",
+            "locator": "arXiv:1405.6569, summary and conclusions",
+            "quote": "In the central region, tracks with 1 < pT < 10 GeV have a resolution in pT of approximately 1.5%.",
+            "sources": [
+              "src:cms-tracker-performance-arxiv-2014"
+            ],
+            "unit": "%",
+            "value": 1.5,
+            "verified_at": "2026-12-22"
+          },
+          "words": "Tracking paper, simulated collisions, central region"
         }
       ]
     },
@@ -449,7 +494,7 @@
           },
           "id": "design",
           "kind": "design",
-          "words": "Design goal of the inner detector: 0.05% × pT added in quadrature to 1%"
+          "words": "Design goal of the inner detector, |η| up to 2.5: 0.05% × pT added in quadrature to 1%"
         }
       ]
     },
@@ -553,7 +598,7 @@
             "confidence": "verified",
             "dimension": "count",
             "display": "159",
-            "locator": "section 5",
+            "locator": "section 6.2",
             "quote": "The TPC readout chambers have 159 tangential pad rows",
             "sources": [
               "src:alice-performance-arxiv-2014"
@@ -569,9 +614,8 @@
               "confidence": "verified",
               "dimension": "length",
               "display": "1100 µm",
-              "locator": "Table 3.12",
-              "note": "The table gives this for a very crowded collision (dN/dy = 8000); in quieter ones the chamber does better.",
-              "quote": "Position resolution (σ ) in rϕ in z dE/dx resolution, isolated tracks dN/dy = 8000 1100 to 800 µm inner / outer radii",
+              "locator": "Table 3.12, row \"Position resolution (σ) in rϕ\"",
+              "quote": "1100 to 800 µm inner / outer radii",
               "sources": [
                 "src:colliders-lhc-alice-detector-jinst-2008"
               ],
@@ -584,7 +628,7 @@
               "confidence": "verified",
               "dimension": "length",
               "display": "800 µm",
-              "locator": "Table 3.12",
+              "locator": "Table 3.12, row \"Position resolution (σ) in rϕ\"",
               "quote": "1100 to 800 µm inner / outer radii",
               "sources": [
                 "src:colliders-lhc-alice-detector-jinst-2008"
@@ -640,7 +684,7 @@
             "value": 1.5,
             "verified_at": "2026-12-22"
           },
-          "words": "Performance paper, achieved, silicon and TPC together"
+          "words": "Performance paper, achieved in the barrel, silicon and TPC together"
         },
         {
           "id": "thirty",
@@ -671,7 +715,7 @@
             "value": 2.5,
             "verified_at": "2026-12-22"
           },
-          "words": "Performance paper, achieved, silicon and TPC together"
+          "words": "Performance paper, achieved in the barrel, silicon and TPC together"
         }
       ]
     }

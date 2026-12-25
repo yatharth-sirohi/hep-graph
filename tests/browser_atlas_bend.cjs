@@ -63,7 +63,7 @@ const ROUTE = '/atlas/view/bend';
     const page = await open();
     assert.equal(await query(page), '');
     assert.equal(await page.locator('#bt-verdict').getAttribute('data-published'), 'yes');
-    assert.match(await page.locator('#bt-verdict').innerText(), /estimates 1\.3%.*1\u20132%.*inside/);
+    assert.match(await page.locator('#bt-verdict').innerText(), /estimates 1\.3%.*1\u20132%.*inside.*best case.*2\.8%/);
     assert.equal(await cell(page, 'cms', 'bow'), '1.77 mm');
     assert.equal(await cell(page, 'cms', 'rho'), '87.7 m');
     assert.equal(await page.locator('#bt-table tbody tr').count(), 4);
@@ -80,7 +80,7 @@ const ROUTE = '/atlas/view/bend';
     assert.equal(await value(page, '#bt-pt-box'), '0.2');
     assert.equal(await cell(page, 'cms', 'resolution'), 'no estimate');
     assert.equal(await page.locator('#bt-low').isVisible(), true);
-    assert.match(await page.locator('#bt-low').innerText(), /Below about 10 GeV\/c/);
+    assert.match(await page.locator('#bt-low').innerText(), /Up to about 10 GeV\/c/);
     await page.locator('#bt-pt-box').focus();
     await page.keyboard.press('Control+a');
     await page.keyboard.type('10');
@@ -117,6 +117,18 @@ const ROUTE = '/atlas/view/bend';
     await page.locator('#bt-table tbody tr').first().waitFor();
     assert.equal(await value(page, '#bt-outer'), '2');
     assert.equal(await query(page), 'bt1=30&bt2=-1&bt3=alice&bt4=1&bt5=2');
+  });
+
+  await record('what is typed is kept in range, and its address opens the same page', async (open) => {
+    const page = await open();
+    for (const [typed, kept] of [['12.34567', '12.346'], ['99999', '1000'], ['0', '0.2']]) {
+      await page.locator('#bt-pt-box').fill(typed);
+      await page.locator('#bt-pt-box').blur();
+      await waitQuery(page, `bt1=${kept}`);
+      await page.reload();
+      await page.locator('#bt-table tbody tr').first().waitFor();
+      assert.equal(await value(page, '#bt-pt-box'), kept);
+    }
   });
 
   await record('download the numbers: the rows, the sources and BibTeX', async (open) => {

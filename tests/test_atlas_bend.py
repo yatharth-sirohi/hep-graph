@@ -63,6 +63,8 @@ console.log(JSON.stringify({
   grow: [m.enlargement([0.0018, 0.0011], 2.466), m.enlargement([1], 2), m.enlargement([0, null], 2)],
   start, wild, published: [m.isPublishedCase(start, trackers), m.isPublishedCase({ ...start, pt: 50 }, trackers),
     m.isPublishedCase({ ...start, field: 2 }, trackers)],
+  slowAt: [0.5, 1, 5, 10, 12].map((pt) => m.publishedAt(data.detectors[0], pt)[2].here),
+  tidy: [m.tidy({ pt: 12.34567 }).pt, m.tidy({ pt: 99999 }).pt, m.tidy({ pt: 0 }).pt, m.tidy({ pt: null }).pt],
   atlasAt100: m.publishedAt(data.detectors[1], 100)[0].percent,
   alice: at(2, {}), aliceAt: m.publishedAt(data.detectors[2], 30).map((p) => p.here),
   header: m.CSV_HEADER, rows: m.csvRows(start, results, data, { byId: {} }), ids: m.sourceIds(data),
@@ -130,11 +132,14 @@ def test_the_published_case_reproduces_the_published_range(out: dict, bundle: di
     # ALICE and ATLAS: the estimate counts hit resolution only, so it lies below what is published.
     assert 100 * out["atlas"]["fraction"] < out["atlasAt100"] == pytest.approx(math.hypot(5, 1))
     assert out["aliceAt"] == [False, True]
+    assert out["slowAt"] == [False, True, True, True, False], "CMS prints one figure for 1 to 10 GeV/c"
+    assert bundle["detectors"][0]["published"][1]["value"]["value"] > 100 * out["cms"]["fraction"]
 
 
 def test_inputs_from_an_address_are_kept_in_range(out: dict) -> None:
     wild = out["wild"]
     assert (wild["pt"], wild["charge"], wild["det"], wild["field"], wild["outer"]) == (1000, -1, "cms", 0, 4)
+    assert out["tidy"] == [12.346, 1000, 0.2, None], "what the address can hold and state.js reads back"
 
 
 def test_every_field_and_radius_is_the_models_own(bundle: dict) -> None:
