@@ -148,6 +148,17 @@ export const PLOTS = {
     ],
     aliases: ['sterile neutrino', 'fourth neutrino', '3+1', 'reactor anomaly'],
   },
+  'muon-to-e-gamma': {
+    slug: 'muon-to-e-gamma',
+    title: 'A muon into an electron and a photon?',
+    panels: [
+      { id: 'main', title: 'Limit on the decay' },
+    ],
+    topics: [
+      { topic_id: 'topic:lepton-flavor-violation', panel: 'main' },
+    ],
+    aliases: ['mu to e gamma', 'muon to electron photon', 'lepton flavour violation', 'MEG'],
+  },
   'wimp-si': {
     slug: 'wimp-si',
     title: 'How far have dark matter searches ruled out WIMPs?',

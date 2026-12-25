@@ -1,0 +1,49 @@
+{
+  "date": "2013-03-04",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1303.0754, submission history",
+  "date_quote": "Submitted on 4 Mar 2013 (v1)",
+  "experiment_id": "experiment:meg",
+  "experiment_name": null,
+  "label": "MEG, data of 2009 to 2011 (2013)",
+  "paper": {
+    "arxiv": "1303.0754",
+    "doi": null,
+    "journal": null,
+    "title": "New constraint on the existence of the mu+-> e+ gamma decay"
+  },
+  "plot": "muon-to-e-gamma",
+  "points": [
+    {
+      "as_written": "5.7 \\times 10^-13",
+      "confidence": "verified",
+      "key": "br",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1303.0754, abstract",
+      "note": "The listing prints the values and the names in separate columns, in the same order.",
+      "panel": "main",
+      "quote": "yield a new upper limit on the branching ratio of this decay of 5.7 \\times 10^-13 (90% confidence level)",
+      "series": "meg",
+      "side": "upper",
+      "superseded_by": "meg-2016-muon-egamma",
+      "unit": "",
+      "value": 5.7e-13,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MEG 2013",
+  "slug": "meg-2013-muon-egamma",
+  "sources": [
+    "src:plots-meg-2013"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

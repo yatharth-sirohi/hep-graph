@@ -86,7 +86,7 @@ def test_shipped_plots_validate(atlas):
     assert findings(atlas) == []
     assert sorted(atlas.plots) == sorted([
         "neutrino-mixing", "double-beta-decay", "proton-decay", "axion-coupling", "neutrino-mass",
-        "muon-g-2", "higgs-mass", "w-mass", "rare-kaon-decays", "sterile-neutrinos", "wimp-si"])
+        "muon-g-2", "higgs-mass", "w-mass", "rare-kaon-decays", "sterile-neutrinos", "wimp-si", "muon-to-e-gamma"])
     assert {DAYA, KAMLAND, PROSPECT} <= set(atlas.measurements)
 
 
@@ -124,12 +124,13 @@ MINIMUM = {
     "muon-g-2": {"value": 12, "precision": 12},
     "higgs-mass": {"main": 14},
     "w-mass": {"main": 20, "first": 8},
+    "muon-to-e-gamma": {"main": 12},
     "rare-kaon-decays": {"charged": 10, "neutral": 13},
     "sterile-neutrinos": {"electron": 12, "appearance": 19, "muon": 11},
 }
 
 
-def test_the_ten_plots_are_published(atlas):
+def test_the_plots_are_published(atlas):
     for slug, panels in MINIMUM.items():
         plot = atlas.plots[slug]
         assert plot["status"] == "published", slug
@@ -814,3 +815,19 @@ def test_a_doi_with_a_space_is_refused_and_none_is_shipped():
         assert not doi or " " not in doi.strip(), path.name
     source = (ROOT / "hepgraph" / "atlas" / "validate.py").read_text(encoding="utf-8")
     assert "'source-doi-space'" in source
+
+
+def test_the_muon_decay_search_reads_as_the_papers_do(atlas):
+    """Limits on a muon turning into an electron and a photon: all upper limits on one fraction,
+    the newest MEG II limit the tightest, and each replaced result pointing at a later one."""
+    files = {slug: r for slug, r in atlas.measurements.items() if r["plot"] == "muon-to-e-gamma"}
+    points = [(r, p) for r in files.values() for p in r["points"]]
+    assert all(p["kind"] == "limit" and p["side"] == "upper" and p["level"]["value"] == 0.9 for _, p in points)
+    assert min(p["value"] for _, p in points) == files["meg-ii-2025-muon-egamma"]["points"][0]["value"] == 1.5e-13
+    # the listing prints its column in units of 1e-11: the stored number is the fraction itself
+    assert files["crystal-box-1988-muon-egamma"]["points"][0]["value"] == pytest.approx(4.9e-11)
+    replaced = {(slug, p["series"]) for slug, r in files.items() for p in r["points"]
+                if plots.successor(r, p, atlas.measurements)}
+    assert replaced == {("meg-2009-muon-egamma", "meg"), ("meg-2011-muon-egamma", "meg"),
+                        ("meg-2013-muon-egamma", "meg"), ("meg-ii-2023-muon-egamma", "meg-ii"),
+                        ("meg-ii-2023-muon-egamma", "combination")}

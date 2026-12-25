@@ -1,0 +1,72 @@
+{
+  "date": "2023-10-19",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2310.12614, submission history",
+  "date_quote": "Submitted on 19 Oct 2023 (v1)",
+  "experiment_id": "experiment:meg-ii",
+  "experiment_name": null,
+  "label": "MEG II, first run (2023)",
+  "paper": {
+    "arxiv": "2310.12614",
+    "doi": null,
+    "journal": null,
+    "title": "A search for $\\mu^+\\to e^+\\gamma$ with the first dataset of the MEG II experiment"
+  },
+  "plot": "muon-to-e-gamma",
+  "points": [
+    {
+      "as_written": "7.5 \\times 10^{-13}",
+      "confidence": "verified",
+      "key": "br",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2310.12614, abstract",
+      "note": "The listing prints the values and the names in separate columns, in the same order.",
+      "panel": "main",
+      "quote": "yielding an upper limit on the branching ratio of B($μ^+\\to e^+γ$) < $7.5 \\times 10^{-13}$ (90% C.L.)",
+      "series": "meg-ii",
+      "side": "upper",
+      "superseded_by": "meg-ii-2025-muon-egamma",
+      "unit": "",
+      "value": 7.5e-13,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "3.1 \\times 10^{-13}",
+      "confidence": "verified",
+      "definition": "combination of the MEG II first run with MEG",
+      "key": "br-with-meg",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2310.12614, abstract",
+      "note": "The listing prints the values and the names in separate columns, in the same order.",
+      "panel": "main",
+      "quote": "The combination of this result and the limit obtained by MEG gives B($μ^+\\to e^+γ$) < $3.1 \\times 10^{-13}$ (90% C.L.)",
+      "series": "combination",
+      "side": "upper",
+      "superseded_by": "meg-ii-2025-muon-egamma#meg-ii",
+      "tag": "with MEG",
+      "unit": "",
+      "value": 3.1e-13,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:meg-ii-mu-to-e-gamma-limit-2024",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MEG II 2023",
+  "slug": "meg-ii-2023-muon-egamma",
+  "sources": [
+    "src:muons-arxiv-2310-12614"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

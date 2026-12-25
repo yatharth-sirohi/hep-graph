@@ -1,0 +1,55 @@
+{
+  "date": "1988-10-01",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevD.38.2077, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1988,10,1]]",
+  "experiment_id": null,
+  "experiment_name": "Crystal Box",
+  "label": "Crystal Box at LAMPF (1988)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevD.38.2077",
+    "journal": "Physical Review D 38 2077-2101 (1988)",
+    "title": "Search for rare muon decays with the Crystal Box detector"
+  },
+  "plot": "muon-to-e-gamma",
+  "points": [
+    {
+      "as_written": "4.9",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e-11
+        },
+        "note": "The listing gives the column in units of 10⁻¹¹.",
+        "rule": "scale"
+      },
+      "key": "br",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "Particle Data Group 2024 muon listing, table Γ(e−γ)/Γtotal, row BOLTON 88",
+      "note": "The listing prints the values and the names in separate columns, in the same order.",
+      "panel": "main",
+      "quote": "Γ e − γ /Γtotal ... VALUE (units 10−11 )\n\nCL%\n\nDOCUMENT ID ... < 4.9\n<100\n< 17\n<100\n\n90\n90\n90\n90\n90 ... BOLTON\nAZUELOS\nKINNISON\nSCHAAF",
+      "series": "early",
+      "side": "upper",
+      "unit": "",
+      "value": 4.9e-11,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Crystal Box 1988",
+  "slug": "crystal-box-1988-muon-egamma",
+  "sources": [
+    "src:plots-pdg-muon-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,55 @@
+{
+  "date": "1982-06-01",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevD.25.2846, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1982,6,1]]",
+  "experiment_id": null,
+  "experiment_name": "LAMPF muon decay search",
+  "label": "Search at LAMPF (1982)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevD.25.2846",
+    "journal": "Physical Review D 25 2846-2868 (1982)",
+    "title": "Search for     μ    +     →     e    +     γ"
+  },
+  "plot": "muon-to-e-gamma",
+  "points": [
+    {
+      "as_written": "17",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e-11
+        },
+        "note": "The listing gives the column in units of 10⁻¹¹.",
+        "rule": "scale"
+      },
+      "key": "br",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "Particle Data Group 2024 muon listing, table Γ(e−γ)/Γtotal, row KINNISON 82",
+      "note": "The listing prints the values and the names in separate columns, in the same order.",
+      "panel": "main",
+      "quote": "Γ e − γ /Γtotal ... VALUE (units 10−11 )\n\nCL%\n\nDOCUMENT ID ... < 4.9\n<100\n< 17\n<100\n\n90\n90\n90\n90\n90 ... BOLTON\nAZUELOS\nKINNISON\nSCHAAF",
+      "series": "early",
+      "side": "upper",
+      "unit": "",
+      "value": 1.7e-10,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LAMPF 1982",
+  "slug": "lampf-1982-muon-egamma",
+  "sources": [
+    "src:plots-pdg-muon-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

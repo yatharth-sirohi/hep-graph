@@ -1,0 +1,55 @@
+{
+  "date": "1983-07-18",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.51.164, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1983,7,18]]",
+  "experiment_id": null,
+  "experiment_name": "TRIUMF muon decay search",
+  "label": "Search at TRIUMF (1983)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.51.164",
+    "journal": "Physical Review Letters 51 164-167 (1983)",
+    "title": "New Upper Limit on the Decay  μ  →  e  γ  γ"
+  },
+  "plot": "muon-to-e-gamma",
+  "points": [
+    {
+      "as_written": "100",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e-11
+        },
+        "note": "The listing gives the column in units of 10⁻¹¹.",
+        "rule": "scale"
+      },
+      "key": "br",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "Particle Data Group 2024 muon listing, table Γ(e−γ)/Γtotal, row AZUELOS 83",
+      "note": "The listing prints the values and the names in separate columns, in the same order. The limit comes from a paper whose main subject is the decay to an electron and two photons.",
+      "panel": "main",
+      "quote": "Γ e − γ /Γtotal ... VALUE (units 10−11 )\n\nCL%\n\nDOCUMENT ID ... < 4.9\n<100\n< 17\n<100\n\n90\n90\n90\n90\n90 ... BOLTON\nAZUELOS\nKINNISON\nSCHAAF",
+      "series": "early",
+      "side": "upper",
+      "unit": "",
+      "value": 1e-09,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "TRIUMF 1983",
+  "slug": "triumf-1983-muon-egamma",
+  "sources": [
+    "src:plots-pdg-muon-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
