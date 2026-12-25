@@ -892,6 +892,24 @@ function viewLinkLine(links) {
   ]);
 }
 
+// "Why each neutrino experiment sits where it does" (js/views/baseline.js): a link from the panel of
+// an experiment on its chart, opening on it. The map is fetched only for neutrino experiments.
+const NEUTRINO_TOPICS = ['topic:neutrino-oscillations', 'topic:sterile-neutrinos', 'topic:reactor-neutrinos'];
+async function baselineLinkLine(exp) {
+  if (exp.kind !== 'accelerator_neutrino' && !(exp.topic_ids || []).some((t) => NEUTRINO_TOPICS.includes(t))) return null;
+  const map = await loader.getBaselineMap().catch(() => null); // older data has none: no link
+  const row = map?.experiments.find((e) => e.id === exp.id);
+  if (!row) return null;
+  const route = { type: 'view', slug: 'baseline' };
+  const a = h('a', { href: routeHref(route, { le5: row.slug }), class: 'entity-link' }, 'Why it sits where it does');
+  a.addEventListener('click', (event) => {
+    if (!isPlainClick(event)) return;
+    event.preventDefault();
+    CALLBACKS.navigate({ entity: route, baseline: { exp: row.slug } });
+  });
+  return h('p', { class: 'baseline-link' }, ['Distance and energy: ', a]);
+}
+
 // ---- distance between an experiment's sites ------------------------------
 // formatDistance/compassPoint mirror the local map view's own "off-campus
 // destination" rows (which compute the same great-circle figures with the same
@@ -1042,6 +1060,8 @@ async function renderExperiment(id, timelineState) {
 
   const experimentBeamRows = rowsForExperiment(ATLAS, exp);
   if (experimentBeamRows.length) frag.appendChild(beamSectionLinkLine(experimentBeamRows));
+  const baselineLine = await baselineLinkLine(exp);
+  if (baselineLine) frag.appendChild(baselineLine);
   // "Add to compare": the tray of research/compare-tray.js, up to four experiments.
   frag.appendChild(compareControl(exp, CALLBACKS.navigate));
   const experimentLimits = viewLinkLine([

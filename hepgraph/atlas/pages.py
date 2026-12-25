@@ -112,6 +112,9 @@ VIEW_PAGES = {
                          'The 1983 discovery: a handful of events on almost no background, made-up and as published.'),
     'view/discovery/w': ('Watch a discovery grow: the W boson',
                          'The 1983 discovery: single electrons with missing energy, made-up and as published.'),
+    'view/baseline': ('Why each neutrino experiment sits where it does',
+                      'Distance against neutrino energy: change the distance, energy or mass splitting and see where '
+                      'reactor and beam experiments stand.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
     **{f'view/agree/{path}': (f'Do these measurements agree? {what}',  # the words of the plot's record, as registry.js

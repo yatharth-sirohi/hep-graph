@@ -19,6 +19,7 @@ export const ACTIVITY_ROWS = [
   { slug: 'error-budget', title: 'What the plus-or-minus is made of', lead: 'Split published error bars into statistical and systematic parts, and add data.', href: '/atlas/view/error-budget/higgs-mass' },
   { slug: 'set-limit', title: 'Set a proton-lifetime limit', lead: 'Choose how long to watch for proton decay and see the limit that follows.', href: '/atlas/view/set-limit' },
   { slug: 'kit', title: 'Seminar kit', lead: 'Collect plots, pictures and numbers for one talk, with their references.', href: '/atlas/view/kit' },
+  { slug: 'baseline', title: 'Place a neutrino detector', lead: 'Change the distance, energy or mass splitting and see why each neutrino experiment sits where it does.', href: '/atlas/view/baseline' },
   { slug: 'sees', title: 'What the detector sees', lead: 'Watch a made-up particle light up the sensors of a real detector.', href: '/atlas/view/sees/super-kamiokande' },
   { slug: 'agree', title: 'Do these measurements agree?', lead: 'Tick published results, average them and see how far each one sits from the rest.', href: '/atlas/view/agree/w-mass' },
 ];
@@ -39,4 +40,5 @@ export const ACTIVITY_WORDS = {
   agree: ['combine measurements', 'weighted average', 'chi-square', 'tension between measurements'],
   frontier: ['next generation', 'projected sensitivity', 'future experiments'],
   kit: ['my talk', 'slides for a talk', 'BibTeX for a talk'],
+  baseline: ['neutrino baselines', 'why is JUNO 53 km away', 'neutrino oscillation distance'],
 };

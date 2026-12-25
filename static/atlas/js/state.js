@@ -193,6 +193,24 @@ function writeFrontier(params, view) {
   if (view.regime === 'bg') params.set('nx2', 'bg');
   if (view.k > 1) params.set('nx3', String(view.k));
 }
+// ---- where neutrino experiments sit (views/baseline.js): `le1` the mass splitting in eV^2, `le2` the
+// distance in km, `le3` the energy in MeV, `le4` sin^2 2theta, `le5` the experiment started from.
+const onBaseline = (entity) => entity?.type === 'view' && /^baseline\/?$/.test(String(entity.slug));
+const BASELINE_PARAMS = [['le1', 'dm2'], ['le2', 'L'], ['le3', 'E'], ['le4', 's2']];
+function parseBaseline(params) {
+  const view = {};
+  for (const [k, name] of BASELINE_PARAMS) {
+    const value = parseFloat(params.get(k));
+    if (Number.isFinite(value) && value > 0) view[name] = value;
+  }
+  if (/^[a-z0-9-]{1,60}$/.test(params.get('le5') || '')) view.exp = params.get('le5');
+  return Object.keys(view).length ? view : null;
+}
+function writeBaseline(params, view) {
+  if (!view) return;
+  for (const [k, name] of BASELINE_PARAMS) if (view[name] != null) params.set(k, String(view[name]));
+  if (view.exp) params.set('le5', view.exp);
+}
 // ---- two detectors in one room (views/room.js): `ml` (<detector>/<part>) and `mc` ----
 const onRoom = (entity) => entity?.type === 'view' && /^room(\/|$)/.test(String(entity.slug));
 // ---- room -- end --------------------------------------------------------------
@@ -316,6 +334,7 @@ function parseSearch(search) {
     agreeView: parseAgree(params),
     frontier: parseFrontier(params),
     kit: parseKit(params),
+    baseline: parseBaseline(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -488,6 +507,7 @@ function buildURL(state) {
   if (onSetLimit(state.entity)) for (const [k, name] of SET_LIMIT_PARAMS) if (state.setLimit?.[name] != null) params.set(k, state.setLimit[name]);
   if (onAgree(state.entity)) for (const k of AGREE_PARAMS) if (state.agreeView?.[k] != null) params.set(k, state.agreeView[k]);
   if (onFrontier(state.entity)) writeFrontier(params, state.frontier);
+  if (onBaseline(state.entity)) writeBaseline(params, state.baseline);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -554,6 +574,7 @@ export function navigate(patch, { replace = false } = {}) {
   if ('entity' in patch && !('agreeView' in patch) && previousEntity?.slug !== current.entity?.slug) current.agreeView = null;
   if (!onFrontier(current.entity)) current.frontier = null;
   if ('entity' in patch && !('discovery' in patch) && previousEntity?.slug !== current.entity?.slug) current.discovery = null;
+  if (!onBaseline(current.entity)) current.baseline = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   if ('entity' in patch && !('kit' in patch) && previousEntity?.slug !== current.entity?.slug) current.kit = null;
@@ -639,7 +660,8 @@ export function patchFromLink(href) {
     ['od1', 'findView'], ['od2', 'findView'], ['od3', 'findView'], ['od4', 'findView'], ['od5', 'findView'], ['od6', 'findView'],
     ...SET_LIMIT_PARAMS.map(([param]) => [param, 'setLimit']),
     ['ag1', 'agreeView'], ['ag2', 'agreeView'], ['ag3', 'agreeView'], ['ag4', 'agreeView'],
-    ['nx1', 'frontier'], ['nx2', 'frontier'], ['nx3', 'frontier'], ['kt1', 'kit'], ['kt2', 'kit']];
+    ['nx1', 'frontier'], ['nx2', 'frontier'], ['nx3', 'frontier'], ['kt1', 'kit'], ['kt2', 'kit'],
+    ['le1', 'baseline'], ['le2', 'baseline'], ['le3', 'baseline'], ['le4', 'baseline'], ['le5', 'baseline']];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }

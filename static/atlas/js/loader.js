@@ -390,7 +390,7 @@ export async function getModel(slug) {
     'supernova-1987a', 'one-second', 'error-budget', 'find-particle', 'set-limit', 'agree',
     'frontier', 'discovery-z', 'discovery-w', 'discovery-top', 'discovery-oscillation',
     'seminar-kits'
-  ].includes(slug)
+  , 'baseline-map'].includes(slug)
       || slug.startsWith('fire-') || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
   }
@@ -475,6 +475,12 @@ export async function getFrontier() {
 export async function getKits() {
   if (!(await isBundleListed('models/seminar-kits.json'))) return { kits: [] };
   return fetchJSON('models/seminar-kits.json');
+}
+
+// ---- where neutrino experiments sit (views/baseline.js): sourced distances and energies.
+export async function getBaselineMap() {
+  if (!(await isBundleListed('models/baseline-map.json'))) throw new Error('this Atlas data has no neutrino distances');
+  return fetchJSON('models/baseline-map.json');
 }
 
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------

@@ -348,6 +348,7 @@ export function createOscillationLab(ctx, row) {
   });
   const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(draw);
   observer?.observe(plot);
+  root.append(el('p', {}, el('a', { href: '/atlas/view/baseline' }, 'Why each neutrino experiment sits where it does, on one chart.')));
   render();
   return { element:root, exportFigure,
     update(next) {

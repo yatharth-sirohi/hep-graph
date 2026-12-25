@@ -669,6 +669,10 @@ authored. Its events are not a bundle: `events.path` names
 `static/atlas/events/*.bin.gz` (layout in `scripts/atlas_dimuon.py`), which only
 `/atlas/view/find-particle` fetches and unpacks.
 
+`models/baseline-map.json` (A44, `baseline_map.py`) is
+`data/atlas/models/baseline-map.json` as authored, read by `views/baseline.js`;
+it is not in `models/index.json`.
+
 `models/powers-of-ten.json` (A34, `scale_stops.py`) is the lazy bundle of
 `/atlas/view/powers`: `person: {m}`, `detector_slug`, `cavern` (`name` and
 `length`/`width`/`height`), `ring` (`name`, `site`, `circumference`, `outline` as
