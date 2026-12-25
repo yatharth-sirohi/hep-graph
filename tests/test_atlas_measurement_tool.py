@@ -472,6 +472,19 @@ def test_a_paper_with_only_a_doi(cache, data, tmp_path, capsys):
     assert am.main(["sheet", "neutrino-mixing", "daya-bay-1998-mixing", "--data", str(data)]) == 0
 
 
+def test_a_title_the_listing_garbles_is_kept_as_given(cache, data, tmp_path, capsys):
+    garbled = DAYA_TITLE[:1] + "\ufffd" + DAYA_TITLE[2:]       # a letter lost in the listing's encoding
+    message = {"title": [garbled], "published-print": {"date-parts": [[1998, 9]]}}
+    cache_page(cache, CROSSREF, json.dumps({"message": message}, separators=(",", ":")), "application/json")
+    cache_page(cache, "https://doi.org/10.1103/other.1", DAYA_PAPER, "text/plain")
+    spec = daya_spec(locator="doi:10.1103/other.1, abstract")
+    del spec["arxiv"]
+    spec.update(slug="daya-bay-1998-mixing", doi="10.1103/other.1", title=DAYA_TITLE)
+    assert run_import(tmp_path, data, spec) == 0, capsys.readouterr().out
+    record = json.loads((data / "measurements" / "daya-bay-1998-mixing.json").read_text())
+    assert record["paper"]["title"] == DAYA_TITLE
+
+
 def test_a_value_from_the_particle_data_group_listing(cache, data, tmp_path, capsys):
     url = "https://pdg.lbl.gov/2004/listings/x000.pdf"
     cache_page(cache, url, DAYA_PAPER, "text/plain")

@@ -46,6 +46,11 @@
           "id": "sno",
           "label": "SNO and SNO+",
           "style": 5
+        },
+        {
+          "id": "other",
+          "label": "Other experiments",
+          "style": 6
         }
       ],
       "short": "e⁺π⁰",
@@ -101,6 +106,11 @@
           "id": "sno",
           "label": "SNO and SNO+",
           "style": 5
+        },
+        {
+          "id": "other",
+          "label": "Other experiments",
+          "style": 6
         }
       ],
       "short": "ν̄K⁺",
@@ -114,6 +124,56 @@
         "domain": null,
         "kind": "log",
         "label": "Lifetime divided by the fraction that decay this way, at least (years)",
+        "offset": 0,
+        "unit": "yr"
+      }
+    },
+    {
+      "id": "mu-pi0",
+      "lede": "Some theories say protons should eventually fall apart. Experiments have watched enormous tanks for decades and seen none do it.",
+      "left_out": [
+        "A limit holds for one way of decaying only.",
+        "No prediction is drawn: theories differ by orders of magnitude."
+      ],
+      "read": "Each mark is a lower limit: if every proton decayed this way, the average life would be at least this long. The arrows point up because the real answer is longer or never. The rise with time comes from bigger tanks and longer watching.",
+      "series": [
+        {
+          "id": "sk",
+          "label": "Super-Kamiokande",
+          "style": 0
+        },
+        {
+          "id": "kamiokande",
+          "label": "Kamiokande",
+          "style": 1
+        },
+        {
+          "id": "imb",
+          "label": "IMB",
+          "style": 2
+        },
+        {
+          "id": "soudan-frejus",
+          "label": "Soudan 2 and Fréjus",
+          "style": 3
+        },
+        {
+          "id": "other",
+          "label": "Other experiments",
+          "style": 6
+        }
+      ],
+      "short": "μ⁺π⁰",
+      "title": "Proton to muon and neutral pion",
+      "x": {
+        "kind": "year",
+        "label": "Year the result was first public"
+      },
+      "y": {
+        "compact": "Lifetime (years)",
+        "domain": null,
+        "kind": "log",
+        "label": "Lifetime divided by the fraction that decay this way (years)",
         "offset": 0,
         "unit": "yr"
       }
@@ -156,6 +216,11 @@
           "id": "sno",
           "label": "SNO and SNO+",
           "style": 5
+        },
+        {
+          "id": "other",
+          "label": "Other experiments",
+          "style": 6
         }
       ],
       "short": "Invisible",

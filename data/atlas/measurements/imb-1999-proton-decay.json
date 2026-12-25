@@ -67,6 +67,33 @@
       "unit": "yr",
       "value": 1.51e+32,
       "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "473",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+30
+        },
+        "rule": "scale"
+      },
+      "definition": "p → μ⁺π⁰; IMB-3 final analysis",
+      "key": "mu-pi0",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2026 proton listing, MCGREW 99; the paper is doi:10.1103/PhysRevD.59.052004",
+      "note": "Quoted from the Particle Data Group listing (limit in units of 10³⁰ years); the paper itself was not read.",
+      "panel": "mu-pi0",
+      "quote": "τ N → µ+ π LIMIT (1030 years) ... > 473 p 90 0 0.6 MCGREW 99",
+      "series": "imb",
+      "side": "lower",
+      "unit": "yr",
+      "value": 4.73e+32,
+      "verified_at": "2026-12-22"
     }
   ],
   "result_id": "result:imb-3-nucleon-decay-limits-1999",

@@ -118,7 +118,7 @@ def test_the_headline_and_supersession_rules_in_the_shipped_data(atlas):
 MINIMUM = {
     "neutrino-mixing": {"dm2-32": 14, "theta23": 14, "theta13": 15, "dm2-21": 8, "theta12": 8},
     "double-beta-decay": {"main": 28},
-    "proton-decay": {"e-pi0": 9, "nu-kaon": 6, "invisible": 5},
+    "proton-decay": {"e-pi0": 15, "nu-kaon": 15, "mu-pi0": 11, "invisible": 10},
     "axion-coupling": {"main": 20},
     "neutrino-mass": {"direct": 16, "cosmology": 8},
     "muon-g-2": {"value": 9, "precision": 12},

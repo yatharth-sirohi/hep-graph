@@ -1,0 +1,55 @@
+{
+  "date": "1979-09-24",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.43.907, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1979,9,24]]",
+  "experiment_id": null,
+  "experiment_name": "Learned, Reines and Soni",
+  "label": "Learned, Reines and Soni (1979)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.43.907",
+    "journal": "Physical Review Letters 43 907-910 (1979)",
+    "title": "Limits on Nonconservation of Baryon Number"
+  },
+  "plot": "proton-decay",
+  "points": [
+    {
+      "as_written": "0.0005",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+30
+        },
+        "rule": "scale"
+      },
+      "definition": "Neutron to three neutrinos (PDG's n → 3ν listing)",
+      "key": "invisible",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2026 proton listing, LEARNED 79; the paper is doi:10.1103/PhysRevLett.43.907",
+      "note": "Quoted from the Particle Data Group listing (limit in units of 10³⁰ years); the paper itself was not read.",
+      "panel": "invisible",
+      "quote": "but we do not repeat them here. LIMIT (1030 years) ... >0.0005 n 90 0 LEARNED 79",
+      "series": "other",
+      "side": "lower",
+      "unit": "yr",
+      "value": 5e+26,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Learned 1979",
+  "slug": "learned-1979-proton-invisible",
+  "sources": [
+    "src:plots-pdg-2026-proton-listing"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
