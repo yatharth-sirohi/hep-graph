@@ -10,8 +10,11 @@ Overpass response.
 from __future__ import annotations
 
 import datetime as dt
+import http.server
 import json
+import re
 import shutil
+import threading
 from pathlib import Path
 
 import pytest
@@ -27,6 +30,11 @@ TODAY = dt.date(2026, 9, 16)
 def data_dir(tmp_path: Path) -> Path:
     root = tmp_path / "atlas"
     shutil.copytree(FIXTURE, root)
+    # The fixture's INSPIRE record is never requested (see "source upkeep" below);
+    # give it another address so the tests of the pipeline still cover every source.
+    path = root / "sources" / "demo-inspire-experiment.json"
+    path.write_text(path.read_text().replace("https://inspirehep.net/experiments/1234567",
+                                             "https://example.org/demo-record"))
     return root
 
 
@@ -92,7 +100,7 @@ def test_redirects_and_errors_are_recorded_but_never_fatal(data_dir: Path) -> No
             return linkcheck.CheckResult(url=url, http_status=503, error="HTTP 503 Service Unavailable")
         if "demo-tdr" in url:
             return linkcheck.CheckResult(url=url, http_status=404, error="HTTP 404 Not Found")
-        if "inspirehep" in url:
+        if "demo-record" in url:
             return linkcheck.CheckResult(url=url, error="URLError: timed out")
         return linkcheck.CheckResult(url=url, http_status=200)
 
@@ -421,3 +429,81 @@ def test_the_script_never_writes_into_data_atlas_by_default(tmp_path: Path) -> N
     assert sorted(path.name for path in (out_dir / "geometry").glob("*.json"))
     # The raw response is kept next to the drafts so a reviewer sees the input.
     assert (out_dir / "overpass-response.json").is_file()
+
+
+# --------------------------------------------------------- source upkeep --
+
+def test_linkcheck_never_requests_inspire(data_dir, monkeypatch):
+    total = len(linkcheck.select_sources(load_atlas(data_dir), today=TODAY))
+    path = data_dir / "sources" / "demo-inspire-experiment.json"
+    record = json.loads(path.read_text())
+    record["url"] = "https://inspirehep.net/experiments/1"
+    path.write_text(json.dumps(record))
+    asked: list[str] = []
+
+    def fetch(url: str) -> linkcheck.CheckResult:
+        asked.append(url)
+        return linkcheck.CheckResult(url=url, http_status=200)
+
+    report = linkcheck.run(data_dir, fetch=fetch, sleep=lambda _s: None, today=TODAY)
+    assert len(asked) == total - 1 and not any("inspirehep" in url for url in asked)
+    assert report.never_contacted == 1 and "never contacted" in linkcheck.format_report(report)
+
+    monkeypatch.setattr(linkcheck, "_OPENER", None)  # any request would fail loudly
+    for url in ("https://inspirehep.net/x", "http://labs.InspireHEP.net./x", "inspirehep.net/x"):
+        assert linkcheck.check_url(url).http_status is None
+    assert not linkcheck.never_contact("https://web.archive.org/web/2020/https://inspirehep.net/")
+    assert not linkcheck.never_contact("https://notinspirehep.net/")
+
+
+class _Server:
+    """A local server: /to-inspire redirects there; /picky refuses HEAD with 406."""
+
+    def __enter__(self):
+        asked = self.asked = []
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def do_HEAD(self):
+                asked.append((self.command, self.path))
+                if self.path == "/to-inspire":
+                    self.send_response(301)
+                    self.send_header("Location", "https://inspirehep.net/literature/1")
+                else:
+                    self.send_response(406 if self.command == "HEAD" else 200)
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+
+            do_GET = do_HEAD
+
+            def log_message(self, *args):
+                pass
+
+        self.server = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.base = f"http://127.0.0.1:{self.server.server_address[1]}"
+        return self
+
+    def __exit__(self, *exc):
+        self.server.shutdown()
+        self.server.server_close()
+
+
+def test_linkcheck_does_not_follow_a_redirect_to_inspire_and_retries_406_with_get(monkeypatch):
+    monkeypatch.setenv("no_proxy", "127.0.0.1")
+    with _Server() as server:
+        moved = linkcheck.check_url(server.base + "/to-inspire", timeout=5)
+        assert moved.http_status == 301 and moved.redirect == "https://inspirehep.net/literature/1"
+        picky = linkcheck.check_url(server.base + "/picky", timeout=5)
+        assert picky.http_status == 200
+    assert server.asked == [("HEAD", "/to-inspire"), ("HEAD", "/picky"), ("GET", "/picky")]
+
+
+def test_no_text_names_a_source_record_that_does_not_exist():
+    root = Path(linkcheck.__file__).resolve().parents[2] / "data" / "atlas"
+    known = {json.loads(p.read_text())["id"] for p in (root / "sources").glob("*.json")}
+    dangling = []
+    for path in sorted(root.rglob("*.json")):
+        for match in re.finditer(r"src:[a-z0-9]+(?:-[a-z0-9]+)*(-\*)?", path.read_text()):
+            if not match.group(1) and match.group(0) not in known:  # ("src:x-*" names a family)
+                dangling.append((path.name, match.group(0)))
+    assert not dangling
