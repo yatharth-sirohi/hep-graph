@@ -648,7 +648,7 @@ const results = [];
   await check("topic figure: every plotted topic opens with its plot under the card, the others are unchanged", async () => {
     const topics = Object.keys(published("atlas.json").topics).map((id) => id.split(":")[1]);
     assert.equal(topics.length, 49);
-    assert.equal(Object.keys(TOPICS).length, 21);
+    assert.equal(Object.keys(TOPICS).length, 22);
     assert.deepEqual(Object.keys(TOPICS).filter((slug) => !topics.includes(slug)), []);
     const { context, page, errors, fetched } = await openAtlas("/atlas/topic/top-physics");
     await page.locator("#detail-panel .record-card").waitFor();
