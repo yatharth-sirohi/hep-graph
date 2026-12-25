@@ -100,3 +100,8 @@ def test_the_bundle_is_the_file_and_is_not_a_detector_model() -> None:
     bundles = models.build_bundles(load_atlas(DATA))
     assert bundles["models/g-2-inputs.json"] == {**FILE, "version": ""}
     assert "g-2-inputs" not in bundles["models/index.json"]["models"]
+
+
+def test_the_model_page_does_not_take_this_file_for_a_detector() -> None:
+    loader = (ROOT / "static" / "atlas" / "js" / "loader.js").read_text(encoding="utf-8")
+    assert "'g-2-inputs'].includes(slug)" in loader
