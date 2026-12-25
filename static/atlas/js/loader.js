@@ -389,8 +389,8 @@ export async function getModel(slug) {
     'index', 'shaft-ride', 'powers-of-ten', 'ride-facts', 'discovery-higgs', 'bend', 'decay-check',
     'supernova-1987a', 'one-second', 'error-budget', 'find-particle', 'set-limit', 'agree',
     'frontier', 'discovery-z', 'discovery-w', 'discovery-top', 'discovery-oscillation',
-    'seminar-kits'
-  , 'baseline-map'].includes(slug)
+    'seminar-kits', 'baseline-map',
+  ].includes(slug)
       || slug.startsWith('fire-') || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
   }

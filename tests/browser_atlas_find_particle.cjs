@@ -139,6 +139,7 @@ const ROUTE = '/atlas/view/find-particle';
     const bib = await save(page, '#fd-bib');
     assert.equal(bib.text.match(/^@/gm).length, 5);
     await page.locator('.fd-bintable summary').click();
+    await page.locator('#fd-bins-table tbody tr').first().waitFor();   // the rows are made when the table opens
     assert.equal(await page.locator('#fd-bins-table tbody tr').count(), 60);
   });
 

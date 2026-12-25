@@ -22,7 +22,7 @@ interface says only "coverage updated" with this date.
 | person | 12 |
 | result | 670 |
 | site | 177 |
-| source | 5467 |
+| source | 5468 |
 | topic | 49 |
 | tour | 9 |
 | membership rows | 8868 |

@@ -935,7 +935,7 @@ reviewer's scratch folder, named here as evidence).
 
 ## Round 2 merge, 25 December
 
-What the checkers of the merged branches left open (`wp/BND` to `wp/HG2`). One line each: where, what, evidence, size.
+What the checkers of the merged branches left open (`wp/BND` to `wp/HG2`, and `wp/LOE`). One line each: where, what, evidence, size.
 
 ### Things to do
 
@@ -945,6 +945,8 @@ What the checkers of the merged branches left open (`wp/BND` to `wp/HG2`). One l
 - `view/decay-check`: the particle board and the set questions of the ideas list are not built. Evidence: check of `wp/DEC`. M.
 - `view/frontier`: SNO+, DARWIN and DarkSide-20k stay "not stated". Evidence: check of `wp/NXT`. S.
 - `view/kit`: many BibTeX entries have no authors, because the Atlas holds none; the page says so. Evidence: check of `wp/KIT`. M.
+- `view/baseline`: every reactor experiment is placed at one typical energy, 3 MeV, and ESSnuSB at the computed middle of a published range (both labelled); give each its own printed energy where one exists. Evidence: check of `wp/LOE`. S.
+- `tests/browser_atlas_first_load.cjs`, "a map left before it arrives": it waits a fixed 1.5 s and fails on a loaded machine with correct behaviour; wait for the state. Evidence: check of `wp/LOE`. S.
 - `view/fire`: KATRIN and Pierre Auger do not offer "Fire a particle"; each needs its own particles and picture. Evidence: check of `wp/FP2`. M.
 - Time-lapse: LZ, Super-Kamiokande, Pierre Auger and DUNE have none (too few dated parts found for the first three; DUNE not researched). Evidence: check of `wp/TL2`. M.
 - `tests/browser_atlas.cjs`, "Export image on a view": its last step sets an empty hash on an address that has none, so it never returns to the globe. Evidence: check of `wp/KIT`. S.
