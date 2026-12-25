@@ -1,0 +1,83 @@
+/* "Why each neutrino experiment sits where it does" (js/views/baseline.js). Tokens from atlas.css. */
+.bl-badge { display: inline-block; padding: 2px var(--space-2); border: 1px solid var(--amber); border-radius: var(--radius-sm); color: var(--amber); font-weight: 600; }
+.bl-page { display: flex; flex-direction: column; gap: var(--space-3); max-width: 1180px; }
+.bl-page p { margin: 0; max-width: 80ch; }
+.bl-published { padding-left: var(--space-3); border-left: 3px solid var(--teal); }
+.bl-controls { display: flex; flex-direction: column; gap: var(--space-2); }
+.bl-presets { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.bl-preset { min-height: 44px; }
+.bl-preset[aria-pressed="true"] { border-color: var(--teal); box-shadow: inset 0 0 0 2px var(--teal); font-weight: 700; }
+.bl-control { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--space-2); }
+.bl-control label { flex: 1 0 100%; font-weight: 600; }
+.bl-wide label { flex: 0 0 auto; }
+.bl-control input[type="range"] { flex: 1 1 120px; min-width: 0; min-height: 44px; }
+.bl-control input[type="number"], .bl-control select { min-height: 44px; padding: 0 var(--space-2); background: var(--panel); color: var(--ink-on-panel, inherit); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font: inherit; }
+.bl-control input[type="number"] { width: 8.5em; }
+.bl-control select { flex: 0 1 28em; min-width: 0; max-width: 100%; }
+.bl-control input[type="range"] + input { width: 6.5em; }
+.bl-control .bl-num { flex: 0 0 6.5em; }
+.bl-presets .bl-preset { padding-inline: var(--space-2); }
+.bl-num { font-variant-numeric: tabular-nums; }
+.bl-stage { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: var(--space-3) var(--space-4); align-items: start; }
+.bl-col { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.bl-panel { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.bl-figure { margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.bl-svg { display: block; width: 100%; height: auto; }
+.bl-svg text { fill: currentColor; font-family: var(--font-ui); }
+.bl-svg .bl-tick { font-size: 12px; fill: var(--muted); }
+.bl-svg .bl-axis { font-size: 13px; font-weight: 600; }
+.bl-grid { stroke: var(--line); stroke-width: 1; }
+.bl-box { fill: none; stroke: var(--line-strong); }
+.bl-band { fill: var(--teal); opacity: 0.22; }
+.bl-max { stroke: var(--teal); stroke-width: 2.5; }
+.bl-ref { stroke: currentColor; stroke-width: 1; stroke-dasharray: 6 5; opacity: 0.55; }
+.bl-svg .bl-refword { font-size: 12px; fill: var(--muted); }
+.bl-point { cursor: pointer; color: var(--muted); }
+.bl-mark { stroke: currentColor; stroke-width: 1.5; fill: currentColor; }
+.bl-near { fill: var(--panel); }
+.bl-bar { stroke: currentColor; stroke-width: 1; opacity: 0.25; }
+.bl-pair { stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 3; opacity: 0.6; }
+.bl-strong { color: var(--teal); }
+.bl-chosen { color: var(--amber); }
+.bl-chosen .bl-bar { opacity: 1; stroke-width: 3; }
+.bl-svg .bl-name { font-size: 13px; paint-order: stroke; stroke: var(--panel); stroke-width: 3px; }
+.bl-svg .bl-name.bl-chosen { fill: var(--amber); font-weight: 700; }
+.bl-you line { stroke: var(--amber); stroke-width: 1; opacity: 0.6; }
+.bl-you circle { fill: none; stroke: var(--amber); stroke-width: 2.5; }
+.bl-curve { fill: none; stroke: var(--teal); stroke-width: 1.8; }
+.bl-average { stroke-dasharray: 5 4; }
+.bl-fast { fill: var(--teal); opacity: 0.18; }
+.bl-at { stroke: var(--amber); stroke-width: 1.5; }
+.bl-dot { fill: var(--amber); }
+.bl-key { font-size: var(--text-sm); color: var(--muted); }
+.bl-readout dl { margin: 0 0 var(--space-2); }
+.bl-readout dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-3); padding: 3px 0; border-bottom: 1px solid var(--line); }
+.bl-readout dt { color: var(--muted); }
+.bl-readout dd { margin: 0 0 0 auto; font-weight: 700; }
+.bl-why { display: flex; flex-direction: column; gap: var(--space-2); }
+.bl-why h3 { margin: 0; }
+.bl-why summary, .bl-rest summary { padding: 11px 0; cursor: pointer; }
+.bl-why ul { padding-left: 1.2em; }
+.bl-cite { overflow-wrap: anywhere; }
+.bl-scroll { max-height: 26em; overflow: auto; }
+.bl-table { width: 100%; border-collapse: collapse; }
+.bl-table caption { display: table-caption; text-align: left; font-weight: 600; padding: var(--space-2) 0; }
+.bl-table th, .bl-table td { text-align: left; vertical-align: top; padding: 4px var(--space-2); border-bottom: 1px solid var(--line); }
+.bl-pick { min-height: 36px; text-align: left; }
+.bl-row-chosen { box-shadow: inset 3px 0 0 var(--amber); }
+.bl-citation { width: 100%; }
+@media (max-width: 1000px) {
+  .bl-stage { display: flex; flex-direction: column; align-items: stretch; }
+  .bl-col { display: contents; }
+  .bl-chart { order: 1; } .bl-panel { order: 2; } .bl-below { order: 3; } .bl-why { order: 4; }
+}
+@media (max-width: 600px) {
+  .bl-wide label { flex: 1 0 100%; }
+  .bl-control select { flex: 1 1 100%; }
+  .bl-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bl-table, .bl-table tbody, .bl-table tr, .bl-table th, .bl-table td { display: block; }
+  .bl-table caption { display: block; }
+  .bl-table tr { padding: var(--space-2) 0; border-bottom: 1px solid var(--line-strong); }
+  .bl-table th, .bl-table td { border: 0; padding: 1px var(--space-2); }
+  .bl-table td::before { content: attr(data-label) ": "; color: var(--muted); }
+}

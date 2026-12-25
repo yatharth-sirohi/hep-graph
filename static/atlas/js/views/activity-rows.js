@@ -10,6 +10,7 @@ export const ACTIVITY_ROWS = [
   { slug: 'discovery', title: 'Watch a discovery grow', lead: 'Fill a histogram with made-up events until the Higgs bump stands out.', href: '/atlas/view/discovery/higgs' },
   { slug: 'ride', title: 'Ride the beam', lead: 'Follow a proton to a collision, or a neutrino through the Earth.', href: '/atlas/view/ride/lhc' },
   { slug: 'design', title: 'Design a detector', lead: 'Choose layers to catch a particle and see what gets through.', href: '/atlas/view/design' },
+  { slug: 'baseline', title: 'Place a neutrino detector', lead: 'Change the distance, energy or mass splitting and see why each neutrino experiment sits where it does.', href: '/atlas/view/baseline' },
   { slug: 'sees', title: 'What the detector sees', lead: 'Watch a made-up particle light up the sensors of a real detector.', href: '/atlas/view/sees/super-kamiokande' },
 ];
 
@@ -21,4 +22,5 @@ export const ACTIVITY_WORDS = {
   room: ['two detectors', 'detectors side by side', 'compare detector sizes in 3D'],
   powers: ['how big is CMS', 'zoom from a person to the Earth', 'scale of the LHC'],
   ride: ['ride a beam', 'proton journey'],
+  baseline: ['neutrino baselines', 'why is JUNO 53 km away', 'neutrino oscillation distance'],
 };

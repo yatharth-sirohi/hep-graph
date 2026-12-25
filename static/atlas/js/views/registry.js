@@ -191,6 +191,12 @@ export const VIEWS = {
       return site?.muon_flux && site.depth_mwe && site.depth ? `Shaft ride: ${site.name.replace(/\s*\([^)]*\)| surface campus/g, '')}` : null;
     },
   },
+  // ---- where neutrino experiments sit: /atlas/view/baseline
+  baseline: {
+    title: 'Why each neutrino experiment sits where it does',
+    load: () => import('./baseline.js'),
+    readsYear: false,
+  },
   // ---- what the detector sees: /atlas/view/sees/<super-kamiokande|icecube> (views/sees.js)
   sees: {
     title: 'What the detector sees',
