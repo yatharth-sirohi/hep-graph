@@ -130,6 +130,25 @@ const parseDesign = (params) => (DESIGN_PARAMS.some(([k]) => params.has(k))
 const onSees = (entity) => entity?.type === 'view' && /^sees(\/|$)/.test(String(entity.slug));
 const seesCase = (value) => (/^[a-z]{1,10}\.[a-z]{1,10}\.\d{1,4}$/.test(String(value ?? '')) ? String(value) : null);
 
+// ---- count the neutrino families (views/z-peak.js): `zp1` the published case, `zp2` the peak
+// cross-section in nb, `zp3` the hadronic over leptonic ratio, `zp4` the species of the drawn
+// curve. Only what was changed; the view keeps each in its range.
+const onZPeak = (entity) => entity?.type === 'view' && /^z-peak\/?$/.test(entity.slug);
+const ZPEAK_PARAMS = [['zp1', 'case'], ['zp2', 'sigma'], ['zp3', 'ratio'], ['zp4', 'nu']];
+function parseZPeak(params) {
+  const out = {};
+  for (const [param, key] of ZPEAK_PARAMS) {
+    const text = params.get(param);
+    if (text === null) continue;
+    if (key === 'case') { if (/^[a-z0-9]{1,16}$/.test(text)) out.case = text; }
+    else if (/^\d{1,3}(\.\d{1,4})?$/.test(text)) out[key] = Number(text);
+  }
+  return Object.keys(out).length ? out : null;
+}
+function writeZPeak(params, view) {
+  for (const [param, key] of ZPEAK_PARAMS) if (view?.[key] != null) params.set(param, String(view[key]));
+}
+
 const subscribers = new Set();
 let current = null;
 
@@ -173,6 +192,7 @@ function parseSearch(search) {
     designView: parseDesign(params),
     seesCase: seesCase(params.get('cs')),
     discovery: parseDiscovery(params),
+    zPeak: parseZPeak(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -334,6 +354,7 @@ function buildURL(state) {
   if (onDesign(state.entity)) for (const [k, name] of DESIGN_PARAMS) if (state.designView?.[name] != null) params.set(k, state.designView[name]);
   if (onSees(state.entity) && seesCase(state.seesCase)) params.set('cs', state.seesCase);
   if (onDiscovery(state.entity)) writeDiscovery(params, state.discovery);
+  if (onZPeak(state.entity)) writeZPeak(params, state.zPeak);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -390,6 +411,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onPowers(current.entity)) current.powersPt = null;
   if ('entity' in patch && !('designView' in patch) && previousEntity?.slug !== current.entity?.slug) current.designView = null;
   if (!onDiscovery(current.entity)) current.discovery = null;
+  if (!onZPeak(current.entity)) current.zPeak = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   const url = buildURL(current);
@@ -465,7 +487,8 @@ export function patchFromLink(href) {
   if (entity) patch.entity = entity;
   const named = [['y', 'year'], ['t', 'topic'], ['s', 'status'], ['er', 'era'], ['fk', 'facilityKind'],
     ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe'], ['fp', 'fire'], ['pt', 'powersPt'], ['rs', 'rideStop'], ['cs', 'seesCase'], ['dl', 'designView'], ['dp', 'designView'], ['dg', 'designView'],
-    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery']];
+    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery'],
+    ['zp1', 'zPeak'], ['zp2', 'zPeak'], ['zp3', 'zPeak'], ['zp4', 'zPeak']];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }

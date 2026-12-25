@@ -9,6 +9,7 @@ export const ACTIVITY_ROWS = [
   { slug: 'powers', title: 'Powers of ten', lead: 'Zoom from a person to the detector, the cavern, the LHC ring and the Earth.', href: '/atlas/view/powers' },
   { slug: 'discovery', title: 'Watch a discovery grow', lead: 'Fill a histogram with made-up events until the Higgs bump stands out.', href: '/atlas/view/discovery/higgs' },
   { slug: 'ride', title: 'Ride the beam', lead: 'Follow a proton to a collision, or a neutrino through the Earth.', href: '/atlas/view/ride/lhc' },
+  { slug: 'z-peak', title: 'Count the neutrino families', lead: 'Change the Z peak measured at LEP and see how many kinds of neutrino it allows.', href: '/atlas/view/z-peak' },
   { slug: 'design', title: 'Design a detector', lead: 'Choose layers to catch a particle and see what gets through.', href: '/atlas/view/design' },
   { slug: 'sees', title: 'What the detector sees', lead: 'Watch a made-up particle light up the sensors of a real detector.', href: '/atlas/view/sees/super-kamiokande' },
 ];
@@ -21,4 +22,5 @@ export const ACTIVITY_WORDS = {
   room: ['two detectors', 'detectors side by side', 'compare detector sizes in 3D'],
   powers: ['how big is CMS', 'zoom from a person to the Earth', 'scale of the LHC'],
   ride: ['ride a beam', 'proton journey'],
+  'z-peak': ['number of neutrino generations', 'Z boson invisible width', 'LEP line shape'],
 };

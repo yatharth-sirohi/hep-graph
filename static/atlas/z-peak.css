@@ -1,0 +1,64 @@
+/* "Count the neutrino families" (js/views/z-peak.js). Tokens from atlas.css. */
+.zp-badge { display: inline-block; padding: 2px var(--space-2); border: 1px solid var(--amber); border-radius: var(--radius-sm); color: var(--amber); font-weight: 600; }
+.zp-page { display: flex; flex-direction: column; gap: var(--space-3); max-width: 1200px; }
+.zp-page p { margin: 0; max-width: 80ch; }
+.zp-page h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+.zp-top { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: center; }
+.zp-top .zp-headline { flex: 1 1 420px; min-width: 0; }
+.zp-top .zp-ruler { flex: 1 1 300px; max-width: 440px; min-width: 0; }
+.zp-headline { border-left: 3px solid var(--teal); padding-left: var(--space-2); }
+.zp-n { font-size: var(--text-lg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.zp-grid-cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3); align-items: start; }
+.zp-side, .zp-main { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.zp-controls { display: flex; flex-direction: column; gap: var(--space-2); }
+.zp-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.zp-control { display: flex; flex-direction: column; gap: 2px; }
+.zp-label { font-weight: 600; font-size: var(--text-sm); }
+.zp-control input[type="range"] { flex: 1 1 140px; min-width: 0; min-height: 44px; }
+.zp-page select, .zp-page input[type="number"] { min-height: 44px; min-width: 0; padding: 0 var(--space-2); background: var(--panel); color: var(--ink-on-panel, inherit); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font: inherit; }
+.zp-page input[type="number"] { width: 7em; }
+.zp-unit { min-width: 1.5em; font-size: var(--text-sm); color: var(--muted); }
+.zp-check { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; }
+.zp-check input { width: 22px; height: 22px; flex: none; }
+.zp-btn { min-height: 44px; min-width: 44px; }
+.zp-help { font-size: var(--text-sm); color: var(--muted); }
+.zp-warn { font-size: var(--text-sm); color: var(--amber); }
+.zp-svg { display: block; width: 100%; height: auto; }
+.zp-svg text { fill: currentColor; font-family: var(--font-ui); font-size: 13px; font-variant-numeric: tabular-nums; }
+.zp-svg .zp-tick { fill: var(--muted); font-size: 12px; }
+.zp-svg .zp-key { font-size: 12px; }
+.zp-svg .zp-halo { font-weight: 700; }
+.zp-grid { stroke: var(--line); stroke-width: 1; }
+.zp-species { fill: none; stroke: currentColor; stroke-width: 1; opacity: 0.55; }
+.zp-mine-curve { fill: none; stroke: var(--teal); stroke-width: 2.5; }
+.zp-bare { fill: none; stroke: var(--teal); stroke-width: 1.5; stroke-dasharray: 7 4; }
+.zp-measured { fill: none; stroke: var(--amber); stroke-width: 2; stroke-dasharray: 2 3; }
+.zp-bar { stroke: currentColor; stroke-width: 1.2; }
+.zp-point { fill: currentColor; }
+.zp-three { stroke: currentColor; stroke-width: 1; stroke-dasharray: 3 3; }
+.zp-pub line, .zp-pub circle, .zp-pub path { stroke: currentColor; stroke-width: 2; fill: currentColor; }
+.zp-mine line, .zp-mine circle, .zp-mine path { stroke: var(--teal); stroke-width: 3; fill: var(--teal); }
+.zp-mine text { font-weight: 700; }
+.zp-readings { margin: 0; font-size: var(--text-sm); }
+.zp-readings div { border-bottom: 1px solid var(--line); padding: 3px 0; }
+.zp-readings dt { color: var(--muted); }
+.zp-readings dd { margin: 0; }
+.zp-scroll { overflow-x: auto; }
+.zp-table { border-collapse: collapse; min-width: 100%; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.zp-table caption { text-align: left; font-weight: 600; padding-bottom: var(--space-1); }
+.zp-table th, .zp-table td { text-align: left; padding: 6px var(--space-2); border-bottom: 1px solid var(--line); vertical-align: top; }
+.zp-points summary { padding: 12px 0; cursor: pointer; }
+.zp-left ul { margin: 0; padding-left: 1.2em; max-width: 80ch; }
+.zp-links a { display: inline-block; padding: 4px 0; }
+@media (max-width: 900px) {
+  .zp-grid-cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .zp-top .zp-headline, .zp-top .zp-ruler { flex-basis: 100%; }
+  .zp-actions .zp-btn, .zp-apply .zp-btn { flex: 1 1 100%; }
+  .zp-table, .zp-table caption, .zp-table tbody, .zp-table tr, .zp-table th, .zp-table td { display: block; }
+  .zp-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .zp-table tr { padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+  .zp-table th, .zp-table td { border: 0; padding: 1px 0; }
+  .zp-table td::before { content: attr(data-label) ": "; color: var(--muted); }
+}

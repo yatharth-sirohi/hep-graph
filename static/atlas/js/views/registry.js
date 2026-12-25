@@ -230,6 +230,13 @@ export const VIEWS = {
     load: () => import('./powers.js'),
     readsYear: false,
   },
+  // ---- count the neutrino families: /atlas/view/z-peak (views/z-peak.js; does not read the year)
+  'z-peak': {
+    title: 'Count the neutrino families',
+    load: () => import('./z-peak.js'),
+    readsYear: false,
+    pageTitle: (arg) => (arg ? null : 'Count the neutrino families from the Z peak'),
+  },
   // ---- watch a discovery grow: /atlas/view/discovery/higgs (views/discovery.js)
   discovery: {
     title: 'Watch a discovery grow',
