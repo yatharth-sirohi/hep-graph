@@ -2731,6 +2731,59 @@ def _limit_bundle(record: dict, measurements: dict) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# Do these measurements agree? (views/agree.js, A41): the rules it applies and the
+# published combinations it can set up.  The measurements themselves are the plots'.
+# ---------------------------------------------------------------------------
+
+AGREE_SLUG = 'agree'
+AGREE_RULES = ('average', 'chi2', 'scale', 'ceiling', 'too-large', 'covariance', 'p-value')
+
+
+def _is_agree(record: dict) -> bool:
+    return record.get('type') == 'agree_facts'
+
+
+def _agree(record: dict, measurements: dict) -> _Reader:
+    """The findings about `agree.json`: every rule and every published combination quoted,
+    and every measurement it names drawn by some measurement file."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    rules, cases, contains = record.get('rules'), record.get('cases'), record.get('contains')
+    if record.get('schema') != SCHEMA or record.get('slug') != AGREE_SLUG or not isinstance(rules, list) \
+            or not isinstance(cases, dict) or not isinstance(contains, dict) \
+            or [r.get('id') for r in rules if isinstance(r, dict)] != list(AGREE_RULES):
+        reader.error('model-type', (), 'the agree file needs `schema`, `slug` "agree", `cases`, `contains` and `rules` '
+                     + ', '.join(AGREE_RULES))
+        return reader
+    known = {f'{slug}#{p.get("key")}' for slug, row in measurements.items() for p in row.get('points') or []}
+
+    def named(ids, tokens):
+        for point in ids:
+            if point not in known:
+                reader.error('model-type', tokens, f'no measurement draws a point `{point}`')
+
+    for n, rule in enumerate(rules):
+        reader.cited(rule, ('rules', n))
+        if not _text(rule.get('title')) or not _text(rule.get('formula')):
+            reader.error('model-type', ('rules', n), 'a rule needs `title` and `formula`')
+    for panel, rows in cases.items():
+        for n, case in enumerate(rows):
+            tokens = ('cases', panel, n)
+            reader.cited(case, tokens)
+            if not all(_text(case.get(key)) for key in ('id', 'label', 'note', 'published')) \
+                    or len(case.get('points') or []) < 2:
+                reader.error('model-type', tokens, 'a case needs `id`, `label`, `note`, `published` and two `points`')
+                continue
+            named([*case['points'], case['published']], tokens)
+    for point, row in contains.items():
+        reader.cited(row, ('contains', point))
+        named([point], ('contains', point))
+        if not row.get('experiments'):
+            reader.error('model-type', ('contains', point), '`experiments` names what the combination holds')
+    return reader
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -2769,6 +2822,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _find(record)
     if _is_limit(record):
         return _limit(record, atlas.measurements)
+    if _is_agree(record):
+        return _agree(record, atlas.measurements)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -2823,7 +2878,7 @@ def build_bundles(atlas) -> dict[str, dict]:
     for slug in sorted(atlas.models):
         record = atlas.models[slug]
         if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record) or _is_decay(record) \
-                or _is_one_second(record) or _is_budget(record) or _is_find(record):
+                or _is_one_second(record) or _is_budget(record) or _is_find(record) or _is_agree(record):
             reader = _read(atlas, slug)
             if reader.failed:
                 rule, tokens, message, _ = reader.problems[0]

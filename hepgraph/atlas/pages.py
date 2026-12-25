@@ -97,6 +97,22 @@ VIEW_PAGES = {
                        'beside the published Super-Kamiokande limits.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
+    **{f'view/agree/{path}': (f'Do these measurements agree? {what}',  # the words of the plot's record, as registry.js
+                             f'Tick published {of} and combine them: weighted average, chi-square, p-value '
+                             'and scale factor, with every value sourced.')
+       for path, what, of in (  # views/agree-model.js PANELS
+           ('w-mass', 'The mass of the W boson', 'measurements of the W boson mass'),
+           ('w-mass/first', 'The mass of the W boson: First measurements', 'first measurements of the W boson mass'),
+           ('higgs-mass', 'The mass of the Higgs boson', 'measurements of the Higgs boson mass'),
+           ('muon-g-2/value', 'The muon’s magnetism: The size of the extra magnetism',
+            'measurements of the muon anomalous magnetic moment'),
+           *((f'neutrino-mixing/{panel}', f'Neutrino mixing over time: {title}', f'values of the neutrino {of}')
+             for panel, title, of in (
+                 ('dm2-32', 'Mass splitting |Δm²₃₂|', 'mass splitting Δm²₃₂'),
+                 ('theta23', 'Mixing angle θ₂₃', 'mixing angle θ₂₃'),
+                 ('theta13', 'Mixing angle θ₁₃', 'mixing angle θ₁₃'),
+                 ('dm2-21', 'Mass splitting Δm²₂₁', 'mass splitting Δm²₂₁'),
+                 ('theta12', 'Mixing angle θ₁₂', 'mixing angle θ₁₂'))))},
     'view/design': ('Design a detector', 'Choose a tracker, a magnet coil, calorimeters and muon chambers, order them, '
                                          'and see which particles the detector can name. A rule-of-thumb drawing.'),
 }

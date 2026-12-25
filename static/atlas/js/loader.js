@@ -385,7 +385,7 @@ export async function getModelIndex() {
  * a reader can act on, never an empty model. */
 export async function getModel(slug) {
   const bundlePath = `models/${slug}.json`;
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || ['index', 'shaft-ride', 'powers-of-ten', 'ride-facts', 'discovery-higgs', 'bend', 'decay-check', 'supernova-1987a', 'one-second', 'error-budget', 'find-particle', 'set-limit'].includes(slug)
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || ['index', 'shaft-ride', 'powers-of-ten', 'ride-facts', 'discovery-higgs', 'bend', 'decay-check', 'supernova-1987a', 'one-second', 'error-budget', 'find-particle', 'set-limit', 'agree'].includes(slug)
       || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
   }
@@ -444,6 +444,12 @@ export async function getFindParticle() {
 export async function getSetLimit() {
   if (!(await isBundleListed('models/set-limit.json'))) throw new Error('this Atlas data has no proton-decay search figures');
   return fetchJSON('models/set-limit.json');
+}
+
+// ---- do these measurements agree (A41, views/agree.js): the rules and the published combinations
+export async function getAgree() {
+  if (!(await isBundleListed('models/agree.json'))) throw new Error('this Atlas data has no combining rules');
+  return fetchJSON('models/agree.json');
 }
 
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------

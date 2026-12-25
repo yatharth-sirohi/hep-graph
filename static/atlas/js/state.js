@@ -178,6 +178,13 @@ const DESIGN_PARAMS = [['dl', 'layers'], ['dp', 'particle'], ['dg', 'goal']];
 const parseDesign = (params) => (DESIGN_PARAMS.some(([k]) => params.has(k))
   ? Object.fromEntries(DESIGN_PARAMS.map(([k, name]) => [name, params.get(k)])) : null);
 
+// ---- do these measurements agree (views/agree.js): `ag1` the ticked results, `ag2` the shared
+// error, `ag3=0` no scale factor, `ag4` what to compare with.
+const onAgree = (entity) => entity?.type === 'view' && /^agree(\/|$)/.test(String(entity.slug));
+const AGREE_PARAMS = ['ag1', 'ag2', 'ag3', 'ag4'];
+const parseAgree = (params) => (AGREE_PARAMS.some((k) => params.has(k))
+  ? Object.fromEntries(AGREE_PARAMS.filter((k) => params.has(k)).map((k) => [k, params.get(k)])) : null);
+
 // ---- what the detector sees (views/sees.js): `cs`, the made-up event "kind.way.number" ----
 const onSees = (entity) => entity?.type === 'view' && /^sees(\/|$)/.test(String(entity.slug));
 const seesCase = (value) => (/^[a-z]{1,10}\.[a-z]{1,10}\.\d{1,4}$/.test(String(value ?? '')) ? String(value) : null);
@@ -270,6 +277,7 @@ function parseSearch(search) {
     oneSecond: parseOneSecond(params),
     findView: parseFind(params),
     setLimit: parseSetLimit(params),
+    agreeView: parseAgree(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -438,6 +446,7 @@ function buildURL(state) {
   if (onOneSecond(state.entity)) for (const [k, name] of ONE_SECOND_PARAMS) if (state.oneSecond?.[name] != null) params.set(k, state.oneSecond[name]);
   if (onFind(state.entity)) writeFind(params, state.findView);
   if (onSetLimit(state.entity)) for (const [k, name] of SET_LIMIT_PARAMS) if (state.setLimit?.[name] != null) params.set(k, state.setLimit[name]);
+  if (onAgree(state.entity)) for (const k of AGREE_PARAMS) if (state.agreeView?.[k] != null) params.set(k, state.agreeView[k]);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -501,6 +510,7 @@ export function navigate(patch, { replace = false } = {}) {
   if ('entity' in patch && !('errorBudget' in patch) && previousEntity?.slug !== current.entity?.slug) current.errorBudget = null;
   if (!onFind(current.entity)) current.findView = null;
   if (!onSetLimit(current.entity)) current.setLimit = null;
+  if ('entity' in patch && !('agreeView' in patch) && previousEntity?.slug !== current.entity?.slug) current.agreeView = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   const url = buildURL(current);
@@ -583,7 +593,8 @@ export function patchFromLink(href) {
     ['os1', 'oneSecond'], ['os2', 'oneSecond'], ['os3', 'oneSecond'], ['os4', 'oneSecond'],
     ['eb1', 'errorBudget'], ['eb2', 'errorBudget'], ['eb3', 'errorBudget'], ['eb4', 'errorBudget'],
     ['od1', 'findView'], ['od2', 'findView'], ['od3', 'findView'], ['od4', 'findView'], ['od5', 'findView'], ['od6', 'findView'],
-    ...SET_LIMIT_PARAMS.map(([param]) => [param, 'setLimit'])];
+    ...SET_LIMIT_PARAMS.map(([param]) => [param, 'setLimit']),
+    ['ag1', 'agreeView'], ['ag2', 'agreeView'], ['ag3', 'agreeView'], ['ag4', 'agreeView']];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }

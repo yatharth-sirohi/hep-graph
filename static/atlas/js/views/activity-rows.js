@@ -18,6 +18,7 @@ export const ACTIVITY_ROWS = [
   { slug: 'error-budget', title: 'What the plus-or-minus is made of', lead: 'Split published error bars into statistical and systematic parts, and add data.', href: '/atlas/view/error-budget/higgs-mass' },
   { slug: 'set-limit', title: 'Set a proton-lifetime limit', lead: 'Choose how long to watch for proton decay and see the limit that follows.', href: '/atlas/view/set-limit' },
   { slug: 'sees', title: 'What the detector sees', lead: 'Watch a made-up particle light up the sensors of a real detector.', href: '/atlas/view/sees/super-kamiokande' },
+  { slug: 'agree', title: 'Do these measurements agree?', lead: 'Tick published results, average them and see how far each one sits from the rest.', href: '/atlas/view/agree/w-mass' },
 ];
 
 /** Other words a newcomer might type for an activity, by slug. Optional: a row without any is
@@ -33,4 +34,5 @@ export const ACTIVITY_WORDS = {
   supernova: ['SN 1987A', 'supernova neutrinos'],
   'one-second': ['bunch crossings', 'trigger rate', 'pile-up'],
   'set-limit': ['proton decay limit', 'no events seen', '90% confidence level', 'set your own limit'],
+  agree: ['combine measurements', 'weighted average', 'chi-square', 'tension between measurements'],
 };
