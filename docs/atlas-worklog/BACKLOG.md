@@ -831,3 +831,11 @@ sentence below the first screen on most records; a detector's panel does not sho
 published size, which stays on the model page; on maps, "Follow the proton" and the legend start open;
 the sterile-neutrino electron panel's minimum was lowered from 14 points to 11; Daya Bay, the ESSnuSB far
 detector and Jinping count as whole detectors in the outline count (128 with them, 125 without).
+
+## Landing review, 25 December
+
+- ALICE model, `l3-magnet`: the yoke and coil are eight-sided but drawn round, and only a closed source note says so; say it in `what` (or draw an octagon). Evidence: JINST 3 S08002, section 2.3.1 ("octagonal aluminium coil", "octagonal steel flux return yoke"). Size: small (wording) or medium (octagon shape).
+- ALICE model, `tof`: the barrel is drawn as a whole ring and nothing says three of its 90 modules were left out in front of PHOS; add the sentence to `what`. Evidence: JINST 3 S08002, section 3.4.2. Size: small.
+- JUNO model, `large-sensors`: the 20-inch sensors are drawn on the frame, their faces really sit about 0.8 m further in, and only a note on `unit_d` says so; say it in `what`. Evidence: arXiv:2104.02565, section 3.2.1 (1.42 m water buffer). Size: small.
+- JUNO model, configuration and `not_drawn`: "The sphere is taken to sit in the middle of the water pool" could cite the printed depth of the centre (22.25 m below the hall floor), and the experimental hall is missing from `not_drawn`. Evidence: arXiv:2104.02565, section 1.2 (floor -430.5 m, dome -403.5 m, centre -452.75 m). Size: small.
+- JUNO model, `large-sensors` parts list: the row reads "17596 (4939 dynode-PMTs + 12657 MCP-PMTs)", jargon with no thousands separator that wraps; give a written count "17,596" sourced from arXiv:2511.14590, section 2.1. Evidence: parts list at 1440 and 1920 wide. Size: small.
