@@ -1,0 +1,81 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cevns-nucleus-founding-2017"
+    ],
+    "text": "One part, not the whole detector: one of the small target crystal cubes, as the 2017 founding paper designed them."
+  },
+  "detector_id": "detector:nucleus-calorimeter-array",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The centre of the cube"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5 mm",
+          "locator": "arXiv:1704.04320, caption of Fig. 5",
+          "note": "Each edge of one cube.",
+          "quote": "calorimeter cubes (a) of (5x5x5) mm3 with a TES each",
+          "sources": [
+            "src:cevns-nucleus-founding-2017"
+          ],
+          "unit": "mm",
+          "value": 5,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5 mm",
+          "locator": "arXiv:1704.04320, caption of Fig. 5",
+          "note": "Each edge of one cube.",
+          "quote": "calorimeter cubes (a) of (5x5x5) mm3 with a TES each",
+          "sources": [
+            "src:cevns-nucleus-founding-2017"
+          ],
+          "unit": "mm",
+          "value": 5,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5 mm",
+          "locator": "arXiv:1704.04320, caption of Fig. 5",
+          "note": "Each edge of one cube.",
+          "quote": "calorimeter cubes (a) of (5x5x5) mm3 with a TES each",
+          "sources": [
+            "src:cevns-nucleus-founding-2017"
+          ],
+          "unit": "mm",
+          "value": 5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "crystal",
+      "name": "One target crystal cube",
+      "role": "target_volume",
+      "shape": "box",
+      "what": "A neutrino or dark-matter particle that bounces off a nucleus warms this cube very slightly, and a thermometer on it records the warming."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The other crystals, the vetoes, the cryostat and the shields",
+      "reason": "Only one crystal is drawn; no paper read prints the outer size of the whole set-up."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "nucleus-calorimeter-array",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

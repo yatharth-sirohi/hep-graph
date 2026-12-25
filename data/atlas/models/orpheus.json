@@ -1,0 +1,71 @@
+{
+  "configuration": {
+    "sources": [
+      "src:orpheus-first-results-2004"
+    ],
+    "text": "One part, not the whole detector: one of the 56 pick-up coils of the detector chamber, filled with tin granules."
+  },
+  "detector_id": "detector:orpheus",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The centre of the coil"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.8 cm",
+          "locator": "arXiv:astro-ph/0404311, section 2 (detector)",
+          "note": "Outer diameter of one coil.",
+          "quote": "The coils, 1.8 cm in diameter (1.6 cm inner diameter), 6.8 cm long",
+          "sources": [
+            "src:orpheus-first-results-2004"
+          ],
+          "unit": "cm",
+          "value": 1.8,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "6.8 cm",
+          "locator": "arXiv:astro-ph/0404311, section 2 (detector)",
+          "note": "Length of one coil.",
+          "quote": "The coils, 1.8 cm in diameter (1.6 cm inner diameter), 6.8 cm long",
+          "sources": [
+            "src:orpheus-first-results-2004"
+          ],
+          "unit": "cm",
+          "value": 6.8,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "coil",
+      "name": "One pick-up coil with tin granules",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "Tin granules fill the coil. A particle that warms one of them flips it from superconducting to normal, and the coil picks up the change."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The other 55 coils, the solenoid and the detector chamber",
+      "reason": "No size of the chamber is printed."
+    },
+    {
+      "name": "The lead, copper and plastic shielding and the muon veto",
+      "reason": "Only thicknesses are printed, not outer sizes."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "orpheus",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

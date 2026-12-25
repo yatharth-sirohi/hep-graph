@@ -1,0 +1,55 @@
+{
+  "configuration": {
+    "sources": [
+      "src:precision-2-pioneer-proposal-arxiv-2203-01981"
+    ],
+    "text": "Planned: the liquid-xenon calorimeter option of the 2022 proposal. A crystal calorimeter is the other option."
+  },
+  "detector_id": "detector:pioneer",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The stopping target, at the centre of the sphere"
+  },
+  "layers": [
+    {
+      "dims": {
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "0.9 m",
+          "locator": "arXiv:2203.01981, calorimeter mechanical design, detector mounting surface",
+          "note": "Inner radius of the sphere the light sensors are mounted on, around the xenon.",
+          "quote": "the inner radius is set at 0.9 m to achieve the required number of radiation lengths of xenon",
+          "sources": [
+            "src:precision-2-pioneer-proposal-arxiv-2203-01981"
+          ],
+          "unit": "m",
+          "value": 0.9,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "calorimeter",
+      "name": "Liquid-xenon calorimeter",
+      "role": "em_calorimeter",
+      "shape": "sphere",
+      "what": "Liquid xenon around the stopping target flashes when a positron stops in it, which measures the positron's energy."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The beam openings",
+      "reason": "The design covers only part of the full sphere."
+    },
+    {
+      "name": "The stopping target, the light sensors and the outer vessel",
+      "reason": "The outline is the calorimeter sphere alone."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "pioneer",
+  "template": "scintillator-sphere",
+  "type": "detector_model"
+}

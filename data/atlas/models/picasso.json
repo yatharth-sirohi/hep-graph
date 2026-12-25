@@ -1,0 +1,71 @@
+{
+  "configuration": {
+    "sources": [
+      "src:picasso-final-results-2017"
+    ],
+    "text": "One part, not the whole detector: one of the 32 droplet modules of the final set-up."
+  },
+  "detector_id": "detector:picasso",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The centre of the module"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "17 cm",
+          "locator": "arXiv:1611.01499, detector section",
+          "note": "Diameter of one module.",
+          "quote": "consisted of cylindrical modules of 17 cm diameter and 40 cm height",
+          "sources": [
+            "src:picasso-final-results-2017"
+          ],
+          "unit": "cm",
+          "value": 17,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "40 cm",
+          "locator": "arXiv:1611.01499, detector section",
+          "note": "Height of one module.",
+          "quote": "consisted of cylindrical modules of 17 cm diameter and 40 cm height",
+          "sources": [
+            "src:picasso-final-results-2017"
+          ],
+          "unit": "cm",
+          "value": 40,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "module",
+      "name": "One droplet detector module",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "An acrylic cylinder of gel holding tiny superheated droplets. A recoiling nucleus boils a droplet, and microphones on the wall hear it."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The other 31 modules and their temperature-controlled boxes",
+      "reason": "No size of the whole set-up is printed."
+    },
+    {
+      "name": "The 50 cm water shield",
+      "reason": "Only its thickness is printed."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "picasso",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}
