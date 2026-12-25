@@ -40,7 +40,7 @@
         "id": "without-cdf",
         "label": "LEP, D0, ATLAS, LHCb (without CDF)",
         "locator": "arXiv:2308.09417, abstract",
-        "note": "The published combination first shifts each measurement to a common set of parton distributions and includes the errors they share. This page does neither, yet lands within 1 MeV; its error bar is a little smaller.",
+        "note": "The published combination first shifts each measurement to a common set of parton distributions and includes the errors they share. This page does neither, yet lands within 1 MeV; its error bar is a little smaller. The study used the ATLAS value of 2017, which ATLAS has since replaced: untick it to try the one of 2024.",
         "points": [
           "lep-2013-w-mass#mw",
           "d0-2012-w-mass#mw",
@@ -48,7 +48,7 @@
           "lhcb-2021-w-mass#mw"
         ],
         "published": "lhc-tevatron-2023-w-mass#mw-without-cdf",
-        "quote": "Combinations are performed removing each measurement individually, and a 91% probability of compatibility is obtained when the CDF measurement is removed. The corresponding value of the W boson mass is 80369.2 ± 13.3 MeV",
+        "quote": "Combinations are performed removing each measurement individually, and a 91% probability of compatibility is obtained when the CDF measurement is removed. The corresponding value of the W boson mass is 80369.2 ± 13.3 MeV, which differs by 3.6σ from the CDF value determined using the same PDF set.",
         "sources": [
           "src:plots-lhc-tevatron-2023"
         ]
@@ -57,7 +57,7 @@
         "id": "with-cdf",
         "label": "The same and CDF 2022",
         "locator": "arXiv:2308.09417, abstract",
-        "note": "Here the simple average is well above the published one. The working group moves the CDF value before combining, and CDF and D0 share large errors; this page does neither.",
+        "note": "Here the simple average is well above the published one. The working group moves the CDF value before combining, and CDF and D0 share some errors; this page does neither. For the same reason its pull for CDF is larger than the 3.6σ the study finds between CDF and the other results.",
         "points": [
           "lep-2013-w-mass#mw",
           "d0-2012-w-mass#mw",

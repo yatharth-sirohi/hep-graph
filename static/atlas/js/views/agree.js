@@ -5,8 +5,8 @@
 
 import { h, s, rich } from './chart.js';
 import {
-  PANELS, clash, combine, coverage, csvText, fixed, maxShared, measurementOf, pText,
-  parseArg, places, pull, selectionFrom, selectionParam, sharedFrom, standingSet, verdict,
+  PANELS, clash, combine, coverage, csvText, distinctNames, fixed, maxShared, measurementOf, pText,
+  parseArg, places, pull, quantityOf, relation, selectionFrom, selectionParam, sharedFrom, standingSet, verdict,
 } from './agree-model.js';
 import { UNIT_TEXT, bibtexText, buildModel, citationText, paperId } from './plot-model.js';
 import { PLOTS } from './plot-rows.js';
@@ -70,7 +70,7 @@ export async function mount(ctx) {
     return null;
   }
 
-  const model = buildModel(bundle, panelId);
+  const model = distinctNames(buildModel(bundle, panelId));
   const panel = model.panel;
   const byId = new Map(model.items.map((item) => [item.id, item]));
   const rules = { covers: coverage(model), contains: facts.contains };
@@ -174,7 +174,7 @@ export async function mount(ctx) {
     h('div', { class: 'ag-control' }, [
       h('label', { for: 'ag-shared' }, `An error all the ticked results share${unit ? ` (${unit})` : ''}`),
       h('div', { class: 'ag-row' }, [slider, number, sharedOut]),
-      h('p', { id: 'ag-shared-note', class: 'ag-note' }, 'Zero means they are independent. The shared part cannot be averaged away; it must be smaller than the smallest error ticked.'),
+      h('p', { id: 'ag-shared-note', class: 'ag-note' }, 'Zero means they are independent. The shared part cannot be averaged away; it must be smaller than the smallest error ticked. It moves all the results together, so it cannot explain a difference between them: raising it raises χ².'),
     ]),
     h('label', { class: 'ag-check' }, [scaleBox, ' Enlarge the error by the scale factor S when they scatter too much']),
     h('label', { class: 'ag-select' }, ['Compare with', compare]),
@@ -282,16 +282,17 @@ export async function mount(ctx) {
     if (ref) {
       const difference = got.mean - ref.value;
       const digits = places(Math.min(got.quoted, ref.sigma));
-      const independent = ref.item.paper.role === 'prediction';
+      const how = relation(ref.item, list.map((e) => e.item), rules);
       const current = cases.find((c) => c.published === ref.item.id && c.points.length === list.length && c.points.every((id) => chosen.has(id)));
       const link = ref.item.paper.sources?.[0];
       out.push(h('div', { class: 'ag-published', id: 'ag-published' }, [
         h('p', {}, [`Compared with ${ref.item.fullName}: `, h('strong', {}, rich(ref.item.valueText)), '. ', link?.url ? external(link.url, paperId(ref.item.paper.paper) || 'source') : null]),
-        h('p', {}, Number(fixed(Math.abs(difference), digits)) === 0 ? 'The average here is the same, to the precision shown.' : `The average here is ${withUnit(fixed(Math.abs(difference), digits))} ${difference >= 0 ? 'higher' : 'lower'}${independent
+        h('p', {}, Number(fixed(Math.abs(difference), digits)) === 0 ? 'The average here is the same, to the precision shown.' : `The average here is ${withUnit(fixed(Math.abs(difference), digits))} ${difference >= 0 ? 'higher' : 'lower'}${how === 'independent'
           ? `, ${(Math.abs(difference) / Math.hypot(got.quoted, ref.sigma)).toFixed(1)} σ (the two errors added in quadrature).`
-          : '. It is not given in σ: the two use some of the same data.'}`),
-        ref.item.point.quantity && !list.every((e) => e.item.point.quantity === ref.item.point.quantity)
-          ? h('p', { class: 'ag-problem', id: 'ag-quantity' }, ['It is ', rich(ref.item.point.quantity), ', a near relative of the quantity averaged here, not the same one.']) : null,
+          : how === 'average' ? '. It is not given in σ: a published average may already include these results.'
+            : '. It is not given in σ: the two share data, or may do.'}`),
+        quantityOf(ref.item) && !list.every((e) => quantityOf(e.item) === quantityOf(ref.item))
+          ? h('p', { class: 'ag-problem', id: 'ag-quantity' }, ['It is ', ...rich(quantityOf(ref.item)), ', a near relative of the quantity averaged here, not the same one.']) : null,
         current ? h('p', { class: 'ag-casenote' }, current.note) : null,
         current ? h('details', {}, [h('summary', {}, 'What the paper says it combined'), quoteView(current.quote), h('p', { class: 'ag-sub' }, current.locator)]) : null,
       ]));

@@ -73,6 +73,25 @@ const CDF = 'cdf-2022-w-mass#mw';
     assert.match(await text(muon, '#ag-mean'), /^116592071 ± 14 /);
   });
 
+  await record('every panel draws, with everything it can be compared with', async (open) => {
+    for (const panel of ['w-mass/first', 'muon-g-2/value', 'neutrino-mixing/dm2-32', 'neutrino-mixing/theta23',
+      'neutrino-mixing/theta13', 'neutrino-mixing/dm2-21', 'neutrino-mixing/theta12']) {
+      const page = await open('', DESKTOP, { route: `/atlas/view/agree/${panel}`, ready: '.ag-verdict, .view-error, [role="alert"]:not([hidden])' });
+      assert.match(await text(page, '.ag-mean'), /±/, panel);
+      for (const value of await page.locator('#ag-compare option').evaluateAll((els) => els.map((el) => el.value))) {
+        await page.locator('#ag-compare').selectOption(value);
+        assert.equal(await page.locator('#ag-published').count(), value === 'none' ? 0 : 1, `${panel} ${value}`);
+      }
+      if (panel === 'neutrino-mixing/dm2-32') {
+        await page.locator('#ag-compare').selectOption('nufit-2024-mixing#dm2-32');
+        assert.match(await text(page, '#ag-quantity'), /31.*near relative/);
+      }
+      await page.context().close();
+    }
+    const cdf = await open('?ag1=cdf-2022-w-mass.mw');
+    assert.match(await text(cdf, '#ag-published'), /σ \(the two errors added in quadrature\)/);
+  });
+
   await record('keyboard: CDF in and out, the shared error, the address restores it all', async (open) => {
     const page = await open();
     await box(page, CDF).focus();

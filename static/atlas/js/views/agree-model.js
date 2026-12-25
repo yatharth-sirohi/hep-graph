@@ -5,7 +5,7 @@
 // No DOM, so tests/test_atlas_agree.py runs it under Node.
 
 import { buildCsv } from '../research/files.js';
-import { paperId } from './plot-model.js';
+import { conversionText, paperId } from './plot-model.js';
 
 /** The panels the tool opens on: history plots whose y axis is one physical quantity. */
 export const PANELS = {
@@ -108,7 +108,8 @@ export function combine(rows, { shared = 0, scale = true } = {}) {
     factor, scaled: scale && factor > 1,
     quoted: scale ? error * factor : error,
     weights: weights.map((w) => w / total),
-    left: rows.length - precise.length,
+    // Only where S was worked out at all.
+    left: factor > 1 ? rows.length - precise.length : 0,
   };
 }
 
@@ -155,6 +156,27 @@ export function measurementOf(item) {
   return { ok: true, value: point.value, sigma, uneven: Math.abs((point.bar[1] - point.value) - (point.value - point.bar[0])) > sigma * 1e-6 };
 }
 
+const CHANNELS = { 'four-lepton': 'four leptons', diphoton: 'two photons' };
+
+/** The plot's model with its marks told apart by name: one paper's results in several decay
+ * channels print one label, so those say their channel too. A copy: the plot's is not changed. */
+export function distinctNames(model) {
+  const count = new Map();
+  for (const { fullName } of model.items) count.set(fullName, (count.get(fullName) || 0) + 1);
+  const named = (item) => (count.get(item.fullName) > 1 && item.point.channel
+    ? { ...item, fullName: `${item.fullName}, ${CHANNELS[item.point.channel] || item.point.channel}` } : item);
+  return { ...model, items: model.items.map(named) };
+}
+
+/** How the value compared with stands to the ticked results: 'independent' (a prediction, or a
+ * measurement sharing no data with any of them), 'average' (its inputs are not recorded here,
+ * so it may share data), or 'shared'. */
+export function relation(reference, chosen, rules) {
+  if (reference.paper.role === 'prediction') return 'independent';
+  if (reference.paper.role === 'average') return 'average';
+  return chosen.some((item) => item.id === reference.id || overlap(reference, item, rules)) ? 'shared' : 'independent';
+}
+
 /** Which file holds which other's data: it replaced it, or its paper says it adds its data. */
 export function coverage(model) {
   const direct = new Map();
@@ -179,13 +201,18 @@ export function coverage(model) {
   };
 }
 
+/** A mark's quantity where it is not quite the axis's own: the record's `quantity`, or the
+ * reactors' Δm²ee, which only its definition names. */
+export function quantityOf({ point }) {
+  return point.quantity || (/^\|?Δm²ee/.test(point.definition || '') ? 'Δm²ee' : '');
+}
+
 /** Why two marks must not be averaged together, or null where nothing says they share data.
  * `covers` is coverage(model); `contains` is agree.json's. */
 export function overlap(a, b, { covers, contains = {} }) {
   const [fa, fb] = [a, b].map((i) => fileOf(i.id));
   const differ = (key) => !!a.point[key] && !!b.point[key] && a.point[key] !== b.point[key];
-  const qa = a.point.quantity || '';
-  const qb = b.point.quantity || '';
+  const [qa, qb] = [a, b].map(quantityOf);
   if (qa !== qb) return `They are not the same quantity (${qa || 'the axis’s own'} and ${qb || 'the axis’s own'}).`;
   if (fa === fb) return differ('channel') ? null : 'Both are from one paper, and nothing here shows that their data are separate.';
   if (covers(fa, fb)) return `${a.fullName} uses the data of ${b.fullName}, or replaces it.`;
@@ -215,7 +242,7 @@ export function clash(item, chosen, rules) {
 export function standingSet(model, rules) {
   const chosen = [];
   const open = model.items.filter((i) => !i.superseded && measurementOf(i).ok)
-    .sort((a, b) => !!a.point.quantity - !!b.point.quantity || measurementOf(a).sigma - measurementOf(b).sigma || a.id.localeCompare(b.id));
+    .sort((a, b) => !!quantityOf(a) - !!quantityOf(b) || measurementOf(a).sigma - measurementOf(b).sigma || a.id.localeCompare(b.id));
   for (const item of open) if (!clash(item, chosen, rules)) chosen.push(item);
   return chosen.map((i) => i.id);
 }
@@ -265,7 +292,13 @@ export function pText(p) {
 
 // ------------------------------------------------------------------ taking it away
 
-export const CSV_HEADER = ['section', 'name', 'value', 'error', 'unit', 'weight', 'pull', 'source_id', 'reference', 'locator', 'quote'];
+export const CSV_HEADER = ['section', 'name', 'value', 'error', 'unit', 'weight', 'pull', 'source_id', 'reference', 'locator', 'quote', 'note'];
+
+/** What was done to the printed numbers of a mark, for whoever checks a row against its quote. */
+const noteOf = (item, model) => {
+  const how = conversionText(item.point, model.panel);
+  return [quantityOf(item) && `This is ${quantityOf(item)}`, how && `Converted: ${how}`, measurementOf(item).uneven && 'Unequal errors: their mean is given'].filter(Boolean).join('. ');
+};
 
 const sourceOf = (item) => (item.paper.sources || []).find((s) => (item.point.sources || []).includes(s.id)) || (item.paper.sources || [])[0];
 
@@ -282,7 +315,7 @@ export function csvText(view, { link, accessed }) {
   const published = (section, entry, more) => row(section, entry.item.fullName, {
     value: entry.value, error: entry.sigma, unit,
     source_id: sourceOf(entry.item)?.id, reference: paperId(entry.item.paper.paper) || sourceOf(entry.item)?.url,
-    locator: entry.item.point.locator, quote: entry.item.point.quote, ...more,
+    locator: entry.item.point.locator, quote: entry.item.point.quote, note: noteOf(entry.item, model), ...more,
   });
   const rows = [
     row('input', 'Results ticked', { value: chosen.length }),

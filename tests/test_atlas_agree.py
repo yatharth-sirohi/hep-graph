@@ -42,7 +42,7 @@ const two = A.combine(rows([10, 1], [12, 2]));
 const shared = A.combine(rows([10, 1], [14, 1]), { shared: 0.6 });
 const ceiling = A.combine(rows([0, 1], [3, 1], [60, 100]));
 const hand = {
-  one, two, shared, ceiling,
+  one, two, shared, ceiling, calm: A.combine(rows([0, 1], [0.1, 1], [1, 100])),
   unscaled: A.combine(rows([10, 1], [14, 1]), { scale: false }),
   capped: A.combine(rows([10, 1], [14, 2]), { shared: 9 }),
   alone: A.combine(rows([10, 1])), none: A.combine([]),
@@ -95,6 +95,11 @@ console.log(JSON.stringify({
   hand, made,
   bad: A.selectionFrom('cdf-2012-w-mass.mw,cdf-2022-w-mass.mw,nonsense', w, wr),
   parsed: [A.parseArg(''), A.parseArg('muon-g-2'), A.parseArg('neutrino-mixing/theta13'), A.sharedFrom('7.5'), A.sharedFrom('-3'), A.sharedFrom('x')],
+  relations: [['cdf-2022-w-mass#mw'], ['atlas-2017-w-mass#mw'], ['cdf-2022-w-mass#mw', 'lep-2013-w-mass#mw']].map((ids) =>
+    A.relation(w.items.find((i) => i.id === 'lhc-tevatron-2023-w-mass#mw-without-cdf'), w.items.filter((i) => ids.includes(i.id)), wr)),
+  roles: ['prediction', 'average'].map((role) => A.relation({ id: 'x#y', paper: { role }, point: {} }, w.items, wr)),
+  names: Object.fromEntries(Object.entries(A.PANELS).flatMap(([plot, ids]) => ids.map((id) =>
+    [`${plot}/${id}`, A.distinctNames(P.buildModel(bundles[plot], id)).items.filter((i) => A.measurementOf(i).ok).map((i) => i.fullName)]))),
   combinable: [A.combinable('muon-g-2', 'precision'), A.combinable('w-mass', 'main'), A.combinable('proton-decay', 'e-pi0')],
   panels: A.PANELS,
 }));
@@ -148,6 +153,7 @@ def test_shared_error_and_ceiling(made):
     assert shared["mean"] == 12 and shared["error"] == pytest.approx(math.sqrt(0.64 / 2 + 0.36))
     assert shared["chi2"] == pytest.approx(8 / 0.64)
     assert h["capped"]["shared"] == pytest.approx(0.99)
+    assert h["calm"]["factor"] == 1 and h["calm"]["left"] == 0   # no S worked out, so nothing left out of it
     ceiling = h["ceiling"]               # the +- 100 result takes no part in S
     mean_of_precise = 1.5
     assert ceiling["mean"] == pytest.approx((0 + 3 + 60e-4) / 2.0001)
@@ -208,6 +214,7 @@ def test_overlapping_and_superseded_results_cannot_be_combined(made):
         (dm, "minos-plus-2020-mixing#dm2", "minos-2011-mixing#dm2"),    # ... and what that replaced
         (dm, "sk-t2k-2024-mixing#dm2-32", "t2k-2025-mixing#dm2"),       # a joint fit and a member
         (dm, "juno-2026-mixing#dm2-32", "nova-2025-mixing#dm2-32"),     # Δm²31 is not Δm²32
+        (dm, "reno-2024-mixing#dm2", "nova-2025-mixing#dm2-32"),         # nor is the reactors' Δm²ee
     ]
     for panel, a, b in refused:
         assert clash(panel, a, b), (a, b)
@@ -220,6 +227,18 @@ def test_overlapping_and_superseded_results_cannot_be_combined(made):
     for panel, a, b in allowed:
         assert not clash(panel, a, b), (a, b)
     assert made["bad"] == {"ids": ["cdf-2012-w-mass#mw"], "dropped": 2}
+
+
+def test_what_is_compared_with_is_called_independent_only_when_it_is(made):
+    # The study without CDF shares nothing with CDF 2022 alone, but holds ATLAS 2017 and LEP.
+    assert made["relations"] == ["independent", "shared", "shared"]
+    assert made["roles"] == ["independent", "average"]
+
+
+def test_no_two_results_of_a_panel_have_one_name(made):
+    for panel, names in made["names"].items():
+        assert len(set(names)) == len(names), (panel, sorted(n for n in names if names.count(n) > 1))
+    assert "ATLAS and CMS, Run 1 combination (2015), two photons" in made["names"]["higgs-mass/main"]
 
 
 def test_every_panel_starts_from_a_set_without_overlap_and_the_address_keeps_it(made):
@@ -240,13 +259,15 @@ def test_the_download_and_the_plot_left_as_it_was(made):
         assert row["unchanged"], panel
     row = made["made"]["muon-g-2/value"]
     lines = row["csv"].lstrip("\ufeff").split("\r\n")
-    assert "section,name,value,error,unit,weight,pull,source_id,reference,locator,quote" in lines
+    assert "section,name,value,error,unit,weight,pull,source_id,reference,locator,quote,note" in lines
     sections = [line.split(",")[0] for line in lines if line and not line.startswith(("#", "section", '"#'))]
     assert sections.count("input") == 3 and sections.count("output") == 6
     assert sections.count("published value") == 0
     ticked = [line for line in lines if line.startswith('"published value, ticked"')]
     assert len(ticked) == len(row["standing"]) and all("src:" in line and "arXiv:" in line for line in ticked)
     assert sections.count("method") == 7
+    # A converted value says how, so that its row can be checked against its quote.
+    assert "Converted: t / (1 + t)" in made["made"]["neutrino-mixing/theta12"]["csv"]
     assert any("Simple average made on this page" in line for line in lines)
 
 

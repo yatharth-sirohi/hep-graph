@@ -51,6 +51,7 @@
 .ag-table caption { text-align: left; font-weight: 600; padding-bottom: var(--space-2); }
 .ag-table th, .ag-table td { text-align: left; vertical-align: top; padding: var(--space-2); border-bottom: 1px solid var(--line); }
 .ag-table tr.is-on { background: var(--panel); }
+.ag-table td:last-child { min-width: 12em; }
 .ag-name { display: flex; align-items: flex-start; gap: var(--space-2); min-height: 32px; }
 .ag-table summary, .ag-cannot summary { cursor: pointer; min-height: 32px; overflow-wrap: anywhere; }
 .ag-citation { width: 100%; }
