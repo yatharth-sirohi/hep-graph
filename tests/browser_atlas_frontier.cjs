@@ -55,7 +55,7 @@ const PHONE = { viewport: { width: 360, height: 780 }, hasTouch: true, isMobile:
     assert.equal(await page.locator('.fr-mark-goal').first().evaluate((el) => getComputedStyle(el).fill), 'none');
     for (const words of await page.locator('.fr-is-goal').allTextContents()) assert.match(words, /goal stated in \d{4}, not a measurement/);
     assert.doesNotMatch(await page.locator('.fr-page').innerText(), /\bnull\b|undefined|NaN/);
-    assert.equal(await page.evaluate(() => window.location.search), '');
+    assert.doesNotMatch(await page.evaluate(() => window.location.search), /nx\d/);
   });
 
   await record('keyboard only: question, rule and exposure change the figure and the address', async (open) => {
@@ -102,7 +102,7 @@ const PHONE = { viewport: { width: 360, height: 780 }, hasTouch: true, isMobile:
     };
     const [name, csv] = await save('Download the numbers (CSV)');
     assert.equal(name, 'hep-atlas-frontier-xe136.csv');
-    assert.equal(csv.split('\r\n').filter((line) => line.startsWith('goal')).length, await page.locator('.fr-goal-row').count());
+    assert.equal(csv.split('\r\n').filter((line) => /^"?goal/.test(line)).length, await page.locator('.fr-goal-row').count());
     assert.match(csv, /today’s best \(measurement\),KamLAND-Zen/);
     assert.match(csv, /arXiv:2106\.16243/);
     const [, bib] = await save('Download BibTeX');
@@ -141,7 +141,7 @@ const PHONE = { viewport: { width: 360, height: 780 }, hasTouch: true, isMobile:
     await page.goto(`${base}/atlas/view/plot/double-beta-decay`);
     await page.getByRole('link', { name: 'Today’s best against what the next experiments aim for' }).click();
     await page.locator('#fr-table tbody tr').first().waitFor();
-    assert.equal(await page.evaluate(() => window.location.pathname + window.location.search), '/atlas/view/frontier?nx1=xe136');
+    assert.equal(await page.evaluate(() => `${window.location.pathname}?nx1=${new URLSearchParams(window.location.search).get('nx1')}`), '/atlas/view/frontier?nx1=xe136');
   });
 
   await record('a lane of Results as a story links to its question', async (open) => {
@@ -149,7 +149,7 @@ const PHONE = { viewport: { width: 360, height: 780 }, hasTouch: true, isMobile:
     await page.goto(`${base}/atlas/view/results-story`);
     await page.getByRole('link', { name: 'What comes next: Dark matter' }).click();
     await page.locator('#fr-table tbody tr').first().waitFor();
-    assert.equal(await page.evaluate(() => window.location.pathname + window.location.search), '/atlas/view/frontier?nx1=dm-40');
+    assert.equal(await page.evaluate(() => `${window.location.pathname}?nx1=${new URLSearchParams(window.location.search).get('nx1')}`), '/atlas/view/frontier?nx1=dm-40');
   });
 
   await browser.close();

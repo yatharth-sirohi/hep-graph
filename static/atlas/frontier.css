@@ -19,7 +19,7 @@
 .fr-figure { margin: 0; max-width: 860px; }
 .fr-svg { display: block; width: 100%; height: auto; }
 .fr-svg text { fill: currentColor; font-family: var(--font-ui); }
-.fr-row text { paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+.fr-row text { paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; }
 .fr-svg .fr-svg-stamp { fill: var(--amber); font-size: 14px; font-weight: 700; }
 .fr-svg .fr-name { font-size: 14px; font-weight: 700; }
 .fr-svg .fr-small { font-size: 12px; }
@@ -42,7 +42,7 @@
 .fr-table summary { min-height: 32px; cursor: pointer; overflow-wrap: anywhere; }
 @media (max-width: 900px) {
   /* Each row becomes a labelled card. */
-  .fr-table, .fr-table tbody, .fr-table tr, .fr-table th, .fr-table td { display: block; }
+  .fr-table, .fr-table caption, .fr-table tbody, .fr-table tr, .fr-table th, .fr-table td { display: block; }
   .fr-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .fr-table tr { border: 1px solid var(--line-strong); border-radius: var(--radius); margin-bottom: var(--space-2); padding: var(--space-1) 0; }
   .fr-table td::before { content: attr(data-label) ": "; color: var(--muted); }
