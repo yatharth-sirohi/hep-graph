@@ -151,14 +151,19 @@ const noWebGL = () => {
       'Muons and neutrinos traverse the calorimeters', 'Particle-flow reconstruction']) {
       assert.ok(evidence.includes(words), words);
     }
-    assert.deepEqual(await page.locator('#fp-detector option').evaluateAll((o) => o.map((e) => e.value)), ['cms', 'atlas']);
+    assert.deepEqual(await page.locator('#fp-detector option').evaluateAll((o) => o.map((e) => e.value)), ['cms', 'alice', 'atlas', 'lhcb']);
     await page.context().close(); // one 3D page at a time: the test browser draws in software
     const atlas = await open('/atlas/view/fire/atlas');
     assert.match(await atlas.locator('.fp-leaves').innerText(), /outer toroid magnets, which bend muons along the beam direction/);
     assert.equal(await atlas.locator('.fp-none').count(), 0);
     await atlas.context().close();
-    const alice = await open('/atlas/view/fire/alice', DESKTOP, { ready: false });
-    assert.match(await alice.locator('.fp-none').innerText(), /not offered here\. Its model has no full ring around the beam, with sourced sizes, for the electromagnetic calorimeter\./);
+    const lz = await open('/atlas/view/fire/lz', DESKTOP, { ready: false });
+    assert.match(await lz.locator('.fp-none').innerText(), /not offered here\. This works only in a collider detector/);
+    await lz.context().close();
+    const alice = await open('/atlas/view/fire/alice');
+    await fire(alice, 'electron');
+    assert.match(await sentence(alice), /Nothing here stops it\./);
+    assert.match(await alice.locator('.fp-leaves').innerText(), /No calorimeter goes all the way round ALICE/);
   });
 
   await record('the address holds the last track; six at most; clear; another detector', async (open) => {

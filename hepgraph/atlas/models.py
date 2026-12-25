@@ -2072,15 +2072,23 @@ def _group_words(group: str, members: list, geoms: dict, origin: str, template: 
 
 
 def fire_eligibility(bundle: dict) -> dict:
-    """{ok, reason}: whether "Fire a particle" can use the model (section 4.1)."""
+    """{ok, reason, kind}: whether "Fire a particle" can use the model (section 4.1), and how:
+    a `barrel` seen along the beam, a `tracking` barrel with no calorimeter (ALICE), or a
+    `forward` spectrometer seen from above (LHCb)."""
     def no(reason):
-        return {'ok': False, 'reason': reason}
+        return {'ok': False, 'reason': reason, 'kind': None}
 
-    if bundle['template'] != 'collider-barrel' or bundle['level'] != _LAYERED_LEVEL:
-        return no('This works only in a collider detector built in rings around the beam and modelled layer by layer.')
+    layered = bundle['level'] == _LAYERED_LEVEL
+    if layered and bundle['template'] == 'forward-spectrometer':
+        return _forward_eligibility(bundle, no)
+    if bundle['template'] != 'collider-barrel' or not layered:
+        return no('This works only in a collider detector modelled layer by layer.')
     if not any(f['kind'] == 'solenoid' and f.get('value') and f.get('peak') is False for f in bundle['field']):
         return no('No sourced solenoid field.')
-    for role in ('tracker', 'em_calorimeter', 'hadron_calorimeter', 'muon_system'):
+    calorimeters = any(l['role'] in ('em_calorimeter', 'hadron_calorimeter') for l in bundle['layers'])
+    roles = (('tracker', 'em_calorimeter', 'hadron_calorimeter', 'muon_system') if calorimeters
+             else ('tracker', 'particle_id'))
+    for role in roles:
         # The muon chambers may be a ghost in length, as long as both radii are sourced
         # (the particle is followed across them, not along them).
         def sourced(layer):
@@ -2094,9 +2102,19 @@ def fire_eligibility(bundle: dict) -> dict:
                    and (l['geom']['z0'] <= 0 <= l['geom']['z1'] or (l['geom']['mirror'] and l['geom']['z0'] == 0))
                    for l in bundle['layers']):
             return no(f'Its model has no full ring around the beam, with sourced sizes, for the {ROLE_LABELS[role].lower()}.')
-    if not bundle.get('muon_loss'):
+    if calorimeters and not bundle.get('muon_loss'):
         return no('No sourced energy loss of a muon in the calorimeters.')
-    return {'ok': True, 'reason': None}
+    return {'ok': True, 'reason': None, 'kind': 'barrel' if calorimeters else 'tracking'}
+
+
+def _forward_eligibility(bundle: dict, no) -> dict:
+    ids = {l['id'] for l in bundle['layers']}
+    if not any(f['kind'] == 'dipole' and f.get('integral') and f.get('region') in ids for f in bundle['field']):
+        return no('No sourced bending power of its magnet.')
+    for role in ('em_calorimeter', 'hadron_calorimeter', 'muon_system'):
+        if not any(l['role'] == role and l['geom']['kind'] == 'box' and not l['ghost'] for l in bundle['layers']):
+            return no(f'Its model has no sourced plane for the {ROLE_LABELS[role].lower()}.')
+    return {'ok': True, 'reason': None, 'kind': 'forward'}
 
 
 # ---------------------------------------------------------------------------
@@ -2320,7 +2338,7 @@ def pages(bundles: dict[str, dict]) -> dict[str, tuple[str, str]]:
 
 def _fire_pages(models: dict) -> dict[str, tuple[str, str]]:
     """`view/fire` and one `view/fire/<slug>` for each detector "Fire a particle" can use."""
-    text = 'Send an electron, photon, muon, pion, neutron or neutrino into {} and see which layer stops it.'
+    text = 'Send an electron, photon, muon, pion, neutron or neutrino into {} and see how far it gets.'
     named = lambda name: f'the {name}' if name.endswith('detector') else name
     out = {f'view/fire/{slug}': (f'Fire a particle in {named(row["name"])}', text.format(named(row['name'])))
            for slug, row in sorted(models.items()) if (row.get('fire') or {}).get('ok')}

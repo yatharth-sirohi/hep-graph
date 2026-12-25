@@ -63,7 +63,14 @@ export function barrelLayers(bundle) {
   return bundle.layers.filter((l) => onAxis(l.geom) && radiiSourced(l)).sort((a, b) => a.geom.r0 - b.geom.r0);
 }
 
-/** What the physics needs, read from a bundle whose `fire.ok` is true. */
+/** Where ALICE's missing all-round calorimeter is said (the ALICE performance paper). */
+export const TRACKING_CLAIMS = [
+  { label: 'ITS, TPC, TRD and TOF go all the way round; PHOS and the electromagnetic calorimeter (EMCal) do not', quote: 'The first four cover the full azimuth' },
+  { label: 'The muon spectrometer is on one side, along the beam, not all round', quote: 'The MUON spectrometer covers \u22124.0 < \u03b7 < \u22122.5' },
+].map((c) => ({ ...c, locator: 'arXiv:1402.4476, section 1 and figure 1', sourceIds: ['src:alice-performance-arxiv-2014'] }));
+
+/** What the physics needs, read from a bundle whose `fire.ok` is true. A barrel with no
+ * calorimeter layer at all (ALICE) is a "tracking" barrel: nothing in it stops a particle. */
 export function detectorFrom(bundle) {
   const field = bundle.field.find((f) => f.kind === 'solenoid' && f.value && f.peak === false);
   const barrel = barrelLayers(bundle);
@@ -80,8 +87,10 @@ export function detectorFrom(bundle) {
     em: role('em_calorimeter')[0],
     had: role('hadron_calorimeter')[0],
     muon: role('muon_system'),
-    muonLoss: bundle.muon_loss.gev,
-    muonLossQuantity: bundle.muon_loss.quantity,
+    tracking: !role('em_calorimeter').length && !role('hadron_calorimeter').length,
+    idLayers: role('particle_id'),
+    muonLoss: bundle.muon_loss?.gev ?? null,
+    muonLossQuantity: bundle.muon_loss?.quantity ?? null,
     outer: Math.max(...barrel.map((l) => l.geom.r1)),
   };
 }
@@ -120,6 +129,14 @@ function words(kind, outcome, ending) {
   return `The ${short} left no track. It stopped in the ${LAYER_WORDS[ending]}.`;
 }
 
+function trackingWords(kind, outcome) {
+  const short = (particle(kind).short ?? particle(kind).name).toLowerCase();
+  if (outcome === 'curled') return 'The field bent it so tightly that it turned back inside the tracking layers.';
+  if (kind === 'neutrino') return 'The neutrino left nothing in any layer.';
+  if (outcome === 'left') return `The ${short} left no track, and no layer of this slice stops it.`;
+  return `The ${short} left a curved track through the tracking layers and left the slice. Nothing here stops it.`;
+}
+
 export const radiusWords = (track, det) => (track.radius === null
   ? 'It has no electric charge, so the field does not bend its path.'
   : `At ${track.energy} GeV in a ${det.tesla} T field the curve has a radius of ${formatRadius(track.radius)}.`);
@@ -139,6 +156,8 @@ export function trace(det, { kind, energy, charge = -1, phi = 0 }) {
   let ending = what.ends;
   if (ending === 'muon') ending = energy <= det.muonLoss ? 'had' : 'through'; // at the loss itself, nothing is left
   const layerFor = { em: det.em, had: det.had }[ending] ?? null;
+
+  if (det.tracking) ending = 'out';
 
   const polar = (r, a) => [r * Math.cos(a), r * Math.sin(a)];
   const turnAt = (r) => 2 * Math.asin(Math.min(r / (2 * radius), 1));
@@ -164,8 +183,22 @@ export function trace(det, { kind, energy, charge = -1, phi = 0 }) {
   };
   const result = (fields) => ({
     kind, energy, charge: q, phi, radius, dashed: !q, shower: [], marks: [], note: '', ...fields,
-    sentence: words(kind, fields.outcome, ending === 'through' ? 'had' : ending),
+    sentence: det.tracking ? trackingWords(kind, fields.outcome) : words(kind, fields.outcome, ending === 'through' ? 'had' : ending),
   });
+
+  if (ending === 'out') {
+    // Where a tracking barrel marks a charged particle: the tracker and identification layers.
+    const seen = [...det.tracker, ...det.idLayers];
+    if (q && 2 * radius < coil) {
+      const end = Math.min(2 * radius, det.tracker.at(-1).geom.r1) * 0.95;
+      return result({
+        outcome: 'curled', layer: det.tracker.filter((l) => l.geom.r0 < end).at(-1)?.id ?? null,
+        points: arc(2 * Math.PI - turnAt(end)),
+      });
+    }
+    const marks = q ? seen.filter((l) => l.geom.r1 < coil).map((l) => at((l.geom.r0 + l.geom.r1) / 2).point) : [];
+    return result({ outcome: q ? 'through' : 'left', layer: null, points: pathTo(det.outer * BEYOND), marks });
+  }
 
   // Correction 1: a charged particle that cannot reach the coil, or the layer it would end
   // in, goes round in the field instead.
@@ -209,6 +242,18 @@ export function trace(det, { kind, energy, charge = -1, phi = 0 }) {
 
 /** What the page says it leaves out, for this detector. */
 export function simplifications(det) {
+  if (det.tracking) {
+    return [
+      'It shows one particle at a time. A real collision of lead nuclei makes thousands.',
+      'Every particle leaves at right angles to the beam.',
+      'No calorimeter goes all the way round ALICE: the electromagnetic calorimeter and PHOS cover only part of the circle and are not drawn, so here nothing stops a particle. A real electron, photon or hadron would often be absorbed in them or in the magnet.',
+      'The field is the same everywhere inside the magnet and zero outside it. The sources say it runs along the beam, not which way, so the side a track turns to is a choice. That opposite charges turn opposite ways is not.',
+      'Energy is treated as momentum times the speed of light. That is close for light particles and poor for a slow neutron.',
+      'No energy is lost on the way, so each curve keeps one radius. A photon may turn into an electron and a positron in the material; that is not drawn.',
+      'The marks where a track crosses a layer are drawings. The speed is not real.',
+      'Only a thin slice across the middle is drawn: the barrel layers around the beam. The muon arm and other parts are not.',
+    ];
+  }
   const outside = det.had.geom.r0 < det.coilRadius
     ? 'In the real iron yoke outside the coil, muons bend back the other way and lose more energy; neither is shown.'
     : 'The outer toroid magnets, which bend muons along the beam direction, are not shown bending the track.';
