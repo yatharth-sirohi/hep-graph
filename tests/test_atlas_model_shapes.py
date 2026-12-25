@@ -559,9 +559,9 @@ console.log(JSON.stringify([
 """, _bundles())
     assert got == [
         "25.7 m long, 14 m across. 7 parts, 6 with sourced sizes.",
-        "Magnet · 6.3 m inside",
+        "Magnet · 6.3 m inner diameter",
         "Muon system · size not sourced",
-        "Superconducting solenoid. Magnet. 6.3 m inside.",
+        "Superconducting solenoid. Magnet. 6.3 m inner diameter.",
         "0.7 m, in the silicon strip tracker",
         "12 m, between parts",
         "2 m, in the LXe target",

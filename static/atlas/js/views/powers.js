@@ -139,7 +139,7 @@ export async function mount(ctx) {
     ]),
   ]);
   host.body.replaceChildren(root);
-  host.method.append(h('p', {}, 'All five objects are placed in one frame of metres with its origin at the CMS collision point and drawn with one number of pixels for each metre. The slider is the power of ten of the metres across the shorter side of the picture. The sizes are quoted beside the picture, except the person’s, which is nominal.'));
+  host.method.append(h('p', {}, 'All five objects are placed in one frame of metres with its origin at the CMS collision point and drawn with one number of pixels for each metre. The slider is the power of ten of the metres across the shorter side of the picture; the corner of the picture gives its width. The sizes are quoted beside the picture, except the person’s, which is nominal.'));
 
   // ------------------------------------------------------------------ the captions
   const loadSources = () => loader.getSources();
@@ -310,13 +310,13 @@ export async function mount(ctx) {
 
     const bar = barFor(k, Math.min(width / 3, 220));
     const foot = height - 14;
-    const span = `${lengthWords(10 ** pt)} across`;
+    const span = `${lengthWords(width / k)} across`; // the picture's width: 10 ** pt is its shorter side
     out.push(`<rect x="6" y="${foot - 30}" width="${n2(Math.max(bar.px + 16, span.length * font * 0.6 + 16))}" height="40" rx="6" fill="${colours.background}" fill-opacity="0.85"/>`);
     out.push(`<path data-scalebar="${bar.m}" d="M14 ${foot - 6}v6h${n2(bar.px)}v-6" fill="none" stroke="${colours.text}" stroke-width="2"/>`);
     out.push(`<text data-scaletext x="14" y="${foot - 12}" fill="${colours.text}" font-size="${font}">${esc(bar.label)}</text>`);
     out.push(`<text data-span x="${n2(width - 10)}" y="${foot}" text-anchor="end" fill="${colours.text}" font-size="${font}" stroke="${colours.background}" stroke-width="3" paint-order="stroke">${esc(span)}</text>`);
 
-    const title = `Powers of ten: a picture ${lengthWords(10 ** pt)} across`;
+    const title = `Powers of ten: a picture ${span}`;
     return `<svg xmlns="http://www.w3.org/2000/svg" data-pt="${n2(pt)}" data-k="${k}" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${esc(title)}" font-family="Inter, system-ui, sans-serif"><title>${esc(title)}</title><desc>${esc(textParagraphs[0])}</desc>${out.join('')}${labels.join('')}</svg>`;
   }
 
@@ -326,7 +326,8 @@ export async function mount(ctx) {
     const height = Math.max(240, stage.clientHeight || 420);
     stage.innerHTML = picture(width, height);
     slider.value = String(pt);
-    slider.setAttribute('aria-valuetext', `${lengthWords(10 ** pt)} across, nearest ${between(pt, rows).near.short}`);
+    const across = lengthWords(width / scaleFor(pt, width, height));
+    slider.setAttribute('aria-valuetext', `${across} across, nearest ${between(pt, rows).near.short}`);
     paintCard();
   }
 

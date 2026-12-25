@@ -109,9 +109,10 @@ export function formatMetres(metres, digits = 2) {
   return `${formatNumber(metres, digits)} m`;
 }
 
-// How a fact's label reads after its value: "6.3 m inside".
+// How a fact's label reads after its value: "6.3 m inner diameter". An inner diameter says so in
+// full: in one list it stands beside inner radii, and the two must not be taken for each other.
 const SUFFIX = {
-  'inner diameter': 'inside', 'outer diameter': 'across', 'inner radius': 'inner radius',
+  'inner diameter': 'inner diameter', 'outer diameter': 'across', 'inner radius': 'inner radius',
   'outer radius': 'outer radius', diameter: 'across', radius: 'radius', length: 'long', width: 'wide', height: 'tall', thickness: 'thick',
 };
 
@@ -161,7 +162,7 @@ export function listRows(layers) {
 
 const detail = (layer) => (layer.ghost ? ghostWords(layer).slice(0, -1).toLowerCase() : factPhrase(layer.facts?.[0]));
 
-/** The second line of a part's row: "Magnet · 6.3 m inside". */
+/** The second line of a part's row: "Magnet · 6.3 m inner diameter". */
 export function rowDetail(layer) {
   const second = detail(layer);
   return second ? `${layerRole(layer)} · ${second}` : layerRole(layer);

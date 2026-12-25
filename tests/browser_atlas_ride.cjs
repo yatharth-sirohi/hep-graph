@@ -302,6 +302,23 @@ const noWebGL = () => {
     }
   });
 
+  await record('projector: the section’s words are large; no close-up repeats the LHC’s own map', async (open) => {
+    const far = await open('/atlas/view/ride/numi~1?theme=projector');
+    const sizes = await far.evaluate(() => [...document.querySelectorAll('.ride-section text, .ride-globe text')]
+      .map((el) => parseFloat(getComputedStyle(el).fontSize) * el.getScreenCTM().a));
+    assert.ok(sizes.length > 5 && Math.min(...sizes) >= 16.5, `the smallest words are ${Math.min(...sizes)} px`);
+    await far.context().close();
+    const page = await open('/atlas/view/ride/lhc');
+    const close = page.locator('.ride-strip figure').nth(1);
+    await close.waitFor();
+    for (const [stop, shown] of [[0, true], [3, true], [4, false], [5, false], [1, true]]) {
+      await page.goto(`${page.url().split('?')[0]}?rs=${stop + 1}`);
+      await page.locator('.ride-strip figure').first().waitFor();
+      assert.equal(await close.isVisible(), shown, `stop ${stop + 1}`);
+    }
+    await page.context().close();
+  });
+
   await record('axe: both rides, evidence open, both themes', async (open) => {
     assert.ok(axePath, 'axe-core is on NODE_PATH');
     for (const theme of ['standard', 'projector']) {

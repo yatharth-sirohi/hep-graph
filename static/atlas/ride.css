@@ -54,6 +54,12 @@
 .ride-map-point { fill: none; stroke: var(--amber); stroke-width: 2; }
 .ride-map-scale, .ride-scale { fill: none; stroke: var(--white); stroke-width: 1.5; }
 .ride-map-text, .ride-svg-text { fill: var(--white); font-size: 12px; font-family: var(--font-ui); }
+/* A projector is read from the back of a room. The small Earth is drawn in 220 units, so it
+   is made wider and its words 14 units: 17 px on the screen, as the section's. */
+[data-theme='projector'] .ride-svg-text { font-size: 17px; }
+[data-theme='projector'] .ride-map-text { font-size: 15px; }
+[data-theme='projector'] .ride-globe { width: 270px; }
+[data-theme='projector'] .ride-globe .ride-svg-text { font-size: 14px; }
 
 .ride-ground { fill: var(--panel-2); stroke: none; }
 .ride-surface { fill: none; stroke: var(--teal); stroke-width: 2.5; }

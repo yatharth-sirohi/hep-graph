@@ -9,7 +9,7 @@ import { createLayerList, createLayerPanel, evidenceDetails, h, layerClaims } fr
 import { stageColours } from '../model3d/palette.js';
 import {
   ENERGIES, MAX_TRACKS, PARTICLES, STOP_CLAIMS, clampEnergy, dashes, detectorFrom, particle,
-  radiusWords, ribbon, simplifications, sliceBundle, trace,
+  radiusWords, ribbon, simplifications, sliceBundle, trace, trackKindName,
 } from '../model3d/particle-model.js';
 import { ensureStyles } from './model.js';
 
@@ -36,7 +36,7 @@ function hasWebGL2() {
 const trackName = (t) => {
   const what = particle(t.kind);
   const charge = what.charged ? `, ${t.charge > 0 ? 'positive' : 'negative'} charge` : '';
-  return `${what.short ?? what.name}, ${t.energy} GeV${charge}`;
+  return `${trackKindName(t.kind, t.charge)}, ${t.energy} GeV${charge}`;
 };
 
 export async function mount(ctx) {

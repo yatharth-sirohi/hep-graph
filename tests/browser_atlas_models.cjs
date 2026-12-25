@@ -335,7 +335,7 @@ const noWebGL = () => {
     await panel.locator('.claim-group').first().waitFor();
     assert.match(await panel.locator('.claim-group').first().innerText(), /6\.3-m cold bore/);
     assert.match(await panel.locator('.claim-group a').first().getAttribute('href'), /^https?:/);
-    assert.match(await page.locator('#view-status').innerText(), /Superconducting solenoid\. Magnet\. 6\.3 m inside\./);
+    assert.match(await page.locator('#view-status').innerText(), /Superconducting solenoid\. Magnet\. 6\.3 m inner diameter\./);
     await panel.getByRole('button', { name: 'Next part' }).click();
     assert.notEqual(await panel.locator('h3').innerText(), 'Superconducting solenoid');
   });
