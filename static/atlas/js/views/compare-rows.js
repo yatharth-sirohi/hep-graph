@@ -457,6 +457,7 @@ export function attachSources(model, provenance, sourcesById) {
             list.push({
               n: list.length + 1, id, url: source.url, title: source.title || id,
               type: source.source_type || null, accessed: source.accessed || null,
+              archive_url: source.archive_url || null, link_check: source.link_check || null,
             });
           }
           return numbers.get(id);

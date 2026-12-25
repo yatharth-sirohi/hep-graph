@@ -378,6 +378,12 @@ SCALES = {"thousand": 1e3, "million": 1e6, "billion": 1e9, "trillion": 1e12}
 NUM = r"\d+(?:\.\d+)?"
 
 
+def _scaled(mantissa: str, exponent: str) -> list[float]:
+    """mantissa x 10^exponent, or nothing when the "exponent" is not one: '94 E799' is an experiment's name."""
+    e = int(exponent)
+    return [float(mantissa) * 10.0 ** e] if abs(e) <= 300 else []
+
+
 def numbers_in(text: str) -> list[float]:
     t = unicodedata.normalize("NFKC", text).translate(_MAP).casefold()
     t = re.sub(r"\\times|\\cdot", "×", t).replace("$", "").replace("{", "").replace("}", "")  # LaTeX
@@ -386,16 +392,17 @@ def numbers_in(text: str) -> list[float]:
     t = re.sub(r"(?<!\.\d)(?<=\d)[\u2009 ](?=\d{3}(?!\d|\.\d))", "", t)
     out = []
     for m in re.finditer(rf"({NUM})\s*(?:x|\*|×|·|⋅)\s*10\s*\^?\s*\(?\s*([+-]?\d+)\s*\)?", t):
-        out.append(float(m.group(1)) * 10 ** int(m.group(2)))
+        out += _scaled(m.group(1), m.group(2))
     for m in re.finditer(rf"(?<![\d.])10\s*\^\s*\(?\s*([+-]?\d+)\s*\)?", t):
-        out.append(10.0 ** int(m.group(1)))
+        out += _scaled("1", m.group(1))
     for m in re.finditer(rf"({NUM})\s*e\s*([+-]?\d+)\b", t):
-        out.append(float(m.group(1)) * 10 ** int(m.group(2)))
+        out += _scaled(m.group(1), m.group(2))
     for m in re.finditer(rf"({NUM})(?:\s*(thousand|million|billion|trillion))?", t):
         v = float(m.group(1))
         out.append(v * SCALES[m.group(2)] if m.group(2) else v)
     # "(2.2 +/- 0.7) x 10^-39": a plain number and a power of ten that share a parenthesis or error bar
-    exps = [int(m.group(1)) for m in re.finditer(r"(?<![\d.])10\s*\^\s*\(?\s*([+-]?\d+)", t)]
+    exps = [int(m.group(1)) for m in re.finditer(r"(?<![\d.])10\s*\^\s*\(?\s*([+-]?\d+)", t)
+            if abs(int(m.group(1))) <= 300]
     out += [q * 10.0 ** e for e in exps for q in [float(x) for x in re.findall(NUM, t)] if abs(q) > 0]
     for m in re.finditer(r"\b([a-z]+)(?:[ -]+(thousand|million|billion|trillion))?\b", t):
         if m.group(1) in WORDS:
