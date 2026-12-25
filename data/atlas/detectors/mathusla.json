@@ -1,0 +1,150 @@
+{
+  "aliases": [
+    "MATHUSLA"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "distinct_from": [
+    "experiment:mathusla"
+  ],
+  "experiment_ids": [
+    "experiment:mathusla"
+  ],
+  "id": "detector:mathusla",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "proposed",
+      "locator": "arXiv:1811.00927, abstract (submitted 2 Nov 2018)",
+      "note": "The interval start is anchored on the MATHUSLA Letter of Intent, arXiv:1811.00927 ('A Letter of Intent for MATHUSLA: a dedicated displaced vertex detector above ATLAS or CMS', submitted 2 Nov 2018), the collaboration's first public proposal document. MATHUSLA has been an actively proposed experiment since 2018.",
+      "quote": "we propose the construction of MATHUSLA",
+      "sources": [
+        "src:fixed-target-verify-mathusla-loi-arxiv-1811-00927",
+        "src:mathusla-official-site"
+      ],
+      "start": "2018-11",
+      "status": "proposed",
+      "verified_at": "2026-09-17"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "planned start (with HL-LHC)",
+      "note": "",
+      "quote": "with the aim of going online with the HL-LHC upgrade to the Large Hadron Collider in ~2029",
+      "sources": [
+        "src:mathusla-official-site"
+      ],
+      "start": {
+        "approx": true,
+        "date": "2029",
+        "planned": true
+      },
+      "status": "proposed",
+      "verified_at": "2026-09-17"
+    }
+  ],
+  "links": {},
+  "name": "MATHUSLA detector",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "locator": "arXiv:2503.20893, abstract",
+      "note": "Proposed; on the surface near CMS.",
+      "quote": "covering the design, fabrication and installation at CERN Point 5",
+      "role": "main",
+      "site_id": "site:cern-point-5-surface",
+      "sources": [
+        "src:mathusla-roster-2025-03-arxiv"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:fixed-target-verify-mathusla-loi-arxiv-1811-00927",
+    "src:mathusla-official-site",
+    "src:mathusla-roster-2025-03-arxiv"
+  ],
+  "specs": {
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "11 m",
+      "locator": "MATHUSLA home page",
+      "note": "The empty decay volume. The design report gives about 40 m x 45 m x 16 m for the whole detector.",
+      "quote": "MATHUSLA is a large-scale (40 m x 40 m x 11 m), relatively simple detector for the HL-LHC",
+      "sources": [
+        "src:mathusla-official-site",
+        "src:mathusla-roster-2025-03-arxiv"
+      ],
+      "unit": "m",
+      "value": 11,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "40 m",
+      "locator": "MATHUSLA home page",
+      "note": "The empty decay volume. The design report gives about 40 m x 45 m x 16 m for the whole detector.",
+      "quote": "MATHUSLA is a large-scale (40 m x 40 m x 11 m), relatively simple detector for the HL-LHC",
+      "sources": [
+        "src:mathusla-official-site",
+        "src:mathusla-roster-2025-03-arxiv"
+      ],
+      "unit": "m",
+      "value": 40,
+      "verified_at": "2026-12-22"
+    },
+    "width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "40 m",
+      "locator": "MATHUSLA home page",
+      "note": "The empty decay volume. The design report gives about 40 m x 45 m x 16 m for the whole detector.",
+      "quote": "MATHUSLA is a large-scale (40 m x 40 m x 11 m), relatively simple detector for the HL-LHC",
+      "sources": [
+        "src:mathusla-official-site",
+        "src:mathusla-roster-2025-03-arxiv"
+      ],
+      "unit": "m",
+      "value": 40,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "status": "proposed",
+  "subsystems": [],
+  "summary": {
+    "plain": "A proposed detector the size of a large hall, on the surface near CMS, to catch long-lived particles that decay only after leaving the underground experiment.",
+    "technical": "Proposed surface detector at LHC Point 5 near CMS: an air-filled decay volume of about 40 m x 40 m x 11 m with scintillator tracking layers, to reconstruct decay vertices of neutral long-lived particles from LHC collisions behind about 100 m of rock. Earlier versions of the proposal were 100 m across."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "arXiv:2503.20893, abstract",
+    "note": "",
+    "quote": "an air-filled decay volume that is instrumented with scintillator tracking detectors, to be located near CMS",
+    "sources": [
+      "src:mathusla-roster-2025-03-arxiv"
+    ],
+    "value": "Proposed scintillator tracker on the surface near CMS",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "other",
+  "technology_classes": [
+    "other"
+  ],
+  "type": "detector"
+}
