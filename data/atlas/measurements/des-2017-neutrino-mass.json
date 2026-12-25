@@ -1,0 +1,48 @@
+{
+  "date": "2017-08-04",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1708.01530, submission history",
+  "date_quote": "Submitted on 4 Aug 2017 (v1)",
+  "experiment_id": "experiment:des",
+  "experiment_name": null,
+  "label": "DES first year, with other data (2017)",
+  "paper": {
+    "arxiv": "1708.01530",
+    "doi": "10.1103/PhysRevD.98.043526",
+    "journal": null,
+    "title": "Dark Energy Survey Year 1 Results: Cosmological Constraints from Galaxy Clustering and Weak Lensing"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "0.26",
+      "confidence": "verified",
+      "definition": "DES Year 1 with Planck and other data",
+      "key": "summnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:1708.01530, conclusions",
+      "panel": "cosmology",
+      "quote": "from external experiments to ... mν < 0.26 eV (95% C.L.)",
+      "series": "surveys",
+      "side": "upper",
+      "unit": "eV",
+      "value": 0.26,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "DES 2017",
+  "slug": "des-2017-neutrino-mass",
+  "sources": [
+    "src:plots-des-2017"
+  ],
+  "superseded_by": "des-2021-neutrino-mass",
+  "type": "measurement"
+}

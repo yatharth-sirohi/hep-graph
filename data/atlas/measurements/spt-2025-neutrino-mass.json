@@ -1,0 +1,48 @@
+{
+  "date": "2025-06-25",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2506.20707, submission history",
+  "date_quote": "Submitted on 25 Jun 2025 (v1)",
+  "experiment_id": "experiment:spt",
+  "experiment_name": null,
+  "label": "South Pole Telescope with DESI (2025)",
+  "paper": {
+    "arxiv": "2506.20707",
+    "doi": "10.1103/7wt3-9v2y",
+    "journal": null,
+    "title": "SPT-3G D1: CMB temperature and polarization power spectra and cosmology from 2019 and 2020 observations of the SPT-3G Main field"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "0.081",
+      "confidence": "verified",
+      "definition": "SPT-3G with DESI distances; 0.77 eV from the telescope's own data alone",
+      "key": "summnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2506.20707, section on neutrino mass, eq. 95",
+      "panel": "cosmology",
+      "quote": "Σmν < 0.081 eV for SPT-3G D1 + DESI",
+      "series": "ground",
+      "side": "upper",
+      "unit": "eV",
+      "value": 0.081,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:spt-3g-d1-power-spectra-cosmology-2025",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "SPT 2025",
+  "slug": "spt-2025-neutrino-mass",
+  "sources": [
+    "src:c2-cmb-spt3g-d1"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

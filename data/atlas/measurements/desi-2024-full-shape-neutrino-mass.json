@@ -1,0 +1,49 @@
+{
+  "date": "2024-11-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2411.12022, submission history",
+  "date_quote": "Submitted on 18 Nov 2024 (v1)",
+  "experiment_id": "experiment:desi",
+  "experiment_name": null,
+  "label": "DESI first year, full galaxy clustering (2024)",
+  "paper": {
+    "arxiv": "2411.12022",
+    "doi": "10.1088/1475-7516/2025/07/028",
+    "journal": "JCAP 07 (2025) 028",
+    "title": "DESI 2024 VII: Cosmological Constraints from the Full-Shape Modeling of Clustering Measurements"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "0.071",
+      "channel": "full shape",
+      "confidence": "verified",
+      "definition": "DESI first-year clustering shape and distances with the microwave background",
+      "key": "summnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2411.12022, abstract",
+      "panel": "cosmology",
+      "quote": "giving mν < 0.071 eV at 95% confidence",
+      "series": "surveys",
+      "side": "upper",
+      "unit": "eV",
+      "value": 0.071,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "DESI shape 2024",
+  "slug": "desi-2024-full-shape-neutrino-mass",
+  "sources": [
+    "src:plots-desi-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -33,6 +33,27 @@
       "unit": "eV",
       "value": 0.23,
       "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.72",
+      "channel": "microwave alone",
+      "confidence": "verified",
+      "definition": "Planck microwave data alone (temperature and large-scale polarization)",
+      "key": "summnu-cmb",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:1502.01589, eq. 54a",
+      "panel": "cosmology",
+      "quote": "mν < 0.72 eV Planck TT+lowP",
+      "series": "planck",
+      "side": "upper",
+      "unit": "eV",
+      "value": 0.72,
+      "verified_at": "2026-12-22"
     }
   ],
   "result_id": null,

@@ -1,0 +1,48 @@
+{
+  "date": "2002-04-09",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:astro-ph/0204152, submission history",
+  "date_quote": "Submitted on 9 Apr 2002 (v1)",
+  "experiment_id": null,
+  "experiment_name": "2dF",
+  "label": "2dF galaxy survey (2002)",
+  "paper": {
+    "arxiv": "astro-ph/0204152",
+    "doi": "10.1103/PhysRevLett.89.061301",
+    "journal": "Phys.Rev.Lett.89:061301,2002",
+    "title": "A new upper limit on the total neutrino mass from the 2dF Galaxy Redshift Survey"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "1.8",
+      "confidence": "verified",
+      "definition": "Galaxy survey with assumed cosmological values; no microwave background fit",
+      "key": "summnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:astro-ph/0204152, abstract",
+      "panel": "cosmology",
+      "quote": "This translates to an upper limit on the total neutrino mass mν,tot < 1.8 eV for ‘concordance’ values",
+      "series": "surveys",
+      "side": "upper",
+      "unit": "eV",
+      "value": 1.8,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "2dF 2002",
+  "slug": "2df-2002-neutrino-mass",
+  "sources": [
+    "src:plots-2df-2002"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

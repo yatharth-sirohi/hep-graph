@@ -1,0 +1,48 @@
+{
+  "date": "1969-12",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0375-9474(69)90346-7, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1969,12]]",
+  "experiment_id": null,
+  "experiment_name": "Zurich (Salgo and Staub)",
+  "label": "Salgo and Staub, Zurich (1969)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0375-9474(69)90346-7",
+    "journal": "Nuclear Physics A 138 417-428 (1969)",
+    "title": "Re-determination of the β-energy of tritium and its relation to the neutrino rest mass and the Gamow-Teller matrix element"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "320",
+      "confidence": "verified",
+      "definition": "Effective electron-neutrino mass from tritium beta decay",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 1988, Particle Listings, ν_e MASS table (scanned page), row SALGO 69; paper: Nucl. Phys. A138, 417",
+      "panel": "direct",
+      "quote": "< 320 90 SALGO 69",
+      "series": "spectrometer",
+      "side": "upper",
+      "unit": "eV",
+      "value": 320,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Salgo, Staub 1969",
+  "slug": "salgo-1969-neutrino-mass",
+  "sources": [
+    "src:plots-pdg-1988-electron-neutrino-mass"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

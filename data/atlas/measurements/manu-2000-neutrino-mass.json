@@ -1,0 +1,48 @@
+{
+  "date": "2000-12-01",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevC.63.014302, published",
+  "date_quote": "\"published\":{\"date-parts\":[[2000,12,1]]",
+  "experiment_id": null,
+  "experiment_name": "MANU (Genoa)",
+  "label": "MANU, rhenium calorimeter, Genoa (2001)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevC.63.014302",
+    "journal": "Physical Review C 63 014302 (2000)",
+    "title": "End-point energy and half-life of the      187     Re    β  decay"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "26",
+      "confidence": "verified",
+      "definition": "Rhenium-187 beta decay measured in a calorimeter",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:1012.2290, introduction, by members of the later rhenium project, citing this paper",
+      "panel": "direct",
+      "quote": "yielding limits on mν of about 26 eV at 95% CL and 15 eV at 90% CL, respectively",
+      "series": "holmium",
+      "side": "upper",
+      "unit": "eV",
+      "value": 26,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MANU 2001",
+  "slug": "manu-2000-neutrino-mass",
+  "sources": [
+    "src:plots-mare-2010"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

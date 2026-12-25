@@ -1,0 +1,48 @@
+{
+  "date": "2020-07-14",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2007.07288, submission history",
+  "date_quote": "Submitted on 14 Jul 2020 (v1)",
+  "experiment_id": "experiment:act",
+  "experiment_name": null,
+  "label": "ACT data release 4, with WMAP and others (2020)",
+  "paper": {
+    "arxiv": "2007.07288",
+    "doi": "10.1088/1475-7516/2020/12/047",
+    "journal": null,
+    "title": "The Atacama Cosmology Telescope: DR4 Maps and Cosmological Parameters"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "0.27",
+      "confidence": "verified",
+      "definition": "ACT with WMAP, Planck lensing and galaxy distances",
+      "key": "summnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2007.07288, section 8",
+      "panel": "cosmology",
+      "quote": "ACT+WMAP combined with external datasets (Planck lensing and BAO) gives mν < 0.27 eV at 95% confidence",
+      "series": "ground",
+      "side": "upper",
+      "unit": "eV",
+      "value": 0.27,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ACT 2020",
+  "slug": "act-2020-neutrino-mass",
+  "sources": [
+    "src:plots-act-2020"
+  ],
+  "superseded_by": "act-2025-neutrino-mass",
+  "type": "measurement"
+}

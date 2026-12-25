@@ -31,7 +31,7 @@
         },
         {
           "id": "holmium",
-          "label": "Holmium",
+          "label": "Holmium or rhenium in a calorimeter",
           "style": 2
         }
       ],
@@ -54,7 +54,7 @@
       "id": "cosmology",
       "lede": "Neutrinos slightly smooth out the pattern of galaxies. That lets telescopes set a ceiling on the masses of all three kinds added together.",
       "left_out": [
-        "Each paper prints several limits for different assumptions; the one in its abstract is drawn.",
+        "Each paper prints several limits for different assumptions. Its headline one is drawn; for Planck the microwave data alone are drawn too.",
         "The data sets overlap, so the marks are not independent of one another."
       ],
       "read": "Lower is tighter. These ceilings assume a standard model of the universe and get weaker if that model is loosened. They cannot be compared directly with the laboratory limits on the other panel.",
@@ -71,8 +71,13 @@
         },
         {
           "id": "surveys",
-          "label": "Galaxy surveys with the cosmic microwave background",
+          "label": "Galaxy surveys, mostly with the microwave background",
           "style": 2
+        },
+        {
+          "id": "ground",
+          "label": "ACT and South Pole telescopes, with other data",
+          "style": 3
         }
       ],
       "short": "Mass sum",

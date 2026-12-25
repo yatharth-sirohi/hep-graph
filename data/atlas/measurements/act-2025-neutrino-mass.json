@@ -1,0 +1,48 @@
+{
+  "date": "2025-03-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2503.14454, submission history",
+  "date_quote": "Submitted on 18 Mar 2025 (v1)",
+  "experiment_id": "experiment:act",
+  "experiment_name": null,
+  "label": "ACT data release 6, with others (2025)",
+  "paper": {
+    "arxiv": "2503.14454",
+    "doi": null,
+    "journal": null,
+    "title": "The Atacama Cosmology Telescope: DR6 Constraints on Extended Cosmological Models"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "0.082",
+      "confidence": "verified",
+      "definition": "ACT with Planck, lensing and DESI distances",
+      "key": "summnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2503.14454, abstract",
+      "panel": "cosmology",
+      "quote": "for non-zero neutrino masses ($\\sum m_ν< 0.082$ eV at 95% CL)",
+      "series": "ground",
+      "side": "upper",
+      "unit": "eV",
+      "value": 0.082,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ACT 2025",
+  "slug": "act-2025-neutrino-mass",
+  "sources": [
+    "src:plots-act-2025"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

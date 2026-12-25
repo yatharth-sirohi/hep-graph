@@ -33,6 +33,27 @@
       "unit": "eV",
       "value": 0.12,
       "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.24",
+      "channel": "microwave alone",
+      "confidence": "verified",
+      "definition": "Planck microwave data alone, with its lensing",
+      "key": "summnu-cmb",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:1807.06209, eq. 59b",
+      "panel": "cosmology",
+      "quote": "mν < 0.24 eV (95 %, TT,TE,EE+lowE+lensing)",
+      "series": "planck",
+      "side": "upper",
+      "unit": "eV",
+      "value": 0.24,
+      "verified_at": "2026-12-22"
     }
   ],
   "result_id": null,

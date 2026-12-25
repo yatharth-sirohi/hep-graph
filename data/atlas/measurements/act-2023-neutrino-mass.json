@@ -1,0 +1,49 @@
+{
+  "date": "2023-04-11",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2304.05203, submission history",
+  "date_quote": "Submitted on 11 Apr 2023 (v1)",
+  "experiment_id": "experiment:act",
+  "experiment_name": null,
+  "label": "ACT gravitational lensing, data release 6 (2023)",
+  "paper": {
+    "arxiv": "2304.05203",
+    "doi": "10.3847/1538-4357/acff5f",
+    "journal": "The Astrophysical Journal, Volume 962, 2024, Page 113",
+    "title": "The Atacama Cosmology Telescope: DR6 Gravitational Lensing Map and Cosmological Parameters"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "0.13",
+      "channel": "lensing",
+      "confidence": "verified",
+      "definition": "ACT lensing with other microwave and galaxy data",
+      "key": "summnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2304.05203, abstract",
+      "panel": "cosmology",
+      "quote": "limiting the sum of the neutrino masses to $\\sum m_ν < 0.13$ eV (95% c.l.)",
+      "series": "ground",
+      "side": "upper",
+      "unit": "eV",
+      "value": 0.13,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ACT lensing 2023",
+  "slug": "act-2023-neutrino-mass",
+  "sources": [
+    "src:plots-act-2023"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

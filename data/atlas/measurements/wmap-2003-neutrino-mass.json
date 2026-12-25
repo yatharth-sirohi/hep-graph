@@ -1,0 +1,49 @@
+{
+  "date": "2003-02-11",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:astro-ph/0302209, submission history",
+  "date_quote": "Submitted on 11 Feb 2003 (v1)",
+  "experiment_id": null,
+  "experiment_name": "WMAP",
+  "label": "WMAP first year (2003)",
+  "paper": {
+    "arxiv": "astro-ph/0302209",
+    "doi": "10.1086/377226",
+    "journal": "Astrophys.J.Suppl.148:175-194,2003",
+    "title": "First Year Wilkinson Microwave Anisotropy Probe (WMAP) Observations: Determination of Cosmological Parameters"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "0.7",
+      "confidence": "verified",
+      "definition": "WMAP, small-scale microwave and galaxy data; total as restated by the team in 2006",
+      "key": "summnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:astro-ph/0603449, section on neutrino mass, stating the 2003 result",
+      "note": "The 2003 paper prints the limit for each of three equal masses (0.23 eV); the total is quoted here in the WMAP team's own later words.",
+      "panel": "cosmology",
+      "quote": "placed an upper limit on ... mνi < 0.7 eV",
+      "series": "wmap",
+      "side": "upper",
+      "unit": "eV",
+      "value": 0.7,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "WMAP 2003",
+  "slug": "wmap-2003-neutrino-mass",
+  "sources": [
+    "src:plots-wmap-2006"
+  ],
+  "superseded_by": "wmap-2006-neutrino-mass",
+  "type": "measurement"
+}
