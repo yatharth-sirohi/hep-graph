@@ -39,7 +39,17 @@
     }
   ],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "locator": "section at the head of the page",
+      "note": "The laboratory’s page on its muon g-2 work, covering the Brookhaven experiment and what followed it.",
+      "quote": "These include running a groundbreaking experiment to make precision measurements of this quantity, transporting a giant muon storage ring to Fermi National Accelerator Laboratory",
+      "sources": [
+        "src:e821-bnl-muon-g-2-page"
+      ],
+      "value": "https://www.bnl.gov/science/g-2/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "E821 muon storage ring",
   "notes": [],
@@ -63,15 +73,154 @@
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
+    "src:e821-bnl-muon-g-2-page",
     "src:muons-news-fnal-2025-final-result",
     "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
   ],
-  "specs": {},
+  "specs": {
+    "diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "14.2 m (7.112 m orbit radius)",
+      "locator": "arXiv:hep-ex/0602035, Section II.D (muon storage ring magnet)",
+      "note": "Derived: the quote gives the central orbit radius, 7.112 m; the diameter of the central orbit is twice that, 14.224 m.",
+      "quote": "The muon storage ring [18] is a superferric “C”-shaped magnet, 7.112 m in central orbit radius",
+      "sources": [
+        "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+      ],
+      "unit": "m",
+      "value": 14.224,
+      "verified_at": "2026-12-22"
+    },
+    "magnetic_field": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "magnetic_field",
+      "locator": "arXiv:hep-ex/0602035, Section II.D (muon storage ring magnet)",
+      "note": "",
+      "quote": "The field is designed to be vertical and uniform at a central value of 1.4513 T.",
+      "sources": [
+        "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+      ],
+      "unit": "T",
+      "value": 1.4513,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "completed",
-  "subsystems": [],
+  "subsystems": [
+    {
+      "description": [
+        {
+          "confidence": "verified",
+          "locator": "arXiv:hep-ex/0602035, Section II.D (muon storage ring magnet)",
+          "note": "",
+          "quote": "is a superferric “C”-shaped magnet, 7.112 m in central orbit radius, and open on the inside to permit the decay electrons to curl inward to the detectors (Fig. 6). A 5 V power supply drives a 5177 A current in the three NbTi/Cu superconducting coils.",
+          "sources": [
+            "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+          ],
+          "value": "A C-shaped iron magnet with superconducting coils, open on the inside so decay electrons can curl in to the detectors",
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "name": "Storage ring magnet"
+    },
+    {
+      "description": [
+        {
+          "confidence": "verified",
+          "locator": "arXiv:hep-ex/0602035, Section II.C",
+          "note": "",
+          "quote": "whose 1.5 T vertical field (field integral 2.55 T·m) cancels the main storage ring field, permitting the muons to pass largely undeflected into the storage ring",
+          "sources": [
+            "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+          ],
+          "value": "A superconducting magnet that cancels the ring’s field so the muon beam can get in",
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "name": "Inflector"
+    },
+    {
+      "description": [
+        {
+          "confidence": "verified",
+          "locator": "arXiv:hep-ex/0602035, Section I",
+          "note": "",
+          "quote": "A pulsed kicker places the muons onto stable orbits and centers them in the storage region.",
+          "sources": [
+            "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+          ],
+          "value": "A pulsed magnet that nudges the injected muons onto orbits that stay in the ring",
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "name": "Pulsed kicker"
+    },
+    {
+      "description": [
+        {
+          "confidence": "verified",
+          "locator": "arXiv:hep-ex/0602035, Section II.E",
+          "note": "",
+          "quote": "Electrostatic quadrupoles are used for vertical focussing of the beam in the storage ring.",
+          "sources": [
+            "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+          ],
+          "value": "Electrodes that focus the muons vertically",
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "name": "Electrostatic quadrupoles"
+    },
+    {
+      "description": [
+        {
+          "confidence": "verified",
+          "locator": "arXiv:hep-ex/0602035, Section II.G (field measurement instrumentation)",
+          "note": "",
+          "quote": "A set of 378 fixed probes placed above and below the storage ring volume in the walls of the vacuum chamber. … Seventeen probes mounted inside a trolley that can be pulled through the storage ring to measure the field",
+          "sources": [
+            "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+          ],
+          "value": "NMR probes that measure the magnetic field: 378 fixed in the walls of the vacuum chamber, and 17 on a trolley pulled through the ring",
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "name": "Field measurement"
+    },
+    {
+      "description": [
+        {
+          "confidence": "verified",
+          "locator": "arXiv:hep-ex/0602035, Section II.H.1 (electromagnetic calorimeters)",
+          "note": "",
+          "quote": "Twenty-four electromagnetic calorimeters are placed symmetrically around the inside of the storage ring … The calorimeters are used to measure the decay electron energy and time of arrival.",
+          "sources": [
+            "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+          ],
+          "value": "24 electromagnetic calorimeters that record the energy and arrival time of the decay electrons",
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "name": "Calorimeters"
+    }
+  ],
   "summary": {
-    "plain": "The superconducting magnetic ring in which muons circled and decayed, with detectors around its edge that recorded the positrons from the decays.",
-    "technical": "Muon storage ring fed by a 24 GeV/c AGS proton beam through a pion/muon channel and inflector; positron calorimeters measure the spin-precession frequency. The same magnet was relocated to Fermilab in 2013."
+    "plain": "The superconducting magnetic ring in which muons circled and decayed, with detectors around the inside that recorded the electrons and positrons from the decays.",
+    "technical": "Muon storage ring fed by a 24 GeV/c AGS proton beam through a pion/muon channel and inflector; calorimeters for the decay electrons and positrons measure the spin-precession frequency. The same magnet was relocated to Fermilab in 2013."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "arXiv:hep-ex/0602035, Section II.D (muon storage ring magnet) and Section II.A (equation 5)",
+    "note": "",
+    "quote": "The muon storage ring [18] is a superferric “C”-shaped magnet … term vanishes at the “magic” momentum of 3.094 GeV/c … At this magic momentum, the electric field is used only for muon storage and the magnetic field alone determines the precession frequency.",
+    "sources": [
+      "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
+    ],
+    "value": "Superferric muon storage ring, run at the muon momentum of 3.094 GeV/c, at which the focusing electric field does not disturb the spin",
+    "verified_at": "2026-12-22"
   },
   "technology_classes": [
     "other"
