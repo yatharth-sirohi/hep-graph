@@ -1814,6 +1814,7 @@ ENTITY_FIELDS: dict[str, dict[str, FieldSpec]] = {
         'kind': _f('enum', True, enum=EXPERIMENT_KINDS),
         'secondary_kinds': _f('enums', enum=EXPERIMENT_KINDS),
         'collaboration_ids': _f('ids', True, ref_type='collaboration'),
+        'team': _f('sourced'),                                  # who did the work, where no collaboration is named
         'facility_roles': _f('facility_roles', True),          # A2 canonical
         'site_ids': _f('ids', ref_type='site', derived=True),
         'detector_ids': _f('ids', ref_type='detector', derived=True),

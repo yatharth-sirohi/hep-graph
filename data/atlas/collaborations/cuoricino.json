@@ -1,0 +1,79 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "D"
+  },
+  "distinct_from": [],
+  "formation": {
+    "confidence": "uncertain",
+    "locator": "arXiv:0802.3439, acknowledgements",
+    "note": "No source consulted states a formation date.",
+    "quote": null,
+    "sources": [
+      "src:cuoricino-0802-3439"
+    ],
+    "value": null,
+    "verified_at": "2026-12-22"
+  },
+  "host_facility_id": "facility:lngs",
+  "id": "collaboration:cuoricino",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": "2008-06",
+      "label": "collaboration active",
+      "locator": "§ on data collection",
+      "note": "Dates are the experiment's operating period, a bound on the collaboration's life, not a formation date (none was found).",
+      "quote": "CUORICINO data acquisition started in April 2003 and ended in June 2008",
+      "sources": [
+        "src:cuoricino-1012-3266"
+      ],
+      "start": "2003-04",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "approximate",
+      "end": null,
+      "label": "data taking ended",
+      "locator": "§ on data collection",
+      "note": "Follows the experiment's interval of the same dates; a bound on the collaboration's life.",
+      "quote": "CUORICINO data acquisition started in April 2003 and ended in June 2008",
+      "sources": [
+        "src:cuoricino-1012-3266"
+      ],
+      "start": "2008-06",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "leadership": [],
+  "links": {
+    "website": null
+  },
+  "membership": {
+    "as_of": null,
+    "country_count": null,
+    "evidence_class": "derived",
+    "institution_count": null,
+    "member_count": null,
+    "roster_source_ids": []
+  },
+  "name": "CUORICINO Collaboration",
+  "notes": [
+    "The name is the one the papers use for their own authors.",
+    "Membership counts and leadership are not recorded."
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:cuoricino-0802-3439"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "The physicists who ran CUORICINO, a tower of very cold crystals at Gran Sasso that searched for a rare nuclear decay.",
+    "technical": "Authors of the CUORICINO searches for neutrinoless double beta decay of 130Te at LNGS; they call themselves the CUORICINO Collaboration."
+  },
+  "superseded_by": null,
+  "type": "collaboration"
+}

@@ -1038,6 +1038,8 @@ async function renderExperiment(id, timelineState) {
       'Collaboration: ',
       ...collabs.flatMap((c, i) => (i === 0 ? [linkTo(idRoute(c.id), c.name, 'collab-link')] : [document.createTextNode(', '), linkTo(idRoute(c.id), c.name, 'collab-link')])),
     ]));
+  } else if (exp.team) {
+    frag.appendChild(h('p', { class: 'collab-line team-line' }, `No named collaboration is recorded. Who did the work: ${exp.team}`));
   }
 
   const experimentBeamRows = rowsForExperiment(ATLAS, exp);

@@ -1221,6 +1221,7 @@ energy **Q**), `target` (**S** string), `secondary_beam` (**S**: e.g.
 | --- | --- |
 | `kind` | `collider` \| `fixed_target` \| `accelerator_neutrino` \| `reactor_neutrino` \| `solar_neutrino` \| `atmospheric_neutrino` \| `astrophysical_neutrino` \| `direct_dark_matter` \| `axion` \| `double_beta_decay` \| `neutrino_mass` \| `muon_precision` \| `rare_kaon` \| `long_lived_particle` \| `cosmic_ray` \| `gamma_ray` \| `heavy_ion` \| `cevns` \| `other` (an experiment can list a `secondary_kinds` array) |
 | `collaboration_ids` | usually one |
+| `team` | **S** string, only where `collaboration_ids` is empty: who did the work, as a sourced sentence the record page prints ("No named collaboration is recorded. Who did the work: …"). `notes` still says why there is no collaboration record. A collaboration record is written where the team signs as "the X Collaboration", or publications cite its papers under that name; a passing use of the word by others is not enough |
 | `facility_ids`, `site_ids`, `detector_ids`, `beamline_ids`, `accelerator_ids` | |
 | `topic_ids` | many-to-many |
 | `intervals` | **I** — the historical model; must not collapse to one row when richer information exists |

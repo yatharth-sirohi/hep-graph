@@ -1,0 +1,79 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "B"
+  },
+  "distinct_from": [],
+  "formation": {
+    "confidence": "uncertain",
+    "locator": "IceCube timeline, 2005",
+    "note": "No source consulted states a formation date.",
+    "quote": null,
+    "sources": [
+      "src:icecube-official-timeline"
+    ],
+    "value": null,
+    "verified_at": "2026-12-22"
+  },
+  "host_facility_id": "facility:amundsen-scott-south-pole-station",
+  "id": "collaboration:amanda",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": "2005-03-20",
+      "label": "collaboration active",
+      "locator": "timeline, 2005",
+      "note": "The start is the start of operation, a bound, not a formation date; the end is the merger into IceCube.",
+      "quote": "On March 20, 2005, after nine years of operation, AMANDA officially became part of IceCube!",
+      "sources": [
+        "src:icecube-official-timeline"
+      ],
+      "start": "1996",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "label": "merged into IceCube",
+      "locator": "timeline, 2005",
+      "note": "",
+      "quote": "On March 20, 2005, after nine years of operation, AMANDA officially became part of IceCube!",
+      "sources": [
+        "src:icecube-official-timeline"
+      ],
+      "start": "2005-03-20",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "leadership": [],
+  "links": {
+    "website": null
+  },
+  "membership": {
+    "as_of": null,
+    "country_count": null,
+    "evidence_class": "derived",
+    "institution_count": null,
+    "member_count": null,
+    "roster_source_ids": []
+  },
+  "name": "AMANDA Collaboration",
+  "notes": [
+    "The name is the one the IceCube timeline and later papers use (\"AMANDA Collaboration\").",
+    "Membership counts and leadership are not recorded."
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:icecube-official-timeline"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "The physicists who built and ran AMANDA, neutrino sensors frozen into the South Pole ice. In 2005 their experiment became part of IceCube.",
+    "technical": "Collaboration of the AMANDA neutrino telescope at the South Pole; AMANDA became part of IceCube on 20 March 2005."
+  },
+  "superseded_by": null,
+  "type": "collaboration"
+}
