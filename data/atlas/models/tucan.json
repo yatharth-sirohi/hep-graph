@@ -1,0 +1,85 @@
+{
+  "configuration": {
+    "sources": [
+      "src:tucan-msr-performance-arxiv-2604-15565"
+    ],
+    "text": "One part, not the whole detector: the magnetically shielded room built for the neutron EDM spectrometer, as described in 2026."
+  },
+  "detector_id": "detector:tucan",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the shielded room"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.5 m",
+          "locator": "arXiv:2604.15565, conclusion",
+          "note": "Outer side length of the cubic room.",
+          "quote": "The room is cubic with an outer side length of 3.5 m and an inner side length 2.25 m.",
+          "sources": [
+            "src:tucan-msr-performance-arxiv-2604-15565"
+          ],
+          "unit": "m",
+          "value": 3.5,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.5 m",
+          "locator": "arXiv:2604.15565, conclusion",
+          "note": "Outer side length of the cubic room.",
+          "quote": "The room is cubic with an outer side length of 3.5 m and an inner side length 2.25 m.",
+          "sources": [
+            "src:tucan-msr-performance-arxiv-2604-15565"
+          ],
+          "unit": "m",
+          "value": 3.5,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.5 m",
+          "locator": "arXiv:2604.15565, conclusion",
+          "note": "Outer side length of the cubic room.",
+          "quote": "The room is cubic with an outer side length of 3.5 m and an inner side length 2.25 m.",
+          "sources": [
+            "src:tucan-msr-performance-arxiv-2604-15565"
+          ],
+          "unit": "m",
+          "value": 3.5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "shielded-room",
+      "name": "Magnetically shielded room",
+      "role": "shielding",
+      "shape": "box",
+      "what": "Layers of MuMetal and one of copper that keep outside magnetic fields away from the place where the neutron measurement is to be made."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Ultracold-neutron source and spallation target",
+      "reason": "This outline shows the shielded room only."
+    },
+    {
+      "name": "EDM cells and magnetometers",
+      "reason": "They belong inside the room; this outline shows the outside only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "tucan",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}
