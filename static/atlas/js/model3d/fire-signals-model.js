@@ -8,6 +8,9 @@ const GEV_PER = { MeV: 0.001, GeV: 1, TeV: 1000 };
 /** The hit in a two-phase chamber is placed this far down the target (a choice of the drawing). */
 export const DRIFT_DEPTH = 0.5;
 
+/** Drawings that look the same at every energy. */
+const ENERGY_UNUSED = ['unseen', 'crossing'];
+
 const tidy = (v) => Number(v.toPrecision(2)).toLocaleString('en-US');
 
 /** `value` of `from` (MeV, GeV or TeV) in `to`. */
@@ -69,7 +72,7 @@ export function respond(record, { id, energy }) {
       break;
     }
     default:
-      out.rule = 'Energy changes only how much is drawn, not to scale; no number is computed from it.';
+      out.rule = ENERGY_UNUSED.includes(particle.drawing) ? 'The chosen energy changes nothing in this picture.' : 'Energy changes only how much is drawn, not to scale; no number is computed from it.';
   }
   return out;
 }

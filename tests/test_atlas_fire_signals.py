@@ -84,6 +84,28 @@ def test_every_particle_draws_and_names_its_rule(fired):
 
 
 @needs_node
+def test_nothing_is_drawn_as_recorded_before_the_first_shot(bundles):
+    records = {slug: bundles[f"models/fire-{slug}.json"] for slug in DETECTORS}
+    pictures = _node(f"""
+const D = await import({json.dumps((JS / 'model3d' / 'fire-signals-draw.js').as_uri())});
+console.log(JSON.stringify(Object.fromEntries(Object.entries(input).map(([s, r]) => [s, D.signalsSvg(r, null, {{ theme: 'dark' }}).svg]))));
+""", records)
+    for slug, svg in pictures.items():
+        assert 'data-drawing="empty"' in svg and 'class="fs-' not in svg, slug
+        for words in ("no trace", "no ring", "one flash", "S1", "apart", "quiet", "neutrino", "NaN", "undefined"):
+            assert words not in svg, (slug, words)
+
+
+@needs_node
+def test_the_rule_does_not_claim_the_energy_matters_where_it_does_not(fired):
+    for slug, particle in (("juno", "muon"), ("lz", "wimp"), ("icecube", "muon"), ("nova-far-detector", "neutrino")):
+        energies = sorted(e for s, p, e in fired if (s, p) == (slug, particle))
+        ends = [fired[slug, particle, e] for e in (energies[0], energies[-1])]
+        same = ends[0]["svg"] == ends[1]["svg"]
+        assert ("changes nothing" in ends[0]["rule"]) == same, (slug, particle)
+
+
+@needs_node
 def test_water_rings_sharp_fuzzy_two_and_the_muon_threshold(fired):
     def spread(svg):
         dots = re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="1.8"', svg)

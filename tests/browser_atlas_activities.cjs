@@ -158,7 +158,7 @@ const noWebGL = () => {
     assert.equal(await atlas.locator('.fp-none').count(), 0);
     await atlas.context().close();
     const lz = await open('/atlas/view/fire/katrin', DESKTOP, { ready: false });
-    assert.match(await lz.locator('.fp-none').innerText(), /not offered here\. This works only in a collider detector/);
+    assert.match(await lz.locator('.fp-none').innerText(), /not offered here\. There is no sourced account/);
     await lz.context().close();
     const alice = await open('/atlas/view/fire/alice');
     await fire(alice, 'electron');

@@ -2082,8 +2082,10 @@ def fire_eligibility(bundle: dict) -> dict:
     layered = bundle['level'] == _LAYERED_LEVEL
     if layered and bundle['template'] == 'forward-spectrometer':
         return _forward_eligibility(bundle, no)
-    if bundle['template'] != 'collider-barrel' or not layered:
-        return no('This works only in a collider detector modelled layer by layer.')
+    if not layered:
+        return no('This works only in a detector modelled layer by layer.')
+    if bundle['template'] != 'collider-barrel':
+        return no('There is no sourced account here yet of what a fired particle does in it.')
     if not any(f['kind'] == 'solenoid' and f.get('value') and f.get('peak') is False for f in bundle['field']):
         return no('No sourced solenoid field.')
     calorimeters = any(l['role'] in ('em_calorimeter', 'hadron_calorimeter') for l in bundle['layers'])

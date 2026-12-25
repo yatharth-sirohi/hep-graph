@@ -58,6 +58,7 @@ const PICTURES = {
     p.text(20, 48, 'The tank from the side');
     p.text(470, 48, 'The wall, unrolled', { 'text-anchor': 'middle' });
     p.circle(470, 195, 130, { fill: 'none', stroke: p.c.text, 'stroke-opacity': 0.3 });
+    if (ev.drawing === 'empty') return;
     p.circle(100, 190, 4);
     const n = amount(record, ev.energy);
     if (ev.drawing === 'unseen') {
@@ -96,6 +97,7 @@ const PICTURES = {
     p.circle(320, 168, 105, { fill: p.c.text, 'fill-opacity': 0.06, stroke: p.c.text });
     // A crossing muon runs through the top of the sphere, so its name moves out of the way.
     p.text(lit ? 325 : 320, lit ? 205 : 85, 'liquid scintillator', { 'text-anchor': lit ? 'end' : 'middle' });
+    if (ev.drawing === 'empty') return;
     const r = 10 + 7 * amount(record, ev.energy);
     const flash = (x, y, radius, label) => {
       p.circle(x, y, radius, { 'fill-opacity': 0.25, stroke: p.c.text, class: 'fs-flash' });
@@ -131,6 +133,9 @@ const PICTURES = {
     const n = amount(record, ev.energy);
     p.rect(20, 56, 600, 288);
     p.text(20, 46, 'Liquid argon, seen from the side');
+    p.line(30, 362, 30 + 5 * scale, 362, { 'stroke-width': 3 });
+    p.text(40 + 5 * scale, 366, '5 m');
+    if (ev.drawing === 'empty') return;
     p.circle(x0, y, 4);
     p.text(x0 + 6, y + (ev.drawing === 'two-gap-showers' ? 110 : 56), 'starts here', { 'text-anchor': 'middle' });
     const reach = (2 + n * 0.6) * scale;
@@ -155,8 +160,6 @@ const PICTURES = {
       converted(0.45);
       p.text(x0 + 6, y - 80, `a gap of ${Math.round(ev.gap * 100)} cm before each`);
     } else unseenPath(p, x0, y, 600, y);
-    p.line(30, 362, 30 + 5 * scale, 362, { 'stroke-width': 3 });
-    p.text(40 + 5 * scale, 366, '5 m');
   },
 
   planes(p, record, ev, roll) {
@@ -166,6 +169,9 @@ const PICTURES = {
     const n = amount(record, ev.energy);
     p.text(20, 46, 'The planes from the side');
     for (let x = 20; x <= 620; x += 10) p.line(x, 70, x, 310, { 'stroke-opacity': 0.18 });
+    p.line(30, 340, 30 + 10 * scale, 340, { 'stroke-width': 3 });
+    p.text(40 + 10 * scale, 344, '10 m');
+    if (ev.drawing === 'empty') return;
     p.circle(x0, y, 4);
     const cell = (x, yy) => p.rect(20 + Math.floor((x - 20) / 10) * 10 + 1, Math.floor(yy / 6) * 6, 8, 5, { fill: p.c.text, stroke: 'none', class: 'fs-hit' });
     const burst = (x, yy, angle) => {
@@ -186,8 +192,6 @@ const PICTURES = {
         burst(x0 + Math.cos(angle) * 40, y + Math.sin(angle) * 40, angle);
       }
     } else unseenPath(p, x0, y, 600, y);
-    p.line(30, 340, 30 + 10 * scale, 340, { 'stroke-width': 3 });
-    p.text(40 + 10 * scale, 344, '10 m');
   },
 
   'two-phase': function twoPhase(p, record, ev) {
@@ -202,6 +206,10 @@ const PICTURES = {
     const tagged = ev.drawing === 's1s2-neutron';
     p.rect(14, 40, 18, 310, { fill: p.c.text, 'fill-opacity': tagged ? 0.8 : 0.08 });
     p.rect(268, 40, 18, 310, { fill: p.c.text, 'fill-opacity': tagged ? 0.8 : 0.08 });
+    if (ev.drawing === 'empty') {
+      p.text(14, 370, 'outer detector');
+      return;
+    }
     p.text(14, 370, tagged ? 'outer detector: flagged, vetoed' : 'outer detector: quiet');
     const size = 3 + amount(record, ev.energy) * 3;
     p.circle(150, 210, size, { class: 'fs-flash' });
@@ -253,7 +261,7 @@ const PICTURES = {
     } else if (ev.drawing === 'down-track') {
       p.line(230, 6, 420, 372, { 'stroke-width': 3, class: 'fs-track' });
       lit = (s) => nearLine([230, 6], [420, 372])(s) < 8 + n * 7;
-    } else {
+    } else if (ev.drawing === 'cascade') {
       p.line(40, 370, 320, 225, { 'stroke-dasharray': '4 8', 'stroke-opacity': 0.5 });
       p.text(30, 366, 'neutrino');
       lit = ([x, y]) => y > 60 && Math.hypot(x - 320, y - 225) < 24 + n * 24;
@@ -270,7 +278,7 @@ export function signalsSvg(record, ev, { theme, width = WIDTH } = {}) {
   // The words stay readable when the picture is shrunk onto a phone.
   const p = pen(theme, Math.round(Math.min(Math.max(11 * (WIDTH / width), 13), 19)));
   const seed = ev ? 7 + record.particles.findIndex((q) => q.id === ev.id) * 101 + amount(record, ev.energy) : 1;
-  const shown = ev ?? { drawing: 'unseen', energy: record.energy.start, delay: '', gap: 0 };
+  const shown = ev ?? { drawing: 'empty', energy: record.energy.start };
   PICTURES[record.picture](p, record, shown, dice(seed));
   const height = Math.round((width * HEIGHT) / WIDTH);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" width="${width}" height="${height}" data-picture="${record.picture}" data-drawing="${shown.drawing}">`

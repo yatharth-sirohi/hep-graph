@@ -79,7 +79,10 @@ def test_the_four_lhc_experiments_keep_their_own_pages(bundles):
     offered = {slug: row["fire"]["kind"] for slug, row in rows.items() if row["fire"]["ok"]}
     assert {s: k for s, k in offered.items() if k != "signals"} == {
         "cms": "barrel", "atlas": "barrel", "alice": "tracking", "lhcb": "forward"}
-    assert "collider detector" in rows["katrin"]["fire"]["reason"]
+    # The other detectors work without a collider now, so a refusal must not say one is needed.
+    assert "no sourced account" in rows["katrin"]["fire"]["reason"]
+    assert "layer by layer" in rows["zeus"]["fire"]["reason"]
+    assert not any("collider" in (row["fire"]["reason"] or "") for row in rows.values())
 
 
 @needs_node
@@ -128,10 +131,13 @@ def test_lhcb_magnet_kick_is_the_sourced_bending_power(bundles):
 @needs_node
 def test_lhcb_momentum_limits_and_where_things_stop(bundles):
     ask = lambda kind, energy, charge=-1: {"kind": kind, "energy": energy, "charge": charge, "slope": 0.12}
-    asks = [ask("pion", 1.4), ask("muon", 5.9), ask("muon", 6), ask("electron", 20), ask("photon", 20),
+    asks = [ask("pion", 1.4), ask("muon", 5.9), ask("muon", 3, 1), ask("muon", 2.9, 1), ask("muon", 6), ask("electron", 20), ask("photon", 20),
             ask("pion", 20), ask("neutron", 20), ask("neutrino", 20), ask("muon", 2), ask("pion", 5, 1)]
-    got = [(t["outcome"], t["layer"]) for t in _forward(bundles, asks)["tracks"]]
-    assert got == [("swept", "magnet"), ("stopped", "hcal"), ("through", None), ("stopped", "ecal"),
+    tracks = _forward(bundles, asks)["tracks"]
+    got = [(t["outcome"], t["layer"]) for t in tracks]
+    # Between 3 and 6 GeV a muon marks M2 and M3 and stops in the iron behind them.
+    assert "M2 and M3" in tracks[1]["sentence"] and len(tracks[4]["marks"]) - len(tracks[1]["marks"]) == 2
+    assert got == [("swept", "magnet"), ("stopped", "m3"), ("stopped", "m3"), ("stopped", "hcal"), ("through", None), ("stopped", "ecal"),
                    ("stopped", "ecal"), ("stopped", "hcal"), ("stopped", "hcal"), ("left", None),
                    ("missed", None), ("hole", None)]
 
@@ -144,7 +150,8 @@ def test_lhcb_and_alice_numbers_have_their_source():
         assert atlas.get(ident)["reference"]["arxiv"] == arxiv
     text = (JS / "model3d" / "forward-model.js").read_text(encoding="utf-8")
     for constant, words in (("REACH_GEV", "minimum momentum of {} GeV/c to reach"),
-                            ("MUON_GEV", "approximately {} GeV/c")):
+                            ("MUON_GEV", "approximately {} GeV/c"),
+                            ("MUON_REACH_GEV", "minimum momentum of {} GeV/c is necessary for a muon")):
         value = re.search(rf"{constant} = ([0-9.]+);", text).group(1)
         assert words.format(value) in text
 

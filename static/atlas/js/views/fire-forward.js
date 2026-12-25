@@ -5,7 +5,7 @@ import * as state from '../state.js';
 import { evidenceDetails, h, layerClaims } from '../model3d/layer-list.js';
 import { MAX_TRACKS, clampEnergy } from '../model3d/particle-model.js';
 import {
-  FORWARD_CLAIMS, SLOPES, bendWords, forwardFrom, forwardSimplifications, traceForward,
+  FORWARD_CLAIMS, MUON_REACH_GEV, SLOPES, bendWords, forwardFrom, forwardSimplifications, traceForward,
 } from '../model3d/forward-model.js';
 import { forwardSvg } from '../model3d/forward-draw.js';
 import { SIMPLE_NAME, createControls } from './fire-controls.js';
@@ -98,6 +98,7 @@ export function mountForward(ctx, { slug, eligible, bundle }) {
   const numbers = [
     ['Magnet bending power', `${bending.display}. ${bending.note ?? ''}`],
     ['Momentum to reach the stations behind the magnet', FORWARD_CLAIMS[0].label.split(': ')[1]],
+    ['Momentum a muon needs to reach stations M2 and M3', `about ${MUON_REACH_GEV} GeV`],
     ['Momentum a muon needs for all five muon stations', `about ${FORWARD_CLAIMS[1].label.split(': ')[1]}`],
   ];
   const root = h('div', { class: 'fp-root' }, [
