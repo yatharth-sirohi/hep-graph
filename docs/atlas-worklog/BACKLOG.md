@@ -351,9 +351,10 @@ branch by `c7e2eaa5e` (the inner layer stops at the wheel) and `1a378c3d6` (the 
 at the printed 9.66 m and 12.85 m, from Table 6.9 of the detector paper; amendment A37). Check: the new test
 in the models' Python tests, which fails on the old data. The picture itself is looked at in the final 3D run.
 
-**1.30 On a phone, Menu closed at once while a list or a record was open.** Older than the walk-in work; found
+**1.31 On a phone, Menu closed at once while a list or a record was open.** Older than the walk-in work; found
 by the check of the first-load package. Closed by `35f74f1fd`. Check: `tests/browser_atlas_header.cjs`, "phone:
-Menu opens over a list and over a record, and makes way when another opens".
+Menu opens over a list and over a record, and makes way when another opens". A list chosen from that Menu
+opened under the record; it now takes the record's place.
 
 ---
 
@@ -514,7 +515,7 @@ Size S. Helps: newcomer. State: open.
 **3.1 The first screen downloads more than our own target.**
 Evidence before: 2,175,472 bytes in 81 requests. Merged from `wp/W5` (`b53fbcd9d`): search, results and
 documents wait for their first reader, the manifest carries no hashes, the interface's symbols have a small
-font file. Measured on the integrated tree on 25 December: 1,773,328 bytes in 79 requests. Our own target was
+font file. Measured on the integrated tree on 25 December: 1,773,388 bytes in 79 requests. Our own target was
 2,140,000; the ceiling stays 2,213,982 (`tests/browser_atlas_first_load.cjs`). What is left is item 3.2.
 Size M. Helps: newcomer (on slow lines and phones). State: target met.
 
@@ -525,8 +526,8 @@ bytes (limit 3,000,000) and 456,070 compressed (limit 500,000; `hepgraph/atlas/b
 1890). Passing either limit is a build error. Detector sizes for new shells and any new card field add to
 it. The plan's remedy (`design/BUILD_PLAN.md`, risks): keep only outer sizes in detector records at
 start-up and move text specs to a file loaded later.
-Update, 25 December: with 83 more shells merged, `atlas.json` is 2,554,181 bytes and 449,685 compressed. As
-the server sends it, it is 27 per cent of the whole first screen. The first-load package measured two ways to
+Update, 25 December: with 83 more shells merged, `atlas.json` is 2,554,181 bytes and 449,321 compressed. As
+the server sends it, it is 26 per cent of the whole first screen. The first-load package measured two ways to
 cut it and left both for a decision: a first-screen slice would save about 330 kB, moving only the prose and
 the text specs about 184 kB (`docs/HEP_ATLAS_ARCHITECTURE.md`, "What the first screen downloads"). Either
 changes the loader, every reader of a record and the bundle contract.

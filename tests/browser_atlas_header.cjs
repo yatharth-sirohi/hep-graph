@@ -286,6 +286,10 @@ const IDS = ["mode-buttons", "tours-mode-btn", "filters-btn", "theme-btn", "expo
       await settle(page);
       assert.equal(await page.locator("#filters-panel.is-open").count(), 1, `${route}: Menu stays open`);
       assert.equal(await onTop(page), true, `${route}: and is in front of what was open`);
+      assert.deepEqual(await page.locator(panel).evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        return [box.left, box.right - window.innerWidth];
+      }), [0, 0], `${route}: which keeps the whole width under it`);
       assert.equal(await page.locator("#phone-filters-btn").getAttribute("aria-expanded"), "true");
       await page.keyboard.press("Escape");
       assert.equal(await page.locator("#filters-panel.is-open").count(), 0, `${route}: Escape closes it`);
@@ -296,6 +300,11 @@ const IDS = ["mode-buttons", "tours-mode-btn", "filters-btn", "theme-btn", "expo
       await page.locator("#docs-count").waitFor();
       await settle(page);
       assert.equal(await page.locator("#filters-panel.is-open").count(), 0, `${route}: the new list replaces Menu`);
+      assert.equal(await page.evaluate(() => {
+        const box = document.querySelector("#mode-panel h2").getBoundingClientRect();
+        return !!document.elementFromPoint(box.left + 20, box.top + box.height / 2)?.closest("#mode-panel")
+          && !!document.elementFromPoint(180, 600)?.closest("#mode-panel");
+      }), true, `${route}: and the list chosen is in front, not under a record`);
       await page.context().close();
     }
   });

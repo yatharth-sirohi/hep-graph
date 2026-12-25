@@ -550,7 +550,10 @@ async function main() {
     if (!btn) return;
     const mode = btn.dataset.mode || null;
     // A map and a view cover the lists and the globe, so choosing one from there leaves them.
-    const covering = ['map', 'view'].includes(state.get().entity?.type);
+    const { entity } = state.get();
+    // On a phone a record covers the lists too: a list chosen from Menu must not open under it.
+    const covering = ['map', 'view'].includes(entity?.type)
+      || (entity && mode && window.matchMedia('(max-width: 900px)').matches);
     state.navigate(covering ? { mode, entity: null } : { mode });
   });
   els.arcsToggle.addEventListener('change', () => {
