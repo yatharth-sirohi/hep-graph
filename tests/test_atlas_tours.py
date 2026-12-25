@@ -24,7 +24,8 @@ LAUNCH = {
 }
 WALK_IN = {'higgs-mass', 'what-stops-a-particle',  # they visit a plot and an activity
            'is-matter-stable', 'neutrino-twin',
-           'muon-wobble', 'weighing-the-w'}
+           'muon-wobble', 'weighing-the-w',
+           'axion-hunt', 'neutrino-mass'}
 BUILD_DATE = '2026-10-26'
 
 
@@ -168,7 +169,8 @@ def test_the_bundle_resolves_every_reference_and_links_every_step(atlas) -> None
         'going-underground-dark-matter', 'neutrino-beams-through-the-earth', 'how-a-collider-complex-works',
         'higgs-mass', 'what-stops-a-particle', 'cms-from-the-inside-out',
         'is-matter-stable', 'neutrino-twin',
-        'muon-wobble', 'weighing-the-w']
+        'muon-wobble', 'weighing-the-w',
+        'axion-hunt', 'neutrino-mass']
     for tour in bundle['tours'].values():
         assert tour['sources'] and tour['estimated_minutes']
         for step in tour['steps']:

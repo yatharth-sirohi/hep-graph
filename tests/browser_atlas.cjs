@@ -5095,8 +5095,8 @@ async function openResultsControls(page) {
       return step;
     }
 
-    await record("Tours: all eleven tours play from step 1 to Finish with Next; each step applies its year and its route, and Finish returns to the globe", async () => {
-      assert.equal(tourList.length, 11);
+    await record("Tours: all seventeen tours play from step 1 to Finish with Next; each step applies its year and its route, and Finish returns to the globe", async () => {
+      assert.equal(tourList.length, 17);
       const { ctx, p } = await viewContext({ viewport: { width: 1440, height: 900 } });
       for (const tour of tourList) {
         await p.goto(tourURL(slugOf(tour)));
