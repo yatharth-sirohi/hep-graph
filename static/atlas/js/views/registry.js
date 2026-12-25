@@ -238,7 +238,7 @@ export const VIEWS = {
     readsYear: false,
     searchEntries: () => [{
       type: 'view', id: 'view:discovery/higgs', name: 'Watch a discovery grow',
-      aliases: ['five sigma', 'why five sigma takes data', 'Higgs discovery histogram'],
+      aliases: ['five sigma', 'why five sigma takes data', 'Higgs bump histogram'],
       subtitle: 'Made-up events fill a histogram until the bump appears',
     }],
   },
