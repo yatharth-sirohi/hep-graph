@@ -128,8 +128,9 @@ def test_the_search_data_is_asked_for_by_the_search_box_only() -> None:
     app = callers['app.js']
     assert app.count('getSearchEntries') == 1
     call = re.search(r'search\.init\(\{.*?\n  \}\);', app, re.DOTALL)[0]
-    assert re.search(r'load: async \(\) => \{\s*const \[rows, results\] = await Promise\.all\('
-                     r'\[loader\.getSearchEntries\(\), loader\.getResults\(\)\]\);', call)
+    # (The box also asks for its own words and the glossary there; those lines may stand before.)
+    assert re.search(r'load: async \(\) => \{.*?const \[rows, results\] = await Promise\.all\('
+                     r'\[loader\.getSearchEntries\(\), loader\.getResults\(\)\]\);', call, re.DOTALL)
     search = (ATLAS / 'js' / 'search.js').read_text(encoding='utf-8')
     assert "inputEl.addEventListener('focus', () => { clearTimeout(blurTimer); ensure(); });" in search
     assert static_import_specifiers(search) == ['./tex.js', './searchrank.js']

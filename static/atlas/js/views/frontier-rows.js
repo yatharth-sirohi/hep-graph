@@ -273,7 +273,7 @@ export function frontierSearchEntries(atlas) {
     type: 'view',
     id: `view:${VIEW_NAME}/collision`,
     name: 'Collision lab: head-on or fixed target',
-    aliases: ['collision lab', 'collision lesson', 'collision energies', 'compare collision energies', 'fixed target',
+    aliases: ['collision lab', 'collision lesson', 'collision energies', 'compare collision energies', 'fixed target', 'protons collide',
       'head-on collision', 'collider', 'why colliders reach higher collision energies'],
     subtitle: 'Why colliders reach higher collision energies',
   }];

@@ -67,7 +67,8 @@ export function syncTourLinkThemes(event) {
   const theme = event.detail?.theme;
   if (!['projector', 'standard'].includes(theme)) return;
   for (const link of document.querySelectorAll('a[href^="/atlas"]')) {
-    const url = new URL(link.href);
+    // By the attribute: a link drawn in SVG has no string in `.href`.
+    const url = new URL(link.getAttribute('href'), window.location.origin);
     if (!link.hasAttribute('data-start-link') && !routeOf(url)) continue; // the About page, a file
     url.searchParams.set('theme', theme);
     link.setAttribute('href', `${url.pathname}${url.search}`);

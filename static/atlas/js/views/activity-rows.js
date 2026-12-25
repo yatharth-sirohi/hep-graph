@@ -21,4 +21,6 @@ export const ACTIVITY_WORDS = {
   room: ['two detectors', 'detectors side by side', 'compare detector sizes in 3D'],
   powers: ['how big is CMS', 'zoom from a person to the Earth', 'scale of the LHC'],
   ride: ['ride a beam', 'proton journey'],
+  design: ['how a particle detector works', 'particle detector'],
+  sees: ['see a neutrino'],
 };

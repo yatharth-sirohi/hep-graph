@@ -22,6 +22,7 @@ import { createMatcher, buildRelatedTopics, typeWord } from './searchrank.js';
 export const NO_MATCH = 'No match in the Atlas. Coverage is partial, so this is not evidence the experiment doesn\u2019t exist.';
 // Said under the box while the search data travels, and when it did not arrive.
 export const LOADING = 'Loading the search\u2026';
+export const PARTIAL = 'No exact match. These pages match some of your words.';
 export const LOAD_FAILED = 'The search could not be loaded. Check the connection and try again.';
 
 /**
@@ -87,8 +88,8 @@ export function init({ inputEl, listEl, load, navigate }) {
   // Fetch the search data, once. What was typed meanwhile is answered when it is here.
   function ensure() {
     if (matcher || loading) return;
-    loading = Promise.resolve().then(load).then(({ entries, atlas = null, results = [] }) => {
-      matcher = createMatcher(entries, atlas ? buildRelatedTopics(atlas, results) : new Map());
+    loading = Promise.resolve().then(load).then(({ entries, atlas = null, results = [], hints = {} }) => {
+      matcher = createMatcher(entries, atlas ? buildRelatedTopics(atlas, results) : new Map(), hints);
       loading = null;
       if (!waiting) return;
       const open = enterWaiting;
@@ -101,10 +102,21 @@ export function init({ inputEl, listEl, load, navigate }) {
     });
   }
 
+  function press(id) {
+    const button = document.getElementById(id);
+    // A switch that is already on (projector mode) stays on.
+    if (button && button.getAttribute('aria-pressed') !== 'true') button.click();
+  }
+
   function select(entry) {
     inputEl.value = '';
     close();
-    navigate(entry.patch || { entity: { type: entry.type, slug: entry.id.split(/:(.+)/)[1] } });
+    // A word of the glossary opens its definition, beside the box; a row for part of the interface
+    // presses its button or follows its address, once this click is over.
+    if (entry.define) import('./glossary.js').then((glossary) => glossary.showTerm(inputEl, entry.define));
+    else if (entry.press) setTimeout(() => press(entry.press), 0);
+    else if (entry.href) window.location.assign(entry.href);
+    else navigate(entry.patch || { entity: { type: entry.type, slug: entry.id.split(/:(.+)/)[1] } });
   }
 
   function setActive(index) {
@@ -139,6 +151,12 @@ export function init({ inputEl, listEl, load, navigate }) {
     shown = found.map((row) => row.entry);
     reached = found.map((row) => row.via);
     listEl.innerHTML = '';
+    const partial = found.partial ? PARTIAL : '';
+    if (partial) {
+      const note = Object.assign(document.createElement('li'), { className: 'search-empty search-partial', textContent: partial });
+      note.setAttribute('role', 'presentation');
+      listEl.appendChild(note);
+    }
     if (!shown.length) {
       // Not an option: it can never be activated or chosen. role=presentation
       // keeps it out of the listbox's option count; the live region says it.
@@ -187,7 +205,7 @@ export function init({ inputEl, listEl, load, navigate }) {
     // The best match is highlighted from the start, so Enter has a target.
     setActive(shown.length ? 0 : -1);
     announce(shown.length
-      ? `${shown.length} result${shown.length === 1 ? '' : 's'}; press Enter to open ${label(shown[0])}`
+      ? `${partial ? `${partial} ` : ''}${shown.length} result${shown.length === 1 ? '' : 's'}; press Enter to open ${label(shown[0])}`
       : NO_MATCH);
   }
 
