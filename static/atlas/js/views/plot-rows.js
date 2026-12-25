@@ -114,6 +114,7 @@ export const PLOTS = {
     title: 'The mass of the W boson',
     panels: [
       { id: 'main', title: 'W boson mass' },
+      { id: 'first', title: 'First measurements' },
     ],
     topics: [
       { topic_id: 'topic:electroweak-physics', panel: 'main' },
