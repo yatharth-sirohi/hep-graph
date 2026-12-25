@@ -67,20 +67,20 @@
   ],
   "key_specs": [
     {
-      "label": "Solenoid field",
+      "label": "Magnetic field",
       "quantity": {
         "approx": false,
         "confidence": "verified",
         "dimension": "magnetic_field",
-        "display": "1.2 T",
-        "locator": "section 'TOPAZ'",
-        "note": "",
-        "quote": "1.2 Tesla superconducting thin",
+        "display": "1.0 T",
+        "locator": "detector description",
+        "note": "The field the detector took data in. A 1985 survey, printed before it ran, lists the magnet as 1.2 T.",
+        "quote": "Charged tracks were measured in a 1.0 Tesla magnetic field with the time-projection-chamber (TPC)",
         "sources": [
-          "src:argus-lbl-major-detectors-1985"
+          "src:topaz-jet-width-plb-1999"
         ],
         "unit": "T",
-        "value": 1.2,
+        "value": 1.0,
         "verified_at": "2026-12-22"
       }
     },
@@ -92,7 +92,7 @@
         "dimension": "length",
         "display": "5.1 m",
         "locator": "section 'TOPAZ'",
-        "note": "",
+        "note": "From a 1985 survey, printed before the detector took data.",
         "quote": "ID = 2.88 m, L = 5.1 m",
         "sources": [
           "src:argus-lbl-major-detectors-1985"
@@ -131,7 +131,8 @@
     "src:colliders2-kondo-tristan-and-kekb-colliders",
     "src:kek-history-page",
     "src:colliders2-topaz-total-hadronic-cross-section-plb-1990",
-    "src:argus-lbl-major-detectors-1985"
+    "src:argus-lbl-major-detectors-1985",
+    "src:topaz-jet-width-plb-1999"
   ],
   "status": "completed",
   "summary": {
