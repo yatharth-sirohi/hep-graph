@@ -119,7 +119,7 @@ def test_the_lists_and_every_plot_are_found_by_name(out):
 def test_every_layered_model_is_found_as_inside_and_out(out, built):
     layered = {slug for slug, row in built["models/index.json"]["models"].items() if row["level"] == "layered"}
     found = {row["id"].removeprefix("view:model/") for row in out["views"] if row["id"].startswith("view:model/")}
-    assert found == layered and len(layered) == 12
+    assert found == layered and len(layered) == 14
     assert all(row["name"].endswith(", inside and out") for row in out["views"] if row["id"].startswith("view:model/"))
 
 

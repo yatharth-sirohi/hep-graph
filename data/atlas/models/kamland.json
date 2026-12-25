@@ -1,39 +1,287 @@
 {
   "configuration": {
     "sources": [
-      "src:dw-kamland-first-results-2002-fulltext"
+      "src:dw-kamland-first-results-2002-fulltext",
+      "src:kamland-muon-spallation-arxiv-2301-09307"
     ],
-    "text": "The inner detector as in the first results (2002): the steel sphere that holds the oil, the balloon and the phototubes. The water detector around it is left out."
+    "text": "KamLAND as in its first results (2002), with the balloon of scintillator only. The sphere and the cavity are drawn centred on one another."
   },
   "detector_id": "detector:kamland",
-  "draws": "main_volume",
+  "envelope": {
+    "axis": "y",
+    "dims": {
+      "d_out": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "20 m",
+        "locator": "arXiv:2301.09307, section II",
+        "note": "The size of the cavity is from a 2023 paper on the same detector. It and the 2002 paper both give 3.2 kton of water.",
+        "quote": "It is a 20 m-diameter and 20 m-high cylindrical cavern filled with 3.2 kton of pure water.",
+        "sources": [
+          "src:kamland-muon-spallation-arxiv-2301-09307"
+        ],
+        "unit": "m",
+        "value": 20,
+        "verified_at": "2026-12-22"
+      },
+      "length": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "20 m",
+        "locator": "arXiv:2301.09307, section II",
+        "note": "The size of the cavity is from a 2023 paper on the same detector. It and the 2002 paper both give 3.2 kton of water.",
+        "quote": "It is a 20 m-diameter and 20 m-high cylindrical cavern filled with 3.2 kton of pure water.",
+        "sources": [
+          "src:kamland-muon-spallation-arxiv-2301-09307"
+        ],
+        "unit": "m",
+        "value": 20,
+        "verified_at": "2026-12-22"
+      }
+    },
+    "shape": "tube"
+  },
   "field": [],
   "frame": {
-    "origin": "The middle of the sphere"
+    "origin": "The middle of the balloon"
   },
   "layers": [
     {
       "dims": {
         "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "13 m",
+          "locator": "arXiv:hep-ex/0212021, detector description",
+          "note": "The balloon's film is 135 µm thick.",
+          "quote": "a 13-m-diameter spherical balloon",
+          "sources": [
+            "src:dw-kamland-first-results-2002-fulltext"
+          ],
+          "unit": "m",
+          "value": 13,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "scintillator",
+      "material": {
+        "locator": "arXiv:hep-ex/0212021, detector description",
+        "quote": "1 kton of ultra-pure LS contained in",
+        "sources": [
+          "src:dw-kamland-first-results-2002-fulltext"
+        ],
+        "value": "liquid scintillator"
+      },
+      "name": "Liquid scintillator and balloon",
+      "role": "target_volume",
+      "shape": "sphere",
+      "what": "A thousand tonnes of oily liquid that gives off light when a particle crosses it, held in a very thin plastic balloon."
+    },
+    {
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "16.6 m",
+          "locator": "arXiv:hep-ex/0212021, detector description",
+          "note": "",
+          "quote": "A 3-mm-thick acrylic barrier at 16.6-m diameter",
+          "sources": [
+            "src:dw-kamland-first-results-2002-fulltext"
+          ],
+          "unit": "m",
+          "value": 16.6,
+          "verified_at": "2026-12-22"
+        },
+        "wall": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3 mm",
+          "locator": "arXiv:hep-ex/0212021, detector description",
+          "note": "",
+          "quote": "A 3-mm-thick acrylic barrier at 16.6-m diameter",
+          "sources": [
+            "src:dw-kamland-first-results-2002-fulltext"
+          ],
+          "unit": "mm",
+          "value": 3,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "sphere",
+      "id": "acrylic-barrier",
+      "material": {
+        "locator": "arXiv:hep-ex/0212021, detector description",
+        "quote": "A 3-mm-thick acrylic barrier at 16.6-m diameter",
+        "sources": [
+          "src:dw-kamland-first-results-2002-fulltext"
+        ],
+        "value": "acrylic"
+      },
+      "name": "Radon barrier",
+      "role": "shielding",
+      "shape": "vessel",
+      "what": "A thin clear shell in the buffer oil that keeps radon from the sensors' glass away from the scintillator."
+    },
+    {
+      "dims": {
+        "d_in": {
           "from_spec": "central_detector_diameter"
         }
       },
+      "form": "sphere",
       "id": "vessel",
+      "material": {
+        "locator": "arXiv:hep-ex/0212021, detector description",
+        "quote": "A buffer of dodecane and isoparaffin oils between the balloon and an 18-m-diameter spherical stainless-steel containment vessel",
+        "sources": [
+          "src:dw-kamland-first-results-2002-fulltext"
+        ],
+        "value": "stainless steel, filled with buffer oil"
+      },
       "name": "Stainless-steel sphere",
       "role": "support",
-      "shape": "sphere",
-      "what": "A steel ball that holds a balloon of liquid scintillator, buffer oil around it and the light sensors."
-    }
-  ],
-  "level": "shell",
-  "not_drawn": [
-    {
-      "name": "Balloon of liquid scintillator and light sensors",
-      "reason": "This outline shows the steel sphere only."
+      "shape": "vessel",
+      "what": "Holds the buffer oil that fills the space round the balloon and shields it, and carries the light sensors."
     },
     {
+      "dims": {
+        "count": {
+          "from_spec": "pmt_count"
+        },
+        "on": "vessel",
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "17 inch",
+          "locator": "arXiv:hep-ex/0212021, detector description",
+          "note": "The light-sensitive face of the 1,325 newer tubes; the 554 older ones are 20-inch tubes.",
+          "quote": "fast PMTs with 17-inch-diameter photocathodes",
+          "sources": [
+            "src:dw-kamland-first-results-2002-fulltext"
+          ],
+          "unit": "inch",
+          "value": 17,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "face": "inner",
+      "id": "light-sensors",
+      "name": "Light sensors",
+      "role": "photodetectors",
+      "shape": "surface_units",
+      "what": "Sensors on the inner face of the steel sphere record the light: 1,325 of the 17-inch kind and 554 of 20 inches."
+    },
+    {
+      "axis": "y",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "20 m",
+          "locator": "arXiv:2301.09307, section II",
+          "note": "The size of the cavity is from a 2023 paper on the same detector. It and the 2002 paper both give 3.2 kton of water.",
+          "quote": "It is a 20 m-diameter and 20 m-high cylindrical cavern filled with 3.2 kton of pure water.",
+          "sources": [
+            "src:kamland-muon-spallation-arxiv-2301-09307"
+          ],
+          "unit": "m",
+          "value": 20,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "20 m",
+          "locator": "arXiv:2301.09307, section II",
+          "note": "The size of the cavity is from a 2023 paper on the same detector. It and the 2002 paper both give 3.2 kton of water.",
+          "quote": "It is a 20 m-diameter and 20 m-high cylindrical cavern filled with 3.2 kton of pure water.",
+          "sources": [
+            "src:kamland-muon-spallation-arxiv-2301-09307"
+          ],
+          "unit": "m",
+          "value": 20,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "form": "cylinder",
+      "id": "outer-detector",
+      "material": {
+        "locator": "arXiv:2301.09307, section II",
+        "quote": "It is a 20 m-diameter and 20 m-high cylindrical cavern filled with 3.2 kton of pure water.",
+        "sources": [
+          "src:kamland-muon-spallation-arxiv-2301-09307"
+        ],
+        "value": "pure water"
+      },
       "name": "Water outer detector",
-      "reason": "The sources read print no size for the cavity around the sphere."
+      "role": "veto",
+      "shape": "vessel",
+      "what": "A cylinder of pure water in the rock cavity. It shields the sphere and shows when a cosmic-ray muon has passed through."
+    },
+    {
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "225",
+          "locator": "arXiv:hep-ex/0212021, detector description",
+          "note": "",
+          "quote": "water-Cherenkov detector with 225 20-inch PMTs",
+          "sources": [
+            "src:dw-kamland-first-results-2002-fulltext"
+          ],
+          "unit": "",
+          "value": 225,
+          "verified_at": "2026-12-22"
+        },
+        "on": "outer-detector",
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "20 inch",
+          "locator": "arXiv:hep-ex/0212021, detector description",
+          "note": "",
+          "quote": "water-Cherenkov detector with 225 20-inch PMTs",
+          "sources": [
+            "src:dw-kamland-first-results-2002-fulltext"
+          ],
+          "unit": "inch",
+          "value": 20,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "face": "inner",
+      "id": "outer-sensors",
+      "name": "Outer detector light sensors",
+      "role": "photodetectors",
+      "shape": "surface_units",
+      "what": "Sensors in the water see the light that a passing muon makes. The paper does not say where they stand; they are drawn on the cavity wall."
+    }
+  ],
+  "level": "layered",
+  "not_drawn": [
+    {
+      "name": "Kevlar ropes round the balloon",
+      "reason": "They are thin ropes."
+    },
+    {
+      "name": "Chimney on top of the sphere",
+      "reason": "The papers read print no size for it."
+    },
+    {
+      "name": "Xenon-loaded inner balloon (KamLAND-Zen)",
+      "reason": "It was added later, for a different experiment."
     }
   ],
   "schema": "hep-atlas/0.2",

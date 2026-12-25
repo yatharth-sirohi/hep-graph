@@ -981,7 +981,7 @@ def test_layered_set_in_js_matches_data(atlas):
     listed = re.findall(r"'([a-z0-9-]+)'", re.search(r"export const LAYERED = \[(.*?)\];", text, re.S).group(1))
     layered = sorted(slug for slug, record in atlas.models.items() if record.get("level") == "layered")
     assert sorted(listed) == layered
-    assert len(listed) == len(set(listed)) == 12
+    assert len(listed) == len(set(listed)) == 14
 
 
 def test_without_models_every_answer_is_empty():
@@ -1646,8 +1646,21 @@ def test_junos_top_tracker_stands_45_m_above_the_pool_floor(atlas):
     assert not [n for n in out["not_drawn"] if n["name"] == "Top Tracker"]
 
 
+@pytest.mark.parametrize("slug, order", [
+    ("sno", ("heavy-water", "acrylic-vessel", "support-structure", "water-cavity")),
+    ("kamland", ("scintillator", "acrylic-barrier", "vessel", "outer-detector")),
+])
+def test_the_spheres_of_sno_and_kamland_nest(atlas, slug, order):
+    """`model-overlap` compares tubes only, so the shells of these two are checked here."""
+    out = models.resolve(atlas.models[slug], atlas.get(f"detector:{slug}"), atlas.get)
+    shells = [row["geom"] for row in out["layers"] if row["geom"]["kind"] in ("sphere", "tube") and row["id"] != "chimney"]
+    assert tuple(row["id"] for row in out["layers"] if row["geom"] in shells) == order
+    for inner, outer in zip(shells, shells[1:]):
+        assert inner["r1"] <= outer["r0"] + 1e-9
+
+
 FLAGSHIP_MODELS = ("atlas", "cms", "alice", "lhcb", "super-kamiokande", "juno", "dune-far-detector-1", "lz",
-                   "nova-far-detector", "icecube", "katrin", "pierre-auger-observatory")
+                   "nova-far-detector", "icecube", "katrin", "pierre-auger-observatory", "sno", "kamland")
 
 
 def _shells(atlas) -> dict:
@@ -1669,10 +1682,10 @@ def _quotes(node, detector):
 
 
 def test_flagships_and_shell_count(atlas):
-    """The twelve flagships are layered; every other model says what it draws, and at least
-    100 draw the whole detector, its outermost structure or its main sensitive volume. A
+    """The twelve flagships and the two later ones (SNO, KamLAND) are layered; every other
+    model says what it draws, and at least 100 draw the whole detector, its outermost structure or its main sensitive volume. A
     shell of one part is not counted (DECISIONS 27)."""
-    assert [atlas.models[slug]["level"] for slug in FLAGSHIP_MODELS] == ["layered"] * 12
+    assert [atlas.models[slug]["level"] for slug in FLAGSHIP_MODELS] == ["layered"] * len(FLAGSHIP_MODELS)
     shells = _shells(atlas)
     assert sorted(slug for slug, record in shells.items() if record.get("draws") not in schema.MODEL_DRAWS) == []
     # only a shell whose quotes the quote checker found counts (BUILD_PLAN correction 44)
