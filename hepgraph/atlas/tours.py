@@ -190,7 +190,8 @@ def _numbers_in(text: str) -> list[float]:
     """Every number a source states, including ``299 792 458`` (SI digit grouping)."""
     out = [_token_value(token) for token, _s, _e in number_tokens(text)]
     out.extend(float(re.sub(r'[ \u00a0\u202f]', '', m.group(0))) for m in _GROUPED_RE.finditer(text))
-    if re.search(r'\d\s*[x×]\s*10\^?[-−+]?\d', text):      # "1.7x10^-9": the 10 is a number too
+    # "1.7x10^-9" and the TeX "9.0\\times10^{29}" of an abstract: the 10 is a number too.
+    if re.search(r'\d\s*(?:[x×]|\\(?:times|cdot))\s*10\^?\{?[-−+]?\d', text):
         out.append(10.0)
     return out
 
