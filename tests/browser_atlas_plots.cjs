@@ -354,7 +354,9 @@ const results = [];
       const detail = page.locator(".pp-detail");
       await detail.waitFor();
       assert.match(await detail.innerText(), words);
-      await detail.locator(`a[href*="/atlas/experiment/${slug}"]`).click();
+      // Followed by keyboard: after a keyboard choice the key hint folds away on a mouse press, moving the link.
+      await detail.locator(`a[href*="/atlas/experiment/${slug}"]`).focus();
+      await page.keyboard.press("Enter");
       await page.locator(`#detail-panel[data-record="experiment:${slug}"]:not([aria-busy])`).waitFor();
       await page.locator(`#detail-panel a[href*="/atlas/view/plot/${route}"]`).first().waitFor();
       assert.deepEqual(errors, []);
