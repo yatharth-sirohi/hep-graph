@@ -33,14 +33,16 @@
         "note": "Ends at the LHC-wide start of Long Shutdown 3 (June 2026); LHCb cannot record collisions the LHC is not delivering."
       },
       "label": "operating",
-      "locator": "INSPIRE experiment record 1110643, start date field",
-      "note": "The detector has recorded data (with the Upgrade I replacement of its tracking/trigger subsystems in 2019-2023) continuously since first collisions; see experiment:lhcb for the full run/shutdown history.",
+      "locator": "CERN, The Large Hadron Collider",
+      "note": "CERN dates the first LHC collisions; this is when data taking could begin.",
+      "quote": "producing its first collisions on 23 November 2009",
       "sources": [
-        "src:colliders-lhc-lhcb-inspire-experiment-record"
+        "src:colliders-lhc-lhcb-inspire-experiment-record",
+        "src:cern-lhc-page"
       ],
       "start": "2009-11-23",
       "status": "active",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     },
     {
       "confidence": "approximate",
@@ -98,7 +100,8 @@
     "src:lep-cern-lhcb-experiment-page",
     "src:colliders-lhc-lhcb-detector-jinst-2008",
     "src:colliders-lhc-lhcb-outreach-detector-page",
-    "src:cern-ls3-farewell-2026"
+    "src:cern-ls3-farewell-2026",
+    "src:cern-lhc-page"
   ],
   "specs": {
     "height": {

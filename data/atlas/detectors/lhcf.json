@@ -21,14 +21,16 @@
         "note": "Ends at the LHC-wide start of Long Shutdown 3 (June 2026); mirrors experiment:lhcf."
       },
       "label": "operating",
-      "locator": "INSPIRE experiment record 1126263, start date field",
-      "note": "",
+      "locator": "CERN, The Large Hadron Collider",
+      "note": "CERN dates the first LHC collisions; this is when data taking could begin.",
+      "quote": "producing its first collisions on 23 November 2009",
       "sources": [
-        "src:colliders-lhc-lhcf-inspire-experiment-record"
+        "src:colliders-lhc-lhcf-inspire-experiment-record",
+        "src:cern-lhc-page"
       ],
       "start": "2009-11-23",
       "status": "active",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     },
     {
       "confidence": "derived",
@@ -82,7 +84,8 @@
   "sources": [
     "src:colliders-lhc-lhcf-inspire-experiment-record",
     "src:colliders-lhc-lhcf-home-cern-page",
-    "src:cern-ls3-farewell-2026"
+    "src:cern-ls3-farewell-2026",
+    "src:cern-lhc-page"
   ],
   "specs": {
     "height": {

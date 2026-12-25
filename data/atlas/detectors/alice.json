@@ -38,14 +38,16 @@
         "note": "Ends at the LHC-wide start of Long Shutdown 3 (June 2026); ALICE cannot record collisions the LHC is not delivering."
       },
       "label": "operating",
-      "locator": "INSPIRE experiment record 1110642, start date field",
-      "note": "The original ITS1/MWPC-TPC configuration operated 2009-2018; the upgraded ITS2/GEM-TPC configuration (ALICE 2) operates from 2021. Both are recorded as a single 'operating' interval since the detector identity (detector:alice) persists across the upgrade; the upgrade itself is a separate interval below.",
+      "locator": "CERN, The Large Hadron Collider",
+      "note": "CERN dates the first LHC collisions; this is when data taking could begin.",
+      "quote": "producing its first collisions on 23 November 2009",
       "sources": [
-        "src:colliders-lhc-alice-inspire-experiment-record"
+        "src:colliders-lhc-alice-inspire-experiment-record",
+        "src:cern-lhc-page"
       ],
       "start": "2009-11-23",
       "status": "active",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     },
     {
       "confidence": "verified",
@@ -117,7 +119,8 @@
   "sources": [
     "src:colliders-lhc-alice-detector-jinst-2008",
     "src:lep-cern-alice-experiment-page",
-    "src:cern-ls3-farewell-2026"
+    "src:cern-ls3-farewell-2026",
+    "src:cern-lhc-page"
   ],
   "specs": {
     "calorimeters": {

@@ -13,22 +13,23 @@
       "confidence": "verified",
       "end": "2007-06-30",
       "label": "operating",
-      "locator": "INSPIRE experiment record 1109012",
-      "note": "",
-      "quote": "date_started: 1992-05-31",
+      "locator": "H1 and ZEUS combined paper, introduction",
+      "note": "The paper gives the years of HERA running; the days are from the INSPIRE record.",
+      "quote": "HERA was operated in two phases: HERA I, from 1992 to 2000, and HERA II, from 2002 to 2007.",
       "sources": [
-        "src:colliders-historical-zeus-inspire-experiment-record"
+        "src:colliders-historical-zeus-inspire-experiment-record",
+        "src:h1-zeus-combined-dis-herapdf-2015"
       ],
       "start": "1992-05-31",
       "status": "active",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     },
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": null,
       "label": "shut down",
       "locator": "INSPIRE experiment record 1109012",
-      "note": "",
+      "note": "From the INSPIRE registry only; not checked against a paper of the experiment.",
       "quote": "date_completed: 2007-06-30",
       "sources": [
         "src:colliders-historical-zeus-inspire-experiment-record"
@@ -63,7 +64,8 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:colliders-historical-zeus-inspire-experiment-record",
-    "src:zeus-data-preservation-2016"
+    "src:zeus-data-preservation-2016",
+    "src:h1-zeus-combined-dis-herapdf-2015"
   ],
   "specs": {
     "height": {

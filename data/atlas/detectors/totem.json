@@ -14,7 +14,7 @@
   "id": "detector:totem",
   "intervals": [
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": {
         "approx": true,
         "date": "2026-06",
@@ -22,7 +22,7 @@
       },
       "label": "operating",
       "locator": "INSPIRE experiment record 1110567, start date field",
-      "note": "",
+      "note": "From the INSPIRE registry only; not checked against a paper of the experiment.",
       "sources": [
         "src:colliders-lhc-totem-inspire-experiment-record"
       ],
