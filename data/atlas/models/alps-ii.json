@@ -4,13 +4,13 @@
       "src:axions-alps-ii-dipole-straightening-2020",
       "src:currency-alps-ii-first-science-arxiv-2512-14110"
     ],
-    "text": "One part, not the whole detector: one of the 24 straightened HERA dipole magnets, twelve on each side of the wall."
+    "text": "One part, not the whole detector: the cryostat of one of the 24 straightened HERA dipole magnets, twelve on each side of the wall."
   },
   "detector_id": "detector:alps-ii",
   "draws": "part",
   "field": [],
   "frame": {
-    "origin": "The middle of the magnet"
+    "origin": "The middle of the cryostat"
   },
   "layers": [
     {
@@ -34,22 +34,22 @@
           "approx": false,
           "confidence": "verified",
           "dimension": "length",
-          "display": "9766 mm",
+          "display": "9216 mm",
           "locator": "arXiv:2004.13441, Figure 4, table of HERA dipole properties",
-          "note": "Total length of the vacuum vessel: label on the drawing (a table printed as a picture).",
+          "note": "Length of the cryostat: label on the drawing (a table printed as a picture). The same table gives 9766 mm as the total length of the vacuum vessel.",
           "sources": [
             "src:axions-alps-ii-dipole-straightening-2020"
           ],
           "unit": "mm",
-          "value": 9766,
+          "value": 9216,
           "verified_at": "2026-12-22"
         }
       },
       "id": "dipole",
-      "name": "One HERA dipole magnet",
+      "name": "Cryostat of one HERA dipole magnet",
       "role": "magnet",
       "shape": "tube",
-      "what": "A superconducting magnet. In its field, laser light might turn into a new light particle, or such a particle back into light."
+      "what": "It holds a superconducting magnet. In the magnet's field, laser light might turn into a new light particle, or such a particle back into light."
     }
   ],
   "level": "shell",
@@ -60,7 +60,7 @@
     },
     {
       "name": "Laser, wall and optical cavities",
-      "reason": "No outline sizes are read."
+      "reason": "The papers read give no outline sizes."
     },
     {
       "name": "Light detector",
