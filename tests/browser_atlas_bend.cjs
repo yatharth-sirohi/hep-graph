@@ -51,8 +51,12 @@ const ROUTE = '/atlas/view/bend';
     }
   }
   const cell = (page, row, what) => page.locator(`[data-panel="${row}"] [data-value="${what}"]`).innerText();
-  const query = (page) => page.evaluate(() => window.location.search);
-  const waitQuery = (page, want) => page.waitForFunction((w) => window.location.search === w, want);
+  // The app keeps the timeline's year (`y`) in the address; this page's own keys are bt1..bt5.
+  const own = (search) => { const q = new URLSearchParams(search); q.delete('y'); return String(q); };
+  const query = async (page) => own(await page.evaluate(() => window.location.search));
+  const waitQuery = async (page, want) => {
+    await page.waitForFunction((w) => { const q = new URLSearchParams(window.location.search); q.delete('y'); return String(q) === w; }, want);
+  };
   const value = (page, id) => page.locator(id).inputValue();
 
   await record('the published case is what opens', async (open) => {
@@ -96,7 +100,7 @@ const ROUTE = '/atlas/view/bend';
     await page.locator('#bt-outer').focus();
     await page.keyboard.press('End');
     assert.equal(await value(page, '#bt-outer'), '4');
-    await waitQuery(page, '?bt1=10&bt2=-1&bt3=atlas&bt4=0.1&bt5=4');
+    await waitQuery(page, 'bt1=10&bt2=-1&bt3=atlas&bt4=0.1&bt5=4');
     await page.locator('#bt-reset').focus();
     await page.keyboard.press('Enter');
     await waitQuery(page, '');
@@ -111,7 +115,7 @@ const ROUTE = '/atlas/view/bend';
     await page.reload();
     await page.locator('#bt-table tbody tr').first().waitFor();
     assert.equal(await value(page, '#bt-outer'), '2');
-    assert.equal(await query(page), '?bt1=30&bt2=-1&bt3=alice&bt4=1&bt5=2');
+    assert.equal(await query(page), 'bt1=30&bt2=-1&bt3=alice&bt4=1&bt5=2');
   });
 
   await record('download the numbers: the rows, the sources and BibTeX', async (open) => {
