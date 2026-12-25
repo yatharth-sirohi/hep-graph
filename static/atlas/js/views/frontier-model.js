@@ -128,7 +128,8 @@ export function summary(model) {
       : `The goals on this scale are from ${times(near.factor)} to ${times(far.factor)} beyond today’s best.`;
   }
   const met = onScale.filter((g) => g.reached).length;
-  return `${ILLUSTRATIVE}: with ${times(k)} its exposure, ${best.name} would reach about ${valueText(question, scaled)}: as far as ${met} of the ${onScale.length} goals on this scale.`;
+  const far = onScale.length === 1 ? `${met ? 'as far as' : 'not as far as'} the goal on this scale` : `as far as ${met} of the ${onScale.length} goals on this scale`;
+  return `${ILLUSTRATIVE}: with ${times(k)} its exposure, ${best.name} would reach about ${valueText(question, scaled)}: ${far}.`;
 }
 
 // ------------------------------------------------------------------ download

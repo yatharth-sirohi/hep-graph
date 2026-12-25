@@ -90,7 +90,7 @@ export async function mount(ctx) {
 
   const regimes = h('fieldset', { class: 'fr-regimes' }, [
     h('legend', {}, ['How reach grows with exposure ', h('span', { class: 'fr-stamp', id: 'fr-illustrative' }, ILLUSTRATIVE)]),
-    h('label', {}, [radios.free, h('span', {}, 'No background: in step with it')]),
+    h('label', {}, [radios.free, h('span', {}, 'No background, the best case: in step with it')]),
     h('label', {}, [radios.bg, h('span', {}, 'Background or statistics: as its square root')]),
   ]);
   const controls = h('div', { class: 'fr-controls' }, [
@@ -212,7 +212,7 @@ export async function mount(ctx) {
       ...(best ? [tableRow('fr-best-row', best, [`${best.name} (today, measured)`, valueText(question, best.value), levelText(best),
         String(best.year || (best.quoted_in ? `quoted in ${best.quoted_in}` : '–')), '–', '1×', '1×', statusText(best), quoted(best)])] : []),
       ...goals.map((goal) => tableRow('fr-goal-row', goal, [`${goal.name}${goal.on_scale ? '' : ' (not on the scale)'}`, valueText(question, goal.value),
-        `${levelText(goal)}; ${goal.stated_as}`, yearText(goal), goal.assumes,
+        goal.stated_as.includes(levelText(goal)) ? goal.stated_as : `${levelText(goal)}; ${goal.stated_as}`, yearText(goal), goal.assumes,
         goal.factor === null ? '–' : times(goal.factor), goal.needed === null ? '–' : times(goal.needed), statusText(goal), quoted(goal)])),
     );
 
