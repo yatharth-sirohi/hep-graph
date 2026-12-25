@@ -10,7 +10,7 @@
     "arxiv": null,
     "doi": "10.1007/BF01551450",
     "journal": "Zeitschrift für Physik C Particles and Fields 50 385-394 (1991)",
-    "title": "Results from the Fr�jus experiment on nucleon decay modes with charged leptons"
+    "title": "Results from the Fréjus experiment on nucleon decay modes with charged leptons"
   },
   "plot": "proton-decay",
   "points": [
@@ -39,6 +39,33 @@
       "side": "lower",
       "unit": "yr",
       "value": 7e+31,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "81",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+30
+        },
+        "rule": "scale"
+      },
+      "definition": "p → μ⁺π⁰; PDG's p entry under N → μ⁺π",
+      "key": "mu-pi0",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2026 proton listing, BERGER 91; the paper is doi:10.1007/BF01551450",
+      "note": "Quoted from the Particle Data Group listing (limit in units of 10³⁰ years); the paper itself was not read.",
+      "panel": "mu-pi0",
+      "quote": "τ N → µ+ π LIMIT (1030 years) ... > 81 p 90 0 0.2 BERGER 91",
+      "series": "soudan-frejus",
+      "side": "lower",
+      "unit": "yr",
+      "value": 8.1e+31,
       "verified_at": "2026-12-22"
     }
   ],

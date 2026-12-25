@@ -52,6 +52,7 @@ export const PLOTS = {
     panels: [
       { id: 'e-pi0', title: 'Proton to positron and neutral pion' },
       { id: 'nu-kaon', title: 'Proton to antineutrino and kaon' },
+      { id: 'mu-pi0', title: 'Proton to muon and neutral pion' },
       { id: 'invisible', title: 'Neutron to nothing visible' },
     ],
     topics: [

@@ -40,6 +40,33 @@
       "unit": "yr",
       "value": 6.4e+31,
       "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "46",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+30
+        },
+        "rule": "scale"
+      },
+      "definition": "p → μ⁺π⁰; PDG's p entry under N → μ⁺π",
+      "key": "mu-pi0",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2026 proton listing, ARISAKA 85; the paper is doi:10.1143/JPSJ.54.3213",
+      "note": "Quoted from the Particle Data Group listing (limit in units of 10³⁰ years); the paper itself was not read.",
+      "panel": "mu-pi0",
+      "quote": "τ N → µ+ π LIMIT (1030 years) ... > 46 p 90 0 <0.7 ARISAKA 85",
+      "series": "kamiokande",
+      "side": "lower",
+      "unit": "yr",
+      "value": 4.6e+31,
+      "verified_at": "2026-12-22"
     }
   ],
   "result_id": null,

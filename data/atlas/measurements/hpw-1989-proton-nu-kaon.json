@@ -1,0 +1,55 @@
+{
+  "date": "1989-06",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0370-2693(89)91244-6, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1989,6]]",
+  "experiment_id": null,
+  "experiment_name": "HPW",
+  "label": "HPW (1989)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0370-2693(89)91244-6",
+    "journal": "Physics Letters B 224 348-352 (1989)",
+    "title": "A search for nucleon decay with multiple muon decays"
+  },
+  "plot": "proton-decay",
+  "points": [
+    {
+      "as_written": "0.28",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+30
+        },
+        "rule": "scale"
+      },
+      "definition": "p → ν̄K⁺; HPW water detector, multiple muon decays",
+      "key": "nu-kaon",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2026 proton listing, PHILLIPS 89; the paper is doi:10.1016/0370-2693(89)91244-6",
+      "note": "Quoted from the Particle Data Group listing (limit in units of 10³⁰ years); the paper itself was not read.",
+      "panel": "nu-kaon",
+      "quote": "τ N → νK LIMIT (1030 years) ... > 0.28 p 90 0 0.7 PHILLIPS 89 HPW",
+      "series": "other",
+      "side": "lower",
+      "unit": "yr",
+      "value": 2.8e+29,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "HPW 1989",
+  "slug": "hpw-1989-proton-nu-kaon",
+  "sources": [
+    "src:plots-pdg-2026-proton-listing"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -619,7 +619,7 @@ def paper_of(spec: dict, notes: list) -> dict:
     if not found["title"]:
         raise Rejected("the listing gives no title")
     # A listing may drop or scatter the symbols of a title; then the title given is kept.
-    if spec.get("title") and re.search(r"\s{2,}| of from ", found["title"]):
+    if spec.get("title") and re.search(r"\s{2,}| of from |\ufffd", found["title"]):
         notes.append(f"title as given; the listing has {found['title']!r}")
         found = {**found, "title": spec["title"]}
     if spec.get("title") and not same_title(spec["title"], found["title"]):

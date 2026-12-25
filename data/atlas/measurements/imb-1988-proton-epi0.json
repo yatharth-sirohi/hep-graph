@@ -40,6 +40,34 @@
       "unit": "yr",
       "value": 3.1e+32,
       "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "270",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+30
+        },
+        "rule": "scale"
+      },
+      "definition": "p → μ⁺π⁰; PDG's p entry under N → μ⁺π",
+      "key": "mu-pi0",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2026 proton listing, SEIDEL 88; the paper is doi:10.1103/PhysRevLett.61.2522",
+      "note": "Quoted from the Particle Data Group listing (limit in units of 10³⁰ years); the paper itself was not read.",
+      "panel": "mu-pi0",
+      "quote": "τ N → µ+ π LIMIT (1030 years) ... > 270 p 90 0 0.5 SEIDEL 88",
+      "series": "imb",
+      "side": "lower",
+      "superseded_by": "imb-1999-proton-decay",
+      "unit": "yr",
+      "value": 2.7e+32,
+      "verified_at": "2026-12-22"
     }
   ],
   "result_id": null,
