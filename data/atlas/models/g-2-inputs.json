@@ -1,0 +1,1163 @@
+{
+  "choices": [
+    {
+      "group": "published",
+      "id": "wp20",
+      "label": "White Paper 2020: all electron-positron data",
+      "term": "lo_wp20"
+    },
+    {
+      "group": "published",
+      "id": "wp25",
+      "label": "White Paper 2025: lattice QCD average",
+      "term": "lo_wp25"
+    },
+    {
+      "group": "lattice",
+      "id": "bmw20",
+      "label": "BMW lattice calculation (2020)",
+      "term": "lo_bmw20"
+    },
+    {
+      "group": "lattice",
+      "id": "bmw24",
+      "label": "BMW and co-authors, lattice and data (2024, version 2)",
+      "term": "lo_bmw24"
+    },
+    {
+      "group": "data-set",
+      "id": "tau",
+      "label": "Tau-decay data for two pions (2025)",
+      "term": "lo_tau"
+    },
+    {
+      "covered": "93.8%",
+      "group": "data-set",
+      "id": "snd06",
+      "label": "Electron-positron data: SND06 for two pions",
+      "methods": [
+        "pp_snd06_chkls",
+        "pp_snd06_dhmz",
+        "pp_snd06_kntw"
+      ],
+      "offset": "lo_rest"
+    },
+    {
+      "covered": "88.6%",
+      "group": "data-set",
+      "id": "cmd2",
+      "label": "Electron-positron data: CMD-2 for two pions",
+      "methods": [
+        "pp_cmd2_chkls",
+        "pp_cmd2_dhmz",
+        "pp_cmd2_kntw"
+      ],
+      "offset": "lo_rest"
+    },
+    {
+      "covered": "99.9%",
+      "group": "data-set",
+      "id": "babar",
+      "label": "Electron-positron data: BaBar for two pions",
+      "methods": [
+        "pp_babar_chkls",
+        "pp_babar_dhmz",
+        "pp_babar_kntw"
+      ],
+      "offset": "lo_rest"
+    },
+    {
+      "covered": "97.2%",
+      "group": "data-set",
+      "id": "kloe",
+      "label": "Electron-positron data: KLOE for two pions",
+      "methods": [
+        "pp_kloe_chkls",
+        "pp_kloe_dhmz",
+        "pp_kloe_kntw"
+      ],
+      "offset": "lo_rest"
+    },
+    {
+      "covered": "72.8%",
+      "group": "data-set",
+      "id": "besiii",
+      "label": "Electron-positron data: BESIII for two pions",
+      "methods": [
+        "pp_besiii_chkls",
+        "pp_besiii_dhmz",
+        "pp_besiii_kntw"
+      ],
+      "offset": "lo_rest"
+    },
+    {
+      "covered": "80.3%",
+      "group": "data-set",
+      "id": "snd20",
+      "label": "Electron-positron data: SND20 for two pions",
+      "methods": [
+        "pp_snd20_chkls",
+        "pp_snd20_dhmz",
+        "pp_snd20_kntw"
+      ],
+      "offset": "lo_rest"
+    },
+    {
+      "covered": "98.9%",
+      "group": "data-set",
+      "id": "cmd3",
+      "label": "Electron-positron data: CMD-3 for two pions",
+      "methods": [
+        "pp_cmd3_chkls",
+        "pp_cmd3_dhmz",
+        "pp_cmd3_kntw"
+      ],
+      "offset": "lo_rest"
+    }
+  ],
+  "controls": {
+    "hlbl": [
+      0,
+      250
+    ],
+    "hlbl_uncertainty": [
+      1,
+      100
+    ],
+    "hvp": [
+      6800,
+      7250
+    ],
+    "hvp_uncertainty": [
+      10,
+      200
+    ],
+    "target_sigma": 5
+  },
+  "default": {
+    "edition": "wp20",
+    "experiment": "world21",
+    "hvp": "wp20"
+  },
+  "editions": [
+    {
+      "ew": "ew_wp20",
+      "hlbl": "hlbl_wp20",
+      "hvp": "wp20",
+      "id": "wp20",
+      "label": "White Paper 2020",
+      "nlo": "nlo_wp20",
+      "nnlo": "nnlo_wp20",
+      "qed": "qed_wp20",
+      "total": "total_wp20"
+    },
+    {
+      "ew": "ew_wp25",
+      "hlbl": "hlbl_wp25",
+      "hvp": "wp25",
+      "id": "wp25",
+      "label": "White Paper 2025",
+      "nlo": "nlo_wp25",
+      "nnlo": "nnlo_wp25",
+      "qed": "qed_wp25",
+      "total": "total_wp25"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "world21",
+      "label": "World average, April 2021 (Brookhaven and Fermilab run 1)",
+      "term": "exp_world21"
+    },
+    {
+      "id": "bnl06",
+      "label": "Brookhaven E821 (2006)",
+      "term": "exp_bnl06"
+    },
+    {
+      "id": "fnal21",
+      "label": "Fermilab run 1 alone (2021)",
+      "term": "exp_fnal21"
+    },
+    {
+      "id": "fnal23",
+      "label": "Fermilab runs 1 to 3 alone (2023)",
+      "term": "exp_fnal23"
+    },
+    {
+      "id": "world23",
+      "label": "World average, August 2023",
+      "term": "exp_world23"
+    },
+    {
+      "id": "world25",
+      "label": "World average, June 2025",
+      "term": "exp_world25"
+    }
+  ],
+  "plot": "muon-g-2",
+  "published": [
+    {
+      "difference": {
+        "approx": false,
+        "as_printed": "251 ± 59",
+        "confidence": "verified",
+        "dimension": "anomaly",
+        "display": "251 ± 59 × 10⁻¹¹",
+        "locator": "arXiv:2104.03281, main text, before Fig. 4",
+        "note": "",
+        "quote": "The difference, aµ (Exp) − aµ (SM) = (251 ± 59) × 10−11",
+        "sources": [
+          "src:muons-arxiv-2104-03281"
+        ],
+        "uncertainty": 59,
+        "unit": "10^-11",
+        "value": 251,
+        "verified_at": "2026-12-22"
+      },
+      "edition": "wp20",
+      "experiment": "world21",
+      "id": "april-2021",
+      "sigma": {
+        "approx": false,
+        "as_printed": "4.2",
+        "confidence": "verified",
+        "dimension": "count",
+        "display": "4.2 σ",
+        "locator": "arXiv:2104.03281, main text",
+        "note": "",
+        "quote": "has a significance of 4.2 σ",
+        "sources": [
+          "src:muons-arxiv-2104-03281"
+        ],
+        "unit": "",
+        "value": 4.2,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "difference": {
+        "approx": false,
+        "as_printed": "279(76)",
+        "confidence": "verified",
+        "dimension": "anomaly",
+        "display": "279(76) × 10⁻¹¹",
+        "locator": "arXiv:2006.04822, Eq. (8.14)",
+        "note": "The equation is split over lines in the extracted PDF.",
+        "quote": "∆aµ := aµ − aSM µ = 279(76) × 10",
+        "sources": [
+          "src:plots-theory-2020"
+        ],
+        "uncertainty": 76,
+        "unit": "10^-11",
+        "value": 279,
+        "verified_at": "2026-12-22"
+      },
+      "edition": "wp20",
+      "experiment": "bnl06",
+      "id": "wp20-brookhaven",
+      "sigma": {
+        "approx": false,
+        "as_printed": "3.7",
+        "confidence": "verified",
+        "dimension": "count",
+        "display": "3.7 σ",
+        "locator": "arXiv:2006.04822, after Eq. (8.14)",
+        "note": "",
+        "quote": "corresponding to a 3.7σ discrepancy",
+        "sources": [
+          "src:plots-theory-2020"
+        ],
+        "unit": "",
+        "value": 3.7,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "edition": "wp20",
+      "experiment": "fnal21",
+      "id": "fermilab-run1",
+      "sigma": {
+        "approx": false,
+        "as_printed": "3.3",
+        "confidence": "verified",
+        "dimension": "count",
+        "display": "3.3 σ",
+        "locator": "arXiv:2104.03281, abstract",
+        "note": "",
+        "quote": "The result is 3.3 standard deviations greater than the standard model prediction",
+        "sources": [
+          "src:muons-arxiv-2104-03281"
+        ],
+        "unit": "",
+        "value": 3.3,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "edition": "wp20",
+      "experiment": "fnal23",
+      "id": "fermilab-runs-1-3",
+      "sigma": {
+        "approx": false,
+        "as_printed": "5.0",
+        "confidence": "verified",
+        "dimension": "count",
+        "display": "5.0 σ",
+        "locator": "arXiv:2308.06230, discussion",
+        "note": "",
+        "quote": "the 2020 prediction yields a discrepancy of 5.0σ",
+        "sources": [
+          "src:muons-arxiv-2308-06230"
+        ],
+        "unit": "",
+        "value": 5.0,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "difference": {
+        "approx": false,
+        "as_printed": "38(63)",
+        "confidence": "verified",
+        "dimension": "anomaly",
+        "display": "38(63) × 10⁻¹¹",
+        "locator": "arXiv:2505.21476, abstract",
+        "note": "",
+        "quote": "= 38(63) × 10−11",
+        "sources": [
+          "src:topic-review-muon-g-2-theory-initiative-2025"
+        ],
+        "uncertainty": 63,
+        "unit": "10^-11",
+        "value": 38,
+        "verified_at": "2026-12-22"
+      },
+      "edition": "wp25",
+      "experiment": "world25",
+      "id": "june-2025"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "g-2-inputs",
+  "statements": {
+    "data_sets": {
+      "confidence": "verified",
+      "locator": "arXiv:2505.21476, caption of Figure 27",
+      "note": "",
+      "quote": "for each experiment the central values are obtained as simple average of the three combination methods",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "data_sets_rest": {
+      "confidence": "verified",
+      "locator": "arXiv:2505.21476, caption of Figure 27",
+      "note": "",
+      "quote": "again with HVP remainder from WP20 and the other contributions from WP25",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "data_sets_uncertainty": {
+      "confidence": "verified",
+      "locator": "arXiv:2505.21476, caption of Figure 27",
+      "note": "",
+      "quote": "the inner ranges as simple average of the uncertainties obtained in each method",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "no_data_average": {
+      "confidence": "verified",
+      "locator": "arXiv:2505.21476, Section 9",
+      "note": "",
+      "quote": "prevents us from providing a common average for the data-driven dispersive estimate of",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "rounding": {
+      "confidence": "verified",
+      "locator": "arXiv:2006.04822, caption of Table 1",
+      "note": "Why the printed total uncertainty (43) is not exactly the quadrature of the printed terms (44).",
+      "quote": "the final rounding includes subleading digits at intermediate stages",
+      "sources": [
+        "src:plots-theory-2020"
+      ],
+      "verified_at": "2026-12-22"
+    }
+  },
+  "terms": {
+    "ew_wp20": {
+      "approx": false,
+      "as_printed": "153.6(1.0)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "153.6(1.0) × 10⁻¹¹",
+      "locator": "arXiv:2006.04822, Eq. (8.2)",
+      "note": "",
+      "quote": "µ = 153.6(1.0) × 10",
+      "sources": [
+        "src:plots-theory-2020"
+      ],
+      "uncertainty": 1.0,
+      "unit": "10^-11",
+      "value": 153.6,
+      "verified_at": "2026-12-22"
+    },
+    "ew_wp25": {
+      "approx": false,
+      "as_printed": "154.4(4)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "154.4(4) × 10⁻¹¹",
+      "locator": "arXiv:2505.21476, Eq. (8.12)",
+      "note": "",
+      "quote": "µ = 154.4(4) × 10",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 0.4,
+      "unit": "10^-11",
+      "value": 154.4,
+      "verified_at": "2026-12-22"
+    },
+    "exp_bnl06": {
+      "approx": false,
+      "as_printed": "116 592 089(63)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "116 592 089(63) × 10⁻¹¹",
+      "locator": "arXiv:2006.04822, Eq. (8.13)",
+      "note": "Brookhaven E821 as the 2020 White Paper uses it: the central value adjusted to a newer constant.",
+      "quote": "aµ = 116 592 089(63) × 10−11",
+      "sources": [
+        "src:plots-theory-2020"
+      ],
+      "uncertainty": 63,
+      "unit": "10^-11",
+      "value": 116592089,
+      "verified_at": "2026-12-22"
+    },
+    "exp_fnal21": {
+      "approx": false,
+      "as_printed": "116 592 040(54)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "116 592 040(54) × 10⁻¹¹",
+      "locator": "arXiv:2104.03281, abstract",
+      "note": "",
+      "quote": "aµ (FNAL) = 116 592 040(54) × 10−11 (0.46 ppm)",
+      "sources": [
+        "src:muons-arxiv-2104-03281"
+      ],
+      "uncertainty": 54,
+      "unit": "10^-11",
+      "value": 116592040,
+      "verified_at": "2026-12-22"
+    },
+    "exp_fnal23": {
+      "approx": false,
+      "as_printed": "116 592 055(24)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "116 592 055(24) × 10⁻¹¹",
+      "locator": "arXiv:2308.06230, main text",
+      "note": "",
+      "quote": "aµ (FNAL) = 116 592 055(24) × 10−11",
+      "sources": [
+        "src:muons-arxiv-2308-06230"
+      ],
+      "uncertainty": 24,
+      "unit": "10^-11",
+      "value": 116592055,
+      "verified_at": "2026-12-22"
+    },
+    "exp_world21": {
+      "approx": false,
+      "as_printed": "116 592 061(41)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "116 592 061(41) × 10⁻¹¹",
+      "locator": "arXiv:2104.03281, abstract",
+      "note": "",
+      "quote": "the new experimental average of aµ (Exp) = 116 592 061(41) × 10−11 (0.35 ppm)",
+      "sources": [
+        "src:muons-arxiv-2104-03281"
+      ],
+      "uncertainty": 41,
+      "unit": "10^-11",
+      "value": 116592061,
+      "verified_at": "2026-12-22"
+    },
+    "exp_world23": {
+      "approx": false,
+      "as_printed": "116 592 059(22)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "116 592 059(22) × 10⁻¹¹",
+      "locator": "arXiv:2308.06230, abstract",
+      "note": "",
+      "quote": "The new experimental world average is aµ (exp) = 116 592 059(22)×10−11 (0.19 ppm)",
+      "sources": [
+        "src:muons-arxiv-2308-06230"
+      ],
+      "uncertainty": 22,
+      "unit": "10^-11",
+      "value": 116592059,
+      "verified_at": "2026-12-22"
+    },
+    "exp_world25": {
+      "approx": false,
+      "as_printed": "116 592 071.5(14.5)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "116 592 071.5(14.5) × 10⁻¹¹",
+      "locator": "arXiv:2505.21476, Eq. (9.5)",
+      "note": "",
+      "quote": "aµ = 116 592 071.5(14.5) × 10−11",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 14.5,
+      "unit": "10^-11",
+      "value": 116592071.5,
+      "verified_at": "2026-12-22"
+    },
+    "hlbl_wp20": {
+      "approx": false,
+      "as_printed": "92(18)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "92(18) × 10⁻¹¹",
+      "locator": "arXiv:2006.04822, Eq. (8.11)",
+      "note": "",
+      "quote": "= 92(18) × 10−11",
+      "sources": [
+        "src:plots-theory-2020"
+      ],
+      "uncertainty": 18,
+      "unit": "10^-11",
+      "value": 92,
+      "verified_at": "2026-12-22"
+    },
+    "hlbl_wp25": {
+      "approx": false,
+      "as_printed": "115.5(9.9)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "115.5(9.9) × 10⁻¹¹",
+      "locator": "arXiv:2505.21476, Eq. (9.3)",
+      "note": "",
+      "quote": "= 115.5(9.9) × 10−11",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 9.9,
+      "unit": "10^-11",
+      "value": 115.5,
+      "verified_at": "2026-12-22"
+    },
+    "lo_bmw20": {
+      "approx": false,
+      "as_printed": "707.5[5.5]",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "707.5(5.5) × 10⁻¹⁰",
+      "locator": "arXiv:2002.12347, abstract",
+      "note": "",
+      "quote": "[(gµ − 2)/2]LO−HVP = 707.5[5.5] × 10−10",
+      "sources": [
+        "src:plots-theory-bmw-2020"
+      ],
+      "uncertainty": 5.5,
+      "unit": "10^-10",
+      "value": 707.5,
+      "verified_at": "2026-12-22"
+    },
+    "lo_bmw24": {
+      "approx": false,
+      "as_printed": "715.1(2.5)(2.3)[3.4]",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "715.1(3.4) × 10⁻¹⁰",
+      "locator": "arXiv:2407.10913v2, abstract",
+      "note": "Version 2 of the paper (April 2026). The number in square brackets is the total uncertainty.",
+      "quote": "= 715.1(2.5)(2.3)[3.4] × 10−10",
+      "sources": [
+        "src:plots-theory-bmw-2024"
+      ],
+      "uncertainty": 3.4,
+      "unit": "10^-10",
+      "value": 715.1,
+      "verified_at": "2026-12-22"
+    },
+    "lo_rest": {
+      "approx": false,
+      "as_printed": "187.3(2.2)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "187.3(2.2) × 10⁻¹⁰",
+      "locator": "arXiv:2505.21476, Section 2, after Eq. (2.22)",
+      "note": "",
+      "quote": "Adding the offset 187.3(2.2) × 10−10 from WP20 for the remainder of the LO HVP",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 2.2,
+      "unit": "10^-10",
+      "value": 187.3,
+      "verified_at": "2026-12-22"
+    },
+    "lo_tau": {
+      "approx": false,
+      "as_printed": "704.5(6.2)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "704.5(6.2) × 10⁻¹⁰",
+      "locator": "arXiv:2505.21476, Section 2, after Eq. (2.22)",
+      "note": "",
+      "quote": "LO aHVP, [(ππ, τ) + WP20] = 704.5(6.2) × 10−10",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 6.2,
+      "unit": "10^-10",
+      "value": 704.5,
+      "verified_at": "2026-12-22"
+    },
+    "lo_wp20": {
+      "approx": false,
+      "as_printed": "6931(40)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "6931(40) × 10⁻¹¹",
+      "locator": "arXiv:2006.04822, Eq. (8.3)",
+      "note": "",
+      "quote": "= 6931(40) × 10−11",
+      "sources": [
+        "src:plots-theory-2020"
+      ],
+      "uncertainty": 40,
+      "unit": "10^-11",
+      "value": 6931,
+      "verified_at": "2026-12-22"
+    },
+    "lo_wp25": {
+      "approx": false,
+      "as_printed": "713.2(6.1)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "713.2(6.1) × 10⁻¹⁰",
+      "locator": "arXiv:2505.21476, Eq. (3.37)",
+      "note": "",
+      "quote": "= 713.2(6.1) × 10−10",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 6.1,
+      "unit": "10^-10",
+      "value": 713.2,
+      "verified_at": "2026-12-22"
+    },
+    "nlo_wp20": {
+      "approx": false,
+      "as_printed": "−98.3(7)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "−98.3(7) × 10⁻¹¹",
+      "locator": "arXiv:2006.04822, Eq. (8.4)",
+      "note": "",
+      "quote": "= −98.3(7) × 10−11",
+      "sources": [
+        "src:plots-theory-2020"
+      ],
+      "uncertainty": 0.7,
+      "unit": "10^-11",
+      "value": -98.3,
+      "verified_at": "2026-12-22"
+    },
+    "nlo_wp25": {
+      "approx": false,
+      "as_printed": "−9.96(13)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "−9.96(13) × 10⁻¹⁰",
+      "locator": "arXiv:2505.21476, Eq. (2.47)",
+      "note": "",
+      "quote": "= −9.96(13) × 10−10",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 0.13,
+      "unit": "10^-10",
+      "value": -9.96,
+      "verified_at": "2026-12-22"
+    },
+    "nnlo_wp20": {
+      "approx": false,
+      "as_printed": "12.4(1)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "12.4(1) × 10⁻¹¹",
+      "locator": "arXiv:2006.04822, Eq. (8.4)",
+      "note": "",
+      "quote": "= 12.4(1) × 10−11",
+      "sources": [
+        "src:plots-theory-2020"
+      ],
+      "uncertainty": 0.1,
+      "unit": "10^-11",
+      "value": 12.4,
+      "verified_at": "2026-12-22"
+    },
+    "nnlo_wp25": {
+      "approx": false,
+      "as_printed": "1.24(1)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "1.24(1) × 10⁻¹⁰",
+      "locator": "arXiv:2505.21476, Section 2.9, after Eq. (2.47)",
+      "note": "",
+      "quote": "= 1.24(1) × 10−10",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 0.01,
+      "unit": "10^-10",
+      "value": 1.24,
+      "verified_at": "2026-12-22"
+    },
+    "pp_babar_chkls": {
+      "approx": false,
+      "as_printed": "512.2(3.7)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "512.2(3.7) × 10⁻¹⁰",
+      "locator": "arXiv:2505.21476, Table 5, row BaBar, column CHKLS (two pions, up to 1.8 GeV)",
+      "note": "",
+      "quote": "BaBar 99.9% 512.2(3.7) 514.1(3.8) 514.4(3.8)",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 3.7,
+      "unit": "10^-10",
+      "value": 512.2,
+      "verified_at": "2026-12-22"
+    },
+    "pp_babar_dhmz": {
+      "approx": false,
+      "as_printed": "514.1(3.8)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "514.1(3.8) × 10⁻¹⁰",
+      "locator": "arXiv:2505.21476, Table 5, row BaBar, column DHMZ (two pions, up to 1.8 GeV)",
+      "note": "",
+      "quote": "BaBar 99.9% 512.2(3.7) 514.1(3.8) 514.4(3.8)",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 3.8,
+      "unit": "10^-10",
+      "value": 514.1,
+      "verified_at": "2026-12-22"
+    },
+    "pp_babar_kntw": {
+      "approx": false,
+      "as_printed": "514.4(3.8)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "514.4(3.8) × 10⁻¹⁰",
+      "locator": "arXiv:2505.21476, Table 5, row BaBar, column KNTW (two pions, up to 1.8 GeV)",
+      "note": "",
+      "quote": "BaBar 99.9% 512.2(3.7) 514.1(3.8) 514.4(3.8)",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 3.8,
+      "unit": "10^-10",
+      "value": 514.4,
+      "verified_at": "2026-12-22"
+    },
+    "pp_besiii_chkls": {
+      "approx": false,
+      "as_printed": "500.8(5.2)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "500.8(5.2) × 10⁻¹⁰",
+      "locator": "arXiv:2505.21476, Table 5, row BESIII, column CHKLS (two pions, up to 1.8 GeV)",
+      "note": "",
+      "quote": "BESIII 72.8% 500.8(5.2) 505.9(3.7) 502.6(3.8)",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 5.2,
+      "unit": "10^-10",
+      "value": 500.8,
+      "verified_at": "2026-12-22"
+    },
+    "pp_besiii_dhmz": {
+      "approx": false,
+      "as_printed": "505.9(3.7)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "505.9(3.7) × 10⁻¹⁰",
+      "locator": "arXiv:2505.21476, Table 5, row BESIII, column DHMZ (two pions, up to 1.8 GeV)",
+      "note": "",
+      "quote": "BESIII 72.8% 500.8(5.2) 505.9(3.7) 502.6(3.8)",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 3.7,
+      "unit": "10^-10",
+      "value": 505.9,
+      "verified_at": "2026-12-22"
+    },
+    "pp_besiii_kntw": {
+      "approx": false,
+      "as_printed": "502.6(3.8)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "502.6(3.8) × 10⁻¹⁰",
+      "locator": "arXiv:2505.21476, Table 5, row BESIII, column KNTW (two pions, up to 1.8 GeV)",
+      "note": "",
+      "quote": "BESIII 72.8% 500.8(5.2) 505.9(3.7) 502.6(3.8)",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 3.8,
+      "unit": "10^-10",
+      "value": 502.6,
+      "verified_at": "2026-12-22"
+    },
+    "pp_cmd2_chkls": {
+      "approx": false,
+      "as_printed": "506.2(5.0)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "506.2(5.0) × 10⁻¹⁰",
+      "locator": "arXiv:2505.21476, Table 5, row CMD-2, column CHKLS (two pions, up to 1.8 GeV)",
+      "note": "",
+      "quote": "CMD-2 88.6% 506.2(5.0) 508.1(3.9) 508.4(3.7)",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 5.0,
+      "unit": "10^-10",
+      "value": 506.2,
+      "verified_at": "2026-12-22"
+    },
+    "pp_cmd2_dhmz": {
+      "approx": false,
+      "as_printed": "508.1(3.9)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "508.1(3.9) × 10⁻¹⁰",
+      "locator": "arXiv:2505.21476, Table 5, row CMD-2, column DHMZ (two pions, up to 1.8 GeV)",
+      "note": "",
+      "quote": "CMD-2 88.6% 506.2(5.0) 508.1(3.9) 508.4(3.7)",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 3.9,
+      "unit": "10^-10",
+      "value": 508.1,
+      "verified_at": "2026-12-22"
+    },
+    "pp_cmd2_kntw": {
+      "approx": false,
+      "as_printed": "508.4(3.7)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "508.4(3.7) × 10⁻¹⁰",
+      "locator": "arXiv:2505.21476, Table 5, row CMD-2, column KNTW (two pions, up to 1.8 GeV)",
+      "note": "",
+      "quote": "CMD-2 88.6% 506.2(5.0) 508.1(3.9) 508.4(3.7)",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 3.7,
+      "unit": "10^-10",
+      "value": 508.4,
+      "verified_at": "2026-12-22"
+    },
+    "pp_cmd3_chkls": {
+      "approx": false,
+      "as_printed": "524.1(1.3)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "524.1(1.3) × 10⁻¹⁰",
+      "locator": "arXiv:2505.21476, Table 5, row CMD-3, column CHKLS (two pions, up to 1.8 GeV)",
+      "note": "",
+      "quote": "CMD-3 98.9% 524.1(1.3) 525.9(4.2) 526.0(4.1)",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 1.3,
+      "unit": "10^-10",
+      "value": 524.1,
+      "verified_at": "2026-12-22"
+    },
+    "pp_cmd3_dhmz": {
+      "approx": false,
+      "as_printed": "525.9(4.2)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "525.9(4.2) × 10⁻¹⁰",
+      "locator": "arXiv:2505.21476, Table 5, row CMD-3, column DHMZ (two pions, up to 1.8 GeV)",
+      "note": "",
+      "quote": "CMD-3 98.9% 524.1(1.3) 525.9(4.2) 526.0(4.1)",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 4.2,
+      "unit": "10^-10",
+      "value": 525.9,
+      "verified_at": "2026-12-22"
+    },
+    "pp_cmd3_kntw": {
+      "approx": false,
+      "as_printed": "526.0(4.1)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "526.0(4.1) × 10⁻¹⁰",
+      "locator": "arXiv:2505.21476, Table 5, row CMD-3, column KNTW (two pions, up to 1.8 GeV)",
+      "note": "",
+      "quote": "CMD-3 98.9% 524.1(1.3) 525.9(4.2) 526.0(4.1)",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 4.1,
+      "unit": "10^-10",
+      "value": 526.0,
+      "verified_at": "2026-12-22"
+    },
+    "pp_kloe_chkls": {
+      "approx": false,
+      "as_printed": "501.3(2.6)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "501.3(2.6) × 10⁻¹⁰",
+      "locator": "arXiv:2505.21476, Table 5, row KLOE, column CHKLS (two pions, up to 1.8 GeV)",
+      "note": "",
+      "quote": "KLOE 97.2% 501.3(2.6) 504.5(5.2) 504.5(5.1)",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 2.6,
+      "unit": "10^-10",
+      "value": 501.3,
+      "verified_at": "2026-12-22"
+    },
+    "pp_kloe_dhmz": {
+      "approx": false,
+      "as_printed": "504.5(5.2)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "504.5(5.2) × 10⁻¹⁰",
+      "locator": "arXiv:2505.21476, Table 5, row KLOE, column DHMZ (two pions, up to 1.8 GeV)",
+      "note": "",
+      "quote": "KLOE 97.2% 501.3(2.6) 504.5(5.2) 504.5(5.1)",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 5.2,
+      "unit": "10^-10",
+      "value": 504.5,
+      "verified_at": "2026-12-22"
+    },
+    "pp_kloe_kntw": {
+      "approx": false,
+      "as_printed": "504.5(5.1)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "504.5(5.1) × 10⁻¹⁰",
+      "locator": "arXiv:2505.21476, Table 5, row KLOE, column KNTW (two pions, up to 1.8 GeV)",
+      "note": "",
+      "quote": "KLOE 97.2% 501.3(2.6) 504.5(5.2) 504.5(5.1)",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 5.1,
+      "unit": "10^-10",
+      "value": 504.5,
+      "verified_at": "2026-12-22"
+    },
+    "pp_snd06_chkls": {
+      "approx": false,
+      "as_printed": "508.2(7.3)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "508.2(7.3) × 10⁻¹⁰",
+      "locator": "arXiv:2505.21476, Table 5, row SND06, column CHKLS (two pions, up to 1.8 GeV)",
+      "note": "",
+      "quote": "SND06 93.8% 508.2(7.3) 505.3(6.7) 506.2(6.8)",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 7.3,
+      "unit": "10^-10",
+      "value": 508.2,
+      "verified_at": "2026-12-22"
+    },
+    "pp_snd06_dhmz": {
+      "approx": false,
+      "as_printed": "505.3(6.7)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "505.3(6.7) × 10⁻¹⁰",
+      "locator": "arXiv:2505.21476, Table 5, row SND06, column DHMZ (two pions, up to 1.8 GeV)",
+      "note": "",
+      "quote": "SND06 93.8% 508.2(7.3) 505.3(6.7) 506.2(6.8)",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 6.7,
+      "unit": "10^-10",
+      "value": 505.3,
+      "verified_at": "2026-12-22"
+    },
+    "pp_snd06_kntw": {
+      "approx": false,
+      "as_printed": "506.2(6.8)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "506.2(6.8) × 10⁻¹⁰",
+      "locator": "arXiv:2505.21476, Table 5, row SND06, column KNTW (two pions, up to 1.8 GeV)",
+      "note": "",
+      "quote": "SND06 93.8% 508.2(7.3) 505.3(6.7) 506.2(6.8)",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 6.8,
+      "unit": "10^-10",
+      "value": 506.2,
+      "verified_at": "2026-12-22"
+    },
+    "pp_snd20_chkls": {
+      "approx": false,
+      "as_printed": "505.5(5.9)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "505.5(5.9) × 10⁻¹⁰",
+      "locator": "arXiv:2505.21476, Table 5, row SND20, column CHKLS (two pions, up to 1.8 GeV)",
+      "note": "",
+      "quote": "SND20 80.3% 505.5(5.9) 509.6(3.6) 508.3(4.2)",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 5.9,
+      "unit": "10^-10",
+      "value": 505.5,
+      "verified_at": "2026-12-22"
+    },
+    "pp_snd20_dhmz": {
+      "approx": false,
+      "as_printed": "509.6(3.6)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "509.6(3.6) × 10⁻¹⁰",
+      "locator": "arXiv:2505.21476, Table 5, row SND20, column DHMZ (two pions, up to 1.8 GeV)",
+      "note": "",
+      "quote": "SND20 80.3% 505.5(5.9) 509.6(3.6) 508.3(4.2)",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 3.6,
+      "unit": "10^-10",
+      "value": 509.6,
+      "verified_at": "2026-12-22"
+    },
+    "pp_snd20_kntw": {
+      "approx": false,
+      "as_printed": "508.3(4.2)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "508.3(4.2) × 10⁻¹⁰",
+      "locator": "arXiv:2505.21476, Table 5, row SND20, column KNTW (two pions, up to 1.8 GeV)",
+      "note": "",
+      "quote": "SND20 80.3% 505.5(5.9) 509.6(3.6) 508.3(4.2)",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 4.2,
+      "unit": "10^-10",
+      "value": 508.3,
+      "verified_at": "2026-12-22"
+    },
+    "qed_wp20": {
+      "approx": false,
+      "as_printed": "116 584 718.931(104)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "116 584 718.931(104) × 10⁻¹¹",
+      "locator": "arXiv:2006.04822, Eq. (8.1)",
+      "note": "",
+      "quote": "aQED (α(Cs)) = 116 584 718.931(104) × 10−11",
+      "sources": [
+        "src:plots-theory-2020"
+      ],
+      "uncertainty": 0.104,
+      "unit": "10^-11",
+      "value": 116584718.931,
+      "verified_at": "2026-12-22"
+    },
+    "qed_wp25": {
+      "approx": false,
+      "as_printed": "116 584 718.8(2)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "116 584 718.8(2) × 10⁻¹¹",
+      "locator": "arXiv:2505.21476, Eq. (7.27)",
+      "note": "",
+      "quote": "= 116 584 718.8(2) × 10−11",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 0.2,
+      "unit": "10^-11",
+      "value": 116584718.8,
+      "verified_at": "2026-12-22"
+    },
+    "total_wp20": {
+      "approx": false,
+      "as_printed": "116 591 810(43)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "116 591 810(43) × 10⁻¹¹",
+      "locator": "arXiv:2006.04822, abstract",
+      "note": "",
+      "quote": "The final result reads aSM µ = 116 591 810(43) × 10",
+      "sources": [
+        "src:plots-theory-2020"
+      ],
+      "uncertainty": 43,
+      "unit": "10^-11",
+      "value": 116591810,
+      "verified_at": "2026-12-22"
+    },
+    "total_wp25": {
+      "approx": false,
+      "as_printed": "116 592 033(62)",
+      "confidence": "verified",
+      "dimension": "anomaly",
+      "display": "116 592 033(62) × 10⁻¹¹",
+      "locator": "arXiv:2505.21476, abstract",
+      "note": "",
+      "quote": "µ = 116 592 033(62) × 10",
+      "sources": [
+        "src:topic-review-muon-g-2-theory-initiative-2025"
+      ],
+      "uncertainty": 62,
+      "unit": "10^-11",
+      "value": 116592033,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "type": "g2_inputs"
+}

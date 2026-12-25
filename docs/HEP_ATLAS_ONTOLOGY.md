@@ -983,6 +983,18 @@ copy, so that one unmirrored part can end at both: ATLAS's inner barrel muon
 layer stops at the two inner end-cap wheels. The named layer must be mirrored
 (`model-bound` otherwise), and only z faces take the sign.
 
+**A55. Stretch data: the muon g-2 theory inputs (2026-12-25).**
+`data/atlas/models/g-2-inputs.json` has `type: "g2_inputs"`: every `term` of the
+prediction and every experimental value (value, uncertainty, `as_printed`, in
+units of 10^-11 or 10^-10), the `choices` of the leading hadronic term (a term,
+or the three printed columns of one experiment's row plus the remainder), two
+White Paper `editions`, `experiments`, the `published` comparisons, cited
+`statements` and the ends of the `controls` (our own choice). `models.py` checks
+it with the layer models' rules for sourced values, that each value and
+uncertainty is what `as_printed` says and stands in the quote, and (`model-sum`)
+that each edition's terms add to its printed total and each published difference
+and significance comes out of them. It is not a detector model.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human
