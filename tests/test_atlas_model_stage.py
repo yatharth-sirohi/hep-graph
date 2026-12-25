@@ -413,8 +413,8 @@ def test_the_slider_and_the_line_agree_at_every_step_of_every_flagship(flagships
     assert {row["where"] for row in walk_rows} == {"inside", "facing", "outside"}
     assert sorted({row["slug"] for row in walk_rows if row["label"] == BEAM}) == ["katrin", "lhcb"]
     view = (MODEL3D.parent / "views" / "model.js").read_text(encoding="utf-8")
-    for wiring in ("const words = walkText(metres, layer, where, beamZero(bundle));",
-                   "const said = whereWords(where, layer);",
+    for wiring in ("const words = walkText(metres, layer, where, beamZero(bundle), context);",
+                   "const said = whereWords(where, layer, context);",
                    "distance.setAttribute('aria-valuetext', words);", "distanceText.textContent = words;",
                    "whereLine.textContent = said;", "h('label', { for: 'm3-distance' }, walkLabel(bundle))"):
         assert wiring in view, wiring
@@ -785,11 +785,12 @@ console.log(JSON.stringify(out));
 
 def test_in_one_room_the_cut_takes_no_unit_of_a_small_array_away():
     """ "Cut both open" is on at first beside a detector that can be cut: it took two of the
-    H.E.S.S. telescopes away. An array of a few units keeps them all; a large one is cut."""
+    H.E.S.S. telescopes away. No array on the ground loses a unit, whatever stands beside it."""
     veritas, hess, auger = room_units([["veritas", "cms"], ["cms", "h-e-s-s"], ["pierre-auger-observatory", "cms"]])
     assert (veritas["cut"], veritas["units"]) == (True, {"veritas/stations": 4})
     assert (hess["cut"], hess["units"]) == (True, {"h-e-s-s/small-telescopes": 4, "h-e-s-s/large-telescope": 1})
-    assert auger["cut"] is True and 0 < min(auger["units"].values()) < 1660  # a quarter of the stations is away
+    # CMS beside it is cut; Auger keeps its stations (a quarter away would leave about 1,200)
+    assert auger["cut"] is True and auger["units"]["pierre-auger-observatory/main-array"] > 1500
 
 
 def test_in_one_room_no_tag_is_laid_over_a_unit_of_a_small_array():

@@ -44,6 +44,16 @@ export const WORDS = Object.freeze({
 });
 
 const ARRAYS = new Set(['string-array', 'surface-array']);
+
+/** Whether a model can be shown cut open. Units standing on the ground have no inside to open,
+ * and neither has an outline that is one filled solid (`solid_outline`, hepgraph/atlas/models.py):
+ * a cut takes a station away, or shows grey where nothing is drawn. (An array with one station
+ * drawn in detail can: that tank opens.) */
+export const canCut = (bundle) => !bundle.solid_outline && bundle.layers.some((l) => l.geom.kind !== 'ground_units');
+/** Whether it starts cut open (and is cut in a room): strings in ice or water start closed. */
+export const opensCut = (bundle) => canCut(bundle) && !ARRAYS.has(bundle.template);
+/** Whether there is anything to walk into. */
+export const canWalk = (bundle) => !bundle.solid_outline;
 const SPECTROMETERS = new Set(['forward-spectrometer', 'long-spectrometer']);
 
 /** The heading of the list of parts, by the model's template. */
@@ -51,8 +61,6 @@ export function listHeading(template) {
   if (ARRAYS.has(template) || template === 'plane-stack') return 'Parts';
   return SPECTROMETERS.has(template) ? 'Parts, along the beam' : 'Parts, from the inside out';
 }
-
-export const modelTitle = (name) => `${name}, inside and out`;
 
 export const stageLabel = (name) => `3D model of ${name}. Use the arrow keys to turn it.`;
 
@@ -94,7 +102,9 @@ export function modelSubtitle(bundle) {
   const size = bundle.size_text.charAt(0).toUpperCase() + bundle.size_text.slice(1); // may start "about"
   const said = `${plural(parts, 'part')}, ${sourced} with sourced sizes.`;
   if (!bundle.draws) return `${size}. ${said}`;
-  return `${DRAWS[bundle.draws].words}: ${bundle.size_text}. ${said}`;
+  // Where one part alone is drawn, which one.
+  const which = bundle.draws === 'part' && parts === 1 ? `, ${namedPart(bundle.layers[0].name)}` : '';
+  return `${DRAWS[bundle.draws].words}${which}: ${bundle.size_text}. ${said}`;
 }
 
 /** A number to `digits` significant figures, with no trailing zeros. */
@@ -184,7 +194,8 @@ const ORDINARY = new Set(('Active Argon Barrel Beam Brass Buffer Calorimeter Cen
   + 'Liquid Magnet Main Mineral Muon Neutron Outer Photomultiplier Pixel Plastic Shield Silicon Solenoid '
   + 'Steel Superconducting Surface Target Tank Time Toroid Tracker Tracking Transition Vertex Veto Water '
   + 'Xenon Acrylic Air Anode Assembly End-cap Field Infill Liquid-argon Photomultipliers Pinch Scintillator '
-  + 'Sensor Stainless Straw Tile Trigger Tritium').split(' '));
+  + 'Sensor Stainless Straw Tile Trigger Tritium Bubble Copper Cylindrical Drift Gas Germanium Liquid-scintillator '
+  + 'Liquid-xenon Microwave Stainless-steel').split(' '));
 const lowerFirst = (name) => (ORDINARY.has(name.split(/[ ,]/)[0]) ? name[0].toLowerCase() + name.slice(1) : name);
 
 /** A part as it is named inside a sentence: "the hadron calorimeter, barrel". A name in
@@ -210,10 +221,30 @@ export const walkButtonWords = (bundle) => (beamZero(bundle) ? WORDS.walkBeam : 
 /** The label of the walk's slider. */
 export const walkLabel = (bundle) => (beamZero(bundle) ? 'Place along the beam' : WORDS.distanceLabel);
 
+/**
+ * What the walk's words need to know of a model: `drawn`, where it draws only a piece of the
+ * detector (to be outside that piece is not to be outside the detector), and `among`, the units
+ * of a ground array, which one walks among and does not face.
+ */
+export function walkContext(bundle) {
+  const piece = bundle.draws === 'part' || bundle.draws === 'main_volume';
+  const one = piece && bundle.layers.length === 1;
+  const units = bundle.template === 'surface-array'
+    ? bundle.layers.find((l) => l.geom.kind === 'ground_units' && l.geom.count > 1) : null;
+  return {
+    drawn: piece ? { name: one ? namedPart(bundle.layers[0].name) : 'the parts drawn', only: one } : null,
+    among: units ? units.geom.unit_word ?? 'stations' : null,
+  };
+}
+
 /** The line that says where the walker is: "You are inside the hadron calorimeter, barrel."
- * `where` is walkState's ('inside', 'facing' or 'outside'). */
-export function whereWords(where, layer) {
-  if (where === 'outside') return 'You are outside the detector.';
+ * `where` is walkState's ('inside', 'facing' or 'outside'); `context` is walkContext's. */
+export function whereWords(where, layer, { drawn = null, among = null } = {}) {
+  if (where === 'outside') {
+    if (!drawn) return 'You are outside the detector.';
+    return `You are outside ${drawn.name}${drawn.only ? ', the only part drawn' : ''}.`;
+  }
+  if (among && where === 'facing') return `You are among the ${among}.`;
   if (!layer) return 'You are between parts.';
   return `You are ${where} ${namedPart(layer.name)}.`;
 }
@@ -221,19 +252,24 @@ export function whereWords(where, layer) {
 /** The slider's value in words while walking, agreeing with whereWords: a part is one the eye
  * is "in" only when it holds the eye. Down a beam (`zero`: beamZero) the distance is that of
  * the point looked at and stands alone: the part faced may be metres nearer. */
-export function walkText(distance, layer, where = 'inside', zero = null) {
+export function walkText(distance, layer, where = 'inside', zero = null, { drawn = null, among = null } = {}) {
   const metres = formatMetres(distance);
   if (zero) return `Looking at a point ${metres} from ${zero}`;
-  if (where === 'outside') return `${metres}, outside the detector`;
+  if (where === 'outside') return `${metres}, outside ${drawn?.name ?? 'the detector'}`;
+  if (among && where === 'facing') return `${metres}, among the ${among}`;
   return `${metres}, ${layer ? `${where === 'inside' ? 'in' : 'facing'} ${namedPart(layer.name)}` : 'between parts'}`;
 }
 
-/** The note added to a picture saved while walking (`where` and `zero` as in walkText). Down a
- * beam the eye is beside the line, so the picture is not said to be taken from inside. */
-export function walkNote(distance, where = 'inside', zero = null) {
+/** The note added to a picture saved while walking (`where`, `zero` and `context` as in
+ * walkText). Down a beam the eye is beside the line, so the picture is not said to be taken
+ * from inside. */
+export function walkNote(distance, where = 'inside', zero = null, { drawn = null, among = null } = {}) {
   const metres = formatMetres(distance);
   if (zero) return `Seen from beside the beam line, looking at a point ${metres} from ${zero}.`;
-  return `Seen from ${where === 'outside' ? 'outside the detector' : 'inside'}, ${metres} from the centre.`;
+  let from = 'inside';
+  if (where === 'outside') from = `outside ${drawn?.name ?? 'the detector'}`;
+  else if (among && where === 'facing') from = `among the ${among}`;
+  return `Seen from ${from}, ${metres} from the centre.`;
 }
 
 /** The roles present in a set of layers, in legend order: [{role, label}]. */

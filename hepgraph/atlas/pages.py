@@ -239,11 +239,14 @@ def fit_text(text: str, room: int = TEXT_MAX) -> str:
     return text[:ends[-1]] if ends and ends[-1] >= room // 2 else _cut(text, room)
 
 
+MODEL_TAILS = (', inside and out', ', its outline', ', one part of it', ', its main sensitive volume')
+
+
 def fit_title(title: str, extra: str = '') -> str:
     """A preview title of at most TITLE_MAX characters, ending in `extra`.  A model page
-    keeps its ", inside and out"."""
-    tail = ', inside and out'
-    if title.endswith(tail):
+    keeps what follows its name (", inside and out", ", its outline", ...)."."""
+    tail = next((t for t in MODEL_TAILS if title.endswith(t)), None)
+    if tail:
         title, extra = title[:-len(tail)], tail + extra
     return _cut(title, TITLE_MAX - len(extra)) + extra
 
