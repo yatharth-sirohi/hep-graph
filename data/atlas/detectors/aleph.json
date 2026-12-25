@@ -62,12 +62,29 @@
   "name": "ALEPH detector",
   "notes": [],
   "parent_detector_id": null,
-  "placements": [],
+  "placements": [
+    {
+      "confidence": "verified",
+      "end": "2000-11",
+      "locator": "arXiv:hep-ex/0410026, footnote on the interaction points",
+      "note": "Dates are the data-taking period.",
+      "quote": "The four experimental interaction points were IP2 (L3), IP4 (ALEPH), IP6 (OPAL) and IP8 (DELPHI).",
+      "role": "main",
+      "site_id": "site:cern-lep-point-4-aleph",
+      "sources": [
+        "src:lep-energy-working-group-2004",
+        "src:aleph-cern-courier-article"
+      ],
+      "start": "1989-07",
+      "verified_at": "2026-12-22"
+    }
+  ],
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:aleph-cern-experiment-page",
     "src:aleph-cern-courier-article",
-    "src:aleph-gmsb-thesis-2002"
+    "src:aleph-gmsb-thesis-2002",
+    "src:lep-energy-working-group-2004"
   ],
   "specs": {
     "calorimeters": {

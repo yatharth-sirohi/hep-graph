@@ -76,7 +76,21 @@
     "technology_class 'spectrometer' is used rather than 'general_purpose_collider' because UA2 explicitly had no muon detector and relied on calorimetry rather than a magnetic central tracker for its core physics case (home.cern: 'There was no muon detector')."
   ],
   "parent_detector_id": null,
-  "placements": [],
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": "1990-12-21",
+      "note": "Dates are the collider data-taking period. The hall is conventionally identified with this SPS straight section; its position is that of the surface access building.",
+      "role": "main",
+      "site_id": "site:cern-sps-lss4-ua2",
+      "sources": [
+        "src:ua2-inspire-experiment-record",
+        "src:ua2-cern-experiment-page"
+      ],
+      "start": "1981-11",
+      "verified_at": "2026-12-22"
+    }
+  ],
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:ua2-cern-experiment-page",

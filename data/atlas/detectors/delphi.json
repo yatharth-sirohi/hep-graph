@@ -61,11 +61,28 @@
   "name": "DELPHI detector",
   "notes": [],
   "parent_detector_id": null,
-  "placements": [],
+  "placements": [
+    {
+      "confidence": "verified",
+      "end": "2000-12",
+      "locator": "arXiv:hep-ex/0410026, footnote on the interaction points",
+      "note": "Dates are the data-taking period.",
+      "quote": "The four experimental interaction points were IP2 (L3), IP4 (ALEPH), IP6 (OPAL) and IP8 (DELPHI).",
+      "role": "main",
+      "site_id": "site:cern-lep-point-8-delphi",
+      "sources": [
+        "src:lep-energy-working-group-2004",
+        "src:delphi-cern-experiment-page"
+      ],
+      "start": "1989-08",
+      "verified_at": "2026-12-22"
+    }
+  ],
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:delphi-cern-experiment-page",
-    "src:delphi-collaboration-detector-page"
+    "src:delphi-collaboration-detector-page",
+    "src:lep-energy-working-group-2004"
   ],
   "specs": {
     "diameter": {

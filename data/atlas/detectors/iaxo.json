@@ -30,10 +30,25 @@
   },
   "name": "IAXO / BabyIAXO detector",
   "notes": [
-    "No placement is recorded: no sourced site has been assigned to this detector in the Atlas."
+    "The placement is the planned host campus (BabyIAXO), not an installed instrument."
   ],
   "parent_detector_id": null,
-  "placements": [],
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "locator": "arXiv:2504.00079, section V",
+      "note": "Planned host: BabyIAXO is under construction and is to be hosted at DESY; the position on the campus is not fixed.",
+      "quote": "The experiment will be hosted at DESY and could begin solar axion searches as early as 2029.",
+      "role": "main",
+      "site_id": "site:desy-hamburg-campus",
+      "sources": [
+        "src:axions-iaxo-strategy-2025"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:axions-iaxo-official-site",
