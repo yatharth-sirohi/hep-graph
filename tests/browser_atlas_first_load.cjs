@@ -172,6 +172,8 @@ const FAILED = "This part could not be loaded. Check the connection and try agai
     await go({ entity: { type: "map", slug: "cern" } });
     await go({ entity: { type: "facility", slug: "cern" } });
     release();
+    // The record is waited for, however busy the machine; then the map gets its time to intrude.
+    await page.locator("#detail-panel h2").waitFor({ timeout: 30000 });
     await page.waitForTimeout(1500);
     assert.equal(await page.locator("#atlas-main.is-map-route").count(), 0);
     assert.equal(await page.locator("#map-view").count(), 0, "the map is not opened over the record");
