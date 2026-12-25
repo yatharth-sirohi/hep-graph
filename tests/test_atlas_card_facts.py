@@ -490,6 +490,16 @@ def test_a_limit_result_never_shows_a_bare_number(cards, everything):
     assert seen > 60 and not bare, bare
 
 
+def test_a_limit_shows_the_confidence_level_its_record_states(everything):
+    """A level written in the note or the quote of a limit is in the shown figure too."""
+    stated = re.compile(r"\b9\d(\.\d+)?\s*\\?%|\b9\d percent")
+    silent = [(rid, record["key_value"]["display"]) for rid, record in everything.items()
+              if record.get("result_type") == "limit" and record.get("key_value")
+              and stated.search(f"{record['key_value'].get('note')} {record['key_value'].get('quote')}")
+              and not stated.search(record["key_value"]["display"])]
+    assert not silent
+
+
 def test_an_experiments_limit_figure_says_which_side_it_bounds():
     bare = [(path.stem, spec["quantity"]["display"])
             for path in sorted((DATA / "experiments").glob("*.json"))
