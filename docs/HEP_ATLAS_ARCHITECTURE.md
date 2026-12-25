@@ -143,7 +143,8 @@ A cold first visit to `/atlas` (the Start card over the globe, 1440x900, respons
 bodies as served with gzip) is measured by `tests/browser_atlas_first_load.cjs`,
 which holds a ceiling of 2,213,982 bytes and prints every file with
 `HEP_FIRST_LOAD_ALL=1`. On 25 December 2026 it was 1,749,035 bytes in 77 requests
-(2,175,472 in 81 before the work described here):
+(2,175,472 in 81 before the work described here). Merged with the other branches the same day it is
+1,773,117 bytes in 79 requests; the table is of the first figure:
 
 | part | files | bytes |
 | --- | --- | --- |
