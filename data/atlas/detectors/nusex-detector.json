@@ -72,9 +72,40 @@
   "sources": [
     "src:frejus-hep-ph0407297",
     "src:nusex-ntrs-icrc1985-he6-2-6",
-    "src:nusex-springer-monopole83-price-1984"
+    "src:nusex-springer-monopole83-price-1984",
+    "src:nusex-ntrs-icrc1985-cygnus"
   ],
   "specs": {
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "3.5 m",
+      "locator": "NASA NTRS 19860022036, introduction",
+      "note": "Side of the whole cube-shaped detector.",
+      "quote": "of a cube of 150 t mass and 3.5 m side, made of 136",
+      "sources": [
+        "src:nusex-ntrs-icrc1985-cygnus"
+      ],
+      "unit": "m",
+      "value": 3.5,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "3.5 m",
+      "locator": "NASA NTRS 19860022036, introduction",
+      "note": "Side of the whole cube-shaped detector.",
+      "quote": "of a cube of 150 t mass and 3.5 m side, made of 136",
+      "sources": [
+        "src:nusex-ntrs-icrc1985-cygnus"
+      ],
+      "unit": "m",
+      "value": 3.5,
+      "verified_at": "2026-12-22"
+    },
     "total_mass": {
       "approx": false,
       "confidence": "verified",
@@ -89,6 +120,21 @@
       "unit": "t",
       "value": 150,
       "verified_at": "2026-10-26"
+    },
+    "width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "3.5 m",
+      "locator": "NASA NTRS 19860022036, introduction",
+      "note": "Side of the whole cube-shaped detector.",
+      "quote": "of a cube of 150 t mass and 3.5 m side, made of 136",
+      "sources": [
+        "src:nusex-ntrs-icrc1985-cygnus"
+      ],
+      "unit": "m",
+      "value": 3.5,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",
