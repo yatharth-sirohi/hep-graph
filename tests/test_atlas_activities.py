@@ -238,7 +238,7 @@ def test_pages(bundles):
 def test_activity_rows_are_one_per_line_and_lead_somewhere(bundles):
     sites = load.load_atlas(DATA).by_type("site")
     text = (JS / "views" / "activity-rows.js").read_text(encoding="utf-8")
-    rows = re.findall(r"^  \{ slug: '([a-z-]+)', title: '[^']+', lead: '[^']+', href: '/atlas/([a-z/-]+)' \},$",
+    rows = re.findall(r"^  \{ slug: '([a-z-]+)', title: '[^']+', lead: '[^']+', href: '/atlas/([a-z0-9/-]+)' \},$",
                       text, re.M)
     assert rows and len(rows) == text.count("slug:") and ("fire", "view/fire") in rows
     beamlines = load.load_atlas(DATA).by_type("beamline")
