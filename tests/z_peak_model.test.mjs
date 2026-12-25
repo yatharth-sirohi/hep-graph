@@ -11,9 +11,9 @@ const at = (caseId, more = {}) => ({ ...m.defaults(data, caseId), ...more });
 const relative = (a, b, tol, what) => near(a / b, 1, tol, what);
 
 test('the published case reproduces the report', () => {
-  // By hand: sqrt(12 pi 20.767 * 389379.372 / (91.1875^2 * 41.540)) = 29.708;
+  // By hand: sqrt(12 pi 20.767 * 389379.3721 / (91.1875^2 * 41.540)) = 29.708;
   // (29.708 - 20.767 - 3 + 0.002263) / 1.99125 = 2.9846.
-  const root = Math.sqrt((12 * Math.PI * 20.767 * 389379.372) / (91.1875 ** 2 * 41.540));
+  const root = Math.sqrt((12 * Math.PI * 20.767 * 389379.3721) / (91.1875 ** 2 * 41.540));
   near(root, 29.708, 0.001);
   const out = m.result(data, at('lep2006'));
   near(out.n, (root - 20.767 - 3 + 0.002263) / 1.99125, 1e-9);
@@ -21,13 +21,18 @@ test('the published case reproduces the report', () => {
   near(out.n, 2.984, 0.002, 'N');
   // 1e-4: without the printed correlations the error would be 0.0077, not 0.0082.
   near(out.error, 0.0082, 1e-4, 'error');
+  // The four parts by hand (0.000344, 0.006644, -0.003575 for mass, peak, ratio with their correlations;
+  // 0.001244 for the width ratio alone): 0.008195, and 0.008100 without the width ratio's.
+  near(out.error, 0.008195, 5e-6, 'error with the width ratio');
   assert.equal(out.changed, false);
 });
 
 test('the two later luminosity corrections give the numbers those papers print', () => {
-  for (const [id, n, error] of [['beam2019', 2.9919, 0.0081], ['bhabha2020', 2.9963, 0.0074]]) {
+  // 2019 adds its shift to the report's 2.9840, so it keeps that number's 0.0006 of rounding; 2020 starts
+  // from 2.9846, so 1e-4 (the last digit of its inputs) is left. With 2019's width ratio it would be 2.9960.
+  for (const [id, n, error, tol] of [['beam2019', 2.9919 + 0.0006, 0.0081, 2e-4], ['bhabha2020', 2.9963, 0.0074, 1e-4]]) {
     const out = m.count(data, at(id));
-    near(out.n, n, 0.001, id);              // the same rounding of the printed inputs as in 2006
+    near(out.n, n, tol, id);
     near(out.error, error, 1e-4, id);
   }
 });
@@ -93,6 +98,7 @@ test('three species fit the peak, two and four do not', () => {
   near(out.peakPull, (three.peak - 41.540) / 0.037, 1e-9);
   near(out.widthPull, (three.width - 2.4952) / 0.0023, 1e-9);
   near(out.perNeutrino.peak, m.prediction(data, 4).peak - three.peak, 1e-12);
+  near(out.perNeutrino.width, 1.99125 * 0.083985, 1e-12);
 });
 
 test('the line shape without radiation', () => {
@@ -101,6 +107,24 @@ test('the line shape without radiation', () => {
   // At s = M^2 (1 + G/M) the denominator is (MG)^2 (1 + (1+G/M)^2).
   const x = 1 + shape.width / shape.mass;
   near(m.pole(shape.mass * Math.sqrt(x), shape), (41.54 * x) / (1 + x * x), 1e-9);
+});
+
+test('the radiated curve is the convolution with Eqs. (B3) to (B5), written out again', () => {
+  const [shape, s, a] = [{ mass: 91.1875, width: 2.4952, peak: 41.54 }, 91.2 ** 2, 1 / 137.035999177];
+  const L = Math.log(s / 0.00051099895 ** 2);
+  const b = ((2 * a) / Math.PI) * (L - 1);
+  const d = 1 + (a / Math.PI) * (1.5 * L + Math.PI ** 2 / 3 - 2);
+  for (const xmax of [0.99, 0.001]) {           // the second cuts away most of the photons
+    const [from, to, n] = [-500, Math.log(xmax), 200000];
+    const h = (to - from) / n;
+    let sum = 0;
+    for (let i = 0; i < n; i += 1) {            // the midpoint rule in ln x
+      const x = Math.exp(from + (i + 0.5) * h);
+      sum += m.pole(Math.sqrt(s * (1 - x)), shape) * (b * x ** b * d - (a / Math.PI) * (2 - x) * (L - 1) * x) * h;
+    }
+    relative(m.radiated(91.2, shape, { ...k, xmax }), sum, 1e-6, `xmax ${xmax}`);
+  }
+  near(k.xmax, 0.99, 1e-12);
 });
 
 test('radiation lowers the peak by the printed 36% and moves it up by about 100 MeV', () => {
@@ -134,6 +158,8 @@ test('curves and inputs', () => {
   assert.deepEqual(line.map((p) => p.e), [90, 90.5, 91, 91.5, 92]);
   const bare = m.curve(data, at(), { kind: 'measured', radiation: false, from: 91.1875, to: 91.2875, step: 0.1 });
   near(bare[0].sigma, 41.54, 1e-9);
+  const moved = m.curve(data, at('lep2006', { sigma: 41 }), { kind: 'measured', radiation: false, from: 91.1875, to: 91.2875, step: 0.1 });
+  near(moved[0].sigma, 41, 1e-9, 'the measured curve follows zp2');
   assert.deepEqual(m.clampInputs(data, {}), at());
   assert.deepEqual(m.clampInputs(data, { case: 'nonsense', sigma: '99', ratio: '', nu: '-1' }),
     at('lep2006', { sigma: 42.5, nu: 0 }));
@@ -150,7 +176,7 @@ test('the downloaded rows hold inputs, outputs, every published value and the cu
   for (const r of of('published')) assert.ok(r.source.startsWith('src:') && r.quote && r.locator, r.name);
   const c = m.caseOf(data, 'beam2019');
   const values = of('published').map((r) => r.value);
-  for (const node of [c.mass, c.width, c.peak, c.ratio, c.nu_ratio, c.published, ...Object.values(data.facts)]) {
+  for (const node of [c.mass, c.width, c.peak, c.ratio, c.nu_ratio, c.published, ...Object.values(data.facts), ...Object.values(data.comparisons)]) {
     assert.ok(values.includes(node.value), node.display);
   }
   for (const p of data.points.rows) assert.ok(values.includes(p.sigma) && values.includes(p.error), p.id);

@@ -43,7 +43,9 @@ def _rules(edit) -> list[str]:
 
 @pytest.mark.parametrize("rule, edit", [
     ("model-quote", lambda d: d["cases"][0]["peak"].update(value=41.45)),           # not what is printed
+    ("model-quote", lambda d: d["cases"][0]["peak"].update(value=41.5)),            # a cut-off number
     ("model-quote", lambda d: d["cases"][0]["peak"].update(error=0.038)),
+    ("model-quote", lambda d: d["cases"][0]["correlations"]["rows"][2].__setitem__(1, -0.29)),
     ("model-quote", lambda d: d["facts"]["lepton_width"].pop("quote")),
     ("model-quote", lambda d: d["facts"]["tau_correction"].update(value=-0.0023)),
     ("model-quote", lambda d: d["points"]["rows"][3].update(sigma=30.9)),

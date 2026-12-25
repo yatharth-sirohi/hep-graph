@@ -2231,10 +2231,12 @@ def _is_z_peak(record: dict) -> bool:
 
 
 def _quoted(value: float, quote: Any) -> bool:
-    """The number (or, for a small fraction, its mantissa `x 10^-3`) stands in the quote."""
-    squeezed = ''.join(_text(quote).split())
+    """The number (or, for a small fraction, its mantissa `x 10^-3`) is one of the quote's
+    numbers, whole: 41.5 does not stand in `41.540`. Digits may be printed in groups of three."""
+    printed = {float(''.join(n.split())) for n in
+               re.findall(r'\d+\.\d{3}(?: \d{1,3}(?!\d|\.\d))+|\d+(?:\.\d+)?', _text(quote))}
     forms = (value, value * 1000) if abs(value) < 0.01 else (value,)
-    return any(f'{round(abs(v), 12)!r}'.removesuffix('.0') in squeezed for v in forms)
+    return any(round(abs(v), 12) in printed for v in forms)
 
 
 def _positive_definite(rows: list) -> bool:
@@ -2313,6 +2315,8 @@ def _z_peak(record: dict) -> _Reader:
                            for i, row in enumerate(table)) or not _positive_definite(table):
             reader.error('model-type', (*tokens, 'correlations'), 'the lower triangle of a positive definite '
                          'correlation matrix in the order ' + ', '.join(Z_PEAK_ORDER))
+        elif not all(_quoted(r, matrix['quote']) for row in table for r in row[:-1]):
+            reader.error('model-quote', (*tokens, 'correlations'), 'every correlation is printed in the quote')
     for n, point in enumerate(rows):
         tokens = ('points', 'rows', n)
         if not reader.cited(point, tokens):

@@ -8,7 +8,8 @@
 //        Z decays
 //   zp4  neutrino species of the drawn      0 to 6, step 0.01, default 3 (a hypothesis to test
 //        prediction                         against the peak; it does not change the count)
-// The count comes from zp1 to zp3. zp4 changes only the predicted curve, peak and width.
+// The count comes from zp1 to zp3. zp4 changes only the predicted curve, peak and width; zp3 changes
+// only the count and moves no curve (say so beside the control).
 // Choosing a case resets zp2 and zp3 to its values.
 //
 // WHAT THE PAGE DRAWS (cross-section against collision energy, 88 to 95 GeV, `curve`)
@@ -32,14 +33,26 @@
 //     beyond the one-loop exponentiated radiator; the experiments used third-order radiators;
 //   * the experiments' acceptance beyond the cut s'/s > 0.01; the spread of the beam energy is
 //     already removed in the plotted points;
-//   * the curves' visible partial widths are the 2006 ones for every case;
+//   * the predicted curve's hadron and lepton widths are the 2006 ones for every case. They were
+//     fitted from the same LEP peak and width, so "three species fit" is a consistency check, not an
+//     independent prediction, and their own errors (2.0 MeV on the hadron width) are not in the
+//     pulls of `result`, which divide by the measurement's error alone;
+//   * the width stays the case's when zp2 moves;
 //   * the count assumes lepton universality, Standard Model couplings for every neutrino, and that
 //     all invisible decays are neutrinos lighter than half the Z mass;
 //   * the plus-or-minus keeps the case's measurement errors and correlations when zp2 or zp3 move.
-// HOW FAR FROM THE PAPERS: the 2006 inputs give 2.9847 where the report prints 2.9840 (the same
-// 2.9846 is found in arXiv:1912.02067, which puts the difference down to rounding); tolerance 0.002.
-// The drawn curve with radiation lies within 3% of each of OPAL's 25 points (most within 1%),
-// which is far more than their errors: it is a picture, not a fit.
+// HOW FAR FROM THE PAPERS
+//   * lep2006: 2.9846 where the report prints 2.9840. arXiv:1912.02067 (footnote 1) finds the same
+//     2.9846 and puts the 0.0006 down to rounding.
+//   * beam2019: 2.9924 where the paper prints 2.9919. The paper adds its shift (+0.00787) to the
+//     2006 report's 2.9840, so it carries the same 0.0006.
+//   * bhabha2020: 2.9964 where the paper prints 2.9963. This paper starts again from 2.9846, so only
+//     the last digit of its printed inputs is left. It uses a newer width ratio (1.99060) than 2019.
+//   * With radiation removed the peak is 35% higher (the report says 36%) and 108 MeV lower in
+//     energy (the report says about 100).
+//   * The drawn curve with radiation lies within 3% of each of OPAL's 25 points, 18 of them within
+//     1%. At the peak it is about 0.6% high, several times the best points' errors (0.1%): it is a
+//     picture, not a fit.
 
 export const RANGES = {
   sigma: { min: 40.5, max: 42.5, step: 0.001 },
@@ -249,6 +262,7 @@ export function downloadRows(data, inputs) {
     rows.push(row('published', `correlation ${a} with ${b}`, c.correlations.rows[i][j], '', c.correlations));
   }));
   for (const [key, node] of Object.entries(data.facts)) published(key.replaceAll('_', ' '), node);
+  for (const [key, node] of Object.entries(data.comparisons)) published(`comparison: ${key.replaceAll('_', ' ')}`, node);
   for (const [key, node] of Object.entries(data.formulae)) rows.push(row('published', `formula: ${key}`, node.note, '', node));
   for (const p of data.points.rows) {
     const what = `${data.points.experiment} ${p.year} ${p.sample} at ${p.energy} GeV`;
