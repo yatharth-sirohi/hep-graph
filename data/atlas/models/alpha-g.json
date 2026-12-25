@@ -1,0 +1,71 @@
+{
+  "configuration": {
+    "sources": [
+      "src:precision-2-alpha-g-gravity-nature-2023"
+    ],
+    "text": "One part, not the whole detector: the atom trapping volume used in the 2023 gravity measurement, nominal size."
+  },
+  "detector_id": "detector:alpha-g",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the trapping volume"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.4 cm",
+          "locator": "doi:10.1038/s41586-023-06527-1, description of the apparatus",
+          "note": "Nominal atom trapping volume.",
+          "quote": "The atom trapping volume is nominally a vertical cylinder of 4.4 cm diameter and 25.6 cm height.",
+          "sources": [
+            "src:precision-2-alpha-g-gravity-nature-2023"
+          ],
+          "unit": "cm",
+          "value": 4.4,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "25.6 cm",
+          "locator": "doi:10.1038/s41586-023-06527-1, description of the apparatus",
+          "note": "Nominal atom trapping volume.",
+          "quote": "The atom trapping volume is nominally a vertical cylinder of 4.4 cm diameter and 25.6 cm height.",
+          "sources": [
+            "src:precision-2-alpha-g-gravity-nature-2023"
+          ],
+          "unit": "cm",
+          "value": 25.6,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "trapping-volume",
+      "name": "Atom trapping volume",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "Holds antihydrogen atoms in a magnetic bottle, from which they are released to see whether they fall or rise."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The rest of the ALPHA-g apparatus",
+      "reason": "The full device has three trapping regions; no overall size read."
+    },
+    {
+      "name": "Radial time-projection chamber and scintillator bars",
+      "reason": "Only the trapping volume is drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "alpha-g",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

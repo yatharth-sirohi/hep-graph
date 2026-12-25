@@ -1,0 +1,75 @@
+{
+  "configuration": {
+    "sources": [
+      "src:c2-cmb-bicep-array-2018"
+    ],
+    "text": "One part, not the whole detector: one of the four receiver cryostats of the 2018 design, drawn upright."
+  },
+  "detector_id": "detector:bicep-array",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the cryostat"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "0.9 m",
+          "locator": "arXiv:1808.00568, section 2.1 (receiver overview)",
+          "note": "One receiver cryostat, without readout electronics and cooler.",
+          "quote": "Each receiver is housed in a custom-designed vacuum cryostat 2.1 m tall and 0.9 m in diameter (excluding the additional envelopes of the multi-channel readout electronics and the pulse-tube cooler).",
+          "sources": [
+            "src:c2-cmb-bicep-array-2018"
+          ],
+          "unit": "m",
+          "value": 0.9,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.1 m",
+          "locator": "arXiv:1808.00568, section 2.1 (receiver overview)",
+          "note": "One receiver cryostat, without readout electronics and cooler.",
+          "quote": "Each receiver is housed in a custom-designed vacuum cryostat 2.1 m tall and 0.9 m in diameter (excluding the additional envelopes of the multi-channel readout electronics and the pulse-tube cooler).",
+          "sources": [
+            "src:c2-cmb-bicep-array-2018"
+          ],
+          "unit": "m",
+          "value": 2.1,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "receiver-cryostat",
+      "name": "One receiver cryostat",
+      "role": "cryostat",
+      "shape": "tube",
+      "what": "Vacuum vessel that keeps one telescope, its lenses and its detectors cold."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The other three receivers and the mount",
+      "reason": "Only one receiver is drawn."
+    },
+    {
+      "name": "Readout electronics and pulse-tube cooler",
+      "reason": "The stated size excludes them."
+    },
+    {
+      "name": "Forebaffle and ground screen",
+      "reason": "No sizes read for this drawing."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "bicep-array",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}
