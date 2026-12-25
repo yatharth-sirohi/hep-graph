@@ -14,7 +14,7 @@ import math
 import re
 from typing import Any
 
-from . import schema, scale_stops
+from . import baseline_map, schema, scale_stops
 
 SCHEMA = 'hep-atlas/0.2'
 WAYPOINTS_SLUG = 'shaft-ride'
@@ -2224,8 +2224,18 @@ def _stops(record: dict, lookup) -> tuple[_Reader, dict]:
     return reader, scale_stops.read(reader, record, lookup, SCHEMA, EARTH_RADIUS_M)
 
 
+def _baselines(record: dict, lookup) -> _Reader:
+    """A44: `baseline-map.json`, read by baseline_map.py with a reader of no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    baseline_map.read(reader, record, lookup, SCHEMA, schema.UNITS['length'])
+    return reader
+
+
 def _read(atlas, slug: str) -> _Reader:
     record = atlas.models[slug]
+    if baseline_map.is_map(record):                                  # A44
+        return _baselines(record, atlas.get)
     if scale_stops.is_stops(record):                                 # A34
         return _stops(record, atlas.get)[0]
     if _is_waypoints(record):
@@ -2270,7 +2280,8 @@ def build_bundles(atlas) -> dict[str, dict]:
     index: dict[str, dict] = {}
     for slug in sorted(atlas.models):
         record = atlas.models[slug]
-        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record):
+        if (_is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record)
+                or baseline_map.is_map(record)):
             reader = _read(atlas, slug)
             if reader.failed:
                 rule, tokens, message, _ = reader.problems[0]
