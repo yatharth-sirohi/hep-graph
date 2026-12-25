@@ -1645,3 +1645,9 @@ def test_a_shell_of_one_part_says_it_is_not_the_whole_detector(atlas):
     assert said
     assert sorted(slug for slug, text in said.items()
                   if not re.match(r"One [^.:]*, not the whole (detector|apparatus):", text)) == []
+
+
+def test_a_bottle_a_fifth_taller_than_wide_gets_all_three_sizes(atlas):
+    """SIMPLE's bottle is 10 cm by 10 cm and 12 cm tall: its height is not "12 cm across"."""
+    out = models.resolve(atlas.models["simple"], atlas.get("detector:simple"), atlas.get)
+    assert out["size_text"] == "10 cm long, 10 cm wide, 12 cm tall"

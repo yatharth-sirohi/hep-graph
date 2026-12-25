@@ -1789,7 +1789,7 @@ def size_text(bundle: dict, total_strings: dict | None = None) -> str:
         abouts.append('about ' if approx else '')
     x, y, z = sizes
     said = [a + _metres(v) for a, v in zip(abouts, sizes)]
-    if max(x, y) <= 1.2 * min(x, y):
+    if max(x, y) < 1.2 * min(x, y):
         return f'{said[2]} long, {said[0 if x >= y else 1]} across'
     return f'{said[2]} long, {said[0]} wide, {said[1]} tall'
 
