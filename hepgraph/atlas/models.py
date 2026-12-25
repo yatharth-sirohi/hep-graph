@@ -2210,6 +2210,102 @@ def _discovery(record: dict) -> _Reader:
 
 
 # ---------------------------------------------------------------------------
+# One sterile neutrino, three kinds of experiment (views/sterile-consistency-model.js), A62
+# ---------------------------------------------------------------------------
+
+STERILE_SLUG = 'sterile-consistency'
+STERILE_PLOT = 'sterile-neutrinos'
+STERILE_FITS = {'appearance': ('dm2', 'sin22_mue'), 'nue_disappearance': ('dm2', 'ue4'),
+                'global': ('dm2', 'ue4', 'um4')}
+STERILE_VARIABLES = {'sin2_24': r'θ24', 'um4': r'U.{0,8}4'}   # what the quote must name
+
+
+def _is_sterile(record: dict) -> bool:
+    return record.get('type') == 'sterile_facts'
+
+
+def _sterile_printed(value: float, quote: Any) -> bool:
+    """The number stands in the quote, whole, as `0.559` or as `6.31 × 10−3`."""
+    text = _text(quote)
+    found = [float(a) * 10.0 ** -int(b) for a, b in re.findall(r'(\d+(?:\.\d+)?)\s*×\s*10\s*[−-](\d+)', text)]
+    found += [float(n) for n in re.findall(r'(?<![\d.])\d+(?:\.\d+)?(?![\d]|\.\d)', text)]
+    return any(math.isclose(value, n, rel_tol=1e-9) for n in found)
+
+
+def _sterile(record: dict, atlas) -> _Reader:
+    """The findings about `sterile-consistency.json`, in a reader that reads no detector. The
+    drawn lines themselves are the sterile plot's measurement records, checked as those."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    formulae, fits = record.get('formulae'), record.get('best_fits')
+    tension, rows = record.get('tension'), record.get('pg_rows')
+    combined, muon = record.get('combined'), record.get('muon_variables')
+    if record.get('schema') != SCHEMA or record.get('slug') != STERILE_SLUG or record.get('plot') != STERILE_PLOT \
+            or not isinstance(formulae, dict) or set(formulae) != {'appearance', 'disappearance', 'mixing'} \
+            or not isinstance(fits, dict) or set(fits) != set(STERILE_FITS) \
+            or not isinstance(tension, dict) or set(tension) != {'p_value', 'sigma'} \
+            or not isinstance(rows, list) or not rows or not isinstance(muon, list) or not muon \
+            or not isinstance(combined, dict) or not isinstance(combined.get('statements'), list) \
+            or not isinstance(combined.get('experiments'), list) or not isinstance(record.get('compare_points'), list):
+        reader.error('model-type', (), 'the sterile file needs `schema`, `slug` "sterile-consistency", `plot` '
+                     '"sterile-neutrinos", `formulae`, `best_fits`, `tension`, `pg_rows`, `combined`, '
+                     '`muon_variables` and `compare_points`')
+        return reader
+
+    def quantity(node, tokens, unit):
+        if not reader.cited(node, tokens):
+            return
+        value = node.get('value')
+        if not (_number(value) and value > 0) or node.get('unit') != unit or not _text(node.get('display')):
+            reader.error('model-dimension', tokens, f'a positive `value` in unit {unit!r} with its `display`')
+        elif not _sterile_printed(value, node.get('quote')):
+            reader.error('model-quote', tokens, f'the quote does not print the value {value!r}')
+
+    points = {}
+    for measurement in atlas.measurements.values():
+        if measurement.get('plot') == STERILE_PLOT:
+            for point in measurement.get('points') or []:
+                points[f'{measurement.get("slug")}#{point.get("key")}'] = point
+    for key, node in formulae.items():
+        reader.cited(node, ('formulae', key))
+    for key, names in STERILE_FITS.items():
+        for name in names:
+            quantity((fits[key] or {}).get(name), ('best_fits', key, name), 'eV^2' if name == 'dm2' else '')
+    for key, node in tension.items():
+        quantity(node, ('tension', key), '')
+    for n, row in enumerate(rows):
+        quantity(row, ('pg_rows', n), '')
+    for n, statement in enumerate(combined['statements']):
+        quantity(statement, ('combined', 'statements', n), 'eV^2')
+        region = points.get((statement or {}).get('region'))
+        if not region or not region.get('allowed') or not _text(statement.get('level')):
+            reader.error('model-type', ('combined', 'statements', n), 'needs a `level` and a `region` that is '
+                         'an allowed region of the sterile plot')
+    for n, key in enumerate(record['compare_points']):
+        if (points.get(key) or {}).get('kind') != 'best_fit':
+            reader.error('model-type', ('compare_points', n), f'{key!r} is not a best fit of the sterile plot')
+    listed = set()
+    for n, node in enumerate(muon):
+        tokens = ('muon_variables', n)
+        if not reader.cited(node, tokens):
+            continue
+        key, variable = node.get('point'), node.get('variable')
+        if (points.get(key) or {}).get('panel') != 'muon' or key in listed:
+            reader.error('model-type', tokens, f'{key!r} is not a muon point of the sterile plot, listed once')
+        listed.add(key)
+        if variable not in STERILE_VARIABLES:
+            reader.error('model-type', tokens, '`variable` is one of ' + ', '.join(STERILE_VARIABLES))
+        elif not re.search(STERILE_VARIABLES[variable], _text(node.get('quote'))):
+            reader.error('model-quote', tokens, f'the quote does not name the variable {variable!r}')
+    for key, point in sorted(points.items()):
+        if point.get('panel') == 'muon' and point.get('draw') is not False and point.get('kind') != 'best_fit' \
+                and key not in listed:
+            reader.warn('model-type', ('muon_variables',), f'{key} is drawn on the muon panel and its variable '
+                        'is not listed: the tool will not judge it')
+    return reader
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -2234,6 +2330,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _ride_facts(record)
     if _is_discovery(record):
         return _discovery(record)
+    if _is_sterile(record):                                          # A62
+        return _sterile(record, atlas)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -2270,7 +2368,7 @@ def build_bundles(atlas) -> dict[str, dict]:
     index: dict[str, dict] = {}
     for slug in sorted(atlas.models):
         record = atlas.models[slug]
-        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record):
+        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record) or _is_sterile(record):
             reader = _read(atlas, slug)
             if reader.failed:
                 rule, tokens, message, _ = reader.problems[0]

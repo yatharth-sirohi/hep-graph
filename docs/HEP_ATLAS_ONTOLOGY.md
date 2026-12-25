@@ -983,6 +983,16 @@ copy, so that one unmirrored part can end at both: ATLAS's inner barrel muon
 layer stops at the two inner end-cap wheels. The named layer must be mirrored
 (`model-bound` otherwise), and only z faces take the sign.
 
+**A62. Stretch data: one sterile neutrino, three kinds of experiment (2026-12-25).**
+`data/atlas/models/sterile-consistency.json` has `type: "sterile_facts"`: the
+relations between the mixings (`formulae`), one paper's `best_fits`, its combined
+answer (`tension`, `pg_rows`), another paper's printed combined exclusion
+(`combined`), and for every line of the muon panel which variable it is printed in
+(`muon_variables`). The lines themselves stay in the sterile plot's measurement
+records and are not copied. `models.py` checks that every number stands in its
+quote and that the named plot points exist, and warns for a drawn muon line with no
+variable. It is not a detector model.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human
