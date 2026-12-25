@@ -1646,6 +1646,19 @@ def test_junos_top_tracker_stands_45_m_above_the_pool_floor(atlas):
     assert not [n for n in out["not_drawn"] if n["name"] == "Top Tracker"]
 
 
+@pytest.mark.parametrize("slug, order", [
+    ("sno", ("heavy-water", "acrylic-vessel", "support-structure", "water-cavity")),
+    ("kamland", ("scintillator", "acrylic-barrier", "vessel", "outer-detector")),
+])
+def test_the_spheres_of_sno_and_kamland_nest(atlas, slug, order):
+    """`model-overlap` compares tubes only, so the shells of these two are checked here."""
+    out = models.resolve(atlas.models[slug], atlas.get(f"detector:{slug}"), atlas.get)
+    shells = [row["geom"] for row in out["layers"] if row["geom"]["kind"] in ("sphere", "tube") and row["id"] != "chimney"]
+    assert tuple(row["id"] for row in out["layers"] if row["geom"] in shells) == order
+    for inner, outer in zip(shells, shells[1:]):
+        assert inner["r1"] <= outer["r0"] + 1e-9
+
+
 FLAGSHIP_MODELS = ("atlas", "cms", "alice", "lhcb", "super-kamiokande", "juno", "dune-far-detector-1", "lz",
                    "nova-far-detector", "icecube", "katrin", "pierre-auger-observatory", "sno", "kamland")
 
@@ -1669,8 +1682,8 @@ def _quotes(node, detector):
 
 
 def test_flagships_and_shell_count(atlas):
-    """The twelve flagships and the two later ones (SNO, KamLAND) are layered; every other model says what it draws, and at least
-    100 draw the whole detector, its outermost structure or its main sensitive volume. A
+    """The twelve flagships and the two later ones (SNO, KamLAND) are layered; every other
+    model says what it draws, and at least 100 draw the whole detector, its outermost structure or its main sensitive volume. A
     shell of one part is not counted (DECISIONS 27)."""
     assert [atlas.models[slug]["level"] for slug in FLAGSHIP_MODELS] == ["layered"] * len(FLAGSHIP_MODELS)
     shells = _shells(atlas)

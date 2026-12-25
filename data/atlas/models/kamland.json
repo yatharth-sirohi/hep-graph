@@ -15,8 +15,8 @@
         "confidence": "verified",
         "dimension": "length",
         "display": "20 m",
-        "locator": "arXiv:2301.09307, detector description",
-        "note": "The size of the water cavity is from a 2023 paper; the cavity is the same one.",
+        "locator": "arXiv:2301.09307, section II",
+        "note": "The size of the cavity is from a 2023 paper on the same detector. It and the 2002 paper both give 3.2 kton of water.",
         "quote": "It is a 20 m-diameter and 20 m-high cylindrical cavern filled with 3.2 kton of pure water.",
         "sources": [
           "src:kamland-muon-spallation-arxiv-2301-09307"
@@ -30,8 +30,8 @@
         "confidence": "verified",
         "dimension": "length",
         "display": "20 m",
-        "locator": "arXiv:2301.09307, detector description",
-        "note": "The size of the water cavity is from a 2023 paper; the cavity is the same one.",
+        "locator": "arXiv:2301.09307, section II",
+        "note": "The size of the cavity is from a 2023 paper on the same detector. It and the 2002 paper both give 3.2 kton of water.",
         "quote": "It is a 20 m-diameter and 20 m-high cylindrical cavern filled with 3.2 kton of pure water.",
         "sources": [
           "src:kamland-muon-spallation-arxiv-2301-09307"
@@ -161,7 +161,7 @@
           "dimension": "length",
           "display": "17 inch",
           "locator": "arXiv:hep-ex/0212021, detector description",
-          "note": "Most of the tubes; 554 older ones are 20 inches.",
+          "note": "The light-sensitive face of the 1,325 newer tubes; the 554 older ones are 20-inch tubes.",
           "quote": "fast PMTs with 17-inch-diameter photocathodes",
           "sources": [
             "src:dw-kamland-first-results-2002-fulltext"
@@ -186,8 +186,8 @@
           "confidence": "verified",
           "dimension": "length",
           "display": "20 m",
-          "locator": "arXiv:2301.09307, detector description",
-          "note": "The size of the water cavity is from a 2023 paper; the cavity is the same one.",
+          "locator": "arXiv:2301.09307, section II",
+          "note": "The size of the cavity is from a 2023 paper on the same detector. It and the 2002 paper both give 3.2 kton of water.",
           "quote": "It is a 20 m-diameter and 20 m-high cylindrical cavern filled with 3.2 kton of pure water.",
           "sources": [
             "src:kamland-muon-spallation-arxiv-2301-09307"
@@ -201,8 +201,8 @@
           "confidence": "verified",
           "dimension": "length",
           "display": "20 m",
-          "locator": "arXiv:2301.09307, detector description",
-          "note": "The size of the water cavity is from a 2023 paper; the cavity is the same one.",
+          "locator": "arXiv:2301.09307, section II",
+          "note": "The size of the cavity is from a 2023 paper on the same detector. It and the 2002 paper both give 3.2 kton of water.",
           "quote": "It is a 20 m-diameter and 20 m-high cylindrical cavern filled with 3.2 kton of pure water.",
           "sources": [
             "src:kamland-muon-spallation-arxiv-2301-09307"
@@ -215,7 +215,7 @@
       "form": "cylinder",
       "id": "outer-detector",
       "material": {
-        "locator": "arXiv:2301.09307, detector description",
+        "locator": "arXiv:2301.09307, section II",
         "quote": "It is a 20 m-diameter and 20 m-high cylindrical cavern filled with 3.2 kton of pure water.",
         "sources": [
           "src:kamland-muon-spallation-arxiv-2301-09307"
@@ -266,7 +266,7 @@
       "name": "Outer detector light sensors",
       "role": "photodetectors",
       "shape": "surface_units",
-      "what": "Sensors in the water see the light that a passing muon makes."
+      "what": "Sensors in the water see the light that a passing muon makes. The paper does not say where they stand; they are drawn on the cavity wall."
     }
   ],
   "level": "layered",

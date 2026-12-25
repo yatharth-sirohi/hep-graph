@@ -227,7 +227,7 @@
       "name": "Sensor support sphere",
       "role": "support",
       "shape": "vessel",
-      "what": "An open frame of stainless-steel struts that carries the light sensors and separates the clean water inside it from the water outside."
+      "what": "A frame of stainless-steel struts that carries the light sensors. With the sensor panels it separates the cleaner water inside from the water outside."
     },
     {
       "dims": {
@@ -328,21 +328,6 @@
           "unit": "m",
           "value": 34,
           "verified_at": "2026-12-22"
-        },
-        "wall": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "8 mm",
-          "locator": "arXiv:nucl-ex/9910016, section on radon control",
-          "note": "The required thickness, ± 1 mm, of the plastic coating on the concrete.",
-          "quote": "polyurethanes) was required to be 8 ± 1 mm thick.",
-          "sources": [
-            "src:sno-nim-detector-paper-2000"
-          ],
-          "unit": "mm",
-          "value": 8,
-          "verified_at": "2026-12-22"
         }
       },
       "form": "cylinder",
@@ -358,7 +343,7 @@
       "name": "Water-filled cavity",
       "role": "veto",
       "shape": "vessel",
-      "what": "A barrel-shaped hole in the rock full of purified water, which holds up the vessel's contents and blocks radioactivity from the rock."
+      "what": "A barrel-shaped hole in the rock full of purified water, which supports the vessel and shields it. A plastic coating on the concrete walls keeps radon out."
     }
   ],
   "level": "layered",
