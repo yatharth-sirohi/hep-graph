@@ -1585,6 +1585,8 @@ class _Reader:
             if r['level'] == _SHELL_LEVEL and len(layers) == 1 and layers[0]['role'] == 'support' \
                     and r['draws'] in OUTLINE_ROLE_WORDS:
                 layers[0]['role_words'] = OUTLINE_ROLE_WORDS[r['draws']]
+        if r['level'] == _SHELL_LEVEL and len(layers) == 1 and _solid_outline(r.get('draws'), layers[0]['geom']):
+            bundle['solid_outline'] = True
         bundle['size_text'] = (size_text(bundle, (self.detector.get('specs') or {}).get('string_count'))
                                + _beside(bundle))
         bundle['fire'] = fire_eligibility(bundle)
@@ -2237,6 +2239,23 @@ def _read(atlas, slug: str) -> _Reader:
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
+def _solid_outline(draws: str | None, geom: dict) -> bool:
+    """An outline that is one filled solid: there is no inside to cut open or to walk into."""
+    if draws not in ('whole', 'outer_structure'):
+        return False
+    if geom['kind'] == 'box':
+        return not geom.get('wall')
+    return geom['kind'] in ('tube', 'sphere') and not geom.get('closed') and not geom.get('r0', 0) > 0
+
+
+def page_title(name: str, row: dict) -> str:
+    """A model page's title (views/model-rows.js pageName; a test compares)."""
+    if row.get('solid_outline'):
+        return f'{name}, its outline'
+    tail = {'part': 'one part of it', 'main_volume': 'its main sensitive volume'}.get(row.get('draws'), 'inside and out')
+    return f'{name}, {tail}'
+
+
 def resolve(record: dict, detector: dict | None, lookup=None) -> dict:
     """The built model, in metres.  `lookup` gives the geometry record of an id, for
     `positions_from`.  Raises `ModelError` on the first error."""
@@ -2290,7 +2309,7 @@ def build_bundles(atlas) -> dict[str, dict]:
             'name': built['name'], 'template': built['template'], 'level': built['level'],
             'size_text': built['size_text'], 'bounds': built['bounds'], 'layer_count': len(built['layers']),
             'sourced_count': sum(not layer['ghost'] for layer in built['layers']), 'fire': built['fire'],
-            **{k: built[k] for k in ('whole_note', 'draws') if k in built},
+            **{k: built[k] for k in ('whole_note', 'draws', 'solid_outline') if k in built},
         }
     if index:
         files['models/index.json'] = {'schema': SCHEMA, 'version': '', 'models': index}
@@ -2298,7 +2317,7 @@ def build_bundles(atlas) -> dict[str, dict]:
 
 
 GALLERY_TITLE = 'Walk-in detectors'
-GALLERY_TEXT = 'Turn a detector around, cut it open, and walk through it. Every one is drawn to scale.'
+GALLERY_TEXT = 'Turn a detector around. Most can be cut open and walked through. Every one is drawn to scale.'
 
 
 def pages(bundles: dict[str, dict]) -> dict[str, tuple[str, str]]:
@@ -2306,11 +2325,12 @@ def pages(bundles: dict[str, dict]) -> dict[str, tuple[str, str]]:
     nothing until the viewer's route exists."""
     index = bundles.get('models/index.json') if VIEWER_ROUTE_EXISTS else None
     models = (index or {}).get('models') or {}
-    out = {f'view/model/{slug}': (f'{row["name"]}, inside and out',
+    out = {f'view/model/{slug}': (page_title(row['name'], row),
                                   ' '.join(filter(None, [
                                       f'{row["size_text"][:1].upper()}{row["size_text"][1:]}.', row.get('whole_note'),
                                       f'{DRAWS_WORDS[row["draws"]]}.' if 'draws' in row else None,
-                                      'Turn it, cut it open and see what each part does.'])))
+                                      'Turn it and see what is drawn.' if row.get('solid_outline')
+                                      else 'Turn it, cut it open and see what each part does.'])))
            for slug, row in sorted(models.items())}
     if out:
         out['view/models'] = (GALLERY_TITLE, GALLERY_TEXT)

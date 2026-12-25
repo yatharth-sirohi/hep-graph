@@ -9,7 +9,7 @@ import {
   PerspectiveCamera, Points, PointsMaterial, Raycaster, Scene, Vector2, Vector3, WebGLRenderer,
 } from '../../vendor/three/three.module.min.js';
 import { OrbitControls } from '../../vendor/three/OrbitControls.js';
-import { WORDS } from './describe.js';
+import { WORDS, canCut, opensCut } from './describe.js';
 import { defaultFigures, personFramedTo } from './figure-sizes.js';
 import { buildFigure, FIGURES, placeFigures } from './figures.js';
 import { floorY } from './flat.js';
@@ -150,7 +150,8 @@ export function walkPose(bundle, fraction) {
       .sort((a, b) => b.geom.count - a.geom.count)[0]?.geom;
     centre = [0, main ? (main.y0 + main.y1) / 2 : min[1] / 2, 0];
     far = 1.2 * -centre[1] / direction[1]; // out through the surface
-    near = 0.08 * far;
+    // (by the array's own width: a short array deep down is otherwise never entered)
+    near = Math.min(0.08 * far, 0.5 * Math.max(half[0], half[2]));
   } else if (kind === 'ground') {
     // from beside the one station drawn in detail, well out over the array
     centre = [0, max[1] / 2, 0];
@@ -164,6 +165,7 @@ export function walkPose(bundle, fraction) {
     // a solid target at the centre is what the detector is for: the walk starts inside it
     const core = bundle.layers.find((l) => !l.ghost && l.geom.r1 !== undefined && l.geom.r1 === reaches[0]);
     if (core?.role === 'target_volume' && isSolid(core.geom)) near = Math.min(near, 0.8 * core.geom.r1);
+    near = Math.min(near, 0.8 * Math.min(...half)); // and inside a flat or narrow one
   }
   // Each step is the same share further out. Over the ground the stations stand kilometres
   // apart: the walk stays by the one at first, then soon leaves the empty ground between them.
@@ -193,9 +195,12 @@ export function walkPlace(bundle, pose, hidden = new Set()) {
   // (over a ground array one is still among its stations, however high the eye; two stations
   // in a line make a box with no width: how far out counts, not which way)
   const [ex, , ez] = pose.eye;
-  const outside = kind === 'ground'
-    ? Math.hypot(ex, ez) > Math.hypot(Math.max(-min[0], max[0]), Math.max(-min[2], max[2]))
-    : !beam && outsideOutline(bundle, pose.eye);
+  const past = Math.hypot(ex, ez) > Math.hypot(Math.max(-min[0], max[0]), Math.max(-min[2], max[2]));
+  // (strings in one line make a box with no width too: within their reach and depth is among them)
+  const line = kind === 'up' && Math.min(max[0] - min[0], max[2] - min[2]) === 0;
+  let outside = !beam && outsideOutline(bundle, pose.eye);
+  if (kind === 'ground') outside = past;
+  else if (line) outside = past || pose.eye[1] < min[1] || pose.eye[1] > max[1];
   return { layer: null, where: outside ? 'outside' : 'facing' };
 }
 
@@ -342,6 +347,9 @@ export function createStage(container, {
         layer, bundle, offset, hostGeom, box, visible: true, seeThrough: through.has(layer.id),
         outline: outlined.has(layer.id),
         opensOnWalk: opensOnWalk(layer),
+        // (units on the ground are never cut away; the other views say themselves what they cut)
+        cuttable: view === 'model' || view === 'room'
+          ? layer.geom.kind !== 'ground_units' && (view === 'room' ? opensCut(bundle) : canCut(bundle)) : true,
         group: new Group(), edges: [], lines: [], enlarged: false, drawn: null, opacity: 1, colour: '',
       });
       layerGroup.add(layers.at(-1).group);
@@ -417,8 +425,8 @@ export function createStage(container, {
   // ---------------------------------------------------------------- state
   let themeName = theme;
   let colours = stageColours(themeName);
-  const closedAtStart = models.every(({ bundle }) => !cutByDefault(bundle.template));
-  let cut = !closedAtStart;
+  const cutAtStart = models.some(({ bundle }) => opensCut(bundle));
+  let cut = cutAtStart;
   let selected = null;
   let walk = null; // {fraction, yaw, pitch, saved}
   let renders = 0;
@@ -500,6 +508,17 @@ export function createStage(container, {
   // ---------------------------------------------------------------- one room
   const boxOf = (slug) => union(layers.filter((e) => e.bundle.slug === slug).map((e) => e.drawn ?? e.box));
 
+  /** What a model's name stands over: all of it, or, for one in a long row from front to back
+   * (whose far end rises behind whatever stands there), its largest drawn part. */
+  function tagBoxOf(slug) {
+    const all = boxOf(slug);
+    const [x, , z] = extents(all);
+    if (z <= 3 * x) return all;
+    const parts = layers.filter((e) => e.bundle.slug === slug && e.visible && !e.layer.ghost && e.drawn);
+    const volume = (e) => extents(e.drawn).reduce((a, b) => a * b, 1);
+    return parts.sort((a, b) => volume(b) - volume(a))[0]?.drawn ?? all;
+  }
+
   /** A box's width and height on screen, CSS pixels. */
   function screenSize(box) {
     const points = corners(box).map((c) => project(c.toArray())).filter(Boolean);
@@ -527,7 +546,7 @@ export function createStage(container, {
     const geom = layer.geom;
     // In one room, a handful of units is never cut away: there is nothing to see inside.
     const whole = room && geom.kind === 'ground_units' && geom.count <= FEW_UNITS;
-    const solids = solidsOf(geom, { cut: cut && !whole, hostGeom });
+    const solids = solidsOf(geom, { cut: cut && entry.cuttable && !whole, hostGeom });
     let meshes = solids.meshes;
     let instances = solids.instances;
     if (instances && geom.kind === 'planes' && (entry.outline || instances.offsets.length <= MESH_PLANES)) {
@@ -863,7 +882,7 @@ export function createStage(container, {
       element.style.transform = `translate(${Math.round(left)}px, ${Math.round(y)}px)`;
     }
     for (const { slug, element } of nameTags) {
-      const b = boxOf(slug);
+      const b = tagBoxOf(slug);
       const points = corners(b).map((c) => project(c.toArray())).filter(Boolean);
       const xs = points.map((p) => p[0]);
       const ys = points.map((p) => p[1]);
@@ -1066,7 +1085,8 @@ export function createStage(container, {
       controls.enabled = false;
       camera.fov = 70;
       showFigures();
-      if (!cut) { cut = true; rebuild(); } else restyle();
+      // (strings in ice or water have no inside to open: a cut would only take some away)
+      if (!cut && first.bundle.template !== 'string-array' && layers.some((e) => e.cuttable)) { cut = true; rebuild(); } else restyle();
     }
     return walkTo(fraction);
   }
@@ -1362,8 +1382,9 @@ export function createStage(container, {
 
   return {
     setCut(value) {
-      if (Boolean(value) === cut) return;
-      cut = Boolean(value);
+      const wanted = Boolean(value) && layers.some((e) => e.cuttable);
+      if (wanted === cut) return;
+      cut = wanted;
       rebuild();
     },
     setVisible(id, visible) {
@@ -1399,7 +1420,7 @@ export function createStage(container, {
       userMoved = false;
       selected = null;
       for (const entry of layers) entry.visible = true;
-      cut = !closedAtStart;
+      cut = cutAtStart;
       rebuild();
       goTo(homePose());
     },

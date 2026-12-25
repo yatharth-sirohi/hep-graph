@@ -123,8 +123,11 @@ export function roomLayout(a, b) {
   if (low !== null) {
     const box = boxes[low];
     const hidden = box.max[1] >= BUILDING.height;
+    // One in a long row from front to back has its far end high in the picture, where a building
+    // behind it would seem to stand on it: the building then stands beside that end.
+    const long = extent(box, 2) > Math.max(3 * extent(box, 0), BUILDING.height);
     const outer = low === 0 ? box.min[0] - BUILDING.x / 2 - 2 : box.max[0] + BUILDING.x / 2 + 2;
-    buildingX = hidden ? outer : (box.min[0] + box.max[0]) / 2;
+    buildingX = hidden || long ? outer : (box.min[0] + box.max[0]) / 2;
     // and never into the other one
     const other = boxes[1 - low];
     if (standing.includes(other)) {
@@ -132,6 +135,7 @@ export function roomLayout(a, b) {
         : Math.max(buildingX, other.max[0] + BUILDING.x / 2 + 2);
     }
     back = box.min[2];
+    if (long) back += BUILDING.z + 4; // level with the far end, not behind it
   }
   const places = {
     // beside each other, so that their names do not fall on one another
@@ -279,6 +283,8 @@ export function roomNotes(bundle) {
   const beyond = bundle.layers.filter((l) => l.beyond_envelope).map((l) => l.name);
   return [
     depthNote(bundle),
+    // (KATRIN's vessels are apart: without this the far tube reads as a loose line)
+    bundle.slug === 'katrin' ? `The ${metres(extent(bundle.bounds, 2))} runs from the source tube at the far end to the tank; the sections between them are not drawn.` : null,
     drawnPart(bundle) ? bundle.configuration?.text : null,
     beyond.length ? `${name}: ${beyond.join(', ')} ${beyond.length === 1 ? 'reaches' : 'reach'} beyond the stated size, so the drawing is larger than the sentence says.` : null,
     walled(bundle) ? `${name}: the size given is inside the wall. The drawing adds the wall, so it is larger.` : null,

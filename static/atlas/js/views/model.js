@@ -7,8 +7,8 @@
 import * as state from '../state.js';
 import { renderEvidenceItem } from '../provenance.js';
 import {
-  WORDS, enlargedWords, announceLayer, beamZero, legendRoles, modelSubtitle, modelTitle, stageLabel, walkButtonWords, walkLabel, walkNote,
-  walkText, whereWords,
+  WORDS, enlargedWords, announceLayer, beamZero, legendRoles, modelSubtitle, stageLabel, walkButtonWords, walkLabel, walkNote,
+  walkText, whereWords, canCut, canWalk, opensCut, walkContext,
 } from '../model3d/describe.js';
 import { defaultFigures, figureWords, nextFigures } from '../model3d/figure-sizes.js';
 import { createLayerList, createLayerPanel, evidenceDetails, h, layerClaims } from '../model3d/layer-list.js';
@@ -16,6 +16,7 @@ import { roleColour, stageColours } from '../model3d/palette.js';
 import { createTimelapse, hasTimelapse, monthWords, visibleAt } from './model-timelapse.js';
 import { createTilt } from './model-tilt.js';
 import { createTourCamera } from './model-tour.js';
+import { pageName } from './model-rows.js';
 
 const CSS_HREF = '/atlas/model3d.css';
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -84,8 +85,9 @@ export async function mount(ctx) {
   let hidden = new Set();
   let unbuilt = new Set(); // parts not there yet in the month the time-lapse is at
   const away = () => new Set([...hidden, ...unbuilt]); // what the picture leaves out
-  // Arrays start closed: see scene.cutByDefault (the same rule, needed before three.js loads).
-  const cutDefault = !['string-array', 'surface-array'].includes(bundle.template);
+  // Arrays and filled outlines start closed (describe.opensCut); some cannot be opened at all.
+  const cutDefault = opensCut(bundle);
+  const context = walkContext(bundle);
   let cut = cutDefault;
   let walk = null; // percent of the path, or null
   const [x, y, z] = bundle.bounds.max.map((v, i) => v - bundle.bounds.min[i]);
@@ -99,7 +101,7 @@ export async function mount(ctx) {
   let written = '';
 
   // ------------------------------------------------------------------ the page
-  host.setTitle(modelTitle(bundle.name));
+  host.setTitle(pageName(bundle.name, bundle));
   host.setSubtitle(modelSubtitle(bundle));
 
   const button = (id, words, on) => {
@@ -158,7 +160,7 @@ export async function mount(ctx) {
     h('summary', {}, 'Keyboard'),
     h('table', {}, [
       h('thead', {}, h('tr', {}, ['Key', 'Outside', 'Walking'].map((t) => h('th', { scope: 'col' }, t)))),
-      h('tbody', {}, KEYS.map(([key, outside, walking]) => h('tr', {}, [
+      h('tbody', {}, KEYS.filter(([key]) => (key !== 'C' || canCut(bundle)) && (key !== 'W' || canWalk(bundle))).map(([key, outside, walking]) => h('tr', {}, [
         h('th', { scope: 'row' }, key), h('td', {}, outside), h('td', {}, walking),
       ]))),
     ]),
@@ -285,7 +287,7 @@ export async function mount(ctx) {
   }
 
   function toggleCut() {
-    if (walk !== null || !stage) return;
+    if (walk !== null || !stage || !canCut(bundle)) return;
     cut = !cut;
     stage.setCut(cut);
     host.announce(cut ? 'Cut open.' : 'Closed.');
@@ -294,7 +296,7 @@ export async function mount(ctx) {
   }
 
   function toggleWalk() {
-    if (!stage) return;
+    if (!stage || !canWalk(bundle)) return;
     if (walk === null) stage.enterWalk(); else stage.leaveWalk();
   }
 
@@ -322,10 +324,10 @@ export async function mount(ctx) {
     const next = view ?? { layer: null, hidden: [], cut: null, walk: null };
     selected = ids.has(next.layer) ? next.layer : null;
     hidden = new Set((next.hidden ?? []).filter((id) => ids.has(id)));
-    cut = next.cut ?? cutDefault;
+    cut = canCut(bundle) && (next.cut ?? cutDefault);
     timelapse?.stop();
     timelapse?.set(next.month ?? null);
-    const target = next.walk ?? null;
+    const target = canWalk(bundle) ? next.walk ?? null : null;
     if (stage) {
       stage.leaveWalk();
       stage.setCut(cut);
@@ -363,8 +365,8 @@ export async function mount(ctx) {
       const entering = walk === null;
       const { fraction, distance: metres, layer, where } = event.walk;
       walk = Math.round(fraction * 100);
-      const words = walkText(metres, layer, where, beamZero(bundle));
-      const said = whereWords(where, layer);
+      const words = walkText(metres, layer, where, beamZero(bundle), context);
+      const said = whereWords(where, layer, context);
       distance.value = String(walk);
       distance.setAttribute('aria-valuetext', words);
       distanceText.textContent = words;
@@ -462,7 +464,9 @@ export async function mount(ctx) {
     stageWords.replaceChildren();
     stageBox.hidden = false;
     flat = null;
-    for (const el of [cutButton, walkButton, keyboard]) el.hidden = false;
+    keyboard.hidden = false;
+    cutButton.hidden = !canCut(bundle);
+    walkButton.hidden = !canWalk(bundle);
     try {
       const scene = await import('../model3d/scene.js');
       if (destroyed) return;
@@ -492,7 +496,7 @@ export async function mount(ctx) {
     if (bundle.size_note) notes.push(bundle.size_note);
     if (walk !== null && stage) {
       const { distance: metres, where } = stage.walkState();
-      notes.push(walkNote(metres, where, beamZero(bundle)));
+      notes.push(walkNote(metres, where, beamZero(bundle), context));
     }
     const used = new Set(shown.flatMap((l) => layerClaims(bundle, l).flatMap((c) => c.sourceIds ?? [])));
     try {

@@ -11,7 +11,7 @@ const BUTTONS = { centre: 'Walk in from the centre', beam: 'Walk along the beam'
 /** What is wrong between the line, the slider's text, its aria-valuetext and its label; or null. */
 function walkWordsDisagree({ line, text, aria, label }) {
   if (aria !== text) return `the slider reads "${text}" and is announced as "${aria}"`;
-  const place = /^You are (?:(outside the detector)|(between parts)|(inside|facing) (.+))\.$/.exec(line ?? '');
+  const place = /^You are (?:(outside the detector)|(between parts)|(inside|facing|among) (.+))\.$/.exec(line ?? '');
   if (!place) return `"${line}" does not say where the reader is`;
   const [, outside, between, how, part] = place;
   if (label === LABELS.beam) {
@@ -23,7 +23,7 @@ function walkWordsDisagree({ line, text, aria, label }) {
   if (label !== LABELS.centre) return `the slider is labelled "${label}"`;
   const said = /^[\d.,]+ m, (.+)$/.exec(text ?? '');
   if (!said) return `the slider reads "${text}"`;
-  const want = outside ?? between ?? `${how === 'inside' ? 'in' : 'facing'} ${part}`;
+  const want = outside ?? between ?? `${how === 'inside' ? 'in' : how} ${part}`;
   return said[1] === want ? null : `the slider says "${said[1]}" under the line "${line}"`;
 }
 

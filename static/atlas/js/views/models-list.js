@@ -7,7 +7,7 @@ import { ensureStyles } from './model.js';
 import { DRAWS } from '../model3d/describe.js';
 import { h } from '../model3d/layer-list.js';
 
-const LEAD = 'Turn a detector around, cut it open, and walk through it. Every one is drawn to scale.';
+const LEAD = 'Turn a detector around. Most can be cut open and walked through. Every one is drawn to scale.';
 
 // A group is named for what its models draw, not for the first use of its template: the
 // "xenon-cylinder" shape also draws crystals, cavities and shields.

@@ -886,3 +886,17 @@ One line each: where; what; evidence; size (S under an hour, M a few hours). Fro
 - Poster of a model; could state "As of the 2008 detector paper" where the year used to be (the note under the picture already says so); `export-poster.js`; S.
 - Poster of `view/sees/*`; prints the internal code (`muon.side.1`, `track.a.1`) where the page says "Made-up event number 1": use the names in CHOICES; `sees.js`; S.
 - Poster of `view/design`; the source prints as a note and "Sources" shows the fallback line: accept "Source for ...:" in SOURCE_LINE or change the note; `export-poster.js`, `design.js`; S.
+Screen review of the 3D pages (the findings not fixed in the one round; screenshots were in the
+reviewer's scratch folder, named here as evidence).
+
+- `views/model.js`, `model3d.css` (a model at 360x780, walking): the walk's slider is off the screen, below three rows of buttons; put it under the picture and hide the disabled buttons. Evidence: x-cms-phone-walkpressed.png. Size: small.
+- `views/room.js`, `model3d.css` (a room, all sizes): the ratio sentence is below the first screen and the buttons are cut by the bottom bar; say the ratio in the lead and lower the stage about 60 px. Evidence: room-cms_super-kamiokande-laptop-first.png. Size: small.
+- `model3d/scene.js` (model/antares, all sizes): the first picture is almost empty and nothing names the sea surface or the 2 km gap; label the surface, mark the depth, offer "Go to this part". Evidence: antares-laptop-first.png. Size: medium.
+- `views/models-list.js` (view/models): a gallery of 3D detectors with no picture; draw small ones for the layered models and an icon per shape for outlines. Evidence: gallery-phone-first.png. Size: large.
+- `views/models-list.js` (view/models): the filter searches the outlines only, so "cms" shows "0 of 251"; one filter over both groups with a "no match" sentence. Evidence: g-laptop-cms.png. Size: small.
+- `views/model.js`, `views/room.js` (all sizes): the button reads "Cut open" while cut; change the words with the state. Evidence: aleph-laptop-first.png. Size: small.
+- `hepgraph/atlas/models.py` or `model3d/layer-list.js` (array panels: veritas, H.E.S.S., IceCube): repeated "Positions: 1 published position" rows and a note about map projections; merge the rows, move the note to "Inputs and method". Evidence: r-h-e-s-s_icetop-phone-part.png. Size: small.
+- `hepgraph/atlas/models.py` (model/hyper-kamiokande and other upright cylinders): the panel calls the vertical size "Length" where the page says "tall"; label it "Height". Evidence: x-hyper-kamiokande-phone-panel.png. Size: small.
+- `views/model.js` startFlat (no WebGL): the lead still says "Drag to turn it". Evidence: flat-model_aleph-laptop.png. Size: small.
+- `model3d/describe.js`, `model3d/layer-list.js` (one-part models): "1 part, 1 with sourced sizes", "Parts, from the inside out" and previous/next buttons for one row. Evidence: aleph-laptop-first.png. Size: small.
+- `views/room-layout.js` subjectName (room/h-e-s-s,icetop): "IceTop (its IceTop surface stations)" repeats the name. Evidence: room-h-e-s-s_icetop-phone-p1.png. Size: small.
