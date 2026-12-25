@@ -132,6 +132,9 @@ const ROUTE = '/atlas/view/one-second';
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
     const cut = await page.locator('.os-svg').evaluate((svg) => svg.getBBox().y + svg.getBBox().height > svg.viewBox.baseVal.height);
     assert.equal(cut, false);
+    // The page scrolls inside itself, so the document's width alone would not show a wide drawing.
+    const box = await page.locator('.os-svg').boundingBox();
+    assert.ok(box.x >= 0 && box.x + box.width <= PHONE.viewport.width, JSON.stringify(box));
   });
 
   await record('accessibility: axe in both themes and on the phone', async (open) => {
