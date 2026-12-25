@@ -1,0 +1,48 @@
+{
+  "date": "2001-01",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/S0920-5632(00)00954-3, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[2001,1]]",
+  "experiment_id": null,
+  "experiment_name": "MANU (Genoa)",
+  "label": "MANU, rhenium calorimeter, Genoa (2001)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/S0920-5632(00)00954-3",
+    "journal": "Nuclear Physics B - Proceedings Supplements 91 293-296 (2001)",
+    "title": "Microcalorimeter measurements"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "26",
+      "confidence": "verified",
+      "definition": "Rhenium-187 beta decay measured in a calorimeter",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:1511.00968 (review by A. Nucciotti), section 6.4, citing this paper",
+      "panel": "direct",
+      "quote": "which translated in an upper limit mνe ≤ 26 eV at 95% C.L., or 19 eV at 90% C.L.",
+      "series": "holmium",
+      "side": "upper",
+      "unit": "eV",
+      "value": 26,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MANU 2001",
+  "slug": "manu-2001-neutrino-mass",
+  "sources": [
+    "src:plots-manu-2001"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

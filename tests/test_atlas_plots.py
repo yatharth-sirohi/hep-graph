@@ -120,7 +120,7 @@ MINIMUM = {
     "double-beta-decay": {"main": 28},
     "proton-decay": {"e-pi0": 15, "nu-kaon": 15, "mu-pi0": 11, "invisible": 9},
     "axion-coupling": {"main": 20},
-    "neutrino-mass": {"direct": 16, "cosmology": 8},
+    "neutrino-mass": {"direct": 32, "cosmology": 26},
     "muon-g-2": {"value": 12, "precision": 12},
     "higgs-mass": {"main": 14},
     "w-mass": {"main": 20, "first": 8},

@@ -1,0 +1,48 @@
+{
+  "date": "2016-07-11",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1607.03155, submission history",
+  "date_quote": "Submitted on 11 Jul 2016",
+  "experiment_id": "experiment:boss",
+  "experiment_name": null,
+  "label": "BOSS with Planck, final (2016)",
+  "paper": {
+    "arxiv": "1607.03155",
+    "doi": "10.1093/mnras/stx721",
+    "journal": null,
+    "title": "The clustering of galaxies in the completed SDSS-III Baryon Oscillation Spectroscopic Survey: cosmological analysis of the DR12 galaxy sample"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "0.16",
+      "confidence": "verified",
+      "definition": "Planck, with its lensing, and BOSS galaxies; standard cosmology",
+      "key": "summnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:1607.03155, abstract",
+      "panel": "cosmology",
+      "quote": "we find a 95% upper limit of 0.16 eV/c^2 on the neutrino mass sum",
+      "series": "surveys",
+      "side": "upper",
+      "unit": "eV",
+      "value": 0.16,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:boss-dr12-galaxy-clustering-cosmology-2016",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "BOSS 2016",
+  "slug": "boss-2016-neutrino-mass",
+  "sources": [
+    "src:c2-de-boss-dr12-cosmology-arxiv-2016"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

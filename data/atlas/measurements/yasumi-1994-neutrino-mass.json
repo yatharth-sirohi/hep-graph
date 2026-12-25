@@ -1,0 +1,48 @@
+{
+  "date": "1994-08",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0370-2693(94)90616-5, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1994,8]]",
+  "experiment_id": null,
+  "experiment_name": "KEK holmium (Yasumi)",
+  "label": "KEK holmium measurement (1994)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0370-2693(94)90616-5",
+    "journal": "Physics Letters B 334 229-233 (1994)",
+    "title": "The mass of the electron neutrino from electron capture in 163Ho"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "460",
+      "confidence": "verified",
+      "definition": "Holmium-163 electron capture",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "68% CL",
+        "method": null,
+        "value": 0.68
+      },
+      "locator": "PDG 2026, Neutrino Properties listing, ν MASS (electron based) table, row YASUMI 94; paper: Phys. Lett. B334, 229",
+      "panel": "direct",
+      "quote": "<460 68 YASUMI 94 CNTR 163 Ho decay",
+      "series": "holmium",
+      "side": "upper",
+      "unit": "eV",
+      "value": 460,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "KEK Ho 1994",
+  "slug": "yasumi-1994-neutrino-mass",
+  "sources": [
+    "src:plots-pdg-2026-electron-neutrino-mass"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

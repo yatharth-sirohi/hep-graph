@@ -1,0 +1,48 @@
+{
+  "date": "2019-12",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1140/epjc/s10052-019-7513-x, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[2019,12]]",
+  "experiment_id": "experiment:echo",
+  "experiment_name": null,
+  "label": "ECHo, first phase (2019)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1140/epjc/s10052-019-7513-x",
+    "journal": "The European Physical Journal C 79 1026 (2019)",
+    "title": "High-resolution and low-background $$^{163}$$Ho spectrum: interpretation of the resonance tails"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "150",
+      "confidence": "verified",
+      "definition": "Holmium-163 electron capture",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2509.03423, introduction, citing this paper (C. Velte et al.)",
+      "panel": "direct",
+      "quote": "set a new limit for the effective electron-neutrino mass mνe < 150 eV/c2 (95% C.L.) [27]",
+      "series": "holmium",
+      "side": "upper",
+      "unit": "eV",
+      "value": 150,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ECHo 2019",
+  "slug": "echo-2019-neutrino-mass",
+  "sources": [
+    "src:echo-2509-03423"
+  ],
+  "superseded_by": "echo-2025-neutrino-mass",
+  "type": "measurement"
+}

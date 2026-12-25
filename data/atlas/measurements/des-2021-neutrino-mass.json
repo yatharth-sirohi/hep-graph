@@ -1,0 +1,48 @@
+{
+  "date": "2021-05-28",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2105.13549, submission history",
+  "date_quote": "Submitted on 28 May 2021 (v1)",
+  "experiment_id": "experiment:des",
+  "experiment_name": null,
+  "label": "DES third year, with other data (2021)",
+  "paper": {
+    "arxiv": "2105.13549",
+    "doi": "10.1103/PhysRevD.105.023520",
+    "journal": null,
+    "title": "Dark Energy Survey Year 3 Results: Cosmological Constraints from Galaxy Clustering and Weak Lensing"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "0.13",
+      "confidence": "verified",
+      "definition": "DES Year 3 with Planck, galaxy clustering and supernovae",
+      "key": "summnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:2105.13549, abstract",
+      "panel": "cosmology",
+      "quote": "$\\sum m_ν<0.13 \\;\\mathrm{eV\\; (95\\% \\;CL)}$ in $Λ$CDM",
+      "series": "surveys",
+      "side": "upper",
+      "unit": "eV",
+      "value": 0.13,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:des-y3-3x2pt-cosmology-2021",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "DES 2021",
+  "slug": "des-2021-neutrino-mass",
+  "sources": [
+    "src:c2-de-des-y3-3x2pt-arxiv-2021"
+  ],
+  "superseded_by": "des-2026-neutrino-mass",
+  "type": "measurement"
+}

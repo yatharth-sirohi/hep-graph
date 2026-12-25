@@ -1,0 +1,49 @@
+{
+  "date": "2003-10-27",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:astro-ph/0310723, submission history",
+  "date_quote": "Submitted on 27 Oct 2003 (v1)",
+  "experiment_id": "experiment:sdss",
+  "experiment_name": null,
+  "label": "SDSS galaxy power spectrum with WMAP (2003)",
+  "paper": {
+    "arxiv": "astro-ph/0310723",
+    "doi": "10.1103/PhysRevD.69.103501",
+    "journal": "Phys.Rev.D69:103501,2004",
+    "title": "Cosmological parameters from SDSS and WMAP"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "1.7",
+      "channel": "galaxy power spectrum",
+      "confidence": "verified",
+      "definition": "WMAP with the SDSS galaxy power spectrum",
+      "key": "summnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:astro-ph/0310723, section VIII (discussion and conclusions), on cold and hot dark matter",
+      "panel": "cosmology",
+      "quote": "giving a 95% upper limit to the sum of the neutrino masses Mν < 1.7 eV",
+      "series": "surveys",
+      "side": "upper",
+      "unit": "eV",
+      "value": 1.7,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "SDSS 2003",
+  "slug": "sdss-2003-neutrino-mass",
+  "sources": [
+    "src:plots-sdss-2003"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

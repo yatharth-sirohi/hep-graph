@@ -1,0 +1,48 @@
+{
+  "date": "2004-03",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/j.nima.2003.11.273, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[2004,3]]",
+  "experiment_id": null,
+  "experiment_name": "MIBETA (Milan)",
+  "label": "MIBETA, rhenium calorimeters, Milan, final (2004)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/j.nima.2003.11.273",
+    "journal": "Nuclear Instruments and Methods in Physics Research Section A: Accelerators, Spectrometers, Detectors and Associated Equipment 520 125-131 (2004)",
+    "title": "New limits from the Milano neutrino mass experiment with thermal microcalorimeters"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "15",
+      "confidence": "verified",
+      "definition": "Rhenium-187 beta decay measured in calorimeters",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1511.00968 (review by A. Nucciotti of the same group), section 6.5",
+      "panel": "direct",
+      "quote": "which translates in an upper limit mνe ≤ 15 eV at 90% C.L.",
+      "series": "holmium",
+      "side": "upper",
+      "unit": "eV",
+      "value": 15,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MIBETA 2004",
+  "slug": "mibeta-2004-neutrino-mass",
+  "sources": [
+    "src:plots-manu-2001"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

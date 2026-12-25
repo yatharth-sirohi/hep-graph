@@ -1,0 +1,48 @@
+{
+  "date": "1995-07-30",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1142/S0217751X95001340, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1995,7,30]]",
+  "experiment_id": null,
+  "experiment_name": "Beijing (Ching)",
+  "label": "Beijing tritium experiment (1995)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1142/S0217751X95001340",
+    "journal": "International Journal of Modern Physics A 10 2841-2849 (1995)",
+    "title": "A POSSIBLE EXPLANATION OF THE NEGATIVE VALUES OF $m_{\\nu _c }^2 $ OBTAINED FROM THE β SPECTRUM SHAPE ANALYSES"
+  },
+  "plot": "neutrino-mass",
+  "points": [
+    {
+      "as_written": "12.4",
+      "confidence": "verified",
+      "definition": "Effective electron-neutrino mass from tritium beta decay; the listing says it repeats a 1993 result",
+      "key": "mnu",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "PDG 2026, Neutrino Properties listing, ν MASS (electron based) table, row CHING 95 (sixth value of the column); paper: Int. J. Mod. Phys. A10, 2841",
+      "panel": "direct",
+      "quote": "< 4.35 < 12.4 < 92 ... 12 BELESEV 95 13 CHING 95 14 HIDDEMANN 95",
+      "series": "spectrometer",
+      "side": "upper",
+      "unit": "eV",
+      "value": 12.4,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Beijing 1995",
+  "slug": "ching-1995-neutrino-mass",
+  "sources": [
+    "src:plots-pdg-2026-electron-neutrino-mass"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
