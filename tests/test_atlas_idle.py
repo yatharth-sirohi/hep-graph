@@ -164,3 +164,14 @@ def test_the_app_rests_the_globe_under_every_view_and_map_from_the_first_moment(
     assert 0 < app.index("globeApi.setPaused(coversGlobe(state.get().entity));", made) < app.index("globeApi.ready();", made)
     assert "globeApi?.setPaused(coversGlobe(current.entity));" in app
     assert app.count("setPaused(") == 2
+
+
+def test_the_librarys_stray_tickers_are_never_started():
+    # globe.gl starts four frame tickers as its file is read, for instances it throws away, and
+    # never stops them. Frames asked for by that script while it is being read are not granted;
+    # only that script, and only while it runs.
+    app = (JS / "app.js").read_text(encoding="utf-8")
+    assert "await loadVendorScript('/atlas/vendor/globe.gl.min.js', { dropFrames: true });" in app
+    assert "(document.currentScript === script ? 0 : request.call(window, callback))" in app
+    loader = app[app.index("function loadVendorScript("):app.index("function setNotice(")]
+    assert loader.count("restore();") == 2, "the page's own requestAnimationFrame is put back on load and on error"

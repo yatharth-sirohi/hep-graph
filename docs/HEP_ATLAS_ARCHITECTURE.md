@@ -265,6 +265,43 @@ with its reason and research backlog, never as an invented circle. A failed
 bundle fetch renders an error with a retry, never an empty map, because a
 campus with no structures on it reads as a claim.
 
+### 6c. When the globe draws
+
+globe.gl draws the whole scene on every animation frame for as long as its
+loop runs, whether or not anything moved. On a machine without a graphics
+card that is most of a core, and it went on while a plot or an activity
+covered the globe. `createDrawSchedule` in `static/atlas/js/globe.js` keeps
+the loop for the times there is something to draw:
+
+- never while a full-page view or a local map holds the stage (`app.js`
+  calls `setPaused` for every view and map route, and before the globe's
+  first frame when a link opens straight onto one), and never while the tab
+  is hidden;
+- for `REST_AFTER_MS` (2 s, longer than the library's own transitions) after
+  the last change. A change is any call that hands the globe something (data,
+  a camera position, a size, an offset: every setter of the globe object is
+  wrapped), any camera movement (a drag's coast, a flight), any input on the
+  stage (pointer down or move, wheel, touch, key, focus), a caption pass;
+- for as long as something moves by itself: the opening auto-rotation, which
+  runs until the reader first touches the globe, and a flowing beam in view
+  (`beamFlowInView`: an end on the near side and the arc's box on the stage).
+
+Waking loses no input: OrbitControls takes pointer, wheel and touch events in
+its own listeners, loop or no loop, and applies them on the next frame, which
+the wake-up asks for in the same task as the event. New code that changes
+what the globe shows through a setter of the globe object needs nothing more;
+code that changes it another way calls `drawSchedule.wake()`.
+`tests/test_atlas_idle.py` drives the schedule with its own clock;
+`tests/browser_atlas_idle.cjs` counts frames in the page.
+
+The library also starts four frame tickers as its file is read, for
+throw-away instances it makes to list its settings, and never stops them:
+four callbacks on every animation frame for as long as the page lives.
+`loadVendorScript(..., { dropFrames: true })` in `app.js` does not grant an
+animation frame that the script asks for while it is itself being read, so
+those tickers never start. With both in place a page left alone asks for no
+animation frame at all.
+
 ## 6a. Clustering, semantic zoom and filters
 
 `static/atlas/js/globe.js` rebuilds the globe's marker/arc layer only on

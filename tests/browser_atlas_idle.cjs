@@ -14,7 +14,8 @@ const LAPTOP = { width: 1440, height: 900 };
 const WINDOW_MS = 3000;
 // The stated numbers. Over a view, in a hidden tab and at rest the globe draws no frame at all.
 // The page itself may still ask for a frame now and then (a focus ring, a late layout): at most
-// this many requestAnimationFrame callbacks in WINDOW_MS, where an idle loop would make 30 to 180.
+// this many requestAnimationFrame callbacks in WINDOW_MS, where one loop left running makes 30 to
+// 180 and the library's own four stray tickers made 700.
 const REST_GLOBE_FRAMES = 0;
 const REST_PAGE_FRAMES = 6;
 const PLOT = "/atlas/view/plot/higgs-mass";
@@ -105,12 +106,13 @@ function counters() {
     const from = (await frames(page)).globe;
     await page.waitForFunction(([start, n]) => window.__frames.globe >= start + n, [from, more], { timeout: 60000 });
   }
-  /** Waits until the globe has stopped drawing by itself: no frame of it in a whole second. */
+  /** Waits until the globe has stopped its drawing loop by itself (globe.js says so; the frames are
+   * then counted by whoever asked). */
   async function rests(page, what = "the globe") {
-    for (let turn = 0; turn < 45; turn += 1) {
-      if ((await during(page, 1000)).globe === 0) return;
-    }
-    assert.fail(`${what} never came to rest: it drew in every one of 45 seconds`);
+    await page.waitForFunction(() => {
+      const globe = document.getElementById("globe-container").atlasGlobe;
+      return !!globe && typeof globe.isDrawing === "function" && globe.isDrawing() === false;
+    }, null, { timeout: 60000 }).catch(() => assert.fail(`${what} never came to rest: its loop was still running after 60 s`));
   }
   /** Opens an Atlas address without loading the page again, as a link in the page does. */
   async function follow(page, route) {
@@ -141,22 +143,36 @@ function counters() {
     }
     return out;
   });
-  /** Drags the globe `dx` px from the middle of the stage and waits for it to come to rest; returns
-   * how far the markers that stayed in sight moved (the median, px). */
+  /** The median shift, in px, of the markers that are in both sets of places. */
+  function shift(from, to) {
+    const moved = Object.keys(from).filter((id) => id in to).map((id) => to[id] - from[id]).sort((a, b) => a - b);
+    assert.ok(moved.length >= 3, `markers to judge the movement by: ${moved.length}`);
+    return moved[Math.floor(moved.length / 2)];
+  }
+  /** Drags the globe `dx` px sideways, from a point of the stage with no marker on it, and waits for
+   * it to come to rest; returns where the markers then are. */
   async function drag(page, dx) {
-    const box = await page.locator("#globe-container canvas").boundingBox();
-    const [x, y] = [box.x + box.width / 2, box.y + box.height * 0.3];
-    const before = await places(page);
+    const at = await page.evaluate(() => {
+      const canvas = document.querySelector("#globe-container canvas");
+      const box = canvas.getBoundingClientRect();
+      for (const fy of [0.5, 0.58, 0.42, 0.66, 0.34, 0.74]) {
+        for (const fx of [0.5, 0.46, 0.54, 0.42, 0.58, 0.38, 0.62]) {
+          const [x, y] = [Math.round(box.left + box.width * fx), Math.round(box.top + box.height * fy)];
+          if (document.elementFromPoint(x, y) === canvas) return [x, y];
+        }
+      }
+      return null;
+    });
+    assert.ok(at, "a point of the globe with no marker on it, to drag from");
+    const [x, y] = at;
     await page.mouse.move(x, y);
     await page.mouse.down();
     await page.mouse.move(x + dx / 2, y, { steps: 4 });
     await page.mouse.move(x + dx, y, { steps: 4 });
     await page.mouse.up();
+    await page.mouse.move(x + dx, y + 1);
     await rests(page, "the globe after a drag");
-    const after = await places(page);
-    const moved = Object.keys(before).filter((id) => id in after).map((id) => after[id] - before[id]).sort((a, b) => a - b);
-    assert.ok(moved.length >= 3, `markers to judge the drag by: ${moved.length}`);
-    return moved[Math.floor(moved.length / 2)];
+    return places(page);
   }
   async function hideTab(page, hidden) {
     // A headless page is never really hidden: it is told that it is, as a tab in the background is.
@@ -204,14 +220,15 @@ function counters() {
       assert.deepEqual(await fit(page), size, `after ${name}: the picture fills the stage as before`);
       assert.ok(Object.keys(await places(page)).length >= 3, `after ${name}: the markers are placed`);
     }
-    // Live: the same drag moves it as far now, and again once it has come to rest (the first frame of
-    // a drag that wakes the globe is not lost).
-    const awake = await drag(page, 160);
-    assert.ok(Math.abs(awake) > 40, `a drag of 160 px moved the markers ${awake} px`);
+    // Live: a drag turns it. The same drag back, begun while the globe is at rest, puts every marker
+    // back where it was: no part of a drag that has to wake the globe is lost.
     await rests(page);
+    const before = await places(page);
+    const turned = await drag(page, 120);
+    assert.ok(Math.abs(shift(before, turned)) > 30, `a drag of 120 px moved the markers ${shift(before, turned)} px`);
     assert.equal((await during(page)).globe, REST_GLOBE_FRAMES, "at rest again after the drag");
-    const woken = await drag(page, -160);
-    assert.ok(Math.abs(woken + awake) <= Math.max(6, Math.abs(awake) * 0.15), `a drag at rest moved it ${woken} px, the same drag while it drew ${awake} px`);
+    const back = await drag(page, -120);
+    assert.ok(Math.abs(shift(before, back)) <= 2, `dragged back from rest, the markers are ${shift(before, back)} px from where they were`);
   });
 
   await record("idle: a hidden tab draws nothing, and the globe is live when the tab is shown again", async () => {
@@ -274,11 +291,17 @@ function counters() {
     await page.mouse.click(box.x + box.width / 2, box.y + box.height * 0.75);
     await rests(page, "the globe after the first touch");
     assert.equal((await during(page)).globe, REST_GLOBE_FRAMES, "touched once, nothing flowing in view");
-    // A running beam in view flows, so the globe goes on drawing for as long as it is there.
-    await follow(page, "/atlas/beamline/numi");
+    // A running beam in view flows, so the globe goes on drawing for as long as it is there. (Which
+    // beams run is the data's business: the first one whose label is not marked quiet.)
+    const running = await page.evaluate(() => {
+      const pill = document.querySelector("#globe-container .atlas-beam-label:not(.is-quiet) .bl-pill");
+      if (pill) pill.click();
+      return pill ? pill.getAttribute("aria-label") : null;
+    });
+    assert.ok(running, "a running beam on the globe in the build's year, to test the flow with");
     await page.locator("#detail-panel h2").waitFor();
     await page.waitForTimeout(5000); // the flight (1 s) and more than two rest times
-    await draws(page, 3);
+    await draws(page, 3).catch(() => assert.fail(`the globe stopped drawing with a flowing beam in view (${running})`));
     // Away from it (CERN: nothing flows there) it rests again.
     await follow(page, "/atlas/facility/cern");
     await rests(page, "the globe away from the beam");
@@ -290,17 +313,17 @@ function counters() {
     const first = await frames(page);
     assert.equal(first.globe, 0, "frames of the globe since the page was opened on a plot");
     assert.equal((await during(page, 1500)).globe, 0);
-    await page.locator("#view-back").click();
+    await page.locator("#view-back").click(); // to the plot's topic, beside the globe
     await onGlobe(page);
+    await page.waitForFunction(() => window.__frames.globe >= 2, null, { timeout: 60000 });
     await page.locator(".atlas-marker").first().waitFor({ state: "attached", timeout: 60000 });
-    await draws(page);
     await rests(page);
     const size = await fit(page);
     assert.deepEqual(size.canvas, size.stage, "the picture fills the stage it was never drawn on before");
     const shown = await places(page);
     assert.ok(Object.keys(shown).length >= 3, `markers placed on the stage: ${Object.keys(shown).length}`);
     assert.ok(Object.values(shown).every((x) => x >= 0 && x <= LAPTOP.width), "and inside the window");
-    assert.ok(Math.abs(await drag(page, 160)) > 40, "and it follows a drag");
+    assert.ok(Math.abs(shift(shown, await drag(page, 120))) > 30, "and it follows a drag");
   });
 
   await record("idle: in and out of a view ten times fast, and a resize under a view: the globe comes back live at the new size", async () => {
@@ -332,13 +355,13 @@ function counters() {
     size = await fit(page);
     assert.deepEqual(size.canvas, size.stage, "the picture fills the stage of the resized window");
     assert.ok(size.stage[0] < 1100 + 1 && size.stage[0] > 300, `the stage is the new window's: ${size.stage}`);
-    // Play on the timeline: every year it steps to is drawn.
+    assert.ok(Math.abs(shift(await places(page), await drag(page, 120))) > 30, "and it follows a drag");
+    // Play on the timeline, from rest: the years it steps through are drawn, and it rests when stopped.
     const from = (await frames(page)).globe;
     await page.locator("#timeline-play").click();
     await page.waitForFunction((start) => window.__frames.globe > start + 3, from, { timeout: 60000 });
     await page.locator("#timeline-play").click();
     await rests(page, "the globe after Play is stopped");
-    assert.ok(Math.abs(await drag(page, 160)) > 40, "and it follows a drag");
   });
 
   await record("no console errors", async () => assert.deepEqual(errors, []));

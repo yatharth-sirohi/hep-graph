@@ -67,12 +67,23 @@ if (els.retryBtn) {
   els.retryBtn.addEventListener('click', () => window.location.reload());
 }
 
-function loadVendorScript(src) {
+/** Loads a vendored script. `dropFrames`: an animation frame the script asks for while it
+ * is itself being read is not granted. globe.gl makes throw-away copies of its layers as
+ * its file is read (to list their settings) and each starts a frame ticker that nothing
+ * ever stops: four callbacks on every animation frame for as long as the page lives, with
+ * nothing to do. The globe that is drawn is made later and is not touched by this. */
+function loadVendorScript(src, { dropFrames = false } = {}) {
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.src = src;
-    script.onload = resolve;
-    script.onerror = () => reject(new Error(`Failed to load ${src}`));
+    let restore = () => {};
+    if (dropFrames) {
+      const request = window.requestAnimationFrame;
+      window.requestAnimationFrame = (callback) => (document.currentScript === script ? 0 : request.call(window, callback));
+      restore = () => { window.requestAnimationFrame = request; };
+    }
+    script.onload = () => { restore(); resolve(); };
+    script.onerror = () => { restore(); reject(new Error(`Failed to load ${src}`)); };
     document.head.appendChild(script);
   });
 }
@@ -418,7 +429,7 @@ async function main() {
 
   if (hasGL2) {
     try {
-      if (!window.Globe) await loadVendorScript('/atlas/vendor/globe.gl.min.js');
+      if (!window.Globe) await loadVendorScript('/atlas/vendor/globe.gl.min.js', { dropFrames: true });
       globeApi = globeModule.createGlobe(els.globeContainer, {
         atlas,
         index,
