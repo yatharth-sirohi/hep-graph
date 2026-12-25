@@ -983,6 +983,15 @@ copy, so that one unmirrored part can end at both: ATLAS's inner barrel muon
 layer stops at the two inner end-cap wheels. The named layer must be mirrored
 (`model-bound` otherwise), and only z faces take the sign.
 
+**A61. CP phase or mass ordering: the numbers of T2K and NOvA (2026-12-25).**
+`data/atlas/models/cp-counts.json` has `type: "cp_counts_facts"`: the sourced
+`facts` of `views/cp-counts-model.js` (baselines, beam peak energies, rock
+densities, exposures, oscillation parameters of each paper, predicted, observed
+and background counts, and four constants) and `references`, the citation of
+each source id used. `models.py` requires exactly its keys and checks them with
+the layer models' rules for sourced values; NOvA's signal and background must
+add to its best-fit count. It is not a detector model either.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human
