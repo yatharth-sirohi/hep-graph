@@ -39,7 +39,17 @@
   "hepdata": null,
   "id": "result:emc-effect-1983",
   "key_value": null,
-  "key_value_text": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:1405.1270, section 1",
+    "note": "As a review describes the experiment.",
+    "quote": "In the original experiment 120-280 GeV muons were scattered from an iron target and then compared to deuterium data.",
+    "sources": [
+      "src:lm-emc-effect-review-2014"
+    ],
+    "value": "Muons of 120 to 280 GeV scattered from iron and compared with deuterium",
+    "verified_at": "2026-12-22"
+  },
   "links": {
     "website": null
   },
@@ -79,7 +89,8 @@
   "sources": [
     "src:lm-emc-iron-deuterium-1983",
     "src:lm-emc-history-2019",
-    "src:lm-cern-be-ea-giants-north-area"
+    "src:lm-cern-be-ea-giants-north-area",
+    "src:lm-emc-effect-review-2014"
   ],
   "status": "completed",
   "summary": {

@@ -39,7 +39,17 @@
   "hepdata": null,
   "id": "result:nmc-gottfried-sum-1991",
   "key_value": null,
-  "key_value_text": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:hep-ph/9702367, section 1, on the NMC result of 1991",
+    "note": "As a review quotes the letter, whose own page could not be opened.",
+    "quote": "the integral IG became 0.240±0.016, which is approximately 28% smaller than the Gottfried sum",
+    "sources": [
+      "src:lm-kumano-antiquark-review-1997"
+    ],
+    "value": "0.240 ± 0.016, about 28% below the Gottfried sum rule",
+    "verified_at": "2026-12-22"
+  },
   "links": {
     "website": null
   },
@@ -79,7 +89,8 @@
   "sources": [
     "src:lm-nmc-gottfried-sum-1991",
     "src:lm-cern-be-ea-giants-north-area",
-    "src:lm-dis-unpolarised-review-1997"
+    "src:lm-dis-unpolarised-review-1997",
+    "src:lm-kumano-antiquark-review-1997"
   ],
   "status": "completed",
   "summary": {

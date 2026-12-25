@@ -54,6 +54,11 @@ trex-dm-argon37-calibration-2025 trex-dm-background-assessment-2018
 veritas-crab-pulsar-above-100gev-2011 wa98-direct-photons-central-pb-pb-2000
 xenon10-spin-dependent-2008 zeplin-i-first-limits-2005 zeplin-ii-inelastic-dark-matter-2009
 zeplin-ii-spin-dependent-2007 zeplin-iii-inelastic-dark-matter-2010 zeplin-iii-spin-dependent-2009
+bcdms-proton-structure-functions-1989 cplear-time-reversal-violation-1998
+crystal-barrel-scalar-mesons-1997 e791-scalar-resonance-sigma-2000 emc-effect-1983
+emc-proton-spin-1988 focus-d0-lifetime-difference-2000 gw170817-high-energy-neutrino-search-2017
+gw170817-multi-messenger-observation-2017 kagra-geo-first-joint-observing-run-2022
+ligo-gw150914-black-hole-merger-2016 nmc-gottfried-sum-1991 selex-doubly-charmed-baryon-2002
 """.split()
 
 # What is left has no single number in the claim or the abstract that was read, or could not be read.
