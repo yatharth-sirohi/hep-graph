@@ -485,6 +485,7 @@ export async function mount(ctx) {
     layout: 'column',
     notes: [
       `Simplified model, not KATRIN data. Mass squared ${fixed(now.massSquared, 2)} eV\u00b2, ${fixed(now.days, 0)} days; fit ${fixed(now.bestFit, 2)} \u00b1 ${fixed(now.error, 2)} eV\u00b2.`,
+      'Solid: your mass, and Lokhov\u2013Tkachov. Dashed: zero mass, and Feldman\u2013Cousins. Diamonds: KATRIN\u2019s printed limits.',
       'Published figures from KATRIN, arXiv:2406.13516.',
     ],
   }));
