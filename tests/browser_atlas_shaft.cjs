@@ -208,7 +208,9 @@ const PHONE = { viewport: { width: 360, height: 780 }, hasTouch: true, isMobile:
       return {
         scroller: [scroller.top, scroller.bottom], reading: of('#sh-reading').top, cage: of('.sh-cage').bottom,
         wide: document.querySelector('.view-host').scrollWidth - document.querySelector('.view-host').clientWidth,
-        small: [...document.querySelectorAll('.sh-root button, .sh-root select, .sh-root input')]
+        // The ride's controls. A glossary term is a word in a sentence (its tap target is enlarged
+        // without taking room, classroom.css), not a control.
+        small: [...document.querySelectorAll('.sh-root button:not(.gloss-term), .sh-root select, .sh-root input')]
           .filter((el) => el.getBoundingClientRect().height < 44).map((el) => el.id),
       };
     });
