@@ -1,0 +1,85 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cdms-i-exclusion-limits-2002"
+    ],
+    "text": "CDMS I at the Stanford Underground Facility: the layered shield, nearly a cube, round the cold detectors."
+  },
+  "detector_id": "detector:cdms-i",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the shield"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 m",
+          "locator": "arXiv:astro-ph/0203500, section II",
+          "note": "One size is printed for a nearly cubic shield; it is used for all three sides.",
+          "quote": "The experiment consists of a 2-meter, nearly cubic, layered shield (with an active-scintillator muon veto) surrounding a cold volume which houses the Ge and Si detectors.",
+          "sources": [
+            "src:cdms-i-exclusion-limits-2002"
+          ],
+          "unit": "m",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 m",
+          "locator": "arXiv:astro-ph/0203500, section II",
+          "note": "One size is printed for a nearly cubic shield; it is used for all three sides.",
+          "quote": "The experiment consists of a 2-meter, nearly cubic, layered shield (with an active-scintillator muon veto) surrounding a cold volume which houses the Ge and Si detectors.",
+          "sources": [
+            "src:cdms-i-exclusion-limits-2002"
+          ],
+          "unit": "m",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2 m",
+          "locator": "arXiv:astro-ph/0203500, section II",
+          "note": "One size is printed for a nearly cubic shield; it is used for all three sides.",
+          "quote": "The experiment consists of a 2-meter, nearly cubic, layered shield (with an active-scintillator muon veto) surrounding a cold volume which houses the Ge and Si detectors.",
+          "sources": [
+            "src:cdms-i-exclusion-limits-2002"
+          ],
+          "unit": "m",
+          "value": 2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "shield",
+      "name": "Layered shield with muon veto",
+      "role": "shielding",
+      "shape": "box",
+      "what": "Layers that keep radiation and cosmic-ray particles away from the cold crystals inside."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Cold volume, germanium and silicon detectors",
+      "reason": "They are inside the shield; this outline shows the shield only."
+    },
+    {
+      "name": "Dilution refrigerator and its stems",
+      "reason": "This outline shows the shield only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "cdms-i",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

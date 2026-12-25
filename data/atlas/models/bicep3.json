@@ -1,0 +1,47 @@
+{
+  "configuration": {
+    "sources": [
+      "src:bicep3-receiver-paper-2021"
+    ],
+    "text": "The BICEP3 receiver at the South Pole: the outermost vacuum jacket of its cryostat, drawn upright. The telescope tilts when it observes."
+  },
+  "detector_id": "detector:bicep3",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the vacuum jacket"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "cryostat_width"
+        },
+        "length": {
+          "from_spec": "cryostat_height"
+        }
+      },
+      "id": "vacuum-jacket",
+      "name": "Receiver vacuum jacket",
+      "role": "cryostat",
+      "shape": "tube",
+      "what": "The outer aluminium case that keeps a vacuum round the cold lenses and light sensors."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Forebaffle, ground shield and telescope mount",
+      "reason": "This outline shows the cryostat only."
+    },
+    {
+      "name": "Pulse tube cooler extension",
+      "reason": "The printed sizes leave it out."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "bicep3",
+  "template": "water-tank",
+  "type": "detector_model"
+}

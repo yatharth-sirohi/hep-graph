@@ -48,6 +48,36 @@
     "src:cdex-50-projected-sensitivity-2024"
   ],
   "specs": {
+    "tank_diameter": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "13 m",
+      "locator": "arXiv:2309.01843, section II C (cryostat and shielding)",
+      "note": "The liquid nitrogen inside the cryostat, nearly a cylinder.",
+      "quote": "The shape of the LN2 inside the cryostat nearly represents a cylinder with a diameter of 13 m and length of 13 m.",
+      "sources": [
+        "src:cdex-50-projected-sensitivity-2024"
+      ],
+      "unit": "m",
+      "value": 13,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "13 m",
+      "locator": "arXiv:2309.01843, section II C (cryostat and shielding)",
+      "note": "The liquid nitrogen inside the cryostat, nearly a cylinder.",
+      "quote": "The shape of the LN2 inside the cryostat nearly represents a cylinder with a diameter of 13 m and length of 13 m.",
+      "sources": [
+        "src:cdex-50-projected-sensitivity-2024"
+      ],
+      "unit": "m",
+      "value": 13,
+      "verified_at": "2026-12-22"
+    },
     "target_mass": {
       "approx": false,
       "confidence": "verified",

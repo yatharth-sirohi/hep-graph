@@ -1,0 +1,71 @@
+{
+  "configuration": {
+    "sources": [
+      "src:c2-cmb-class-overview"
+    ],
+    "text": "One part, not the whole detector: one reflector, about 1.5 m across, of one of the four CLASS telescopes. Its place and tilt are not shown."
+  },
+  "detector_id": "detector:class",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the reflector, on the ground"
+  },
+  "layers": [
+    {
+      "dims": {
+        "unit_d": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "1.5 m",
+          "locator": "arXiv:1408.4788, section 6 (optics)",
+          "note": "Diameter of each primary and secondary reflector.",
+          "quote": "Primary and secondary reflectors, each approximately 1.5 m in diameter, re-image the VPM onto a 4K cold aperture stop inside the receiver.",
+          "sources": [
+            "src:c2-cmb-class-overview"
+          ],
+          "unit": "m",
+          "value": 1.5,
+          "verified_at": "2026-12-22"
+        },
+        "units": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "1",
+          "locator": "arXiv:1408.4788, section 6 (optics)",
+          "note": "One reflector is drawn.",
+          "quote": "Primary and secondary reflectors, each approximately 1.5 m in diameter, re-image the VPM onto a 4K cold aperture stop inside the receiver.",
+          "sources": [
+            "src:c2-cmb-class-overview"
+          ],
+          "unit": "",
+          "value": 1,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "reflector",
+      "name": "One reflector",
+      "role": "support",
+      "shape": "surface_array",
+      "unit_word": "reflectors",
+      "what": "A mirror that helps bring microwaves from the sky into the cold receiver."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The other reflectors, receivers and mounts",
+      "reason": "Their places and overall sizes are not sourced."
+    },
+    {
+      "name": "The other three telescopes",
+      "reason": "The spacing of the four telescopes is not sourced."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "class",
+  "template": "surface-array",
+  "type": "detector_model"
+}
