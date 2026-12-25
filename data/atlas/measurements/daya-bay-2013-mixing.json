@@ -35,6 +35,28 @@
       "unit": "",
       "value": 0.09,
       "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "2.59",
+      "confidence": "verified",
+      "definition": "|Δm²ee|, a reactor average of Δm²₃₁ and Δm²₃₂",
+      "key": "dm2",
+      "kind": "value",
+      "locator": "arXiv:1310.6732, abstract",
+      "panel": "dm2-32",
+      "quote": "$|Δm^{2}_{ee}|= (2.59_{-0.20}^{+0.19}) \\times 10^{-3}\\ {\\rm eV}^2 $",
+      "series": "reactor",
+      "uncertainties": [
+        {
+          "as_written": "_{-0.20}^{+0.19}",
+          "minus": 0.2,
+          "plus": 0.19,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.59,
+      "verified_at": "2026-12-22"
     }
   ],
   "result_id": null,

@@ -1,0 +1,65 @@
+{
+  "date": "2006-04-05",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0604011, submission history",
+  "date_quote": "Submitted on 5 Apr 2006 (v1)",
+  "experiment_id": "experiment:super-kamiokande",
+  "experiment_name": null,
+  "label": "Super-Kamiokande-I, three-flavour analysis (2006)",
+  "paper": {
+    "arxiv": "hep-ex/0604011",
+    "doi": "10.1103/PhysRevD.74.032002",
+    "journal": "Phys.Rev.D74:032002,2006",
+    "title": "Three flavor neutrino oscillation analysis of atmospheric neutrinos in Super-Kamiokande"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": [
+        "0.37",
+        "0.65"
+      ],
+      "confidence": "verified",
+      "definition": "90% range, normal hierarchy, SK-I data, θ13 free",
+      "hi": 0.65,
+      "key": "theta23",
+      "kind": "interval",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "lo": 0.37,
+      "locator": "arXiv:hep-ex/0604011, abstract",
+      "panel": "theta23",
+      "quote": "angles are constrained to $\\sin^2θ_{13} < 0.14$ and $0.37 < \\sin^2θ_{23} < 0.65$ for the normal mass hierarchy",
+      "series": "sk-k2k",
+      "unit": "",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "definition": "90% limit, normal hierarchy, SK-I data",
+      "draw": false,
+      "key": "theta13",
+      "kind": "limit",
+      "locator": "arXiv:hep-ex/0604011, abstract",
+      "panel": "theta13",
+      "quote": "angles are constrained to $\\sin^2θ_{13} < 0.14$ and $0.37 < \\sin^2θ_{23} < 0.65$ for the normal mass hierarchy",
+      "series": "other",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "The paper gives sin²θ₁₃, not the sin²2θ₁₃ of this axis, so it is listed here and not drawn."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Super-K 2006",
+  "slug": "sk-2006-mixing",
+  "sources": [
+    "src:plots-sk-2006"
+  ],
+  "superseded_by": "sk-2010-mixing",
+  "type": "measurement"
+}

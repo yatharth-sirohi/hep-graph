@@ -1,0 +1,76 @@
+{
+  "date": "2015-10-29",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1510.08937, submission history",
+  "date_quote": "Submitted on 29 Oct 2015 (v1)",
+  "experiment_id": "experiment:double-chooz",
+  "experiment_name": null,
+  "label": "Double Chooz, hydrogen capture, 462.72 days (2015)",
+  "paper": {
+    "arxiv": "1510.08937",
+    "doi": "10.1007/JHEP01(2016)163",
+    "journal": "JHEP 01 (2016) 163",
+    "title": "Measurement of $\\theta_{13}$ in Double Chooz using neutron captures on hydrogen with novel background rejection techniques"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "0.095",
+      "channel": "hydrogen",
+      "confidence": "verified",
+      "definition": "Neutron capture on hydrogen only, rate against reactor power",
+      "key": "theta13-h",
+      "kind": "value",
+      "locator": "arXiv:1510.08937, abstract",
+      "panel": "theta13",
+      "quote": "A value of $\\sin^{2}2θ_{13} = 0.095^{+0.038}_{-0.039}$(stat+syst) is obtained from a fit to the observed event rate as a function of the reactor power",
+      "series": "double-chooz",
+      "tag": "hydrogen only",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.038}_{-0.039}",
+          "minus": 0.039,
+          "plus": 0.038,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.095,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.088",
+      "channel": "rate modulation",
+      "confidence": "verified",
+      "definition": "Hydrogen and gadolinium fitted together, rate against reactor power",
+      "key": "theta13",
+      "kind": "value",
+      "locator": "arXiv:1510.08937, abstract",
+      "panel": "theta13",
+      "quote": "A simultaneous fit of the hydrogen capture events and of the gadolinium capture events yields a measurement of $\\sin^{2}2θ_{13} = 0.088\\pm0.033$(stat+syst)",
+      "series": "double-chooz",
+      "tag": "with gadolinium",
+      "uncertainties": [
+        {
+          "as_written": "0.033",
+          "minus": 0.033,
+          "plus": 0.033,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.088,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Double Chooz 2015",
+  "slug": "double-chooz-2015-mixing",
+  "sources": [
+    "src:plots-double-chooz-2015"
+  ],
+  "superseded_by": "double-chooz-2019-mixing",
+  "type": "measurement"
+}

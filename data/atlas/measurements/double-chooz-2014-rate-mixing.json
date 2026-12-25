@@ -1,0 +1,58 @@
+{
+  "date": "2014-01-23",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1401.5981, submission history",
+  "date_quote": "Submitted on 23 Jan 2014 (v1)",
+  "experiment_id": "experiment:double-chooz",
+  "experiment_name": null,
+  "label": "Double Chooz, reactor rate modulation (2014)",
+  "paper": {
+    "arxiv": "1401.5981",
+    "doi": "10.1016/j.physletb.2014.04.045",
+    "journal": "Phys.Lett. B735 (2014) 51-56",
+    "title": "Background-independent measurement of $\\theta_{13}$ in Double Chooz"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "0.102",
+      "channel": "rate modulation",
+      "confidence": "verified",
+      "definition": "Rate against reactor power, gadolinium and hydrogen, background not modelled",
+      "key": "theta13",
+      "kind": "value",
+      "locator": "arXiv:1401.5981, abstract",
+      "panel": "theta13",
+      "quote": "neutron captures on both Gd and H, whose combination yields $\\sin^2(2θ_{13})=$ 0.102 $\\pm$ 0.028(stat.) $\\pm$ 0.033(syst.)",
+      "series": "double-chooz",
+      "tag": "rate only",
+      "uncertainties": [
+        {
+          "as_written": "0.028",
+          "minus": 0.028,
+          "plus": 0.028,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.033",
+          "minus": 0.033,
+          "plus": 0.033,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.102,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Double Chooz 2014 rate",
+  "slug": "double-chooz-2014-rate-mixing",
+  "sources": [
+    "src:plots-double-chooz-2014-2"
+  ],
+  "superseded_by": "double-chooz-2015-mixing",
+  "type": "measurement"
+}

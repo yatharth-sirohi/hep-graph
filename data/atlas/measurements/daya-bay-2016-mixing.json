@@ -40,6 +40,34 @@
       "unit": "",
       "value": 0.0841,
       "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "2.45",
+      "confidence": "verified",
+      "definition": "Δm²₃₂, normal ordering",
+      "key": "dm2",
+      "kind": "value",
+      "locator": "arXiv:1610.04802, abstract",
+      "panel": "dm2-32",
+      "quote": "$Δm^2_{32}=(2.45 \\pm 0.06(\\mathrm{stat.}) \\pm 0.06(\\mathrm{syst.})) \\times 10^{-3}\\ {\\rm eV}^2$ assuming the normal neutrino mass hierarchy",
+      "series": "reactor",
+      "uncertainties": [
+        {
+          "as_written": "0.06",
+          "minus": 0.06,
+          "plus": 0.06,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.06",
+          "minus": 0.06,
+          "plus": 0.06,
+          "type": "syst"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.45,
+      "verified_at": "2026-12-22"
     }
   ],
   "result_id": null,
