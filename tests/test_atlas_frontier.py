@@ -12,6 +12,7 @@ import csv
 import io
 import json
 import math
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -57,14 +58,14 @@ def test_every_goal_has_a_quote_a_year_and_a_confidence_level_or_not_stated(atla
     for goal in _goals():
         assert goal["quote"] and goal["locator"] and goal["sources"], goal["id"]
         assert 1990 <= goal["year"] <= 2026 and goal["assumes"]
-        assert goal["level"] == "not stated" or 0 < goal["level"] < 1
+        assert goal["level"] in ("not stated", "3σ") or 0 < goal["level"] < 1
         assert goal["on_scale"] or goal["why_off"]
         assert all(atlas.get(s) for s in goal["sources"]), goal["id"]
 
 
 @pytest.mark.parametrize("field, value, rule", [
     ("quote", "", "model-quote"), ("year", None, "model-dimension"), ("level", None, "model-quote"),
-    ("level", 0.95, "model-quote"), ("value", 9.9e28, "model-quote"), ("locator", "", "model-quote"),
+    ("level", 0.95, "model-quote"), ("level", "3σ", "model-quote"), ("level_quote", "at 90% CL", "model-quote"), ("value", 9.9e28, "model-quote"), ("locator", "", "model-quote"),
     ("why_off", "a reason on a goal that is on the scale", "model-type"),
 ])
 def test_the_validator_refuses_a_broken_goal(atlas, field, value, rule) -> None:
@@ -118,6 +119,17 @@ def test_todays_best_is_the_atlas_s_own(atlas, bundle) -> None:
     dm21 = next(p for p in juno["points"] if p["panel"] == "dm2-21")
     assert _question(bundle, "osc-dm21")["best"]["value"] == pytest.approx(100 * 0.078 / dm21["value"], rel=5e-3)
     assert _question(bundle, "osc-cp")["best"] is None
+    assert _question(bundle, "osc-dm21")["best"]["level"] == "1σ"
+    # 76Ge: the three-experiment limit is shown beside the best single experiment, not as it.
+    ge = _question(bundle, "ge76")
+    assert (ge["best"]["value"], ge["also"]["value"]) == (1.8e26, 1.9e26) and "three experiments" in ge["also"]["why"]
+
+
+def test_juno_s_goals_are_the_ones_its_table_prints_for_each_parameter() -> None:
+    """Its abstract says only "better than 0.5%" for all three; Table 6 gives each."""
+    for qid, column, percent in (("osc-dm3x", 0, 0.2), ("osc-dm21", 1, 0.3), ("osc-th12", 2, 0.5)):
+        goal = _question(FILE, qid)["goals"][0]
+        assert goal["value"] == percent == float(re.findall(r"\(([\d.]+)%\)", goal["quote"])[column])
 
 
 def test_the_page_is_registered_and_built() -> None:
@@ -143,6 +155,8 @@ const at = (q) => m.scaleOf(m.view(data, { q }));
 console.log(JSON.stringify({
   published: row(xe), hundred: row(m.view(data, { q: 'xe136', k: 100, regime: 'bg' })),
   mu: row(m.view(data, { q: 'mu-conv', k: 100 })), osc: row(m.view(data, { q: 'osc-dm21', k: 10, regime: 'free' })),
+  scaledWords: m.csvText(data, m.view(data, { q: 'dm-40', k: 10 }), { link: '', accessed: '' }),
+  levels: ['mu-e-gamma', 'xe136', 'osc-dm21'].map((q) => m.view(data, { q })).flatMap((v) => [v.best, ...v.goals].map((r) => `${r.id || 'best'}: ${m.levelText(r)}`)),
   cp: row(m.view(data, { q: 'osc-cp', k: 50 })), unknown: m.view(data, { q: 'nothing' }).question.id,
   clamp: [m.clampK(0), m.clampK('abc'), m.clampK(1e9), m.clampK(12.345)],
   better: [at('xe136'), at('mu-conv')].map((s) => s.at(10 ** s.hi) > s.at(10 ** s.lo)),
@@ -180,16 +194,27 @@ def test_the_factors_against_hand_worked_values(ran) -> None:
     assert mu["scaled"] == pytest.approx(7e-15) and mu["goals"]["comet-1"]["reached"]
     assert not mu["goals"]["mu2e-run1"]["reached"]
     assert mu["goals"]["mu2e-run1"]["factor"] == pytest.approx(7e-13 / 6.2e-16)
-    # A precision is statistics: the square root whatever was asked. 1.06% / 0.5% = 2.12.
+    # A precision is statistics: the square root whatever was asked. 1.06% / 0.3% = 3.53.
     osc = ran["osc"]
     assert osc["regime"] == "bg" and osc["scaled"] == pytest.approx(1.06 / math.sqrt(10))
-    assert osc["goals"]["juno"]["factor"] == pytest.approx(2.12)
-    assert osc["goals"]["juno"]["needed"] == pytest.approx(2.12 ** 2)
+    assert osc["goals"]["juno"]["factor"] == pytest.approx(1.06 / 0.3)
+    assert osc["goals"]["juno"]["needed"] == pytest.approx((1.06 / 0.3) ** 2)
     assert ran["cp"]["best"] is None and sorted(ran["cp"]["off"]) == ["dune", "hyper-k"]
     assert ran["unknown"] == "xe136" and ran["clamp"] == [1, 1, 10000, 12.3]
     assert ran["better"] == [True, False]  # the axis turns round where lower is better
     assert ran["text"][:3] == ["1.35×10²⁸ yr", "1,100×", "1.6×"]
     assert ran["text"][3].endswith("not a measurement")
+
+
+def test_the_exposure_rule_is_called_illustrative_wherever_it_is_used(ran) -> None:
+    assert ran["hundred"]["words"].startswith("Illustrative rule of thumb: ")
+    rows = [line for line in ran["scaledWords"].splitlines() if line.startswith(("row,", "computed", "scaling rule"))]
+    assert len(rows) == 3 and all("llustrative" in line for line in rows)
+    assert "Projected 90% C.L. exclusion" in ran["scaledWords"]  # the words that give PandaX-xT its level
+
+
+def test_the_level_is_said_as_the_paper_states_it(ran) -> None:
+    assert {"best: 90% CL", "meg-ii: 90% CL", "xlzd-discovery: 3σ", "best: 1σ"} <= set(ran["levels"])
 
 
 def test_the_download_names_every_value_its_source_and_its_words(ran, bundle) -> None:

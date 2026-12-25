@@ -12,9 +12,11 @@
 .fr-btn { min-height: 44px; }
 .fr-regimes { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); margin: 0; padding: 0; border: 0; min-width: 0; }
 .fr-regimes legend { padding: 0; }
+.fr-regimes .fr-stamp { margin-left: var(--space-2); font-size: var(--text-xs); }
 .fr-regimes label { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; }
 .fr-regimes input { width: 20px; height: 20px; flex: none; }
 .fr-note, .fr-what { font-size: var(--text-sm); color: var(--muted); }
+.fr-also { font-size: var(--text-sm); }
 .fr-answer { font-size: var(--text-lg); font-weight: 700; }
 .fr-figure { margin: 0; max-width: 860px; }
 .fr-svg { display: block; width: 100%; height: auto; }

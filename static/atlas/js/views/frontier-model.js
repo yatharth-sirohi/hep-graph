@@ -13,7 +13,7 @@ export const K_MAX = 10000;
 export const REGIMES = ['free', 'bg'];
 export const STATUS_WORDS = {
   proposed: 'proposed', approved: 'approved', construction: 'being built', commissioning: 'commissioning',
-  active: 'running', upgrade: 'stopped for an upgrade', shutdown: 'shut down', completed: 'finished',
+  active: 'running', upgrade: 'stopped for an upgrade', shutdown: 'paused', completed: 'finished', decommissioned: 'taken apart', cancelled: 'cancelled',
 };
 export const STAMP = 'Hollow marks are goals, not measurements';
 
@@ -67,7 +67,10 @@ export function valueText(question, value) {
   return unit ? `${number} ${unit}` : number;
 }
 
-export const levelText = (level) => (typeof level === 'number' ? `${Number((100 * level).toPrecision(4))}% CL` : 'confidence level not stated');
+export const levelText = (row) => row.level_display || (typeof row.level === 'number' ? `${Number((100 * row.level).toPrecision(4))}% CL`
+  : /σ$/.test(row.level) ? row.level : 'confidence level not stated');
+/** Said wherever the exposure rule is used. */
+export const ILLUSTRATIVE = 'Illustrative rule of thumb';
 export const yearText = (goal) => `goal stated in ${goal.year}, not a measurement`;
 export const statusText = (row) => (row.record
   ? `${STATUS_WORDS[row.record.status] || row.record.status}${row.record.checked ? ` (checked ${row.record.checked})` : ''}`
@@ -125,7 +128,7 @@ export function summary(model) {
       : `The goals on this scale are from ${times(near.factor)} to ${times(far.factor)} beyond today’s best.`;
   }
   const met = onScale.filter((g) => g.reached).length;
-  return `With ${times(k)} its exposure, ${best.name} would reach about ${valueText(question, scaled)}: as far as ${met} of the ${onScale.length} goals on this scale.`;
+  return `${ILLUSTRATIVE}: with ${times(k)} its exposure, ${best.name} would reach about ${valueText(question, scaled)}: as far as ${met} of the ${onScale.length} goals on this scale.`;
 }
 
 // ------------------------------------------------------------------ download
@@ -133,26 +136,28 @@ export function summary(model) {
 export const paperOf = (row) => (row.paper?.arxiv ? `arXiv:${row.paper.arxiv}` : row.paper?.title || '');
 
 export const CSV_HEADER = ['row', 'name', 'value', 'unit', 'confidence level', 'year', 'factor beyond today’s best',
-  'exposure multiple needed', 'on the scale', 'assumed exposure or why not on the scale', 'status', 'source ids', 'paper', 'locator', 'quote'];
+  'exposure multiple needed (illustrative rule of thumb)', 'on the scale', 'assumed exposure or why not on the scale', 'status', 'source ids', 'paper', 'locator', 'quote'];
 
 export function csvRows(data, model) {
   const { question } = model;
   const unit = question.unit;
-  const published = (kind, row, extra) => [kind, row.name, row.value, unit, levelText(row.level), row.year ?? (row.quoted_in ? `quoted in ${row.quoted_in}` : ''),
-    ...extra, statusText(row), (row.sources || []).join(' '), paperOf(row), row.locator || '', row.quote || ''];
+  const published = (kind, row, extra) => [kind, row.name, row.value, unit, levelText(row), row.year ?? (row.quoted_in ? `quoted in ${row.quoted_in}` : ''),
+    ...extra, statusText(row), (row.sources || []).join(' '), paperOf(row),
+    [row.locator, row.level_locator].filter(Boolean).join('; '), [row.quote, row.level_quote].filter(Boolean).join(' […] ')];
   const computed = (name, value, u) => ['computed', name, value, u, '', '', '', '', '', '', '', '', '', '', ''];
   const input = (name, value) => ['input', name, value, '', '', '', '', '', '', '', '', '', '', '', ''];
   const scaling = data.scaling[model.regime === 'bg' ? 'background' : 'free'];
   return [
     input('question', question.id), input('exposure of today’s best experiment, times', model.k),
     input('how reach grows', scaling.label),
-    ...(model.best ? [computed('reach with that exposure', Number(model.scaled.toPrecision(3)), unit),
+    ...(model.best ? [computed('reach with that exposure (illustrative rule of thumb, not a result)', Number(model.scaled.toPrecision(3)), unit),
       published('today’s best (measurement)', model.best, ['', '', '', ''])] : []),
+    ...(question.also ? [published('also published (measurement, not on the scale)', question.also, ['', '', 'no', question.also.why])] : []),
     ...model.goals.map((goal) => published(goal.on_scale && model.best ? 'goal (not a measurement)' : 'goal, not on the scale (not a measurement)', goal, [
       goal.factor === null ? '' : Number(goal.factor.toPrecision(3)),
       goal.needed === null ? '' : Number(goal.needed.toPrecision(3)),
       goal.on_scale ? 'yes' : 'no', goal.on_scale ? goal.assumes : `${goal.why_off} Assumes: ${goal.assumes}`])),
-    ['scaling rule', scaling.label, scaling.power, 'power of exposure', '', '', '', '', '', '', '', scaling.sources.join(' '), paperOf(scaling), scaling.locator, scaling.quote],
+    ['scaling rule (illustrative)', scaling.label, scaling.power, 'power of exposure', '', '', '', '', '', '', '', scaling.sources.join(' '), paperOf(scaling), scaling.locator, scaling.quote],
   ];
 }
 
@@ -170,7 +175,7 @@ export function csvText(data, model, { link, accessed }) {
 function papers(data, model) {
   const found = new Map();
   const scaling = data.scaling[model.regime === 'bg' ? 'background' : 'free'];
-  for (const row of [model.best, ...model.goals, scaling]) {
+  for (const row of [model.best, model.question.also, ...model.goals, scaling]) {
     const key = row && (row.paper?.arxiv || row.paper?.doi || row.paper?.title);
     if (key && !found.has(key)) found.set(key, row);
   }

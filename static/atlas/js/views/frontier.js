@@ -8,7 +8,7 @@ import { routeHref } from '../address.js';
 import { accessDate, downloadFile, fileName } from '../research/files.js';
 import { quoteView } from '../tex.js';
 import {
-  K_MAX, STAMP, bibtexText, citationText, clampK, csvText, levelText, paperOf, scaleOf, statusText,
+  ILLUSTRATIVE, K_MAX, STAMP, bibtexText, citationText, clampK, csvText, levelText, paperOf, scaleOf, statusText,
   summary, times, valueText, view, yearText,
 } from './frontier-model.js';
 
@@ -89,7 +89,7 @@ export async function mount(ctx) {
   reset.addEventListener('click', () => set({ k: 1, regime: 'free' }, { speak: true }));
 
   const regimes = h('fieldset', { class: 'fr-regimes' }, [
-    h('legend', {}, 'How reach grows with exposure'),
+    h('legend', {}, ['How reach grows with exposure ', h('span', { class: 'fr-stamp', id: 'fr-illustrative' }, ILLUSTRATIVE)]),
     h('label', {}, [radios.free, h('span', {}, 'No background: in step with it')]),
     h('label', {}, [radios.bg, h('span', {}, 'Background or statistics: as its square root')]),
   ]);
@@ -105,11 +105,12 @@ export async function mount(ctx) {
   // ------------------------------------------------------------------ what is shown
   const what = h('p', { class: 'fr-what', id: 'fr-what' });
   const bestLine = h('p', { class: 'fr-best', id: 'fr-best' });
+  const alsoLine = h('p', { class: 'fr-also', id: 'fr-also' });
   const answer = h('p', { class: 'fr-answer', id: 'fr-answer' });
   const figure = h('figure', { class: 'fr-figure' });
   const off = h('section', { class: 'fr-off', 'aria-labelledby': 'fr-off-head' });
   const tbody = h('tbody', {});
-  const COLUMNS = ['Who', 'Value', 'Confidence', 'Stated', 'Assumes', 'Beyond today', 'Exposure today would need', 'Status', 'Source and its words'];
+  const COLUMNS = ['Who', 'Value', 'Confidence', 'Stated', 'Assumes', 'Beyond today', 'Exposure today would need (illustrative)', 'Status', 'Source and its words'];
   const table = h('div', { class: 'fr-scroll', tabindex: '0', role: 'region', 'aria-labelledby': 'fr-table-caption' },
     h('table', { class: 'fr-table', id: 'fr-table', role: 'table' }, [
       h('caption', { id: 'fr-table-caption' }, 'The same as numbers, with the words of each source'),
@@ -162,10 +163,10 @@ export async function mount(ctx) {
       svg.append(g);
       y += ROW;
     };
-    row('fr-is-best', best.value, `Today: ${best.name}`, [`a measurement: ${levelText(best.level)}`],
+    row('fr-is-best', best.value, `Today: ${best.name}`, [`a measurement: ${levelText(best)}`],
       (cx, cy) => s('circle', { class: 'fr-mark-best', cx, cy, r: 8 }));
     if (k > 1) {
-      row('fr-is-scaled', scaled, `The same with ${times(k)} the exposure`, ['worked out here, not a result and not a plan'],
+      row('fr-is-scaled', scaled, `The same with ${times(k)} the exposure`, [slim ? 'illustrative: not a result, not a plan' : 'illustrative rule of thumb, worked out here: not a result and not a plan'],
         (cx, cy) => s('rect', { class: 'fr-mark-scaled', x: cx - 7, y: cy - 7, width: 14, height: 14 }));
     }
     for (const goal of onScale) {
@@ -181,7 +182,8 @@ export async function mount(ctx) {
 
   const quoted = (row) => h('details', {}, [h('summary', {}, paperOf(row) || 'source'),
     row.quote ? h('blockquote', {}, quoteView(row.quote)) : null,
-    h('p', { class: 'fr-note' }, [row.locator, ' · ', paperLink(row)])]);
+    row.level_quote ? h('blockquote', {}, quoteView(row.level_quote)) : null,
+    h('p', { class: 'fr-note' }, [row.level_locator ? `${row.locator}; confidence level: ${row.level_locator}` : row.locator, ' · ', paperLink(row)])]);
 
   function tableRow(kind, row, cells) {
     return h('tr', { role: 'row', class: kind, 'data-row': row.id || 'best' }, cells.map((cell, i) => h(i ? 'td' : 'th',
@@ -192,10 +194,13 @@ export async function mount(ctx) {
     const { question, best, goals, offScale, k, regime } = model;
     what.textContent = `${question.quantity}. ${question.definition} ${question.note}`.trim();
     bestLine.replaceChildren(...(best ? [
-      h('strong', {}, 'Today’s best: '), `${best.name}, ${question.better === 'higher' ? 'above' : question.kind === 'limit' ? 'below' : ''} ${valueText(question, best.value)} (${levelText(best.level)}${best.year ? `, ${best.year}` : best.quoted_in ? `, as quoted in ${best.quoted_in}` : ''}). `,
+      h('strong', {}, 'Today’s best: '), `${best.name}, ${question.better === 'higher' ? 'above' : question.kind === 'limit' ? 'below' : ''} ${valueText(question, best.value)} (${levelText(best)}${best.year ? `, ${best.year}` : best.quoted_in ? `, as quoted in ${best.quoted_in}` : ''}). `,
       paperLink(best),
       question.plot ? h('span', {}, [' · ', h('a', { href: routeHref('view', `plot/${question.plot}`) }, 'the history as a plot')]) : null,
     ].filter(Boolean) : [h('strong', {}, 'No number of today is on this definition.')]));
+    const { also } = question;
+    alsoLine.hidden = !also;
+    alsoLine.replaceChildren(...(also ? [h('strong', {}, 'Also published: '), `${also.name}, ${question.better === 'higher' ? 'above' : 'below'} ${valueText(question, also.value)} (${levelText(also)}, ${also.year}). ${also.why} `, paperLink(also)] : []));
     answer.textContent = summary(model);
 
     off.hidden = !offScale.length;
@@ -204,10 +209,10 @@ export async function mount(ctx) {
 
     tbody.setAttribute('role', 'rowgroup');
     tbody.replaceChildren(
-      ...(best ? [tableRow('fr-best-row', best, [`${best.name} (today, measured)`, valueText(question, best.value), levelText(best.level),
+      ...(best ? [tableRow('fr-best-row', best, [`${best.name} (today, measured)`, valueText(question, best.value), levelText(best),
         String(best.year || (best.quoted_in ? `quoted in ${best.quoted_in}` : '–')), '–', '1×', '1×', statusText(best), quoted(best)])] : []),
       ...goals.map((goal) => tableRow('fr-goal-row', goal, [`${goal.name}${goal.on_scale ? '' : ' (not on the scale)'}`, valueText(question, goal.value),
-        `${levelText(goal.level)}; ${goal.stated_as}`, yearText(goal), goal.assumes,
+        `${levelText(goal)}; ${goal.stated_as}`, yearText(goal), goal.assumes,
         goal.factor === null ? '–' : times(goal.factor), goal.needed === null ? '–' : times(goal.needed), statusText(goal), quoted(goal)])),
     );
 
@@ -281,6 +286,8 @@ export async function mount(ctx) {
       'The year is when the goal was stated, not when the result is due. The running time assumed starts when the experiment does.',
       'Only goals whose source has been read are listed: this is not every experiment on the question.',
       'The exposure rule is a rule of thumb for one unchanged experiment. A real next experiment also lowers its background and improves its resolution.',
+      'No experiment stays free of background however long it runs: once some background is expected in the whole exposure, the first rule gives way to the square root. For dark matter, neutrinos become a background that no shielding stops. Read large multiples as arithmetic, not as a forecast.',
+      'The rule holds for the limit expected on average. It is applied here to the limit observed, which can be luckier or unluckier than that.',
       'A factor in half-life is not the same factor in neutrino mass, and limits on different nuclei are not compared here.',
       'Exclusion sensitivities are medians: a real experiment’s limit scatters around them.',
     ].map((item) => h('li', {}, item))),
@@ -288,7 +295,7 @@ export async function mount(ctx) {
 
   host.body.append(h('div', { class: 'fr-page' }, [
     h('p', { class: 'fr-intro' }, 'Pick an open question. See the best published result, what the next experiments aim for, and how far more running of today’s experiment would get.'),
-    controls, regimeNote, what, bestLine, answer, figure, off, downloads, copyBox, table, omitted,
+    controls, regimeNote, what, bestLine, alsoLine, answer, figure, off, downloads, copyBox, table, omitted,
   ]));
 
   const rules = () => ['free', 'background'].map((key) => h('li', {}, [`${data.scaling[key].label}. `, h('q', {}, data.scaling[key].quote), ' (', paperLink(data.scaling[key]), ')']));

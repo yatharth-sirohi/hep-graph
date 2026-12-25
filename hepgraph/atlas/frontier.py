@@ -13,6 +13,7 @@ import re
 SLUG = 'frontier'
 TYPE = 'frontier'
 NOT_STATED = 'not stated'
+ONE_SIGMA = '1σ'      # what an uncertainty of a measured value is; a goal may be stated as "3σ"
 _WORDS = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten'}
 
 
@@ -93,15 +94,16 @@ def best_of(question: dict, atlas) -> dict | None:
                         continue
                     value, order = point['value'], -point['value']
                     level = (point.get('level') or {}).get('value') or NOT_STATED
+                    display = (point.get('level') or {}).get('display')
                 else:
                     share = _relative(point) if point.get('panel') == rule.get('panel') and point.get('kind') == 'value' else None
                     if share is None:
                         continue
                     value = order = float(f'{100 * share:.3g}')
-                    level = NOT_STATED
+                    level, display = ONE_SIGMA, None
                 found.append((order, slug, {
                     'name': record.get('short_label') or record.get('label'), 'experiment_id': record.get('experiment_id'),
-                    'value': value, 'level': level, 'paper': record.get('paper'), 'year': _year({}, record.get('date') or ''),
+                    'value': value, 'level': level, 'level_display': display, 'paper': record.get('paper'), 'year': _year({}, record.get('date') or ''),
                     'quote': point.get('quote'), 'locator': point.get('locator'), 'sources': record.get('sources') or []}))
     return min(found, key=lambda row: (row[0], row[1]))[2] if found else None
 
@@ -133,6 +135,12 @@ def read(reader, record: dict, atlas, schema_name: str) -> None:
                 reader.error('model-quote', (*at, 'best'), 'the quote must print the value')
         elif rule['from'] != 'none' and best_of(question, atlas) is None:
             reader.error('model-type', (*at, 'best'), 'no record of the Atlas answers this rule')
+        also = question.get('also')       # a published limit shown beside today's best, never as it
+        if also is not None and reader.cited(also, (*at, 'also')):
+            if not (_number(also.get('value')) and prints(also['quote'], also['value'])):
+                reader.error('model-quote', (*at, 'also'), 'the quote must print the value')
+            if not _text(also.get('why')):
+                reader.error('model-type', (*at, 'also'), 'needs `why` it is not today’s best here')
         for m, goal in enumerate(question.get('goals') or []):
             _goal(reader, goal, (*at, 'goals', m), atlas)
         if not question.get('goals'):
@@ -149,8 +157,11 @@ def _goal(reader, goal: dict, at: tuple, atlas) -> None:
     year = goal.get('year')
     if not (isinstance(year, int) and 1990 <= year <= 2100):
         reader.error('model-dimension', (*at, 'year'), 'a goal needs the year it was stated')
-    level = goal.get('level')
-    if level != NOT_STATED and not (_number(level) and level < 1 and f'{100 * level:g}' in goal['quote']):
+    level, said = goal.get('level'), f"{goal['quote']} {_text(goal.get('level_quote'))}"
+    if bool(_text(goal.get('level_quote'))) != bool(_text(goal.get('level_locator'))):
+        reader.error('model-quote', (*at, 'level_quote'), 'a second quote for the level has its own `level_locator`')
+    if not (level == NOT_STATED or level == '3σ' and re.search(r'3\s*\$?(σ|\\sigma)', said)
+            or _number(level) and level < 1 and re.search(rf'(?<![\d.]){100 * level:g}\s*(\\?%|-?%)', said)):
         reader.error('model-quote', (*at, 'level'), 'a goal needs the confidence level its quote prints, or "not stated"')
     if not isinstance(goal.get('on_scale'), bool) or (goal.get('on_scale') is False) != bool(_text(goal.get('why_off'))):
         reader.error('model-type', (*at, 'on_scale'), 'a goal off the scale says `why_off`, and only then')
@@ -180,8 +191,8 @@ def build(record: dict, atlas) -> dict:
     questions = []
     for question in record['questions']:
         best = best_of(question, atlas)
-        questions.append({**{k: v for k, v in question.items() if k not in ('best', 'goals')},
-                          'best': entry(best) if best else None, 'goals': [entry(g) for g in question['goals']]})
+        questions.append({**{k: v for k, v in question.items() if k not in ('best', 'also', 'goals')},
+                          'best': entry(best) if best else None, 'also': entry(question['also']) if question.get('also') else None, 'goals': [entry(g) for g in question['goals']]})
     scaling = {key: entry(rule) for key, rule in record['scaling'].items()}
     sources = {}
     for source_id in sorted(used):

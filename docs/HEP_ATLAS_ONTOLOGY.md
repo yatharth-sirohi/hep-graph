@@ -990,11 +990,14 @@ measurement:** goals live only in this file, never in `measurements/` or
 `limits/`, and a `projection` kind was deliberately not added to the measurement
 format. Each goal has `value`, `quote`, `locator`, `sources`, `year` (when the
 goal was stated), `level` (the confidence level the quote prints, or
-`"not stated"`), `assumes` (exposure or running time), `stated_as`, and
+`"not stated"`, or `"3σ"` for a discovery reach; where the level is printed
+away from the value, `level_quote` and `level_locator` give those words), `assumes` (exposure or running time), `stated_as`, and
 `on_scale`, with `why_off` for a goal on another definition. Today's `best` is
 never read from a goal: its `from` is `measurements`, `precision`, `curves`
 (published limit curves read at one mass), `stated` (a result with its own quote)
-or `none`, and the build works it out. `scaling` holds the sourced
+or `none`, and the build works it out. A question's optional `also` is a published
+limit shown beside today's best and never on the scale, with `why` (a limit that
+combines several experiments, for instance). `scaling` holds the sourced
 exposure-scaling powers (1 and 0.5). `frontier.py` checks it; it is not a
 detector model.
 

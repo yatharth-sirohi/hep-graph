@@ -12,7 +12,7 @@
       "goals": [
         {
           "arxiv": "2106.16243",
-          "assumes": "10 years of data taking",
+          "assumes": "5000 kg of enriched xenon, 10 years of data taking",
           "confidence": "verified",
           "experiment_id": "experiment:nexo",
           "id": "nexo",
@@ -60,7 +60,7 @@
           "locator": "arXiv:1610.08883, full text",
           "name": "PandaX-III, first 200 kg module",
           "on_scale": true,
-          "quote": "the half-life sensitivity with 1 (3) year(s) of live time is 5 × 1025 (1 × 1026 ) year at 90% confidence level",
+          "quote": "the half-life sensitivity with 1 (3) year(s) of live time is 5 × 10²⁵ (1 × 10²⁶) year at 90% confidence level",
           "sources": [
             "src:pandax-iii-1610-08883"
           ],
@@ -76,7 +76,7 @@
           "confidence": "verified",
           "experiment_id": null,
           "id": "xlzd-discovery",
-          "level": "not stated",
+          "level": "3σ",
           "locator": "arXiv:2410.19016, abstract",
           "name": "XLZD, discovery",
           "on_scale": false,
@@ -103,6 +103,22 @@
       "unit": "yr"
     },
     {
+      "also": {
+        "arxiv": "2505.10440",
+        "confidence": "verified",
+        "level": 0.9,
+        "locator": "arXiv:2505.10440, abstract",
+        "name": "GERDA, Majorana Demonstrator and LEGEND-200 combined",
+        "quote": "sets a new observed lower limit at $T^{0ν}_{1/2} > 1.9 \\times 10^{26}$ yr (90% confidence level)",
+        "sources": [
+          "src:legend-200-first-0vbb-search-2025"
+        ],
+        "title": "First Results on the Search for Lepton Number Violating Neutrinoless Double Beta Decay with the LEGEND-200 Experiment",
+        "value": 1.9e+26,
+        "verified_at": "2026-12-22",
+        "why": "It joins the data of three experiments, so it is listed here and the scale keeps the best single experiment, whose exposure can be multiplied.",
+        "year": 2025
+      },
       "best": {
         "from": "measurements",
         "plot": "double-beta-decay",
@@ -121,7 +137,7 @@
           "locator": "arXiv:2107.11462, full text",
           "name": "LEGEND-1000",
           "on_scale": true,
-          "quote": "we obtain a 90% CL exclusion sensitivity of 1.6 × 1028 yr",
+          "quote": "we obtain a 90% CL exclusion sensitivity of 1.6 × 10²⁸ yr",
           "sources": [
             "src:frontier-legend-1000-2107-11462"
           ],
@@ -158,11 +174,11 @@
           "confidence": "verified",
           "experiment_id": "experiment:legend",
           "id": "legend-200-discovery",
-          "level": "not stated",
+          "level": "3σ",
           "locator": "arXiv:2107.11462, full text",
           "name": "LEGEND-200, discovery",
           "on_scale": false,
-          "quote": "LEGEND-200 reaches a 3σ discovery sensitivity of 1027 yr with an exposure of only 1 t yr within five years",
+          "quote": "LEGEND-200 reaches a 3σ discovery sensitivity of 10²⁷ yr with an exposure of only 1 t yr within five years",
           "sources": [
             "src:frontier-legend-1000-2107-11462"
           ],
@@ -203,7 +219,7 @@
           "locator": "arXiv:2104.11687, full text",
           "name": "SNO+ (0.5% tellurium)",
           "on_scale": true,
-          "quote": "would be expected to yield a half-life sensitivity for 0𝜈𝛽𝛽 of 2.1 × 1026 y after five years of data-taking",
+          "quote": "would be expected to yield a half-life sensitivity for 0𝜈𝛽𝛽 of 2.1 × 10²⁶ y after five years of data-taking",
           "sources": [
             "src:frontier-snoplus-2104-11687"
           ],
@@ -243,7 +259,7 @@
           "locator": "arXiv:2503.02894, full text",
           "name": "CUPID",
           "on_scale": true,
-          "quote": "CUPID will have a 90% C.L. half-life exclusion sensitivity of 1.8 · 1027 yr",
+          "quote": "CUPID will have a 90% C.L. half-life exclusion sensitivity of 1.8 · 10²⁷ yr",
           "sources": [
             "src:cupid-arxiv-2503-02894"
           ],
@@ -263,7 +279,7 @@
           "locator": "arXiv:2406.09698, full text",
           "name": "AMoRE-II",
           "on_scale": true,
-          "quote": "The half-life exclusion limit at 90% C.L. for AMoRE-II with an exposure of 500 kg100 M o · year is estimated to be 4.4 × 1026 years",
+          "quote": "The half-life exclusion limit at 90% C.L. for AMoRE-II with an exposure of 500 kg ¹⁰⁰Mo · year is estimated to be 4.4 × 10²⁶ years",
           "sources": [
             "src:amore-ii-projected-background-2024"
           ],
@@ -279,11 +295,11 @@
           "confidence": "verified",
           "experiment_id": "experiment:cupid",
           "id": "cupid-discovery",
-          "level": "not stated",
+          "level": "3σ",
           "locator": "arXiv:2503.02894, full text",
           "name": "CUPID, discovery",
           "on_scale": false,
-          "quote": "a 3σ discovery sensitivity of 1 · 1027 yr",
+          "quote": "a 3σ discovery sensitivity of 1 · 10²⁷ yr",
           "sources": [
             "src:cupid-arxiv-2503-02894"
           ],
@@ -329,7 +345,7 @@
       "goals": [
         {
           "arxiv": "2210.11380",
-          "assumes": "Run I only, the first of two running periods",
+          "assumes": "Run I only, the first of two running periods: 3.8×10¹⁹ protons on target",
           "confidence": "verified",
           "experiment_id": "experiment:mu2e",
           "id": "mu2e-run1",
@@ -349,7 +365,7 @@
         },
         {
           "arxiv": "1812.09018",
-          "assumes": "3.2 kW proton beam at J-PARC",
+          "assumes": "about 150 days with a 3.2 kW proton beam at J-PARC",
           "confidence": "verified",
           "experiment_id": "experiment:comet",
           "id": "comet-1",
@@ -377,7 +393,7 @@
           "locator": "arXiv:1501.05241, full text",
           "name": "Mu2e, full data",
           "on_scale": false,
-          "quote": "measuring Rµe with a single event sensitivity of 2.87 × 10–17",
+          "quote": "measuring Rµe with a single event sensitivity of 2.87 × 10⁻¹⁷",
           "sources": [
             "src:muons-arxiv-1501-05241"
           ],
@@ -390,7 +406,7 @@
         },
         {
           "arxiv": "1812.09018",
-          "assumes": "not stated",
+          "assumes": "about 180 days with a 56 kW proton beam",
           "confidence": "verified",
           "experiment_id": "experiment:comet",
           "id": "comet-2",
@@ -398,7 +414,7 @@
           "locator": "arXiv:1812.09018, full text",
           "name": "COMET Phase-II",
           "on_scale": false,
-          "quote": "The goal of the full experiment is a SES of 2.6 × 10−17 , which we refer to as Phase-II.",
+          "quote": "The goal of the full experiment is a SES of 2.6 × 10⁻¹⁷, which we refer to as Phase-II.",
           "sources": [
             "src:muons-arxiv-1812-09018"
           ],
@@ -439,7 +455,7 @@
         "year": 2025
       },
       "better": "lower",
-      "definition": "The 90% CL upper limit on the branching ratio (today), or the sensitivity the experiment aims for (goals).",
+      "definition": "The 90% CL upper limit on the branching ratio (today), or the median 90% CL upper limit expected if there is no signal (goals).",
       "goals": [
         {
           "arxiv": "1801.04688",
@@ -447,15 +463,17 @@
           "confidence": "verified",
           "experiment_id": "experiment:meg-ii",
           "id": "meg-ii",
-          "level": "not stated",
+          "level": 0.9,
+          "level_locator": "arXiv:1801.04688, section 9.2; the sensitivity is the median of these upper limits",
+          "level_quote": "to extract an UL at 90% CL on the number of signal events",
           "locator": "arXiv:1801.04688, full text",
           "name": "MEG II",
           "on_scale": true,
-          "quote": "we expect a branching ratio sensitivity of 6 × 10−14 in three years",
+          "quote": "we expect a branching ratio sensitivity of 6 × 10⁻¹⁴ in three years",
           "sources": [
             "src:rf07-meg-ii-design-arxiv-1801-04688"
           ],
-          "stated_as": "branching-ratio sensitivity, confidence level not stated",
+          "stated_as": "90% CL exclusion sensitivity",
           "title": "The design of the MEG II experiment (arXiv:1801.04688)",
           "value": 6e-14,
           "verified_at": "2026-12-22",
@@ -481,7 +499,7 @@
         "level": 0.9,
         "locator": "arXiv:1812.06540, full text",
         "name": "SINDRUM",
-        "quote": "The most stringent limit on this process was established by the SINDRUM experiment using data collected from 1983–1986, BF (µ+ → e+ e− e+ ) < 1 × 10−12 at 90% CL",
+        "quote": "The most stringent limit on this process was established by the SINDRUM experiment using data collected from 1983–1986, BF (µ+ → e+ e− e+ ) < 1 × 10⁻¹² at 90% CL",
         "quoted_in": 2018,
         "sources": [
           "src:currency-mu3e-arxiv-1812-06540"
@@ -495,7 +513,7 @@
       "goals": [
         {
           "arxiv": "1812.06540",
-          "assumes": "not stated",
+          "assumes": "about 300 days of data taking",
           "confidence": "verified",
           "experiment_id": "experiment:mu3e",
           "id": "mu3e-1",
@@ -503,7 +521,7 @@
           "locator": "arXiv:1812.06540, full text",
           "name": "Mu3e Phase-I",
           "on_scale": true,
-          "quote": "sensitivity of BF (µ+ → e+ e− e+ ) < 5 × 10−15 at 90% CL in a first phase",
+          "quote": "sensitivity of BF (µ+ → e+ e− e+ ) < 5 × 10⁻¹⁵ at 90% CL in a first phase",
           "sources": [
             "src:currency-mu3e-arxiv-1812-06540"
           ],
@@ -523,7 +541,7 @@
           "locator": "arXiv:1812.06540, full text",
           "name": "Mu3e Phase-II",
           "on_scale": true,
-          "quote": "the projected Phase-II sensitivity is BF (µ+ → e+ e− e+ ) < 1 × 10−16 at 90% CL",
+          "quote": "the projected Phase-II sensitivity is BF (µ+ → e+ e− e+ ) < 1 × 10⁻¹⁶ at 90% CL",
           "sources": [
             "src:currency-mu3e-arxiv-1812-06540"
           ],
@@ -579,15 +597,17 @@
           "confidence": "verified",
           "experiment_id": "experiment:pandax-xt",
           "id": "pandax-xt",
-          "level": "not stated",
+          "level": 0.9,
+          "level_locator": "arXiv:2402.03596, Figure 5 caption",
+          "level_quote": "Projected 90% C.L. exclusion sensitivities (red dashed curve) of PandaX-xT to spin-independent",
           "locator": "arXiv:2402.03596, full text",
           "name": "PandaX-xT",
           "on_scale": true,
-          "quote": "the PandaX-xT sensitivity reached about 3.5×10−49 cm2 for spin-independent interactions at a DM mass of 40 GeV/c2",
+          "quote": "the PandaX-xT sensitivity reached about 3.5×10⁻⁴⁹ cm² for spin-independent interactions at a DM mass of 40 GeV/c²",
           "sources": [
             "src:pandax-xt-proposal-2024"
           ],
-          "stated_as": "sensitivity, confidence level not stated",
+          "stated_as": "90% CL exclusion sensitivity",
           "title": "PandaX-xT: a Multi-ten-tonne Liquid Xenon Observatory at the China Jinping Underground Laboratory",
           "value": 3.5e-49,
           "verified_at": "2026-12-22",
@@ -603,7 +623,7 @@
           "locator": "arXiv:1606.07001, full text",
           "name": "DARWIN",
           "on_scale": true,
-          "quote": "a spin-independent WIMP sensitivity of 2.5 × 10−49 cm2 can be reached at a WIMP mass mχ = 40 GeV/c2",
+          "quote": "a spin-independent WIMP sensitivity of 2.5 × 10⁻⁴⁹ cm² can be reached at a WIMP mass mχ = 40 GeV/c²",
           "sources": [
             "src:frontier-darwin-1606-07001"
           ],
@@ -640,7 +660,7 @@
           "confidence": "verified",
           "experiment_id": null,
           "id": "xlzd",
-          "level": "not stated",
+          "level": "3σ",
           "locator": "arXiv:2410.17137, abstract",
           "name": "XLZD",
           "on_scale": false,
@@ -744,16 +764,16 @@
           "experiment_id": "experiment:juno",
           "id": "juno",
           "level": "not stated",
-          "locator": "arXiv:2204.13249, abstract",
+          "locator": "arXiv:2204.13249, Table 6, row “6 years”; its columns are Δm²₃₁, Δm²₂₁, sin²θ₁₂ (this one: Δm²₂₁)",
           "name": "JUNO",
           "on_scale": true,
-          "quote": "oscillation parameters will be determined to better than 0.5% precision in six years of data collection",
+          "quote": "6 years ±0.0047 (0.2%) ±0.024 (0.3%) ±0.0016 (0.5%)",
           "sources": [
             "src:frontier-juno-precision-2204-13249"
           ],
-          "stated_as": "1σ precision, stated as “better than”",
+          "stated_as": "relative precision after six years",
           "title": "Sub-percent precision measurement of neutrino oscillation parameters with JUNO",
-          "value": 0.5,
+          "value": 0.3,
           "verified_at": "2026-12-22",
           "year": 2022
         }
@@ -784,14 +804,14 @@
           "experiment_id": "experiment:juno",
           "id": "juno",
           "level": "not stated",
-          "locator": "arXiv:2204.13249, abstract",
+          "locator": "arXiv:2204.13249, Table 6, row “6 years”; its columns are Δm²₃₁, Δm²₂₁, sin²θ₁₂ (this one: sin²θ₁₂)",
           "name": "JUNO",
           "on_scale": true,
-          "quote": "oscillation parameters will be determined to better than 0.5% precision in six years of data collection",
+          "quote": "6 years ±0.0047 (0.2%) ±0.024 (0.3%) ±0.0016 (0.5%)",
           "sources": [
             "src:frontier-juno-precision-2204-13249"
           ],
-          "stated_as": "1σ precision, stated as “better than”",
+          "stated_as": "relative precision after six years",
           "title": "Sub-percent precision measurement of neutrino oscillation parameters with JUNO",
           "value": 0.5,
           "verified_at": "2026-12-22",
@@ -824,16 +844,16 @@
           "experiment_id": "experiment:juno",
           "id": "juno",
           "level": "not stated",
-          "locator": "arXiv:2204.13249, abstract",
+          "locator": "arXiv:2204.13249, Table 6, row “6 years”; its columns are Δm²₃₁, Δm²₂₁, sin²θ₁₂ (this one: Δm²₃₁)",
           "name": "JUNO",
           "on_scale": true,
-          "quote": "oscillation parameters will be determined to better than 0.5% precision in six years of data collection",
+          "quote": "6 years ±0.0047 (0.2%) ±0.024 (0.3%) ±0.0016 (0.5%)",
           "sources": [
             "src:frontier-juno-precision-2204-13249"
           ],
-          "stated_as": "1σ precision, stated as “better than”",
+          "stated_as": "relative precision after six years",
           "title": "Sub-percent precision measurement of neutrino oscillation parameters with JUNO",
-          "value": 0.5,
+          "value": 0.2,
           "verified_at": "2026-12-22",
           "year": 2022
         }
@@ -857,11 +877,13 @@
       "goals": [
         {
           "arxiv": "1805.04163",
-          "assumes": "1.3 MW × 10⁸ s of proton beam power",
+          "assumes": "one tank, 10 years: 1.3 MW × 10⁸ s of proton beam power",
           "confidence": "verified",
           "experiment_id": "experiment:hyper-kamiokande",
           "id": "hyper-k",
-          "level": "not stated",
+          "level": 0.68,
+          "level_locator": "arXiv:1805.04163, Figure 141 caption",
+          "level_quote": "Expected 68% CL uncertainty of δCP as a function of running time.",
           "locator": "arXiv:1805.04163, full text",
           "name": "Hyper-Kamiokande",
           "on_scale": false,
@@ -882,7 +904,9 @@
           "confidence": "verified",
           "experiment_id": "experiment:dune",
           "id": "dune",
-          "level": "not stated",
+          "level": 0.68,
+          "level_locator": "arXiv:2006.16043, text beside Figure 21",
+          "level_quote": "The resolution on a parameter is produced from the central 68% of post-fit parameter values",
           "locator": "arXiv:2006.16043, full text",
           "name": "DUNE",
           "on_scale": false,
