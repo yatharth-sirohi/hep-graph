@@ -1,0 +1,100 @@
+{
+  "accelerator_ids": [],
+  "aliases": [],
+  "beamline_ids": [],
+  "collaboration_ids": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "D"
+  },
+  "external": {
+    "greybook": null,
+    "inspire_experiment": null,
+    "wikidata": null
+  },
+  "facility_roles": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "facility_id": "facility:lngs",
+      "locator": "arXiv:1802.07791, detector section",
+      "note": "",
+      "quote": "located in Hall A of the Laboratori Nazionali del Gran Sasso",
+      "role": "host",
+      "sources": [
+        "src:plots-cupid-0-2018"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "id": "experiment:cupid-0",
+  "intervals": [
+    {
+      "confidence": "uncertain",
+      "end": "2022",
+      "label": "data from June 2017; final result 2022",
+      "locator": "arXiv:1802.07791, detector section",
+      "note": "June 2017 is the start of the first data set. The end is the year of the final result; no source consulted gives the last day of data.",
+      "quote": "The data we present here were collected between June and December 2017",
+      "sources": [
+        "src:plots-cupid-0-2018"
+      ],
+      "start": "2017-06",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "approximate",
+      "end": null,
+      "label": "final result published",
+      "locator": "arXiv:2206.05130, title",
+      "note": "The year of the final result; no source consulted gives the last day of data.",
+      "quote": "Final Result on the Neutrinoless Double Beta Decay",
+      "sources": [
+        "src:plots-cupid-0-2022"
+      ],
+      "start": "2022",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "key_specs": [],
+  "kind": "double_beta_decay",
+  "lineage": [],
+  "links": {
+    "website": null
+  },
+  "name": "CUPID-0",
+  "notes": [
+    "No collaboration record: the sources consulted name an author list, not a collaboration with a roster of its own."
+  ],
+  "physics_goals": [
+    {
+      "confidence": "verified",
+      "locator": "arXiv:1802.07791, abstract",
+      "note": "",
+      "quote": "CUPID-0, the first large array of scintillating Zn82 Se cryogenic calorimeters implementing particle identification",
+      "sources": [
+        "src:plots-cupid-0-2018"
+      ],
+      "value": "Search for neutrinoless double beta decay of selenium-82",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:plots-cupid-0-2018",
+    "src:plots-cupid-0-2022"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "CUPID-0 was a first large test of glowing crystals, cooled near absolute zero under an Italian mountain, to look for a very rare nuclear decay in selenium.",
+    "technical": "Array of scintillating Zn82Se cryogenic calorimeters at LNGS, the first demonstrator for CUPID."
+  },
+  "topic_ids": [
+    "topic:neutrinoless-double-beta-decay",
+    "topic:neutrino-physics"
+  ],
+  "type": "experiment"
+}

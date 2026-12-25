@@ -1,0 +1,103 @@
+{
+  "accelerator_ids": [
+    "accelerator:kek-ps"
+  ],
+  "aliases": [
+    "KEK E391a"
+  ],
+  "beamline_ids": [],
+  "collaboration_ids": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "D"
+  },
+  "external": {
+    "greybook": null,
+    "inspire_experiment": null,
+    "wikidata": null
+  },
+  "facility_roles": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "facility_id": "facility:kek",
+      "locator": "arXiv:0911.4789, introduction",
+      "note": "",
+      "quote": "The E391a experiment, which was carried out at the KEK 12-GeV proton synchrotron (KEK-PS)",
+      "role": "host",
+      "sources": [
+        "src:plots-e391a-2009"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "id": "experiment:e391a",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "2005-11",
+      "label": "data taking",
+      "locator": "arXiv:0911.4789, introduction",
+      "note": "",
+      "quote": "Data collection of the E391a experiment started in February 2004 and continued until November 2005",
+      "sources": [
+        "src:plots-e391a-2009"
+      ],
+      "start": "2004-02",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "label": "data taking over",
+      "locator": "arXiv:0911.4789, introduction",
+      "note": "",
+      "quote": "continued until November 2005, which was one month before the shutdown of the KEK-PS",
+      "sources": [
+        "src:plots-e391a-2009"
+      ],
+      "start": "2005-11",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "key_specs": [],
+  "kind": "rare_kaon",
+  "lineage": [],
+  "links": {
+    "website": null
+  },
+  "name": "E391a",
+  "notes": [
+    "No collaboration record: the sources consulted name an author list, not a collaboration with a roster of its own."
+  ],
+  "physics_goals": [
+    {
+      "confidence": "verified",
+      "locator": "arXiv:0911.4789, abstract",
+      "note": "",
+      "quote": "The first dedicated search for the rare neutral-kaon decay",
+      "sources": [
+        "src:plots-e391a-2009"
+      ],
+      "value": "Search for the decay of the long-lived neutral kaon into a neutral pion and two neutrinos",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:plots-e391a-2009"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "E391a, at the KEK laboratory in Japan, was the first experiment built only to look for a very rare decay of a neutral kaon into a pion and two neutrinos.",
+    "technical": "First dedicated search for KL to pi0 nu nubar, at the KEK 12 GeV proton synchrotron; the first step towards KOTO."
+  },
+  "topic_ids": [
+    "topic:rare-kaon-physics",
+    "topic:cp-violation"
+  ],
+  "type": "experiment"
+}

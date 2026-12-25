@@ -1,0 +1,50 @@
+{
+  "aliases": [],
+  "altitude": null,
+  "coordinates": {
+    "confidence": "approximate",
+    "kind": "campus",
+    "lat": 36.39184,
+    "locator": "Nominatim result for \"KAIST Munji Campus Daejeon\": 한국과학기술원 문지캠퍼스, 193, 문지로, 문지동, 전민동, 유성구, 대전광역시, 34051, 대한민국",
+    "lon": 127.39911,
+    "note": "Campus point with the postcode 34051 that the paper gives for CAPP. The paper does not name the campus, so this is approximate.",
+    "precision_m": 600,
+    "sources": [
+      "src:geo-ibs-capp-nominatim"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "KR"
+  ],
+  "country": "KR",
+  "coverage": {
+    "researched": "partial",
+    "tier": "D"
+  },
+  "depth": null,
+  "depth_mwe": null,
+  "facility_id": "facility:ibs-capp",
+  "id": "site:ibs-capp-munji-campus",
+  "links": {
+    "website": null
+  },
+  "name": "KAIST Munji campus, Daejeon (CAPP)",
+  "notes": [],
+  "place": {
+    "city": "Daejeon",
+    "country": "KR",
+    "region": "Daejeon"
+  },
+  "schema": "hep-atlas/0.2",
+  "setting": "surface",
+  "sources": [
+    "src:plots-capp-2020",
+    "src:geo-ibs-capp-nominatim"
+  ],
+  "summary": {
+    "plain": "The campus in Daejeon, South Korea, where the CAPP axion searches are placed.",
+    "technical": "Surface campus site; postcode-matched geocoder point."
+  },
+  "type": "site"
+}

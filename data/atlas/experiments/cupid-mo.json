@@ -1,0 +1,99 @@
+{
+  "accelerator_ids": [],
+  "aliases": [],
+  "beamline_ids": [],
+  "collaboration_ids": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "D"
+  },
+  "external": {
+    "greybook": null,
+    "inspire_experiment": null,
+    "wikidata": null
+  },
+  "facility_roles": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "facility_id": "facility:modane-underground-laboratory",
+      "locator": "arXiv:2011.13243, abstract",
+      "note": "",
+      "quote": "The CUPID-Mo experiment at the Laboratoire Souterrain de Modane (France) is a demonstrator for CUPID",
+      "role": "host",
+      "sources": [
+        "src:plots-cupid-mo-2020"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "id": "experiment:cupid-mo",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "2020-04",
+      "label": "data of the published analysis",
+      "locator": "arXiv:2011.13243, data taking",
+      "note": "",
+      "quote": "between March 2019 and April 2020",
+      "sources": [
+        "src:plots-cupid-mo-2020"
+      ],
+      "start": "2019-03",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "no later data reported here",
+      "locator": "arXiv:2011.13243, data taking",
+      "note": "No source consulted states when the detector stopped.",
+      "quote": "between March 2019 and April 2020",
+      "sources": [
+        "src:plots-cupid-mo-2020"
+      ],
+      "start": "2020",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "key_specs": [],
+  "kind": "double_beta_decay",
+  "lineage": [],
+  "links": {
+    "website": null
+  },
+  "name": "CUPID-Mo",
+  "notes": [
+    "No collaboration record: the sources consulted name an author list, not a collaboration with a roster of its own."
+  ],
+  "physics_goals": [
+    {
+      "confidence": "verified",
+      "locator": "arXiv:2011.13243, abstract",
+      "note": "",
+      "quote": "The CUPID-Mo experiment at the Laboratoire Souterrain de Modane (France) is a demonstrator for CUPID",
+      "sources": [
+        "src:plots-cupid-mo-2020"
+      ],
+      "value": "Search for neutrinoless double beta decay of molybdenum-100",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:plots-cupid-mo-2020"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "CUPID-Mo tested crystals containing molybdenum in a French underground laboratory, looking for a very rare nuclear decay that would show the neutrino is its own antiparticle.",
+    "technical": "4.2 kg array of 20 enriched Li2MoO4 scintillating bolometers in the EDELWEISS cryostat at Modane, a demonstrator for CUPID."
+  },
+  "topic_ids": [
+    "topic:neutrinoless-double-beta-decay",
+    "topic:neutrino-physics"
+  ],
+  "type": "experiment"
+}

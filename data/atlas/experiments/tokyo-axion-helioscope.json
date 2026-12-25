@@ -1,0 +1,101 @@
+{
+  "accelerator_ids": [],
+  "aliases": [
+    "Sumico"
+  ],
+  "beamline_ids": [],
+  "collaboration_ids": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "D"
+  },
+  "external": {
+    "greybook": null,
+    "inspire_experiment": null,
+    "wikidata": null
+  },
+  "facility_roles": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "facility_id": "facility:university-of-tokyo-hongo",
+      "locator": "arXiv:hep-ex/9805026, affiliations",
+      "note": "The authors' address; no source consulted names the room of the helioscope.",
+      "quote": "Department of Physics, School of Science, University of Tokyo, 7-3-1 Hongo, Bunkyo-ku, Tokyo 113-0033, Japan",
+      "role": "host",
+      "sources": [
+        "src:plots-sumico-1998"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "id": "experiment:tokyo-axion-helioscope",
+  "intervals": [
+    {
+      "confidence": "uncertain",
+      "end": "2008-04",
+      "label": "solar axion searches reported from 1998; last recorded run to April 2008",
+      "locator": "arXiv:0806.2230, section 3",
+      "note": "The start is the date of the first result; the end is the last run a source consulted reports.",
+      "quote": "From December 2007 through April 2008, a measurement employing dispersion-matching gas was performed",
+      "sources": [
+        "src:plots-sumico-2008"
+      ],
+      "start": "1998-05",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "no later run reported",
+      "locator": "arXiv:0806.2230, section 3",
+      "note": "No source consulted states that the programme ended.",
+      "quote": "From December 2007 through April 2008, a measurement employing dispersion-matching gas was performed",
+      "sources": [
+        "src:plots-sumico-2008"
+      ],
+      "start": "2008",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "key_specs": [],
+  "kind": "axion",
+  "lineage": [],
+  "links": {
+    "website": null
+  },
+  "name": "Tokyo axion helioscope",
+  "notes": [
+    "No collaboration record: the sources consulted name an author list, not a collaboration with a roster of its own."
+  ],
+  "physics_goals": [
+    {
+      "confidence": "verified",
+      "locator": "arXiv:hep-ex/9805026, abstract",
+      "note": "",
+      "quote": "We have searched for axions which could be produced in the solar core",
+      "sources": [
+        "src:plots-sumico-1998"
+      ],
+      "value": "Detect solar axions converted to X-rays in a magnetic field",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:plots-sumico-1998",
+    "src:plots-sumico-2008"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "A small telescope in Tokyo that followed the Sun with a strong magnet, to catch axions made in the Sun by turning them into X-rays.",
+    "technical": "Tracking helioscope (Sumico): a 2.3 m, 4 T superconducting magnet with gas for mass matching and PIN-photodiode X-ray detectors."
+  },
+  "topic_ids": [
+    "topic:axions-alps"
+  ],
+  "type": "experiment"
+}

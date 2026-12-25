@@ -1,0 +1,67 @@
+{
+  "aliases": [],
+  "countries": [
+    "JP"
+  ],
+  "country": [
+    "JP"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "D"
+  },
+  "id": "facility:university-of-tokyo-hongo",
+  "intervals": [
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "hosting the search recorded here",
+      "locator": "arXiv:hep-ex/9805026, affiliations",
+      "note": "No source consulted gives a founding date; the start is the first paper of the search here, a lower bound for hosting.",
+      "quote": "Department of Physics, School of Science, University of Tokyo, 7-3-1 Hongo, Bunkyo-ku, Tokyo 113-0033, Japan",
+      "sources": [
+        "src:plots-sumico-1998"
+      ],
+      "start": "1998",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "kind": "research_laboratory",
+  "links": {
+    "website": null
+  },
+  "name": "University of Tokyo (Hongo)",
+  "notes": [
+    "Facility record at the level needed for one axion search."
+  ],
+  "operator_ids": [],
+  "operator_text": {
+    "confidence": "approximate",
+    "locator": "arXiv:hep-ex/9805026, affiliations",
+    "note": "Taken from the affiliation or the paper's own words; no separate operator page was consulted.",
+    "quote": "Department of Physics, School of Science, University of Tokyo, 7-3-1 Hongo, Bunkyo-ku, Tokyo 113-0033, Japan",
+    "sources": [
+      "src:plots-sumico-1998"
+    ],
+    "value": "University of Tokyo (Hongo)",
+    "verified_at": "2026-12-22"
+  },
+  "primary_site_id": "site:university-of-tokyo-hongo-campus",
+  "related_facility_ids": [],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:plots-sumico-1998",
+    "src:geo-university-of-tokyo-hongo-nominatim"
+  ],
+  "specs": {},
+  "status": "active",
+  "summary": {
+    "plain": "The Hongo campus of the University of Tokyo, home of the group that built a small telescope to look for axions from the Sun.",
+    "technical": "University laboratory of the Tokyo axion helioscope (Sumico) group."
+  },
+  "topic_ids": [
+    "topic:axions-alps"
+  ],
+  "type": "facility"
+}

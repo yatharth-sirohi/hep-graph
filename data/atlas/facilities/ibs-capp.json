@@ -1,0 +1,67 @@
+{
+  "aliases": [],
+  "countries": [
+    "KR"
+  ],
+  "country": [
+    "KR"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "D"
+  },
+  "id": "facility:ibs-capp",
+  "intervals": [
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "hosting the search recorded here",
+      "locator": "arXiv:2012.10764, affiliations",
+      "note": "No source consulted gives a founding date; the start is the first paper of the search here, a lower bound for hosting.",
+      "quote": "Center for Axion and Precision Physics Research (CAPP), IBS, Daejeon 34051, Republic of Korea",
+      "sources": [
+        "src:plots-capp-2020"
+      ],
+      "start": "2020",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "kind": "research_laboratory",
+  "links": {
+    "website": null
+  },
+  "name": "IBS Center for Axion and Precision Physics Research",
+  "notes": [
+    "Facility record at the level needed for one axion search."
+  ],
+  "operator_ids": [],
+  "operator_text": {
+    "confidence": "approximate",
+    "locator": "arXiv:2012.10764, affiliations",
+    "note": "Taken from the affiliation or the paper's own words; no separate operator page was consulted.",
+    "quote": "Center for Axion and Precision Physics Research (CAPP), IBS, Daejeon 34051, Republic of Korea",
+    "sources": [
+      "src:plots-capp-2020"
+    ],
+    "value": "IBS Center for Axion and Precision Physics Research",
+    "verified_at": "2026-12-22"
+  },
+  "primary_site_id": "site:ibs-capp-munji-campus",
+  "related_facility_ids": [],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:plots-capp-2020",
+    "src:geo-ibs-capp-nominatim"
+  ],
+  "specs": {},
+  "status": "active",
+  "summary": {
+    "plain": "A Korean research centre in Daejeon that searches for axions with microwave cavities inside strong magnets.",
+    "technical": "Institute for Basic Science centre in Daejeon running axion haloscopes."
+  },
+  "topic_ids": [
+    "topic:axions-alps"
+  ],
+  "type": "facility"
+}
