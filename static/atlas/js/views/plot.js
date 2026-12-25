@@ -136,13 +136,15 @@ export async function mount(ctx) {
       appLink(ctx, { type: 'view', slug: bundle.full_page }, 'This plot has a page of its own, with an exercise.'),
     ]));
   }
-  if (slug === 'neutrino-mixing') { // where each experiment stands for these splittings (views/baseline.js)
-    root.append(h('p', { class: 'pp-own' }, [appLink(ctx, { type: 'view', slug: 'baseline' }, 'Why each neutrino experiment sits where it does.')]));
-  }
   host.body.append(root);
 
   const tail = () => {
     root.append(section('How to read it', h('p', { 'data-gloss': '' }, panel.read), 'pp-read'));
+    // Where each experiment stands for these splittings (views/baseline.js). Below the chart, so that
+    // one Tab from the panel links still reaches the marks.
+    if (slug === 'neutrino-mixing') {
+      root.append(h('p', { class: 'pp-own' }, [appLink(ctx, { type: 'view', slug: 'baseline' }, 'Why each neutrino experiment sits where it does.')]));
+    }
   };
   const leftOut = () => {
     if (panel.left_out.length) {
