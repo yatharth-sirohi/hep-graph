@@ -1057,6 +1057,24 @@ inside a combination whose words name none. It holds no measured number: values
 are the plots' own. `models.py` checks that every named point is drawn by some
 measurement file. It is not a detector model.
 
+**A46. Goals beside today's best: `frontier.json` (2026-12-25).**
+`data/atlas/models/frontier.json` (`type: frontier`, `views/frontier.js`) holds,
+for one question at a time, the goals experiments have stated. **A goal is not a
+measurement:** goals live only in this file, never in `measurements/` or
+`limits/`, and a `projection` kind was deliberately not added to the measurement
+format. Each goal has `value`, `quote`, `locator`, `sources`, `year` (when the
+goal was stated), `level` (the confidence level the quote prints, or
+`"not stated"`, or `"3σ"` for a discovery reach; where the level is printed
+away from the value, `level_quote` and `level_locator` give those words), `assumes` (exposure or running time), `stated_as`, and
+`on_scale`, with `why_off` for a goal on another definition. Today's `best` is
+never read from a goal: its `from` is `measurements`, `precision`, `curves`
+(published limit curves read at one mass), `stated` (a result with its own quote)
+or `none`, and the build works it out. A question's optional `also` is a published
+limit shown beside today's best and never on the scale, with `why` (a limit that
+combines several experiments, for instance). `scaling` holds the sourced
+exposure-scaling powers (1 and 0.5). `frontier.py` checks it; it is not a
+detector model.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human

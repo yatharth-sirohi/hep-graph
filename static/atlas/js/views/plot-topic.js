@@ -5,6 +5,7 @@ import { h } from './chart.js';
 import { drawPlot, ensureStyles } from './plot-draw.js';
 import { conversionText, modelNote, tipLines } from './plot-model.js';
 import { PLOTS, VIEW_NAME } from './plot-rows.js';
+import { frontierHref } from './plot-links.js';
 import * as loader from '../loader.js';
 import { isPlainClick, routeHref } from '../address.js';
 import { quoteView } from '../tex.js';
@@ -29,6 +30,7 @@ export async function fillTopicFigure(element, { plot, panel: panelId }, timelin
     h('p', { class: 'topic-figure-name' }, [h('strong', {}, panel.title), panel.y.compact ? h('span', {}, panel.y.label) : null].filter(Boolean)),
     h('p', { class: 'topic-figure-lede' }, panel.lede),
     holder, detail, full,
+    ...(frontierHref(plot, panel.id) ? [h('a', { class: 'topic-figure-next', href: frontierHref(plot, panel.id) }, 'Today’s best against the next goals')] : []),
     h('details', { class: 'topic-figure-read' }, [h('summary', {}, 'How to read it'), h('p', {}, panel.read)]),
   );
 

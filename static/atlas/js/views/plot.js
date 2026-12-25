@@ -11,6 +11,7 @@ import { annotatePage } from '../glossary.js';
 import { bibtexText, buildModel, citationText, conversionText, csvText, fadedByTime, methodLines, modelNote, paperId, printedNumber, quantityName, recentFrom } from './plot-model.js';
 import { PLOTS, VIEW_NAME, plotFor, plotHref } from './plot-rows.js';
 import { combinable } from './agree-model.js';
+import { frontierHref } from './plot-links.js';
 import { isPlainClick, routeHref, routePath } from '../address.js';
 import { renderEvidenceItem } from '../provenance.js';
 import { quoteView, readableView } from '../tex.js';
@@ -126,6 +127,7 @@ export async function mount(ctx) {
 
   const root = h('div', { class: 'pp' });
   root.append(h('p', { class: 'pp-lede', 'data-gloss': '' }, panel.lede));
+  if (frontierHref(slug, panel.id)) root.append(h('p', { class: 'pp-next' }, h('a', { href: frontierHref(slug, panel.id) }, 'Today’s best against what the next experiments aim for')));
   if (bundle.panels.length > 1) {
     root.append(h('nav', { class: 'pp-panels', 'aria-label': 'Quantities on this plot' },
       h('ul', {}, bundle.panels.map((p) => h('li', {}, plotLink(ctx, slug, p.id,

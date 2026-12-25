@@ -163,6 +163,24 @@ const SET_LIMIT_PARAMS = [['lm1', 'case'], ['lm2', 'exposure'], ['lm3', 'efficie
 const limitValue = (name, value) => ((name === 'case' ? /^[a-z0-9-]{1,30}$/ : /^\d{1,6}(\.\d{1,6})?$/).test(value ?? '') ? value : null);
 const parseSetLimit = (params) => (SET_LIMIT_PARAMS.some(([k]) => params.has(k))
   ? Object.fromEntries(SET_LIMIT_PARAMS.map(([k, name]) => [name, limitValue(name, params.get(k))])) : null);
+// ---- today's best and the next goals (views/frontier.js): `nx1` the question, `nx2=bg` the
+// square-root rule, `nx3` the exposure multiple.
+const onFrontier = (entity) => entity?.type === 'view' && /^frontier\/?$/.test(String(entity.slug));
+function parseFrontier(params) {
+  if (!['nx1', 'nx2', 'nx3'].some((k) => params.has(k))) return null;
+  const k = Number(params.get('nx3'));
+  return {
+    q: /^[a-z0-9-]{1,40}$/.test(params.get('nx1') || '') ? params.get('nx1') : null,
+    regime: params.get('nx2') === 'bg' ? 'bg' : 'free',
+    k: Number.isFinite(k) && k > 1 ? Math.min(k, 10000) : 1,
+  };
+}
+function writeFrontier(params, view) {
+  if (!view) return;
+  if (view.q) params.set('nx1', view.q);
+  if (view.regime === 'bg') params.set('nx2', 'bg');
+  if (view.k > 1) params.set('nx3', String(view.k));
+}
 // ---- two detectors in one room (views/room.js): `ml` (<detector>/<part>) and `mc` ----
 const onRoom = (entity) => entity?.type === 'view' && /^room(\/|$)/.test(String(entity.slug));
 // ---- room -- end --------------------------------------------------------------
@@ -278,6 +296,7 @@ function parseSearch(search) {
     findView: parseFind(params),
     setLimit: parseSetLimit(params),
     agreeView: parseAgree(params),
+    frontier: parseFrontier(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -447,6 +466,7 @@ function buildURL(state) {
   if (onFind(state.entity)) writeFind(params, state.findView);
   if (onSetLimit(state.entity)) for (const [k, name] of SET_LIMIT_PARAMS) if (state.setLimit?.[name] != null) params.set(k, state.setLimit[name]);
   if (onAgree(state.entity)) for (const k of AGREE_PARAMS) if (state.agreeView?.[k] != null) params.set(k, state.agreeView[k]);
+  if (onFrontier(state.entity)) writeFrontier(params, state.frontier);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -511,6 +531,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onFind(current.entity)) current.findView = null;
   if (!onSetLimit(current.entity)) current.setLimit = null;
   if ('entity' in patch && !('agreeView' in patch) && previousEntity?.slug !== current.entity?.slug) current.agreeView = null;
+  if (!onFrontier(current.entity)) current.frontier = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   const url = buildURL(current);
@@ -594,7 +615,8 @@ export function patchFromLink(href) {
     ['eb1', 'errorBudget'], ['eb2', 'errorBudget'], ['eb3', 'errorBudget'], ['eb4', 'errorBudget'],
     ['od1', 'findView'], ['od2', 'findView'], ['od3', 'findView'], ['od4', 'findView'], ['od5', 'findView'], ['od6', 'findView'],
     ...SET_LIMIT_PARAMS.map(([param]) => [param, 'setLimit']),
-    ['ag1', 'agreeView'], ['ag2', 'agreeView'], ['ag3', 'agreeView'], ['ag4', 'agreeView']];
+    ['ag1', 'agreeView'], ['ag2', 'agreeView'], ['ag3', 'agreeView'], ['ag4', 'agreeView'],
+    ['nx1', 'frontier'], ['nx2', 'frontier'], ['nx3', 'frontier']];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }

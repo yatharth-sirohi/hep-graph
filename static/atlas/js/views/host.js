@@ -137,6 +137,7 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
       oneSecond: state.oneSecond,
       setLimit: state.setLimit,
       agreeView: state.agreeView,
+      frontier: state.frontier,
       atlas,
       index,
       loader,

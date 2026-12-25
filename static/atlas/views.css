@@ -1760,6 +1760,13 @@ a.rs-lane-link {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+.rs-lane-next {
+  display: inline-block;
+  min-height: 24px;
+  font-size: var(--text-xs);
+  font-weight: 400;
+}
+.rs-canvas.is-stacked .rs-lane-next { margin-left: var(--space-2); }
 .rs-lane-count {
   display: block;
   color: var(--muted);

@@ -10,6 +10,7 @@ export const ACTIVITY_ROWS = [
   { slug: 'discovery', title: 'Watch a discovery grow', lead: 'Fill a histogram with made-up events until the Higgs bump stands out.', href: '/atlas/view/discovery/higgs' },
   { slug: 'one-second', title: 'One second at the LHC', lead: 'Stretch one second and see how much fits in it, and how little is kept.', href: '/atlas/view/one-second' },
   { slug: 'find-particle', title: 'Find a particle in real collision data', lead: 'Real CMS muon pairs: cut them and watch the J/psi, the upsilon and the Z stand out.', href: '/atlas/view/find-particle' },
+  { slug: 'frontier', title: 'Today’s best, and what comes next', lead: 'How much further must the next experiments reach? Give today’s more running and see.', href: '/atlas/view/frontier' },
   { slug: 'ride', title: 'Ride the beam', lead: 'Follow a proton to a collision, or a neutrino through the Earth.', href: '/atlas/view/ride/lhc' },
   { slug: 'bend', title: 'Bend a track', lead: 'See how a magnet measures momentum in CMS, ATLAS and ALICE.', href: '/atlas/view/bend' },
   { slug: 'decay', title: 'Can this decay happen?', lead: 'Pick a particle and its products. Check the conservation laws, then see how far it flies.', href: '/atlas/view/decay-check' },
@@ -35,4 +36,5 @@ export const ACTIVITY_WORDS = {
   'one-second': ['bunch crossings', 'trigger rate', 'pile-up'],
   'set-limit': ['proton decay limit', 'no events seen', '90% confidence level', 'set your own limit'],
   agree: ['combine measurements', 'weighted average', 'chi-square', 'tension between measurements'],
+  frontier: ['next generation', 'projected sensitivity', 'future experiments'],
 };

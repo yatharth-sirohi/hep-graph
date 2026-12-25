@@ -17,6 +17,7 @@ import {
   FORMS, WORKING_TITLE, buildLanes, dateText, formCounts, lanesByResult, markForm, paperLink, parseArg,
   resultMoment, shortExperimentName,
 } from './results-rows.js';
+import { frontierTopicHref } from './plot-links.js';
 import { MARK, layoutLane, markLabel, yearTicks } from './results-layout.js';
 import { routeHref } from '../address.js';
 
@@ -341,6 +342,9 @@ export async function mount(ctx) {
       const head = h('h3', { class: 'rs-lane-head' }, [
         lane.topicId && lane.id !== 'lane:other' ? link(topicRoute(lane.topicId), lane.name, 'rs-lane-link') : h('span', { class: 'rs-lane-link' }, lane.name),
         h('span', { class: 'rs-lane-count' }, plural(items.length, 'result', 'results')),
+        frontierTopicHref(lane.topicId) && lane.id !== 'lane:other' ? h('a', {
+          class: 'rs-lane-next', href: frontierTopicHref(lane.topicId), 'aria-label': `What comes next: ${lane.name}`,
+        }, 'What comes next') : null,
       ]);
       nodes.push(h('section', { class: 'rs-lane', 'data-lane': lane.id, 'aria-label': lane.name }, [head, track]));
     }
