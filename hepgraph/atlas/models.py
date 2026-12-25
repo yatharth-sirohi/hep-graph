@@ -2310,6 +2310,92 @@ def _bend(record: dict, models: dict) -> tuple[_Reader, dict]:
 
 
 # ---------------------------------------------------------------------------
+# The decay checker (views/decay-check.js): particle masses, lifetimes and published decays
+# ---------------------------------------------------------------------------
+
+DECAY_SLUG = 'decay-check'
+_DECAY_QUANTITIES = {
+    'mass': ('mass_energy', ('MeV/c^2', 'GeV/c^2')),
+    'lifetime': ('time', ('s',)),
+    'width': ('energy', ('keV', 'MeV', 'GeV')),
+}
+
+
+def _is_decay(record: dict) -> bool:
+    return record.get('type') == 'decay_facts'
+
+
+def _printed(reader: _Reader, node: Any, tokens: tuple) -> None:
+    """A node with `printed` holds the number as the source prints it: it is in the quote,
+    and `value` is that number times 10^`exp10`."""
+    if not isinstance(node, dict) or 'printed' not in node:
+        return
+    printed = _text(node.get('printed'))
+    if printed not in _text(node.get('quote')):
+        reader.error('model-quote', tokens, f'the quote does not hold the printed number {printed!r}')
+    elif float(f'{printed}e{node.get("exp10", 0)}') != node.get('value'):
+        reader.error('model-quote', tokens, f'`value` {node.get("value")!r} is not the printed {printed!r}')
+
+
+def _decay(record: dict) -> _Reader:
+    """The findings about `decay-check.json`, in a reader that reads no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    tables = {'constants': dict, 'families': dict, 'particles': list, 'decays': list, 'searches': list,
+              'rules': dict, 'published': dict, 'landmarks': list}
+    if record.get('schema') != SCHEMA or record.get('slug') != DECAY_SLUG \
+            or not all(isinstance(record.get(k), kind) and record[k] for k, kind in tables.items()) \
+            or set(record['constants']) != {'c', 'hbar_c'} or set(record['rules']) != {'charge', 'baryon', 'lepton'}:
+        reader.error('model-type', (), 'the decay file needs `schema`, `slug` "decay-check" and '
+                     + ', '.join(tables))
+        return reader
+    reader.value(record['constants']['c'], ('constants', 'c'), 'speed', ('m/s',))
+    reader.value(record['constants']['hbar_c'], ('constants', 'hbar_c'), 'hbar_c', ('MeV fm',))
+    for key, node in record['families'].items():
+        reader.cited(node, ('families', key))
+    for key, node in record['rules'].items():
+        reader.cited(node, ('rules', key))
+    ids: set[str] = set()
+    for n, row in enumerate(record['particles']):
+        tokens = ('particles', n)
+        if not isinstance(row, dict) or not all(_text(row.get(k)) for k in ('id', 'name', 'symbol')) \
+                or row.get('family') not in record['families'] \
+                or not all(isinstance(row.get(k), int) for k in ('charge', 'baryon', 'le', 'lmu', 'ltau')):
+            reader.error('model-type', tokens, 'a particle needs `id`, `name`, `symbol`, a known `family` and '
+                         'whole numbers `charge`, `baryon`, `le`, `lmu`, `ltau`')
+            continue
+        for new in (row['id'], (row.get('anti') or {}).get('id')):
+            if new in ids:
+                reader.error('model-type', tokens, f'the id {new!r} is used twice')
+            elif new:
+                ids.add(new)
+        if 'lifetime' in row and 'width' in row:
+            reader.error('model-type', tokens, 'a particle has a `lifetime` or a `width`, not both')
+        for key, (dimension, units) in _DECAY_QUANTITIES.items():
+            if key in row:
+                reader.value(row[key], (*tokens, key), dimension, units)
+                _printed(reader, row[key], (*tokens, key))
+    for table, key, dimension, units in (('decays', 'momentum', 'momentum', ('MeV/c',)),
+                                         ('searches', 'limit', 'fraction', ('',))):
+        for n, row in enumerate(record[table]):
+            tokens = (table, n)
+            named = [row.get('parent'), *(row.get('daughters') or [None])] if isinstance(row, dict) else [None]
+            if not all(name in ids for name in named):
+                reader.error('model-type', tokens, 'a decay needs a known `parent` and known `daughters`')
+                continue
+            reader.value(row.get(key), (*tokens, key), dimension, units)
+            _printed(reader, row[key], (*tokens, key))
+    published = record['published']
+    reader.value(published.get('momentum'), ('published', 'momentum'), 'momentum', ('MeV/c',))
+    reader.value(published.get('flight'), ('published', 'flight'), 'length', ('cm',))
+    if published.get('parent') not in ids or not all(d in ids for d in published.get('daughters') or [None]):
+        reader.error('model-type', ('published',), 'the published case needs known particles')
+    for n, row in enumerate(record['landmarks']):
+        reader.value(row.get('radius'), ('landmarks', n, 'radius'), 'length', ('cm', 'm'))
+    return reader
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -2336,6 +2422,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _discovery(record)
     if _is_bend(record):                                             # A43
         return _bend(record, atlas.models)[0]
+    if _is_decay(record):
+        return _decay(record)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -2389,7 +2477,7 @@ def build_bundles(atlas) -> dict[str, dict]:
     index: dict[str, dict] = {}
     for slug in sorted(atlas.models):
         record = atlas.models[slug]
-        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record):
+        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record) or _is_decay(record):
             reader = _read(atlas, slug)
             if reader.failed:
                 rule, tokens, message, _ = reader.problems[0]

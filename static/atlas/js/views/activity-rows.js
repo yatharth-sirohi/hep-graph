@@ -10,6 +10,7 @@ export const ACTIVITY_ROWS = [
   { slug: 'discovery', title: 'Watch a discovery grow', lead: 'Fill a histogram with made-up events until the Higgs bump stands out.', href: '/atlas/view/discovery/higgs' },
   { slug: 'ride', title: 'Ride the beam', lead: 'Follow a proton to a collision, or a neutrino through the Earth.', href: '/atlas/view/ride/lhc' },
   { slug: 'bend', title: 'Bend a track', lead: 'See how a magnet measures momentum in CMS, ATLAS and ALICE.', href: '/atlas/view/bend' },
+  { slug: 'decay', title: 'Can this decay happen?', lead: 'Pick a particle and its products. Check the conservation laws, then see how far it flies.', href: '/atlas/view/decay-check' },
   { slug: 'design', title: 'Design a detector', lead: 'Choose layers to catch a particle and see what gets through.', href: '/atlas/view/design' },
   { slug: 'sees', title: 'What the detector sees', lead: 'Watch a made-up particle light up the sensors of a real detector.', href: '/atlas/view/sees/super-kamiokande' },
 ];
@@ -20,6 +21,7 @@ export const ACTIVITY_WORDS = {
   fire: ['particle gun', 'what stops a particle', 'what stops a muon'],
   shaft: ['ride down a mine', 'ride down', 'go underground', 'muon rate underground'],
   room: ['two detectors', 'detectors side by side', 'compare detector sizes in 3D'],
+  decay: ['decay checker', 'conservation laws', 'particle lifetime', 'decay length', 'how far does a particle fly'],
   powers: ['how big is CMS', 'zoom from a person to the Earth', 'scale of the LHC'],
   ride: ['ride a beam', 'proton journey'],
   bend: ['how a magnet measures momentum', 'sagitta', 'momentum resolution'],

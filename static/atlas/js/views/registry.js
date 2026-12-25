@@ -249,6 +249,13 @@ export const VIEWS = {
       subtitle: 'Made-up events fill a histogram until the bump appears',
     }],
   },
+  // ---- the decay checker: /atlas/view/decay-check (views/decay-check.js)
+  'decay-check': {
+    title: 'Can this decay happen?',
+    load: () => import('./decay-check.js'),
+    readsYear: false,
+    pageTitle: (arg) => (arg ? null : 'Can this decay happen? And how far does it fly?'),
+  },
   // ---- ride the beam (ride.js): a proton through CERN's chain (`ride/lhc`), or a neutrino
   // through the Earth (`ride/<beamline>[~<row>]`).
   ride: {

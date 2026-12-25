@@ -1001,6 +1001,17 @@ or `{"from_model": "<slug>", "layer": "<id>", "dim": "<key>"}` stands for that
 sourced value. `models.py` checks the file (`model-quote`, `model-dimension`,
 `model-from-spec`, `model-count`). It is not a detector model.
 
+**A47. The figures of the decay checker (2026-12-25).**
+`data/atlas/models/decay-check.json` has `type: "decay_facts"`: `constants` (c,
+ħc), `families` (the summary-table heading that places a particle, with its
+baryon number), `particles` (charge, baryon and lepton numbers; `mass`, and a
+`lifetime` or a `width`; an `anti` name where the antiparticle is another
+particle), published `decays` with the momentum of the products, `searches`
+(upper limits on forbidden decays), one quoted statement per conservation law in
+`rules`, the `published` flight case and `landmarks` (detector radii). A value
+with `printed` (and `exp10`) must hold that number in its quote and equal it.
+It is not a detector model.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human

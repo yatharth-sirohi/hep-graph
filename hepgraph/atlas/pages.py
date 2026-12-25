@@ -75,6 +75,9 @@ VIEW_PAGES = {
     'view/bend': ('Bend a track: how a magnet measures momentum',
                   'Send one particle through the trackers of CMS, ATLAS and ALICE, change its momentum, the field and '
                   'the radius, and see how far its path bows and how well the momentum is measured.'),
+    'view/decay-check': ('Can this decay happen? And how far does it fly?',
+                         'Pick a particle and its decay products, check charge, baryon number, lepton numbers and '
+                         'energy, then see how far it flies at your momentum.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
     'view/design': ('Design a detector', 'Choose a tracker, a magnet coil, calorimeters and muon chambers, order them, '

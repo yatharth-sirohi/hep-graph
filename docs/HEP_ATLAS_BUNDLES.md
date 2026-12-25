@@ -659,6 +659,10 @@ replaced by the sourced value that model's record holds (the value node, with
 measured points, `published` resolutions) and the ALICE `reasons` of
 `/atlas/view/bend` (`views/bend.js`). It is not in `models/index.json`.
 
+`models/decay-check.json` (A47) is `data/atlas/models/decay-check.json` as
+authored, the particle values of `/atlas/view/decay-check`; also not in
+`models/index.json`.
+
 `models/powers-of-ten.json` (A34, `scale_stops.py`) is the lazy bundle of
 `/atlas/view/powers`: `person: {m}`, `detector_slug`, `cavern` (`name` and
 `length`/`width`/`height`), `ring` (`name`, `site`, `circumference`, `outline` as
