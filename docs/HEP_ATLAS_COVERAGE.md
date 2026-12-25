@@ -1,6 +1,6 @@
 # HEP Atlas coverage
 
-Generated 2026-12-24 by `scripts/atlas_coverage_report.py`. Every number here is
+Generated 2026-12-25 by `scripts/atlas_coverage_report.py`. Every number here is
 computed from `data/atlas/`; none of it is asserted by hand. The atlas does not
 claim to contain every experiment in experimental high-energy physics, and the
 interface says only "coverage updated" with this date.
@@ -13,7 +13,7 @@ interface says only "coverage updated" with this date.
 | beamline | 7 |
 | collaboration | 348 |
 | detector | 410 |
-| document | 184 |
+| document | 203 |
 | experiment | 413 |
 | facility | 101 |
 | geometry | 368 |
@@ -22,10 +22,10 @@ interface says only "coverage updated" with this date.
 | person | 12 |
 | result | 670 |
 | site | 177 |
-| source | 5070 |
+| source | 5142 |
 | topic | 49 |
-| tour | 6 |
-| membership rows | 8867 |
+| tour | 9 |
+| membership rows | 8868 |
 
 ## Coverage by tier
 
@@ -95,15 +95,15 @@ exists with sourced content. Gaps are computed per record, not declared.
 | Atmospheric neutrinos | 3 | 3 | 2 | 0 | 0 | 0 | 0 |
 | Axions and ALPs | 7 | 7 | 2 | 0 | 1 | 0 | 5 |
 | Coherent elastic neutrino-nucleus scattering | 5 | 5 | 1 | 0 | 0 | 0 | 4 |
-| Colliders | 64 | 64 | 10 | 1 | 2 | 0 | 48 |
+| Colliders | 64 | 64 | 13 | 1 | 2 | 0 | 45 |
 | Cosmic rays, gamma rays and astroparticle | 13 | 13 | 1 | 2 | 3 | 0 | 11 |
 | Dark matter direct detection | 85 | 85 | 27 | 3 | 8 | 5 | 54 |
 | Direct neutrino mass | 6 | 6 | 1 | 1 | 0 | 0 | 5 |
-| Fixed target, rare kaons and long-lived particles | 18 | 18 | 3 | 4 | 1 | 0 | 15 |
-| Gamma rays | 15 | 15 | 5 | 2 | 2 | 0 | 8 |
-| Heavy ions | 21 | 21 | 4 | 0 | 4 | 1 | 17 |
-| High-energy and astrophysical neutrinos | 14 | 14 | 5 | 2 | 1 | 0 | 7 |
-| Muon precision and rare processes | 16 | 16 | 6 | 0 | 2 | 0 | 9 |
+| Fixed target, rare kaons and long-lived particles | 18 | 18 | 4 | 4 | 1 | 0 | 14 |
+| Gamma rays | 15 | 15 | 6 | 2 | 2 | 0 | 6 |
+| Heavy ions | 21 | 21 | 5 | 0 | 4 | 1 | 14 |
+| High-energy and astrophysical neutrinos | 14 | 14 | 9 | 2 | 1 | 0 | 3 |
+| Muon precision and rare processes | 16 | 16 | 9 | 0 | 2 | 0 | 6 |
 | Neutrinoless double beta decay | 18 | 18 | 7 | 1 | 4 | 0 | 9 |
 | Reactor and low-energy neutrinos | 17 | 17 | 8 | 2 | 1 | 0 | 8 |
 | Solar and radiochemical neutrinos | 7 | 7 | 2 | 0 | 1 | 0 | 4 |
@@ -111,11 +111,11 @@ exists with sourced content. Gaps are computed per record, not declared.
 | cmb | 12 | 12 | 0 | 1 | 1 | 1 | 12 |
 | dark_energy_survey | 6 | 6 | 0 | 0 | 0 | 0 | 6 |
 | electroweak_precision | 7 | 7 | 1 | 1 | 1 | 1 | 6 |
-| hadron_structure | 23 | 23 | 6 | 0 | 6 | 1 | 14 |
+| hadron_structure | 23 | 23 | 7 | 0 | 6 | 1 | 13 |
 | neutron_precision | 11 | 11 | 0 | 1 | 0 | 1 | 11 |
 | nucleon_decay | 5 | 5 | 0 | 0 | 0 | 0 | 5 |
-| rare_kaon | 2 | 2 | 0 | 1 | 1 | 1 | 2 |
-| **All** | **413** | **413** | **106** | **23** | **40** | **12** | **282** |
+| rare_kaon | 2 | 2 | 0 | 1 | 1 | 1 | 1 |
+| **All** | **413** | **413** | **120** | **23** | **40** | **12** | **264** |
 
 ## Per-experiment detail
 
@@ -195,7 +195,7 @@ exists with sourced content. Gaps are computed per record, not declared.
 | ATLAS | researched | — |
 | BCF | researched | technical documents |
 | BES | researched | technical documents |
-| BES-II | researched | technical documents |
+| BES-II | researched | — |
 | BES-III | researched | technical documents |
 | BaBar | researched | — |
 | Baryon-Antibaryon (ADONE) | researched | technical documents |
@@ -229,8 +229,8 @@ exists with sourced content. Gaps are computed per record, not declared.
 | MAC | researched | technical documents |
 | MARK J | researched | technical documents |
 | MEA | researched | technical documents |
-| Mark I | researched | technical documents |
-| Mark II | researched | technical documents |
+| Mark I | researched | — |
+| Mark II | researched | — |
 | Mark III | researched | technical documents |
 | MoEDAL | researched | technical documents |
 | Mu-Pion (ADONE) | researched | technical documents |
@@ -385,7 +385,7 @@ exists with sourced content. Gaps are computed per record, not declared.
 | Fermilab E288 | researched | detector, technical documents |
 | HERA-B | researched | technical documents |
 | HPS | researched | technical documents |
-| KOTO | researched | technical documents |
+| KOTO | researched | — |
 | KTeV | researched | — |
 | MATHUSLA | researched | detector, technical documents |
 | NA48 | researched | technical documents |
@@ -401,13 +401,13 @@ exists with sourced content. Gaps are computed per record, not declared.
 | --- | --- | --- |
 | ARGO-YBJ | researched | technical documents |
 | CANGAROO | researched | — |
-| CTAO | researched | technical documents |
+| CTAO | researched | — |
 | H.E.S.S. | researched | technical documents |
 | HAGAR | researched | collaboration, technical documents |
 | HAWC | researched | — |
 | HEGRA | researched | — |
 | LHAASO | researched | historical intervals |
-| MACE | researched | collaboration, technical documents |
+| MACE | researched | collaboration |
 | MAGIC | researched | — |
 | Milagro | researched | — |
 | SWGO | researched | historical intervals |
@@ -419,13 +419,13 @@ exists with sourced content. Gaps are computed per record, not declared.
 
 | Experiment | State | Still missing |
 | --- | --- | --- |
-| BM@N | researched | historical intervals, technical documents |
-| BRAHMS | researched | technical documents |
+| BM@N | researched | historical intervals |
+| BRAHMS | researched | — |
 | CBM | researched | historical intervals, technical documents |
 | CERES | researched | — |
 | HADES | researched | historical intervals, technical documents |
 | HELIOS (NA34/2) | researched | technical documents |
-| MPD | researched | historical intervals, major results, technical documents |
+| MPD | researched | historical intervals, major results |
 | NA35 | researched | technical documents |
 | NA38 | researched | technical documents |
 | NA44 | researched | technical documents |
@@ -447,16 +447,16 @@ exists with sourced content. Gaps are computed per record, not declared.
 | --- | --- | --- |
 | AMANDA | researched | collaboration, detector, technical documents |
 | ANITA | researched | technical documents |
-| ANTARES | researched | technical documents |
+| ANTARES | researched | — |
 | ARA | researched | — |
 | ARIANNA | researched | — |
-| Baikal-GVD | researched | technical documents |
-| GRAND | researched | technical documents |
+| Baikal-GVD | researched | — |
+| GRAND | researched | — |
 | IceCube | researched | — |
 | IceCube-Gen2 | researched | detector |
 | KM3NeT | researched | — |
 | Kamiokande | researched | collaboration, detector, technical documents |
-| P-ONE | researched | technical documents |
+| P-ONE | researched | — |
 | RNO-G | researched | — |
 | TRIDENT | researched | historical intervals |
 
@@ -468,16 +468,16 @@ exists with sourced content. Gaps are computed per record, not declared.
 | DeeMe | researched | technical documents |
 | E821 | researched | technical documents |
 | J-PARC muon g-2/EDM | researched | — |
-| MEG | researched | technical documents |
+| MEG | researched | — |
 | MEG II | researched | — |
 | MUSE | researched | — |
 | Mu2e | researched | — |
-| Mu3e | researched | technical documents |
+| Mu3e | researched | — |
 | MuLan | researched | technical documents |
 | Muon g-2 | researched | — |
 | PEN | researched | technical documents |
 | PIONEER | researched | — |
-| PiENu | researched | technical documents |
+| PiENu | researched | — |
 | TWIST | researched | technical documents |
 | muEDM | researched | historical intervals, technical documents |
 
@@ -617,7 +617,7 @@ exists with sourced content. Gaps are computed per record, not declared.
 | SLAC-MIT deep inelastic electron scattering | researched | detector, technical documents |
 | SPD | researched | historical intervals, major results |
 | SoLID | researched | historical intervals |
-| SpinQuest | researched | technical documents |
+| SpinQuest | researched | — |
 | ePIC | researched | — |
 
 ### neutron_precision
@@ -651,7 +651,7 @@ exists with sourced content. Gaps are computed per record, not declared.
 | Experiment | State | Still missing |
 | --- | --- | --- |
 | AGS neutral-kaon CP-violation experiment | researched | collaboration, detector, technical documents |
-| KOTO II | researched | historical intervals, major results, technical documents |
+| KOTO II | researched | historical intervals, major results |
 
 ## Local map geometry
 
