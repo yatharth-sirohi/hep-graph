@@ -10,6 +10,7 @@ import { drawPlot, ensureStyles, thumbnail } from './plot-draw.js';
 import { annotatePage } from '../glossary.js';
 import { bibtexText, buildModel, citationText, conversionText, csvText, fadedByTime, methodLines, modelNote, paperId, printedNumber, quantityName, recentFrom } from './plot-model.js';
 import { PLOTS, VIEW_NAME, plotFor, plotHref } from './plot-rows.js';
+import { combinable } from './agree-model.js';
 import { isPlainClick, routeHref, routePath } from '../address.js';
 import { renderEvidenceItem } from '../provenance.js';
 import { quoteView, readableView } from '../tex.js';
@@ -134,6 +135,11 @@ export async function mount(ctx) {
   if (bundle.full_page) {
     root.append(h('p', { class: 'pp-own' }, [
       appLink(ctx, { type: 'view', slug: bundle.full_page }, 'This plot has a page of its own, with an exercise.'),
+    ]));
+  }
+  if (combinable(slug, panel.id)) {
+    root.append(h('p', { class: 'pp-own pp-combine' }, [
+      appLink(ctx, { type: 'view', slug: `agree/${slug}${panel.id === 'main' ? '' : `/${panel.id}`}` }, 'Do these measurements agree? Combine them.'),
     ]));
   }
   host.body.append(root);

@@ -1,0 +1,65 @@
+/* agree.css — "Do these measurements agree?" (A41, js/views/agree.js). Loaded with it, not at start.
+   Only atlas.css tokens. */
+.ag { display: flex; flex-direction: column; gap: var(--space-3); max-width: 1100px; min-width: 0; }
+.ag p, .ag ul { margin: 0; }
+.ag-badge { align-self: flex-start; padding: 2px var(--space-2); border: 1px solid var(--amber); border-radius: var(--radius-sm); color: var(--amber); font-weight: 600; }
+.ag-lede, .ag-left li { max-width: 74ch; }
+.ag-panels ul { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: 0; list-style: none; }
+.ag-panels a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius); color: var(--white); font-size: var(--text-sm); }
+.view-host .ag-panels a { text-decoration: none; }
+.ag-panels a[aria-current="page"] { background: var(--panel-2); border-color: var(--teal); }
+.ag-cases, .ag-actions, .ag-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.ag-btn { min-height: 44px; }
+.ag-btn[aria-pressed="true"] { border-color: var(--teal); background: var(--panel-2); }
+.ag-result { padding: var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--panel); display: flex; flex-direction: column; gap: var(--space-2); }
+.ag-what { color: var(--amber); font-size: var(--text-sm); }
+.ag-mean { font-size: calc(var(--text-lg) * 1.6); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ag-verdict { font-size: var(--text-lg); }
+.ag-stats { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0; }
+.ag-stats dt { color: var(--muted); font-size: var(--text-sm); }
+.ag-stats dd { margin: 0; }
+.ag-published { border-top: 1px solid var(--line); padding-top: var(--space-2); display: flex; flex-direction: column; gap: var(--space-1); max-width: 80ch; }
+.ag-num { font-variant-numeric: tabular-nums; }
+.ag-note, .ag-sub { color: var(--muted); font-size: var(--text-sm); }
+.ag-sub { display: block; font-weight: 400; }
+.ag-problem { color: var(--amber); border-left: 3px solid var(--amber); padding-left: var(--space-2); }
+.ag-controls { display: flex; flex-direction: column; gap: var(--space-2); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-3); margin: 0; min-width: 0; }
+.ag-control label { display: block; }
+.ag-row input[type="range"] { flex: 1 1 200px; max-width: 420px; min-height: 44px; }
+.ag-row input[type="number"] { width: 7em; min-height: 44px; padding: 0 var(--space-2); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--panel-2); color: var(--white); font: inherit; }
+.ag-select select { border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--panel-2); color: var(--white); font: inherit; font-size: var(--text-sm); }
+.ag-check { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; }
+.ag-check input, .ag-name input { width: 20px; height: 20px; flex: none; }
+.ag-select { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.ag-select select { min-height: 44px; max-width: 100%; width: 32em; }
+.ag-figure { margin: 0; max-width: 900px; }
+.ag-svg { display: block; width: 100%; height: auto; color: var(--white); }
+.ag-svg text { fill: currentColor; font-family: var(--font-ui); font-size: 12px; }
+.ag-svg .ag-tick { fill: var(--muted); }
+.ag-band { fill: var(--teal); opacity: 0.2; }
+.ag-avg { stroke: var(--teal); stroke-width: 2; }
+.ag-ref { stroke: var(--amber); stroke-width: 2; stroke-dasharray: 6 4; }
+.ag-axis { stroke: var(--line-strong); }
+.ag-mark { color: var(--muted); }
+.ag-mark.is-on { color: var(--white); }
+.ag-mark .ag-label { fill: currentColor; }
+.ag-bar { stroke: currentColor; stroke-width: 1.5; }
+.ag-dot { stroke: currentColor; stroke-width: 2; fill: var(--paper); }
+.ag-mark.is-on .ag-dot { fill: currentColor; }
+.ag-tablewrap { min-width: 0; }
+.ag-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.ag-table caption { text-align: left; font-weight: 600; padding-bottom: var(--space-2); }
+.ag-table th, .ag-table td { text-align: left; vertical-align: top; padding: var(--space-2); border-bottom: 1px solid var(--line); }
+.ag-table tr.is-on { background: var(--panel); }
+.ag-name { display: flex; align-items: flex-start; gap: var(--space-2); min-height: 32px; }
+.ag-table summary, .ag-cannot summary { cursor: pointer; min-height: 32px; overflow-wrap: anywhere; }
+.ag-citation { width: 100%; }
+@media (max-width: 700px) {
+  .ag-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ag-table, .ag-table tbody, .ag-table tr, .ag-table th, .ag-table td, .ag-table caption { display: block; }
+  .ag-table tr[hidden] { display: none; }
+  .ag-table tr { border-bottom: 1px solid var(--line-strong); padding: var(--space-2) 0; }
+  .ag-table th, .ag-table td { border: 0; padding: 2px var(--space-2); }
+  .ag-table td::before { content: attr(data-label) ": "; color: var(--muted); }
+  .ag-name { min-height: 44px; }
+}

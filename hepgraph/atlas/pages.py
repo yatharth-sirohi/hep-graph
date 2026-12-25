@@ -74,6 +74,19 @@ VIEW_PAGES = {
                              'Made-up events fill a mass histogram until the bump stands out. See why five sigma takes data.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
+    **{f'view/agree/{path}': (f'Do these measurements agree? {what}',
+                             f'Tick published {of} and combine them: weighted average, chi-square, p-value '
+                             'and scale factor, with every value sourced.')
+       for path, what, of in (  # views/agree-model.js PANELS
+           ('w-mass', 'The W boson mass', 'measurements of the W boson mass'),
+           ('w-mass/first', 'The first W mass measurements', 'first measurements of the W boson mass'),
+           ('higgs-mass', 'The Higgs boson mass', 'measurements of the Higgs boson mass'),
+           ('muon-g-2/value', 'The muon g-2', 'measurements of the muon anomalous magnetic moment'),
+           ('neutrino-mixing/dm2-32', 'The mass splitting Δm²₃₂', 'values of the neutrino mass splitting Δm²₃₂'),
+           ('neutrino-mixing/theta23', 'The mixing angle θ₂₃', 'values of the neutrino mixing angle θ₂₃'),
+           ('neutrino-mixing/theta13', 'The mixing angle θ₁₃', 'values of the neutrino mixing angle θ₁₃'),
+           ('neutrino-mixing/dm2-21', 'The mass splitting Δm²₂₁', 'values of the neutrino mass splitting Δm²₂₁'),
+           ('neutrino-mixing/theta12', 'The mixing angle θ₁₂', 'values of the neutrino mixing angle θ₁₂'))},
     'view/design': ('Design a detector', 'Choose a tracker, a magnet coil, calorimeters and muon chambers, order them, '
                                          'and see which particles the detector can name. A rule-of-thumb drawing.'),
 }

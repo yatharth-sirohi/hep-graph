@@ -270,6 +270,17 @@ export const VIEWS = {
       aliases: ['build a detector', 'detector layers'], subtitle: 'Choose layers and see what gets through',
     }],
   },
+  // ---- do these measurements agree? /atlas/view/agree/<plot>[/<panel>] (views/agree.js, A41)
+  agree: {
+    title: 'Do these measurements agree?',
+    load: () => import('./agree.js'),
+    readsYear: false,
+    pageTitle: (arg) => {
+      const { row, panel } = plots.plotFor(arg || 'w-mass');
+      const found = row?.panels.find((p) => p.id === (panel || row.panels[0].id));
+      return found ? `Do these measurements agree? ${row.title}${found.id === 'main' ? '' : `: ${found.title}`}` : null;
+    },
+  },
   // ---- the physics plots (A33): /atlas/view/plot[/<plot>[/<panel>]] (views/plot*.js)
   [plots.VIEW_NAME]: {
     title: plots.WORKING_TITLE,
