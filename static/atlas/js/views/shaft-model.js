@@ -21,6 +21,7 @@ const NAMES = {
   'cjpl-ii': 'CJPL-II',
   'juno-jiangmen-underground-lab': 'JUNO',
   'kamioka-kamland': 'Kamioka',
+  'kamioka-mozumi-mine-super-kamiokande': 'Super-Kamiokande',
   'lngs-hall-a': 'Gran Sasso',
   'lngs-hall-b': 'Gran Sasso Hall B',
   'lngs-hall-c': 'Gran Sasso Hall C',
@@ -28,13 +29,18 @@ const NAMES = {
   'lsm-frejus': 'Modane',
   'snolab-underground-lab': 'SNOLAB',
   'soudan-minos-far-detector': 'Soudan',
+  'stawell-underground-physics-laboratory': 'Stawell',
+  'surf-davis-campus-lz': 'Sanford Lab',
   'wipp-surface-campus': 'WIPP',
+  'y2l-yangyang': 'Yangyang',
+  'yemilab-handuk': 'Yemilab',
 };
 // Halls of one laboratory the picker shows once, as the first of them.
 const SAME_LAB = { 'lngs-hall-b': 'lngs-hall-a', 'lngs-hall-c': 'lngs-hall-a' };
 // The laboratories whose own record says a mine that is entered by shaft, and no mountain above.
 // Every other one is described as reached by road or tunnel: no lift is claimed for it.
-const LIFT_SITES = new Set(['boulby-mine', 'snolab-underground-lab', 'soudan-minos-far-detector', 'wipp-surface-campus']);
+const LIFT_SITES = new Set(['boulby-mine', 'snolab-underground-lab', 'soudan-minos-far-detector', 'surf-davis-campus-lz',
+  'wipp-surface-campus', 'yemilab-handuk']);
 
 /** The site's full name; WIPP's record is named for its surface campus, which is not where the ride goes. */
 export const placeName = (record) => record.name.replace(' surface campus', '');
@@ -43,11 +49,14 @@ export const nameOf = (row) => NAMES[row.slug] || row.label;
 
 const metres = (quantity) => (quantity && quantity.unit === 'm' && quantity.value > 0 ? quantity.value : null);
 
+/** The metres of rock a site records: its depth, or else its depth of rock (overburden). */
+const rockOf = (site) => (metres(site.depth) ? site.depth : site.depth_rock);
+
 /** Every site the ride can show: a flux, a depth in m.w.e. and a depth in metres. */
 export function rideSites(atlas) {
   return undergroundRows(atlas)
-    .filter((row) => metres(row.site.depth))
-    .map((row) => ({ ...row, name: nameOf(row), depthM: metres(row.site.depth) }));
+    .filter((row) => metres(rockOf(row.site)))
+    .map((row) => ({ ...row, name: nameOf(row), rock: rockOf(row.site), depthM: metres(rockOf(row.site)) }));
 }
 
 /** The picker's rows: one for each laboratory, by name. `current` (a slug) is always listed. */
@@ -156,6 +165,7 @@ export function siteNotes(site) {
   if (/simulat/i.test(shown)) notes.push('This laboratory\u2019s number is simulated, not measured.');
   const threshold = /E\s*>\s*(\d+(?:\.\d+)?)\s*GeV/.exec(shown);
   if (threshold) notes.push(`This laboratory\u2019s number counts only muons above ${threshold[1]} GeV.`);
+  if (/preliminary/i.test(shown)) notes.push('This laboratory\u2019s number is preliminary.');
   notes.push('Rock above a laboratory is rarely flat, so sites at the same depth can differ.');
   return notes;
 }
@@ -170,7 +180,7 @@ export function accessText(site) {
   if (!LIFT_SITES.has(site.slug)) {
     return 'People reach this laboratory by road or tunnel. The ride shows the rock above it, not a real lift.';
   }
-  return `People go down by a mine lift. The depth on record: ${site.site.depth.display}.`;
+  return `People go down by a mine lift. The depth on record: ${site.rock.display.replace(/\.$/, '')}.`;
 }
 
 export const hasLift = (site) => LIFT_SITES.has(site.slug);

@@ -56,10 +56,26 @@
   "links": {
     "website": null
   },
+  "muon_flux": {
+    "approx": true,
+    "confidence": "approximate",
+    "dimension": "muon_flux",
+    "display": "1.0 × 10⁻⁷ cm⁻² s⁻¹ (preliminary)",
+    "locator": "Front. Phys. 12:1323991 (arXiv:2402.13708), muon flux at the Yemilab",
+    "note": "Preliminary: one week of data from the bottom array of the AMoRE-II muon veto. The same paper expects 8.2 × 10⁻⁸ cm⁻² s⁻¹ from a simulation.",
+    "quote": "A preliminary muon flux was measured to be 1.0ｘ10-7 µ/cm2·s",
+    "sources": [
+      "src:yemilab-construction-frontiers-2024"
+    ],
+    "unit": "cm^-2 s^-1",
+    "value": 1e-07,
+    "verified_at": "2026-12-22"
+  },
   "name": "Yemilab (Handuk iron mine)",
   "notes": [
     "The coordinate marks the Handuk mine, not the experimental halls; the hall position relative to the shaft is not published as a latitude/longitude in the papers read.",
-    "Depth figures: 1,000 m overburden everywhere; 2,500 m.w.e. (construction paper) versus 2,700 m.w.e. (COSINE-100U paper)."
+    "Depth figures: 1,000 m overburden everywhere; 2,500 m.w.e. (construction paper) versus 2,700 m.w.e. (COSINE-100U paper).",
+    "People go down to the laboratory in a lift, the man-cage, in the mine shaft (arXiv:2402.13708)."
   ],
   "place": {
     "city": "Jeongseon",

@@ -26,15 +26,44 @@
     "tier": "B"
   },
   "depth": null,
-  "depth_mwe": null,
+  "depth_mwe": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "depth_mwe",
+    "display": "120 m.w.e.",
+    "locator": "arXiv:2201.13285 (Eur. Phys. J. C 82 (2022) 804), section 1",
+    "note": "",
+    "quote": "Both detectors were in underground laboratories with shielding against cosmic radiation of 120 m w.e. in the near and 300 m w.e. in the far detector.",
+    "sources": [
+      "src:rf04-double-chooz-detectors-2022"
+    ],
+    "unit": "m.w.e.",
+    "value": 120,
+    "verified_at": "2026-12-22"
+  },
   "facility_id": "facility:chooz",
   "id": "site:double-chooz-near-detector",
   "links": {
     "website": null
   },
+  "muon_flux": {
+    "approx": false,
+    "confidence": "verified",
+    "dimension": "muon_flux",
+    "display": "(3.64 ± 0.04) × 10⁻⁴ cm⁻² s⁻¹",
+    "locator": "arXiv:1611.07845, abstract and section 3.3",
+    "note": "Total muon flux measured with the Double Chooz detector itself.",
+    "quote": "This characterization has allowed us to measure the muon flux reaching both detectors to be (3.64 ± 0.04) × 10−4 cm−2 s−1 for the near detector and (7.00 ± 0.05) × 10−5 cm−2 s−1 for the far one.",
+    "sources": [
+      "src:ug-double-chooz-muon-flux-2016"
+    ],
+    "unit": "cm^-2 s^-1",
+    "value": 0.000364,
+    "verified_at": "2026-12-22"
+  },
   "name": "Double Chooz near detector site",
   "notes": [
-    "No overburden or depth figure for the near-detector hall was found in the sources consulted (checked 2026-09-17)."
+    "No depth in metres of rock was found for the near-detector hall as built."
   ],
   "place": {
     "city": "Chooz",
@@ -46,7 +75,8 @@
   "sources": [
     "src:geo-chooz-dc-sterile-2021",
     "src:geo-chooz-osm-extract-2026-10",
-    "src:rf04-double-chooz-detectors-2022"
+    "src:rf04-double-chooz-detectors-2022",
+    "src:ug-double-chooz-muon-flux-2016"
   ],
   "summary": {
     "plain": "The hall close to the Chooz nuclear reactors in France where Double Chooz placed its near detector.",

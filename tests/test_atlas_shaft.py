@@ -103,9 +103,15 @@ def test_the_points_are_converted_to_one_unit(result):
 
 def test_every_laboratory_with_a_flux_and_both_depths_is_offered(result, atlas):
     want = {i.split(":")[1] for i, s in atlas["sites"].items()
-            if s.get("muon_flux") and s.get("depth_mwe") and s.get("depth")}
-    assert set(result["sites"]) == want and len(want) == 14
-    assert "surf-davis-campus-lz" not in want, "it records no depth in metres"
+            if s.get("muon_flux") and s.get("depth_mwe") and (s.get("depth") or s.get("depth_rock"))}
+    assert set(result["sites"]) == want and len(want) == 19
+    for slug in ("kamioka-mozumi-mine-super-kamiokande", "surf-davis-campus-lz", "y2l-yangyang",
+                 "yemilab-handuk", "stawell-underground-physics-laboratory"):
+        assert slug in want, slug
+    # Sanford's metres are its depth of rock; its record has no `depth`
+    assert result["sites"]["surf-davis-campus-lz"]["depthM"] == atlas["sites"]["site:surf-davis-campus-lz"]["depth_rock"]["value"]
+    assert "Super-Kamiokande" in result["picker"] and "Sanford Lab" in result["picker"]
+    assert not any(s.startswith("double-chooz") for s in want), "no metres of rock are recorded"
     assert result["picker"].count("Gran Sasso") == 1 and not any("Hall" in n for n in result["picker"])
     assert all(site["depthMwe"] > 860 for site in result["sites"].values())
     assert result["shallow"] == [0, 250, 500]
@@ -145,17 +151,21 @@ def test_the_number_is_one_a_person_can_picture(result):
 
 def test_the_notes_appear_where_they_apply(result):
     notes = {slug: " ".join(site["notes"]) for slug, site in result["sites"].items()}
-    assert [s for s, n in notes.items() if "simulated" in n] == ["juno-jiangmen-underground-lab"]
+    assert sorted(s for s, n in notes.items() if "simulated" in n) == [
+        "juno-jiangmen-underground-lab", "kamioka-mozumi-mine-super-kamiokande"]
+    assert [s for s, n in notes.items() if "preliminary" in n] == ["yemilab-handuk"]
     assert [s for s, n in notes.items() if "above 1 GeV" in n] == ["soudan-minos-far-detector"]
     assert all("rarely flat" in n for n in notes.values())
 
 
 def test_a_lift_is_claimed_only_for_a_mine_with_a_shaft(result):
     lifts = sorted(s for s, site in result["sites"].items() if "mine lift" in site["access"])
-    assert lifts == ["boulby-mine", "snolab-underground-lab", "soudan-minos-far-detector", "wipp-surface-campus"]
+    assert lifts == ["boulby-mine", "snolab-underground-lab", "soudan-minos-far-detector", "surf-davis-campus-lz",
+                     "wipp-surface-campus", "yemilab-handuk"]
     assert all("not a real lift" in site["access"] for s, site in result["sites"].items() if s not in lifts)
     access = {s: site["access"] for s, site in result["sites"].items()}
     assert access["snolab-underground-lab"].endswith("2039 m (detector vessel centre)."), "the detector's depth, not the lift's"
+    assert access["surf-davis-campus-lz"].endswith("The depth on record: ~1480 m.")
     assert "tunnel" not in access["juno-jiangmen-underground-lab"], "its records describe shafts"
     assert result["clamp"] == [0, 6000, 0, 860]
 
