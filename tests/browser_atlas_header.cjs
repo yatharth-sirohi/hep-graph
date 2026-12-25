@@ -267,6 +267,7 @@ const IDS = ["mode-buttons", "tours-mode-btn", "filters-btn", "theme-btn", "expo
       assert.equal(await page.locator("#filters-panel.is-open").count(), 0, route);
       await page.keyboard.press("Escape");
       assert.equal(await focused(page), "phone-filters-btn", `${route}: focus is back on Menu`);
+      await page.context().close(); // an open globe or map starves the next page on a machine without a GPU
     }
   });
 
