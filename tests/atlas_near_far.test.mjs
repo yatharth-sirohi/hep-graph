@@ -166,3 +166,17 @@ test('Download the numbers: inputs, outputs, the curve and every published value
   assert.match(projected.find(r => r.name === 'mode').note, /projection from the 2012 rates, not data/);
   assert.equal(M.downloadRows(data, { near: false }, model).find(r => r.name === 'best_sin2_2theta13'), undefined);
 });
+
+test('what the page draws and downloads: survival at a distance, and the outputs on screen', () => {
+  // with one reactor at distance L, the curve is the same formula as a hall's average over its reactors
+  const byPairs = M.pairs(data, 'EH3').reduce((s, p) => s + p.share * model.survivalAt(p.length, 0.092, 2.32e-3), 0);
+  near(byPairs, model.survival('EH3', 0.092, 2.32e-3), 1e-12);
+  near(model.survivalAt(0, 0.092, 2.32e-3), 1, 1e-12);
+  const names = inputs => M.downloadRows(data, inputs, model).filter(r => r.section === 'output').map(r => r.name);
+  assert.ok(names({}).includes('no_oscillation_excluded_by'));
+  assert.ok(names({}).includes('delta_chi2_at_input_sin2_2theta13'));
+  // near off on the real counts: nothing that gives the central value away as a result
+  assert.ok(!names({ near: false }).includes('no_oscillation_excluded_by'));
+  const curve = M.downloadRows(data, { near: false }, model).find(r => r.section === 'curve');
+  assert.match(curve.note, /only the width/);
+});

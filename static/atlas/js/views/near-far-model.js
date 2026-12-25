@@ -12,7 +12,7 @@
 //         (Table III's correlated value; the flux normalization is constrained to it)
 //   det   detector-to-detector uncertainty, %, 0 to 2 step 0.05, 0.2
 //   near  near detectors on or off, default on
-// Six controls, but only the address keys nf1..nf5 are reserved: the switch needs one more (nf6).
+// Address keys: nf1..nf5 are the five numbers in this order, nf6=0 switches the near detectors off.
 //
 // Two modes, and the page must say which it is in (evaluate().mode):
 //   'data'        days = 55: the fit uses the counts of Table II. s2 is the value being tested
@@ -357,7 +357,13 @@ export function createModel(data) {
     return fitRows(setup(s), s);
   }
 
-  return { spectrum, meanSin2, survival, fit, freeFit, ratio: inputs => ratio(settings(inputs)), evaluate, errorAgainstDays };
+  // The same survival at one distance from one reactor, for the drawing against distance.
+  function survivalAt(length, s2, dm2) {
+    const cos4 = ((1 + Math.sqrt(1 - Math.min(1, Math.max(0, s2)))) / 2) ** 2;
+    return 1 - s2 * meanSin2(length, dm2) - cos4 * f.sin2_2th12.value * meanSin2(length, f.dm2_21.value);
+  }
+
+  return { spectrum, meanSin2, survival, survivalAt, fit, freeFit, ratio: inputs => ratio(settings(inputs)), evaluate, errorAgainstDays };
 }
 
 // The rows of "Download the numbers": the visitor's inputs, the outputs on screen, the chi-squared
@@ -375,7 +381,11 @@ export function downloadRows(data, inputs = {}, model = createModel(data)) {
     row('output', 'mode', got.mode, '', { note: label }),
   ];
   const note = { note: label };
-  if (got.centralIndependent) out.push(row('output', 'best_sin2_2theta13', got.fit.best, '', note));
+  if (got.centralIndependent) {
+    out.push(row('output', 'best_sin2_2theta13', got.fit.best, '', note),
+      row('output', 'no_oscillation_excluded_by', got.significance, 'standard deviations', note),
+      row('output', 'delta_chi2_at_input_sin2_2theta13', got.deltaAtS2, '', note));
+  }
   out.push(
     row('output', 'error_minus', got.fit.minus, '', note), row('output', 'error_plus', got.fit.plus, '', note),
     row('output', 'error_statistical', got.fit.stat, '', note), row('output', 'error_systematic', got.fit.syst, '', note),
@@ -390,7 +400,9 @@ export function downloadRows(data, inputs = {}, model = createModel(data)) {
     out.push(row('detector', `${d.id} signal`, d.signal, 'events', note), row('detector', `${d.id} background`, d.background, 'events'),
       row('detector', `${d.id} expected_without_oscillation`, d.expected, 'events'), row('detector', `${d.id} predicted`, d.predicted, 'events'));
   }
-  for (const p of got.curve) out.push(row('curve', `delta_chi2 at sin2_2theta13=${p.s2.toFixed(3)}`, p.delta, '', note));
+  const curveNote = got.centralIndependent ? note
+    : { note: `${label}; where the minimum sits is not an independent measurement, only the width is` };
+  for (const p of got.curve) out.push(row('curve', `delta_chi2 at sin2_2theta13=${p.s2.toFixed(3)}`, p.delta, '', curveNote));
 
   const cite = node => ({ sources: node.sources, locator: node.locator, quote: node.quote, note: node.note || '' });
   const published = (name, node) => {

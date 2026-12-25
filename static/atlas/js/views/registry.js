@@ -230,6 +230,13 @@ export const VIEWS = {
     load: () => import('./powers.js'),
     readsYear: false,
   },
+  // ---- near and far: /atlas/view/near-far (views/near-far.js; does not read the year)
+  'near-far': {
+    title: 'Near and far detectors',
+    load: () => import('./near-far.js'),
+    readsYear: false,
+    pageTitle: (arg) => (arg ? null : 'Measure theta-13 with a near and a far detector'),
+  },
   // ---- watch a discovery grow: /atlas/view/discovery/higgs (views/discovery.js)
   discovery: {
     title: 'Watch a discovery grow',

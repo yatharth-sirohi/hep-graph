@@ -72,6 +72,9 @@ VIEW_PAGES = {
     'view/detector-scale': ('Detector line-up', 'Particle detectors drawn side by side at the same scale, next to a person.'),
     'view/discovery/higgs': ('Watch a discovery grow: the Higgs boson',
                              'Made-up events fill a mass histogram until the bump stands out. See why five sigma takes data.'),
+    'view/near-far': ('Measure theta-13 with a near and a far detector',
+                      'Fit Daya Bay\u2019s 2012 counts for sin\u00b22\u03b8\u2081\u2083, switch the near detectors off, and change '
+                      'the days of data and the uncertainties.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
     'view/design': ('Design a detector', 'Choose a tracker, a magnet coil, calorimeters and muon chambers, order them, '
