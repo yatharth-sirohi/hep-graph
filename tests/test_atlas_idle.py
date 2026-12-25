@@ -153,6 +153,7 @@ def test_the_globe_is_wired_to_the_schedule():
         assert f"'{event}'" in re.search(r"for \(const type of \[(.*?)\]\) \{\n\s+container\.addEventListener\(type, drawSchedule\.wake", globe).group(1)
     assert "controls.addEventListener('change', drawSchedule.wake)" in globe
     assert "document.addEventListener('visibilitychange', onVisibility)" in globe
+    assert "globe.renderer().domElement.addEventListener('webglcontextrestored', drawSchedule.wake)" in globe
     assert re.search(r"setPaused\(paused\) \{\s+drawSchedule\.cover\(paused\);", globe)
 
 

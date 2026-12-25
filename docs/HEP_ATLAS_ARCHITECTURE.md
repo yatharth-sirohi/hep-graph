@@ -281,7 +281,8 @@ the loop for the times there is something to draw:
   the last change. A change is any call that hands the globe something (data,
   a camera position, a size, an offset: every setter of the globe object is
   wrapped), any camera movement (a drag's coast, a flight), any input on the
-  stage (pointer down or move, wheel, touch, key, focus), a caption pass;
+  stage (pointer down or move, wheel, touch, key, focus), a caption pass, a
+  graphics context that the browser took away and gave back;
 - for as long as something moves by itself: the opening auto-rotation, which
   runs until the reader first touches the globe, and a flowing beam in view
   (`beamFlowInView`: an end on the near side and the arc's box on the stage).

@@ -289,6 +289,29 @@ function counters() {
     assert.equal((await during(page)).globe, REST_GLOBE_FRAMES, "beside a record, left alone");
   });
 
+  await record("idle: a graphics context lost and given back while the globe rests is drawn on again", async () => {
+    const page = await open("/atlas");
+    await rests(page);
+    const had = await page.evaluate(() => {
+      const canvas = document.querySelector("#globe-container canvas");
+      const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
+      window.__loss = gl && gl.getExtension("WEBGL_lose_context");
+      if (!window.__loss) return false;
+      return new Promise((resolve) => {
+        canvas.addEventListener("webglcontextlost", () => resolve(true), { once: true });
+        window.__loss.loseContext();
+      });
+    });
+    assert.ok(had, "the browser can take the context away");
+    await page.waitForTimeout(500);
+    const from = (await frames(page)).globe;
+    await page.evaluate(() => window.__loss.restoreContext());
+    // Nobody touches the page: only the context's return can wake the globe.
+    await page.waitForFunction((start) => window.__frames.globe >= start + 2, from, { timeout: 30000 })
+      .catch(() => assert.fail("the globe stayed blank after the graphics context came back"));
+    await rests(page);
+  });
+
   await record("idle: with motion allowed the globe turns until it is touched, then rests unless a flowing beam is in view", async () => {
     const page = await open("/atlas", { motion: true });
     await draws(page, 4);

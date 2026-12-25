@@ -626,6 +626,9 @@ export function createGlobe(container, {
   for (const type of ['pointerdown', 'pointermove', 'wheel', 'touchstart', 'keydown', 'focusin']) {
     container.addEventListener(type, drawSchedule.wake, { capture: true, passive: true });
   }
+  // The browser took the graphics context away (a phone short of memory) and gave it back:
+  // the picture is gone until it is drawn again.
+  globe.renderer().domElement.addEventListener('webglcontextrestored', drawSchedule.wake);
   const onVisibility = () => drawSchedule.hide(document.hidden);
   document.addEventListener('visibilitychange', onVisibility);
   onVisibility();
