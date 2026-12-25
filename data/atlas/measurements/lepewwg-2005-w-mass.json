@@ -1,0 +1,42 @@
+{
+  "date": "2005-09-07",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0509008, submission history",
+  "date_quote": "Submitted on 7 Sep 2005 (v1)",
+  "experiment_id": null,
+  "experiment_name": "LEP Electroweak Working Group",
+  "label": "Electroweak fit prediction, LEP EWWG (2005)",
+  "paper": {
+    "arxiv": "hep-ex/0509008",
+    "doi": "10.1016/j.physrep.2005.12.006",
+    "journal": null,
+    "title": "Precision Electroweak Measurements on the Z Resonance"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "confidence": "verified",
+      "definition": "Electroweak fit prediction: 80.363 ± 0.032 GeV",
+      "draw": false,
+      "key": "mw",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0509008, equation (8.7)",
+      "panel": "main",
+      "quote": "the prediction for the mass of the W boson is: mW = 80.363 ± 0.032 GeV",
+      "series": "prediction",
+      "unit": "MeV",
+      "verified_at": "2026-12-22",
+      "why_not": "An earlier prediction; the plot draws only two newer ones as bands."
+    }
+  ],
+  "result_id": "result:lep-electroweak-precision-2006",
+  "role": "prediction",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LEP EWWG 2005",
+  "slug": "lepewwg-2005-w-mass",
+  "sources": [
+    "src:lep-arxiv-precision-electroweak-2006"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

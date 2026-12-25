@@ -1,0 +1,57 @@
+{
+  "date": "1990-05",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0370-2693(90)91502-3, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1990,5]]",
+  "experiment_id": "experiment:ua2",
+  "experiment_name": null,
+  "label": "UA2, W and Z masses (1990)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0370-2693(90)91502-3",
+    "journal": "Physics Letters B 241 150-164 (1990)",
+    "title": "A precise determination of the W and Z masses at the CERN p collider"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "as_written": "80.79",
+      "confidence": "verified",
+      "definition": "As listed by the Particle Data Group",
+      "key": "mw",
+      "kind": "value",
+      "locator": "Particle Data Group W mass listing (2025), page 2, row ALITTI 90B",
+      "note": "UA2's 1992 paper on the same ratio calls itself \"an improved determination\" (its title).",
+      "panel": "first",
+      "quote": "80.79 ± 0.31 ± 0.84 21 ALITTI 90B UA2",
+      "series": "ua2",
+      "uncertainties": [
+        {
+          "as_written": "0.31",
+          "minus": 0.31,
+          "plus": 0.31,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.84",
+          "minus": 0.84,
+          "plus": 0.84,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 80.79,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "UA2 1990",
+  "slug": "ua2-1990-w-mass",
+  "sources": [
+    "src:plots-pdg-2025-w-listing"
+  ],
+  "superseded_by": "ua2-1992-w-mass",
+  "type": "measurement"
+}

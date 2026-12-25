@@ -1,0 +1,57 @@
+{
+  "date": "1995-03-09",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/9503007, submission history",
+  "date_quote": "Submitted on 9 Mar 1995",
+  "experiment_id": "experiment:cdf",
+  "experiment_name": null,
+  "label": "CDF, Run Ia (1995)",
+  "paper": {
+    "arxiv": "hep-ex/9503007",
+    "doi": "10.1103/PhysRevLett.75.11",
+    "journal": null,
+    "title": "Measurement of the W Boson Mass"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "as_written": "80.410",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1000
+        },
+        "rule": "scale"
+      },
+      "definition": "Run Ia data",
+      "key": "mw",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/9503007, abstract",
+      "panel": "main",
+      "quote": "Combining the electron and muon results, accounting for correlated uncertainties, yields a mass $M_{W}=80.410\\pm0.180 \\ \\mbox{GeV/c}^{2}$.",
+      "run": "Run I",
+      "series": "tevatron",
+      "uncertainties": [
+        {
+          "as_written": "0.180",
+          "minus": 180.0,
+          "plus": 180.0,
+          "type": "total"
+        }
+      ],
+      "unit": "MeV",
+      "value": 80410.0,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CDF 1995",
+  "slug": "cdf-1995-w-mass",
+  "sources": [
+    "src:plots-cdf-1995"
+  ],
+  "superseded_by": "cdf-2000-w-mass",
+  "type": "measurement"
+}

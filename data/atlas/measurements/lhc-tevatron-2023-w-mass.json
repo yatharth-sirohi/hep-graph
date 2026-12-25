@@ -5,7 +5,7 @@
   "date_quote": "Submitted on 18 Aug 2023",
   "experiment_id": null,
   "experiment_name": "LHC–Tevatron W working group",
-  "label": "LHC and Tevatron study, all measurements (2023)",
+  "label": "LHC and Tevatron study (2023)",
   "paper": {
     "arxiv": "2308.09417",
     "doi": "10.1140/epjc/s10052-024-12532-z",
@@ -24,6 +24,7 @@
       "panel": "main",
       "quote": "A combination of all mW measurements yields a value of mW = 80394.6 +- 11.5 MeV with the CT18 set, but has a probability of compatibility of 0.5% and is therefore disfavoured.",
       "series": "combination",
+      "tag": "with CDF",
       "uncertainties": [
         {
           "as_written": "11.5",
@@ -35,12 +36,35 @@
       "unit": "MeV",
       "value": 80394.6,
       "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "80369.2",
+      "confidence": "verified",
+      "definition": "combination of all except CDF",
+      "key": "mw-without-cdf",
+      "kind": "value",
+      "locator": "arXiv:2308.09417, abstract",
+      "panel": "main",
+      "quote": "The corresponding value of the W boson mass is 80369.2 +- 13.3 MeV, which differs by 3.6 sigma from the CDF value determined using the same PDF set.",
+      "series": "combination",
+      "tag": "without CDF",
+      "uncertainties": [
+        {
+          "as_written": "13.3",
+          "minus": 13.3,
+          "plus": 13.3,
+          "type": "total"
+        }
+      ],
+      "unit": "MeV",
+      "value": 80369.2,
+      "verified_at": "2026-12-22"
     }
   ],
   "result_id": null,
   "role": "data",
   "schema": "hep-atlas/0.2",
-  "short_label": "All, with CDF 2023",
+  "short_label": "LHC–Tevatron 2023",
   "slug": "lhc-tevatron-2023-w-mass",
   "sources": [
     "src:plots-lhc-tevatron-2023"

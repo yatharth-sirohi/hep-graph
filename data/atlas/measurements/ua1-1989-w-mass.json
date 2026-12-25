@@ -1,0 +1,121 @@
+{
+  "date": "1989-03",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1007/BF01548582, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1989,3]]",
+  "experiment_id": "experiment:ua1",
+  "experiment_name": null,
+  "label": "UA1, 1989 (three decay channels)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1007/BF01548582",
+    "journal": "Zeitschrift f�r Physik C Particles and Fields 44 15-61 (1989)",
+    "title": "Studies of intermediate vector boson production and decay in UA1 at the CERN proton-antiproton collider"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "as_written": "82.7",
+      "channel": "electron channel",
+      "confidence": "verified",
+      "definition": "As listed by the Particle Data Group",
+      "key": "mw-e",
+      "kind": "value",
+      "locator": "Particle Data Group W mass listing (2025), page 2, row ALBAJAR 89, W → eν",
+      "note": "The listing's text runs down the table's columns; the row was matched against the printed page 2 of the listing.",
+      "panel": "first",
+      "quote": "22 22 ABE 89I CDF ± 1.0 + 6.0 − 5.3 ± 2.7 149 23 ALBAJAR 89 UA1 ± 2.6 46 24 ALBAJAR 89 UA1 ±6 32 25 ALBAJAR 89 UA1 6 ARNISON 83 UA1 4 BANNER 83B UA2 80.0 82.7 81.8 89 81. 80. ± 3.3 ± 3 ± 5. + 10. − 6. ± 2.4",
+      "series": "ua1",
+      "tag": "eν",
+      "uncertainties": [
+        {
+          "as_written": "1.0",
+          "minus": 1.0,
+          "plus": 1.0,
+          "type": "stat"
+        },
+        {
+          "as_written": "2.7",
+          "minus": 2.7,
+          "plus": 2.7,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 82.7,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "81.8",
+      "channel": "muon channel",
+      "confidence": "verified",
+      "definition": "As listed by the Particle Data Group",
+      "key": "mw-mu",
+      "kind": "value",
+      "locator": "Particle Data Group W mass listing (2025), page 2, row ALBAJAR 89, W → μν",
+      "note": "The listing's text runs down the table's columns; the row was matched against the printed page 2 of the listing.",
+      "panel": "first",
+      "quote": "22 22 ABE 89I CDF ± 1.0 + 6.0 − 5.3 ± 2.7 149 23 ALBAJAR 89 UA1 ± 2.6 46 24 ALBAJAR 89 UA1 ±6 32 25 ALBAJAR 89 UA1 6 ARNISON 83 UA1 4 BANNER 83B UA2 80.0 82.7 81.8 89 81. 80. ± 3.3 ± 3 ± 5. + 10. − 6. ± 2.4",
+      "series": "ua1",
+      "tag": "μν",
+      "uncertainties": [
+        {
+          "as_written": "+ 6.0 − 5.3",
+          "minus": 5.3,
+          "plus": 6.0,
+          "type": "stat"
+        },
+        {
+          "as_written": "2.6",
+          "minus": 2.6,
+          "plus": 2.6,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 81.8,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "89",
+      "channel": "tau channel",
+      "confidence": "verified",
+      "definition": "As listed by the Particle Data Group",
+      "key": "mw-tau",
+      "kind": "value",
+      "locator": "Particle Data Group W mass listing (2025), page 2, row ALBAJAR 89, W → τν",
+      "note": "The listing's text runs down the table's columns; the row was matched against the printed page 2 of the listing.",
+      "panel": "first",
+      "quote": "22 22 ABE 89I CDF ± 1.0 + 6.0 − 5.3 ± 2.7 149 23 ALBAJAR 89 UA1 ± 2.6 46 24 ALBAJAR 89 UA1 ±6 32 25 ALBAJAR 89 UA1 6 ARNISON 83 UA1 4 BANNER 83B UA2 80.0 82.7 81.8 89 81. 80. ± 3.3 ± 3 ± 5. + 10. − 6. ± 2.4",
+      "series": "ua1",
+      "tag": "τν",
+      "uncertainties": [
+        {
+          "as_written": "3",
+          "minus": 3,
+          "plus": 3,
+          "type": "stat"
+        },
+        {
+          "as_written": "6",
+          "minus": 6,
+          "plus": 6,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 89,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "UA1 1989",
+  "slug": "ua1-1989-w-mass",
+  "sources": [
+    "src:plots-pdg-2025-w-listing"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

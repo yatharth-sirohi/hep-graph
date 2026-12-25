@@ -15,18 +15,32 @@
   "plot": "w-mass",
   "points": [
     {
+      "as_written": "80.84",
       "confidence": "verified",
       "definition": "As listed by the Particle Data Group, without the LEP Z mass",
-      "draw": false,
       "key": "mw",
       "kind": "value",
-      "locator": "doi:10.1016/0370-2693(92)90332-x, Particle Data Group W mass listing, ALITTI 92B",
-      "panel": "main",
+      "locator": "Particle Data Group W mass listing (2025), page 2, row ALITTI 92B",
+      "panel": "first",
       "quote": "80.84 ± 0.22 ± 0.83 2065 20 ALITTI 92B UA2",
-      "series": "earlier",
-      "unit": "MeV",
-      "verified_at": "2026-12-22",
-      "why_not": "Its uncertainty is larger than the whole axis."
+      "series": "ua2",
+      "uncertainties": [
+        {
+          "as_written": "0.22",
+          "minus": 0.22,
+          "plus": 0.22,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.83",
+          "minus": 0.83,
+          "plus": 0.83,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 80.84,
+      "verified_at": "2026-12-22"
     }
   ],
   "result_id": null,
