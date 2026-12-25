@@ -379,6 +379,7 @@ const IDS = ["mode-buttons", "tours-mode-btn", "filters-btn", "theme-btn", "expo
   // Everything that arrives late: what to hold, how to know it has arrived, and its heading.
   const LATE = {
     view: { route: "/atlas/view/plot", held: "**/js/views/plot.js", arrived: "#view-body svg", heading: "view-title" },
+    "tour step": { route: "/atlas/tour/higgs-mass?step=3", held: "**/js/views/plot.js", arrived: "#view-body svg", heading: "tour-card" },
     record: { route: "/atlas/experiment/dune", held: "**/generated/atlas.json", arrived: "[data-record] h2", heading: null },
     "map drawer": { route: "/atlas/map/cern?sel=experiment:atlas", held: "**/generated/atlas.json", arrived: "#map-drawer-panel[data-record] h2", heading: null },
   };
@@ -399,7 +400,7 @@ const IDS = ["mode-buttons", "tours-mode-btn", "filters-btn", "theme-btn", "expo
     for (const opener of openers) {
       await record(`a ${name} that arrives late leaves ${opener} open`, async () => {
         const { page, release } = await openHeld(late.route, late.held);
-        if (name === "view") await page.locator("#view-body .loading-note").waitFor();
+        if (late.held.endsWith("plot.js")) await page.locator("#view-body .loading-note").waitFor();
         if (opener === "#atlas-search") await page.locator(opener).pressSequentially("dune");
         else await page.locator(opener).click();
         await page.locator(`${opener}[aria-expanded="true"]`).waitFor();
