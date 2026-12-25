@@ -1,0 +1,414 @@
+{
+  "facts": {
+    "analysis_window": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "energy",
+      "display": "40 eV below the endpoint",
+      "locator": "arXiv:2406.13516, Measurement overview",
+      "note": "",
+      "quote": "The neutrino mass analysis is limited to data points above E0 − 40 eV",
+      "sources": [
+        "src:katrin-arxiv-2406-13516"
+      ],
+      "unit": "eV",
+      "value": 40,
+      "verified_at": "2026-12-22"
+    },
+    "confidence_level": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "90 % CL",
+      "locator": "arXiv:2406.13516, abstract",
+      "note": "",
+      "quote": "resulting in an upper limit of mν < 0.45 eV at 90 % confidence level",
+      "sources": [
+        "src:katrin-arxiv-2406-13516"
+      ],
+      "unit": "%",
+      "value": 90,
+      "verified_at": "2026-12-22"
+    },
+    "endpoint": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "energy",
+      "display": "18 573.7 eV",
+      "locator": "arXiv:2406.13516, supplement, Figure 20, axis label (effective endpoint, mean of campaigns and patches)",
+      "note": "",
+      "quote": "E0 - 18573.70 (eV)",
+      "sources": [
+        "src:katrin-arxiv-2406-13516"
+      ],
+      "unit": "eV",
+      "value": 18573.7,
+      "verified_at": "2026-12-22"
+    },
+    "error_down": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "mass_squared",
+      "display": "−0.15 eV²",
+      "locator": "arXiv:2406.13516, abstract, the lower error",
+      "note": "",
+      "quote": "we derive a best-fit value of m2ν = −0.14+0.13 −0.15 eV",
+      "sources": [
+        "src:katrin-arxiv-2406-13516"
+      ],
+      "unit": "eV^2",
+      "value": 0.15,
+      "verified_at": "2026-12-22"
+    },
+    "error_up": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "mass_squared",
+      "display": "+0.13 eV²",
+      "locator": "arXiv:2406.13516, abstract, the upper error",
+      "note": "",
+      "quote": "we derive a best-fit value of m2ν = −0.14+0.13 −0.15 eV",
+      "sources": [
+        "src:katrin-arxiv-2406-13516"
+      ],
+      "unit": "eV^2",
+      "value": 0.13,
+      "verified_at": "2026-12-22"
+    },
+    "filter_width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "energy",
+      "display": "2.7 eV",
+      "locator": "arXiv:2406.13516, supplement, figure of the response function, caption",
+      "note": "",
+      "quote": "The 2.7 eV width of the transmission edge is characteristic for the magnetic field of about 0.6 mT in the analyzing plane",
+      "sources": [
+        "src:katrin-arxiv-2406-13516"
+      ],
+      "unit": "eV",
+      "value": 2.7,
+      "verified_at": "2026-12-22"
+    },
+    "fsd_variance": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "mass_squared",
+      "display": "0.194 eV²",
+      "locator": "arXiv:1502.03497, Table XI (T2, J = 0): variance of the ground-state final states, the first of the column",
+      "note": "",
+      "quote": "0.194 0.206 0.215 0.262 0.175 0.188",
+      "sources": [
+        "src:bodine-parno-robertson-arxiv-1502-03497"
+      ],
+      "unit": "eV^2",
+      "value": 0.194,
+      "verified_at": "2026-12-22"
+    },
+    "knm5_background": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "rate",
+      "display": "0.14 counts per second",
+      "locator": "arXiv:2406.13516, Table 1 (key features of the measurement campaigns), column KNM5, background rate (cps)",
+      "note": "",
+      "quote": "cleaned 80 0.14",
+      "sources": [
+        "src:katrin-arxiv-2406-13516"
+      ],
+      "unit": "Hz",
+      "value": 0.14,
+      "verified_at": "2026-12-22"
+    },
+    "knm5_counts": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "16.65 million",
+      "locator": "arXiv:2406.13516, Table 1 (key features of the measurement campaigns), column KNM5, number of counts (×10^6)",
+      "note": "",
+      "quote": "422 1226 126 3.77 84 16.65",
+      "sources": [
+        "src:katrin-arxiv-2406-13516"
+      ],
+      "unit": "",
+      "value": 16650000.0,
+      "verified_at": "2026-12-22"
+    },
+    "knm5_days": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "time",
+      "display": "72 days",
+      "locator": "arXiv:2406.13516, Table 1 (key features of the measurement campaigns), column KNM5, measurement days",
+      "note": "",
+      "quote": "2021 04 – 06 72",
+      "sources": [
+        "src:katrin-arxiv-2406-13516"
+      ],
+      "unit": "d",
+      "value": 72,
+      "verified_at": "2026-12-22"
+    },
+    "knm5_live_time": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "time",
+      "display": "1226 h",
+      "locator": "arXiv:2406.13516, Table 1 (key features of the measurement campaigns), column KNM5, live time (hrs)",
+      "note": "",
+      "quote": "422 1226 126 3.77 84 16.65",
+      "sources": [
+        "src:katrin-arxiv-2406-13516"
+      ],
+      "unit": "h",
+      "value": 1226,
+      "verified_at": "2026-12-22"
+    },
+    "limit_fc": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "mass_energy",
+      "display": "0.31 eV",
+      "locator": "arXiv:2406.13516, main text, Results (Feldman-Cousins)",
+      "note": "",
+      "quote": "For completeness, the upper limit from the latter is mν < 0.31 eV at 90 % CL",
+      "sources": [
+        "src:katrin-arxiv-2406-13516"
+      ],
+      "unit": "eV/c^2",
+      "value": 0.31,
+      "verified_at": "2026-12-22"
+    },
+    "limit_lt": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "mass_energy",
+      "display": "0.45 eV",
+      "locator": "arXiv:2406.13516, main text, Results",
+      "note": "",
+      "quote": "we obtain an upper limit of mν < 0.45 eV at 90 % CL, using the Lokhov-Tkachov method",
+      "sources": [
+        "src:katrin-arxiv-2406-13516"
+      ],
+      "unit": "eV/c^2",
+      "value": 0.45,
+      "verified_at": "2026-12-22"
+    },
+    "lt_example_factor": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "1.96",
+      "locator": "arXiv:1403.5429, section 9: the limit at 95 % CL for a negative estimate, in units of the uncertainty",
+      "note": "",
+      "quote": "At the 95% confidence level the upper limit is 1.96 ⋅ ∆mν2",
+      "sources": [
+        "src:lokhov-tkachov-arxiv-1403-5429"
+      ],
+      "unit": "",
+      "value": 1.96,
+      "verified_at": "2026-12-22"
+    },
+    "lt_example_limit": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "mass_energy",
+      "display": "2.4 eV (95 % CL)",
+      "locator": "arXiv:1403.5429, section 9, the Mainz example",
+      "note": "",
+      "quote": "mν < 2.4 eV = 1.96 ⋅ 3.04 eV 2",
+      "sources": [
+        "src:lokhov-tkachov-arxiv-1403-5429"
+      ],
+      "unit": "eV/c^2",
+      "value": 2.4,
+      "verified_at": "2026-12-22"
+    },
+    "lt_example_sigma": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "mass_squared",
+      "display": "3.04 eV²",
+      "locator": "arXiv:1403.5429, section 9, the Mainz example",
+      "note": "",
+      "quote": "The combined uncertainty is ∆mν2 = 3.04 eV 2",
+      "sources": [
+        "src:lokhov-tkachov-arxiv-1403-5429"
+      ],
+      "unit": "eV^2",
+      "value": 3.04,
+      "verified_at": "2026-12-22"
+    },
+    "mass_squared_best": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "mass_squared",
+      "display": "−0.14 eV²",
+      "locator": "arXiv:2406.13516, abstract",
+      "note": "",
+      "quote": "we derive a best-fit value of m2ν = −0.14+0.13 −0.15 eV",
+      "sources": [
+        "src:katrin-arxiv-2406-13516"
+      ],
+      "unit": "eV^2",
+      "value": -0.14,
+      "verified_at": "2026-12-22"
+    },
+    "measurement_days": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "time",
+      "display": "259 days",
+      "locator": "arXiv:2406.13516, abstract",
+      "note": "",
+      "quote": "amounting to 36 million electrons collected in 259 measurement days",
+      "sources": [
+        "src:katrin-arxiv-2406-13516"
+      ],
+      "unit": "d",
+      "value": 259,
+      "verified_at": "2026-12-22"
+    },
+    "signal_rate_bound": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "rate",
+      "display": "below 1 count per second",
+      "locator": "arXiv:2406.13516, Experimental setup: signal rate from 10 eV below the endpoint",
+      "note": "",
+      "quote": "the signal count rate is less than one count per second (cps) at qU ≳ E0 − 10 eV",
+      "sources": [
+        "src:katrin-arxiv-2406-13516"
+      ],
+      "unit": "Hz",
+      "value": 1,
+      "verified_at": "2026-12-22"
+    },
+    "stat_error": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "mass_squared",
+      "display": "0.108 eV²",
+      "locator": "arXiv:2406.13516, Table 2 (68.3 % CL uncertainties, Asimov data set), statistical",
+      "note": "",
+      "quote": "Statistical uncertainty Non-Poissonian background 0.108 0.015",
+      "sources": [
+        "src:katrin-arxiv-2406-13516"
+      ],
+      "unit": "eV^2",
+      "value": 0.108,
+      "verified_at": "2026-12-22"
+    },
+    "total_counts": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "36 million",
+      "locator": "arXiv:2406.13516, abstract",
+      "note": "",
+      "quote": "amounting to 36 million electrons collected in 259 measurement days",
+      "sources": [
+        "src:katrin-arxiv-2406-13516"
+      ],
+      "unit": "",
+      "value": 36000000.0,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "fc_table": [
+    {
+      "upper": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "0.26",
+        "locator": "arXiv:physics/9711021, Table X, 90% C.L. column, row x0 = -3 (in units of sigma)",
+        "note": "",
+        "quote": "0.00, 0.26 0.00, 0.27 0.00, 0.28",
+        "sources": [
+          "src:feldman-cousins-arxiv-physics-9711021"
+        ],
+        "unit": "",
+        "value": 0.26,
+        "verified_at": "2026-12-22"
+      },
+      "x": -3.0
+    },
+    {
+      "upper": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "0.40",
+        "locator": "arXiv:physics/9711021, Table X, 90% C.L. column, row x0 = -2 (in units of sigma)",
+        "note": "",
+        "quote": "0.00, 0.38 0.00, 0.40 0.00, 0.43",
+        "sources": [
+          "src:feldman-cousins-arxiv-physics-9711021"
+        ],
+        "unit": "",
+        "value": 0.4,
+        "verified_at": "2026-12-22"
+      },
+      "x": -2.0
+    },
+    {
+      "upper": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "0.81",
+        "locator": "arXiv:physics/9711021, Table X, 90% C.L. column, row x0 = -1 (in units of sigma)",
+        "note": "",
+        "quote": "0.00, 0.75 0.00, 0.81 0.00, 0.88",
+        "sources": [
+          "src:feldman-cousins-arxiv-physics-9711021"
+        ],
+        "unit": "",
+        "value": 0.81,
+        "verified_at": "2026-12-22"
+      },
+      "x": -1.0
+    },
+    {
+      "upper": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "1.64",
+        "locator": "arXiv:physics/9711021, Table X, 90% C.L. column, row x0 = 0 (in units of sigma)",
+        "note": "",
+        "quote": "0.00, 1.55 0.00, 1.64 0.00, 1.74",
+        "sources": [
+          "src:feldman-cousins-arxiv-physics-9711021"
+        ],
+        "unit": "",
+        "value": 1.64,
+        "verified_at": "2026-12-22"
+      },
+      "x": 0.0
+    },
+    {
+      "upper": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "2.64",
+        "locator": "arXiv:physics/9711021, Table X, 90% C.L. column, row x0 = 1 (in units of sigma)",
+        "note": "",
+        "quote": "0.00, 2.54 0.00, 2.64 0.00, 2.74",
+        "sources": [
+          "src:feldman-cousins-arxiv-physics-9711021"
+        ],
+        "unit": "",
+        "value": 2.64,
+        "verified_at": "2026-12-22"
+      },
+      "x": 1.0
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "tritium-endpoint",
+  "type": "tritium_facts"
+}
