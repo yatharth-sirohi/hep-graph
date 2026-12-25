@@ -2173,6 +2173,16 @@ DISCOVERY_FACTS = {
     'window_centre': ('energy', ('GeV',)), 'window_half': ('energy', ('GeV',)), 'higgs_mass': ('energy', ('GeV',)),
     'lumi_7tev': ('integrated_luminosity', ('fb^-1',)), 'lumi_8tev': ('integrated_luminosity', ('fb^-1',)),
 }
+# The second discovery: the up-going and down-going atmospheric neutrinos Super-Kamiokande counted.
+NEUTRINO_FACTS = {
+    **{f'{way}_{kind}{sim}': ('count', ('',)) for way in ('up', 'down') for kind in ('mu', 'e') for sim in ('', '_mc')},
+    'asymmetry_mu': ('fraction', ('',)), 'asymmetry_mu_stat': ('fraction', ('',)),
+    'exposure': ('exposure', ('kt yr',)), 'livedays': ('time', ('d',)),
+    'cos_up_max': ('fraction', ('',)), 'cos_down_min': ('fraction', ('',)),
+    'path_down': ('length', ('km',)), 'path_up': ('length', ('km',)),
+}
+DISCOVERIES = {DISCOVERY_SLUG: DISCOVERY_FACTS, 'discovery-neutrino': NEUTRINO_FACTS}
+SIGNED_FACTS = ('asymmetry_mu', 'cos_up_max')                      # may be below zero
 
 
 def _is_discovery(record: dict) -> bool:
@@ -2180,17 +2190,19 @@ def _is_discovery(record: dict) -> bool:
 
 
 def _discovery(record: dict) -> _Reader:
-    """The findings about `discovery-higgs.json`, in a reader that reads no detector."""
+    """The findings about a discovery file (`DISCOVERIES`), in a reader that reads no detector."""
     reader = _Reader.__new__(_Reader)
     reader.problems, reader.sourced = [], []
     facts, stages = record.get('facts'), record.get('stages')
-    if record.get('schema') != SCHEMA or record.get('slug') != DISCOVERY_SLUG \
-            or not isinstance(facts, dict) or set(facts) != set(DISCOVERY_FACTS) or not isinstance(stages, list) or not stages:
-        reader.error('model-type', (), 'the discovery file needs `schema`, `slug` "discovery-higgs", `stages` and `facts` '
-                     + ', '.join(DISCOVERY_FACTS))
+    slug = record.get('slug')
+    wanted = DISCOVERIES.get(slug) if isinstance(slug, str) else None
+    if record.get('schema') != SCHEMA or wanted is None \
+            or not isinstance(facts, dict) or set(facts) != set(wanted) or not isinstance(stages, list) or not stages:
+        reader.error('model-type', (), 'a discovery file needs `schema`, a `slug` among ' + ', '.join(DISCOVERIES)
+                     + ', `stages` and `facts` ' + ', '.join(wanted or ()))
         return reader
-    for key, (dimension, units) in DISCOVERY_FACTS.items():
-        reader.value(facts[key], ('facts', key), dimension, units)
+    for key, (dimension, units) in wanted.items():
+        reader.value(facts[key], ('facts', key), dimension, units, position=key in SIGNED_FACTS)
     for n, stage in enumerate(stages):
         if not reader.cited(stage, ('stages', n)):
             continue
@@ -2204,6 +2216,8 @@ def _discovery(record: dict) -> _Reader:
                 reader.error('model-dimension', ('stages', n, 'global_sigma'), 'a significance is a positive number')
             elif f"{stage['global_sigma']:g}" not in _text(stage.get('global_quote')):
                 reader.error('model-quote', ('stages', n), 'a `global_sigma` needs a `global_quote` that holds it')
+        if 'more_than' in stage and (stage['more_than'] is not True or 'more than' not in _text(stage.get('quote'))):
+            reader.error('model-quote', ('stages', n), '`more_than` is true, for a quote that says "more than"')
         if not all(_text(stage.get(key)) for key in ('id', 'experiment', 'what', 'when')):
             reader.error('model-type', ('stages', n), 'a stage needs `id`, `experiment`, `what` and `when`')
     return reader

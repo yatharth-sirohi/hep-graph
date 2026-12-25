@@ -974,6 +974,13 @@ collected, Higgs mass) and the `stages`, the significances the experiments
 reported, each with `sigma`, a source, a quote and a locator (`expected` and
 `global_sigma` where printed). `models.py` checks it with the layer models'
 rules for sourced values. It is not a detector model either.
+`data/atlas/models/discovery-neutrino.json` is a second file of the same type,
+for atmospheric neutrino oscillation: Super-Kamiokande's counts of up-going and
+down-going muon-like and e-like events (data, and the simulation without
+oscillation, `_mc`) at 25.5 kt·yr, the up-down asymmetry and its statistical
+uncertainty, the zenith-angle cuts and flight paths, and as `stages` the reported
+significances of five experiments. `more_than: true` marks a significance printed
+as a lower bound ("more than 6"); its quote must say so.
 
 **A37. A bound on the other copy of a mirrored neighbour (2026-12-24).** A
 mirrored layer of a model (A32) is drawn on both sides of z = 0, and `z0`/`z1`

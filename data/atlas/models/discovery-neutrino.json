@@ -1,0 +1,340 @@
+{
+  "facts": {
+    "asymmetry_mu": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "−0.313",
+      "locator": "arXiv:hep-ex/9805006, Table 2 (upward- and downward-going events, 25.5 kt·yr), data, muon-like FC+PC, asymmetry",
+      "note": "",
+      "quote": "−0.313 ± 0.055 ± 0.01",
+      "sources": [
+        "src:sk-multigev-1998-arxiv"
+      ],
+      "unit": "",
+      "value": -0.313,
+      "verified_at": "2026-12-22"
+    },
+    "asymmetry_mu_stat": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "±0.055 (statistical)",
+      "locator": "arXiv:hep-ex/9805006, Table 2 (upward- and downward-going events, 25.5 kt·yr), data, muon-like FC+PC, statistical uncertainty of the asymmetry",
+      "note": "",
+      "quote": "−0.313 ± 0.055 ± 0.01",
+      "sources": [
+        "src:sk-multigev-1998-arxiv"
+      ],
+      "unit": "",
+      "value": 0.055,
+      "verified_at": "2026-12-22"
+    },
+    "cos_down_min": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "down-going: cos Θ above 0.2",
+      "locator": "arXiv:hep-ex/9805006, section on the zenith angle dependence",
+      "note": "",
+      "quote": "The ratio of the number Nup of upward-going (−1 < cos Θ < −0.2) events to the number Ndown of downward-going (0.2 < cos Θ < 1) events is shown in Table 2. Horizontal-going events (−0.2 < cos Θ < 0.2) were excluded.",
+      "sources": [
+        "src:sk-multigev-1998-arxiv"
+      ],
+      "unit": "",
+      "value": 0.2,
+      "verified_at": "2026-12-22"
+    },
+    "cos_up_max": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "up-going: cos Θ below −0.2",
+      "locator": "arXiv:hep-ex/9805006, section on the zenith angle dependence",
+      "note": "",
+      "quote": "The ratio of the number Nup of upward-going (−1 < cos Θ < −0.2) events to the number Ndown of downward-going (0.2 < cos Θ < 1) events is shown in Table 2. Horizontal-going events (−0.2 < cos Θ < 0.2) were excluded.",
+      "sources": [
+        "src:sk-multigev-1998-arxiv"
+      ],
+      "unit": "",
+      "value": -0.2,
+      "verified_at": "2026-12-22"
+    },
+    "down_e": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "90 events",
+      "locator": "arXiv:hep-ex/9805006, Table 2 (upward- and downward-going events, 25.5 kt·yr), data, e-like, Ndown",
+      "note": "The row as the table is laid out on the page of the PDF.",
+      "quote": "e-like 76 90 0.84 +0.14",
+      "sources": [
+        "src:sk-multigev-1998-arxiv"
+      ],
+      "unit": "",
+      "value": 90,
+      "verified_at": "2026-12-22"
+    },
+    "down_e_mc": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "66.8 events (simulation, no oscillation)",
+      "locator": "arXiv:hep-ex/9805006, Table 2 (upward- and downward-going events, 25.5 kt·yr), Monte Carlo, e-like, Ndown",
+      "note": "The row as the table is laid out on the page of the PDF.",
+      "quote": "e-like 67.6 66.8 1.01 ±0.06 ±0.03",
+      "sources": [
+        "src:sk-multigev-1998-arxiv"
+      ],
+      "unit": "",
+      "value": 66.8,
+      "verified_at": "2026-12-22"
+    },
+    "down_mu": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "195 events",
+      "locator": "arXiv:hep-ex/9805006, Table 2 (upward- and downward-going events, 25.5 kt·yr), data, muon-like FC+PC, Ndown",
+      "note": "The row as the table is laid out on the page of the PDF.",
+      "quote": "(FC+PC) 102 195",
+      "sources": [
+        "src:sk-multigev-1998-arxiv"
+      ],
+      "unit": "",
+      "value": 195,
+      "verified_at": "2026-12-22"
+    },
+    "down_mu_mc": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "193.6 events (simulation, no oscillation)",
+      "locator": "arXiv:hep-ex/9805006, Table 2 (upward- and downward-going events, 25.5 kt·yr), Monte Carlo, muon-like FC+PC, Ndown",
+      "note": "The row as the table is laid out on the page of the PDF.",
+      "quote": "(FC+PC) 189.3 193.6 0.98 ±0.03 ±0.02",
+      "sources": [
+        "src:sk-multigev-1998-arxiv"
+      ],
+      "unit": "",
+      "value": 193.6,
+      "verified_at": "2026-12-22"
+    },
+    "exposure": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "exposure",
+      "display": "25.5 kiloton-years",
+      "locator": "arXiv:hep-ex/9805006, abstract",
+      "note": "",
+      "quote": "using an exposure of 25.5 kiloton-years of the Super-Kamiokande detector",
+      "sources": [
+        "src:sk-multigev-1998-arxiv"
+      ],
+      "unit": "kt yr",
+      "value": 25.5,
+      "verified_at": "2026-12-22"
+    },
+    "livedays": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "time",
+      "display": "414 days",
+      "locator": "arXiv:hep-ex/9805006, conclusions",
+      "note": "",
+      "quote": "for the first 414 livetime-days",
+      "sources": [
+        "src:sk-multigev-1998-arxiv"
+      ],
+      "unit": "d",
+      "value": 414,
+      "verified_at": "2026-12-22"
+    },
+    "path_down": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 15 km",
+      "locator": "arXiv:hep-ex/9807003, introduction",
+      "note": "",
+      "quote": "nos travel about 15 km while vertically upwardgoing neutrinos travel about 13,000 km",
+      "sources": [
+        "src:sk-prl-1998-atmospheric"
+      ],
+      "unit": "km",
+      "value": 15,
+      "verified_at": "2026-12-22"
+    },
+    "path_up": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 13,000 km",
+      "locator": "arXiv:hep-ex/9807003, introduction",
+      "note": "",
+      "quote": "nos travel about 15 km while vertically upwardgoing neutrinos travel about 13,000 km",
+      "sources": [
+        "src:sk-prl-1998-atmospheric"
+      ],
+      "unit": "km",
+      "value": 13000,
+      "verified_at": "2026-12-22"
+    },
+    "up_e": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "76 events",
+      "locator": "arXiv:hep-ex/9805006, Table 2 (upward- and downward-going events, 25.5 kt·yr), data, e-like, Nup",
+      "note": "The row as the table is laid out on the page of the PDF.",
+      "quote": "e-like 76 90 0.84 +0.14",
+      "sources": [
+        "src:sk-multigev-1998-arxiv"
+      ],
+      "unit": "",
+      "value": 76,
+      "verified_at": "2026-12-22"
+    },
+    "up_e_mc": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "67.6 events (simulation, no oscillation)",
+      "locator": "arXiv:hep-ex/9805006, Table 2 (upward- and downward-going events, 25.5 kt·yr), Monte Carlo, e-like, Nup",
+      "note": "The row as the table is laid out on the page of the PDF.",
+      "quote": "e-like 67.6 66.8 1.01 ±0.06 ±0.03",
+      "sources": [
+        "src:sk-multigev-1998-arxiv"
+      ],
+      "unit": "",
+      "value": 67.6,
+      "verified_at": "2026-12-22"
+    },
+    "up_mu": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "102 events",
+      "locator": "arXiv:hep-ex/9805006, Table 2 (upward- and downward-going events, 25.5 kt·yr), data, muon-like FC+PC, Nup",
+      "note": "The row as the table is laid out on the page of the PDF.",
+      "quote": "(FC+PC) 102 195",
+      "sources": [
+        "src:sk-multigev-1998-arxiv"
+      ],
+      "unit": "",
+      "value": 102,
+      "verified_at": "2026-12-22"
+    },
+    "up_mu_mc": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "189.3 events (simulation, no oscillation)",
+      "locator": "arXiv:hep-ex/9805006, Table 2 (upward- and downward-going events, 25.5 kt·yr), Monte Carlo, muon-like FC+PC, Nup",
+      "note": "The row as the table is laid out on the page of the PDF.",
+      "quote": "(FC+PC) 189.3 193.6 0.98 ±0.03 ±0.02",
+      "sources": [
+        "src:sk-multigev-1998-arxiv"
+      ],
+      "unit": "",
+      "value": 189.3,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "schema": "hep-atlas/0.2",
+  "slug": "discovery-neutrino",
+  "stages": [
+    {
+      "confidence": "verified",
+      "experiment": "Super-Kamiokande",
+      "id": "sk-414d",
+      "locator": "arXiv:hep-ex/9805006, section on the zenith angle dependence",
+      "note": "Statistical only.",
+      "quote": "The statistical significance of the asymmetry for µ-like data was 5.7σ.",
+      "sigma": 5.7,
+      "sources": [
+        "src:sk-multigev-1998-arxiv"
+      ],
+      "verified_at": "2026-12-22",
+      "what": "Fewer muon-like events from below than from above (the sample of this toy)",
+      "when": "414 days, 25.5 kt·yr (May 1998)"
+    },
+    {
+      "confidence": "verified",
+      "experiment": "Super-Kamiokande",
+      "id": "sk-535d",
+      "locator": "arXiv:hep-ex/9807003, results on the asymmetry",
+      "more_than": true,
+      "note": "",
+      "quote": "the measured asymmetry, A = −0.296 ± 0.048 ± 0.01 deviates from zero by more than 6 standard deviations.",
+      "sigma": 6,
+      "sources": [
+        "src:sk-prl-1998-atmospheric"
+      ],
+      "verified_at": "2026-12-22",
+      "what": "The same up-down asymmetry with more data: the evidence paper",
+      "when": "535 days, 33.0 kt·yr (July 1998)"
+    },
+    {
+      "confidence": "verified",
+      "experiment": "SNO",
+      "id": "sno-2002",
+      "locator": "arXiv:nucl-ex/0204008, abstract",
+      "note": "",
+      "quote": "5.3σ greater than zero",
+      "sigma": 5.3,
+      "sources": [
+        "src:sno-2002-nc-evidence"
+      ],
+      "verified_at": "2026-12-22",
+      "what": "Solar neutrinos arrive partly as other flavours",
+      "when": "2002"
+    },
+    {
+      "confidence": "verified",
+      "experiment": "Daya Bay",
+      "id": "daya-bay-2012",
+      "locator": "arXiv:1203.1669, abstract",
+      "note": "",
+      "quote": "has measured a non-zero value for the neutrino mixing angle θ13 with a significance of 5.2 standard deviations",
+      "sigma": 5.2,
+      "sources": [
+        "src:daya-bay-discovery-2012"
+      ],
+      "verified_at": "2026-12-22",
+      "what": "Reactor antineutrinos disappear: the third mixing angle is not zero",
+      "when": "2012"
+    },
+    {
+      "confidence": "verified",
+      "experiment": "T2K",
+      "id": "t2k-2013",
+      "locator": "arXiv:1311.4750, abstract",
+      "note": "",
+      "quote": "corresponding to a significance of 7.3σ when compared to 4.92 ± 0.55 expected background events",
+      "sigma": 7.3,
+      "sources": [
+        "src:t2k-prl-2014-observation"
+      ],
+      "verified_at": "2026-12-22",
+      "what": "Electron neutrinos appear in a muon-neutrino beam",
+      "when": "2013"
+    },
+    {
+      "confidence": "verified",
+      "experiment": "OPERA",
+      "id": "opera-2015",
+      "locator": "arXiv:1507.01417, statistical analysis",
+      "note": "",
+      "quote": "giving a significance of 5.1 standard deviations",
+      "sigma": 5.1,
+      "sources": [
+        "src:opera-prl-2015-discovery"
+      ],
+      "verified_at": "2026-12-22",
+      "what": "Tau neutrinos appear in a muon-neutrino beam",
+      "when": "2015"
+    }
+  ],
+  "type": "discovery_facts"
+}
