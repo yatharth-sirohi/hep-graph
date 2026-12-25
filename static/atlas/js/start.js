@@ -206,6 +206,8 @@ export function createStartHere({
     /** The one place the card opens unasked: a first visit. */
     openFirstVisit() {
       if (!firstVisit) return;
+      // Someone who is already typing a search has found a way in: the card would take the keyboard and shut the list.
+      if (searchInput && (searchInput.value.trim() || document.activeElement === searchInput)) return;
       open({ frame: true });
     },
   };

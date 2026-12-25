@@ -176,6 +176,8 @@ export function init({ inputEl, listEl, entries, navigate, atlas = null, results
   let blurTimer = 0;
   inputEl.addEventListener('blur', () => { blurTimer = setTimeout(close, 120); });
   inputEl.addEventListener('focus', () => clearTimeout(blurTimer));
+  // Words typed before the page was ready are answered now.
+  if (inputEl.value && document.activeElement === inputEl) render(inputEl.value);
   document.addEventListener('click', (event) => {
     if (!listEl.contains(event.target) && event.target !== inputEl) close();
   });
