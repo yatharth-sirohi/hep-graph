@@ -1,0 +1,71 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cevns-conus-plus-overview-2024"
+    ],
+    "text": "One part, not the whole detector: one of the four germanium diodes, with the size given for the CONUS+ set-up at Leibstadt."
+  },
+  "detector_id": "detector:conus-hpge-array",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the diode"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "62 mm",
+          "locator": "arXiv:2407.11912, section on the HPGe detectors",
+          "note": "",
+          "quote": "Each HPGe diode has a height and a diameter of\n62 mm × 62 mm",
+          "sources": [
+            "src:cevns-conus-plus-overview-2024"
+          ],
+          "unit": "mm",
+          "value": 62,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "62 mm",
+          "locator": "arXiv:2407.11912, section on the HPGe detectors",
+          "note": "Printed as the height.",
+          "quote": "Each HPGe diode has a height and a diameter of\n62 mm × 62 mm",
+          "sources": [
+            "src:cevns-conus-plus-overview-2024"
+          ],
+          "unit": "mm",
+          "value": 62,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "diode",
+      "name": "One germanium diode",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "A germanium crystal in which the tiny energy of a recoiling nucleus is measured."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The other three diodes, their cryostats and coolers",
+      "reason": "Their places are not printed; one diode is shown."
+    },
+    {
+      "name": "Lead, polyethylene and muon-veto shield",
+      "reason": "No overall size of the shield is printed in the papers read."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "conus-hpge-array",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}
