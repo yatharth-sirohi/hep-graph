@@ -21,7 +21,7 @@
           "dimension": "length",
           "display": "4 m",
           "locator": "LBL-91 Supplement (1985), HRS entry, Magnet",
-          "note": "The magnet as listed; not the whole detector.",
+          "note": "The magnet as listed, not the whole detector. Inside or outside is not stated.",
           "quote": "Diameter = 4 m, length = 3.8 m",
           "sources": [
             "src:argus-lbl-major-detectors-1985"
@@ -36,7 +36,7 @@
           "dimension": "length",
           "display": "3.8 m",
           "locator": "LBL-91 Supplement (1985), HRS entry, Magnet",
-          "note": "The magnet as listed; not the whole detector.",
+          "note": "The magnet as listed, not the whole detector. Inside or outside is not stated.",
           "quote": "Diameter = 4 m, length = 3.8 m",
           "sources": [
             "src:argus-lbl-major-detectors-1985"
@@ -65,6 +65,14 @@
     }
   ],
   "schema": "hep-atlas/0.2",
+  "size_note": {
+    "locator": "LBL-91 Supplement (1985), HRS entry, Magnet",
+    "quote": "Diameter = 4 m, length = 3.8 m",
+    "sources": [
+      "src:argus-lbl-major-detectors-1985"
+    ],
+    "text": "The source does not say whether 4 m is the inside or the outside of the magnet."
+  },
   "slug": "hrs",
   "template": "collider-barrel",
   "type": "detector_model"

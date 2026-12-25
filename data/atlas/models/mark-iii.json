@@ -21,7 +21,7 @@
           "dimension": "length",
           "display": "2.52 m",
           "locator": "SLAC-PUB-3222, section on the barrel shower counter",
-          "note": "Diameter of the spool that carries the barrel shower counter.",
+          "note": "Outer diameter of the spool (Table 3 of the paper lists 252 cm as its outer diameter).",
           "quote": "It consists of a 3.85 m long, 2.52 m diameter, 2.3 cm thick aluminum spool",
           "sources": [
             "src:mark-iii-detector-slac-pub-3222"
@@ -48,13 +48,17 @@
       },
       "id": "shower-counter-spool",
       "name": "Barrel shower counter spool",
-      "role": "em_calorimeter",
+      "role": "support",
       "shape": "tube",
       "what": "The aluminium cylinder on which the lead layers of the barrel shower counter are mounted."
     }
   ],
   "level": "shell",
   "not_drawn": [
+    {
+      "name": "Lead layers and wire cells of the shower counter",
+      "reason": "They are mounted on the spool; no overall outer size for them was found."
+    },
     {
       "name": "Coil, flux-return steel and muon system",
       "reason": "Their outer sizes are not given in the paper."
