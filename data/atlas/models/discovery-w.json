@@ -15,6 +15,21 @@
       "value": 0.2,
       "verified_at": "2026-12-22"
     },
+    "background_forward": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "less than 0.2 events",
+      "locator": "Phys. Lett. B 122 (1983) 476, section 3, last paragraph",
+      "note": "An upper limit on charged hadrons taken for electrons in the forward detectors, where the fourth event was found. The paper calls its other backgrounds there smaller or rejected, without a number.",
+      "quote": "we use to estimate that less than 0.2 background events have ET > 15 GeV",
+      "sources": [
+        "src:rv-l-ua2-w-plb122-476-mit"
+      ],
+      "unit": "",
+      "value": 0.2,
+      "verified_at": "2026-12-22"
+    },
     "lumi": {
       "approx": true,
       "confidence": "verified",
@@ -82,6 +97,8 @@
     {
       "background": "none found that could produce the events",
       "background_quote": "we have been unable to find a background process capable of simulating the observed high-energy electrons",
+      "caveat": "UA1 kept one of its six, the electron of 17 GeV, out of its final analysis, though it believed it could be a good event.",
+      "caveat_quote": "For these reasons we prefer to limit our final analysis to the events in the gondolas, although we believe that everything is still consistent with event B being a good event.",
       "confidence": "verified",
       "events": 6,
       "experiment": "UA1",
@@ -91,8 +108,8 @@
       "lumi_quote": "The integrated luminosity after subtraction of dead-time and other instrumental inefficiencies was 18 nb−1",
       "note": "Transcribed from a scan of the journal page; checked against the page image.",
       "quote": "The main properties of the final sample of six events (five gondolas, one bouchon) are given in table 2",
-      "result": "about 80 GeV",
-      "result_quote": "which have the signature of a two-body decay of a particle of mass ~ 80 GeV/c2",
+      "result": "81 +5 −5 GeV",
+      "result_quote": "mW = (81 +5 −5) GeV/c2",
       "sources": [
         "src:rv-l-ua1-w-plb122-103-mit"
       ],
@@ -112,7 +129,7 @@
       "when": "February 1983 paper"
     },
     {
-      "background": "under 0.2 events (central calorimeter)",
+      "background": "under 0.2 events in each of two parts of the detector",
       "background_quote": "the total background contribution to the three electron candidates amounts to less than 0.2 events for ET > 25 GeV",
       "confidence": "verified",
       "events": 4,

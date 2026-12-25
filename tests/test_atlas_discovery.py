@@ -276,7 +276,7 @@ def bosons() -> dict:
 def test_the_w_and_z_toys_hold_the_papers_numbers(bosons: dict) -> None:
     z, w = bosons["z"]["p"], bosons["w"]["p"]
     assert (z["signalInWindow"], z["backgroundInWindow"], z["lumi"], z["mass"], z["sigma"]) == (8, 0.03, 131, 91.9, 2.6)
-    assert (w["signalInWindow"], w["backgroundInWindow"], w["lumi"], w["mass"], w["observed"]) == (4, 0.2, 20, 80, 4)
+    assert (w["signalInWindow"], w["backgroundInWindow"], w["lumi"], w["mass"], w["observed"]) == (4, 0.4, 20, 80, 4)
     for key, p in (("z", z), ("w", w)):
         on, off = bosons[key]["rows"]["on"], bosons[key]["rows"]["off"]
         # With the paper's data the window holds, on average, what the paper had and expected.
@@ -292,14 +292,14 @@ def test_the_w_and_z_toys_hold_the_papers_numbers(bosons: dict) -> None:
 
 def test_how_few_events_count_five_sigma(bosons: dict) -> None:
     five = 2.866515719e-7
-    for key, want in (("z", 4), ("w", 6), ("higgs", 20)):
+    for key, want in (("z", 4), ("w", 7), ("higgs", 20)):
         b = bosons[key]["p"]["backgroundInWindow"]
         assert _tail(want, b) <= five < _tail(want - 1, b), key
         assert bosons[key]["need"] == want, key
     # Counting alone: UA2's eight Z events are far past five, its four W events are not.
     assert bosons["z"]["paper"] > 8
-    assert bosons["w"]["paper"] == pytest.approx(-statistics.NormalDist().inv_cdf(_tail(4, 0.2)), abs=2e-3)
-    assert 3.5 < bosons["w"]["paper"] < 4.2
+    assert bosons["w"]["paper"] == pytest.approx(-statistics.NormalDist().inv_cdf(_tail(4, 0.4)), abs=2e-3)
+    assert 3.1 < bosons["w"]["paper"] < 3.2
     assert bosons["z"]["holding"] == pytest.approx(131 * 4 / 8.03)
 
 
@@ -319,9 +319,16 @@ def test_every_1983_number_is_quoted_and_each_event_listed() -> None:
     z, w = (dict((s["experiment"], s["values"]) for s in BOSONS[k]["stages"]) for k in ("z", "w"))
     assert z == {"UA1": [91, 97, 98, 95, 95], "UA2": [90.7, 95.2, 89.7, 89.1, 94.0, 89.3, 83.2, 88.3]}
     assert w == {"UA1": [24, 17, 34, 38, 37, 36], "UA2": [27.7, 38.5, 40.3, 30.9]}
-    for key, result in (("z", "ua1-z-boson-observation-1983"), ("w", "ua1-w-boson-observation-1983")):
-        printed = _record("results", result)["key_value"]["value"]
-        assert f"{printed}" in BOSONS[key]["stages"][0]["result_quote"]
+    # The mass each paper measured, not the round number of its abstract.
+    for key, results in (("z", ("95.2 ± 2.5", "91.9 ± 1.3 ± 1.4")), ("w", ("81 +5 −5", "80 +10 −6"))):
+        for stage, printed in zip(BOSONS[key]["stages"], results, strict=True):
+            assert printed in stage["result"] and printed in stage["result_quote"], (key, stage["id"])
+    # The four W events were found in two parts of UA2, each with its own limit on the background.
+    assert "three electron candidates" in BOSONS["w"]["facts"]["background"]["quote"]
+    assert BOSONS["w"]["facts"]["background_forward"]["value"] == 0.2
+    # What the papers held back about their own events is on the page's record.
+    assert "three of these events" in BOSONS["z"]["stages"][1]["caveat_quote"]
+    assert "limit our final analysis" in BOSONS["w"]["stages"][0]["caveat_quote"]
 
 
 def test_the_validator_checks_a_count_report() -> None:
@@ -336,6 +343,7 @@ def test_the_validator_checks_a_count_report() -> None:
     assert rules(lambda r: r["stages"][0]["values"].pop()) == ["model-dimension"]
     assert rules(lambda r: r["stages"][0].update(events=0)) == ["model-dimension"]
     assert rules(lambda r: r["stages"][1].pop("background_quote")) == ["model-quote"]
+    assert rules(lambda r: r["stages"][1].pop("caveat_quote")) == ["model-quote"]
     assert rules(lambda r: r["stages"][1].update(sigma=5.0)) == ["model-type"]
     assert rules(lambda r: r["facts"]["background"].pop("quote")) == ["model-quote"]
     assert rules(lambda r: r["facts"].pop("lumi")) == ["model-type"]

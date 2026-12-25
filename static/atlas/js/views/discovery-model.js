@@ -43,8 +43,9 @@ export function parameters(facts, key = 'higgs') {
   }
   if (key === 'w') {
     const mass = v('peak');
+    // Two upper limits, one for each part of the detector the four events were found in.
     const p = { key, ...plot, shape: 'edge', mass, sigma: W_SMEAR, lumi: v('lumi'), signalInWindow: v('signal'),
-      backgroundInWindow: v('background'), observed: v('observed') };
+      backgroundInWindow: v('background') + v('background_forward'), backgroundIsLimit: true, observed: v('observed') };
     return { ...p, inside: edgeInside(p) };
   }
   const signal = sum(CHANNELS.map((c) => v(`signal_${c}`)));

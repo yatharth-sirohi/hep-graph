@@ -2178,7 +2178,8 @@ _COUNT, _GEV, _NB = ('count', ('',)), ('energy', ('GeV',)), ('integrated_luminos
 DISCOVERIES = {
     'discovery-higgs': DISCOVERY_HIGGS_FACTS,
     'discovery-z': {'observed': _COUNT, 'background': _COUNT, 'lumi': _NB, 'peak': _GEV, 'spread': _GEV},
-    'discovery-w': {'signal': _COUNT, 'observed': _COUNT, 'background': _COUNT, 'lumi': _NB, 'peak': _GEV},
+    'discovery-w': {'signal': _COUNT, 'observed': _COUNT, 'background': _COUNT, 'background_forward': _COUNT,
+                    'lumi': _NB, 'peak': _GEV},
 }
 
 
@@ -2214,6 +2215,8 @@ def _discovery_count_stage(reader, stage: dict, n: int) -> None:
                 'values_label', 'values_quote', 'values_locator'):
         if not _text(stage.get(key)):
             reader.error('model-quote', ('stages', n, key), f'a count report needs `{key}`')
+    if 'caveat' in stage and not (_text(stage['caveat']) and _text(stage.get('caveat_quote'))):
+        reader.error('model-quote', ('stages', n, 'caveat'), 'a `caveat` needs `caveat_quote`')
 
 
 def _discovery(record: dict) -> _Reader:

@@ -391,6 +391,7 @@ export async function mount(ctx) {
       h('p', {}, 'What UA1 and UA2 published in 1983 from real collisions at CERN. None of these papers prints a significance in standard deviations, so none is shown.'),
       reportedTable,
       realEvents(),
+      ...data.stages.filter((row) => row.caveat).map((row) => h('p', { class: 'dc-note dc-caveat' }, row.caveat)),
     ]),
   ]);
 
@@ -400,7 +401,7 @@ export async function mount(ctx) {
   const typicalLine = key === 'higgs'
     ? `In this toy a typical run reaches five at about ${Math.round(typicalLumi(p))} ${c.unit}, about ${(typicalLumi(p) / p.lumi).toFixed(0)} times `
       + `the ${lumiText(p.lumi)} ${c.unit} behind the four-lepton table of the 2012 ATLAS paper it copies. Some runs get there much sooner, some much later.`
-    : `With the background this paper expects, ${need} events in the window are enough to count five standard deviations. In this toy a run holds `
+    : `With ${p.backgroundIsLimit ? 'the background limits this paper gives' : 'the background this paper expects'}, ${need} events in the window are enough to count five standard deviations. In this toy a run holds `
       + `that many, on average, after about ${Math.round(lumiHolding(p, need))} ${c.unit}; the paper had ${lumiText(p.lumi)}. Some runs get there much sooner, some much later.`
       + (p.observed < need
         // Said where the reader meets the heading: this counting alone does not reach five for the W.
@@ -432,7 +433,7 @@ export async function mount(ctx) {
         const its = words(name, files[i], other);
         return h('tr', { 'data-case': name }, [
           h('th', { scope: 'row' }, h('a', { href: `/atlas/view/discovery/${name}`, 'aria-current': name === key ? 'page' : null }, `${its.link}, ${its.paperRow}`)),
-          ...[sized(other.backgroundInWindow), eventsForFive(other.backgroundInWindow), other.observed,
+          ...[`${other.backgroundIsLimit ? 'under ' : ''}${sized(other.backgroundInWindow)}`, eventsForFive(other.backgroundInWindow), other.observed,
             zText(significance(other.observed, other.backgroundInWindow))].map((value) => h('td', {}, String(value))),
         ]);
       })),
@@ -496,7 +497,7 @@ export async function mount(ctx) {
     host.method.append(
       h('p', {}, 'Sourced inputs of the toy, from scans of the 1983 journal pages:'),
       h('ul', {}, Object.keys(data.facts).map((name) => row({ signal: 'Signal the paper expected', observed: 'Events seen',
-        background: 'Background', lumi: 'Data', peak: `${c.name} mass`, spread: 'Spread of the masses' }[name], name))),
+        background: key === 'w' ? 'Background, central calorimeter' : 'Background', background_forward: 'Background, forward detectors', lumi: 'Data', peak: `${c.name} mass`, spread: 'Spread of the masses' }[name], name))),
       h('p', {}, `Our assumptions: signal and background grow in step with the data; the background is flat from ${p.lo} to ${p.hi} GeV; `
         + `${(100 * p.inside).toFixed(0)}% of the signal made falls in the window, ${p.window[0]}\u2013${p.window[1]} GeV. ${tailWords}`),
       h('p', {}, 'Behind the table of what was published:'),
@@ -505,6 +506,7 @@ export async function mount(ctx) {
         quoted(`${stage.experiment}, the data:`, stage.lumi_quote, stage.locator.split(', ')[0], stage.sources[0]),
         quoted(`${stage.experiment}, the background:`, stage.background_quote, stage.locator.split(', ')[0], stage.sources[0]),
         quoted(`${stage.experiment}, the result:`, stage.result_quote, stage.locator.split(', ')[0], stage.sources[0]),
+        ...(stage.caveat ? [quoted(`${stage.experiment}, its own caution:`, stage.caveat_quote, stage.locator.split(', ')[0], stage.sources[0])] : []),
         quoted(`${stage.experiment}, the value of each event, from the table`, stage.values_quote, stage.values_locator, stage.sources[0]),
       ])),
     );

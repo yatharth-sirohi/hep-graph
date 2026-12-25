@@ -73,7 +73,7 @@ VIEW_PAGES = {
     'view/discovery/higgs': ('Watch a discovery grow: the Higgs boson',
                              'Made-up events fill a mass histogram until the bump stands out. See why five sigma takes data.'),
     'view/discovery/z': ('Watch a discovery grow: the Z boson',
-                         'The 1983 discovery: a handful of electron pairs on almost no background, made-up and as published.'),
+                         'The 1983 discovery: a handful of events on almost no background, made-up and as published.'),
     'view/discovery/w': ('Watch a discovery grow: the W boson',
                          'The 1983 discovery: single electrons with missing energy, made-up and as published.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '

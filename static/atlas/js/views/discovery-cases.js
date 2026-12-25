@@ -42,7 +42,7 @@ export function words(key, data, p) {
         'One decay only: the W to an electron and a neutrino. The missing energy of the neutrino, which both experiments used, is not drawn.',
         `The signal is the paper\u2019s own expectation, about four events in ${p.lumi} nb\u207b\u00b9, all counted as falling in the window.`,
         `The window, ${p.window[0]}\u2013${p.window[1]} GeV, has the paper\u2019s lower edge for its background estimate; the upper edge is our choice.`,
-        'The background is the paper\u2019s upper limit of 0.2 events, given for its three events in the central calorimeter, used as if it were the number for the whole window.',
+        'The background is the paper\u2019s two upper limits added up, as if both were the real number: under 0.2 events in the central calorimeter, where it found three events, and under 0.2 (charged hadrons taken for electrons) in the forward detectors, where it found the fourth.',
         `The shape of the signal is a W at rest, smeared by ${Math.round(100 * p.sigma)}% for its motion and the detector. That is our assumption.`,
         ...EACH_1983,
       ],

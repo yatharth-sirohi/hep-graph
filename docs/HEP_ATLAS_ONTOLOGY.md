@@ -979,7 +979,7 @@ significance, so a stage holds `events`, `values` (one published measurement for
 each event, with `values_label`, `values_quote`, `values_locator`), `lumi` in
 nb^-1 (a unit of `integrated_luminosity` since this amendment's extension) with
 `lumi_quote`, `background` and `result` as printed, each with its `_quote`, and
-no `sigma`.
+no `sigma`. A `caveat` (with `caveat_quote`) says what the paper itself held back about its events.
 
 **A37. A bound on the other copy of a mirrored neighbour (2026-12-24).** A
 mirrored layer of a model (A32) is drawn on both sides of z = 0, and `z0`/`z1`

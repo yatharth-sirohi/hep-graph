@@ -244,7 +244,7 @@ export const VIEWS = {
     }, {
       type: 'view', id: 'view:discovery/z', name: 'Watch the Z boson discovery grow',
       aliases: ['Z boson discovery 1983', 'UA1 UA2 Z events'],
-      subtitle: 'Eight electron pairs and almost no background',
+      subtitle: 'Eight events and almost no background',
     }, {
       type: 'view', id: 'view:discovery/w', name: 'Watch the W boson discovery grow',
       aliases: ['W boson discovery 1983', 'UA1 UA2 W events'],
