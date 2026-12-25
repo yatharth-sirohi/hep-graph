@@ -5,13 +5,14 @@
         "id": "atlas",
         "label": "ATLAS: four leptons and two photons",
         "locator": "arXiv:2308.04775, abstract (the combination of the H → ZZ* → 4ℓ and H → γγ channels)",
-        "note": "ATLAS combined its two channels, Run 1 and Run 2 together. Both inputs are marked as replaced by that combination; combining them again is how to check it.",
+        "note": "ATLAS combined its two channels, Run 1 and Run 2 together, and both inputs are marked as replaced by that combination: averaging them again checks it. ATLAS quotes its error without the Particle Data Group’s scale factor, so this case starts with it switched off; switch it on to see the error grow.",
         "points": [
           "atlas-2022-four-lepton-higgs-mass#mh",
           "atlas-2023-diphoton-higgs-mass#mh"
         ],
         "published": "atlas-2023-higgs-mass#mh",
         "quote": "combined with the Run 1 ATLAS mass measurement, performed at centre-of-mass energies of 7 and 8 TeV, yielding a Higgs boson mass of 125.11 ± 0.09 (stat.) ± 0.06 (syst.) = 125.11 ± 0.11 GeV",
+        "scale": false,
         "sources": [
           "src:plots-atlas-2023"
         ]

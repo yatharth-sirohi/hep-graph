@@ -177,6 +177,7 @@ def test_the_published_cases_reproduce_their_published_values(made):
         assert abs(case["got"]["mean"] - case["published"]) < 0.1 * case["sigma"], name
     w = cases["w-mass/main:without-cdf"]["got"]
     assert w["mean"] == pytest.approx(80369.84, abs=0.05) and w["error"] == pytest.approx(12.33, abs=0.01)
+    assert [c.get("scale", True) for c in load.load_atlas(DATA).models["agree"]["cases"]["higgs-mass/main"]] == [False]
     assert cases["higgs-mass/main:atlas"]["got"]["error"] == pytest.approx(0.110, abs=0.001)
     assert cases["muon-g-2/value:world"]["got"]["error"] == pytest.approx(14.4, abs=0.05)
     # With CDF the simple average is not the published one, and the case's words say so.

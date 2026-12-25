@@ -85,9 +85,11 @@ export async function mount(ctx) {
   const defaultRef = cases[0]?.published
     || references.filter((id) => byId.get(id).paper.role === 'average').sort((a, b) => byId.get(b).point.year - byId.get(a).point.year)[0]
     || 'none';
+  // A published case that quotes its error unscaled starts, and is restored, with S off.
+  const defaultScale = cases[0]?.scale !== false;
   const offset = panel.y.offset || 0;
   const unit = UNIT_TEXT[usable[0]?.point.unit]?.[0] ?? usable[0]?.point.unit ?? '';
-  const withUnit = (text) => (unit ? `${text} ${unit}` : text);
+  const withUnit = (text) => (unit ? `${text} ${unit.replace(/ /g, '\u00a0')}` : text);
   // The shared error's step: a hundredth or so of the smallest error among all results.
   const smallest = Math.min(...usable.map((i) => measurementOf(i).sigma));
   const step = 10 ** Math.floor(Math.log10(smallest / 20));
@@ -105,7 +107,7 @@ export async function mount(ctx) {
     chosen = new Set(got ? got.ids : defaultIds);
     dropped = got?.dropped || 0;
     shared = sharedFrom(view?.ag2);
-    scale = view?.ag3 !== '0';
+    scale = view?.ag3 === '0' || view?.ag3 === '1' ? view.ag3 === '1' : defaultScale;
     reference = view?.ag4 === 'none' ? 'none' : references.find((id) => id.replace('#', '.') === view?.ag4) || defaultRef;
   };
   const viewNow = () => {
@@ -114,7 +116,7 @@ export async function mount(ctx) {
     const isDefault = ordered.length === defaultIds.length && defaultIds.every((id) => chosen.has(id));
     if (!isDefault) view.ag1 = selectionParam(ordered);
     if (shared > 0) view.ag2 = String(Number(shared.toFixed(stepDigits)));
-    if (!scale) view.ag3 = '0';
+    if (scale !== defaultScale) view.ag3 = scale ? '1' : '0';
     if (reference !== defaultRef) view.ag4 = reference.replace('#', '.');
     return Object.keys(view).length ? view : null;
   };
@@ -141,7 +143,7 @@ export async function mount(ctx) {
       chosen = new Set(c.points);
       reference = c.published;
       shared = 0;
-      scale = true;
+      scale = c.scale !== false;
       dropped = 0;
       draw();
       remember();
@@ -276,7 +278,7 @@ export async function mount(ctx) {
       ]),
     ];
     if (got.left) out.push(h('p', { class: 'ag-note' }, `S is worked out without ${got.left} result${got.left > 1 ? 's' : ''} whose error is far larger than the rest.`));
-    if (got.ndof > 0 && got.chi2 / got.ndof > 4) out.push(h('p', { class: 'ag-problem' }, 'χ²/(N − 1) is very large here. The Particle Data Group may then quote no average at all: do not trust this single number.'));
+    if (got.ndof > 0 && got.chi2 / got.ndof > 4) out.push(h('p', { class: 'ag-problem' }, `χ²/(N − 1) is ${(got.chi2 / got.ndof).toFixed(1)} here. When it is very large the Particle Data Group may quote no average at all: do not trust this single number.`));
     if (ref) {
       const difference = got.mean - ref.value;
       const digits = places(Math.min(got.quoted, ref.sigma));
@@ -285,7 +287,7 @@ export async function mount(ctx) {
       const link = ref.item.paper.sources?.[0];
       out.push(h('div', { class: 'ag-published', id: 'ag-published' }, [
         h('p', {}, [`Compared with ${ref.item.fullName}: `, h('strong', {}, rich(ref.item.valueText)), '. ', link?.url ? external(link.url, paperId(ref.item.paper.paper) || 'source') : null]),
-        h('p', {}, `The average here is ${withUnit(fixed(Math.abs(difference), digits))} ${difference >= 0 ? 'higher' : 'lower'}${independent
+        h('p', {}, Number(fixed(Math.abs(difference), digits)) === 0 ? 'The average here is the same, to the precision shown.' : `The average here is ${withUnit(fixed(Math.abs(difference), digits))} ${difference >= 0 ? 'higher' : 'lower'}${independent
           ? `, ${(Math.abs(difference) / Math.hypot(got.quoted, ref.sigma)).toFixed(1)} σ (the two errors added in quadrature).`
           : '. It is not given in σ: the two use some of the same data.'}`),
         ref.item.point.quantity && !list.every((e) => e.item.point.quantity === ref.item.point.quantity)
