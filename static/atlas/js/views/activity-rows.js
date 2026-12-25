@@ -10,6 +10,7 @@ export const ACTIVITY_ROWS = [
   { slug: 'discovery', title: 'Watch a discovery grow', lead: 'Fill a histogram with made-up events until the Higgs bump stands out.', href: '/atlas/view/discovery/higgs' },
   { slug: 'ride', title: 'Ride the beam', lead: 'Follow a proton to a collision, or a neutrino through the Earth.', href: '/atlas/view/ride/lhc' },
   { slug: 'design', title: 'Design a detector', lead: 'Choose layers to catch a particle and see what gets through.', href: '/atlas/view/design' },
+  { slug: 'error-budget', title: 'What the plus-or-minus is made of', lead: 'Split published error bars into statistical and systematic parts, and add data.', href: '/atlas/view/error-budget/higgs-mass' },
   { slug: 'sees', title: 'What the detector sees', lead: 'Watch a made-up particle light up the sensors of a real detector.', href: '/atlas/view/sees/super-kamiokande' },
 ];
 

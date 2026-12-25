@@ -1,0 +1,78 @@
+/* "What the plus-or-minus is made of" (js/views/error-budget.js). Tokens from atlas.css. */
+.eb { display: flex; flex-direction: column; gap: var(--space-3); max-width: 900px; }
+.eb p, .eb h3 { margin: 0; max-width: 75ch; }
+.eb h3 { font-size: var(--text-lg); }
+.eb ul { margin: 0; }
+.eb-sets ul, .eb-legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); padding: 0; list-style: none; }
+.eb-sets a { display: inline-block; padding: 10px 4px; }
+.eb-sets a[aria-current] { font-weight: 700; }
+.eb-controls { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+.eb-controls p { display: flex; flex-direction: column; flex: 1 1 240px; min-width: 0; }
+.eb-controls select, .eb-controls input[type="range"] { min-height: 44px; width: 100%; max-width: 100%; }
+.eb-controls select { background: var(--panel); color: inherit; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font: inherit; }
+.eb-controls .eb-check { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.eb-check label { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; }
+.eb-check input { width: 22px; height: 22px; }
+.eb-check button, .eb-actions button { min-height: 44px; }
+.eb-badge { display: inline-block; align-self: flex-start; padding: 2px var(--space-2); border: 1px solid var(--amber); border-radius: var(--radius-sm); color: var(--amber); font-weight: 600; }
+.eb-badge[hidden] { display: none; }
+.eb-block { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.eb-block[hidden] { display: none; }
+.eb-number { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.eb-sub { display: block; font-size: var(--text-sm); color: var(--muted); }
+.eb-quote summary { cursor: pointer; min-height: 32px; }
+.eb-figure svg { display: block; max-width: 100%; height: auto; }
+.eb-figure text { fill: currentColor; font-family: var(--font-ui); font-size: 13px; }
+.eb-figure .eb-label { font-weight: 600; }
+.eb-mark { stroke-width: 2; }
+.eb-mark.eb-stat { fill: var(--teal); stroke: var(--teal); }
+.eb-mark.eb-syst { fill: none; stroke: var(--amber); }
+.eb-mark.eb-theory { fill: var(--amber); stroke: var(--amber); }
+.eb-mark.eb-other { fill: none; stroke: currentColor; }
+.eb-mark.eb-total { fill: none; stroke: currentColor; }
+.eb-swatch { vertical-align: -3px; margin-right: 4px; flex: none; }
+.eb-bar { stroke-width: 1.5; }
+.eb-bar.eb-stat { fill: var(--teal); stroke: var(--teal); }
+.eb-bar.eb-syst { stroke: var(--amber); }
+.eb-bar.eb-theory { stroke: var(--amber); }
+.eb-bar.eb-other { stroke: currentColor; }
+.eb-bar.eb-total { fill: none; stroke: currentColor; stroke-width: 2.5; }
+.eb-hatch { stroke-width: 1.6; fill: none; }
+.eb-hatch.eb-syst { stroke: var(--amber); }
+.eb-hatch.eb-other { stroke: currentColor; stroke-width: 1; }
+.eb-dot.eb-theory { fill: var(--amber); }
+.eb-ghost { fill: none; stroke: var(--muted); stroke-dasharray: 3 3; }
+.eb-centre { stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 4; }
+.eb-grid { stroke: var(--line); }
+.eb-line { fill: none; stroke-width: 2.5; }
+.eb-line-total { stroke: currentColor; }
+.eb-line-stat { stroke: var(--teal); stroke-dasharray: 10 5; }
+.eb-line-rest { stroke: var(--amber); stroke-dasharray: 2 4; }
+.eb-now { stroke: currentColor; stroke-width: 1; }
+.eb-cross { stroke: var(--muted); stroke-dasharray: 5 4; }
+.eb-join, .eb-whisker { stroke: var(--line-strong); }
+.eb-chosen { fill: var(--teal); opacity: 0.18; }
+.eb-hit { fill: transparent; }
+.eb-result { cursor: pointer; }
+.eb-legend li { display: flex; align-items: center; }
+.eb-key { display: inline-block; width: 28px; margin-right: 6px; border-top: 3px solid currentColor; }
+.eb-key-stat { border-top-style: dashed; border-color: var(--teal); }
+.eb-key-rest { border-top-style: dotted; border-color: var(--amber); }
+.eb-outputs { margin: 0; max-width: 560px; }
+.eb-outputs div { display: flex; justify-content: space-between; gap: var(--space-3); padding: 2px 0; border-bottom: 1px solid var(--line); }
+.eb-outputs dt { color: var(--muted); }
+.eb-outputs dd { margin: 0; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.eb-actions { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
+.eb-citation { width: 100%; }
+.eb-numbers { overflow-x: auto; }
+.eb-table { border-collapse: collapse; width: 100%; font-size: var(--text-sm); }
+.eb-table caption { text-align: left; font-weight: 600; padding-bottom: var(--space-1); }
+.eb-table th, .eb-table td { text-align: left; padding: 6px var(--space-2); border-bottom: 1px solid var(--line); vertical-align: top; }
+.eb-table tr.is-chosen { background: var(--panel); }
+@media (max-width: 600px) {
+  .eb-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .eb-table, .eb-table tbody, .eb-table tr, .eb-table th, .eb-table td, .eb-table caption { display: block; }
+  .eb-table tr { padding: var(--space-2) 0; border-bottom: 1px solid var(--line-strong); }
+  .eb-table th, .eb-table td { border: 0; padding: 1px 0; }
+  .eb-table td::before { content: attr(data-label) ": "; color: var(--muted); }
+}

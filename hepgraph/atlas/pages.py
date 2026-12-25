@@ -72,6 +72,13 @@ VIEW_PAGES = {
     'view/detector-scale': ('Detector line-up', 'Particle detectors drawn side by side at the same scale, next to a person.'),
     'view/discovery/higgs': ('Watch a discovery grow: the Higgs boson',
                              'Made-up events fill a mass histogram until the bump stands out. See why five sigma takes data.'),
+    **{f'view/error-budget/{slug}': (f'What the plus-or-minus is made of: {name}',
+                                     f'Split each published uncertainty of the {what} into its statistical and '
+                                     'systematic parts, and see what more data would change.')
+       for slug, name, what in (('higgs-mass', 'the Higgs mass', 'Higgs boson mass'), ('w-mass', 'the W mass', 'W boson mass'),
+                                ('theta13', 'θ₁₃', 'neutrino mixing angle θ₁₃'))},
+    'view/error-budget': ('What the plus-or-minus is made of', 'Split published uncertainties into statistical and '
+                          'systematic parts, and see what more data would change.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
     'view/design': ('Design a detector', 'Choose a tracker, a magnet coil, calorimeters and muon chambers, order them, '

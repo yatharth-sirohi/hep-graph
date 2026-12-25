@@ -242,6 +242,23 @@ export const VIEWS = {
       subtitle: 'Made-up events fill a histogram until the bump appears',
     }],
   },
+  // ---- what the plus-or-minus is made of: /atlas/view/error-budget/<higgs-mass|w-mass|theta13>
+  'error-budget': {
+    title: 'What the plus-or-minus is made of',
+    load: () => import('./error-budget.js'),
+    readsYear: false,
+    pageTitle: (arg) => ({
+      '': 'What the plus-or-minus is made of',
+      'higgs-mass': 'What the plus-or-minus is made of: the Higgs mass',
+      'w-mass': 'What the plus-or-minus is made of: the W mass',
+      theta13: 'What the plus-or-minus is made of: θ₁₃',
+    })[arg] ?? null,
+    searchEntries: () => [{
+      type: 'view', id: 'view:error-budget/higgs-mass', name: 'What the plus-or-minus is made of',
+      aliases: ['error budget', 'statistical and systematic uncertainty', 'error bars apart'],
+      subtitle: 'Split published uncertainties and see what more data would change',
+    }],
+  },
   // ---- ride the beam (ride.js): a proton through CERN's chain (`ride/lhc`), or a neutrino
   // through the Earth (`ride/<beamline>[~<row>]`).
   ride: {

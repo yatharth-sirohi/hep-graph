@@ -130,6 +130,16 @@ const parseDesign = (params) => (DESIGN_PARAMS.some(([k]) => params.has(k))
 const onSees = (entity) => entity?.type === 'view' && /^sees(\/|$)/.test(String(entity.slug));
 const seesCase = (value) => (/^[a-z]{1,10}\.[a-z]{1,10}\.\d{1,4}$/.test(String(value ?? '')) ? String(value) : null);
 
+// ---- what the plus-or-minus is made of (views/error-budget.js): `eb1` the result, `eb2`
+// the data factor, `eb3` the systematic part in per cent, `eb4=total` bars together.
+const onBudget = (entity) => entity?.type === 'view' && /^error-budget(\/|$)/.test(String(entity.slug));
+const BUDGET_PARAMS = [['eb1', 'result', /^[a-z0-9-]{1,80}\.[a-z0-9-]{1,30}$/], ['eb2', 'data', /^\d{1,3}(\.\d{1,3})?$/],
+  ['eb3', 'syst', /^\d{1,3}$/], ['eb4', 'view', /^total$/]];
+const parseBudget = (params) => {
+  const found = BUDGET_PARAMS.filter(([k, , good]) => good.test(params.get(k) || ''));
+  return found.length ? Object.fromEntries(found.map(([k, name]) => [name, params.get(k)])) : null;
+};
+
 const subscribers = new Set();
 let current = null;
 
@@ -171,6 +181,7 @@ function parseSearch(search) {
     powersPt: powersPt(parseFloat(params.get('pt'))),
     rideStop: parseRideStop(params),
     designView: parseDesign(params),
+    errorBudget: parseBudget(params),
     seesCase: seesCase(params.get('cs')),
     discovery: parseDiscovery(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
@@ -332,6 +343,7 @@ function buildURL(state) {
   if (onPowers(state.entity) && powersPt(state.powersPt) != null) params.set('pt', String(powersPt(state.powersPt)));
   if (onRide(state.entity) && state.rideStop) params.set('rs', String(state.rideStop));
   if (onDesign(state.entity)) for (const [k, name] of DESIGN_PARAMS) if (state.designView?.[name] != null) params.set(k, state.designView[name]);
+  if (onBudget(state.entity)) for (const [k, name] of BUDGET_PARAMS) if (state.errorBudget?.[name] != null) params.set(k, state.errorBudget[name]);
   if (onSees(state.entity) && seesCase(state.seesCase)) params.set('cs', state.seesCase);
   if (onDiscovery(state.entity)) writeDiscovery(params, state.discovery);
   const search = params.toString();
@@ -390,6 +402,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onPowers(current.entity)) current.powersPt = null;
   if ('entity' in patch && !('designView' in patch) && previousEntity?.slug !== current.entity?.slug) current.designView = null;
   if (!onDiscovery(current.entity)) current.discovery = null;
+  if ('entity' in patch && !('errorBudget' in patch) && previousEntity?.slug !== current.entity?.slug) current.errorBudget = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   const url = buildURL(current);
@@ -465,7 +478,8 @@ export function patchFromLink(href) {
   if (entity) patch.entity = entity;
   const named = [['y', 'year'], ['t', 'topic'], ['s', 'status'], ['er', 'era'], ['fk', 'facilityKind'],
     ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe'], ['fp', 'fire'], ['pt', 'powersPt'], ['rs', 'rideStop'], ['cs', 'seesCase'], ['dl', 'designView'], ['dp', 'designView'], ['dg', 'designView'],
-    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery']];
+    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery'],
+    ['eb1', 'errorBudget'], ['eb2', 'errorBudget'], ['eb3', 'errorBudget'], ['eb4', 'errorBudget']];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }

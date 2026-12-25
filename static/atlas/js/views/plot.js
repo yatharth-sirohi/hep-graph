@@ -136,6 +136,13 @@ export async function mount(ctx) {
       appLink(ctx, { type: 'view', slug: bundle.full_page }, 'This plot has a page of its own, with an exercise.'),
     ]));
   }
+  // What each plus-or-minus is made of, on a page of its own (views/error-budget.js).
+  const budget = { 'higgs-mass/main': 'higgs-mass', 'w-mass/main': 'w-mass', 'w-mass/first': 'w-mass', 'neutrino-mixing/theta13': 'theta13' }[`${slug}/${panel.id}`];
+  if (budget) {
+    root.append(h('p', { class: 'pp-own' }, [
+      appLink(ctx, { type: 'view', slug: `error-budget/${budget}` }, 'Error bars apart: statistical and systematic parts, and what more data would do.'),
+    ]));
+  }
   host.body.append(root);
 
   const tail = () => {
