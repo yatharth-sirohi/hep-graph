@@ -23,20 +23,38 @@
 //   fluctuations near threshold; the likelihood fit and the power constraint; the Earth's motion through
 //   the year; isotopes (one average mass number); spin-dependent and unequal proton and neutron couplings;
 //   halo substructure.
+// Where the simple model stops, at the ends of the controls (the page must say so):
+//   large exposure: background is taken as zero, but it grows with exposure, and at thousands of tonne days
+//     neutrinos from the Sun and the atmosphere recoil too; a real limit then improves more slowly than
+//     1/exposure. LZ itself had 335 events in its search window.
+//   low mass, high threshold: every recoil can lie below the threshold (5 GeV/c2 on xenon gives at most about
+//     3 keV), so the count rests on the tail of the drawn efficiency and on the escape speed. LZ's published
+//     curve starts at 9 GeV/c2: below it `published` is null. A limit weaker than 1e-38 cm2 is given as null.
+//   threshold: moving it shifts only the rise of the efficiency; the upper edge stays at LZ's search window
+//     (54 keV), which costs argon and germanium many of their harder recoils from heavy particles.
+//   many events: chanceOfNone becomes 0 in floating point above about 745 events; print "less than ...".
+//   The first view sits ON the published limit: 9.2e-48 is the paper's rounding of the curve's 9.17e-48, so
+//     excludedByPublished is true there by rounding only; say "at the limit", not "excluded".
 // How far the published case is from the paper, and why: with LZ's exposure, threshold and halo, the count
 //   at 36 GeV/c2 and 9.2e-48 cm2 is 1.62 events, while seeing none excludes 2.30, so this estimate excludes
 //   1.43 times LZ's number (summary().scale.ratio). The rate is not what differs: at LZ's own limit the
 //   events computed here are 1.36, 1.61, 3.7, 4.6 and 4.5 at 21, 36, 110, 1008 and 10 000 GeV/c2, close to
 //   the number of events LZ's Figure S1 gives as its limit (about 1.3, 1.6, 3.6, 4.5, 4.5, read by eye; the
-//   paper prints no table of it). LZ does not count: it fits signal size and light against charge with 335
-//   background events, so it excludes about 4.5 events, not 2.3, at high mass, and between 13 and
-//   36 GeV/c2 its limit was held up by a power constraint. The curve scaled at 36 GeV/c2 therefore lies
-//   within a factor of 1.25 of LZ's from 20 to 40 GeV/c2 but falls to 0.35 of it (within a factor of 3)
-//   by 1000 GeV/c2. Its lowest point is at 45 GeV/c2 (LZ: 36 observed, 43 median expected) and is very
-//   flat: within 3% from 39 to 55. The page must say all this.
+//   paper prints no table of it). The statistics differ: LZ does not count, it fits signal size and light
+//   against charge on top of the background.
+//   - Between 13 and 36 GeV/c2 the paper says background fluctuations gave a limit "substantially smaller
+//     than the median expected limit"; LZ then held it at one sigma below that median (the power
+//     constraint). That is how LZ's limit is fewer than the 2.3 events a zero count can exclude: at
+//     36 GeV/c2 LZ's best limit is partly a lucky fluctuation. Its median expected limit has its minimum at
+//     1.9e-47 cm2 (43 GeV/c2), which is weaker than this estimate.
+//   - At high mass LZ's limit is about 4.5 events, more than 2.3, because background is there.
+//   So the curve scaled at 36 GeV/c2 is above LZ's by up to 1.31 from 9 to 32 GeV/c2 (1.22 from 19), below it
+//   from 40 GeV/c2, and falls to 0.35 of it (within a factor of 3) by 1000 GeV/c2. Its lowest point is at
+//   45 GeV/c2 (LZ: 36 observed, 43 median expected) and is very flat: within 3% from 38 to 55. The page must
+//   say all this.
 
 export const ZERO_EVENT_90 = Math.log(10);   // Poisson: exp(-N) = 0.1 at 90% confidence
-const STEPS = 1200;                          // midpoints of the energy integral
+const STEPS = 400;                           // midpoints of the energy integral
 
 /** Standard error function to about 1e-12: series below 3, continued fraction above. */
 export function erf(x) {
@@ -49,6 +67,7 @@ export function erf(x) {
     for (let n = 1; n < 80; n += 1) {
       term *= -(a * a) / n;
       total += term / (2 * n + 1);
+      if (Math.abs(term) < 1e-17) break;
     }
     y = (2 / Math.sqrt(Math.PI)) * total;
   } else {
@@ -167,15 +186,19 @@ export function efficiency(data, inputs, energy) {
     * below((v('efficiency_high_energy') - energy) / v('efficiency_high_width'));
 }
 
+let known = [NaN, NaN];                      // the last quantile: the integral asks for one value 400 times
+
 /** Inverse of the normal cumulative distribution, by bisection. */
 export function quantile(p) {
+  if (known[0] === p) return known[1];
   let lo = -9;
   let hi = 9;
   for (let i = 0; i < 60; i += 1) {
     const mid = (lo + hi) / 2;
     if (0.5 * (1 + erf(mid / Math.SQRT2)) < p) lo = mid; else hi = mid;
   }
-  return (lo + hi) / 2;
+  known = [p, (lo + hi) / 2];
+  return known[1];
 }
 
 /** Largest recoil a halo WIMP can give, keV. */
@@ -214,11 +237,19 @@ export function spectrum(data, inputs, points = 140) {
 
 export const chanceOfNone = (events) => Math.exp(-events);
 
-/** The cross-section at which this exposure would expect 2.3 events, so that seeing none would exclude
- *  it at 90% confidence; null when the detector cannot see this mass at all. */
+// Our own cut, cm2: a limit weaker than this (five orders of magnitude above the top of the cross-section
+// control) rests only on the far tail of the drawn efficiency, so it is given as "cannot see".
+const CANNOT_SEE = 1e-38;
+
+/** The cross-section at which `events` would be 2.3, so that seeing none would exclude it at 90%
+ *  confidence; null when the detector cannot see this mass at all. */
+function limitFrom(events, sigma) {
+  const limit = events > 0 ? (sigma * ZERO_EVENT_90) / events : Infinity;
+  return limit < CANNOT_SEE ? limit : null;
+}
+
 export function countingLimit(data, inputs) {
-  const events = expectedEvents(data, inputs);
-  return events > 0 ? (inputs.sigma * ZERO_EVENT_90) / events : null;
+  return limitFrom(expectedEvents(data, inputs), inputs.sigma);
 }
 
 /** The published curve at a mass, interpolated in log-log; null outside its range. */
@@ -252,16 +283,14 @@ export function limitCurve(data, inputs, masses = logMasses(data)) {
   const { factor } = scaling(data);
   return masses.map((mass) => {
     const counting = countingLimit(data, { ...inputs, mass });
-    // A count of 1e-12 events per unit of the control's top value is "cannot see", not a limit.
-    const seen = counting !== null && counting < 1e-38;
-    return { mass, counting: seen ? counting : null, scaled: seen ? counting * factor : null };
+    return { mass, counting, scaled: counting === null ? null : counting * factor };
   });
 }
 
 /** Everything the page prints about the visitor's point. */
 export function summary(data, inputs) {
   const events = expectedEvents(data, inputs);
-  const counting = events > 0 ? (inputs.sigma * ZERO_EVENT_90) / events : null;
+  const counting = limitFrom(events, inputs.sigma);
   const scale = scaling(data);
   const published = publishedAt(data, inputs.mass);
   return {
@@ -305,7 +334,8 @@ export function downloadRows(data, inputs) {
   rows.push(published(`atomic mass of ${target.name.toLowerCase()}`, target.atomic_mass));
   for (const [mass, limit] of data.curve.points) {
     rows.push(row('published', `LZ 2022 90% limit at ${mass} GeV/c²`, limit, 'cm²', {
-      source: data.curve.sources.join(' '), locator: data.curve.locator, note: data.curve.note }));
+      source: data.curve.sources.join(' '), locator: data.curve.locator, note: data.curve.note,
+      quote: mass === data.curve.quoted.mass ? data.curve.quoted.quote : '' }));
   }
   const m = data.method;
   rows.push(row('method', m.text, null, '', { source: m.sources.join(' '), quote: m.quote, locator: m.locator }));

@@ -116,4 +116,6 @@ def build(record: dict, curves: dict) -> dict:
         'points': curve['points'], 'sources': check.get('sources') or [],
         'locator': f"HEPData {curve['hepdata']['table_doi']}, arXiv:{curve['paper']['arxiv']}",
         'note': curve['columns']['y'].get('note', ''),
+        # the one point the paper's text prints, and its words
+        'quoted': {'mass': check.get('mass'), 'quote': check.get('quote', '')},
     }}

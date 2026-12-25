@@ -2,18 +2,18 @@
   "choices": {
     "efficiency_high_energy": {
       "unit": "keV",
-      "value": 55,
-      "why": "Where the drawn search-window curve of Figure 2 falls to half, read by eye; not printed in the paper."
+      "value": 54,
+      "why": "Where the black curve of Figure 2 of arXiv:2207.03764 (all cuts and the search window) falls to half of its plateau, read by eye; not printed in the paper."
     },
     "efficiency_high_width": {
       "unit": "keV",
       "value": 4.5,
-      "why": "Width of the smoothed fall, chosen to follow Figure 2 by eye."
+      "why": "Width of the smoothed fall, chosen to follow Figure 2 of arXiv:2207.03764 by eye."
     },
     "efficiency_low_width": {
       "unit": "",
       "value": 0.4,
-      "why": "Width of the smoothed rise as a fraction of the threshold, chosen to follow the inset of Figure 2 by eye (about 2 keV at 5.5 keV)."
+      "why": "Width of the smoothed rise in the natural logarithm of the energy, chosen to follow the inset of Figure 2 of arXiv:2207.03764 by eye (about 2 keV at 5.5 keV)."
     },
     "efficiency_plateau": {
       "unit": "",
@@ -200,7 +200,7 @@
       "confidence": "verified",
       "dimension": "speed",
       "display": "238 km/s",
-      "locator": "arXiv:2105.00599, section 3.1.4",
+      "locator": "arXiv:2105.00599, section 3.1.5",
       "note": "",
       "quote": "recommend updating this parameter to 238 km/s",
       "sources": [
@@ -335,7 +335,7 @@
       "confidence": "verified",
       "dimension": "time",
       "display": "60 live days",
-      "locator": "arXiv:2207.03764, introduction",
+      "locator": "arXiv:2207.03764, abstract",
       "note": "",
       "quote": "WIMPs) with an exposure of 60 live days using a fiducial mass of 5.5 t",
       "sources": [
@@ -488,7 +488,7 @@
     "sources": [
       "src:cerdeno-green-direct-detection-arxiv-1002-1912"
     ],
-    "text": "dR/dE = rho sigma_n A^2 F(E)^2 eta(v_min) / (2 m_chi mu_n^2): the density of dark matter, times the chance of hitting one nucleon grown by the square of the mass number, times how much of the nucleus still acts together (the form factor), times how many particles are fast enough.",
+    "text": "dR/dE = rho sigma_n A^2 F(E)^2 eta(v_min) / (2 m_chi mu_n^2): the density of dark matter, times the chance of hitting one nucleon grown by the square of the mass number, times how much of the nucleus still acts together (the form factor), times the particles fast enough to give that recoil, each weighted by one over its speed (eta).",
     "verified_at": "2026-12-22"
   },
   "published_curve": "lz-2022-si-wimp-nucleon",

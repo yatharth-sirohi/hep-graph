@@ -79,6 +79,9 @@ def test_each_sourced_number_is_in_its_quote(record):
         else:
             forms = [f"{value:.12g}", f"{value:.2f}"]
         assert any(form in quote for form in forms), (key, node["value"], node["quote"])
+        if node["dimension"] in ("cross_section", "charge"):       # the power of ten as well
+            power = math.floor(math.log10(value))
+            assert f"×10−{-power}" in quote, (key, node["value"], node["quote"])
 
 
 def test_validator_has_no_error(atlas):
@@ -118,7 +121,15 @@ console.log(JSON.stringify({
     ends: [5, 10000].flatMap((mass) => ['xe', 'ar', 'ge'].flatMap((target) => [0.5, 20].map((threshold) =>
       M.expectedEvents(data, at({ mass, target, threshold }))))),
   },
+  unseen: (() => {
+    const i = at({ mass: 5, threshold: 20, vesc: 450 });
+    return [M.summary(data, i), M.limitCurve(data, i, [5])[0], M.expectedEvents(data, i)];
+  })(),
+  fall: [40, 54, 70].map((e) => M.efficiency(data, d, e)),
   clamped: M.clampInputs(data, { mass: '1', sigma: 'x', target: 'kr', vesc: 9999, threshold: '2' }),
+  spectrum: M.spectrum(data, d),
+  sides: [1e-48, 1e-46].map((sigma) => M.summary(data, at({ sigma })).excludedByPublished),
+  germanium: M.summary(data, at({ target: 'ge' })),
   rows: M.downloadRows(data, at({ target: 'ge' })),
 }));
 """
@@ -238,6 +249,40 @@ def test_the_scaling_laws_at_the_ends_of_the_controls(run):
     assert [round(v, 6) for v in run["half"]] == [0.5, 0.5, 0.5]
 
 
+def test_the_drawn_spectrum_adds_up_to_the_count(run):
+    points = run["spectrum"]
+    step = points[1]["energy"] - points[0]["energy"]
+    assert sum(p["kept"] for p in points) * step == pytest.approx(run["summary"]["events"], rel=0.01)
+    assert points[0]["energy"] < 1 and points[0]["kept"] < 0.01 * points[0]["all"]    # nothing kept near zero
+    ten = min(points, key=lambda p: abs(p["energy"] - 10))
+    assert ten["all"] == pytest.approx(330 * run["one"]["rate"], rel=0.05)
+
+
+def test_a_point_is_excluded_above_the_published_curve_only(run):
+    assert run["sides"] == [False, True]
+
+
+def test_a_detector_that_cannot_see_says_so_everywhere(run):
+    """5 GeV/c2 on xenon gives at most about 2 keV at 450 km/s: far below a 20 keV threshold."""
+    summary, row, events = run["unseen"]
+    assert 0 < events < 1e-6
+    assert summary["counting"] is None and summary["scaled"] is None
+    assert row["counting"] is None and row["scaled"] is None
+    assert summary["published"] is None and summary["excludedByPublished"] is None    # LZ starts at 9 GeV/c2
+
+
+def test_the_efficiency_follows_figure_2_at_the_upper_edge(run):
+    """Read by eye from the black curve: about 0.92 at 40 keV, half of the plateau at 54, nothing by 70."""
+    assert run["fall"] == pytest.approx([0.9, 0.45, 0], abs=0.02)
+
+
+def test_lz_and_a_zero_count_part_ways_as_the_note_says(run):
+    """At LZ's own limit: fewer than 2.3 events at 36 GeV/c2 (a downward fluctuation), more at high mass
+    (background)."""
+    at_limit = dict(run["atLimit"])
+    assert at_limit[36] < math.log(10) < at_limit[1008]
+
+
 def test_inputs_are_kept_inside_the_controls(run):
     assert run["clamped"] == {"mass": 5, "sigma": 9.2e-48, "exposure": 330, "threshold": 2,
                               "target": "xe", "vesc": 650}
@@ -254,5 +299,12 @@ def test_the_download_has_inputs_outputs_and_every_published_value_with_its_quot
     for row in by_kind("published"):
         assert row["source"].startswith("src:") and row["locator"], row
         assert row["quote"] or row["name"].startswith("LZ 2022 90% limit at"), row
-    assert sum(row["name"].startswith("LZ 2022 90% limit at") for row in rows) == 40
+    points = [row for row in rows if row["name"].startswith("LZ 2022 90% limit at")]
+    assert len(points) == 40
+    quoted = [row for row in points if row["quote"]]          # the paper's text prints one of them
+    assert [row["name"] for row in quoted] == ["LZ 2022 90% limit at 36 GeV/c²"]
+    assert "10^{-48}" in quoted[0]["quote"]
+    outputs = [row["value"] for row in by_kind("output")]
+    s = run["germanium"]
+    assert outputs == [s["events"], s["chanceOfNone"], s["counting"], s["scaled"], s["published"], s["scale"]["ratio"]]
     assert by_kind("method")[0]["quote"] == record["method"]["quote"]
