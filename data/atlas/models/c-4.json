@@ -3,7 +3,7 @@
     "sources": [
       "src:cogent-c4-design-2013"
     ],
-    "text": "The C-4 shield as designed: the four water walls, as wide as any part of it, with the sizes used in the design simulation. The plastic slabs above and below add height."
+    "text": "The C-4 shield as designed: the four water walls, as wide as any part of it, with the sizes used in the design simulation. A plastic slab under the walls adds to the height."
   },
   "detector_id": "detector:c-4",
   "draws": "outer_structure",
@@ -20,7 +20,7 @@
           "dimension": "length",
           "display": "247 cm",
           "locator": "arXiv:1210.6282, Table 2 (shield sizes in the simulation, x, y, z in cm; z is vertical), row \"Water tank (4 sides)\"",
-          "note": "Water side walls of the neutron shield, as simplified in the design simulation; the table gives approximate dimensions.",
+          "note": "Size of the four water side walls of the neutron shield, as simplified in the design simulation; the paper calls the table's dimensions approximate.",
           "quote": "Water tank (4 sides) ... (327, 327, 247)",
           "sources": [
             "src:cogent-c4-design-2013"
@@ -35,7 +35,7 @@
           "dimension": "length",
           "display": "327 cm",
           "locator": "arXiv:1210.6282, Table 2 (shield sizes in the simulation, x, y, z in cm; z is vertical), row \"Water tank (4 sides)\"",
-          "note": "Water side walls of the neutron shield, as simplified in the design simulation; the table gives approximate dimensions.",
+          "note": "Size of the four water side walls of the neutron shield, as simplified in the design simulation; the paper calls the table's dimensions approximate.",
           "quote": "Water tank (4 sides) ... (327, 327, 247)",
           "sources": [
             "src:cogent-c4-design-2013"
@@ -50,7 +50,7 @@
           "dimension": "length",
           "display": "327 cm",
           "locator": "arXiv:1210.6282, Table 2 (shield sizes in the simulation, x, y, z in cm; z is vertical), row \"Water tank (4 sides)\"",
-          "note": "Water side walls of the neutron shield, as simplified in the design simulation; the table gives approximate dimensions.",
+          "note": "Size of the four water side walls of the neutron shield, as simplified in the design simulation; the paper calls the table's dimensions approximate.",
           "quote": "Water tank (4 sides) ... (327, 327, 247)",
           "sources": [
             "src:cogent-c4-design-2013"
@@ -70,8 +70,8 @@
   "level": "shell",
   "not_drawn": [
     {
-      "name": "Plastic slabs above and below the walls",
-      "reason": "The height of the whole shield is not printed as one number."
+      "name": "Plastic slab below the walls, and the one between their tops",
+      "reason": "This outline shows the water walls only; the height of the whole shield is not printed as one number."
     },
     {
       "name": "Veto panels, lead, copper and the four germanium detectors",
