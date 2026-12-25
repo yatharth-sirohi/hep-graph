@@ -17,7 +17,7 @@
     {
       "as_written": "0.14",
       "confidence": "verified",
-      "definition": "DES Year 6 with Planck and other data, standard cosmology",
+      "definition": "DES Year 6 with microwave, DESI, supernova and cluster data; standard cosmology",
       "key": "summnu",
       "kind": "limit",
       "level": {
@@ -26,6 +26,7 @@
         "value": 0.95
       },
       "locator": "arXiv:2601.14559, abstract",
+      "note": "The analysis assumes that the sum is at least 0.06 eV. The paper gives this as the main reason why its limit is weaker than the one from DESI.",
       "panel": "cosmology",
       "quote": "$\\sum m_ν< 0.14$ eV (95\\% CL)",
       "series": "surveys",

@@ -15,9 +15,9 @@
   "plot": "neutrino-mass",
   "points": [
     {
-      "as_written": "0.082",
+      "as_written": "0.089",
       "confidence": "verified",
-      "definition": "ACT with Planck, lensing and DESI distances",
+      "definition": "ACT with Planck, microwave lensing and DESI distances",
       "key": "summnu",
       "kind": "limit",
       "level": {
@@ -25,13 +25,14 @@
         "method": null,
         "value": 0.95
       },
-      "locator": "arXiv:2503.14454, abstract",
+      "locator": "arXiv:2503.14454v2 (June 2025), abstract as printed in the paper",
+      "note": "The first version of the paper (March 2025) and the abstract on the arXiv listing page give 0.082 eV; the revised paper gives 0.089 eV.",
       "panel": "cosmology",
-      "quote": "for non-zero neutrino masses ($\\sum m_ν< 0.082$ eV at 95% CL)",
+      "quote": "for non-zero neutrino masses ( mν < 0.089 eV at 95% CL)",
       "series": "ground",
       "side": "upper",
       "unit": "eV",
-      "value": 0.082,
+      "value": 0.089,
       "verified_at": "2026-12-22"
     }
   ],
