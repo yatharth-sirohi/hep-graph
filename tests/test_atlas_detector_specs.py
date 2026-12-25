@@ -7,6 +7,7 @@ Run against the committed bundle, with a few records from the research branches
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -243,3 +244,19 @@ def test_atlas_length_follows_the_detector_paper_on_the_card_and_in_the_model() 
     assert (length["value"], length["quote"], length["sources"]) == (drawn["value"], drawn["quote"], drawn["sources"])
     assert length["display"] == "44 m" and "44 metres" in record["summary"]["plain"]
     assert "46 m" in length["note"]  # the second published value stays noted
+
+
+def test_a_mass_named_in_the_plain_sentence_is_a_sourced_mass_of_the_record() -> None:
+    """A second figure beside the sourced one (CMS: 14 000 t against 12 500 t) reads as
+    two masses for one detector."""
+    tonnes = {"t": 1.0, "kt": 1000.0}
+    wrong = []
+    for path in sorted((Path(__file__).resolve().parent.parent / "data" / "atlas" / "detectors").glob("*.json")):
+        record = json.loads(path.read_text(encoding="utf-8"))
+        masses = [v["value"] * tonnes[v["unit"]] for k, v in (record.get("specs") or {}).items()
+                  if k.endswith("mass") and isinstance(v, dict) and v.get("unit") in tonnes]
+        for text in re.findall(r"(\d[\d, .\u00a0\u202f]*)[- ](?:tonne|ton)", record.get("summary", {}).get("plain", "")):
+            said = float(re.sub(r"[, \u00a0\u202f]", "", text))
+            if masses and not any(abs(said - m) <= 0.02 * m for m in masses):
+                wrong.append((path.stem, text, masses))
+    assert not wrong
