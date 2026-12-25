@@ -182,8 +182,7 @@ export function createHints(atlas, results, entries) {
     .map(([id]) => id), types);
 
   function placeQuestion(words) {
-    // Nothing the Atlas holds is in space: say so (an empty list), not rows that merely say "space".
-    if (/\b(?:in (?:outer )?space|space station)\b/.test(words.join(' ')) && !located((p) => p.settings.has('space'), ['experiment', 'detector']).length) return [];
+    // No record's site is in space: "in space" is answered with an empty list, not rows that merely say "space".
     let text = ` ${words.join(' ')} `;
     let test = null;
     for (const [pattern, settings] of SETTING_WORDS) {
