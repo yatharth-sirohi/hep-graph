@@ -65,9 +65,56 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:precision-2-twist-final-arxiv-1010-4998",
-    "src:precision-2-twist-ichep-2008-arxiv-0810-3181"
+    "src:precision-2-twist-ichep-2008-arxiv-0810-3181",
+    "src:twist-rho-delta-arxiv-1112-3606"
   ],
-  "specs": {},
+  "specs": {
+    "height": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 3 m",
+      "locator": "arXiv:1112.3606, section on the spectrometer",
+      "note": "Outer size of the steel yoke around the solenoid, a cube; the beam-line chambers upstream of it are not included.",
+      "quote": "it was necessary to surround the solenoid cryostat with a cube-shaped yoke of approximately 3 m on a side.",
+      "sources": [
+        "src:twist-rho-delta-arxiv-1112-3606"
+      ],
+      "unit": "m",
+      "value": 3,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 3 m",
+      "locator": "arXiv:1112.3606, section on the spectrometer",
+      "note": "Outer size of the steel yoke around the solenoid, a cube; the beam-line chambers upstream of it are not included.",
+      "quote": "it was necessary to surround the solenoid cryostat with a cube-shaped yoke of approximately 3 m on a side.",
+      "sources": [
+        "src:twist-rho-delta-arxiv-1112-3606"
+      ],
+      "unit": "m",
+      "value": 3,
+      "verified_at": "2026-12-22"
+    },
+    "width": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 3 m",
+      "locator": "arXiv:1112.3606, section on the spectrometer",
+      "note": "Outer size of the steel yoke around the solenoid, a cube; the beam-line chambers upstream of it are not included.",
+      "quote": "it was necessary to surround the solenoid cryostat with a cube-shaped yoke of approximately 3 m on a side.",
+      "sources": [
+        "src:twist-rho-delta-arxiv-1112-3606"
+      ],
+      "unit": "m",
+      "value": 3,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "completed",
   "subsystems": [],
   "summary": {
