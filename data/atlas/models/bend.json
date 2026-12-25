@@ -690,6 +690,19 @@
       "value": 0.3,
       "verified_at": "2026-12-22"
     },
+    "low_momentum": {
+      "confidence": "verified",
+      "dimension": "energy",
+      "display": "10 GeV/c",
+      "locator": "arXiv:1405.6569, summary and conclusions",
+      "quote": "to 25 µm (45 µm) at pT = 10 GeV. In this momentum range, the resolution in the track parameters is dominated by multiple scattering.",
+      "sources": [
+        "src:cms-tracker-performance-arxiv-2014"
+      ],
+      "unit": "GeV",
+      "value": 10,
+      "verified_at": "2026-12-22"
+    },
     "resolution": {
       "confidence": "verified",
       "locator": "section 35.12, eq. (35.69)",
@@ -710,8 +723,8 @@
     },
     "scattering": {
       "confidence": "verified",
-      "locator": "arXiv:1405.6569, section on the performance of track reconstruction",
-      "quote": "at lower momenta, the resolution is dominated by multiple scattering",
+      "locator": "arXiv:1405.6569, section 5.2.1",
+      "quote": "At a transverse momentum of 100 GeV, the material in the tracker accounts for between 20 and 30% of the transverse momentum resolution; at lower momenta, the resolution is dominated by multiple scattering",
       "sources": [
         "src:cms-tracker-performance-arxiv-2014"
       ],

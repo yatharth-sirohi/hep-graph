@@ -2215,7 +2215,7 @@ def _discovery(record: dict) -> _Reader:
 # ---------------------------------------------------------------------------
 
 BEND_SLUG = 'bend'
-_BEND_FORMULAS = ('curvature', 'sagitta', 'resolution', 'scattering')
+_BEND_FORMULAS = ('curvature', 'sagitta', 'resolution', 'scattering', 'low_momentum')
 _BEND_PUBLISHED = {'range': ('low', 'high'), 'value': ('value',), 'design': ('a', 'b')}
 
 
@@ -2257,8 +2257,10 @@ def _bend(record: dict, models: dict) -> tuple[_Reader, dict]:
         return reader, record
     built = json.loads(json.dumps(record))
     reader.value(built['formulas']['curvature'], ('formulas', 'curvature'), 'count', ('',))
-    for key in _BEND_FORMULAS[1:]:
+    for key in _BEND_FORMULAS[1:4]:
         reader.cited(built['formulas'][key], ('formulas', key))
+    # below this momentum the page says that scattering, which it leaves out, has taken over
+    reader.value(built['formulas']['low_momentum'], ('formulas', 'low_momentum'), 'energy', ('GeV',))
     for n, row in enumerate(built.get('reasons') or []):
         reader.cited(row, ('reasons', n))
     for d, det in enumerate(built['detectors']):

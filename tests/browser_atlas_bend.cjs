@@ -80,6 +80,7 @@ const ROUTE = '/atlas/view/bend';
     assert.equal(await value(page, '#bt-pt-box'), '0.2');
     assert.equal(await cell(page, 'cms', 'resolution'), 'no estimate');
     assert.equal(await page.locator('#bt-low').isVisible(), true);
+    assert.match(await page.locator('#bt-low').innerText(), /Below about 10 GeV\/c/);
     await page.locator('#bt-pt-box').focus();
     await page.keyboard.press('Control+a');
     await page.keyboard.type('10');

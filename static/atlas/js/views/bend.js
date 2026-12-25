@@ -201,8 +201,10 @@ export async function mount(ctx) {
 
   // ------------------------------------------------------------------ the table and the reading
   const verdict = h('p', { class: 'bt-verdict', id: 'bt-verdict' });
-  const lowNote = h('p', { class: 'bt-warn', id: 'bt-low' },
-    'Below about 10 GeV/c the real error is much larger than this estimate, because scattering in the material, left out here, takes over.');
+  const low = data.formulas.low_momentum;
+  const lowNote = h('p', { class: 'bt-warn', id: 'bt-low' }, [
+    `Below about ${low.display} the real error is much larger than this estimate, because scattering in the material, left out here, takes over (`,
+    link(low.sources[0], 'CMS tracking paper'), ').']);
   const tbody = h('tbody', {});
   const HEADS = ['Tracker', 'Field', 'Outer radius', 'Points', 'Radius of curvature', 'Bow', 'Error on pT (estimate)', 'Error reaches 100% at'];
   const table = h('div', { class: 'bt-scroll', tabindex: '0', role: 'region', 'aria-labelledby': 'bt-table-caption' }, h('table', { class: 'bt-table', id: 'bt-table' }, [
@@ -230,7 +232,7 @@ export async function mount(ctx) {
         `; the CMS design paper gives around ${design.low}\u2013${design.high}% (`, link(design.source, design.locator), `). ${inside ? 'The estimate lies inside it.' : 'The estimate lies outside it.'}`);
     } else verdict.replaceChildren('You have left the published case. \u201cPublished case\u201d below the controls brings it back.');
     verdict.dataset.published = isPublishedCase(now, trackers) ? 'yes' : 'no';
-    lowNote.hidden = now.pt >= 10;
+    lowNote.hidden = now.pt >= low.value;
 
     ptRange.value = String(toStep(now.pt));
     ptRange.setAttribute('aria-valuetext', `${three(now.pt)} GeV per c`);
@@ -307,7 +309,7 @@ export async function mount(ctx) {
   const omitted = h('section', { class: 'bt-left', 'aria-labelledby': 'bt-left-head' }, [
     h('h3', { id: 'bt-left-head' }, 'What this leaves out'),
     h('ul', {}, [
-      'Scattering in the material. It dominates at low momentum, and in CMS it is still 20 to 30% of the error at 100 GeV/c.',
+      `Scattering in the material. The CMS tracking paper: \u201c${data.formulas.scattering.quote}\u201d.`,
       'Energy loss, and the photons an electron radiates.',
       'The field is taken as uniform and along the beam. Only the track across the beam (the barrel, at right angles) is treated.',
       'Perfect alignment, every layer hit, no confusion with other tracks, and no constraint from the collision point. So the estimate is usually smaller than what the experiments report.',

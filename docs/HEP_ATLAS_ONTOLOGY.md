@@ -985,7 +985,9 @@ layer stops at the two inner end-cap wheels. The named layer must be mirrored
 
 **A43. Three trackers to bend a track through (2026-12-25).**
 `data/atlas/models/bend.json` has `type: "bend_facts"`: `formulas` (`curvature`,
-the sourced 0.3 of p = 0.3 B R; `sagitta`, `resolution` and `scattering`, quotes),
+the sourced 0.3 of p = 0.3 B R; `sagitta`, `resolution` and `scattering`, quotes;
+`low_momentum`, the sourced momentum below which the page warns that scattering
+takes over),
 `detectors` and `reasons`. A detector has a `field` and `groups` of measured
 points. A group places them by `radii` (one each) or by a `span` of two radii and
 a count, and gives their hit resolutions as runs `sigma: [{n, value}]`, inner to

@@ -152,7 +152,7 @@ def test_every_field_and_radius_is_the_models_own(bundle: dict) -> None:
                     assert (got["value"], got["unit"], got["quote"]) == (want["value"], want["unit"], want["quote"])
                     assert "value" not in ref
     text = (JS / "views" / "bend.js").read_text(encoding="utf-8") + (JS / "views" / "bend-model.js").read_text(encoding="utf-8")
-    for typed in ("3.8", "1.16", "2.466", "0.3 *", "= 0.3;", "130e-6"):
+    for typed in ("3.8", "1.16", "2.466", "0.3 *", "= 0.3;", "130e-6", "20 to 30", "about 10 GeV", "pt >= 10"):
         assert typed not in text.replace("0.3 B", "").replace("0.3 is", ""), typed
 
 
@@ -166,6 +166,9 @@ def test_every_value_is_quoted_cited_and_downloaded(out: dict) -> None:
     shown = {(r["detector"], r["value"]) for r in published}
     for want in (("CMS", 3.8), ("ATLAS", 2), ("ALICE", 0.5), ("CMS", 2.8), ("ALICE", 159), ("ATLAS", 36)):
         assert want in shown, want
+    said = {r["name"]: r["quote"] for r in published}
+    assert "between 20 and 30%" in said["multiple scattering (left out)"]
+    assert "pT = 10 GeV" in said["momentum below which scattering dominates"]
     assert {r["name"] for r in rows if r["kind"] == "input"} >= {"transverse momentum", "charge", "your tracker: magnetic field"}
     bows = {r["detector"]: r["value"] for r in rows if r["name"] == "bow over the measured span"}
     assert bows["CMS"] == pytest.approx(out["cms"]["bow"], rel=1e-5)
@@ -183,6 +186,7 @@ def test_the_validator_asks_for_quotes_counts_and_real_references() -> None:
 
     assert "model-quote" in rules(lambda f: f["detectors"][0]["groups"][1]["sigma"][0]["value"].pop("quote"))
     assert "model-quote" in rules(lambda f: f["formulas"]["resolution"].pop("locator"))
+    assert "model-quote" in rules(lambda f: f["formulas"]["low_momentum"].pop("quote"))
     assert "model-from-spec" in rules(lambda f: f["detectors"][0]["field"].update(field="nosuch"))
     assert "model-count" in rules(lambda f: f["detectors"][1]["groups"][2]["sigma"][0].update(n=35))
     assert "model-dimension" in rules(lambda f: f["detectors"][2]["published"][0]["value"].update(unit="GeV"))

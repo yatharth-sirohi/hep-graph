@@ -188,6 +188,7 @@ export function sourcedValues(data) {
   add('bow formula s = qBℓ²/8p', data.formulas.sagitta);
   add('curvature resolution formula', data.formulas.resolution);
   add('multiple scattering (left out)', data.formulas.scattering);
+  add('momentum below which scattering dominates', data.formulas.low_momentum);
   for (const det of data.detectors) {
     add('magnetic field', det.field, det.name);
     for (const group of det.groups) {
