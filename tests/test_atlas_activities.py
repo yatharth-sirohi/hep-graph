@@ -132,14 +132,17 @@ def test_lhcb_magnet_kick_is_the_sourced_bending_power(bundles):
 def test_lhcb_momentum_limits_and_where_things_stop(bundles):
     ask = lambda kind, energy, charge=-1: {"kind": kind, "energy": energy, "charge": charge, "slope": 0.12}
     asks = [ask("pion", 1.4), ask("muon", 5.9), ask("muon", 3, 1), ask("muon", 2.9, 1), ask("muon", 6), ask("electron", 20), ask("photon", 20),
-            ask("pion", 20), ask("neutron", 20), ask("neutrino", 20), ask("muon", 2), ask("pion", 5, 1)]
+            ask("pion", 20), ask("neutron", 20), ask("neutrino", 20), ask("muon", 2), ask("pion", 6, 1),
+            ask("electron", 5, 1), ask("pion", 5, 1)]
     tracks = _forward(bundles, asks)["tracks"]
     got = [(t["outcome"], t["layer"]) for t in tracks]
     # Between 3 and 6 GeV a muon marks M2 and M3 and stops in the iron behind them.
     assert "M2 and M3" in tracks[1]["sentence"] and len(tracks[4]["marks"]) - len(tracks[1]["marks"]) == 2
     assert got == [("swept", "magnet"), ("stopped", "m3"), ("stopped", "m3"), ("stopped", "hcal"), ("through", None), ("stopped", "ecal"),
                    ("stopped", "ecal"), ("stopped", "hcal"), ("stopped", "hcal"), ("left", None),
-                   ("missed", None), ("hole", None)]
+                   ("missed", None), ("hole", None),
+                   # through the ECAL's hole on a slant: an electron is lost, a pion still meets the HCAL
+                   ("hole", None), ("stopped", "hcal")]
 
 
 def test_lhcb_and_alice_numbers_have_their_source():

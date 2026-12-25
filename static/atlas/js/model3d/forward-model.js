@@ -116,7 +116,10 @@ export function traceForward(det, { kind, energy, charge = -1, slope = SLOPES[0]
   if (kind === 'neutrino') return done(after, 'left', null, 'The neutrino left nothing in any part of the spectrometer.');
   if (byId.m1 && !misses('m1') && kind === 'muon') mark('m1', xAt(byId.m1.z0));
   if (misses('ecal')) return beside('ecal', 'electromagnetic calorimeter');
-  if (Math.abs(xAt(byId.ecal.z0)) < byId.ecal.hole) {
+  // The model has no sourced hole in the HCAL; the ECAL's is used for both. What ends in the ECAL
+  // needs only that hole; a hadron or muon that leaves it on a slant still meets the HCAL.
+  const inHole = (z) => Math.abs(xAt(z)) < byId.ecal.hole;
+  if (inHole(byId.ecal.z0) && (particle(kind).ends === 'em' || inHole(byId.hcal.z1))) {
     return done(after, 'hole', null, `The ${short(kind)} went down the beam hole in the middle of the calorimeter and was not stopped.`);
   }
 
@@ -164,6 +167,6 @@ export const forwardSimplifications = [
   'All of the magnet\u2019s bending is put inside its iron yoke, spread evenly. The real field is uneven and reaches a little beyond.',
   'Which way the field points is a choice here, so the side a track turns to is too. LHCb reverses its field regularly; that opposite charges turn opposite ways is not a choice.',
   `Energy is treated as momentum. The limits of ${REACH_GEV} GeV to reach T1 to T3, and of ${MUON_REACH_GEV} and ${MUON_GEV} GeV for a muon, are the paper\u2019s approximate figures, applied as sharp cuts.`,
-  'Parts are drawn with their sourced widths and positions; thin stations have no sourced depth. RICH2, the iron muon filters and the magnet\u2019s opening are not drawn.',
+  'Parts are drawn with their sourced widths and positions; thin stations have no sourced depth. The hadron calorimeter\u2019s beam hole is taken to be as wide as the electromagnetic one\u2019s and is not drawn. RICH2, the iron muon filters and the magnet\u2019s opening are not drawn.',
   'Some hadrons start their shower early and a few get through. Showers and hits are drawings. The speed is not real.',
 ];
