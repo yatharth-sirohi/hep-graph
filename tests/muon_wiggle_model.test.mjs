@@ -148,3 +148,12 @@ test('download the numbers: inputs, outputs and every published value with its q
   assert.equal(published.length, quoted);
   for (const r of published) assert.ok(r.source.startsWith('src:') && r.quote && r.locator, r.name);
 });
+
+test('download the numbers: no number where a formula does not hold', () => {
+  const rows = m.downloadRows(data, at({ momentum: 0.1, field: 0.5, anomaly: 0.5 }));
+  const found = rows.filter((r) => /does not hold here/.test(r.name));
+  assert.deepEqual(found.map((r) => r.name.split(' (')[0]), ['Electric-field shift, beam centre',
+    'Electric-field shift, beam spread', 'Electric-field shift, total', 'Statistical precision']);
+  assert.ok(found.every((r) => r.value === ''));
+  assert.ok(m.downloadRows(data, run1).every((r) => !/does not hold/.test(r.name)));
+});

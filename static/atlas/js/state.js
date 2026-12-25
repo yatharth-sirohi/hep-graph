@@ -130,6 +130,24 @@ const parseDesign = (params) => (DESIGN_PARAMS.some(([k]) => params.has(k))
 const onSees = (entity) => entity?.type === 'view' && /^sees(\/|$)/.test(String(entity.slug));
 const seesCase = (value) => (/^[a-z]{1,10}\.[a-z]{1,10}\.\d{1,4}$/.test(String(value ?? '')) ? String(value) : null);
 
+// ---- the muon g-2 storage ring (views/muon-wiggle.js): `mw1` field in T, `mw2` momentum in
+// GeV/c, `mw3` positrons, `mw4` the anomaly in 1e-3, `mw5` the focusing. Only what was changed.
+const onWiggle = (entity) => entity?.type === 'view' && /^muon-wiggle\/?$/.test(entity.slug);
+const WIGGLE_PARAMS = [['mw1', 'field'], ['mw2', 'momentum'], ['mw3', 'positrons'], ['mw4', 'anomaly'], ['mw5', 'ring']];
+function parseWiggle(params) {
+  const out = {};
+  for (const [param, key] of WIGGLE_PARAMS) {
+    const text = params.get(param);
+    if (text === null) continue;
+    if (key === 'ring') { if (/^(electric|none)$/.test(text)) out.ring = text; }
+    else if (/^\d{1,13}(\.\d{1,10})?$/.test(text)) out[key] = Number(text);
+  }
+  return Object.keys(out).length ? out : null;
+}
+function writeWiggle(params, view) {
+  for (const [param, key] of WIGGLE_PARAMS) if (view?.[key] != null) params.set(param, String(view[key]));
+}
+
 const subscribers = new Set();
 let current = null;
 
@@ -173,6 +191,7 @@ function parseSearch(search) {
     designView: parseDesign(params),
     seesCase: seesCase(params.get('cs')),
     discovery: parseDiscovery(params),
+    wiggle: parseWiggle(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -334,6 +353,7 @@ function buildURL(state) {
   if (onDesign(state.entity)) for (const [k, name] of DESIGN_PARAMS) if (state.designView?.[name] != null) params.set(k, state.designView[name]);
   if (onSees(state.entity) && seesCase(state.seesCase)) params.set('cs', state.seesCase);
   if (onDiscovery(state.entity)) writeDiscovery(params, state.discovery);
+  if (onWiggle(state.entity)) writeWiggle(params, state.wiggle);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -390,6 +410,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onPowers(current.entity)) current.powersPt = null;
   if ('entity' in patch && !('designView' in patch) && previousEntity?.slug !== current.entity?.slug) current.designView = null;
   if (!onDiscovery(current.entity)) current.discovery = null;
+  if (!onWiggle(current.entity)) current.wiggle = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   const url = buildURL(current);
@@ -465,7 +486,8 @@ export function patchFromLink(href) {
   if (entity) patch.entity = entity;
   const named = [['y', 'year'], ['t', 'topic'], ['s', 'status'], ['er', 'era'], ['fk', 'facilityKind'],
     ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe'], ['fp', 'fire'], ['pt', 'powersPt'], ['rs', 'rideStop'], ['cs', 'seesCase'], ['dl', 'designView'], ['dp', 'designView'], ['dg', 'designView'],
-    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery']];
+    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery'],
+    ['mw1', 'wiggle'], ['mw2', 'wiggle'], ['mw3', 'wiggle'], ['mw4', 'wiggle'], ['mw5', 'wiggle']];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }

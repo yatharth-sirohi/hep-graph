@@ -242,6 +242,13 @@ export const VIEWS = {
       subtitle: 'Made-up events fill a histogram until the bump appears',
     }],
   },
+  // ---- the muon g-2 storage ring: /atlas/view/muon-wiggle (views/muon-wiggle.js)
+  'muon-wiggle': {
+    title: 'The muon g-2 storage ring',
+    load: () => import('./muon-wiggle.js'),
+    readsYear: false,
+    pageTitle: (arg) => (arg ? null : 'The muon g-2 storage ring: field, momentum, counts'),
+  },
   // ---- ride the beam (ride.js): a proton through CERN's chain (`ride/lhc`), or a neutrino
   // through the Earth (`ride/<beamline>[~<row>]`).
   ride: {

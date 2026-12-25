@@ -404,6 +404,12 @@ export async function getDiscovery() {
   return fetchJSON('models/discovery-higgs.json');
 }
 
+// ---- the muon g-2 storage ring (views/muon-wiggle.js, A54): fields, counts and published figures
+export async function getWiggle() {
+  if (!(await isBundleListed('models/muon-wiggle.json'))) throw new Error('this Atlas data has no muon storage ring figures');
+  return fetchJSON('models/muon-wiggle.json');
+}
+
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------
 export async function getScaleStops() {
   if (!(await isBundleListed('models/powers-of-ten.json'))) throw new Error('this Atlas data has no lengths to zoom through');

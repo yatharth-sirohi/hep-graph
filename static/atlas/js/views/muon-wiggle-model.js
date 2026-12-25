@@ -326,7 +326,13 @@ export function downloadRows(data, inputs) {
     ['Electric-field shift, total', r.electric.totalPpb, 'ppb'],
     ['Effective asymmetry A × P', s.asymmetry, ''], ['Statistical precision', s.ppb, 'ppb'],
   ];
-  for (const [name, value, unit] of outputs) add('output', name, value, unit, null);
+  // Where a formula does not hold, the file holds no number either (as the page shows none).
+  const invalid = (name) => (name === 'Statistical precision' && !s.enoughWiggles)
+    || (name.startsWith('Electric-field shift') && !r.electric.small);
+  for (const [name, value, unit] of outputs) {
+    if (invalid(name)) add('output', `${name} (the formula does not hold here)`, '', unit, null);
+    else add('output', name, value, unit, null);
+  }
   for (const { name, node } of publishedValues(data)) add('published', name, node.value, node.unit, node);
   return rows;
 }

@@ -1,4 +1,4 @@
-"""The muon g-2 storage ring, stage 1: data/atlas/models/muon-wiggle.json, the validator's
+"""The muon g-2 storage ring: data/atlas/models/muon-wiggle.json, the validator's
 rule for it (hepgraph/atlas/models.py) and the Node tests of the pure model
 (tests/muon_wiggle_model.test.mjs)."""
 from __future__ import annotations
@@ -11,10 +11,11 @@ from pathlib import Path
 
 import pytest
 
-from hepgraph.atlas import models
+from hepgraph.atlas import models, pages
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "atlas"
+JS = ROOT / "static" / "atlas" / "js"
 
 
 def _record(folder: str, slug: str) -> dict:
@@ -97,3 +98,15 @@ def test_the_model_against_hand_worked_and_published_values():
     run = subprocess.run([node, "--test", str(ROOT / "tests" / "muon_wiggle_model.test.mjs")],
                          capture_output=True, text=True, timeout=120)
     assert run.returncode == 0, run.stdout + run.stderr
+
+
+def test_the_page_is_served_listed_and_loaded_only_when_opened():
+    assert pages.VIEW_PAGES["view/muon-wiggle"][0] == "The muon g-2 storage ring: field, momentum, counts"
+    registry = (JS / "views" / "registry.js").read_text(encoding="utf-8")
+    assert "load: () => import('./muon-wiggle.js')" in registry
+    rows = (JS / "views" / "activity-rows.js").read_text(encoding="utf-8")
+    assert rows.count("href: '/atlas/view/muon-wiggle'") == 1
+    # Nothing is typed into the view: the published figures come from the data file.
+    view = (JS / "views" / "muon-wiggle.js").read_text(encoding="utf-8")
+    for figure in ("434", "450 ppb", "229", "7.112", "3.094", "1.45 *", "8.18"):
+        assert figure not in view, figure
