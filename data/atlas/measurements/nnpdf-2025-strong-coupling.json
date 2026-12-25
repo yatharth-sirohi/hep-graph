@@ -1,0 +1,49 @@
+{
+  "date": "2025-06-16",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2506.13871, submission history",
+  "date_quote": "Submitted on 16 Jun 2025 (v1)",
+  "experiment_id": null,
+  "experiment_name": "NNPDF",
+  "label": "NNPDF4.0 parton fit (2025)",
+  "paper": {
+    "arxiv": "2506.13871",
+    "doi": null,
+    "journal": null,
+    "title": "A Determination of ${\\alpha}_s(m_Z)$ at ${\\bf aN^3LO_{QCD}}\\otimes {\\bf {NLO}_{QED}}$ Accuracy from a Global PDF Analysis"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1194",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:2506.13871, abstract",
+      "panel": "main",
+      "quote": "We find $\\alpha_s(m_Z)=0.1194^{+0.0007}_{-0.0014}$ at aN$^3$LO$_{\\rm QCD}\\otimes {\\rm NLO}_{\\rm QED}$ accuracy",
+      "series": "pdf",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.0007}_{-0.0014}",
+          "minus": 0.0014,
+          "plus": 0.0007,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.1194,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NNPDF 2025",
+  "slug": "nnpdf-2025-strong-coupling",
+  "sources": [
+    "src:plots-nnpdf-2025"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,49 @@
+{
+  "date": "2025-01-11",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2501.06633, submission history",
+  "date_quote": "Submitted on 11 Jan 2025",
+  "experiment_id": null,
+  "experiment_name": "ALPHA lattice collaboration",
+  "label": "ALPHA lattice collaboration (2025)",
+  "paper": {
+    "arxiv": "2501.06633",
+    "doi": null,
+    "journal": null,
+    "title": "The strength of the interaction between quarks and gluons"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.11873",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:2501.06633, equation 86",
+      "panel": "main",
+      "quote": "These steps lead to our final value αs (mZ ) = 0.11873(56)",
+      "series": "lattice",
+      "uncertainties": [
+        {
+          "as_written": "(56)",
+          "minus": 0.00056,
+          "plus": 0.00056,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.11873,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ALPHA lattice 2025",
+  "slug": "alpha-2025-strong-coupling",
+  "sources": [
+    "src:plots-alpha-2025"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

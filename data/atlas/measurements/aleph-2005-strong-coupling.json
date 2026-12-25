@@ -1,0 +1,49 @@
+{
+  "date": "2005-06-28",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0506072, submission history",
+  "date_quote": "Submitted on 28 Jun 2005",
+  "experiment_id": "experiment:aleph",
+  "experiment_name": null,
+  "label": "ALEPH, tau decays (2005)",
+  "paper": {
+    "arxiv": "hep-ex/0506072",
+    "doi": "10.1016/j.physrep.2005.06.007",
+    "journal": "Phys.Rept.421:191-284,2005",
+    "title": "Branching ratios and spectral functions of tau decays: final ALEPH measurements and physics implications"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1209",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0506072, abstract",
+      "panel": "main",
+      "quote": "The evolution to the Z mass scale yields αs (MZ2 ) = 0.1209 ± 0.0018.",
+      "series": "tau",
+      "uncertainties": [
+        {
+          "as_written": "0.0018",
+          "minus": 0.0018,
+          "plus": 0.0018,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.1209,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ALEPH tau 2005",
+  "slug": "aleph-2005-strong-coupling",
+  "sources": [
+    "src:plots-aleph-2005"
+  ],
+  "superseded_by": "davier-2013-strong-coupling",
+  "type": "measurement"
+}

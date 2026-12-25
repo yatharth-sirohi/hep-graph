@@ -1,0 +1,49 @@
+{
+  "date": "2008-03-06",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0803.0979, submission history",
+  "date_quote": "Submitted on 6 Mar 2008 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Davier et al.",
+  "label": "Davier et al., tau decays (2008)",
+  "paper": {
+    "arxiv": "0803.0979",
+    "doi": "10.1140/epjc/s10052-008-0666-7",
+    "journal": null,
+    "title": "The Determination of alpha_s from Tau Decays Revisited"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1212",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:0803.0979, equation 34",
+      "panel": "main",
+      "quote": "αS (MZ2 ) = 0.1212 ± 0.0005 ± 0.0008 ± 0.0005 , = 0.1212 ± 0.0011 .",
+      "series": "tau",
+      "uncertainties": [
+        {
+          "as_written": "0.0011",
+          "minus": 0.0011,
+          "plus": 0.0011,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.1212,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Davier et al. 2008",
+  "slug": "davier-2008-strong-coupling",
+  "sources": [
+    "src:plots-davier-2008"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

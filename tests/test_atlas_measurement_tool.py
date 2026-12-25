@@ -511,6 +511,17 @@ def test_an_earlier_file_is_superseded_without_its_spec(cache, data, tmp_path, c
 CROSSREF = "https://api.crossref.org/works/10.1103/other.1"
 
 
+@pytest.mark.parametrize("between", [" ", ", "])
+def test_a_listing_with_an_addendum_keeps_the_first_doi(cache, data, tmp_path, capsys, between):
+    """arXiv lists two DOIs for a paper with an addendum; a record holds one."""
+    cache_page(cache, "https://arxiv.org/abs/1610.04802",
+               listing(DAYA_TITLE, f"10.1103/PhysRevD.95.072006{between}10.1103/other.2", "Phys. Rev. D 95, 072006 (2017)",
+                       "Submitted on 16 Oct 2016", DAYA_QUOTE))
+    assert run_import(tmp_path, data, daya_spec()) == 0, capsys.readouterr().out
+    record = json.loads((data / "measurements" / f"{DAYA}.json").read_text())
+    assert record["paper"]["doi"] == "10.1103/PhysRevD.95.072006"
+
+
 def test_a_paper_with_only_a_doi(cache, data, tmp_path, capsys):
     message = {"title": [DAYA_TITLE], "published-print": {"date-parts": [[1998, 9]]}, "volume": "1", "page": "2",
                "container-title": ["Phys. Rev. Lett."], "abstract": f"<p>{DAYA_PAPER}</p>"}

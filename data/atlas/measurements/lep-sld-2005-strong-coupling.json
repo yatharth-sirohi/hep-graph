@@ -1,0 +1,57 @@
+{
+  "date": "2005-09-07",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0509008, submission history",
+  "date_quote": "Submitted on 7 Sep 2005 (v1)",
+  "experiment_id": null,
+  "experiment_name": "LEP and SLD",
+  "experiment_page_ids": [
+    "experiment:aleph",
+    "experiment:delphi",
+    "experiment:l3",
+    "experiment:opal",
+    "experiment:sld"
+  ],
+  "label": "LEP and SLD Z-pole fit (2005)",
+  "paper": {
+    "arxiv": "hep-ex/0509008",
+    "doi": "10.1016/j.physrep.2005.12.006",
+    "journal": null,
+    "title": "Precision Electroweak Measurements on the Z Resonance"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1190",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0509008, table 8.2",
+      "note": "The second row of the table: the fit to the measurements at the Z resonance alone.",
+      "panel": "main",
+      "quote": "Parameter Value Correlations (5) ∆αhad (m2Z ) (5) ∆αhad (m2Z ) αS (m2Z ) 0.02759±0.00035 1.00 0.1190±0.0027",
+      "series": "electroweak",
+      "uncertainties": [
+        {
+          "as_written": "0.0027",
+          "minus": 0.0027,
+          "plus": 0.0027,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.119,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:lep-electroweak-precision-2006",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LEP and SLD 2005",
+  "slug": "lep-sld-2005-strong-coupling",
+  "sources": [
+    "src:lep-arxiv-precision-electroweak-2006"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -183,6 +183,17 @@ export const PLOTS = {
     ],
     aliases: ['mu to e gamma', 'muon to electron photon', 'lepton flavour violation', 'MEG', 'mu to three electrons', 'muon to electron conversion'],
   },
+  'strong-coupling': {
+    slug: 'strong-coupling',
+    title: 'How strong is the strong force?',
+    panels: [
+      { id: 'main', title: 'Strong coupling at the Z mass' },
+    ],
+    topics: [
+      { topic_id: 'topic:qcd', panel: 'main' },
+    ],
+    aliases: ['strong coupling', 'alpha_s', 'alpha s', 'alphas'],
+  },
   'wimp-si': {
     slug: 'wimp-si',
     title: 'How far have dark matter searches ruled out WIMPs?',

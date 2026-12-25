@@ -1,0 +1,49 @@
+{
+  "date": "2012-02-10",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1202.2281, submission history",
+  "date_quote": "Submitted on 10 Feb 2012 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Alekhin, Blümlein and Moch",
+  "label": "ABM11 parton fit (2012)",
+  "paper": {
+    "arxiv": "1202.2281",
+    "doi": "10.1103/PhysRevD.86.054009",
+    "journal": null,
+    "title": "Parton distribution functions and benchmark cross sections at NNLO"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1134",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:1202.2281, abstract",
+      "panel": "main",
+      "quote": "At NNLO we obtain the value alpha_s(M_Z) = 0.1134 +- 0.0011.",
+      "series": "pdf",
+      "uncertainties": [
+        {
+          "as_written": "0.0011",
+          "minus": 0.0011,
+          "plus": 0.0011,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.1134,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ABM 2012",
+  "slug": "abm-2012-strong-coupling",
+  "sources": [
+    "src:plots-abm-2012"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,50 @@
+{
+  "date": "2016-09-17",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1609.05331, submission history",
+  "date_quote": "Submitted on 17 Sep 2016 (v1)",
+  "experiment_id": "experiment:cms",
+  "experiment_name": null,
+  "label": "CMS inclusive jets at 8 TeV (2016)",
+  "paper": {
+    "arxiv": "1609.05331",
+    "doi": "10.1007/JHEP03(2017)156",
+    "journal": null,
+    "title": "Measurement and QCD analysis of double-differential inclusive jet cross-sections in pp collisions at sqrt(s) = 8 TeV and ratios to 2.76 and 7 TeV"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1164",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:1609.05331, abstract",
+      "panel": "main",
+      "quote": "the value of the strong coupling constant evaluated at the Z mass is alpha[S(M[Z]) = 0.1164 +0.0060 -0.0043",
+      "run": "jets, 8 TeV",
+      "series": "hadron",
+      "uncertainties": [
+        {
+          "as_written": "+0.0060 -0.0043",
+          "minus": 0.0043,
+          "plus": 0.006,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.1164,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CMS jets 8 TeV",
+  "slug": "cms-2016-strong-coupling",
+  "sources": [
+    "src:plots-cms-2016"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

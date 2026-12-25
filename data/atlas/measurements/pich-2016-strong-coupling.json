@@ -1,0 +1,49 @@
+{
+  "date": "2016-05-22",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1605.06830, submission history",
+  "date_quote": "Submitted on 22 May 2016 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Pich and Rodríguez-Sánchez",
+  "label": "Pich and Rodríguez-Sánchez, tau decays (2016)",
+  "paper": {
+    "arxiv": "1605.06830",
+    "doi": "10.1103/PhysRevD.94.034027",
+    "journal": "Phys. Rev. D 94, 034027 (2016)",
+    "title": "Determination of the QCD Coupling from ALEPH $\\tau$ Decay Data"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1197",
+      "confidence": "verified",
+      "key": "alphas",
+      "kind": "value",
+      "locator": "arXiv:1605.06830, abstract",
+      "panel": "main",
+      "quote": "which implies $\\alpha_{s}^{(n_f=5)}(M_Z^{2}) = 0.1197\\pm 0.0015$.",
+      "series": "tau",
+      "uncertainties": [
+        {
+          "as_written": "0.0015",
+          "minus": 0.0015,
+          "plus": 0.0015,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.1197,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Pich et al. 2016",
+  "slug": "pich-2016-strong-coupling",
+  "sources": [
+    "src:plots-pich-2016"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,72 @@
+{
+  "date": "2008-01-11",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0801.1821, submission history",
+  "date_quote": "Submitted on 11 Jan 2008 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Baikov, Chetyrkin and Kühn",
+  "label": "Baikov, Chetyrkin and Kühn (2008)",
+  "paper": {
+    "arxiv": "0801.1821",
+    "doi": "10.1103/PhysRevLett.101.012002",
+    "journal": null,
+    "title": "Hadronic Z- and tau-Decays in Order alpha_s^4"
+  },
+  "plot": "strong-coupling",
+  "points": [
+    {
+      "as_written": "0.1202",
+      "confidence": "verified",
+      "definition": "from hadronic tau decays",
+      "key": "alphas-tau",
+      "kind": "value",
+      "locator": "arXiv:0801.1821, equation 20",
+      "panel": "main",
+      "quote": "as (MZ ) = 0.1202 ± 0.0006exp ± 0.0018th ± 0.0003evol , = 0.1202 ± 0.0019.",
+      "series": "tau",
+      "uncertainties": [
+        {
+          "as_written": "0.0019",
+          "minus": 0.0019,
+          "plus": 0.0019,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.1202,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "0.1190",
+      "confidence": "verified",
+      "definition": "from hadronic Z decays; experimental uncertainty only",
+      "key": "alphas-z",
+      "kind": "value",
+      "locator": "arXiv:0801.1821, equation 14",
+      "panel": "main",
+      "quote": "αs (MZ )N N N LO = 0.1190 ± 0.0026exp",
+      "series": "electroweak",
+      "uncertainties": [
+        {
+          "as_written": "0.0026",
+          "minus": 0.0026,
+          "plus": 0.0026,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.119,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Baikov et al. 2008",
+  "slug": "baikov-2008-strong-coupling",
+  "sources": [
+    "src:plots-baikov-2008"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

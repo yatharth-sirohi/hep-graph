@@ -120,8 +120,11 @@ function printedValue(point, asWritten, number, unit, axis = 'y') {
   return conversionOf(point, axis) ? formatValue(number, printedDigits(asWritten)) : withoutUnit(printedNumber(asWritten), unit);
 }
 
-function uncertaintyText(row, converted) {
+function uncertaintyText(row, converted, value) {
   const text = String(row.as_written || '');
+  // "0.1183(8)" counts in the last digits of the value: "± 0.0008", with the value's decimals.
+  const decimals = /^\d+\.(\d+)$/.exec(String(value ?? '').trim());
+  if (/^\(\d+\)$/.test(text.trim()) && decimals && !converted) return `± ${row.plus.toFixed(decimals[1].length)}`;
   const plus = /\+\s*\{?\s*(\d*\.?\d+)/.exec(text);
   const minus = /[-−]\s*\{?\s*(\d*\.?\d+)/.exec(text);
   if (plus && minus && !converted) return `+${plus[1]} −${minus[1]}`;
@@ -139,7 +142,7 @@ function uncertaintiesText(point) {
   const rows = point.uncertainties || [];
   return rows.map((row) => {
     const name = row.type === 'total' && rows.length === 1 ? '' : `(${row.type})`;
-    return join(uncertaintyText(row, !!point.conversion), name);
+    return join(uncertaintyText(row, !!point.conversion, point.as_written), name);
   }).join(' ');
 }
 

@@ -88,7 +88,8 @@ def test_shipped_plots_validate(atlas):
         "neutrino-mixing", "double-beta-decay", "proton-decay", "axion-coupling", "neutrino-mass",
         "muon-g-2", "higgs-mass", "w-mass", "rare-kaon-decays", "sterile-neutrinos", "wimp-si",
         "neutron-lifetime", "top-mass", "bs-to-mumu", "muon-to-e-gamma",
-        "cp-angle-beta"])
+        "cp-angle-beta",
+        "strong-coupling"])
     assert {DAYA, KAMLAND, PROSPECT} <= set(atlas.measurements)
 
 
@@ -133,6 +134,7 @@ MINIMUM = {
     "neutron-lifetime": {"main": 18},
     "bs-to-mumu": {"main": 29},
     "cp-angle-beta": {"main": 20, "first": 8},
+    "strong-coupling": {"main": 45},
 }
 
 
@@ -920,3 +922,15 @@ def test_the_muon_decay_search_reads_as_the_papers_do(atlas):
     replaced = {(slug, p["series"]) for slug, r, p in points if plots.successor(r, p, atlas.measurements)}
     assert replaced == {("meg-2011-muon-egamma", "meg"), ("meg-2013-muon-egamma", "meg"),
                         ("meg-ii-2023-muon-egamma", "meg-ii"), ("meg-ii-2023-muon-egamma", "combination")}
+
+
+def test_the_strong_coupling_plot_has_every_method_and_one_world_average(atlas):
+    """The plot is read by method: a method that lost its points would leave a legend entry with no mark."""
+    series = [s["id"] for s in atlas.plots["strong-coupling"]["panels"][0]["series"]]
+    files = [r for r in atlas.measurements.values() if r["plot"] == "strong-coupling"]
+    points = [(r, p) for r in files for p in r["points"]]
+    for name in series:
+        drawn = [p for _, p in points if p["series"] == name]
+        assert len(drawn) >= (1 if name == "average" else 3), name
+    assert [r["role"] for r, p in points if p["series"] == "average"] == ["average"]
+    assert all(0.11 < p["value"] < 0.13 for _, p in points)         # a coupling, not one at another energy

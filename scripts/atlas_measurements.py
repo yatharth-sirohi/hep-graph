@@ -620,6 +620,9 @@ def paper_of(spec: dict, notes: list) -> dict:
         raise Rejected("a spec needs `arxiv` or `doi`")
     if aid:
         found = ai.arxiv_meta(aid)
+        if found["doi"] and len(found["doi"].split()) > 1:     # a paper and its addendum or erratum
+            notes.append(f"arXiv:{aid} lists {found['doi']!r}: the first is kept")
+            found = {**found, "doi": found["doi"].split()[0].rstrip(",;")}
         if doi and found["doi"] and doi.lower() != found["doi"].lower():
             raise Rejected(f"the listing of arXiv:{aid} gives the DOI {found['doi']}, not {doi}")
         if doi and not found["doi"]:
