@@ -171,7 +171,7 @@ export async function mount(ctx) {
 
   const readout = h('section', { class: 'dc-readout', 'aria-label': 'What this run shows now' }, [
     h('dl', {}, [
-      h('div', {}, [h('dt', {}, 'Events so far, all masses'), total]),
+      h('div', {}, [h('dt', {}, key === 'w' ? 'Events so far, whole plot' : 'Events so far, all masses'), total]),
       h('div', {}, [h('dt', {}, `Events in the window, ${p.window[0]}\u2013${p.window[1]} GeV`), inside]),
       h('div', {}, [h('dt', {}, 'Expected there from background alone'), background]),
     ]),
@@ -346,6 +346,9 @@ export async function mount(ctx) {
     ]))),
   ]));
 
+  // Every value with the decimals of its paper's table (94.0, not 94).
+  const printed = (row) => row.values.map((value) => value.toFixed(row.values.every(Number.isInteger) ? 0 : 1)).join(', ');
+
   // The published events of 1983, one dot each at its measured value: real, unlike the toy.
   function realEvents() {
     const across = (value) => 60 + ((value - p.lo) / (p.hi - p.lo)) * 290;
@@ -362,7 +365,7 @@ export async function mount(ctx) {
     });
     const height = rows.reduce((total, one) => total + one.height, 0) + 24;
     const figure = s('svg', { class: 'dc-events', viewBox: `0 0 360 ${height}`, role: 'img', 'aria-label': `The published events, one dot each, on the same scale as the histogram above. ${data.stages
-      .map((row) => `${row.experiment}, ${row.values_label}: ${row.values.join(', ')}.`).join(' ')}` });
+      .map((row) => `${row.experiment}, ${row.values_label}: ${printed(row)}.`).join(' ')}` });
     let base = 0;
     for (const one of rows) {
       base += one.height;
@@ -376,7 +379,7 @@ export async function mount(ctx) {
     return h('div', { id: 'dc-events' }, [
       h('h4', {}, 'The events themselves, as published (real data)'),
       figure,
-      h('ul', {}, data.stages.map((row) => h('li', {}, `${row.experiment}, ${row.values_label}: ${row.values.join(', ')}.`))),
+      h('ul', {}, data.stages.map((row) => h('li', {}, `${row.experiment}, ${row.values_label}: ${printed(row)}.`))),
     ]);
   }
 

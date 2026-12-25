@@ -241,6 +241,7 @@ const PAPER = 10.6; // fb^-1 behind the paper's four-lepton table
     assert.equal(await page.locator('.dc-real-dot').count(), 13);
     assert.doesNotMatch(await text(page, '#dc-typical'), /counting alone/);
     assert.match(await text(page, '.dc-caveat'), /three of its eight/);
+    assert.match(await text(page, '#dc-events'), /89\.1, 94\.0, 89\.3/);
     assert.doesNotMatch(await text(page, '#dc-reported'), /\u03c3/);
     const enough = (await page.locator('#dc-enough tbody tr').allInnerTexts()).map((row) => row.replace(/\s+/g, ' '));
     assert.equal(enough.length, 3);
