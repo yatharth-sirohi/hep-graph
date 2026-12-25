@@ -188,7 +188,7 @@ export const VIEWS = {
     readsYear: false,
     pageTitle(arg, atlas) {
       const site = (atlas.sites || {})[`site:${arg || 'snolab-underground-lab'}`];
-      return site?.muon_flux && site.depth_mwe && site.depth ? `Shaft ride: ${site.name.replace(/\s*\([^)]*\)| surface campus/g, '')}` : null;
+      return site?.muon_flux && site.depth_mwe && (site.depth || site.depth_rock) ? `Shaft ride: ${site.name.replace(/\s*\([^)]*\)| surface campus/g, '')}` : null;
     },
   },
   // ---- what the detector sees: /atlas/view/sees/<super-kamiokande|icecube> (views/sees.js)
