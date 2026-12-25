@@ -1,0 +1,50 @@
+{
+  "date": "2022-11-02",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2211.01456, submission history",
+  "date_quote": "Submitted on 2 Nov 2022 (v1)",
+  "experiment_id": "experiment:cms",
+  "experiment_name": null,
+  "label": "CMS, fast top quarks, 13 TeV (2022)",
+  "paper": {
+    "arxiv": "2211.01456",
+    "doi": "10.1140/epjc/s10052-023-11587-8",
+    "journal": null,
+    "title": "Measurement of the differential $\\mathrm{t\\bar{t}}$ production cross section as a function of the jet mass and extraction of the top quark mass in hadronic decays of boosted top quarks"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "173.06",
+      "channel": "boosted top quarks",
+      "confidence": "verified",
+      "key": "mt",
+      "kind": "value",
+      "locator": "arXiv:2211.01456, abstract",
+      "panel": "main",
+      "quote": "a top quark mass of 173.06 $\\pm$ 0.84 GeV",
+      "series": "cms",
+      "uncertainties": [
+        {
+          "as_written": "0.84",
+          "minus": 0.84,
+          "plus": 0.84,
+          "type": "total"
+        }
+      ],
+      "unit": "GeV",
+      "value": 173.06,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CMS 2022",
+  "slug": "cms-2022-top-mass",
+  "sources": [
+    "src:plots-cms-2022"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

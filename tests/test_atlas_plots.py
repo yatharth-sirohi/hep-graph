@@ -124,7 +124,7 @@ MINIMUM = {
     "muon-g-2": {"value": 12, "precision": 12},
     "higgs-mass": {"main": 14},
     "w-mass": {"main": 20, "first": 8},
-    "top-mass": {"main": 32, "early": 9},
+    "top-mass": {"main": 35, "early": 9},
     "rare-kaon-decays": {"charged": 10, "neutral": 13},
     "sterile-neutrinos": {"electron": 12, "appearance": 19, "muon": 11},
 }
@@ -838,3 +838,9 @@ def test_the_top_mass_plot_tells_its_story(atlas):
     # The panel of precise values holds nothing from before the first full results, whose bars
     # would squash every later one.
     assert min(r["date"] for r, p in rows if p["panel"] == "main") >= "1998"
+    # The page calls every point with a `channel` "one channel only": an experiment's own
+    # combination of its channels must not carry one.
+    named = {r["slug"]: p.get("channel") for r, p in rows}
+    assert not [s for s, c in named.items() if c and "combin" in c]
+    assert named["atlas-2018-top-mass"] is None and named["cms-2015-top-mass"] is None
+    assert named["atlas-2025-top-mass"] and named["cms-2022-top-mass"]

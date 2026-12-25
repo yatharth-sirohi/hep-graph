@@ -1,0 +1,50 @@
+{
+  "date": "2025-02-25",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2502.18216, submission history",
+  "date_quote": "Submitted on 25 Feb 2025 (v1)",
+  "experiment_id": "experiment:atlas",
+  "experiment_name": null,
+  "label": "ATLAS, fast top quarks, 13 TeV (2025)",
+  "paper": {
+    "arxiv": "2502.18216",
+    "doi": "10.1016/j.physletb.2025.139608",
+    "journal": null,
+    "title": "Measurement of the top quark mass with the ATLAS detector using $t\\bar{t}$ events with a high transverse momentum top quark"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "172.95",
+      "channel": "boosted top quarks",
+      "confidence": "verified",
+      "key": "mt",
+      "kind": "value",
+      "locator": "arXiv:2502.18216, abstract",
+      "panel": "main",
+      "quote": "The top quark mass is measured to be $m_t = 172.95 \\pm 0.53$ GeV, which is the most precise ATLAS measurement from a single channel.",
+      "series": "atlas",
+      "uncertainties": [
+        {
+          "as_written": "0.53",
+          "minus": 0.53,
+          "plus": 0.53,
+          "type": "total"
+        }
+      ],
+      "unit": "GeV",
+      "value": 172.95,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ATLAS 2025",
+  "slug": "atlas-2025-top-mass",
+  "sources": [
+    "src:plots-atlas-2025"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
