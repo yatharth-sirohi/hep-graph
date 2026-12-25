@@ -327,6 +327,17 @@ def share_titles(pages: dict[str, list[str]]) -> dict[str, str]:
 _DRAWS = {'whole': 'The whole detector’s outline', 'outer_structure': 'The detector’s outermost structure',
           'main_volume': 'The main sensitive volume', 'part': 'One part only'}
 _WALK = 'Turn it, cut it open and walk into it.'
+
+
+def _what_to_do(row: dict, bundle: dict) -> str:
+    """What the page offers (model3d/describe.js canCut and canWalk): a filled outline has
+    neither button, and units standing on the ground are not cut."""
+    if row.get('solid_outline'):
+        return 'Turn it and see what is drawn.'
+    kinds = {(layer.get('geom') or {}).get('kind') for layer in bundle.get('layers') or []}
+    return 'Turn it and walk into it.' if kinds == {'ground_units'} else _WALK
+
+
 _STATED = re.compile(r'(\d+(?:\.\d+)?)[ -](?:m|metres?)[ -](long|across|tall|wide)\b')
 
 
@@ -358,10 +369,11 @@ def model_text(row: dict, bundle: dict, detector: dict) -> str:
         drawn = f'{layers[0]}: {row["size_text"]}.'
     else:
         drawn = f'{size}.'
-    text = f'{drawn} {_WALK}'
+    do = _what_to_do(row, bundle)
+    text = f'{drawn} {do}'
     note = row.get('whole_note')
     if note and len(text) + 1 + len(note) <= TEXT_MAX:
-        text = f'{drawn} {note} {_WALK}'
+        text = f'{drawn} {note} {do}'
     about = ((detector or {}).get('summary') or {}).get('plain')
     about = _agreeing_words(about or '', row['size_text'])
     room = TEXT_MAX - len(text) - 1
@@ -376,7 +388,7 @@ def model_texts(atlas_bundle: dict, bundles: dict[str, dict]) -> dict[str, str]:
     out = {f'view/model/{slug}': model_text(row, bundles.get(f'models/{slug}.json') or {},
                                             detectors.get(f'detector:{slug}'))
            for slug, row in index.items()}
-    out['view/models'] = (f'{len(index)} detectors to turn around, cut open and walk through, '
+    out['view/models'] = (f'{len(index)} detectors to turn around, most of them to cut open and walk through, '
                           'each drawn to scale from a source.')
     return out
 

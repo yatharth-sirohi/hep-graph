@@ -2317,7 +2317,7 @@ def build_bundles(atlas) -> dict[str, dict]:
 
 
 GALLERY_TITLE = 'Walk-in detectors'
-GALLERY_TEXT = 'Turn a detector around, cut it open, and walk through it. Every one is drawn to scale.'
+GALLERY_TEXT = 'Turn a detector around. Most can be cut open and walked through. Every one is drawn to scale.'
 
 
 def pages(bundles: dict[str, dict]) -> dict[str, tuple[str, str]]:
