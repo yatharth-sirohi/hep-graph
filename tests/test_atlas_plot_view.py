@@ -195,6 +195,19 @@ def test_the_page_reads_the_same_from_the_written_files_as_from_the_records(cont
     assert run(SHOWN, [str(VIEWS)], json.dumps(whole)) == run(SHOWN, [str(VIEWS)], json.dumps(written))
 
 
+def test_the_page_fills_in_a_file_as_plots_unpack_does(written, shipped):
+    """`filledBundle` against `unpack`, field by field: a field that a file holds (a confidence
+    that is not "verified", a source of its own) is never replaced by the usual one."""
+    script = r"""
+import fs from 'node:fs';
+const { filledBundle } = await import(`${process.argv[1]}/plot-model.js`);
+const bundles = Object.entries(JSON.parse(fs.readFileSync(0, 'utf8')));
+console.log(JSON.stringify(Object.fromEntries(bundles.map(([name, bundle]) => [name, filledBundle(bundle)]))));
+"""
+    assert any(p["confidence"] != "verified" for b in shipped.values() for one in b["panels"] for p in one["points"])
+    assert run(script, [str(VIEWS)], json.dumps(written)) == shipped
+
+
 def marks(panel, key):
     return {m["id"].split("#")[0]: m for m in panel["spec"][key]}
 
