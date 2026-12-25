@@ -156,7 +156,7 @@ def test_the_browser_gives_every_page_the_title_the_server_wrote():
       import fs from 'node:fs';
       const read = (name) => JSON.parse(fs.readFileSync(`static/atlas/generated/${name}.json`));
       const { pageTitle } = await import('./static/atlas/js/page-title.js');
-      const loader = { getResults: async () => read('results'), getDocuments: async () => read('documents'), getInstitutions: async () => read('institutions'), getModelIndex: async () => read('models/index') };
+      const loader = { getResults: async () => read('results'), getDocuments: async () => read('documents'), getInstitutions: async () => read('institutions'), getModelIndex: async () => read('models/index'), getKits: async () => read('models/seminar-kits') };
       const cache = {};
       for (const key of Object.keys(loader)) { const load = loader[key]; loader[key] = () => (cache[key] ||= load()); }
       const atlas = read('atlas'), out = {};

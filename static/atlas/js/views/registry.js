@@ -365,6 +365,17 @@ export const VIEWS = {
       return found ? `Do these measurements agree? ${row.title}${found.id === 'main' ? '' : `: ${found.title}`}` : null;
     },
   },
+  // ---- the seminar kit: /atlas/view/kit[/<topic>] (views/kit.js)
+  kit: {
+    title: 'Seminar kit',
+    load: () => import('./kit.js'),
+    readsYear: false,
+    async pageTitle(arg, atlas, loader) {
+      if (!arg) return 'Seminar kit';
+      const kit = loader?.getKits && (await loader.getKits()).kits.find((k) => k.id === arg);
+      return kit ? `Seminar kit: ${kit.title}` : null;
+    },
+  },
   // ---- the physics plots (A33): /atlas/view/plot[/<plot>[/<panel>]] (views/plot*.js)
   [plots.VIEW_NAME]: {
     title: plots.WORKING_TITLE,

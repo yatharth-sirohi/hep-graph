@@ -18,6 +18,7 @@ export const ACTIVITY_ROWS = [
   { slug: 'supernova', title: 'The 1987 supernova', lead: 'Play back the neutrinos from an exploding star, then give them a mass.', href: '/atlas/view/supernova-1987a' },
   { slug: 'error-budget', title: 'What the plus-or-minus is made of', lead: 'Split published error bars into statistical and systematic parts, and add data.', href: '/atlas/view/error-budget/higgs-mass' },
   { slug: 'set-limit', title: 'Set a proton-lifetime limit', lead: 'Choose how long to watch for proton decay and see the limit that follows.', href: '/atlas/view/set-limit' },
+  { slug: 'kit', title: 'Seminar kit', lead: 'Collect plots, pictures and numbers for one talk, with their references.', href: '/atlas/view/kit' },
   { slug: 'sees', title: 'What the detector sees', lead: 'Watch a made-up particle light up the sensors of a real detector.', href: '/atlas/view/sees/super-kamiokande' },
   { slug: 'agree', title: 'Do these measurements agree?', lead: 'Tick published results, average them and see how far each one sits from the rest.', href: '/atlas/view/agree/w-mass' },
 ];
@@ -37,4 +38,5 @@ export const ACTIVITY_WORDS = {
   'set-limit': ['proton decay limit', 'no events seen', '90% confidence level', 'set your own limit'],
   agree: ['combine measurements', 'weighted average', 'chi-square', 'tension between measurements'],
   frontier: ['next generation', 'projected sensitivity', 'future experiments'],
+  kit: ['my talk', 'slides for a talk', 'BibTeX for a talk'],
 };

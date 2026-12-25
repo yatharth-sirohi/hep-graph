@@ -203,6 +203,12 @@ const AGREE_PARAMS = ['ag1', 'ag2', 'ag3', 'ag4'];
 const parseAgree = (params) => (AGREE_PARAMS.some((k) => params.has(k))
   ? Object.fromEntries(AGREE_PARAMS.filter((k) => params.has(k)).map((k) => [k, params.get(k)])) : null);
 
+// ---- the seminar kit (views/kit.js): `kt1` the items, `kt2` the talk's title. Raw text here:
+// research/kit-store.js reads it.
+const onKit = (entity) => entity?.type === 'view' && /^kit(\/|$)/.test(String(entity.slug));
+const parseKit = (params) => (params.has('kt1') || params.has('kt2')
+  ? { items: (params.get('kt1') || '').slice(0, 9000) || null, title: (params.get('kt2') || '').slice(0, 120) } : null);
+
 // ---- what the detector sees (views/sees.js): `cs`, the made-up event "kind.way.number" ----
 const onSees = (entity) => entity?.type === 'view' && /^sees(\/|$)/.test(String(entity.slug));
 const seesCase = (value) => (/^[a-z]{1,10}\.[a-z]{1,10}\.\d{1,4}$/.test(String(value ?? '')) ? String(value) : null);
@@ -297,6 +303,7 @@ function parseSearch(search) {
     setLimit: parseSetLimit(params),
     agreeView: parseAgree(params),
     frontier: parseFrontier(params),
+    kit: parseKit(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -458,6 +465,8 @@ function buildURL(state) {
   if (onDesign(state.entity)) for (const [k, name] of DESIGN_PARAMS) if (state.designView?.[name] != null) params.set(k, state.designView[name]);
   if (onBudget(state.entity)) for (const [k, name] of BUDGET_PARAMS) if (state.errorBudget?.[name] != null) params.set(k, state.errorBudget[name]);
   if (onSees(state.entity) && seesCase(state.seesCase)) params.set('cs', state.seesCase);
+  if (onKit(state.entity) && state.kit?.items) params.set('kt1', state.kit.items);
+  if (onKit(state.entity) && state.kit?.title) params.set('kt2', state.kit.title);
   if (onDiscovery(state.entity)) writeDiscovery(params, state.discovery);
   if (onBend(state.entity)) writeBend(params, state.bend);
   if (onDecay(state.entity)) writeDecay(params, state.decay);
@@ -534,6 +543,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onFrontier(current.entity)) current.frontier = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
+  if ('entity' in patch && !('kit' in patch) && previousEntity?.slug !== current.entity?.slug) current.kit = null;
   const url = buildURL(current);
   if (replace) {
     window.history.replaceState(current, '', url);
@@ -616,7 +626,7 @@ export function patchFromLink(href) {
     ['od1', 'findView'], ['od2', 'findView'], ['od3', 'findView'], ['od4', 'findView'], ['od5', 'findView'], ['od6', 'findView'],
     ...SET_LIMIT_PARAMS.map(([param]) => [param, 'setLimit']),
     ['ag1', 'agreeView'], ['ag2', 'agreeView'], ['ag3', 'agreeView'], ['ag4', 'agreeView'],
-    ['nx1', 'frontier'], ['nx2', 'frontier'], ['nx3', 'frontier']];
+    ['nx1', 'frontier'], ['nx2', 'frontier'], ['nx3', 'frontier'], ['kt1', 'kit'], ['kt2', 'kit']];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }

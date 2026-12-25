@@ -16,6 +16,7 @@ import { isPlainClick, routeHref, routePath } from '../address.js';
 import { renderEvidenceItem } from '../provenance.js';
 import { quoteView, readableView } from '../tex.js';
 import { accessDate, downloadFile, fileName } from '../research/files.js';
+import { talkAction } from '../research/kit-add.js';
 
 const MOUSE_HINT = 'Point at a mark to read it. Click it to see what the paper says.';
 const TOUCH_HINT = 'Tap a mark to see what the paper says.';
@@ -351,6 +352,7 @@ export async function mount(ctx) {
         }
       }),
       action('Download BibTeX', () => downloadFile(name('bib'), bibtexText(model), 'application/x-bibtex')),
+      ...talkAction(),
     ]), copyBox);
   }
   tail();

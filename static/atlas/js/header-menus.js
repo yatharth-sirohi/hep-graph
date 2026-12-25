@@ -10,7 +10,7 @@
 // On a phone phone.js moves the rows into its sheet; these listeners are on the popovers, so
 // they do not follow.
 
-const STAYS = '#theme-btn, #share-link, #share-status';
+const STAYS = '#theme-btn, #share-link, #share-status, #kit-add-btn, #kit-status';
 
 export function createHeaderMenus({ pairs, onOpen }) {
   const menus = pairs.map(([buttonId, popoverId]) => ({

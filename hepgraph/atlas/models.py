@@ -2806,10 +2806,66 @@ def _frontier(record: dict, atlas) -> _Reader:
     return reader
 
 
+# ---------------------------------------------------------------------------
+# The seminar kit's ready-made kits (views/kit.js): lists of addresses, no numbers
+# ---------------------------------------------------------------------------
+
+KITS_SLUG = 'seminar-kits'
+KIT_ID = re.compile(r'[a-z0-9-]+')
+
+
+def _is_kits(record: dict) -> bool:
+    return record.get('type') == 'seminar_kits'
+
+
+def _kit_item(atlas, address: str) -> bool:
+    """Whether an address a ready-made kit lists has something behind it."""
+    parts = str(address).split('/')
+    if parts[:2] == ['view', 'plot'] and len(parts) in (3, 4):
+        plot = atlas.plots.get(parts[2])
+        return plot is not None and (len(parts) == 3 or parts[3] in {p.get('id') for p in plot.get('panels', [])})
+    if parts[:2] == ['view', 'model'] and len(parts) == 3:
+        return atlas.get(f'detector:{parts[2]}') is not None and parts[2] in atlas.models
+    if parts[:2] == ['view', 'compare'] and len(parts) == 3:
+        slugs = parts[2].split(',')
+        return 2 <= len(set(slugs)) == len(slugs) <= 4 and all(atlas.get(f'experiment:{s}') for s in slugs)
+    if parts[0] in ('result', 'document') and len(parts) == 2:
+        return atlas.get(f'{parts[0]}:{parts[1]}') is not None
+    return False
+
+
+def _kits(atlas, record: dict) -> _Reader:
+    """The findings about `seminar-kits.json`, in a reader that reads no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    kits = record.get('kits')
+    if record.get('schema') != SCHEMA or record.get('slug') != KITS_SLUG \
+            or not isinstance(kits, list) or not kits or not all(isinstance(k, dict) for k in kits):
+        reader.error('model-type', (), 'the kit file needs `schema`, `slug` "seminar-kits" and `kits`')
+        return reader
+    seen = set()
+    for index, kit in enumerate(kits):
+        tokens = ('kits', index)
+        ident, items = str(kit.get('id') or ''), kit.get('items')
+        if not KIT_ID.fullmatch(ident) or ident in seen or not _text(kit.get('title')) or not _text(kit.get('lede')) \
+                or not isinstance(items, list) or not items or len(set(map(str, items))) != len(items):
+            reader.error('model-type', tokens, 'a kit needs its own `id`, a `title`, a `lede` and distinct `items`')
+            continue
+        seen.add(ident)
+        for n, address in enumerate(items):
+            if not _kit_item(atlas, address):
+                reader.error('model-kit-item', (*tokens, 'items', n), f'nothing in the Atlas is at "{address}"')
+        if not any(str(a).startswith('view/plot/') for a in items):
+            reader.error('model-kit-item', tokens, 'a ready-made kit is for a topic that has a plot')
+    return reader
+
+
 def _read(atlas, slug: str) -> _Reader:
     record = atlas.models[slug]
     if frontier.is_frontier(record):                                 # A46
         return _frontier(record, atlas)
+    if _is_kits(record):
+        return _kits(atlas, record)
     if scale_stops.is_stops(record):                                 # A34
         return _stops(record, atlas.get)[0]
     if _is_waypoints(record):
@@ -2888,7 +2944,7 @@ def build_bundles(atlas) -> dict[str, dict]:
     for slug in sorted(atlas.models):
         record = atlas.models[slug]
         if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record) or _is_decay(record) \
-                or _is_one_second(record) or _is_budget(record) or _is_find(record) or _is_agree(record) or frontier.is_frontier(record):
+                or _is_one_second(record) or _is_budget(record) or _is_find(record) or _is_agree(record) or frontier.is_frontier(record) or _is_kits(record):
             reader = _read(atlas, slug)
             if reader.failed:
                 rule, tokens, message, _ = reader.problems[0]

@@ -28,6 +28,9 @@ function load() {
   return modulePromise;
 }
 
+/** export.js, started: for the seminar kit, which saves the picture instead of showing the dialog. */
+export const exportModule = () => load();
+
 /** What the view host says about the view on screen (see views/host.js exportState), or null
  * where the picture is not a view's figure. Tours can be showing a chart or beam view even
  * while the URL names the tour. */
@@ -201,7 +204,19 @@ export function initExport(options) {
   button.addEventListener('keydown', (event) => {
     if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
   });
+  const talk = document.getElementById('kit-add-btn');
+  talk?.addEventListener('click', async () => {
+    const status = document.getElementById('kit-status');
+    try {
+      await (await import('./research/kit-add.js')).addAndSay(status);
+    } catch (error) {
+      window.console.error(error);
+      status.textContent = LOAD_FAILED;
+    }
+  });
   state.subscribe(() => {
+    const status = document.getElementById('kit-status');
+    if (status) status.textContent = '';
     if (closeFailure) closeFailure(false);
     refreshExportButton();
   });
