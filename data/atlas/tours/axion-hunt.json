@@ -1,0 +1,519 @@
+{
+  "audience": "First-year physics students; no particle physics needed.",
+  "estimated_minutes": 7,
+  "id": "tour:axion-hunt",
+  "name": "Hunting the axion",
+  "notes": [
+    "Every value is taken from a record of the Atlas or from a point of the plot the step shows, with that quote."
+  ],
+  "order": 14,
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:admx-dfsz-axion-search-2018",
+    "src:axions-admx-prl-2025-1p1-1p3ghz",
+    "src:axions-iaxo-strategy-2025",
+    "src:cast-solar-axion-photon-limit-2024",
+    "src:plots-cast-2007",
+    "src:plots-qcd-axion-2015"
+  ],
+  "steps": [
+    {
+      "claims": [
+        {
+          "covers": "The axion is a hypothetical particle",
+          "field": "physics_goals.0",
+          "note": "A search for axions, which the CAST record calls hypothetical.",
+          "ref": "experiment:cast"
+        },
+        {
+          "covers": "that could make up dark matter",
+          "field": "physics_goals.0",
+          "ref": "experiment:admx"
+        },
+        {
+          "confidence": "verified",
+          "covers": "Searches rule out combinations of its mass and its coupling to light, and this map collects them",
+          "locator": "arXiv:2406.16840, eq. (7)",
+          "quote": "For ma ≲ 0.02 eV, the upper limit is set to: gaγ < 5.8 × 10−11 GeV−1 at 95% C.L.",
+          "sources": [
+            "src:cast-solar-axion-photon-limit-2024"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "hidden-particle",
+      "text": "The axion is a hypothetical particle that could make up dark matter. Searches rule out combinations of its mass and its coupling to light, and this map collects them.",
+      "title": "A particle nobody has seen",
+      "view": {
+        "arg": "axion-coupling",
+        "name": "plot"
+      }
+    },
+    {
+      "claims": [
+        {
+          "covers": "CAST pointed a prototype Large Hadron Collider magnet",
+          "field": "unique_capabilities.0",
+          "ref": "experiment:cast"
+        },
+        {
+          "covers": "at the Sun to catch X-rays that solar axions would make inside it",
+          "field": "physics_goals.0",
+          "ref": "experiment:cast"
+        },
+        {
+          "covers": "Its field was 9.0 T",
+          "field": "key_specs.Magnet field strength",
+          "ref": "experiment:cast"
+        },
+        {
+          "covers": "over a length of 9.26 m",
+          "field": "key_specs.Magnet length",
+          "ref": "experiment:cast"
+        }
+      ],
+      "id": "cast",
+      "select": "experiment:cast",
+      "text": "CAST pointed a prototype Large Hadron Collider magnet at the Sun to catch X-rays that solar axions would make inside it. Its field was 9.0 T, over a length of 9.26 m.",
+      "title": "CAST looks at the Sun",
+      "year": 2017
+    },
+    {
+      "claims": [
+        {
+          "covers": "After an extended run, CAST reported a limit",
+          "field": "claim",
+          "ref": "result:cast-solar-axion-photon-limit-2024"
+        },
+        {
+          "covers": "in 2024",
+          "field": "date",
+          "ref": "result:cast-solar-axion-photon-limit-2024"
+        },
+        {
+          "covers": "below 5.8 × 10⁻¹¹ per GeV for axion-photon coupling, for axion masses below about 0.02 eV",
+          "field": "key_value_text",
+          "ref": "result:cast-solar-axion-photon-limit-2024"
+        }
+      ],
+      "id": "cast-limit",
+      "question": {
+        "answer": "8.8 divided by 5.8 is about 1.5, since both numbers carry the same power of ten.",
+        "calculation": [
+          {
+            "confidence": "verified",
+            "locator": "arXiv:hep-ex/0702006, abstract",
+            "name": "old",
+            "quote": "we set an upper limit on the axion-photon coupling of gaγ < 8.8 × 10−11 GeV−1 at 95% CL for ma < ∼ 0.02 eV",
+            "sources": [
+              "src:plots-cast-2007"
+            ],
+            "unit": "",
+            "value": 8.8,
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "locator": "arXiv:2406.16840, eq. (7)",
+            "name": "new",
+            "quote": "For ma ≲ 0.02 eV, the upper limit is set to: gaγ < 5.8 × 10−11 GeV−1 at 95% C.L.",
+            "sources": [
+              "src:cast-solar-axion-photon-limit-2024"
+            ],
+            "unit": "",
+            "value": 5.8,
+            "verified_at": "2026-12-22"
+          },
+          {
+            "digits": 2,
+            "expression": "old / new",
+            "name": "factor",
+            "unit": "",
+            "value": 1.5
+          }
+        ],
+        "claims": [
+          {
+            "confidence": "verified",
+            "covers": "CAST’s limit was 8.8 × 10⁻¹¹ per GeV",
+            "in": "prompt",
+            "locator": "arXiv:hep-ex/0702006, abstract",
+            "quote": "we set an upper limit on the axion-photon coupling of gaγ < 8.8 × 10−11 GeV−1 at 95% CL for ma < ∼ 0.02 eV",
+            "sources": [
+              "src:plots-cast-2007"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "In 2007",
+            "in": "prompt",
+            "locator": "arXiv:hep-ex/0702006, submission history",
+            "quote": "Submitted on 2 Feb 2007 (v1)",
+            "sources": [
+              "src:plots-cast-2007"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "it was 5.8 × 10⁻¹¹ per GeV",
+            "in": "prompt",
+            "locator": "arXiv:2406.16840, eq. (7)",
+            "quote": "For ma ≲ 0.02 eV, the upper limit is set to: gaγ < 5.8 × 10−11 GeV−1 at 95% C.L.",
+            "sources": [
+              "src:cast-solar-axion-photon-limit-2024"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "in 2024",
+            "in": "prompt",
+            "locator": "arXiv:2406.16840, submission history",
+            "quote": "Submitted on 24 Jun 2024 (v1)",
+            "sources": [
+              "src:cast-solar-axion-photon-limit-2024"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "8.8 divided",
+            "in": "answer",
+            "locator": "arXiv:hep-ex/0702006, abstract",
+            "quote": "we set an upper limit on the axion-photon coupling of gaγ < 8.8 × 10−11 GeV−1 at 95% CL for ma < ∼ 0.02 eV",
+            "sources": [
+              "src:plots-cast-2007"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "by 5.8",
+            "in": "answer",
+            "locator": "arXiv:2406.16840, eq. (7)",
+            "quote": "For ma ≲ 0.02 eV, the upper limit is set to: gaγ < 5.8 × 10−11 GeV−1 at 95% C.L.",
+            "sources": [
+              "src:cast-solar-axion-photon-limit-2024"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "both numbers carry the same power of ten",
+            "in": "answer",
+            "locator": "arXiv:2406.16840, eq. (7)",
+            "quote": "For ma ≲ 0.02 eV, the upper limit is set to: gaγ < 5.8 × 10−11 GeV−1 at 95% C.L.",
+            "sources": [
+              "src:cast-solar-axion-photon-limit-2024"
+            ],
+            "verified_at": "2026-12-22"
+          }
+        ],
+        "prompt": "In 2007 CAST’s limit was 8.8 × 10⁻¹¹ per GeV; in 2024 it was 5.8 × 10⁻¹¹ per GeV. By what factor did it tighten?"
+      },
+      "select": "result:cast-solar-axion-photon-limit-2024",
+      "text": "After an extended run, CAST reported a limit in 2024: below 5.8 × 10⁻¹¹ per GeV for axion-photon coupling, for axion masses below about 0.02 eV.",
+      "title": "No axions from the Sun",
+      "year": 2024
+    },
+    {
+      "claims": [
+        {
+          "covers": "ADMX looks for axions that make up dark matter",
+          "field": "physics_goals.0",
+          "ref": "experiment:admx"
+        },
+        {
+          "covers": "A strong magnet converts them into microwave photons in a resonant cavity",
+          "field": "physics_goals.0",
+          "ref": "experiment:admx"
+        },
+        {
+          "covers": "cooled by a refrigerator working at 90 mK",
+          "field": "key_specs.Operating temperature",
+          "ref": "experiment:admx"
+        }
+      ],
+      "id": "admx",
+      "select": "experiment:admx",
+      "text": "ADMX looks for axions that make up dark matter. A strong magnet converts them into microwave photons in a resonant cavity, cooled by a refrigerator working at 90 mK.",
+      "title": "ADMX listens for dark matter",
+      "year": 2025
+    },
+    {
+      "claims": [
+        {
+          "covers": "In 2018",
+          "field": "date",
+          "ref": "result:admx-dfsz-axion-search-2018"
+        },
+        {
+          "covers": "ADMX searched masses from 2.66 to 2.81 µeV",
+          "field": "key_value_text",
+          "ref": "result:admx-dfsz-axion-search-2018"
+        },
+        {
+          "covers": "It excluded the axion-photon couplings predicted by plausible models of the invisible axion there",
+          "field": "claim",
+          "ref": "result:admx-dfsz-axion-search-2018"
+        }
+      ],
+      "id": "admx-dfsz",
+      "question": {
+        "answer": "5.41 − 4.54 = 0.87 µeV. The 2018 window is 2.81 − 2.66 = 0.15 µeV, so the later one is about 5.8 times wider.",
+        "calculation": [
+          {
+            "confidence": "verified",
+            "locator": "arXiv:2504.07279, introduction, analysis and summary",
+            "name": "hi",
+            "quote": "frequency range from 1.10-1.31 GHz (4.54-5.41 µeV) ... exclusion limit for gaγγ at 90% confidence level ... These limits exclude KSVZ axions even at fractional dark matter densities",
+            "sources": [
+              "src:axions-admx-prl-2025-1p1-1p3ghz"
+            ],
+            "unit": "µeV",
+            "value": 5.41,
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "locator": "arXiv:2504.07279, introduction, analysis and summary",
+            "name": "lo",
+            "quote": "frequency range from 1.10-1.31 GHz (4.54-5.41 µeV) ... exclusion limit for gaγγ at 90% confidence level ... These limits exclude KSVZ axions even at fractional dark matter densities",
+            "sources": [
+              "src:axions-admx-prl-2025-1p1-1p3ghz"
+            ],
+            "unit": "µeV",
+            "value": 4.54,
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "locator": "arXiv:1804.05750, introduction and results",
+            "name": "b",
+            "quote": "masses between 2.66 and 2.81 µeV ... a 90% upper confidence limit on the axion photon coupling ... We are able to exclude both DFSZ axions distributed in the isothermal halo model that make up 100% of dark matter",
+            "sources": [
+              "src:admx-dfsz-axion-search-2018"
+            ],
+            "unit": "µeV",
+            "value": 2.81,
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "locator": "arXiv:1804.05750, introduction and results",
+            "name": "a",
+            "quote": "masses between 2.66 and 2.81 µeV ... a 90% upper confidence limit on the axion photon coupling ... We are able to exclude both DFSZ axions distributed in the isothermal halo model that make up 100% of dark matter",
+            "sources": [
+              "src:admx-dfsz-axion-search-2018"
+            ],
+            "unit": "µeV",
+            "value": 2.66,
+            "verified_at": "2026-12-22"
+          },
+          {
+            "digits": 2,
+            "expression": "hi - lo",
+            "name": "wide",
+            "unit": "µeV",
+            "value": 0.87
+          },
+          {
+            "digits": 2,
+            "expression": "b - a",
+            "name": "narrow",
+            "unit": "µeV",
+            "value": 0.15
+          },
+          {
+            "digits": 2,
+            "expression": "wide / narrow",
+            "name": "times",
+            "unit": "",
+            "value": 5.8
+          }
+        ],
+        "claims": [
+          {
+            "confidence": "derived",
+            "covers": "A later ADMX run covered 4.54 to 5.41 µeV",
+            "in": "prompt",
+            "locator": "arXiv:2504.07279, introduction, analysis and summary",
+            "quote": "frequency range from 1.10-1.31 GHz (4.54-5.41 µeV) ... exclusion limit for gaγγ at 90% confidence level ... These limits exclude KSVZ axions even at fractional dark matter densities",
+            "sources": [
+              "src:axions-admx-prl-2025-1p1-1p3ghz"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "covers": "2.66 to 2.81 µeV",
+            "field": "key_value_text",
+            "in": "prompt",
+            "ref": "result:admx-dfsz-axion-search-2018"
+          },
+          {
+            "confidence": "derived",
+            "covers": "5.41 − 4.54",
+            "in": "answer",
+            "locator": "arXiv:2504.07279, introduction, analysis and summary",
+            "quote": "frequency range from 1.10-1.31 GHz (4.54-5.41 µeV) ... exclusion limit for gaγγ at 90% confidence level ... These limits exclude KSVZ axions even at fractional dark matter densities",
+            "sources": [
+              "src:axions-admx-prl-2025-1p1-1p3ghz"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "The 2018 window",
+            "in": "answer",
+            "locator": "arXiv:1804.05750, submission history",
+            "quote": "Submitted on 16 Apr 2018 (v1)",
+            "sources": [
+              "src:admx-dfsz-axion-search-2018"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "covers": "2.81 − 2.66",
+            "field": "key_value_text",
+            "in": "answer",
+            "ref": "result:admx-dfsz-axion-search-2018"
+          }
+        ],
+        "prompt": "A later ADMX run covered 4.54 to 5.41 µeV. How wide is that window, and how many times wider than 2.66 to 2.81 µeV?"
+      },
+      "select": "result:admx-dfsz-axion-search-2018",
+      "text": "In 2018 ADMX searched masses from 2.66 to 2.81 µeV. It excluded the axion-photon couplings predicted by plausible models of the invisible axion there.",
+      "title": "Into the predicted range",
+      "year": 2018
+    },
+    {
+      "claims": [
+        {
+          "covers": "used a trick called vacuum squeezing to get around the quantum limit in its search for a new particle",
+          "field": "claim",
+          "ref": "result:haystac-squeezed-state-axion-search-2020"
+        },
+        {
+          "covers": "HAYSTAC, another cavity search",
+          "field": "physics_goals.0",
+          "ref": "experiment:haystac"
+        }
+      ],
+      "id": "haystac",
+      "select": "experiment:haystac",
+      "text": "HAYSTAC, another cavity search, used a trick called vacuum squeezing to get around the quantum limit in its search for a new particle.",
+      "title": "HAYSTAC squeezes the noise",
+      "year": 2020
+    },
+    {
+      "claims": [
+        {
+          "covers": "ALPS II shines light at a wall, hoping some crosses as a very light particle and turns back into light",
+          "field": "physics_goals.0",
+          "ref": "experiment:alps-ii"
+        },
+        {
+          "covers": "In its first science campaign it found no evidence for such particles",
+          "field": "claim",
+          "ref": "result:alps-ii-first-science-campaign-2025"
+        }
+      ],
+      "id": "alps-ii",
+      "select": "experiment:alps-ii",
+      "text": "ALPS II shines light at a wall, hoping some crosses as a very light particle and turns back into light. In its first science campaign it found no evidence for such particles.",
+      "title": "Light through a wall",
+      "year": 2025
+    },
+    {
+      "claims": [
+        {
+          "confidence": "derived",
+          "covers": "The dashed lines on the map are predictions for reference axion models, KSVZ-like",
+          "locator": "arXiv:1511.02867, eq. (41) and the text after it",
+          "quote": "− 1.92(4) = 0.203(3) − 0.39(1) ... For the three reference models with respectively E/N = 0 (such as hadronic or KSVZ-like",
+          "sources": [
+            "src:plots-qcd-axion-2015"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "derived",
+          "covers": "and DFSZ-like",
+          "locator": "arXiv:1511.02867, eq. (41) and the text after it",
+          "quote": "− 1.92(4) = 0.203(3) − 0.39(1) ... E/N = 8/3 (as in DFSZ models",
+          "sources": [
+            "src:plots-qcd-axion-2015"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "ADMX’s 2025 results",
+          "locator": "arXiv:2504.07279, submission history",
+          "quote": "Submitted on 9 Apr 2025 (v1)",
+          "sources": [
+            "src:axions-admx-prl-2025-1p1-1p3ghz"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "derived",
+          "covers": "exclude KSVZ axions from 4.54 to 5.41 µeV",
+          "locator": "arXiv:2504.07279, introduction, analysis and summary",
+          "quote": "frequency range from 1.10-1.31 GHz (4.54-5.41 µeV) ... exclusion limit for gaγγ at 90% confidence level ... These limits exclude KSVZ axions even at fractional dark matter densities",
+          "sources": [
+            "src:axions-admx-prl-2025-1p1-1p3ghz"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "models",
+      "text": "The dashed lines on the map are predictions for reference axion models, KSVZ-like and DFSZ-like. ADMX’s 2025 results exclude KSVZ axions from 4.54 to 5.41 µeV.",
+      "title": "Where should the axion lie?",
+      "view": {
+        "arg": "axion-coupling",
+        "name": "plot"
+      }
+    },
+    {
+      "claims": [
+        {
+          "covers": "IAXO is a proposed larger telescope for axions from the Sun",
+          "field": "physics_goals.0",
+          "ref": "experiment:iaxo"
+        },
+        {
+          "confidence": "approximate",
+          "covers": "its prototype BabyIAXO is under construction",
+          "locator": "European Strategy input paper (2025), passage on BabyIAXO",
+          "quote": "the detailed studies for BabyIAXO, which is currently under construction",
+          "sources": [
+            "src:axions-iaxo-strategy-2025"
+          ],
+          "verified_at": "2026-09-17"
+        },
+        {
+          "confidence": "verified",
+          "covers": "Open any bar on this map to read its paper",
+          "locator": "arXiv:2406.16840, eq. (7)",
+          "quote": "For ma ≲ 0.02 eV, the upper limit is set to: gaγ < 5.8 × 10−11 GeV−1 at 95% C.L.",
+          "sources": [
+            "src:cast-solar-axion-photon-limit-2024"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "next",
+      "text": "IAXO is a proposed larger telescope for axions from the Sun, and its prototype BabyIAXO is under construction. Open any bar on this map to read its paper.",
+      "title": "What comes next",
+      "view": {
+        "arg": "axion-coupling",
+        "name": "plot"
+      }
+    }
+  ],
+  "summary": "How experiments search for a hypothetical particle that might be dark matter: looking at the Sun, listening in cold cavities, and shining light through a wall.",
+  "type": "tour"
+}

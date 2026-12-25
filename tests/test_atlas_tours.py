@@ -23,6 +23,7 @@ LAUNCH = {
     'how-a-collider-complex-works', 'cms-from-the-inside-out',
 }
 WALK_IN = {'higgs-mass', 'what-stops-a-particle'}  # they visit a plot and an activity
+QUESTS = {'axion-hunt', 'neutrino-mass'}       # two searches, told on their plots
 BUILD_DATE = '2026-10-26'
 
 
@@ -42,7 +43,7 @@ def _tour(atlas, slug='neutrino-oscillation-story'):
 # -- the committed data ------------------------------------------------------
 
 def test_the_committed_tours_exist_and_validate_clean(atlas) -> None:
-    assert {tid.split(':', 1)[1] for tid in atlas.by_type('tour')} == LAUNCH | WALK_IN
+    assert {tid.split(':', 1)[1] for tid in atlas.by_type('tour')} == LAUNCH | WALK_IN | QUESTS
     findings = [f for f in v.validate_atlas(atlas, build_date=BUILD_DATE) if f.rule.startswith('tour-')]
     assert findings == [], '\n'.join(f'{f.level} {f.rule} {f.path}{f.pointer}: {f.message}' for f in findings)
 
@@ -164,7 +165,7 @@ def test_the_bundle_resolves_every_reference_and_links_every_step(atlas) -> None
     assert [tid.split(':', 1)[1] for tid in bundle['order']] == [
         'neutrino-oscillation-story', 'w-and-z-at-cern', 'higgs-hunt',
         'going-underground-dark-matter', 'neutrino-beams-through-the-earth', 'how-a-collider-complex-works',
-        'higgs-mass', 'what-stops-a-particle', 'cms-from-the-inside-out']
+        'higgs-mass', 'what-stops-a-particle', 'cms-from-the-inside-out', 'axion-hunt', 'neutrino-mass']
     for tour in bundle['tours'].values():
         assert tour['sources'] and tour['estimated_minutes']
         for step in tour['steps']:
