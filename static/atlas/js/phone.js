@@ -194,6 +194,7 @@ function openToggled(sheet) {
   if (!el) return;
   for (const other of [SHEETS.filters, SHEETS.layers]) if (other !== sheet) closeToggled(other, false);
   el.classList.add('is-open');
+  lastShown = whatIsShown();
   el.setAttribute('tabindex', '-1');
   const opener = sheet.opener();
   if (opener) opener.setAttribute('aria-expanded', 'true');
@@ -373,16 +374,28 @@ let watched = new WeakSet();
 let sheetObserver = null;
 let sizeObserver = null;
 let lastOpen = new Map();
+let lastShown = {};
+
+/** Which list or record the page is on, and which place the map has selected: a toggled sheet
+ * makes way when one of them changes, not merely because one is open under it. */
+function whatIsShown() {
+  const query = new URLSearchParams(window.location.search);
+  return {
+    page: `${window.location.pathname}?${query.get('m') || ''}`,
+    place: isOpen(SHEETS.drawer) ? query.get('sel') || 'open' : '',
+  };
+}
 
 function onSheetClassChange() {
   if (!active) return;
-  // Exclusivity: a record or a list replaces the toggled sheets, and a
-  // selection on the map replaces the layers sheet.
-  const detailOpen = isOpen(SHEETS.detail);
-  const modeOpen = isOpen(SHEETS.mode);
-  const drawerOpen = isOpen(SHEETS.drawer);
-  if (detailOpen || modeOpen) closeToggled(SHEETS.filters, false);
-  if (drawerOpen) closeToggled(SHEETS.layers, false);
+  // Exclusivity: a record or a list that opens (or gives way to another, or closes)
+  // replaces the Menu sheet, and a selection on the map replaces the layers sheet. One that
+  // was already open does not: Menu and Layers open over it.
+  const shown = whatIsShown();
+  const stillOpen = isOpen(SHEETS.detail) || isOpen(SHEETS.mode);
+  if (shown.page !== lastShown.page) closeToggled(SHEETS.filters, !stillOpen);
+  if (shown.place && shown.place !== lastShown.place) closeToggled(SHEETS.layers, false);
+  lastShown = shown;
   for (const [key, sheet] of Object.entries(SHEETS)) {
     const open = isOpen(sheet);
     const el = sheet.get();

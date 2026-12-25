@@ -236,6 +236,11 @@
   .map-drawer {
     z-index: 1400;
   }
+  /* Menu and Layers open over whatever list, record or selection is already there. */
+  .filters-panel.is-open,
+  .map-layers.is-open {
+    z-index: 1450;
+  }
   .filters-panel:focus,
   .map-layers:focus {
     outline: none;
@@ -251,6 +256,10 @@
     /* One scroll for the whole sheet: the controls scroll away and the list
        gets every pixel, instead of a 45 px window under five dropdowns. */
     display: block;
+  }
+  /* The laptop moves the list aside for the open filters; here it stays under Menu. */
+  #atlas-main:has(> .filters-panel.is-open) > .mode-panel {
+    margin-left: 0;
   }
   .filters-panel,
   .map-layers {

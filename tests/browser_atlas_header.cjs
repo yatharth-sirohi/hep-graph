@@ -271,6 +271,35 @@ const IDS = ["mode-buttons", "tours-mode-btn", "filters-btn", "theme-btn", "expo
     }
   });
 
+  // Two frames: what watches the sheets (phone.js) has answered by then.
+  const settle = (page) => page.evaluate(() => new Promise((done) => { requestAnimationFrame(() => requestAnimationFrame(done)); }));
+  await record("phone: Menu opens over a list and over a record, and makes way when another opens", async () => {
+    const onTop = (page) => page.evaluate(() => {
+      const box = document.querySelector("#filters-panel").getBoundingClientRect();
+      return box.left === 0 && box.right === window.innerWidth && [30, box.width / 2, box.width - 30].every((x) => (
+        [60, 120, 200].every((y) => document.elementFromPoint(box.left + x, box.top + y)?.closest("#filters-panel"))));
+    });
+    for (const [route, panel] of [["/atlas?m=results", "#mode-panel"], ["/atlas/experiment/dune", "#detail-panel"]]) {
+      const page = await open(route, PHONE);
+      await page.locator(`${panel} h2`).first().waitFor();
+      await openMenu(page);
+      await settle(page);
+      assert.equal(await page.locator("#filters-panel.is-open").count(), 1, `${route}: Menu stays open`);
+      assert.equal(await onTop(page), true, `${route}: and is in front of what was open`);
+      assert.equal(await page.locator("#phone-filters-btn").getAttribute("aria-expanded"), "true");
+      await page.keyboard.press("Escape");
+      assert.equal(await page.locator("#filters-panel.is-open").count(), 0, `${route}: Escape closes it`);
+      assert.equal(await page.locator(panel).isVisible(), true, `${route}: and only it`);
+      // Another list, chosen in it, takes its place.
+      await openMenu(page);
+      await page.locator('#mode-buttons [data-mode="docs"]').click();
+      await page.locator("#docs-count").waitFor();
+      await settle(page);
+      assert.equal(await page.locator("#filters-panel.is-open").count(), 0, `${route}: the new list replaces Menu`);
+      await page.context().close();
+    }
+  });
+
   await record("phone: a figure view opens on its picture, not on its words", async () => {
     for (const [route, picture, lede] of [
       ["energy-frontier", "#ef-chart svg", ".ch-lede"], ["underground", "#ug-chart svg", ".ch-lede"],
