@@ -20,6 +20,7 @@
       "key": "tau",
       "kind": "value",
       "locator": "arXiv:1412.7434, abstract",
+      "note": "The paper calls the uncertainty purely statistical and found no systematic effect at its precision. The Particle Data Group quotes the team’s later paper of 2018: 878.3 ± 1.6 ± 1.0.",
       "panel": "main",
       "quote": "The value of the neutron lifetime resulting from this measurement is $\\tau_n=(878.3\\pm1.9)$s.",
       "series": "bottle-magnetic",
@@ -28,7 +29,7 @@
           "as_written": "1.9",
           "minus": 1.9,
           "plus": 1.9,
-          "type": "total"
+          "type": "stat"
         }
       ],
       "unit": "s",
