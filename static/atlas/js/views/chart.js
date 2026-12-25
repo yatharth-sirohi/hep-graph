@@ -667,6 +667,7 @@ export function createChart(container, spec) {
       if (spec.onOpen) spec.onOpen(point);
     });
     picked.replaceChildren(h('p', {}, [h('strong', {}, lines[0] || point.label || ''), ...lines.slice(1, 4).map((line) => h('span', {}, line))]), open);
+    picked.scrollIntoView({ block: 'nearest' }); // it stands under the chart, often below the screen's edge
   }
 
   function paintFade() {

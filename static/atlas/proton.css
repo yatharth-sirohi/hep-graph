@@ -497,6 +497,8 @@
 }
 
 /* While the player is open it has its own close button: the map's control steps aside. */
+/* So does a phone's title chip, which lay over the machine of the step; the card names the laboratory. */
+.proton-open .map-stage-title,
 .proton-open .pr-control {
   display: none;
 }

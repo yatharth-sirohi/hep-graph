@@ -47,12 +47,15 @@ export function compareFigure(atlas, experiments, width) {
   // One scale for every shape: as large as the row and the height allow.
   const usable = Math.max(160, width - PERSON_PX - GAP_PX * drawn.length - 16);
   const ppm = Math.min(HEIGHT_PX / tallest, usable / total);
-  const figH = Math.ceil(tallest * ppm) + 6;
-  const base = figH - 2;
+  // Each drawing is as tall as its shape, and the row lines up their ground lines (align-items:
+  // baseline), so a small detector that wraps to a second row brings no empty space with it.
+  const heightOf = (metres) => Math.ceil(metres * ppm) + 6;
   const items = drawn.map((entry) => {
     const w = entry.width.metres * ppm;
     const hgt = entry.height.metres * ppm;
     const boxW = Math.max(w + 2, 2);
+    const figH = heightOf(entry.height.metres);
+    const base = figH - 2;
     const rim = rimPath(entry.shape, 1, base - hgt, w, hgt);
     const svg = s('svg', { class: 'ds-svg', width: boxW, height: figH, viewBox: `0 0 ${boxW} ${figH}`, 'aria-hidden': 'true' }, [
       s('path', { class: 'ds-shape', d: outlinePath(entry.shape, 1, base - hgt, w, hgt) }),
@@ -71,9 +74,10 @@ export function compareFigure(atlas, experiments, width) {
   });
   const figPerson = document.createElement('li');
   figPerson.className = 'cmp-fig-item cmp-fig-person';
+  const figH = heightOf(PERSON_HEIGHT_M);
   const figSvg = s('svg', { class: 'ds-svg', width: PERSON_PX, height: figH, viewBox: `0 0 ${PERSON_PX} ${figH}`, 'aria-hidden': 'true' }, [
-    person(PERSON_PX / 2, base, PERSON_HEIGHT_M * ppm),
-    s('line', { class: 'ds-ground', x1: 0, x2: PERSON_PX, y1: base, y2: base }),
+    person(PERSON_PX / 2, figH - 2, PERSON_HEIGHT_M * ppm),
+    s('line', { class: 'ds-ground', x1: 0, x2: PERSON_PX, y1: figH - 2, y2: figH - 2 }),
   ]);
   const label = document.createElement('span');
   label.textContent = `${PERSON_HEIGHT_M} m`;
