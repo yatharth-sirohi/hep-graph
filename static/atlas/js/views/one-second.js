@@ -354,7 +354,7 @@ export async function mount(ctx) {
       h('caption', { id: 'os-table-caption' }, 'The stops side by side (averages; “one crossing” is a single crossing)'), thead, tbody,
     ]));
   function drawTable() {
-    const columns = [...Object.entries(STOPS), ...(Object.hasOwn(STOPS, String(now.window)) ? [] : [[now.window, 'Your window']]), [0, 'One second']];
+    const columns = [...Object.entries(STOPS), ...(Object.hasOwn(STOPS, String(now.window)) || now.window === 0 ? [] : [[now.window, 'Your window']]), [0, 'One second']];
     const values = columns.map(([key]) => inWindow(p, now, key));
     thead.replaceChildren(h('tr', {}, [h('th', { scope: 'col' }, 'Quantity'), ...columns.map(([, label]) => h('th', { scope: 'col' }, label))]));
     tbody.replaceChildren(...[

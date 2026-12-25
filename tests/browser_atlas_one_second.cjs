@@ -94,6 +94,9 @@ const ROUTE = '/atlas/view/one-second';
     assert.equal(await page.locator('#os-pileup').inputValue(), '40');
     assert.equal(await page.locator('#os-stop-kept').getAttribute('aria-pressed'), 'true');
     assert.ok(Math.abs(await value(page, 'kept') - 1) < 1e-9);
+    // The whole second is one column of the table, not a second one called "Your window".
+    const whole = await open('?os2=0');
+    assert.equal(await whole.locator('#os-table thead th').count(), 5);
   });
 
   await record('the downloaded CSV has the inputs, outputs and published values', async (open) => {
