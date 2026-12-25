@@ -854,6 +854,9 @@ unreadable. Open. One line each: where, what, evidence, size.
 - LHCb model, "Walk along the beam" (`walkPlace` in static/atlas/js/model3d/scene.js, `whereWords`/`walkText` in describe.js): "You are facing the tracking stations T1 to T3" (halfway: "facing the muon station M3") names the part at the point looked at while other parts stand in front of it; say "looking towards" for beam walks, leaving decision 49's slider wording otherwise. Evidence: shots/FR4/lhcb-1440-3walk.png, -3walk50.png. Size: small.
 - LHCb parts list, M1 to M5: rows say "half-width 480 cm" beside calorimeters given by full width, so M2 (9.6 m wide) reads narrower than the HCAL (8.4 m); show the full width in the row, keep the printed half-width in the panel. Evidence: shots/FR4/lhcb-1440-1first.png; JINST 3 S08005 table 6.5 gives one quadrant. Size: small.
 - Pierre Auger model, not_drawn "Buried muon detectors (AMIGA)" (data/atlas/models/pierre-auger-observatory.json): the reason could also give what the paper prints (modules 2 x 10 m2 + 2 x 5 m2, 5 m of sideways clearance from the tank), leaving only their arrangement to the drawing. Evidence: arXiv:1502.01323, caption of figure 53 (PDF page 75). Size: small.
+
+### Activities
+
 Screen review of fire, shaft, powers, the rides and the activities list: the findings that are wording,
 layout or looks. Pictures named are in the review's screenshot folder. All Open.
 
@@ -869,6 +872,9 @@ layout or looks. Pictures named are in the review's screenshot folder. All Open.
 - Fire a particle: the Detector picker is an unstyled browser control (static/atlas/model3d.css, .fp-detector select); "Your tracks" heads nothing before the first shot. Evidence: firecms-laptop.png, firecms-projector.png. S
 - Fire a particle, parts list (`/atlas/view/fire/cms`, `/atlas`): each row now names its quantity in full, but inner radii and inner diameters still alternate and the units still mix cm, mm and m ("4550 mm", "7.100 m"); show one quantity in one unit. Evidence: fire-cms-20-full-full.png. S
 - Fire a particle: a positive muon's track title does not add "(antimuon)", as a positive electron's now says "Positron" (views/fire.js, trackName). Evidence: words under "Your tracks". S
+
+### What a detector sees, discoveries, tours and saved pictures
+
 One line each: where; what; evidence; size (S under an hour, M a few hours). From the screen review of the landed tree (screenshots were on the build machine).
 
 - `view/sees/*` at 360x780; no part of the picture is in the first screen, and a chosen event plays below the fold: put the stage after the notice and scroll to it on Play; picture starts 850-920 px down (`sees.js`, `sees.css`); M.
@@ -886,6 +892,9 @@ One line each: where; what; evidence; size (S under an hour, M a few hours). Fro
 - Poster of a model; could state "As of the 2008 detector paper" where the year used to be (the note under the picture already says so); `export-poster.js`; S.
 - Poster of `view/sees/*`; prints the internal code (`muon.side.1`, `track.a.1`) where the page says "Made-up event number 1": use the names in CHOICES; `sees.js`; S.
 - Poster of `view/design`; the source prints as a note and "Sources" shows the fallback line: accept "Source for ...:" in SOURCE_LINE or change the note; `export-poster.js`, `design.js`; S.
+
+### 3D pages
+
 Screen review of the 3D pages (the findings not fixed in the one round; screenshots were in the
 reviewer's scratch folder, named here as evidence).
 
