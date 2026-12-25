@@ -108,8 +108,12 @@ export function sliceBundle(bundle) {
 
 const LAYER_WORDS = { em: 'electromagnetic calorimeter', had: 'hadron calorimeter' };
 
-function words(kind, outcome, ending) {
-  const short = (particle(kind).short ?? particle(kind).name).toLowerCase();
+/** The particle's name for a track of this charge: a positive electron is a positron. */
+export const trackKindName = (kind, charge) => (kind === 'electron' && charge > 0
+  ? 'Positron' : particle(kind).short ?? particle(kind).name);
+
+function words(kind, outcome, ending, charge) {
+  const short = trackKindName(kind, charge).toLowerCase();
   if (outcome === 'curled') {
     return `The field bent it so tightly that it turned back before reaching the ${LAYER_WORDS[ending]}.`;
   }
@@ -164,7 +168,7 @@ export function trace(det, { kind, energy, charge = -1, phi = 0 }) {
   };
   const result = (fields) => ({
     kind, energy, charge: q, phi, radius, dashed: !q, shower: [], marks: [], note: '', ...fields,
-    sentence: words(kind, fields.outcome, ending === 'through' ? 'had' : ending),
+    sentence: words(kind, fields.outcome, ending === 'through' ? 'had' : ending, q),
   });
 
   // Correction 1: a charged particle that cannot reach the coil, or the layer it would end
