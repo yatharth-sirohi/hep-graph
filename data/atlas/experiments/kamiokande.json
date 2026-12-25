@@ -47,19 +47,35 @@
       "verified_at": "2026-09-17"
     },
     {
-      "confidence": "uncertain",
-      "end": null,
+      "confidence": "verified",
+      "end": "1996",
       "kind": "lifecycle",
       "label": "Kamiokande-II (solar and supernova neutrino phase)",
       "locator": "Super-Kamiokande history page, entry “Dec. 1986”",
-      "note": "Status recorded as 'completed' because Kamiokande no longer operates (Super-Kamiokande, a newer/larger detector in the same mine, began operation in April 1996), but no source consulted states an explicit end/decommissioning date for Kamiokande itself; the end is left empty rather than assigning an unsourced date.",
+      "note": "The Hyper-Kamiokande overview page gives 1983 to 1996 as the years of Kamiokande.",
       "quote": "Dec. 1986 Kamiokande modified its detector to observe solar neutrinos.",
       "sources": [
-        "src:sk-history-page"
+        "src:sk-history-page",
+        "src:hk-outline-page"
       ],
       "start": "1986-12",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "completed",
+      "locator": "Hyper-Kamiokande overview page, Kamiokande / Super-Kamiokande / Hyper-Kamiokande comparison table",
+      "note": "",
+      "quote": "Kamiokande 1983～1996",
+      "sources": [
+        "src:hk-outline-page"
+      ],
+      "start": "1996",
       "status": "completed",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     }
   ],
   "key_specs": [
@@ -178,7 +194,8 @@
     "src:sk-research-page",
     "src:sk-outline-page",
     "src:sk-5min-page",
-    "src:kamiokande-inspire-experiment"
+    "src:kamiokande-inspire-experiment",
+    "src:hk-outline-page"
   ],
   "status": "completed",
   "summary": {

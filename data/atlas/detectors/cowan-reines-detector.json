@@ -78,7 +78,8 @@
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
-    "src:disc-nobel-lecture-reines-1995"
+    "src:disc-nobel-lecture-reines-1995",
+    "src:disc-science-cowan-reines-1956"
   ],
   "specs": {
     "depth": {
@@ -87,7 +88,7 @@
       "dimension": "length",
       "display": "some 12 m underground",
       "locator": "Reines Nobel Lecture, section \"The Savannah River Experiment\"",
-      "note": "Metres of overburden under a massive building, as the lecture gives it.",
+      "note": "Metres underground, in a massive building, as the lecture gives it.",
       "quote": "a well shielded location 11 meters from the reactor center and some 12 meters underground in a massive building",
       "sources": [
         "src:disc-nobel-lecture-reines-1995"
@@ -98,13 +99,13 @@
     },
     "shielding": {
       "confidence": "verified",
-      "locator": "Reines, Nobel lecture (1995)",
+      "locator": "Cowan, Reines et al., Science 124, 103 (1956)",
       "note": "",
-      "quote": "a well shielded location 11 meters from the reactor center and some 12 meters underground in a massive building",
+      "quote": "The detector was completely enclosed by a paraffin and lead shield and was located in an underground room of the reactor building",
       "sources": [
-        "src:disc-nobel-lecture-reines-1995"
+        "src:disc-science-cowan-reines-1956"
       ],
-      "value": "A massive building and paraffin and lead shields",
+      "value": "Paraffin and lead shield, in an underground room of the reactor building",
       "verified_at": "2026-12-22"
     }
   },
@@ -144,7 +145,7 @@
     }
   ],
   "summary": {
-    "plain": "Tanks of water containing dissolved cadmium, sandwiched between tanks of light-emitting liquid under a reactor: the apparatus that first caught neutrinos.",
+    "plain": "Tanks of water containing dissolved cadmium, sandwiched between tanks of light-emitting liquid in an underground room of a reactor building: the apparatus that first caught neutrinos.",
     "technical": "Three liquid-scintillator tanks, each viewed at both ends, with two thin polystyrene water targets loaded with cadmium chloride between them, in a shielded room 11 m from a Savannah River reactor and about 12 m underground."
   },
   "technology": {

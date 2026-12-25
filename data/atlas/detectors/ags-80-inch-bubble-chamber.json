@@ -30,9 +30,9 @@
       "confidence": "approximate",
       "end": null,
       "kind": "lifecycle",
-      "label": "completed",
+      "label": "omega-minus result submitted",
       "locator": "CERN Courier, \"Nineteen sixty-four\", timeline",
-      "note": "A bound, not an end-of-run date: the discovery analysis was complete when the paper was submitted. The 80-inch chamber ran a much longer programme that is outside this page.",
+      "note": "End of the omega-minus search, not of the chamber.",
       "quote": "11 February A Brookhaven National Laboratory team submits “Observation of a hyperon with strangeness minus three” to Physical Review Letters",
       "sources": [
         "src:disc-cern-courier-nineteen-sixty-four"
@@ -44,14 +44,16 @@
   ],
   "links": {},
   "name": "80-inch bubble chamber",
-  "notes": [],
+  "notes": [
+    "The dates are those of the omega-minus search in the chamber's first run. No source read says when the chamber itself stopped."
+  ],
   "parent_detector_id": null,
   "placements": [
     {
       "confidence": "approximate",
       "end": null,
       "locator": "Brookhaven, history of the accelerators",
-      "note": "The laboratory campus; no source read gives the position of the chamber hall.",
+      "note": "The laboratory campus; no source read gives the position of the chamber hall. No source read gives the year the chamber stopped.",
       "quote": "One of the most famous early detectors used at the AGS to study sub-atomic phenomena was the 80-inch bubble chamber.",
       "role": "main",
       "site_id": "site:bnl-upton-campus",
@@ -82,7 +84,7 @@
     "sources": [
       "src:bnl-about-history-accelerators-page"
     ],
-    "value": "Bubble chamber, 80 inches long",
+    "value": "Bubble chamber, named for its size of 80 inches (about 2 m)",
     "verified_at": "2026-12-22"
   },
   "technology_class": "other",

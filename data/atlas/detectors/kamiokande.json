@@ -31,29 +31,47 @@
       "verified_at": "2026-09-17"
     },
     {
-      "confidence": "uncertain",
-      "end": null,
+      "confidence": "verified",
+      "end": "1996",
       "kind": "lifecycle",
       "label": "Kamiokande-II (solar and supernova neutrino phase)",
       "locator": "Super-Kamiokande history page, entry “Dec. 1986”",
-      "note": "Status recorded as 'completed' because Kamiokande no longer operates (Super-Kamiokande, a newer/larger detector in the same mine, began operation in April 1996), but no source consulted states an explicit end/decommissioning date for Kamiokande itself; the end is left empty rather than assigning an unsourced date.",
+      "note": "The Hyper-Kamiokande overview page gives 1983 to 1996 as the years of Kamiokande.",
       "quote": "Dec. 1986 Kamiokande modified its detector to observe solar neutrinos.",
       "sources": [
-        "src:sk-history-page"
+        "src:sk-history-page",
+        "src:hk-outline-page"
       ],
       "start": "1986-12",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "completed",
+      "locator": "Hyper-Kamiokande overview page, Kamiokande / Super-Kamiokande / Hyper-Kamiokande comparison table",
+      "note": "",
+      "quote": "Kamiokande 1983～1996",
+      "sources": [
+        "src:hk-outline-page"
+      ],
+      "start": "1996",
       "status": "completed",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     }
   ],
   "links": {},
   "name": "Kamiokande detector",
-  "notes": [],
+  "notes": [
+    "Two official pages differ on the size: the Hyper-Kamiokande overview gives 19 m x 16 m and 4500 t, of which 3000 t in the tank proper; the Super-Kamiokande history page gives 16 m x 16 m and 3000 t. The larger figures are recorded here."
+  ],
   "parent_detector_id": null,
   "placements": [
     {
       "confidence": "approximate",
-      "end": null,
+      "end": "1996",
       "locator": "arXiv:nucl-ex/0005002, on KamLAND",
       "note": "The cavity was later reused for KamLAND. The point is the one the Atlas holds for that cavity, at campus precision.",
       "quote": "liquid scintillator to be installed in the former Kamiokande cavity",
@@ -74,6 +92,21 @@
     "src:bugey-review-2000-reactor-oscillations"
   ],
   "specs": {
+    "depth": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "1000 m underground",
+      "locator": "Super-Kamiokande history page, entry “Jul. 1983”",
+      "note": "",
+      "quote": "installed 1,000 meters underground in the Kamioka Mine",
+      "sources": [
+        "src:sk-history-page"
+      ],
+      "unit": "m",
+      "value": 1000,
+      "verified_at": "2026-12-22"
+    },
     "pmt_count": {
       "approx": false,
       "confidence": "verified",
@@ -96,7 +129,7 @@
       "dimension": "length",
       "display": "19 m",
       "locator": "Hyper-Kamiokande overview page, Kamiokande / Super-Kamiokande / Hyper-Kamiokande comparison table",
-      "note": "",
+      "note": "The Super-Kamiokande history page gives a tank 16 m in diameter and 16 m high with 3000 t of water; see the notes.",
       "quote": "19m diameter x 16m hight",
       "sources": [
         "src:hk-outline-page",
@@ -127,7 +160,7 @@
       "dimension": "mass",
       "display": "4500 t",
       "locator": "Hyper-Kamiokande overview page, Kamiokande / Super-Kamiokande / Hyper-Kamiokande comparison table",
-      "note": "The fiducial mass depended on the analysis (680 to 1040 t).",
+      "note": "The same table says the inner tank with its upper and bottom outer parts held 3000 t. The fiducial mass depended on the analysis (680 to 1040 t).",
       "quote": "4500 ton※ (680~1040 ton)",
       "sources": [
         "src:hk-outline-page",
@@ -142,7 +175,7 @@
   "subsystems": [],
   "summary": {
     "plain": "A cylinder of water deep in a Japanese mine, watched by large light sensors: it was built to look for protons decaying and caught neutrinos from the Sun and from a supernova.",
-    "technical": "Underground water Cherenkov tank 19 m across and 16 m high in the Kamioka mine, with 948 50 cm photomultiplier tubes; 4500 t of water, of which 680 to 1040 t were used as fiducial volume."
+    "technical": "Underground water Cherenkov detector 19 m across and 16 m high, 1000 m down in the Kamioka mine, with 948 50 cm photomultiplier tubes; 4500 t of water in all, about 3000 t of it in the tank proper and 680 to 1040 t used as fiducial volume."
   },
   "technology": {
     "confidence": "verified",
