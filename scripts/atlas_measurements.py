@@ -19,7 +19,8 @@
     python scripts/atlas_measurements.py table --kind hepdata|arxiv_ancillary|paper_table|collaboration_file URL
             [--x COLUMN --y COLUMN] [--layout edges] [--out FILE]
         Download a published table; print its columns, row count and SHA-256.  With --x and
-        --y, write the segments (to FILE, or print them).
+        --y, write the segments (to FILE, or print them).  Columns of a release's JSON file
+        are "group/key"; of a ROOT file's graphs, "directory/graph:x" and ":y".
 
     --offline reads only the cache.  Nothing is ever fetched from inspirehep.net.
 
