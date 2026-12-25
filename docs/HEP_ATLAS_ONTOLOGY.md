@@ -983,6 +983,15 @@ copy, so that one unmirrored part can end at both: ATLAS's inner barrel muon
 layer stops at the two inner end-cap wheels. The named layer must be mirrored
 (`model-bound` otherwise), and only z faces take the sign.
 
+**A53. Stretch data: the Z peak and the count of neutrino families (2026-12-25).**
+`data/atlas/models/z-peak.json` has `type: "z_peak_facts"`: the constants and
+partial widths (`facts`), three published `cases` (mass, width, peak hadronic
+cross-section, hadron-to-lepton ratio, the Standard Model width ratio, the
+printed neutrino number and the correlation matrix), the cited `formulae`, the
+printed `comparisons` and one experiment's measured cross-sections (`points`).
+`models.py` checks it with the layer models' rules for sourced values, and that
+every number and its error stand in the quote. It is not a detector model.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human
