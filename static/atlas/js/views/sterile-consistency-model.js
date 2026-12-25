@@ -28,7 +28,9 @@
 //   * the hints (`hints`): inside or outside MiniBooNE's allowed regions, ratios to best fits;
 //   * beside them, always, the paper's real combined answer (data.tension: 4.7 sigma, p < 2.6e-6,
 //     reactor fluxes fixed) and, for the left-out experiment, its table VII row (`evaluate().pg`,
-//     reactor fluxes free; null where the paper prints none).
+//     reactor fluxes free; null where the paper prints none). The choice "DeepCore" has none: the
+//     paper's row "w/o IceCube" removes IceCube's high-energy sample and keeps DeepCore's, which
+//     its table IV counts apart. The combined statement's row carries a `note`: print it.
 //
 // ILLUSTRATIVE, and the page must say so in these words:
 //   "Not a joint fit. Each search only says which side of its own published line your point is on,
@@ -39,6 +41,12 @@
 //   * the joint likelihood (only the paper's 4.7 sigma is the combined answer);
 //   * 3+1 only, short-baseline formulae; no CP phases, no theta_34, no matter effects (the lines
 //     from IceCube, MINOS+ and NOvA were fitted with their own assumptions about them);
+//   * the other mixing in a one-mixing limit: Super-Kamiokande's |Um4|^2 < 0.041 assumes
+//     |Ue4|^2 = 0, and its paper (figure 9) finds the sensitivity to |Um4|^2 is less when |Ue4|^2 is
+//     free, so its verdict is least safe at large st1;
+//   * near the bottom of st3 (0.01 eV^2) the new splitting is only about four times the
+//     atmospheric one: the mixings still convert exactly, but sin^2 2theta_mue is no longer simply
+//     the size of the appearance signal (equations 3 and 4 need 1.27 dm2_31 L/E to be small);
 //   * results published only as figures or grids (MicroBooNE 2025 among them) are silent;
 //   * single-mass limits and bars are never extrapolated; limits at maximal mixing say nothing
 //     about the mixings reachable here;
@@ -50,11 +58,15 @@
 // PUBLISHED CASE AGAINST THE PAPER
 //   The paper gives no verdict per experiment at its appearance best fit; it says appearance and
 //   disappearance data are incompatible (4.7 sigma), driven by MINOS+ and IceCube in the muon
-//   channel. Here the point reproduces sin^2 2theta_mue = 6.31e-3 and is excluded by muon
+//   channel. sin^2 2theta_mue = 6.31e-3 comes back BY CONSTRUCTION (st2 was chosen from it), so it
+//   tests only the arithmetic; what the tool adds is the verdicts. The point is excluded by muon
 //   disappearance lines (MINOS+, NOvA 2026, Super-Kamiokande) while the other appearance limits
 //   still allow it. IceCube's 2024 result is printed in sin^2 2theta_24, so it is silent here
 //   although the paper counts IceCube. Leaving MINOS+ out still leaves lines that exclude, in step
 //   with the paper's p = 4.7e-6 without MINOS(+).
+//   The verdict on this very fit is printed, though: arXiv:2002.00301 shows (figures 3 and 4) that the
+//   region allowed by Dentler and others' fit to all appearance data, updated with MiniBooNE 2018,
+//   is excluded by the Daya Bay + MINOS+ + Bugey-3 combination. That agrees with the default here.
 //   The paper's best fit to ALL data (dm2 = 6.03, |Ue4| = 0.2, |Um4| = 0.1) is excluded here by
 //   PROSPECT 2024, KATRIN 2025 and NOvA 2026, all newer than the paper (2018).
 
@@ -199,9 +211,12 @@ const combinedRows = (data, hints, m, dm2) => data.combined.statements.map((s) =
   if (dm2 >= s.value) out = silent(`stated only for mass splittings below ${s.value} eV²`);
   else if (!region || !region.inside) out = silent('a statement about the LSND and MiniBooNE allowed regions; the point is outside the drawn one');
   else out = { verdict: 'excludes', limit: null, reason: '' };
+  // Our reading, not the paper's words: its regions are MiniBooNE's of 2018, the drawn one is of 2020.
+  const note = out.verdict === 'excludes'
+    ? 'our reading: the paper wrote about the LSND and MiniBooNE regions of its day; here it is applied to MiniBooNE’s region of 2020' : '';
   return { id: `combined#${s.region.split('#')[1]}`, panel: 'appearance', experiment: 'combined', experiments: data.combined.experiments,
     label: data.combined.label, kind: 'statement', channel: 'disappearance', variable: 'sin22_mue', value: m.sin22_mue,
-    level: s.level, sources: s.sources, quote: s.quote, locator: s.locator, counted: true, ...out };
+    level: s.level, sources: s.sources, quote: s.quote, locator: s.locator, counted: true, note, ...out };
 });
 
 /** Every published search against the point. */
@@ -248,7 +263,9 @@ export function evaluate(data, panels, inputs) {
     appearance: excluding.filter((r) => r.channel === 'appearance'),
     disappearance: excluding.filter((r) => r.channel === 'disappearance'),
   };
-  const who = [...new Set(excluding.map((r) => r.experiment))];
+  // The one experiment without which nothing excludes: it takes part in every excluding row.
+  const shared = excluding.length
+    ? excluding[0].experiments.filter((x) => excluding.every((r) => r.experiments.includes(x))) : [];
   const lsnd = hints.find((h) => h.id === data.compare_points[0]);
   const pg = data.pg_rows.find((r) => r.experiment === without) || null;
   return {
@@ -258,7 +275,7 @@ export function evaluate(data, panels, inputs) {
     hints,
     excluders,
     summary: excluding.length ? 'excluded' : 'not excluded',
-    onlyExperiment: who.length === 1 ? who[0] : null,
+    onlyExperiment: shared.length === 1 ? shared[0] : null,
     ratios: {
       appearanceFit: m.sin22_mue / data.best_fits.appearance.sin22_mue.value,
       lsnd: lsnd ? m.sin22_mue / lsnd.mixing : null,
@@ -302,9 +319,14 @@ export function downloadRows(data, panels, inputs) {
     row('output', 'sin^2 2theta_mue over the appearance best fit', out.ratios.appearanceFit, ''),
   ];
   for (const r of out.rows) {
-    const note = r.leftOut ? ' (left out)' : r.reason ? ` (${r.reason})` : '';
+    const note = r.leftOut ? ' (left out)' : r.reason || r.note ? ` (${r.reason || r.note})` : '';
     rows.push(row('search', `${r.label}, ${r.id}${r.level ? `, ${r.level}` : ''}`, `${r.verdict}${note}`, '', r));
-    if (r.limit != null) rows.push(row('published', `${r.id}: limit on ${r.variable} at this mass splitting`, r.limit, '', r));
+    if (r.limit != null) {
+      // A number printed in the quote, or one we read between the points of a published line.
+      rows.push(r.kind === 'curve'
+        ? row('read from line', `${r.id}: ${r.variable} of the published line at this mass splitting, interpolated`, r.limit, '', r)
+        : row('published', `${r.id}: limit on ${r.variable}`, r.limit, '', r));
+    }
   }
   for (const h of out.hints) {
     if (h.kind === 'region') {

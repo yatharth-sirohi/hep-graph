@@ -43,6 +43,7 @@ test('the conversions, to the ends of the controls', () => {
   near(end.sin22_14, 0.84, 1e-12);               // 4 * 0.3 * 0.7
   near(end.sin2_24, 3 / 7, 1e-12);               // 0.3 / 0.7
   near(end.sin22_mue, 0.36, 1e-12);
+  near(end.sin22_14 * end.sin2_24, end.sin22_mue, 1e-12);   // arXiv:2002.00301, equation (7)
   near(m.mixings({ ue4: 1e-4, um4: 1e-4 }).sin22_mue, 4e-8, 1e-20);
   // |Um4| = cos(theta14) sin(theta24) and |Ue4| = sin(theta14), back from the angles.
   const t14 = Math.asin(Math.sqrt(0.3)), t24 = Math.asin(Math.sqrt(end.sin2_24));
@@ -115,12 +116,27 @@ test('one experiment left out, and the one that alone closes the door', () => {
   near(without.pg.value, 4.7e-6, 1e-12);                                     // table VII, w/o MINOS(+)
   assert.equal(published().pg, null);
   const door = m.doors(data, panels, m.defaults(data)).find((d) => d.leftOut === 'minos-plus');
-  assert.ok(door.stillExcluding.includes('super-kamiokande'));
+  assert.deepEqual(door.stillExcluding, ['nova', 'super-kamiokande']);     // neither MINOS+ nor the statement
   // At 0.5 eV^2 and |Um4|^2 = 0.0065: above MINOS+ (0.006) and below ANTARES (0.007) and all others.
   const one = at(1e-4, 0.0065, 0.5);
   assert.equal(one.onlyExperiment, 'minos-plus');
   assert.equal(at(1e-4, 0.0065, 0.5, 'minos-plus').summary, 'not excluded');
   assert.equal(at(1e-4, 1e-4, 0.559).summary, 'not excluded');
+  // With only MINOS+'s own line and the combined statement (which needs MINOS+) excluding, MINOS+
+  // alone closes the door; with the statement alone, any of its three would open it.
+  const only = (keep, dm2) => {
+    const few = structuredClone(panels);
+    few.muon.panel.points = few.muon.panel.points.filter((p) => keep.includes(p.id));
+    return m.evaluate(data, few, { ...m.defaults(data), dm2 });
+  };
+  const two = only(['minos-plus-2017-sterile#muon-curve'], 0.559);
+  assert.deepEqual(who(two), ['combined', 'minos-plus']);
+  assert.equal(two.onlyExperiment, 'minos-plus');
+  assert.deepEqual(who(only([], 0.559)), ['combined']);
+  assert.equal(only([], 0.559).onlyExperiment, null);
+  assert.equal(published().onlyExperiment, null);
+  // The paper's "w/o IceCube" keeps DeepCore, the only IceCube line that is judged here.
+  assert.equal(at(0.01, 0.15775, 2, 'icecube').pg, null);
   const slugs = m.experiments(data, panels).map((e) => e.slug);
   for (const s of ['minos-plus', 'bugey', 'katrin', 'opera']) assert.ok(slugs.includes(s), s);
 });
@@ -148,5 +164,11 @@ test('the download holds the inputs, the outputs and every published value with 
     assert.ok(r.quote, r.name);
   }
   assert.equal(find('search', 'minos-plus-2017-sterile#muon-curve')[0].value, 'excludes');
+  // The combined statement never appears without saying that its use here is our reading.
+  assert.match(find('search', 'combined#appearance-allowed-99')[0].value, /^excludes \(our reading/);
+  // A number read between a curve's points is not called published; a printed bound is.
+  assert.equal(find('published', 'minos-plus-2017-sterile#muon-curve: s').length, 0);
+  near(find('read from line', 'minos-plus-2017-sterile#muon-curve')[0].value, 0.0062, 1e-4);
+  assert.equal(find('published', 'super-kamiokande-2014-sterile#muon: limit')[0].value, 0.041);
   assert.equal(find('published', 'excluded at')[0].value, 4.7);
 });
