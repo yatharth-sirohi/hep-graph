@@ -490,10 +490,12 @@ def test_a_limit_result_never_shows_a_bare_number(cards, everything):
     assert seen > 60 and not bare, bare
 
 
-def test_a_limit_shows_the_confidence_level_its_record_states(everything):
-    """A level written in the note or the quote of a limit is in the shown figure too."""
+def test_a_limit_shows_the_confidence_level_its_record_states():
+    """A level written in the note or the quote of a limit is in the shown figure too. Read from
+    the record files: the first-load bundle leaves notes and quotes out."""
+    records = [json.loads(path.read_text(encoding="utf-8")) for path in sorted((DATA / "results").glob("*.json"))]
     stated = re.compile(r"\b9\d(\.\d+)?\s*\\?%|\b9\d percent")
-    silent = [(rid, record["key_value"]["display"]) for rid, record in everything.items()
+    silent = [(record["id"], record["key_value"]["display"]) for record in records
               if record.get("result_type") == "limit" and record.get("key_value")
               and stated.search(f"{record['key_value'].get('note')} {record['key_value'].get('quote')}")
               and not stated.search(record["key_value"]["display"])]
