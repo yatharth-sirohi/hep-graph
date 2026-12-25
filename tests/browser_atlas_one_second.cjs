@@ -97,6 +97,7 @@ const ROUTE = '/atlas/view/one-second';
     // The whole second is one column of the table, not a second one called "Your window".
     const whole = await open('?os2=0');
     assert.equal(await whole.locator('#os-table thead th').count(), 5);
+    assert.match(await whole.locator('.os-stamp').textContent(), /^One second: 1 s/);
   });
 
   await record('the downloaded CSV has the inputs, outputs and published values', async (open) => {
@@ -107,7 +108,7 @@ const ROUTE = '/atlas/view/one-second';
     assert.match(csv, /# Link: \S+\/atlas\/view\/one-second\?os2=kept&os4=60/);
     assert.match(csv, /\r\ninput,pileup,Collisions per bunch crossing,60,/);
     assert.match(csv, /\r\ncomputed,window_kept,Events kept in the window,1,/);
-    assert.equal(csv.split('\r\n').filter((line) => line.startsWith('published,')).length, 15);
+    assert.equal(csv.split('\r\n').filter((line) => line.startsWith('published,')).length, 16);
     const [bib] = await Promise.all([page.waitForEvent('download'), page.locator('#os-bib').click()]);
     assert.match(fs.readFileSync(await bib.path(), 'utf8'), /eprint = \{2305\.16623\}/);
   });

@@ -2219,7 +2219,7 @@ ONE_SECOND_FACTS = {
     'speed_of_light': ('speed', ('m/s',)), 'proton_rest_energy': ('energy', ('MeV',)),
     'turns_per_second': ('frequency', ('Hz',)), 'bunches': ('count', ('',)), 'protons_per_bunch': ('count', ('',)),
     'bunch_spacing': ('time', ('ns',)), 'collisions_per_second': ('rate', ('MHz',)), 'pileup': ('count', ('',)),
-    'atlas_crossing_rate': ('rate', ('MHz',)), 'atlas_l1': ('rate', ('kHz',)), 'atlas_hlt': ('rate', ('kHz',)),
+    'pileup_highest': ('count', ('',)), 'atlas_crossing_rate': ('rate', ('MHz',)), 'atlas_l1': ('rate', ('kHz',)), 'atlas_hlt': ('rate', ('kHz',)),
     'cms_l1': ('rate', ('kHz',)), 'cms_hlt': ('rate', ('kHz',)),
 }
 

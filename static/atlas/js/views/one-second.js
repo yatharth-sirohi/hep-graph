@@ -48,6 +48,9 @@ function styles() {
   });
 }
 
+/** What a window is called: a stop's name, the slider's far end, or the visitor's own. */
+const nameOf = (window_) => STOPS[window_] || (window_ === 0 ? 'One second' : 'Your window');
+
 /** The LHC's outline as the map has it, scaled to exactly the published length, in metres. */
 function ring(atlas, bundle, circumference) {
   const features = new Map((bundle.features || []).map((f) => [f.id, f]));
@@ -166,7 +169,7 @@ export async function mount(ctx) {
       body.replaceChildren();
       const slow = `Slowed ${fmt(w.slow)} times: one second here is ${fmt(w.screenSecondNs)} real nanoseconds.`;
       caption.textContent = slow;
-      body.append(s('text', { class: 'os-stamp', x: 12, y: 18 }, `${STOPS[win] || 'Your window'}: ${fmtTime(w.seconds)} of the machine`),
+      body.append(s('text', { class: 'os-stamp', x: 12, y: 18 }, `${nameOf(win)}: ${fmtTime(w.seconds)} of the machine`),
         s('text', { class: 'os-small', x: 12, y: 36 }, `one second here = ${fmt(w.screenSecondNs)} real ns`));
 
       // ---- the ring
@@ -197,7 +200,7 @@ export async function mount(ctx) {
         s('text', { class: 'os-small os-halo', x: sx, y: sy + (sy > cy ? -14 : 24), 'text-anchor': 'middle' }, EXPERIMENTS[now.exp]));
       const proton = fast ? null : s('circle', { class: 'os-proton', r: 6 });
       if (proton) body.append(proton);
-      body.append(s('text', { class: 'os-small', x: cx, y: cy - 8, 'text-anchor': 'middle' }, fast ? `${fmt(w.turns)} turns:` : 'LHC, 26.7 km'),
+      body.append(s('text', { class: 'os-small', x: cx, y: cy - 8, 'text-anchor': 'middle' }, fast ? `${fmt(w.turns)} turns:` : `LHC, ${fmt(p.circumference / 1000)} km`),
         s('text', { class: 'os-small', x: cx, y: cy + 10, 'text-anchor': 'middle' }, fast ? 'too fast to draw' : `${fmt(w.turns)} turn${w.turns === 1 ? '' : 's'}`),
         s('text', { class: 'os-small', x: cx, y: 390, 'text-anchor': 'middle' }, fast ? 'the whole ring is lit' : now.bunches > DOTS ? `${DOTS} dots per beam stand for ${fmt(now.bunches)} bunches`
           : `one dot for each of the ${now.bunches} bunches of each beam`));
@@ -263,7 +266,7 @@ export async function mount(ctx) {
         cover.dataset.top = String(Y);
         cover.dataset.tall = String(Math.ceil(cells / cols) * size + 4);
       }
-      title.textContent = `${STOPS[win] || 'Your window'}: ${fmtTime(w.seconds)} of the LHC, ${slow.toLowerCase()}`;
+      title.textContent = `${nameOf(win)}: ${fmtTime(w.seconds)} of the LHC, ${slow.toLowerCase()}`;
       desc.textContent = `The ring of the LHC with ${EXPERIMENTS[now.exp]} marked, and ${close ? `one bunch crossing close up with ${fmt(now.pileup)} collisions` : `${fmt(w.crossings)} bunch crossings as squares, ${fmt(w.l1)} past the first trigger level and ${fmt(w.kept)} kept`}. The same numbers are in the table below.`;
       movers = { dots, proton, near, cover, at, turns: w.turns, siteU };
       paint(motion.matches ? 1 : phase);

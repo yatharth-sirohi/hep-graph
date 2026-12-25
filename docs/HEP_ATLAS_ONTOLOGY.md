@@ -986,7 +986,8 @@ layer stops at the two inner end-cap wheels. The named layer must be mirrored
 **A49. The figures of "One second at the LHC" (2026-12-25).**
 `data/atlas/models/one-second.json` has `type: "one_second_facts"`: the sourced
 `facts` the page computes from (circumference, beam energy, speed of light,
-proton rest energy, bunches, protons per bunch, bunch spacing, pile-up, the
+proton rest energy, bunches, protons per bunch, bunch spacing, pile-up (expected
+and the highest reported), the
 first- and high-level trigger rates of ATLAS and CMS, and the published turns
 and collisions per second the page reproduces). Each is a sourced value with a
 quote and a locator; `models.py` checks it with the layer models' rules. It is

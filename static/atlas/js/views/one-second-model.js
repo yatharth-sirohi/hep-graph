@@ -34,6 +34,7 @@ export function published(facts) {
     spacing: v('bunch_spacing') * 1e-9,
     bunches: v('bunches'),
     pileup: v('pileup'),
+    pileupHighest: v('pileup_highest'),
     protons: v('protons_per_bunch'),
     turnsPublished: v('turns_per_second'),
     collisionsPublished: v('collisions_per_second') * 1e6,
@@ -152,8 +153,8 @@ export function warnings(p, s) {
   if (s.bunches > p.bunches * 1.1) {
     out.push(`More than about ${fmt(p.bunches)} bunches is beyond what the page's source gives for the LHC. ${fmt(m.slots)} is every ${fmt(p.spacing * 1e9)} ns place in the ring with no gaps; the real filling needs gaps.`);
   }
-  if (s.pileup > 61) {
-    out.push('A pile-up this high is above what the cited Run 3 papers report. The trigger rates shown do not change with it, as a real trigger’s thresholds would.');
+  if (s.pileup > p.pileupHighest) {
+    out.push(`A pile-up above ${fmt(p.pileupHighest)} is higher than the page’s sources report for Run 3. The trigger rates shown do not change with it, as a real trigger’s thresholds would.`);
   }
   if (s.bunches !== p.bunches || s.pileup !== p.pileup) {
     out.push('The trigger rates stay the published ones when you change the bunches or the pile-up: they are set by what the electronics and computers can take, not worked out from the collisions.');
@@ -186,7 +187,7 @@ const NAMES = {
   circumference: 'Circumference of the LHC', beam_energy: 'Energy of each proton beam', speed_of_light: 'Speed of light in vacuum',
   proton_rest_energy: 'Proton rest energy', turns_per_second: 'Turns per second, as published', bunches: 'Bunches per beam',
   protons_per_bunch: 'Protons per bunch', bunch_spacing: 'Time between bunches', collisions_per_second: 'Collisions per second in ATLAS and CMS, as published',
-  pileup: 'Collisions per bunch crossing (pile-up)', atlas_crossing_rate: 'Bunch crossing rate quoted by ATLAS',
+  pileup: 'Collisions per bunch crossing (pile-up)', pileup_highest: 'Pile-up of one Run 3 fill, the highest the page’s sources report', atlas_crossing_rate: 'Bunch crossing rate quoted by ATLAS',
   atlas_l1: 'ATLAS first-level trigger rate', atlas_hlt: 'ATLAS rate kept (high-level trigger)',
   cms_l1: 'CMS first-level trigger rate', cms_hlt: 'CMS rate kept (high-level trigger)',
 };

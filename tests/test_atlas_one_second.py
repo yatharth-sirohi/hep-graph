@@ -50,6 +50,7 @@ console.log(JSON.stringify({
   junk: m.settings(p, { window: 'soon', bunches: 'many', pileup: '' }),
   few: m.rates(p, at({ bunches: 1 })), fewWarn: m.warnings(p, at({ bunches: 1 })),
   highWarn: m.warnings(p, at({ bunches: 3000, pileup: 150 })), plainWarn: m.warnings(p, d),
+  atHighest: m.warnings(p, at({ pileup: 61 })), overHighest: m.warnings(p, at({ pileup: 62 })),
   slider: [0, 500, 1000].map((v) => m.sliderToLog(p, v)), back: m.logToSlider(p, m.sliderToLog(p, 500)),
   csv, bib: m.bibtexText(facts, sources), cite: m.citationText(facts, sources, { link: 'L', accessed: 'A' }),
   words: [m.fmtTime(25e-9), m.fmtTime(8.8925e-5), m.fmtTime(1), m.fmt(28113625), m.fmt(9371.2), m.fmt(0.2667)],
@@ -127,6 +128,10 @@ def test_the_controls_stay_inside_their_ends(out: dict) -> None:
     assert out["few"]["l1"] == pytest.approx(TURNS) and out["few"]["hlt"] == pytest.approx(3000)
     assert any("few bunches" in w for w in out["fewWarn"])
     assert len(out["highWarn"]) == 3 and out["plainWarn"] == []
+    # the pile-up warning starts above the sourced figure of the data file, not before
+    assert _v("pileup_highest") == 61
+    assert not any("higher than" in w for w in out["atHighest"])
+    assert any("above 61 is higher than" in w for w in out["overHighest"])
     assert out["words"] == ["25 ns", "88.9 µs", "1 s", "28.1 million", "9,371", "0.267"]
 
 
