@@ -385,7 +385,7 @@ export async function getModelIndex() {
  * a reader can act on, never an empty model. */
 export async function getModel(slug) {
   const bundlePath = `models/${slug}.json`;
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || ['index', 'shaft-ride', 'powers-of-ten', 'ride-facts', 'discovery-higgs'].includes(slug)
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || ['index', 'shaft-ride', 'powers-of-ten', 'ride-facts', 'discovery-higgs', 'discovery-z', 'discovery-w'].includes(slug)
       || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
   }
@@ -399,9 +399,10 @@ export async function getShaftRide() {
 }
 
 // ---- watch a discovery grow (views/discovery.js): the toy's inputs and the reported significances
-export async function getDiscovery() {
-  if (!(await isBundleListed('models/discovery-higgs.json'))) throw new Error('this Atlas data has no discovery figures');
-  return fetchJSON('models/discovery-higgs.json');
+export async function getDiscovery(key) {
+  const path = `models/discovery-${key}.json`;
+  if (!(await isBundleListed(path))) throw new Error('this Atlas data has no discovery figures');
+  return fetchJSON(path);
 }
 
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------

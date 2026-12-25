@@ -2165,13 +2165,20 @@ def _ride_facts(record: dict) -> _Reader:
 # Watch a discovery grow (views/discovery.js): the toy's inputs and the reported significances
 # ---------------------------------------------------------------------------
 
-DISCOVERY_SLUG = 'discovery-higgs'
-DISCOVERY_FACTS = {
+DISCOVERY_HIGGS_FACTS = {
     **{f'{name}_{channel}': ('count', ('',)) for name in ('signal', 'zz', 'zjets', 'observed')
        for channel in ('4mu', '2e2mu', '4e')},
     **{f'resolution_{channel}': ('energy', ('GeV',)) for channel in ('4mu', '2e2mu', '2mu2e', '4e')},
     'window_centre': ('energy', ('GeV',)), 'window_half': ('energy', ('GeV',)), 'higgs_mass': ('energy', ('GeV',)),
     'lumi_7tev': ('integrated_luminosity', ('fb^-1',)), 'lumi_8tev': ('integrated_luminosity', ('fb^-1',)),
+}
+_COUNT, _GEV, _NB = ('count', ('',)), ('energy', ('GeV',)), ('integrated_luminosity', ('nb^-1',))
+#: Slug -> the facts its toy is drawn from. The 1983 papers print no significance, so the
+#: stages of "discovery-z" and "discovery-w" hold what they do print (`_discovery_count_stage`).
+DISCOVERIES = {
+    'discovery-higgs': DISCOVERY_HIGGS_FACTS,
+    'discovery-z': {'observed': _COUNT, 'background': _COUNT, 'lumi': _NB, 'peak': _GEV, 'spread': _GEV},
+    'discovery-w': {'signal': _COUNT, 'observed': _COUNT, 'background': _COUNT, 'lumi': _NB, 'peak': _GEV},
 }
 
 
@@ -2179,31 +2186,54 @@ def _is_discovery(record: dict) -> bool:
     return record.get('type') == 'discovery_facts'
 
 
+def _discovery_sigma_stage(reader, stage: dict, n: int) -> None:
+    for key in ('sigma', 'expected'):
+        if (key == 'sigma' or key in stage) and not (_number(stage.get(key)) and stage[key] > 0):
+            reader.error('model-dimension', ('stages', n, key), 'a significance is a positive number')
+    if 'expected' in stage and not _text(stage.get('expected_quote')) and str(stage['expected']) not in stage['quote']:
+        reader.error('model-quote', ('stages', n), 'an `expected` significance needs `expected_quote`')
+    if 'global_sigma' in stage:
+        if not (_number(stage['global_sigma']) and stage['global_sigma'] > 0):
+            reader.error('model-dimension', ('stages', n, 'global_sigma'), 'a significance is a positive number')
+        elif f"{stage['global_sigma']:g}" not in _text(stage.get('global_quote')):
+            reader.error('model-quote', ('stages', n), 'a `global_sigma` needs a `global_quote` that holds it')
+
+
+def _discovery_count_stage(reader, stage: dict, n: int) -> None:
+    """A report of a handful of events: the count, the data, the background and the result as
+    printed, each with its quote, and one measured value for every event."""
+    events, values = stage.get('events'), stage.get('values')
+    if not (isinstance(events, int) and not isinstance(events, bool) and events > 0) \
+            or not (_number(stage.get('lumi')) and stage['lumi'] > 0):
+        reader.error('model-dimension', ('stages', n), '`events` and `lumi` are positive numbers')
+    elif not (isinstance(values, list) and len(values) == events and all(_number(v) and v > 0 for v in values)):
+        reader.error('model-dimension', ('stages', n, 'values'), '`values` holds one positive number for each event')
+    if 'sigma' in stage:
+        reader.error('model-type', ('stages', n, 'sigma'), 'these papers print no significance')
+    for key in ('lumi_quote', 'background', 'background_quote', 'result', 'result_quote',
+                'values_label', 'values_quote', 'values_locator'):
+        if not _text(stage.get(key)):
+            reader.error('model-quote', ('stages', n, key), f'a count report needs `{key}`')
+
+
 def _discovery(record: dict) -> _Reader:
-    """The findings about `discovery-higgs.json`, in a reader that reads no detector."""
+    """The findings about a `discovery_facts` file, in a reader that reads no detector."""
     reader = _Reader.__new__(_Reader)
     reader.problems, reader.sourced = [], []
-    facts, stages = record.get('facts'), record.get('stages')
-    if record.get('schema') != SCHEMA or record.get('slug') != DISCOVERY_SLUG \
-            or not isinstance(facts, dict) or set(facts) != set(DISCOVERY_FACTS) or not isinstance(stages, list) or not stages:
-        reader.error('model-type', (), 'the discovery file needs `schema`, `slug` "discovery-higgs", `stages` and `facts` '
-                     + ', '.join(DISCOVERY_FACTS))
+    facts, stages, slug = record.get('facts'), record.get('stages'), record.get('slug')
+    needed = DISCOVERIES.get(slug)
+    if record.get('schema') != SCHEMA or needed is None \
+            or not isinstance(facts, dict) or set(facts) != set(needed) or not isinstance(stages, list) or not stages:
+        reader.error('model-type', (), 'a discovery file needs `schema`, a `slug` of ' + ', '.join(DISCOVERIES)
+                     + ', `stages` and `facts`' + (' ' + ', '.join(needed) if needed else ''))
         return reader
-    for key, (dimension, units) in DISCOVERY_FACTS.items():
+    for key, (dimension, units) in needed.items():
         reader.value(facts[key], ('facts', key), dimension, units)
+    check_stage = _discovery_sigma_stage if slug == 'discovery-higgs' else _discovery_count_stage
     for n, stage in enumerate(stages):
         if not reader.cited(stage, ('stages', n)):
             continue
-        for key in ('sigma', 'expected'):
-            if (key == 'sigma' or key in stage) and not (_number(stage.get(key)) and stage[key] > 0):
-                reader.error('model-dimension', ('stages', n, key), 'a significance is a positive number')
-        if 'expected' in stage and not _text(stage.get('expected_quote')) and str(stage['expected']) not in stage['quote']:
-            reader.error('model-quote', ('stages', n), 'an `expected` significance needs `expected_quote`')
-        if 'global_sigma' in stage:
-            if not (_number(stage['global_sigma']) and stage['global_sigma'] > 0):
-                reader.error('model-dimension', ('stages', n, 'global_sigma'), 'a significance is a positive number')
-            elif f"{stage['global_sigma']:g}" not in _text(stage.get('global_quote')):
-                reader.error('model-quote', ('stages', n), 'a `global_sigma` needs a `global_quote` that holds it')
+        check_stage(reader, stage, n)
         if not all(_text(stage.get(key)) for key in ('id', 'experiment', 'what', 'when')):
             reader.error('model-type', ('stages', n), 'a stage needs `id`, `experiment`, `what` and `when`')
     return reader

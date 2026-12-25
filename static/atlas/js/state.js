@@ -92,16 +92,17 @@ function writeFire(params, fire) {
 // ---- shaft ride (views/shaft.js): `sd`, the depth in whole m.w.e. -------------
 const onShaft = (entity) => entity?.type === 'view' && /^shaft(\/|$)/.test(String(entity.slug));
 const shaftDepth = (value) => (/^\d{1,5}$/.test(String(value ?? '')) ? Number(value) : null);
-// ---- watch a discovery grow (views/discovery.js): `ds` the seed, `df` the data in fb^-1, `dh=0` no Higgs.
+// ---- watch a discovery grow (views/discovery.js): `ds` the seed, `df` the data (fb^-1 for the Higgs,
+// nb^-1 for the W and Z), `dh=0` the signal switched off.
 // (`dl` is a key of "design a detector" below: no key belongs to two pages.)
-const onDiscovery = (entity) => entity?.type === 'view' && String(entity.slug) === 'discovery/higgs';
+const onDiscovery = (entity) => entity?.type === 'view' && /^discovery\/(higgs|z|w)$/.test(String(entity.slug));
 function parseDiscovery(params) {
   if (!params.has('ds') && !params.has('df') && !params.has('dh')) return null;
   const seed = Number(params.get('ds'));
   const lumi = parseFloat(params.get('df'));
   return {
     seed: Number.isInteger(seed) && seed >= 1 && seed <= 999999 ? seed : null,
-    lumi: Number.isFinite(lumi) ? Math.round(Math.min(100, Math.max(0, lumi)) * 10) / 10 : null,
+    lumi: Number.isFinite(lumi) ? Math.round(Math.min(400, Math.max(0, lumi)) * 10) / 10 : null,
     higgs: params.get('dh') !== '0',
   };
 }
@@ -390,6 +391,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onPowers(current.entity)) current.powersPt = null;
   if ('entity' in patch && !('designView' in patch) && previousEntity?.slug !== current.entity?.slug) current.designView = null;
   if (!onDiscovery(current.entity)) current.discovery = null;
+  if ('entity' in patch && !('discovery' in patch) && previousEntity?.slug !== current.entity?.slug) current.discovery = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   const url = buildURL(current);

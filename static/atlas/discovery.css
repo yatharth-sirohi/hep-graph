@@ -65,3 +65,17 @@
   #dc-reported th, #dc-reported td { border: 0; padding: 1px 0; }
   #dc-reported td::before { content: attr(data-label) ": "; color: var(--muted); }
 }
+.dc-cases { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.dc-cases a { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.dc-cases a[aria-current="page"] { border-color: var(--teal); box-shadow: inset 0 -3px 0 var(--teal); font-weight: 700; }
+.dc-enough h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+.dc-enough p { margin: 0 0 var(--space-2); max-width: 75ch; }
+.dc-real h4 { margin: var(--space-3) 0 var(--space-1); }
+.dc-events { max-width: 560px; }
+.dc-real-dot { fill: var(--amber); }
+@media (max-width: 600px) {
+  .dc-page > .dc-cases { order: -1; flex-wrap: nowrap; }
+  .dc-cases a { flex: 1 1 0; text-align: center; font-size: var(--text-xs); padding-inline: 4px; }
+  #dc-enough th, #dc-enough td { padding: 6px 3px; font-size: var(--text-xs); }
+  #dc-enough thead th { overflow-wrap: anywhere; }
+}

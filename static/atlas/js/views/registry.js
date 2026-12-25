@@ -230,16 +230,25 @@ export const VIEWS = {
     load: () => import('./powers.js'),
     readsYear: false,
   },
-  // ---- watch a discovery grow: /atlas/view/discovery/higgs (views/discovery.js)
+  // ---- watch a discovery grow: /atlas/view/discovery/{higgs,z,w} (views/discovery.js)
   discovery: {
     title: 'Watch a discovery grow',
     load: () => import('./discovery.js'),
-    pageTitle: (arg) => (arg === 'higgs' ? 'Watch a discovery grow: the Higgs boson' : null),
+    pageTitle: (arg) => ({ higgs: 'Watch a discovery grow: the Higgs boson', z: 'Watch a discovery grow: the Z boson',
+      w: 'Watch a discovery grow: the W boson' })[arg] ?? null,
     readsYear: false,
     searchEntries: () => [{
       type: 'view', id: 'view:discovery/higgs', name: 'Watch a discovery grow',
       aliases: ['five sigma', 'why five sigma takes data', 'Higgs bump histogram'],
       subtitle: 'Made-up events fill a histogram until the bump appears',
+    }, {
+      type: 'view', id: 'view:discovery/z', name: 'Watch the Z boson discovery grow',
+      aliases: ['Z boson discovery 1983', 'UA1 UA2 Z events'],
+      subtitle: 'Eight electron pairs and almost no background',
+    }, {
+      type: 'view', id: 'view:discovery/w', name: 'Watch the W boson discovery grow',
+      aliases: ['W boson discovery 1983', 'UA1 UA2 W events'],
+      subtitle: 'Single electrons with missing energy',
     }],
   },
   // ---- ride the beam (ride.js): a proton through CERN's chain (`ride/lhc`), or a neutrino
