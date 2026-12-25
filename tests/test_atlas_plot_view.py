@@ -112,21 +112,16 @@ def made_bundle():
          "points": plane, "not_drawn": []}]}
 
 
-@pytest.fixture(scope="module")
-def shipped() -> dict:
-    """Every plot of data/atlas, drafts too, as the loader hands it to the page."""
-    atlas = load.load_atlas(ROOT / "data" / "atlas")
-    ctx = validate._Context(atlas=atlas, build_date=dt.date(2026, 12, 22), raw=validate._RawIndex(),
-                            selection="2026-12")
-    built = plots.build_bundles(ctx, drafts=True)
+def together(files) -> dict:
+    """The files of each plot as one bundle, as the loader hands them to the page."""
     found = {}
-    for path, bundle in built.items():
+    for path, bundle in files.items():
         if "panels" not in bundle:
             continue
         panels, papers = [], dict(bundle["papers"])
         for one in bundle["panels"]:
             if "bundle" in one:
-                part = built[one["bundle"]]
+                part = files[one["bundle"]]
                 papers.update(part["papers"])
                 one = part["panel"]
             panels.append(one)
@@ -135,13 +130,69 @@ def shipped() -> dict:
 
 
 @pytest.fixture(scope="module")
+def context():
+    atlas = load.load_atlas(ROOT / "data" / "atlas")
+    return validate._Context(atlas=atlas, build_date=dt.date(2026, 12, 22), raw=validate._RawIndex(),
+                             selection="2026-12")
+
+
+@pytest.fixture(scope="module")
+def written(context) -> dict:
+    """Every plot of data/atlas, drafts too, as its files are written."""
+    return together(plots.build_bundles(context, drafts=True))
+
+
+@pytest.fixture(scope="module")
+def shipped(context) -> dict:
+    """The same with the fields that the page fills in."""
+    return together({path: plots.unpack(b) if "papers" in b else b
+                     for path, b in plots.build_bundles(context, drafts=True).items()})
+
+
+@pytest.fixture(scope="module")
 def made() -> dict:
     return run(SCRIPT, [str(VIEWS)], json.dumps({"made": made_bundle()}))
 
 
 @pytest.fixture(scope="module")
-def real(shipped) -> dict:
-    return run(SCRIPT, [str(VIEWS)], json.dumps(shipped))
+def real(written) -> dict:
+    return run(SCRIPT, [str(VIEWS)], json.dumps(written))
+
+
+# Every other thing plot.js and plot-topic.js show of a mark, a row or a paper.
+SHOWN = r"""
+import fs from 'node:fs';
+const model = await import(`${process.argv[1]}/plot-model.js`);
+const out = {};
+for (const [name, bundle] of Object.entries(JSON.parse(fs.readFileSync(0, 'utf8')))) {
+  for (const { id } of bundle.panels) {
+    const m = model.buildModel(bundle, id);
+    const row = ({ point: p, paper, ...entry }) => ({
+      id: p.id, from: p.from, key: p.key, unit: p.unit, sources: p.sources, confidence: p.confidence, quote: p.quote,
+      locator: p.locator, note: p.note, definition: p.definition, whyNot: p.why_not, written: p.as_written, table: p.table,
+      quantity: p.quantity, later: p.superseded_by || null, conversion: model.conversionText(p, m.panel),
+      model: model.modelNote(p), name: entry.name, fullName: entry.fullName, date: entry.date, series: entry.series,
+      superseded: entry.superseded, paper: paper.paper, experiment: [paper.experiment_id || null, paper.experiment_text],
+      result: paper.result_id || null, from_sources: paper.sources.map(({ id, title, url }) => ({ id, title, url })),
+    });
+    const hidden = ({ note, definition, ...rest }) => rest;
+    out[`${name}/${id}`] = [m.items.map(row), m.notDrawn.map(row).map(hidden)];
+  }
+}
+console.log(JSON.stringify(out));
+"""
+
+
+def test_the_page_reads_the_same_from_the_written_files_as_from_the_records(context, written, real):
+    """The build leaves out what the page never reads or can fill in (plots.py `pack`): the marks,
+    the words, the CSV, the citations and the sources are those of the whole records."""
+    whole = {}
+    for slug, plot in context.atlas.plots.items():
+        whole.update(plots._files(plots._bundle(context.atlas, slug, plot)))
+    whole = together(whole)
+    assert len(json.dumps(written)) < 0.75 * len(json.dumps(whole))       # the written files are the lean ones
+    assert run(SCRIPT, [str(VIEWS)], json.dumps(whole)) == real
+    assert run(SHOWN, [str(VIEWS)], json.dumps(whole)) == run(SHOWN, [str(VIEWS)], json.dumps(written))
 
 
 def marks(panel, key):

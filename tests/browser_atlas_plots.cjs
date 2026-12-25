@@ -15,34 +15,36 @@ const base = process.env.HEP_URL || "http://127.0.0.1:8790";
 const ROOT = path.join(__dirname, "..");
 const SIZES = { desktop: { width: 1440, height: 900 }, phone: { width: 390, height: 844 } };
 
-const built = JSON.parse(execFileSync(process.env.PYTHON || "python", ["-c", `
+// `built`: the files as the build writes them. `whole`: with the fields the page fills in.
+const [built, whole] = JSON.parse(execFileSync(process.env.PYTHON || "python", ["-c", `
 import datetime as dt, json
 from hepgraph.atlas import load, plots, validate
 atlas = load.load_atlas(load.DATA_DIR)
 ctx = validate._Context(atlas=atlas, build_date=dt.date(2026, 12, 22), raw=validate._RawIndex(), selection="2026-12")
-print(json.dumps(plots.build_bundles(ctx, drafts=True)))
+built = plots.build_bundles(ctx, drafts=True)
+print(json.dumps([built, {path: plots.unpack(b) if "papers" in b else b for path, b in built.items()}]))
 `], { cwd: ROOT, maxBuffer: 1 << 28 }).toString());
 
 // A test-only upper limit, so that an arrow that points down is on a page whatever is researched.
-{
-  const half = built["plots/double-beta-decay.json"];
+for (const files of [built, whole]) {
+  const half = whole["plots/double-beta-decay.json"];
   const point = half.panels[0].points[0];
-  const mass = built["plots/neutrino-mass--direct.json"];
+  const mass = files["plots/neutrino-mass--direct.json"];
   if (!mass.panel.points.length) {
-    mass.panel.points.push({ ...point, panel: "direct", series: mass.panel.series[0].id, side: "upper", value: 0.45, as_written: "0.45", unit: "eV" });
+    mass.panel.points.push({ ...point, series: mass.panel.series[0].id, side: "upper", value: 0.45, as_written: "0.45", unit: "eV" });
     mass.papers[point.from] = half.papers[point.from];
-    built["plots/neutrino-mass.json"].panels.find((p) => p.id === "direct").counts.points = 1;
+    files["plots/neutrino-mass.json"].panels.find((p) => p.id === "direct").counts.points = 1;
   }
 }
-for (const bundle of Object.values(built)) bundle.version = "test";
+for (const files of [built, whole]) for (const bundle of Object.values(files)) bundle.version = "test";
 
-/** Each plot as the loader hands it to the page: `{ slug: { panels: [...], papers } }`. */
-const PLOTS = Object.fromEntries(Object.values(built).filter((b) => b.panels).map((bundle) => {
+/** Each plot put together, with the fields the page fills in: `{ slug: { panels: [...], papers } }`. */
+const PLOTS = Object.fromEntries(Object.values(whole).filter((b) => b.panels).map((bundle) => {
   const papers = { ...bundle.papers };
   const panels = bundle.panels.map((panel) => {
     if (!panel.bundle) return panel;
-    Object.assign(papers, built[panel.bundle].papers);
-    return built[panel.bundle].panel;
+    Object.assign(papers, whole[panel.bundle].papers);
+    return whole[panel.bundle].panel;
   });
   return [bundle.plot, { ...bundle, panels, papers }];
 }));
