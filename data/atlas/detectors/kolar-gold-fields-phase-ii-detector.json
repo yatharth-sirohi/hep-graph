@@ -62,7 +62,8 @@
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
-    "src:kgf-hep-ex0008074"
+    "src:kgf-hep-ex0008074",
+    "src:kolar-gold-fields-phase-ii-detector-icrc1985"
   ],
   "specs": {
     "depth": {
@@ -80,6 +81,36 @@
       "value": 6045,
       "verified_at": "2026-10-26"
     },
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "6 m",
+      "locator": "ICRC 1985 paper HE 6.2-4, description of the detector (page 265)",
+      "note": "Design figures printed in 1985, before Phase II started operating; the same passage gives 375 tons of iron, while the record follows arXiv:hep-ex/0008074 (260 tons in all).",
+      "quote": "over an area of 6m X 6m and height 6m",
+      "sources": [
+        "src:kolar-gold-fields-phase-ii-detector-icrc1985"
+      ],
+      "unit": "m",
+      "value": 6,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "6 m",
+      "locator": "ICRC 1985 paper HE 6.2-4, description of the detector (page 265)",
+      "note": "Design figures printed in 1985, before Phase II started operating; the same passage gives 375 tons of iron, while the record follows arXiv:hep-ex/0008074 (260 tons in all).",
+      "quote": "over an area of 6m X 6m and height 6m",
+      "sources": [
+        "src:kolar-gold-fields-phase-ii-detector-icrc1985"
+      ],
+      "unit": "m",
+      "value": 6,
+      "verified_at": "2026-12-22"
+    },
     "total_mass": {
       "approx": false,
       "confidence": "verified",
@@ -94,6 +125,21 @@
       "unit": "t",
       "value": 260,
       "verified_at": "2026-10-26"
+    },
+    "width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "6 m",
+      "locator": "ICRC 1985 paper HE 6.2-4, description of the detector (page 265)",
+      "note": "Design figures printed in 1985, before Phase II started operating; the same passage gives 375 tons of iron, while the record follows arXiv:hep-ex/0008074 (260 tons in all).",
+      "quote": "over an area of 6m X 6m and height 6m",
+      "sources": [
+        "src:kolar-gold-fields-phase-ii-detector-icrc1985"
+      ],
+      "unit": "m",
+      "value": 6,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",

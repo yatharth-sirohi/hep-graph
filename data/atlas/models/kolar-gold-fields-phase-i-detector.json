@@ -1,0 +1,75 @@
+{
+  "configuration": {
+    "sources": [
+      "src:kolar-gold-fields-phase-i-detector-icrc1985"
+    ],
+    "text": "The Phase I detector, which started observing at the end of 1980, with the size its collaboration printed in 1985."
+  },
+  "detector_id": "detector:kolar-gold-fields-phase-i-detector",
+  "draws": "whole",
+  "envelope": {
+    "dims": {
+      "height": {
+        "from_spec": "height"
+      },
+      "length": {
+        "from_spec": "length"
+      },
+      "width": {
+        "from_spec": "width"
+      }
+    },
+    "shape": "box"
+  },
+  "field": [],
+  "frame": {
+    "origin": "The middle of the detector"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "34",
+          "locator": "section II, Experimental Details",
+          "note": "",
+          "quote": "There were total 34 layers with a total weight of the detector about 140 tons.",
+          "sources": [
+            "src:kgf-hep-ex0008074"
+          ],
+          "unit": "",
+          "value": 34,
+          "verified_at": "2026-12-22"
+        },
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "tracker",
+      "name": "Counter and iron layers",
+      "role": "tracker",
+      "shape": "plane_stack",
+      "what": "34 horizontal layers of gas-filled iron counters with iron plates between them; charged particles leave tracks as they cross."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Single counters",
+      "reason": "Each layer is drawn as one flat plane; the counters in it are not drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "kolar-gold-fields-phase-i-detector",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

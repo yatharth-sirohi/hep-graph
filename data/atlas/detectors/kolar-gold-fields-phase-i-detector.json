@@ -62,7 +62,8 @@
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
-    "src:kgf-hep-ex0008074"
+    "src:kgf-hep-ex0008074",
+    "src:kolar-gold-fields-phase-i-detector-icrc1985"
   ],
   "specs": {
     "depth": {
@@ -80,6 +81,36 @@
       "value": 7000,
       "verified_at": "2026-10-26"
     },
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "3.7 m",
+      "locator": "ICRC 1985 paper HE 6.1-6, section 1 (Introduction)",
+      "note": "The paper prints the size as 4m x 6m x 3.7m without naming the axes; 4 m x 6 m is the floor area in arXiv:hep-ex/0008074, so 3.7 m is taken as the height.",
+      "quote": "size 4m x 6m x 3.7m",
+      "sources": [
+        "src:kolar-gold-fields-phase-i-detector-icrc1985"
+      ],
+      "unit": "m",
+      "value": 3.7,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "6 m",
+      "locator": "ICRC 1985 paper HE 6.1-6, section 1 (Introduction)",
+      "note": "The paper prints the size as 4m x 6m x 3.7m without naming the axes; 4 m x 6 m is the floor area in arXiv:hep-ex/0008074, so 3.7 m is taken as the height.",
+      "quote": "size 4m x 6m x 3.7m",
+      "sources": [
+        "src:kolar-gold-fields-phase-i-detector-icrc1985"
+      ],
+      "unit": "m",
+      "value": 6,
+      "verified_at": "2026-12-22"
+    },
     "total_mass": {
       "approx": false,
       "confidence": "verified",
@@ -94,6 +125,21 @@
       "unit": "t",
       "value": 140,
       "verified_at": "2026-10-26"
+    },
+    "width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "4 m",
+      "locator": "ICRC 1985 paper HE 6.1-6, section 1 (Introduction)",
+      "note": "The paper prints the size as 4m x 6m x 3.7m without naming the axes; 4 m x 6 m is the floor area in arXiv:hep-ex/0008074, so 3.7 m is taken as the height.",
+      "quote": "size 4m x 6m x 3.7m",
+      "sources": [
+        "src:kolar-gold-fields-phase-i-detector-icrc1985"
+      ],
+      "unit": "m",
+      "value": 4,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",

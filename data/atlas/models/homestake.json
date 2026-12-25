@@ -1,0 +1,103 @@
+{
+  "configuration": {
+    "sources": [
+      "src:homestake-bnl-nobel-2002"
+    ],
+    "text": "The single tank of perchloroethylene that Raymond Davis Jr. ran in the Homestake mine."
+  },
+  "detector_id": "detector:homestake",
+  "draws": "whole",
+  "envelope": {
+    "axis": "z",
+    "dims": {
+      "d_out": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "20 ft",
+        "locator": "Brookhaven history page on the 2002 Nobel Prize, paragraph on Davis's experiment",
+        "note": "The tank, which lies on its side and is the whole detector.",
+        "quote": "The Homestake mine tank, 20 feet in diameter and 48 feet long, held 100,000 gallons of perchloroethylene",
+        "sources": [
+          "src:homestake-bnl-nobel-2002"
+        ],
+        "unit": "ft",
+        "value": 20,
+        "verified_at": "2026-12-22"
+      },
+      "length": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "48 ft",
+        "locator": "Brookhaven history page on the 2002 Nobel Prize, paragraph on Davis's experiment",
+        "note": "Length of the horizontal tank.",
+        "quote": "The Homestake mine tank, 20 feet in diameter and 48 feet long, held 100,000 gallons of perchloroethylene",
+        "sources": [
+          "src:homestake-bnl-nobel-2002"
+        ],
+        "unit": "ft",
+        "value": 48,
+        "verified_at": "2026-12-22"
+      }
+    },
+    "shape": "tube"
+  },
+  "field": [],
+  "frame": {
+    "origin": "The middle of the tank"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "20 ft",
+          "locator": "Brookhaven history page on the 2002 Nobel Prize, paragraph on Davis's experiment",
+          "note": "The tank, which lies on its side and is the whole detector.",
+          "quote": "The Homestake mine tank, 20 feet in diameter and 48 feet long, held 100,000 gallons of perchloroethylene",
+          "sources": [
+            "src:homestake-bnl-nobel-2002"
+          ],
+          "unit": "ft",
+          "value": 20,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "48 ft",
+          "locator": "Brookhaven history page on the 2002 Nobel Prize, paragraph on Davis's experiment",
+          "note": "Length of the horizontal tank.",
+          "quote": "The Homestake mine tank, 20 feet in diameter and 48 feet long, held 100,000 gallons of perchloroethylene",
+          "sources": [
+            "src:homestake-bnl-nobel-2002"
+          ],
+          "unit": "ft",
+          "value": 48,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "tank",
+      "name": "Perchloroethylene tank",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "Holds the dry-cleaning fluid in which neutrinos turn chlorine into argon; the argon is washed out and counted chemically, so there are no light sensors."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Argon extraction and counters",
+      "reason": "The gas handling and the counters that count argon atoms stood apart from the tank; no sizes are read here."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "homestake",
+  "template": "water-tank",
+  "type": "detector_model"
+}
