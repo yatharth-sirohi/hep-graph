@@ -653,7 +653,7 @@ UNITS: dict[str, tuple[str, ...]] = {
     'mass_energy': ('eV/c^2', 'keV/c^2', 'MeV/c^2', 'GeV/c^2', 'TeV/c^2'),
     'power': ('W', 'kW', 'MW', 'GW'),
     'luminosity': ('cm^-2 s^-1', 'nb^-1 s^-1', 'Hz/nb'),
-    'integrated_luminosity': ('pb^-1', 'fb^-1', 'ab^-1'),
+    'integrated_luminosity': ('nb^-1', 'pb^-1', 'fb^-1', 'ab^-1'),
     'cross_section': ('cm^2', 'b', 'mb', 'µb', 'nb', 'pb', 'fb', 'zb'),
     'magnetic_field': ('T', 'mT', 'G'),
     'electric_field': ('V/cm', 'kV/cm', 'kV/m'),
@@ -687,7 +687,7 @@ UNIT_SCALE: dict[str, dict[str, float]] = {
     'power': {'W': 1.0, 'kW': 1e3, 'MW': 1e6, 'GW': 1e9},
     # Base cm^-2 s^-1; 1 nb^-1 s^-1 = 1e33 cm^-2 s^-1 (1 nb = 1e-33 cm^2).
     'luminosity': {'cm^-2 s^-1': 1.0, 'nb^-1 s^-1': 1e33, 'Hz/nb': 1e33},
-    'integrated_luminosity': {'pb^-1': 1.0, 'fb^-1': 1e3, 'ab^-1': 1e6},
+    'integrated_luminosity': {'nb^-1': 1e-3, 'pb^-1': 1.0, 'fb^-1': 1e3, 'ab^-1': 1e6},
     'cross_section': {'cm^2': 1.0, 'b': 1e-24, 'mb': 1e-27, 'µb': 1e-30,
                       'nb': 1e-33, 'pb': 1e-36, 'fb': 1e-39, 'zb': 1e-45},
     'magnetic_field': {'T': 1.0, 'mT': 1e-3, 'G': 1e-4},

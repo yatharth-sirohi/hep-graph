@@ -108,6 +108,10 @@ VIEW_PAGES = {
     'view/frontier': ('Today’s best, and what comes next',
                       'For double-beta decay, muon-to-electron conversion, dark matter and neutrino oscillation: the best '
                       'result today, the goals stated for the next experiments and the factor between them.'),
+    'view/discovery/z': ('Watch a discovery grow: the Z boson',
+                         'The 1983 discovery: a handful of events on almost no background, made-up and as published.'),
+    'view/discovery/w': ('Watch a discovery grow: the W boson',
+                         'The 1983 discovery: single electrons with missing energy, made-up and as published.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
     **{f'view/agree/{path}': (f'Do these measurements agree? {what}',  # the words of the plot's record, as registry.js
