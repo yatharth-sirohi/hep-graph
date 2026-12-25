@@ -101,7 +101,26 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Highest ion beam energy per nucleon",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "200 GeV",
+        "locator": "slides, HELIOS beam times",
+        "note": "",
+        "quote": "Beam times: first 16O 1986 first 32S 1987 last 32S 1992 Energies 60 and 200 AGeV",
+        "sources": [
+          "src:hadron2-specht-sps-heavy-ion-roots-slides-2014"
+        ],
+        "unit": "GeV",
+        "value": 200,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "heavy_ion",
   "lineage": [],
   "links": {

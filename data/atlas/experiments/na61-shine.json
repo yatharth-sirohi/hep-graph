@@ -104,7 +104,27 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Ion beam momentum per nucleon",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "13–158 GeV/c",
+        "locator": "beam section",
+        "max": 158,
+        "min": 13,
+        "note": "Momenta, filed under energy.",
+        "quote": "attenuated primary Pb82+ ion beams in the range from 13A GeV/c to 158A GeV/c",
+        "sources": [
+          "src:hadron2-na61-shine-facility-jinst-arxiv-2014"
+        ],
+        "unit": "GeV",
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "heavy_ion",
   "lineage": [
     {

@@ -80,7 +80,44 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Indium beam energy per nucleon",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "158 GeV",
+        "locator": "abstract",
+        "note": "",
+        "quote": "data taken in 2003 with a 158 AGeV indium beam",
+        "sources": [
+          "src:hadron2-na60-rho-spectral-function-arxiv-2006"
+        ],
+        "unit": "GeV",
+        "value": 158,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "label": "Muon pairs in the low-mass analysis",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "count",
+        "display": "360,000",
+        "locator": "abstract",
+        "note": "",
+        "quote": "The unprecedented sample size of 360 000 dimuons and the good mass resolution of about 2%",
+        "sources": [
+          "src:hadron2-na60-rho-spectral-function-arxiv-2006"
+        ],
+        "unit": "",
+        "value": 360000,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "heavy_ion",
   "lineage": [
     {

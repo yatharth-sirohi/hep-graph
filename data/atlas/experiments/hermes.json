@@ -105,7 +105,26 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Beam energy",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "27.5 GeV",
+        "locator": "HERMES section",
+        "note": "",
+        "quote": "which provided electron or positron beams of typically 40 mA and with an energy of 27.5 GeV",
+        "sources": [
+          "src:aidala-spin-structure-rmp-2013"
+        ],
+        "unit": "GeV",
+        "value": 27.5,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "hadron_structure",
   "lineage": [],
   "links": {

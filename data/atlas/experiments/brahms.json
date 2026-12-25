@@ -81,7 +81,26 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Top RHIC gold beam energy per nucleon",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "100 GeV",
+        "locator": "spectrometer acceptance section",
+        "note": "",
+        "quote": "at the maximum RHIC collision energy of 100 GeV/u Au+Au",
+        "sources": [
+          "src:brahms-experiment-nim-2003"
+        ],
+        "unit": "GeV",
+        "value": 100,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "heavy_ion",
   "lineage": [],
   "links": {
@@ -112,7 +131,8 @@
   "sources": [
     "src:hadron2-phobos-brahms-bnl-detectors-page",
     "src:hadron2-brahms-white-paper-arxiv-2004",
-    "src:heavy-ions-rhic-final-collisions-2026"
+    "src:heavy-ions-rhic-final-collisions-2026",
+    "src:brahms-experiment-nim-2003"
   ],
   "status": "completed",
   "summary": {

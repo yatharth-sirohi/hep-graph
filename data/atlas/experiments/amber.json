@@ -117,7 +117,26 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Beam momentum (p + He-4 run)",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "190 GeV/c",
+        "locator": "abstract",
+        "note": "A momentum, filed under energy.",
+        "quote": "in $\\mathrm{p}-^4\\mathrm{He}$ collisions at a beam momentum of $190\\,\\mathrm{GeV}/c$ ($\\sqrt{s}=18.9\\,\\mathrm{GeV}$)",
+        "sources": [
+          "src:amber-antiproton-yields-phe-2026"
+        ],
+        "unit": "GeV",
+        "value": 190,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "hadron_structure",
   "lineage": [
     {
@@ -168,7 +187,8 @@
   "sources": [
     "src:hadron2-amber-cern-experiment-page",
     "src:hadron2-amber-letter-of-intent-arxiv-2018",
-    "src:hadron2-amber-web-page"
+    "src:hadron2-amber-web-page",
+    "src:amber-antiproton-yields-phe-2026"
   ],
   "status": "shutdown",
   "summary": {

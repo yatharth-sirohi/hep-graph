@@ -81,7 +81,44 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Solenoid field",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "magnetic_field",
+        "display": "1.3 T",
+        "locator": "section 'CELLO'",
+        "note": "",
+        "quote": "1.3 Tesla superconducting thin",
+        "sources": [
+          "src:argus-lbl-major-detectors-1985"
+        ],
+        "unit": "T",
+        "value": 1.3,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "label": "PETRA beam energy, highest",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "23.39 GeV",
+        "locator": "Timeline of the e+ e- storage ring PETRA",
+        "note": "",
+        "quote": "maximum Eb of 23.390 GeV",
+        "sources": [
+          "src:colliders2-jade-history-bethke-wagner"
+        ],
+        "unit": "GeV",
+        "value": 23.39,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "collider",
   "lineage": [],
   "links": {
@@ -97,7 +134,8 @@
   "sources": [
     "src:colliders2-jade-history-bethke-wagner",
     "src:colliders2-cello-detector-physica-scripta-1981",
-    "src:colliders2-ziemann-german-beams"
+    "src:colliders2-ziemann-german-beams",
+    "src:argus-lbl-major-detectors-1985"
   ],
   "status": "completed",
   "summary": {

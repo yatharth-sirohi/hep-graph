@@ -95,7 +95,44 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Lead beam energy per nucleon, up to",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "158 GeV",
+        "locator": "abstract",
+        "note": "",
+        "quote": "central Pb+Pb collisions at 40, 80 and 158 AGeV are presented",
+        "sources": [
+          "src:hadron2-na49-energy-dependence-arxiv-2002"
+        ],
+        "unit": "GeV",
+        "value": 158,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "label": "Lowest energy of the scan, per nucleon",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "20 GeV",
+        "locator": "NA49 section",
+        "note": "",
+        "quote": "two additional runs: one at 30A GeV (seven days) and another at 20A GeV (seven days).",
+        "sources": [
+          "src:hadron2-sps-h2-review-gazdzicki-arxiv-2026"
+        ],
+        "unit": "GeV",
+        "value": 20,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "heavy_ion",
   "lineage": [
     {
@@ -138,7 +175,8 @@
   "sources": [
     "src:hadron2-sps-first-signals-review-arxiv-2026",
     "src:hadron2-sps-h2-review-gazdzicki-arxiv-2026",
-    "src:hadron2-sps-heavy-ion-review-schukraft-stock-arxiv-2015"
+    "src:hadron2-sps-heavy-ion-review-schukraft-stock-arxiv-2015",
+    "src:hadron2-na49-energy-dependence-arxiv-2002"
   ],
   "status": "completed",
   "summary": {

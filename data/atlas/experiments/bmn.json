@@ -68,7 +68,27 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Beam kinetic energy per nucleon, light ions",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "1–6 GeV",
+        "locator": "BM@N spectrometer paper, introduction",
+        "max": 6,
+        "min": 1,
+        "note": "",
+        "quote": "with kinetic energy in the range from 1 to 6 AGeV for light ions",
+        "sources": [
+          "src:hadron2-bmn-spectrometer-arxiv-2023"
+        ],
+        "unit": "GeV",
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "heavy_ion",
   "lineage": [],
   "links": {

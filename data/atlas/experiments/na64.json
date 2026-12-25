@@ -103,7 +103,27 @@
       "verified_at": "2026-10-25"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Electron beam energy",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "100–150 GeV",
+        "locator": "NA64 website",
+        "max": 150,
+        "min": 100,
+        "note": "",
+        "quote": "electron beam of 100-150 GeV energy from the Super Proton Synchrotron (SPS)",
+        "sources": [
+          "src:na64-official-site"
+        ],
+        "unit": "GeV",
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "other",
   "lineage": [],
   "links": {
