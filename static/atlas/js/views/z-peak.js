@@ -6,8 +6,8 @@ import * as state from '../state.js';
 import { buildCsv, accessDate, downloadFile } from '../research/files.js';
 import { citationFor } from '../research/bibtex.js';
 import {
-  DEFAULT_NU, PLOT_RANGE, RANGES, caseOf, clampInputs, curve, defaults, downloadRows, pointsMismatch,
-  prediction, result,
+  COMPARED, DEFAULT_NU, PLOT_RANGE, RANGES, caseOf, clampInputs, curve, defaults, downloadRows, pointsMismatch,
+  prediction, radiatedTop, result,
 } from './z-peak-model.js';
 
 const CSS_HREF = '/atlas/z-peak.css';
@@ -138,7 +138,7 @@ export async function mount(ctx) {
   const pointsNote = h('p', { class: 'zp-help' }, [
     `Points: ${data.points.experiment}\u2019s ${data.points.rows.length} measured cross-sections (`,
     cite(data.points.rows[0], 'OPAL, Table 8'),
-    '), one experiment\u2019s, not the four combined, and the same whichever published inputs you choose. Most error bars are smaller than the dots.',
+    '), one experiment\u2019s, not the four combined, and the same whichever published inputs you choose. The bars are statistical errors; most are smaller than the dots.',
   ]);
 
   const RULER = { from: 2.94, to: 3.04 };
@@ -173,14 +173,26 @@ export async function mount(ctx) {
     rulerDesc.textContent = `This page: ${f4(out.n)} plus or minus ${f4(out.error)}. Published: ${data.cases.map((c) => `${c.published.value.toFixed(4)} plus or minus ${c.published.error} (${c.label})`).join('; ')}.`;
   }
 
+  // The predictions depend on the case and the species alone: kept, so that moving another control is quick.
+  const kept = new Map();
+  function keep(name, nu, make) {
+    const key = `${name} ${now.case} ${nu}`;
+    if (!kept.has(key)) {
+      if (kept.size > 200) kept.clear();
+      kept.set(key, make());
+    }
+    return kept.get(key);
+  }
+
   function drawChart() {
     const small = narrow.matches;
     const W = small ? 340 : 720; const H = small ? 450 : 480;
     // on a phone the key is under the plot, where it covers no curve
     const L = 40; const R = W - 8; const T = 10; const B = H - (small ? 96 : 40);
     const step = 0.05;
-    const species = [2, 3, 4].map((nu) => ({ nu, points: curve(data, now, { nu, step }) }));
-    const mine = curve(data, now, { step });
+    const predicted = (nu) => keep('curve', nu, () => curve(data, now, { nu, step }));
+    const species = COMPARED.map((nu) => ({ nu, points: predicted(nu) }));
+    const mine = predicted(now.nu);
     const bare = radiationCurve ? curve(data, now, { step, radiation: false }) : null;
     const measured = curve(data, now, { kind: 'measured', step });
     const biggest = Math.max(...[...species.map((c) => c.points), mine, bare || [], measured].flat().map((p) => p.sigma));
@@ -251,14 +263,12 @@ export async function mount(ctx) {
       ['mass', 'Z mass', `${c.mass.value} \u00b1 ${c.mass.error} GeV`],
       ['nu_ratio', 'Theory: neutrino over lepton width', `${c.nu_ratio.value} \u00b1 ${c.nu_ratio.error}`],
     ].map(([key, label, v]) => row(PART_HEADS, label, [v, `\u00b1 ${f4(out.parts[key])}`], { 'data-part': key })));
-    const mass = c.mass.value;
-    const nus = [...new Set([2, 3, 4, now.nu])].sort((a, b) => a - b);
+    const nus = [...new Set([...COMPARED, now.nu])].sort((a, b) => a - b);
     speciesBody.replaceChildren(...nus.map((nu) => {
       const p = prediction(data, nu, c.id);
-      // the top of the radiated curve lies just above the Z mass
-      const high = Math.max(...curve(data, now, { nu, step: 0.01, from: mass - 0.2, to: mass + 0.4 }).map((q) => q.sigma));
+      const high = keep('top', nu, () => radiatedTop(data, now, nu));
       return row(SPECIES_HEADS, String(nu), [p.width.toFixed(4), p.peak.toFixed(3), high.toFixed(2),
-        `${pointsMismatch(data, now, { nu }).toFixed(1)}%`], { 'data-species-row': nu });
+        `${keep('mismatch', nu, () => pointsMismatch(data, now, { nu })).toFixed(1)}%`], { 'data-species-row': nu });
     }));
     pointsBody.replaceChildren(...data.points.rows.map((p) => {
       const at = (kind) => curve(data, now, { kind, from: p.energy, to: p.energy + 0.001, step: 0.001 })[0].sigma.toFixed(3);
@@ -268,7 +278,7 @@ export async function mount(ctx) {
 
   const gapWords = (c) => {
     const first = data.cases[0].published.value.toFixed(4);
-    if (c.id === 'lep2006') return 'The difference is rounding, which arXiv:1912.02067 also finds (footnote 1).';
+    if (c.id === 'lep2006') return ['The difference is rounding, as ', cite(data.formulae.count, 'arXiv:1912.02067, footnote 1'), ', also finds.'];
     if (c.id === 'beam2019') return `That paper adds its shift to the 2006 report\u2019s ${first}, so it carries the same small difference.`;
     return 'This paper starts again from the unrounded value: only the last digit of its printed inputs is left.';
   };
@@ -281,7 +291,7 @@ export async function mount(ctx) {
     const beside = `That is ${Math.abs(from3).toFixed(1)} standard errors ${from3 < 0 ? 'below' : 'above'} 3.`;
     if (!out.changed) {
       verdict.replaceChildren(`Published case: ${c.label}. The paper prints `,
-        h('strong', {}, `${c.published.value.toFixed(4)} \u00b1 ${c.published.error}`), ' (', cite(c.published, c.published.locator), `). ${gapWords(c)} ${beside}`);
+        h('strong', {}, `${c.published.value.toFixed(4)} \u00b1 ${c.published.error}`), ' (', cite(c.published, c.published.locator), '). ', ...[gapWords(c)].flat(), ` ${beside}`);
     } else {
       verdict.replaceChildren(`You have left the published inputs (the paper\u2019s count is ${c.published.value.toFixed(4)}). ${beside} The errors are kept as published.`);
     }

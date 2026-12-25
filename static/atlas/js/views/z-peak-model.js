@@ -60,6 +60,7 @@ export const RANGES = {
   nu: { min: 0, max: 6, step: 0.01 },
 };
 export const DEFAULT_NU = 3;
+export const COMPARED = [2, 3, 4];             // the species drawn beside zp4's
 export const PLOT_RANGE = { from: 88, to: 95 };   // GeV: it holds all the measured points
 
 export const caseOf = (data, id) =>
@@ -153,9 +154,10 @@ export function pole(e, { mass, width, peak }) {
 /**
  * The same peak as measured, with photons radiated by the beams before they collide:
  * the integral over x (the fraction of s carried off) of pole(s(1-x)) G(x), from 0 to xmax.
- * Substituting u = x^beta removes the singularity at x = 0. Simpson's rule in `steps` (even).
+ * Substituting u = x^beta removes the singularity at x = 0. Simpson's rule in `steps` (even):
+ * 200 is within one part in a million of 4000 for every curve the page can draw.
  */
-export function radiated(e, shape, k, steps = 1000) {
+export function radiated(e, shape, k, steps = 200) {
   const L = Math.log((e * e) / (k.me * k.me));
   const beta = ((2 * k.alpha) / Math.PI) * (L - 1);
   const delta = 1 + (k.alpha / Math.PI) * (1.5 * L + Math.PI ** 2 / 3 - 2);
@@ -198,6 +200,12 @@ export function pointsMismatch(data, inputs, { kind = 'predicted', nu } = {}) {
   const shape = shapeFor(data, inputs, kind, nu);
   const squares = data.points.rows.map((p) => (radiated(p.energy, shape, k) / p.sigma - 1) ** 2);
   return 100 * Math.sqrt(squares.reduce((a, b) => a + b, 0) / squares.length);
+}
+
+/** The highest point of the predicted curve as measured, nb. It lies just above the Z mass. */
+export function radiatedTop(data, inputs, nu) {
+  const mass = caseOf(data, inputs.case).mass.value;
+  return Math.max(...curve(data, inputs, { nu, step: 0.01, from: mass - 0.2, to: mass + 0.4 }).map((p) => p.sigma));
 }
 
 /** Everything the page prints for these inputs. A pull is (predicted - measured) / measured error. */
@@ -248,7 +256,9 @@ export function downloadRows(data, inputs) {
     row('output', 'error from the Z mass alone', out.parts.mass, ''),
     row('output', 'error from the Standard Model width ratio alone', out.parts.nu_ratio, ''),
     row('output', 'predicted total width', out.predicted.width, 'GeV'),
-    row('output', 'predicted peak cross-section', out.predicted.peak, 'nb'),
+    row('output', 'predicted peak cross-section, no photon radiation', out.predicted.peak, 'nb'),
+    row('output', 'predicted peak cross-section as measured, with photon radiation', radiatedTop(data, inputs, inputs.nu), 'nb'),
+    row('output', 'root-mean-square distance of that curve from the OPAL points', out.pointsRms, '%'),
     row('output', 'equivalent change of luminosity from the published case', out.luminosityShift, '%'),
   ];
   const published = (name, node, unit = node.unit ?? '') => {
@@ -266,14 +276,14 @@ export function downloadRows(data, inputs) {
   for (const [key, node] of Object.entries(data.formulae)) rows.push(row('published', `formula: ${key}`, node.note, '', node));
   for (const p of data.points.rows) {
     const what = `${data.points.experiment} ${p.year} ${p.sample} at ${p.energy} GeV`;
-    rows.push(row('published', what, p.sigma, 'nb', p), row('published', `${what}, standard error`, p.error, 'nb', p));
+    rows.push(row('published', what, p.sigma, 'nb', p), row('published', `${what}, statistical error`, p.error, 'nb', p));
   }
-  const mine = curve(data, inputs, { step: 0.1 });
-  const measured = curve(data, inputs, { kind: 'measured', step: 0.1 });
-  mine.forEach((point, i) => {
-    const e = point.e.toFixed(1);
-    rows.push(row('curve', `predicted for ${inputs.nu} species at ${e} GeV`, point.sigma, 'nb'),
-      row('curve', `from the peak of the inputs at ${e} GeV`, measured[i].sigma, 'nb'));
-  });
+  // Every curve the page draws, each saying whether photon radiation is in it.
+  const drawn = [...new Set([inputs.nu, ...COMPARED])].map((nu) => [`predicted for ${nu} species, with photon radiation,`, { nu }]);
+  drawn.push([`predicted for ${inputs.nu} species, no photon radiation,`, { radiation: false }],
+    ['from the peak of the inputs, with photon radiation,', { kind: 'measured' }]);
+  for (const [name, options] of drawn) {
+    for (const p of curve(data, inputs, { ...options, step: 0.1 })) rows.push(row('curve', `${name} at ${p.e.toFixed(1)} GeV`, p.sigma, 'nb'));
+  }
   return rows;
 }

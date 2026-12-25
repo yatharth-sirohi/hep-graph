@@ -26,7 +26,7 @@
 .zp-svg { display: block; width: 100%; height: auto; }
 .zp-svg text { fill: currentColor; font-family: var(--font-ui); font-size: 13px; font-variant-numeric: tabular-nums; }
 .zp-svg .zp-tick { fill: var(--muted); font-size: 12px; }
-.zp-svg .zp-key { font-size: 12px; }
+.zp-svg .zp-key { font-size: 12px; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; } /* the grid stays out of the words */
 .zp-svg .zp-halo { font-weight: 700; }
 .zp-grid { stroke: var(--line); stroke-width: 1; }
 .zp-species { fill: none; stroke: currentColor; stroke-width: 1; opacity: 0.55; }

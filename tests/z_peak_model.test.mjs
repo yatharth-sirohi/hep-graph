@@ -181,6 +181,19 @@ test('the downloaded rows hold inputs, outputs, every published value and the cu
   }
   for (const p of data.points.rows) assert.ok(values.includes(p.sigma) && values.includes(p.error), p.id);
   assert.equal(of('published').filter((r) => r.name.startsWith('correlation')).length, 6);
-  assert.equal(of('curve').length, 2 * 71);
-  assert.ok(of('curve').some((r) => r.name === 'predicted for 4 species at 91.2 GeV'));
+  // 2, 3 and 4 species, the prediction with no radiation, and the curve of the inputs' peak
+  assert.equal(of('curve').length, 5 * 71);
+  assert.ok(of('curve').some((r) => r.name === 'predicted for 4 species, with photon radiation, at 91.2 GeV'));
+  const read = (name) => of('curve').find((r) => r.name === `${name} at 91.2 GeV`).value;
+  const seen = read('predicted for 4 species, with photon radiation,');
+  assert.ok(read('predicted for 4 species, no photon radiation,') > 1.3 * seen);
+  near(of('output').find((r) => /with photon radiation$/.test(r.name)).value, seen, 0.1);
+});
+
+test('the integral\'s 200 steps are enough at every species and energy drawn', () => {
+  const k = m.constants(data);
+  for (const nu of [0, 3, 6]) {
+    const shape = { mass: 91.1875, ...m.prediction(data, nu, 'lep2006') };
+    for (let e = 88; e <= 95; e += 0.5) near(m.radiated(e, shape, k) / m.radiated(e, shape, k, 4000), 1, 2e-6);
+  }
 });
