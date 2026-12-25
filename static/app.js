@@ -80,10 +80,17 @@
       ? new Intl.DateTimeFormat("en-US", {
           timeZone: "America/Chicago", month: "2-digit", day: "2-digit", year: "numeric",
         }).format(date)
-      : "09/16/2026";
+      : "";
   };
+  // A date is shown only when the data carries one: the page never supplies its own.
+  const dataDate = () => updateDate(state.dataset?.source_cutoff || state.dataset?.created_at);
   const lastUpdatedText = () =>
-    `Last updated ${updateDate(state.dataset?.source_cutoff || state.dataset?.created_at)}`;
+    dataDate() ? `Last updated ${dataDate()}` : "Update date not recorded";
+  // The server answers with no version when this copy has no research data at all.
+  const noData = () => Boolean(state.dataset && !state.dataset.version);
+  const noDataText = () =>
+    state.dataset?.coverage?.description ||
+    "This deployment has no published research data, so routes cannot be traced.";
   const canQuery = (person) =>
     Boolean(person && (person.queryable === true || person.indexed === true));
   const teamSizeDescription = (f) => {
@@ -397,10 +404,32 @@
   }
   function coverageText(coverage) {
     if (!coverage) return "Coverage metadata is unavailable.";
-    return `Last updated ${updateDate(state.dataset?.source_cutoff || state.dataset?.created_at)}. ${coverage.complete ? "Coverage verified for this release." : "Coverage is partial or bounded."}`;
+    return `${lastUpdatedText()}. ${coverage.complete ? "Coverage verified for this release." : "Coverage is partial or bounded."}`;
   }
 
-  function showTab(id) {
+  /* Each tab has an address: none for Connections, #tab-name for the others.
+     The query string (filters and chosen people) is left as it is. */
+  const tabAddress = (id) =>
+    location.pathname + location.search + (id === "connections" ? "" : `#${id}`);
+  // null when the fragment names no tab (the skip link's #main).
+  const tabInAddress = () => {
+    const id = location.hash.slice(1) || "connections";
+    return $$(".tab[data-tab]").some((tab) => tab.dataset.tab === id) ? id : null;
+  };
+  function followAddress() {
+    const id = tabInAddress();
+    if (!id) {
+      history.replaceState(null, "", tabAddress(document.body.dataset.tab));
+      return;
+    }
+    showTab(id, { record: false });
+    // An older history entry carries the query of its time; the form is current.
+    syncUrl();
+  }
+
+  function showTab(id, { record = true } = {}) {
+    if (record && id !== document.body.dataset.tab)
+      history.pushState(null, "", tabAddress(id));
     document.body.dataset.tab = id;
     $$(".tab").forEach((x) => {
       const active = x.dataset.tab === id;
@@ -2025,12 +2054,18 @@
     const h = document.createElement("h2");
     h.textContent = "Data coverage";
     const p = document.createElement("p");
-    p.textContent = `Connections reflect source records available as of ${updateDate(state.dataset?.source_cutoff || state.dataset?.created_at)}. An absent route does not prove that no connection exists outside this release.`;
+    if (noData()) {
+      p.textContent = noDataText();
+      card.append(h, p);
+      return;
+    }
+    const asOf = dataDate() ? ` available as of ${dataDate()}` : " in this release";
+    p.textContent = `Connections reflect source records${asOf}. An absent route does not prove that no connection exists outside this release.`;
     const meta = document.createElement("p");
     meta.className = "muted";
     const works = state.dataset?.counts?.works;
     meta.textContent = coverage.complete
-      ? `This release holds the whole INSPIRE literature collection as of that date${
+      ? `This release holds the whole INSPIRE literature collection${dataDate() ? " as of that date" : ""}${
           works ? `: ${Number(works).toLocaleString()} papers eligible for coauthorship` : ""
         }.`
       : "This release holds only part of the INSPIRE literature collection, so results may miss connections.";
@@ -2069,11 +2104,20 @@
           "Adds documented adviser-to-student relations as hops of their own, alongside coauthorship.";
       }
       updateFilterSummary({ invalidate: false });
-      $("#last-updated").textContent = lastUpdatedText();
+      $("#last-updated").textContent = dataDate() ? lastUpdatedText() : "";
+      $("#last-updated").classList.toggle("hidden", !dataDate());
       displayCoverage(d.coverage);
       clearStatus();
       if (!state.restoring) syncUrl();
-      $("#version-warning").classList.add("hidden");
+      $("#version-warning").classList.toggle("hidden", !noData());
+      // The example is offered only where a search can run.
+      $("#example-try").classList.toggle("hidden", noData());
+      if (noData()) {
+        // Said up front and left up: no search here can succeed.
+        $("#version-warning").textContent = noDataText();
+        $("#genealogy-note").textContent = "No research data here, so no adviser records.";
+        return;
+      }
       const ids = restoreQuery
         ? [state.restore?.source, state.restore?.target].filter(Boolean)
         : [];
@@ -2790,7 +2834,7 @@
     diploma: "Diploma",
     bachelor: "Bachelor's",
     bachelors: "Bachelor's",
-    other: "Degree not recorded by INSPIRE",
+    other: "Degree not recorded",
   };
   const degreeLabel = (degree) =>
     degree
@@ -5215,9 +5259,18 @@
         updateFilterSummary();
       }),
     );
-    $$(".tab").forEach((b) =>
+    // The Atlas link looks like a tab but is an ordinary link.
+    $$(".tab[data-tab]").forEach((b) =>
       b.addEventListener("click", () => showTab(b.dataset.tab)),
     );
+    window.addEventListener("popstate", followAddress);
+    // The name in the header goes home. A modified click still opens a new tab.
+    $(".brand").addEventListener("click", (event) => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      showTab("connections");
+      window.scrollTo(0, 0);
+    });
     [
       "min-shared",
       "year-start",
@@ -5258,6 +5311,12 @@
     }
     fitGraphOnResize();
     registerModelContext();
+    const opened = tabInAddress();
+    if (opened && location.hash) {
+      showTab(opened, { record: false });
+      // The name in the header, opened in a new tab, arrives as #connections.
+      history.replaceState(null, "", tabAddress(opened));
+    }
     loadDataset();
   }
   document.addEventListener("DOMContentLoaded", init);

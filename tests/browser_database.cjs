@@ -72,8 +72,123 @@ async function main() {
     const onAtlas = page.locator("#person-content a", { hasText: "See on the HEP Atlas" });
     await onAtlas.waitFor();
     assert.equal(await onAtlas.getAttribute("href"), "/atlas/view/person/1");
+    // The name in the header goes home from every other tab.
+    await page.locator("#close-profile").click();
+    for (const tab of ["lineage", "lineage-map", "about"]) {
+      await page.locator(`.tab[data-tab="${tab}"]`).click();
+      assert.equal(await page.locator("#connections").isVisible(), false, tab);
+      await page.locator(".brand").click();
+      assert.equal(await page.locator("#connections").isVisible(), true, tab);
+      assert.equal(await page.locator(`#${tab}`).isVisible(), false, tab);
+      await page.waitForFunction(() => window.scrollY === 0);
+    }
     assert.deepEqual(errors, []);
-    console.log("PASS v0.3 browser path, update date, and search-job polling");
+
+    // The first screen offers an example pair, and each tab has its own address.
+    const visitor = await browser.newPage();
+    visitor.on("pageerror", (error) => errors.push(error.message));
+    const names = { 1008441: "Fabiola Gianotti", 984609: "Tejinder S. Virdee" };
+    const asked = [];
+    await visitor.route("**/api/**", (route) => {
+      const url = new URL(route.request().url());
+      if (url.pathname === "/api/dataset") return route.fulfill({ json: {
+        version: "graph-db:test", source_mode: "database", created_at: "2026-09-16T22:00:00Z",
+        coverage: { label: "Pinned graph version", complete: true },
+        capabilities: { genealogy: false, deep_search: true, global_centrality: false },
+      } });
+      const person = url.pathname.match(/^\/api\/person\/(\d+)$/);
+      if (person) return route.fulfill({ json: {
+        status: "ok", indexed: true, queryable: true, person: { id: person[1], name: names[person[1]] },
+      } });
+      if (url.pathname === "/api/path") {
+        asked.push([url.searchParams.get("source"), url.searchParams.get("target")]);
+        return route.fulfill({ json: { mode: "database", status: "no_path", paths: [] } });
+      }
+      return route.fulfill({ status: 503, json: { message: "Not mocked." } });
+    });
+    for (const [width, height] of [[1440, 900], [360, 780]]) {
+      await visitor.setViewportSize({ width, height });
+      await visitor.goto(base, { waitUntil: "load" });
+      await visitor.locator("#example-try").waitFor();
+      const box = await visitor.locator("#example-try a").first().boundingBox();
+      assert.ok(box.y + box.height <= height, `example is on the first screen at ${width}x${height}`);
+    }
+    await visitor.setViewportSize({ width: 1440, height: 900 });
+    await visitor.locator("#example-try a").first().click();
+    await visitor.locator("#connection-results").waitFor();
+    assert.deepEqual(asked[0], ["1008441", "984609"]);
+    assert.equal(await visitor.locator("#source-query").inputValue(), "Fabiola Gianotti");
+    assert.equal(await visitor.locator("#target-query").inputValue(), "Tejinder S. Virdee");
+
+    const address = () => new URL(visitor.url());
+    const onlyShows = async (tab) => {
+      await visitor.locator(`#${tab}`).waitFor();
+      assert.deepEqual(await visitor.locator(".view:visible").evaluateAll((v) => v.map((x) => x.id)), [tab]);
+      assert.equal(await visitor.locator(".tab.is-active").getAttribute("data-tab"), tab);
+    };
+    const chosen = address().search;
+    for (const tab of ["lineage", "lineage-map", "about"]) {
+      await visitor.locator(`.tab[data-tab="${tab}"]`).click();
+      await onlyShows(tab);
+      assert.equal(address().hash, `#${tab}`);
+      assert.equal(address().search, chosen);
+    }
+    await visitor.goBack();
+    await onlyShows("lineage-map");
+    await visitor.goForward();
+    await onlyShows("about");
+    await visitor.locator('.tab[data-tab="connections"]').click();
+    assert.equal(address().hash, "");
+    await visitor.goBack();
+    await onlyShows("about");
+    // The skip link is not a tab: the tab and its address stay.
+    await visitor.locator(".skip-link").focus();
+    await visitor.keyboard.press("Enter");
+    await visitor.waitForFunction(() => location.hash === "#about");
+    await onlyShows("about");
+    // An address opened afresh shows its tab, from the top.
+    // #connections is what the name in the header gives when opened in a new tab.
+    for (const tab of ["lineage", "lineage-map", "about", "connections"]) {
+      await visitor.goto("about:blank");
+      await visitor.goto(`${base}/#${tab}`, { waitUntil: "load" });
+      await onlyShows(tab);
+      assert.equal(address().hash, tab === "connections" ? "" : `#${tab}`);
+      await visitor.waitForTimeout(100);
+      assert.equal(await visitor.evaluate(() => window.scrollY), 0, `${tab} opens at the top`);
+    }
+
+    // So does an address typed into the open page.
+    await visitor.evaluate(() => { location.hash = "#about"; });
+    await onlyShows("about");
+    await visitor.waitForTimeout(100);
+    assert.equal(await visitor.evaluate(() => window.scrollY), 0, "a typed address opens at the top");
+
+    // The Atlas link leaves the page; it is not a tab. (Held here to look at the address.)
+    const before = visitor.url();
+    await visitor.evaluate(() => document.addEventListener("click", (e) => e.preventDefault(), { once: true }));
+    await visitor.locator('.site-header a[href="/atlas"]').click();
+    await onlyShows("about");
+    assert.equal(visitor.url(), before);
+
+    // A copy with no research data says so at once, shows no date and claims no coverage.
+    const bare = await browser.newPage();
+    bare.on("pageerror", (error) => errors.push(error.message));
+    const nothing = "This deployment has no published research data, so routes cannot be traced.";
+    await bare.route("**/api/dataset*", (route) => route.fulfill({ json: {
+      version: null, source_mode: "database", created_at: null,
+      coverage: { label: "Research data unavailable", description: nothing, complete: false },
+      capabilities: { genealogy: false, deep_search: false, global_centrality: false },
+    } }));
+    await bare.goto(base, { waitUntil: "domcontentloaded" });
+    await bare.locator("#version-warning").getByText(nothing, { exact: true }).waitFor();
+    assert.equal(await bare.locator("#last-updated").isVisible(), false);
+    assert.equal(await bare.locator("#example-try").isVisible(), false);
+    assert.doesNotMatch(await bare.locator("body").textContent(), /Last updated|09\/16\/2026|only part of the INSPIRE/);
+    await bare.locator('.tab[data-tab="about"]').click();
+    assert.equal(await bare.locator("#about-coverage p").innerText(), nothing);
+    assert.equal(await bare.locator("#version-warning").isVisible(), true);
+    assert.deepEqual(errors, []);
+    console.log("PASS v0.3 browser path, update date, search-job polling, home link, example, tab addresses and no-data page");
   } finally {
     await browser.close();
   }
