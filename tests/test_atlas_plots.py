@@ -153,6 +153,9 @@ def test_the_electron_muon_ratios_keep_what_was_replaced_and_one_range(atlas):
     assert [later(s) for s in names] == names[1:] + [None]
     assert later("lhcb-2017-lepton-universality") == names[-1]
     assert later("belle-2009-lepton-universality") == "belle-2019-k-universality"
+    assert plots.successor(atlas.measurements["belle-2009-lepton-universality"],
+                           atlas.measurements["belle-2009-lepton-universality"]["points"][1],
+                           atlas.measurements) == "belle-2019-kstar-universality"
     assert later("lhcb-2021-isospin-universality") is None
     ratios = [(r["slug"], p) for r in atlas.measurements.values() if r["plot"] == "lepton-universality"
               for p in r["points"]]
