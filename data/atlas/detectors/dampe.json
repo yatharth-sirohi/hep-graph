@@ -22,8 +22,8 @@
     {
       "confidence": "approximate",
       "end": null,
-      "label": "in orbit, taking data",
-      "note": "The start is the date in the quote. The Atlas records no end: no source consulted states one.",
+      "label": "in orbit",
+      "note": "The start is the launch date in the quote; data taking began later. The Atlas records no end: no source consulted states one.",
       "quote": "was successfully launched into a sun-synchronous orbit at the altitude of 500 km on 2015 December 17th from the Jiuquan launch base",
       "sources": [
         "src:space-dampe-mission"
@@ -71,9 +71,9 @@
   "technology": {
     "confidence": "verified",
     "note": "",
-    "quote": "the hodoscopic BGO calorimeter, with a total depth of about 32 radiation lengths",
+    "quote": "consists of a Plastic Scintillator Detector (PSD), a Silicon-Tungsten tracKer-converter detector (STK), a BGO imaging calorimeter, and a NeUtron Detector (NUD)",
     "sources": [
-      "src:space-dampe-mission"
+      "src:space-dampe-break"
     ],
     "value": "Scintillator, silicon-tungsten tracker, BGO calorimeter and neutron detector",
     "verified_at": "2026-12-22"

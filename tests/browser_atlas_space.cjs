@@ -25,6 +25,7 @@ const shots = process.env.HEP_SHOTS;
       await line.waitFor();
       assert.match(await page.locator("#detail-panel .panel-subtitle").first().innerText(), /· In orbit$/, `${slug} under its name`);
       assert.equal(await line.innerText(), `In orbit: ${where}. It is not on the globe, which shows places on the ground.`, `${slug} at ${width}`);
+      assert.doesNotMatch(await page.locator("#detail-panel").textContent(), /Placements|Beam and sites/, `${slug}: no section about places on the ground`);
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       assert.ok(wide <= 1, `${slug} at ${width}: the page is ${wide}px too wide`);
       if (shots) {

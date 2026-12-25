@@ -1107,8 +1107,8 @@ def _in_orbit(record: dict) -> bool:
 
 
 def check_in_orbit(ctx: _Context) -> Iterator[Finding]:
-    """A38: something in orbit has no place on the ground: no facility role, no
-    site and no placement, on the record or on a detector of the experiment."""
+    """A38: something in orbit has no place on the ground: no facility role,
+    site, placement or coordinates, on the record or on a detector of the experiment."""
     experiments = ctx.atlas.by_type('experiment')
     detectors = ctx.atlas.by_type('detector')
     orbiting = {entity_id for entity_id, record in experiments.items() if _in_orbit(record)}
@@ -1117,7 +1117,7 @@ def check_in_orbit(ctx: _Context) -> Iterator[Finding]:
                           for other in schema.ref_ids(record.get('experiment_ids')))
         if not _in_orbit(record) and not of_orbiting:
             continue
-        for field in ('facility_roles', 'site_ids', 'placements'):
+        for field in ('facility_roles', 'site_ids', 'placements', 'coordinates'):
             if record.get(field):
                 yield Finding(ERROR, 'in-orbit-with-ground-place', ctx.path_of(entity_id),
                               entity_id, _pointer(field),

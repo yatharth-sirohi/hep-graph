@@ -58,7 +58,10 @@ def test_a_record_in_orbit_may_not_name_a_place_on_the_ground(atlas):
         d.pop('in_orbit')
         placement(e, d)
 
-    for change in (facility, placement, placement_of_unmarked_detector):
+    def coordinates(e, d):
+        e['coordinates'] = {'lat': 46.2, 'lon': 6.05}
+
+    for change in (facility, placement, coordinates, placement_of_unmarked_detector):
         assert 'in-orbit-with-ground-place' in codes(atlas, change), change.__name__
     assert validate.check_in_orbit in validate.CHECKS
 

@@ -993,7 +993,7 @@ a short phrase saying where it is, shown as "In orbit: ..." with the words
 that it is not on the globe. An experiment with `in_orbit` needs no
 `facility_roles` entry or site (section 9). The validator fails
 (`in-orbit-with-ground-place`) if a record in orbit, or a detector of an
-experiment in orbit, names a facility role, a site or a placement. A balloon
+experiment in orbit, names a facility role, a site, a placement or coordinates. A balloon
 (ANITA) is not in orbit: it stays at its launch site with its caveat.
 
 ## 0. Ground rules
