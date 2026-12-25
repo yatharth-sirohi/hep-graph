@@ -78,9 +78,26 @@ def test_soudan_dates_are_the_papers_years(slug: str, first: str, last: str) -> 
             assert re.search(rf"{first}\D+{last}", document["summary"]["plain"])
 
 
+def test_collaborations_end_with_their_experiments() -> None:
+    for slug in ("cdms-ii", "cast"):
+        ends = {i.get("end") or i["start"] for kind in ("experiments", "collaborations", "detectors")
+                for i in record(kind, slug)["intervals"] if i["status"] == "completed"}
+        assert ends == {"2008-09" if slug == "cdms-ii" else "2021"}, slug
+
+
+def test_limits_carry_the_level_and_the_corrections_of_their_papers() -> None:
+    shown = {slug: record("results", slug)["key_value"]["display"] for slug in (
+        "newage-0-3a-first-underground-2010", "newsdm-first-directional-emulsion-limit-2023", "pico-60-c3f8-2017",
+        "pico-60-c3f8-complete-exposure-2019", "xenon10-light-dark-matter-2011", "simple-phase-ii-final-2012")}
+    assert list(shown.values()) == [
+        "< 5400 pb (90% CL)", "< 1.3 x 10^-28 cm^2 (95% CL)", "< 3.4 x 10^-41 cm^2 (90% CL)",
+        "< 2.5 x 10^-41 cm^2 (90% CL)", "< 3.5 x 10^-42 cm^2 (90% CL, later corrected)", "< 5.7 x 10^-3 pb"]
+    assert "weaker" in record("results", "xenon10-light-dark-matter-2011")["summary"]["plain"]
+
+
 def test_a_registry_date_alone_is_not_verified() -> None:
     wrong = []
-    for kind in ("experiments", "detectors", "accelerators", "facilities"):
+    for kind in ("experiments", "detectors", "collaborations", "accelerators", "facilities"):
         for path in sorted((DATA / kind).glob("*.json")):
             for interval in json.loads(path.read_text()).get("intervals") or []:
                 sources = interval.get("sources") or []
@@ -91,7 +108,8 @@ def test_a_registry_date_alone_is_not_verified() -> None:
 
 def test_sentences_agree_with_the_numbers_beside_them() -> None:
     cms = record("detectors", "cms")
-    assert "12 500-tonne" in cms["summary"]["plain"] and cms["specs"]["total_mass"]["value"] == 12500
+    assert "21.6-metre-long, 12 500-tonne" in cms["summary"]["plain"]
+    assert (cms["specs"]["length"]["value"], cms["specs"]["total_mass"]["value"]) == (21.6, 12500)
     assert "550 litres" in record("detectors", "argoneut-detector")["summary"]["plain"]
     troitsk = record("experiments", "troitsk-nu-mass")
     assert "below 2.12 electron-volts" in troitsk["summary"]["plain"]
