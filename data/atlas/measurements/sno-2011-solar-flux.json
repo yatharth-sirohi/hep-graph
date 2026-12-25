@@ -1,0 +1,64 @@
+{
+  "date": "2011-09-04",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1109.0763, submission history",
+  "date_quote": "Submitted on 4 Sep 2011",
+  "experiment_id": "experiment:sno",
+  "experiment_name": null,
+  "label": "SNO, all three phases (2011)",
+  "paper": {
+    "arxiv": "1109.0763",
+    "doi": "10.1103/PhysRevC.88.025501",
+    "journal": null,
+    "title": "Combined Analysis of all Three Phases of Solar Neutrino Data from the Sudbury Neutrino Observatory"
+  },
+  "plot": "missing-solar-neutrinos",
+  "points": [
+    {
+      "as_written": "5.25",
+      "confidence": "verified",
+      "definition": "combination of the three phases",
+      "includes_data_of": [
+        "sno-2002-solar-flux",
+        "sno-2005-solar-flux",
+        "sno-2008-solar-flux"
+      ],
+      "includes_locator": "arXiv:1109.0763, abstract",
+      "includes_quote": "We report results from a combined analysis of solar neutrino data from all phases of the Sudbury Neutrino Observatory",
+      "key": "nc",
+      "kind": "value",
+      "locator": "arXiv:1109.0763, abstract",
+      "panel": "boron",
+      "quote": "a total flux of active neutrino flavors from 8B decays in the Sun of (5.25 \\pm 0.16(stat.)+0.11-0.13(syst.))\\times10^6 cm^{-2}s^{-1}",
+      "series": "all",
+      "tag": "all types",
+      "uncertainties": [
+        {
+          "as_written": "0.16",
+          "minus": 0.16,
+          "plus": 0.16,
+          "type": "stat"
+        },
+        {
+          "as_written": "+0.11-0.13",
+          "minus": 0.13,
+          "plus": 0.11,
+          "type": "syst"
+        }
+      ],
+      "unit": "10^6 cm^-2 s^-1",
+      "value": 5.25,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "SNO 2011",
+  "slug": "sno-2011-solar-flux",
+  "sources": [
+    "src:plots-sno-2011"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

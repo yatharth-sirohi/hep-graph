@@ -1,0 +1,86 @@
+{
+  "date": "2002-04-21",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:nucl-ex/0204008, submission history",
+  "date_quote": "Submitted on 21 Apr 2002 (v1)",
+  "experiment_id": "experiment:sno",
+  "experiment_name": null,
+  "label": "SNO, neutral current in heavy water (2002)",
+  "paper": {
+    "arxiv": "nucl-ex/0204008",
+    "doi": "10.1103/PhysRevLett.89.011301",
+    "journal": "Phys.Rev.Lett.89:011301,2002",
+    "title": "Direct Evidence for Neutrino Flavor Transformation from Neutral-Current Interactions in the Sudbury Neutrino Observatory"
+  },
+  "plot": "missing-solar-neutrinos",
+  "points": [
+    {
+      "as_written": "1.76",
+      "confidence": "verified",
+      "key": "cc",
+      "kind": "value",
+      "locator": "arXiv:nucl-ex/0204008, abstract",
+      "panel": "boron",
+      "quote": "the electron-neutrino component of the 8B solar flux is 1.76 +/-0.05(stat.)+/-0.09(syst.) x10^6/(cm^2 s)",
+      "series": "electron",
+      "tag": "electron type",
+      "uncertainties": [
+        {
+          "as_written": "0.05",
+          "minus": 0.05,
+          "plus": 0.05,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.09",
+          "minus": 0.09,
+          "plus": 0.09,
+          "type": "syst"
+        }
+      ],
+      "unit": "10^6 cm^-2 s^-1",
+      "value": 1.76,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "5.09",
+      "confidence": "verified",
+      "key": "nc",
+      "kind": "value",
+      "locator": "arXiv:nucl-ex/0204008, abstract",
+      "panel": "boron",
+      "quote": "The total flux measured with the NC reaction is 5.09 +0.44,-0.43(stat.)+0.46,-0.43(syst.)x10^6/(cm^2 s)",
+      "run": "heavy water",
+      "series": "all",
+      "superseded_by": "sno-2011-solar-flux",
+      "tag": "all types",
+      "uncertainties": [
+        {
+          "as_written": "+0.44,-0.43",
+          "minus": 0.43,
+          "plus": 0.44,
+          "type": "stat"
+        },
+        {
+          "as_written": "+0.46,-0.43",
+          "minus": 0.43,
+          "plus": 0.46,
+          "type": "syst"
+        }
+      ],
+      "unit": "10^6 cm^-2 s^-1",
+      "value": 5.09,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:sno-nc-evidence-2002",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "SNO 2002",
+  "slug": "sno-2002-solar-flux",
+  "sources": [
+    "src:sno-2002-nc-evidence"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

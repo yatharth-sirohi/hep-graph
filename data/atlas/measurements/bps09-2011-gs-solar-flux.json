@@ -1,0 +1,49 @@
+{
+  "date": "2011-09-04",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1109.0763, submission history",
+  "date_quote": "Submitted on 4 Sep 2011",
+  "experiment_id": null,
+  "experiment_name": "BPS09 solar model",
+  "label": "Solar model BPS09, more heavy elements, as SNO quotes it",
+  "paper": {
+    "arxiv": "1109.0763",
+    "doi": "10.1103/PhysRevC.88.025501",
+    "journal": null,
+    "title": "Combined Analysis of all Three Phases of Solar Neutrino Data from the Sudbury Neutrino Observatory"
+  },
+  "plot": "missing-solar-neutrinos",
+  "points": [
+    {
+      "as_written": "5.88",
+      "confidence": "verified",
+      "key": "high-metals",
+      "kind": "value",
+      "locator": "arXiv:1109.0763, introduction (the BPS09 model's values)",
+      "panel": "boron",
+      "quote": "(5.88 ± 0.65) × 106 cm−2 s−1 , BPS09(GS), or (4.85±0.58)×106 cm−2 s−1 , BPS09(AGSS09)",
+      "series": "prediction",
+      "uncertainties": [
+        {
+          "as_written": "0.65",
+          "minus": 0.65,
+          "plus": 0.65,
+          "type": "total"
+        }
+      ],
+      "unit": "10^6 cm^-2 s^-1",
+      "value": 5.88,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "prediction",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Model, high metals",
+  "slug": "bps09-2011-gs-solar-flux",
+  "sources": [
+    "src:plots-sno-2011"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

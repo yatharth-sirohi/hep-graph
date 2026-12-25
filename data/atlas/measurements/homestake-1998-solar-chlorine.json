@@ -1,0 +1,56 @@
+{
+  "date": "1998-03-20",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1086/305343, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1998,3,20]]",
+  "experiment_id": "experiment:homestake",
+  "experiment_name": null,
+  "label": "Homestake chlorine experiment, final result (1998)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1086/305343",
+    "journal": "The Astrophysical Journal 496 505-526 (1998)",
+    "title": "Measurement of the Solar Electron Neutrino Flux with the Homestake Chlorine Detector"
+  },
+  "plot": "missing-solar-neutrinos",
+  "points": [
+    {
+      "as_written": "2.56",
+      "confidence": "verified",
+      "key": "rate",
+      "kind": "value",
+      "locator": "PDG 2024 review of neutrino mixing, section on solar neutrinos, quoting Astrophys. J. 496, 505",
+      "note": "The 1998 paper could not be opened; the value is as the Particle Data Group's review gives it.",
+      "panel": "counting",
+      "quote": "The final result from the Homestake experiment is 2.56 ± 0.16 ± 0.16 SNU",
+      "series": "homestake",
+      "uncertainties": [
+        {
+          "as_written": "0.16",
+          "minus": 0.16,
+          "plus": 0.16,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.16",
+          "minus": 0.16,
+          "plus": 0.16,
+          "type": "syst"
+        }
+      ],
+      "unit": "SNU",
+      "value": 2.56,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:homestake-flux-measurement-1998",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Homestake 1998",
+  "slug": "homestake-1998-solar-chlorine",
+  "sources": [
+    "src:plots-homestake-1998"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

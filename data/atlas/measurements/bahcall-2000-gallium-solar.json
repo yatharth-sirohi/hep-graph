@@ -1,0 +1,49 @@
+{
+  "date": "2000-10-17",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:astro-ph/0010346, submission history",
+  "date_quote": "Submitted on 17 Oct 2000 (v1)",
+  "experiment_id": null,
+  "experiment_name": "BP2000 solar model",
+  "label": "Solar model BP2000, gallium detector",
+  "paper": {
+    "arxiv": "astro-ph/0010346",
+    "doi": "10.1086/321493",
+    "journal": "Astrophys.J.555:990-1012,2001",
+    "title": "Solar Models: current epoch and time dependences, neutrinos, and helioseismological properties"
+  },
+  "plot": "missing-solar-neutrinos",
+  "points": [
+    {
+      "as_written": "128",
+      "confidence": "verified",
+      "key": "gallium",
+      "kind": "value",
+      "locator": "arXiv:astro-ph/0010346, table of neutrino fluxes and capture rates, totals",
+      "panel": "counting",
+      "quote": "7.6+1.3 −1.1 128+9 −7",
+      "series": "prediction",
+      "uncertainties": [
+        {
+          "as_written": "+9 −7",
+          "minus": 7.0,
+          "plus": 9.0,
+          "type": "total"
+        }
+      ],
+      "unit": "SNU",
+      "value": 128,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "prediction",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Model for gallium",
+  "slug": "bahcall-2000-gallium-solar",
+  "sources": [
+    "src:plots-bahcall-2000"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

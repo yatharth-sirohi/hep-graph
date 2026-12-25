@@ -1,0 +1,55 @@
+{
+  "date": "2005-04-19",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0504037, submission history",
+  "date_quote": "Submitted on 19 Apr 2005",
+  "experiment_id": "experiment:gallex-gno",
+  "experiment_name": null,
+  "label": "GNO, five years (2005)",
+  "paper": {
+    "arxiv": "hep-ex/0504037",
+    "doi": "10.1016/j.physletb.2005.04.068",
+    "journal": null,
+    "title": "Complete results for five years of GNO solar neutrino observations"
+  },
+  "plot": "missing-solar-neutrinos",
+  "points": [
+    {
+      "as_written": "62.9",
+      "confidence": "verified",
+      "key": "rate",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0504037, abstract",
+      "panel": "counting",
+      "quote": "The combined result for GNO (I+II+III) is [62.9 + 5.5 - 5.3 (stat.) +- 2.5 (syst.)] SNU",
+      "series": "gno",
+      "uncertainties": [
+        {
+          "as_written": "+ 5.5 - 5.3",
+          "minus": 5.3,
+          "plus": 5.5,
+          "type": "stat"
+        },
+        {
+          "as_written": "2.5",
+          "minus": 2.5,
+          "plus": 2.5,
+          "type": "syst"
+        }
+      ],
+      "unit": "SNU",
+      "value": 62.9,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:gallex-gno-combined-solar-neutrino-rate-2005",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "GNO 2005",
+  "slug": "gno-2005-solar-gallium",
+  "sources": [
+    "src:rf05-gno-complete-results-arxiv"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,56 @@
+{
+  "date": "1998-05-20",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/9805021, submission history",
+  "date_quote": "Submitted on 20 May 1998 (v1)",
+  "experiment_id": "experiment:super-kamiokande",
+  "experiment_name": null,
+  "label": "Super-Kamiokande, first 300 days (1998)",
+  "paper": {
+    "arxiv": "hep-ex/9805021",
+    "doi": "10.1103/PhysRevLett.81.1158",
+    "journal": null,
+    "title": "Measurements of the Solar Neutrino Flux from Super-Kamiokande's First 300 Days"
+  },
+  "plot": "missing-solar-neutrinos",
+  "points": [
+    {
+      "as_written": "2.42",
+      "confidence": "verified",
+      "key": "es",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/9805021, abstract",
+      "panel": "boron",
+      "quote": "we infer the total flux of 8B solar neutrinos to be 2.42+-0.06(stat.)+0.10-0.07(syst.)*10^6/cm^2/s",
+      "run": "SK-I",
+      "series": "scattering",
+      "uncertainties": [
+        {
+          "as_written": "0.06",
+          "minus": 0.06,
+          "plus": 0.06,
+          "type": "stat"
+        },
+        {
+          "as_written": "+0.10-0.07",
+          "minus": 0.07,
+          "plus": 0.1,
+          "type": "syst"
+        }
+      ],
+      "unit": "10^6 cm^-2 s^-1",
+      "value": 2.42,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Super-K 1998",
+  "slug": "super-kamiokande-1998-solar-flux",
+  "sources": [
+    "src:plots-super-kamiokande-1998-2"
+  ],
+  "superseded_by": "super-kamiokande-2001-solar-flux",
+  "type": "measurement"
+}

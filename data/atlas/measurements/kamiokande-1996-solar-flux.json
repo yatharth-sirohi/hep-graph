@@ -1,0 +1,56 @@
+{
+  "date": "1996-08-26",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.77.1683, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1996,8,26]]",
+  "experiment_id": "experiment:kamiokande",
+  "experiment_name": null,
+  "label": "Kamiokande, final result (1996)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.77.1683",
+    "journal": "Physical Review Letters 77 1683-1686 (1996)",
+    "title": "Solar Neutrino Data Covering Solar Cycle 22"
+  },
+  "plot": "missing-solar-neutrinos",
+  "points": [
+    {
+      "as_written": "2.80",
+      "confidence": "verified",
+      "key": "es",
+      "kind": "value",
+      "locator": "Phys. Rev. Lett. 77, 1683, as quoted in arXiv:hep-ex/9805021",
+      "note": "The 1996 paper could not be opened; the numbers are as Super-Kamiokande quotes them.",
+      "panel": "boron",
+      "quote": "the Kamiokande flux of 2.80±0.19(stat.) 6 2 ±0.33(syst.)×10 /cm /s",
+      "series": "scattering",
+      "uncertainties": [
+        {
+          "as_written": "0.19",
+          "minus": 0.19,
+          "plus": 0.19,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.33",
+          "minus": 0.33,
+          "plus": 0.33,
+          "type": "syst"
+        }
+      ],
+      "unit": "10^6 cm^-2 s^-1",
+      "value": 2.8,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Kamiokande 1996",
+  "slug": "kamiokande-1996-solar-flux",
+  "sources": [
+    "src:plots-super-kamiokande-1998-2"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

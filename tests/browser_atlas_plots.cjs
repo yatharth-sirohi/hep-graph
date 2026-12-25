@@ -600,7 +600,7 @@ const results = [];
   const MIXING = "neutrino-mixing";
   const TOPICS = {
     "neutrino-physics": [MIXING, "theta13"], "neutrino-oscillations": [MIXING, "dm2-32"], "reactor-neutrinos": [MIXING, "theta13"],
-    "solar-neutrinos": [MIXING, "theta12"], "atmospheric-neutrinos": [MIXING, "theta23"],
+    "solar-neutrinos": ["missing-solar-neutrinos", "boron"], "atmospheric-neutrinos": [MIXING, "theta23"],
     "neutrinoless-double-beta-decay": ["double-beta-decay", "main"], "neutrino-mass-direct": ["neutrino-mass", "direct"],
     cosmology: ["neutrino-mass", "cosmology"], cmb: ["neutrino-mass", "cosmology"], "nucleon-decay": ["proton-decay", "e-pi0"],
     "muon-precision-physics": ["muon-g-2", "value"], "precision-and-rare-processes": ["muon-g-2", "precision"],

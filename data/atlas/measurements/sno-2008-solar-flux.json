@@ -1,0 +1,58 @@
+{
+  "date": "2008-06-05",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0806.0989, submission history",
+  "date_quote": "Submitted on 5 Jun 2008 (v1)",
+  "experiment_id": "experiment:sno",
+  "experiment_name": null,
+  "label": "SNO, helium-3 counters (2008)",
+  "paper": {
+    "arxiv": "0806.0989",
+    "doi": "10.1103/PhysRevLett.101.111301",
+    "journal": null,
+    "title": "Independent Measurement of the Total Active 8B Solar Neutrino Flux Using an Array of 3He Proportional Counters at the Sudbury Neutrino Observatory"
+  },
+  "plot": "missing-solar-neutrinos",
+  "points": [
+    {
+      "as_written": "5.54",
+      "confidence": "verified",
+      "key": "nc",
+      "kind": "value",
+      "locator": "arXiv:0806.0989, abstract",
+      "panel": "boron",
+      "quote": "The total flux is found to be 5.54(+0.33/-0.31 stat, +0.36/-0.34 syst) x 10^6 cm^-2 s^-1",
+      "run": "counters",
+      "series": "all",
+      "superseded_by": "sno-2011-solar-flux",
+      "tag": "all types",
+      "uncertainties": [
+        {
+          "as_written": "+0.33/-0.31",
+          "minus": 0.31,
+          "plus": 0.33,
+          "type": "stat"
+        },
+        {
+          "as_written": "+0.36/-0.34",
+          "minus": 0.34,
+          "plus": 0.36,
+          "type": "syst"
+        }
+      ],
+      "unit": "10^6 cm^-2 s^-1",
+      "value": 5.54,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "SNO 2008",
+  "slug": "sno-2008-solar-flux",
+  "sources": [
+    "src:plots-sno-2008"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
