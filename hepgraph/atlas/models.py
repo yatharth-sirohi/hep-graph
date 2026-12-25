@@ -2210,6 +2210,81 @@ def _discovery(record: dict) -> _Reader:
 
 
 # ---------------------------------------------------------------------------
+# The muon g-2 storage ring (views/muon-wiggle-model.js), amendment A54
+# ---------------------------------------------------------------------------
+
+WIGGLE_SLUG = 'muon-wiggle'
+_T, _N, _F = 'time', 'count', 'fraction'
+# key -> (dimension, unit).  A dimension of None is a unit the schema has no dimension for
+# (a speed, a momentum): the value is checked here and cited like any other.
+_WIGGLE_GROUPS = {
+    'facts': {
+        'speed_of_light': (None, 'm/s'), 'muon_mass': ('mass_energy', 'MeV/c^2'), 'muon_lifetime': (_T, 's'),
+        'anomaly': (_F, ''), 'field_fermilab': ('magnetic_field', 'T'), 'field_e821': ('magnetic_field', 'T'),
+        'momentum_magic': (None, 'GeV/c'), 'radius_fermilab': ('length', 'm'), 'cyclotron_fermilab': (_T, 'ns'),
+        'lifetime_dilated_fermilab': (_T, 's'), 'frequency_e821': ('frequency', 'kHz'), 'asymmetry': (_F, ''),
+        'polarisation_fermilab': (_F, ''), 'fit_start': (_T, 's'), 'electric_correction_run1': (_F, ''),
+    },
+    'jparc': {
+        'field': ('magnetic_field', 'T'), 'momentum': (None, 'GeV/c'), 'radius': ('length', 'mm'),
+        'lifetime_dilated': (_T, 's'), 'cyclotron': (_T, 'ns'), 'wiggle_period': (_T, 's'),
+        'polarisation': (_F, ''), 'positrons': (_N, ''), 'statistical': (_F, ''),
+    },
+    'design': {'positrons': (_N, ''), 'statistical': (_F, '')},
+}
+_WIGGLE_SUBSET = {'field_index': (_F, ''), 'positrons': (_N, ''), 'offset': ('length', 'mm'),
+                  'width': ('length', 'mm')}
+
+
+def _is_wiggle(record: dict) -> bool:
+    return record.get('type') == 'wiggle_facts'
+
+
+def _wiggle(record: dict) -> _Reader:
+    """The findings about `muon-wiggle.json`, in a reader that reads no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    subsets, runs = record.get('subsets'), record.get('runs')
+    if record.get('schema') != SCHEMA or record.get('slug') != WIGGLE_SLUG \
+            or any(not isinstance(record.get(g), dict) or set(record[g]) != set(keys)
+                   for g, keys in _WIGGLE_GROUPS.items()) \
+            or any(not isinstance(rows, list) or not rows or not all(isinstance(r, dict) for r in rows)
+                   for rows in (subsets, runs)):
+        reader.error('model-type', (), 'the storage-ring file needs `schema`, `slug` "muon-wiggle", `subsets`, '
+                     '`runs` and exactly the keys of `facts`, `jparc` and `design`')
+        return reader
+    for tokens, text in _strings(record):
+        if 'EXAMPLE' in text:
+            reader.error('model-example', tokens, 'the word EXAMPLE marks a placeholder')
+
+    def read(node, tokens, dimension, unit):
+        if dimension is not None:
+            reader.value(node, tokens, dimension, (unit,))
+        elif reader.cited(node, tokens) and not (_number(node.get('value')) and node['value'] > 0
+                                                 and node.get('unit') == unit and _text(node.get('display'))):
+            reader.error('model-dimension', tokens, f'needs a positive `value`, `unit` {unit!r} and `display`')
+
+    for group, keys in _WIGGLE_GROUPS.items():
+        for key, (dimension, unit) in keys.items():
+            read(record[group][key], (group, key), dimension, unit)
+    for n, row in enumerate(subsets):
+        if not _text(row.get('id')) or not _text(row.get('label')):
+            reader.error('model-type', ('subsets', n), 'a subset needs `id` and `label`')
+        for key, (dimension, unit) in _WIGGLE_SUBSET.items():
+            read(row.get(key), ('subsets', n, key), dimension, unit)
+    for n, row in enumerate(runs):
+        if not _text(row.get('id')) or not _text(row.get('label')) or not isinstance(row.get('same_method'), bool) \
+                or not isinstance(row.get('counts'), list) or not row['counts']:
+            reader.error('model-type', ('runs', n), 'a run needs `id`, `label`, `same_method` and `counts`')
+            continue
+        for i, node in enumerate(row['counts']):
+            read(node, ('runs', n, 'counts', i), _N, '')
+        for key in ('statistical', 'total'):
+            read(row.get(key), ('runs', n, key), _F, '')
+    return reader
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -2234,6 +2309,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _ride_facts(record)
     if _is_discovery(record):
         return _discovery(record)
+    if _is_wiggle(record):                                           # A54
+        return _wiggle(record)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -2270,7 +2347,8 @@ def build_bundles(atlas) -> dict[str, dict]:
     index: dict[str, dict] = {}
     for slug in sorted(atlas.models):
         record = atlas.models[slug]
-        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record):
+        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record) \
+                or _is_wiggle(record):
             reader = _read(atlas, slug)
             if reader.failed:
                 rule, tokens, message, _ = reader.problems[0]

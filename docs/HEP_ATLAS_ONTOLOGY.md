@@ -983,6 +983,17 @@ copy, so that one unmirrored part can end at both: ATLAS's inner barrel muon
 layer stops at the two inner end-cap wheels. The named layer must be mirrored
 (`model-bound` otherwise), and only z faces take the sign.
 
+**A54. The muon g-2 storage ring (2026-12-25).**
+`data/atlas/models/muon-wiggle.json` has `type: "wiggle_facts"`: the sourced
+constants and published values the storage-ring tool computes with (`facts`),
+the J-PARC design's numbers (`jparc`), the Fermilab design report's counting
+example (`design`), the four Run-1 beam subsets (`subsets`: field index,
+positrons, radial offset and width) and the experiments' counted decays and
+uncertainties (`runs`). `models.py` checks it with the layer models' rules for
+sourced values; a speed and a momentum, which have no dimension in the schema,
+carry `unit` `m/s` and `GeV/c` and are checked by the same provenance rules. It
+is not a detector model.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human
