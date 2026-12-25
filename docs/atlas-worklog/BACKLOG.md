@@ -831,3 +831,19 @@ sentence below the first screen on most records; a detector's panel does not sho
 published size, which stays on the model page; on maps, "Follow the proton" and the legend start open;
 the sterile-neutrino electron panel's minimum was lowered from 14 points to 11; Daya Bay, the ESSnuSB far
 detector and Jinping count as whole detectors in the outline count (128 with them, 125 without).
+
+## Landing review, 25 December
+
+Screen review of fire, shaft, powers, the rides and the activities list: the findings that are wording,
+layout or looks. Pictures named are in the review's screenshot folder. All Open.
+
+- Fire a particle at 360x780 (`/atlas/view/fire/cms`, `/atlas`): the first screenful is the form; the Fire button (y=713) is partly under the bottom bar and the picture starts at y=904. Put the picture first and tighten the controls. Evidence: firecms-phone.png. S
+- Fire a particle, all sizes: nothing beside the picture says which coloured ring stopped the particle; the colour key is the parts list further down (y=2542 on a phone). Add a one-line key under the picture and "Press a ring to see what it is". Evidence: fire-cms-20.png. S
+- Rides (`/atlas/view/ride/lbnf` and "Other rides"): DUNE and the other experiment names are missing from rows, title and picture; the ride picker is a folded line at the bottom; the proton page does not say there are neutrino rides. Evidence: picker text "A neutrino, Fermilab → SURF"; y=1843 on a phone. S
+- Neutrino rides, stops 1 and 4: record text shown as page text (decay volume, off-axis, mrad, wide band, m.w.e., "high-power production target") with no explanation; "the section view of this beam" is not a link (ride.js, "What this leaves out"). Evidence: ride-nova-laptop-full.png, ride-dune-laptop-full.png. S
+- Powers of ten, Cavern stop, "Where these numbers come from": the record id "(src:cms-official-civil-engineering-page)" is printed twice (data/atlas/models/powers-of-ten.json, the cavern width and height notes). Evidence: press key 3 and open the sources. S
+- Proton ride, Booster stop (`/atlas/view/ride/lhc`): the 157 m ring is drawn over itself because a stretch is SEEN_M + 260 m long (ride-3d.js build() and placeFrames()); limit a closed ring to one lap. Evidence: ridelhc-stop2.png. S
+- Proton ride map strip: the LHC ring's line runs through the word "ATLAS" (ride.js, the collision label); at the collision stop there is no real close-up around Point 1 (the close-up that repeated the whole chain's map is now left out). Evidence: ridelhc-map5.png. S
+- Neutrino rides, section picture: "Depth stretched ×N" sits on the frame's bottom border (crowded under "100 km along" on a phone); "The trip is this" in the small Earth does not read as a sentence. Evidence: ride-nova-phone.png, ride-dune-phone.png. S
+- Activities list (`/atlas/view/activities`): eight text boxes, no pictures, rows of five and three on a projector. Give each card a small drawing and a 4 by 2 grid. Evidence: activities-laptop.png, activities-projector.png. M
+- Fire a particle: the Detector picker is an unstyled browser control (static/atlas/model3d.css, .fp-detector select); "Your tracks" heads nothing before the first shot. Evidence: firecms-laptop.png, firecms-projector.png. S
