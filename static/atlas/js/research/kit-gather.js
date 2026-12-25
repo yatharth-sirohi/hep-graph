@@ -24,7 +24,8 @@ const words = (slug) => String(slug || '').split(',')[0].replace(/[-_]+/g, ' ').
 const pointerValue = (record, pointer) => String(pointer).split('/').slice(1)
   .reduce((node, part) => (node == null ? node : node[part.replace(/~1/g, '/').replace(/~0/g, '~')]), record);
 
-const shown = (value) => (value == null ? '' : (typeof value === 'object' ? JSON.stringify(value) : String(value)));
+// A quantity or a date is written as the page shows it, not as its JSON.
+const shown = (value) => (value == null ? '' : (typeof value === 'object' ? value.display || JSON.stringify(value) : String(value)));
 
 const sourceRef = (source) => source?.reference?.arxiv && `arXiv:${source.reference.arxiv}`
   || (source?.reference?.doi && `doi:${source.reference.doi}`) || '';
@@ -89,7 +90,7 @@ async function plot(item, ctx, out) {
     out.draw = async (holder) => {
       const drawing = await import('../views/plot-draw.js');
       await drawing.ensureStyles();
-      const figure = await drawing.drawPlot(holder, bundle, panelId, { time: ctx.timelineState });
+      const figure = await drawing.drawPlot(holder, bundle, panelId); // every point, none faded by a year
       return {
         exported: () => ({ ...figure.exportFigures(), notes: [panel.lede, `Every value is cited at ${out.link}`] }),
         destroy: () => figure.destroy(),
@@ -104,7 +105,7 @@ async function compare(item, ctx, out) {
   if (experiments.length < 2) throw new Error('a comparison needs two experiments the Atlas holds');
   const [{ byId: results }, provenance, { byId: sources }] = await Promise.all(
     [ctx.loader.getResults(), ctx.loader.getProvenance(), ctx.loader.getSources()]);
-  const model = rowsModule.buildComparison({ atlas: ctx.atlas, results, timelineState: yearOf(item) || ctx.timelineState }, experiments);
+  const model = rowsModule.buildComparison({ atlas: ctx.atlas, results, timelineState: yearOf(item) || { year: ctx.presentYear } }, experiments);
   rowsModule.attachSources(model, provenance, sources);
   const names = experiments.map((e) => rowsModule.shortExperimentName(e));
   out.title = `Comparison of ${names.join(' and ')}`;
@@ -122,7 +123,10 @@ async function compare(item, ctx, out) {
 async function recordRows(ctx, record, sources) {
   const claims = (await ctx.loader.getProvenance())[record.id] || {};
   return Object.entries(claims).flatMap(([pointer, claim]) => (claim.sources?.length || claim.quote ? [sourceRow({
-    quantity: pointer.slice(1), value: shown(pointerValue(record, pointer)), quote: claim.quote, locator: claim.locator,
+    // `/sources` is not a value of the record: it names where the record as a whole comes from.
+    ...(pointer === '/sources' ? { quantity: 'source of this record', value: record.name }
+      : { quantity: pointer.slice(1), value: shown(pointerValue(record, pointer)) }),
+    quote: claim.quote, locator: claim.locator,
   }, claim.sources?.[0], sources)] : []));
 }
 
@@ -195,7 +199,7 @@ const GATHER = { plot, compare, result: published, document: published, model, r
 /**
  * Everything about one item. Never throws: an item that cannot be read carries `problem` and is
  * left out of the download, which says so.
- * ctx: { atlas, index, loader, timelineState, version, accessed }
+ * ctx: { atlas, index, loader, presentYear, version, accessed }
  */
 export async function gather(key, ctx) {
   const item = parseItem(key);

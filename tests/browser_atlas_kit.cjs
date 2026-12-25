@@ -149,6 +149,12 @@ const download = async (page, selector) => {
     const plotCsv = files[names.find((n) => n.startsWith('numbers/01'))].toString('utf8');
     assert.match(plotCsv, /HEP Atlas plot: /);
     assert.match(plotCsv, /2406\.13516/);
+    // A record's numbers read as the page shows them; its whole-record source is not an empty row.
+    const resultCsv = files[names.find((n) => n.startsWith('numbers/03'))].toString('utf8');
+    assert.match(resultCsv, /^key_value,[^{\r\n]*0\.45 eV/m);
+    const documentCsv = files[names.find((n) => n.startsWith('numbers/04'))].toString('utf8');
+    assert.match(documentCsv, /^source of this record,"?The Design[^\r\n]*arxiv\.org\/abs\/2103\.04755/m);
+    assert.doesNotMatch(documentCsv, /^sources,,/m);
 
     const numbers = await download(page, '#kit-csv');
     const text = numbers.data.toString('utf8');

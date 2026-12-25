@@ -983,6 +983,16 @@ copy, so that one unmirrored part can end at both: ATLAS's inner barrel muon
 layer stops at the two inner end-cap wheels. The named layer must be mirrored
 (`model-bound` otherwise), and only z faces take the sign.
 
+**A50. The seminar kit's ready-made kits (2026-12-25).**
+`data/atlas/models/seminar-kits.json` has `type: "seminar_kits"`: `kits`, each
+with its own `id`, a `title`, a `lede` and distinct `items`. An item is the
+address of a page under `/atlas/` (`view/plot/<plot>[/<panel>]`,
+`view/model/<detector>`, `view/compare/<a>,<b>`, `result/<slug>`,
+`document/<slug>`). The file holds no numbers, so it has no sources of its own.
+Every address must have something behind it (`model-kit-item`), and each kit is
+for a topic that has a plot, so it lists at least one `view/plot/` address
+(same rule id). It is not a detector model and has no row in the model index.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human

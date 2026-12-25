@@ -61,12 +61,13 @@ export function slugOf(text) {
 
 export const fileStem = (n, title) => `${String(n).padStart(2, '0')}-${slugOf(title)}`;
 
-/** The caption of one item: its sentence, the warning if it is made up, what it cites, where it is. */
-export function captionText(item, keys) {
+/** The caption of one item: its sentence, the warning if it is made up, what it cites, where it is.
+ * `cited` replaces the list of keys where a page only counts them. */
+export function captionText(item, keys, cited = keys.map((k) => `[${k}]`).join(' ')) {
   return [
     item.caption,
     item.warning ? item.warning : null,
-    keys.length ? `References: ${keys.map((k) => `[${k}]`).join(' ')}.` : null,
+    cited ? `References: ${cited}.` : null,
     `HEP Atlas, ${item.link}`,
   ].filter(Boolean).join(' ');
 }

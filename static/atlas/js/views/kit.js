@@ -208,8 +208,8 @@ export async function mount(ctx) {
         entry.problem
           ? h('p', { class: 'kit-warning', role: 'alert' }, `This item cannot be read: ${entry.problem}.`)
           // A plot can cite thirty papers: on screen they are counted, in captions.txt named.
-        : h('p', { class: 'kit-caption' }, keys.length > 6
-          ? `${captionText(entry, [])} References: ${keys.length}, named in the table below and in captions.txt.`
+          : h('p', { class: 'kit-caption' }, keys.length > 6
+          ? captionText(entry, keys, `${keys.length}, named in the table below and in captions.txt`)
           : captionText(entry, keys)),
         entry.warning ? h('p', { class: 'kit-warning' }, entry.warning) : null,
         editable ? h('div', { class: 'kit-moves' }, [
@@ -235,7 +235,9 @@ export async function mount(ctx) {
     // The address names what is on screen, so that copying it shares this list.
     if (!made && shown.keys.length) keep(shown.keys, shown.title, shown.mine);
     const context = {
-      atlas: ctx.atlas, index: ctx.index, loader, timelineState: ctx.timelineState, version, accessed: accessDate(),
+      atlas: ctx.atlas, index: ctx.index, loader, version, accessed: accessDate(),
+      // The kit does not follow the year bar (it is hidden here): a link must give the same kit.
+      presentYear: manifest.timeline?.default_year || new Date().getFullYear(),
     };
     const found = await Promise.all(shown.keys.map((key) => gather(key, context)));
     if (destroyed || ticket !== serial) return;

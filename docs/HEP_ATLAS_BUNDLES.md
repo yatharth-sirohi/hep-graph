@@ -662,6 +662,10 @@ whole so that it passes through the site; `shift_m` says how far; `outline_m`,
 `centre: {lat, lon}`). Each length is `{m, display, quote, locator, sources,
 confidence, note?}`.
 
+`models/seminar-kits.json` (A50) is `data/atlas/models/seminar-kits.json` as
+authored: the ready-made lists of `/atlas/view/kit/<id>` (`views/kit.js`). It is
+not in `models/index.json`.
+
 ## `plots/<plot>.json` and `plots/index.json` (A33)
 
 Lazy, one per **published** plot, built by `hepgraph/atlas/plots.py` from
