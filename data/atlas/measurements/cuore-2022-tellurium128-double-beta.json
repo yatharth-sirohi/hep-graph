@@ -1,0 +1,49 @@
+{
+  "date": "2022-05-06",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2205.03132, submission history",
+  "date_quote": "Submitted on 6 May 2022 (v1)",
+  "experiment_id": "experiment:cuore",
+  "experiment_name": null,
+  "label": "CUORE, tellurium-128 (2022)",
+  "paper": {
+    "arxiv": "2205.03132",
+    "doi": "10.1103/PhysRevLett.129.222501",
+    "journal": null,
+    "title": "New direct limit on neutrinoless double beta decay half-life of $^{128}$Te with CUORE"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "3.6 \\times 10^{24}",
+      "confidence": "verified",
+      "definition": "Tellurium-128",
+      "key": "te128",
+      "kind": "limit",
+      "level": {
+        "display": "90% CI",
+        "method": "bayesian",
+        "value": 0.9
+      },
+      "locator": "arXiv:2205.03132, abstract",
+      "panel": "main",
+      "quote": "we set a lower limit on the $^{128}$Te \\nbb decay half-life of T$_{1/2} > 3.6 \\times 10^{24}$ yr (90\\% CI).",
+      "run": "128Te",
+      "series": "other",
+      "side": "lower",
+      "unit": "yr",
+      "value": 3.6e+24,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CUORE ¹²⁸Te 2022",
+  "slug": "cuore-2022-tellurium128-double-beta",
+  "sources": [
+    "src:plots-cuore-2022"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
