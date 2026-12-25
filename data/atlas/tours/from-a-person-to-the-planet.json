@@ -1,0 +1,316 @@
+{
+  "audience": "First-year physics students; no particle physics needed.",
+  "estimated_minutes": 8,
+  "id": "tour:from-a-person-to-the-planet",
+  "name": "From a person to the planet",
+  "notes": [
+    "Sizes are those of the detector, accelerator and beamline records."
+  ],
+  "order": 17,
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:tours-nasa-earth-fact-sheet"
+  ],
+  "steps": [
+    {
+      "claims": [
+        {
+          "covers": "Start with a person beside CMS, a detector 21.6 m long",
+          "field": "specs.length",
+          "ref": "detector:cms"
+        },
+        {
+          "covers": "Pull the slider out to its cavern, the collider ring",
+          "field": "specs.circumference",
+          "ref": "accelerator:lhc"
+        }
+      ],
+      "id": "zoom",
+      "text": "Start with a person beside CMS, a detector 21.6 m long. Pull the slider out to its cavern, the collider ring and the Earth.",
+      "title": "From you to the Earth",
+      "view": {
+        "arg": "",
+        "name": "powers"
+      }
+    },
+    {
+      "claims": [
+        {
+          "covers": "Here many detectors stand at one scale beside a person",
+          "field": "specs.diameter",
+          "ref": "detector:cms"
+        },
+        {
+          "covers": "CMS, 14.6 m across",
+          "field": "specs.diameter",
+          "ref": "detector:cms"
+        },
+        {
+          "covers": "ATLAS, 25 m across",
+          "field": "specs.diameter",
+          "ref": "detector:atlas"
+        }
+      ],
+      "id": "lineup",
+      "text": "Here many detectors stand at one scale beside a person. Find CMS, 14.6 m across, and ATLAS, 25 m across.",
+      "title": "Detectors beside a person",
+      "view": {
+        "arg": "",
+        "name": "detector-scale"
+      }
+    },
+    {
+      "claims": [
+        {
+          "covers": "Put the two in one room",
+          "field": "specs.length",
+          "ref": "detector:cms"
+        },
+        {
+          "covers": "ATLAS is 44 m long",
+          "field": "specs.length",
+          "ref": "detector:atlas"
+        },
+        {
+          "covers": "CMS 21.6 m",
+          "field": "specs.length",
+          "ref": "detector:cms"
+        }
+      ],
+      "id": "room",
+      "question": {
+        "answer": "About 2: ATLAS is roughly twice as long as CMS.",
+        "calculation": [
+          {
+            "field": "specs.length",
+            "name": "long",
+            "ref": "detector:atlas",
+            "unit": "m"
+          },
+          {
+            "field": "specs.length",
+            "name": "short",
+            "ref": "detector:cms",
+            "unit": "m"
+          },
+          {
+            "digits": 1,
+            "expression": "long / short",
+            "name": "ratio",
+            "unit": "",
+            "value": 2
+          }
+        ],
+        "claims": [
+          {
+            "covers": "44 m",
+            "field": "specs.length",
+            "in": "prompt",
+            "ref": "detector:atlas"
+          },
+          {
+            "covers": "21.6 m",
+            "field": "specs.length",
+            "in": "prompt",
+            "ref": "detector:cms"
+          },
+          {
+            "covers": "ATLAS is roughly twice as long as CMS",
+            "field": "specs.length",
+            "in": "answer",
+            "ref": "detector:atlas"
+          }
+        ],
+        "prompt": "ATLAS is 44 m long and CMS 21.6 m. About how many CMS lengths make one ATLAS length?"
+      },
+      "text": "Put the two in one room and walk between them. ATLAS is 44 m long and CMS 21.6 m.",
+      "title": "Two giants in one room",
+      "view": {
+        "arg": "cms,atlas",
+        "name": "room"
+      }
+    },
+    {
+      "camera": {
+        "altitude": 0.1,
+        "lat": 46.31,
+        "lng": 6.08
+      },
+      "claims": [
+        {
+          "covers": "CMS does not stand on the surface",
+          "field": "depth",
+          "ref": "site:cern-point-5-cms"
+        },
+        {
+          "covers": "The centre of the detector is 89 m below ground",
+          "field": "depth",
+          "ref": "site:cern-point-5-cms"
+        }
+      ],
+      "id": "down",
+      "select": "site:cern-point-5-cms",
+      "text": "CMS does not stand on the surface. The centre of the detector is 89 m below ground.",
+      "title": "Under your feet"
+    },
+    {
+      "claims": [
+        {
+          "covers": "The Large Hadron Collider is a ring 26,659 m round",
+          "field": "specs.circumference",
+          "ref": "accelerator:lhc"
+        },
+        {
+          "covers": "Ride a proton up the chain of accelerators",
+          "field": "specs.circumference",
+          "ref": "accelerator:lhc"
+        }
+      ],
+      "id": "ring",
+      "question": {
+        "answer": "About 1200 detectors, end to end.",
+        "calculation": [
+          {
+            "field": "specs.circumference",
+            "name": "ring",
+            "ref": "accelerator:lhc",
+            "unit": "m"
+          },
+          {
+            "field": "specs.length",
+            "name": "cms",
+            "ref": "detector:cms",
+            "unit": "m"
+          },
+          {
+            "digits": 2,
+            "expression": "ring / cms",
+            "name": "count",
+            "unit": "",
+            "value": 1200
+          }
+        ],
+        "claims": [
+          {
+            "covers": "26,659 m",
+            "field": "specs.circumference",
+            "in": "prompt",
+            "ref": "accelerator:lhc"
+          },
+          {
+            "covers": "21.6 m",
+            "field": "specs.length",
+            "in": "prompt",
+            "ref": "detector:cms"
+          },
+          {
+            "covers": "detectors, end to end",
+            "field": "specs.length",
+            "in": "answer",
+            "ref": "detector:cms"
+          }
+        ],
+        "prompt": "The ring is 26,659 m round and CMS is 21.6 m long. About how many CMS lengths fit round it?"
+      },
+      "text": "The Large Hadron Collider is a ring 26,659 m round. Ride a proton up the chain of accelerators to a collision.",
+      "title": "Once round the ring",
+      "view": {
+        "arg": "lhc",
+        "name": "ride"
+      }
+    },
+    {
+      "camera": {
+        "altitude": 0.15,
+        "lat": -35.2,
+        "lng": -69.3
+      },
+      "claims": [
+        {
+          "covers": "In the open, a detector can dwarf any hall",
+          "field": "specs.area",
+          "ref": "detector:pierre-auger-observatory"
+        },
+        {
+          "covers": "The Pierre Auger Observatory spreads 1660 particle detectors",
+          "field": "specs.station_count",
+          "ref": "detector:pierre-auger-observatory"
+        },
+        {
+          "covers": "over 3000 km²",
+          "field": "specs.area",
+          "ref": "detector:pierre-auger-observatory"
+        }
+      ],
+      "id": "plain",
+      "select": "detector:pierre-auger-observatory",
+      "text": "In the open, a detector can dwarf any hall. The Pierre Auger Observatory spreads 1660 particle detectors over 3000 km².",
+      "title": "A detector the size of a region"
+    },
+    {
+      "claims": [
+        {
+          "covers": "Some experiments span a country",
+          "field": "baselines.site:kamioka-mozumi-mine-super-kamiokande.distance",
+          "ref": "beamline:j-parc-neutrino"
+        },
+        {
+          "covers": "travels 295.3 km from J-PARC to Super-Kamiokande",
+          "field": "baselines.site:kamioka-mozumi-mine-super-kamiokande.distance",
+          "ref": "beamline:j-parc-neutrino"
+        }
+      ],
+      "id": "japan",
+      "text": "Some experiments span a country. A neutrino beam travels 295.3 km from J-PARC to Super-Kamiokande.",
+      "title": "Across a country",
+      "view": {
+        "arg": "j-parc-neutrino",
+        "name": "ride"
+      }
+    },
+    {
+      "claims": [
+        {
+          "covers": "a beam from Fermilab will run 1285 km to South Dakota",
+          "field": "baselines.0.distance",
+          "ref": "beamline:lbnf"
+        },
+        {
+          "covers": "The cut through the Earth shows it passing underground",
+          "field": "baselines.0.distance",
+          "ref": "beamline:lbnf"
+        }
+      ],
+      "id": "crust",
+      "text": "Longer still, a beam from Fermilab will run 1285 km to South Dakota. The cut through the Earth shows it passing underground.",
+      "title": "Through the planet",
+      "view": {
+        "arg": "lbnf",
+        "name": "beam-section"
+      }
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "Drag the slider all the way out to the Earth, whose mean radius is 6371 km",
+          "locator": "'Bulk parameters' table, volumetric mean radius",
+          "quote": "Volumetric mean radius (km) 6371.000",
+          "sources": [
+            "src:tours-nasa-earth-fact-sheet"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "earth",
+      "text": "Drag the slider all the way out to the Earth, whose mean radius is 6371 km, then come back to CMS and walk into it.",
+      "title": "The whole planet",
+      "view": {
+        "arg": "",
+        "name": "powers"
+      }
+    }
+  ],
+  "summary": "Grow from your own height to detectors, rings, neutrino beams and the Earth.",
+  "type": "tour"
+}
