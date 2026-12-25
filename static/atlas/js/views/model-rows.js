@@ -22,7 +22,14 @@ export function detectorName(name) {
   return /(hybrid|neutrino|fluorescence|\S\([^)]*\))$/i.test(bare) ? name : bare;
 }
 
-export const pageName = (name) => `${name}, inside and out`;
+/** A model page's title (hepgraph/atlas/models.py page_title; a test compares). "Inside and
+ * out" is not said of a model that draws one piece, or an outline with nothing inside. */
+export function pageName(name, model) {
+  if (model?.solid_outline) return `${name}, its outline`;
+  if (model?.draws === 'part') return `${name}, one part of it`;
+  if (model?.draws === 'main_volume') return `${name}, its main sensitive volume`;
+  return `${name}, inside and out`;
+}
 
 const record = (atlas, slug) => (atlas.detectors || {})[`detector:${slug}`];
 
@@ -30,8 +37,11 @@ const record = (atlas, slug) => (atlas.detectors || {})[`detector:${slug}`];
 export async function modelPageTitle(slug, atlas, loader) {
   const detector = record(atlas, slug);
   if (!detector) return null;
-  if (!LAYERED.includes(slug) && loader?.isBundleListed && !(await loader.isBundleListed(`models/${slug}.json`))) return null;
-  return pageName(detector.name);
+  if (LAYERED.includes(slug)) return pageName(detector.name);
+  if (loader?.isBundleListed && !(await loader.isBundleListed(`models/${slug}.json`))) return null;
+  // what an outline draws is in the index of models; without it the title says no more than the name
+  const row = await loader?.getModelIndex?.().then((index) => index.models[slug]).catch(() => null);
+  return row ? pageName(detector.name, row) : detector.name;
 }
 
 export function modelParent(slug, atlas) {

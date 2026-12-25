@@ -311,6 +311,22 @@ def test_the_walk_backs_out_of_the_cut_quarter_looking_at_the_centre():
         assert math.hypot(*pose["eye"]) == pytest.approx(pose["distance"])
 
 
+def test_the_walk_starts_inside_a_solid_target_at_the_centre():
+    def start(role, r0=0):
+        core = _layer("core", {"kind": "tube", "axis": "y", "r0": r0, "r1": 0.7, "z0": -0.7, "z1": 0.7})
+        core["role"] = role
+        layers = [core, _round(0.75), _round(3.8)]
+        return _poses("xenon-cylinder", [-3.8, -3, -3.8], [3.8, 3, 3.8], layers)[0]
+
+    pose = start("target_volume")
+    assert math.hypot(pose["eye"][0], pose["eye"][2]) < 0.7 and abs(pose["eye"][1]) < 0.7
+    assert start("cryostat")["distance"] == pytest.approx(0.9), "other parts keep the old start"
+    assert start("target_volume", r0=0.1)["distance"] == pytest.approx(0.9)
+    # boxes have no reach: nothing to start inside
+    box = dict(_layer("box", _box(1)), role="target_volume")
+    assert _poses("lar-box", [-1, -1, -1], [1, 1, 1], [box])[0]["distance"] == pytest.approx(0.06 * 1.3)
+
+
 def test_a_spectrometer_is_walked_down_its_beam_from_the_cut_side():
     poses = _poses("forward-spectrometer", [-6, -5, -1], [6, 5, 20], [])
     assert [p["at"][2] for p in poses] == pytest.approx([7.2, 12.2, 17.2, 22.2, 27.2])
@@ -413,8 +429,8 @@ def test_the_slider_and_the_line_agree_at_every_step_of_every_flagship(flagships
     assert {row["where"] for row in walk_rows} == {"inside", "facing", "outside"}
     assert sorted({row["slug"] for row in walk_rows if row["label"] == BEAM}) == ["katrin", "lhcb"]
     view = (MODEL3D.parent / "views" / "model.js").read_text(encoding="utf-8")
-    for wiring in ("const words = walkText(metres, layer, where, beamZero(bundle));",
-                   "const said = whereWords(where, layer);",
+    for wiring in ("const words = walkText(metres, layer, where, beamZero(bundle), context);",
+                   "const said = whereWords(where, layer, context);",
                    "distance.setAttribute('aria-valuetext', words);", "distanceText.textContent = words;",
                    "whereLine.textContent = said;", "h('label', { for: 'm3-distance' }, walkLabel(bundle))"):
         assert wiring in view, wiring
@@ -427,8 +443,8 @@ OUTSIDE = "You are outside the detector."
 VERIFIED = [
     # CMS, LZ, Super-Kamiokande: a cylinder is left by its radius, not by the corner of its box
     ("cms", 80, "9.5 m, outside the detector", OUTSIDE),
-    ("lz", 80, "3.5 m, in the water shield tank", "You are inside the water shield tank."),
-    ("lz", 90, "4.2 m, outside the detector", OUTSIDE),
+    ("lz", 90, "4 m, in the water shield tank", "You are inside the water shield tank."),
+    ("lz", 95, "4.5 m, outside the detector", OUTSIDE),
     ("super-kamiokande", 70, "19 m, in the steel tank and outer detector water",
      "You are inside the steel tank and outer detector water."),
     ("super-kamiokande", 80, "21 m, outside the detector", OUTSIDE),
@@ -785,11 +801,12 @@ console.log(JSON.stringify(out));
 
 def test_in_one_room_the_cut_takes_no_unit_of_a_small_array_away():
     """ "Cut both open" is on at first beside a detector that can be cut: it took two of the
-    H.E.S.S. telescopes away. An array of a few units keeps them all; a large one is cut."""
+    H.E.S.S. telescopes away. No array on the ground loses a unit, whatever stands beside it."""
     veritas, hess, auger = room_units([["veritas", "cms"], ["cms", "h-e-s-s"], ["pierre-auger-observatory", "cms"]])
     assert (veritas["cut"], veritas["units"]) == (True, {"veritas/stations": 4})
     assert (hess["cut"], hess["units"]) == (True, {"h-e-s-s/small-telescopes": 4, "h-e-s-s/large-telescope": 1})
-    assert auger["cut"] is True and 0 < min(auger["units"].values()) < 1660  # a quarter of the stations is away
+    # CMS beside it is cut; Auger keeps its stations (a quarter away would leave about 1,200)
+    assert auger["cut"] is True and auger["units"]["pierre-auger-observatory/main-array"] > 1500
 
 
 def test_in_one_room_no_tag_is_laid_over_a_unit_of_a_small_array():

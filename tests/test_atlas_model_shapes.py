@@ -559,9 +559,9 @@ console.log(JSON.stringify([
 """, _bundles())
     assert got == [
         "25.7 m long, 14 m across. 7 parts, 6 with sourced sizes.",
-        "Magnet · 6.3 m inside",
+        "Magnet · 6.3 m inner diameter",
         "Muon system · size not sourced",
-        "Superconducting solenoid. Magnet. 6.3 m inside.",
+        "Superconducting solenoid. Magnet. 6.3 m inner diameter.",
         "0.7 m, in the silicon strip tracker",
         "12 m, between parts",
         "2 m, in the LXe target",
@@ -631,7 +631,7 @@ console.log(JSON.stringify(['inside', 'facing', 'outside'].flatMap((w) => [D.wal
     ]
     assert not [text for text in got[2:] if "in the" in text]
     view = (ATLAS / "js" / "views" / "model.js").read_text(encoding="utf-8")
-    assert "walkText(metres, layer, where, beamZero(bundle))" in view
+    assert "walkText(metres, layer, where, beamZero(bundle), context)" in view
 
 
 def test_a_picture_saved_from_outside_does_not_say_inside() -> None:
@@ -641,7 +641,7 @@ def test_a_picture_saved_from_outside_does_not_say_inside() -> None:
         "Seen from outside the detector, 9.5 m from the centre.",
     ]
     view = (ATLAS / "js" / "views" / "model.js").read_text(encoding="utf-8")
-    assert "walkNote(metres, where, beamZero(bundle))" in view
+    assert "walkNote(metres, where, beamZero(bundle), context)" in view
 
 
 def test_a_cylinder_is_left_by_radius_not_by_the_corner_of_its_box() -> None:

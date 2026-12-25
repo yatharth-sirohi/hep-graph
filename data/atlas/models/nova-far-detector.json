@@ -8,6 +8,20 @@
     "text": "The far detector as built on the surface near Ash River, Minnesota."
   },
   "detector_id": "detector:nova-far-detector",
+  "envelope": {
+    "dims": {
+      "height": {
+        "from_spec": "height"
+      },
+      "length": {
+        "from_spec": "length"
+      },
+      "width": {
+        "from_spec": "width"
+      }
+    },
+    "shape": "box"
+  },
   "field": [],
   "frame": {
     "origin": "The middle of the detector"
@@ -147,11 +161,11 @@
     },
     {
       "name": "Avalanche photodiodes and electronics",
-      "reason": "No sizes or positions were found in the papers read."
+      "reason": "They sit on the top and on one side of the detector, at the ends of the tubes. The papers give no full size for them."
     },
     {
       "name": "Detector hall",
-      "reason": "One paper prints the building as 100.8 m long, 20.16 m wide and 20.16 m high (its own figures in feet disagree); a survey poster prints the hall as 20.4 m wide and 113.8 m long. Neither says where the detector stands in it, and no wall thickness is printed."
+      "reason": "One paper prints the building as 100.8 m long, 20.16 m wide and 20.16 m high (its own figures in feet disagree); a survey poster prints the hall as 20.4 m wide and 113.8 m long. The poster puts the detector at the south end, in a part sunk 16 m into the rock, but prints no distances to the walls and no wall thickness."
     },
     {
       "name": "Granite berm",

@@ -130,6 +130,16 @@ def test_outcome_table(bundles):
 
 
 @needs_node
+def test_a_positive_electron_is_called_a_positron(bundles):
+    out = _trace(bundles, [{"kind": "electron", "energy": 20, "charge": 1, "phi": 0},
+                           {"kind": "electron", "energy": 20, "charge": -1, "phi": 0}])
+    for tracks in out.values():
+        assert [t["sentence"].split(" left ")[0] for t in tracks] == ["The positron", "The electron"]
+    view = (JS / "views" / "fire.js").read_text(encoding="utf-8")
+    assert "${trackKindName(t.kind, t.charge)}" in view  # the track's title, too
+
+
+@needs_node
 def test_neutral_particles_are_never_curved(bundles):
     asks = [{"kind": k, "energy": e, "charge": 1, "phi": 1.0}
             for k in ("photon", "neutron", "neutrino") for e in ENERGIES]

@@ -6,7 +6,7 @@
 
 import { figureWords, nextFigures } from '../model3d/figure-sizes.js';
 import * as state from '../state.js';
-import { WORDS, enlargedWords, announceLayer, legendRoles } from '../model3d/describe.js';
+import { WORDS, enlargedWords, announceLayer, legendRoles, opensCut } from '../model3d/describe.js';
 import { createLayerList, createLayerPanel, h, layerClaims } from '../model3d/layer-list.js';
 import { roleColour, stageColours } from '../model3d/palette.js';
 import { ensureStyles } from './model.js';
@@ -133,7 +133,10 @@ export async function mount(ctx) {
     return el;
   };
   const swapButton = button('rm-swap', 'Swap sides', () => go([pair[1], pair[0]], 'rm-swap', cut));
-  const cutButton = button('rm-cut', 'Cut both open', () => toggleCut());
+  // Arrays and filled outlines are left whole (describe.opensCut).
+  const opened = bundles.filter(opensCut).length;
+  const cutButton = button('rm-cut', opened === 2 ? 'Cut both open' : 'Cut open', () => toggleCut());
+  cutButton.hidden = !opened;
   const figureButton = button('rm-building', figureWords(figures, largest), () => toggleFigures());
   const smallButton = button('rm-smaller', 'Go to the smaller one', () => {
     stage?.frameModel(smaller);
@@ -228,7 +231,7 @@ export async function mount(ctx) {
       const id = own(selected);
       panels[i].show(id, { extraNote: stage?.seeThrough.includes(selected) ? seeThroughNote : null });
     });
-    cutButton.setAttribute('aria-pressed', String(cut));
+    cutButton.setAttribute('aria-pressed', String(cut && opened > 0));
     figureButton.textContent = figureWords(figures, largest);
     smallButton.hidden = !stage || !smaller;
     drawFlat();
@@ -266,10 +269,11 @@ export async function mount(ctx) {
   }
 
   function toggleCut() {
-    if (!stage) return;
+    if (!stage || !opened) return;
     cut = !cut;
     stage.setCut(cut);
-    host.announce(cut ? 'Both cut open.' : 'Both closed.');
+    if (opened === 2) host.announce(cut ? 'Both cut open.' : 'Both closed.');
+    else host.announce(cut ? 'Cut open.' : 'Closed.');
     paint();
     writeURL();
   }

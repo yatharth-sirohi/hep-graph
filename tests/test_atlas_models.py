@@ -1425,7 +1425,7 @@ def walled_vessel(row):
 
 def test_no_built_model_says_inside_without_a_sourced_wall(atlas):
     """Over every shipped model: the generated words and the fact labels that the viewer reads
-    as "inside" ("6.3 m inside" in the list of parts)."""
+    as "inside" (a list of parts names an inner size in full: "6.3 m inner diameter")."""
     said = 0
     for slug, rec in sorted(atlas.models.items()):
         if rec.get("type") != "detector_model":  # the shaft ride, the zoom and the ride: lengths only

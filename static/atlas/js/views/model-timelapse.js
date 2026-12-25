@@ -12,6 +12,8 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
   'October', 'November', 'December'];
 const PLAY_MS = 160;
 export const NO_DATE = 'Date not found';
+/** A part with no date is left out until the last step, which says nothing about when it went in. */
+export const NO_DATE_ROW = `${NO_DATE}: shown at the last step.`;
 
 // ---- pure: which parts, at which month ---------------------------------------
 /** "2007-12" -> a count of months, so that months can be walked. */
@@ -37,6 +39,18 @@ export function visibleAt(bundle, month) {
   return new Set(bundle.layers
     .filter((l) => (l.installed ? monthNumber(l.installed.month) <= at : at >= last))
     .map((l) => l.id));
+}
+
+/** What a part's row in the list says of its date. Only a dated part can be "not there yet". */
+export const rowDate = (layer, absent) => (layer.installed
+  ? `Date: ${layer.installed.text}${absent ? '. Not there yet.' : ''}` : NO_DATE_ROW);
+
+/** "6 of 17 parts shown", and while parts with no date are held back, how many those are. */
+export function shownWords(bundle, month) {
+  const shown = visibleAt(bundle, month);
+  const held = bundle.layers.filter((l) => !l.installed && !shown.has(l.id)).length;
+  const why = held ? `; ${held} ${held > 1 ? 'have no date and appear' : 'has no date and appears'} at the end` : '';
+  return `${shown.size} of ${bundle.layers.length} parts shown${why}.`;
 }
 
 /** How many of a group had gone in by `month`. */
@@ -171,7 +185,7 @@ export function createTimelapse({ bundle, loadSources, reducedMotion, onChange, 
     const counted = spoken
       ? tallies.map((t) => ` ${countAt(t.count, month)} of ${t.count.total} ${t.count.word}.`) : [];
     const empty = shown ? '' : ' The picture stays empty until a part is all in.';
-    return `${monthWords(month)}: ${shown} of ${bundle.layers.length} parts shown.${counted.join('')}${empty}`;
+    return `${monthWords(month)}: ${shownWords(bundle, month)}${counted.join('')}${empty}`;
   }
 
   let said = '';
@@ -245,8 +259,7 @@ export function createTimelapse({ bundle, loadSources, reducedMotion, onChange, 
       const absent = Boolean(there && !there.has(layer.id));
       eye.disabled = absent;
       if (!there) continue;
-      pick.append(h('span', { class: 'm3-row-detail m3-row-date' },
-        `${layer.installed ? `Date: ${layer.installed.text}` : NO_DATE}${absent ? '. Not there yet.' : ''}`));
+      pick.append(h('span', { class: 'm3-row-detail m3-row-date' }, rowDate(layer, absent)));
       if (absent && !userHidden.has(layer.id)) pick.parentElement.classList.add('is-hidden');
     }
   }

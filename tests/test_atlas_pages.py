@@ -156,7 +156,7 @@ def test_the_browser_gives_every_page_the_title_the_server_wrote():
       import fs from 'node:fs';
       const read = (name) => JSON.parse(fs.readFileSync(`static/atlas/generated/${name}.json`));
       const { pageTitle } = await import('./static/atlas/js/page-title.js');
-      const loader = { getResults: async () => read('results'), getDocuments: async () => read('documents'), getInstitutions: async () => read('institutions') };
+      const loader = { getResults: async () => read('results'), getDocuments: async () => read('documents'), getInstitutions: async () => read('institutions'), getModelIndex: async () => read('models/index') };
       const cache = {};
       for (const key of Object.keys(loader)) { const load = loader[key]; loader[key] = () => (cache[key] ||= load()); }
       const atlas = read('atlas'), out = {};
@@ -214,13 +214,17 @@ def test_the_preview_of_a_shared_link_uses_the_short_title_and_the_tab_keeps_the
     assert head.title == f'{listed[key][0]} · HEP Atlas'
 
 
-def test_every_model_page_says_its_size_and_that_it_can_be_walked_into():
+def test_every_model_page_says_its_size_and_only_what_can_be_done_there():
     listed, _ = built()
     index = json.loads((GENERATED / 'models' / 'index.json').read_text())['models']
     assert len(index) > 100
     for slug, row in index.items():
         text = listed[f'view/model/{slug}'][1]
-        assert row['size_text'].lower() in text.lower() and 'walk into it' in text, (slug, text)
+        assert row['size_text'].lower() in text.lower(), (slug, text)
+        # a filled outline has no inside: its page has neither button
+        assert ('walk into it' in text) is not bool(row.get('solid_outline')), (slug, text)
+    assert 'cut it open' not in listed['view/model/aleph'][1] + listed['view/model/veritas'][1]
+    assert 'cut it open and walk into it' in listed['view/model/cms'][1]
     assert listed['view/models'][1].startswith(f'{len(index)} detectors ')
 
 
@@ -250,7 +254,7 @@ def test_every_shell_that_draws_one_part_says_so():
     # any shell, were its record to say `part`: the check below is empty until one does
     atlas = json.loads((GENERATED / 'atlas.json').read_text())
     bundles = {f'models/{path.name}': json.loads(path.read_text()) for path in (GENERATED / 'models').glob('*.json')}
-    shells = {slug: {**row, 'draws': 'part'} for slug, row in bundles['models/index.json']['models'].items() if row['level'] == 'shell'}
+    shells = {slug: {**row, 'draws': 'part', 'solid_outline': False} for slug, row in bundles['models/index.json']['models'].items() if row['level'] == 'shell'}
     said = pages.model_texts(atlas, {**bundles, 'models/index.json': {'models': shells}})
     assert len(shells) > 100
     assert [s for s in shells if not said[f'view/model/{s}'].startswith('One part only is drawn')

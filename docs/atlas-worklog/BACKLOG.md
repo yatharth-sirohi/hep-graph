@@ -945,3 +945,82 @@ sentence below the first screen on most records; a detector's panel does not sho
 published size, which stays on the model page; on maps, "Follow the proton" and the legend start open;
 the sterile-neutrino electron panel's minimum was lowered from 14 points to 11; Daya Bay, the ESSnuSB far
 detector and Jinping count as whole detectors in the outline count (128 with them, 125 without).
+
+## Landing review, 25 December
+
+Findings of the one review round (flagship models and 3D screens) that are not wrong facts, broken pages or
+unreadable. Open. One line each: where, what, evidence, size.
+
+- `data/atlas/models/cms.json`, not_drawn: the shielding round the forward calorimeters (40 cm steel, 40 cm concrete, 5 cm polyethylene) is neither drawn nor listed. Evidence: CMS paper section 5.4, page 146, figure 7.47. Size S.
+- `data/atlas/models/cms.json`, outer HCAL: the printed radial distance 4.07 m is the outer face of the middle ring and the inner face of rings 1 and 2, and no note says so. Evidence: CMS paper section 5.3, pages 138 and 139. Size S.
+- `data/atlas/models/cms.json`, hcal-barrel dims.r_in (1.77 m): no note that figure 7.47 labels 1.930 m for the bottom of the HB box. Evidence: CMS paper figure 7.47, page 198, and page 122. Size S.
+- Walk inside a model (CMS, LZ): a part selected before the walk leaves all others faded, a see-through haze in which the selection is hard to make out. Evidence: /atlas/view/model/cms, choose the forward calorimeter, then walk in; clear with nothing selected. Size S.
+- `data/atlas/models/lz.json`, line above the picture: begins "From the 2017 design report." without saying that it is about the water tank's size. Evidence: /atlas/view/model/lz, first screen. Size S.
+- `data/atlas/models/super-kamiokande.json`, not_drawn "Rock cavern": says the paper gives no cavern dimensions; figure 40 labels one outline 4000 cm by 4200 cm without saying whether it is tank or rock. Evidence: Nucl. Instrum. Meth. A 501, page 452. Size S.
+- ATLAS model at 360x780, "Cut open" off: about six long black lines on the closed outer muon barrel, apparently barrel toroid coil edges showing through (cause not traced; try tighter camera near and far planes or less depth bias on edge lines); evidence: seen at 360 wide, not at 1440 or 1920; size: small.
+- IceCube model, DeepCore layer: the text reads as if DeepCore were its eight strings only; add that it also uses the seven standard strings around them, drawn with the main array; evidence: arXiv:1612.05093, section 1.1.2; size: one sentence.
+- Walk-in view of string arrays (IceCube): says "You are facing the In-ice array, 78 primary strings" while the viewer is inside the array, at 0, 30 and 60 on the slider, with a capital mid-sentence; say "You are inside the in-ice array" within its outline and depth range and lower-case the first letter; evidence: walk-in screenshots at 1440; size: small code change.
+- ALICE model, `l3-magnet`: the yoke and coil are eight-sided but drawn round, and only a closed source note says so; say it in `what` (or draw an octagon). Evidence: JINST 3 S08002, section 2.3.1 ("octagonal aluminium coil", "octagonal steel flux return yoke"). Size: small (wording) or medium (octagon shape).
+- ALICE model, `tof`: the barrel is drawn as a whole ring and nothing says three of its 90 modules were left out in front of PHOS; add the sentence to `what`. Evidence: JINST 3 S08002, section 3.4.2. Size: small.
+- JUNO model, `large-sensors`: the 20-inch sensors are drawn on the frame, their faces really sit about 0.8 m further in, and only a note on `unit_d` says so; say it in `what`. Evidence: arXiv:2104.02565, section 3.2.1 (1.42 m water buffer). Size: small.
+- JUNO model, configuration and `not_drawn`: "The sphere is taken to sit in the middle of the water pool" could cite the printed depth of the centre (22.25 m below the hall floor), and the experimental hall is missing from `not_drawn`. Evidence: arXiv:2104.02565, section 1.2 (floor -430.5 m, dome -403.5 m, centre -452.75 m). Size: small.
+- JUNO model, `large-sensors` parts list: the row reads "17596 (4939 dynode-PMTs + 12657 MCP-PMTs)", jargon with no thousands separator that wraps; give a written count "17,596" sourced from arXiv:2511.14590, section 2.1. Evidence: parts list at 1440 and 1920 wide. Size: small.
+- LHCb model, "Walk along the beam" (`walkPlace` in static/atlas/js/model3d/scene.js, `whereWords`/`walkText` in describe.js): "You are facing the tracking stations T1 to T3" (halfway: "facing the muon station M3") names the part at the point looked at while other parts stand in front of it; say "looking towards" for beam walks, leaving decision 49's slider wording otherwise. Evidence: shots/FR4/lhcb-1440-3walk.png, -3walk50.png. Size: small.
+- LHCb parts list, M1 to M5: rows say "half-width 480 cm" beside calorimeters given by full width, so M2 (9.6 m wide) reads narrower than the HCAL (8.4 m); show the full width in the row, keep the printed half-width in the panel. Evidence: shots/FR4/lhcb-1440-1first.png; JINST 3 S08005 table 6.5 gives one quadrant. Size: small.
+- Pierre Auger model, not_drawn "Buried muon detectors (AMIGA)" (data/atlas/models/pierre-auger-observatory.json): the reason could also give what the paper prints (modules 2 x 10 m2 + 2 x 5 m2, 5 m of sideways clearance from the tank), leaving only their arrangement to the drawing. Evidence: arXiv:1502.01323, caption of figure 53 (PDF page 75). Size: small.
+
+### Activities
+
+Screen review of fire, shaft, powers, the rides and the activities list: the findings that are wording,
+layout or looks. Pictures named are in the review's screenshot folder. All Open.
+
+- Fire a particle at 360x780 (`/atlas/view/fire/cms`, `/atlas`): the first screenful is the form; the Fire button (y=713) is partly under the bottom bar and the picture starts at y=904. Put the picture first and tighten the controls. Evidence: firecms-phone.png. S
+- Fire a particle, all sizes: nothing beside the picture says which coloured ring stopped the particle; the colour key is the parts list further down (y=2542 on a phone). Add a one-line key under the picture and "Press a ring to see what it is". Evidence: fire-cms-20.png. S
+- Rides (`/atlas/view/ride/lbnf` and "Other rides"): DUNE and the other experiment names are missing from rows, title and picture; the ride picker is a folded line at the bottom; the proton page does not say there are neutrino rides. Evidence: picker text "A neutrino, Fermilab → SURF"; y=1843 on a phone. S
+- Neutrino rides, stops 1 and 4: record text shown as page text (decay volume, off-axis, mrad, wide band, m.w.e., "high-power production target") with no explanation; "the section view of this beam" is not a link (ride.js, "What this leaves out"). Evidence: ride-nova-laptop-full.png, ride-dune-laptop-full.png. S
+- Powers of ten, Cavern stop, "Where these numbers come from": the record id "(src:cms-official-civil-engineering-page)" is printed twice (data/atlas/models/powers-of-ten.json, the cavern width and height notes). Evidence: press key 3 and open the sources. S
+- Proton ride, Booster stop (`/atlas/view/ride/lhc`): the 157 m ring is drawn over itself because a stretch is SEEN_M + 260 m long (ride-3d.js build() and placeFrames()); limit a closed ring to one lap. Evidence: ridelhc-stop2.png. S
+- Proton ride map strip: the LHC ring's line runs through the word "ATLAS" (ride.js, the collision label); at the collision stop there is no real close-up around Point 1 (the close-up that repeated the whole chain's map is now left out). Evidence: ridelhc-map5.png. S
+- Neutrino rides, section picture: "Depth stretched ×N" sits on the frame's bottom border (crowded under "100 km along" on a phone); "The trip is this" in the small Earth does not read as a sentence. Evidence: ride-nova-phone.png, ride-dune-phone.png. S
+- Activities list (`/atlas/view/activities`): eight text boxes, no pictures, rows of five and three on a projector. Give each card a small drawing and a 4 by 2 grid. Evidence: activities-laptop.png, activities-projector.png. M
+- Fire a particle: the Detector picker is an unstyled browser control (static/atlas/model3d.css, .fp-detector select); "Your tracks" heads nothing before the first shot. Evidence: firecms-laptop.png, firecms-projector.png. S
+- Fire a particle, parts list (`/atlas/view/fire/cms`, `/atlas`): each row now names its quantity in full, but inner radii and inner diameters still alternate and the units still mix cm, mm and m ("4550 mm", "7.100 m"); show one quantity in one unit. Evidence: fire-cms-20-full-full.png. S
+- Fire a particle: a positive muon's track title does not add "(antimuon)", as a positive electron's now says "Positron" (views/fire.js, trackName). Evidence: words under "Your tracks". S
+
+### What a detector sees, discoveries, tours and saved pictures
+
+One line each: where; what; evidence; size (S under an hour, M a few hours). From the screen review of the landed tree (screenshots were on the build machine).
+
+- `view/sees/*` at 360x780; no part of the picture is in the first screen, and a chosen event plays below the fold: put the stage after the notice and scroll to it on Play; picture starts 850-920 px down (`sees.js`, `sees.css`); M.
+- `view/sees/*` at 1440x900; about 490 px of heading and controls above the picture cut off the later track and the foot of the array and tank: controls beside the stage from 1000 px; `sees.css`; M.
+- `view/design` at 360x780; the drawing is about two screens down, so adding or moving a layer shows no change: drawing under the notice, shorter intro; starts near 1400 of 4068 px; M.
+- `view/model/*` time-lapse; parts not yet installed are struck through like hidden or cancelled ones: muted text without the strike; `model3d.css` `.m3-row.is-hidden`; S.
+- `view/discovery/higgs` projector theme at 1920x1080; page capped at 1100 px, plot lettering about 14 px, explanation taller than the plot: wider cap, fold the explanation; `discovery.css`; S.
+- `view/discovery` with no name; 404 reading 'no discovery called ""' with no link to the Higgs one: open `higgs` by default; `discovery.js`, `pages.py`; S.
+- `view/discovery/higgs` with No Higgs; "Chance of 43 or more from background alone: about an even chance or more." does not parse: "Background alone gives 43 or more at least half the time."; `discovery.js`; S.
+- `tour/cms-from-the-inside-out?present=1` at 1920x1080; the 3D picture gets about 37% of the width beside a second card and the parts list: hide them when presenting; `tours.css`, `model3d.css`; M.
+- `tour/what-stops-a-particle` steps 1-6; the same map while the text explains CMS layers: give each step a view of the CMS model with that layer; tour record; M.
+- `tour/what-stops-a-particle` step 7; caption says compare with an electron but the page opens on Muon, and the Detector select is unstyled: preset Electron, style the select; tour record, fire page CSS; S.
+- CMS record card; "12500 t" has no digit grouping; `tour-wha-j-6` panel; S.
+- Poster of `view/model/cms` and `view/sees/super-kamiokande`; only the person is labelled (over the bus), no bus or building label, no scale for the tank: draw the on-screen labels and a scale bar; `export-poster.js`, `model3d/scene.js`, `sees.js`; M.
+- Poster of a model; could state "As of the 2008 detector paper" where the year used to be (the note under the picture already says so); `export-poster.js`; S.
+- Poster of `view/sees/*`; prints the internal code (`muon.side.1`, `track.a.1`) where the page says "Made-up event number 1": use the names in CHOICES; `sees.js`; S.
+- Poster of `view/design`; the source prints as a note and "Sources" shows the fallback line: accept "Source for ...:" in SOURCE_LINE or change the note; `export-poster.js`, `design.js`; S.
+
+### 3D pages
+
+Screen review of the 3D pages (the findings not fixed in the one round; screenshots were in the
+reviewer's scratch folder, named here as evidence).
+
+- `views/model.js`, `model3d.css` (a model at 360x780, walking): the walk's slider is off the screen, below three rows of buttons; put it under the picture and hide the disabled buttons. Evidence: x-cms-phone-walkpressed.png. Size: small.
+- `views/room.js`, `model3d.css` (a room, all sizes): the ratio sentence is below the first screen and the buttons are cut by the bottom bar; say the ratio in the lead and lower the stage about 60 px. Evidence: room-cms_super-kamiokande-laptop-first.png. Size: small.
+- `model3d/scene.js` (model/antares, all sizes): the first picture is almost empty and nothing names the sea surface or the 2 km gap; label the surface, mark the depth, offer "Go to this part". Evidence: antares-laptop-first.png. Size: medium.
+- `views/models-list.js` (view/models): a gallery of 3D detectors with no picture; draw small ones for the layered models and an icon per shape for outlines. Evidence: gallery-phone-first.png. Size: large.
+- `views/models-list.js` (view/models): the filter searches the outlines only, so "cms" shows "0 of 251"; one filter over both groups with a "no match" sentence. Evidence: g-laptop-cms.png. Size: small.
+- `views/model.js`, `views/room.js` (all sizes): the button reads "Cut open" while cut; change the words with the state. Evidence: aleph-laptop-first.png. Size: small.
+- `hepgraph/atlas/models.py` or `model3d/layer-list.js` (array panels: veritas, H.E.S.S., IceCube): repeated "Positions: 1 published position" rows and a note about map projections; merge the rows, move the note to "Inputs and method". Evidence: r-h-e-s-s_icetop-phone-part.png. Size: small.
+- `hepgraph/atlas/models.py` (model/hyper-kamiokande and other upright cylinders): the panel calls the vertical size "Length" where the page says "tall"; label it "Height". Evidence: x-hyper-kamiokande-phone-panel.png. Size: small.
+- `views/model.js` startFlat (no WebGL): the lead still says "Drag to turn it". Evidence: flat-model_aleph-laptop.png. Size: small.
+- `model3d/describe.js`, `model3d/layer-list.js` (one-part models): "1 part, 1 with sourced sizes", "Parts, from the inside out" and previous/next buttons for one row. Evidence: aleph-laptop-first.png. Size: small.
+- `views/room-layout.js` subjectName (room/h-e-s-s,icetop): "IceTop (its IceTop surface stations)" repeats the name. Evidence: room-h-e-s-s_icetop-phone-p1.png. Size: small.
+- `views/host.js` show() (every view): when a slow view finishes opening, focus moves to its title even if the reader has meanwhile opened the header's Menu, which shuts it; move focus only when the reader has not moved it since the view was asked for. Evidence: the tours3d check "poster: any view with Save image" failed twice on a loaded machine, with and without this round's changes. Size: small.

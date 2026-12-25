@@ -1236,7 +1236,7 @@
           "dimension": "length",
           "display": "4.97 m",
           "locator": "JINST 3 S08002, table 4.1, muon spectrometer, Dipole magnet",
-          "note": "Section 2.3.2 says the coils limit the length to 5 m.",
+          "note": "Overall length, set by the coil ends (section 2.3.2 gives 5 m). The two papers read print no length for the yoke alone.",
           "quote": "Overall magnet length … 4.97 m",
           "sources": [
             "src:colliders-lhc-alice-detector-jinst-2008"
@@ -1278,7 +1278,7 @@
       "name": "Muon spectrometer dipole magnet",
       "role": "magnet",
       "shape": "dipole",
-      "what": "A second magnet beside the barrel. Its sideways field bends muons going forward, so their momentum can be measured."
+      "what": "A second magnet beside the barrel. Its sideways field bends muons going forward, so their momentum can be measured. The length includes the coil ends; the iron yoke is shorter than drawn."
     },
     {
       "beyond_envelope": "The muon arm is on one side only, so it reaches farther from the collision point than half the published 26 m length.",

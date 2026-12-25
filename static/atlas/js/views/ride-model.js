@@ -222,6 +222,22 @@ export function depthAlong(ride, s) {
   return ride.radius - Math.hypot(ride.radius * Math.cos(half), x);
 }
 
+/** What a neutrino ride says of a beam or a far detector that is not there yet: the end of the
+ * page's subtitle (the one line above the picture at every size) and the first stop's words,
+ * which are in the future when the beam itself has not run. */
+export function notYet({ unbuilt, farEndOnly, phrase, farName }) {
+  const planned = unbuilt && !farEndOnly;
+  let subtitle = '';
+  if (planned) subtitle = ` (not running yet: the beam is ${phrase})`;
+  else if (farEndOnly) subtitle = ` (${farName} is ${phrase})`;
+  return {
+    subtitle,
+    target: planned
+      ? 'Protons will hit a target. The particles that come out will fly on, decay, and leave neutrinos going the same way, aimed downwards into the ground.'
+      : 'Protons hit a target. The particles that come out fly on, decay, and leave neutrinos going the same way, aimed downwards into the ground.',
+  };
+}
+
 /** Lengths as a reader says them. */
 export function lengthWords(metres) {
   if (metres >= 1000) return `${(metres / 1000).toFixed(metres >= 100000 ? 0 : 1)} km`;

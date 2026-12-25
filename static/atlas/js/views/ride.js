@@ -16,8 +16,8 @@ import { renderEvidenceItem } from '../provenance.js';
 import { EXAGGERATIONS, niceLength, surfaceProfile } from './beam-geometry.js';
 import { beamRows, beamStatusAt, offAxisFor, resolveRow } from './beam-rows.js';
 import {
-  FRAME_EVERY_M, GEOMETRY_BUNDLE, TUNNEL_RADIUS_M, depthAlong, lengthWords, neutrinoRide, pointAt,
-  protonRide, roundTimes, slowdown, timeWords,
+  FRAME_EVERY_M, GEOMETRY_BUNDLE, TUNNEL_RADIUS_M, depthAlong, lengthWords, neutrinoRide, notYet,
+  pointAt, protonRide, roundTimes, slowdown, timeWords,
 } from './ride-model.js';
 
 const CSS_HREF = '/atlas/ride.css';
@@ -452,6 +452,7 @@ async function tunnelPicture(ride, box, strip, isGone) {
       svg.append(s('rect', { width, height: tunnelHeight + 320, fill: colour('--paper') }));
       if (tunnel) svg.append(s('image', { href: tunnel.snapshot(), width, height: tunnelHeight }));
       mapNow.figures.forEach(([, map], n) => {
+        if (map.closest('figure')?.hidden) return;
         const copy = map.cloneNode(true);
         for (const el of [copy, ...copy.querySelectorAll('*')]) {
           const source = el === copy ? map : map.querySelectorAll('*')[[...copy.querySelectorAll('*')].indexOf(el)];
@@ -527,6 +528,9 @@ function buildMaps(ride) {
         zoom = made;
         figures[1][1] = made.svg;
         caption.textContent = `Close up: ${stage.name}`;
+        // A close-up of the LHC is the map of the whole chain over again: it is left out.
+        const figure = zoom.svg.closest('figure');
+        if (figure) figure.hidden = stage.id === 'accelerator:lhc';
       }
       const p = pointAt(stage.path, metres, stage.kind === 'ring');
       for (const panelNow of [all, zoom]) {
@@ -566,6 +570,7 @@ function neutrinoStops(ride, row, atlas, modelled, prov, fromRecord, fromFact, c
   else if (farEndOnly) standing = ` ${row.to.short} is ${status.phrase}: it has recorded none of these neutrinos yet.`;
   else if (unbuilt) standing = ` This beam is ${status.phrase}: no neutrino has made this trip yet.`;
   else if (!status.flowing) standing = ` This beam is ${status.phrase} at present.`;
+  const coming = notYet({ unbuilt, farEndOnly, phrase: status.phrase, farName: row.to.short });
   const km = (v) => `${v.toFixed(v < 10 ? 2 : 1)} km`;
   const distance = fromRecord('From the target to the detector', baseline.distance.display, id, `/baselines/${row.index}/distance`);
   const radius = fromFact('The Earth’s mean radius', ride.facts.earth_radius);
@@ -593,7 +598,7 @@ function neutrinoStops(ride, row, atlas, modelled, prov, fromRecord, fromFact, c
   const stops = [
     {
       title: `At ${row.from.short}: the target`,
-      text: 'Protons hit a target. The particles that come out fly on, decay, and leave neutrinos going the same way, aimed downwards into the ground.',
+      text: coming.target,
       facts: [
         primary?.energy ? fromRecord('Energy of the protons', primary.energy.display, id, '/primary_beam/value/energy') : words('Energy of the protons', 'not recorded'),
         ...(beamline.target ? [fromRecord('The target', beamline.target, id, '/target')] : []),
@@ -653,7 +658,7 @@ function neutrinoStops(ride, row, atlas, modelled, prov, fromRecord, fromFact, c
     count: 3,
     stops,
     alongAt,
-    subtitle: `A neutrino from ${row.from.short} to ${row.to.short}`,
+    subtitle: `A neutrino from ${row.from.short} to ${row.to.short}${coming.subtitle}`,
     lead: `Follow a neutrino ${Number.isInteger(chord) && !baseline.distance.approx ? '' : 'about '}${Math.round(chord)} km through the Earth, from ${row.from.short} to ${row.to.short}.${standing}`,
     badge: 'Illustration: depth is stretched, one dot stands for the whole beam, and the ride is much slower than the real thing.',
     where: (u) => {
@@ -711,17 +716,19 @@ function earthPicture(ride, row, view, box, controls) {
   let width = 0;
   let last = 0;
   function build() {
+    // A projector's text is larger (ride.css), and every line of the section makes room for it.
+    const g = themeNow() === 'projector' ? 1.4 : 1;
     if (narrow.matches) controls.after(globe);
     else box.append(globe);
     width = Math.max(280, Math.round(sectionBox.clientWidth));
     const pad = 24;
     const scale = (width - pad * 2) / chord;
-    const above = 46;
+    const above = 46 * g;
     // The most stretch that leaves the picture and the controls on one screen.
-    const cap = Math.max(150, Math.min(380, window.innerHeight * 0.42) - above - 74);
+    const cap = Math.max(150, Math.min(380, window.innerHeight * 0.42) - above - 74 * g);
     k = [...EXAGGERATIONS].reverse().find((f) => (sagitta - low) * f * scale <= cap) ?? EXAGGERATIONS[0];
     // With no crust line the note about it needs a line of its own under the sites' names.
-    const height = Math.round((sagitta - low) * k * scale + above + (showCrust ? 74 : 92));
+    const height = Math.round((sagitta - low) * k * scale + above + (showCrust ? 74 : 92) * g);
     toX = (x) => pad + (x + chord / 2) * scale;
     const toY = (y) => above + (sagitta - y) * k * scale;
     y0 = toY(0);
@@ -738,7 +745,7 @@ function earthPicture(ride, row, view, box, controls) {
     section.replaceChildren(...[
       s('title', {}, [`Section of the Earth from ${row.from.short} to ${row.to.short}, depth stretched ${k} times`]),
       s('desc', {}, [`The neutrinos go ${chord} km in a straight line, at most ${sagitta.toFixed(1)} km below the surface.`]),
-      s('path', { d: `${line(0)}L${toX(chord / 2)} ${height - 40}L${toX(-chord / 2)} ${height - 40}Z`, class: 'ride-ground' }),
+      s('path', { d: `${line(0)}L${toX(chord / 2)} ${height - 40 * g}L${toX(-chord / 2)} ${height - 40 * g}Z`, class: 'ride-ground' }),
       s('path', { d: line(0), class: 'ride-surface' }),
       showCrust ? s('path', { d: line(crust), class: 'ride-crust' }) : null,
       s('path', { d: `M${toX(-chord / 2)} ${y0}L${toX(chord / 2)} ${y0}`, class: 'ride-path' }),
@@ -747,17 +754,17 @@ function earthPicture(ride, row, view, box, controls) {
       label(toX(0), toY(sagitta) - 8, `${sagitta.toFixed(sagitta < 10 ? 2 : 1)} km deep at most`, 'middle'),
       s('circle', { cx: toX(-chord / 2), cy: y0, r: 5, class: 'ride-end' }),
       s('circle', { cx: toX(chord / 2), cy: y0, r: 5, class: 'ride-end' }),
-      label(toX(-chord / 2) - 4, y0 + 20, row.from.short),
-      label(toX(chord / 2) + 4, y0 + 20, row.to.short, 'end'),
-      label(pad, height - 46, showCrust
-        ? (width < 520 ? `Dashed: ${crust} km, average crust` : `Dashed: ${crust} km down, the average foot of the crust`)
-        : (width < 520 ? `Crust: about ${crust} km, far below` : `The crust goes on to about ${crust} km, far below this picture`)),
-      s('path', { d: `M${pad} ${height - 26}v8h${bar * scale}v-8`, class: 'ride-scale' }),
-      label(pad + bar * scale + 8, height - 18, `${bar} km along`),
+      label(toX(-chord / 2) - 4, y0 + 20 * g, row.from.short),
+      label(toX(chord / 2) + 4, y0 + 20 * g, row.to.short, 'end'),
+      label(pad, height - 46 * g, showCrust
+        ? (width < 520 * g ? `Dashed: ${crust} km, average crust` : `Dashed: ${crust} km down, the average foot of the crust`)
+        : (width < 520 * g ? `Crust: about ${crust} km, far below` : `The crust goes on to about ${crust} km, far below this picture`)),
+      s('path', { d: `M${pad} ${height - 26 * g}v8h${bar * scale}v-8`, class: 'ride-scale' }),
+      label(pad + bar * scale + 8, height - 18 * g, `${bar} km along`),
       // The depth bar stands in the sky above the start, where no line or name can cross it.
       s('path', { d: `M${pad - 4} 12h8M${pad} 12v${deep * k * scale}m-4 0h8`, class: 'ride-scale' }),
-      label(pad + 9, 22, `${deep} km down`),
-      label(width / 2, height - 3, `Depth stretched ×${k}`, 'middle'),
+      label(pad + 9, 22 * g, `${deep} km down`),
+      label(width / 2, height - 3 * g - (g > 1 ? 2 : 0), `Depth stretched ×${k}`, 'middle'),
       dot,
     ].filter(Boolean));
   }
@@ -775,7 +782,7 @@ function earthPicture(ride, row, view, box, controls) {
   observer.observe(sectionBox);
   return {
     draw,
-    setTheme() {},
+    setTheme() { build(); },
     destroy() { observer.disconnect(); },
     figure: () => ({ figures: [section, globe], layout: 'column' }),
   };

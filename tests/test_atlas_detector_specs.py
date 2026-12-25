@@ -7,6 +7,7 @@ Run against the committed bundle, with a few records from the research branches
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -290,3 +291,19 @@ def test_a_derived_size_says_so_and_matches_the_models_radius() -> None:
         source = _read(DATA / "models" / f"{slug}.json")["layers"][0]["dims"][dim]
         assert spec["confidence"] == "derived" and spec["note"].startswith("Derived:"), slug
         assert spec["value"] == pytest.approx(factor * source["value"]) and spec["unit"] == source["unit"], slug
+
+
+def test_a_mass_named_in_the_plain_sentence_is_a_sourced_mass_of_the_record() -> None:
+    """A second figure beside the sourced one (CMS: 14 000 t against 12 500 t) reads as
+    two masses for one detector."""
+    tonnes = {"t": 1.0, "kt": 1000.0}
+    wrong = []
+    for path in sorted((Path(__file__).resolve().parent.parent / "data" / "atlas" / "detectors").glob("*.json")):
+        record = json.loads(path.read_text(encoding="utf-8"))
+        masses = [v["value"] * tonnes[v["unit"]] for k, v in (record.get("specs") or {}).items()
+                  if k.endswith("mass") and isinstance(v, dict) and v.get("unit") in tonnes]
+        for text in re.findall(r"(\d[\d, .\u00a0\u202f]*)[- ](?:tonne|ton)", record.get("summary", {}).get("plain", "")):
+            said = float(re.sub(r"[, \u00a0\u202f]", "", text))
+            if masses and not any(abs(said - m) <= 0.02 * m for m in masses):
+                wrong.append((path.stem, text, masses))
+    assert not wrong
