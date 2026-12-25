@@ -1,0 +1,52 @@
+{
+  "date": "2016-03-11",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1603.03549, submission history",
+  "date_quote": "Submitted on 11 Mar 2016 (v1)",
+  "experiment_id": "experiment:daya-bay",
+  "experiment_name": null,
+  "label": "Daya Bay, hydrogen capture, 621 days (2016)",
+  "paper": {
+    "arxiv": "1603.03549",
+    "doi": "10.1103/PhysRevD.93.072011",
+    "journal": "Phys. Rev. D 93, 072011 (2016)",
+    "title": "New measurement of $\\theta_{13}$ via neutron capture on hydrogen at Daya Bay"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "0.071",
+      "channel": "hydrogen",
+      "confidence": "verified",
+      "definition": "Neutron capture on hydrogen only, 621 days",
+      "key": "theta13-h",
+      "kind": "value",
+      "locator": "arXiv:1603.03549, abstract",
+      "panel": "theta13",
+      "quote": "yielded $\\sin^22θ_{13} = 0.071 \\pm 0.011$ in the three-neutrino-oscillation framework",
+      "series": "daya-bay",
+      "tag": "hydrogen only",
+      "uncertainties": [
+        {
+          "as_written": "0.011",
+          "minus": 0.011,
+          "plus": 0.011,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.071,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Daya Bay 2016 hydrogen",
+  "slug": "daya-bay-2016-hydrogen-mixing",
+  "sources": [
+    "src:plots-daya-bay-2016-2"
+  ],
+  "superseded_by": "daya-bay-2024-mixing",
+  "type": "measurement"
+}

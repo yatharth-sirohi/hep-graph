@@ -1,0 +1,58 @@
+{
+  "date": "2013-01-14",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1301.2948, submission history",
+  "date_quote": "Submitted on 14 Jan 2013 (v1)",
+  "experiment_id": "experiment:double-chooz",
+  "experiment_name": null,
+  "label": "Double Chooz, first hydrogen-capture measurement (2013)",
+  "paper": {
+    "arxiv": "1301.2948",
+    "doi": "10.1016/j.physletb.2013.04.050",
+    "journal": "Phys. Lett. B723 (2013) 66-70",
+    "title": "First Measurement of \\theta_13 from Delayed Neutron Capture on Hydrogen in the Double Chooz Experiment"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "0.097",
+      "channel": "hydrogen",
+      "confidence": "verified",
+      "definition": "Neutron capture on hydrogen only",
+      "key": "theta13-h",
+      "kind": "value",
+      "locator": "arXiv:1301.2948, abstract",
+      "panel": "theta13",
+      "quote": "A combined rate- and energy-dependent fit finds $\\sin^2 2θ_{13}=0.097\\pm 0.034(stat.) \\pm 0.034 (syst.)$",
+      "series": "double-chooz",
+      "tag": "hydrogen only",
+      "uncertainties": [
+        {
+          "as_written": "0.034",
+          "minus": 0.034,
+          "plus": 0.034,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.034",
+          "minus": 0.034,
+          "plus": 0.034,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.097,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Double Chooz 2013 H",
+  "slug": "double-chooz-2013-mixing",
+  "sources": [
+    "src:plots-double-chooz-2013"
+  ],
+  "superseded_by": "double-chooz-2015-mixing",
+  "type": "measurement"
+}

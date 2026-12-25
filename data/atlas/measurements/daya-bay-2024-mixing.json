@@ -59,6 +59,30 @@
       "unit": "",
       "value": 0.0833,
       "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "2.72",
+      "channel": "hydrogen",
+      "confidence": "verified",
+      "definition": "Δm²₃₂, normal ordering, neutron capture on hydrogen only",
+      "key": "dm2",
+      "kind": "value",
+      "locator": "arXiv:2406.01007, abstract",
+      "panel": "dm2-32",
+      "quote": "$Δm^2_{32} = (2.72^{+0.14}_{-0.15})\\times10^{-3}$ eV$^2$ assuming the normal neutrino mass ordering",
+      "series": "reactor",
+      "tag": "hydrogen only",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.14}_{-0.15}",
+          "minus": 0.15,
+          "plus": 0.14,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-3 eV^2",
+      "value": 2.72,
+      "verified_at": "2026-12-22"
     }
   ],
   "result_id": null,

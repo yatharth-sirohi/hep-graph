@@ -15,6 +15,7 @@
       "left_out": [
         "Some lines are 90% ranges, which are longer than the 68% errors of the others; the table gives the level.",
         "The band, JUNO 2026 and KM3NeT show Δm²₃₁, which is larger than Δm²₃₂ by Δm²₂₁, about 0.075 in the units of this axis. They are not converted.",
+        "Some Daya Bay and RENO marks show Δm²ee, an average of Δm²₃₁ and Δm²₃₂, also slightly larger than Δm²₃₂.",
         "Papers use different definitions of the mass splitting; each mark says which, and none is converted into another.",
         "Later results reuse earlier data, so the marks are not independent of one another.",
         "Where a paper depends on the order of the neutrino masses, the normal ordering is shown."
@@ -45,6 +46,11 @@
           "id": "telescopes",
           "label": "Neutrino telescopes",
           "style": 4
+        },
+        {
+          "id": "reactor",
+          "label": "Daya Bay and RENO",
+          "style": 6
         },
         {
           "id": "other",
@@ -139,9 +145,10 @@
         "Some lines are 90% ranges, which are longer than the 68% errors of the others; the table gives the level.",
         "Results that could not be drawn are listed below the plot, each with the reason.",
         "Where a paper depends on the order of the neutrino masses, the normal ordering is shown.",
-        "Later results reuse earlier data, so the marks are not independent of one another."
+        "Later results reuse earlier data, so the marks are not independent of one another.",
+        "The band stops at an older edition of the Particle Data Group: later editions average a different function of the angle, which is not converted."
       ],
-      "read": "Time runs to the right. Higher means stronger mixing. A shorter line through a mark means better known; some early lines are wider ranges. Marks that agree across very different experiments are why physicists trust the picture.",
+      "read": "Time runs to the right. Higher means stronger mixing. A shorter line through a mark means better known; some early lines are wider ranges. Marks that agree across very different experiments are why physicists trust the picture. The band is an older combined average.",
       "series": [
         {
           "id": "daya-bay",
@@ -170,7 +177,7 @@
         },
         {
           "id": "average",
-          "label": "Combined fit",
+          "label": "Combined average",
           "style": null
         }
       ],

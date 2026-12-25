@@ -1,0 +1,42 @@
+{
+  "date": "2013-01-19",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1301.4581, submission history",
+  "date_quote": "Submitted on 19 Jan 2013 (v1)",
+  "experiment_id": "experiment:minos-plus",
+  "experiment_name": null,
+  "label": "MINOS electron-neutrino and antineutrino appearance (2013)",
+  "paper": {
+    "arxiv": "1301.4581",
+    "doi": "10.1103/PhysRevLett.110.171801",
+    "journal": null,
+    "title": "Electron neutrino and antineutrino appearance in the full MINOS data sample"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "confidence": "verified",
+      "definition": "90% range of 2 sin²2θ₁₃ sin²θ₂₃: normal ordering, δCP = 0, θ₂₃ below maximal",
+      "draw": false,
+      "key": "theta13",
+      "kind": "interval",
+      "locator": "arXiv:1301.4581, results section",
+      "panel": "theta13",
+      "quote": "we find that the data allow for values of 0.01 < 2sin2 (2θ13 )sin2 (θ23 ) < 0.12 at 90% C.L.",
+      "series": "other",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "The paper gives 2 sin²2θ₁₃ sin²θ₂₃, not sin²2θ₁₃; it is not converted."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MINOS 2013 appearance",
+  "slug": "minos-2013-appearance-mixing",
+  "sources": [
+    "src:plots-minos-2013"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

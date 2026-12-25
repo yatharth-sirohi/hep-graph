@@ -1,0 +1,82 @@
+{
+  "date": "2009-10-16",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0910.2984, submission history",
+  "date_quote": "Submitted on 16 Oct 2009 (v1)",
+  "experiment_id": "experiment:sno",
+  "experiment_name": null,
+  "label": "SNO, low energy threshold, phases I and II (2009)",
+  "paper": {
+    "arxiv": "0910.2984",
+    "doi": "10.1103/PhysRevC.81.055504",
+    "journal": null,
+    "title": "Low Energy Threshold Analysis of the Phase I and Phase II Data Sets of the Sudbury Neutrino Observatory"
+  },
+  "plot": "neutrino-mixing",
+  "points": [
+    {
+      "as_written": "7.59",
+      "confidence": "verified",
+      "definition": "SNO phases I and II, low threshold, with other solar experiments and KamLAND",
+      "key": "dm2-21",
+      "kind": "value",
+      "locator": "arXiv:0910.2984, abstract",
+      "panel": "dm2-21",
+      "quote": "Combining these new results with results of all other solar experiments and the KamLAND reactor experiment yields best-fit values of the mixing parameters of theta_{12}=34.06 ^{+1.16}_{-0.84} degrees and Delta m^2_{21}=7.59 ^{+0.20}_{-0.21} x 10^{-5} eV^2.",
+      "series": "sno",
+      "tag": "with others",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.20}_{-0.21}",
+          "minus": 0.21,
+          "plus": 0.2,
+          "type": "total"
+        }
+      ],
+      "unit": "10^-5 eV^2",
+      "value": 7.59,
+      "verified_at": "2026-12-22",
+      "with_others": true
+    },
+    {
+      "as_written": "34.06",
+      "confidence": "derived",
+      "conversion": {
+        "inputs": {},
+        "note": "The paper gives θ₁₂ in degrees.",
+        "rule": "sin2-from-degrees"
+      },
+      "definition": "SNO phases I and II, low threshold, with other solar experiments and KamLAND",
+      "key": "theta12",
+      "kind": "value",
+      "locator": "arXiv:0910.2984, abstract",
+      "note": "Converted from degrees to sin²θ₁₂.",
+      "panel": "theta12",
+      "quote": "Combining these new results with results of all other solar experiments and the KamLAND reactor experiment yields best-fit values of the mixing parameters of theta_{12}=34.06 ^{+1.16}_{-0.84} degrees and Delta m^2_{21}=7.59 ^{+0.20}_{-0.21} x 10^{-5} eV^2.",
+      "series": "sno",
+      "tag": "with others",
+      "uncertainties": [
+        {
+          "as_written": "^{+1.16}_{-0.84}",
+          "minus": 0.0135226546,
+          "plus": 0.018935038,
+          "type": "total"
+        }
+      ],
+      "unit": "",
+      "value": 0.313668058046,
+      "verified_at": "2026-12-22",
+      "with_others": true
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "SNO 2009",
+  "slug": "sno-2009-solar-mixing",
+  "sources": [
+    "src:plots-sno-2009"
+  ],
+  "superseded_by": "sno-2011-solar-mixing",
+  "type": "measurement"
+}
