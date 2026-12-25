@@ -983,6 +983,15 @@ copy, so that one unmirrored part can end at both: ATLAS's inner barrel muon
 layer stops at the two inner end-cap wheels. The named layer must be mirrored
 (`model-bound` otherwise), and only z faces take the sign.
 
+**A56. Stretch data: the numbers of "Would a dark-matter detector have seen it" (2026-12-22).**
+`data/atlas/models/recoils.json` has `type: "recoil_facts"`. `facts`, `targets.*.atomic_mass`
+and `method` are sourced (source, verbatim quote, locator); `choices` are our own assumptions
+(a smoothed efficiency read by eye from a figure), each a positive `value` with `why` and no
+source claim; `controls` are the page's inputs, whose defaults must equal the published case.
+`published_curve` names a `wimp-si` limit curve, whose points the build copies into
+`models/recoils.json`. `hepgraph/atlas/recoil_facts.py` checks it (`model-type`,
+`model-dimension`, `model-reference`, `model-quote`). It is not a detector model.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human
