@@ -15,15 +15,16 @@
   "plot": "double-beta-decay",
   "points": [
     {
-      "as_written": "2.6",
+      "as_written": "3.4",
       "confidence": "verified",
       "conversion": {
         "inputs": {
           "factor": 1e+23
         },
-        "note": "Quoted from the Particle Data Group listing; the paper itself was not read. The footnote gives the value in words.",
+        "note": "The abstract prints 3.4(6.4) times 10^23 years: the 90% value, then the 68% value.",
         "rule": "scale"
       },
+      "definition": "Decay driven by the neutrino’s mass; a second mode, with right-handed currents, gives 2.6 × 10²³ years",
       "key": "xe136",
       "kind": "limit",
       "level": {
@@ -31,14 +32,13 @@
         "method": null,
         "value": 0.9
       },
-      "locator": "PDG 2004 double-β decay listing, VUILLEUMIER 93, footnote; the paper is doi:10.1103/physrevd.48.1009",
-      "note": "Quoted from the Particle Data Group listing; the paper itself was not read. The footnote gives the value in words.",
+      "locator": "OSTI record of doi:10.1103/physrevd.48.1009, abstract",
       "panel": "main",
-      "quote": "Based on a half-life limit 2.6 × 1023 y at 90%CL.",
+      "quote": "Half-life limits of [ital T][sub 1/2][sup 0[nu]][gt]3.4(6.4)[times]10[sup 23] yr in the mass mechanism mode, and [ital T][sub 1/2][sup 0[nu]][gt]2.6(4.9)[times]10[sup 23] yr in the right-handed currents mode, at the 90(68)% C.L., were derived",
       "series": "xe136",
       "side": "lower",
       "unit": "yr",
-      "value": 2.6e+23,
+      "value": 3.4e+23,
       "verified_at": "2026-12-22"
     }
   ],
@@ -48,7 +48,7 @@
   "short_label": "Gotthard 1993",
   "slug": "gotthard-1993-double-beta",
   "sources": [
-    "src:plots-pdg-2004-double-beta-listing"
+    "src:plots-gotthard-1993"
   ],
   "superseded_by": null,
   "type": "measurement"
