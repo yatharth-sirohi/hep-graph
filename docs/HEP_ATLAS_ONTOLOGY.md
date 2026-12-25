@@ -985,13 +985,26 @@ nb^-1 (a unit of `integrated_luminosity` since this amendment's extension) with
 `lumi_quote`, `background` and `result` as printed, each with its `_quote`, and
 no `sigma`. A `caveat` (with `caveat_quote`) says what the paper itself held back about its events.
 
-`data/atlas/models/discovery-top.json` (the top quark) is a second file of this
+`data/atlas/models/discovery-top.json` (the top quark) is another file of this
 type. Its `stages` are printed checkpoints in time order (`date`, `lumi` with
 `lumi_unit`, `result`), each holding only what its paper prints: `events`,
 `counts` (observed beside background, with `background_error`, or
 `background_plus` and `background_minus` where they differ), `probability`, `sigma`, `mass_gev` and
 `cross_section_pb` (`value`, `plus`, `minus`, `syst_plus`, `syst_minus`), each
 number held by its quote. `figure` and `caveats` are the words for the page.
+`data/atlas/models/discovery-oscillation.json` is another file of the same type,
+for neutrino oscillation. Its `facts` are Super-Kamiokande's counts of up-going and
+down-going muon-like and e-like events (data, and the simulation without
+oscillation, `_mc`) at 25.5 kt·yr, the up-down asymmetry and its statistical
+uncertainty, the zenith-angle cuts and flight paths. Its `stages` are published
+checkpoints in time order (`date`, YYYY-MM), each on a `strand` (`atmospheric`,
+`solar` or `laboratory`). What grows is not a peak, so `sigma` is optional here: a
+checkpoint has `sigma`, or `measured`, a list of `{name, label, value, unit, plus,
+minus, quote}` (`syst_plus`, `syst_minus`, `theory` and its own `locator` where
+printed), and `exposure` (kt yr, growing) and `livedays`, each with `value`, `quote`
+and `locator`, where the paper prints them. Every number is held by its quote.
+`more_than: true` marks a significance printed as a lower bound ("more than 6");
+its quote must say so.
 
 **A37. A bound on the other copy of a mirrored neighbour (2026-12-24).** A
 mirrored layer of a model (A32) is drawn on both sides of z = 0, and `z0`/`z1`

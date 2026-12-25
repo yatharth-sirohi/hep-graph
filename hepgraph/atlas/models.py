@@ -2206,9 +2206,9 @@ def _is_discovery(record: dict) -> bool:
     return record.get('type') == 'discovery_facts'
 
 
-def _discovery_sigma_stage(reader, stage: dict, n: int) -> None:
+def _discovery_sigma_stage(reader, stage: dict, n: int, required: bool = True) -> None:
     for key in ('sigma', 'expected'):
-        if (key == 'sigma' or key in stage) and not (_number(stage.get(key)) and stage[key] > 0):
+        if ((key == 'sigma' and required) or key in stage) and not (_number(stage.get(key)) and stage[key] > 0):
             reader.error('model-dimension', ('stages', n, key), 'a significance is a positive number')
     if 'expected' in stage and not _text(stage.get('expected_quote')) and str(stage['expected']) not in stage['quote']:
         reader.error('model-quote', ('stages', n), 'an `expected` significance needs `expected_quote`')
@@ -2320,6 +2320,77 @@ def _discovery_top_stage(reader, stage: dict, n: int) -> None:
             bad('model-quote', key, f'the `quote` of `{key}` must hold its numbers')
 
 
+# Neutrino oscillation: the up-going and down-going atmospheric neutrinos Super-Kamiokande counted.
+OSCILLATION_SLUG = 'discovery-oscillation'
+OSCILLATION_FACTS = {
+    **{f'{way}_{kind}{sim}': ('count', ('',)) for way in ('up', 'down') for kind in ('mu', 'e') for sim in ('', '_mc')},
+    'asymmetry_mu': ('fraction', ('',)), 'asymmetry_mu_stat': ('fraction', ('',)),
+    'exposure': ('exposure', ('kt yr',)), 'livedays': ('time', ('d',)),
+    'cos_up_max': ('fraction', ('',)), 'cos_down_min': ('fraction', ('',)),
+    'path_down': ('length', ('km',)), 'path_up': ('length', ('km',)),
+}
+SIGNED_FACTS = ('asymmetry_mu', 'cos_up_max')                      # may be below zero
+
+OSCILLATION_STRANDS = ('atmospheric', 'solar', 'laboratory')
+OSCILLATION_UNITS = ('', '10^6 cm^-2 s^-1')
+
+
+def _prints_as(number: float, text: str) -> bool:
+    """Whether `text` prints this number whole: 0.05 as "0.05" or ".05", 5326 as "5,326"; not inside another."""
+    whole, _, part = f'{abs(number):.10f}'.rstrip('0').partition('.')
+    whole = '0?' if whole == '0' and part else whole
+    return bool(re.search(rf'(?<![\d.]){whole}' + (rf'\.{part}0*' if part else r'(?:\.0+)?') + r'(?!\.?\d)',
+                          re.sub(r'(?<=\d),(?=\d{3})', '', text)))
+
+
+def _oscillation_stages(reader: _Reader, stages: list) -> None:
+    """The checkpoints of `discovery-oscillation.json`: in time order, each with a `strand`, what it
+    `measured` (value and errors as printed) or a `sigma`, and `exposure` or `livedays` where printed."""
+    date, exposure = '', 0
+    for n, stage in enumerate(stages):
+        if not isinstance(stage, dict):
+            continue
+        def bad(rule: str, key: str, message: str, n: int = n) -> None:
+            reader.error(rule, ('stages', n, key), message)
+        if not re.fullmatch(r'\d{4}-(0[1-9]|1[0-2])', _text(stage.get('date'))) or stage['date'] < date:
+            bad('model-type', 'date', 'checkpoints have a month, YYYY-MM, and are in time order')
+        else:
+            date = stage['date']
+        if stage.get('strand') not in OSCILLATION_STRANDS:
+            bad('model-type', 'strand', '`strand` is one of ' + ', '.join(OSCILLATION_STRANDS))
+        if 'sigma' not in stage and not stage.get('measured'):
+            bad('model-type', 'measured', 'a checkpoint needs `measured` or `sigma`')
+        if 'sigma' in stage and _number(stage['sigma']) and not _prints_as(stage['sigma'], _text(stage.get('quote'))):
+            bad('model-quote', 'quote', 'the quote must hold the significance')
+        for key in ('exposure', 'livedays'):
+            got = stage.get(key)
+            if key in stage and not (isinstance(got, dict) and _number(got.get('value')) and got['value'] > 0
+                                     and (key == 'livedays' or got.get('unit') == 'kt yr') and _text(got.get('locator'))
+                                     and _prints_as(got['value'], _text(got.get('quote')))):
+                bad('model-quote', key, f'`{key}` is a positive number with a `locator` and a `quote` that holds it (exposure in kt yr)')
+            elif key == 'exposure' and key in stage:
+                if got['value'] <= exposure:
+                    bad('model-type', key, 'the exposure grows from one checkpoint to the next')
+                exposure = got['value']
+        rows = stage.get('measured', [])
+        for row in rows if isinstance(rows, list) else [None]:
+            errors = ('plus', 'minus', 'syst_plus', 'syst_minus', 'theory')
+            if not (isinstance(row, dict) and _text(row.get('name')) and _text(row.get('label')) and _number(row.get('value'))
+                    and row.get('unit') in OSCILLATION_UNITS and {'plus', 'minus'} <= set(row)
+                    and all(_number(row[k]) and row[k] > 0 for k in errors if k in row)):
+                bad('model-dimension', 'measured', 'a measurement has `name`, `label`, `value`, `unit` and positive errors')
+            elif not all(_prints_as(row[k], _text(row.get('quote'))) for k in ('value', *errors) if k in row) \
+                    or (row['value'] < 0 and not re.search(r'[−-]\s?\d', _text(row['quote']))):
+                bad('model-quote', 'measured', f"the quote of `{row['name']}` must hold its numbers")
+
+
+def _oscillation_stage(reader, stage: dict, n: int) -> None:
+    """One checkpoint on its own; `_oscillation_stages` reads them as a series."""
+    _discovery_sigma_stage(reader, stage, n, required=False)
+    if 'more_than' in stage and (stage['more_than'] is not True or 'more than' not in _text(stage.get('quote'))):
+        reader.error('model-quote', ('stages', n), '`more_than` is true, for a quote that says "more than"')
+
+
 #: Slug -> (the facts, the check of one stage). The 1983 papers print no significance, so the stages
 #: of "discovery-z" and "discovery-w" hold what they do print.
 DISCOVERIES = {
@@ -2327,6 +2398,7 @@ DISCOVERIES = {
     'discovery-z': (DISCOVERY_Z_FACTS, _discovery_count_stage),
     'discovery-w': (DISCOVERY_W_FACTS, _discovery_count_stage),
     DISCOVERY_TOP_SLUG: (DISCOVERY_TOP_FACTS, _discovery_top_stage),
+    OSCILLATION_SLUG: (OSCILLATION_FACTS, _oscillation_stage),
 }
 
 
@@ -2335,20 +2407,22 @@ def _discovery(record: dict) -> _Reader:
     reader = _Reader.__new__(_Reader)
     reader.problems, reader.sourced = [], []
     facts, stages, slug = record.get('facts'), record.get('stages'), record.get('slug')
-    needed, check_stage = DISCOVERIES.get(slug, (None, None))
+    needed, check_stage = DISCOVERIES.get(slug, (None, None)) if isinstance(slug, str) else (None, None)
     if record.get('schema') != SCHEMA or needed is None \
             or not isinstance(facts, dict) or set(facts) != set(needed) or not isinstance(stages, list) or not stages:
         reader.error('model-type', (), 'a discovery file needs `schema`, a `slug` of ' + ', '.join(DISCOVERIES)
                      + ', `stages` and `facts`' + (' ' + ', '.join(needed) if needed else ''))
         return reader
     for key, (dimension, units) in needed.items():
-        reader.value(facts[key], ('facts', key), dimension, units)
+        reader.value(facts[key], ('facts', key), dimension, units, position=key in SIGNED_FACTS)
     for n, stage in enumerate(stages):
         if not reader.cited(stage, ('stages', n)):
             continue
         check_stage(reader, stage, n)
         if not all(_text(stage.get(key)) for key in ('id', 'experiment', 'what', 'when')):
             reader.error('model-type', ('stages', n), 'a stage needs `id`, `experiment`, `what` and `when`')
+    if slug == OSCILLATION_SLUG:
+        _oscillation_stages(reader, stages)
     return reader
 
 
