@@ -1,0 +1,70 @@
+{
+  "date": "2017-05-16",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1705.05802, submission history",
+  "date_quote": "Submitted on 16 May 2017 (v1)",
+  "experiment_id": "experiment:lhcb",
+  "experiment_name": null,
+  "label": "LHCb, K* mesons, first run (2017)",
+  "paper": {
+    "arxiv": "1705.05802",
+    "doi": "10.1007/JHEP08(2017)055",
+    "journal": null,
+    "title": "Test of lepton universality with $B^{0} \\rightarrow K^{*0}\\ell^{+}\\ell^{-}$ decays"
+  },
+  "plot": "lepton-universality",
+  "points": [
+    {
+      "as_written": "0.69",
+      "confidence": "verified",
+      "definition": "B⁰ → K*⁰, q² from 1.1 to 6.0 GeV²/c⁴",
+      "key": "rkstar",
+      "kind": "value",
+      "locator": "arXiv:1705.05802, abstract",
+      "panel": "rkstar",
+      "quote": "0.69~^{+~0.11}_{-~0.07}\\mathrm{\\,(stat)} \\pm 0.05\\mathrm{\\,(syst)} & \\textrm{for } 1.1",
+      "series": "lhcb",
+      "uncertainties": [
+        {
+          "as_written": "^{+~0.11}_{-~0.07}",
+          "minus": 0.07,
+          "plus": 0.11,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.05",
+          "minus": 0.05,
+          "plus": 0.05,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.69,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "definition": "B⁰ → K*⁰, q² from 0.045 to 1.1 GeV²/c⁴",
+      "draw": false,
+      "key": "rkstar-low",
+      "kind": "value",
+      "locator": "arXiv:1705.05802, abstract",
+      "panel": "rkstar",
+      "quote": "0.66~^{+~0.11}_{-~0.07}\\mathrm{\\,(stat)} \\pm 0.03\\mathrm{\\,(syst)} & \\textrm{for } 0.045 < q^{2} < 1.1~\\mathrm{\\,GeV^2}c^4",
+      "series": "lhcb",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "A lower range of lepton-pair energies, where theory expects a different number; the plot keeps to one range."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LHCb 2017",
+  "slug": "lhcb-2017-lepton-universality",
+  "sources": [
+    "src:plots-lhcb-2017"
+  ],
+  "superseded_by": "lhcb-2022-lepton-universality",
+  "type": "measurement"
+}

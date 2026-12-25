@@ -1,0 +1,112 @@
+{
+  "date": "2022-12-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2212.09152, submission history",
+  "date_quote": "Submitted on 18 Dec 2022 (v1)",
+  "experiment_id": "experiment:lhcb",
+  "experiment_name": null,
+  "label": "LHCb, K and K* together (2022)",
+  "paper": {
+    "arxiv": "2212.09152",
+    "doi": "10.1103/PhysRevLett.131.051803",
+    "journal": null,
+    "title": "Test of lepton universality in $b \\rightarrow s \\ell^+ \\ell^-$ decays"
+  },
+  "plot": "lepton-universality",
+  "points": [
+    {
+      "as_written": "0.949",
+      "confidence": "verified",
+      "definition": "B⁺ → K⁺, q² from 1.1 to 6.0 GeV²/c⁴",
+      "key": "rk",
+      "kind": "value",
+      "locator": "arXiv:2212.09152, the measured values (HTML rendering of version 1)",
+      "panel": "rk",
+      "quote": "R_{K}&=0.949~^{+0.042}_{-0.041}\\text{\\,(stat)}^{+0.022}_{-0.022}\\text{\\,(syst)}",
+      "series": "lhcb",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.042}_{-0.041}",
+          "minus": 0.041,
+          "plus": 0.042,
+          "type": "stat"
+        },
+        {
+          "as_written": "^{+0.022}_{-0.022}",
+          "minus": 0.022,
+          "plus": 0.022,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.949,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "1.027",
+      "confidence": "verified",
+      "definition": "B⁰ → K*⁰, q² from 1.1 to 6.0 GeV²/c⁴",
+      "key": "rkstar",
+      "kind": "value",
+      "locator": "arXiv:2212.09152, the measured values (HTML rendering of version 1)",
+      "panel": "rkstar",
+      "quote": "R_{{{K}^{*}}}&=1.027~^{+0.072}_{-0.068}\\text{\\,(stat)}^{+0.027}_{-0.026}\\text{\\,(syst)}",
+      "series": "lhcb",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.072}_{-0.068}",
+          "minus": 0.068,
+          "plus": 0.072,
+          "type": "stat"
+        },
+        {
+          "as_written": "^{+0.027}_{-0.026}",
+          "minus": 0.026,
+          "plus": 0.027,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 1.027,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "definition": "B⁺ → K⁺, q² from 0.1 to 1.1 GeV²/c⁴",
+      "draw": false,
+      "key": "rk-low",
+      "kind": "value",
+      "locator": "arXiv:2212.09152, the low-q² values",
+      "panel": "rk",
+      "quote": "R_{K}&=0.994~^{+0.090}_{-0.082}\\text{\\,(stat)}^{+0.029}_{-0.027}\\text{\\,(syst)}",
+      "series": "lhcb",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "A lower range of lepton-pair energies, where theory expects a different number; the plot keeps to one range."
+    },
+    {
+      "confidence": "verified",
+      "definition": "B⁰ → K*⁰, q² from 0.1 to 1.1 GeV²/c⁴",
+      "draw": false,
+      "key": "rkstar-low",
+      "kind": "value",
+      "locator": "arXiv:2212.09152, the low-q² values",
+      "panel": "rkstar",
+      "quote": "R_{{{K}^{*}}}&=0.927~^{+0.093}_{-0.087}\\text{\\,(stat)}^{+0.036}_{-0.035}\\text{\\,(syst)}",
+      "series": "lhcb",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "A lower range of lepton-pair energies, where theory expects a different number; the plot keeps to one range."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LHCb 2022",
+  "slug": "lhcb-2022-lepton-universality",
+  "sources": [
+    "src:plots-lhcb-2022"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

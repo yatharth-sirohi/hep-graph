@@ -148,6 +148,18 @@ export const PLOTS = {
     ],
     aliases: ['sterile neutrino', 'fourth neutrino', '3+1', 'reactor anomaly'],
   },
+  'lepton-universality': {
+    slug: 'lepton-universality',
+    title: 'Do electrons and muons behave alike?',
+    panels: [
+      { id: 'rk', title: 'R(K)' },
+      { id: 'rkstar', title: 'R(K*)' },
+    ],
+    topics: [
+      { topic_id: 'topic:b-physics', panel: 'rk' },
+    ],
+    aliases: ['lepton universality', 'lepton flavour universality', 'R(K)', 'R(K*)', 'electrons and muons'],
+  },
   'wimp-si': {
     slug: 'wimp-si',
     title: 'How far have dark matter searches ruled out WIMPs?',

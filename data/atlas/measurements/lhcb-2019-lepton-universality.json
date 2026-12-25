@@ -1,0 +1,56 @@
+{
+  "date": "2019-03-21",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1903.09252, submission history",
+  "date_quote": "Submitted on 21 Mar 2019 (v1)",
+  "experiment_id": "experiment:lhcb",
+  "experiment_name": null,
+  "label": "LHCb, with 2015 and 2016 data (2019)",
+  "paper": {
+    "arxiv": "1903.09252",
+    "doi": "10.1103/PhysRevLett.122.191801",
+    "journal": null,
+    "title": "Search for lepton-universality violation in $B^+\\to K^+\\ell^+\\ell^-$ decays"
+  },
+  "plot": "lepton-universality",
+  "points": [
+    {
+      "as_written": "0.846",
+      "confidence": "verified",
+      "definition": "B⁺ → K⁺, q² from 1.1 to 6.0 GeV²/c⁴",
+      "key": "rk",
+      "kind": "value",
+      "locator": "arXiv:1903.09252, abstract",
+      "panel": "rk",
+      "quote": "For the dilepton mass-squared range $1.1 < q^2 < 6.0\\,$GeV$^2\\!/c^4$ the ratio of branching fractions is measured to be $R_K = {0.846\\,^{+\\,0.060}_{-\\,0.054}\\,^{+\\,0.016}_{-\\,0.014}}$",
+      "series": "lhcb",
+      "uncertainties": [
+        {
+          "as_written": "^{+\\,0.060}_{-\\,0.054}",
+          "minus": 0.054,
+          "plus": 0.06,
+          "type": "stat"
+        },
+        {
+          "as_written": "^{+\\,0.016}_{-\\,0.014}",
+          "minus": 0.014,
+          "plus": 0.016,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.846,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LHCb 2019",
+  "slug": "lhcb-2019-lepton-universality",
+  "sources": [
+    "src:plots-lhcb-2019"
+  ],
+  "superseded_by": "lhcb-2021-lepton-universality",
+  "type": "measurement"
+}
