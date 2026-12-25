@@ -382,6 +382,56 @@ def test_bounds_fill_from_neighbours(atlas):
     assert refused.value.rule == "model-bound"
 
 
+def test_a_bound_can_name_the_other_copy_of_a_mirrored_neighbour(atlas, context):
+    """A37: one unmirrored part ends at both copies of an end-cap wheel."""
+    rec = record()
+    rec["layers"].append(layer("wheel", "disk", {"r_out": q(4), "z_from": q(7), "z_to": q(8)},
+                               "muon_system", repeat={"mirror": True}))
+    rec["layers"].append(layer("inner", "tube", {"r_in": q(3.3), "r_out": q(3.5),
+                                                 "z_from": {"bound": "wheel.-z0"}, "z_to": {"bound": "wheel.z0"}},
+                               "muon_system", ghost_reason="No length is printed."))
+    got = geoms(atlas, rec)["inner"]
+    assert (got["z0"], got["z1"]) == (-7, 7)
+    far = copy.deepcopy(rec)
+    far["layers"][-1]["dims"]["z_from"] = {"bound": "wheel.-z1"}
+    assert geoms(atlas, far)["inner"]["z0"] == -8
+    for key, target in (("z_from", "yoke.-z0"),   # not mirrored: there is no other copy
+                        ("r_in", "wheel.-r1"),    # a radius has no sign
+                        ("z_from", "wheel.--z0")):
+        bad = copy.deepcopy(rec)
+        bad["layers"][-1]["dims"][key] = {"bound": target}
+        assert ("model-bound", f"/layers/{len(bad['layers']) - 1}/dims/{key}", "error") in findings(
+            atlas, context, bad), target
+
+
+def test_atlas_inner_barrel_muon_layer_stops_at_the_inner_end_cap_wheel(atlas):
+    """It was drawn as long as the toroid, straight through the small wheel."""
+    got = geoms(atlas, atlas.models["atlas"])
+    barrel, wheel = got["muon-barrel-inner"], got["muon-wheel-inner"]
+    assert wheel["mirror"] and barrel["r0"] < wheel["r1"]  # they would meet if they overlapped in z
+    assert (barrel["z0"], barrel["z1"]) == (-wheel["z0"], wheel["z0"])
+
+
+@pytest.mark.parametrize("layer_id,reach,others", [
+    ("muon-barrel-middle", 9660, ("9147", "9362")),
+    ("muon-barrel-outer", 12847, ("12267",)),
+])
+def test_atlas_middle_and_outer_barrel_muon_layers_have_the_printed_trigger_chamber_reach(
+        atlas, layer_id, reach, others):
+    """They were ghosts as long as the toroid. Table 6.9 prints "Maximum |z|" for the trigger
+    chambers on them, not for the drift tubes, so the number has to say whose it is."""
+    rec = atlas.models["atlas"]
+    row = next(l for l in rec["layers"] if l["id"] == layer_id)
+    half = row["dims"]["half_length"]
+    assert (half["value"], half["unit"]) == (reach, "mm") and "table 6.9" in half["locator"]
+    assert str(reach) in half["quote"].split()
+    assert "not of the drift tubes" in half["note"] and all(mm in half["note"] for mm in others)
+    assert "trigger chambers" in row["what"] and "ghost_reason" not in row
+    got = geoms(atlas, rec)
+    assert (got[layer_id]["z0"], got[layer_id]["z1"]) == (-reach / 1000, reach / 1000)
+    assert got[layer_id]["z1"] < got["muon-wheel-middle"]["z0"]  # short of the big wheel
+
+
 def test_positions_half_sizes_and_standing_on_the_floor(atlas):
     rec = record()
     rec["layers"] = [

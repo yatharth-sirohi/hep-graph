@@ -975,6 +975,14 @@ reported, each with `sigma`, a source, a quote and a locator (`expected` and
 `global_sigma` where printed). `models.py` checks it with the layer models'
 rules for sourced values. It is not a detector model either.
 
+**A37. A bound on the other copy of a mirrored neighbour (2026-12-24).** A
+mirrored layer of a model (A32) is drawn on both sides of z = 0, and `z0`/`z1`
+name the faces of the copy on the side its sizes give. `{"bound":
+"<layer-id>.-z0"}` and `.-z1` name minus those positions, the faces of the other
+copy, so that one unmirrored part can end at both: ATLAS's inner barrel muon
+layer stops at the two inner end-cap wheels. The named layer must be mirrored
+(`model-bound` otherwise), and only z faces take the sign.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human

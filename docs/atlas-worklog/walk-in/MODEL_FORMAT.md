@@ -244,6 +244,9 @@ sensors on a layer, 64 toroid coils, 400 planes.
   within `length`). No wall: a thin one is drawn and labelled.
 * **Bounds** fill only `r_in`, `r_out`, `r_from`, `r_to` (faces `r0`, `r1`) and `z_from`, `z_to` (faces
   along the shape's own axis). The neighbour is never a ghost, and must physically adjoin.
+* **The other copy of a mirrored neighbour** (amendment A37): `wheel.-z0` or `wheel.-z1` is minus that
+  face. A barrel layer that stops at both end-cap wheels runs from `{"bound": "wheel.-z0"}` to
+  `{"bound": "wheel.z0"}`. Only the z faces of a mirrored layer take the minus sign.
 * A **mirrored** part lies wholly on one side of 0 (start at `z_from` 0, not at `-half`).
 * A part known to cover only part of the circle, with **no sourced angles, is not drawn** (`not_drawn`).
 * A box in a collider or forward spectrometer without `hole` says "The beam hole is not drawn."

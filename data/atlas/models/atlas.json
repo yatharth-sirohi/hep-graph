@@ -977,13 +977,13 @@
           "verified_at": "2026-12-23"
         },
         "z_from": {
-          "bound": "barrel-toroid.z0"
+          "bound": "muon-wheel-inner.-z0"
         },
         "z_to": {
-          "bound": "barrel-toroid.z1"
+          "bound": "muon-wheel-inner.z0"
         }
       },
-      "ghost_reason": "No overall length printed. Drawn as long as the toroid; the real layer stops before the inner end-cap wheel, 7 m from the middle.",
+      "ghost_reason": "No overall length printed. Drawn up to the inner end-cap wheel, 7 m from the middle; in figure 6.2 the real layer stops before it.",
       "id": "muon-barrel-inner",
       "name": "Muon chambers, inner barrel layer",
       "role": "muon_system",
@@ -993,6 +993,21 @@
     {
       "axis": "z",
       "dims": {
+        "half_length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "9660 mm",
+          "locator": "table 6.9, page 193, row \"Maximum |z|\"",
+          "note": "The reach of the trigger chambers, not of the drift tubes: two layers of them lie on both sides of this layer. This is the furthest, large sectors; the others reach 9147 mm (large) and 9362 mm (small sectors).",
+          "quote": "Maximum |z| 9147 9660 12267",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 9660,
+          "verified_at": "2026-12-25"
+        },
         "r_in": {
           "approx": false,
           "confidence": "verified",
@@ -1022,24 +1037,32 @@
           "unit": "mm",
           "value": 8095,
           "verified_at": "2026-12-23"
-        },
-        "z_from": {
-          "bound": "barrel-toroid.z0"
-        },
-        "z_to": {
-          "bound": "barrel-toroid.z1"
         }
       },
-      "ghost_reason": "No overall length printed. Drawn as long as the toroid; figure 6.2 of the paper shows it shorter.",
       "id": "muon-barrel-middle",
       "name": "Muon chambers, middle barrel layer",
       "role": "muon_system",
       "shape": "tube",
-      "what": "The middle layer of drift tubes measures how far the toroid field has bent each muon."
+      "what": "The middle layer of drift tubes measures how far the toroid field has bent each muon. Its length here is how far the trigger chambers on both its sides reach."
     },
     {
       "axis": "z",
       "dims": {
+        "half_length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "12847 mm",
+          "locator": "table 6.9, page 193, row \"Maximum |z|\"",
+          "note": "The reach of the trigger chambers, not of the drift tubes: one layer of them lies close to this layer. This is the further one, in the small sectors; in the large sectors they reach 12267 mm.",
+          "quote": "Maximum |z| 9362 9362 12847",
+          "sources": [
+            "src:atlas-detector-jinst-2008"
+          ],
+          "unit": "mm",
+          "value": 12847,
+          "verified_at": "2026-12-25"
+        },
         "r_in": {
           "approx": false,
           "confidence": "verified",
@@ -1069,20 +1092,13 @@
           "unit": "mm",
           "value": 10569,
           "verified_at": "2026-12-23"
-        },
-        "z_from": {
-          "bound": "barrel-toroid.z0"
-        },
-        "z_to": {
-          "bound": "barrel-toroid.z1"
         }
       },
-      "ghost_reason": "No overall length printed. Drawn as long as the toroid; the thickness shown is the gap between two chamber radii.",
       "id": "muon-barrel-outer",
       "name": "Muon chambers, outer barrel layer",
       "role": "muon_system",
       "shape": "tube",
-      "what": "The outer layer of drift tubes gives the third point on each muon track."
+      "what": "The outer layer of drift tubes gives the third point on each muon track. Its length is the reach of nearby trigger chambers, and its thickness the gap between two chamber radii."
     },
     {
       "axis": "z",
