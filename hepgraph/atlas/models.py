@@ -2236,6 +2236,16 @@ _WIGGLE_SUBSET = {'field_index': (_F, ''), 'positrons': (_N, ''), 'offset': ('le
                   'width': ('length', 'mm')}
 
 
+def _printed(value: float, quote: str) -> bool:
+    """True when a number of `quote` has the value's digits (the power of ten is the unit's)."""
+    def digits(x):
+        return f'{float(x):.9e}'.split('e')[0]
+
+    joined = re.sub(r'(?<=\d) (?=\d{3}(?!\d))', '', quote)  # 299 792 458
+    return any(digits(n) == digits(value) for text in (quote, joined)
+               for n in re.findall(r'\d+(?:\.\d+)?', text))
+
+
 def _is_wiggle(record: dict) -> bool:
     return record.get('type') == 'wiggle_facts'
 
@@ -2263,6 +2273,9 @@ def _wiggle(record: dict) -> _Reader:
         elif reader.cited(node, tokens) and not (_number(node.get('value')) and node['value'] > 0
                                                  and node.get('unit') == unit and _text(node.get('display'))):
             reader.error('model-dimension', tokens, f'needs a positive `value`, `unit` {unit!r} and `display`')
+        if isinstance(node, dict) and _number(node.get('value')) and _text(node.get('quote')) \
+                and not _printed(node['value'], node['quote']):
+            reader.error('model-quote', tokens, f'the quote does not print {node["value"]!r}')
 
     for group, keys in _WIGGLE_GROUPS.items():
         for key, (dimension, unit) in keys.items():
