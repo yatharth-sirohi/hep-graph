@@ -88,6 +88,8 @@ const ROUTE = '/atlas/view/supernova-1987a';
     assert.equal(await text(page, '#sn-mass-text'), '30.0 eV');
     assert.match(await text(page, '#sn-verdict'), /above the 5\.7 eV/);
     assert.match(await text(page, '.sn-omitted'), /5\.7 eV with the model they prefer and 8\.9 eV with a simpler one/);
+    assert.match(await text(page, '.sn-omitted'), /good to ± 1 minute, and Baksan’s had an error that leaves its times uncertain over −54 to \+2 s/);
+    assert.match(await text(page, '#sn-out-5'), /^163,000 years \(ESA\/Hubble rounds the distance to 170,000 light years\)$/);
     await press(page, '#sn-distance', 'ArrowRight');
     assert.equal(await text(page, '#sn-distance-text'), '51 kpc');
     await page.locator('#sn-set').focus();

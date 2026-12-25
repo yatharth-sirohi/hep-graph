@@ -305,7 +305,7 @@ export async function mount(ctx) {
       ['Spread at Earth', result.rows.map((r) => `${r.detector.short} ${s2(r.span)}`).join(', ')],
       ['Spread leaving the star', result.rows.map((r) => `${r.detector.short} ${s2(r.sourceSpan)}`).join(', ')],
       ['Longest delay behind light', result.inputs.mass === 0 ? 'none: no mass, no delay' : `${s2(slow.delay)} (${slow.detector === 'imb' ? 'IMB' : slow.detector === 'baksan' ? 'Baksan' : 'Kamiokande'} event ${slow.n}, ${slow.e_mev} MeV)`],
-      ['Light travel time', `${Math.round(result.inputs.distance * LY_PER_KPC / 1000)},000 years`],
+      ['Light travel time', `${Math.round(result.inputs.distance * LY_PER_KPC / 1000)},000 years (ESA/Hubble rounds the distance to ${fact('esa_distance').display})`],
       ['Neutrinos ahead of the first photograph', hoursText(lead)],
     ];
     readout.replaceChildren(...rows.flatMap(([k, v], i) => [h('dt', {}, k), h('dd', { id: `sn-out-${i}` }, v)]));
@@ -539,7 +539,7 @@ export async function mount(ctx) {
       h('li', {}, `The limit depends on the model: Loredo and Lamb find ${fact('mass_limit').value} eV with the model they prefer and ${fact('mass_limit_simple').value} eV with a simpler one.`),
       h('li', {}, 'The energy errors (the bars) are large, and are not carried into the delays.'),
       h('li', {}, 'Every event is treated as an electron antineutrino hitting a proton, and the neutron’s recoil is ignored.'),
-      h('li', {}, 'The clocks of the detectors do not agree well enough to order events between them: each strip starts at its own first event.'),
+      h('li', {}, `The clocks of the detectors do not agree well enough to order events between them: Kamiokande’s was good to ${fact('kamioka_clock').display}, and Baksan’s had an error that leaves its times ${data.detectors.find((d) => d.id === 'baksan').clock_note.quote}. Each strip starts at its own first event.`),
       h('li', {}, 'The five events others call background are probably noise; they are hidden unless you ask for them.'),
       h('li', {}, ['Five events that the LSD detector under Mont Blanc saw hours earlier are not shown: they are usually left aside (', link('src:snv-vissani-2015', 'Vissani, arXiv:1409.4710'), ').']),
       h('li', {}, 'The tanks are drawn as circles and every flash is placed at random. Where in the water each neutrino struck is not used.'),
