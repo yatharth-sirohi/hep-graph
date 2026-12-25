@@ -235,3 +235,12 @@ def test_the_validator_asks_for_the_quotes() -> None:
     assert "model-quote" in [rule for rule, *_ in models._discovery(broken).problems]
     del broken["facts"]["zz_4e"]
     assert [rule for rule, *_ in models._discovery(broken).problems] == ["model-type"]
+
+
+def test_a_dash_means_the_paper_prints_no_expected_value() -> None:
+    """The page says so under the table: only the two 2011 values are without one in these papers."""
+    stages = {s["id"]: s for s in FILE["stages"]}
+    assert sorted(k for k, s in stages.items() if "expected" not in s) == ["atlas-2011", "cms-2011"]
+    assert stages["atlas-all"]["expected"] == 4.9 and "4.9 σ" in stages["atlas-all"]["expected_quote"]
+    page = (JS / "views" / "discovery.js").read_text(encoding="utf-8")
+    assert "ATLAS prints 4.9 expected beside 6.0 observed" in page
