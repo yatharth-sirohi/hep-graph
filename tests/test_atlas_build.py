@@ -128,9 +128,12 @@ def test_provenance_json_holds_sourced_fields_by_pointer(built: BuildResult) -> 
     baseline = experiment["/key_specs/0/quantity"]
     assert baseline["sources"] == ["src:demo-tdr"]
     assert baseline["confidence"] == "verified"
-    # Every provenance record carries the full A14/A15 key set.
+    # A record carries A14/A15 keys only, and every one the author gave: what is empty is left out.
+    keys = {"sources", "verified_at", "confidence", "note", "quote", "locator"}
+    authored = json.loads((FIXTURE / "experiments" / "demo.json").read_text(encoding="utf-8"))["key_specs"][0]["quantity"]
+    assert baseline == {key: authored[key] for key in keys if authored.get(key) not in (None, "")}
     for entry in experiment.values():
-        assert set(entry) == {"sources", "verified_at", "confidence", "note", "quote", "locator"}
+        assert set(entry) <= keys and None not in entry.values() and "" not in entry.values()
 
 
 def test_provenance_json_covers_membership_rows_under_the_collaboration_id(built: BuildResult) -> None:

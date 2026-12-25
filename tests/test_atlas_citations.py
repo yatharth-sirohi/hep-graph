@@ -46,7 +46,7 @@ def test_the_link_checker_never_contacts_inspire(tmp_path):
     (tmp_path / 'sources' / 'i.json').write_text(json.dumps(record), encoding='utf-8')
     asked = []
     report = linkcheck.run(tmp_path, fetch=asked.append, sleep=lambda _: None)
-    assert asked == [] and report.skipped == [('src:i', 'INSPIRE is never contacted')]
+    assert asked == [] and report.never_contacted == 1
 
 
 def test_a_406_to_head_is_retried_with_get(monkeypatch):
@@ -56,7 +56,7 @@ def test_a_406_to_head_is_retried_with_get(monkeypatch):
         methods.append(request.get_method())
         raise linkcheck.urllib.error.HTTPError(request.full_url, 406, 'Not Acceptable', {}, None)
 
-    monkeypatch.setattr(linkcheck.urllib.request, 'urlopen', refuse_head)
+    monkeypatch.setattr(linkcheck._OPENER, 'open', refuse_head)
     assert linkcheck.check_url('https://arxiv.org/abs/1').http_status == 406
     assert methods == ['HEAD', 'GET']
 

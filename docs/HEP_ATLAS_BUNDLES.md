@@ -238,7 +238,7 @@ A record, using `experiment:demo` (abridged, real fixture output):
 
 Loaded on first panel open.  `{entity_id: {json_pointer: record}}`, where the
 record is `{"sources", "verified_at", "confidence", "note", "quote",
-"locator"}` with `null` for anything the author did not give.
+"locator"}`. Anything the author did not give is left out.
 
 ## `text.json`
 

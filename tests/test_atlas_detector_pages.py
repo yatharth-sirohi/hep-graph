@@ -22,10 +22,10 @@ def test_every_experiment_has_a_detector_record():
     assert not missing, f"no detector record names: {missing}"
 
 
-def test_every_detector_stands_somewhere_or_is_listed():
-    """The nine older records without a placement; none may join them unnoticed."""
+def test_every_detector_stands_somewhere_or_is_in_orbit():
+    """The nine older records without a placement have one now (package CGa); only a detector
+    in orbit (A38) has no place on the ground."""
     atlas = load_atlas(ROOT / "data" / "atlas")
-    unplaced = sorted(key for key, record in atlas.by_type("detector").items()
-                      if not record.get("placements"))
-    assert unplaced == sorted(f"detector:{slug}" for slug in (
-        "aleph", "delphi", "gargamelle", "iaxo", "l3", "opal", "stcf", "ua1", "ua2"))
+    detectors = atlas.by_type("detector")
+    unplaced = {key for key, record in detectors.items() if not record.get("placements")}
+    assert unplaced == {key for key, record in detectors.items() if record.get("in_orbit")}
