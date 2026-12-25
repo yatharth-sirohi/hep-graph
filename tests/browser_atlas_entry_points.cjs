@@ -13,7 +13,7 @@ const SEE_AND_DO = [
 // One record of each kind that offers a way in: the link's words and where it goes.
 const PANELS = [
   ["/atlas/detector/atlas", "Look inside", "/atlas/view/model/atlas"],
-  ["/atlas/detector/hyper-kamiokande", "See it in 3D", "/atlas/view/model/hyper-kamiokande"],
+  ["/atlas/detector/miniboone", "See it in 3D", "/atlas/view/model/miniboone"],
   ["/atlas/experiment/cms", "Look inside", "/atlas/view/model/cms"],
   ["/atlas/site/snolab-underground-lab", "Ride down to this laboratory", "/atlas/view/shaft/snolab-underground-lab"],
   ["/atlas/accelerator/lhc", "Ride this beam", "/atlas/view/ride/lhc"],

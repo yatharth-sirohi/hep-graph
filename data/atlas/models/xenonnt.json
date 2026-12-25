@@ -4,7 +4,8 @@
     "quote": "The cryostat is suspended in the center of the water tank",
     "sources": [
       "src:dm-noble-liquid-xenonnt-instrument-paper",
-      "src:dm-noble-liquid-xenonnt-neutron-veto-2024"
+      "src:dm-noble-liquid-xenonnt-neutron-veto-2024",
+      "src:currency-xenonnt-nikhef-jamboree-2026-05"
     ],
     "text": "XENONnT as its 2024 instrument paper describes it, before the 2025 upgrade of its electrodes. Parts are drawn centred on one another."
   },
@@ -50,7 +51,7 @@
           "dimension": "length",
           "display": "1,613 mm",
           "locator": "arXiv:2402.10446, section 2.1",
-          "note": "At the liquid xenon temperature.",
+          "note": "At the liquid xenon temperature. The first search paper gives 1.49 m as the height of the sensitive liquid (arXiv:2303.14729).",
           "quote": "The virtually cylindrical active region of the TPC is 1613 mm high and about 1327 mm wide",
           "sources": [
             "src:dm-noble-liquid-xenonnt-instrument-paper"
@@ -98,7 +99,7 @@
           "dimension": "length",
           "display": "1,613 mm",
           "locator": "arXiv:2402.10446, section 2.1",
-          "note": "At the liquid xenon temperature.",
+          "note": "The height of the active region; the paper prints no height for the panels themselves.",
           "quote": "The virtually cylindrical active region of the TPC is 1613 mm high and about 1327 mm wide",
           "sources": [
             "src:dm-noble-liquid-xenonnt-instrument-paper"
@@ -187,7 +188,7 @@
           "dimension": "length",
           "display": "1,460 mm",
           "locator": "arXiv:2402.10446, section 2.2.1",
-          "note": "",
+          "note": "The paper does not say inside or outside. Read as inside: that leaves the 64 mm of xenon it gives, on average, round the chamber.",
           "quote": "The inner vessel (IV), 1460 mm in diameter and 2666 mm high, was newly fabricated.",
           "sources": [
             "src:dm-noble-liquid-xenonnt-instrument-paper"
@@ -355,7 +356,7 @@
       "name": "Neutron veto reflectors",
       "role": "veto",
       "shape": "vessel",
-      "what": "White panels fence off the water near the cryostat. A neutron caught there gives off light, which tags it as background."
+      "what": "Reflecting panels fence off the water near the cryostat. A neutron caught there leads to a flash of light, which tags it as background."
     },
     {
       "dims": {
@@ -365,7 +366,7 @@
           "dimension": "count",
           "display": "120",
           "locator": "arXiv:2412.05264, section 2",
-          "note": "",
+          "note": "In the detector they stand in 20 columns of 6.",
           "quote": "in the NV are detected by 120 high quantum efficiency",
           "sources": [
             "src:dm-noble-liquid-xenonnt-neutron-veto-2024"
@@ -396,7 +397,7 @@
       "name": "Neutron veto light sensors",
       "role": "photodetectors",
       "shape": "surface_units",
-      "what": "Sensors in the water inside the reflectors, looking for the light that follows a captured neutron."
+      "what": "Sensors held by the frame of the panels, their windows facing the water inside. They look for the light that follows a captured neutron."
     },
     {
       "axis": "y",
@@ -423,7 +424,7 @@
           "dimension": "count",
           "display": "84",
           "locator": "arXiv:2402.10446, section 2.3.1",
-          "note": "",
+          "note": "In the tank they stand in five rings along its perimeter.",
           "quote": "instrumenting it with 84 PMTs of 8” diameter",
           "sources": [
             "src:dm-noble-liquid-xenonnt-instrument-paper"
@@ -464,12 +465,16 @@
       "reason": "Fine wires and thin rings round and across the chamber."
     },
     {
+      "name": "Diving bell and sensor supports",
+      "reason": "The steel bell over the upper sensors, and the plates that hold both arrays."
+    },
+    {
       "name": "Vessel end domes and flanges",
       "reason": "The vessels are drawn as plain cylinders."
     },
     {
       "name": "Xenon outside the chamber",
-      "reason": "A layer about 64 mm thick between the chamber and the cryostat, not drawn as a part."
+      "reason": "A layer 64 mm thick on average between the chamber and the cryostat, not drawn as a part."
     },
     {
       "name": "Cryostat supports, pipes and calibration tubes",
