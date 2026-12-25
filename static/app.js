@@ -407,7 +407,29 @@
     return `${lastUpdatedText()}. ${coverage.complete ? "Coverage verified for this release." : "Coverage is partial or bounded."}`;
   }
 
-  function showTab(id) {
+  /* Each tab has an address: none for Connections, #tab-name for the others.
+     The query string (filters and chosen people) is left as it is. */
+  const tabAddress = (id) =>
+    location.pathname + location.search + (id === "connections" ? "" : `#${id}`);
+  // null when the fragment names no tab (the skip link's #main).
+  const tabInAddress = () => {
+    const id = location.hash.slice(1) || "connections";
+    return $$(".tab[data-tab]").some((tab) => tab.dataset.tab === id) ? id : null;
+  };
+  function followAddress() {
+    const id = tabInAddress();
+    if (!id) {
+      history.replaceState(null, "", tabAddress(document.body.dataset.tab));
+      return;
+    }
+    showTab(id, { record: false });
+    // An older history entry carries the query of its time; the form is current.
+    syncUrl();
+  }
+
+  function showTab(id, { record = true } = {}) {
+    if (record && id !== document.body.dataset.tab)
+      history.pushState(null, "", tabAddress(id));
     document.body.dataset.tab = id;
     $$(".tab").forEach((x) => {
       const active = x.dataset.tab === id;
@@ -2088,6 +2110,8 @@
       clearStatus();
       if (!state.restoring) syncUrl();
       $("#version-warning").classList.toggle("hidden", !noData());
+      // The example is offered only where a search can run.
+      $("#example-try").classList.toggle("hidden", noData());
       if (noData()) {
         // Said up front and left up: no search here can succeed.
         $("#version-warning").textContent = noDataText();
@@ -5235,9 +5259,11 @@
         updateFilterSummary();
       }),
     );
-    $$(".tab").forEach((b) =>
+    // The Atlas link looks like a tab but is an ordinary link.
+    $$(".tab[data-tab]").forEach((b) =>
       b.addEventListener("click", () => showTab(b.dataset.tab)),
     );
+    window.addEventListener("popstate", followAddress);
     // The name in the header goes home. A modified click still opens a new tab.
     $(".brand").addEventListener("click", (event) => {
       if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -5285,6 +5311,12 @@
     }
     fitGraphOnResize();
     registerModelContext();
+    const opened = tabInAddress();
+    if (opened && opened !== "connections") {
+      showTab(opened, { record: false });
+      // The sections share their ids with the fragments: stay at the top.
+      window.addEventListener("load", () => setTimeout(() => window.scrollTo(0, 0)), { once: true });
+    }
     loadDataset();
   }
   document.addEventListener("DOMContentLoaded", init);

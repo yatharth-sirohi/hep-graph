@@ -1,5 +1,8 @@
 """Words on the HEP Graph page that a visitor reads and that no server call supplies."""
 
+import html
+import json
+import re
 from pathlib import Path
 
 STATIC = Path(__file__).resolve().parents[1] / "static"
@@ -24,3 +27,14 @@ def test_the_notice_names_this_product() -> None:
     assert "HEP-Atlas" not in HTML
     assert HTML.count("HEP Graph is independent research software") == 1
     assert "HEP Graph is an independently developed research software project" in HTML
+
+
+def test_the_example_names_the_people_its_ids_belong_to() -> None:
+    found = re.search(r'href="\?source=(\d+)&amp;target=(\d+)" ?>([^<]+)</a', HTML)
+    assert found
+    people = STATIC.parent / "data" / "atlas" / "people"
+    names = [
+        json.loads((people / f"inspire-{i}.json").read_text(encoding="utf-8"))["name"]
+        for i in found.groups()[:2]
+    ]
+    assert html.unescape(found[3]) == f"Try an example: {names[0]} and {names[1]}"
