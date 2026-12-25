@@ -5,7 +5,7 @@
   "date_quote": "Submitted on 29 Dec 2012 (v1)",
   "experiment_id": "experiment:cms",
   "experiment_name": null,
-  "label": "CMS, four leptons (2012)",
+  "label": "CMS, mass and spin paper (2012)",
   "paper": {
     "arxiv": "1212.6639",
     "doi": "10.1103/PhysRevLett.110.081803",
@@ -54,6 +54,7 @@
       "quote": "Combining results from the γγ and ZZ channels, we obtain a mass of 125.8 ± 0.4 (stat.) ± 0.4 (syst.) GeV",
       "series": "cms",
       "superseded_by": "cms-2014-higgs-mass",
+      "tag": "December",
       "uncertainties": [
         {
           "as_written": "0.4",
@@ -76,7 +77,7 @@
   "result_id": null,
   "role": "data",
   "schema": "hep-atlas/0.2",
-  "short_label": "CMS Dec 2012",
+  "short_label": "CMS 2012",
   "slug": "cms-2012-zz-higgs-mass",
   "sources": [
     "src:plots-cms-2012"
