@@ -1,0 +1,59 @@
+{
+  "configuration": {
+    "sources": [
+      "src:muedm-trigger-prototype-2501-01546",
+      "src:muedm-beam-injection-2503-01607"
+    ],
+    "text": "The planned phase I storage solenoid, as described in 2025 papers; not yet the finished experiment."
+  },
+  "detector_id": "detector:muedm",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the solenoid"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_in": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "200 mm",
+          "locator": "arXiv:2501.01546, caption of figure 1",
+          "note": "",
+          "quote": "The warm bore of the solenoid has an inner diameter of 200 mm and an outer diameter of approximately 1000 mm.",
+          "sources": [
+            "src:muedm-trigger-prototype-2501-01546"
+          ],
+          "unit": "mm",
+          "value": 200,
+          "verified_at": "2026-12-22"
+        },
+        "d_out": {
+          "from_spec": "diameter"
+        },
+        "length": {
+          "from_spec": "length"
+        }
+      },
+      "id": "solenoid",
+      "name": "Storage solenoid",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "A superconducting magnet that holds the muons on circles while their spin direction is watched."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Injection channel, coils, electrodes and detectors",
+      "reason": "They sit in or at the magnet; this outline shows the magnet only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "muedm",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

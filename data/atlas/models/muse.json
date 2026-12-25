@@ -1,0 +1,71 @@
+{
+  "configuration": {
+    "sources": [
+      "src:precision-2-muse-tdr-arxiv-1709-09753"
+    ],
+    "text": "One part, not the whole detector: the target vacuum chamber as designed in the 2017 technical design report."
+  },
+  "detector_id": "detector:muse",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the chamber"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "at most 49 cm",
+          "locator": "arXiv:1709.09753, target vacuum chamber design",
+          "note": "The report says the outer diameter fits within 49 cm.",
+          "quote": "The vacuum chamber has an O.D. that fits within 49 cm, and it has a height of 66 cm.",
+          "sources": [
+            "src:precision-2-muse-tdr-arxiv-1709-09753"
+          ],
+          "unit": "cm",
+          "value": 49,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "66 cm",
+          "locator": "arXiv:1709.09753, target vacuum chamber design",
+          "note": "Height of the chamber, without the lift system.",
+          "quote": "The vacuum chamber has an O.D. that fits within 49 cm, and it has a height of 66 cm.",
+          "sources": [
+            "src:precision-2-muse-tdr-arxiv-1709-09753"
+          ],
+          "unit": "cm",
+          "value": 66,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "target-chamber",
+      "name": "Target vacuum chamber",
+      "role": "cryostat",
+      "shape": "tube",
+      "what": "An evacuated steel chamber holding the liquid hydrogen cell that the beam particles scatter from."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Tracking chambers, scintillators and calorimeter",
+      "reason": "No overall size of the spectrometer is printed in the passages read."
+    },
+    {
+      "name": "Lift system, windows and hydrogen cell",
+      "reason": "The height given leaves out the lift system."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "muse",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

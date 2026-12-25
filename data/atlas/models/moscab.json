@@ -1,0 +1,51 @@
+{
+  "configuration": {
+    "sources": [
+      "src:moscab-geyser-bubble-chamber-2017"
+    ],
+    "text": "The geyser bubble chamber in the 2017 paper: its pressure tank, drawn to the tank's internal diameter and total height."
+  },
+  "detector_id": "detector:moscab",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the water tank"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        }
+      },
+      "id": "pressure-tank",
+      "name": "Water-filled pressure tank",
+      "role": "shielding",
+      "shape": "tube",
+      "what": "A steel tank of water that keeps the 25-litre quartz vessel of superheated liquid at a steady temperature and shields it."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "25-litre quartz vessel",
+      "reason": "It stands inside the water tank."
+    },
+    {
+      "name": "Neck and head",
+      "reason": "No overall size of the assembled chamber is printed."
+    },
+    {
+      "name": "Rounded bottom and tank wall",
+      "reason": "The tank is drawn as a plain cylinder of its internal diameter."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "moscab",
+  "template": "water-tank",
+  "type": "detector_model"
+}
