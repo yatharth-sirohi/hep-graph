@@ -28,6 +28,8 @@ const LATER = [
   // The search data waits for the first use of the search box; the results and the documents
   // for a record, their list, the search or a view.
   /\/search\.json/, /\/results\.json/, /\/documents\.json/,
+  // The tables that stand in for the globe are drawn only on a page without WebGL.
+  /\/js\/fallback\.js/,
 ];
 const PICTURES = ["detector", "beam", "underground", "results"];
 const FAILED = "This part could not be loaded. Check the connection and try again.";
@@ -316,6 +318,33 @@ const FAILED = "This part could not be loaded. Check the connection and try agai
       .some((el) => /CERN/.test(el.getAttribute("aria-label") || "")));
     assert.deepEqual(result.errors, []);
     await result.context.close();
+  });
+
+  await record("deferred parts still open: the tables of a page without WebGL", async () => {
+    // The page reports no WebGL2, as tests/browser_atlas.cjs arranges it.
+    const { context, page, errors, finished } = await fresh(null);
+    await context.addInitScript(() => {
+      const original = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function patched(type, ...rest) {
+        return type === "webgl2" ? null : original.call(this, type, ...rest);
+      };
+    });
+    const net = await gate(page, /\/js\/fallback\.js/);
+    await page.goto(`${base}/atlas`);
+    // Without the code for the tables there is nothing to show: the page says so.
+    const alert = page.locator("#atlas-error-message");
+    await alert.waitFor();
+    assert.match(await alert.innerText(), /^HEP Atlas could not load: .*Check your connection and retry\.$/);
+    net.blocked = false;
+    await page.reload();
+    await page.locator(".fallback-notice").waitFor();
+    assert.ok(await page.locator(".fallback-table").first().locator("tbody tr").count() > 50, "the facilities are listed");
+    assert.ok(await page.locator(".fallback-table a[href^='/atlas/result/']").count() > 100, "and the results");
+    const names = finished.map((request) => request.url().split("/").pop());
+    assert.ok(names.includes("fallback.js") && names.includes("results.json"), "both were asked for here");
+    assert.ok(!names.includes("globe.gl.min.js"), "and the globe was not");
+    assert.deepEqual(errors, [], "the start that failed was reported on the page, not thrown");
+    await context.close();
   });
 
   await browser.close();

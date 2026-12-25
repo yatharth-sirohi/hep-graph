@@ -9,7 +9,6 @@ import { createTimeline } from './timeline.js';
 import * as panels from './panels.js';
 import * as modes from './modes.js';
 import * as search from './search.js';
-import * as fallback from './fallback.js';
 import * as filtersModule from './filters.js';
 import { createChrome } from './chrome.js';
 import { createHeaderMenus } from './header-menus.js';
@@ -342,7 +341,9 @@ async function main() {
     atlas, index, manifest, getGlobe: () => globeApi, getLocalmap: () => localmap,
   });
 
-  // Without WebGL the page is tables, and one of them lists the results.
+  // Without WebGL the page is tables, and one of them lists the results. The code that
+  // draws them (fallback.js) is fetched only then: a page with a globe never reads it.
+  let fallback = null;
   let fallbackResults = null;
   function renderFallbackIfActive(current) {
     if (!fallbackActive) return;
@@ -355,7 +356,7 @@ async function main() {
   async function useFallback() {
     els.globeContainer.classList.add('hidden');
     els.fallbackContainer.classList.remove('hidden');
-    fallbackResults = await loader.getResults();
+    [fallback, fallbackResults] = await Promise.all([import('./fallback.js'), loader.getResults()]);
     fallbackActive = true;
     renderFallbackIfActive(state.get());
   }

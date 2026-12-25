@@ -84,6 +84,7 @@ def test_the_lists_were_read_from_the_browser_test() -> None:
     assert any(pattern.search('/atlas/vendor/three/three.module.min.js') for pattern in LATER)
     for bundle in ('search.json', 'results.json', 'documents.json', 'provenance.json'):
         assert any(pattern.search(f'/atlas/generated/{bundle}') for pattern in LATER), bundle
+    assert any(pattern.search('/atlas/js/fallback.js') for pattern in LATER)
     assert not any(pattern.search('/atlas/js/views/registry.js') for pattern in LATER)
     assert CEILING == 2213982, 'the ceiling is raised only by the orchestrator\'s decision'
 
@@ -138,7 +139,7 @@ def test_results_and_documents_are_not_fetched_for_the_globe() -> None:
     assert [line.strip() for line in calls] == [
         "results: opening.mode === 'results' ? await loader.getResults() : null,",
         "documents: opening.mode === 'docs' ? await loader.getDocuments() : null,",
-        'fallbackResults = await loader.getResults();',
+        "[fallback, fallbackResults] = await Promise.all([import('./fallback.js'), loader.getResults()]);",
         'loadResults: loader.getResults,',
         'loadDocuments: loader.getDocuments,',
         'const [rows, results] = await Promise.all([loader.getSearchEntries(), loader.getResults()]);',
