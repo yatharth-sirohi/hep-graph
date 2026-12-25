@@ -13,6 +13,7 @@ browser test, so there is one copy of each.
 from __future__ import annotations
 
 import gzip
+import hashlib
 import re
 from pathlib import Path
 
@@ -29,8 +30,12 @@ FIRST_SCREEN_SHEETS = [
     'calm.css', 'classroom.css',
 ]
 # What a cold first visit fetches besides its page, stylesheets and modules, as the browser
-# test measured it: the two faces, the globe and its three pictures, and two data bundles.
-FONTS = ['vendor/fonts/inter-latin-wght-normal.woff2', 'vendor/fonts/stix-two-math-subset.woff2']
+# test measured it: the two faces (of the notation face only the file with the interface's own
+# symbols), the globe and its three pictures, and two data bundles.
+FONTS = ['vendor/fonts/inter-latin-wght-normal.woff2', 'vendor/fonts/stix-two-math-interface.woff2']
+# The range the notation face covered as one file (vendor/README.md says why these blocks).
+NOTATION_RANGE = ('U+00B1-00B3, U+00B9, U+00D7, U+00F7, U+0300-03FF, U+2032-2037, U+2057, U+2070-209F, '
+                  'U+20D0-20FF, U+2100-215F, U+2190-23FF, U+25A0-25FF')
 GLOBE = ['vendor/globe.gl.min.js', 'vendor/earth-dark-4096.webp', 'vendor/countries-borders-110m.json',
          'vendor/land-110m.json']
 DOOR = ['door/detector.svg', 'door/beam.svg', 'door/underground.svg', 'door/results.svg']
@@ -85,6 +90,8 @@ def test_the_lists_were_read_from_the_browser_test() -> None:
     for bundle in ('search.json', 'results.json', 'documents.json', 'provenance.json'):
         assert any(pattern.search(f'/atlas/generated/{bundle}') for pattern in LATER), bundle
     assert any(pattern.search('/atlas/js/fallback.js') for pattern in LATER)
+    assert any(pattern.search('/atlas/vendor/fonts/stix-two-math-subset.woff2') for pattern in LATER)
+    assert not any(pattern.search('/atlas/vendor/fonts/stix-two-math-interface.woff2') for pattern in LATER)
     assert not any(pattern.search('/atlas/js/views/registry.js') for pattern in LATER)
     assert CEILING == 2213982, 'the ceiling is raised only by the orchestrator\'s decision'
 
@@ -147,6 +154,42 @@ def test_results_and_documents_are_not_fetched_for_the_globe() -> None:
     # The lists draw a note and ask when their data is not there (modes.js).
     modes = (ATLAS / 'js' / 'modes.js').read_text(encoding='utf-8')
     assert 'container.appendChild(data && !ctx[data.key] ? renderWaiting(mode) : MODE_RENDERERS[mode]());' in modes
+
+
+def _code_points(unicode_range: str) -> set[int]:
+    points: set[int] = set()
+    for part in unicode_range.split(','):
+        first, _, last = part.strip().removeprefix('U+').partition('-')
+        points.update(range(int(first, 16), int(last or first, 16) + 1))
+    return points
+
+
+def test_the_interface_s_symbols_have_a_small_file_of_their_own() -> None:
+    # One file for the notation face meant that a close button's "×" fetched all of it. The
+    # family is declared twice: the symbols the interface draws, and the rest. Together they
+    # are the range the one file had, and no character can come from both.
+    css = (ATLAS / 'atlas.css').read_text(encoding='utf-8')
+    faces = {}
+    for block in re.findall(r'@font-face\s*\{(.*?)\}', css, re.DOTALL):
+        if "font-family: 'STIX Two Math'" in block:
+            file = re.search(r"url\('/atlas/vendor/fonts/([\w.-]+)'\)", block)[1]
+            faces[file] = _code_points(re.search(r'unicode-range:\s*([^;]+);', block)[1])
+            assert 'font-display: swap' in block
+    assert sorted(faces) == ['stix-two-math-interface.woff2', 'stix-two-math-subset.woff2']
+    small, large = faces['stix-two-math-interface.woff2'], faces['stix-two-math-subset.woff2']
+    assert not small & large
+    assert small | large == _code_points(NOTATION_RANGE)
+    # What the first screen shows: the Start card's close, the timeline's play and its "more".
+    assert {0x00D7, 0x25B6, 0x22EF} <= small
+    assert len(small) == 13, 'a symbol was added: cut the file again (vendor/README.md) and count it here'
+    # The small file stays small, and the README's row is this file.
+    data = (ATLAS / 'vendor' / 'fonts' / 'stix-two-math-interface.woff2').read_bytes()
+    assert len(data) < 4096
+    readme = (ATLAS / 'vendor' / 'README.md').read_text(encoding='utf-8')
+    row = next(line for line in readme.splitlines() if line.startswith('| `stix-two-math-interface.woff2` |'))
+    assert f'| {len(data)} | `{hashlib.sha256(data).hexdigest()}` |' in row
+    for point in small:
+        assert f'U+{point:04X}' in row, f'U+{point:04X}'
 
 
 def test_the_files_of_the_first_screen_fit_under_the_ceiling() -> None:

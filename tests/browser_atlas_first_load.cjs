@@ -30,6 +30,9 @@ const LATER = [
   /\/search\.json/, /\/results\.json/, /\/documents\.json/,
   // The tables that stand in for the globe are drawn only on a page without WebGL.
   /\/js\/fallback\.js/,
+  // The notation face (Greek, superscripts, operators: 56 kB) waits for the first notation on
+  // the page. The symbols of the interface itself are stix-two-math-interface.woff2 (1.3 kB).
+  /stix-two-math-subset\.woff2/,
 ];
 const PICTURES = ["detector", "beam", "underground", "results"];
 const FAILED = "This part could not be loaded. Check the connection and try again.";
@@ -318,6 +321,53 @@ const FAILED = "This part could not be loaded. Check the connection and try agai
       .some((el) => /CERN/.test(el.getAttribute("aria-label") || "")));
     assert.deepEqual(result.errors, []);
     await result.context.close();
+  });
+
+  await record("deferred parts still open: the notation face, and the interface's symbols look the same from either file", async () => {
+    const { context, page, errors, finished } = await fresh("/atlas");
+    await page.locator("#start-card").waitFor();
+    const fetched = (name) => finished.some((request) => request.url().endsWith(`/vendor/fonts/${name}`));
+    const ready = (text) => page.evaluate((sample) => document.fonts.check("16px 'STIX Two Math'", sample), text);
+    // The first screen draws its three symbols (close, play, more) from the small file.
+    await page.waitForFunction(() => document.fonts.check("16px 'STIX Two Math'", "\u00d7\u25b6\u22ef"));
+    assert.equal(await page.locator("#start-card .start-close").innerText(), "\u00d7");
+    assert.ok(fetched("stix-two-math-interface.woff2"), "the interface's symbols were fetched");
+    assert.ok(!fetched("stix-two-math-subset.woff2"), "the notation face was not");
+    assert.equal(await ready("\u03b8\u2081\u2083 \u00b1"), false, "and is not there yet");
+    // A record whose text has notation (theta one-three) brings it.
+    await page.goto(`${base}/atlas/result/daya-bay-observation-2012`);
+    await page.locator("#detail-panel h2").first().waitFor();
+    await page.waitForFunction(() => document.fonts.check("16px 'STIX Two Math'", "\u03b8\u2081\u2083 \u00b1"));
+    assert.ok(fetched("stix-two-math-subset.woff2"), "the notation face came with the first notation");
+    assert.match(await page.locator("#detail-panel").innerText(), /\u03b8/);
+    // Each of the thirteen symbols is the same drawing, pixel for pixel and to the same width,
+    // whichever of the two files it is taken from.
+    const different = await page.evaluate(async () => {
+      const small = new FontFace("symbols small", "url(/atlas/vendor/fonts/stix-two-math-interface.woff2)");
+      const large = new FontFace("symbols large", "url(/atlas/vendor/fonts/stix-two-math-subset.woff2)");
+      await Promise.all([small.load(), large.load()]);
+      document.fonts.add(small);
+      document.fonts.add(large);
+      const draw = (family, symbol) => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 120;
+        canvas.height = 120;
+        const pen = canvas.getContext("2d");
+        pen.font = `72px ${family}`;
+        pen.fillText(symbol, 10, 90);
+        return `${pen.measureText(symbol).width} ${canvas.toDataURL()}`;
+      };
+      const out = [];
+      for (const symbol of "\u00d7\u2190\u2192\u2194\u22ef\u2318\u23f8\u25b4\u25b6\u25b8\u25be\u25c9\u25ce") {
+        const one = draw('"symbols small"', symbol);
+        // A symbol missing from the small file would be drawn by the browser's own face in both.
+        if (one !== draw('"symbols large"', symbol) || one === draw("serif", symbol)) out.push(symbol);
+      }
+      return out;
+    });
+    assert.deepEqual(different, []);
+    assert.deepEqual(errors, []);
+    await context.close();
   });
 
   await record("deferred parts still open: the tables of a page without WebGL", async () => {
