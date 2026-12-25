@@ -1,0 +1,80 @@
+{
+  "aliases": [
+    "neutron lifetime",
+    "neutron lifetime puzzle",
+    "beam and bottle",
+    "how long does a neutron live"
+  ],
+  "default_panel": "main",
+  "description": "Measurements of how long a free neutron lives, by the beam method and the bottle method, each one cited.",
+  "order": 12,
+  "panels": [
+    {
+      "id": "main",
+      "lede": "A free neutron lives for about a quarter of an hour on average. Beam experiments count neutrons decaying; bottle experiments count the neutrons left. Beams that count protons find a longer life than bottles do.",
+      "left_out": [
+        "Older measurements, with much larger uncertainties, and results later withdrawn are not drawn. Neither is an estimate made from neutrons escaping the Moon.",
+        "Some earlier values that the same teams later replaced are not drawn either.",
+        "One bottle result has no paper the Atlas can cite by a digital identifier, and is not drawn.",
+        "Later results from one apparatus reuse earlier data, so the marks are not independent of one another."
+      ],
+      "read": "Compare the beam marks that counted protons with the bottle marks: the protons point to a longer life. The beam that counted electrons sides with the bottles in its newer result. The hatched band is what theory expects from how neutrons decay; the plain band is the Particle Data Group’s average, made from bottles only.",
+      "series": [
+        {
+          "id": "beam-protons",
+          "label": "Beam, counting protons",
+          "style": 0
+        },
+        {
+          "id": "beam-electrons",
+          "label": "Beam, counting electrons",
+          "style": 2
+        },
+        {
+          "id": "bottle-walls",
+          "label": "Bottle with walls",
+          "style": 1
+        },
+        {
+          "id": "bottle-magnetic",
+          "label": "Bottle held by magnets",
+          "style": 3
+        },
+        {
+          "id": "prediction",
+          "label": "Prediction",
+          "style": null
+        },
+        {
+          "id": "average",
+          "label": "World average",
+          "style": null
+        }
+      ],
+      "short": "Lifetime",
+      "title": "Neutron lifetime: beam against bottle",
+      "x": {
+        "kind": "year",
+        "label": "Year the result was first public"
+      },
+      "y": {
+        "domain": null,
+        "kind": "linear",
+        "label": "Lifetime (seconds)",
+        "offset": 0,
+        "unit": "s"
+      }
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "neutron-lifetime",
+  "status": "published",
+  "title": "How long a neutron lives",
+  "topics": [
+    {
+      "panel": "main",
+      "topic_id": "topic:neutron-physics"
+    }
+  ],
+  "type": "plot"
+}

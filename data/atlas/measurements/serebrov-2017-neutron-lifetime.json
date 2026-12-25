@@ -1,0 +1,55 @@
+{
+  "date": "2017-12-15",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1712.05663, submission history",
+  "date_quote": "Submitted on 15 Dec 2017",
+  "experiment_id": null,
+  "experiment_name": "Big gravitational trap, Serebrov and others",
+  "label": "Big gravitational trap, Serebrov and others (2017)",
+  "paper": {
+    "arxiv": "1712.05663",
+    "doi": "10.1103/PhysRevC.97.055503",
+    "journal": "Phys. Rev. C 97, 055503 (2018)",
+    "title": "Neutron lifetime measurements with the big gravitational trap for ultracold neutrons"
+  },
+  "plot": "neutron-lifetime",
+  "points": [
+    {
+      "as_written": "881.5",
+      "confidence": "verified",
+      "key": "tau",
+      "kind": "value",
+      "locator": "arXiv:1712.05663, abstract",
+      "panel": "main",
+      "quote": "The result of these measurements is 881.5 +/- 0.7_stat +/- 0.6_syst s",
+      "series": "bottle-walls",
+      "uncertainties": [
+        {
+          "as_written": "0.7",
+          "minus": 0.7,
+          "plus": 0.7,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.6",
+          "minus": 0.6,
+          "plus": 0.6,
+          "type": "syst"
+        }
+      ],
+      "unit": "s",
+      "value": 881.5,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Gravitrap 2017",
+  "slug": "serebrov-2017-neutron-lifetime",
+  "sources": [
+    "src:plots-serebrov-2017"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

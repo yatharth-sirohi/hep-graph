@@ -1,0 +1,55 @@
+{
+  "date": "1996-01-21",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1209/epl/i1996-00319-x, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1996,1,21]]",
+  "experiment_id": null,
+  "experiment_name": "Penning-trap beam, Byrne and others",
+  "label": "Penning-trap beam, Byrne and others (1996)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1209/epl/i1996-00319-x",
+    "journal": "Europhysics Letters 33 187-192 (1996)",
+    "title": "A revised value for the neutron lifetime measured using a Penning trap"
+  },
+  "plot": "neutron-lifetime",
+  "points": [
+    {
+      "as_written": "889.2",
+      "confidence": "verified",
+      "key": "tau",
+      "kind": "value",
+      "locator": "PDG 2025 listing, n mean life, row BYRNE 96; the paper is doi:10.1209/epl/i1996-00319-x",
+      "panel": "main",
+      "quote": "889.2 ± 3.0 ± 3.8",
+      "series": "beam-protons",
+      "uncertainties": [
+        {
+          "as_written": "3.0",
+          "minus": 3.0,
+          "plus": 3.0,
+          "type": "stat"
+        },
+        {
+          "as_written": "3.8",
+          "minus": 3.8,
+          "plus": 3.8,
+          "type": "syst"
+        }
+      ],
+      "unit": "s",
+      "value": 889.2,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Byrne 1996",
+  "slug": "byrne-1996-neutron-lifetime",
+  "sources": [
+    "src:plots-pdg-2025-n-listing"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,55 @@
+{
+  "date": "2021-06-18",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2106.10375, submission history",
+  "date_quote": "Submitted on 18 Jun 2021 (v1)",
+  "experiment_id": "experiment:ucntau",
+  "experiment_name": null,
+  "label": "UCNτ (2021)",
+  "paper": {
+    "arxiv": "2106.10375",
+    "doi": "10.1103/PhysRevLett.127.162501",
+    "journal": null,
+    "title": "Improved neutron lifetime measurement with UCN$\\tau$"
+  },
+  "plot": "neutron-lifetime",
+  "points": [
+    {
+      "as_written": "877.75",
+      "confidence": "verified",
+      "key": "tau",
+      "kind": "value",
+      "locator": "arXiv:2106.10375, abstract",
+      "panel": "main",
+      "quote": "find a value $\\tau_{n}=877.75\\pm0.28_{\\text{ stat}}+0.22/-0.16_{\\text{ syst}}$~s.",
+      "series": "bottle-magnetic",
+      "uncertainties": [
+        {
+          "as_written": "0.28",
+          "minus": 0.28,
+          "plus": 0.28,
+          "type": "stat"
+        },
+        {
+          "as_written": "+0.22/-0.16",
+          "minus": 0.16,
+          "plus": 0.22,
+          "type": "syst"
+        }
+      ],
+      "unit": "s",
+      "value": 877.75,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:ucntau-lifetime-2021",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "UCNτ 2021",
+  "slug": "ucntau-2021-neutron-lifetime",
+  "sources": [
+    "src:precision-2-ucntau-lifetime-arxiv-2106-10375"
+  ],
+  "superseded_by": "ucntau-2024-neutron-lifetime",
+  "type": "measurement"
+}

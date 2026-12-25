@@ -86,7 +86,8 @@ def test_shipped_plots_validate(atlas):
     assert findings(atlas) == []
     assert sorted(atlas.plots) == sorted([
         "neutrino-mixing", "double-beta-decay", "proton-decay", "axion-coupling", "neutrino-mass",
-        "muon-g-2", "higgs-mass", "w-mass", "rare-kaon-decays", "sterile-neutrinos", "wimp-si"])
+        "muon-g-2", "higgs-mass", "w-mass", "rare-kaon-decays", "sterile-neutrinos", "wimp-si",
+        "neutron-lifetime"])
     assert {DAYA, KAMLAND, PROSPECT} <= set(atlas.measurements)
 
 
@@ -126,10 +127,11 @@ MINIMUM = {
     "w-mass": {"main": 20, "first": 8},
     "rare-kaon-decays": {"charged": 10, "neutral": 13},
     "sterile-neutrinos": {"electron": 12, "appearance": 19, "muon": 11},
+    "neutron-lifetime": {"main": 18},
 }
 
 
-def test_the_ten_plots_are_published(atlas):
+def test_the_listed_plots_are_published(atlas):
     for slug, panels in MINIMUM.items():
         plot = atlas.plots[slug]
         assert plot["status"] == "published", slug
@@ -814,3 +816,34 @@ def test_a_doi_with_a_space_is_refused_and_none_is_shipped():
         assert not doi or " " not in doi.strip(), path.name
     source = (ROOT / "hepgraph" / "atlas" / "validate.py").read_text(encoding="utf-8")
     assert "'source-doi-space'" in source
+
+
+def test_the_neutron_plot_shows_the_disagreement_its_words_describe(atlas):
+    """"The protons point to a longer life" and "the beam that counted electrons sides with the bottles":
+    both are read off the shipped points, against the bottles-only average."""
+    points = {slug: (record, record["points"][0]) for slug, record in atlas.measurements.items()
+              if record["plot"] == "neutron-lifetime"}
+    (average,) = [one for record, one in points.values() if record["role"] == "average"]
+
+    def away(point):
+        """Distance from the average, in the point's and the average's combined uncertainty."""
+        def width(one):
+            return sum(u["plus"] ** 2 for u in one["uncertainties"])
+        return (point["value"] - average["value"]) / (width(point) + width(average)) ** 0.5
+
+    def current(series):
+        return [one for record, one in points.values()
+                if one["series"] == series and not record["superseded_by"]]
+
+    protons, electrons = current("beam-protons"), current("beam-electrons")
+    assert protons and all(away(one) > 1.9 for one in protons)
+    assert electrons and all(abs(away(one)) < 1 for one in electrons)
+    for series in ("bottle-walls", "bottle-magnetic"):
+        assert all(one["value"] < min(p["value"] for p in protons) for one in current(series)), series
+
+
+def test_every_unit_a_plot_may_use_has_words_in_the_plot_view():
+    model = (ROOT / "static" / "atlas" / "js" / "views" / "plot-model.js").read_text(encoding="utf-8")
+    table = model.split("export const UNIT_TEXT = {", 1)[1].split("\n};", 1)[0]
+    keys = {quoted or bare for quoted, bare in re.findall(r"^\s*(?:'([^']*)'|(\w+)):", table, re.M)}
+    assert keys == set(schema.PLOT_UNITS)

@@ -1,0 +1,55 @@
+{
+  "date": "2012-06-20",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevC.85.065503, published",
+  "date_quote": "\"published\":{\"date-parts\":[[2012,6,20]]",
+  "experiment_id": null,
+  "experiment_name": "Material bottle, Mampe and others",
+  "label": "Material bottle reanalysed, Steyerl and others (2012)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevC.85.065503",
+    "journal": "Physical Review C 85 065503 (2012)",
+    "title": "Quasielastic scattering in the interaction of ultracold neutrons with a liquid wall and application in a reanalysis of the Mambo I neutron-lifetime experiment"
+  },
+  "plot": "neutron-lifetime",
+  "points": [
+    {
+      "as_written": "882.5",
+      "confidence": "verified",
+      "key": "tau",
+      "kind": "value",
+      "locator": "PDG 2025 listing, n mean life, row STEYERL 12; the paper is doi:10.1103/PhysRevC.85.065503",
+      "panel": "main",
+      "quote": "882.5 ± 1.4 ± 1.5",
+      "series": "bottle-walls",
+      "uncertainties": [
+        {
+          "as_written": "1.4",
+          "minus": 1.4,
+          "plus": 1.4,
+          "type": "stat"
+        },
+        {
+          "as_written": "1.5",
+          "minus": 1.5,
+          "plus": 1.5,
+          "type": "syst"
+        }
+      ],
+      "unit": "s",
+      "value": 882.5,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Steyerl 2012",
+  "slug": "steyerl-2012-neutron-lifetime",
+  "sources": [
+    "src:plots-pdg-2025-n-listing"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

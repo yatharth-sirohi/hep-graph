@@ -1,0 +1,55 @@
+{
+  "date": "2024-12-27",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2412.19519, submission history",
+  "date_quote": "Submitted on 27 Dec 2024",
+  "experiment_id": null,
+  "experiment_name": "J-PARC neutron lifetime experiment",
+  "label": "J-PARC pulsed beam (2024)",
+  "paper": {
+    "arxiv": "2412.19519",
+    "doi": null,
+    "journal": null,
+    "title": "Improved measurements of neutron lifetime with cold neutron beam at J-PARC"
+  },
+  "plot": "neutron-lifetime",
+  "points": [
+    {
+      "as_written": "877.2",
+      "confidence": "verified",
+      "key": "tau",
+      "kind": "value",
+      "locator": "arXiv:2412.19519, abstract",
+      "panel": "main",
+      "quote": "$τ_{\\rm n}=877.2~\\pm~1.7_{\\rm(stat.)}~^{+4.0}_{-3.6}{}_{\\rm (sys.)}$ s",
+      "series": "beam-electrons",
+      "uncertainties": [
+        {
+          "as_written": "1.7",
+          "minus": 1.7,
+          "plus": 1.7,
+          "type": "stat"
+        },
+        {
+          "as_written": "^{+4.0}_{-3.6}",
+          "minus": 3.6,
+          "plus": 4.0,
+          "type": "syst"
+        }
+      ],
+      "unit": "s",
+      "value": 877.2,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "J-PARC 2024",
+  "slug": "jparc-2024-neutron-lifetime",
+  "sources": [
+    "src:plots-jparc-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
