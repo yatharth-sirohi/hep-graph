@@ -41,6 +41,52 @@
       "unit": "GeV",
       "value": 125.5,
       "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "126.8",
+      "channel": "diphoton",
+      "confidence": "verified",
+      "definition": "H → γγ only, 7 and 8 TeV",
+      "key": "mh-photons",
+      "kind": "value",
+      "locator": "arXiv:1307.1427, section on mass and production strength",
+      "panel": "main",
+      "quote": "mH = 126.8 ± 0.2 (stat) ± 0.7 (sys) GeV",
+      "series": "atlas",
+      "uncertainties": [
+        {
+          "as_written": "0.2",
+          "minus": 0.2,
+          "plus": 0.2,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.7",
+          "minus": 0.7,
+          "plus": 0.7,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 126.8,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "124.3",
+      "channel": "four-lepton",
+      "confidence": "verified",
+      "definition": "H → ZZ* → 4ℓ only, 7 and 8 TeV",
+      "key": "mh-leptons",
+      "kind": "value",
+      "locator": "arXiv:1307.1427, section on mass and production strength",
+      "note": "The paper gives +0.6 −0.5 (statistical) and +0.5 −0.3 (systematic); the bar is not drawn yet.",
+      "panel": "main",
+      "quote": "124.3+0.6 −0.5 (stat)",
+      "series": "atlas",
+      "uncertainties": [],
+      "unit": "GeV",
+      "value": 124.3,
+      "verified_at": "2026-12-22"
     }
   ],
   "result_id": null,

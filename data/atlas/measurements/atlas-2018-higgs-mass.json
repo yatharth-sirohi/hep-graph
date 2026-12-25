@@ -35,6 +35,54 @@
       "unit": "GeV",
       "value": 124.97,
       "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "124.79",
+      "channel": "four-lepton",
+      "confidence": "verified",
+      "definition": "H → ZZ* → 4ℓ only, 13 TeV 2015 and 2016 data",
+      "key": "mh-leptons",
+      "kind": "value",
+      "locator": "arXiv:1806.00242, abstract",
+      "panel": "main",
+      "quote": "The measured value in the $H\\rightarrow ZZ^* \\rightarrow 4\\ell$ channel is $m_{H}^{ZZ^{*}} = 124.79 \\pm 0.37$ GeV",
+      "series": "atlas",
+      "superseded_by": "atlas-2022-four-lepton-higgs-mass",
+      "uncertainties": [
+        {
+          "as_written": "0.37",
+          "minus": 0.37,
+          "plus": 0.37,
+          "type": "total"
+        }
+      ],
+      "unit": "GeV",
+      "value": 124.79,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "124.93",
+      "channel": "diphoton",
+      "confidence": "verified",
+      "definition": "H → γγ only, 13 TeV 2015 and 2016 data",
+      "key": "mh-photons",
+      "kind": "value",
+      "locator": "arXiv:1806.00242, abstract",
+      "panel": "main",
+      "quote": "the measured value in the $H\\rightarrow γγ$ channel is $m_{H}^{γγ} = 124.93 \\pm 0.40$ GeV",
+      "series": "atlas",
+      "superseded_by": "atlas-2023-diphoton-higgs-mass",
+      "uncertainties": [
+        {
+          "as_written": "0.40",
+          "minus": 0.4,
+          "plus": 0.4,
+          "type": "total"
+        }
+      ],
+      "unit": "GeV",
+      "value": 124.93,
+      "verified_at": "2026-12-22"
     }
   ],
   "result_id": null,
