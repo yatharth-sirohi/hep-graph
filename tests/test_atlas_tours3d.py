@@ -240,7 +240,7 @@ globalThis.document = {
 const { composePoster, LONG_SIDE, SHORT_SIDE } = await import(`${process.argv[1]}/export-poster.js`);
 const out = [];
 for (const c of input) {
-  const made = await composePoster({ kind: 'figure', title: c.title, subtitle: 'What it is', timeline: { label: 'Timeline year', value: '1975' } }, {
+  const made = await composePoster({ kind: 'figure', title: c.title, subtitle: 'What it is', timeline: c.timeless ? null : { label: 'Timeline year', value: '1975' } }, {
     compose: async () => ({
       canvas: { width: c.width, height: c.height },
       notes: ['A note about the figure.', ...(c.notes || []), ...c.sources],
@@ -315,3 +315,17 @@ console.log(JSON.stringify(cases.map((c) => posterWords('figure', c.notes, [], '
     assert linked == {'about': ['A note.'], 'sources': [link]}
     assert noted == {'about': ['A note.'], 'sources': [own]}
     assert len(neither['sources']) == 1 and 'atlas.invalid/view/x' in neither['sources'][0]
+
+
+@needs_node
+def test_a_view_that_does_not_read_the_year_prints_none() -> None:
+    """A big "2026, Timeline year" over CMS "as described in its 2008 detector paper" reads as CMS in 2026."""
+    got = _node("""
+const { timelineFor } = await import(`${process.argv[1]}/export.js`);
+const input = JSON.parse((await import('node:fs')).readFileSync(0, 'utf8'));
+console.log(JSON.stringify(input.map((view) => timelineFor({ year: 2026 }, view)?.value ?? null)));
+""", ['model/cms', 'room/cms,lz', 'sees/icecube', 'design', 'discovery/higgs', 'beam-section/lbnf', None])
+    assert got == [None, None, None, None, None, '2026', '2026']
+    [sheet] = _node(POSTER_SCRIPT, [{'title': 'CMS', 'width': 3800, 'height': 1900, 'sources': ['Source: A paper.'],
+                                    'legend': [], 'timeless': True}])
+    assert 'Timeline year' not in sheet['texts'] and '1975' not in sheet['texts'] and 'CMS' in sheet['texts']

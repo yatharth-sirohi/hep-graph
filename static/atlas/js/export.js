@@ -31,6 +31,7 @@
 import * as state from './state.js';
 import * as loader from './loader.js';
 import { activeViewExportState, refreshExportButton as refreshHeaderButton } from './export-lazy.js';
+import { getView, parseViewSlug } from './views/registry.js';
 import { cssToken } from './globeicons.js';
 import {
   kindLabel, regionName, statusForTimeline, timelineAbsenceReason, titleCase, specLabel, quantityText,
@@ -85,6 +86,13 @@ export function timelineText(current) {
   return { label: 'Timeline year', value: String(year), file: String(year) };
 }
 
+/** The same, or null for a view that does not follow the timeline (registry.js, readsYear): a year
+ * on such a picture reads as the date of what is drawn. */
+export function timelineFor(current, viewSlug) {
+  if (viewSlug && getView(parseViewSlug(viewSlug).name)?.readsYear === false) return null;
+  return timelineText(current);
+}
+
 function dataVersion() {
   const { manifest } = env;
   const version = manifest.data_version || manifest.version || 'unknown';
@@ -114,7 +122,6 @@ function describeView(options = {}) {
   if (current.entity && current.entity.type === 'map' && !localmap.exportInfo()) {
     throw new ExportError('The local map has not finished opening, so there is nothing to export yet.');
   }
-  const timeline = timelineText(current);
   const entity = current.entity;
   const filtered = ['topic', 'status', 'era', 'facilityKind', 'experimentKind', 'region'].some((key) => current[key]);
   const mapInfo = entity && entity.type === 'map' ? localmap.exportInfo() : null;
@@ -144,12 +151,13 @@ function describeView(options = {}) {
     slug = entity.slug;
   }
   if (filtered) subtitle += ' · filtered view';
+  const timeline = timelineFor(current, viewInfo?.slug);
   return {
     kind,
     title,
     subtitle,
     timeline,
-    filename: `hep-atlas_${slugify(slug) || 'view'}_${timeline.file}.png`,
+    filename: `hep-atlas_${slugify(slug) || 'view'}${timeline ? `_${timeline.file}` : ''}.png`,
     mapInfo, viewRoute: viewInfo?.slug || null,
   };
 }
@@ -297,18 +305,21 @@ function paintHeader(ctx, layout, info) {
   ctx.fillRect(0, headerH - Math.max(2, Math.round(3 * u)), W, Math.max(2, Math.round(3 * u)));
   const pad = 28 * u;
   // Right: the timeline year, large, so it reads from the back of the room.
-  ctx.textAlign = 'right';
   ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = amber;
-  ctx.font = `700 ${Math.round(40 * u)}px ${family}`;
-  ctx.fillText(info.timeline.value, W - pad, headerH * 0.6);
-  const yearWidth = ctx.measureText(info.timeline.value).width;
-  ctx.fillStyle = muted;
-  ctx.font = `600 ${Math.round(14 * u)}px ${family}`;
-  ctx.fillText(info.timeline.label.toUpperCase(), W - pad, headerH * 0.6 + 20 * u);
+  let room = W - 2 * pad;
+  if (info.timeline) {
+    ctx.textAlign = 'right';
+    ctx.fillStyle = amber;
+    ctx.font = `700 ${Math.round(40 * u)}px ${family}`;
+    ctx.fillText(info.timeline.value, W - pad, headerH * 0.6);
+    const yearWidth = ctx.measureText(info.timeline.value).width;
+    ctx.fillStyle = muted;
+    ctx.font = `600 ${Math.round(14 * u)}px ${family}`;
+    ctx.fillText(info.timeline.label.toUpperCase(), W - pad, headerH * 0.6 + 20 * u);
+    room -= Math.max(yearWidth, 150 * u) + 24 * u;
+  }
   // Left: what it is a picture of.
   ctx.textAlign = 'left';
-  const room = W - 2 * pad - Math.max(yearWidth, 150 * u) - 24 * u;
   const title = fitFont(ctx, info.title, 700, Math.round(34 * u), family, room);
   ctx.fillStyle = white;
   ctx.fillText(title, pad, headerH * 0.5);
@@ -964,7 +975,7 @@ export async function composeView(options = {}) {
     filename: info.filename,
     title: info.title,
     subtitle: info.subtitle,
-    timeline: info.timeline.value,
+    timeline: info.timeline?.value ?? null,
     width: result.canvas.width,
     height: result.canvas.height,
     footerLines: result.footerLines,
@@ -1088,7 +1099,7 @@ function createDialog() {
     const contents = result.kind === 'map'
       ? 'In the image: the map, its title, the timeline year, a metre scale bar, a north arrow and the citation.'
       : (result.kind === 'figure'
-        ? 'In the image: the selected figure, its title, the timeline year, the address of the view and the citation.'
+        ? `In the image: the selected figure, its title${result.timeline ? ', the timeline year' : ''}, the address of the view and the citation.`
         : 'In the image: the globe with its markers, captions and beams, the title, the timeline year and the citation.');
     notes.appendChild(h('p', { class: 'export-contents' }, contents));
     if (result.tiles) {
@@ -1143,7 +1154,7 @@ function createDialog() {
       current = result;
       result.canvas.className = 'export-canvas';
       result.canvas.setAttribute('role', 'img');
-      result.canvas.setAttribute('aria-label', `Preview of the image: ${result.title}, ${result.timeline}. Notes and sources included in the image are available below.`);
+      result.canvas.setAttribute('aria-label', `Preview of the image: ${result.title}${result.timeline ? `, ${result.timeline}` : ''}. Notes and sources included in the image are available below.`);
       preview.replaceChildren(result.canvas);
       dims[presetValue()].textContent = `${result.width} × ${result.height} px`;
       if (presetValue() === 'slide') names.slide.textContent = result.height > SLIDE.height ? 'Full figure ' : 'Slide ';

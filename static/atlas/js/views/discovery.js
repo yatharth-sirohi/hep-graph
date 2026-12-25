@@ -342,7 +342,7 @@ export async function mount(ctx) {
           .map((value, i) => h('td', { role: 'cell', 'data-label': REPORT_COLUMNS[i + 1] }, value)),
       ]))),
     ])),
-    h('p', { class: 'dc-note' }, `The 2011 values are as the ATLAS paper prints them for both experiments. In these papers neither experiment\u2019s four-lepton result reached five on its own: the discovery combined several channels. The four-lepton and combined values are local: each is for a bump at that one mass, before allowing for the look-elsewhere effect described below. A dash means that the paper prints no expected value for that number.`),
+    h('p', { class: 'dc-note' }, `The 2011 values are as the ATLAS paper prints them for both experiments. In these papers neither experiment\u2019s four-lepton result reached five on its own: the discovery combined several channels. The four-lepton and combined values are local: each is for a bump at that one mass, before allowing for the look-elsewhere effect described below. A dash means that the paper prints no expected value for that number. For its combined result ATLAS prints 4.9 expected beside 6.0 observed; uncertainties in the energy scale and resolution then bring the observed value to 5.9.`),
   ]);
 
   const why = h('section', { class: 'dc-why', 'aria-labelledby': 'dc-why-head' }, [

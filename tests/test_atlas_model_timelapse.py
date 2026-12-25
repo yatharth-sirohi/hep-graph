@@ -182,3 +182,21 @@ def test_the_view_leaves_out_the_parts_not_yet_built_as_it_does_the_hidden_ones(
     view = (Path(__file__).resolve().parents[1] / "static/atlas/js/views/model.js").read_text(encoding="utf-8")
     assert "const away = () => new Set([...hidden, ...unbuilt]);" in view
     assert "hidden: [...away()], selected," in view, "the drawing without WebGL follows the month too"
+
+
+@pytest.mark.skipif(NODE is None, reason="node is not installed")
+def test_a_part_with_no_date_is_not_said_to_be_absent_at_that_date(bundles):
+    """No source says when it went in, so the page may not say it was not there yet."""
+    cms = bundles["cms"]
+    out = _node("""console.log(JSON.stringify({
+      rows: input.layers.map((l) => [Boolean(l.installed), T.rowDate(l, true), T.rowDate(l, false)]),
+      early: T.shownWords(input, '2008-04'), last: T.shownWords(input, T.monthOf(T.monthRange(input).max)),
+    }));""", cms)
+    for has_date, absent, there in out["rows"]:
+        if has_date:
+            assert absent.endswith("Not there yet.") and "Not there yet" not in there
+        else:
+            assert absent == there == "Date not found: shown at the last step."
+    undated = sum("installed" not in l for l in cms["layers"])
+    assert undated > 1 and f"; {undated} have no date and appear at the end." in out["early"]
+    assert out["last"] == f"{len(cms['layers'])} of {len(cms['layers'])} parts shown."

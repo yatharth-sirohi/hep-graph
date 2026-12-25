@@ -1722,7 +1722,10 @@ async function openResultsControls(page) {
           assert.match(await p.locator("#export-btn").getAttribute("title"), /^Save image: download/, `${name}: the button is on`);
           for (const preset of ["slide", "double"]) {
             const out = await exportAs(p, preset);
-            assert.match(out.name, new RegExp(`^hep-atlas_${name}_\\d{4}\\.png$`), `${name}: the file name says what it is`);
+            // A view that does not follow the timeline's year prints none.
+            const dated = !["underground", "limits-wimp-si"].includes(name);
+            assert.match(out.name, new RegExp(`^hep-atlas_${name}${dated ? "_\\d{4}" : ""}\\.png$`), `${name}: the file name says what it is`);
+            assert.equal(Boolean(out.last.timeline), dated, `${name}: the year is printed only where the figure follows it`);
             assert.ok(out.promised.includes(`${out.sample.W} × ${out.sample.H}`), `${name}: the dialog promised "${out.promised}", the PNG is ${out.sample.W} x ${out.sample.H}`);
             // The timeline and the line-up are too tall for a slide: 1920 px wide, and called a full figure.
             const tall = name === "results-story" || name === "detector-scale";
@@ -1734,7 +1737,7 @@ async function openResultsControls(page) {
             }
             assert.equal(out.last.kind, "figure");
             assert.equal(out.last.title, title, `${name}: the title is the view's`);
-            assert.ok(out.sample.titleBand && out.sample.footerBand && out.sample.yearPixels > 40, `${name}: title band, year and footer band are drawn`);
+            assert.ok(out.sample.titleBand && out.sample.footerBand && (!dated || out.sample.yearPixels > 40), `${name}: title band, year and footer band are drawn`);
             assert.ok(out.sample.footerTextPixels > 150 && out.sample.titleTextPixels > 200, `${name}: the citation and the title are drawn`);
             assert.ok(out.sample.distinctColours > 6, `${name}: the figure is not blank (${out.sample.distinctColours} colours)`);
             assert.ok(out.sample.figureLightPixels > 400, `${name}: the text of the figure is drawn (${out.sample.figureLightPixels} pale pixels)`);
