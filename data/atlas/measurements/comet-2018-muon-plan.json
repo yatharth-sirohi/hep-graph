@@ -1,0 +1,41 @@
+{
+  "date": "2018-12-21",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1812.09018, submission history",
+  "date_quote": "Submitted on 21 Dec 2018 (v1)",
+  "experiment_id": "experiment:comet",
+  "experiment_name": null,
+  "label": "COMET, planned reach (2018)",
+  "paper": {
+    "arxiv": "1812.09018",
+    "doi": "10.1093/ptep/ptz125",
+    "journal": "Progress of Theoretical and Experimental Physics, Volume 2020, Issue 3, March 2020, 033C01",
+    "title": "COMET Phase-I Technical Design Report"
+  },
+  "plot": "muon-to-e-gamma",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "aluminium",
+      "kind": "limit",
+      "locator": "arXiv:1812.09018, abstract",
+      "panel": "others",
+      "quote": "The experimental sensitivity goal for this process in the Phase-I experiment is $3.1\\times10^{-15}$, or 90 % upper limit of branching ratio of $7\\times 10^{-15}$",
+      "series": "nuclei",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "A planned sensitivity, not a result: the first phase aims at an upper limit of 7 × 10⁻¹⁵ on aluminium."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "COMET plan",
+  "slug": "comet-2018-muon-plan",
+  "sources": [
+    "src:muons-arxiv-1812-09018"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

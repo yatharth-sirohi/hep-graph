@@ -1,0 +1,54 @@
+{
+  "date": "1984-10-08",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.53.1415, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1984,10,8]]",
+  "experiment_id": null,
+  "experiment_name": "Crystal Box",
+  "label": "Crystal Box at LAMPF (1984)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.53.1415",
+    "journal": "Physical Review Letters 53 1415-1418 (1984)",
+    "title": "Search for the Muon-Number-Nonconserving Decay  μ  →     e    +        e    +        e    −"
+  },
+  "plot": "muon-to-e-gamma",
+  "points": [
+    {
+      "as_written": "1.3",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e-10
+        },
+        "note": "The abstract prints the power of ten as 10/sup -10/.",
+        "rule": "scale"
+      },
+      "key": "three-electrons",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "abstract as printed on OSTI.GOV",
+      "panel": "others",
+      "quote": "No candidate event has been found, the result yielding an upper limit for the branching ratio of B/sub mu3e/<1.3 x 10/sup -10/ (90% C.L.)",
+      "series": "three-electrons",
+      "side": "upper",
+      "unit": "",
+      "value": 1.3e-10,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Crystal Box 1984",
+  "slug": "crystal-box-1984-muon-eee",
+  "sources": [
+    "src:plots-crystal-box-1984"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

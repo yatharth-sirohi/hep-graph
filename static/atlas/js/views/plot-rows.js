@@ -171,6 +171,18 @@ export const PLOTS = {
     ],
     aliases: ['top quark mass', 'top mass', 'discovery of the top quark'],
   },
+  'muon-to-e-gamma': {
+    slug: 'muon-to-e-gamma',
+    title: 'A muon into an electron and a photon?',
+    panels: [
+      { id: 'main', title: 'Limit on the decay' },
+      { id: 'others', title: 'Three electrons, or a nucleus' },
+    ],
+    topics: [
+      { topic_id: 'topic:lepton-flavor-violation', panel: 'main' },
+    ],
+    aliases: ['mu to e gamma', 'muon to electron photon', 'lepton flavour violation', 'MEG', 'mu to three electrons', 'muon to electron conversion'],
+  },
   'wimp-si': {
     slug: 'wimp-si',
     title: 'How far have dark matter searches ruled out WIMPs?',

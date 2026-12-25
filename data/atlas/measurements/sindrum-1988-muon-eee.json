@@ -1,0 +1,54 @@
+{
+  "date": "1988-03",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/0550-3213(88)90462-2, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1988,3]]",
+  "experiment_id": null,
+  "experiment_name": "SINDRUM",
+  "label": "SINDRUM at SIN (1988)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/0550-3213(88)90462-2",
+    "journal": "Nuclear Physics B 299 1-6 (1988)",
+    "title": "Search for the decay μ+ → e+e+e−"
+  },
+  "plot": "muon-to-e-gamma",
+  "points": [
+    {
+      "as_written": "1.0",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e-12
+        },
+        "note": "The listing gives the column in units of 10⁻¹².",
+        "rule": "scale"
+      },
+      "key": "three-electrons",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "Particle Data Group 2024 muon listing, table Γ(e−e+e−)/Γtotal, row BELLGARDT 88",
+      "panel": "others",
+      "quote": "Γ e − e + e − /Γtotal ... VALUE (units 10−12 ) ... 1 BELLGARDT 88 SPEC +\n< 1.0\n90\nSINDRUM",
+      "series": "three-electrons",
+      "side": "upper",
+      "unit": "",
+      "value": 1e-12,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "SINDRUM 1988",
+  "slug": "sindrum-1988-muon-eee",
+  "sources": [
+    "src:plots-pdg-muon-2024"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

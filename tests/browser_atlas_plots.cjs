@@ -608,6 +608,7 @@ const results = [];
     "neutron-physics": ["neutron-lifetime", "main"], "top-physics": ["top-mass", "main"],
     "b-physics": ["bs-to-mumu", "main"], "rare-kaon-physics": ["rare-kaon-decays", "charged"], "flavor-physics": ["rare-kaon-decays", "neutral"],
     "sterile-neutrinos": ["sterile-neutrinos", "electron"], "axions-alps": ["axion-coupling", "main"],
+    "lepton-flavor-violation": ["muon-to-e-gamma", "main"],
     "dark-matter": ["wimp-si", "main"], "direct-dark-matter-detection": ["wimp-si", "main"],
   };
   const fullPage = ([plot, panel]) => (plot === "wimp-si" ? "/atlas/view/limits/wimp-si"

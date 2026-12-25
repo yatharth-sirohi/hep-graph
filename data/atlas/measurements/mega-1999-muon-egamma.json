@@ -1,0 +1,47 @@
+{
+  "date": "1999-05-07",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/9905013, submission history",
+  "date_quote": "Submitted on 7 May 1999",
+  "experiment_id": null,
+  "experiment_name": "MEGA",
+  "label": "MEGA at LAMPF (1999)",
+  "paper": {
+    "arxiv": "hep-ex/9905013",
+    "doi": "10.1103/PhysRevLett.83.1521",
+    "journal": null,
+    "title": "New Limit for the Family-Number Non-conserving Decay mu+ to e+_gamma"
+  },
+  "plot": "muon-to-e-gamma",
+  "points": [
+    {
+      "as_written": "1.2e-11",
+      "confidence": "verified",
+      "key": "br",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:hep-ex/9905013, abstract",
+      "panel": "main",
+      "quote": "The upper limit for the branching ratio to be GAMMA(mu+ to e+_gamma)/GAMMA(mu+ to e+_nu_nubar) < 1.2e-11 with 90% confidence.",
+      "series": "mega",
+      "side": "upper",
+      "unit": "",
+      "value": 1.2e-11,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MEGA 1999",
+  "slug": "mega-1999-muon-egamma",
+  "sources": [
+    "src:plots-mega-1999"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -92,7 +92,7 @@ export const QUERIES = [
   ['neutrino oscillation', OSC], ['underground lab', UNDERGROUND.concat(SNOLAB)], ['underground laboratory', UNDERGROUND.concat(SNOLAB)], ['why underground', UNDERGROUND],
   ['deepest lab', UNDERGROUND.concat(f('china-jinping*'), f('jinping*'))], ['cosmic rays', [t('cosmic-rays'), t('cosmic-ray*'), ...AUGER, v('underground')]],
   ['Higgs discovery', [r('atlas-higgs-observation-2012'), r('cms-higgs-observation-2012'), r('cms*higgs*')]], ['who found the higgs', HIGGS], ['higgs', HIGGS], ['higgs mass', [v('plot/higgs-mass')]],
-  ['muon g-2', G2], ['muon g 2', G2], ['g-2', G2], ['gminus2', G2], ['muon magnet', G2], ['w boson', [v('plot/w-mass'), t('electroweak-physics')]], ['top quark', [t('top-physics'), r('cdf-top*'), r('d0-top*')]],
+  ['muon g-2', G2], ['muon g 2', G2], ['g-2', G2], ['gminus2', G2], ['muon magnet', G2], ['w boson', [v('plot/w-mass'), t('electroweak-physics')]], ['muon to electron photon', [v('plot/muon-to-e-gamma')]], ['top quark', [t('top-physics'), r('cdf-top*'), r('d0-top*')]],
   ['gravitational waves', [t('gravitational-wave*'), 'result:*gravitational*', r('bicep*')]], ['proton decay', [v('plot/proton-decay'), t('proton-decay'), t('nucleon-decay')]],
   ['double beta decay', [v('plot/double-beta-decay'), t('neutrinoless*'), t('double-beta*')]], ['sterile neutrino', [v('plot/sterile-neutrinos'), t('sterile-neutrinos'), v('results-story/sterile-neutrinos')]],
   ['solar neutrinos', [t('solar-neutrinos'), v('results-story/solar-neutrinos')]], ['supernova', [t('supernova*'), v('results-story/supernova-neutrinos')]], ['quark gluon plasma', [t('heavy-ion*'), v('results-story/heavy-ion-physics-qgp')]],

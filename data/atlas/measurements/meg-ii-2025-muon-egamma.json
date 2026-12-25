@@ -1,0 +1,47 @@
+{
+  "date": "2025-04-22",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2504.15711, submission history",
+  "date_quote": "Submitted on 22 Apr 2025 (v1)",
+  "experiment_id": "experiment:meg-ii",
+  "experiment_name": null,
+  "label": "MEG II, data of 2021 and 2022 (2025)",
+  "paper": {
+    "arxiv": "2504.15711",
+    "doi": null,
+    "journal": null,
+    "title": "New limit on the \\mu+->e+\\gamma decay with the MEG II experiment"
+  },
+  "plot": "muon-to-e-gamma",
+  "points": [
+    {
+      "as_written": "1.5 x 10-13",
+      "confidence": "verified",
+      "key": "br",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2504.15711, abstract",
+      "panel": "main",
+      "quote": "yielding an upper limit on the branching ratio of B(μ+->e+γ)<1.5 x 10-13 (90 % C.L.)",
+      "series": "meg-ii",
+      "side": "upper",
+      "unit": "",
+      "value": 1.5e-13,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MEG II 2025",
+  "slug": "meg-ii-2025-muon-egamma",
+  "sources": [
+    "src:plots-meg-ii-2025"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

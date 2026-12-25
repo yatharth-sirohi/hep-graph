@@ -1,0 +1,41 @@
+{
+  "date": "1962-02-01",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.8.120, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1962,2,1]]",
+  "experiment_id": null,
+  "experiment_name": "Bartlett and others",
+  "label": "Spark chamber search, Bartlett and others (1962)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.8.120",
+    "journal": "Physical Review Letters 8 120-123 (1962)",
+    "title": "Search for the Decay Mode:  μ  →  e  +  γ"
+  },
+  "plot": "muon-to-e-gamma",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "br",
+      "kind": "limit",
+      "locator": "abstract as printed on OSTI.GOV",
+      "panel": "main",
+      "quote": "Limits for the rate are less than 6 x 10/sup -8/ of the normal decay rate.",
+      "series": "early",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "The abstract gives a limit without its confidence level."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Bartlett 1962",
+  "slug": "bartlett-1962-muon-egamma",
+  "sources": [
+    "src:plots-bartlett-1962"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

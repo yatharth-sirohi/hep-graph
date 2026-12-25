@@ -1,0 +1,48 @@
+{
+  "date": "2011-07-27",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1107.5547, submission history",
+  "date_quote": "Submitted on 27 Jul 2011 (v1)",
+  "experiment_id": "experiment:meg",
+  "experiment_name": null,
+  "label": "MEG, data of 2009 and 2010 (2011)",
+  "paper": {
+    "arxiv": "1107.5547",
+    "doi": "10.1103/PhysRevLett.107.171801",
+    "journal": "Phys. Rev. Lett. 107, 171801 (2011)",
+    "title": "New limit on the lepton-flavour violating decay mu -> e gamma"
+  },
+  "plot": "muon-to-e-gamma",
+  "points": [
+    {
+      "as_written": "2.4 × 10−12",
+      "confidence": "verified",
+      "key": "br",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:1107.5547, abstract (PDF)",
+      "panel": "main",
+      "quote": "gives a 90% C.L. upper limit of 2.4 × 10−12 on the branching ratio of the µ+ → e+ γ decay",
+      "series": "meg",
+      "side": "upper",
+      "superseded_by": "meg-2013-muon-egamma",
+      "unit": "",
+      "value": 2.4e-12,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "MEG 2011",
+  "slug": "meg-2011-muon-egamma",
+  "sources": [
+    "src:plots-meg-2011"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

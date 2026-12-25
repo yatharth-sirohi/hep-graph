@@ -1,0 +1,41 @@
+{
+  "date": "2020-09-24",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2009.11690, submission history",
+  "date_quote": "Submitted on 24 Sep 2020 (v1)",
+  "experiment_id": "experiment:mu3e",
+  "experiment_name": null,
+  "label": "Mu3e, planned reach (2020)",
+  "paper": {
+    "arxiv": "2009.11690",
+    "doi": "10.1016/j.nima.2021.165679",
+    "journal": "Nuclear Instruments and Methods in Physics Research Section A: Vol. 1014 (2021) 165679",
+    "title": "Technical design of the phase I Mu3e experiment"
+  },
+  "plot": "muon-to-e-gamma",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "three-electrons",
+      "kind": "limit",
+      "locator": "arXiv:2009.11690, abstract",
+      "panel": "others",
+      "quote": "is designed to reach a single event sensitivity of $2\\cdot 10^{-15}$",
+      "series": "three-electrons",
+      "unit": "",
+      "verified_at": "2026-12-22",
+      "why_not": "A planned sensitivity, not a result: the first phase is designed to reach 2 × 10⁻¹⁵."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Mu3e plan",
+  "slug": "mu3e-2020-muon-plan",
+  "sources": [
+    "src:mu3e-roster-2020-09"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
