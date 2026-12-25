@@ -320,19 +320,26 @@ export function downloadRows(data, inputs) {
   const outputs = [
     ['Ring radius', r.radiusM, 'm'], ['Lorentz factor', r.gamma, ''], ['Stretched muon lifetime', r.lifetimeUs, 'µs'],
     ['Cyclotron period', r.cyclotronNs, 'ns'], ['Anomalous precession frequency', r.anomalousKHz, 'kHz'],
+    ['Time for one wiggle', r.periodUs, 'µs'],
     ['Wiggles per lifetime', r.wigglesPerLifetime, ''], ['Magic momentum', r.magicGeVc, 'GeV/c'],
     ['Electric-field shift, beam centre', r.electric.centralPpb, 'ppb'],
     ['Electric-field shift, beam spread', r.electric.spreadPpb, 'ppb'],
     ['Electric-field shift, total', r.electric.totalPpb, 'ppb'],
     ['Effective asymmetry A × P', s.asymmetry, ''], ['Statistical precision', s.ppb, 'ppb'],
+    ['Positrons needed for 100 ppb', s.positronsFor(100), ''],
   ];
   // Where a formula does not hold, the file holds no number either (as the page shows none).
-  const invalid = (name) => (name === 'Statistical precision' && !s.enoughWiggles)
+  const invalid = (name) => (/^(Statistical precision|Positrons needed)/.test(name) && !s.enoughWiggles)
     || (name.startsWith('Electric-field shift') && !r.electric.small);
   for (const [name, value, unit] of outputs) {
     if (invalid(name)) add('output', `${name} (the formula does not hold here)`, '', unit, null);
     else add('output', name, value, unit, null);
   }
-  for (const { name, node } of publishedValues(data)) add('published', name, node.value, node.unit, node);
+  for (const row of runsTable(data)) {
+    if (row.scaledPpb !== null && row.id !== 'run1') add('comparison', `${row.label}: Run-1 scaled as 1/√N`, row.scaledPpb, 'ppb', null);
+    if (row.formulaPpb !== null) add('comparison', `${row.label}: formula with Fermilab's A and P (an estimate)`, row.formulaPpb, 'ppb', null);
+  }
+  // Twelve digits: more than any paper prints, and none of the floating-point tail (4.3400000000000005e-7).
+  for (const { name, node } of publishedValues(data)) add('published', name, Number(node.value.toPrecision(12)), node.unit, node);
   return rows;
 }

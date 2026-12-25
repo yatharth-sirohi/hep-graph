@@ -15,10 +15,19 @@ import {
 const CSS_HREF = '/atlas/muon-wiggle.css';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const NAME = 'The muon g-2 storage ring';
-// J-PARC's own momentum: the paper shows its asymmetry still holds there.
-const BOOST_LIMIT = 0.3;
 const PLACES = { field: 4, momentum: 4, anomaly: 8 };
 const SLIDER = { momentum: 1000, positrons: 600 };
+// The checks against the papers, in a reader's words.
+const CHECK_NAMES = {
+  radius: 'Fermilab ring radius', cyclotron: 'Fermilab, one turn of the ring', lifetime: 'Fermilab, stretched muon lifetime',
+  'magic-momentum': 'Magic momentum', frequency: 'Wiggle frequency, Fermilab Run-1d',
+  'frequency-e821-field': 'Wiggle frequency at Brookhaven’s field', 'statistical-run1': 'Statistical precision, Fermilab Run-1',
+  'electric-correction': 'Electric-field correction, Fermilab Run-1', 'jparc-radius': 'J-PARC design, ring radius',
+  'jparc-lifetime': 'J-PARC design, stretched muon lifetime', 'jparc-cyclotron': 'J-PARC design, one turn of the ring',
+  'jparc-wiggle-period': 'J-PARC design, one wiggle', 'jparc-statistical': 'J-PARC design, statistical precision',
+  'design-statistical': 'Fermilab design goal, statistical precision', 'run23-scaling': 'Run-1 scaled to Run-2 and 3',
+  'run456-scaling': 'Run-1 scaled to Run-4, 5 and 6',
+};
 const LIMITS = Object.fromEntries(CONTROLS.map((c) => [c.id, c]));
 
 function element(ns, tag, attrs, children) {
@@ -82,7 +91,8 @@ export async function mount(ctx) {
 
   const f = data.facts;
   const published = { run1: caseInputs(data, 'run1'), jparc: caseInputs(data, 'jparc') };
-  const magic = ring(data, published.run1).magicGeVc;
+  // J-PARC's own momentum: its paper shows the asymmetry still holds there.
+  const boostLimit = data.jparc.momentum.value;
   const isCase = (inputs, id) => CONTROLS.every((c) => rounded(c.id, inputs[c.id]) === rounded(c.id, published[id][c.id]));
   // What the address holds: only what differs from the Run-1 case, rounded and in range.
   function tidy(patch) {
@@ -139,12 +149,14 @@ export async function mount(ctx) {
   ]);
   ringSelect.addEventListener('change', () => change({ ring: ringSelect.value }, true));
 
+  const magicValue = h('span', { class: 'mw-num', id: 'mw-magic-value' });
+
   const controls = h('div', { class: 'mw-controls' }, [
     h('fieldset', {}, [h('legend', {}, 'The ring'),
       quantity('field', 'Magnetic field B', 'T', 0.01),
       quantity('momentum', 'Muon momentum p', 'GeV/c'),
-      h('p', { class: 'mw-magic' }, [`Magic momentum, where the electric field drops out to first order: ${num(magic, 4)} GeV/c. `,
-        button('mw-magic', 'Set it', () => change({ momentum: magic }, true))]),
+      h('p', { class: 'mw-magic' }, ['Magic momentum for this a, where the electric field drops out to first order: ', magicValue, ' GeV/c. ',
+        button('mw-magic', 'Set it', () => change({ momentum: r.magicGeVc }, true))]),
       h('label', { class: 'mw-inline' }, [h('span', {}, 'Focusing'), ringSelect])]),
     h('fieldset', {}, [h('legend', {}, 'The data and the muon'),
       quantity('positrons', 'Decay positrons in the fit N', '', 1),
@@ -226,7 +238,7 @@ export async function mount(ctx) {
     const warn = (key, words) => said.push(h('p', { class: 'mw-warn', 'data-warn': key }, words));
     if (now.ring === 'electric' && !r.electric.small) warn('electric', `The electric field would move the frequency by more than 1%. The formula treats it as a small correction, so it has stopped holding at ${num(now.momentum, 4)} GeV/c: no shift is shown.`);
     if (!p.enoughWiggles) warn('wiggles', 'Fewer than one wiggle fits in a muon lifetime. The precision formula assumes many wiggles and becomes too optimistic (by up to 30% at 0.4 wiggles per lifetime, 3 to 7 times at 0.1), so no precision is shown.');
-    if (now.momentum < BOOST_LIMIT) warn('boost', `Below ${BOOST_LIMIT} GeV/c the decay positrons are no longer thrown forward as sharply: the real asymmetry is smaller, so the precision shown is too good.`);
+    if (now.momentum < boostLimit) warn('boost', `Below ${boostLimit} GeV/c the decay positrons are no longer thrown forward as sharply: the real asymmetry is smaller, so the wiggle drawn is too large${p.enoughWiggles ? ' and the precision shown too good' : ''}.`);
     if (now.ring === 'electric' && (rounded('momentum', now.momentum) !== rounded('momentum', published.run1.momentum) || now.field !== published.run1.field)) {
       warn('beam', 'The beam’s radial offsets and widths are Run-1’s, reused: a real ring built for another field or momentum would have another beam.');
     }
@@ -339,6 +351,7 @@ export async function mount(ctx) {
       out.textContent = words;
     }
     ringSelect.value = now.ring;
+    magicValue.textContent = num(r.magicGeVc, 4);
     fillVerdict();
     drawRing();
     fillReadings();
@@ -393,6 +406,7 @@ export async function mount(ctx) {
       ...downloadRows(data, now).map((row) => [row.kind, row.name, row.value, row.unit, row.source,
         row.source.split(' ').filter(Boolean).map(reference).join('; '), row.quote, row.locator]),
       ...bins.map((b) => ['made-up count', `bin centred at ${b.tUs.toFixed(3)} µs`, b.counts, 'positrons']),
+      ...bins.map((b) => ['formula count', `bin centred at ${b.tUs.toFixed(3)} µs`, Number(b.expected.toPrecision(6)), 'positrons']),
     ],
   });
   const actions = h('div', { class: 'mw-row mw-actions' }, [
@@ -434,7 +448,7 @@ export async function mount(ctx) {
   const checks = publishedChecks(data);
   host.method.append(
     h('p', {}, 'This page against the papers, each computed at that paper’s own inputs:'),
-    h('ul', { id: 'mw-checks' }, checks.map((c) => h('li', {}, `${c.id}: ${num(c.computed, 6)} ${c.unit} here, ${num(c.published, 6)} ${c.unit} published`))),
+    h('ul', { id: 'mw-checks' }, checks.map((c) => h('li', {}, `${CHECK_NAMES[c.id] || c.id}: ${num(c.computed, 6)} ${c.unit} here, ${num(c.published, 6)} ${c.unit} published`))),
     h('p', {}, 'Every value used, as published:'),
     h('ul', {}, publishedValues(data).map(({ name, node }) => h('li', {}, [`${name}: ${node.display}. `, h('q', {}, node.quote), ` (${node.locator}) `, link(node.sources[0], 'source')]))),
   );

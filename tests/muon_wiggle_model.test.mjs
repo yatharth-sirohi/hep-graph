@@ -153,7 +153,16 @@ test('download the numbers: no number where a formula does not hold', () => {
   const rows = m.downloadRows(data, at({ momentum: 0.1, field: 0.5, anomaly: 0.5 }));
   const found = rows.filter((r) => /does not hold here/.test(r.name));
   assert.deepEqual(found.map((r) => r.name.split(' (')[0]), ['Electric-field shift, beam centre',
-    'Electric-field shift, beam spread', 'Electric-field shift, total', 'Statistical precision']);
+    'Electric-field shift, beam spread', 'Electric-field shift, total', 'Statistical precision', 'Positrons needed for 100 ppb']);
   assert.ok(found.every((r) => r.value === ''));
   assert.ok(m.downloadRows(data, run1).every((r) => !/does not hold/.test(r.name)));
+});
+
+test('download the numbers: every number the page shows, without a floating-point tail', () => {
+  const rows = m.downloadRows(data, run1);
+  const value = (name) => rows.find((r) => r.name.startsWith(name)).value;
+  assert.ok(Math.abs(value('Time for one wiggle') - 4.3693) < 1e-3);
+  assert.ok(Math.abs(value('Positrons needed for 100 ppb') / 1.616e11 - 1) < 0.01);
+  assert.deepEqual(rows.filter((r) => r.kind === 'comparison').map((r) => Math.round(r.value)), [434, 202, 114]);
+  for (const r of rows.filter((x) => x.kind === 'published')) assert.equal(r.value, Number(r.value.toPrecision(12)), r.name);
 });

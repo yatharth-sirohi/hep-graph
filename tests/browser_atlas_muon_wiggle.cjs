@@ -115,6 +115,13 @@ const quoted = fs.readFileSync(path.join(__dirname, '..', 'data', 'atlas', 'mode
     await page.locator('#mw-magic').focus();
     await page.keyboard.press('Enter');
     assert.match(await value(page, '#mw-momentum-box'), /^3\.0\d+$/);
+    // The magic momentum is mc/√a: with a = 2 × 10⁻³ it is 0.10566/√0.002 = 2.363 GeV/c.
+    await page.locator('#mw-anomaly').focus();
+    await page.keyboard.press('End');
+    assert.equal(await page.locator('#mw-magic-value').innerText(), '2.363');
+    await page.locator('#mw-magic').focus();
+    await page.keyboard.press('Enter');
+    assert.match(await value(page, '#mw-momentum-box'), /^2\.36\d+$/);
     await page.locator('#mw-bins summary').focus();
     await page.keyboard.press('Enter');
     await page.locator('#mw-bin-table tbody tr').first().waitFor();
@@ -150,6 +157,7 @@ const quoted = fs.readFileSync(path.join(__dirname, '..', 'data', 'atlas', 'mode
     assert.equal(lines.filter((l) => l.startsWith('published,')).length, quoted);
     assert.match(csv, /published,runs\.run1\.statistical,4\.34\d*e-7,,src:muons-arxiv-2308-06230,.*arXiv:2308\.06230.*from 434 ppb/);
     assert.equal(lines.filter((l) => l.startsWith('made-up count,')).length, 671);
+    assert.equal(lines.filter((l) => l.startsWith('formula count,')).length, 671);
     const cites = await take('#mw-cite');
     const n = (cites.match(/^\[\d+\] /gm) || []).length;
     assert.ok(n >= 8, `${n} sources`);
