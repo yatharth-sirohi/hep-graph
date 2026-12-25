@@ -44,10 +44,16 @@ export function mergeReferences(groups) {
     for (let n = 2; taken.has(key); n += 1) key = `${slot.entry.key}-${n}`;
     taken.add(key);
     slot.key = key;
-    entries.push({ ...slot.entry, key, text: slot.entry.text.replace(/^(@\w+\{)[^,]*,/, `$1${key},`) });
+    entries.push({ ...slot.entry, ids: [...slot.ids], key, text: slot.entry.text.replace(/^(@\w+\{)[^,]*,/, `$1${key},`) });
   }
   const root = (slot) => (slot.into ? root(slot.into) : slot);
   return { entries, keys: refs.map((list) => [...new Set(list.map((slot) => root(slot).key))]) };
+}
+
+/** The cite keys of the papers one row names (its `reference`: "arXiv:…; doi:…"). */
+export function keysOfRow(row, entries) {
+  const named = new Set(String(row.reference || '').split('; ').map((text) => text.trim().toLowerCase().replace(/^(arxiv:.*?)v\d+$/, '$1')));
+  return entries.filter((entry) => entry.ids.some((id) => named.has(id))).map((entry) => entry.key);
 }
 
 export const bibText = (entries) => `${entries.map((e) => e.text.trim()).join('\n\n')}\n`;
@@ -94,6 +100,7 @@ export function readmeFile({ title, link, version, accessed, hasMap }) {
     'references.bib every paper cited, each once',
     'sources.txt    every source, including web pages that have no BibTeX entry',
     '',
+    'An entry in references.bib has no author where the Atlas holds none: complete it from its DOI or arXiv number.',
     'The numbers belong to the papers they are quoted from: cite the paper, not only the Atlas.',
     'Pictures are drawn by HEP Atlas from those numbers. Check each quote against its source before a talk.',
     ...(hasMap ? ['Map pictures show map data © OpenStreetMap contributors, under the Open Database License (ODbL) 1.0: keep the credit line printed in the picture.'] : []),
@@ -105,10 +112,11 @@ export function sourcesFile(items) {
   const lines = [];
   for (const item of items) {
     for (const row of item.rows) {
-      const url = row.url || '';
-      if (!url || seen.has(url)) continue;
-      seen.add(url);
-      lines.push(`${row.sourceTitle || row.reference || url}\n  ${url}`);
+      for (const { title, url } of row.sources?.length ? row.sources : [{ title: row.reference, url: row.url }]) {
+        if (!url || seen.has(url)) continue;
+        seen.add(url);
+        lines.push(`${title || url}\n  ${url}`);
+      }
     }
   }
   return `${lines.join('\n') || 'No sources beyond references.bib.'}\n`;
@@ -118,13 +126,13 @@ export function sourcesFile(items) {
 
 export const NUMBERS_HEADER = ['item', 'item_title', 'quantity', 'value', 'unit', 'quote', 'locator', 'source_id', 'reference', 'bibtex_keys', 'source_url', 'link'];
 
-export function numbersCsv({ title, version, accessed, link }, items) {
+export function numbersCsv({ title, version, accessed, link }, items, refs = []) {
   return buildCsv({
     preamble: [`HEP Atlas seminar kit: ${title}`, `Link: ${link}`, `Data version: ${version}`, `Accessed: ${accessed}`,
-      'One row for each published number, with the words of its source.'],
+      'One row for each value, with the words of its source where the Atlas holds them.'],
     header: NUMBERS_HEADER,
     rows: items.flatMap((item, i) => (item.rows.length ? item.rows : [{ quantity: 'no numbers: open the link' }])
-      .map((r) => [i + 1, item.title, r.quantity, r.value, r.unit, r.quote, r.locator, r.sourceId, r.reference, (item.keys || []).join(' '), r.url, item.link])),
+      .map((r) => [i + 1, item.title, r.quantity, r.value, r.unit, r.quote, r.locator, r.sourceId, r.reference, keysOfRow(r, refs).join(' '), r.url, item.link])),
   });
 }
 

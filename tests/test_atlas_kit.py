@@ -30,6 +30,7 @@ const model = await import(`${dir}/views/kit-model.js`);
 const store = await import(`${dir}/research/kit-store.js`);
 const { citationFor } = await import(`${dir}/research/bibtex.js`);
 const warning = await import(`${dir}/research/kit-warning.js`);
+const gather = await import(`${dir}/research/kit-gather.js`);
 
 const entry = (record) => {
   const made = citationFor(record);
@@ -48,7 +49,8 @@ const merged = model.mergeReferences([[asPlot], [byDoi], [asResult], [other]]);
 
 const items = [{
   title: 'Neutrino mass: m_β, "direct"', link: 'https://x.test/atlas/view/plot/neutrino-mass', caption: 'Limits.',
-  warning: 'Made-up events: not data.', rows: [{ quantity: 'mass', value: '< 0.45', unit: 'eV', quote: 'a "quoted", line', url: 'https://s.test/a' }],
+  warning: 'Made-up events: not data.', rows: [{ quantity: 'mass', value: '< 0.45', unit: 'eV', quote: 'a "quoted", line',
+    reference: 'arXiv:2406.13516v2', url: 'https://s.test/a' }],
   keys: ['katrin-2025'],
 }, { title: 'A table', link: 'https://x.test/atlas/view/compare/a,b', caption: 'Two.', rows: [], keys: [] }];
 items[0].captionFull = model.captionText(items[0], items[0].keys);
@@ -69,18 +71,26 @@ process.stdout.write(JSON.stringify({
   merged: { keys: merged.keys, entries: merged.entries.map((e) => [e.key, e.text]) },
   bib: model.bibText(merged.entries),
   captions: model.captionsFile('My talk', items),
-  numbers: model.numbersCsv({ title: 'My talk', version: 'v', accessed: '2026-12-25', link: 'l' }, items),
+  numbers: model.numbersCsv({ title: 'My talk', version: 'v', accessed: '2026-12-25', link: 'l' }, items, merged.entries),
   zip: Buffer.from(zip).toString('base64'),
   crc: model.crc32(new TextEncoder().encode('123456789')),
   address: store.itemFromAddress('/atlas/view/model/cms', '?mc=0&theme=projector&kt1=a&embed=1&y=2026'),
   dated: store.itemFromAddress('/atlas/view/compare/a,b', '?y=2012'),
   globe: store.itemFromAddress('/atlas/', ''),
+  record: store.itemFromAddress('/atlas/experiment/dune', '?y=2026'),
   decoded: store.decodeItems('view/plot/w-mass;javascript:alert(1);view/plot/w-mass;../x;result/a;'),
   kinds: ['view/plot/w-mass/first', 'view/compare/a,b', 'view/model/cms', 'view/sees/icecube', 'result/a', 'document/a',
-    'experiment/a', 'map/cern', 'globe'].map((k) => store.parseItem(k).kind),
+    'experiment/a', 'map/cern', 'globe', 'tour/a?step=2'].map((k) => store.parseItem(k).kind),
   added, held: store.tray.read().items.length, last: store.tray.add('result/one-more'),
-  warnings: ['view/sees/icecube', 'view/discovery/higgs', 'view/fire', 'view/design', 'view/plot/w-mass']
+  warnings: ['view/sees/icecube', 'view/discovery/higgs', 'view/fire', 'view/design', 'view/powers', 'view/limits/spin-independent?wp=1',
+    'view/limits/spin-independent', 'view/plot/w-mass']
     .map((k) => warning.warningFor(store.parseItem(k))),
+  sources: model.sourcesFile([{ rows: [{ sources: [{ title: 'One', url: 'https://s.test/1' }, { title: 'Two', url: 'https://s.test/2' }] },
+    { sources: [{ title: 'One', url: 'https://s.test/1' }] }] }]),
+  words: [{ display: '8 GeV', value: 8 }, { label: 'operation', start: '2010', end: null, status: 'active' },
+    { lat: -22.9, lon: -67.7 }, { energy: { display: '400 GeV/c' }, particle: 'proton' }, ['a', 'b'], 0, null].map(gather.shown),
+  ids: ['https://arxiv.org/abs/1202.2192', 'https://arxiv.org/pdf/1207.7214v1', 'https://arxiv.org/abs/hep-ex/0101036',
+    'https://doi.org/10.1126/science.adq9592', 'https://example.test/abs/1202.2192'].map((url) => gather.idsOfSource({ url })),
 }));
 """
 
@@ -115,7 +125,7 @@ def test_captions_carry_the_warning_the_references_and_the_link(out: dict) -> No
 def test_the_numbers_have_their_words_and_sources(out: dict) -> None:
     lines = out['numbers'].lstrip('﻿').split('\r\n')
     header = next(i for i, line in enumerate(lines) if line.startswith('item,'))
-    assert lines[header + 1] == ('1,"Neutrino mass: m_β, ""direct""",mass,< 0.45,eV,"a ""quoted"", line",,,,katrin-2025,'
+    assert lines[header + 1] == ('1,"Neutrino mass: m_β, ""direct""",mass,< 0.45,eV,"a ""quoted"", line",,,arXiv:2406.13516v2,katrin-2025,'
                                  'https://s.test/a,https://x.test/atlas/view/plot/neutrino-mass')
     assert lines[header + 2].startswith('2,A table,no numbers: open the link,')
 
@@ -132,11 +142,20 @@ def test_the_archive_opens(out: dict) -> None:
 
 def test_the_tray_and_the_address(out: dict) -> None:
     assert out['address'] == 'view/model/cms?mc=0' and out['globe'] == 'globe'
+    assert out['record'] == 'experiment/dune'  # one item, whatever year the bar stood at
     assert out['dated'] == 'view/compare/a,b?y=2012'
     assert out['decoded'] == ['view/plot/w-mass', 'result/a']
-    assert out['kinds'] == ['plot', 'compare', 'model', 'page', 'result', 'document', 'record', 'map', 'globe']
+    assert out['kinds'] == ['plot', 'compare', 'model', 'page', 'result', 'document', 'record', 'map', 'globe', 'page']
     assert out['added'] == ['added', 'there', 'added'] and out['held'] == 40 and out['last'] == 'full'
-    assert [bool(w) for w in out['warnings']] == [True, True, True, True, False]
+    assert [bool(w) for w in out['warnings']] == [True] * 6 + [False] * 2
+
+
+def test_a_record_reads_in_words_and_names_every_source(out: dict) -> None:
+    assert out['words'] == ['8 GeV', 'label: operation; start: 2010; status: active', 'lat: -22.9; lon: -67.7',
+                            'energy: 400 GeV/c; particle: proton', 'a, b', '0', '']
+    assert out['sources'] == 'One\n  https://s.test/1\nTwo\n  https://s.test/2\n'
+    assert out['ids'] == [{'arxiv': '1202.2192'}, {'arxiv': '1207.7214'}, {'arxiv': 'hep-ex/0101036'},
+                          {'doi': '10.1126/science.adq9592'}, {}]
 
 
 @pytest.fixture(scope='module')

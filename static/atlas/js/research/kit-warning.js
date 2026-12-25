@@ -8,9 +8,17 @@ export const WARNINGS = {
   design: 'Made-up particles in a rule-of-thumb drawing: not a simulation.',
   ride: 'Illustration: a schematic ride, much slower than the real thing.',
   shaft: 'Illustration: the muons are drawn schematically.',
+  powers: 'Illustration: published sizes, simplified shapes.',
 };
 
-export const warningFor = (item) => (item.parts[0] === 'view' ? WARNINGS[item.parts[1]] || '' : '');
+export function warningFor(item) {
+  if (item.parts[0] !== 'view') return '';
+  // The limits plot is data; the point a reader adds to it (`wp`) is not.
+  if (item.parts[1] === 'limits' && new URLSearchParams(item.query).has('wp')) {
+    return 'The triangle is a hypothetical model point: an exercise, not data.';
+  }
+  return WARNINGS[item.parts[1]] || '';
+}
 
 /** A copy of `canvas` with a strip under it that says `words`. */
 export function stampWarning(canvas, words) {

@@ -160,6 +160,9 @@ const download = async (page, selector) => {
     const text = numbers.data.toString('utf8');
     assert.match(text, /item,item_title,quantity,value,unit,quote,locator,source_id,reference,bibtex_keys,source_url,link/);
     for (let item = 1; item <= 6; item += 1) assert.ok(text.includes(`\r\n${item},`), `item ${item} has a row`);
+    assert.doesNotMatch(text, /\{"/, 'no value is raw JSON');
+    // A row cites its own paper, not all those of its item.
+    assert.match(text, /arXiv:2406\.13516,katrin-[^, ]*,/);
     const alone = await download(page, '#kit-bib');
     assert.equal(alone.data.toString('utf8'), bib);
   });
@@ -193,6 +196,24 @@ const download = async (page, selector) => {
     if (shots) fs.writeFileSync(`${shots}/redrawn-plot.png`, files[png]);
     await page.locator('#kit-empty').press('Enter');
     await page.locator('#kit-none').waitFor();
+  });
+
+  await record('a shared link names its pages and records where nothing was kept', async (open) => {
+    const list = 'view/powers;map/cern;tour/neutrino-oscillation-story;experiment/dune;view/shaft/no-such';
+    const page = await open(`/atlas/view/kit?kt1=${encodeURIComponent(list)}`);
+    await kitReady(page, 5);
+    const titles = await page.locator('.kit-item h3').allTextContents();
+    assert.equal(titles[0], 'Powers of ten');
+    assert.match(titles[1], /^Map of CERN/);
+    assert.match(titles[2], /oscillat/i);
+    assert.match(titles[3], /^Deep Underground Neutrino Experiment/);
+    assert.equal(await page.locator('.kit-item [role="alert"]').count(), 1, 'only the dead address');
+    assert.match(await page.locator('.kit-item').nth(1).innerText(), /© OpenStreetMap contributors/);
+    const text = (await download(page, '#kit-csv')).data.toString('utf8');
+    assert.doesNotMatch(text, /\{"/, 'no value is raw JSON');
+    assert.match(text, /label: DUNE collaboration formed from LBNE and LBNO; start: 2015-04/);
+    // Every row of a record names its source.
+    for (const line of text.split('\r\n').filter((l) => l.startsWith('4,'))) assert.match(line, /src:/, line);
   });
 
   await record('every ready-made kit reads in full', async (open) => {

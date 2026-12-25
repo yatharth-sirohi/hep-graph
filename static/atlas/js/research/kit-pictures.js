@@ -35,6 +35,11 @@ export async function putPicture(key, value) {
   try { await run('readwrite', (store) => store.put(value, key)); } catch (error) { window.console.warn(error); }
 }
 
+export async function dropPicture(key) {
+  memory.delete(key);
+  try { await run('readwrite', (store) => store.delete(key)); } catch (error) { window.console.warn(error); }
+}
+
 export async function getPicture(key) {
   if (memory.has(key)) return memory.get(key);
   try { return (await run('readonly', (store) => store.get(key))) || null; } catch (error) { return null; }

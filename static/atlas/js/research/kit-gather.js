@@ -24,20 +24,42 @@ const words = (slug) => String(slug || '').split(',')[0].replace(/[-_]+/g, ' ').
 const pointerValue = (record, pointer) => String(pointer).split('/').slice(1)
   .reduce((node, part) => (node == null ? node : node[part.replace(/~1/g, '/').replace(/~0/g, '~')]), record);
 
-// A quantity or a date is written as the page shows it, not as its JSON.
-const shown = (value) => (value == null ? '' : (typeof value === 'object' ? value.display || JSON.stringify(value) : String(value)));
+/** A value in words, never as JSON: a quantity or a date as the page shows it, any other group of
+ * fields as "name: value; name: value" (a placement, a stretch of time, a pair of coordinates). */
+export function shown(value) {
+  if (value == null) return '';
+  if (typeof value !== 'object') return String(value);
+  if (value.display) return value.display;
+  if (Array.isArray(value)) return value.map(shown).filter(Boolean).join(', ');
+  return Object.entries(value).filter(([, part]) => part !== null && part !== false && part !== '')
+    .map(([name, part]) => `${name.replace(/_/g, ' ')}: ${shown(part)}`).join('; ');
+}
 
-const sourceRef = (source) => source?.reference?.arxiv && `arXiv:${source.reference.arxiv}`
-  || (source?.reference?.doi && `doi:${source.reference.doi}`) || '';
+/** The DOI and arXiv number of a source; some records give them only in the link. */
+export function idsOfSource(source) {
+  const url = String(source?.url || '');
+  const { arxiv, doi } = source?.reference || {};
+  if (arxiv || doi) return { arxiv, doi };
+  const inUrl = (pattern) => decodeURIComponent((url.match(pattern) || [])[1] || '') || undefined;
+  return {
+    arxiv: inUrl(/^https?:\/\/arxiv\.org\/(?:abs|pdf)\/([a-z-]*(?:\.[A-Z]{2})?\/?\d[\d.]*\d)(?:v\d+)?(?:\.pdf)?$/),
+    doi: inUrl(/^https?:\/\/(?:dx\.)?doi\.org\/(10\.\d+\/[^?#]+)$/),
+  };
+}
+
+const sourceRef = (source) => {
+  const { arxiv, doi } = idsOfSource(source);
+  return arxiv ? `arXiv:${arxiv}` : (doi && `doi:${doi}`) || '';
+};
 
 /** BibTeX entries for the source records that carry a DOI or an arXiv identifier. */
 function sourceRefs(ids, sources) {
   return [...new Set(ids)].map((id) => {
     const source = sources[id];
-    if (!source?.reference) return null;
+    if (!source) return null;
     return entryOf({
       type: 'document', id: `source:${id.replace(/^src:/, '')}`, name: source.title, date: source.date,
-      reference: { url: source.url, ...source.reference },
+      reference: { url: source.url, ...source.reference, ...idsOfSource(source) },
     });
   }).filter(Boolean);
 }
@@ -49,10 +71,17 @@ function entryOf(record, options) {
   return { key: made.key, text: made.text, fields: made.fields, arxiv: from?.arxiv, doi: from?.doi };
 }
 
-const sourceRow = (row, id, sources) => ({
-  ...row, sourceId: id || '', reference: row.reference || sourceRef(sources[id]), url: row.url || sources[id]?.url || '',
-  sourceTitle: sources[id]?.title || '',
-});
+/** A number with every source its record names for it (`ids`: one id, or a list). */
+function sourceRow(row, ids, sources) {
+  const list = [...new Set([].concat(ids || []))].filter(Boolean);
+  const all = (pick) => [...new Set(list.map((id) => pick(sources[id])).filter(Boolean))].join('; ');
+  return {
+    ...row, sourceId: list.join('; '), reference: row.reference || all(sourceRef), url: row.url || all((s) => s?.url),
+    sources: list.map((id) => ({ id, title: sources[id]?.title, url: sources[id]?.url })),
+  };
+}
+
+const idsOfRows = (rows) => rows.flatMap((row) => (row.sources || []).map((source) => source.id));
 
 const rowsCsv = (title, link, meta, rows) => buildCsv({
   preamble: [`HEP Atlas: ${title}`, `Link: ${link}`, `Data version: ${meta.version}`, `Accessed: ${meta.accessed}`],
@@ -71,15 +100,15 @@ async function plot(item, ctx, out) {
   const made = await import('../views/plot-model.js');
   const model = made.buildModel(bundle, panelId);
   const sources = (await ctx.loader.getSources()).byId;
-  out.title = model.panelName;
-  out.caption = `${model.panelName}. ${panel.lede}${panel.warning ? ` ${panel.warning}` : ''}`;
+  out.title = model.panelName.replace('?: ', '? '); // a question, then its panel
+  out.caption = `${out.title}. ${panel.lede}${panel.warning ? ` ${panel.warning}` : ''}`;
   out.rows = model.items.map((entry) => {
     const source = (entry.paper.sources || []).find((s) => (entry.point.sources || []).includes(s.id));
     return sourceRow({
       quantity: [entry.fullName, made.quantityName(panel)].filter(Boolean).join(': '), value: entry.valueText,
       unit: entry.point.unit, quote: entry.point.quote, locator: entry.point.locator,
       reference: made.paperId(entry.paper.paper) || '', url: source?.url,
-    }, source?.id || entry.point.sources?.[0], sources);
+    }, entry.point.sources, sources);
   });
   out.refs = made.papersOf(model).map(([id, entry]) => entryOf({
     type: 'result', id: `measurement:${id}`, title: entry.paper.paper?.title, date: entry.paper.date,
@@ -115,19 +144,28 @@ async function compare(item, ctx, out) {
     const claim = [...line.claims, ...line.fallback].map((c) => provenance[c.id]?.[c.pointer]).find(Boolean);
     return sourceRow({
       quantity: `${names[i]}: ${row.label}`, value: rowsModule.lineText(line), quote: claim?.quote, locator: claim?.locator,
-    }, line.sources[0], sources);
+    }, line.sources, sources);
   })));
   out.refs = sourceRefs(model.sourceList.map((s) => s.id), sources);
 }
 
 async function recordRows(ctx, record, sources) {
-  const claims = (await ctx.loader.getProvenance())[record.id] || {};
-  return Object.entries(claims).flatMap(([pointer, claim]) => (claim.sources?.length || claim.quote ? [sourceRow({
+  const [provenance, texts] = await Promise.all([ctx.loader.getProvenance(), ctx.loader.getText()]);
+  // The longer words of a record (its physics goals, say) are kept apart from it.
+  const text = texts[record.id] || {};
+  return Object.entries(provenance[record.id] || {}).flatMap(([pointer, claim]) => {
+    if (!claim.sources?.length && !claim.quote) return [];
     // `/sources` is not a value of the record: it names where the record as a whole comes from.
-    ...(pointer === '/sources' ? { quantity: 'source of this record', value: record.name }
-      : { quantity: pointer.slice(1), value: shown(pointerValue(record, pointer)) }),
-    quote: claim.quote, locator: claim.locator,
-  }, claim.sources?.[0], sources)] : []));
+    // `/claim` is the finding in the paper's own words, which are the quote.
+    const value = pointer === '/sources' ? record.name
+      : shown(pointer === '/claim' ? 'as quoted' : pointerValue(record, pointer) ?? pointerValue(text, pointer));
+    // Nothing to give, by value or in words (one name in a long roster): the page has the list.
+    if (!value && !claim.quote) return [];
+    return [sourceRow({
+      quantity: pointer === '/sources' ? 'source of this record' : pointer.slice(1), value: value || 'as quoted',
+      quote: claim.quote, locator: claim.locator,
+    }, claim.sources, sources)];
+  });
 }
 
 async function published(item, ctx, out) {
@@ -142,10 +180,18 @@ async function published(item, ctx, out) {
   out.rows = await recordRows(ctx, record, sources);
   // The record's headline number, when no claim of its own holds it.
   if (record.key_value_text && !out.rows.some((r) => r.quantity.startsWith('key_value'))) {
-    out.rows.unshift({ quantity: 'key_value', value: record.key_value_text, url: record.official_url || record.publication?.url });
+    const { quote, locator, sourceId, reference, url, sources: from } = out.rows.find((r) => r.quantity === 'claim') || {
+      reference: sourceRef({ reference: record.publication }), url: record.publication?.url || record.official_url,
+    };
+    out.rows.unshift({ quantity: 'key_value', value: record.key_value_text, quote, locator, sourceId, reference, url, sources: from });
   }
+  // The paper itself, then whatever else its rows cite (the same paper is merged into one).
   const own = entryOf(record, { collaborations: ctx.atlas.collaborations || {} });
-  out.refs = own ? [own] : sourceRefs(out.rows.map((r) => r.sourceId).filter(Boolean), sources);
+  const paper = idsOfSource(sources[record.publication_source_id]);
+  out.refs = [
+    ...(own ? [{ ...own, arxiv: own.arxiv || paper.arxiv, doi: own.doi || paper.doi }] : []),
+    ...sourceRefs(idsOfRows(out.rows), sources),
+  ];
   out.csv = rowsCsv(out.title, out.link, ctx, out.rows);
 }
 
@@ -156,7 +202,7 @@ async function other(item, ctx, out) {
   out.title = record.name;
   out.caption = `${record.name} (${item.parts[0].replace(/_/g, ' ')}).`;
   out.rows = await recordRows(ctx, record, sources);
-  out.refs = sourceRefs(out.rows.map((r) => r.sourceId).filter(Boolean), sources);
+  out.refs = sourceRefs(idsOfRows(out.rows), sources);
   if (out.rows.length) out.csv = rowsCsv(out.title, out.link, ctx, out.rows);
 }
 
@@ -175,8 +221,8 @@ async function model(item, ctx, out) {
   out.rows = facts.filter((f) => f.quantity).map((f) => sourceRow({
     quantity: `${f.name}: ${f.label}`, value: f.quantity.value ?? f.quantity.display, unit: f.quantity.unit,
     quote: f.quantity.quote, locator: f.quantity.locator,
-  }, f.quantity.sources?.[0], sources));
-  out.refs = sourceRefs(out.rows.map((r) => r.sourceId).filter(Boolean), sources);
+  }, f.quantity.sources, sources));
+  out.refs = sourceRefs(idsOfRows(out.rows), sources);
   if (out.rows.length) out.csv = rowsCsv(out.title, out.link, ctx, out.rows);
   // Without a kept picture: the flat side view, which needs no 3D.
   out.draw = async (holder) => {
@@ -194,7 +240,19 @@ async function model(item, ctx, out) {
   };
 }
 
-const GATHER = { plot, compare, result: published, document: published, model, record: other };
+/** A page, a map or a tour: its own title, as the tab has it (the picture kept has a closer one). */
+async function page(item, ctx, out) {
+  const [type, ...rest] = item.parts;
+  const slug = rest.join('/');
+  let title = null;
+  if (type === 'tour') title = (await ctx.loader.getTours())?.byId.get(`tour:${slug}`)?.title;
+  else title = (await (await import('../page-title.js')).pageTitle({ entity: { type, slug } }, ctx))?.replace(/ · HEP Atlas$/, '');
+  if (!title || title === 'Page not found') throw new Error('the Atlas has no page at this address');
+  if (!out.kept) Object.assign(out, { title, caption: `${title}.` });
+  if (type === 'map') out.caption += ' Map data © OpenStreetMap contributors, Open Database License 1.0.';
+}
+
+const GATHER = { plot, compare, result: published, document: published, model, record: other, page, map: page };
 
 /**
  * Everything about one item. Never throws: an item that cannot be read carries `problem` and is
@@ -226,7 +284,7 @@ const blobOf = (canvas) => new Promise((resolve) => canvas.toBlob(resolve, 'imag
 export function noPicture(entry) {
   if (entry.kind === 'compare') return 'a table: its numbers are in the CSV';
   if (entry.kind === 'result' || entry.kind === 'document' || entry.kind === 'record') return 'words and numbers';
-  return 'open the page and press “Add to my talk” there';
+  return 'none is kept; where the page has one, add it again there';
 }
 
 /** The item's PNG as a Blob: the one kept when it was added, else drawn now; null when it has none. */

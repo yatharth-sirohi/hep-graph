@@ -13,6 +13,7 @@ import { routeHref, isPlainClick } from '../address.js';
 import { accessDate, downloadFile } from '../research/files.js';
 import { MAX_ITEMS, decodeItems, encodeItems, tray } from '../research/kit-store.js';
 import { gather, noPicture, pictureOf } from '../research/kit-gather.js';
+import { dropPicture } from '../research/kit-pictures.js';
 import {
   bibText, captionText, captionsFile, fileStem, makeZip, mergeReferences, numbersCsv, readmeFile, slugOf, sourcesFile,
 } from './kit-model.js';
@@ -154,9 +155,9 @@ export async function mount(ctx) {
 
   function downloadNumbers() {
     const meta = facts();
-    const { items } = assembled();
+    const { items, refs } = assembled();
     const name = `hep-atlas-kit-${slugOf(meta.title)}.csv`;
-    downloadFile(name, numbersCsv(meta, items), 'text/csv');
+    downloadFile(name, numbersCsv(meta, items, refs), 'text/csv');
     say(`Downloaded ${name}: ${items.reduce((n, i) => n + i.rows.length, 0)} numbers from ${items.length} items.${leftOutWords()}`);
   }
 
@@ -193,6 +194,7 @@ export async function mount(ctx) {
       next.splice(i, 1);
       if (to !== null) next.splice(to, 0, entry.key);
       keep(next, shown.title, shown.mine);
+      if (to === null && shown.mine) dropPicture(entry.key);
       render().then(() => {
         say(to === null ? `Removed ${entry.title}.` : `${entry.title} is now number ${to + 1}.`);
         const row = root.querySelectorAll('.kit-item')[to === null ? Math.min(i, next.length - 1) : to];
@@ -291,6 +293,7 @@ export async function mount(ctx) {
           action('Download BibTeX', downloadBib, { id: 'kit-bib' }),
           made || !shown.keys.length ? null : action('Empty the kit', () => {
             keep([], '', shown.mine);
+            if (shown.mine) shown.keys.forEach(dropPicture);
             render().then(() => say('The kit is empty.'));
           }, { id: 'kit-empty' }),
         ]),
@@ -315,7 +318,8 @@ export async function mount(ctx) {
     parts.push(readySection(), h('section', { class: 'kit-left' }, [h('h3', {}, 'What this leaves out'), h('ul', {}, [
       h('li', {}, 'A picture is kept as the page looked when you added it. It stays in this browser: a shared link carries the list, not the pictures.'),
       h('li', {}, 'Without a kept picture, a plot is drawn afresh and a detector as a flat side view. Other pages have no picture until you add them again.'),
-      h('li', {}, 'A web page with no DOI or arXiv number is listed in sources.txt, not in the BibTeX file.'),
+      h('li', {}, 'Only plots, comparisons, detectors and records bring numbers and references. For any other page the kit holds its picture, caption and link.'),
+      h('li', {}, 'A web page with no DOI or arXiv number is listed in sources.txt, not in the BibTeX file. An entry has no author where the Atlas holds none: complete it from its DOI or arXiv number.'),
     ])]));
     root.replaceChildren(...parts);
   }

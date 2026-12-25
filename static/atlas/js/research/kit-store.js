@@ -18,7 +18,7 @@ export function itemFromAddress(pathname, search = '') {
   for (const key of DROP) params.delete(key);
   // The year changes what a comparison, a map or the globe shows, not a paper's plot or record:
   // kept there, it would make two items of one thing.
-  if (/^(view\/(plot|model|kit)|result|document)(\/|$)/.test(path)) { params.delete('y'); params.delete('r'); }
+  if (/^view\/(plot|model|kit)(\/|$)/.test(path) || !/^(view|map|tour|globe)(\/|$)/.test(path)) { params.delete('y'); params.delete('r'); }
   const query = params.toString();
   return query ? `${path}?${query}` : path;
 }
@@ -35,7 +35,7 @@ export function parseItem(key) {
   else if (parts[0] === 'map') kind = 'map';
   else if (parts[0] === 'globe') kind = 'globe';
   else if ((parts[0] === 'result' || parts[0] === 'document') && parts[1]) kind = parts[0];
-  else if (parts[1]) kind = 'record';
+  else if (parts[1] && parts[0] !== 'tour') kind = 'record'; // a tour is a page, not a record
   return { key, kind, path, parts, query };
 }
 
