@@ -30,7 +30,7 @@ export async function fillTopicFigure(element, { plot, panel: panelId }, timelin
     h('p', { class: 'topic-figure-name' }, [h('strong', {}, panel.title), panel.y.compact ? h('span', {}, panel.y.label) : null].filter(Boolean)),
     h('p', { class: 'topic-figure-lede' }, panel.lede),
     holder, detail, full,
-    ...(frontierHref(plot) ? [h('a', { class: 'topic-figure-full', href: frontierHref(plot) }, 'Today’s best against the next goals')] : []),
+    ...(frontierHref(plot, panel.id) ? [h('a', { class: 'topic-figure-full', href: frontierHref(plot, panel.id) }, 'Today’s best against the next goals')] : []),
     h('details', { class: 'topic-figure-read' }, [h('summary', {}, 'How to read it'), h('p', {}, panel.read)]),
   );
 

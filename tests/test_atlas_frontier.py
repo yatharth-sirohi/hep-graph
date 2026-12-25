@@ -235,3 +235,28 @@ def test_the_address_keeps_the_question_and_the_exposure() -> None:
     assert got["written"] == "?nx1=xe136"
     assert got["linked"] == {"q": "dm-40", "regime": "free", "k": 1}
     assert got["left"] == ["", None]
+
+
+LINKS_SCRIPT = r"""
+const m = await import(process.argv[1]);
+const panels = ['dm2-21', 'theta12', 'dm2-32', 'theta13', 'theta23'];
+const topics = ['neutrinoless-double-beta-decay', 'neutrino-oscillations', 'dark-matter',
+  'precision-and-rare-processes', 'lepton-flavor-violation', 'higgs-physics'];
+console.log(JSON.stringify([
+  m.frontierHref('double-beta-decay', 'main'), m.frontierHref('wimp-si', 'main'),
+  ...panels.map((p) => m.frontierHref('neutrino-mixing', p)), m.frontierHref('energy-frontier', 'main'),
+  ...topics.map((t) => m.frontierTopicHref(`topic:${t}`)),
+]));
+"""
+
+
+def test_plots_and_lanes_link_to_a_question_that_exists() -> None:
+    if NODE is None:
+        pytest.skip("Node is not installed")
+    run = subprocess.run([NODE, "--no-warnings", "--input-type=module", "-e", LINKS_SCRIPT,
+                          (JS / "views" / "plot-links.js").as_uri()], capture_output=True, text=True, timeout=120)
+    assert run.returncode == 0, run.stderr
+    got = [link and link.split("nx1=")[1] for link in json.loads(run.stdout)]
+    assert got == ["xe136", "dm-40", "osc-dm21", "osc-th12", "osc-dm3x", None, None, None,
+                   "xe136", "osc-dm21", "dm-40", "mu-conv", "mu-conv", None]
+    assert {q for q in got if q} <= {q["id"] for q in FILE["questions"]}

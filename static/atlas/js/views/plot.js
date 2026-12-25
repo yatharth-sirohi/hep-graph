@@ -126,7 +126,7 @@ export async function mount(ctx) {
 
   const root = h('div', { class: 'pp' });
   root.append(h('p', { class: 'pp-lede', 'data-gloss': '' }, panel.lede));
-  if (frontierHref(slug)) root.append(h('p', { class: 'pp-next' }, h('a', { href: frontierHref(slug) }, 'Today’s best against what the next experiments aim for')));
+  if (frontierHref(slug, panel.id)) root.append(h('p', { class: 'pp-next' }, h('a', { href: frontierHref(slug, panel.id) }, 'Today’s best against what the next experiments aim for')));
   if (bundle.panels.length > 1) {
     root.append(h('nav', { class: 'pp-panels', 'aria-label': 'Quantities on this plot' },
       h('ul', {}, bundle.panels.map((p) => h('li', {}, plotLink(ctx, slug, p.id,
