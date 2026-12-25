@@ -111,6 +111,28 @@ function writeDiscovery(params, view) {
   if (view.lumi != null) params.set('df', String(view.lumi));
   if (view.higgs === false) params.set('dh', '0');
 }
+// ---- the decay checker (views/decay-check.js): `dk1` the parent, `dk2` the products (commas),
+// `dk3` the momentum in GeV/c, `dk4` the distance in metres. Particle ids are checked by the view.
+const onDecay = (entity) => entity?.type === 'view' && /^decay-check\/?$/.test(entity.slug);
+const DECAY_ID = /^[a-z][a-z0-9+-]{0,15}$/;
+function parseDecay(params) {
+  if (!['dk1', 'dk2', 'dk3', 'dk4'].some((key) => params.has(key))) return null;
+  const positive = (key) => { const n = Number(params.get(key) || NaN); return n > 0 && n <= 1e15 ? n : null; };
+  const daughters = (params.get('dk2') || '').split(',').filter((id) => DECAY_ID.test(id)).slice(0, 4);
+  return {
+    parent: DECAY_ID.test(params.get('dk1') || '') ? params.get('dk1') : null,
+    daughters: daughters.length ? daughters : null,
+    p: params.get('dk3') === '0' ? 0 : positive('dk3'),
+    d: positive('dk4'),
+  };
+}
+function writeDecay(params, view) {
+  if (!view) return;
+  if (view.parent) params.set('dk1', view.parent);
+  if (view.daughters) params.set('dk2', view.daughters.join(','));
+  if (view.p != null) params.set('dk3', String(view.p));
+  if (view.d != null) params.set('dk4', String(view.d));
+}
 // ---- two detectors in one room (views/room.js): `ml` (<detector>/<part>) and `mc` ----
 const onRoom = (entity) => entity?.type === 'view' && /^room(\/|$)/.test(String(entity.slug));
 // ---- room -- end --------------------------------------------------------------
@@ -173,6 +195,7 @@ function parseSearch(search) {
     designView: parseDesign(params),
     seesCase: seesCase(params.get('cs')),
     discovery: parseDiscovery(params),
+    decay: parseDecay(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -334,6 +357,7 @@ function buildURL(state) {
   if (onDesign(state.entity)) for (const [k, name] of DESIGN_PARAMS) if (state.designView?.[name] != null) params.set(k, state.designView[name]);
   if (onSees(state.entity) && seesCase(state.seesCase)) params.set('cs', state.seesCase);
   if (onDiscovery(state.entity)) writeDiscovery(params, state.discovery);
+  if (onDecay(state.entity)) writeDecay(params, state.decay);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -390,6 +414,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onPowers(current.entity)) current.powersPt = null;
   if ('entity' in patch && !('designView' in patch) && previousEntity?.slug !== current.entity?.slug) current.designView = null;
   if (!onDiscovery(current.entity)) current.discovery = null;
+  if (!onDecay(current.entity)) current.decay = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   const url = buildURL(current);
@@ -465,7 +490,8 @@ export function patchFromLink(href) {
   if (entity) patch.entity = entity;
   const named = [['y', 'year'], ['t', 'topic'], ['s', 'status'], ['er', 'era'], ['fk', 'facilityKind'],
     ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe'], ['fp', 'fire'], ['pt', 'powersPt'], ['rs', 'rideStop'], ['cs', 'seesCase'], ['dl', 'designView'], ['dp', 'designView'], ['dg', 'designView'],
-    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery']];
+    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery'],
+    ['dk1', 'decay'], ['dk2', 'decay'], ['dk3', 'decay'], ['dk4', 'decay']];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }

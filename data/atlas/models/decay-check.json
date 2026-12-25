@@ -1,0 +1,1955 @@
+{
+  "constants": {
+    "c": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "speed",
+      "display": "299 792 458 m/s",
+      "locator": "Table 1.1, \"speed of light in vacuum\"",
+      "note": "",
+      "quote": "299 792 458 m s−1",
+      "sources": [
+        "src:icecube-pdg-constants-2026"
+      ],
+      "unit": "m/s",
+      "value": 299792458,
+      "verified_at": "2026-12-22"
+    },
+    "hbar_c": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "hbar_c",
+      "display": "197.3269804 MeV fm",
+      "locator": "Table 1.1, \"conversion constant ħc\"",
+      "note": "",
+      "quote": "197.326 980 4. . . MeV fm",
+      "sources": [
+        "src:icecube-pdg-constants-2026"
+      ],
+      "unit": "MeV fm",
+      "value": 197.3269804,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "decays": [
+    {
+      "daughters": [
+        "pi+",
+        "pi-"
+      ],
+      "fraction": "(69.20± 0.05) %",
+      "momentum": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "momentum",
+        "display": "206 MeV/c",
+        "locator": "PDG 2026 Summary Table, Mesons: K0S decay modes, column \"p\"",
+        "note": "",
+        "quote": "π+ π− (69.20± 0.05) % 206",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "MeV/c",
+        "value": 206.0,
+        "verified_at": "2026-12-22"
+      },
+      "parent": "ks"
+    },
+    {
+      "daughters": [
+        "pi0",
+        "pi0"
+      ],
+      "fraction": "(30.69± 0.05) %",
+      "momentum": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "momentum",
+        "display": "209 MeV/c",
+        "locator": "PDG 2026 Summary Table, Mesons: K0S decay modes, column \"p\"",
+        "note": "",
+        "quote": "π0 π0 (30.69± 0.05) % 209",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "MeV/c",
+        "value": 209.0,
+        "verified_at": "2026-12-22"
+      },
+      "parent": "ks"
+    },
+    {
+      "daughters": [
+        "mu+",
+        "nu-mu"
+      ],
+      "fraction": "(99.98770± 0.00004) %",
+      "momentum": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "momentum",
+        "display": "30 MeV/c",
+        "locator": "PDG 2026 Summary Table, Mesons: π+ decay modes, column \"p\"",
+        "note": "",
+        "quote": "µ+ νµ [b] (99.98770± 0.00004) % 30",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "MeV/c",
+        "value": 30.0,
+        "verified_at": "2026-12-22"
+      },
+      "parent": "pi+"
+    },
+    {
+      "daughters": [
+        "gamma",
+        "gamma"
+      ],
+      "fraction": "(98.823± 0.034) %",
+      "momentum": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "momentum",
+        "display": "67 MeV/c",
+        "locator": "PDG 2026 Summary Table, Mesons: π0 decay modes, column \"p\"",
+        "note": "",
+        "quote": "2γ (98.823± 0.034) % S=1.5 67",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "MeV/c",
+        "value": 67.0,
+        "verified_at": "2026-12-22"
+      },
+      "parent": "pi0"
+    },
+    {
+      "daughters": [
+        "mu+",
+        "nu-mu"
+      ],
+      "fraction": "( 63.56 ± 0.11 ) %",
+      "momentum": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "momentum",
+        "display": "236 MeV/c",
+        "locator": "PDG 2026 Summary Table, Mesons: K+ decay modes, column \"p\"",
+        "note": "",
+        "quote": "µ+ νµ ( 63.56 ± 0.11 ) % S=1.2 236",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "MeV/c",
+        "value": 236.0,
+        "verified_at": "2026-12-22"
+      },
+      "parent": "k+"
+    },
+    {
+      "daughters": [
+        "pi+",
+        "pi0"
+      ],
+      "fraction": "( 20.67 ± 0.08 ) %",
+      "momentum": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "momentum",
+        "display": "205 MeV/c",
+        "locator": "PDG 2026 Summary Table, Mesons: K+ decay modes, column \"p\"",
+        "note": "",
+        "quote": "π+ π0 ( 20.67 ± 0.08 ) % S=1.2 205",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "MeV/c",
+        "value": 205.0,
+        "verified_at": "2026-12-22"
+      },
+      "parent": "k+"
+    },
+    {
+      "daughters": [
+        "kl",
+        "ks"
+      ],
+      "fraction": "(33.6 ± 0.4 )%",
+      "momentum": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "momentum",
+        "display": "110 MeV/c",
+        "locator": "PDG 2026 Summary Table, Mesons: φ(1020) decay modes, column \"p\"",
+        "note": "",
+        "quote": "K 0L K 0S (33.6 ± 0.4 )% S=1.3 110",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "MeV/c",
+        "value": 110.0,
+        "verified_at": "2026-12-22"
+      },
+      "parent": "phi"
+    },
+    {
+      "daughters": [
+        "k-",
+        "pi+"
+      ],
+      "fraction": "( 3.936± 0.030) %",
+      "momentum": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "momentum",
+        "display": "861 MeV/c",
+        "locator": "PDG 2026 Summary Table, Mesons: D0 decay modes, column \"p\"",
+        "note": "",
+        "quote": "K − π+ ( 3.936± 0.030) % S=1.3 861",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "MeV/c",
+        "value": 861.0,
+        "verified_at": "2026-12-22"
+      },
+      "parent": "d0"
+    },
+    {
+      "daughters": [
+        "e+",
+        "e-"
+      ],
+      "fraction": "( 5.971± 0.032) %",
+      "momentum": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "momentum",
+        "display": "1548 MeV/c",
+        "locator": "PDG 2026 Summary Table, Mesons: J/ψ(1S) decay modes, column \"p\"",
+        "note": "",
+        "quote": "e+ e− ( 5.971± 0.032) % 1548",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "MeV/c",
+        "value": 1548.0,
+        "verified_at": "2026-12-22"
+      },
+      "parent": "jpsi"
+    },
+    {
+      "daughters": [
+        "p",
+        "pi-"
+      ],
+      "fraction": "(64.1 ± 0.5 ) %",
+      "momentum": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "momentum",
+        "display": "101 MeV/c",
+        "locator": "PDG 2026 Summary Table, Baryons: Λ decay modes, column \"p\"",
+        "note": "",
+        "quote": "p π− (64.1 ± 0.5 ) % 101",
+        "sources": [
+          "src:decay-check-pdg-2026-baryons"
+        ],
+        "unit": "MeV/c",
+        "value": 101.0,
+        "verified_at": "2026-12-22"
+      },
+      "parent": "lambda"
+    },
+    {
+      "daughters": [
+        "n",
+        "pi0"
+      ],
+      "fraction": "(35.9 ± 0.5 ) %",
+      "momentum": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "momentum",
+        "display": "104 MeV/c",
+        "locator": "PDG 2026 Summary Table, Baryons: Λ decay modes, column \"p\"",
+        "note": "",
+        "quote": "n π0 (35.9 ± 0.5 ) % 104",
+        "sources": [
+          "src:decay-check-pdg-2026-baryons"
+        ],
+        "unit": "MeV/c",
+        "value": 104.0,
+        "verified_at": "2026-12-22"
+      },
+      "parent": "lambda"
+    },
+    {
+      "daughters": [
+        "p",
+        "pi0"
+      ],
+      "fraction": "(51.47± 0.30) %",
+      "momentum": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "momentum",
+        "display": "189 MeV/c",
+        "locator": "PDG 2026 Summary Table, Baryons: Σ+ decay modes, column \"p\"",
+        "note": "",
+        "quote": "p π0 (51.47± 0.30) % 189",
+        "sources": [
+          "src:decay-check-pdg-2026-baryons"
+        ],
+        "unit": "MeV/c",
+        "value": 189.0,
+        "verified_at": "2026-12-22"
+      },
+      "parent": "sigma+"
+    },
+    {
+      "daughters": [
+        "n",
+        "pi-"
+      ],
+      "fraction": "(99.848± 0.005) %",
+      "momentum": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "momentum",
+        "display": "193 MeV/c",
+        "locator": "PDG 2026 Summary Table, Baryons: Σ− decay modes, column \"p\"",
+        "note": "",
+        "quote": "n π− (99.848± 0.005) % 193",
+        "sources": [
+          "src:decay-check-pdg-2026-baryons"
+        ],
+        "unit": "MeV/c",
+        "value": 193.0,
+        "verified_at": "2026-12-22"
+      },
+      "parent": "sigma-"
+    },
+    {
+      "daughters": [
+        "lambda",
+        "pi-"
+      ],
+      "fraction": "(99.887± 0.035) %",
+      "momentum": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "momentum",
+        "display": "140 MeV/c",
+        "locator": "PDG 2026 Summary Table, Baryons: Ξ− decay modes, column \"p\"",
+        "note": "",
+        "quote": "Λ π− (99.887± 0.035) % 140",
+        "sources": [
+          "src:decay-check-pdg-2026-baryons"
+        ],
+        "unit": "MeV/c",
+        "value": 140.0,
+        "verified_at": "2026-12-22"
+      },
+      "parent": "xi-"
+    },
+    {
+      "daughters": [
+        "p",
+        "e-",
+        "anti-nu-e"
+      ],
+      "fraction": "100 %",
+      "momentum": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "momentum",
+        "display": "1 MeV/c",
+        "locator": "PDG 2026 Summary Table, Baryons: n decay modes, column \"p\"",
+        "note": "",
+        "quote": "p e− νe 100 % 1",
+        "sources": [
+          "src:decay-check-pdg-2026-baryons"
+        ],
+        "unit": "MeV/c",
+        "value": 1.0,
+        "verified_at": "2026-12-22"
+      },
+      "parent": "n"
+    },
+    {
+      "daughters": [
+        "e-",
+        "anti-nu-e",
+        "nu-mu"
+      ],
+      "fraction": "≈ 100%",
+      "momentum": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "momentum",
+        "display": "53 MeV/c",
+        "locator": "PDG 2026 Summary Table, Leptons: μ decay modes, column \"p\"",
+        "note": "",
+        "quote": "e − ν e νµ ≈ 100% 53",
+        "sources": [
+          "src:decay-check-pdg-2026-leptons"
+        ],
+        "unit": "MeV/c",
+        "value": 53.0,
+        "verified_at": "2026-12-22"
+      },
+      "parent": "mu-"
+    },
+    {
+      "daughters": [
+        "pi-",
+        "nu-tau"
+      ],
+      "fraction": "(10.82 ± 0.05 ) %",
+      "momentum": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "momentum",
+        "display": "883 MeV/c",
+        "locator": "PDG 2026 Summary Table, Leptons: τ decay modes, column \"p\"",
+        "note": "",
+        "quote": "π − ντ [g ] (10.82 ± 0.05 ) % 883",
+        "sources": [
+          "src:decay-check-pdg-2026-leptons"
+        ],
+        "unit": "MeV/c",
+        "value": 883.0,
+        "verified_at": "2026-12-22"
+      },
+      "parent": "tau-"
+    },
+    {
+      "daughters": [
+        "e+",
+        "nu-e"
+      ],
+      "fraction": "(10.71± 0.16) %",
+      "momentum": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "momentum",
+        "display": "40181 MeV/c",
+        "locator": "PDG 2026 Summary Table, Gauge and Higgs bosons: W+ decay modes, column \"p\"",
+        "note": "",
+        "quote": "e+ ν (10.71± 0.16) % 40181",
+        "sources": [
+          "src:decay-check-pdg-2026-gauge-higgs-bosons"
+        ],
+        "unit": "MeV/c",
+        "value": 40181.0,
+        "verified_at": "2026-12-22"
+      },
+      "parent": "w+"
+    },
+    {
+      "daughters": [
+        "e+",
+        "e-"
+      ],
+      "fraction": "( 3.3632± 0.0042) %",
+      "momentum": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "momentum",
+        "display": "45594 MeV/c",
+        "locator": "PDG 2026 Summary Table, Gauge and Higgs bosons: Z decay modes, column \"p\"",
+        "note": "",
+        "quote": "e+ e− ( 3.3632± 0.0042) % 45594",
+        "sources": [
+          "src:decay-check-pdg-2026-gauge-higgs-bosons"
+        ],
+        "unit": "MeV/c",
+        "value": 45594.0,
+        "verified_at": "2026-12-22"
+      },
+      "parent": "z"
+    },
+    {
+      "daughters": [
+        "gamma",
+        "gamma"
+      ],
+      "fraction": "( 2.50± 0.20) × 10−3",
+      "momentum": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "momentum",
+        "display": "62565 MeV/c",
+        "locator": "PDG 2026 Summary Table, Gauge and Higgs bosons: H decay modes, column \"p\"",
+        "note": "",
+        "quote": "γγ ( 2.50± 0.20) × 10−3 62565",
+        "sources": [
+          "src:decay-check-pdg-2026-gauge-higgs-bosons"
+        ],
+        "unit": "MeV/c",
+        "value": 62565.0,
+        "verified_at": "2026-12-22"
+      },
+      "parent": "h"
+    }
+  ],
+  "families": {
+    "boson": {
+      "baryon": 0,
+      "label": "Gauge and Higgs bosons",
+      "locator": "PDG 2026 Summary Table, Gauge and Higgs bosons: heading \"GAUGE AND HIGGS BOSONS\"",
+      "quote": "GAUGE AND HIGGS BOSONS",
+      "sources": [
+        "src:decay-check-pdg-2026-gauge-higgs-bosons"
+      ]
+    },
+    "bottom": {
+      "baryon": 0,
+      "label": "Bottom mesons",
+      "locator": "PDG 2026 Summary Table, Mesons: heading \"BOTTOM MESONS\"",
+      "quote": "BOTTOM MESONS",
+      "sources": [
+        "src:decay-check-pdg-2026-mesons"
+      ]
+    },
+    "ccbar": {
+      "baryon": 0,
+      "label": "Charmonium",
+      "locator": "PDG 2026 Summary Table, Mesons: heading \"c c MESONS\"",
+      "quote": "c c MESONS",
+      "sources": [
+        "src:decay-check-pdg-2026-mesons"
+      ]
+    },
+    "charm": {
+      "baryon": 0,
+      "label": "Charmed mesons",
+      "locator": "PDG 2026 Summary Table, Mesons: heading \"CHARMED MESONS\"",
+      "quote": "CHARMED MESONS",
+      "sources": [
+        "src:decay-check-pdg-2026-mesons"
+      ]
+    },
+    "lambda": {
+      "baryon": 1,
+      "label": "Λ baryons",
+      "locator": "PDG 2026 Summary Table, Baryons: heading \"Λ BARYONS\"",
+      "quote": "Λ BARYONS",
+      "sources": [
+        "src:decay-check-pdg-2026-baryons"
+      ]
+    },
+    "lepton": {
+      "baryon": 0,
+      "label": "Leptons",
+      "locator": "PDG 2026 Summary Table, Leptons: heading \"LEPTONS\"",
+      "quote": "LEPTONS",
+      "sources": [
+        "src:decay-check-pdg-2026-leptons"
+      ]
+    },
+    "light": {
+      "baryon": 0,
+      "label": "Light unflavored mesons",
+      "locator": "PDG 2026 Summary Table, Mesons: heading \"LIGHT UNFLAVORED MESONS\"",
+      "quote": "LIGHT UNFLAVORED MESONS",
+      "sources": [
+        "src:decay-check-pdg-2026-mesons"
+      ]
+    },
+    "nucleon": {
+      "baryon": 1,
+      "label": "N baryons",
+      "locator": "PDG 2026 Summary Table, Baryons: heading \"N BARYONS\"",
+      "quote": "N BARYONS",
+      "sources": [
+        "src:decay-check-pdg-2026-baryons"
+      ]
+    },
+    "omega": {
+      "baryon": 1,
+      "label": "Ω baryons",
+      "locator": "PDG 2026 Summary Table, Baryons: heading \"Ω BARYONS\"",
+      "quote": "Ω BARYONS",
+      "sources": [
+        "src:decay-check-pdg-2026-baryons"
+      ]
+    },
+    "sigma": {
+      "baryon": 1,
+      "label": "Σ baryons",
+      "locator": "PDG 2026 Summary Table, Baryons: heading \"Σ BARYONS\"",
+      "quote": "Σ BARYONS",
+      "sources": [
+        "src:decay-check-pdg-2026-baryons"
+      ]
+    },
+    "strange": {
+      "baryon": 0,
+      "label": "Strange mesons",
+      "locator": "PDG 2026 Summary Table, Mesons: heading \"STRANGE MESONS\"",
+      "quote": "STRANGE MESONS",
+      "sources": [
+        "src:decay-check-pdg-2026-mesons"
+      ]
+    },
+    "xi": {
+      "baryon": 1,
+      "label": "Ξ baryons",
+      "locator": "PDG 2026 Summary Table, Baryons: heading \"Ξ BARYONS\"",
+      "quote": "Ξ BARYONS",
+      "sources": [
+        "src:decay-check-pdg-2026-baryons"
+      ]
+    }
+  },
+  "landmarks": [
+    {
+      "id": "kloe2-layer1",
+      "label": "KLOE-2 innermost tracker layer",
+      "radius": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "12.7 cm",
+        "locator": "arXiv:1002.2572, the inner tracker design",
+        "note": "",
+        "quote": "The innermost layer is placed at 12.7 cm from the beam",
+        "sources": [
+          "src:colliders2-kloe2-inner-tracker-tdr-arxiv"
+        ],
+        "unit": "cm",
+        "value": 12.7,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "id": "kloe-dc",
+      "label": "KLOE drift chamber inner wall",
+      "radius": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "length",
+        "display": "25 cm",
+        "locator": "arXiv:1002.2572, the section on the inner radius",
+        "note": "",
+        "quote": "the drift chamber inner wall at 25 cm.",
+        "sources": [
+          "src:colliders2-kloe2-inner-tracker-tdr-arxiv"
+        ],
+        "unit": "cm",
+        "value": 25,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
+  "particles": [
+    {
+      "anti": {
+        "id": "e+",
+        "name": "Positron",
+        "symbol": "e⁺"
+      },
+      "baryon": 0,
+      "charge": -1,
+      "family": "lepton",
+      "id": "e-",
+      "le": 1,
+      "lmu": 0,
+      "ltau": 0,
+      "mass": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "mass_energy",
+        "display": "0.51099895069 MeV/c²",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Leptons: e, \"Mass m\"",
+        "note": "",
+        "printed": "0.51099895069",
+        "quote": "Mass m = 0.51099895069 ± 0.00000000016 MeV",
+        "sources": [
+          "src:decay-check-pdg-2026-leptons"
+        ],
+        "unit": "MeV/c^2",
+        "value": 0.51099895069,
+        "verified_at": "2026-12-22"
+      },
+      "name": "Electron",
+      "symbol": "e⁻"
+    },
+    {
+      "anti": {
+        "id": "mu+",
+        "name": "Antimuon",
+        "symbol": "μ⁺"
+      },
+      "baryon": 0,
+      "charge": -1,
+      "family": "lepton",
+      "id": "mu-",
+      "le": 0,
+      "lifetime": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "time",
+        "display": "2.1969811 × 10^-6 s",
+        "exp10": -6,
+        "locator": "PDG 2026 Summary Table, Leptons: μ, \"Mean life τ\"",
+        "note": "",
+        "printed": "2.1969811",
+        "quote": "Mean life τ = (2.1969811 ± 0.0000022) × 10−6 s",
+        "sources": [
+          "src:decay-check-pdg-2026-leptons"
+        ],
+        "unit": "s",
+        "value": 2.1969811e-06,
+        "verified_at": "2026-12-22"
+      },
+      "lmu": 1,
+      "ltau": 0,
+      "mass": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "mass_energy",
+        "display": "105.6583755 MeV/c²",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Leptons: μ, \"Mass m\"",
+        "note": "",
+        "printed": "105.6583755",
+        "quote": "Mass m = 105.6583755 ± 0.0000023 MeV",
+        "sources": [
+          "src:decay-check-pdg-2026-leptons"
+        ],
+        "unit": "MeV/c^2",
+        "value": 105.6583755,
+        "verified_at": "2026-12-22"
+      },
+      "name": "Muon",
+      "symbol": "μ⁻"
+    },
+    {
+      "anti": {
+        "id": "tau+",
+        "name": "Antitau",
+        "symbol": "τ⁺"
+      },
+      "baryon": 0,
+      "charge": -1,
+      "family": "lepton",
+      "id": "tau-",
+      "le": 0,
+      "lifetime": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "time",
+        "display": "290.3 × 10^-15 s",
+        "exp10": -15,
+        "locator": "PDG 2026 Summary Table, Leptons: τ, \"Mean life τ\"",
+        "note": "",
+        "printed": "290.3",
+        "quote": "Mean life τ = (290.3 ± 0.5) × 10−15 s",
+        "sources": [
+          "src:decay-check-pdg-2026-leptons"
+        ],
+        "unit": "s",
+        "value": 2.903e-13,
+        "verified_at": "2026-12-22"
+      },
+      "lmu": 0,
+      "ltau": 1,
+      "mass": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "mass_energy",
+        "display": "1776.93 MeV/c²",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Leptons: τ, \"Mass m\"",
+        "note": "",
+        "printed": "1776.93",
+        "quote": "Mass m = 1776.93 ± 0.09 MeV",
+        "sources": [
+          "src:decay-check-pdg-2026-leptons"
+        ],
+        "unit": "MeV/c^2",
+        "value": 1776.93,
+        "verified_at": "2026-12-22"
+      },
+      "name": "Tau lepton",
+      "symbol": "τ⁻"
+    },
+    {
+      "anti": {
+        "id": "anti-nu-e",
+        "name": "Electron antineutrino",
+        "symbol": "ν̄e"
+      },
+      "baryon": 0,
+      "charge": 0,
+      "family": "lepton",
+      "id": "nu-e",
+      "le": 1,
+      "lmu": 0,
+      "ltau": 0,
+      "name": "Electron neutrino",
+      "symbol": "νe"
+    },
+    {
+      "anti": {
+        "id": "anti-nu-mu",
+        "name": "Muon antineutrino",
+        "symbol": "ν̄μ"
+      },
+      "baryon": 0,
+      "charge": 0,
+      "family": "lepton",
+      "id": "nu-mu",
+      "le": 0,
+      "lmu": 1,
+      "ltau": 0,
+      "name": "Muon neutrino",
+      "symbol": "νμ"
+    },
+    {
+      "anti": {
+        "id": "anti-nu-tau",
+        "name": "Tau antineutrino",
+        "symbol": "ν̄τ"
+      },
+      "baryon": 0,
+      "charge": 0,
+      "family": "lepton",
+      "id": "nu-tau",
+      "le": 0,
+      "lmu": 0,
+      "ltau": 1,
+      "name": "Tau neutrino",
+      "symbol": "ντ"
+    },
+    {
+      "baryon": 0,
+      "charge": 0,
+      "family": "boson",
+      "id": "gamma",
+      "le": 0,
+      "lmu": 0,
+      "ltau": 0,
+      "name": "Photon",
+      "symbol": "γ"
+    },
+    {
+      "anti": {
+        "id": "pi-",
+        "name": "Negative pion",
+        "symbol": "π⁻"
+      },
+      "baryon": 0,
+      "charge": 1,
+      "family": "light",
+      "id": "pi+",
+      "le": 0,
+      "lifetime": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "time",
+        "display": "2.6033 × 10^-8 s",
+        "exp10": -8,
+        "locator": "PDG 2026 Summary Table, Mesons: π±, \"Mean life τ\"",
+        "note": "",
+        "printed": "2.6033",
+        "quote": "Mean life τ = (2.6033 ± 0.0005) × 10−8 s (S = 1.2)",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "s",
+        "value": 2.6033e-08,
+        "verified_at": "2026-12-22"
+      },
+      "lmu": 0,
+      "ltau": 0,
+      "mass": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "mass_energy",
+        "display": "139.57039 MeV/c²",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Mesons: π±, \"Mass m\"",
+        "note": "",
+        "printed": "139.57039",
+        "quote": "Mass m = 139.57039 ± 0.00018 MeV (S = 1.8)",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "MeV/c^2",
+        "value": 139.57039,
+        "verified_at": "2026-12-22"
+      },
+      "name": "Positive pion",
+      "symbol": "π⁺"
+    },
+    {
+      "baryon": 0,
+      "charge": 0,
+      "family": "light",
+      "id": "pi0",
+      "le": 0,
+      "lifetime": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "time",
+        "display": "8.43 × 10^-17 s",
+        "exp10": -17,
+        "locator": "PDG 2026 Summary Table, Mesons: π0, \"Mean life τ\"",
+        "note": "",
+        "printed": "8.43",
+        "quote": "Mean life τ = (8.43 ± 0.13) × 10−17 s (S = 1.2)",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "s",
+        "value": 8.43e-17,
+        "verified_at": "2026-12-22"
+      },
+      "lmu": 0,
+      "ltau": 0,
+      "mass": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "mass_energy",
+        "display": "134.9768 MeV/c²",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Mesons: π0, \"Mass m\"",
+        "note": "",
+        "printed": "134.9768",
+        "quote": "Mass m = 134.9768 ± 0.0005 MeV (S = 1.1)",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "MeV/c^2",
+        "value": 134.9768,
+        "verified_at": "2026-12-22"
+      },
+      "name": "Neutral pion",
+      "symbol": "π⁰"
+    },
+    {
+      "baryon": 0,
+      "charge": 0,
+      "family": "light",
+      "id": "phi",
+      "le": 0,
+      "lmu": 0,
+      "ltau": 0,
+      "mass": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "mass_energy",
+        "display": "1019.460 MeV/c²",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Mesons: φ(1020), \"Mass m\"",
+        "note": "",
+        "printed": "1019.460",
+        "quote": "Mass m = 1019.460 ± 0.016 MeV",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "MeV/c^2",
+        "value": 1019.46,
+        "verified_at": "2026-12-22"
+      },
+      "name": "Phi meson",
+      "symbol": "φ",
+      "width": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "4.249 MeV",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Mesons: φ(1020), \"Full width Γ\"",
+        "note": "",
+        "printed": "4.249",
+        "quote": "Full width Γ = 4.249 ± 0.013 MeV (S = 1.1)",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "MeV",
+        "value": 4.249,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "anti": {
+        "id": "k-",
+        "name": "Negative kaon",
+        "symbol": "K⁻"
+      },
+      "baryon": 0,
+      "charge": 1,
+      "family": "strange",
+      "id": "k+",
+      "le": 0,
+      "lifetime": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "time",
+        "display": "1.2380 × 10^-8 s",
+        "exp10": -8,
+        "locator": "PDG 2026 Summary Table, Mesons: K±, \"Mean life τ\"",
+        "note": "",
+        "printed": "1.2380",
+        "quote": "Mean life τ = (1.2380 ± 0.0020) × 10−8 s (S = 1.8)",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "s",
+        "value": 1.238e-08,
+        "verified_at": "2026-12-22"
+      },
+      "lmu": 0,
+      "ltau": 0,
+      "mass": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "mass_energy",
+        "display": "493.677 MeV/c²",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Mesons: K±, \"Mass m\"",
+        "note": "",
+        "printed": "493.677",
+        "quote": "Mass m = 493.677 ± 0.015 MeV [o] (S = 2.8)",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "MeV/c^2",
+        "value": 493.677,
+        "verified_at": "2026-12-22"
+      },
+      "name": "Positive kaon",
+      "symbol": "K⁺"
+    },
+    {
+      "baryon": 0,
+      "charge": 0,
+      "family": "strange",
+      "id": "ks",
+      "le": 0,
+      "lifetime": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "time",
+        "display": "0.8954 × 10^-10 s",
+        "exp10": -10,
+        "locator": "PDG 2026 Summary Table, Mesons: K0S, \"Mean life τ\"",
+        "note": "",
+        "printed": "0.8954",
+        "quote": "Mean life τ = (0.8954 ± 0.0004) × 10−10 s (S = 1.1)",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "s",
+        "value": 8.954e-11,
+        "verified_at": "2026-12-22"
+      },
+      "lmu": 0,
+      "ltau": 0,
+      "mass": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "mass_energy",
+        "display": "497.611 MeV/c²",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Mesons: K0, \"Mass m\"",
+        "note": "",
+        "printed": "497.611",
+        "quote": "Mass m = 497.611 ± 0.013 MeV (S = 1.2)",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "MeV/c^2",
+        "value": 497.611,
+        "verified_at": "2026-12-22"
+      },
+      "name": "Short-lived neutral kaon",
+      "symbol": "K⁰S"
+    },
+    {
+      "baryon": 0,
+      "charge": 0,
+      "family": "strange",
+      "id": "kl",
+      "le": 0,
+      "lifetime": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "time",
+        "display": "5.116 × 10^-8 s",
+        "exp10": -8,
+        "locator": "PDG 2026 Summary Table, Mesons: K0L, \"Mean life τ\"",
+        "note": "",
+        "printed": "5.116",
+        "quote": "Mean life τ = (5.116 ± 0.021) × 10−8 s (S = 1.1)",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "s",
+        "value": 5.116e-08,
+        "verified_at": "2026-12-22"
+      },
+      "lmu": 0,
+      "ltau": 0,
+      "mass": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "mass_energy",
+        "display": "497.611 MeV/c²",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Mesons: K0, \"Mass m\"",
+        "note": "",
+        "printed": "497.611",
+        "quote": "Mass m = 497.611 ± 0.013 MeV (S = 1.2)",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "MeV/c^2",
+        "value": 497.611,
+        "verified_at": "2026-12-22"
+      },
+      "name": "Long-lived neutral kaon",
+      "symbol": "K⁰L"
+    },
+    {
+      "anti": {
+        "id": "d-",
+        "name": "Negative D meson",
+        "symbol": "D⁻"
+      },
+      "baryon": 0,
+      "charge": 1,
+      "family": "charm",
+      "id": "d+",
+      "le": 0,
+      "lifetime": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "time",
+        "display": "1033 × 10^-15 s",
+        "exp10": -15,
+        "locator": "PDG 2026 Summary Table, Mesons: D±, \"Mean life τ\"",
+        "note": "",
+        "printed": "1033",
+        "quote": "Mean life τ = (1033 ± 5) × 10−15 s",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "s",
+        "value": 1.033e-12,
+        "verified_at": "2026-12-22"
+      },
+      "lmu": 0,
+      "ltau": 0,
+      "mass": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "mass_energy",
+        "display": "1869.66 MeV/c²",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Mesons: D±, \"Mass m\"",
+        "note": "",
+        "printed": "1869.66",
+        "quote": "Mass m = 1869.66 ± 0.05 MeV",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "MeV/c^2",
+        "value": 1869.66,
+        "verified_at": "2026-12-22"
+      },
+      "name": "Positive D meson",
+      "symbol": "D⁺"
+    },
+    {
+      "anti": {
+        "id": "anti-d0",
+        "name": "Neutral anti-D meson",
+        "symbol": "D̄⁰"
+      },
+      "baryon": 0,
+      "charge": 0,
+      "family": "charm",
+      "id": "d0",
+      "le": 0,
+      "lifetime": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "time",
+        "display": "410.3 × 10^-15 s",
+        "exp10": -15,
+        "locator": "PDG 2026 Summary Table, Mesons: D0, \"Mean life τ\"",
+        "note": "",
+        "printed": "410.3",
+        "quote": "Mean life τ = (410.3 ± 1.0) × 10−15 s",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "s",
+        "value": 4.103e-13,
+        "verified_at": "2026-12-22"
+      },
+      "lmu": 0,
+      "ltau": 0,
+      "mass": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "mass_energy",
+        "display": "1864.84 MeV/c²",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Mesons: D0, \"Mass m\"",
+        "note": "",
+        "printed": "1864.84",
+        "quote": "Mass m = 1864.84 ± 0.04 MeV",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "MeV/c^2",
+        "value": 1864.84,
+        "verified_at": "2026-12-22"
+      },
+      "name": "Neutral D meson",
+      "symbol": "D⁰"
+    },
+    {
+      "anti": {
+        "id": "anti-b0",
+        "name": "Neutral anti-B meson",
+        "symbol": "B̄⁰"
+      },
+      "baryon": 0,
+      "charge": 0,
+      "family": "bottom",
+      "id": "b0",
+      "le": 0,
+      "lifetime": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "time",
+        "display": "1.5113 × 10^-12 s",
+        "exp10": -12,
+        "locator": "PDG 2026 Summary Table, Mesons: B0, \"Mean life τ\"",
+        "note": "",
+        "printed": "1.5113",
+        "quote": "Mean life τ B 0 = (1.5113 ± 0.0027) × 10−12 s",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "s",
+        "value": 1.5113e-12,
+        "verified_at": "2026-12-22"
+      },
+      "lmu": 0,
+      "ltau": 0,
+      "mass": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "mass_energy",
+        "display": "5279.72 MeV/c²",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Mesons: B0, \"Mass m\"",
+        "note": "",
+        "printed": "5279.72",
+        "quote": "Mass m B 0 = 5279.72 ± 0.08 MeV",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "MeV/c^2",
+        "value": 5279.72,
+        "verified_at": "2026-12-22"
+      },
+      "name": "Neutral B meson",
+      "symbol": "B⁰"
+    },
+    {
+      "baryon": 0,
+      "charge": 0,
+      "family": "ccbar",
+      "id": "jpsi",
+      "le": 0,
+      "lmu": 0,
+      "ltau": 0,
+      "mass": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "mass_energy",
+        "display": "3096.900 MeV/c²",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Mesons: J/ψ(1S), \"Mass m\"",
+        "note": "",
+        "printed": "3096.900",
+        "quote": "Mass m = 3096.900 ± 0.006 MeV",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "MeV/c^2",
+        "value": 3096.9,
+        "verified_at": "2026-12-22"
+      },
+      "name": "J/psi",
+      "symbol": "J/ψ",
+      "width": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "92.6 keV",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Mesons: J/ψ(1S), \"Full width Γ\"",
+        "note": "",
+        "printed": "92.6",
+        "quote": "Full width Γ = 92.6 ± 1.7 keV (S = 1.1)",
+        "sources": [
+          "src:decay-check-pdg-2026-mesons"
+        ],
+        "unit": "keV",
+        "value": 92.6,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "anti": {
+        "id": "anti-p",
+        "name": "Antiproton",
+        "symbol": "p̄"
+      },
+      "baryon": 1,
+      "charge": 1,
+      "family": "nucleon",
+      "id": "p",
+      "le": 0,
+      "lmu": 0,
+      "ltau": 0,
+      "mass": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "mass_energy",
+        "display": "938.27208943 MeV/c²",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Baryons: p, \"Mass m\"",
+        "note": "",
+        "printed": "938.27208943",
+        "quote": "Mass m = 938.27208943 ± 0.00000029 MeV [a]",
+        "sources": [
+          "src:decay-check-pdg-2026-baryons"
+        ],
+        "unit": "MeV/c^2",
+        "value": 938.27208943,
+        "verified_at": "2026-12-22"
+      },
+      "name": "Proton",
+      "symbol": "p"
+    },
+    {
+      "anti": {
+        "id": "anti-n",
+        "name": "Antineutron",
+        "symbol": "n̄"
+      },
+      "baryon": 1,
+      "charge": 0,
+      "family": "nucleon",
+      "id": "n",
+      "le": 0,
+      "lifetime": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "time",
+        "display": "878.3 s",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Baryons: n, \"Mean life τ\"",
+        "note": "",
+        "printed": "878.3",
+        "quote": "Mean life τ = 878.3 ± 0.4 s (S = 1.8)",
+        "sources": [
+          "src:decay-check-pdg-2026-baryons"
+        ],
+        "unit": "s",
+        "value": 878.3,
+        "verified_at": "2026-12-22"
+      },
+      "lmu": 0,
+      "ltau": 0,
+      "mass": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "mass_energy",
+        "display": "939.5654219 MeV/c²",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Baryons: n, \"Mass m\"",
+        "note": "",
+        "printed": "939.5654219",
+        "quote": "Mass m = 939.5654219 ± 0.0000005 MeV [a]",
+        "sources": [
+          "src:decay-check-pdg-2026-baryons"
+        ],
+        "unit": "MeV/c^2",
+        "value": 939.5654219,
+        "verified_at": "2026-12-22"
+      },
+      "name": "Neutron",
+      "symbol": "n"
+    },
+    {
+      "anti": {
+        "id": "anti-lambda",
+        "name": "Antilambda",
+        "symbol": "Λ̄"
+      },
+      "baryon": 1,
+      "charge": 0,
+      "family": "lambda",
+      "id": "lambda",
+      "le": 0,
+      "lifetime": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "time",
+        "display": "2.617 × 10^-10 s",
+        "exp10": -10,
+        "locator": "PDG 2026 Summary Table, Baryons: Λ, \"Mean life τ\"",
+        "note": "",
+        "printed": "2.617",
+        "quote": "Mean life τ = (2.617 ± 0.010) × 10−10 s (S = 1.5)",
+        "sources": [
+          "src:decay-check-pdg-2026-baryons"
+        ],
+        "unit": "s",
+        "value": 2.617e-10,
+        "verified_at": "2026-12-22"
+      },
+      "lmu": 0,
+      "ltau": 0,
+      "mass": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "mass_energy",
+        "display": "1115.683 MeV/c²",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Baryons: Λ, \"Mass m\"",
+        "note": "",
+        "printed": "1115.683",
+        "quote": "Mass m = 1115.683 ± 0.006 MeV",
+        "sources": [
+          "src:decay-check-pdg-2026-baryons"
+        ],
+        "unit": "MeV/c^2",
+        "value": 1115.683,
+        "verified_at": "2026-12-22"
+      },
+      "name": "Lambda",
+      "symbol": "Λ"
+    },
+    {
+      "anti": {
+        "id": "anti-sigma-",
+        "name": "Anti-Sigma-minus",
+        "symbol": "Σ̄⁻"
+      },
+      "baryon": 1,
+      "charge": 1,
+      "family": "sigma",
+      "id": "sigma+",
+      "le": 0,
+      "lifetime": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "time",
+        "display": "0.8018 × 10^-10 s",
+        "exp10": -10,
+        "locator": "PDG 2026 Summary Table, Baryons: Σ+, \"Mean life τ\"",
+        "note": "",
+        "printed": "0.8018",
+        "quote": "Mean life τ = (0.8018 ± 0.0026) × 10−10 s",
+        "sources": [
+          "src:decay-check-pdg-2026-baryons"
+        ],
+        "unit": "s",
+        "value": 8.018e-11,
+        "verified_at": "2026-12-22"
+      },
+      "lmu": 0,
+      "ltau": 0,
+      "mass": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "mass_energy",
+        "display": "1189.37 MeV/c²",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Baryons: Σ+, \"Mass m\"",
+        "note": "",
+        "printed": "1189.37",
+        "quote": "Mass m = 1189.37 ± 0.07 MeV (S = 2.2)",
+        "sources": [
+          "src:decay-check-pdg-2026-baryons"
+        ],
+        "unit": "MeV/c^2",
+        "value": 1189.37,
+        "verified_at": "2026-12-22"
+      },
+      "name": "Positive Sigma",
+      "symbol": "Σ⁺"
+    },
+    {
+      "anti": {
+        "id": "anti-sigma+",
+        "name": "Anti-Sigma-plus",
+        "symbol": "Σ̄⁺"
+      },
+      "baryon": 1,
+      "charge": -1,
+      "family": "sigma",
+      "id": "sigma-",
+      "le": 0,
+      "lifetime": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "time",
+        "display": "1.479 × 10^-10 s",
+        "exp10": -10,
+        "locator": "PDG 2026 Summary Table, Baryons: Σ−, \"Mean life τ\"",
+        "note": "",
+        "printed": "1.479",
+        "quote": "Mean life τ = (1.479 ± 0.011) × 10−10 s (S = 1.3)",
+        "sources": [
+          "src:decay-check-pdg-2026-baryons"
+        ],
+        "unit": "s",
+        "value": 1.479e-10,
+        "verified_at": "2026-12-22"
+      },
+      "lmu": 0,
+      "ltau": 0,
+      "mass": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "mass_energy",
+        "display": "1197.449 MeV/c²",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Baryons: Σ−, \"Mass m\"",
+        "note": "",
+        "printed": "1197.449",
+        "quote": "Mass m = 1197.449 ± 0.029 MeV (S = 1.1)",
+        "sources": [
+          "src:decay-check-pdg-2026-baryons"
+        ],
+        "unit": "MeV/c^2",
+        "value": 1197.449,
+        "verified_at": "2026-12-22"
+      },
+      "name": "Negative Sigma",
+      "symbol": "Σ⁻"
+    },
+    {
+      "anti": {
+        "id": "anti-xi+",
+        "name": "Anti-Xi-plus",
+        "symbol": "Ξ̄⁺"
+      },
+      "baryon": 1,
+      "charge": -1,
+      "family": "xi",
+      "id": "xi-",
+      "le": 0,
+      "lifetime": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "time",
+        "display": "1.639 × 10^-10 s",
+        "exp10": -10,
+        "locator": "PDG 2026 Summary Table, Baryons: Ξ−, \"Mean life τ\"",
+        "note": "",
+        "printed": "1.639",
+        "quote": "Mean life τ = (1.639 ± 0.015) × 10−10 s",
+        "sources": [
+          "src:decay-check-pdg-2026-baryons"
+        ],
+        "unit": "s",
+        "value": 1.639e-10,
+        "verified_at": "2026-12-22"
+      },
+      "lmu": 0,
+      "ltau": 0,
+      "mass": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "mass_energy",
+        "display": "1321.71 MeV/c²",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Baryons: Ξ−, \"Mass m\"",
+        "note": "",
+        "printed": "1321.71",
+        "quote": "Mass m = 1321.71 ± 0.07 MeV",
+        "sources": [
+          "src:decay-check-pdg-2026-baryons"
+        ],
+        "unit": "MeV/c^2",
+        "value": 1321.71,
+        "verified_at": "2026-12-22"
+      },
+      "name": "Negative Xi",
+      "symbol": "Ξ⁻"
+    },
+    {
+      "anti": {
+        "id": "anti-omega+",
+        "name": "Anti-Omega-plus",
+        "symbol": "Ω̄⁺"
+      },
+      "baryon": 1,
+      "charge": -1,
+      "family": "omega",
+      "id": "omega-",
+      "le": 0,
+      "lifetime": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "time",
+        "display": "0.821 × 10^-10 s",
+        "exp10": -10,
+        "locator": "PDG 2026 Summary Table, Baryons: Ω−, \"Mean life τ\"",
+        "note": "",
+        "printed": "0.821",
+        "quote": "Mean life τ = (0.821 ± 0.011) × 10−10 s",
+        "sources": [
+          "src:decay-check-pdg-2026-baryons"
+        ],
+        "unit": "s",
+        "value": 8.21e-11,
+        "verified_at": "2026-12-22"
+      },
+      "lmu": 0,
+      "ltau": 0,
+      "mass": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "mass_energy",
+        "display": "1672.45 MeV/c²",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Baryons: Ω−, \"Mass m\"",
+        "note": "",
+        "printed": "1672.45",
+        "quote": "Mass m = 1672.45 ± 0.29 MeV",
+        "sources": [
+          "src:decay-check-pdg-2026-baryons"
+        ],
+        "unit": "MeV/c^2",
+        "value": 1672.45,
+        "verified_at": "2026-12-22"
+      },
+      "name": "Omega minus",
+      "symbol": "Ω⁻"
+    },
+    {
+      "anti": {
+        "id": "w-",
+        "name": "W minus boson",
+        "symbol": "W⁻"
+      },
+      "baryon": 0,
+      "broad": true,
+      "charge": 1,
+      "family": "boson",
+      "id": "w+",
+      "le": 0,
+      "lmu": 0,
+      "ltau": 0,
+      "mass": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "mass_energy",
+        "display": "80.3625 GeV/c²",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Gauge and Higgs bosons: W, \"Mass m\"",
+        "note": "",
+        "printed": "80.3625",
+        "quote": "\u000e m = 80.3625 ± 0.0077 GeV",
+        "sources": [
+          "src:decay-check-pdg-2026-gauge-higgs-bosons"
+        ],
+        "unit": "GeV/c^2",
+        "value": 80.3625,
+        "verified_at": "2026-12-22"
+      },
+      "name": "W plus boson",
+      "symbol": "W⁺",
+      "width": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "2.14 GeV",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Gauge and Higgs bosons: W, \"Full width Γ\"",
+        "note": "",
+        "printed": "2.14",
+        "quote": "Full width Γ = 2.14 ± 0.05 GeV (S = 1.7)",
+        "sources": [
+          "src:decay-check-pdg-2026-gauge-higgs-bosons"
+        ],
+        "unit": "GeV",
+        "value": 2.14,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "baryon": 0,
+      "broad": true,
+      "charge": 0,
+      "family": "boson",
+      "id": "z",
+      "le": 0,
+      "lmu": 0,
+      "ltau": 0,
+      "mass": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "mass_energy",
+        "display": "91.1879 GeV/c²",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Gauge and Higgs bosons: Z, \"Mass m\"",
+        "note": "",
+        "printed": "91.1879",
+        "quote": "Mass m = 91.1879 ± 0.0020 GeV [e]",
+        "sources": [
+          "src:decay-check-pdg-2026-gauge-higgs-bosons"
+        ],
+        "unit": "GeV/c^2",
+        "value": 91.1879,
+        "verified_at": "2026-12-22"
+      },
+      "name": "Z boson",
+      "symbol": "Z",
+      "width": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "2.4955 GeV",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Gauge and Higgs bosons: Z, \"Full width Γ\"",
+        "note": "",
+        "printed": "2.4955",
+        "quote": "\u0001 Γ = 2.4955 ± 0.0023 GeV",
+        "sources": [
+          "src:decay-check-pdg-2026-gauge-higgs-bosons"
+        ],
+        "unit": "GeV",
+        "value": 2.4955,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "baryon": 0,
+      "broad": true,
+      "charge": 0,
+      "family": "boson",
+      "id": "h",
+      "le": 0,
+      "lmu": 0,
+      "ltau": 0,
+      "mass": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "mass_energy",
+        "display": "125.13 GeV/c²",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Gauge and Higgs bosons: H, \"Mass m\"",
+        "note": "",
+        "printed": "125.13",
+        "quote": "Mass m = 125.13 ± 0.11 GeV (S = 1.5)",
+        "sources": [
+          "src:decay-check-pdg-2026-gauge-higgs-bosons"
+        ],
+        "unit": "GeV/c^2",
+        "value": 125.13,
+        "verified_at": "2026-12-22"
+      },
+      "name": "Higgs boson",
+      "symbol": "H",
+      "width": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "3.0 MeV",
+        "exp10": 0,
+        "locator": "PDG 2026 Summary Table, Gauge and Higgs bosons: H, \"Full width Γ\"",
+        "note": "",
+        "printed": "3.0",
+        "quote": "Full width Γ = 3.0 + 1.5",
+        "sources": [
+          "src:decay-check-pdg-2026-gauge-higgs-bosons"
+        ],
+        "unit": "MeV",
+        "value": 3.0,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
+  "published": {
+    "daughters": [
+      "pi+",
+      "pi-"
+    ],
+    "flight": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "≃ 0.6 cm",
+      "locator": "arXiv:1002.2572, the section on the inner radius of the inner tracker (the text at Figure 5)",
+      "note": "",
+      "quote": "units of KS lifetime (τS ≃ 0.6cm at a φ",
+      "sources": [
+        "src:colliders2-kloe2-inner-tracker-tdr-arxiv"
+      ],
+      "unit": "cm",
+      "value": 0.6,
+      "verified_at": "2026-12-22"
+    },
+    "momentum": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "momentum",
+      "display": "110 MeV/c",
+      "locator": "PDG 2026 Summary Table, Mesons: φ(1020) decay modes, column \"p\"",
+      "note": "",
+      "quote": "K 0L K 0S (33.6 ± 0.4 )% S=1.3 110",
+      "sources": [
+        "src:decay-check-pdg-2026-mesons"
+      ],
+      "unit": "MeV/c",
+      "value": 110.0,
+      "verified_at": "2026-12-22"
+    },
+    "parent": "ks"
+  },
+  "rules": {
+    "baryon": {
+      "locator": "PDG 2026 Summary Table, Baryons: Λ decay modes",
+      "quote": "Lepton (L) and/or Baryon (B) number violating decay modes",
+      "sources": [
+        "src:decay-check-pdg-2026-baryons"
+      ]
+    },
+    "charge": {
+      "locator": "PDG 2026 Summary Table, Baryons: n decay modes",
+      "quote": "Charge conservation (Q) violating mode",
+      "sources": [
+        "src:decay-check-pdg-2026-baryons"
+      ]
+    },
+    "lepton": {
+      "locator": "PDG 2026 Summary Table, Leptons: μ decay modes",
+      "quote": "Lepton Family number (LF ) violating modes",
+      "sources": [
+        "src:decay-check-pdg-2026-leptons"
+      ]
+    }
+  },
+  "schema": "hep-atlas/0.2",
+  "searches": [
+    {
+      "daughters": [
+        "e-",
+        "gamma"
+      ],
+      "limit": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "below 1.5 × 10^-13 (90% CL)",
+        "exp10": -13,
+        "locator": "PDG 2026 Summary Table, Leptons: decay modes, lepton family violating",
+        "note": "",
+        "printed": "1.5",
+        "quote": "e− γ LF < 1.5 × 10−13 90% 53",
+        "sources": [
+          "src:decay-check-pdg-2026-leptons"
+        ],
+        "unit": "",
+        "value": 1.5e-13,
+        "verified_at": "2026-12-22"
+      },
+      "parent": "mu-"
+    },
+    {
+      "daughters": [
+        "e-",
+        "e+",
+        "e-"
+      ],
+      "limit": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "below 1.0 × 10^-12 (90% CL)",
+        "exp10": -12,
+        "locator": "PDG 2026 Summary Table, Leptons: decay modes, lepton family violating",
+        "note": "",
+        "printed": "1.0",
+        "quote": "e− e+ e− LF < 1.0 × 10−12 90% 53",
+        "sources": [
+          "src:decay-check-pdg-2026-leptons"
+        ],
+        "unit": "",
+        "value": 1e-12,
+        "verified_at": "2026-12-22"
+      },
+      "parent": "mu-"
+    },
+    {
+      "daughters": [
+        "e-",
+        "gamma"
+      ],
+      "limit": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "below 3.3 × 10^-8 (90% CL)",
+        "exp10": -8,
+        "locator": "PDG 2026 Summary Table, Leptons: decay modes, lepton family violating",
+        "note": "",
+        "printed": "3.3",
+        "quote": "e− γ LF < 3.3 × 10−8 CL=90% 888",
+        "sources": [
+          "src:decay-check-pdg-2026-leptons"
+        ],
+        "unit": "",
+        "value": 3.3e-08,
+        "verified_at": "2026-12-22"
+      },
+      "parent": "tau-"
+    },
+    {
+      "daughters": [
+        "mu-",
+        "gamma"
+      ],
+      "limit": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "below 4.2 × 10^-8 (90% CL)",
+        "exp10": -8,
+        "locator": "PDG 2026 Summary Table, Leptons: decay modes, lepton family violating",
+        "note": "",
+        "printed": "4.2",
+        "quote": "µ− γ LF < 4.2 × 10−8 CL=90% 885",
+        "sources": [
+          "src:decay-check-pdg-2026-leptons"
+        ],
+        "unit": "",
+        "value": 4.2e-08,
+        "verified_at": "2026-12-22"
+      },
+      "parent": "tau-"
+    }
+  ],
+  "slug": "decay-check",
+  "type": "decay_facts"
+}
