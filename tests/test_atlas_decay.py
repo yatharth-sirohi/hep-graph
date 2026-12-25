@@ -161,6 +161,9 @@ def test_each_decay_breaks_exactly_the_laws_listed(out: dict) -> None:
     assert any("off-shell" in note for note in by[("h", "z z")]["notes"])
     assert not any("off-shell" in note for note in by[("p", "n e+ nu-e")]["notes"])
     assert any("at least two" in note for note in by[("p", "p")]["notes"])
+    # a photon has no rest frame: the page must not speak of it "at rest"
+    assert any("no rest frame" in note for note in by[("gamma", "e+ e-")]["notes"])
+    assert not any("at rest" in note for note in by[("gamma", "e+ e-")]["notes"])
 
 
 def test_antiparticles_mirror_their_particles(out: dict) -> None:
@@ -197,8 +200,8 @@ def test_the_printed_ctau(out: dict) -> None:
 def test_the_listed_line_says_what_the_table_prints(out: dict) -> None:
     lines = out["lines"]
     # H is printed as a plain fraction, not in per cent
-    assert "a fraction (2.50\u00b1 0.20) \u00d7 10\u207b\u00b3 of all decays" in lines["h"] and "%" not in lines["h"]
-    assert "(69.20\u00b1 0.05% of the time)" in lines["ks"] and "206 MeV/c for each product" in lines["ks"]
+    assert "a fraction (2.50 \u00b1 0.20) \u00d7 10\u207b\u00b3 of all decays" in lines["h"] and "%" not in lines["h"]
+    assert "(69.20 \u00b1 0.05% of the time)" in lines["ks"] and "206 MeV/c for each product" in lines["ks"]
     # three bodies: the table's p is the largest momentum of any product
     assert "as its charge conjugate" in lines["mu+"] and "at most 53 MeV/c" in lines["mu+"]
     assert "at most 1 MeV/c" in lines["n"]
@@ -224,6 +227,11 @@ def test_the_download_holds_inputs_outputs_and_sources(out: dict) -> None:
     by = {(r["kind"], r["quantity"]): r for r in body}
     assert by[("input", "momentum of the parent")]["value"] == "0.11"
     assert float(by[("output", "mean flight length")]["value"]) == pytest.approx(0.005934, rel=1e-3)
+    # everything the page works out is in the file, and so are the detector radii it draws
+    assert float(by[("output", "c tau")]["value"]) == pytest.approx(0.0268434, rel=1e-4)
+    assert float(by[("output", "beta")]["value"]) == pytest.approx(0.21585, rel=1e-4)
+    assert float(by[("output", "gamma")]["value"]) == pytest.approx(1.02414, rel=1e-4)
+    assert by[("published", "radius: KLOE drift chamber inner wall")]["value"] == "25"
     published = [r for r in body if r["kind"] == "published"]
     assert len(published) >= 10
     for row in published:
@@ -237,6 +245,10 @@ def test_every_value_is_sourced_and_the_quote_holds_the_printed_number() -> None
     reader = models._decay(FILE)
     assert reader.problems == []
     assert len(reader.sourced) > 80
+    for row in FILE["decays"]:                                     # the momentum is the last column printed
+        assert float(row["momentum"]["quote"].split()[-1]) == row["momentum"]["value"], row["parent"]
+    higgs = next(p for p in FILE["particles"] if p["id"] == "h")
+    assert "assumes equal" in higgs["width"]["quote"]              # not a direct measurement
     for _, node in reader.sourced:
         assert node["quote"].strip() and node["locator"].strip()
         assert all(source in SOURCES for source in node["sources"])

@@ -107,6 +107,7 @@ export function check(parts, parentId, daughterIds) {
   const broken = rows.filter((r) => !r.ok).map((r) => r.key);
   const notes = [];
   if (!several) notes.push('One product alone cannot take both the energy and the momentum of the parent: a decay needs at least two.');
+  else if (!parent.mass) notes.push('A massless particle has no rest frame and no mass to turn into products: this page counts every decay of one as forbidden. Neutrinos are taken as massless here.');
   else if (q <= 0) notes.push(`The products weigh ${q === 0 ? 'as much as' : `${energyText(-q)}/c\u00b2 more than`} the parent: at rest it has not the energy to make them, and no momentum changes that.`);
   if (q <= 0 && [parent, ...daughters].some((p) => p.broad)) {
     notes.push('W, Z and H live so briefly that their mass is not sharp. This check uses the listed (central) mass, so it misses decays through an \u201coff-shell\u201d boson lighter than that, such as H \u2192 Z Z*.');
@@ -142,8 +143,8 @@ export function findListed(rows, parts, parentId, daughterIds) {
 export function listedText(listed, parentId) {
   const printed = listed.fraction.trim().replace(/\s+/g, ' ');
   const share = printed.includes('%')
-    ? `${printed.replace(/[()]/g, '').replace(/%/, '').trim()}% of the time`
-    : `a fraction ${printed.replace(/\( /g, '(').replace(/10\u2212(\d+)/, (_m, exp) => powers(`10^-${exp}`))} of all decays`;
+    ? `${printed.replace(/[()]/g, '').replace(/%/, '').replace(/\s*±\s*/, ' ± ').trim()}% of the time`
+    : `a fraction ${printed.replace(/\( /g, '(').replace(/\s*±\s*/, ' ± ').replace(/10\u2212(\d+)/, (_m, exp) => powers(`10^-${exp}`))} of all decays`;
   const p = `${listed.momentum.value} MeV/c`;
   const momentum = listed.daughters.length === 2 ? `with a momentum of ${p} for each product` : `with at most ${p} of momentum for any one product`;
   return `The Particle Data Group lists this decay (${share}${listed.parent === parentId ? '' : ', as its charge conjugate'}), ${momentum}.`;
@@ -231,6 +232,7 @@ export function usedValues(data, parts, now) {
     add('published momentum of this parent (KLOE case)', data.published.momentum);
     add('published mean flight (KLOE case)', data.published.flight);
   }
+  for (const mark of data.landmarks) add(`radius: ${mark.label}`, mark.radius);
   for (const [law, node] of Object.entries(data.rules)) add(`conservation law: ${law}`, node);
   add(`family of ${parent.name}`, data.families[parent.family]);
   return out;
@@ -255,7 +257,9 @@ export function csvText(data, parts, now, sources, { link, accessed }) {
     rows.push(output('momentum of each product at rest', twoBodyMomentum(parent.mass, result.daughters[0].mass, result.daughters[1].mass), 'MeV/c'));
   }
   if (way) {
-    rows.push(output('beta gamma = p / (m c)', way.betaGamma), output('mean flight length', way.stable ? 'stable' : way.length, way.stable ? '' : 'm'),
+    rows.push(output('c tau', way.stable ? 'not known to decay' : way.ctau, way.stable ? '' : 'm'),
+      output('beta gamma = p / (m c)', way.betaGamma), output('beta', way.beta), output('gamma', way.gamma),
+      output('mean flight length', way.stable ? 'stable' : way.length, way.stable ? '' : 'm'),
       output('fraction still undecayed at the distance', surviving(now.d, way.length)));
   }
   for (const used of usedValues(data, parts, now)) {

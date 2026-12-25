@@ -14,7 +14,7 @@ import {
 
 const CSS_HREF = '/atlas/decay-check.css';
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const L = 52; const R = 14; const T = 62; const B = 48;
+const L = 52; const R = 14; const T = 72; const B = 48;
 
 const CASES = [
   { id: 'kaon', label: 'Kaon at the KLOE experiment (published)', published: true },
@@ -174,7 +174,7 @@ export async function mount(ctx) {
   const svg = s('svg', { class: 'dk-svg', role: 'img', 'aria-labelledby': 'dk-svg-title dk-svg-desc', 'data-export-figure': '' }, [title, desc, plot]);
 
   function drawFigure(result, way) {
-    const [W, H] = narrow.matches ? [360, 330] : [640, 360];
+    const [W, H] = narrow.matches ? [360, 340] : [640, 370];
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     const parent = result.parent;
     title.textContent = `${parent.name}: fraction still undecayed against distance`;
@@ -314,7 +314,7 @@ export async function mount(ctx) {
       listedLine.replaceChildren(result.allowed ? 'This page holds no published figure for this decay.' : '');
     }
 
-    ctauOut.textContent = parent.mass ? (way.stable ? 'not known to decay' : lengthText(way.ctau)) : 'massless';
+    ctauOut.textContent = parent.mass ? (way.stable ? 'not known to decay' : lengthText(way.ctau)) : parent.family === 'lepton' ? 'taken as massless' : 'massless';
     lengthOut.textContent = !way ? 'none' : way.stable ? 'no limit' : lengthText(way.length);
     lengthOut.dataset.metres = way ? String(way.length) : '';
     speedOut.textContent = !way ? 'the speed of light' : `\u03b2 = ${way.beta > 0.999 ? `1 \u2212 ${sig(1 / (way.gamma ** 2 * (1 + way.beta)), 2)}` : sig(way.beta)}, \u03b3 = ${sig(way.gamma)}`;
@@ -382,13 +382,15 @@ export async function mount(ctx) {
     ]),
     h('section', { class: 'dk-method' }, [
       h('p', { id: 'dk-formula' }, 'Allowed: each of charge, baryon number and the three lepton numbers adds up to the same before and after, and the parent weighs more than its products together (M > \u03a3m).'),
-      h('p', {}, 'Flight: L = (p / mc) c\u03c4, the momentum over the mass, times the distance light covers in one mean life. A fraction exp(\u2212d/L) is still there after a distance d. For a particle with a measured width \u0393 instead of a life, c\u03c4 = \u0127c / \u0393.'),
+      h('p', {}, 'Flight: L = (p / mc) c\u03c4, the momentum over the mass, times the distance light covers in one mean life. A fraction exp(\u2212d/L) is still there after a distance d. For a particle with a published width \u0393 instead of a life, c\u03c4 = \u0127c / \u0393.'),
       h('h2', {}, 'What this leaves out'),
       h('ul', { id: 'dk-left-out' }, [
         'Spin and angular momentum, parity, C parity and isospin: some decays that pass here are still forbidden by these.',
         'Strangeness, charm and beauty, and which force does the work. The weak force changes them; how often a decay happens depends on all of this.',
         'Neutrino masses are taken as zero, so a heavier neutrino decaying to a lighter one is not considered. Neutrino oscillation does not conserve the three lepton numbers separately.',
         'One mass for each particle: short-lived ones (W, Z, H, \u03c6) have a spread of masses, so a little below threshold is not quite impossible.',
+        'The particle is free. Inside a nucleus the binding energy enters the sum: there a proton can turn into a neutron (\u03b2\u207a decay), and a neutron can be stable.',
+        'The Higgs width is not a direct measurement: the published value assumes equal on-shell and off-shell couplings.',
         'The flight is a mean in empty space: no magnetic field, no energy loss, and no particle stopping or being captured in material.',
       ].map((words) => h('li', {}, words))),
     ]),
