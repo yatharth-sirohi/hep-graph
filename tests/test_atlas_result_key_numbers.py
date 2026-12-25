@@ -66,7 +66,8 @@ def _record(slug: str) -> dict:
 
 def _figures(text: str) -> set[str]:
     """The figures in a sentence, with powers of ten kept whole and unit powers (cm^2) left out."""
-    text = text.translate(str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻−", "0123456789--"))
+    text = re.sub("[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+", lambda m: "^" + m[0].translate(str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-")), text)
+    text = text.replace("−", "-")
     text = text.replace("{", "").replace("}", "").replace("$", "")
     text = re.sub(r"(?<=\d)[ ,](?=\d{3}\b)", "", text)
     text = re.sub(r"(?<=cm)\s?\^?-?[23]\b|(?<=m)[23]\b|(?<=GeV)\s?\^?-1\b|(?<=[cm])\^[23]\b|/c\^?2\b|keV-1|kg-1|d-1", "", text)
