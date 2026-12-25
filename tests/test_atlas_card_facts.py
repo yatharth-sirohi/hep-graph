@@ -485,7 +485,7 @@ def test_a_limit_result_never_shows_a_bare_number(cards, everything):
             assert fact is None or "threshold" in fact["note"], (rid, fact)
             continue
         says = re.search(r"[<>≤≥]|\bexclu|\b(upper|lower) (limit|bound)", display)
-        if not says or (fact and fact["label"] not in BOUND_LABELS):
+        if not says or not fact or fact["label"] not in BOUND_LABELS:  # too long a wording drops off the card
             bare.append((rid, display, fact and fact["label"]))
     assert seen > 60 and not bare, bare
 
