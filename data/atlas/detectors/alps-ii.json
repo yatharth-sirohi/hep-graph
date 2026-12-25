@@ -65,10 +65,28 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:axions-alps-ii-desy-cryoplatform",
+    "src:axions-alps-ii-dipole-straightening-2020",
     "src:axions-alps-ii-inspire-experiment",
-    "src:axions-alps-ii-official-site"
+    "src:axions-alps-ii-official-site",
+    "src:axions-alps-ii-tdr-2013"
   ],
-  "specs": {},
+  "specs": {
+    "length": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "about 250 m",
+      "locator": "arXiv:1302.5647, section on the site for ALPS-IIc",
+      "note": "Whole set-up as designed with 2 x 12 dipoles, including cleanrooms and laser huts.",
+      "quote": "such a setup requires a total length of about 250 m including the space for the cleanrooms and laser huts.",
+      "sources": [
+        "src:axions-alps-ii-tdr-2013"
+      ],
+      "unit": "m",
+      "value": 250,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "upgrade",
   "subsystems": [],
   "summary": {
