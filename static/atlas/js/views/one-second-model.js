@@ -173,6 +173,9 @@ export function fmt(n) {
 }
 const trim = (n) => Number(n.toPrecision(3)).toLocaleString('en-US');
 
+/** `1 bunch`, `2,500 bunches`. */
+export const count = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
+
 /** Seconds in the unit that suits them. */
 export function fmtTime(t) {
   const [k, unit] = t >= 1 ? [1, 's'] : t >= 1e-3 ? [1e3, 'ms'] : t >= 1e-6 ? [1e6, 'µs'] : [1e9, 'ns'];
@@ -190,6 +193,7 @@ const NAMES = {
   pileup: 'Collisions per bunch crossing (pile-up)', pileup_highest: 'Pile-up of one Run 3 fill, the highest the page’s sources report', atlas_crossing_rate: 'Bunch crossing rate quoted by ATLAS',
   atlas_l1: 'ATLAS first-level trigger rate', atlas_hlt: 'ATLAS rate kept (high-level trigger)',
   cms_l1: 'CMS first-level trigger rate', cms_hlt: 'CMS rate kept (high-level trigger)',
+  cms_scouting: 'CMS reduced “scouting” events, not counted as kept',
 };
 export const factName = (key) => NAMES[key] || key;
 

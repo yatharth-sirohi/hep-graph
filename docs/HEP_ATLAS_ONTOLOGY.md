@@ -988,7 +988,8 @@ layer stops at the two inner end-cap wheels. The named layer must be mirrored
 `facts` the page computes from (circumference, beam energy, speed of light,
 proton rest energy, bunches, protons per bunch, bunch spacing, pile-up (expected
 and the highest reported), the
-first- and high-level trigger rates of ATLAS and CMS, and the published turns
+first- and high-level trigger rates of ATLAS and CMS, the rate of CMS's reduced
+"scouting" events, which the page does not count as kept, and the published turns
 and collisions per second the page reproduces). Each is a sourced value with a
 quote and a locator; `models.py` checks it with the layer models' rules. It is
 not a detector model.

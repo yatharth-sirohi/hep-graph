@@ -60,6 +60,8 @@ const ROUTE = '/atlas/view/one-second';
     assert.match(await page.locator('#os-check').innerText(), /11,245\. Published: 11 245 turns per second/);
     assert.match(await page.locator('#os-fig-live').textContent(), /one second here = 11,1\d\d real ns/);
     assert.equal(await param(page, 'os2'), null);
+    // CMS's scouting data is six times what is counted as kept: the page has to say it is left out.
+    assert.match(await page.locator('.os-left').innerText(), /CMS also stores about 30 kHz of “scouting” events/);
   });
 
   await record('keyboard only: the stops, the slider, the experiment, bunches and pile-up', async (open) => {
@@ -108,7 +110,7 @@ const ROUTE = '/atlas/view/one-second';
     assert.match(csv, /# Link: \S+\/atlas\/view\/one-second\?os2=kept&os4=60/);
     assert.match(csv, /\r\ninput,pileup,Collisions per bunch crossing,60,/);
     assert.match(csv, /\r\ncomputed,window_kept,Events kept in the window,1,/);
-    assert.equal(csv.split('\r\n').filter((line) => line.startsWith('published,')).length, 16);
+    assert.equal(csv.split('\r\n').filter((line) => line.startsWith('published,')).length, 17);
     const [bib] = await Promise.all([page.waitForEvent('download'), page.locator('#os-bib').click()]);
     assert.match(fs.readFileSync(await bib.path(), 'utf8'), /eprint = \{2305\.16623\}/);
   });

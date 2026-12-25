@@ -10,7 +10,7 @@ import { accessDate, downloadFile, fileName } from '../research/files.js';
 import { pathLength, pointAt, ringPath, toMetres } from './ride-model.js';
 import {
   EXPERIMENTS, PILEUP_MAX, PILEUP_MIN, SCREEN_SECONDS, SLIDER_STEPS, STOPS,
-  bibtexText, citationText, csvText, defaults, factName, fmt, fmtTime, inWindow, logToSlider, machine, oneIn,
+  bibtexText, citationText, count, csvText, defaults, factName, fmt, fmtTime, inWindow, logToSlider, machine, oneIn,
   published, rates, settings, sliderToLog, sourceIds, warnings,
 } from './one-second-model.js';
 
@@ -122,7 +122,7 @@ export async function mount(ctx) {
 
   host.setTitle('One second at the LHC');
   host.setSubtitle(h('span', { class: 'os-badge', id: 'os-badge' },
-    'Illustration: slowed down, and each dot stands for many bunches. The numbers are published ones.'));
+    'Illustration: slowed down, and each dot stands for many bunches. The numbers are worked out from published ones.'));
 
   const sourceLink = (id) => (sources[id]?.url
     ? h('a', { href: sources[id].url, target: '_blank', rel: 'noopener noreferrer' }, sources[id].title) : null);
@@ -203,7 +203,7 @@ export async function mount(ctx) {
       body.append(s('text', { class: 'os-small', x: cx, y: cy - 8, 'text-anchor': 'middle' }, fast ? `${fmt(w.turns)} turns:` : `LHC, ${fmt(p.circumference / 1000)} km`),
         s('text', { class: 'os-small', x: cx, y: cy + 10, 'text-anchor': 'middle' }, fast ? 'too fast to draw' : `${fmt(w.turns)} turn${w.turns === 1 ? '' : 's'}`),
         s('text', { class: 'os-small', x: cx, y: 390, 'text-anchor': 'middle' }, fast ? 'the whole ring is lit' : now.bunches > DOTS ? `${DOTS} dots per beam stand for ${fmt(now.bunches)} bunches`
-          : `one dot for each of the ${now.bunches} bunches of each beam`));
+          : `one dot for each bunch: ${now.bunches} per beam`));
 
       // ---- what fits: a close-up of one crossing, or a square for every crossing
       const panel = s('g', { transform: narrow.matches ? 'translate(0 380)' : 'translate(380 0)' });
@@ -234,7 +234,7 @@ export async function mount(ctx) {
         }
         near = { a: bunch(0), b: bunch(1), marks, mid };
         panel.append(marks,
-          s('text', { class: 'os-small', x: mid[0], y: Y + 230, 'text-anchor': 'middle' }, `${fmt(now.pileup)} collisions in this crossing (the crosses)`),
+          s('text', { class: 'os-small', x: mid[0], y: Y + 230, 'text-anchor': 'middle' }, `${count(now.pileup, 'collision', 'collisions')} in this crossing (the crosses)`),
           s('text', { class: 'os-small', x: mid[0], y: Y + 250, 'text-anchor': 'middle' }, `${fmt(p.protons)} protons in each bunch`),
           s('text', { class: 'os-small', x: mid[0], y: Y + 270, 'text-anchor': 'middle' }, 'sizes and places are made up'));
       } else {
@@ -322,7 +322,7 @@ export async function mount(ctx) {
         + `In one second it does this ${fmt(m.turns)} times. In this one turn, bunches cross ${fmt(w.crossings)} times at ${exp}.`;
     }
     if (now.window === 'crossing') {
-      return `${fmtTime(w.seconds)}: the time from one bunch to the next. A proton moves ${fmt(w.metres)} m. One crossing holds on average ${fmt(now.pileup)} proton\u2013proton collisions. `
+      return `${fmtTime(w.seconds)}: the time from one bunch to the next. A proton moves ${fmt(w.metres)} m. One crossing holds on average ${count(now.pileup, 'proton\u2013proton collision', 'proton\u2013proton collisions')}. `
         + `Because of the gaps in the beam, only ${fmt(r.crossing * w.seconds)} crossings happen in an average ${fmtTime(w.seconds)}. ${exp} keeps one crossing in ${fmt(n.kept)}.`;
     }
     if (now.window === 'kept') {
@@ -339,7 +339,7 @@ export async function mount(ctx) {
     const n = oneIn(p, now);
     headline.textContent = words();
     second.textContent = `One whole second: ${fmt(r.turns)} turns, ${fmt(r.crossing)} bunch crossings, ${fmt(r.collision)} collisions. `
-      + `${EXPERIMENTS[now.exp]}\u2019s first level passes ${fmt(r.l1)} and it keeps ${fmt(r.hlt)}: one crossing in ${fmt(n.kept)}. The rest are gone for good.`;
+      + `${EXPERIMENTS[now.exp]}\u2019s first level passes ${fmt(r.l1)} and it keeps ${fmt(r.hlt)}: one crossing in ${fmt(n.kept)}. No full record of the rest is stored.`;
     warn.replaceChildren(...warnings(p, now).map((text) => h('li', {}, text)));
     warn.hidden = !warn.children.length;
     counts.replaceChildren(...[
@@ -411,7 +411,9 @@ export async function mount(ctx) {
       'Every count is an average. Real crossings come in trains with gaps between them, and the number of collisions varies from one crossing to the next.',
       'Every bunch is taken to meet a bunch of the other beam at the experiment. In a real filling scheme somewhat fewer do.',
       'The bunches, their protons and the pile-up fall during a fill. The values here are round or start-of-fill ones.',
-      'The trigger rates are typical ones for Run 3 and do not change with your bunches or pile-up. CMS\u2019s figure counts all full events written out, some of them processed only later; both experiments also record small extra streams not counted here.',
+      'The trigger rates are typical ones for Run 3 and do not change with your bunches or pile-up. CMS\u2019s figure counts all full events written out, some of them processed only later.',
+      `CMS also stores ${data.facts.cms_scouting.display} of \u201cscouting\u201d events, not counted here as kept: only what the trigger itself reconstructed is saved, not the raw data.`,
+      `The pile-up starts at the ${fmt(p.pileup)} that ATLAS expected, for CMS too.`,
       'A kept event is the whole record of one crossing, with all its collisions, not one collision.',
       'The drawing: dots are not single bunches, the two beams are drawn on one line, the close-up is not to scale, and which squares are marked is made up.',
       'These are the machine\u2019s figures for Run 3, which ended in 2026.',
@@ -472,13 +474,13 @@ export async function mount(ctx) {
     for (const [i, key] of Object.keys(STOPS).entries()) stopButtons[i].setAttribute('aria-pressed', String(now.window === key));
     windowRow.input.value = String(logToSlider(p, Math.log10(w.seconds)));
     windowRow.value.textContent = fmtTime(w.seconds);
-    windowRow.input.setAttribute('aria-valuetext', `${fmtTime(w.seconds)}: ${fmt(w.turns)} turns, ${fmt(w.crossings)} crossings`);
+    windowRow.input.setAttribute('aria-valuetext', `${fmtTime(w.seconds)}: ${count(w.turns, 'turn', 'turns')}, ${fmt(w.crossings)} crossings`);
     bunchRow.input.value = String(now.bunches);
-    bunchRow.value.textContent = `${fmt(now.bunches)} bunches`;
-    bunchRow.input.setAttribute('aria-valuetext', `${fmt(now.bunches)} bunches in each beam`);
+    bunchRow.value.textContent = count(now.bunches, 'bunch', 'bunches');
+    bunchRow.input.setAttribute('aria-valuetext', `${count(now.bunches, 'bunch', 'bunches')} in each beam`);
     pileRow.input.value = String(now.pileup);
-    pileRow.value.textContent = `${fmt(now.pileup)} collisions`;
-    pileRow.input.setAttribute('aria-valuetext', `${fmt(now.pileup)} collisions per crossing`);
+    pileRow.value.textContent = count(now.pileup, 'collision', 'collisions');
+    pileRow.input.setAttribute('aria-valuetext', `${count(now.pileup, 'collision', 'collisions')} per crossing`);
     experiment.value = now.exp;
     host.exportChanged();
   }
