@@ -112,3 +112,9 @@ def test_the_model_against_hand_worked_and_published_values():
     run = subprocess.run([node, "--test", str(ROOT / "tests" / "half_life_to_mass_model.test.mjs")],
                          capture_output=True, text=True, timeout=120)
     assert run.returncode == 0, run.stdout + run.stderr
+
+
+def test_the_model_page_does_not_take_it_for_a_detector():
+    loader = (ROOT / "static" / "atlas" / "js" / "loader.js").read_text(encoding="utf-8")
+    refused = loader.split("export async function getModel(slug)")[1].split(".includes(slug)")[0]
+    assert "'half-life-to-mass'" in refused
