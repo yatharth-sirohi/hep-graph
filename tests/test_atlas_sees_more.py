@@ -217,7 +217,7 @@ def test_every_sourced_number_is_in_a_short_quote_of_a_source_its_model_cites():
         "lhcb": ["4 Tm", "6 GeV/c", "1– 60 GeV/c"],
         "nova-far-detector": ["896 planes", "384", "15.5 m", "59.8 m", "3.9 cm", "6.6 cm", "2 × 10−3 GeV/cm"],
         "lz": ["494", "5.3 phe/keV", "800 µs", "∼820"],
-        "juno": ["1785", "17596", "212.9", "2.2-MeV"],
+        "juno": ["1785", "17596", "25587", "35.4 m", "212.9", "2.2-MeV"],
         "pierre-auger-observatory": ["1660", "1500 m", "1.90", "1.025", "3 × 1018"],
     }
     for slug in SLUGS:
