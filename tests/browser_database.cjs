@@ -80,6 +80,7 @@ async function main() {
       await page.locator(".brand").click();
       assert.equal(await page.locator("#connections").isVisible(), true, tab);
       assert.equal(await page.locator(`#${tab}`).isVisible(), false, tab);
+      await page.waitForFunction(() => window.scrollY === 0);
     }
     assert.deepEqual(errors, []);
 
