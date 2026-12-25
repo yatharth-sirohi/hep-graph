@@ -1,0 +1,92 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "D"
+  },
+  "experiment_ids": [
+    "experiment:organ"
+  ],
+  "id": "detector:organ",
+  "intervals": [
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "first results 2017; later phases reported",
+      "locator": "arXiv:1706.00209, abstract",
+      "note": "The start is the date of the first results; no source consulted gives an end.",
+      "quote": "We present first results and future plans for the Oscillating Resonant Group AxioN (ORGAN) experiment",
+      "sources": [
+        "src:plots-organ-2017"
+      ],
+      "start": "2017",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {},
+  "name": "ORGAN haloscope",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "locator": "arXiv:2203.12152, introduction",
+      "note": "The dates are those of the experiment's reported runs.",
+      "quote": "The Oscillating Resonant Group AxioN Experiment (ORGAN) is a microwave cavity haloscope hosted at the University of Western Australia (UWA)",
+      "role": "main",
+      "site_id": "site:uwa-crawley-campus",
+      "sources": [
+        "src:plots-organ-2022"
+      ],
+      "start": "2017",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:plots-organ-2017",
+    "src:plots-organ-2022"
+  ],
+  "specs": {
+    "magnetic_field": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "magnetic_field",
+      "display": "14 T",
+      "locator": "arXiv:1706.00209, introduction",
+      "note": "The planned magnet; the pathfinding run of 2017 used a 7 T one.",
+      "quote": "The experiment will employ a 14 T superconducting magnet",
+      "sources": [
+        "src:plots-organ-2017"
+      ],
+      "unit": "T",
+      "value": 14,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "status": "active",
+  "subsystems": [],
+  "summary": {
+    "plain": "Thin metal cavities in a strong magnet that listen for axions at higher frequencies than most searches reach.",
+    "technical": "Microwave cavity haloscope for 15 to 50 GHz with a 14 T superconducting magnet."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "arXiv:2203.12152, introduction",
+    "note": "",
+    "quote": "The Oscillating Resonant Group AxioN Experiment (ORGAN) is a microwave cavity haloscope",
+    "sources": [
+      "src:plots-organ-2022"
+    ],
+    "value": "Microwave cavity haloscope",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "haloscope",
+  "technology_classes": [
+    "haloscope"
+  ],
+  "type": "detector"
+}

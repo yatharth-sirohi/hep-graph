@@ -1,0 +1,108 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "D"
+  },
+  "experiment_ids": [
+    "experiment:cupid-mo"
+  ],
+  "id": "detector:cupid-mo",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": "2020",
+      "kind": "lifecycle",
+      "label": "data of the final analysis",
+      "locator": "arXiv:2202.08716, section 3",
+      "note": "The month of the start is from the first result, arXiv:2011.13243: \"between March 2019 and April 2020\".",
+      "quote": "acquired from early 2019 through mid-2020 (481 days in total)",
+      "sources": [
+        "src:plots-cupid-mo-2022",
+        "src:plots-cupid-mo-2020"
+      ],
+      "start": "2019-03",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "approximate",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "data taking over",
+      "locator": "arXiv:2202.08716, section 3",
+      "note": "The end of the data of the final results; no source consulted gives the last day.",
+      "quote": "acquired from early 2019 through mid-2020 (481 days in total)",
+      "sources": [
+        "src:plots-cupid-mo-2022"
+      ],
+      "start": "2020",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {},
+  "name": "CUPID-Mo detector",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": "2020",
+      "locator": "arXiv:2011.13243, abstract",
+      "note": "The dates are those of the experiment's reported runs.",
+      "quote": "The CUPID-Mo experiment at the Laboratoire Souterrain de Modane (France) is a demonstrator for CUPID",
+      "role": "main",
+      "site_id": "site:lsm-frejus",
+      "sources": [
+        "src:plots-cupid-mo-2020"
+      ],
+      "start": "2019-03",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:plots-cupid-mo-2020",
+    "src:plots-cupid-mo-2022"
+  ],
+  "specs": {
+    "isotope_mass": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "mass",
+      "display": "2.258 kg",
+      "locator": "arXiv:2011.13243, detector section",
+      "note": "Molybdenum-100 in the twenty crystals.",
+      "quote": "A total of twenty cylindrical ∼ 210 g crystals are stacked into 5 towers which results in a 100 Mo mass of (2.258 ± 0.005) kg",
+      "sources": [
+        "src:plots-cupid-mo-2020"
+      ],
+      "unit": "kg",
+      "value": 2.258,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "status": "completed",
+  "subsystems": [],
+  "summary": {
+    "plain": "Twenty small crystals in five towers, cooled almost to absolute zero under the Alps, that test the crystals of a much larger detector.",
+    "technical": "Twenty enriched Li2(100)MoO4 cylinders of about 210 g in five towers, with germanium light detectors, at Modane."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "arXiv:2011.13243, detector section",
+    "note": "",
+    "quote": "A total of twenty cylindrical ∼ 210 g crystals are stacked into 5 towers",
+    "sources": [
+      "src:plots-cupid-mo-2020"
+    ],
+    "value": "Scintillating lithium molybdate crystals read as bolometers",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "cryogenic_bolometer",
+  "technology_classes": [
+    "cryogenic_bolometer"
+  ],
+  "type": "detector"
+}

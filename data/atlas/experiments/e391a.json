@@ -63,7 +63,26 @@
       "verified_at": "2026-12-22"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Main calorimeter crystals",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "count",
+        "display": "496",
+        "locator": "arXiv:0911.4789, section on the CsI calorimeter",
+        "note": "Caesium iodide, 7 × 7 × 30 cm³ each.",
+        "quote": "the calorimeter was made of 496 undoped CsI crystals",
+        "sources": [
+          "src:plots-e391a-2009"
+        ],
+        "unit": "",
+        "value": 496,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "rare_kaon",
   "lineage": [],
   "links": {
@@ -94,6 +113,17 @@
   "summary": {
     "plain": "E391a, at the KEK laboratory in Japan, was the first experiment built only to look for a very rare decay of a neutral kaon into a pion and two neutrinos.",
     "technical": "First dedicated search for KL to pi0 nu nubar, at the KEK 12 GeV proton synchrotron; the first step towards KOTO."
+  },
+  "team": {
+    "confidence": "verified",
+    "locator": "arXiv:0911.4789, author list",
+    "note": "",
+    "quote": "(E391a collaboration) 1 Department of Physics, Pusan National University, Busan 609-735, Republic of Korea 2 Department of Physics, Saga University, Saga 840-8502, Japan 3 Laboratory of Nuclear Problems, Joint Institute for Nuclear Research, Dubna, Moscow Region 141980, Russia",
+    "sources": [
+      "src:plots-e391a-2009"
+    ],
+    "value": "The E391a collaboration, with groups from Japan, Korea, Russia and elsewhere.",
+    "verified_at": "2026-12-22"
   },
   "topic_ids": [
     "topic:rare-kaon-physics",

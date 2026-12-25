@@ -1,0 +1,108 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "D"
+  },
+  "experiment_ids": [
+    "experiment:tokyo-axion-helioscope"
+  ],
+  "id": "detector:tokyo-axion-helioscope",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": "2008-04",
+      "kind": "lifecycle",
+      "label": "solar axion searches from December 1997; last run reported to April 2008",
+      "locator": "arXiv:hep-ex/9805026, section III",
+      "note": "The end is the last run a source consulted reports, arXiv:0806.2230, section 3: \"From December 2007 through April 2008\".",
+      "quote": "We have performed a search for solar axions from 26th till 31st December 1997",
+      "sources": [
+        "src:plots-sumico-1998",
+        "src:plots-sumico-2008"
+      ],
+      "start": "1997-12",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "no later run reported",
+      "locator": "arXiv:0806.2230, section 3",
+      "note": "No source consulted states that the programme ended.",
+      "quote": "From December 2007 through April 2008, a measurement employing dispersion-matching gas was performed",
+      "sources": [
+        "src:plots-sumico-2008"
+      ],
+      "start": "2008-04",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {},
+  "name": "Tokyo axion helioscope",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": "2008-04",
+      "locator": "arXiv:hep-ex/9805026, affiliations",
+      "note": "From the authors' address; no source read names the building.",
+      "quote": "Department of Physics, School of Science, University of Tokyo, 7-3-1 Hongo, Bunkyo-ku, Tokyo 113-0033, Japan",
+      "role": "main",
+      "site_id": "site:university-of-tokyo-hongo-campus",
+      "sources": [
+        "src:plots-sumico-1998"
+      ],
+      "start": "1997-12",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:plots-sumico-1998",
+    "src:plots-sumico-2008"
+  ],
+  "specs": {
+    "magnetic_field": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "magnetic_field",
+      "display": "4 T",
+      "locator": "arXiv:0806.2230, abstract",
+      "note": "",
+      "quote": "an axion helioscope which is equipped with a 2.3m-long 4T superconducting magnet",
+      "sources": [
+        "src:plots-sumico-2008"
+      ],
+      "unit": "T",
+      "value": 4,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "status": "completed",
+  "subsystems": [],
+  "summary": {
+    "plain": "A magnet on a telescope mount that follows the Sun and waits for axions from its core to turn into X-rays.",
+    "technical": "2.3 m long, 4 T superconducting magnet with a gas container for mass matching and PIN-photodiode X-ray detectors on a sun-tracking mount."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "arXiv:0806.2230, abstract",
+    "note": "",
+    "quote": "an axion helioscope which is equipped with a 2.3m-long 4T superconducting magnet, a gas container to hold dispersion-matching gas, PIN-photodiode X-ray detectors, and a telescope mount mechanism to track the sun",
+    "sources": [
+      "src:plots-sumico-2008"
+    ],
+    "value": "Superconducting magnet that follows the Sun, with X-ray detectors",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "helioscope",
+  "technology_classes": [
+    "helioscope"
+  ],
+  "type": "detector"
+}
