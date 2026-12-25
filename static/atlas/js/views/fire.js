@@ -102,6 +102,9 @@ export async function mount(ctx) {
     lastTrack: () => tracks.at(-1),
   });
   const { form, clearButton } = controls;
+  const others = eligible.length < 2 ? Object.entries(index.models)
+    .filter(([, row]) => row.level === 'layered' && !row.fire.ok && /collider|forward/.test(row.template))
+    .map(([, row]) => h('p', { class: 'm3-note' }, `${row.name} is not offered here. ${row.fire.reason}`)) : [];
 
   // ------------------------------------------------------------------ words
   const latest = h('div', { class: 'fp-latest' });

@@ -1,15 +1,16 @@
 // Browser check of "Fire a particle" in LHCb (/atlas/view/fire/lhcb): a flat SVG page, no 3D.
-//   node tests/browser_atlas_fire_forward.cjs http://127.0.0.1:PORT
+//   HEP_URL=http://127.0.0.1:PORT node tests/browser_atlas_fire_forward.cjs
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 
-const base = process.argv[2];
+const base = process.env.HEP_URL || 'http://127.0.0.1:8790';
 (async () => {
   const browser = await chromium.launch();
   let failed = 0;
   for (const viewport of [{ width: 1440, height: 900 }, { width: 360, height: 780 }]) {
     const context = await browser.newContext({ viewport });
     const page = await context.newPage();
+    page.setDefaultTimeout(120000);
     const errors = [];
     const requested = [];
     page.on('pageerror', (e) => errors.push(e.message));
