@@ -126,7 +126,12 @@ def test_every_layered_model_is_found_as_inside_and_out(out, built):
 def test_a_detector_and_its_experiments_link_to_its_model(out, built):
     models = built["models/index.json"]["models"]
     detectors = built["atlas.json"]["detectors"]
+    # ATLAS and CMS also link to "One second at the LHC", after their model.
+    second = ("detector:atlas", "detector:cms")
     for ident, links in out["links"]["detector"].items():
+        if ident in second:
+            assert (links[-1]["slug"], links[-1]["title"]) == ("one-second", "One second at the LHC"), ident
+            links = links[:-1]
         slug = ident.split(":")[1]
         if slug not in models:
             assert links == [], ident
@@ -136,6 +141,8 @@ def test_a_detector_and_its_experiments_link_to_its_model(out, built):
     for ident, links in out["links"]["experiment"].items():
         expected = {f"model/{d.split(':')[1]}" for d, row in detectors.items()
                     if ident in (row.get("experiment_ids") or []) and d.split(":")[1] in models}
+        if any(ident in (detectors[d].get("experiment_ids") or []) for d in second):
+            expected.add("one-second")
         assert {x["slug"] for x in links} == expected, ident
 
 
@@ -148,4 +155,5 @@ def test_sites_accelerators_and_beamlines_link_to_their_rides(out):
         assert site.get("muon_flux") and site.get("depth_mwe") and site.get("depth"), ident
     ridden = {ident for ident, links in out["links"]["accelerator"].items() if links}
     assert ridden == {f"accelerator:{name}" for name in ("linac4", "psb", "ps", "sps", "lhc")}
+    assert [x["slug"] for x in out["links"]["accelerator"]["accelerator:lhc"]] == ["ride/lhc", "one-second"]
     assert [x["slug"] for x in out["links"]["beamline"]["beamline:lbnf"]] == ["ride/lbnf"]

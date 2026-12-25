@@ -149,7 +149,7 @@ export function warnings(p, s) {
   if (r.crossing < r.l1Published) {
     out.push('With so few bunches there are fewer crossings than the first trigger level can accept, so it is shown taking all of them. A real trigger menu would be changed to suit.');
   }
-  if (s.bunches > p.bunches * 1.2) {
+  if (s.bunches > p.bunches * 1.1) {
     out.push(`More than about ${fmt(p.bunches)} bunches is beyond what the page's source gives for the LHC. ${fmt(m.slots)} is every ${fmt(p.spacing * 1e9)} ns place in the ring with no gaps; the real filling needs gaps.`);
   }
   if (s.pileup > 61) {
@@ -225,7 +225,8 @@ export function csvRows(p, facts, s, sources) {
     ['window_l1', 'Events past the first trigger level in the window', w.l1, ''],
     ['window_kept', 'Events kept in the window', w.kept, ''],
     ['slowed', 'Times slower on screen', w.slow, ''],
-  ].map(([key, name, value, unit]) => ['computed', key, name, value, unit, '', '', '', '']);
+    // Twelve figures: more would be rounding noise (0.9999999999999999 kept events).
+  ].map(([key, name, value, unit]) => ['computed', key, name, Number(Number(value).toPrecision(12)), unit, '', '', '', '']);
   const values = Object.entries(facts).map(([key, fact]) => {
     const source = sources[fact.sources[0]];
     return ['published', key, factName(key), fact.value, fact.unit, fact.sources[0], paperOf(source), fact.quote, fact.locator];
