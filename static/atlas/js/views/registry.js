@@ -242,6 +242,18 @@ export const VIEWS = {
       subtitle: 'Made-up events fill a histogram until the bump appears',
     }],
   },
+  // ---- the 1987 supernova, neutrino by neutrino: /atlas/view/supernova-1987a (views/supernova-1987a.js)
+  'supernova-1987a': {
+    title: 'The 1987 supernova, neutrino by neutrino',
+    load: () => import('./supernova-1987a.js'),
+    pageTitle: (arg) => (arg ? null : 'The 1987 supernova, neutrino by neutrino'),
+    readsYear: false,
+    searchEntries: () => [{
+      type: 'view', id: 'view:supernova-1987a', name: 'The 1987 supernova, neutrino by neutrino',
+      aliases: ['SN 1987A', 'supernova 1987A', 'neutrino mass from a supernova'],
+      subtitle: 'Play back the burst; give the neutrino a mass',
+    }],
+  },
   // ---- ride the beam (ride.js): a proton through CERN's chain (`ride/lhc`), or a neutrino
   // through the Earth (`ride/<beamline>[~<row>]`).
   ride: {
