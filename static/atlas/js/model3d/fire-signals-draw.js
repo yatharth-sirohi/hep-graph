@@ -94,7 +94,8 @@ const PICTURES = {
     p.rect(190, 18, 260, 12, { fill: p.c.text, 'fill-opacity': lit ? 0.9 : 0.12 });
     p.text(460, 29, 'Top Tracker');
     p.circle(320, 168, 105, { fill: p.c.text, 'fill-opacity': 0.06, stroke: p.c.text });
-    p.text(320, 85, 'liquid scintillator', { 'text-anchor': 'middle' });
+    // A crossing muon runs through the top of the sphere, so its name moves out of the way.
+    p.text(lit ? 325 : 320, lit ? 205 : 85, 'liquid scintillator', { 'text-anchor': lit ? 'end' : 'middle' });
     const r = 10 + 7 * amount(record, ev.energy);
     const flash = (x, y, radius, label) => {
       p.circle(x, y, radius, { 'fill-opacity': 0.25, stroke: p.c.text, class: 'fs-flash' });
@@ -131,7 +132,7 @@ const PICTURES = {
     p.rect(20, 56, 600, 288);
     p.text(20, 46, 'Liquid argon, seen from the side');
     p.circle(x0, y, 4);
-    p.text(x0 + 6, y + 56, 'starts here', { 'text-anchor': 'middle' });
+    p.text(x0 + 6, y + (ev.drawing === 'two-gap-showers' ? 110 : 56), 'starts here', { 'text-anchor': 'middle' });
     const reach = (2 + n * 0.6) * scale;
     const converted = (angle) => {
       const gx = x0 + Math.cos(angle) * ev.gap * scale;
@@ -192,7 +193,7 @@ const PICTURES = {
   'two-phase': function twoPhase(p, record, ev) {
     p.rect(40, 50, 220, 280);
     p.line(40, 90, 260, 90, { 'stroke-dasharray': '6 4' });
-    p.text(82, 78, 'xenon gas', { 'text-anchor': 'middle' });
+    p.text(150, 32, 'xenon gas on top', { 'text-anchor': 'middle' }); // clear of the S2 flash
     p.text(150, 318, 'liquid xenon', { 'text-anchor': 'middle' });
     for (let x = 52; x < 256; x += 20) {
       p.circle(x, 58, 5, { 'fill-opacity': 0.4 });
@@ -206,7 +207,8 @@ const PICTURES = {
     p.circle(150, 210, size, { class: 'fs-flash' });
     p.text(150 + size + 6, 214, 'S1: light');
     p.line(150, 200 - size, 150, 98, { 'stroke-dasharray': '3 4', class: 'fs-drift' });
-    p.text(144, 155, 'electrons rise', { 'text-anchor': 'end' });
+    p.text(142, 145, 'electrons', { 'text-anchor': 'end' });
+    p.text(142, 167, 'rise', { 'text-anchor': 'end' });
     p.circle(150, 88, size * (ev.drawing === 's1s2-electron' ? 2.2 : 1.3), { 'fill-opacity': 0.5, stroke: p.c.text });
     p.text(196, 108, 'S2');
     if (tagged) {
