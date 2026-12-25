@@ -1,0 +1,81 @@
+{
+  "configuration": {
+    "sources": [
+      "src:newage-3d-vector-2023"
+    ],
+    "text": "NEWAGE-0.3b'', the chamber used for the results published in 2023."
+  },
+  "detector_id": "detector:newage",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the detection volume"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "31 cm",
+          "locator": "arXiv:2301.04779, Sec. 2.1",
+          "note": "Detection volume, in the order printed.",
+          "quote": "The detection volume was 31 × 31× 41 cm3 in size and was filled with low-pressure gas of CF4",
+          "sources": [
+            "src:newage-3d-vector-2023"
+          ],
+          "unit": "cm",
+          "value": 31,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "41 cm",
+          "locator": "arXiv:2301.04779, Sec. 2.1",
+          "note": "Detection volume, in the order printed.",
+          "quote": "The detection volume was 31 × 31× 41 cm3 in size and was filled with low-pressure gas of CF4",
+          "sources": [
+            "src:newage-3d-vector-2023"
+          ],
+          "unit": "cm",
+          "value": 41,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "31 cm",
+          "locator": "arXiv:2301.04779, Sec. 2.1",
+          "note": "Detection volume, in the order printed.",
+          "quote": "The detection volume was 31 × 31× 41 cm3 in size and was filled with low-pressure gas of CF4",
+          "sources": [
+            "src:newage-3d-vector-2023"
+          ],
+          "unit": "cm",
+          "value": 31,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "detection-volume",
+      "name": "Gas detection volume",
+      "role": "target_volume",
+      "shape": "box",
+      "what": "Low-pressure CF4 gas in which a struck nucleus leaves a short track that is recorded in three dimensions."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Readout plane, gas vessel and shielding",
+      "reason": "This outline shows the gas detection volume only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "newage",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

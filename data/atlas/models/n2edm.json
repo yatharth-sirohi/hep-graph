@@ -1,0 +1,85 @@
+{
+  "configuration": {
+    "sources": [
+      "src:precision-2-n2edm-design-arxiv-2101-08730"
+    ],
+    "text": "The magnetically shielded room of n2EDM, as described in the 2021 design paper."
+  },
+  "detector_id": "detector:n2edm",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the shielded room"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.8 m",
+          "locator": "arXiv:2101.08730, section on the magnetically shielded room",
+          "note": "Outer height of the room.",
+          "quote": "The overall outer dimensions are given by a footprint of about 5.2 m × 5.2 m, as indicated in Fig. 19, and a height of 4.8 m.",
+          "sources": [
+            "src:precision-2-n2edm-design-arxiv-2101-08730"
+          ],
+          "unit": "m",
+          "value": 4.8,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5.2 m",
+          "locator": "arXiv:2101.08730, section on the magnetically shielded room",
+          "note": "Outer footprint of the room.",
+          "quote": "The overall outer dimensions are given by a footprint of about 5.2 m × 5.2 m, as indicated in Fig. 19, and a height of 4.8 m.",
+          "sources": [
+            "src:precision-2-n2edm-design-arxiv-2101-08730"
+          ],
+          "unit": "m",
+          "value": 5.2,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "5.2 m",
+          "locator": "arXiv:2101.08730, section on the magnetically shielded room",
+          "note": "Outer footprint of the room.",
+          "quote": "The overall outer dimensions are given by a footprint of about 5.2 m × 5.2 m, as indicated in Fig. 19, and a height of 4.8 m.",
+          "sources": [
+            "src:precision-2-n2edm-design-arxiv-2101-08730"
+          ],
+          "unit": "m",
+          "value": 5.2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "shielded-room",
+      "name": "Magnetically shielded room",
+      "role": "shielding",
+      "shape": "box",
+      "what": "A cube-shaped room of mu-metal and aluminium walls that keeps outside magnetic and radio-frequency fields away from the neutrons."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Neutron storage chambers and vacuum vessel",
+      "reason": "They sit inside the room; this outline shows the room only."
+    },
+    {
+      "name": "Active compensation coils",
+      "reason": "They surround the room on their own frame; this outline shows the room only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "n2edm",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}
