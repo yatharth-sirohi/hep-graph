@@ -1,0 +1,348 @@
+{
+  "audience": "First-year physics students; no particle physics needed.",
+  "estimated_minutes": 8,
+  "id": "tour:why-go-underground",
+  "name": "Why go underground?",
+  "notes": [
+    "Depths, fluxes and limits are those of the site, detector and result records."
+  ],
+  "order": 10,
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:lz-official-site",
+    "src:lz-official-site-press",
+    "src:lz-prl-ws2024-2025",
+    "src:shaft-ride-pdg-2022-cosmic-rays"
+  ],
+  "steps": [
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "At sea level, muons are the most numerous charged particles",
+          "locator": "PDG 2022, section 30.3.1",
+          "quote": "Muons are the most numerous charged particles at sea level",
+          "sources": [
+            "src:shaft-ride-pdg-2022-cosmic-rays"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "About 1 crosses each square centimetre of a flat surface every minute",
+          "locator": "PDG 2022, section 30.3.1",
+          "quote": "Experimentalists are familiar with this number in the form I ≈ 1 cm−2 min−1 for horizontal detectors.",
+          "sources": [
+            "src:shaft-ride-pdg-2022-cosmic-rays"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "surface",
+      "text": "At sea level, muons are the most numerous charged particles. About 1 crosses each square centimetre of a flat surface every minute.",
+      "title": "Muons never stop arriving",
+      "view": {
+        "arg": "snolab-underground-lab",
+        "name": "shaft"
+      }
+    },
+    {
+      "claims": [
+        {
+          "covers": "the count of muons through your hand fall",
+          "field": "muon_flux",
+          "ref": "site:snolab-underground-lab"
+        },
+        {
+          "covers": "equals about 6000 m of water",
+          "field": "depth_mwe",
+          "ref": "site:snolab-underground-lab"
+        }
+      ],
+      "id": "ride",
+      "text": "Ride down to SNOLAB and watch the count of muons through your hand fall. The rock overhead there equals about 6000 m of water.",
+      "title": "Rock takes them out",
+      "view": {
+        "arg": "snolab-underground-lab",
+        "name": "shaft"
+      }
+    },
+    {
+      "claims": [
+        {
+          "covers": "Each mark is a laboratory: rock above across, muon flux up",
+          "field": "muon_flux",
+          "ref": "site:snolab-underground-lab"
+        },
+        {
+          "covers": "under the equivalent of 2070 m of water",
+          "field": "depth_mwe",
+          "ref": "site:soudan-minos-far-detector"
+        },
+        {
+          "covers": "records far more muons than SNOLAB",
+          "field": "muon_flux",
+          "ref": "site:soudan-minos-far-detector"
+        }
+      ],
+      "id": "compare",
+      "question": {
+        "answer": "About 500 times, from the two recorded fluxes, although the rock is only about three times deeper. Soudan counts muons above 1 GeV, so take the ratio as rough.",
+        "calculation": [
+          {
+            "field": "muon_flux",
+            "name": "soudan",
+            "ref": "site:soudan-minos-far-detector",
+            "unit": "cm^-2 s^-1"
+          },
+          {
+            "field": "muon_flux",
+            "name": "snolab",
+            "ref": "site:snolab-underground-lab",
+            "unit": "cm^-2 s^-1"
+          },
+          {
+            "digits": 1,
+            "expression": "soudan / snolab",
+            "name": "ratio",
+            "unit": "",
+            "value": 500
+          }
+        ],
+        "claims": [
+          {
+            "covers": "6000 m",
+            "field": "depth_mwe",
+            "in": "prompt",
+            "ref": "site:snolab-underground-lab"
+          },
+          {
+            "covers": "2070",
+            "field": "depth_mwe",
+            "in": "prompt",
+            "ref": "site:soudan-minos-far-detector"
+          },
+          {
+            "covers": "from the two recorded fluxes",
+            "field": "muon_flux",
+            "in": "answer",
+            "ref": "site:snolab-underground-lab"
+          },
+          {
+            "covers": "the rock is only about three times deeper",
+            "field": "depth_mwe",
+            "in": "answer",
+            "ref": "site:snolab-underground-lab"
+          },
+          {
+            "covers": "Soudan counts muons above 1 GeV",
+            "field": "muon_flux",
+            "in": "answer",
+            "ref": "site:soudan-minos-far-detector"
+          }
+        ],
+        "prompt": "SNOLAB has the equivalent of 6000 m of water overhead, Soudan 2070. Roughly how many times smaller is the muon flux at SNOLAB?"
+      },
+      "text": "Each mark is a laboratory: rock above across, muon flux up. Soudan, under the equivalent of 2070 m of water, records far more muons than SNOLAB.",
+      "title": "Deeper is quieter",
+      "view": {
+        "arg": "",
+        "name": "underground"
+      }
+    },
+    {
+      "camera": {
+        "altitude": 0.3,
+        "lat": 36.43,
+        "lng": 137.31
+      },
+      "claims": [
+        {
+          "covers": "holds 50,000 tonnes of water",
+          "field": "specs.total_mass",
+          "ref": "detector:super-kamiokande"
+        },
+        {
+          "covers": "under 1000 m of rock",
+          "field": "depth",
+          "ref": "site:kamioka-mozumi-mine-super-kamiokande"
+        },
+        {
+          "covers": "In 1998",
+          "field": "date",
+          "ref": "result:sk-atmospheric-oscillation-evidence-1998"
+        },
+        {
+          "covers": "evidence that neutrinos made in the atmosphere oscillate",
+          "field": "claim",
+          "ref": "result:sk-atmospheric-oscillation-evidence-1998"
+        }
+      ],
+      "id": "super-k",
+      "select": "result:sk-atmospheric-oscillation-evidence-1998",
+      "text": "Super-Kamiokande holds 50,000 tonnes of water under 1000 m of rock. In 1998 it reported evidence that neutrinos made in the atmosphere oscillate.",
+      "title": "Water under a mountain"
+    },
+    {
+      "camera": {
+        "altitude": 1.2,
+        "lat": -85,
+        "lng": 0
+      },
+      "claims": [
+        {
+          "covers": "Rock is not the only cover",
+          "field": "specs.depth_min",
+          "ref": "detector:icecube"
+        },
+        {
+          "covers": "IceCube hangs its sensors between 1,450 m",
+          "field": "specs.depth_min",
+          "ref": "detector:icecube"
+        },
+        {
+          "covers": "and 2,450 m deep in the ice",
+          "field": "specs.depth_max",
+          "ref": "detector:icecube"
+        }
+      ],
+      "id": "ice",
+      "select": "detector:icecube",
+      "text": "Rock is not the only cover. At the South Pole, IceCube hangs its sensors between 1,450 m and 2,450 m deep in the ice.",
+      "title": "Or deep in ice"
+    },
+    {
+      "camera": {
+        "altitude": 0.3,
+        "lat": 44.353,
+        "lng": -103.751
+      },
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "LZ is located at the 4850-foot level of an underground facility in South Dakota",
+          "locator": "lz.lbl.gov, About LZ",
+          "quote": "LZ is located at the 4850-foot level of the Sanford Underground Research Facility (SURF) in Lead, South Dakota.",
+          "sources": [
+            "src:lz-official-site"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "covers": "7 active tonnes of liquid xenon",
+          "field": "specs.active_mass",
+          "ref": "detector:lz"
+        }
+      ],
+      "id": "xenon",
+      "select": "experiment:lz",
+      "text": "LZ is located at the 4850-foot level of an underground facility in South Dakota. It watches 7 active tonnes of liquid xenon for dark matter.",
+      "title": "A quiet tank for dark matter"
+    },
+    {
+      "claims": [
+        {
+          "covers": "LZ reported results from 4.2 tonne-years of exposure",
+          "field": "claim",
+          "ref": "result:lz-ws2024-wimp-search-2024"
+        },
+        {
+          "covers": "This plot sets its limits on dark matter particles beside those of XENONnT and PandaX-4T",
+          "field": "claim",
+          "ref": "result:pandax-4t-wimp-search-run0-run1-2024"
+        }
+      ],
+      "id": "limits",
+      "question": {
+        "answer": "No: LZ excluded cross sections above 2.2 × 10⁻⁴⁸ cm² at that mass, at 90% confidence. Only points below the curve are still allowed by it.",
+        "claims": [
+          {
+            "confidence": "verified",
+            "covers": "at 40 GeV/c²",
+            "in": "prompt",
+            "locator": "arXiv:2410.17036, abstract",
+            "quote": "The strongest SI exclusion set is $2.2\\times10^{-48}$ cm$^{2}$ at the 90% confidence level and the best SI median sensitivity achieved is $5.1\\times10^{-48}$ cm$^{2}$, both for a mass of 40 GeV/$c^2$.",
+            "sources": [
+              "src:lz-prl-ws2024-2025"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "LZ’s 2024 result",
+            "in": "prompt",
+            "locator": "arXiv:2410.17036, title; lz.lbl.gov news",
+            "quote": "26 August, 2024 – LZ has released results from a new combined exposure of 280 days",
+            "sources": [
+              "src:lz-official-site-press"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "covers": "No: LZ excluded cross sections above 2.2 × 10⁻⁴⁸ cm² at that mass, at 90% confidence",
+            "field": "key_value",
+            "in": "answer",
+            "ref": "result:lz-ws2024-wimp-search-2024"
+          },
+          {
+            "confidence": "verified",
+            "covers": "Only points below the curve are still allowed by it",
+            "in": "answer",
+            "locator": "arXiv:2410.17036, abstract",
+            "quote": "The strongest SI exclusion set is $2.2\\times10^{-48}$ cm$^{2}$ at the 90% confidence level and the best SI median sensitivity achieved is $5.1\\times10^{-48}$ cm$^{2}$, both for a mass of 40 GeV/$c^2$.",
+            "sources": [
+              "src:lz-prl-ws2024-2025"
+            ],
+            "verified_at": "2026-12-22"
+          }
+        ],
+        "prompt": "A limit on this plot is a curve. Does a point above the LZ curve, at 40 GeV/c², survive LZ’s 2024 result?"
+      },
+      "text": "LZ reported results from 4.2 tonne-years of exposure. This plot sets its limits on dark matter particles beside those of XENONnT and PandaX-4T.",
+      "title": "What the quiet buys",
+      "view": {
+        "arg": "wimp-si",
+        "name": "plot"
+      }
+    },
+    {
+      "claims": [
+        {
+          "covers": "Underground detectors also wait for protons to decay",
+          "field": "claim",
+          "ref": "result:soudan-2-nucleon-decay-lepton-k0-limits-1999"
+        },
+        {
+          "covers": "reported lower limits on how long a proton lives",
+          "field": "claim",
+          "ref": "result:soudan-2-nucleon-decay-lepton-k0-limits-1999"
+        }
+      ],
+      "id": "proton",
+      "text": "Underground detectors also wait for protons to decay. One in the Soudan mine reported lower limits on how long a proton lives.",
+      "title": "Waiting for a proton to die",
+      "view": {
+        "arg": "proton-decay/e-pi0",
+        "name": "plot"
+      }
+    },
+    {
+      "claims": [
+        {
+          "covers": "Now ride down to Gran Sasso, where the rock overhead equals 3800 m of water",
+          "field": "depth_mwe",
+          "ref": "site:lngs-hall-a"
+        }
+      ],
+      "id": "explore",
+      "text": "Now ride down to Gran Sasso, where the rock overhead equals 3800 m of water, then pick another laboratory and compare.",
+      "title": "Ride another shaft",
+      "view": {
+        "arg": "lngs-hall-a",
+        "name": "shaft"
+      }
+    }
+  ],
+  "summary": "Ride down under the rock and see what the quiet lets physicists look for.",
+  "type": "tour"
+}

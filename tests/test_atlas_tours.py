@@ -22,7 +22,8 @@ LAUNCH = {
     'going-underground-dark-matter', 'neutrino-beams-through-the-earth',
     'how-a-collider-complex-works', 'cms-from-the-inside-out',
 }
-WALK_IN = {'higgs-mass', 'what-stops-a-particle'}  # they visit a plot and an activity
+WALK_IN = {'higgs-mass', 'what-stops-a-particle',  # they visit a plot and an activity
+           'why-go-underground', 'from-a-person-to-the-planet'}
 BUILD_DATE = '2026-10-26'
 
 
@@ -57,6 +58,18 @@ def test_every_tour_has_steps_questions_and_a_view_where_promised(atlas) -> None
     assert [s['view'] for s in beams['steps'] if s.get('view')] == [
         {'name': 'beam-section', 'arg': slug}
         for slug in ('kek-neutrino', 'cngs', 'numi', 'j-parc-neutrino', 'lbnf')]
+
+
+def test_the_two_walk_in_tours_open_the_pages_they_talk_about(atlas) -> None:
+    def views(slug):
+        return [(s['view']['name'], s['view']['arg']) for s in atlas.get(f'tour:{slug}')['steps'] if s.get('view')]
+
+    assert views('why-go-underground') == [
+        ('shaft', 'snolab-underground-lab'), ('shaft', 'snolab-underground-lab'), ('underground', ''),
+        ('plot', 'wimp-si'), ('plot', 'proton-decay/e-pi0'), ('shaft', 'lngs-hall-a')]
+    assert views('from-a-person-to-the-planet') == [
+        ('powers', ''), ('detector-scale', ''), ('room', 'cms,atlas'), ('ride', 'lhc'),
+        ('ride', 'j-parc-neutrino'), ('beam-section', 'lbnf'), ('powers', '')]
 
 
 def test_gargamelle_is_in_the_atlas_to_the_mandatory_bar(atlas) -> None:
@@ -164,7 +177,8 @@ def test_the_bundle_resolves_every_reference_and_links_every_step(atlas) -> None
     assert [tid.split(':', 1)[1] for tid in bundle['order']] == [
         'neutrino-oscillation-story', 'w-and-z-at-cern', 'higgs-hunt',
         'going-underground-dark-matter', 'neutrino-beams-through-the-earth', 'how-a-collider-complex-works',
-        'higgs-mass', 'what-stops-a-particle', 'cms-from-the-inside-out']
+        'higgs-mass', 'what-stops-a-particle', 'cms-from-the-inside-out',
+        'why-go-underground', 'from-a-person-to-the-planet']
     for tour in bundle['tours'].values():
         assert tour['sources'] and tour['estimated_minutes']
         for step in tour['steps']:
