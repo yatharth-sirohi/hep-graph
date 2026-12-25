@@ -1,0 +1,41 @@
+{
+  "date": "1990-08-15",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevD.42.1297, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1990,8,15]]",
+  "experiment_id": null,
+  "experiment_name": "University of Florida axion search",
+  "label": "University of Florida cavity (1990)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevD.42.1297",
+    "journal": "Physical Review D 42 1297-1300 (1990)",
+    "title": "Results from a search for cosmic axions"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "g",
+      "kind": "bound",
+      "locator": "Particle Data Group, listing for axions (2025), Search for Relic Invisible Axions; ",
+      "panel": "main",
+      "quote": "HAGMANN <2 × 10−41 90 CNTR m 0 = (5.4–5.9)10−6 eV",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "why_not": "The Particle Data Group listing gives its limit only as the coupling over the mass, squared, times the dark matter density, not as a coupling."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Florida 1990",
+  "slug": "florida-1990-axion",
+  "sources": [
+    "src:plots-pdg-2025-axions"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

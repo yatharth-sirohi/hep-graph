@@ -1,0 +1,41 @@
+{
+  "date": "1989-11-15",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevD.40.3153, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1989,11,15]]",
+  "experiment_id": null,
+  "experiment_name": "Rochester–Brookhaven–Fermilab",
+  "label": "Rochester–Brookhaven–Fermilab cavities (1989)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevD.40.3153",
+    "journal": "Physical Review D 40 3153-3167 (1989)",
+    "title": "Results of a laboratory search for cosmic axions and other weakly coupled light particles"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "low",
+      "kind": "bound",
+      "locator": "Particle Data Group, listing for axions (2025), Search for Relic Invisible Axions; ",
+      "panel": "main",
+      "quote": "WUENSCH <6.3 × 10−42 95 89 CNTR m 0 = (4.5–10.2)10−6 eV",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "why_not": "The Particle Data Group listing gives its limit only as the coupling over the mass, squared, times the dark matter density, not as a coupling."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "RBF 1989",
+  "slug": "rochester-brookhaven-fermilab-1989-axion",
+  "sources": [
+    "src:plots-pdg-2025-axions"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

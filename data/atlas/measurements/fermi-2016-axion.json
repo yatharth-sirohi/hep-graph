@@ -1,0 +1,64 @@
+{
+  "date": "2016-03-22",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1603.06978, submission history",
+  "date_quote": "Submitted on 22 Mar 2016 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Fermi-LAT",
+  "label": "Fermi-LAT spectrum of NGC 1275 (2016)",
+  "paper": {
+    "arxiv": "1603.06978",
+    "doi": "10.1103/PhysRevLett.116.161101",
+    "journal": "Phys. Rev. Lett. 116, 161101 (2016)",
+    "title": "Search for Spectral Irregularities due to Photon-Axionlike-Particle Oscillations With the Fermi Large Area Telescope"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "0.5",
+        "5"
+      ],
+      "as_written_y": "5\\times10^{-12}",
+      "confidence": "verified",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-09
+          },
+          "rule": "scale"
+        }
+      },
+      "definition": "Depends on the magnetic field of the galaxy cluster",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:1603.06978, abstract",
+      "panel": "main",
+      "quote": "exclude couplings above $5\\times10^{-12}\\,\\mathrm{GeV}^{-1}$ for ALP masses $0.5 \\lesssim m_a \\lesssim 5$ neV at 95% confidence",
+      "series": "astro",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        5e-10,
+        5e-09
+      ],
+      "y": 5e-12
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Fermi 2016",
+  "slug": "fermi-2016-axion",
+  "sources": [
+    "src:plots-fermi-2016"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

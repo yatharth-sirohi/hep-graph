@@ -1,0 +1,56 @@
+{
+  "date": "2021-09-07",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2109.03261, submission history",
+  "date_quote": "Submitted on 7 Sep 2021 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Chandra H1821+643",
+  "label": "Chandra X-rays from the quasar H1821+643 (2021)",
+  "paper": {
+    "arxiv": "2109.03261",
+    "doi": "10.1093/mnras/stab3464",
+    "journal": null,
+    "title": "New constraints on light Axion-Like Particles using Chandra Transmission Grating Spectroscopy of the powerful cluster-hosted quasar H1821+643"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        null,
+        "10^{-12}"
+      ],
+      "as_written_y": "6.3 \\times 10^{-13}",
+      "confidence": "verified",
+      "definition": "Holds for most masses; depends on the cluster's magnetic field",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "99.7% CL",
+        "method": null,
+        "value": 0.997
+      },
+      "locator": "arXiv:2109.03261, abstract",
+      "panel": "main",
+      "quote": "At $99.7\\%$ credibility and taking $\\beta = 100$, we exclude all couplings $g_\\mathrm{a\\gamma} > 6.3 \\times 10^{-13} \\ {\\mathrm{GeV}}^{-1}$ for most ALP masses $< 10^{-12} \\ \\mathrm{eV}$",
+      "series": "astro",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        null,
+        1e-12
+      ],
+      "y": 6.3e-13
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Chandra H1821 2021",
+  "slug": "chandra-h1821-2021-axion",
+  "sources": [
+    "src:plots-chandra-h1821-2021"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

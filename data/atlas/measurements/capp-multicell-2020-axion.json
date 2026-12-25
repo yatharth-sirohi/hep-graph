@@ -1,0 +1,41 @@
+{
+  "date": "2020-08-24",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2008.10141, submission history",
+  "date_quote": "Submitted on 24 Aug 2020 (v1)",
+  "experiment_id": null,
+  "experiment_name": "CAPP-MC",
+  "label": "CAPP multiple-cell cavity (2020)",
+  "paper": {
+    "arxiv": "2008.10141",
+    "doi": "10.1103/PhysRevLett.125.221302",
+    "journal": null,
+    "title": "Search for invisible axion dark matter with a multiple-cell haloscope"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "g",
+      "kind": "bound",
+      "locator": "arXiv:2008.10141, abstract",
+      "panel": "main",
+      "quote": "Searches with a double-cell cavity superseded previous reports for the axion-photon coupling over the mass range between 13.0 and 13.9$\\,\\mu$eV",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "why_not": "Searches 13.0 to 13.9 µeV but states its coupling limit only in figures."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CAPP cells 2020",
+  "slug": "capp-multicell-2020-axion",
+  "sources": [
+    "src:plots-capp-multicell-2020"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

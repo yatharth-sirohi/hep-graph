@@ -1,0 +1,57 @@
+{
+  "date": "2011-06-20",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1106.3919, submission history",
+  "date_quote": "Submitted on 20 Jun 2011 (v1)",
+  "experiment_id": "experiment:cast",
+  "experiment_name": null,
+  "label": "CAST with helium-3 gas (2011)",
+  "paper": {
+    "arxiv": "1106.3919",
+    "doi": "10.1103/PhysRevLett.107.261302",
+    "journal": "Phys. Rev. Lett. 107 (2011) 261302",
+    "title": "CAST search for sub-eV mass solar axions with 3He buffer gas"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "0.39",
+        "0.64"
+      ],
+      "as_written_y": "2.3 x 10^{-10}",
+      "channel": "helium-3 low",
+      "confidence": "verified",
+      "definition": "Typical value; it varies with the gas pressure",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:1106.3919, abstract",
+      "panel": "main",
+      "quote": "we have scanned the axion mass range 0.39 eV < m_a < 0.64 eV. From the absence of excess X-rays when the magnet was pointing to the Sun we set a typical upper limit on the axion-photon coupling of g_ag < 2.3 x 10^{-10} GeV^{-1} at 95% CL",
+      "series": "solar",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        0.39,
+        0.64
+      ],
+      "y": 2.3e-10
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CAST He-3 2011",
+  "slug": "cast-2011-axion",
+  "sources": [
+    "src:plots-cast-2011"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

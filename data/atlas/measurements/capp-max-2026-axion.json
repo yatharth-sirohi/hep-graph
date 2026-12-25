@@ -1,0 +1,41 @@
+{
+  "date": "2026-02-05",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2602.05388, submission history",
+  "date_quote": "Submitted on 5 Feb 2026 (v1)",
+  "experiment_id": null,
+  "experiment_name": "CAPP-MAX",
+  "label": "CAPP's main axion experiment, completed band (2026)",
+  "paper": {
+    "arxiv": "2602.05388",
+    "doi": "10.1103/2sn2-h97m",
+    "journal": null,
+    "title": "Extended Haloscope Search and Exclusion of a Candidate Signal near 1.036 GHz"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "g",
+      "kind": "bound",
+      "locator": "arXiv:2602.05388, text with Fig. 5",
+      "panel": "main",
+      "quote": "upper portion of this range achieved sensitivity approaching the DFSZ benchmark, while the lower portion reached sensitivity at the KSVZ level",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "why_not": "Says only that the lower part of its range reaches the KSVZ line and the upper part comes close to DFSZ, with no mass where one ends."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CAPP-MAX 2026",
+  "slug": "capp-max-2026-axion",
+  "sources": [
+    "src:plots-capp-max-2026"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

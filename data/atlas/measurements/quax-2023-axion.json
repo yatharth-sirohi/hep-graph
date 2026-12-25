@@ -1,0 +1,72 @@
+{
+  "date": "2023-04-15",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2304.07505, submission history",
+  "date_quote": "Submitted on 15 Apr 2023",
+  "experiment_id": null,
+  "experiment_name": "QUAX",
+  "label": "QUAX-aγ with a travelling-wave amplifier (2023)",
+  "paper": {
+    "arxiv": "2304.07505",
+    "doi": "10.1103/PhysRevD.108.062005",
+    "journal": "Phys. Rev. D 108, 062005 (2023)",
+    "title": "Search for galactic axions with a traveling wave parametric amplifier"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "42.8178",
+        "42.8190"
+      ],
+      "as_written_y": "1.2",
+      "confidence": "derived",
+      "conversion": {
+        "x": {
+          "inputs": {
+            "factor": 1e-06
+          },
+          "rule": "scale"
+        },
+        "y": {
+          "inputs": {
+            "line": "qcd-axion-2015-coupling#ksvz",
+            "mass": 4.2819e-05
+          },
+          "rule": "ksvz-multiple"
+        }
+      },
+      "definition": "Best value in the range; all of dark matter is axions",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:2304.07505, section III",
+      "note": "The paper's smallest limit is 1.2 times the KSVZ coupling; parts of the range are weaker. Drawn at the model line for 42.8190 µeV. The 90% single-sided level is in the caption of its Fig. 7.",
+      "panel": "main",
+      "quote": "42.8178 − 42.8190 µeV are reported in Figure 7 ... that is 1.2 times larger respect to the benchmark KSVZ axion models",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        4.28178e-05,
+        4.2819e-05
+      ],
+      "y": 2.0039292e-14
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "QUAX 2023",
+  "slug": "quax-2023-axion",
+  "sources": [
+    "src:plots-quax-2023"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

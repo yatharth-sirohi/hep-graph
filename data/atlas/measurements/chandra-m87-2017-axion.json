@@ -1,0 +1,56 @@
+{
+  "date": "2017-03-21",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1703.07354, submission history",
+  "date_quote": "Submitted on 21 Mar 2017 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Chandra M87",
+  "label": "Chandra X-rays from M87 (2017)",
+  "paper": {
+    "arxiv": "1703.07354",
+    "doi": "10.1088/1475-7516/2017/12/036",
+    "journal": null,
+    "title": "A New Bound on Axion-Like Particles"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        null,
+        "10^{-13}"
+      ],
+      "as_written_y": "2.6\\times10^{-12}",
+      "confidence": "verified",
+      "definition": "Depends on the magnetic field of the galaxy cluster",
+      "excluded": "above",
+      "key": "g",
+      "kind": "bound",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:1703.07354, abstract",
+      "panel": "main",
+      "quote": "we find $g_{a \\gamma} < 2.6\\times10^{-12}$ GeV$^{-1}$ at 95% confidence level for ALP masses $m_a \\leq 10^{-13}$ eV",
+      "series": "astro",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        null,
+        1e-13
+      ],
+      "y": 2.6e-12
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Chandra M87 2017",
+  "slug": "chandra-m87-2017-axion",
+  "sources": [
+    "src:plots-chandra-m87-2017"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

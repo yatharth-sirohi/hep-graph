@@ -1,0 +1,67 @@
+{
+  "date": "1998-01-28",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:astro-ph/9801286, submission history",
+  "date_quote": "Submitted on 28 Jan 1998",
+  "experiment_id": "experiment:admx",
+  "experiment_name": null,
+  "label": "ADMX, first results (1998)",
+  "paper": {
+    "arxiv": "astro-ph/9801286",
+    "doi": "10.1103/PhysRevLett.80.2043",
+    "journal": null,
+    "title": "Results from a High-Sensitivity Search for Cosmic Axions"
+  },
+  "plot": "axion-coupling",
+  "points": [
+    {
+      "as_written_x": [
+        "2.9 x 10^{-6}",
+        "3.3 x 10^{-6}"
+      ],
+      "as_written_y": "KSVZ",
+      "confidence": "derived",
+      "conversion": {
+        "y": {
+          "inputs": {
+            "line": "qcd-axion-2015-coupling#ksvz",
+            "mass": 3.3e-06
+          },
+          "rule": "model-line"
+        }
+      },
+      "definition": "All of dark matter is axions",
+      "excluded": "above",
+      "key": "ksvz",
+      "kind": "bound",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "arXiv:astro-ph/9801286, abstract",
+      "note": "The paper excludes the KSVZ model. Drawn at that model line for 3.3 µeV, the heaviest mass of the range, so the bar claims no more than the paper.",
+      "panel": "main",
+      "quote": "At 90 percent confidence we exclude a KSVZ axion of mass 2.9 x 10^{-6} eV to 3.3 x 10^{-6} eV as the dark matter in the halo of our Galaxy",
+      "run": "first run",
+      "series": "haloscope",
+      "unit": "GeV^-1",
+      "verified_at": "2026-12-22",
+      "x": [
+        2.9e-06,
+        3.3e-06
+      ],
+      "y": 1.287e-15
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ADMX 1998",
+  "slug": "admx-1998-axion",
+  "sources": [
+    "src:plots-admx-1998"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
