@@ -230,9 +230,12 @@ const rootOf = (type) => (type === "map" ? "#map-layers" : type === "person" ? "
   });
 
   await record("card: the first sentence, then the rest", async () => {
-    const page = await open("detector", "atlas");
+    // A collaboration: detectors, laboratories, sites and machines now have one plain sentence,
+    // which leaves nothing to fold.
+    const page = await open("collaboration", "atlas");
     const lede = page.locator("#detail-panel .panel-lede");
-    const plain = atlas.detectors["detector:atlas"].summary.plain;
+    const plain = atlas.collaborations["collaboration:atlas"].summary.plain;
+    assert.ok(plain.split(/(?<=[.!?])\s+(?=[A-Z])/).length > 1, "the record chosen has more than one sentence");
     assert.equal(await lede.textContent(), plain, "the whole text stays in the paragraph");
     const first = await lede.innerText();
     assert.ok(first.length < plain.length && plain.startsWith(first.trim()), first);
