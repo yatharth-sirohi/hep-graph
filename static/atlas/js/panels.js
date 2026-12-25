@@ -907,7 +907,7 @@ async function baselineLinkLine(exp) {
     event.preventDefault();
     CALLBACKS.navigate({ entity: route, baseline: { exp: row.slug } });
   });
-  return h('p', { class: 'beam-section-links baseline-link' }, ['Distance and energy: ', a]);
+  return h('p', { class: 'baseline-link' }, ['Distance and energy: ', a]);
 }
 
 // ---- distance between an experiment's sites ------------------------------
