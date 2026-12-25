@@ -13,13 +13,14 @@
       "confidence": "verified",
       "end": "2000",
       "label": "operating",
-      "locator": "arXiv:2611.02579, section 5.1",
-      "note": "Year of the gold-target data, the last published; earlier runs on other targets are not dated in the sources consulted.",
-      "quote": "The data were collected in 2000",
+      "locator": "PSI report, abstract; end year from arXiv:2611.02579, section 5.1",
+      "note": "Runs on titanium, lead and gold targets in this span, not continuous. The gold data, the last published, \"were collected in 2000\" (arXiv:2611.02579).",
+      "quote": "the results of the first data-taking period in 89 are presented",
       "sources": [
+        "src:lm-sindrum-ii-first-run-1989",
         "src:lm-mu-e-conversion-review-2026"
       ],
-      "start": "2000",
+      "start": "1989",
       "status": "active",
       "verified_at": "2026-12-22"
     },
@@ -60,7 +61,8 @@
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
-    "src:lm-mu-e-conversion-review-2026"
+    "src:lm-mu-e-conversion-review-2026",
+    "src:lm-sindrum-ii-first-run-1989"
   ],
   "specs": {},
   "status": "completed",

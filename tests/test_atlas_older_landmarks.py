@@ -44,3 +44,10 @@ def test_protvino_u70_is_there():
 def test_unconfirmed_selex_claim_says_so():
     result = load('results')['result:selex-doubly-charmed-baryon-2002']
     assert 'not confirmed' in result['title'] and 'not confirmed' in result['summary']['plain']
+
+
+@pytest.mark.parametrize('slug, start, end', [('na31', '1986', '1989'), ('emc', '1978', '1985'), ('sindrum-ii', '1989', '2000')])
+def test_running_years_are_the_sourced_ones(slug, start, end):
+    """Each was first entered with wrong or partial years: NA31's 1988 claim rests on its 1986 data."""
+    run = load('experiments')[f'experiment:{slug}']['intervals'][0]
+    assert (run['start'], run['end']) == (start, end)

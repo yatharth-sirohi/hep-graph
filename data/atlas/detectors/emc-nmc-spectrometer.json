@@ -14,20 +14,30 @@
   "id": "detector:emc-nmc-spectrometer",
   "intervals": [
     {
-      "confidence": "approximate",
-      "end": "1989",
-      "label": "operating",
-      "locator": "CERN BE-EA, \"Giants from CERN's North Area\"",
-      "note": "The source is not a primary record of the run.",
-      "quote": "What began in the late 1970s as experiment by EMC",
+      "confidence": "verified",
+      "end": "1985",
+      "label": "EMC data taking",
+      "locator": "CERN-2019-005, introduction",
+      "note": "",
+      "quote": "The experimental data were taken between the years 1978 and 1985",
       "sources": [
-        "src:lm-cern-be-ea-giants-north-area"
+        "src:lm-emc-history-2019"
       ],
-      "start": {
-        "approx": true,
-        "date": "1978",
-        "note": "The source says only \"late 1970s\"."
-      },
+      "start": "1978",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": "1989",
+      "label": "NMC data taking",
+      "locator": "arXiv:hep-ex/9611022, section on the experiment",
+      "note": "",
+      "quote": "The data were taken in 1986 and 1987 at nominal incident energies of 90 and 280 GeV, and in 1989",
+      "sources": [
+        "src:lm-nmc-f2d-f2p-1996"
+      ],
+      "start": "1986",
       "status": "active",
       "verified_at": "2026-12-22"
     },
@@ -35,11 +45,11 @@
       "confidence": "uncertain",
       "end": null,
       "label": "completed",
-      "locator": "CERN BE-EA, \"Giants from CERN's North Area\"",
+      "locator": "arXiv:hep-ex/9611022, section on the experiment",
       "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
-      "quote": "What began in the late 1970s as experiment by EMC",
+      "quote": "data were taken in 1986 and 1987",
       "sources": [
-        "src:lm-cern-be-ea-giants-north-area"
+        "src:lm-nmc-f2d-f2p-1996"
       ],
       "start": "1989",
       "status": "completed",
@@ -51,7 +61,7 @@
   },
   "name": "EMC/NMC muon spectrometer",
   "notes": [
-    "CERN pictures and reviews treat the NMC apparatus as an upgraded version of the EMC spectrometer; it is recorded as one detector."
+    "The New Muon Collaboration went on using the EMC Forward Spectrometer, upgraded; it is recorded as one detector."
   ],
   "parent_detector_id": null,
   "placements": [
@@ -71,7 +81,9 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:lm-cern-be-ea-giants-north-area",
-    "src:lm-dis-unpolarised-review-1997"
+    "src:lm-dis-unpolarised-review-1997",
+    "src:lm-emc-history-2019",
+    "src:lm-nmc-f2d-f2p-1996"
   ],
   "specs": {},
   "status": "completed",
@@ -84,7 +96,7 @@
     "confidence": "verified",
     "locator": "arXiv:hep-ex/9703014, section on muon experiments",
     "note": "",
-    "quote": "The EMC apparatus comprised",
+    "quote": "a large-aperture spectrometer magnet and a muon-identification stage downstream of a hadron absorber",
     "sources": [
       "src:lm-dis-unpolarised-review-1997"
     ],

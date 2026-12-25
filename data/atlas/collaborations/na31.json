@@ -22,13 +22,14 @@
       "confidence": "verified",
       "end": "1989",
       "label": "collaboration",
-      "locator": "section on NA31 at CERN",
-      "note": "The review lists these years; CERN Courier says the experiment was proposed in 1982.",
-      "quote": "The experiment took data in 1987, 1988 and 1989",
+      "locator": "B. Renk, AIP Conf. Proc. 272, abstract",
+      "note": "NA31 took data in 1986, 1988 and 1989. The 2003 review by Sozzi and Mannelli prints 1987 for the first run; the collaboration's own report names the 1986 data set.",
+      "quote": "Combining these two results with the original result from the 1986 data set",
       "sources": [
+        "src:lm-na31-three-data-sets-1992",
         "src:lm-sozzi-mannelli-direct-cpv-2003"
       ],
-      "start": "1987",
+      "start": "1986",
       "status": "active",
       "verified_at": "2026-12-22"
     },
@@ -36,11 +37,11 @@
       "confidence": "uncertain",
       "end": null,
       "label": "completed",
-      "locator": "section on NA31 at CERN",
+      "locator": "B. Renk, AIP Conf. Proc. 272, abstract",
       "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
-      "quote": "The experiment took data in 1987, 1988 and 1989",
+      "quote": "A preliminary result of data collected in 1989",
       "sources": [
-        "src:lm-sozzi-mannelli-direct-cpv-2003"
+        "src:lm-na31-three-data-sets-1992"
       ],
       "start": "1989",
       "status": "completed",
@@ -65,7 +66,8 @@
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
-    "src:lm-sozzi-mannelli-direct-cpv-2003"
+    "src:lm-sozzi-mannelli-direct-cpv-2003",
+    "src:lm-na31-three-data-sets-1992"
   ],
   "status": "completed",
   "summary": {

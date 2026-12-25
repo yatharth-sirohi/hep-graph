@@ -53,42 +53,30 @@
   "id": "experiment:emc",
   "intervals": [
     {
-      "confidence": "approximate",
-      "end": {
-        "approx": true,
-        "date": "1988",
-        "note": "The year of the collaboration's spin paper; the end of data taking is not published in the sources consulted."
-      },
-      "label": "experiment",
-      "locator": "CERN BE-EA, \"Giants from CERN's North Area\"",
-      "note": "The source is not a primary record of the run.",
-      "quote": "What began in the late 1970s as experiment by EMC",
+      "confidence": "verified",
+      "end": "1985",
+      "label": "data taking",
+      "locator": "CERN-2019-005, introduction",
+      "note": "",
+      "quote": "The experimental data were taken between the years 1978 and 1985",
       "sources": [
-        "src:lm-cern-be-ea-giants-north-area"
+        "src:lm-emc-history-2019"
       ],
-      "start": {
-        "approx": true,
-        "date": "1978",
-        "note": "The source says only \"late 1970s\"."
-      },
+      "start": "1978",
       "status": "active",
       "verified_at": "2026-12-22"
     },
     {
-      "confidence": "uncertain",
+      "confidence": "verified",
       "end": null,
       "label": "completed",
-      "locator": "CERN BE-EA, \"Giants from CERN's North Area\"",
-      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
-      "quote": "What began in the late 1970s as experiment by EMC",
+      "locator": "CERN-2019-005, on the experiments that followed EMC",
+      "note": "The collaboration went on analysing its data until 1989.",
+      "quote": "After the EMC experiment finished taking data in 1985 a new collaboration was formed",
       "sources": [
-        "src:lm-cern-be-ea-giants-north-area"
+        "src:lm-emc-history-2019"
       ],
-      "start": {
-        "approx": true,
-        "date": "1988",
-        "note": "The year of the collaboration's spin paper; the end of data taking is not published in the sources consulted."
-      },
+      "start": "1985",
       "status": "completed",
       "verified_at": "2026-12-22"
     }
@@ -120,7 +108,8 @@
   ],
   "sources": [
     "src:na48-cern-courier-fixed-target",
-    "src:lm-cern-be-ea-giants-north-area"
+    "src:lm-cern-be-ea-giants-north-area",
+    "src:lm-emc-history-2019"
   ],
   "status": "completed",
   "summary": {

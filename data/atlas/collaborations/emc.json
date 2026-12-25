@@ -5,13 +5,14 @@
     "tier": "C"
   },
   "formation": {
-    "confidence": "uncertain",
-    "locator": "none: searched the sources cited for the experiment",
-    "note": "No source consulted states when the collaboration formed.",
+    "confidence": "approximate",
+    "locator": "CERN-2019-005, abstract",
+    "note": "The history gives the years 1972-1974; the later year is recorded.",
+    "quote": "formed in the years 1972–1974",
     "sources": [
-      "src:lm-cern-be-ea-giants-north-area"
+      "src:lm-emc-history-2019"
     ],
-    "value": null,
+    "value": "1974",
     "verified_at": "2026-12-22"
   },
   "host_facility_id": "facility:cern",
@@ -19,42 +20,34 @@
   "id": "collaboration:emc",
   "intervals": [
     {
-      "confidence": "approximate",
-      "end": {
-        "approx": true,
-        "date": "1988",
-        "note": "The year of the collaboration's spin paper; the end of data taking is not published in the sources consulted."
-      },
+      "confidence": "verified",
+      "end": "1989",
       "label": "collaboration",
-      "locator": "CERN BE-EA, \"Giants from CERN's North Area\"",
-      "note": "The source is not a primary record of the run.",
-      "quote": "What began in the late 1970s as experiment by EMC",
+      "locator": "CERN-2019-005, introduction",
+      "note": "Data were taken from 1978 to 1985.",
+      "quote": "from the beginning in 1972 to the end of its activities in 1989",
       "sources": [
-        "src:lm-cern-be-ea-giants-north-area"
+        "src:lm-emc-history-2019"
       ],
       "start": {
         "approx": true,
-        "date": "1978",
-        "note": "The source says only \"late 1970s\"."
+        "date": "1972",
+        "note": "The collaboration formed in the years 1972-1974."
       },
       "status": "active",
       "verified_at": "2026-12-22"
     },
     {
-      "confidence": "uncertain",
+      "confidence": "verified",
       "end": null,
       "label": "completed",
-      "locator": "CERN BE-EA, \"Giants from CERN's North Area\"",
-      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
-      "quote": "What began in the late 1970s as experiment by EMC",
+      "locator": "CERN-2019-005, introduction",
+      "note": "",
+      "quote": "the end of its activities in 1989",
       "sources": [
-        "src:lm-cern-be-ea-giants-north-area"
+        "src:lm-emc-history-2019"
       ],
-      "start": {
-        "approx": true,
-        "date": "1988",
-        "note": "The year of the collaboration's spin paper; the end of data taking is not published in the sources consulted."
-      },
+      "start": "1989",
       "status": "completed",
       "verified_at": "2026-12-22"
     }
@@ -77,7 +70,7 @@
   ],
   "schema": "hep-atlas/0.2",
   "sources": [
-    "src:lm-cern-be-ea-giants-north-area"
+    "src:lm-emc-history-2019"
   ],
   "status": "completed",
   "summary": {

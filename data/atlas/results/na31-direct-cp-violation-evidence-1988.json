@@ -39,7 +39,17 @@
   "hepdata": null,
   "id": "result:na31-direct-cp-violation-evidence-1988",
   "key_value": null,
-  "key_value_text": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:hep-ex/0001042, figure 10 (value plotted by KTeV)",
+    "note": "",
+    "quote": "NA31 1986 33 ± 11",
+    "sources": [
+      "src:lm-ktev-epsilon-prime-talk-2000"
+    ],
+    "value": "Re(ε′/ε) = (3.3 ± 1.1) x 10^-3",
+    "verified_at": "2026-12-22"
+  },
   "links": {
     "website": null
   },
@@ -75,12 +85,15 @@
   "schema": "hep-atlas/0.2",
   "significance": null,
   "sources": [
-    "src:lm-na31-first-evidence-1988"
+    "src:lm-na31-first-evidence-1988",
+    "src:lm-ktev-epsilon-prime-talk-2000",
+    "src:lm-na31-three-data-sets-1992",
+    "src:lm-courier-na31-48"
   ],
   "status": "completed",
   "summary": {
     "plain": "NA31 reported the first sign that CP violation, a difference between matter and antimatter, happens directly when a kaon decays.",
-    "technical": "Measurement of Re(ε′/ε) from the double ratio of KL and KS decays to π+π- and π0π0, different from zero by about three standard deviations. Later data from NA48 and KTeV confirmed a non-zero value."
+    "technical": "Measurement of Re(ε′/ε) with data taken in 1986, from the double ratio of KL and KS decays to π+π- and π0π0, different from zero by about three standard deviations. Later data from NA48 and KTeV confirmed a non-zero value."
   },
   "title": "First evidence for direct CP violation",
   "topic_ids": [
