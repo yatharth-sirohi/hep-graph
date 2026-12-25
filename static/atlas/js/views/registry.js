@@ -230,6 +230,13 @@ export const VIEWS = {
     load: () => import('./powers.js'),
     readsYear: false,
   },
+  // ---- bend a track: /atlas/view/bend (views/bend.js; does not read the year)
+  bend: {
+    title: 'Bend a track',
+    load: () => import('./bend.js'),
+    readsYear: false,
+    pageTitle: (arg) => (arg ? null : 'Bend a track: how a magnet measures momentum'),
+  },
   // ---- watch a discovery grow: /atlas/view/discovery/higgs (views/discovery.js)
   discovery: {
     title: 'Watch a discovery grow',

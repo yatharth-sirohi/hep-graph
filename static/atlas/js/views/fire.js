@@ -253,6 +253,7 @@ export async function mount(ctx) {
     event.stopPropagation();
     select(null);
   });
+  root.append(h('p', { class: 'm3-note' }, h('a', { href: '/atlas/view/bend' }, 'Bend a track: how a magnet measures momentum')));
   host.body.append(root);
   host.method.append(
     h('p', {}, 'A charged particle in a magnetic field goes round a circle of radius r = p / (0.3 × B) metres, with p in GeV/c and B in tesla, for one unit of charge; 0.3 is the speed of light in these units. Inside the coil the path is that arc; outside it is a straight line. Particles with no charge go straight.'),

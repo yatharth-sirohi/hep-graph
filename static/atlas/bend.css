@@ -1,0 +1,58 @@
+/* "Bend a track" (js/views/bend.js). Tokens from atlas.css. */
+.bt-badge { display: inline-block; padding: 2px var(--space-2); border: 1px solid var(--amber); border-radius: var(--radius-sm); color: var(--amber); font-weight: 600; }
+.bt-page { display: flex; flex-direction: column; gap: var(--space-3); max-width: 1200px; }
+.bt-page p { margin: 0; max-width: 80ch; }
+.bt-page h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+.bt-controls { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: stretch; }
+.bt-controls fieldset { border: 1px solid var(--line-strong); border-radius: var(--radius); padding: var(--space-1) var(--space-3) var(--space-2); margin: 0; min-width: 0; flex: 1 1 420px; }
+.bt-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.bt-control { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 var(--space-2); flex: 1 1 200px; }
+.bt-control .bt-label { grid-column: 1 / -1; font-size: var(--text-sm); color: var(--muted); }
+.bt-control input { min-height: 44px; min-width: 0; width: 100%; }
+.bt-control output { min-width: 5.5em; }
+.bt-inline { display: flex; align-items: center; gap: var(--space-2); }
+.bt-page select, .bt-page input[type="number"] { min-height: 44px; padding: 0 var(--space-2); background: var(--panel); color: var(--ink-on-panel, inherit); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font: inherit; }
+#bt-pt-box { width: 6.5em; }
+.bt-btn { min-height: 44px; min-width: 44px; }
+.bt-num { font-variant-numeric: tabular-nums; }
+.bt-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-3); }
+.bt-panel { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-2); min-width: 0; }
+.bt-panel[data-panel="yours"] { border-color: var(--teal); }
+.bt-svg { display: block; width: 100%; height: auto; }
+.bt-svg text { fill: currentColor; font-family: var(--font-ui); }
+.bt-svg .bt-head { font-size: 17px; font-weight: 700; }
+.bt-svg .bt-note { font-size: 16px; fill: var(--amber); }
+.bt-edge { fill: none; stroke: currentColor; stroke-width: 1.5; opacity: 0.55; }
+.bt-inner { stroke-dasharray: 2 2; }
+.bt-beam { fill: currentColor; }
+.bt-straight { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 5 4; }
+.bt-path { fill: none; stroke: var(--teal); stroke-width: 2.5; }
+.bt-before { stroke-width: 1.5; stroke-dasharray: 2 3; }
+.bt-hit { fill: var(--teal); }
+.bt-bow { fill: none; stroke: var(--amber); stroke-width: 2.5; }
+.bt-words dl { margin: var(--space-2) 0 0; }
+.bt-words dl div { display: flex; justify-content: space-between; gap: var(--space-2); border-bottom: 1px solid var(--line); padding: 2px 0; }
+.bt-words dt { color: var(--muted); font-size: var(--text-sm); }
+.bt-words dd { margin: 0; font-weight: 700; text-align: right; white-space: nowrap; }
+.bt-published { margin: var(--space-2) 0 0; padding: 0; list-style: none; font-size: var(--text-sm); }
+.bt-published li + li { margin-top: var(--space-1); }
+.bt-published li[data-here="no"] { color: var(--muted); }
+.bt-warn { font-size: var(--text-sm); color: var(--amber); }
+.bt-verdict { border-left: 3px solid var(--teal); padding-left: var(--space-2); }
+.bt-scroll { overflow-x: auto; }
+.bt-table { border-collapse: collapse; min-width: 100%; font-size: var(--text-sm); }
+.bt-table caption { text-align: left; font-weight: 600; padding-bottom: var(--space-1); }
+.bt-table th, .bt-table td { text-align: left; padding: 6px var(--space-2); border-bottom: 1px solid var(--line); vertical-align: top; }
+.bt-why blockquote { margin: var(--space-2) 0 0; padding-left: var(--space-3); border-left: 2px solid var(--line-strong); }
+.bt-why footer { font-size: var(--text-sm); color: var(--muted); }
+.bt-left ul { margin: 0; padding-left: 1.2em; max-width: 80ch; }
+@media (max-width: 600px) {
+  .bt-controls fieldset { flex-basis: 100%; }
+  .bt-panels { grid-template-columns: minmax(0, 1fr); }
+  .bt-actions .bt-btn { flex: 1 1 100%; }
+  #bt-table, #bt-table caption, #bt-table tbody, #bt-table tr, #bt-table th, #bt-table td { display: block; }
+  #bt-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #bt-table tr { padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+  #bt-table th, #bt-table td { border: 0; padding: 1px 0; }
+  #bt-table td::before { content: attr(data-label) ": "; color: var(--muted); }
+}

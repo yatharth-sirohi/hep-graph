@@ -983,6 +983,24 @@ copy, so that one unmirrored part can end at both: ATLAS's inner barrel muon
 layer stops at the two inner end-cap wheels. The named layer must be mirrored
 (`model-bound` otherwise), and only z faces take the sign.
 
+**A43. Three trackers to bend a track through (2026-12-25).**
+`data/atlas/models/bend.json` has `type: "bend_facts"`: `formulas` (`curvature`,
+the sourced 0.3 of p = 0.3 B R; `sagitta`, `resolution` and `scattering`, quotes;
+`low_momentum`, the sourced momentum below which the page warns that scattering
+takes over),
+`detectors` and `reasons`. A detector has a `field` and `groups` of measured
+points. A group places them by `radii` (one each) or by a `span` of two radii and
+a count, and gives their hit resolutions as runs `sigma: [{n, value}]`, inner to
+outer, or a `ramp: {n, inner, outer}` that varies evenly with radius; a
+`count_source` is the printed count. `published` rows are momentum resolutions:
+`range` (`momentum`, `low`, `high`), `value` (`momentum`, `value`, and
+`momentum_from` where one figure holds over a range up to `momentum`) or `design`
+(`a` per GeV/c and `b`, added in quadrature). A field or radius a layer model
+(A32) already holds is not typed again: `{"from_model": "<slug>", "field": "<id>"}`
+or `{"from_model": "<slug>", "layer": "<id>", "dim": "<key>"}` stands for that
+sourced value. `models.py` checks the file (`model-quote`, `model-dimension`,
+`model-from-spec`, `model-count`). It is not a detector model.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human

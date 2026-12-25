@@ -315,7 +315,8 @@ export async function mount(ctx) {
         section('tell', 'What your detector can tell', [results]),
       ]),
     ]),
-    section('real', 'CMS and ATLAS, as modelled in the Atlas', [presetWords]),
+    section('real', 'CMS and ATLAS, as modelled in the Atlas', [presetWords,
+      h('p', {}, h('a', { href: '/atlas/view/bend' }, 'Bend a track: how well their trackers measure momentum'))]),
     section('leaves', 'What this leaves out', [h('ul', {}, LEAVES_OUT.map((words) => h('li', {}, words)))]),
   ]);
   host.body.append(root);
