@@ -9,7 +9,7 @@ import { accessDate, downloadFile, fileName } from '../research/files.js';
 import { rowsForExperiment, viewHref } from './beam-rows.js';
 import {
   BAND, LIMITS, amplitudeOf, bibtexText, citationText, clampTo, csvText, curve, dm2Text, inBand, kmText, maximumDistance, mevText,
-  points, presetOf, publishedCheck, reading, resolve, testedBy, tidy,
+  points, presetOf, publishedCheck, reading, resolve, splittingOf, standing, testedBy, tidy, trim,
 } from './baseline-model.js';
 
 const CSS_HREF = '/atlas/baseline.css';
@@ -19,7 +19,7 @@ const SHORT = { solar: 'solar Δm²₂₁', atmospheric: 'atmospheric Δm²₃�
 const PRESET_WORDS = { solar: 'Solar Δm²₂₁', atmospheric: 'Atmospheric, muon ν', theta13: 'Atmospheric, reactor ν̄', sterile: 'Sterile 1 eV²?' };
 // Labelled on the chart always (the others are named by hover, the table and the menu), with the
 // side of the dot the words go.
-const LABELLED = { 'daya-bay': 'r', juno: 'r', kamland: 'r', t2k: 'l', nova: 'r', dune: 'r', miniboone: 'r', lsnd: 'l', stereo: 'r', sbnd: 'r', nomad: 'l' };
+const LABELLED = { 'daya-bay': 'r', juno: 'r', kamland: 'r', t2k: 'l', nova: 'l', dune: 'r', miniboone: 'l', lsnd: 'l', stereo: 'r', sbnd: 'r', nomad: 'l' };
 const E_DOMAIN = [1, 100000];    // MeV
 const L_DOMAIN = [0.003, 3000];  // km
 const CURVE_E = [1, 100000];
@@ -112,7 +112,7 @@ export async function mount(ctx) {
     button.addEventListener('click', () => move({ dm2: row.dm2.value, s2: tidy(amplitudeOf(row)) }, { say: true }));
     return button;
   });
-  const reset = h('button', { type: 'button', class: 'text-btn bl-preset', id: 'bl-reset' }, 'Back to the published case');
+  const reset = h('button', { type: 'button', class: 'text-btn bl-preset', id: 'bl-reset' }, 'Back to this experiment’s own values');
   reset.addEventListener('click', () => move({ dm2: null, s2: null, L: null, E: null }, { say: true }));
 
   const controls = h('div', { class: 'bl-controls' }, [
@@ -187,6 +187,9 @@ export async function mount(ctx) {
 
     const marks = s('g', { class: 'bl-marks' });
     const words = s('g', {});
+    // A standing label gives way to the chosen experiment's when the two would touch.
+    const [ox, oy] = [x(now.experiment.energy.typical), y(now.experiment.main.km)];
+    const hidden = (p) => Math.abs(y(p.main.km) - oy) < 15 && Math.abs(x(p.energy.typical) - ox) < 95;
     for (const point of all) {
       const chosen = point.slug === now.experiment.slug;
       const strong = point.places.some((p) => inBand(p.km, point.energy.typical, now.dm2));
@@ -204,7 +207,7 @@ export async function mount(ctx) {
       group.addEventListener('click', (event) => { event.stopPropagation(); choose(point.slug); });
       marks.append(group);
       const side = (narrow.matches && point.slug === 'nomad' && !chosen) ? null : LABELLED[point.slug] || (chosen ? (x(point.energy.typical) > W * 0.6 ? 'l' : 'r') : null);
-      if (side) {
+      if (side && !(hidden(point) && !chosen)) {
         words.append(s('text', {
           class: `bl-name${chosen ? ' bl-chosen' : ''}`, x: x(point.energy.typical) + (side === 'r' ? 9 : -9),
           y: y(point.main.km) + 4, 'text-anchor': side === 'r' ? 'start' : 'end',
@@ -272,8 +275,8 @@ export async function mount(ctx) {
   const readout = h('section', { class: 'bl-readout', 'aria-label': 'What these inputs give', id: 'bl-readout' });
   const why = h('section', { class: 'bl-why', 'aria-labelledby': 'bl-why-head' });
   // Both chances of a pair take the decimals of the smaller one, so they add up to 100%.
-  const pct = (p) => `${(100 * p).toFixed(Math.min(p, 1 - p) < 0.1 ? 1 : 0)}%`;
-  const num = (v) => Number(v.toPrecision(3)).toLocaleString('en-US', { maximumSignificantDigits: 3 });
+  const pct = (p) => (p > 0 && p < 0.0005 ? 'under 0.1%' : p < 1 && p > 0.9995 ? 'over 99.9%' : `${(100 * p).toFixed(Math.min(p, 1 - p) < 0.1 ? 1 : 0)}%`);
+  const num = (v) => trim(v);
   function said() {
     const r = reading(now);
     return `${kmText(now.km)} at ${mevText(now.mev)}: chance of change ${pct(r.change)}${r.fast ? ', averaged' : ''}.`;
@@ -290,8 +293,15 @@ export async function mount(ctx) {
       row('First maximum at this distance', `${mevText(r.maxMeV)} neutrinos`, 'bl-maxe'),
     ]), h('p', { id: 'bl-verdict' }, r.strong
       ? `Inside the band: this distance is ${num(r.ratio)} times that of the first maximum.`
-      : `Outside the band: this distance is ${num(r.ratio)} times that of the first maximum, so ${r.ratio < 1 ? 'the neutrinos have hardly had time to change' : 'the chance swings quickly with energy and is harder to read'}.`));
+      : `Outside the band: this distance is ${num(r.ratio)} times that of the first maximum, so ${r.ratio < 1 ? 'less than half of the possible change has happened' : r.fast ? 'the chance swings too quickly with energy to draw and only its average is given' : 'the chance has begun to fall and rise again as the energy changes'}.`));
   }
+
+  // Said of an experiment outside every band; where a source gives the reason, `why` quotes it below.
+  const standingWords = ({ row, ratio, where }) => {
+    const times = `${num(ratio)} times the distance of the first maximum for ${SHORT[row.id]}`;
+    return where === 'second' ? `It stands at ${times}, close to the second maximum (3 times).`
+      : `It stands ${where === 'short' ? 'short of the band' : 'beyond the band'}, at ${times}.`;
+  };
 
   function drawWhy() {
     const e = now.experiment;
@@ -305,12 +315,12 @@ export async function mount(ctx) {
     why.replaceChildren(
       h('h3', { id: 'bl-why-head' }, `Why ${e.name} is there`),
       h('p', { id: 'bl-place' }, [`${KINDS[e.source]}. `, e.places.map((p) => `${p.label}: ${kmText(p.km)}`).join('; '), '. ',
-        `${e.energy.how}: ${energyWords(e)}.`]),
+        `${e.energy.how}: ${e.energy.lo ? energyWords(e) : mevText(e.energy.typical)}.`]),
       h('p', { id: 'bl-own' }, `For ${dm2Text(now.dm2)} and ${mevText(e.energy.typical)}, the first maximum is ${kmText(own)} away. `
-        + `This experiment's farthest detector is ${num(at.km / own)} times that.`),
+        + `${e.places.length > 1 ? 'Its farthest detector stands at' : 'This experiment stands at'} ${num(at.km / own)} times that distance.`),
       h('p', { id: 'bl-tests' }, tests.length
         ? `In the strongest band at its own energy: ${tests.map((t) => SHORT[t.id]).join(', ')}.${same.length ? ` Others there too: ${same.map((p) => p.name).join(', ')}.` : ''}`
-        : 'At its own energy it sits in none of the three strongest bands: it is close in (to measure the neutrinos before they change, or to look for faster oscillations) or far out.'),
+        : `At its own energy it sits in none of the three strongest bands. ${standingWords(standing(data, e))}`),
       ...[e.places.length > 1 && h('p', {}, e.source === 'reactor' && e.slug === 'bugey' ? 'The open mark is its nearest detector.' : 'The open mark is the near detector: it measures the neutrinos before they have had far to change.'),
         e.why && h('p', { id: 'bl-words' }, ['In the source’s words: ', cite(e.why)])].filter(Boolean),
       h('details', {}, [h('summary', {}, 'Sources for these numbers'), h('ul', {}, [
@@ -387,7 +397,8 @@ export async function mount(ctx) {
   const omitted = h('section', { class: 'bl-left', 'aria-labelledby': 'bl-left-head' }, [
     h('h3', { id: 'bl-left-head' }, 'What this leaves out'),
     h('ul', {}, [
-      'The third flavour. Real neutrinos come in three, with two splittings acting at once; this page takes one at a time.',
+      'The third flavour. Real neutrinos come in three, with two splittings acting at once; this page takes one at a time. '
+        + `From an L/E of about ${trim(BAND[0] * maximumDistance(1000, splittingOf(data, 'solar').dm2.value), 2)} km/GeV, where the solar band begins, both matter together (JUNO, KamLAND) and one splitting alone is no longer enough.`,
       'Matter in the Earth, which changes the chance for the long beams (NOvA, DUNE) and tells neutrinos from antineutrinos.',
       'The spectrum. A dot is a peak, a mean or a typical energy, a bar a range; a real experiment sees many energies, each with its own chance.',
       'Which flavour is looked for, how often neutrinos interact, backgrounds and detector resolution. These, the available sites and the money also decide where an experiment goes.',
@@ -417,7 +428,7 @@ export async function mount(ctx) {
     h('p', {}, 'The published splittings and mixings:'),
     h('ul', {}, data.splittings.map((row) => h('li', {}, [`${row.label}: Δm² = ${dm2Text(row.dm2.value)} `, cite(row.dm2),
       row.sin2 ? [` ${row.sin2.unit.replace('sin^2', 'sin²').replace('theta', 'θ')} = ${row.sin2.value} `, cite(row.sin2)] : ` Drawn with sin²2θ = ${row.sin2_2theta_drawn}: a chosen number, no such neutrino has been found.`].flat()))),
-    h('p', {}, 'Above a phase of 20π the curve is too fine to draw and no experiment resolves it: its average, half the mixing, is drawn and shaded.'),
+    h('p', {}, 'Above a phase of 20π the curve is too fine to draw: its average, half the mixing, is drawn and shaded. A detector that measures energy very precisely could still resolve some of it.'),
   );
 
   function draw() {

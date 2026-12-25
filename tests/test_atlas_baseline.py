@@ -48,6 +48,8 @@ console.log(JSON.stringify({
   moved: (({ km, mev, dm2 }) => ({ km, mev, dm2 }))(m.resolve(data, { exp: 'juno', L: 9999999, E: -5 })),
   opens: Object.fromEntries(m.points(data).map((p) => [p.slug, m.presetOf(data, m.resolve(data, { exp: p.slug }).dm2, m.resolve(data, { exp: p.slug }).s2).id])),
   tests: Object.fromEntries(m.points(data).map((p) => [p.slug, m.testedBy(data, p).map((r) => r.id)])),
+  standing: Object.fromEntries(m.points(data).map((p) => [p.slug, m.standing(data, p)]).map(([k, v]) => [k, [v.row.id, v.ratio, v.where]])),
+  words: [m.dm2Text(7.49e-5), m.dm2Text(2.513e-3), m.trim(3.8e8), m.trim(8387), m.mevText(598.1)],
   csv, bib: m.bibtexText(data, sources), values: m.publishedValues(data).length,
 }));
 """
@@ -104,10 +106,12 @@ def test_the_download_holds_inputs_results_and_every_published_value(node):
     header = lines.index("section,item,quantity,value,unit,source_id,reference,locator,quote")
     rows = [line for line in lines[header + 1:] if line]
     assert sum(line.startswith("published,") for line in rows) == node["values"]
-    assert "your input,,distance,295,km,,,," in rows
+    assert "your input,,distance,295,km,,,set on the page," in rows
     assert any(line.startswith("computed,,energy of first maximum at this distance,598,MeV") for line in rows)
     assert sum(line.startswith("computed,") for line in rows) == 5
-    assert "computed,,L/E,491.7,km/GeV,,,," in rows
+    assert any(line.startswith("computed,,L/E,491.7,km/GeV,src:daya-bay-discovery-2012,") for line in rows)
+    # Every published row names its source, but for those that point to a shared spectrum.
+    assert all(",src:" in line or ",see spectrum " in line for line in rows if not line.startswith("your input"))
     assert any("src:hk-design-report-2018,arXiv:1805.04163" in line for line in rows)
     places = sum(len(e["places"]) for e in MAP["experiments"])
     assert sum(",distance (" in line for line in rows) == places
@@ -139,6 +143,15 @@ def test_distances_match_the_atlas_records():
             assert d["quote"] in held, (row["slug"], d["quote"])
 
 
+def test_an_experiment_outside_the_bands_is_said_to_stand_where_it_does(node):
+    stand = node["standing"]
+    # ESSnuSB is built for the second maximum: 360 km against 1.2398 x 259.8 / 2.513e-3 m.
+    assert stand["essnusb"] == ["atmospheric", pytest.approx(360 / first_maximum_km(math.sqrt(0.15 * 0.45), 2.513e-3)), "second"]
+    assert stand["opera"] == ["atmospheric", pytest.approx(732 / first_maximum_km(17, 2.513e-3)), "short"]
+    assert stand["minos"][2] == "short" and stand["kamland"][2] == "beyond" and stand["t2k"][2] == "first"
+    assert node["words"] == ["7.49 × 10⁻⁵ eV²", "0.002513 eV²", "3.8 × 10⁸", "8,390", "598 MeV"]
+
+
 def _problems(record):
     reader = models._Reader.__new__(models._Reader)
     reader.problems, reader.sourced = [], []
@@ -161,4 +174,6 @@ def test_the_validator_refuses_wrong_or_missing_numbers():
     assert broken(lambda r: r["experiments"][t2k].update(places=[]))
     assert broken(lambda r: r["experiments"][t2k]["energy"].pop("quote"))
     assert broken(lambda r: r["splittings"][0]["dm2"].update(value=7.5e-5))
+    nomad = next(n for n, e in enumerate(MAP["experiments"]) if e["slug"] == "nomad")
+    assert broken(lambda r: r["experiments"][nomad]["energy"].update(value=5.4))  # inside "45.4"
     assert broken(lambda r: r["not_plotted"][0]["ids"].append("experiment:t2k"))

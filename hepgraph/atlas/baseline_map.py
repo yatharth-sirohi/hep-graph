@@ -8,6 +8,7 @@ energy, or listed under `not_plotted` with the reason.
 from __future__ import annotations
 
 import math
+import re
 from typing import Any
 
 SLUG, TYPE = 'baseline-map', 'baseline_map'
@@ -31,6 +32,14 @@ def printed(value: float) -> str:
     return f'{value / 10 ** math.floor(math.log10(value)):.4g}'
 
 
+def holds(quote: str, value: float) -> bool:
+    """Whether the quote prints the number as a whole number, not inside another one (5.4 in 45.4)."""
+    digits = re.compile(r'\d+(?:\.\d+)?')
+    want = float(printed(value))
+    # "2,800" is one number and "295,335.2" metres holds 295 km: read the comma both ways.
+    return any(float(d) == want for text in (quote, quote.replace(',', '')) for d in digits.findall(text))
+
+
 def read(reader, record: dict, lookup, schema_name: str, length_units) -> None:
     """Report into `reader` everything wrong with the record."""
     def bad(tokens, message, rule='model-type'):
@@ -40,7 +49,7 @@ def read(reader, record: dict, lookup, schema_name: str, length_units) -> None:
         value = node.get(key) if isinstance(node, dict) else None
         if not _positive(value):
             bad((*tokens, key), f'{value!r} is not a positive number', 'model-dimension')
-        elif printed(value) not in str(node.get(quote, '')).replace(',', ''):
+        elif not holds(str(node.get(quote, '')), value):
             bad((*tokens, quote), f'the quote does not hold {printed(value)}', 'model-quote')
 
     def sourced(node, tokens):

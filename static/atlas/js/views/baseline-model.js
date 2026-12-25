@@ -10,13 +10,13 @@ import { buildCsv } from '../research/files.js';
 export const PHASE = MODEL.phaseFactor; // 1.267 for eV^2, km, GeV (equally eV^2, m, MeV)
 export const LIMITS = Object.freeze({
   E: [1, 100000],     // MeV
-  L: [0.001, 3000],   // km
+  L: [0.003, 3000],   // km: the chart's own range
   dm2: [1e-5, 100],   // eV^2
   s2: [0.01, 1],      // sin^2 2theta
 });
 /** "Strongest": sin^2(phase) at least one half around the first maximum, phase from pi/4 to 3 pi/4. */
 export const BAND = Object.freeze([0.5, 1.5]); // times the distance of the first maximum
-/** Above this phase the wiggles are finer than any beam or detector resolves: their average is drawn. */
+/** Above this phase the wiggles are too fine to draw: their average is drawn. */
 export const FAST_PHASE = 20 * Math.PI;
 
 const theta = (s2) => (Math.asin(Math.sqrt(s2)) * 90) / Math.PI; // degrees, from sin^2 2theta
@@ -105,6 +105,14 @@ export function resolve(data, view) {
   };
 }
 
+/** Where an experiment outside every band stands: the splitting it opens with and its distance in units of that first maximum. */
+export function standing(data, point) {
+  const own = resolve(data, { exp: point.slug });
+  const row = presetOf(data, own.dm2, own.s2);
+  const ratio = point.main.km / maximumDistance(point.energy.typical, row.dm2.value);
+  return { row, ratio, where: ratio < BAND[0] ? 'short' : ratio <= BAND[1] ? 'first' : ratio >= 2.5 && ratio <= 3.5 ? 'second' : 'beyond' };
+}
+
 /** The numbers the page reads out. */
 export function reading({ km, mev, dm2, s2 }) {
   const ph = phase(km, mev, dm2);
@@ -139,7 +147,15 @@ export function curve({ km, dm2, s2 }, lo, hi, steps = 900) {
   });
 }
 
-const trim = (n, digits = 3) => Number(n.toPrecision(digits)).toLocaleString('en-US', { maximumSignificantDigits: digits });
+const RAISED = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+/** A number to `digits` figures; very small and very large ones as a power of ten. */
+export const trim = (n, digits = 3) => {
+  if (n !== 0 && (n < 1e-3 || n >= 1e6)) {
+    const [mantissa, power] = n.toExponential(digits - 1).split('e');
+    return `${Number(mantissa)} × 10${[...String(Number(power))].map((c) => RAISED[c]).join('')}`;
+  }
+  return Number(n.toPrecision(digits)).toLocaleString('en-US', { maximumSignificantDigits: digits });
+};
 export const kmText = (km) => (km < 1 ? `${trim(km * 1000)} m` : `${trim(km, 4)} km`);
 export const mevText = (mev) => (mev < 1000 ? `${trim(mev)} MeV` : `${trim(mev / 1000)} GeV`);
 export const dm2Text = (dm2) => `${trim(dm2, 4)} eV²`;
@@ -176,6 +192,7 @@ export function publishedValues(data) {
 
 export function csvText(data, state, sources, { link, accessed }) {
   const r = reading(state);
+  const cited = (v) => [v.sources.join(' '), v.sources.map((id) => reference(sources[id])).join(' '), v.locator, v.quote];
   const mine = [
     ['your input', state.experiment.name, 'experiment chosen', state.experiment.slug, ''],
     ['your input', '', 'delta m^2', state.dm2, 'eV^2'], ['your input', '', 'sin^2 2theta', state.s2, ''],
@@ -184,9 +201,8 @@ export function csvText(data, state, sources, { link, accessed }) {
     ['computed', '', r.fast ? 'chance of change (averaged)' : 'chance of change', tidy(r.change), ''],
     ['computed', '', 'distance of first maximum at this energy', tidy(r.maxKm), 'km'],
     ['computed', '', 'energy of first maximum at this distance', tidy(r.maxMeV), 'MeV'],
-  ].map((row) => [...row, '', '', '', '']);
-  const published = publishedValues(data).map((v) => ['published', v.item, v.quantity, v.value, v.unit,
-    v.sources.join(' '), v.sources.map((id) => reference(sources[id])).join(' '), v.locator, v.quote]);
+  ].map((row) => [...row, ...(row[0] === 'computed' ? cited(data.formula) : ['', '', 'set on the page', ''])]);
+  const published = publishedValues(data).map((v) => ['published', v.item, v.quantity, v.value, v.unit, ...cited(v)]);
   return buildCsv({
     preamble: [
       'HEP Atlas: why each neutrino experiment sits where it does',

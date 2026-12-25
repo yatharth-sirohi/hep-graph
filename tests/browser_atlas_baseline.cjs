@@ -111,6 +111,12 @@ const ROUTE = '/atlas/view/baseline';
     assert.match(await page.locator('#bl-rest').innerText(), /from many distances[\s\S]*Super-Kamiokande/);
   });
 
+  await record('an experiment outside the bands says where it stands', async (open) => {
+    const page = await open('?le5=essnusb');
+    assert.match(await page.locator('#bl-tests').innerText(), /2\.81 times[\s\S]*second maximum/);
+    assert.match(await page.locator('#bl-words').innerText(), /located at the second oscillation maximum/);
+  });
+
   await record('the downloads hold the inputs, results, published values and sources', async (open) => {
     const page = await open('?le5=daya-bay&le3=4');
     const csv = await download(page, '#bl-csv');

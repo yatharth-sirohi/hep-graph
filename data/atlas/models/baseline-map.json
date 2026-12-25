@@ -176,7 +176,7 @@
             "value": 750
           },
           "id": "far",
-          "label": "Detector"
+          "label": "Detector from the nearest of its three reactors"
         }
       ],
       "slug": "palo-verde",
@@ -354,7 +354,7 @@
             "value": 7.93
           },
           "id": "far",
-          "label": "Detector"
+          "label": "Detector at its nearest position"
         }
       ],
       "slug": "prospect",
@@ -406,7 +406,7 @@
             "value": 10.7
           },
           "id": "far",
-          "label": "Detector"
+          "label": "Detector at its nearest position"
         }
       ],
       "slug": "danss",
@@ -432,7 +432,7 @@
             "value": 6.3
           },
           "id": "far",
-          "label": "Detector"
+          "label": "Detector at its nearest position"
         }
       ],
       "slug": "solid",
@@ -458,7 +458,7 @@
             "value": 6
           },
           "id": "far",
-          "label": "Detector"
+          "label": "Detector at its nearest position"
         }
       ],
       "slug": "neutrino-4",
@@ -613,7 +613,6 @@
             "locator": "NOvA monopole search, detector description",
             "quote": "the 14 kt Far Detector (FD) is located on the surface, 810 km from the target, near Ash River, Minnesota",
             "sources": [
-              "src:nova-prd-2022-oscillation-parameters",
               "src:nova-arxiv-2025-monopole-search"
             ],
             "unit": "km",
@@ -687,7 +686,6 @@
             "locator": "MINOS sterile-neutrino search abstract",
             "quote": "over distances of 1.04 and 735 km",
             "sources": [
-              "src:minos-detector-paper-2008",
               "src:minos-prl-2016-sterile-search"
             ],
             "unit": "km",
@@ -746,7 +744,14 @@
         }
       ],
       "slug": "minos-plus",
-      "source": "beam"
+      "source": "beam",
+      "why": {
+        "locator": "arXiv:1710.06488, introduction",
+        "quote": "peaked at 7 GeV, well above the 1.6 GeV energy corresponding to the maximum three-flavor disappearance oscillation probability at 735 km. The broader energy range covered with high statistics improves the MINOS+ sensitivity to exotic phenomena such as sterile neutrinos",
+        "sources": [
+          "src:minos-plus-sterile-neutrino-limit-2017"
+        ]
+      }
     },
     {
       "energy": {
@@ -779,7 +784,14 @@
         }
       ],
       "slug": "opera",
-      "source": "beam"
+      "source": "beam",
+      "why": {
+        "locator": "arXiv:1006.1623, the CNGS beam",
+        "quote": "The beam is optimized for the observation of ντ CC interactions.",
+        "sources": [
+          "src:opera-first-tau-candidate-2010"
+        ]
+      }
     },
     {
       "energy": {
@@ -813,7 +825,14 @@
         }
       ],
       "slug": "essnusb",
-      "source": "beam"
+      "source": "beam",
+      "why": {
+        "locator": "arXiv:2206.01208, introduction",
+        "quote": "this allows the far neutrino detector to be located at the second oscillation maximum, where the CP violation signal is almost 3 times larger than at the first maximum",
+        "sources": [
+          "src:essnusb-cdr-2022"
+        ]
+      }
     },
     {
       "energy": {
@@ -900,7 +919,7 @@
             "dimension": "length",
             "display": "600 m",
             "locator": "SBN proposal, detector locations",
-            "quote": "The far detector (the improved ICARUS-T600) will be located in a new building 600 m from the BNB target.",
+            "quote": "The far detector (the improved ICARUS-T600) will be located in a new building 600 m from the BNB target",
             "sources": [
               "src:sbn-proposal-2015"
             ],
@@ -994,8 +1013,7 @@
             "locator": "§1.2",
             "quote": "The detector was located about 30 m from the neutrino source and was shielded by the equivalent of 9 m of steel.",
             "sources": [
-              "src:lsnd-nim-1997-detector-paper",
-              "src:rf07-lsnd-nim-1997-arxiv-abs"
+              "src:lsnd-nim-1997-detector-paper"
             ],
             "unit": "m",
             "value": 30
@@ -1080,7 +1098,11 @@
         "experiment:km3net",
         "experiment:macro",
         "experiment:soudan-2",
-        "experiment:jinping-neutrino-experiment"
+        "experiment:jinping-neutrino-experiment",
+        "experiment:homestake",
+        "experiment:gallex-gno",
+        "experiment:sage",
+        "experiment:kamiokande"
       ],
       "reason": "Watches neutrinos from the atmosphere, the Sun or distant space: they arrive from many distances, so there is no one distance to plot."
     },
