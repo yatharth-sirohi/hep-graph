@@ -443,8 +443,8 @@ OUTSIDE = "You are outside the detector."
 VERIFIED = [
     # CMS, LZ, Super-Kamiokande: a cylinder is left by its radius, not by the corner of its box
     ("cms", 80, "9.5 m, outside the detector", OUTSIDE),
-    ("lz", 80, "3.5 m, in the water shield tank", "You are inside the water shield tank."),
-    ("lz", 90, "4.2 m, outside the detector", OUTSIDE),
+    ("lz", 90, "4 m, in the water shield tank", "You are inside the water shield tank."),
+    ("lz", 95, "4.5 m, outside the detector", OUTSIDE),
     ("super-kamiokande", 70, "19 m, in the steel tank and outer detector water",
      "You are inside the steel tank and outer detector water."),
     ("super-kamiokande", 80, "21 m, outside the detector", OUTSIDE),
