@@ -1,0 +1,555 @@
+{
+  "caveats": [
+    "CDF and D0 are separate experiments: the data of one does not add to the data of the other, except in the combinations.",
+    "The first run collided at 1.8 TeV and the second at 1.96 TeV, so the production cross sections of the two are not the same quantity.",
+    "A plain Poisson count of the printed numbers ignores the uncertainty on the background and the way channels were combined, so it does not give the significance the paper states. Show the paper’s value.",
+    "The later papers print no significance: the question had been settled, and they measure the mass and the rate.",
+    "CDF counts b-tags as well as events: one event can hold two tags."
+  ],
+  "facts": {
+    "cdf_dilepton_background": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "1.3 events",
+      "locator": "arXiv:hep-ex/9503002, section on the summary of the b-tag and dilepton counts",
+      "note": "",
+      "quote": "In summary, we find 37 b-tagged W + ≥ 3-jet events that contain 27 SVX tags compared to 6.7 ± 2.1 expected from background and 23 SLT tags with an estimated background of 15.4 ± 2.0. There are 6 dilepton events compared to 1.3 ± 0.3 events expected from background.",
+      "sources": [
+        "src:rf10-cdf-top-observation-arxiv"
+      ],
+      "unit": "",
+      "value": 1.3,
+      "verified_at": "2026-12-22"
+    },
+    "cdf_dilepton_observed": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "6 events",
+      "locator": "arXiv:hep-ex/9503002, section on the summary of the b-tag and dilepton counts",
+      "note": "",
+      "quote": "In summary, we find 37 b-tagged W + ≥ 3-jet events that contain 27 SVX tags compared to 6.7 ± 2.1 expected from background and 23 SLT tags with an estimated background of 15.4 ± 2.0. There are 6 dilepton events compared to 1.3 ± 0.3 events expected from background.",
+      "sources": [
+        "src:rf10-cdf-top-observation-arxiv"
+      ],
+      "unit": "",
+      "value": 6,
+      "verified_at": "2026-12-22"
+    },
+    "cdf_lumi": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "integrated_luminosity",
+      "display": "67 pb⁻¹",
+      "locator": "arXiv:hep-ex/9503002, abstract",
+      "note": "",
+      "quote": "We establish the existence of the top quark using a 67 pb−1 data sample",
+      "sources": [
+        "src:rf10-cdf-top-observation-arxiv"
+      ],
+      "unit": "pb^-1",
+      "value": 67,
+      "verified_at": "2026-12-22"
+    },
+    "cdf_slt_background": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "15.4 tags",
+      "locator": "arXiv:hep-ex/9503002, section on the summary of the b-tag and dilepton counts",
+      "note": "",
+      "quote": "In summary, we find 37 b-tagged W + ≥ 3-jet events that contain 27 SVX tags compared to 6.7 ± 2.1 expected from background and 23 SLT tags with an estimated background of 15.4 ± 2.0. There are 6 dilepton events compared to 1.3 ± 0.3 events expected from background.",
+      "sources": [
+        "src:rf10-cdf-top-observation-arxiv"
+      ],
+      "unit": "",
+      "value": 15.4,
+      "verified_at": "2026-12-22"
+    },
+    "cdf_slt_observed": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "23 tags",
+      "locator": "arXiv:hep-ex/9503002, section on the summary of the b-tag and dilepton counts",
+      "note": "Tags, not events: the 23 tags are in 22 events.",
+      "quote": "In summary, we find 37 b-tagged W + ≥ 3-jet events that contain 27 SVX tags compared to 6.7 ± 2.1 expected from background and 23 SLT tags with an estimated background of 15.4 ± 2.0. There are 6 dilepton events compared to 1.3 ± 0.3 events expected from background.",
+      "sources": [
+        "src:rf10-cdf-top-observation-arxiv"
+      ],
+      "unit": "",
+      "value": 23,
+      "verified_at": "2026-12-22"
+    },
+    "cdf_svx_background": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "6.7 tags",
+      "locator": "arXiv:hep-ex/9503002, section on the summary of the b-tag and dilepton counts",
+      "note": "",
+      "quote": "In summary, we find 37 b-tagged W + ≥ 3-jet events that contain 27 SVX tags compared to 6.7 ± 2.1 expected from background and 23 SLT tags with an estimated background of 15.4 ± 2.0. There are 6 dilepton events compared to 1.3 ± 0.3 events expected from background.",
+      "sources": [
+        "src:rf10-cdf-top-observation-arxiv"
+      ],
+      "unit": "",
+      "value": 6.7,
+      "verified_at": "2026-12-22"
+    },
+    "cdf_svx_observed": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "27 tags",
+      "locator": "arXiv:hep-ex/9503002, section on the summary of the b-tag and dilepton counts",
+      "note": "Tags, not events: the 27 tagged jets are in 21 events.",
+      "quote": "In summary, we find 37 b-tagged W + ≥ 3-jet events that contain 27 SVX tags compared to 6.7 ± 2.1 expected from background and 23 SLT tags with an estimated background of 15.4 ± 2.0. There are 6 dilepton events compared to 1.3 ± 0.3 events expected from background.",
+      "sources": [
+        "src:rf10-cdf-top-observation-arxiv"
+      ],
+      "unit": "",
+      "value": 27,
+      "verified_at": "2026-12-22"
+    },
+    "d0_background": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "3.8 events",
+      "locator": "arXiv:hep-ex/9503003, abstract",
+      "note": "",
+      "quote": "We observed 17 events with an expected background of 3.8 ± 0.6 events.",
+      "sources": [
+        "src:rf10-d0-top-observation-arxiv"
+      ],
+      "unit": "",
+      "value": 3.8,
+      "verified_at": "2026-12-22"
+    },
+    "d0_lumi": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "integrated_luminosity",
+      "display": "about 50 pb⁻¹",
+      "locator": "arXiv:hep-ex/9503003, abstract",
+      "note": "",
+      "quote": "with an integrated luminosity of approximately 50 pb−1",
+      "sources": [
+        "src:rf10-d0-top-observation-arxiv"
+      ],
+      "unit": "pb^-1",
+      "value": 50,
+      "verified_at": "2026-12-22"
+    },
+    "d0_observed": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "17 events",
+      "locator": "arXiv:hep-ex/9503003, abstract",
+      "note": "",
+      "quote": "We observed 17 events with an expected background of 3.8 ± 0.6 events.",
+      "sources": [
+        "src:rf10-d0-top-observation-arxiv"
+      ],
+      "unit": "",
+      "value": 17,
+      "verified_at": "2026-12-22"
+    },
+    "top_mass": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "energy",
+      "display": "174.34 GeV",
+      "locator": "arXiv:1407.2682, abstract",
+      "note": "A preliminary average, as the paper says. The paper writes GeV/c2.",
+      "quote": "the resulting preliminary Tevatron average mass of the top quark is Mt = 174.34 ± 0.64 GeV/c2",
+      "sources": [
+        "src:ds2-tevatron-top-mass-arxiv-1407-2682"
+      ],
+      "unit": "GeV",
+      "value": 174.34,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "figure": "Published checkpoints only: at each, the data used, the events or tags counted beside the expected background, the significance where the paper states one, and the mass and pair production cross section with their uncertainties. Anything drawn between checkpoints is illustrative.",
+  "quantity": "How sure CDF and D0 could be that the top quark is there, and then how well its mass and production rate were known, as data was collected.",
+  "schema": "hep-atlas/0.2",
+  "slug": "discovery-top",
+  "stages": [
+    {
+      "background": "see the three channels; the paper prints no single total",
+      "background_quote": "Each of the analyses presented above shows an excess of events over expected backgrounds",
+      "confidence": "verified",
+      "counts": [
+        {
+          "background": 0.56,
+          "background_error": null,
+          "background_minus": 0.13,
+          "background_plus": 0.25,
+          "label": "dilepton events",
+          "observed": 2
+        },
+        {
+          "background": 2.3,
+          "background_error": 0.3,
+          "label": "SVX-tagged events",
+          "observed": 6
+        },
+        {
+          "background": 3.1,
+          "background_error": 0.3,
+          "label": "SLT-tagged events",
+          "observed": 7
+        }
+      ],
+      "counts_locator": "arXiv:hep-ex/9405005, text, results of the counting analyses",
+      "counts_quote": "The dilepton analysis observes two events with a background of 0.56 +0.25 −0.13 . The lepton+jets b-tag analysis identifies ten events: six events with a background of 2.3±0.3 using the SVX tagging algorithm, and seven events with a background of 3.1±0.3 using the SLT tagging algorithm, with three of these events tagged by both algorithms.",
+      "cross_section_pb": {
+        "minus": 4.8,
+        "plus": 6.1,
+        "quote": "The tt̄ production cross section is measured to be 13.9 +6.1 −4.8 pb.",
+        "value": 13.9
+      },
+      "date": "1994-05",
+      "energy_tev": 1.8,
+      "events": 12,
+      "events_quote": "We find 12 events consistent with either two W bosons, or a W boson and at least one b jet.",
+      "experiment": "CDF",
+      "id": "cdf-1994",
+      "locator": "arXiv:hep-ex/9405005, abstract",
+      "lumi": 19.3,
+      "lumi_approx": false,
+      "lumi_quote": "with an integrated luminosity of 19.3 pb−1",
+      "lumi_unit": "pb^-1",
+      "lumi_up_to": false,
+      "mass_gev": {
+        "minus": 10,
+        "plus": 10,
+        "quote": "fits to individual events yield a top quark mass of 174 ± 10 +13 −12 GeV/c2",
+        "syst_minus": 12,
+        "syst_plus": 13,
+        "value": 174
+      },
+      "note": "",
+      "probability": 0.0026,
+      "probability_quote": "The probability that the measured yield is consistent with the background is 0.26%.",
+      "quote": "The probability that the measured yield is consistent with the background is 0.26%.",
+      "result": "mass 174 ± 10 +13 −12 GeV; cross section 13.9 +6.1 −4.8 pb",
+      "result_quote": "fits to individual events yield a top quark mass of 174 ± 10 +13 −12 GeV/c2",
+      "sigma": 2.8,
+      "sigma_locator": "arXiv:hep-ex/9405005, text, combined probability",
+      "sigma_quote": "This corresponds to a 2.8σ excess for a Gaussian probability function.",
+      "sources": [
+        "src:ds2-cdf-top-evidence-arxiv-9405005"
+      ],
+      "verified_at": "2026-12-22",
+      "what": "Evidence, not yet an observation",
+      "when": "May 1994 paper"
+    },
+    {
+      "background": "6.7 ± 2.1 SVX tags, 15.4 ± 2.0 SLT tags, 1.3 ± 0.3 dilepton events",
+      "background_quote": "In summary, we find 37 b-tagged W + ≥ 3-jet events that contain 27 SVX tags compared to 6.7 ± 2.1 expected from background and 23 SLT tags with an estimated background of 15.4 ± 2.0. There are 6 dilepton events compared to 1.3 ± 0.3 events expected from background.",
+      "confidence": "verified",
+      "counts": [
+        {
+          "background": 6.7,
+          "background_error": 2.1,
+          "label": "SVX tags",
+          "observed": 27
+        },
+        {
+          "background": 15.4,
+          "background_error": 2.0,
+          "label": "SLT tags",
+          "observed": 23
+        },
+        {
+          "background": 1.3,
+          "background_error": 0.3,
+          "label": "dilepton events",
+          "observed": 6
+        }
+      ],
+      "counts_locator": "arXiv:hep-ex/9503002, section on the summary of the b-tag and dilepton counts",
+      "counts_quote": "In summary, we find 37 b-tagged W + ≥ 3-jet events that contain 27 SVX tags compared to 6.7 ± 2.1 expected from background and 23 SLT tags with an estimated background of 15.4 ± 2.0. There are 6 dilepton events compared to 1.3 ± 0.3 events expected from background.",
+      "cross_section_pb": {
+        "minus": 2.4,
+        "plus": 3.6,
+        "quote": "We measure the top quark mass to be 176 ± 8(stat.) ± 10(sys.) GeV/c2 , and the tt̄ production cross section to be 6.8 +3.6 −2.4 pb.",
+        "value": 6.8
+      },
+      "date": "1995-03",
+      "energy_tev": 1.8,
+      "experiment": "CDF",
+      "id": "cdf-1995",
+      "locator": "arXiv:hep-ex/9503002, text, combined probability",
+      "lumi": 67,
+      "lumi_approx": false,
+      "lumi_locator": "arXiv:hep-ex/9503002, abstract",
+      "lumi_quote": "We establish the existence of the top quark using a 67 pb−1 data sample",
+      "lumi_unit": "pb^-1",
+      "lumi_up_to": false,
+      "mass_gev": {
+        "minus": 8,
+        "plus": 8,
+        "quote": "We measure the top quark mass to be 176 ± 8(stat.) ± 10(sys.) GeV/c2 , and the tt̄ production cross section to be 6.8 +3.6 −2.4 pb.",
+        "syst_minus": 10,
+        "syst_plus": 10,
+        "value": 176
+      },
+      "note": "",
+      "probability": 1e-06,
+      "probability_quote": "The result is 1 × 10−6, which is equivalent to a 4.8σ deviation in a Gaussian distribution",
+      "quote": "The result is 1 × 10−6, which is equivalent to a 4.8σ deviation in a Gaussian distribution",
+      "result": "mass 176 ± 8 ± 10 GeV; cross section 6.8 +3.6 −2.4 pb",
+      "result_quote": "We measure the top quark mass to be 176 ± 8(stat.) ± 10(sys.) GeV/c2 , and the tt̄ production cross section to be 6.8 +3.6 −2.4 pb.",
+      "sigma": 4.8,
+      "sigma_quote": "The result is 1 × 10−6, which is equivalent to a 4.8σ deviation in a Gaussian distribution",
+      "sources": [
+        "src:rf10-cdf-top-observation-arxiv"
+      ],
+      "verified_at": "2026-12-22",
+      "what": "Observation",
+      "when": "March 1995 paper"
+    },
+    {
+      "background": "3.8 ± 0.6 events",
+      "background_quote": "We observed 17 events with an expected background of 3.8 ± 0.6 events.",
+      "confidence": "verified",
+      "counts": [
+        {
+          "background": 3.8,
+          "background_error": 0.6,
+          "label": "events, all channels",
+          "observed": 17
+        }
+      ],
+      "counts_locator": "arXiv:hep-ex/9503003, abstract",
+      "counts_quote": "We observed 17 events with an expected background of 3.8 ± 0.6 events.",
+      "cross_section_pb": {
+        "minus": 2.2,
+        "plus": 2.2,
+        "quote": "we have observed the top quark and measure its mass to be 199 +19 −21 (stat.) ± 22 (syst.) GeV/c2 and its production cross section to be 6.4 ± 2.2 pb.",
+        "value": 6.4
+      },
+      "date": "1995-03",
+      "energy_tev": 1.8,
+      "events": 17,
+      "events_quote": "We observed 17 events with an expected background of 3.8 ± 0.6 events.",
+      "experiment": "D0",
+      "id": "d0-1995",
+      "locator": "arXiv:hep-ex/9503003, abstract",
+      "lumi": 50,
+      "lumi_approx": true,
+      "lumi_quote": "with an integrated luminosity of approximately 50 pb−1",
+      "lumi_unit": "pb^-1",
+      "lumi_up_to": false,
+      "mass_gev": {
+        "minus": 21,
+        "plus": 19,
+        "quote": "we have observed the top quark and measure its mass to be 199 +19 −21 (stat.) ± 22 (syst.) GeV/c2 and its production cross section to be 6.4 ± 2.2 pb.",
+        "syst_minus": 22,
+        "syst_plus": 22,
+        "value": 199
+      },
+      "note": "",
+      "probability": 2e-06,
+      "probability_quote": "The probability for an upward fluctuation of the background to produce the observed signal is 2 × 10−6 (equivalent to 4.6 standard deviations).",
+      "quote": "The probability for an upward fluctuation of the background to produce the observed signal is 2 × 10−6 (equivalent to 4.6 standard deviations).",
+      "result": "mass 199 +19 −21 ± 22 GeV; cross section 6.4 ± 2.2 pb",
+      "result_quote": "we have observed the top quark and measure its mass to be 199 +19 −21 (stat.) ± 22 (syst.) GeV/c2 and its production cross section to be 6.4 ± 2.2 pb.",
+      "sigma": 4.6,
+      "sigma_quote": "The probability for an upward fluctuation of the background to produce the observed signal is 2 × 10−6 (equivalent to 4.6 standard deviations).",
+      "sources": [
+        "src:rf10-d0-top-observation-arxiv"
+      ],
+      "verified_at": "2026-12-22",
+      "what": "Observation",
+      "when": "March 1995 paper"
+    },
+    {
+      "confidence": "verified",
+      "date": "1997-03",
+      "energy_tev": 1.8,
+      "experiment": "D0",
+      "id": "d0-1997-mass",
+      "locator": "arXiv:hep-ex/9703008, abstract",
+      "lumi": 125,
+      "lumi_approx": false,
+      "lumi_quote": "collisions in a 125 pb−1 exposure at the Fermilab Tevatron",
+      "lumi_unit": "pb^-1",
+      "lumi_up_to": false,
+      "mass_gev": {
+        "minus": 5.6,
+        "plus": 5.6,
+        "quote": "Likelihood fits to the data yield mt = 173.3 ± 5.6 (stat) ± 6.2 (syst) GeV/c2.",
+        "syst_minus": 6.2,
+        "syst_plus": 6.2,
+        "value": 173.3
+      },
+      "note": "",
+      "quote": "Likelihood fits to the data yield mt = 173.3 ± 5.6 (stat) ± 6.2 (syst) GeV/c2.",
+      "result": "mass 173.3 ± 5.6 ± 6.2 GeV",
+      "result_quote": "Likelihood fits to the data yield mt = 173.3 ± 5.6 (stat) ± 6.2 (syst) GeV/c2.",
+      "sources": [
+        "src:ds2-d0-top-mass-arxiv-9703008"
+      ],
+      "verified_at": "2026-12-22",
+      "what": "Mass from the full first run",
+      "when": "March 1997 paper"
+    },
+    {
+      "background": "13.7 ± 2.2 events",
+      "background_quote": "We observe 39 tt̄ candidate events in the dilepton and lepton+jets decay channels with an expected background of 13.7 ± 2.2 events.",
+      "confidence": "verified",
+      "counts": [
+        {
+          "background": 13.7,
+          "background_error": 2.2,
+          "label": "events, all channels",
+          "observed": 39
+        }
+      ],
+      "counts_locator": "arXiv:hep-ex/9704015, abstract",
+      "counts_quote": "We observe 39 tt̄ candidate events in the dilepton and lepton+jets decay channels with an expected background of 13.7 ± 2.2 events.",
+      "cross_section_pb": {
+        "minus": 1.8,
+        "plus": 1.8,
+        "quote": "For a top quark mass of 173.3 GeV/c2 , we measure the tt̄ production cross section to be 5.5 ± 1.8 pb.",
+        "value": 5.5
+      },
+      "date": "1997-04",
+      "energy_tev": 1.8,
+      "events": 39,
+      "events_quote": "We observe 39 tt̄ candidate events in the dilepton and lepton+jets decay channels with an expected background of 13.7 ± 2.2 events.",
+      "experiment": "D0",
+      "id": "d0-1997-rate",
+      "locator": "arXiv:hep-ex/9704015, abstract",
+      "lumi": 125,
+      "lumi_approx": true,
+      "lumi_quote": "data from an integrated luminosity of approximately 125 pb−1",
+      "lumi_unit": "pb^-1",
+      "lumi_up_to": false,
+      "note": "",
+      "quote": "For a top quark mass of 173.3 GeV/c2 , we measure the tt̄ production cross section to be 5.5 ± 1.8 pb.",
+      "result": "cross section 5.5 ± 1.8 pb (for a mass of 173.3 GeV)",
+      "result_quote": "For a top quark mass of 173.3 GeV/c2 , we measure the tt̄ production cross section to be 5.5 ± 1.8 pb.",
+      "sources": [
+        "src:ds2-d0-top-cross-section-arxiv-9704015"
+      ],
+      "verified_at": "2026-12-22",
+      "what": "Production rate from the full first run",
+      "when": "April 1997 paper"
+    },
+    {
+      "background": "8.0 ± 1.0 (SECVTX) and 13.2 ± 1.2 (SLT) events",
+      "background_quote": "expected backgrounds are 8.0±1.0 and 13.2±1.2 events, respectively.",
+      "confidence": "verified",
+      "counts": [
+        {
+          "background": 8.0,
+          "background_error": 1.0,
+          "label": "events with SECVTX tags",
+          "observed": 29
+        },
+        {
+          "background": 13.2,
+          "background_error": 1.2,
+          "label": "events with SLT tags",
+          "observed": 25
+        }
+      ],
+      "counts_locator": "arXiv:hep-ex/0101036, introduction",
+      "counts_quote": "In the W + 3, 4 jets sample we observe 29 events with one or more SECVTX tags and 25 events with one or more SLT tags. … expected backgrounds are 8.0±1.0 and 13.2±1.2 events, respectively.",
+      "cross_section_pb": {
+        "minus": 1.4,
+        "plus": 1.7,
+        "quote": "we combine these results with those from other tt̄ decay channels and obtain σtt̄ = 6.5 +1.7 −1.4 pb.",
+        "value": 6.5
+      },
+      "date": "2001-01",
+      "energy_tev": 1.8,
+      "experiment": "CDF",
+      "id": "cdf-2001",
+      "locator": "arXiv:hep-ex/0101036, abstract",
+      "lumi": 105.1,
+      "lumi_approx": false,
+      "lumi_locator": "arXiv:hep-ex/0101036, section III",
+      "lumi_quote": "integrated luminosity of 105.1 ±4.0 pb−1",
+      "lumi_unit": "pb^-1",
+      "lumi_up_to": false,
+      "note": "",
+      "quote": "we combine these results with those from other tt̄ decay channels and obtain σtt̄ = 6.5 +1.7 −1.4 pb.",
+      "result": "cross section 6.5 +1.7 −1.4 pb (for a mass of 175 GeV)",
+      "result_locator": "arXiv:hep-ex/0101036, section XVI",
+      "result_quote": "In all channels the acceptances are calculated with Mtop = 175 GeV/c2. The resulting combined tt̄ production cross section is σtt̄ = 6.5 +1.7 −1.4 pb",
+      "sources": [
+        "src:cdf-top-cross-section-arxiv-2001"
+      ],
+      "verified_at": "2026-12-22",
+      "what": "Production rate from the full first run",
+      "when": "January 2001 paper"
+    },
+    {
+      "confidence": "verified",
+      "cross_section_pb": {
+        "minus": 0.41,
+        "plus": 0.41,
+        "quote": "We obtain a value of σtt̄ = 7.60 ± 0.41 pb for a top-quark mass of mt = 172.5 GeV.",
+        "value": 7.6
+      },
+      "date": "2013-09",
+      "energy_tev": 1.96,
+      "experiment": "CDF and D0",
+      "id": "tevatron-2013-rate",
+      "locator": "arXiv:1309.7570, abstract",
+      "lumi": 8.8,
+      "lumi_approx": false,
+      "lumi_quote": "The data correspond to integrated luminosities of up to 8.8 fb−1",
+      "lumi_unit": "fb^-1",
+      "lumi_up_to": true,
+      "note": "",
+      "quote": "We obtain a value of σtt̄ = 7.60 ± 0.41 pb for a top-quark mass of mt = 172.5 GeV.",
+      "result": "cross section 7.60 ± 0.41 pb (for a mass of 172.5 GeV)",
+      "result_quote": "We obtain a value of σtt̄ = 7.60 ± 0.41 pb for a top-quark mass of mt = 172.5 GeV.",
+      "sources": [
+        "src:ds2-tevatron-top-cross-section-arxiv-1309-7570"
+      ],
+      "verified_at": "2026-12-22",
+      "what": "Production rate, second run",
+      "when": "September 2013 combination"
+    },
+    {
+      "confidence": "verified",
+      "date": "2014-07",
+      "energy_tev": "1.8 and 1.96",
+      "experiment": "CDF and D0",
+      "id": "tevatron-2014-mass",
+      "locator": "arXiv:1407.2682, abstract",
+      "lumi": 9.7,
+      "lumi_approx": false,
+      "lumi_quote": "measurements based on data corresponding to up to 9.7 fb−1",
+      "lumi_unit": "fb^-1",
+      "lumi_up_to": true,
+      "mass_gev": {
+        "minus": 0.64,
+        "plus": 0.64,
+        "quote": "the resulting preliminary Tevatron average mass of the top quark is Mt = 174.34 ± 0.64 GeV/c2",
+        "value": 174.34
+      },
+      "note": "The paper names Run I and Run II, not their energies: 1.8 TeV is printed in the 1994 to 2001 papers here and 1.96 TeV in the 2013 one.",
+      "quote": "the resulting preliminary Tevatron average mass of the top quark is Mt = 174.34 ± 0.64 GeV/c2",
+      "result": "mass 174.34 ± 0.64 GeV (preliminary)",
+      "result_quote": "the resulting preliminary Tevatron average mass of the top quark is Mt = 174.34 ± 0.64 GeV/c2",
+      "sources": [
+        "src:ds2-tevatron-top-mass-arxiv-1407-2682"
+      ],
+      "verified_at": "2026-12-22",
+      "what": "Mass, both runs (preliminary)",
+      "when": "July 2014 combination"
+    }
+  ],
+  "type": "discovery_facts"
+}

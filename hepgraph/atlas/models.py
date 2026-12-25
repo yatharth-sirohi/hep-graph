@@ -2197,14 +2197,9 @@ DISCOVERY_HIGGS_FACTS = {
     'lumi_7tev': ('integrated_luminosity', ('fb^-1',)), 'lumi_8tev': ('integrated_luminosity', ('fb^-1',)),
 }
 _COUNT, _GEV, _NB = ('count', ('',)), ('energy', ('GeV',)), ('integrated_luminosity', ('nb^-1',))
-#: Slug -> the facts its toy is drawn from. The 1983 papers print no significance, so the
-#: stages of "discovery-z" and "discovery-w" hold what they do print (`_discovery_count_stage`).
-DISCOVERIES = {
-    'discovery-higgs': DISCOVERY_HIGGS_FACTS,
-    'discovery-z': {'observed': _COUNT, 'background': _COUNT, 'lumi': _NB, 'peak': _GEV, 'spread': _GEV},
-    'discovery-w': {'signal': _COUNT, 'observed': _COUNT, 'background': _COUNT, 'background_forward': _COUNT,
-                    'lumi': _NB, 'peak': _GEV},
-}
+DISCOVERY_Z_FACTS = {'observed': _COUNT, 'background': _COUNT, 'lumi': _NB, 'peak': _GEV, 'spread': _GEV}
+DISCOVERY_W_FACTS = {'signal': _COUNT, 'observed': _COUNT, 'background': _COUNT, 'background_forward': _COUNT,
+                     'lumi': _NB, 'peak': _GEV}
 
 
 def _is_discovery(record: dict) -> bool:
@@ -2243,12 +2238,104 @@ def _discovery_count_stage(reader, stage: dict, n: int) -> None:
         reader.error('model-quote', ('stages', n, 'caveat'), 'a `caveat` needs `caveat_quote`')
 
 
+# The top quark (discovery-top.json): printed checkpoints, not a toy drawn from one window. A stage
+# holds only what its paper prints, so only `lumi` is required of every one.
+DISCOVERY_TOP_SLUG = 'discovery-top'
+DISCOVERY_TOP_FACTS = {
+    **{f'cdf_{name}_{kind}': ('count', ('',)) for name in ('svx', 'slt', 'dilepton') for kind in ('observed', 'background')},
+    'd0_observed': ('count', ('',)), 'd0_background': ('count', ('',)), 'top_mass': ('energy', ('GeV',)),
+    'cdf_lumi': ('integrated_luminosity', ('pb^-1',)), 'd0_lumi': ('integrated_luminosity', ('pb^-1',)),
+}
+
+
+_COUNT_WORDS = ('zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve')
+
+
+def _prints(number, text: str) -> bool:
+    """Whether `text` prints this whole number: 6.8 is not in "16.8" nor in "6.81"; 8 is in "8.0" and "eight"."""
+    whole, _, part = f'{number:.10f}'.rstrip('0').partition('.')
+    tail = rf'\.{part}0*' if part else r'(?:\.0+)?'
+    if re.search(rf'(?<![\d.]){whole}{tail}(?!\.?\d)', text):
+        return True
+    return number in range(1, len(_COUNT_WORDS)) and bool(re.search(rf'\b{_COUNT_WORDS[int(number)]}\b', text.lower()))
+
+
+def _prints_probability(number, text: str) -> bool:
+    """A probability as printed: a percentage, or a power of ten ("2 × 10−6")."""
+    if any(abs(float(p) / 100 - number) < 1e-9 * number for p in re.findall(r'(\d+(?:\.\d+)?)%', text)):
+        return True
+    return any(abs(float(f'{a}e-{b}') - number) < 1e-9 * number
+               for a, b in re.findall(r'(\d+(?:\.\d+)?) × 10−(\d+)', text))
+
+
+def _discovery_top_stage(reader, stage: dict, n: int) -> None:
+    def bad(rule: str, key: str, message: str) -> None:
+        reader.error(rule, ('stages', n, key), message)
+
+    def positive(value) -> bool:
+        return _number(value) and value > 0
+
+    def quoted(number, key: str) -> None:
+        if not _prints(number, _text(stage.get(key))):
+            bad('model-quote', key, f'`{key}` must hold {number:g}')
+
+    if not re.fullmatch(r'\d{4}-\d{2}', _text(stage.get('date'))):
+        bad('model-type', 'date', '`date` is a month, YYYY-MM')
+    if not positive(stage.get('lumi')) or stage.get('lumi_unit') not in schema.UNITS['integrated_luminosity']:
+        bad('model-dimension', 'lumi', 'a checkpoint needs a positive `lumi` and its `lumi_unit`')
+    else:
+        quoted(stage['lumi'], 'lumi_quote')
+        if stage['lumi_unit'].replace('^-', '−') not in _text(stage.get('lumi_quote')):
+            bad('model-quote', 'lumi_quote', '`lumi_quote` must hold the unit')
+    for key in ('result', 'result_quote'):
+        if not _text(stage.get(key)):
+            bad('model-quote', key, f'a checkpoint needs `{key}`')
+    if 'sigma' in stage:
+        if not positive(stage['sigma']):
+            bad('model-dimension', 'sigma', 'a significance is a positive number')
+        else:
+            quoted(stage['sigma'], 'sigma_quote')
+    if 'probability' in stage and not (positive(stage['probability']) and stage['probability'] < 1
+                                       and _prints_probability(stage['probability'], _text(stage.get('probability_quote')))):
+        bad('model-dimension', 'probability', 'a probability is between 0 and 1 and `probability_quote` holds it')
+    if 'events' in stage:
+        if not positive(stage['events']):
+            bad('model-dimension', 'events', '`events` is a positive number')
+        else:
+            quoted(stage['events'], 'events_quote')
+    for row in stage.get('counts') or []:
+        if not (positive(row.get('observed')) and positive(row.get('background')) and _text(row.get('label'))):
+            bad('model-dimension', 'counts', 'a count has `label`, `observed` and `background`')
+        else:
+            for key in ('observed', 'background', 'background_error', 'background_plus', 'background_minus'):
+                if row.get(key) is not None:
+                    quoted(row[key], 'counts_quote')
+    for key in ('mass_gev', 'cross_section_pb'):
+        if key not in stage:
+            continue
+        got = stage[key]
+        if not (isinstance(got, dict) and all(positive(got.get(k)) for k in ('value', 'plus', 'minus'))):
+            bad('model-dimension', key, f'`{key}` needs a positive `value`, `plus` and `minus`')
+        elif not all(_prints(got[k], _text(got.get('quote'))) for k in ('value', 'plus', 'minus', 'syst_plus', 'syst_minus') if k in got):
+            bad('model-quote', key, f'the `quote` of `{key}` must hold its numbers')
+
+
+#: Slug -> (the facts, the check of one stage). The 1983 papers print no significance, so the stages
+#: of "discovery-z" and "discovery-w" hold what they do print.
+DISCOVERIES = {
+    'discovery-higgs': (DISCOVERY_HIGGS_FACTS, _discovery_sigma_stage),
+    'discovery-z': (DISCOVERY_Z_FACTS, _discovery_count_stage),
+    'discovery-w': (DISCOVERY_W_FACTS, _discovery_count_stage),
+    DISCOVERY_TOP_SLUG: (DISCOVERY_TOP_FACTS, _discovery_top_stage),
+}
+
+
 def _discovery(record: dict) -> _Reader:
     """The findings about a `discovery_facts` file, in a reader that reads no detector."""
     reader = _Reader.__new__(_Reader)
     reader.problems, reader.sourced = [], []
     facts, stages, slug = record.get('facts'), record.get('stages'), record.get('slug')
-    needed = DISCOVERIES.get(slug)
+    needed, check_stage = DISCOVERIES.get(slug, (None, None))
     if record.get('schema') != SCHEMA or needed is None \
             or not isinstance(facts, dict) or set(facts) != set(needed) or not isinstance(stages, list) or not stages:
         reader.error('model-type', (), 'a discovery file needs `schema`, a `slug` of ' + ', '.join(DISCOVERIES)
@@ -2256,7 +2343,6 @@ def _discovery(record: dict) -> _Reader:
         return reader
     for key, (dimension, units) in needed.items():
         reader.value(facts[key], ('facts', key), dimension, units)
-    check_stage = _discovery_sigma_stage if slug == 'discovery-higgs' else _discovery_count_stage
     for n, stage in enumerate(stages):
         if not reader.cited(stage, ('stages', n)):
             continue
