@@ -180,7 +180,8 @@ export async function mount(ctx) {
   // A phone's first screen is for the picture: there the note about the size, and the way on
   // to the other models, go under it.
   const sizeNote = bundle.size_note ? h('p', { class: 'm3-note m3-size-note' }, bundle.size_note) : null;
-  const more = h('p', { class: 'm3-more' }, h('a', { href: '/atlas/view/models' }, 'All walk-in detectors'));
+  const more = h('p', { class: 'm3-more' }, [h('a', { href: '/atlas/view/models' }, 'All walk-in detectors'),
+    ...(['cms', 'atlas', 'alice'].includes(slug) ? [' \u00b7 ', h('a', { href: `/atlas/view/bend${slug === 'cms' ? '' : `?bt3=${slug}`}` }, 'Bend a track through its tracker')] : [])]);
   const root = h('div', { class: 'm3-root' }, [
     h('p', { class: 'm3-lead' }, WORDS.lead),
     narrow.matches ? null : more,

@@ -10,6 +10,7 @@ import it.  With no records every public function returns nothing.
 """
 from __future__ import annotations
 
+import json
 import math
 import re
 from typing import Any
@@ -2210,6 +2211,99 @@ def _discovery(record: dict) -> _Reader:
 
 
 # ---------------------------------------------------------------------------
+# Bend a track (views/bend.js, A43): three trackers' fields, radii and hit resolutions
+# ---------------------------------------------------------------------------
+
+BEND_SLUG = 'bend'
+_BEND_FORMULAS = ('curvature', 'sagitta', 'resolution', 'scattering')
+_BEND_PUBLISHED = {'range': ('low', 'high'), 'value': ('value',), 'design': ('a', 'b')}
+
+
+def _is_bend(record: dict) -> bool:
+    return record.get('type') == 'bend_facts'
+
+
+def _bend_quantity(reader: _Reader, holder, key, tokens: tuple, dimension: str, units, models: dict) -> None:
+    """One sourced value of `bend.json`, in `holder[key]`.  `{"from_model": slug, "field": id}`
+    or `{"from_model": slug, "layer": id, "dim": key}` is replaced by the sourced value that
+    model's record holds, so that no field or radius is typed twice."""
+    node = holder[key]
+    if isinstance(node, dict) and 'from_model' in node:
+        model = models.get(node['from_model']) or {}
+        if 'field' in node:
+            found = next((f.get('value') for f in model.get('field') or [] if f.get('id') == node['field']), None)
+        else:
+            layer = next((x for x in model.get('layers') or [] if x.get('id') == node.get('layer')), {})
+            found = (layer.get('dims') or {}).get(node.get('dim'))
+        if not (isinstance(found, dict) and 'value' in found):
+            reader.error('model-from-spec', tokens, f'the model {node["from_model"]!r} holds no value for {node!r}')
+            return
+        holder[key] = {**found, 'from_model': node['from_model']}
+        if found.get('dimension') != dimension or found.get('unit') not in units:
+            reader.error('model-dimension', tokens, f'the model value must be a {dimension} in {", ".join(units)}')
+        return
+    reader.value(node, tokens, dimension, units)
+
+
+def _bend(record: dict, models: dict) -> tuple[_Reader, dict]:
+    """The findings about `bend.json`, and the file with every model reference filled in."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    formulas, detectors = record.get('formulas'), record.get('detectors')
+    if record.get('schema') != SCHEMA or record.get('slug') != BEND_SLUG or not isinstance(formulas, dict) \
+            or set(formulas) != set(_BEND_FORMULAS) or not isinstance(detectors, list) or not detectors:
+        reader.error('model-type', (), 'the bend file needs `schema`, `slug` "bend", `detectors` and `formulas` '
+                     + ', '.join(_BEND_FORMULAS))
+        return reader, record
+    built = json.loads(json.dumps(record))
+    reader.value(built['formulas']['curvature'], ('formulas', 'curvature'), 'count', ('',))
+    for key in _BEND_FORMULAS[1:]:
+        reader.cited(built['formulas'][key], ('formulas', key))
+    for n, row in enumerate(built.get('reasons') or []):
+        reader.cited(row, ('reasons', n))
+    for d, det in enumerate(built['detectors']):
+        at = ('detectors', d)
+        if not all(_text(det.get(k)) for k in ('id', 'name')) or not det.get('groups') or 'field' not in det:
+            reader.error('model-type', at, 'a detector needs `id`, `name`, `field` and `groups`')
+            continue
+        _bend_quantity(reader, det, 'field', (*at, 'field'), 'magnetic_field', ('T',), models)
+        for g, group in enumerate(det['groups']):
+            here = (*at, 'groups', g)
+            places = 'radii' if 'radii' in group else 'span'
+            rows = group.get(places) or []
+            for i in range(len(rows)):
+                _bend_quantity(reader, rows, i, (*here, places, i), 'length', ('mm', 'cm', 'm'), models)
+            ramp = group.get('ramp')
+            if ramp:
+                count = ramp.get('n')
+                for key in ('inner', 'outer'):
+                    _bend_quantity(reader, ramp, key, (*here, 'ramp', key), 'length', ('mm',), models)
+            else:
+                runs = group.get('sigma') or []
+                count = sum(run.get('n', 0) for run in runs)
+                for i, run in enumerate(runs):
+                    _bend_quantity(reader, run, 'value', (*here, 'sigma', i), 'length', ('mm',), models)
+            said = group.get('count_source')
+            if said:
+                reader.value(said, (*here, 'count_source'), 'count', ('',))
+            if not count or (places == 'radii' and count != len(rows)) or (places == 'span' and len(rows) != 2) \
+                    or (said and said.get('value') != count):
+                reader.error('model-count', here, 'a group needs as many resolutions as radii, or a span of two '
+                                                  'radii, and its count must be the sourced one')
+        for i, row in enumerate(det.get('published') or []):
+            here = (*at, 'published', i)
+            keys = _BEND_PUBLISHED.get(row.get('kind'))
+            if keys is None:
+                reader.error('model-type', here, 'a published figure is a `range`, a `value` or a `design`')
+                continue
+            if row['kind'] != 'design':
+                _bend_quantity(reader, row, 'momentum', (*here, 'momentum'), 'energy', ('GeV',), models)
+            for key in keys:
+                _bend_quantity(reader, row, key, (*here, key), 'fraction', ('%',), models)
+    return reader, built
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -2234,6 +2328,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _ride_facts(record)
     if _is_discovery(record):
         return _discovery(record)
+    if _is_bend(record):                                             # A43
+        return _bend(record, atlas.models)[0]
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -2276,6 +2372,13 @@ def build_bundles(atlas) -> dict[str, dict]:
                 rule, tokens, message, _ = reader.problems[0]
                 raise ModelError(rule, f'{slug}#/{"/".join(map(str, tokens))}', message)
             files[f'models/{slug}.json'] = {**record, 'version': ''}
+            continue
+        if _is_bend(record):                                         # A43
+            reader, built = _bend(record, atlas.models)
+            if reader.failed:
+                rule, tokens, message, _ = reader.problems[0]
+                raise ModelError(rule, f'{slug}#/{"/".join(map(str, tokens))}', message)
+            files[f'models/{slug}.json'] = {**built, 'version': ''}
             continue
         if scale_stops.is_stops(record):                             # A34
             reader, values = _stops(record, atlas.get)

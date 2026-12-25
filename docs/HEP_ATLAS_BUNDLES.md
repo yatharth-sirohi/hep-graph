@@ -653,6 +653,12 @@ authored: the sourced `facts` and reported `stages` of "Watch a discovery grow"
 (`views/discovery.js`). Like the other files that are not detector models it is not
 in `models/index.json`.
 
+`models/bend.json` (A43) is `data/atlas/models/bend.json` with every model reference
+replaced by the sourced value that model's record holds (the value node, with
+`from_model` added): the `formulas`, the three `detectors` (`field`, `groups` of
+measured points, `published` resolutions) and the ALICE `reasons` of
+`/atlas/view/bend` (`views/bend.js`). It is not in `models/index.json`.
+
 `models/powers-of-ten.json` (A34, `scale_stops.py`) is the lazy bundle of
 `/atlas/view/powers`: `person: {m}`, `detector_slug`, `cavern` (`name` and
 `length`/`width`/`height`), `ring` (`name`, `site`, `circumference`, `outline` as

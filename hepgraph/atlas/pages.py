@@ -72,6 +72,9 @@ VIEW_PAGES = {
     'view/detector-scale': ('Detector line-up', 'Particle detectors drawn side by side at the same scale, next to a person.'),
     'view/discovery/higgs': ('Watch a discovery grow: the Higgs boson',
                              'Made-up events fill a mass histogram until the bump stands out. See why five sigma takes data.'),
+    'view/bend': ('Bend a track: how a magnet measures momentum',
+                  'Send one particle through the trackers of CMS, ATLAS and ALICE, change its momentum, the field and '
+                  'the radius, and see how far its path bows and how well the momentum is measured.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
     'view/design': ('Design a detector', 'Choose a tracker, a magnet coil, calorimeters and muon chambers, order them, '

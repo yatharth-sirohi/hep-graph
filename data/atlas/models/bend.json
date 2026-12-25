@@ -1,0 +1,746 @@
+{
+  "detectors": [
+    {
+      "field": {
+        "field": "solenoid-field",
+        "from_model": "cms"
+      },
+      "groups": [
+        {
+          "id": "pixel",
+          "name": "Pixel layers",
+          "radii": [
+            {
+              "dim": "r_in",
+              "from_model": "cms",
+              "layer": "pixel-barrel"
+            },
+            {
+              "confidence": "verified",
+              "dimension": "length",
+              "display": "7.3 cm",
+              "locator": "section 3.1.2",
+              "quote": "At radii of 4.4, 7.3 and 10.2 cm, three cylindrical layers of hybrid pixel detector modules surround the interaction point.",
+              "sources": [
+                "src:cms-jinst-2008-detector-paper"
+              ],
+              "unit": "cm",
+              "value": 7.3,
+              "verified_at": "2026-12-22"
+            },
+            {
+              "dim": "r_out",
+              "from_model": "cms",
+              "layer": "pixel-barrel"
+            }
+          ],
+          "sigma": [
+            {
+              "n": 3,
+              "value": {
+                "confidence": "verified",
+                "dimension": "length",
+                "display": "9.4 µm",
+                "locator": "arXiv:1405.6569, section 3.4",
+                "note": "The sentence is split by a figure in the file read: \"The measured hit resolution σhit in the rφ coordinate, as derived using this formula, is 9.4 µm.\"",
+                "quote": "mula, is 9.4 µm.",
+                "sources": [
+                  "src:cms-tracker-performance-arxiv-2014"
+                ],
+                "unit": "mm",
+                "value": 0.0094,
+                "verified_at": "2026-12-22"
+              }
+            }
+          ]
+        },
+        {
+          "id": "tib",
+          "name": "Strip inner barrel (TIB)",
+          "sigma": [
+            {
+              "n": 2,
+              "value": {
+                "confidence": "verified",
+                "dimension": "length",
+                "display": "23 µm",
+                "locator": "section 3.1.2",
+                "note": "Layers 1 and 2.",
+                "quote": "leading to a single point resolution of 23 µm and 35 µm, respectively.",
+                "sources": [
+                  "src:cms-jinst-2008-detector-paper"
+                ],
+                "unit": "mm",
+                "value": 0.023,
+                "verified_at": "2026-12-22"
+              }
+            },
+            {
+              "n": 2,
+              "value": {
+                "confidence": "verified",
+                "dimension": "length",
+                "display": "35 µm",
+                "locator": "section 3.1.2",
+                "note": "Layers 3 and 4.",
+                "quote": "leading to a single point resolution of 23 µm and 35 µm, respectively.",
+                "sources": [
+                  "src:cms-jinst-2008-detector-paper"
+                ],
+                "unit": "mm",
+                "value": 0.035,
+                "verified_at": "2026-12-22"
+              }
+            }
+          ],
+          "span": [
+            {
+              "dim": "r_in",
+              "from_model": "cms",
+              "layer": "strip-tracker"
+            },
+            {
+              "confidence": "verified",
+              "dimension": "length",
+              "display": "55 cm",
+              "locator": "section 3.1.2",
+              "quote": "The Tracker Inner Barrel and Disks (TIB/TID) extend in radius towards 55 cm and are composed of 4 barrel layers",
+              "sources": [
+                "src:cms-jinst-2008-detector-paper"
+              ],
+              "unit": "cm",
+              "value": 55,
+              "verified_at": "2026-12-22"
+            }
+          ]
+        },
+        {
+          "id": "tob",
+          "name": "Strip outer barrel (TOB)",
+          "sigma": [
+            {
+              "n": 4,
+              "value": {
+                "confidence": "verified",
+                "dimension": "length",
+                "display": "53 µm",
+                "locator": "section 3.1.2",
+                "note": "The first four layers.",
+                "quote": "It provides another 6 r-φ measurements with single point resolution of 53 µm and 35 µm, respectively.",
+                "sources": [
+                  "src:cms-jinst-2008-detector-paper"
+                ],
+                "unit": "mm",
+                "value": 0.053,
+                "verified_at": "2026-12-22"
+              }
+            },
+            {
+              "n": 2,
+              "value": {
+                "confidence": "verified",
+                "dimension": "length",
+                "display": "35 µm",
+                "locator": "section 3.1.2",
+                "note": "The last two layers.",
+                "quote": "It provides another 6 r-φ measurements with single point resolution of 53 µm and 35 µm, respectively.",
+                "sources": [
+                  "src:cms-jinst-2008-detector-paper"
+                ],
+                "unit": "mm",
+                "value": 0.035,
+                "verified_at": "2026-12-22"
+              }
+            }
+          ],
+          "span": [
+            {
+              "confidence": "verified",
+              "dimension": "length",
+              "display": "55 cm",
+              "locator": "section 3.1.2",
+              "quote": "The Tracker Inner Barrel and Disks (TIB/TID) extend in radius towards 55 cm",
+              "sources": [
+                "src:cms-jinst-2008-detector-paper"
+              ],
+              "unit": "cm",
+              "value": 55,
+              "verified_at": "2026-12-22"
+            },
+            {
+              "dim": "r_out",
+              "from_model": "cms",
+              "layer": "strip-tracker"
+            }
+          ]
+        }
+      ],
+      "id": "cms",
+      "name": "CMS",
+      "published": [
+        {
+          "high": {
+            "confidence": "verified",
+            "dimension": "fraction",
+            "display": "2%",
+            "locator": "section 3.1.3",
+            "quote": "For high momentum tracks (100 GeV) the transverse momentum resolution is around 1 − 2% up to |η| ≈ 1.6",
+            "sources": [
+              "src:cms-jinst-2008-detector-paper"
+            ],
+            "unit": "%",
+            "value": 2,
+            "verified_at": "2026-12-22"
+          },
+          "id": "design",
+          "kind": "range",
+          "low": {
+            "confidence": "verified",
+            "dimension": "fraction",
+            "display": "1%",
+            "locator": "section 3.1.3",
+            "quote": "For high momentum tracks (100 GeV) the transverse momentum resolution is around 1 − 2% up to |η| ≈ 1.6",
+            "sources": [
+              "src:cms-jinst-2008-detector-paper"
+            ],
+            "unit": "%",
+            "value": 1,
+            "verified_at": "2026-12-22"
+          },
+          "momentum": {
+            "confidence": "verified",
+            "dimension": "energy",
+            "display": "100 GeV/c",
+            "locator": "section 3.1.3",
+            "quote": "For high momentum tracks (100 GeV) the transverse momentum resolution is around 1 − 2% up to |η| ≈ 1.6",
+            "sources": [
+              "src:cms-jinst-2008-detector-paper"
+            ],
+            "unit": "GeV",
+            "value": 100,
+            "verified_at": "2026-12-22"
+          },
+          "words": "Design paper, simulated single muons, |η| up to about 1.6"
+        },
+        {
+          "id": "measured",
+          "kind": "value",
+          "momentum": {
+            "confidence": "verified",
+            "dimension": "energy",
+            "display": "100 GeV/c",
+            "locator": "abstract",
+            "quote": "For isolated muons of pT = 100 GeV emitted at |η | < 1.4,",
+            "sources": [
+              "src:cms-tracker-performance-arxiv-2014"
+            ],
+            "unit": "GeV",
+            "value": 100,
+            "verified_at": "2026-12-22"
+          },
+          "value": {
+            "confidence": "verified",
+            "dimension": "fraction",
+            "display": "2.8%",
+            "locator": "abstract",
+            "quote": "the resolutions are approximately 2.8% in pT",
+            "sources": [
+              "src:cms-tracker-performance-arxiv-2014"
+            ],
+            "unit": "%",
+            "value": 2.8,
+            "verified_at": "2026-12-22"
+          },
+          "words": "Tracking paper, isolated muons, |η| < 1.4"
+        }
+      ]
+    },
+    {
+      "field": {
+        "field": "solenoid-field",
+        "from_model": "atlas"
+      },
+      "groups": [
+        {
+          "id": "pixel",
+          "name": "Pixel layers",
+          "radii": [
+            {
+              "dim": "r_in",
+              "from_model": "atlas",
+              "layer": "pixel-barrel"
+            },
+            {
+              "confidence": "verified",
+              "dimension": "length",
+              "display": "88.5 mm",
+              "locator": "Table 4.3",
+              "quote": "Radius (mm) 50.5 88.5 122.5",
+              "sources": [
+                "src:atlas-detector-jinst-2008"
+              ],
+              "unit": "mm",
+              "value": 88.5,
+              "verified_at": "2026-12-22"
+            },
+            {
+              "dim": "r_out",
+              "from_model": "atlas",
+              "layer": "pixel-barrel"
+            }
+          ],
+          "sigma": [
+            {
+              "n": 3,
+              "value": {
+                "confidence": "verified",
+                "dimension": "length",
+                "display": "10 µm",
+                "locator": "section 1.2",
+                "quote": "The intrinsic accuracies in the barrel are 10 µm (R − φ )",
+                "sources": [
+                  "src:atlas-detector-jinst-2008"
+                ],
+                "unit": "mm",
+                "value": 0.01,
+                "verified_at": "2026-12-22"
+              }
+            }
+          ]
+        },
+        {
+          "id": "sct",
+          "name": "Silicon strips (SCT)",
+          "radii": [
+            {
+              "dim": "r_in",
+              "from_model": "atlas",
+              "layer": "sct-barrel"
+            },
+            {
+              "confidence": "verified",
+              "dimension": "length",
+              "display": "371 mm",
+              "locator": "Table 4.5 (average active radius in brackets)",
+              "quote": "355 (371)",
+              "sources": [
+                "src:atlas-detector-jinst-2008"
+              ],
+              "unit": "mm",
+              "value": 371,
+              "verified_at": "2026-12-22"
+            },
+            {
+              "confidence": "verified",
+              "dimension": "length",
+              "display": "443 mm",
+              "locator": "Table 4.5 (average active radius in brackets)",
+              "quote": "427 (443)",
+              "sources": [
+                "src:atlas-detector-jinst-2008"
+              ],
+              "unit": "mm",
+              "value": 443,
+              "verified_at": "2026-12-22"
+            },
+            {
+              "dim": "r_out",
+              "from_model": "atlas",
+              "layer": "sct-barrel"
+            }
+          ],
+          "sigma": [
+            {
+              "n": 4,
+              "value": {
+                "confidence": "verified",
+                "dimension": "length",
+                "display": "17 µm",
+                "locator": "section 1.2",
+                "note": "Each of the four space points is taken with this one accuracy.",
+                "quote": "The intrinsic accuracies per module in the barrel are 17 µm (R − φ )",
+                "sources": [
+                  "src:atlas-detector-jinst-2008"
+                ],
+                "unit": "mm",
+                "value": 0.017,
+                "verified_at": "2026-12-22"
+              }
+            }
+          ]
+        },
+        {
+          "count_source": {
+            "confidence": "verified",
+            "dimension": "count",
+            "display": "36",
+            "locator": "section 4",
+            "quote": "With an average of 36 hits per track",
+            "sources": [
+              "src:atlas-detector-jinst-2008"
+            ],
+            "unit": "",
+            "value": 36,
+            "verified_at": "2026-12-22"
+          },
+          "id": "trt",
+          "name": "Straw tubes (TRT)",
+          "sigma": [
+            {
+              "n": 36,
+              "value": {
+                "confidence": "verified",
+                "dimension": "length",
+                "display": "130 µm",
+                "locator": "section 1.2",
+                "quote": "for which it has an intrinsic accuracy of 130 µm per straw.",
+                "sources": [
+                  "src:atlas-detector-jinst-2008"
+                ],
+                "unit": "mm",
+                "value": 0.13,
+                "verified_at": "2026-12-22"
+              }
+            }
+          ],
+          "span": [
+            {
+              "dim": "r_in",
+              "from_model": "atlas",
+              "layer": "trt-barrel"
+            },
+            {
+              "dim": "r_out",
+              "from_model": "atlas",
+              "layer": "trt-barrel"
+            }
+          ]
+        }
+      ],
+      "id": "atlas",
+      "name": "ATLAS",
+      "published": [
+        {
+          "a": {
+            "confidence": "verified",
+            "dimension": "fraction",
+            "display": "0.05% per GeV/c",
+            "locator": "Table 1.1",
+            "quote": "σ pT /pT = 0.05% pT ⊕1%",
+            "sources": [
+              "src:atlas-detector-jinst-2008"
+            ],
+            "unit": "%",
+            "value": 0.05,
+            "verified_at": "2026-12-22"
+          },
+          "b": {
+            "confidence": "verified",
+            "dimension": "fraction",
+            "display": "1%",
+            "locator": "Table 1.1",
+            "quote": "σ pT /pT = 0.05% pT ⊕1%",
+            "sources": [
+              "src:atlas-detector-jinst-2008"
+            ],
+            "unit": "%",
+            "value": 1,
+            "verified_at": "2026-12-22"
+          },
+          "id": "design",
+          "kind": "design",
+          "words": "Design goal of the inner detector: 0.05% × pT added in quadrature to 1%"
+        }
+      ]
+    },
+    {
+      "field": {
+        "field": "l3-field",
+        "from_model": "alice"
+      },
+      "groups": [
+        {
+          "id": "its",
+          "name": "Silicon layers (ITS)",
+          "radii": [
+            {
+              "dim": "r_in",
+              "from_model": "alice",
+              "layer": "its-1"
+            },
+            {
+              "dim": "r_in",
+              "from_model": "alice",
+              "layer": "its-2"
+            },
+            {
+              "dim": "r_in",
+              "from_model": "alice",
+              "layer": "its-3"
+            },
+            {
+              "dim": "r_in",
+              "from_model": "alice",
+              "layer": "its-4"
+            },
+            {
+              "dim": "r_in",
+              "from_model": "alice",
+              "layer": "its-5"
+            },
+            {
+              "dim": "r_in",
+              "from_model": "alice",
+              "layer": "its-6"
+            }
+          ],
+          "sigma": [
+            {
+              "n": 2,
+              "value": {
+                "confidence": "verified",
+                "dimension": "length",
+                "display": "12 µm",
+                "locator": "Table 3.2",
+                "note": "Pixel layers 1 and 2.",
+                "quote": "Spatial precision rϕ (µm) 12 35 20",
+                "sources": [
+                  "src:colliders-lhc-alice-detector-jinst-2008"
+                ],
+                "unit": "mm",
+                "value": 0.012,
+                "verified_at": "2026-12-22"
+              }
+            },
+            {
+              "n": 2,
+              "value": {
+                "confidence": "verified",
+                "dimension": "length",
+                "display": "35 µm",
+                "locator": "Table 3.2",
+                "note": "Drift layers 3 and 4.",
+                "quote": "Spatial precision rϕ (µm) 12 35 20",
+                "sources": [
+                  "src:colliders-lhc-alice-detector-jinst-2008"
+                ],
+                "unit": "mm",
+                "value": 0.035,
+                "verified_at": "2026-12-22"
+              }
+            },
+            {
+              "n": 2,
+              "value": {
+                "confidence": "verified",
+                "dimension": "length",
+                "display": "20 µm",
+                "locator": "Table 3.2",
+                "note": "Strip layers 5 and 6.",
+                "quote": "Spatial precision rϕ (µm) 12 35 20",
+                "sources": [
+                  "src:colliders-lhc-alice-detector-jinst-2008"
+                ],
+                "unit": "mm",
+                "value": 0.02,
+                "verified_at": "2026-12-22"
+              }
+            }
+          ]
+        },
+        {
+          "count_source": {
+            "confidence": "verified",
+            "dimension": "count",
+            "display": "159",
+            "locator": "section 5",
+            "quote": "The TPC readout chambers have 159 tangential pad rows",
+            "sources": [
+              "src:alice-performance-arxiv-2014"
+            ],
+            "unit": "",
+            "value": 159,
+            "verified_at": "2026-12-22"
+          },
+          "id": "tpc",
+          "name": "Time projection chamber (TPC)",
+          "ramp": {
+            "inner": {
+              "confidence": "verified",
+              "dimension": "length",
+              "display": "1100 µm",
+              "locator": "Table 3.12",
+              "note": "The table gives this for a very crowded collision (dN/dy = 8000); in quieter ones the chamber does better.",
+              "quote": "Position resolution (σ ) in rϕ in z dE/dx resolution, isolated tracks dN/dy = 8000 1100 to 800 µm inner / outer radii",
+              "sources": [
+                "src:colliders-lhc-alice-detector-jinst-2008"
+              ],
+              "unit": "mm",
+              "value": 1.1,
+              "verified_at": "2026-12-22"
+            },
+            "n": 159,
+            "outer": {
+              "confidence": "verified",
+              "dimension": "length",
+              "display": "800 µm",
+              "locator": "Table 3.12",
+              "quote": "1100 to 800 µm inner / outer radii",
+              "sources": [
+                "src:colliders-lhc-alice-detector-jinst-2008"
+              ],
+              "unit": "mm",
+              "value": 0.8,
+              "verified_at": "2026-12-22"
+            }
+          },
+          "span": [
+            {
+              "dim": "r_in",
+              "from_model": "alice",
+              "layer": "tpc"
+            },
+            {
+              "dim": "r_out",
+              "from_model": "alice",
+              "layer": "tpc"
+            }
+          ]
+        }
+      ],
+      "id": "alice",
+      "name": "ALICE",
+      "published": [
+        {
+          "id": "ten",
+          "kind": "value",
+          "momentum": {
+            "confidence": "verified",
+            "dimension": "energy",
+            "display": "10 GeV/c",
+            "locator": "Table 11",
+            "quote": "∆pT /pT of ITS–TPC tracks at pT = 10 GeV/c",
+            "sources": [
+              "src:alice-performance-arxiv-2014"
+            ],
+            "unit": "GeV",
+            "value": 10,
+            "verified_at": "2026-12-22"
+          },
+          "value": {
+            "confidence": "verified",
+            "dimension": "fraction",
+            "display": "1.5%",
+            "locator": "Table 11, achieved",
+            "quote": "4–6% 10–15% 1–2% 2–3% 6% 18% 1.5% 2.5%",
+            "sources": [
+              "src:alice-performance-arxiv-2014"
+            ],
+            "unit": "%",
+            "value": 1.5,
+            "verified_at": "2026-12-22"
+          },
+          "words": "Performance paper, achieved, silicon and TPC together"
+        },
+        {
+          "id": "thirty",
+          "kind": "value",
+          "momentum": {
+            "confidence": "verified",
+            "dimension": "energy",
+            "display": "30 GeV/c",
+            "locator": "Table 11",
+            "quote": "∆pT /pT of ITS–TPC tracks at pT = 30 GeV/c",
+            "sources": [
+              "src:alice-performance-arxiv-2014"
+            ],
+            "unit": "GeV",
+            "value": 30,
+            "verified_at": "2026-12-22"
+          },
+          "value": {
+            "confidence": "verified",
+            "dimension": "fraction",
+            "display": "2.5%",
+            "locator": "Table 11, achieved",
+            "quote": "4–6% 10–15% 1–2% 2–3% 6% 18% 1.5% 2.5%",
+            "sources": [
+              "src:alice-performance-arxiv-2014"
+            ],
+            "unit": "%",
+            "value": 2.5,
+            "verified_at": "2026-12-22"
+          },
+          "words": "Performance paper, achieved, silicon and TPC together"
+        }
+      ]
+    }
+  ],
+  "formulas": {
+    "curvature": {
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "0.3 GeV/c per tesla metre",
+      "locator": "section 35.12, eq. (35.66)",
+      "quote": "momentum component perpendicular to B are related by p cos λ = 0.3 z B R",
+      "sources": [
+        "src:topic-pdg-2026-particle-detectors-accelerators"
+      ],
+      "unit": "",
+      "value": 0.3,
+      "verified_at": "2026-12-22"
+    },
+    "resolution": {
+      "confidence": "verified",
+      "locator": "section 35.12, eq. (35.69)",
+      "quote": "For arbitrary spacing of coordinates si measured along the projected trajectory and with variable measurement errors",
+      "sources": [
+        "src:topic-pdg-2026-particle-detectors-accelerators"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "sagitta": {
+      "confidence": "verified",
+      "locator": "section 35.11, eq. (35.57)",
+      "quote": "By using the sagitta, s, of the trajectory, p is given by",
+      "sources": [
+        "src:topic-pdg-2026-particle-detectors-accelerators"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "scattering": {
+      "confidence": "verified",
+      "locator": "arXiv:1405.6569, section on the performance of track reconstruction",
+      "quote": "at lower momenta, the resolution is dominated by multiple scattering",
+      "sources": [
+        "src:cms-tracker-performance-arxiv-2014"
+      ],
+      "verified_at": "2026-12-22"
+    }
+  },
+  "reasons": [
+    {
+      "confidence": "verified",
+      "locator": "section 1",
+      "quote": "The tracking was made particularly safe and robust by using mostly three-dimensional hit information with many points (up to 150) in a moderate field of 0.5 T.",
+      "sources": [
+        "src:colliders-lhc-alice-detector-jinst-2008"
+      ],
+      "verified_at": "2026-12-22",
+      "who": "ALICE"
+    },
+    {
+      "confidence": "verified",
+      "locator": "section 1",
+      "quote": "spanning more than three orders of magnitude from tens of MeV/c",
+      "sources": [
+        "src:colliders-lhc-alice-detector-jinst-2008"
+      ],
+      "verified_at": "2026-12-22",
+      "who": "ALICE"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "bend",
+  "type": "bend_facts"
+}
