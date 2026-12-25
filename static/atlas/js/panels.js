@@ -1020,6 +1020,13 @@ async function peopleInHepGraph(collaborationIds) {
 }
 
 // ---------------------------------------------------------------- experiment
+// A38: something in orbit has no place on the ground, so the globe cannot show it; say so.
+function orbitLine(record) {
+  return record.in_orbit
+    ? h('p', { class: 'orbit-line' }, [h('strong', {}, 'In orbit: '), `${record.in_orbit}. It is not on the globe, which shows places on the ground.`])
+    : null;
+}
+
 async function renderExperiment(id, timelineState) {
   const exp = ATLAS.experiments[id];
   if (!exp) return emptyNote('Unknown experiment.');
@@ -1031,6 +1038,7 @@ async function renderExperiment(id, timelineState) {
   frag.appendChild(h('h2', {}, exp.name));
   frag.appendChild(h('p', { class: 'panel-subtitle' }, kindLabel(exp.kind)));
   frag.appendChild(experimentBadge(exp, timelineState));
+  if (exp.in_orbit) frag.appendChild(orbitLine(exp));
 
   const collabs = (exp.collaboration_ids || []).map((cid) => ATLAS.collaborations[cid]).filter(Boolean);
   if (collabs.length) {
@@ -1904,6 +1912,7 @@ async function renderDetector(id, timelineState) {
   const phrase = detectorPhrase(detector);
   if (phrase) frag.appendChild(h('p', { class: 'panel-subtitle' }, phrase));
   frag.appendChild(experimentBadge(detector, timelineState));
+  if (detector.in_orbit) frag.appendChild(orbitLine(detector));
   // ---- local map view hook (§4): the compact subtitle-area affordance
   const mapChip = await localMapChip(detector);
   if (mapChip) frag.appendChild(mapChip);

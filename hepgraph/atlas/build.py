@@ -1043,7 +1043,7 @@ def _subtitle(ctx: _Context, entity_type: str, record: dict, stripped: dict) -> 
         # first: DUNE's prototypes live at CERN, and labelling DUNE "CERN" in
         # search results is simply wrong.
         return _join([humanise(record.get('kind')),
-                      ctx.name_of(_principal_facility(ctx, record)) or ''])
+                      ctx.name_of(_principal_facility(ctx, record)) or ('in orbit' if record.get('in_orbit') else '')])
     if entity_type == 'detector':
         classes = record.get('technology_classes') or []
         experiments = schema.ref_ids(record.get('experiment_ids'))

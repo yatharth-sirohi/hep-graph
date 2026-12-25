@@ -116,7 +116,7 @@ export function render(container, {
       const tr = h('tr', {});
       tr.appendChild(linkCell({ type: 'experiment', slug: e.id.split(':')[1] }, e.name, navigate));
       const facilities = (e.facility_ids || []).map((fid) => atlas.facilities[fid] && atlas.facilities[fid].name).filter(Boolean).join(', ');
-      tr.append(h('td', {}, kindLabel(e.kind)), h('td', {}, facilities), h('td', {}, titleCase(e.status)));
+      tr.append(h('td', {}, kindLabel(e.kind)), h('td', {}, e.in_orbit ? 'In orbit' : facilities), h('td', {}, titleCase(e.status)));
       return tr;
     });
   container.appendChild(table('Experiments', ['Name', 'Kind', 'Facility', 'Status'], experimentRows));

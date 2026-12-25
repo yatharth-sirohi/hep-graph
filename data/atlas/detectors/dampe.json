@@ -1,0 +1,86 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "B"
+  },
+  "experiment_ids": [
+    "experiment:dampe"
+  ],
+  "id": "detector:dampe",
+  "in_orbit": {
+    "confidence": "verified",
+    "note": "",
+    "quote": "was successfully launched into a sun-synchronous orbit at the altitude of 500 km on 2015 December 17th from the Jiuquan launch base",
+    "sources": [
+      "src:space-dampe-mission"
+    ],
+    "value": "In a Sun-synchronous orbit at 500 km",
+    "verified_at": "2026-12-22"
+  },
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "label": "in orbit, taking data",
+      "note": "The start is the date in the quote. The Atlas records no end: no source consulted states one.",
+      "quote": "was successfully launched into a sun-synchronous orbit at the altitude of 500 km on 2015 December 17th from the Jiuquan launch base",
+      "sources": [
+        "src:space-dampe-mission"
+      ],
+      "start": "2015-12-17",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {
+    "website": null
+  },
+  "name": "DAMPE detector",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:space-dampe-mission",
+    "src:space-dampe-break"
+  ],
+  "specs": {
+    "calorimeter_depth": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "about 32 radiation lengths",
+      "label": "calorimeter depth in radiation lengths",
+      "note": "",
+      "quote": "the hodoscopic BGO calorimeter, with a total depth of about 32 radiation lengths",
+      "sources": [
+        "src:space-dampe-mission"
+      ],
+      "unit": "",
+      "value": 32,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "status": "active",
+  "subsystems": [],
+  "summary": {
+    "plain": "A Chinese-led satellite that catches high-energy electrons, gamma rays and atomic nuclei in a deep stack of crystals, looking for traces of dark matter in their energies.",
+    "technical": "Plastic scintillator detector, silicon-tungsten tracker-converter, hodoscopic BGO calorimeter and neutron detector on a satellite."
+  },
+  "technology": {
+    "confidence": "verified",
+    "note": "",
+    "quote": "the hodoscopic BGO calorimeter, with a total depth of about 32 radiation lengths",
+    "sources": [
+      "src:space-dampe-mission"
+    ],
+    "value": "Scintillator, silicon-tungsten tracker, BGO calorimeter and neutron detector",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "tracking_calorimeter",
+  "technology_classes": [
+    "tracking_calorimeter"
+  ],
+  "type": "detector"
+}

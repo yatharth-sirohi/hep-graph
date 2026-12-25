@@ -1,0 +1,133 @@
+{
+  "accelerator_ids": [],
+  "aliases": [
+    "Fermi Large Area Telescope",
+    "LAT",
+    "GLAST LAT"
+  ],
+  "beamline_ids": [],
+  "collaboration_ids": [
+    "collaboration:fermi-lat"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "B"
+  },
+  "energy_regime": null,
+  "external": {
+    "greybook": null,
+    "inspire_experiment": null,
+    "wikidata": null
+  },
+  "facility_roles": [],
+  "id": "experiment:fermi-lat",
+  "in_orbit": {
+    "confidence": "verified",
+    "note": "",
+    "quote": "for Fermi’s orbit at ∼565 km and 25.5◦ inclination",
+    "sources": [
+      "src:space-fermi-lat-paper"
+    ],
+    "value": "Orbiting the Earth at about 565 km, on the Fermi satellite",
+    "verified_at": "2026-12-22"
+  },
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "label": "in orbit, taking data",
+      "note": "The start is the date in the quote. The Atlas records no end: no source consulted states one.",
+      "quote": "Fermi was launched June 11, 2008",
+      "sources": [
+        "src:space-fermi-overview"
+      ],
+      "start": "2008-06-11",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "key_specs": [
+    {
+      "label": "Mass",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "mass",
+        "display": "2,789 kg",
+        "note": "",
+        "quote": "The power required and the mass are 650 W and 2,789 kg, respectively.",
+        "sources": [
+          "src:space-fermi-lat-paper"
+        ],
+        "unit": "kg",
+        "value": 2789,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "label": "Design energy range, upper end",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "more than 300 GeV",
+        "note": "Upper end of the design range as printed: \"more than\".",
+        "quote": "covering the energy range from below 20 MeV to more than 300 GeV",
+        "sources": [
+          "src:space-fermi-lat-paper"
+        ],
+        "unit": "GeV",
+        "value": 300,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
+  "kind": "gamma_ray",
+  "lineage": [],
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:space-fermi-overview"
+      ],
+      "value": "https://fermi.gsfc.nasa.gov/science/overview.html",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Fermi-LAT",
+  "notes": [
+    "In orbit (amendment A38): no facility, no site and no place on the globe."
+  ],
+  "physics_goals": [
+    {
+      "confidence": "verified",
+      "note": "",
+      "quote": "explore the discovery space for dark matter.",
+      "sources": [
+        "src:space-fermi-lat-paper"
+      ],
+      "value": "Survey the gamma-ray sky and search for signals of dark matter",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "secondary_kinds": [],
+  "sources": [
+    "src:space-fermi-lat-paper",
+    "src:space-fermi-overview",
+    "src:space-fermi-dwarfs"
+  ],
+  "status": "active",
+  "summary": {
+    "plain": "A gamma-ray telescope on a NASA satellite. It has no lens: each gamma ray turns into an electron and a positron inside it, and their tracks show where on the sky it came from.",
+    "technical": "Pair-conversion telescope with a silicon-strip tracker with tungsten converter foils, a CsI(Tl) calorimeter and a segmented anticoincidence detector, surveying the gamma-ray sky from orbit."
+  },
+  "topic_ids": [
+    "topic:gamma-rays",
+    "topic:indirect-dark-matter-detection",
+    "topic:multimessenger-astrophysics"
+  ],
+  "type": "experiment",
+  "unique_capabilities": []
+}

@@ -1,0 +1,45 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "B"
+  },
+  "formation": null,
+  "host_facility_id": null,
+  "host_site_id": null,
+  "id": "collaboration:fermi-lat",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "label": "taking data",
+      "note": "Shown from the start of data taking; the collaboration formed earlier and no source consulted dates that.",
+      "quote": "Fermi was launched June 11, 2008",
+      "sources": [
+        "src:space-fermi-overview"
+      ],
+      "start": "2008-06-11",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "leadership": [],
+  "links": {
+    "website": null
+  },
+  "name": "Fermi-LAT Collaboration",
+  "notes": [
+    "No institution roster, member count or leadership is recorded in the Atlas for this collaboration."
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:space-fermi-lat-paper",
+    "src:space-fermi-overview"
+  ],
+  "status": "active",
+  "summary": {
+    "plain": "The team that built and runs Fermi-LAT.",
+    "technical": "Collaboration operating Fermi-LAT in orbit; no roster is recorded."
+  },
+  "type": "collaboration"
+}

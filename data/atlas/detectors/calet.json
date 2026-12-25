@@ -1,0 +1,86 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "B"
+  },
+  "experiment_ids": [
+    "experiment:calet"
+  ],
+  "id": "detector:calet",
+  "in_orbit": {
+    "confidence": "verified",
+    "note": "",
+    "quote": "The instrument was launched on August 19, 2015 and emplaced on the Japanese Experiment Module-Exposed Facility on the International Space Station",
+    "sources": [
+      "src:space-calet-extended"
+    ],
+    "value": "On the International Space Station",
+    "verified_at": "2026-12-22"
+  },
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "label": "in orbit, taking data",
+      "note": "The start is the date in the quote. The Atlas records no end: no source consulted states one.",
+      "quote": "Scientific observations [8] were started on October 13, 2015, and smooth and continuous operations have taken place since then.",
+      "sources": [
+        "src:space-calet-extended"
+      ],
+      "start": "2015-10-13",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {
+    "website": null
+  },
+  "name": "CALET instrument",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:space-calet-first",
+    "src:space-calet-extended"
+  ],
+  "specs": {
+    "calorimeter_depth": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "30 radiation lengths",
+      "label": "calorimeter depth in radiation lengths",
+      "note": "",
+      "quote": "with a total thickness of 30 X0 at normal incidence",
+      "sources": [
+        "src:space-calet-extended"
+      ],
+      "unit": "",
+      "value": 30,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "status": "active",
+  "subsystems": [],
+  "summary": {
+    "plain": "A Japanese-led calorimeter on the International Space Station. It stops high-energy electrons inside a thick block of detector and adds up the whole shower to measure their energy.",
+    "technical": "All-calorimetric instrument with fine imaging capability on the Japanese Experiment Module Exposed Facility of the International Space Station, measuring the cosmic-ray electron plus positron spectrum into the TeV region."
+  },
+  "technology": {
+    "confidence": "verified",
+    "note": "",
+    "quote": "CALET is an all-calorimetric instrument with a total thickness of 30",
+    "sources": [
+      "src:space-calet-extended"
+    ],
+    "value": "All-calorimetric instrument with fine imaging",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "tracking_calorimeter",
+  "technology_classes": [
+    "tracking_calorimeter"
+  ],
+  "type": "detector"
+}

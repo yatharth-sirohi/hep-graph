@@ -1,0 +1,95 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1711.10981, abstract",
+    "quote": "The direct detection of a spectral break at",
+    "sources": [
+      "src:space-dampe-break"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:dampe"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1711.10981, submission history",
+    "note": "",
+    "quote": "Submitted on 29 Nov 2017",
+    "sources": [
+      "src:space-dampe-break"
+    ],
+    "value": "2017-11-29",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:dampe"
+  ],
+  "experiment_ids": [
+    "experiment:dampe"
+  ],
+  "facility_ids": [],
+  "hepdata": null,
+  "id": "result:dampe-electron-spectrum-break-2017",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "note": "",
+    "quote": "The majority of the spectrum can be properly fitted by a smoothly broken power-law model rather than a single power-law model.",
+    "sources": [
+      "src:space-dampe-break"
+    ],
+    "value": "A spectral break at about 0.9 TeV",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:space-dampe-break"
+      ],
+      "value": "https://arxiv.org/abs/1711.10981",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "DAMPE measures a break near 0.9 TeV in the cosmic-ray electron and positron spectrum",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:space-dampe-break"
+    ],
+    "value": "https://arxiv.org/abs/1711.10981",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1711.10981",
+    "url": "https://arxiv.org/abs/1711.10981"
+  },
+  "publication_source_id": "src:space-dampe-break",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:space-dampe-break"
+  ],
+  "summary": {
+    "plain": "The number of cosmic-ray electrons falls as their energy rises. DAMPE measured that near 0.9 TeV it starts to fall faster.",
+    "technical": "Electron plus positron spectrum from 25 GeV to 4.6 TeV, fitted by a smoothly broken power law with a break near 0.9 TeV."
+  },
+  "title": "DAMPE measures a break near 0.9 TeV in the cosmic-ray electron and positron spectrum",
+  "topic_ids": [
+    "topic:cosmic-rays",
+    "topic:indirect-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "The position of the break constrains where nearby high-energy electrons come from."
+}

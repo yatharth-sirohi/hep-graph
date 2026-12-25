@@ -1,0 +1,45 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "B"
+  },
+  "formation": null,
+  "host_facility_id": null,
+  "host_site_id": null,
+  "id": "collaboration:calet",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "label": "taking data",
+      "note": "Shown from the start of data taking; the collaboration formed earlier and no source consulted dates that.",
+      "quote": "Scientific observations [8] were started on October 13, 2015, and smooth and continuous operations have taken place since then.",
+      "sources": [
+        "src:space-calet-extended"
+      ],
+      "start": "2015-10-13",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "leadership": [],
+  "links": {
+    "website": null
+  },
+  "name": "CALET Collaboration",
+  "notes": [
+    "No institution roster, member count or leadership is recorded in the Atlas for this collaboration."
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:space-calet-first",
+    "src:space-calet-extended"
+  ],
+  "status": "active",
+  "summary": {
+    "plain": "The team that built and runs CALET.",
+    "technical": "Collaboration operating CALET in orbit; no roster is recorded."
+  },
+  "type": "collaboration"
+}

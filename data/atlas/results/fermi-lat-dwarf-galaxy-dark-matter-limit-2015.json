@@ -1,0 +1,95 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1503.02641, abstract",
+    "quote": "None of the dSphs are significantly detected in gamma rays, and we present upper limits on the DM annihilation cross section from a combined analysis of 15 dSphs.",
+    "sources": [
+      "src:space-fermi-dwarfs"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:fermi-lat"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1503.02641, submission history",
+    "note": "",
+    "quote": "Submitted on 9 Mar 2015",
+    "sources": [
+      "src:space-fermi-dwarfs"
+    ],
+    "value": "2015-03-09",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:fermi-lat"
+  ],
+  "experiment_ids": [
+    "experiment:fermi-lat"
+  ],
+  "facility_ids": [],
+  "hepdata": null,
+  "id": "result:fermi-lat-dwarf-galaxy-dark-matter-limit-2015",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "note": "",
+    "quote": "lie below the canonical thermal relic cross section for DM of mass",
+    "sources": [
+      "src:space-fermi-dwarfs"
+    ],
+    "value": "No signal; limits below the thermal relic cross section for masses up to about 100 GeV (quark and tau channels)",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:space-fermi-dwarfs"
+      ],
+      "value": "https://arxiv.org/abs/1503.02641",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Fermi-LAT finds no gamma rays from dwarf galaxies and limits dark-matter annihilation",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:space-fermi-dwarfs"
+    ],
+    "value": "https://arxiv.org/abs/1503.02641",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1503.02641",
+    "url": "https://arxiv.org/abs/1503.02641"
+  },
+  "publication_source_id": "src:space-fermi-dwarfs",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:space-fermi-dwarfs"
+  ],
+  "summary": {
+    "plain": "Small galaxies around the Milky Way are full of dark matter and have little else to shine in gamma rays. Fermi looked for six years and saw no signal, which rules out some kinds of dark matter.",
+    "technical": "Six years of Pass 8 LAT data; combined analysis of 15 dwarf spheroidal galaxies; upper limits on the annihilation cross section."
+  },
+  "title": "Fermi-LAT finds no gamma rays from dwarf galaxies and limits dark-matter annihilation",
+  "topic_ids": [
+    "topic:indirect-dark-matter-detection",
+    "topic:gamma-rays"
+  ],
+  "type": "result",
+  "why_it_matters": "These are among the strongest and most robust limits on dark matter that annihilates into ordinary particles."
+}

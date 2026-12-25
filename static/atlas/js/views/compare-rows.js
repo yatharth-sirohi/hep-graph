@@ -148,6 +148,11 @@ function hostLines(exp, ctx) {
     }
   }
   for (const site of sites) if (!placed.has(site.id)) lines.push(siteLine(site));
+  if (exp.in_orbit) {
+    lines.push(makeLine(`In orbit: ${exp.in_orbit}`, {
+      kind: 'site', claims: [claim(exp.id, '/in_orbit')], fallback: [claim(exp.id, '/sources')],
+    }));
+  }
   return lines;
 }
 

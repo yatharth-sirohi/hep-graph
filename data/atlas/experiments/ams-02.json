@@ -1,0 +1,116 @@
+{
+  "accelerator_ids": [],
+  "aliases": [
+    "Alpha Magnetic Spectrometer",
+    "AMS"
+  ],
+  "beamline_ids": [],
+  "collaboration_ids": [
+    "collaboration:ams-02"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "B"
+  },
+  "energy_regime": null,
+  "external": {
+    "greybook": null,
+    "inspire_experiment": null,
+    "wikidata": null
+  },
+  "facility_roles": [],
+  "id": "experiment:ams-02",
+  "in_orbit": {
+    "confidence": "verified",
+    "note": "",
+    "quote": "AMS was launched by the Space Shuttle Endeavour (STS-134) to the ISS on 16-May-2011, and installed on the upper Payload Attach Point (S3) on 19-May-2011.",
+    "sources": [
+      "src:space-ams-nutshell"
+    ],
+    "value": "On the International Space Station",
+    "verified_at": "2026-12-22"
+  },
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "label": "in orbit, taking data",
+      "note": "The start is the date in the quote. The Atlas records no end: no source consulted states one.",
+      "quote": "AMS was launched by the Space Shuttle Endeavour (STS-134) to the ISS on 16-May-2011, and installed on the upper Payload Attach Point (S3) on 19-May-2011.",
+      "sources": [
+        "src:space-ams-nutshell"
+      ],
+      "start": "2011-05-19",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "key_specs": [
+    {
+      "label": "Magnetic field at the centre of the magnet",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "magnetic_field",
+        "display": "1,400 G",
+        "note": "",
+        "quote": "This configuration produces a field of 1.4 kG in the",
+        "sources": [
+          "src:space-ams-magnet"
+        ],
+        "unit": "G",
+        "value": 1400,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
+  "kind": "cosmic_ray",
+  "lineage": [],
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:space-ams-nutshell"
+      ],
+      "value": "https://ams02.space",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "AMS-02",
+  "notes": [
+    "In orbit (amendment A38): no facility, no site and no place on the globe."
+  ],
+  "physics_goals": [
+    {
+      "confidence": "verified",
+      "note": "",
+      "quote": "These experimental data on cosmic ray positrons show that, at high energies, they predominantly originate either from dark matter annihilation or from other astrophysical sources.",
+      "sources": [
+        "src:space-ams-positrons"
+      ],
+      "value": "Measure the fluxes of cosmic-ray particles, antiparticles and nuclei, and test whether high-energy positrons come from dark matter or from other sources",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "secondary_kinds": [],
+  "sources": [
+    "src:space-ams-nutshell",
+    "src:space-ams-detector",
+    "src:space-ams-magnet",
+    "src:space-ams-positrons"
+  ],
+  "status": "active",
+  "summary": {
+    "plain": "A particle detector with a permanent magnet, bolted to the outside of the International Space Station. It sorts the cosmic rays that fly through it, matter from antimatter, before the atmosphere can destroy them.",
+    "technical": "Multipurpose magnetic spectrometer (permanent magnet, silicon tracker, transition radiation detector, time-of-flight, ring-imaging Cherenkov counter, electromagnetic calorimeter) on the International Space Station, measuring cosmic-ray charge, energy and momentum."
+  },
+  "topic_ids": [
+    "topic:cosmic-rays",
+    "topic:antimatter",
+    "topic:indirect-dark-matter-detection"
+  ],
+  "type": "experiment",
+  "unique_capabilities": []
+}

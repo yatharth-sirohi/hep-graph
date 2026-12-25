@@ -1100,9 +1100,34 @@ def check_people(ctx: _Context) -> Iterator[Finding]:
                           'A6: `identity_evidence` must cite the evidence it rests on')
 
 
+def _in_orbit(record: dict) -> bool:
+    """A38: the record carries an `in_orbit` marker with a value."""
+    marker = record.get('in_orbit')
+    return isinstance(marker, dict) and bool(_text(marker.get('value')))
+
+
+def check_in_orbit(ctx: _Context) -> Iterator[Finding]:
+    """A38: something in orbit has no place on the ground: no facility role, no
+    site and no placement, on the record or on a detector of the experiment."""
+    experiments = ctx.atlas.by_type('experiment')
+    detectors = ctx.atlas.by_type('detector')
+    orbiting = {entity_id for entity_id, record in experiments.items() if _in_orbit(record)}
+    for entity_id, record in sorted({**experiments, **detectors}.items()):
+        of_orbiting = any(schema.canonical_id(other) in orbiting
+                          for other in schema.ref_ids(record.get('experiment_ids')))
+        if not _in_orbit(record) and not of_orbiting:
+            continue
+        for field in ('facility_roles', 'site_ids', 'placements'):
+            if record.get(field):
+                yield Finding(ERROR, 'in-orbit-with-ground-place', ctx.path_of(entity_id),
+                              entity_id, _pointer(field),
+                              f'A38: something in orbit has no place on the ground, but '
+                              f'`{field}` names one')
+
+
 def check_experiments(ctx: _Context) -> Iterator[Finding]:
     """§9: an experiment has a collaboration (or a note saying why not) and is
-    somewhere — a `facility_roles` entry or a site."""
+    somewhere — a `facility_roles` entry, a site, or in orbit (A38)."""
     detector_sites: dict[str, set[str]] = {}
     for _id, detector in sorted(ctx.atlas.by_type('detector').items()):
         for row in detector.get('placements') or []:
@@ -1122,10 +1147,11 @@ def check_experiments(ctx: _Context) -> Iterator[Finding]:
         has_facility = bool([row for row in record.get('facility_roles') or []
                              if isinstance(row, dict) and row.get('facility_id')])
         has_site = bool(schema.ref_ids(record.get('site_ids')) or detector_sites.get(entity_id))
-        if not has_facility and not has_site:
+        if not has_facility and not has_site and not _in_orbit(record):
             yield Finding(ERROR, 'experiment-without-facility-or-site', path, entity_id,
                           _pointer('facility_roles'),
-                          'an experiment needs a `facility_roles` entry or a site (§9)')
+                          'an experiment needs a `facility_roles` entry, a site or, for one '
+                          'in orbit, `in_orbit` (§9, A38)')
 
 
 # ===========================================================================
@@ -3106,6 +3132,7 @@ CHECKS = (
     check_documents,
     check_people,
     check_experiments,
+    check_in_orbit,
     check_dates,
     check_verified_at_order,
     check_result_dates,
