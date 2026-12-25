@@ -13,6 +13,7 @@
 //                       picture; views.onExportChange(cb) tells export.js when either changes
 
 import { getView, parseViewSlug } from './registry.js';
+import { headerPopupOpen } from '../header-menus.js';
 
 function h(tag, attrs = {}, children = []) {
   const el = document.createElement(tag);
@@ -241,8 +242,9 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
       changed();
       return;
     }
-    // Focus moves to the heading on arrival (and never again for a year change).
-    if (ticket === serial && !dom.root.contains(document.activeElement)) {
+    // Focus moves to the heading on arrival (and never again for a year change). Not while the
+    // reader has a header menu open: taking focus would close it.
+    if (ticket === serial && !dom.root.contains(document.activeElement) && !headerPopupOpen()) {
       dom.title.focus({ preventScroll: true });
     }
   }
