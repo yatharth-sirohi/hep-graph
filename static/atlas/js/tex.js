@@ -96,6 +96,8 @@ function parse(source, startInMath = false) {
       i += 1;
       if (/[A-Za-z]/.test(source[i] || '')) while (/[A-Za-z]/.test(source[i] || '')) i += 1;
       else i += 1;
+    } else if (/^(mu|nu)(?![A-Za-z])/.test(source.slice(i, i + 3))) {
+      i += 2; // "a_mu": the Greek name whole, not its first letter
     } else if (i < source.length) {
       i += 1;
     }

@@ -620,3 +620,11 @@ def test_a_bibtex_year_is_the_journals(real):
         journal = re.search(r"journal = \{.*?(?:\((\d{4})\)|,\s?(\d{4})\})", entry)
         if journal:
             assert re.search(r"year = \{?" + (journal.group(1) or journal.group(2)), entry), entry
+
+
+def test_a_greek_name_without_its_backslash_reads_as_the_letter():
+    """"a_mu" in an abstract is a with a low mu, not a low m and a u."""
+    script = (f"const t = await import('{ROOT}/static/atlas/js/tex.js');"
+              "process.stdout.write(JSON.stringify(['a_mu= 11(8) \\\\times 10^{-10}', 'a_{mu^+} = 1 \\\\pm 2', 'm_max \\\\pm 1'].map(t.readableText)));")
+    out = json.loads(subprocess.run([shutil.which("node"), "--input-type=module", "-e", script], check=True, capture_output=True, text=True).stdout)
+    assert "u" not in out[0] and "×" in out[0] and "u" not in out[1] and "ax" in out[2], out
