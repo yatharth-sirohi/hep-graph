@@ -1,0 +1,55 @@
+{
+  "date": "2011-05-27",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1105.5661, submission history",
+  "date_quote": "Submitted on 27 May 2011",
+  "experiment_id": "experiment:cms",
+  "experiment_name": null,
+  "label": "CMS, first data, two leptons (2011)",
+  "paper": {
+    "arxiv": "1105.5661",
+    "doi": "10.1007/JHEP07(2011)049",
+    "journal": null,
+    "title": "Measurement of the t t-bar production cross section and the top quark mass in the dilepton channel in pp collisions at sqrt(s) =7 TeV"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "175.5",
+      "confidence": "verified",
+      "key": "mt",
+      "kind": "value",
+      "locator": "arXiv:1105.5661, abstract",
+      "panel": "main",
+      "quote": "m(top)=175.5 +/- 4.6 (stat.) +/- 4.6 (syst.) GeV/c^2",
+      "series": "cms",
+      "uncertainties": [
+        {
+          "as_written": "4.6",
+          "minus": 4.6,
+          "plus": 4.6,
+          "type": "stat"
+        },
+        {
+          "as_written": "4.6",
+          "minus": 4.6,
+          "plus": 4.6,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 175.5,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CMS 2011",
+  "slug": "cms-2011-top-mass",
+  "sources": [
+    "src:plots-cms-2011"
+  ],
+  "superseded_by": "cms-2012-top-mass",
+  "type": "measurement"
+}

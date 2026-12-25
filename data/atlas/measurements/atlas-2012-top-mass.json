@@ -1,0 +1,55 @@
+{
+  "date": "2012-03-26",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1203.5755, submission history",
+  "date_quote": "Submitted on 26 Mar 2012 (v1)",
+  "experiment_id": "experiment:atlas",
+  "experiment_name": null,
+  "label": "ATLAS, first 2011 data (2012)",
+  "paper": {
+    "arxiv": "1203.5755",
+    "doi": "10.1140/epjc/s10052-012-2046-6",
+    "journal": null,
+    "title": "Measurement of the top quark mass with the template method in the top antitop -> lepton + jets channel using ATLAS data"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "174.5",
+      "confidence": "verified",
+      "key": "mt",
+      "kind": "value",
+      "locator": "arXiv:1203.5755, abstract",
+      "panel": "main",
+      "quote": "The top quark mass is measured to be m_top = 174.5 +/- 0.6_stat +/- 2.3_syst GeV.",
+      "series": "atlas",
+      "uncertainties": [
+        {
+          "as_written": "0.6",
+          "minus": 0.6,
+          "plus": 0.6,
+          "type": "stat"
+        },
+        {
+          "as_written": "2.3",
+          "minus": 2.3,
+          "plus": 2.3,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 174.5,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ATLAS 2012",
+  "slug": "atlas-2012-top-mass",
+  "sources": [
+    "src:plots-atlas-2012"
+  ],
+  "superseded_by": "atlas-2015-top-mass",
+  "type": "measurement"
+}

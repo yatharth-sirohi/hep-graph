@@ -1,0 +1,56 @@
+{
+  "date": "2012-07-29",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1207.6758, submission history",
+  "date_quote": "Submitted on 29 Jul 2012",
+  "experiment_id": "experiment:cdf",
+  "experiment_name": null,
+  "label": "CDF II, full data, lepton and jets (2012)",
+  "paper": {
+    "arxiv": "1207.6758",
+    "doi": "10.1103/PhysRevLett.109.152003",
+    "journal": null,
+    "title": "Precision Top-Quark Mass Measurements at CDF"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "172.85",
+      "confidence": "verified",
+      "key": "mt",
+      "kind": "value",
+      "locator": "arXiv:1207.6758, abstract",
+      "panel": "main",
+      "quote": "$\\mtop = 172.85 $\\pm$ 0.71 (stat) $\\pm$ 0.85 (syst) GeV/c^{2}.$",
+      "run": "Run II",
+      "series": "cdf",
+      "uncertainties": [
+        {
+          "as_written": "0.71",
+          "minus": 0.71,
+          "plus": 0.71,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.85",
+          "minus": 0.85,
+          "plus": 0.85,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 172.85,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CDF 2012",
+  "slug": "cdf-2012-top-mass",
+  "sources": [
+    "src:plots-cdf-2012-2"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

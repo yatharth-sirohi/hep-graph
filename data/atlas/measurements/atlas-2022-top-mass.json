@@ -1,0 +1,62 @@
+{
+  "date": "2022-09-01",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2209.00583, submission history",
+  "date_quote": "Submitted on 1 Sep 2022 (v1)",
+  "experiment_id": "experiment:atlas",
+  "experiment_name": null,
+  "label": "ATLAS, muons inside b jets, 13 TeV (2022)",
+  "paper": {
+    "arxiv": "2209.00583",
+    "doi": "10.1007/JHEP06(2023)019",
+    "journal": null,
+    "title": "Measurement of the top-quark mass using a leptonic invariant mass in $pp$ collisions at $\\sqrt{s}=13~\\textrm{TeV}$ with the ATLAS detector"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "174.41",
+      "channel": "soft muon",
+      "confidence": "verified",
+      "key": "mt",
+      "kind": "value",
+      "locator": "arXiv:2209.00583, abstract",
+      "panel": "main",
+      "quote": "$m_{t} = 174.41\\pm0.39~(\\textrm{stat.})\\pm0.66~(\\textrm{syst.})\\pm0.25~(\\textrm{recoil})~\\textrm{GeV}$",
+      "series": "atlas",
+      "uncertainties": [
+        {
+          "as_written": "0.39",
+          "minus": 0.39,
+          "plus": 0.39,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.66",
+          "minus": 0.66,
+          "plus": 0.66,
+          "type": "syst"
+        },
+        {
+          "as_written": "0.25",
+          "minus": 0.25,
+          "plus": 0.25,
+          "type": "other"
+        }
+      ],
+      "unit": "GeV",
+      "value": 174.41,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ATLAS 2022",
+  "slug": "atlas-2022-top-mass",
+  "sources": [
+    "src:plots-atlas-2022-2"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

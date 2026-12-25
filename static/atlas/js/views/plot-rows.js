@@ -148,6 +148,18 @@ export const PLOTS = {
     ],
     aliases: ['sterile neutrino', 'fourth neutrino', '3+1', 'reactor anomaly'],
   },
+  'top-mass': {
+    slug: 'top-mass',
+    title: 'The mass of the top quark',
+    panels: [
+      { id: 'main', title: 'Top quark mass' },
+      { id: 'early', title: 'Before and at discovery' },
+    ],
+    topics: [
+      { topic_id: 'topic:top-physics', panel: 'main' },
+    ],
+    aliases: ['top quark mass', 'top mass', 'discovery of the top quark'],
+  },
   'wimp-si': {
     slug: 'wimp-si',
     title: 'How far have dark matter searches ruled out WIMPs?',

@@ -86,7 +86,7 @@ def test_shipped_plots_validate(atlas):
     assert findings(atlas) == []
     assert sorted(atlas.plots) == sorted([
         "neutrino-mixing", "double-beta-decay", "proton-decay", "axion-coupling", "neutrino-mass",
-        "muon-g-2", "higgs-mass", "w-mass", "rare-kaon-decays", "sterile-neutrinos", "wimp-si"])
+        "muon-g-2", "higgs-mass", "w-mass", "rare-kaon-decays", "sterile-neutrinos", "wimp-si", "top-mass"])
     assert {DAYA, KAMLAND, PROSPECT} <= set(atlas.measurements)
 
 
@@ -124,12 +124,13 @@ MINIMUM = {
     "muon-g-2": {"value": 12, "precision": 12},
     "higgs-mass": {"main": 14},
     "w-mass": {"main": 20, "first": 8},
+    "top-mass": {"main": 32, "early": 9},
     "rare-kaon-decays": {"charged": 10, "neutral": 13},
     "sterile-neutrinos": {"electron": 12, "appearance": 19, "muon": 11},
 }
 
 
-def test_the_ten_plots_are_published(atlas):
+def test_the_plots_of_measurement_files_are_published(atlas):
     for slug, panels in MINIMUM.items():
         plot = atlas.plots[slug]
         assert plot["status"] == "published", slug
@@ -814,3 +815,26 @@ def test_a_doi_with_a_space_is_refused_and_none_is_shipped():
         assert not doi or " " not in doi.strip(), path.name
     source = (ROOT / "hepgraph" / "atlas" / "validate.py").read_text(encoding="utf-8")
     assert "'source-doi-space'" in source
+
+
+def test_the_top_mass_plot_tells_its_story(atlas):
+    """Lower limits, then estimates from other measurements, then the top itself, then precision."""
+    rows = [(r, r["points"][0]) for r in atlas.measurements.values() if r["plot"] == "top-mass"]
+    limits = sorted((r["date"], p["value"]) for r, p in rows if p["kind"] == "limit")
+    assert len(limits) == 4
+    # A limit is raised by the next one, except UA2's of mid 1990: it came out after CDF's first.
+    rising = [v for d, v in limits if d >= "1990-06"]
+    assert rising == sorted(rising)
+    measured = min(p["value"] for _, p in rows if p["series"] in ("cdf", "d0") and p["kind"] == "value")
+    assert max(v for _, v in limits) < measured
+    assert all(p["side"] == "lower" for _, p in rows if p["kind"] == "limit")
+    first_seen = min(r["date"] for r, p in rows if p["series"] in ("cdf", "d0") and p["kind"] == "value")
+    assert max(d for d, _ in limits) < first_seen < "1996"
+    # An estimate is not a measurement: only the fits are in the series `indirect`.
+    assert all(("fit to" in r["label"].lower() or "electroweak fit" in r["label"].lower())
+               == (p["series"] == "indirect") for r, p in rows)
+    average = [p for r, p in rows if r["role"] == "average"]
+    assert [p["value"] for p in average] == [172.56]
+    # The panel of precise values holds nothing from before the first full results, whose bars
+    # would squash every later one.
+    assert min(r["date"] for r, p in rows if p["panel"] == "main") >= "1998"

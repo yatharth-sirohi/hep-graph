@@ -1,0 +1,127 @@
+{
+  "aliases": [
+    "top quark mass",
+    "top mass",
+    "discovery of the top quark"
+  ],
+  "default_panel": "main",
+  "description": "How heavy the top quark is, from the first lower limits to today’s measurements, each one cited.",
+  "order": 12,
+  "panels": [
+    {
+      "id": "main",
+      "lede": "The top quark is the heaviest known elementary particle. Here is how well its mass has been pinned down since it was found.",
+      "left_out": [
+        "The first measurements are under “Before and at discovery”.",
+        "Masses worked out from how often top pairs are made are a differently defined quantity and are not drawn.",
+        "Combinations reuse the measurements they combine, so the marks are not independent."
+      ],
+      "read": "Most marks come from rebuilding the top from what it decays into. The electroweak fit’s marks are estimates made without that: they never see a top. The band is the Particle Data Group’s average, drawn across all years only for comparison.",
+      "series": [
+        {
+          "id": "cdf",
+          "label": "CDF (Tevatron)",
+          "style": 0
+        },
+        {
+          "id": "d0",
+          "label": "D0 (Tevatron)",
+          "style": 1
+        },
+        {
+          "id": "atlas",
+          "label": "ATLAS",
+          "style": 2
+        },
+        {
+          "id": "cms",
+          "label": "CMS",
+          "style": 3
+        },
+        {
+          "id": "combination",
+          "label": "Combinations",
+          "style": 5
+        },
+        {
+          "id": "indirect",
+          "label": "Electroweak fit",
+          "style": 4
+        },
+        {
+          "id": "average",
+          "label": "World average",
+          "style": null
+        }
+      ],
+      "short": "Mass",
+      "title": "Top quark mass",
+      "x": {
+        "kind": "year",
+        "label": "Year the result was first public"
+      },
+      "y": {
+        "domain": null,
+        "kind": "linear",
+        "label": "Mass (GeV)",
+        "offset": 0,
+        "unit": "GeV"
+      }
+    },
+    {
+      "id": "early",
+      "lede": "Before anyone had seen a top quark, searches ruled out light ones and fits to other measurements guessed how heavy it should be. Then it turned up.",
+      "left_out": [
+        "Searches at electron colliders and the earliest hadron collider searches, with much weaker limits, are not drawn.",
+        "The first limits assume the top decays to a W boson and a bottom quark."
+      ],
+      "read": "Arrows are lower limits: the top had to be heavier. The estimates come from small effects the top has on other particles, and the first direct measurements landed close to them.",
+      "series": [
+        {
+          "id": "limit",
+          "label": "Searches (lower limits)",
+          "style": 0
+        },
+        {
+          "id": "indirect",
+          "label": "Electroweak fits",
+          "style": 4
+        },
+        {
+          "id": "cdf",
+          "label": "CDF measurement",
+          "style": 1
+        },
+        {
+          "id": "d0",
+          "label": "D0 measurement",
+          "style": 3
+        }
+      ],
+      "short": "Discovery",
+      "title": "Before and at discovery",
+      "x": {
+        "kind": "year",
+        "label": "Year the result was first public"
+      },
+      "y": {
+        "domain": null,
+        "kind": "linear",
+        "label": "Mass (GeV)",
+        "offset": 0,
+        "unit": "GeV"
+      }
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "top-mass",
+  "status": "published",
+  "title": "The mass of the top quark",
+  "topics": [
+    {
+      "panel": "main",
+      "topic_id": "topic:top-physics"
+    }
+  ],
+  "type": "plot"
+}

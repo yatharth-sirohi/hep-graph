@@ -1,0 +1,55 @@
+{
+  "date": "2018-05-03",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1805.01428, submission history",
+  "date_quote": "Submitted on 3 May 2018 (v1)",
+  "experiment_id": "experiment:cms",
+  "experiment_name": null,
+  "label": "CMS, lepton and jets, 13 TeV (2018)",
+  "paper": {
+    "arxiv": "1805.01428",
+    "doi": "10.1140/epjc/s10052-018-6332-9",
+    "journal": null,
+    "title": "Measurement of the top quark mass with lepton+jets final states using pp collisions at $\\sqrt{s} =$ 13 TeV"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "172.25",
+      "confidence": "verified",
+      "key": "mt",
+      "kind": "value",
+      "locator": "arXiv:1805.01428, abstract",
+      "panel": "main",
+      "quote": "The top quark mass is found to be 172.25 $\\pm$ 0.08 (stat+JSF) $\\pm$ 0.62 (syst) GeV.",
+      "series": "cms",
+      "uncertainties": [
+        {
+          "as_written": "0.08",
+          "minus": 0.08,
+          "plus": 0.08,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.62",
+          "minus": 0.62,
+          "plus": 0.62,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 172.25,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CMS 2018",
+  "slug": "cms-2018-top-mass",
+  "sources": [
+    "src:plots-cms-2018"
+  ],
+  "superseded_by": "cms-2023-top-mass",
+  "type": "measurement"
+}

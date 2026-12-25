@@ -1,0 +1,55 @@
+{
+  "date": "2016-06-07",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1606.02179, submission history",
+  "date_quote": "Submitted on 7 Jun 2016 (v1)",
+  "experiment_id": "experiment:atlas",
+  "experiment_name": null,
+  "label": "ATLAS, 7 and 8 TeV (2016)",
+  "paper": {
+    "arxiv": "1606.02179",
+    "doi": "10.1016/j.physletb.2016.08.042",
+    "journal": null,
+    "title": "Measurement of the top quark mass in the $t\\bar{t}\\to$ dilepton channel from $\\sqrt{s}=8$ TeV ATLAS data"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "172.84",
+      "confidence": "verified",
+      "key": "mt",
+      "kind": "value",
+      "locator": "arXiv:1606.02179, abstract",
+      "panel": "main",
+      "quote": "results in $m_{top} =$ 172.84 $\\pm$ 0.34 (stat) $\\pm$ 0.61 (syst) GeV",
+      "series": "atlas",
+      "uncertainties": [
+        {
+          "as_written": "0.34",
+          "minus": 0.34,
+          "plus": 0.34,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.61",
+          "minus": 0.61,
+          "plus": 0.61,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 172.84,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ATLAS 2016",
+  "slug": "atlas-2016-top-mass",
+  "sources": [
+    "src:plots-atlas-2016"
+  ],
+  "superseded_by": "atlas-2018-top-mass",
+  "type": "measurement"
+}

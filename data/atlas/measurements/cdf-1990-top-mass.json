@@ -1,0 +1,49 @@
+{
+  "date": "1990-01-08",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.64.142, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1990,1,8]]",
+  "experiment_id": "experiment:cdf",
+  "experiment_name": null,
+  "label": "CDF search, electron and jets (1990)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.64.142",
+    "journal": "Physical Review Letters 64 142-146 (1990)",
+    "title": "Search for the top quark in the reaction p¯p→ electron+jets at √s =1.8 TeV"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "77",
+      "confidence": "verified",
+      "definition": "lower limit from a direct search, assuming the top decays to a W boson and a b quark",
+      "key": "limit",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:hep-ex/9608003 (review by Campagnari and Franklin), section VI, reporting Abe et al., Phys. Rev. Lett. 64, 142",
+      "note": "Quoted from a later review of the searches: the original paper could not be read. The review gives the limit at 95% confidence in its text or its table of limits.",
+      "panel": "early",
+      "quote": "The existence of a Standard Model top quark with 40 GeV/c2 < Mtop < 77 GeV/c2 was ruled out.",
+      "series": "limit",
+      "side": "lower",
+      "unit": "GeV",
+      "value": 77,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CDF 1990",
+  "slug": "cdf-1990-top-mass",
+  "sources": [
+    "src:plots-top-review-1996"
+  ],
+  "superseded_by": "cdf-1992-top-mass",
+  "type": "measurement"
+}

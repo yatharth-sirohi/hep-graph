@@ -1,0 +1,49 @@
+{
+  "date": "1994-04-04",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.72.2138, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1994,4,4]]",
+  "experiment_id": "experiment:d0",
+  "experiment_name": null,
+  "label": "D0 search (1994)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.72.2138",
+    "journal": "Physical Review Letters 72 2138-2142 (1994)",
+    "title": "Search for the top quark in pp¯ collisions at √ s =1.8 TeV"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "131",
+      "confidence": "verified",
+      "definition": "lower limit from a direct search, assuming the top decays to a W boson and a b quark",
+      "key": "limit",
+      "kind": "limit",
+      "level": {
+        "display": "95% CL",
+        "method": null,
+        "value": 0.95
+      },
+      "locator": "arXiv:hep-ex/9608003 (review by Campagnari and Franklin), section VI, reporting Abachi et al., Phys. Rev. Lett. 72, 2138",
+      "note": "Quoted from a later review of the searches: the original paper could not be read. The review gives the limit at 95% confidence in its text or its table of limits.",
+      "panel": "early",
+      "quote": "A lower limit of Mtop > 131 GeV/c2 at the 95 % C.L. was established by D0",
+      "series": "limit",
+      "side": "lower",
+      "unit": "GeV",
+      "value": 131,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "D0 1994",
+  "slug": "d0-1994-top-mass",
+  "sources": [
+    "src:plots-top-review-1996"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

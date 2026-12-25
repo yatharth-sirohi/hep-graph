@@ -1,0 +1,55 @@
+{
+  "date": "2017-03-20",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1703.06994, submission history",
+  "date_quote": "Submitted on 20 Mar 2017 (v1)",
+  "experiment_id": "experiment:d0",
+  "experiment_name": null,
+  "label": "D0, all channels and runs (2017)",
+  "paper": {
+    "arxiv": "1703.06994",
+    "doi": "10.1103/PhysRevD.95.112004",
+    "journal": null,
+    "title": "Combination of D0 measurements of the top quark mass"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "174.95",
+      "confidence": "verified",
+      "key": "mt",
+      "kind": "value",
+      "locator": "arXiv:1703.06994, abstract",
+      "panel": "main",
+      "quote": "$m_t = 174.95 \\pm0.40\\,{\\rm(stat)} \\pm 0.64\\,{\\rm(syst)}",
+      "series": "d0",
+      "uncertainties": [
+        {
+          "as_written": "0.40",
+          "minus": 0.4,
+          "plus": 0.4,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.64",
+          "minus": 0.64,
+          "plus": 0.64,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 174.95,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "D0 2017",
+  "slug": "d0-2017-top-mass",
+  "sources": [
+    "src:plots-d0-2017"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

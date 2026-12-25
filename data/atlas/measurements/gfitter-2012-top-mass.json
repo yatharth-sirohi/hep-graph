@@ -1,0 +1,50 @@
+{
+  "date": "2012-09-12",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1209.2716, submission history",
+  "date_quote": "Submitted on 12 Sep 2012 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Gfitter group",
+  "label": "Electroweak fit, Gfitter (2012)",
+  "paper": {
+    "arxiv": "1209.2716",
+    "doi": "10.1140/epjc/s10052-012-2205-9",
+    "journal": null,
+    "title": "The Electroweak Fit of the Standard Model after the Discovery of a New Boson at the LHC"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "175.8",
+      "confidence": "verified",
+      "definition": "electroweak fit without the measured top mass",
+      "key": "mt",
+      "kind": "value",
+      "locator": "arXiv:1209.2716, abstract",
+      "panel": "main",
+      "quote": "For the indirect determination of the top quark mass we find m_t=(175.8 +2.7 -2.4) GeV",
+      "series": "indirect",
+      "uncertainties": [
+        {
+          "as_written": "+2.7 -2.4",
+          "minus": 2.4,
+          "plus": 2.7,
+          "type": "total"
+        }
+      ],
+      "unit": "GeV",
+      "value": 175.8,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Gfitter 2012",
+  "slug": "gfitter-2012-top-mass",
+  "sources": [
+    "src:plots-gfitter-2012"
+  ],
+  "superseded_by": "gfitter-2018-top-mass",
+  "type": "measurement"
+}

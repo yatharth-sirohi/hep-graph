@@ -1,0 +1,56 @@
+{
+  "date": "2018-10-03",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1810.01772, submission history",
+  "date_quote": "Submitted on 3 Oct 2018 (v1)",
+  "experiment_id": "experiment:atlas",
+  "experiment_name": null,
+  "label": "ATLAS combination, 7 and 8 TeV (2018)",
+  "paper": {
+    "arxiv": "1810.01772",
+    "doi": "10.1140/epjc/s10052-019-6757-9",
+    "journal": null,
+    "title": "Measurement of the top quark mass in the $t\\bar{t}\\to$ lepton+jets channel from $\\sqrt{s}=8$ TeV ATLAS data and combination with previous results"
+  },
+  "plot": "top-mass",
+  "points": [
+    {
+      "as_written": "172.69",
+      "channel": "combination of channels",
+      "confidence": "verified",
+      "key": "mt",
+      "kind": "value",
+      "locator": "arXiv:1810.01772, abstract",
+      "panel": "main",
+      "quote": "$m_{top}= 172.69 \\pm 0.25 (stat) \\pm 0.41 (syst)$ GeV",
+      "series": "atlas",
+      "uncertainties": [
+        {
+          "as_written": "0.25",
+          "minus": 0.25,
+          "plus": 0.25,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.41",
+          "minus": 0.41,
+          "plus": 0.41,
+          "type": "syst"
+        }
+      ],
+      "unit": "GeV",
+      "value": 172.69,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:atlas-topmass-measurement-2018",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "ATLAS 2018",
+  "slug": "atlas-2018-top-mass",
+  "sources": [
+    "src:atlas-topmass-arxiv-1810-01772"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
