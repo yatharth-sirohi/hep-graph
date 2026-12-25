@@ -155,7 +155,15 @@
     }
   ],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-cdex"
+      ],
+      "value": "https://cdex.ep.tsinghua.edu.cn/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "CDEX-1",
   "notes": [
@@ -182,7 +190,8 @@
     "src:cdex-50-projected-sensitivity-2024",
     "src:cdex-1b-annual-modulation-2019",
     "src:cdex-program-overview-2016",
-    "src:cdex-texono-jinping-germanium-2012"
+    "src:cdex-texono-jinping-germanium-2012",
+    "src:site-cdex"
   ],
   "status": "completed",
   "summary": {

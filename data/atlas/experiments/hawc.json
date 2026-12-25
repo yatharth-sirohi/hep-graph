@@ -110,7 +110,15 @@
     }
   ],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "Address as linked by the HAWC group at UW-Madison as \"Official Site\"; the site itself could not be read (certificate check failed).",
+      "sources": [
+        "src:site-wipac"
+      ],
+      "value": "http://hawc-observatory.org",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "HAWC",
   "notes": [
@@ -126,7 +134,8 @@
   "sources": [
     "src:cosmic-gamma-hawc-design-paper-arxiv-2013",
     "src:cosmic-gamma-hawc-10-years-arxiv-2025",
-    "src:cosmic-gamma-inspire-hawc-experiment-record"
+    "src:cosmic-gamma-inspire-hawc-experiment-record",
+    "src:site-wipac"
   ],
   "status": "active",
   "summary": {

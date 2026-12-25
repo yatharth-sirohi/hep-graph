@@ -124,7 +124,15 @@
   "is_collider": true,
   "kind": "collider",
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "A history page: the machine is closed.",
+      "sources": [
+        "src:colliders2-desy-doris-history"
+      ],
+      "value": "https://doris.desy.de/history/index_eng.html",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "Doppel-Ring-Speicher",
   "notes": [

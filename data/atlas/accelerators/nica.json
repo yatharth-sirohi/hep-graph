@@ -46,7 +46,15 @@
   "is_collider": true,
   "kind": "collider",
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-nica"
+      ],
+      "value": "https://nica.jinr.ru/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "NICA collider (Nuclotron-based Ion Collider fAcility)",
   "notes": [
@@ -64,7 +72,8 @@
     "src:hadron2-jinr-nica-first-run-news-2025",
     "src:hadron2-jinr-mpd-collaboration-meeting-news-2026",
     "src:hadron2-jinr-pac-pp-64-news-2026",
-    "src:hadron2-mpd-status-arxiv-2022"
+    "src:hadron2-mpd-status-arxiv-2022",
+    "src:site-nica"
   ],
   "specs": {
     "cms_energy": {

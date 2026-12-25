@@ -3675,3 +3675,6 @@ a.local-map-chip {
   color: inherit;
   font-weight: 400;
 }
+
+/* A record's own addresses are written out in full: a long one breaks inside the panel. */
+.official-links a { overflow-wrap: anywhere; }

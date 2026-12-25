@@ -109,7 +109,15 @@
   "kind": "hadron_structure",
   "lineage": [],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "The host laboratory's page on a finished experiment.",
+      "sources": [
+        "src:site-hermes"
+      ],
+      "value": "https://particle-physics.desy.de/research/previous_desy_experiments/hermes/index_eng.html",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "HERMES",
   "notes": [
@@ -136,7 +144,8 @@
   "sources": [
     "src:hadron2-hermes-spectrometer-arxiv-1998",
     "src:aidala-spin-structure-rmp-2013",
-    "src:hadron2-hera-review-rare-processes-arxiv-2016"
+    "src:hadron2-hera-review-rare-processes-arxiv-2016",
+    "src:site-hermes"
   ],
   "status": "completed",
   "summary": {

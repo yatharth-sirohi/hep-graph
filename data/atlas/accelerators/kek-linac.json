@@ -104,7 +104,15 @@
   "is_collider": false,
   "kind": "linac",
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-keklinac"
+      ],
+      "value": "https://www-linac.kek.jp/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "KEK electron-positron injector linac",
   "notes": [
@@ -120,7 +128,8 @@
   "site_id": null,
   "sources": [
     "src:superkekb-collider-nima-2018",
-    "src:kekb-ring-kek"
+    "src:kekb-ring-kek",
+    "src:site-keklinac"
   ],
   "specs": {
     "beam_energy": {

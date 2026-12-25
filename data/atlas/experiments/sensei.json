@@ -157,7 +157,15 @@
   "kind": "direct_dark_matter",
   "lineage": [],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-sensei"
+      ],
+      "value": "https://sensei-skipper.github.io/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "SENSEI",
   "notes": [
@@ -182,7 +190,8 @@
   "sources": [
     "src:sensei-inspire-experiment",
     "src:sensei-shallow-underground-2019-arxiv",
-    "src:sensei-new-skipper-ccd-2020-arxiv"
+    "src:sensei-new-skipper-ccd-2020-arxiv",
+    "src:site-sensei"
   ],
   "status": "active",
   "summary": {

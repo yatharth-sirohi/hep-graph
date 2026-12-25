@@ -117,7 +117,15 @@
   "kind": "reactor_neutrino",
   "lineage": [],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-reno"
+      ],
+      "value": "http://reno01.snu.ac.kr/~reno/wiki/index.php/Main_Page",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "RENO",
   "notes": [
@@ -141,7 +149,8 @@
   "sources": [
     "src:reno-inspire-experiment-record",
     "src:reno-discovery-2012",
-    "src:reactor-solar-verify-reno-final-2024"
+    "src:reactor-solar-verify-reno-final-2024",
+    "src:site-reno"
   ],
   "status": "completed",
   "summary": {

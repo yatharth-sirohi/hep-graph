@@ -140,7 +140,15 @@
     }
   ],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "Address as linked by the MAGIC data centre as the MAGIC Collaboration's site; the site itself did not answer when tried.",
+      "sources": [
+        "src:site-magic"
+      ],
+      "value": "https://magic.mpp.mpg.de",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "MAGIC",
   "notes": [
@@ -155,7 +163,8 @@
     "src:cosmic-gamma-magic-arxiv-2009-magic-ii-status",
     "src:cosmic-gamma-magic-arxiv-2014-upgrade",
     "src:cosmic-gamma-inspire-magic-experiment-record",
-    "src:c2-gr-hegra-official-page"
+    "src:c2-gr-hegra-official-page",
+    "src:site-magic"
   ],
   "status": "active",
   "summary": {
