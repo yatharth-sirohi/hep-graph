@@ -287,6 +287,8 @@ export function downloadRows(data, inputs) {
   published('KamLAND-Zen Table II masses', c.kamland_zen_rows, c.kamland_zen_rows.rows.flatMap((r) => r.masses).join(', '));
   published('KamLAND-Zen lightest-mass limit', c.kamland_zen_lightest, `${c.kamland_zen_lightest.low} to ${c.kamland_zen_lightest.high}`);
   published('LEGEND-200 planned sensitivity, inputs', c.legend_200_plan, `${c.legend_200_plan.low} to ${c.legend_200_plan.high}`);
+  published('LEGEND-200 planned sensitivity, printed result', { ...c.legend_200_plan, quote: c.legend_200_plan.result_quote },
+    `${c.legend_200_plan.low} to ${c.legend_200_plan.high}`);
   published('GERDA effective mass range', c.gerda, `${c.gerda.low} to ${c.gerda.high}`);
   published('published floor of the inverted ordering', c.inverted_floor);
   const probes = data.other_probes;
