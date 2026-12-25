@@ -1,0 +1,135 @@
+{
+  "accelerator_ids": [
+    "accelerator:sps"
+  ],
+  "aliases": [
+    "European Muon Collaboration",
+    "NA2"
+  ],
+  "beamline_ids": [],
+  "collaboration_ids": [
+    "collaboration:emc"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "energy_regime": null,
+  "external": {
+    "greybook": null,
+    "inspire_experiment": null,
+    "wikidata": null
+  },
+  "facility_roles": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "facility_id": "facility:cern",
+      "locator": "CERN Courier",
+      "note": "Taken from a secondary or review source, so recorded as approximate.",
+      "quote": "also known as the European Muon Collaboration, EMC",
+      "role": "host",
+      "sources": [
+        "src:na48-cern-courier-fixed-target"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "facility_id": "facility:cern",
+      "locator": "CERN BE-EA, \"Giants\"",
+      "note": "",
+      "quote": "the experimentalists scattered the M2 muon beam off a fixed target",
+      "role": "beam_source",
+      "sources": [
+        "src:lm-cern-be-ea-giants-north-area"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "id": "experiment:emc",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": {
+        "approx": true,
+        "date": "1988",
+        "note": "The year of the collaboration's spin paper; the end of data taking is not published in the sources consulted."
+      },
+      "label": "experiment",
+      "locator": "CERN BE-EA, \"Giants from CERN's North Area\"",
+      "note": "The source is not a primary record of the run.",
+      "quote": "What began in the late 1970s as experiment by EMC",
+      "sources": [
+        "src:lm-cern-be-ea-giants-north-area"
+      ],
+      "start": {
+        "approx": true,
+        "date": "1978",
+        "note": "The source says only \"late 1970s\"."
+      },
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "CERN BE-EA, \"Giants from CERN's North Area\"",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "What began in the late 1970s as experiment by EMC",
+      "sources": [
+        "src:lm-cern-be-ea-giants-north-area"
+      ],
+      "start": {
+        "approx": true,
+        "date": "1988",
+        "note": "The year of the collaboration's spin paper; the end of data taking is not published in the sources consulted."
+      },
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "key_specs": [],
+  "kind": "hadron_structure",
+  "lineage": [],
+  "links": {
+    "website": null
+  },
+  "name": "EMC",
+  "notes": [],
+  "physics_goals": [
+    {
+      "confidence": "verified",
+      "locator": "CERN BE-EA, \"Giants\"",
+      "note": "",
+      "quote": "to measure nucleon-structure functions in high-energy muon scattering",
+      "sources": [
+        "src:lm-cern-be-ea-giants-north-area"
+      ],
+      "value": "Measure the structure of protons and neutrons by scattering high-energy muons",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "secondary_kinds": [
+    "fixed_target"
+  ],
+  "sources": [
+    "src:na48-cern-courier-fixed-target",
+    "src:lm-cern-be-ea-giants-north-area"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "The European Muon Collaboration fired muons at targets to look inside protons and neutrons. It found that quarks behave differently inside a nucleus, and that the quarks carry only a small part of the proton's spin.",
+    "technical": "Deep inelastic muon scattering on the CERN SPS M2 beam (NA2 and its follow-ons). Source of the EMC effect (1983) and of the \"proton spin crisis\" (1988)."
+  },
+  "topic_ids": [
+    "topic:qcd"
+  ],
+  "type": "experiment",
+  "unique_capabilities": []
+}

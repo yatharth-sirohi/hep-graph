@@ -1,0 +1,104 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "experiment_ids": [
+    "experiment:e731"
+  ],
+  "id": "detector:e731",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": "1988",
+      "label": "operating",
+      "locator": "Barker, SSI 1990",
+      "note": "A short test run (E731A) was taken in 1985.",
+      "quote": "During the 1987-88 run",
+      "sources": [
+        "src:lm-e731-status-ssi-1990"
+      ],
+      "start": "1987",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "Barker, SSI 1990",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "During the 1987-88 run",
+      "sources": [
+        "src:lm-e731-status-ssi-1990"
+      ],
+      "start": "1988",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {
+    "website": null
+  },
+  "name": "E731 spectrometer",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "note": "Placed at the Fermilab campus; the experimental hall is not geolocated separately.",
+      "role": "main",
+      "site_id": "site:fermilab-main-campus",
+      "sources": [
+        "src:lm-e731-status-ssi-1990"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:lm-e731-status-ssi-1990"
+  ],
+  "specs": {
+    "module_count": {
+      "approx": false,
+      "confidence": "approximate",
+      "dimension": "count",
+      "display": "3804 lead-glass blocks",
+      "locator": "Barker, SSI 1990, apparatus",
+      "note": "Taken from a secondary or review source, so recorded as approximate.",
+      "quote": "consists of3804 lead glass",
+      "sources": [
+        "src:lm-e731-status-ssi-1990"
+      ],
+      "unit": "",
+      "value": 3804,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "status": "completed",
+  "subsystems": [],
+  "summary": {
+    "plain": "A long vacuum tank in which kaons decayed, followed by trackers and a wall of 3804 lead-glass blocks.",
+    "technical": "Double-beam kaon spectrometer with a 3804-block lead-glass calorimeter."
+  },
+  "technology": {
+    "confidence": "approximate",
+    "locator": "Barker, SSI 1990, apparatus",
+    "note": "Taken from a secondary or review source, so recorded as approximate.",
+    "quote": "then enter a lead-glass calorimeter",
+    "sources": [
+      "src:lm-e731-status-ssi-1990"
+    ],
+    "value": "Spectrometer for charged tracks followed by a lead-glass calorimeter, behind a vacuum decay volume",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "magnetic_spectrometer",
+  "technology_classes": [
+    "magnetic_spectrometer"
+  ],
+  "type": "detector"
+}

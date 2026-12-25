@@ -1,0 +1,109 @@
+{
+  "accelerator_ids": [
+    "accelerator:fermilab-tevatron"
+  ],
+  "aliases": [
+    "E731"
+  ],
+  "beamline_ids": [],
+  "collaboration_ids": [
+    "collaboration:e731"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "energy_regime": null,
+  "external": {
+    "greybook": null,
+    "inspire_experiment": null,
+    "wikidata": null
+  },
+  "facility_roles": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "facility_id": "facility:fermilab",
+      "locator": "section on E731 at FNAL",
+      "note": "",
+      "quote": "The E731 experiment, performed at FNAL",
+      "role": "host",
+      "sources": [
+        "src:lm-sozzi-mannelli-direct-cpv-2003"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "id": "experiment:e731",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": "1988",
+      "label": "data taking",
+      "locator": "Barker, SSI 1990",
+      "note": "A short test run (E731A) was taken in 1985.",
+      "quote": "During the 1987-88 run",
+      "sources": [
+        "src:lm-e731-status-ssi-1990"
+      ],
+      "start": "1987",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "Barker, SSI 1990",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "During the 1987-88 run",
+      "sources": [
+        "src:lm-e731-status-ssi-1990"
+      ],
+      "start": "1988",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "key_specs": [],
+  "kind": "rare_kaon",
+  "lineage": [],
+  "links": {
+    "website": null
+  },
+  "name": "Fermilab E731",
+  "notes": [],
+  "physics_goals": [
+    {
+      "confidence": "approximate",
+      "locator": "Barker, SSI 1990",
+      "note": "Taken from a secondary or review source, so recorded as approximate.",
+      "quote": "Fermilab experiment E731 was designed to measure",
+      "sources": [
+        "src:lm-e731-status-ssi-1990"
+      ],
+      "value": "Measure the direct CP violation parameter ε′/ε by studying KL and KS decays to two pions",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "secondary_kinds": [
+    "fixed_target"
+  ],
+  "sources": [
+    "src:lm-sozzi-mannelli-direct-cpv-2003",
+    "src:lm-e731-status-ssi-1990"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "E731 was a Fermilab experiment that looked for the same matter-antimatter effect in kaon decays as CERN's NA31. Its answer was compatible with zero, and the disagreement led to a new generation of experiments.",
+    "technical": "Fermilab fixed-target neutral-kaon experiment using two parallel KL beams and a regenerator to make the KS beam; 1987-88 run. Its 1993 value of Re(ε′/ε) was consistent with zero. KTeV was its successor."
+  },
+  "topic_ids": [
+    "topic:cp-violation",
+    "topic:rare-kaon-physics"
+  ],
+  "type": "experiment",
+  "unique_capabilities": []
+}

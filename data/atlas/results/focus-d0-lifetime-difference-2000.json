@@ -1,0 +1,81 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "title",
+    "quote": "A measurement of lifetime differences in the neutral D-meson system",
+    "sources": [
+      "src:lm-focus-ycp-2000"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:focus"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "title",
+    "note": "",
+    "quote": "A measurement of lifetime differences in the neutral D-meson system",
+    "sources": [
+      "src:lm-focus-ycp-2000"
+    ],
+    "value": "2000-04",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:focus"
+  ],
+  "experiment_ids": [
+    "experiment:focus"
+  ],
+  "facility_ids": [
+    "facility:fermilab"
+  ],
+  "hepdata": null,
+  "id": "result:focus-d0-lifetime-difference-2000",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": null
+  },
+  "name": "Lifetime differences in the neutral D-meson system",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:lm-focus-ycp-2000"
+    ],
+    "value": "https://arxiv.org/pdf/hep-ex/0004034",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "hep-ex/0004034",
+    "doi": null,
+    "url": "https://arxiv.org/pdf/hep-ex/0004034"
+  },
+  "publication_source_id": "src:lm-focus-ycp-2000",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:lm-focus-ycp-2000"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "FOCUS compared how long two varieties of neutral charm meson live, a way of looking for them turning into their antiparticles.",
+    "technical": "yCP measured from the lifetimes of D0 → K−π+ and D0 → K−K+."
+  },
+  "title": "Lifetime differences in the neutral D-meson system",
+  "topic_ids": [
+    "topic:charm-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "Unequal lifetimes would be a sign that neutral charm mesons mix with their antiparticles."
+}

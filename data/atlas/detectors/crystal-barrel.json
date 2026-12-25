@@ -1,0 +1,119 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "experiment_ids": [
+    "experiment:crystal-barrel"
+  ],
+  "id": "detector:crystal-barrel",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "1996",
+      "label": "operating",
+      "locator": "arXiv:hep-ex/9708025, section 2",
+      "note": "",
+      "quote": "The experiment started data taking in late 1989 and was completed in autumn 1996",
+      "sources": [
+        "src:lm-crystal-barrel-review-1997"
+      ],
+      "start": "1989",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "arXiv:hep-ex/9708025, section 2",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "The experiment started data taking in late 1989 and was completed in autumn 1996",
+      "sources": [
+        "src:lm-crystal-barrel-review-1997"
+      ],
+      "start": "1996",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {
+    "website": null
+  },
+  "name": "Crystal Barrel detector",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "note": "Placed at the CERN Meyrin site; the Atlas has no separate site for the LEAR hall.",
+      "role": "main",
+      "site_id": "site:cern-meyrin",
+      "sources": [
+        "src:lm-crystal-barrel-review-1997"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:lm-crystal-barrel-review-1997"
+  ],
+  "specs": {
+    "magnetic_field": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "magnetic_field",
+      "display": "1.5 T",
+      "locator": "arXiv:hep-ex/9708025",
+      "note": "",
+      "quote": "antiprotons entered a 1.5 T solenoidal magnet",
+      "sources": [
+        "src:lm-crystal-barrel-review-1997"
+      ],
+      "unit": "T",
+      "value": 1.5,
+      "verified_at": "2026-12-22"
+    },
+    "module_count": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "1380 CsI(Tl) crystals",
+      "locator": "arXiv:hep-ex/9708025",
+      "note": "",
+      "quote": "barrel-shaped assembly of 1,380 CsI(Tl) crystals",
+      "sources": [
+        "src:lm-crystal-barrel-review-1997"
+      ],
+      "unit": "",
+      "value": 1380,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "status": "completed",
+  "subsystems": [],
+  "summary": {
+    "plain": "A barrel of 1380 crystals around a liquid-hydrogen target, inside a magnet.",
+    "technical": "1380 CsI(Tl) crystal barrel calorimeter with a jet drift chamber in a 1.5 T solenoid around a liquid-hydrogen target."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "arXiv:hep-ex/9708025, detector section",
+    "note": "",
+    "quote": "barrel-shaped assembly of 1,380 CsI(Tl) crystals",
+    "sources": [
+      "src:lm-crystal-barrel-review-1997"
+    ],
+    "value": "Barrel of CsI(Tl) crystals with photodiode readout around tracking chambers, inside a solenoid",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "scintillating_crystal",
+  "technology_classes": [
+    "scintillating_crystal"
+  ],
+  "type": "detector"
+}

@@ -1,0 +1,92 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "title",
+    "quote": "First direct observation of time-reversal non-invariance in the neutral-kaon system",
+    "sources": [
+      "src:lm-cplear-t-violation-1998"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:cplear"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "title",
+    "note": "",
+    "quote": "First direct observation of time-reversal non-invariance in the neutral-kaon system",
+    "sources": [
+      "src:lm-cplear-t-violation-1998"
+    ],
+    "value": "1998-12",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:cplear"
+  ],
+  "experiment_ids": [
+    "experiment:cplear"
+  ],
+  "facility_ids": [
+    "facility:cern"
+  ],
+  "hepdata": null,
+  "id": "result:cplear-time-reversal-violation-1998",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": null
+  },
+  "name": "First direct observation of time-reversal non-invariance in the neutral-kaon system",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:lm-cplear-t-violation-1998"
+    ],
+    "value": "https://cplear.web.cern.ch/cplear/Papers/PLB444_98_43.pdf",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": null,
+    "doi": "10.1016/S0370-2693(98)01356-2",
+    "url": "https://cplear.web.cern.ch/cplear/Papers/PLB444_98_43.pdf"
+  },
+  "publication_source_id": "src:lm-cplear-t-violation-1998",
+  "published": {
+    "confidence": "verified",
+    "locator": "title",
+    "note": "",
+    "quote": "First direct observation of time-reversal non-invariance in the neutral-kaon system",
+    "sources": [
+      "src:lm-cplear-t-violation-1998"
+    ],
+    "value": "1998-12",
+    "verified_at": "2026-12-22"
+  },
+  "result_type": "observation",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:lm-cplear-t-violation-1998"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "CPLEAR saw that an antikaon turns into a kaon at a different rate than a kaon turns into an antikaon. The laws acting on kaons therefore tell the two directions of time apart.",
+    "technical": "The time-dependent asymmetry between the rates of anti-K0 to K0 and K0 to anti-K0 transitions, tagged at production and by semileptonic decay, was measured to be non-zero."
+  },
+  "title": "First direct observation of time-reversal non-invariance in the neutral-kaon system",
+  "topic_ids": [
+    "topic:cp-violation",
+    "topic:rare-kaon-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "It tested time-reversal symmetry directly, without assuming that the combined CPT symmetry holds."
+}

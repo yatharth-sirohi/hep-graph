@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "title",
+    "quote": "Measurement of the CP-violation parameter Re(ε’/ε)",
+    "sources": [
+      "src:lm-e731-epsilon-prime-1993"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:e731"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "title",
+    "note": "",
+    "quote": "Measurement of the CP-violation parameter Re(ε’/ε)",
+    "sources": [
+      "src:lm-e731-epsilon-prime-1993"
+    ],
+    "value": "1993-03",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:e731"
+  ],
+  "experiment_ids": [
+    "experiment:e731"
+  ],
+  "facility_ids": [
+    "facility:fermilab"
+  ],
+  "hepdata": null,
+  "id": "result:e731-epsilon-prime-1993",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:hep-ex/0001042, introduction (value quoted by KTeV)",
+    "note": "",
+    "quote": "(7.4 ± 5.9)",
+    "sources": [
+      "src:lm-ktev-epsilon-prime-talk-2000"
+    ],
+    "value": "Re(ε′/ε) = (7.4 ± 5.9) x 10^-4",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": null
+  },
+  "name": "Measurement of the CP-violation parameter Re(ε′/ε)",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:lm-e731-epsilon-prime-1993"
+    ],
+    "value": "https://doi.org/10.1103/PhysRevLett.70.1203",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.70.1203",
+    "url": "https://doi.org/10.1103/PhysRevLett.70.1203"
+  },
+  "publication_source_id": "src:lm-e731-epsilon-prime-1993",
+  "published": {
+    "confidence": "verified",
+    "locator": "title",
+    "note": "",
+    "quote": "Measurement of the CP-violation parameter Re(ε’/ε)",
+    "sources": [
+      "src:lm-e731-epsilon-prime-1993"
+    ],
+    "value": "1993-03",
+    "verified_at": "2026-12-22"
+  },
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:lm-e731-epsilon-prime-1993",
+    "src:lm-ktev-epsilon-prime-talk-2000"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "E731 measured the direct matter-antimatter effect in kaon decays and found a value compatible with zero.",
+    "technical": "Re(ε′/ε) = (7.4 ± 5.9) x 10^-4, consistent with no direct CP violation, in tension with NA31; KTeV and NA48 later established a non-zero value."
+  },
+  "title": "Measurement of the CP-violation parameter Re(ε′/ε)",
+  "topic_ids": [
+    "topic:cp-violation",
+    "topic:rare-kaon-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "With NA31 it framed the question that KTeV and NA48 were built to settle."
+}

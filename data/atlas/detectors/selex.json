@@ -1,0 +1,89 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "experiment_ids": [
+    "experiment:selex"
+  ],
+  "id": "detector:selex",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "1997",
+      "label": "operating",
+      "locator": "arXiv:0902.0355, abstract",
+      "note": "",
+      "quote": "during the 1996-1997 fixed target run at Fermilab",
+      "sources": [
+        "src:lm-selex-run-years"
+      ],
+      "start": "1996",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "arXiv:0902.0355, abstract",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "during the 1996-1997 fixed target run at Fermilab",
+      "sources": [
+        "src:lm-selex-run-years"
+      ],
+      "start": "1997",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {
+    "website": null
+  },
+  "name": "SELEX spectrometer",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "note": "Placed at the Fermilab campus; the experimental hall is not geolocated separately.",
+      "role": "main",
+      "site_id": "site:fermilab-main-campus",
+      "sources": [
+        "src:lm-selex-xicc-2002"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:lm-selex-run-years",
+    "src:lm-selex-xicc-2002"
+  ],
+  "specs": {},
+  "status": "completed",
+  "subsystems": [],
+  "summary": {
+    "plain": "Magnets and trackers in three stages, with silicon strips at the front and a detector that told particle types apart by their glow.",
+    "technical": "Three-stage forward magnetic spectrometer with silicon vertex detector and RICH."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "arXiv:hep-ex/0208014",
+    "note": "",
+    "quote": "Cherenkov (RICH) detector",
+    "sources": [
+      "src:lm-selex-xicc-2002"
+    ],
+    "value": "Three-stage magnetic spectrometer with silicon vertex detector and ring-imaging Cherenkov counter",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "forward_spectrometer",
+  "technology_classes": [
+    "forward_spectrometer"
+  ],
+  "type": "detector"
+}

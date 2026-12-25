@@ -1,0 +1,92 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "title",
+    "quote": "First evidence for direct CP violation",
+    "sources": [
+      "src:lm-na31-first-evidence-1988"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:na31"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "title",
+    "note": "",
+    "quote": "First evidence for direct CP violation",
+    "sources": [
+      "src:lm-na31-first-evidence-1988"
+    ],
+    "value": "1988-05",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:na31"
+  ],
+  "experiment_ids": [
+    "experiment:na31"
+  ],
+  "facility_ids": [
+    "facility:cern"
+  ],
+  "hepdata": null,
+  "id": "result:na31-direct-cp-violation-evidence-1988",
+  "key_value": null,
+  "key_value_text": null,
+  "links": {
+    "website": null
+  },
+  "name": "First evidence for direct CP violation",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:lm-na31-first-evidence-1988"
+    ],
+    "value": "https://doi.org/10.1016/0370-2693(88)91282-8",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": null,
+    "doi": "10.1016/0370-2693(88)91282-8",
+    "url": "https://doi.org/10.1016/0370-2693(88)91282-8"
+  },
+  "publication_source_id": "src:lm-na31-first-evidence-1988",
+  "published": {
+    "confidence": "verified",
+    "locator": "title",
+    "note": "",
+    "quote": "First evidence for direct CP violation",
+    "sources": [
+      "src:lm-na31-first-evidence-1988"
+    ],
+    "value": "1988-05",
+    "verified_at": "2026-12-22"
+  },
+  "result_type": "evidence",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:lm-na31-first-evidence-1988"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "NA31 reported the first sign that CP violation, a difference between matter and antimatter, happens directly when a kaon decays.",
+    "technical": "Measurement of Re(ε′/ε) from the double ratio of KL and KS decays to π+π- and π0π0, different from zero by about three standard deviations. Later data from NA48 and KTeV confirmed a non-zero value."
+  },
+  "title": "First evidence for direct CP violation",
+  "topic_ids": [
+    "topic:cp-violation",
+    "topic:rare-kaon-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "It was the first evidence against the idea that CP violation in kaons comes only from mixing."
+}

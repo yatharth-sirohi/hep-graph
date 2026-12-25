@@ -1,0 +1,88 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "formation": {
+    "confidence": "uncertain",
+    "locator": "none: searched the sources cited for the experiment",
+    "note": "No source consulted states when the collaboration formed.",
+    "sources": [
+      "src:lm-cern-be-ea-giants-north-area"
+    ],
+    "value": null,
+    "verified_at": "2026-12-22"
+  },
+  "host_facility_id": "facility:cern",
+  "host_site_id": null,
+  "id": "collaboration:emc",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": {
+        "approx": true,
+        "date": "1988",
+        "note": "The year of the collaboration's spin paper; the end of data taking is not published in the sources consulted."
+      },
+      "label": "collaboration",
+      "locator": "CERN BE-EA, \"Giants from CERN's North Area\"",
+      "note": "The source is not a primary record of the run.",
+      "quote": "What began in the late 1970s as experiment by EMC",
+      "sources": [
+        "src:lm-cern-be-ea-giants-north-area"
+      ],
+      "start": {
+        "approx": true,
+        "date": "1978",
+        "note": "The source says only \"late 1970s\"."
+      },
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "CERN BE-EA, \"Giants from CERN's North Area\"",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "What began in the late 1970s as experiment by EMC",
+      "sources": [
+        "src:lm-cern-be-ea-giants-north-area"
+      ],
+      "start": {
+        "approx": true,
+        "date": "1988",
+        "note": "The year of the collaboration's spin paper; the end of data taking is not published in the sources consulted."
+      },
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "leadership": [],
+  "links": {
+    "website": null
+  },
+  "membership": {
+    "as_of": null,
+    "country_count": null,
+    "evidence_class": null,
+    "institution_count": null,
+    "member_count": null,
+    "roster_source_ids": []
+  },
+  "name": "European Muon Collaboration",
+  "notes": [
+    "Member institutions and leadership are not recorded in the Atlas for this collaboration."
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:lm-cern-be-ea-giants-north-area"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "The physicists who ran the EMC experiment.",
+    "technical": "Collaboration of the EMC experiment; no roster has been researched."
+  },
+  "type": "collaboration"
+}

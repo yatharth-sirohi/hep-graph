@@ -1,0 +1,88 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "experiment_ids": [
+    "experiment:na31"
+  ],
+  "id": "detector:na31",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "1989",
+      "label": "operating",
+      "locator": "section on NA31 at CERN",
+      "note": "The review lists these years; CERN Courier says the experiment was proposed in 1982.",
+      "quote": "The experiment took data in 1987, 1988 and 1989",
+      "sources": [
+        "src:lm-sozzi-mannelli-direct-cpv-2003"
+      ],
+      "start": "1987",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "section on NA31 at CERN",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "The experiment took data in 1987, 1988 and 1989",
+      "sources": [
+        "src:lm-sozzi-mannelli-direct-cpv-2003"
+      ],
+      "start": "1989",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {
+    "website": null
+  },
+  "name": "NA31 detector",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "note": "Placed in the CERN North Area; the hall is not geolocated separately.",
+      "role": "main",
+      "site_id": "site:cern-prevessin-north-area",
+      "sources": [
+        "src:lm-sozzi-mannelli-direct-cpv-2003"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:lm-sozzi-mannelli-direct-cpv-2003"
+  ],
+  "specs": {},
+  "status": "completed",
+  "subsystems": [],
+  "summary": {
+    "plain": "Wire chambers followed by a bath of liquid argon between lead plates that measured the energy of the decay products.",
+    "technical": "Non-magnetic detector: two drift chambers, liquid-argon/lead electromagnetic calorimeter and iron-scintillator hadron calorimeter."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "section on NA31 at CERN",
+    "note": "",
+    "quote": "The non-magnetic detector was based on two large four-plane drift chambers",
+    "sources": [
+      "src:lm-sozzi-mannelli-direct-cpv-2003"
+    ],
+    "value": "Detector without a magnet: two drift chambers, a liquid-argon and lead calorimeter and an iron-scintillator hadron calorimeter",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "tracking_calorimeter",
+  "technology_classes": [
+    "tracking_calorimeter"
+  ],
+  "type": "detector"
+}
