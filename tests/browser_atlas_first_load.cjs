@@ -19,7 +19,7 @@ const VIEW_MODULES = [
   "beam-geometry.js", "beam-rows.js", "collision-model.js", "compare-route.js", "frontier-rows.js",
   "host.js", "limit-probe-model.js", "limits-rows.js", "oscillation-model.js", "registry.js",
   "results-rows.js", "scale-detectors.js", "underground-compare.js", "underground-rows.js",
-  "plot-rows.js", "topic-figure.js", "model-rows.js",
+  "plot-rows.js", "topic-figure.js", "model-rows.js", "activity-rows.js",
 ];
 const LATER = [
   /three/i, /\/model3d\//, /\/generated\/models\//, /\/generated\/plots\//, /localmap/, /mapstyle/,

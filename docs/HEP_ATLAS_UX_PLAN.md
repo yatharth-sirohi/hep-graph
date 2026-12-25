@@ -144,6 +144,11 @@ phone):
 
 ## What shipped (2026-10-29)
 
+*The header described below has since been replaced. It is now the search box and four actions:
+Start (the front door of four picture tiles), Browse (globe, topics, results, documents, tours and
+"See and do": walk-in detectors, things to do, physics plots), Map key and Menu (filters, Projector
+mode, Save image, share, help). On a phone they are Start and one Menu button.*
+
 Every item above shipped, plus the Topics list. No record content was changed or
 removed.
 

@@ -77,6 +77,7 @@ import {
 } from './scale-detectors.js';
 import * as models from './model-rows.js';
 import * as plots from './plot-rows.js';
+import { ACTIVITY_ROWS, ACTIVITY_WORDS } from './activity-rows.js';
 
 export const VIEWS = {
   [VIEW_NAME]: {
@@ -161,7 +162,7 @@ export const VIEWS = {
     load: () => import('./activities.js'),
     readsYear: false,
     searchEntries: () => [{
-      type: 'view', id: 'view:activities', name: 'Things to do', aliases: ['activities'],
+      type: 'view', id: 'view:activities', name: 'Things to do', aliases: ['activities', 'things to try', 'games'],
       subtitle: 'Short things to try in the Atlas',
     }],
   },
@@ -179,10 +180,6 @@ export const VIEWS = {
       if (!name || (loader?.getModelIndex && !(await loader.getModelIndex()).models[arg]?.fire?.ok)) return null;
       return `Fire a particle in ${name.endsWith('detector') ? 'the ' : ''}${name}`;
     },
-    searchEntries: () => [{
-      type: 'view', id: 'view:fire', name: 'Fire a particle', aliases: ['particle gun', 'what stops a particle'],
-      subtitle: 'See which layer of a detector stops it',
-    }],
   },
   // ---- shaft ride: /atlas/view/shaft/<site-slug> (no slug: SNOLAB)
   shaft: {
@@ -193,10 +190,6 @@ export const VIEWS = {
       const site = (atlas.sites || {})[`site:${arg || 'snolab-underground-lab'}`];
       return site?.muon_flux && site.depth_mwe && site.depth ? `Shaft ride: ${site.name.replace(/\s*\([^)]*\)| surface campus/g, '')}` : null;
     },
-    searchEntries: () => [{
-      type: 'view', id: 'view:shaft', name: 'Shaft ride', aliases: ['ride down', 'go underground'],
-      subtitle: 'Down to an underground laboratory, counting muons',
-    }],
   },
   // ---- what the detector sees: /atlas/view/sees/<super-kamiokande|icecube> (views/sees.js)
   sees: {
@@ -230,21 +223,12 @@ export const VIEWS = {
       return names.length === 2 && names[0] && names[1] && names[0] !== names[1]
         ? `${names[0]} and ${names[1]} in one room` : 'Two detectors in one room';
     },
-    searchEntries: () => [{
-      type: 'view', id: 'view:room', name: 'Two detectors in one room',
-      aliases: ['detectors side by side'], subtitle: '3D, at the same scale',
-    }],
   },
   // ---- powers of ten: one zoom from a person to the Earth (views/powers.js) ----
   powers: {
     title: 'Powers of ten',
     load: () => import('./powers.js'),
     readsYear: false,
-    searchEntries: () => [{
-      type: 'view', id: 'view:powers', name: 'Powers of ten',
-      aliases: ['how big is CMS', 'zoom from a person to the Earth', 'scale of the LHC'],
-      subtitle: 'One zoom from a person to the detector, the ring and the Earth',
-    }],
   },
   // ---- watch a discovery grow: /atlas/view/discovery/higgs (views/discovery.js)
   discovery: {
@@ -270,7 +254,7 @@ export const VIEWS = {
       const beamline = parsed && (atlas.beamlines || {})[`beamline:${parsed.slug}`];
       return beamline ? `Ride the beam: ${beamline.name}` : null;
     },
-    searchEntries: (atlas) => [['lhc', 'a proton to a collision', ['ride a beam', 'proton journey', 'LHC ride']],
+    searchEntries: (atlas) => [['lhc', 'a proton to a collision', ['LHC ride']],
       ...beamRows(atlas).filter((r) => r.sourcedKm).map((r) => [r.arg, `a neutrino, ${r.label}`, [`${r.to.short} ride`, `${r.beamline.name} ride`]])]
       .map(([arg, what, aliases]) => ({
         type: 'view', id: `view:ride/${arg}`, name: `Ride the beam: ${what}`, aliases, subtitle: 'A ride along the beam',
@@ -307,7 +291,26 @@ export function getView(name) {
   return Object.prototype.hasOwnProperty.call(VIEWS, name) ? VIEWS[name] : null;
 }
 
-/** Search rows of every registered view, for the search box. */
-export function viewSearchEntries(atlas) {
-  return Object.values(VIEWS).flatMap((view) => (view.searchEntries ? view.searchEntries(atlas) : []));
+/** Search rows of every registered view, for the search box. The activities (activity-rows.js, the
+ * one list of them) are each found by title; a view that has a row of its own for the same address
+ * keeps its name and second line, and gains the activity's title and words as aliases. */
+export function viewSearchEntries(atlas, activities = ACTIVITY_ROWS) {
+  const rows = new Map(Object.values(VIEWS)
+    .flatMap((view) => (view.searchEntries ? view.searchEntries(atlas) : [])).map((row) => [row.id, row]));
+  // A plot with a page of its own (WIMP) is found through that page's row: also by its title.
+  for (const plot of Object.values(plots.PLOTS)) {
+    const row = plot.page && rows.get(`view:${plot.page}`);
+    if (row) rows.set(row.id, { ...row, aliases: [...row.aliases, plot.title] });
+  }
+  for (const activity of activities) {
+    const id = `view:${activity.href.replace('/atlas/view/', '')}`;
+    const own = rows.get(id);
+    const aliases = [...(own?.aliases || []), ...(ACTIVITY_WORDS[activity.slug] || [])];
+    if (own && own.name !== activity.title) aliases.unshift(activity.title);
+    rows.set(id, {
+      type: 'view', id, name: own?.name || activity.title, aliases: [...new Set(aliases)],
+      subtitle: own?.subtitle || activity.lead,
+    });
+  }
+  return [...rows.values()];
 }

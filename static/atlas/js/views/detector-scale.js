@@ -20,7 +20,7 @@ import {
   ICECUBE, LEFT_OUT, PERSON_HEIGHT_M, WORKING_TITLE, buildLineup, lengthSpec, packRows,
 } from './scale-detectors.js';
 import { EARTH_RADIUS_M, boundsCentre, vertices } from './scale-geometry.js';
-import { statusForTimeline, timelineAbsenceReason } from '../model.js';
+import { readerNote, statusForTimeline, timelineAbsenceReason } from '../model.js';
 import { routeHref } from '../address.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -439,6 +439,25 @@ function summaryTable(lineup, link) {
   ]));
 }
 
+// ---- entry links: the walk-in model of each detector in the table that has one --------
+async function addModelLinks(body, loader) {
+  try {
+    if (!(await loader.isBundleListed('models/index.json'))) return;
+    const { models } = await loader.getModelIndex();
+    for (const cell of body.querySelectorAll('[data-measured]')) {
+      const slug = cell.dataset.measured.split(':')[1];
+      const name = cell.parentElement.querySelector('th');
+      if (!models[slug] || !name || name.querySelector('.ds-3d')) continue;
+      name.append(' ', h('a', {
+        class: 'ds-3d', href: routeHref({ type: 'view', slug: `model/${slug}` }),
+        'aria-label': `3D model of ${name.textContent.trim()}`,
+      }, '3D'));
+    }
+  } catch (error) {
+    console.error('line-up model links', error); // the table stands without them
+  }
+}
+
 /** How many detectors are not drawn, why, and (for those that record something) which. */
 function leftOutBlock(skipped, total, link, cls) {
   if (!skipped.length) return null;
@@ -512,6 +531,7 @@ export async function mount(ctx) {
   ]);
   const skippedNote = leftOutBlock(skipped, total, link, 'ds-skipped');
   body.replaceChildren(...[lede, figure, iceFigure, summaryTable(lineup, link), skippedNote].filter(Boolean));
+  addModelLinks(body, loader); // entry links: "3D" after each name that has a model
 
   // ---- drawing
   let lastWidth = 0;
@@ -713,12 +733,13 @@ async function loadCitations(el, table, rows, loader, token, getDestroyed) {
         claim.locator ? h('div', { class: 'ds-locator' }, claim.locator) : null,
         h('div', { class: 'ds-locator' }, `${claim.confidence || 'confidence not recorded'}${claim.verified_at ? `, checked ${claim.verified_at}` : ''}`),
       );
+      const note = readerNote(claim.note);
       put(quote,
         claim.quote ? h('q', {}, claim.quote) : h('span', {}, '—'),
-        claim.note ? h('div', { class: 'ds-spec-note' }, claim.note) : null);
+        note ? h('div', { class: 'ds-spec-note' }, note) : null);
       const measured = table.querySelector(`[data-measured="${row.detectorId}"]`);
-      if (claim.note && measured && ![...measured.children].some((el2) => el2.textContent === claim.note)) {
-        measured.append(h('div', { class: 'ds-spec-note' }, claim.note));
+      if (note && measured && ![...measured.children].some((el2) => el2.textContent === note)) {
+        measured.append(h('div', { class: 'ds-spec-note' }, note));
       }
     }
   } catch (error) {

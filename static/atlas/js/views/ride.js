@@ -169,7 +169,9 @@ export async function mount(ctx) {
     readout,
   ]);
   const root = h('div', { class: 'ride' }, [
-    h('p', { class: 'ride-lead' }, view.lead), badge, stage, controls, card, strip, picker, leaves, all,
+    h('p', { class: 'ride-lead' }, view.lead),
+    h('p', { class: 'ride-more' }, h('a', { href: viewHref('activities') }, 'More things to do')),
+    badge, stage, controls, card, strip, picker, leaves, all,
   ]);
   host.body.replaceChildren(root);
   host.method.replaceChildren(...view.method.map((t) => h('p', {}, t)));

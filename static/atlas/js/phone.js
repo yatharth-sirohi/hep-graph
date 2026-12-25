@@ -468,6 +468,10 @@ function moveLongTexts() {
   if (views && !views.closest('.phone-section')) {
     moveInto(views, ensureSheetSection('phone-views-section', 'View', { first: true }));
   }
+  const seeAndDo = document.getElementById('see-and-do');
+  if (seeAndDo && !seeAndDo.closest('.phone-section')) {
+    moveInto(seeAndDo, ensureSheetSection('phone-views-section', 'View', { first: true }));
+  }
   const theme = document.getElementById('theme-btn');
   if (theme && !theme.closest('.phone-section')) {
     const filtersFirst = $(':scope > .filters-disclosure', els.filters);
@@ -592,6 +596,13 @@ function activate() {
     const onHelp = () => closeToggled(SHEETS.filters, false);
     help.addEventListener('click', onHelp);
     undo.push(() => help.removeEventListener('click', onHelp));
+  }
+
+  const seeAndDoLinks = document.getElementById('see-and-do');
+  if (seeAndDoLinks) {
+    const onSee = (event) => { if (event.target.closest('a')) closeToggled(SHEETS.filters, false); };
+    seeAndDoLinks.addEventListener('click', onSee);
+    undo.push(() => seeAndDoLinks.removeEventListener('click', onSee));
   }
 
   // Choosing a view from the sheet is the end of the sheet's job.

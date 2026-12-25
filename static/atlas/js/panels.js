@@ -2260,6 +2260,28 @@ async function prepareCard(type, id, timelineState) {
   }
 }
 
+// ---- entry links: walk in, ride down, ride the beam (entry-links.js, loaded with the first record) ----
+async function prepareEntryLinks(type, id) {
+  try {
+    const { entryLinks } = await import('./entry-links.js');
+    const links = await entryLinks(ATLAS, loader, type, id);
+    if (!links.length) return null;
+    return (panel) => {
+      let explore = panel.querySelector(':scope > .panel-explore');
+      if (!explore) {
+        explore = h('div', { class: 'panel-explore' }, [h('p', { class: 'panel-explore-title' }, 'Explore')]);
+        (panel.querySelector(':scope > .panel-lede') || panel.querySelector(':scope > h2')).after(explore);
+      }
+      const cta = viewCta(links, type === 'site' ? 'Go there' : 'See it for yourself');
+      cta.classList.add('entry-links');
+      explore.querySelector(':scope > .panel-explore-title').after(cta);
+    };
+  } catch (error) {
+    console.error('entry links', id, error);
+    return null;
+  }
+}
+
 /** Name; kind and status; the card; the sentence. A topic's question comes right after its name. */
 function placeCard(panel, card, status) {
   const child = (selector) => panel.querySelector(`:scope > ${selector}`);
@@ -2317,7 +2339,8 @@ export async function render(route, timelineState = { year: new Date().getFullYe
     return;
   }
   try {
-    const [frag, addCard] = await Promise.all([renderer(id, timelineState), prepareCard(route.type, id, timelineState)]);
+    const [frag, addCard, addEntries] = await Promise.all([renderer(id, timelineState), prepareCard(route.type, id, timelineState),
+      prepareEntryLinks(route.type, id)]); // entry links
     if (ticket !== renderTicket) return;
     container.innerHTML = '';
     if (ownCloseButton) {
@@ -2332,6 +2355,7 @@ export async function render(route, timelineState = { year: new Date().getFullYe
     if (addCard) addCard(container);
     // Physics plots: the figure goes under the card (only now, so a stale render makes none).
     placeTopicFigure(container, route.type === 'topic' ? id : null, timelineState, CALLBACKS.navigate);
+    if (addEntries) addEntries(container); // entry links: first inside Explore
     container.dataset.record = id;
     for (const details of container.querySelectorAll('details.panel-section[data-title]')) {
       if (opened.includes(details.dataset.title)) details.open = true;

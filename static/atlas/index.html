@@ -68,6 +68,13 @@
               <!-- Guided tours (js/tours.js). Hidden by app.js when the data build has no tours.json. -->
               <button type="button" class="mode-toggle" id="tours-mode-btn" data-mode="tours" aria-pressed="false" title="Tours: short guided walks through the Atlas" hidden>Tours</button>
             </div>
+            <!-- See and do: the pages the other views do not list. On a phone it moves into the sheet with the switcher. -->
+            <div id="see-and-do" class="see-and-do" role="group" aria-labelledby="see-and-do-title">
+              <p id="see-and-do-title" class="see-and-do-title">See and do</p>
+              <a class="menu-row" href="/atlas/view/models">Walk-in detectors</a>
+              <a class="menu-row" href="/atlas/view/activities">Things to do</a>
+              <a class="menu-row" href="/atlas/view/plot">Physics plots</a>
+            </div>
           </div>
         </div>
         <button type="button" id="key-btn" class="tool-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="key-popover" title="Map key: what the symbols, colours, numbers and lines on the globe mean">Map key</button>
@@ -187,9 +194,9 @@
         <ul class="door-tiles">
           <li><a class="door-tile" data-start-link data-door="detector" href="/atlas/view/model/atlas">
             <img src="/atlas/door/detector.svg" width="640" height="400" alt="" decoding="async"><span class="door-name">Walk into a detector</span></a></li>
-          <li><a class="door-tile" data-start-link data-door="beam" href="/atlas/map/cern?y=2024&amp;proton=1">
+          <li><a class="door-tile" data-start-link data-door="beam" href="/atlas/view/ride/lhc">
             <img src="/atlas/door/beam.svg" width="640" height="400" alt="" decoding="async"><span class="door-name">Ride a beam</span></a></li>
-          <li><a class="door-tile" data-start-link data-door="underground" href="/atlas/view/underground">
+          <li><a class="door-tile" data-start-link data-door="underground" href="/atlas/view/shaft">
             <img src="/atlas/door/underground.svg" width="640" height="400" alt="" decoding="async"><span class="door-name">Go underground</span></a></li>
           <li><a class="door-tile" data-start-link data-door="results" href="/atlas?m=results">
             <img src="/atlas/door/results.svg" width="640" height="400" alt="" decoding="async"><span class="door-name">See the big results</span></a></li>
@@ -213,6 +220,7 @@
             <span><b>Search</b> finds anything by name; <b>Filters</b> show only some places.</span></li>
         </ul>
         </div>
+        <p class="start-do"><a data-start-link href="/atlas/view/activities"><span class="start-question-text">Try one of the things to do</span></a></p>
         <!-- Shown by start.js only when the data build carries tours. -->
         <div class="start-tours" id="start-tours" hidden>
           <h3 class="start-heading">Take a tour</h3>

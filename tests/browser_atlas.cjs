@@ -333,15 +333,26 @@ async function openResultsControls(page) {
   };
   const TILES = [
     { door: "detector", name: "Walk into a detector", path: "/atlas/view/model/atlas",
-      lands: async (p) => { await p.locator("#view-title").filter({ hasText: /ATLAS/ }).waitFor(); await p.locator(".m3-stage").waitFor(); } },
-    { door: "beam", name: "Ride a beam", path: "/atlas/map/cern",
       lands: async (p) => {
-        await p.locator("#pr-card:not(.hidden)").waitFor();
-        assert.deepEqual(await p.locator(".pr-rung .entity-link").allInnerTexts(), ["Linac4", "PSB", "PS", "SPS", "LHC"]);
-        assert.equal(new URL(p.url()).searchParams.get("y"), "2024");
+        await p.locator("#view-title").filter({ hasText: /ATLAS/ }).waitFor();
+        await p.locator(".m3-stage").waitFor();
+        assert.equal(await p.locator('.m3-more a[href="/atlas/view/models"]').innerText(), "All walk-in detectors");
       } },
-    { door: "underground", name: "Go underground", path: "/atlas/view/underground",
-      lands: async (p) => { await p.locator("#ug-chart svg.ch-svg").first().waitFor(); } },
+    { door: "beam", name: "Ride a beam", path: "/atlas/view/ride/lhc",
+      lands: async (p) => {
+        await p.locator(".ride-all li").first().waitFor();
+        const stops = await p.locator(".ride-all li button").allInnerTexts();
+        for (const [i, name] of ["Linac4", "PSB|Booster", "PS|Proton Synchrotron", "SPS|Super Proton", "LHC|Large Hadron"].entries()) {
+          assert.match(stops[i], new RegExp(name), `the chain in order: ${stops.join(", ")}`);
+        }
+        assert.equal(await p.locator('.ride-more a[href="/atlas/view/activities"]').innerText(), "More things to do");
+      } },
+    { door: "underground", name: "Go underground", path: "/atlas/view/shaft",
+      lands: async (p) => {
+        await p.locator("#sh-reading").waitFor();
+        assert.match(await p.locator("#view-title").innerText(), /Ride down to SNOLAB/);
+        assert.equal(await p.locator('.sh-pick a[href="/atlas/view/activities"]').innerText(), "More things to do");
+      } },
     { door: "results", name: "See the big results", path: "/atlas",
       lands: async (p) => {
         await p.locator("#results-mode-list li").first().waitFor();
@@ -474,11 +485,11 @@ async function openResultsControls(page) {
       for (const key of ["data", "embed", "theme"]) url.searchParams.delete(key);
       return `${url.pathname}${url.search}`;
     }), [
-      "/atlas?m=tours", "/atlas/tour/neutrino-beams-through-the-earth?step=5&e=2.5", "/atlas/tour/higgs-hunt?step=6", "/atlas/tour/going-underground-dark-matter?step=6",
+      "/atlas/view/activities", "/atlas?m=tours", "/atlas/tour/neutrino-beams-through-the-earth?step=5&e=2.5", "/atlas/tour/higgs-hunt?step=6", "/atlas/tour/going-underground-dark-matter?step=6",
       "/atlas/view/energy-frontier/collision?ce=450",
     ]);
     assert.deepEqual(help.links.map((l) => l.text), [
-      "Follow a guided tour", "Why do neutrino beams go through the Earth?", "How did ATLAS and CMS establish the Higgs discovery?",
+      "Try one of the things to do", "Follow a guided tour", "Why do neutrino beams go through the Earth?", "How did ATLAS and CMS establish the Higgs discovery?",
       "Why are some detectors underground?", "Why do colliders reach higher collision energies?",
     ]);
     assert.deepEqual(help.headings, ["How to use the Atlas", "Take a tour", "Or start from a question"]);
@@ -3690,7 +3701,7 @@ async function openResultsControls(page) {
   await record("Beam through the Earth: reached from the beamline and experiment panels, search and a pasted link; Back, Escape, history and the year behave", async () => {
     const { ctx, p } = await viewContext();
     await p.goto(viewURL("#/beamline/lbnf"));
-    const cta = p.locator("#detail-panel .beam-section-link").first();
+    const cta = p.locator("#detail-panel .beam-section-link", { hasText: "Beam through the Earth" }).first();
     await cta.waitFor();
     assert.match(await cta.innerText(), /Beam through the Earth/);
     await cta.click();
@@ -3708,7 +3719,7 @@ async function openResultsControls(page) {
     await p.locator("#view-back").click();
     await p.locator("#detail-panel h2").waitFor();
     assert.match(new URL(p.url()).pathname, /^\/atlas\/beamline\/lbnf$/);
-    await p.locator("#detail-panel .beam-section-link").first().click();
+    await p.locator("#detail-panel .beam-section-link", { hasText: "Beam through the Earth" }).first().click();
     await p.locator("#view-host:not(.hidden) svg.bs-svg").first().waitFor();
     await p.keyboard.press("Escape");
     await p.locator("#detail-panel h2").waitFor();

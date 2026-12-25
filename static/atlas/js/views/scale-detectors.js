@@ -223,7 +223,8 @@ export function scaleSearchEntries() {
     id: `view:${VIEW_NAME}`,
     name: WORKING_TITLE,
     aliases: ['detector sizes', 'detector scale', 'how big is a detector', 'detector size comparison',
-      'scale comparison', 'detectors to scale', 'Super-Kamiokande size', 'ATLAS size', 'IceCube size'],
+      'scale comparison', 'detectors to scale', 'Super-Kamiokande size', 'ATLAS size', 'IceCube size',
+      'biggest detector', 'largest detector', 'biggest water tank', 'largest water tank'],
     subtitle: 'Detectors drawn at one true scale beside a person',
   }];
 }

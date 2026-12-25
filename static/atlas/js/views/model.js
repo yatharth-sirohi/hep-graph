@@ -177,16 +177,20 @@ export async function mount(ctx) {
   const side = h('div', { class: 'm3-side' }, [goButton, panel.element, list.element]);
 
   const version = bundle.configuration;
-  // A phone's first screen is for the picture: there the note about the size goes under it.
+  // A phone's first screen is for the picture: there the note about the size, and the way on
+  // to the other models, go under it.
   const sizeNote = bundle.size_note ? h('p', { class: 'm3-note m3-size-note' }, bundle.size_note) : null;
+  const more = h('p', { class: 'm3-more' }, h('a', { href: '/atlas/view/models' }, 'All walk-in detectors'));
   const root = h('div', { class: 'm3-root' }, [
     h('p', { class: 'm3-lead' }, WORDS.lead),
+    narrow.matches ? null : more,
     narrow.matches ? null : sizeNote,
     h('div', { class: 'm3-grid' }, [
       h('div', { class: 'm3-main' }, [
         stageWords, stageBox, timelapse?.transport ?? null, whereLine, controls, slider, walkingNote,
         timelapse?.element ?? null,
         narrow.matches ? sizeNote : null,
+        narrow.matches ? more : null,
         // under the drawing, so that a phone's first screen still shows the model
         version?.text ? h('p', { class: 'm3-note m3-version' }, `Which version: ${version.text}`) : null,
         figuresNote, enlargedNote, keyboard, described,
