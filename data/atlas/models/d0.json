@@ -4,7 +4,7 @@
       "src:colliders-historical-d0-upgraded-detector-nim-2006",
       "src:colliders-historical-d0-design-report"
     ],
-    "text": "D0 as upgraded for Run II, from 2001. The calorimeter, kept from Run I, is drawn with the sizes of its 1984 design."
+    "text": "D0 as upgraded for Run II, from 2001. The calorimeter, kept from Run I, and the length of the central toroid use the 1984 design sizes."
   },
   "detector_id": "detector:d0",
   "field": [
@@ -280,7 +280,7 @@
           "dimension": "length",
           "display": "226 cm",
           "locator": "FERMILAB-DESIGN-1984-02, chapter 3",
-          "note": "Length of the active volume as designed in 1984; the cryostat around it is longer.",
+          "note": "Length of the active volume as designed in 1984; the vessel around it is not drawn.",
           "quote": "and for 226 cm along the beam direction.",
           "sources": [
             "src:colliders-historical-d0-design-report"
@@ -310,7 +310,7 @@
           "dimension": "length",
           "display": "222 cm",
           "locator": "FERMILAB-DESIGN-1984-02, chapter 3",
-          "note": "As designed in 1984.",
+          "note": "As designed in 1984; a many-sided shape, drawn round.",
           "quote": "Its active region extends from 75 < r < 222 cm",
           "sources": [
             "src:colliders-historical-d0-design-report"
@@ -324,7 +324,7 @@
       "name": "Central calorimeter (uranium, argon)",
       "role": "hadron_calorimeter",
       "shape": "tube",
-      "what": "Uranium plates in liquid argon. Particles shower in the metal and the argon collects the charge; it measures electrons, photons and hadrons."
+      "what": "Plates of uranium, and of copper farther out, in liquid argon. Particles shower in the metal and the argon collects the charge; it measures electrons, photons and hadrons."
     },
     {
       "axis": "z",
@@ -402,19 +402,19 @@
     {
       "axis": "z",
       "dims": {
-        "half_length": {
-          "approx": true,
+        "length": {
+          "approx": false,
           "confidence": "approximate",
           "dimension": "length",
-          "display": "425 cm",
-          "locator": "FERMILAB-DESIGN-1984-02, chapter 3, table of parameters",
-          "note": "As designed in 1984 (|z| < 425 cm); the same table then puts the inner radius at 308 cm, against about 318 cm as built.",
-          "quote": "< 425 cm r = 308",
+          "display": "850 cm",
+          "locator": "FERMILAB-DESIGN-1984-02, chapter 3",
+          "note": "As designed in 1984. The same report puts the inner surface 308 cm from the beam, against about 318 cm as built.",
+          "quote": "direction and is 850 cm long and about 100 cm thick.",
           "sources": [
             "src:colliders-historical-d0-design-report"
           ],
           "unit": "cm",
-          "value": 425,
+          "value": 850,
           "verified_at": "2026-12-22"
         },
         "r_in": {
@@ -571,7 +571,7 @@
     },
     {
       "name": "Calorimeter cryostats",
-      "reason": "The vessels that hold the liquid argon; their sizes are not printed."
+      "reason": "The vessels that hold the liquid argon; no full set of their sizes was found in print."
     },
     {
       "name": "Muon chambers and counters",

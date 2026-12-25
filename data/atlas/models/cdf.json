@@ -113,7 +113,7 @@
           "dimension": "length",
           "display": "20.2 cm",
           "locator": "arXiv:0708.3642, section III.A.1",
-          "note": "",
+          "note": "Other CDF papers print slightly different radii for these layers, from 20 to 29 cm.",
           "quote": "The intermediate silicon layers (ISL) are located at radii of 20.2 cm and 29.1 cm.",
           "sources": [
             "src:cdf-w-mass-arxiv-2007"
@@ -128,7 +128,7 @@
           "dimension": "length",
           "display": "29.1 cm",
           "locator": "arXiv:0708.3642, section III.A.1",
-          "note": "",
+          "note": "Other CDF papers print slightly different radii for these layers, from 20 to 29 cm.",
           "quote": "The intermediate silicon layers (ISL) are located at radii of 20.2 cm and 29.1 cm.",
           "sources": [
             "src:cdf-w-mass-arxiv-2007"
@@ -223,7 +223,7 @@
           "dimension": "length",
           "display": "roughly 138 cm",
           "locator": "arXiv:0806.3858, section on the CDF detector",
-          "note": "",
+          "note": "Radius of the counters, drawn as their inner face; the paper does not say which face it means.",
           "quote": "extends 4.7 cm radially at a radius of roughly 138 cm",
           "sources": [
             "src:cdf-hot-topics-arxiv-2008"
@@ -238,7 +238,7 @@
           "dimension": "length",
           "display": "4.7 cm",
           "locator": "arXiv:0806.3858, section on the CDF detector",
-          "note": "",
+          "note": "The space along the radius that the counters are fitted into; the bars themselves are about 4 cm thick.",
           "quote": "extends 4.7 cm radially at a radius of roughly 138 cm",
           "sources": [
             "src:cdf-hot-topics-arxiv-2008"
@@ -263,7 +263,7 @@
           "dimension": "length",
           "display": "4.8 m",
           "locator": "arXiv:hep-ex/0101036, section on the CDF detector",
-          "note": "Length of the solenoid.",
+          "note": "Length of the solenoid. Another CDF paper rounds it to 5 m.",
           "quote": "A superconducting solenoid of length 4.8 m and radius 1.5 m generates a 1.4-T magnetic field.",
           "sources": [
             "src:cdf-top-cross-section-arxiv-2001"
@@ -427,7 +427,7 @@
           "dimension": "length",
           "display": "60 cm",
           "locator": "arXiv:hep-ex/0412071, section II",
-          "note": "Thickness of the steel between the two sets of chambers.",
+          "note": "Thickness of the steel between the two sets of chambers; the chambers' own depth is not added.",
           "quote": "second set of muon drift chambers is located behind an additional 60 cm of steel",
           "sources": [
             "src:cdf-jpsi-cross-section-arxiv-2004"
@@ -456,11 +456,11 @@
     },
     {
       "name": "Wall hadron calorimeter",
-      "reason": "Covers the ends of the central calorimeter; its sizes are not printed."
+      "reason": "Covers the ends of the central calorimeter; its overall sizes are not printed."
     },
     {
       "name": "Muon extension and forward muon chambers",
-      "reason": "Cone-shaped and toroid chambers with no printed sizes."
+      "reason": "Cone-shaped and forward chambers. The size of a drift tube is printed for some, but not where they stand."
     },
     {
       "name": "Luminosity counters",
