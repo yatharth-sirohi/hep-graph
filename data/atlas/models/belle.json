@@ -16,34 +16,10 @@
       "axis": "z",
       "dims": {
         "d_out": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "7.7 m",
-          "locator": "arXiv:1011.0352, chapter 11, Table 11.1, barrel yoke, rows \"Height\" and \"Width\"",
-          "note": "Width across the octagonal barrel yoke (Height and Width are both 7.7 m); it is drawn round.",
-          "quote": "7.7 m\n7.7 m\n4.4 m",
-          "sources": [
-            "src:belle2-tdr-2010"
-          ],
-          "unit": "m",
-          "value": 7.7,
-          "verified_at": "2026-12-22"
+          "from_spec": "diameter"
         },
         "length": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "4.4 m",
-          "locator": "arXiv:1011.0352, chapter 11, Table 11.1, barrel yoke, row \"Length\"",
-          "note": "Length of the barrel yoke. The end yokes are not included.",
-          "quote": "7.7 m\n7.7 m\n4.4 m",
-          "sources": [
-            "src:belle2-tdr-2010"
-          ],
-          "unit": "m",
-          "value": 4.4,
-          "verified_at": "2026-12-22"
+          "from_spec": "length"
         }
       },
       "id": "barrel-yoke",

@@ -15,49 +15,13 @@
     {
       "dims": {
         "height": {
-          "approx": true,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "247 cm",
-          "locator": "arXiv:1210.6282, Table 2 (shield sizes in the simulation, x, y, z in cm; z is vertical), row \"Water tank (4 sides)\"",
-          "note": "Size of the four water side walls of the neutron shield, as simplified in the design simulation; the paper calls the table's dimensions approximate.",
-          "quote": "Water tank (4 sides) ... (327, 327, 247)",
-          "sources": [
-            "src:cogent-c4-design-2013"
-          ],
-          "unit": "cm",
-          "value": 247,
-          "verified_at": "2026-12-22"
+          "from_spec": "height"
         },
         "length": {
-          "approx": true,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "327 cm",
-          "locator": "arXiv:1210.6282, Table 2 (shield sizes in the simulation, x, y, z in cm; z is vertical), row \"Water tank (4 sides)\"",
-          "note": "Size of the four water side walls of the neutron shield, as simplified in the design simulation; the paper calls the table's dimensions approximate.",
-          "quote": "Water tank (4 sides) ... (327, 327, 247)",
-          "sources": [
-            "src:cogent-c4-design-2013"
-          ],
-          "unit": "cm",
-          "value": 327,
-          "verified_at": "2026-12-22"
+          "from_spec": "length"
         },
         "width": {
-          "approx": true,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "327 cm",
-          "locator": "arXiv:1210.6282, Table 2 (shield sizes in the simulation, x, y, z in cm; z is vertical), row \"Water tank (4 sides)\"",
-          "note": "Size of the four water side walls of the neutron shield, as simplified in the design simulation; the paper calls the table's dimensions approximate.",
-          "quote": "Water tank (4 sides) ... (327, 327, 247)",
-          "sources": [
-            "src:cogent-c4-design-2013"
-          ],
-          "unit": "cm",
-          "value": 327,
-          "verified_at": "2026-12-22"
+          "from_spec": "width"
         }
       },
       "id": "water-walls",

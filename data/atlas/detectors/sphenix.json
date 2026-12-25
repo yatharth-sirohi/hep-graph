@@ -110,6 +110,36 @@
     "src:sphenix-technical-design-report-2019"
   ],
   "specs": {
+    "diameter": {
+      "approx": false,
+      "confidence": "derived",
+      "dimension": "length",
+      "display": "5,400 mm (2,700 mm radius)",
+      "locator": "sPHENIX Technical Design Report (2019), Table 4.3",
+      "note": "Derived: twice the 2,700 mm outer radius of the outer hadronic calorimeter.",
+      "quote": "Inner radius (envelope) Outer radius (envelope) Length (envelope) ... 1820 2700 6316",
+      "sources": [
+        "src:sphenix-technical-design-report-2019"
+      ],
+      "unit": "mm",
+      "value": 5400,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "6,316 mm",
+      "locator": "sPHENIX Technical Design Report (2019), Table 4.3",
+      "note": "Length of the outer hadronic calorimeter, the outer barrel of the detector.",
+      "quote": "Inner radius (envelope) Outer radius (envelope) Length (envelope) ... 1820 2700 6316",
+      "sources": [
+        "src:sphenix-technical-design-report-2019"
+      ],
+      "unit": "mm",
+      "value": 6316,
+      "verified_at": "2026-12-22"
+    },
     "total_mass": {
       "approx": false,
       "confidence": "verified",

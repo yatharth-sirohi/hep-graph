@@ -243,3 +243,50 @@ def test_atlas_length_follows_the_detector_paper_on_the_card_and_in_the_model() 
     assert (length["value"], length["quote"], length["sources"]) == (drawn["value"], drawn["quote"], drawn["sources"])
     assert length["display"] == "44 m" and "44 metres" in record["summary"]["plain"]
     assert "46 m" in length["note"]  # the second published value stays noted
+
+
+# Models that draw a whole detector or its outer structure with a width or height that stands
+# in for the outline (the record's model notes each say it is not the size of the detector), so
+# the line-up must not draw it.
+STAND_IN_WIDTHS = {"clas12", "compass", "ktev", "na61-shine", "na62", "seaquest"}
+SOLIDS = {"box", "tube", "vessel"}
+
+
+def _outlined() -> dict[str, str]:
+    """slug -> `draws`, for every model that outlines a detector or its outer structure as a solid."""
+    out = {}
+    for path in (DATA / "models").glob("*.json"):
+        model = _read(path)
+        if model.get("draws") in ("whole", "outer_structure") and {l["shape"] for l in model["layers"]} <= SOLIDS:
+            out[path.stem] = model["draws"]
+    return out
+
+
+def test_lineup_draws_every_detector_whose_outline_is_sized(real: dict) -> None:
+    drawn = {entry["id"].split(":")[1]: entry for entry in real["drawn"]}
+    outlined = _outlined()
+    assert len(outlined) > 40
+    assert sorted(set(outlined) - set(drawn) - STAND_IN_WIDTHS) == []
+    assert not STAND_IN_WIDTHS & set(drawn), "a stand-in width is not the size of the detector"
+
+
+def test_lineup_says_what_an_outer_structure_size_is_of(real: dict) -> None:
+    drawn = {entry["id"].split(":")[1]: entry for entry in real["drawn"]}
+    rostered = {"katrin", "lz"}  # their ROSTER rows name the part themselves
+    assert [s for s, draws in sorted(_outlined().items())
+            if draws == "outer_structure" and s in drawn and s not in rostered and not drawn[s]["part"]] == []
+    assert drawn["belle"]["part"] == "barrel iron yoke"
+    assert drawn["juno-tao-detector"]["part"] == "central detector"
+    assert drawn["cuore"]["shape"] == "cylinder-v"
+    for slug in ("bicep3", "darkside-lowmass"):  # round cryostats, recorded by their diameter
+        assert (drawn[slug]["shape"], drawn[slug]["width"]) == ("cylinder-v", "cryostat_width")
+
+
+def test_a_derived_size_says_so_and_matches_the_models_radius() -> None:
+    for slug, key, dim, factor in (("sphenix", "diameter", "r_out", 2), ("stcf", "diameter", "r_out", 2),
+                                   ("sld", "length", "half_length", 2), ("epic", "diameter", "r_out", 2),
+                                   ("double-chooz", "tank_diameter", "r_out", 2), ("ardm", "diameter", "r_out", 2)):
+        spec = _read(DATA / "detectors" / f"{slug}.json")["specs"][key]
+        source = _read(DATA / "models" / f"{slug}.json")["layers"][0]["dims"][dim]
+        assert spec["confidence"] == "derived" and spec["note"].startswith("Derived:"), slug
+        assert spec["value"] == pytest.approx(factor * source["value"]) and spec["unit"] == source["unit"], slug

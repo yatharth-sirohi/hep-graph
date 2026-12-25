@@ -16,19 +16,7 @@
       "axis": "y",
       "dims": {
         "d_in": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "170 cm",
-          "locator": "arXiv:2209.01177, Table I",
-          "note": "Inner diameter of the cryostat, a design value.",
-          "quote": "Cryostat inner diameter\n170 cm",
-          "sources": [
-            "src:darkside-lowmass-conceptual-design-2023"
-          ],
-          "unit": "cm",
-          "value": 170,
-          "verified_at": "2026-12-22"
+          "from_spec": "cryostat_width"
         },
         "length": {
           "from_spec": "cryostat_height"

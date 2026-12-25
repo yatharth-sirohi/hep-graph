@@ -144,7 +144,7 @@ function labelLines(entry, timelineState) {
   const status = statusWord(entry.record.state_segments, timelineState);
   return [
     ...wrap(entry.label).map((text) => ({ text, cls: 'ds-t-name' })),
-    entry.part ? { text: entry.part, cls: 'ds-t-part' } : null,
+    ...wrap(entry.part || '').filter(Boolean).map((text) => ({ text, cls: 'ds-t-part' })),
     { text: dimsText(entry), cls: 'ds-t-dims' },
     status ? { text: status, cls: 'ds-t-status' } : null,
   ].filter(Boolean);
@@ -660,7 +660,7 @@ function fillMethod(el, { lineup, skipped, total, link, loader, table, getDestro
     h('ul', { class: 'ds-method-list' }, [
       h('li', {}, 'Scale: one pixel-per-metre factor for the whole line-up, the same on both axes. The ruler and the grid lines mark whole metres; the person is 1.8 m, a drawing convention and not a record.'),
       h('li', {}, 'Shapes: a vertical cylinder (Super-Kamiokande, Hyper-Kamiokande, LZ’s water shield, JUNO’s water pool where its size is recorded) is drawn as its side view, with its diameter as width and its height as height; a horizontal cylinder (ATLAS, CMS, KATRIN’s main spectrometer, the STAR TPC) with its length as width and its diameter as height; a sphere (SNO, MiniBooNE, or JUNO’s central detector) by its diameter; a box (DUNE’s cryostat, the NOvA far detector, ALICE, LHCb) by its length and height. The real instruments are not these simple solids.'),
-      h('li', {}, 'For the other detectors the shape follows from the sizes recorded: a length and a height make a box; a length and a diameter a lying cylinder; a diameter and a height, or a tank or vessel, an upright cylinder; a cryostat a box. A shield or tank recorded as the detector’s size is drawn as its size. The size of an inner volume is not drawn.'),
+      h('li', {}, 'For the other detectors the shape follows from the sizes recorded: a length and a height make a box; a length and a diameter a lying cylinder; a diameter and a height, or a tank or vessel, an upright cylinder; a cryostat with a length a box, and one without a length an upright cylinder. Where the size is that of a shield, tank, magnet or vessel and not of the whole instrument, the words under the shape say which. The size of an inner volume is not drawn.'),
       h('li', {}, 'Super-Kamiokande’s dashed inner outline is its inner detector, drawn centred in the tank; the detector paper says about 2.5 m of water remain on every side of it. JUNO’s central detector, where it is shown inside the water pool, is drawn centred too.'),
       h('li', {}, 'Rows are filled tallest first at one scale; where the page is narrow they wrap. “Larger” and “Smaller” change the scale for every shape together.'),
       h('li', {}, 'IceCube is a kilometre of instrumented ice, which cannot share the line-up’s scale without shrinking every other detector to nothing. It is in its own panel at its own stated scale (the 1 km bar), a linear scale too, with the line-up’s detectors drawn again beside it at that scale. Nothing on the page uses a logarithmic or a broken scale.'),

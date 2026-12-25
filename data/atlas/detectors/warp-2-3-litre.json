@@ -82,6 +82,36 @@
       "unit": "kg",
       "value": 2.6,
       "verified_at": "2026-10-26"
+    },
+    "diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "25 cm",
+      "locator": "arXiv:astro-ph/0701286, section 2.2, Experimental setup",
+      "note": "Diameter of the vacuum-tight vessel that holds the chamber.",
+      "quote": "The system is contained in a stainless steel, vacuum-tight cylindrical vessel, 25 cm in diameter and 60 cm in height.",
+      "sources": [
+        "src:warp-first-results-2008"
+      ],
+      "unit": "cm",
+      "value": 25,
+      "verified_at": "2026-12-22"
+    },
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "60 cm",
+      "locator": "arXiv:astro-ph/0701286, section 2.2, Experimental setup",
+      "note": "Height of the vacuum-tight vessel that holds the chamber.",
+      "quote": "The system is contained in a stainless steel, vacuum-tight cylindrical vessel, 25 cm in diameter and 60 cm in height.",
+      "sources": [
+        "src:warp-first-results-2008"
+      ],
+      "unit": "cm",
+      "value": 60,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",

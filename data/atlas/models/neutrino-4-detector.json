@@ -15,49 +15,13 @@
     {
       "dims": {
         "height": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "2 m",
-          "locator": "arXiv:2005.05301, section III (passive shielding)",
-          "note": "Passive shielding cabin in which the detector moves.",
-          "quote": "The cabin volume is 2х2х8 m.",
-          "sources": [
-            "src:neutrino-4-prd-2021-search"
-          ],
-          "unit": "m",
-          "value": 2,
-          "verified_at": "2026-12-22"
+          "from_spec": "height"
         },
         "length": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "8 m",
-          "locator": "arXiv:2005.05301, section III (passive shielding)",
-          "note": "Passive shielding cabin in which the detector moves.",
-          "quote": "The cabin volume is 2х2х8 m.",
-          "sources": [
-            "src:neutrino-4-prd-2021-search"
-          ],
-          "unit": "m",
-          "value": 8,
-          "verified_at": "2026-12-22"
+          "from_spec": "length"
         },
         "width": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "2 m",
-          "locator": "arXiv:2005.05301, section III (passive shielding)",
-          "note": "Passive shielding cabin in which the detector moves.",
-          "quote": "The cabin volume is 2х2х8 m.",
-          "sources": [
-            "src:neutrino-4-prd-2021-search"
-          ],
-          "unit": "m",
-          "value": 2,
-          "verified_at": "2026-12-22"
+          "from_spec": "width"
         }
       },
       "id": "cabin",

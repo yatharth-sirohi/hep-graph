@@ -54,6 +54,21 @@
     "src:next-100-sensitivity-2015"
   ],
   "specs": {
+    "diameter": {
+      "approx": false,
+      "confidence": "derived",
+      "dimension": "length",
+      "display": "138 cm (136 cm inside, 1 cm wall)",
+      "locator": "arXiv:1511.09246, section on the NEXT-100 detector",
+      "note": "Derived: the 136 cm inner diameter of the pressure vessel plus its 1 cm wall on each side.",
+      "quote": "pressure vessel that consists of a cylindrical central shell of 160 cm length, 136 cm inner diameter and 1 cm wall thickness",
+      "sources": [
+        "src:next-100-sensitivity-2015"
+      ],
+      "unit": "cm",
+      "value": 138,
+      "verified_at": "2026-12-22"
+    },
     "isotope": {
       "confidence": "verified",
       "locator": "NEXT original proposal, abstract",
@@ -65,6 +80,21 @@
       "unit": "",
       "value": "136Xe",
       "verified_at": "2026-09-17"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "160 cm",
+      "locator": "arXiv:1511.09246, section on the NEXT-100 detector",
+      "note": "Length of the central shell of the pressure vessel, without its heads.",
+      "quote": "pressure vessel that consists of a cylindrical central shell of 160 cm length, 136 cm inner diameter and 1 cm wall thickness",
+      "sources": [
+        "src:next-100-sensitivity-2015"
+      ],
+      "unit": "cm",
+      "value": 160,
+      "verified_at": "2026-12-22"
     },
     "target_mass": {
       "approx": false,
