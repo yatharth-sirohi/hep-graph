@@ -3,79 +3,69 @@
     "sources": [
       "src:cosme-dark-matter-axion-searches-2002"
     ],
-    "text": "The lead shield in the deeper Canfranc location, shared with the IGEX experiment's set-up, as described in the 2002 paper."
+    "text": "The single germanium crystal of COSME, as described in the 2002 paper on its run in the deeper Canfranc location."
   },
   "detector_id": "detector:cosme",
-  "draws": "outer_structure",
+  "draws": "main_volume",
   "field": [],
   "frame": {
-    "origin": "The middle of the lead cube"
+    "origin": "The middle of the crystal"
   },
   "layers": [
     {
+      "axis": "z",
       "dims": {
-        "height": {
+        "d_out": {
           "approx": false,
           "confidence": "verified",
           "dimension": "length",
-          "display": "1 m",
+          "display": "52.5 mm",
           "locator": "arXiv:hep-ex/0101037, section on the experimental setup",
-          "note": "Side of the lead cube.",
-          "quote": "bricks of low-activity-lead (∼ 10 tons) forming all together a cube of 1 m on a side",
+          "note": "",
+          "quote": "The COSME detector is a p-type coaxial hyperpure natural germanium crystal, of dimensions 22 mm (length) × 52.5 mm (diameter)",
           "sources": [
             "src:cosme-dark-matter-axion-searches-2002"
           ],
-          "unit": "m",
-          "value": 1,
+          "unit": "mm",
+          "value": 52.5,
           "verified_at": "2026-12-22"
         },
         "length": {
           "approx": false,
           "confidence": "verified",
           "dimension": "length",
-          "display": "1 m",
+          "display": "22 mm",
           "locator": "arXiv:hep-ex/0101037, section on the experimental setup",
-          "note": "Side of the lead cube.",
-          "quote": "bricks of low-activity-lead (∼ 10 tons) forming all together a cube of 1 m on a side",
+          "note": "",
+          "quote": "The COSME detector is a p-type coaxial hyperpure natural germanium crystal, of dimensions 22 mm (length) × 52.5 mm (diameter)",
           "sources": [
             "src:cosme-dark-matter-axion-searches-2002"
           ],
-          "unit": "m",
-          "value": 1,
-          "verified_at": "2026-12-22"
-        },
-        "width": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "1 m",
-          "locator": "arXiv:hep-ex/0101037, section on the experimental setup",
-          "note": "Side of the lead cube.",
-          "quote": "bricks of low-activity-lead (∼ 10 tons) forming all together a cube of 1 m on a side",
-          "sources": [
-            "src:cosme-dark-matter-axion-searches-2002"
-          ],
-          "unit": "m",
-          "value": 1,
+          "unit": "mm",
+          "value": 22,
           "verified_at": "2026-12-22"
         }
       },
-      "id": "lead-shield",
-      "name": "Lead shield",
-      "role": "shielding",
-      "shape": "box",
-      "what": "Lead bricks around the germanium crystal that keep outside radiation away from it."
+      "id": "crystal",
+      "name": "Germanium crystal",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "The germanium crystal in which a particle's energy deposit is measured."
     }
   ],
   "level": "shell",
   "not_drawn": [
     {
-      "name": "Polyethylene neutron moderator",
-      "reason": "It lies outside the lead; only its thickness is used here, not an overall size."
+      "name": "Copper cryostat",
+      "reason": "Its size is not printed in the paper read."
     },
     {
-      "name": "Germanium crystal and copper cryostat",
-      "reason": "Inside the lead; this outline shows the lead shield as one solid."
+      "name": "Lead shield",
+      "reason": "A lead cube 1 m on a side surrounds the crystal; this outline shows the crystal only."
+    },
+    {
+      "name": "Muon veto and polyethylene moderator",
+      "reason": "They lie outside the lead; no overall size is printed."
     }
   ],
   "schema": "hep-atlas/0.2",

@@ -1,9 +1,10 @@
 {
   "configuration": {
     "sources": [
-      "src:c2-cmb-cmbs4-science-case"
+      "src:c2-cmb-cmbs4-science-case",
+      "src:c2-cmb-cmbs4-home"
     ],
-    "text": "One part, not the whole detector: the single large telescope planned for the South Pole in the 2019 reference design. Proposed; never built."
+    "text": "One part, not the whole detector: one large telescope of the 2019 reference design, in the version for Chile. Proposed; never built."
   },
   "detector_id": "detector:cmb-s4",
   "draws": "part",
@@ -14,58 +15,72 @@
   "layers": [
     {
       "dims": {
-        "unit_d": {
-          "approx": false,
+        "height": {
+          "approx": true,
           "confidence": "verified",
           "dimension": "length",
-          "display": "6 m",
-          "locator": "arXiv:1907.04473, figure of the large-telescope optics",
-          "note": "Aperture of the primary mirror.",
-          "quote": "6-m aperture primary mirror.",
+          "display": "about 16 m",
+          "locator": "arXiv:1907.04473, section 4.2.4 (Mount)",
+          "note": "Overall size of one large telescope, version for Chile.",
+          "quote": "The overall size of the structure is approximately\n23 m long × 8 m wide × 16 m tall",
           "sources": [
             "src:c2-cmb-cmbs4-science-case"
           ],
           "unit": "m",
-          "value": 6,
+          "value": 16,
           "verified_at": "2026-12-22"
         },
-        "units": {
-          "approx": false,
+        "length": {
+          "approx": true,
           "confidence": "verified",
-          "dimension": "count",
-          "display": "1",
-          "locator": "arXiv:1907.04473, section on the reference design",
-          "note": "The large telescope at the South Pole.",
-          "quote": "one 6m class crossed-Dragone “delensing” LAT",
+          "dimension": "length",
+          "display": "about 23 m",
+          "locator": "arXiv:1907.04473, section 4.2.4 (Mount)",
+          "note": "Overall size of one large telescope, version for Chile.",
+          "quote": "The overall size of the structure is approximately\n23 m long × 8 m wide × 16 m tall",
           "sources": [
             "src:c2-cmb-cmbs4-science-case"
           ],
-          "unit": "",
-          "value": 1,
+          "unit": "m",
+          "value": 23,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": true,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "about 8 m",
+          "locator": "arXiv:1907.04473, section 4.2.4 (Mount)",
+          "note": "Overall size of one large telescope, version for Chile.",
+          "quote": "The overall size of the structure is approximately\n23 m long × 8 m wide × 16 m tall",
+          "sources": [
+            "src:c2-cmb-cmbs4-science-case"
+          ],
+          "unit": "m",
+          "value": 8,
           "verified_at": "2026-12-22"
         }
       },
       "id": "large-telescope",
-      "name": "One large telescope (6 m mirror)",
+      "name": "One large telescope, overall size",
       "role": "detector_units",
-      "shape": "surface_array",
-      "unit_word": "telescopes",
-      "what": "A proposed microwave telescope for mapping fine detail in the cosmic microwave background."
+      "shape": "box",
+      "what": "A proposed microwave telescope with a 6 m main mirror, for mapping fine detail in the cosmic microwave background."
     }
   ],
   "level": "shell",
   "not_drawn": [
     {
-      "name": "Small telescopes and the telescopes in Chile",
-      "reason": "Their places are not printed; one telescope is shown."
+      "name": "The other telescopes",
+      "reason": "The 2019 design has three large telescopes and eighteen small ones; one large one is shown."
     },
     {
-      "name": "Mount, secondary mirror and camera",
-      "reason": "This outline shows one plain solid the width of the mirror."
+      "name": "Mirrors, mount and camera",
+      "reason": "This outline is a plain block as long, wide and tall as the whole telescope."
     }
   ],
   "schema": "hep-atlas/0.2",
   "slug": "cmb-s4",
-  "template": "surface-array",
+  "template": "xenon-cylinder",
   "type": "detector_model"
 }
