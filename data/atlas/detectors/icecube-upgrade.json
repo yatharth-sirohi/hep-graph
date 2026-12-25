@@ -105,6 +105,21 @@
     "src:icecube-official-beyond-icecube"
   ],
   "specs": {
+    "depth": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "2600 m (drilled holes)",
+      "locator": "IceCube Upgrade talk, ICSS 2026, slide 'Drilling 2600m into the ice'",
+      "note": "Depth of the drilled holes.",
+      "quote": "Drilling 2600m into the ice",
+      "sources": [
+        "src:plans-nutel-icecube-upgrade-icss-talk-2026"
+      ],
+      "unit": "m",
+      "value": 2600,
+      "verified_at": "2026-12-22"
+    },
     "sensor_count": {
       "approx": true,
       "confidence": "approximate",
