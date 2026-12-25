@@ -271,7 +271,8 @@ export async function mount(ctx) {
   // ------------------------------------------------------------------ the reading
   const readout = h('section', { class: 'bl-readout', 'aria-label': 'What these inputs give', id: 'bl-readout' });
   const why = h('section', { class: 'bl-why', 'aria-labelledby': 'bl-why-head' });
-  const pct = (p) => `${(100 * p).toFixed(p < 0.1 ? 1 : 0)}%`;
+  // Both chances of a pair take the decimals of the smaller one, so they add up to 100%.
+  const pct = (p) => `${(100 * p).toFixed(Math.min(p, 1 - p) < 0.1 ? 1 : 0)}%`;
   const num = (v) => Number(v.toPrecision(3)).toLocaleString('en-US', { maximumSignificantDigits: 3 });
   function said() {
     const r = reading(now);
@@ -328,7 +329,7 @@ export async function mount(ctx) {
 
   const check = publishedCheck(data);
   const published = h('p', { class: 'bl-published', id: 'bl-published' }, [
-    `Published case: the Hyper-Kamiokande design report says T2K’s beam peaks at ${data.published.value} MeV, “at the first oscillation maximum for a baseline of 295 km”. `,
+    `Published case: T2K’s beam, in the words of the Hyper-Kamiokande design report: “${data.published.quote}”. `,
     `The formula here, with NuFIT’s Δm² = ${dm2Text(check.row.dm2.value)}, gives ${mevText(check.computed)} at ${kmText(check.km)}. `,
     link(data.published.sources[0], 'Design report'), ' · ', link(check.row.dm2.sources[0], 'NuFIT 6.0'),
   ]);

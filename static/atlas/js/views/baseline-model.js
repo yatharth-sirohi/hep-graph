@@ -170,7 +170,7 @@ export function publishedValues(data) {
     else add(e.name, `energy (${e.energy.kind})`, e.energy.kind === 'range' ? `${e.energy.lo}..${e.energy.hi}` : e.energy.value, e.energy.unit, e.energy);
     if (e.why) add(e.name, 'why there, in their words', '', '', e.why);
   }
-  add('published check', 'first maximum energy at 295 km', data.published.value, data.published.unit, data.published);
+  add('published check', 'energy of the first maximum, as stated', data.published.value, data.published.unit, data.published);
   return out;
 }
 

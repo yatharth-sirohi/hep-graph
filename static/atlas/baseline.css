@@ -15,7 +15,7 @@
 .bl-control input[type="number"] { width: 8.5em; }
 .bl-control select { flex: 0 1 28em; min-width: 0; max-width: 100%; }
 .bl-control input[type="range"] + input { width: 6.5em; }
-.bl-control .bl-num { flex: 0 0 6.5em; }
+.bl-control .bl-num { flex: 0 0 auto; min-width: 6.5em; white-space: nowrap; }
 .bl-presets .bl-preset { padding-inline: var(--space-2); }
 .bl-num { font-variant-numeric: tabular-nums; }
 .bl-stage { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: var(--space-3) var(--space-4); align-items: start; }

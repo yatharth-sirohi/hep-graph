@@ -136,6 +136,9 @@ export async function mount(ctx) {
       appLink(ctx, { type: 'view', slug: bundle.full_page }, 'This plot has a page of its own, with an exercise.'),
     ]));
   }
+  if (slug === 'neutrino-mixing') { // where each experiment stands for these splittings (views/baseline.js)
+    root.append(h('p', { class: 'pp-own' }, [appLink(ctx, { type: 'view', slug: 'baseline' }, 'Why each neutrino experiment sits where it does.')]));
+  }
   host.body.append(root);
 
   const tail = () => {

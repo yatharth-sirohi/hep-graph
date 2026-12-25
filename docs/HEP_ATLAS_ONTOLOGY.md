@@ -983,6 +983,16 @@ copy, so that one unmirrored part can end at both: ATLAS's inner barrel muon
 layer stops at the two inner end-cap wheels. The named layer must be mirrored
 (`model-bound` otherwise), and only z faces take the sign.
 
+**A44. Stretch data: where neutrino experiments sit (2026-12-25).**
+`data/atlas/models/baseline-map.json` has `type: "baseline_map"` and drives
+`/atlas/view/baseline`. `experiments` each have `places` (a sourced `distance`
+in m or km per detector) and an `energy` (a `peak`, `mean` or `range` in MeV or
+GeV, or the name of a shared entry of `spectra`), and an optional quoted `why`.
+`splittings` are the published mass splittings and mixings, `formula` the
+quoted 1.267, `published` the statement the page reproduces, and `not_plotted`
+lists the other neutrino experiments with a reason. `baseline_map.py` requires
+each number to appear in its quote. Not a detector model.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human
