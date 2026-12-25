@@ -12,16 +12,11 @@
       "id": "main",
       "lede": "Theory predicts how heavy the W boson should be. Every measurement here is a check on that prediction.",
       "left_out": [
-        "The first measurements, at CERN’s proton and antiproton collider, have uncertainties larger than the whole axis and are listed below the plot.",
+        "The first measurements, at CERN’s and Fermilab’s proton and antiproton colliders, have uncertainties larger than this whole axis. They are under “First measurements”.",
         "Combinations reuse the measurements they combine, so the marks are not independent."
       ],
       "read": "The hatched bands are predictions; the plain band is the Particle Data Group’s average, which leaves out CDF. Bands span all years only for comparison: they are newer than most of the marks. One very precise result, from CDF, stands well away from the other recent marks.",
       "series": [
-        {
-          "id": "earlier",
-          "label": "UA1 and UA2",
-          "style": null
-        },
         {
           "id": "lep",
           "label": "LEP experiments",
@@ -75,6 +70,42 @@
         "label": "Mass (MeV)",
         "offset": 0,
         "unit": "MeV"
+      }
+    },
+    {
+      "id": "first",
+      "lede": "These are the first measurements of how heavy the W boson is, made in the ten years after its discovery at CERN.",
+      "left_out": [],
+      "read": "The scale here is far wider than on the mass tab: the whole height of the mass tab would fit inside any one of these bars.",
+      "series": [
+        {
+          "id": "ua1",
+          "label": "UA1",
+          "style": 6
+        },
+        {
+          "id": "ua2",
+          "label": "UA2",
+          "style": 3
+        },
+        {
+          "id": "cdf",
+          "label": "CDF",
+          "style": 1
+        }
+      ],
+      "short": "First",
+      "title": "First measurements",
+      "x": {
+        "kind": "year",
+        "label": "Year the result was first public"
+      },
+      "y": {
+        "domain": null,
+        "kind": "linear",
+        "label": "Mass (GeV)",
+        "offset": 0,
+        "unit": "GeV"
       }
     }
   ],

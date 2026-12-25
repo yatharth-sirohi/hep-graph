@@ -337,7 +337,7 @@ for (const panel of bundle.panels) {
     csv: model.csvText(m, { link: 'x', accessed: '2026-12-22' }), method: model.methodLines(m),
   };
 }
-out.printed = ['4 6', '14 to 4 6', '11 659 208.0', '116\\,592\\,057'].map(model.printedNumber);
+out.printed = ['4 6', '14 to 4 6', '11 659 208.0', '80, 420', '116\\,592\\,057'].map(model.printedNumber);
 out.powers = ['5.6 × 1022', '1.8E24', '1.6E33', '2.4 × 100', '3.1 × 10−10'].map(model.printedNumber);
 console.log(JSON.stringify(out));
 """
@@ -366,7 +366,7 @@ def on_line(model, mass):
 def test_a_scanning_gap_is_closed_and_grouped_digits_stay():
     out = words(history=[point("gap", "limit", 1980.5, value=46, as_written="4 6", side="upper", level=LEVEL)])
     assert out["history"]["items"]["gap"]["value"] == "less than 46 eV"
-    assert out["printed"] == ["46", "14 to 46", "11 659 208.0", "116 592 057"]
+    assert out["printed"] == ["46", "14 to 46", "11 659 208.0", "80420", "116 592 057"]
     assert out["powers"] == ["5.6 × 10²²", "1.8 × 10²⁴", "1.6 × 10³³", "2.4 × 100", "3.1 × 10⁻¹⁰"]
 
 

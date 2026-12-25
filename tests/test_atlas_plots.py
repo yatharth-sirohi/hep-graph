@@ -123,7 +123,7 @@ MINIMUM = {
     "neutrino-mass": {"direct": 16, "cosmology": 8},
     "muon-g-2": {"value": 9, "precision": 12},
     "higgs-mass": {"main": 14},
-    "w-mass": {"main": 15},
+    "w-mass": {"main": 20, "first": 8},
     "rare-kaon-decays": {"charged": 10, "neutral": 13},
     "sterile-neutrinos": {"electron": 12, "appearance": 19, "muon": 11},
 }
@@ -593,7 +593,7 @@ def test_maximal_mixing_is_sin2_of_one_by_definition(records):
 
 def test_a_paper_not_drawn_may_sit_under_a_series_of_bands(records):
     record = add(records, "test-early", "w-mass", [
-        {"panel": "main", "series": "earlier", "kind": "value", "quote": "a mass of about 80 GeV",
+        {"panel": "main", "series": "average", "kind": "value", "quote": "a mass of about 80 GeV",
          "draw": False, "why_not": "Too uncertain for the axis."}])
     assert findings(records) == []
     record["points"][0].update(draw=True, value=80.0, as_written="80", uncertainties=[],

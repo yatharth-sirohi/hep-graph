@@ -15,17 +15,27 @@
   "plot": "w-mass",
   "points": [
     {
+      "as_written": "80.",
       "confidence": "verified",
-      "draw": false,
+      "definition": "As listed by the Particle Data Group",
       "key": "mw",
       "kind": "value",
-      "locator": "doi:10.1016/0370-2693(83)91605-2, abstract",
-      "panel": "main",
-      "quote": "Above 15 GeV/e, four events are found having large missing transverse energy along a direction opposite in azimuth",
-      "series": "earlier",
-      "unit": "MeV",
-      "verified_at": "2026-12-22",
-      "why_not": "Its uncertainty is larger than the whole axis."
+      "locator": "Particle Data Group W mass listing (2025), page 2, row BANNER 83B",
+      "note": "The listing's text runs down the table's columns; the row was matched against the printed page 2 of the listing. The listing marks it \"Repl. by ALITTI 90B\".",
+      "panel": "first",
+      "quote": "22 22 ABE 89I CDF ± 1.0 + 6.0 − 5.3 ± 2.7 149 23 ALBAJAR 89 UA1 ± 2.6 46 24 ALBAJAR 89 UA1 ±6 32 25 ALBAJAR 89 UA1 6 ARNISON 83 UA1 4 BANNER 83B UA2 80.0 82.7 81.8 89 81. 80. ± 3.3 ± 3 ± 5. + 10. − 6. ± 2.4",
+      "series": "ua2",
+      "uncertainties": [
+        {
+          "as_written": "+ 10. − 6.",
+          "minus": 6.0,
+          "plus": 10.0,
+          "type": "total"
+        }
+      ],
+      "unit": "GeV",
+      "value": 80.0,
+      "verified_at": "2026-12-22"
     }
   ],
   "result_id": "result:ua2-w-boson-observation-1983",
@@ -34,8 +44,8 @@
   "short_label": "UA2 1983",
   "slug": "ua2-1983-w-mass",
   "sources": [
-    "src:rv-l-ua2-w-plb122-476-mit"
+    "src:plots-pdg-2025-w-listing"
   ],
-  "superseded_by": null,
+  "superseded_by": "ua2-1990-w-mass",
   "type": "measurement"
 }

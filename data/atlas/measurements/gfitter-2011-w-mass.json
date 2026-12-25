@@ -1,0 +1,42 @@
+{
+  "date": "2011-07-05",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1107.0975, submission history",
+  "date_quote": "Submitted on 5 Jul 2011 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Gfitter group",
+  "label": "Electroweak fit prediction, Gfitter (2011)",
+  "paper": {
+    "arxiv": "1107.0975",
+    "doi": "10.1140/epjc/s10052-012-2003-4",
+    "journal": null,
+    "title": "Updated Status of the Global Electroweak Fit and Constraints on New Physics"
+  },
+  "plot": "w-mass",
+  "points": [
+    {
+      "confidence": "verified",
+      "definition": "Electroweak fit prediction: 80.360 +0.014 −0.013 GeV",
+      "draw": false,
+      "key": "mw",
+      "kind": "value",
+      "locator": "arXiv:1107.0975, abstract",
+      "panel": "main",
+      "quote": "we indirectly determine the W mass to be (80.360 +0.014 -0.013) GeV",
+      "series": "prediction",
+      "unit": "MeV",
+      "verified_at": "2026-12-22",
+      "why_not": "An earlier prediction; the plot draws only two newer ones as bands."
+    }
+  ],
+  "result_id": null,
+  "role": "prediction",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Gfitter 2011",
+  "slug": "gfitter-2011-w-mass",
+  "sources": [
+    "src:plots-gfitter-2011"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
