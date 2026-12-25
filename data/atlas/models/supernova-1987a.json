@@ -467,13 +467,28 @@
       "dimension": "mass_energy",
       "display": "less than 5.7 eV (95% probability)",
       "locator": "arXiv:astro-ph/0107260, abstract",
-      "note": "From a fit of emission models to the energies and times.",
+      "note": "From a fit of emission models to the energies and times; this is the limit in their preferred model, cooling plus accretion.",
       "quote": "we show that the data constrain the electron antineutrino rest mass to be less than 5.7 eV with 95% probability",
       "sources": [
         "src:snv-loredo-lamb-2002"
       ],
       "unit": "eV/c^2",
       "value": 5.7,
+      "verified_at": "2026-12-22"
+    },
+    "mass_limit_simple": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "mass_energy",
+      "display": "less than 8.9 eV (95% credible region)",
+      "locator": "arXiv:astro-ph/0107260, section X, describing Figure 12",
+      "note": "The same data fitted with their simpler model of the emission: the limit depends on the model.",
+      "quote": "= 8.9 eV for the exponential cooling model",
+      "sources": [
+        "src:snv-loredo-lamb-2002"
+      ],
+      "unit": "eV/c^2",
+      "value": 8.9,
       "verified_at": "2026-12-22"
     },
     "neutron_proton": {

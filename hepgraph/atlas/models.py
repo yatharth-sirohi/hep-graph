@@ -2218,6 +2218,7 @@ SUPERNOVA_SLUG = 'supernova-1987a'
 SUPERNOVA_FACTS = {
     'dt_coefficient': ('time', ('s',), False), 'reference_distance': ('length', ('kpc',), False),
     'neutron_proton': ('energy', ('MeV',), False), 'mass_limit': ('mass_energy', ('eV/c^2',), False),
+    'mass_limit_simple': ('mass_energy', ('eV/c^2',), False),
     'katrin_limit': ('mass_energy', ('eV/c^2',), False), 'kamioka_start': ('time', ('s',), False),
     'kamioka_clock': ('time', ('min',), False), 'first_light': ('count', ('',), False),
     'esa_distance': ('length', ('ly',), False), 'source_ra': ('angle', ('deg',), False),
@@ -2253,8 +2254,8 @@ def _supernova(record: dict, lookup) -> _Reader:
         site = lookup(detector['site_id']) if lookup else None
         if not isinstance((site or {}).get('coordinates'), dict):
             reader.error('model-type', (*tokens, 'site_id'), f'no site with coordinates called {detector["site_id"]!r}')
-        for key in ('energy_note', 'background_note', 'clock_note'):
-            if key in ('background_note', 'clock_note') and key in detector:
+        for key in ('background_note', 'clock_note'):
+            if key in detector:
                 reader.cited(detector[key], (*tokens, key))
         columns = {}
         for key in ('times', 'energies'):

@@ -27,6 +27,8 @@
 .sn-flash.sn-fresh { opacity: 1; stroke: #fff; stroke-width: 0.08; }
 .sn-svg { display: block; width: 100%; height: auto; }
 .sn-svg text { fill: currentColor; font-family: var(--font-ui); font-size: 12px; }
+/* Read from the back of a room: the drawings' letters grow with the page's. */
+:root[data-theme='projector'] .sn-strips .sn-svg text { font-size: 16px; }
 .sn-grid { stroke: currentColor; opacity: 0.2; }
 .sn-zero { stroke: currentColor; opacity: 0.45; stroke-dasharray: 2 3; }
 .sn-dot { fill: #56b4e9; stroke: #56b4e9; stroke-width: 1.5; }
@@ -56,7 +58,6 @@
 .sn-table { max-width: 100%; overflow-x: auto; }
 .sn-table table { border-collapse: collapse; }
 .sn-table th, .sn-table td { padding: 4px var(--space-2); border-bottom: 1px solid var(--line-strong); text-align: left; font-variant-numeric: tabular-nums; }
-.sn-table caption { text-align: left; max-width: 75ch; }
 .sn-omitted ul { max-width: 80ch; }
 .sn-copy textarea { width: 100%; }
 @media (max-width: 600px) {

@@ -81,10 +81,15 @@ export function csvText(data, result, sources, { link, accessed }) {
     row('input', { quantity: 'distance', value: given.distance, unit: 'kpc' }),
     row('input', { quantity: 'event_set', value: given.set }),
     row('input', { quantity: 'kamiokande_clock_shift', value: given.shift, unit: 's' }),
+    row('output', { quantity: 'light_travel_time', value: Math.round(given.distance * LY_PER_KPC / 1000) * 1000, unit: 'years' }),
+    row('output', { quantity: 'neutrinos_ahead_of_first_photograph', value: Math.round(leadSeconds(data) / 60), unit: 'min' }),
   ];
   for (const r of result.rows) {
     const who = r.detector.short;
+    const sky = skyAt(data, r.detector.place);
     rows.push(row('output', { detector: who, quantity: 'events', value: r.count }),
+      row('output', { detector: who, quantity: 'supernova_height_above_horizon', value: sky.altitude.toFixed(1), unit: 'deg' }),
+      row('output', { detector: who, quantity: 'earth_crossed', value: Math.round(sky.throughKm / 100) * 100, unit: 'km' }),
       row('output', { detector: who, quantity: 'span_at_earth', value: tidy(r.span), unit: 's' }),
       row('output', { detector: who, quantity: 'span_leaving_the_star', value: tidy(r.sourceSpan), unit: 's' }));
     for (const e of r.events) {
@@ -107,8 +112,8 @@ export function csvText(data, result, sources, { link, accessed }) {
     preamble: [
       'HEP Atlas: the 1987 supernova, neutrino by neutrino',
       `Link: ${link}`, `Data version: ${data.version}`, `Accessed: ${accessed}`,
-      'delay = 2.57 s x (mass/eV)^2 x (E/MeV)^-2 x (D/50 kpc), E = positron energy + 1.29 MeV (Loredo and Lamb, equations 4.10 and 4.13).',
-      'Times are counted from each detector\'s first event, not from one clock.',
+      `delay = ${data.facts.dt_coefficient.value} s x (mass/eV)^2 x (E/MeV)^-2 x (D/${data.facts.reference_distance.value} kpc), E = positron energy + ${data.facts.neutron_proton.value} MeV (Loredo and Lamb, equations 4.10 and 4.13).`,
+      'Times are counted from each detector\'s first event, not from one clock. left_the_star = time after the first event, plus the clock shift for Kamiokande, minus the delay.',
     ],
     header: CSV_HEADER,
     rows,
@@ -187,8 +192,8 @@ export async function mount(ctx) {
 
   const massButtons = h('div', { class: 'sn-row' }, [
     h('span', {}, 'Try a mass:'),
-    button('sn-m0', 'none (as measured)', () => set({ mass: 0 }, true)),
-    button('sn-mlimit', `${fact('mass_limit').value} eV, the 1987 data’s limit`, () => set({ mass: fact('mass_limit').value }, true)),
+    button('sn-m0', 'none', () => set({ mass: 0 }, true)),
+    button('sn-mlimit', `${fact('mass_limit').value} eV, a limit from the 1987 data`, () => set({ mass: fact('mass_limit').value }, true)),
     button('sn-m20', '20 eV', () => set({ mass: 20 }, true)),
   ]);
 
@@ -215,12 +220,14 @@ export async function mount(ctx) {
   const verdict = h('p', { class: 'sn-verdict', id: 'sn-verdict' });
   const strips = h('div', { class: 'sn-strips', id: 'sn-strips' });
   const globeBox = h('figure', { class: 'sn-globe' });
+  const tableWords = h('p', { id: 'sn-events-words' });
   const tableBox = h('div', { class: 'sn-table', tabindex: '0', role: 'region', 'aria-label': 'Table of every event' });
   const copyBox = h('div', { class: 'sn-copy' });
   let coast = null;
 
   function key() {
     return h('p', { class: 'sn-key', id: 'sn-key' }, [
+      h('span', {}, `Each strip starts at its own first event, because Kamiokande’s clock was only good to ${fact('kamioka_clock').display}.`), ' ',
       h('span', {}, 'Dot: when the neutrino reached the Earth.'), ' ',
       h('span', {}, 'Open diamond (with a mass above zero): when it would have had to leave, counted on the same clock.'), ' ',
       h('span', {}, 'Height: the energy of the positron it made. Bar: its error.'),
@@ -229,8 +236,8 @@ export async function mount(ctx) {
 
   function drawStrips() {
     const width = narrow.matches ? 320 : 960;
-    const height = narrow.matches ? 190 : 170;
-    const L = 40; const R = 12; const T = 12; const B = 34;
+    const height = narrow.matches ? 200 : 180;
+    const L = 40; const R = 12; const T = 18; const B = 44;
     let [lo, hi] = result.domain;
     const pad = (hi - lo) * 0.03;
     lo -= pad; hi += pad;
@@ -253,10 +260,10 @@ export async function mount(ctx) {
       }
       for (let t = Math.ceil(lo / tick) * tick; t <= hi; t += tick) {
         svg.append(s('line', { class: 'sn-grid', x1: x(t), x2: x(t), y1: height - B, y2: height - B + 4 }),
-          s('text', { x: x(t), y: height - B + 17, 'text-anchor': 'middle' }, String(Number(t.toFixed(1)))));
+          s('text', { x: x(t), y: height - B + 18, 'text-anchor': 'middle' }, String(Number(t.toFixed(1)))));
       }
-      svg.append(s('text', { x: width - R, y: height - 3, 'text-anchor': 'end' }, 'seconds after the first event'),
-        s('text', { x: 2, y: T - 2 }, 'MeV'),
+      svg.append(s('text', { x: width - R, y: height - 5, 'text-anchor': 'end' }, d.id === 'kamiokande' && result.inputs.shift ? `seconds, clock moved by ${result.inputs.shift} s` : 'seconds after the first event'),
+        s('text', { x: 2, y: T - 4 }, 'MeV'),
         s('line', { class: 'sn-zero', x1: x(0), x2: x(0), y1: T, y2: height - B }));
       const tank = s('svg', { class: 'sn-tank', viewBox: '-1.15 -1.15 2.3 2.3', 'aria-hidden': 'true' },
         s('circle', { class: 'sn-water', cx: 0, cy: 0, r: 1 }));
@@ -307,13 +314,14 @@ export async function mount(ctx) {
       ? 'With no mass every neutrino keeps the speed of light, so they left the star as far apart as they arrived.'
       : m <= fact('mass_limit').value
         ? `At ${m} eV the slowest of these fell ${s2(slow.delay)} behind light. The 1987 data alone do not exclude it: Loredo and Lamb’s fit allows up to ${fact('mass_limit').value} eV. A laboratory measurement (KATRIN) now says ${fact('katrin_limit').display}.`
-        : `At ${m} eV the low-energy neutrinos would have to leave long before the high-energy ones to arrive when they did. That is above the ${fact('mass_limit').value} eV that Loredo and Lamb’s fit of the 1987 data allows (95% probability), and far above KATRIN’s laboratory limit of ${fact('katrin_limit').value} eV (90% CL).`;
+        : `At ${m} eV the slowest of these fell ${s2(slow.delay)} behind light, the fastest only ${s2(Math.min(...result.events.map((e) => e.delay)))}. That is above the ${fact('mass_limit').value} eV that Loredo and Lamb’s preferred fit of the 1987 data allows (95% probability), and far above KATRIN’s laboratory limit of ${fact('katrin_limit').value} eV (90% CL).`;
   }
 
   function drawTable() {
     const columns = ['Detector', 'Event', 'Arrived (s)', 'Positron energy (MeV)', 'Delay (s)', 'Left the star (s)', 'Note'];
-    tableBox.replaceChildren(h('table', { class: 'data-table', id: 'sn-events' }, [
-      h('caption', {}, `Every event shown, for a mass of ${result.inputs.mass} eV at ${result.inputs.distance} kpc. Times count from each detector’s first event${result.inputs.shift ? `, with Kamiokande’s clock moved by ${result.inputs.shift} s` : ''}.`),
+    // Beside the table, not a caption in it: a phone scrolls the table sideways and would cut the words.
+    tableWords.textContent = `Every event shown, for a mass of ${result.inputs.mass} eV at ${result.inputs.distance} kpc. Times count from each detector’s first event${result.inputs.shift ? `, with Kamiokande’s clock moved by ${result.inputs.shift} s` : ''}.`;
+    tableBox.replaceChildren(h('table', { class: 'data-table', id: 'sn-events', 'aria-labelledby': 'sn-events-words' }, [
       h('thead', {}, h('tr', {}, columns.map((c) => h('th', { scope: 'col' }, c)))),
       h('tbody', {}, result.rows.flatMap((r) => r.events.map((e) => h('tr', {}, [
         h('th', { scope: 'row' }, r.detector.short), h('td', {}, String(e.n)), h('td', {}, tidy(e.t)),
@@ -528,12 +536,13 @@ export async function mount(ctx) {
     h('h2', {}, 'What this leaves out'),
     h('ul', {}, [
       h('li', {}, 'One subtraction is not a measurement. The mass limit comes from fitting models of how a star emits neutrinos to all the energies and times, with their errors.'),
+      h('li', {}, `The limit depends on the model: Loredo and Lamb find ${fact('mass_limit').value} eV with the model they prefer and ${fact('mass_limit_simple').value} eV with a simpler one.`),
       h('li', {}, 'The energy errors (the bars) are large, and are not carried into the delays.'),
-      h('li', {}, 'Every event is treated as an electron antineutrino hitting a proton, and the proton’s recoil is ignored.'),
+      h('li', {}, 'Every event is treated as an electron antineutrino hitting a proton, and the neutron’s recoil is ignored.'),
       h('li', {}, 'The clocks of the detectors do not agree well enough to order events between them: each strip starts at its own first event.'),
       h('li', {}, 'The five events others call background are probably noise; they are hidden unless you ask for them.'),
-      h('li', {}, 'A five-event burst that the LSD detector under Mont Blanc reported hours earlier is not shown.'),
-      h('li', {}, 'The tanks are drawn as circles and every flash is placed at random: the published positions are not used.'),
+      h('li', {}, ['Five events that the LSD detector under Mont Blanc saw hours earlier are not shown: they are usually left aside (', link('src:snv-vissani-2015', 'Vissani, arXiv:1409.4710'), ').']),
+      h('li', {}, 'The tanks are drawn as circles and every flash is placed at random. Where in the water each neutrino struck is not used.'),
     ]),
   ]);
 
@@ -551,13 +560,13 @@ export async function mount(ctx) {
       'vibrate' in navigator ? h('label', { class: 'sn-check' }, [buzz, h('span', {}, 'Vibrate')]) : null,
     ]),
     strips, readout, verdict, globeBox, actions, copyBox,
-    h('h2', {}, 'Every event'), tableBox, omitted,
+    h('h2', {}, 'Every event'), tableWords, tableBox, omitted,
   ]);
   host.body.append(root);
 
   host.method.append(
     h('p', {}, 'A neutrino of mass m and energy E is slower than light, and over a distance D it loses Δt = (D / 2c)(mc² / E)²: the longer the trip and the lower the energy, the later it comes.'),
-    h('p', {}, `In numbers, Δt = ${fact('dt_coefficient').value} s × (m / eV)² × (E / MeV)⁻² × (D / 50 kpc), with E the positron’s energy plus ${fact('neutron_proton').value} MeV (Loredo and Lamb, equations 4.10 and 4.13). “Left the star” is the arrival time minus this delay.`),
+    h('p', {}, `In numbers, Δt = ${fact('dt_coefficient').value} s × (m / eV)² × (E / MeV)⁻² × (D / ${fact('reference_distance').value} kpc), with E the positron’s energy plus ${fact('neutron_proton').value} MeV (Loredo and Lamb, equations 4.10 and 4.13). It holds while the mass is far smaller than the energy: here at most tens of eV against millions, at every setting of the controls. “Left the star” is the arrival time minus this delay.`),
     h('p', {}, 'The place with the supernova overhead follows from its position (1950 coordinates, not precessed to 1987, a difference of under a degree) and Greenwich sidereal time.'),
     h('p', {}, 'Published values used:'),
     h('ul', {}, published(data, run(data, { set: 'all' })).map(([what, node, who]) => h('li', {}, [
