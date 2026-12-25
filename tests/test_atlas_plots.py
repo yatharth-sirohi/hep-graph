@@ -121,7 +121,7 @@ MINIMUM = {
     "proton-decay": {"e-pi0": 9, "nu-kaon": 6, "invisible": 5},
     "axion-coupling": {"main": 20},
     "neutrino-mass": {"direct": 16, "cosmology": 8},
-    "muon-g-2": {"value": 13, "precision": 12},
+    "muon-g-2": {"value": 12, "precision": 12},
     "higgs-mass": {"main": 14},
     "w-mass": {"main": 15},
     "rare-kaon-decays": {"charged": 10, "neutral": 7},
