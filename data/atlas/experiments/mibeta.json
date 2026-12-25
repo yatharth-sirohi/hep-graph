@@ -61,7 +61,26 @@
       "verified_at": "2026-12-22"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Microcalorimeters",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "count",
+        "display": "10",
+        "locator": "arXiv:1511.00968, section 6.5",
+        "note": "AgReO4 crystals.",
+        "quote": "The MIBETA experiment ran between 2002 and 2003 an array of 10 AgReO4 microcalorimeters",
+        "sources": [
+          "src:plots-manu-2001"
+        ],
+        "unit": "",
+        "value": 10,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "neutrino_mass",
   "lineage": [],
   "links": {
