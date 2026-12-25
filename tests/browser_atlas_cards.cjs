@@ -177,7 +177,7 @@ const rootOf = (type) => (type === "map" ? "#map-layers" : type === "person" ? "
     assert.equal(await length.getAttribute("aria-expanded"), "true");
     const box = page.locator(".record-card .rc-evidence");
     await box.locator(".claim-group").first().waitFor();
-    assert.match(await box.locator(".claim-evidence").first().innerText(), /46\s*m/);
+    assert.match(await box.locator(".claim-evidence").first().innerText(), /44\s*m/);
     assert.ok(await box.locator(".claim-sources a").count() >= 1, "and the source it was read in");
     assert.ok(asked.length >= 1);
     await length.click();

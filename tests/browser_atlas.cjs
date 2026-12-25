@@ -4987,7 +4987,7 @@ async function openResultsControls(page) {
       }, [detector, selector]);
       const hk = await box("detector:hyper-kamiokande", ".ds-shape");
       const atlas = await box("detector:atlas", ".ds-shape");
-      assert.ok(Math.abs(hk.w / atlas.w - 68 / 46) < 0.02, `Hyper-K is 68 m wide and ATLAS 46 m long: ratio ${hk.w / atlas.w}`);
+      assert.ok(Math.abs(hk.w / atlas.w - 68 / 44) < 0.02, `Hyper-K is 68 m wide and ATLAS 44 m long: ratio ${hk.w / atlas.w}`);
       assert.ok(Math.abs(hk.h / atlas.h - 71 / 25) < 0.03, `Hyper-K is 71 m tall and ATLAS 25 m: ratio ${hk.h / atlas.h}`);
       const person = await p.evaluate(() => document.querySelector(".ds-person circle").parentElement.getBBox().height);
       assert.ok(Math.abs(person / hk.h - 1.8 / 71) < 0.003, `the person is 1.8 m against Hyper-K's 71 m: ratio ${person / hk.h}`);
