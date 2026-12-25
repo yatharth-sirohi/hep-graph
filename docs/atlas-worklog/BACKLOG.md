@@ -901,8 +901,8 @@ limits, dates, sentences and hedges (`wp/RD1`, `wp/RD2`); link and quote checker
   Evidence: `check-N4`, `check-H3`, `check-H5`. S. Physicist.
 - **A.36 The axion plot is near its size test:** the test measures indented JSON (about 119 of 120 kB), the shipped file is 86 kB.
   Evidence: `check-PB`. S. Maintainer.
-- **A.37 "Export image on a view" fails in the main browser suite** at the return to the globe. Evidence: `check-CG2`. S.
-  Maintainer. @EXPORT@
+- **A.37 ~~"Export image on a view" fails in the main browser suite~~** Closed by `wp/FX`: the check returned to the globe
+  by emptying the hash, which a view with a path address ignores; it now uses the view's Back button. Evidence: `check-CG2`.
 
 ## Questions for the owner
 
