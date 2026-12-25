@@ -116,7 +116,7 @@
           "confidence": "verified",
           "locator": "arXiv:hep-ex/0602035, Section II.D (muon storage ring magnet)",
           "note": "",
-          "quote": "open on the inside to permit the decay electrons to curl inward to the detectors",
+          "quote": "is a superferric “C”-shaped magnet, 7.112 m in central orbit radius, and open on the inside to permit the decay electrons to curl inward to the detectors (Fig. 6). A 5 V power supply drives a 5177 A current in the three NbTi/Cu superconducting coils.",
           "sources": [
             "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
           ],
@@ -178,13 +178,13 @@
       "description": [
         {
           "confidence": "verified",
-          "locator": "arXiv:hep-ex/0602035, Section I",
+          "locator": "arXiv:hep-ex/0602035, Section II.G (field measurement instrumentation)",
           "note": "",
-          "quote": "The magnetic field is mapped using an array of NMR probes, mounted on a trolley that can be pulled through the vacuum chamber.",
+          "quote": "A set of 378 fixed probes placed above and below the storage ring volume in the walls of the vacuum chamber. … Seventeen probes mounted inside a trolley that can be pulled through the storage ring to measure the field",
           "sources": [
             "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
           ],
-          "value": "NMR probes, some on a trolley pulled through the vacuum chamber, that map the magnetic field",
+          "value": "NMR probes that measure the magnetic field: 378 fixed in the walls of the vacuum chamber, and 17 on a trolley pulled through the ring",
           "verified_at": "2026-12-22"
         }
       ],
@@ -194,9 +194,9 @@
       "description": [
         {
           "confidence": "verified",
-          "locator": "arXiv:hep-ex/0602035, Section II, electromagnetic calorimeters",
+          "locator": "arXiv:hep-ex/0602035, Section II.H.1 (electromagnetic calorimeters)",
           "note": "",
-          "quote": "The calorimeters are used to measure the decay electron energy and time of arrival.",
+          "quote": "Twenty-four electromagnetic calorimeters are placed symmetrically around the inside of the storage ring … The calorimeters are used to measure the decay electron energy and time of arrival.",
           "sources": [
             "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
           ],
@@ -208,18 +208,18 @@
     }
   ],
   "summary": {
-    "plain": "The superconducting magnetic ring in which muons circled and decayed, with detectors around its edge that recorded the positrons from the decays.",
-    "technical": "Muon storage ring fed by a 24 GeV/c AGS proton beam through a pion/muon channel and inflector; positron calorimeters measure the spin-precession frequency. The same magnet was relocated to Fermilab in 2013."
+    "plain": "The superconducting magnetic ring in which muons circled and decayed, with detectors around its inside that recorded the electrons and positrons from the decays.",
+    "technical": "Muon storage ring fed by a 24 GeV/c AGS proton beam through a pion/muon channel and inflector; calorimeters for the decay electrons and positrons measure the spin-precession frequency. The same magnet was relocated to Fermilab in 2013."
   },
   "technology": {
     "confidence": "verified",
-    "locator": "arXiv:hep-ex/0602035, Section II.B",
+    "locator": "arXiv:hep-ex/0602035, Section II.D (muon storage ring magnet) and Section II.A (equation 5)",
     "note": "",
-    "quote": "was always set to the magic momentum of 3.094 GeV/c",
+    "quote": "The muon storage ring [18] is a superferric “C”-shaped magnet … term vanishes at the “magic” momentum of 3.094 GeV/c … At this magic momentum, the electric field is used only for muon storage and the magnetic field alone determines the precession frequency.",
     "sources": [
       "src:precision-2-e821-final-report-arxiv-hep-ex-0602035"
     ],
-    "value": "Superferric muon storage ring, filled at the momentum of 3.094 GeV/c at which the focusing electric field does not disturb the spin, with 24 calorimeters around the inside",
+    "value": "Superferric muon storage ring, run at the muon momentum of 3.094 GeV/c, at which the focusing electric field does not disturb the spin",
     "verified_at": "2026-12-22"
   },
   "technology_classes": [
