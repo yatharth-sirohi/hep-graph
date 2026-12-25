@@ -14,10 +14,10 @@ export const REACH_GEV = 1.5;
 /** Momentum, GeV/c, a muon needs to cross all five muon stations. */
 export const MUON_GEV = 6;
 export const FORWARD_CLAIMS = [
-  claim(`Momentum needed to reach T1 to T3: ${REACH_GEV} GeV`, 'Charged particles require a minimum momentum of 1.5 GeV/c to reach the tracking stations, T1\u2013T3.', 'arXiv:1412.6352, section 2.1, Tracking system'),
-  claim(`Momentum a muon needs to cross the five stations: ${MUON_GEV} GeV`, 'The minimum momentum that a muon must have to traverse the five stations is approximately 6 GeV/c.', 'arXiv:1412.6352, section 2.1.4 or the muon system section'),
-  claim('The field is reversed regularly', 'This is achieved by changing the direction of the magnetic field regularly', 'arXiv:1412.6352, section on magnet polarity'),
-  claim('The magnet bends in the horizontal plane', 'which deflects charged particles in the horizontal plane', 'arXiv:1412.6352, section 1'),
+  claim(`Momentum needed to reach T1 to T3: ${REACH_GEV} GeV`, 'Charged particles require a minimum momentum of 1.5 GeV/c to reach the tracking stations, T1\u2013T3.', 'arXiv:1412.6352, section 1.2, Overview of the experimental setup'),
+  claim(`Momentum a muon needs to cross the five stations: ${MUON_GEV} GeV`, 'The minimum momentum that a muon must have to traverse the five stations is approximately 6 GeV/c.', 'arXiv:1412.6352, section 1.2, Overview of the experimental setup'),
+  claim('The field is reversed regularly', 'This is achieved by changing the direction of the magnetic field regularly', 'arXiv:1412.6352, section 1.3, Data taking periods and operating conditions'),
+  claim('The magnet bends in the horizontal plane', 'which deflects charged particles in the horizontal plane', 'arXiv:1412.6352, section 1.2, Overview of the experimental setup'),
   ...STOP_CLAIMS,
 ];
 
