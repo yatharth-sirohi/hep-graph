@@ -148,6 +148,15 @@
   margin-left: 3px;
   box-shadow: 0 0 0 3px #0b1620;
 }
+/* A hollow or dashed dot is seen through: to the dark chip, not to the white panel. */
+:root[data-theme='projector'] #key-body .legend-item > .dot:is(.hollow, .approximate, .possible) {
+  background: #0b1620;
+}
+/* The left column's dots stand on the first line of their words, as the status dots do. */
+#key-body .marker-legend .legend-item > .dot {
+  align-self: flex-start;
+  margin-top: calc(0.5lh - 6px);
+}
 /* A facility glyph's pale keyline (globeicons.js draws it as the first, pointer-less
    group): 4.2 on a 24-unit glyph instead of 2.7-4. */
 :root[data-theme='projector'] .atlas-marker svg > g[pointer-events='none'] > * {

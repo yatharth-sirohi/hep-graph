@@ -1252,6 +1252,9 @@ body.is-map-route .atlas-header > .mode-buttons {
   border-radius: 6px;
   padding: 4px 6px;
 }
+.results-filters select {
+  max-width: calc(100% - 10px); /* the longest laboratory name must not reach the panel's edge */
+}
 .results-filters input[type="search"] {
   flex: 1;
   min-width: 160px;
@@ -2414,6 +2417,14 @@ body.about-page {
     padding: 0 14px;
   }
   /* A finger's height for the fold, each entry and the way back. */
+  /* The flex row below drops the browser's own triangle: say that the list opens. */
+  .about-toc summary::after {
+    content: '\25BE';
+    margin-left: auto;
+  }
+  .about-toc details[open] > summary::after {
+    content: '\25B4';
+  }
   .about-toc summary,
   .about-toc a,
   .about-header .brand,

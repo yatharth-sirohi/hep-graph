@@ -1751,7 +1751,10 @@ export function createGlobe(container, {
     // drawn on top of one another. There the lesser of two is put away until the globe is
     // turned (is-crowded): rings before symbols, then the place that hosts more.
     const markerItems = items.filter((it) => it.type === 'marker');
-    const standing = (it) => (it.selected || it.hovered ? 0 : it.cluster ? 1 : it.meta.tier === 'facility' ? 2 : 3);
+    // With a topic open, a lit place never gives way to a dimmed one.
+    const standing = (it) => (it.selected || it.hovered ? 0
+      : (it.cluster ? 1 : it.meta.tier === 'facility' ? 2 : 3)
+        + (highlightSet && !it.el.classList.contains('is-highlighted') ? 3 : 0));
     const kept = [];
     const crowded = new Set();
     for (const it of markerItems.slice().sort((a, b) => standing(a) - standing(b)
@@ -2100,10 +2103,12 @@ export function createGlobe(container, {
     const width = container.clientWidth - coveredLeft();
     const height = container.clientHeight;
     const free = height - coveredBottom();
+    // A ring stands above the place it is drawn for: on a large stage there is room to spare.
+    const edge = container.clientWidth >= 900 ? 64 : 40;
     return {
       height,
-      halfW: width / 2 - Math.min(40, width * 0.12),
-      halfH: free / 2 - Math.min(40, free * 0.2),
+      halfW: width / 2 - Math.min(edge, width * 0.12),
+      halfH: free / 2 - Math.min(edge, free * 0.2),
     };
   }
 
@@ -2438,6 +2443,7 @@ export function createGlobe(container, {
       }
     },
     fitHighlight,
+    overviewAltitude: openingAltitude,
     /** True while the last showView still stands: nothing else has moved the camera since. */
     viewHeld() {
       return !!(viewRequest && viewRequest.held);
