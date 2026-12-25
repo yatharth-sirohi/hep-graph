@@ -385,7 +385,7 @@ export async function getModelIndex() {
  * a reader can act on, never an empty model. */
 export async function getModel(slug) {
   const bundlePath = `models/${slug}.json`;
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || ['index', 'shaft-ride', 'powers-of-ten', 'ride-facts', 'discovery-higgs'].includes(slug)
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || ['index', 'shaft-ride', 'powers-of-ten', 'ride-facts', 'discovery-higgs', 'find-particle'].includes(slug)
       || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
   }
@@ -402,6 +402,12 @@ export async function getShaftRide() {
 export async function getDiscovery() {
   if (!(await isBundleListed('models/discovery-higgs.json'))) throw new Error('this Atlas data has no discovery figures');
   return fetchJSON('models/discovery-higgs.json');
+}
+
+// ---- find a particle (views/find-particle.js): published masses and what the events file is
+export async function getFindParticle() {
+  if (!(await isBundleListed('models/find-particle.json'))) throw new Error('this Atlas data has no dimuon events');
+  return fetchJSON('models/find-particle.json');
 }
 
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------

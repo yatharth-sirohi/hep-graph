@@ -111,6 +111,23 @@ function writeDiscovery(params, view) {
   if (view.lumi != null) params.set('df', String(view.lumi));
   if (view.higgs === false) params.set('dh', '0');
 }
+// ---- find a particle (views/find-particle.js): `od1`, `od2` the mass window in GeV, `od3` the
+// smallest muon pT, `od4` the largest muon |eta|, `od5` the bins drawn, `od6=1` both muons global.
+const onFind = (entity) => entity?.type === 'view' && /^find-particle\/?$/.test(entity.slug);
+const FIND_PARAMS = [['od1', 'lo'], ['od2', 'hi'], ['od3', 'pt'], ['od4', 'eta'], ['od5', 'bins'], ['od6', 'global']];
+function parseFind(params) {
+  if (!FIND_PARAMS.some(([k]) => params.has(k))) return null;
+  return Object.fromEntries(FIND_PARAMS.map(([k, name]) => [name, name === 'global' ? params.get(k) === '1' : params.get(k)]));
+}
+function writeFind(params, view) {
+  if (!view) return;
+  const usual = { lo: 0.3, hi: 300, pt: 0, eta: 2.4, bins: 150, global: false }; // find-particle-model.js DEFAULTS
+  for (const [k, name] of FIND_PARAMS) {
+    const value = view[name];
+    if (value === null || value === undefined || value === '' || value === false || Number(value) === usual[name]) continue;
+    params.set(k, value === true ? '1' : String(value));
+  }
+}
 // ---- two detectors in one room (views/room.js): `ml` (<detector>/<part>) and `mc` ----
 const onRoom = (entity) => entity?.type === 'view' && /^room(\/|$)/.test(String(entity.slug));
 // ---- room -- end --------------------------------------------------------------
@@ -173,6 +190,7 @@ function parseSearch(search) {
     designView: parseDesign(params),
     seesCase: seesCase(params.get('cs')),
     discovery: parseDiscovery(params),
+    findView: parseFind(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -334,6 +352,7 @@ function buildURL(state) {
   if (onDesign(state.entity)) for (const [k, name] of DESIGN_PARAMS) if (state.designView?.[name] != null) params.set(k, state.designView[name]);
   if (onSees(state.entity) && seesCase(state.seesCase)) params.set('cs', state.seesCase);
   if (onDiscovery(state.entity)) writeDiscovery(params, state.discovery);
+  if (onFind(state.entity)) writeFind(params, state.findView);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -390,6 +409,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onPowers(current.entity)) current.powersPt = null;
   if ('entity' in patch && !('designView' in patch) && previousEntity?.slug !== current.entity?.slug) current.designView = null;
   if (!onDiscovery(current.entity)) current.discovery = null;
+  if (!onFind(current.entity)) current.findView = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   const url = buildURL(current);
@@ -465,7 +485,8 @@ export function patchFromLink(href) {
   if (entity) patch.entity = entity;
   const named = [['y', 'year'], ['t', 'topic'], ['s', 'status'], ['er', 'era'], ['fk', 'facilityKind'],
     ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe'], ['fp', 'fire'], ['pt', 'powersPt'], ['rs', 'rideStop'], ['cs', 'seesCase'], ['dl', 'designView'], ['dp', 'designView'], ['dg', 'designView'],
-    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery']];
+    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery'],
+    ['od1', 'findView'], ['od2', 'findView'], ['od3', 'findView'], ['od4', 'findView'], ['od5', 'findView'], ['od6', 'findView']];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }

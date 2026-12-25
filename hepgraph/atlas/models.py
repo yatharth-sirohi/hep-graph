@@ -2210,6 +2210,44 @@ def _discovery(record: dict) -> _Reader:
 
 
 # ---------------------------------------------------------------------------
+# Find a particle (views/find-particle.js): published masses and the CERN Open Data events file
+# ---------------------------------------------------------------------------
+
+FIND_SLUG = 'find-particle'
+FIND_PARTICLES = ('omega', 'phi', 'jpsi', 'psi2s', 'upsilon1s', 'upsilon2s', 'upsilon3s', 'z')
+FIND_FACTS = ('muon_mass', *(f'{kind}_{name}' for name in FIND_PARTICLES for kind in ('mass', 'width')))
+FIND_RECORD = ('purpose', 'selection', 'licence', 'file')
+
+
+def _is_find(record: dict) -> bool:
+    return record.get('type') == 'dimuon_facts'
+
+
+def _find(record: dict) -> _Reader:
+    """The findings about `find-particle.json`, in a reader that reads no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    facts, said, events = record.get('facts'), record.get('record'), record.get('events')
+    if record.get('schema') != SCHEMA or record.get('slug') != FIND_SLUG or not isinstance(events, dict) \
+            or not isinstance(facts, dict) or set(facts) != set(FIND_FACTS) \
+            or not isinstance(said, dict) or set(said) != set(FIND_RECORD):
+        reader.error('model-type', (), 'the dimuon file needs `schema`, `slug` "find-particle", `events`, `record` '
+                     + ', '.join(FIND_RECORD) + ' and `facts` ' + ', '.join(FIND_FACTS))
+        return reader
+    for key in FIND_FACTS:
+        reader.value(facts[key], ('facts', key), 'energy', ('keV', 'MeV', 'GeV'))
+    for key in FIND_RECORD:
+        reader.cited(said[key], ('record', key))
+    checksum = str(events.get('source_checksum'))
+    if isinstance(said['file'], dict) and said['file'].get('quote') != checksum:
+        reader.error('model-quote', ('events', 'source_checksum'), 'the checksum is not the one the record quotes')
+    if not all(isinstance(events.get(key), int) and events[key] > 0 for key in ('count', 'bytes', 'source_size')) \
+            or not all(_text(events.get(key)) for key in ('url', 'path', 'sha256', 'source_checksum')):
+        reader.error('model-type', ('events',), '`events` needs its url, path, sha256, checksum, sizes and count')
+    return reader
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -2234,6 +2272,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _ride_facts(record)
     if _is_discovery(record):
         return _discovery(record)
+    if _is_find(record):
+        return _find(record)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -2270,7 +2310,7 @@ def build_bundles(atlas) -> dict[str, dict]:
     index: dict[str, dict] = {}
     for slug in sorted(atlas.models):
         record = atlas.models[slug]
-        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record):
+        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record) or _is_find(record):
             reader = _read(atlas, slug)
             if reader.failed:
                 rule, tokens, message, _ = reader.problems[0]

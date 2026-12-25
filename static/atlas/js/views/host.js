@@ -128,6 +128,7 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
       shaftDepth: state.shaftDepth,
       rideStop: state.rideStop,
       designView: state.designView,
+      findView: state.findView,
       seesCase: state.seesCase,
       discovery: state.discovery,
       atlas,

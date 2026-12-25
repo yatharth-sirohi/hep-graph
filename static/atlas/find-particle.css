@@ -1,0 +1,61 @@
+/* "Find a particle in real collision data" (js/views/find-particle.js). Tokens from atlas.css. */
+.fd-badge { display: inline-block; padding: 2px var(--space-2); border: 1px solid var(--teal); border-radius: var(--radius-sm); font-weight: 600; }
+.fd-loading { margin: 0; }
+.fd-page { display: flex; flex-direction: column; gap: var(--space-3); max-width: 1100px; }
+.fd-page > p, .fd-about p, .fd-peaks > p, .fd-get > p { margin: 0 0 var(--space-2); max-width: 80ch; }
+.fd-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.fd-windows { gap: var(--space-2); }
+.fd-btn { min-height: 44px; min-width: 44px; }
+.fd-windows .fd-btn[aria-pressed="true"] { border-color: var(--teal); background: var(--teal); color: var(--bg); font-weight: 700; }
+.fd-slider { display: grid; grid-template-columns: minmax(0, 1fr) 4.5em; flex: 1 1 250px; align-items: center; gap: 0 var(--space-2); }
+.fd-slider span { grid-column: 1 / -1; }
+.fd-slider input { width: 100%; min-height: 44px; }
+.fd-cuts { align-items: end; }
+.fd-check, .fd-mass { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; }
+.fd-range { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
+.fd-check input { width: 22px; height: 22px; }
+.fd-mass input { width: 7em; min-height: 44px; padding: 0 var(--space-2); background: var(--panel); color: inherit; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font: inherit; }
+.fd-num { font-variant-numeric: tabular-nums; }
+.fd-stage { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(220px, 1fr); gap: var(--space-3); align-items: start; }
+.fd-figure { margin: 0; }
+.fd-svg { display: block; width: 100%; height: auto; }
+.fd-svg text { fill: currentColor; font-family: var(--font-ui); }
+.fd-svg .fd-tick, .fd-svg .fd-small, .fd-svg .fd-name { font-size: 13px; }
+.fd-svg .fd-name { font-weight: 700; }
+.fd-svg .fd-stamp { font-size: 13px; font-weight: 700; fill: var(--teal); }
+.fd-axis { stroke: currentColor; stroke-width: 1; }
+.fd-grid { stroke: var(--line); stroke-width: 1; }
+.fd-bars { fill: var(--teal); fill-opacity: 0.55; stroke: var(--teal); stroke-width: 1; }
+.fd-mark { stroke: currentColor; stroke-width: 1; stroke-dasharray: 3 4; opacity: 0.6; }
+.fd-fit { fill: none; stroke: var(--amber); stroke-width: 2.2; }
+.fd-readout dl { margin: 0; }
+.fd-readout dl div { display: flex; justify-content: space-between; gap: var(--space-3); padding: 2px 0; border-bottom: 1px solid var(--line); }
+.fd-readout dt { color: var(--muted); }
+.fd-readout dd { margin: 0; font-weight: 700; }
+.fd-headline { margin: var(--space-2) 0 0; font-weight: 600; }
+.fd-note { font-size: var(--text-sm); color: var(--muted); }
+.fd-scroll { overflow-x: auto; }
+.fd-table { border-collapse: collapse; min-width: 100%; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.fd-table th, .fd-table td { text-align: left; padding: 6px var(--space-2); border-bottom: 1px solid var(--line); vertical-align: middle; }
+.fd-zoom { min-height: 36px; padding: 0; background: none; border: 0; color: inherit; font: inherit; font-weight: 700; text-align: left; text-decoration: underline; cursor: pointer; }
+.fd-peaks h3, .fd-about h3, .fd-get h3, .fd-left h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+.fd-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.fd-copy textarea { width: 100%; }
+.fd-left ul { margin: 0; padding-left: 1.2em; max-width: 80ch; }
+.fd-bintable .fd-scroll { max-height: 320px; overflow: auto; }
+@media (max-width: 900px) { .fd-stage { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {
+  /* The buttons and the histogram come first; the badge stays above them. */
+  .fd-page > * { order: 3; }
+  .fd-page > .fd-windows { order: 0; }
+  .fd-page > .fd-stage { order: 1; }
+  .fd-page > .fd-intro { order: 2; }
+  .fd-windows .fd-btn { flex: 1 1 22%; padding-inline: var(--space-1); }
+  /* Each particle as a small card: its name, then every column with its heading. */
+  #fd-peaks thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #fd-peaks, #fd-peaks tbody, #fd-peaks tr, #fd-peaks th, #fd-peaks td { display: block; }
+  #fd-peaks tr { padding: var(--space-2) 0; border-bottom: 1px solid var(--line-strong); }
+  #fd-peaks th, #fd-peaks td { border: 0; padding: 2px 0; }
+  #fd-peaks td { display: flex; justify-content: space-between; gap: var(--space-3); }
+  #fd-peaks td::before { content: attr(data-label); color: var(--muted); }
+}
