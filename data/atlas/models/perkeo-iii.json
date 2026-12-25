@@ -1,0 +1,85 @@
+{
+  "configuration": {
+    "sources": [
+      "src:perkeo-iii-saul-thesis-2018"
+    ],
+    "text": "One part, not the whole detector: the central solenoid around the main decay volume, as described in a 2018 thesis on the 2009 data."
+  },
+  "detector_id": "detector:perkeo-iii",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The centre of the central solenoid"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "60 cm",
+          "locator": "Saul thesis (2018), section 3.4.1, Central Solenoid",
+          "note": "Cross section of the coils; the thesis does not say whether it is measured inside or outside them.",
+          "quote": "The coils have a cross section of 60 × 60 cm2",
+          "sources": [
+            "src:perkeo-iii-saul-thesis-2018"
+          ],
+          "unit": "cm",
+          "value": 60,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2.7 m",
+          "locator": "Saul thesis (2018), section 3.4.1, Central Solenoid",
+          "note": "Length of the central solenoid alone.",
+          "quote": "The central solenoid has a length of 2.7 m",
+          "sources": [
+            "src:perkeo-iii-saul-thesis-2018"
+          ],
+          "unit": "m",
+          "value": 2.7,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "60 cm",
+          "locator": "Saul thesis (2018), section 3.4.1, Central Solenoid",
+          "note": "Cross section of the coils; the thesis does not say whether it is measured inside or outside them.",
+          "quote": "The coils have a cross section of 60 × 60 cm2",
+          "sources": [
+            "src:perkeo-iii-saul-thesis-2018"
+          ],
+          "unit": "cm",
+          "value": 60,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "solenoid",
+      "name": "Central solenoid",
+      "role": "magnet",
+      "shape": "box",
+      "what": "Its magnetic field guides electrons from neutrons that decay in flight inside it to the detectors at the two ends."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The two detector vessels",
+      "reason": "Their outer sizes are not in the sources read; the whole magnet system is 8 m long."
+    },
+    {
+      "name": "The vacuum vessel inside the coils",
+      "reason": "Its diameter is printed as 50 cm, but not its length."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "perkeo-iii",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

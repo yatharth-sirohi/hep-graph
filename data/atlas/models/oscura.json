@@ -1,0 +1,85 @@
+{
+  "configuration": {
+    "sources": [
+      "src:oscura-experiment-white-paper-2022-arxiv"
+    ],
+    "text": "The proposed array of 100 supermodules, not built, with the size the 2022 white paper gives in its text. The paper's own sketch shows a narrower stack."
+  },
+  "detector_id": "detector:oscura",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The centre of the array"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "50 cm",
+          "locator": "arXiv:2202.10518, section 2.2",
+          "note": "The arrangement of the supermodules; the caption of Fig. 6 gives 120 x 36.5 cm for the stacks as sketched.",
+          "quote": "The 10 kg of sensors can be arranged in 100 SMs with dimensions of 120 cm x 50 cm x 50 cm",
+          "sources": [
+            "src:oscura-experiment-white-paper-2022-arxiv"
+          ],
+          "unit": "cm",
+          "value": 50,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "120 cm",
+          "locator": "arXiv:2202.10518, section 2.2",
+          "note": "The arrangement of the supermodules; the caption of Fig. 6 gives 120 x 36.5 cm for the stacks as sketched.",
+          "quote": "The 10 kg of sensors can be arranged in 100 SMs with dimensions of 120 cm x 50 cm x 50 cm",
+          "sources": [
+            "src:oscura-experiment-white-paper-2022-arxiv"
+          ],
+          "unit": "cm",
+          "value": 120,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "50 cm",
+          "locator": "arXiv:2202.10518, section 2.2",
+          "note": "The arrangement of the supermodules; the caption of Fig. 6 gives 120 x 36.5 cm for the stacks as sketched.",
+          "quote": "The 10 kg of sensors can be arranged in 100 SMs with dimensions of 120 cm x 50 cm x 50 cm",
+          "sources": [
+            "src:oscura-experiment-white-paper-2022-arxiv"
+          ],
+          "unit": "cm",
+          "value": 50,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "array",
+      "name": "Array of CCD supermodules",
+      "role": "target_volume",
+      "shape": "box",
+      "what": "Silicon CCD sensors that are both the target and the detector: a dark-matter particle that strikes one frees a few electrons, which are counted."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The pressure vessel and its liquid nitrogen",
+      "reason": "The paper gives its diameter as about 1 m and no length."
+    },
+    {
+      "name": "The lead, copper and polyethylene shields",
+      "reason": "Only thicknesses are printed."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "oscura",
+  "template": "plane-stack",
+  "type": "detector_model"
+}
