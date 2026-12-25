@@ -909,3 +909,4 @@ reviewer's scratch folder, named here as evidence).
 - `views/model.js` startFlat (no WebGL): the lead still says "Drag to turn it". Evidence: flat-model_aleph-laptop.png. Size: small.
 - `model3d/describe.js`, `model3d/layer-list.js` (one-part models): "1 part, 1 with sourced sizes", "Parts, from the inside out" and previous/next buttons for one row. Evidence: aleph-laptop-first.png. Size: small.
 - `views/room-layout.js` subjectName (room/h-e-s-s,icetop): "IceTop (its IceTop surface stations)" repeats the name. Evidence: room-h-e-s-s_icetop-phone-p1.png. Size: small.
+- `views/host.js` show() (every view): when a slow view finishes opening, focus moves to its title even if the reader has meanwhile opened the header's Menu, which shuts it; move focus only when the reader has not moved it since the view was asked for. Evidence: the tours3d check "poster: any view with Save image" failed twice on a loaded machine, with and without this round's changes. Size: small.
