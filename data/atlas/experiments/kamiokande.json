@@ -124,7 +124,15 @@
   "kind": "astrophysical_neutrino",
   "lineage": [],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "A history page: the Kamioka Observatory chronology, which records Kamiokande. No page of the experiment itself was found.",
+      "sources": [
+        "src:site-kamio"
+      ],
+      "value": "https://www-sk.icrr.u-tokyo.ac.jp/en/about/history/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "Kamiokande / Kamiokande-II",
   "notes": [
@@ -178,7 +186,8 @@
     "src:sk-research-page",
     "src:sk-outline-page",
     "src:sk-5min-page",
-    "src:kamiokande-inspire-experiment"
+    "src:kamiokande-inspire-experiment",
+    "src:site-kamio"
   ],
   "status": "completed",
   "summary": {

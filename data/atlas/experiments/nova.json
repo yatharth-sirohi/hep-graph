@@ -263,7 +263,15 @@
   "kind": "accelerator_neutrino",
   "lineage": [],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "Address as linked by Fermilab's news article. The site itself refused automated reading (HTTP 403).",
+      "sources": [
+        "src:currency2-fnal-news-70-years-neutrino-2026-07"
+      ],
+      "value": "https://novaexperiment.fnal.gov/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "NOvA",
   "notes": [],
@@ -311,7 +319,8 @@
     "src:nova-fermilab-news-2018-antineutrino",
     "src:nova-how-does-nova-work",
     "src:nova-prd-2022-oscillation-parameters",
-    "src:nova-research-goals-page"
+    "src:nova-research-goals-page",
+    "src:currency2-fnal-news-70-years-neutrino-2026-07"
   ],
   "status": "active",
   "summary": {

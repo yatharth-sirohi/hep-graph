@@ -147,7 +147,15 @@
   "kind": "reactor_neutrino",
   "lineage": [],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-daya"
+      ],
+      "value": "http://dayawane.ihep.ac.cn/twiki/bin/view/Public/WebHome",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "Daya Bay Reactor Neutrino Experiment",
   "notes": [
@@ -172,7 +180,8 @@
     "src:daya-bay-inspire-experiment-record",
     "src:daya-bay-discovery-2012",
     "src:daya-bay-detector-paper-2013",
-    "src:reactor-solar-verify-daya-bay-final-prl-2023"
+    "src:reactor-solar-verify-daya-bay-final-prl-2023",
+    "src:site-daya"
   ],
   "status": "completed",
   "summary": {

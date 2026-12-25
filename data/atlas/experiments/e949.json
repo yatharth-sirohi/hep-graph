@@ -92,7 +92,15 @@
   "kind": "rare_kaon",
   "lineage": [],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-e949"
+      ],
+      "value": "https://www.phy.bnl.gov/e949/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "E949",
   "notes": [
@@ -119,7 +127,8 @@
     "src:e949-inspire-experiment-record",
     "src:e949-first-year-physics-run-2004",
     "src:e949-from-e787-to-e949-2001",
-    "src:e949-e787-combined-result-arxiv-2009"
+    "src:e949-e787-combined-result-arxiv-2009",
+    "src:site-e949"
   ],
   "status": "completed",
   "summary": {

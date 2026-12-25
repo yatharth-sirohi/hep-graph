@@ -74,7 +74,15 @@
   "is_collider": true,
   "kind": "collider",
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-vepp2000"
+      ],
+      "value": "https://vepp2k.inp.nsk.su/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "VEPP-2000",
   "notes": [
@@ -89,7 +97,8 @@
   "sources": [
     "src:colliders2-vepp2000-first-experiments-jetp-2011",
     "src:colliders2-vepp2000-high-luminosity-ipac17",
-    "src:colliders2-solodov-cmd3-phipsi2026"
+    "src:colliders2-solodov-cmd3-phipsi2026",
+    "src:site-vepp2000"
   ],
   "specs": {
     "circumference": {

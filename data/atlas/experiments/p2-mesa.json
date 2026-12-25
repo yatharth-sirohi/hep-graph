@@ -72,7 +72,15 @@
   "kind": "electroweak_precision",
   "lineage": [],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-p2"
+      ],
+      "value": "https://p2-experiment.uni-mainz.de/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "P2 (MESA)",
   "notes": [
@@ -99,7 +107,8 @@
   "secondary_kinds": [],
   "sources": [
     "src:hadron2-p2-experiment-arxiv-2018",
-    "src:hadron2-mainz-mesa-page"
+    "src:hadron2-mainz-mesa-page",
+    "src:site-p2"
   ],
   "status": "construction",
   "summary": {

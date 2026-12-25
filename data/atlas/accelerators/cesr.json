@@ -115,7 +115,15 @@
   "is_collider": true,
   "kind": "collider",
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-cesr"
+      ],
+      "value": "https://www.classe.cornell.edu/Research/CESR/WebHome.html",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "Cornell Electron Storage Ring",
   "notes": [
@@ -129,7 +137,8 @@
   "site_id": "site:cornell-wilson-lab",
   "sources": [
     "src:colliders2-berkelman-cesr-cleo-history",
-    "src:colliders2-classe-cleo-page"
+    "src:colliders2-classe-cleo-page",
+    "src:site-cesr"
   ],
   "specs": {
     "beam_energy": {

@@ -31,7 +31,15 @@
   "is_collider": false,
   "kind": "synchrotron",
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-lhep"
+      ],
+      "value": "https://lhep.jinr.ru/en/main-page/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "Nuclotron",
   "notes": [
@@ -47,7 +55,8 @@
   "sources": [
     "src:hadron2-nuclotron-20-years-hiat-2015",
     "src:hadron2-bmn-spectrometer-arxiv-2023",
-    "src:hadron2-jinr-nica-first-run-news-2025"
+    "src:hadron2-jinr-nica-first-run-news-2025",
+    "src:site-lhep"
   ],
   "specs": {
     "beam_energy": {

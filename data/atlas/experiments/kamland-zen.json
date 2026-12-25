@@ -129,7 +129,15 @@
   "kind": "double_beta_decay",
   "lineage": [],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:kamland-official-site"
+      ],
+      "value": "https://www.awa.tohoku.ac.jp/kamland/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "KamLAND-Zen",
   "notes": [
@@ -154,7 +162,8 @@
   "secondary_kinds": [],
   "sources": [
     "src:kamland-zen-arxiv-2406-complete-dataset",
-    "src:kamland-zen-arxiv-2203-inverted-ordering"
+    "src:kamland-zen-arxiv-2203-inverted-ordering",
+    "src:kamland-official-site"
   ],
   "status": "upgrade",
   "summary": {

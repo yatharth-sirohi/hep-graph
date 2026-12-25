@@ -105,7 +105,15 @@
   "kind": "rare_kaon",
   "lineage": [],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-na48"
+      ],
+      "value": "https://na48.web.cern.ch/NA48/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "NA48",
   "notes": [
@@ -130,7 +138,8 @@
     "src:na48-cern-courier-fixed-target",
     "src:na48-final-epsilon-prime-arxiv-2002",
     "src:na48-kaon-experiments-arxiv-2011",
-    "src:na48-inspire-experiment-record"
+    "src:na48-inspire-experiment-record",
+    "src:site-na48"
   ],
   "status": "completed",
   "summary": {
