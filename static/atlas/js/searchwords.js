@@ -76,7 +76,7 @@ const AFRICA = ['ZA', 'NA', 'MA', 'EG', 'DZ', 'BW', 'KE', 'TZ'];
 const SETTING_WORDS = [
   [/\b(?:in|down) (?:a )?mines?\b/, ['mine']],
   [/\bunder (?:the )?(?:sea|ocean|water)\b|\bunderwater\b/, ['sea', 'lake']],
-  [/\bin (?:outer )?space\b|\bspace station\b/, ['space']],
+  [/\bin (?:outer )?space\b|\bin orbit\b|\bspace station\b/, ['space']],
   [/\bunder (?:the )?ice\b/, ['under ice']],
 ];
 // The word that says what kind of thing is wanted, and the records that are that.
@@ -162,6 +162,10 @@ export function createHints(atlas, results, entries) {
       if (there) at(experiment.id, there.countries, detectors[id] ? there.settings : []);
     }
   }
+  // Something in orbit has no site: its record says so itself (`in_orbit`).
+  for (const record of [...Object.values(experiments), ...Object.values(detectors)]) {
+    if (record.in_orbit) at(record.id, [], ['space']);
+  }
   const countryOf = new Map();
   for (const { countries } of places.values()) {
     for (const code of countries) {
@@ -182,7 +186,7 @@ export function createHints(atlas, results, entries) {
     .map(([id]) => id), types);
 
   function placeQuestion(words) {
-    // No record's site is in space: "in space" is answered with an empty list, not rows that merely say "space".
+    // "in space" lists what is in orbit, never rows that merely say "space".
     let text = ` ${words.join(' ')} `;
     let test = null;
     for (const [pattern, settings] of SETTING_WORDS) {
@@ -271,7 +275,7 @@ export function createHints(atlas, results, entries) {
     return [...tours, ...list.map((r) => r.id)];
   }
 
-  // null: not such a question. A list, possibly empty (nothing in space): the answer.
+  // null: not such a question. A list, possibly empty: the answer.
   const ask = (words) => placeQuestion(words) ?? technologyQuestion(words) ?? subjectQuestion(words) ?? yearQuestion(words);
   return { rewrite, ask, weight };
 }

@@ -9,22 +9,22 @@ interface says only "coverage updated" with this date.
 
 | Type | Count |
 | --- | ---: |
-| accelerator | 65 |
+| accelerator | 66 |
 | beamline | 7 |
-| collaboration | 348 |
-| detector | 410 |
-| document | 233 |
-| experiment | 413 |
-| facility | 101 |
+| collaboration | 373 |
+| detector | 446 |
+| document | 274 |
+| experiment | 441 |
+| facility | 109 |
 | geometry | 368 |
 | institution | 1512 |
 | map | 50 |
 | person | 12 |
-| result | 672 |
-| site | 178 |
-| source | 5258 |
+| result | 693 |
+| site | 188 |
+| source | 5408 |
 | topic | 49 |
-| tour | 9 |
+| tour | 17 |
 | membership rows | 8868 |
 
 ## Coverage by tier
@@ -40,8 +40,8 @@ lists what each record still lacks regardless of that claim.
 | Tier | Rows | Researched: full | Researched: partial | Not researched |
 | --- | ---: | ---: | ---: | ---: |
 | A | 23 | 21 | 2 | 0 |
-| B | 162 | 11 | 151 | 0 |
-| C | 125 | 2 | 123 | 0 |
+| B | 166 | 11 | 155 | 0 |
+| C | 142 | 2 | 140 | 0 |
 | D | 103 | 4 | 99 | 0 |
 
 ## Independent verification by workstream
@@ -72,16 +72,19 @@ Rows without one were verified only by their researcher and the validator.
 | fixed-target | 10 | yes — VERIFY_fixed-target.md |
 | flavor | 2 | yes — REVIEW_data_quality_wave1.md |
 | followups | 1 | no |
+| gravitational-wave | 3 | no |
 | hadron-2 | 45 | no |
 | heavy-ions | 3 | yes — VERIFY_heavy-ions.md |
 | historic-cern | 6 | yes — REVIEW_scientific.md |
 | icecube | 4 | yes — REVIEW_data_quality_wave1.md |
 | japan-neutrino | 5 | yes — REVIEW_scientific.md |
+| landmarks | 14 | no |
 | muons | 6 | yes — VERIFY_muons.md |
 | neutrino-2 | 41 | no |
 | neutrino-mass-0vbb | 11 | yes — VERIFY_neutrino-mass-0vbb.md |
 | precision-2 | 31 | no |
 | reactor-solar-neutrino | 11 | yes — VERIFY_reactor-solar-neutrino.md |
+| space-detectors | 4 | no |
 | tours | 1 | no |
 
 ## Coverage by category
@@ -92,30 +95,32 @@ exists with sourced content. Gaps are computed per record, not declared.
 | Category | Identified | Researched | Fully complete | Missing membership | Missing history | Missing results | Missing documents |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Accelerator neutrinos | 29 | 29 | 15 | 1 | 1 | 1 | 13 |
-| Atmospheric neutrinos | 3 | 3 | 2 | 0 | 0 | 0 | 0 |
-| Axions and ALPs | 7 | 7 | 4 | 0 | 1 | 0 | 2 |
-| Coherent elastic neutrino-nucleus scattering | 5 | 5 | 1 | 0 | 0 | 0 | 4 |
-| Colliders | 64 | 64 | 19 | 1 | 2 | 0 | 43 |
-| Cosmic rays, gamma rays and astroparticle | 13 | 13 | 1 | 2 | 3 | 0 | 11 |
-| Dark matter direct detection | 85 | 85 | 37 | 3 | 8 | 5 | 42 |
+| Atmospheric neutrinos | 3 | 3 | 3 | 0 | 0 | 0 | 0 |
+| Axions and ALPs | 7 | 7 | 5 | 0 | 1 | 0 | 1 |
+| Coherent elastic neutrino-nucleus scattering | 5 | 5 | 3 | 0 | 0 | 0 | 2 |
+| Colliders | 64 | 64 | 20 | 1 | 2 | 0 | 42 |
+| Cosmic rays, gamma rays and astroparticle | 16 | 16 | 1 | 5 | 6 | 0 | 14 |
+| Dark matter direct detection | 85 | 85 | 46 | 3 | 8 | 5 | 32 |
 | Direct neutrino mass | 6 | 6 | 2 | 1 | 0 | 0 | 4 |
 | Fixed target, rare kaons and long-lived particles | 18 | 18 | 5 | 4 | 1 | 0 | 13 |
-| Gamma rays | 15 | 15 | 6 | 2 | 2 | 0 | 6 |
+| Gamma rays | 16 | 16 | 6 | 3 | 3 | 0 | 7 |
 | Heavy ions | 21 | 21 | 5 | 0 | 4 | 1 | 14 |
-| High-energy and astrophysical neutrinos | 14 | 14 | 9 | 2 | 1 | 0 | 3 |
-| Muon precision and rare processes | 16 | 16 | 11 | 0 | 2 | 0 | 3 |
-| Neutrinoless double beta decay | 18 | 18 | 7 | 1 | 4 | 0 | 9 |
-| Reactor and low-energy neutrinos | 17 | 17 | 8 | 2 | 1 | 0 | 8 |
+| High-energy and astrophysical neutrinos | 14 | 14 | 10 | 2 | 1 | 0 | 3 |
+| Muon precision and rare processes | 18 | 18 | 13 | 2 | 2 | 0 | 3 |
+| Neutrinoless double beta decay | 18 | 18 | 8 | 1 | 4 | 0 | 8 |
+| Other | 5 | 5 | 0 | 5 | 2 | 2 | 5 |
+| Reactor and low-energy neutrinos | 17 | 17 | 9 | 2 | 1 | 0 | 7 |
 | Solar and radiochemical neutrinos | 7 | 7 | 2 | 0 | 1 | 0 | 4 |
-| antimatter | 9 | 9 | 1 | 0 | 0 | 0 | 8 |
-| cmb | 12 | 12 | 2 | 1 | 1 | 1 | 10 |
+| antimatter | 10 | 10 | 4 | 1 | 0 | 0 | 6 |
+| cmb | 12 | 12 | 5 | 1 | 1 | 1 | 5 |
 | dark_energy_survey | 6 | 6 | 5 | 0 | 0 | 0 | 1 |
 | electroweak_precision | 7 | 7 | 2 | 1 | 1 | 1 | 5 |
-| hadron_structure | 23 | 23 | 7 | 0 | 6 | 1 | 13 |
-| neutron_precision | 11 | 11 | 0 | 1 | 0 | 1 | 11 |
-| nucleon_decay | 5 | 5 | 0 | 0 | 0 | 0 | 5 |
-| rare_kaon | 2 | 2 | 0 | 1 | 1 | 1 | 1 |
-| **All** | **413** | **413** | **151** | **23** | **40** | **12** | **233** |
+| gravitational_wave | 3 | 3 | 0 | 3 | 0 | 0 | 3 |
+| hadron_structure | 27 | 27 | 10 | 4 | 6 | 1 | 14 |
+| neutron_precision | 11 | 11 | 4 | 1 | 0 | 1 | 7 |
+| nucleon_decay | 5 | 5 | 1 | 0 | 0 | 0 | 4 |
+| rare_kaon | 4 | 4 | 0 | 3 | 1 | 1 | 3 |
+| **All** | **434** | **434** | **184** | **44** | **46** | **14** | **220** |
 
 ## Per-experiment detail
 
@@ -124,7 +129,7 @@ exists with sourced content. Gaps are computed per record, not declared.
 
 | Experiment | State | Still missing |
 | --- | --- | --- |
-| AGS two-neutrino experiment | researched | collaboration, detector, technical documents |
+| AGS two-neutrino experiment | researched | collaboration, technical documents |
 | ANNIE | researched | — |
 | ArgoNeuT | researched | — |
 | CCFR | researched | technical documents |
@@ -159,7 +164,7 @@ exists with sourced content. Gaps are computed per record, not declared.
 | Experiment | State | Still missing |
 | --- | --- | --- |
 | Hyper-Kamiokande | researched | — |
-| IceCube Upgrade | researched | detector |
+| IceCube Upgrade | researched | — |
 | Super-Kamiokande | researched | — |
 
 ### Axions and ALPs
@@ -168,7 +173,7 @@ exists with sourced content. Gaps are computed per record, not declared.
 | --- | --- | --- |
 | ABRACADABRA | researched | technical documents |
 | ADMX | researched | — |
-| ALPS II | researched | technical documents |
+| ALPS II | researched | — |
 | CAST | researched | — |
 | DMRadio | researched | historical intervals |
 | HAYSTAC | researched | — |
@@ -180,8 +185,8 @@ exists with sourced content. Gaps are computed per record, not declared.
 | --- | --- | --- |
 | COHERENT | researched | — |
 | CONNIE | researched | technical documents |
-| CONUS / CONUS+ | researched | technical documents |
-| NUCLEUS | researched | technical documents |
+| CONUS / CONUS+ | researched | — |
+| NUCLEUS | researched | — |
 | Ricochet | researched | technical documents |
 
 ### Colliders
@@ -245,7 +250,7 @@ exists with sourced content. Gaps are computed per record, not declared.
 | STCF | researched | historical intervals |
 | TASSO | researched | technical documents |
 | TOPAZ | researched | technical documents |
-| TOTEM | researched | technical documents |
+| TOTEM | researched | — |
 | UA1 | researched | technical documents |
 | UA2 | researched | technical documents |
 | UA4 | researched | technical documents |
@@ -258,8 +263,11 @@ exists with sourced content. Gaps are computed per record, not declared.
 | Experiment | State | Still missing |
 | --- | --- | --- |
 | AGASA | researched | technical documents |
+| AMS-02 | researched | institution membership, historical intervals, placeable geography, technical documents |
 | Baksan Underground Scintillation Telescope | researched | historical intervals, technical documents |
-| Fly's Eye | researched | collaboration, technical documents |
+| CALET | researched | institution membership, historical intervals, placeable geography, technical documents |
+| DAMPE | researched | institution membership, historical intervals, placeable geography, technical documents |
+| Fly's Eye | researched | institution membership, technical documents |
 | GRAPES-3 | researched | historical intervals |
 | HiRes | researched | technical documents |
 | KASCADE | researched | technical documents |
@@ -269,7 +277,7 @@ exists with sourced content. Gaps are computed per record, not declared.
 | TAIGA | researched | technical documents |
 | Telescope Array | researched | technical documents |
 | Tunka-133 | researched | historical intervals, technical documents |
-| Yakutsk EAS array | researched | collaboration, technical documents |
+| Yakutsk EAS array | researched | institution membership, technical documents |
 
 ### Dark matter direct detection
 
@@ -286,15 +294,15 @@ exists with sourced content. Gaps are computed per record, not declared.
 | CDMS I | researched | technical documents |
 | CDMS II | researched | — |
 | COSINE-100 | researched | — |
-| COSINE-100U | researched | technical documents |
+| COSINE-100U | researched | — |
 | COSINUS | researched | — |
-| COSME | researched | technical documents |
+| COSME | researched | — |
 | COUPP-2kg | researched | technical documents |
 | COUPP-4kg | researched | technical documents |
 | CRESST | researched | technical documents |
 | CYGNO | researched | — |
-| CoGeNT | researched | technical documents |
-| DAMA/LIBRA | researched | technical documents |
+| CoGeNT | researched | — |
+| DAMA/LIBRA | researched | — |
 | DAMA/NaI | researched | technical documents |
 | DAMIC | researched | — |
 | DAMIC-M | researched | — |
@@ -322,18 +330,18 @@ exists with sourced content. Gaps are computed per record, not declared.
 | MIMAC | researched | — |
 | MOSCAB | researched | — |
 | MiniCLEAN | researched | — |
-| NEWAGE | researched | technical documents |
+| NEWAGE | researched | — |
 | NEWS-G | researched | — |
-| NEWSdm | researched | technical documents |
+| NEWSdm | researched | — |
 | NaIAD | researched | technical documents |
-| ORPHEUS | researched | technical documents |
-| Oscura | researched | historical intervals, technical documents |
-| PICASSO | researched | technical documents |
+| ORPHEUS | researched | — |
+| Oscura | researched | historical intervals |
+| PICASSO | researched | — |
 | PICO-2L | researched | technical documents |
 | PICO-40L | researched | — |
 | PICO-500 | researched | technical documents |
 | PICO-60 (COUPP-60) | researched | — |
-| PICOLON | researched | technical documents |
+| PICOLON | researched | — |
 | PandaX-4T | researched | technical documents |
 | PandaX-I | researched | — |
 | PandaX-II | researched | — |
@@ -376,18 +384,18 @@ exists with sourced content. Gaps are computed per record, not declared.
 
 | Experiment | State | Still missing |
 | --- | --- | --- |
-| AGS 80-inch bubble chamber omega-minus experiment | researched | collaboration, detector, technical documents |
-| AGS E598 (J-particle discovery run) | researched | collaboration, detector, technical documents |
+| AGS 80-inch bubble chamber omega-minus experiment | researched | collaboration, technical documents |
+| AGS E598 (J-particle discovery run) | researched | collaboration, technical documents |
 | APEX (A' Experiment) | researched | technical documents |
-| Bevatron antiproton experiment | researched | collaboration, detector, technical documents |
-| DarkQuest | researched | collaboration, historical intervals, detector, technical documents |
+| Bevatron antiproton experiment | researched | collaboration, technical documents |
+| DarkQuest | researched | collaboration, historical intervals, technical documents |
 | E949 | researched | technical documents |
-| Fermilab E288 | researched | detector, technical documents |
+| Fermilab E288 | researched | technical documents |
 | HERA-B | researched | technical documents |
 | HPS | researched | technical documents |
 | KOTO | researched | — |
 | KTeV | researched | — |
-| MATHUSLA | researched | detector, technical documents |
+| MATHUSLA | researched | technical documents |
 | NA48 | researched | technical documents |
 | NA62 | researched | — |
 | NA64 | researched | technical documents |
@@ -402,8 +410,9 @@ exists with sourced content. Gaps are computed per record, not declared.
 | ARGO-YBJ | researched | technical documents |
 | CANGAROO | researched | — |
 | CTAO | researched | — |
+| Fermi-LAT | researched | institution membership, historical intervals, placeable geography, technical documents |
 | H.E.S.S. | researched | technical documents |
-| HAGAR | researched | collaboration, technical documents |
+| HAGAR | researched | institution membership, technical documents |
 | HAWC | researched | — |
 | HEGRA | researched | — |
 | LHAASO | researched | historical intervals |
@@ -445,7 +454,7 @@ exists with sourced content. Gaps are computed per record, not declared.
 
 | Experiment | State | Still missing |
 | --- | --- | --- |
-| AMANDA | researched | collaboration, detector, technical documents |
+| AMANDA | researched | institution membership, technical documents |
 | ANITA | researched | technical documents |
 | ANTARES | researched | — |
 | ARA | researched | — |
@@ -453,9 +462,9 @@ exists with sourced content. Gaps are computed per record, not declared.
 | Baikal-GVD | researched | — |
 | GRAND | researched | — |
 | IceCube | researched | — |
-| IceCube-Gen2 | researched | detector |
+| IceCube-Gen2 | researched | — |
 | KM3NeT | researched | — |
-| Kamiokande | researched | collaboration, detector, technical documents |
+| Kamiokande | researched | institution membership, technical documents |
 | P-ONE | researched | — |
 | RNO-G | researched | — |
 | TRIDENT | researched | historical intervals |
@@ -466,7 +475,7 @@ exists with sourced content. Gaps are computed per record, not declared.
 | --- | --- | --- |
 | COMET | researched | historical intervals |
 | DeeMe | researched | technical documents |
-| E821 | researched | technical documents |
+| E821 | researched | — |
 | J-PARC muon g-2/EDM | researched | — |
 | MEG | researched | — |
 | MEG II | researched | — |
@@ -478,7 +487,9 @@ exists with sourced content. Gaps are computed per record, not declared.
 | PEN | researched | — |
 | PIONEER | researched | — |
 | PiENu | researched | — |
-| TWIST | researched | technical documents |
+| SINDRUM | researched | institution membership, technical documents |
+| SINDRUM II | researched | institution membership, technical documents |
+| TWIST | researched | — |
 | muEDM | researched | historical intervals |
 
 ### Neutrinoless double beta decay
@@ -490,19 +501,29 @@ exists with sourced content. Gaps are computed per record, not declared.
 | AMoRE-Pilot | researched | technical documents |
 | CANDLES | researched | historical intervals |
 | CUORE | researched | — |
-| CUORICINO | researched | collaboration, technical documents |
+| CUORICINO | researched | institution membership, technical documents |
 | CUPID | researched | historical intervals, technical documents |
 | EXO-200 | researched | — |
 | GERDA | researched | — |
 | Heidelberg-Moscow | researched | technical documents |
 | KamLAND-Zen | researched | detector, technical documents |
 | LEGEND | researched | technical documents |
-| Majorana Demonstrator | researched | technical documents |
+| Majorana Demonstrator | researched | — |
 | NEMO-3 | researched | — |
 | NEXT | researched | — |
 | PandaX-III | researched | historical intervals |
 | SuperNEMO demonstrator | researched | — |
 | nEXO | researched | — |
+
+### Other
+
+| Experiment | State | Still missing |
+| --- | --- | --- |
+| FOCUS | researched | institution membership, technical documents |
+| Fermilab E791 | researched | institution membership, technical documents |
+| Institute for High Energy Physics, Protvino | researched | collaboration, historical intervals, detector, major results, technical documents |
+| SELEX | researched | institution membership, technical documents |
+| U-70 | researched | collaboration, historical intervals, detector, major results, technical documents, research topics |
 
 ### Reactor and low-energy neutrinos
 
@@ -510,8 +531,8 @@ exists with sourced content. Gaps are computed per record, not declared.
 | --- | --- | --- |
 | Bugey | researched | technical documents |
 | CHOOZ | researched | — |
-| Cowan-Reines Hanford reactor-neutrino attempt | researched | collaboration, detector, technical documents |
-| Cowan-Reines reactor neutrino experiment | researched | collaboration, detector, technical documents |
+| Cowan-Reines Hanford reactor-neutrino attempt | researched | collaboration, technical documents |
+| Cowan-Reines reactor neutrino experiment | researched | collaboration, technical documents |
 | DANSS | researched | historical intervals |
 | Daya Bay | researched | — |
 | Double Chooz | researched | — |
@@ -524,7 +545,7 @@ exists with sourced content. Gaps are computed per record, not declared.
 | Palo Verde | researched | technical documents |
 | RENO | researched | — |
 | STEREO | researched | — |
-| SoLid | researched | technical documents |
+| SoLid | researched | — |
 
 ### Solar and radiochemical neutrinos
 
@@ -543,11 +564,12 @@ exists with sourced content. Gaps are computed per record, not declared.
 | Experiment | State | Still missing |
 | --- | --- | --- |
 | AEgIS | researched | technical documents |
-| ALPHA | researched | technical documents |
-| ASACUSA | researched | technical documents |
+| ALPHA | researched | — |
+| ASACUSA | researched | — |
 | ATHENA | researched | technical documents |
 | ATRAP | researched | technical documents |
-| BASE | researched | technical documents |
+| BASE | researched | — |
+| CPLEAR | researched | institution membership, technical documents |
 | GBAR | researched | technical documents |
 | PS210 | researched | technical documents |
 | PUMA | researched | — |
@@ -556,18 +578,18 @@ exists with sourced content. Gaps are computed per record, not declared.
 
 | Experiment | State | Still missing |
 | --- | --- | --- |
-| Atacama Cosmology Telescope | researched | technical documents |
-| BICEP Array | researched | historical intervals, technical documents |
+| Atacama Cosmology Telescope | researched | — |
+| BICEP Array | researched | historical intervals |
 | BICEP1 | researched | technical documents |
 | BICEP2 | researched | technical documents |
 | BICEP3 | researched | — |
 | CLASS | researched | — |
-| CMB-S4 | researched | major results, technical documents |
+| CMB-S4 | researched | major results |
 | DASI | researched | collaboration, technical documents |
 | Keck Array | researched | technical documents |
-| POLARBEAR / Simons Array | researched | technical documents |
+| POLARBEAR / Simons Array | researched | — |
 | Simons Observatory | researched | technical documents |
-| South Pole Telescope | researched | technical documents |
+| South Pole Telescope | researched | — |
 
 ### dark_energy_survey
 
@@ -586,11 +608,19 @@ exists with sourced content. Gaps are computed per record, not declared.
 | --- | --- | --- |
 | CREX | researched | — |
 | MOLLER | researched | — |
-| Nevis parity-violation experiment in pion and muon decay | researched | collaboration, detector, technical documents |
+| Nevis parity-violation experiment in pion and muon decay | researched | collaboration, technical documents |
 | P2 (MESA) | researched | historical intervals, major results, technical documents |
 | PREX | researched | technical documents |
 | Qweak | researched | technical documents |
 | SLAC E158 | researched | technical documents |
+
+### gravitational_wave
+
+| Experiment | State | Still missing |
+| --- | --- | --- |
+| KAGRA | researched | institution membership, technical documents |
+| LIGO | researched | institution membership, technical documents |
+| Virgo | researched | institution membership, technical documents |
 
 ### hadron_structure
 
@@ -600,21 +630,25 @@ exists with sourced content. Gaps are computed per record, not declared.
 | A2 (MAMI) | researched | historical intervals, technical documents |
 | A4 (MAMI) | researched | technical documents |
 | AMBER | researched | technical documents |
+| BCDMS | researched | institution membership, technical documents |
 | CLAS | researched | — |
 | CLAS12 | researched | — |
 | COMPASS | researched | — |
+| Crystal Barrel | researched | institution membership, technical documents |
 | DEAR | researched | technical documents |
+| EMC | researched | institution membership, technical documents |
 | FINUDA | researched | technical documents |
 | G0 | researched | — |
 | GlueX | researched | historical intervals |
 | HAPPEX | researched | technical documents |
-| HERMES | researched | technical documents |
+| HERMES | researched | — |
 | MAGIX | researched | historical intervals, technical documents |
+| NMC | researched | institution membership, technical documents |
 | PANDA | researched | — |
-| PRad | researched | technical documents |
+| PRad | researched | — |
 | SIDDHARTA | researched | technical documents |
-| SIDDHARTA-2 | researched | technical documents |
-| SLAC-MIT deep inelastic electron scattering | researched | detector, technical documents |
+| SIDDHARTA-2 | researched | — |
+| SLAC-MIT deep inelastic electron scattering | researched | technical documents |
 | SPD | researched | historical intervals, major results |
 | SoLID | researched | historical intervals |
 | SpinQuest | researched | — |
@@ -628,21 +662,21 @@ exists with sourced content. Gaps are computed per record, not declared.
 | NIST beam neutron lifetime experiment BL1 | researched | technical documents |
 | NIST beam neutron lifetime experiment BL2 | researched | technical documents |
 | NIST beam neutron lifetime experiment BL3 | researched | institution membership, major results, technical documents |
-| Nab | researched | technical documents |
+| Nab | researched | — |
 | PERKEO III | researched | technical documents |
-| TUCAN | researched | technical documents |
+| TUCAN | researched | — |
 | UCNτ | researched | technical documents |
-| n2EDM | researched | technical documents |
+| n2EDM | researched | — |
 | nEDM experiment at PSI | researched | technical documents |
-| nEDM@SNS | researched | technical documents |
+| nEDM@SNS | researched | — |
 
 ### nucleon_decay
 
 | Experiment | State | Still missing |
 | --- | --- | --- |
 | Frejus | researched | technical documents |
-| IMB (Irvine-Michigan-Brookhaven) | researched | detector, technical documents |
-| Kolar Gold Fields experiments | researched | technical documents |
+| IMB (Irvine-Michigan-Brookhaven) | researched | technical documents |
+| Kolar Gold Fields experiments | researched | — |
 | NUSEX | researched | technical documents |
 | Soudan 2 | researched | technical documents |
 
@@ -650,8 +684,10 @@ exists with sourced content. Gaps are computed per record, not declared.
 
 | Experiment | State | Still missing |
 | --- | --- | --- |
-| AGS neutral-kaon CP-violation experiment | researched | collaboration, detector, technical documents |
+| AGS neutral-kaon CP-violation experiment | researched | collaboration, technical documents |
+| Fermilab E731 | researched | institution membership, technical documents |
 | KOTO II | researched | historical intervals, major results |
+| NA31 | researched | institution membership, technical documents |
 
 ## Local map geometry
 
@@ -714,11 +750,11 @@ Checks are independent official figures the validator re-measures on every run.
 | Yale Wright Laboratory — building at 272 Whitney Avenue, New Haven | Yale Wright Laboratory | 1 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
 | Hanbit (Yonggwang) — reactor units and the RENO detector halls | Yonggwang (Hanbit) Reactor Neutrino Site | 9 | 0 | 7 | 2 | 0 | 0 | 12 | 0 |
 
-### Facilities without a local map (53)
+### Facilities without a local map (61)
 
 Named rather than counted, so the gap cannot be read as coverage:
 
-Akeno Observatory, Almirante Alvaro Alberto Nuclear Power Plant (Angra), Apache Point Observatory, Budker Institute of Nuclear Physics, Bugey Nuclear Power Plant, Cerro Tololo Inter-American Observatory, Cosmic Ray Laboratory, Ooty, Dugway Proving Ground (Fly's Eye and HiRes site), European Spallation Source, Fairport Harbor Morton Salt Mine (IMB site), GSI Helmholtzzentrum für Schwerionenforschung / FAIR, Hanford Site, Hanle Observatory, INFN Frascati National Laboratories, Institute for Nuclear Research of the Russian Academy of Sciences, Troitsk, Institute of High Energy Physics, Chinese Academy of Sciences, Institute of Nuclear Physics, Johannes Gutenberg University Mainz (MAMI and MESA), Jaduguda Underground Science Laboratory, Johannes Gutenberg University Mainz (Institute of Physics), Joint Institute for Nuclear Research (JINR), Dubna, Kalinin Nuclear Power Plant, Kirchhoff Institute for Physics, Heidelberg University, Kitt Peak National Observatory, Kolar Gold Fields underground laboratory, Kuo-Sheng Reactor Neutrino Laboratory, Laboratoire Souterrain à Bas Bruit, Lawrence Berkeley National Laboratory, Mont Blanc Laboratory, NIST Center for Neutron Research, Nevis Laboratories, Oto Cosmo Observatory, Palo Verde Nuclear Generating Station, Parque Astronómico Atacama, SCK CEN, Mol (BR2 reactor), SM-3 research reactor, Dimitrovgrad (RIAR), Savannah River Site, Stanford Underground Facility, Stawell Underground Physics Laboratory, Super Tau-Charm Facility site, Hefei (proposed), TRIDENT site, north-eastern South China Sea, TRIUMF, Taishan Nuclear Power Plant, Tunka Valley (TAIGA astrophysical facility), University of Bern underground laboratory, University of Milano-Bicocca (HOLMES cryogenic laboratory), Vera C. Rubin Observatory, Vue-des-Alpes underground laboratory, Wilson Synchrotron Laboratory, Cornell University, Woomera CANGAROO Site, Yakutsk Extensive Air Shower Array, Yangbajing Cosmic Ray Observatory, Yangyang Underground Laboratory, Yemilab.
+Akeno Observatory, Almirante Alvaro Alberto Nuclear Power Plant (Angra), Apache Point Observatory, Budker Institute of Nuclear Physics, Bugey Nuclear Power Plant, Cerro Tololo Inter-American Observatory, Cosmic Ray Laboratory, Ooty, Dugway Proving Ground (Fly's Eye and HiRes site), European Gravitational Observatory, European Spallation Source, Fairport Harbor Morton Salt Mine (IMB site), GSI Helmholtzzentrum für Schwerionenforschung / FAIR, Hanford Site, Hanle Observatory, IBS Center for Axion and Precision Physics Research, INFN Frascati National Laboratories, INFN Laboratori Nazionali di Legnaro, Institute for High Energy Physics, Protvino, Institute for Nuclear Research of the Russian Academy of Sciences, Troitsk, Institute of High Energy Physics, Chinese Academy of Sciences, Institute of Nuclear Physics, Johannes Gutenberg University Mainz (MAMI and MESA), Jaduguda Underground Science Laboratory, Johannes Gutenberg University Mainz (Institute of Physics), Joint Institute for Nuclear Research (JINR), Dubna, Kalinin Nuclear Power Plant, Kirchhoff Institute for Physics, Heidelberg University, Kitt Peak National Observatory, Kolar Gold Fields underground laboratory, Kuo-Sheng Reactor Neutrino Laboratory, LIGO Hanford Observatory, LIGO Livingston Observatory, Laboratoire Souterrain à Bas Bruit, Lawrence Berkeley National Laboratory, Mont Blanc Laboratory, NIST Center for Neutron Research, Nevis Laboratories, Oto Cosmo Observatory, Palo Verde Nuclear Generating Station, Parque Astronómico Atacama, SCK CEN, Mol (BR2 reactor), SM-3 research reactor, Dimitrovgrad (RIAR), Savannah River Site, Stanford Underground Facility, Stawell Underground Physics Laboratory, Super Tau-Charm Facility site, Hefei (proposed), TRIDENT site, north-eastern South China Sea, TRIUMF, Taishan Nuclear Power Plant, Tunka Valley (TAIGA astrophysical facility), University of Bern underground laboratory, University of Milano-Bicocca (HOLMES cryogenic laboratory), University of Tokyo, Hongo campus (Tokyo axion helioscope group), University of Western Australia, Vera C. Rubin Observatory, Vue-des-Alpes underground laboratory, Wilson Synchrotron Laboratory, Cornell University, Woomera CANGAROO Site, Yakutsk Extensive Air Shower Array, Yangbajing Cosmic Ray Observatory, Yangyang Underground Laboratory, Yemilab.
 
 
 ## What is deliberately out of scope

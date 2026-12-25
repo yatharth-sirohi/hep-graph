@@ -179,8 +179,11 @@ def test_under_the_ice_and_in_a_mine_leave_out_what_stands_elsewhere(answers: di
     assert "facility:european-spallation-source" not in answers["mine"]
 
 
-def test_nothing_in_space_is_said_as_nothing(answers: dict) -> None:
-    assert answers["space"] == []
+def test_in_space_lists_what_is_in_orbit_and_nothing_else(answers: dict) -> None:
+    orbiting = {json.loads(path.read_text(encoding="utf-8"))["id"] for kind in ("experiments", "detectors")
+                for path in (ROOT / "data" / "atlas" / kind).glob("*.json")
+                if json.loads(path.read_text(encoding="utf-8")).get("in_orbit")}
+    assert len(orbiting) >= 8 and set(answers["space"]) == orbiting
 
 
 def test_labs_in_a_country_are_that_country_s_facilities(answers: dict) -> None:
