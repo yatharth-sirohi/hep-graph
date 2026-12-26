@@ -245,6 +245,13 @@ export const VIEWS = {
     load: () => import('./powers.js'),
     readsYear: false,
   },
+  // ---- count the neutrino families: /atlas/view/z-peak (views/z-peak.js; does not read the year)
+  'z-peak': {
+    title: 'Count the neutrino families',
+    load: () => import('./z-peak.js'),
+    readsYear: false,
+    pageTitle: (arg) => (arg ? null : 'Count the neutrino families from the Z peak'),
+  },
   // ---- near and far: /atlas/view/near-far (views/near-far.js; does not read the year)
   'near-far': {
     title: 'Near and far detectors',

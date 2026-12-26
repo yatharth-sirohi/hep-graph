@@ -1,0 +1,1008 @@
+{
+  "cases": [
+    {
+      "correlations": {
+        "confidence": "verified",
+        "locator": "arXiv:hep-ex/0509008, Table 2.13, with lepton universality, correlations",
+        "note": "",
+        "order": [
+          "mass",
+          "width",
+          "peak",
+          "ratio"
+        ],
+        "quote": "1.000 −0.023 1.000 −0.045 −0.297 1.000 0.033 0.004 0.183 1.000",
+        "rows": [
+          [
+            1
+          ],
+          [
+            -0.023,
+            1
+          ],
+          [
+            -0.045,
+            -0.297,
+            1
+          ],
+          [
+            0.033,
+            0.004,
+            0.183,
+            1
+          ]
+        ],
+        "sources": [
+          "src:lep-arxiv-precision-electroweak-2006"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "id": "lep2006",
+      "label": "LEP and SLD, final report (2006)",
+      "mass": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "91.1875 ± 0.0021 GeV",
+        "error": 0.0021,
+        "locator": "arXiv:hep-ex/0509008, Table 2.13, with lepton universality",
+        "note": "",
+        "quote": "mZ [GeV] 91.1875± 0.0021",
+        "sources": [
+          "src:lep-arxiv-precision-electroweak-2006"
+        ],
+        "unit": "GeV",
+        "value": 91.1875,
+        "verified_at": "2026-12-22"
+      },
+      "nu_ratio": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "1.99125 ± 0.00083",
+        "error": 0.00083,
+        "locator": "arXiv:hep-ex/0509008, section 7.2.2",
+        "note": "",
+        "quote": "1.99125±0.00083",
+        "sources": [
+          "src:lep-arxiv-precision-electroweak-2006"
+        ],
+        "unit": "",
+        "value": 1.99125,
+        "verified_at": "2026-12-22"
+      },
+      "peak": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "cross_section",
+        "display": "41.540 ± 0.037 nb",
+        "error": 0.037,
+        "locator": "arXiv:hep-ex/0509008, Table 2.13, with lepton universality, row σ0had",
+        "note": "",
+        "quote": "41.540±0.037",
+        "sources": [
+          "src:lep-arxiv-precision-electroweak-2006"
+        ],
+        "unit": "nb",
+        "value": 41.54,
+        "verified_at": "2026-12-22"
+      },
+      "published": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "count",
+        "display": "2.9840 ± 0.0082",
+        "error": 0.0082,
+        "locator": "arXiv:hep-ex/0509008, Eq. (7.8)",
+        "note": "",
+        "quote": "Nν = 2.9840 ± 0.0082",
+        "sources": [
+          "src:lep-arxiv-precision-electroweak-2006"
+        ],
+        "unit": "",
+        "value": 2.984,
+        "verified_at": "2026-12-22"
+      },
+      "ratio": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "20.767 ± 0.025",
+        "error": 0.025,
+        "locator": "arXiv:hep-ex/0509008, Table 2.13, with lepton universality, row R0ℓ",
+        "note": "",
+        "quote": "20.767±0.025",
+        "sources": [
+          "src:lep-arxiv-precision-electroweak-2006"
+        ],
+        "unit": "",
+        "value": 20.767,
+        "verified_at": "2026-12-22"
+      },
+      "width": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "2.4952 ± 0.0023 GeV",
+        "error": 0.0023,
+        "locator": "arXiv:hep-ex/0509008, Table 2.13, with lepton universality",
+        "note": "",
+        "quote": "ΓZ [GeV] 2.4952 ± 0.0023",
+        "sources": [
+          "src:lep-arxiv-precision-electroweak-2006"
+        ],
+        "unit": "GeV",
+        "value": 2.4952,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "correlations": {
+        "confidence": "verified",
+        "locator": "arXiv:hep-ex/0509008, Table 2.13, with lepton universality, correlations",
+        "note": "arXiv:1908.01704 says the correlations between mass, width and peak cross-section remain untouched.",
+        "order": [
+          "mass",
+          "width",
+          "peak",
+          "ratio"
+        ],
+        "quote": "1.000 −0.023 1.000 −0.045 −0.297 1.000 0.033 0.004 0.183 1.000",
+        "rows": [
+          [
+            1
+          ],
+          [
+            -0.023,
+            1
+          ],
+          [
+            -0.045,
+            -0.297,
+            1
+          ],
+          [
+            0.033,
+            0.004,
+            0.183,
+            1
+          ]
+        ],
+        "sources": [
+          "src:lep-arxiv-precision-electroweak-2006"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "id": "beam2019",
+      "label": "Luminosity corrected for beam-beam effects (2019)",
+      "mass": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "91.1875 ± 0.0021 GeV",
+        "error": 0.0021,
+        "locator": "arXiv:hep-ex/0509008, Table 2.13, with lepton universality",
+        "note": "",
+        "quote": "mZ [GeV] 91.1875± 0.0021",
+        "sources": [
+          "src:lep-arxiv-precision-electroweak-2006"
+        ],
+        "unit": "GeV",
+        "value": 91.1875,
+        "verified_at": "2026-12-22"
+      },
+      "nu_ratio": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "1.99083 ± 0.00025",
+        "error": 0.00025,
+        "locator": "arXiv:1908.01704, section on the combined result",
+        "note": "",
+        "quote": "1.99083 ± 0.00025",
+        "sources": [
+          "src:zpk-arxiv-beam-beam-luminosity-2019"
+        ],
+        "unit": "",
+        "value": 1.99083,
+        "verified_at": "2026-12-22"
+      },
+      "peak": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "cross_section",
+        "display": "41.500 ± 0.037 nb",
+        "error": 0.037,
+        "locator": "arXiv:1908.01704, the combined result",
+        "note": "",
+        "quote": "41.500 ± 0.037 nb",
+        "sources": [
+          "src:zpk-arxiv-beam-beam-luminosity-2019"
+        ],
+        "unit": "nb",
+        "value": 41.5,
+        "verified_at": "2026-12-22"
+      },
+      "published": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "count",
+        "display": "2.9919 ± 0.0081",
+        "error": 0.0081,
+        "locator": "arXiv:1908.01704, Eq. (9)",
+        "note": "",
+        "quote": "Nν = 2.9919 ± 0.0081",
+        "sources": [
+          "src:zpk-arxiv-beam-beam-luminosity-2019"
+        ],
+        "unit": "",
+        "value": 2.9919,
+        "verified_at": "2026-12-22"
+      },
+      "ratio": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "20.767 ± 0.025",
+        "error": 0.025,
+        "locator": "arXiv:hep-ex/0509008, Table 2.13, with lepton universality, row R0ℓ",
+        "note": "arXiv:1908.01704 says ratios of branching fractions are not affected.",
+        "quote": "20.767±0.025",
+        "sources": [
+          "src:lep-arxiv-precision-electroweak-2006"
+        ],
+        "unit": "",
+        "value": 20.767,
+        "verified_at": "2026-12-22"
+      },
+      "width": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "2.4955 ± 0.0023 GeV",
+        "error": 0.0023,
+        "locator": "arXiv:1908.01704, the combined result",
+        "note": "",
+        "quote": "to 2.4955 ± 0.0023 GeV",
+        "sources": [
+          "src:zpk-arxiv-beam-beam-luminosity-2019"
+        ],
+        "unit": "GeV",
+        "value": 2.4955,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "correlations": {
+        "confidence": "verified",
+        "locator": "arXiv:1912.02067, Table B.12, correlations",
+        "note": "",
+        "order": [
+          "mass",
+          "width",
+          "peak",
+          "ratio"
+        ],
+        "quote": "−0.0228 1.0000 … −0.0521 −0.3248 … 0.0332 0.0037 … 0.1960 1.0000",
+        "rows": [
+          [
+            1
+          ],
+          [
+            -0.0228,
+            1
+          ],
+          [
+            -0.0521,
+            -0.3248,
+            1
+          ],
+          [
+            0.0332,
+            0.0037,
+            0.196,
+            1
+          ]
+        ],
+        "sources": [
+          "src:zpk-arxiv-bhabha-cross-section-2019"
+        ],
+        "verified_at": "2026-12-22"
+      },
+      "id": "bhabha2020",
+      "label": "Also with the newer Bhabha calculation (2020)",
+      "mass": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "91.1875 ± 0.0021 GeV",
+        "error": 0.0021,
+        "locator": "arXiv:1912.02067, Table B.12",
+        "note": "",
+        "quote": "mZ [GeV] 91.1875 ± 0.0021",
+        "sources": [
+          "src:zpk-arxiv-bhabha-cross-section-2019"
+        ],
+        "unit": "GeV",
+        "value": 91.1875,
+        "verified_at": "2026-12-22"
+      },
+      "nu_ratio": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "1.99060 ± 0.00021",
+        "error": 0.00021,
+        "locator": "arXiv:1912.02067, section 6, before Eq. (4)",
+        "note": "",
+        "quote": "1.99060 ± 0.00021",
+        "sources": [
+          "src:zpk-arxiv-bhabha-cross-section-2019"
+        ],
+        "unit": "",
+        "value": 1.9906,
+        "verified_at": "2026-12-22"
+      },
+      "peak": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "cross_section",
+        "display": "41.4802 ± 0.0325 nb",
+        "error": 0.0325,
+        "locator": "arXiv:1912.02067, Table B.12",
+        "note": "",
+        "quote": "41.4802 ± 0.0325",
+        "sources": [
+          "src:zpk-arxiv-bhabha-cross-section-2019"
+        ],
+        "unit": "nb",
+        "value": 41.4802,
+        "verified_at": "2026-12-22"
+      },
+      "published": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "count",
+        "display": "2.9963 ± 0.0074",
+        "error": 0.0074,
+        "locator": "arXiv:1912.02067, abstract and section 7",
+        "note": "",
+        "quote": "Nν = 2.9963 ± 0.0074",
+        "sources": [
+          "src:zpk-arxiv-bhabha-cross-section-2019"
+        ],
+        "unit": "",
+        "value": 2.9963,
+        "verified_at": "2026-12-22"
+      },
+      "ratio": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "20.7666 ± 0.0247",
+        "error": 0.0247,
+        "locator": "arXiv:1912.02067, Table B.12",
+        "note": "",
+        "quote": "20.7666 ± 0.0247",
+        "sources": [
+          "src:zpk-arxiv-bhabha-cross-section-2019"
+        ],
+        "unit": "",
+        "value": 20.7666,
+        "verified_at": "2026-12-22"
+      },
+      "width": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "2.4955 ± 0.0023 GeV",
+        "error": 0.0023,
+        "locator": "arXiv:1912.02067, Table B.12",
+        "note": "",
+        "quote": "ΓZ [GeV] 2.4955 ± 0.0023",
+        "sources": [
+          "src:zpk-arxiv-bhabha-cross-section-2019"
+        ],
+        "unit": "GeV",
+        "value": 2.4955,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
+  "comparisons": {
+    "error_per_luminosity": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "7.5 δL/L",
+      "locator": "arXiv:hep-ex/0509008, Eq. (7.9)",
+      "note": "",
+      "quote": "⊕ 7.5",
+      "sources": [
+        "src:lep-arxiv-precision-electroweak-2006"
+      ],
+      "unit": "",
+      "value": 7.5,
+      "verified_at": "2026-12-22"
+    },
+    "peak_shift": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "energy",
+      "display": "about 100 MeV",
+      "locator": "arXiv:hep-ex/0509008, section 1.5",
+      "note": "",
+      "quote": "shifted downwards by about 100 MeV",
+      "sources": [
+        "src:lep-arxiv-precision-electroweak-2006"
+      ],
+      "unit": "MeV",
+      "value": 100,
+      "verified_at": "2026-12-22"
+    },
+    "pole_excess": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "36% larger",
+      "locator": "arXiv:hep-ex/0509008, section 1.5",
+      "note": "",
+      "quote": "cross-section is 36% larger than the measured one",
+      "sources": [
+        "src:lep-arxiv-precision-electroweak-2006"
+      ],
+      "unit": "%",
+      "value": 36,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "default_case": "lep2006",
+  "facts": {
+    "electron_mass": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "mass_energy",
+      "display": "0.511 MeV/c²",
+      "locator": "PDG 2026, Physical constants, Table 1.1, electron mass",
+      "note": "",
+      "quote": "0.510 998 950 69(16) MeV/c2",
+      "sources": [
+        "src:icecube-pdg-constants-2026"
+      ],
+      "unit": "MeV/c^2",
+      "value": 0.51099895069,
+      "verified_at": "2026-12-22"
+    },
+    "hadron_width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "energy",
+      "display": "1744.4 ± 2.0 MeV",
+      "error": 2.0,
+      "locator": "arXiv:hep-ex/0509008, Table 7.1, with lepton universality, row Γhad",
+      "note": "",
+      "quote": "1744.4 ± 2.0",
+      "sources": [
+        "src:lep-arxiv-precision-electroweak-2006"
+      ],
+      "unit": "MeV",
+      "value": 1744.4,
+      "verified_at": "2026-12-22"
+    },
+    "hbar_c_squared": {
+      "confidence": "verified",
+      "display": "0.3893793721 GeV² mb",
+      "locator": "PDG 2026, Physical constants, Table 1.1, (ħc)²",
+      "note": "",
+      "quote": "0.389 379 372 1. . . GeV mbarn",
+      "sources": [
+        "src:icecube-pdg-constants-2026"
+      ],
+      "unit": "GeV^2 mbarn",
+      "value": 0.3893793721,
+      "verified_at": "2026-12-22"
+    },
+    "inverse_alpha": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "1/137.035999177",
+      "locator": "PDG 2026, Physical constants, Table 1.1, fine-structure constant",
+      "note": "",
+      "quote": "1/137.035 999 177(21)",
+      "sources": [
+        "src:icecube-pdg-constants-2026"
+      ],
+      "unit": "",
+      "value": 137.035999177,
+      "verified_at": "2026-12-22"
+    },
+    "lepton_width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "energy",
+      "display": "83.985 ± 0.086 MeV",
+      "error": 0.086,
+      "locator": "arXiv:hep-ex/0509008, Table 7.1, with lepton universality, row Γℓℓ (one massless charged lepton)",
+      "note": "",
+      "quote": "83.985 ± 0.086",
+      "sources": [
+        "src:lep-arxiv-precision-electroweak-2006"
+      ],
+      "unit": "MeV",
+      "value": 83.985,
+      "verified_at": "2026-12-22"
+    },
+    "min_energy_fraction": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "s′/s > 0.01",
+      "locator": "arXiv:hep-ex/0012018, Table 8, caption",
+      "note": "The points are cross-sections for s′/s above this; the drawn curve integrates photons up to 1 − this.",
+      "quote": "simple kinematic acceptance region deﬁned by s′ /s > 0.01",
+      "sources": [
+        "src:zpk-arxiv-opal-zedometry-2000"
+      ],
+      "unit": "",
+      "value": 0.01,
+      "verified_at": "2026-12-22"
+    },
+    "tau_correction": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "−0.2263 %",
+      "locator": "arXiv:1912.02067, below Eq. (1)",
+      "note": "The τ mass lowers Γττ by this fraction of Γℓℓ; arXiv:hep-ex/0509008 writes it as −0.23%.",
+      "quote": "δτ ≃ −2.263 × 10−3",
+      "sources": [
+        "src:zpk-arxiv-bhabha-cross-section-2019"
+      ],
+      "unit": "",
+      "value": -0.002263,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "formulae": {
+    "count": {
+      "confidence": "verified",
+      "locator": "arXiv:1912.02067, Eq. (1); the same as arXiv:hep-ex/0509008, Eqs. (1.49) and (1.50)",
+      "note": "Nν (Γνν/Γℓℓ)SM = sqrt(12π Rℓ / (mZ² σhad)) − Rℓ − 3 − δτ.",
+      "quote": "R`0 is the ratio of the hadronic-to-leptonic Z branching fractions",
+      "sources": [
+        "src:zpk-arxiv-bhabha-cross-section-2019"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "radiator": {
+      "confidence": "verified",
+      "locator": "arXiv:hep-ph/9411394, Appendix B, Eqs. (B3) to (B5)",
+      "note": "Convolution σ(s) = ∫dx σ′[s(1−x)] G(x), with G(x) = β x^(β−1) δ − (α/π)(2−x)(L−1), L = ln(s/me²), β = (2α/π)(L−1), δ = 1 + (α/π)(3L/2 + π²/3 − 2). The equations are written here from the paper; the quote is the sentence that introduces them.",
+      "quote": "to one-loop exponentiated approximation it is given by",
+      "sources": [
+        "src:zpk-arxiv-erler-radiator-1994"
+      ],
+      "verified_at": "2026-12-22"
+    },
+    "shape": {
+      "confidence": "verified",
+      "locator": "arXiv:hep-ex/0509008, below Eq. (1.35) and Eq. (1.40)",
+      "note": "Eq. (1.40): σ(s) = σpeak s ΓZ² / ((s − mZ²)² + s² ΓZ²/mZ²).",
+      "quote": "propagator term with a Breit-Wigner denominator with an s-dependent width",
+      "sources": [
+        "src:lep-arxiv-precision-electroweak-2006"
+      ],
+      "verified_at": "2026-12-22"
+    }
+  },
+  "points": {
+    "experiment": "OPAL",
+    "rows": [
+      {
+        "confidence": "verified",
+        "energy": 88.251,
+        "error": 0.11,
+        "id": "p01",
+        "locator": "arXiv:hep-ex/0012018, Table 8, 1990 peak-3 (row: mean √s, rms, measured, corrected, fit)",
+        "note": "",
+        "quote": "88.2510 0.0481 4.669 ± 0.110 4.667 4.605",
+        "sample": "peak-3",
+        "sigma": 4.667,
+        "sources": [
+          "src:zpk-arxiv-opal-zedometry-2000"
+        ],
+        "verified_at": "2026-12-22",
+        "year": "1990"
+      },
+      {
+        "confidence": "verified",
+        "energy": 89.251,
+        "error": 0.13,
+        "id": "p02",
+        "locator": "arXiv:hep-ex/0012018, Table 8, 1990 peak-2 (row: mean √s, rms, measured, corrected, fit)",
+        "note": "",
+        "quote": "89.2510 0.0490 8.501 ± 0.130 8.494 8.687",
+        "sample": "peak-2",
+        "sigma": 8.494,
+        "sources": [
+          "src:zpk-arxiv-opal-zedometry-2000"
+        ],
+        "verified_at": "2026-12-22",
+        "year": "1990"
+      },
+      {
+        "confidence": "verified",
+        "energy": 90.249,
+        "error": 0.281,
+        "id": "p03",
+        "locator": "arXiv:hep-ex/0012018, Table 8, 1990 peak-1 (row: mean √s, rms, measured, corrected, fit)",
+        "note": "",
+        "quote": "90.2490 0.0500 18.899 ± 0.281 18.890 18.713",
+        "sample": "peak-1",
+        "sigma": 18.89,
+        "sources": [
+          "src:zpk-arxiv-opal-zedometry-2000"
+        ],
+        "verified_at": "2026-12-22",
+        "year": "1990"
+      },
+      {
+        "confidence": "verified",
+        "energy": 91.244,
+        "error": 0.13,
+        "id": "p04",
+        "locator": "arXiv:hep-ex/0012018, Table 8, 1990 peak (row: mean √s, rms, measured, corrected, fit)",
+        "note": "",
+        "quote": "91.2440 0.0510 30.445 ± 0.130 30.488 30.500",
+        "sample": "peak",
+        "sigma": 30.488,
+        "sources": [
+          "src:zpk-arxiv-opal-zedometry-2000"
+        ],
+        "verified_at": "2026-12-22",
+        "year": "1990"
+      },
+      {
+        "confidence": "verified",
+        "energy": 92.235,
+        "error": 0.271,
+        "id": "p05",
+        "locator": "arXiv:hep-ex/0012018, Table 8, 1990 peak+1 (row: mean √s, rms, measured, corrected, fit)",
+        "note": "",
+        "quote": "92.2350 0.0520 21.400 ± 0.271 21.394 21.529",
+        "sample": "peak+1",
+        "sigma": 21.394,
+        "sources": [
+          "src:zpk-arxiv-opal-zedometry-2000"
+        ],
+        "verified_at": "2026-12-22",
+        "year": "1990"
+      },
+      {
+        "confidence": "verified",
+        "energy": 93.238,
+        "error": 0.18,
+        "id": "p06",
+        "locator": "arXiv:hep-ex/0012018, Table 8, 1990 peak+2 (row: mean √s, rms, measured, corrected, fit)",
+        "note": "",
+        "quote": "93.2380 0.0529 12.434 ± 0.180 12.427 12.450",
+        "sample": "peak+2",
+        "sigma": 12.427,
+        "sources": [
+          "src:zpk-arxiv-opal-zedometry-2000"
+        ],
+        "verified_at": "2026-12-22",
+        "year": "1990"
+      },
+      {
+        "confidence": "verified",
+        "energy": 94.235,
+        "error": 0.13,
+        "id": "p07",
+        "locator": "arXiv:hep-ex/0012018, Table 8, 1990 peak+3 (row: mean √s, rms, measured, corrected, fit)",
+        "note": "",
+        "quote": "94.2350 0.0539 7.947 ± 0.130 7.944 8.045",
+        "sample": "peak+3",
+        "sigma": 7.944,
+        "sources": [
+          "src:zpk-arxiv-opal-zedometry-2000"
+        ],
+        "verified_at": "2026-12-22",
+        "year": "1990"
+      },
+      {
+        "confidence": "verified",
+        "energy": 91.254,
+        "error": 0.099,
+        "id": "p08",
+        "locator": "arXiv:hep-ex/0012018, Table 8, 1990 prescan (row: mean √s, rms, measured, corrected, fit)",
+        "note": "",
+        "quote": "91.2540 0.0471 30.355 ± 0.099 30.391 30.510",
+        "sample": "prescan",
+        "sigma": 30.391,
+        "sources": [
+          "src:zpk-arxiv-opal-zedometry-2000"
+        ],
+        "verified_at": "2026-12-22",
+        "year": "1990"
+      },
+      {
+        "confidence": "verified",
+        "energy": 88.481,
+        "error": 0.095,
+        "id": "p09",
+        "locator": "arXiv:hep-ex/0012018, Table 8, 1991 peak-3 (row: mean √s, rms, measured, corrected, fit)",
+        "note": "",
+        "quote": "88.4810 0.0441 5.326 ± 0.095 5.323 5.258",
+        "sample": "peak-3",
+        "sigma": 5.323,
+        "sources": [
+          "src:zpk-arxiv-opal-zedometry-2000"
+        ],
+        "verified_at": "2026-12-22",
+        "year": "1991"
+      },
+      {
+        "confidence": "verified",
+        "energy": 89.472,
+        "error": 0.126,
+        "id": "p10",
+        "locator": "arXiv:hep-ex/0012018, Table 8, 1991 peak-2 (row: mean √s, rms, measured, corrected, fit)",
+        "note": "",
+        "quote": "89.4720 0.0451 10.087 ± 0.126 10.080 10.210",
+        "sample": "peak-2",
+        "sigma": 10.08,
+        "sources": [
+          "src:zpk-arxiv-opal-zedometry-2000"
+        ],
+        "verified_at": "2026-12-22",
+        "year": "1991"
+      },
+      {
+        "confidence": "verified",
+        "energy": 90.227,
+        "error": 0.171,
+        "id": "p11",
+        "locator": "arXiv:hep-ex/0012018, Table 8, 1991 peak-1 (row: mean √s, rms, measured, corrected, fit)",
+        "note": "",
+        "quote": "90.2270 0.0461 18.243 ± 0.171 18.234 18.398",
+        "sample": "peak-1",
+        "sigma": 18.234,
+        "sources": [
+          "src:zpk-arxiv-opal-zedometry-2000"
+        ],
+        "verified_at": "2026-12-22",
+        "year": "1991"
+      },
+      {
+        "confidence": "verified",
+        "energy": 91.223,
+        "error": 0.129,
+        "id": "p12",
+        "locator": "arXiv:hep-ex/0012018, Table 8, 1991 peak (row: mean √s, rms, measured, corrected, fit)",
+        "note": "",
+        "quote": "91.2230 0.0471 30.370 ± 0.129 30.407 30.469",
+        "sample": "peak",
+        "sigma": 30.407,
+        "sources": [
+          "src:zpk-arxiv-opal-zedometry-2000"
+        ],
+        "verified_at": "2026-12-22",
+        "year": "1991"
+      },
+      {
+        "confidence": "verified",
+        "energy": 91.969,
+        "error": 0.215,
+        "id": "p13",
+        "locator": "arXiv:hep-ex/0012018, Table 8, 1991 peak+1 (row: mean √s, rms, measured, corrected, fit)",
+        "note": "",
+        "quote": "91.9690 0.0481 24.603 ± 0.215 24.605 24.836",
+        "sample": "peak+1",
+        "sigma": 24.605,
+        "sources": [
+          "src:zpk-arxiv-opal-zedometry-2000"
+        ],
+        "verified_at": "2026-12-22",
+        "year": "1991"
+      },
+      {
+        "confidence": "verified",
+        "energy": 92.968,
+        "error": 0.178,
+        "id": "p14",
+        "locator": "arXiv:hep-ex/0012018, Table 8, 1991 peak+2 (row: mean √s, rms, measured, corrected, fit)",
+        "note": "",
+        "quote": "92.9680 0.0490 14.058 ± 0.178 14.051 14.304",
+        "sample": "peak+2",
+        "sigma": 14.051,
+        "sources": [
+          "src:zpk-arxiv-opal-zedometry-2000"
+        ],
+        "verified_at": "2026-12-22",
+        "year": "1991"
+      },
+      {
+        "confidence": "verified",
+        "energy": 93.717,
+        "error": 0.115,
+        "id": "p15",
+        "locator": "arXiv:hep-ex/0012018, Table 8, 1991 peak+3 (row: mean √s, rms, measured, corrected, fit)",
+        "note": "",
+        "quote": "93.7170 0.0500 9.916 ± 0.115 9.912 9.949",
+        "sample": "peak+3",
+        "sigma": 9.912,
+        "sources": [
+          "src:zpk-arxiv-opal-zedometry-2000"
+        ],
+        "verified_at": "2026-12-22",
+        "year": "1991"
+      },
+      {
+        "confidence": "verified",
+        "energy": 91.299,
+        "error": 0.045,
+        "id": "p16",
+        "locator": "arXiv:hep-ex/0012018, Table 8, 1992 peak (row: mean √s, rms, measured, corrected, fit)",
+        "note": "",
+        "quote": "91.2990 0.0520 30.566 ± 0.045 30.609 30.514",
+        "sample": "peak",
+        "sigma": 30.609,
+        "sources": [
+          "src:zpk-arxiv-opal-zedometry-2000"
+        ],
+        "verified_at": "2026-12-22",
+        "year": "1992"
+      },
+      {
+        "confidence": "verified",
+        "energy": 89.4505,
+        "error": 0.037,
+        "id": "p17",
+        "locator": "arXiv:hep-ex/0012018, Table 8, 1993 peak-2 (row: mean √s, rms, measured, corrected, fit)",
+        "note": "",
+        "quote": "89.4505 0.0564 10.053 ± 0.037 10.042 10.048",
+        "sample": "peak-2",
+        "sigma": 10.042,
+        "sources": [
+          "src:zpk-arxiv-opal-zedometry-2000"
+        ],
+        "verified_at": "2026-12-22",
+        "year": "1993"
+      },
+      {
+        "confidence": "verified",
+        "energy": 91.2063,
+        "error": 0.07,
+        "id": "p18",
+        "locator": "arXiv:hep-ex/0012018, Table 8, 1993 peak (row: mean √s, rms, measured, corrected, fit)",
+        "note": "",
+        "quote": "91.2063 0.0570 30.352 ± 0.070 30.407 30.433",
+        "sample": "peak",
+        "sigma": 30.407,
+        "sources": [
+          "src:zpk-arxiv-opal-zedometry-2000"
+        ],
+        "verified_at": "2026-12-22",
+        "year": "1993"
+      },
+      {
+        "confidence": "verified",
+        "energy": 93.0351,
+        "error": 0.043,
+        "id": "p19",
+        "locator": "arXiv:hep-ex/0012018, Table 8, 1993 peak+2 (row: mean √s, rms, measured, corrected, fit)",
+        "note": "",
+        "quote": "93.0351 0.0570 13.856 ± 0.043 13.847 13.808",
+        "sample": "peak+2",
+        "sigma": 13.847,
+        "sources": [
+          "src:zpk-arxiv-opal-zedometry-2000"
+        ],
+        "verified_at": "2026-12-22",
+        "year": "1993"
+      },
+      {
+        "confidence": "verified",
+        "energy": 91.2199,
+        "error": 0.029,
+        "id": "p20",
+        "locator": "arXiv:hep-ex/0012018, Table 8, 1994 peak(ab) (row: mean √s, rms, measured, corrected, fit)",
+        "note": "",
+        "quote": "91.2199 0.0565 30.379 ± 0.029 30.433 30.463",
+        "sample": "peak(ab)",
+        "sigma": 30.433,
+        "sources": [
+          "src:zpk-arxiv-opal-zedometry-2000"
+        ],
+        "verified_at": "2026-12-22",
+        "year": "1994"
+      },
+      {
+        "confidence": "verified",
+        "energy": 91.4287,
+        "error": 0.339,
+        "id": "p21",
+        "locator": "arXiv:hep-ex/0012018, Table 8, 1994 peak(c) (row: mean √s, rms, measured, corrected, fit)",
+        "note": "",
+        "quote": "91.4287 0.0562 30.308 ± 0.339 30.353 30.163",
+        "sample": "peak(c)",
+        "sigma": 30.353,
+        "sources": [
+          "src:zpk-arxiv-opal-zedometry-2000"
+        ],
+        "verified_at": "2026-12-22",
+        "year": "1994"
+      },
+      {
+        "confidence": "verified",
+        "energy": 91.2195,
+        "error": 0.138,
+        "id": "p22",
+        "locator": "arXiv:hep-ex/0012018, Table 8, 1994 peak(d) (row: mean √s, rms, measured, corrected, fit)",
+        "note": "",
+        "quote": "91.2195 0.0557 30.598 ± 0.138 30.650 30.462",
+        "sample": "peak(d)",
+        "sigma": 30.65,
+        "sources": [
+          "src:zpk-arxiv-opal-zedometry-2000"
+        ],
+        "verified_at": "2026-12-22",
+        "year": "1994"
+      },
+      {
+        "confidence": "verified",
+        "energy": 89.4415,
+        "error": 0.037,
+        "id": "p23",
+        "locator": "arXiv:hep-ex/0012018, Table 8, 1995 peak-2 (row: mean √s, rms, measured, corrected, fit)",
+        "note": "",
+        "quote": "89.4415 0.0568 9.989 ± 0.037 9.978 9.981",
+        "sample": "peak-2",
+        "sigma": 9.978,
+        "sources": [
+          "src:zpk-arxiv-opal-zedometry-2000"
+        ],
+        "verified_at": "2026-12-22",
+        "year": "1995"
+      },
+      {
+        "confidence": "verified",
+        "energy": 91.2829,
+        "error": 0.097,
+        "id": "p24",
+        "locator": "arXiv:hep-ex/0012018, Table 8, 1995 peak (row: mean √s, rms, measured, corrected, fit)",
+        "note": "",
+        "quote": "91.2829 0.0578 30.559 ± 0.097 30.614 30.520",
+        "sample": "peak",
+        "sigma": 30.614,
+        "sources": [
+          "src:zpk-arxiv-opal-zedometry-2000"
+        ],
+        "verified_at": "2026-12-22",
+        "year": "1995"
+      },
+      {
+        "confidence": "verified",
+        "energy": 92.9715,
+        "error": 0.044,
+        "id": "p25",
+        "locator": "arXiv:hep-ex/0012018, Table 8, 1995 peak+2 (row: mean √s, rms, measured, corrected, fit)",
+        "note": "",
+        "quote": "92.9715 0.0581 14.282 ± 0.044 14.272 14.278",
+        "sample": "peak+2",
+        "sigma": 14.272,
+        "sources": [
+          "src:zpk-arxiv-opal-zedometry-2000"
+        ],
+        "verified_at": "2026-12-22",
+        "year": "1995"
+      }
+    ],
+    "what": "e+e− → hadrons, corrected for the spread of the beam energy; statistical errors"
+  },
+  "schema": "hep-atlas/0.2",
+  "slug": "z-peak",
+  "type": "z_peak_facts"
+}

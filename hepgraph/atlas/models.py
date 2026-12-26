@@ -3195,6 +3195,124 @@ def _near_far(record: dict) -> _Reader:
 
 
 # ---------------------------------------------------------------------------
+# Count the neutrino families from the Z peak (views/z-peak-model.js), A53
+# ---------------------------------------------------------------------------
+
+Z_PEAK_SLUG = 'z-peak'
+Z_PEAK_FACTS = {
+    'hadron_width': ('energy', ('MeV',)), 'lepton_width': ('energy', ('MeV',)),
+    'tau_correction': ('fraction', ('',)), 'inverse_alpha': ('fraction', ('',)),
+    'electron_mass': ('mass_energy', ('MeV/c^2',)), 'min_energy_fraction': ('fraction', ('',)),
+}
+Z_PEAK_CASE = {
+    'mass': ('energy', ('GeV',)), 'width': ('energy', ('GeV',)), 'peak': ('cross_section', ('nb',)),
+    'ratio': ('fraction', ('',)), 'nu_ratio': ('fraction', ('',)), 'published': ('count', ('',)),
+}
+Z_PEAK_ORDER = ['mass', 'width', 'peak', 'ratio']   # the rows of a case's correlation matrix
+
+
+def _is_z_peak(record: dict) -> bool:
+    return record.get('type') == 'z_peak_facts'
+
+
+def _quoted(value: float, quote: Any) -> bool:
+    """The number (or, for a small fraction, its mantissa `x 10^-3`) is one of the quote's
+    numbers, whole: 41.5 does not stand in `41.540`. Digits may be printed in groups of three."""
+    printed = {float(''.join(n.split())) for n in
+               re.findall(r'\d+\.\d{3}(?: \d{1,3}(?!\d|\.\d))+|\d+(?:\.\d+)?', _text(quote))}
+    forms = (value, value * 1000) if abs(value) < 0.01 else (value,)
+    return any(round(abs(v), 12) in printed for v in forms)
+
+
+def _positive_definite(rows: list) -> bool:
+    """Cholesky of the symmetric matrix given by its lower triangle."""
+    low = [[0.0] * len(rows) for _ in rows]
+    for i, row in enumerate(rows):
+        for j in range(i + 1):
+            rest = row[j] - sum(low[i][k] * low[j][k] for k in range(j))
+            if i != j:
+                low[i][j] = rest / low[j][j]
+            elif rest <= 0:
+                return False
+            else:
+                low[i][i] = math.sqrt(rest)
+    return True
+
+
+def _z_peak(record: dict) -> _Reader:
+    """The findings about `z-peak.json`, in a reader that reads no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    facts, cases, points = record.get('facts'), record.get('cases'), record.get('points')
+    formulae, comparisons = record.get('formulae'), record.get('comparisons')
+    rows = points.get('rows') if isinstance(points, dict) else None
+    if record.get('schema') != SCHEMA or record.get('slug') != Z_PEAK_SLUG \
+            or not isinstance(facts, dict) or set(facts) != set(Z_PEAK_FACTS) | {'hbar_c_squared'} \
+            or not isinstance(formulae, dict) or set(formulae) != {'count', 'shape', 'radiator'} \
+            or not isinstance(comparisons, dict) \
+            or not isinstance(cases, list) or not cases or not all(isinstance(c, dict) for c in cases) \
+            or record.get('default_case') not in [c.get('id') for c in cases] \
+            or not isinstance(rows, list) or not rows or not all(isinstance(p, dict) for p in rows):
+        reader.error('model-type', (), 'the Z peak file needs `schema`, `slug` "z-peak", `default_case` naming '
+                     'one of `cases`, `formulae`, `comparisons`, `points.rows` and `facts` '
+                     + ', '.join([*Z_PEAK_FACTS, 'hbar_c_squared']))
+        return reader
+
+    def quantity(node, tokens, dimension, units, *, position=False):
+        value = reader.value(node, tokens, dimension, units, position=position)
+        if value is None:
+            return
+        if not _quoted(value, node.get('quote')):
+            reader.error('model-quote', tokens, f'the quote does not print the value {value!r}')
+        if 'error' in node and not (_number(node['error']) and node['error'] > 0 and _quoted(node['error'], node.get('quote'))):
+            reader.error('model-quote', (*tokens, 'error'), 'an `error` is positive and printed in the quote')
+
+    for key, (dimension, units) in Z_PEAK_FACTS.items():
+        quantity(facts[key], ('facts', key), dimension, units, position=key == 'tau_correction')
+    hbar = facts['hbar_c_squared']
+    if reader.cited(hbar, ('facts', 'hbar_c_squared')) and not (
+            hbar.get('unit') == 'GeV^2 mbarn' and _number(hbar.get('value'))
+            and _quoted(hbar['value'], hbar.get('quote'))):
+        reader.error('model-dimension', ('facts', 'hbar_c_squared'), '(hbar c)^2 is in GeV^2 mbarn, as quoted')
+    for key, node in formulae.items():
+        reader.cited(node, ('formulae', key))
+    for key, node in comparisons.items():
+        tokens = ('comparisons', key)
+        if isinstance(node, dict):
+            quantity(node, tokens, str(node.get('dimension')), schema.UNITS.get(node.get('dimension'), ()))
+    seen = set()
+    for n, case in enumerate(cases):
+        tokens = ('cases', n)
+        if not _text(case.get('id')) or case['id'] in seen or not _text(case.get('label')):
+            reader.error('model-type', tokens, 'a case needs its own `id` and a `label`')
+        seen.add(case.get('id'))
+        for key, (dimension, units) in Z_PEAK_CASE.items():
+            quantity(case.get(key), (*tokens, key), dimension, units)
+            if isinstance(case.get(key), dict) and key != 'mass' and 'error' not in case[key]:
+                reader.error('model-type', (*tokens, key), 'needs the printed `error`')
+        matrix = case.get('correlations')
+        if not reader.cited(matrix, (*tokens, 'correlations')):
+            continue
+        table = matrix.get('rows')
+        if matrix.get('order') != Z_PEAK_ORDER or not isinstance(table, list) or len(table) != 4 \
+                or not all(isinstance(row, list) and len(row) == i + 1 and all(map(_number, row))
+                           and row[-1] == 1 and all(abs(r) < 1 for r in row[:-1])
+                           for i, row in enumerate(table)) or not _positive_definite(table):
+            reader.error('model-type', (*tokens, 'correlations'), 'the lower triangle of a positive definite '
+                         'correlation matrix in the order ' + ', '.join(Z_PEAK_ORDER))
+        elif not all(_quoted(r, matrix['quote']) for row in table for r in row[:-1]):
+            reader.error('model-quote', (*tokens, 'correlations'), 'every correlation is printed in the quote')
+    for n, point in enumerate(rows):
+        tokens = ('points', 'rows', n)
+        if not reader.cited(point, tokens):
+            continue
+        numbers = [point.get(k) for k in ('energy', 'sigma', 'error')]
+        if not all(_number(v) and v > 0 for v in numbers) or not all(_quoted(v, point['quote']) for v in numbers):
+            reader.error('model-quote', tokens, 'a point needs `energy`, `sigma` and `error`, positive and in its quote')
+    return reader
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -3315,6 +3433,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _fire_response(record, atlas.models)
     if _is_near_far(record):                                         # A57
         return _near_far(record)
+    if _is_z_peak(record):                                           # A53
+        return _z_peak(record)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -3376,6 +3496,7 @@ _AS_WRITTEN = (
     _is_fire_response,
     baseline_map.is_map,
     _is_near_far,
+    _is_z_peak,
 )
 
 

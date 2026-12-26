@@ -118,6 +118,9 @@ VIEW_PAGES = {
     'view/near-far': ('Measure theta-13 with a near and a far detector',
                       'Fit Daya Bay\u2019s 2012 counts for sin\u00b22\u03b8\u2081\u2083, switch the near detectors off, and change '
                       'the days of data and the uncertainties.'),
+    'view/z-peak': ('Count the neutrino families from the Z peak',
+                    'Change the height of the Z resonance measured at LEP and see the number of light neutrino '
+                    'species respond, with the published figures and their sources.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
     **{f'view/agree/{path}': (f'Do these measurements agree? {what}',  # the words of the plot's record, as registry.js

@@ -421,6 +421,7 @@ export async function getModel(slug) {
     'frontier', 'discovery-z', 'discovery-w', 'discovery-top', 'discovery-oscillation',
     'seminar-kits', 'baseline-map',
     'near-far',
+    'z-peak',
   ].includes(slug)
       || slug.startsWith('fire-') || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
@@ -518,6 +519,12 @@ export async function getBaselineMap() {
 export async function getNearFar() {
   if (!(await isBundleListed('models/near-far.json'))) throw new Error('this Atlas data has no near and far detector counts');
   return fetchJSON('models/near-far.json');
+}
+
+// ---- count the neutrino families (views/z-peak.js, A53): the Z peak's published figures
+export async function getZPeak() {
+  if (!(await isBundleListed('models/z-peak.json'))) throw new Error('this Atlas data has no Z peak to count from');
+  return fetchJSON('models/z-peak.json');
 }
 
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------

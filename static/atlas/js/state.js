@@ -301,6 +301,25 @@ function writeNearFar(params, view) {
   }
 }
 
+// ---- count the neutrino families (views/z-peak.js): `zp1` the published case, `zp2` the peak
+// cross-section in nb, `zp3` the hadronic over leptonic ratio, `zp4` the species of the drawn
+// curve. Only what was changed; the view keeps each in its range.
+const onZPeak = (entity) => entity?.type === 'view' && /^z-peak\/?$/.test(entity.slug);
+const ZPEAK_PARAMS = [['zp1', 'case'], ['zp2', 'sigma'], ['zp3', 'ratio'], ['zp4', 'nu']];
+function parseZPeak(params) {
+  const out = {};
+  for (const [param, key] of ZPEAK_PARAMS) {
+    const text = params.get(param);
+    if (text === null) continue;
+    if (key === 'case') { if (/^[a-z0-9]{1,16}$/.test(text)) out.case = text; }
+    else if (/^\d{1,3}(\.\d{1,4})?$/.test(text)) out[key] = Number(text);
+  }
+  return Object.keys(out).length ? out : null;
+}
+function writeZPeak(params, view) {
+  for (const [param, key] of ZPEAK_PARAMS) if (view?.[key] != null) params.set(param, String(view[key]));
+}
+
 const subscribers = new Set();
 let current = null;
 
@@ -356,6 +375,7 @@ function parseSearch(search) {
     kit: parseKit(params),
     baseline: parseBaseline(params),
     nearFar: parseNearFar(params),
+    zPeak: parseZPeak(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -530,6 +550,7 @@ function buildURL(state) {
   if (onFrontier(state.entity)) writeFrontier(params, state.frontier);
   if (onBaseline(state.entity)) writeBaseline(params, state.baseline);
   if (onNearFar(state.entity)) writeNearFar(params, state.nearFar);
+  if (onZPeak(state.entity)) writeZPeak(params, state.zPeak);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -598,6 +619,7 @@ export function navigate(patch, { replace = false } = {}) {
   if ('entity' in patch && !('discovery' in patch) && previousEntity?.slug !== current.entity?.slug) current.discovery = null;
   if (!onBaseline(current.entity)) current.baseline = null;
   if (!onNearFar(current.entity)) current.nearFar = null;
+  if (!onZPeak(current.entity)) current.zPeak = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   if ('entity' in patch && !('kit' in patch) && previousEntity?.slug !== current.entity?.slug) current.kit = null;
@@ -686,6 +708,7 @@ export function patchFromLink(href) {
     ['nx1', 'frontier'], ['nx2', 'frontier'], ['nx3', 'frontier'], ['kt1', 'kit'], ['kt2', 'kit'],
     ['le1', 'baseline'], ['le2', 'baseline'], ['le3', 'baseline'], ['le4', 'baseline'], ['le5', 'baseline'],
     ['nf1', 'nearFar'], ['nf2', 'nearFar'], ['nf3', 'nearFar'], ['nf4', 'nearFar'], ['nf5', 'nearFar'], ['nf6', 'nearFar'],
+    ['zp1', 'zPeak'], ['zp2', 'zPeak'], ['zp3', 'zPeak'], ['zp4', 'zPeak'],
   ];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;

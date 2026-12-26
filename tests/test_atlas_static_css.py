@@ -23,6 +23,7 @@ STYLESHEETS = [
     ROOT / "static" / "atlas" / "export.css",
     ROOT / "static" / "atlas" / "classroom.css",
     ROOT / "static" / "atlas" / "bend.css",
+    ROOT / "static" / "atlas" / "z-peak.css",
 ]
 
 

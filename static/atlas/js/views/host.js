@@ -141,6 +141,7 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
       frontier: state.frontier,
       baseline: state.baseline,
       nearFar: state.nearFar,
+      zPeak: state.zPeak,
       atlas,
       index,
       loader,
