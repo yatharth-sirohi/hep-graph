@@ -106,6 +106,51 @@ const READY = '#hm-table tbody tr';
     assert.equal(await page.locator('#hm-verdict').getAttribute('data-published'), 'kamland_zen');
   });
 
+  await record('sliders: an arrow key moves every step, and the published limit is one of them', async (open) => {
+    const page = await open();
+    const press = async (id, key, times) => {
+      await page.locator(id).focus();
+      const seen = [Number(await value(page, id))];
+      for (let i = 0; i < times; i += 1) { await page.keyboard.press(key); seen.push(Number(await value(page, id))); }
+      return seen.map((v) => v - seen[0]);
+    };
+    assert.deepEqual(await press('#hm-life', 'ArrowLeft', 2), [0, -1, -2]);
+    assert.deepEqual(await press('#hm-life', 'ArrowRight', 2), [0, 1, 2]);
+    assert.equal(await value(page, '#hm-life-box'), '3.8e+26');
+    assert.equal(await page.locator('#hm-verdict').getAttribute('data-published'), 'kamland_zen');
+    await page.locator('#hm-life').press('Home');
+    assert.deepEqual(await press('#hm-life', 'ArrowRight', 5), [0, 1, 2, 3, 4, 5]);
+    await page.locator('#hm-light').press('Home');
+    assert.deepEqual(await press('#hm-light', 'ArrowRight', 5), [0, 1, 2, 3, 4, 5]);
+  });
+
+  await record('a typed number beyond its range: the box shows the value in use', async (open) => {
+    const page = await open();
+    await page.locator('#hm-life-box').fill('1e35');
+    await page.locator('#hm-life-box').press('Enter');
+    assert.equal(await value(page, '#hm-life-box'), '1e+29');
+    await page.locator('#hm-nme').selectOption('typed');
+    await page.locator('#hm-nme-box').fill('20');
+    await page.locator('#hm-nme-box').press('Enter');
+    assert.equal(await value(page, '#hm-nme-box'), '8');
+    await page.locator('#hm-nme-box').fill('');
+    await page.locator('#hm-nme-box').press('Tab');
+    assert.equal(await value(page, '#hm-nme-box'), '8');
+  });
+
+  await record('each dot is the chosen calculation for that isotope: the same number as in the table', async (open) => {
+    for (const [q, key] of [['', 'vaquero-2013'], ['?hm1=te130_1e28&hm2=song-2017&hm3=1', 'song-2017']]) {
+      const page = await open(q);
+      const cells = await page.locator(`#hm-by-calculation tr[data-row="${key}"] td`).allInnerTexts();
+      const dots = await page.locator('[data-dot]:not([data-dot="yours"])').evaluateAll((els) => els.map((el) => el.dataset.mass));
+      assert.deepEqual(dots, cells.slice(0, 5));
+      if (!q) assert.equal(dots[0], '87.5'); // GERDA, M = 5.55: by hand
+      assert.equal(await page.locator('[data-dot="yours"]').getAttribute('data-mass'), (await text(page, '#hm-mass')).replace(' meV', ''));
+    }
+    const page = await open('?hm2=2'); // a typed number says nothing about other nuclei
+    assert.deepEqual(await page.locator('[data-dot]').evaluateAll((els) => els.map((el) => el.dataset.dot)), ['yours']);
+  });
+
   await record('a typed matrix element', async (open) => {
     const page = await open();
     await page.locator('#hm-nme').selectOption('typed');
@@ -144,7 +189,9 @@ const READY = '#hm-table tbody tr';
     const cite = await take('#hm-cite');
     const count = (cite.match(/^\[\d+\] /gm) || []).length;
     assert.ok(count >= 8);
-    assert.equal(((await take('#hm-bib')).match(/^@/gm) || []).length, count);
+    const bib = await take('#hm-bib');
+    assert.equal((bib.match(/^@/gm) || []).length, count);
+    assert.doesNotMatch(bib, /null|undefined/); // a source without a date gets no year
   });
 
   await record('phone: one column, controls big enough, nothing sticks out', async (open) => {

@@ -178,7 +178,11 @@ test('download rows: inputs, outputs and every published value with source and q
   assert.equal(of('output').find((r) => r.name === 'effective mass, upper limit').value, m.compute(d, m.defaults(d)).mass);
   assert.equal(of('output').filter((r) => r.name.startsWith('effective mass, ') && r.name.includes('(M = ')).length, 16);
   close(of('output').find((r) => r.name === 'limit of ge76 under Song et al. 2017').value, 80.43, 0.01);
-  for (const r of of('published')) assert.ok(r.source_id && r.quote && r.locator && r.value !== undefined, r.name);
+  assert.equal(of('output').find((r) => r.name === 'limit of xe136 under Fang et al. 2018').value, '114.224 to 121.427');
+  for (const r of of('published')) assert.ok(r.source_id && r.quote && r.locator && r.value !== undefined && r.value !== '', r.name);
+  // LEGEND-200's plan: the row beside the quote of its inputs holds the inputs, not the result
+  const plan = of('published').filter((r) => r.name.startsWith('LEGEND-200 planned'));
+  assert.deepEqual(plan.map((r) => [r.value, r.unit]), [[1e27, 'yr'], ['2.66 to 6.04', ''], ['34 to 78', 'meV']]);
   // every quote in the data file that the page uses is among the rows
   const quotes = new Set(of('published').map((r) => r.quote));
   const walk = (n) => {

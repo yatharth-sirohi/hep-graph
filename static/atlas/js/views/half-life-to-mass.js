@@ -51,9 +51,10 @@ const years = (t) => {
 };
 const span = (low, high) => (three(low) === three(high) ? meV(low) : `${three(low)}\u2013${meV(high)}`);
 
-// The two logarithmic sliders: hundredths of a power of ten.
+// The two logarithmic sliders: hundredths of a power of ten. Three digits, so that every step keeps
+// a value of its own (two would round some steps back to the one before, and an arrow key would stick).
 const toStep = (x) => Math.round(100 * Math.log10(x));
-const fromStep = (n, digits) => Number((10 ** (n / 100)).toPrecision(digits));
+const fromStep = (n) => Number((10 ** (n / 100)).toPrecision(3));
 
 export async function mount(ctx) {
   const { host, loader } = ctx;
@@ -120,15 +121,20 @@ export async function mount(ctx) {
     // A new isotope brings its own published limit; the calculation is kept where it covers it.
     change({ hm1: isotope.value }, true);
   });
-  lifeRange.addEventListener('input', () => change({ hm1: `${inputs.isotope}_${fromStep(Number(lifeRange.value), 2)}` }));
+  lifeRange.addEventListener('input', () => {
+    // The step a published limit falls in is that limit itself, not a neighbour of it.
+    const step = Number(lifeRange.value);
+    const known = isotopeOf(data, inputs.isotope).limit?.value;
+    change({ hm1: `${inputs.isotope}_${known && toStep(known) === step ? known : fromStep(step)}` });
+  });
   lifeBox.addEventListener('change', () => change({ hm1: lifeBox.value === '' ? inputs.isotope : `${inputs.isotope}_${Number(lifeBox.value)}` }, true));
   nmeSelect.addEventListener('change', () => {
     typedMass = nmeSelect.value === 'typed';
     change({ hm2: typedMass ? String(chosenElement(data, inputs).value) : nmeSelect.value }, true);
   });
-  nmeBox.addEventListener('change', () => { if (nmeBox.value !== '') change({ hm2: nmeBox.value }, true); });
+  nmeBox.addEventListener('change', () => change(nmeBox.value === '' ? {} : { hm2: nmeBox.value }, true));
   gaRange.addEventListener('input', () => change({ hm3: gaRange.value }));
-  lightRange.addEventListener('input', () => change({ hm4: String(fromStep(Number(lightRange.value), 3)) }));
+  lightRange.addEventListener('input', () => change({ hm4: String(fromStep(Number(lightRange.value))) }));
 
   const reset = button('hm-reset', 'Published case', () => {
     typedMass = false;
@@ -172,8 +178,8 @@ export async function mount(ctx) {
     const svg = s('svg', { class: 'hm-svg', viewBox: `0 0 ${width} ${H}`, role: 'img', 'aria-labelledby': `hm-t-${id} hm-d-${id}`, 'data-export-figure': '', id: `hm-${id}` });
     return { svg, title, desc, width, figure: h('figure', { class: `hm-figure hm-figure-${id}` }, [svg, h('figcaption', {}, caption)]) };
   }
-  const bandFigure = figure('plane', 440, 'Solid teal: inverted ordering. Dashed periwinkle: normal ordering. Darker: best-fit oscillation values; paler: their 3\u03c3 ranges. The unknown Majorana phases fill each region. Amber: your limit (line) and its spread over the published calculations (strip).');
-  const limitFigure = figure('limits', 400, 'Published half-life limits, and yours, as limits on the same mass. Each bar runs over the published calculations for that isotope; the dot is your chosen calculation, where it covers the isotope. Lower is stronger. The limits are not all quoted the same way (90% confidence or credible interval).');
+  const bandFigure = figure('plane', 440, 'Solid teal: inverted ordering. Dashed periwinkle: normal ordering. Darker: best-fit oscillation values; paler: their 3\u03c3 ranges. The unknown Majorana phases fill each region; where it reaches the bottom they can cancel, down to zero. Amber: your limit (line) and its spread over the published calculations (strip).');
+  const limitFigure = figure('limits', 400, 'Published half-life limits, and yours, as limits on the same mass. Each bar runs over the published calculations for that isotope; the dot is your chosen calculation, where it covers the isotope. Lower is stronger. The limits are not all quoted the same way (90% confidence or credible interval). Anything beyond the axis is drawn at its edge.');
 
   const axis = (fig) => [
     ...[1, 10, 100, 1000].flatMap((m) => [s('line', { class: 'hm-grid', x1: LEFT, x2: fig.width - 6, y1: y(m), y2: y(m) }),
@@ -199,9 +205,9 @@ export async function mount(ctx) {
         s('path', { class: `hm-region hm-${o} hm-wide`, d: area(regions[o].wide), 'data-region': o }),
         s('path', { class: `hm-region hm-${o} hm-best`, d: area(regions[o].best) })]),
       s('text', { class: 'hm-name hm-IO-text', x: x(0.13), y: y(regions.IO.wide[0].max) - 8 }, 'inverted'),
-      s('text', { class: 'hm-name hm-NO-text', x: x(0.13), y: y(regions.NO.wide[0].min) + 20 }, 'normal'),
+      s('text', { class: 'hm-name hm-NO-text', x: x(0.13), y: y(regions.NO.wide[0].max) - 8 }, 'normal'),
       s('line', { class: 'hm-limit', x1: LEFT, x2: right, y1: limitY, y2: limitY }),
-      s('text', { class: 'hm-name hm-limit-text', x: LEFT + 6, y: Math.max(TOP + 14, limitY - 7) }, `your limit ${meV(out.mass)}${off}`),
+      s('text', { class: 'hm-name hm-limit-text', x: right - 6, 'text-anchor': 'end', y: Math.max(TOP + 14, limitY - 7) }, `your limit ${meV(out.mass)}${off}`),
       s('line', { class: 'hm-mark', x1: at, x2: at, y1: TOP, y2: BOTTOM }),
       ...Object.keys(ORDERINGS).flatMap((o) => {
         const b = out.orderings[o].best;
@@ -219,9 +225,9 @@ export async function mount(ctx) {
     const step = (right - LEFT) / columns.length;
     const dotFor = (c) => {
       if (c.yours) return out.mass;
+      // The same calculation's value for that nucleus. A typed number says nothing about other nuclei.
       const match = chosen && calculations(data, c.isotope).find((r) => r.key === chosen.key);
-      if (!match && chosen) return null;
-      return effectiveMass(data, c.isotope, c.halfLife, chosen ? chosen.value : out.nme.value, inputs.gA);
+      return match ? effectiveMass(data, c.isotope, c.halfLife, match.value, inputs.gA) : null;
     };
     const floor = out.floor;
     limitFigure.title.textContent = 'Published limits on the effective mass, side by side';
@@ -231,11 +237,10 @@ export async function mount(ctx) {
       s('text', { class: 'hm-name hm-IO-text', x: LEFT + 4, y: y(floor) + 18 }, `inverted-ordering floor ${meV(floor)}`),
       ...columns.flatMap((c, i) => {
         const mid = LEFT + step * (i + 0.5);
-        // A typed number says nothing about other nuclei: no dot on their bars.
-        const dot = c.yours || chosen ? dotFor(c) : null;
+        const dot = dotFor(c);
         return [
           s('rect', { class: `hm-bar${c.yours ? ' hm-yours' : ''}`, x: mid - 11, y: y(c.high), width: 22, height: Math.max(2, y(c.low) - y(c.high)), 'data-limit': c.yours ? 'yours' : c.isotope }),
-          dot === null ? null : s('circle', { class: 'hm-bardot', cx: mid, cy: y(dot), r: 5 }),
+          dot === null ? null : s('circle', { class: 'hm-bardot', cx: mid, cy: y(dot), r: 5, 'data-dot': c.yours ? 'yours' : c.isotope, 'data-mass': three(dot) }),
           s('text', { class: 'hm-tick', x: mid, y: BOTTOM + 18, 'text-anchor': 'middle' }, isotopeOf(data, c.isotope).label),
           s('text', { class: 'hm-small', x: mid, y: BOTTOM + 34 + (i % 2) * 15, 'text-anchor': 'middle' }, c.name),
         ];
@@ -256,15 +261,16 @@ export async function mount(ctx) {
   const ORDER_HEADS = ['Ordering', 'Allowed at best fit', 'Allowed at 3\u03c3', 'Sum of the three masses', 'Beta-decay mass', 'Largest lightest mass your limit allows (best fit; 3\u03c3)'];
   const orderTable = scroll('hm-orderings', 'At your lightest mass', ORDER_HEADS, orderBody);
   const limited = data.isotopes.filter((i) => i.limit);
+  const BY_HEADS = ['Calculation', ...limited.map((i) => `${i.limit.label.split(',')[0].split(' (')[0]}, ${i.label}`), 'Strongest'];
   const byBody = h('tbody', {});
   const byTable = scroll('hm-by-calculation', 'Which published limit is strongest? One calculation at a time (meV)',
-    ['Calculation', ...limited.map((i) => `${i.limit.label.split(',')[0].split(' (')[0]}, ${i.label}`), 'Strongest'], byBody);
+    BY_HEADS, byBody);
   const probes = data.other_probes;
   const probeNote = h('p', { class: 'hm-small-print' }, [
     'For comparison, from other methods: beta-decay mass ', cited(probes.beta_decay, `${probes.beta_decay.display} (${probes.beta_decay.label}, ${probes.beta_decay.level})`),
     '; sum of masses ', cited(probes.cosmology_planck, `${probes.cosmology_planck.display} (${probes.cosmology_planck.label}, ${probes.cosmology_planck.level})`),
     ' and ', cited(probes.cosmology_desi, `${probes.cosmology_desi.display} (${probes.cosmology_desi.label}, ${probes.cosmology_desi.level})`),
-    '. The 3\u03c3 region varies each oscillation value over its own range and ignores how they are correlated, so it is a little wide.']);
+    ' (both read through the standard model of cosmology). The 3\u03c3 region varies each oscillation value over its own range and ignores how they are correlated, so it is a little wide.']);
 
   const row = (heads, cells, attrs = {}) => h('tr', attrs, [h('th', { scope: 'row' }, cells[0]),
     ...cells.slice(1).map((v, c) => h('td', { 'data-label': heads[c + 1] }, v))]);
@@ -281,11 +287,10 @@ export async function mount(ctx) {
       return row(ORDER_HEADS, [words, span(b.best.min, b.best.max), span(b.wide.min, b.wide.max), meV(b.sum), meV(b.beta),
         `${allowed(out.lightestAllowed[o].best, out.mass)}; ${allowed(out.lightestAllowed[o].wide, out.mass)}`], { 'data-row': o });
     }));
-    const heads = ['Calculation', ...limited.map((i) => i.id), 'Strongest'];
     byBody.replaceChildren(...compareByCalculation(data, inputs.gA).map((c) => {
       const have = limited.filter((i) => c.masses[i.id]);
       const best = have.reduce((a, i) => (c.masses[i.id].high < c.masses[a.id].high ? i : a));
-      return row(heads, [c.label, ...limited.map((i) => {
+      return row(BY_HEADS, [c.label, ...limited.map((i) => {
         const m = c.masses[i.id];
         if (!m) return 'not calculated';
         const words = three(m.low) === three(m.high) ? three(m.low) : `${three(m.low)}\u2013${three(m.high)}`;
@@ -318,7 +323,7 @@ export async function mount(ctx) {
     const published = node.limit && node.limit.value === inputs.halfLife;
     verdictWords();
     answer.replaceChildren('With your matrix element (M = ', String(out.nme.value), '), the effective mass is below ',
-      h('strong', { id: 'hm-mass' }, meV(out.mass)), '. Over every published calculation for ', node.label, ': below ',
+      h('strong', { id: 'hm-mass' }, meV(out.mass)), `. Over the ${out.table.length} published values used here for `, node.label, ': below ',
       h('span', { id: 'hm-span' }, span(out.span.low, out.span.high)), '.');
     reach.replaceChildren(out.mass <= out.floor
       ? `This reaches below ${meV(out.floor)}, the floor of the inverted ordering: with this M, that whole ordering would be ruled out (at best-fit values).`
@@ -336,10 +341,11 @@ export async function mount(ctx) {
     const typed = typeof inputs.nme === 'number';
     nmeSelect.value = typed || typedMass ? 'typed' : inputs.nme;
     nmeBox.hidden = !typed;
-    if (document.activeElement !== nmeBox) nmeBox.value = String(out.nme.value);
+    // The boxes always show the value in use: one typed beyond its range is brought to the end.
+    nmeBox.value = String(out.nme.value);
     lifeRange.value = String(toStep(inputs.halfLife));
     lifeRange.setAttribute('aria-valuetext', years(inputs.halfLife));
-    if (document.activeElement !== lifeBox) lifeBox.value = String(inputs.halfLife);
+    lifeBox.value = String(inputs.halfLife);
     lifeOut.textContent = `${years(inputs.halfLife)}${published ? ` (${node.limit.label.split(',')[0]}, ${node.limit.level})` : ''}`;
     gaRange.value = String(inputs.gA);
     gaOut.textContent = String(inputs.gA);
@@ -381,7 +387,7 @@ export async function mount(ctx) {
     const made = citationFor({ type: 'document', id, name: src.title, date: src.date, reference: src.reference });
     if (made.ok) return made.text.trim();
     // Neither a DOI nor an arXiv number on file: cited by its address.
-    return `@misc{${id.replace(/^src:/, '')},\n  title = {{${src.title}}},\n  howpublished = {${src.publisher}},\n  year = {${String(src.date).slice(0, 4)}},\n  url = {${src.url}}\n}`;
+    return `@misc{${id.replace(/^src:/, '')},\n  title = {{${src.title}}},\n  howpublished = {${src.publisher}},\n${src.date ? `  year = {${String(src.date).slice(0, 4)}},\n` : ''}  url = {${src.url}}\n}`;
   }).join('\n\n')}\n`;
   const csv = () => buildCsv({
     preamble: [`HEP Atlas: ${TITLE}`, `Link: ${where()}`, `Data version: ${data.version}`, `Accessed: ${accessDate()}`,

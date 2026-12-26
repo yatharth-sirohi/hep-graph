@@ -295,13 +295,13 @@ export function downloadRows(data, inputs) {
 
   for (const c of compareByCalculation(data, inputs.gA)) {
     for (const [id, x] of Object.entries(c.masses)) {
-      output(`limit of ${id} under ${c.label}`, x.low === x.high ? x.low : `${x.low} to ${x.high}`, 'meV');
+      output(`limit of ${id} under ${c.label}`, x.low === x.high ? x.low : `${Number(x.low.toPrecision(6))} to ${Number(x.high.toPrecision(6))}`, 'meV');
     }
   }
 
   published('electron mass', data.electron_mass);
   published('axial coupling gA, published', data.axial_coupling);
-  published('convention: gA kept out of the phase-space factor', data.convention, '');
+  published('convention: gA kept out of the phase-space factor', data.convention, 'G gA^4, not G');
   published(`phase-space factor, ${inputs.isotope}`, isotope.phase_space);
   for (const c of isotope.matrix_elements) published(`matrix element, ${c.label}, ${inputs.isotope}`, c, c.values.join(', '));
   // Every limit drawn needs its own phase-space factor and matrix elements.
@@ -318,7 +318,9 @@ export function downloadRows(data, inputs) {
   published('KamLAND-Zen effective mass range', c.kamland_zen, `${c.kamland_zen.low} to ${c.kamland_zen.high}`);
   published('KamLAND-Zen Table II masses', c.kamland_zen_rows, c.kamland_zen_rows.rows.flatMap((r) => r.masses).join(', '));
   published('KamLAND-Zen lightest-mass limit', c.kamland_zen_lightest, `${c.kamland_zen_lightest.low} to ${c.kamland_zen_lightest.high}`);
-  published('LEGEND-200 planned sensitivity, inputs', c.legend_200_plan, `${c.legend_200_plan.low} to ${c.legend_200_plan.high}`);
+  published('LEGEND-200 planned sensitivity, half-life', c.legend_200_plan, c.legend_200_plan.half_life, 'yr');
+  published('LEGEND-200 planned sensitivity, matrix elements (used here for GERDA too)', c.legend_200_plan,
+    `${c.legend_200_plan.matrix_low} to ${c.legend_200_plan.matrix_high}`, '');
   published('LEGEND-200 planned sensitivity, printed result', { ...c.legend_200_plan, quote: c.legend_200_plan.result_quote },
     `${c.legend_200_plan.low} to ${c.legend_200_plan.high}`);
   published('GERDA effective mass range', c.gerda, `${c.gerda.low} to ${c.gerda.high}`);
