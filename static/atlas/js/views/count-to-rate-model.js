@@ -423,16 +423,19 @@ export function warnings({ observed, background, sigma, method }) {
   return out;
 }
 
-/** CSV rows for the published marks of the plot's panel, as the plot's bundle gives them. */
-export function plotRows(panel, papers) {
-  return panel.points.filter((p) => p.draw !== false && p.series !== 'prediction').map((p) => {
+/** Rows for the published marks of the plot's panel, as the plot's bundle gives them; `bars` adds
+ * a row for each end of an error bar (the CSV). */
+export function plotRows(panel, papers, bars = false) {
+  return panel.points.filter((p) => p.draw !== false && p.series !== 'prediction').flatMap((p) => {
     const paper = papers?.[p.from]?.paper || {};
-    return {
+    const row = {
       what: 'published mark on the plot', name: `${papers?.[p.from]?.label || p.from} (${p.kind === 'limit' ? 'upper limit' : 'value'})`,
       value: p.value, unit: p.unit === '10^-11' ? '10^-11 branching ratio' : 'branching ratio', source: p.sources[0],
       paper: [paper.title, paper.journal, paper.arxiv && `arXiv:${paper.arxiv}`].filter(Boolean).join(', ') || p.sources[0],
       where: p.locator, quote: p.quote,
     };
+    if (!bars || !p.bar) return [row];
+    return [row, ...['lower', 'upper'].map((end, i) => ({ ...row, name: `${row.name}: ${end} end of the error bar`, value: p.bar[i] }))];
   });
 }
 
@@ -455,6 +458,7 @@ export function downloadRows(data, inputs) {
   add('input', 'single event sensitivity', inputs.ses, 'branching ratio per event');
   add('input', 'method', METHOD_NAMES[inputs.method]);
   add('input', 'confidence level', inputs.cl);
+  add('input', 'background uncertainty of the published case (mean of its two sides)', caseSigma(row), 'events');
   for (const method of METHODS) {
     const r = out.methods[method];
     add('output', `${METHOD_NAMES[method]}: kind`, r.kind);
@@ -479,8 +483,8 @@ export function downloadRows(data, inputs) {
   for (const [name, node] of Object.entries(row.facts)) add('published input', name, node.value, node.unit, node);
   for (const [name, node] of Object.entries(row.published)) add('published result', name, node.value, node.unit, node);
   for (const p of row.predictions) {
-    add('prediction', p.label, p.value.value, '', p.value);
-    add('prediction', `${p.label}: uncertainty`, p.uncertainty.value, '', p.uncertainty);
+    add('prediction', p.label, p.value.value, p.value.unit, p.value);
+    add('prediction', `${p.label}: uncertainty`, p.uncertainty.value, p.uncertainty.unit, p.uncertainty);
   }
   for (const [name, node] of Object.entries({ 'paper\'s method': row.how, ...data.methods })) {
     add('method', name, node.what, '', node);

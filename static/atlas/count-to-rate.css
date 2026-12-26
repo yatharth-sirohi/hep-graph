@@ -3,7 +3,7 @@
 .cr-page { display: flex; flex-direction: column; gap: var(--space-3); max-width: 1200px; }
 .cr-page p { margin: 0; max-width: 80ch; }
 .cr-page h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
-.cr-top { display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); grid-template-areas: "controls headline" "controls figures"; grid-template-rows: auto 1fr; gap: var(--space-3); align-items: start; }
+.cr-top { display: grid; grid-template-columns: minmax(280px, 400px) minmax(0, 1fr); grid-template-areas: "controls headline" "controls figures"; grid-template-rows: auto 1fr; gap: var(--space-3); align-items: start; }
 .cr-headline { grid-area: headline; border-left: 3px solid var(--teal); padding-left: var(--space-3); display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
 .cr-controls { grid-area: controls; border: 1px solid var(--line-strong); border-radius: var(--radius); padding: var(--space-1) var(--space-3) var(--space-3); margin: 0; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2); }
 .cr-figures { grid-area: figures; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-3); min-width: 0; }
@@ -16,7 +16,6 @@
 .cr-control label { font-size: var(--text-sm); color: var(--muted); }
 .cr-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-width: 0; }
 .cr-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); align-items: end; }
-.cr-pair-method { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
 .cr-row input[type="range"] { flex: 1 1 100%; min-width: 0; min-height: 44px; }
 .cr-row output { min-width: 6.5em; }
 .cr-page select, .cr-page input[type="number"] { min-height: 44px; min-width: 0; max-width: 100%; padding: 0 var(--space-2); background: var(--panel); color: var(--ink-on-panel, inherit); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font: inherit; }

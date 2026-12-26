@@ -77,7 +77,7 @@ const ROUTE = '/atlas/view/count-to-rate';
     assert.equal(await text(page, '#cr-result'), NA62);
     assert.doesNotMatch(await text(page, '.cr-page'), /\[object|undefined|NaN/);
     assert.equal(await page.locator('output[for="cr-observed"]').innerText(), '20 events');
-    assert.match(await text(page, '#cr-published'), /Published, from the same inputs: \(10\.6 \+4\.0 \u22123\.4 \(stat\) \u00b1 0\.9 \(syst\)\).*68\.27% CL.*NA62/);
+    assert.match(await text(page, '#cr-published'), /Published, from the same inputs: \(10\.6 \+4\.0 \u22123\.4 \(stat\) \u00b1 0\.9 \(syst\)\).*68% CL.*NA62/);
     assert.match(await text(page, '#cr-simpler'), /One total count; the paper fits nine categories/);
     assert.match(await text(page, '#cr-badge'), /one total count/);
     assert.match(await text(page, '#cr-significance'), /3\.6\u03c3 \(3\.9\u03c3 if.*quotes 3\.4\u03c3/);
@@ -153,7 +153,16 @@ const ROUTE = '/atlas/view/count-to-rate';
     assert.equal(await few.locator('[data-caution="likelihood-few"]').count(), 1);
     const low = await open('?cr2=2&cr3=7,0.9&cr5=fc,0.9');
     assert.match(await text(low, '[data-caution="fc-background"]'), /not from a better experiment/);
+    const none = await open('?cr2=60&cr3=0,0&cr4=1e-8&cr5=fc,0.99');
+    assert.match(await text(none, '#cr-significance'), /no finite significance/);
+    assert.match(await text(none, '#cr-split'), /\u00b10\.9 \u00d7 10\u207b\u00b9\u00b9, beside \+4\.0 \u22123\.4 statistical/); // the paper's, in the paper's units
+    assert.match(await text(none, '#cr-first'), /1 event is/);
+    assert.match(await none.locator('#cr-svg-plot').textContent(), /10\u207b\u00b9\u00b9/); // steps of ten in branching ratio itself
+    const slight = await open('?cr2=8&cr3=7.9,1');
+    assert.match(await text(slight, '#cr-significance'), /no excess worth/);
     const na = await open();
+    assert.match(await na.locator('#cr-svg-plot').textContent(), /branching ratio, 10\u207b\u00b9\u00b9/);
+    assert.match(await text(na, '.cr-left'), /NA62\u2019s \+1\.05 \u22120\.82 becomes 0\.935; KOTO.*0\.0812/);
     assert.equal(await na.locator('[data-caution]').count(), 0);
   });
 
@@ -182,6 +191,9 @@ const ROUTE = '/atlas/view/count-to-rate';
     assert.equal(lines.filter((l) => l.startsWith('likelihood curve,')).length, 101);
     assert.equal(lines.filter((l) => l.startsWith('published input,')).length, 7);
     assert.ok(lines.filter((l) => l.startsWith('published mark on the plot,')).length >= 5);
+    // the error bars drawn are in the file too, and a published value never lacks its unit
+    assert.ok(lines.some((l) => /^published mark on the plot,"BNL E787, first event \(1997\) \(value\): upper end of the error bar",139,/.test(l)));
+    assert.ok(lines.filter((l) => l.startsWith('prediction,')).every((l) => /,branching ratio,src:/.test(l)));
     for (const l of lines.filter((x) => /^(published|prediction|method)/.test(x))) assert.match(l, /,src:[a-z0-9-]+,/);
     const cite = await take('#cr-cite');
     assert.match(cite, /Values from:\n\[1\] /);

@@ -8,7 +8,7 @@ import * as state from '../state.js';
 import { buildCsv, accessDate, downloadFile } from '../research/files.js';
 import { citationFor } from '../research/bibtex.js';
 import {
-  METHODS, METHOD_NAMES, addressOf, caseOf, compute, defaults, downloadRows, inputsFrom, likelihoodCurve,
+  METHODS, METHOD_NAMES, addressOf, caseOf, caseSigma, compute, defaults, downloadRows, inputsFrom, likelihoodCurve,
   devianceLevel, plotRows, publishedText, resultText, tenTo, exponentFor, warnings,
 } from './count-to-rate-model.js';
 
@@ -42,7 +42,7 @@ function styles() {
 const num = (x, figures = 3) => String(Number(x.toPrecision(figures)));
 const percent = (cl) => `${num(100 * cl, 4)}%`;
 const events = (x) => x.toFixed(x < 10 ? 2 : 1);
-const decayText = (ascii) => ascii.replace('K+', 'K\u207a').replace('KL', 'K\u2097').replace('->', '\u2192')
+const decayText = (ascii) => ascii.replace('K+', 'K\u207a').replace('KL', 'K\u029f').replace('->', '\u2192')
   .replace('pi+', '\u03c0\u207a').replace('pi0', '\u03c0\u2070').replace('nu nubar', '\u03bd\u03bd\u0304');
 const toStep = (ses) => Math.round((1000 * Math.log(ses / SES_MIN)) / Math.log(SES_MAX / SES_MIN));
 const fromStep = (n) => Number((SES_MIN * (SES_MAX / SES_MIN) ** (n / 1000)).toPrecision(3));
@@ -55,6 +55,17 @@ function linearTicks(max, about = 4) {
   const base = 10 ** Math.floor(Math.log10(raw));
   const step = [1, 2, 5, 10].map((m) => m * base).find((m) => m >= raw);
   return Array.from({ length: Math.floor(max / step + 1e-9) + 1 }, (_, i) => Number((i * step).toPrecision(6)));
+}
+
+/** Where the starting background uncertainties come from, in the papers' own numbers. */
+function sigmaNote(data) {
+  const each = data.cases.map((c) => {
+    const f = c.facts;
+    const printed = f.background_up ? `+${f.background_up.as_written} \u2212${f.background_down.as_written}`
+      : `\u00b1${f.background_stat.as_written} (stat) and +${f.background_syst_up.as_written} \u2212${f.background_syst_down.as_written} (syst), added in quadrature,`;
+    return `${c.short}\u2019s ${printed} becomes ${num(caseSigma(c))}`;
+  });
+  return `Its width starts as the mean of the two sides: ${each.join('; ')}.`;
 }
 
 export async function mount(ctx) {
@@ -132,8 +143,8 @@ export async function mount(ctx) {
     labelled('Events seen', obsRange, [obsBox, obsOut]),
     h('div', { class: 'cr-pair' }, [labelled('Expected background (events)', bBox), labelled('Its uncertainty (events)', sigmaBox)]),
     labelled('Single event sensitivity: the branching ratio one event stands for', sesRange, [sesBox, sesOut]),
-    h('div', { class: 'cr-pair cr-pair-method' }, [labelled('Method', methodSelect), labelled('Confidence level (%)', clBox)]),
-    h('div', { class: 'cr-row' }, [reset]),
+    labelled('Method', methodSelect),
+    h('div', { class: 'cr-pair' }, [labelled('Confidence level (%)', clBox), reset]),
   ]);
 
   // ------------------------------------------------------------------ the headline
@@ -246,7 +257,7 @@ export async function mount(ctx) {
     const r = out.headline;
     const mine = { lo: r.lo / scale, hi: r.hi / scale, value: r.kind === 'measurement' ? r.value / scale : r.hi / scale };
     const paperTop = Math.max(...marks.map((p) => (p.bar ? p.bar[1] : p.value)), ...preds.map((p) => (p.value.value + p.uncertainty.value) / scale));
-    const low = Math.min(...marks.map((p) => p.value), ...preds.map((p) => p.value.value / scale), mine.hi);
+    const low = Math.min(...marks.map((p) => p.value), ...preds.map((p) => p.value.value / scale), r.kind === 'limit' ? mine.hi / 3 : mine.value);
     // Linear for the charged decay, as the plot is; ten-times steps where it is, or where your
     // result would squeeze the published ones flat.
     const log = panel.y.kind === 'log' || mine.hi > 3 * paperTop;
@@ -258,13 +269,14 @@ export async function mount(ctx) {
     const x = (year) => 46 + ((RIGHT - 46) * (year - year0)) / (year1 - year0);
     const y = (v) => {
       const at = log ? Math.log(Math.max(v, floor) / floor) / Math.log(ceil / floor) : v / ceil;
-      return 204 - 190 * Math.min(1, Math.max(0, at));
+      return 204 - 176 * Math.min(1, Math.max(0, at));
     };
-    const parts = [plot.title, plot.desc, line(46, 204, RIGHT, 204, 'cr-axis'), line(46, 14, 46, 204, 'cr-axis')];
-    for (let year = year0; year <= year1; year += 10) parts.push(line(x(year), 204, x(year), 209, 'cr-axis'), text(x(year), 221, String(year), 'cr-small', 'middle'));
+    const parts = [plot.title, plot.desc, line(46, 204, RIGHT, 204, 'cr-axis'), line(46, 28, 46, 204, 'cr-axis'),
+      text(LEFT, 14, log || scale === 1 ? 'branching ratio' : `branching ratio, ${tenTo(Math.round(Math.log10(scale)))}`, 'cr-small')];
+    for (let year = year0; year <= year1; year += 10) parts.push(line(x(year), 204, x(year), 209, 'cr-axis'), text(Math.min(x(year), 322), 221, String(year), 'cr-small', 'middle'));
     const ticks = log
       ? Array.from({ length: Math.round(Math.log10(ceil / floor)) + 1 }, (_, i) => Math.round(Math.log10(floor)) + i)
-        .filter((_, i, all) => i % Math.ceil(all.length / 7) === 0).map((p) => [10 ** p, tenTo(p)])
+        .filter((_, i, all) => i % Math.ceil(all.length / 7) === 0).map((p) => [10 ** p, tenTo(p + Math.round(Math.log10(scale)))])
       : linearTicks(ceil).map((v) => [v, String(v)]);
     for (const [v, words] of ticks) parts.push(line(41, y(v), 46, y(v), 'cr-axis'), text(39, y(v) + 4, words, 'cr-small', 'end'));
     for (const p of preds) {
@@ -286,14 +298,14 @@ export async function mount(ctx) {
       parts.push(line(cx, y(mine.lo), cx, y(mine.hi), 'cr-yours'),
         s('path', { class: 'cr-yoursdot', d: `M ${cx} ${y(mine.value) - 6} l 6 6 l -6 6 l -6 -6 z` }));
     } else parts.push(s('path', { class: 'cr-yours', d: `M ${cx - 7} ${y(mine.hi)} h 14 M ${cx} ${y(mine.hi)} v 18 m -5 -6 l 5 6 l 5 -6` }));
-    parts.push(text(cx, Math.max(11, y(mine.hi) - 8), 'yours', 'cr-yourstext', 'middle'));
+    parts.push(text(cx, Math.max(14, y(mine.hi) - 8), 'yours', 'cr-yourstext', 'middle'));
     plot.desc.textContent = `${marks.length} published results from ${Math.floor(Math.min(...marks.map((p) => p.year)))} to ${Math.floor(Math.max(...marks.map((p) => p.year)))}, ${preds.length === 1 ? 'one prediction band' : `${preds.length} prediction bands`}, and your ${r.kind === 'measurement' ? 'value' : 'upper limit'} ${resultText(r, now.ses)}. ${log ? 'The scale goes in steps of ten.' : ''}`;
     plot.svg.replaceChildren(...parts);
     const e = exponentFor(row.facts.ses.value);
     const inE = (v) => num(v / 10 ** e);
     plotTable.replaceChildren(
       ...plotRows(panel, plotBundle.papers).map((m, i) => h('tr', {}, [h('th', { scope: 'row' }, m.name),
-        h('td', { 'data-label': 'Result' }, `${marks[i].kind === 'limit' ? '< ' : ''}${inE(marks[i].value * scale)}`), h('td', { 'data-label': 'Source' }, link(m.source, m.where))])),
+        h('td', { 'data-label': 'Result' }, `${marks[i].kind === 'limit' ? '< ' : ''}${inE(marks[i].value * scale)}${marks[i].bar ? ` (error bar ${inE(marks[i].bar[0] * scale)} to ${inE(marks[i].bar[1] * scale)})` : ''}`), h('td', { 'data-label': 'Source' }, link(m.source, m.where))])),
       ...preds.map((p) => h('tr', {}, [h('th', { scope: 'row' }, p.label), h('td', { 'data-label': 'Result' }, `${inE(p.value.value)} \u00b1 ${inE(p.uncertainty.value)}`), h('td', { 'data-label': 'Source' }, link(p.value.sources[0], p.value.locator))])),
       h('tr', { class: 'cr-mine-row' }, [h('th', { scope: 'row' }, 'Yours'), h('td', { 'data-label': 'Result' }, resultText(r, now.ses)), h('td', { 'data-label': 'Source' }, 'this page')]),
     );
@@ -338,7 +350,7 @@ export async function mount(ctx) {
       : 'One total count. The paper also takes the sensitivity\u2019s uncertainty into account; this page does not.';
     const source = (row.published.value || row.published.upper);
     published.replaceChildren(`${isPublished ? 'Published, from the same inputs' : 'Published (with its own inputs, not yours)'}: `,
-      h('strong', {}, publishedText(data, row.id)), `, ${percent(row.facts.cl.value)} CL. `, link(source.sources[0], row.paper), ` (${source.locator}).`);
+      h('strong', {}, publishedText(data, row.id)), `, ${row.facts.cl.display}. `, link(source.sources[0], row.paper), ` (${source.locator}).`);
     published.dataset.published = isPublished ? 'yes' : 'no';
     cautions.replaceChildren(...warnings(now).map((key) => h('p', { class: 'cr-warn', 'data-caution': key }, CAUTIONS[key]())));
 
@@ -347,26 +359,30 @@ export async function mount(ctx) {
     const p = out.significance.p;
     // No more events than the background expects: there is no excess to give a significance.
     if (now.observed <= now.background) sig.replaceChildren(`${now.observed} seen, no more than the ${num(now.background, 4)} expected from background: there is no excess, so no significance to quote.`);
+    else if (z === null) sig.replaceChildren(`No background is expected, so background alone cannot give the ${now.observed} seen, and no finite significance can be quoted.`);
     else sig.replaceChildren('If there were no signal, ', String(now.observed), ' or more events would come up with probability ',
-      h('span', { class: 'cr-num' }, p === 0 ? '0' : p < 0.001 ? `${(p / 10 ** Math.floor(Math.log10(p))).toFixed(1)}\u00a0\u00d7\u00a0${tenTo(Math.floor(Math.log10(p)))}` : num(p, 2)), ': a significance of ',
-      h('strong', {}, zText(z)), now.sigma > 0 ? ` (${zText(out.countingSignificance.z)} if the background were known exactly)` : '',
+      h('span', { class: 'cr-num' }, p < 0.001 ? `${(p / 10 ** Math.floor(Math.log10(p))).toFixed(1)}\u00a0\u00d7\u00a0${tenTo(Math.floor(Math.log10(p)))}` : num(p, 2)), z > 0 ? ': a significance of ' : ': ',
+      h('strong', {}, z > 0 ? zText(z) : 'no excess worth a significance'), z > 0 && now.sigma > 0 ? ` (${zText(out.countingSignificance.z)} if the background were known exactly)` : '',
       row.published.significance ? `. The paper, with its nine categories, quotes ${row.published.significance.value}\u03c3 for its own inputs.` : '.');
 
     const e = exponentFor(now.ses);
     const inE = (v) => (v / 10 ** e).toFixed(v / 10 ** e >= 10 ? 1 : 2);
     const sesPercent = num((100 * row.facts.ses_uncertainty.value) / row.facts.ses.value, 1);
-    const sesText = ` The sensitivity is itself known only to ${sesPercent}%, about \u00b1${inE(out.sesPart)} \u00d7 ${tenTo(e)} here; no interval on this page includes that.`;
-    splitLine.textContent = (out.split.kind === 'measurement'
+    const sesText = ` The paper knows its own sensitivity only to ${sesPercent}%, which is about \u00b1${inE(out.sesPart)} \u00d7 ${tenTo(e)} on this result; no interval on this page includes that.`;
+    // the paper's own numbers keep the paper's power of ten, whatever sensitivity is set
+    const paperE = exponentFor(row.facts.ses.value);
+    const inPaper = (q) => (q.value / 10 ** paperE).toFixed(1);
+    splitLine.textContent = (now.sigma === 0 ? 'The background is taken as exact: the interval is counting alone.' : out.split.kind === 'measurement'
       ? `In units of ${tenTo(e)}: of the error +${inE(out.split.plus.total)} \u2212${inE(out.split.minus.total)}, counting alone gives +${inE(out.split.plus.counting)} \u2212${inE(out.split.minus.counting)}; the background\u2019s uncertainty adds, in quadrature, +${inE(out.split.plus.background)} \u2212${inE(out.split.minus.background)}.`
       : `The limit is ${inE(out.split.total)} \u00d7 ${tenTo(e)}; with the background taken as exact it would be ${inE(out.split.counting)} \u00d7 ${tenTo(e)}.`)
-      + sesText + (row.published.syst ? ` The paper\u2019s own systematic uncertainty is \u00b1${num(row.published.syst.value / 10 ** e)} \u00d7 ${tenTo(e)}, beside +${(row.published.plus.value / 10 ** e).toFixed(1)} \u2212${(row.published.minus.value / 10 ** e).toFixed(1)} statistical.` : '');
+      + sesText + (row.published.syst ? ` The paper\u2019s own systematic uncertainty is \u00b1${inPaper(row.published.syst)} \u00d7 ${tenTo(paperE)}, beside +${inPaper(row.published.plus)} \u2212${inPaper(row.published.minus)} statistical.` : '');
 
     neighbours.replaceChildren(...out.neighbours.map((n) => h('li', { 'data-observed': n.observed, class: n.observed === now.observed ? 'cr-strong' : null },
       `${n.observed} seen: ${n.kind === 'measurement' ? 'a value' : 'a limit'}, ${resultText(n, now.ses)}`)));
     first.textContent = now.method === 'classical'
       ? 'This method only ever gives a ceiling, however many events there are. Choose another method to see when a count becomes a measurement.'
       : out.firstMeasurement === null ? `With these inputs no count up to ${limits.observed.max} gives an interval that starts above zero.`
-        : `With this method, ${out.firstMeasurement} events is the first count that makes a measurement: an interval that starts above zero.`;
+        : `With this method, ${out.firstMeasurement} ${out.firstMeasurement === 1 ? 'event' : 'events'} is the first count that makes a measurement: an interval that starts above zero.`;
 
     tbody.replaceChildren(...METHODS.map((m) => {
       const each = out.methods[m];
@@ -378,7 +394,7 @@ export async function mount(ctx) {
       ]);
     }));
     tableNote.textContent = now.observed === 0
-      ? 'With no events the CLs limit does not depend on the background, the Feldman and Cousins limit falls as the background grows, and the likelihood\u2019s upper end is well below the classical limit.'
+      ? 'With no events the CLs limit does not depend on the background, the Feldman and Cousins limit falls as the background grows, and the likelihood\u2019s upper end is well below the CLs limit.'
       : '';
 
     drawIntervals();
@@ -427,15 +443,19 @@ export async function mount(ctx) {
     }, atOnce ? 30 : 200);
     window.clearTimeout(addressTimer);
     addressTimer = window.setTimeout(() => {
-      if (destroyed) return;
-      address = JSON.stringify(view);
-      state.patchQuietly({ countRate: view });
+      if (!destroyed) settleAddress();
     }, 250);
   }
 
   // ------------------------------------------------------------------ taking the numbers away
+  /** The address of what is on screen, even straight after a change. */
+  function settleAddress() {
+    window.clearTimeout(addressTimer);
+    address = JSON.stringify(view);
+    state.patchQuietly({ countRate: view });
+  }
   const where = () => `${window.location.origin}${window.location.pathname}${window.location.search}`;
-  const allRows = () => [...downloadRows(data, now), ...(panelNow() ? plotRows(panelNow(), plotBundle.papers) : [])];
+  const allRows = () => [...downloadRows(data, now), ...(panelNow() ? plotRows(panelNow(), plotBundle.papers, true) : [])];
   const usedSources = () => [...new Set(allRows().map((row) => row.source).filter(Boolean))];
   const reference = (id) => {
     const src = sources.byId?.[id];
@@ -460,10 +480,11 @@ export async function mount(ctx) {
     header: CSV_HEADER,
     rows: allRows().map((row) => CSV_HEADER.map((key) => row[key])),
   });
+  const save = (name, make, type) => { settleAddress(); downloadFile(name, make(), type); };
   const actions = h('div', { class: 'cr-row cr-actions' }, [
-    button('cr-csv', 'Download the numbers (CSV)', () => downloadFile('events-to-branching-ratio.csv', csv(), 'text/csv')),
-    button('cr-cite', 'Download the sources (text)', () => downloadFile('events-to-branching-ratio-sources.txt', `${citationList()}\n`, 'text/plain')),
-    button('cr-bib', 'Download BibTeX', () => downloadFile('events-to-branching-ratio.bib', bibtex(), 'application/x-bibtex')),
+    button('cr-csv', 'Download the numbers (CSV)', () => save('events-to-branching-ratio.csv', csv, 'text/csv')),
+    button('cr-cite', 'Download the sources (text)', () => save('events-to-branching-ratio-sources.txt', () => `${citationList()}\n`, 'text/plain')),
+    button('cr-bib', 'Download BibTeX', () => save('events-to-branching-ratio.bib', bibtex, 'application/x-bibtex')),
   ]);
 
   // ------------------------------------------------------------------ the method, and what is left out
@@ -481,7 +502,7 @@ export async function mount(ctx) {
     h('ul', {}, [
       'The papers\u2019 categories. NA62 fits nine, each with its own background and sensitivity; one total count gives a slightly higher value and significance than the published ones.',
       'The uncertainty of the sensitivity: shown apart, never inside an interval. KOTO folds it into its published limit.',
-      'The papers\u2019 separate background uncertainties: one Gaussian, cut at zero, stands for them.',
+      'The papers\u2019 separate background uncertainties: one Gaussian, cut at zero, stands for them. ' + sigmaNote(data),
       'Systematic uncertainties of the fit, which NA62 quotes beside its statistical errors.',
       'Exact coverage of the likelihood interval: it is a large-sample rule.',
     ].map((words) => h('li', {}, words))),
@@ -510,7 +531,7 @@ export async function mount(ctx) {
       ...c.predictions.flatMap((p) => [sourced(p.label, p.value), sourced(`${p.label}, uncertainty`, p.uncertainty)]),
     ])])),
     h('p', {}, 'The methods:'),
-    h('ul', {}, Object.entries(data.methods).map(([name, q]) => sourced(name, q))),
+    h('ul', {}, Object.values(data.methods).map((q) => h('li', {}, [`${q.what} `, h('q', {}, q.quote), ` (${q.locator}) `, link(q.sources[0], 'source')]))),
   );
 
   // Links inside the Atlas stay in the page.
