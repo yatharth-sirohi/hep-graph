@@ -94,7 +94,7 @@
 .fp-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-2) var(--space-3); }
 .fp-energy { display: flex; flex: 1 1 100%; flex-direction: column; }
 .fp-energy input { min-height: 44px; }
-.fp-detector { display: flex; flex-direction: column; gap: 2px; }
+.fp-detector { display: flex; flex-direction: column; gap: 2px; min-width: 0; max-width: 100%; }
 .fp-detector label { color: var(--muted); font-size: var(--text-sm); }
 .fp-detector select { min-height: 44px; max-width: 100%; padding: 0 8px; background: var(--panel); color: var(--white); border: 1px solid var(--line-strong); border-radius: var(--radius); font: inherit; }
 .fp-buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); }
