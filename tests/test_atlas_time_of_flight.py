@@ -65,4 +65,5 @@ def test_the_page_is_hooked_in():
     js = ROOT / "static" / "atlas" / "js"
     rows = (js / "views" / "activity-rows.js").read_text(encoding="utf-8")
     assert rows.count("href: '/atlas/view/time-of-flight'") == 1
-    assert "'time-of-flight'].includes(slug)" in (js / "loader.js").read_text(encoding="utf-8")
+    refused = (js / "loader.js").read_text(encoding="utf-8").split("export async function getModel(slug)")[1].split(".includes(slug)")[0]
+    assert "'time-of-flight'" in refused

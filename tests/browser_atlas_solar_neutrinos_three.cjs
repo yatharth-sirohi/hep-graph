@@ -184,7 +184,9 @@ const ROUTE = '/atlas/view/solar-neutrinos-three';
     const page = await open('', { ...DESKTOP, reducedMotion: 'reduce' });
     await page.locator('#sn-total').focus();
     await page.keyboard.press('ArrowLeft');
-    assert.equal(await page.evaluate(() => document.querySelector('.sn-page').getAnimations({ subtree: true }).length), 0);
+    // The site's own reduced duration is 0.01 ms (atlas.css --dur): a button's border may be caught at it. 160 ms may not.
+    assert.deepEqual(await page.evaluate(() => document.querySelector('.sn-page').getAnimations({ subtree: true })
+      .filter((a) => a.effect.getTiming().duration > 1).map((a) => a.effect.target.id || a.effect.target.className)), []);
   });
 
   await record('accessibility: axe in both themes and on the phone', async (open) => {

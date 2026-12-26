@@ -108,4 +108,5 @@ def test_the_bundle_is_the_file_and_is_not_a_detector_model() -> None:
 
 def test_the_model_page_does_not_take_this_file_for_a_detector() -> None:
     loader = (ROOT / "static" / "atlas" / "js" / "loader.js").read_text(encoding="utf-8")
-    assert "'g-2-inputs'].includes(slug)" in loader
+    refused = loader.split("export async function getModel(slug)")[1].split(".includes(slug)")[0]
+    assert "'g-2-inputs'" in refused

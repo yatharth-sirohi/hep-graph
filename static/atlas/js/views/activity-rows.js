@@ -75,5 +75,5 @@ export const ACTIVITY_WORDS = {
   'time-of-flight': ['time of flight', 'particle identification', 'tell a kaon from a pion'],
   'solar-neutrinos-three': ['solar neutrino problem', 'do neutrinos change type', 'heavy water three reactions'],
   combine: ['W boson mass combination', 'correlated uncertainties', 'PDF uncertainty', 'CDF anomaly'],
-  'cosmic-ray-count': ['ultra-high-energy cosmic rays', 'air shower array size', 'Pierre Auger exposure'],
+  'cosmic-ray-count': ['ultra-high-energy cosmic rays', 'air shower array size', 'exposure of a ground array'],
 };

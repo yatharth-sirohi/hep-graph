@@ -708,7 +708,8 @@ def test_every_page_that_reads_a_plot_file_fills_it_in_first():
     js = ROOT / "static" / "atlas" / "js"
     readers = {p.name: p.read_text(encoding="utf-8") for p in js.rglob("*.js") if ".getPlot(" in p.read_text(encoding="utf-8")}
     assert {"count-to-rate.js", "double-beta-reach.js", "sterile-consistency.js", "agree.js", "plot.js"} <= set(readers)
-    by_model = {"error-budget.js": "error-budget-model.js"}                 # its model fills them in
+    # these two hand the file on: to their model, and to the drawing
+    by_model = {"error-budget.js": "error-budget-model.js", "plot-topic.js": "plot-draw.js"}
     text = {name: readers[name] + (js / "views" / by_model[name]).read_text(encoding="utf-8") if name in by_model else readers[name]
             for name in readers}
-    assert [name for name, words in sorted(text.items()) if not re.search(r"\b(filledBundle|buildModel)\(", words)] == []
+    assert [name for name, words in sorted(text.items()) if not re.search(r"\b(filledBundle|buildModel)\(|\.map\(filledBundle\)", words)] == []
