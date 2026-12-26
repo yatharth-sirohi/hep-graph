@@ -128,9 +128,29 @@ const ROUTE = '/atlas/view/error-budget/higgs-mass';
     assert.match(bib.text, /2308\.04775/);
   });
 
+  await record('the muon g-2: parts, and the papers’ own tables line by line', async (open) => {
+    const route = '/atlas/view/error-budget/muon-g-2';
+    const page = await open('', DESKTOP, route);
+    assert.match(await text(page, '#eb-published'), /^116 592 070\.5 ± 11\.3 \(stat\.\) ± 9\.12 \(syst\.\) ± 2\.61 \(external constants\)/);
+    // Nothing hangs below the page: a hidden caption must not make the document itself scroll.
+    assert.ok(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight + 1), 'the document does not scroll');
+    const open_ = () => page.evaluate(() => [...document.querySelectorAll('details.eb-budget[open]')].map((d) => d.id));
+    assert.deepEqual(await open_(), ['eb-budget-fermilab-run456', 'eb-budget-theory-2025']);
+    assert.match(await text(page, '#eb-budget-theory-2025 tbody tr:first-child'), /vacuum polarisation[\s\S]*± 61[\s\S]*97%/);
+    await page.selectOption('#eb-result', 'muon-g-2-2021-g-2.amu');
+    assert.ok((await open_()).includes('eb-budget-fermilab-run1'));
+    const csv = await download(page, '#eb-csv');
+    assert.match(csv.text, /budget line,theory-2020,/);
+    await page.goto(`${base}/atlas/view/plot/muon-g-2`);
+    await page.getByRole('link', { name: /Error bars apart/ }).click();
+    await page.locator('.eb-history').waitFor();
+    assert.match(page.url(), /view\/error-budget\/muon-g-2(\?|$)/);
+  });
+
   await record('phone: nothing runs off the side', async (open) => {
-    for (const slug of ['higgs-mass', 'w-mass', 'theta13']) {
+    for (const slug of ['higgs-mass', 'w-mass', 'theta13', 'muon-g-2']) {
       const page = await open('', PHONE, `/atlas/view/error-budget/${slug}`);
+      await page.evaluate(() => document.querySelectorAll('.eb details').forEach((d) => { d.open = true; }));
       const over = await page.evaluate(() => [...document.querySelectorAll('.eb *')]
         .filter((e) => !e.closest('thead') && e.getBoundingClientRect().right > window.innerWidth + 1).map((e) => e.tagName));
       assert.deepEqual(over, []);
@@ -141,12 +161,14 @@ const ROUTE = '/atlas/view/error-budget/higgs-mass';
   await record('accessibility: axe in both themes and on the phone', async (open) => {
     assert.ok(axePath, 'axe-core is on NODE_PATH');
     for (const [query, options] of [['', DESKTOP], ['?theme=projector', DESKTOP], ['', PHONE]]) {
-      const page = await open(query, options, '/atlas/view/error-budget/w-mass');
+      for (const slug of ['w-mass', 'muon-g-2']) {
+      const page = await open(query, options, `/atlas/view/error-budget/${slug}`);
       await page.evaluate(fs.readFileSync(axePath, 'utf8'));
       const found = await page.evaluate(async () => (await window.axe.run(document.querySelector('#view-host'), {
         runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] })).violations.map((v) => `${v.id}: ${v.nodes[0].target}`));
       assert.deepEqual(found, []);
       await page.context().close();
+      }
     }
   });
 

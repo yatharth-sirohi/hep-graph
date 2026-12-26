@@ -97,7 +97,8 @@ VIEW_PAGES = {
                                      f'Split each published uncertainty of the {what} into its statistical and '
                                      'systematic parts, and see what more data would change.')
        for slug, name, what in (('higgs-mass', 'the Higgs mass', 'Higgs boson mass'), ('w-mass', 'the W mass', 'W boson mass'),
-                                ('theta13', 'θ₁₃', 'neutrino mixing angle θ₁₃'))},
+                                ('theta13', 'θ₁₃', 'neutrino mixing angle θ₁₃'),
+                                ('muon-g-2', 'the muon g−2', 'muon’s magnetic anomaly'))},
     'view/error-budget': ('What the plus-or-minus is made of', 'Split published uncertainties into statistical and '
                           'systematic parts, and see what more data would change.'),
     'view/find-particle': ('Find a particle in real collision data',

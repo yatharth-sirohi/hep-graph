@@ -78,3 +78,17 @@
 }
 /* A long DOI wraps instead of pushing the Paper column out of sight. */
 @media (min-width: 601px) { .eb-table td a { display: inline-block; max-width: 24ch; overflow-wrap: anywhere; } }
+/* A paper's own table, line by line (the muon g−2). */
+.eb-budget > summary { cursor: pointer; min-height: 44px; padding: 10px 0; }
+.eb-lines { position: relative; border-collapse: collapse; width: 100%; max-width: 640px; font-size: var(--text-sm); }
+.eb-lines caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.eb-lines th, .eb-lines td { text-align: left; padding: 5px var(--space-2) 5px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.eb-lines tbody th { font-weight: 500; }
+.eb-lines .eb-pm { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 700; }
+.eb-lines .eb-share { width: 34%; font-variant-numeric: tabular-nums; }
+.eb-fill { display: block; height: 8px; margin-top: 3px; min-width: 1px; background: currentColor; }
+.eb-fill-stat { background: var(--teal); }
+.eb-fill-syst, .eb-fill-term { background: var(--amber); }
+.eb-printed { padding-left: 18px; }
+.eb-printed code { overflow-wrap: anywhere; }
+.eb-lines thead th { white-space: nowrap; }
