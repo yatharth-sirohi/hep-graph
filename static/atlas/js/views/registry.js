@@ -242,7 +242,7 @@ export const VIEWS = {
       subtitle: 'Made-up events fill a histogram until the bump appears',
     }],
   },
-  // ---- what the plus-or-minus is made of: /atlas/view/error-budget/<higgs-mass|w-mass|theta13>
+  // ---- what the plus-or-minus is made of: /atlas/view/error-budget/<higgs-mass|w-mass|theta13|muon-g-2>
   'error-budget': {
     title: 'What the plus-or-minus is made of',
     load: () => import('./error-budget.js'),
@@ -252,6 +252,7 @@ export const VIEWS = {
       'higgs-mass': 'What the plus-or-minus is made of: the Higgs mass',
       'w-mass': 'What the plus-or-minus is made of: the W mass',
       theta13: 'What the plus-or-minus is made of: θ₁₃',
+      'muon-g-2': 'What the plus-or-minus is made of: the muon g−2',
     })[arg] ?? null,
     searchEntries: () => [{
       type: 'view', id: 'view:error-budget/higgs-mass', name: 'What the plus-or-minus is made of',
