@@ -304,7 +304,7 @@ Generated at 2026-12-26 by `scripts/atlas_validation_counts.py`. Every figure be
 | Results | 693 |
 | Documents | 279 |
 | Topics | 49 |
-| Sources | 5627 |
+| Sources | 5757 |
 | Local maps | 50 |
 | Geometry features | 368 |
 | Membership rosters | 347 |
@@ -312,11 +312,11 @@ Generated at 2026-12-26 by `scripts/atlas_validation_counts.py`. Every figure be
 
 50 local map(s) drawing 368 feature(s): 219 georeferenced, 101 derived, 42 surveyed, 6 inferred direction. 153 cross-check(s) are re-measured by the validator on every run, 45 entit(y/ies) are admitted as unlocated, and 61 facilit(y/ies) have no local map at all.
 
-Of 5627 sources, 1852 (33%) carry a recorded link-check status (`link_check.last_checked` or `link_check.http_status` is not null); the rest have never been through `python -m hepgraph.atlas.linkcheck`.
+Of 5757 sources, 1878 (33%) carry a recorded link-check status (`link_check.last_checked` or `link_check.http_status` is not null); the rest have never been through `python -m hepgraph.atlas.linkcheck`.
 
 Results by the type their publication used: 213 limit, 173 measurement, 96 technology milestone, 87 observation, 52 precision measurement, 37 evidence, 17 anomaly, 12 first detection, 6 discovery.
 
-Link-check outcomes by HTTP status: 1634 × 200, 13 × 403, 4 × no response, 1 × 474.
+Link-check outcomes by HTTP status: 1660 × 200, 13 × 403, 4 × no response, 1 × 474.
 
 ### 8.2 Coverage registry, by tier and researched state
 

@@ -38,17 +38,19 @@ const SHORT = { '/atlas/view/agree': '/atlas/view/agree/w-mass', '/atlas/view/ag
       await context.close();
     }
   }
-  /** The view has its own heading and something under it, and says no failure. */
+  /** The view has its own heading, its own controls or figures are drawn, and it says no failure. */
   const opened = async (page) => {
     await page.waitForFunction(() => {
-      const title = document.querySelector('#view-title, .view-host h2');
-      const body = document.querySelector('.view-host, #atlas-main');
-      return title && title.textContent.trim().length > 5 && body && body.querySelector('table, svg, form, fieldset, .m3-cards, input, select');
+      const title = document.querySelector('#view-title');
+      const body = document.querySelector('#view-body');
+      return title && title.textContent.trim().length > 5 && body && body.querySelector('table, svg, fieldset, .m3-cards, input, select, ul li')
+        && !/^Loading/m.test(body.innerText);
     });
-    assert.doesNotMatch(await page.locator('#atlas-main').innerText(), /could not be shown|There is no such|There is no discovery/);
-    return page.evaluate(() => document.querySelector('#view-title, .view-host h2').textContent.trim());
+    assert.doesNotMatch(await page.locator('#view-body').innerText(), /could not be shown|There is no such|There is no discovery/);
+    return page.evaluate(() => document.querySelector('#view-title').textContent.trim());
   };
-  const boxes = (page) => page.locator('#atlas-main input[type="number"]:visible');
+  const boxes = (page) => page.locator('#view-body input[type="number"]:visible');
+  let typed = 0;
 
   assert.equal(rows.length, 36);
   for (const { slug, href } of rows.filter((row) => !DRAWN_IN_3D.includes(row.slug))) {
@@ -63,13 +65,18 @@ const SHORT = { '/atlas/view/agree': '/atlas/view/agree/w-mass', '/atlas/view/ag
         await box.waitFor();
         const id = await box.evaluate((el) => el.id || el.getAttribute('aria-label') || el.name);
         const before = await box.inputValue();
-        await box.fill('987654321');
+        typed += 1;
+        await box.fill('9e99');
         await box.press('Enter');
         // Enter leaves the focus in the box; what it shows must be the value in use, not the text typed.
-        await page.waitForFunction((el) => el.value !== '987654321', await box.elementHandle(), { timeout: 20000 })
-          .catch(() => { throw new Error(`${slug} #${id}: still shows 987654321 (was ${before})`); });
+        await page.waitForFunction((el) => el.value !== '9e99', await box.elementHandle(), { timeout: 20000 })
+          .catch(() => { throw new Error(`${slug} #${id}: still shows 9e99 (was ${before})`); });
       }
     });
+  }
+  if (!only) {
+    // A count taken before a page has drawn its controls would find none, and prove nothing.
+    await record('the check above has typed into the boxes of the tools', async () => { console.log(`  ${typed} boxes`); assert.ok(typed >= 40, `${typed} boxes`); });
   }
   for (const [short, whole] of Object.entries(SHORT)) {
     await record(`the short address ${short} opens ${whole}`, async (page) => {
