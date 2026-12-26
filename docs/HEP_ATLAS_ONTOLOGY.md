@@ -1183,14 +1183,15 @@ Every address must have something behind it (`model-kit-item`), and each kit is
 for a topic that has a plot, so it lists at least one `view/plot/` address
 (same rule id). It is not a detector model and has no row in the model index.
 
-**A53. Stretch data: the Z peak and the count of neutrino families (2026-12-25).**
-`data/atlas/models/z-peak.json` has `type: "z_peak_facts"`: the constants and
-partial widths (`facts`), three published `cases` (mass, width, peak hadronic
-cross-section, hadron-to-lepton ratio, the Standard Model width ratio, the
-printed neutrino number and the correlation matrix), the cited `formulae`, the
-printed `comparisons` and one experiment's measured cross-sections (`points`).
-`models.py` checks it with the layer models' rules for sourced values, and that
-every number and its error stand in the quote. It is not a detector model.
+**A51. Stretch data: the figures of the double-beta reach tool (2026-12-25).**
+`data/atlas/models/double-beta-reach.json` has `type: "reach_facts"`: `constants`,
+the counting `window` and `method`, the `isotopes` (molar mass, phase-space factor,
+smallest and largest matrix element), published `cases` as counting inputs (`form`
+`periods`, `crystal`, `design` or `review`), each with the half-lives printed for it,
+and `comparisons`, further published limits. A case or a comparison may name a
+`measurement` (A33), which must exist and, for a comparison, hold the same value.
+`models.py` checks it with the layer models' rules for sourced values. It is not a
+detector model either.
 
 **A52. Stretch data: from a half-life limit to a neutrino mass (2026-12-25).**
 `data/atlas/models/half-life-to-mass.json` has `type: "half_life_facts"`: the
@@ -1204,6 +1205,15 @@ Atlas plots one, its `limit`; `oscillation` (`NO`, `IO`: `s12`, `s13`, `dm21`,
 in its `quote` (or `result_quote`). `models.py` checks it with the layer models'
 rules for sourced values. It is not a detector model either.
 
+**A53. Stretch data: the Z peak and the count of neutrino families (2026-12-25).**
+`data/atlas/models/z-peak.json` has `type: "z_peak_facts"`: the constants and
+partial widths (`facts`), three published `cases` (mass, width, peak hadronic
+cross-section, hadron-to-lepton ratio, the Standard Model width ratio, the
+printed neutrino number and the correlation matrix), the cited `formulae`, the
+printed `comparisons` and one experiment's measured cross-sections (`points`).
+`models.py` checks it with the layer models' rules for sourced values, and that
+every number and its error stand in the quote. It is not a detector model.
+
 **A54. The muon g-2 storage ring (2026-12-25).**
 `data/atlas/models/muon-wiggle.json` has `type: "wiggle_facts"`: the sourced
 constants and published values the storage-ring tool computes with (`facts`),
@@ -1215,15 +1225,18 @@ sourced values; a speed and a momentum, which have no dimension in the schema,
 carry `unit` `m/s` and `GeV/c` and are checked by the same provenance rules. It
 is not a detector model.
 
-**A58. Stretch data: the figures of "weigh the neutrino at the tritium endpoint"
-(2026-12-25).** `data/atlas/models/tritium-endpoint.json` has `type:
-"tritium_facts"`: the sourced `facts` of the KATRIN 2024 case (best-fit mass
-squared and its errors, with their statistical and systematic parts, both published
-limits, endpoint, filter width, the KNM5 background, live time and counts, the
-molecular final-state variance, a worked example of the Lokhov-Tkachov method) and `fc_table`, rows of Feldman and
-Cousins's Table X (`x`, the measured value in units of sigma, and the sourced
-`upper`). A new dimension, `mass_squared` (unit `eV^2`), holds squared masses;
-only the best fit may be negative. It is not a detector model.
+**A55. Stretch data: the muon g-2 theory inputs (2026-12-25).**
+`data/atlas/models/g-2-inputs.json` has `type: "g2_inputs"`: every `term` of the
+prediction and every experimental value (value, uncertainty, `as_printed`, in
+units of 10^-11 or 10^-10), the `choices` of the leading hadronic term (a term,
+or the three printed columns of one experiment's row plus the remainder), two
+White Paper `editions`, a choice's own printed `totals` by edition and the
+statement (`drawn`) that names the figure showing it, `experiments`, the `published` comparisons, cited
+`statements` and the ends of the `controls` (our own choice). `models.py` checks
+it with the layer models' rules for sourced values, that each value and
+uncertainty is what `as_printed` says and stands in the quote, and (`model-sum`)
+that each edition's terms add to its printed total and each published difference
+and significance comes out of them. It is not a detector model.
 
 **A56. Stretch data: the numbers of "Would a dark-matter detector have seen it" (2026-12-22).**
 `data/atlas/models/recoils.json` has `type: "recoil_facts"`. `facts`, `targets.*.atomic_mass`
@@ -1233,6 +1246,23 @@ source claim; `controls` are the page's inputs, whose defaults must equal the pu
 `published_curve` names a `wimp-si` limit curve, whose points the build copies into
 `models/recoils.json`. `hepgraph/atlas/recoil_facts.py` checks it (`model-type`,
 `model-dimension`, `model-reference`, `model-quote`). It is not a detector model.
+
+**A57. Near and far detectors (2026-12-22).** `models/near-far.json` has `type: near_far_facts`:
+`detectors` (AD1 to AD6 with `hall` and `near`), `facts` (sourced quantities, with the local dimensions
+`coefficient` and `mass_squared`), `table` (the rows of Daya Bay's 2012 Table II, each `{values, errors?,
+unit}` under one source, quote and locator), `distances` (hall to reactor pairs, m) and `spectrum` (six
+coefficients per fissioning isotope). The validator requires every value to be printed in the quote that
+carries it. The bundle is the record; the physics is `static/atlas/js/views/near-far-model.js`.
+
+**A58. Stretch data: the figures of "weigh the neutrino at the tritium endpoint"
+(2026-12-25).** `data/atlas/models/tritium-endpoint.json` has `type:
+"tritium_facts"`: the sourced `facts` of the KATRIN 2024 case (best-fit mass
+squared and its errors, with their statistical and systematic parts, both published
+limits, endpoint, filter width, the KNM5 background, live time and counts, the
+molecular final-state variance, a worked example of the Lokhov-Tkachov method) and `fc_table`, rows of Feldman and
+Cousins's Table X (`x`, the measured value in units of sigma, and the sourced
+`upper`). A new dimension, `mass_squared` (unit `eV^2`), holds squared masses;
+only the best fit may be negative. It is not a detector model.
 
 **A59. Event counts to a branching ratio (2026-12-25).**
 `data/atlas/models/count-to-rate.json` has `type: "count_facts"`: `cases` (the
@@ -1251,19 +1281,6 @@ integrals `d`, `vp`, `vn` and the `capture` rate), `limits` (`kind: limit90`) an
 one end of kappa (`kappa_end`), and quoted `statements`. A published case the page's
 model does not reproduce carries `unexplained: {model_tev, text}`. `models.py`
 checks the file. It is not a detector model.
-
-**A55. Stretch data: the muon g-2 theory inputs (2026-12-25).**
-`data/atlas/models/g-2-inputs.json` has `type: "g2_inputs"`: every `term` of the
-prediction and every experimental value (value, uncertainty, `as_printed`, in
-units of 10^-11 or 10^-10), the `choices` of the leading hadronic term (a term,
-or the three printed columns of one experiment's row plus the remainder), two
-White Paper `editions`, a choice's own printed `totals` by edition and the
-statement (`drawn`) that names the figure showing it, `experiments`, the `published` comparisons, cited
-`statements` and the ends of the `controls` (our own choice). `models.py` checks
-it with the layer models' rules for sourced values, that each value and
-uncertainty is what `as_printed` says and stands in the quote, and (`model-sum`)
-that each edition's terms add to its printed total and each published difference
-and significance comes out of them. It is not a detector model.
 
 **A61. CP phase or mass ordering: the numbers of T2K and NOvA (2026-12-25).**
 `data/atlas/models/cp-counts.json` has `type: "cp_counts_facts"`: the sourced
@@ -1287,6 +1304,25 @@ answer (`tension`, `pg_rows`), another paper's printed combined exclusion
 records and are not copied. `models.py` checks that every number stands in its
 quote and that the named plot points exist, and warns for a drawn muon line with no
 variable. It is not a detector model.
+
+**A63. Stretch data: the inputs of "Combine the W mass with shared uncertainties" (2026-12-26).**
+`data/atlas/models/combine.json` has `type: "combine_facts"`: per experiment and
+parton set the value, total error and proton-structure (PDF) error, the
+correlations of the PDF errors, and the combinations and weights the study
+prints, each node with a source, a quote and a locator, all from
+arXiv:2308.09417. `models.py` requires every number to stand in its quote,
+except the correlations, which are printed inside figures (`read_from:
+"picture"`, quoting the caption). It is not a detector model.
+
+**A64. The highest-energy cosmic rays: spectrum, exposure and arrays (2026-12-26).**
+`data/atlas/models/cosmic-ray-count.json` has `type: "cosmic_ray_count_facts"`:
+the sourced `facts` of `views/cosmic-ray-count-model.js` (Auger's fitted
+spectrum, exposure and event counts, and the published areas, angles and
+apertures of other arrays), `bins` (Table VI of the Auger spectrum paper),
+`presets` (fact keys and an optional site id per array), `conventions` and
+`references`. `models.py` requires exactly its `facts`, checks them and the bins
+with the rules for sourced values, and requires the bins to add to the paper's
+two totals. It is not a detector model either.
 
 **A65. Neutron electric-dipole search: the numbers of its four knobs (2026-12-26).**
 `data/atlas/models/neutron-edm.json` has `type: "neutron_edm_facts"`: the sourced
@@ -1315,25 +1351,6 @@ flux, the elastic-scattering ratio and the 2011 total and survival probability
 (`facts`), and the cited statements about the reactions (`formulae`).
 `models.py` checks each sourced value and that every number and its errors stand
 in the quote. It is not a detector model.
-
-**A63. Stretch data: the inputs of "Combine the W mass with shared uncertainties" (2026-12-26).**
-`data/atlas/models/combine.json` has `type: "combine_facts"`: per experiment and
-parton set the value, total error and proton-structure (PDF) error, the
-correlations of the PDF errors, and the combinations and weights the study
-prints, each node with a source, a quote and a locator, all from
-arXiv:2308.09417. `models.py` requires every number to stand in its quote,
-except the correlations, which are printed inside figures (`read_from:
-"picture"`, quoting the caption). It is not a detector model.
-
-**A64. The highest-energy cosmic rays: spectrum, exposure and arrays (2026-12-26).**
-`data/atlas/models/cosmic-ray-count.json` has `type: "cosmic_ray_count_facts"`:
-the sourced `facts` of `views/cosmic-ray-count-model.js` (Auger's fitted
-spectrum, exposure and event counts, and the published areas, angles and
-apertures of other arrays), `bins` (Table VI of the Auger spectrum paper),
-`presets` (fact keys and an optional site id per array), `conventions` and
-`references`. `models.py` requires exactly its `facts`, checks them and the bins
-with the rules for sourced values, and requires the bins to add to the paper's
-two totals. It is not a detector model either.
 
 ## 0. Ground rules
 
@@ -1853,23 +1870,6 @@ written into `data/atlas/…`, plus a short `RESEARCH_LOG` entry
 added, conflicts found (claim / source A / source B / chosen / why),
 unresolved fields, confidence. The orchestrator runs the validator on the
 result before review.
-
-**A57. Near and far detectors (2026-12-22).** `models/near-far.json` has `type: near_far_facts`:
-`detectors` (AD1 to AD6 with `hall` and `near`), `facts` (sourced quantities, with the local dimensions
-`coefficient` and `mass_squared`), `table` (the rows of Daya Bay's 2012 Table II, each `{values, errors?,
-unit}` under one source, quote and locator), `distances` (hall to reactor pairs, m) and `spectrum` (six
-coefficients per fissioning isotope). The validator requires every value to be printed in the quote that
-carries it. The bundle is the record; the physics is `static/atlas/js/views/near-far-model.js`.
-
-**A51. Stretch data: the figures of the double-beta reach tool (2026-12-25).**
-`data/atlas/models/double-beta-reach.json` has `type: "reach_facts"`: `constants`,
-the counting `window` and `method`, the `isotopes` (molar mass, phase-space factor,
-smallest and largest matrix element), published `cases` as counting inputs (`form`
-`periods`, `crystal`, `design` or `review`), each with the half-lives printed for it,
-and `comparisons`, further published limits. A case or a comparison may name a
-`measurement` (A33), which must exist and, for a comparison, hold the same value.
-`models.py` checks it with the layer models' rules for sourced values. It is not a
-detector model either.
 
 ## Appendix A — recommended detector spec keys by technology class
 
