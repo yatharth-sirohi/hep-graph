@@ -147,7 +147,7 @@ const settled = (page) => page.locator('.nf-page[data-settled="yes"]').waitFor()
     assert.equal(await query(page), 'nf1=0.05&nf3=200&nf4=1.5&nf6=0');
     const bad = await open('?nf1=9&nf2=x&nf3=99999');
     assert.deepEqual(await Promise.all(['#nf-s2', '#nf-dm2', '#nf-days-box'].map((id) => value(bad, id))), ['0.2', '2.32', '3000']);
-    const none = await open('?nf1=0&nf3=300'); // no oscillation, no minus sign
+    const none = await open('?nf1=0&nf2=1&nf3=1&nf4=0&nf5=0'); // the fit lands a hair below zero: no minus sign
     assert.match(await text(none, '#nf-value'), /^0\.000 /);
   });
 
