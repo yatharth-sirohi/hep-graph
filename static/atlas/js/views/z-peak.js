@@ -317,7 +317,8 @@ export async function mount(ctx) {
     for (const [key, { range, box, unit }] of Object.entries(sliders)) {
       range.value = String(now[key]);
       range.setAttribute('aria-valuetext', `${now[key]}${unit ? ` ${unit === 'nb' ? 'nanobarns' : unit}` : ''}`);
-      if (document.activeElement !== box) box.value = String(now[key]);
+      // Also while the box has the focus: Enter on a value out of range must show the one that is used.
+      if (box.value !== String(now[key])) box.value = String(now[key]);
     }
     drawRuler();
     drawChart();

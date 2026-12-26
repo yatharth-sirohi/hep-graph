@@ -205,6 +205,31 @@ def test_every_page_has_a_preview_title_of_its_own_and_a_description_that_fits()
     assert [p.path for p in free if len(p.share_title) > pages.TITLE_MAX or not 0 < len(p.text) <= pages.TEXT_MAX] == []
 
 
+def test_a_short_address_opens_the_page_it_stands_for():
+    """`/atlas/view/agree/muon-g-2` is the plot's first panel, not a missing page; the browser's list is the same."""
+    text = (ROOT / 'static' / 'atlas' / 'js' / 'state.js').read_text(encoding='utf-8')
+    block = text.split('export const SHORT_VIEWS = {', 1)[1].split('};', 1)[0]
+    in_browser = {a or b: c for a, b, c in re.findall(r"(?:'([^']+)'|(\w+)): '([^']+)'", block)}
+    assert in_browser == pages.SHORT_VIEWS and len(in_browser) == 9
+    index = pages.PageIndex(GENERATED / 'pages.json')
+    for short, whole in pages.SHORT_VIEWS.items():
+        assert index.find(f'view/{short}', {}) == index.find(f'view/{whole}', {}), short
+        assert index.find(f'view/{whole}', {}).status == 200, whole
+
+
+def test_every_view_answers_at_its_bare_address_and_every_activity_at_its_own():
+    """No view of registry.js that has a page answers 404 without its optional parts, and every row of
+    "Things to do" leads to a page with a heading of its own."""
+    index = pages.PageIndex(GENERATED / 'pages.json')
+    js = ROOT / 'static' / 'atlas' / 'js' / 'views'
+    names = set(re.findall(r"\n  '?([a-z0-9-]+)'?: \{\n    title", (js / 'registry.js').read_text(encoding='utf-8')))
+    assert {'agree', 'bend', 'combine', 'z-peak', 'kit', 'sees'} <= names and len(names) > 30
+    assert [n for n in sorted(names) if index.find(f'view/{n}', {}).status != 200] == []
+    rows = re.findall(r"href: '/atlas/([^']+)'", (js / 'activity-rows.js').read_text(encoding='utf-8'))
+    titles = [index.find(key, {}).title for key in rows]
+    assert len(rows) == 36 and len(set(rows)) == 36 and len(set(titles)) == 36 and 'Page not found' not in titles
+
+
 def test_the_preview_of_a_shared_link_uses_the_short_title_and_the_tab_keeps_the_whole_name(base):
     listed, share = built()
     key = next(k for k in share if k.startswith('document/') and len(listed[k][0]) > pages.TITLE_MAX)

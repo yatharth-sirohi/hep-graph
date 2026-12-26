@@ -276,10 +276,11 @@ export async function mount(ctx) {
     drawProducts();
     pSlider.value = String(Math.log10(Math.max(P_MIN, now.p)));
     pSlider.setAttribute('aria-valuetext', `${sig(now.p)} GeV/c`);
-    if (document.activeElement !== pInput) pInput.value = String(now.p);
+    // Also while the box has the focus: Enter on a value out of range must show the one that is used.
+    if (pInput.value !== String(now.p)) pInput.value = String(now.p);
     dSlider.value = String(Math.log10(now.d));
     dSlider.setAttribute('aria-valuetext', lengthText(now.d));
-    if (document.activeElement !== dInput) dInput.value = String(now.d);
+    if (dInput.value !== String(now.d)) dInput.value = String(now.d);
 
     answer.textContent = verdict(result);
     answer.dataset.allowed = String(result.allowed);

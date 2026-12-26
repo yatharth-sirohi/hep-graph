@@ -580,8 +580,18 @@ function writeCosmicCount(params, view) {
 const subscribers = new Set();
 let current = null;
 
+// Short addresses of the views that have several pages: each opens the page it stands for
+// (the same list as SHORT_VIEWS in hepgraph/atlas/pages.py; tests/test_atlas_pages.py).
+export const SHORT_VIEWS = {
+  agree: 'agree/w-mass', 'agree/w-mass/main': 'agree/w-mass', 'agree/higgs-mass/main': 'agree/higgs-mass',
+  'agree/muon-g-2': 'agree/muon-g-2/value', 'agree/neutrino-mixing': 'agree/neutrino-mixing/dm2-32',
+  combine: 'combine/w-mass', discovery: 'discovery/higgs', limits: 'limits/wimp-si', ride: 'ride/lhc',
+};
+
 // Canonical spellings for the two supported energy-frontier entries.
 function canonicalEntity(entity) {
+  const whole = entity?.type === 'view' && SHORT_VIEWS[String(entity.slug).replace(/\/$/, '')];
+  if (whole) return { ...entity, slug: whole };
   return entity?.type === 'view' && ['energy-frontier/','energy-frontier/collision/'].includes(entity.slug)
     ? { ...entity, slug:entity.slug.slice(0,-1) } : entity;
 }

@@ -238,7 +238,8 @@ export async function mount(ctx) {
 
     ptRange.value = String(toStep(now.pt));
     ptRange.setAttribute('aria-valuetext', `${three(now.pt)} GeV per c`);
-    if (document.activeElement !== ptBox) ptBox.value = String(now.pt);
+    // Also while the box has the focus: Enter on a value out of range must show the one that is used.
+    if (ptBox.value !== String(now.pt)) ptBox.value = String(now.pt);
     ptOut.textContent = `${three(now.pt)} GeV/c`;
     charge.value = String(now.charge);
     preset.value = now.det;

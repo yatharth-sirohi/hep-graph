@@ -390,7 +390,8 @@ export async function mount(ctx) {
     headline.textContent = headlineText();
     const found = windowOf(view);
     chips.forEach((chip, i) => chip.setAttribute('aria-pressed', String(found === WINDOWS[i])));
-    for (const [input, value] of [[lo, view.lo], [hi, view.hi]]) if (document.activeElement !== input) input.value = String(value);
+    // Also while the box has the focus: Enter on a value out of range must show the one that is used.
+    for (const [input, value] of [[lo, view.lo], [hi, view.hi]]) if (input.value !== String(value)) input.value = String(value);
     pt.value = String(view.pt); eta.value = String(view.eta); bins.value = String(view.bins);
     both.checked = view.global;
     ptOut.textContent = `${view.pt} GeV`;

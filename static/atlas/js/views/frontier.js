@@ -219,7 +219,8 @@ export async function mount(ctx) {
     select.value = question.id;
     slider.value = String(Math.round((Math.log(k) / Math.log(K_MAX)) * steps));
     slider.setAttribute('aria-valuetext', `${times(k)} today’s exposure`);
-    if (document.activeElement !== number) number.value = String(k);
+    // Also while the box has the focus: Enter on a value out of range must show the one that is used.
+    if (number.value !== String(k)) number.value = String(k);
     for (const key of ['free', 'bg']) radios[key].checked = regime === key;
     radios.free.disabled = question.kind === 'precision';
     regimeNote.textContent = question.kind === 'precision'

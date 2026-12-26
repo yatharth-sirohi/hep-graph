@@ -129,6 +129,11 @@ const ROUTE = '/atlas/view/bend';
       await page.locator('#bt-table tbody tr').first().waitFor();
       assert.equal(await value(page, '#bt-pt-box'), kept);
     }
+    // Enter leaves the focus in the box: it must still show the value the page computes with.
+    await page.locator('#bt-pt-box').fill('99999');
+    await page.locator('#bt-pt-box').press('Enter');
+    await waitQuery(page, 'bt1=1000');
+    assert.equal(await value(page, '#bt-pt-box'), '1000');
   });
 
   await record('download the numbers: the rows, the sources and BibTeX', async (open) => {

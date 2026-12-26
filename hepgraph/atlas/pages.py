@@ -201,6 +201,12 @@ FREE_VIEWS = {
     'person': ('Researcher on the Atlas', 'Where the Atlas places one HEP Graph researcher.'),
     'room': ('Two detectors in one room', 'Two particle detectors side by side at the same scale, with a person, a bus and a building.'),
 }
+#: Short address of a view that has several pages -> the page it opens (as SHORT_VIEWS in js/state.js).
+SHORT_VIEWS = {
+    'agree': 'agree/w-mass', 'agree/w-mass/main': 'agree/w-mass', 'agree/higgs-mass/main': 'agree/higgs-mass',
+    'agree/muon-g-2': 'agree/muon-g-2/value', 'agree/neutrino-mixing': 'agree/neutrino-mixing/dm2-32',
+    'combine': 'combine/w-mass', 'discovery': 'discovery/higgs', 'limits': 'limits/wimp-si', 'ride': 'ride/lhc',
+}
 RESULTS_STORY, BEAM_SECTION = 'results-story', 'beam-section'
 DEFAULT_SHAFT_SITE = 'snolab-underground-lab'  # views/shaft-model.js DEFAULT_SITE
 BEAM_TITLE = 'Beam through the Earth'
@@ -716,6 +722,8 @@ class PageIndex:
         pages = self.pages()
         kind, _, slug = key.partition('/')
         view, _, argument = slug.partition('/')
+        if kind == 'view' and slug in SHORT_VIEWS:
+            key = f'view/{SHORT_VIEWS[slug]}'
         if kind == 'view' and view == 'tour' and argument:      # the same tour by its other address
             key = f'tour/{argument}'
         if kind == 'view' and view in (BEAM_SECTION, 'ride'):   # `lbnf~1`: another row of the same beam
