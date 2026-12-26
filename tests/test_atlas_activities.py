@@ -325,6 +325,7 @@ def test_pages(bundles):
                "nova-far-detector", "super-kamiokande"]
     assert {p for p in made if p.startswith("view/fire")} == {"view/fire", *(f"view/fire/{s}" for s in offered)}
     assert made["view/fire/cms"][0] == "Fire a particle in the CMS detector"
+    assert made["view/fire/icecube"][0] == "Fire a particle in the IceCube in-ice array"
     assert "view/activities" in pages.VIEW_PAGES
 
 

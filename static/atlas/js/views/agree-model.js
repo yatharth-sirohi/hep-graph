@@ -350,3 +350,13 @@ export function csvText(view, { link, accessed }) {
     rows,
   });
 }
+
+/** A result's name cut to `most` characters for the figure. Where the cut would leave two results
+ * with one name ("…, without CDF" and "…, with CDF"), the middle goes instead of the end. */
+export function shortName(name, all, most) {
+  if (name.length <= most) return name;
+  const start = name.slice(0, most - 1);
+  if (all.filter((other) => other.startsWith(start)).length < 2) return `${start}…`;
+  const tail = Math.min(12, most - 2);
+  return `${name.slice(0, most - 1 - tail)}…${name.slice(-tail)}`;
+}

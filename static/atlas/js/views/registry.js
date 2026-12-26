@@ -178,7 +178,7 @@ export const VIEWS = {
       if (!arg) return 'Fire a particle';
       const name = (atlas.detectors || {})[`detector:${arg}`]?.name;
       if (!name || (loader?.getModelIndex && !(await loader.getModelIndex()).models[arg]?.fire?.ok)) return null;
-      return `Fire a particle in ${name.endsWith('detector') ? 'the ' : ''}${name}`;
+      return `Fire a particle in ${/(detector|array)$/.test(name) ? 'the ' : ''}${name}`;
     },
   },
   // ---- shaft ride: /atlas/view/shaft/<site-slug> (no slug: SNOLAB)

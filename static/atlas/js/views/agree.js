@@ -6,7 +6,7 @@
 import { h, s, rich } from './chart.js';
 import {
   PANELS, clash, combine, coverage, csvText, distinctNames, fixed, maxShared, measurementOf, pText,
-  parseArg, places, pull, quantityOf, relation, selectionFrom, selectionParam, sharedFrom, standingSet, verdict,
+  parseArg, places, pull, quantityOf, relation, selectionFrom, selectionParam, sharedFrom, shortName, standingSet, verdict,
 } from './agree-model.js';
 import { UNIT_TEXT, bibtexText, buildModel, citationText, paperId } from './plot-model.js';
 import { PLOTS } from './plot-rows.js';
@@ -343,7 +343,7 @@ export async function mount(ctx) {
       const [v, e] = spans[i];
       const y = 14 + i * ROW;
       const on = chosen.has(item.id);
-      const name = item.name.length > (narrow.matches ? 19 : 36) ? `${item.name.slice(0, narrow.matches ? 18 : 35)}…` : item.name;
+      const name = shortName(item.name, shown.map((other) => other.name), narrow.matches ? 19 : 36);
       const g = s('g', { class: `ag-mark${on ? ' is-on' : ''}`, 'data-id': item.id }, [
         s('text', { x: 2, y: y + 4, class: 'ag-label' }, name),
         s('line', { class: 'ag-bar', x1: x(v - e), x2: x(v + e), y1: y, y2: y }),

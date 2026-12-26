@@ -100,6 +100,10 @@ console.log(JSON.stringify({
   roles: ['prediction', 'average'].map((role) => A.relation({ id: 'x#y', paper: { role }, point: {} }, w.items, wr)),
   names: Object.fromEntries(Object.entries(A.PANELS).flatMap(([plot, ids]) => ids.map((id) =>
     [`${plot}/${id}`, A.distinctNames(P.buildModel(bundles[plot], id)).items.filter((i) => A.measurementOf(i).ok).map((i) => i.fullName)]))),
+  short: Object.fromEntries(Object.entries(A.PANELS).flatMap(([plot, ids]) => ids.flatMap((id) => {
+    const names = A.distinctNames(P.buildModel(bundles[plot], id)).items.filter((i) => A.measurementOf(i).ok).map((i) => i.name);
+    return [19, 36].map((most) => [`${plot}/${id} ${most}`, names.map((n) => [n, A.shortName(n, names, most)])]);
+  }))),
   combinable: [A.combinable('muon-g-2', 'precision'), A.combinable('w-mass', 'main'), A.combinable('proton-decay', 'e-pi0')],
   panels: A.PANELS,
 }));
@@ -239,6 +243,14 @@ def test_no_two_results_of_a_panel_have_one_name(made):
     for panel, names in made["names"].items():
         assert len(set(names)) == len(names), (panel, sorted(n for n in names if names.count(n) > 1))
     assert "ATLAS and CMS, Run 1 combination (2015), two photons" in made["names"]["higgs-mass/main"]
+
+
+def test_a_name_cut_for_the_figure_is_still_the_name_of_one_result(made):
+    for key, names in made["short"].items():
+        cut = [short for _, short in names]
+        whole = {name for name, _ in names}
+        assert len(set(cut)) == len(whole), (key, sorted(c for c in cut if cut.count(c) > 1))
+        assert max(map(len, cut)) <= int(key.split()[1]), key
 
 
 def test_every_panel_starts_from_a_set_without_overlap_and_the_address_keeps_it(made):
