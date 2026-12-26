@@ -322,7 +322,7 @@ def test_what_stops_where_has_its_source():
 def test_pages(bundles):
     made = models.pages(bundles)
     offered = ["alice", "atlas", "cms", "lhcb", "dune-far-detector-1", "icecube", "juno", "lz",
-               "nova-far-detector", "super-kamiokande"]
+               "nova-far-detector", "super-kamiokande", "pierre-auger-observatory"]
     assert {p for p in made if p.startswith("view/fire")} == {"view/fire", *(f"view/fire/{s}" for s in offered)}
     assert made["view/fire/cms"][0] == "Fire a particle in the CMS detector"
     assert made["view/fire/icecube"][0] == "Fire a particle in the IceCube in-ice array"
