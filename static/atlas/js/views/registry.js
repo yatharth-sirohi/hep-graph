@@ -242,6 +242,13 @@ export const VIEWS = {
       subtitle: 'Made-up events fill a histogram until the bump appears',
     }],
   },
+  // ---- muon g-2, choose the theory input: /atlas/view/g-2-inputs (views/g-2-inputs.js)
+  'g-2-inputs': {
+    title: 'Muon g\u22122: choose the theory input',
+    load: () => import('./g-2-inputs.js'),
+    readsYear: false,
+    pageTitle: (arg) => (arg ? null : 'Muon g\u22122: choose the theory input'),
+  },
   // ---- ride the beam (ride.js): a proton through CERN's chain (`ride/lhc`), or a neutrino
   // through the Earth (`ride/<beamline>[~<row>]`).
   ride: {

@@ -136,6 +136,11 @@ export async function mount(ctx) {
       appLink(ctx, { type: 'view', slug: bundle.full_page }, 'This plot has a page of its own, with an exercise.'),
     ]));
   }
+  if (slug === 'muon-g-2') { // the tool on this plot's numbers (views/g-2-inputs.js)
+    root.append(h('p', { class: 'pp-own' }, [
+      appLink(ctx, { type: 'view', slug: 'g-2-inputs' }, 'Choose the theory input yourself and watch the difference change.'),
+    ]));
+  }
   host.body.append(root);
 
   const tail = () => {

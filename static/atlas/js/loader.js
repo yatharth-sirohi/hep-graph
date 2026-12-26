@@ -404,6 +404,12 @@ export async function getDiscovery() {
   return fetchJSON('models/discovery-higgs.json');
 }
 
+// ---- muon g-2: choose the theory input (views/g-2-inputs.js, A55): every term and measurement
+export async function getG2Inputs() {
+  if (!(await isBundleListed('models/g-2-inputs.json'))) throw new Error('this Atlas data has no muon g-2 inputs');
+  return fetchJSON('models/g-2-inputs.json');
+}
+
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------
 export async function getScaleStops() {
   if (!(await isBundleListed('models/powers-of-ten.json'))) throw new Error('this Atlas data has no lengths to zoom through');

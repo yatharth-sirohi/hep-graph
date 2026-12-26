@@ -72,6 +72,9 @@ VIEW_PAGES = {
     'view/detector-scale': ('Detector line-up', 'Particle detectors drawn side by side at the same scale, next to a person.'),
     'view/discovery/higgs': ('Watch a discovery grow: the Higgs boson',
                              'Made-up events fill a mass histogram until the bump stands out. See why five sigma takes data.'),
+    'view/g-2-inputs': ('Muon g−2: choose the theory input',
+                        'Choose which hadronic calculation the muon g−2 prediction rests on and watch the difference '
+                        'from experiment, and its number of sigma, change.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
     'view/design': ('Design a detector', 'Choose a tracker, a magnet coil, calorimeters and muon chambers, order them, '

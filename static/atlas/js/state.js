@@ -116,6 +116,21 @@ const onRoom = (entity) => entity?.type === 'view' && /^room(\/|$)/.test(String(
 // ---- room -- end --------------------------------------------------------------
 // ---- powers of ten (views/powers.js): `pt`, the power of ten of the metres shown
 const onPowers = (entity) => entity?.type === 'view' && /^powers\/?$/.test(entity.slug);
+// ---- muon g-2 inputs (views/g-2-inputs.js): `gt1` the hadronic term, `gt2` the other terms and
+// light-by-light, `gt3` the measurement. Kept as written; g-2-inputs-model.js reads them.
+const onG2 = (entity) => entity?.type === 'view' && /^g-2-inputs\/?$/.test(String(entity.slug));
+function parseG2(params) {
+  const out = {};
+  for (const key of ['gt1', 'gt2', 'gt3']) {
+    const text = params.get(key);
+    if (text !== null && /^[a-z0-9.~]{1,40}$/.test(text)) out[key] = text;
+  }
+  return Object.keys(out).length ? out : null;
+}
+function writeG2(params, view) {
+  for (const key of ['gt1', 'gt2', 'gt3']) if (view?.[key]) params.set(key, view[key]);
+}
+
 const powersPt = (value) => (Number.isFinite(value) ? Math.round(Math.min(7.4, Math.max(0.4, value)) * 100) / 100 : null);
 // ---- ride the beam (views/ride.js): `rs`, the stop of the ride, counted from 1.
 const onRide = (entity) => entity?.type === 'view' && String(entity.slug).startsWith('ride/');
@@ -173,6 +188,7 @@ function parseSearch(search) {
     designView: parseDesign(params),
     seesCase: seesCase(params.get('cs')),
     discovery: parseDiscovery(params),
+    g2: parseG2(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -334,6 +350,7 @@ function buildURL(state) {
   if (onDesign(state.entity)) for (const [k, name] of DESIGN_PARAMS) if (state.designView?.[name] != null) params.set(k, state.designView[name]);
   if (onSees(state.entity) && seesCase(state.seesCase)) params.set('cs', state.seesCase);
   if (onDiscovery(state.entity)) writeDiscovery(params, state.discovery);
+  if (onG2(state.entity)) writeG2(params, state.g2);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -390,6 +407,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onPowers(current.entity)) current.powersPt = null;
   if ('entity' in patch && !('designView' in patch) && previousEntity?.slug !== current.entity?.slug) current.designView = null;
   if (!onDiscovery(current.entity)) current.discovery = null;
+  if (!onG2(current.entity)) current.g2 = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   const url = buildURL(current);
@@ -465,7 +483,8 @@ export function patchFromLink(href) {
   if (entity) patch.entity = entity;
   const named = [['y', 'year'], ['t', 'topic'], ['s', 'status'], ['er', 'era'], ['fk', 'facilityKind'],
     ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe'], ['fp', 'fire'], ['pt', 'powersPt'], ['rs', 'rideStop'], ['cs', 'seesCase'], ['dl', 'designView'], ['dp', 'designView'], ['dg', 'designView'],
-    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery']];
+    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery'],
+    ['gt1', 'g2'], ['gt2', 'g2'], ['gt3', 'g2']];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }
