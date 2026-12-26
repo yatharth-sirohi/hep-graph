@@ -15,7 +15,7 @@
 .sx-btn { min-height: 44px; min-width: 44px; }
 .sx-verdict { border-left: 3px solid var(--teal); padding-left: var(--space-2); }
 .sx-verdict.sx-is-out { border-left-color: var(--amber); }
-.sx-verdict p + p, .sx-paper p + p { margin-top: var(--space-1); }
+.sx-verdict p + p, .sx-more p + p, .sx-paper p + p { margin-top: var(--space-1); }
 .sx-paper { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-2) var(--space-3); }
 .sx-small { font-size: var(--text-sm); color: var(--muted); }
 .sx-warn { font-size: var(--text-sm); color: var(--amber); }
@@ -45,6 +45,10 @@
 .sx-table caption { text-align: left; font-weight: 600; padding-bottom: var(--space-1); }
 .sx-table th, .sx-table td { text-align: left; padding: 6px var(--space-2); border-bottom: 1px solid var(--line); vertical-align: top; }
 .sx-table summary, .sx-quiet > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.sx-table summary, .sx-quiet > summary { color: var(--teal); list-style: none; }
+.sx-table summary::-webkit-details-marker, .sx-quiet > summary::-webkit-details-marker { display: none; }
+.sx-table summary::before, .sx-quiet > summary::before { content: "\25B8"; margin-right: 0.4em; }
+.sx-table details[open] > summary::before, .sx-quiet[open] > summary::before { content: "\25BE"; }
 .sx-table details q { display: block; max-width: 46ch; }
 .sx-said-excludes { color: var(--amber); font-weight: 700; }
 .sx-said-allows { color: var(--teal); font-weight: 700; }

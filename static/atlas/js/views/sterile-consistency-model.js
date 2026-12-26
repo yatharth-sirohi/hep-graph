@@ -159,6 +159,7 @@ export function entries(data, panels) {
           label: paper.short_label || point.from,
           paper,
           superseded: point.superseded_by || null,
+          supersededBy: papers[point.superseded_by]?.short_label || point.superseded_by || '',
           variable: panel === 'electron' ? 'sin22_14' : panel === 'appearance' ? 'sin22_mue' : muon.get(point.id) || null,
         });
       }
@@ -244,7 +245,7 @@ export function evaluate(data, panels, inputs) {
       continue;
     }
     let out;
-    if (e.superseded) out = silent(`replaced by a later result (${e.superseded})`);
+    if (e.superseded) out = silent(`replaced by a later result (${e.supersededBy})`);
     else if (!e.drawn) out = silent(p.why_not);
     else if (value === null) out = silent('which muon variable this line is in is not recorded');
     else out = judge(p, value, dm2);

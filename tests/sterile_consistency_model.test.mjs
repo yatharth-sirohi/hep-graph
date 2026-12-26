@@ -96,6 +96,11 @@ test('every published search of the plot is answered once', () => {
   }
 });
 
+test('a replaced result names its successor in a reader\'s words', () => {
+  assert.equal(get(published(), 'prospect-2018-sterile#electron').reason, 'replaced by a later result (PROSPECT 2024)');
+  for (const r of published().rows) assert.doesNotMatch(r.reason, /-sterile/);
+});
+
 test('the combined statement holds only inside the drawn region and below its mass', () => {
   const id = 'combined#appearance-allowed-99';
   assert.equal(get(published(), id).verdict, 'excludes');

@@ -69,7 +69,10 @@ const READY = '#sx-table tbody tr';
     assert.equal(await page.locator('#sx-verdict').getAttribute('data-published'), 'yes');
     assert.equal(await page.locator('#sx-verdict').getAttribute('data-summary'), 'excluded');
     assert.deepEqual(await excluders(page), DEFAULT_OUT);
-    const said = await page.locator('#sx-verdict').innerText();
+    const said = `${await page.locator('#sx-verdict').innerText()}\n${await page.locator('#sx-more').innerText()}`;
+    // The drawings answer in the same screen as the controls.
+    const seen = await page.evaluate(() => [...document.querySelectorAll('.sx-svg')].every((el) => el.getBoundingClientRect().bottom <= window.innerHeight));
+    assert.ok(seen, 'the three drawings are in the first screen');
     assert.match(said, /Appearance searches: none excludes it/);
     assert.match(said, /0\.559 eV².*0\.00631.*by construction.*our choice/s);
     assert.match(said, /our reading/);
@@ -121,6 +124,11 @@ const READY = '#sx-table tbody tr';
     assert.match(await page.locator('#sx-pg').innerText(), /no row for DeepCore/);
     assert.doesNotMatch(await page.locator('#sx-pg').innerText(), /10⁻⁷/);
     assert.equal(await page.locator('[data-door="minos-plus"]').count(), 1);
+    // The control leaves out one at a time: "leave it out" is said only when nothing is out yet.
+    const one = await open('?st1=0.0001&st2=0.0065&st3=0.5');
+    assert.match(await one.locator('#sx-only').innerText(), /^Only MINOS\+ stands in the way/);
+    await one.locator('#sx-without').selectOption('nova');
+    assert.match(await one.locator('#sx-only').innerText(), /^With NOvA left out, only MINOS\+ still excludes it/);
   });
 
   await record('the address restores the state, and nonsense is ignored', async (open) => {

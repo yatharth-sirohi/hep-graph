@@ -26,8 +26,8 @@ const CONTROLS = [
   { key: 'dm2', id: 'sx-dm2', name: 'Mass splitting \u0394m\u00b2\u2084\u2081', unit: 'eV\u00b2' },
 ];
 // The drawing: every panel has the same two logarithmic axes.
-const W = 340; const H = 300;
-const BOX = { x: 46, y: 26, w: 282, h: 226 };
+const W = 340; const H = 312;
+const BOX = { x: 46, y: 34, w: 282, h: 226 };
 const XD = [1e-4, 1];
 const YD = [RANGES.dm2.min, RANGES.dm2.max];
 const logAt = (v, [lo, hi]) => Math.log(v / lo) / Math.log(hi / lo);
@@ -194,7 +194,7 @@ export async function mount(ctx) {
     for (let k = -4; k <= 0; k += 1) {
       const x = BOX.x + px(10 ** k);
       parts.push(s('path', { class: 'sx-grid-line', d: `M${x} ${BOX.y}v${BOX.h}` }),
-        s('text', { class: 'sx-tick', x, y: BOX.y + BOX.h + 15, 'text-anchor': k === 0 ? 'end' : 'middle' }, k === 0 ? '1' : num(10 ** k).replace('1\u00d7', '')));
+        s('text', { class: 'sx-tick', x, y: BOX.y + BOX.h + 19, 'text-anchor': k === 0 ? 'end' : 'middle' }, k === 0 ? '1' : num(10 ** k).replace('1\u00d7', '')));
     }
     for (const v of [0.01, 0.1, 1, 10, 100]) {
       const y = BOX.y + py(v);
@@ -247,6 +247,7 @@ export async function mount(ctx) {
 
   // ------------------------------------------------------------------ the reading
   const verdict = h('section', { class: 'sx-verdict', id: 'sx-verdict', 'aria-labelledby': 'sx-verdict-head' });
+  const more = h('div', { class: 'sx-more', id: 'sx-more' });
   const paper = h('section', { class: 'sx-paper', id: 'sx-paper', 'aria-labelledby': 'sx-paper-head' });
   const names = (rows) => rows.map((r) => `${r.label}${r.level ? ` (${r.level})` : ''}`).join(', ');
   const isStart = () => ['ue4', 'um4', 'dm2', 'without'].every((key) => inputs[key] === start[key]);
@@ -263,9 +264,14 @@ export async function mount(ctx) {
       h('h3', { id: 'sx-verdict-head' }, excluded ? 'Your point is excluded by the drawn lines' : 'No drawn line excludes your point'),
       h('p', { id: 'sx-appearance' }, `Appearance searches: ${appearance.length ? `excluded by ${names(appearance)}` : 'none excludes it'}.`),
       h('p', { id: 'sx-disappearance' }, `Disappearance searches: ${disappearance.length ? `excluded by ${names(disappearance)}` : 'none excludes it'}.`),
-      combined?.note ? h('p', { class: 'sx-small', id: 'sx-note' }, [`The combined Daya Bay, MINOS+ and Bugey-3 verdict is ${combined.note}. `, link(combined.sources[0], 'The paper')]) : null,
-      out.onlyExperiment ? h('p', { id: 'sx-only' }, `Only ${nameOf(out.onlyExperiment)} stands in the way: leave it out and nothing drawn here excludes the point.`) : null,
+      // The control leaves out one experiment at a time, so with one out already this is no advice.
+      out.onlyExperiment ? h('p', { id: 'sx-only' }, inputs.without
+        ? `With ${nameOf(inputs.without)} left out, only ${nameOf(out.onlyExperiment)} still excludes it.`
+        : `Only ${nameOf(out.onlyExperiment)} stands in the way: leave it out and nothing drawn here excludes the point.`) : null,
       inputs.without ? h('p', { id: 'sx-left' }, `Left out: ${nameOf(inputs.without)}.`) : null,
+    ].filter(Boolean));
+    more.replaceChildren(...[
+      combined?.note ? h('p', { class: 'sx-small', id: 'sx-note' }, [`The combined Daya Bay, MINOS+ and Bugey-3 verdict is ${combined.note}. `, link(combined.sources[0], 'The paper')]) : null,
       h('p', { class: 'sx-small' }, NOT_FAVOURED),
       isStart() ? h('p', { class: 'sx-start', id: 'sx-start' }, [
         `This is the point that appearance data alone prefer: \u0394m\u00b2 = ${num(fit.dm2.value)} eV\u00b2 and sin\u00b22\u03b8\u03bce = 4 |Ue4|\u00b2 |U\u03bc4|\u00b2 = ${num(out.mixings.sin22_mue)} (`,
@@ -432,10 +438,11 @@ export async function mount(ctx) {
   ].map((words) => h('li', {}, words)))]);
 
   const root = h('div', { class: 'sx-page' }, [
-    h('p', { class: 'sx-intro' }, 'LSND and MiniBooNE saw muon neutrinos turn into electron neutrinos more often than three neutrinos allow. Could a fourth, sterile one explain it? Choose it, and see which experiments say no.'),
-    controls, verdict, paper,
-    h('p', { class: 'sx-small', id: 'sx-key' }, 'In the drawings: your point is the ring. Thick line: excludes it. Thin line: allows it. Dashed: says nothing at this mass, or left out. A line rules out what is to its right. Stars and dotted outlines are hints. Replaced results are not drawn.'),
+    h('p', { class: 'sx-intro' }, 'LSND and MiniBooNE reported more electron neutrinos in their muon-neutrino beams than three neutrinos account for. Could a fourth, sterile one explain it? Choose it, and see which experiments say no.'),
+    controls, verdict,
     h('div', { class: 'sx-panels' }, figures.map((p) => p.figure)),
+    h('p', { class: 'sx-small', id: 'sx-key' }, 'In the drawings: your point is the ring. Thick line: excludes it. Thin line: allows it. Dashed: says nothing at this mass, or left out. A line rules out what is to its right. Stars and dotted outlines are hints. Replaced results are not drawn.'),
+    more, paper,
     section('sx-doors-box', 'sx-doors-head', 'If one experiment is left out', [doorsBody]),
     section('sx-hints-box', 'sx-hints-head', 'The hints', [hintsBody]),
     table('sx-table', 'Every search that says something about your point', bodies[0]),
