@@ -115,6 +115,19 @@ test('download the numbers', () => {
   assert.match(published.find((r) => r.name === 'star_reach_kp').note, /Transverse momentum/);
 });
 
+test('the downloaded outputs carry the page\u2019s warnings', () => {
+  const at = (o) => m.downloadRows(data, { ...m.defaultInputs(data), ...o }).filter((r) => r.kind === 'output');
+  const time = (rows) => rows.find((r) => r.name === 'Flight time, kaon').note;
+  const share = (rows) => rows.find((r) => r.name.startsWith('Share taken'));
+  assert.equal(time(at({})), '');
+  assert.match(time(at({ momentum: 0.2 })), /never arrives/);
+  assert.match(time(at({ momentum: 0.5 })), /Only a guide/);
+  near(share(at({})).value, 0.0865, 0.0005);
+  assert.equal(share(at({ momentum: 0.2 })).value, 'less than 0.0001'); // not a bare 0
+  assert.match(share(at({ momentum: 0.2 })).note, /never arrives.*wrong matches/);
+  assert.match(at({}).find((r) => r.name.startsWith('Momentum up to')).note, /at least 3 standard deviations/);
+});
+
 test('peaks far apart: both are still sampled at their tops', () => {
   const inputs = { momentum: 0.3, path: 15, resolution: 10, pair: 'kp' };
   const p = m.peaks(data, inputs, 481);

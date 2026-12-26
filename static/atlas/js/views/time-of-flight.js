@@ -7,7 +7,7 @@ import * as state from '../state.js';
 import { buildCsv, accessDate, downloadFile } from '../research/files.js';
 import { citationFor } from '../research/bibtex.js';
 import {
-  CONTROLS, PAIRS, PRESETS, defaultInputs, downloadRows, guideBelow, minimumPt, normaliseInputs,
+  CONTROLS, LEAST_SHARE, PAIRS, PRESETS, defaultInputs, downloadRows, guideBelow, minimumPt, normaliseInputs,
   peaks, presetInputs, publishedFor, reachMomentum, results, tidy,
 } from './time-of-flight-model.js';
 
@@ -48,7 +48,7 @@ function sigmaText(r) {
   const text = r.sigmas.toFixed(2);
   return !r.identified && text === '3.00' ? '2.99' : text;
 }
-const shareText = (m) => (m < 1e-4 ? 'less than 0.01%' : `${num(100 * m, 2)}%`);
+const shareText = (m) => (m < LEAST_SHARE ? 'less than 0.01%' : `${num(100 * m, 2)}%`);
 const aliveText = (f) => (f > 0.9995 ? 'more than 99.9%' : f < 1e-3 ? 'less than 0.1%' : `${(100 * f).toFixed(1)}%`);
 
 export async function mount(ctx) {
@@ -182,7 +182,7 @@ export async function mount(ctx) {
     else if (r.identified) words = `Identified: ${sigmaText(r)} standard deviations, at least the ${threshold} this page asks for.`;
     else if (r.sigmas >= threshold - 0.5) words = `Not quite: ${sigmaText(r)} standard deviations, just short of ${threshold}.`;
     else words = `Not identified: ${sigmaText(r)} standard deviations; this page asks for ${threshold}.`;
-    verdict.replaceChildren(h('strong', {}, words), ` A ${light} and a ${heavy} of ${num(now.momentum)} GeV/c over ${num(now.path)} m, timed to ${num(now.resolution)} ps.`);
+    verdict.replaceChildren(h('strong', {}, words), ` A ${light} and a ${heavy} of ${num(now.momentum)} GeV/c over ${num(now.path)}\u00a0m, timed to ${num(now.resolution)}\u00a0ps.`);
     verdict.dataset.state = curls ? 'curls' : r.identified ? 'identified' : 'not';
 
     const matches = publishedFor(data, now);
@@ -198,8 +198,8 @@ export async function mount(ctx) {
 
     const notes = [];
     if (curls) notes.push(`A track at right angles to the beam with less than ${num(minimumPt(data, now.path), 2)} GeV/c curls up in ALICE\u2019s ${fact('alice_field').display} field and never reaches ${num(now.path)} m. The times below are what a straight path would give. ALICE prints ${fact('alice_curl_pt').display}.`);
-    else if (now.momentum < guideBelow(data)) notes.push(`Below about ${num(guideBelow(data), 1)} GeV/c the times are only a guide: a real track curls (a longer path), and slow particles lose speed or stop on the way.`);
-    if (r.mistaken < 1e-4) notes.push('So far apart, the bell curve no longer decides what is mistaken: rare long tails and wrong matches of track and hit do.');
+    else if (now.momentum < guideBelow(data)) notes.push(`Below about ${num(guideBelow(data), 2)} GeV/c the times are only a guide: a real track curls (a longer path), and slow particles lose speed or stop on the way.`);
+    if (r.mistaken < LEAST_SHARE) notes.push('So far apart, the bell curve no longer decides what is mistaken: rare long tails and wrong matches of track and hit do.');
     warn.replaceChildren(...notes.map((words2) => h('p', { class: 'tf-warn' }, words2)));
   }
 
@@ -281,7 +281,7 @@ export async function mount(ctx) {
     const made = citationFor({ type: 'document', id, name: src.title, date: src.date, reference: src.reference });
     if (made.ok) return made.text.trim();
     // A listing with neither a DOI nor an arXiv number on file: cited by its address.
-    return `@misc{${id.replace(/^src:/, '')},\n  title = {{${src.title}}},\n  howpublished = {${src.publisher}},\n  year = {${String(src.date).slice(0, 4)}},\n  url = {${src.url}}\n}`;
+    return `@misc{${id.replace(/^src:/, '')},\n  title = {{${src.title}}},\n  howpublished = {${src.publisher}},\n${src.date ? `  year = {${String(src.date).slice(0, 4)}},\n` : ''}  url = {${src.url}}\n}`;
   }).join('\n\n')}\n`;
   const CSV_HEADER = ['kind', 'name', 'value', 'unit', 'source_id', 'reference', 'quote', 'locator', 'note'];
   const csv = () => buildCsv({

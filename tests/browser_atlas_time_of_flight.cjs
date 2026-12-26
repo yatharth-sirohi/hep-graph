@@ -139,6 +139,7 @@ const ROUTE = '/atlas/view/time-of-flight';
     assert.match(await take('#tf-cite'), /Values from:[\s\S]*\[7\] /);
     const bib = await take('#tf-bib');
     assert.equal((bib.match(/^@/gm) || []).length, 7);
+    assert.doesNotMatch(bib, /null|undefined/); // the NIST page has no date on file
     assert.match(bib, /eprint\s*=\s*\{1806\.03825\}/);
   });
 

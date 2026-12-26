@@ -256,11 +256,24 @@ export function publishedFor(data, inputs) {
     .map((p) => ({ id: p.id, label: p.label, fact: p.reach[inputs.pair], reach: value(data, p.reach[inputs.pair]) }));
 }
 
+/** What a reader of the downloaded outputs must know where the straight path fails; '' elsewhere. */
+function caution(data, inputs, r) {
+  if (r.reachesLayer === false) return 'A track at right angles to the beam curls up in ALICE\u2019s field and never arrives: this is what a straight path would give.';
+  return inputs.momentum < guideBelow(data)
+    ? 'Only a guide at this low momentum: a real track curls, and slow particles lose speed or stop on the way.' : '';
+}
+
+/** Below this share the bell curve no longer decides what is mistaken: never print the number. */
+export const LEAST_SHARE = 1e-4;
+
 /** "Download the numbers": inputs, outputs and every published value, as plain objects. */
 export function downloadRows(data, rawInputs) {
   const inputs = normaliseInputs(data, rawInputs);
   const r = results(data, inputs);
-  const row = (kind, name, v, unit = '') => ({ kind, name, value: v, unit, source: '', paper: '', quote: '', locator: '', note: '' });
+  const warned = caution(data, inputs, r);
+  const row = (kind, name, v, unit = '', note = kind === 'output' ? warned : '') => ({ kind, name, value: v, unit, source: '', paper: '', quote: '', locator: '', note });
+  const tails = r.mistaken < LEAST_SHARE;
+  const threshold = `Identified means at least ${data.facts.identified_sigma.display}.`;
   const rows = Object.entries(CONTROLS).map(([name, c]) => row('input', c.label,
     name === 'pair' ? PAIRS[inputs.pair].join(' and ') : inputs[name], c.unit));
   r.species.forEach((s, i) => {
@@ -270,10 +283,11 @@ export function downloadRows(data, rawInputs) {
   rows.push(
     row('output', 'Time gap', r.gap, 'ps'),
     row('output', 'Separation', r.sigmas, 'standard deviations'),
-    row('output', 'Share taken for the other kind (equal numbers, cut half-way)', r.mistaken),
-    row('output', 'Momentum up to which the pair is identified', r.reach, 'GeV/c'),
-    row('output', 'Resolution needed to identify at this momentum', r.neededResolution, 'ps'),
-    row('output', 'Flight path needed to identify at this momentum', r.neededPath, 'm'),
+    row('output', 'Share taken for the other kind (equal numbers, cut half-way)', tails ? `less than ${LEAST_SHARE}` : r.mistaken, '',
+      tails ? `${warned} So far apart, long tails and wrong matches decide this, not the bell curve.`.trim() : warned),
+    row('output', 'Momentum up to which the pair is identified', r.reach, 'GeV/c', threshold),
+    row('output', 'Resolution needed to identify at this momentum', r.neededResolution, 'ps', `${threshold} ${warned}`.trim()),
+    row('output', 'Flight path needed to identify at this momentum', r.neededPath, 'm', `${threshold} ${warned}`.trim()),
   );
   for (const [key, fact] of Object.entries(data.facts)) {
     rows.push({
