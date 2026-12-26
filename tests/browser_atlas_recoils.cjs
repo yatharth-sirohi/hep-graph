@@ -114,6 +114,29 @@ const ROUTE = '/atlas/view/recoils';
     assert.equal(await stat(page, 'events'), '1.62');
   });
 
+  await record('one arrow press always moves a control, and a typed value shows what was kept', async (open) => {
+    const page = await open();
+    const press = async (id, key) => {
+      const was = Number(await value(page, id));
+      await page.locator(id).press(key);
+      return Number(await value(page, id)) - was;
+    };
+    for (const name of ['mass', 'sigma', 'exposure', 'threshold', 'vesc']) {
+      for (let i = 0; i < 4; i += 1) assert.ok(await press(`#wr-${name}`, 'ArrowRight') > 0, `${name} right`);
+      for (let i = 0; i < 4; i += 1) assert.ok(await press(`#wr-${name}`, 'ArrowLeft') < 0, `${name} left`);
+    }
+    await waitQuery(page, '');
+    await page.locator('#wr-sigma-box').press('ArrowUp');
+    assert.equal(await value(page, '#wr-sigma-box'), '9.3e-48');
+    await page.locator('#wr-mass-box').fill('999999');
+    await page.locator('#wr-mass-box').press('Enter');
+    assert.equal(await value(page, '#wr-mass-box'), '10000');
+    assert.equal(await page.locator('#wr-you').evaluate((el) => el.closest('[clip-path]')), null); // whole at the edge
+    await page.locator('#wr-reset').click();
+    await page.locator('#wr-exposure').press('Home');
+    assert.equal(await stat(page, 'none'), '99.5%');
+  });
+
   await record('a particle below what the detector can see', async (open) => {
     const page = await open('?wr1=5');
     assert.equal(await stat(page, 'published'), 'none published');

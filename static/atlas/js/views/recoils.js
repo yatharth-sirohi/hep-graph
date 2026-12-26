@@ -54,6 +54,7 @@ const published = (x) => (x == null ? 'none published' : `${num(x)} cm²`);
 function chance(p) {
   if (p < 1e-6) return 'less than 0.0001%';
   if (p > 0.999) return 'more than 99.9%';
+  if (p > 0.99) return `${(100 * p).toFixed(1)}%`; // never rounded up to 100%
   return `${num(100 * p, p > 0.01 ? 2 : 1)}%`;
 }
 
@@ -105,18 +106,38 @@ export async function mount(ctx) {
   const toStep = (id, v) => Math.round((LOG_STEPS * Math.log(v / control[id].min)) / Math.log(control[id].max / control[id].min));
   const fromStep = (id, n) => Number((control[id].min * (control[id].max / control[id].min) ** (n / LOG_STEPS)).toPrecision(2));
 
+  /** The two-figure value at step n of a log slider, always past the present value in the direction of the
+   *  move: one step is finer than two figures, so a single arrow press could round back to where it was. */
+  function stepped(id, n) {
+    const way = Math.sign(n - toStep(id, now[id]));
+    let v = way ? fromStep(id, n) : now[id];
+    for (let at = n + way; way && (v - now[id]) * way <= 0 && at >= 0 && at <= LOG_STEPS; at += way) v = fromStep(id, at);
+    return v;
+  }
+
   function slider(id, label) {
     const c = control[id];
     const log = isLog(id);
     const input = h('input', { type: 'range', id: `wr-${id}`, min: log ? 0 : c.min, max: log ? LOG_STEPS : c.max, step: log ? 1 : STEP[id] });
     const out = h('output', { class: 'wr-num', for: `wr-${id}`, id: `wr-${id}-out` });
-    input.addEventListener('input', () => change({ [id]: log ? fromStep(id, Number(input.value)) : Number(input.value) }));
+    input.addEventListener('input', () => change({ [id]: log ? stepped(id, Number(input.value)) : Number(input.value) }));
     inputs[id] = input;
     outputs[id] = out;
     let box = null;
     if (log) {
       box = h('input', { type: 'number', id: `wr-${id}-box`, min: c.min, max: c.max, step: 'any', inputmode: 'decimal', 'aria-label': `${label} in ${c.unit}, typed` });
-      box.addEventListener('change', () => change({ [id]: box.value === '' ? null : Number(box.value) }, true));
+      box.addEventListener('change', () => {
+        change({ [id]: box.value === '' ? null : Number(box.value) }, true);
+        box.value = String(now[id]); // what was kept, also when Enter leaves the focus here
+      });
+      // The browser's own step would add 1, whatever the unit: an arrow key moves as the slider does.
+      box.addEventListener('keydown', (event) => {
+        const way = { ArrowUp: 1, ArrowDown: -1 }[event.key];
+        if (!way) return;
+        event.preventDefault();
+        change({ [id]: stepped(id, Math.min(LOG_STEPS, Math.max(0, toStep(id, now[id]) + way))) });
+        box.value = String(now[id]);
+      });
       boxes[id] = box;
     }
     return h('div', { class: 'wr-control' }, [
@@ -259,7 +280,8 @@ export async function mount(ctx) {
       path(curve.map((r) => [r.mass, r.counting]), f.sx, f.sy, 'wr-count', 10 ** (lo - 1)),
       path(curve.map((r) => [r.mass, r.scaled]), f.sx, f.sy, 'wr-scaled', 10 ** (lo - 1)),
     );
-    f.area.append(s('circle', { class: 'wr-point', id: 'wr-you', cx: f.sx(now.mass).toFixed(2), cy: f.sy(now.sigma).toFixed(2), r: 6 }));
+    // outside the clipped area, so that it is whole at the ends of the controls
+    lim.svg.append(s('circle', { class: 'wr-point', id: 'wr-you', cx: f.sx(now.mass).toFixed(2), cy: f.sy(now.sigma).toFixed(2), r: 6 }));
     lim.desc.textContent = `Your particle: ${num(now.mass)} GeV/c², ${num(now.sigma)} cm². LZ’s published limit there: ${published(sum.published)}. This detector counting only: ${cross(sum.counting)}. The table below has the numbers.`;
     const masses = [...new Set([...TABLE_MASSES, now.mass])].sort((a, b) => a - b);
     const rows = limitCurve(data, now, masses);
