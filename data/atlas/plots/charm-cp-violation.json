@@ -12,7 +12,7 @@
       "id": "difference",
       "lede": "Do charm particles and their antiparticles decay differently? Subtracting the asymmetry of one decay from another cancels much that could mislead.",
       "left_out": [
-        "Later LHCb results reuse earlier data, so the marks are not independent. Replaced ones are drawn hollow.",
+        "Later results of one experiment reuse its earlier data, so the marks are not independent. Replaced ones are drawn hollow.",
         "The Belle mark is a preliminary value from a conference report."
       ],
       "read": "Zero means no difference. The lines on each mark are its uncertainty; they shrink as samples grow. A mark is convincing only when it stands many of its own uncertainties from zero, as the discovery does. The discovery’s own lines are shorter than its mark.",
@@ -52,7 +52,7 @@
       "id": "kk",
       "lede": "The first searches looked at each decay on its own. Here the neutral charm meson decays into a pair of kaons.",
       "left_out": [
-        "Still older searches are not drawn.",
+        "Older searches by E691, E687 and CLEO (1991 to 1995) are not drawn.",
         "Some marks reuse earlier data, so they are not independent."
       ],
       "read": "Zero means no difference. The oldest marks have lines so long that a real effect of the size later found would be far too small to see in them. More data made the lines short.",
@@ -107,10 +107,9 @@
       "id": "pipi",
       "lede": "The same charm meson can instead decay into a pair of pions, which is the other half of the difference.",
       "left_out": [
-        "Still older searches are not drawn.",
         "Some marks reuse earlier data, so they are not independent."
       ],
-      "read": "Zero means no difference. Lines are longer than for kaons in the same experiment. A later result on this decay alone, the first evidence in a single decay, is listed below the plot.",
+      "read": "Zero means no difference. Lines are longer than for kaons in the same experiment. Later, LHCb combined its results and found the first evidence in a single decay, this one. It is a slightly different quantity, so it is listed below the plot.",
       "series": [
         {
           "id": "fixed-target",

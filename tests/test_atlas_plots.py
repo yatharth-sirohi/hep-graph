@@ -126,7 +126,7 @@ MINIMUM = {
     "higgs-mass": {"main": 14},
     "w-mass": {"main": 20, "first": 8},
     "rare-kaon-decays": {"charged": 10, "neutral": 13},
-    "charm-cp-violation": {"difference": 7, "kk": 11, "pipi": 10},
+    "charm-cp-violation": {"difference": 8, "kk": 11, "pipi": 10},
     "sterile-neutrinos": {"electron": 12, "appearance": 19, "muon": 11},
 }
 
