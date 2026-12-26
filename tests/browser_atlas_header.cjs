@@ -316,7 +316,11 @@ const IDS = ["mode-buttons", "tours-mode-btn", "filters-btn", "theme-btn", "expo
       ["results-story", ".rs-scroll", ".rs-lede"],
     ]) {
       const page = await open(`/atlas/view/${route}`, PHONE);
-      const top = async (selector) => (await page.locator(selector).first().boundingBox()).y;
+      // A chart may be drawn again while it settles: wait for one that is on the page, then read it.
+      const top = async (selector) => (await page.waitForFunction((css) => {
+        const box = document.querySelector(css)?.getBoundingClientRect();
+        return box && box.width > 0 && box.height > 0 ? { y: box.top + window.scrollY } : null;
+      }, selector)).evaluate((found) => found.y);
       assert.ok(await top(picture) < 520, `${route}: the picture starts at ${await top(picture)} px`);
       assert.ok(await top(lede) > await top(picture), `${route}: the introduction follows the picture`);
       await page.context().close();
