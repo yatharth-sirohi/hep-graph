@@ -12,11 +12,13 @@
     ]
   },
   "detector": "katrin",
-  "lead": "Fire an electron from the tritium source and see whether the spectrometer lets it through to the detector.",
+  "lead": "Fire an electron from the tritium source and see whether the spectrometer lets it through to the detector. The spectrometer’s voltage is the filter.",
   "leaves_out": [
     "The simple non-relativistic rule of the paper is used; relativity would change the numbers by a few per cent at most.",
     "Energy lost by scattering in the tritium gas, and the spread of the fields and the voltage across the beam, are left out.",
     "Half of all electrons start towards the other end of the source, away from the spectrometer. The share given is of that other half.",
+    "Only the main spectrometer is drawn. The smaller pre-spectrometer and the magnets between the source and it are left out.",
+    "Every electron that reaches the detector is taken as counted; a real detector misses some.",
     "The paths are not to scale: the real circles are tiny, and the electron is drawn once, not back and forth."
   ],
   "numbers": {
@@ -83,7 +85,7 @@
         {
           "label": "Turning sideways motion into forward motion",
           "locator": "arXiv:2103.04755, section 5.1",
-          "quote": "the magnetic gradient force transforms the cyclotron energy of the isotropically emitted electrons into the longitudinal",
+          "quote": "the magnetic gradient force transforms the cyclotron energy of the isotropically emitted electrons into the longitudinal component",
           "sources": [
             "src:geo-kit-katrin-design-paper"
           ]
@@ -130,7 +132,7 @@
         {
           "label": "The largest angle let through",
           "locator": "arXiv:2103.04755, section 2.2",
-          "quote": "The ratio of 𝐵S to 𝐵max defines the maximum",
+          "quote": "The ratio of 𝐵S to 𝐵max defines the maximum accepted pitch angle",
           "sources": [
             "src:geo-kit-katrin-design-paper"
           ]
@@ -173,7 +175,7 @@
         {
           "label": "Turning sideways motion into forward motion",
           "locator": "arXiv:2103.04755, section 5.1",
-          "quote": "the magnetic gradient force transforms the cyclotron energy of the isotropically emitted electrons into the longitudinal",
+          "quote": "the magnetic gradient force transforms the cyclotron energy of the isotropically emitted electrons into the longitudinal component",
           "sources": [
             "src:geo-kit-katrin-design-paper"
           ]

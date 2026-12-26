@@ -77,13 +77,13 @@ export function beamSvg(record, ev, { theme, width = 640 } = {}) {
 }
 
 /** The marker of one electron on the map: a dot when counted, a cross when the voltage turns it
- * back, a square when the pinch magnet does. */
-function marker(p, x, y, outcome, label) {
+ * back, a square when the pinch magnet does. `below`: its number goes under it, clear of the edge. */
+function marker(p, x, y, outcome, label, below) {
   const o = { class: `ff-shot ff-${outcome}` };
   if (outcome === 'detected') p.add('circle', { cx: x, cy: y, r: 6, fill: p.c.person, ...o });
   else if (outcome === 'mirrored') p.add('rect', { x: x - 5.5, y: y - 5.5, width: 11, height: 11, fill: 'none', stroke: p.c.person, 'stroke-width': 2.5, ...o });
   else p.add('path', { d: `M${num(x - 5)},${num(y - 5)}l10,10M${num(x - 5)},${num(y + 5)}l10,-10`, stroke: p.c.person, 'stroke-width': 2.5, fill: 'none', ...o });
-  if (label != null) p.text(x + 9, y - 5, String(label));
+  if (label != null) p.text(x + 9, below ? y + 14 : y - 5, String(label));
 }
 
 export const MAP = { from: -3, to: 6, top: 90 };
@@ -121,6 +121,6 @@ export function mapSvg(record, shots, { theme, width = 640 } = {}) {
   }
   p.text(left - 36, 16, 'Starting angle');
   p.text((left + right) / 2, height - 8, 'Energy above the filter (eV)', { 'text-anchor': 'middle' });
-  shots.forEach((ev) => marker(p, sx(ev.surplus), sy(ev.angle), ev.outcome, ev.n));
+  shots.forEach((ev) => marker(p, sx(ev.surplus), sy(ev.angle), ev.outcome, ev.n, ev.outcome === 'detected' && ev.angle > 0));
   return { svg: p.svg(), height, sx, sy };
 }
