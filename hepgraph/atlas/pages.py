@@ -130,6 +130,9 @@ VIEW_PAGES = {
     'view/tritium-endpoint': ('Weigh the neutrino at the tritium endpoint',
                               'Change the neutrino mass and see the end of the tritium spectrum answer, then turn a fit '
                               'into the upper limit KATRIN publishes.'),
+    'view/double-beta-reach': ('How big and how clean must a double-beta experiment be',
+                               'Change the isotope, exposure, background and resolution of a search for neutrinoless '
+                               'double-beta decay and see the half-life and neutrino mass it reaches, beside published figures.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
     **{f'view/agree/{path}': (f'Do these measurements agree? {what}',  # the words of the plot's record, as registry.js

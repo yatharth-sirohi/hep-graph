@@ -425,6 +425,7 @@ export async function getModel(slug) {
     'half-life-to-mass',
     'muon-wiggle',
     'tritium-endpoint',
+    'double-beta-reach',
   ].includes(slug)
       || slug.startsWith('fire-') || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
@@ -546,6 +547,12 @@ export async function getHalfLife() {
 export async function getWiggle() {
   if (!(await isBundleListed('models/muon-wiggle.json'))) throw new Error('this Atlas data has no muon storage ring figures');
   return fetchJSON('models/muon-wiggle.json');
+}
+
+// ---- how big and how clean (views/double-beta-reach.js, A51): constants, isotopes, published cases
+export async function getDoubleBetaReach() {
+  if (!(await isBundleListed('models/double-beta-reach.json'))) throw new Error('this Atlas data has no double-beta figures');
+  return fetchJSON('models/double-beta-reach.json');
 }
 
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------

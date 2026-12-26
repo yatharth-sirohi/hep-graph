@@ -26,6 +26,7 @@ STYLESHEETS = [
     ROOT / "static" / "atlas" / "z-peak.css",
     ROOT / "static" / "atlas" / "half-life-to-mass.css",
     ROOT / "static" / "atlas" / "muon-wiggle.css",
+    ROOT / "static" / "atlas" / "double-beta-reach.css",
 ]
 
 

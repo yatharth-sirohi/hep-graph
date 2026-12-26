@@ -238,6 +238,29 @@ function parseTritium(params) {
 function writeTritium(params, view) {
   for (const [param, key] of TRITIUM_PARAMS) if (view?.[key] != null) params.set(param, String(view[key]));
 }
+// ---- how big and how clean (views/double-beta-reach.js): `db1` isotope, `db2` exposure in kg yr,
+// `db3` background in counts/(keV kg yr), `db4` FWHM in keV, `db5` efficiency in %, `db6` the
+// criterion. Only what was changed; the view holds each number inside its range.
+const onReach = (entity) => entity?.type === 'view' && /^double-beta-reach\/?$/.test(entity.slug);
+const REACH_PARAMS = [['db1', 'isotope', /^[a-z]{1,2}\d{2,3}$/], ['db2', 'exposure'], ['db3', 'background'], ['db4', 'fwhm'],
+  ['db5', 'efficiency'], ['db6', 'criterion', /^(limit|discovery)$/]];
+function parseReach(params) {
+  const out = {};
+  for (const [param, key, word] of REACH_PARAMS) {
+    const text = params.get(param);
+    if (text === null) continue;
+    if (word) { if (word.test(text)) out[key] = text; }
+    else if (/^\d{1,7}(\.\d{1,8})?(e-?\d{1,2})?$/.test(text)) out[key] = Number(text);
+  }
+  return Object.keys(out).length ? out : null;
+}
+function writeReach(params, view) {
+  for (const [param, key] of REACH_PARAMS) {
+    const value = view?.[key];
+    // a small number is written with a power of ten, so that the reader above takes it again
+    if (value != null) params.set(param, typeof value === 'number' && value < 1e-3 ? value.toExponential() : String(value));
+  }
+}
 // ---- two detectors in one room (views/room.js): `ml` (<detector>/<part>) and `mc` ----
 const onRoom = (entity) => entity?.type === 'view' && /^room(\/|$)/.test(String(entity.slug));
 // ---- room -- end --------------------------------------------------------------
@@ -424,6 +447,7 @@ function parseSearch(search) {
     halfLifeMass: parseHalfLife(params),
     wiggle: parseWiggle(params),
     tritium: parseTritium(params),
+    dbReach: parseReach(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -602,6 +626,7 @@ function buildURL(state) {
   if (onHalfLife(state.entity)) writeHalfLife(params, state.halfLifeMass);
   if (onWiggle(state.entity)) writeWiggle(params, state.wiggle);
   if (onTritium(state.entity)) writeTritium(params, state.tritium);
+  if (onReach(state.entity)) writeReach(params, state.dbReach);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -674,6 +699,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onHalfLife(current.entity)) current.halfLifeMass = null;
   if (!onWiggle(current.entity)) current.wiggle = null;
   if (!onTritium(current.entity)) current.tritium = null;
+  if (!onReach(current.entity)) current.dbReach = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   if ('entity' in patch && !('kit' in patch) && previousEntity?.slug !== current.entity?.slug) current.kit = null;
@@ -766,6 +792,7 @@ export function patchFromLink(href) {
     ['hm1', 'halfLifeMass'], ['hm2', 'halfLifeMass'], ['hm3', 'halfLifeMass'], ['hm4', 'halfLifeMass'],
     ['mw1', 'wiggle'], ['mw2', 'wiggle'], ['mw3', 'wiggle'], ['mw4', 'wiggle'], ['mw5', 'wiggle'],
     ['te1', 'tritium'], ['te2', 'tritium'], ['te3', 'tritium'], ['te4', 'tritium'], ['te5', 'tritium'], ['te6', 'tritium'], ['te7', 'tritium'],
+    ...REACH_PARAMS.map(([param]) => [param, 'dbReach']),
   ];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;

@@ -1740,6 +1740,16 @@ unit}` under one source, quote and locator), `distances` (hall to reactor pairs,
 coefficients per fissioning isotope). The validator requires every value to be printed in the quote that
 carries it. The bundle is the record; the physics is `static/atlas/js/views/near-far-model.js`.
 
+**A51. Stretch data: the figures of the double-beta reach tool (2026-12-25).**
+`data/atlas/models/double-beta-reach.json` has `type: "reach_facts"`: `constants`,
+the counting `window` and `method`, the `isotopes` (molar mass, phase-space factor,
+smallest and largest matrix element), published `cases` as counting inputs (`form`
+`periods`, `crystal`, `design` or `review`), each with the half-lives printed for it,
+and `comparisons`, further published limits. A case or a comparison may name a
+`measurement` (A33), which must exist and, for a comparison, hold the same value.
+`models.py` checks it with the layer models' rules for sourced values. It is not a
+detector model either.
+
 ## Appendix A — recommended detector spec keys by technology class
 
 | class | keys |

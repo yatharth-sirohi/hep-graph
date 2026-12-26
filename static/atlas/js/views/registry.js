@@ -385,6 +385,13 @@ export const VIEWS = {
     readsYear: false,
     pageTitle: (arg) => (arg ? null : 'The muon g-2 storage ring: field, momentum, counts'),
   },
+  // ---- how big and how clean must a double-beta experiment be (views/double-beta-reach.js)
+  'double-beta-reach': {
+    title: 'How big, how clean',
+    load: () => import('./double-beta-reach.js'),
+    readsYear: false,
+    pageTitle: (arg) => (arg ? null : 'How big and how clean must a double-beta experiment be'),
+  },
   // ---- ride the beam (ride.js): a proton through CERN's chain (`ride/lhc`), or a neutrino
   // through the Earth (`ride/<beamline>[~<row>]`).
   ride: {
