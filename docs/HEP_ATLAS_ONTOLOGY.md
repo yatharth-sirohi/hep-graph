@@ -1193,6 +1193,17 @@ Atlas plots one, its `limit`; `oscillation` (`NO`, `IO`: `s12`, `s13`, `dm21`,
 in its `quote` (or `result_quote`). `models.py` checks it with the layer models'
 rules for sourced values. It is not a detector model either.
 
+**A54. The muon g-2 storage ring (2026-12-25).**
+`data/atlas/models/muon-wiggle.json` has `type: "wiggle_facts"`: the sourced
+constants and published values the storage-ring tool computes with (`facts`),
+the J-PARC design's numbers (`jparc`), the Fermilab design report's counting
+example (`design`), the four Run-1 beam subsets (`subsets`: field index,
+positrons, radial offset and width) and the experiments' counted decays and
+uncertainties (`runs`). `models.py` checks it with the layer models' rules for
+sourced values; a speed and a momentum, which have no dimension in the schema,
+carry `unit` `m/s` and `GeV/c` and are checked by the same provenance rules. It
+is not a detector model.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human

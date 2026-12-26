@@ -331,6 +331,24 @@ function writeZPeak(params, view) {
   for (const [param, key] of ZPEAK_PARAMS) if (view?.[key] != null) params.set(param, String(view[key]));
 }
 
+// ---- the muon g-2 storage ring (views/muon-wiggle.js): `mw1` field in T, `mw2` momentum in
+// GeV/c, `mw3` positrons, `mw4` the anomaly in 1e-3, `mw5` the focusing. Only what was changed.
+const onWiggle = (entity) => entity?.type === 'view' && /^muon-wiggle\/?$/.test(entity.slug);
+const WIGGLE_PARAMS = [['mw1', 'field'], ['mw2', 'momentum'], ['mw3', 'positrons'], ['mw4', 'anomaly'], ['mw5', 'ring']];
+function parseWiggle(params) {
+  const out = {};
+  for (const [param, key] of WIGGLE_PARAMS) {
+    const text = params.get(param);
+    if (text === null) continue;
+    if (key === 'ring') { if (/^(electric|none)$/.test(text)) out.ring = text; }
+    else if (/^\d{1,13}(\.\d{1,10})?$/.test(text)) out[key] = Number(text);
+  }
+  return Object.keys(out).length ? out : null;
+}
+function writeWiggle(params, view) {
+  for (const [param, key] of WIGGLE_PARAMS) if (view?.[key] != null) params.set(param, String(view[key]));
+}
+
 const subscribers = new Set();
 let current = null;
 
@@ -388,6 +406,7 @@ function parseSearch(search) {
     nearFar: parseNearFar(params),
     zPeak: parseZPeak(params),
     halfLifeMass: parseHalfLife(params),
+    wiggle: parseWiggle(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -564,6 +583,7 @@ function buildURL(state) {
   if (onNearFar(state.entity)) writeNearFar(params, state.nearFar);
   if (onZPeak(state.entity)) writeZPeak(params, state.zPeak);
   if (onHalfLife(state.entity)) writeHalfLife(params, state.halfLifeMass);
+  if (onWiggle(state.entity)) writeWiggle(params, state.wiggle);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -634,6 +654,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onNearFar(current.entity)) current.nearFar = null;
   if (!onZPeak(current.entity)) current.zPeak = null;
   if (!onHalfLife(current.entity)) current.halfLifeMass = null;
+  if (!onWiggle(current.entity)) current.wiggle = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   if ('entity' in patch && !('kit' in patch) && previousEntity?.slug !== current.entity?.slug) current.kit = null;
@@ -724,6 +745,7 @@ export function patchFromLink(href) {
     ['nf1', 'nearFar'], ['nf2', 'nearFar'], ['nf3', 'nearFar'], ['nf4', 'nearFar'], ['nf5', 'nearFar'], ['nf6', 'nearFar'],
     ['zp1', 'zPeak'], ['zp2', 'zPeak'], ['zp3', 'zPeak'], ['zp4', 'zPeak'],
     ['hm1', 'halfLifeMass'], ['hm2', 'halfLifeMass'], ['hm3', 'halfLifeMass'], ['hm4', 'halfLifeMass'],
+    ['mw1', 'wiggle'], ['mw2', 'wiggle'], ['mw3', 'wiggle'], ['mw4', 'wiggle'], ['mw5', 'wiggle'],
   ];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;

@@ -124,6 +124,9 @@ VIEW_PAGES = {
     'view/half-life-to-mass': ('From a half-life limit to a neutrino mass',
                                'Turn a half-life limit on neutrinoless double-beta decay into a limit on the '
                                'neutrino mass: choose the isotope, the nuclear matrix element and gA.'),
+    'view/muon-wiggle': ('The muon g-2 storage ring: field, momentum, counts',
+                         'Change the field, the muon momentum and the number of decays of a muon g-2 ring, and see '
+                         'the wiggle, the statistical precision and the electric-field shift respond.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
     **{f'view/agree/{path}': (f'Do these measurements agree? {what}',  # the words of the plot's record, as registry.js

@@ -11,6 +11,7 @@ export const ACTIVITY_ROWS = [
   { slug: 'one-second', title: 'One second at the LHC', lead: 'Stretch one second and see how much fits in it, and how little is kept.', href: '/atlas/view/one-second' },
   { slug: 'find-particle', title: 'Find a particle in real collision data', lead: 'Real CMS muon pairs: cut them and watch the J/psi, the upsilon and the Z stand out.', href: '/atlas/view/find-particle' },
   { slug: 'frontier', title: 'Today’s best, and what comes next', lead: 'How much further must the next experiments reach? Give today’s more running and see.', href: '/atlas/view/frontier' },
+  { slug: 'muon-wiggle', title: 'The muon g-2 ring', lead: 'Change the field, momentum and decays; see how well the anomaly is measured.', href: '/atlas/view/muon-wiggle' },
   { slug: 'ride', title: 'Ride the beam', lead: 'Follow a proton to a collision, or a neutrino through the Earth.', href: '/atlas/view/ride/lhc' },
   { slug: 'bend', title: 'Bend a track', lead: 'See how a magnet measures momentum in CMS, ATLAS and ALICE.', href: '/atlas/view/bend' },
   { slug: 'decay', title: 'Can this decay happen?', lead: 'Pick a particle and its products. Check the conservation laws, then see how far it flies.', href: '/atlas/view/decay-check' },

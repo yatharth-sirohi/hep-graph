@@ -423,6 +423,7 @@ export async function getModel(slug) {
     'near-far',
     'z-peak',
     'half-life-to-mass',
+    'muon-wiggle',
   ].includes(slug)
       || slug.startsWith('fire-') || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
@@ -532,6 +533,12 @@ export async function getZPeak() {
 export async function getHalfLife() {
   if (!(await isBundleListed('models/half-life-to-mass.json'))) throw new Error('this Atlas data has no half-life figures');
   return fetchJSON('models/half-life-to-mass.json');
+}
+
+// ---- the muon g-2 storage ring (views/muon-wiggle.js, A54): fields, counts and published figures
+export async function getWiggle() {
+  if (!(await isBundleListed('models/muon-wiggle.json'))) throw new Error('this Atlas data has no muon storage ring figures');
+  return fetchJSON('models/muon-wiggle.json');
 }
 
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------

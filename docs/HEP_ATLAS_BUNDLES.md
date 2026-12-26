@@ -703,6 +703,10 @@ it is not in `models/index.json`.
 `models/z-peak.json` (A53) is `data/atlas/models/z-peak.json` as authored, read
 by `views/z-peak-model.js`. It is not in `models/index.json`.
 
+`models/muon-wiggle.json` (A54) is `data/atlas/models/muon-wiggle.json` as
+authored: the sourced values of `/atlas/view/muon-wiggle`
+(`views/muon-wiggle.js`). It is not in `models/index.json`.
+
 `models/powers-of-ten.json` (A34, `scale_stops.py`) is the lazy bundle of
 `/atlas/view/powers`: `person: {m}`, `detector_slug`, `cavern` (`name` and
 `length`/`width`/`height`), `ring` (`name`, `site`, `circumference`, `outline` as

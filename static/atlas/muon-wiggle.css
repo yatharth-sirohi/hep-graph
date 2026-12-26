@@ -1,0 +1,67 @@
+/* "The muon g-2 storage ring" (js/views/muon-wiggle.js). Tokens from atlas.css. */
+.mw-badge { display: inline-block; padding: 2px var(--space-2); border: 1px solid var(--amber); border-radius: var(--radius-sm); color: var(--amber); font-weight: 600; }
+.mw-page { display: flex; flex-direction: column; gap: var(--space-3); max-width: 1200px; }
+.mw-page p { margin: 0; max-width: 80ch; }
+.mw-page h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+.mw-verdict { border-left: 3px solid var(--teal); padding-left: var(--space-2); }
+.mw-controls { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
+.mw-controls fieldset { border: 1px solid var(--line-strong); border-radius: var(--radius); padding: var(--space-1) var(--space-3) var(--space-2); margin: 0; min-width: 0; flex: 1 1 420px; }
+.mw-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.mw-cases { flex: 1 1 100%; }
+.mw-control { display: grid; grid-template-columns: minmax(0, 1fr) 7.5em 8.5em; align-items: center; gap: 0 var(--space-2); margin-bottom: var(--space-1); }
+.mw-label { grid-column: 1 / -1; font-size: var(--text-sm); color: var(--muted); }
+.mw-control input { min-height: 44px; min-width: 0; width: 100%; box-sizing: border-box; }
+.mw-inline { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.mw-page select, .mw-page input[type="number"] { min-height: 44px; padding: 0 var(--space-2); background: var(--panel); color: var(--ink-on-panel, inherit); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font: inherit; max-width: 100%; }
+.mw-magic { font-size: var(--text-sm); margin-bottom: var(--space-2) !important; }
+.mw-btn { min-height: 44px; min-width: 44px; }
+.mw-num { font-variant-numeric: tabular-nums; }
+.mw-warnings:empty { display: none; }
+.mw-warn { font-size: var(--text-sm); color: var(--amber); }
+.mw-small { font-size: var(--text-sm); color: var(--muted); }
+.mw-top { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: var(--space-3); align-items: start; }
+.mw-figure { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-2); }
+.mw-svg { display: block; width: 100%; height: auto; }
+.mw-svg text { fill: currentColor; font-family: var(--font-ui); }
+.mw-ringsvg { max-width: 420px; margin: 0 auto; }
+.mw-ringsvg text { font-size: 14px; }
+.mw-ringsvg .mw-key-yours { fill: var(--teal); font-weight: 700; font-size: 15px; }
+.mw-yours { fill: none; stroke: var(--teal); stroke-width: 3; }
+.mw-fermi { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-dasharray: 6 4; }
+.mw-jparc { fill: none; stroke: var(--amber); stroke-width: 2; stroke-dasharray: 2 2; }
+.mw-bar { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.mw-hist text { font-size: 12px; }
+.mw-hist .mw-head { font-size: 13px; font-weight: 700; }
+.mw-grid { fill: none; stroke: currentColor; stroke-width: 1; opacity: 0.2; }
+.mw-curve { fill: none; stroke: var(--teal); stroke-width: 1.5; }
+.mw-dots { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; opacity: 0.8; }
+.mw-readings { margin: 0; }
+.mw-readings div { display: flex; justify-content: space-between; gap: var(--space-2); border-bottom: 1px solid var(--line); padding: 4px 0; }
+.mw-readings dt { color: var(--muted); font-size: var(--text-sm); }
+.mw-readings dd { margin: 0; font-weight: 700; text-align: right; }
+.mw-barrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--space-2); margin-bottom: var(--space-2); max-width: 80ch; }
+.mw-track { grid-column: 1 / -1; height: 10px; background: var(--line); border-radius: var(--radius-sm); overflow: hidden; }
+.mw-fill { display: block; height: 100%; }
+.mw-stat { background: var(--teal); }
+.mw-shift { background: var(--amber); }
+.mw-bins summary { min-height: 44px; line-height: 44px; cursor: pointer; }
+.mw-scroll { overflow-x: auto; }
+.mw-tall { max-height: 320px; overflow: auto; }
+.mw-table { border-collapse: collapse; min-width: 100%; font-size: var(--text-sm); }
+.mw-table caption { text-align: left; font-weight: 600; padding-bottom: var(--space-1); }
+.mw-table th, .mw-table td { text-align: left; padding: 6px var(--space-2); border-bottom: 1px solid var(--line); vertical-align: top; }
+.mw-left ul { margin: 0; padding-left: 1.2em; max-width: 80ch; }
+@media (max-width: 800px) {
+  .mw-top { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .mw-controls fieldset { flex-basis: 100%; }
+  .mw-control { grid-template-columns: minmax(0, 1fr) auto; }
+  .mw-control input[type="number"] { grid-column: 1 / -1; }
+  .mw-actions .mw-btn { flex: 1 1 100%; }
+  #mw-runs, #mw-runs caption, #mw-runs tbody, #mw-runs tr, #mw-runs th, #mw-runs td { display: block; }
+  #mw-runs thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #mw-runs tr { padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+  #mw-runs th, #mw-runs td { border: 0; padding: 1px 0; }
+  #mw-runs td::before { content: attr(data-label) ": "; color: var(--muted); }
+}
