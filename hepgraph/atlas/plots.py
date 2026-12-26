@@ -1045,8 +1045,9 @@ def _files(bundle: dict) -> dict[str, dict]:
     return {f'plots/{slug}.json': {**bundle, 'panels': panels, 'papers': {}}, **found}
 
 
-# What the page never reads stays in `data/atlas/`; `pack` leaves it out of the files.
-UNREAD_POINT_KEYS = ('panel', 'verified_at', 'includes_data_of', 'includes_quote', 'includes_locator')
+# What no page reads stays in `data/atlas/`; `pack` leaves it out of the files. ("Do these
+# measurements agree?" reads `includes_data_of`: which values share data.)
+UNREAD_POINT_KEYS = ('panel', 'verified_at', 'includes_quote', 'includes_locator')
 # Of a row that is not drawn the page shows the printed number, the quote and why (`why_not`).
 UNREAD_NOT_DRAWN_KEYS = ('kind', 'level', 'excluded', 'side', 'definition', 'note', 'value', 'lo', 'hi', 'x', 'y',
                          'uncertainties')

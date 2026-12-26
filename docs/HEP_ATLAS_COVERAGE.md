@@ -1,6 +1,6 @@
 # HEP Atlas coverage
 
-Generated 2026-12-25 by `scripts/atlas_coverage_report.py`. Every number here is
+Generated 2026-12-26 by `scripts/atlas_coverage_report.py`. Every number here is
 computed from `data/atlas/`; none of it is asserted by hand. The atlas does not
 claim to contain every experiment in experimental high-energy physics, and the
 interface says only "coverage updated" with this date.
@@ -13,7 +13,7 @@ interface says only "coverage updated" with this date.
 | beamline | 7 |
 | collaboration | 373 |
 | detector | 455 |
-| document | 274 |
+| document | 279 |
 | experiment | 441 |
 | facility | 109 |
 | geometry | 368 |
@@ -22,7 +22,7 @@ interface says only "coverage updated" with this date.
 | person | 12 |
 | result | 693 |
 | site | 188 |
-| source | 5411 |
+| source | 5627 |
 | topic | 49 |
 | tour | 17 |
 | membership rows | 8868 |
@@ -111,7 +111,7 @@ exists with sourced content. Gaps are computed per record, not declared.
 | Neutrinoless double beta decay | 20 | 20 | 8 | 3 | 4 | 2 | 10 |
 | Other | 5 | 5 | 0 | 5 | 2 | 2 | 5 |
 | Reactor and low-energy neutrinos | 17 | 17 | 9 | 2 | 1 | 0 | 7 |
-| Solar and radiochemical neutrinos | 7 | 7 | 2 | 0 | 1 | 0 | 4 |
+| Solar and radiochemical neutrinos | 7 | 7 | 3 | 0 | 1 | 0 | 3 |
 | antimatter | 10 | 10 | 4 | 1 | 0 | 0 | 6 |
 | cmb | 12 | 12 | 5 | 1 | 1 | 1 | 5 |
 | dark_energy_survey | 6 | 6 | 5 | 0 | 0 | 0 | 1 |
@@ -121,7 +121,7 @@ exists with sourced content. Gaps are computed per record, not declared.
 | neutron_precision | 11 | 11 | 4 | 1 | 0 | 1 | 7 |
 | nucleon_decay | 5 | 5 | 1 | 0 | 0 | 0 | 4 |
 | rare_kaon | 5 | 5 | 0 | 4 | 1 | 2 | 4 |
-| **All** | **443** | **443** | **184** | **53** | **49** | **23** | **229** |
+| **All** | **443** | **443** | **185** | **53** | **49** | **23** | **228** |
 
 ## Per-experiment detail
 

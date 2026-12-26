@@ -76,7 +76,7 @@ def atlas():
 def out(atlas) -> dict:
     if NODE is None:
         pytest.skip("Node is not installed")
-    bundles = {slug: [plots._bundle(atlas, one["plot"], atlas.plots[one["plot"]])] for slug, one in FILE["sets"].items()}
+    bundles = {slug: [plots.pack(plots._bundle(atlas, one["plot"], atlas.plots[one["plot"]]))] for slug, one in FILE["sets"].items()}
     done = subprocess.run(
         [NODE, "--no-warnings", "--input-type=module", "-e", SCRIPT, JS.as_uri()],
         input=json.dumps({"data": FILE, "bundles": bundles}), capture_output=True, text=True, timeout=120)

@@ -7,6 +7,8 @@
 // with k times the data and the systematic part scaled by s; each side of an asymmetric
 // bar is worked out on its own.  It is a first estimate, not a new measurement.
 
+import { filledBundle } from './plot-model.js';
+
 export const PARTS = ['stat', 'syst', 'theory', 'other'];
 export const PART_NAMES = { stat: 'Statistical', syst: 'Systematic', theory: 'Theory or modelling', other: 'Other (as the paper names it)' };
 export const SIDES = ['minus', 'plus'];
@@ -35,13 +37,13 @@ export function barText(bar) {
 export const resultKey = (id) => String(id).replace('#', '.');
 
 /** One row for each measured value of a set's panels.  `bundles` are the plot bundles of
- * those panels (loader.getPlot), `data` is models/error-budget.json. */
+ * those panels as written (loader.getPlot), `data` is models/error-budget.json. */
 export function buildRows(set, bundles, data) {
   const splits = new Map(data.splits.map((row) => [row.point, row]));
   const named = new Map(data.named.map((row) => [row.point, row]));
   const remarks = new Map(data.remarks.map((row) => [row.point, row]));
   const rows = [];
-  for (const bundle of bundles) {
+  for (const bundle of bundles.map(filledBundle)) {
     for (const panel of bundle.panels.filter((p) => set.panels.includes(p.id) && p.points)) {
       const factor = UNIT_FACTOR[`${panel.y.unit}>${set.unit}`] || 1;
       for (const point of panel.points) {

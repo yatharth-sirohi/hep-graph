@@ -91,8 +91,11 @@ for (const [plot, ids] of Object.entries(A.PANELS)) {
 }
 const w = P.buildModel(bundles['w-mass'], 'main');
 const wr = { covers: A.coverage(w), contains: facts.contains };
+// The paper's own words that it uses older data, with every "replaced by" taken away.
+const dm2 = P.buildModel(bundles['neutrino-mixing'], 'dm2-32');
+const says = A.coverage({ items: dm2.items.map((i) => ({ ...i, point: { ...i.point, superseded_by: null } })), notDrawn: [] });
 console.log(JSON.stringify({
-  hand, made,
+  hand, made, adds: says('minos-plus-2020-mixing', 'minos-2014-mixing'),
   bad: A.selectionFrom('cdf-2012-w-mass.mw,cdf-2022-w-mass.mw,nonsense', w, wr),
   parsed: [A.parseArg(''), A.parseArg('muon-g-2'), A.parseArg('neutrino-mixing/theta13'), A.sharedFrom('7.5'), A.sharedFrom('-3'), A.sharedFrom('x')],
   relations: [['cdf-2022-w-mass#mw'], ['atlas-2017-w-mass#mw'], ['cdf-2022-w-mass#mw', 'lep-2013-w-mass#mw']].map((ids) =>
@@ -227,6 +230,11 @@ def test_overlapping_and_superseded_results_cannot_be_combined(made):
     for panel, a, b in allowed:
         assert not clash(panel, a, b), (a, b)
     assert made["bad"] == {"ids": ["cdf-2012-w-mass#mw"], "dropped": 2}
+
+
+def test_a_paper_that_says_it_adds_older_data_keeps_saying_so_in_the_written_bundle(made):
+    """`includes_data_of` alone, without "replaced by", ties two results: the build must not leave it out."""
+    assert made["adds"] is True
 
 
 def test_what_is_compared_with_is_called_independent_only_when_it_is(made):

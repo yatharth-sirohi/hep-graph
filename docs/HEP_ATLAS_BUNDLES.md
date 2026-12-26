@@ -742,7 +742,7 @@ list is empty:
 | source `title`, `url` | the paper's own title and arXiv page; a source that needs neither is its id alone |
 
 What the page never reads stays in the records under `data/atlas/`: of a point
-`panel`, `verified_at`, `includes_*`, `level.method`, and of a `conversion` all but
+`panel`, `verified_at`, `includes_quote`, `includes_locator`, `level.method`, and of a `conversion` all but
 the rule and the inputs `factor` and `mass`; of a row that is not drawn also its
 kind, level, side, note, definition and stored numbers (its printed number, quote
 and `why_not` are kept); of a paper `date_quote`, `date_locator` and
