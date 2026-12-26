@@ -404,6 +404,12 @@ export async function getDiscovery() {
   return fetchJSON('models/discovery-higgs.json');
 }
 
+// ---- one sterile neutrino (views/sterile-consistency.js, A62): fits, p-values and formulae
+export async function getSterile() {
+  if (!(await isBundleListed('models/sterile-consistency.json'))) throw new Error('this Atlas data has no sterile-neutrino figures');
+  return fetchJSON('models/sterile-consistency.json');
+}
+
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------
 export async function getScaleStops() {
   if (!(await isBundleListed('models/powers-of-ten.json'))) throw new Error('this Atlas data has no lengths to zoom through');

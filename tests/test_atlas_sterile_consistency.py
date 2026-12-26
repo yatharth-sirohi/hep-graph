@@ -10,12 +10,13 @@ from pathlib import Path
 
 import pytest
 
-from hepgraph.atlas import models
+from hepgraph.atlas import models, pages
 from hepgraph.atlas.load import load_atlas
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "atlas"
 FILE = json.loads((DATA / "models" / "sterile-consistency.json").read_text(encoding="utf-8"))
+NODE = shutil.which("node")
 
 
 @pytest.fixture(scope="module")
@@ -77,3 +78,42 @@ def test_the_bundle_is_the_file_and_no_detector_model() -> None:
     loader = (ROOT / "static" / "atlas" / "js" / "loader.js").read_text(encoding="utf-8")
     refused = loader.split("export async function getModel(slug)")[1].split(".includes(slug)")[0]
     assert "'sterile-consistency'" in refused
+
+
+# ------------------------------------------------------------------ the page's hooks (stage 2)
+def test_the_page_has_an_address_a_title_and_one_row_among_the_things_to_do() -> None:
+    assert pages.VIEW_PAGES["view/sterile-consistency"][0] == "One sterile neutrino, three kinds of experiment"
+    rows = (ROOT / "static" / "atlas" / "js" / "views" / "activity-rows.js").read_text(encoding="utf-8")
+    assert rows.count("href: '/atlas/view/sterile-consistency'") == 1
+
+
+STATE_SCRIPT = """
+const at = (path) => { window.location = new URL('http://atlas.test' + path); };
+globalThis.window = { location: null, addEventListener: () => {},
+  history: { pushState: (s, t, url) => at(url), replaceState: (s, t, url) => at(url) } };
+at('/atlas/view/sterile-consistency?st1=0.04&st2=0.15775000000000001&st3=6.03&st4=minos-plus');
+const state = await import(process.argv[1]);
+state.init();
+const opened = state.get().sterile;
+state.patchQuietly({ sterile: { dm2: 1.2, without: '' } });
+const written = window.location.search;
+const linked = state.patchFromLink('/atlas/view/sterile-consistency?st4=nova').sterile;
+const bad = state.patchFromLink('/atlas/view/sterile-consistency?st1=x&st4=%3Cb').sterile;
+state.navigate({ entity: { type: 'view', slug: 'design' } });
+console.log(JSON.stringify({ opened, written, linked, bad, left: [window.location.search, state.get().sterile] }));
+"""
+
+
+def test_the_address_keeps_the_point() -> None:
+    if NODE is None:
+        pytest.skip("Node is not installed")
+    run = subprocess.run([NODE, "--no-warnings", "--input-type=module", "-e", STATE_SCRIPT,
+                          (ROOT / "static" / "atlas" / "js" / "state.js").as_uri()],
+                         capture_output=True, text=True, timeout=120)
+    assert run.returncode == 0, run.stderr
+    got = json.loads(run.stdout)
+    assert got["opened"] == {"ue4": 0.04, "um4": 0.15775000000000001, "dm2": 6.03, "without": "minos-plus"}
+    assert got["written"] == "?st3=1.2"
+    assert got["linked"] == {"without": "nova"}
+    assert got["bad"] is None
+    assert got["left"] == ["", None]

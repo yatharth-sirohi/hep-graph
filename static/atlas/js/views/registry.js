@@ -230,6 +230,13 @@ export const VIEWS = {
     load: () => import('./powers.js'),
     readsYear: false,
   },
+  // ---- one sterile neutrino: /atlas/view/sterile-consistency (does not read the year)
+  'sterile-consistency': {
+    title: 'One sterile neutrino, three kinds of experiment',
+    load: () => import('./sterile-consistency.js'),
+    readsYear: false,
+    pageTitle: (arg) => (arg ? null : 'One sterile neutrino, three kinds of experiment'),
+  },
   // ---- watch a discovery grow: /atlas/view/discovery/higgs (views/discovery.js)
   discovery: {
     title: 'Watch a discovery grow',
