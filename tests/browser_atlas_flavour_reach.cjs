@@ -165,14 +165,18 @@ const ROUTE = '/atlas/view/flavour-reach';
     assert.deepEqual(small, []);
     const lefts = await page.locator('.fl-panel').evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().left)));
     assert.equal(new Set(lefts).size, 1);
-    const out = await page.locator('.fl-svg').evaluateAll((svgs) => svgs.flatMap((svg) => {
-      const box = svg.getBoundingClientRect();
-      return [...svg.querySelectorAll('text')].filter((t) => {
-        const r = t.getBoundingClientRect();
-        return r.left < box.left - 1 || r.right > box.right + 1;
-      }).map((t) => t.textContent);
-    }));
-    assert.deepEqual(out, []);
+    // The curves' names at the right-hand end stay inside, with the aims and with the limits drawn.
+    for (const show of ['aims', 'limits']) {
+      await page.locator('#fl-show').selectOption(show);
+      const out = await page.locator('.fl-svg').evaluateAll((svgs) => svgs.flatMap((svg) => {
+        const box = svg.getBoundingClientRect();
+        return [...svg.querySelectorAll('text')].filter((t) => {
+          const r = t.getBoundingClientRect();
+          return r.left < box.left - 1 || r.right > box.right + 1;
+        }).map((t) => t.textContent);
+      }));
+      assert.deepEqual(out, []);
+    }
   });
 
   await record('reduced motion: nothing moves', async (open) => {

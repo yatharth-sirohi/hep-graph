@@ -15,7 +15,7 @@ import {
 const CSS_HREF = '/atlas/flavour-reach.css';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 // One drawing per Lagrangian: scale (TeV, log) against kappa (log), the same axes in both.
-const W = 380; const H = 270; const LEFT = 52; const RIGHT = 96; const TOP = 30; const BOTTOM = 40;
+const W = 380; const H = 270; const LEFT = 52; const RIGHT = 118; const TOP = 30; const BOTTOM = 40;
 const Y_LO = 1;   // log10 of 10 TeV
 const Y_HI = 5;   // log10 of 100,000 TeV
 const X_LO = Math.log10(KAPPA_MIN);
