@@ -1,6 +1,7 @@
 // fire-signals-draw.js — the picture of one fired particle in a detector that is not a collider
 // one, as an SVG string. Pure (no DOM). Schematic: only what the page says is to scale is.
 
+import { LDF_SLOPE, TRIGGER_VEM } from '../views/sees-more-model.js';
 import { stageColours } from './palette.js';
 
 export const WIDTH = 640;
@@ -8,6 +9,16 @@ const HEIGHT = 380;
 const FONT = 'font-family="system-ui, sans-serif"';
 // Metres of detector shown across the width, where the picture is to scale.
 export const WINDOW_M = { drift: 25, planes: 60 };
+/** A photon's signal falls faster with distance: by this power (our choice; the others use LDF_SLOPE). */
+export const PHOTON_SLOPE = 3;
+// Each shower in the air picture: how it arrives (degrees from straight down), where it starts and
+// where it is largest (picture y; only their order is meant), and how many muons are drawn.
+const SHOWERS = {
+  'proton-shower': { zenith: 38, start: 80, max: 220, muons: 8 },
+  'iron-shower': { zenith: 38, start: 58, max: 165, muons: 16 },
+  'photon-shower': { zenith: 38, start: 130, max: 272, muons: 1 },
+  'neutrino-shower': { zenith: 80, start: 276, max: 302, muons: 3 },
+};
 
 /** A repeatable "random" sequence: the same particle always draws the same way. */
 function dice(seed) {
@@ -233,6 +244,75 @@ const PICTURES = {
     p.text(560, 310, 'S2', { 'text-anchor': 'middle' });
     p.text(455, 336, `${ev.delay} µs apart`, { 'text-anchor': 'middle' });
     p.text(320, 60, 'What the sensors record');
+  },
+
+  // Left: the air from the side. Right: the tanks seen from above, to scale.
+  'air-shower': function airShower(p, record, ev, roll) {
+    const ground = 320;
+    const shape = SHOWERS[ev.drawing];
+    p.text(20, 28, 'From the side');
+    p.text(630, 28, 'Tanks from above', { 'text-anchor': 'end' });
+    p.line(20, ground, 390, ground);
+    for (let x = 62; x < 390; x += 46) p.rect(x - 5, ground - 6, 10, 6, { fill: p.c.text });
+    p.rect(20, ground - 18, 20, 18, { fill: p.c.text, 'fill-opacity': 0.3 });
+    p.text(20, 366, 'telescope');
+    p.text(390, 366, 'water tanks', { 'text-anchor': 'end' });
+    if (shape) p.text(196, 345, 'long dashes: muons', { 'text-anchor': 'middle' });
+
+    const spacing = record.numbers.spacing.value;
+    const pxPerM = 28 / spacing;
+    const box = { x0: 415, x1: 630, y0: 44, y1: ground };
+    const core = [(box.x0 + box.x1) / 2, (box.y0 + box.y1) / 2];
+    p.rect(box.x0, box.y0, box.x1 - box.x0, box.y1 - box.y0, { 'stroke-opacity': 0.3 });
+    p.line(box.x0, 340, box.x0 + spacing * pxPerM, 340, { 'stroke-width': 3 });
+    p.text(box.x0 + spacing * pxPerM + 8, 345, `${spacing.toLocaleString('en-US')} m`);
+    const zenith = ((shape?.zenith ?? 0) * Math.PI) / 180;
+    const slope = ev.drawing === 'photon-shower' ? PHOTON_SLOPE : LDF_SLOPE;
+    const size = shape ? (ev.energy * 1e18 / record.numbers.a.value) ** (1 / record.numbers.b.value) : 0;
+    const row = spacing * pxPerM * (Math.sqrt(3) / 2);
+    for (let j = -6; j <= 6; j += 1) {
+      for (let i = -5; i <= 5; i += 1) {
+        // The grid sits a little off the shower's middle, as tanks do.
+        const x = core[0] + (i + (j % 2 ? 0.5 : 0)) * spacing * pxPerM + 7;
+        const y = core[1] + j * row + 5;
+        if (x < box.x0 + 8 || x > box.x1 - 8 || y < box.y0 + 8 || y > box.y1 - 8) continue;
+        // Distance from the shower's axis, which leans along the east-west line of the map.
+        const metres = Math.hypot(((x - core[0]) / pxPerM) * Math.cos(zenith), (y - core[1]) / pxPerM);
+        const signal = shape ? size * (Math.max(metres, 100) / 1000) ** -slope : 0;
+        if (signal >= TRIGGER_VEM) {
+          p.circle(x, y, Math.min(3.5 + 3 * Math.log10(signal / TRIGGER_VEM), 12), { class: 'fs-hit' });
+        } else p.circle(x, y, 1.8, { 'fill-opacity': 0.4 });
+      }
+    }
+    if (!shape) return;
+
+    const lean = Math.tan(zenith);
+    const onAxis = ev.drawing === 'neutrino-shower' ? 70 : 150;
+    const axis = (y) => onAxis + (ground - y) * lean;
+    const top = Math.max(40, ev.drawing === 'neutrino-shower' ? ground - (370 - onAxis) / lean : 40);
+    p.line(axis(top), top, axis(shape.start), shape.start, { 'stroke-dasharray': '4 8', 'stroke-opacity': 0.6, class: 'fs-primary' });
+    p.circle(axis(shape.start), shape.start, 4);
+    p.text(Math.min(axis(top) + 8, 240), ev.drawing === 'neutrino-shower' ? top - 8 : 52, record.particles.find((q) => q.id === ev.id).name.split(' (')[0].toLowerCase());
+    // The shower: short strokes, thickest at its largest and thinning below it.
+    const along = [-Math.sin(zenith), Math.cos(zenith)];
+    const count = 50 + 40 * amount(record, ev.energy);
+    for (let i = 0; i < count; i += 1) {
+      const f = (roll() + roll()) / 2;
+      const y = f < 0.5 ? shape.start + (shape.max - shape.start) * f * 2 : shape.max + (ground - 8 - shape.max) * (f - 0.5) * 2;
+      const wide = 6 + 44 * Math.sin(Math.PI * Math.min(f, 0.92));
+      const aside = (roll() - 0.5) * wide * (ev.drawing === 'neutrino-shower' ? 0.5 : 1.3);
+      const x = axis(y) + aside * along[1];
+      const yy = Math.min(y - aside * along[0], ground - 8);
+      p.line(x, yy, x + along[0] * 8, Math.min(yy + along[1] * 8, ground), { class: 'fs-shower' });
+    }
+    // Muons run straight on to the ground.
+    for (let i = 0; i < shape.muons; i += 1) {
+      const end = Math.max(52, axis(ground) + ((i + 0.5) / shape.muons - 0.5) * 140);
+      const from = shape.start + (shape.max - shape.start) * (0.3 + 0.7 * roll());
+      p.line(axis(from), from, end, ground, { 'stroke-dasharray': '10 4', 'stroke-opacity': 0.55, class: 'fs-muon' });
+    }
+    // The glow of the air, seen from the side by a fluorescence telescope.
+    p.line(40, ground - 16, axis(shape.max), shape.max, { 'stroke-dasharray': '2 6', 'stroke-opacity': 0.6, class: 'fs-glow' });
   },
 
   ice(p, record, ev, roll) {

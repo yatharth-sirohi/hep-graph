@@ -678,7 +678,7 @@ const results = [];
     assert.equal(topics.length, 49);
     assert.equal(Object.keys(TOPICS).length, 29);
     assert.deepEqual(Object.keys(TOPICS).filter((slug) => !topics.includes(slug)), []);
-    const { context, page, errors, fetched } = await openAtlas("/atlas/topic/charm-physics");
+    const { context, page, errors, fetched } = await openAtlas("/atlas/topic/cevns");
     await page.locator("#detail-panel .record-card").waitFor();
     for (const slug of topics.filter((t) => !TOPICS[t])) {
       await goTo(page, "topic", slug);
@@ -715,7 +715,7 @@ const results = [];
     await figureDrawn(page);
     const live = await page.evaluate(() => window.__figureObservers());
     assert.ok(live > 0, "the count sees a live chart");
-    const ten = ["solar-neutrinos", "dark-matter", "charm-physics", "higgs-physics", "nucleon-decay",
+    const ten = ["solar-neutrinos", "dark-matter", "cevns", "higgs-physics", "nucleon-decay",
       "axions-alps", "cosmology", "sterile-neutrinos", "w-boson", "atmospheric-neutrinos"].map((s) => (s === "w-boson" ? "electroweak-physics" : s));
     for (const slug of ten) await goTo(page, "topic", slug);
     await figureDrawn(page);
@@ -819,7 +819,7 @@ const results = [];
     const without = published("manifest.json");
     if (Array.isArray(without.bundles)) without.bundles = without.bundles.filter((name) => !name.startsWith("plots/"));
     else for (const name of Object.keys(without.bundles)) if (name.startsWith("plots/")) delete without.bundles[name];
-    const bare = await openAtlas("/atlas/topic/charm-physics");
+    const bare = await openAtlas("/atlas/topic/cevns");
     await bare.page.route("**/atlas/generated/manifest.json", (request) => request.fulfill({ json: without }));
     await bare.page.goto(`${base}/atlas/topic/higgs-physics`);
     await bare.page.locator('#detail-panel[data-record="topic:higgs-physics"] .record-card').waitFor();

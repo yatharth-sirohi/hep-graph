@@ -3195,13 +3195,14 @@ def _agree(record: dict, measurements: dict) -> _Reader:
 
 # (energy unit a light yield is printed per, unit of the energies offered)
 FIRE_LIGHT_ENERGIES = (('MeV', 'MeV'), ('GeV', 'GeV'), ('GeV', 'TeV'))
-FIRE_PICTURES = ('ring', 'sphere', 'drift', 'two-phase', 'planes', 'ice')
+FIRE_PICTURES = ('ring', 'sphere', 'drift', 'two-phase', 'planes', 'ice', 'air-shower')
 # rule type -> the units its number may be printed in
 FIRE_RULES = {'range': ('MeV/cm',), 'light': ('photoelectrons/MeV', 'photons/GeV'), 'threshold': ('MeV/c',),
-              'gap': ('cm',), 'drift': ('\u00b5s',)}
+              'gap': ('cm',), 'drift': ('\u00b5s',), 'shower-size': ('eV',)}
 FIRE_DRAWINGS = ('sharp-ring', 'fuzzy-ring', 'two-fuzzy-rings', 'unseen', 'two-flashes', 'flash', 'crossing',
                  'track', 'shower', 'gap-shower', 'two-gap-showers', 's1s2-nuclear', 's1s2-electron',
-                 's1s2-neutron', 'ice-track', 'cascade', 'down-track')
+                 's1s2-neutron', 'ice-track', 'cascade', 'down-track', 'proton-shower', 'iron-shower',
+                 'photon-shower', 'neutrino-shower')
 
 
 def _is_fire_response(record: dict) -> bool:
@@ -3262,6 +3263,10 @@ def _fire_response(record: dict, models: dict) -> _Reader:
                   + ' and a `number` of this file printed in a unit that type takes')
         elif rule['type'] == 'light' and (number['unit'].split('/')[1], energy['unit']) not in FIRE_LIGHT_ENERGIES:
             error((*tokens, 'rule'), f"the light yield is per {number['unit'].split('/')[1]}, the energy is in {energy['unit']}")
+        elif rule['type'] == 'shower-size':
+            power = numbers.get(rule.get('exponent'))
+            if not (isinstance(power, dict) and power.get('unit') == 'power') or energy['unit'] != 'EeV':
+                error((*tokens, 'rule'), '`shower-size` needs an `exponent` naming a number with unit "power", and energies in EeV')
     return reader
 
 
