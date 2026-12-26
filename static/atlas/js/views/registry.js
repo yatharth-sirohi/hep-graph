@@ -242,6 +242,13 @@ export const VIEWS = {
       subtitle: 'Made-up events fill a histogram until the bump appears',
     }],
   },
+  // ---- the missing solar neutrinos: /atlas/view/solar-neutrinos-three (does not read the year)
+  'solar-neutrinos-three': {
+    title: 'Solar neutrinos from three reactions',
+    load: () => import('./solar-neutrinos-three.js'),
+    readsYear: false,
+    pageTitle: (arg) => (arg ? null : 'The missing solar neutrinos, from three reactions'),
+  },
   // ---- ride the beam (ride.js): a proton through CERN's chain (`ride/lhc`), or a neutrino
   // through the Earth (`ride/<beamline>[~<row>]`).
   ride: {

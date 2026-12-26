@@ -111,6 +111,19 @@ function writeDiscovery(params, view) {
   if (view.lumi != null) params.set('df', String(view.lumi));
   if (view.higgs === false) params.set('dh', '0');
 }
+// ---- solar neutrinos from three reactions (views/solar-neutrinos-three.js): `so1` the total flux,
+// `so2` the share still electron type in %, `so3` the reactions counted. Only what was changed.
+const onSolar = (entity) => entity?.type === 'view' && /^solar-neutrinos-three\/?$/.test(entity.slug);
+const SOLAR_PARAMS = [['so1', /^\d{1,2}(\.\d{1,2})?$/], ['so2', /^\d{1,3}(\.\d)?$/], ['so3', /^(cc|es|nc)(\.(cc|es|nc)){0,2}$/]];
+function parseSolar(params) {
+  const out = {};
+  for (const [key, shape] of SOLAR_PARAMS) if (shape.test(params.get(key) ?? '')) out[key] = params.get(key);
+  return Object.keys(out).length ? out : null;
+}
+function writeSolar(params, view) {
+  for (const [key] of SOLAR_PARAMS) if (view?.[key] != null) params.set(key, view[key]);
+}
+
 // ---- two detectors in one room (views/room.js): `ml` (<detector>/<part>) and `mc` ----
 const onRoom = (entity) => entity?.type === 'view' && /^room(\/|$)/.test(String(entity.slug));
 // ---- room -- end --------------------------------------------------------------
@@ -173,6 +186,7 @@ function parseSearch(search) {
     designView: parseDesign(params),
     seesCase: seesCase(params.get('cs')),
     discovery: parseDiscovery(params),
+    solar: parseSolar(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -334,6 +348,7 @@ function buildURL(state) {
   if (onDesign(state.entity)) for (const [k, name] of DESIGN_PARAMS) if (state.designView?.[name] != null) params.set(k, state.designView[name]);
   if (onSees(state.entity) && seesCase(state.seesCase)) params.set('cs', state.seesCase);
   if (onDiscovery(state.entity)) writeDiscovery(params, state.discovery);
+  if (onSolar(state.entity)) writeSolar(params, state.solar);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -390,6 +405,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onPowers(current.entity)) current.powersPt = null;
   if ('entity' in patch && !('designView' in patch) && previousEntity?.slug !== current.entity?.slug) current.designView = null;
   if (!onDiscovery(current.entity)) current.discovery = null;
+  if (!onSolar(current.entity)) current.solar = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   const url = buildURL(current);
@@ -465,7 +481,8 @@ export function patchFromLink(href) {
   if (entity) patch.entity = entity;
   const named = [['y', 'year'], ['t', 'topic'], ['s', 'status'], ['er', 'era'], ['fk', 'facilityKind'],
     ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe'], ['fp', 'fire'], ['pt', 'powersPt'], ['rs', 'rideStop'], ['cs', 'seesCase'], ['dl', 'designView'], ['dp', 'designView'], ['dg', 'designView'],
-    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery']];
+    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery'],
+    ['so1', 'solar'], ['so2', 'solar'], ['so3', 'solar']];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }
