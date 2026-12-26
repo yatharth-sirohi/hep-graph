@@ -527,6 +527,9 @@ Evidence before: 2,175,472 bytes in 81 requests. Merged from `wp/W5` (`b53fbcd9d
 documents wait for their first reader, the manifest carries no hashes, the interface's symbols have a small
 font file. Measured on the integrated tree on 25 December: 1,773,388 bytes in 79 requests. Our own target was
 2,140,000; the ceiling stays 2,213,982 (`tests/browser_atlas_first_load.cjs`). What is left is item 3.2.
+On the joined round 2 tree (package I7, 26 December): 1,819,014 bytes in 79 requests, 9,326 more than the larger
+of its two parents: the new tools' address state, routes and activity rows load with the first screen; the start-up
+data file is 491,654 bytes compressed.
 Size M. Helps: newcomer (on slow lines and phones). State: target met.
 
 **3.2 The start-up data file is at 91% of its limit.** **[first ten]**
