@@ -319,6 +319,7 @@ const PAPER = 10.6; // fb^-1 behind the paper's four-lepton table
     const page = await open('', DESKTOP, { route: OSC });
     assert.equal(await text(page, '#dc-z'), 'No significance stated here');
     assert.equal(await page.locator('#dc-asymmetry .dc-mark').count(), 0);
+    assert.equal(await marks(page, '#dc-timeline'), 1 + 3); // this checkpoint and the key: none ahead
     const bars = await page.locator('#dc-updown [data-fact]').evaluateAll((els) => els.map((el) => [el.dataset.fact, Number(el.getAttribute('width'))]));
     const width = Object.fromEntries(bars);
     assert.deepEqual(Object.keys(width), ['up_mu', 'down_mu', 'up_e', 'down_e']);
@@ -328,6 +329,7 @@ const PAPER = 10.6; // fb^-1 behind the paper's four-lepton table
     await page.click('#dc-next');
     assert.match(await text(page, '#dc-z'), /^more than 6 \u03c3/);
     assert.equal(await page.locator('#dc-asymmetry .dc-mark').count(), 2);
+    assert.equal(await marks(page, '#dc-timeline'), 3 + 3);
     const end = await open('?dc=10', DESKTOP, { route: OSC });
     const strands = await end.locator('#dc-timeline .dc-mark').evaluateAll((els) => els.map((el) => el.dataset.strand));
     assert.equal(strands.length, 10 + 3); // ten checkpoints and the key

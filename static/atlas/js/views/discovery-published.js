@@ -109,7 +109,7 @@ export async function mount(ctx, { h, s, styles, chooser }) {
   const countsFigure = () => figure('dc-counts', 'Counted and expected background at this checkpoint', (W) => {
     const stage = stages[step - 1];
     const x = (n) => 8 + ((W - 60) * n) / most;
-    const parts = [text(8, 16, `${stage.experiment}, ${stage.when}${narrow.matches ? '' : ': seen and expected without top'}`, { class: 'dc-stamp dc-real-stamp' })];
+    const parts = [text(8, 16, `${stage.experiment}, ${stage.when}${narrow.matches || !stage.counts ? '' : ': seen and expected without top'}`, { class: 'dc-stamp dc-real-stamp' })];
     const rows = stage.counts ?? [];
     rows.forEach((c, i) => {
       const y = 28 + i * 62;
@@ -123,9 +123,9 @@ export async function mount(ctx, { h, s, styles, chooser }) {
         s('rect', { class: 'dc-expect', 'data-background': c.background, x: 8, y: y + 34, width: x(c.background) - 8, height: 14 }),
         ...whisker(x(Math.max(0, c.background - less)), x(c.background + plus), y + 41));
     });
-    if (!rows.length) parts.push(text(8, 46, 'This paper prints no count beside a background.'));
+    if (!rows.length) parts.push(text(8, 46, 'No count beside a background is listed here for this paper.'));
     return { height: rows.length ? 30 + rows.length * 62 : 64, parts,
-      words: rows.map((c) => `${c.label}: ${c.observed} seen, ${c.background} expected from background`).join('; ') || 'No count is printed.' };
+      words: rows.map((c) => `${c.label}: ${c.observed} seen, ${c.background} expected from background`).join('; ') || 'No count is listed here.' };
   });
 
   // A value at every checkpoint up to the one shown, with its error bars. Nothing joins them.
