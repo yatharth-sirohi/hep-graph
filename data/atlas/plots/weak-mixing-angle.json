@@ -1,7 +1,7 @@
 {
   "aliases": ["weak mixing angle", "weinberg angle", "sin2 theta w", "effective leptonic weak mixing angle", "electroweak mixing angle"],
   "default_panel": "main",
-  "description": "The two most precise measurements of the weak mixing angle disagree. Every measurement at the Z, each one cited.",
+  "description": "The two most precise measurements of the weak mixing angle disagree. Measurements made at the Z, each one cited.",
   "order": 9,
   "panels": [
     {
@@ -12,7 +12,7 @@
         "Some preliminary and earlier results are not drawn, so this is not every measurement ever made.",
         "Combinations reuse the measurements they combine, so the marks are not independent."
       ],
-      "read": "The band is the Standard Model prediction. The electron collider at Stanford, using polarised beams, lies below it; the bottom quark asymmetry at CERN lies above. Later results from colliding protons spread over the same range.",
+      "read": "The band is the Standard Model prediction. The SLD result from Stanford, made with a polarised electron beam, lies below it; the bottom quark asymmetry from CERN lies above. They differ by about three times their combined uncertainty. The newest results, from proton collisions at CERN, lie between them.",
       "series": [
         {"id": "lep", "label": "LEP experiments", "style": 0},
         {"id": "sld", "label": "SLD (Stanford)", "style": 1},

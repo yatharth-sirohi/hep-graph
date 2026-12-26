@@ -201,6 +201,8 @@ PROBES = [
     ("end-cap", "the endcaps and the end-cap", "endcaps"),
     ("half-life", "half-lives above", "half-lives"),
     ("w-boson", "the W boson mass", "W boson"),
+    ("weak-mixing-angle", "the electroweak mixing angle", "electroweak mixing angle"),
+    ("weak-mixing-angle", "the neutrino mixing angle", None),
     ("quark", "a strange quark", "quark"),
     ("quark", "quark-gluon plasma", None),
     ("particle-shower", "the light an air shower makes", "shower"),
@@ -318,6 +320,26 @@ def test_a_page_outside_the_record_panel_gets_each_term_once(tmp_path: Path) -> 
     assert result["first"] == ["muon", "tracker"], "marked in reading order, only where asked"
     assert result["again"] == ["muon", "tracker"], "a second pass marks no term twice"
     assert "A muon crosses the tracker.Another muon." in result["words"], "no word is lost or moved"
+
+
+@pytest.mark.skipif(NODE is None, reason="node is not installed")
+def test_the_weak_mixing_angle_is_not_explained_as_a_neutrino_angle(atlas, tmp_path: Path) -> None:
+    """The first mark in the weak mixing angle plot's own lede is that term, not the neutrinos' one."""
+    terms = json.dumps([{"id": t["id"], "match": t["match"]} for t in atlas.glossary])
+    lede = json.dumps(atlas.plots["weak-mixing-angle"]["panels"][0]["lede"])
+    harness = PAGE[:PAGE.index("const p = (words")] % {"module": GLOSSARY_JS.as_uri()}
+    known = "[{ id: 'muon', match: ['muons?'] }, { id: 'tracker', match: ['trackers?'] }]"
+    assert known in harness
+    script = tmp_path / "lede.mjs"
+    script.write_text(harness.replace(known, terms) + f"""
+const root = new Element('div').append(new Element('p', {{ 'data-gloss': '' }}).append(new Text({lede})));
+await annotatePage(root);
+console.log(JSON.stringify(root.querySelectorAll('.gloss-term').map((b) => b.dataset.gloss)));
+""")
+    run = subprocess.run([NODE, str(script)], capture_output=True, text=True, timeout=60)
+    assert run.returncode == 0, run.stderr
+    marked = json.loads(run.stdout)
+    assert "weak-mixing-angle" in marked and "mixing-angle" not in marked
 
 
 @pytest.mark.parametrize("path", ["views/plot.js", "views/shaft.js", "model3d/layer-list.js"])
