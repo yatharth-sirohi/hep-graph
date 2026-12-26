@@ -354,7 +354,7 @@ export async function mount(ctx) {
       out.textContent = words;
     }
     ringSelect.value = now.ring;
-    asymmetryUsed.textContent = `A = ${decayAsymmetry(data, now)}, P = ${polarisation(data, now)}`;
+    asymmetryUsed.textContent = `A\u00a0=\u00a0${decayAsymmetry(data, now)}, P\u00a0=\u00a0${polarisation(data, now)}`;
     magicValue.textContent = num(r.magicGeVc, 4);
     fillVerdict();
     drawRing();

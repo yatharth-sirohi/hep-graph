@@ -71,7 +71,7 @@ const quoted = fs.readFileSync(path.join(__dirname, '..', 'data', 'atlas', 'mode
     assert.equal(await page.locator('#mw-verdict').getAttribute('data-published'), 'run1');
     assert.match(await page.locator('#mw-verdict').innerText(), /445 ppb.*published 434 ppb.*228\.873 kHz.*229 081\.23/);
     assert.equal(await reading(page, 'radius'), '7.118 m');
-    assert.equal(await page.locator('#mw-asymmetry').innerText(), 'A = 0.4, P = 0.95');
+    assert.equal(await page.locator('#mw-asymmetry').innerText(), 'A\u00a0=\u00a00.4, P\u00a0=\u00a00.95');
     assert.equal(await reading(page, 'precision'), '445 ppb');
     assert.equal(await bar(page, 'shift'), '455 ppb lower');
     assert.deepEqual(await warns(page), []);
@@ -102,7 +102,7 @@ const quoted = fs.readFileSync(path.join(__dirname, '..', 'data', 'atlas', 'mode
     assert.equal(await value(page, '#mw-ring'), 'none');
     assert.equal(await bar(page, 'shift'), 'none: no electric field');
     // The other ring brings its own asymmetry and polarisation, and the page says so.
-    assert.equal(await page.locator('#mw-asymmetry').innerText(), 'A = 0.42, P = 0.5');
+    assert.equal(await page.locator('#mw-asymmetry').innerText(), 'A\u00a0=\u00a00.42, P\u00a0=\u00a00.5');
     await page.locator('#mw-positrons').focus();
     await page.keyboard.press('End');
     assert.equal(await value(page, '#mw-positrons-box'), '1000000000000');

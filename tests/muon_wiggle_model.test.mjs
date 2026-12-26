@@ -142,7 +142,7 @@ test('the address: anything typed becomes a usable set of inputs', () => {
 test('download the numbers: inputs, outputs and every published value with its quote', () => {
   const rows = m.downloadRows(data, run1);
   assert.equal(rows.filter((r) => r.kind === 'input').length, 5);
-  assert.equal(rows.find((r) => r.name === 'Statistical precision').value, m.precision(data, run1).ppb);
+  near(rows.find((r) => r.name === 'Statistical precision').value, m.precision(data, run1).ppb, 1e-11);
   const published = rows.filter((r) => r.kind === 'published');
   const quoted = JSON.stringify(data).match(/"quote":/g).length;
   assert.equal(published.length, quoted);
@@ -164,5 +164,6 @@ test('download the numbers: every number the page shows, without a floating-poin
   assert.ok(Math.abs(value('Time for one wiggle') - 4.3693) < 1e-3);
   assert.ok(Math.abs(value('Positrons needed for 100 ppb') / 1.616e11 - 1) < 0.01);
   assert.deepEqual(rows.filter((r) => r.kind === 'comparison').map((r) => Math.round(r.value)), [434, 202, 114]);
-  for (const r of rows.filter((x) => x.kind === 'published')) assert.equal(r.value, Number(r.value.toPrecision(12)), r.name);
+  assert.equal(value('The anomaly a'), 1.1659204);
+  for (const r of rows.filter((x) => typeof x.value === 'number')) assert.equal(r.value, Number(r.value.toPrecision(12)), r.name);
 });

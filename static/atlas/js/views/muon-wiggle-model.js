@@ -312,7 +312,9 @@ export function publishedValues(data) {
 /* The rows of "Download the numbers": inputs, outputs, every published value used. */
 export function downloadRows(data, inputs) {
   const rows = [];
-  const add = (kind, name, value, unit, node) => rows.push({ kind, name, value, unit,
+  // Twelve digits: more than any paper prints, and none of the floating-point tail (4.3400000000000005e-7).
+  const tidy = (v) => (typeof v === 'number' ? Number(v.toPrecision(12)) : v);
+  const add = (kind, name, value, unit, node) => rows.push({ kind, name, value: tidy(value), unit,
     source: node ? node.sources.join(' ') : '', quote: node?.quote ?? '', locator: node?.locator ?? '' });
   for (const c of CONTROLS) add('input', c.label, inputs[c.id], c.unit, null);
   const r = ring(data, inputs);
@@ -326,7 +328,7 @@ export function downloadRows(data, inputs) {
     ['Electric-field shift, beam spread', r.electric.spreadPpb, 'ppb'],
     ['Electric-field shift, total', r.electric.totalPpb, 'ppb'],
     ['Effective asymmetry A × P', s.asymmetry, ''], ['Statistical precision', s.ppb, 'ppb'],
-    ['Positrons needed for 100 ppb', s.positronsFor(100), ''],
+    ['Positrons needed for 100 ppb', Math.round(s.positronsFor(100)), ''],
   ];
   // Where a formula does not hold, the file holds no number either (as the page shows none).
   const invalid = (name) => (/^(Statistical precision|Positrons needed)/.test(name) && !s.enoughWiggles)
@@ -339,7 +341,6 @@ export function downloadRows(data, inputs) {
     if (row.scaledPpb !== null && row.id !== 'run1') add('comparison', `${row.label}: Run-1 scaled as 1/√N`, row.scaledPpb, 'ppb', null);
     if (row.formulaPpb !== null) add('comparison', `${row.label}: formula with Fermilab's A and P (an estimate)`, row.formulaPpb, 'ppb', null);
   }
-  // Twelve digits: more than any paper prints, and none of the floating-point tail (4.3400000000000005e-7).
-  for (const { name, node } of publishedValues(data)) add('published', name, Number(node.value.toPrecision(12)), node.unit, node);
+  for (const { name, node } of publishedValues(data)) add('published', name, node.value, node.unit, node);
   return rows;
 }
