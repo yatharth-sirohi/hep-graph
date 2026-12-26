@@ -29,6 +29,7 @@ export const UNIT_TEXT = {
   'GeV^-1': ['GeV⁻¹', 'GeV⁻¹'],
   'eV^2': ['eV²', 'eV²'],
   'cm^2': ['cm²', 'cm²'],
+  'e cm': ['e·cm', 'e·cm'],
   'GeV/c^2': ['GeV/c²', 'GeV/c²'],
   '10^-11': ['× 10⁻¹¹', '10⁻¹¹'],
   ppm: ['ppm', 'ppm'],

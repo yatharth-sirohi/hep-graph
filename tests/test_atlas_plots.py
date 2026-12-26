@@ -93,7 +93,8 @@ def test_shipped_plots_validate(atlas):
         "missing-solar-neutrinos",
         "proton-radius",
         "lepton-universality",
-        "weak-mixing-angle"])
+        "weak-mixing-angle",
+        "electric-dipole-moment"])
     assert {DAYA, KAMLAND, PROSPECT} <= set(atlas.measurements)
 
 
@@ -161,6 +162,7 @@ MINIMUM = {
     "strong-coupling": {"main": 45},
     "missing-solar-neutrinos": {"boron": 24, "counting": 10},
     "proton-radius": {"main": 23},
+    "electric-dipole-moment": {"neutron": 7, "electron": 6},
 }
 
 

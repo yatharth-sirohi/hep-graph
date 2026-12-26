@@ -210,6 +210,16 @@ export const PLOTS = {
     topics: [], // topic:b-physics shows the rare Bs decay, and a topic has one figure
     aliases: ['lepton universality', 'lepton flavour universality', 'R(K)', 'R(K*)', 'electrons and muons'],
   },
+  'electric-dipole-moment': {
+    slug: 'electric-dipole-moment',
+    title: 'The search for an electric dipole moment',
+    panels: [
+      { id: 'neutron', title: 'The neutron' },
+      { id: 'electron', title: 'The electron' },
+    ],
+    topics: [], // topic:neutron-physics shows the neutron's lifetime, and a topic has one figure
+    aliases: ['electric dipole moment', 'EDM', 'neutron EDM', 'electron EDM'],
+  },
   'wimp-si': {
     slug: 'wimp-si',
     title: 'How far have dark matter searches ruled out WIMPs?',

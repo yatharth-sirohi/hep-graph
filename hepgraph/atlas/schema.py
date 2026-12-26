@@ -458,6 +458,7 @@ PLOT_UNITS: tuple[str, ...] = (
     '10^-11', 'ppm', '10^-10', '10^-9', 's',
     '10^6 cm^-2 s^-1', 'SNU',
     'fm',
+    'e cm',
 )
 PLOT_LEDE_MAX_WORDS = 35
 PLOT_READ_MAX_WORDS = 60

@@ -1,0 +1,41 @@
+{
+  "date": "1994-10-01",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevA.50.2960, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1994,10,1]]",
+  "experiment_id": null,
+  "experiment_name": "Thallium beam EDM",
+  "label": "Thallium atomic beam, Berkeley (1994)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevA.50.2960",
+    "journal": "Physical Review A 50 2960-2977 (1994)",
+    "title": "Improved experimental limit on the electric dipole moment of the electron"
+  },
+  "plot": "electric-dipole-moment",
+  "points": [
+    {
+      "confidence": "verified",
+      "draw": false,
+      "key": "limit",
+      "kind": "limit",
+      "locator": "PDG listing (2025 update), electric dipole moment, the row of this paper (doi:10.1103/PhysRevA.50.2960)",
+      "panel": "electron",
+      "quote": "VALUE (10−28 e cm) ... 7 COMMINS 18 ± 12 ± 10 94",
+      "series": "tl",
+      "unit": "e cm",
+      "verified_at": "2026-12-22",
+      "why_not": "The listing gives the measured value and its uncertainties, and no upper limit."
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Berkeley 1994",
+  "slug": "berkeley-1994-edm",
+  "sources": [
+    "src:plots-pdg-2025-electron-edm-listing"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

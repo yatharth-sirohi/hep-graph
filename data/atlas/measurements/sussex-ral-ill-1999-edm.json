@@ -1,0 +1,61 @@
+{
+  "date": "1999-02-01",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1103/PhysRevLett.82.904, published",
+  "date_quote": "\"published\":{\"date-parts\":[[1999,2,1]]",
+  "experiment_id": "experiment:sussex-ral-ill-nedm",
+  "experiment_name": null,
+  "label": "Sussex–RAL–ILL neutron EDM (1999)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1103/PhysRevLett.82.904",
+    "journal": "Physical Review Letters 82 904-907 (1999)",
+    "title": "New Experimental Limit on the Electric Dipole Moment of the Neutron"
+  },
+  "plot": "electric-dipole-moment",
+  "points": [
+    {
+      "as_written": "< 0.63",
+      "confidence": "derived",
+      "conversion": {
+        "inputs": {
+          "factor": 1e-25
+        },
+        "note": "The listing’s column is in 10⁻²⁵ e cm.",
+        "rule": "scale"
+      },
+      "includes_data_of": [
+        "sussex-ral-ill-1990-edm"
+      ],
+      "includes_locator": "PDG listing (2025 update), neutron electric dipole moment, footnote on HARRIS 99",
+      "includes_quote": "This HARRIS 99 result includes the result of SMITH 90.",
+      "key": "limit",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG listing (2025 update), electric dipole moment, the row of this paper (doi:10.1103/PhysRevLett.82.904)",
+      "note": "Read from the Particle Data Group listing, whose column is in units of 10⁻²⁵ e cm. The listing says this result includes that of 1990. It adds that averaging the two was criticised.",
+      "panel": "neutron",
+      "quote": "VALUE (10−25 e cm) ... < 0.63 90 HARRIS 99",
+      "run": "data published by 1999",
+      "series": "ill",
+      "side": "upper",
+      "unit": "e cm",
+      "value": 6.3e-26,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Harris et al. 1999",
+  "slug": "sussex-ral-ill-1999-edm",
+  "sources": [
+    "src:plots-pdg-2025-neutron-edm-listing"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}
