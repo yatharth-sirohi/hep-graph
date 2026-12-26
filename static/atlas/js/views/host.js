@@ -155,6 +155,7 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
       edm: state.edm,
       tof: state.tof,
       solar: state.solar,
+      combineView: state.combineView,
       atlas,
       index,
       loader,

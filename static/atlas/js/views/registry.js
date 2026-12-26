@@ -510,6 +510,13 @@ export const VIEWS = {
       return kit ? `Seminar kit: ${kit.title}` : null;
     },
   },
+  // ---- combine the W mass with shared uncertainties: /atlas/view/combine/w-mass (views/combine.js, A63)
+  combine: {
+    title: 'Combine the W mass with shared uncertainties',
+    load: () => import('./combine.js'),
+    readsYear: false,
+    pageTitle: (arg) => (arg === 'w-mass' ? 'Combine the W mass with shared uncertainties' : null),
+  },
   // ---- the physics plots (A33): /atlas/view/plot[/<plot>[/<panel>]] (views/plot*.js)
   [plots.VIEW_NAME]: {
     title: plots.WORKING_TITLE,

@@ -1305,6 +1305,15 @@ flux, the elastic-scattering ratio and the 2011 total and survival probability
 `models.py` checks each sourced value and that every number and its errors stand
 in the quote. It is not a detector model.
 
+**A63. Stretch data: the inputs of "Combine the W mass with shared uncertainties" (2026-12-26).**
+`data/atlas/models/combine.json` has `type: "combine_facts"`: per experiment and
+parton set the value, total error and proton-structure (PDF) error, the
+correlations of the PDF errors, and the combinations and weights the study
+prints, each node with a source, a quote and a locator, all from
+arXiv:2308.09417. `models.py` requires every number to stand in its quote,
+except the correlations, which are printed inside figures (`read_from:
+"picture"`, quoting the caption). It is not a detector model.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human

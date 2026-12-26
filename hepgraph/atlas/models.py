@@ -4440,6 +4440,116 @@ def _solar(record: dict) -> _Reader:
 
 
 # ---------------------------------------------------------------------------
+# Combine the W mass with shared uncertainties (views/combine-model.js, A63): each
+# experiment's value, error and proton-structure error per parton set, the correlations,
+# and the combinations the paper prints.  Every number is looked for in its quote.
+# ---------------------------------------------------------------------------
+
+COMBINE_SLUG = 'combine'
+COMBINE_EXPERIMENTS = ('cdf', 'd0', 'atlas', 'lhcb', 'lep')
+COMBINE_CORRELATIONS = ('wplus_wminus', 'wplus_lhcb', 'wplus_tevatron', 'wminus_lhcb', 'wminus_tevatron',
+                        'lhcb_tevatron')
+COMBINE_RULES = ('covariance', 'scale')
+
+
+def _is_combine(record: dict) -> bool:
+    return record.get('type') == 'combine_facts'
+
+
+def _printed(number: Any, quote: str) -> bool:
+    """Whether `number` (in MeV, percent or bare) stands in `quote` as a whole number; a mass
+    or an error may be printed in GeV."""
+    if not _number(number):
+        return False
+    forms = {f'{number:g}', f'{number:.1f}'} | ({f'{number / 1000:.3f}'} if number >= 10 else set())
+    return any(re.search(rf'(?<![\d.]){re.escape(form)}(?!\d|\.\d)', quote) for form in forms)
+
+
+def _combine(record: dict, measurements: dict) -> _Reader:
+    """The findings about `combine.json`."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    sets, experiments = record.get('pdf_sets'), record.get('experiments')
+    shapes = {'values': dict, 'pdf_errors': dict, 'correlations': dict, 'published': list, 'rules': list}
+    if record.get('schema') != SCHEMA or record.get('slug') != COMBINE_SLUG or record.get('unit') != 'MeV' \
+            or not isinstance(sets, list) or not sets or record.get('default_set') not in sets \
+            or not isinstance(experiments, list) \
+            or [e.get('id') for e in experiments if isinstance(e, dict)] != list(COMBINE_EXPERIMENTS) \
+            or not all(isinstance(record.get(key), kind) for key, kind in shapes.items()) \
+            or [r.get('id') for r in record['rules'] if isinstance(r, dict)] != list(COMBINE_RULES):
+        reader.error('model-type', (), 'the combine file needs `schema`, `slug` "combine", `unit` "MeV", `pdf_sets`, '
+                     '`default_set`, `experiments` ' + ', '.join(COMBINE_EXPERIMENTS) + ', '
+                     + ', '.join(shapes) + ' with the rules ' + ', '.join(COMBINE_RULES))
+        return reader
+
+    def numbers(node, tokens, keys, *, positive=()):
+        if not reader.cited(node, tokens):
+            return
+        for key in keys:
+            found = node.get(key)
+            for n, number in enumerate(found if isinstance(found, list) else [found]):
+                if not _printed(number, _text(node.get('quote'))):
+                    reader.error('model-quote', (*tokens, key), f'{number!r} is not printed in the quote')
+                elif key in positive and not number > 0:
+                    reader.error('model-dimension', (*tokens, key), 'an uncertainty is a positive number')
+
+    drawn = {f'{slug}#{p.get("key")}' for slug, row in measurements.items() for p in row.get('points') or []}
+    for n, experiment in enumerate(experiments):
+        if experiment.get('measurement') not in drawn:
+            reader.error('model-type', ('experiments', n), f'no measurement draws a point '
+                         f'`{experiment.get("measurement")}`')
+        name = experiment['id']
+        rows = record['values'].get(name)
+        for pdf_set in (['all'] if name == 'lep' else sets):
+            node = (rows or {}).get(pdf_set)
+            numbers(node, ('values', name, pdf_set), ('value', 'error'), positive=('value', 'error'))
+    for pdf_set in sets:
+        tokens = ('pdf_errors', pdf_set)
+        node = record['pdf_errors'].get(pdf_set)
+        numbers(node, tokens, COMBINE_EXPERIMENTS[:-1], positive=COMBINE_EXPERIMENTS[:-1])
+        for name in COMBINE_EXPERIMENTS[:-1]:  # a part is no larger than the whole
+            whole = (record['values'].get(name) or {}).get(pdf_set)
+            part = node.get(name) if isinstance(node, dict) else None
+            if _number(part) and isinstance(whole, dict) and _number(whole.get('error')) and part >= whole['error']:
+                reader.error('model-dimension', (*tokens, name), 'the proton-structure error is part of the total '
+                             'error and must be smaller than it')
+        tokens = ('correlations', pdf_set)
+        node = record['correlations'].get(pdf_set)
+        # The six numbers are printed inside a picture, so the quote is the figure's caption.
+        if reader.cited(node, tokens):
+            if node.get('read_from') != 'picture':
+                reader.error('model-quote', tokens, '`read_from` must say the numbers were read from a "picture"')
+            for key in COMBINE_CORRELATIONS:
+                if not (_number(node.get(key)) and -1 <= node[key] <= 1):
+                    reader.error('model-dimension', (*tokens, key), 'a correlation is a number from -1 to 1')
+    for key, value in (('within_tevatron', 1), ('lep_uncorrelated', 0)):
+        node = record.get(key)
+        if reader.cited(node, (key,)) and node.get('value') != value:
+            reader.error('model-dimension', (key, 'value'), f'the model builds this correlation as {value}')
+    numbers(record.get('abstract_without_cdf'), ('abstract_without_cdf',), ('p',))
+    for n, case in enumerate(record['published']):
+        tokens = ('published', n)
+        members = case.get('experiments') if isinstance(case, dict) else None
+        if not members or not set(members) <= set(COMBINE_EXPERIMENTS) or not all(
+                _text(case.get(key)) for key in ('id', 'label', 'table')):
+            reader.error('model-type', tokens, 'a published combination needs `id`, `label`, `table` and `experiments`')
+            continue
+        for pdf_set in sets:
+            numbers((case.get('rows') or {}).get(pdf_set), (*tokens, 'rows', pdf_set),
+                    ('value', 'error', 'pdf', 'chi2', 'p'), positive=('error',))
+        for name in members:
+            node = (case.get('weights') or {}).get(name)
+            numbers(node, (*tokens, 'weights', name), ('values',))
+            if isinstance(node, dict) and len(node.get('values') or []) != len(sets):
+                reader.error('model-type', (*tokens, 'weights', name), 'one weight for each parton set')
+    for n, rule in enumerate(record['rules']):
+        reader.cited(rule, ('rules', n))
+        if not _text(rule.get('title')) or not _text(rule.get('formula')):
+            reader.error('model-type', ('rules', n), 'a rule needs `title` and `formula`')
+    return reader
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -4596,6 +4706,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _tof(record)
     if _is_solar(record):                                            # A67
         return _solar(record)
+    if _is_combine(record):
+        return _combine(record, atlas.measurements)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -4670,6 +4782,7 @@ _AS_WRITTEN = (
     _is_nedm,
     _is_tof,
     _is_solar,
+    _is_combine,
 )
 
 

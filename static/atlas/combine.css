@@ -1,0 +1,69 @@
+/* combine.css — "Combine the W mass with shared uncertainties" (A63, js/views/combine.js).
+   Loaded with it, not at start. Only atlas.css tokens. */
+.cw-page { display: flex; flex-direction: column; gap: var(--space-3); max-width: 1100px; min-width: 0; }
+.cw-page p, .cw-page ul { margin: 0; }
+.cw-page p, .cw-page li { max-width: 80ch; }
+.cw-page h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+.cw-badge { display: inline-block; padding: 2px var(--space-2); border: 1px solid var(--amber); border-radius: var(--radius-sm); color: var(--amber); font-weight: 600; }
+.cw-result { padding: var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--panel); display: flex; flex-direction: column; gap: var(--space-2); }
+.cw-what { color: var(--muted); font-size: var(--text-sm); }
+.cw-assumption { color: var(--amber); border: 2px solid var(--amber); border-radius: var(--radius-sm); padding: 2px var(--space-2); align-self: flex-start; }
+.cw-mean { font-size: calc(var(--text-lg) * 1.6); font-weight: 600; font-variant-numeric: tabular-nums; }
+.cw-verdict { font-size: var(--text-lg); }
+.cw-stats { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0; }
+.cw-stats dt { color: var(--muted); font-size: var(--text-sm); }
+.cw-stats dd { margin: 0; }
+.cw-paper-box { display: flex; flex-direction: column; gap: var(--space-2); }
+.cw-published { display: flex; flex-direction: column; gap: var(--space-1); }
+.cw-num { font-variant-numeric: tabular-nums; }
+.cw-note { color: var(--muted); font-size: var(--text-sm); }
+.cw-warn { color: var(--amber); border-left: 3px solid var(--amber); padding-left: var(--space-2); font-size: var(--text-sm); }
+.cw-controls { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: stretch; }
+.cw-controls fieldset { border: 1px solid var(--line-strong); border-radius: var(--radius); padding: var(--space-1) var(--space-3) var(--space-2); margin: 0; min-width: 0; flex: 1 1 340px; display: flex; flex-direction: column; gap: var(--space-1); }
+.cw-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); }
+.cw-check { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; }
+.cw-check input { width: 20px; height: 20px; flex: none; }
+.cw-field { display: flex; flex-direction: column; gap: var(--space-1); }
+.cw-field select { min-height: 44px; max-width: 24em; padding: 0 var(--space-2); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--panel-2); color: var(--white); font: inherit; }
+.cw-slider input { flex: 1 1 180px; min-width: 0; min-height: 44px; }
+.cw-slider output { min-width: 6em; font-weight: 700; }
+.cw-btn { min-height: 44px; min-width: 44px; }
+.cw-figure { margin: 0; max-width: 900px; }
+.cw-svg { display: block; width: 100%; height: auto; color: var(--white); }
+.cw-svg text { fill: currentColor; font-family: var(--font-ui); font-size: 12px; }
+.cw-svg .cw-tick { fill: var(--muted); }
+.cw-band { fill: var(--teal); opacity: 0.2; }
+.cw-avg { stroke: var(--teal); stroke-width: 2; }
+.cw-ref { stroke: var(--amber); stroke-width: 2; stroke-dasharray: 6 4; }
+.cw-axis { stroke: var(--line-strong); }
+.cw-bar { stroke: currentColor; stroke-width: 1.5; }
+.cw-shared { stroke: currentColor; stroke-width: 6; opacity: 0.5; }
+.cw-dot { fill: currentColor; stroke: currentColor; stroke-width: 2; }
+.cw-mark { color: var(--white); }
+.cw-mark.is-off { color: var(--muted); }
+.cw-mark.is-off .cw-bar, .cw-mark.is-off .cw-shared { opacity: 0.45; }
+.cw-mark.is-off .cw-dot { fill: var(--paper); }
+.cw-mark.cw-here { color: var(--teal); }
+.cw-mark.cw-paper { color: var(--amber); }
+.cw-scroll { overflow-x: auto; min-width: 0; }
+.cw-table, .cw-matrix { border-collapse: collapse; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.cw-table { width: 100%; }
+.cw-table caption, .cw-matrix caption { text-align: left; font-weight: 600; padding-bottom: var(--space-1); }
+.cw-table th, .cw-table td, .cw-matrix th, .cw-matrix td { text-align: left; vertical-align: top; padding: 6px var(--space-2); border-bottom: 1px solid var(--line); }
+.cw-table tr.is-on { background: var(--panel); }
+.cw-table tr.is-off td { color: var(--muted); }
+.cw-name { cursor: pointer; }
+.cw-page summary { cursor: pointer; min-height: 32px; }
+.cw-formula { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.cw-page ul { padding-left: 1.2em; }
+@media (max-width: 700px) {
+  .cw-controls fieldset { flex-basis: 100%; }
+  .cw-actions .cw-btn { flex: 1 1 100%; }
+  .cw-table, .cw-table caption, .cw-table tbody, .cw-table tr, .cw-table th, .cw-table td { display: block; }
+  .cw-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cw-table tr { padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+  .cw-table th, .cw-table td { border: 0; padding: 1px var(--space-2); }
+  .cw-table td::before { content: attr(data-label) ": "; color: var(--muted); }
+  .cw-matrix th, .cw-matrix td { padding: 4px; }
+}
+:root[data-theme='projector'] .cw-figure { max-width: none; } /* the drawing's words, read from the back row */

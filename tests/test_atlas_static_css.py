@@ -32,6 +32,7 @@ STYLESHEETS = [
     ROOT / "static" / "atlas" / "flavour-reach.css",
     ROOT / "static" / "atlas" / "g-2-inputs.css",
     ROOT / "static" / "atlas" / "sterile-consistency.css",
+    ROOT / "static" / "atlas" / "combine.css",
 ]
 
 

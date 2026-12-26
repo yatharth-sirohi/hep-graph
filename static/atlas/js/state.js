@@ -370,6 +370,13 @@ const onKit = (entity) => entity?.type === 'view' && /^kit(\/|$)/.test(String(en
 const parseKit = (params) => (params.has('kt1') || params.has('kt2')
   ? { items: (params.get('kt1') || '').slice(0, 9000) || null, title: (params.get('kt2') || '').slice(0, 120) } : null);
 
+// ---- combine the W mass (views/combine.js): `cw1` the experiments, `cw2` the PDF set, `cw3` an
+// assumed correlation, `cw4=1` the error scaled.
+const onCombine = (entity) => entity?.type === 'view' && /^combine(\/|$)/.test(String(entity.slug));
+const COMBINE_PARAMS = ['cw1', 'cw2', 'cw3', 'cw4'];
+const parseCombine = (params) => (COMBINE_PARAMS.some((k) => params.has(k))
+  ? Object.fromEntries(COMBINE_PARAMS.filter((k) => params.has(k)).map((k) => [k, params.get(k)])) : null);
+
 // ---- what the detector sees (views/sees.js): `cs`, the made-up event "kind.way.number" ----
 const onSees = (entity) => entity?.type === 'view' && /^sees(\/|$)/.test(String(entity.slug));
 const seesCase = (value) => (/^[a-z]{1,10}\.[a-z]{1,10}\.\d{1,4}$/.test(String(value ?? '')) ? String(value) : null);
@@ -604,6 +611,7 @@ function parseSearch(search) {
     edm: parseEdm(params),
     tof: parseTof(params),
     solar: parseSolar(params),
+    combineView: parseCombine(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -792,6 +800,7 @@ function buildURL(state) {
   if (onEdm(state.entity)) for (const k of EDM_PARAMS) if (state.edm?.[k] != null) params.set(k, state.edm[k]);
   if (onTof(state.entity)) writeTof(params, state.tof);
   if (onSolar(state.entity)) writeSolar(params, state.solar);
+  if (onCombine(state.entity)) for (const k of COMBINE_PARAMS) if (state.combineView?.[k] != null) params.set(k, state.combineView[k]);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -874,6 +883,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onEdm(current.entity)) current.edm = null;
   if (!onTof(current.entity)) current.tof = null;
   if (!onSolar(current.entity)) current.solar = null;
+  if ('entity' in patch && !('combineView' in patch) && previousEntity?.slug !== current.entity?.slug) current.combineView = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   if ('entity' in patch && !('kit' in patch) && previousEntity?.slug !== current.entity?.slug) current.kit = null;
@@ -976,6 +986,7 @@ export function patchFromLink(href) {
     ['ed1', 'edm'], ['ed2', 'edm'], ['ed3', 'edm'], ['ed4', 'edm'],
     ['tf1', 'tof'], ['tf2', 'tof'], ['tf3', 'tof'], ['tf4', 'tof'],
     ['so1', 'solar'], ['so2', 'solar'], ['so3', 'solar'],
+    ['cw1', 'combineView'], ['cw2', 'combineView'], ['cw3', 'combineView'], ['cw4', 'combineView'],
   ];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;

@@ -135,6 +135,8 @@ export async function mount(ctx) {
     'Tick published results and see whether they agree. The page weighs each by 1/σ² (the smaller the error, the more it counts). ',
     appLink(slugOf(plot, panelId, 'plot'), 'The plot of these results'),
     ' shows every paper’s words.',
+    plot === 'w-mass' && panelId === 'main' ? ' ' : null,
+    plot === 'w-mass' && panelId === 'main' ? appLink('combine/w-mass', 'Account for shared uncertainties') : null,
   ]);
 
   const caseButtons = cases.map((c) => {

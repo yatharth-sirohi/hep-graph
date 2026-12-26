@@ -37,6 +37,7 @@ export const ACTIVITY_ROWS = [
   { slug: 'baseline', title: 'Place a neutrino detector', lead: 'Change the distance, energy or mass splitting and see why each neutrino experiment sits where it does.', href: '/atlas/view/baseline' },
   { slug: 'sees', title: 'What the detector sees', lead: 'Watch a made-up particle light up the sensors of a real detector.', href: '/atlas/view/sees/super-kamiokande' },
   { slug: 'agree', title: 'Do these measurements agree?', lead: 'Tick published results, average them and see how far each one sits from the rest.', href: '/atlas/view/agree/w-mass' },
+  { slug: 'combine', title: 'Combine the W mass with shared uncertainties', lead: 'Put five W mass results together and see what their shared errors change.', href: '/atlas/view/combine/w-mass' },
 ];
 
 /** Other words a newcomer might type for an activity, by slug. Optional: a row without any is
@@ -72,4 +73,5 @@ export const ACTIVITY_WORDS = {
   'neutron-edm': ['neutron EDM', 'electric dipole moment', 'ultracold neutrons'],
   'time-of-flight': ['time of flight', 'particle identification', 'tell a kaon from a pion'],
   'solar-neutrinos-three': ['solar neutrino problem', 'do neutrinos change type', 'heavy water three reactions'],
+  combine: ['W boson mass combination', 'correlated uncertainties', 'PDF uncertainty', 'CDF anomaly'],
 };

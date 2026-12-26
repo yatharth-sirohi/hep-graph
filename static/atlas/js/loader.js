@@ -435,6 +435,7 @@ export async function getModel(slug) {
     'neutron-edm',
     'time-of-flight',
     'solar-neutrinos-three',
+    'combine',
   ].includes(slug)
       || slug.startsWith('fire-') || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
@@ -616,6 +617,12 @@ export async function getTimeOfFlight() {
 export async function getSolar() {
   if (!(await isBundleListed('models/solar-neutrinos-three.json'))) throw new Error('this Atlas data has no solar neutrino measurements');
   return fetchJSON('models/solar-neutrinos-three.json');
+}
+
+// ---- combine the W mass (A63, views/combine.js): the study's values, errors and correlations
+export async function getCombine() {
+  if (!(await isBundleListed('models/combine.json'))) throw new Error('this Atlas data has no W mass inputs to combine');
+  return fetchJSON('models/combine.json');
 }
 
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------
