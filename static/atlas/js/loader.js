@@ -420,6 +420,7 @@ export async function getModel(slug) {
     'supernova-1987a', 'one-second', 'error-budget', 'find-particle', 'set-limit', 'agree',
     'frontier', 'discovery-z', 'discovery-w', 'discovery-top', 'discovery-oscillation',
     'seminar-kits', 'baseline-map',
+    'near-far',
   ].includes(slug)
       || slug.startsWith('fire-') || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
@@ -511,6 +512,12 @@ export async function getKits() {
 export async function getBaselineMap() {
   if (!(await isBundleListed('models/baseline-map.json'))) throw new Error('this Atlas data has no neutrino distances');
   return fetchJSON('models/baseline-map.json');
+}
+
+// ---- near and far (views/near-far.js, A57): Daya Bay's 2012 numbers for theta-13
+export async function getNearFar() {
+  if (!(await isBundleListed('models/near-far.json'))) throw new Error('this Atlas data has no near and far detector counts');
+  return fetchJSON('models/near-far.json');
 }
 
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------

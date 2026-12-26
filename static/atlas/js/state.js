@@ -281,6 +281,26 @@ const parseBudget = (params) => {
   return found.length ? Object.fromEntries(found.map(([k, name]) => [name, params.get(k)])) : null;
 };
 
+// ---- near and far (views/near-far.js): `nf1` sin^2 2theta13, `nf2` dm2 in 10^-3 eV^2, `nf3` days,
+// `nf4` flux uncertainty in %, `nf5` detector uncertainty in %, `nf6=0` near detectors off.
+const onNearFar = (entity) => entity?.type === 'view' && /^near-far\/?$/.test(entity.slug);
+const NEAR_FAR_PARAMS = [['nf1', 's2'], ['nf2', 'dm2'], ['nf3', 'days'], ['nf4', 'flux'], ['nf5', 'det'], ['nf6', 'near']];
+function parseNearFar(params) {
+  const out = {};
+  for (const [param, key] of NEAR_FAR_PARAMS) {
+    const text = params.get(param);
+    if (text === null) continue;
+    if (key === 'near') { if (text === '0') out.near = false; }
+    else if (/^\d{1,6}(\.\d{1,4})?$/.test(text)) out[key] = Number(text);
+  }
+  return Object.keys(out).length ? out : null;
+}
+function writeNearFar(params, view) {
+  for (const [param, key] of NEAR_FAR_PARAMS) {
+    if (view?.[key] != null) params.set(param, key === 'near' ? (view.near ? '1' : '0') : String(view[key]));
+  }
+}
+
 const subscribers = new Set();
 let current = null;
 
@@ -335,6 +355,7 @@ function parseSearch(search) {
     frontier: parseFrontier(params),
     kit: parseKit(params),
     baseline: parseBaseline(params),
+    nearFar: parseNearFar(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -508,6 +529,7 @@ function buildURL(state) {
   if (onAgree(state.entity)) for (const k of AGREE_PARAMS) if (state.agreeView?.[k] != null) params.set(k, state.agreeView[k]);
   if (onFrontier(state.entity)) writeFrontier(params, state.frontier);
   if (onBaseline(state.entity)) writeBaseline(params, state.baseline);
+  if (onNearFar(state.entity)) writeNearFar(params, state.nearFar);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -575,6 +597,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onFrontier(current.entity)) current.frontier = null;
   if ('entity' in patch && !('discovery' in patch) && previousEntity?.slug !== current.entity?.slug) current.discovery = null;
   if (!onBaseline(current.entity)) current.baseline = null;
+  if (!onNearFar(current.entity)) current.nearFar = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   if ('entity' in patch && !('kit' in patch) && previousEntity?.slug !== current.entity?.slug) current.kit = null;
@@ -661,7 +684,9 @@ export function patchFromLink(href) {
     ...SET_LIMIT_PARAMS.map(([param]) => [param, 'setLimit']),
     ['ag1', 'agreeView'], ['ag2', 'agreeView'], ['ag3', 'agreeView'], ['ag4', 'agreeView'],
     ['nx1', 'frontier'], ['nx2', 'frontier'], ['nx3', 'frontier'], ['kt1', 'kit'], ['kt2', 'kit'],
-    ['le1', 'baseline'], ['le2', 'baseline'], ['le3', 'baseline'], ['le4', 'baseline'], ['le5', 'baseline']];
+    ['le1', 'baseline'], ['le2', 'baseline'], ['le3', 'baseline'], ['le4', 'baseline'], ['le5', 'baseline'],
+    ['nf1', 'nearFar'], ['nf2', 'nearFar'], ['nf3', 'nearFar'], ['nf4', 'nearFar'], ['nf5', 'nearFar'], ['nf6', 'nearFar'],
+  ];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }

@@ -140,6 +140,7 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
       agreeView: state.agreeView,
       frontier: state.frontier,
       baseline: state.baseline,
+      nearFar: state.nearFar,
       atlas,
       index,
       loader,
