@@ -366,13 +366,26 @@ function facts(node, path, out = []) {
   return out;
 }
 
+/** The published case the visitor's numbers still come from: the case they are, or else the one of
+ * the same isotope that shares most of them. `keys` are the shared inputs; a round exposure alone
+ * does not count, so null when no background, resolution or efficiency is shared. */
+export function basisCase(data, inputs) {
+  return data.cases.filter((c) => c.isotope === inputs.isotope).map((c) => {
+    const { inputs: own, how } = caseInputs(data, c.id);
+    return { id: c.id, how, keys: ['exposure', 'background', 'fwhm', 'efficiency'].filter((k) => own[k] === inputs[k]) };
+  }).filter((c) => c.keys.some((k) => k !== 'exposure')).sort((a, b) => b.keys.length - a.keys.length)[0] || null;
+}
+
 /** The rows of the download: the inputs, the outputs, the reach curve, and every published value used or drawn. */
 export function downloadRows(data, inputs) {
-  const caseId = matchingCase(data, inputs);
-  const how = caseId ? caseInputs(data, caseId).how : {};
+  const basis = basisCase(data, inputs);
+  const chosen = data.cases.find((c) => c.id === basis?.id);
+  // Which of the inputs are a published experiment's, and how each was got from what it prints.
+  const from = (k) => (basis?.keys.includes(k)
+    ? [`as in ${chosen.label}`, basis.how[k]].filter(Boolean).join(': ') : '');
   const row = (kind, name, value, unit, extra = {}) =>
     ({ kind, name, value, unit, source: '', quote: '', locator: '', note: '', ...extra });
-  const out = INPUT_KEYS.map((k) => row('input', NAMES[k][0], inputs[k], NAMES[k][1], { note: how[k] || '' }));
+  const out = INPUT_KEYS.map((k) => row('input', NAMES[k][0], inputs[k], NAMES[k][1], { note: from(k) }));
   const r = compute(data, inputs);
   const results = [
     ['Half-life sensitivity', r.halfLife, 'yr'], ['Counting window width', r.width, 'keV'],
@@ -385,15 +398,62 @@ export function downloadRows(data, inputs) {
   out.push(...results.map(([name, value, unit]) => row('output', name, value, unit)));
   out.push(...curve(data, inputs).map((p) => row('curve', 'Half-life sensitivity at this exposure', p.halfLife, 'yr',
     { note: `exposure ${Number(p.exposure.toPrecision(4))} kg yr` })));
-  const chosen = data.cases.find((c) => c.id === caseId);
   const used = [
     ...facts(data.constants, 'constant'),
     ...facts(isotopeOf(data, inputs.isotope), inputs.isotope),
     ...facts(data.window, 'window'), ...facts(data.method, 'method'),
-    ...(chosen ? facts({ ...chosen, published: undefined }, chosen.id) : []),
+    // the case's printed exposure goes only with the exposure itself
+    ...(chosen ? facts({ ...chosen, published: undefined, ...(basis.keys.includes('exposure') ? {} : { exposure: undefined }) }, chosen.id) : []),
     ...marks(data, inputs.isotope).map((m) => [m.label, m.fact]),
   ];
   out.push(...used.map(([name, f]) => row('published', name, f.value, f.unit,
     { source: f.sources.join('; '), quote: f.quote, locator: f.locator, note: f.note || '' })));
   return out;
+}
+
+// ---- what the page needs besides the physics ------------------------------------------------
+
+/** The Atlas's current half-life limits for one isotope, strongest first, from the bundle of the
+ * double-beta-decay plot (claims and superseded results left out). */
+export function atlasLimits(bundle, isotope) {
+  return (bundle?.panels || []).flatMap((panel) => panel.points || [])
+    .filter((p) => p.series === isotope && p.kind === 'limit' && !p.superseded_by && p.unit === 'yr')
+    .sort((a, b) => b.value - a.value);
+}
+
+/** Those limits as rows of the download; the ones the file already holds are not repeated. */
+export function atlasRows(data, bundle, isotope) {
+  const inFile = new Set(data.comparisons.map((c) => c.measurement));
+  return atlasLimits(bundle, isotope).filter((p) => !inFile.has(p.from)).map((p) => ({
+    kind: 'published', name: `Atlas half-life limit: ${bundle.papers?.[p.from]?.label || p.from}`,
+    value: p.value, unit: p.unit, source: p.sources.join('; '), quote: p.quote, locator: p.locator, note: p.note || '',
+  }));
+}
+
+/** The inputs the page opens with, changed by what the address or the visitor says. */
+export function inputsOf(data, view) {
+  const inputs = { ...caseInputs(data, data.start).inputs };
+  for (const key of INPUT_KEYS) {
+    const value = view?.[key] == null ? null : held(data, key, view[key]);
+    if (value !== null) inputs[key] = value;
+  }
+  return inputs;
+}
+
+/** What differs from the case the page opens with, held in range: all that the address carries. */
+export function changesFrom(data, inputs) {
+  const own = inputsOf(data, inputs);
+  const start = caseInputs(data, data.start).inputs;
+  const out = Object.fromEntries(INPUT_KEYS.filter((k) => own[k] !== start[k]).map((k) => [k, own[k]]));
+  return Object.keys(out).length ? out : null;
+}
+
+/** 1.61e26 as "1.61 × 10²⁶". */
+export function sci(value, digits = 3) {
+  if (!Number.isFinite(value)) return 'more than can be worked out';
+  if (value === 0) return '0';
+  if (value >= 0.01 && value < 1e4) return String(Number(value.toPrecision(digits)));
+  const [mantissa, power] = value.toExponential(digits - 1).split('e');
+  const up = String(Number(power)).replace(/[-0-9]/g, (c) => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)]);
+  return `${Number(mantissa)} × 10${up}`;
 }

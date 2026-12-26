@@ -183,3 +183,42 @@ test('the download: inputs, outputs, and each published value with its source an
   assert.ok(!own.some((r) => r.value === 127.2));
   assert.ok(own.some((r) => r.value === 1.8e26), 'the mark stays');
 });
+
+test('the page: the address carries only what differs from the opening case, held in range', () => {
+  const start = m.caseInputs(data, data.start).inputs;
+  assert.deepEqual(m.inputsOf(data, null), start);
+  assert.equal(m.changesFrom(data, start), null);
+  assert.deepEqual(m.changesFrom(data, { ...start, exposure: 5e6, efficiency: 1 }), { exposure: 1e5, efficiency: 10 });
+  assert.deepEqual(m.inputsOf(data, { isotope: 'zz99', background: 'abc' }), start);
+});
+
+test('the page: the Atlas limits are the current ones of one isotope, strongest first', () => {
+  const point = (id, series, value, extra = {}) => ({ id, from: id, series, kind: 'limit', superseded_by: null, unit: 'yr', value,
+    sources: ['src:x'], quote: 'q', locator: 'l', ...extra });
+  const bundle = { panels: [{ points: [point('a', 'ge76', 2), point('b', 'ge76', 9, { superseded_by: 'a' }),
+    point('c', 'xe136', 7), point('d', 'ge76', 5), point('e', 'ge76', 8, { kind: 'interval' })] }] };
+  assert.deepEqual(m.atlasLimits(bundle, 'ge76').map((p) => p.id), ['d', 'a']);
+  assert.deepEqual(m.atlasRows(data, bundle, 'ge76').map((r) => [r.value, r.source]), [[5, 'src:x'], [2, 'src:x']]);
+  // a limit the data file already holds is not written twice
+  const held = data.comparisons[0];
+  assert.equal(m.atlasRows(data, { panels: [{ points: [point(held.measurement, held.isotope, 1)] }] }, held.isotope).length, 0);
+});
+
+test('the page: a changed experiment still says whose numbers it keeps', () => {
+  const inputs = inputsOf('gerda-2020', { exposure: 1000 });
+  const basis = m.basisCase(data, inputs);
+  assert.deepEqual([basis.id, basis.keys], ['gerda-2020', ['background', 'fwhm', 'efficiency']]);
+  const rows = m.downloadRows(data, inputs);
+  const note = (name) => rows.find((r) => r.kind === 'input' && r.name === name).note;
+  assert.equal(note('Exposure'), '');
+  assert.match(note('Signal efficiency'), /^as in GERDA.*weighted by exposure/);
+  assert.ok(rows.some((r) => r.name.startsWith('gerda-2020 ') && r.source), 'the GERDA figures are listed');
+  assert.equal(m.basisCase(data, { ...inputs, background: 1e-3, fwhm: 9, efficiency: 33 }), null);
+});
+
+test('the page: large and small numbers are written with a power of ten', () => {
+  assert.equal(m.sci(1.61e26), '1.61 × 10²⁶');
+  assert.equal(m.sci(2.9e-3), '2.9 × 10⁻³');
+  assert.equal(m.sci(127.2), '127');
+  assert.equal(m.sci(Infinity), 'more than can be worked out');
+});

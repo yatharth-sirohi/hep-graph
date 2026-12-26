@@ -653,6 +653,12 @@ authored: the sourced `facts` and reported `stages` of "Watch a discovery grow"
 (`views/discovery.js`). Like the other files that are not detector models it is not
 in `models/index.json`.
 
+`models/double-beta-reach.json` (A51) is `data/atlas/models/double-beta-reach.json`
+as authored: the sourced `constants`, `isotopes`, counting `window`, `method`,
+published `cases` and `comparisons` of `/atlas/view/double-beta-reach`
+(`views/double-beta-reach.js`), which also reads the double-beta-decay plot's bundle
+for the observed limits. It is not in `models/index.json`.
+
 `models/powers-of-ten.json` (A34, `scale_stops.py`) is the lazy bundle of
 `/atlas/view/powers`: `person: {m}`, `detector_slug`, `cavern` (`name` and
 `length`/`width`/`height`), `ring` (`name`, `site`, `circumference`, `outline` as

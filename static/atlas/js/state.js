@@ -111,6 +111,29 @@ function writeDiscovery(params, view) {
   if (view.lumi != null) params.set('df', String(view.lumi));
   if (view.higgs === false) params.set('dh', '0');
 }
+// ---- how big and how clean (views/double-beta-reach.js): `db1` isotope, `db2` exposure in kg yr,
+// `db3` background in counts/(keV kg yr), `db4` FWHM in keV, `db5` efficiency in %, `db6` the
+// criterion. Only what was changed; the view holds each number inside its range.
+const onReach = (entity) => entity?.type === 'view' && /^double-beta-reach\/?$/.test(entity.slug);
+const REACH_PARAMS = [['db1', 'isotope', /^[a-z]{1,2}\d{2,3}$/], ['db2', 'exposure'], ['db3', 'background'], ['db4', 'fwhm'],
+  ['db5', 'efficiency'], ['db6', 'criterion', /^(limit|discovery)$/]];
+function parseReach(params) {
+  const out = {};
+  for (const [param, key, word] of REACH_PARAMS) {
+    const text = params.get(param);
+    if (text === null) continue;
+    if (word) { if (word.test(text)) out[key] = text; }
+    else if (/^\d{1,7}(\.\d{1,8})?(e-?\d{1,2})?$/.test(text)) out[key] = Number(text);
+  }
+  return Object.keys(out).length ? out : null;
+}
+function writeReach(params, view) {
+  for (const [param, key] of REACH_PARAMS) {
+    const value = view?.[key];
+    // a small number is written with a power of ten, so that the reader above takes it again
+    if (value != null) params.set(param, typeof value === 'number' && value < 1e-3 ? value.toExponential() : String(value));
+  }
+}
 // ---- two detectors in one room (views/room.js): `ml` (<detector>/<part>) and `mc` ----
 const onRoom = (entity) => entity?.type === 'view' && /^room(\/|$)/.test(String(entity.slug));
 // ---- room -- end --------------------------------------------------------------
@@ -173,6 +196,7 @@ function parseSearch(search) {
     designView: parseDesign(params),
     seesCase: seesCase(params.get('cs')),
     discovery: parseDiscovery(params),
+    dbReach: parseReach(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -334,6 +358,7 @@ function buildURL(state) {
   if (onDesign(state.entity)) for (const [k, name] of DESIGN_PARAMS) if (state.designView?.[name] != null) params.set(k, state.designView[name]);
   if (onSees(state.entity) && seesCase(state.seesCase)) params.set('cs', state.seesCase);
   if (onDiscovery(state.entity)) writeDiscovery(params, state.discovery);
+  if (onReach(state.entity)) writeReach(params, state.dbReach);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -390,6 +415,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onPowers(current.entity)) current.powersPt = null;
   if ('entity' in patch && !('designView' in patch) && previousEntity?.slug !== current.entity?.slug) current.designView = null;
   if (!onDiscovery(current.entity)) current.discovery = null;
+  if (!onReach(current.entity)) current.dbReach = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   const url = buildURL(current);
@@ -465,7 +491,8 @@ export function patchFromLink(href) {
   if (entity) patch.entity = entity;
   const named = [['y', 'year'], ['t', 'topic'], ['s', 'status'], ['er', 'era'], ['fk', 'facilityKind'],
     ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe'], ['fp', 'fire'], ['pt', 'powersPt'], ['rs', 'rideStop'], ['cs', 'seesCase'], ['dl', 'designView'], ['dp', 'designView'], ['dg', 'designView'],
-    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery']];
+    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery'],
+    ...REACH_PARAMS.map(([param]) => [param, 'dbReach'])];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }
