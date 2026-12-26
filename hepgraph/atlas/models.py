@@ -3251,6 +3251,23 @@ def check(ctx):
             yield from ctx.provenance(path, tokens, node)
 
 
+#: The records that are not detector models and travel to the page as written.
+_AS_WRITTEN = (
+    _is_waypoints,
+    _is_ride_facts,
+    _is_discovery,
+    _is_decay,
+    _is_one_second,
+    _is_budget,
+    _is_find,
+    _is_agree,
+    frontier.is_frontier,
+    _is_kits,
+    _is_fire_response,
+    baseline_map.is_map,
+)
+
+
 def build_bundles(atlas) -> dict[str, dict]:
     """Bundle path (`models/<slug>.json`, `models/index.json`) -> bundle.  Each bundle
     carries `'version': ''`, which the build fills in."""
@@ -3258,9 +3275,7 @@ def build_bundles(atlas) -> dict[str, dict]:
     index: dict[str, dict] = {}
     for slug in sorted(atlas.models):
         record = atlas.models[slug]
-        if (_is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record) or _is_decay(record) \
-                or _is_one_second(record) or _is_budget(record) or _is_find(record) or _is_agree(record) or frontier.is_frontier(record) or _is_kits(record) or _is_fire_response(record)
-                or baseline_map.is_map(record)):
+        if any(test(record) for test in _AS_WRITTEN):
             reader = _read(atlas, slug)
             if reader.failed:
                 rule, tokens, message, _ = reader.problems[0]
