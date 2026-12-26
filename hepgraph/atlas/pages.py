@@ -139,6 +139,9 @@ VIEW_PAGES = {
     'view/count-to-rate': ('From a handful of events to a branching ratio',
                            'Set the events seen, the background and the sensitivity of a rare kaon search, and see the limit '
                            'or the branching ratio they give beside the published NA62 and KOTO results.'),
+    'view/flavour-reach': ('Three muon searches, one new physics',
+                           'Compare the mass scale that muon to electron searches reach: change the kind of new physics '
+                           'and how rare a decay each search can see, and see which reaches furthest.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
     **{f'view/agree/{path}': (f'Do these measurements agree? {what}',  # the words of the plot's record, as registry.js

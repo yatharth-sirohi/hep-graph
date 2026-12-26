@@ -148,6 +148,7 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
       dbReach: state.dbReach,
       recoils: state.recoils,
       countRate: state.countRate,
+      flavour: state.flavour,
       atlas,
       index,
       loader,

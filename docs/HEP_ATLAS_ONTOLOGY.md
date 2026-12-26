@@ -1231,6 +1231,16 @@ published `facts` an experiment's count rests on, its `published` result, the
 source) and `fc_table` (published entries the interval code is tested against).
 `models.py` checks the file. It is not a detector model.
 
+**A60. Three muon searches, one new physics (2026-12-25).**
+`data/atlas/models/flavour-reach.json` has `type: "flavour_facts"`: sourced
+`facts` (constants and the coefficients of the rate formulas), `nuclei` (overlap
+integrals `d`, `vp`, `vn` and the `capture` rate), `limits` (`kind: limit90`) and
+`aims` (`design90` or `ses`), each a `channel` (`eg`, `eee`, `conv`) with a rate
+`br` (a conversion rate names its `nucleus`), `published` scales of the review at
+one end of kappa (`kappa_end`), and quoted `statements`. A published case the page's
+model does not reproduce carries `unexplained: {model_tev, text}`. `models.py`
+checks the file. It is not a detector model.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human

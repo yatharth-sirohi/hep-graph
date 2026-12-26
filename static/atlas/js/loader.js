@@ -428,6 +428,7 @@ export async function getModel(slug) {
     'double-beta-reach',
     'recoils',
     'count-to-rate',
+    'flavour-reach',
   ].includes(slug)
       || slug.startsWith('fire-') || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
@@ -567,6 +568,12 @@ export async function getRecoils() {
 export async function getCountToRate() {
   if (!(await isBundleListed('models/count-to-rate.json'))) throw new Error('this Atlas data has no event counts to work from');
   return fetchJSON('models/count-to-rate.json');
+}
+
+// ---- three muon searches (views/flavour-reach.js, A60): constants, limits, aims, published scales
+export async function getFlavourReach() {
+  if (!(await isBundleListed('models/flavour-reach.json'))) throw new Error('this Atlas data has no muon searches to compare');
+  return fetchJSON('models/flavour-reach.json');
 }
 
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------

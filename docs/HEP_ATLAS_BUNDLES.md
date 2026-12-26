@@ -722,6 +722,11 @@ authored: the `cases`, `controls`, `methods`, `papers` and `fc_table` of
 `/atlas/view/count-to-rate` (`views/count-to-rate.js`). It is not in
 `models/index.json`.
 
+`models/flavour-reach.json` (A60) is `data/atlas/models/flavour-reach.json` as
+authored, for `/atlas/view/flavour-reach` (`views/flavour-reach.js`): `facts`,
+`nuclei`, the current `limits`, the design `aims`, the review's `published` scales
+and `statements`. It is not in `models/index.json`.
+
 `models/powers-of-ten.json` (A34, `scale_stops.py`) is the lazy bundle of
 `/atlas/view/powers`: `person: {m}`, `detector_slug`, `cavern` (`name` and
 `length`/`width`/`height`), `ring` (`name`, `site`, `circumference`, `outline` as

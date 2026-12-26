@@ -423,6 +423,23 @@ function writeCountRate(params, view) {
   for (const key of COUNT_PARAMS) if (view?.[key] != null) params.set(key, view[key]);
 }
 
+// ---- three muon searches (views/flavour-reach.js): `fl1` kappa, `fl2` the three rates as powers
+// of ten "eg,eee,conv", `fl3` the target nucleus, `fl4` what else is drawn. Only what was changed.
+const onFlavour = (entity) => entity?.type === 'view' && /^flavour-reach\/?$/.test(entity.slug);
+const FLAVOUR_PARAMS = [['fl1', 'kappa', /^\d{1,4}(\.\d{1,6})?$/], ['fl2', 'reach', /^\d\d(\.\d)?(,\d\d(\.\d)?){2}$/],
+  ['fl3', 'nucleus', /^[a-z]{1,4}$/], ['fl4', 'show', /^(none|limits|aims)$/]];
+function parseFlavour(params) {
+  const out = {};
+  for (const [param, key, form] of FLAVOUR_PARAMS) {
+    const text = params.get(param);
+    if (text !== null && form.test(text)) out[key] = key === 'kappa' ? Number(text) : text;
+  }
+  return Object.keys(out).length ? out : null;
+}
+function writeFlavour(params, view) {
+  for (const [param, key] of FLAVOUR_PARAMS) if (view?.[key] != null) params.set(param, String(view[key]));
+}
+
 const subscribers = new Set();
 let current = null;
 
@@ -485,6 +502,7 @@ function parseSearch(search) {
     dbReach: parseReach(params),
     recoils: parseRecoils(params),
     countRate: parseCountRate(params),
+    flavour: parseFlavour(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -666,6 +684,7 @@ function buildURL(state) {
   if (onReach(state.entity)) writeReach(params, state.dbReach);
   if (onRecoils(state.entity)) writeRecoils(params, state.recoils);
   if (onCountRate(state.entity)) writeCountRate(params, state.countRate);
+  if (onFlavour(state.entity)) writeFlavour(params, state.flavour);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -741,6 +760,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onReach(current.entity)) current.dbReach = null;
   if (!onRecoils(current.entity)) current.recoils = null;
   if (!onCountRate(current.entity)) current.countRate = null;
+  if (!onFlavour(current.entity)) current.flavour = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   if ('entity' in patch && !('kit' in patch) && previousEntity?.slug !== current.entity?.slug) current.kit = null;
@@ -836,6 +856,7 @@ export function patchFromLink(href) {
     ...REACH_PARAMS.map(([param]) => [param, 'dbReach']),
     ['wr1', 'recoils'], ['wr2', 'recoils'], ['wr3', 'recoils'], ['wr4', 'recoils'], ['wr5', 'recoils'], ['wr6', 'recoils'],
     ['cr1', 'countRate'], ['cr2', 'countRate'], ['cr3', 'countRate'], ['cr4', 'countRate'], ['cr5', 'countRate'],
+    ['fl1', 'flavour'], ['fl2', 'flavour'], ['fl3', 'flavour'], ['fl4', 'flavour'],
   ];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;

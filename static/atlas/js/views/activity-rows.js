@@ -22,6 +22,7 @@ export const ACTIVITY_ROWS = [
   { slug: 'tritium', title: 'Weigh the neutrino', lead: 'See a neutrino mass at the end of the tritium spectrum, and set KATRIN\u2019s limit.', href: '/atlas/view/tritium-endpoint' },
   { slug: 'double-beta-reach', title: 'How big, how clean: double-beta decay', lead: 'Size a search for neutrinoless double-beta decay and see what half-life it reaches.', href: '/atlas/view/double-beta-reach' },
   { slug: 'recoils', title: 'Would a detector have seen it?', lead: 'Set a dark-matter particle and a detector, and count the events against the published limit.', href: '/atlas/view/recoils' },
+  { slug: 'flavour-reach', title: 'Three muon searches, one new physics', lead: 'See which muon search reaches the highest mass scale, and when that changes.', href: '/atlas/view/flavour-reach' },
   { slug: 'design', title: 'Design a detector', lead: 'Choose layers to catch a particle and see what gets through.', href: '/atlas/view/design' },
   { slug: 'supernova', title: 'The 1987 supernova', lead: 'Play back the neutrinos from an exploding star, then give them a mass.', href: '/atlas/view/supernova-1987a' },
   { slug: 'error-budget', title: 'What the plus-or-minus is made of', lead: 'Split published error bars into statistical and systematic parts, and add data.', href: '/atlas/view/error-budget/higgs-mass' },
@@ -58,4 +59,5 @@ export const ACTIVITY_WORDS = {
   'double-beta-reach': ['neutrinoless double-beta decay', 'half-life sensitivity', 'exposure and background'],
   recoils: ['dark matter limit', 'WIMP recoil spectrum', 'exclusion curve'],
   'count-to-rate': ['branching ratio from events', 'Poisson upper limit', 'Feldman Cousins'],
+  'flavour-reach': ['lepton flavour violation', 'mu to e gamma', 'muon to electron conversion', 'Mu2e COMET Mu3e MEG reach'],
 };

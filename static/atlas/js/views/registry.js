@@ -245,6 +245,13 @@ export const VIEWS = {
     load: () => import('./powers.js'),
     readsYear: false,
   },
+  // ---- three muon searches: /atlas/view/flavour-reach (views/flavour-reach.js)
+  'flavour-reach': {
+    title: 'Three muon searches, one new physics',
+    load: () => import('./flavour-reach.js'),
+    readsYear: false,
+    pageTitle: (arg) => (arg ? null : 'Three muon searches, one new physics'),
+  },
   // ---- from a handful of events to a branching ratio: /atlas/view/count-to-rate (does not read the year)
   'count-to-rate': {
     title: 'From events to a branching ratio',
