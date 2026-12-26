@@ -28,6 +28,7 @@
 .db-you { fill: var(--teal); stroke: currentColor; stroke-width: 2; }
 .db-key { display: flex; flex-wrap: wrap; gap: 2px var(--space-3); margin: var(--space-1) 0 0; padding: 0; list-style: none; font-size: var(--text-sm); color: var(--muted); }
 .db-answer { border-left: 3px solid var(--teal); padding-left: var(--space-2); }
+.db-answer p + p, .db-method p + p { margin-top: var(--space-2); }
 .db-big { font-size: var(--text-lg); font-weight: 700; white-space: nowrap; }
 .db-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 var(--space-3); margin: 0; }
 .db-facts div { display: flex; flex-direction: column; border-bottom: 1px solid var(--line); padding: 4px 0; }

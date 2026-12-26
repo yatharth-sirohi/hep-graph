@@ -52,8 +52,8 @@
 // but the experiment does not: 100 000 kg yr at 0.1 counts/(keV kg yr) and 300 keV is 5 million
 // background counts, and the limit then rests on a signal of 0.07 % of them, so the background
 // would have to be known better than that. The smaller signal / background is (show it), the more
-// systematic uncertainties, left out here, and not counting set the reach. Above some tens of keV the
-// two-neutrino decay leaks into the window and the background is no longer flat.
+// systematic uncertainties, left out here, and not counting set the reach. Above some tens of keV a
+// flat background describes the window poorly, and further up the two-neutrino decay leaks in.
 //
 // HOW FAR THE PUBLISHED CASES ARE (tests/test_atlas_double_beta_reach_model.mjs):
 //   GERDA 1.8e26 yr: 11 % below. 4.5 points are the part of the peak outside the window, which a fit
@@ -227,6 +227,8 @@ export function compute(data, inputs) {
     perFwhm: inputs.background * inputs.fwhm * 1000,
     mass: massBand(data, inputs.isotope, years),
     crossover: crossover(data, inputs),
+    // what twice the exposure would multiply the half-life by: 2 with no background, 1.41 with much
+    doubling: halfLife(data, { ...inputs, exposure: 2 * inputs.exposure }) / years,
     tenfold: tenfold / inputs.exposure,
   };
 }
@@ -393,6 +395,7 @@ export function downloadRows(data, inputs) {
     ['Signal counts at that half-life', r.signal, 'counts'],
     ['Background index per resolution width', r.perFwhm, 'counts/(FWHM t yr)'], ['Effective neutrino mass, low', r.mass.low, 'meV'],
     ['Effective neutrino mass, high', r.mass.high, 'meV'], ['Exposure where growth turns over', r.crossover.exposure, 'kg yr'],
+    ['Half-life factor for twice the exposure', r.doubling, 'times'],
     ['Exposure factor for ten times the background', r.tenfold, 'times'],
   ];
   out.push(...results.map(([name, value, unit]) => row('output', name, value, unit)));

@@ -16,8 +16,8 @@ const CSS_HREF = '/atlas/double-beta-reach.css';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const PLOT = '/atlas/view/plot/double-beta-decay';
 // Where the page warns (its own choice of thresholds, not a published one).
-const WEAK_SIGNAL = 0.1;   // signal below a tenth of the background
-const WIDE_FWHM = 30;      // keV: the two-neutrino decay reaches into the window
+const WEAK_SIGNAL = 0.01;  // signal below a hundredth of the background (CUORE, a real count, needs 9%)
+const WIDE_FWHM = 30;      // keV: a flat background is a poor description; further up the two-neutrino decay leaks in
 const NUMBERS = [
   { key: 'exposure', label: 'Exposure: mass × time (kg yr)', unit: 'kg yr', log: true },
   { key: 'background', label: 'Background index (counts per keV, kg and year)', unit: 'counts per keV per kg per year', log: true },
@@ -50,6 +50,8 @@ function styles() {
 // The logarithmic sliders run over 1000 steps of their range.
 const toStep = (key, value) => Math.round((1000 * Math.log(value / RANGES[key][0])) / Math.log(RANGES[key][1] / RANGES[key][0]));
 const fromStep = (key, n) => Number((RANGES[key][0] * (RANGES[key][1] / RANGES[key][0]) ** (n / 1000)).toPrecision(3));
+// What a number box shows: a very small number as 2.203e-5, which fits the box and can be typed back.
+const typed = (value) => (value < 1e-4 ? value.toExponential() : String(value));
 const percent = (x) => `${Number(x.toPrecision(x >= 100 ? 3 : 2))}%`;
 const referenceText = (source) => {
   if (!source) return '';
@@ -109,7 +111,7 @@ export async function mount(ctx) {
     const range = h('input', { type: 'range', id: `db-${n.key}`, min: n.log ? 0 : low, max: n.log ? 1000 : high, step: 1, 'aria-label': n.label });
     const box = h('input', { type: 'number', id: `db-${n.key}-box`, min: low, max: high, step: 'any', inputmode: 'decimal', 'aria-label': `${n.label}, typed` });
     range.addEventListener('input', () => change({ [n.key]: n.log ? fromStep(n.key, Number(range.value)) : Number(range.value) }));
-    box.addEventListener('change', () => { change({ [n.key]: box.value === '' ? null : Number(box.value) }, true); box.value = String(inputs[n.key]); });
+    box.addEventListener('change', () => { if (box.value !== '') change({ [n.key]: Number(box.value) }, true); box.value = typed(inputs[n.key]); });
     return { ...n, range, box, row: h('div', { class: 'db-control' }, [h('label', { for: range.id }, n.label), range, box]) };
   });
   caseSelect.addEventListener('change', () => change(caseInputs(data, caseSelect.value).inputs, true));
@@ -131,7 +133,7 @@ export async function mount(ctx) {
   const svg = s('svg', { class: 'db-svg', id: 'db-chart', role: 'img', 'aria-labelledby': 'db-svg-title db-svg-desc', 'data-export-figure': '' });
   const key = h('ul', { class: 'db-key' }, ['Thick line: this counting estimate', 'Long dashes: if there were no background',
     'Dots: square-root growth, many background counts', 'Large round mark: your experiment', 'Numbered dot: published, by counting',
-    'Numbered diamond: published, from a fit', 'Amber line: strongest observed limit in the Atlas'].map((words) => h('li', {}, words)));
+    'Numbered diamond: published, from a fit', 'Amber line: strongest limit observed by one experiment'].map((words) => h('li', {}, words)));
   const figure = h('figure', { class: 'db-figure' }, [svg, key]);
 
   function table(id, caption, heads) {
@@ -147,7 +149,7 @@ export async function mount(ctx) {
     ['Exposure', 'Half-life reached', 'Background counts']);
   const markTable = table('db-marks', 'Published half-lives for this isotope (the numbered marks)',
     ['Mark and experiment', 'Published', 'Kind', 'Exposure', 'This page, same inputs', 'Difference']);
-  const limitTable = table('db-limits', 'Observed limits for this isotope in the Atlas', ['Result', 'Half-life at least', 'Source']);
+  const limitTable = table('db-limits', 'Observed limits for this isotope in the Atlas, each from one experiment', ['Result', 'Half-life at least', 'Source']);
 
   // ------------------------------------------------------------------ the drawing
   function draw(points, list, limits) {
@@ -185,8 +187,17 @@ export async function mount(ctx) {
     }
     if (limits.length) {
       const yy = y(limits[0].value);
+      const name = plot.papers?.[limits[0].from]?.label || 'limit';
+      const words = W < 500 ? name : `Observed: ${name}`;   // the key says what the amber line is
+      // At either end of the line, above or below: the first place clear of the marks and their numbers.
+      const long = 6.5 * words.length;
+      const taken = [...list.map((m) => [x(Math.max(1, m.exposure)), y(m.fact.value)]), [x(inputs.exposure), y(result.halfLife)]];
+      const places = [[L + 6, -5], [W - R - 6 - long, -5], [L + 6, 15], [W - R - 6 - long, 15]];
+      const [left, down] = places.find(([from, by]) => !taken.some(([cx, cy]) => cx + 18 > from && cx - 18 < from + long
+        && cy + 14 > yy + by - 12 && cy - 18 < yy + by + 3)) || places[0];
+      const end = left > L + 6;
       parts.push(s('line', { class: 'db-limit', x1: L, x2: W - R, y1: yy, y2: yy }),
-        s('text', { class: 'db-limit-label', x: L + 6, y: yy - 5 }, `Observed: ${plot.papers?.[limits[0].from]?.label || 'limit'}`));
+        s('text', { class: 'db-limit-label', x: end ? W - R - 6 : left, y: yy + down, 'text-anchor': end ? 'end' : 'start' }, words));
     }
     // under the published marks, so that a mark at the same place stays visible
     parts.push(s('circle', { class: 'db-you', id: 'db-you', cx: x(inputs.exposure).toFixed(1), cy: y(result.halfLife).toFixed(1), r: 9 }));
@@ -214,7 +225,7 @@ export async function mount(ctx) {
       const close = Math.abs(off) < 0.5 ? 'the same to better than 1%' : `${percent(Math.abs(off))} ${off < 0 ? 'below' : 'above'} it`;
       return h('p', { 'data-published': p.id }, [`${row.label}: ${fact.label}: `, h('strong', {}, `${sci(p.paper, 2)} yr`), ' (',
         link(fact.value.sources[0], fact.value.locator), `). This page’s count is ${close}.`,
-        p.by === 'fit' ? ` That figure comes from a fit; one counting window drops the ${percent(100 * (1 - result.fraction))} of the peak outside it, among other things a fit uses.` : '']);
+        p.by !== 'fit' ? '' : p.ours >= p.paper ? ' That figure comes from a fit, not from one counting window.' : ` That figure comes from a fit; one counting window drops the ${percent(100 * (1 - result.fraction))} of the peak outside it, among other things a fit uses.`]);
     });
   }
 
@@ -237,16 +248,18 @@ export async function mount(ctx) {
       ['window', 'Window around the decay energy', `${sci(result.width)} keV, ${percent(100 * result.fraction)} of the peak`],
       ['perfwhm', 'Background per resolution width', `${sci(result.perFwhm)} counts per FWHM, tonne and year`],
       ['crossover', 'Growth turns over at', `${sci(result.crossover.exposure)} kg yr`],
+      ['doubling', 'Twice the exposure gives', `${sci(result.doubling)} times the half-life`],
       ['tenfold', 'Ten times the background needs', Number.isFinite(result.tenfold) ? `${sci(result.tenfold)} times the exposure` : 'no exposure that can be worked out'],
     ];
     factsList.replaceChildren(...rows.map(([id, dt, dd]) => h('div', {}, [h('dt', {}, dt), h('dd', { 'data-value': id }, dd)])));
-    const bits = [h('p', { id: 'db-regime' }, inputs.exposure < result.crossover.exposure
-      ? 'Your experiment is below the turn-over: it is nearly free of background, and twice the exposure buys nearly twice the half-life.'
-      : 'Your experiment is past the turn-over: background rules, and twice the exposure buys only about 1.4 times the half-life (the square root). A cleaner detector or a sharper energy measurement helps as much as a bigger one.')];
+    const bits = [h('p', { id: 'db-regime' }, `${inputs.exposure < result.crossover.exposure
+      ? 'Your experiment is below the turn-over, where background costs little.'
+      : 'Your experiment is past the turn-over, where background rules: a cleaner detector or a sharper energy measurement helps about as much as a bigger one.'
+    } Twice the exposure would buy ${sci(result.doubling)} times the half-life (2 with no background, 1.41 with a great deal).`)];
     if (ratio < WEAK_SIGNAL) bits.push(h('p', { class: 'db-warn', id: 'db-weak' },
-      `The signal is only ${percent(100 * ratio)} of the background, so the background would have to be known better than that. Real experiments could not do this from a count: systematic uncertainties, left out here, would set the reach.`));
+      `The signal is only ${percent(100 * ratio)} of the background, so the background would have to be known better than that. Systematic uncertainties, left out here, would then probably set the reach, not the counting.`));
     if (inputs.fwhm > WIDE_FWHM) bits.push(h('p', { class: 'db-warn', id: 'db-wide' },
-      'With a resolution this coarse, the ordinary two-neutrino decay leaks into the window and the background is no longer flat. The index here has to stand for that leak too.'));
+      'With a resolution this coarse, one flat background index describes the window poorly, and the coarser it gets the more the ordinary two-neutrino decay leaks in. The index here has to stand for all of that.'));
     reading.replaceChildren(...bits);
     caseSelect.value = caseId || 'own';
     caseNote.textContent = row ? row.note : 'Choose a published experiment to go back to its numbers.';
@@ -263,7 +276,8 @@ export async function mount(ctx) {
         m.by === 'fit' ? 'from a fit' : 'by counting', `${sci(m.exposure)} kg yr`, `${sci(p.ours)} yr`,
         `${p.ours < p.paper ? '−' : '+'}${percent(Math.abs(100 * (p.ours / p.paper - 1)))}`];
     }));
-    limitTable.fill(limits.map((p) => [{}, plot.papers?.[p.from]?.label || p.from, `${sci(p.value, 2)} yr`, link(p.sources[0], p.locator)]));
+    limitTable.fill(limits.map((p) => [{}, plot.papers?.[p.from]?.label || p.from, `${sci(p.value, 2)} yr`,
+      h('span', {}, [link(p.sources[0], p.locator), p.note ? `. ${p.note}` : ''])]));
   }
 
   function render() {
@@ -284,7 +298,7 @@ export async function mount(ctx) {
     for (const n of numbers) {
       n.range.value = String(n.log ? toStep(n.key, inputs[n.key]) : Math.round(inputs[n.key]));
       n.range.setAttribute('aria-valuetext', `${inputs[n.key]} ${n.unit}`);
-      if (document.activeElement !== n.box) n.box.value = String(inputs[n.key]);
+      if (document.activeElement !== n.box) n.box.value = typed(inputs[n.key]);
     }
   }
 

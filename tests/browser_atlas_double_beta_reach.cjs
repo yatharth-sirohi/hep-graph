@@ -74,8 +74,9 @@ const ROUTE = '/atlas/view/double-beta-reach';
     assert.match(await text(page, '#db-badge'), /Counting estimate, not the collaboration.s fit/);
     assert.equal(await text(page, '[data-value="background"]'), '0.369');
     assert.equal(await page.locator('#db-marks tbody tr').count(), 5);
-    assert.match(await text(page, '#db-limits'), /GERDA, final/);
+    assert.match(await text(page, '#db-limits'), /GERDA, final.*1\.9 \u00d7 10\u00b2\u2076 yr, combines/s);
     assert.equal(await page.locator('#db-reach tbody tr').count(), 6);
+    assert.match(await text(page, '#db-regime'), /below the turn-over.*1\.96 times the half-life/);
     assert.equal(await page.locator('#db-chart [data-mark]').count(), 5);
     assert.equal(await page.locator('#db-chart #db-you').count(), 1);
     assert.equal(await page.locator('#db-chart #db-crossover').count(), 1);
@@ -126,6 +127,15 @@ const ROUTE = '/atlas/view/double-beta-reach';
     assert.equal(await value(page, '#db-case'), 'legend-1000');
   });
 
+  await record('a real experiment is not told it could not be done', async (open) => {
+    const page = await open();
+    await page.locator('#db-case').selectOption('cuore-2024');
+    await page.locator('[data-published="cuore-median"]').waitFor();
+    assert.match(await text(page, '#db-answer'), /1\.6% above it\. That figure comes from a fit, not from one counting window\./);
+    assert.match(await text(page, '#db-regime'), /past the turn-over.*1\.43 times the half-life/);
+    assert.equal(await page.locator('#db-weak, #db-wide').count(), 0);
+  });
+
   await record('the address restores the state, small numbers and all', async (open) => {
     const page = await open();
     await page.locator('#db-background-box').fill('0.000001234');
@@ -133,7 +143,10 @@ const ROUTE = '/atlas/view/double-beta-reach';
     await waitQuery(page, 'db3=1.234e-6');
     await page.reload();
     await ready(page);
-    assert.equal(await value(page, '#db-background-box'), '0.000001234');
+    assert.equal(await value(page, '#db-background-box'), '1.234e-6');
+    await page.locator('#db-background-box').fill('');
+    await page.locator('#db-background-box').blur();
+    assert.equal(await value(page, '#db-background-box'), '1.234e-6', 'an emptied box keeps its number');
     const other = await open('?db1=xe136&db2=1000&db3=0.001&db4=20&db5=50&db6=discovery');
     assert.deepEqual(await Promise.all(CONTROLS.map((id) => value(other, id))), ['xe136', '1000', '0.001', '20', '50', 'discovery']);
     const bad = await open('?db1=zz99&db2=9999999&db3=abc&db5=1');
@@ -152,7 +165,7 @@ const ROUTE = '/atlas/view/double-beta-reach';
     assert.ok(lines.includes('kind,name,value,unit,source_id,reference,quote,locator,note'));
     assert.ok(lines.some((l) => l.startsWith('input,Exposure,1000,kg yr')));
     assert.equal(count('input'), 6);
-    assert.equal(count('output'), 10);
+    assert.equal(count('output'), 11);
     assert.equal(count('curve'), 61);
     assert.ok(count('published') >= 35, String(count('published')));
     assert.match(csv, /published,"?Atlas half-life limit: Majorana[^\r]*,yr,src:/);
@@ -172,6 +185,14 @@ const ROUTE = '/atlas/view/double-beta-reach';
     const small = await page.locator('.db-page button, .db-page select, .db-page input')
       .evaluateAll((els) => els.filter((el) => el.getBoundingClientRect().height < 43.5).map((el) => el.id));
     assert.deepEqual(small, []);
+    const clash = await page.evaluate(() => {
+      const box = document.querySelector('.db-limit-label').getBoundingClientRect();
+      return [...document.querySelectorAll('#db-chart text:not(.db-limit-label), #db-chart [data-mark]')].filter((el) => {
+        const b = el.getBoundingClientRect();
+        return b.left < box.right && b.right > box.left && b.top < box.bottom - 2 && b.bottom > box.top + 2;
+      }).map((el) => el.textContent || el.dataset.mark);
+    });
+    assert.deepEqual(clash, [], 'the observed limit\u2019s words cover nothing');
     const chart = await page.locator('#db-chart').evaluate((el) => [el.getBoundingClientRect().width, el.viewBox.baseVal.width]);
     assert.ok(Math.abs(chart[0] - chart[1]) < 2, `the drawing is made at its shown size: ${chart}`);
   });

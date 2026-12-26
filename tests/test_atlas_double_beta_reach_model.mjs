@@ -142,6 +142,12 @@ test('the turn-over, and what ten times the background costs', () => {
   near(m.halfLife(data, { ...inputs, background: inputs.background * 10, exposure: inputs.exposure * r.tenfold }),
     r.halfLife, 1e-6);
   assert.ok(r.tenfold > 1 && r.tenfold < 10);
+  // Twice GERDA's exposure expects 0.738 counts, just past ln 2, so it gains a little less than 2;
+  // just below the turn-over the gain is already far from 2.
+  near(r.doubling, 1.962, 0.001);
+  near(m.compute(data, { ...inputs, background: 1e-6 }).doubling, 2, 1e-6);
+  near(m.compute(data, { ...inputs, exposure: 0.99 * at.exposure }).doubling, 1.55, 0.01);
+  near(m.compute(data, { ...inputs, background: 0.1, fwhm: 300, exposure: 1e5 }).doubling, Math.SQRT2, 0.001);
   near(r.perFwhm, 5.2e-4 * inputs.fwhm * 1000, 1e-12);
 });
 
