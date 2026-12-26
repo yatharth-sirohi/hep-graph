@@ -69,6 +69,7 @@ function writeModelView(params, view) {
 // ---- Fire a particle (views/fire.js) -- begin --------------------------------
 // `fp` particle, `fm` energy in GeV, `fq` charge: the last track fired. In a detector with its
 // own particles (models/fire-<slug>.json): `fs` which, `fe` its energy in that file's unit.
+// At KATRIN: `fa` the electron's starting angle in degrees, `fx` its energy above the filter in eV.
 const FIRE_KINDS = ['electron', 'photon', 'muon', 'pion', 'neutron', 'neutrino'];
 const onFire = (entity) => entity?.type === 'view' && String(entity.slug).split('/')[0] === 'fire';
 
@@ -77,6 +78,10 @@ function parseFire(params) {
   if (signal && /^[a-z0-9-]{1,24}$/.test(signal)) {
     const fe = Number(params.get('fe'));
     return { signal, energy: Number.isFinite(fe) && fe > 0 ? fe : null };
+  }
+  if (params.has('fa') || params.has('fx')) {
+    const number = (key) => { const n = Number(params.get(key) || NaN); return Number.isFinite(n) ? n : null; };
+    return { angle: number('fa'), surplus: number('fx') };
   }
   const kind = params.get('fp');
   if (!FIRE_KINDS.includes(kind)) return null;
@@ -93,6 +98,11 @@ function writeFire(params, fire) {
   if (fire.signal) {
     params.set('fs', fire.signal);
     if (fire.energy) params.set('fe', String(fire.energy));
+    return;
+  }
+  if ('angle' in fire) {
+    if (fire.angle != null) params.set('fa', String(fire.angle));
+    if (fire.surplus != null) params.set('fx', String(fire.surplus));
     return;
   }
   params.set('fp', fire.kind);
@@ -650,7 +660,7 @@ export function patchFromLink(href) {
   const entity = canonicalEntity(routeOf(url));
   if (entity) patch.entity = entity;
   const named = [['y', 'year'], ['t', 'topic'], ['s', 'status'], ['er', 'era'], ['fk', 'facilityKind'],
-    ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe'], ['fp', 'fire'], ['fs', 'fire'], ['pt', 'powersPt'], ['rs', 'rideStop'], ['cs', 'seesCase'], ['dl', 'designView'], ['dp', 'designView'], ['dg', 'designView'],
+    ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe'], ['fp', 'fire'], ['fs', 'fire'], ['fa', 'fire'], ['fx', 'fire'], ['pt', 'powersPt'], ['rs', 'rideStop'], ['cs', 'seesCase'], ['dl', 'designView'], ['dp', 'designView'], ['dg', 'designView'],
     ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery'],
     ['bt1', 'bend'], ['bt2', 'bend'], ['bt3', 'bend'], ['bt4', 'bend'], ['bt5', 'bend'],
     ['dk1', 'decay'], ['dk2', 'decay'], ['dk3', 'decay'], ['dk4', 'decay'],

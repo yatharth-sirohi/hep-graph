@@ -3042,18 +3042,7 @@ def _fire_response(record: dict, models: dict) -> _Reader:
             and energy['values'] == sorted(set(energy['values'])) and energy.get('start') in energy['values']):
         error(('energy',), '`energy` needs `label`, `unit`, rising positive `values` and a `start` among them')
         return reader
-    for key, number in numbers.items():
-        tokens = ('numbers', key)
-        if not reader.cited(number, tokens):
-            continue
-        if not (_number(number.get('value')) and number['value'] > 0 and _text(number.get('unit'))
-                and _text(number.get('label')) and _text(number.get('display'))):
-            error(tokens, 'a number needs a positive `value`, `unit`, `label` and `display`', 'model-dimension')
-        printed = number.get('printed')
-        if not _text(printed) or printed not in _text(number.get('quote')):
-            error(tokens, '`printed` (the number as the source writes it) must be in the `quote`', 'model-quote')
-        elif re.sub(r'\D', '', f"{number.get('value'):g}")[:1] not in printed:
-            error(tokens, '`value` does not match what is `printed`', 'model-quote')
+    _fire_numbers(reader, numbers, error)
     layers = {row.get('id') for row in model.get('layers', []) if isinstance(row, dict)}
     seen = set()
     for n, particle in enumerate(particles):
@@ -3081,6 +3070,79 @@ def _fire_response(record: dict, models: dict) -> _Reader:
                   + ' and a `number` of this file printed in a unit that type takes')
         elif rule['type'] == 'light' and (number['unit'].split('/')[1], energy['unit']) not in FIRE_LIGHT_ENERGIES:
             error((*tokens, 'rule'), f"the light yield is per {number['unit'].split('/')[1]}, the energy is in {energy['unit']}")
+    return reader
+
+
+def _fire_numbers(reader: _Reader, numbers: dict, error) -> None:
+    """Every number of a fire file is cited, and is the number its quote prints."""
+    for key, number in numbers.items():
+        tokens = ('numbers', key)
+        if not reader.cited(number, tokens):
+            continue
+        if not (_number(number.get('value')) and number['value'] > 0 and _text(number.get('unit'))
+                and _text(number.get('label')) and _text(number.get('display'))):
+            error(tokens, 'a number needs a positive `value`, `unit`, `label` and `display`', 'model-dimension')
+        printed = number.get('printed')
+        if not _text(printed) or printed not in _text(number.get('quote')):
+            error(tokens, '`printed` (the number as the source writes it) must be in the `quote`', 'model-quote')
+        elif re.sub(r'\D', '', f"{number.get('value'):g}")[:1] not in printed:
+            error(tokens, '`value` does not match what is `printed`', 'model-quote')
+
+
+def _is_fire_filter(record: dict) -> bool:
+    return record.get('type') == 'fire_filter'
+
+
+# KATRIN (views/fire-filter.js): the numbers the rule needs and their units, and its three ends
+FIRE_FILTER_NUMBERS = {'energy': 'keV', 'resolution': 'eV', 'source_field': 'T', 'max_field': 'T'}
+FIRE_FILTER_OUTCOMES = ('detected', 'turned-back', 'mirrored')
+
+
+def _fire_filter(record: dict, models: dict) -> _Reader:
+    """The findings about KATRIN's `fire-<slug>.json`, the filter a fired electron has to pass."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+
+    def error(tokens, message, rule='model-type'):
+        reader.error(rule, tokens, message)
+
+    detector = record.get('detector')
+    model = models.get(detector) if isinstance(detector, str) else None
+    numbers, outcomes = record.get('numbers'), record.get('outcomes')
+    if record.get('schema') != SCHEMA or record.get('slug') != f'fire-{detector}' or model is None \
+            or not _text(record.get('lead')) or not isinstance(numbers, dict) \
+            or set(numbers) != set(FIRE_FILTER_NUMBERS) or not isinstance(outcomes, dict) \
+            or set(outcomes) != set(FIRE_FILTER_OUTCOMES) \
+            or not isinstance(record.get('leaves_out'), list) or not record['leaves_out']:
+        error((), 'a filter file needs `schema`, `slug` "fire-<detector>", a `detector` with a model, `lead`, the '
+              f'`numbers` {", ".join(FIRE_FILTER_NUMBERS)}, the `outcomes` {", ".join(FIRE_FILTER_OUTCOMES)} and `leaves_out`')
+        return reader
+    for key, lowest, below in (('angles', 0, 90), ('surplus', -1000, 1000)):
+        row = record.get(key)
+        if not (isinstance(row, dict) and _text(row.get('label')) and isinstance(row.get('values'), list)
+                and row['values'] and all(_number(v) and lowest <= v < below for v in row['values'])
+                and row['values'] == sorted(set(row['values'])) and row.get('start') in row['values']):
+            error((key,), f'`{key}` needs a `label`, rising `values` from {lowest} to under {below} and a `start` among them')
+    _fire_numbers(reader, numbers, error)
+    for key, unit in FIRE_FILTER_NUMBERS.items():
+        if not isinstance(numbers[key], dict) or numbers[key].get('unit') != unit:
+            error(('numbers', key), f'must be in {unit}', 'model-dimension')
+    fields = [(numbers[k] or {}).get('value') for k in ('source_field', 'max_field')]
+    if all(_number(v) for v in fields) and not 0 < fields[0] < fields[1]:
+        error(('numbers', 'max_field'), 'the largest field must be larger than the source field', 'model-dimension')
+    layers = {row.get('id') for row in model.get('layers', []) if isinstance(row, dict)}
+    for name, outcome in outcomes.items():
+        tokens = ('outcomes', name)
+        if not (isinstance(outcome, dict) and _text(outcome.get('sentence')) and isinstance(outcome.get('layers'), list)
+                and outcome['layers'] and isinstance(outcome.get('claims'), list) and outcome['claims']):
+            error(tokens, 'an outcome needs a `sentence`, `layers` and `claims`')
+            continue
+        for i, row in enumerate(outcome['layers']):
+            if not (isinstance(row, dict) and row.get('id') in layers and _text(row.get('does'))):
+                error((*tokens, 'layers', i), f'needs a layer `id` of the {detector} model and what it `does`')
+        for i, claim in enumerate(outcome['claims']):
+            if reader.cited(claim, (*tokens, 'claims', i)) and not _text(claim.get('label')):
+                error((*tokens, 'claims', i), 'a claim needs a `label`')
     return reader
 
 
@@ -3203,6 +3265,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _agree(record, atlas.measurements)
     if _is_fire_response(record):
         return _fire_response(record, atlas.models)
+    if _is_fire_filter(record):
+        return _fire_filter(record, atlas.models)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -3258,6 +3322,7 @@ def build_bundles(atlas) -> dict[str, dict]:
         record = atlas.models[slug]
         if (_is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record) or _is_decay(record) \
                 or _is_one_second(record) or _is_budget(record) or _is_find(record) or _is_agree(record) or frontier.is_frontier(record) or _is_kits(record) or _is_fire_response(record)
+                or _is_fire_filter(record)
                 or baseline_map.is_map(record)):
             reader = _read(atlas, slug)
             if reader.failed:
@@ -3309,8 +3374,8 @@ def build_bundles(atlas) -> dict[str, dict]:
         }
     # A detector with a fire file is offered too, with the page that file drives.
     for record in atlas.models.values():
-        if _is_fire_response(record):
-            fire = {'ok': True, 'reason': None, 'kind': 'signals'}
+        if _is_fire_response(record) or _is_fire_filter(record):
+            fire = {'ok': True, 'reason': None, 'kind': 'signals' if _is_fire_response(record) else 'filter'}
             index[record['detector']]['fire'] = fire
             files[f"models/{record['detector']}.json"]['fire'] = fire
     if index:
@@ -3344,8 +3409,9 @@ def _fire_pages(models: dict) -> dict[str, tuple[str, str]]:
     """`view/fire` and one `view/fire/<slug>` for each detector "Fire a particle" can use."""
     text = 'Send an electron, photon, muon, pion, neutron or neutrino into {} and see how far it gets.'
     other = 'Send a particle into {} and see what the detector records.'
-    named = lambda name: f'the {name}' if name.endswith(('detector', 'array')) else name
-    out = {f'view/fire/{slug}': (f'Fire a particle in {named(row["name"])}', (other if row['fire']['kind'] == 'signals' else text).format(named(row['name'])))
+    named = lambda name: f'the {name}' if name.endswith(('detector', 'array', 'spectrometer')) else name
+    words = {'signals': other, 'filter': 'Fire an electron into {} and see whether it gets through to the detector.'}
+    out = {f'view/fire/{slug}': (f'Fire a particle in {named(row["name"])}', words.get(row['fire']['kind'], text).format(named(row['name'])))
            for slug, row in sorted(models.items()) if (row.get('fire') or {}).get('ok')}
     if out:
         out['view/fire'] = ('Fire a particle', other.format('a particle detector'))

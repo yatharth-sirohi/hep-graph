@@ -71,6 +71,11 @@ export async function mount(ctx) {
     return mountSignals(ctx, { slug, eligible, bundle });
   }
 
+  if (index.models[slug].fire.kind === 'filter') {
+    const { mountFilter } = await import('./fire-filter.js');
+    return mountFilter(ctx, { slug, eligible, bundle });
+  }
+
   if (index.models[slug].fire.kind === 'forward') {
     const { mountForward } = await import('./fire-forward.js');
     return mountForward(ctx, { slug, eligible, bundle });
@@ -406,7 +411,7 @@ export async function mount(ctx) {
   function apply(view) {
     tracks = [];
     count = 0;
-    if (view?.signal) view = null; // an address made for a detector without a field to bend in
+    if (!view?.kind) view = null; // an address made for a detector with particles of its own
     controls.set(view);
     if (view) fire({ kind: view.kind, energy: clampEnergy(view.energy), charge: view.charge }, false);
     else setTracks([]);

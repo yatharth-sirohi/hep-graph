@@ -77,10 +77,10 @@ def _at_radius(points, radius):
 def test_the_four_lhc_experiments_keep_their_own_pages(bundles):
     rows = bundles["models/index.json"]["models"]
     offered = {slug: row["fire"]["kind"] for slug, row in rows.items() if row["fire"]["ok"]}
-    assert {s: k for s, k in offered.items() if k != "signals"} == {
+    assert {s: k for s, k in offered.items() if k not in ("signals", "filter")} == {
         "cms": "barrel", "atlas": "barrel", "alice": "tracking", "lhcb": "forward"}
     # The other detectors work without a collider now, so a refusal must not say one is needed.
-    assert "no sourced account" in rows["katrin"]["fire"]["reason"]
+    assert "no sourced account" in rows["pierre-auger-observatory"]["fire"]["reason"]
     assert "layer by layer" in rows["zeus"]["fire"]["reason"]
     assert not any("collider" in (row["fire"]["reason"] or "") for row in rows.values())
 
@@ -322,7 +322,7 @@ def test_what_stops_where_has_its_source():
 def test_pages(bundles):
     made = models.pages(bundles)
     offered = ["alice", "atlas", "cms", "lhcb", "dune-far-detector-1", "icecube", "juno", "lz",
-               "nova-far-detector", "super-kamiokande"]
+               "nova-far-detector", "super-kamiokande", "katrin"]
     assert {p for p in made if p.startswith("view/fire")} == {"view/fire", *(f"view/fire/{s}" for s in offered)}
     assert made["view/fire/cms"][0] == "Fire a particle in the CMS detector"
     assert made["view/fire/icecube"][0] == "Fire a particle in the IceCube in-ice array"

@@ -86,7 +86,7 @@ export function mountForward(ctx, { slug, eligible, bundle }) {
   function apply(view) {
     tracks = [];
     count = 0;
-    if (view?.signal) view = null;
+    if (!view?.kind) view = null;
     controls.set(view);
     if (view) fire({ kind: view.kind, energy: clampEnergy(view.energy), charge: view.charge });
     else setTracks([]);
