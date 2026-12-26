@@ -66,6 +66,13 @@ export function respond(record, { id, energy }) {
       out.rule = `Each photon is drawn converting after ${number.display}, whatever its energy.`;
       break;
     }
+    case 'shower-size': {
+      // E = A × S^B turned round: the signal S, in VEM, 1000 m from the shower's middle.
+      const power = record.numbers[particle.rule.exponent];
+      out.signal = (at * 1e18 / number.value) ** (1 / power.value);
+      out.rule = `Signal in a tank 1,000 m from the middle of the shower = (energy ÷ ${number.display}) to the power 1 ÷ ${power.display} = about ${tidy(out.signal)} VEM, for a shower arriving ${record.numbers.angle.display} from straight down. 1 VEM is the signal of one muon going straight down through a tank.`;
+      break;
+    }
     case 'drift': {
       out.delay = number.value * DRIFT_DEPTH;
       out.rule = `The hit is half way down, so S2 comes ${tidy(out.delay)} µs after S1 (bottom to top takes ${number.display}). Higher energy draws taller pulses.`;

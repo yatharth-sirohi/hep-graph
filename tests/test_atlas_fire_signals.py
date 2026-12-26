@@ -1,4 +1,4 @@
-""""Fire a particle" outside a collider: water, scintillator, argon, xenon, planes and ice.
+""""Fire a particle" outside a collider: water, scintillator, argon, xenon, planes, ice and air.
 
 What each particle does is data (data/atlas/models/fire-<slug>.json). The rules and the
 drawing (static/atlas/js/model3d/fire-signals-*.js) are run in Node on the built files.
@@ -25,7 +25,9 @@ JS = ROOT / "static" / "atlas" / "js"
 NODE = shutil.which("node")
 needs_node = pytest.mark.skipif(NODE is None, reason="node is not installed")
 DAY = "2026-12-22"
-DETECTORS = ["super-kamiokande", "juno", "dune-far-detector-1", "lz", "nova-far-detector", "icecube"]
+DETECTORS = ["super-kamiokande", "juno", "dune-far-detector-1", "lz", "nova-far-detector", "icecube",
+             "pierre-auger-observatory"]
+AUGER = "pierre-auger-observatory"
 
 
 @pytest.fixture(scope="module")
@@ -63,7 +65,7 @@ console.log(JSON.stringify(out));
     return {(slug, pid, energy): ev for slug, pid, energy, ev in rows}
 
 
-def test_six_more_detectors_are_offered_and_their_files_are_served(bundles):
+def test_seven_more_detectors_are_offered_and_their_files_are_served(bundles):
     rows = bundles["models/index.json"]["models"]
     assert {s for s, r in rows.items() if r["fire"].get("kind") == "signals"} == set(DETECTORS)
     for slug in DETECTORS:
@@ -166,6 +168,51 @@ def test_two_flashes_two_pulses_tracks_and_cascades(fired):
     assert "fs-track" not in fired["icecube", "nue", 10]["svg"]
 
 
+def _tanks(svg):
+    """[(x, y, r)] of the lit tanks in the map of an air shower."""
+    return [tuple(map(float, m)) for m in re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"[^>]*class="fs-hit"', svg)]
+
+
+@needs_node
+def test_the_air_shower_signal_is_the_published_energy_rule(fired):
+    for energy in (3, 10, 50):
+        want = (energy * 1e18 / 1.90e17) ** (1 / 1.025)
+        for particle in ("proton", "iron"):
+            ev = fired[AUGER, particle, energy]
+            assert ev["signal"] == pytest.approx(want)
+            assert f"about {float(f'{want:.2g}'):g} VEM" in ev["rule"] and "38°" in ev["rule"]
+    for particle in ("photon", "neutrino"):
+        assert "signal" not in fired[AUGER, particle, 10] and "VEM" not in fired[AUGER, particle, 10]["rule"]
+
+
+@needs_node
+def test_the_footprint_on_the_tanks_follows_energy_particle_and_slant(fired):
+    def lit(particle, energy):
+        return _tanks(fired[AUGER, particle, energy]["svg"])
+
+    for particle in ("proton", "iron", "photon", "neutrino"):
+        counts = [len(lit(particle, e)) for e in (3, 10, 50)]
+        assert 3 <= counts[0] < counts[1] < counts[2], (particle, counts)
+    assert len(lit("photon", 10)) < len(lit("proton", 10))
+
+    def elongation(particle):
+        xs, ys, _ = zip(*lit(particle, 3))  # at 3 EeV the patch is not cut off by the edge of the map
+        return (max(xs) - min(xs)) / (max(ys) - min(ys))
+
+    assert elongation("neutrino") > 1.5 * elongation("proton")
+
+
+@needs_node
+def test_iron_showers_highest_then_proton_photon_and_the_neutrino_deepest(fired):
+    def height(particle):
+        ys = [float(y) for y in re.findall(r'<line x1="[-\d.]+" y1="([\d.]+)"[^>]*class="fs-shower"', fired[AUGER, particle, 10]["svg"])]
+        return sum(ys) / len(ys)
+
+    assert height("iron") < height("proton") < height("photon") < height("neutrino")
+    muons = {p: fired[AUGER, p, 10]["svg"].count('class="fs-muon"') for p in ("proton", "iron", "photon")}
+    assert muons["photon"] < muons["proton"] < muons["iron"]
+
+
 def test_every_number_and_claim_is_sourced(atlas):
     for slug in DETECTORS:
         record = atlas.models[f"fire-{slug}"]
@@ -201,6 +248,23 @@ def test_the_validator_rejects_a_broken_file(atlas, break_it, rule):
     finally:
         atlas.models = saved
     assert rule in new
+
+
+@pytest.mark.parametrize("break_it", [
+    lambda r: r["particles"][0]["rule"].pop("exponent"),
+    lambda r: r["particles"][0]["rule"].update(exponent="angle"),
+    lambda r: r["energy"].update(unit="TeV"),
+])
+def test_the_validator_rejects_a_broken_shower_rule(atlas, break_it):
+    record = copy.deepcopy(atlas.models[f"fire-{AUGER}"])
+    pair = {AUGER: atlas.models[AUGER]}
+
+    def found(r):
+        return [p for p in models._fire_response(r, pair).problems if "shower-size" in str(p)]
+
+    assert not found(record)
+    break_it(record)
+    assert found(record)
 
 
 @needs_node

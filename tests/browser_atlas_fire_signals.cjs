@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 
 const base = process.env.HEP_URL || 'http://127.0.0.1:8790';
-const DETECTORS = ['super-kamiokande', 'juno', 'dune-far-detector-1', 'lz', 'nova-far-detector', 'icecube'];
+const DETECTORS = ['super-kamiokande', 'juno', 'dune-far-detector-1', 'lz', 'nova-far-detector', 'icecube', 'pierre-auger-observatory'];
 (async () => {
   const browser = await chromium.launch();
   let failed = 0;
