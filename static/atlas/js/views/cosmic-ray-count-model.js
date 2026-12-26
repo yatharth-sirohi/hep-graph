@@ -28,14 +28,17 @@
 //   - the circle is only a shape of the right area ("a plain circle of this area, not the array's
 //     outline"); Auger's campus point is approximate and not the centre of its array;
 //   - the array is taken to be fully efficient from the lowest energy chosen up to the angle chosen. That is
-//     shown only for Auger's own 1.5 km grid (from 2.5e18 eV, to 60°); a wider-spaced array starts higher
-//     (Telescope Array and GCOS: 1e19 eV, which their presets use). The station count is Auger's grid.
+//     shown only for Auger's own 1.5 km grid (from 2.5e18 eV, to 60°). Every array has its own threshold, set by
+//     its detectors as well as their spacing: Telescope Array's 1.2 km grid is given as fully efficient above
+//     1e19 eV, to 45°, and GCOS names a trigger threshold of 1e19 eV; their presets start there. Say this
+//     when the visitor changes the area alone. The station count is Auger's grid, not the preset's.
 //
 // What this leaves out (the page's list)
 //   - energy resolution: the paper's factors for it are up to about 8% at the lowest energies and
 //     under 5% at the highest (correction_*), so detected counts exceed those from the fitted spectrum;
-//   - the energy scale (14%), which moves counts far more than that, the spectrum being steep; the flux
-//     is uncertain by up to 60% at the highest energies (flux_uncertainty_highest);
+//   - the energy scale (14%): the spectrum being steep, moving every energy by that much moves this model's
+//     total by about a third and the count above 5e19 eV by about two thirds; the paper puts the whole
+//     uncertainty of the flux at 60% at the highest energies (flux_uncertainty_highest);
 //   - the edge of the array, stations out of service, and the build-up of a new array;
 //   - which part of the sky is seen, and any difference between the sky of the north and of the south
 //     (the spectrum is Auger's, also used for Telescope Array);
@@ -48,6 +51,8 @@
 //   - fit × exposure from the first bin edge 10^18.4 eV gives 201,900 events; the paper's unfolded
 //     count is 201,976 (under 0.1%), its detected count 215,030 (6% more: the resolution moves more
 //     events up across the steep spectrum than down, which the paper removes before fitting);
+//   - this shows that the sum is done right; it does not test the spectrum, which was fitted to these same
+//     events. It cannot be closer than about 0.5%, the rounding of the printed fit (mostly the ankle's);
 //   - above 5e19 eV: 269 against 269; above 1e20 eV: 15.7 against 14 (within one Poisson error).
 
 export const SITE_FALLBACK = 'site:malargue-auger';
@@ -60,10 +65,12 @@ export const CONTROLS = {
 };
 
 const TOP = 1e22;                 // the integrals stop here; the spectrum above adds nothing visible
-const LAST_EVENT_LOG10 = 20.2;    // upper edge of the last bin of Table VI that holds events
-const BINS = 20;                  // Table VI: 0.1 in log10 E from the first edge
 const SIN = (deg) => Math.sin((deg * Math.PI) / 180);
 const value = (data, key) => data.facts[key].value;
+
+/** log10 E at the upper edge of the last bin of Table VI that holds events. */
+const lastEventLog10 = (data) => Math.max(...data.bins.filter((b) => b.events > 0).map((b) => b.log10_centre))
+  + value(data, 'bin_width') / 2;
 
 /** km² sr: a flat array of area A accepting zenith angles from thetaMin to thetaMax. */
 export function aperture(area, thetaMax, thetaMin = 0) {
@@ -175,9 +182,10 @@ export function warnings(data, rawInputs) {
   const out = [];
   const add = (id, text) => out.push({ id, text });
   if (inputs.theta === 0) add('no-sky', 'At 0° no direction is accepted, so nothing is counted.');
-  if (inputs.theta > value(data, 'auger_theta_max')) add('steep', `Auger showed its array fully efficient and counted events only up to ${value(data, 'auger_theta_max')}°; beyond that these numbers are geometry alone.`);
+  if (inputs.theta > value(data, 'auger_theta_max')) add('steep', `The Auger analysis used here counts showers only up to ${value(data, 'auger_theta_max')}°, where its array is shown to be fully efficient; steeper than that, these numbers are geometry alone.`);
   if (inputs.area < value(data, 'auger_cell_area') * 7) add('tiny', 'This is less than one station and its six neighbours on Auger’s grid; the simple area formula no longer describes such an array.');
-  if (inputs.energy > 10 ** LAST_EVENT_LOG10) add('beyond-data', 'Auger recorded no event above 10^20.2 eV in this data set; the numbers here are the fitted curve carried on.');
+  const last = lastEventLog10(data);
+  if (inputs.energy > 10 ** last) add('beyond-data', `Auger recorded no event above 10^${last.toFixed(1)} eV in this data set; the numbers here are the fitted curve carried on.`);
   return out;
 }
 
@@ -191,7 +199,7 @@ export function counts(data, rawInputs) {
   const first = Math.log10(value(data, 'fit_first_edge'));
   const width = value(data, 'bin_width');
   const bins = [];
-  for (let k = 0; k < BINS; k += 1) {
+  for (let k = 0; k < data.bins.length; k += 1) {
     const lo = 10 ** (first + k * width);
     const hi = 10 ** (first + (k + 1) * width);
     if (hi <= lowest * (1 + 1e-9)) continue;
@@ -201,13 +209,13 @@ export function counts(data, rawInputs) {
       paper: isPublished ? { events: row.events, unfolded: row.events_unfolded } : null,
       ...count(exposure * integralFlux(data, partial ? lowest : lo, hi)) });
   }
-  const top = 10 ** (first + BINS * width);
+  const top = 10 ** (first + data.bins.length * width);
   return {
     inputs, isPublished, aperture: a, exposure, radiusKm: radiusKm(inputs.area), cells: cells(data, inputs.area),
     ...count(exposure * integralFlux(data, lowest)),
     perYear: a * integralFlux(data, lowest),
     bins,
-    above: exposure * integralFlux(data, Math.max(top, lowest)),
+    above: exposure * integralFlux(data, top),
     fall: fallAway(data, inputs),
     warnings: warnings(data, inputs),
   };
