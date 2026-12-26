@@ -24,6 +24,9 @@ test('the published case: PSI 2020, by hand and against the paper', () => {
   const gap = M.psiGap(data);
   near(gap.zeroField, Math.sqrt(56 / 48), 1e-12, 'zero-field cycles');
   near(gap.rest, 1.133, 0.002, 'the unexplained rest');
+  // Midpoint of the two fits' errors, 1.05: 1.05 / 0.8809 = 1.192; / (1.0801 * 1.0204) = 1.0815.
+  near(gap.fitRatio, 1.192, 0.001, 'fit errors over formula');
+  near(gap.fitRest, 1.0815, 0.001, 'the rest before rounding');
 });
 
 test('the published 90 % limit and fringe width follow from the printed numbers', () => {
@@ -36,7 +39,8 @@ test('the published 90 % limit and fringe width follow from the printed numbers'
 test("the n2EDM design table: the same formula, within the table's two figures", () => {
   assert.deepEqual(N2, { field: 15, time: 180, neutrons: 121000, cycles: 144000, visibility: 0.8 });
   assert.equal(M.days(data, N2), 500);
-  // 5 % covers the printed rounding (two figures) and the duty factor the table's final value holds.
+  // 5 % covers the printed two figures; the largest gap is the final value, printed as 1.1e-27 where
+  // the table's own 2.6e-26 per day over sqrt(500 days) is 1.16e-27.
   for (const id of ['n2edm-per-day', 'n2edm-final', 'n2edm-frequency', 'nedm2016-per-day', 'nedm2016-frequency']) {
     const c = check(id);
     assert.ok(Math.abs(c.computed / c.published - 1) < 0.05, `${id}: ${c.computed} against ${c.published}`);
@@ -90,6 +94,10 @@ test('the fringe fades with visibility and narrows with time; the made-up points
   near(M.asymmetry(data, PSI, width / 2), 0, 1e-12, 'working point');
   near(M.asymmetry(data, PSI, width), 0.76, 1e-12, 'top');
   assert.ok(M.halfWidth(data, 1000) < M.halfWidth(data, 10) / 50);
+  // The axis stays at 8 mHz, and opens only where a short time puts the working points outside it.
+  assert.deepEqual([40, 180, 1000].map((time) => M.fringe(data, { ...PSI, time }).span), [8, 8, 8]);
+  const short = M.fringe(data, { ...PSI, time: 10 });
+  assert.ok(short.working.every((df) => Math.abs(df) < short.span) && short.curve[0].df === -short.span);
   const points = M.scatter(data, PSI, 500, 7);
   assert.deepEqual(points, M.scatter(data, PSI, 500, 7));
   // At 0.45 of the half-width A = -0.76 cos(0.45 pi) = -0.1189: sigma = sqrt((1 - 0.01413) / 11400)
@@ -97,6 +105,18 @@ test('the fringe fades with visibility and narrows with time; the made-up points
   const z = points.map((p) => (p.a - M.asymmetry(data, PSI, p.df)) / Math.sqrt((1 - M.asymmetry(data, PSI, p.df) ** 2) / 11400));
   near(z.reduce((s, v) => s + v * v, 0) / z.length, 1, 0.1, 'variance in units of (1 - A^2)/N');
   assert.ok(M.scatter(data, { ...PSI, neutrons: 100, time: 1000 }, 5).every((p) => Math.abs(p.a) <= 1));
+});
+
+test('what the page shows for the published case, by hand', () => {
+  const r = M.results(data, PSI);
+  near(r.total, 0.9033, 0.0002, 'sqrt(0.8809^2 + 0.2^2)');
+  near(r.limit, 1.487, 0.001, 'sqrt(2.71) * 0.9033: the best case, below the published 1.8');
+  near(r.comparisons.find((c) => c.id === 'psi_limit').ratio, 0.826, 0.001, '1.487 / 1.8');
+  near(r.shifts.yours, 0.1582, 0.0002, '1.487 * 0.10639 uHz');
+  near(r.shifts.psi_limit, 0.1915, 0.0002, '1.8 * 0.10639 uHz');
+  // With counts without end the fixed systematic floor stays: at least sqrt(2.71) * 0.2 = 0.329.
+  const best = M.results(data, { field: 50, time: 200, neutrons: 1e6, cycles: 1e6, visibility: 1 });
+  near(best.limit, 0.329, 0.001, 'the floor');
 });
 
 test('days, inputs, the address and the warnings', () => {
@@ -112,6 +132,10 @@ test('days, inputs, the address and the warnings', () => {
   assert.deepEqual(M.warnings(data, { ...PSI, field: 20, visibility: 0.9, time: 1000, neutrons: 200000 }).map((w) => w.id),
     ['field', 'visibility', 'time', 'neutrons']);
   assert.deepEqual(M.warnings(data, { ...PSI, visibility: 0, neutrons: 100, time: 1000 }).map((w) => w.id), ['nothing', 'time', 'counts']);
+  // alpha sqrt(N) = 0.01 * sqrt(11400) = 1.07: no fringe can be seen in one cycle; 0.76 gives 81.
+  assert.deepEqual(M.warnings(data, { ...PSI, visibility: 0.01, cycles: 1 }).map((w) => w.id), ['faint']);
+  assert.deepEqual(M.warnings(data, { ...PSI, cycles: 1 }), []);
+  assert.deepEqual(M.warnings(data, { ...PSI, time: 10 }).map((w) => w.id), ['short']);
 });
 
 test('download rows: inputs, outputs, checks and every published value with its source', () => {

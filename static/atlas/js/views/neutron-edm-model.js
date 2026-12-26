@@ -26,7 +26,8 @@
 // published limits and for the visitor's own limit), written in numbers because it is far too small
 // to see on the fringe; (3) a logarithmic sensitivity axis with the visitor's mark and the published
 // limits (results().comparisons) and the n2EDM goal (a 1 sigma sensitivity, not a limit: label it
-// so); (4) the days of non-stop running, cycles * (T + 120 s). A table is the text alternative.
+// so); (4) the days of non-stop running, cycles * (T + 120 s): the 120 s between precessions is
+// the n2EDM design's, used for every case (say so). A table is the text alternative.
 //
 // Illustrative, and the page must say so on screen:
 //   badge "Made-up counts" on the fringe points ("The curve is calculated; the points are random
@@ -35,23 +36,32 @@
 //   "Systematic floor: 0.2e-26 e cm, PSI 2020's, held fixed. Real systematics change with the knobs."
 //   (With the n2EDM preset the floor is larger than the goal: compare the goal with the statistical
 //   error alone and say that n2EDM is built to lower the floor, which this page does not model.)
-//   "Storage losses: the n2EDM chambers' simulated curve, also used for the smaller PSI chamber."
-// warnings() lists the knob settings outside what has been run.
+//   "Storage losses: the n2EDM chambers' simulated curve, also used for the smaller PSI chamber,
+//   whose own measured counts fall more slowly at long times."
+//   (Same paper, Fig. 6, read off the plot: from 200 s to 680 s of storage PSI's counts fall about 6
+//   times, the fitted curve 15 times. By PSI's points a doubled T would give about 0.73, not 0.87,
+//   so the page must not present the time knob's gain or best time as PSI's own.)
+// warnings() lists the knob settings outside what has been run or where the formula fails.
 //
 // How far the published case is from the paper's own number. PSI 2020 (arXiv:2001.11966): the
 // formula gives 0.88e-26 e cm against the published statistical 1.1e-26, a factor 1.25. Part of it
 // is in the papers: 8 of every 56 cycles had no electric field (factor 1.08) and the working points
-// were off the optimum (2 %, factor 1.02). The other factor, about 1.13, is not broken down in the
-// paper; the formula uses one average visibility and count, and the published value comes from a fit
-// with more free parameters. The same formula matches the n2EDM paper's Table 1 within 5 % (that
-// table is itself counting statistics), and the 90 % limit 1.8e-26 follows from the published 1.1
+// were off the optimum (2 %, factor 1.02). That leaves 1.13. Some of it is the printed rounding: the
+// two analyses' fits give 1.03 and 1.07, and against their midpoint 1.05 the factor is 1.19 and the
+// rest 1.08 (psiGap()). The paper does not break that rest down. What it does say: the fit errors
+// hold three small systematic effects (7, 10 and 5e-28, together 0.13e-26), and the tilt from the
+// mercury pulse acts as an additional random error; the formula also uses one average visibility
+// and count. The same formula matches the n2EDM paper's Table 1 within 5 % (that table is itself
+// counting statistics; its caption gives the frequency error "for one cycle and one chamber", but
+// the printed 3.2 uHz is what the count of both chambers together gives), and the 90 % limit 1.8e-26 follows from the published 1.1
 // and 0.2 as sqrt(2.71) * their quadrature sum.
 //
 // What the simple model leaves out (the page lists these): all systematic effects beyond the fixed
 // floor (magnetic field gradients and the motional field grow or shrink with the knobs); visibility
 // falling with storage time (0.86 at the start, 0.75 to 0.76 at 180 s) - the knobs are independent
 // here; the spread of neutron speeds; the four working points and the fit; two chambers; downtime
-// of the source; the 2 s pulses in the counting formula (they do enter the fringe width).
+// of the source; the 2 s pulses in the counting formula (they do enter the fringe width): with them
+// the error is 1.4 % smaller at 180 s and 20 % smaller at 10 s.
 //
 // Frequencies: the paper's Eq. 1, f_n = |mu_n B0 + d_n E| / (pi hbar), so reversing E against B
 // changes f_n by 2 d E / (pi hbar). Fringe: its Eq. 2 with no offset and no phase,
@@ -198,14 +208,17 @@ export function asymmetry(data, inputs, df) {
   return -inputs.visibility * Math.cos(Math.PI * df / halfWidth(data, inputs.time));
 }
 
-/** The curve over `span` mHz either side of resonance (fixed, so that a longer T narrows it). */
-export function fringe(data, inputs, span = 8, steps = 400) {
+/**
+ * The curve over `span` mHz either side of resonance: 8 (fixed, so that a longer T narrows it), and
+ * wider only below about 35 s, where the working points would lie outside. The axis shows the span.
+ */
+export function fringe(data, inputs, span = Math.max(8, 0.6 * halfWidth(data, inputs.time)), steps = 400) {
   const curve = Array.from({ length: steps + 1 }, (_, i) => {
     const df = -span + 2 * span * i / steps;
     return { df, a: asymmetry(data, inputs, df) };
   });
   const dnu = halfWidth(data, inputs.time);
-  return { halfWidth: dnu, curve, working: [-0.55, -0.45, 0.45, 0.55].map((x) => x * dnu) };
+  return { halfWidth: dnu, span, curve, working: [-0.55, -0.45, 0.45, 0.55].map((x) => x * dnu) };
 }
 
 // mulberry32: a small seeded generator, so that an address redraws the same made-up points.
@@ -225,20 +238,24 @@ export function scatter(data, inputs, perPoint = 8, seed = 1) {
   const n = counted(data, inputs);
   const next = random(seed);
   const normal = () => Math.sqrt(-2 * Math.log(1 - next())) * Math.cos(2 * Math.PI * next());
-  return fringe(data, inputs, 8, 1).working.flatMap((df) => {
+  return fringe(data, inputs, undefined, 1).working.flatMap((df) => {
     const a = asymmetry(data, inputs, df);
     const sigma = n >= 1 ? Math.sqrt((1 - a * a) / n) : 1;
     return Array.from({ length: perPoint }, () => ({ df, a: Math.min(1, Math.max(-1, a + sigma * normal())), sigma }));
   });
 }
 
-/** The knob settings beyond what a source says has been run. */
+/** The knob settings beyond what a source says has been run, and where the formula fails. */
 export function warnings(data, inputs) {
   const out = [];
   const add = (id, text) => out.push({ id, text });
-  if (inputs.field > value(data, 'field_tested')) add('field', `Above ${value(data, 'field_tested')} kV/cm, the highest field tested in the PSI apparatus: it might spark.`);
+  if (inputs.field > value(data, 'field_tested')) add('field', `Above ${value(data, 'field_tested')} kV/cm, the highest field tested in the PSI apparatus.`);
   if (inputs.visibility > value(data, 'visibility_initial')) add('visibility', `Above ${value(data, 'visibility_initial')}, the polarisation PSI measured before any storage.`);
   if (inputs.visibility === 0) add('nothing', 'With no visibility there is no fringe and no measurement.');
+  if (inputs.visibility > 0 && inputs.visibility * Math.sqrt(counted(data, inputs) * inputs.cycles) < 5) {
+    add('faint', 'The fringe is lost in the counting scatter of all cycles together: the error formula no longer holds.');
+  }
+  if (inputs.time < 25) add('short', 'Below 25 s the 2 s pulses are no longer short: the formula overstates the error by 10 to 25 %.');
   if (inputs.time > 800) add('time', 'Beyond 800 s the storage fit is extrapolated past the plotted curve.');
   if (inputs.neutrons > value(data, 'n2_neutrons')) add('neutrons', `More than the ${value(data, 'n2_neutrons').toLocaleString('en-US')} per cycle that the n2EDM design expects.`);
   if (counted(data, inputs) < 10) add('counts', 'Fewer than ten neutrons survive each cycle: the error formula no longer holds.');
@@ -264,12 +281,17 @@ export function publishedChecks(data) {
   ];
 }
 
-/** The part of the published-to-formula factor that the papers account for, and the rest. */
+/**
+ * The part of the published-to-formula factor that the papers account for, and the rest; `fitRatio`
+ * and `fitRest` are the same against the midpoint of the two analyses' own fit errors, before rounding.
+ */
 export function psiGap(data) {
   const ratio = value(data, 'psi_stat') / statistical(data, presets(data)[0].inputs);
   const zeroField = Math.sqrt(1 + value(data, 'psi_zero_field_cycles') / value(data, 'psi_field_cycles'));
   const workingPoints = 1 / (1 - value(data, 'working_point_loss') / 100);
-  return { ratio, zeroField, workingPoints, rest: ratio / (zeroField * workingPoints) };
+  const known = zeroField * workingPoints;
+  const fitRatio = ratio * (value(data, 'psi_fit_error_1') + value(data, 'psi_fit_error_2')) / 2 / value(data, 'psi_stat');
+  return { ratio, zeroField, workingPoints, rest: ratio / known, fitRatio, fitRest: fitRatio / known };
 }
 
 /** "Download the numbers": inputs, outputs and every published value, as plain objects. */

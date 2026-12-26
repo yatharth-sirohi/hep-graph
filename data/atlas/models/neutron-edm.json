@@ -345,6 +345,36 @@
       "value": 48,
       "verified_at": "2026-12-22"
     },
+    "psi_fit_error_1": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "edm",
+      "display": "1.03 × 10⁻²⁶ e cm",
+      "locator": "arXiv:2001.11966, before Eq. 7: crossing-point fit of analysis 1",
+      "note": "",
+      "quote": "(−0.09 ± 1.03)×10−26 e⋅cm",
+      "sources": [
+        "src:precision-2-psi-nedm-prl-2020-arxiv"
+      ],
+      "unit": "10^-26 e cm",
+      "value": 1.03,
+      "verified_at": "2026-12-22"
+    },
+    "psi_fit_error_2": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "edm",
+      "display": "1.07 × 10⁻²⁶ e cm",
+      "locator": "arXiv:2001.11966, before Eq. 7: crossing-point fit of analysis 2",
+      "note": "",
+      "quote": "(0.15 ± 1.07)×10−26 e⋅cm",
+      "sources": [
+        "src:precision-2-psi-nedm-prl-2020-arxiv"
+      ],
+      "unit": "10^-26 e cm",
+      "value": 1.07,
+      "verified_at": "2026-12-22"
+    },
     "psi_limit": {
       "approx": false,
       "confidence": "verified",
@@ -477,21 +507,6 @@
         "src:precision-2-psi-nedm-prl-2020-arxiv"
       ],
       "unit": "",
-      "value": 8,
-      "verified_at": "2026-12-22"
-    },
-    "storage_fill_time": {
-      "approx": false,
-      "confidence": "verified",
-      "dimension": "time",
-      "display": "8 s",
-      "locator": "arXiv:2101.08730, §3.3",
-      "note": "",
-      "quote": "The storage duration t = T + 8 s",
-      "sources": [
-        "src:precision-2-n2edm-design-arxiv-2101-08730"
-      ],
-      "unit": "s",
       "value": 8,
       "verified_at": "2026-12-22"
     },

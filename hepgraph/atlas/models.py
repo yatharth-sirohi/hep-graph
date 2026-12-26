@@ -2226,11 +2226,12 @@ NEDM_FACTS = {
     **{f'{x}_{name}': kind for x in ('psi', 'n2', 'nedm16') for name, kind in
        (('field', _FIELD), ('time', _SECONDS), ('visibility', _SHARE), ('neutrons', _NUMBER))},
     'psi_cycles': _NUMBER, 'psi_stat': _EDM, 'psi_sys': _EDM, 'psi_limit': _EDM,
+    'psi_fit_error_1': _EDM, 'psi_fit_error_2': _EDM,
     'psi_pulse_time': _SECONDS, 'psi_linewidth': ('frequency', ('mHz',)),
     'psi_zero_field_cycles': _NUMBER, 'psi_field_cycles': _NUMBER, 'working_point_loss': ('percent', ('%',)),
     'n2_days': _NUMBER, 'n2_sigma_day': _EDM, 'n2_sigma_final': _EDM, 'n2_sigma_frequency': ('frequency', ('uHz',)),
     'nedm16_sigma_day': _EDM, 'nedm16_sigma_frequency': ('frequency', ('uHz',)),
-    'dead_time': _SECONDS, 'storage_fill_time': _SECONDS, 'storage_tau_fast': _SECONDS, 'storage_tau_slow': _SECONDS,
+    'dead_time': _SECONDS, 'storage_tau_fast': _SECONDS, 'storage_tau_slow': _SECONDS,
     'field_tested': _FIELD, 'visibility_initial': _SHARE,
     'ill2006_limit': _EDM, 'ill2015_limit': _EDM,
 }
