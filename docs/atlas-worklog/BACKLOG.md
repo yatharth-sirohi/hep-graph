@@ -1134,7 +1134,7 @@ ended.
 ### Faults and upkeep
 
 - `view/model/pierre-auger-observatory` and the other ground arrays, end of the walk: the line still says "You are among the stations" though the eye is about 14.7 km above the array (`model3d/describe.js`, `model3d/scene.js`). Evidence: check of `wp/FX3`. S. Physicist.
-- Browser suites, "reduced motion: nothing moves": the check counts the site's own 0.01 ms transitions, so it can fail by chance. It failed in the cosmic-ray and neutron-dipole suites in the last full run (`wp/FX4` settles those two). About 18 other suites have the same bare line; `browser_atlas_solar_neutrinos_three.cjs` shows the cure: ignore animations of 1 ms or less. S. Maintainer.
+- Browser suites, "reduced motion: nothing moves": the check counts the site's own 0.01 ms transitions, so it can fail by chance. It failed in the cosmic-ray and neutron-dipole suites in the last full run (both corrected and checked in `wp/FX4`, `249ecdc5`). 19 other suites have the same bare line (`grep -n getAnimations tests/*.cjs`); `browser_atlas_solar_neutrinos_three.cjs` shows the cure: ignore animations of 1 ms or less. S. Maintainer.
 - Search: "has dark matter been seen" opens the recoils tool on Enter, not the limits plot. Evidence: check of `wp/I8`. S. Newcomer.
 - `view/flavour-reach`: the model reaches 1289 TeV for a muon into three electrons, the review prints 1800 TeV, and the reason is not known (decision 65; the page says so). Evidence: check of `wp/FLV`. M. Physicist.
 - Four papers have two source records each, one for the abstract and one for the PDF (arXiv 2002.02967, 2512.20294, 1207.7214, 1102.0208). Evidence: check of `wp/I7`. S. Maintainer.
