@@ -107,6 +107,32 @@ const ROUTE = '/atlas/view/flavour-reach';
     assert.equal(await value(page, '#fl-kappa-box'), '0.01');
   });
 
+  await record('the table, the words, the dots and the curves follow every control', async (open) => {
+    const page = await open();
+    const dots = () => page.locator('.fl-svg').evaluateAll((svgs) => svgs.map((svg) => [...svg.querySelectorAll('.fl-dot')]
+      .map((dot) => [Number(dot.getAttribute('cx')), Number(dot.getAttribute('cy'))])));
+    // The last point of each curve, in the same order as the dots.
+    const ends = () => page.locator('.fl-svg').evaluateAll((svgs) => svgs.map((svg) => [...svg.querySelectorAll('[data-curve]')]
+      .map((path) => path.getAttribute('d').split('L').pop().trim().split(' ').map(Number))));
+    await page.locator('#fl-kappa').focus();
+    await page.keyboard.press('End');
+    // kappa = 1000: the review's two large-kappa cases, and the dipole at 2430 / sqrt(1001) TeV.
+    assert.deepEqual(await Promise.all(['eg', 'eee', 'conv'].map((r) => scale(page, r))), ['77 TeV', '1,289 TeV', '7,302 TeV']);
+    assert.match(await page.locator('#fl-words-quarks [data-order]').innerText(), /7,302 TeV against 77 TeV/);
+    const [atDots, atEnds] = [await dots(), await ends()];
+    assert.equal(atDots.flat().length, 4);
+    atDots.flat(2).forEach((v, i) => assert.ok(Math.abs(v - atEnds.flat(2)[i]) < 0.01, `dot ${v}, curve ${atEnds.flat(2)[i]}`));
+    // A rate 10,000 times less rare reaches a tenth of the scale; gold is not aluminium.
+    await page.locator('#fl-conv').fill('12');
+    assert.equal(await scale(page, 'conv'), '730 TeV');
+    const moved = await ends();
+    assert.ok(moved[0][1][1] > atEnds[0][1][1] + 40);
+    assert.deepEqual(moved[1], atEnds[1]);
+    await page.locator('#fl-nucleus').selectOption('au');
+    assert.notEqual(await scale(page, 'conv'), '730 TeV');
+    assert.notDeepEqual((await ends())[0][1], moved[0][1]);
+  });
+
   await record('a typed kappa is kept in range and survives a reload', async (open) => {
     const page = await open();
     for (const [typed, used] of [['5000', '1000'], ['0.0012345678', '0.00123']]) {
