@@ -2212,6 +2212,111 @@ def _discovery(record: dict) -> _Reader:
 
 
 # ---------------------------------------------------------------------------
+# The highest-energy cosmic rays (A64, views/cosmic-ray-count-model.js): spectrum, exposure and arrays
+# ---------------------------------------------------------------------------
+
+CR_SLUG = 'cosmic-ray-count'
+
+
+def _cr_facts() -> dict:
+    number = ('number', ('',))
+    count = ('count', ('',))
+    energy = ('energy', ('eV',))
+    area = ('area', ('km^2',))
+    angle = ('angle', ('deg',))
+    time = ('time', ('yr',))
+    percent = ('fraction', ('%',))
+    aperture = ('aperture', ('km^2 sr',))
+    exposure = ('uhecr_exposure', ('km^2 sr yr',))
+    out = {'spectrum_j0': ('flux_normalisation', ('km^-2 sr^-1 yr^-1 eV^-1',)), 'spectrum_width': number,
+           'spectrum_reference_energy': energy, 'fit_first_edge': energy, 'bin_width': number,
+           'auger_area': area, 'auger_theta_max': angle, 'auger_threshold': energy, 'auger_efficiency': percent,
+           'auger_cell_area': area, 'auger_cell_aperture': aperture,
+           'auger_exposure': exposure, 'auger_exposure_uncertainty': exposure,
+           'auger_intensity_above_5e19': ('integral_intensity', ('km^-2 sr^-1 yr^-1',)),
+           'ta_area': area, 'ta_theta_max': angle, 'ta_threshold': energy, 'ta_aperture': aperture,
+           'ta_years': time, 'ta_duty': percent, 'tax4_area': area,
+           'gcos_area': area, 'gcos_threshold': energy, 'gcos_years': time, 'gcos_auger_years': time,
+           'grand10k_area': area, 'grand200k_area': area, 'grand_theta_min': angle, 'grand_theta_max': angle,
+           'grand_aperture': aperture, 'grand_exposure_5yr': exposure}
+    out.update({f'spectrum_gamma{i}': number for i in (1, 2, 3, 4)})
+    out.update({f'spectrum_{e}': energy for e in ('e12', 'e23', 'e34')})
+    out.update({k: count for k in ('auger_events', 'auger_events_unfolded', 'auger_events_above_1e19',
+                                   'auger_raw_above_5e19', 'auger_unfolded_above_5e19',
+                                   'auger_raw_above_1e20', 'auger_unfolded_above_1e20')})
+    out.update({k: percent for k in ('correction_lowest', 'correction_highest', 'energy_scale_uncertainty',
+                                     'flux_uncertainty_highest')})
+    return out
+
+
+CR_COUNT_FACTS = _cr_facts()
+
+
+def _is_cr_count(record: dict) -> bool:
+    return record.get('type') == 'cosmic_ray_count_facts'
+
+
+def _cr_count(record: dict, lookup=None) -> _Reader:
+    """The findings about `cosmic-ray-count.json`, in a reader that reads no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    facts, refs, bins = record.get('facts'), record.get('references'), record.get('bins')
+    presets, levels = record.get('presets'), (record.get('conventions') or {}).get('sigma_levels')
+    if record.get('schema') != SCHEMA or record.get('slug') != CR_SLUG or not isinstance(refs, dict) \
+            or not isinstance(bins, list) or not bins or not isinstance(presets, list) or not presets \
+            or not levels or not all(_number(z) and z > 0 for z in levels) \
+            or not isinstance(facts, dict) or set(facts) != set(CR_COUNT_FACTS):
+        missing = sorted(set(CR_COUNT_FACTS) ^ set(facts if isinstance(facts, dict) else ()))
+        reader.error('model-type', (), 'the cosmic-ray file needs `schema`, `slug` "cosmic-ray-count", `references`, '
+                     '`bins`, `presets`, `conventions.sigma_levels` and exactly its `facts`; missing or unknown: '
+                     f'{", ".join(missing[:5]) or "none"}')
+        return reader
+
+    def referenced(node):
+        for source in (node.get('sources') or () if isinstance(node, dict) else ()):
+            if not _text(refs.get(source)):
+                reader.error('model-type', ('references',), f'`references` needs the paper behind {source}')
+
+    values = {}
+    for key, (dimension, units) in CR_COUNT_FACTS.items():
+        values[key] = reader.value(facts[key], ('facts', key), dimension, units)
+        referenced(facts[key])
+    totals = {'events': 0, 'events_unfolded': 0}
+    for n, row in enumerate(bins):
+        if not reader.cited(row, ('bins', n)):
+            continue
+        referenced(row)
+        for key in totals:
+            v = row.get(key)
+            if not (isinstance(v, int) and v >= 0) or str(v) not in _text(row.get('quote')).split():
+                reader.error('model-quote', ('bins', n, key), 'a bin\'s count is a whole number printed in its quote')
+            else:
+                totals[key] += v
+    if any(v is None for v in values.values()):
+        return reader
+    first = math.log10(values['fit_first_edge']) + values['bin_width'] / 2
+    for n, row in enumerate(bins):
+        centre = row.get('log10_centre') if isinstance(row, dict) else None
+        if not _number(centre) or abs(centre - first - n * values['bin_width']) > 1e-6:
+            reader.error('model-dimension', ('bins', n, 'log10_centre'), 'the bins run on from the first edge')
+    for key, total in (('events', values['auger_events']), ('events_unfolded', values['auger_events_unfolded'])):
+        if totals[key] != total:
+            reader.error('model-dimension', ('bins',), f'the bins\' `{key}` add to {totals[key]}, not {total:g}')
+    if not values['spectrum_e12'] < values['spectrum_e23'] < values['spectrum_e34']:
+        reader.error('model-dimension', ('facts', 'spectrum_e23'), 'the three breaks must be in order')
+    for n, preset in enumerate(presets):
+        keys = [preset.get(k) for k in ('area', 'theta', 'energy')]
+        keys += [preset.get('years_from_exposure')] if 'years_from_exposure' in preset else [preset.get('years')]
+        keys += [preset['duty']] if 'duty' in preset else []
+        if not all(_text(preset.get(k)) for k in ('id', 'name')) or any(k not in facts for k in keys):
+            reader.error('model-type', ('presets', n), 'a preset needs `id`, `name` and fact keys for its inputs')
+        site = preset.get('site')
+        if site is not None and lookup is not None and not (str(site).startswith('site:') and lookup(site)):
+            reader.error('model-type', ('presets', n, 'site'), f'no site record {site!r}')
+    return reader
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -2236,6 +2341,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _ride_facts(record)
     if _is_discovery(record):
         return _discovery(record)
+    if _is_cr_count(record):                                         # A64
+        return _cr_count(record, atlas.get)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -2289,7 +2396,8 @@ def build_bundles(atlas) -> dict[str, dict]:
     index: dict[str, dict] = {}
     for slug in sorted(atlas.models):
         record = atlas.models[slug]
-        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record):
+        if _is_waypoints(record) or _is_ride_facts(record) or _is_discovery(record) \
+                or _is_cr_count(record):
             reader = _read(atlas, slug)
             if reader.failed:
                 rule, tokens, message, _ = reader.problems[0]

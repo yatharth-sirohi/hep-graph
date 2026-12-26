@@ -983,6 +983,16 @@ copy, so that one unmirrored part can end at both: ATLAS's inner barrel muon
 layer stops at the two inner end-cap wheels. The named layer must be mirrored
 (`model-bound` otherwise), and only z faces take the sign.
 
+**A64. The highest-energy cosmic rays: spectrum, exposure and arrays (2026-12-26).**
+`data/atlas/models/cosmic-ray-count.json` has `type: "cosmic_ray_count_facts"`:
+the sourced `facts` of `views/cosmic-ray-count-model.js` (Auger's fitted
+spectrum, exposure and event counts, and the published areas, angles and
+apertures of other arrays), `bins` (Table VI of the Auger spectrum paper),
+`presets` (fact keys and an optional site id per array), `conventions` and
+`references`. `models.py` requires exactly its `facts`, checks them and the bins
+with the rules for sourced values, and requires the bins to add to the paper's
+two totals. It is not a detector model either.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human
