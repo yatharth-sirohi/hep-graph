@@ -284,6 +284,21 @@ const onRoom = (entity) => entity?.type === 'view' && /^room(\/|$)/.test(String(
 // ---- room -- end --------------------------------------------------------------
 // ---- powers of ten (views/powers.js): `pt`, the power of ten of the metres shown
 const onPowers = (entity) => entity?.type === 'view' && /^powers\/?$/.test(entity.slug);
+// ---- muon g-2 inputs (views/g-2-inputs.js): `gt1` the hadronic term, `gt2` the other terms and
+// light-by-light, `gt3` the measurement. Kept as written; g-2-inputs-model.js reads them.
+const onG2 = (entity) => entity?.type === 'view' && /^g-2-inputs\/?$/.test(String(entity.slug));
+function parseG2(params) {
+  const out = {};
+  for (const key of ['gt1', 'gt2', 'gt3']) {
+    const text = params.get(key);
+    if (text !== null && /^[a-z0-9.~]{1,40}$/.test(text)) out[key] = text;
+  }
+  return Object.keys(out).length ? out : null;
+}
+function writeG2(params, view) {
+  for (const key of ['gt1', 'gt2', 'gt3']) if (view?.[key]) params.set(key, view[key]);
+}
+
 const powersPt = (value) => (Number.isFinite(value) ? Math.round(Math.min(7.4, Math.max(0.4, value)) * 100) / 100 : null);
 // ---- ride the beam (views/ride.js): `rs`, the stop of the ride, counted from 1.
 const onRide = (entity) => entity?.type === 'view' && String(entity.slug).startsWith('ride/');
@@ -503,6 +518,7 @@ function parseSearch(search) {
     recoils: parseRecoils(params),
     countRate: parseCountRate(params),
     flavour: parseFlavour(params),
+    g2: parseG2(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -685,6 +701,7 @@ function buildURL(state) {
   if (onRecoils(state.entity)) writeRecoils(params, state.recoils);
   if (onCountRate(state.entity)) writeCountRate(params, state.countRate);
   if (onFlavour(state.entity)) writeFlavour(params, state.flavour);
+  if (onG2(state.entity)) writeG2(params, state.g2);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -761,6 +778,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onRecoils(current.entity)) current.recoils = null;
   if (!onCountRate(current.entity)) current.countRate = null;
   if (!onFlavour(current.entity)) current.flavour = null;
+  if (!onG2(current.entity)) current.g2 = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   if ('entity' in patch && !('kit' in patch) && previousEntity?.slug !== current.entity?.slug) current.kit = null;
@@ -857,6 +875,7 @@ export function patchFromLink(href) {
     ['wr1', 'recoils'], ['wr2', 'recoils'], ['wr3', 'recoils'], ['wr4', 'recoils'], ['wr5', 'recoils'], ['wr6', 'recoils'],
     ['cr1', 'countRate'], ['cr2', 'countRate'], ['cr3', 'countRate'], ['cr4', 'countRate'], ['cr5', 'countRate'],
     ['fl1', 'flavour'], ['fl2', 'flavour'], ['fl3', 'flavour'], ['fl4', 'flavour'],
+    ['gt1', 'g2'], ['gt2', 'g2'], ['gt3', 'g2'],
   ];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;

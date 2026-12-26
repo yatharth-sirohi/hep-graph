@@ -30,6 +30,7 @@ STYLESHEETS = [
     ROOT / "static" / "atlas" / "recoils.css",
     ROOT / "static" / "atlas" / "count-to-rate.css",
     ROOT / "static" / "atlas" / "flavour-reach.css",
+    ROOT / "static" / "atlas" / "g-2-inputs.css",
 ]
 
 

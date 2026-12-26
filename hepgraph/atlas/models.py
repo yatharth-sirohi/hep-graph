@@ -3906,6 +3906,183 @@ def _flavour(record: dict) -> _Reader:
 
 
 # ---------------------------------------------------------------------------
+# Muon g-2: choose the theory input (views/g-2-inputs-model.js), A55
+# ---------------------------------------------------------------------------
+
+G2_SLUG = 'g-2-inputs'
+G2_UNITS = {'10^-11': 1, '10^-10': 10}                    # -> units of 10^-11
+G2_METHODS = 3                                            # CHKLS, DHMZ, KNTW
+G2_EDITION_TERMS = ('qed', 'ew', 'nlo', 'nnlo', 'hlbl', 'total')
+G2_STATEMENTS = ('rounding', 'data_sets', 'data_sets_uncertainty', 'data_sets_rest', 'no_data_average',
+                 'data_sets_spread', 'correlations', 'wp20_star', 'tau_drawn', 'bmw20_drawn')
+_G2_PRINTED = re.compile(r'(−?)(\d+(?: \d{3})*(?:\.\d+)?)')
+
+
+def _is_g2(record: dict) -> bool:
+    return record.get('type') == 'g2_inputs'
+
+
+def _g2_parse(printed: str) -> tuple[float, float | None]:
+    """The value and uncertainty a printed string says: `6931(40)`, `12.4(1)` (0.1),
+    `251 ± 59`, `715.1(2.5)(2.3)[3.4]` (the total is in brackets), `4.2`."""
+    match = _G2_PRINTED.match(printed)
+    if not match:
+        return math.nan, None
+    digits = match[2].replace(' ', '')
+    value = -float(digits) if match[1] else float(digits)
+    rest = printed[match.end():]
+    for pattern in (r'\[(\d+(?:\.\d+)?)\]', r' ?± ?(\d+(?:\.\d+)?)', r'\((\d+(?:\.\d+)?)\)'):
+        found = re.search(pattern, rest)
+        if found:
+            unc = float(found[1])
+            if '.' in digits and '.' not in found[1]:          # digits of the last places
+                unc = round(unc * 10 ** -len(digits.split('.')[1]), 9)
+            return value, unc
+    return value, None
+
+
+def g2_result(record: dict, choice_id: str, edition_id: str, experiment_id: str) -> dict:
+    """The page's arithmetic for the inputs as printed (the same as views/g-2-inputs-model.js
+    with nothing typed by hand), in units of 10^-11."""
+    terms = record['terms']
+    by_id = {name: {row['id']: row for row in record[name]} for name in ('choices', 'editions', 'experiments')}
+    of = lambda key: tuple(terms[key][part] * G2_UNITS[terms[key]['unit']] for part in ('value', 'uncertainty'))
+    choice, edition = by_id['choices'][choice_id], by_id['editions'][edition_id]
+    if 'methods' in choice:
+        cells, offset = [of(key) for key in choice['methods']], of(choice['offset'])
+        hvp = (sum(c[0] for c in cells) / len(cells) + offset[0],
+               math.hypot(sum(c[1] for c in cells) / len(cells), offset[1]))
+    else:
+        hvp = of(choice['term'])
+    parts = [hvp, *(of(edition[key]) for key in ('qed', 'ew', 'nlo', 'nnlo', 'hlbl'))]
+    value = math.fsum(v for v, _ in parts)
+    uncertainty = math.sqrt(math.fsum(u * u for _, u in parts))
+    total = edition['total'] if edition['hvp'] == choice_id else choice.get('totals', {}).get(edition_id)
+    if total:                                           # a paper's own set: its total, if smaller
+        uncertainty = min(uncertainty, of(total)[1])
+    measured = of(by_id['experiments'][experiment_id]['term'])
+    difference = measured[0] - value
+    both = math.hypot(uncertainty, measured[1])
+    return {'theory': value, 'uncertainty': uncertainty, 'difference': difference,
+            'difference_uncertainty': both, 'sigma': abs(difference) / both}
+
+
+def _g2(record: dict) -> _Reader:
+    """The findings about `g-2-inputs.json`, in a reader that reads no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    terms, statements = record.get('terms'), record.get('statements')
+    lists = [record.get(k) for k in ('choices', 'editions', 'experiments', 'published')]
+    controls, default = record.get('controls'), record.get('default')
+    if record.get('schema') != SCHEMA or record.get('slug') != G2_SLUG or not isinstance(terms, dict) \
+            or not isinstance(statements, dict) or set(statements) != set(G2_STATEMENTS) \
+            or not all(isinstance(rows, list) and rows and all(isinstance(r, dict) and _text(r.get('id')) for r in rows)
+                       and len({r['id'] for r in rows}) == len(rows) for rows in lists) \
+            or not isinstance(controls, dict) or not isinstance(default, dict):
+        reader.error('model-type', (), 'the g-2 file needs `schema`, `slug` "g-2-inputs", `default`, `controls`, '
+                     '`terms`, `statements` (' + ', '.join(G2_STATEMENTS) + ') and lists of `choices`, '
+                     '`editions`, `experiments` and `published`, each with its own ids')
+        return reader
+    choices, editions, experiments, published = lists
+    for tokens, text in _strings(record):
+        if 'EXAMPLE' in text:
+            reader.error('model-example', tokens, 'the word EXAMPLE marks a placeholder')
+    for key, node in statements.items():
+        reader.cited(node, ('statements', key))
+
+    def quantity(node, tokens, *, sigma=False, uncertain=True):
+        dimension, units = ('count', ('',)) if sigma else ('anomaly', tuple(G2_UNITS))
+        value = reader.value(node, tokens, dimension, units, position=True)
+        if value is None:
+            return
+        printed = _text(node.get('as_printed'))
+        if not printed or ' '.join(printed.split()) not in ' '.join(_text(node.get('quote')).split()):
+            reader.error('model-quote', tokens, '`as_printed` must stand in the quote')
+            return
+        said, unc = _g2_parse(printed)
+        if said != value:
+            reader.error('model-quote', (*tokens, 'value'), f'{printed!r} does not say {value!r}')
+        if uncertain and (not _number(node.get('uncertainty')) or node['uncertainty'] <= 0 or unc != node['uncertainty']):
+            reader.error('model-quote', (*tokens, 'uncertainty'), f'{printed!r} does not say the uncertainty given')
+
+    for key, node in terms.items():
+        quantity(node, ('terms', key))
+    for n, row in enumerate(published):
+        tokens = ('published', n)
+        if 'difference' in row:
+            quantity(row['difference'], (*tokens, 'difference'))
+        if 'sigma' in row:
+            quantity(row['sigma'], (*tokens, 'sigma'), sigma=True, uncertain=False)
+
+    named = lambda *keys: all(key in terms for key in keys)
+    for n, row in enumerate(choices):
+        methods = row.get('methods')
+        if methods is None:
+            ok = named(row.get('term'))
+        else:
+            ok = isinstance(methods, list) and len(methods) == G2_METHODS and named(*methods, row.get('offset'))
+        if not ok or not _text(row.get('label')) or row.get('group') not in ('published', 'lattice', 'data-set'):
+            reader.error('model-type', ('choices', n), 'a choice needs a `label`, a `group` and a `term` of `terms`, '
+                         f'or {G2_METHODS} `methods` and an `offset`')
+        elif not isinstance(row.get('totals', {}), dict) or ('totals' in row and 'term' not in row) or not named(*row.get('totals', {}).values()) \
+                or not set(row.get('totals', {})) <= {e['id'] for e in editions} \
+                or ('drawn' in row and row['drawn'] not in statements):
+            reader.error('model-type', ('choices', n), '`totals` names a term for an edition, `drawn` a statement')
+        elif methods:                                    # column k of the row is method k
+            for k, key in enumerate(methods):
+                cells = re.findall(r'\d+\.\d\(\d+\.\d\)', _text(terms[key].get('quote')))
+                if len(cells) != G2_METHODS or cells[k] != terms[key].get('as_printed'):
+                    reader.error('model-quote', ('terms', key), f'not the value in column {k + 1} of the quoted row')
+    ids = {name: [r['id'] for r in rows] for name, rows in
+           (('hvp', choices), ('edition', editions), ('experiment', experiments))}
+    for n, row in enumerate(editions):
+        if not named(*(row.get(key) for key in G2_EDITION_TERMS)) or row.get('hvp') not in ids['hvp']:
+            reader.error('model-type', ('editions', n), 'an edition names its `hvp` choice and the terms '
+                         + ', '.join(G2_EDITION_TERMS))
+    for n, row in enumerate(experiments):
+        if not named(row.get('term')) or not _text(row.get('label')):
+            reader.error('model-type', ('experiments', n), 'an experiment needs a `label` and a `term` of `terms`')
+    for n, row in enumerate(published):
+        if 'hvp' in row and row['hvp'] not in ids['hvp']:
+            reader.error('model-type', ('published', n), 'names an unknown choice')
+    for name, rows in (('default', [default]), ('published', published)):
+        for n, row in enumerate(rows):
+            if any(row.get(key) not in ids[key] for key in ('edition', 'experiment')) \
+                    or (name == 'default' and row.get('hvp') not in ids['hvp']):
+                reader.error('model-type', (name, n), 'names an unknown choice, edition or experiment')
+    ends = [controls.get(k) for k in ('hvp', 'hvp_uncertainty', 'hlbl', 'hlbl_uncertainty')]
+    if not all(isinstance(e, list) and len(e) == 2 and all(map(_number, e)) and e[0] < e[1] for e in ends) \
+            or not _number(controls.get('target_sigma')) or controls['target_sigma'] <= 0:
+        reader.error('model-type', ('controls',), '`controls` needs the two ends of each control and `target_sigma`')
+    if reader.failed:
+        return reader
+
+    # The sums: every edition's terms give its printed total, every published comparison comes out.
+    of = lambda key, part: terms[key][part] * G2_UNITS[terms[key]['unit']]
+    own = [(('editions', n), row, row['hvp'], row['total']) for n, row in enumerate(editions)]
+    own += [(('choices', n), next(e for e in editions if e['id'] == edition), row['id'], total)
+            for n, row in enumerate(choices) for edition, total in row.get('totals', {}).items()]
+    for tokens, row, choice_id, total in own:
+        choice = next(c for c in choices if c['id'] == choice_id)
+        keys = [choice['term'], *(row[k] for k in ('qed', 'ew', 'nlo', 'nnlo', 'hlbl'))]
+        value = math.fsum(of(k, 'value') for k in keys)
+        unc = math.sqrt(math.fsum(of(k, 'uncertainty') ** 2 for k in keys))
+        if abs(value - of(total, 'value')) > 0.5 + 1e-6 or abs(unc - of(total, 'uncertainty')) > 1:
+            reader.error('model-sum', tokens, f'the terms add up to {value:.3f}({unc:.2f}), not the printed total')
+    for n, row in enumerate(published):
+        hvp = row.get('hvp') or next(e for e in editions if e['id'] == row['edition'])['hvp']
+        got = g2_result(record, hvp, row['edition'], row['experiment'])
+        d, z = row.get('difference'), row.get('sigma')
+        wrong = (d and (abs(got['difference'] - d['value']) > 0.5
+                        or abs(got['difference_uncertainty'] - d['uncertainty']) > 0.5)) \
+            or (z and abs(got['sigma'] - z['value']) > 0.05)
+        if wrong or not (d or z):
+            reader.error('model-sum', ('published', n), f'the terms give {got["difference"]:.2f}'
+                         f'({got["difference_uncertainty"]:.2f}), {got["sigma"]:.3f} sigma, not what is published')
+    return reader
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -4050,6 +4227,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _counts(record, atlas)
     if _is_flavour(record):                                          # A60
         return _flavour(record)
+    if _is_g2(record):                                               # A55
+        return _g2(record)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -4118,6 +4297,7 @@ _AS_WRITTEN = (
     _is_reach,
     _is_counts,
     _is_flavour,
+    _is_g2,
 )
 
 

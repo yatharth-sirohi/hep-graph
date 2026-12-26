@@ -1241,6 +1241,19 @@ one end of kappa (`kappa_end`), and quoted `statements`. A published case the pa
 model does not reproduce carries `unexplained: {model_tev, text}`. `models.py`
 checks the file. It is not a detector model.
 
+**A55. Stretch data: the muon g-2 theory inputs (2026-12-25).**
+`data/atlas/models/g-2-inputs.json` has `type: "g2_inputs"`: every `term` of the
+prediction and every experimental value (value, uncertainty, `as_printed`, in
+units of 10^-11 or 10^-10), the `choices` of the leading hadronic term (a term,
+or the three printed columns of one experiment's row plus the remainder), two
+White Paper `editions`, a choice's own printed `totals` by edition and the
+statement (`drawn`) that names the figure showing it, `experiments`, the `published` comparisons, cited
+`statements` and the ends of the `controls` (our own choice). `models.py` checks
+it with the layer models' rules for sourced values, that each value and
+uncertainty is what `as_printed` says and stands in the quote, and (`model-sum`)
+that each edition's terms add to its printed total and each published difference
+and significance comes out of them. It is not a detector model.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human
