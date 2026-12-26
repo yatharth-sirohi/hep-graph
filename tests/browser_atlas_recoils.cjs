@@ -73,6 +73,8 @@ const ROUTE = '/atlas/view/recoils';
     assert.match(await page.locator('#wr-against').innerText(), /own case.*sits at the limit/);
     assert.match(await page.locator('#wr-badge').innerText(), /counting estimate, not the LZ analysis/i);
     assert.match(await page.locator('#wr-gap-curve').innerText(), /up to 1\.3\d? times.*falls to 0\.35.*near 4\d GeV/);
+    assert.equal(await page.locator('.wr-formula').innerText(), 'dR/dE = ρ σn A2 F(E)2 η(vmin) / (2 mχ μn2)');
+    assert.doesNotMatch(await page.locator('.wr-method').innerText(), /\^|_|sigma/);
     assert.equal(await page.locator('#wr-warnings').isVisible(), false);
     assert.equal(await page.locator('#wr-limit-table tbody tr').count(), 6);
     assert.equal(await page.locator('#wr-spectrum-table tbody tr').count(), 14);

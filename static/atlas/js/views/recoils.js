@@ -434,11 +434,15 @@ export async function mount(ctx) {
   ]);
 
   // ------------------------------------------------------------------ method, the gap to LZ, what is left out
+  const sub = (words) => h('sub', {}, words);
+  const sup = (words) => h('sup', {}, words);
   const method = h('section', { class: 'wr-method', 'aria-labelledby': 'wr-method-head' }, [
     h('h3', { id: 'wr-method-head' }, 'The method'),
-    h('p', {}, [data.method.text, ' ', link(data.method.sources[0], 'Cerdeño and Green, eq. 17'), '; halo speeds after ',
+    h('p', { class: 'wr-formula' }, ['dR/dE = ρ σ', sub('n'), ' A', sup('2'), ' F(E)', sup('2'), ' η(v', sub('min'), ') / (2 m', sub('χ'), ' μ', sub('n'), sup('2'), ')']),
+    // the data file's text is the same formula in plain letters, then the words
+    h('p', {}, [`In words: ${data.method.text.replace(/^[^:]*: /, '').replace('(eta)', '(η)')} `, link(data.method.sources[0], 'Cerdeño and Green, eq. 17'), '; halo speeds after ',
       link(fact('halo_v0').sources[0], 'the recommended conventions'), '; form factor after ', link(fact('helm_skin').sources[0], 'McCabe'), '.']),
-    h('p', {}, `The events expected are N = exposure × ∫ dR/dE × (chance of keeping that recoil) dE. A Poisson count with mean N is zero with chance e^−N, so seeing none rules out, at 90% confidence, any cross-section that gives N above ln 10 = ${num(ZERO_EVENT_90)}.`),
+    h('p', {}, ['The events expected are N = exposure × ∫ dR/dE × (chance of keeping that recoil) dE. A Poisson count with mean N is zero with chance e', sup('−N'), `, so seeing none rules out, at 90% confidence, any cross-section that gives N above ln 10 = ${num(ZERO_EVENT_90)}.`]),
   ]);
   const gap = h('section', { class: 'wr-gap', 'aria-labelledby': 'wr-gap-head' }, [h('h3', { id: 'wr-gap-head' }, 'How far this is from LZ’s own result, and why')]);
   function fillGap() {
