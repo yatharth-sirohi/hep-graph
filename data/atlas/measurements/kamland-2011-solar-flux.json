@@ -1,0 +1,55 @@
+{
+  "date": "2011-06-04",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1106.0861, submission history",
+  "date_quote": "Submitted on 4 Jun 2011 (v1)",
+  "experiment_id": "experiment:kamland",
+  "experiment_name": null,
+  "label": "KamLAND, boron-8 flux (2011)",
+  "paper": {
+    "arxiv": "1106.0861",
+    "doi": "10.1103/PhysRevC.84.035804",
+    "journal": null,
+    "title": "Measurement of the 8B Solar Neutrino Flux with the KamLAND Liquid Scintillator Detector"
+  },
+  "plot": "missing-solar-neutrinos",
+  "points": [
+    {
+      "as_written": "2.77",
+      "confidence": "verified",
+      "key": "es",
+      "kind": "value",
+      "locator": "arXiv:1106.0861, abstract",
+      "panel": "boron",
+      "quote": "a spectrum integrated flux of 2.77+/-0.26(stat)+/-0.32(syst) x 10^6 cm^-2s^-1",
+      "series": "scattering",
+      "uncertainties": [
+        {
+          "as_written": "0.26",
+          "minus": 0.26,
+          "plus": 0.26,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.32",
+          "minus": 0.32,
+          "plus": 0.32,
+          "type": "syst"
+        }
+      ],
+      "unit": "10^6 cm^-2 s^-1",
+      "value": 2.77,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "KamLAND 2011",
+  "slug": "kamland-2011-solar-flux",
+  "sources": [
+    "src:plots-kamland-2011"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

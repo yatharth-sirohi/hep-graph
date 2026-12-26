@@ -1,0 +1,57 @@
+{
+  "date": "2023-12-20",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:2312.12907, submission history",
+  "date_quote": "Submitted on 20 Dec 2023 (v1)",
+  "experiment_id": "experiment:super-kamiokande",
+  "experiment_name": null,
+  "label": "Super-Kamiokande, all of phase four (2023)",
+  "paper": {
+    "arxiv": "2312.12907",
+    "doi": "10.1103/PhysRevD.109.092001",
+    "journal": "Phys. Rev. D 109, 092001 (2024)",
+    "title": "Solar neutrino measurements using the full data period of Super-Kamiokande-IV"
+  },
+  "plot": "missing-solar-neutrinos",
+  "points": [
+    {
+      "as_written": "2.314",
+      "confidence": "verified",
+      "key": "es",
+      "kind": "value",
+      "locator": "arXiv:2312.12907, abstract",
+      "panel": "boron",
+      "priority": 2,
+      "quote": "$\\mathrm{^{8}B}$ solar neutrino flux is $(2.314 \\pm 0.014\\, \\rm{(stat.)} \\pm 0.040 \\, \\rm{(syst.)}) \\times 10^{6}~\\mathrm{cm^{-2}\\,s^{-1}}$",
+      "run": "SK-IV",
+      "series": "scattering",
+      "uncertainties": [
+        {
+          "as_written": "0.014",
+          "minus": 0.014,
+          "plus": 0.014,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.040",
+          "minus": 0.04,
+          "plus": 0.04,
+          "type": "syst"
+        }
+      ],
+      "unit": "10^6 cm^-2 s^-1",
+      "value": 2.314,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:sk-solar-neutrino-measurement-2024",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Super-K IV 2023",
+  "slug": "super-kamiokande-2023-solar-flux",
+  "sources": [
+    "src:sk-prd-2024-solar"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

@@ -1,0 +1,87 @@
+{
+  "date": "2005-02-25",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:nucl-ex/0502021, submission history",
+  "date_quote": "Submitted on 25 Feb 2005",
+  "experiment_id": "experiment:sno",
+  "experiment_name": null,
+  "label": "SNO, full salt phase (2005)",
+  "paper": {
+    "arxiv": "nucl-ex/0502021",
+    "doi": "10.1103/PhysRevC.72.055502",
+    "journal": "Phys.Rev.C72:055502,2005",
+    "title": "Electron Energy Spectra, Fluxes, and Day-Night Asymmetries of $^{8}$B Solar Neutrinos from the 391-Day Salt Phase SNO Data Set"
+  },
+  "plot": "missing-solar-neutrinos",
+  "points": [
+    {
+      "as_written": "4.94",
+      "confidence": "verified",
+      "key": "nc",
+      "kind": "value",
+      "locator": "arXiv:nucl-ex/0502021, abstract (units of 10^6 cm^-2 s^-1)",
+      "panel": "boron",
+      "quote": "the total flux of active-flavor neutrinos from $^8$B decay in the Sun is found to be $4.94^{+0.21}_{-0.21}{(stat)}^{+0.38}_{-0.34}{(syst)}$ and the integral flux of electron neutrinos for an undistorted $^8$B spectrum is $1.68^{+0.06}_{-0.06}{(stat)}^{+0.08}_{-0.09}{(syst)}$",
+      "run": "salt",
+      "series": "all",
+      "superseded_by": "sno-2011-solar-flux",
+      "tag": "all types",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.21}_{-0.21}",
+          "minus": 0.21,
+          "plus": 0.21,
+          "type": "stat"
+        },
+        {
+          "as_written": "^{+0.38}_{-0.34}",
+          "minus": 0.34,
+          "plus": 0.38,
+          "type": "syst"
+        }
+      ],
+      "unit": "10^6 cm^-2 s^-1",
+      "value": 4.94,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "1.68",
+      "confidence": "verified",
+      "key": "cc",
+      "kind": "value",
+      "locator": "arXiv:nucl-ex/0502021, abstract (units of 10^6 cm^-2 s^-1)",
+      "panel": "boron",
+      "quote": "the total flux of active-flavor neutrinos from $^8$B decay in the Sun is found to be $4.94^{+0.21}_{-0.21}{(stat)}^{+0.38}_{-0.34}{(syst)}$ and the integral flux of electron neutrinos for an undistorted $^8$B spectrum is $1.68^{+0.06}_{-0.06}{(stat)}^{+0.08}_{-0.09}{(syst)}$",
+      "run": "salt",
+      "series": "electron",
+      "tag": "electron type",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.06}_{-0.06}",
+          "minus": 0.06,
+          "plus": 0.06,
+          "type": "stat"
+        },
+        {
+          "as_written": "^{+0.08}_{-0.09}",
+          "minus": 0.09,
+          "plus": 0.08,
+          "type": "syst"
+        }
+      ],
+      "unit": "10^6 cm^-2 s^-1",
+      "value": 1.68,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "SNO 2005",
+  "slug": "sno-2005-solar-flux",
+  "sources": [
+    "src:plots-sno-2005"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

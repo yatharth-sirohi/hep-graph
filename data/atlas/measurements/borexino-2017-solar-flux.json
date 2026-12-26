@@ -1,0 +1,55 @@
+{
+  "date": "2017-09-03",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1709.00756, submission history",
+  "date_quote": "Submitted on 3 Sep 2017 (v1)",
+  "experiment_id": "experiment:borexino",
+  "experiment_name": null,
+  "label": "Borexino, improved boron-8 result (2017)",
+  "paper": {
+    "arxiv": "1709.00756",
+    "doi": "10.1103/PhysRevD.101.062001",
+    "journal": "Phys. Rev. D 101, 062001 (2020)",
+    "title": "Improved measurement of $^8$B solar neutrinos with 1.5 kt y of Borexino exposure"
+  },
+  "plot": "missing-solar-neutrinos",
+  "points": [
+    {
+      "as_written": "2.57",
+      "confidence": "verified",
+      "key": "es",
+      "kind": "value",
+      "locator": "arXiv:1709.00756, abstract",
+      "panel": "boron",
+      "quote": "$Φ\\substack{\\rm ES \\\\ ^8\\rm B}=2.57\\substack{+0.17 \\\\ -0.18}(stat)\\substack{+0.07\\\\ -0.07}(syst)\\times$10$^6$ cm$^{-2}\\,$s$^{-1}$",
+      "series": "scattering",
+      "uncertainties": [
+        {
+          "as_written": "+0.17 \\\\ -0.18",
+          "minus": 0.18,
+          "plus": 0.17,
+          "type": "stat"
+        },
+        {
+          "as_written": "+0.07\\\\ -0.07",
+          "minus": 0.07,
+          "plus": 0.07,
+          "type": "syst"
+        }
+      ],
+      "unit": "10^6 cm^-2 s^-1",
+      "value": 2.57,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Borexino 2017",
+  "slug": "borexino-2017-solar-flux",
+  "sources": [
+    "src:plots-borexino-2017"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

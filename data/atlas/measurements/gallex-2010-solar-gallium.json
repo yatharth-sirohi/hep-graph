@@ -1,0 +1,49 @@
+{
+  "date": "2010-01-15",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1001.2731, submission history",
+  "date_quote": "Submitted on 15 Jan 2010",
+  "experiment_id": "experiment:gallex-gno",
+  "experiment_name": null,
+  "label": "GALLEX, reanalysis (2010)",
+  "paper": {
+    "arxiv": "1001.2731",
+    "doi": "10.1016/j.physletb.2010.01.030",
+    "journal": null,
+    "title": "Reanalysis of the GALLEX solar neutrino flux and source experiments"
+  },
+  "plot": "missing-solar-neutrinos",
+  "points": [
+    {
+      "as_written": "73.4",
+      "confidence": "verified",
+      "key": "rate",
+      "kind": "value",
+      "locator": "arXiv:1001.2731, abstract",
+      "panel": "counting",
+      "quote": "The updated overall result for GALLEX (only) is (73.4 +7.1 -7.3) SNU",
+      "series": "gallex",
+      "uncertainties": [
+        {
+          "as_written": "+7.1 -7.3",
+          "minus": 7.3,
+          "plus": 7.1,
+          "type": "total"
+        }
+      ],
+      "unit": "SNU",
+      "value": 73.4,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "GALLEX 2010",
+  "slug": "gallex-2010-solar-gallium",
+  "sources": [
+    "src:plots-gallex-2010"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

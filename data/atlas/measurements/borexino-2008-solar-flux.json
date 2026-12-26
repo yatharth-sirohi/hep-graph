@@ -1,0 +1,55 @@
+{
+  "date": "2008-08-21",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:0808.2868, submission history",
+  "date_quote": "Submitted on 21 Aug 2008 (v1)",
+  "experiment_id": "experiment:borexino",
+  "experiment_name": null,
+  "label": "Borexino, first boron-8 result (2008)",
+  "paper": {
+    "arxiv": "0808.2868",
+    "doi": "10.1103/PhysRevD.82.033006",
+    "journal": "Phys.Rev.D82:033006,2010",
+    "title": "Measurement of the solar 8B neutrino rate with a liquid scintillator target and 3 MeV energy threshold in the Borexino detector"
+  },
+  "plot": "missing-solar-neutrinos",
+  "points": [
+    {
+      "as_written": "2.4",
+      "confidence": "verified",
+      "key": "es",
+      "kind": "value",
+      "locator": "arXiv:0808.2868, abstract",
+      "panel": "boron",
+      "quote": "the equivalent unoscillated flux of (2.4 +- 0.4 (stat) +- 0.1 (syst))x10^6 cm^-2 s^-1",
+      "series": "scattering",
+      "uncertainties": [
+        {
+          "as_written": "0.4",
+          "minus": 0.4,
+          "plus": 0.4,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.1",
+          "minus": 0.1,
+          "plus": 0.1,
+          "type": "syst"
+        }
+      ],
+      "unit": "10^6 cm^-2 s^-1",
+      "value": 2.4,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Borexino 2008",
+  "slug": "borexino-2008-solar-flux",
+  "sources": [
+    "src:plots-borexino-2008"
+  ],
+  "superseded_by": "borexino-2017-solar-flux",
+  "type": "measurement"
+}

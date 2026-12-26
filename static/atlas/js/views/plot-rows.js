@@ -30,7 +30,6 @@ export const PLOTS = {
       { topic_id: 'topic:neutrino-physics', panel: 'theta13' },
       { topic_id: 'topic:neutrino-oscillations', panel: 'dm2-32' },
       { topic_id: 'topic:reactor-neutrinos', panel: 'theta13' },
-      { topic_id: 'topic:solar-neutrinos', panel: 'theta12' },
       { topic_id: 'topic:atmospheric-neutrinos', panel: 'theta23' },
     ],
     aliases: ['theta13', 'neutrino mixing angles', 'delta m squared', 'neutrino oscillation parameters'],
@@ -228,6 +227,18 @@ export const PLOTS = {
       { topic_id: 'topic:cp-violation', panel: 'main' },
     ],
     aliases: ['sin2beta', 'sin 2 beta', 'angle beta', 'phi1', 'CP violation in B mesons', 'unitarity triangle'],
+  },
+  'missing-solar-neutrinos': {
+    slug: 'missing-solar-neutrinos',
+    title: 'The missing solar neutrinos, found',
+    panels: [
+      { id: 'boron', title: 'Seen one way, then every way' },
+      { id: 'counting', title: 'The first counts, atom by atom' },
+    ],
+    topics: [
+      { topic_id: 'topic:solar-neutrinos', panel: 'boron' },
+    ],
+    aliases: ['solar neutrino problem', 'missing solar neutrinos', 'solar neutrino deficit', 'boron-8 flux', 'SNO neutral current'],
   },
 };
 

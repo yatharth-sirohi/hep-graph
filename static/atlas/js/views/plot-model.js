@@ -34,6 +34,8 @@ export const UNIT_TEXT = {
   '10^-10': ['× 10⁻¹⁰', '10⁻¹⁰'],
   '10^-9': ['× 10⁻⁹', '10⁻⁹'],
   s: ['s', 's'],
+  '10^6 cm^-2 s^-1': ['× 10⁶ cm⁻² s⁻¹', '10⁶ cm⁻² s⁻¹'],
+  SNU: ['SNU', 'SNU'],
 };
 
 const join = (...parts) => parts.filter(Boolean).join(' ');

@@ -89,7 +89,8 @@ def test_shipped_plots_validate(atlas):
         "muon-g-2", "higgs-mass", "w-mass", "rare-kaon-decays", "sterile-neutrinos", "wimp-si",
         "neutron-lifetime", "top-mass", "bs-to-mumu", "muon-to-e-gamma",
         "cp-angle-beta",
-        "strong-coupling"])
+        "strong-coupling",
+        "missing-solar-neutrinos"])
     assert {DAYA, KAMLAND, PROSPECT} <= set(atlas.measurements)
 
 
@@ -135,6 +136,7 @@ MINIMUM = {
     "bs-to-mumu": {"main": 29},
     "cp-angle-beta": {"main": 20, "first": 8},
     "strong-coupling": {"main": 45},
+    "missing-solar-neutrinos": {"boron": 24, "counting": 10},
 }
 
 
@@ -147,6 +149,14 @@ def test_the_listed_plots_are_published(atlas):
             drawn = [p for r in atlas.measurements.values() if r["plot"] == slug for p in r["points"]
                      if p["panel"] == panel_id and p.get("draw", True) is not False]
             assert len(drawn) >= least, (slug, panel_id, len(drawn))
+
+
+def test_the_value_axis_names_its_unit(atlas):
+    """A number on an axis without its unit cannot be read."""
+    for slug, plot in atlas.plots.items():
+        for panel in plot["panels"]:
+            if panel["y"]["unit"]:
+                assert panel["y"]["label"].endswith(")"), (slug, panel["id"], panel["y"]["label"])
 
 
 def test_the_words_of_a_panel_are_true_of_that_panel(atlas):

@@ -1,0 +1,55 @@
+{
+  "date": "2000-06-29",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:hep-ex/0006034, submission history",
+  "date_quote": "Submitted on 29 Jun 2000",
+  "experiment_id": "experiment:gallex-gno",
+  "experiment_name": null,
+  "label": "GNO, first period (2000)",
+  "paper": {
+    "arxiv": "hep-ex/0006034",
+    "doi": "10.1016/S0370-2693(00)00915-1",
+    "journal": "Phys.Lett. B490 (2000) 16-26",
+    "title": "GNO Solar Neutrino Observations: Results for GNOI"
+  },
+  "plot": "missing-solar-neutrinos",
+  "points": [
+    {
+      "as_written": "65.8",
+      "confidence": "verified",
+      "key": "rate",
+      "kind": "value",
+      "locator": "arXiv:hep-ex/0006034, abstract",
+      "panel": "counting",
+      "quote": "[65.8 +10.2 -9.6 (stat.) +3.4 -3.6 (syst.)]SNU",
+      "series": "gno",
+      "uncertainties": [
+        {
+          "as_written": "+10.2 -9.6",
+          "minus": 9.6,
+          "plus": 10.2,
+          "type": "stat"
+        },
+        {
+          "as_written": "+3.4 -3.6",
+          "minus": 3.6,
+          "plus": 3.4,
+          "type": "syst"
+        }
+      ],
+      "unit": "SNU",
+      "value": 65.8,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "GNO 2000",
+  "slug": "gno-2000-solar-gallium",
+  "sources": [
+    "src:plots-gno-2000"
+  ],
+  "superseded_by": "gno-2005-solar-gallium",
+  "type": "measurement"
+}
