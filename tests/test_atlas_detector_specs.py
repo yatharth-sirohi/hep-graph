@@ -14,6 +14,8 @@ from pathlib import Path
 
 import pytest
 
+from atlas_records import whole_atlas
+
 from hepgraph.atlas import schema
 from hepgraph.atlas.build import Stripper
 
@@ -75,7 +77,7 @@ def _read(path: Path) -> dict:
 
 
 def _bundle(with_fixtures: bool) -> dict:
-    atlas = _read(GENERATED / "atlas.json")
+    atlas = whole_atlas(GENERATED)
     provenance = _read(GENERATED / "provenance.json")
     sources = _read(GENERATED / "sources.json")
     if with_fixtures:

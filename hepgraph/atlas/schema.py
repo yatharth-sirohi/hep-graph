@@ -632,8 +632,7 @@ MIN_YEAR, MAX_YEAR = 1900, 2100
 # §8: the build fails above these. The uncompressed ceiling rose from 1.5 MB to
 # 3 MB for the all-of-HEP coverage wave (A26); what a reader downloads is the
 # gzip-compressed file (Vercel compresses it), so that size is the real budget.
-# Next saving, when needed: load plain summaries, links and coverage notes lazily
-# (as technical summaries already are), about 0.4 MB of the uncompressed file.
+# What the first screen does not read travels in details.json (DETAIL_FIELDS below).
 ATLAS_JSON_MAX_BYTES = 3_000_000
 ATLAS_JSON_MAX_GZIP_BYTES = 500_000
 ATLAS_JSON_BUDGET_BYTES = 400_000  # pilot budget; over it the build prints a note
@@ -2101,6 +2100,16 @@ LONG_TEXT_FIELDS: dict[str, tuple[str, ...]] = {
     'result': ('summary.technical', 'notes', 'why_it_matters', 'claim'),
     'topic': ('overview',),
 }
+
+# Fields of the records in atlas.json that nothing on the first screen reads: the plain summary,
+# the numbers and words of a record's own panel, its outside links. They travel in details.json,
+# which the page fetches with the first record, view, map or search and writes back onto the
+# records (static/atlas/js/loader.js, getDetails). A field the globe, the timeline, the filters
+# or a list reads must not be listed here: tests/browser_atlas_first_load.cjs says so.
+DETAIL_FIELDS: tuple[str, ...] = (
+    'energy_regime', 'external', 'key_specs', 'links', 'observables', 'operator_text',
+    'specs', 'subsystems', 'summary', 'technology',
+)
 
 
 def required_fields(entity_type: str) -> list[str]:

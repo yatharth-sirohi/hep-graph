@@ -160,7 +160,9 @@ export async function load(dir) {
   const rank = await import(path.join(JS, 'searchrank.js'));
   const { viewSearchEntries } = await import(path.join(JS, 'views', 'registry.js'));
   const read = (name) => JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
-  const atlas = read('atlas.json');
+  // The page completes its records before the search is ready (app.js), and so does this.
+  const { mergeDetails } = await import(path.join(JS, 'loader.js'));
+  const atlas = mergeDetails(read('atlas.json'), read('details.json'));
   const results = read('results.json');
   const list = (Array.isArray(results) ? results : Object.values(results.results || results)).filter((x) => x && x.id);
   const entries = read('search.json').entries

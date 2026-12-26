@@ -56,7 +56,7 @@ side, coverage, sources and a sample of the numbers have since been audited: see
 
 ## The ten to build first
 
-Of the ten, 1.8, 1.9, 1.11 and 1.13 to 1.15 are done, and 1.20, 3.2 and 3.3 are done in part, on the
+Of the ten, 1.8, 1.9, 1.11, 1.13 to 1.15 and 3.2 are done, and 1.20 and 3.3 are done in part, on the
 integrated branch; see each item's state. The rest are open. Work that is already on a side branch is not
 in this ten; the largest of it (items 1.1 to 1.7, 2.1 to 2.3) should be merged and checked before anything new is built,
 because those faults are in front of readers today.
@@ -77,8 +77,8 @@ because those faults are in front of readers today.
    (LHCb, KATRIN) and takes one line to make true.
 8. **2.13 The shaft ride leaves out Super-Kamiokande and the Sanford laboratory.** They are the
    underground places a newcomer is most likely to look for, and each lacks one sourced number.
-9. **3.2 The start-up data file is at 91% of its limit.** Research now waiting to merge adds to it, and
-   one byte over the limit fails the build for everyone.
+9. **3.2 The start-up data file was at 91% of its limit.** Done on 26 December: it is at 64%, and 53%
+   compressed.
 10. **3.3 The first "Sources" opening downloads 2 MB.** Every record has that section, the larger of its
     two files has grown seven-fold since it was last measured, and a phone pays for all of it at once.
 
@@ -547,7 +547,10 @@ changes the loader, every reader of a record and the bundle contract.
 Update, 25 December, after the last wave: 2,741,212 bytes (91%) and 480,251 compressed as the build measures it
 (96% of the limit; 491,496 at the level the server uses). One more wave of records of this size crosses the
 limit: do the move before it. Experiments are 37% of the compressed file, detectors 28%, collaborations 12%.
-Size M. Helps: maintainer, newcomer. State: open; measured, not started. **Next in line.**
+Update, 26 December: done by moving ten fields that the first screen never reads (`schema.DETAIL_FIELDS`) into
+`details.json`, fetched with the first record, view, map or search. `atlas.json` is 1,921,139 bytes (64%) and 267,177
+compressed (53%); a test now fails at 90% of either limit, before the build does.
+Size M. Helps: maintainer, newcomer. State: done.
 
 **3.3 Opening the first "Sources" section downloads 2 MB.** **[first ten]**
 Evidence: the same build: `provenance.json` is 10,153,084 bytes (1,420,121 compressed) and `sources.json`

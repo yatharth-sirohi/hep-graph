@@ -28,6 +28,8 @@ const LATER = [
   // The search data waits for the first use of the search box; the results and the documents
   // for a record, their list, the search or a view.
   /\/search\.json/, /\/results\.json/, /\/documents\.json/,
+  // The parts of the records that only a record, a view or a local map shows.
+  /\/details\.json/,
   // The tables that stand in for the globe are drawn only on a page without WebGL.
   /\/js\/fallback\.js/,
   // The notation face (Greek, superscripts, operators: 56 kB) waits for the first notation on
@@ -39,6 +41,9 @@ const PICTURES = ["detector", "beam", "underground", "results"];
 // be seconds after everything else has arrived, and a count closed before then is 400 kB short
 // and passes. The measurement waits for these, and fails if one never comes.
 const GLOBE_FILES = ["globe.gl.min.js", "earth-dark-4096.webp", "countries-borders-110m.json", "land-110m.json"];
+// The fields the build moves out of atlas.json into details.json (one list, in the schema).
+const DETAIL_FIELDS = [...fs.readFileSync(path.join(__dirname, "..", "hepgraph", "atlas", "schema.py"), "utf8")
+  .match(/^DETAIL_FIELDS[^=]*= \(([^)]*)\)/m)[1].matchAll(/'(\w+)'/g)].map((match) => match[1]);
 const FAILED = "This part could not be loaded. Check the connection and try again.";
 
 (async () => {
@@ -178,6 +183,139 @@ const FAILED = "This part could not be loaded. Check the connection and try agai
     assert.equal(await page.locator("#atlas-main.is-map-route").count(), 0);
     assert.equal(await page.locator("#map-view").count(), 0, "the map is not opened over the record");
     assert.equal(await page.locator("#detail-panel h2").isVisible(), true);
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  /** Notes in `window.__early` every read of a moved field from a record that details.json has not
+   * completed yet: such a read finds nothing, and the page would say, or skip, something untrue. */
+  const watchEarlyReads = (context) => context.addInitScript((fields) => {
+    window.__early = [];
+    window.__complete = false;
+    const json = Response.prototype.json;
+    Response.prototype.json = async function read() {
+      const value = await json.call(this);
+      if (!this.url.endsWith("/generated/atlas.json")) return value;
+      for (const [name, table] of Object.entries(value)) {
+        if (name === "maps" || !table || typeof table !== "object") continue;
+        for (const [id, whole] of Object.entries(table)) {
+          for (const field of fields) {
+            if (Object.hasOwn(whole, field)) window.__early.push(`atlas.json still carries ${id} ${field}`);
+            Object.defineProperty(whole, field, {
+              configurable: true,
+              get() {
+                if (!window.__complete) window.__early.push(`${id} ${field} ${new Error().stack.split("\n").slice(2, 4).join(" ")}`);
+                return undefined;
+              },
+              set(given) {
+                window.__complete = true; // the merge is one synchronous step
+                Object.defineProperty(whole, field, { value: given, configurable: true, writable: true, enumerable: true });
+              },
+            });
+          }
+        }
+      }
+      return value;
+    };
+  }, DETAIL_FIELDS);
+
+  await record("the parts of a record: nothing reads one before details.json is there", async () => {
+    assert.ok(DETAIL_FIELDS.length >= 10 && DETAIL_FIELDS.includes("summary"), `${DETAIL_FIELDS}`);
+    // The lists, the filters and the years need none of it: the file is not even asked for. The
+    // search does (which machines and detectors the views' own rows name), and waits for it.
+    const { context, page, errors } = await fresh(null);
+    await watchEarlyReads(context);
+    let asked = 0;
+    page.on("request", (request) => { if (/\/details\.json/.test(request.url())) asked += 1; });
+    await page.goto(`${base}/atlas?y=1995&f_status=active`);
+    await page.locator("#start-card").waitFor({ state: "attached" });
+    for (const mode of ["results", "topic", "docs", "tours"]) {
+      await page.evaluate((name) => import("/atlas/js/state.js").then((state) => state.navigate({ mode: name })), mode);
+      await page.locator("#mode-panel h2").waitFor();
+      await page.waitForFunction(() => !document.querySelector("#mode-panel .loading-note"));
+    }
+    await page.evaluate(() => import("/atlas/js/state.js").then((state) => state.navigate({ mode: null, year: 2012 })));
+    await page.locator("#timeline-bar").waitFor();
+    assert.equal(asked, 0, "none of it needs details.json");
+    await page.locator("#atlas-search").fill("energy frontier");
+    await page.locator(".search-result", { hasText: "frontier" }).first().waitFor();
+    assert.deepEqual(await page.evaluate(() => window.__early.slice(0, 5)), []);
+    assert.equal(asked, 1);
+    assert.deepEqual(errors, []);
+    await context.close();
+
+    // What needs it waits for it, however late it comes: a record, a map, a view, a tour's step.
+    const waits = [
+      ["/atlas/experiment/dune", "#detail-panel .record-card"], ["/atlas/detector/cms", "#detail-panel .record-card"],
+      ["/atlas/facility/cern", "#detail-panel .record-card"], ["/atlas/topic/neutrino-oscillations", "#detail-panel .panel-lede, #detail-panel .plain-question"],
+      ["/atlas/map/fermilab", "#map-view .record-card"], ["/atlas/view/compare/dune,juno", ".view-host table"],
+      ["/atlas/view/detector-scale", ".view-host svg"], ["/atlas/view/energy-frontier", ".view-host svg"],
+      ["/atlas/tour/higgs-hunt?step=1", "#tour-card h2"],
+    ].filter(([address]) => !process.env.HEP_EARLY || address.includes(process.env.HEP_EARLY));
+    for (const [address, drawn] of waits) {
+      const late = await fresh(null);
+      await watchEarlyReads(late.context);
+      await late.page.route(/\/details\.json/, async (route) => {
+        await new Promise((resolve) => { setTimeout(resolve, 2500); });
+        await route.continue();
+      });
+      await late.page.goto(base + address);
+      await late.page.locator(drawn).first().waitFor({ timeout: 90000 });
+      await late.page.waitForFunction(() => window.__complete).catch(() => { throw new Error(`${address} never asked for details.json`); });
+      assert.deepEqual(await late.page.evaluate(() => window.__early.slice(0, 5)), [], address);
+      assert.deepEqual(late.errors, [], address);
+      await late.context.close();
+    }
+  });
+
+  await record("the parts of a record: on a slow connection each place says it is loading", async () => {
+    // Held until each has been seen; an empty stage or panel would read as "nothing here".
+    for (const [address, place, drawn] of [
+      ["/atlas/detector/cms", "#detail-panel .loading-note", "#detail-panel .record-card"],
+      ["/atlas/map/fermilab", ".map-loading .loading-note", "#map-view .record-card"],
+      ["/atlas/view/detector-scale", ".view-host .loading-note", ".view-host svg"],
+    ]) {
+      const { context, page, errors } = await fresh(null);
+      let release;
+      const held = new Promise((resolve) => { release = resolve; });
+      await page.route(/\/details\.json/, async (route) => { await held; await route.continue(); });
+      await page.goto(base + address);
+      await page.locator(place).waitFor();
+      assert.match(await page.locator(place).innerText(), /^Loading/, address);
+      if (address.includes("/map/")) {
+        // Left before it arrives, and come back to: one note, and none over the globe.
+        const go = (entity) => page.evaluate((to) => import("/atlas/js/state.js").then((state) => state.navigate({ entity: to })), entity);
+        await go(null);
+        await page.locator(".map-loading").waitFor({ state: "detached" });
+        await go({ type: "map", slug: "fermilab" });
+        await page.locator(place).waitFor();
+        assert.equal(await page.locator(".map-loading").count(), 1);
+      }
+      release();
+      await page.locator(drawn).first().waitFor({ timeout: 90000 });
+      assert.equal(await page.locator(".map-loading").count(), 0, address);
+      assert.deepEqual(errors, [], address);
+      await context.close();
+    }
+  });
+
+  await record("the parts of a record: blocked, the page says so and never calls them unrecorded", async () => {
+    const { context, page, errors } = await fresh(null);
+    const net = await gate(page, /\/details\.json/);
+    const go = (type, slug) => page.evaluate((entity) => import("/atlas/js/state.js").then((state) => state.navigate({ entity })), { type, slug });
+    await page.goto(`${base}/atlas/detector/cms`);
+    await page.locator("#detail-panel", { hasText: "Could not load this entity" }).waitFor();
+    assert.doesNotMatch(await page.locator("#detail-panel").innerText(), /not recorded/i);
+    await go("view", "detector-scale");
+    await page.locator(".view-error", { hasText: "This view could not be loaded" }).waitFor();
+    await go("map", "fermilab");
+    await page.locator(".map-load-error", { hasText: FAILED }).waitFor();
+    net.blocked = false;
+    await page.getByRole("button", { name: "Try again" }).click();
+    await page.locator("#map-view .record-card").first().waitFor();
+    await go("detector", "cms");
+    await page.locator("#detail-panel .record-card").waitFor();
+    assert.match(await page.locator("#detail-panel .panel-lede").innerText(), /\w+ \w+/);
     assert.deepEqual(errors, []);
     await context.close();
   });

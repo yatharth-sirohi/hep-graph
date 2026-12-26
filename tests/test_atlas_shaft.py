@@ -11,6 +11,8 @@ from pathlib import Path
 
 import pytest
 
+from atlas_records import whole_atlas
+
 from hepgraph.atlas import models, pages
 from hepgraph.atlas.load import load_atlas
 
@@ -65,8 +67,7 @@ def atlas() -> dict:
     from hepgraph.atlas.build import build
 
     built = build(DATA, ROOT / "static" / "atlas" / "generated", check=True)
-    text = built.files["atlas.json"]
-    return json.loads(text)
+    return whole_atlas(built.files)
 
 
 @pytest.fixture(scope="module")

@@ -13,6 +13,8 @@ from pathlib import Path
 
 import pytest
 
+from atlas_records import whole_atlas
+
 from hepgraph.atlas.schema import SPEC_KEY_DIMENSIONS
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -46,7 +48,7 @@ def built(tmp_path_factory) -> dict:
 
     files = build(DATA, ROOT / "static" / "atlas" / "generated", check=True).files
     out = tmp_path_factory.mktemp("bundles")
-    wanted = ("atlas.json", "results.json", "documents.json", "institutions.json", "provenance.json")
+    wanted = ("atlas.json", "details.json", "results.json", "documents.json", "institutions.json", "provenance.json")
     bundles = {}
     for name, content in files.items():
         if name in wanted or name.startswith(("people/", "memberships/")):
@@ -54,6 +56,7 @@ def built(tmp_path_factory) -> dict:
             (out / name).parent.mkdir(parents=True, exist_ok=True)
             (out / name).write_text(text, encoding="utf-8")
             bundles[name] = json.loads(text)
+    bundles["atlas.json"] = whole_atlas(out)
     bundles["dir"] = out
     return bundles
 

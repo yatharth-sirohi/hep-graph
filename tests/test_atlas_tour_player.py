@@ -26,6 +26,8 @@ from pathlib import Path
 
 import pytest
 
+from atlas_records import whole_atlas
+
 ROOT = Path(__file__).resolve().parent.parent
 JS = ROOT / "static" / "atlas" / "js"
 DATA = ROOT / "data" / "atlas"
@@ -38,7 +40,8 @@ def built() -> dict:
     from hepgraph.atlas.build import build
 
     result = build(DATA, ROOT / "static" / "atlas" / "generated", check=True)
-    return {name: json.loads(result.files[name]) for name in ("tours.json", "atlas.json", "search.json", "results.json")}
+    return {"atlas.json": whole_atlas(result.files)} | {
+        name: json.loads(result.files[name]) for name in ("tours.json", "search.json", "results.json")}
 
 
 NODE_SCRIPT = r"""

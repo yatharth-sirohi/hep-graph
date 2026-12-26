@@ -79,6 +79,18 @@ async function openMapSections(page, titles = ["View", "Levels", "Features on th
   }
 }
 
+/** The whole records: atlas.json with the fields of details.json (the build's
+ * `schema.DETAIL_FIELDS`) written back. `details` is null for the fixture tree, which has none. */
+function wholeAtlas(atlas, details) {
+  for (const table of Object.values(atlas)) {
+    for (const [id, record] of Object.entries(table && typeof table === "object" ? table : {})) {
+      if (details && Object.hasOwn(details, id)) Object.assign(record, details[id]);
+    }
+  }
+  return atlas;
+}
+
 module.exports = {
+  wholeAtlas,
   openMenu, openBrowse, clickMenu, clickMode, openStart, openStartMore, openTimelineOptions, openSection, openSections, openMapSections,
 };

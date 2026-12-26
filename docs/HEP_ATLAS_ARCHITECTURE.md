@@ -144,7 +144,9 @@ bodies as served with gzip) is measured by `tests/browser_atlas_first_load.cjs`,
 which holds a ceiling of 2,213,982 bytes and prints every file with
 `HEP_FIRST_LOAD_ALL=1`. On 25 December 2026 it was 1,749,035 bytes in 77 requests
 (2,175,472 in 81 before the work described here). Merged with the other branches the same day it is
-1,773,388 bytes in 79 requests; the table is of the first figure:
+1,773,388 bytes in 79 requests; the table is of the first figure. On 26 December, with
+`details.json` split off, it was 1,595,443 bytes in 79 requests (1,809,688 just before), and
+`atlas.json` was 276,491 of them:
 
 | part | files | bytes |
 | --- | --- | --- |
@@ -168,6 +170,8 @@ What waits, and for what:
   superscript or operator on the page. The symbols the interface draws (× ▶ ⋯ ← → and
   eight more) are `stix-two-math-interface.woff2`, 1,316 bytes
   (`static/atlas/vendor/README.md` says how to add one).
+- `details.json` (197,778) for the first record, view, local map or use of the search box: the parts of the records in
+  `atlas.json` that the first screen does not read (`docs/HEP_ATLAS_BUNDLES.md`).
 - `js/fallback.js` for a page without WebGL, which is the only page that runs it.
 - As before: the local map, the views' drawing code and stylesheets, three.js, the
   export code, `provenance.json`, `sources.json`, `text.json` and the institutions.
@@ -183,13 +187,9 @@ two font ranges and the known files against the ceiling without a browser.
 
 Not done, with what each would save (estimates, as served):
 
-- `atlas.json` is 27% of the first screen and was deliberately left whole. The modules
-  of the first screen read about 30 of its 89 field names. A first-screen slice with only
-  those fields would be about 126 kB, some 330 kB less than the whole file written the same
-  compact way (455 kB; the file as built is 466 kB); moving only the
-  prose and specification fields (`summary`, `key_specs`, `specs`, `technology`,
-  `subsystems`) to the bundle a record panel loads would save about 185 kB. Either
-  changes the loader, every reader of a record and the bundle contract.
+- `atlas.json` still carries fields the first screen does not read (`lineage`, `placements`,
+  `document_ids` and others). Moving one is a line in `schema.DETAIL_FIELDS`, if its readers
+  all wait for `details.json`; each is worth 3 to 10 kB.
 - `js/panels.js` and the eight modules only it imports (about 51 kB) are not run until a record is
   opened, but `app.js` calls into them in many places.
 - `land-110m.json` (27,372) is the flat land drawn until the Earth picture arrives and

@@ -16,9 +16,9 @@ const DETECTORS = read("detectors");
 const SOURCES = read("sources");
 const KEEP = ["value", "unit", "dimension", "display", "approx"];
 const SPEC = {
-  "atlas.json": (atlas) => {
+  "details.json": (details) => {
     for (const record of DETECTORS) {
-      atlas.detectors[record.id].specs = Object.fromEntries(Object.entries(record.specs)
+      (details[record.id] ||= {}).specs = Object.fromEntries(Object.entries(record.specs)
         .map(([key, q]) => [key, Object.fromEntries(KEEP.filter((k) => k in q).map((k) => [k, q[k]]))]));
     }
   },

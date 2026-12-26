@@ -6,13 +6,13 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { chromium, webkit, firefox } = require("playwright");
-const { openMenu } = require("./browser_support/atlas_shell.cjs");
+const { openMenu, wholeAtlas } = require("./browser_support/atlas_shell.cjs");
 
 const base = process.env.HEP_URL || "http://127.0.0.1:8790";
 const SIZES = [["laptop", { width: 1440, height: 900 }], ["phone", { width: 360, height: 780 }]];
 const GENERATED = path.join(__dirname, "..", "static", "atlas", "generated");
 const bundle = (name) => JSON.parse(fs.readFileSync(path.join(GENERATED, `${name}.json`), "utf8"));
-const atlas = bundle("atlas");
+const atlas = wholeAtlas(bundle("atlas"), bundle("details"));
 let axeSource = null;
 try { axeSource = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8"); } catch (error) { /* reported below */ }
 

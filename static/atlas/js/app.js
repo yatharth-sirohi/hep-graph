@@ -182,6 +182,20 @@ function coversGlobe(entity) {
 }
 
 /** Where the map would have been, when its module could not be fetched. */
+/** In the map's place while its code and the records' details are on their way. */
+function showMapLoading() {
+  const box = document.createElement('section');
+  box.className = 'map-view map-loading';
+  box.style.display = 'block';
+  const note = document.createElement('p');
+  note.className = 'loading-note';
+  note.setAttribute('role', 'status');
+  note.style.margin = 'var(--space-4)';
+  note.textContent = 'Loading the local map…';
+  box.appendChild(note);
+  document.getElementById('atlas-main').appendChild(box);
+}
+
 function showMapLoadError(retry, leave) {
   const box = document.createElement('section');
   box.className = 'map-view map-load-error';
@@ -438,8 +452,10 @@ async function main() {
     inputEl: els.searchInput,
     listEl: els.searchResults,
     load: async () => {
-      // The words the search knows beyond those rows, and the glossary it defines from.
-      const beyond = Promise.all([import('./searchwords.js'), loader.getGlossary().catch(() => ({ terms: [] }))]);
+      // The words the search knows beyond those rows, the glossary it defines from, and the
+      // specifications by which the views' own rows below are chosen and worded.
+      const beyond = Promise.all([import('./searchwords.js'), loader.getGlossary().catch(() => ({ terms: [] })),
+        loader.getDetails()]);
       const [rows, results] = await Promise.all([loader.getSearchEntries(), loader.getResults()]);
       const [words, glossary] = await beyond;
       const { entries, hints } = words.searchData({
@@ -710,6 +726,7 @@ async function main() {
 
   async function applyEffective(current) {
     const ticket = ++mapTicket;
+    document.querySelector('.map-loading')?.remove();
     const mapError = document.querySelector('.map-load-error');
     if (mapError) {
       mapError.remove();
@@ -883,13 +900,16 @@ async function main() {
       els.detailPanel.innerHTML = '';
       if (!localmap) {
         let module = null;
+        showMapLoading();
         try {
-          module = await import('./localmap.js');
+          // With the parts of the records its cards show (loader.js, getDetails).
+          [module] = await Promise.all([import('./localmap.js'), loader.getDetails()]);
         } catch (error) {
           window.console.error(error);
         }
         localmap = module || localmap;
         if (ticket !== mapTicket) return;
+        document.querySelector('.map-loading')?.remove();
         if (!localmap) {
           showMapLoadError(() => applyState(state.get()), () => state.navigate({ entity: null }));
           return;

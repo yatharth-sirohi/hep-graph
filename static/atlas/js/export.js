@@ -1368,7 +1368,8 @@ async function sheetData(facilityId) {
   const { atlas } = env;
   const facility = atlas.facilities[facilityId];
   const current = state.get();
-  const [text, provenance, sources] = await Promise.all([
+  const [, text, provenance, sources] = await Promise.all([
+    loader.getDetails(), // not caught: without it the sheet would say a facility has no specifications
     loader.getText().catch(() => ({})), loader.getProvenance().catch(() => ({})), loader.getSources().catch(() => ({ byId: {} })),
   ]);
   const site = atlas.sites[facility.primary_site_id];

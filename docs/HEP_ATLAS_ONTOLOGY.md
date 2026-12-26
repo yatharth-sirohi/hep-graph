@@ -1647,7 +1647,8 @@ types without changing entity files.
 | --- | --- | --- |
 | `manifest.json` | data version (content hash), build date, entity counts, timeline bounds, bundle sizes | first |
 | `atlas.json` | facilities, sites, accelerators, beamlines, experiments (without long text), detectors, collaborations (without memberships), topics, lineage, intervals | first |
-| `text.json` | long text: summaries, physics goals, notes | on first panel open |
+| `details.json` | what the first screen does not read of the records in `atlas.json`: plain summaries, specifications, technology, links | first panel, view, map or search |
+| `text.json` | long text: technical summaries, physics goals, notes | on first panel open |
 | `results.json` | all results | results mode / panel |
 | `documents.json` | all documents | panel |
 | `sources.json` | all sources | "Sources" disclosure |
