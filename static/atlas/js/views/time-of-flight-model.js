@@ -29,18 +29,34 @@
 //
 // How far the published case is from the papers' own numbers. The simple model gives, at each
 // published momentum limit (identified = 3 sigma):
-//   ALICE Run 2, 56 ps, 3.7 m: pi/K 3 GeV/c is 2.72 sigma (model reach 2.86, 5 % low);
+//   ALICE Run 2, 56 ps, 3.7 m: pi/K 3 GeV/c is 2.73 sigma (model reach 2.86, 5 % low);
 //                              K/p 5 GeV/c is 2.78 sigma (model reach 4.81, 4 % low).
 //   ALICE Run 1, 80 ps:        pi/K 2.5 GeV/c is 2.74 sigma (reach 2.39, 4 % low);
 //                              K/p 4 GeV/c is 3.02 sigma (reach 4.01).
-//   STAR, 100 ps, 2.2 m:       pi/K 1.6 GeV/c is 3.13 sigma (reach 1.63, 2 % high);
+//   STAR, 100 ps, 2.2 m:       pi/K 1.6 GeV/c is 3.14 sigma (reach 1.64, 2 % high);
 //                              (pi+K)/p 3.0 GeV/c is 2.52 sigma (reach 2.74, 9 % low).
-// Reasons: the papers do not print the number of sigma behind their limits; "about 3.7 m" is the
-// radius, and tracks at an angle fly further; STAR's limits are in transverse momentum and its
-// resolution is printed as "< ~100 ps"; real analyses use fits, not one cut.
-// One published figure is NOT reproduced: ALICE (arXiv:1402.4476, section 7.5) also says Run 1's
-// TOF gives more than 3 sigma up to 3 GeV/c for pions and kaons in TRANSVERSE momentum, averaged
-// over |eta| < 0.5; this model gives 1.9 sigma for 80 ps at 3 GeV/c. The page lists it.
+// At the default the tool therefore says "2.73, just short of 3" where ALICE says it separates the
+// pair: the page puts ALICE's published limit beside that verdict. Reasons for the gaps: the papers
+// do not print the number of sigma behind their limits; "about 3.7 m" is the radius, and a track of
+// the same TOTAL momentum at an angle flies further (1.13 times at eta = 0.5); real analyses use
+// fits, not one cut. For STAR, whose limits are in TRANSVERSE momentum, an angle works the other way
+// (more total momentum, so less separation), and the 105 ps its runs had gives 1.60 and 2.67 GeV/c:
+// its (pi+K)/p limit stays about 10 % above the model, and the paper gives no criterion to explain it.
+//
+// One published sentence is NOT reproduced: ALICE (arXiv:1402.4476, section 7.5) says Run 1's TOF
+// gives more than 3 sigma up to 3 GeV/c (pi/K) and 5 GeV/c (K/p) in transverse momentum, |eta| < 0.5.
+// This model gives 1.9 sigma at both. Transverse momentum does not explain it (it lowers the model's
+// figure). The paper's own Figure 46 disagrees with the sentence and agrees with the model: read by
+// eye, its TOF curves cross 3 sigma near 2.5 and 4 GeV/c and are near 2 sigma at 3 and 5 GeV/c. The
+// page lists this (facts alice_three_sigma_pt_*, with their notes).
+//
+// Where the simple model stops. Low momentum: the curled path in 0.5 T is longer than the straight
+// one by 0.1 % at 3 GeV/c, 1 % at 1, 6 % at 0.5 and 28 % at 0.3 GeV/c, and below 0.28 (ALICE prints
+// 0.3) the track never arrives; slow kaons and protons also lose speed in the material, or stop. So
+// below about 0.5 GeV/c the times are only a guide. Large separations: beyond about 8 sigma the share
+// "taken for the other kind" is set by tails and wrong matches, not by the bell curve: print "less
+// than 0.01 %", never the tiny computed number. The resolution is measured near 1 GeV/c for pions
+// (Run 1) and is held constant here at every momentum.
 //
 // What the simple model leaves out (the page lists these): the curl of the track in the magnetic
 // field (and so the longer path); tracks at an angle to the beam; the event start time as its own
@@ -225,7 +241,7 @@ export function publishedFor(data, inputs) {
 export function downloadRows(data, rawInputs) {
   const inputs = normaliseInputs(data, rawInputs);
   const r = results(data, inputs);
-  const row = (kind, name, v, unit = '') => ({ kind, name, value: v, unit, source: '', paper: '', quote: '', locator: '' });
+  const row = (kind, name, v, unit = '') => ({ kind, name, value: v, unit, source: '', paper: '', quote: '', locator: '', note: '' });
   const rows = Object.entries(CONTROLS).map(([name, c]) => row('input', c.label,
     name === 'pair' ? PAIRS[inputs.pair].join(' and ') : inputs[name], c.unit));
   r.species.forEach((s, i) => {
@@ -244,7 +260,7 @@ export function downloadRows(data, rawInputs) {
     rows.push({
       kind: 'published', name: key, value: fact.value, unit: fact.unit,
       source: fact.sources.join(' '), paper: fact.sources.map((id) => data.references[id]).join('; '),
-      quote: fact.quote, locator: fact.locator,
+      quote: fact.quote, locator: fact.locator, note: fact.note,
     });
   }
   return rows;

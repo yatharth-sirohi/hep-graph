@@ -2225,7 +2225,8 @@ TOF_FACTS = {
     'alice_path': ('length', ('m',)), 'alice_field': ('magnetic_field', ('T',)),
     'alice_resolution_run1': _TOF_PS, 'alice_resolution_run2': _TOF_PS,
     **{f'alice_reach_{pair}_{run}': _TOF_MOMENTUM for pair in ('pik', 'kp') for run in ('run1', 'run2')},
-    'alice_three_sigma_pt_pik': _TOF_MOMENTUM,
+    'alice_three_sigma_pt_pik': _TOF_MOMENTUM, 'alice_three_sigma_pt_kp': _TOF_MOMENTUM,
+    'alice_curl_pt': _TOF_MOMENTUM,
     'star_path': ('length', ('cm',)), 'star_resolution': _TOF_PS,
     'star_reach_pik': _TOF_MOMENTUM, 'star_reach_kp': _TOF_MOMENTUM,
 }

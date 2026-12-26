@@ -30,6 +30,13 @@ test('every published momentum limit comes out near three standard deviations', 
   }
 });
 
+test('ALICE’s “more than 3 sigma” sentence is not reproduced: the model gives 1.9, as the paper’s Figure 46 does', () => {
+  for (const pair of Object.keys(m.PAIRS)) {
+    const inputs = { ...m.presetInputs(data, 'alice-run1', pair), momentum: data.facts[`alice_three_sigma_pt_${pair}`].value };
+    near(m.separation(data, inputs), pair === 'pik' ? 1.908 : 1.943, 0.001, pair);
+  }
+});
+
 test('the reach is where the separation is three', () => {
   const inputs = m.defaultInputs(data);
   near(m.separation(data, { ...inputs, momentum: m.reachMomentum(data, inputs) }), 3, 1e-9);
@@ -65,6 +72,7 @@ test('decay on the way, and the curl in ALICE’s field', () => {
   near(m.survival(data, 'pion', 0.13957039, 7.8045), Math.exp(-1), 1e-4);
   assert.equal(m.survival(data, 'proton', 0.2, 15), 1);
   near(m.minimumPt(data, 3.7), 0.2773, 1e-4); // 0.299792 * 0.5 T * 1.85 m
+  near(m.minimumPt(data, 3.7) / data.facts.alice_curl_pt.value, 1, 0.1); // ALICE prints 0.3 GeV/c
   const inputs = m.defaultInputs(data);
   assert.equal(m.results(data, { ...inputs, momentum: 0.2 }).reachesLayer, false);
   assert.equal(m.results(data, inputs).reachesLayer, true);
@@ -91,6 +99,7 @@ test('inputs are held to the controls', () => {
       const i = m.presetInputs(data, preset.id, pair);
       assert.deepEqual(m.normaliseInputs(data, i), i);
       assert.deepEqual(m.publishedFor(data, i).map((x) => x.id), [preset.id]);
+      assert.deepEqual(m.publishedFor(data, { ...i, path: 5 }), []);
     }
   }
 });
@@ -102,4 +111,6 @@ test('download the numbers', () => {
   const published = rows.filter((r) => r.kind === 'published');
   assert.equal(published.length, Object.keys(data.facts).length);
   assert.ok(published.every((r) => r.source && r.paper && !r.paper.includes('undefined') && r.quote && r.locator));
+  // The caveats travel with the numbers: STAR's limits are in transverse momentum.
+  assert.match(published.find((r) => r.name === 'star_reach_kp').note, /Transverse momentum/);
 });
