@@ -217,6 +217,13 @@ def test_the_download_has_the_inputs_the_outputs_and_every_published_value(out: 
     assert set(published) == set(FACTS)
     for key, row in published.items():
         assert row["source_id"] in BY_ID and row["quote"] == FACTS[key]["quote"] and row["reference"]
+    # the file says which cross-sections are measured, assumed and predicted
+    for e in ("7", "8", "13", "13p6"):
+        assert ("measured by" in published[f"inel_{e}"]["quantity"]) == (e != "13p6")
+        assert (FACTS[f"inel_{e}"]["confidence"] == "verified") == (e != "13p6")
+        for kind in ("w_lnu", "z_ll", "top", "higgs"):
+            assert published[f"{kind}_{e}"]["quantity"].startswith("Predicted"), (kind, e)
+    assert "not measured" in published["inel_13p6"]["quantity"]
     assert published["atlas_hlt"]["reference"] == "arXiv:2305.16623"
     assert "eprint = {2309.05466}" in out["bib"] and "eprint = {2305.16623}" in out["bib"]
     assert out["bib"].count("@") == len({s for f in FACTS.values() for s in f["sources"]})

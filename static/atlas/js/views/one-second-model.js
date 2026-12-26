@@ -45,6 +45,8 @@ export function published(facts) {
     const k = energyKey(e);
     return [e, {
       inelastic: area(`inel_${k}`),
+      // the 13.6 TeV value is one ATLAS assumed, which its record marks `approximate`
+      inelasticMeasured: facts[`inel_${k}`].confidence === 'verified',
       made: { // cross-sections in cm^2, every decay
         w: area(`w_lnu_${k}`) / branching.w, z: area(`z_ll_${k}`) / branching.z,
         top: area(`top_${k}`), higgs: area(`higgs_${k}`),
@@ -256,9 +258,11 @@ const NAMES = {
   br_w_lnu: 'Share of W bosons decaying to one lepton flavour', br_z_ll: 'Share of Z bosons decaying to one lepton pair',
   higgs_one_per_second: 'Higgs bosons per second at 13 TeV and 2 × 10³⁴, as published',
   run2_luminosity: 'CMS Run 2 data set', higgs_run2: 'Higgs bosons made at CMS in Run 2, as published',
-  ...Object.fromEntries(ENERGIES.flatMap((e) => [['inel', 'Inelastic cross-section'], ['w_lnu', 'W → ℓν cross-section (W+ and W−)'],
-    ['z_ll', 'Z → ℓℓ cross-section'], ['top', 'Top quark pair cross-section'], ['higgs', 'Higgs boson cross-section']]
-    .map(([key, words]) => [`${key}_${energyKey(e)}`, `${words}, ${e} TeV`]))), pileup_highest: 'Pile-up of one Run 3 fill, the highest the page’s sources report', atlas_crossing_rate: 'Bunch crossing rate quoted by ATLAS',
+  ...Object.fromEntries(ENERGIES.flatMap((e) => [['inel', 'Inelastic cross-section measured by ATLAS'], ['w_lnu', 'Predicted W → ℓν cross-section (W+ and W−, one lepton flavour)'],
+    ['z_ll', 'Predicted Z → ℓℓ cross-section (one lepton flavour)'], ['top', 'Predicted top quark pair cross-section'], ['higgs', 'Predicted Higgs boson cross-section']]
+    .map(([key, words]) => [`${key}_${energyKey(e)}`, `${words}, ${e} TeV`]))),
+  inel_13p6: 'Inelastic cross-section assumed by ATLAS for 14 TeV simulations (not measured), used here at 13.6 TeV',
+  pileup_highest: 'Pile-up of one Run 3 fill, the highest the page’s sources report', atlas_crossing_rate: 'Bunch crossing rate quoted by ATLAS',
   atlas_l1: 'ATLAS first-level trigger rate', atlas_hlt: 'ATLAS rate kept (high-level trigger)',
   cms_l1: 'CMS first-level trigger rate', cms_hlt: 'CMS rate kept (high-level trigger)',
   cms_scouting: 'CMS reduced “scouting” events, not counted as kept',
@@ -301,7 +305,7 @@ export function csvRows(p, facts, s, sources) {
     ['window_kept', 'Events kept in the window', w.kept, ''],
     ['slowed', 'Times slower on screen', w.slow, ''],
     ...Object.entries(made(p, s)).flatMap(([key, x]) => [
-      [`cross_section_${key}`, `${MADE[key]}: cross-section, every decay`, x.sigma, 'cm^2'],
+      [`cross_section_${key}`, `${MADE[key]}: predicted cross-section, every decay`, x.sigma, 'cm^2'],
       [`rate_${key}`, `${MADE[key]} per second`, x.rate, 'Hz'],
       [`seconds_between_${key}`, `${MADE[key]}: mean time from one to the next`, x.every, 's'],
       [`window_${key}`, `${MADE[key]} in the window`, w.made[key], ''],

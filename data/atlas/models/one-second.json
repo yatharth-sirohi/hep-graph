@@ -202,7 +202,7 @@
       "display": "55.4 pb",
       "locator": "Methods, on the production of the Higgs boson",
       "note": "Standard Model prediction, all ways of making one, all decays. Higgs boson mass 125.38 GeV.",
-      "quote": "55.4 ± 2.6 pb",
+      "quote": "the total cross section for the production of the SM Higgs boson at s = 13 TeV is 55.4 ± 2.6 pb",
       "sources": [
         "src:cms-higgs-portrait-arxiv-2022"
       ],
@@ -217,7 +217,7 @@
       "display": "59.9 pb",
       "locator": "Section 3.2, on the signal samples",
       "note": "Standard Model prediction, all ways of making one, all decays. Higgs boson mass 125.09 GeV.",
-      "quote": "59.9 ± 2.6 pb",
+      "quote": "SM Higgs boson cross-section at 13.6 TeV is 𝜎( 𝑝 𝑝 → 𝐻)SM = 59.9 ± 2.6 pb",
       "sources": [
         "src:atlas-higgs-13p6-tev-arxiv-2306-11379"
       ],
@@ -232,7 +232,7 @@
       "display": "17.4 pb",
       "locator": "Table 1, 7 TeV column",
       "note": "Standard Model prediction, all ways of making one, all decays. Higgs boson mass 125.09 GeV.",
-      "quote": "Total 17.4 ± 1.6",
+      "quote": "17.4 ± 1.6 22.3 ± 2.0",
       "sources": [
         "src:atlas-cms-higgs-run1-arxiv-1606-02266"
       ],
@@ -247,7 +247,7 @@
       "display": "22.3 pb",
       "locator": "Table 1, Total row, 8 TeV column",
       "note": "Standard Model prediction, all ways of making one, all decays. Higgs boson mass 125.09 GeV.",
-      "quote": "22.3 ± 2.0",
+      "quote": "17.4 ± 1.6 22.3 ± 2.0",
       "sources": [
         "src:atlas-cms-higgs-run1-arxiv-1606-02266"
       ],
@@ -301,13 +301,13 @@
       "verified_at": "2026-12-22"
     },
     "inel_13p6": {
-      "approx": false,
-      "confidence": "verified",
+      "approx": true,
+      "confidence": "approximate",
       "dimension": "cross_section",
       "display": "79.3 mb",
-      "locator": "Section 2, on the radiation simulations",
+      "locator": "End of Section 2.5, on the radiation simulations",
       "note": "An assumed value, not a measurement: ATLAS used it in simulations made for 14 TeV. The page takes it for 13.6 TeV; the 13 TeV measurement is 78.1 ± 2.9 mb.",
-      "quote": "inelastic cross section of 79.3 mb",
+      "quote": "normalised assuming an inelastic cross section of 79.3 mb",
       "sources": [
         "src:atlas-run3-detector-paper-2024"
       ],
@@ -472,7 +472,7 @@
       "display": "832 pb",
       "locator": "Section 1",
       "note": "Standard Model prediction, all decays, for a top quark mass of 172.5 GeV. Single top quarks are not included.",
-      "quote": "reference value of 832",
+      "quote": "a reference value of 832+40",
       "sources": [
         "src:atlas-ttbar-13-tev-arxiv-1606-02699"
       ],
@@ -487,7 +487,7 @@
       "display": "924 pb",
       "locator": "Section 4, predicted tt̄ cross section",
       "note": "Standard Model prediction, all decays, for a top quark mass of 172.5 GeV. Single top quarks are not included.",
-      "quote": "924+32",
+      "quote": "924+32 −40 pb, including all",
       "sources": [
         "src:atlas-ttbar-13p6-tev-arxiv-2308-09529"
       ],
@@ -502,7 +502,7 @@
       "display": "177.3 pb",
       "locator": "Section 3, predicted tt̄ cross sections",
       "note": "Standard Model prediction, all decays, for a top quark mass of 172.5 GeV. Single top quarks are not included.",
-      "quote": "177.3",
+      "quote": "the predicted cross sections are: √ 4.7 σtt = 177.3+ at s = 7 TeV",
       "sources": [
         "src:cms-ttbar-7-8-tev-arxiv-1603-02303"
       ],
@@ -517,7 +517,7 @@
       "display": "252.9 pb",
       "locator": "Section 3, predicted tt̄ cross sections",
       "note": "Standard Model prediction, all decays, for a top quark mass of 172.5 GeV. Single top quarks are not included.",
-      "quote": "252.9",
+      "quote": "σtt = 252.9+ at s = 8 TeV",
       "sources": [
         "src:cms-ttbar-7-8-tev-arxiv-1603-02303"
       ],
@@ -546,8 +546,8 @@
       "dimension": "cross_section",
       "display": "20070 pb",
       "locator": "Table 13, W → ℓν row, NNPDF3.1 column (in pb)",
-      "note": "Standard Model prediction for one lepton flavour (cross-section times the fraction of decays).",
-      "quote": "20070",
+      "note": "Standard Model prediction for one lepton flavour (cross-section times the fraction of decays). The quote is the whole column as the text copy prints it, uncertainties out of line: W+, W−, W, Z.",
+      "quote": "NNPDF3.1 100 11540+ −130 +69 8526−97 170 20070+ −230 +15 1940−21",
       "sources": [
         "src:cms-wz-13-tev-arxiv-2408-03744"
       ],
@@ -606,8 +606,8 @@
       "dimension": "cross_section",
       "display": "1940 pb",
       "locator": "Table 13, Z → ℓℓ row, NNPDF3.1 column (in pb)",
-      "note": "Standard Model prediction for one lepton flavour (cross-section times the fraction of decays). Lepton pairs with a mass of 60 to 120 GeV, photon exchange included.",
-      "quote": "1940",
+      "note": "Standard Model prediction for one lepton flavour (cross-section times the fraction of decays). Lepton pairs with a mass of 60 to 120 GeV, photon exchange included. The quote is the whole column as the text copy prints it, uncertainties out of line: W+, W−, W, Z.",
+      "quote": "NNPDF3.1 100 11540+ −130 +69 8526−97 170 20070+ −230 +15 1940−21",
       "sources": [
         "src:cms-wz-13-tev-arxiv-2408-03744"
       ],

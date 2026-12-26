@@ -60,6 +60,7 @@ const ROUTE = '/atlas/view/one-second';
     assert.match(await page.locator('#os-check').innerText(), /11,245\. Published: 11 245 turns per second/);
     assert.match(await page.locator('#os-fig-live').textContent(), /one second here = 11,1\d\d real ns/);
     assert.equal(await param(page, 'os2'), null);
+    assert.match(await page.locator('#os-pileup-note').innerText(), /79\.3 mb, is one ATLAS assumed for 14 TeV simulations, not a measurement/);
     // CMS's scouting data is six times what is counted as kept: the page has to say it is left out.
     assert.match(await page.locator('.os-left').innerText(), /CMS also stores about 30 kHz of “scouting” events/);
   });
@@ -98,7 +99,9 @@ const ROUTE = '/atlas/view/one-second';
     assert.equal(await page.locator('#os-bunches').inputValue(), '1200');
     assert.equal(await page.locator('#os-lumi').inputValue(), '40');
     assert.equal(await page.locator('#os-energy').inputValue(), '13');
-    assert.match(await page.locator('#os-made').innerText(), /Cross-section at 13 TeV/);
+    assert.match(await page.locator('#os-made').innerText(), /Predicted cross-section at 13 TeV/);
+    // measured at 13 TeV, assumed at the page's own 13.6 TeV: the page says which
+    assert.match(await page.locator('#os-pileup-note').innerText(), /78\.1 mb, is measured by ATLAS/);
     assert.equal(await page.locator('#os-stop-kept').getAttribute('aria-pressed'), 'true');
     assert.ok(Math.abs(await value(page, 'kept') - 1) < 1e-9);
     // The whole second is one column of the table, not a second one called "Your window".

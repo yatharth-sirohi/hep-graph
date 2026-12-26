@@ -367,7 +367,7 @@ export async function mount(ctx) {
   function drawMade() {
     const w = inWindow(p, now);
     const r = rates(p, now);
-    madeHead.replaceChildren(h('tr', {}, ['Made', `Cross-section at ${now.energy} TeV`, 'A second', 'One every', `In the ${fmtTime(w.seconds)} on screen`]
+    madeHead.replaceChildren(h('tr', {}, ['Made', `Predicted cross-section at ${now.energy} TeV`, 'A second', 'One every', `In the ${fmtTime(w.seconds)} on screen`]
       .map((label) => h('th', { scope: 'col' }, label))));
     madeBody.replaceChildren(...Object.entries(made(p, now)).map(([key, x]) => h('tr', {}, [
       h('th', { scope: 'row' }, MADE[key]),
@@ -378,7 +378,8 @@ export async function mount(ctx) {
     ])));
     madeNote.textContent = `Pile-up: ${fmt(r.pileup)} collisions per crossing = ${now.lumi} \u00d7 10\u00b3\u2074 per cm\u00b2 per second `
       + `\u00d7 ${fmt(p.energies[now.energy].inelastic / 1e-27)} mb \u00f7 ${fmt(r.crossing)} crossings a second. `
-      + 'Cross-sections are Standard Model predictions; W and Z include every decay; top counts pairs, not single tops.';
+      + `The inelastic cross-section, ${fmt(p.energies[now.energy].inelastic / 1e-27)} mb, is ${p.energies[now.energy].inelasticMeasured ? 'measured by ATLAS' : 'one ATLAS assumed for 14 TeV simulations, not a measurement'}. `
+      + 'The W, Z, top and Higgs cross-sections are Standard Model predictions; W and Z include every decay; top counts pairs, not single tops.';
   }
 
   // ------------------------------------------------------------------ the table and the check
@@ -448,8 +449,9 @@ export async function mount(ctx) {
       'Every bunch is taken to meet a bunch of the other beam at the experiment. In a real filling scheme somewhat fewer do.',
       'The bunches, their protons and the pile-up fall during a fill. The values here are round or start-of-fill ones.',
       'The luminosity is taken as constant. It is set separately from the bunches and protons, not worked out from them.',
-      'The cross-sections are predictions, shown without their uncertainties (typically a few per cent). The energies offered are those with a published prediction here; nothing is interpolated.',
-      'The inelastic cross-section at 13.6 TeV is an assumed value, not a measurement.',
+      'The W, Z, top and Higgs cross-sections are predictions, shown without their uncertainties (from about 1% for W and Z at 13 TeV to 9% for the Higgs at 7 TeV). The energies offered are those with a published prediction here; nothing is interpolated.',
+      'The Z figure counts lepton pairs with a mass of 60 to 120 GeV, so it includes some made through a photon instead of a Z.',
+      'The inelastic cross-section at 13.6 TeV is a value ATLAS assumed in simulations made for 14 TeV, not a measurement. At 7, 8 and 13 TeV it is measured.',
       'Making a particle is not seeing it: most W, Z, top and Higgs decays are lost in other collisions or never pass the trigger.',
       'The trigger rates are typical ones for Run 3 and do not change with your bunches, luminosity or energy. CMS\u2019s figure counts all full events written out, some of them processed only later.',
       `CMS also stores ${data.facts.cms_scouting.display} of \u201cscouting\u201d events, not counted here as kept: only what the trigger itself reconstructed is saved, not the raw data.`,
