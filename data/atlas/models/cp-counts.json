@@ -1214,6 +1214,36 @@
       "unit": "",
       "value": 0.561,
       "verified_at": "2026-12-22"
+    },
+    "t2k_systematic_antinu": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "5.9%",
+      "locator": "arXiv:2303.03222, Table 10, row 1Re, antineutrino mode, \"Total (%)\", after (before) the fit to near-detector data",
+      "note": "Shown in the list of what the page leaves out; not used in the arithmetic.",
+      "quote": "5.9 (12.7)",
+      "sources": [
+        "src:plots-t2k-2023"
+      ],
+      "unit": "%",
+      "value": 5.9,
+      "verified_at": "2026-12-22"
+    },
+    "t2k_systematic_nu": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "4.7%",
+      "locator": "arXiv:2303.03222, Table 10, row 1Re, neutrino mode, \"Total (%)\", after (before) the fit to near-detector data",
+      "note": "Shown in the list of what the page leaves out; not used in the arithmetic.",
+      "quote": "4.7 (13.8)",
+      "sources": [
+        "src:plots-t2k-2023"
+      ],
+      "unit": "%",
+      "value": 4.7,
+      "verified_at": "2026-12-22"
     }
   },
   "references": {

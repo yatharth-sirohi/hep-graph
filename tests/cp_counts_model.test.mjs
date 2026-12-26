@@ -224,3 +224,61 @@ test('observed counts carry sqrt(N); both experiments together share one phase',
   }
   near(M.separation(data, START).ordering.both, 9 / low, 1e-3, 'joint');
 });
+
+// An exact three-flavour calculation, written apart from the model: exp(-iHL) by Taylor series.
+function exactAppearance(p, anti) {
+  const mul = (a, b) => a.map((_, i) => b[0].map((__, j) => a[i].reduce(([r, m], [x, y], k) =>
+    [r + x * b[k][j][0] - y * b[k][j][1], m + x * b[k][j][1] + y * b[k][j][0]], [0, 0])));
+  const sign = anti ? -1 : 1;
+  const [s12, s13, s23] = [p.sin2Theta12, p.sin2Theta13, p.sin2Theta23].map(Math.sqrt);
+  const [c12, c13, c23] = [p.sin2Theta12, p.sin2Theta13, p.sin2Theta23].map((v) => Math.sqrt(1 - v));
+  const d = sign * p.deltaDeg * Math.PI / 180;
+  const [c, s] = [Math.cos(d), Math.sin(d)];
+  const U = [[[c12 * c13, 0], [s12 * c13, 0], [s13 * c, -s13 * s]],
+    [[-s12 * c23 - c12 * s23 * s13 * c, -c12 * s23 * s13 * s], [c12 * c23 - s12 * s23 * s13 * c, -s12 * s23 * s13 * s], [s23 * c13, 0]],
+    [[s12 * s23 - c12 * c23 * s13 * c, -c12 * c23 * s13 * s], [-c12 * s23 - s12 * c23 * s13 * c, -s12 * c23 * s13 * s], [c23 * c13, 0]]];
+  // Phases over the whole path: 2 x 1.26693 dm2 L / E, and the potential x L / (hbar c).
+  const mass = [0, p.dm21, p.dm31].map((v) => 2 * PHASE * v * p.baselineKm / p.energyGeV);
+  const matter = sign * V(p.density) * p.baselineKm * 1000 / 1.973269804e-7;
+  const N = 256;
+  const step = U.map((a, i) => U.map((b, j) => {                  // -i H L / N
+    let [r, m] = [i === 0 && j === 0 ? matter : 0, 0];
+    for (let k = 0; k < 3; k += 1) {
+      r += mass[k] * (a[k][0] * b[k][0] + a[k][1] * b[k][1]);
+      m += mass[k] * (a[k][1] * b[k][0] - a[k][0] * b[k][1]);
+    }
+    return [m / N, -r / N];
+  }));
+  const one = [0, 1, 2].map((i) => [0, 1, 2].map((j) => [i === j ? 1 : 0, 0]));
+  let [sum, term] = [one, one];
+  for (let k = 1; k <= 10; k += 1) {
+    term = mul(term, step).map((row) => row.map(([r, m]) => [r / k, m / k]));
+    sum = sum.map((row, i) => row.map(([r, m], j) => [r + term[i][j][0], m + term[i][j][1]]));
+  }
+  for (let n = 1; n < N; n *= 2) sum = mul(sum, sum);
+  return sum[0][1][0] ** 2 + sum[0][1][1] ** 2;                   // muon to electron
+}
+
+test('against an exact calculation: within what the page says, over the controls', () => {
+  for (const [x, own, dense] of [['t2k', 0.02, 0.03], ['nova', 0.03, 0.04]]) {
+    for (const [density, limit] of [[f(`${x}_density`), own], [5, dense]]) {
+      let worst = 0;
+      for (const ordering of M.ORDERINGS) for (const s23 of [0.35, 0.49, 0.561, 0.65]) for (let delta = -180; delta < 180; delta += 15) {
+        const dm21 = f(`${x}_dm2_21`) * 1e-5;
+        const dm31 = x === 't2k' ? (ordering === 'no' ? f('t2k_dm2_32_no') * 1e-3 + dm21 : -f('t2k_dm2_31_io_abs') * 1e-3)
+          : f(`nova_${ordering}_${s23 < 0.5 ? 'lo' : 'uo'}_dm2_32`) * 1e-3 + dm21;
+        const p = { baselineKm: f(`${x}_baseline`), energyGeV: f(`${x}_energy`), density, sin2Theta23: s23, deltaDeg: delta, dm21, dm31,
+          sin2Theta12: f(`${x}_sin2_theta12`), sin2Theta13: x === 't2k' ? 0.0218 : 0.021 };
+        const model = M.probabilities(data, x, { ...START, ordering, delta, sin2Theta23: s23, density });
+        for (const mode of M.MODES) worst = Math.max(worst, Math.abs(model[mode] / exactAppearance(p, mode === 'antinu') - 1));
+      }
+      assert.ok(worst < limit && worst > limit / 4, `${x} at ${density} g/cm3: ${worst}, said to be within ${limit}`);
+    }
+  }
+});
+
+test('the download says so when the point conserves CP', () => {
+  const said = (delta) => M.downloadRows(data, { delta }).filter((r) => r.name.startsWith('Exposure to separate from CP')).map((r) => r.value);
+  assert.deepEqual(said(180), Array(3).fill('none: this point conserves CP'));
+  assert.ok(said(-90).every((v) => typeof v === 'number'));
+});

@@ -17,7 +17,6 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 const W = 360; const H = 320; const LEFT = 48; const RIGHT = 12; const TOP = 30; const BOTTOM = 46;
 const CSV_HEADER = ['kind', 'name', 'value', 'unit', 'source_id', 'reference', 'quote', 'locator'];
 const ORDER_WORDS = { no: 'normal ordering', io: 'inverted ordering' };
-const BADGE = 'One energy per experiment (T2K 0.6, NOvA 1.8 GeV), scaled to the experiment\u2019s own prediction. Not a simulation of its spectrum.';
 
 function element(ns, tag, attrs, children) {
   const el = ns ? document.createElementNS(ns, tag) : document.createElement(tag);
@@ -95,6 +94,7 @@ export async function mount(ctx) {
     return src?.url ? h('a', { href: src.url, target: '_blank', rel: 'noopener noreferrer' }, words || src.title) : (words || id);
   };
   const cases = presets(data);
+  const BADGE = `One energy per experiment (T2K ${value('t2k_energy')}, NOvA ${value('nova_energy')} GeV), scaled to the experiment\u2019s own prediction. Not a simulation of its spectrum.`;
   let view = ctx.cpCounts ?? null;
   let address = JSON.stringify(view);
   let now = normaliseInputs(view || {});
@@ -416,10 +416,10 @@ export async function mount(ctx) {
   // ------------------------------------------------------------------ the method, and what is left out
   const method = h('section', { class: 'cp-method', 'aria-labelledby': 'cp-method-head' }, [
     h('h3', { id: 'cp-method-head' }, 'The method'),
-    h('p', {}, ['The chance that a muon neutrino arrives as an electron neutrino: P = sin\u00b2\u03b8\u2082\u2083 sin\u00b22\u03b8\u2081\u2083 sin\u00b2((1\u2212A)\u0394)/(1\u2212A)\u00b2 + \u03b1 J cos(\u03b4+\u0394) [sin A\u0394/A] [sin(1\u2212A)\u0394/(1\u2212A)] + a small term in \u03b1\u00b2, with \u0394 = \u0394m\u00b2\u2083\u2081L/4E, \u03b1 = \u0394m\u00b2\u2082\u2081/\u0394m\u00b2\u2083\u2081, A the push of the rock\u2019s electrons (it changes sign with the ordering) and J the product of the mixing angles. For antineutrinos \u03b4 and A change sign. ',
+    h('p', {}, ['The chance that a muon neutrino arrives as an electron neutrino: P = sin\u00b2\u03b8\u2082\u2083 sin\u00b22\u03b8\u2081\u2083 sin\u00b2((1\u2212A)\u0394)/(1\u2212A)\u00b2 + \u03b1 J cos(\u03b4+\u0394) [sin A\u0394/A] [sin(1\u2212A)\u0394/(1\u2212A)] + \u03b1\u00b2 cos\u00b2\u03b8\u2082\u2083 sin\u00b22\u03b8\u2081\u2082 [sin A\u0394/A]\u00b2, with \u0394 = \u0394m\u00b2\u2083\u2081L/4E, \u03b1 = \u0394m\u00b2\u2082\u2081/\u0394m\u00b2\u2083\u2081, J = sin2\u03b8\u2081\u2082 sin2\u03b8\u2082\u2083 sin2\u03b8\u2081\u2083 cos\u03b8\u2081\u2083 and A = 2\u221a2 G', h('sub', {}, 'F'), ' n\u2091 E/\u0394m\u00b2\u2083\u2081, the push of the rock\u2019s electrons (n\u2091 of them per volume), which changes sign with the ordering. For antineutrinos \u03b4 and A change sign. ',
       link(fact('t2k_predicted_nu_m90').sources[0], 'T2K 2023, Eq. 1'), '.']),
     h('p', {}, 'Events = exposure \u00d7 (background + right-sign signal \u00d7 P/P\u2080 + wrong-sign signal \u00d7 P\u0305/P\u0305\u2080): each experiment\u2019s own predicted numbers, scaled by how the probability changes from the point where it computed them.'),
-    h('p', { class: 'cp-small' }, 'Against an exact three-flavour calculation in rock of constant density, this formula is within 2% (T2K) and 3% (NOvA) at the papers\u2019 densities, and within 3% and 4% at 5 g/cm\u00b3. The counts are less certain than that away from the published points, because one energy stands for the whole spectrum.'),
+    h('p', { class: 'cp-small' }, 'Checked by HEP Atlas against its own exact three-flavour calculation in rock of constant density, this formula is within 2% (T2K) and 3% (NOvA) at the papers\u2019 densities, and within 3% and 4% at 5 g/cm\u00b3. The counts are less certain than that away from the published points, because one energy stands for the whole spectrum.'),
   ]);
   const compared = publishedComparison(data);
   const worst = (mode) => (Math.ceil(10 * Math.max(...compared.filter((c) => c.mode === mode).map((c) => Math.abs(c.difference)))) / 10).toFixed(1); // rounded up: "within"
@@ -429,7 +429,7 @@ export async function mount(ctx) {
     h('ul', {}, [
       'The energy spectrum and its shape, which carries information on cos \u03b4.',
       'Detection efficiency.',
-      'Systematic uncertainties: T2K quotes 4.7% and 5.9% for these two samples (2023 paper, Table 10).',
+      `Systematic uncertainties: T2K quotes ${fact('t2k_systematic_nu').display} and ${fact('t2k_systematic_antinu').display} for these two samples (2023 paper, Table 10).`,
       'The small oscillation of the beam\u2019s own \u03bd\u2091 and of other backgrounds, which are held fixed.',
       'T2K\u2019s sample with a ring and a decay electron.',
       'NOvA\u2019s bins in purity and energy.',

@@ -2240,6 +2240,7 @@ def _cp_facts() -> dict:
                 **{f't2k_2021_sin2_theta{angle}': number for angle in (12, 13, 23)}})
     for mode in _CP_MODES:
         out[f't2k_pot_2021_{mode}'] = pot
+        out[f't2k_systematic_{mode}'] = ('fraction', ('%',))
         for part in ('numu_cc', 'nue_cc', 'nc', 'mu_to_e', 'mubar_to_ebar'):
             out[f't2k_{mode}_{part}'] = count
         for phase in _CP_PHASES:

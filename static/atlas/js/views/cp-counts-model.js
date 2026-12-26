@@ -52,7 +52,7 @@
 //
 // Where the simple model stops. Against an exact three-flavour calculation in constant density,
 // the formula below is within 2 % (T2K) and 3 % (NOvA) at the papers' densities, and within 3 %
-// and 4 % at 5 g/cm^3, over the whole range of the other controls. The counts are less certain
+// and 4 % at 5 g/cm^3, over the whole range of the other controls (a Node test does that calculation). The counts are less certain
 // than that away from the published points, because one energy stands for the spectrum.
 // NOvA prints a different dm2_32 for each octant, so its counts step slightly at sin^2 theta23 = 0.5.
 //
@@ -341,13 +341,14 @@ export function downloadRows(data, rawInputs) {
     }
   }
   for (const at of publishedComparison(data)) {
-    rows.push(row('output', `Published case, T2K Table 9 at phase ${at.delta}, ${at.mode}: model minus paper`, at.difference, 'events'));
+    rows.push(row('output', `Published case, T2K Table 9 at phase ${at.delta}, ${at.mode}: model minus paper`, Number(at.difference.toFixed(6)), 'events'));
   }
   const s = separation(data, inputs);
+  const conserving = [0, 180, -180].includes(inputs.delta);
   for (const [what, label] of [['cp', 'CP conservation'], ['ordering', 'the other ordering']]) {
     for (const [x, factor] of Object.entries(s[what])) {
       rows.push(row('output', `Exposure to separate from ${label} at ${s.sigmas} sigma, ${EXPERIMENT_NAMES[x] ?? 'both'}`,
-        factor ?? `more than ${MAX_EXPOSURE_NEEDED}`, '× published'));
+        what === 'cp' && conserving ? 'none: this point conserves CP' : factor ?? `more than ${MAX_EXPOSURE_NEEDED}`, '× published'));
     }
   }
   for (const [key, fact] of Object.entries(data.facts)) {
