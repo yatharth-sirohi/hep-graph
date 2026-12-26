@@ -2654,7 +2654,7 @@ def _is_decay(record: dict) -> bool:
     return record.get('type') == 'decay_facts'
 
 
-def _printed(reader: _Reader, node: Any, tokens: tuple) -> None:
+def _decay_printed(reader: _Reader, node: Any, tokens: tuple) -> None:
     """A node with `printed` holds the number as the source prints it: it is in the quote,
     and `value` is that number times 10^`exp10`."""
     if not isinstance(node, dict) or 'printed' not in node:
@@ -2703,7 +2703,7 @@ def _decay(record: dict) -> _Reader:
         for key, (dimension, units) in _DECAY_QUANTITIES.items():
             if key in row:
                 reader.value(row[key], (*tokens, key), dimension, units)
-                _printed(reader, row[key], (*tokens, key))
+                _decay_printed(reader, row[key], (*tokens, key))
     for table, key, dimension, units in (('decays', 'momentum', 'momentum', ('MeV/c',)),
                                          ('searches', 'limit', 'fraction', ('',))):
         for n, row in enumerate(record[table]):
@@ -2713,7 +2713,7 @@ def _decay(record: dict) -> _Reader:
                 reader.error('model-type', tokens, 'a decay needs a known `parent` and known `daughters`')
                 continue
             reader.value(row.get(key), (*tokens, key), dimension, units)
-            _printed(reader, row[key], (*tokens, key))
+            _decay_printed(reader, row[key], (*tokens, key))
     published = record['published']
     reader.value(published.get('momentum'), ('published', 'momentum'), 'momentum', ('MeV/c',))
     reader.value(published.get('flight'), ('published', 'flight'), 'length', ('cm',))
@@ -3376,7 +3376,7 @@ def _is_near_far(record: dict) -> bool:
     return record.get('type') == 'near_far_facts'
 
 
-def _quoted(quote: str) -> set[float]:
+def _near_far_quoted(quote: str) -> set[float]:
     """Every number a quote prints; `-3.690(-1)` is -0.3690."""
     out = set()
     for number, power in _PRINTED.findall(_text(quote).replace('−', '-')):
@@ -3404,7 +3404,7 @@ def _near_far(record: dict) -> _Reader:
         return reader
 
     def printed(node, tokens, values):
-        missing = [v for v in values if not (_number(v) and float(v) in _quoted(node.get('quote')))]
+        missing = [v for v in values if not (_number(v) and float(v) in _near_far_quoted(node.get('quote')))]
         if missing:
             reader.error('model-quote', tokens, f'the quote does not print {", ".join(map(repr, missing))}')
 
@@ -3472,7 +3472,7 @@ def _is_z_peak(record: dict) -> bool:
     return record.get('type') == 'z_peak_facts'
 
 
-def _quoted(value: float, quote: Any) -> bool:
+def _z_peak_quoted(value: float, quote: Any) -> bool:
     """The number (or, for a small fraction, its mantissa `x 10^-3`) is one of the quote's
     numbers, whole: 41.5 does not stand in `41.540`. Digits may be printed in groups of three."""
     printed = {float(''.join(n.split())) for n in
@@ -3519,9 +3519,9 @@ def _z_peak(record: dict) -> _Reader:
         value = reader.value(node, tokens, dimension, units, position=position)
         if value is None:
             return
-        if not _quoted(value, node.get('quote')):
+        if not _z_peak_quoted(value, node.get('quote')):
             reader.error('model-quote', tokens, f'the quote does not print the value {value!r}')
-        if 'error' in node and not (_number(node['error']) and node['error'] > 0 and _quoted(node['error'], node.get('quote'))):
+        if 'error' in node and not (_number(node['error']) and node['error'] > 0 and _z_peak_quoted(node['error'], node.get('quote'))):
             reader.error('model-quote', (*tokens, 'error'), 'an `error` is positive and printed in the quote')
 
     for key, (dimension, units) in Z_PEAK_FACTS.items():
@@ -3529,7 +3529,7 @@ def _z_peak(record: dict) -> _Reader:
     hbar = facts['hbar_c_squared']
     if reader.cited(hbar, ('facts', 'hbar_c_squared')) and not (
             hbar.get('unit') == 'GeV^2 mbarn' and _number(hbar.get('value'))
-            and _quoted(hbar['value'], hbar.get('quote'))):
+            and _z_peak_quoted(hbar['value'], hbar.get('quote'))):
         reader.error('model-dimension', ('facts', 'hbar_c_squared'), '(hbar c)^2 is in GeV^2 mbarn, as quoted')
     for key, node in formulae.items():
         reader.cited(node, ('formulae', key))
@@ -3557,14 +3557,14 @@ def _z_peak(record: dict) -> _Reader:
                            for i, row in enumerate(table)) or not _positive_definite(table):
             reader.error('model-type', (*tokens, 'correlations'), 'the lower triangle of a positive definite '
                          'correlation matrix in the order ' + ', '.join(Z_PEAK_ORDER))
-        elif not all(_quoted(r, matrix['quote']) for row in table for r in row[:-1]):
+        elif not all(_z_peak_quoted(r, matrix['quote']) for row in table for r in row[:-1]):
             reader.error('model-quote', (*tokens, 'correlations'), 'every correlation is printed in the quote')
     for n, point in enumerate(rows):
         tokens = ('points', 'rows', n)
         if not reader.cited(point, tokens):
             continue
         numbers = [point.get(k) for k in ('energy', 'sigma', 'error')]
-        if not all(_number(v) and v > 0 for v in numbers) or not all(_quoted(v, point['quote']) for v in numbers):
+        if not all(_number(v) and v > 0 for v in numbers) or not all(_z_peak_quoted(v, point['quote']) for v in numbers):
             reader.error('model-quote', tokens, 'a point needs `energy`, `sigma` and `error`, positive and in its quote')
     return reader
 
@@ -3596,7 +3596,7 @@ def _copied(reader: _Reader, node: dict, tokens: tuple, measurements: dict) -> N
                      f'{node.get("measurement")!r}')
 
 
-def _printed(reader: _Reader, node: dict, tokens: tuple, limits: dict) -> None:
+def _half_life_printed(reader: _Reader, node: dict, tokens: tuple, limits: dict) -> None:
     """A paper's own result: its numbers stand in its quotes, and its half-life is the plotted limit."""
     printed = {float(t) for t in re.findall(r'\d+(?:\.\d+)?', f'{_text(node.get("quote"))} '
                                             f'{_text(node.get("result_quote"))}')}
@@ -3682,7 +3682,7 @@ def _half_life(record: dict, measurements: dict) -> _Reader:
     for key in _COMPARISONS:
         node, at = comparisons[key], ('comparisons', key)
         if reader.cited(node, at):
-            _printed(reader, node, at, limits)
+            _half_life_printed(reader, node, at, limits)
     for key in _PROBES:
         at = ('other_probes', key)
         if reader.value(probes[key], at, 'energy', ('eV',)) is not None:
@@ -3718,7 +3718,7 @@ _WIGGLE_SUBSET = {'field_index': (_F, ''), 'positrons': (_N, ''), 'offset': ('le
                   'width': ('length', 'mm')}
 
 
-def _printed(value: float, quote: str) -> bool:
+def _wiggle_printed(value: float, quote: str) -> bool:
     """True when a number of `quote` has the value's digits (the power of ten is the unit's)."""
     def digits(x):
         return f'{float(x):.9e}'.split('e')[0]
@@ -3756,7 +3756,7 @@ def _wiggle(record: dict) -> _Reader:
                                                  and node.get('unit') == unit and _text(node.get('display'))):
             reader.error('model-dimension', tokens, f'needs a positive `value`, `unit` {unit!r} and `display`')
         if isinstance(node, dict) and _number(node.get('value')) and _text(node.get('quote')) \
-                and not _printed(node['value'], node['quote']):
+                and not _wiggle_printed(node['value'], node['quote']):
             reader.error('model-quote', tokens, f'the quote does not print {node["value"]!r}')
 
     for group, keys in _WIGGLE_GROUPS.items():
@@ -3841,7 +3841,7 @@ def _is_counts(record: dict) -> bool:
     return record.get('type') == 'count_facts'
 
 
-def _printed(node: dict) -> bool:
+def _counts_printed(node: dict) -> bool:
     """`as_written` is in the quote and is the value, as it stands or times a power of ten that the
     quote prints ("10−11", or a percentage); "no events" is zero."""
     written, value = str(node.get('as_written')), node['value']
@@ -3894,7 +3894,7 @@ def _counts(record: dict, atlas) -> _Reader:
             reader.error('model-dimension', tokens, f'value {value!r} is not a number of zero or more')
         elif not (_text(node.get('display')) and isinstance(node.get('unit'), str)):
             reader.error('model-dimension', tokens, 'needs `display` and `unit`')
-        elif not _printed(node):
+        elif not _counts_printed(node):
             reader.error('model-quote', tokens, f'the quote does not print {value!r} as '
                          f'{node.get("as_written")!r}')
         else:
@@ -3975,14 +3975,14 @@ def _counts(record: dict, atlas) -> _Reader:
 # ---------------------------------------------------------------------------
 
 FLAVOUR_SLUG = 'flavour-reach'
-_PURE = ('fraction', ('',))
+_FLAVOUR_PURE = ('fraction', ('',))
 FLAVOUR_FACTS = {
-    'fermi_constant': ('fermi_constant', ('GeV^-2',)), 'alpha': _PURE,
+    'fermi_constant': ('fermi_constant', ('GeV^-2',)), 'alpha': _FLAVOUR_PURE,
     'electron_mass': ('mass_energy', ('MeV/c^2',)), 'muon_mass': ('mass_energy', ('MeV/c^2',)),
     'reduced_planck': ('reduced_planck', ('MeV s',)),
     **dict.fromkeys(('eg_coefficient', 'eee_c24_coefficient', 'eee_c34_coefficient', 'eee_photon_coefficient',
                      'eee_log_offset', 'eee_c7_coefficient', 'eee_c9_coefficient', 'conv_coefficient',
-                     'quarks_u_in_proton', 'quarks_d_in_proton'), _PURE),
+                     'quarks_u_in_proton', 'quarks_d_in_proton'), _FLAVOUR_PURE),
 }
 FLAVOUR_CHANNELS = ('eg', 'eee', 'conv')
 FLAVOUR_KINDS = ('limit90', 'design90', 'ses')
@@ -4018,7 +4018,7 @@ def _flavour(record: dict) -> _Reader:
         if not _text(row.get('id')) or not _text(row.get('name')):
             reader.error('model-type', ('nuclei', n), 'a nucleus needs `id` and `name`')
         for key in ('d', 'vp', 'vn'):
-            reader.value(row.get(key), ('nuclei', n, key), *_PURE)
+            reader.value(row.get(key), ('nuclei', n, key), *_FLAVOUR_PURE)
         reader.value(row.get('capture'), ('nuclei', n, 'capture'), 'rate', ('MHz',))
     for group in ('limits', 'aims', 'published'):
         for n, row in enumerate(lists[group]):
@@ -4043,7 +4043,7 @@ def _flavour(record: dict) -> _Reader:
                     or (group == 'limits') != (row.get('kind') == 'limit90'):
                 reader.error('model-type', tokens, 'a rate needs `experiment` and a `kind`: `limit90` in `limits`, '
                              '`design90` or `ses` in `aims`')
-            br = reader.value(row.get('br'), (*tokens, 'br'), *_PURE)
+            br = reader.value(row.get('br'), (*tokens, 'br'), *_FLAVOUR_PURE)
             if br is not None and br >= 1:
                 reader.error('model-dimension', (*tokens, 'br'), 'a branching ratio is below one')
     return reader
@@ -4600,7 +4600,7 @@ def _is_combine(record: dict) -> bool:
     return record.get('type') == 'combine_facts'
 
 
-def _printed(number: Any, quote: str) -> bool:
+def _combine_printed(number: Any, quote: str) -> bool:
     """Whether `number` (in MeV, percent or bare) stands in `quote` as a whole number; a mass
     or an error may be printed in GeV."""
     if not _number(number):
@@ -4632,7 +4632,7 @@ def _combine(record: dict, measurements: dict) -> _Reader:
         for key in keys:
             found = node.get(key)
             for n, number in enumerate(found if isinstance(found, list) else [found]):
-                if not _printed(number, _text(node.get('quote'))):
+                if not _combine_printed(number, _text(node.get('quote'))):
                     reader.error('model-quote', (*tokens, key), f'{number!r} is not printed in the quote')
                 elif key in positive and not number > 0:
                     reader.error('model-dimension', (*tokens, key), 'an uncertainty is a positive number')

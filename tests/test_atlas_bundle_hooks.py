@@ -238,3 +238,21 @@ def test_the_vocabulary_holds_what_the_papers_print():
     for term in (*schema.MODEL_LENGTH_UNITS, "gap_axis", "face", "hole", "rests_on", "at",
                  "model-layered-thin", *schema.MODEL_SURFACE_FACES):
         assert f"`{term}`" in a32 or f"`{term}:" in a32, term
+
+
+def test_no_name_is_defined_twice_in_a_module_of_the_atlas():
+    """Each tool brought its own checks to models.py. A second `def` of one name silently replaces the first,
+    and another tool's file is then read by the wrong rule."""
+    import ast
+    from collections import Counter
+    folder = Path(__file__).resolve().parent.parent / "hepgraph" / "atlas"
+    twice = {}
+    for path in sorted(folder.glob("*.py")):
+        names = Counter()
+        for node in ast.parse(path.read_text(encoding="utf-8")).body:
+            if isinstance(node, (ast.FunctionDef, ast.ClassDef)):
+                names[node.name] += 1
+            elif isinstance(node, ast.Assign):
+                names.update(t.id for t in node.targets if isinstance(t, ast.Name))
+        twice.update({(path.name, name): n for name, n in names.items() if n > 1})
+    assert twice == {}
