@@ -132,6 +132,8 @@ const ROUTE = '/atlas/view/error-budget/higgs-mass';
     const route = '/atlas/view/error-budget/muon-g-2';
     const page = await open('', DESKTOP, route);
     assert.match(await text(page, '#eb-published'), /^116 592 070\.5 ± 11\.3 \(stat\.\) ± 9\.12 \(syst\.\) ± 2\.61 \(external constants\)/);
+    // Nothing hangs below the page: a hidden caption must not make the document itself scroll.
+    assert.ok(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight + 1), 'the document does not scroll');
     const open_ = () => page.evaluate(() => [...document.querySelectorAll('details.eb-budget[open]')].map((d) => d.id));
     assert.deepEqual(await open_(), ['eb-budget-fermilab-run456', 'eb-budget-theory-2025']);
     assert.match(await text(page, '#eb-budget-theory-2025 tbody tr:first-child'), /vacuum polarisation[\s\S]*± 61[\s\S]*97%/);

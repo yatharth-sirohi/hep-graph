@@ -80,7 +80,7 @@
 @media (min-width: 601px) { .eb-table td a { display: inline-block; max-width: 24ch; overflow-wrap: anywhere; } }
 /* A paper's own table, line by line (the muon g−2). */
 .eb-budget > summary { cursor: pointer; min-height: 44px; padding: 10px 0; }
-.eb-lines { border-collapse: collapse; width: 100%; max-width: 640px; font-size: var(--text-sm); }
+.eb-lines { position: relative; border-collapse: collapse; width: 100%; max-width: 640px; font-size: var(--text-sm); }
 .eb-lines caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .eb-lines th, .eb-lines td { text-align: left; padding: 5px var(--space-2) 5px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .eb-lines tbody th { font-weight: 500; }
