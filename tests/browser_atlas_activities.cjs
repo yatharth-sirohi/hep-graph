@@ -154,13 +154,13 @@ const noWebGL = () => {
       'Muons and neutrinos traverse the calorimeters', 'Particle-flow reconstruction']) {
       assert.ok(evidence.includes(words), words);
     }
-    assert.deepEqual(await page.locator('#fp-detector option').evaluateAll((o) => o.map((e) => e.value)), ['cms', 'alice', 'atlas', 'dune-far-detector-1', 'icecube', 'juno', 'lhcb', 'lz', 'nova-far-detector', 'super-kamiokande']);
+    assert.deepEqual(await page.locator('#fp-detector option').evaluateAll((o) => o.map((e) => e.value)), ['cms', 'alice', 'atlas', 'dune-far-detector-1', 'icecube', 'juno', 'katrin', 'lhcb', 'lz', 'nova-far-detector', 'super-kamiokande']);
     await page.context().close(); // one 3D page at a time: the test browser draws in software
     const atlas = await open('/atlas/view/fire/atlas');
     assert.match(await atlas.locator('.fp-leaves').innerText(), /outer toroid magnets, which bend muons along the beam direction/);
     assert.equal(await atlas.locator('.fp-none').count(), 0);
     await atlas.context().close();
-    const lz = await open('/atlas/view/fire/katrin', DESKTOP, { ready: false });
+    const lz = await open('/atlas/view/fire/pierre-auger-observatory', DESKTOP, { ready: false });
     assert.match(await lz.locator('.fp-none').innerText(), /not offered here\. There is no sourced account/);
     await lz.context().close();
     const alice = await open('/atlas/view/fire/alice');
