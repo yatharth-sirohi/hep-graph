@@ -228,6 +228,7 @@ EXPERIMENT_KINDS: tuple[str, ...] = (
     # A26: the coverage wave (all of HEP, ground-based).
     'cmb', 'dark_energy_survey', 'nucleon_decay', 'hadron_structure',
     'electroweak_precision', 'antimatter', 'neutron_precision',
+    'gravitational_wave',  # A39: multimessenger partners
 )
 # A21: kinds for which a far site is expected and the 50 km warning is muted.
 LONG_BASELINE_KINDS: frozenset[str] = frozenset({
@@ -260,7 +261,7 @@ TECHNOLOGY_CLASSES: tuple[str, ...] = (
     # CEvNS records needed and had to file under `other`.
     'helioscope', 'light_shining_through_wall', 'lumped_element_resonator',
     'cryogenic_phonon_detector', 'skipper_ccd', 'spherical_proportional_counter',
-    'radiochemical', 'magnetic_spectrometer', 'other',
+    'radiochemical', 'magnetic_spectrometer', 'laser_interferometer', 'other',
 )
 # A9: `noble_liquid_tpc` is preferred; these stay accepted aliases.
 TECHNOLOGY_CLASS_ALIASES: dict[str, str] = {
@@ -462,7 +463,7 @@ PLOT_MIN_POINTS = 5            # drawn points on a published panel
 PLOT_MAX_STYLES = 7            # series styles 0..6
 PLOT_MAX_CURVE_POINTS = LIMIT_MAX_POINTS
 # Raw size caps of `plots/<plot>.json` and `plots/index.json`; the build fails over them.
-PLOT_BUNDLE_MAX_BYTES = 200_000
+PLOT_BUNDLE_MAX_BYTES = 120_000
 PLOT_INDEX_MAX_BYTES = 40_000
 
 DOC_TYPES: tuple[str, ...] = (
@@ -822,7 +823,8 @@ def display_magnitude(quantity: dict) -> float | None:
     scale = unit_scale(dimension, quantity.get('unit'))
     if scale is None:
         return None
-    normalised = _normalise_exponents(display)
+    # "(90% CL)" after a limit is its confidence level, never the unit of the figure.
+    normalised = _normalise_exponents(re.sub(r'\(\s*\d+(?:\.\d+)?\s*%\s*C\.?L\.?[^)]*\)', '', display))
     # With no unit the value may be recorded in units of the power of ten itself (a branching ratio).
     if quantity.get('unit'):
         normalised = _BRACKETED_MANTISSA_RE.sub(r'\g<mantissa>', normalised)
@@ -1814,7 +1816,9 @@ ENTITY_FIELDS: dict[str, dict[str, FieldSpec]] = {
         'kind': _f('enum', True, enum=EXPERIMENT_KINDS),
         'secondary_kinds': _f('enums', enum=EXPERIMENT_KINDS),
         'collaboration_ids': _f('ids', True, ref_type='collaboration'),
+        'team': _f('sourced'),                                  # who did the work, where no collaboration is named
         'facility_roles': _f('facility_roles', True),          # A2 canonical
+        'in_orbit': _f('sourced'),                             # A38
         'site_ids': _f('ids', ref_type='site', derived=True),
         'detector_ids': _f('ids', ref_type='detector', derived=True),
         'beamline_ids': _f('ids', ref_type='beamline'),
@@ -1835,6 +1839,7 @@ ENTITY_FIELDS: dict[str, dict[str, FieldSpec]] = {
         **COMMON_FIELDS,
         'experiment_ids': _f('ids', True, ref_type='experiment'),
         'placements': _f('placements', True),                  # A2 canonical
+        'in_orbit': _f('sourced'),                             # A38
         'parent_detector_id': _f('id', ref_type='detector'),   # A2
         'technology': _f('sourced'),
         'technology_class': _f('enum', enum=TECHNOLOGY_CLASSES),

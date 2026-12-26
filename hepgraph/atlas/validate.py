@@ -979,6 +979,54 @@ def check_count_qualifiers(ctx: _Context) -> Iterator[Finding]:
                               f'is {node.get("qualifier")!r} (§3.7)')
 
 
+_BOUND_SHOWN = re.compile(r'[<>≤≥]|\b(?:limit|excluded|exclusion|below|above|up to|at most|at least)\b', re.I)
+
+
+def check_limit_display(ctx: _Context) -> Iterator[Finding]:
+    """A limit is never printed as a bare number: the key value of a `limit` result shows its
+    side ("<", ">" or words), unless a `label` says the number is something else."""
+    for entity_type, entity_id, record in ctx.atlas.iter_entities():
+        if entity_type != 'result' or record.get('result_type') != 'limit':
+            continue
+        value = record.get('key_value')
+        if not isinstance(value, dict) or value.get('label'):
+            continue
+        display = value.get('display')
+        if not isinstance(display, str) or not _BOUND_SHOWN.search(display):
+            yield Finding(ERROR, 'limit-shown-bare', ctx.path_of(entity_id), entity_id,
+                          _pointer('key_value', 'display'),
+                          f'the key value of a limit is shown as {display!r}: write its side '
+                          '("<" or ">") and, where a source states one, its confidence level')
+
+
+_HEDGE = r'(?:(?<![a-z])(?:about|around|approximately|approx\.|roughly|circa|ca\.)|(?<![=$}])~|[∼≈≃]|\\sim|\\approx)'
+_SHOWN_FIRST = re.compile(r'\d+(?:\.\d+)?')
+
+
+def check_quantity_hedges(ctx: _Context) -> Iterator[Finding]:
+    """§2.4: a figure whose quote says "about" (or "~") right before it is approximate, so no
+    card prints it as exact. Collaboration counts have their own rule (`count-qualifier`)."""
+    for entity_type, entity_id, record in ctx.atlas.iter_entities():
+        if entity_type == 'collaboration':
+            continue
+        for tokens, quantity in _iter_quantities(record):
+            quote, display = quantity.get('quote'), quantity.get('display')
+            if quantity.get('approx') or not quote or not isinstance(display, str):
+                continue
+            number = _SHOWN_FIRST.search(re.sub(r'(?<=\d)[, \u00a0\u202f](?=\d{3})', '', display))
+            if not number:
+                continue
+            text = re.sub(r'(?<=\d)[,\u00a0\u202f](?=\d{3})', '', quote)
+            figure = rf'(?<![\d.]){re.escape(number.group(0))}(?![\d]|\.\d)'
+            hedged = len(re.findall(rf'{_HEDGE}[\s$~{{}}]*{figure}', text, re.I))
+            # "a factor of ~300 ... the 300 MWE overburden": one plain mention says it exactly.
+            if hedged and hedged == len(re.findall(figure, text)):
+                yield Finding(ERROR, 'quantity-hedge', ctx.path_of(entity_id), entity_id,
+                              _pointer(*tokens, 'approx'),
+                              f'the quote hedges {number.group(0)} with "about": set `approx` '
+                              f'and write it in `display` ({display!r})')
+
+
 def check_sourced_values(ctx: _Context) -> Iterator[Finding]:
     """§2.1 / A17: every sourced value cites at least one source, explains a
     `confidence` other than `verified`, and backs a `verified` value with a
@@ -1100,9 +1148,34 @@ def check_people(ctx: _Context) -> Iterator[Finding]:
                           'A6: `identity_evidence` must cite the evidence it rests on')
 
 
+def _in_orbit(record: dict) -> bool:
+    """A38: the record carries an `in_orbit` marker with a value."""
+    marker = record.get('in_orbit')
+    return isinstance(marker, dict) and bool(_text(marker.get('value')))
+
+
+def check_in_orbit(ctx: _Context) -> Iterator[Finding]:
+    """A38: something in orbit has no place on the ground: no facility role,
+    site, placement or coordinates, on the record or on a detector of the experiment."""
+    experiments = ctx.atlas.by_type('experiment')
+    detectors = ctx.atlas.by_type('detector')
+    orbiting = {entity_id for entity_id, record in experiments.items() if _in_orbit(record)}
+    for entity_id, record in sorted({**experiments, **detectors}.items()):
+        of_orbiting = any(schema.canonical_id(other) in orbiting
+                          for other in schema.ref_ids(record.get('experiment_ids')))
+        if not _in_orbit(record) and not of_orbiting:
+            continue
+        for field in ('facility_roles', 'site_ids', 'placements', 'coordinates'):
+            if record.get(field):
+                yield Finding(ERROR, 'in-orbit-with-ground-place', ctx.path_of(entity_id),
+                              entity_id, _pointer(field),
+                              f'A38: something in orbit has no place on the ground, but '
+                              f'`{field}` names one')
+
+
 def check_experiments(ctx: _Context) -> Iterator[Finding]:
     """§9: an experiment has a collaboration (or a note saying why not) and is
-    somewhere — a `facility_roles` entry or a site."""
+    somewhere — a `facility_roles` entry, a site, or in orbit (A38)."""
     detector_sites: dict[str, set[str]] = {}
     for _id, detector in sorted(ctx.atlas.by_type('detector').items()):
         for row in detector.get('placements') or []:
@@ -1122,10 +1195,11 @@ def check_experiments(ctx: _Context) -> Iterator[Finding]:
         has_facility = bool([row for row in record.get('facility_roles') or []
                              if isinstance(row, dict) and row.get('facility_id')])
         has_site = bool(schema.ref_ids(record.get('site_ids')) or detector_sites.get(entity_id))
-        if not has_facility and not has_site:
+        if not has_facility and not has_site and not _in_orbit(record):
             yield Finding(ERROR, 'experiment-without-facility-or-site', path, entity_id,
                           _pointer('facility_roles'),
-                          'an experiment needs a `facility_roles` entry or a site (§9)')
+                          'an experiment needs a `facility_roles` entry, a site or, for one '
+                          'in orbit, `in_orbit` (§9, A38)')
 
 
 # ===========================================================================
@@ -3106,10 +3180,13 @@ CHECKS = (
     check_documents,
     check_people,
     check_experiments,
+    check_in_orbit,
     check_dates,
     check_verified_at_order,
     check_result_dates,
     check_count_qualifiers,
+    check_limit_display,
+    check_quantity_hedges,
     check_membership_dates,
     check_timeline_warnings,
     check_status_matches_state,

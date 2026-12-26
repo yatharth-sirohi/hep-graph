@@ -1,0 +1,91 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "D"
+  },
+  "experiment_ids": [
+    "experiment:capp"
+  ],
+  "id": "detector:capp",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "haloscope runs from 2018; results from 2020 to 2026",
+      "locator": "arXiv:2012.10764, table I",
+      "note": "First run in the table of the CAPP-PACE experiment, whose period column is headed 2018. No source consulted gives an end.",
+      "quote": "Jan 19−Feb 13",
+      "sources": [
+        "src:plots-capp-2020"
+      ],
+      "start": "2018-01",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {},
+  "name": "CAPP haloscopes",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "locator": "arXiv:2012.10764, abstract",
+      "note": "The marker is the campus; the paper does not name the building.",
+      "quote": "The Center for Axion and Precision Physics Research at the Institute for Basic Science is searching for axion dark matter using ultralow temperature microwave resonators.",
+      "role": "main",
+      "site_id": "site:ibs-capp-munji-campus",
+      "sources": [
+        "src:plots-capp-2020"
+      ],
+      "start": "2018-01",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:plots-capp-2020"
+  ],
+  "specs": {
+    "magnetic_field": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "magnetic_field",
+      "display": "8 T",
+      "locator": "arXiv:2012.10764, introduction",
+      "note": "The first haloscope, CAPP-PACE; later ones use other magnets.",
+      "quote": "its Pilot Axion-Cavity Experiment (CAPP-PACE), equipped with an 8 T superconducting magnet",
+      "sources": [
+        "src:plots-capp-2020"
+      ],
+      "unit": "T",
+      "value": 8,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "status": "active",
+  "subsystems": [],
+  "summary": {
+    "plain": "Metal cavities in strong magnets, kept close to absolute zero, that listen for axions turning into faint microwaves.",
+    "technical": "Microwave-cavity haloscopes of the IBS Center for Axion and Precision Physics Research; the first, CAPP-PACE, has an 8 T superconducting magnet."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "arXiv:2012.10764, introduction",
+    "note": "The paper describes the first of the programme's haloscopes.",
+    "quote": "its Pilot Axion-Cavity Experiment (CAPP-PACE), equipped with an 8 T superconducting magnet, pursuing a low-noise axion haloscope",
+    "sources": [
+      "src:plots-capp-2020"
+    ],
+    "value": "Microwave cavities in strong superconducting magnets",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "haloscope",
+  "technology_classes": [
+    "haloscope"
+  ],
+  "type": "detector"
+}

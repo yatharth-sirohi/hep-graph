@@ -82,9 +82,41 @@
     "src:pico-official-site-pico-500-capture-2024",
     "src:pico-500-ucla-dm-2025-abstract",
     "src:currency2-snolab-report-2026-05-26",
-    "src:pico-dpf2026-talk"
+    "src:pico-dpf2026-talk",
+    "src:pico-500-tevpa-2024-harris",
+    "src:pico-500-supernova-poster-2018"
   ],
   "specs": {
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "5.6 m",
+      "locator": "PICO-500 poster (2018), section \"Design\"",
+      "note": "Water tank around the pressure vessel, as planned in 2018. The poster prints the unit after the height only; a 2024 talk by the collaboration says \"18.5ft wide\", the same size.",
+      "quote": "inside a water shield (diameter 5.6, height 7.9m), which will",
+      "sources": [
+        "src:pico-500-supernova-poster-2018"
+      ],
+      "unit": "m",
+      "value": 5.6,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "7.9 m",
+      "locator": "PICO-500 poster (2018), section \"Design\"",
+      "note": "Water tank around the pressure vessel, as planned in 2018. A 2024 talk by the collaboration says \"26ft tall\", the same size.",
+      "quote": "inside a water shield (diameter 5.6, height 7.9m), which will",
+      "sources": [
+        "src:pico-500-supernova-poster-2018"
+      ],
+      "unit": "m",
+      "value": 7.9,
+      "verified_at": "2026-12-22"
+    },
     "target_medium": {
       "confidence": "verified",
       "locator": "PICO-500 page (Internet Archive capture of 16 December 2025)",

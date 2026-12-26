@@ -1,0 +1,79 @@
+{
+  "configuration": {
+    "sources": [
+      "src:kolar-gold-fields-phase-ii-detector-icrc1985"
+    ],
+    "text": "The Phase II detector as described in 1985, before it started operating."
+  },
+  "detector_id": "detector:kolar-gold-fields-phase-ii-detector",
+  "draws": "whole",
+  "envelope": {
+    "dims": {
+      "height": {
+        "from_spec": "height"
+      },
+      "length": {
+        "from_spec": "length"
+      },
+      "width": {
+        "from_spec": "width"
+      }
+    },
+    "shape": "box"
+  },
+  "field": [],
+  "frame": {
+    "origin": "The middle of the detector"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "count": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "60",
+          "locator": "ICRC 1985 paper HE 6.2-4, description of the detector (page 265)",
+          "note": "",
+          "quote": "detector comprises 60 layers of horizontally arranged iron plates",
+          "sources": [
+            "src:kolar-gold-fields-phase-ii-detector-icrc1985"
+          ],
+          "unit": "",
+          "value": 60,
+          "verified_at": "2026-12-22"
+        },
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "tracker",
+      "name": "Counter and iron layers",
+      "role": "tracker",
+      "shape": "plane_stack",
+      "what": "60 horizontal layers of iron plates and gas-filled counters; charged particles leave tracks as they cross."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Veto counters",
+      "reason": "Two layers of counters stand close to the rock wall; their size is not printed."
+    },
+    {
+      "name": "Single counters",
+      "reason": "Each layer is drawn as one flat plane; the counters in it are not drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "kolar-gold-fields-phase-ii-detector",
+  "template": "plane-stack",
+  "type": "detector_model"
+}

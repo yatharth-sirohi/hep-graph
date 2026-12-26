@@ -66,7 +66,26 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "ADONE collision energy, up to",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "3.0 GeV",
+        "locator": "LNF ADONE history page",
+        "note": "The energy of the ADONE collider, shared by its experiments.",
+        "quote": "explored the physics of electron-positron collisions up to 3.0 GeV in the center of mass, from 1969 to 1978.",
+        "sources": [
+          "src:colliders2-lnf-adone-preger-murtas-wayback"
+        ],
+        "unit": "GeV",
+        "value": 3.0,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "collider",
   "lineage": [],
   "links": {

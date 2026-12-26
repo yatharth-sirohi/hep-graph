@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "title",
+    "quote": "Search for the decay μ+ → e+e+e−",
+    "sources": [
+      "src:lm-sindrum-mu-to-3e-1988"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:sindrum"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "title",
+    "note": "",
+    "quote": "Search for the decay μ+ → e+e+e−",
+    "sources": [
+      "src:lm-sindrum-mu-to-3e-1988"
+    ],
+    "value": "1988-03",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:sindrum"
+  ],
+  "experiment_ids": [
+    "experiment:sindrum"
+  ],
+  "facility_ids": [
+    "facility:psi"
+  ],
+  "hepdata": null,
+  "id": "result:sindrum-mu-to-3e-limit-1988",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:1301.6113, section 3.1",
+    "note": "",
+    "quote": "eee)< 10−12 was set at 90 % CL",
+    "sources": [
+      "src:lm-mu3e-research-proposal-2013"
+    ],
+    "value": "BR(μ → eee) < 1.0 x 10^-12 (90% CL)",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": null
+  },
+  "name": "Search for the decay μ+ → e+e+e−",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:lm-sindrum-mu-to-3e-1988"
+    ],
+    "value": "https://doi.org/10.1016/0550-3213(88)90462-2",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": null,
+    "doi": "10.1016/0550-3213(88)90462-2",
+    "url": "https://doi.org/10.1016/0550-3213(88)90462-2"
+  },
+  "publication_source_id": "src:lm-sindrum-mu-to-3e-1988",
+  "published": {
+    "confidence": "verified",
+    "locator": "title",
+    "note": "",
+    "quote": "Search for the decay μ+ → e+e+e−",
+    "sources": [
+      "src:lm-sindrum-mu-to-3e-1988"
+    ],
+    "value": "1988-03",
+    "verified_at": "2026-12-22"
+  },
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:lm-sindrum-mu-to-3e-1988",
+    "src:lm-mu3e-research-proposal-2013"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "No muon was seen to decay into three electrons: it happens less than about once in a million million decays.",
+    "technical": "BR(μ+ → e+e+e−) < 1.0 x 10^-12 at 90% confidence level, assuming a constant matrix element."
+  },
+  "title": "Search for the decay μ+ → e+e+e−",
+  "topic_ids": [
+    "topic:lepton-flavor-violation",
+    "topic:muon-precision-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "It was still the limit that the Mu3e experiment set out to improve."
+}

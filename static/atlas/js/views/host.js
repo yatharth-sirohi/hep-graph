@@ -168,6 +168,7 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
     }
 
     const ticket = ++serial;
+    const askedFrom = document.activeElement;
     await destroyCurrent();
     resetFrame();
     const view = getView(name);
@@ -251,9 +252,12 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
       changed();
       return;
     }
-    // Focus moves to the heading on arrival (and never again for a year change). Not while the
-    // reader has a header menu open: taking focus would close it.
-    if (ticket === serial && !dom.root.contains(document.activeElement) && !headerPopupOpen()) {
+    // Focus moves to the heading on arrival (and never again for a year change), unless the reader
+    // has put it somewhere else while the view was opening (search, a link), or a tour's card has it,
+    // or a header menu is open: taking focus would close it.
+    const at = document.activeElement;
+    const readerMoved = at && at !== document.body && (at !== askedFrom || !!at.closest('#tour-card'));
+    if (ticket === serial && !readerMoved && !headerPopupOpen() && !dom.root.contains(at)) {
       dom.title.focus({ preventScroll: true });
     }
   }

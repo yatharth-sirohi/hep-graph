@@ -1,0 +1,50 @@
+{
+  "aliases": [],
+  "altitude": null,
+  "coordinates": {
+    "confidence": "approximate",
+    "kind": "campus",
+    "lat": 45.35488,
+    "locator": "Nominatim result for \"Laboratori Nazionali di Legnaro\": Laboratori Nazionali di Legnaro, Viale dell'Università, Legnaro, Padova, Veneto, 35020, Italia",
+    "lon": 11.94876,
+    "note": "Campus point; no source consulted gives the building.",
+    "precision_m": 500,
+    "sources": [
+      "src:geo-infn-lnl-legnaro-nominatim"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "IT"
+  ],
+  "country": "IT",
+  "coverage": {
+    "researched": "partial",
+    "tier": "D"
+  },
+  "depth": null,
+  "depth_mwe": null,
+  "facility_id": "facility:infn-lnl-legnaro",
+  "id": "site:infn-lnl-legnaro-campus",
+  "links": {
+    "website": null
+  },
+  "name": "INFN Legnaro laboratory campus",
+  "notes": [],
+  "place": {
+    "city": "Legnaro",
+    "country": "IT",
+    "region": "Veneto"
+  },
+  "schema": "hep-atlas/0.2",
+  "setting": "surface",
+  "sources": [
+    "src:plots-quax-2019",
+    "src:geo-infn-lnl-legnaro-nominatim"
+  ],
+  "summary": {
+    "plain": "The laboratory grounds at Legnaro, near Padua in Italy, where QUAX first ran.",
+    "technical": "Surface campus site; campus-grade point."
+  },
+  "type": "site"
+}

@@ -1,0 +1,99 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1902.07598, abstract",
+    "quote": "No excess has been observed in the signal region.",
+    "sources": [
+      "src:t2k-nd280-heavy-neutrino-limit-2019"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:t2k"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1902.07598, submission history",
+    "note": "",
+    "quote": "Submitted on 20 Feb 2019 (v1)",
+    "sources": [
+      "src:t2k-nd280-heavy-neutrino-limit-2019"
+    ],
+    "value": "2019-02-20",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:nd280"
+  ],
+  "experiment_ids": [
+    "experiment:t2k"
+  ],
+  "facility_ids": [
+    "facility:j-parc"
+  ],
+  "hepdata": null,
+  "id": "result:t2k-nd280-heavy-neutrino-limit-2019",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:1902.07598, abstract",
+    "note": "",
+    "quote": "$U_e^2 < 10^{-9}$ at $90\\%$ C.L. for a mass of $390$ MeV/c$^2$",
+    "sources": [
+      "src:t2k-nd280-heavy-neutrino-limit-2019"
+    ],
+    "value": "U_e^2 < 10^{-9} (90% C.L.) at 390 MeV/c^2",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:t2k-nd280-heavy-neutrino-limit-2019"
+      ],
+      "value": "https://arxiv.org/abs/1902.07598",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Search for heavy neutrinos with the T2K near detector ND280",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:t2k-nd280-heavy-neutrino-limit-2019"
+    ],
+    "value": "https://arxiv.org/abs/1902.07598",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1902.07598",
+    "doi": "10.1103/PhysRevD.100.052006",
+    "url": "https://arxiv.org/abs/1902.07598"
+  },
+  "publication_source_id": "src:t2k-nd280-heavy-neutrino-limit-2019",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:t2k-nd280-heavy-neutrino-limit-2019"
+  ],
+  "summary": {
+    "plain": "T2K used the detector close to its neutrino source to look for hypothetical heavy neutrinos that would be made in kaon decays and then break apart inside it. No excess was seen, which limits how strongly such particles could mix with the three known neutrinos.",
+    "technical": "ND280 time projection chambers, heavy-neutrino masses 140-493 MeV/c^2 from kaon decays. No excess; Bayesian upper limits on U_e^2, U_mu^2 and U_tau^2 versus mass, e.g. U_e^2 < 10^{-9} at 90% C.L. at 390 MeV/c^2."
+  },
+  "title": "Search for heavy neutrinos with the T2K near detector ND280",
+  "topic_ids": [
+    "topic:heavy-neutral-leptons",
+    "topic:long-lived-particles"
+  ],
+  "type": "result",
+  "why_it_matters": "The paper reports constraints competitive with previous experiments, from a detector built to study neutrino oscillations."
+}

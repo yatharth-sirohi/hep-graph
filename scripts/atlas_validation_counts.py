@@ -343,7 +343,9 @@ def render(*, pytest_counts: dict[str, int] | None, pytest_source: str | None,
                         f"{report['checks_passed']}/{report['checks_total']} | "
                         f"{report['uncaught_errors']} | {report['checked_at'] or '—'} |")
     else:
-        out.append(f'No `*.json` result files found under `{browser_dir}`. Run '
+        # Never an absolute path: the block goes into a published document.
+        shown = browser_dir.relative_to(ROOT) if browser_dir.is_relative_to(ROOT) else 'the given directory'
+        out.append(f'No `*.json` result files found under `{shown}`. Run '
                     '`node tests/browser_atlas.cjs` (and again with `HEP_ATLAS_DATA=generated`) '
                     'first.')
     out.append('')

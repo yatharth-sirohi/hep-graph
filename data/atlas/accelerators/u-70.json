@@ -1,0 +1,85 @@
+{
+  "aliases": [
+    "Serpukhov proton synchrotron",
+    "Protvino synchrotron"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "facility_id": "facility:ihep-protvino",
+  "feeds_accelerator_ids": [],
+  "id": "accelerator:u-70",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "label": "operation",
+      "locator": "article",
+      "note": "Taken from a secondary or review source, so recorded as approximate.",
+      "quote": "In 1967, the Institute of High Energy Physics (IHEP) commissioned in the town of Protvino",
+      "sources": [
+        "src:lm-u70-scientific-russia"
+      ],
+      "start": "1967",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "is_collider": false,
+  "kind": "synchrotron",
+  "links": {
+    "website": null
+  },
+  "name": "U-70",
+  "notes": [
+    "The 1967 start is from a journalistic article; no laboratory page giving it could be read."
+  ],
+  "particles": [
+    "proton"
+  ],
+  "schema": "hep-atlas/0.2",
+  "site_id": "site:ihep-protvino-campus",
+  "sources": [
+    "src:lm-u70-scientific-russia",
+    "src:lm-protvino-orca-loi-2019"
+  ],
+  "specs": {
+    "beam_energy": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "energy",
+      "display": "70 GeV",
+      "locator": "arXiv:1902.06083, section on the Protvino accelerator complex",
+      "note": "",
+      "quote": "accelerates protons up to 70 GeV",
+      "sources": [
+        "src:lm-protvino-orca-loi-2019"
+      ],
+      "unit": "GeV",
+      "value": 70,
+      "verified_at": "2026-12-22"
+    },
+    "circumference": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "1.5 km",
+      "locator": "arXiv:1902.06083",
+      "note": "",
+      "quote": "circumference of 1.5 km",
+      "sources": [
+        "src:lm-protvino-orca-loi-2019"
+      ],
+      "unit": "km",
+      "value": 1.5,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "status": "active",
+  "summary": {
+    "plain": "A proton accelerator about 1.5 km around at Protvino in Russia. When it started in 1967 it was the largest in the world.",
+    "technical": "70 GeV proton synchrotron of IHEP Protvino, commissioned 1967, ring circumference 1.5 km."
+  },
+  "type": "accelerator"
+}

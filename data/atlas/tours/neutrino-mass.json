@@ -1,0 +1,433 @@
+{
+  "audience": "First-year physics students; no particle physics needed.",
+  "estimated_minutes": 7,
+  "id": "tour:neutrino-mass",
+  "name": "How light is a neutrino?",
+  "notes": [
+    "Every value is taken from a record of the Atlas or from a point of the plot the step shows, with that quote."
+  ],
+  "order": 15,
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:c2-de-desi-dr2-bao-arxiv",
+    "src:currency2-project8-arxiv-2212-05048",
+    "src:echo-2509-03423",
+    "src:plots-pdg-1988-electron-neutrino-mass",
+    "src:plots-pdg-2026-electron-neutrino-mass"
+  ],
+  "steps": [
+    {
+      "claims": [
+        {
+          "covers": "What is the absolute mass scale of neutrinos?",
+          "field": "physics_goals.0",
+          "ref": "experiment:katrin"
+        },
+        {
+          "covers": "This plot collects the laboratory answers so far: mostly upper limits, meaning the mass lies below the mark",
+          "field": "claim",
+          "ref": "result:katrin-neutrino-mass-upper-limit-2025"
+        }
+      ],
+      "id": "ceilings",
+      "text": "What is the absolute mass scale of neutrinos? This plot collects the laboratory answers so far: mostly upper limits, meaning the mass lies below the mark.",
+      "title": "A ceiling, not a weight",
+      "view": {
+        "arg": "neutrino-mass/direct",
+        "name": "plot"
+      }
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "In 1972",
+          "locator": "Crossref record of doi:10.1016/0550-3213(72)90376-8, published-print",
+          "quote": "\"published-print\":{\"date-parts\":[[1972,4]]",
+          "sources": [
+            "src:plots-pdg-1988-electron-neutrino-mass"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "a Stockholm measurement of tritium decay put the mass below 60 eV",
+          "locator": "PDG 1988, Particle Listings, ν_e MASS table (scanned page), row BERGKVIST 72; paper: Nucl. Phys. B39, 317",
+          "quote": "< 60 90 BERGKVIST 72",
+          "sources": [
+            "src:plots-pdg-1988-electron-neutrino-mass"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "covers": "Since then the ceilings have come a long way down",
+          "field": "claim",
+          "ref": "result:katrin-neutrino-mass-upper-limit-2025"
+        }
+      ],
+      "id": "early",
+      "text": "In 1972 a Stockholm measurement of tritium decay put the mass below 60 eV. Since then the ceilings have come a long way down.",
+      "title": "An early ceiling",
+      "view": {
+        "arg": "neutrino-mass/direct",
+        "name": "plot"
+      }
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "In 1980",
+          "locator": "Crossref record of doi:10.1016/0370-2693(80)90873-4, published-print",
+          "quote": "\"published-print\":{\"date-parts\":[[1980,7]]",
+          "sources": [
+            "src:plots-pdg-1988-electron-neutrino-mass"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "a Moscow group claimed a mass of at least 14 eV",
+          "locator": "PDG 1988, Particle Listings, ν_e MASS table (scanned page), row LUBIMOV 80 (the scan reads 46 as '4 6'); paper: Phys. Lett. B94, 266",
+          "quote": "14 to 4 6 99 5 LUBIMOV 80",
+          "sources": [
+            "src:plots-pdg-1988-electron-neutrino-mass"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "By 1991",
+          "locator": "Crossref record of doi:10.1103/PhysRevLett.67.957, published",
+          "quote": "\"published\":{\"date-parts\":[[1991,8,19]]",
+          "sources": [
+            "src:plots-pdg-2026-electron-neutrino-mass"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "a Los Alamos experiment had put the ceiling at 9.3 eV, below that",
+          "locator": "PDG 2026, Neutrino Properties listing, ν MASS (electron based) table, row ROBERTSON 91; paper: Phys. Rev. Lett. 67, 957",
+          "quote": "< 9.3 95 ROBERTSON 91",
+          "sources": [
+            "src:plots-pdg-2026-electron-neutrino-mass"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "claim-1980",
+      "text": "In 1980 a Moscow group claimed a mass of at least 14 eV. By 1991 a Los Alamos experiment had put the ceiling at 9.3 eV, below that.",
+      "title": "A claim that did not last",
+      "view": {
+        "arg": "neutrino-mass/direct",
+        "name": "plot"
+      }
+    },
+    {
+      "claims": [
+        {
+          "covers": "At Mainz, data taken from 1997 to 2001",
+          "field": "intervals.2",
+          "ref": "experiment:mainz-neutrino-mass"
+        },
+        {
+          "covers": "on tritium decay gave a final limit",
+          "field": "physics_goals.0",
+          "ref": "experiment:mainz-neutrino-mass"
+        },
+        {
+          "covers": "the electron antineutrino’s mass is at most 2.3 eV, at 95% confidence",
+          "field": "key_value",
+          "ref": "result:mainz-final-neutrino-mass-limit-2004"
+        }
+      ],
+      "id": "mainz",
+      "question": {
+        "answer": "60 divided by 2.3 is about 26.",
+        "calculation": [
+          {
+            "confidence": "verified",
+            "locator": "PDG 1988, Particle Listings, ν_e MASS table (scanned page), row BERGKVIST 72; paper: Nucl. Phys. B39, 317",
+            "name": "old",
+            "quote": "< 60 90 BERGKVIST 72",
+            "sources": [
+              "src:plots-pdg-1988-electron-neutrino-mass"
+            ],
+            "unit": "eV",
+            "value": 60,
+            "verified_at": "2026-12-22"
+          },
+          {
+            "field": "key_value",
+            "name": "mz",
+            "number": "2.3",
+            "ref": "result:mainz-final-neutrino-mass-limit-2004",
+            "unit": "eV"
+          },
+          {
+            "digits": 2,
+            "expression": "old / mz",
+            "name": "factor",
+            "unit": "",
+            "value": 26
+          }
+        ],
+        "claims": [
+          {
+            "confidence": "verified",
+            "covers": "ceiling was 60 eV",
+            "in": "prompt",
+            "locator": "PDG 1988, Particle Listings, ν_e MASS table (scanned page), row BERGKVIST 72; paper: Nucl. Phys. B39, 317",
+            "quote": "< 60 90 BERGKVIST 72",
+            "sources": [
+              "src:plots-pdg-1988-electron-neutrino-mass"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "The 1972",
+            "in": "prompt",
+            "locator": "Crossref record of doi:10.1016/0550-3213(72)90376-8, published-print",
+            "quote": "\"published-print\":{\"date-parts\":[[1972,4]]",
+            "sources": [
+              "src:plots-pdg-1988-electron-neutrino-mass"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "covers": "Mainz reached 2.3 eV",
+            "field": "key_value",
+            "in": "prompt",
+            "ref": "result:mainz-final-neutrino-mass-limit-2004"
+          },
+          {
+            "confidence": "verified",
+            "covers": "60 divided",
+            "in": "answer",
+            "locator": "PDG 1988, Particle Listings, ν_e MASS table (scanned page), row BERGKVIST 72; paper: Nucl. Phys. B39, 317",
+            "quote": "< 60 90 BERGKVIST 72",
+            "sources": [
+              "src:plots-pdg-1988-electron-neutrino-mass"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "covers": "by 2.3",
+            "field": "key_value",
+            "in": "answer",
+            "ref": "result:mainz-final-neutrino-mass-limit-2004"
+          }
+        ],
+        "prompt": "The 1972 ceiling was 60 eV and Mainz reached 2.3 eV. About how many times lower is the Mainz one?"
+      },
+      "select": "experiment:mainz-neutrino-mass",
+      "text": "At Mainz, data taken from 1997 to 2001 on tritium decay gave a final limit: the electron antineutrino’s mass is at most 2.3 eV, at 95% confidence.",
+      "title": "Mainz weighs with tritium",
+      "year": 2000
+    },
+    {
+      "claims": [
+        {
+          "covers": "KATRIN watches tritium decay close to its endpoint",
+          "field": "technology",
+          "ref": "detector:katrin"
+        },
+        {
+          "covers": "Its main spectrometer vessel is 23.23 m long",
+          "field": "specs.main_spectrometer_length",
+          "ref": "detector:katrin"
+        },
+        {
+          "covers": "with an inner diameter of 9.8 m",
+          "field": "specs.main_spectrometer_diameter",
+          "ref": "detector:katrin"
+        }
+      ],
+      "id": "katrin-machine",
+      "select": "detector:katrin",
+      "text": "KATRIN watches tritium decay close to its endpoint. Its main spectrometer vessel is 23.23 m long, with an inner diameter of 9.8 m.",
+      "title": "KATRIN, the giant filter",
+      "year": 2025
+    },
+    {
+      "claims": [
+        {
+          "covers": "From 259 measurement days, and 36 million electrons",
+          "field": "key_specs.Statistics used (2025 result)",
+          "ref": "experiment:katrin"
+        },
+        {
+          "covers": "KATRIN found the neutrino mass is below 0.45 eV, at 90% confidence",
+          "field": "key_value",
+          "ref": "result:katrin-neutrino-mass-upper-limit-2025"
+        }
+      ],
+      "id": "katrin-result",
+      "question": {
+        "answer": "2.3 divided by 0.45 is about 5.1. The two use different confidence levels, so read the factor as rough.",
+        "calculation": [
+          {
+            "field": "key_value",
+            "name": "mz",
+            "number": "2.3",
+            "ref": "result:mainz-final-neutrino-mass-limit-2004",
+            "unit": "eV"
+          },
+          {
+            "field": "key_value",
+            "name": "kt",
+            "number": "0.45",
+            "ref": "result:katrin-neutrino-mass-upper-limit-2025",
+            "unit": "eV"
+          },
+          {
+            "digits": 2,
+            "expression": "mz / kt",
+            "name": "factor",
+            "unit": "",
+            "value": 5.1
+          }
+        ],
+        "claims": [
+          {
+            "covers": "Mainz’s limit was 2.3 eV",
+            "field": "key_value",
+            "in": "prompt",
+            "ref": "result:mainz-final-neutrino-mass-limit-2004"
+          },
+          {
+            "covers": "KATRIN’s is 0.45 eV",
+            "field": "key_value",
+            "in": "prompt",
+            "ref": "result:katrin-neutrino-mass-upper-limit-2025"
+          },
+          {
+            "covers": "2.3 divided",
+            "field": "key_value",
+            "in": "answer",
+            "ref": "result:mainz-final-neutrino-mass-limit-2004"
+          },
+          {
+            "covers": "by 0.45",
+            "field": "key_value",
+            "in": "answer",
+            "ref": "result:katrin-neutrino-mass-upper-limit-2025"
+          },
+          {
+            "covers": "different confidence levels",
+            "field": "significance",
+            "in": "answer",
+            "ref": "result:mainz-final-neutrino-mass-limit-2004"
+          }
+        ],
+        "prompt": "Mainz’s limit was 2.3 eV and KATRIN’s is 0.45 eV. About how many times lower is KATRIN’s?"
+      },
+      "select": "result:katrin-neutrino-mass-upper-limit-2025",
+      "text": "From 259 measurement days, and 36 million electrons, KATRIN found the neutrino mass is below 0.45 eV, at 90% confidence.",
+      "title": "Below 0.45 eV",
+      "year": 2025
+    },
+    {
+      "claims": [
+        {
+          "covers": "ECHo studies holmium-163 decays with calorimeters",
+          "field": "physics_goals.0",
+          "ref": "experiment:echo"
+        },
+        {
+          "confidence": "verified",
+          "covers": "puts the mass below 15 eV",
+          "locator": "arXiv:2509.03423, abstract",
+          "quote": "reaching $m_{\\nu_\\mathrm{e}} < 15 $ eV/c${^2}$ (90\\% credible interval)",
+          "sources": [
+            "src:echo-2509-03423"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "covers": "Project 8 measures the radio waves of electrons",
+          "field": "claim",
+          "ref": "result:project-8-first-cres-neutrino-mass-limit-2022"
+        },
+        {
+          "confidence": "verified",
+          "covers": "reached below 155 eV",
+          "locator": "arXiv:2212.05048, abstract; the level (90%) is in Table I of the paper",
+          "quote": "a limit of $m_\\beta{<}$155 eV ($152$ eV) is extracted from the background-free measurement of the continuous tritium beta spectrum in a Bayesian (frequentist) analysis",
+          "sources": [
+            "src:currency2-project8-arxiv-2212-05048"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "other-methods",
+      "text": "ECHo studies holmium-163 decays with calorimeters and puts the mass below 15 eV. Project 8 measures the radio waves of electrons and reached below 155 eV.",
+      "title": "Other ways in",
+      "view": {
+        "arg": "neutrino-mass/direct",
+        "name": "plot"
+      }
+    },
+    {
+      "claims": [
+        {
+          "covers": "DESI maps millions of galaxies",
+          "field": "physics_goals.0",
+          "ref": "experiment:desi"
+        },
+        {
+          "confidence": "verified",
+          "covers": "which gives another ceiling, on the neutrino masses added together",
+          "locator": "arXiv:2503.14738, abstract",
+          "quote": "From the combination of DESI and CMB we derive 95% upper limits on the sum of neutrino masses, finding $\\sum m_ν<0.064$ eV assuming $Λ$CDM",
+          "sources": [
+            "src:c2-de-desi-dr2-bao-arxiv"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "Combined with the cosmic microwave background, it puts the sum below 0.064 eV, assuming standard cosmology",
+          "locator": "arXiv:2503.14738, abstract",
+          "quote": "From the combination of DESI and CMB we derive 95% upper limits on the sum of neutrino masses, finding $\\sum m_ν<0.064$ eV assuming $Λ$CDM",
+          "sources": [
+            "src:c2-de-desi-dr2-bao-arxiv"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "cosmology",
+      "text": "DESI maps millions of galaxies, which gives another ceiling, on the neutrino masses added together. Combined with the cosmic microwave background, it puts the sum below 0.064 eV, assuming standard cosmology.",
+      "title": "The sky’s ceiling",
+      "view": {
+        "arg": "neutrino-mass/cosmology",
+        "name": "plot"
+      }
+    },
+    {
+      "claims": [
+        {
+          "covers": "Another question is whether neutrinos are their own antiparticles",
+          "field": "physics_goals.0",
+          "ref": "experiment:gerda"
+        },
+        {
+          "covers": "This plot shows the search for neutrinoless double-beta decay, which would mean they are: GERDA looked for it in germanium",
+          "field": "physics_goals.0",
+          "ref": "experiment:gerda"
+        }
+      ],
+      "id": "next",
+      "text": "Another question is whether neutrinos are their own antiparticles. This plot shows the search for neutrinoless double-beta decay, which would mean they are: GERDA looked for it in germanium.",
+      "title": "Where to go next",
+      "view": {
+        "arg": "double-beta-decay",
+        "name": "plot"
+      }
+    }
+  ],
+  "summary": "From early tritium measurements to KATRIN and to galaxy surveys: how the ceiling on the neutrino mass came down.",
+  "type": "tour"
+}

@@ -1,0 +1,97 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1710.05839, abstract",
+    "quote": "No neutrinos directionally coincident with the source were detected within ±500 s around the merger time.",
+    "sources": [
+      "src:gw-gw170817-neutrinos"
+    ]
+  },
+  "collaboration_ids": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1710.05839, submission history",
+    "note": "arXiv v1 submission date.",
+    "quote": "Submitted on 16 Oct 2017",
+    "sources": [
+      "src:gw-gw170817-neutrinos"
+    ],
+    "value": "2017-10-16",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [],
+  "distinct_from": [],
+  "experiment_ids": [
+    "experiment:antares",
+    "experiment:icecube",
+    "experiment:pierre-auger-observatory",
+    "experiment:ligo",
+    "experiment:virgo"
+  ],
+  "facility_ids": [],
+  "hepdata": null,
+  "id": "result:gw170817-high-energy-neutrino-search-2017",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:1710.05839, abstract",
+    "note": "",
+    "quote": "No neutrinos directionally coincident with the source were detected within ±500 s around the merger time.",
+    "sources": [
+      "src:gw-gw170817-neutrinos"
+    ],
+    "value": "No neutrinos from the source within 500 s of the merger",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:gw-gw170817-neutrinos"
+      ],
+      "value": "https://arxiv.org/abs/1710.05839",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Search for High-energy Neutrinos from Binary Neutron Star Merger GW170817 with ANTARES, IceCube, and the Pierre Auger Observatory",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:gw-gw170817-neutrinos"
+    ],
+    "value": "https://arxiv.org/abs/1710.05839",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1710.05839",
+    "url": "https://arxiv.org/abs/1710.05839"
+  },
+  "publication_source_id": "src:gw-gw170817-neutrinos",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:gw-gw170817-neutrinos"
+  ],
+  "summary": {
+    "plain": "Neutrino and cosmic-ray observatories looked for neutrinos from the neutron-star collision that LIGO and Virgo had found. None were seen.",
+    "technical": "No neutrinos directionally coincident with GW170817 within 500 s of the merger, nor evidence of emission over 14 days; GeV to EeV range."
+  },
+  "superseded_by": null,
+  "title": "Search for High-energy Neutrinos from Binary Neutron Star Merger GW170817 with ANTARES, IceCube, and the Pierre Auger Observatory",
+  "topic_ids": [
+    "topic:multimessenger-astrophysics"
+  ],
+  "type": "result",
+  "why_it_matters": "A joint search across gravitational waves and neutrinos."
+}

@@ -126,7 +126,15 @@
     }
   ],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-damic"
+      ],
+      "value": "https://damic.uchicago.edu/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "DAMIC-M",
   "notes": [
@@ -150,7 +158,8 @@
   "sources": [
     "src:damic-m-inspire-experiment",
     "src:damic-m-status-2022-arxiv",
-    "src:damic-m-daily-modulation-2025-arxiv"
+    "src:damic-m-daily-modulation-2025-arxiv",
+    "src:site-damic"
   ],
   "status": "active",
   "summary": {

@@ -100,13 +100,62 @@ const RULES = [
   { shape: 'cylinder-v', width: 'diameter', height: 'height' },
   { shape: 'cylinder-v', width: 'tank_diameter', height: 'tank_height', part: 'tank' },
   { shape: 'box', width: 'cryostat_length', height: 'cryostat_height', part: 'cryostat' },
-  { shape: 'box', width: 'cryostat_width', height: 'cryostat_height', part: 'cryostat' },
+  // a cryostat recorded without a length is a round one: its width is its diameter
+  { shape: 'cylinder-v', width: 'cryostat_width', height: 'cryostat_height', part: 'cryostat' },
   // a scintillator vessel recorded as its diameter and its height (a detector with a water
   // tank round a central detector records the tank's diameter too, and matched above)
   { shape: 'cylinder-v', width: 'central_detector_diameter', height: 'tank_height', part: 'vessel' },
+  { shape: 'cylinder-v', width: 'central_detector_diameter', height: 'height', part: 'central detector' },
   // only where no size of the whole detector is recorded: else this is a part of it
   { shape: 'cylinder-h', width: 'main_spectrometer_length', height: 'main_spectrometer_diameter', part: 'main spectrometer', alone: true },
 ];
+// What a size is the size of, for the detectors whose recorded outline is not the whole
+// instrument (the record's note on each quantity says the same at length). A word under the
+// shape, not a number.
+export const PARTS = {
+  'detector:belle': 'barrel iron yoke',
+  'detector:belle-ii': 'barrel iron yoke',
+  'detector:c-4': 'water shield',
+  'detector:cdms-i': 'layered shield',
+  'detector:cmd-3': 'iron yoke, 2001 design',
+  'detector:cuore': 'copper outer vessel of the cryostat',
+  'detector:cupid': 'copper outer vessel of CUORE’s cryostat',
+  'detector:darkside-lowmass': 'inside of the argon cryostat',
+  'detector:dmradio': 'vacuum chamber (50L)',
+  'detector:heidelberg-moscow-detector': 'common shield',
+  'detector:igex-dm': 'lead shield',
+  'detector:juno-tao-detector': 'central detector',
+  'detector:l3': 'magnet',
+  'detector:miniclean': 'water shield tank',
+  'detector:neutrino-4-detector': 'shielding cabin',
+  'detector:next-100': 'pressure vessel without its ends',
+  'detector:next-white': 'pressure vessel without its ends',
+  'detector:prospect-antineutrino-detector': 'inside of its tank',
+  'detector:sphenix': 'outer hadron calorimeter',
+  'detector:stcf': 'barrel muon detector',
+  'detector:ua1': 'magnet',
+  'detector:warp-2-3-litre': 'chamber vessel',
+  'detector:double-chooz': 'inner-veto tank',
+  'detector:epic': 'central detector',
+  'detector:argoneut-detector': 'cryostat',
+  'detector:drift': 'steel vacuum vessel',
+  'detector:dune-far-detector-2': 'one module’s cryostat',
+  'detector:gargamelle': 'bubble chamber body',
+  'detector:iaxo': 'magnet system',
+  'detector:mpd': 'flux-return yoke',
+  'detector:muedm': 'storage solenoid',
+  'detector:nd280': 'UA1 magnet around it',
+  'detector:nemo-3-detector': 'magnet coil',
+  'detector:n2edm': 'magnetically shielded room',
+  'detector:nedm-sns': 'inside of its shielded enclosure',
+  'detector:nucleus-calorimeter-array': 'outer veto',
+  'detector:palo-verde-detector': 'muon veto around it',
+  'detector:twist': 'steel yoke around its magnet',
+  'detector:pandax-iii-detector': 'pressure vessel',
+  'detector:sno-plus': 'acrylic vessel',
+  'detector:soudan-2-detector': 'tracking calorimeter',
+};
+
 // Balls of which one diameter is recorded (a shape, not a number, is what the code adds).
 const SPHERES = {
   'detector:sno-plus': { key: 'central_detector_diameter' },
@@ -129,7 +178,7 @@ export const LEFT_OUT = {
   one: 'record an outer size, but not the two a shape needs',
   extent: 'record an area, a volume, a depth or a spacing, not a width and a height (arrays, strings, mirrors)',
   inner: 'record only the size of an inner volume, which is not the size of the detector',
-  none: 'have no sourced size in their record',
+  none: 'have no sourced size of the detector in their record (a 3D model may show one part of it)',
 };
 
 function leftOutWhy(record) {
@@ -158,7 +207,7 @@ export function lineupEntry(record, roster = ROSTER) {
       // An inner outline that is missing or larger than the outer one is left out, not guessed.
       if (iw && ih && iw.metres <= width.metres && ih.metres <= height.metres) inner = { width: iw, height: ih, part: rule.inner.part, shape: rule.inner.shape || rule.shape };
     }
-    return { id: record.id, label, record, shape: rule.shape, part: rule.part || shieldPart(width) || shieldPart(height), width, height, inner };
+    return { id: record.id, label, record, shape: rule.shape, part: PARTS[record.id] || rule.part || shieldPart(width) || shieldPart(height), width, height, inner };
   };
   const listed = roster.find((entry) => entry.id === record.id);
   if (listed) {

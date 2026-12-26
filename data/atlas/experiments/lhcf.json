@@ -59,11 +59,11 @@
   "id": "experiment:lhcf",
   "intervals": [
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": "2004-05-12",
       "label": "proposed",
       "locator": "INSPIRE experiment record 1126263, proposal date field",
-      "note": "End = approval date, only 8 days later.",
+      "note": "End = approval date, only 8 days later. From the INSPIRE registry only; not checked against a paper of the experiment.",
       "sources": [
         "src:colliders-lhc-lhcf-inspire-experiment-record"
       ],
@@ -92,14 +92,16 @@
         "note": "Ends at the LHC-wide start of Long Shutdown 3 (June 2026); LHCf only records LHC beam particles, so it cannot be active while the LHC is off."
       },
       "label": "operating",
-      "locator": "INSPIRE experiment record 1126263, start date field",
-      "note": "INSPIRE's end date field for this experiment is '9999', INSPIRE's own placeholder for 'not completed/ongoing' and not a real date, so it is not used. No source consulted gives LHCf's run-by-run schedule, so a single operating interval, ending at the start of Long Shutdown 3, is recorded instead of a richer run-by-run history.",
+      "locator": "CERN, The Large Hadron Collider",
+      "note": "CERN dates the first LHC collisions; this is when data taking could begin. No source consulted gives LHCf's run-by-run schedule, so one operating interval is recorded, ending at the start of Long Shutdown 3.",
+      "quote": "producing its first collisions on 23 November 2009",
       "sources": [
-        "src:colliders-lhc-lhcf-inspire-experiment-record"
+        "src:colliders-lhc-lhcf-inspire-experiment-record",
+        "src:cern-lhc-page"
       ],
       "start": "2009-11-23",
       "status": "active",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     },
     {
       "confidence": "derived",
@@ -182,7 +184,8 @@
   "sources": [
     "src:colliders-lhc-lhcf-inspire-experiment-record",
     "src:colliders-lhc-lhcf-home-cern-page",
-    "src:cern-ls3-farewell-2026"
+    "src:cern-ls3-farewell-2026",
+    "src:cern-lhc-page"
   ],
   "status": "shutdown",
   "summary": {

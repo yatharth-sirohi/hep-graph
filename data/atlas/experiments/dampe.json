@@ -1,0 +1,108 @@
+{
+  "accelerator_ids": [],
+  "aliases": [
+    "Dark Matter Particle Explorer"
+  ],
+  "beamline_ids": [],
+  "collaboration_ids": [
+    "collaboration:dampe"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "B"
+  },
+  "energy_regime": null,
+  "external": {
+    "greybook": null,
+    "inspire_experiment": null,
+    "wikidata": null
+  },
+  "facility_roles": [],
+  "id": "experiment:dampe",
+  "in_orbit": {
+    "confidence": "verified",
+    "note": "",
+    "quote": "was successfully launched into a sun-synchronous orbit at the altitude of 500 km on 2015 December 17th from the Jiuquan launch base",
+    "sources": [
+      "src:space-dampe-mission"
+    ],
+    "value": "In a Sun-synchronous orbit at 500 km",
+    "verified_at": "2026-12-22"
+  },
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "label": "in orbit",
+      "note": "The start is the launch date in the quote; data taking began later. The Atlas records no end: no source consulted states one.",
+      "quote": "was successfully launched into a sun-synchronous orbit at the altitude of 500 km on 2015 December 17th from the Jiuquan launch base",
+      "sources": [
+        "src:space-dampe-mission"
+      ],
+      "start": "2015-12-17",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "key_specs": [
+    {
+      "label": "Calorimeter depth in radiation lengths",
+      "quantity": {
+        "approx": true,
+        "confidence": "verified",
+        "dimension": "count",
+        "display": "about 32 radiation lengths",
+        "label": "calorimeter depth in radiation lengths",
+        "note": "",
+        "quote": "the hodoscopic BGO calorimeter, with a total depth of about 32 radiation lengths",
+        "sources": [
+          "src:space-dampe-mission"
+        ],
+        "unit": "",
+        "value": 32,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
+  "kind": "cosmic_ray",
+  "lineage": [],
+  "links": {
+    "website": null
+  },
+  "name": "DAMPE",
+  "notes": [
+    "In orbit (amendment A38): no facility, no site and no place on the globe."
+  ],
+  "physics_goals": [
+    {
+      "confidence": "verified",
+      "note": "",
+      "quote": "the search for dark matter signatures in their spectra",
+      "sources": [
+        "src:space-dampe-mission"
+      ],
+      "value": "Study galactic cosmic rays and search for dark-matter signatures in their spectra",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "secondary_kinds": [
+    "gamma_ray"
+  ],
+  "sources": [
+    "src:space-dampe-mission",
+    "src:space-dampe-break"
+  ],
+  "status": "active",
+  "summary": {
+    "plain": "A Chinese-led satellite that catches high-energy electrons, gamma rays and atomic nuclei in a deep stack of crystals, looking for traces of dark matter in their energies.",
+    "technical": "Plastic scintillator detector, silicon-tungsten tracker-converter, hodoscopic BGO calorimeter and neutron detector on a satellite."
+  },
+  "topic_ids": [
+    "topic:cosmic-rays",
+    "topic:indirect-dark-matter-detection",
+    "topic:gamma-rays"
+  ],
+  "type": "experiment",
+  "unique_capabilities": []
+}

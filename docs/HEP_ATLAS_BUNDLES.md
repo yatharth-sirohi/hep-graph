@@ -238,7 +238,7 @@ A record, using `experiment:demo` (abridged, real fixture output):
 
 Loaded on first panel open.  `{entity_id: {json_pointer: record}}`, where the
 record is `{"sources", "verified_at", "confidence", "note", "quote",
-"locator"}` with `null` for anything the author did not give.
+"locator"}`. Anything the author did not give is left out.
 
 ## `text.json`
 
@@ -708,13 +708,12 @@ below…}, "papers": {…only that panel's…}, "version"}`.
   "schema": "hep-atlas/0.2", "plot": "neutrino-mixing", "title": "…", "description": "…",
   "default_panel": "dm2-32", "full_page": null,
   "panels": [{"id": "theta13", "x": {}, "y": {}, "series": [], "lede": "", "read": "", "left_out": [],
-    "points": [{"id": "daya-bay-2016-mixing#theta13", "from": "daya-bay-2016-mixing", "year": 2016.79,
-                "bar": [0.0808, 0.0874], "bar_from": "quadrature", "…": "all authored fields"}],
+    "points": [{"id": "daya-bay-2016-mixing#theta13", "year": 2016.79,
+                "bar": [0.0808, 0.0874], "bar_from": "quadrature", "…": "the authored fields, but see below"}],
     "not_drawn": []}],
   "papers": {"daya-bay-2016-mixing": {"label": "…", "experiment_id": "…", "experiment_text": "Daya Bay",
-              "result_id": null, "result_text": null, "role": "data", "paper": {}, "date": "2016-10-16",
-              "superseded_by": "…",
-              "sources": [{"id": "…", "title": "…", "url": "…", "publisher": "…"}]}},
+              "paper": {}, "date": "2016-10-16", "date_kind": "preprint",
+              "sources": ["src:plots-daya-bay-2016"]}},
   "version": "…"
 }
 ```
@@ -723,7 +722,35 @@ below…}, "papers": {…only that panel's…}, "version"}`.
 drawn uncertainty: the published `total`, else the published parts added in
 quadrature, each side apart; `bar_from` is `total`, `quadrature`, `interval` or
 `none`. Source titles and links are copied in, so the view never loads
-`sources.json`. The index, which leaves out `wimp-si`, is
+`sources.json`.
+
+So that every sourced point fits under the cap, a file does not repeat what the
+page can work out from the rest of it. `pack` in `hepgraph/atlas/plots.py` leaves
+these out and `filledBundle` in `plot-model.js` (`unpack` in Python) puts them
+back; a field that differs is written, and a field that is absent and not in this
+list is empty:
+
+| left out | filled in with |
+|---|---|
+| point `from`, `key` | the two halves of `id` (`<from>#<key>`) |
+| point `unit` | the panel's `y.unit` |
+| point `confidence` | `verified` |
+| point `bar_from` | `none` |
+| point `sources` | all of its paper's |
+| paper `role` | `data` |
+| paper `date_kind` | `preprint` |
+| source `title`, `url` | the paper's own title and arXiv page; a source that needs neither is its id alone |
+
+What the page never reads stays in the records under `data/atlas/`: of a point
+`panel`, `verified_at`, `includes_*`, `level.method`, and of a `conversion` all but
+the rule and the inputs `factor` and `mass`; of a row that is not drawn also its
+kind, level, side, note, definition and stored numbers (its printed number, quote
+and `why_not` are kept); of a paper `date_quote`, `date_locator` and
+`result_text`; of a source `publisher`. A view that comes to need one of these
+takes it off the lists above `pack`. An authored field that is on no list is
+written.
+
+The index, which leaves out `wimp-si`, is
 
 ```json
 {"version": "…",

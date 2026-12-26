@@ -21,7 +21,7 @@ import { compareFigure } from './compare-figure.js';
 import * as tray from '../research/compare-tray.js';
 import { accessDate, downloadFile, fileName } from '../research/files.js';
 import { talkAction } from '../research/kit-add.js';
-import { sourceTypeWord } from '../provenance.js';
+import { sourceHealthNodes, sourceTypeWord } from '../provenance.js';
 import { routeHref } from '../address.js';
 
 function h(tag, attrs = {}, children = []) {
@@ -255,6 +255,7 @@ export async function mount(ctx) {
       list.length
         ? h('ol', { class: 'cmp-source-list' }, list.map((source) => h('li', { value: source.n }, [
           h('a', { href: source.url, target: '_blank', rel: 'noopener' }, source.title),
+          ...sourceHealthNodes(source).flatMap((node) => [' ', node]),
           ' ',
           h('span', { class: 'source-type' }, sourceTypeWord(source.type)),
           source.accessed ? h('span', { class: 'source-access' }, ` · accessed ${source.accessed}`) : null,

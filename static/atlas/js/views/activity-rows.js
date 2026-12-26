@@ -41,4 +41,6 @@ export const ACTIVITY_WORDS = {
   frontier: ['next generation', 'projected sensitivity', 'future experiments'],
   kit: ['my talk', 'slides for a talk', 'BibTeX for a talk'],
   baseline: ['neutrino baselines', 'why is JUNO 53 km away', 'neutrino oscillation distance'],
+  design: ['how a particle detector works', 'particle detector'],
+  sees: ['see a neutrino'],
 };

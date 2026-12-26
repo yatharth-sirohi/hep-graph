@@ -1,0 +1,194 @@
+{
+  "aliases": [
+    "IceCube Upgrade array"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "B"
+  },
+  "experiment_ids": [
+    "experiment:icecube-upgrade"
+  ],
+  "id": "detector:icecube-upgrade",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "2023",
+      "kind": "lifecycle",
+      "label": "funding approved",
+      "locator": "press release, opening paragraph",
+      "note": "NSF and partners approved funding in 2019; the end of this interval is the start of the first construction field season.",
+      "quote": "In 2019, the U.S. National Science Foundation, together with US institutional and international partners, approved funding of the IceCube Upgrade project, an improvement that would significantly push the scientific capabilities of the IceCube Neutrino Observatory.",
+      "sources": [
+        "src:icecube-upgrade-press-release-2026"
+      ],
+      "start": "2019",
+      "status": "approved",
+      "verified_at": "2026-09-16"
+    },
+    {
+      "confidence": "verified",
+      "end": "2026-02",
+      "kind": "lifecycle",
+      "label": "construction field seasons",
+      "note": "Three consecutive 10-week Antarctic field seasons, 2023–2026; drilling and installation completed in the 2025/26 season.",
+      "quote": "Years of preparation and international coordination for the Upgrade were condensed into three consecutive 10-week field seasons (2023-2026) for construction, with drilling and installation completed in the most recent season.",
+      "sources": [
+        "src:icecube-upgrade-press-release-2026"
+      ],
+      "start": "2023",
+      "status": "construction",
+      "verified_at": "2026-09-16"
+    },
+    {
+      "confidence": "derived",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "commissioning",
+      "note": "Start taken as the February 2026 announcement that the Upgrade “has now been successfully deployed” and the final field-work report of 10 February 2026. The September 2026 status paper (arXiv:2609.24387) says the Upgrade was then in commissioning and that the five strings “are expected to start taking science data with the rest of the detector in fall 2026”; a June 2026 collaboration talk had aimed for a 1 November run start for physics data. Later reports: integration runs with both Upgrade strings and original detector systems (IceCube news, 16 October 2026), and a 15 December 2026 IceCube news item saying the new devices “are now collecting data at the South Pole”. That item does not say that science data-taking with the full detector has begun, and no report naming such a start was found as of 2026-12-22, so the state stays commissioning.",
+      "quote": "Seven years later, the IceCube Upgrade has now been successfully deployed, marking the first significant expansion of IceCube since its completion 15 years ago.",
+      "sources": [
+        "src:icecube-upgrade-press-release-2026",
+        "src:icecube-upgrade-update-15-2026",
+        "src:currency-icecube-upgrade-status-arxiv-2609-24387",
+        "src:plans-nutel-icecube-upgrade-icss-talk-2026",
+        "src:plans-nutel-icecube-nsf-gen2-award-2026"
+      ],
+      "start": "2026-02",
+      "status": "commissioning",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": "2026-10",
+      "kind": "phase",
+      "label": "integration runs with Upgrade and original strings",
+      "locator": "IceCube news, Week 41 at the Pole, posted 16 October 2026",
+      "note": "The item reports on the week before its posting date.",
+      "quote": "They completed successful integration runs that included both Upgrade strings and original detector systems.",
+      "sources": [
+        "src:plans-nutel-icecube-week-41-2026"
+      ],
+      "start": "2026-10",
+      "status": "commissioning",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {},
+  "name": "IceCube Upgrade strings",
+  "notes": [],
+  "parent_detector_id": "detector:icecube",
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "locator": "IceCube press release, February 2026",
+      "note": "At the bottom centre of the IceCube array.",
+      "quote": "The Upgrade consists of five more closely spaced and more densely instrumented cables, or strings, of light sensors at the bottom center of the 86 existing strings",
+      "role": "main",
+      "site_id": "site:south-pole-icecube",
+      "sources": [
+        "src:icecube-upgrade-press-release-2026"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:icecube-upgrade-press-release-2026",
+    "src:icecube-upgrade-update-15-2026",
+    "src:currency-icecube-upgrade-status-arxiv-2609-24387",
+    "src:plans-nutel-icecube-upgrade-icss-talk-2026",
+    "src:plans-nutel-icecube-nsf-gen2-award-2026",
+    "src:plans-nutel-icecube-week-41-2026",
+    "src:icecube-official-beyond-icecube"
+  ],
+  "specs": {
+    "depth": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "2600 m (drilled holes)",
+      "locator": "IceCube Upgrade talk, ICSS 2026, slide 'Drilling 2600m into the ice'",
+      "note": "Depth of the drilled holes.",
+      "quote": "Drilling 2600m into the ice",
+      "sources": [
+        "src:plans-nutel-icecube-upgrade-icss-talk-2026"
+      ],
+      "unit": "m",
+      "value": 2600,
+      "verified_at": "2026-12-22"
+    },
+    "sensor_count": {
+      "approx": true,
+      "confidence": "approximate",
+      "dimension": "count",
+      "display": "more than 600",
+      "locator": "IceCube press release, February 2026",
+      "note": "The count includes calibration instruments.",
+      "quote": "The Upgrade consists of five more closely spaced and more densely instrumented cables, or strings, of light sensors at the bottom center of the 86 existing strings, adding more than 600 new and enhanced light sensors and calibration instruments to the ones already embedded in the ice.",
+      "sources": [
+        "src:icecube-upgrade-press-release-2026"
+      ],
+      "unit": "",
+      "value": 600,
+      "verified_at": "2026-09-16"
+    },
+    "string_count": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "5 strings",
+      "locator": "IceCube press release, February 2026",
+      "note": "Five strings as built. The 2019 design (PoS(ICRC2019)1031) called for seven.",
+      "quote": "The Upgrade consists of five more closely spaced and more densely instrumented cables, or strings, of light sensors at the bottom center of the 86 existing strings, adding more than 600 new and enhanced light sensors and calibration instruments to the ones already embedded in the ice.",
+      "sources": [
+        "src:icecube-upgrade-press-release-2026",
+        "src:icecube-official-beyond-icecube"
+      ],
+      "unit": "",
+      "value": 5,
+      "verified_at": "2026-09-16"
+    }
+  },
+  "status": "commissioning",
+  "subsystems": [
+    {
+      "description": [
+        {
+          "confidence": "verified",
+          "locator": "IceCube press release, February 2026",
+          "note": "",
+          "quote": "The new module types, mDOMs (red dots) and D-Eggs (blue dots), contain multiple photosensors in each module.",
+          "sources": [
+            "src:icecube-upgrade-press-release-2026"
+          ],
+          "value": "Two new kinds of light sensor, each with several photosensors.",
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "name": "mDOM and D-Egg modules"
+    }
+  ],
+  "summary": {
+    "plain": "Five extra, tightly packed strings of new light sensors added in the middle of IceCube to see lower-energy neutrinos and to measure the ice better.",
+    "technical": "Five new strings with more than 600 mDOM, D-Egg and calibration modules at the bottom centre of the existing 86-string array, deployed in the 2025/26 season."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "IceCube press release, February 2026",
+    "note": "",
+    "quote": "The Upgrade consists of five more closely spaced and more densely instrumented cables, or strings, of light sensors at the bottom center of the 86 existing strings",
+    "sources": [
+      "src:icecube-upgrade-press-release-2026"
+    ],
+    "value": "Densely instrumented strings of multi-sensor optical modules in the ice",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "ice_cherenkov",
+  "technology_classes": [
+    "ice_cherenkov"
+  ],
+  "type": "detector"
+}

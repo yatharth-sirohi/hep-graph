@@ -13,7 +13,7 @@
   "intervals": [
     {
       "confidence": "verified",
-      "end": "1991-04",
+      "end": "1992",
       "label": "final checkout",
       "locator": "www-sld.slac.stanford.edu/sldwww/sldintro/sldintro.html",
       "note": "",
@@ -29,22 +29,23 @@
       "confidence": "verified",
       "end": "1998-06",
       "label": "operating",
-      "locator": "INSPIRE experiment record 1109249",
-      "note": "",
-      "quote": "date_started: 1991-04",
+      "locator": "arXiv:hep-ex/0004026, abstract",
+      "note": "Physics data are 1992 to 1998 (the collaboration's final result). The INSPIRE record gives April 1991 as the start date.",
+      "quote": "complete 1992-1998 dataset",
       "sources": [
-        "src:colliders-historical-sld-inspire-experiment-record"
+        "src:colliders-historical-sld-inspire-experiment-record",
+        "src:rf12-sld-alr-final-arxiv-hep-ex-0004026"
       ],
-      "start": "1991-04",
+      "start": "1992",
       "status": "active",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     },
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": null,
       "label": "data-taking ended",
       "locator": "INSPIRE experiment record 1109249",
-      "note": "",
+      "note": "From the INSPIRE registry only; not checked against a paper of the experiment.",
       "quote": "date_completed: 1998-06",
       "sources": [
         "src:colliders-historical-sld-inspire-experiment-record"
@@ -79,9 +80,39 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:colliders-historical-sld-inspire-experiment-record",
-    "src:argus-lbl-major-detectors-1985"
+    "src:argus-lbl-major-detectors-1985",
+    "src:rf12-sld-alr-final-arxiv-hep-ex-0004026"
   ],
-  "specs": {},
+  "specs": {
+    "diameter": {
+      "approx": false,
+      "confidence": "derived",
+      "dimension": "length",
+      "display": "9,154 mm (4,577 mm radius)",
+      "locator": "LBL-91 Supplement (May 1985), SLD drawing (page 88 of the PDF)",
+      "note": "Derived: twice the radius of 4577 labelled on the design drawing. The drawing prints no unit; read as millimetres.",
+      "sources": [
+        "src:argus-lbl-major-detectors-1985"
+      ],
+      "unit": "mm",
+      "value": 9154,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "derived",
+      "dimension": "length",
+      "display": "8,912 mm (4,456 mm either side of the middle)",
+      "locator": "LBL-91 Supplement (May 1985), SLD drawing (page 88 of the PDF)",
+      "note": "Derived: twice the half-length of 4456 labelled on the design drawing. The drawing prints no unit; read as millimetres.",
+      "sources": [
+        "src:argus-lbl-major-detectors-1985"
+      ],
+      "unit": "mm",
+      "value": 8912,
+      "verified_at": "2026-12-22"
+    }
+  },
   "status": "completed",
   "subsystems": [],
   "summary": {

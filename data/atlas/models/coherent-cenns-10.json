@@ -1,0 +1,84 @@
+{
+  "configuration": {
+    "sources": [
+      "src:coherent-cenns-10-heath-thesis-2019",
+      "src:coherent-cenns-10-zettlemoyer-thesis-2020"
+    ],
+    "text": "CENNS-10 in its Engineering Run of early 2017, as described in a 2019 thesis. Only the active argon is drawn. The cylinder was replaced later in 2017."
+  },
+  "detector_id": "detector:coherent-cenns-10",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the active argon"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "24.8 cm",
+          "locator": "Heath thesis, section 5.7.1",
+          "note": "The coated acrylic cylinder that bounds the active argon, as modelled in the simulation; not the steel vessel around it.",
+          "quote": "acrylic cylinder 42.5 cm tall and 24.8 cm wide.",
+          "sources": [
+            "src:coherent-cenns-10-heath-thesis-2019"
+          ],
+          "unit": "cm",
+          "value": 24.8,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "42.5 cm",
+          "locator": "Heath thesis, section 5.7.1",
+          "note": "The coated acrylic cylinder that bounds the active argon, as modelled in the simulation; not the steel vessel around it.",
+          "quote": "acrylic cylinder 42.5 cm tall and 24.8 cm wide.",
+          "sources": [
+            "src:coherent-cenns-10-heath-thesis-2019"
+          ],
+          "unit": "cm",
+          "value": 42.5,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "active",
+      "name": "Active liquid argon",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "Cold liquid argon inside an acrylic cylinder. A nucleus struck inside makes a faint flash, seen by light sensors at the top and bottom."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Steel vessel and vacuum chamber",
+      "reason": "This outline shows the active argon only."
+    },
+    {
+      "name": "Light sensors",
+      "reason": "This outline shows the active argon only."
+    },
+    {
+      "name": "Water, copper and lead shielding",
+      "reason": "This outline shows the active argon only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "size_note": {
+    "locator": "Zettlemoyer thesis, section 3.2.1 Inner detector cryostat",
+    "quote": "The full CENNS-10 detector volume is defined by a stainless steel vessel with a diameter of 10.5” and height of 40”.",
+    "sources": [
+      "src:coherent-cenns-10-zettlemoyer-thesis-2020"
+    ],
+    "text": "The size given is of the active argon. The steel vessel that holds it is 10.5 inches across and 40 inches tall."
+  },
+  "slug": "coherent-cenns-10",
+  "template": "lar-box",
+  "type": "detector_model"
+}

@@ -5,7 +5,9 @@
     "KamiokaNDE"
   ],
   "beamline_ids": [],
-  "collaboration_ids": [],
+  "collaboration_ids": [
+    "collaboration:kamiokande"
+  ],
   "coverage": {
     "researched": "full",
     "tier": "A"
@@ -47,19 +49,36 @@
       "verified_at": "2026-09-17"
     },
     {
-      "confidence": "uncertain",
-      "end": null,
+      "confidence": "verified",
+      "end": "1996",
       "kind": "lifecycle",
-      "label": "Kamiokande-II (solar and supernova neutrino phase)",
+      "label": "Kamiokande-II and III (solar and supernova neutrino phase)",
       "locator": "Super-Kamiokande history page, entry “Dec. 1986”",
-      "note": "Status recorded as 'completed' because Kamiokande no longer operates (Super-Kamiokande, a newer/larger detector in the same mine, began operation in April 1996), but no source consulted states an explicit end/decommissioning date for Kamiokande itself; the end is left empty rather than assigning an unsourced date.",
+      "note": "The end is the Hyper-Kamiokande overview page's, which gives 1983 to 1996 as the years of Kamiokande. The last data used in the final solar-neutrino paper are earlier: “Kamiokande II and III from January 1987 through February 1995” (Particle Data Group 2016, neutrino mixing listings, footnote on FUKUDA 96).",
       "quote": "Dec. 1986 Kamiokande modified its detector to observe solar neutrinos.",
       "sources": [
-        "src:sk-history-page"
+        "src:sk-history-page",
+        "src:hk-outline-page",
+        "src:collab-kamiokande-pdg-mixing-2016"
       ],
       "start": "1986-12",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "completed",
+      "locator": "Hyper-Kamiokande overview page, Kamiokande / Super-Kamiokande / Hyper-Kamiokande comparison table",
+      "note": "",
+      "quote": "Kamiokande 1983～1996",
+      "sources": [
+        "src:hk-outline-page"
+      ],
+      "start": "1996",
       "status": "completed",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     }
   ],
   "key_specs": [
@@ -124,11 +143,18 @@
   "kind": "astrophysical_neutrino",
   "lineage": [],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "A history page: the Kamioka Observatory chronology, which records Kamiokande. No page of the experiment itself was found.",
+      "sources": [
+        "src:site-kamio"
+      ],
+      "value": "https://www-sk.icrr.u-tokyo.ac.jp/en/about/history/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "Kamiokande / Kamiokande-II",
   "notes": [
-    "No Kamiokande collaboration record is created: no source consulted gives a distinct collaboration name or roster separate from the later Super-Kamiokande collaboration.",
     "There is no experiment kind for a proton-decay search; Kamiokande's original proton-decay goal is recorded in physics_goals only, and the primary 'kind' instead reflects its best-known result (the SN1987A supernova-neutrino detection).",
     "The 'predecessor' relation between Super-Kamiokande and Kamiokande is recorded on experiment:super-kamiokande.",
     "Height for the 'Tank dimensions' key_spec (16 m) and the fiducial-mass range are carried in the quantity's display/note text because each entry holds a single value; see the quote for the full comparison-table row.",
@@ -178,7 +204,11 @@
     "src:sk-research-page",
     "src:sk-outline-page",
     "src:sk-5min-page",
-    "src:kamiokande-inspire-experiment"
+    "src:kamiokande-inspire-experiment",
+    "src:site-kamio",
+    "src:soudan-2-hep-ex9910026",
+    "src:collab-kamiokande-pdg-mixing-2016",
+    "src:hk-outline-page"
   ],
   "status": "completed",
   "summary": {

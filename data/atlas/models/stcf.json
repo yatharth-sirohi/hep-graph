@@ -16,26 +16,14 @@
       "axis": "z",
       "dims": {
         "length": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "480 cm",
-          "locator": "arXiv:2303.15790, Table 3.19, baseline design",
-          "note": "Length of the barrel muon detector along the beam.",
-          "quote": "185\n291\n85\n480\n107",
-          "sources": [
-            "src:colliders2-stcf-cdr-vol1-physics-detector-arxiv"
-          ],
-          "unit": "cm",
-          "value": 480,
-          "verified_at": "2026-12-22"
+          "from_spec": "length"
         },
         "r_in": {
           "approx": false,
           "confidence": "verified",
           "dimension": "length",
           "display": "185 cm",
-          "locator": "arXiv:2303.15790, Table 3.19, baseline design",
+          "locator": "arXiv:2303.15790, Table 3.19, column \"Baseline design\", row \"Rin [cm]\"",
           "note": "Inner radius of the barrel muon detector. The design's barrel is eight-sided; it is drawn round.",
           "quote": "185\n291\n85\n480\n107",
           "sources": [
@@ -50,7 +38,7 @@
           "confidence": "verified",
           "dimension": "length",
           "display": "291 cm",
-          "locator": "arXiv:2303.15790, Table 3.19, baseline design",
+          "locator": "arXiv:2303.15790, Table 3.19, column \"Baseline design\", row \"Rout [cm]\"",
           "note": "Outer radius, including the outer iron plate shielding. The design's barrel is eight-sided; it is drawn round.",
           "quote": "185\n291\n85\n480\n107",
           "sources": [

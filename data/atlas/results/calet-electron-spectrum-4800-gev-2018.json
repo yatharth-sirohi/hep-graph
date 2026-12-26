@@ -1,0 +1,95 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:1806.09728, abstract",
+    "quote": "Extended results on the cosmic-ray electron + positron spectrum from 11 GeV to 4.8 TeV are presented",
+    "sources": [
+      "src:space-calet-extended"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:calet"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "B"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:1806.09728, submission history",
+    "note": "",
+    "quote": "Submitted on 25 Jun 2018",
+    "sources": [
+      "src:space-calet-extended"
+    ],
+    "value": "2018-06-25",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:calet"
+  ],
+  "experiment_ids": [
+    "experiment:calet"
+  ],
+  "facility_ids": [],
+  "hepdata": null,
+  "id": "result:calet-electron-spectrum-4800-gev-2018",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "note": "",
+    "quote": "The observed energy spectrum above ∼1 TeV suggests a flux suppression consistent within the errors with the results of DAMPE, while CALET does not observe any significant evidence for a narrow spectral feature in the energy region around 1.4 TeV.",
+    "sources": [
+      "src:space-calet-extended"
+    ],
+    "value": "A suggested drop in the flux above about 1 TeV; no significant narrow feature near 1.4 TeV",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:space-calet-extended"
+      ],
+      "value": "https://arxiv.org/abs/1806.09728",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "CALET measures the cosmic-ray electron and positron spectrum up to 4.8 TeV",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:space-calet-extended"
+    ],
+    "value": "https://arxiv.org/abs/1806.09728",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "1806.09728",
+    "url": "https://arxiv.org/abs/1806.09728"
+  },
+  "publication_source_id": "src:space-calet-extended",
+  "published": null,
+  "result_type": "measurement",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:space-calet-extended"
+  ],
+  "summary": {
+    "plain": "CALET measured the same kind of spectrum as DAMPE from the Space Station. Its data also suggest that the flux drops above about 1 TeV, and show no significant sharp peak near 1.4 TeV.",
+    "technical": "Data to November 2017; 11 GeV to 4.8 TeV; suggests a suppression above about 1 TeV, consistent within the errors with DAMPE; flux lower than DAMPE and Fermi-LAT up to several hundred GeV."
+  },
+  "title": "CALET measures the cosmic-ray electron and positron spectrum up to 4.8 TeV",
+  "topic_ids": [
+    "topic:cosmic-rays",
+    "topic:indirect-dark-matter-detection"
+  ],
+  "type": "result",
+  "why_it_matters": "Independent instruments in orbit check one another where a dark-matter signal could hide."
+}

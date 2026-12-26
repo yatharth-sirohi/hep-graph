@@ -14,7 +14,7 @@
   "id": "detector:totem",
   "intervals": [
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": {
         "approx": true,
         "date": "2026-06",
@@ -22,7 +22,7 @@
       },
       "label": "operating",
       "locator": "INSPIRE experiment record 1110567, start date field",
-      "note": "",
+      "note": "From the INSPIRE registry only; not checked against a paper of the experiment.",
       "sources": [
         "src:colliders-lhc-totem-inspire-experiment-record"
       ],
@@ -80,7 +80,8 @@
   "sources": [
     "src:colliders-lhc-totem-home-cern-page",
     "src:colliders-lhc-totem-inspire-experiment-record",
-    "src:cern-ls3-farewell-2026"
+    "src:cern-ls3-farewell-2026",
+    "src:totem-nt2-bossini-2024"
   ],
   "specs": {
     "total_mass": {

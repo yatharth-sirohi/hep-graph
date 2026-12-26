@@ -12,19 +12,7 @@
     "axis": "z",
     "dims": {
       "d_out": {
-        "approx": false,
-        "confidence": "verified",
-        "dimension": "length",
-        "display": "7.7 m",
-        "locator": "arXiv:1011.0352, chapter 11, Table 11.1, barrel yoke",
-        "note": "Width across the eight-sided barrel yoke. The record's 8 m is the height of the whole detector as rolled in.",
-        "quote": "7.7 m\n7.7 m\n4.4 m",
-        "sources": [
-          "src:belle2-tdr-2010"
-        ],
-        "unit": "m",
-        "value": 7.7,
-        "verified_at": "2026-12-22"
+        "from_spec": "diameter"
       },
       "length": {
         "approx": true,

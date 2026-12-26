@@ -1,0 +1,125 @@
+{
+  "accelerator_ids": [],
+  "aliases": [],
+  "beamline_ids": [],
+  "collaboration_ids": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "D"
+  },
+  "external": {
+    "greybook": null,
+    "inspire_experiment": null,
+    "wikidata": null
+  },
+  "facility_roles": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "facility_id": "facility:lngs",
+      "locator": "arXiv:1802.07791, detector section",
+      "note": "",
+      "quote": "located in Hall A of the Laboratori Nazionali del Gran Sasso",
+      "role": "host",
+      "sources": [
+        "src:plots-cupid-0-2018"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "id": "experiment:cupid-0",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "2018-12",
+      "label": "first phase",
+      "locator": "arXiv:2206.05130, abstract",
+      "note": "",
+      "quote": "The first project phase (March 2017 – December 2018)",
+      "sources": [
+        "src:plots-cupid-0-2022"
+      ],
+      "start": "2017-03",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": "2020-02",
+      "label": "second and last phase",
+      "locator": "arXiv:2206.05130, abstract",
+      "note": "",
+      "quote": "After a six months long detector upgrade, CUPID-0 began its second and last phase (June 2019 – February 2020).",
+      "sources": [
+        "src:plots-cupid-0-2022"
+      ],
+      "start": "2019-06",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "label": "data taking over",
+      "locator": "arXiv:2206.05130, abstract",
+      "note": "",
+      "quote": "CUPID-0 began its second and last phase (June 2019 – February 2020)",
+      "sources": [
+        "src:plots-cupid-0-2022"
+      ],
+      "start": "2020-02",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "key_specs": [],
+  "kind": "double_beta_decay",
+  "lineage": [],
+  "links": {
+    "website": null
+  },
+  "name": "CUPID-0",
+  "notes": [
+    "No collaboration record: the sources consulted name an author list, not a collaboration with a roster of its own."
+  ],
+  "physics_goals": [
+    {
+      "confidence": "verified",
+      "locator": "arXiv:1802.07791, abstract",
+      "note": "",
+      "quote": "CUPID-0, the first large array of scintillating Zn82 Se cryogenic calorimeters implementing particle identification",
+      "sources": [
+        "src:plots-cupid-0-2018"
+      ],
+      "value": "Search for neutrinoless double beta decay of selenium-82",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:plots-cupid-0-2018",
+    "src:plots-cupid-0-2022"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "CUPID-0 was a first large test of glowing crystals, cooled near absolute zero under an Italian mountain, to look for a very rare nuclear decay in selenium.",
+    "technical": "Array of scintillating Zn82Se cryogenic calorimeters at LNGS, the first medium-scale demonstrator of the scintillating-bolometer technique."
+  },
+  "team": {
+    "confidence": "verified",
+    "locator": "arXiv:1802.07791, author list",
+    "note": "",
+    "quote": "CUPID-0 collaboration: O. Azzolini, M.T. Barrera, J.W. Beeman, F. Bellini",
+    "sources": [
+      "src:plots-cupid-0-2018"
+    ],
+    "value": "The CUPID-0 collaboration, working at the Gran Sasso laboratory in Italy.",
+    "verified_at": "2026-12-22"
+  },
+  "topic_ids": [
+    "topic:neutrinoless-double-beta-decay",
+    "topic:neutrino-physics"
+  ],
+  "type": "experiment"
+}

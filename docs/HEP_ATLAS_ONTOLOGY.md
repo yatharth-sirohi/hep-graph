@@ -325,8 +325,11 @@ bundle shapes: `docs/HEP_ATLAS_GEOMETRY.md`.
 **A26. Coverage of the whole field (2026-10-26).** The Atlas aims to cover
 ground-based, underground and underwater experimental high-energy physics:
 the energy, neutrino, rare-process and cosmic frontiers, with high-energy
-nuclear physics where it shares facilities and methods. Space missions (no
-fixed site) and gravitational-wave observatories stay out of scope. Added
+nuclear physics where it shares facilities and methods. (As first
+written, A26 left out space missions and gravitational-wave observatories.
+A38 brings in particle detectors in space, which have no place on the globe;
+A39 brings in the gravitational-wave observatories, as multimessenger
+partners.) Added
 `facility.kind` `astronomical_observatory` (CMB and dark-energy telescopes)
 and `experiment.kind` values `cmb`, `dark_energy_survey`, `nucleon_decay`,
 `hadron_structure`, `electroweak_precision` (parity violation and weak-charge
@@ -831,7 +834,11 @@ combinations are marks in a series of their own, with `definition` "combination"
 
 *Measurement file.* `schema`, `type` (`measurement`), `slug`, `plot`, `label`,
 `short_label` (at most 24 characters), exactly one of `experiment_id` and
-`experiment_name`, `result_id` (the Atlas result from the same paper, or
+`experiment_name`, `experiment_page_ids` (optional, only with
+`experiment_name`: the experiment records that tell the story of that name,
+when it is a predecessor, one part of an experiment or a combination; the
+point keeps its own name, links to those pages and those pages list the plot),
+`result_id` (the Atlas result from the same paper, or
 `null`), `role` (`data`, `average`, `prediction`), `paper` (`arxiv`, `doi`,
 `journal`, `title`; at least an arXiv number or a DOI), `date`, `date_kind`
 (`preprint`, the first arXiv version; else `publication`; else a sourced
@@ -1014,6 +1021,47 @@ copy, so that one unmirrored part can end at both: ATLAS's inner barrel muon
 layer stops at the two inner end-cap wheels. The named layer must be mirrored
 (`model-bound` otherwise), and only z faces take the sign.
 
+**A38. Particle detectors in space, and `in_orbit` (2026-12-25).** This amends
+A26: particle detectors in space are in scope. Something in orbit has no facility, no site and no ground coordinates.
+`experiment` and `detector` gain an optional sourced value `in_orbit`
+(`{"value": "On the International Space Station", "quote", "sources", ...}`):
+a short phrase saying where it is, shown as "In orbit: ..." with the words
+that it is not on the globe. An experiment with `in_orbit` needs no
+`facility_roles` entry or site (section 9). The validator fails
+(`in-orbit-with-ground-place`) if a record in orbit, or a detector of an
+experiment in orbit, names a facility role, a site, a placement or coordinates. A balloon
+(ANITA) is not in orbit: it stays at its launch site with its caveat.
+
+**A39. Gravitational-wave multimessenger partners (2026-12-25).** A26's
+"gravitational-wave observatories stay out of scope" is narrowed: LIGO, Virgo
+and KAGRA have records as multimessenger partners, as section 3.2 of
+`HEP_ATLAS_RESEARCH_METHOD.md` always said. Their internal instrumentation is
+not researched to Atlas depth (arm length, place and history only), and each
+record says so in `notes`. Adds `experiment.kind` `gravitational_wave` and
+technology class `laser_interferometer`; facilities are
+`astroparticle_observatory`.
+
+**A41. Stretch data: the rules of "Do these measurements agree?" (2026-12-25).**
+`data/atlas/models/agree.json` has `type: "agree_facts"`: the `rules` the page
+applies (weighted average, chi-square, scale factor, shared error, p-value),
+each with a formula, a source, a quote and a locator; `cases`, the published
+combinations it can set up per `<plot>/<panel>` (the measurement points that went
+in and the point that holds the published value); and `contains`, the experiments
+inside a combination whose words name none. It holds no measured number: values
+are the plots' own. `models.py` checks that every named point is drawn by some
+measurement file. It is not a detector model.
+
+**A42. Stretch data: real collision events of "Find a particle" (2026-12-25).**
+`data/atlas/models/find-particle.json` has `type: "dimuon_facts"`: the sourced
+`facts` (the muon mass and the PDG masses and widths of the eight particles
+marked), a `record` of cited statements from the CERN Open Data record (purpose,
+selection, licence, file) and an `events` block (the CSV's address, size and
+Adler-32, and the packed file's path, size, SHA-256 and event count).
+`models.py` checks it like the other sourced files; the checksum must be the one
+the record quotes. `scripts/atlas_dimuon.py` packs the CSV into
+`static/atlas/events/`, a committed file outside `generated/`. It is not a
+detector model either.
+
 **A43. Three trackers to bend a track through (2026-12-25).**
 `data/atlas/models/bend.json` has `type: "bend_facts"`: `formulas` (`curvature`,
 the sourced 0.3 of p = 0.3 B R; `sagitta`, `resolution` and `scattering`, quotes;
@@ -1031,6 +1079,47 @@ outer, or a `ramp: {n, inner, outer}` that varies evenly with radius; a
 or `{"from_model": "<slug>", "layer": "<id>", "dim": "<key>"}` stands for that
 sourced value. `models.py` checks the file (`model-quote`, `model-dimension`,
 `model-from-spec`, `model-count`). It is not a detector model.
+
+**A44. Stretch data: where neutrino experiments sit (2026-12-25).**
+`data/atlas/models/baseline-map.json` has `type: "baseline_map"` and drives
+`/atlas/view/baseline`. `experiments` each have `places` (a sourced `distance`
+in m or km per detector) and an `energy` (a `peak`, `mean` or `range` in MeV or
+GeV, or the name of a shared entry of `spectra`), and an optional quoted `why`.
+`splittings` are the published mass splittings and mixings, `formula` the
+quoted 1.267, `published` the statement the page reproduces, and `not_plotted`
+lists the other neutrino experiments with a reason. `baseline_map.py` requires
+each number to appear in its quote. Not a detector model.
+
+**A45. What a plus-or-minus is made of (2026-12-25).**
+`data/atlas/models/error-budget.json` has `type: "error_budget"`. It holds no
+new measurement, only what points at the plots' measured values: `sets` (the
+quantities the page offers: `plot`, `panels`, `unit`, `default`), `splits` (the
+statistical and systematic `parts` a paper prints for a value whose measurement
+record holds only a total or nothing, each with `quote`, `locator`, `sources`
+and, where the paper prints another unit, `factor`), `named` (the largest
+systematic source a paper names) and `remarks` (what a paper that prints no parts
+says of its total in words). A split's `note` is shown to the reader. `models.py` checks that each names a drawn,
+measured value; that a part is a number of its quote; that no record holding its
+own parts is split again (`model-budget`); and that the parts make the record's
+total in quadrature within 5 %.
+
+**A46. Goals beside today's best: `frontier.json` (2026-12-25).**
+`data/atlas/models/frontier.json` (`type: frontier`, `views/frontier.js`) holds,
+for one question at a time, the goals experiments have stated. **A goal is not a
+measurement:** goals live only in this file, never in `measurements/` or
+`limits/`, and a `projection` kind was deliberately not added to the measurement
+format. Each goal has `value`, `quote`, `locator`, `sources`, `year` (when the
+goal was stated), `level` (the confidence level the quote prints, or
+`"not stated"`, or `"3σ"` for a discovery reach; where the level is printed
+away from the value, `level_quote` and `level_locator` give those words), `assumes` (exposure or running time), `stated_as`, and
+`on_scale`, with `why_off` for a goal on another definition. Today's `best` is
+never read from a goal: its `from` is `measurements`, `precision`, `curves`
+(published limit curves read at one mass), `stated` (a result with its own quote)
+or `none`, and the build works it out. A question's optional `also` is a published
+limit shown beside today's best and never on the scale, with `why` (a limit that
+combines several experiments, for instance). `scaling` holds the sourced
+exposure-scaling powers (1 and 0.5). `frontier.py` checks it; it is not a
+detector model.
 
 **A47. The figures of the decay checker (2026-12-25).**
 `data/atlas/models/decay-check.json` has `type: "decay_facts"`: `constants` (c,
@@ -1054,58 +1143,6 @@ and collisions per second the page reproduces). Each is a sourced value with a
 quote and a locator; `models.py` checks it with the layer models' rules. It is
 not a detector model.
 
-**A45. What a plus-or-minus is made of (2026-12-25).**
-`data/atlas/models/error-budget.json` has `type: "error_budget"`. It holds no
-new measurement, only what points at the plots' measured values: `sets` (the
-quantities the page offers: `plot`, `panels`, `unit`, `default`), `splits` (the
-statistical and systematic `parts` a paper prints for a value whose measurement
-record holds only a total or nothing, each with `quote`, `locator`, `sources`
-and, where the paper prints another unit, `factor`), `named` (the largest
-systematic source a paper names) and `remarks` (what a paper that prints no parts
-says of its total in words). A split's `note` is shown to the reader. `models.py` checks that each names a drawn,
-measured value; that a part is a number of its quote; that no record holding its
-own parts is split again (`model-budget`); and that the parts make the record's
-total in quadrature within 5 %.
-
-**A42. Stretch data: real collision events of "Find a particle" (2026-12-25).**
-`data/atlas/models/find-particle.json` has `type: "dimuon_facts"`: the sourced
-`facts` (the muon mass and the PDG masses and widths of the eight particles
-marked), a `record` of cited statements from the CERN Open Data record (purpose,
-selection, licence, file) and an `events` block (the CSV's address, size and
-Adler-32, and the packed file's path, size, SHA-256 and event count).
-`models.py` checks it like the other sourced files; the checksum must be the one
-the record quotes. `scripts/atlas_dimuon.py` packs the CSV into
-`static/atlas/events/`, a committed file outside `generated/`. It is not a
-detector model either.
-
-**A41. Stretch data: the rules of "Do these measurements agree?" (2026-12-25).**
-`data/atlas/models/agree.json` has `type: "agree_facts"`: the `rules` the page
-applies (weighted average, chi-square, scale factor, shared error, p-value),
-each with a formula, a source, a quote and a locator; `cases`, the published
-combinations it can set up per `<plot>/<panel>` (the measurement points that went
-in and the point that holds the published value); and `contains`, the experiments
-inside a combination whose words name none. It holds no measured number: values
-are the plots' own. `models.py` checks that every named point is drawn by some
-measurement file. It is not a detector model.
-
-**A46. Goals beside today's best: `frontier.json` (2026-12-25).**
-`data/atlas/models/frontier.json` (`type: frontier`, `views/frontier.js`) holds,
-for one question at a time, the goals experiments have stated. **A goal is not a
-measurement:** goals live only in this file, never in `measurements/` or
-`limits/`, and a `projection` kind was deliberately not added to the measurement
-format. Each goal has `value`, `quote`, `locator`, `sources`, `year` (when the
-goal was stated), `level` (the confidence level the quote prints, or
-`"not stated"`, or `"3σ"` for a discovery reach; where the level is printed
-away from the value, `level_quote` and `level_locator` give those words), `assumes` (exposure or running time), `stated_as`, and
-`on_scale`, with `why_off` for a goal on another definition. Today's `best` is
-never read from a goal: its `from` is `measurements`, `precision`, `curves`
-(published limit curves read at one mass), `stated` (a result with its own quote)
-or `none`, and the build works it out. A question's optional `also` is a published
-limit shown beside today's best and never on the scale, with `why` (a limit that
-combines several experiments, for instance). `scaling` holds the sourced
-exposure-scaling powers (1 and 0.5). `frontier.py` checks it; it is not a
-detector model.
-
 **A50. The seminar kit's ready-made kits (2026-12-25).**
 `data/atlas/models/seminar-kits.json` has `type: "seminar_kits"`: `kits`, each
 with its own `id`, a `title`, a `lede` and distinct `items`. An item is the
@@ -1115,16 +1152,6 @@ address of a page under `/atlas/` (`view/plot/<plot>[/<panel>]`,
 Every address must have something behind it (`model-kit-item`), and each kit is
 for a topic that has a plot, so it lists at least one `view/plot/` address
 (same rule id). It is not a detector model and has no row in the model index.
-
-**A44. Stretch data: where neutrino experiments sit (2026-12-25).**
-`data/atlas/models/baseline-map.json` has `type: "baseline_map"` and drives
-`/atlas/view/baseline`. `experiments` each have `places` (a sourced `distance`
-in m or km per detector) and an `energy` (a `peak`, `mean` or `range` in MeV or
-GeV, or the name of a shared entry of `spectra`), and an optional quoted `why`.
-`splittings` are the published mass splittings and mixings, `formula` the
-quoted 1.267, `published` the statement the page reproduces, and `not_plotted`
-lists the other neutrino experiments with a reason. `baseline_map.py` requires
-each number to appear in its quote. Not a detector model.
 
 ## 0. Ground rules
 
@@ -1364,6 +1391,7 @@ energy **Q**), `target` (**S** string), `secondary_beam` (**S**: e.g.
 | --- | --- |
 | `kind` | `collider` \| `fixed_target` \| `accelerator_neutrino` \| `reactor_neutrino` \| `solar_neutrino` \| `atmospheric_neutrino` \| `astrophysical_neutrino` \| `direct_dark_matter` \| `axion` \| `double_beta_decay` \| `neutrino_mass` \| `muon_precision` \| `rare_kaon` \| `long_lived_particle` \| `cosmic_ray` \| `gamma_ray` \| `heavy_ion` \| `cevns` \| `other` (an experiment can list a `secondary_kinds` array) |
 | `collaboration_ids` | usually one |
+| `team` | **S** string, only where `collaboration_ids` is empty: who did the work, as a sourced sentence the record page prints ("No named collaboration is recorded. Who did the work: …"). `notes` still says why there is no collaboration record. A collaboration record is written where the team signs as "the X Collaboration", or publications cite its papers under that name; a passing use of the word by others is not enough |
 | `facility_ids`, `site_ids`, `detector_ids`, `beamline_ids`, `accelerator_ids` | |
 | `topic_ids` | many-to-many |
 | `intervals` | **I** — the historical model; must not collapse to one row when richer information exists |
@@ -1471,6 +1499,16 @@ the collaboration's formation year and ≤ `as_of`, and labels this as
 `significance` (**S** string exactly as reported, e.g. "5.9σ local"),
 `publication` (External reference), `official_url` (**S**), `hepdata`
 (url|null), `sources`.
+
+A `key_value` that is a limit says so in its own `display`: it begins with
+`<` or `>` (or words it, "excluded below"), followed where the source states
+them by the confidence level and the mass it holds at ("< 3.4 x 10^-44 cm^2
+(90% CL, at 55 GeV/c²)"). Cards and panels read the side from that wording
+(`model.js` `boundOf`) and label the number "upper limit" or "lower limit".
+A number of a limit paper that is not itself a limit (a detector's threshold)
+carries a `label` that names it, and cards and panels use that label instead.
+The validator (`limit-shown-bare`) and `tests/test_atlas_card_facts.py` reject
+a limit result with a bare number.
 
 The validator rejects a `discovery` whose `significance` note does not
 exist; the scientific reviewer rejects a `discovery` whose source says

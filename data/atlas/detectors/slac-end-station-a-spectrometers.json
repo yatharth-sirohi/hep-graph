@@ -1,0 +1,131 @@
+{
+  "aliases": [
+    "SLAC-MIT spectrometers"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "experiment_ids": [
+    "experiment:slac-mit-deep-inelastic-scattering"
+  ],
+  "id": "detector:slac-end-station-a-spectrometers",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "1973",
+      "kind": "lifecycle",
+      "label": "inelastic scattering programme",
+      "locator": "Taylor Nobel Lecture, closing paragraphs",
+      "note": "The elastic-scattering runs began earlier in 1967 (Taylor: first runs by May; Kendall: early 1967). The end year is that of the series of inelastic electron-nucleon scattering experiments per Riordan; Kendall says the experiments \"continued well into the 1970s\".",
+      "quote": "They began in August 1967, using the 20 GeV spectrometer.",
+      "sources": [
+        "src:disc-nobel-lecture-taylor-1990",
+        "src:disc-slac-pub-5724-riordan"
+      ],
+      "start": "1967-08",
+      "status": "active",
+      "verified_at": "2026-10-26"
+    },
+    {
+      "confidence": "approximate",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "completed",
+      "locator": "Riordan, SLAC-PUB-5724, abstract",
+      "note": "Year precision; the Nobel press release says \"the end of the 1960s and the beginning of the 1970s\", Kendall says later measurements continued well into the 1970s.",
+      "quote": "inelastic electron-nucleon scattering experiments conducted between 1967 and 1973 at the Stanford",
+      "sources": [
+        "src:disc-slac-pub-5724-riordan"
+      ],
+      "start": "1973",
+      "status": "completed",
+      "verified_at": "2026-10-26"
+    }
+  ],
+  "links": {},
+  "name": "End Station A spectrometers",
+  "notes": [
+    "The dates are those of the SLAC-MIT inelastic scattering programme, not of the spectrometers themselves.",
+    "A third, smaller spectrometer for 1.6 GeV electrons was used in one set of large-angle measurements (Kendall, Nobel lecture)."
+  ],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": "1973",
+      "locator": "Kendall, Nobel lecture (1990)",
+      "note": "The laboratory campus, not the end station itself.",
+      "quote": "Plan view of End Station A and the two principal magnetic spectrometers employed for analysis of scattered electrons.",
+      "role": "main",
+      "site_id": "site:slac-menlo-park-campus",
+      "sources": [
+        "src:disc-nobel-lecture-kendall-1990"
+      ],
+      "start": "1967-08",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:disc-nobel-lecture-taylor-1990",
+    "src:disc-slac-pub-5724-riordan",
+    "src:disc-nobel-lecture-kendall-1990"
+  ],
+  "specs": {},
+  "status": "completed",
+  "subsystems": [
+    {
+      "description": [
+        {
+          "confidence": "verified",
+          "locator": "Kendall, Nobel lecture (1990)",
+          "note": "",
+          "quote": "Configuration of the 8 GeV spectrometer, employed at scattering angles greater than 12°.",
+          "sources": [
+            "src:disc-nobel-lecture-kendall-1990"
+          ],
+          "value": "The spectrometer used at the larger scattering angles.",
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "name": "8 GeV spectrometer"
+    },
+    {
+      "description": [
+        {
+          "confidence": "verified",
+          "locator": "Riordan, SLAC-PUB-5724",
+          "note": "",
+          "quote": "the 20 GeV spectrometer",
+          "sources": [
+            "src:disc-slac-pub-5724-riordan"
+          ],
+          "value": "The spectrometer used for the first inelastic measurements at small angles.",
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "name": "20 GeV spectrometer"
+    }
+  ],
+  "summary": {
+    "plain": "Huge magnet arms swinging around a liquid hydrogen target that measured how electrons bounced off protons; far more bounced hard than expected, revealing quarks inside.",
+    "technical": "Two principal magnetic spectrometers in SLAC End Station A, for 8 GeV and 20 GeV scattered electrons, rotating about a liquid hydrogen or deuterium target in the electron beam of the two-mile linear accelerator."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "Kendall, Nobel lecture (1990)",
+    "note": "",
+    "quote": "Plan view of End Station A and the two principal magnetic spectrometers employed for analysis of scattered electrons.",
+    "sources": [
+      "src:disc-nobel-lecture-kendall-1990"
+    ],
+    "value": "Large magnetic spectrometers for scattered electrons, 8 GeV and 20 GeV",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "spectrometer",
+  "technology_classes": [
+    "spectrometer"
+  ],
+  "type": "detector"
+}

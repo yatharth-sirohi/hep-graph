@@ -1,0 +1,71 @@
+{
+  "configuration": {
+    "sources": [
+      "src:picolon-background-stability-annual-modulation-2025"
+    ],
+    "text": "One part, not the whole detector: one of the two sodium iodide crystals in the shield at Kamioka, the one (Ingot #94) analysed in the 2025 paper."
+  },
+  "detector_id": "detector:picolon",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The centre of the crystal"
+  },
+  "layers": [
+    {
+      "axis": "x",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "76.2 mm",
+          "locator": "arXiv:2509.22021, section 2",
+          "note": "",
+          "quote": "The cylindrical crystals have a diameter of 76.2 mm and a length of 76.2 mm.",
+          "sources": [
+            "src:picolon-background-stability-annual-modulation-2025"
+          ],
+          "unit": "mm",
+          "value": 76.2,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "76.2 mm",
+          "locator": "arXiv:2509.22021, section 2",
+          "note": "",
+          "quote": "The cylindrical crystals have a diameter of 76.2 mm and a length of 76.2 mm.",
+          "sources": [
+            "src:picolon-background-stability-annual-modulation-2025"
+          ],
+          "unit": "mm",
+          "value": 76.2,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "crystal",
+      "name": "Sodium iodide crystal",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "The ultra-pure crystal gives a flash of light when a particle strikes it, and a light sensor at one end reads the flash."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The second crystal, the light sensors and their housing",
+      "reason": "The second crystal has the same size but was left out of the paper's analysis."
+    },
+    {
+      "name": "The copper and lead shield",
+      "reason": "Its drawing labels a width and a height but no depth."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "picolon",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

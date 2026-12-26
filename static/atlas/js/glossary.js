@@ -152,6 +152,12 @@ export async function annotatePage(root) {
   for (const part of parts) annotate(part, seen, terms);
 }
 
+/** Open one term's definition beside `anchor` (the search box, when a term is chosen there). */
+export async function showTerm(anchor, id) {
+  const term = (await loadTerms()).find((t) => t.id === id);
+  if (term) openPopover(anchor, term);
+}
+
 // ------------------------------------------------------------------ popover
 let pop = null;
 let activeButton = null;
@@ -236,12 +242,14 @@ function place() {
 
 function openPopover(button, term) {
   ensurePopover();
-  if (activeButton) activeButton.setAttribute('aria-expanded', 'false');
+  if (activeButton?.classList.contains('gloss-term')) activeButton.setAttribute('aria-expanded', 'false');
   activeButton = button;
   fillPopover(term);
   pop.hidden = false;
-  button.setAttribute('aria-expanded', 'true');
-  button.setAttribute('aria-controls', 'gloss-pop');
+  if (button.classList.contains('gloss-term')) {
+    button.setAttribute('aria-expanded', 'true');
+    button.setAttribute('aria-controls', 'gloss-pop');
+  }
   place();
   pop.focus({ preventScroll: true });
   if (!listening) {
@@ -263,8 +271,10 @@ export function closePopover({ restoreFocus = true } = {}) {
   pop.hidden = true;
   activeButton = null;
   if (button) {
-    button.setAttribute('aria-expanded', 'false');
-    button.removeAttribute('aria-controls');
+    if (button.classList.contains('gloss-term')) {
+      button.setAttribute('aria-expanded', 'false');
+      button.removeAttribute('aria-controls');
+    }
     if (restoreFocus && hadFocus && button.isConnected) button.focus({ preventScroll: true });
   }
   if (listening) {

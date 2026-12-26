@@ -256,6 +256,7 @@ export const KIND_LABELS = {
   dark_energy_survey: 'Dark-Energy Survey',
   hadron_structure: 'Hadron Structure & Spectroscopy',
   neutron_precision: 'Neutron Precision',
+  gravitational_wave: 'Gravitational Waves',
   // technology classes
   lar_tpc: 'Liquid-Argon TPC',
   xenon_tpc: 'Liquid-Xenon TPC',
@@ -551,6 +552,18 @@ export function byStart(intervals) {
   return [...(intervals || [])].sort((a, b) => startText(a).localeCompare(startText(b)));
 }
 
+/** Which side of a limit a result's key value bounds, read from its authored wording ("<",
+ * ">", "excluded"): 'upper limit', 'lower limit', 'exclusion limit', or null. A value quoted
+ * with an error is a measurement, whatever range its wording names; a number of standard
+ * deviations ("> 5σ") is a significance. */
+export function boundOf(q) {
+  const text = String((q && q.display) || '');
+  if (/±|\+-|\d\s*σ/.test(text)) return null;
+  if (/[<≤]|\bupper (limit|bound)\b/i.test(text)) return 'upper limit';
+  if (/[>≥]|\blower (limit|bound)\b|\bexcluded below\b/i.test(text)) return 'lower limit';
+  return /\bexclu(ded|sion)\b/i.test(text) ? 'exclusion limit' : null;
+}
+
 /** One stage in words: its label as written, the status only where the label does not say
  * it, then its dates. */
 export function stageLine(iv) {
@@ -560,6 +573,13 @@ export function stageLine(iv) {
   const saidByDates = status === 'planned' && /^planned\b/.test(when);
   if (!label) return saidByDates ? raised(when) : `${raised(status)} (${when})`;
   return label.toLowerCase().includes(status) || saidByDates ? `${label} (${when})` : `${label}: ${raised(status)} (${when})`;
+}
+
+/** What a result's headline number is, where the record says it: its own `label`, or the side of
+ * a limit (`boundOf`). Null for anything else. */
+export function keyValueName(result) {
+  const kv = result.key_value || {};
+  return kv.label || boundOf(kv);
 }
 
 export function quantityText(q) {

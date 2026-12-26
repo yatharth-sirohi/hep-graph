@@ -72,7 +72,15 @@
   "kind": "heavy_ion",
   "lineage": [],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "The experiment's own site; a page of it was read, its front page did not answer when tried.",
+      "sources": [
+        "src:site-cbm"
+      ],
+      "value": "https://www.cbm.gsi.de/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "CBM",
   "notes": [
@@ -100,7 +108,8 @@
   ],
   "sources": [
     "src:hadron2-cbm-detectors-electronics-arxiv-2025",
-    "src:hadron2-cbm-status-arxiv-2020"
+    "src:hadron2-cbm-status-arxiv-2020",
+    "src:site-cbm"
   ],
   "status": "construction",
   "summary": {

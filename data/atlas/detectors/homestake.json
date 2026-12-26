@@ -105,9 +105,40 @@
     "src:rf06-davis-nobel-lecture-2002",
     "src:surf-our-story",
     "src:vf-davis-nobel-biographical-2002",
-    "src:dw-nobel-2002-physics-advanced-information"
+    "src:dw-nobel-2002-physics-advanced-information",
+    "src:homestake-bnl-nobel-2002"
   ],
   "specs": {
+    "diameter": {
+      "approx": false,
+      "confidence": "derived",
+      "dimension": "length",
+      "display": "20 feet (6.10 m)",
+      "locator": "Brookhaven history page on the 2002 Nobel Prize, paragraph on Davis's experiment",
+      "note": "The tank, which lies on its side and is the whole detector. The source prints feet; converted at 0.3048 m to the foot.",
+      "quote": "The Homestake mine tank, 20 feet in diameter and 48 feet long, held 100,000 gallons of perchloroethylene",
+      "sources": [
+        "src:homestake-bnl-nobel-2002"
+      ],
+      "unit": "m",
+      "value": 6.096,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "derived",
+      "dimension": "length",
+      "display": "48 feet (14.63 m)",
+      "locator": "Brookhaven history page on the 2002 Nobel Prize, paragraph on Davis's experiment",
+      "note": "Length of the horizontal tank. The source prints feet; converted at 0.3048 m to the foot.",
+      "quote": "The Homestake mine tank, 20 feet in diameter and 48 feet long, held 100,000 gallons of perchloroethylene",
+      "sources": [
+        "src:homestake-bnl-nobel-2002"
+      ],
+      "unit": "m",
+      "value": 14.6304,
+      "verified_at": "2026-12-22"
+    },
     "target_mass": {
       "approx": false,
       "confidence": "verified",

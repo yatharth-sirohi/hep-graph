@@ -31,7 +31,15 @@
   "is_collider": false,
   "kind": "synchrotron",
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-sis18"
+      ],
+      "value": "https://www.gsi.de/en/work/accelerator_operations/accelerators/heavy_ion_synchrotron_sis18",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "SIS18 heavy-ion synchrotron",
   "notes": [
@@ -46,7 +54,8 @@
   "sources": [
     "src:hadron2-gsi-accelerator-facility-page",
     "src:hadron2-fair-accelerator-page",
-    "src:hadron2-gsi-history-page"
+    "src:hadron2-gsi-history-page",
+    "src:site-sis18"
   ],
   "specs": {
     "circumference": {

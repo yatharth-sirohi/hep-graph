@@ -1,0 +1,43 @@
+{
+  "configuration": {
+    "sources": [
+      "src:gallex-gno-solar-review-1009-0852"
+    ],
+    "text": "The target tank of GALLEX and GNO (1991-2003). Counting is chemical: the detector has no light sensors."
+  },
+  "detector_id": "detector:gallex-gno",
+  "draws": "main_volume",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the tank"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "tank_diameter"
+        },
+        "length": {
+          "from_spec": "tank_height"
+        }
+      },
+      "id": "tank",
+      "name": "Gallium chloride tank",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "A tank of gallium chloride solution. Neutrinos turn a few gallium atoms into germanium, which is taken out chemically and counted."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Germanium extraction plant and proportional counters",
+      "reason": "This outline shows the target tank only."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "gallex-gno",
+  "template": "water-tank",
+  "type": "detector_model"
+}

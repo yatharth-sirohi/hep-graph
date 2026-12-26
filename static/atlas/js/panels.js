@@ -6,7 +6,7 @@
 import * as loader from './loader.js';
 import { headerPopupOpen } from './header-menus.js';
 import {
-  quantityText, fmtDate, fmtInterval, titleCase, specLabel, kindLabel, regionName, readerNote, statusEra, statusForTimeline, activeIn, byStart, stageLine, timelineAbsenceReason, topicFamily,
+  quantityText, fmtDate, fmtInterval, titleCase, specLabel, kindLabel, regionName, readerNote, statusEra, statusForTimeline, activeIn, byStart, stageLine, timelineAbsenceReason, topicFamily, keyValueName,
 } from './model.js';
 import * as provenance from './provenance.js';
 import { greatCircleM, initialBearing } from './geo.js';
@@ -155,6 +155,13 @@ function quantityReadable(quantity) {
     .replace(/(\d)\s*x\s*10\^/g, '$1 × 10^')
     .replace(/\^([+-]?\d+(?:\.\d+)?)/g, '^{$1}');
   return readableText(display);
+}
+
+/** The row name over a result's number: a limit is never just a "Key value". */
+function foundLabel(result) {
+  const named = result.key_value_text ? null : keyValueName(result);
+  if (named) return named[0].toUpperCase() + named.slice(1);
+  return result.result_type === 'limit' && result.key_value_text ? 'Limit' : 'Key value';
 }
 
 function keyValueList(pairs) {
@@ -686,6 +693,14 @@ function experimentBadge(record, timelineState) {
 }
 
 // ------------------------------------------------------------------ facility
+/** The record's own addresses (links.website and any other), each as a link; null when none. */
+function officialLinks(record) {
+  const links = Object.entries(record.links || {}).filter(([, v]) => v);
+  return links.length
+    ? h('ul', { class: 'entity-list official-links' }, links.map(([k, v]) => h('li', {}, h('a', { href: v, target: '_blank', rel: 'noopener' }, `${titleCase(k)}: ${v}`))))
+    : null;
+}
+
 async function renderFacility(id, timelineState) {
   const facility = ATLAS.facilities[id];
   if (!facility) return emptyNote('Unknown facility.');
@@ -737,10 +752,7 @@ async function renderFacility(id, timelineState) {
   sections.add('Results', resultLinks(results), { lists: 'results' });
   sections.add('Documents', documentLinks(documents));
 
-  const links = Object.entries(facility.links || {}).filter(([, v]) => v);
-  sections.add('Official links', links.length
-    ? h('ul', { class: 'entity-list' }, links.map(([k, v]) => h('li', {}, h('a', { href: v, target: '_blank', rel: 'noopener' }, `${titleCase(k)}: ${v}`))))
-    : null);
+  sections.add('Official links', officialLinks(facility));
 
   const related = (facility.related_facility_ids || []).map((rid) => ATLAS.facilities[rid]).filter(Boolean);
   sections.add('Related facilities', recordLinks(related));
@@ -1039,6 +1051,13 @@ async function peopleInHepGraph(collaborationIds) {
 }
 
 // ---------------------------------------------------------------- experiment
+// A38: something in orbit has no place on the ground, so the globe cannot show it; say so.
+function orbitLine(record) {
+  return record.in_orbit
+    ? h('p', { class: 'orbit-line' }, [h('strong', {}, 'In orbit: '), `${record.in_orbit}. It is not on the globe, which shows places on the ground.`])
+    : null;
+}
+
 async function renderExperiment(id, timelineState) {
   const exp = ATLAS.experiments[id];
   if (!exp) return emptyNote('Unknown experiment.');
@@ -1048,8 +1067,10 @@ async function renderExperiment(id, timelineState) {
   const frag = document.createDocumentFragment();
   const sections = panelSections(frag);
   frag.appendChild(h('h2', {}, exp.name));
-  frag.appendChild(h('p', { class: 'panel-subtitle' }, kindLabel(exp.kind)));
+  // "In orbit" stands under the name, where the card keeps it in view; the sentence follows below.
+  frag.appendChild(h('p', { class: 'panel-subtitle' }, exp.in_orbit ? `${kindLabel(exp.kind)} · In orbit` : kindLabel(exp.kind)));
   frag.appendChild(experimentBadge(exp, timelineState));
+  if (exp.in_orbit) frag.appendChild(orbitLine(exp));
 
   const collabs = (exp.collaboration_ids || []).map((cid) => ATLAS.collaborations[cid]).filter(Boolean);
   if (collabs.length) {
@@ -1057,6 +1078,8 @@ async function renderExperiment(id, timelineState) {
       'Collaboration: ',
       ...collabs.flatMap((c, i) => (i === 0 ? [linkTo(idRoute(c.id), c.name, 'collab-link')] : [document.createTextNode(', '), linkTo(idRoute(c.id), c.name, 'collab-link')])),
     ]));
+  } else if (exp.team) {
+    frag.appendChild(h('p', { class: 'collab-line team-line' }, `No named collaboration is recorded. Who did the work: ${exp.team}`));
   }
 
   const experimentBeamRows = rowsForExperiment(ATLAS, exp);
@@ -1106,7 +1129,7 @@ async function renderExperiment(id, timelineState) {
   // position — so the location line names the coordinate's kind instead of
   // silently reusing the same "(setting)" phrasing a real detector point gets.
   const approximateSites = sites.filter((s) => s.coordinates && s.coordinates.approximate);
-  sections.add('Beam and sites', [
+  if (!exp.in_orbit) sections.add('Beam and sites', [
     beamlines.length ? h('ul', { class: 'entity-list' }, beamlines.map((b) => {
       const distances = (b.baselines || []).map((base) => (base.distance ? base.distance.display : '')).filter(Boolean);
       return h('li', {}, distances.length ? `${b.name}: ${distances.join(', ')}` : b.name);
@@ -1164,6 +1187,7 @@ async function renderExperiment(id, timelineState) {
   const mapSection = await localMapLinks(exp);
   if (mapSection) frag.appendChild(mapSection);
 
+  sections.add('Official links', officialLinks(exp));
   sections.note();
   frag.appendChild(sourcesDisclosure(id, exp, { approximateSites }));
   CALLBACKS.focusGlobe(id);
@@ -1327,6 +1351,7 @@ async function renderCollaboration(id, timelineState) {
 
   sections.add('In HEP Graph', await peopleInHepGraph([id]));
 
+  sections.add('Official links', officialLinks(collab));
   sections.note();
   frag.appendChild(sourcesDisclosure(id, collab, { membershipMembers }));
   return frag;
@@ -1706,7 +1731,7 @@ async function renderResult(id) {
     // the panel shows the readable form, as it does for the quote.
     ['Significance', result.significance ? readableText(String(result.significance)) : result.significance],
     // A sentence when the paper gives one; otherwise the sourced number itself.
-    ['Key value', result.key_value_text ? readableText(result.key_value_text) : quantityReadable(result.key_value)],
+    [foundLabel(result), result.key_value_text ? readableText(result.key_value_text) : quantityReadable(result.key_value)],
     [titleCase(result.date_kind) || 'Date', fmtDate(result.date)],
   ]);
   if (facts) frag.appendChild(h('div', { class: 'result-found' }, [h('p', { class: 'result-found-title' }, 'What was found'), facts]));
@@ -1895,6 +1920,7 @@ const DETECTOR_PHRASES = {
   lumped_element_resonator: 'Resonant-circuit axion detector', haloscope: 'Axion haloscope',
   helioscope: 'Axion helioscope', spherical_proportional_counter: 'Spherical proportional counter',
   light_shining_through_wall: 'Light-shining-through-wall experiment',
+  laser_interferometer: 'Laser interferometer',
 };
 
 /** One readable phrase for what a detector is, or ''. */
@@ -1923,8 +1949,10 @@ async function renderDetector(id, timelineState) {
   // The line under the name says, in one phrase, what kind of thing it is. The fuller wording
   // of its technology is read in the first section.
   const phrase = detectorPhrase(detector);
-  if (phrase) frag.appendChild(h('p', { class: 'panel-subtitle' }, phrase));
+  const under = [phrase, detector.in_orbit ? 'In orbit' : ''].filter(Boolean).join(' · ');
+  if (under) frag.appendChild(h('p', { class: 'panel-subtitle' }, under));
   frag.appendChild(experimentBadge(detector, timelineState));
+  if (detector.in_orbit) frag.appendChild(orbitLine(detector));
   // ---- local map view hook (§4): the compact subtitle-area affordance
   const mapChip = await localMapChip(detector);
   if (mapChip) frag.appendChild(mapChip);
@@ -1945,7 +1973,8 @@ async function renderDetector(id, timelineState) {
   sections.add('Specifications', keyValueList(specRows));
 
   const placements = detector.placements || [];
-  sections.add('Placements', placements.length
+  // Something in orbit has no site to be placed at: no section, and nothing "missing".
+  if (!detector.in_orbit) sections.add('Placements', placements.length
     ? h('ul', { class: 'entity-list' }, placements.map((p) => {
       const site = ATLAS.sites[p.site_id];
       return h('li', { class: 'entity-link-with-meta' }, [
@@ -1976,6 +2005,7 @@ async function renderDetector(id, timelineState) {
   const mapSection = await localMapLinks(detector);
   if (mapSection) frag.appendChild(mapSection);
 
+  sections.add('Official links', officialLinks(detector));
   sections.note();
   frag.appendChild(sourcesDisclosure(id, detector));
   const focusSite = placements.map((p) => p.site_id).find(Boolean);
@@ -2052,6 +2082,7 @@ async function renderAccelerator(id, timelineState) {
   const mapSection = await localMapLinks(accelerator);
   if (mapSection) frag.appendChild(mapSection);
 
+  sections.add('Official links', officialLinks(accelerator));
   sections.note();
   frag.appendChild(sourcesDisclosure(id, accelerator));
   if (accelerator.site_id) CALLBACKS.focusGlobe(accelerator.site_id);

@@ -1,0 +1,55 @@
+{
+  "date": "1998-06",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/s0375-9474(98)00208-5, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[1998,6]]",
+  "experiment_id": null,
+  "experiment_name": "NEMO-2",
+  "label": "NEMO-2, selenium-82 (1998)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/s0375-9474(98)00208-5",
+    "journal": "Nuclear Physics A 636 209-223 (1998)",
+    "title": "Double-β decay of 82Se"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "9.5",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+21
+        },
+        "note": "Quoted from the Particle Data Group listing; the paper itself was not read. The listing gives half-lives in units of 10^21 years.",
+        "rule": "scale"
+      },
+      "key": "se82",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2006 double-β decay listing, ARNOLD 98; the paper is doi:10.1016/s0375-9474(98)00208-5",
+      "note": "Quoted from the Particle Data Group listing; the paper itself was not read. The listing gives half-lives in units of 10^21 years.",
+      "panel": "main",
+      "quote": "> 9.5 90 82 Se 0ν",
+      "series": "se82",
+      "side": "lower",
+      "unit": "yr",
+      "value": 9.5e+21,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "NEMO-2 ⁸²Se 1998",
+  "slug": "nemo-2-1998-double-beta",
+  "sources": [
+    "src:plots-pdg-2006-double-beta-listing"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

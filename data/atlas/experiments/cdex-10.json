@@ -113,7 +113,15 @@
     }
   ],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-cdex"
+      ],
+      "value": "https://cdex.ep.tsinghua.edu.cn/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "CDEX-10",
   "notes": [
@@ -137,7 +145,8 @@
   "sources": [
     "src:cdex-10-first-results-2018",
     "src:cdex-10-exotic-dm-2022",
-    "src:cdex-50-projected-sensitivity-2024"
+    "src:cdex-50-projected-sensitivity-2024",
+    "src:site-cdex"
   ],
   "status": "active",
   "summary": {

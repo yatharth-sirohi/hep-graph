@@ -1,0 +1,147 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "distinct_from": [],
+  "experiment_ids": [
+    "experiment:ligo"
+  ],
+  "id": "detector:ligo-livingston",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "1994",
+      "label": "construction proposal approved",
+      "note": "",
+      "quote": "National Science Board (NSB) approves LIGO construction proposal",
+      "sources": [
+        "src:gw-ligo-timeline"
+      ],
+      "start": "1990",
+      "status": "approved",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": "2002",
+      "label": "Hanford and Livingston sites built",
+      "note": "The timeline dates this 1994-95.",
+      "quote": "Site construction begins at Hanford and Livingston locations",
+      "sources": [
+        "src:gw-ligo-timeline"
+      ],
+      "start": "1994",
+      "status": "construction",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": "2010",
+      "label": "initial LIGO observing",
+      "note": "The quoted sentence covers several interferometers together.",
+      "quote": "Combinations of these detectors made joint observations from 2002 through 2011",
+      "sources": [
+        "src:gw-gw150914"
+      ],
+      "start": "2002",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": "2015-09",
+      "label": "Advanced LIGO installation",
+      "note": "",
+      "quote": "Initial LIGO operations conclude; Advanced LIGO installation begins at the observatories.",
+      "sources": [
+        "src:gw-ligo-timeline"
+      ],
+      "start": "2010",
+      "status": "upgrade",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "label": "Advanced LIGO (between and during observing runs)",
+      "note": "Fourth observing run began 24 May 2023.",
+      "quote": "Advanced LIGO detects gravitational waves from collision of two black holes",
+      "sources": [
+        "src:gw-ligo-timeline"
+      ],
+      "start": "2015-09",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {
+    "website": null
+  },
+  "name": "LIGO Livingston interferometer",
+  "notes": [
+    "Included as a multimessenger partner (topic:multimessenger-astrophysics): its internal instrumentation is not researched to Atlas depth (HEP_ATLAS_RESEARCH_METHOD.md section 3.2)."
+  ],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "note": "",
+      "quote": "an observatory in Livingston Parish, Louisiana, houses the 4 km-long L1 detector",
+      "role": "main",
+      "site_id": "site:ligo-livingston",
+      "sources": [
+        "src:gw-ligo-2007"
+      ],
+      "start": "1994",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:gw-advanced-ligo",
+    "src:gw-ligo-2007",
+    "src:gw-ligo-timeline",
+    "src:gw-gw150914"
+  ],
+  "specs": {
+    "arm_length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "4 km",
+      "note": "",
+      "quote": "specialized versions of a Michelson interferometer with 4 km long arms",
+      "sources": [
+        "src:gw-advanced-ligo"
+      ],
+      "unit": "km",
+      "value": 4,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "status": "active",
+  "subsystems": [],
+  "summary": {
+    "plain": "An L-shaped laser detector with two arms 4 km long.",
+    "technical": "4 km-arm Fabry-Perot Michelson interferometer."
+  },
+  "superseded_by": null,
+  "technology": {
+    "confidence": "verified",
+    "note": "",
+    "quote": "specialized versions of a Michelson interferometer with 4 km long arms",
+    "sources": [
+      "src:gw-advanced-ligo"
+    ],
+    "value": "Laser interferometer with 4 km arms.",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "laser_interferometer",
+  "technology_classes": [
+    "laser_interferometer"
+  ],
+  "type": "detector"
+}

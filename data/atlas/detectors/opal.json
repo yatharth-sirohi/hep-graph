@@ -59,15 +59,31 @@
   ],
   "links": {},
   "name": "OPAL detector",
-  "notes": [
-    "No site placement is recorded (see experiment:opal notes): no source consulted states which LEP interaction point hosted OPAL."
-  ],
+  "notes": [],
   "parent_detector_id": null,
-  "placements": [],
+  "placements": [
+    {
+      "confidence": "verified",
+      "end": "2000-11-02",
+      "locator": "arXiv:hep-ex/0410026, footnote on the interaction points",
+      "note": "Dates are the data-taking period.",
+      "quote": "The four experimental interaction points were IP2 (L3), IP4 (ALEPH), IP6 (OPAL) and IP8 (DELPHI).",
+      "role": "main",
+      "site_id": "site:cern-lep-point-6-opal",
+      "sources": [
+        "src:lep-energy-working-group-2004",
+        "src:opal-collaboration-site"
+      ],
+      "start": "1989-08",
+      "verified_at": "2026-12-22"
+    }
+  ],
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:opal-cern-experiment-page",
-    "src:opal-detector-tour-page"
+    "src:opal-detector-tour-page",
+    "src:lep-energy-working-group-2004",
+    "src:opal-collaboration-site"
   ],
   "specs": {
     "calorimeters": {

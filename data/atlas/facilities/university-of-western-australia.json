@@ -1,0 +1,68 @@
+{
+  "aliases": [],
+  "countries": [
+    "AU"
+  ],
+  "country": [
+    "AU"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "D"
+  },
+  "id": "facility:university-of-western-australia",
+  "intervals": [
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "hosting the search recorded here",
+      "locator": "arXiv:1706.00209, abstract",
+      "note": "No source consulted gives a founding date; the start is the first paper of the search here, a lower bound for hosting.",
+      "quote": "a microwave cavity axion haloscope situated in Perth, Western Australia",
+      "sources": [
+        "src:plots-organ-2017"
+      ],
+      "start": "2017",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "kind": "research_laboratory",
+  "links": {
+    "website": null
+  },
+  "name": "University of Western Australia",
+  "notes": [
+    "Facility record at the level needed for one axion search."
+  ],
+  "operator_ids": [],
+  "operator_text": {
+    "confidence": "approximate",
+    "locator": "arXiv:2203.12152, introduction",
+    "note": "Taken from the affiliation or the paper's own words; no separate operator page was consulted.",
+    "quote": "The Oscillating Resonant Group AxioN Experiment (ORGAN) is a microwave cavity haloscope hosted at the University of Western Australia (UWA)",
+    "sources": [
+      "src:plots-organ-2022"
+    ],
+    "value": "University of Western Australia",
+    "verified_at": "2026-12-22"
+  },
+  "primary_site_id": "site:uwa-crawley-campus",
+  "related_facility_ids": [],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:plots-organ-2022",
+    "src:geo-university-of-western-australia-nominatim",
+    "src:plots-organ-2017"
+  ],
+  "specs": {},
+  "status": "active",
+  "summary": {
+    "plain": "A university in Perth, Australia, where the ORGAN experiment searches for axions, a candidate particle for dark matter.",
+    "technical": "University campus in Crawley, Perth, hosting the ORGAN microwave cavity axion haloscope."
+  },
+  "topic_ids": [
+    "topic:axions-alps"
+  ],
+  "type": "facility"
+}

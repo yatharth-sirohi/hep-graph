@@ -156,11 +156,20 @@
   "kind": "accelerator_neutrino",
   "lineage": [],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "Address as linked by MiniBooNE's own data release page; the site itself refused automated reading (HTTP 403).",
+      "sources": [
+        "src:site-mb"
+      ],
+      "value": "https://www-boone.fnal.gov/index.html",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "MiniBooNE",
   "notes": [
-    "No INSPIRE experiment identifier is recorded for this experiment."
+    "No INSPIRE experiment identifier is recorded for this experiment.",
+    "SciBooNE, which shared the Booster neutrino beam and published two joint searches with MiniBooNE, has no separate record in the Atlas; those points on the sterile-neutrino plot lead here."
   ],
   "physics_goals": [
     {
@@ -192,7 +201,8 @@
     "src:miniboone-detector-paper-2009",
     "src:miniboone-fermilab-news-2002-goes-live",
     "src:miniboone-prl-2018-excess",
-    "src:miniboone-prd-2021-updated-excess"
+    "src:miniboone-prd-2021-updated-excess",
+    "src:site-mb"
   ],
   "status": "completed",
   "summary": {

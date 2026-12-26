@@ -1,0 +1,67 @@
+{
+  "configuration": {
+    "sources": [
+      "src:texono-final-nuael-ksnl-2026"
+    ],
+    "text": "One part, not the whole detector: the larger (1434 g) of two germanium detectors in TEXONO's reactor neutrino measurement of 2026."
+  },
+  "detector_id": "detector:texono",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the germanium detector"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "70 mm",
+          "locator": "arXiv:2606.16864, experimental configurations",
+          "note": "",
+          "quote": "a 1434 g detector with 70 mm diameter and 70 mm height",
+          "sources": [
+            "src:texono-final-nuael-ksnl-2026"
+          ],
+          "unit": "mm",
+          "value": 70,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "70 mm",
+          "locator": "arXiv:2606.16864, experimental configurations",
+          "note": "",
+          "quote": "a 1434 g detector with 70 mm diameter and 70 mm height",
+          "sources": [
+            "src:texono-final-nuael-ksnl-2026"
+          ],
+          "unit": "mm",
+          "value": 70,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "ge-detector",
+      "name": "1434 g germanium detector",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "A germanium crystal that records the tiny charge left when a neutrino or another particle hits one of its nuclei."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Second germanium detector, crystal scintillators and the 50-ton shield",
+      "reason": "This outline shows only one germanium detector."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "texono",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

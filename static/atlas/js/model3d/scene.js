@@ -975,8 +975,9 @@ export function createStage(container, {
     const shown = FIGURES.filter(({ id }) => figureShown(id, figuresShown, false)).map(({ id }) => {
       const box = figureBoxes[id];
       if (id !== 'person' || upTo === null) return box;
-      const [x, z] = [(box.min[0] + box.max[0]) / 2, (box.min[2] + box.max[2]) / 2]; // one leg is enough
-      return { min: [x - 0.1, box.min[1], z - 0.1], max: [x + 0.1, box.min[1] + upTo, z + 0.1] };
+      const [x, z] = [(box.min[0] + box.max[0]) / 2, (box.min[2] + box.max[2]) / 2]; // one leg is enough,
+      const half = size < 0.1 ? 0 : 0.1; // the middle of the feet beside a crystal
+      return { min: [x - half, box.min[1], z - half], max: [x + half, box.min[1] + upTo, z + half] };
     });
     // In one room each model's own box is held, so the empty air between them is not framed.
     if (room) {

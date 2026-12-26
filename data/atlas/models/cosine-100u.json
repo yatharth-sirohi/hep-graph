@@ -1,0 +1,71 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cosine-100u-upgrade-2025"
+    ],
+    "text": "One part, not the whole detector: crystal C6, one of the eight sodium iodide crystals. The paper prints one size for COSINE-100 and COSINE-100U; the ends bevelled for COSINE-100U are not drawn."
+  },
+  "detector_id": "detector:cosine-100u",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the crystal"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4.8 inch",
+          "locator": "arXiv:2409.15748, Table I",
+          "note": "Row C6 of Table I, column 'Size (inches), diameter×length'.",
+          "quote": "C6\n4.8×11.8",
+          "sources": [
+            "src:cosine-100u-upgrade-2025"
+          ],
+          "unit": "inch",
+          "value": 4.8,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "11.8 inch",
+          "locator": "arXiv:2409.15748, Table I",
+          "note": "Row C6 of Table I, column 'Size (inches), diameter×length'.",
+          "quote": "C6\n4.8×11.8",
+          "sources": [
+            "src:cosine-100u-upgrade-2025"
+          ],
+          "unit": "inch",
+          "value": 11.8,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "crystal-c6",
+      "name": "Sodium iodide crystal C6",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "One of eight crystals that give off light when a particle deposits energy in them."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The other seven crystals",
+      "reason": "Their places are not printed; one crystal is shown."
+    },
+    {
+      "name": "Liquid scintillator, copper, lead and plastic scintillator shield",
+      "reason": "No overall size of the COSINE-100U shield is printed in the papers read."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "cosine-100u",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

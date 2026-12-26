@@ -1,0 +1,71 @@
+{
+  "configuration": {
+    "sources": [
+      "src:base-apparatus-epj-2015"
+    ],
+    "text": "One part, not the whole detector: the chamber around the Penning traps (2015 design paper), drawn at its inner diameter. The magnet and cryostats around it are left out."
+  },
+  "detector_id": "detector:base",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the chamber"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "71 mm",
+          "locator": "arXiv:1604.08820, section on the liquid helium stage",
+          "note": "Inner diameter of the trap chamber.",
+          "quote": "cryogenic vacuum chamber (71 mm inner diameter, 234 mm length) located at the center of the 4 K stage",
+          "sources": [
+            "src:base-apparatus-epj-2015"
+          ],
+          "unit": "mm",
+          "value": 71,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "234 mm",
+          "locator": "arXiv:1604.08820, section on the liquid helium stage",
+          "note": "Length of the trap chamber, as printed.",
+          "quote": "cryogenic vacuum chamber (71 mm inner diameter, 234 mm length) located at the center of the 4 K stage",
+          "sources": [
+            "src:base-apparatus-epj-2015"
+          ],
+          "unit": "mm",
+          "value": 234,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "trap-chamber",
+      "name": "Penning-trap vacuum chamber",
+      "role": "cryostat",
+      "shape": "tube",
+      "what": "Copper chamber at cryogenic temperature that encloses the whole stack of Penning traps."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Superconducting magnet and cryostats",
+      "reason": "No overall size read for this drawing."
+    },
+    {
+      "name": "The traps and their electrodes",
+      "reason": "Only the chamber around them is drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "base",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

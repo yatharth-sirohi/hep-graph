@@ -1,0 +1,53 @@
+{
+  "aliases": [],
+  "altitude": null,
+  "coordinates": {
+    "confidence": "approximate",
+    "kind": "campus",
+    "lat": 43.6441232,
+    "lon": 10.5108302,
+    "note": "Geocoded point of the observatory grounds, not a surveyed position of the interferometer.",
+    "precision_m": 2000,
+    "quote": "lat 43.6441232, lon 10.5108302",
+    "sources": [
+      "src:gw-nominatim-ego-cascina"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "IT"
+  ],
+  "country": "IT",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "depth": null,
+  "depth_mwe": null,
+  "depth_rock": null,
+  "distinct_from": [],
+  "facility_id": "facility:european-gravitational-observatory",
+  "id": "site:virgo-cascina",
+  "links": {
+    "website": null
+  },
+  "name": "Virgo site, Cascina",
+  "notes": [],
+  "place": {
+    "city": null,
+    "country": "IT",
+    "region": "Tuscany"
+  },
+  "schema": "hep-atlas/0.2",
+  "setting": "surface",
+  "sources": [
+    "src:gw-nominatim-ego-cascina",
+    "src:gw-virgo-detector"
+  ],
+  "summary": {
+    "plain": "The countryside site near Pisa where the Virgo detector stands.",
+    "technical": "Virgo interferometer site at Cascina, near Pisa (geocoded, approximate)."
+  },
+  "superseded_by": null,
+  "type": "site"
+}

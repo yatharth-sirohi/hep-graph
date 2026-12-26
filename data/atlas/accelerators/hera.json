@@ -139,7 +139,15 @@
   "is_collider": true,
   "kind": "collider",
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "The host laboratory's page on HERA and its experiments; the machine is closed.",
+      "sources": [
+        "src:geo-desy-hera-facts-page"
+      ],
+      "value": "https://www.desy.de/e141261/e158573/e158772/index_eng.html",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "Hadron-Elektron-Ring-Anlage",
   "notes": [
@@ -165,10 +173,10 @@
   ],
   "specs": {
     "beam_energy": {
-      "approx": false,
+      "approx": true,
       "confidence": "verified",
       "dimension": "energy",
-      "display": "27.5 GeV (electrons/positrons)",
+      "display": "about 27.5 GeV (electrons/positrons)",
       "locator": "Klein & Yoshida, arXiv:0805.3334, introduction",
       "note": "Replaces the earlier lecture-notes sourcing. Table 1 of the same paper gives the lepton ring energy as 27.5 GeV.",
       "quote": "The energy of the electron (positron) beam was about 27.5 GeV.",
@@ -195,10 +203,10 @@
       "verified_at": "2026-10-26"
     },
     "cms_energy": {
-      "approx": false,
+      "approx": true,
       "confidence": "verified",
       "dimension": "energy",
-      "display": "320 GeV",
+      "display": "about 320 GeV",
       "locator": "Klein & Yoshida, arXiv:0805.3334, abstract",
       "note": "The paper says \"about 320 GeV\".",
       "quote": "From 1992 to 2007, HERA, the first electron-proton collider, operated at cms energies of about 320 GeV",

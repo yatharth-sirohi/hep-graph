@@ -1,0 +1,202 @@
+{
+  "aliases": [
+    "AMANDA",
+    "Antarctic Muon and Neutrino Detector Array"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "B"
+  },
+  "distinct_from": [
+    "experiment:amanda"
+  ],
+  "experiment_ids": [
+    "experiment:amanda"
+  ],
+  "id": "detector:amanda",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "1994",
+      "kind": "lifecycle",
+      "label": "AMANDA-A deployment",
+      "note": "Austral summer 1993–94; four strings of 20 optical modules at 800–1,000 m, later found too shallow.",
+      "quote": "The first phase of the AMANDA array, called AMANDA-A, was installed during the 1993-1994 austral summer.",
+      "sources": [
+        "src:icecube-official-timeline"
+      ],
+      "start": "1993",
+      "status": "construction",
+      "verified_at": "2026-09-16"
+    },
+    {
+      "confidence": "verified",
+      "end": "2000",
+      "kind": "lifecycle",
+      "label": "AMANDA-B4 / B10 / AMANDA-II construction",
+      "note": "Campaigns AMANDA-B4 (1995–96), AMANDA-B10 (1996–97) and AMANDA-II (1998–2000).",
+      "quote": "In later construction campaigns (AMANDA-B4 in 1995-1996, AMANDA-B10 in 1996-1997, and AMANDA-II in 1998-2000), the AMANDA team deployed strings at depths of 1,500 meters and deeper in search of more transparent ice.",
+      "sources": [
+        "src:icecube-official-timeline"
+      ],
+      "start": "1995",
+      "status": "construction",
+      "verified_at": "2026-09-16"
+    },
+    {
+      "confidence": "derived",
+      "end": "2009",
+      "kind": "lifecycle",
+      "label": "operation",
+      "locator": "IceCube timeline, entries “2000” and “2005”",
+      "note": "End year from the IceCube timeline (“AMANDA-II operated through 2009”). Start year from the same page: on 20 March 2005 AMANDA became part of IceCube “after nine years of operation”. No month-precision start or end is published.",
+      "quote": "Nine additional strings were added in 2000, bringing the array to a total of 677 optical modules mounted on 19 separate strings that were spread out in a rough circle with a diameter of 200 meters. AMANDA-II operated through 2009.",
+      "sources": [
+        "src:icecube-official-timeline"
+      ],
+      "start": "1996",
+      "status": "active",
+      "verified_at": "2026-09-16"
+    },
+    {
+      "confidence": "uncertain",
+      "end": "2009",
+      "kind": "lifecycle",
+      "label": "data taking ended",
+      "note": "The collaboration publishes no decommissioning date; the only statement found is “AMANDA-II operated through 2009”, so the terminal event is recorded at year precision.",
+      "quote": "Nine additional strings were added in 2000, bringing the array to a total of 677 optical modules mounted on 19 separate strings that were spread out in a rough circle with a diameter of 200 meters. AMANDA-II operated through 2009.",
+      "sources": [
+        "src:icecube-official-timeline"
+      ],
+      "start": "2009",
+      "status": "completed",
+      "verified_at": "2026-09-16"
+    }
+  ],
+  "links": {},
+  "name": "AMANDA array",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": "2009",
+      "locator": "IceCube, AMANDA 7 year data, Introduction",
+      "note": "The site marker is the IceCube one at the South Pole; AMANDA lies inside the same ice.",
+      "quote": "The Antarctic Muon and Neutrino Detector Array (AMANDA) is an optical Cherenkov detector consisting of 677 optical modules arranged in 19 strings frozen ~1.5 km — ~2 km deep in the ice sheet at the geographic South Pole.",
+      "role": "main",
+      "site_id": "site:south-pole-icecube",
+      "sources": [
+        "src:icecube-official-amanda-data-release"
+      ],
+      "start": "1993",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:icecube-official-timeline",
+    "src:icecube-official-amanda-data-release"
+  ],
+  "specs": {
+    "depth_max": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "~2 km",
+      "locator": "IceCube, AMANDA 7 year data, Introduction",
+      "note": "",
+      "quote": "The Antarctic Muon and Neutrino Detector Array (AMANDA) is an optical Cherenkov detector consisting of 677 optical modules arranged in 19 strings frozen ~1.5 km — ~2 km deep in the ice sheet at the geographic South Pole.",
+      "sources": [
+        "src:icecube-official-amanda-data-release"
+      ],
+      "unit": "m",
+      "value": 2000,
+      "verified_at": "2026-12-22"
+    },
+    "depth_min": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "~1.5 km",
+      "locator": "IceCube, AMANDA 7 year data, Introduction",
+      "note": "",
+      "quote": "The Antarctic Muon and Neutrino Detector Array (AMANDA) is an optical Cherenkov detector consisting of 677 optical modules arranged in 19 strings frozen ~1.5 km — ~2 km deep in the ice sheet at the geographic South Pole.",
+      "sources": [
+        "src:icecube-official-amanda-data-release"
+      ],
+      "unit": "m",
+      "value": 1500,
+      "verified_at": "2026-12-22"
+    },
+    "diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "200 m",
+      "locator": "IceCube timeline",
+      "note": "The circle over which the 19 strings are spread.",
+      "quote": "Nine additional strings were added in 2000, bringing the array to a total of 677 optical modules mounted on 19 separate strings that were spread out in a rough circle with a diameter of 200 meters. AMANDA-II operated through 2009.",
+      "sources": [
+        "src:icecube-official-timeline"
+      ],
+      "unit": "m",
+      "value": 200,
+      "verified_at": "2026-09-16"
+    },
+    "sensor_count": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "677 optical modules",
+      "locator": "IceCube, AMANDA 7 year data, Introduction",
+      "note": "",
+      "quote": "The Antarctic Muon and Neutrino Detector Array (AMANDA) is an optical Cherenkov detector consisting of 677 optical modules arranged in 19 strings frozen ~1.5 km — ~2 km deep in the ice sheet at the geographic South Pole.",
+      "sources": [
+        "src:icecube-official-amanda-data-release",
+        "src:icecube-official-timeline"
+      ],
+      "unit": "",
+      "value": 677,
+      "verified_at": "2026-09-16"
+    },
+    "string_count": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "19 strings",
+      "locator": "IceCube, AMANDA 7 year data, Introduction",
+      "note": "",
+      "quote": "The Antarctic Muon and Neutrino Detector Array (AMANDA) is an optical Cherenkov detector consisting of 677 optical modules arranged in 19 strings frozen ~1.5 km — ~2 km deep in the ice sheet at the geographic South Pole.",
+      "sources": [
+        "src:icecube-official-amanda-data-release",
+        "src:icecube-official-timeline"
+      ],
+      "unit": "",
+      "value": 19,
+      "verified_at": "2026-09-16"
+    }
+  },
+  "status": "completed",
+  "subsystems": [],
+  "summary": {
+    "plain": "Strings of light sensors frozen into the South Pole ice to catch the faint flashes made by neutrinos; the forerunner of IceCube.",
+    "technical": "Optical Cherenkov array of 677 optical modules on 19 strings frozen about 1.5 to 2 km deep at the geographic South Pole, built in the stages AMANDA-A, B4, B10 and AMANDA-II and operated through 2009."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "IceCube, AMANDA 7 year data, Introduction",
+    "note": "",
+    "quote": "The Antarctic Muon and Neutrino Detector Array (AMANDA) is an optical Cherenkov detector consisting of 677 optical modules arranged in 19 strings frozen ~1.5 km — ~2 km deep in the ice sheet at the geographic South Pole.",
+    "sources": [
+      "src:icecube-official-amanda-data-release"
+    ],
+    "value": "In-ice optical Cherenkov array",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "ice_cherenkov",
+  "technology_classes": [
+    "ice_cherenkov"
+  ],
+  "type": "detector"
+}

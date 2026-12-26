@@ -29,17 +29,17 @@
   "facility_roles": [
     {
       "confidence": "approximate",
-      "end": "2009",
+      "end": "2008",
       "facility_id": "facility:soudan-underground-laboratory",
-      "note": "The results paper confirms the Soudan location but not the exact start year of hosting; 2003 (move underground) to 2009 (final exposure) is the commonly bounded span from the INSPIRE registry (start date 2005, end date 2009) and the final-results paper (submitted Dec 2009); treated as approximate.",
+      "note": "Hosting years follow the data: first Soudan run from October 2003 (arXiv:astro-ph/0507190), final data to September 2008 (arXiv:0912.3592).",
       "quote": "The Cryogenic Dark Matter Search (CDMS II) experiment, located at the Soudan Underground Laboratory, uses 19 Ge (~230 g) and 11 Si (~100 g) particle detectors",
       "role": "host",
       "sources": [
-        "src:cdms-ii-final-results-2009-arxiv",
-        "src:cdms-ii-inspire-experiment"
+        "src:cdms-ii-first-run-soudan-2005",
+        "src:cdms-ii-final-results-2009-arxiv"
       ],
       "start": "2003",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     }
   ],
   "id": "experiment:cdms-ii",
@@ -59,10 +59,10 @@
     },
     {
       "confidence": "approximate",
-      "end": "2005",
+      "end": "2003",
       "label": "approval",
       "locator": "INSPIRE experiment record 1108506, approval date field",
-      "note": "Year-precision dates from the INSPIRE experiment registry.",
+      "note": "Year-precision dates from the INSPIRE experiment registry. The end is moved to 2003, when the first Soudan run began (arXiv:astro-ph/0507190), in place of the registry's 2005.",
       "sources": [
         "src:cdms-ii-inspire-experiment"
       ],
@@ -71,31 +71,32 @@
       "verified_at": "2026-09-17"
     },
     {
-      "confidence": "approximate",
-      "end": "2009",
+      "confidence": "verified",
+      "end": "2008-09",
       "label": "data taking at Soudan",
-      "note": "INSPIRE gives start date 2005; the final-exposure results paper (submitted 2009-12-18) confirms data-taking continued through 2009. Exact run-by-run boundaries were not checked against a detector paper (checked 2026-09-17).",
-      "quote": "We report results from a blind analysis of the final data taken with the Cryogenic Dark Matter Search experiment (CDMS II) at the Soudan Underground Laboratory, Minnesota, USA.",
+      "locator": "arXiv:astro-ph/0507190, introduction; arXiv:0912.3592, section on the data set",
+      "note": "First Soudan WIMP-search run from October 2003 (arXiv:astro-ph/0507190). The final data were taken \"between July 2007 and September 2008\" (arXiv:0912.3592). The INSPIRE record's 2005 to 2009 does not match either paper.",
+      "quote": "This paper presents results from the first dark matter run taken in the Soudan mine, from October 2003 through January 2004",
       "sources": [
-        "src:cdms-ii-inspire-experiment",
+        "src:cdms-ii-first-run-soudan-2005",
         "src:cdms-ii-final-results-2009-arxiv"
       ],
-      "start": "2005",
+      "start": "2003-10",
       "status": "active",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     },
     {
       "confidence": "verified",
       "label": "completed",
-      "note": "Terminal status; INSPIRE end date is 2009, matching the final-exposure paper submitted 2009-12-18. No end date is given beyond the year, since this is the final status.",
-      "quote": "A total raw exposure of 612 kg-days was analyzed for this work.",
+      "locator": "arXiv:0912.3592, section on the data set",
+      "note": "Dated by the last data of the final analysis. The INSPIRE end date, 2009, is the year the results were submitted.",
+      "quote": "Data taken during four periods of stable operation between July 2007 and September 2008 were analyzed for this work.",
       "sources": [
-        "src:cdms-ii-inspire-experiment",
         "src:cdms-ii-final-results-2009-arxiv"
       ],
-      "start": "2009",
+      "start": "2008-09",
       "status": "completed",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     }
   ],
   "key_specs": [
@@ -207,11 +208,12 @@
   "secondary_kinds": [],
   "sources": [
     "src:cdms-ii-inspire-experiment",
-    "src:cdms-ii-final-results-2009-arxiv"
+    "src:cdms-ii-final-results-2009-arxiv",
+    "src:cdms-ii-first-run-soudan-2005"
   ],
   "status": "completed",
   "summary": {
-    "plain": "CDMS II searched for dark matter particles using very cold germanium and silicon crystals half a mile underground in Minnesota. It ran from about 2005 to 2009 and found no convincing signal, but set some of the tightest limits of its time on how often dark matter might bump into ordinary atoms.",
+    "plain": "CDMS II searched for dark matter particles using very cold germanium and silicon crystals half a mile underground in Minnesota. It took data from 2003 to 2008 and found no convincing signal, but set some of the tightest limits of its time on how often dark matter might bump into ordinary atoms.",
     "technical": "Second-generation Cryogenic Dark Matter Search: 19 Ge (~230 g) and 11 Si (~100 g) ionization-and-phonon detectors in five towers, operated below 50 mK at the Soudan Underground Laboratory. The final blind analysis (612 kg-day raw exposure, results submitted Dec 2009) observed two candidate events consistent with background, setting a 90% CL spin-independent WIMP-nucleon cross-section limit of 7.0 × 10⁻⁴⁴ cm² at 70 GeV/c² (3.8 × 10⁻⁴⁴ cm² combined with earlier CDMS II data)."
   },
   "topic_ids": [

@@ -59,11 +59,11 @@
   "id": "experiment:totem",
   "intervals": [
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": "1999-11-18",
       "label": "proposed",
       "locator": "INSPIRE experiment record 1110567, proposal date field",
-      "note": "End = approval date.",
+      "note": "End = approval date. From the INSPIRE registry only; not checked against a paper of the experiment.",
       "sources": [
         "src:colliders-lhc-totem-inspire-experiment-record"
       ],
@@ -85,7 +85,7 @@
       "verified_at": "2026-09-17"
     },
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": {
         "approx": true,
         "date": "2013",
@@ -94,7 +94,7 @@
       "kind": "run",
       "label": "operating",
       "locator": "INSPIRE experiment record 1110567, start date field",
-      "note": "Start date (2009-11-28) is 5 days after the LHC-wide first collisions (2009-11-23), plausibly reflecting when TOTEM's own Roman Pots began recording data.",
+      "note": "Start date (2009-11-28) is 5 days after the LHC-wide first collisions (2009-11-23), plausibly reflecting when TOTEM's own Roman Pots began recording data. From the INSPIRE registry only; not checked against a paper of the experiment.",
       "sources": [
         "src:colliders-lhc-totem-inspire-experiment-record"
       ],

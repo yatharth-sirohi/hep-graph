@@ -68,11 +68,38 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Weak mixing angle precision, goal",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "fraction",
+        "display": "0.14%",
+        "locator": "abstract",
+        "note": "A design goal, not a measurement.",
+        "quote": "aims for a high precision determination of the weak mixing angle to a precision of 0.14%",
+        "sources": [
+          "src:hadron2-p2-experiment-arxiv-2018"
+        ],
+        "unit": "%",
+        "value": 0.14,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "electroweak_precision",
   "lineage": [],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-p2"
+      ],
+      "value": "https://p2-experiment.uni-mainz.de/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "P2 (MESA)",
   "notes": [
@@ -99,7 +126,8 @@
   "secondary_kinds": [],
   "sources": [
     "src:hadron2-p2-experiment-arxiv-2018",
-    "src:hadron2-mainz-mesa-page"
+    "src:hadron2-mainz-mesa-page",
+    "src:site-p2"
   ],
   "status": "construction",
   "summary": {

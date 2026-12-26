@@ -1,0 +1,124 @@
+{
+  "accelerator_ids": [
+    "accelerator:fermilab-tevatron"
+  ],
+  "aliases": [
+    "E781",
+    "Fermilab E781"
+  ],
+  "beamline_ids": [],
+  "collaboration_ids": [
+    "collaboration:selex"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "energy_regime": null,
+  "external": {
+    "greybook": null,
+    "inspire_experiment": null,
+    "wikidata": null
+  },
+  "facility_roles": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "facility_id": "facility:fermilab",
+      "locator": "arXiv:hep-ex/0208014, abstract",
+      "note": "",
+      "quote": "data from SELEX, the charm hadro-production experiment at Fermilab",
+      "role": "host",
+      "sources": [
+        "src:lm-selex-xicc-2002"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "facility_id": "facility:fermilab",
+      "locator": "arXiv:hep-ex/0208014",
+      "note": "",
+      "quote": "The SELEX experiment uses the Fermilab 600 GeV/c",
+      "role": "beam_source",
+      "sources": [
+        "src:lm-selex-xicc-2002"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "id": "experiment:selex",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "1997",
+      "label": "data taking",
+      "locator": "arXiv:0902.0355, abstract",
+      "note": "",
+      "quote": "during the 1996-1997 fixed target run at Fermilab",
+      "sources": [
+        "src:lm-selex-run-years"
+      ],
+      "start": "1996",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "arXiv:0902.0355, abstract",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "during the 1996-1997 fixed target run at Fermilab",
+      "sources": [
+        "src:lm-selex-run-years"
+      ],
+      "start": "1997",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "key_specs": [],
+  "kind": "other",
+  "lineage": [],
+  "links": {
+    "website": null
+  },
+  "name": "SELEX",
+  "notes": [],
+  "physics_goals": [
+    {
+      "confidence": "verified",
+      "locator": "arXiv:hep-ex/0208014, abstract",
+      "note": "",
+      "quote": "the charm hadro-production experiment at Fermilab",
+      "sources": [
+        "src:lm-selex-xicc-2002"
+      ],
+      "value": "Study the production and decay of baryons containing charm quarks with beams of hadrons",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "secondary_kinds": [
+    "fixed_target"
+  ],
+  "sources": [
+    "src:lm-selex-xicc-2002",
+    "src:lm-selex-run-years"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "SELEX was a Fermilab experiment built to study heavy relatives of the proton that contain charm quarks. It reported a particle with two charm quarks, at a mass that later LHC measurements did not find.",
+    "technical": "Charm hadroproduction experiment (E781) with 600 GeV/c beams at Fermilab, 1996-97; reported the doubly charmed baryon Ξcc+ at 3519 MeV in 2002."
+  },
+  "topic_ids": [
+    "topic:charm-physics",
+    "topic:flavor-physics"
+  ],
+  "type": "experiment",
+  "unique_capabilities": []
+}

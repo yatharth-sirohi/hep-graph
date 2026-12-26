@@ -102,7 +102,26 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Electron beam energy (2016 run)",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "2.3 GeV",
+        "locator": "beamline section",
+        "note": "",
+        "quote": "The 2.3 GeV electron beam is transported ≈57 m from the upstream Hall B tunnel to HPS",
+        "sources": [
+          "src:hadron2-hps-2016-run-arxiv-2022"
+        ],
+        "unit": "GeV",
+        "value": 2.3,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "fixed_target",
   "lineage": [],
   "links": {

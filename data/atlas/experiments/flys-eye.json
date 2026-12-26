@@ -5,7 +5,9 @@
     "Fly's Eye air shower detector"
   ],
   "beamline_ids": [],
-  "collaboration_ids": [],
+  "collaboration_ids": [
+    "collaboration:flys-eye"
+  ],
   "coverage": {
     "researched": "partial",
     "tier": "C"
@@ -159,7 +161,6 @@
   },
   "name": "Fly's Eye",
   "notes": [
-    "No named Fly's Eye collaboration appears in the sources read (authors are listed by institution, mainly the University of Utah and the University of Illinois), so no collaboration record is created.",
     "Start of data taking: 1981 (Bird et al. 1998) versus 1982 (Sokolsky & Thomson 2007; Bertou et al. 2000); see the log.",
     "The 15 October 1991 shower (about 3.2 × 10²⁰ eV) is recorded as result:flys-eye-highest-energy-cosmic-ray-1995.",
     "Fly's Eye I and II are not separately located: the sources give only about 40 N, 113 W (site:dugway-flys-eye is an approximate region marker)."
@@ -182,7 +183,8 @@
   "sources": [
     "src:c2-cr-fe-anisotropy",
     "src:c2-cr-fe-1995",
-    "src:c2-cr-sokolsky-thomson"
+    "src:c2-cr-sokolsky-thomson",
+    "src:collab-fe-epnt06-2007"
   ],
   "status": "completed",
   "summary": {

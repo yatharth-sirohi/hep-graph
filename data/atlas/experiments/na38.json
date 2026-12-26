@@ -96,7 +96,44 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Ion beam energy per nucleon",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "200 GeV",
+        "locator": "quarkonium review, NA38",
+        "note": "",
+        "quote": "collected data with light ions (oxygen and sulphur) at 200 GeV/nucleon and with proton beams at 450 GeV",
+        "sources": [
+          "src:hadron2-heavy-quarkonium-wg-arxiv-2004"
+        ],
+        "unit": "GeV",
+        "value": 200,
+        "verified_at": "2026-12-22"
+      }
+    },
+    {
+      "label": "Proton beam energy",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "450 GeV",
+        "locator": "quarkonium review, NA38",
+        "note": "",
+        "quote": "collected data with light ions (oxygen and sulphur) at 200 GeV/nucleon and with proton beams at 450 GeV",
+        "sources": [
+          "src:hadron2-heavy-quarkonium-wg-arxiv-2004"
+        ],
+        "unit": "GeV",
+        "value": 450,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "heavy_ion",
   "lineage": [],
   "links": {

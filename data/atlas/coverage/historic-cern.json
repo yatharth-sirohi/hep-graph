@@ -4,7 +4,6 @@
     "experiment_id": "experiment:ua1",
     "facility": "CERN SPS (SppS)",
     "missing_fields": [
-      "site LSS assignment (LSS5) unverified by a source consulted",
       "collaboration institution/member/country counts",
       "original SPSC proposal document"
     ],
@@ -21,7 +20,6 @@
     "experiment_id": "experiment:ua2",
     "facility": "CERN SPS (SppS)",
     "missing_fields": [
-      "site LSS assignment (LSS4) unverified by a source consulted",
       "collaboration member/country counts",
       "original SPSC proposal document"
     ],
@@ -86,12 +84,11 @@
     "experiment_id": "experiment:opal",
     "facility": "CERN LEP",
     "missing_fields": [
-      "LEP interaction point number (unverified; no site written)",
       "leadership/spokesperson names",
       "magnet field strength / subdetector dimensions"
     ],
     "name": "OPAL",
-    "notes": "No site recorded: no source consulted states which LEP point hosted OPAL (see experiment notes). Proposal/approval/data-taking/completed intervals sourced from INSPIRE experiment record 1109310 and OPAL's own site.",
+    "notes": "Placed at LEP Point 6 (LEP Energy Working Group, arXiv:hep-ex/0410026). Proposal/approval/data-taking/completed intervals sourced from INSPIRE experiment record 1109310 and OPAL's own site.",
     "owner": "historic-cern",
     "priority": 1,
     "researched": "full",

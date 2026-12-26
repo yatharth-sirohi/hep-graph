@@ -152,7 +152,9 @@ def test_sites_accelerators_and_beamlines_link_to_their_rides(out):
     assert "site:snolab-underground-lab" in sites
     for ident in sites:
         site = records.by_type("site")[ident]
-        assert site.get("muon_flux") and site.get("depth_mwe") and site.get("depth"), ident
+        assert site.get("muon_flux") and site.get("depth_mwe") and (site.get("depth") or site.get("depth_rock")), ident
+    # Sanford records its metres only as a depth of rock: its panel offers the ride too
+    assert "site:surf-davis-campus-lz" in sites
     ridden = {ident for ident, links in out["links"]["accelerator"].items() if links}
     assert ridden == {f"accelerator:{name}" for name in ("linac4", "psb", "ps", "sps", "lhc")}
     assert [x["slug"] for x in out["links"]["accelerator"]["accelerator:lhc"]] == ["ride/lhc", "one-second"]

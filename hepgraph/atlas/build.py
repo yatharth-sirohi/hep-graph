@@ -651,10 +651,12 @@ def _atlas_record(ctx: _Context, entity_type: str, entity_id: str,
 
 
 def build_provenance_bundle(ctx: _Context) -> dict:
-    """`provenance.json`: `{entity_id: {json_pointer: record}}` (A14)."""
+    """`provenance.json`: `{entity_id: {json_pointer: record}}` (A14).  What the author did not
+    give is left out: written as null it was a fifteenth of the file."""
     bundle: dict[str, Any] = {'schema': schema.SCHEMA_TAG}
     for entity_id in sorted(ctx.stripper.provenance):
-        bundle[entity_id] = ctx.stripper.provenance[entity_id]
+        bundle[entity_id] = {pointer: {key: value for key, value in record.items() if value not in (None, '')}
+                             for pointer, record in ctx.stripper.provenance[entity_id].items()}
     return bundle
 
 
@@ -1043,7 +1045,7 @@ def _subtitle(ctx: _Context, entity_type: str, record: dict, stripped: dict) -> 
         # first: DUNE's prototypes live at CERN, and labelling DUNE "CERN" in
         # search results is simply wrong.
         return _join([humanise(record.get('kind')),
-                      ctx.name_of(_principal_facility(ctx, record)) or ''])
+                      ctx.name_of(_principal_facility(ctx, record)) or ('in orbit' if record.get('in_orbit') else '')])
     if entity_type == 'detector':
         classes = record.get('technology_classes') or []
         experiments = schema.ref_ids(record.get('experiment_ids'))

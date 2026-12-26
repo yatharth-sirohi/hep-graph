@@ -53,11 +53,11 @@
   "id": "experiment:d0",
   "intervals": [
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": null,
       "label": "proposed (FNAL-E-0740)",
       "locator": "INSPIRE experiment record 1109214",
-      "note": "",
+      "note": "From the INSPIRE registry only; not checked against a paper of the experiment.",
       "quote": "date_proposed: 1983-09-09",
       "sources": [
         "src:colliders-historical-d0-inspire-experiment-record"
@@ -67,11 +67,11 @@
       "verified_at": "2026-09-17"
     },
     {
-      "confidence": "verified",
+      "confidence": "approximate",
       "end": null,
       "label": "approved",
       "locator": "INSPIRE experiment record 1109214",
-      "note": "",
+      "note": "From the INSPIRE registry only; not checked against a paper of the experiment.",
       "quote": "date_approved: 1984-02-10",
       "sources": [
         "src:colliders-historical-d0-inspire-experiment-record"
@@ -129,15 +129,16 @@
       "confidence": "verified",
       "end": "2011-09-30",
       "label": "Run II",
-      "locator": "INSPIRE experiment record 1109214, description field",
-      "note": "",
-      "quote": "After an extensive upgrade to the muon, tracking, trigger, and data acquisition systems, the DZero experiment ran from 2001 to 2011.",
+      "locator": "Fermilab news, 2011-09-30, timeline entry of 1 March 2001",
+      "note": "The INSPIRE record's dates agree with Fermilab: Run 2 started on 1 March 2001 and the Tevatron shut down on 30 September 2011.",
+      "quote": "Start of Tevatron Collider Run 2",
       "sources": [
-        "src:colliders-historical-d0-inspire-experiment-record"
+        "src:colliders-historical-d0-inspire-experiment-record",
+        "src:colliders-historical-tevatron-fnal-news-2011-shutdown"
       ],
       "start": "2001",
       "status": "active",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     },
     {
       "confidence": "verified",
@@ -214,7 +215,8 @@
   "sources": [
     "src:colliders-historical-d0-inspire-experiment-record",
     "src:colliders-historical-d0-fnal-tevatron-experiments-page",
-    "src:colliders-historical-d0-official-site"
+    "src:colliders-historical-d0-official-site",
+    "src:colliders-historical-tevatron-fnal-news-2011-shutdown"
   ],
   "status": "completed",
   "summary": {

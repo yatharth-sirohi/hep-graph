@@ -1,0 +1,48 @@
+{
+  "configuration": {
+    "sources": [
+      "src:cevns-nucleus-founding-2017",
+      "src:cevns-nucleus-prospect-2026"
+    ],
+    "text": "The detector as designed in the 2017 founding paper, drawn by its outer veto. The set-up built later differs."
+  },
+  "detector_id": "detector:nucleus-calorimeter-array",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The centre of the outer veto"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "from_spec": "diameter"
+        },
+        "length": {
+          "from_spec": "height"
+        }
+      },
+      "id": "outer-veto",
+      "name": "Outer veto of calcium tungstate",
+      "role": "veto",
+      "shape": "tube",
+      "what": "Cold crystals that surround the tiny target cubes. A signal here at the same time as one in a cube marks background, not a neutrino."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The target crystals and the inner veto",
+      "reason": "They sit in a cavity inside the outer veto; each target cube is 5 mm on a side."
+    },
+    {
+      "name": "The cryostat and the outer shields",
+      "reason": "No paper read prints their outer size."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "nucleus-calorimeter-array",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

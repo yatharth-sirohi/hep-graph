@@ -31,6 +31,11 @@ states move: read `git log wp/<name>` before trusting one. `reports/` is the wal
 (`walkin/reports/` in the build's scratch area, not in the repository). Where a check in the repository
 exists, the item gives it, because the scratch area may be cleared.
 
+**Merged since (25 December).** Every branch this list names under "on branch" (`wp/M6c`, `wp/MJ`, `wp/W1`,
+`wp/W1b`, `wp/T0`, `wp/EC`, `wp/X3` to `wp/X7`, `wp/F7a` to `wp/F7c`) and `wp/I3` is in the tree; those items close
+when their check is run in the final run. The last wave (39 branches) is merged by `wp/I5`; what each closed is
+said in the item and under "Round 1 audits".
+
 **Where upkeep goes.** Work that no reader sees (slow or shaky tests, stale maintainers' documents) sits
 at the end of rank 3 when it slows the build or its checks, and at the end of rank 4 otherwise.
 
@@ -44,8 +49,8 @@ pictures. A second agent then checked 25 items, picked at random across the four
 
 **Not looked at yet.** The screen review of the whole site has reported on the plots only (items 1.6,
 1.7 and 2.12); the first screen, the cards and the older views are under review, and activities and 3D
-models wait for the final run. Those findings join this list. Search quality has no audit yet (a 150-query
-test is being written, item 2.5). The HEP Graph side has not been mapped.
+models wait for the final run. Those findings join this list. Search, the HEP Graph
+side, coverage, sources and a sample of the numbers have since been audited: see "Round 1 audits".
 
 ---
 
@@ -88,7 +93,8 @@ Evidence: 87 findings in round one and 21 in round two (wrong sizes, wrong words
 reasons) are fixed on `wp/F5a` to `wp/F5d` and `wp/F6a` to `wp/F6d`, joined on `wp/MJ`;
 none is merged: `git branch --no-merged HEAD --list 'wp/F[56]*' 'wp/MJ'`. One still here:
 `git grep -n "the outline is drawn centred" -- data/atlas/models/alice.json` (no outline is drawn).
-Size M (the joins overlap in the walk-text code). Helps: physicist, teacher. State: on branch `wp/MJ`.
+Size M (the joins overlap in the walk-text code). Helps: physicist, teacher. State: open in part: `wp/RS1` settled the eight of the round 1 audit and `wp/ST` stopped the
+checker crashing; the sentences need the checker run again to see what is left.
 
 **1.2 Review three's five corrections to CMS, ATLAS and JUNO are not on the main line.**
 Evidence: `reports/review-F7a-1.json`, `review-F7b-1.json`, `review-F7c-1.json`. CMS: the yoke text puts
@@ -294,7 +300,8 @@ Evidence: the quote checker skips them (97 in experiments, 34 in detectors, 22 i
 results); 165 files in `data/atlas/sources/` have an inspirehep.net address
 (`grep -rl inspirehep.net data/atlas/sources | wc -l`). Each needs the published paper or the
 laboratory's page as its source instead.
-Size L. Helps: physicist. State: open.
+Size L. Helps: physicist. State: open. The link checker and the quote checker now refuse INSPIRE and HEPData, also
+through a redirect (`wp/ST`), so the 165 records keep the dated result of an old check.
 
 **1.22 Six research streams, 270 experiments, were never checked by a second agent.**
 Evidence: `docs/HEP_ATLAS_COVERAGE.md`, "Independent verification by workstream": colliders-2 (46),
@@ -394,8 +401,8 @@ Size M. Helps: newcomer. State: on branches `wp/W1` (`333049a9`) and `wp/W1b` (`
 **2.5 Search has never been measured against the words a newcomer types.**
 Evidence: brief `briefs/W2.md` (a 150-query test: nicknames, misspellings, "biggest detector", places,
 the new pages); work in the `wp/W2` worktree is not committed.
-Size M. Helps: newcomer. State: done on `wp/I3` (merge `b9a0a7139`);
-closes when that branch reaches the main line. Check: `tests/test_atlas_search_newcomer.py`.
+Size M. Helps: newcomer. State: closed: measured by `tests/test_atlas_search_newcomer.py`, and raised by `wp/SQ`
+to 284 of 290 queries with the right page in the first three.
 
 **2.6 The new pages use words the glossary does not explain.**
 Evidence: brief `briefs/W4.md` (metres of water equivalent, confidence level, half-life limit, mixing
@@ -469,7 +476,9 @@ Size S. Helps: newcomer. State: open.
 Evidence: `docs/HEP_ATLAS_COVERAGE.md`, "Coverage by category": of 413 experiments, 282 have no document,
 40 no history, 23 no membership, 12 no results; 106 are complete. The validator also reports 32 intervals
 whose start is unknown (`interval-start-unknown`), which the page says as "start unknown".
-Size L. Helps: newcomer, physicist. State: open.
+Size L. Helps: newcomer, physicist. State: open in part: `wp/CGc` added 58 websites, `wp/CGe` a first number for the 43
+experiments that had none anywhere, `wp/CGk` 17 detector pages, `wp/CGd` who did the work where there is no
+collaboration. See "Round 1 audits" for what is left.
 
 **2.17 53 of 101 facilities have no local map.**
 Evidence: `docs/HEP_ATLAS_COVERAGE.md`, "Facilities without a local map (53)", named there (TRIUMF, GSI and
@@ -486,7 +495,8 @@ Size M. Helps: newcomer. State: needs the owner's decision (question 4).
 Evidence: `reports/build-W1-1.json`: 145 results were flagged and 76 rewritten; the 69 left (one a false alarm) are listed in
 `W1-scratch/remaining.txt` (for example `result:atlas-wmass-measurement-2017`). Rerun the scan after the
 card-sentence branches merge (item 2.4).
-Size M. Helps: newcomer. State: open.
+Size M. Helps: newcomer. State: closed by `wp/W1c`: all 69 rewritten and read against their records. Check:
+`tests/test_atlas_card_words.py`.
 
 **2.20 Glossary words are not marked on the fire, powers of ten and ride pages.**
 Evidence: the forty terms of `wp/W4` are defined, but these three kinds of page do not mark them.
@@ -531,7 +541,10 @@ the server sends it, it is 26 per cent of the whole first screen. The first-load
 cut it and left both for a decision: a first-screen slice would save about 330 kB, moving only the prose and
 the text specs about 184 kB (`docs/HEP_ATLAS_ARCHITECTURE.md`, "What the first screen downloads"). Either
 changes the loader, every reader of a record and the bundle contract.
-Size M. Helps: maintainer, newcomer. State: open; measured, not started.
+Update, 25 December, after the last wave: 2,741,212 bytes (91%) and 480,251 compressed as the build measures it
+(96% of the limit; 491,496 at the level the server uses). One more wave of records of this size crosses the
+limit: do the move before it. Experiments are 37% of the compressed file, detectors 28%, collaborations 12%.
+Size M. Helps: maintainer, newcomer. State: open; measured, not started. **Next in line.**
 
 **3.3 Opening the first "Sources" section downloads 2 MB.** **[first ten]**
 Evidence: the same build: `provenance.json` is 10,153,084 bytes (1,420,121 compressed) and `sources.json`
@@ -638,12 +651,15 @@ Size L together. Helps: newcomer, teacher. State: on those branches.
 **4.2 Tours that visit plots and activities.**
 Evidence: `wp/T0`: a tour step may open a plot or an activity; two new tours (the Higgs mass,
 what stops a particle). Four more tour writers wait for a slot (`design/TOUR_BRIEF.md`).
-Size M. Helps: teacher. State: on branch `wp/T0`.
+Size M. Helps: teacher. State: closed: ten tours visit plots and activities, eight of them from `wp/T1` to
+`wp/T4` (17 tours in all). Check: `tests/test_atlas_tours.py`.
 
-**4.3 Classroom activities for the new pages.**
-Evidence: brief `briefs/W6.md`: three predict, test, explain lessons (why laboratories are underground,
-which particle was it, how a measurement got better); work in the `wp/W6` worktree is not committed.
-Size M. Helps: teacher. State: on branch `wp/W6` (not committed).
+**4.3 ~~Classroom activities for the new pages.~~ Out of scope.**
+The owner decided on 25 December that the Atlas is for undergraduates and graduate students in physics, not
+school classes, and to stop building classroom material (decision 64). Branch `wp/W6` (three classroom
+activities, built and checked) is not merged. Ideas that ask for worksheets, lesson plans, class activities or
+a "start here" path are struck for the same reason; the test of a new idea is that the visitor changes a real
+quantity and sees the physics respond.
 
 **4.4 More detector outlines.**
 Evidence: `docs/atlas-worklog/walk-in/SHELL_COUNT.md`: 60 candidates were handed back with no outline and
@@ -652,14 +668,15 @@ progress: `wp/S9b` (ANTARES, MACE, Whipple 10 m, one KM3NeT ARCA block, one CTAO
 tank), `wp/S2e` (KOTO, KOTO II, LHCf, NA35, NA64, SpinQuest, WA97) and 22 more
 research batches waiting for a slot. The radiochemical tanks (Homestake, SAGE, GALLEX) are allowed since
 decision 45 and are on no branch yet.
-Size L. Helps: newcomer, physicist. State: partly on branches; the rest open.
+Size L. Helps: newcomer, physicist. State: open in part: the outline batches `wp/S2f`, `wp/N1` to `wp/N12` and `wp/H2` to `wp/H5`
+are merged (the count is in the Round 1 audits, "detectors without a 3D model").
 
 **4.5 More points on the ten plots.**
 Evidence: ten research batches, one per plot, wait for a slot (`design/Q_BRIEF.md`). Known gaps (worklog
 section 5): the IMB 1983 proton-decay limit, ADMX 1998 and the 1989 Rochester-Brookhaven-Fermilab axion
 search, the 1977 CERN muon result, NOvA's 2024 sterile limits, MicroBooNE's contours, CDHS and CCFR.
-Size L. Helps: physicist, teacher. State: open; the batches wait for a slot, and some points need
-question 3.
+Size L. Helps: physicist, teacher. State: open in part: `wp/PB` brought the double-beta plot back to 75 points and made
+the plot files smaller, and `wp/CGb` linked 63 points to their experiments. Some points need question 3.
 
 ### Open
 
@@ -702,7 +719,8 @@ Size M. Helps: physicist. State: open.
 **4.13 The line-up draws 71 of 410 detectors.**
 Evidence: worklog section 5; the rest have no sourced outer size in their detector record and are listed
 with the reason.
-Size L. Helps: newcomer, teacher. State: open.
+Size L. Helps: newcomer, teacher. State: closed as far as the sources go by `wp/CG2`: 109 are drawn. Check:
+`tests/test_atlas_detector_specs.py`. The rest have no sourced outer size.
 
 **4.14 Eight colliders have no energy history, and PANDA has no accelerator.**
 Evidence: the records of SPEAR, ISR, PETRA, TRISTAN, DORIS, CESR, BEPC and PEP in
@@ -744,7 +762,8 @@ Evidence: `hepgraph/atlas/models.py`: with two or more layers it takes z as the 
 height and diameter can be swapped in words; MuLan reads "81 cm across" though its paper says approximately;
 a hollow vessel's headline gives its inside size (PEN: 52 cm, drawn 96 cm). `reports/build-N7-1.json`,
 `check-N7-1.json`, `build-S1f-1.json`.
-Size S. Helps: physicist. State: open.
+Size S. Helps: physicist. State: open in part: `wp/N11` stopped a tank a fifth taller than wide from reading "across";
+the upright tube, MuLan and PEN are as they were.
 
 **4.27 One second at the LHC: luminosity and energy controls, and production rates.**
 Evidence: `/atlas/view/one-second` varies the trigger, the bunches and the pile-up, but not the luminosity or
@@ -818,6 +837,98 @@ now, each at `/atlas/view/fire/<detector>`. Check: `tests/test_atlas_activities.
 
 ---
 
+## Round 1 audits, 24 to 25 December
+
+Six read-only audits (the HEP Graph page, search, coverage, a physicist's sample of the numbers, the sources).
+Each line below is a finding, or the part of one, that no merged branch closed: where, what, evidence, size,
+who it helps. The file ranks them; the order here is the file's.
+
+Closed by the merged branches: the four faults of the HEP Graph page (`wp/HG1`); search, all nine findings
+(`wp/SQ`); space detectors (`wp/CGh`), the line-up (`wp/CG2`), LEP-era detectors on the globe and two empty topics
+(`wp/CGa`), 17 detector pages (`wp/CGk`), experiments with no number anywhere (`wp/CGe`), older landmark experiments
+(`wp/CGj`), gravitational-wave partners (`wp/CGi`), experiments with no collaboration (`wp/CGd`); limits shown as
+limits, dates, sentences and hedges (`wp/RD1`, `wp/RD2`); link and quote checker faults (`wp/ST`), the Kamioka pages'
+503 and the eight near or missing quotes (`wp/RS1`).
+
+### Rank 1: errors a reader can see
+
+- **A.1 Dates that rest only on INSPIRE.** `data/atlas/{experiments,collaborations,detectors}`: 78 intervals (54 and
+  24) are now "approximate", not checked against a paper; both that were checked had been wrong by years.
+  Evidence: `check-RD1`. M. Physicist.
+- **A.2 Model sizes read off a figure.** 23 of 425 shell dimensions have no quote (veritas, babar, danss,
+  heidelberg-moscow); the figure is named. Evidence: physicist-sample 10. S. Physicist.
+- **A.3 A result's year wraps over "Show the dates" at 360 px** where the result is later than its experiment's end
+  (SELEX, Gottfried, E821). Evidence: `check-CGj`, `check-CGg`, `check-W1c`. S. Every phone reader.
+- **A.4 A card can borrow its site's depth** for a surface or deeper detector at a shared site
+  (`static/atlas/js/card-facts.js`); fixed in the data for five records, not by a rule. Evidence: `check-CGk`. S. Newcomer.
+- **A.5 Powers written "10^-N" or "10⁻9" in result texts** (at least 15 values) may show the exponent half raised.
+  Evidence: `check-CGa`. S. Physicist.
+- **A.6 "Davis experiment experiment"** on a result card. Evidence: `check-W1c`. S. Newcomer.
+
+### Rank 2: gaps newcomers hit
+
+- **A.7 HEP Graph's first screen offers nothing to try** and does not say what INSPIRE or a hop is
+  (`static/index.html`). Evidence: hepgraph-map 5. S. Newcomer. On `wp/HG2`, not checked, not merged.
+- **A.8 HEP Graph's tabs have no address,** so Lineage and the Family map cannot be linked (`static/app.js`,
+  `showTab`). Evidence: hepgraph-map 6. S. Physicist. On `wp/HG2`, not checked, not merged.
+- **A.9 84 plot points still name an experiment with no page** (147 before `wp/CGb`): ITEP, Tokyo INS, Zurich, Los Alamos,
+  BEST, MADMAX, OSQAR. Evidence: `check-CGb`. L. Physicist.
+- **A.10 Most underground places have no published muon flux** (42 of 57 before `wp/SH` added six), so they cannot be ridden
+  or compared. Evidence: coverage-gaps 5. M. Newcomer.
+- **A.11 A third of collaborations show no member institutions** (125 of 348; PHENIX, sPHENIX, UA1, LUX). Evidence:
+  coverage-gaps 6. L. Newcomer, physicist.
+- **A.12 26 tier A and B experiments and 6 accelerators have no official website** (MINOS, Double Chooz, EXO-200; Tristan, PEP);
+  many addresses refuse our tools. Evidence: `check-CGc`. S. Newcomer.
+- **A.13 The note that a website is a history page is dropped by the build,** so the reader sees only the address
+  (`hepgraph/atlas/build.py`). Evidence: `check-CGc`. S. Newcomer.
+- **A.14 Detectors without a 3D model:** 126 of 455 (147 of 410 before); HERA-B, HADES, A1, UA2 and others were handed back
+  because no source prints an overall size. Evidence: coverage-gaps 9, the outline batches' reports. L. Physicist.
+- **A.15 A third of detector records held no sourced number** (129 of 410; ALPHA, AEgIS, A1). Evidence: coverage-gaps 10. L.
+  Physicist.
+- **A.16 About 85 experiments have no key number of their own** though a detector or result of theirs has one. Evidence:
+  `build-CGe`. M. Newcomer.
+- **A.17 108 results have no key number,** and some limits give only a mass range (CDEX-1, IGEX, PICO-60), because the
+  abstract has none. Evidence: `check-CGf`. M. Physicist.
+- **A.18 Half the experiments have no technical paper or design report** (213 of 413; SNO, KamLAND, CDF). Evidence:
+  coverage-gaps 13. L. Physicist.
+- **A.19 E821 and ALPHA have no 3D model.** Evidence: coverage-gaps 16, `check-CGg`. M. Physicist.
+- **A.20 One in ten plot points rests on the Particle Data Group's table,** not the experiment's paper (66 of 629, and nine of the
+  restored double-beta points); each says so. Evidence: physicist-sample 11, `check-PB`. M. Physicist.
+- **A.21 217 DUNE membership quotes cannot be re-checked** (`data/atlas/memberships/dune.json`; the page refuses our tools
+  with 403). Evidence: stale-sources 4. S. Physicist. State: needs the owner's decision (question 9).
+- **A.22 1,709 quotes could not be fetched for the offline check** (1,111 with no stored copy, the rest refused).
+  Evidence: stale-sources 5. M. Physicist, maintainer.
+- **A.23 Weak searches left:** "black hole", "newest experiments", "heaviest particle" give a partial list with its notice.
+  Evidence: `check-SQ`. S. Newcomer.
+- **A.24 On a phone a tour's card covers most of a plot** until "Hide text" is pressed. Evidence: `check-T1`, `check-T2`,
+  `check-T3`. S. Every phone reader.
+- **A.25 The underground chart's labels are crowded on a phone** (SURF and Baksan, CJPL-II and SNOLAB; JUNO and Y2L
+  coincide). Evidence: `check-SH`. S. Physicist.
+- **A.26 LIGO, Virgo and KAGRA use the dish icon.** Evidence: `check-CGi`. S. Newcomer.
+
+### Rank 4: new things and upkeep
+
+- **A.27 More than half the topics have no plot** (28 of 49; QCD, hadron structure and cosmic rays first). Evidence:
+  coverage-gaps 20. L. Student, physicist.
+- **A.28 The HEP Graph screen has no automatic test in CI,** and its database tests are skipped there
+  (`.github/workflows/checks.yml`). Evidence: hepgraph-map 7. M. Maintainer.
+- **A.29 Several HEP Graph documents describe a removed design** (`docs/ARCHITECTURE.md`, `GRAPH_OPERATIONS.md`,
+  `SECURITY_REVIEW.md`), and `README.md` line 34 says the deployed graph has no adviser records while the page describes them.
+  Evidence: hepgraph-map 8, `check-HG1`. M. Maintainer.
+- **A.30 The container recipe installs no database driver** (`Dockerfile`). Evidence: hepgraph-map 9. S. Maintainer.
+- **A.31 The front end carries warm-up code for the removed live mode** (`static/app.js` 207-265). Evidence: hepgraph-map 10. S.
+  Maintainer.
+- **A.32 Most source records were never link-checked** (3,573 of 5,411). Evidence: stale-sources 8 (extends 1.23). M. Maintainer.
+- **A.33 Failed links without an archived copy** (16 before `wp/RS1` added six), and no record has a content hash. Evidence:
+  stale-sources 10. S. Maintainer.
+- **A.34 Quotes from ADONE and CDHS rest on archived copies our tools cannot open.** Evidence: stale-sources 11. S. Maintainer.
+- **A.35 The model format has no micrometre, foot or rectangular frustum** (CONNIE's sensors, Homestake's record size, SHiP).
+  Evidence: `check-N4`, `check-H3`, `check-H5`. S. Physicist.
+- **A.36 The axion plot is near its size test:** the test measures indented JSON (about 119 of 120 kB), the shipped file is 86 kB.
+  Evidence: `check-PB`. S. Maintainer.
+- **A.37 ~~"Export image on a view" fails in the main browser suite~~** Closed by `wp/FX`: the check returned to the globe
+  by emptying the hash, which a view with a path address ignores; it now uses the view's Back button. Evidence: `check-CG2`.
+
 ## Questions for the owner
 
 Decisions an agent asked for that nobody answered, or that only you can give.
@@ -849,6 +960,9 @@ Decisions an agent asked for that nobody answered, or that only you can give.
    them. Options: you delete them; you allow an agent to.
 8. **A short address for the SNOLAB ride.** Should `/atlas/view/shaft/snolab` lead to the ride (item
    2.14), or is the full address enough?
+9. **DUNE's 217 membership quotes** (item A.21). The official page answers a reader but refuses our tools.
+   Options: you approve reading the Internet Archive's copy; someone finds another openly served official
+   list; the quotes stay, labelled as not re-checked (today).
 
 Decided by the orchestrator in your place; say so if you would decide otherwise: the three.js warning is
 accepted (item 3.5); on a phone the card keeps the order status, numbers, bar, sentence, which puts the
@@ -977,3 +1091,4 @@ What the checkers of the merged branches left open (`wp/BND` to `wp/HG2`, and `w
 - The "Atlas" link in the header sits too high and is underlined (`static/styles.css`). Evidence: check of `wp/HG1`. S.
 - README line 34 says the deployed graph has no certified doctoral overlay, while About and Family map describe adviser records: the owner should confirm which is true. Evidence: check of `wp/HG1`. S.
 - `tests/browser_database.cjs` is not run by CI. Evidence: checks of `wp/HG1`, `wp/HG2`. S.
+- ~~`views/host.js` show() (every view): when a slow view finishes opening, focus moves to its title even if the reader has meanwhile opened the header's Menu, which shuts it; move focus only when the reader has not moved it since the view was asked for. Evidence: the tours3d check "poster: any view with Save image" failed twice on a loaded machine, with and without this round's changes. Size: small.~~ Done on `wp/I5`: the title takes focus only when the reader has not moved it, and never from a tour's card (main suite, "a view that opens slowly").

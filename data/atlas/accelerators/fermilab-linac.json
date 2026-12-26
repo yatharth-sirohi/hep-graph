@@ -98,7 +98,15 @@
   "is_collider": false,
   "kind": "linac",
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "The Department of Energy's page on the accelerator complex; Fermilab's own page refused automated reading (HTTP 403).",
+      "sources": [
+        "src:site-doe"
+      ],
+      "value": "https://science.osti.gov/hep/Facilities/User-Facilities/Fermilab-Accelerator-Complex",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "Fermilab Linac",
   "notes": [
@@ -112,7 +120,8 @@
   "sources": [
     "src:fermilab-numi-beam-paper-2016",
     "src:fermilab-news-birth-of-fermilab-2017",
-    "src:fermilab-proton-complex-status-2017"
+    "src:fermilab-proton-complex-status-2017",
+    "src:site-doe"
   ],
   "specs": {
     "beam_energy": {

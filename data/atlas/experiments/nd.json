@@ -80,7 +80,27 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "VEPP-2M collision energy",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "0.36–1.4 GeV",
+        "locator": "VEPP-2M description",
+        "max": 1.4,
+        "min": 0.36,
+        "note": "The range of the collider the detector ran at.",
+        "quote": "in the center-of-mass energy range of 0.36−1.4 GeV for over 25 years",
+        "sources": [
+          "src:colliders2-snd-essay-silagadze"
+        ],
+        "unit": "GeV",
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "collider",
   "lineage": [],
   "links": {

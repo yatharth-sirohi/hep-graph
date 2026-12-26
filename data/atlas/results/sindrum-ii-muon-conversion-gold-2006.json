@@ -1,0 +1,103 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "title",
+    "quote": "A search for μ-e conversion in muonic gold",
+    "sources": [
+      "src:lm-sindrum-ii-gold-2006"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:sindrum-ii"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "title",
+    "note": "",
+    "quote": "A search for μ-e conversion in muonic gold",
+    "sources": [
+      "src:lm-sindrum-ii-gold-2006"
+    ],
+    "value": "2006-05",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "publication",
+  "detector_ids": [
+    "detector:sindrum-ii"
+  ],
+  "experiment_ids": [
+    "experiment:sindrum-ii"
+  ],
+  "facility_ids": [
+    "facility:psi"
+  ],
+  "hepdata": null,
+  "id": "result:sindrum-ii-muon-conversion-gold-2006",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2611.02579, table of limits",
+    "note": "",
+    "quote": "7 × 10−13",
+    "sources": [
+      "src:lm-mu-e-conversion-review-2026"
+    ],
+    "value": "BR(μ− Au → e− Au) < 7 x 10^-13 (90% CL)",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": null
+  },
+  "name": "A search for μ-e conversion in muonic gold",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:lm-sindrum-ii-gold-2006"
+    ],
+    "value": "https://doi.org/10.1140/epjc/s2006-02582-x",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": null,
+    "doi": "10.1140/epjc/s2006-02582-x",
+    "url": "https://doi.org/10.1140/epjc/s2006-02582-x"
+  },
+  "publication_source_id": "src:lm-sindrum-ii-gold-2006",
+  "published": {
+    "confidence": "verified",
+    "locator": "title",
+    "note": "",
+    "quote": "A search for μ-e conversion in muonic gold",
+    "sources": [
+      "src:lm-sindrum-ii-gold-2006"
+    ],
+    "value": "2006-05",
+    "verified_at": "2026-12-22"
+  },
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:lm-sindrum-ii-gold-2006",
+    "src:lm-mu-e-conversion-review-2026"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "No muon captured by a gold atom was seen to turn into an electron: it happens less than about seven times in ten million million captures.",
+    "technical": "BR(μ− Au → e− Au) < 7 x 10^-13 at 90% confidence level."
+  },
+  "title": "A search for μ-e conversion in muonic gold",
+  "topic_ids": [
+    "topic:lepton-flavor-violation",
+    "topic:muon-precision-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "It is the published mark that COMET and Mu2e aim to beat by orders of magnitude."
+}

@@ -16,34 +16,10 @@
       "axis": "z",
       "dims": {
         "d_out": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "15.8 m",
-          "locator": "JINST 3 S08002, table 2.2, L3 solenoid magnet characteristics",
-          "note": "The yoke is eight-sided; it is drawn round.",
-          "quote": "Overall dimensions (D×L) … 15.8×14.1",
-          "sources": [
-            "src:colliders-lhc-alice-detector-jinst-2008"
-          ],
-          "unit": "m",
-          "value": 15.8,
-          "verified_at": "2026-12-22"
+          "from_spec": "diameter"
         },
         "length": {
-          "approx": false,
-          "confidence": "verified",
-          "dimension": "length",
-          "display": "14.1 m",
-          "locator": "JINST 3 S08002, table 2.2, L3 solenoid magnet characteristics",
-          "note": "",
-          "quote": "Overall dimensions (D×L) … 15.8×14.1",
-          "sources": [
-            "src:colliders-lhc-alice-detector-jinst-2008"
-          ],
-          "unit": "m",
-          "value": 14.1,
-          "verified_at": "2026-12-22"
+          "from_spec": "length"
         },
         "r_in": {
           "approx": false,

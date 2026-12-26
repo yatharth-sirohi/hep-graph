@@ -1,0 +1,76 @@
+{
+  "configuration": {
+    "sources": [
+      "src:na60-na10-spectrometer-nim-1984",
+      "src:na60-first-results-2005"
+    ],
+    "text": "One part, not the whole detector: the toroidal magnet of the muon spectrometer, built for NA10 and used again by NA60."
+  },
+  "detector_id": "detector:na60",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the magnet"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "4800 mm",
+          "locator": "NIM 223 (1984) 26, table 1, p. 28, characteristics of the air-core magnet, first row (over-all length)",
+          "note": "Over-all length of the magnet (first value in the table).",
+          "quote": "4800 mm 2050 mm 295 mm 1540 mm",
+          "sources": [
+            "src:na60-na10-spectrometer-nim-1984"
+          ],
+          "unit": "mm",
+          "value": 4800,
+          "verified_at": "2026-12-22"
+        },
+        "r_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "2050 mm",
+          "locator": "NIM 223 (1984) 26, table 1, p. 28, characteristics of the air-core magnet, second row (over-all outer radius)",
+          "note": "Over-all outer radius of the magnet (second value in the table).",
+          "quote": "4800 mm 2050 mm 295 mm 1540 mm",
+          "sources": [
+            "src:na60-na10-spectrometer-nim-1984"
+          ],
+          "unit": "mm",
+          "value": 2050,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "magnet",
+      "name": "Toroidal magnet of the muon spectrometer",
+      "role": "magnet",
+      "shape": "tube",
+      "what": "An air-core magnet with six coils that bends muons so that their momentum can be measured."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Silicon pixel telescope",
+      "reason": "No overall size was found."
+    },
+    {
+      "name": "Hadron absorber",
+      "reason": "Only its length is printed."
+    },
+    {
+      "name": "Wire chambers and trigger hodoscopes",
+      "reason": "No overall size was found."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "na60",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

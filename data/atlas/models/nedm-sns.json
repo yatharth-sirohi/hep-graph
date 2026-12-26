@@ -1,0 +1,49 @@
+{
+  "configuration": {
+    "sources": [
+      "src:nedm-sns-cryogenic-apparatus-arxiv-1908-09937"
+    ],
+    "text": "The magnetically shielded enclosure envisioned in the 2019 apparatus paper, drawn at its inside size."
+  },
+  "detector_id": "detector:nedm-sns",
+  "draws": "outer_structure",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the enclosure"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "from_spec": "height"
+        },
+        "length": {
+          "from_spec": "length"
+        },
+        "width": {
+          "from_spec": "width"
+        }
+      },
+      "id": "shielded-enclosure",
+      "name": "Magnetically shielded enclosure",
+      "role": "shielding",
+      "shape": "box",
+      "what": "A tall room of mu-metal layers, meant to enclose the experiment and keep outside magnetic fields away from the measurement cells."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Cryostat, measurement cells and magnet coils",
+      "reason": "They sit inside the enclosure; this outline shows the enclosure only."
+    },
+    {
+      "name": "Compensation coils in the building",
+      "reason": "They surround the enclosure and are not drawn."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "nedm-sns",
+  "template": "long-spectrometer",
+  "type": "detector_model"
+}

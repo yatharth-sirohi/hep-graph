@@ -98,7 +98,26 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Beam energy (2019 run)",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "2.138 GeV",
+        "locator": "Glasgow thesis, production run",
+        "note": "",
+        "quote": "An APEX production run was carried out in 2019, with a beam energy of 2.138 GeV.",
+        "sources": [
+          "src:hadron2-apex-glasgow-thesis-2022"
+        ],
+        "unit": "GeV",
+        "value": 2.138,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "fixed_target",
   "lineage": [],
   "links": {

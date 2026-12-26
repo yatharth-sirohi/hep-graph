@@ -1,0 +1,55 @@
+{
+  "date": "2004-04",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/j.physletb.2004.01.040, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[2004,4]]",
+  "experiment_id": "experiment:cuoricino",
+  "experiment_name": null,
+  "label": "CUORICINO, first result (2004)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/j.physletb.2004.01.040",
+    "journal": "Physics Letters B 584 260-268 (2004)",
+    "title": "First results on neutrinoless double beta decay of 130Te with the calorimetric CUORICINO experiment"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "550",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+21
+        },
+        "note": "Quoted from the Particle Data Group listing; the paper itself was not read. The listing gives half-lives in units of 10^21 years.",
+        "rule": "scale"
+      },
+      "key": "te130",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2006 double-β decay listing, ARNABOLDI 04; the paper is doi:10.1016/j.physletb.2004.01.040",
+      "note": "Quoted from the Particle Data Group listing; the paper itself was not read. The listing gives half-lives in units of 10^21 years.",
+      "panel": "main",
+      "quote": "6 ARNABOLDI 04 > 550 90 130 Te 0ν Cryog. det.",
+      "series": "te130",
+      "side": "lower",
+      "unit": "yr",
+      "value": 5.5e+23,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "CUORICINO 2004",
+  "slug": "cuoricino-2004-double-beta",
+  "sources": [
+    "src:plots-pdg-2006-double-beta-listing"
+  ],
+  "superseded_by": "cuoricino-2005-double-beta",
+  "type": "measurement"
+}

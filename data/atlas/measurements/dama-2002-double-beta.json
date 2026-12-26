@@ -1,0 +1,85 @@
+{
+  "date": "2002-10",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1016/s0370-2693(02)02671-0, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[2002,10]]",
+  "experiment_id": null,
+  "experiment_name": "DAMA liquid xenon",
+  "label": "DAMA liquid xenon (2002)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1016/s0370-2693(02)02671-0",
+    "journal": "Physics Letters B 546 23-28 (2002)",
+    "title": "Investigation of ββ decay modes in 134Xe and 136Xe"
+  },
+  "plot": "double-beta-decay",
+  "points": [
+    {
+      "as_written": "1200",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+21
+        },
+        "note": "Quoted from the Particle Data Group listing; the paper itself was not read. The listing gives half-lives in units of 10^21 years.",
+        "rule": "scale"
+      },
+      "key": "xe136",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2004 double-β decay listing, BERNABEI 02D; the paper is doi:10.1016/s0370-2693(02)02671-0",
+      "note": "Quoted from the Particle Data Group listing; the paper itself was not read. The listing gives half-lives in units of 10^21 years.",
+      "panel": "main",
+      "quote": "> 1200 90 136 Xe 0ν Liquid Xe Scint. 12 BERNABEI",
+      "series": "xe136",
+      "side": "lower",
+      "unit": "yr",
+      "value": 1.2e+24,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "as_written": "58",
+      "confidence": "verified",
+      "conversion": {
+        "inputs": {
+          "factor": 1e+21
+        },
+        "note": "Quoted from the Particle Data Group listing; the paper itself was not read. The listing gives half-lives in units of 10^21 years.",
+        "rule": "scale"
+      },
+      "definition": "Xenon-134",
+      "key": "xe134",
+      "kind": "limit",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "PDG 2004 double-β decay listing, BERNABEI 02D; the paper is doi:10.1016/s0370-2693(02)02671-0",
+      "note": "Quoted from the Particle Data Group listing; the paper itself was not read. The listing gives half-lives in units of 10^21 years.",
+      "panel": "main",
+      "quote": "> 58 90 134 Xe 0ν Liquid Xe Scint. 11 BERNABEI",
+      "run": "134Xe",
+      "series": "other",
+      "side": "lower",
+      "tag": "¹³⁴Xe",
+      "unit": "yr",
+      "value": 5.8e+22,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "DAMA xenon 2002",
+  "slug": "dama-2002-double-beta",
+  "sources": [
+    "src:plots-pdg-2004-double-beta-listing"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

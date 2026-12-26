@@ -1,0 +1,76 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "formation": {
+    "confidence": "uncertain",
+    "locator": "none: searched the sources cited for the experiment",
+    "note": "No source consulted states when the collaboration formed.",
+    "sources": [
+      "src:lm-focus-ycp-2000"
+    ],
+    "value": null,
+    "verified_at": "2026-12-22"
+  },
+  "host_facility_id": "facility:fermilab",
+  "host_site_id": null,
+  "id": "collaboration:focus",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "1997",
+      "label": "collaboration",
+      "locator": "arXiv:hep-ex/0004034, section 1",
+      "note": "",
+      "quote": "during the Fermilab 1996–1997 fixed-target run",
+      "sources": [
+        "src:lm-focus-ycp-2000"
+      ],
+      "start": "1996",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "arXiv:hep-ex/0004034, section 1",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "during the Fermilab 1996–1997 fixed-target run",
+      "sources": [
+        "src:lm-focus-ycp-2000"
+      ],
+      "start": "1997",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "leadership": [],
+  "links": {
+    "website": null
+  },
+  "membership": {
+    "as_of": null,
+    "country_count": null,
+    "evidence_class": null,
+    "institution_count": null,
+    "member_count": null,
+    "roster_source_ids": []
+  },
+  "name": "FOCUS Collaboration",
+  "notes": [
+    "Member institutions and leadership are not recorded in the Atlas for this collaboration."
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:lm-focus-ycp-2000"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "The physicists who ran the FOCUS experiment.",
+    "technical": "Collaboration of the FOCUS experiment; no roster has been researched."
+  },
+  "type": "collaboration"
+}

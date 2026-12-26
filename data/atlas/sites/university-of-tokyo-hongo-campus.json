@@ -1,0 +1,50 @@
+{
+  "aliases": [],
+  "altitude": null,
+  "coordinates": {
+    "confidence": "approximate",
+    "kind": "campus",
+    "lat": 35.71172,
+    "locator": "Nominatim result for \"University of Tokyo Hongo\": 東京大学本郷キャンパス, 1, 本郷七丁目, 本郷, 文京区, 東京都, 113-8654, 日本",
+    "lon": 139.76375,
+    "note": "Campus point. The paper gives the address of the authors; no source consulted gives the room of the helioscope.",
+    "precision_m": 600,
+    "sources": [
+      "src:geo-university-of-tokyo-hongo-nominatim"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "JP"
+  ],
+  "country": "JP",
+  "coverage": {
+    "researched": "partial",
+    "tier": "D"
+  },
+  "depth": null,
+  "depth_mwe": null,
+  "facility_id": "facility:university-of-tokyo-hongo",
+  "id": "site:university-of-tokyo-hongo-campus",
+  "links": {
+    "website": null
+  },
+  "name": "University of Tokyo, Hongo campus",
+  "notes": [],
+  "place": {
+    "city": "Tokyo",
+    "country": "JP",
+    "region": "Tokyo"
+  },
+  "schema": "hep-atlas/0.2",
+  "setting": "surface",
+  "sources": [
+    "src:plots-sumico-1998",
+    "src:geo-university-of-tokyo-hongo-nominatim"
+  ],
+  "summary": {
+    "plain": "The Tokyo university campus of the group that looked for axions from the Sun.",
+    "technical": "Surface campus site (Hongo); campus-grade point."
+  },
+  "type": "site"
+}

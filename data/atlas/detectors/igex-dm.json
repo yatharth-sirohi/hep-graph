@@ -66,6 +66,36 @@
     "src:igex-dm-status-2002"
   ],
   "specs": {
+    "height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "1 m",
+      "locator": "arXiv:hep-ex/0110061, description of the shielding",
+      "note": "The lead shield around the detector; a muon veto and a neutron shield stood outside it.",
+      "quote": "The whole lead shielding forms a 1-m cube, the detector being surrounded by not less than 40-45 cm of lead (25 cm of which is archaeological).",
+      "sources": [
+        "src:igex-dm-improved-constraints-2002"
+      ],
+      "unit": "m",
+      "value": 1,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "1 m",
+      "locator": "arXiv:hep-ex/0110061, description of the shielding",
+      "note": "The lead shield around the detector; a muon veto and a neutron shield stood outside it.",
+      "quote": "The whole lead shielding forms a 1-m cube, the detector being surrounded by not less than 40-45 cm of lead (25 cm of which is archaeological).",
+      "sources": [
+        "src:igex-dm-improved-constraints-2002"
+      ],
+      "unit": "m",
+      "value": 1,
+      "verified_at": "2026-12-22"
+    },
     "overburden": {
       "approx": false,
       "confidence": "verified",
@@ -97,10 +127,10 @@
       "verified_at": "2026-10-26"
     },
     "threshold": {
-      "approx": false,
+      "approx": true,
       "confidence": "verified",
       "dimension": "energy",
-      "display": "4 keV",
+      "display": "about 4 keV",
       "locator": "arXiv:hep-ex/0002053, abstract",
       "note": "Approximate threshold of the detector used in the 2000 analysis (30 days of data).",
       "quote": "energy threshold of ~4 keV",
@@ -110,6 +140,21 @@
       "unit": "keV",
       "value": 4,
       "verified_at": "2026-10-26"
+    },
+    "width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "1 m",
+      "locator": "arXiv:hep-ex/0110061, description of the shielding",
+      "note": "The lead shield around the detector; a muon veto and a neutron shield stood outside it.",
+      "quote": "The whole lead shielding forms a 1-m cube, the detector being surrounded by not less than 40-45 cm of lead (25 cm of which is archaeological).",
+      "sources": [
+        "src:igex-dm-improved-constraints-2002"
+      ],
+      "unit": "m",
+      "value": 1,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "completed",

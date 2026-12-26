@@ -1,0 +1,76 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "formation": {
+    "confidence": "uncertain",
+    "locator": "none: searched the sources cited for the experiment",
+    "note": "No source consulted states when the collaboration formed.",
+    "sources": [
+      "src:lm-selex-run-years"
+    ],
+    "value": null,
+    "verified_at": "2026-12-22"
+  },
+  "host_facility_id": "facility:fermilab",
+  "host_site_id": null,
+  "id": "collaboration:selex",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "1997",
+      "label": "collaboration",
+      "locator": "arXiv:0902.0355, abstract",
+      "note": "",
+      "quote": "during the 1996-1997 fixed target run at Fermilab",
+      "sources": [
+        "src:lm-selex-run-years"
+      ],
+      "start": "1996",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "arXiv:0902.0355, abstract",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "during the 1996-1997 fixed target run at Fermilab",
+      "sources": [
+        "src:lm-selex-run-years"
+      ],
+      "start": "1997",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "leadership": [],
+  "links": {
+    "website": null
+  },
+  "membership": {
+    "as_of": null,
+    "country_count": null,
+    "evidence_class": null,
+    "institution_count": null,
+    "member_count": null,
+    "roster_source_ids": []
+  },
+  "name": "SELEX Collaboration",
+  "notes": [
+    "Member institutions and leadership are not recorded in the Atlas for this collaboration."
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:lm-selex-run-years"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "The physicists who ran the SELEX experiment.",
+    "technical": "Collaboration of the SELEX experiment; no roster has been researched."
+  },
+  "type": "collaboration"
+}

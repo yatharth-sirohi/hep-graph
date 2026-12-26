@@ -61,9 +61,40 @@
   "schema": "hep-atlas/0.2",
   "sources": [
     "src:rf05-gno-complete-results-arxiv",
-    "src:dw-mpik-gallex-gno-history"
+    "src:dw-mpik-gallex-gno-history",
+    "src:gallex-gno-solar-review-1009-0852"
   ],
   "specs": {
+    "tank_diameter": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "3.8 m",
+      "locator": "arXiv:1009.0852, section on Gallex and GNO",
+      "note": "The gallium chloride target tank, as a later review gives it.",
+      "quote": "The detector was a cylindrical tank (8 m high and 3.8 m diameter) containing 30.3 tons of gallium",
+      "sources": [
+        "src:gallex-gno-solar-review-1009-0852"
+      ],
+      "unit": "m",
+      "value": 3.8,
+      "verified_at": "2026-12-22"
+    },
+    "tank_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "8 m",
+      "locator": "arXiv:1009.0852, section on Gallex and GNO",
+      "note": "The gallium chloride target tank, as a later review gives it.",
+      "quote": "The detector was a cylindrical tank (8 m high and 3.8 m diameter) containing 30.3 tons of gallium",
+      "sources": [
+        "src:gallex-gno-solar-review-1009-0852"
+      ],
+      "unit": "m",
+      "value": 8,
+      "verified_at": "2026-12-22"
+    },
     "target_mass": {
       "approx": false,
       "confidence": "verified",

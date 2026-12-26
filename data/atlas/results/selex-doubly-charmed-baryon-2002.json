@@ -1,0 +1,94 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "title",
+    "quote": "First Observation of the Doubly Charmed Baryon",
+    "sources": [
+      "src:lm-selex-xicc-2002"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:selex"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "title",
+    "note": "",
+    "quote": "First Observation of the Doubly Charmed Baryon",
+    "sources": [
+      "src:lm-selex-xicc-2002"
+    ],
+    "value": "2002-08",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:selex"
+  ],
+  "experiment_ids": [
+    "experiment:selex"
+  ],
+  "facility_ids": [
+    "facility:fermilab"
+  ],
+  "hepdata": null,
+  "id": "result:selex-doubly-charmed-baryon-2002",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:hep-ex/0208014, abstract",
+    "note": "",
+    "quote": "The observed mass of this state is (3519 +/- 1) MeV/c^2.",
+    "sources": [
+      "src:lm-selex-xicc-2002"
+    ],
+    "value": "Reported mass 3519 ± 1 MeV/c² (not confirmed)",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": null
+  },
+  "name": "SELEX reports the doubly charmed baryon Ξcc+ (mass not confirmed)",
+  "notes": [
+    "LHCb observed the doubly charmed baryon Ξcc+ with a mass of 3619.97 MeV (arXiv:2603.28456), about 100 MeV above the SELEX value."
+  ],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:lm-selex-xicc-2002"
+    ],
+    "value": "https://arxiv.org/pdf/hep-ex/0208014",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "hep-ex/0208014",
+    "doi": null,
+    "url": "https://arxiv.org/pdf/hep-ex/0208014"
+  },
+  "publication_source_id": "src:lm-selex-xicc-2002",
+  "published": null,
+  "result_type": "observation",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:lm-selex-xicc-2002",
+    "src:lm-lhcb-xicc-plus-2026"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "SELEX reported a particle with two charm quarks. Later measurements at the Large Hadron Collider found this particle at a clearly higher mass, so the SELEX signal is not confirmed.",
+    "technical": "Signal of 15.9 events over 6.1 ± 0.5 background (6.3 sigma) at 3519 ± 1 MeV. LHCb observed the Ξcc+ in 2026 at 3619.97 MeV (arXiv:2603.28456)."
+  },
+  "title": "SELEX reports the doubly charmed baryon Ξcc+ (mass not confirmed)",
+  "topic_ids": [
+    "topic:charm-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "It was the first claim of a baryon with two heavy quarks."
+}

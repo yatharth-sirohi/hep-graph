@@ -75,7 +75,15 @@
   "is_collider": false,
   "kind": "linac",
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "The laboratory's page of its facilities, which describes the linear accelerator.",
+      "sources": [
+        "src:site-slac"
+      ],
+      "value": "https://www6.slac.stanford.edu/facilities-and-centers/scientific-facilities",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "SLAC linear accelerator",
   "notes": [
@@ -92,7 +100,8 @@
     "src:slac-grad-handbook",
     "src:slac-linac-turns-50-2016",
     "src:colliders2-cerncourier-slac-at-50",
-    "src:colliders2-slac-milestones"
+    "src:colliders2-slac-milestones",
+    "src:site-slac"
   ],
   "specs": {
     "beam_energy": {

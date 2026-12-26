@@ -100,7 +100,15 @@
   "is_collider": true,
   "kind": "collider",
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-bepc2"
+      ],
+      "value": "https://lssf.cas.cn/en/facilities/pnp/bepcii/202505/t20250528_5070610.html",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "Beijing Electron-Positron Collider II",
   "notes": [
@@ -115,7 +123,8 @@
   "sources": [
     "src:colliders2-ihep-history-page",
     "src:colliders2-ihep-facilities-page",
-    "src:colliders2-bepcii-upgrade-commissioning-ipac26"
+    "src:colliders2-bepcii-upgrade-commissioning-ipac26",
+    "src:site-bepc2"
   ],
   "specs": {
     "cms_energy": {

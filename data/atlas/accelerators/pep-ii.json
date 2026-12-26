@@ -45,7 +45,15 @@
   "is_collider": true,
   "kind": "collider",
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-pep2"
+      ],
+      "value": "https://www.slac.stanford.edu/grp/ad/ADPEPII/ADPEPII.html",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "PEP-II",
   "notes": [
@@ -63,7 +71,8 @@
     "src:dw-pep-ii-last-year-epac2008-osti",
     "src:dw-pep-ii-last-year-epac2008-talk",
     "src:geo-slac-pepii-cdr-osti",
-    "src:pep-ii-injection-pac1995-fieguth"
+    "src:pep-ii-injection-pac1995-fieguth",
+    "src:site-pep2"
   ],
   "specs": {
     "beam_energy": {

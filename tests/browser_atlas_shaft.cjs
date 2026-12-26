@@ -154,7 +154,7 @@ const PHONE = { viewport: { width: 360, height: 780 }, hasTouch: true, isMobile:
   await record('the picker, and what each laboratory says about itself', async (open) => {
     const page = await open();
     const options = await page.locator('#sh-site option').allInnerTexts();
-    assert.ok(options.includes('Gran Sasso') && !options.some((o) => /Hall/.test(o)) && options.length === 12, options.join());
+    assert.ok(options.includes('Gran Sasso') && !options.some((o) => /Hall/.test(o)) && options.length === 17 && options.includes('Super-Kamiokande') && options.includes('Sanford Lab'), options.join());
     assert.match(await page.locator('.sh-access').innerText(), /mine lift.*2039 m \(detector vessel centre\)/);
     await page.selectOption('#sh-site', 'juno-jiangmen-underground-lab');
     await page.waitForFunction(() => document.querySelector('#view-title').textContent === 'Ride down to JUNO');
@@ -173,7 +173,7 @@ const PHONE = { viewport: { width: 360, height: 780 }, hasTouch: true, isMobile:
   });
 
   await record('a laboratory the ride cannot show is a 404 that says why', async (open) => {
-    const page = await open('/atlas/view/shaft/surf-davis-campus-lz', DESKTOP, { ready: false });
+    const page = await open('/atlas/view/shaft/surf-4850-level-dune-far-detector', DESKTOP, { ready: false });
     assert.equal(page.response.status(), 404);
     await page.locator('.view-error').waitFor();
     assert.match(await page.locator('.view-error').innerText(), /needs a sourced depth and muon flux/);

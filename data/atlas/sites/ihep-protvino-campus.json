@@ -1,0 +1,48 @@
+{
+  "aliases": [
+    "Protvino"
+  ],
+  "altitude": null,
+  "coordinates": {
+    "confidence": "approximate",
+    "kind": "campus",
+    "lat": 54.875758,
+    "locator": "Centre of OSM relation 17789423",
+    "lon": 37.1874978,
+    "note": "The institute campus, not the accelerator tunnel.",
+    "precision_m": 800,
+    "sources": [
+      "src:lm-geo-ihep-protvino-osm"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "country": "RU",
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "depth": null,
+  "depth_mwe": null,
+  "facility_id": "facility:ihep-protvino",
+  "id": "site:ihep-protvino-campus",
+  "links": {
+    "website": null
+  },
+  "name": "IHEP Protvino campus",
+  "notes": [],
+  "place": {
+    "city": "Protvino",
+    "country": "RU",
+    "region": "Moscow Oblast"
+  },
+  "schema": "hep-atlas/0.2",
+  "setting": "surface",
+  "sources": [
+    "src:lm-geo-ihep-protvino-osm"
+  ],
+  "summary": {
+    "plain": "The grounds of the Protvino laboratory, where the U-70 accelerator ring stands.",
+    "technical": "Campus of NRC \"Kurchatov Institute\" - IHEP in Protvino, Moscow region."
+  },
+  "type": "site"
+}

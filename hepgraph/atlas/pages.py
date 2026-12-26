@@ -467,7 +467,7 @@ def plot_texts(bundles: dict[str, dict]) -> dict[str, str]:
         ledes = Counter(panel.get('lede') for panel in bundle['panels'])
         for panel in bundle['panels']:
             full = bundles.get(panel.get('bundle') or '', {}).get('panel', panel)
-            by_panel[panel.get('id')] = {p['from'] for p in full.get('points') or []}
+            by_panel[panel.get('id')] = {p['id'].partition('#')[0] for p in full.get('points') or []}
             everywhere |= by_panel[panel.get('id')]
             if len(bundle['panels']) > 1 and panel.get('lede') and ledes[panel['lede']] == 1:
                 own[f'view/plot/{slug}/{panel.get("id")}'] = panel['lede']
@@ -568,10 +568,11 @@ def ride_pages(beamlines: dict) -> dict[str, tuple[str, str]]:
 
 def shaft_pages(sites: dict) -> dict[str, tuple[str, str]]:
     """The shaft ride's addresses: one for each site with a muon flux and a depth both in
-    metres and in m.w.e. (views/shaft-model.js `rideSites`), and `view/shaft` for the default."""
+    metres (`depth` or `depth_rock`) and in m.w.e. (views/shaft-model.js `rideSites`), and `view/shaft` for the default."""
     out = {}
     for site_id, record in sorted(sites.items()):
-        if not (record.get('muon_flux') and record.get('depth_mwe') and record.get('depth')):
+        if not (record.get('muon_flux') and record.get('depth_mwe')
+                and (record.get('depth') or record.get('depth_rock'))):
             continue
         name = re.sub(r'\s*\([^)]*\)| surface campus', '', record['name'])  # the ride goes below WIPP's
         text = 'Ride from the surface down to {}: the rock overhead grows and the cosmic-ray muons through your hand count down.'

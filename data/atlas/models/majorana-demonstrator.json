@@ -1,0 +1,71 @@
+{
+  "configuration": {
+    "sources": [
+      "src:majorana-cryostat-cooling-pnnl-2011"
+    ],
+    "text": "One part, not the whole detector: one of the two copper cryostats that hold the germanium detectors, with the size a 2011 study gives."
+  },
+  "detector_id": "detector:majorana-demonstrator",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the cryostat"
+  },
+  "layers": [
+    {
+      "axis": "y",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "0.33 m",
+          "locator": "section 1.0, Introduction",
+          "note": "As planned in 2011.",
+          "quote": "The MJD cryostat has a diameter of 0.33m (13 in).",
+          "sources": [
+            "src:majorana-cryostat-cooling-pnnl-2011"
+          ],
+          "unit": "m",
+          "value": 0.33,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "0.43 m",
+          "locator": "section 1.0, Introduction",
+          "note": "Height, as planned in 2011; the study compares this cryostat with a larger planned one.",
+          "quote": "The heights of both cryostats will be equal, at 0.43 m (17 in).",
+          "sources": [
+            "src:majorana-cryostat-cooling-pnnl-2011"
+          ],
+          "unit": "m",
+          "value": 0.43,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "cryostat",
+      "name": "One germanium cryostat",
+      "role": "cryostat",
+      "shape": "tube",
+      "what": "A copper vacuum vessel that keeps strings of germanium crystals cold; the Demonstrator has two."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Copper and lead shield, veto panels and polyethylene",
+      "reason": "No paper read prints their outer width and length; only the height of the whole assembly and layer thicknesses."
+    },
+    {
+      "name": "Second cryostat",
+      "reason": "Its place beside the first is not printed."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "majorana-demonstrator",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

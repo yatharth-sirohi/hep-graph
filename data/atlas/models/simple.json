@@ -1,0 +1,81 @@
+{
+  "configuration": {
+    "sources": [
+      "src:simple-phase-ii-2014"
+    ],
+    "text": "One part, not the whole detector: one superheated droplet detector bottle of SIMPLE Phase II."
+  },
+  "detector_id": "detector:simple",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of one detector bottle"
+  },
+  "layers": [
+    {
+      "dims": {
+        "height": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "12 cm",
+          "locator": "arXiv:1404.4309, caption of Fig. 2",
+          "note": "",
+          "quote": "the bottle is a squared 10 × 10 cm2 base, 12 cm tall Schott glass containing ∼ 900 ml of freon+gel",
+          "sources": [
+            "src:simple-phase-ii-2014"
+          ],
+          "unit": "cm",
+          "value": 12,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "10 cm",
+          "locator": "arXiv:1404.4309, caption of Fig. 2",
+          "note": "",
+          "quote": "the bottle is a squared 10 × 10 cm2 base, 12 cm tall Schott glass containing ∼ 900 ml of freon+gel",
+          "sources": [
+            "src:simple-phase-ii-2014"
+          ],
+          "unit": "cm",
+          "value": 10,
+          "verified_at": "2026-12-22"
+        },
+        "width": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "10 cm",
+          "locator": "arXiv:1404.4309, caption of Fig. 2",
+          "note": "",
+          "quote": "the bottle is a squared 10 × 10 cm2 base, 12 cm tall Schott glass containing ∼ 900 ml of freon+gel",
+          "sources": [
+            "src:simple-phase-ii-2014"
+          ],
+          "unit": "cm",
+          "value": 10,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "droplet-bottle",
+      "name": "One droplet detector bottle",
+      "role": "target_volume",
+      "shape": "box",
+      "what": "A glass bottle of gel holding superheated freon droplets; a particle can make a droplet boil, and a microphone hears it."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Other detector bottles, the water pool and the shielding",
+      "reason": "This outline shows only one bottle."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "simple",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

@@ -1,0 +1,136 @@
+{
+  "accelerator_ids": [
+    "accelerator:sps"
+  ],
+  "aliases": [
+    "New Muon Collaboration",
+    "NA37"
+  ],
+  "beamline_ids": [],
+  "collaboration_ids": [
+    "collaboration:nmc"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "energy_regime": null,
+  "external": {
+    "greybook": null,
+    "inspire_experiment": null,
+    "wikidata": null
+  },
+  "facility_roles": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "facility_id": "facility:cern",
+      "locator": "CERN BE-EA, \"Giants\"",
+      "note": "",
+      "quote": "EMC’s successor, the New Muon Collaboration",
+      "role": "host",
+      "sources": [
+        "src:lm-cern-be-ea-giants-north-area"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "facility_id": "facility:cern",
+      "locator": "arXiv:hep-ex/9703014",
+      "note": "",
+      "quote": "Subsequently upgraded versions of this",
+      "role": "beam_source",
+      "sources": [
+        "src:lm-dis-unpolarised-review-1997"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "id": "experiment:nmc",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "1989",
+      "label": "data taking",
+      "locator": "arXiv:hep-ex/9611022, section on the experiment",
+      "note": "",
+      "quote": "The data were taken in 1986 and 1987 at nominal incident energies of 90 and 280 GeV, and in 1989",
+      "sources": [
+        "src:lm-nmc-f2d-f2p-1996"
+      ],
+      "start": "1986",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "arXiv:hep-ex/9611022, section on the experiment",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "data were taken in 1986 and 1987",
+      "sources": [
+        "src:lm-nmc-f2d-f2p-1996"
+      ],
+      "start": "1989",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "key_specs": [],
+  "kind": "hadron_structure",
+  "lineage": [
+    {
+      "confidence": "verified",
+      "experiment_id": "experiment:emc",
+      "note": "",
+      "quote": "EMC’s successor, the New Muon Collaboration",
+      "relation": "predecessor",
+      "sources": [
+        "src:lm-cern-be-ea-giants-north-area"
+      ],
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {
+    "website": null
+  },
+  "name": "NMC",
+  "notes": [],
+  "physics_goals": [
+    {
+      "confidence": "verified",
+      "locator": "arXiv:hep-ex/9703014",
+      "note": "",
+      "quote": "The NMC experiments were optimised for the determination of cross-section ratios",
+      "sources": [
+        "src:lm-dis-unpolarised-review-1997"
+      ],
+      "value": "Measure precise ratios of muon scattering on different targets: neutron to proton, and heavy nuclei to light ones",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "secondary_kinds": [
+    "fixed_target"
+  ],
+  "sources": [
+    "src:lm-cern-be-ea-giants-north-area",
+    "src:lm-dis-unpolarised-review-1997",
+    "src:lm-nmc-f2d-f2p-1996"
+  ],
+  "status": "completed",
+  "summary": {
+    "plain": "The New Muon Collaboration reused the European Muon Collaboration's apparatus to compare muon scattering on different materials. It showed that the proton does not contain equal numbers of the two lightest kinds of antiquark.",
+    "technical": "Successor of EMC on the CERN SPS muon beam (NA37), with data in 1986-1989; precise structure-function ratios, including the measurement of the Gottfried sum."
+  },
+  "topic_ids": [
+    "topic:qcd"
+  ],
+  "type": "experiment",
+  "unique_capabilities": []
+}

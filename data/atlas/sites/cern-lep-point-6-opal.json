@@ -1,0 +1,57 @@
+{
+  "aliases": [
+    "LEP IP6",
+    "LEP Point 6 (OPAL cavern)"
+  ],
+  "altitude": null,
+  "coordinates": {
+    "confidence": "approximate",
+    "kind": "campus",
+    "lat": 46.29344,
+    "locator": "centroid of the nodes of OpenStreetMap way 26967026",
+    "lon": 6.11095,
+    "note": "The fenced surface site 'CERN - Point 6' as traced in OpenStreetMap: a campus-grade point, shown as approximate, not a surveyed position of the underground cavern.",
+    "precision_m": 300,
+    "sources": [
+      "src:lep-point-6-osm"
+    ],
+    "verified_at": "2026-12-22"
+  },
+  "countries": [
+    "FR"
+  ],
+  "country": "FR",
+  "coverage": {
+    "researched": "full",
+    "tier": "A"
+  },
+  "depth": null,
+  "depth_mwe": null,
+  "depth_rock": null,
+  "distinct_from": [],
+  "facility_id": "facility:cern",
+  "id": "site:cern-lep-point-6-opal",
+  "links": {},
+  "name": "LEP Point 6 (OPAL)",
+  "notes": [
+    "The point number is stated by the LEP Energy Working Group (IP6, OPAL). The coordinates are the surface site, not the cavern."
+  ],
+  "place": {
+    "city": "Versonnex",
+    "country": "FR",
+    "region": "Ain"
+  },
+  "schema": "hep-atlas/0.2",
+  "setting": "underground",
+  "sources": [
+    "src:lep-energy-working-group-2004",
+    "src:lep-point-6-osm",
+    "src:lep-cern-voisins-point-6"
+  ],
+  "summary": {
+    "plain": "The underground cavern near the French village of Versonnex where the OPAL detector recorded electron-positron collisions from 1989 to 2000.",
+    "technical": "LEP interaction point 6, near Versonnex (Ain, France); housed the OPAL detector. In the LHC the same point carries the beam dumps."
+  },
+  "superseded_by": null,
+  "type": "site"
+}

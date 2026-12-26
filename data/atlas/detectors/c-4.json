@@ -64,6 +64,36 @@
       "value": 2800,
       "verified_at": "2026-10-26"
     },
+    "height": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "247 cm",
+      "locator": "arXiv:1210.6282, Table 2 (shield sizes in the simulation, x, y, z in cm; z is vertical), row \"Water tank (4 sides)\"",
+      "note": "The four water walls of the neutron shield, as simplified in the design simulation.",
+      "quote": "Water tank (4 sides) ... (327, 327, 247)",
+      "sources": [
+        "src:cogent-c4-design-2013"
+      ],
+      "unit": "cm",
+      "value": 247,
+      "verified_at": "2026-12-22"
+    },
+    "length": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "327 cm",
+      "locator": "arXiv:1210.6282, Table 2 (shield sizes in the simulation, x, y, z in cm; z is vertical), row \"Water tank (4 sides)\"",
+      "note": "The four water walls of the neutron shield, as simplified in the design simulation.",
+      "quote": "Water tank (4 sides) ... (327, 327, 247)",
+      "sources": [
+        "src:cogent-c4-design-2013"
+      ],
+      "unit": "cm",
+      "value": 327,
+      "verified_at": "2026-12-22"
+    },
     "target_mass": {
       "approx": false,
       "confidence": "verified",
@@ -78,6 +108,21 @@
       "unit": "kg",
       "value": 4.1,
       "verified_at": "2026-10-26"
+    },
+    "width": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "327 cm",
+      "locator": "arXiv:1210.6282, Table 2 (shield sizes in the simulation, x, y, z in cm; z is vertical), row \"Water tank (4 sides)\"",
+      "note": "The four water walls of the neutron shield, as simplified in the design simulation.",
+      "quote": "Water tank (4 sides) ... (327, 327, 247)",
+      "sources": [
+        "src:cogent-c4-design-2013"
+      ],
+      "unit": "cm",
+      "value": 327,
+      "verified_at": "2026-12-22"
     }
   },
   "status": "proposed",

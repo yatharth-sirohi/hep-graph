@@ -292,6 +292,7 @@ def test_the_name_of_what_is_drawn_reads_as_english_for_every_model():
     assert said["hires"][1].startswith("The HiRes air-fluorescence detector (HiRes-I and HiRes-II; its fluorescence stations) has 2 detector stations, ")
     assert said["swgo"][0] == "the SWGO water-Cherenkov array (planned; one planned water tank)"
     assert said["kims"][0] == "the KIMS CsI(Tl) array (one CsI(Tl) crystal)"  # (a bracket inside a name is not one after it)
+    assert said["picolon"][0] == "the PICOLON NaI(Tl) detector (its sodium iodide crystal)"
     assert said["magic"][1] == "The MAGIC telescopes (their two 17 m Cherenkov telescopes) have 2 telescopes, 85 m apart."
     assert said["pierre-auger-observatory"][1] == "The Pierre Auger Observatory hybrid detector has 1,660 stations, 1.5 km apart."
     assert said["ccfr-detector"][0] == "the CCFR Lab E neutrino detector (its steel target calorimeter)"

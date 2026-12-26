@@ -1,0 +1,71 @@
+{
+  "configuration": {
+    "sources": [
+      "src:precision-2-alpha-1s2s-nature-2017"
+    ],
+    "text": "One part, not the whole detector: the antihydrogen trapping volume of the horizontal ALPHA-2 trap, as described in the 2017 measurement of the 1S to 2S transition."
+  },
+  "detector_id": "detector:alpha",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the trapping volume"
+  },
+  "layers": [
+    {
+      "axis": "z",
+      "dims": {
+        "d_out": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "44 mm",
+          "locator": "doi:10.1038/nature21040, paragraph on the trapped anti-atoms",
+          "note": "Trapping volume of the antihydrogen atoms.",
+          "quote": "The trapped anti-atoms are confined to a cylindrical volume of 44-mm diameter and 280-mm length.",
+          "sources": [
+            "src:precision-2-alpha-1s2s-nature-2017"
+          ],
+          "unit": "mm",
+          "value": 44,
+          "verified_at": "2026-12-22"
+        },
+        "length": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "280 mm",
+          "locator": "doi:10.1038/nature21040, paragraph on the trapped anti-atoms",
+          "note": "Trapping volume of the antihydrogen atoms.",
+          "quote": "The trapped anti-atoms are confined to a cylindrical volume of 44-mm diameter and 280-mm length.",
+          "sources": [
+            "src:precision-2-alpha-1s2s-nature-2017"
+          ],
+          "unit": "mm",
+          "value": 280,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "trapping-volume",
+      "name": "Antihydrogen trapping volume",
+      "role": "target_volume",
+      "shape": "tube",
+      "what": "Where the magnetic bottle holds antihydrogen atoms while laser light probes them."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "Trap electrodes, magnets and vacuum chamber",
+      "reason": "No outer sizes read for this drawing."
+    },
+    {
+      "name": "Silicon detectors around the trap",
+      "reason": "No sizes read for this drawing."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "alpha",
+  "template": "xenon-cylinder",
+  "type": "detector_model"
+}

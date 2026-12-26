@@ -1,0 +1,45 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "B"
+  },
+  "formation": null,
+  "host_facility_id": null,
+  "host_site_id": null,
+  "id": "collaboration:ams-02",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "label": "operating in orbit",
+      "note": "Shown from its installation on the Space Station; the collaboration formed earlier and no source consulted dates that.",
+      "quote": "AMS was launched by the Space Shuttle Endeavour (STS-134) to the ISS on 16-May-2011, and installed on the upper Payload Attach Point (S3) on 19-May-2011.",
+      "sources": [
+        "src:space-ams-nutshell"
+      ],
+      "start": "2011-05-19",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "leadership": [],
+  "links": {
+    "website": null
+  },
+  "name": "AMS Collaboration",
+  "notes": [
+    "No institution roster, member count or leadership is recorded in the Atlas for this collaboration."
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:space-ams-nutshell",
+    "src:space-ams-detector"
+  ],
+  "status": "active",
+  "summary": {
+    "plain": "The team that built and runs AMS-02.",
+    "technical": "Collaboration operating AMS-02 in orbit; no roster is recorded."
+  },
+  "type": "collaboration"
+}

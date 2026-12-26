@@ -1,0 +1,131 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "distinct_from": [],
+  "experiment_ids": [
+    "experiment:kagra"
+  ],
+  "id": "detector:kagra",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "2012-05",
+      "label": "project approved",
+      "note": "",
+      "quote": "The KAGRA project was approved in 2010",
+      "sources": [
+        "src:gw-kagra-overview"
+      ],
+      "start": "2010",
+      "status": "approved",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": "2014-03",
+      "label": "tunnel excavation",
+      "note": "",
+      "quote": "tunnel excavation started in May 2012 and finished in March 2014",
+      "sources": [
+        "src:gw-kagra-overview"
+      ],
+      "start": "2012-05",
+      "status": "construction",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": "2020-02",
+      "label": "installation and commissioning",
+      "note": "",
+      "quote": "The installation of the clean rooms and vacuum chambers started in March 2014",
+      "sources": [
+        "src:gw-kagra-overview"
+      ],
+      "start": "2014-03",
+      "status": "commissioning",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "verified",
+      "end": null,
+      "label": "observing",
+      "note": "",
+      "quote": "in February 2020, KAGRA finally started its first observing run",
+      "sources": [
+        "src:gw-kagra-overview"
+      ],
+      "start": "2020-02",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {
+    "website": null
+  },
+  "name": "KAGRA interferometer",
+  "notes": [
+    "Included as a multimessenger partner (topic:multimessenger-astrophysics): its internal instrumentation is not researched to Atlas depth (HEP_ATLAS_RESEARCH_METHOD.md section 3.2)."
+  ],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "note": "",
+      "quote": "located in Kamioka, Gifu, Japan. KAGRA was constructed under the ground",
+      "role": "main",
+      "site_id": "site:kamioka-kagra",
+      "sources": [
+        "src:gw-kagra-overview"
+      ],
+      "start": "2012-05",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:gw-kagra-overview"
+  ],
+  "specs": {
+    "arm_length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "3 km",
+      "note": "",
+      "quote": "a laser interferometer comprising arms with a length of 3 km",
+      "sources": [
+        "src:gw-kagra-overview"
+      ],
+      "unit": "km",
+      "value": 3,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "status": "active",
+  "subsystems": [],
+  "summary": {
+    "plain": "An underground L-shaped laser detector with two arms 3 km long and very cold mirrors.",
+    "technical": "3 km-arm underground cryogenic laser interferometer."
+  },
+  "superseded_by": null,
+  "technology": {
+    "confidence": "verified",
+    "note": "",
+    "quote": "a laser interferometer comprising arms with a length of 3 km",
+    "sources": [
+      "src:gw-kagra-overview"
+    ],
+    "value": "Laser interferometer with 3 km arms.",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "laser_interferometer",
+  "technology_classes": [
+    "laser_interferometer"
+  ],
+  "type": "detector"
+}

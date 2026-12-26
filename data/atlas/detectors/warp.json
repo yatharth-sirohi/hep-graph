@@ -129,6 +129,36 @@
     "src:warp-experiment-zani-2014-record"
   ],
   "specs": {
+    "cryostat_height": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "4.45 m",
+      "locator": "arXiv:1207.2292, section on WARP (the 100-litre detector)",
+      "note": "Double-walled stainless-steel cryostat of the 100-litre detector, holding the inner detector and the liquid-argon veto. The review does not say whether the size is inside or outside.",
+      "quote": "The cryogen is contained within a double-walled stainless steel cryostat, 2.9 m in diameter and 4.45 m in height",
+      "sources": [
+        "src:liquid-noble-gas-detectors-review-2013"
+      ],
+      "unit": "m",
+      "value": 4.45,
+      "verified_at": "2026-12-22"
+    },
+    "cryostat_width": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "2.9 m",
+      "locator": "arXiv:1207.2292, section on WARP (the 100-litre detector)",
+      "note": "Diameter of the double-walled stainless-steel cryostat; inside or outside is not said.",
+      "quote": "The cryogen is contained within a double-walled stainless steel cryostat, 2.9 m in diameter and 4.45 m in height",
+      "sources": [
+        "src:liquid-noble-gas-detectors-review-2013"
+      ],
+      "unit": "m",
+      "value": 2.9,
+      "verified_at": "2026-12-22"
+    },
     "target_mass": {
       "approx": false,
       "confidence": "verified",

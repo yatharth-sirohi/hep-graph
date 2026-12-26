@@ -99,7 +99,26 @@
       "verified_at": "2026-10-26"
     }
   ],
-  "key_specs": [],
+  "key_specs": [
+    {
+      "label": "Collision energy at the Υ resonance",
+      "quantity": {
+        "approx": false,
+        "confidence": "verified",
+        "dimension": "energy",
+        "display": "9.46 GeV",
+        "locator": "title",
+        "note": "",
+        "quote": "Observation of a narrow resonance formed in e+e− annihilation at 9.46 GeV",
+        "sources": [
+          "src:colliders2-pluto-upsilon-plb-1978"
+        ],
+        "unit": "GeV",
+        "value": 9.46,
+        "verified_at": "2026-12-22"
+      }
+    }
+  ],
   "kind": "collider",
   "lineage": [],
   "links": {
@@ -117,7 +136,8 @@
     "src:colliders2-jade-history-bethke-wagner",
     "src:colliders2-ziemann-german-beams",
     "src:colliders2-desy-gluon-40-years",
-    "src:colliders2-cerncourier-25-years-of-gluons"
+    "src:colliders2-cerncourier-25-years-of-gluons",
+    "src:colliders2-pluto-upsilon-plb-1978"
   ],
   "status": "completed",
   "summary": {

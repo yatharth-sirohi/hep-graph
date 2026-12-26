@@ -1,0 +1,99 @@
+{
+  "aliases": [],
+  "announced": null,
+  "claim": {
+    "locator": "arXiv:2005.09575, abstract",
+    "quote": "Upper limits of the extended neutrino mixing matrix element $|U_{e4}|^2$ are established at the level of $10^{-9}$ over most of the accessible heavy neutral lepton mass range 144--462 MeV/$c^2$, with the assumption that the lifetime exceeds 50 ns.",
+    "sources": [
+      "src:na62-heavy-neutral-lepton-limit-2020"
+    ]
+  },
+  "collaboration_ids": [
+    "collaboration:na62"
+  ],
+  "coverage": {
+    "researched": "full",
+    "tier": "C"
+  },
+  "date": {
+    "confidence": "verified",
+    "locator": "arXiv:2005.09575, submission history",
+    "note": "",
+    "quote": "Submitted on 19 May 2020 (v1)",
+    "sources": [
+      "src:na62-heavy-neutral-lepton-limit-2020"
+    ],
+    "value": "2020-05-19",
+    "verified_at": "2026-12-22"
+  },
+  "date_kind": "preprint",
+  "detector_ids": [
+    "detector:na62"
+  ],
+  "experiment_ids": [
+    "experiment:na62"
+  ],
+  "facility_ids": [
+    "facility:cern"
+  ],
+  "hepdata": null,
+  "id": "result:na62-heavy-neutral-lepton-limit-2020",
+  "key_value": null,
+  "key_value_text": {
+    "confidence": "verified",
+    "locator": "arXiv:2005.09575, abstract",
+    "note": "",
+    "quote": "Upper limits of the extended neutrino mixing matrix element $|U_{e4}|^2$ are established at the level of $10^{-9}$ over most of the accessible heavy neutral lepton mass range 144--462 MeV/$c^2$, with the assumption that the lifetime exceeds 50 ns.",
+    "sources": [
+      "src:na62-heavy-neutral-lepton-limit-2020"
+    ],
+    "value": "upper limits on |U_{e4}|^2 at the 10^{-9} level over most of 144-462 MeV/c^2 (lifetime above 50 ns)",
+    "verified_at": "2026-12-22"
+  },
+  "links": {
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:na62-heavy-neutral-lepton-limit-2020"
+      ],
+      "value": "https://arxiv.org/abs/2005.09575",
+      "verified_at": "2026-12-22"
+    }
+  },
+  "name": "Search for heavy neutral lepton production in K+ decays to positrons",
+  "notes": [],
+  "official_url": {
+    "confidence": "verified",
+    "note": "",
+    "sources": [
+      "src:na62-heavy-neutral-lepton-limit-2020"
+    ],
+    "value": "https://arxiv.org/abs/2005.09575",
+    "verified_at": "2026-12-22"
+  },
+  "publication": {
+    "arxiv": "2005.09575",
+    "doi": "10.1016/j.physletb.2020.135599",
+    "url": "https://arxiv.org/abs/2005.09575"
+  },
+  "publication_source_id": "src:na62-heavy-neutral-lepton-limit-2020",
+  "published": null,
+  "result_type": "limit",
+  "schema": "hep-atlas/0.2",
+  "significance": null,
+  "sources": [
+    "src:na62-heavy-neutral-lepton-limit-2020"
+  ],
+  "summary": {
+    "plain": "NA62 looked among the decays of charged kaons for a hypothetical heavy partner of the neutrinos, produced together with a positron. None was found, which limits how strongly such a particle could mix with the ordinary neutrino.",
+    "technical": "K+ -> e+ N with 2017-2018 data. Upper limits on |U_{e4}|^2 at the 10^{-9} level over most of 144-462 MeV/c^2, assuming a lifetime above 50 ns."
+  },
+  "title": "Search for heavy neutral lepton production in K+ decays to positrons",
+  "topic_ids": [
+    "topic:heavy-neutral-leptons",
+    "topic:rare-kaon-physics"
+  ],
+  "type": "result",
+  "why_it_matters": "The limits improved significantly on earlier production and decay searches in this mass range, according to the paper."
+}

@@ -125,7 +125,15 @@
   "kind": "direct_dark_matter",
   "lineage": [],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-cygno"
+      ],
+      "value": "https://web.infn.it/cygnus/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "CYGNO",
   "notes": [
@@ -159,7 +167,8 @@
     "src:cygno-gaseous-tpc-optical-readout-2026",
     "src:cygno-light-yield-enhancement-2024",
     "src:cygno-bayesian-3d-reconstruction-2025",
-    "src:cygno-negative-ion-drift-2026"
+    "src:cygno-negative-ion-drift-2026",
+    "src:site-cygno"
   ],
   "status": "construction",
   "summary": {

@@ -1,0 +1,375 @@
+{
+  "audience": "First-year physics students; no particle physics needed.",
+  "estimated_minutes": 8,
+  "id": "tour:neutrino-twin",
+  "name": "Does the neutrino have a twin?",
+  "notes": [
+    "Every value is a result, a card fact or a plot point the Atlas holds, with that record’s quote."
+  ],
+  "order": 11,
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:gerda-final-results-prl-2020",
+    "src:glossary-doe-antimatter",
+    "src:glossary-doe-isotopes",
+    "src:glossary-doe-neutrinos",
+    "src:heidelberg-moscow-1307-4720",
+    "src:heidelberg-moscow-hep-ph0201231",
+    "src:kamland-zen-arxiv-2406-complete-dataset",
+    "src:legend-200-first-0vbb-search-2025",
+    "src:legend-official-site",
+    "src:topic-pdg-2026-neutrino-mixing"
+  ],
+  "steps": [
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "Almost every kind of particle has a twin, its antiparticle",
+          "locator": "Image caption and first paragraph; Antimatter Facts",
+          "quote": "Antimatter is the twin of almost all the subatomic particles that make up our universe.",
+          "sources": [
+            "src:glossary-doe-antimatter"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "The neutrino has no electric charge",
+          "locator": "First paragraphs",
+          "quote": "it is tiny, neutral, and weighs so little that no one has been able to measure its mass.",
+          "sources": [
+            "src:glossary-doe-neutrinos"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "whether it is its own antiparticle",
+          "locator": "§14.9.2 Dirac vs. Majorana: Neutrinoless Double-beta Decay",
+          "quote": "The most sensitive probe to whether neutrinos are Dirac or Majorana states is the neutrinoless double beta decay (0νββ): (A, Z) → (A, Z + 2) + e− + e− .",
+          "sources": [
+            "src:topic-pdg-2026-neutrino-mixing"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "twins",
+      "select": "topic:neutrinoless-double-beta-decay",
+      "text": "Almost every kind of particle has a twin, its antiparticle. The neutrino has no electric charge, and physicists do not yet know whether it is its own antiparticle.",
+      "title": "Particles and their twins"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "neutrinoless double beta decay a nucleus would emit two electrons and no neutrinos",
+          "locator": "§14.9.2 Dirac vs. Majorana: Neutrinoless Double-beta Decay",
+          "quote": "The most sensitive probe to whether neutrinos are Dirac or Majorana states is the neutrinoless double beta decay (0νββ): (A, Z) → (A, Z + 2) + e− + e− .",
+          "sources": [
+            "src:topic-pdg-2026-neutrino-mixing"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "the most sensitive probe of whether neutrinos are their own antiparticles",
+          "locator": "§14.9.2 Dirac vs. Majorana: Neutrinoless Double-beta Decay",
+          "quote": "The most sensitive probe to whether neutrinos are Dirac or Majorana states is the neutrinoless double beta decay (0νββ): (A, Z) → (A, Z + 2) + e− + e− .",
+          "sources": [
+            "src:topic-pdg-2026-neutrino-mixing"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "telltale",
+      "select": "topic:neutrinoless-double-beta-decay",
+      "text": "In neutrinoless double beta decay a nucleus would emit two electrons and no neutrinos. It is the most sensitive probe of whether neutrinos are their own antiparticles.",
+      "title": "The decay that would tell"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "a half-life limit, and its arrow points up: if the decay exists, its half-life is longer",
+          "locator": "arXiv:2009.06079, abstract",
+          "quote": "A limit on the half-life of $0\\nu\\beta\\beta$ decay in $^{76}$Ge is set at $T_{1/2}>1.8\\times10^{26}$ yr at 90% C.L.",
+          "sources": [
+            "src:gerda-final-results-prl-2020"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "The mark with a bar is a claimed signal",
+          "locator": "arXiv:hep-ph/0201231, abstract",
+          "quote": "The half-life of the process is found with the Bayesian method to be T_{1/2}^{0\\nu} = (0.8 - 18.3) x 10^{25} y (95% c.l.) with a best value of 1.5 x 10^{25} y.",
+          "sources": [
+            "src:heidelberg-moscow-hep-ph0201231"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "plot",
+      "question": {
+        "answer": "The first: a half-life is the time for half of a group to decay, and a lower limit leaves longer times open.",
+        "choices": [
+          {
+            "id": "slower",
+            "label": "If the decay happens, it takes at least that long for half the nuclei to decay"
+          },
+          {
+            "id": "seen",
+            "label": "The decay was observed after that many years"
+          },
+          {
+            "id": "never",
+            "label": "The decay has been proven impossible"
+          }
+        ],
+        "claims": [
+          {
+            "confidence": "verified",
+            "covers": "half of a group to decay",
+            "in": "answer",
+            "locator": "Text on carbon-14",
+            "quote": "Carbon-14 is unstable and undergoes radioactive decay with a half-life of about 5,730 years (meaning that after 5,730 years half of the material will have decayed to the stable isotope nitrogen-14).",
+            "sources": [
+              "src:glossary-doe-isotopes"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "a lower limit leaves longer times open",
+            "in": "answer",
+            "locator": "arXiv:2009.06079, abstract",
+            "quote": "A limit on the half-life of $0\\nu\\beta\\beta$ decay in $^{76}$Ge is set at $T_{1/2}>1.8\\times10^{26}$ yr at 90% C.L.",
+            "sources": [
+              "src:gerda-final-results-prl-2020"
+            ],
+            "verified_at": "2026-12-22"
+          }
+        ],
+        "correct_choice": "slower",
+        "prompt": "A mark says the half-life is above some number of years. What does that mean?"
+      },
+      "text": "Almost every mark here is a half-life limit, and its arrow points up: if the decay exists, its half-life is longer. The mark with a bar is a claimed signal; compare only marks of one nucleus.",
+      "title": "Waiting longer and longer",
+      "view": {
+        "arg": "double-beta-decay",
+        "name": "plot"
+      }
+    },
+    {
+      "claims": [
+        {
+          "confidence": "verified",
+          "covers": "Part of the Heidelberg-Moscow team published a claim to have observed",
+          "locator": "arXiv:1307.4720, introduction",
+          "quote": "Part of HdM published a claim to have observed",
+          "sources": [
+            "src:heidelberg-moscow-1307-4720"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "the decay in germanium-76, with a best value of 1.5 × 10²⁵ years for its half-life",
+          "locator": "arXiv:hep-ph/0201231, abstract",
+          "quote": "The half-life of the process is found with the Bayesian method to be T_{1/2}^{0\\nu} = (0.8 - 18.3) x 10^{25} y (95% c.l.) with a best value of 1.5 x 10^{25} y.",
+          "sources": [
+            "src:heidelberg-moscow-hep-ph0201231"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "claimed",
+      "select": "result:heidelberg-moscow-evidence-claim-2001",
+      "text": "Part of the Heidelberg-Moscow team published a claim to have observed the decay in germanium-76, with a best value of 1.5 × 10²⁵ years for its half-life.",
+      "title": "Someone said they saw it"
+    },
+    {
+      "claims": [
+        {
+          "covers": "saw no signal after 127.2 kg·yr",
+          "field": "key_specs.Total exposure",
+          "ref": "experiment:gerda"
+        },
+        {
+          "confidence": "verified",
+          "covers": "GERDA searched germanium-76",
+          "locator": "arXiv:2009.06079, abstract",
+          "quote": "A limit on the half-life of $0\\nu\\beta\\beta$ decay in $^{76}$Ge is set at $T_{1/2}>1.8\\times10^{26}$ yr at 90% C.L.",
+          "sources": [
+            "src:gerda-final-results-prl-2020"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "It put the half-life above 1.8 × 10²⁶ years",
+          "locator": "arXiv:2009.06079, abstract",
+          "quote": "A limit on the half-life of $0\\nu\\beta\\beta$ decay in $^{76}$Ge is set at $T_{1/2}>1.8\\times10^{26}$ yr at 90% C.L.",
+          "sources": [
+            "src:gerda-final-results-prl-2020"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "gerda",
+      "question": {
+        "answer": "Since 10²⁶ is ten times 10²⁵, it is 1.8 × 10 ÷ 1.5 = 12 times longer: the claimed best value lies well below GERDA’s limit.",
+        "calculation": [
+          {
+            "confidence": "verified",
+            "locator": "arXiv:hep-ph/0201231, abstract",
+            "name": "claimed",
+            "quote": "The half-life of the process is found with the Bayesian method to be T_{1/2}^{0\\nu} = (0.8 - 18.3) x 10^{25} y (95% c.l.) with a best value of 1.5 x 10^{25} y.",
+            "sources": [
+              "src:heidelberg-moscow-hep-ph0201231"
+            ],
+            "unit": "",
+            "value": 1.5,
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "locator": "arXiv:2009.06079, abstract",
+            "name": "limit",
+            "quote": "A limit on the half-life of $0\\nu\\beta\\beta$ decay in $^{76}$Ge is set at $T_{1/2}>1.8\\times10^{26}$ yr at 90% C.L.",
+            "sources": [
+              "src:gerda-final-results-prl-2020"
+            ],
+            "unit": "",
+            "value": 1.8,
+            "verified_at": "2026-12-22"
+          },
+          {
+            "digits": 2,
+            "expression": "limit * 10 / claimed",
+            "name": "times",
+            "unit": "",
+            "value": 12
+          }
+        ],
+        "claims": [
+          {
+            "confidence": "verified",
+            "covers": "1.5 × 10²⁵",
+            "in": "prompt",
+            "locator": "arXiv:hep-ph/0201231, abstract",
+            "quote": "The half-life of the process is found with the Bayesian method to be T_{1/2}^{0\\nu} = (0.8 - 18.3) x 10^{25} y (95% c.l.) with a best value of 1.5 x 10^{25} y.",
+            "sources": [
+              "src:heidelberg-moscow-hep-ph0201231"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "limit is 1.8",
+            "in": "prompt",
+            "locator": "arXiv:2009.06079, abstract",
+            "quote": "A limit on the half-life of $0\\nu\\beta\\beta$ decay in $^{76}$Ge is set at $T_{1/2}>1.8\\times10^{26}$ yr at 90% C.L.",
+            "sources": [
+              "src:gerda-final-results-prl-2020"
+            ],
+            "verified_at": "2026-12-22"
+          },
+          {
+            "confidence": "verified",
+            "covers": "the claimed best value lies well below GERDA’s limit",
+            "in": "answer",
+            "locator": "arXiv:2009.06079, abstract",
+            "quote": "A limit on the half-life of $0\\nu\\beta\\beta$ decay in $^{76}$Ge is set at $T_{1/2}>1.8\\times10^{26}$ yr at 90% C.L.",
+            "sources": [
+              "src:gerda-final-results-prl-2020"
+            ],
+            "verified_at": "2026-12-22"
+          }
+        ],
+        "prompt": "The claim put the half-life near 1.5 × 10²⁵ years, and GERDA’s limit is 1.8 × 10²⁶ years. How many times longer is GERDA’s limit?"
+      },
+      "select": "experiment:gerda",
+      "text": "GERDA searched germanium-76 and saw no signal after 127.2 kg·yr of exposure. It put the half-life above 1.8 × 10²⁶ years.",
+      "title": "GERDA checks"
+    },
+    {
+      "claims": [
+        {
+          "covers": "used 745 kg of enriched xenon",
+          "field": "key_specs.Enriched xenon mass (KamLAND-Zen 800)",
+          "ref": "experiment:kamland-zen"
+        },
+        {
+          "confidence": "verified",
+          "covers": "Its complete dataset sets a half-life limit for xenon-136 of more than 3.8 × 10²⁶ years",
+          "locator": "arXiv:2406.11438, abstract (version 2)",
+          "quote": "we obtain a lower limit for the $0\\nu\\beta\\beta$ decay half-life of $T_{1/2}^{0\\nu} > 3.8 \\times 10^{26}$\\,yr at 90\\% C.L.",
+          "sources": [
+            "src:kamland-zen-arxiv-2406-complete-dataset"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "kamland-zen",
+      "select": "experiment:kamland-zen",
+      "text": "KamLAND-Zen used 745 kg of enriched xenon. Its complete dataset sets a half-life limit for xenon-136 of more than 3.8 × 10²⁶ years.",
+      "title": "Xenon under a mountain"
+    },
+    {
+      "claims": [
+        {
+          "covers": "The vertical rock above KamLAND is about 1000 m",
+          "field": "depth",
+          "ref": "site:kamioka-kamland"
+        }
+      ],
+      "id": "underground",
+      "text": "The vertical rock above KamLAND is about 1000 m: ride down it.",
+      "title": "About 1000 m of rock",
+      "view": {
+        "arg": "kamioka-kamland",
+        "name": "shaft"
+      }
+    },
+    {
+      "claims": [
+        {
+          "covers": "LEGEND-200 started taking data in 2023",
+          "field": "intervals.LEGEND-200 data taking",
+          "ref": "experiment:legend"
+        },
+        {
+          "confidence": "verified",
+          "covers": "with germanium, deep under Gran Sasso",
+          "locator": "LEGEND official site",
+          "quote": "LEGEND-200, operating up to 200 kg of enriched germanium detectors immersed in liquid argon at the INFN Gran Sasso National Laboratory (LNGS), represents the first stage of the LEGEND scientific program.",
+          "sources": [
+            "src:legend-official-site"
+          ],
+          "verified_at": "2026-12-22"
+        },
+        {
+          "confidence": "verified",
+          "covers": "Open any mark on this plot to find its paper",
+          "locator": "arXiv:2505.10440, analysis of the LEGEND-200 data",
+          "quote": "resulting in a lower limit on the halflife of 0νββ decay of 0.5×1026 yr at 90% confidence level (C.L.).",
+          "sources": [
+            "src:legend-200-first-0vbb-search-2025"
+          ],
+          "verified_at": "2026-12-22"
+        }
+      ],
+      "id": "next",
+      "text": "LEGEND-200 started taking data in 2023 with germanium, deep under Gran Sasso. Open any mark on this plot to find its paper.",
+      "title": "The search goes on",
+      "view": {
+        "arg": "double-beta-decay",
+        "name": "plot"
+      }
+    }
+  ],
+  "summary": "The hunt for a rare decay that would show the neutrino is its own antiparticle.",
+  "type": "tour"
+}

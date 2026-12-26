@@ -1,0 +1,110 @@
+{
+  "aliases": [
+    "Segrè-Chamberlain spectrograph"
+  ],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "experiment_ids": [
+    "experiment:bevatron-antiproton"
+  ],
+  "id": "detector:bevatron-antiproton-spectrometer",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "1955-11-01",
+      "kind": "lifecycle",
+      "label": "discovery run",
+      "locator": "Berkeley Lab History, '1950's' page, antiproton paragraph",
+      "note": "Month precision. Their first run lasted five consecutive days; they returned on 29 August and ran until the Bevatron broke down on 5 September. The end is the publication-date bound of the completed interval.",
+      "quote": "The antiproton experiments of the Segrè and Chamberlain team began the first week of August 1955.",
+      "sources": [
+        "src:disc-lbl-history-1950s"
+      ],
+      "start": "1955-08",
+      "status": "active",
+      "verified_at": "2026-10-26"
+    },
+    {
+      "confidence": "approximate",
+      "end": null,
+      "kind": "lifecycle",
+      "label": "completed",
+      "locator": "Journal landing page",
+      "note": "A bound, not an end-of-run date: the discovery run documented here was over by the date of the Physical Review paper. Later antiproton work at the Bevatron is outside this page.",
+      "quote": "Phys. Rev. 100, 947 – Published 1 November, 1955",
+      "sources": [
+        "src:disc-aps-chamberlain-antiprotons-1955"
+      ],
+      "start": "1955-11-01",
+      "status": "completed",
+      "verified_at": "2026-10-26"
+    }
+  ],
+  "links": {},
+  "name": "Antiproton spectrograph at the Bevatron",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": "1955-11-01",
+      "locator": "Berkeley Lab history, The 1950s",
+      "note": "The laboratory campus.",
+      "quote": "The antiproton experiments of the Segrè and Chamberlain team began the first week of August 1955.",
+      "role": "main",
+      "site_id": "site:lbnl-berkeley-campus",
+      "sources": [
+        "src:disc-lbl-history-1950s"
+      ],
+      "start": "1955-08",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:disc-lbl-history-1950s",
+    "src:disc-aps-chamberlain-antiprotons-1955",
+    "src:disc-nobel-lecture-chamberlain-1959"
+  ],
+  "specs": {
+    "length": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "length",
+      "display": "12 m between the timing counters",
+      "locator": "Chamberlain, Nobel lecture (1959)",
+      "note": "The flight path between the two timing counters, not the whole apparatus.",
+      "quote": "A counter was placed at the first focus point, and another counter at the second focus point. The spacing of these counters was 12 meters.",
+      "sources": [
+        "src:disc-nobel-lecture-chamberlain-1959"
+      ],
+      "unit": "m",
+      "value": 12,
+      "verified_at": "2026-12-22"
+    }
+  },
+  "status": "completed",
+  "subsystems": [],
+  "summary": {
+    "plain": "Magnets that picked out negative particles of one momentum, and two counters that timed them over 12 metres, so that the heavy antiprotons could be told from lighter particles.",
+    "technical": "Magnetic spectrograph selecting negative particles of a known momentum from the Bevatron target, with time of flight measured between two scintillation counters 12 m apart; emulsion stacks confirmed the antiproton."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "Chamberlain, Nobel lecture (1959)",
+    "note": "",
+    "quote": "A counter was placed at the first focus point, and another counter at the second focus point. The spacing of these counters was 12 meters.",
+    "sources": [
+      "src:disc-nobel-lecture-chamberlain-1959"
+    ],
+    "value": "Magnetic spectrograph with time-of-flight counters",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "spectrometer",
+  "technology_classes": [
+    "spectrometer"
+  ],
+  "type": "detector"
+}

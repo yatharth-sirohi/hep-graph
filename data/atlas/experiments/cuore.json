@@ -116,7 +116,15 @@
     }
   ],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "The host laboratory's page on CUORE.",
+      "sources": [
+        "src:site-cuore"
+      ],
+      "value": "https://www.lngs.infn.it/en/cuore/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "CUORE",
   "notes": [
@@ -141,7 +149,8 @@
   "secondary_kinds": [],
   "sources": [
     "src:cuore-arxiv-2404-lepton-number-violation",
-    "src:cuore-lbl-newscenter-2025"
+    "src:cuore-lbl-newscenter-2025",
+    "src:site-cuore"
   ],
   "status": "active",
   "summary": {

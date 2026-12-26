@@ -118,7 +118,15 @@
   "kind": "double_beta_decay",
   "lineage": [],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "",
+      "sources": [
+        "src:site-majorana"
+      ],
+      "value": "https://www.npl.washington.edu/majorana/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "Majorana Demonstrator",
   "notes": [
@@ -144,7 +152,8 @@
   "sources": [
     "src:majorana-demonstrator-surf-news",
     "src:majorana-demonstrator-final-results-arxiv-2207",
-    "src:majorana-demonstrator-sdsmt-news"
+    "src:majorana-demonstrator-sdsmt-news",
+    "src:site-majorana"
   ],
   "status": "completed",
   "summary": {

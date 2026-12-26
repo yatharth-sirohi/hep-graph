@@ -99,7 +99,15 @@
   "kind": "fixed_target",
   "lineage": [],
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "The host laboratory's page on a finished experiment.",
+      "sources": [
+        "src:site-herab"
+      ],
+      "value": "https://particle-physics.desy.de/research/previous_desy_experiments/hera_b/index_eng.html",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "HERA-B",
   "notes": [
@@ -126,7 +134,8 @@
   "sources": [
     "src:hadron2-heavy-quarkonium-wg-arxiv-2004",
     "src:hadron2-hera-review-rare-processes-arxiv-2016",
-    "src:hadron2-herab-jpsi-arxiv-2005"
+    "src:hadron2-herab-jpsi-arxiv-2005",
+    "src:site-herab"
   ],
   "status": "completed",
   "summary": {

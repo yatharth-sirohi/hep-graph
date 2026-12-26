@@ -268,9 +268,9 @@ const rootOf = (type) => (type === "map" ? "#map-layers" : type === "person" ? "
     const page = await open("site", "argonne-campus");
     assert.equal(await page.locator(".record-card .rc-life-none").innerText(), "No dates recorded in the Atlas.");
     assert.equal(await page.locator(".record-card .rc-bar-svg").count(), 0);
-    // Its experiments are dated but only proposed: it must not say there are no dates.
-    const topic = await open("topic", "heavy-neutral-leptons");
-    assert.equal(await topic.locator(".record-card .rc-life-none").innerText(), "None of the experiments here has a recorded active year.");
+    // Its one collaboration (STCF) is dated but only proposed: it must not say there are no dates.
+    const institution = await open("institution", "anhui-university");
+    assert.equal(await institution.locator(".record-card .rc-life-none").innerText(), "None of the collaborations here has a recorded active year.");
   });
 
   await record("card: labels and notes are words, not data keys", async () => {

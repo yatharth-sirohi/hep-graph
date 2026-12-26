@@ -24,16 +24,16 @@
       "confidence": "verified",
       "end": "2015",
       "facility_id": "facility:soudan-underground-laboratory",
-      "locator": "INSPIRE experiment record 1298909 (date_started/date_completed); Symmetry Magazine, 2018-05-07",
-      "note": "",
-      "quote": "The most recent version, located at the Soudan Mine in Minnesota, completed operations in 2015.",
+      "locator": "arXiv:1402.7137, description of the experiment; Symmetry Magazine, 2018-05-07",
+      "note": "Start from the collaboration's paper (arXiv:1402.7137); the INSPIRE record gives 2009, which the paper does not bear out. End: Symmetry Magazine, 2018-05-07, \"completed operations in 2015\".",
+      "quote": "The SuperCDMS payload has been operating in SUL since March 2012.",
       "role": "host",
       "sources": [
-        "src:supercdms-inspire-experiment-soudan",
+        "src:supercdms-soudan-low-mass-wimp-search-2014",
         "src:supercdms-symmetry-2018-construction-begins"
       ],
-      "start": "2009",
-      "verified_at": "2026-09-17"
+      "start": "2012-03",
+      "verified_at": "2026-12-22"
     }
   ],
   "id": "experiment:supercdms-soudan",
@@ -53,10 +53,10 @@
     },
     {
       "confidence": "approximate",
-      "end": "2009",
+      "end": "2012-03",
       "label": "approval",
       "locator": "INSPIRE experiment record 1298909, approval date field",
-      "note": "Year-precision date from the INSPIRE experiment registry.",
+      "note": "Year-precision date from the INSPIRE experiment registry. Ends when the payload was operating (March 2012, arXiv:1402.7137), in place of the registry's 2009.",
       "sources": [
         "src:supercdms-inspire-experiment-soudan"
       ],
@@ -68,16 +68,16 @@
       "confidence": "verified",
       "end": "2015",
       "label": "data taking (iZIP detectors)",
-      "locator": "INSPIRE experiment record 1298909, start date field; Symmetry Magazine, 2018-05-07",
-      "note": "INSPIRE gives start date 2009-01-01 and end date 2015-01-01 for this experiment code (recid 1298909); Symmetry Magazine independently confirms operations at Soudan ended in 2015. The interval is bounded and is followed by its own terminal marker below.",
-      "quote": "The most recent version, located at the Soudan Mine in Minnesota, completed operations in 2015.",
+      "locator": "arXiv:1402.7137, description of the experiment",
+      "note": "Start from the collaboration's paper (arXiv:1402.7137); the INSPIRE record gives 2009, which the paper does not bear out. End: Symmetry Magazine, 2018-05-07, \"completed operations in 2015\".",
+      "quote": "The SuperCDMS payload has been operating in SUL since March 2012.",
       "sources": [
-        "src:supercdms-inspire-experiment-soudan",
+        "src:supercdms-soudan-low-mass-wimp-search-2014",
         "src:supercdms-symmetry-2018-construction-begins"
       ],
-      "start": "2009",
+      "start": "2012-03",
       "status": "active",
-      "verified_at": "2026-09-17"
+      "verified_at": "2026-12-22"
     },
     {
       "confidence": "verified",
@@ -120,12 +120,13 @@
   "secondary_kinds": [],
   "sources": [
     "src:supercdms-inspire-experiment-soudan",
-    "src:supercdms-symmetry-2018-construction-begins"
+    "src:supercdms-symmetry-2018-construction-begins",
+    "src:supercdms-soudan-low-mass-wimp-search-2014"
   ],
   "status": "completed",
   "summary": {
-    "plain": "SuperCDMS Soudan looked for dark matter with cooled crystal detectors in a Minnesota mine from about 2009 until 2015. It used an improved version of the CDMS II detectors, before the experiment moved to a larger site in Canada.",
-    "technical": "SuperCDMS Soudan (INSPIRE FNAL-E-0891, recid 1298909): first-generation SuperCDMS programme at the Soudan Underground Laboratory, 2009-2015, using iZIP (interleaved Z-sensitive Ionization and Phonon) cryogenic Ge/Si detectors -- an evolution of the CDMS-II detector design with substantially improved surface-event background rejection. Superseded by SuperCDMS SNOLAB."
+    "plain": "SuperCDMS Soudan looked for dark matter with cooled crystal detectors in a Minnesota mine from 2012 until 2015. It used an improved version of the CDMS II detectors, before the experiment moved to a larger site in Canada.",
+    "technical": "SuperCDMS Soudan (INSPIRE FNAL-E-0891, recid 1298909): first-generation SuperCDMS programme at the Soudan Underground Laboratory, 2012-2015, using iZIP (interleaved Z-sensitive Ionization and Phonon) cryogenic Ge/Si detectors -- an evolution of the CDMS-II detector design with substantially improved surface-event background rejection. Superseded by SuperCDMS SNOLAB."
   },
   "topic_ids": [
     "topic:dark-matter",

@@ -1,0 +1,100 @@
+{
+  "accelerator_ids": [],
+  "aliases": [
+    "Oscillating Resonant Group AxioN experiment"
+  ],
+  "beamline_ids": [],
+  "collaboration_ids": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "D"
+  },
+  "external": {
+    "greybook": null,
+    "inspire_experiment": null,
+    "wikidata": null
+  },
+  "facility_roles": [
+    {
+      "confidence": "verified",
+      "end": null,
+      "facility_id": "facility:university-of-western-australia",
+      "locator": "arXiv:2203.12152, introduction",
+      "note": "",
+      "quote": "The Oscillating Resonant Group AxioN Experiment (ORGAN) is a microwave cavity haloscope hosted at the University of Western Australia (UWA)",
+      "role": "host",
+      "sources": [
+        "src:plots-organ-2022"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "id": "experiment:organ",
+  "intervals": [
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "first results 2017; later phases reported",
+      "locator": "arXiv:1706.00209, abstract",
+      "note": "The start is the date of the first results; no source consulted gives an end.",
+      "quote": "We present first results and future plans for the Oscillating Resonant Group AxioN (ORGAN) experiment",
+      "sources": [
+        "src:plots-organ-2017"
+      ],
+      "start": "2017",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "key_specs": [],
+  "kind": "axion",
+  "lineage": [],
+  "links": {
+    "website": null
+  },
+  "name": "ORGAN",
+  "notes": [
+    "No collaboration record: the sources consulted name an author list, not a collaboration with a roster of its own.",
+    "The \"ORGAN path-finding run\" on the plot is the first run, at one frequency near 26.5 GHz, published in 2017."
+  ],
+  "physics_goals": [
+    {
+      "confidence": "verified",
+      "locator": "arXiv:2203.12152, introduction",
+      "note": "",
+      "quote": "The Oscillating Resonant Group AxioN Experiment (ORGAN) is a microwave cavity haloscope hosted at the University of Western Australia (UWA), which aims to search for axions in the 62 − 207 µeV (15 − 50 GHz) mass region",
+      "sources": [
+        "src:plots-organ-2022"
+      ],
+      "value": "Search for high-mass dark-matter axions",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:plots-organ-2017",
+    "src:plots-organ-2022"
+  ],
+  "status": "active",
+  "summary": {
+    "plain": "ORGAN is an experiment in Perth, Australia, that searches for dark-matter axions of relatively high mass, using a tuned metal cavity in a strong magnet.",
+    "technical": "Oscillating Resonant Group AxioN experiment: a cavity haloscope aimed at the 15 to 50 GHz range."
+  },
+  "team": {
+    "confidence": "verified",
+    "locator": "arXiv:1706.00209, author list",
+    "note": "As signed on the first paper; its abstract places the experiment in Perth.",
+    "quote": "Ben T. McAllister, Graeme Flower, Justin Kruger, Eugene N. Ivanov, Maxim Goryachev, Jeremy Bourhill, Michael E. Tobar",
+    "sources": [
+      "src:plots-organ-2017"
+    ],
+    "value": "Ben McAllister, Michael Tobar and colleagues, working in Perth, Australia.",
+    "verified_at": "2026-12-22"
+  },
+  "topic_ids": [
+    "topic:axions-alps",
+    "topic:direct-dark-matter-detection"
+  ],
+  "type": "experiment"
+}

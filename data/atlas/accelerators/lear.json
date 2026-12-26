@@ -44,7 +44,15 @@
   "is_collider": false,
   "kind": "storage_ring",
   "links": {
-    "website": null
+    "website": {
+      "confidence": "verified",
+      "note": "A history page: the machine is closed.",
+      "sources": [
+        "src:site-lear"
+      ],
+      "value": "https://home.cern/science/accelerators/low-energy-antiproton-ring/",
+      "verified_at": "2026-12-22"
+    }
   },
   "name": "Low Energy Antiproton Ring",
   "notes": [
@@ -57,7 +65,8 @@
   "site_id": "site:cern-meyrin",
   "sources": [
     "src:precision-2-cern-leir-history-page",
-    "src:precision-2-cern-courier-ad-2000"
+    "src:precision-2-cern-courier-ad-2000",
+    "src:site-lear"
   ],
   "specs": {},
   "status": "decommissioned",

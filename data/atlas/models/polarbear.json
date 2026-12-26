@@ -1,0 +1,67 @@
+{
+  "configuration": {
+    "sources": [
+      "src:c2-cmb-polarbear-instrument"
+    ],
+    "text": "One part, not the whole detector: the primary mirror of the Huan Tran Telescope with its guard ring."
+  },
+  "detector_id": "detector:polarbear",
+  "draws": "part",
+  "field": [],
+  "frame": {
+    "origin": "The middle of the mirror, on the ground"
+  },
+  "layers": [
+    {
+      "dims": {
+        "unit_d": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "length",
+          "display": "3.5 m",
+          "locator": "arXiv:1210.7768, section on the telescope optics",
+          "note": "Including the lower-precision guard ring; the precision-machined centre is 2.5 m across.",
+          "quote": "guard ring that extends the primary paraboloid out to 3.5 meters in diameter",
+          "sources": [
+            "src:c2-cmb-polarbear-instrument"
+          ],
+          "unit": "m",
+          "value": 3.5,
+          "verified_at": "2026-12-22"
+        },
+        "units": {
+          "approx": false,
+          "confidence": "verified",
+          "dimension": "count",
+          "display": "1 telescope",
+          "locator": "arXiv:1210.7768, section on the telescope optics",
+          "note": "",
+          "quote": "a 2.5 meter primary mirror that is precision machined from a single piece of aluminum",
+          "sources": [
+            "src:c2-cmb-polarbear-instrument"
+          ],
+          "unit": "",
+          "value": 1,
+          "verified_at": "2026-12-22"
+        }
+      },
+      "id": "mirror",
+      "name": "Huan Tran Telescope primary mirror",
+      "role": "detector_units",
+      "shape": "surface_array",
+      "unit_word": "telescopes",
+      "what": "Collects faint microwaves from the sky for the camera. The central 2.5 m is precision machined; a rougher guard ring surrounds it."
+    }
+  ],
+  "level": "shell",
+  "not_drawn": [
+    {
+      "name": "The mount, the secondary mirror, the baffles and the camera",
+      "reason": "The mirror is drawn only as a drum as wide as it is."
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "slug": "polarbear",
+  "template": "surface-array",
+  "type": "detector_model"
+}

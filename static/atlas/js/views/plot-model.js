@@ -337,8 +337,27 @@ function lineSegments(point) {
   return [point.x_range.map((x) => [x, at(x)])];
 }
 
+/** A bundle as its records are: the build leaves out what follows from the rest of the file
+ * (hepgraph/atlas/plots.py `pack`), and this puts it back. A field that is there stays. */
+export function filledBundle(bundle) {
+  const papers = Object.fromEntries(Object.entries(bundle.papers).map(([slug, row]) => {
+    const own = { title: row.paper?.title, url: `https://arxiv.org/abs/${row.paper?.arxiv}` };
+    const sources = (row.sources || []).map((s) => ({ ...own, ...(typeof s === 'string' ? { id: s } : s) }));
+    return [slug, { role: 'data', date_kind: 'preprint', ...row, sources }];
+  }));
+  const filled = (panel) => (point) => {
+    const [from, key] = point.id.split('#');
+    const sources = (papers[from]?.sources || []).map((s) => s.id);
+    return { from, key, unit: panel.y.unit, confidence: 'verified', bar_from: 'none', sources, ...point };
+  };
+  const panels = bundle.panels.map((panel) => (!panel.points ? panel
+    : { ...panel, points: panel.points.map(filled(panel)), not_drawn: (panel.not_drawn || []).map(filled(panel)) }));
+  return { ...bundle, panels, papers };
+}
+
 /** One panel: `{ panel, items, notDrawn, papers, … }` from a bundle that holds its points. */
-export function buildModel(bundle, panelId) {
+export function buildModel(written, panelId) {
+  const bundle = filledBundle(written);
   const panel = bundle.panels.find((p) => p.id === (panelId || bundle.default_panel));
   if (!panel || !panel.points) return null;
   const history = panel.x.kind === 'year';

@@ -1,0 +1,79 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "distinct_from": [],
+  "formation": {
+    "confidence": "uncertain",
+    "locator": "section on the observations",
+    "note": "No source consulted states a formation date.",
+    "quote": null,
+    "sources": [
+      "src:hagar-fermi-symposium-2011-arxiv"
+    ],
+    "value": null,
+    "verified_at": "2026-12-22"
+  },
+  "host_facility_id": "facility:hanle-observatory",
+  "id": "collaboration:hagar",
+  "intervals": [
+    {
+      "confidence": "approximate",
+      "end": "2017-12",
+      "label": "collaboration active (documented to December 2017)",
+      "locator": "Astrophys. Space Sci. Trans. 7, 501 (2011), abstract",
+      "note": "Dates are the experiment's operating period, a bound on the collaboration's life, not a formation date (none was found).",
+      "quote": "Regular source observations are running since September 2008.",
+      "sources": [
+        "src:c2-gr-hagar-asstr-2011"
+      ],
+      "start": "2008-09",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "approximate",
+      "end": null,
+      "label": "activity after 2017 (not documented)",
+      "locator": "arXiv:2406.15037, section 2.2",
+      "note": "Follows the experiment's interval of the same dates; a bound on the collaboration's life.",
+      "quote": "The HAGAR telescopes (Singh, et al. 2019) are located in Hanle in the Himalayas at 4500 m above sea level, on the same site as the 21 m diameter Cherenkov imaging telescope MACE",
+      "sources": [
+        "src:c2-gr-mirzoyan-history-arxiv-2024"
+      ],
+      "start": "2017-12",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "leadership": [],
+  "links": {
+    "website": null
+  },
+  "membership": {
+    "as_of": null,
+    "country_count": null,
+    "evidence_class": "derived",
+    "institution_count": null,
+    "member_count": null,
+    "roster_source_ids": []
+  },
+  "name": "HAGAR Collaboration",
+  "notes": [
+    "The name is the one the group's own paper uses.",
+    "Membership counts and leadership are not recorded."
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:hagar-fermi-symposium-2011-arxiv"
+  ],
+  "status": "active",
+  "summary": {
+    "plain": "The physicists who run HAGAR, seven small telescopes high in Ladakh that look for flashes from cosmic gamma rays.",
+    "technical": "Collaboration operating the HAGAR wavefront-sampling array at Hanle: Indian Institute of Astrophysics, Tata Institute of Fundamental Research and Saha Institute of Nuclear Physics among others."
+  },
+  "superseded_by": null,
+  "type": "collaboration"
+}

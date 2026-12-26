@@ -1,0 +1,89 @@
+{
+  "aliases": [],
+  "coverage": {
+    "researched": "partial",
+    "tier": "C"
+  },
+  "experiment_ids": [
+    "experiment:e791"
+  ],
+  "id": "detector:e791",
+  "intervals": [
+    {
+      "confidence": "verified",
+      "end": "1992",
+      "label": "operating",
+      "locator": "arXiv:hep-ex/0010027, abstract",
+      "note": "",
+      "quote": "in the the 1991-92 fixed target run at Fermilab",
+      "sources": [
+        "src:lm-e791-status-2000"
+      ],
+      "start": "1991",
+      "status": "active",
+      "verified_at": "2026-12-22"
+    },
+    {
+      "confidence": "uncertain",
+      "end": null,
+      "label": "completed",
+      "locator": "arXiv:hep-ex/0010027, abstract",
+      "note": "No source consulted dates the formal end of the experiment; it is placed where the data taking recorded above ends.",
+      "quote": "in the the 1991-92 fixed target run at Fermilab",
+      "sources": [
+        "src:lm-e791-status-2000"
+      ],
+      "start": "1992",
+      "status": "completed",
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "links": {
+    "website": null
+  },
+  "name": "E791 spectrometer",
+  "notes": [],
+  "parent_detector_id": null,
+  "placements": [
+    {
+      "confidence": "approximate",
+      "end": null,
+      "note": "Placed at the Fermilab campus; the experimental hall is not geolocated separately.",
+      "role": "main",
+      "site_id": "site:fermilab-main-campus",
+      "sources": [
+        "src:lm-e791-sigma-2000"
+      ],
+      "start": null,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "schema": "hep-atlas/0.2",
+  "sources": [
+    "src:lm-e791-status-2000",
+    "src:lm-e791-sigma-2000"
+  ],
+  "specs": {},
+  "status": "completed",
+  "subsystems": [],
+  "summary": {
+    "plain": "An open line of magnets and particle trackers behind thin targets.",
+    "technical": "Open-geometry forward spectrometer at the Tagged Photon Laboratory."
+  },
+  "technology": {
+    "confidence": "verified",
+    "locator": "arXiv:hep-ex/0007028",
+    "note": "",
+    "quote": "an open geometry spectrometer",
+    "sources": [
+      "src:lm-e791-sigma-2000"
+    ],
+    "value": "Open-geometry magnetic spectrometer downstream of thin targets",
+    "verified_at": "2026-12-22"
+  },
+  "technology_class": "magnetic_spectrometer",
+  "technology_classes": [
+    "magnetic_spectrometer"
+  ],
+  "type": "detector"
+}
