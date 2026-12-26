@@ -1,5 +1,5 @@
 > Copied on 26 December 2026 from the build's working notes (audit/IDEAS_ROUND2.md), written between 24 and 26 December 2026.
-> The first ideas pass of the worklog and backlog (30 ideas; the file name counts it as round 2). They were written for school classes and newcomers, before the owner's audience correction of 25 December. The audience is physics undergraduates and graduate students. Which ideas were built is in the [worklog](../2026-12-walk-in.md), section 6, and in the close-out section of the [backlog](../BACKLOG.md).
+> The first ideas pass of the worklog and backlog (30 ideas; the file name counts it as round 2). Ten were written for a physics student, ten for a curious newcomer and ten for a school teacher, before the owner's audience correction of 25 December. The audience is physics undergraduates and graduate students. Which ideas were built is in the [worklog](../2026-12-walk-in.md), section 6, and in the close-out section of the [backlog](../BACKLOG.md).
 
 # ideas student: A physics student: an undergraduate or beginning graduate student choosing a field, preparing a seminar talk or a summer-school project
 
