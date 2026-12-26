@@ -634,6 +634,7 @@ const results = [];
     "rare-kaon-physics": ["rare-kaon-decays", "charged"], "flavor-physics": ["rare-kaon-decays", "neutral"],
     "sterile-neutrinos": ["sterile-neutrinos", "electron"], qcd: ["strong-coupling", "main"], "axions-alps": ["axion-coupling", "main"],
     "lepton-flavor-violation": ["muon-to-e-gamma", "main"],
+    "hadron-structure": ["proton-radius", "main"],
     "dark-matter": ["wimp-si", "main"], "direct-dark-matter-detection": ["wimp-si", "main"],
   };
   const fullPage = ([plot, panel]) => (plot === "wimp-si" ? "/atlas/view/limits/wimp-si"

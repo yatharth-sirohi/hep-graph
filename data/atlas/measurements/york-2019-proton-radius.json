@@ -1,0 +1,49 @@
+{
+  "date": "2019-09-06",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1126/science.aau7807, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[2019,9,6]]",
+  "experiment_id": null,
+  "experiment_name": "Hydrogen Lamb shift at York University",
+  "label": "Hydrogen Lamb shift, York (2019)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1126/science.aau7807",
+    "journal": "Science 365 1007-1012 (2019)",
+    "title": "A measurement of the atomic hydrogen Lamb shift and the proton charge radius"
+  },
+  "plot": "proton-radius",
+  "points": [
+    {
+      "as_written": "0.833",
+      "confidence": "verified",
+      "key": "radius",
+      "kind": "value",
+      "locator": "PDG 2025 proton listing, charge radius, entry BEZGINOV 19; N. Bezginov et al., doi:10.1126/science.aau7807",
+      "panel": "main",
+      "quote": "0.833 ± 0.010\n19 LASR 2S-2P transition in H",
+      "series": "hydrogen",
+      "uncertainties": [
+        {
+          "as_written": "0.010",
+          "minus": 0.01,
+          "plus": 0.01,
+          "type": "total"
+        }
+      ],
+      "unit": "fm",
+      "value": 0.833,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "York Lamb shift",
+  "slug": "york-2019-proton-radius",
+  "sources": [
+    "src:plots-pdg-proton-radius"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

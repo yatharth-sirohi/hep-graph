@@ -23,6 +23,7 @@ export const UNIT_TEXT = {
   '10^-5 eV^2': ['× 10⁻⁵ eV²', '10⁻⁵ eV²'],
   yr: ['years', 'years'],
   eV: ['eV', 'eV'],
+  fm: ['fm', 'fm'],
   MeV: ['MeV', 'MeV'],
   GeV: ['GeV', 'GeV'],
   'GeV^-1': ['GeV⁻¹', 'GeV⁻¹'],

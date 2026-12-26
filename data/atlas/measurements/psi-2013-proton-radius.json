@@ -1,0 +1,55 @@
+{
+  "date": "2013-01-25",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1126/science.1230016, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[2013,1,25]]",
+  "experiment_id": null,
+  "experiment_name": "Muonic hydrogen at PSI",
+  "label": "Muonic hydrogen, two transitions (2013)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1126/science.1230016",
+    "journal": "Science 339 417-420 (2013)",
+    "title": "Proton Structure from the Measurement of 2S-2P Transition Frequencies of Muonic Hydrogen"
+  },
+  "plot": "proton-radius",
+  "points": [
+    {
+      "as_written": "0.84087",
+      "confidence": "verified",
+      "key": "radius",
+      "kind": "value",
+      "locator": "PDG 2025 proton listing, charge radius, entry ANTOGNINI 13; A. Antognini et al., doi:10.1126/science.1230016",
+      "panel": "main",
+      "quote": "0.84087± 0.00026 ± 0.00029",
+      "series": "muonic",
+      "uncertainties": [
+        {
+          "as_written": "0.00026",
+          "minus": 0.00026,
+          "plus": 0.00026,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.00029",
+          "minus": 0.00029,
+          "plus": 0.00029,
+          "type": "syst"
+        }
+      ],
+      "unit": "fm",
+      "value": 0.84087,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Muonic H 2013",
+  "slug": "psi-2013-proton-radius",
+  "sources": [
+    "src:plots-pdg-proton-radius"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

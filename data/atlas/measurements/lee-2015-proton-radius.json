@@ -1,0 +1,49 @@
+{
+  "date": "2015-05-06",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1505.01489, submission history",
+  "date_quote": "Submitted on 6 May 2015 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Lee, Arrington and Hill",
+  "label": "Lee, Arrington and Hill, reanalysis of Mainz data (2015)",
+  "paper": {
+    "arxiv": "1505.01489",
+    "doi": "10.1103/PhysRevD.92.013013",
+    "journal": null,
+    "title": "Extraction of the proton radius from electron-proton scattering data"
+  },
+  "plot": "proton-radius",
+  "points": [
+    {
+      "as_written": "0.895",
+      "confidence": "verified",
+      "key": "radius",
+      "kind": "value",
+      "locator": "arXiv:1505.01489, abstract",
+      "panel": "main",
+      "quote": "yields a proton electric radius $r_E = 0.895(20)$ fm",
+      "series": "reanalysis",
+      "uncertainties": [
+        {
+          "as_written": "(20)",
+          "minus": 0.02,
+          "plus": 0.02,
+          "type": "total"
+        }
+      ],
+      "unit": "fm",
+      "value": 0.895,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Lee et al. 2015",
+  "slug": "lee-2015-proton-radius",
+  "sources": [
+    "src:plots-lee-2015"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

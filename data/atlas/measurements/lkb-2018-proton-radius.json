@@ -1,0 +1,49 @@
+{
+  "date": "2018-01-26",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1801.08816, submission history",
+  "date_quote": "Submitted on 26 Jan 2018 (v1)",
+  "experiment_id": null,
+  "experiment_name": "Hydrogen 1S-3S at LKB Paris",
+  "label": "Hydrogen 1S-3S, Paris (2018)",
+  "paper": {
+    "arxiv": "1801.08816",
+    "doi": "10.1103/PhysRevLett.120.183001",
+    "journal": "Phys. Rev. Lett. 120, 183001 (2018)",
+    "title": "New measurement of the $1S-3S$ transition frequency of hydrogen: contribution to the proton charge radius puzzle"
+  },
+  "plot": "proton-radius",
+  "points": [
+    {
+      "as_written": "0.877",
+      "confidence": "verified",
+      "key": "radius",
+      "kind": "value",
+      "locator": "arXiv:1801.08816, abstract",
+      "panel": "main",
+      "quote": "The proton charge radius deduced from this measurement, rp = 0.877(13) fm",
+      "series": "hydrogen",
+      "uncertainties": [
+        {
+          "as_written": "(13)",
+          "minus": 0.013,
+          "plus": 0.013,
+          "type": "total"
+        }
+      ],
+      "unit": "fm",
+      "value": 0.877,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Paris 1S-3S",
+  "slug": "lkb-2018-proton-radius",
+  "sources": [
+    "src:plots-lkb-2018"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

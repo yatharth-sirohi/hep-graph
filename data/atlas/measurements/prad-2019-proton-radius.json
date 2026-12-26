@@ -1,0 +1,56 @@
+{
+  "date": "2019-11-07",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1038/s41586-019-1721-2, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[2019,11,7]]",
+  "experiment_id": "experiment:prad",
+  "experiment_name": null,
+  "label": "PRad (2019)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1038/s41586-019-1721-2",
+    "journal": "Nature 575 147-150 (2019)",
+    "title": "A small proton charge radius from an electron–proton scattering experiment"
+  },
+  "plot": "proton-radius",
+  "points": [
+    {
+      "as_written": "0.831",
+      "confidence": "verified",
+      "key": "radius",
+      "kind": "value",
+      "locator": "PDG 2025 proton listing, charge radius, entry XIONG 19; W. Xiong et al., doi:10.1038/s41586-019-1721-2",
+      "panel": "main",
+      "priority": 1,
+      "quote": "0.831 ± 0.007 ± 0.012\nXIONG\n19 SPEC e p → e p form factor",
+      "series": "scattering",
+      "uncertainties": [
+        {
+          "as_written": "0.007",
+          "minus": 0.007,
+          "plus": 0.007,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.012",
+          "minus": 0.012,
+          "plus": 0.012,
+          "type": "syst"
+        }
+      ],
+      "unit": "fm",
+      "value": 0.831,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": "result:prad-proton-charge-radius-2019",
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "PRad 2019",
+  "slug": "prad-2019-proton-radius",
+  "sources": [
+    "src:plots-pdg-proton-radius"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

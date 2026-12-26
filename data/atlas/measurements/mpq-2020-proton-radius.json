@@ -1,0 +1,49 @@
+{
+  "date": "2020-11-27",
+  "date_kind": "publication",
+  "date_locator": "Crossref record of doi:10.1126/science.abc7776, published-print",
+  "date_quote": "\"published-print\":{\"date-parts\":[[2020,11,27]]",
+  "experiment_id": null,
+  "experiment_name": "Hydrogen 1S-3S at MPQ Garching",
+  "label": "Hydrogen 1S-3S, Garching (2020)",
+  "paper": {
+    "arxiv": null,
+    "doi": "10.1126/science.abc7776",
+    "journal": "Science 370 1061-1066 (2020)",
+    "title": "Two-photon frequency comb spectroscopy of atomic hydrogen"
+  },
+  "plot": "proton-radius",
+  "points": [
+    {
+      "as_written": "0.8482",
+      "confidence": "verified",
+      "key": "radius",
+      "kind": "value",
+      "locator": "A. Grinin et al., Science 370, 1061 (2020), abstract",
+      "panel": "main",
+      "quote": "the proton charge radius [rp = 0.8482(38) femtometers]",
+      "series": "hydrogen",
+      "uncertainties": [
+        {
+          "as_written": "(38)",
+          "minus": 0.0038,
+          "plus": 0.0038,
+          "type": "total"
+        }
+      ],
+      "unit": "fm",
+      "value": 0.8482,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Garching 1S-3S",
+  "slug": "mpq-2020-proton-radius",
+  "sources": [
+    "src:plots-mpq-2020"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

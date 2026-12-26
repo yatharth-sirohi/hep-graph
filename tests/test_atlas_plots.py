@@ -90,7 +90,8 @@ def test_shipped_plots_validate(atlas):
         "neutron-lifetime", "top-mass", "bs-to-mumu", "muon-to-e-gamma",
         "cp-angle-beta",
         "strong-coupling",
-        "missing-solar-neutrinos"])
+        "missing-solar-neutrinos",
+        "proton-radius"])
     assert {DAYA, KAMLAND, PROSPECT} <= set(atlas.measurements)
 
 
@@ -137,7 +138,26 @@ MINIMUM = {
     "cp-angle-beta": {"main": 20, "first": 8},
     "strong-coupling": {"main": 45},
     "missing-solar-neutrinos": {"boron": 24, "counting": 10},
+    "proton-radius": {"main": 23},
 }
+
+
+def test_the_proton_radius_plot_shows_both_sides_of_the_puzzle(atlas):
+    """PL8: the small muonic radius, the larger older ones, and the newer ones that disagree
+    with each other are all drawn, each recommended value replaced by the next."""
+    rows = {s: r for s, r in atlas.measurements.items() if r["plot"] == "proton-radius"}
+
+    def radii(series, until=9999):
+        return [p["value"] for r in rows.values() for p in r["points"]
+                if p["series"] == series and int(r["date"][:4]) <= until]
+
+    assert max(radii("muonic")) < 0.843 < 0.87 < min(radii("scattering", until=2011))
+    assert min(radii("hydrogen")) < 0.84 and max(radii("hydrogen")) > 0.875    # not all agree
+    chain = sorted(s for s in rows if s.startswith("codata-"))
+    assert [plots.successor(rows[s], rows[s]["points"][0], atlas.measurements) for s in chain] \
+        == chain[1:] + [None]
+    assert plots.successor(rows["psi-2010-proton-radius"], rows["psi-2010-proton-radius"]["points"][0],
+                           atlas.measurements) == "psi-2013-proton-radius"
 
 
 def test_the_listed_plots_are_published(atlas):
