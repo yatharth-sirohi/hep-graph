@@ -436,6 +436,7 @@ export async function getModel(slug) {
     'time-of-flight',
     'solar-neutrinos-three',
     'combine',
+    'cosmic-ray-count',
   ].includes(slug)
       || slug.startsWith('fire-') || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
@@ -623,6 +624,12 @@ export async function getSolar() {
 export async function getCombine() {
   if (!(await isBundleListed('models/combine.json'))) throw new Error('this Atlas data has no W mass inputs to combine');
   return fetchJSON('models/combine.json');
+}
+
+// ---- how much ground for cosmic rays (views/cosmic-ray-count.js, A64): spectrum, exposure, arrays
+export async function getCosmicRayCount() {
+  if (!(await isBundleListed('models/cosmic-ray-count.json'))) throw new Error('this Atlas data has no cosmic-ray figures');
+  return fetchJSON('models/cosmic-ray-count.json');
 }
 
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------

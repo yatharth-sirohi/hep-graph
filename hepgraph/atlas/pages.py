@@ -160,6 +160,9 @@ VIEW_PAGES = {
     'view/solar-neutrinos-three': ('The missing solar neutrinos, from three reactions',
                                    'Change the flux from the Sun and the share that stays electron type, and test your '
                                    'point against the three reactions the SNO experiment measured in heavy water.'),
+    'view/cosmic-ray-count': ('How much ground for the highest-energy cosmic rays?',
+                              'Change the area of an air-shower array, the years, the sky it accepts and the energy, and '
+                              'see how many cosmic rays it would count, from the Pierre Auger spectrum.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
     **{f'view/agree/{path}': (f'Do these measurements agree? {what}',  # the words of the plot's record, as registry.js

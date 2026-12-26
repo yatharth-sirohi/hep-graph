@@ -738,6 +738,10 @@ panel bundles of the sterile-neutrinos plot. It is not in `models/index.json`.
 `data/atlas/models/solar-neutrinos-three.json` as authored, read by
 `views/solar-neutrinos-three-model.js`. It is not in `models/index.json`.
 
+`models/cosmic-ray-count.json` (A64) is `data/atlas/models/cosmic-ray-count.json` as
+authored: the sourced `facts`, the paper's counts per energy `bins` and the `presets`
+of `/atlas/view/cosmic-ray-count`. It is not in `models/index.json`.
+
 `models/powers-of-ten.json` (A34, `scale_stops.py`) is the lazy bundle of
 `/atlas/view/powers`: `person: {m}`, `detector_slug`, `cavern` (`name` and
 `length`/`width`/`height`), `ring` (`name`, `site`, `circumference`, `outline` as

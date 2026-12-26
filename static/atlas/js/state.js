@@ -542,6 +542,25 @@ function writeTof(params, view) {
   for (const [param, key] of TOF_PARAMS) if (view?.[key] != null) params.set(param, String(view[key]));
 }
 
+// ---- how much ground for cosmic rays (views/cosmic-ray-count.js): `cc1` area in km², `cc2` years,
+// `cc3` steepest angle in degrees, `cc4` lowest energy in eV (as 1e19). Only what was changed.
+const onCosmicCount = (entity) => entity?.type === 'view' && /^cosmic-ray-count\/?$/.test(entity.slug);
+const COSMIC_PARAMS = [['cc1', 'area'], ['cc2', 'years'], ['cc3', 'theta'], ['cc4', 'energy']];
+function parseCosmicCount(params) {
+  const out = {};
+  for (const [param, key] of COSMIC_PARAMS) {
+    const text = params.get(param);
+    if (/^\d{1,21}(\.\d{1,17})?(e\+?\d{1,2})?$/.test(text ?? '')) out[key] = Number(text);
+  }
+  return Object.keys(out).length ? out : null;
+}
+function writeCosmicCount(params, view) {
+  for (const [param, key] of COSMIC_PARAMS) {
+    const v = view?.[key];
+    if (v != null) params.set(param, v >= 1e6 ? v.toExponential().replace('e+', 'e') : String(v));
+  }
+}
+
 const subscribers = new Set();
 let current = null;
 
@@ -612,6 +631,7 @@ function parseSearch(search) {
     tof: parseTof(params),
     solar: parseSolar(params),
     combineView: parseCombine(params),
+    cosmicCount: parseCosmicCount(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -801,6 +821,7 @@ function buildURL(state) {
   if (onTof(state.entity)) writeTof(params, state.tof);
   if (onSolar(state.entity)) writeSolar(params, state.solar);
   if (onCombine(state.entity)) for (const k of COMBINE_PARAMS) if (state.combineView?.[k] != null) params.set(k, state.combineView[k]);
+  if (onCosmicCount(state.entity)) writeCosmicCount(params, state.cosmicCount);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -884,6 +905,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onTof(current.entity)) current.tof = null;
   if (!onSolar(current.entity)) current.solar = null;
   if ('entity' in patch && !('combineView' in patch) && previousEntity?.slug !== current.entity?.slug) current.combineView = null;
+  if (!onCosmicCount(current.entity)) current.cosmicCount = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   if ('entity' in patch && !('kit' in patch) && previousEntity?.slug !== current.entity?.slug) current.kit = null;
@@ -987,6 +1009,7 @@ export function patchFromLink(href) {
     ['tf1', 'tof'], ['tf2', 'tof'], ['tf3', 'tof'], ['tf4', 'tof'],
     ['so1', 'solar'], ['so2', 'solar'], ['so3', 'solar'],
     ['cw1', 'combineView'], ['cw2', 'combineView'], ['cw3', 'combineView'], ['cw4', 'combineView'],
+    ['cc1', 'cosmicCount'], ['cc2', 'cosmicCount'], ['cc3', 'cosmicCount'], ['cc4', 'cosmicCount'],
   ];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
