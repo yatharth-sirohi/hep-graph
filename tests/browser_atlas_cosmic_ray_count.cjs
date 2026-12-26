@@ -113,6 +113,33 @@ const ROUTE = '/atlas/view/cosmic-ray-count';
     assert.equal(await page.locator('#cc-verdict').getAttribute('data-published'), 'yes');
   });
 
+  await record('a typed value: kept in range, shown as used, and warned about outside an array\'s own limits', async (open) => {
+    const page = await open();
+    await page.locator('#cc-area-box').fill('999999');
+    await page.keyboard.press('Enter');
+    assert.equal(await value(page, '#cc-area-box'), '100000');
+    await page.locator('#cc-area-box').fill('12345');
+    await page.keyboard.press('Tab');
+    assert.equal(await value(page, '#cc-area-box'), '12345');
+    assert.match(await text(page, '.cc-head output[for="cc-area"]'), /^12,345 km²$/);
+    await page.locator('#cc-years-box').fill('1');
+    await page.keyboard.press('Tab');
+    assert.equal(await text(page, '.cc-head output[for="cc-years"]'), '1 year');
+    // Telescope Array: fully efficient from 1e19 eV and to 45°, not below or beyond.
+    await page.locator('#cc-preset-ta').click();
+    assert.equal(await page.locator('[data-warning="threshold"]').count(), 0);
+    await page.locator('#cc-energy-box').fill('5');
+    await page.keyboard.press('Tab');
+    assert.match(await text(page, '[data-warning="threshold"]'), /Telescope Array \(1\.2 km\) from 10¹⁹ eV to 45°/);
+    await page.locator('#cc-preset-ta').click();
+    await page.locator('#cc-theta-box').fill('55');
+    await page.keyboard.press('Tab');
+    assert.equal(await page.locator('[data-warning="threshold"]').count(), 1);
+    await page.locator('#cc-preset-gcos').click();
+    assert.equal(await page.locator('[data-warning="threshold"]').count(), 0);
+    await page.waitForFunction(() => /holds no site for this design/.test(document.querySelector('#cc-map-note').textContent));
+  });
+
   await record('the address restores the state', async (open) => {
     const page = await open('?cc1=60000&cc2=1&cc3=60&cc4=1e19');
     const all = () => Promise.all(['#cc-area-box', '#cc-years-box', '#cc-theta-box', '#cc-energy-box'].map((id) => value(page, id)));

@@ -52,17 +52,22 @@ function energyText(e) {
   if (mantissa >= 10) { mantissa /= 10; exponent += 1; }
   return `${mantissa} × 10${sup(exponent)} eV`;
 }
-/** A number of events (or years, km²) to about three figures; four when large. */
+/** A number of events to about three figures; four when large, more where its square root (the scatter) is smaller than that. */
 function amount(n) {
   if (!Number.isFinite(n)) return 'never';
   if (n === 0) return '0';
   if (n < 0.001) return 'less than 0.001';
-  const digits = n >= 1000 ? 4 : n >= 1 ? 3 : 2;
+  const digits = n >= 1000 ? Math.max(4, Math.ceil(Math.log10(n) / 2) + 1) : n >= 1 ? 3 : 2;
   return Number(n.toPrecision(digits)).toLocaleString('en-US', { maximumFractionDigits: 6 });
 }
 const whole = (n) => Math.round(n).toLocaleString('en-US');
 const percent = (p) => (p > 0.999 ? 'over 99.9%' : p < 0.001 ? 'under 0.1%' : `${Number((100 * p).toPrecision(2))}%`);
 const tidy = (x) => Number(x.toPrecision(3));
+/** An input as the visitor gave it: six figures, so that the box, the label and the sum agree. */
+const given = (x) => Number(x.toPrecision(6));
+const areaText = (v) => `${given(v).toLocaleString('en-US', { maximumFractionDigits: 3 })} km²`;
+const yearsText = (v) => { const n = Number(v.toPrecision(4)); return `${n} ${n === 1 ? 'year' : 'years'}`; };
+const span = ([low, high]) => (low === high ? whole(low) : `${whole(low)} to ${whole(high)}`);
 
 export async function mount(ctx) {
   const { host, loader, atlas } = ctx;
@@ -112,14 +117,14 @@ export async function mount(ctx) {
   const inputs = {};
   const HINTS = {
     area: ['Auger’s array covers about ', fact('auger_area').display, ' (', cite('auger_area', fact('auger_area').locator), ').'],
-    years: ['Years of the complete array, not calendar years. Auger’s ', String(tidy(published.years)), ' is its exposure of ',
+    years: ['Years of the complete array, not calendar years. Auger’s ', String(Number(published.years.toPrecision(4))), ' is its exposure of ',
       fact('auger_exposure').display, ' (', cite('auger_exposure', fact('auger_exposure').locator),
       ') divided by the aperture of the full array. Its data run from 2004 to 2018, longer, because the array was still being built and only working parts count.'],
     theta: ['Degrees from straight down. Auger’s analysis stops at ', fact('auger_theta_max').display, ' (', cite('auger_theta_max', fact('auger_theta_max').locator), ').'],
     energy: ['Typed in units of 10¹⁸ eV. Auger’s array is fully efficient from ', fact('auger_threshold').display, ' (', cite('auger_threshold', fact('auger_threshold').locator), ').'],
   };
   const BOX = { area: 1, years: 1, theta: 1, energy: 1e18 };
-  const SHOWN = { area: (v) => `${amount(v)} km²`, years: (v) => `${amount(v)} years`, theta: (v) => `${tidy(v)}°`, energy: energyText };
+  const SHOWN = { area: areaText, years: yearsText, theta: (v) => `${given(v)}°`, energy: energyText };
   const controls = h('div', { class: 'cc-controls' }, NAMES.map((name) => {
     const k = CONTROLS[name];
     const id = `cc-${name}`;
@@ -222,10 +227,11 @@ export async function mount(ctx) {
     const site = atlas.sites?.[siteId];
     const spacing = Math.sqrt((2 * fact('auger_cell_area').value) / Math.sqrt(3));
     const stations = c.cells < 1 ? 'less than one station' : `about ${whole(c.cells)} stations`;
-    mapNote.replaceChildren(`A circle of radius ${amount(c.radiusKm)} km: ${amount(c.inputs.area)} km², ${stations} on Auger’s grid, ${amount(spacing)} km apart (`,
+    mapNote.replaceChildren(`A circle of radius ${amount(c.radiusKm)} km: ${areaText(c.inputs.area)}, ${stations} on Auger’s grid, ${amount(spacing)} km apart (`,
       cite('auger_cell_area', 'one cell per station'), '). ',
       c.cells > MOST_DOTS ? 'Too many stations to draw one by one. ' : '',
       'A plain circle of this area, not the array’s outline. ',
+      preset && !preset.site ? 'The Atlas holds no site for this design; it is drawn at Auger’s, for scale. ' : '',
       site ? `Centred on the Atlas’s approximate point for ${site.name}, which is not the centre of the array. ` : '',
       site ? h('a', { href: `/atlas/map/${site.map_id?.replace(/^map:/, '')}` }, 'Open the local map') : '');
     mapNote.dataset.site = siteId;
@@ -273,14 +279,14 @@ export async function mount(ctx) {
     ];
     fallWords.replaceChildren(
       h('p', {}, [`Above about ${energyText(fact('spectrum_e34').value)} the flux falls much faster (`, cite('spectrum_e34', fact('spectrum_e34').locator),
-        `). Here are the events above ${energyText(f.from)} in ${amount(c.inputs.years)} years.`]),
+        `). Here are the events above ${energyText(f.from)} in ${yearsText(c.inputs.years)}.`]),
       h('dl', {}, rows.map(([dt, dd, id]) => h('div', {}, [h('dt', {}, dt), h('dd', { class: 'cc-num', 'data-fall': id }, dd)]))),
       h('p', { class: 'cc-hint' }, 'A simple counting test: everything else about the spectrum is taken as known exactly, so a real measurement needs longer.'),
     );
   }
 
   // ------------------------------------------------------------------ the table
-  const HEADS = ['log₁₀(E / eV)', 'Expected events', '68% range', 'Auger detected', 'Auger unfolded'];
+  const HEADS = ['log₁₀(E / eV)', 'Expected events', '68% range', 'Auger, as detected', 'Auger, resolution removed'];
   const tbody = h('tbody', {});
   const table = h('div', { class: 'cc-scroll', tabindex: '0', role: 'region', 'aria-labelledby': 'cc-table-caption' }, h('table', { class: 'cc-table', id: 'cc-table' }, [
     h('caption', { id: 'cc-table-caption' }, 'The chart as numbers'),
@@ -293,8 +299,8 @@ export async function mount(ctx) {
     const row = (head, cells, attrs = {}) => h('tr', attrs, [h('th', { scope: 'row' }, head), ...cells.map((v) => h('td', { class: 'cc-num' }, v))]);
     tbody.replaceChildren(
       ...c.bins.map((b) => row(`${Math.log10(b.lo).toFixed(1)} to ${Math.log10(b.hi).toFixed(1)}`,
-        [amount(b.expected), `${whole(b.range[0])} to ${whole(b.range[1])}`, paper(b, 'events'), paper(b, 'unfolded')], { 'data-row': b.log10Centre.toFixed(2) })),
-      row('all', [amount(c.expected), `${whole(c.range[0])} to ${whole(c.range[1])}`,
+        [amount(b.expected), span(b.range), paper(b, 'events'), paper(b, 'unfolded')], { 'data-row': b.log10Centre.toFixed(2) })),
+      row('all', [amount(c.expected), span(c.range),
         c.isPublished ? whole(sum('events')) : '–', c.isPublished ? whole(sum('unfolded')) : '–'], { 'data-row': 'all' }),
     );
   }
@@ -308,12 +314,13 @@ export async function mount(ctx) {
       const { range, box, out } = inputs[name];
       range.value = String(k.log ? toStep(k, now[name]) : now[name]);
       range.setAttribute('aria-valuetext', SHOWN[name](now[name]));
-      if (document.activeElement !== box) box.value = String(tidy(now[name] / BOX[name]));
+      // Also while the box has the focus: it reports only finished entries, and one out of range must show what is used.
+      box.value = String(name === 'years' ? Number(now[name].toPrecision(4)) : given(now[name] / BOX[name]));
       out.textContent = SHOWN[name](now[name]);
     }
     total.replaceChildren(h('strong', { id: 'cc-expected' }, amount(c.expected)),
       ` cosmic rays expected above ${energyText(Math.max(now.energy, published.energy))}. `,
-      h('span', {}, `68% of repeats would count ${whole(c.range[0])} to ${whole(c.range[1])}.`),
+      h('span', {}, `At least 68% of repeats would count ${c.range[1] === 0 ? 'none' : span(c.range)}.`),
       c.expected < 10 ? h('span', { id: 'cc-none' }, ` Chance of seeing none: ${percent(c.pZero)}.`) : '');
     if (c.isPublished) {
       const check = Object.fromEntries(publishedChecks(data).map((x) => [x.id, x]));
@@ -326,10 +333,16 @@ export async function mount(ctx) {
         preset.note ? `${preset.note} ` : '', 'The “published” button brings back the case that can be checked against a count.');
     } else verdict.replaceChildren('Your array. The “published” button brings back the case that can be checked against a count.');
     verdict.dataset.published = c.isPublished ? 'yes' : 'no';
-    const own = data.presets.some((p) => Math.abs(presetInputs(data, p.id).area - now.area) <= 1e-6 * now.area);
+    // Full efficiency is stated for each array only from its own threshold and up to its own angle
+    // (beyond Auger's 60° the model's own warning speaks).
+    const own = data.presets.some((p) => {
+      const at = presetInputs(data, p.id);
+      return Math.abs(at.area - now.area) <= 1e-6 * now.area && now.energy >= at.energy * (1 - 1e-6)
+        && (now.theta <= at.theta || now.theta > published.theta);
+    });
     const notes = c.warnings.map((w) => [w.id, w.text]);
     if (!own) {
-      notes.push(['threshold', `Changing the area does not change the threshold here, but a real array’s threshold depends on its detectors and their spacing. Auger (1.5 km grid) is fully efficient from ${fact('auger_threshold').display} to ${fact('auger_theta_max').display}; Telescope Array (1.2 km) from ${fact('ta_threshold').display} to ${fact('ta_theta_max').display}; the GCOS design names ${fact('gcos_threshold').display}.`]);
+      notes.push(['threshold', `Here every shower is caught, whatever the array. A real array’s threshold depends on its detectors and their spacing. Auger (1.5 km grid) is fully efficient from ${fact('auger_threshold').display} to ${fact('auger_theta_max').display}; Telescope Array (1.2 km) from ${fact('ta_threshold').display} to ${fact('ta_theta_max').display}; the GCOS design names ${fact('gcos_threshold').display}.`]);
     }
     warns.replaceChildren(...notes.map(([id, text]) => h('p', { class: 'cc-warn', 'data-warning': id }, text)));
     drawChart();
@@ -428,7 +441,7 @@ export async function mount(ctx) {
     figures: [chart],
     layout: 'row',
     notes: [
-      `${amount(c.inputs.area)} km² for ${amount(c.inputs.years)} years, to ${tidy(c.inputs.theta)}°, from ${energyText(c.inputs.energy)}: ${amount(c.expected)} events expected.`,
+      `${areaText(c.inputs.area)} for ${yearsText(c.inputs.years)}, to ${given(c.inputs.theta)}°, from ${energyText(c.inputs.energy)}: ${amount(c.expected)} events expected.`,
       'Simplified: a fully efficient flat array under Auger’s fitted spectrum (arXiv:2008.06486).',
     ],
   }));
