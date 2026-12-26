@@ -1,0 +1,56 @@
+{
+  "date": "2014-06-25",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1406.6482, submission history",
+  "date_quote": "Submitted on 25 Jun 2014",
+  "experiment_id": "experiment:lhcb",
+  "experiment_name": null,
+  "label": "LHCb, first run data (2014)",
+  "paper": {
+    "arxiv": "1406.6482",
+    "doi": "10.1103/PhysRevLett.113.151601",
+    "journal": null,
+    "title": "Test of lepton universality using $B^{+}\\rightarrow K^{+}\\ell^{+}\\ell^{-}$ decays"
+  },
+  "plot": "lepton-universality",
+  "points": [
+    {
+      "as_written": "0.745",
+      "confidence": "verified",
+      "definition": "B⁺ → K⁺, q² from 1 to 6 GeV²/c⁴",
+      "key": "rk",
+      "kind": "value",
+      "locator": "arXiv:1406.6482, abstract",
+      "panel": "rk",
+      "quote": "The value of the ratio of branching fractions for the dilepton invariant mass squared range $1<q^{2}<6\\mathrm{\\,Ge\\kern -0.1em V^2\\!/}c^4$ is measured to be $0.745^{+0.090}_{-0.074}\\mathrm{\\,(stat)}\\,\\pm0.036\\mathrm{\\,(syst)}$.",
+      "series": "lhcb",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.090}_{-0.074}",
+          "minus": 0.074,
+          "plus": 0.09,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.036",
+          "minus": 0.036,
+          "plus": 0.036,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.745,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "LHCb 2014",
+  "slug": "lhcb-2014-lepton-universality",
+  "sources": [
+    "src:plots-lhcb-2014"
+  ],
+  "superseded_by": "lhcb-2019-lepton-universality",
+  "type": "measurement"
+}

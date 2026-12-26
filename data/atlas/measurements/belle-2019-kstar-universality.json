@@ -1,0 +1,57 @@
+{
+  "date": "2019-04-04",
+  "date_kind": "preprint",
+  "date_locator": "arXiv:1904.02440, submission history",
+  "date_quote": "Submitted on 4 Apr 2019 (v1)",
+  "experiment_id": "experiment:belle",
+  "experiment_name": null,
+  "label": "Belle, K* mesons (2019)",
+  "paper": {
+    "arxiv": "1904.02440",
+    "doi": "10.1103/PhysRevLett.126.161801",
+    "journal": null,
+    "title": "Test of lepton-flavor universality in ${B\\to K^\\ast\\ell^+\\ell^-}$ decays at Belle"
+  },
+  "plot": "lepton-universality",
+  "points": [
+    {
+      "as_written": "0.96",
+      "confidence": "verified",
+      "definition": "B⁰ and B⁺ → K*, q² from 1.1 to 6 GeV²/c⁴",
+      "key": "rkstar",
+      "kind": "value",
+      "locator": "arXiv:1904.02440, Table II, row [1.1, 6], all modes",
+      "note": "The words are from the web rendering of the paper, which holds each number twice: as shown, then as typeset source.",
+      "panel": "rkstar",
+      "quote": "[1.1,6][1.1,6] 0.96−0.29+0.45±0.110.96^{+0.45}_{-0.29}\\pm 0.11",
+      "series": "belle",
+      "uncertainties": [
+        {
+          "as_written": "^{+0.45}_{-0.29}",
+          "minus": 0.29,
+          "plus": 0.45,
+          "type": "stat"
+        },
+        {
+          "as_written": "0.11",
+          "minus": 0.11,
+          "plus": 0.11,
+          "type": "syst"
+        }
+      ],
+      "unit": "",
+      "value": 0.96,
+      "verified_at": "2026-12-22"
+    }
+  ],
+  "result_id": null,
+  "role": "data",
+  "schema": "hep-atlas/0.2",
+  "short_label": "Belle 2019",
+  "slug": "belle-2019-kstar-universality",
+  "sources": [
+    "src:plots-belle-2019"
+  ],
+  "superseded_by": null,
+  "type": "measurement"
+}

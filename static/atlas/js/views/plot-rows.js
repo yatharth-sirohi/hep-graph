@@ -193,6 +193,16 @@ export const PLOTS = {
     ],
     aliases: ['strong coupling', 'alpha_s', 'alpha s', 'alphas'],
   },
+  'lepton-universality': {
+    slug: 'lepton-universality',
+    title: 'Do electrons and muons behave alike?',
+    panels: [
+      { id: 'rk', title: 'R(K)' },
+      { id: 'rkstar', title: 'R(K*)' },
+    ],
+    topics: [], // topic:b-physics shows the rare Bs decay, and a topic has one figure
+    aliases: ['lepton universality', 'lepton flavour universality', 'R(K)', 'R(K*)', 'electrons and muons'],
+  },
   'wimp-si': {
     slug: 'wimp-si',
     title: 'How far have dark matter searches ruled out WIMPs?',

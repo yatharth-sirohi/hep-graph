@@ -91,7 +91,8 @@ def test_shipped_plots_validate(atlas):
         "cp-angle-beta",
         "strong-coupling",
         "missing-solar-neutrinos",
-        "proton-radius"])
+        "proton-radius",
+        "lepton-universality"])
     assert {DAYA, KAMLAND, PROSPECT} <= set(atlas.measurements)
 
 
@@ -131,6 +132,7 @@ MINIMUM = {
     "w-mass": {"main": 20, "first": 8},
     "top-mass": {"main": 35, "early": 9},
     "muon-to-e-gamma": {"main": 15, "others": 14},
+    "lepton-universality": {"rk": 10, "rkstar": 6},
     "rare-kaon-decays": {"charged": 10, "neutral": 13},
     "sterile-neutrinos": {"electron": 12, "appearance": 19, "muon": 11},
     "neutron-lifetime": {"main": 18},
@@ -177,6 +179,26 @@ def test_the_value_axis_names_its_unit(atlas):
         for panel in plot["panels"]:
             if panel["y"]["unit"]:
                 assert panel["y"]["label"].endswith(")"), (slug, panel["id"], panel["y"]["label"])
+
+
+def test_the_electron_muon_ratios_keep_what_was_replaced_and_one_range(atlas):
+    """R(K): each LHCb analysis names the next; the isospin partners replace nothing; other ranges are listed."""
+    def later(slug):
+        record = atlas.measurements[slug]
+        return plots.successor(record, record["points"][0], atlas.measurements)
+
+    chain = ["lhcb-2014", "lhcb-2019", "lhcb-2021", "lhcb-2022"]
+    names = [f"{step}-lepton-universality" for step in chain]
+    assert [later(s) for s in names] == names[1:] + [None]
+    assert later("lhcb-2017-lepton-universality") == names[-1]
+    assert later("belle-2009-lepton-universality") == "belle-2019-k-universality"
+    assert later("lhcb-2021-isospin-universality") is None
+    ratios = [(r["slug"], p) for r in atlas.measurements.values() if r["plot"] == "lepton-universality"
+              for p in r["points"]]
+    assert {p["key"] for _, p in ratios if p.get("draw") is False} == {
+        "rk-low", "rkstar-low", "rk-high", "rkstar-all"}     # over all energies theory expects 0.75 for R(K*), not one
+    assert all(p["why_not"] for _, p in ratios if p.get("draw") is False)
+    assert all(p["definition"] for _, p in ratios)          # each mark says which pair energies it used
 
 
 def test_the_words_of_a_panel_are_true_of_that_panel(atlas):
