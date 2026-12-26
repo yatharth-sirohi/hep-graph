@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import copy
+import math
 import shutil
 import subprocess
 from pathlib import Path
@@ -83,3 +84,27 @@ def test_the_one_chi_square_the_paper_cannot_mean(atlas):
         if published["all"][pdf_set]["chi2"] - without["chi2"] > most + 1:  # printed to whole units
             broken.append(pdf_set)
     assert broken == ["ABMP16"] and published["all"]["ABMP16"]["note"]
+
+
+def chance(chi2: float, ndof: int) -> float:
+    """The chi-square probability in per cent, for the degrees of freedom the paper has."""
+    half = chi2 / 2
+    if ndof == 4:
+        return 100 * math.exp(-half) * (1 + half)
+    tail = math.erfc(math.sqrt(half))
+    return 100 * (tail + (2 * math.sqrt(half / math.pi) * math.exp(-half) if ndof == 3 else 0))
+
+
+def test_printed_probabilities_follow_from_the_printed_chi_squares(atlas):
+    """Within the rounding of both, but for two rows, which say so in their note."""
+    broken = {}
+    for case in atlas.models["combine"]["published"]:
+        for pdf_set, row in case["rows"].items():
+            printed = row["quote"].split()[-1].rstrip("%")
+            half = 0.5 * 10 ** -len(printed.partition(".")[2])
+            step = 0.05 if "." in row["quote"].split()[-2] else 0.5
+            most, least = (chance(max(0, row["chi2"] + d), len(case["experiments"]) - 1) for d in (-step, step))
+            if not least - half <= row["p"] <= most + half:
+                broken[case["id"], pdf_set] = row.get("note", "")
+    assert set(broken) == {("all", "NNPDF3.1"), ("no-lep", "MMHT2014")}
+    assert all("cannot both hold" in note for note in broken.values())

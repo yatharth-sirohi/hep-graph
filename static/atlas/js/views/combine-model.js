@@ -20,13 +20,15 @@
 // combination under all seven sets (acrossSets); each experiment left out in turn (leaveOneOut);
 // the simple average that ignores the correlations (result.simple); the paper's own row and the
 // gap to it (result.published, result.gap) whenever it prints one for the choice; the matrix of
-// correlations. Weights may be negative when correlations are strong: draw them as such.
+// correlations. Every weight stays positive wherever the controls reach (the smallest is 4.7 %).
 //
 // Illustrative, and the page must say so: (1) "Each experiment is one number here; the paper
 // combines its separate fits and channels first." (2) "ATLAS has one correlation with each other
-// experiment here: the mean of the W+ and W- values the paper's figures print." (3) With cw3 set,
-// next to the result: ASSUMPTION ("your assumption, not the published one"). (4) With cw4 on: the
-// paper calls this scaling unlikely to be right for these measurements.
+// experiment here: the mean of the W+ and W- values the paper's figures print." (An approximation:
+// the charges' errors are not fully correlated with each other, so their average correlates more
+// strongly with a third result than the mean says. The paper prints no error per charge.)
+// (3) With cw3 set, next to the result: ASSUMPTION ("your assumption, not the published one").
+// (4) With cw4 on: the paper calls this scaling unlikely to be right for these measurements.
 //
 // Also to be said: the inputs are the study's values, moved to one common model and PDF set, not the
 // experiments' published ones (CDF printed 80433.5; under CT18 the study uses 80432.0).
@@ -37,14 +39,21 @@
 // here, and CMS 2024); the figures give correlations to two decimals.
 //
 // How far from the paper, and why. CT18, all five: 80394.7 against 80394.6 MeV; error 10.9 against
-// 11.5 (the left-out correlated terms would widen it); weights CDF 41, ATLAS 30, LHCb 12, LEP 11,
-// D0 5 % against 41, 28, 13, 12, 5; chi-square 14.6 against 15, probability 0.56 against 0.5 %.
+// 11.5; weights CDF 41, ATLAS 30, LHCb 12, LEP 11, D0 5 % against 41, 28, 13, 12, 5; chi-square 14.6 against 15, probability 0.56 against 0.5 %.
 // Without CDF: 80369.3 against 80369.2 MeV, error 12.9 against 13.3, probability 91 % (the abstract's
 // 91; Table 17 prints 92).
+// The missing error is in the PDF part (7.0 against 7.7; the rest agrees, 8.4 against 8.5), and only
+// where ATLAS meets the Tevatron: without ATLAS, or for the Tevatron alone, every error agrees within
+// 0.1. The one ATLAS-Tevatron correlation is what is too small: the paper's PDF error without LHCb
+// (9.0) needs about 0.34 where the mean of the figure's -0.03 and 0.10 is 0.035, more than either
+// charge; the paper does not print what would settle it. The left-out QED terms (Tables 9 and 10)
+// are not the reason: they add about 0.02 MeV.
 // All seven sets and all eight combinations the paper prints: central values within 1.8 MeV, errors
 // within 0.7 MeV, weights within 3 points, chi-square within 2 (one exception below).
 // One printed chi-square is not reproduced: ABMP16 with all five, 29 against 18.5;
-// the paper's own leave-LEP-out row gives 19 (see that row's `note` in the data).
+// the paper's own leave-LEP-out row gives 19 (see that row's `note` in the data). Two printed
+// probabilities do not follow from the chi-square beside them (a `note` each): NNPDF3.1 with all
+// five, 0.1 % for 23, and MMHT2014 without LEP, 0.7 % for 17. Show the note beside such a row.
 
 import { chi2Prob, combine as simpleAverage, verdict } from './agree-model.js';
 
@@ -215,10 +224,13 @@ export function downloadRows(facts, raw = {}, sources = {}) {
   const unit = facts.unit;
   const rows = [];
   const add = (section, name, more = {}) => rows.push(Object.fromEntries(CSV_HEADER.map((k) => [k, ({ section, name, ...more })[k] ?? ''])));
-  const published = (name, node, more = {}) => {
+  const reference = (node) => {
     const source = sources[node.sources[0]];
+    return source?.reference?.arxiv ? `arXiv:${source.reference.arxiv}` : source?.url;
+  };
+  const published = (name, node, more = {}) => {
     add('published value', name, {
-      source_id: node.sources.join(' '), reference: source?.reference?.arxiv ? `arXiv:${source.reference.arxiv}` : source?.url,
+      source_id: node.sources.join(' '), reference: reference(node),
       locator: node.locator, quote: node.quote, note: node.note, ...more,
     });
   };
@@ -268,7 +280,7 @@ export function downloadRows(facts, raw = {}, sources = {}) {
     for (const id of r.ids) published(`The paper's weight of ${label(id)}, per cent`, found.weights[id], { value: weights[id] });
   }
   for (const rule of facts.rules) {
-    add('method', rule.title, { source_id: rule.sources.join(' '), locator: rule.locator, quote: rule.quote, note: rule.formula });
+    add('method', rule.title, { source_id: rule.sources.join(' '), reference: reference(rule), locator: rule.locator, quote: rule.quote, note: rule.formula });
   }
   return rows;
 }

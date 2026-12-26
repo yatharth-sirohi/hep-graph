@@ -87,6 +87,29 @@ test('every combination the paper prints, under all seven sets', () => {
   assert.equal(rows, 56);
 });
 
+test('the gap in the error is the ATLAS-Tevatron correlation, as the design note says', () => {
+  for (const combination of facts.published) {
+    if (combination.experiments.includes('atlas')) continue;
+    for (const r of A.acrossSets(facts, { experiments: combination.experiments })) near(r.error, r.published.row.error, 0.1, `${combination.id} ${r.inputs.pdfSet}`);
+  }
+  const r = A.evaluate(facts);
+  near(r.pdf, 7.03, 0.01, 'PDF part, against the paper’s 7.7');
+  near(Math.sqrt(r.error ** 2 - r.pdf ** 2), Math.sqrt(11.5 ** 2 - 7.7 ** 2), 0.2, 'the rest of the error');
+});
+
+test('no weight is negative and no error exceeds the best single one, over all the controls', () => {
+  for (let mask = 1; mask < 32; mask += 1) {
+    const experiments = ALL.filter((_, i) => (mask >> i) & 1);
+    for (const rho of [null, -1, 0, 1]) {
+      for (const r of A.acrossSets(facts, { experiments, rho })) {
+        const used = r.entries.filter((e) => e.included);
+        assert.ok(Math.min(...used.map((e) => e.weight)) > 0.04, `${experiments} ${rho}`);
+        assert.ok(r.error <= Math.min(...used.map((e) => e.error)) + 1e-9 && r.pdf <= r.error, `${experiments} ${rho}`);
+      }
+    }
+  }
+});
+
 test('the controls’ ends', () => {
   assert.deepEqual(A.rhoRange(facts, ALL), [-0.5, 1]);
   assert.deepEqual(A.rhoRange(facts, ['cdf', 'atlas', 'lep']), [-1, 1]);
@@ -146,6 +169,9 @@ test('the download rows: inputs, outputs, the covariance, every published value 
     assert.ok(row.source_id && row.quote && row.locator && row.reference === 'arXiv:2308.09417', row.name);
     if (!row.name.startsWith('PDF correlation, ') || row.name.endsWith('D0')) assert.notEqual(row.value, '', row.name);
   }
+  for (const row of of('method')) assert.equal(row.reference, 'arXiv:2308.09417', row.name);
+  const noted = A.downloadRows(facts, { pdfSet: 'NNPDF3.1' }, sources).find((row) => row.name.startsWith("The paper's probability"));
+  assert.match(noted.note, /cannot both hold/);
   const assumed = A.downloadRows(facts, { rho: 0.3 }, sources);
   assert.ok(assumed.some((r) => r.note === 'Your assumption, not the published one'));
   assert.ok(!assumed.some((r) => r.name.startsWith('PDF correlation, ATLAS')));
