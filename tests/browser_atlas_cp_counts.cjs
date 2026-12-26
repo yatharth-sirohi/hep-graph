@@ -220,7 +220,7 @@ const ROUTE = '/atlas/view/cp-counts';
     assert.match(download.suggestedFilename(), /cp/);
     assert.ok(fs.statSync(await download.path()).size > 20000);
     if (shots) await download.saveAs(path.join(shots, 'export.png'));
-    assert.match((await page.evaluate(() => window.__hepAtlasExport.last.footerLines)).join(' '), /Not a simulation.*normal ordering/);
+    assert.match((await page.evaluate(() => window.__hepAtlasExport.last.footerLines)).join(' '), /Not a simulation.*normal ordering.*Cross: counted/);
   });
 
   await record('the list of things to do leads here', async (open) => {

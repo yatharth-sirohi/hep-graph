@@ -473,7 +473,7 @@ export async function mount(ctx) {
     notes: [
       BADGE,
       `\u03b4 = ${phaseText(now.delta)}, ${ORDER_WORDS[now.ordering]}, sin\u00b2\u03b8\u2082\u2083 = ${num(now.sin2Theta23)}, ${num(now.exposure)}\u00d7 the published exposure, ${now.density == null ? 'each paper\u2019s rock density' : `${num(now.density)} g/cm\u00b3`}.`,
-      'Solid: normal ordering; dashed: inverted. Ring: the chosen point.',
+      `Solid: normal ordering; dashed: inverted. Circle, square, diamond, triangle: \u03b4 = \u221290\u00b0, 0\u00b0, 90\u00b0, 180\u00b0. Ring: the chosen point, dotted \u00b1\u221aN.${now.exposure === 1 ? ' Cross: counted. \u00d7: the paper\u2019s prediction.' : ''}`,
     ],
   }));
 
