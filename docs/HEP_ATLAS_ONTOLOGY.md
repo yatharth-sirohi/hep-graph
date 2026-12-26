@@ -992,6 +992,9 @@ and four constants) and `references`, the citation of
 each source id used. `models.py` requires exactly its keys and checks them with
 the layer models' rules for sourced values; NOvA's signal and background must
 add to its best-fit count. It is not a detector model either.
+The page is `/atlas/view/cp-counts`; `cp1`..`cp5` hold the CP phase, the mass
+ordering, sin² θ23, the exposure multiple and the rock density, each only when
+it differs from the opening case.
 
 ## 0. Ground rules
 

@@ -111,6 +111,24 @@ function writeDiscovery(params, view) {
   if (view.lumi != null) params.set('df', String(view.lumi));
   if (view.higgs === false) params.set('dh', '0');
 }
+// ---- CP violation or mass ordering (views/cp-counts.js): `cp1` the CP phase in degrees, `cp2` the
+// mass ordering, `cp3` sin^2 theta23, `cp4` the exposure multiple, `cp5` the rock density. Only
+// what differs from the opening case.
+const onCpCounts = (entity) => entity?.type === 'view' && /^cp-counts\/?$/.test(entity.slug);
+const CP_PARAMS = [['cp1', 'delta'], ['cp2', 'ordering'], ['cp3', 'sin2Theta23'], ['cp4', 'exposure'], ['cp5', 'density']];
+function parseCpCounts(params) {
+  const out = {};
+  for (const [param, key] of CP_PARAMS) {
+    const text = params.get(param);
+    if (text === null) continue;
+    if (key === 'ordering') { if (text === 'no' || text === 'io') out.ordering = text; }
+    else if (/^-?\d{1,3}(\.\d{1,3})?$/.test(text)) out[key] = Number(text);
+  }
+  return Object.keys(out).length ? out : null;
+}
+function writeCpCounts(params, view) {
+  for (const [param, key] of CP_PARAMS) if (view?.[key] != null) params.set(param, String(view[key]));
+}
 // ---- two detectors in one room (views/room.js): `ml` (<detector>/<part>) and `mc` ----
 const onRoom = (entity) => entity?.type === 'view' && /^room(\/|$)/.test(String(entity.slug));
 // ---- room -- end --------------------------------------------------------------
@@ -173,6 +191,7 @@ function parseSearch(search) {
     designView: parseDesign(params),
     seesCase: seesCase(params.get('cs')),
     discovery: parseDiscovery(params),
+    cpCounts: parseCpCounts(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -334,6 +353,7 @@ function buildURL(state) {
   if (onDesign(state.entity)) for (const [k, name] of DESIGN_PARAMS) if (state.designView?.[name] != null) params.set(k, state.designView[name]);
   if (onSees(state.entity) && seesCase(state.seesCase)) params.set('cs', state.seesCase);
   if (onDiscovery(state.entity)) writeDiscovery(params, state.discovery);
+  if (onCpCounts(state.entity)) writeCpCounts(params, state.cpCounts);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -390,6 +410,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onPowers(current.entity)) current.powersPt = null;
   if ('entity' in patch && !('designView' in patch) && previousEntity?.slug !== current.entity?.slug) current.designView = null;
   if (!onDiscovery(current.entity)) current.discovery = null;
+  if (!onCpCounts(current.entity)) current.cpCounts = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   const url = buildURL(current);
@@ -465,7 +486,8 @@ export function patchFromLink(href) {
   if (entity) patch.entity = entity;
   const named = [['y', 'year'], ['t', 'topic'], ['s', 'status'], ['er', 'era'], ['fk', 'facilityKind'],
     ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe'], ['fp', 'fire'], ['pt', 'powersPt'], ['rs', 'rideStop'], ['cs', 'seesCase'], ['dl', 'designView'], ['dp', 'designView'], ['dg', 'designView'],
-    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery']];
+    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery'],
+    ['cp1', 'cpCounts'], ['cp2', 'cpCounts'], ['cp3', 'cpCounts'], ['cp4', 'cpCounts'], ['cp5', 'cpCounts']];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }
