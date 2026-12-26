@@ -12,12 +12,15 @@ edges carry intervals (§7 / A9).
 from __future__ import annotations
 
 import datetime as dt
+import gzip
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
 
-from hepgraph.atlas import schema
+import hepgraph.atlas.build as build_module
+from hepgraph.atlas import load, schema
 from hepgraph.atlas.build import BuildResult, build
 
 FIXTURE = Path(__file__).parent / "fixtures" / "atlas_minimal"
@@ -116,6 +119,36 @@ def test_atlas_json_carries_no_provenance_keys(built: BuildResult) -> None:
     for entity_type in ("facilities", "sites", "accelerators", "beamlines", "experiments",
                         "detectors", "collaborations", "topics"):
         walk(atlas_bundle[entity_type])
+
+
+def test_details_json_and_atlas_json_are_the_whole_records(built: BuildResult) -> None:
+    """What the first screen does not read moves to `details.json`, all of it and nothing else;
+    the page's own merge (loader.js) gives the whole records back."""
+    ctx = build_module._Context(load.load_atlas(FIXTURE), BUILD_DATE)
+    whole = build_module.build_atlas_bundle(ctx, build_module.build_coverage_bundle(ctx)[1])
+    atlas, details = _json(built, "atlas.json"), _json(built, "details.json")
+    records = {entity_id: record for name, table in atlas.items() if name != "maps" and isinstance(table, dict)
+               for entity_id, record in table.items()}
+    assert not [(entity_id, field) for entity_id, record in records.items()
+                for field in schema.DETAIL_FIELDS if field in record]
+    assert set(details) - {"schema"} <= set(records)
+    assert details["experiment:demo"]["key_specs"] and details["experiment:demo"]["summary"]["plain"]
+    script = ("import { mergeDetails } from './static/atlas/js/loader.js'; import fs from 'node:fs';"
+              "const { atlas, details } = JSON.parse(fs.readFileSync(0, 'utf8'));"
+              "process.stdout.write(JSON.stringify(mergeDetails(atlas, details)));")
+    merged = json.loads(subprocess.run(
+        ["node", "--input-type=module", "-e", script], input=json.dumps({"atlas": atlas, "details": details}),
+        capture_output=True, text=True, check=True, cwd=Path(__file__).resolve().parent.parent).stdout)
+    assert merged.pop("version") == built.version
+    assert merged == json.loads(json.dumps(whole))
+
+
+def test_atlas_json_has_room_under_its_limits() -> None:
+    """The real data, as built: one byte over a limit fails everyone's build, so this speaks up a
+    tenth earlier. The next saving is another field in `schema.DETAIL_FIELDS`."""
+    data = (load.GENERATED_DIR / "atlas.json").read_bytes()
+    assert len(data) < 0.9 * schema.ATLAS_JSON_MAX_BYTES
+    assert len(gzip.compress(data, mtime=0)) < 0.9 * schema.ATLAS_JSON_MAX_GZIP_BYTES
 
 
 def test_provenance_json_holds_sourced_fields_by_pointer(built: BuildResult) -> None:

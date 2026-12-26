@@ -149,6 +149,36 @@ export async function getAtlas() {
   return flattenSiteCoordinates(await fetchJSON('atlas.json'));
 }
 
+/** Writes the fields of details.json back onto the records of `atlas`, in place: every holder of
+ * a record (the index, the globe, a view) then has the whole of it. */
+export function mergeDetails(atlas, details) {
+  for (const table of Object.values(atlas)) {
+    if (!table || typeof table !== 'object') continue;
+    for (const [id, record] of Object.entries(table)) {
+      if (Object.hasOwn(details, id)) Object.assign(record, details[id]);
+    }
+  }
+  return atlas;
+}
+
+/** The parts of the records that the first screen does not read (`schema.DETAIL_FIELDS`: the plain
+ * summary, specifications, technology, links and so on). atlas.json does not carry them; this
+ * fetches them once and completes the records. What draws a record, a view or a local map waits
+ * for it first: before then those fields are absent, which must not be read as "not recorded".
+ * The fixtures keep the whole records in atlas.json, and there is nothing to fetch. */
+let detailsMerged = null;
+export function getDetails() {
+  if (!detailsMerged) {
+    detailsMerged = (async () => {
+      if (!(await isBundleListed('details.json'))) return;
+      const [atlas, details] = await Promise.all([getAtlas(), fetchJSON('details.json')]);
+      mergeDetails(atlas, details);
+    })();
+    detailsMerged.catch(() => { detailsMerged = null; }); // the next reader asks again
+  }
+  return detailsMerged;
+}
+
 export async function getInstitutions() {
   const raw = await fetchJSON('institutions.json');
   return raw.institutions || raw;

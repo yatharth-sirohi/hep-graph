@@ -209,7 +209,8 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
 
     let module;
     try {
-      module = await view.load();
+      // With the parts of the records the first screen goes without (loader.js, getDetails).
+      [module] = await Promise.all([view.load(), loader.getDetails()]);
     } catch (error) {
       if (ticket !== serial) return;
       current.failed = true;

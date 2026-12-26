@@ -2374,6 +2374,12 @@ export async function render(route, timelineState = { year: new Date().getFullYe
     return;
   }
   try {
+    // The record's own summary, numbers and links are not in atlas.json (loader.js, getDetails):
+    // nothing here is drawn without them. text.json, which almost every record reads next, sets
+    // off beside them; if it fails, the renderer that awaits it says so.
+    if (INDEX.has(id)) loader.getText().catch(() => {});
+    await loader.getDetails();
+    if (ticket !== renderTicket) return;
     const [frag, addCard, addEntries] = await Promise.all([renderer(id, timelineState), prepareCard(route.type, id, timelineState),
       prepareEntryLinks(route.type, id)]); // entry links
     if (ticket !== renderTicket) return;

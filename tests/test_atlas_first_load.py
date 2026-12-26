@@ -87,7 +87,7 @@ def test_the_lists_were_read_from_the_browser_test() -> None:
     assert {'registry.js', 'host.js', 'plot-rows.js', 'model-rows.js'} <= VIEW_MODULES
     assert len(LATER) >= 12
     assert any(pattern.search('/atlas/vendor/three/three.module.min.js') for pattern in LATER)
-    for bundle in ('search.json', 'results.json', 'documents.json', 'provenance.json'):
+    for bundle in ('search.json', 'results.json', 'documents.json', 'provenance.json', 'details.json'):
         assert any(pattern.search(f'/atlas/generated/{bundle}') for pattern in LATER), bundle
     assert any(pattern.search('/atlas/js/fallback.js') for pattern in LATER)
     assert any(pattern.search('/atlas/vendor/fonts/stix-two-math-subset.woff2') for pattern in LATER)

@@ -884,7 +884,8 @@ async function main() {
       if (!localmap) {
         let module = null;
         try {
-          module = await import('./localmap.js');
+          // With the parts of the records its cards show (loader.js, getDetails).
+          [module] = await Promise.all([import('./localmap.js'), loader.getDetails()]);
         } catch (error) {
           window.console.error(error);
         }

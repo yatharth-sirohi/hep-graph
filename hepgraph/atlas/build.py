@@ -571,27 +571,44 @@ class _Context:
 # Bundles
 # ---------------------------------------------------------------------------
 
-def build_atlas_bundle(ctx: _Context, coverage_flags: dict[str, dict]) -> tuple[dict, dict[str, int]]:
-    """`atlas.json`: one key per entity type, each an object keyed by id."""
+def build_atlas_bundle(ctx: _Context, coverage_flags: dict[str, dict]) -> dict:
+    """The whole records: one key per entity type, each an object keyed by id.
+
+    `split_details` makes `atlas.json` and `details.json` of them."""
     bundle: dict[str, Any] = {
         'schema': schema.SCHEMA_TAG,
         'build_date': ctx.build_date,
     }
-    sizes: dict[str, int] = {}
     for entity_type in ATLAS_TYPES:
         plural = schema.ENTITY_DIRS[entity_type]
         table: dict[str, dict] = {}
         for entity_id in sorted(ctx.atlas.by_type(entity_type)):
             table[entity_id] = _atlas_record(ctx, entity_type, entity_id, coverage_flags)
         bundle[plural] = table
-        sizes[plural] = len(_bundle_text(table).encode('utf-8'))
     # A25: the maps table is built from its own shape (contract §3), not by
     # stripping a record, so it is not one of ATLAS_TYPES.  It is emitted even
     # when it is empty, so the browser can rely on the key existing.
-    maps = build_maps_table(ctx)
-    bundle['maps'] = maps
-    sizes['maps'] = len(_bundle_text(maps).encode('utf-8'))
-    return bundle, sizes
+    bundle['maps'] = build_maps_table(ctx)
+    return bundle
+
+
+def split_details(atlas_bundle: dict) -> tuple[dict, dict[str, int]]:
+    """Take `schema.DETAIL_FIELDS` out of the records of `atlas_bundle` (in place).
+
+    Returns `details.json`, `{entity_id: {field: value}}`, and the size of each table that is
+    left.  The two together are the whole record: the page writes the fields back unchanged.
+    """
+    details: dict[str, Any] = {'schema': schema.SCHEMA_TAG}
+    sizes: dict[str, int] = {}
+    for entity_type in ATLAS_TYPES:
+        plural = schema.ENTITY_DIRS[entity_type]
+        for entity_id, record in atlas_bundle[plural].items():
+            moved = {name: record.pop(name) for name in schema.DETAIL_FIELDS if name in record}
+            if moved:
+                details[entity_id] = moved
+        sizes[plural] = len(_bundle_text(atlas_bundle[plural]).encode('utf-8'))
+    sizes['maps'] = len(_bundle_text(atlas_bundle['maps']).encode('utf-8'))
+    return details, sizes
 
 
 def _atlas_record(ctx: _Context, entity_type: str, entity_id: str,
@@ -1834,7 +1851,7 @@ def build(data_dir: Path | str | None = None, out_dir: Path | str | None = None,
 
     ctx = _Context(atlas, build_day)
     coverage_bundle, coverage_flags = build_coverage_bundle(ctx)
-    atlas_bundle, sizes = build_atlas_bundle(ctx, coverage_flags)
+    atlas_bundle = build_atlas_bundle(ctx, coverage_flags)
     atlas_bundle['version'] = ''        # filled in below, once the version is known
 
     files: dict[str, Any] = {
@@ -1877,6 +1894,8 @@ def build(data_dir: Path | str | None = None, out_dir: Path | str | None = None,
         {'result': files['results.json'], 'document': files['documents.json'],
          'institution': files['institutions.json']},
         tours_bundle, model_bundles, plot_bundles)
+    # Last, once every reader of whole records above is done.
+    files['details.json'], sizes = split_details(atlas_bundle)
 
     # `atlas.json` repeats the data version, so the version must be computed
     # from the bundle text with the field blanked, then written back.
