@@ -541,8 +541,8 @@ the server sends it, it is 26 per cent of the whole first screen. The first-load
 cut it and left both for a decision: a first-screen slice would save about 330 kB, moving only the prose and
 the text specs about 184 kB (`docs/HEP_ATLAS_ARCHITECTURE.md`, "What the first screen downloads"). Either
 changes the loader, every reader of a record and the bundle contract.
-Update, 25 December, after the last wave: 2,726,806 bytes (91%) and 477,857 compressed as the build measures it
-(96% of the limit; 489,070 at the level the server uses). One more wave of records of this size crosses the
+Update, 25 December, after the last wave: 2,741,212 bytes (91%) and 480,251 compressed as the build measures it
+(96% of the limit; 491,496 at the level the server uses). One more wave of records of this size crosses the
 limit: do the move before it. Experiments are 37% of the compressed file, detectors 28%, collaborations 12%.
 Size M. Helps: maintainer, newcomer. State: open; measured, not started. **Next in line.**
 
@@ -893,7 +893,7 @@ limits, dates, sentences and hedges (`wp/RD1`, `wp/RD2`); link and quote checker
 - **A.30 The container recipe installs no database driver** (`Dockerfile`). Evidence: hepgraph-map 9. S. Maintainer.
 - **A.31 The front end carries warm-up code for the removed live mode** (`static/app.js` 207-265). Evidence: hepgraph-map 10. S.
   Maintainer.
-- **A.32 Most source records were never link-checked** (3,485 of 5,252). Evidence: stale-sources 8 (extends 1.23). M. Maintainer.
+- **A.32 Most source records were never link-checked** (3,573 of 5,411). Evidence: stale-sources 8 (extends 1.23). M. Maintainer.
 - **A.33 Failed links without an archived copy** (16 before `wp/RS1` added six), and no record has a content hash. Evidence:
   stale-sources 10. S. Maintainer.
 - **A.34 Quotes from ADONE and CDHS rest on archived copies our tools cannot open.** Evidence: stale-sources 11. S. Maintainer.

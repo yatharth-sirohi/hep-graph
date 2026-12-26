@@ -380,7 +380,7 @@ Not provided this run. Regenerate with `--pytest-log <(pytest -q)` or `--junit-x
 
 ### 8.6 Browser test results
 
-No `*.json` result files found under `/tmp/claude-0/s/215455800651/scratchpad/walkin/wt/I5/test-results/atlas`. Run `node tests/browser_atlas.cjs` (and again with `HEP_ATLAS_DATA=generated`) first.
+No `*.json` result files found under `test-results/atlas`. Run `node tests/browser_atlas.cjs` (and again with `HEP_ATLAS_DATA=generated`) first.
 
 ### 8.7 Manual / human-verified fields
 
