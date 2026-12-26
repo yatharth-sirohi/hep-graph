@@ -5,7 +5,7 @@
       "confidence": "verified",
       "dimension": "neutrino_flux",
       "display": "1.76 +0.06 −0.05 (stat) ±0.09 (syst)",
-      "locator": "arXiv:nucl-ex/0204008, page 2, fluxes measured with each reaction (assuming the standard 8B shape, T_eff above 5 MeV)",
+      "locator": "arXiv:nucl-ex/0204008, page 4, fluxes measured with each reaction (assuming the standard 8B shape, T_eff above 5 MeV)",
       "note": "",
       "quote": "+0.09 1.76+0.06 −0.05 (stat.)−0.09 (syst.)",
       "sources": [
@@ -51,7 +51,7 @@
       "confidence": "verified",
       "dimension": "neutrino_flux",
       "display": "2.39 +0.24 −0.23 (stat) ±0.12 (syst)",
-      "locator": "arXiv:nucl-ex/0204008, page 2, fluxes measured with each reaction (assuming the standard 8B shape, T_eff above 5 MeV)",
+      "locator": "arXiv:nucl-ex/0204008, page 4, fluxes measured with each reaction (assuming the standard 8B shape, T_eff above 5 MeV)",
       "note": "",
       "quote": "+0.12 2.39+0.24 −0.23 (stat.)−0.12 (syst.)",
       "sources": [
@@ -74,8 +74,8 @@
       "confidence": "verified",
       "dimension": "ratio",
       "display": "0.154",
-      "locator": "arXiv:nucl-ex/0106015, Figure 3",
-      "note": "The 2001 Letter's own combination of its reactions; the 2002 Letter prints no ratio. It was set for that Letter's higher energy threshold (T_eff above 6.75 MeV).",
+      "locator": "arXiv:nucl-ex/0106015, page 5, Figure 3, printed for Super-Kamiokande's elastic-scattering flux (superscript SK)",
+      "note": "The 2001 Letter prints it for Super-Kamiokande's elastic-scattering flux, combined there with SNO's charged-current flux above 6.75 MeV. The 2002 Letter prints no ratio for its own 5 MeV threshold; using 0.154 there is an approximation of this tool.",
       "quote": "φES = φ(νe) + 0.154 φ(νµτ)",
       "sources": [
         "src:sno-2001-cc-evidence"
@@ -90,8 +90,8 @@
       "dimension": "ratio",
       "display": "0.156",
       "locator": "arXiv:1109.0763, section III.1",
-      "note": "Comparison only; the same paper adds that the ratio is not constant with neutrino energy.",
-      "quote": "we approximated the νµ and ντ crosssection by 0.156 times the νe cross-section",
+      "note": "Comparison only: the value of SNO's previous analysis (2010), which this paper recalls; it adds that the ratio is not constant with neutrino energy.",
+      "quote": "we approximated the νµ and ντ cross-section by 0.156 times the νe cross-section",
       "sources": [
         "src:plots-sno-2011"
       ],
@@ -104,7 +104,7 @@
       "confidence": "verified",
       "dimension": "neutrino_flux",
       "display": "5.09 +0.44 −0.43 (stat) +0.46 −0.43 (syst)",
-      "locator": "arXiv:nucl-ex/0204008, page 2, fluxes measured with each reaction (assuming the standard 8B shape, T_eff above 5 MeV)",
+      "locator": "arXiv:nucl-ex/0204008, page 4, fluxes measured with each reaction (assuming the standard 8B shape, T_eff above 5 MeV)",
       "note": "",
       "quote": "+0.46 5.09+0.44 −0.43 (stat.)−0.43 (syst.)",
       "sources": [
@@ -131,7 +131,7 @@
         0.66,
         0.64
       ],
-      "locator": "arXiv:nucl-ex/0204008, page 4, statistical and systematic uncertainties combined",
+      "locator": "arXiv:nucl-ex/0204008, page 5, statistical and systematic uncertainties combined",
       "note": "",
       "quote": "φµτ is 3.41+0.66 −0.64 , which is 5.3σ above zero",
       "sources": [
@@ -165,7 +165,7 @@
         1.01,
         0.81
       ],
-      "locator": "arXiv:nucl-ex/0204008, page 4, solar model of Bahcall, Pinsonneault and Basu",
+      "locator": "arXiv:nucl-ex/0204008, page 5, solar model of Bahcall, Pinsonneault and Basu",
       "note": "",
       "quote": "the standard solar model prediction [11] for 8 B, φSSM = 5.05+1.01 −0.81",
       "sources": [
@@ -226,7 +226,7 @@
   "formulae": {
     "correlations": {
       "confidence": "verified",
-      "locator": "arXiv:nucl-ex/0204008, Table II caption",
+      "locator": "arXiv:nucl-ex/0204008, page 4, Table II caption",
       "note": "",
       "quote": "† denotes CC vs NC anti-correlation.",
       "sources": [
@@ -246,9 +246,9 @@
     },
     "electron_cross_sections": {
       "confidence": "verified",
-      "locator": "arXiv:nucl-ex/0204008, page 2, below the three fluxes",
+      "locator": "arXiv:nucl-ex/0204008, pages 4 to 5, below the three fluxes",
       "note": "",
-      "quote": "Electron neutrino cross sections are used to calculate all",
+      "quote": "Electron neutrino cross sections are used to calculate all fluxes.",
       "sources": [
         "src:sno-2002-nc-evidence"
       ],

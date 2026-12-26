@@ -38,14 +38,17 @@
 // What this leaves out: the correlations between the three extracted fluxes (the paper notes
 // anti-correlated CC and NC systematics and prints no matrix); the asymmetry of the errors; the
 // shape of the 8B spectrum, assumed undistorted (the paper also fits NC with a free shape); the
-// energy dependence of r (it is one number here, taken from the 2001 Letter at a 6.75 MeV
-// threshold, while the 2002 fluxes use 5 MeV); sterile neutrinos; why the type changes (the mixing
-// angle and the matter effect).
+// energy dependence of r (it is one number here, which the 2001 Letter prints for
+// Super-Kamiokande's elastic-scattering flux; the 2002 Letter prints none for its own 5 MeV
+// threshold, and r between 0.150 and 0.156 moves phi_mt by less than 0.01);
+// sterile neutrinos; why the type changes (the mixing angle and the matter effect).
 //
 // How far from the paper: the fit of the three printed fluxes gives phi_e 1.773 (paper 1.76, 0.7 %)
 // and phi_mt 3.40 (paper 3.41, 0.3 %), and phi_mt stands 5.6 standard deviations above zero (paper
 // 5.3).  The paper gets phi_e and phi_mt by changing variables in its own signal fit, which carries
-// the correlations; with them left out here the error on phi_mt comes out 0.61 against 0.66.
+// the correlations; with them left out here the error on phi_mt comes out 0.61 against +0.66 -0.64.
+// The sign is right: an anti-correlation of CC and NC widens that error.  Putting one of -0.2 into
+// this fit by hand (a trial, not a published number) gives 0.64 and 5.3; the paper's own is unknown.
 
 export const REACTIONS = ['cc', 'es', 'nc'];
 export const REACTION_NAMES = { cc: 'charged current', es: 'elastic scattering', nc: 'neutral current' };
@@ -211,7 +214,7 @@ const PUBLISHED_NAMES = {
   electron_flux: 'published electron-type flux', other_flux: 'published mu- and tau-type flux',
   significance: 'published significance of the mu- and tau-type flux', ssm_flux: 'solar model flux',
   es_ratio: 'elastic scattering of mu and tau type relative to electron type',
-  es_ratio_2011: 'the same ratio as SNO used before 2011 (comparison only)',
+  es_ratio_2011: 'the same ratio in the previous SNO analysis, recalled in 2011 (comparison only)',
   total_2011: 'SNO 2011 total flux', survival_2011: 'SNO 2011 day survival probability at 10 MeV',
 };
 

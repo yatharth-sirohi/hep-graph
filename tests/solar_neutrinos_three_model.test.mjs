@@ -38,6 +38,10 @@ test('the three printed fluxes give back the two published ones', () => {
   near(f.electron, 1.773, 0.001, 'hand-worked electron type');
   near(f.other, 3.398, 0.001, 'hand-worked mu and tau type');
   near(f.otherError, 0.608, 0.001, 'hand-worked error');
+  near(f.electronError, 0.1006, 0.0002, 'sqrt(2.923 / 288.8)');
+  near(f.total, 5.171, 0.001, 'total');
+  near(f.totalError, 0.5885, 0.001, 'sqrt((106.68 + 2.923 - 2 x 4.793) / 288.8)');
+  near(f.share, 34.29, 0.02, '100 x 1.773 / 5.171');
   // Published 5.3; 0.4 allows for the correlations the paper does not print (error 0.61 here, 0.66 there).
   near(f.sigma, data.facts.significance.value, 0.4, 'significance');
   near(f.sigma, 5.59, 0.01, 'hand-worked significance');
@@ -50,6 +54,18 @@ test('the measured errors are those of the paper', () => {
   near(M.measured(data.facts.cc).sigma, 0.10556, 1e-4, 'CC');
   near(M.measured(data.facts.es).sigma, 0.26387, 1e-4, 'ES');
   near(M.measured(data.facts.nc).sigma, 0.62233, 1e-4, 'NC');
+});
+
+test('the pulls and chi-squared of a point', () => {
+  // The solar model with no change of type: (5.05 - 1.76) / .10556, (5.05 - 2.39) / .26387, (5.05 - 5.09) / .62233.
+  const c = M.compare(data, M.predict(data, 5.05, 100));
+  [31.167, 10.081, -0.0643].forEach((pull, i) => near(c.rows[i].pull, pull, 0.003, c.rows[i].key));
+  near(c.chi2, 1073.0, 0.3, 'sum of the squares');
+  near(M.compare(data, M.predict(data, 5.05, 100), ['nc']).chi2, 0.00413, 1e-4, 'only the counted ones');
+  // NC 6.00 is (6.00 - 5.09) / .62233 = 1.46 away: outside a band of one standard deviation.
+  const near2 = M.compare(data, M.predict(data, 6, 29.3));
+  assert.deepEqual(near2.rows.map((r) => r.inBand), [true, true, false]);
+  assert.equal(near2.crosses, false);
 });
 
 test('with every neutrino still electron type the three fluxes are equal', () => {
