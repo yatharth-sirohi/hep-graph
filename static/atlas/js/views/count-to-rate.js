@@ -345,8 +345,10 @@ export async function mount(ctx) {
     const z = out.significance.z;
     const zText = (value) => (value === null ? 'no finite number' : `${value.toFixed(1)}\u03c3`);
     const p = out.significance.p;
-    sig.replaceChildren('If there were no signal, ', String(now.observed), ' or more events would come up with probability ',
-      h('span', { class: 'cr-num' }, p === 0 ? '0' : p < 0.001 ? `${(p / 10 ** Math.floor(Math.log10(p))).toFixed(1)} \u00d7 ${tenTo(Math.floor(Math.log10(p)))}` : num(p, 2)), ': a significance of ',
+    // No more events than the background expects: there is no excess to give a significance.
+    if (now.observed <= now.background) sig.replaceChildren(`${now.observed} seen, no more than the ${num(now.background, 4)} expected from background: there is no excess, so no significance to quote.`);
+    else sig.replaceChildren('If there were no signal, ', String(now.observed), ' or more events would come up with probability ',
+      h('span', { class: 'cr-num' }, p === 0 ? '0' : p < 0.001 ? `${(p / 10 ** Math.floor(Math.log10(p))).toFixed(1)}\u00a0\u00d7\u00a0${tenTo(Math.floor(Math.log10(p)))}` : num(p, 2)), ': a significance of ',
       h('strong', {}, zText(z)), now.sigma > 0 ? ` (${zText(out.countingSignificance.z)} if the background were known exactly)` : '',
       row.published.significance ? `. The paper, with its nine categories, quotes ${row.published.significance.value}\u03c3 for its own inputs.` : '.');
 

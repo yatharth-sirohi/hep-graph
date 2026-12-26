@@ -99,6 +99,7 @@ const ROUTE = '/atlas/view/count-to-rate';
     assert.match(await text(page, '#cr-published'), /< 2\.2 \u00d7 10\u207b\u2079, 90% CL.*KOTO/);
     assert.match(await text(page, '#cr-simpler'), /this page does not/);
     assert.match(await text(page, '#cr-table-note'), /falls as the background grows/);
+    assert.match(await text(page, '#cr-significance'), /no excess, so no significance/);
     assert.equal(await page.locator('#cr-svg-plot .cr-yoursdot').count(), 0);
     await shot(page, 'koto');
     await page.locator('.cr-lower').evaluate((el) => el.scrollIntoView());
@@ -201,7 +202,7 @@ const ROUTE = '/atlas/view/count-to-rate';
       assert.deepEqual(small, []);
       const name = q ? 'phone-koto' : 'phone';
       await shot(page, name);
-      for (const [i, part] of ['.cr-controls', '.cr-figures', '.cr-table', '.cr-lower', '.cr-readings', '.cr-actions'].entries()) {
+      for (const [i, part] of ['.cr-controls', '.cr-figures', '#cr-table', '.cr-lower', '.cr-readings', '.cr-actions'].entries()) {
         await page.locator(part).evaluate((el) => el.scrollIntoView());
         await shot(page, `${name}-${i + 1}`);
       }
