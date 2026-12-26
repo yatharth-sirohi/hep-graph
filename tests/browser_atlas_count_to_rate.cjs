@@ -148,6 +148,21 @@ const ROUTE = '/atlas/view/count-to-rate';
     await waitQuery(page, 'cr1=koto');
   });
 
+  await record('words typed in one box outlive the sums of the box before', async (open) => {
+    const page = await open();
+    await page.evaluate(() => {
+      const [first, next] = ['#cr-observed-box', '#cr-background'].map((id) => document.querySelector(id));
+      first.value = '99';
+      first.dispatchEvent(new Event('change'));
+      next.focus();
+      next.value = '1';
+    });
+    await waitQuery(page, 'cr2=60');
+    await settled(page);
+    assert.equal(await value(page, '#cr-background'), '1');
+    assert.equal(await value(page, '#cr-observed-box'), '60');
+  });
+
   await record('the cautions come where the sum stops being a good guide', async (open) => {
     const few = await open('?cr2=1&cr3=0.5,0&cr5=likelihood,0.9');
     assert.equal(await few.locator('[data-caution="likelihood-few"]').count(), 1);

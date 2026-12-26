@@ -90,7 +90,7 @@ export async function mount(ctx) {
   let timer = 0;
   let addressTimer = 0;
   let destroyed = false;
-  let committed = false;
+  let committed = null; // the box just committed
   let plotBundle = null;
   let plotWanted = null;
 
@@ -128,13 +128,13 @@ export async function mount(ctx) {
   const typed = (box) => (box.value.trim() === '' ? NaN : Number(box.value));
   caseSelect.addEventListener('change', () => change(defaults(data, caseSelect.value), true));
   obsRange.addEventListener('input', () => change({ observed: Number(obsRange.value) }));
-  obsBox.addEventListener('change', () => change({ observed: typed(obsBox) }, true));
-  bBox.addEventListener('change', () => change({ background: typed(bBox) }, true));
-  sigmaBox.addEventListener('change', () => change({ sigma: typed(sigmaBox) }, true));
+  obsBox.addEventListener('change', () => change({ observed: typed(obsBox) }, true, obsBox));
+  bBox.addEventListener('change', () => change({ background: typed(bBox) }, true, bBox));
+  sigmaBox.addEventListener('change', () => change({ sigma: typed(sigmaBox) }, true, sigmaBox));
   sesRange.addEventListener('input', () => change({ ses: fromStep(Number(sesRange.value)) }));
-  sesBox.addEventListener('change', () => change({ ses: typed(sesBox) }, true));
+  sesBox.addEventListener('change', () => change({ ses: typed(sesBox) }, true, sesBox));
   methodSelect.addEventListener('change', () => change({ method: methodSelect.value }, true));
-  clBox.addEventListener('change', () => change({ cl: typed(clBox) / 100 }, true));
+  clBox.addEventListener('change', () => change({ cl: typed(clBox) / 100 }, true, clBox));
   const reset = button('cr-reset', 'Published case', () => change(defaults(data, now.case), true));
 
   const controls = h('fieldset', { class: 'cr-controls' }, [
@@ -405,7 +405,7 @@ export async function mount(ctx) {
     caseSelect.value = now.case;
     obsRange.value = String(now.observed);
     obsRange.setAttribute('aria-valuetext', `${now.observed} events`);
-    const show = (box, value) => { if (committed || document.activeElement !== box) box.value = value; };
+    const show = (box, value) => { if (committed === box || document.activeElement !== box) box.value = value; };
     show(obsBox, String(now.observed));
     show(bBox, num(now.background, 6));
     show(sigmaBox, num(now.sigma, 6));
@@ -414,7 +414,7 @@ export async function mount(ctx) {
     sesRange.value = String(toStep(now.ses));
     sesRange.setAttribute('aria-valuetext', `${num(now.ses)} per event`);
     methodSelect.value = now.method;
-    committed = false;
+    committed = null;
     echo();
     root.dataset.state = 'ready';
     host.exportChanged();
@@ -427,7 +427,7 @@ export async function mount(ctx) {
     sesOut.textContent = `${num(now.ses / 10 ** e)} \u00d7 ${tenTo(e)}`;
   }
 
-  function change(patch, atOnce = false) {
+  function change(patch, atOnce = false, box = null) {
     const next = { ...now, ...patch };
     now = inputsFrom(data, allKeys(next));
     view = addressOf(data, now);
@@ -437,7 +437,7 @@ export async function mount(ctx) {
     window.clearTimeout(timer);
     timer = window.setTimeout(() => {
       if (destroyed) return;
-      committed = atOnce; // a box just committed takes the held value, focused or not
+      committed = box; // it takes the held value, focused or not; a box being typed in is left alone
       draw();
       host.announce(`${now.observed} events: ${out.headline.kind === 'measurement' ? '' : 'upper limit '}${resultText(out.headline, now.ses)}.`);
     }, atOnce ? 30 : 200);
