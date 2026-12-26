@@ -217,7 +217,10 @@ const ROUTE = '/atlas/view/neutron-edm';
     const page = await open('', { ...DESKTOP, reducedMotion: 'reduce' });
     await page.locator('#ed-time').focus();
     await page.keyboard.press('ArrowRight');
-    assert.equal(await page.evaluate(() => document.querySelector('.ed-page').getAnimations({ subtree: true }).length), 0);
+    // The site's own reduced duration is 0.01 ms (atlas.css --dur): a button's border may be caught at it. 160 ms may not.
+    // endTime counts the delay and every repeat, so a short animation that loops still counts as motion.
+    assert.deepEqual(await page.evaluate(() => document.querySelector('.ed-page').getAnimations({ subtree: true })
+      .filter((a) => a.effect.getComputedTiming().endTime > 1).map((a) => a.effect.target.id || a.effect.target.className)), []);
   });
 
   await record('accessibility: axe in both themes and on the phone', async (open) => {
