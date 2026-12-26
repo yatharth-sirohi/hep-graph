@@ -54,8 +54,9 @@ def test_every_query_finds_its_page_in_the_first_three_except_the_known_misses(s
 
 
 def test_most_queries_open_the_right_page_on_enter(score: dict) -> None:
-    # Enter opens the first row. 184 of 214 when written (130 before); a ranking change may trade a few.
-    assert score["first"] / score["total"] >= 0.8
+    # Enter opens the first row: 245 of 292. It fell to 238 when new activities took bare words ("neutrino
+    # mass", "luminosity") as search words of their own; a ranking change may trade one or two.
+    assert score["first"] / score["total"] >= 0.83
 
 
 # The forgiving rules one by one, on made-up entries, so that a broken rule is named.
