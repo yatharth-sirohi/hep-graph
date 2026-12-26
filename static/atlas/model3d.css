@@ -96,7 +96,7 @@
 .fp-energy input { min-height: 44px; }
 .fp-detector { display: flex; flex-direction: column; gap: 2px; }
 .fp-detector label { color: var(--muted); font-size: var(--text-sm); }
-.fp-detector select { min-height: 44px; max-width: 100%; }
+.fp-detector select { min-height: 44px; max-width: 100%; padding: 0 8px; background: var(--panel); color: var(--white); border: 1px solid var(--line-strong); border-radius: var(--radius); font: inherit; }
 .fp-buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .fp-fire { min-width: 120px; font-weight: 600; border-color: var(--teal); }
 .fp-latest { min-height: 3.5em; margin-top: var(--space-3); }

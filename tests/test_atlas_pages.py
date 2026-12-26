@@ -223,7 +223,7 @@ def test_every_model_page_says_its_size_and_only_what_can_be_done_there():
         assert row['size_text'].lower() in text.lower(), (slug, text)
         # a filled outline has no inside: its page has neither button
         assert ('walk into it' in text) is not bool(row.get('solid_outline')), (slug, text)
-    assert 'cut it open' not in listed['view/model/aleph'][1] + listed['view/model/veritas'][1]
+    assert 'cut it open' not in listed['view/model/opal'][1] + listed['view/model/veritas'][1]
     assert 'cut it open and walk into it' in listed['view/model/cms'][1]
     assert listed['view/models'][1].startswith(f'{len(index)} detectors ')
 
