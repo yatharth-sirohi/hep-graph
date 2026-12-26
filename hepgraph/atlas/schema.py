@@ -2103,9 +2103,9 @@ LONG_TEXT_FIELDS: dict[str, tuple[str, ...]] = {
 
 # Fields of the records in atlas.json that nothing on the first screen reads: the plain summary,
 # the numbers and words of a record's own panel, its outside links. They travel in details.json,
-# which the page fetches with the first record, view or map and writes back onto the records
-# (static/atlas/js/loader.js, getDetails). A field the globe, the timeline, the filters or the
-# search reads before then must not be listed here: tests/browser_atlas_first_load.cjs says so.
+# which the page fetches with the first record, view, map or search and writes back onto the
+# records (static/atlas/js/loader.js, getDetails). A field the globe, the timeline, the filters
+# or a list reads must not be listed here: tests/browser_atlas_first_load.cjs says so.
 DETAIL_FIELDS: tuple[str, ...] = (
     'energy_regime', 'external', 'key_specs', 'links', 'observables', 'operator_text',
     'specs', 'subsystems', 'summary', 'technology',

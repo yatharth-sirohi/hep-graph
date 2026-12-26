@@ -8,7 +8,7 @@ const playwright = require("playwright");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { openMenu, clickMenu, clickMode, openStart, openStartMore, openSection, openSections, openMapSections } = require("./browser_support/atlas_shell.cjs");
+const { openMenu, clickMenu, clickMode, openStart, openStartMore, openSection, openSections, openMapSections, wholeAtlas } = require("./browser_support/atlas_shell.cjs");
 
 const BROWSER_NAME = (process.env.HEP_BROWSER || "chromium").toLowerCase();
 const ENGINES = { chromium: playwright.chromium, firefox: playwright.firefox, webkit: playwright.webkit };
@@ -758,7 +758,7 @@ async function openResultsControls(page) {
     await page.goto(`${base}/atlas${dataTree}#/experiment/dune`);
     await page.locator("#detail-panel h2").waitFor();
     const panelText = await page.locator("#detail-panel").innerText();
-    // The real bundle puts summary.plain on the atlas.json record itself;
+    // The real bundle puts summary.plain in details.json;
     // the fixtures instead put it in text.json. Whichever tree is live, one
     // of those exists for DUNE, so the placeholder must never show.
     assert.doesNotMatch(panelText, /No plain-language summary yet/);
@@ -1518,7 +1518,8 @@ async function openResultsControls(page) {
   // is gone and the sheet is what prints (and, in Chromium, it is one page).
   {
     const exportTree = `${base}/atlas/${dataTree ? "fixtures" : "generated"}/`;
-    const exportAtlas = await (await fetch(`${exportTree}atlas.json`)).json();
+    const exportAtlas = wholeAtlas(await (await fetch(`${exportTree}atlas.json`)).json(),
+      dataTree ? null : await (await fetch(`${exportTree}details.json`)).json());
     const exportMaps = Object.entries(exportAtlas.maps || {}).filter(([, m]) => m.facility_id);
     const sheetFacility = Object.values(exportAtlas.facilities || {})
       .filter((f) => f.map_id && exportAtlas.maps && exportAtlas.maps[f.map_id])
@@ -3836,7 +3837,8 @@ async function openResultsControls(page) {
   // fixture tree the check is that each says so instead of drawing an empty chart. The expected counts below
   // are worked out here from atlas.json, by rules written out afresh, not by importing the views' own code.
   const generated = process.env.HEP_ATLAS_DATA === "generated";
-  const loadAtlas = async (p) => (await p.request.get(`${base}/atlas/generated/atlas.json`)).json();
+  const loadAtlas = async (p) => wholeAtlas(...await Promise.all(["atlas", "details"]
+    .map(async (name) => (await p.request.get(`${base}/atlas/generated/${name}.json`)).json())));
   const startOf = (iv) => {
     const d = typeof iv.start === "string" ? iv.start : (iv.start && !iv.start.planned ? iv.start.date : null);
     return d && /^\d{4}/.test(d) ? Number(d.slice(0, 4)) : null;

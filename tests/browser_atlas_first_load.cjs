@@ -221,8 +221,8 @@ const FAILED = "This part could not be loaded. Check the connection and try agai
 
   await record("the parts of a record: nothing reads one before details.json is there", async () => {
     assert.ok(DETAIL_FIELDS.length >= 10 && DETAIL_FIELDS.includes("summary"), `${DETAIL_FIELDS}`);
-    // Everything that needs no record: the lists, the filters, the years, the search box. The file is
-    // not even asked for.
+    // The lists, the filters and the years need none of it: the file is not even asked for. The
+    // search does (which machines and detectors the views' own rows name), and waits for it.
     const { context, page, errors } = await fresh(null);
     await watchEarlyReads(context);
     let asked = 0;
@@ -235,10 +235,12 @@ const FAILED = "This part could not be loaded. Check the connection and try agai
       await page.waitForFunction(() => !document.querySelector("#mode-panel .loading-note"));
     }
     await page.evaluate(() => import("/atlas/js/state.js").then((state) => state.navigate({ mode: null, year: 2012 })));
-    await page.locator("#atlas-search").fill("neutrino mine");
-    await page.locator(".search-result").first().waitFor();
-    assert.deepEqual(await page.evaluate(() => window.__early.slice(0, 5)), []);
+    await page.locator("#timeline-bar").waitFor();
     assert.equal(asked, 0, "none of it needs details.json");
+    await page.locator("#atlas-search").fill("energy frontier");
+    await page.locator(".search-result", { hasText: "frontier" }).first().waitFor();
+    assert.deepEqual(await page.evaluate(() => window.__early.slice(0, 5)), []);
+    assert.equal(asked, 1);
     assert.deepEqual(errors, []);
     await context.close();
 

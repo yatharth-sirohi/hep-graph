@@ -438,8 +438,10 @@ async function main() {
     inputEl: els.searchInput,
     listEl: els.searchResults,
     load: async () => {
-      // The words the search knows beyond those rows, and the glossary it defines from.
-      const beyond = Promise.all([import('./searchwords.js'), loader.getGlossary().catch(() => ({ terms: [] }))]);
+      // The words the search knows beyond those rows, the glossary it defines from, and the
+      // specifications by which the views' own rows below are chosen and worded.
+      const beyond = Promise.all([import('./searchwords.js'), loader.getGlossary().catch(() => ({ terms: [] })),
+        loader.getDetails()]);
       const [rows, results] = await Promise.all([loader.getSearchEntries(), loader.getResults()]);
       const [words, glossary] = await beyond;
       const { entries, hints } = words.searchData({

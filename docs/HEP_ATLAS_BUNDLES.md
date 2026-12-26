@@ -174,7 +174,8 @@ Loaded first.  One key per entity type, each an object keyed by id.
 
 `institutions`, `results`, `documents`, `sources` and people are **not** in
 `atlas.json`; they have their own bundles.  Long text is not here either
-(see `text.json`); `summary.plain` stays.
+(see `text.json`), nor are the fields that nothing on the first screen reads
+(see `details.json`).
 
 A record, using `experiment:demo` (abridged, real fixture output):
 
@@ -184,7 +185,6 @@ A record, using `experiment:demo` (abridged, real fixture output):
   "type": "experiment",
   "name": "Demo Experiment",
   "aliases": ["DEMO", "Demo Neutrino Experiment"],
-  "summary": {"plain": "A fictional long-baseline neutrino experiment used to test the atlas."},
   "kind": "accelerator_neutrino",
   "secondary_kinds": ["atmospheric_neutrino"],
   "collaboration_ids": ["collaboration:demo"],
@@ -199,12 +199,7 @@ A record, using `experiment:demo` (abridged, real fixture output):
   ],
   "state_segments": [[660, 671, "proposed", "possible"], [816, 920, "active", "certain"]],
   "status": "active",
-  "key_specs": [
-    {"label": "Baseline",
-     "quantity": {"value": 1285, "unit": "km", "dimension": "length", "display": "~1300 km", "approx": true}}
-  ],
   "lineage": [],
-  "external": {"inspire_experiment": 1234567, "greybook": "DEMO", "wikidata": null},
   "site_ids": ["site:demo-far-cavern"],
   "detector_ids": ["detector:demo-far-detector"],
   "result_ids": ["result:demo-oscillation-observation-2020"],
@@ -233,6 +228,38 @@ A record, using `experiment:demo` (abridged, real fixture output):
   `detector`: `document_ids`;
   `collaboration`: `experiment_ids`, `document_ids`;
   `site`: `document_ids`.
+
+## `details.json`
+
+`{entity_id: {field: value}}`: the fields of `schema.DETAIL_FIELDS`, taken out of the
+`atlas.json` records.  They are the plain summary, `specs`, `key_specs`, `technology`,
+`subsystems`, `links`, `external`, `energy_regime`, `operator_text` and `observables`.
+A record has here exactly the listed fields it has at all, with the values and shapes the
+stripping rules give; the two files together are the whole record.  (`specs` inside an
+interval stays with the interval.)
+
+```json
+{
+  "experiment:demo": {
+    "summary": {"plain": "A fictional long-baseline neutrino experiment used to test the atlas."},
+    "key_specs": [
+      {"label": "Baseline",
+       "quantity": {"value": 1285, "unit": "km", "dimension": "length", "display": "~1300 km", "approx": true}}
+    ],
+    "external": {"inspire_experiment": 1234567, "greybook": "DEMO", "wikidata": null}
+  }
+}
+```
+
+Loaded with the first record panel, view, local map or use of the search box.  `loader.getDetails()` fetches it once
+and writes the fields back onto the records in memory, so code that draws a record reads them
+as if they had always been there.  Whatever draws one of these fields **awaits `getDetails()`
+first** (`panels.render`, `views/host.js`, the local map and the search's `load` in `app.js`, and the facility sheet do): before
+that a missing field means "not fetched", not "not recorded".  A script or test that needs
+whole records reads both files and merges them.
+
+To add a field: list it in `DETAIL_FIELDS`, and run `tests/browser_atlas_first_load.cjs`, which
+fails when anything reads a listed field before the file has arrived.
 
 ## `provenance.json`
 
