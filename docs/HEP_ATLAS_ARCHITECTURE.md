@@ -145,7 +145,7 @@ which holds a ceiling of 2,213,982 bytes and prints every file with
 `HEP_FIRST_LOAD_ALL=1`. On 25 December 2026 it was 1,749,035 bytes in 77 requests
 (2,175,472 in 81 before the work described here). Merged with the other branches the same day it is
 1,773,388 bytes in 79 requests; the table is of the first figure. On 26 December, with
-`details.json` split off, it was 1,595,403 bytes in 79 requests (1,809,688 just before), and
+`details.json` split off, it was 1,595,443 bytes in 79 requests (1,809,688 just before), and
 `atlas.json` was 276,491 of them:
 
 | part | files | bytes |
