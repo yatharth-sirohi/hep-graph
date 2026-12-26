@@ -165,6 +165,8 @@ export async function mount(ctx) {
     const x = (df) => L + ((df + f.span) / (2 * f.span)) * (W - L - R);
     const y = (a) => TOP + ((1 - a) / 2) * (BOT - TOP);
     const d = f.curve.map((p, i) => `${i ? 'L' : 'M'} ${two(x(p.df))} ${two(y(p.a))}`).join(' ');
+    // The made-up points are spread sideways, never over more than half a fringe half-width.
+    const step = Math.min(2.4, (x(f.halfWidth) - x(0)) / 14);
     const parts = [fringeFig.title, fringeFig.desc];
     for (const a of [-1, 0, 1]) {
       parts.push(s('line', { class: 'ed-grid', x1: L, x2: W - R, y1: y(a), y2: y(a) }),
@@ -177,7 +179,7 @@ export async function mount(ctx) {
     parts.push(s('text', { x: (L + W - R) / 2, y: BOT + 34, 'text-anchor': 'middle' }, 'Frequency offset from resonance, mHz'),
       s('text', { x: 12, y: (TOP + BOT) / 2, 'text-anchor': 'middle', transform: `rotate(-90 12 ${(TOP + BOT) / 2})` }, 'Asymmetry'),
       s('path', { class: 'ed-curve', d }),
-      ...scatter(data, inputs).map((p, i) => s('circle', { class: 'ed-point', cx: two(x(p.df) + ((i % 8) - 3.5) * 2.4), cy: two(y(p.a)), r: 1.8 })));
+      ...scatter(data, inputs).map((p, i) => s('circle', { class: 'ed-point', cx: two(x(p.df) + ((i % 8) - 3.5) * step), cy: two(y(p.a)), r: 1.8 })));
     fringeFig.title.textContent = 'The Ramsey fringe: asymmetry against frequency offset';
     fringeFig.desc.textContent = `A cosine of height ${inputs.visibility} and half-width ${three(f.halfWidth)} mHz, drawn from minus to plus ${three(f.span)} mHz, with made-up points at four working points.`;
     fringeFig.svg.setAttribute('viewBox', `0 0 ${W} ${BOT + 42}`);
@@ -228,10 +230,11 @@ export async function mount(ctx) {
 
   // ------------------------------------------------------------------ the frequency shift, in numbers
   const shiftText = h('p', { id: 'ed-shift' });
+  const shiftNote = h('p', { class: 'ed-small', id: 'ed-shift-note' });
   const shiftBox = h('section', { class: 'ed-shift', 'aria-labelledby': 'ed-shift-head' }, [
     h('h3', { id: 'ed-shift-head' }, 'What you would have to see'),
     shiftText,
-    h('p', { class: 'ed-small' }, 'Reversing E against the magnetic field changes the neutron\u2019s frequency by 2 d E / (\u03c0\u210f). It is far too small to see on the fringe above, so it is written here and in the table.'),
+    shiftNote,
   ]);
 
   const HEADS = ['Mark', 'What it is', 'Dipole moment', 'Frequency shift on reversing your E', 'Your 90 % limit \u00f7 this limit'];
@@ -271,7 +274,8 @@ export async function mount(ctx) {
       const v = inputs[name];
       sliders[name].value = String(logged(name) ? toStep(v, c) : v);
       sliders[name].setAttribute('aria-valuetext', `${v.toLocaleString('en-US')} ${c.unit}`.trim());
-      if (document.activeElement !== boxes[name]) boxes[name].value = String(v);
+      // Also while the box has the focus: Enter on a value out of range must show the one that is used.
+      if (boxes[name].value !== String(v)) boxes[name].value = String(v);
     }
     const times = (f) => `multiplies the statistical error by ${two(f)}`;
     gainOut.field.textContent = `Doubling E ${times(g.field)}.`;
@@ -289,7 +293,10 @@ export async function mount(ctx) {
     shiftText.replaceChildren(...(now.limit == null ? ['With no visibility there is no measurement.'] : [
       'A dipole at your 90 % limit would move the frequency by ', h('strong', { 'data-value': 'shift' }, microhertz(now.shifts.yours)),
       ' when E is reversed. One cycle measures the frequency to ', h('strong', { 'data-value': 'ferr' }, microhertz(now.frequencyError)),
-      ', counting only; all the cycles together are needed.']));
+      now.frequencyError > now.shifts.yours && inputs.cycles > 1 ? ', counting only; all the cycles together are needed.' : ', counting only.']));
+    // One unit of the drawing's width is about 0.055 mHz at the usual axis: below that nothing would move.
+    const seen = now.limit != null && now.shifts.yours / 1000 > (2 * fringe(data, inputs, undefined, 1).span) / (W - L - R);
+    shiftNote.textContent = `Reversing E against the magnetic field changes the neutron\u2019s frequency by 2 d E / (\u03c0\u210f). ${seen ? 'The fringe above is drawn without it.' : 'For the dipoles on the axis it is far too small to see on the fringe above, so it is written here and in the table.'}`;
     tbody.replaceChildren(...marks().map((m) => rowOf(m.id, HEADS, [
       m.source ? link(m.source, m.label) : m.label, m.what, m.printed ? `${m.printed} ${E26}` : dipole(m.value),
       m.value == null ? 'none' : microhertz(frequencyShift(data, m.value, inputs.field)),

@@ -145,6 +145,11 @@ test('download rows: inputs, outputs, checks and every published value with its 
   assert.equal(of('published').length, Object.keys(data.facts).length);
   assert.ok(of('published').every((r) => r.source && r.paper && r.quote && r.locator));
   assert.equal(of('check').length, M.publishedChecks(data).length);
+  assert.equal(of('check').find((r) => r.name.includes('psi-statistical')).quote, data.facts.psi_stat.quote);
+  const output = (words) => of('output').find((r) => r.name.includes(words)).value;
+  near(output('divided by the limit of PSI, 2020'), 0.826, 0.001, '1.487 / 1.8');
+  near(output('T is doubled, with storage losses'), 0.8695, 0.0002, 'as on the page');
+  assert.equal(output('Best precession time'), M.bestStorageTime(data));
   assert.equal(of('output').find((r) => r.name === 'Statistical error, counting only').value, M.statistical(data, PSI));
   assert.equal(M.downloadRows(data, { visibility: 0 }).find((r) => r.name === 'Total error').value, 'none');
 });

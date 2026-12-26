@@ -262,13 +262,13 @@ export function warnings(data, inputs) {
   return out;
 }
 
-/** The formula against each published number: {id, computed, published, unit}. */
+/** The formula against each published number: {id, computed, published, unit, fact} (fact: its key). */
 export function publishedChecks(data) {
   const [psi, n2] = presets(data).map((p) => p.inputs);
   const nedm = { field: value(data, 'nedm16_field'), time: value(data, 'nedm16_time'),
     neutrons: value(data, 'nedm16_neutrons'), visibility: value(data, 'nedm16_visibility') };
   const perDay = (i) => statistical(data, { ...i, cycles: 86400 / (i.time + value(data, 'dead_time')) });
-  const row = (id, computed, published, unit) => ({ id, computed, published: value(data, published), unit });
+  const row = (id, computed, published, unit) => ({ id, computed, published: value(data, published), unit, fact: published });
   return [
     row('psi-statistical', statistical(data, psi), 'psi_stat', UNIT_LABEL),
     row('psi-limit', limit90(data, value(data, 'psi_stat'), value(data, 'psi_sys')), 'psi_limit', UNIT_LABEL),
@@ -297,6 +297,11 @@ export function psiGap(data) {
 /** "Download the numbers": inputs, outputs and every published value, as plain objects. */
 export function downloadRows(data, rawInputs) {
   const r = results(data, rawInputs);
+  const g = gains(data, r.inputs);
+  const cited = (fact) => ({
+    source: fact.sources.join(' '), paper: fact.sources.map((id) => data.references[id]).join('; '),
+    quote: fact.quote, locator: fact.locator,
+  });
   const row = (kind, name, v, unit = '') => ({ kind, name, value: v ?? 'none', unit, source: '', paper: '', quote: '', locator: '' });
   const rows = Object.entries(CONTROLS).map(([name, c]) => row('input', c.label, r.inputs[name], c.unit));
   rows.push(
@@ -311,13 +316,19 @@ export function downloadRows(data, rawInputs) {
     row('output', '90% limit a null result would set', r.limit, UNIT_LABEL),
     row('output', 'Frequency shift on reversing E, dipole at your limit', r.shifts.yours, 'uHz'),
     ...r.comparisons.map((c) => row('output', `Frequency shift on reversing E, dipole at the limit of ${c.label}`, r.shifts[c.id], 'uHz')),
-    ...publishedChecks(data).map((c) => row('check', `Formula for ${c.id} (published ${c.published})`, c.computed, c.unit)),
+    ...r.comparisons.map((c) => row('output', `Your 90% limit divided by the limit of ${c.label}`, c.ratio)),
+    row('output', 'Factor on the statistical error when E is doubled', g.field),
+    row('output', 'Factor when T is doubled, with storage losses', g.time),
+    row('output', 'Factor when T is doubled, if no neutrons were lost', g.timeWithoutLosses),
+    row('output', 'Factor when the neutrons or the cycles are doubled', g.neutrons),
+    row('output', 'Factor when the visibility is doubled', g.visibility),
+    row('output', 'Best precession time for a given number of days', bestStorageTime(data), 's'),
+    // The source columns of a check are those of the published number it is held against.
+    ...publishedChecks(data).map((c) => ({ ...row('check', `Formula for ${c.id} (published ${c.published})`, c.computed, c.unit), ...cited(data.facts[c.fact]) })),
   );
   for (const [key, fact] of Object.entries(data.facts)) {
     rows.push({
-      kind: 'published', name: key, value: fact.value, unit: fact.unit,
-      source: fact.sources.join(' '), paper: fact.sources.map((id) => data.references[id]).join('; '),
-      quote: fact.quote, locator: fact.locator,
+      kind: 'published', name: key, value: fact.value, unit: fact.unit, ...cited(fact),
     });
   }
   return rows;

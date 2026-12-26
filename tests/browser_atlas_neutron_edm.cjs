@@ -119,6 +119,51 @@ const ROUTE = '/atlas/view/neutron-edm';
     assert.equal(await page.locator('#ed-verdict').getAttribute('data-case'), 'psi-2020');
   });
 
+  await record('the drawings follow the knobs, and the page follows its address', async (open) => {
+    const page = await open();
+    // The curve's height and its number of turning points, and the marks' places, as drawn.
+    const drawn = () => page.evaluate(() => {
+      const ys = document.querySelector('#ed-fringe .ed-curve').getAttribute('d').match(/[\d.]+ [\d.]+/g).map((p) => Number(p.split(' ')[1]));
+      let turns = 0;
+      for (let i = 2; i < ys.length; i += 1) if ((ys[i] - ys[i - 1]) * (ys[i - 1] - ys[i - 2]) < 0) turns += 1;
+      const at = (id) => Number(document.querySelector(`#ed-axis [data-mark="${id}"]`).getAttribute('cx'));
+      return { height: Math.max(...ys) - Math.min(...ys), turns, toPsi: at('psi_limit') - at('your-limit'), stat: at('psi_limit') - at('your-stat') };
+    });
+    const type = async (id, v) => { await page.locator(id).fill(v); await page.locator(id).press('Enter'); };
+    const before = await drawn();
+    assert.ok(before.toPsi > 0 && before.stat > before.toPsi, 'both of your marks are left of PSI\u2019s limit');
+    await type('#ed-visibility-box', '0.38');
+    const flat = await drawn();
+    assert.ok(Math.abs(flat.height / before.height - 0.5) < 0.01, `half the visibility, half the height: ${flat.height} of ${before.height}`);
+    assert.ok(flat.toPsi < 0, 'a worse limit lies right of PSI\u2019s');
+    await type('#ed-time-box', '360');
+    assert.ok((await drawn()).turns >= 1.8 * before.turns, 'twice the time, twice as many fringes');
+    // Enter keeps the focus in the box: a value out of range must still show the one in use.
+    await type('#ed-field-box', '999');
+    assert.equal(await value(page, '#ed-field-box'), '50');
+    await waitQuery(page, 'ed1=50&ed2=360&ed4=0.38');
+    await page.evaluate(() => {
+      window.history.pushState(window.history.state, '', '/atlas/view/neutron-edm?ed1=20');
+      window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }));
+    });
+    await page.waitForFunction(() => document.querySelector('#ed-field-box').value === '20');
+    assert.deepEqual(await boxes(page), ['20', '180', '11400', '54068', '0.76']);
+  });
+
+  await record('the words and the points stay true at the ends of the knobs', async (open) => {
+    const page = await open();
+    assert.match(await page.locator('#ed-shift').innerText(), /all the cycles together are needed/);
+    assert.match(await page.locator('#ed-shift-note').innerText(), /too small to see/);
+    await page.goto(`${base}${ROUTE}?ed1=1&ed2=10&ed3=100x1&ed4=0.001`);
+    await ready(page);
+    assert.doesNotMatch(await page.locator('.ed-shift').innerText(), /cycles together|too small to see/);
+    await page.goto(`${base}${ROUTE}?ed2=1000`);
+    await ready(page);
+    // T = 1000 s: a half-width of 0.4987 mHz is 9.1 units of the drawing; eight points span half of it at most.
+    const xs = await page.locator('#ed-fringe .ed-point').evaluateAll((els) => els.slice(0, 8).map((el) => Number(el.getAttribute('cx'))));
+    assert.ok(Math.max(...xs) - Math.min(...xs) < 4.7, `spread ${Math.max(...xs) - Math.min(...xs)}`);
+  });
+
   await record('the address restores the state; typed values are kept in range', async (open) => {
     const page = await open('?ed1=20&ed2=200&ed3=5000x1000&ed4=0.5');
     assert.deepEqual(await boxes(page), ['20', '200', '5000', '1000', '0.5']);
