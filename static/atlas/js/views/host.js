@@ -144,6 +144,7 @@ export function createViewHost({ main, atlas, index, loader, navigate }) {
       zPeak: state.zPeak,
       halfLifeMass: state.halfLifeMass,
       wiggle: state.wiggle,
+      tritium: state.tritium,
       atlas,
       index,
       loader,

@@ -182,8 +182,11 @@ export async function mount(ctx) {
   // A phone's first screen is for the picture: there the note about the size, and the way on
   // to the other models, go under it.
   const sizeNote = bundle.size_note ? h('p', { class: 'm3-note m3-size-note' }, bundle.size_note) : null;
+  const tool = { cms: ['bend', 'Bend a track through its tracker'], atlas: ['bend?bt3=atlas', 'Bend a track through its tracker'],
+    alice: ['bend?bt3=alice', 'Bend a track through its tracker'],
+    katrin: ['tritium-endpoint', 'Weigh the neutrino at its endpoint'] }[slug]; // the tool that uses this detector's numbers
   const more = h('p', { class: 'm3-more' }, [h('a', { href: '/atlas/view/models' }, 'All walk-in detectors'),
-    ...(['cms', 'atlas', 'alice'].includes(slug) ? [' \u00b7 ', h('a', { href: `/atlas/view/bend${slug === 'cms' ? '' : `?bt3=${slug}`}` }, 'Bend a track through its tracker')] : [])]);
+    ...(tool ? [' \u00b7 ', h('a', { href: `/atlas/view/${tool[0]}` }, tool[1])] : [])]);
   const root = h('div', { class: 'm3-root' }, [
     h('p', { class: 'm3-lead' }, WORDS.lead),
     narrow.matches ? null : more,

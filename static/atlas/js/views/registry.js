@@ -245,6 +245,13 @@ export const VIEWS = {
     load: () => import('./powers.js'),
     readsYear: false,
   },
+  // ---- the tritium endpoint: /atlas/view/tritium-endpoint (does not read the year)
+  'tritium-endpoint': {
+    title: 'Weigh the neutrino at the tritium endpoint',
+    load: () => import('./tritium-endpoint.js'),
+    readsYear: false,
+    pageTitle: (arg) => (arg ? null : 'Weigh the neutrino at the tritium endpoint'),
+  },
   // ---- half-life to neutrino mass: /atlas/view/half-life-to-mass (views/half-life-to-mass.js)
   'half-life-to-mass': {
     title: 'From a half-life limit to a neutrino mass',

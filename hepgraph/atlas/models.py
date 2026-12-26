@@ -3523,6 +3523,53 @@ def _wiggle(record: dict) -> _Reader:
 
 
 # ---------------------------------------------------------------------------
+# A58: weigh the neutrino at the tritium endpoint (views/tritium-endpoint.js)
+# ---------------------------------------------------------------------------
+
+TRITIUM_SLUG = 'tritium-endpoint'
+_M2 = ('mass_squared', ('eV^2',))
+_EV = ('energy', ('eV',))
+_MASS = ('mass_energy', ('eV/c^2',))
+_DAYS = ('time', ('d',))
+_COUNT = ('count', ('',))
+TRITIUM_FACTS = {
+    'mass_squared_best': _M2, 'error_up': _M2, 'error_down': _M2, 'stat_error': _M2,
+    'syst_error': _M2,
+    'limit_lt': _MASS, 'limit_fc': _MASS, 'confidence_level': ('fraction', ('%',)),
+    'endpoint': _EV, 'filter_width': _EV, 'analysis_window': _EV,
+    'measurement_days': _DAYS, 'total_counts': _COUNT,
+    'knm5_days': _DAYS, 'knm5_live_time': ('time', ('h',)), 'knm5_counts': _COUNT,
+    'knm5_background': ('rate', ('Hz',)), 'signal_rate_bound': ('rate', ('Hz',)), 'fsd_variance': _M2,
+    'lt_example_sigma': _M2, 'lt_example_limit': _MASS, 'lt_example_factor': ('fraction', ('',)),
+}
+
+
+def _is_tritium(record: dict) -> bool:
+    return record.get('type') == 'tritium_facts'
+
+
+def _tritium(record: dict) -> _Reader:
+    """The findings about `tritium-endpoint.json`, in a reader that reads no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    facts, table = record.get('facts'), record.get('fc_table')
+    if record.get('schema') != SCHEMA or record.get('slug') != TRITIUM_SLUG \
+            or not isinstance(facts, dict) or set(facts) != set(TRITIUM_FACTS) \
+            or not isinstance(table, list) or not table or not all(isinstance(r, dict) for r in table):
+        reader.error('model-type', (), 'the tritium file needs `schema`, `slug` "tritium-endpoint", `fc_table` '
+                     'and `facts` ' + ', '.join(TRITIUM_FACTS))
+        return reader
+    for key, (dimension, units) in TRITIUM_FACTS.items():
+        # only the best-fit mass squared may be negative
+        reader.value(facts[key], ('facts', key), dimension, units, position=key == 'mass_squared_best')
+    for n, row in enumerate(table):
+        if not _number(row.get('x')):
+            reader.error('model-type', ('fc_table', n, 'x'), 'a row needs its measured value `x`, in units of sigma')
+        reader.value(row.get('upper'), ('fc_table', n, 'upper'), 'fraction', ('',))
+    return reader
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -3649,6 +3696,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _half_life(record, atlas.measurements)
     if _is_wiggle(record):                                           # A54
         return _wiggle(record)
+    if _is_tritium(record):                                          # A58
+        return _tritium(record)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -3713,6 +3762,7 @@ _AS_WRITTEN = (
     _is_z_peak,
     _is_half_life,
     _is_wiggle,
+    _is_tritium,
 )
 
 

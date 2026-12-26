@@ -127,6 +127,9 @@ VIEW_PAGES = {
     'view/muon-wiggle': ('The muon g-2 storage ring: field, momentum, counts',
                          'Change the field, the muon momentum and the number of decays of a muon g-2 ring, and see '
                          'the wiggle, the statistical precision and the electric-field shift respond.'),
+    'view/tritium-endpoint': ('Weigh the neutrino at the tritium endpoint',
+                              'Change the neutrino mass and see the end of the tritium spectrum answer, then turn a fit '
+                              'into the upper limit KATRIN publishes.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
     **{f'view/agree/{path}': (f'Do these measurements agree? {what}',  # the words of the plot's record, as registry.js

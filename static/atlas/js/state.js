@@ -222,6 +222,22 @@ function parseHalfLife(params) {
 function writeHalfLife(params, view) {
   for (const k of HALF_LIFE_KEYS) if (view?.[k] != null) params.set(k, view[k]);
 }
+// ---- weigh the neutrino at the tritium endpoint (views/tritium-endpoint.js): `te1` mass squared
+// (eV^2), `te2` endpoint shift (eV), `te3` resolution (eV), `te4` background (per 1000 s), `te5`
+// days; `te6` best fit and `te7` its error (eV^2). Only what was changed.
+const onTritium = (entity) => entity?.type === 'view' && /^tritium-endpoint\/?$/.test(entity.slug);
+const TRITIUM_PARAMS = [['te1', 'massSquared'], ['te2', 'shift'], ['te3', 'resolution'], ['te4', 'background'], ['te5', 'days'], ['te6', 'bestFit'], ['te7', 'error']];
+function parseTritium(params) {
+  const out = {};
+  for (const [param, key] of TRITIUM_PARAMS) {
+    const text = params.get(param);
+    if (text !== null && /^-?\d{1,4}(\.\d{1,3})?$/.test(text)) out[key] = Number(text);
+  }
+  return Object.keys(out).length ? out : null;
+}
+function writeTritium(params, view) {
+  for (const [param, key] of TRITIUM_PARAMS) if (view?.[key] != null) params.set(param, String(view[key]));
+}
 // ---- two detectors in one room (views/room.js): `ml` (<detector>/<part>) and `mc` ----
 const onRoom = (entity) => entity?.type === 'view' && /^room(\/|$)/.test(String(entity.slug));
 // ---- room -- end --------------------------------------------------------------
@@ -407,6 +423,7 @@ function parseSearch(search) {
     zPeak: parseZPeak(params),
     halfLifeMass: parseHalfLife(params),
     wiggle: parseWiggle(params),
+    tritium: parseTritium(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -584,6 +601,7 @@ function buildURL(state) {
   if (onZPeak(state.entity)) writeZPeak(params, state.zPeak);
   if (onHalfLife(state.entity)) writeHalfLife(params, state.halfLifeMass);
   if (onWiggle(state.entity)) writeWiggle(params, state.wiggle);
+  if (onTritium(state.entity)) writeTritium(params, state.tritium);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -655,6 +673,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onZPeak(current.entity)) current.zPeak = null;
   if (!onHalfLife(current.entity)) current.halfLifeMass = null;
   if (!onWiggle(current.entity)) current.wiggle = null;
+  if (!onTritium(current.entity)) current.tritium = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   if ('entity' in patch && !('kit' in patch) && previousEntity?.slug !== current.entity?.slug) current.kit = null;
@@ -746,6 +765,7 @@ export function patchFromLink(href) {
     ['zp1', 'zPeak'], ['zp2', 'zPeak'], ['zp3', 'zPeak'], ['zp4', 'zPeak'],
     ['hm1', 'halfLifeMass'], ['hm2', 'halfLifeMass'], ['hm3', 'halfLifeMass'], ['hm4', 'halfLifeMass'],
     ['mw1', 'wiggle'], ['mw2', 'wiggle'], ['mw3', 'wiggle'], ['mw4', 'wiggle'], ['mw5', 'wiggle'],
+    ['te1', 'tritium'], ['te2', 'tritium'], ['te3', 'tritium'], ['te4', 'tritium'], ['te5', 'tritium'], ['te6', 'tritium'], ['te7', 'tritium'],
   ];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;

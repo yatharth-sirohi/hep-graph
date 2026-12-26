@@ -663,6 +663,7 @@ UNITS: dict[str, tuple[str, ...]] = {
     'exposure': ('kg d', 'kg yr', 't yr', 'kt yr'),
     'fraction': ('%', ''),
     'count': ('',),
+    'mass_squared': ('eV^2',),  # A58
     'current': ('A', 'mA'),
     'time': ('s', 'ms', 'ns', 'min', 'h', 'd', 'yr'),
     'rate': ('Hz', 'kHz', 'MHz', '/yr'),
@@ -701,6 +702,7 @@ UNIT_SCALE: dict[str, dict[str, float]] = {
     'exposure': {'kg d': 1.0, 'kg yr': 365.25, 't yr': 365.25e3, 'kt yr': 365.25e6},
     'fraction': {'%': 0.01, '': 1.0},
     'count': {'': 1.0},
+    'mass_squared': {'eV^2': 1.0},
     'current': {'A': 1.0, 'mA': 1e-3},
     'time': {'s': 1.0, 'ms': 1e-3, 'ns': 1e-9, 'min': 60.0, 'h': 3600.0,
              'd': 86400.0, 'yr': _YEAR_SECONDS},

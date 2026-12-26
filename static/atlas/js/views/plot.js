@@ -425,6 +425,9 @@ export async function mount(ctx) {
     })));
   }
   leftOut();
+  if (slug === 'neutrino-mass' && panel.id === 'direct') {
+    root.append(h('p', {}, appLink(ctx, { type: 'view', slug: 'tritium-endpoint' }, 'Weigh the neutrino at the tritium endpoint: how KATRIN\u2019s newest limit comes out of its fit')));
+  }
   annotatePage(root);
 
   host.method.append(h('ul', { class: 'pp-method' }, methodLines(model).map((line) => h('li', {}, line))));

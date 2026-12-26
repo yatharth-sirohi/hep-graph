@@ -424,6 +424,7 @@ export async function getModel(slug) {
     'z-peak',
     'half-life-to-mass',
     'muon-wiggle',
+    'tritium-endpoint',
   ].includes(slug)
       || slug.startsWith('fire-') || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
@@ -442,6 +443,12 @@ export async function getFireResponse(slug) {
 export async function getShaftRide() {
   if (!(await isBundleListed('models/shaft-ride.json'))) throw new Error('this Atlas data has no shaft ride points');
   return fetchJSON('models/shaft-ride.json');
+}
+
+// ---- the tritium endpoint (views/tritium-endpoint.js, A58): KATRIN's published figures
+export async function getTritium() {
+  if (!(await isBundleListed('models/tritium-endpoint.json'))) throw new Error('this Atlas data has no tritium endpoint figures');
+  return fetchJSON('models/tritium-endpoint.json');
 }
 
 // ---- watch a discovery grow (views/discovery.js): the toy's inputs and the reported significances
