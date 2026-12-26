@@ -7,6 +7,7 @@
 import * as state from '../state.js';
 import { buildCsv, accessDate, downloadFile } from '../research/files.js';
 import { citationFor } from '../research/bibtex.js';
+import { filledBundle } from './plot-model.js';
 import {
   PANELS, RANGES, clampInputs, defaults, doors, downloadRows, entries, evaluate, experiments, presets,
 } from './sterile-consistency-model.js';
@@ -89,8 +90,8 @@ export async function mount(ctx) {
     [data, sources, , ...bundles] = await Promise.all([loader.getSterile(), loader.getSources(), styles(),
       ...PANELS.map((id) => loader.getPlot('sterile-neutrinos', id))]);
     PANELS.forEach((id, i) => {
-      const panel = bundles[i].panels.find((p) => p.id === id);
-      panels[id] = { panel, papers: bundles[i].papers };
+      const bundle = filledBundle(bundles[i]); // the build packs plot files
+      panels[id] = { panel: bundle.panels.find((p) => p.id === id), papers: bundle.papers };
     });
   } catch (error) {
     host.fail(`This view could not be shown: ${error.message}.`, { retry: () => window.location.reload() });

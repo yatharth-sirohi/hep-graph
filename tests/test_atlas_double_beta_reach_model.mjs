@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as m from '../static/atlas/js/views/double-beta-reach-model.js';
 import { logPoissonCdf, signalLimit } from '../static/atlas/js/views/set-limit-model.js';
+import { filledBundle } from '../static/atlas/js/views/plot-model.js';
 
 const data = JSON.parse(fs.readFileSync(new URL('../data/atlas/models/double-beta-reach.json', import.meta.url), 'utf8'));
 const near = (got, want, part, what = '') => assert.ok(Math.abs(got / want - 1) <= part,
@@ -227,4 +228,12 @@ test('the page: large and small numbers are written with a power of ten', () => 
   assert.equal(m.sci(2.9e-3), '2.9 × 10⁻³');
   assert.equal(m.sci(127.2), '127');
   assert.equal(m.sci(Infinity), 'more than can be worked out');
+});
+
+test('the plot file as the build writes it (packed) gives every limit its unit, paper and source', () => {
+  const packed = JSON.parse(fs.readFileSync(new URL('../static/atlas/generated/plots/double-beta-decay.json', import.meta.url)));
+  const bundle = filledBundle(packed);
+  const limits = m.atlasLimits(bundle, 'ge76');
+  assert.ok(limits.length >= 1);
+  for (const p of limits) assert.ok(p.unit === 'yr' && bundle.papers[p.from]?.label && p.sources.every((id) => id.startsWith('src:')), p.id);
 });

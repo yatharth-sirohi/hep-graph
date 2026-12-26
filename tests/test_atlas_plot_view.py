@@ -700,3 +700,15 @@ def test_a_greek_name_without_its_backslash_reads_as_the_letter():
               "process.stdout.write(JSON.stringify(['a_mu= 11(8) \\\\times 10^{-10}', 'a_{mu^+} = 1 \\\\pm 2', 'm_max \\\\pm 1'].map(t.readableText)));")
     out = json.loads(subprocess.run([shutil.which("node"), "--input-type=module", "-e", script], check=True, capture_output=True, text=True).stdout)
     assert "u" not in out[0] and "×" in out[0] and "u" not in out[1] and "ax" in out[2], out
+
+
+def test_every_page_that_reads_a_plot_file_fills_it_in_first():
+    """The build leaves out of a plot file what follows from the rest of it (plots.py `pack`): a page that
+    reads the file raw shows no unit, source or paper. `filledBundle` and `buildModel` put it back."""
+    js = ROOT / "static" / "atlas" / "js"
+    readers = {p.name: p.read_text(encoding="utf-8") for p in js.rglob("*.js") if ".getPlot(" in p.read_text(encoding="utf-8")}
+    assert {"count-to-rate.js", "double-beta-reach.js", "sterile-consistency.js", "agree.js", "plot.js"} <= set(readers)
+    by_model = {"error-budget.js": "error-budget-model.js"}                 # its model fills them in
+    text = {name: readers[name] + (js / "views" / by_model[name]).read_text(encoding="utf-8") if name in by_model else readers[name]
+            for name in readers}
+    assert [name for name, words in sorted(text.items()) if not re.search(r"\b(filledBundle|buildModel)\(", words)] == []

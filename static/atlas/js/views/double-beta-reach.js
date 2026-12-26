@@ -7,6 +7,7 @@
 import * as state from '../state.js';
 import { buildCsv, accessDate, downloadFile } from '../research/files.js';
 import { citationFor } from '../research/bibtex.js';
+import { filledBundle } from './plot-model.js';
 import {
   CRITERIA, RANGES, atlasLimits, atlasRows, caseInputs, changesFrom, compute, curve, downloadRows,
   inputsOf, isotopeOf, marks, matchingCase, published, sci,
@@ -70,6 +71,7 @@ export async function mount(ctx) {
   let plot;
   try {
     [data, sources, plot] = await Promise.all([loader.getDoubleBetaReach(), loader.getSources(), loader.getPlot('double-beta-decay'), styles()]);
+    plot = filledBundle(plot); // the build packs plot files
   } catch (error) {
     host.fail(`This view could not be shown: ${error.message}.`, { retry: () => window.location.reload() });
     return null;

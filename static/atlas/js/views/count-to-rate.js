@@ -7,6 +7,7 @@
 import * as state from '../state.js';
 import { buildCsv, accessDate, downloadFile } from '../research/files.js';
 import { citationFor } from '../research/bibtex.js';
+import { filledBundle } from './plot-model.js';
 import {
   METHODS, METHOD_NAMES, addressOf, caseOf, caseSigma, compute, defaults, downloadRows, inputsFrom, likelihoodCurve,
   devianceLevel, plotRows, publishedText, resultText, tenTo, exponentFor, warnings,
@@ -232,7 +233,7 @@ export async function mount(ctx) {
     plotWanted = wanted;
     plotBundle = null;
     try {
-      const got = await loader.getPlot('rare-kaon-decays', wanted);
+      const got = filledBundle(await loader.getPlot('rare-kaon-decays', wanted)); // the build packs plot files
       if (destroyed || wanted !== plotWanted) return;
       plotBundle = got;
     } catch {

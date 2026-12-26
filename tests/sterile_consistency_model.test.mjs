@@ -4,10 +4,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as m from '../static/atlas/js/views/sterile-consistency-model.js';
+import { filledBundle } from '../static/atlas/js/views/plot-model.js';
 
 const read = (p) => JSON.parse(fs.readFileSync(new URL(p, import.meta.url)));
 const data = read('../data/atlas/models/sterile-consistency.json');
-const panels = Object.fromEntries(m.PANELS.map((p) => [p, read(`../static/atlas/generated/plots/sterile-neutrinos--${p}.json`)]));
+// Read as the page reads them: the build leaves out what follows from the rest of the file.
+const panels = Object.fromEntries(m.PANELS.map((p) => {
+  const { panel, papers } = read(`../static/atlas/generated/plots/sterile-neutrinos--${p}.json`);
+  const bundle = filledBundle({ panels: [panel], papers });
+  return [p, { panel: bundle.panels[0], papers: bundle.papers }];
+}));
 const near = (got, want, tol, what = '') => assert.ok(Math.abs(got - want) <= tol, `${what} ${got} is not ${want} +- ${tol}`);
 const at = (ue4, um4, dm2, without = '') => m.evaluate(data, panels, { ue4, um4, dm2, without });
 const published = () => m.evaluate(data, panels, m.defaults(data));
