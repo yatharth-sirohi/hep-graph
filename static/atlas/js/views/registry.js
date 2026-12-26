@@ -230,6 +230,13 @@ export const VIEWS = {
     load: () => import('./powers.js'),
     readsYear: false,
   },
+  // ---- the neutron electric-dipole knobs: /atlas/view/neutron-edm (views/neutron-edm.js)
+  'neutron-edm': {
+    title: 'The four knobs of a neutron electric-dipole search',
+    load: () => import('./neutron-edm.js'),
+    readsYear: false,
+    pageTitle: (arg) => (arg ? null : 'The four knobs of a neutron electric-dipole search'),
+  },
   // ---- watch a discovery grow: /atlas/view/discovery/higgs (views/discovery.js)
   discovery: {
     title: 'Watch a discovery grow',

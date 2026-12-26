@@ -61,3 +61,13 @@ def test_the_model_in_node():
     result = subprocess.run([NODE, '--test', 'tests/neutron_edm_model.test.mjs'], cwd=ROOT,
                             capture_output=True, text=True, timeout=120)
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_the_page_is_hooked_in_once():
+    from hepgraph.atlas.pages import VIEW_PAGES
+
+    js = Path(__file__).resolve().parents[1] / "static" / "atlas" / "js"
+    assert VIEW_PAGES["view/neutron-edm"][0] == "The four knobs of a neutron electric-dipole search"
+    rows = (js / "views" / "activity-rows.js").read_text(encoding="utf-8")
+    assert rows.count("href: '/atlas/view/neutron-edm'") == 1
+    assert "edm: state.edm" in (js / "views" / "host.js").read_text(encoding="utf-8")
