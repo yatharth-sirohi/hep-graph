@@ -1041,6 +1041,17 @@ record says so in `notes`. Adds `experiment.kind` `gravitational_wave` and
 technology class `laser_interferometer`; facilities are
 `astroparticle_observatory`.
 
+**A40. Stretch data: the inputs of "Set a proton-lifetime limit" (2026-12-25).**
+`data/atlas/models/set-limit.json` has `type: "limit_facts"`: `constants`
+(protons per gram, Avogadro's number, fiducial mass), `channels`, `cases` (a
+published search: its `periods` of exposure and efficiency, the expected
+`background` and the `observed` count, and the `measurement` record whose lower
+limit it is compared with), `start` (the case the page opens on), the review's
+tabulated 90% upper limits (`reference_limits`, `unified_zero`) and the cited
+`method`. Every number carries `as_written`, which must stand in its quote and
+equal its value; the build copies the published limit from the measurement, so
+it is never typed again. `models.py` checks the file. It is not a detector model.
+
 **A41. Stretch data: the rules of "Do these measurements agree?" (2026-12-25).**
 `data/atlas/models/agree.json` has `type: "agree_facts"`: the `rules` the page
 applies (weighted average, chi-square, scale factor, shared error, p-value),
@@ -1131,6 +1142,14 @@ particle), published `decays` with the momentum of the products, `searches`
 `rules`, the `published` flight case and `landmarks` (detector radii). A value
 with `printed` (and `exp10`) must hold that number in its quote and equal it.
 It is not a detector model.
+
+**A48. Stretch data: the neutrino burst of 1987 (2026-12-25).**
+`data/atlas/models/supernova-1987a.json` has `type: "supernova_burst"`: the
+sourced `facts` the playback computes from (distance, clock, delay and mass
+limits, sidereal time) and `detectors`, each with its `site_id` and `events`
+(`n`, `t_ms`, `e_mev`, `de_mev`, `background`). A detector quotes its paper's
+columns of `times` and `energies`; each event must stand at its own place in
+both. `models.py` checks the file. It is not a detector model.
 
 **A49. The figures of "One second at the LHC" (2026-12-25).**
 `data/atlas/models/one-second.json` has `type: "one_second_facts"`: the sourced
