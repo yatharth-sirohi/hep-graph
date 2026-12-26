@@ -15,17 +15,23 @@
   "plot": "electric-dipole-moment",
   "points": [
     {
+      "as_written": "1.6×10−27",
       "confidence": "verified",
-      "draw": false,
       "key": "limit",
       "kind": "limit",
-      "locator": "PDG listing (2025 update), electric dipole moment, the row of this paper (doi:10.1103/PhysRevLett.88.071805)",
+      "level": {
+        "display": "90% CL",
+        "method": null,
+        "value": 0.9
+      },
+      "locator": "The authors’ copy at OSTI (record 792941), end of the results",
       "panel": "electron",
-      "quote": "VALUE (10−28 e cm) ... 6.9 ± 7.4 REGAN 02",
+      "quote": "The limit is |de | ≤ 1.6×10−27e cm with 90%-conﬁdence.",
       "series": "tl",
+      "side": "upper",
       "unit": "e cm",
-      "verified_at": "2026-12-22",
-      "why_not": "The listing gives the measured value and its uncertainty, and no upper limit."
+      "value": 1.6e-27,
+      "verified_at": "2026-12-22"
     }
   ],
   "result_id": null,
@@ -34,7 +40,7 @@
   "short_label": "Berkeley 2002",
   "slug": "berkeley-2002-edm",
   "sources": [
-    "src:plots-pdg-2025-electron-edm-listing"
+    "src:plots-berkeley-2002"
   ],
   "superseded_by": null,
   "type": "measurement"

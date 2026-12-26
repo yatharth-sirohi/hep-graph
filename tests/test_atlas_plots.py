@@ -127,7 +127,7 @@ MINIMUM = {
     "w-mass": {"main": 20, "first": 8},
     "rare-kaon-decays": {"charged": 10, "neutral": 13},
     "sterile-neutrinos": {"electron": 12, "appearance": 19, "muon": 11},
-    "electric-dipole-moment": {"neutron": 7, "electron": 5},
+    "electric-dipole-moment": {"neutron": 7, "electron": 6},
 }
 
 
