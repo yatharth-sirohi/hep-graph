@@ -700,9 +700,10 @@ LHCb's RICH2 and magnet coils, JUNO's coils. The technical design reports that m
 CERN's document server, which refuses automated reading (`reports/review-F6d-1.json`).
 Size L. Helps: physicist, teacher. State: needs the owner's decision (question 3).
 
-**4.9 Plots for the 22 topics that have none.**
-Evidence: sixteen plots and the dark-matter limits page answer the question of 27 of 49 topics
-(`static/atlas/js/views/plot-rows.js`; the six plots of `wp/PL1` to `wp/PL6` added six topics).
+**4.9 Plots for the 20 topics that have none.**
+Evidence: 22 plots and the dark-matter limits page answer the question of 29 of 49 topics
+(`static/atlas/js/views/plot-rows.js`). Of the six plots of `wp/PL7` to `wp/PL12`, hadron structure and charm
+physics gained a figure; lepton universality, the dipole moments and the weak mixing angle belong to topics that show another plot.
 Size L. Helps: newcomer, teacher. State: open.
 
 **4.10 Names of the parts on the walk-in view.**
@@ -775,7 +776,7 @@ the upright tube, MuLan and PEN are as they were.
 Evidence: `/atlas/view/one-second` varies the trigger, the bunches and the pile-up, but not the luminosity or
 the collision energy, and it has no production rates of the W, the Z, the top quark and the Higgs from sourced
 cross-sections; the owner's brief asked for both.
-Size M. Helps: newcomer, teacher. State: open.
+Size M. Helps: newcomer, teacher. State: closed by `wp/SEC2` (address keys `os1` to `os5`).
 
 **4.28 The top quark discovery has its data and no page.**
 Evidence: `data/atlas/models/discovery-top.json` (`wp/DS2`) holds eight published checkpoints. The page
@@ -793,6 +794,12 @@ no significance, "more than" before a lower bound, and three strands (atmospheri
 Size M. Helps: newcomer, teacher. State: closed by `wp/DS4` (`/atlas/view/discovery/oscillation`).
 
 ### Upkeep
+
+**4.30 Eleven plot papers give a report number as their journal.**
+Evidence: `grep -n '"journal": ".*-PUB-' data/atlas/sources/plots-*.json`: the import tool reads arXiv's "Report
+number" where there is no "Journal reference", and the citation and the BibTeX file print it. The 2020 theory
+review was corrected by hand (`wp/I8`); the tool and the rest are not.
+Size S. Helps: physicist. State: open.
 
 **4.17 The measurement import tool has four known limits.**
 Evidence: it rejects numbers written "5.7 * 10^{25}" (`reports/build-R4-1.json`); it cannot quote

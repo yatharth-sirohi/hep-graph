@@ -197,12 +197,11 @@ removed.
 
 ## The physics plots (published)
 
-A later plot, the missing solar neutrinos (`missing-solar-neutrinos`), heads the
-solar-neutrinos topic page in place of the mixing plot.
-
-Sixteen plots at `/atlas/view/plot`, each panel with a lede, a "how to read it", the
+Twenty-three plots at `/atlas/view/plot`, each panel with a lede, a "how to read it", the
 chart, the table with every paper's words, what is not drawn and why, and what
-the picture leaves out. Choices a later change should keep:
+the picture leaves out. A topic page shows one plot: `missing-solar-neutrinos` heads the
+solar-neutrinos page in place of the mixing plot, and the lepton-universality, dipole-moment and
+weak-mixing-angle plots head none, because their topics have a figure already. Choices a later change should keep:
 
 - Filled marks stand; hollow or faint ones were replaced. A small mark is one
   decay channel. Stars are hints (four-pointed for the gallium results).
