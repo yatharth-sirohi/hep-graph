@@ -69,6 +69,7 @@ const ROUTE = '/atlas/view/z-peak';
     assert.equal(await page.locator('.zp-point').count(), 25 + 1); // and the legend's
     assert.equal(await page.locator('#zp-species tbody tr').count(), 3);
     assert.equal(await page.locator('#zp-thought').isVisible(), false);
+    assert.match(await page.locator('.zp-main').innerText(), /corrected for the spread of the beam energy/);
     assert.match(await page.title(), /^Count the neutrino families/);
   });
 

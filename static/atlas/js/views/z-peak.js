@@ -138,7 +138,7 @@ export async function mount(ctx) {
   const pointsNote = h('p', { class: 'zp-help' }, [
     `Points: ${data.points.experiment}\u2019s ${data.points.rows.length} measured cross-sections (`,
     cite(data.points.rows[0], 'OPAL, Table 8'),
-    '), one experiment\u2019s, not the four combined, and the same whichever published inputs you choose. The bars are statistical errors; most are smaller than the dots.',
+    '), one experiment\u2019s, not the four combined, and the same whichever published inputs you choose. They are the values OPAL corrected for the spread of the beam energy. The bars are statistical errors; most are smaller than the dots.',
   ]);
 
   const RULER = { from: 2.94, to: 3.04 };
