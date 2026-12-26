@@ -1146,6 +1146,7 @@ ended.
 
 Data file, validator rule, calculation, tests and design note are done and checked; no page. Each needs the page, its
 browser suite and a merge. M each. Helps: physicist, student.
+What every tool page must have, and the reserved names, are in [walk-in/TOOLS_BRIEF.md](walk-in/TOOLS_BRIEF.md).
 
 | Branch | Tool | Address and keys kept for it |
 |---|---|---|
@@ -1168,6 +1169,7 @@ and a new check in `hepgraph/atlas/models.py` needs a unique name and a row in `
 ### Packages stopped before they were finished
 
 Unchecked, all cut from the round 2 tree `707688cd`, so each needs the round 3 tree merged in first. M each.
+Their briefs are in [walk-in/STOPPED_PACKAGES.md](walk-in/STOPPED_PACKAGES.md).
 
 - Fire a particle: `wp/FP3a` (ALEPH, Belle II, CDF, D0, STAR), `wp/FP3b` (SNO, KamLAND, Borexino, Daya Bay, Hyper-Kamiokande), `wp/FP3c` (XENONnT, MicroBooNE).
 - `wp/SE3`: what the detector sees, six more. Leave its generated files out (commit `332784e1`).
@@ -1178,7 +1180,7 @@ Unchecked, all cut from the round 2 tree `707688cd`, so each needs the round 3 t
 
 ### Ideas not built
 
-The full texts were in the build's scratch area. The owner's test applies to each: the visitor changes a real quantity
+The full texts are in [walk-in/IDEAS_ROUND2.md](walk-in/IDEAS_ROUND2.md), [walk-in/IDEAS_ROUND3.md](walk-in/IDEAS_ROUND3.md) and [walk-in/IDEAS_ROUND4.md](walk-in/IDEAS_ROUND4.md). The owner's test applies to each: the visitor changes a real quantity
 and sees the physics respond.
 
 **From the first ideas pass (letters S and N there):**

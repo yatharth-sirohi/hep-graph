@@ -1,5 +1,5 @@
 > Copied on 26 December 2026 from the build's working notes (audit/IDEAS_ROUND4.md), written between 24 and 26 December 2026.
-> The fourth ideas pass (30 ideas: an analyst, an instrument student, a phenomenology student). The audience is physics undergraduates and graduate students. Which ideas were built is in the [worklog](../2026-12-walk-in.md), section 6, and in the close-out section of the [backlog](../BACKLOG.md).
+> The third ideas pass of the worklog and backlog (30 ideas: an analyst, an instrument student, a phenomenology student; round 4 in the file name). The audience is physics undergraduates and graduate students. Which ideas were built is in the [worklog](../2026-12-walk-in.md), section 6, and in the close-out section of the [backlog](../BACKLOG.md).
 
 # Ideas for round 4 (ideas pass of 26 December: an analyst, an instrument student, a phenomenology student)
 Judged by the owner's rule: the visitor changes a real quantity and sees the physics respond, using published numbers with sources; each tool lets the visitor download its numbers with sources.

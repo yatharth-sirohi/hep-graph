@@ -1,5 +1,5 @@
 > Copied on 26 December 2026 from the build's working notes (audit/IDEAS_ROUND3.md), written between 24 and 26 December 2026.
-> The third ideas pass (30 ideas, three physics visitors). The audience is physics undergraduates and graduate students. Which ideas were built is in the [worklog](../2026-12-walk-in.md), section 6, and in the close-out section of the [backlog](../BACKLOG.md).
+> The second ideas pass of the worklog and backlog (30 ideas, three physics visitors; round 3 in the file name). The audience is physics undergraduates and graduate students. Which ideas were built is in the [worklog](../2026-12-walk-in.md), section 6, and in the close-out section of the [backlog](../BACKLOG.md).
 
 # Ideas for round 3 (ideas pass of 25 December, three physics visitors)
 Judged by the owner's rule: the visitor changes a real quantity and sees the physics respond, using published numbers with sources; each tool lets the visitor download its numbers with sources.
