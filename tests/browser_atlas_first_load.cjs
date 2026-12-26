@@ -268,6 +268,37 @@ const FAILED = "This part could not be loaded. Check the connection and try agai
     }
   });
 
+  await record("the parts of a record: on a slow connection each place says it is loading", async () => {
+    // Held until each has been seen; an empty stage or panel would read as "nothing here".
+    for (const [address, place, drawn] of [
+      ["/atlas/detector/cms", "#detail-panel .loading-note", "#detail-panel .record-card"],
+      ["/atlas/map/fermilab", ".map-loading .loading-note", "#map-view .record-card"],
+      ["/atlas/view/detector-scale", ".view-host .loading-note", ".view-host svg"],
+    ]) {
+      const { context, page, errors } = await fresh(null);
+      let release;
+      const held = new Promise((resolve) => { release = resolve; });
+      await page.route(/\/details\.json/, async (route) => { await held; await route.continue(); });
+      await page.goto(base + address);
+      await page.locator(place).waitFor();
+      assert.match(await page.locator(place).innerText(), /^Loading/, address);
+      if (address.includes("/map/")) {
+        // Left before it arrives, and come back to: one note, and none over the globe.
+        const go = (entity) => page.evaluate((to) => import("/atlas/js/state.js").then((state) => state.navigate({ entity: to })), entity);
+        await go(null);
+        await page.locator(".map-loading").waitFor({ state: "detached" });
+        await go({ type: "map", slug: "fermilab" });
+        await page.locator(place).waitFor();
+        assert.equal(await page.locator(".map-loading").count(), 1);
+      }
+      release();
+      await page.locator(drawn).first().waitFor({ timeout: 90000 });
+      assert.equal(await page.locator(".map-loading").count(), 0, address);
+      assert.deepEqual(errors, [], address);
+      await context.close();
+    }
+  });
+
   await record("the parts of a record: blocked, the page says so and never calls them unrecorded", async () => {
     const { context, page, errors } = await fresh(null);
     const net = await gate(page, /\/details\.json/);

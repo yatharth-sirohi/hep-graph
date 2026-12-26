@@ -182,6 +182,20 @@ function coversGlobe(entity) {
 }
 
 /** Where the map would have been, when its module could not be fetched. */
+/** In the map's place while its code and the records' details are on their way. */
+function showMapLoading() {
+  const box = document.createElement('section');
+  box.className = 'map-view map-loading';
+  box.style.display = 'block';
+  const note = document.createElement('p');
+  note.className = 'loading-note';
+  note.setAttribute('role', 'status');
+  note.style.margin = 'var(--space-4)';
+  note.textContent = 'Loading the local map…';
+  box.appendChild(note);
+  document.getElementById('atlas-main').appendChild(box);
+}
+
 function showMapLoadError(retry, leave) {
   const box = document.createElement('section');
   box.className = 'map-view map-load-error';
@@ -712,6 +726,7 @@ async function main() {
 
   async function applyEffective(current) {
     const ticket = ++mapTicket;
+    document.querySelector('.map-loading')?.remove();
     const mapError = document.querySelector('.map-load-error');
     if (mapError) {
       mapError.remove();
@@ -885,6 +900,7 @@ async function main() {
       els.detailPanel.innerHTML = '';
       if (!localmap) {
         let module = null;
+        showMapLoading();
         try {
           // With the parts of the records its cards show (loader.js, getDetails).
           [module] = await Promise.all([import('./localmap.js'), loader.getDetails()]);
@@ -893,6 +909,7 @@ async function main() {
         }
         localmap = module || localmap;
         if (ticket !== mapTicket) return;
+        document.querySelector('.map-loading')?.remove();
         if (!localmap) {
           showMapLoadError(() => applyState(state.get()), () => state.navigate({ entity: null }));
           return;
