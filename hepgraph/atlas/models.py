@@ -3346,7 +3346,7 @@ def _fire_pages(models: dict) -> dict[str, tuple[str, str]]:
     """`view/fire` and one `view/fire/<slug>` for each detector "Fire a particle" can use."""
     text = 'Send an electron, photon, muon, pion, neutron or neutrino into {} and see how far it gets.'
     other = 'Send a particle into {} and see what the detector records.'
-    named = lambda name: f'the {name}' if name.endswith('detector') else name
+    named = lambda name: f'the {name}' if name.endswith(('detector', 'array')) else name
     out = {f'view/fire/{slug}': (f'Fire a particle in {named(row["name"])}', (other if row['fire']['kind'] == 'signals' else text).format(named(row['name'])))
            for slug, row in sorted(models.items()) if (row.get('fire') or {}).get('ok')}
     if out:
