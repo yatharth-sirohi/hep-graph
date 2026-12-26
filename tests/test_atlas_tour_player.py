@@ -248,4 +248,5 @@ def test_search_finds_every_tour_and_tours_json_is_only_fetched_lazily(built: di
     app = (JS / "app.js").read_text(encoding="utf-8")
     assert "getTours" not in app
     callers = {p.name for p in JS.rglob("*.js") if "getTours" in p.read_text(encoding="utf-8")}
-    assert callers == {"loader.js", "modes.js", "panels.js", "tours.js"}
+    # (kit-gather.js: for a tour the reader has put in the seminar kit, when the kit is downloaded)
+    assert callers == {"loader.js", "modes.js", "panels.js", "tours.js", "kit-gather.js"}

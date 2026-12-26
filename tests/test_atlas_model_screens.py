@@ -46,7 +46,7 @@ def test_the_walk_starts_inside_every_model_that_can_be_walked_into(bundles):
 @needs_node
 def test_outside_one_drawn_part_is_not_said_to_be_outside_the_detector(bundles):
     got = _node("""
-console.log(JSON.stringify(['babar', 'microboone', 'cms'].map((slug) => {
+console.log(JSON.stringify(['babar', 'sbnd', 'cms'].map((slug) => {
   const c = D.walkContext(input[slug]);
   return [D.whereWords('outside', null, c), D.walkText(1.2, null, 'outside', null, c), D.walkNote(1.2, 'outside', null, c)];
 })));""", bundles)
@@ -77,9 +77,9 @@ def test_titles_claim_inside_and_out_only_where_there_is_an_inside(bundles):
                  ".map(([s, b]) => [s, [R.pageName(b.name, b), D.canWalk(b), D.canCut(b)]]))));", bundles)
     for slug, bundle in bundles.items():
         assert said[slug][0] == models.page_title(bundle["name"], bundle), slug
-    assert said["aleph"] == ["ALEPH detector, its outline", False, False]
+    assert said["opal"] == ["OPAL detector, its outline", False, False]
     assert said["babar"][0] == "BaBar detector, one part of it"
-    assert said["microboone"][0] == "MicroBooNE detector, its main sensitive volume"
+    assert said["sbnd"][0] == "SBND detector, its main sensitive volume"
     assert said["cms"] == ["CMS detector, inside and out", True, True]
     assert said["hyper-kamiokande"][0].endswith(", inside and out")
     long = "A" * 30 + " " + "B" * 40 + ", its outline"
