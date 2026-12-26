@@ -35,7 +35,7 @@
 .dc-fill { position: absolute; inset: 0 auto 0 0; background: var(--teal); }
 .dc-passed .dc-fill { background: var(--amber); }
 .dc-five { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: currentColor; }
-.dc-readout .dc-scale { position: relative; height: 1.5em; margin: 0; font-size: var(--text-sm); color: var(--muted); }
+.dc-readout .dc-scale, .dc-now .dc-scale { position: relative; height: 1.5em; margin: 0; font-size: var(--text-sm); color: var(--muted); }
 .dc-scale span { position: absolute; top: 0; white-space: nowrap; }
 .dc-scale span + span { transform: translateX(-50%); }
 .dc-formula, .dc-note { font-size: var(--text-sm); color: var(--muted); }
@@ -75,8 +75,47 @@
 .dc-events text { fill: currentColor; font-family: var(--font-ui); font-size: 13px; }
 .dc-real-dot { fill: var(--amber); }
 @media (max-width: 600px) {
-  .dc-page > .dc-cases { order: -1; flex-wrap: nowrap; }
-  .dc-cases a { flex: 1 1 0; text-align: center; font-size: var(--text-xs); padding-inline: 4px; }
+  /* One row that slides sideways: two rows would push Play off the first screen. */
+  .dc-page > .dc-cases { order: -1; flex-wrap: nowrap; overflow-x: auto; position: relative; }
+  .dc-cases a { flex: 0 0 auto; text-align: center; font-size: var(--text-xs); padding-inline: 4px; }
   #dc-enough th, #dc-enough td { padding: 6px 3px; font-size: var(--text-xs); }
   #dc-enough thead th { overflow-wrap: anywhere; }
+}
+
+/* The pages of published checkpoints (views/discovery-published.js). */
+.dc-published-note { display: inline-block; padding: 2px var(--space-2); border: 1px solid var(--teal); border-radius: var(--radius-sm); font-weight: 600; }
+.dc-now h3, .dc-head { margin: 0; font-size: var(--text-lg); }
+.dc-now p { margin: var(--space-2) 0 0; }
+.dc-now dl { margin: var(--space-2) 0 0; }
+.dc-now dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-3); padding: 2px 0; border-bottom: 1px solid var(--line); }
+.dc-now dt { color: var(--muted); }
+.dc-now dd { margin: 0 0 0 auto; font-weight: 700; }
+.dc-who { color: var(--muted); }
+.dc-now .dc-scale { margin: 0; }
+.dc-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }
+@media (max-width: 900px) { .dc-pair { grid-template-columns: minmax(0, 1fr); } }
+.dc-svg .dc-real-stamp { fill: currentColor; }
+.dc-svg .dc-bold { font-weight: 700; }
+.dc-expect { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.dc-error { stroke: currentColor; stroke-width: 1.5; }
+.dc-stat { stroke: var(--teal); stroke-width: 5; }
+.dc-total { stroke: var(--teal); stroke-width: 1.5; }
+.dc-mark { fill: var(--amber); stroke: var(--amber); stroke-width: 2; }
+.dc-hollow { fill: var(--panel); }
+.dc-current { stroke: currentColor; }
+.dc-cards tr[aria-current="step"] > * { border-bottom-color: var(--teal); background: color-mix(in srgb, var(--teal) 14%, transparent); }
+@media (max-width: 600px) {
+  /* The picture comes before the introduction, so that it and Play share the first screen. */
+  .dc-page.dc-published > * { order: 2; }
+  .dc-page.dc-published > .dc-cases { order: -2; }
+  .dc-page.dc-published > .dc-run { order: -1; }
+  .dc-page.dc-published > .dc-stage { order: 0; }
+  .dc-page.dc-published > .dc-intro { order: 1; }
+  .dc-published > .dc-stage { display: flex; flex-direction: column; gap: var(--space-3); }
+  .dc-published .dc-run .dc-btn { flex: 1 1 28%; }
+  .dc-cards, .dc-cards tbody, .dc-cards tr, .dc-cards th, .dc-cards td { display: block; }
+  .dc-cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .dc-cards tr { padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+  .dc-cards th, .dc-cards td { border: 0; padding: 1px 0; }
+  .dc-cards td::before { content: attr(data-label) ": "; color: var(--muted); }
 }

@@ -17,6 +17,8 @@ export function warningFor(item) {
   if (item.parts[1] === 'limits' && new URLSearchParams(item.query).has('wp')) {
     return 'The triangle is a hypothetical model point: an exercise, not data.';
   }
+  // The top and oscillation pages show published numbers only: nothing on them is made up.
+  if (item.parts[1] === 'discovery' && ['top', 'oscillation'].includes(item.parts[2])) return '';
   return WARNINGS[item.parts[1]] || '';
 }
 

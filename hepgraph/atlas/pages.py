@@ -113,6 +113,10 @@ VIEW_PAGES = {
                          'The 1983 discovery: a handful of events on almost no background, made-up and as published.'),
     'view/discovery/w': ('Watch a discovery grow: the W boson',
                          'The 1983 discovery: single electrons with missing energy, made-up and as published.'),
+    'view/discovery/top': ('Watch a discovery grow: the top quark',
+                           'Step through what CDF and D0 published, from first evidence to the mass, with every value sourced.'),
+    'view/discovery/oscillation': ('Watch a discovery grow: neutrino oscillation',
+                                   'Up-going against down-going neutrinos, then solar and laboratory results, as published.'),
     'view/baseline': ('Why each neutrino experiment sits where it does',
                       'Distance against neutrino energy: change the distance, energy or mass splitting and see where '
                       'reactor and beam experiments stand.'),

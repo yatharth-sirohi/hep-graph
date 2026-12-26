@@ -783,14 +783,14 @@ Evidence: `data/atlas/models/discovery-top.json` (`wp/DS2`) holds eight publishe
 paper; the top needs checkpoints only: three CDF channels (tagged jets, not events) and D0's count, each beside
 its background with its uncertainty, a stated significance or probability, then the mass and the rate with
 theirs. The file's own caveat says a plain count does not give the paper's significance.
-Size M. Helps: newcomer, teacher. State: open.
+Size M. Helps: newcomer, teacher. State: closed by `wp/DS4` (`/atlas/view/discovery/top`).
 
 **4.29 The neutrino oscillation discovery has its data and no page.**
 Evidence: `data/atlas/models/discovery-oscillation.json` (`wp/DS3`) holds ten checkpoints. The quantity is an
 up-down asymmetry with its uncertainty against exposure in kt yr, not a peak: the page needs up-going and
 down-going counts with the no-oscillation simulation beside them, a value with uncertainties, checkpoints with
 no significance, "more than" before a lower bound, and three strands (atmospheric, solar, laboratory).
-Size M. Helps: newcomer, teacher. State: open.
+Size M. Helps: newcomer, teacher. State: closed by `wp/DS4` (`/atlas/view/discovery/oscillation`).
 
 ### Upkeep
 

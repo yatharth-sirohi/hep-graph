@@ -1,4 +1,4 @@
-/* Watch a discovery grow (models.md 5.5, BUILD_PLAN correction 13).
+/* Watch a discovery grow (models.md 5.5, BUILD_PLAN correction 13), its five pages.
      HEP_URL=http://127.0.0.1:8790 node tests/browser_atlas_discovery.cjs
    Uses the generated data tree. Every check waits on state, never on a number of milliseconds.
    HEP_ONLY="words" runs only the checks whose name holds them. */
@@ -35,7 +35,7 @@ const PAPER = 10.6; // fb^-1 behind the paper's four-lepton table
       page.requested = [];
       page.on('request', (request) => page.requested.push(new URL(request.url()).pathname));
       await page.goto(base + route + query);
-      if (ready) await page.locator('.dc-svg').waitFor();
+      if (ready) await page.locator('.dc-svg').first().waitFor();
       return page;
     };
     try {
@@ -272,6 +272,102 @@ const PAPER = 10.6; // fb^-1 behind the paper's four-lepton table
         const host = document.querySelector('#view-host');
         return host.scrollWidth <= host.clientWidth;
       }));
+      await page.evaluate(fs.readFileSync(axePath, 'utf8'));
+      const found = await page.evaluate(async () => (await window.axe.run(document.querySelector('#view-host'), {
+        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
+      })).violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`));
+      assert.deepEqual(found, []);
+      await page.context().close();
+    }
+  });
+
+  const TOP = '/atlas/view/discovery/top';
+  const OSC = '/atlas/view/discovery/oscillation';
+  const marks = (page, id) => page.locator(`${id} .dc-mark`).count();
+
+  await record('the top: published checkpoints one by one, nothing between or ahead of them', async (open) => {
+    const page = await open('', DESKTOP, { route: TOP });
+    await waitQuery(page, 'dc', '1');
+    assert.match(await page.title(), /^Watch a discovery grow: the top quark/);
+    assert.match(await text(page, '#dc-published-note'), /Nothing on this page is made up/);
+    assert.match(await text(page, '#dc-z'), /^2\.8 \u03c3/);
+    assert.equal(await marks(page, '#dc-mass-chart'), 1);
+    assert.equal(await page.locator('#dc-reported tbody tr').count(), 1);
+    assert.equal(await page.locator('#dc-counts [data-observed]').count(), 3);
+    assert.match(await page.locator('#dc-counts').textContent(), /0\.56 \+0\.25 \u22120\.13 expected/);
+    await page.click('#dc-next');
+    await waitQuery(page, 'dc', '2');
+    assert.match(await text(page, '#dc-z'), /^4\.8 \u03c3/);
+    assert.equal(await text(page, '#dc-mass'), '176 \u00b1 8 \u00b1 10');
+    assert.equal(await marks(page, '#dc-mass-chart'), 2);
+    await page.locator('#dc-step').focus();
+    await page.keyboard.press('End');
+    await waitQuery(page, 'dc', '8');
+    assert.equal(await text(page, '#dc-z'), 'No significance stated here');
+    assert.equal(await text(page, '#dc-mass'), '174.34 \u00b1 0.64');
+    assert.equal(await page.locator('#dc-reported tbody tr').count(), 8);
+    assert.equal(await page.locator('#dc-mass-chart path, #dc-mass-chart polyline').count(), 0);
+    assert.ok(await page.locator('#dc-next').isDisabled());
+    assert.equal(await page.locator('.dc-cases a').count(), 5);
+    const shared = await open('?dc=3', DESKTOP, { route: TOP });
+    assert.match(await text(shared, '#dc-now'), /D0, March 1995 paper[\s\S]*4\.6 \u03c3[\s\S]*199 \+19 \u221221 \u00b1 22/);
+    const links = await shared.locator('#dc-now a').evaluateAll((els) => els.map((el) => el.href));
+    assert.deepEqual(links, ['https://arxiv.org/abs/hep-ex/9503003']);
+  });
+
+  await record('the oscillation: counts up and down, three strands, bounds, and no significance where none is printed', async (open) => {
+    const page = await open('', DESKTOP, { route: OSC });
+    assert.equal(await text(page, '#dc-z'), 'No significance stated here');
+    assert.equal(await page.locator('#dc-asymmetry .dc-mark').count(), 0);
+    const bars = await page.locator('#dc-updown [data-fact]').evaluateAll((els) => els.map((el) => [el.dataset.fact, Number(el.getAttribute('width'))]));
+    const width = Object.fromEntries(bars);
+    assert.deepEqual(Object.keys(width), ['up_mu', 'down_mu', 'up_e', 'down_e']);
+    assert.ok(Math.abs(width.up_mu / width.down_mu - 102 / 195) < 0.01, JSON.stringify(width));
+    assert.match(await page.locator('#dc-updown').textContent(), /189\.3[\s\S]*193\.6[\s\S]*67\.6[\s\S]*66\.8/);
+    await page.click('#dc-next');
+    await page.click('#dc-next');
+    assert.match(await text(page, '#dc-z'), /^more than 6 \u03c3/);
+    assert.equal(await page.locator('#dc-asymmetry .dc-mark').count(), 2);
+    const end = await open('?dc=10', DESKTOP, { route: OSC });
+    const strands = await end.locator('#dc-timeline .dc-mark').evaluateAll((els) => els.map((el) => el.dataset.strand));
+    assert.equal(strands.length, 10 + 3); // ten checkpoints and the key
+    assert.deepEqual([...new Set(strands)].sort(), ['atmospheric', 'laboratory', 'solar']);
+    assert.match(await end.locator('#dc-timeline').textContent(), />6[\s\S]*>12/);
+  });
+
+  await record('published pages: Play steps on and stops; reduced motion has Earlier and Later only', async (open) => {
+    const page = await open('?dc=7', DESKTOP, { route: TOP });
+    await page.click('#dc-play');
+    assert.equal(await text(page, '#dc-play'), 'Pause');
+    await waitQuery(page, 'dc', '8');
+    assert.equal(await text(page, '#dc-play'), 'Play');
+    const still = await open('', { ...DESKTOP, reducedMotion: 'reduce' }, { route: TOP });
+    assert.ok(await still.locator('#dc-play').isHidden());
+    assert.ok(await still.locator('#dc-next').isVisible());
+  });
+
+  await record('published pages on a phone, and axe', async (open) => {
+    assert.ok(axePath, 'axe-core is on NODE_PATH');
+    for (const [route, options] of [[TOP, PHONE], [OSC, PHONE], [TOP, DESKTOP], [OSC, DESKTOP]]) {
+      const page = await open(options === PHONE ? '?dc=3' : '?dc=3&theme=projector', { ...options, reducedMotion: 'reduce' }, { route });
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+      assert.ok(await page.evaluate(() => {
+        const host = document.querySelector('#view-host');
+        return host.scrollWidth <= host.clientWidth;
+      }));
+      if (options === PHONE) {
+        const small = await page.locator('.dc-controls button:visible, .dc-controls input').evaluateAll((els) => els
+          .filter((el) => el.getBoundingClientRect().height < 43.5).map((el) => el.id));
+        assert.deepEqual(small, []);
+        const own = await page.locator('.dc-cases [aria-current="page"]').boundingBox();
+        assert.ok(own.x >= 0 && own.x + own.width <= options.viewport.width + 1, JSON.stringify(own));
+        // The first picture begins on the first screen, and no drawn word runs out of its drawing.
+        assert.ok(await page.evaluate(() => document.querySelector('.dc-svg').getBoundingClientRect().top < window.innerHeight - 100));
+      }
+      assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('.dc-svg text')].filter((t) => {
+        const box = t.getBBox();
+        return box.x + box.width > t.ownerSVGElement.viewBox.baseVal.width + 0.5;
+      }).map((t) => t.textContent)), []);
       await page.evaluate(fs.readFileSync(axePath, 'utf8'));
       const found = await page.evaluate(async () => (await window.axe.run(document.querySelector('#view-host'), {
         runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },

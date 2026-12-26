@@ -115,9 +115,14 @@ const onShaft = (entity) => entity?.type === 'view' && /^shaft(\/|$)/.test(Strin
 const shaftDepth = (value) => (/^\d{1,5}$/.test(String(value ?? '')) ? Number(value) : null);
 // ---- watch a discovery grow (views/discovery.js): `ds` the seed, `df` the data (fb^-1 for the Higgs,
 // nb^-1 for the W and Z), `dh=0` the signal switched off.
+// `dc` the checkpoint shown on the pages of published checkpoints (top, oscillation).
 // (`dl` is a key of "design a detector" below: no key belongs to two pages.)
-const onDiscovery = (entity) => entity?.type === 'view' && /^discovery\/(higgs|z|w)$/.test(String(entity.slug));
+const onDiscovery = (entity) => entity?.type === 'view' && /^discovery\/(higgs|z|w|top|oscillation)$/.test(String(entity.slug));
 function parseDiscovery(params) {
+  if (params.has('dc')) {
+    const step = Number(params.get('dc'));
+    return { step: Number.isInteger(step) && step >= 1 && step <= 99 ? step : null };
+  }
   if (!params.has('ds') && !params.has('df') && !params.has('dh')) return null;
   const seed = Number(params.get('ds'));
   const lumi = parseFloat(params.get('df'));
@@ -129,6 +134,7 @@ function parseDiscovery(params) {
 }
 function writeDiscovery(params, view) {
   if (!view) return;
+  if (view.step) params.set('dc', String(view.step));
   if (view.seed) params.set('ds', String(view.seed));
   if (view.lumi != null) params.set('df', String(view.lumi));
   if (view.higgs === false) params.set('dh', '0');
@@ -992,7 +998,7 @@ export function patchFromLink(href) {
   if (entity) patch.entity = entity;
   const named = [['y', 'year'], ['t', 'topic'], ['s', 'status'], ['er', 'era'], ['fk', 'facilityKind'],
     ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe'], ['fp', 'fire'], ['fs', 'fire'], ['fa', 'fire'], ['fx', 'fire'], ['pt', 'powersPt'], ['rs', 'rideStop'], ['cs', 'seesCase'], ['dl', 'designView'], ['dp', 'designView'], ['dg', 'designView'],
-    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery'],
+    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery'], ['dc', 'discovery'],
     ['bt1', 'bend'], ['bt2', 'bend'], ['bt3', 'bend'], ['bt4', 'bend'], ['bt5', 'bend'],
     ['dk1', 'decay'], ['dk2', 'decay'], ['dk3', 'decay'], ['dk4', 'decay'],
     ['sn1', 'supernova'], ['sn2', 'supernova'], ['sn3', 'supernova'], ['sn4', 'supernova'],

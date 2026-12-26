@@ -7,7 +7,7 @@ export const ACTIVITY_ROWS = [
   { slug: 'shaft', title: 'Shaft ride', lead: 'Go down to an underground laboratory and watch the muon rain stop.', href: '/atlas/view/shaft' },
   { slug: 'room', title: 'Two detectors in one room', lead: 'Put two detectors side by side at the same scale.', href: '/atlas/view/room' },
   { slug: 'powers', title: 'Powers of ten', lead: 'Zoom from a person to the detector, the cavern, the LHC ring and the Earth.', href: '/atlas/view/powers' },
-  { slug: 'discovery', title: 'Watch a discovery grow', lead: 'Fill a histogram with made-up events until a discovery stands out: the Higgs, Z or W boson.', href: '/atlas/view/discovery/higgs' },
+  { slug: 'discovery', title: 'Watch a discovery grow', lead: 'Watch the Higgs, Z or W boson stand out in made-up events, or step through the results on the top quark and neutrino oscillation.', href: '/atlas/view/discovery/higgs' },
   { slug: 'one-second', title: 'One second at the LHC', lead: 'Stretch one second, set energy and luminosity, and see what is made and how little is kept.', href: '/atlas/view/one-second' },
   { slug: 'find-particle', title: 'Find a particle in real collision data', lead: 'Real CMS muon pairs: cut them and watch the J/psi, the upsilon and the Z stand out.', href: '/atlas/view/find-particle' },
   { slug: 'frontier', title: 'Today’s best, and what comes next', lead: 'How much further must the next experiments reach? Give today’s more running and see.', href: '/atlas/view/frontier' },
