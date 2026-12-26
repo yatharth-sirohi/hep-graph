@@ -7,7 +7,7 @@ import * as state from '../state.js';
 import { buildCsv, accessDate, downloadFile } from '../research/files.js';
 import { citationFor } from '../research/bibtex.js';
 import {
-  changes, choiceValue, compute, curve, downloadRows, formatState, needed, parseState, term, versus,
+  changes, choiceValue, compute, curve, downloadRows, formatState, isDataSet, needed, parseState, term, versus,
 } from './g-2-inputs-model.js';
 
 const CSS_HREF = '/atlas/g-2-inputs.css';
@@ -49,7 +49,7 @@ const minus = (text) => String(text).replace(/^-/, '\u2212');
 const one = (x) => minus(Math.round(x * 10) / 10);
 const whole = (x) => minus(Math.round(x));
 const grouped = (x) => minus(String(Math.round(x * 10) / 10).replace(/\d+/, (d) => d.replace(/\B(?=(\d{3})+$)/g, '\u2009')));
-const signed = (x) => (Math.round(x) > 0 ? `+${whole(x)}` : whole(x));
+const signed = (x) => (Math.round(x * 10) > 0 ? `+${one(x)}` : one(x));
 const capital = (words) => words[0].toUpperCase() + words.slice(1);
 const sigmaText = (x) => `${x.toFixed(1)}\u03c3`;
 
@@ -194,7 +194,9 @@ export async function mount(ctx) {
         s('circle', { cx: x(r.value), cy: r.y, r: 5.5, class: `gt-dot gt-${r.id}`, 'data-point': r.id }));
     }
     parts.push(line(x(rows[1].value), 190, x(rows[0].value), 190, 'gt-gap'),
-      ...rows.map((r) => line(x(r.value), r.y + 8, x(r.value), 196, 'gt-drop')),
+      // The measurement's line stops for the prediction's label, which it would strike through.
+      line(x(rows[0].value), rows[0].y + 8, x(rows[0].value), rows[1].y - 34, 'gt-drop'),
+      ...rows.map((r) => line(x(r.value), rows[1].y + (r === rows[1] ? 8 : -12), x(r.value), 196, 'gt-drop')),
       text((x(rows[0].value) + x(rows[1].value)) / 2, 208, `difference ${whole(out.difference)}`, { class: 'gt-note', 'text-anchor': 'middle' }),
       text(W / 2, 254, 'a\u03bc \u2212 116\u2009590\u2009000, in 10\u207b\u00b9\u00b9', { class: 'gt-tick', 'text-anchor': 'middle' }));
     points.title.textContent = 'The prediction and the measurement, each with its uncertainty';
@@ -286,11 +288,11 @@ export async function mount(ctx) {
       ' \u00d7 10\u207b\u00b9\u00b9, or ', h('strong', { id: 'gt-sigma' }, sigmaText(out.sigma)));
     badge.replaceChildren(STATUS[out.status], out.drawn ? cite(out.drawn) : '');
     badge.dataset.status = out.status;
-    spread.hidden = !(chosen && chosen.group === 'data-set' && chosen.id !== 'tau');
+    spread.hidden = !isDataSet(data, out.hvp.choice);
     const said = out.comparison;
     const bits = [];
     if (said?.difference) bits.push(`${said.difference.as_printed}`);
-    if (said?.sigma) bits.push(`${said.sigma.value}\u03c3`);
+    if (said?.sigma) bits.push(`${said.sigma.as_printed}\u03c3`);
     printed.replaceChildren(...(said
       ? ['The paper prints ', h('strong', {}, bits.join(', ')), '.', cite(said.difference || said.sigma), ' This page works from the rounded terms.']
       : []));
@@ -310,7 +312,7 @@ export async function mount(ctx) {
           ? '; even an exact leading-order HVP would not be enough' : `, or the leading-order HVP alone at most ${whole(want.hvpUncertainty)} (now ${whole(out.hvp.uncertainty)})`}.`,
     ];
     if (Math.abs(delta.fromTheory) > 0.05 || Math.abs(delta.fromExperiment) > 0.05) {
-      items.push(`Since the April 2021 case (${whole(delta.from)}, ${sigmaText(delta.sigmaFrom)}) the difference has changed by ${signed(delta.to - delta.from)}: ${signed(delta.fromTheory)} from the change of prediction and ${signed(delta.fromExperiment)} from the change of measurement.`);
+      items.push(`Since the April 2021 case (${one(delta.from)}, ${sigmaText(delta.sigmaFrom)}) the difference has changed by ${signed(delta.to - delta.from)}: ${signed(delta.fromTheory)} from the change of prediction and ${signed(delta.fromExperiment)} from the change of measurement.`);
     }
     reading.replaceChildren(...items.map((words) => h('li', {}, words)));
 

@@ -176,4 +176,9 @@ test('download rows: inputs, outputs, and every published value with its source 
   assert.equal(new Set(rows.map((r) => `${r.section}|${r.name}`)).size, rows.length);
   const own = m.downloadRows(data, m.parseState(data, { gt1: '7000~55' }));
   assert.ok(own.some((r) => r.value === 'your own combination, not a published prediction'));
+  // One data set: the paper's warning is on the row of the number itself; not for the tau or lattice values.
+  const warning = (gt1) => m.downloadRows(data, m.parseState(data, { gt1, gt2: 'wp25' })).find((r) => r.name === 'number of sigma').quote;
+  assert.match(warning('cmd3'), /cannot be interpreted as uncertainties/);
+  assert.equal(warning('tau'), '');
+  assert.equal(warning('wp25'), '');
 });

@@ -129,8 +129,15 @@ const ROUTE = '/atlas/view/g-2-inputs';
     await page.locator('#gt-terms tbody tr').first().waitFor();
     assert.deepEqual(await read(), ['cmd3', 'wp25', 'bnl06']);
     assert.equal(await query(page), 'gt1=cmd3&gt2=wp25&gt3=bnl06');
+    // The parts of the change add up as printed.
+    const [, all, theory, measured] = (await text(await open('?gt1=cmd3&gt2=wp25&gt3=world25'), '#gt-reading')).replaceAll('\u2212', '-')
+      .match(/changed by (\S+): (\S+) from the change of prediction and (\S+) from/).map(Number);
+    assert.ok(Math.abs(all - theory - measured) < 0.051, `${all} = ${theory} + ${measured}`);
     const tau = await open('?gt1=tau&gt2=wp25');
     assert.equal(await tau.locator('#gt-spread').isVisible(), false);
+    // The paper's own digits: 5.0, not 5.
+    const fnal23 = await open('?gt3=fnal23');
+    assert.match(await text(fnal23, '#gt-printed'), /The paper prints 5\.0\u03c3/);
   });
 
   await record('download the numbers: the rows, the sources and BibTeX', async (open) => {

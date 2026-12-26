@@ -80,6 +80,9 @@ export function choiceValue(data, id) {
   };
 }
 
+/** Whether a choice is one electron-positron data set, whose sigma is no significance (the tau value is not one). */
+export const isDataSet = (data, id) => Boolean(find(data.choices, id)?.methods);
+
 /** The starting inputs: {hvp: id | {value, uncertainty}, edition, hlbl: null | {value, uncertainty}, experiment}. */
 export function defaults(data) {
   return { ...data.default, hlbl: null };
@@ -277,7 +280,8 @@ export function downloadRows(data, state) {
     row('output', 'experiment uncertainty', out.experiment.uncertainty, UNIT),
     row('output', 'experiment minus prediction', out.difference, UNIT),
     row('output', 'experiment minus prediction, uncertainty', out.differenceUncertainty, UNIT),
-    row('output', 'number of sigma', out.sigma, ''),
+    // For a single data set the paper's warning goes with the number.
+    row('output', 'number of sigma', out.sigma, '', isDataSet(data, out.hvp.choice) ? data.statements.data_sets_spread : null),
     row('output', 'combination', { published: 'a published prediction', figure: 'drawn in a published figure, which prints no total for it',
       yours: 'your own combination, not a published prediction' }[out.status], '', out.drawn),
     row('output', `largest theory uncertainty for ${want.target} sigma`, want.theoryUncertainty ?? 'none reaches it', want.theoryUncertainty === null ? '' : UNIT),
