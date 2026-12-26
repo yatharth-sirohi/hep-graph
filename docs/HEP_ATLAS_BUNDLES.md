@@ -734,6 +734,10 @@ read by `views/g-2-inputs-model.js`. It is not in `models/index.json`.
 as authored, read by `views/sterile-consistency-model.js` together with the three
 panel bundles of the sterile-neutrinos plot. It is not in `models/index.json`.
 
+`models/solar-neutrinos-three.json` (A67) is
+`data/atlas/models/solar-neutrinos-three.json` as authored, read by
+`views/solar-neutrinos-three-model.js`. It is not in `models/index.json`.
+
 `models/powers-of-ten.json` (A34, `scale_stops.py`) is the lazy bundle of
 `/atlas/view/powers`: `person: {m}`, `detector_slug`, `cavern` (`name` and
 `length`/`width`/`height`), `ring` (`name`, `site`, `circumference`, `outline` as

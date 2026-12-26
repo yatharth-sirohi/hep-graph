@@ -28,6 +28,7 @@ export const ACTIVITY_ROWS = [
   { slug: 'sterile', title: 'Test a sterile neutrino', lead: 'Choose a fourth neutrino and see which experiments rule it out.', href: '/atlas/view/sterile-consistency' },
   { slug: 'neutron-edm', title: 'Search for a neutron electric dipole', lead: 'Turn the four knobs of the experiment and see how small a dipole it can exclude.', href: '/atlas/view/neutron-edm' },
   { slug: 'time-of-flight', title: 'Kaon or pion? Time it', lead: 'Time a particle over a few metres and see whether its mass shows.', href: '/atlas/view/time-of-flight' },
+  { slug: 'solar-neutrinos-three', title: 'The missing solar neutrinos', lead: 'Test where the neutrinos went against three reactions measured in heavy water.', href: '/atlas/view/solar-neutrinos-three' },
   { slug: 'design', title: 'Design a detector', lead: 'Choose layers to catch a particle and see what gets through.', href: '/atlas/view/design' },
   { slug: 'supernova', title: 'The 1987 supernova', lead: 'Play back the neutrinos from an exploding star, then give them a mass.', href: '/atlas/view/supernova-1987a' },
   { slug: 'error-budget', title: 'What the plus-or-minus is made of', lead: 'Split published error bars into statistical and systematic parts, and add data.', href: '/atlas/view/error-budget/higgs-mass' },
@@ -70,4 +71,5 @@ export const ACTIVITY_WORDS = {
   sterile: ['sterile neutrino', 'LSND and MiniBooNE anomaly', 'fourth neutrino'],
   'neutron-edm': ['neutron EDM', 'electric dipole moment', 'ultracold neutrons'],
   'time-of-flight': ['time of flight', 'particle identification', 'tell a kaon from a pion'],
+  'solar-neutrinos-three': ['solar neutrino problem', 'do neutrinos change type', 'heavy water three reactions'],
 };

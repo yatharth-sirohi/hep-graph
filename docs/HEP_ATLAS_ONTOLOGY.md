@@ -1296,6 +1296,15 @@ the citation of each source id used. `models.py` requires exactly its keys and
 checks them with the layer models' rules for sourced values. It is not a
 detector model.
 
+**A67. Stretch data: solar neutrinos from three reactions (2026-12-26).**
+`data/atlas/models/solar-neutrinos-three.json` has `type: "solar_facts"` and
+`flux_unit` `10^6 cm^-2 s^-1`: SNO's three fluxes with their two-sided errors,
+the two published flavour fluxes and their significance, the solar model's
+flux, the elastic-scattering ratio and the 2011 total and survival probability
+(`facts`), and the cited statements about the reactions (`formulae`).
+`models.py` checks each sourced value and that every number and its errors stand
+in the quote. It is not a detector model.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human

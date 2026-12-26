@@ -314,6 +314,19 @@ function parseSterile(params) {
 function writeSterile(params, view) {
   for (const [param, key] of STERILE_PARAMS) if (view?.[key] != null && view[key] !== '') params.set(param, String(view[key]));
 }
+// ---- solar neutrinos from three reactions (views/solar-neutrinos-three.js): `so1` the total flux,
+// `so2` the share still electron type in %, `so3` the reactions counted. Only what was changed.
+const onSolar = (entity) => entity?.type === 'view' && /^solar-neutrinos-three\/?$/.test(entity.slug);
+const SOLAR_PARAMS = [['so1', /^\d{1,2}(\.\d{1,2})?$/], ['so2', /^\d{1,3}(\.\d)?$/], ['so3', /^(cc|es|nc)(\.(cc|es|nc)){0,2}$/]];
+function parseSolar(params) {
+  const out = {};
+  for (const [key, shape] of SOLAR_PARAMS) if (shape.test(params.get(key) ?? '')) out[key] = params.get(key);
+  return Object.keys(out).length ? out : null;
+}
+function writeSolar(params, view) {
+  for (const [key] of SOLAR_PARAMS) if (view?.[key] != null) params.set(key, view[key]);
+}
+
 // ---- two detectors in one room (views/room.js): `ml` (<detector>/<part>) and `mc` ----
 const onRoom = (entity) => entity?.type === 'view' && /^room(\/|$)/.test(String(entity.slug));
 // ---- room -- end --------------------------------------------------------------
@@ -590,6 +603,7 @@ function parseSearch(search) {
     sterile: parseSterile(params),
     edm: parseEdm(params),
     tof: parseTof(params),
+    solar: parseSolar(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -777,6 +791,7 @@ function buildURL(state) {
   if (onSterile(state.entity)) writeSterile(params, state.sterile);
   if (onEdm(state.entity)) for (const k of EDM_PARAMS) if (state.edm?.[k] != null) params.set(k, state.edm[k]);
   if (onTof(state.entity)) writeTof(params, state.tof);
+  if (onSolar(state.entity)) writeSolar(params, state.solar);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -858,6 +873,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onSterile(current.entity)) current.sterile = null;
   if (!onEdm(current.entity)) current.edm = null;
   if (!onTof(current.entity)) current.tof = null;
+  if (!onSolar(current.entity)) current.solar = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   if ('entity' in patch && !('kit' in patch) && previousEntity?.slug !== current.entity?.slug) current.kit = null;
@@ -959,6 +975,7 @@ export function patchFromLink(href) {
     ['st1', 'sterile'], ['st2', 'sterile'], ['st3', 'sterile'], ['st4', 'sterile'],
     ['ed1', 'edm'], ['ed2', 'edm'], ['ed3', 'edm'], ['ed4', 'edm'],
     ['tf1', 'tof'], ['tf2', 'tof'], ['tf3', 'tof'], ['tf4', 'tof'],
+    ['so1', 'solar'], ['so2', 'solar'], ['so3', 'solar'],
   ];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;

@@ -434,6 +434,7 @@ export async function getModel(slug) {
     'sterile-consistency',
     'neutron-edm',
     'time-of-flight',
+    'solar-neutrinos-three',
   ].includes(slug)
       || slug.startsWith('fire-') || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
@@ -609,6 +610,12 @@ export async function getNeutronEdm() {
 export async function getTimeOfFlight() {
   if (!(await isBundleListed('models/time-of-flight.json'))) throw new Error('this Atlas data has no timing figures');
   return fetchJSON('models/time-of-flight.json');
+}
+
+// ---- solar neutrinos from three reactions (views/solar-neutrinos-three.js, A67)
+export async function getSolar() {
+  if (!(await isBundleListed('models/solar-neutrinos-three.json'))) throw new Error('this Atlas data has no solar neutrino measurements');
+  return fetchJSON('models/solar-neutrinos-three.json');
 }
 
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------

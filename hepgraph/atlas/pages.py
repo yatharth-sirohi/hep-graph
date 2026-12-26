@@ -157,6 +157,9 @@ VIEW_PAGES = {
     'view/time-of-flight': ('Tell a kaon from a pion by timing it',
                             'Time a particle over a few metres and see up to what momentum a pion, a kaon and a '
                             'proton can be told apart, with the figures of ALICE and STAR.'),
+    'view/solar-neutrinos-three': ('The missing solar neutrinos, from three reactions',
+                                   'Change the flux from the Sun and the share that stays electron type, and test your '
+                                   'point against the three reactions the SNO experiment measured in heavy water.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
     **{f'view/agree/{path}': (f'Do these measurements agree? {what}',  # the words of the plot's record, as registry.js
