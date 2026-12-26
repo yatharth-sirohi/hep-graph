@@ -8,7 +8,7 @@ export const ACTIVITY_ROWS = [
   { slug: 'room', title: 'Two detectors in one room', lead: 'Put two detectors side by side at the same scale.', href: '/atlas/view/room' },
   { slug: 'powers', title: 'Powers of ten', lead: 'Zoom from a person to the detector, the cavern, the LHC ring and the Earth.', href: '/atlas/view/powers' },
   { slug: 'discovery', title: 'Watch a discovery grow', lead: 'Fill a histogram with made-up events until the Higgs bump stands out.', href: '/atlas/view/discovery/higgs' },
-  { slug: 'one-second', title: 'One second at the LHC', lead: 'Stretch one second and see how much fits in it, and how little is kept.', href: '/atlas/view/one-second' },
+  { slug: 'one-second', title: 'One second at the LHC', lead: 'Stretch one second, set energy and luminosity, and see what is made and how little is kept.', href: '/atlas/view/one-second' },
   { slug: 'ride', title: 'Ride the beam', lead: 'Follow a proton to a collision, or a neutrino through the Earth.', href: '/atlas/view/ride/lhc' },
   { slug: 'design', title: 'Design a detector', lead: 'Choose layers to catch a particle and see what gets through.', href: '/atlas/view/design' },
   { slug: 'sees', title: 'What the detector sees', lead: 'Watch a made-up particle light up the sensors of a real detector.', href: '/atlas/view/sees/super-kamiokande' },
@@ -22,5 +22,5 @@ export const ACTIVITY_WORDS = {
   room: ['two detectors', 'detectors side by side', 'compare detector sizes in 3D'],
   powers: ['how big is CMS', 'zoom from a person to the Earth', 'scale of the LHC'],
   ride: ['ride a beam', 'proton journey'],
-  'one-second': ['bunch crossings', 'trigger rate', 'pile-up'],
+  'one-second': ['bunch crossings', 'trigger rate', 'luminosity'],
 };

@@ -5,7 +5,9 @@
 //   speed      beta = sqrt(1 - (m c^2 / E)^2)
 //   one turn   T = C / (beta c),  turns per second f = 1 / T
 //   crossings  n f per second, for n bunches per beam (each taken to meet one of the other)
-//   collisions n f mu per second, for mu collisions per crossing
+//   collisions L sigma_inel per second, for luminosity L; pile-up mu = L sigma_inel / (n f)
+//   made       L sigma per second; a W or Z cross-section is the published one-flavour
+//              sigma x B divided by the branching fraction B
 //   in t       every count is its rate times t
 
 import { speedFraction } from './ride-model.js';
@@ -19,14 +21,41 @@ export const STOPS = {
 export const DEFAULT_STOP = 'lap';
 /** Screen seconds one window is stretched over. */
 export const SCREEN_SECONDS = 8;
-export const PILEUP_MIN = 1;
-export const PILEUP_MAX = 200;
+/** The collision energies, in TeV, that the data file has predictions for. */
+export const ENERGIES = ['7', '8', '13', '13.6'];
+/** The luminosity control, in units of 10^34 per cm^2 per second. */
+export const LUMI_UNIT = 1e34;
+export const LUMI_MIN = 0.1;
+export const LUMI_MAX = 7.5;
+/** The most crosses drawn in the close-up of a crossing. */
+export const MARKS_MAX = 200;
+export const MADE = {
+  w: 'W bosons', z: 'Z bosons', top: 'Top quark pairs', higgs: 'Higgs bosons',
+};
+const AREA_CM2 = { mb: 1e-27, nb: 1e-33, pb: 1e-36 };
+export const energyKey = (energy) => energy.replace('.', 'p');
 /** The slider runs from one bunch spacing to one second, evenly in the logarithm. */
 export const SLIDER_STEPS = 1000;
 
 export function published(facts) {
   const v = (key) => facts[key].value;
+  const area = (key) => v(key) * AREA_CM2[facts[key].unit];
+  const branching = { w: v('br_w_lnu') / 100, z: v('br_z_ll') / 100 };
+  const energies = Object.fromEntries(ENERGIES.map((e) => {
+    const k = energyKey(e);
+    return [e, {
+      inelastic: area(`inel_${k}`),
+      made: { // cross-sections in cm^2, every decay
+        w: area(`w_lnu_${k}`) / branching.w, z: area(`z_ll_${k}`) / branching.z,
+        top: area(`top_${k}`), higgs: area(`higgs_${k}`),
+      },
+    }];
+  }));
   return {
+    energies,
+    luminosity: v('luminosity_run3'),
+    pileupUpper: v('pileup_upper'),
+    run2Luminosity: v('run2_luminosity'),
     circumference: v('circumference'),
     beamGeV: v('beam_energy') * 1000,
     c: v('speed_of_light'),
@@ -47,10 +76,12 @@ export function published(facts) {
 }
 
 /** The speed of a beam proton, the time of one turn and the turns in a second. */
-export function machine(p) {
-  // The published beam energy is the proton's whole energy; speedFraction takes energy of motion.
-  const beta = speedFraction(p.beamGeV - p.restGeV, p.restGeV);
-  const gamma = p.beamGeV / p.restGeV;
+export function machine(p, s = null) {
+  // Each beam has half the collision energy. That is the proton's whole energy; speedFraction
+  // takes energy of motion.
+  const beamGeV = s ? Number(s.energy) * 500 : p.beamGeV;
+  const beta = speedFraction(beamGeV - p.restGeV, p.restGeV);
+  const gamma = beamGeV / p.restGeV;
   const speed = beta * p.c;
   const revolution = p.circumference / speed;
   return {
@@ -73,7 +104,7 @@ export const logToSlider = (p, log) => {
 
 /** The published case. */
 export function defaults(p) {
-  return { exp: 'atlas', window: DEFAULT_STOP, bunches: p.bunches, pileup: p.pileup };
+  return { exp: 'atlas', window: DEFAULT_STOP, bunches: p.bunches, lumi: p.luminosity / LUMI_UNIT, energy: '13.6' };
 }
 
 /** Anything asked for, made into settings the model can use. */
@@ -92,33 +123,57 @@ export function settings(p, asked = null) {
     exp: Object.hasOwn(EXPERIMENTS, String(want.exp)) ? String(want.exp) : base.exp,
     window: window_,
     bunches: whole(want.bunches, 1, machine(p).slots, base.bunches),
-    pileup: whole(want.pileup, PILEUP_MIN, PILEUP_MAX, base.pileup),
+    lumi: want.lumi != null && want.lumi !== '' && Number.isFinite(Number(want.lumi))
+      ? Math.round(clamp(Number(want.lumi), LUMI_MIN, LUMI_MAX) * 10) / 10 : base.lumi,
+    energy: ENERGIES.includes(String(want.energy)) ? String(want.energy) : base.energy,
   };
 }
 
 /** Rates per second under these settings. A trigger cannot keep more than it is given. */
 export function rates(p, s) {
-  const m = machine(p);
+  const m = machine(p, s);
   const crossing = s.bunches * m.turns;
+  const collision = s.lumi * LUMI_UNIT * p.energies[s.energy].inelastic;
   const trigger = p.trigger[s.exp];
   const l1 = Math.min(trigger.l1, crossing);
   const hlt = Math.min(trigger.hlt, l1);
-  return { turns: m.turns, crossing, collision: crossing * s.pileup, l1, hlt, l1Published: trigger.l1, hltPublished: trigger.hlt };
+  return { turns: m.turns, crossing, collision, pileup: collision / crossing, l1, hlt, l1Published: trigger.l1, hltPublished: trigger.hlt };
 }
 
 /** The length in real seconds of a window: a stop, or ten to the slider's number. */
 export function windowSeconds(p, s, window_ = s.window) {
-  if (window_ === 'lap') return machine(p).revolution;
+  if (window_ === 'lap') return machine(p, s).revolution;
   if (window_ === 'crossing') return p.spacing;
   if (window_ === 'kept') return 1 / rates(p, s).hlt;
   return clamp(10 ** window_, p.spacing, 1);
+}
+
+/** What is made: the cross-section (cm^2), how many a second, and the mean wait between two. */
+export function made(p, s) {
+  return Object.fromEntries(Object.keys(MADE).map((key) => {
+    const sigma = p.energies[s.energy].made[key];
+    const rate = s.lumi * LUMI_UNIT * sigma;
+    return [key, { sigma, rate, every: 1 / rate }];
+  }));
+}
+
+/** The page's own arithmetic on published settings, beside which the published number is shown. */
+export function reproduced(p) {
+  const base = defaults(p);
+  const r = rates(p, base);
+  const atThirteen = made(p, { ...base, energy: '13' }).higgs;
+  return {
+    turns: r.turns, crossing: r.crossing, collision: r.collision, pileup: r.pileup,
+    higgsPerSecond: atThirteen.rate,
+    higgsRun2: p.energies['13'].made.higgs * p.run2Luminosity * 1e39, // 1 fb^-1 is 10^39 per cm^2
+  };
 }
 
 /** What happens, on average, in that much of a second, and how much it is slowed on screen.
  * The "one crossing" stop is one crossing itself (25 ns), not the average 25 ns, which has less
  * than one because of the gaps in the beam. */
 export function inWindow(p, s, window_ = s.window) {
-  const m = machine(p);
+  const m = machine(p, s);
   const r = rates(p, s);
   const t = windowSeconds(p, s, window_);
   const crossings = window_ === 'crossing' ? 1 : t * r.crossing;
@@ -128,7 +183,8 @@ export function inWindow(p, s, window_ = s.window) {
     metres: t * m.speed,                    // how far a beam proton goes
     turns: t * r.turns,
     crossings,
-    collisions: crossings * s.pileup,
+    collisions: crossings * r.pileup,
+    made: Object.fromEntries(Object.entries(made(p, s)).map(([key, x]) => [key, share(x.rate)])),
     l1: share(r.l1),
     kept: share(r.hlt),
     slow: SCREEN_SECONDS / t,               // how many times slower than the machine
@@ -145,7 +201,8 @@ export function oneIn(p, s) {
 /** Where the simple formulas stop holding, in words; empty at the published case. */
 export function warnings(p, s) {
   const r = rates(p, s);
-  const m = machine(p);
+  const m = machine(p, s);
+  const base = defaults(p);
   const out = [];
   if (r.crossing < r.l1Published) {
     out.push('With so few bunches there are fewer crossings than the first trigger level can accept, so it is shown taking all of them. A real trigger menu would be changed to suit.');
@@ -153,11 +210,14 @@ export function warnings(p, s) {
   if (s.bunches > p.bunches * 1.1) {
     out.push(`More than about ${fmt(p.bunches)} bunches is beyond what the page’s source gives for the LHC. ${fmt(m.slots)} is every ${fmt(p.spacing * 1e9)} ns place in the ring with no gaps; the real filling needs gaps.`);
   }
-  if (s.pileup > p.pileupHighest) {
-    out.push(`A pile-up above ${fmt(p.pileupHighest)} is higher than the page’s sources report for Run 3. The trigger rates shown do not change with it, as a real trigger’s thresholds would.`);
+  if (r.pileup > p.pileupHighest) {
+    out.push(`This luminosity shared among ${counted(s.bunches, 'bunch', 'bunches')} needs a pile-up of ${fmt(r.pileup)}, above ${fmt(p.pileupHighest)}, the highest the page’s sources report for Run 3. Nothing here says the machine or the detector could do it, and the trigger rates shown do not change with it, as a real trigger’s thresholds would.`);
   }
-  if (r.crossing >= r.l1Published && (s.bunches !== p.bunches || s.pileup !== p.pileup)) {
-    out.push('The trigger rates stay the published ones when you change the bunches or the pile-up: they are set by what the electronics and computers can take, not worked out from the collisions.');
+  if (s.energy !== base.energy) {
+    out.push(`At ${s.energy} TeV the cross-sections and the protons’ speed change. The bunches, the luminosity and the trigger rates stay where they are set, which is not how the LHC ran at that energy.`);
+  }
+  if (r.crossing >= r.l1Published && (s.bunches !== base.bunches || s.lumi !== base.lumi || s.energy !== base.energy)) {
+    out.push('The trigger rates stay the published ones when you change the bunches, the luminosity or the energy: they are set by what the electronics and computers can take, not worked out from the collisions.');
   }
   return out;
 }
@@ -190,7 +250,15 @@ const NAMES = {
   circumference: 'Circumference of the LHC', beam_energy: 'Energy of each proton beam', speed_of_light: 'Speed of light in vacuum',
   proton_rest_energy: 'Proton rest energy', turns_per_second: 'Turns per second, as published', bunches: 'Bunches per beam',
   protons_per_bunch: 'Protons per bunch', bunch_spacing: 'Time between bunches', collisions_per_second: 'Collisions per second in ATLAS and CMS, as published',
-  pileup: 'Collisions per bunch crossing (pile-up)', pileup_highest: 'Pile-up of one Run 3 fill, the highest the page’s sources report', atlas_crossing_rate: 'Bunch crossing rate quoted by ATLAS',
+  pileup: 'Collisions per bunch crossing (pile-up) ATLAS expected, lower end',
+  pileup_upper: 'Collisions per bunch crossing (pile-up) ATLAS expected, upper end',
+  luminosity_run3: 'Luminosity held level in Run 3, as ATLAS expected',
+  br_w_lnu: 'Share of W bosons decaying to one lepton flavour', br_z_ll: 'Share of Z bosons decaying to one lepton pair',
+  higgs_one_per_second: 'Higgs bosons per second at 13 TeV and 2 × 10³⁴, as published',
+  run2_luminosity: 'CMS Run 2 data set', higgs_run2: 'Higgs bosons made at CMS in Run 2, as published',
+  ...Object.fromEntries(ENERGIES.flatMap((e) => [['inel', 'Inelastic cross-section'], ['w_lnu', 'W → ℓν cross-section (W+ and W−)'],
+    ['z_ll', 'Z → ℓℓ cross-section'], ['top', 'Top quark pair cross-section'], ['higgs', 'Higgs boson cross-section']]
+    .map(([key, words]) => [`${key}_${energyKey(e)}`, `${words}, ${e} TeV`]))), pileup_highest: 'Pile-up of one Run 3 fill, the highest the page’s sources report', atlas_crossing_rate: 'Bunch crossing rate quoted by ATLAS',
   atlas_l1: 'ATLAS first-level trigger rate', atlas_hlt: 'ATLAS rate kept (high-level trigger)',
   cms_l1: 'CMS first-level trigger rate', cms_hlt: 'CMS rate kept (high-level trigger)',
   cms_scouting: 'CMS reduced “scouting” events, not counted as kept',
@@ -206,13 +274,14 @@ export function paperOf(source) {
 export function csvRows(p, facts, s, sources) {
   const w = inWindow(p, s);
   const r = rates(p, s);
-  const m = machine(p);
+  const m = machine(p, s);
   const n = oneIn(p, s);
   const inputs = [
     ['experiment', 'Experiment whose trigger is used', EXPERIMENTS[s.exp], ''],
     ['window', 'Part of the second on screen', Object.hasOwn(STOPS, String(s.window)) ? STOPS[s.window] : `10^${s.window} s`, ''],
     ['bunches', 'Bunches per beam', s.bunches, ''],
-    ['pileup', 'Collisions per bunch crossing', s.pileup, ''],
+    ['luminosity', 'Instantaneous luminosity', s.lumi * LUMI_UNIT, 'cm^-2 s^-1'],
+    ['energy', 'Collision energy', Number(s.energy), 'TeV'],
   ].map(([key, name, value, unit]) => ['input', key, name, value, unit, '', '', '', '']);
   const outputs = [
     ['beta', 'Proton speed as a fraction of light’s', m.beta.toPrecision(12), ''],
@@ -221,6 +290,7 @@ export function csvRows(p, facts, s, sources) {
     ['turns_per_second', 'Turns per second', m.turns, 'Hz'],
     ['crossing_rate', 'Bunch crossings per second', r.crossing, 'Hz'],
     ['collision_rate', 'Collisions per second', r.collision, 'Hz'],
+    ['pileup', 'Collisions per bunch crossing (pile-up)', r.pileup, ''],
     ['one_in_l1', 'One crossing in this many passes the first level', n.l1, ''],
     ['one_in_kept', 'One crossing in this many is kept', n.kept, ''],
     ['window_seconds', 'Real time in the window', w.seconds, 's'],
@@ -230,6 +300,12 @@ export function csvRows(p, facts, s, sources) {
     ['window_l1', 'Events past the first trigger level in the window', w.l1, ''],
     ['window_kept', 'Events kept in the window', w.kept, ''],
     ['slowed', 'Times slower on screen', w.slow, ''],
+    ...Object.entries(made(p, s)).flatMap(([key, x]) => [
+      [`cross_section_${key}`, `${MADE[key]}: cross-section, every decay`, x.sigma, 'cm^2'],
+      [`rate_${key}`, `${MADE[key]} per second`, x.rate, 'Hz'],
+      [`seconds_between_${key}`, `${MADE[key]}: mean time from one to the next`, x.every, 's'],
+      [`window_${key}`, `${MADE[key]} in the window`, w.made[key], ''],
+    ]),
     // Twelve figures: more would be rounding noise (0.9999999999999999 kept events).
   ].map(([key, name, value, unit]) => ['computed', key, name, Number(Number(value).toPrecision(12)), unit, '', '', '', '']);
   const values = Object.entries(facts).map(([key, fact]) => {

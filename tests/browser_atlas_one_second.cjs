@@ -69,7 +69,7 @@ const ROUTE = '/atlas/view/one-second';
     await press(page, '#os-stop-crossing', 'Enter');
     await waitParam(page, 'os2', 'crossing');
     assert.equal(await value(page, 'crossings'), 1);
-    assert.equal(await value(page, 'collisions'), 52);
+    assert.ok(Math.abs(await value(page, 'collisions') - 56.41) < 0.01);
     await press(page, '#os-stop-kept', 'Space');
     await waitParam(page, 'os2', 'kept');
     assert.ok(Math.abs(await value(page, 'kept') - 1) < 1e-9);
@@ -82,18 +82,23 @@ const ROUTE = '/atlas/view/one-second';
     assert.ok(Math.abs(await value(page, 'kept') - 5000) < 1e-6);
     await press(page, '#os-bunches', 'ArrowLeft');
     await waitParam(page, 'os3', '2499');
-    await press(page, '#os-pileup', 'ArrowRight');
-    await waitParam(page, 'os4', '53');
+    await press(page, '#os-lumi', 'ArrowRight');
+    await waitParam(page, 'os4', '2.1');
+    await press(page, '#os-energy', '7');
+    await waitParam(page, 'os5', '7');
+    assert.ok(Math.abs(Number(await page.locator('#os-rate-higgs').getAttribute('data-value')) - 17.4 * 0.021) < 1e-6);
     await press(page, '#os-reset', 'Enter');
-    await waitParam(page, 'os4', null);
-    for (const key of ['os1', 'os2', 'os3']) assert.equal(await param(page, key), null);
+    await waitParam(page, 'os5', null);
+    for (const key of ['os1', 'os2', 'os3', 'os4']) assert.equal(await param(page, key), null);
   });
 
   await record('the address restores the state', async (open) => {
-    const page = await open('?os1=cms&os2=kept&os3=1200&os4=40');
+    const page = await open('?os1=cms&os2=kept&os3=1200&os4=4&os5=13');
     assert.equal(await page.locator('#os-exp').inputValue(), 'cms');
     assert.equal(await page.locator('#os-bunches').inputValue(), '1200');
-    assert.equal(await page.locator('#os-pileup').inputValue(), '40');
+    assert.equal(await page.locator('#os-lumi').inputValue(), '40');
+    assert.equal(await page.locator('#os-energy').inputValue(), '13');
+    assert.match(await page.locator('#os-made').innerText(), /Cross-section at 13 TeV/);
     assert.equal(await page.locator('#os-stop-kept').getAttribute('aria-pressed'), 'true');
     assert.ok(Math.abs(await value(page, 'kept') - 1) < 1e-9);
     // The whole second is one column of the table, not a second one called "Your window".
@@ -103,14 +108,15 @@ const ROUTE = '/atlas/view/one-second';
   });
 
   await record('the downloaded CSV has the inputs, outputs and published values', async (open) => {
-    const page = await open('?os2=kept&os4=60', { ...DESKTOP, acceptDownloads: true });
+    const page = await open('?os2=kept&os4=1.5&os5=8', { ...DESKTOP, acceptDownloads: true });
     const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#os-csv').click()]);
     const csv = fs.readFileSync(await download.path(), 'utf8');
     assert.match(download.suggestedFilename(), /^lhc-one-second\.csv$/);
-    assert.match(csv, /# Link: \S+\/atlas\/view\/one-second\?os2=kept&os4=60/);
-    assert.match(csv, /\r\ninput,pileup,Collisions per bunch crossing,60,/);
+    assert.match(csv, /# Link: \S+\/atlas\/view\/one-second\?os2=kept&os4=1\.5&os5=8/);
+    assert.match(csv, /\r\ninput,energy,Collision energy,8,TeV/);
+    assert.match(csv, /\r\ncomputed,rate_higgs,Higgs bosons per second,0\.3345,Hz/);
     assert.match(csv, /\r\ncomputed,window_kept,Events kept in the window,1,/);
-    assert.equal(csv.split('\r\n').filter((line) => line.startsWith('published,')).length, 17);
+    assert.equal(csv.split('\r\n').filter((line) => line.startsWith('published,')).length, 44);
     const [bib] = await Promise.all([page.waitForEvent('download'), page.locator('#os-bib').click()]);
     assert.match(fs.readFileSync(await bib.path(), 'utf8'), /eprint = \{2305\.16623\}/);
   });
