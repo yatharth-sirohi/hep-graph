@@ -36,7 +36,7 @@ def score(tmp_path_factory: pytest.TempPathFactory) -> dict:
 
     built = build(ROOT / "data" / "atlas", ROOT / "static" / "atlas" / "generated", check=True)
     folder = tmp_path_factory.mktemp("bundles")
-    for name in ("atlas.json", "results.json", "search.json", "glossary.json"):
+    for name in ("atlas.json", "details.json", "results.json", "search.json", "glossary.json"):
         (folder / name).write_bytes(built.files[name].encode() if isinstance(built.files[name], str) else built.files[name])
     run = subprocess.run([NODE, str(ROOT / "tests" / "search_newcomer.mjs"), str(folder), "--json"],
                          capture_output=True, text=True, check=True, timeout=600)
@@ -155,7 +155,7 @@ def answers(tmp_path_factory: pytest.TempPathFactory) -> dict:
 
     built = build(ROOT / "data" / "atlas", ROOT / "static" / "atlas" / "generated", check=True)
     folder = tmp_path_factory.mktemp("answers")
-    for name in ("atlas.json", "results.json", "search.json", "glossary.json"):
+    for name in ("atlas.json", "details.json", "results.json", "search.json", "glossary.json"):
         (folder / name).write_bytes(built.files[name].encode() if isinstance(built.files[name], str) else built.files[name])
     run = subprocess.run([NODE, "--input-type=module", "-e", ANSWERS_SCRIPT, str(ROOT / "tests"), str(folder)],
                          capture_output=True, text=True, check=True, timeout=300)

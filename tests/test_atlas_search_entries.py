@@ -8,6 +8,8 @@ from pathlib import Path
 
 import pytest
 
+from atlas_records import whole_atlas
+
 ROOT = Path(__file__).resolve().parent.parent
 NODE = shutil.which("node")
 
@@ -33,7 +35,7 @@ console.log(JSON.stringify({
 
 
 def test_collision_lesson_and_landmarks_are_found():
-    atlas = (ROOT / "static" / "atlas" / "generated" / "atlas.json").read_text(encoding="utf-8")
+    atlas = json.dumps(whole_atlas(ROOT / "static" / "atlas" / "generated"))
     done = subprocess.run([NODE, "--input-type=module", "-e", SCRIPT, str(ROOT / "static" / "atlas" / "js")],
                           input=atlas, capture_output=True, text=True, timeout=120, check=False)
     assert done.returncode == 0, done.stderr

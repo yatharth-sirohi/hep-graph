@@ -250,7 +250,7 @@ const FAILED = "This part could not be loaded. Check the connection and try agai
       ["/atlas/facility/cern", "#detail-panel .record-card"], ["/atlas/topic/neutrino-oscillations", "#detail-panel .panel-lede, #detail-panel .plain-question"],
       ["/atlas/map/fermilab", "#map-view .record-card"], ["/atlas/view/compare/dune,juno", ".view-host table"],
       ["/atlas/view/detector-scale", ".view-host svg"], ["/atlas/view/energy-frontier", ".view-host svg"],
-      ["/atlas/tour/higgs-boson", "#tour-card"],
+      ["/atlas/tour/higgs-hunt?step=1", "#tour-card h2"],
     ].filter(([address]) => !process.env.HEP_EARLY || address.includes(process.env.HEP_EARLY));
     for (const [address, drawn] of waits) {
       const late = await fresh(null);
@@ -261,7 +261,7 @@ const FAILED = "This part could not be loaded. Check the connection and try agai
       });
       await late.page.goto(base + address);
       await late.page.locator(drawn).first().waitFor({ timeout: 90000 });
-      await late.page.waitForFunction(() => window.__complete);
+      await late.page.waitForFunction(() => window.__complete).catch(() => { throw new Error(`${address} never asked for details.json`); });
       assert.deepEqual(await late.page.evaluate(() => window.__early.slice(0, 5)), [], address);
       assert.deepEqual(late.errors, [], address);
       await late.context.close();

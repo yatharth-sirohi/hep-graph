@@ -23,7 +23,8 @@ const read = (file) => JSON.parse(fs.readFileSync(path.join(data, file), 'utf8')
 const records = (file) => Object.values(read(file).institutions || read(file)).filter((r) => r && r.id);
 const byId = (list) => Object.fromEntries(list.map((r) => [r.id, r]));
 
-const atlas = read('atlas.json');
+const { mergeDetails } = await import(pathToFileURL(path.join(path.resolve(js), 'loader.js')));
+const atlas = mergeDetails(read('atlas.json'), read('details.json'));
 const results = records('results.json');
 const documents = records('documents.json');
 const institutions = byId(records('institutions.json'));

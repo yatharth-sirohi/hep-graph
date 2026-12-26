@@ -15,6 +15,8 @@ from pathlib import Path
 
 import pytest
 
+from atlas_records import whole_atlas
+
 from hepgraph.atlas.schema import UNIT_SCALE
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -52,10 +54,9 @@ def result() -> dict:
     from hepgraph.atlas.build import build
 
     built = build(DATA, ROOT / "static" / "atlas" / "generated", check=True)
-    atlas = built.files["atlas.json"]
     run = subprocess.run(
         [NODE, "--input-type=module", "-e", NODE_SCRIPT, str(VIEWS)],
-        input=atlas if isinstance(atlas, str) else atlas.decode("utf-8"),
+        input=json.dumps(whole_atlas(built.files)),
         capture_output=True, text=True, check=True, timeout=60,
     )
     return json.loads(run.stdout)

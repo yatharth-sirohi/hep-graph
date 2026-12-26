@@ -9,6 +9,8 @@ import subprocess
 
 import pytest
 
+from atlas_records import whole_atlas
+
 from hepgraph.atlas.build import build
 from hepgraph.atlas import load
 
@@ -62,7 +64,7 @@ console.log(JSON.stringify(out));
 @pytest.fixture(scope="module")
 def built() -> dict:
     result = build(DATA, ROOT / "static" / "atlas" / "generated", check=True)
-    return {name: json.loads(result.files[name]) for name in ("atlas.json", "search.json", "models/index.json")}
+    return {"atlas.json": whole_atlas(result.files)} | {name: json.loads(result.files[name]) for name in ("search.json", "models/index.json")}
 
 
 @pytest.fixture(scope="module")
