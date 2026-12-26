@@ -2813,6 +2813,14 @@ ONE_SECOND_FACTS = {
     'bunch_spacing': ('time', ('ns',)), 'collisions_per_second': ('rate', ('MHz',)), 'pileup': ('count', ('',)),
     'pileup_highest': ('count', ('',)), 'atlas_crossing_rate': ('rate', ('MHz',)), 'atlas_l1': ('rate', ('kHz',)), 'atlas_hlt': ('rate', ('kHz',)),
     'cms_l1': ('rate', ('kHz',)), 'cms_hlt': ('rate', ('kHz',)), 'cms_scouting': ('rate', ('kHz',)),
+    # Luminosity and energy: the cross-sections at each energy the page offers, and what turns a
+    # one-flavour W or Z cross-section into a total.
+    'luminosity_run3': ('luminosity', ('cm^-2 s^-1',)), 'pileup_upper': ('count', ('',)),
+    'br_w_lnu': ('fraction', ('%',)), 'br_z_ll': ('fraction', ('%',)),
+    'higgs_one_per_second': ('rate', ('Hz',)), 'higgs_run2': ('count', ('',)),
+    'run2_luminosity': ('integrated_luminosity', ('fb^-1',)),
+    **{f'{kind}_{energy}': ('cross_section', (('mb',) if kind == 'inel' else ('nb', 'pb')))
+       for energy in ('7', '8', '13', '13p6') for kind in ('inel', 'w_lnu', 'z_ll', 'top', 'higgs')},
 }
 
 

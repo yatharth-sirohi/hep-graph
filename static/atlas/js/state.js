@@ -400,10 +400,10 @@ function writeBend(params, view) {
 }
 
 // ---- one second at the LHC (views/one-second.js): `os1` experiment, `os2` the window (a stop, or
-// log10 of its seconds), `os3` bunches per beam, `os4` collisions per crossing.
+// log10 of its seconds), `os3` bunches per beam, `os4` luminosity in 10^34, `os5` collision energy in TeV.
 const onOneSecond = (entity) => entity?.type === 'view' && /^one-second\/?$/.test(entity.slug);
 const ONE_SECOND_PARAMS = [['os1', 'exp', /^(atlas|cms)$/], ['os2', 'window', /^(lap|crossing|kept|-?\d(\.\d{1,3})?)$/],
-  ['os3', 'bunches', /^\d{1,4}$/], ['os4', 'pileup', /^\d{1,3}$/]];
+  ['os3', 'bunches', /^\d{1,4}$/], ['os4', 'lumi', /^\d(\.\d)?$/], ['os5', 'energy', /^(7|8|13|13\.6)$/]];
 function parseOneSecond(params) {
   const found = ONE_SECOND_PARAMS.filter(([k, , ok]) => ok.test(params.get(k) || '')).map(([k, name]) => [name, params.get(k)]);
   return found.length ? Object.fromEntries(found) : null;
@@ -986,7 +986,7 @@ export function patchFromLink(href) {
     ['bt1', 'bend'], ['bt2', 'bend'], ['bt3', 'bend'], ['bt4', 'bend'], ['bt5', 'bend'],
     ['dk1', 'decay'], ['dk2', 'decay'], ['dk3', 'decay'], ['dk4', 'decay'],
     ['sn1', 'supernova'], ['sn2', 'supernova'], ['sn3', 'supernova'], ['sn4', 'supernova'],
-    ['os1', 'oneSecond'], ['os2', 'oneSecond'], ['os3', 'oneSecond'], ['os4', 'oneSecond'],
+    ['os1', 'oneSecond'], ['os2', 'oneSecond'], ['os3', 'oneSecond'], ['os4', 'oneSecond'], ['os5', 'oneSecond'],
     ['eb1', 'errorBudget'], ['eb2', 'errorBudget'], ['eb3', 'errorBudget'], ['eb4', 'errorBudget'],
     ['od1', 'findView'], ['od2', 'findView'], ['od3', 'findView'], ['od4', 'findView'], ['od5', 'findView'], ['od6', 'findView'],
     ...SET_LIMIT_PARAMS.map(([param]) => [param, 'setLimit']),

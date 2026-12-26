@@ -60,6 +60,36 @@
       "value": 6.8,
       "verified_at": "2026-12-22"
     },
+    "br_w_lnu": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "10.86%",
+      "locator": "W decay modes, ℓ+ν",
+      "note": "Share of W bosons that decay to one lepton flavour and its neutrino.",
+      "quote": "(10.86± 0.09) %",
+      "sources": [
+        "src:plots-pdg-2025-w-listing"
+      ],
+      "unit": "%",
+      "value": 10.86,
+      "verified_at": "2026-12-22"
+    },
+    "br_z_ll": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "fraction",
+      "display": "3.3658%",
+      "locator": "Z decay modes, ℓ+ℓ−",
+      "note": "Share of Z bosons that decay to one pair of charged leptons.",
+      "quote": "( 3.3658± 0.0023) %",
+      "sources": [
+        "src:pdg-2025-z-boson-listing"
+      ],
+      "unit": "%",
+      "value": 3.3658,
+      "verified_at": "2026-12-22"
+    },
     "bunch_spacing": {
       "approx": false,
       "confidence": "verified",
@@ -165,13 +195,178 @@
       "value": 1500,
       "verified_at": "2026-12-22"
     },
+    "higgs_13": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "cross_section",
+      "display": "55.4 pb",
+      "locator": "Methods, on the production of the Higgs boson",
+      "note": "Standard Model prediction, all ways of making one, all decays. Higgs boson mass 125.38 GeV.",
+      "quote": "the total cross section for the production of the SM Higgs boson at s = 13 TeV is 55.4 ± 2.6 pb",
+      "sources": [
+        "src:cms-higgs-portrait-arxiv-2022"
+      ],
+      "unit": "pb",
+      "value": 55.4,
+      "verified_at": "2026-12-22"
+    },
+    "higgs_13p6": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "cross_section",
+      "display": "59.9 pb",
+      "locator": "Section 3.2, on the signal samples",
+      "note": "Standard Model prediction, all ways of making one, all decays. Higgs boson mass 125.09 GeV.",
+      "quote": "SM Higgs boson cross-section at 13.6 TeV is 𝜎( 𝑝 𝑝 → 𝐻)SM = 59.9 ± 2.6 pb",
+      "sources": [
+        "src:atlas-higgs-13p6-tev-arxiv-2306-11379"
+      ],
+      "unit": "pb",
+      "value": 59.9,
+      "verified_at": "2026-12-22"
+    },
+    "higgs_7": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "cross_section",
+      "display": "17.4 pb",
+      "locator": "Table 1, 7 TeV column",
+      "note": "Standard Model prediction, all ways of making one, all decays. Higgs boson mass 125.09 GeV.",
+      "quote": "17.4 ± 1.6 22.3 ± 2.0",
+      "sources": [
+        "src:atlas-cms-higgs-run1-arxiv-1606-02266"
+      ],
+      "unit": "pb",
+      "value": 17.4,
+      "verified_at": "2026-12-22"
+    },
+    "higgs_8": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "cross_section",
+      "display": "22.3 pb",
+      "locator": "Table 1, Total row, 8 TeV column",
+      "note": "Standard Model prediction, all ways of making one, all decays. Higgs boson mass 125.09 GeV.",
+      "quote": "17.4 ± 1.6 22.3 ± 2.0",
+      "sources": [
+        "src:atlas-cms-higgs-run1-arxiv-1606-02266"
+      ],
+      "unit": "pb",
+      "value": 22.3,
+      "verified_at": "2026-12-22"
+    },
+    "higgs_one_per_second": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "rate",
+      "display": "one Higgs boson every second",
+      "locator": "Methods, on the production of the Higgs boson",
+      "note": "At 13 TeV. The text copy prints the exponent as \"1034\", meaning 10^34.",
+      "quote": "one Higgs boson every second at an instantaneous luminosity of 2 × 1034 cm−2 s−1",
+      "sources": [
+        "src:cms-higgs-portrait-arxiv-2022"
+      ],
+      "unit": "Hz",
+      "value": 1,
+      "verified_at": "2026-12-22"
+    },
+    "higgs_run2": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "about 8 million",
+      "locator": "Introduction, on Run 2",
+      "note": "During Run 2 at CMS.",
+      "quote": "approximately 8 million Higgs bosons have been produced",
+      "sources": [
+        "src:cms-higgs-portrait-arxiv-2022"
+      ],
+      "unit": "",
+      "value": 8000000,
+      "verified_at": "2026-12-22"
+    },
+    "inel_13": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "cross_section",
+      "display": "78.1 mb",
+      "locator": "Abstract",
+      "note": "Measured by ATLAS, extrapolated to all inelastic collisions.",
+      "quote": "a cross-section of 78.1 ± 2.9 mb",
+      "sources": [
+        "src:atlas-inelastic-13-tev-arxiv-1606-02625"
+      ],
+      "unit": "mb",
+      "value": 78.1,
+      "verified_at": "2026-12-22"
+    },
+    "inel_13p6": {
+      "approx": true,
+      "confidence": "approximate",
+      "dimension": "cross_section",
+      "display": "79.3 mb",
+      "locator": "End of Section 2.5, on the radiation simulations",
+      "note": "An assumed value, not a measurement: ATLAS used it in simulations made for 14 TeV. The page takes it for 13.6 TeV; the 13 TeV measurement is 78.1 ± 2.9 mb.",
+      "quote": "normalised assuming an inelastic cross section of 79.3 mb",
+      "sources": [
+        "src:atlas-run3-detector-paper-2024"
+      ],
+      "unit": "mb",
+      "value": 79.3,
+      "verified_at": "2026-12-22"
+    },
+    "inel_7": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "cross_section",
+      "display": "71.34 mb",
+      "locator": "Section on the total and inelastic cross sections",
+      "note": "Measured by ATLAS from elastic scattering.",
+      "quote": "σinel = 71.34 ± 0.36",
+      "sources": [
+        "src:atlas-inelastic-7-tev-arxiv-1408-5778"
+      ],
+      "unit": "mb",
+      "value": 71.34,
+      "verified_at": "2026-12-22"
+    },
+    "inel_8": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "cross_section",
+      "display": "71.73 mb",
+      "locator": "Section on the elastic and inelastic cross sections",
+      "note": "Measured by ATLAS from elastic scattering.",
+      "quote": "σinel = 71.73 ± 0.15",
+      "sources": [
+        "src:atlas-inelastic-8-tev-arxiv-1607-06605"
+      ],
+      "unit": "mb",
+      "value": 71.73,
+      "verified_at": "2026-12-22"
+    },
+    "luminosity_run3": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "luminosity",
+      "display": "2 × 10³⁴ per cm² per second",
+      "locator": "Section 1.2",
+      "note": "The luminosity ATLAS expected to be held level during Run 3. The text copy prints the exponent as \"1034\", meaning 10^34.",
+      "quote": "leveled at L = 2 × 1034 cm−2 s−1",
+      "sources": [
+        "src:atlas-run3-detector-paper-2024"
+      ],
+      "unit": "cm^-2 s^-1",
+      "value": 2e+34,
+      "verified_at": "2026-12-22"
+    },
     "pileup": {
       "approx": true,
       "confidence": "approximate",
       "dimension": "count",
       "display": "52 collisions per crossing",
       "locator": "Section 1.2 (page 12 of the arXiv PDF)",
-      "note": "The lower end of the peak pile-up ATLAS expected during Run 3 luminosity levelling. An expectation, not a measured average.",
+      "note": "The lower end of the peak pile-up ATLAS expected during Run 3 luminosity levelling. An expectation, not a measured average; the page compares its own pile-up with it.",
       "quote": "between 52 and 57 collisions per crossing",
       "sources": [
         "src:atlas-run3-detector-paper-2024"
@@ -193,6 +388,21 @@
       ],
       "unit": "",
       "value": 61,
+      "verified_at": "2026-12-22"
+    },
+    "pileup_upper": {
+      "approx": true,
+      "confidence": "verified",
+      "dimension": "count",
+      "display": "57 collisions per crossing",
+      "locator": "Section 1.2 (page 12 of the arXiv PDF)",
+      "note": "The upper end of the peak pile-up ATLAS expected during levelling.",
+      "quote": "between 52 and 57 collisions per crossing",
+      "sources": [
+        "src:atlas-run3-detector-paper-2024"
+      ],
+      "unit": "",
+      "value": 57,
       "verified_at": "2026-12-22"
     },
     "proton_rest_energy": {
@@ -225,6 +435,21 @@
       "value": 160000000000,
       "verified_at": "2026-12-22"
     },
+    "run2_luminosity": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "integrated_luminosity",
+      "display": "138 fb⁻¹",
+      "locator": "Introduction",
+      "note": "The CMS data of 2016 to 2018, at 13 TeV.",
+      "quote": "up to 138 fb−1",
+      "sources": [
+        "src:cms-higgs-portrait-arxiv-2022"
+      ],
+      "unit": "fb^-1",
+      "value": 138,
+      "verified_at": "2026-12-22"
+    },
     "speed_of_light": {
       "approx": false,
       "confidence": "verified",
@@ -240,6 +465,66 @@
       "value": 299792458,
       "verified_at": "2026-12-22"
     },
+    "top_13": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "cross_section",
+      "display": "832 pb",
+      "locator": "Section 1",
+      "note": "Standard Model prediction, all decays, for a top quark mass of 172.5 GeV. Single top quarks are not included.",
+      "quote": "a reference value of 832+40",
+      "sources": [
+        "src:atlas-ttbar-13-tev-arxiv-1606-02699"
+      ],
+      "unit": "pb",
+      "value": 832,
+      "verified_at": "2026-12-22"
+    },
+    "top_13p6": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "cross_section",
+      "display": "924 pb",
+      "locator": "Section 4, predicted tt̄ cross section",
+      "note": "Standard Model prediction, all decays, for a top quark mass of 172.5 GeV. Single top quarks are not included.",
+      "quote": "924+32 −40 pb, including all",
+      "sources": [
+        "src:atlas-ttbar-13p6-tev-arxiv-2308-09529"
+      ],
+      "unit": "pb",
+      "value": 924,
+      "verified_at": "2026-12-22"
+    },
+    "top_7": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "cross_section",
+      "display": "177.3 pb",
+      "locator": "Section 3, predicted tt̄ cross sections",
+      "note": "Standard Model prediction, all decays, for a top quark mass of 172.5 GeV. Single top quarks are not included.",
+      "quote": "the predicted cross sections are: √ 4.7 σtt = 177.3+ at s = 7 TeV",
+      "sources": [
+        "src:cms-ttbar-7-8-tev-arxiv-1603-02303"
+      ],
+      "unit": "pb",
+      "value": 177.3,
+      "verified_at": "2026-12-22"
+    },
+    "top_8": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "cross_section",
+      "display": "252.9 pb",
+      "locator": "Section 3, predicted tt̄ cross sections",
+      "note": "Standard Model prediction, all decays, for a top quark mass of 172.5 GeV. Single top quarks are not included.",
+      "quote": "σtt = 252.9+ at s = 8 TeV",
+      "sources": [
+        "src:cms-ttbar-7-8-tev-arxiv-1603-02303"
+      ],
+      "unit": "pb",
+      "value": 252.9,
+      "verified_at": "2026-12-22"
+    },
     "turns_per_second": {
       "approx": false,
       "confidence": "verified",
@@ -253,6 +538,126 @@
       ],
       "unit": "Hz",
       "value": 11245,
+      "verified_at": "2026-12-22"
+    },
+    "w_lnu_13": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "cross_section",
+      "display": "20070 pb",
+      "locator": "Table 13, W → ℓν row, NNPDF3.1 column (in pb)",
+      "note": "Standard Model prediction for one lepton flavour (cross-section times the fraction of decays). The quote is the whole column as the text copy prints it, uncertainties out of line: W+, W−, W, Z.",
+      "quote": "NNPDF3.1 100 11540+ −130 +69 8526−97 170 20070+ −230 +15 1940−21",
+      "sources": [
+        "src:cms-wz-13-tev-arxiv-2408-03744"
+      ],
+      "unit": "pb",
+      "value": 20070,
+      "verified_at": "2026-12-22"
+    },
+    "w_lnu_13p6": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "cross_section",
+      "display": "21.03 nb",
+      "locator": "Table 1, W± row, total column (in nb)",
+      "note": "Standard Model prediction for one lepton flavour (cross-section times the fraction of decays).",
+      "quote": "21.03 ± 0.16",
+      "sources": [
+        "src:cms-wz-13p6-tev-arxiv-2503-09742"
+      ],
+      "unit": "nb",
+      "value": 21.03,
+      "verified_at": "2026-12-22"
+    },
+    "w_lnu_7": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "cross_section",
+      "display": "10.44 nb",
+      "locator": "Section on the inclusive cross sections",
+      "note": "Standard Model prediction for one lepton flavour (cross-section times the fraction of decays).",
+      "quote": "NNLO prediction is 10.44 ± 0.27 nb",
+      "sources": [
+        "src:cms-wz-7-tev-arxiv-1107-4789"
+      ],
+      "unit": "nb",
+      "value": 10.44,
+      "verified_at": "2026-12-22"
+    },
+    "w_lnu_8": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "cross_section",
+      "display": "12.18 nb",
+      "locator": "Table 2, NNLO column, W row",
+      "note": "Standard Model prediction for one lepton flavour (cross-section times the fraction of decays).",
+      "quote": "12.18 ± 0.32",
+      "sources": [
+        "src:cms-wz-8-tev-arxiv-1402-0923"
+      ],
+      "unit": "nb",
+      "value": 12.18,
+      "verified_at": "2026-12-22"
+    },
+    "z_ll_13": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "cross_section",
+      "display": "1940 pb",
+      "locator": "Table 13, Z → ℓℓ row, NNPDF3.1 column (in pb)",
+      "note": "Standard Model prediction for one lepton flavour (cross-section times the fraction of decays). Lepton pairs with a mass of 60 to 120 GeV, photon exchange included. The quote is the whole column as the text copy prints it, uncertainties out of line: W+, W−, W, Z.",
+      "quote": "NNPDF3.1 100 11540+ −130 +69 8526−97 170 20070+ −230 +15 1940−21",
+      "sources": [
+        "src:cms-wz-13-tev-arxiv-2408-03744"
+      ],
+      "unit": "pb",
+      "value": 1940,
+      "verified_at": "2026-12-22"
+    },
+    "z_ll_13p6": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "cross_section",
+      "display": "2.027 nb",
+      "locator": "Table 1, Z row, total column (in nb)",
+      "note": "Standard Model prediction for one lepton flavour (cross-section times the fraction of decays). Lepton pairs with a mass of 60 to 120 GeV, photon exchange included.",
+      "quote": "2.027 ± 0.015",
+      "sources": [
+        "src:cms-wz-13p6-tev-arxiv-2503-09742"
+      ],
+      "unit": "nb",
+      "value": 2.027,
+      "verified_at": "2026-12-22"
+    },
+    "z_ll_7": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "cross_section",
+      "display": "0.97 nb",
+      "locator": "Section on the inclusive cross sections",
+      "note": "Standard Model prediction for one lepton flavour (cross-section times the fraction of decays). Lepton pairs with a mass of 60 to 120 GeV, photon exchange included.",
+      "quote": "NNLO prediction for Z production is 0.97 ± 0.03 nb",
+      "sources": [
+        "src:cms-wz-7-tev-arxiv-1107-4789"
+      ],
+      "unit": "nb",
+      "value": 0.97,
+      "verified_at": "2026-12-22"
+    },
+    "z_ll_8": {
+      "approx": false,
+      "confidence": "verified",
+      "dimension": "cross_section",
+      "display": "1.13 nb",
+      "locator": "Section on the theoretical predictions",
+      "note": "Standard Model prediction for one lepton flavour (cross-section times the fraction of decays). Lepton pairs with a mass of 60 to 120 GeV, photon exchange included.",
+      "quote": "1.13 ± 0.04 nb for Z boson production",
+      "sources": [
+        "src:cms-wz-8-tev-arxiv-1402-0923"
+      ],
+      "unit": "nb",
+      "value": 1.13,
       "verified_at": "2026-12-22"
     }
   },

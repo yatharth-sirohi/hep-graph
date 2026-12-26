@@ -1158,7 +1158,10 @@ proton rest energy, bunches, protons per bunch, bunch spacing, pile-up (expected
 and the highest reported), the
 first- and high-level trigger rates of ATLAS and CMS, the rate of CMS's reduced
 "scouting" events, which the page does not count as kept, and the published turns
-and collisions per second the page reproduces). Each is a sourced value with a
+and collisions per second the page reproduces; and, for the luminosity and energy
+controls, the Run 3 levelled luminosity, the inelastic, W, Z, top pair and Higgs
+cross-sections at 7, 8, 13 and 13.6 TeV, the W and Z branching fractions to one
+lepton flavour and the published Higgs counts the page reproduces). Each is a sourced value with a
 quote and a locator; `models.py` checks it with the layer models' rules. It is
 not a detector model.
 

@@ -91,8 +91,8 @@ VIEW_PAGES = {
     'view/supernova-1987a': ('The 1987 supernova, neutrino by neutrino',
                              'Play back the neutrinos from the 1987 supernova at true speed, then give the neutrino a '
                              'mass and see when each would have left the star.'),
-    'view/one-second': ('One second at the LHC', 'Stretch one second of the LHC: turns of the ring, bunch crossings, '
-                                                 'collisions, and the few events ATLAS and CMS keep, from published numbers.'),
+    'view/one-second': ('One second at the LHC', 'Set the LHC’s energy and luminosity and see the collisions, W, Z, top and '
+                                                 'Higgs made in one second, and the few events ATLAS and CMS keep.'),
     **{f'view/error-budget/{slug}': (f'What the plus-or-minus is made of: {name}',
                                      f'Split each published uncertainty of the {what} into its statistical and '
                                      'systematic parts, and see what more data would change.')
