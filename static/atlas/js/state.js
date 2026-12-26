@@ -130,6 +130,25 @@ const parseDesign = (params) => (DESIGN_PARAMS.some(([k]) => params.has(k))
 const onSees = (entity) => entity?.type === 'view' && /^sees(\/|$)/.test(String(entity.slug));
 const seesCase = (value) => (/^[a-z]{1,10}\.[a-z]{1,10}\.\d{1,4}$/.test(String(value ?? '')) ? String(value) : null);
 
+// ---- how much ground for cosmic rays (views/cosmic-ray-count.js): `cc1` area in km², `cc2` years,
+// `cc3` steepest angle in degrees, `cc4` lowest energy in eV (as 1e19). Only what was changed.
+const onCosmicCount = (entity) => entity?.type === 'view' && /^cosmic-ray-count\/?$/.test(entity.slug);
+const COSMIC_PARAMS = [['cc1', 'area'], ['cc2', 'years'], ['cc3', 'theta'], ['cc4', 'energy']];
+function parseCosmicCount(params) {
+  const out = {};
+  for (const [param, key] of COSMIC_PARAMS) {
+    const text = params.get(param);
+    if (/^\d{1,21}(\.\d{1,17})?(e\+?\d{1,2})?$/.test(text ?? '')) out[key] = Number(text);
+  }
+  return Object.keys(out).length ? out : null;
+}
+function writeCosmicCount(params, view) {
+  for (const [param, key] of COSMIC_PARAMS) {
+    const v = view?.[key];
+    if (v != null) params.set(param, v >= 1e6 ? v.toExponential().replace('e+', 'e') : String(v));
+  }
+}
+
 const subscribers = new Set();
 let current = null;
 
@@ -173,6 +192,7 @@ function parseSearch(search) {
     designView: parseDesign(params),
     seesCase: seesCase(params.get('cs')),
     discovery: parseDiscovery(params),
+    cosmicCount: parseCosmicCount(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -334,6 +354,7 @@ function buildURL(state) {
   if (onDesign(state.entity)) for (const [k, name] of DESIGN_PARAMS) if (state.designView?.[name] != null) params.set(k, state.designView[name]);
   if (onSees(state.entity) && seesCase(state.seesCase)) params.set('cs', state.seesCase);
   if (onDiscovery(state.entity)) writeDiscovery(params, state.discovery);
+  if (onCosmicCount(state.entity)) writeCosmicCount(params, state.cosmicCount);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -390,6 +411,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onPowers(current.entity)) current.powersPt = null;
   if ('entity' in patch && !('designView' in patch) && previousEntity?.slug !== current.entity?.slug) current.designView = null;
   if (!onDiscovery(current.entity)) current.discovery = null;
+  if (!onCosmicCount(current.entity)) current.cosmicCount = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   const url = buildURL(current);
@@ -465,7 +487,8 @@ export function patchFromLink(href) {
   if (entity) patch.entity = entity;
   const named = [['y', 'year'], ['t', 'topic'], ['s', 'status'], ['er', 'era'], ['fk', 'facilityKind'],
     ['ek', 'experimentKind'], ['rg', 'region'], ['m', 'mode'], ['step', 'step'], ['present', 'present'], ['e', 'energy'], ['th', 'mixingDeg'], ['le', 'keepRatio'], ['uf', 'undergroundPair'], ['ce', 'collisionEnergy'], ['wp', 'wimpProbe'], ['fp', 'fire'], ['pt', 'powersPt'], ['rs', 'rideStop'], ['cs', 'seesCase'], ['dl', 'designView'], ['dp', 'designView'], ['dg', 'designView'],
-    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery']];
+    ['ds', 'discovery'], ['df', 'discovery'], ['dh', 'discovery'],
+    ['cc1', 'cosmicCount'], ['cc2', 'cosmicCount'], ['cc3', 'cosmicCount'], ['cc4', 'cosmicCount']];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;
 }

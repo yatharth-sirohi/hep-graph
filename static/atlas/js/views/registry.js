@@ -230,6 +230,13 @@ export const VIEWS = {
     load: () => import('./powers.js'),
     readsYear: false,
   },
+  // ---- how much ground for cosmic rays: /atlas/view/cosmic-ray-count (does not read the year)
+  'cosmic-ray-count': {
+    title: 'How much ground for cosmic rays',
+    load: () => import('./cosmic-ray-count.js'),
+    readsYear: false,
+    pageTitle: (arg) => (arg ? null : 'How much ground for the highest-energy cosmic rays?'),
+  },
   // ---- watch a discovery grow: /atlas/view/discovery/higgs (views/discovery.js)
   discovery: {
     title: 'Watch a discovery grow',
