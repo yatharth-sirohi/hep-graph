@@ -151,7 +151,24 @@ test('Download the numbers: inputs, outputs, the curve and every published value
   const of = section => rows.filter(r => r.section === section);
   assert.equal(of('input').length, 6);
   assert.equal(of('curve').length, 101);
-  assert.equal(of('detector').length, 24);
+  assert.equal(of('detector').length, 36);
+  // the error against days and the survival curve, as drawn
+  assert.equal(of('days').length, 27);
+  assert.equal(of('distance').length, 81);
+  assert.ok(of('days').every(r => /not data/.test(r.note)));
+  near(rows.find(r => r.name === 'survival at 1650 m').value, model.survivalAt(1650, 0.092, 2.32e-3), 1e-12);
+  // both positions of the switch, whichever is on
+  for (const [name, inputs] of [['with', {}], ['without', { near: false }]]) {
+    for (const from of [rows, M.downloadRows(data, { near: false }, model)]) {
+      near(from.find(r => r.name === `error_total_${name}_near_detectors`).value, model.fit(inputs).error, 1e-12, name);
+    }
+  }
+  // the best fit off the slider: the curve downloaded reaches it
+  const far = M.downloadRows(data, { dm2: 1 }, model).filter(r => r.section === 'curve');
+  assert.equal(far[far.length - 1].name, 'delta_chi2 at sin2_2theta13=0.300');
+  const off = M.downloadRows(data, { near: false }, model).filter(r => r.section === 'detector' && /switched off/.test(r.note));
+  assert.equal(off.length, 18);
+  assert.equal(rows.find(r => r.name === 'AD4 signal').note, '2012 candidates less background');
   near(rows.find(r => r.name === 'best_sin2_2theta13').value, 0.092, 0.005);
   for (const r of of('published')) {
     assert.ok(r.quote && r.locator && r.sources[0].startsWith('src:'), r.name);

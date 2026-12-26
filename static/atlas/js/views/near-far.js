@@ -5,7 +5,7 @@
 import * as state from '../state.js';
 import { buildCsv, accessDate, downloadFile } from '../research/files.js';
 import { citationFor } from '../research/bibtex.js';
-import { DEFAULTS, RANGE, createModel, downloadRows, normalize, weightedBaseline } from './near-far-model.js';
+import { DEFAULTS, DISTANCES, RANGE, createModel, downloadRows, normalize, weightedBaseline } from './near-far-model.js';
 
 const CSS_HREF = '/atlas/near-far.css';
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -38,7 +38,7 @@ function styles() {
 const toStep = (days) => Math.round((1000 * Math.log(days)) / Math.log(RANGE.days.max));
 const fromStep = (n) => Math.round(RANGE.days.max ** (n / 1000));
 
-const f3 = (v) => v.toFixed(3);
+const f3 = (v) => (Math.abs(v) < 5e-4 ? 0 : v).toFixed(3); // never "-0.000"
 const f4 = (v) => v.toFixed(4);
 const count = (v) => Math.round(v).toLocaleString('en-US');
 // An uncertainty, to two figures.
@@ -72,9 +72,11 @@ function figure(id, heading) {
   const desc = s('desc', { id: `nf-d-${id}` });
   const svg = s('svg', { class: 'nf-svg', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-labelledby': `nf-t-${id} nf-d-${id}`, 'data-export-figure': '', 'data-figure': id });
   const words = h('p', { class: 'nf-caption' });
-  const el = h('figure', { class: 'nf-panel', 'data-panel': id }, [h('h3', {}, heading), svg, words]);
+  const head = h('h3', {}, heading);
+  const el = h('figure', { class: 'nf-panel', 'data-panel': id }, [head, svg, words]);
   return {
     el, svg,
+    name(text) { title.textContent = text; head.textContent = text; },
     draw(parts, described, caption) {
       desc.textContent = described;
       words.textContent = caption;
@@ -153,7 +155,7 @@ export async function mount(ctx) {
     ]),
     h('fieldset', {}, [h('legend', {}, 'The oscillation'),
       field('sin\u00b22\u03b8\u2081\u2083', s2Range, outs.s2),
-      field('Mass splitting |\u0394m\u00b2ee|', dmRange, outs.dm2),
+      field('Mass splitting |\u0394m\u00b2\u2083\u2081|', dmRange, outs.dm2),
     ]),
     h('div', { class: 'nf-row' }, [button('nf-reset', 'Published case', () => change(Object.fromEntries(KEYS.map((k) => [k, null])), true))]),
   ]);
@@ -217,9 +219,11 @@ export async function mount(ctx) {
       s('path', { class: 'nf-pred', d: `M ${sx(0.56)} ${sy(r.predicted)} H ${sx(0.84)}` }),
     );
     const words = `${got.mode === 'data' ? 'Measured' : 'Made from the prediction'}: ${f3(r.measured)} \u00b1 ${two(r.error)}. Predicted at sin\u00b22\u03b8\u2081\u2083 = ${f3(now.s2)}: ${f3(r.predicted)}.`;
+    figures.ratio.name(nearOn ? 'Far over near' : 'Far over expected');
     figures.ratio.draw(parts, words, words + (nearOn
       ? ' The reactors\u2019 flux cancels in this ratio.'
-      : ' Without near detectors the expected number comes from the flux prediction, and its whole uncertainty stays.'));
+      : ' Without near detectors the expected number comes from the flux prediction, and its whole uncertainty stays.'
+        + (got.mode === 'data' ? ' The 2012 expected counts were already normalized with all six detectors, so only the width of the bar is a result.' : '')));
   }
 
   function drawChi() {
@@ -233,7 +237,7 @@ export async function mount(ctx) {
     const curveMax = got.curve[got.curve.length - 1].s2;
     const x = independent ? [0, curveMax] : [points[0][0], points[points.length - 1][0]];
     const xTicks = (independent ? [0, 0.25, 0.5, 0.75, 1].map((t) => curveMax * t)
-      : [-0.05, 0, 0.05, 0.1]).filter((v) => v >= x[0] - 1e-9 && v <= x[1] + 1e-9)
+      : [-3, -2, -1, 0, 1, 2, 3].map((n) => n * (curveMax > RANGE.s2.max ? 0.1 : 0.05))).filter((v) => v >= x[0] - 1e-9 && v <= x[1] + 1e-9)
       .map((v) => [v, Number(v.toFixed(3)).toString()]);
     const { sx, sy } = axes(parts, {
       x, y: [0, top], xTicks, yTicks: [0, 1, 4, 9, 16].map((v) => [v, String(v)]),
@@ -289,7 +293,7 @@ export async function mount(ctx) {
   function drawSurvival() {
     const parts = [];
     const dm2 = now.dm2 * 1e-3;
-    const curve = Array.from({ length: 81 }, (_, i) => { const l = i * 25; return [l, model.survivalAt(l, now.s2, dm2)]; });
+    const curve = DISTANCES.map((l) => [l, model.survivalAt(l, now.s2, dm2)]);
     const lo = Math.floor(Math.min(0.88, ...curve.map((p) => p[1])) * 50) / 50;
     const step = 1 - lo > 0.14 ? 0.05 : 0.02;
     const yTicks = [];
@@ -305,7 +309,7 @@ export async function mount(ctx) {
       const x = sx(length);
       parts.push(s('path', { class: 'nf-grid', d: `M ${x} ${BOX.top} V ${BOX.bottom}` }),
         s('circle', { class: used ? 'nf-dot' : 'nf-off', cx: x, cy: sy(p), r: 5, 'data-hall': hall, 'data-used': used ? 'yes' : 'no' }),
-        s('text', { x: [sx(halls[1].length) + 6, sx(halls[1].length) + 6, x][i], y: BOX.bottom - [26, 8, 8][i], 'text-anchor': i < 2 ? 'start' : 'middle' }, `${hall}: ${ads.length} AD${used ? '' : ', off'}`));
+        s('text', { class: 'nf-halo', x: [sx(halls[1].length) + 6, sx(halls[1].length) + 6, x][i], y: BOX.bottom - [26, 8, 8][i], 'text-anchor': i < 2 ? 'start' : 'middle' }, `${hall}: ${ads.length} AD${used ? '' : ', off'}`));
     });
     const words = halls.map(({ hall, length, p }) => `${hall}, ${Math.round(length)} m: ${f3(p)}`).join('; ');
     figures.survival.draw(parts, words, `Share of electron antineutrinos still of their own kind, averaged over the spectrum. ${words}. The halls sit at their mean distance from the reactors.`);
@@ -331,21 +335,22 @@ export async function mount(ctx) {
     if (got.centralIndependent) {
       result.replaceChildren(got.mode === 'data' ? 'Best fit: sin\u00b22\u03b8\u2081\u2083 = ' : 'This run would give sin\u00b22\u03b8\u2081\u2083 = ',
         h('strong', { id: 'nf-value' }, `${f3(fit.best)} \u00b1 ${two(fit.stat)} (stat) \u00b1 ${two(fit.syst)} (syst)`),
-        `. No oscillation is excluded by ${got.significance.toFixed(1)} standard deviations.`);
+        `. The case of no oscillation is ${got.significance.toFixed(1)} standard deviations away.`);
     } else {
       result.replaceChildren('Near detectors off: sin\u00b22\u03b8\u2081\u2083 is known to ',
         h('strong', { id: 'nf-value' }, `${widthWords(fit)} (stat ${two(fit.stat)}, syst ${two(fit.syst)})`),
         '. No central value is given: the 2012 expected counts were already normalized with all six detectors, so it would not be an independent measurement.');
     }
-    if (!other) compare.textContent = '';
-    else {
+    // Until the other fit is ready the last words stay, dimmed: an empty line would move the controls.
+    compare.dataset.stale = other ? 'no' : 'yes';
+    if (other) {
       const [on, off] = now.near ? [fit, other] : [other, fit];
       compare.replaceChildren('At these settings, the error with near detectors is ', h('strong', { 'data-compare': 'on' }, two(on.error)),
         ' and without them ', h('strong', { 'data-compare': 'off' }, two(off.error)),
         `: ${(off.error / on.error).toFixed(1)} times as large. The systematic part goes from ${two(on.syst)} to ${two(off.syst)}.`);
     }
     const warn = [];
-    if (fit.best > RANGE.s2.max) warn.push(`At this mass splitting the best fit, ${f3(fit.best)}, lies above the slider\u2019s ${RANGE.s2.max}; the curve is drawn further.`);
+    if (got.centralIndependent && fit.best > RANGE.s2.max) warn.push(`At this mass splitting the best fit, ${f3(fit.best)}, lies above the slider\u2019s ${RANGE.s2.max}; the curve is drawn further.`);
     if (now.near && now.flux < 1) warn.push(`Below about 1% of flux uncertainty the 2012 expected counts, already normalized, count as information of their own: the error here is smaller than the near and far detectors alone give.`);
     warnings.replaceChildren(...warn.map((w) => h('p', { class: 'nf-warn' }, w)));
 
@@ -371,7 +376,7 @@ export async function mount(ctx) {
     detRange.value = String(now.det);
     // Several low steps of the slider are the same whole day: leave the thumb where it is then.
     if (fromStep(Number(daysRange.value)) !== now.days) daysRange.value = String(toStep(now.days));
-    if (document.activeElement !== daysBox) daysBox.value = String(now.days);
+    daysBox.value = String(now.days); // its own changes come on Enter or on leaving, so a typed 99999 becomes 3000
     nearBox.checked = now.near;
     const shown = { s2: f3(now.s2), dm2: `${now.dm2.toFixed(2)} \u00d7 10\u207b\u00b3 eV\u00b2`, days: `${now.days} ${now.days === 1 ? 'day' : 'days'}`, flux: `${now.flux.toFixed(1)}%`, det: `${now.det.toFixed(2)}%` };
     for (const [key, input] of [['s2', s2Range], ['dm2', dmRange], ['days', daysRange], ['flux', fluxRange], ['det', detRange]]) {
@@ -383,10 +388,7 @@ export async function mount(ctx) {
   // The fit and three of the drawings at once; the other switch position and the error against days
   // after the next paint, so that a slider keeps up.
   function draw() {
-    const fitAt = model.fit(now);
-    // Where the best fit is off the slider, the curve is drawn far enough to hold it.
-    const curveMax = fitAt.best > RANGE.s2.max ? Math.ceil((fitAt.best + fitAt.plus) * 10) / 10 : RANGE.s2.max;
-    got = model.evaluate(now, { curveMax });
+    got = model.evaluate(now);
     other = null;
     const key = JSON.stringify([now.s2, now.dm2, now.flux, now.det, now.near]);
     if (key !== historyKey) history = null;
@@ -472,10 +474,10 @@ export async function mount(ctx) {
   // ------------------------------------------------------------------ the method, and what is left out
   const method = h('section', { class: 'nf-method', 'aria-labelledby': 'nf-method-head' }, [
     h('h3', { id: 'nf-method-head' }, 'The method'),
-    h('p', {}, ['An electron antineutrino of energy E survives a distance L with probability P = 1 \u2212 sin\u00b22\u03b8\u2081\u2083 sin\u00b2(1.267 \u0394m\u00b2ee L/E) \u2212 cos\u2074\u03b8\u2081\u2083 sin\u00b22\u03b8\u2081\u2082 sin\u00b2(1.267 \u0394m\u00b2\u2082\u2081 L/E): a near detector counts before the dip, a far one in it. ',
+    h('p', {}, ['An electron antineutrino of energy E survives a distance L with probability P = 1 \u2212 sin\u00b22\u03b8\u2081\u2083 sin\u00b2(', `${f.phase_constant.value} \u0394m\u00b2\u2083\u2081 L/E) \u2212 cos\u2074\u03b8\u2081\u2083 sin\u00b22\u03b8\u2081\u2082 sin\u00b2(${f.phase_constant.value} \u0394m\u00b2\u2082\u2081 L/E), with L in metres, E in MeV and \u0394m\u00b2 in eV\u00b2: a near detector counts before the dip, a far one in it. `,
       link(f.phase_constant.sources[0], 'Daya Bay 2012'), '.']),
-    h('p', {}, ['The fit takes the value of sin\u00b22\u03b8\u2081\u2083 whose predicted counts lie closest to the six counts (the smallest \u03c7\u00b2), letting the flux, each reactor, each detector and each background move within their uncertainties: the paper\u2019s eq. (2), with the flux held to its ',
-      `${f.flux_correlated.value}% prediction. The interval is where \u03c7\u00b2 rises by 1.`]),
+    h('p', {}, ['The fit takes the value of sin\u00b22\u03b8\u2081\u2083 whose predicted counts lie closest to the six counts (the smallest \u03c7\u00b2), letting the flux, each reactor, each detector and each background move within their uncertainties: the paper\u2019s eq. (2), with the flux held to its prediction within the uncertainty you set ',
+      `(${f.flux_correlated.value}% as published; the paper\u2019s own fit leaves it free). The interval is where \u03c7\u00b2 rises by 1.`]),
   ]);
   const omitted = h('section', { class: 'nf-left', 'aria-labelledby': 'nf-left-head' }, [
     h('h3', { id: 'nf-left-head' }, 'What this leaves out'),

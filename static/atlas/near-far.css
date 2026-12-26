@@ -6,6 +6,8 @@
 .nf-mode { font-weight: 600; }
 .nf-mode[data-mode="projection"] { color: var(--amber); }
 .nf-verdict { border-left: 3px solid var(--teal); padding-left: var(--space-2); }
+.nf-compare { min-height: 3em; }
+.nf-compare[data-stale="yes"] { opacity: 0.6; }
 .nf-warn { font-size: var(--text-sm); color: var(--amber); }
 .nf-controls { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: stretch; }
 .nf-controls fieldset { display: flex; flex-direction: column; gap: var(--space-1); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: var(--space-1) var(--space-3) var(--space-2); margin: 0; min-width: 0; flex: 1 1 300px; }
@@ -25,6 +27,8 @@
 .nf-panel .nf-caption { font-size: var(--text-sm); color: var(--muted); }
 .nf-svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
 .nf-svg text { fill: currentColor; font-family: var(--font-ui); font-size: 12px; }
+/* Hall labels sit on the grid: a rim in the page colour keeps them readable. */
+.nf-halo { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
 .nf-axis { fill: none; stroke: currentColor; stroke-width: 1; }
 .nf-grid { fill: none; stroke: currentColor; stroke-width: 1; opacity: 0.2; }
 .nf-none { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-dasharray: 2 4; }

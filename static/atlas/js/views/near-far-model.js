@@ -6,7 +6,7 @@
 //
 // Controls (name, unit, range, default; DEFAULTS(data) gives the published case):
 //   s2    sin^2 2theta13, none, 0 to 0.2 step 0.001, 0.092
-//   dm2   mass splitting |dm2_ee31|, 10^-3 eV^2, 1 to 4 step 0.01, 2.32
+//   dm2   mass splitting |dm2_31| (the paper's name for it), 10^-3 eV^2, 1 to 4 step 0.01, 2.32
 //   days  days of data, d, 1 to 3000 step 1, 55
 //   flux  uncertainty of the reactor flux, common to all detectors, %, 0 to 5 step 0.1, 3
 //         (Table III's correlated value; the flux normalization is constrained to it)
@@ -37,7 +37,7 @@
 //   - with near off the fit's central value is not independent: Table II's predictions were already
 //     normalized with all six detectors (centralIndependent = false). Show the width, not the value.
 // What the page will meet at the ends: below dm2 about 1.2 the best s2 lies above the slider's 0.2
-// (draw the curve to a larger s2 with evaluate's curveMax, or say so); in a short projection the
+// (evaluate then draws the curve to a larger s2); in a short projection the
 // interval is wider than the slider (the fit allows s2 below 0 so the width stays meaningful); at
 // flux 0 the error with near detectors is smaller than at 3% (0.013 against 0.017), because Table
 // II's normalized prediction then counts as information: the flux cancels only from about 1% up.
@@ -314,10 +314,12 @@ export function createModel(data) {
   }
 
   // Everything the page draws.
-  function evaluate(inputs = {}, { points = 101, curveMax = RANGE.s2.max } = {}) {
+  function evaluate(inputs = {}, { points = 101 } = {}) {
     const s = settings(inputs);
     const rows = setup(s);
     const result = fit(inputs);
+    // Where the best fit is off the slider, the curve goes far enough to hold it.
+    const curveMax = result.best > RANGE.s2.max ? Math.ceil((result.best + result.plus) * 10) / 10 : RANGE.s2.max;
     const curve = Array.from({ length: points }, (_, n) => {
       const x = curveMax * n / (points - 1);
       return { s2: x, delta: chi2At(rows, x, s) - result.min };
@@ -366,8 +368,11 @@ export function createModel(data) {
   return { spectrum, meanSin2, survival, survivalAt, fit, freeFit, ratio: inputs => ratio(settings(inputs)), evaluate, errorAgainstDays };
 }
 
-// The rows of "Download the numbers": the visitor's inputs, the outputs on screen, the chi-squared
-// curve, and every published value used with its source ids, locator and quote.
+// The distances (m) at which the survival curve is drawn and downloaded.
+export const DISTANCES = Object.freeze(Array.from({ length: 81 }, (_, n) => n * 25));
+
+// The rows of "Download the numbers": the visitor's inputs, the outputs on screen, the points of the
+// three curves (chi-squared, error against days, survival against distance), and every published value used with its source ids, locator and quote.
 export function downloadRows(data, inputs = {}, model = createModel(data)) {
   const got = model.evaluate(inputs);
   const label = got.mode === 'data' ? 'fit of the 2012 counts' : 'projection from the 2012 rates, not data';
@@ -396,13 +401,29 @@ export function downloadRows(data, inputs = {}, model = createModel(data)) {
     row('output', i.near ? 'far_near_ratio_predicted' : 'far_expected_ratio_predicted', got.ratio.predicted),
     row('output', 'ratio_error', got.ratio.error),
   );
+  for (const near of [true, false]) {
+    const at = near === i.near ? got.fit : model.fit({ ...i, near });
+    const which = near ? 'with_near_detectors' : 'without_near_detectors';
+    out.push(row('output', `error_total_${which}`, at.error, '', note), row('output', `error_systematic_${which}`, at.syst, '', note));
+  }
   for (const d of got.detectors) {
-    out.push(row('detector', `${d.id} signal`, d.signal, 'events', note), row('detector', `${d.id} background`, d.background, 'events'),
-      row('detector', `${d.id} expected_without_oscillation`, d.expected, 'events'), row('detector', `${d.id} predicted`, d.predicted, 'events'));
+    const off = d.used ? '' : 'switched off: not in the fit';
+    const add = (name, value, unit, words = '') => out.push(row('detector', `${d.id} ${name}`, value, unit, { note: [words, off].filter(Boolean).join('; ') }));
+    add('mean_distance', d.baseline, 'm');
+    add('survival', d.survival, '');
+    add('signal', d.signal, 'events', got.mode === 'data' ? '2012 candidates less background' : label);
+    add('background', d.background, 'events');
+    add('expected_without_oscillation', d.expected, 'events');
+    add('predicted', d.predicted, 'events');
   }
   const curveNote = got.centralIndependent ? note
     : { note: `${label}; where the minimum sits is not an independent measurement, only the width is` };
   for (const p of got.curve) out.push(row('curve', `delta_chi2 at sin2_2theta13=${p.s2.toFixed(3)}`, p.delta, '', curveNote));
+  const projected = { note: 'projection from the 2012 rates, not data' };
+  for (const p of model.errorAgainstDays(i)) {
+    for (const part of ['total', 'stat', 'syst']) out.push(row('days', `error_${part} at ${p.days} d`, p[part], '', projected));
+  }
+  for (const length of DISTANCES) out.push(row('distance', `survival at ${length} m`, model.survivalAt(length, i.s2, i.dm2 * 1e-3)));
 
   const cite = node => ({ sources: node.sources, locator: node.locator, quote: node.quote, note: node.note || '' });
   const published = (name, node) => {

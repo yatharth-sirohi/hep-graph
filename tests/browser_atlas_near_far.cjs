@@ -87,6 +87,7 @@ const settled = (page) => page.locator('.nf-page[data-settled="yes"]').waitFor()
     assert.equal(await page.locator('#nf-table tr[data-used="no"]').count(), 3);
     assert.equal(await page.locator('[data-figure="survival"] circle[data-used="no"]').count(), 2);
     assert.equal(await page.locator('[data-figure="chi"] .nf-marker').count(), 0);
+    assert.equal(await text(page, '[data-panel="ratio"] h3'), 'Far over expected');
     await page.keyboard.press('Space');
     await waitQuery(page, '');
     // One press of an arrow on the days slider always leaves the published day in the end.
@@ -101,6 +102,14 @@ const settled = (page) => page.locator('.nf-page[data-settled="yes"]').waitFor()
     assert.ok(Number(await value(page, '#nf-days-box')) > 1, 'the slider moves off one day');
     await page.locator('#nf-days-box').fill('300');
     await page.locator('#nf-days-box').press('Tab');
+    await waitQuery(page, 'nf3=300');
+    // Out of range, with Enter: the box shows the day in use, not what was typed.
+    await page.locator('#nf-days-box').fill('99999');
+    await page.locator('#nf-days-box').press('Enter');
+    await waitQuery(page, 'nf3=3000');
+    assert.equal(await value(page, '#nf-days-box'), '3000');
+    await page.locator('#nf-days-box').fill('300');
+    await page.locator('#nf-days-box').press('Enter');
     await waitQuery(page, 'nf3=300');
     for (const [id, key] of [['#nf-flux', 'End'], ['#nf-det', 'End'], ['#nf-s2', 'End'], ['#nf-dm2', 'Home']]) {
       await page.locator(id).focus();
@@ -120,6 +129,12 @@ const settled = (page) => page.locator('.nf-page[data-settled="yes"]').waitFor()
     await waitQuery(page, 'nf2=1');
     await settled(page);
     assert.match(await text(page, '#nf-warnings'), /above the slider/);
+    // With the near detectors off as well, no central value is given away there either.
+    await page.locator('#nf-near').focus();
+    await page.keyboard.press('Space');
+    await waitQuery(page, 'nf2=1&nf6=0');
+    await settled(page);
+    assert.equal(await text(page, '#nf-warnings'), '');
   });
 
   await record('the address restores the state, and a bad one is put right', async (open) => {
@@ -132,6 +147,8 @@ const settled = (page) => page.locator('.nf-page[data-settled="yes"]').waitFor()
     assert.equal(await query(page), 'nf1=0.05&nf3=200&nf4=1.5&nf6=0');
     const bad = await open('?nf1=9&nf2=x&nf3=99999');
     assert.deepEqual(await Promise.all(['#nf-s2', '#nf-dm2', '#nf-days-box'].map((id) => value(bad, id))), ['0.2', '2.32', '3000']);
+    const none = await open('?nf1=0&nf3=300'); // no oscillation, no minus sign
+    assert.match(await text(none, '#nf-value'), /^0\.000 /);
   });
 
   await record('download the numbers: the rows, the sources and BibTeX', async (open) => {
@@ -144,7 +161,9 @@ const settled = (page) => page.locator('.nf-page[data-settled="yes"]').waitFor()
     assert.ok(lines.includes('section,name,value,unit,error,stat,syst,note,source_id,reference,locator,quote'));
     assert.ok(lines.some((l) => l.startsWith('input,sin2_2theta13,0.1,')));
     assert.ok(lines.some((l) => l.startsWith('output,best_sin2_2theta13,0.092')));
-    assert.equal(lines.filter((l) => l.startsWith('detector,')).length, 24);
+    assert.equal(lines.filter((l) => l.startsWith('detector,')).length, 36);
+    assert.equal(lines.filter((l) => l.startsWith('days,')).length, 27);
+    assert.equal(lines.filter((l) => l.startsWith('distance,')).length, 81);
     assert.equal(lines.filter((l) => l.startsWith('curve,')).length, 101);
     assert.ok(lines.filter((l) => l.startsWith('published,')).length >= 90);
     assert.ok(lines.some((l) => /^published,published_sin2,0\.092,.*src:daya-bay-discovery-2012,.*1203\.1669/.test(l)));
