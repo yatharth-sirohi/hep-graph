@@ -137,6 +137,35 @@ const ROUTE = '/atlas/view/recoils';
     assert.equal(await stat(page, 'none'), '99.5%');
   });
 
+  await record('both plots and both tables follow the controls', async (open) => {
+    const seen = async (q) => {
+      const page = await open(q);
+      const got = await page.evaluate(() => {
+        const number = (text) => { // "1.31 × 10⁻⁴⁷ cm²" as a number
+          const [, m, e] = text.replace(/,/g, '').match(/^([\d.]+)(?: × 10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+))?/);
+          return Number(`${m}e${[...(e || '⁰')].map((c) => (c === '⁻' ? '-' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c))).join('')}`);
+        };
+        const cell = (table, row, col) => number(document.querySelector(`${table} tbody tr:nth-child(${row}) td:nth-of-type(${col})`).textContent);
+        const line = (cls) => document.querySelector(`.wr-svg path.${cls}`).getAttribute('d');
+        return {
+          recoils: cell('#wr-spectrum-table', 5, 2), lz: cell('#wr-limit-table', 4, 1), counting: cell('#wr-limit-table', 4, 2),
+          all: line('wr-all'), kept: line('wr-kept'), count: line('wr-count'), scaled: line('wr-scaled'),
+        };
+      });
+      await page.context().close();
+      return got;
+    };
+    const first = await seen('');
+    const longer = await seen('?wr3=3300'); // ten times the exposure: ten times the recoils, a limit ten times lower
+    assert.ok(Math.abs(longer.recoils / first.recoils - 10) < 0.1, `${longer.recoils} ${first.recoils}`);
+    assert.ok(Math.abs(first.counting / longer.counting - 10) < 0.1, `${first.counting} ${longer.counting}`);
+    assert.equal(longer.lz, first.lz); // the published limit does not follow the visitor
+    const deafer = await seen('?wr4=20');
+    assert.equal(deafer.all, first.all);
+    for (const line of ['kept', 'count', 'scaled']) assert.notEqual(deafer[line], first[line], line);
+    assert.notEqual((await seen('?wr5=ge')).all, first.all);
+  });
+
   await record('a particle below what the detector can see', async (open) => {
     const page = await open('?wr1=5');
     assert.equal(await stat(page, 'published'), 'none published');
