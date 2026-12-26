@@ -4083,6 +4083,91 @@ def _g2(record: dict) -> _Reader:
 
 
 # ---------------------------------------------------------------------------
+# CP phase or mass ordering (A61, views/cp-counts-model.js): the numbers of T2K and NOvA
+# ---------------------------------------------------------------------------
+
+CP_SLUG = 'cp-counts'
+_CP_PHASES = ('m90', '0', 'p90', '180')
+_CP_MODES = ('nu', 'antinu')
+
+
+def _cp_facts() -> dict:
+    count = ('count', ('',))
+    pot = ('protons_on_target', ('10^20 POT',))
+    split = ('mass_squared', ('10^-3 eV^2',))
+    number = ('fraction', ('',))
+    out = {'fermi_constant': ('fermi_coupling', ('GeV^-2',)), 'hbar_c': ('hbar_c', ('MeV fm',)),
+           'atomic_mass_unit': ('mass', ('kg',)), 'rock_z_over_a': ('charge_per_mass', ('mol/g',))}
+    for x in ('t2k', 'nova'):
+        out.update({f'{x}_baseline': ('length', ('km',)), f'{x}_energy': ('energy', ('GeV',)),
+                    f'{x}_density': ('density', ('g/cm^3',)), f'{x}_sin2_theta12': number,
+                    f'{x}_dm2_21': ('mass_squared', ('10^-5 eV^2',))})
+        for mode in _CP_MODES:
+            out[f'{x}_pot_{mode}'] = pot
+            out[f'{x}_observed_{mode}'] = count
+    out.update({'t2k_sin2_theta23': number, 't2k_sin2_theta13': ('fraction', ('10^-2',)),
+                't2k_dm2_32_no': split, 't2k_dm2_31_io_abs': split, 'nova_sin2_theta13': number})
+    # The point at which T2K's 2021 table of right-sign and wrong-sign events was computed.
+    out.update({'t2k_2021_delta': ('phase', ('rad',)), 't2k_2021_dm2_32': split,
+                't2k_2021_dm2_21': ('mass_squared', ('10^-5 eV^2',)),
+                **{f't2k_2021_sin2_theta{angle}': number for angle in (12, 13, 23)}})
+    for mode in _CP_MODES:
+        out[f't2k_pot_2021_{mode}'] = pot
+        out[f't2k_systematic_{mode}'] = ('fraction', ('%',))
+        for part in ('numu_cc', 'nue_cc', 'nc', 'mu_to_e', 'mubar_to_ebar'):
+            out[f't2k_{mode}_{part}'] = count
+        for phase in _CP_PHASES:
+            out[f't2k_predicted_{mode}_{phase}'] = count
+            out[f't2k_predicted_2021_{mode}_{phase}'] = count
+        for part in ('signal', 'background', 'wrong_sign', 'predicted'):
+            out[f'nova_{part}_{mode}'] = count
+    for fit in ('no_uo', 'no_lo', 'io_uo', 'io_lo'):
+        out.update({f'nova_{fit}_dm2_32': split, f'nova_{fit}_sin2_theta23': number,
+                    f'nova_{fit}_delta_over_pi': number})
+    return out
+
+
+CP_COUNTS_FACTS = _cp_facts()
+
+
+def _is_cp_counts(record: dict) -> bool:
+    return record.get('type') == 'cp_counts_facts'
+
+
+def _cp_counts(record: dict) -> _Reader:
+    """The findings about `cp-counts.json`, in a reader that reads no detector."""
+    reader = _Reader.__new__(_Reader)
+    reader.problems, reader.sourced = [], []
+    facts, refs = record.get('facts'), record.get('references')
+    if record.get('schema') != SCHEMA or record.get('slug') != CP_SLUG or not isinstance(refs, dict) \
+            or not isinstance(facts, dict) or set(facts) != set(CP_COUNTS_FACTS):
+        missing = sorted(set(CP_COUNTS_FACTS) ^ set(facts if isinstance(facts, dict) else ()))
+        reader.error('model-type', (), 'the event-count file needs `schema`, `slug` "cp-counts", `references` '
+                     f'and exactly its `facts`; missing or unknown: {", ".join(missing[:5]) or "none"}')
+        return reader
+    values = {}
+    for key, (dimension, units) in CP_COUNTS_FACTS.items():
+        # A mass splitting is negative in the inverted ordering; so may a phase be.
+        values[key] = reader.value(facts[key], ('facts', key), dimension, units,
+                                   position=dimension in ('mass_squared', 'phase'))
+        for source in (facts[key].get('sources') or () if isinstance(facts[key], dict) else ()):
+            if not _text(refs.get(source)):
+                reader.error('model-type', ('references',), f'`references` needs the paper behind {source}')
+    if any(v is None for v in values.values()):
+        return reader
+    for mode in _CP_MODES:
+        # NOvA's Table II prints signal, background and their sum, each to one decimal.
+        total = values[f'nova_signal_{mode}'] + values[f'nova_background_{mode}']
+        if abs(total - values[f'nova_predicted_{mode}']) > 0.05:
+            reader.error('model-dimension', ('facts', f'nova_predicted_{mode}'),
+                         'signal and background must add to the best-fit count')
+        if values[f'nova_wrong_sign_{mode}'] >= values[f'nova_background_{mode}']:
+            reader.error('model-dimension', ('facts', f'nova_wrong_sign_{mode}'),
+                         'the wrong-sign events are part of the background')
+    return reader
+
+
+# ---------------------------------------------------------------------------
 # What validate.py, build.py and pages.py call
 # ---------------------------------------------------------------------------
 
@@ -4229,6 +4314,8 @@ def _read(atlas, slug: str) -> _Reader:
         return _flavour(record)
     if _is_g2(record):                                               # A55
         return _g2(record)
+    if _is_cp_counts(record):                                        # A61
+        return _cp_counts(record)
     return _Reader(record, atlas.get(f'detector:{slug}'), slug, atlas.get)
 
 
@@ -4298,6 +4385,7 @@ _AS_WRITTEN = (
     _is_counts,
     _is_flavour,
     _is_g2,
+    _is_cp_counts,
 )
 
 

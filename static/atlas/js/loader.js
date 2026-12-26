@@ -430,6 +430,7 @@ export async function getModel(slug) {
     'count-to-rate',
     'flavour-reach',
     'g-2-inputs',
+    'cp-counts',
   ].includes(slug)
       || slug.startsWith('fire-') || !(await isBundleListed(bundlePath))) {
     throw new Error(`the Atlas has no model of a detector called \u201c${slug}\u201d`);
@@ -581,6 +582,12 @@ export async function getFlavourReach() {
 export async function getG2Inputs() {
   if (!(await isBundleListed('models/g-2-inputs.json'))) throw new Error('this Atlas data has no muon g-2 inputs');
   return fetchJSON('models/g-2-inputs.json');
+}
+
+// ---- CP violation or mass ordering (views/cp-counts.js, A61): what T2K and NOvA published
+export async function getCpCounts() {
+  if (!(await isBundleListed('models/cp-counts.json'))) throw new Error('this Atlas data has no T2K and NOvA event counts');
+  return fetchJSON('models/cp-counts.json');
 }
 
 // ---- powers of ten (A34): the lengths views/powers.js zooms through ------------

@@ -279,6 +279,24 @@ function parseRecoils(params) {
 function writeRecoils(params, view) {
   for (const [param, key] of RECOIL_PARAMS) if (view?.[key] != null) params.set(param, String(view[key]));
 }
+// ---- CP violation or mass ordering (views/cp-counts.js): `cp1` the CP phase in degrees, `cp2` the
+// mass ordering, `cp3` sin^2 theta23, `cp4` the exposure multiple, `cp5` the rock density. Only
+// what differs from the opening case.
+const onCpCounts = (entity) => entity?.type === 'view' && /^cp-counts\/?$/.test(entity.slug);
+const CP_PARAMS = [['cp1', 'delta'], ['cp2', 'ordering'], ['cp3', 'sin2Theta23'], ['cp4', 'exposure'], ['cp5', 'density']];
+function parseCpCounts(params) {
+  const out = {};
+  for (const [param, key] of CP_PARAMS) {
+    const text = params.get(param);
+    if (text === null) continue;
+    if (key === 'ordering') { if (text === 'no' || text === 'io') out.ordering = text; }
+    else if (/^-?\d{1,3}(\.\d{1,3})?$/.test(text)) out[key] = Number(text);
+  }
+  return Object.keys(out).length ? out : null;
+}
+function writeCpCounts(params, view) {
+  for (const [param, key] of CP_PARAMS) if (view?.[key] != null) params.set(param, String(view[key]));
+}
 // ---- two detectors in one room (views/room.js): `ml` (<detector>/<part>) and `mc` ----
 const onRoom = (entity) => entity?.type === 'view' && /^room(\/|$)/.test(String(entity.slug));
 // ---- room -- end --------------------------------------------------------------
@@ -519,6 +537,7 @@ function parseSearch(search) {
     countRate: parseCountRate(params),
     flavour: parseFlavour(params),
     g2: parseG2(params),
+    cpCounts: parseCpCounts(params),
     // ---- classroom modes (js/classroom.js): `?embed=1` and `?theme=projector|standard`
     // ride along in every address the app writes, so reloading or sharing keeps them.
     embed: params.get('embed') === '1',
@@ -702,6 +721,7 @@ function buildURL(state) {
   if (onCountRate(state.entity)) writeCountRate(params, state.countRate);
   if (onFlavour(state.entity)) writeFlavour(params, state.flavour);
   if (onG2(state.entity)) writeG2(params, state.g2);
+  if (onCpCounts(state.entity)) writeCpCounts(params, state.cpCounts);
   const search = params.toString();
   return `${routePath(state.entity)}${search ? `?${search}` : ''}`;
 }
@@ -779,6 +799,7 @@ export function navigate(patch, { replace = false } = {}) {
   if (!onCountRate(current.entity)) current.countRate = null;
   if (!onFlavour(current.entity)) current.flavour = null;
   if (!onG2(current.entity)) current.g2 = null;
+  if (!onCpCounts(current.entity)) current.cpCounts = null;
   if ('entity' in patch && !('rideStop' in patch) && previousEntity?.slug !== current.entity?.slug) current.rideStop = null;
   if ('entity' in patch && !('seesCase' in patch) && previousEntity?.slug !== current.entity?.slug) current.seesCase = null;
   if ('entity' in patch && !('kit' in patch) && previousEntity?.slug !== current.entity?.slug) current.kit = null;
@@ -876,6 +897,7 @@ export function patchFromLink(href) {
     ['cr1', 'countRate'], ['cr2', 'countRate'], ['cr3', 'countRate'], ['cr4', 'countRate'], ['cr5', 'countRate'],
     ['fl1', 'flavour'], ['fl2', 'flavour'], ['fl3', 'flavour'], ['fl4', 'flavour'],
     ['gt1', 'g2'], ['gt2', 'g2'], ['gt3', 'g2'],
+    ['cp1', 'cpCounts'], ['cp2', 'cpCounts'], ['cp3', 'cpCounts'], ['cp4', 'cpCounts'], ['cp5', 'cpCounts'],
   ];
   for (const [param, key] of named) if (params.has(param)) patch[key] = parsed[key];
   return patch;

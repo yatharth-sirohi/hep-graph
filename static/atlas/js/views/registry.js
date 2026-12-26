@@ -420,6 +420,18 @@ export const VIEWS = {
     readsYear: false,
     pageTitle: (arg) => (arg ? null : 'Muon g\u22122: choose the theory input'),
   },
+  // ---- CP violation or mass ordering: /atlas/view/cp-counts (views/cp-counts.js)
+  'cp-counts': {
+    title: 'CP violation or mass ordering?',
+    load: () => import('./cp-counts.js'),
+    readsYear: false,
+    pageTitle: (arg) => (arg ? null : 'CP violation or mass ordering? T2K and NOvA event counts'),
+    searchEntries: () => [{
+      type: 'view', id: 'view:cp-counts', name: 'CP violation or mass ordering?',
+      aliases: ['CP phase', 'delta CP', 'neutrino mass ordering', 'T2K and NOvA event counts'],
+      subtitle: 'What the two beams should count, against what they counted',
+    }],
+  },
   // ---- ride the beam (ride.js): a proton through CERN's chain (`ride/lhc`), or a neutrino
   // through the Earth (`ride/<beamline>[~<row>]`).
   ride: {

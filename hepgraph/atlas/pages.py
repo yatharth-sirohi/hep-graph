@@ -145,6 +145,9 @@ VIEW_PAGES = {
     'view/g-2-inputs': ('Muon g−2: choose the theory input',
                         'Choose which hadronic calculation the muon g−2 prediction rests on and watch the difference '
                         'from experiment, and its number of sigma, change.'),
+    'view/cp-counts': ('CP violation or mass ordering? T2K and NOvA event counts',
+                       'Change the CP phase, the mass ordering and the exposure, and compare the electron-neutrino '
+                       'counts T2K and NOvA should see with the counts they published.'),
     'view/powers': ('Powers of ten', 'Zoom from a person to the CMS detector, its cavern, the LHC ring and the '
                                      'Earth, every size drawn to scale from a source.'),
     **{f'view/agree/{path}': (f'Do these measurements agree? {what}',  # the words of the plot's record, as registry.js

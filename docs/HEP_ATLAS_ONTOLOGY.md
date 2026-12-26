@@ -1254,6 +1254,19 @@ uncertainty is what `as_printed` says and stands in the quote, and (`model-sum`)
 that each edition's terms add to its printed total and each published difference
 and significance comes out of them. It is not a detector model.
 
+**A61. CP phase or mass ordering: the numbers of T2K and NOvA (2026-12-25).**
+`data/atlas/models/cp-counts.json` has `type: "cp_counts_facts"`: the sourced
+`facts` of `views/cp-counts-model.js` (baselines, beam peak energies, rock
+densities, exposures, oscillation parameters of each paper, predicted, observed
+and background counts, the point at which T2K's 2021 event table was computed,
+T2K's systematic uncertainties and four constants) and `references`, the citation of
+each source id used. `models.py` requires exactly its keys and checks them with
+the layer models' rules for sourced values; NOvA's signal and background must
+add to its best-fit count. It is not a detector model either.
+The page is `/atlas/view/cp-counts`; `cp1`..`cp5` hold the CP phase, the mass
+ordering, sin² θ23, the exposure multiple and the rock density, each only when
+it differs from the opening case.
+
 ## 0. Ground rules
 
 1. **Canonical data is JSON under `data/atlas/`**, one file per entity, human
